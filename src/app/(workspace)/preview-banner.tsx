@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { WorkspaceIcon } from "../../components/icons/workspace-icon";
+import { agentCutHref } from "./destinations";
 
 export function PreviewBanner() {
   const [visible, setVisible] = useState(true);
@@ -12,15 +14,19 @@ export function PreviewBanner() {
   return (
     <section
       aria-label="Cyber Week preview"
-      className="relative flex min-h-11 shrink-0 items-center justify-between gap-2 border-b border-shell-edge bg-preview-banner px-3 py-1.5 sm:px-4"
+      className="grid min-h-11 shrink-0 grid-cols-[2rem_minmax(0,1fr)_2rem] items-center gap-x-2 border-b border-shell-edge bg-preview-banner px-3 py-2 sm:px-4 sm:py-1"
     >
-      <div className="flex min-w-0 flex-1 flex-wrap items-center justify-center gap-x-3 gap-y-1">
-        <p className="text-xs font-semibold sm:text-sm">Cyber Week preview</p>
+      <div className="col-start-2 flex min-w-0 flex-col items-center justify-center gap-x-3 gap-y-1.5 text-center sm:flex-row">
+        <p className="text-balance text-xs font-normal sm:text-base">
+          Cyber Week preview: Try{" "}
+          <span className="whitespace-nowrap">frame-by-frame</span> editing in
+          Agent.
+        </p>
         <Link
-          className="rounded-control px-2 py-1 text-xs font-medium text-accent hover:bg-hover sm:text-sm"
-          href="/timeline"
+          className="inline-flex min-h-7 shrink-0 items-center whitespace-nowrap rounded-control bg-active px-2.5 py-1 text-xs font-medium text-ink hover:bg-hover sm:min-h-8 sm:text-sm"
+          href={agentCutHref}
         >
-          Open timeline
+          Open sample timeline
         </Link>
       </div>
       <button
@@ -29,16 +35,7 @@ export function PreviewBanner() {
         onClick={() => setVisible(false)}
         type="button"
       >
-        <svg
-          aria-hidden="true"
-          className="workspace-icon"
-          fill="none"
-          stroke="currentColor"
-          strokeLinecap="round"
-          viewBox="0 0 20 20"
-        >
-          <path d="m5 5 10 10M15 5 5 15" />
-        </svg>
+        <WorkspaceIcon name="close" />
       </button>
     </section>
   );
