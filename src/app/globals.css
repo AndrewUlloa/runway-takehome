@@ -82,6 +82,10 @@
   --workspace-nav-icon-gap: 0.5rem;
   --workspace-footer-gap: 0.25rem;
   --workspace-nav-padding: 0.5rem;
+  --workspace-wordmark-width: 65px;
+  --workspace-wordmark-height: 15px;
+  --workspace-sidebar-header-start: 1rem;
+  --workspace-sidebar-header-end: 0.75rem;
   --workspace-nav-radius: 0.5rem;
   --workspace-toolbar-padding: clamp(1rem, 2cqi + 0.5rem, 2rem);
   --workspace-focus-width: 2px;
@@ -93,6 +97,8 @@
   --sidebar-rail-ease: cubic-bezier(0.4, 0, 0.2, 1);
   --sidebar-item-duration: 200ms;
   --sidebar-item-ease: cubic-bezier(0, 0, 0.2, 1);
+  --sidebar-control-hover: light-dark(rgb(36 39 50 / 7%), #b3bbff11);
+  --sidebar-control-pressed: light-dark(rgb(36 39 50 / 13%), #cfd5ff1e);
   --sidebar-control-duration: 120ms;
   --sidebar-control-ease: cubic-bezier(0.2, 0, 0, 1);
   --sidebar-drawer-duration: 180ms;
@@ -215,8 +221,8 @@ body {
 
 .workspace-wordmark {
   display: block;
-  width: calc(24px * 84 / 19);
-  height: 24px;
+  width: var(--workspace-wordmark-width);
+  height: var(--workspace-wordmark-height);
   background-color: var(--brand-wordmark-ink);
   mask: url("/brand/runway-wordmark.svg") center / contain no-repeat;
 }

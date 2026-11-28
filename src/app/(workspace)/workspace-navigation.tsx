@@ -2,7 +2,8 @@
 
 import { cva } from "class-variance-authority";
 import Link from "next/link";
-import { type RefObject, useState } from "react";
+import { type RefObject, useRef, useState } from "react";
+import { WorkspaceIcon } from "../../components/icons/workspace-icon";
 import {
   Popover,
   PopoverContent,
@@ -12,8 +13,8 @@ import {
 import { RadioGroup, RadioGroupItem } from "../../components/ui/radio-group";
 import { cn } from "../../lib/cn";
 import { creativeDestinations, projectDestinations } from "./destinations";
-import { SidebarIcon } from "./sidebar-icon";
 import { TopScrollFade } from "./top-scroll-fade";
+import { useWorkspaceScroll } from "./use-workspace-scroll";
 import { WorkspaceProductSwitcher } from "./workspace-product-switcher";
 
 type Destination =
@@ -80,7 +81,7 @@ export const navigationItemVariants = cva(
 function NavigationIcon({ name }: { name: Destination["icon"] }) {
   return (
     <span className="workspace-nav-icon inline-flex size-[var(--workspace-icon-size,1rem)] shrink-0 items-center justify-center [&_svg]:size-full">
-      <SidebarIcon name={name} />
+      <WorkspaceIcon name={name} />
     </span>
   );
 }
@@ -181,16 +182,7 @@ function WorkspaceRecents({
             title="New Chat"
             type="button"
           >
-            <svg
-              aria-hidden="true"
-              className="workspace-icon"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              viewBox="0 0 20 20"
-            >
-              <path d="M10 4v12M4 10h12" />
-            </svg>
+            <WorkspaceIcon name="plus" />
           </button>
           <Popover>
             <PopoverTrigger
@@ -201,16 +193,7 @@ function WorkspaceRecents({
               )}
               title="Filter recents"
             >
-              <svg
-                aria-hidden="true"
-                className="workspace-icon"
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                viewBox="0 0 20 20"
-              >
-                <path d="M3 5h14M6 10h8m-6 5h4" />
-              </svg>
+              <WorkspaceIcon name="filter" />
             </PopoverTrigger>
             <PopoverContent align="end" container={container}>
               <PopoverTitle className="mb-2 px-2 font-medium">
@@ -280,16 +263,7 @@ function WorkspaceStartActions({
         type="button"
       >
         <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-control bg-primary text-primary-foreground">
-          <svg
-            aria-hidden="true"
-            className="workspace-icon"
-            fill="none"
-            stroke="currentColor"
-            strokeLinecap="round"
-            viewBox="0 0 20 20"
-          >
-            <path d="M10 4v12M4 10h12" />
-          </svg>
+          <WorkspaceIcon name="plus" />
         </span>
         <NavigationLabel>New Chat</NavigationLabel>
       </button>
@@ -300,17 +274,7 @@ function WorkspaceStartActions({
             className="flex w-8 shrink-0 items-center justify-center rounded-e-[var(--workspace-nav-radius)] border-line border-s text-muted transition-colors hover:bg-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-accent focus-visible:-outline-offset-2 data-popup-open:bg-active data-popup-open:text-ink motion-reduce:transition-none"
             title="More start actions"
           >
-            <svg
-              aria-hidden="true"
-              className="workspace-icon"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              viewBox="0 0 20 20"
-            >
-              <path d="m6 8 4 4 4-4" />
-            </svg>
+            <WorkspaceIcon name="chevronDown" />
           </PopoverTrigger>
           <PopoverContent
             align="end"
@@ -325,7 +289,7 @@ function WorkspaceStartActions({
               href="/timeline"
               onClick={navigate}
             >
-              <SidebarIcon name="timeline" />
+              <WorkspaceIcon name="timeline" />
               Open sample timeline
             </Link>
             <Link
@@ -333,7 +297,7 @@ function WorkspaceStartActions({
               href="/media"
               onClick={navigate}
             >
-              <SidebarIcon name="media" />
+              <WorkspaceIcon name="media" />
               Browse assets
             </Link>
           </PopoverContent>
@@ -352,12 +316,16 @@ export function WorkspaceNavigation({
   onNavigate,
   onNewChat,
 }: WorkspaceNavigationProps) {
+  const navigation = useRef<HTMLElement>(null);
+  useWorkspaceScroll(navigation);
+
   return (
     <nav
       aria-label="Workspace"
       className="workspace-navigation flex min-w-0 flex-1 flex-col overscroll-contain scroll-pt-6 px-(--workspace-nav-padding) pb-(--workspace-nav-padding)"
       data-presentation={presentation}
       id={id}
+      ref={navigation}
     >
       <TopScrollFade surface="sidebar" />
       {!collapsed && (

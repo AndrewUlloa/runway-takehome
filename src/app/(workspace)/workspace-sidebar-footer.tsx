@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import type { ReactNode, RefObject } from "react";
+import { WorkspaceIcon } from "../../components/icons/workspace-icon";
 import {
   Popover,
   PopoverClose,
@@ -11,7 +12,6 @@ import {
   PopoverTrigger,
 } from "../../components/ui/popover";
 import { cn } from "../../lib/cn";
-import { SidebarIcon } from "./sidebar-icon";
 import { navigationItemVariants } from "./workspace-navigation";
 
 type FooterPortal = RefObject<HTMLDialogElement | null>;
@@ -75,17 +75,7 @@ function FooterDisclosure({
             detail ? "size-4" : "size-7",
           )}
         >
-          <svg
-            aria-hidden="true"
-            className="workspace-icon"
-            fill="none"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            viewBox="0 0 20 20"
-          >
-            <path d="m6 12 4-4 4 4" />
-          </svg>
+          <WorkspaceIcon className="rotate-180" name="chevronDown" />
         </span>
       </PopoverTrigger>
       <PopoverContent
@@ -133,19 +123,7 @@ export function WorkspaceSidebarFooter({
         container={container}
         name="Referral credits"
         label="Referral credits"
-        icon={
-          <svg
-            aria-hidden="true"
-            className="workspace-icon shrink-0 text-accent"
-            fill="none"
-            stroke="currentColor"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            viewBox="0 0 20 20"
-          >
-            <path d="M3 7h14v4H3z M4.5 11v6h11v-6M10 7v10m0-10H7a2 2 0 1 1 2-2l1 2Zm0 0h3a2 2 0 1 0-2-2l-1 2Z" />
-          </svg>
-        }
+        icon={<WorkspaceIcon className="text-accent" name="gift" />}
       />
       <FooterDisclosure
         collapsed={collapsed}
@@ -174,7 +152,7 @@ export function WorkspaceSidebarFooter({
                 />
               }
             >
-              <SidebarIcon name={icon} />
+              <WorkspaceIcon name={icon} />
               {label}
             </PopoverClose>
           ))}

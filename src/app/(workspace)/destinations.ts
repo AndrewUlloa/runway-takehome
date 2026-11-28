@@ -14,7 +14,3 @@ export const projectDestinations = [
   { href: "/media", title: "Assets", icon: "media" },
   { href: "/timeline", title: "Timeline", icon: "timeline" },
 ] as const;
-
-export type DestinationIcon =
-  | (typeof creativeDestinations)[number]["icon"]
-  | (typeof projectDestinations)[number]["icon"];

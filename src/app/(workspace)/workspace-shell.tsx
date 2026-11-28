@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
 } from "react";
+import { WorkspaceIcon } from "../../components/icons/workspace-icon";
 import { cn } from "../../lib/cn";
 import { readTheme, setDocumentTheme, type Theme, themeKey } from "../theme";
 
@@ -16,6 +17,7 @@ import { HomeActions } from "./home-actions";
 import { NewChatContext } from "./new-chat";
 import { PreviewBanner } from "./preview-banner";
 import { TopScrollFade } from "./top-scroll-fade";
+import { useWorkspaceScroll } from "./use-workspace-scroll";
 import { AppearanceOptions, AppearancePopover } from "./workspace-appearance";
 import {
   sidebarControlVariants,
@@ -23,7 +25,10 @@ import {
 } from "./workspace-navigation";
 import { WorkspaceSidebarFooter } from "./workspace-sidebar-footer";
 
-const menuControl = cn(sidebarControlVariants(), "workspace-sidebar-control");
+const menuControl = cn(
+  sidebarControlVariants({ variant: "subtle" }),
+  "workspace-sidebar-control hover:bg-(--sidebar-control-hover) active:bg-(--sidebar-control-pressed)",
+);
 
 function Wordmark({
   className = "",
@@ -59,6 +64,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   const [expanded, setExpanded] = useState(true);
   const mobileMenuRef = useRef<HTMLDialogElement>(null);
   const contentRef = useRef<HTMLElement>(null);
+  const pageScroll = useWorkspaceScroll(contentRef);
 
   function startChat() {
     mobileMenuRef.current?.close();
@@ -96,8 +102,12 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: Route changes reset the shared content scroller.
   useEffect(() => {
-    contentRef.current?.scrollTo(0, 0);
-  }, [pathname]);
+    if (pageScroll.current) {
+      pageScroll.current.scrollTo(0, { immediate: true });
+    } else {
+      contentRef.current?.scrollTo(0, 0);
+    }
+  }, [pageScroll, pathname]);
 
   useEffect(() => {
     try {
@@ -130,9 +140,16 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
           className="workspace-sidebar hidden min-h-0 min-w-0 shrink-0 flex-col md:flex"
           data-expanded={expanded}
         >
-          <div className="relative flex min-h-14 shrink-0 items-center justify-end px-(--workspace-nav-padding)">
+          <div
+            className={cn(
+              "relative flex min-h-14 shrink-0 items-center justify-end pt-2",
+              expanded
+                ? "pe-(--workspace-sidebar-header-end)"
+                : "pe-(--workspace-nav-padding)",
+            )}
+          >
             <Wordmark
-              className="workspace-brand-link absolute start-(--workspace-nav-padding)"
+              className="workspace-brand-link absolute start-(--workspace-sidebar-header-start)"
               inert={!expanded}
             />
             <button
@@ -144,18 +161,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
               title={expanded ? "Hide menu" : "Show menu"}
               type="button"
             >
-              <svg
-                aria-hidden="true"
-                className="workspace-icon"
-                fill="none"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                viewBox="0 0 24 24"
-              >
-                <rect height="18" rx="2" width="18" x="3" y="3" />
-                <path d="M9 3v18" />
-              </svg>
+              <WorkspaceIcon name="panelLeft" />
             </button>
           </div>
           <WorkspaceNavigation
@@ -177,21 +183,14 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
             aria-label="Open navigation menu"
             className={menuControl}
             onClick={(event) => {
+              const scroll = pageScroll.current;
+              scroll?.scrollTo(scroll.actualScroll, { immediate: true });
               event.currentTarget.focus();
               mobileMenuRef.current?.showModal();
             }}
             type="button"
           >
-            <svg
-              aria-hidden="true"
-              className="workspace-icon"
-              fill="none"
-              stroke="currentColor"
-              strokeLinecap="round"
-              viewBox="0 0 20 20"
-            >
-              <path d="M4 5h12M4 10h12M4 15h12" />
-            </svg>
+            <WorkspaceIcon name="menu" />
           </button>
           <Wordmark />
         </div>
@@ -216,16 +215,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
                 onClick={() => mobileMenuRef.current?.close()}
                 type="button"
               >
-                <svg
-                  aria-hidden="true"
-                  className="workspace-icon"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeLinecap="round"
-                  viewBox="0 0 20 20"
-                >
-                  <path d="m5 5 10 10M15 5 5 15" />
-                </svg>
+                <WorkspaceIcon name="close" />
               </button>
             </div>
             <WorkspaceNavigation
