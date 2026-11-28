@@ -140,14 +140,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
           className="workspace-sidebar hidden min-h-0 min-w-0 shrink-0 flex-col md:flex"
           data-expanded={expanded}
         >
-          <div
-            className={cn(
-              "relative flex min-h-14 shrink-0 items-center justify-end pt-2",
-              expanded
-                ? "pe-(--workspace-sidebar-header-end)"
-                : "pe-(--workspace-nav-padding)",
-            )}
-          >
+          <div className="workspace-sidebar-header relative flex min-h-14 shrink-0 items-center pt-2">
             <Wordmark
               className="workspace-brand-link absolute start-(--workspace-sidebar-header-start)"
               inert={!expanded}

@@ -56,7 +56,7 @@ function FooterDisclosure({
           "w-full text-left text-ink",
           detail
             ? "h-12 hover:bg-hover"
-            : "h-11 bg-panel ring-1 ring-line ring-inset",
+            : "h-11 gap-2.5 rounded-xl border border-line bg-panel ps-1.5 data-popup-open:bg-active",
         )}
         title={name}
         type="button"
@@ -123,7 +123,14 @@ export function WorkspaceSidebarFooter({
         container={container}
         name="Referral credits"
         label="Referral credits"
-        icon={<WorkspaceIcon className="text-accent" name="gift" />}
+        icon={
+          <span
+            aria-hidden="true"
+            className="workspace-rewards-icon inline-flex h-7 shrink-0 items-center justify-center rounded-[0.5rem] bg-accent/12 text-accent ring-1 ring-accent/25 ring-inset"
+          >
+            <WorkspaceIcon name="gift" />
+          </span>
+        }
       />
       <FooterDisclosure
         collapsed={collapsed}

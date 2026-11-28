@@ -2,7 +2,7 @@
 
 import { cva } from "class-variance-authority";
 import Link from "next/link";
-import { type RefObject, useRef, useState } from "react";
+import { type RefObject, useEffect, useRef, useState } from "react";
 import { WorkspaceIcon } from "../../components/icons/workspace-icon";
 import {
   Popover,
@@ -244,19 +244,22 @@ function WorkspaceStartActions({
 }) {
   const [open, setOpen] = useState(false);
 
+  useEffect(() => {
+    if (collapsed) setOpen(false);
+  }, [collapsed]);
+
   function navigate() {
     setOpen(false);
     onNavigate?.();
   }
 
   return (
-    <div className="mt-1 mb-4 flex shrink-0 rounded-[var(--workspace-nav-radius)] bg-panel ring-1 ring-line ring-inset">
+    <div className="workspace-start-actions mt-1 mb-4 grid shrink-0 rounded-[var(--workspace-nav-radius)] bg-panel ring-1 ring-line ring-inset">
       <button
         aria-label="New Chat"
         className={cn(
           navigationItemVariants(),
-          "flex-1 ps-1.5 text-left font-medium text-ink",
-          !collapsed && "rounded-e-none",
+          "workspace-start-primary ps-1.5 text-left font-medium text-ink",
         )}
         onClick={onNewChat}
         title="New Chat"
@@ -267,11 +270,11 @@ function WorkspaceStartActions({
         </span>
         <NavigationLabel>New Chat</NavigationLabel>
       </button>
-      {!collapsed && (
-        <Popover onOpenChange={setOpen} open={open}>
+      <div className="workspace-start-secondary min-w-0" inert={collapsed}>
+        <Popover onOpenChange={setOpen} open={open && !collapsed}>
           <PopoverTrigger
             aria-label="More start actions"
-            className="flex w-8 shrink-0 items-center justify-center rounded-e-[var(--workspace-nav-radius)] border-line border-s text-muted transition-colors hover:bg-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-accent focus-visible:-outline-offset-2 data-popup-open:bg-active data-popup-open:text-ink motion-reduce:transition-none"
+            className="flex h-full w-full shrink-0 items-center justify-center rounded-e-[var(--workspace-nav-radius)] border-line border-s text-muted transition-colors hover:bg-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-accent focus-visible:-outline-offset-2 data-popup-open:bg-active data-popup-open:text-ink motion-reduce:transition-none"
             title="More start actions"
           >
             <WorkspaceIcon name="chevronDown" />
@@ -302,7 +305,7 @@ function WorkspaceStartActions({
             </Link>
           </PopoverContent>
         </Popover>
-      )}
+      </div>
     </div>
   );
 }
@@ -328,9 +331,17 @@ export function WorkspaceNavigation({
       ref={navigation}
     >
       <TopScrollFade surface="sidebar" />
-      {!collapsed && (
-        <WorkspaceProductSwitcher onNavigate={onNavigate} pathname={pathname} />
-      )}
+      <div
+        className="workspace-sidebar-fold workspace-product-fold"
+        inert={collapsed}
+      >
+        <div className="workspace-sidebar-fold-content">
+          <WorkspaceProductSwitcher
+            onNavigate={onNavigate}
+            pathname={pathname}
+          />
+        </div>
+      </div>
       <WorkspaceStartActions
         collapsed={collapsed}
         container={container}
@@ -357,13 +368,18 @@ export function WorkspaceNavigation({
         pathname={pathname}
         title="Editor"
       />
-      {!collapsed && (
-        <WorkspaceRecents
-          container={container}
-          onNavigate={onNavigate}
-          onNewChat={onNewChat}
-        />
-      )}
+      <div
+        className="workspace-sidebar-fold workspace-recents-fold"
+        inert={collapsed}
+      >
+        <div className="workspace-sidebar-fold-content">
+          <WorkspaceRecents
+            container={container}
+            onNavigate={onNavigate}
+            onNewChat={onNewChat}
+          />
+        </div>
+      </div>
     </nav>
   );
 }

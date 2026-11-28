@@ -95,6 +95,21 @@
   --sidebar-drawer-width: 16rem;
   --sidebar-rail-duration: 250ms;
   --sidebar-rail-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --sidebar-content-enter-ease: cubic-bezier(0, 0, 0.2, 1);
+  --sidebar-content-exit-ease: cubic-bezier(0.4, 0, 1, 1);
+  --sidebar-label-enter: 140ms;
+  --sidebar-label-delay: 110ms;
+  --sidebar-label-exit: 140ms;
+  --sidebar-product-enter: 160ms;
+  --sidebar-product-delay: 60ms;
+  --sidebar-product-exit: 60ms;
+  --sidebar-wordmark-enter: 200ms;
+  --sidebar-wordmark-delay: 100ms;
+  --sidebar-wordmark-exit: 80ms;
+  --sidebar-secondary-enter: 120ms;
+  --sidebar-secondary-exit: 70ms;
+  --sidebar-toggle-dock-delay: 70ms;
+  --sidebar-content-offset: -6px;
   --sidebar-item-duration: 200ms;
   --sidebar-item-ease: cubic-bezier(0, 0, 0.2, 1);
   --sidebar-control-hover: light-dark(rgb(36 39 50 / 7%), #b3bbff11);
@@ -111,6 +126,29 @@
   }
 }
 
+.workspace-start-actions {
+  grid-template-columns: minmax(0, 1fr) 2rem;
+}
+
+.workspace-start-primary {
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.workspace-start-secondary {
+  overflow: clip;
+}
+
+.workspace-rewards-icon {
+  inline-size: 1.75rem;
+}
+
+@property --sidebar-header-inset {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 12px;
+}
+
 @variant md {
   .workspace-sidebar {
     width: var(--sidebar-open-width);
@@ -122,17 +160,128 @@
     width: var(--sidebar-closed-width);
   }
 
-  .workspace-nav-label,
-  .workspace-brand-link {
+  .workspace-sidebar-header {
+    --sidebar-header-inset: var(--workspace-sidebar-header-end);
+    justify-content: flex-end;
+    padding-inline: var(--sidebar-header-inset);
     transition:
-      opacity var(--sidebar-control-duration) var(--sidebar-control-ease),
-      visibility var(--sidebar-control-duration);
+      --sidebar-header-inset var(--sidebar-rail-duration)
+      var(--sidebar-rail-ease),
+      justify-content 0s allow-discrete;
+  }
+
+  .workspace-sidebar[data-expanded="false"] .workspace-sidebar-header {
+    --sidebar-header-inset: var(--workspace-nav-padding);
+    justify-content: center;
+    transition-delay: 0s, var(--sidebar-toggle-dock-delay);
+  }
+
+  .workspace-sidebar .workspace-nav-label,
+  .workspace-sidebar .workspace-brand-link,
+  .workspace-sidebar .workspace-start-secondary,
+  .workspace-sidebar .workspace-sidebar-fold-content {
+    --layer-enter: var(--sidebar-label-enter);
+    --layer-delay: var(--sidebar-label-delay);
+    --layer-exit: var(--sidebar-label-exit);
+    --layer-offset: var(--sidebar-content-offset);
+    --layer-enter-ease: var(--sidebar-content-enter-ease);
+    --layer-exit-ease: var(--sidebar-content-exit-ease);
+  }
+
+  .workspace-sidebar .workspace-brand-link {
+    --layer-enter: var(--sidebar-wordmark-enter);
+    --layer-delay: var(--sidebar-wordmark-delay);
+    --layer-exit: var(--sidebar-wordmark-exit);
+    --layer-enter-ease: var(--sidebar-rail-ease);
+    --layer-exit-ease: var(--sidebar-rail-ease);
+  }
+
+  .workspace-sidebar .workspace-start-secondary {
+    --layer-enter: var(--sidebar-secondary-enter);
+    --layer-delay: var(--sidebar-rail-duration);
+    --layer-exit: var(--sidebar-secondary-exit);
+    --layer-offset: 0px;
+    --layer-enter-ease: ease;
+  }
+
+  .workspace-sidebar .workspace-sidebar-fold-content {
+    display: flow-root;
+    min-block-size: 0;
+    min-inline-size: 0;
+    overflow: clip;
+  }
+
+  .workspace-sidebar .workspace-product-fold > .workspace-sidebar-fold-content {
+    --layer-enter: var(--sidebar-product-enter);
+    --layer-delay: var(--sidebar-product-delay);
+    --layer-exit: var(--sidebar-product-exit);
+    --layer-offset: 0px;
+  }
+
+  .workspace-sidebar
+    :is(
+      .workspace-nav-label,
+      .workspace-brand-link,
+      .workspace-start-secondary,
+      .workspace-sidebar-fold-content
+    ) {
+    opacity: 1;
+    translate: 0;
+    transition:
+      opacity var(--layer-enter) var(--layer-enter-ease) var(--layer-delay),
+      translate var(--layer-enter) var(--layer-enter-ease) var(--layer-delay),
+      visibility 0s;
   }
 
   .workspace-sidebar[data-expanded="false"]
-    :is(.workspace-nav-label, .workspace-brand-link) {
+    :is(
+      .workspace-nav-label,
+      .workspace-brand-link,
+      .workspace-start-secondary,
+      .workspace-sidebar-fold-content
+    ) {
     opacity: 0;
+    translate: var(--layer-offset) 0;
     visibility: hidden;
+    transition:
+      opacity var(--layer-exit) var(--layer-exit-ease),
+      translate var(--layer-exit) var(--layer-exit-ease),
+      visibility 0s var(--layer-exit);
+  }
+
+  .workspace-sidebar .workspace-sidebar-fold {
+    display: grid;
+    flex: none;
+    grid-template-rows: 1fr;
+    transition: grid-template-rows var(--sidebar-rail-duration)
+      var(--sidebar-rail-ease);
+  }
+
+  .workspace-sidebar[data-expanded="false"] .workspace-sidebar-fold {
+    grid-template-rows: 0fr;
+  }
+
+  .workspace-sidebar .workspace-rewards-icon {
+    transition: inline-size var(--sidebar-rail-duration)
+      var(--sidebar-rail-ease);
+  }
+
+  .workspace-sidebar[data-expanded="false"] .workspace-rewards-icon {
+    inline-size: var(--workspace-icon-size);
+  }
+
+  .workspace-sidebar .workspace-start-actions {
+    transition: grid-template-columns var(--sidebar-rail-duration)
+      var(--sidebar-rail-ease);
+  }
+
+  .workspace-sidebar[data-expanded="false"] .workspace-start-actions {
+    grid-template-columns: minmax(0, 1fr) 0px;
+  }
+
+  .workspace-sidebar[data-expanded="false"] .workspace-start-primary {
+    border-start-end-radius: var(--workspace-nav-radius);
+    border-end-end-radius: var(--workspace-nav-radius);
   }
 }
 
@@ -199,6 +348,18 @@
 @media (prefers-reduced-motion: reduce) {
   :root {
     --sidebar-rail-duration: 0ms;
+    --sidebar-label-enter: 0ms;
+    --sidebar-label-delay: 0ms;
+    --sidebar-label-exit: 0ms;
+    --sidebar-product-enter: 0ms;
+    --sidebar-product-delay: 0ms;
+    --sidebar-product-exit: 0ms;
+    --sidebar-wordmark-enter: 0ms;
+    --sidebar-wordmark-delay: 0ms;
+    --sidebar-wordmark-exit: 0ms;
+    --sidebar-secondary-enter: 0ms;
+    --sidebar-secondary-exit: 0ms;
+    --sidebar-toggle-dock-delay: 0ms;
     --sidebar-item-duration: 0ms;
     --sidebar-control-duration: 0ms;
     --sidebar-drawer-duration: 0ms;
