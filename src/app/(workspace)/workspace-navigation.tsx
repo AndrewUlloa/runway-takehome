@@ -17,6 +17,7 @@ type WorkspaceNavigationProps = {
   pathname: string;
   presentation?: NavigationPresentation;
   onNavigate?: () => void;
+  onNewChat: () => void;
 };
 
 const navigationGroups = [
@@ -139,6 +140,7 @@ export function WorkspaceNavigation({
   pathname,
   presentation = "sidebar",
   onNavigate,
+  onNewChat,
 }: WorkspaceNavigationProps) {
   return (
     <nav
@@ -147,6 +149,28 @@ export function WorkspaceNavigation({
       data-presentation={presentation}
       id={id}
     >
+      <button
+        aria-label="New Chat"
+        className={cn(
+          navigationItemVariants(),
+          "w-full border border-line bg-panel text-left font-medium text-ink",
+        )}
+        onClick={onNewChat}
+        title="New Chat"
+        type="button"
+      >
+        <svg
+          aria-hidden="true"
+          className="workspace-icon shrink-0 text-accent"
+          fill="none"
+          stroke="currentColor"
+          strokeLinecap="round"
+          viewBox="0 0 20 20"
+        >
+          <path d="M10 4v12M4 10h12" />
+        </svg>
+        <span className="workspace-nav-label">New Chat</span>
+      </button>
       {navigationGroups.map((group) => (
         <NavigationGroup
           items={group.items}

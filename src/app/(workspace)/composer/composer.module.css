@@ -1,0 +1,97 @@
+.root {
+  width: 100%;
+  max-width: 52rem;
+  margin-inline: auto;
+  isolation: isolate;
+}
+.railShell {
+  display: grid;
+  grid-template-rows: 1fr;
+  margin-bottom: -0.75rem;
+  transition:
+    grid-template-rows 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    margin-bottom 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    visibility 0s 250ms;
+}
+.railShell[data-visible="false"] {
+  visibility: hidden;
+  grid-template-rows: 0fr;
+  margin-bottom: 0;
+}
+.railClip {
+  min-height: 0;
+  overflow: hidden;
+}
+.rail {
+  margin-inline: 0.75rem;
+  padding: 0.75rem 0.75rem 1.5rem;
+  border: 1px solid var(--border-default);
+  border-radius: 0.75rem 0.75rem 0 0;
+  background: var(--surface-active);
+  transition:
+    transform 250ms cubic-bezier(0.4, 0, 0.2, 1),
+    opacity 180ms ease-out;
+}
+.railShell[data-visible="false"] .rail {
+  transform: translateY(100%);
+  opacity: 0;
+}
+.surface {
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  border: 1px solid var(--border-default);
+  border-radius: 1rem;
+  background: var(--surface-panel);
+  padding: 1rem;
+  box-shadow: 0 3px 12px light-dark(rgb(29 35 24 / 5%), rgb(0 0 0 / 15%));
+}
+.prompt {
+  display: block;
+  width: 100%;
+  min-height: 6rem;
+  max-height: 15rem;
+  field-sizing: content;
+  resize: vertical;
+  background: transparent;
+  padding: 0.5rem;
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  line-height: 1.5;
+  border-radius: var(--radius-control);
+}
+.prompt::placeholder {
+  color: var(--text-muted);
+}
+.suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-block: 1rem;
+}
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  border-top: 1px solid var(--border-default);
+  padding-top: 0.75rem;
+}
+@media (min-width: 640px) {
+  .surface {
+    padding: 1.25rem;
+  }
+  .rail {
+    margin-inline: 1.25rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .railShell,
+  .rail {
+    transition: none;
+  }
+  .railShell[data-visible="false"] .rail {
+    transform: none;
+  }
+}

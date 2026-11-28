@@ -1,12 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { cn } from "../../lib/cn";
 import { readTheme, setDocumentTheme, themeKey, themeOptions } from "../theme";
 
 import { HomeActions } from "./home-actions";
+import { NewChatContext } from "./new-chat";
 import { PreviewBanner } from "./preview-banner";
 import {
   sidebarControlVariants,
@@ -42,10 +49,29 @@ function Wordmark({
 
 export function WorkspaceShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const router = useRouter();
+  const [draft, setDraft] = useState(0);
+  const pendingPromptFocus = useRef(false);
   const [theme, setTheme] = useState<(typeof themeOptions)[number]>("system");
   const [expanded, setExpanded] = useState(true);
   const mobileMenuRef = useRef<HTMLDialogElement>(null);
   const contentRef = useRef<HTMLElement>(null);
+
+  function startChat() {
+    mobileMenuRef.current?.close();
+    pendingPromptFocus.current = true;
+    setDraft((current) => current + 1);
+    if (pathname !== "/") {
+      router.push("/");
+    }
+  }
+
+  const focusPrompt = useCallback((prompt: HTMLTextAreaElement) => {
+    if (pendingPromptFocus.current) {
+      pendingPromptFocus.current = false;
+      prompt.focus();
+    }
+  }, []);
 
   useEffect(() => {
     const breakpoint = getComputedStyle(document.documentElement)
@@ -145,7 +171,11 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
               </svg>
             </button>
           </div>
-          <WorkspaceNavigation id="workspace-navigation" pathname={pathname} />
+          <WorkspaceNavigation
+            id="workspace-navigation"
+            onNewChat={startChat}
+            pathname={pathname}
+          />
         </aside>
 
         <div className="flex min-h-11 shrink-0 items-center gap-3 px-2 md:hidden">
@@ -205,6 +235,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
             </div>
             <WorkspaceNavigation
               onNavigate={() => mobileMenuRef.current?.close()}
+              onNewChat={startChat}
               pathname={pathname}
               presentation="drawer"
             />
@@ -232,7 +263,9 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
             id="workspace-content"
             ref={contentRef}
           >
-            {children}
+            <NewChatContext.Provider value={{ draft, focusPrompt }}>
+              {children}
+            </NewChatContext.Provider>
           </main>
         </div>
       </div>
