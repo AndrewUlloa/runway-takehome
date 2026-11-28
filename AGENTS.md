@@ -12,6 +12,8 @@ This is Andrew Ulloa's independent take-home for Runway's Prototype Researcher r
 
 ## Orchestration
 
+The project config sets the requested defaults for new Codex sessions in this repository.
+
 - One Codex coordinator owns scope, integration, final interaction review and commits. Use GPT-6.1 Sol xhigh for coordination and ambiguous research. Use GPT-6.1 Sol high for bounded implementation or review. Use GPT-6 Luna high for mechanical chores only.
 - Use native Codex agents when independent work can proceed alongside the coordinator. Give each worker a single outcome, clear file ownership, constraints and expected checks. Use isolated branches or worktrees for parallel writers with shared surfaces.
 - Workers return evidence to the coordinator. The coordinator integrates completed work, runs local gates and verifies the user-facing experience before handoff.

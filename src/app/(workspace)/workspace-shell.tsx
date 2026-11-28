@@ -5,11 +5,13 @@ import { usePathname } from "next/navigation";
 import { type ReactNode, useEffect, useState } from "react";
 import { readTheme, setDocumentTheme, themeKey, themeOptions } from "../theme";
 
-const destinations = [
-  { href: "/", title: "Home" },
-  { href: "/timeline", title: "Timeline" },
-  { href: "/media", title: "Media" },
-] as const;
+import { creativeDestinations, projectDestinations } from "./destinations";
+import { SidebarIcon } from "./sidebar-icon";
+
+const navigationGroups = [
+  { title: "Creative", items: creativeDestinations },
+  { title: "Project", items: projectDestinations },
+];
 
 export function WorkspaceShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -48,18 +50,29 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
         </div>
         <nav
           aria-label="Workspace"
-          className={`flex gap-1 overflow-x-auto px-3 pb-3 lg:flex-col ${expanded ? "" : "lg:hidden"}`}
+          className={`flex flex-col gap-2 px-3 pb-3 lg:gap-5 ${expanded ? "" : "lg:hidden"}`}
           id="workspace-navigation"
         >
-          {destinations.map(({ href, title }) => (
-            <Link
-              aria-current={pathname === href ? "page" : undefined}
-              className="rounded-control px-3 py-2 text-sm text-muted hover:bg-hover hover:text-ink aria-[current=page]:bg-active aria-[current=page]:font-semibold aria-[current=page]:text-ink"
-              href={href}
-              key={href}
-            >
-              {title}
-            </Link>
+          {navigationGroups.map((group) => (
+            <div className="flex min-w-0 flex-col gap-1" key={group.title}>
+              <p className="hidden px-3 py-1 text-xs font-medium text-muted lg:block">
+                {group.title}
+              </p>
+              <ul className="flex gap-1 overflow-x-auto lg:flex-col">
+                {group.items.map(({ href, title, icon }) => (
+                  <li key={href}>
+                    <Link
+                      aria-current={pathname === href ? "page" : undefined}
+                      className="flex items-center gap-2.5 whitespace-nowrap rounded-control px-3 py-2 text-sm text-muted hover:bg-hover hover:text-ink aria-[current=page]:bg-active aria-[current=page]:font-semibold aria-[current=page]:text-ink"
+                      href={href}
+                    >
+                      <SidebarIcon name={icon} />
+                      {title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
         </nav>
       </aside>

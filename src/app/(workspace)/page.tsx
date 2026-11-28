@@ -17,6 +17,7 @@ export default function Home() {
             alt=""
             className="object-cover"
             fill
+            loading="eager"
             sizes="(min-width: 448px) 448px, 100vw"
             src={cover.image}
             unoptimized

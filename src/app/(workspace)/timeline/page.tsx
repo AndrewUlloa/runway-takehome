@@ -87,6 +87,7 @@ export default function Editor() {
                 <Image
                   fill
                   alt={active.shot.name}
+                  loading="eager"
                   className="object-cover"
                   sizes="(min-width: 1280px) 54rem, 100vw"
                   src={active.shot.image}

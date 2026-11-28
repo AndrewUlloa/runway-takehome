@@ -2,7 +2,7 @@
 
 ## Application structure
 
-The supplied Runway app screenshot shows stable navigation on the left and a page viewport on the right. Cutroom uses a shared workspace layout for Home, Timeline and Media, with a desktop sidebar and compact navigation below `lg`. The local workspace opens directly onto the project list. [Runway app](https://app.runwayml.com/)
+The supplied Runway app screenshot shows stable navigation on the left and a page viewport on the right. Cutroom uses a shared workspace layout with the reference sidebar destinations and original SVG icons. Timeline and Media sit in a project navigation group. Below `lg`, the Creative destinations scroll horizontally and the project navigation has its own row. The local workspace opens directly onto the project list. [Runway app](https://app.runwayml.com/)
 
 ## Public site source
 
