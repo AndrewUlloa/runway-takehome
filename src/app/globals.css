@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: var(--surface-canvas);
+  --color-panel: var(--surface-panel);
+  --color-hover: var(--surface-hover);
+  --color-active: var(--surface-active);
+  --color-line: var(--border-default);
+  --color-muted: var(--text-muted);
+  --color-ink: var(--text-primary);
+  --color-accent: var(--text-accent);
+}
+
+@theme {
+  --radius-control: 0.375rem;
+  --ease-editor: cubic-bezier(0, 0, 0.2, 1);
+  --font-sans: Arial, Helvetica, sans-serif;
+}
+
+:root {
+  color-scheme: light dark;
+  --surface-canvas: light-dark(#f5f5f0, #101112);
+  --surface-panel: light-dark(#fff, #191b1d);
+  --surface-hover: light-dark(#eceee7, #25282c);
+  --surface-active: light-dark(#e2ebd8, #303c2b);
+  --border-default: light-dark(#d4d7ce, #36393e);
+  --text-muted: light-dark(#555950, #a4a8b1);
+  --text-primary: light-dark(#1a1d18, #f5f6f7);
+  --text-accent: light-dark(#355620, #b9f578);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--surface-canvas);
+  color: var(--text-primary);
+}
+
+:focus-visible {
+  outline: 2px solid var(--text-accent);
+  outline-offset: 3px;
+}
