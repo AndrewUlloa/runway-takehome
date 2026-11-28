@@ -3,61 +3,34 @@
 import { type FormEvent, useEffect, useId, useRef, useState } from "react";
 import { cn } from "../../../lib/cn";
 import { AccountRail } from "./account-rail";
+import { AddToPrompt } from "./add-to-prompt";
 import styles from "./composer.module.css";
-import { ComposerSettings } from "./composer-settings";
+import { ComposerModel, ComposerSettings } from "./composer-settings";
 import { DemoResponse, type DemoResult } from "./demo-response";
+import { Dictation } from "./dictation";
 import { ComposerIcon } from "./icons";
 import { type MediaReference, MediaReferences } from "./media-references";
+import { PromptSuggestions } from "./prompt-suggestions";
 import { SketchPad } from "./sketch-pad";
 import { composerButton } from "./variants";
-
-const suggestionSets = [
-  ["Carry the motion through", "Explore a new setting", "Build a short scene"],
-  [
-    "Match the light between shots",
-    "Find a quieter ending",
-    "Storyboard an opening",
-  ],
-  ["Follow the subject", "Make the cut feel seamless", "Try a wider view"],
-] as const;
-const prompts: Record<string, string> = {
-  "Carry the motion through":
-    "Carry the truck’s motion through the cut, keeping its direction and speed consistent.",
-  "Explore a new setting":
-    "Explore a forest setting for this scene, keeping the subject and camera movement.",
-  "Build a short scene":
-    "Build a short scene around a truck moving through an unexpected landscape.",
-  "Match the light between shots":
-    "Match the warm afternoon light across these shots.",
-  "Find a quieter ending":
-    "Find a quieter ending that holds on the landscape after the truck leaves.",
-  "Storyboard an opening":
-    "Storyboard an opening that introduces the landscape before revealing the truck.",
-  "Follow the subject":
-    "Follow the truck with a slow tracking shot, preserving its movement.",
-  "Make the cut feel seamless":
-    "Make this cut feel seamless by carrying the subject’s motion into the next shot.",
-  "Try a wider view":
-    "Try a wider view that shows more of the landscape around the truck.",
-};
 
 export default function HomeComposer() {
   const id = useId();
   const [prompt, setPrompt] = useState("");
-  const [suggestionSet, setSuggestionSet] = useState(0);
   const [references, setReferences] = useState<MediaReference[]>([]);
   const [feedback, setFeedback] = useState("");
-  const [panel, setPanel] = useState<"add" | "settings" | "sketch" | null>(
-    null,
-  );
+  const [sketchOpen, setSketchOpen] = useState(false);
+  const [railVisible, setRailVisible] = useState(true);
+  const [draggingFiles, setDraggingFiles] = useState(false);
+  const [model, setModel] = useState("Auto");
   const [mode, setMode] = useState("Ask");
   const [quality, setQuality] = useState("Quality");
   const [result, setResult] = useState<DemoResult | null>(null);
   const promptRef = useRef<HTMLTextAreaElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
   const sketchButtonRef = useRef<HTMLButtonElement>(null);
-  const addRef = useRef<HTMLButtonElement>(null);
-  const settingsRef = useRef<HTMLButtonElement>(null);
+  const dragDepth = useRef(0);
+  const atReferenceLimit = references.length >= 4;
   const ownedUrls = useRef(new Set<string>());
   const sequence = useRef(0);
 
@@ -68,11 +41,22 @@ export default function HomeComposer() {
     };
   }, []);
 
-  function closePanel() {
-    if (panel === "sketch") sketchButtonRef.current?.focus();
-    if (panel === "add") addRef.current?.focus();
-    if (panel === "settings") settingsRef.current?.focus();
-    setPanel(null);
+  function closeSketch() {
+    setSketchOpen(false);
+    sketchButtonRef.current?.focus({ preventScroll: true });
+  }
+
+  function addSample() {
+    if (atReferenceLimit) return;
+    const sample: MediaReference = {
+      id: `reference-${++sequence.current}`,
+      name: "Sample sequence still",
+      url: "/stills/moss.webp",
+      kind: "image",
+      detail: "Prepared demo media",
+    };
+    setReferences((current) => [...current, sample]);
+    setFeedback("Sample sequence still attached.");
   }
 
   function addFiles(files: FileList | null) {
@@ -118,8 +102,8 @@ export default function HomeComposer() {
         .filter(Boolean)
         .join(" "),
     );
-    setPanel(null);
-    promptRef.current?.focus();
+    if (next.length) setSketchOpen(false);
+    promptRef.current?.focus({ preventScroll: true });
   }
 
   function removeReference(referenceId: string) {
@@ -139,10 +123,11 @@ export default function HomeComposer() {
       promptRef.current?.focus();
       return;
     }
-    setPanel(null);
+    setSketchOpen(false);
     setResult({
       prompt: prompt.trim(),
       mode,
+      model,
       quality,
       references: references.length,
     });
@@ -153,20 +138,52 @@ export default function HomeComposer() {
 
   return (
     <section aria-label="Creative composer" className={styles.root}>
-      <AccountRail onDismiss={() => promptRef.current?.focus()} />
+      <AccountRail
+        onDismiss={() => {
+          promptRef.current?.focus({ preventScroll: true });
+          setRailVisible(false);
+          setFeedback("Account invitation dismissed.");
+        }}
+        visible={railVisible}
+      />
       <form
         className={styles.surface}
+        data-dragging={draggingFiles || undefined}
+        onDragEnter={(event) => {
+          if (!event.dataTransfer.types.includes("Files")) return;
+          event.preventDefault();
+          dragDepth.current += 1;
+          setDraggingFiles(true);
+        }}
+        onDragLeave={() => {
+          if (!dragDepth.current) return;
+          dragDepth.current -= 1;
+          if (!dragDepth.current) setDraggingFiles(false);
+        }}
+        onDragOver={(event) => {
+          if (!event.dataTransfer.types.includes("Files")) return;
+          event.preventDefault();
+          event.dataTransfer.dropEffect = atReferenceLimit ? "none" : "copy";
+        }}
+        onDrop={(event) => {
+          if (!event.dataTransfer.types.includes("Files")) return;
+          event.preventDefault();
+          dragDepth.current = 0;
+          setDraggingFiles(false);
+          addFiles(event.dataTransfer.files);
+        }}
         onSubmit={submit}
         onKeyDown={(event) => {
-          if (event.key === "Escape" && panel) {
+          if (event.key === "Escape" && sketchOpen && !event.defaultPrevented) {
             event.preventDefault();
-            closePanel();
+            closeSketch();
           }
         }}
       >
         <div className="mb-4 flex flex-wrap items-center gap-2">
           <button
             className={composerButton({ intent: "outline" })}
+            disabled={atReferenceLimit}
             onClick={() => fileRef.current?.click()}
             type="button"
           >
@@ -175,9 +192,10 @@ export default function HomeComposer() {
           </button>
           <button
             aria-controls={`${id}-sketch`}
-            aria-expanded={panel === "sketch"}
+            aria-expanded={sketchOpen}
             className={composerButton({ intent: "outline" })}
-            onClick={() => setPanel(panel === "sketch" ? null : "sketch")}
+            disabled={atReferenceLimit && !sketchOpen}
+            onClick={() => setSketchOpen(!sketchOpen)}
             ref={sketchButtonRef}
             type="button"
           >
@@ -212,30 +230,30 @@ export default function HomeComposer() {
           type="file"
         />
         <MediaReferences items={references} onRemove={removeReference} />
-        {panel === "sketch" && (
+        {sketchOpen && (
           <div className="mb-4" id={`${id}-sketch`}>
             <SketchPad
-              onCancel={closePanel}
+              onCancel={closeSketch}
               onSave={(url) => {
                 if (references.length >= 4) {
                   setFeedback(
                     "Use up to four references. Remove one before adding a sketch.",
                   );
-                  closePanel();
+                  closeSketch();
                   return;
                 }
-                setReferences((current) => [
-                  ...current,
-                  {
-                    id: `reference-${++sequence.current}`,
-                    name: `Sketch ${sequence.current}`,
-                    url,
-                    kind: "image",
-                    detail: "Local sketch",
-                  },
-                ]);
+                const number = ++sequence.current;
+                const sketch: MediaReference = {
+                  id: `reference-${number}`,
+                  name: `Sketch ${number}`,
+                  url,
+                  kind: "image",
+                  detail: "Local sketch",
+                };
+                setReferences((current) => [...current, sketch]);
                 setFeedback("Sketch attached. Kept in this browser.");
-                closePanel();
+                setSketchOpen(false);
+                promptRef.current?.focus({ preventScroll: true });
               }}
             />
           </div>
@@ -259,72 +277,61 @@ export default function HomeComposer() {
               event.currentTarget.form?.requestSubmit();
             }
           }}
+          onPaste={(event) => {
+            if (!event.clipboardData.files.length) return;
+            if (!event.clipboardData.getData("text/plain"))
+              event.preventDefault();
+            addFiles(event.clipboardData.files);
+          }}
           placeholder="Describe an image, a video, or the cut you want to change…"
           ref={promptRef}
           rows={3}
           value={prompt}
         />
-        <fieldset
-          aria-label="Prompt suggestions"
-          className={styles.suggestions}
-        >
-          {suggestionSets[suggestionSet].map((suggestion) => (
-            <button
-              className={cn(
-                composerButton({ intent: "outline" }),
-                "min-h-8 rounded-full px-3 font-normal",
-              )}
-              key={suggestion}
-              onClick={() => {
-                setPrompt(prompts[suggestion]);
-                setFeedback(`Suggestion selected: ${suggestion}.`);
-                promptRef.current?.focus();
-              }}
-              type="button"
-            >
-              {suggestion}
-            </button>
-          ))}
-          <button
-            aria-label="Refresh prompt suggestions"
-            className={composerButton({ icon: true })}
-            onClick={() => {
-              setSuggestionSet(
-                (current) => (current + 1) % suggestionSets.length,
-              );
-              setFeedback("New prompt suggestions ready.");
-            }}
-            type="button"
-          >
-            <ComposerIcon name="refresh" />
-          </button>
-        </fieldset>
+        <PromptSuggestions
+          hidden={Boolean(prompt) || sketchOpen}
+          onRefresh={() => setFeedback("New prompt suggestions ready.")}
+          onSelect={(suggestion, text) => {
+            setPrompt(text);
+            setFeedback(`Suggestion selected: ${suggestion}.`);
+            promptRef.current?.focus({ preventScroll: true });
+          }}
+        />
         <div className={styles.toolbar}>
-          <button
-            aria-controls={`${id}-add`}
-            aria-expanded={panel === "add"}
-            aria-label="Add to prompt"
-            className={composerButton({ icon: true })}
-            onClick={() => setPanel(panel === "add" ? null : "add")}
-            ref={addRef}
-            type="button"
-          >
-            <ComposerIcon name="plus" />
-          </button>
-          <div className="ml-auto flex min-w-0 items-center gap-2">
-            <button
-              aria-controls={`${id}-settings`}
-              aria-expanded={panel === "settings"}
-              className={composerButton()}
-              onClick={() => setPanel(panel === "settings" ? null : "settings")}
-              ref={settingsRef}
-              type="button"
-            >
-              <ComposerIcon name="settings" />
-              <span>
-                {mode} <span className="text-muted">· {quality}</span>
-              </span>
-            </button>
+          <div className={styles.toolbarGroup}>
+            <AddToPrompt
+              atLimit={atReferenceLimit}
+              onAttach={() => fileRef.current?.click()}
+              onRestoreRail={
+                railVisible
+                  ? undefined
+                  : () => {
+                      setRailVisible(true);
+                      setFeedback("Account invitation restored.");
+                    }
+              }
+              onSample={addSample}
+            />
+            <ComposerModel model={model} onModelChange={setModel} />
+          </div>
+          <div className={styles.toolbarGroup}>
+            <ComposerSettings
+              mode={mode}
+              onModeChange={setMode}
+              onQualityChange={setQuality}
+              quality={quality}
+            />
+            <Dictation
+              onStatus={setFeedback}
+              onTranscript={(transcript) => {
+                setPrompt((draft) =>
+                  `${draft.trimEnd()}${draft.trim() ? " " : ""}${transcript}`.slice(
+                    0,
+                    4000,
+                  ),
+                );
+              }}
+            />
             <button
               aria-label="Send prompt"
               className={composerButton({ intent: "accent", icon: true })}
@@ -335,59 +342,6 @@ export default function HomeComposer() {
             </button>
           </div>
         </div>
-        {panel === "add" && (
-          <section
-            aria-label="Add to prompt"
-            className="mt-3 flex flex-wrap gap-2 rounded-control border border-line bg-canvas p-3"
-            id={`${id}-add`}
-          >
-            <button
-              className={composerButton({ intent: "outline" })}
-              onClick={() => fileRef.current?.click()}
-              type="button"
-            >
-              Add image or video
-            </button>
-            <button
-              className={composerButton({ intent: "outline" })}
-              disabled={references.length >= 4}
-              onClick={() => {
-                setReferences((current) => [
-                  ...current,
-                  {
-                    id: `reference-${++sequence.current}`,
-                    name: "Sample sequence still",
-                    url: "/stills/moss.webp",
-                    kind: "image",
-                    detail: "Prepared demo media",
-                  },
-                ]);
-                setFeedback("Sample sequence still attached.");
-                closePanel();
-              }}
-              type="button"
-            >
-              Use sample reference
-            </button>
-            <button
-              className={composerButton()}
-              onClick={closePanel}
-              type="button"
-            >
-              Cancel
-            </button>
-          </section>
-        )}
-        {panel === "settings" && (
-          <ComposerSettings
-            id={`${id}-settings`}
-            mode={mode}
-            quality={quality}
-            onModeChange={setMode}
-            onQualityChange={setQuality}
-            onDone={closePanel}
-          />
-        )}
       </form>
       <div className="px-1 pt-3 text-xs leading-relaxed text-muted">
         <p id={`${id}-demo`}>

@@ -1,19 +1,27 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useState } from "react";
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverDescription,
+  PopoverTitle,
+  PopoverTrigger,
+} from "../../../components/ui/popover";
 import styles from "./composer.module.css";
 import { ComposerIcon } from "./icons";
 import { composerButton } from "./variants";
 
-export function AccountRail({ onDismiss }: { onDismiss: () => void }) {
-  const [visible, setVisible] = useState(true);
-  const [choosing, setChoosing] = useState(false);
+export function AccountRail({
+  visible,
+  onDismiss,
+}: {
+  visible: boolean;
+  onDismiss: () => void;
+}) {
+  const [open, setOpen] = useState(false);
   const [account, setAccount] = useState("");
-  const actionRef = useRef<HTMLButtonElement>(null);
-  const closeChooser = () => {
-    setChoosing(false);
-    actionRef.current?.focus();
-  };
 
   return (
     <div
@@ -21,93 +29,61 @@ export function AccountRail({ onDismiss }: { onDismiss: () => void }) {
       className={styles.railShell}
       data-visible={visible}
       inert={!visible}
-      onKeyDown={(event) => {
-        if (event.key === "Escape" && choosing) {
-          event.preventDefault();
-          closeChooser();
-        }
-      }}
     >
       <div className={styles.railClip}>
         <aside aria-label="Creative account invitation" className={styles.rail}>
-          <div className="flex min-w-0 items-center gap-2">
-            <button
-              aria-controls="composer-account-options"
-              aria-expanded={choosing}
-              className="flex min-w-0 flex-1 items-center gap-3 rounded-control p-1 text-left text-sm"
-              onClick={() => setChoosing(!choosing)}
-              ref={actionRef}
-              type="button"
-            >
-              <span
-                aria-hidden="true"
-                className="flex size-8 shrink-0 items-center justify-center rounded-control border border-line bg-panel text-accent"
-              >
+          <Popover open={visible && open} onOpenChange={setOpen}>
+            <PopoverTrigger className={styles.railAction}>
+              <span aria-hidden="true" className={styles.railIcon}>
                 <ComposerIcon name="image" />
               </span>
               <span className="min-w-0">
                 <span className="block font-medium">
-                  {account || "Bring your references together"}
+                  {account || "Connect an account"}
                 </span>
                 <span className="block text-xs text-muted">
                   {account
-                    ? "Selected for this local demo"
-                    : "Connect a creative account · local demo"}
+                    ? "Demo account selected"
+                    : "Choose a sample workspace for your references"}
                 </span>
               </span>
-            </button>
-            <button
-              aria-label="Dismiss account invitation"
-              className={composerButton({ icon: true })}
-              onClick={() => {
-                onDismiss();
-                setChoosing(false);
-                setVisible(false);
-              }}
-              type="button"
+            </PopoverTrigger>
+            <PopoverContent
+              align="start"
+              className="grid w-64 gap-2"
+              side="bottom"
             >
-              <ComposerIcon name="close" />
-            </button>
-          </div>
-          {choosing && (
-            <section
-              aria-label="Choose a demo account"
-              className="mt-3 rounded-control border border-line bg-panel p-3"
-              id="composer-account-options"
-              onKeyDown={(event) => {
-                if (event.key === "Escape") {
-                  event.preventDefault();
-                  closeChooser();
-                }
-              }}
-            >
-              <p className="mb-3 text-xs text-muted">
-                Choose a sample account. This only changes the local preview.
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {["Demo studio", "Demo ad account"].map((name) => (
-                  <button
-                    className={composerButton({ intent: "outline" })}
-                    key={name}
-                    onClick={() => {
-                      setAccount(name);
-                      closeChooser();
-                    }}
-                    type="button"
-                  >
-                    {name}
-                  </button>
-                ))}
-                <button
-                  className={composerButton()}
-                  onClick={closeChooser}
-                  type="button"
+              <PopoverTitle className="font-medium">
+                Connect an account
+              </PopoverTitle>
+              <PopoverDescription className="text-xs text-muted">
+                Select a sample account for this local demo.
+              </PopoverDescription>
+              {["Demo studio", "Demo ad account"].map((name) => (
+                <PopoverClose
+                  className={composerButton({
+                    intent: account === name ? "accent" : "outline",
+                  })}
+                  key={name}
+                  onClick={() => setAccount(name)}
                 >
-                  Cancel
-                </button>
-              </div>
-            </section>
-          )}
+                  {name}
+                </PopoverClose>
+              ))}
+              <PopoverClose className={composerButton()}>Cancel</PopoverClose>
+            </PopoverContent>
+          </Popover>
+          <button
+            aria-label="Dismiss account invitation"
+            className={composerButton({ icon: true })}
+            onClick={() => {
+              setOpen(false);
+              onDismiss();
+            }}
+            type="button"
+          >
+            <ComposerIcon name="close" />
+          </button>
         </aside>
       </div>
     </div>

@@ -1,75 +1,134 @@
 "use client";
+
+import { ChevronDown } from "lucide-react";
+import { useId } from "react";
+import {
+  Popover,
+  PopoverClose,
+  PopoverContent,
+  PopoverTitle,
+  PopoverTrigger,
+} from "../../../components/ui/popover";
 import { RadioGroup, RadioGroupItem } from "../../../components/ui/radio-group";
 import { cn } from "../../../lib/cn";
+import { ComposerIcon } from "./icons";
 import { composerButton } from "./variants";
 
+function SettingOptions({
+  label,
+  options,
+  selected,
+  onChange,
+}: {
+  label: string;
+  options: readonly string[];
+  selected: string;
+  onChange: (value: string) => void;
+}) {
+  const labelId = useId();
+  return (
+    <div className="space-y-1">
+      <p className="text-xs text-muted" id={labelId}>
+        {label}
+      </p>
+      <RadioGroup
+        aria-labelledby={labelId}
+        className="grid gap-0.5"
+        onValueChange={onChange}
+        value={selected}
+      >
+        {options.map((option) => (
+          <RadioGroupItem
+            className="cursor-pointer"
+            key={option}
+            value={option}
+          >
+            {option}
+          </RadioGroupItem>
+        ))}
+      </RadioGroup>
+    </div>
+  );
+}
+
 export function ComposerSettings({
-  id,
   mode,
   quality,
   onModeChange,
   onQualityChange,
-  onDone,
 }: {
-  id: string;
   mode: string;
   quality: string;
   onModeChange: (mode: string) => void;
   onQualityChange: (quality: string) => void;
-  onDone: () => void;
 }) {
   return (
-    <section
-      aria-label="Composer settings"
-      className="mt-3 grid gap-3 rounded-control border border-line bg-canvas p-3 sm:grid-cols-2"
-      id={id}
-    >
-      <div className="min-w-0 space-y-1">
-        <p className="text-xs text-muted" id={`${id}-mode-label`}>
-          Mode
-        </p>
-        <RadioGroup
-          aria-labelledby={`${id}-mode-label`}
-          className="grid grid-cols-2 gap-1 rounded-control border border-line bg-panel p-1 text-ink"
-          onValueChange={onModeChange}
-          value={mode}
-        >
-          <RadioGroupItem className="cursor-pointer" value="Ask">
-            Ask
-          </RadioGroupItem>
-          <RadioGroupItem className="cursor-pointer" value="Storyboard">
-            Storyboard
-          </RadioGroupItem>
-        </RadioGroup>
-      </div>
-      <div className="min-w-0 space-y-1">
-        <p className="text-xs text-muted" id={`${id}-quality-label`}>
-          Rendering preference
-        </p>
-        <RadioGroup
-          aria-labelledby={`${id}-quality-label`}
-          className="grid grid-cols-2 gap-1 rounded-control border border-line bg-panel p-1 text-ink"
-          onValueChange={onQualityChange}
-          value={quality}
-        >
-          <RadioGroupItem className="cursor-pointer" value="Quality">
-            Quality
-          </RadioGroupItem>
-          <RadioGroupItem className="cursor-pointer" value="Speed">
-            Speed
-          </RadioGroupItem>
-        </RadioGroup>
-      </div>
-      <p className="text-xs text-muted sm:col-span-2">
-        Preview settings for this local demo.
-      </p>
-      <button
-        className={cn(composerButton(), "justify-self-start")}
-        onClick={onDone}
-        type="button"
+    <Popover>
+      <PopoverTrigger
+        aria-label={`Generation settings: ${mode}, ${quality}`}
+        className={cn(
+          composerButton(),
+          "gap-1.5 px-2 data-popup-open:bg-active",
+        )}
+        title="Generation settings"
       >
-        Done
-      </button>
-    </section>
+        <ComposerIcon name="settings" />
+        <span>
+          {mode} <span className="text-muted">· {quality}</span>
+        </span>
+      </PopoverTrigger>
+      <PopoverContent align="end" className="grid w-60 gap-3" side="top">
+        <PopoverTitle className="font-medium">Generation settings</PopoverTitle>
+        <SettingOptions
+          label="Mode"
+          onChange={onModeChange}
+          options={["Ask", "Storyboard"]}
+          selected={mode}
+        />
+        <SettingOptions
+          label="Rendering preference"
+          onChange={onQualityChange}
+          options={["Quality", "Speed"]}
+          selected={quality}
+        />
+        <PopoverClose className={composerButton({ intent: "quiet" })}>
+          Done
+        </PopoverClose>
+      </PopoverContent>
+    </Popover>
+  );
+}
+
+export function ComposerModel({
+  model,
+  onModelChange,
+}: {
+  model: string;
+  onModelChange: (model: string) => void;
+}) {
+  return (
+    <Popover>
+      <PopoverTrigger
+        aria-label={`Preview model: ${model}`}
+        className={cn(
+          composerButton(),
+          "gap-1.5 px-2 data-popup-open:bg-active",
+        )}
+        title="Preview model"
+      >
+        {model}
+        <ChevronDown aria-hidden="true" className="size-3" />
+      </PopoverTrigger>
+      <PopoverContent align="start" className="grid gap-3" side="top">
+        <PopoverTitle className="font-medium">Preview model</PopoverTitle>
+        <SettingOptions
+          label="Simulated model"
+          onChange={onModelChange}
+          options={["Auto", "Image", "Video"]}
+          selected={model}
+        />
+        <PopoverClose className={composerButton()}>Done</PopoverClose>
+      </PopoverContent>
+    </Popover>
   );
 }

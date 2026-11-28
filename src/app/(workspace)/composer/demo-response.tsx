@@ -4,6 +4,7 @@ import Link from "next/link";
 export type DemoResult = {
   prompt: string;
   mode: string;
+  model: string;
   quality: string;
   references: number;
 };
@@ -51,7 +52,7 @@ export function DemoResponse({ result }: { result: DemoResult }) {
       <p className="mt-3 text-xs text-muted">
         Prepared demo response · {result.quality} · {result.references}{" "}
         {result.references === 1 ? "reference" : "references"}. No model was
-        run.
+        run. {result.model !== "Auto" && `Preview model: ${result.model}.`}
       </p>
       <Link
         className="mt-3 inline-flex min-h-9 items-center text-sm font-medium text-accent underline underline-offset-4"

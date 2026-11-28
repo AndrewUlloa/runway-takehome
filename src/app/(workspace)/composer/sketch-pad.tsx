@@ -34,10 +34,12 @@ export function SketchPad({
   }
 
   useEffect(() => {
-    const context = canvasRef.current?.getContext("2d");
+    const canvas = canvasRef.current;
+    const context = canvas?.getContext("2d");
     if (!context) return;
     context.fillStyle = "#ffffff";
     context.fillRect(0, 0, WIDTH, HEIGHT);
+    canvas?.focus();
   }, []);
 
   function draw(from: Point, to: Point) {
