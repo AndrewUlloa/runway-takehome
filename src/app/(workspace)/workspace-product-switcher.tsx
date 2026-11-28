@@ -33,7 +33,7 @@ export function WorkspaceProductSwitcher({
         href="/"
         onClick={onNavigate}
       >
-        Creative
+        <span className="workspace-product-label">Creative</span>
       </Link>
       <Link
         aria-current={inAds ? "page" : undefined}
@@ -41,7 +41,7 @@ export function WorkspaceProductSwitcher({
         href="/ads"
         onClick={onNavigate}
       >
-        Ads
+        <span className="workspace-product-label">Ads</span>
       </Link>
       <a
         aria-label="Dev (opens in a new tab)"
@@ -50,7 +50,7 @@ export function WorkspaceProductSwitcher({
         rel="noopener noreferrer"
         target="_blank"
       >
-        Dev
+        <span className="workspace-product-label">Dev</span>
       </a>
     </nav>
   );

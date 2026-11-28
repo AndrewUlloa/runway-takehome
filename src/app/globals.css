@@ -107,6 +107,7 @@
   --sidebar-product-enter: 160ms;
   --sidebar-product-delay: 60ms;
   --sidebar-product-exit: 60ms;
+  --sidebar-product-label-delay: 140ms;
   --sidebar-wordmark-enter: 200ms;
   --sidebar-wordmark-delay: 100ms;
   --sidebar-wordmark-exit: 80ms;
@@ -224,6 +225,18 @@
     --layer-delay: var(--sidebar-product-delay);
     --layer-exit: var(--sidebar-product-exit);
     --layer-offset: 0px;
+  }
+
+  .workspace-sidebar .workspace-product-label {
+    opacity: 1;
+    transition: opacity var(--sidebar-label-enter)
+      var(--sidebar-content-enter-ease) var(--sidebar-product-label-delay);
+  }
+
+  .workspace-sidebar[data-expanded="false"] .workspace-product-label {
+    opacity: 0;
+    transition: opacity var(--sidebar-product-exit)
+      var(--sidebar-content-exit-ease);
   }
 
   .workspace-sidebar
@@ -362,6 +375,7 @@
     --sidebar-product-enter: 0ms;
     --sidebar-product-delay: 0ms;
     --sidebar-product-exit: 0ms;
+    --sidebar-product-label-delay: 0ms;
     --sidebar-wordmark-enter: 0ms;
     --sidebar-wordmark-delay: 0ms;
     --sidebar-wordmark-exit: 0ms;
