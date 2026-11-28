@@ -35,6 +35,8 @@
   --color-popover-foreground: var(--text-primary);
   --color-primary: var(--text-accent);
   --color-primary-foreground: var(--surface-panel);
+  --color-new-chat-tile: var(--surface-new-chat-tile);
+  --color-new-chat-tile-foreground: var(--text-new-chat-tile);
   --color-secondary: var(--surface-active);
   --color-secondary-foreground: var(--text-primary);
   --color-muted-foreground: var(--text-muted);
@@ -63,6 +65,8 @@
   --text-muted: light-dark(#61625c, #aaaebb);
   --text-primary: light-dark(#1f201d, #f2f3f6);
   --text-accent: light-dark(#3e5929, #c7eb9e);
+  --surface-new-chat-tile: light-dark(#303de9, #3926f6);
+  --text-new-chat-tile: #fff;
   --surface-shell-backdrop: light-dark(#eaeae6, #1b1d24);
   --surface-shell: light-dark(#fafaf7, #000);
   --surface-preview-banner: light-dark(#e8ecdf, #242a21);
@@ -188,6 +192,10 @@
     --layer-exit-ease: var(--sidebar-content-exit-ease);
   }
 
+  .workspace-sidebar .workspace-navigation .workspace-nav-label {
+    --layer-hide: var(--sidebar-toggle-dock-delay);
+  }
+
   .workspace-sidebar .workspace-brand-link {
     --layer-enter: var(--sidebar-wordmark-enter);
     --layer-delay: var(--sidebar-wordmark-delay);
@@ -246,7 +254,7 @@
     transition:
       opacity var(--layer-exit) var(--layer-exit-ease),
       translate var(--layer-exit) var(--layer-exit-ease),
-      visibility 0s var(--layer-exit);
+      visibility 0s var(--layer-hide, var(--layer-exit));
   }
 
   .workspace-sidebar .workspace-sidebar-fold {

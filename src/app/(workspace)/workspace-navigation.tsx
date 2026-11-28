@@ -265,7 +265,7 @@ function WorkspaceStartActions({
         title="New Chat"
         type="button"
       >
-        <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-control bg-primary text-primary-foreground">
+        <span className="inline-flex size-5 shrink-0 items-center justify-center rounded-control bg-new-chat-tile text-new-chat-tile-foreground">
           <WorkspaceIcon name="plus" />
         </span>
         <NavigationLabel>New Chat</NavigationLabel>
