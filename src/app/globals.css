@@ -120,6 +120,9 @@
   --sidebar-secondary-enter: 120ms;
   --sidebar-secondary-exit: 70ms;
   --sidebar-recents-exit: 80ms;
+  --sidebar-referral-enter: 160ms;
+  --sidebar-referral-delay: 80ms;
+  --sidebar-referral-exit: 80ms;
   --sidebar-toggle-dock-delay: 70ms;
   --sidebar-content-offset: -6px;
   --sidebar-item-duration: 200ms;
@@ -143,10 +146,6 @@
 
 .workspace-start-secondary {
   overflow: clip;
-}
-
-.workspace-rewards-icon {
-  inline-size: 1.75rem;
 }
 
 @property --sidebar-header-inset {
@@ -296,13 +295,16 @@
     grid-template-rows: 0fr;
   }
 
-  .workspace-sidebar .workspace-rewards-icon {
-    transition: inline-size var(--sidebar-rail-duration)
-      var(--sidebar-rail-ease);
+  .workspace-sidebar .workspace-referral-nudge {
+    opacity: 1;
+    transition: opacity var(--sidebar-referral-enter)
+      var(--sidebar-content-enter-ease) var(--sidebar-referral-delay);
   }
 
-  .workspace-sidebar[data-expanded="false"] .workspace-rewards-icon {
-    inline-size: var(--workspace-icon-size);
+  .workspace-sidebar[data-expanded="false"] .workspace-referral-nudge {
+    opacity: 0;
+    transition: opacity var(--sidebar-referral-exit)
+      var(--sidebar-content-exit-ease);
   }
 
   .workspace-sidebar .workspace-start-actions {
@@ -396,6 +398,9 @@
     --sidebar-secondary-enter: 0ms;
     --sidebar-secondary-exit: 0ms;
     --sidebar-recents-exit: 0ms;
+    --sidebar-referral-enter: 0ms;
+    --sidebar-referral-delay: 0ms;
+    --sidebar-referral-exit: 0ms;
     --sidebar-toggle-dock-delay: 0ms;
     --sidebar-item-duration: 0ms;
     --sidebar-control-duration: 0ms;

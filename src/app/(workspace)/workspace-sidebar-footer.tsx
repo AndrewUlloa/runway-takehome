@@ -118,20 +118,26 @@ export function WorkspaceSidebarFooter({
       aria-label="Workspace account"
       className="flex shrink-0 flex-col gap-(--workspace-footer-gap) px-(--workspace-nav-padding) pt-2 pb-(--workspace-nav-padding)"
     >
-      <FooterDisclosure
-        collapsed={collapsed}
-        container={container}
-        name="Referral credits"
-        label="Referral credits"
-        icon={
-          <span
-            aria-hidden="true"
-            className="workspace-rewards-icon inline-flex h-7 shrink-0 items-center justify-center rounded-[0.5rem] bg-accent/12 text-accent ring-1 ring-accent/25 ring-inset"
-          >
-            <WorkspaceIcon name="gift" />
-          </span>
-        }
-      />
+      <div
+        aria-hidden={collapsed || undefined}
+        className="workspace-referral-nudge"
+        inert={collapsed}
+      >
+        <FooterDisclosure
+          collapsed={collapsed}
+          container={container}
+          name="Referral credits"
+          label="Referral credits"
+          icon={
+            <span
+              aria-hidden="true"
+              className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[0.5rem] bg-accent/12 text-accent ring-1 ring-accent/25 ring-inset"
+            >
+              <WorkspaceIcon name="gift" />
+            </span>
+          }
+        />
+      </div>
       <FooterDisclosure
         collapsed={collapsed}
         container={container}
