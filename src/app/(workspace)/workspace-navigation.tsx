@@ -65,7 +65,7 @@ export const sidebarControlVariants = cva(
 );
 
 const startActionsVariants = cva(
-  "workspace-start-actions mt-1 mb-4 grid shrink-0 rounded-[var(--workspace-nav-radius)]",
+  "workspace-start-actions grid shrink-0 rounded-[var(--workspace-nav-radius)]",
   {
     variants: {
       presentation: {
@@ -77,11 +77,11 @@ const startActionsVariants = cva(
 );
 
 export const navigationItemVariants = cva(
-  "workspace-nav-item flex h-[var(--workspace-nav-row-height,2rem)] min-w-0 items-center gap-(--workspace-nav-icon-gap) whitespace-nowrap rounded-[var(--workspace-nav-radius,0.375rem)] px-2 text-sm transition-colors duration-200 ease-out hover:bg-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[var(--workspace-focus-offset,2px)] motion-reduce:transition-none",
+  "workspace-nav-item flex h-[var(--workspace-nav-row-height,2rem)] min-w-0 items-center gap-(--workspace-nav-icon-gap) whitespace-nowrap rounded-[var(--workspace-nav-radius,0.375rem)] px-2 text-sm leading-(--workspace-nav-line-height) transition-colors duration-200 ease-out hover:bg-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[var(--workspace-focus-offset,2px)] motion-reduce:transition-none",
   {
     variants: {
       active: {
-        true: "bg-active font-semibold text-ink",
+        true: "bg-active text-ink",
         false: "text-muted",
       },
     },
@@ -186,7 +186,7 @@ function WorkspaceRecents({
       className="mt-2 shrink-0 border-line border-t pt-2"
     >
       <div className="flex items-center justify-between gap-2 px-2">
-        <h2 className="text-xs font-medium text-muted">Recents</h2>
+        <h2 className="text-sm leading-5 text-muted">Recents</h2>
         <div className="flex gap-1">
           <button
             aria-label="Start a new chat"
@@ -225,10 +225,15 @@ function WorkspaceRecents({
         </div>
       </div>
       {filter === "chats" ? (
-        <p className="px-2 py-2 text-xs text-muted">No recent chats</p>
+        <p className="workspace-recent-result px-2 py-2 text-xs text-muted">
+          No recent chats
+        </p>
       ) : (
         <Link
-          className={cn(navigationItemVariants(), "text-xs")}
+          className={cn(
+            navigationItemVariants(),
+            "workspace-recent-result workspace-recent-first text-xs",
+          )}
           href={agentCutHref}
           onClick={onNavigate}
         >
@@ -237,7 +242,7 @@ function WorkspaceRecents({
         </Link>
       )}
       <Link
-        className="inline-flex min-h-8 items-center rounded-control px-2 text-xs text-accent hover:underline"
+        className="workspace-recent-result workspace-recent-next inline-flex min-h-8 items-center rounded-control px-2 text-xs text-accent hover:underline"
         href="/projects"
         onClick={onNavigate}
       >
@@ -276,7 +281,7 @@ function WorkspaceStartActions({
         aria-label="New Chat"
         className={cn(
           navigationItemVariants(),
-          "workspace-start-primary ps-1.5 text-left font-medium text-ink",
+          "workspace-start-primary h-(--workspace-control-size) ps-1.5 text-left text-ink",
         )}
         onClick={onNewChat}
         title="New Chat"
@@ -365,13 +370,14 @@ export function WorkspaceNavigation({
         onNavigate={onNavigate}
         onNewChat={onNewChat}
       />
+      <hr className="mx-2 mt-1 mb-[9px] shrink-0 border-line" />
       <NavigationGroup
         items={primaryDestinations}
         onNavigate={onNavigate}
         pathname={pathname}
         title="Creative"
       />
-      <hr className="mx-2 my-2 shrink-0 border-line" />
+      <hr className="mx-2 my-1 shrink-0 border-line" />
       <NavigationGroup
         items={workspaceDestinations}
         onNavigate={onNavigate}

@@ -63,9 +63,18 @@ function FooterDisclosure({
       >
         {icon}
         <span aria-hidden="true" className="workspace-nav-label min-w-0 flex-1">
-          <span className="block truncate font-medium">{label}</span>
+          <span
+            className={cn(
+              "block truncate",
+              !detail && "text-[0.8125rem] leading-5",
+            )}
+          >
+            {label}
+          </span>
           {detail && (
-            <span className="block truncate text-xs text-muted">{detail}</span>
+            <span className="block truncate text-xs leading-[1.125rem] text-muted">
+              {detail}
+            </span>
           )}
         </span>
         <span

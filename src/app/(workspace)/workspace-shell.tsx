@@ -228,7 +228,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
         </dialog>
 
         <div
-          className="@container/workspace isolate flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-shell border-[length:var(--workspace-shell-border)] border-shell-edge bg-shell-surface shadow-shell"
+          className="@container/workspace isolate flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-shell bg-shell-surface md:shadow-workspace-surface"
           data-slot="workspace-surface"
         >
           <header

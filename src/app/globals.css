@@ -46,6 +46,7 @@
   --color-ring: var(--text-accent);
   --radius-shell: var(--shell-corner);
   --shadow-shell: var(--surface-shell-shadow);
+  --shadow-workspace-surface: var(--workspace-surface-shadow);
 }
 
 @theme {
@@ -76,14 +77,18 @@
     0 1px 2px light-dark(rgb(29 35 24 / 12%), rgb(0 0 0 / 32%)),
     0 8px 18px light-dark(rgb(29 35 24 / 9%), rgb(0 0 0 / 24%)),
     0 16px 32px light-dark(rgb(29 35 24 / 6%), rgb(0 0 0 / 18%));
+  --workspace-surface-stroke: light-dark(#0000000d, #ffffff0d);
+  --workspace-surface-shadow:
+    0 0 0 1px var(--workspace-surface-stroke), 0 1px 2px #1313160a,
+    0 2px 8px #1313160a;
   --shell-corner: 1rem;
-  --workspace-shell-border: 1px;
   --workspace-shell-gutter: 0.5rem;
   --workspace-icon-size: 1rem;
   --workspace-icon-stroke: 1.5;
   --workspace-control-size: 2rem;
   --workspace-nav-row-height: 2.25rem;
-  --workspace-nav-row-gap: 0.125rem;
+  --workspace-nav-row-gap: 1px;
+  --workspace-nav-line-height: 1.375rem;
   --workspace-nav-icon-gap: 0.5rem;
   --workspace-footer-gap: 0.25rem;
   --workspace-nav-padding: 0.5rem;
@@ -120,6 +125,9 @@
   --sidebar-secondary-enter: 120ms;
   --sidebar-secondary-exit: 70ms;
   --sidebar-recents-exit: 80ms;
+  --sidebar-recent-enter: 240ms;
+  --sidebar-recent-first-delay: 60ms;
+  --sidebar-recent-next-delay: 90ms;
   --sidebar-referral-enter: 160ms;
   --sidebar-referral-delay: 80ms;
   --sidebar-referral-exit: 80ms;
@@ -233,11 +241,37 @@
     --layer-offset-block: -4px;
   }
 
-  .workspace-sidebar[data-expanded="false"]
-    .workspace-recents-fold
-    > .workspace-sidebar-fold-content {
+  .workspace-sidebar .workspace-recents-fold > .workspace-sidebar-fold-content {
+    --layer-enter: 0ms;
+    --layer-delay: 0ms;
     --layer-exit: var(--sidebar-recents-exit);
     --layer-offset: 0px;
+  }
+
+  .workspace-sidebar .workspace-recent-first {
+    --recent-delay: var(--sidebar-recent-first-delay);
+  }
+
+  .workspace-sidebar .workspace-recent-next {
+    --recent-delay: var(--sidebar-recent-next-delay);
+  }
+
+  .workspace-sidebar .workspace-recent-result {
+    opacity: 1;
+    translate: 0;
+    transition:
+      opacity var(--sidebar-recent-enter) var(--sidebar-rail-ease)
+      var(--recent-delay, 0ms),
+      translate var(--sidebar-recent-enter) var(--sidebar-rail-ease)
+      var(--recent-delay, 0ms);
+  }
+
+  .workspace-sidebar[data-expanded="false"] .workspace-recent-result {
+    opacity: 0;
+    translate: 0 6px;
+    transition:
+      opacity 0s var(--sidebar-recents-exit),
+      translate 0s var(--sidebar-recents-exit);
   }
 
   .workspace-sidebar .workspace-product-label {
@@ -398,6 +432,9 @@
     --sidebar-secondary-enter: 0ms;
     --sidebar-secondary-exit: 0ms;
     --sidebar-recents-exit: 0ms;
+    --sidebar-recent-enter: 0ms;
+    --sidebar-recent-first-delay: 0ms;
+    --sidebar-recent-next-delay: 0ms;
     --sidebar-referral-enter: 0ms;
     --sidebar-referral-delay: 0ms;
     --sidebar-referral-exit: 0ms;

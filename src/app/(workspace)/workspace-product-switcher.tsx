@@ -2,7 +2,7 @@ import { cva } from "class-variance-authority";
 import Link from "next/link";
 
 const productLink = cva(
-  "flex min-h-7 min-w-0 items-center justify-center rounded-control px-1.5 text-xs font-medium transition-colors hover:bg-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-accent focus-visible:-outline-offset-2 motion-reduce:transition-none",
+  "flex min-h-7 min-w-0 flex-auto items-center justify-center rounded-control px-3.5 text-sm leading-(--workspace-nav-line-height) transition-colors hover:bg-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-accent focus-visible:-outline-offset-2 motion-reduce:transition-none",
   {
     variants: {
       active: {
@@ -25,7 +25,7 @@ export function WorkspaceProductSwitcher({
   return (
     <nav
       aria-label="Switch product"
-      className="mt-1 mb-2 grid shrink-0 grid-cols-3 rounded-[var(--workspace-nav-radius)] bg-panel p-0.5 ring-1 ring-line ring-inset md:mb-1"
+      className="mb-2 flex shrink-0 rounded-[var(--workspace-nav-radius)] bg-panel p-0.5 ring-1 ring-line ring-inset"
     >
       <Link
         aria-current={inAds ? undefined : "true"}

@@ -12,6 +12,8 @@ A Chrome DevTools trace at 25% playback measured a 250 ms desktop rail resize in
 
 The signed-in referral card fades out over 80 ms during collapse. On expansion it fades in over 160 ms after an 80 ms delay. The footer keeps the card’s space and the profile stays visible in both states. Cutroom makes the hidden referral trigger inert until the sidebar expands.
 
+The signed-in sidebar uses 36 px navigation rows with mostly 1 px gaps, 8 px inline padding, and regular 14 px labels on a 22 px line. The 32 px New Chat group sits immediately below the 40 px product switcher fold. The first navigation row starts 142 px below the top of the expanded rail. Cutroom retains its Geist face and follows the measured type scale and spacing. Recents rows use a 6 px upward reveal over 240 ms, with a 60 ms delay for the first recent item and 90 ms for the next.
+
 Home uses the signed-in reference’s top-right action group. Credits show a labeled sample balance, Upgrade opens official pricing, and Help links to Runway’s Help Center. More options contains Changelog and System Status in that order. The workspace profile contains the theme setting. [Runway pricing](https://runway.com/pricing) · [Runway Help Center](https://help.runwayml.com/) · [Runway Changelog](https://runway.com/changelog) · [Runway System Status](https://status.runwayml.com/)
 
 The signed-in shell uses its main-container inset token for the outer desktop gutter and zero padding inside the surface. Home’s toolbar has 10 px of inline-start padding and 12 px of inline-end padding, and the actions group has an 8 px gap and zero padding. Home centers a 1160 px content wrapper with 24 px of padding on each side. The composer is centered within that wrapper and capped at 840 px. The Home wrapper kept its 24 px padding at 390, 1023, 1024, and 1512 px. Cutroom uses separate tokens for these Home measurements and keeps the container-relative toolbar clamp for the other routes.
@@ -23,6 +25,8 @@ Cutroom uses Lenis for wheel scrolling in the workspace body, desktop sidebar an
 The inspected signed-in sidebar and composer controls exposed React Aria markers. Cutroom uses shadcn-style Base UI primitives for its popovers and appearance options. The appearance control shows System, Light, and Dark directly and applies the selected theme immediately. [shadcn Popover](https://ui.shadcn.com/docs/components/base/popover) · [Base UI](https://base-ui.com/)
 
 The signed-in dark reference renders the page interior in black, with different fills for the outer sidebar, composer panel, and profile popover. Cutroom uses a black inner pane and separate cool charcoal tokens for the other surfaces. [Runway app](https://app.runwayml.com/)
+
+The desktop page surface has a 0 px layout border. A 1 px outer shadow draws the stroke at about 5% opacity in white for dark mode and black for light mode. The surface also has two small ambient shadows. Cutroom applies these shadows only to the desktop page surface so the stroke does not consume layout space.
 
 ## Public site source
 
