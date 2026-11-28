@@ -1,7 +1,8 @@
 "use client";
 
+import { Menu } from "@base-ui/react/menu";
 import { cva } from "class-variance-authority";
-import type { ReactNode } from "react";
+import { WorkspaceIcon } from "../../components/icons/workspace-icon";
 import {
   Popover,
   PopoverContent,
@@ -23,7 +24,20 @@ const homeAction = cva(
   },
 );
 
-export function HomeActions({ appearance }: { appearance: ReactNode }) {
+const resourceRows = [
+  {
+    label: "Changelog",
+    href: "https://runway.com/changelog",
+    icon: "announcement",
+  },
+  {
+    label: "System Status",
+    href: "https://status.runwayml.com/",
+    icon: "status",
+  },
+] as const;
+
+export function HomeActions() {
   return (
     <fieldset
       aria-label="Workspace actions"
@@ -51,17 +65,7 @@ export function HomeActions({ appearance }: { appearance: ReactNode }) {
           aria-label="Help"
           className={homeAction({ appearance: "icon" })}
         >
-          <svg
-            aria-hidden="true"
-            className="workspace-icon"
-            fill="none"
-            stroke="currentColor"
-            strokeLinecap="round"
-            viewBox="0 0 20 20"
-          >
-            <circle cx="10" cy="10" r="7" />
-            <path d="M8 7.5a2 2 0 1 1 3.2 1.6c-.8.6-1.2.9-1.2 1.9m0 2h.01" />
-          </svg>
+          <WorkspaceIcon name="help" />
         </PopoverTrigger>
         <PopoverContent align="end">
           <PopoverTitle className="sr-only">Help</PopoverTitle>
@@ -73,29 +77,33 @@ export function HomeActions({ appearance }: { appearance: ReactNode }) {
           </a>
         </PopoverContent>
       </Popover>
-      <Popover>
-        <PopoverTrigger
+      <Menu.Root modal={false}>
+        <Menu.Trigger
           aria-label="More options"
           className={homeAction({ appearance: "icon" })}
         >
-          <svg
-            aria-hidden="true"
-            className="workspace-icon"
-            fill="currentColor"
-            viewBox="0 0 20 20"
-          >
-            <circle cx="4" cy="10" r="1.25" />
-            <circle cx="10" cy="10" r="1.25" />
-            <circle cx="16" cy="10" r="1.25" />
-          </svg>
-        </PopoverTrigger>
-        <PopoverContent align="end">
-          <PopoverTitle className="mb-2 px-2 font-medium">
-            Appearance
-          </PopoverTitle>
-          {appearance}
-        </PopoverContent>
-      </Popover>
+          <WorkspaceIcon name="more" />
+        </Menu.Trigger>
+        <Menu.Portal>
+          <Menu.Positioner align="end" className="z-50" sideOffset={8}>
+            <Menu.Popup
+              aria-label="More options"
+              className="min-w-44 max-w-(--available-width) origin-(--transform-origin) rounded-lg border border-shell-edge bg-panel p-1 text-ink shadow-shell outline-none transition-[opacity,scale] duration-150 ease-editor data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0 motion-reduce:transition-none"
+            >
+              {resourceRows.map(({ label, href, icon }) => (
+                <Menu.LinkItem
+                  className="flex min-h-9 cursor-pointer items-center gap-2 rounded-control px-2 text-sm outline-none data-highlighted:bg-hover"
+                  href={href}
+                  key={href}
+                >
+                  <WorkspaceIcon className="text-muted" name={icon} />
+                  {label}
+                </Menu.LinkItem>
+              ))}
+            </Menu.Popup>
+          </Menu.Positioner>
+        </Menu.Portal>
+      </Menu.Root>
     </fieldset>
   );
 }

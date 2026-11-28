@@ -1,5 +1,6 @@
 import {
   ChevronDown,
+  CircleCheck,
   DraftingCompass,
   Ellipsis,
   Film,
@@ -9,7 +10,9 @@ import {
   House,
   LayoutGrid,
   ListFilter,
+  Megaphone,
   Menu,
+  MessageCircleQuestion,
   PanelLeft,
   Plug,
   Plus,
@@ -20,11 +23,13 @@ import {
 import { cn } from "../../lib/cn";
 
 const icons = {
+  announcement: Megaphone,
   brand: SwatchBook,
   chevronDown: ChevronDown,
   close: X,
   filter: ListFilter,
   gift: Gift,
+  help: MessageCircleQuestion,
   home: House,
   media: Folder,
   menu: Menu,
@@ -33,6 +38,7 @@ const icons = {
   plugin: Plug,
   plus: Plus,
   projects: GalleryVerticalEnd,
+  status: CircleCheck,
   studio: LayoutGrid,
   timeline: Film,
   tool: DraftingCompass,

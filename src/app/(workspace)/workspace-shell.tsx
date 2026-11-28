@@ -237,7 +237,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
               Cutroom · Independent prototype
             </span>
             {pathname === "/" ? (
-              <HomeActions appearance={appearance} />
+              <HomeActions />
             ) : (
               <AppearancePopover>{appearance}</AppearancePopover>
             )}

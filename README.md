@@ -2,9 +2,9 @@
 
 An independent take-home prototype for Runway Labs. On Home, describe an edit, attach a local reference or sketch, and try a prepared response. New Chat starts a fresh draft. Account selection and responses are simulated, and attachments stay in the browser.
 
-Open the sample project from Home or Projects to scrub the playhead, split a shot at the current frame, and undo the split.
+Select **Edit in Timeline** on Home or open **Cut** under Agent to scrub the playhead, split a shot at the current frame, and undo the split.
 
-Open Appearance from the workspace profile or the Home toolbar to choose System, Light, or Dark. The preview updates immediately and saves the preference in the browser.
+Open the workspace profile to choose System, Light, or Dark. The preview updates immediately and saves the preference in the browser.
 
 ## Run locally
 
