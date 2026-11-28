@@ -1,5 +1,6 @@
 "use client";
 
+import { cva } from "class-variance-authority";
 import type { ReactNode } from "react";
 import {
   Popover,
@@ -8,11 +9,19 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "../../components/ui/popover";
-import { cn } from "../../lib/cn";
 
-const actionClass =
-  "inline-flex h-9 shrink-0 items-center justify-center rounded-control border border-line px-2.5 text-xs font-medium hover:bg-hover";
-const iconActionClass = cn(actionClass, "w-9 px-0");
+const homeAction = cva(
+  "inline-flex h-9 shrink-0 items-center justify-center rounded-control text-xs font-medium transition-colors hover:bg-hover focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-2 motion-reduce:transition-none",
+  {
+    variants: {
+      appearance: {
+        outline: "border border-line px-2.5",
+        filled: "bg-active px-2.5 text-accent",
+        icon: "w-9 text-muted hover:text-ink data-popup-open:bg-active",
+      },
+    },
+  },
+);
 
 export function HomeActions({ appearance }: { appearance: ReactNode }) {
   return (
@@ -21,7 +30,9 @@ export function HomeActions({ appearance }: { appearance: ReactNode }) {
       className="ml-auto flex shrink-0 items-center gap-1.5"
     >
       <Popover>
-        <PopoverTrigger className={actionClass}>500 credits</PopoverTrigger>
+        <PopoverTrigger className={homeAction({ appearance: "outline" })}>
+          500 credits
+        </PopoverTrigger>
         <PopoverContent align="end">
           <PopoverTitle className="mb-1 font-medium">Demo credits</PopoverTitle>
           <PopoverDescription className="text-muted">
@@ -30,13 +41,16 @@ export function HomeActions({ appearance }: { appearance: ReactNode }) {
         </PopoverContent>
       </Popover>
       <a
-        className={cn(actionClass, "bg-active text-accent")}
+        className={homeAction({ appearance: "filled" })}
         href="https://runway.com/pricing"
       >
         Upgrade
       </a>
       <Popover>
-        <PopoverTrigger aria-label="Help" className={iconActionClass}>
+        <PopoverTrigger
+          aria-label="Help"
+          className={homeAction({ appearance: "icon" })}
+        >
           <svg
             aria-hidden="true"
             className="workspace-icon"
@@ -60,7 +74,10 @@ export function HomeActions({ appearance }: { appearance: ReactNode }) {
         </PopoverContent>
       </Popover>
       <Popover>
-        <PopoverTrigger aria-label="More options" className={iconActionClass}>
+        <PopoverTrigger
+          aria-label="More options"
+          className={homeAction({ appearance: "icon" })}
+        >
           <svg
             aria-hidden="true"
             className="workspace-icon"
