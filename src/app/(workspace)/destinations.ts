@@ -10,8 +10,9 @@ export const creativeDestinations = [
 ] as const;
 
 export const projectDestinations = [
+  { href: "/projects", title: "Projects", icon: "projects" },
+  { href: "/media", title: "Assets", icon: "media" },
   { href: "/timeline", title: "Timeline", icon: "timeline" },
-  { href: "/media", title: "Media", icon: "media" },
 ] as const;
 
 export type DestinationIcon =

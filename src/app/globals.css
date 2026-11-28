@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+/* md controls navigation mode. lg controls editor density and surface insets. */
+@theme static {
+  --breakpoint-md: 48rem;
+  --breakpoint-lg: 64rem;
+}
+
 @theme inline {
   --color-canvas: var(--surface-canvas);
   --color-panel: var(--surface-panel);
@@ -9,6 +15,12 @@
   --color-muted: var(--text-muted);
   --color-ink: var(--text-primary);
   --color-accent: var(--text-accent);
+  --color-shell-backdrop: var(--surface-shell-backdrop);
+  --color-shell-surface: var(--surface-shell);
+  --color-shell-edge: var(--border-shell);
+  --color-preview-banner: var(--surface-preview-banner);
+  --radius-shell: var(--shell-corner);
+  --shadow-shell: var(--surface-shell-shadow);
 }
 
 @theme {
@@ -27,6 +39,128 @@
   --text-muted: light-dark(#555950, #a4a8b1);
   --text-primary: light-dark(#1a1d18, #f5f6f7);
   --text-accent: light-dark(#355620, #b9f578);
+  --surface-shell-backdrop: light-dark(#e7e9e1, #1c1e21);
+  --surface-shell: light-dark(#f9faf6, #101112);
+  --surface-preview-banner: light-dark(#e2ead4, #283622);
+  --border-shell: light-dark(#c9cdc1, #373a3e);
+  --brand-wordmark-ink: light-dark(#000, #fff);
+  --surface-shell-shadow:
+    0 1px 2px light-dark(rgb(29 35 24 / 12%), rgb(0 0 0 / 32%)),
+    0 8px 18px light-dark(rgb(29 35 24 / 9%), rgb(0 0 0 / 24%)),
+    0 16px 32px light-dark(rgb(29 35 24 / 6%), rgb(0 0 0 / 18%));
+  --shell-corner: 1rem;
+  --workspace-shell-border: 1px;
+  --workspace-icon-size: 1rem;
+  --workspace-icon-stroke: 1.5;
+  --workspace-control-size: 2rem;
+  --workspace-nav-row-height: 2.25rem;
+  --workspace-nav-gap: 0.25rem;
+  --workspace-nav-padding: 0.5rem;
+  --workspace-nav-radius: 0.5rem;
+  --workspace-toolbar-padding: clamp(1rem, 2cqi + 0.5rem, 2rem);
+  --workspace-focus-width: 2px;
+  --workspace-focus-offset: -2px;
+  --sidebar-open-width: 16rem;
+  --sidebar-closed-width: 3rem;
+  --sidebar-drawer-width: 16rem;
+  --sidebar-rail-duration: 250ms;
+  --sidebar-rail-ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --sidebar-item-duration: 200ms;
+  --sidebar-item-ease: cubic-bezier(0, 0, 0.2, 1);
+  --sidebar-control-duration: 120ms;
+  --sidebar-control-ease: cubic-bezier(0.2, 0, 0, 1);
+  --sidebar-drawer-duration: 180ms;
+  --sidebar-drawer-ease: cubic-bezier(0.215, 0.61, 0.355, 1);
+}
+
+@variant lg {
+  :root {
+    --shell-corner: 1.5rem;
+  }
+}
+
+@variant md {
+  .workspace-sidebar {
+    width: var(--sidebar-open-width);
+    overflow: clip;
+    transition: width var(--sidebar-rail-duration) var(--sidebar-rail-ease);
+  }
+
+  .workspace-sidebar[data-expanded="false"] {
+    width: var(--sidebar-closed-width);
+  }
+
+  .workspace-nav-label,
+  .workspace-brand-link {
+    transition:
+      opacity var(--sidebar-control-duration) var(--sidebar-control-ease),
+      visibility var(--sidebar-control-duration);
+  }
+
+  .workspace-sidebar[data-expanded="false"]
+    :is(.workspace-nav-label, .workspace-brand-link) {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  .workspace-sidebar-chevron {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: scale var(--sidebar-control-duration)
+      var(--sidebar-control-ease);
+  }
+
+  .workspace-sidebar[data-expanded="false"] .workspace-sidebar-chevron {
+    scale: -1 1;
+  }
+}
+
+.workspace-navigation {
+  min-height: 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+
+.workspace-nav-item {
+  overflow: hidden;
+  transition: background-color var(--sidebar-item-duration)
+    var(--sidebar-item-ease);
+}
+
+.workspace-icon {
+  width: var(--workspace-icon-size);
+  height: var(--workspace-icon-size);
+  stroke-width: var(--workspace-icon-stroke);
+}
+
+.workspace-sidebar-control {
+  transition:
+    background-color var(--sidebar-control-duration) var(--sidebar-control-ease),
+    box-shadow var(--sidebar-control-duration) var(--sidebar-control-ease);
+}
+
+:is(.workspace-nav-item, .workspace-sidebar-control):focus-visible {
+  outline-offset: var(--workspace-focus-offset);
+}
+
+.workspace-drawer[open] {
+  animation: workspace-drawer-open var(--sidebar-drawer-duration)
+    var(--sidebar-drawer-ease) both;
+}
+
+@keyframes workspace-drawer-open {
+  from {
+    translate: -100% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --sidebar-rail-duration: 0ms;
+    --sidebar-item-duration: 0ms;
+    --sidebar-control-duration: 0ms;
+    --sidebar-drawer-duration: 0ms;
+  }
 }
 
 :root[data-theme="light"] {
@@ -42,7 +176,15 @@ body {
   color: var(--text-primary);
 }
 
+.workspace-wordmark {
+  display: block;
+  width: calc(24px * 84 / 19);
+  height: 24px;
+  background-color: var(--brand-wordmark-ink);
+  mask: url("/brand/runway-wordmark.svg") center / contain no-repeat;
+}
+
 :focus-visible {
-  outline: 2px solid var(--text-accent);
+  outline: var(--workspace-focus-width) solid var(--text-accent);
   outline-offset: 3px;
 }

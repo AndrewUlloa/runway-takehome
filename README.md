@@ -1,6 +1,6 @@
 # Cutroom
 
-An independent take-home prototype for Runway Labs. Cutroom opens into a local workspace with a shared sidebar, Runway’s Creative navigation labels, and local Timeline and Media routes. The additional Creative pages are placeholders. Open the sample project from Home. Scrub the playhead, split a shot at the current frame, and undo the split.
+An independent take-home prototype for Runway Labs. Cutroom opens into a local workspace with a Cyber Week preview header and routes for Projects, Assets, and Timeline. Open the sample project from Home, scrub the playhead, split a shot at the current frame, and undo the split.
 
 Appearance offers System, Light and Dark settings and saves the preference in the browser.
 
