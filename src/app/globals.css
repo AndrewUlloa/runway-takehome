@@ -78,6 +78,7 @@
     0 16px 32px light-dark(rgb(29 35 24 / 6%), rgb(0 0 0 / 18%));
   --shell-corner: 1rem;
   --workspace-shell-border: 1px;
+  --workspace-shell-gutter: 0.5rem;
   --workspace-icon-size: 1rem;
   --workspace-icon-stroke: 1.5;
   --workspace-control-size: 2rem;
@@ -110,9 +111,10 @@
   --sidebar-product-label-delay: 140ms;
   --sidebar-wordmark-enter: 200ms;
   --sidebar-wordmark-delay: 100ms;
-  --sidebar-wordmark-exit: 80ms;
+  --sidebar-wordmark-exit: 70ms;
   --sidebar-secondary-enter: 120ms;
   --sidebar-secondary-exit: 70ms;
+  --sidebar-recents-exit: 80ms;
   --sidebar-toggle-dock-delay: 70ms;
   --sidebar-content-offset: -6px;
   --sidebar-item-duration: 200ms;
@@ -123,12 +125,6 @@
   --sidebar-control-ease: cubic-bezier(0.2, 0, 0, 1);
   --sidebar-drawer-duration: 180ms;
   --sidebar-drawer-ease: cubic-bezier(0.215, 0.61, 0.355, 1);
-}
-
-@variant lg {
-  :root {
-    --shell-corner: 1.5rem;
-  }
 }
 
 .workspace-start-actions {
@@ -202,7 +198,6 @@
     --layer-delay: var(--sidebar-wordmark-delay);
     --layer-exit: var(--sidebar-wordmark-exit);
     --layer-enter-ease: var(--sidebar-rail-ease);
-    --layer-exit-ease: var(--sidebar-rail-ease);
   }
 
   .workspace-sidebar .workspace-start-secondary {
@@ -211,6 +206,12 @@
     --layer-exit: var(--sidebar-secondary-exit);
     --layer-offset: 0px;
     --layer-enter-ease: ease;
+  }
+
+  .workspace-sidebar[data-expanded="false"] .workspace-start-secondary svg {
+    translate: var(--sidebar-content-offset) 0;
+    transition: translate var(--sidebar-secondary-exit)
+      var(--sidebar-content-exit-ease);
   }
 
   .workspace-sidebar .workspace-sidebar-fold-content {
@@ -224,6 +225,14 @@
     --layer-enter: var(--sidebar-product-enter);
     --layer-delay: var(--sidebar-product-delay);
     --layer-exit: var(--sidebar-product-exit);
+    --layer-offset: 0px;
+    --layer-offset-block: -4px;
+  }
+
+  .workspace-sidebar[data-expanded="false"]
+    .workspace-recents-fold
+    > .workspace-sidebar-fold-content {
+    --layer-exit: var(--sidebar-recents-exit);
     --layer-offset: 0px;
   }
 
@@ -262,7 +271,7 @@
       .workspace-sidebar-fold-content
     ) {
     opacity: 0;
-    translate: var(--layer-offset) 0;
+    translate: var(--layer-offset) var(--layer-offset-block, 0px);
     visibility: hidden;
     transition:
       opacity var(--layer-exit) var(--layer-exit-ease),
@@ -381,6 +390,7 @@
     --sidebar-wordmark-exit: 0ms;
     --sidebar-secondary-enter: 0ms;
     --sidebar-secondary-exit: 0ms;
+    --sidebar-recents-exit: 0ms;
     --sidebar-toggle-dock-delay: 0ms;
     --sidebar-item-duration: 0ms;
     --sidebar-control-duration: 0ms;

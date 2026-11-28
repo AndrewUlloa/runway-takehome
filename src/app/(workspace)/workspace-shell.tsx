@@ -134,7 +134,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex h-dvh flex-col overflow-hidden">
       <PreviewBanner />
-      <div className="flex min-h-0 flex-1 flex-col gap-2 overflow-hidden bg-shell-backdrop p-2 md:flex-row lg:gap-4 lg:p-4">
+      <div className="flex min-h-0 flex-1 flex-col gap-(--workspace-shell-gutter) overflow-hidden bg-shell-backdrop p-(--workspace-shell-gutter) md:flex-row md:gap-0 md:ps-0">
         <aside
           aria-label="Workspace"
           className="workspace-sidebar hidden min-h-0 min-w-0 shrink-0 flex-col md:flex"
