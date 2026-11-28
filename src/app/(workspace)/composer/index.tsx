@@ -1,6 +1,13 @@
 "use client";
 
-import { type FormEvent, useEffect, useId, useRef, useState } from "react";
+import {
+  type ChangeEvent,
+  type FormEvent,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+} from "react";
 import { cn } from "../../../lib/cn";
 import { AccountRail } from "./account-rail";
 import { AddToPrompt } from "./add-to-prompt";
@@ -14,6 +21,10 @@ import { PromptSuggestions } from "./prompt-suggestions";
 import { SketchPad } from "./sketch-pad";
 import { composerButton } from "./variants";
 
+type ReferenceShortcut = { draft: string; offset: number };
+const shortcutHint =
+  "Reference menu open. Press Down Arrow to choose or Escape to keep typing.";
+
 export default function HomeComposer() {
   const id = useId();
   const [prompt, setPrompt] = useState("");
@@ -26,8 +37,13 @@ export default function HomeComposer() {
   const [mode, setMode] = useState("Ask");
   const [quality, setQuality] = useState("Quality");
   const [result, setResult] = useState<DemoResult | null>(null);
+  const [addOpen, setAddOpen] = useState(false);
+  const [shortcut, setShortcut] = useState<ReferenceShortcut | null>(null);
   const promptRef = useRef<HTMLTextAreaElement>(null);
   const fileRef = useRef<HTMLInputElement>(null);
+  const firstReferenceOption = useRef<HTMLButtonElement>(null);
+  const pickerShortcut = useRef<ReferenceShortcut | null>(null);
+  const composing = useRef(false);
   const sketchButtonRef = useRef<HTMLButtonElement>(null);
   const dragDepth = useRef(0);
   const atReferenceLimit = references.length >= 4;
@@ -46,6 +62,58 @@ export default function HomeComposer() {
     sketchButtonRef.current?.focus({ preventScroll: true });
   }
 
+  function closeAddMenu() {
+    setAddOpen(false);
+    setFeedback((message) => (message === shortcutHint ? "" : message));
+  }
+
+  function changePrompt(event: ChangeEvent<HTMLTextAreaElement>) {
+    const { selectionStart, value } = event.currentTarget;
+    const input = event.nativeEvent as InputEvent;
+    setPrompt(value);
+    if (addOpen && shortcut) closeAddMenu();
+    if (
+      composing.current ||
+      input.isComposing ||
+      input.inputType !== "insertText" ||
+      input.data !== "@"
+    )
+      return;
+    const offset = selectionStart - 1;
+    if (
+      value[offset] !== "@" ||
+      (offset > 0 && !/\s/.test(value[offset - 1])) ||
+      (selectionStart < value.length && !/\s/.test(value[selectionStart]))
+    )
+      return;
+    if (atReferenceLimit) {
+      setFeedback("Remove a reference to add another.");
+      return;
+    }
+    setShortcut({ draft: value, offset });
+    setAddOpen(true);
+    setFeedback(shortcutHint);
+  }
+
+  function consumeShortcut(used: ReferenceShortcut | null) {
+    if (!used || prompt !== used.draft) return;
+    const { draft, offset } = used;
+    const text = draft.slice(0, offset) + draft.slice(offset + 1);
+    setPrompt(text);
+    requestAnimationFrame(() => {
+      const input = promptRef.current;
+      if (input?.value === text) {
+        input.focus({ preventScroll: true });
+        input.setSelectionRange(offset, offset);
+      }
+    });
+  }
+
+  function openFiles(used: ReferenceShortcut | null = null) {
+    pickerShortcut.current = used;
+    fileRef.current?.click();
+  }
+
   function addSample() {
     if (atReferenceLimit) return;
     const sample: MediaReference = {
@@ -56,10 +124,14 @@ export default function HomeComposer() {
       detail: "Prepared demo media",
     };
     setReferences((current) => [...current, sample]);
+    consumeShortcut(shortcut);
     setFeedback("Sample sequence still attached.");
   }
 
-  function addFiles(files: FileList | null) {
+  function addFiles(
+    files: FileList | null,
+    used: ReferenceShortcut | null = null,
+  ) {
     if (!files?.length) return;
     const next: MediaReference[] = [];
     const problems: string[] = [];
@@ -102,7 +174,10 @@ export default function HomeComposer() {
         .filter(Boolean)
         .join(" "),
     );
-    if (next.length) setSketchOpen(false);
+    if (next.length) {
+      setSketchOpen(false);
+      consumeShortcut(used);
+    }
     promptRef.current?.focus({ preventScroll: true });
   }
 
@@ -184,7 +259,7 @@ export default function HomeComposer() {
           <button
             className={composerButton({ intent: "outline" })}
             disabled={atReferenceLimit}
-            onClick={() => fileRef.current?.click()}
+            onClick={() => openFiles()}
             type="button"
           >
             <ComposerIcon name="upload" />
@@ -222,7 +297,8 @@ export default function HomeComposer() {
           className="hidden"
           multiple
           onChange={(event) => {
-            addFiles(event.currentTarget.files);
+            addFiles(event.currentTarget.files, pickerShortcut.current);
+            pickerShortcut.current = null;
             event.currentTarget.value = "";
           }}
           ref={fileRef}
@@ -266,13 +342,36 @@ export default function HomeComposer() {
           className={styles.prompt}
           id="cutroom-composer-prompt"
           maxLength={4000}
-          onChange={(event) => setPrompt(event.currentTarget.value)}
+          onChange={changePrompt}
+          onCompositionEnd={() => {
+            composing.current = false;
+          }}
+          onCompositionStart={() => {
+            composing.current = true;
+            if (addOpen && shortcut) closeAddMenu();
+          }}
           onKeyDown={(event) => {
-            if (
-              event.key === "Enter" &&
-              !event.shiftKey &&
-              !event.nativeEvent.isComposing
-            ) {
+            if (composing.current || event.nativeEvent.isComposing) return;
+            if (addOpen && shortcut) {
+              if (event.key === "Escape") {
+                event.preventDefault();
+                closeAddMenu();
+                return;
+              }
+              if (
+                event.key === "ArrowDown" ||
+                (event.key === "Tab" && !event.shiftKey)
+              ) {
+                event.preventDefault();
+                firstReferenceOption.current?.focus();
+                return;
+              }
+              if (event.key === "Enter" && !event.shiftKey) {
+                event.preventDefault();
+                return;
+              }
+            }
+            if (event.key === "Enter" && !event.shiftKey) {
               event.preventDefault();
               event.currentTarget.form?.requestSubmit();
             }
@@ -301,7 +400,16 @@ export default function HomeComposer() {
           <div className={styles.toolbarGroup}>
             <AddToPrompt
               atLimit={atReferenceLimit}
-              onAttach={() => fileRef.current?.click()}
+              firstOptionRef={firstReferenceOption}
+              onAttach={() => openFiles(shortcut)}
+              onOpenChange={(open) => {
+                if (open) {
+                  setShortcut(null);
+                  setAddOpen(true);
+                } else {
+                  closeAddMenu();
+                }
+              }}
               onRestoreRail={
                 railVisible
                   ? undefined
@@ -311,6 +419,8 @@ export default function HomeComposer() {
                     }
               }
               onSample={addSample}
+              open={addOpen}
+              shortcutFocus={shortcut ? promptRef : undefined}
             />
             <ComposerModel model={model} onModelChange={setModel} />
           </div>
@@ -345,8 +455,8 @@ export default function HomeComposer() {
       </form>
       <div className="px-1 pt-3 text-xs leading-relaxed text-muted">
         <p id={`${id}-demo`}>
-          Local demo · prepared media · nothing is uploaded. Enter to send,
-          Shift + Enter for a new line.
+          Local demo · nothing is uploaded. Type @ to add a reference. Enter to
+          send, Shift + Enter for a new line.
         </p>
         <p
           aria-live="polite"
