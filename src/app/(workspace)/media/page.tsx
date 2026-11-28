@@ -1,10 +1,10 @@
 import Image from "next/image";
 import { shots } from "../../sequence";
+import { WorkspacePage } from "../workspace-page";
 
 export default function Media() {
   return (
-    <div className="mx-auto max-w-[104rem] p-4 sm:p-6 lg:p-8">
-      <h1 className="text-2xl font-semibold tracking-tight">Assets</h1>
+    <WorkspacePage title="Assets">
       <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {shots.map((shot) => (
           <li
@@ -25,6 +25,6 @@ export default function Media() {
           </li>
         ))}
       </ul>
-    </div>
+    </WorkspacePage>
   );
 }

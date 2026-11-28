@@ -4,7 +4,7 @@ An independent take-home prototype for Runway Labs. On Home, describe an edit, a
 
 Open the sample project from Home or Projects to scrub the playhead, split a shot at the current frame, and undo the split.
 
-Appearance offers System, Light and Dark settings and saves the preference in the browser.
+Open Appearance from the workspace profile or the Home toolbar to choose System, Light, or Dark. The preview updates immediately and saves the preference in the browser.
 
 ## Run locally
 
@@ -16,5 +16,7 @@ pnpm dev
 ```
 
 Open [localhost:3000](http://localhost:3000). Run `pnpm verify` for lint, type checking, and a production build.
+
+Shared UI primitives live in `src/components/ui`. The shadcn configuration selects Base UI and uses Cutroom’s semantic theme tokens.
 
 Read the [take-home brief](docs/take-home.md), [Runway visual references](docs/runway-reference.md), and [Codex orchestration guide](AGENTS.md).

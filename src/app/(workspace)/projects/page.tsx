@@ -1,10 +1,10 @@
 import { SampleSequenceCard } from "../sample-sequence-card";
+import { WorkspacePage } from "../workspace-page";
 
 export default function Projects() {
   return (
-    <div className="mx-auto max-w-[104rem] p-4 sm:p-6 lg:p-8">
-      <h1 className="text-2xl font-semibold tracking-tight">Projects</h1>
+    <WorkspacePage title="Projects">
       <SampleSequenceCard />
-    </div>
+    </WorkspacePage>
   );
 }

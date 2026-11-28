@@ -10,15 +10,18 @@ import {
   useState,
 } from "react";
 import { cn } from "../../lib/cn";
-import { readTheme, setDocumentTheme, themeKey, themeOptions } from "../theme";
+import { readTheme, setDocumentTheme, type Theme, themeKey } from "../theme";
 
 import { HomeActions } from "./home-actions";
 import { NewChatContext } from "./new-chat";
 import { PreviewBanner } from "./preview-banner";
+import { TopScrollFade } from "./top-scroll-fade";
+import { AppearanceOptions, AppearancePopover } from "./workspace-appearance";
 import {
   sidebarControlVariants,
   WorkspaceNavigation,
 } from "./workspace-navigation";
+import { WorkspaceSidebarFooter } from "./workspace-sidebar-footer";
 
 const menuControl = cn(sidebarControlVariants(), "workspace-sidebar-control");
 
@@ -52,7 +55,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const [draft, setDraft] = useState(0);
   const pendingPromptFocus = useRef(false);
-  const [theme, setTheme] = useState<(typeof themeOptions)[number]>("system");
+  const [theme, setTheme] = useState<Theme>("system");
   const [expanded, setExpanded] = useState(true);
   const mobileMenuRef = useRef<HTMLDialogElement>(null);
   const contentRef = useRef<HTMLElement>(null);
@@ -104,30 +107,18 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  function changeAppearance(next: Theme) {
+    setTheme(next);
+    setDocumentTheme(next);
+    try {
+      localStorage.setItem(themeKey, next);
+    } catch {
+      return;
+    }
+  }
+
   const appearance = (
-    <label className="flex shrink-0 items-center gap-2 text-xs text-muted">
-      Appearance
-      <select
-        className="rounded-control border border-line bg-panel px-2 py-1.5 text-ink"
-        onChange={(event) => {
-          const next = readTheme(event.currentTarget.value);
-          setTheme(next);
-          setDocumentTheme(next);
-          try {
-            localStorage.setItem(themeKey, next);
-          } catch {
-            return;
-          }
-        }}
-        value={theme}
-      >
-        {themeOptions.map((option) => (
-          <option key={option} value={option}>
-            {option[0].toUpperCase() + option.slice(1)}
-          </option>
-        ))}
-      </select>
-    </label>
+    <AppearanceOptions onChange={changeAppearance} value={theme} />
   );
 
   return (
@@ -139,9 +130,9 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
           className="workspace-sidebar hidden min-h-0 min-w-0 shrink-0 flex-col md:flex"
           data-expanded={expanded}
         >
-          <div className="relative flex min-h-14 shrink-0 items-center justify-end px-2">
+          <div className="relative flex min-h-14 shrink-0 items-center justify-end px-(--workspace-nav-padding)">
             <Wordmark
-              className="workspace-brand-link absolute start-3"
+              className="workspace-brand-link absolute start-(--workspace-nav-padding)"
               inert={!expanded}
             />
             <button
@@ -160,21 +151,22 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
                 stroke="currentColor"
                 strokeLinecap="round"
                 strokeLinejoin="round"
-                viewBox="0 0 20 20"
+                viewBox="0 0 24 24"
               >
-                <rect x="3" y="4" width="14" height="12" rx="2" />
-                <path d="M8 4v12" />
-                <path
-                  className="workspace-sidebar-chevron"
-                  d="m13.5 8-2 2 2 2"
-                />
+                <rect height="18" rx="2" width="18" x="3" y="3" />
+                <path d="M9 3v18" />
               </svg>
             </button>
           </div>
           <WorkspaceNavigation
+            collapsed={!expanded}
             id="workspace-navigation"
             onNewChat={startChat}
             pathname={pathname}
+          />
+          <WorkspaceSidebarFooter
+            appearance={appearance}
+            collapsed={!expanded}
           />
         </aside>
 
@@ -184,7 +176,10 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
             aria-haspopup="dialog"
             aria-label="Open navigation menu"
             className={menuControl}
-            onClick={() => mobileMenuRef.current?.showModal()}
+            onClick={(event) => {
+              event.currentTarget.focus();
+              mobileMenuRef.current?.showModal();
+            }}
             type="button"
           >
             <svg
@@ -212,8 +207,8 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
           }}
           ref={mobileMenuRef}
         >
-          <div className="flex h-full flex-col gap-2 p-2">
-            <div className="flex min-h-12 shrink-0 items-center justify-between px-2">
+          <div className="flex h-full flex-col p-2">
+            <div className="flex min-h-14 shrink-0 items-center justify-between px-(--workspace-nav-padding)">
               <Wordmark onClick={() => mobileMenuRef.current?.close()} />
               <button
                 aria-label="Close navigation menu"
@@ -234,10 +229,16 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
               </button>
             </div>
             <WorkspaceNavigation
+              container={mobileMenuRef}
               onNavigate={() => mobileMenuRef.current?.close()}
               onNewChat={startChat}
               pathname={pathname}
               presentation="drawer"
+            />
+            <WorkspaceSidebarFooter
+              appearance={appearance}
+              container={mobileMenuRef}
+              onNavigate={() => mobileMenuRef.current?.close()}
             />
           </div>
         </dialog>
@@ -246,7 +247,7 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
           className="@container/workspace isolate flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-shell border-[length:var(--workspace-shell-border)] border-shell-edge bg-shell-surface shadow-shell"
           data-slot="workspace-surface"
         >
-          <header className="flex min-h-14 shrink-0 items-center justify-between gap-4 border-b border-line px-(--workspace-toolbar-padding)">
+          <header className="flex min-h-14 shrink-0 items-center justify-between gap-4 px-(--workspace-toolbar-padding)">
             <span
               className={`truncate text-xs font-medium text-muted ${pathname === "/" ? "hidden @min-[30rem]/workspace:block" : ""}`}
             >
@@ -255,14 +256,15 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
             {pathname === "/" ? (
               <HomeActions appearance={appearance} />
             ) : (
-              appearance
+              <AppearancePopover>{appearance}</AppearancePopover>
             )}
           </header>
           <main
-            className="min-h-0 flex-1 overflow-auto overscroll-contain"
+            className="min-h-0 flex-1 overflow-auto overscroll-contain scroll-pt-6"
             id="workspace-content"
             ref={contentRef}
           >
+            <TopScrollFade surface="page" />
             <NewChatContext.Provider value={{ draft, focusPrompt }}>
               {children}
             </NewChatContext.Provider>

@@ -1,6 +1,6 @@
 export const themeKey = "cutroom-appearance";
 export const themeOptions = ["system", "light", "dark"] as const;
-type Theme = (typeof themeOptions)[number];
+export type Theme = (typeof themeOptions)[number];
 
 export function readTheme(value: string | null): Theme {
   return value === "light" || value === "dark" ? value : "system";

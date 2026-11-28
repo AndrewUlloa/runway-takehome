@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Geist Sans";
+  src: url("/fonts/geist-sans-variable.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+}
+
 /* md controls navigation mode. lg controls editor density and surface insets. */
 @theme static {
   --breakpoint-md: 48rem;
@@ -19,6 +27,21 @@
   --color-shell-surface: var(--surface-shell);
   --color-shell-edge: var(--border-shell);
   --color-preview-banner: var(--surface-preview-banner);
+  --color-background: var(--surface-canvas);
+  --color-foreground: var(--text-primary);
+  --color-card: var(--surface-panel);
+  --color-card-foreground: var(--text-primary);
+  --color-popover: var(--surface-popover);
+  --color-popover-foreground: var(--text-primary);
+  --color-primary: var(--text-accent);
+  --color-primary-foreground: var(--surface-panel);
+  --color-secondary: var(--surface-active);
+  --color-secondary-foreground: var(--text-primary);
+  --color-muted-foreground: var(--text-muted);
+  --color-accent-foreground: var(--surface-panel);
+  --color-border: var(--border-default);
+  --color-input: var(--border-default);
+  --color-ring: var(--text-accent);
   --radius-shell: var(--shell-corner);
   --shadow-shell: var(--surface-shell-shadow);
 }
@@ -26,23 +49,24 @@
 @theme {
   --radius-control: 0.375rem;
   --ease-editor: cubic-bezier(0, 0, 0.2, 1);
-  --font-sans: Arial, Helvetica, sans-serif;
+  --font-sans: "Geist Sans", system-ui, sans-serif;
 }
 
 :root {
   color-scheme: light dark;
-  --surface-canvas: light-dark(#f5f5f0, #101112);
-  --surface-panel: light-dark(#fff, #191b1d);
-  --surface-hover: light-dark(#eceee7, #25282c);
-  --surface-active: light-dark(#e2ebd8, #303c2b);
-  --border-default: light-dark(#d4d7ce, #36393e);
-  --text-muted: light-dark(#555950, #a4a8b1);
-  --text-primary: light-dark(#1a1d18, #f5f6f7);
-  --text-accent: light-dark(#355620, #b9f578);
-  --surface-shell-backdrop: light-dark(#e7e9e1, #1c1e21);
-  --surface-shell: light-dark(#f9faf6, #101112);
-  --surface-preview-banner: light-dark(#e2ead4, #283622);
-  --border-shell: light-dark(#c9cdc1, #373a3e);
+  --surface-canvas: light-dark(#f4f4f0, #101116);
+  --surface-panel: light-dark(#fff, #17181c);
+  --surface-popover: light-dark(#fff, #22242d);
+  --surface-hover: light-dark(#efefeb, #262933);
+  --surface-active: light-dark(#e3e4de, #303440);
+  --border-default: light-dark(#d5d5ce, #373a44);
+  --text-muted: light-dark(#61625c, #aaaebb);
+  --text-primary: light-dark(#1f201d, #f2f3f6);
+  --text-accent: light-dark(#3e5929, #c7eb9e);
+  --surface-shell-backdrop: light-dark(#eaeae6, #1b1d24);
+  --surface-shell: light-dark(#fafaf7, #000);
+  --surface-preview-banner: light-dark(#e8ecdf, #242a21);
+  --border-shell: light-dark(#d3d3cd, #343741);
   --brand-wordmark-ink: light-dark(#000, #fff);
   --surface-shell-shadow:
     0 1px 2px light-dark(rgb(29 35 24 / 12%), rgb(0 0 0 / 32%)),
@@ -54,7 +78,9 @@
   --workspace-icon-stroke: 1.5;
   --workspace-control-size: 2rem;
   --workspace-nav-row-height: 2.25rem;
-  --workspace-nav-gap: 0.25rem;
+  --workspace-nav-row-gap: 0.125rem;
+  --workspace-nav-icon-gap: 0.5rem;
+  --workspace-footer-gap: 0.25rem;
   --workspace-nav-padding: 0.5rem;
   --workspace-nav-radius: 0.5rem;
   --workspace-toolbar-padding: clamp(1rem, 2cqi + 0.5rem, 2rem);
@@ -102,23 +128,33 @@
     opacity: 0;
     visibility: hidden;
   }
-
-  .workspace-sidebar-chevron {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: scale var(--sidebar-control-duration)
-      var(--sidebar-control-ease);
-  }
-
-  .workspace-sidebar[data-expanded="false"] .workspace-sidebar-chevron {
-    scale: -1 1;
-  }
 }
 
 .workspace-navigation {
   min-height: 0;
   overflow-x: hidden;
   overflow-y: auto;
+}
+
+.workspace-top-scroll-fade {
+  --fade-size: 1.5rem;
+  --fade-surface: var(--surface-shell);
+  position: sticky;
+  z-index: 2;
+  inset-block-start: 0;
+  flex: none;
+  block-size: var(--fade-size);
+  margin-block-end: calc(-1 * var(--fade-size));
+  pointer-events: none;
+  opacity: 0;
+  background: color-mix(in srgb, var(--fade-surface) 88%, transparent);
+  backdrop-filter: blur(5px);
+  mask-image: linear-gradient(to bottom, black, transparent);
+}
+
+.workspace-top-scroll-fade-sidebar {
+  --fade-surface: var(--surface-shell-backdrop);
+  margin-inline: calc(-1 * var(--workspace-nav-padding));
 }
 
 .workspace-nav-item {
@@ -172,6 +208,7 @@
 }
 
 body {
+  isolation: isolate;
   background: var(--surface-canvas);
   color: var(--text-primary);
 }

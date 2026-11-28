@@ -1,4 +1,5 @@
 "use client";
+import { RadioGroup, RadioGroupItem } from "../../../components/ui/radio-group";
 import { cn } from "../../../lib/cn";
 import { composerButton } from "./variants";
 
@@ -23,28 +24,42 @@ export function ComposerSettings({
       className="mt-3 grid gap-3 rounded-control border border-line bg-canvas p-3 sm:grid-cols-2"
       id={id}
     >
-      <label className="grid gap-1 text-xs text-muted">
-        Mode
-        <select
-          className="min-h-9 rounded-control border border-line bg-panel px-2 text-sm text-ink"
-          onChange={(event) => onModeChange(event.currentTarget.value)}
+      <div className="min-w-0 space-y-1">
+        <p className="text-xs text-muted" id={`${id}-mode-label`}>
+          Mode
+        </p>
+        <RadioGroup
+          aria-labelledby={`${id}-mode-label`}
+          className="grid grid-cols-2 gap-1 rounded-control border border-line bg-panel p-1 text-ink"
+          onValueChange={onModeChange}
           value={mode}
         >
-          <option>Ask</option>
-          <option>Storyboard</option>
-        </select>
-      </label>
-      <label className="grid gap-1 text-xs text-muted">
-        Rendering preference
-        <select
-          className="min-h-9 rounded-control border border-line bg-panel px-2 text-sm text-ink"
-          onChange={(event) => onQualityChange(event.currentTarget.value)}
+          <RadioGroupItem className="cursor-pointer" value="Ask">
+            Ask
+          </RadioGroupItem>
+          <RadioGroupItem className="cursor-pointer" value="Storyboard">
+            Storyboard
+          </RadioGroupItem>
+        </RadioGroup>
+      </div>
+      <div className="min-w-0 space-y-1">
+        <p className="text-xs text-muted" id={`${id}-quality-label`}>
+          Rendering preference
+        </p>
+        <RadioGroup
+          aria-labelledby={`${id}-quality-label`}
+          className="grid grid-cols-2 gap-1 rounded-control border border-line bg-panel p-1 text-ink"
+          onValueChange={onQualityChange}
           value={quality}
         >
-          <option>Quality</option>
-          <option>Speed</option>
-        </select>
-      </label>
+          <RadioGroupItem className="cursor-pointer" value="Quality">
+            Quality
+          </RadioGroupItem>
+          <RadioGroupItem className="cursor-pointer" value="Speed">
+            Speed
+          </RadioGroupItem>
+        </RadioGroup>
+      </div>
       <p className="text-xs text-muted sm:col-span-2">
         Preview settings for this local demo.
       </p>

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { creativeDestinations, projectDestinations } from "../destinations";
+import { WorkspacePage } from "../workspace-page";
 
 const sections = creativeDestinations.filter(({ href }) => href !== "/");
 
@@ -22,10 +23,7 @@ export default async function CreativeSection({
   }
 
   return (
-    <div className="mx-auto max-w-[104rem] p-4 sm:p-6 lg:p-8">
-      <h1 className="text-2xl font-semibold tracking-tight">
-        {destination.title}
-      </h1>
+    <WorkspacePage title={destination.title}>
       {section === "more" ? (
         <ul className="mt-4 space-y-2">
           {projectDestinations.map(({ href, title }) => (
@@ -41,6 +39,6 @@ export default async function CreativeSection({
           This section is a placeholder in the local prototype.
         </p>
       )}
-    </div>
+    </WorkspacePage>
   );
 }
