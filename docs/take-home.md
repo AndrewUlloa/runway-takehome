@@ -25,4 +25,4 @@ The interaction is a functional experiment in how emerging video capabilities mi
 
 ### Prototype constraints
 
-The prototype opens directly in an editing session and runs locally. The reference is a 14-inch MacBook Pro at a 1512 × 982 CSS-pixel viewport. From 1024 CSS px up, the source bin and viewer sit side by side. At smaller widths, the interface stacks and the timeline remains operable. Light and dark themes share the same layout and controls.
+The prototype runs locally. On Home, select **Edit in Timeline** to open the sample sequence in Agent’s Cut view. The reference is a 14-inch MacBook Pro at a 1512 × 982 CSS-pixel viewport. From 1024 CSS px up, the source bin and viewer sit side by side. At smaller widths, the interface stacks and the timeline remains operable. Light and dark themes share the same layout and controls.

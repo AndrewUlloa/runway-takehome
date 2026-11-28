@@ -25,7 +25,7 @@ export function WorkspaceProductSwitcher({
   return (
     <nav
       aria-label="Switch product"
-      className="mt-1 mb-2 grid shrink-0 grid-cols-3 rounded-[var(--workspace-nav-radius)] bg-panel p-0.5 ring-1 ring-line ring-inset"
+      className="mt-1 mb-2 grid shrink-0 grid-cols-3 rounded-[var(--workspace-nav-radius)] bg-panel p-0.5 ring-1 ring-line ring-inset md:mb-1"
     >
       <Link
         aria-current={inAds ? undefined : "true"}

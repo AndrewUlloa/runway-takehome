@@ -1,3 +1,5 @@
+export const agentCutHref = "/agent?tab=cut";
+
 export const creativeDestinations = [
   { href: "/", title: "Home", icon: "home" },
   { href: "/agent", title: "Agent", icon: "agent" },
@@ -12,5 +14,4 @@ export const creativeDestinations = [
 export const projectDestinations = [
   { href: "/projects", title: "Projects", icon: "projects" },
   { href: "/media", title: "Assets", icon: "media" },
-  { href: "/timeline", title: "Timeline", icon: "timeline" },
 ] as const;

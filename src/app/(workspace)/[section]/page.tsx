@@ -3,7 +3,9 @@ import { notFound } from "next/navigation";
 import { creativeDestinations, projectDestinations } from "../destinations";
 import { WorkspacePage } from "../workspace-page";
 
-const sections = creativeDestinations.filter(({ href }) => href !== "/");
+const sections = creativeDestinations.filter(
+  ({ href }) => href !== "/" && href !== "/agent",
+);
 
 export const dynamicParams = false;
 

@@ -12,7 +12,11 @@ import {
 } from "../../components/ui/popover";
 import { RadioGroup, RadioGroupItem } from "../../components/ui/radio-group";
 import { cn } from "../../lib/cn";
-import { creativeDestinations, projectDestinations } from "./destinations";
+import {
+  agentCutHref,
+  creativeDestinations,
+  projectDestinations,
+} from "./destinations";
 import { TopScrollFade } from "./top-scroll-fade";
 import { useWorkspaceScroll } from "./use-workspace-scroll";
 import { WorkspaceProductSwitcher } from "./workspace-product-switcher";
@@ -41,24 +45,33 @@ const primaryDestinations = creativeDestinations.filter(
   (destination) => !isUtility(destination),
 );
 const workspaceDestinations = [
-  ...projectDestinations.filter(({ href }) => href !== "/timeline"),
+  ...projectDestinations,
   ...creativeDestinations.filter(isUtility),
 ];
-const editorDestinations = projectDestinations.filter(
-  ({ href }) => href === "/timeline",
-);
 
 export const sidebarControlVariants = cva(
-  "inline-flex size-[var(--workspace-control-size,2rem)] shrink-0 items-center justify-center rounded-[var(--workspace-nav-radius,0.375rem)] border text-muted transition-colors duration-120 hover:bg-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[var(--workspace-focus-offset,2px)] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none [&_svg]:size-[var(--workspace-icon-size,1rem)] [&_svg]:shrink-0",
+  "inline-flex size-[var(--workspace-control-size,2rem)] shrink-0 items-center justify-center rounded-[var(--workspace-nav-radius,0.375rem)] text-muted transition-colors duration-120 hover:bg-hover hover:text-ink focus-visible:outline-2 focus-visible:outline-accent focus-visible:outline-offset-[var(--workspace-focus-offset,2px)] disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none [&_svg]:size-[var(--workspace-icon-size,1rem)] [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        outline: "border-line bg-panel",
-        subtle: "border-transparent bg-transparent",
+        outline: "border border-line bg-panel",
+        subtle: "bg-transparent",
       },
     },
     defaultVariants: {
-      variant: "outline",
+      variant: "subtle",
+    },
+  },
+);
+
+const startActionsVariants = cva(
+  "workspace-start-actions mt-1 mb-4 grid shrink-0 rounded-[var(--workspace-nav-radius)]",
+  {
+    variants: {
+      presentation: {
+        rail: "bg-transparent",
+        split: "bg-panel ring-1 ring-line ring-inset",
+      },
     },
   },
 );
@@ -216,10 +229,10 @@ function WorkspaceRecents({
       ) : (
         <Link
           className={cn(navigationItemVariants(), "text-xs")}
-          href="/timeline"
+          href={agentCutHref}
           onClick={onNavigate}
         >
-          <NavigationIcon name="timeline" />
+          <WorkspaceIcon name="timeline" />
           <span className="min-w-0 truncate">Sample sequence</span>
         </Link>
       )}
@@ -254,7 +267,11 @@ function WorkspaceStartActions({
   }
 
   return (
-    <div className="workspace-start-actions mt-1 mb-4 grid shrink-0 rounded-[var(--workspace-nav-radius)] bg-panel ring-1 ring-line ring-inset">
+    <div
+      className={startActionsVariants({
+        presentation: collapsed ? "rail" : "split",
+      })}
+    >
       <button
         aria-label="New Chat"
         className={cn(
@@ -289,7 +306,7 @@ function WorkspaceStartActions({
             </PopoverTitle>
             <Link
               className={navigationItemVariants()}
-              href="/timeline"
+              href={agentCutHref}
               onClick={navigate}
             >
               <WorkspaceIcon name="timeline" />
@@ -360,13 +377,6 @@ export function WorkspaceNavigation({
         onNavigate={onNavigate}
         pathname={pathname}
         title="Projects and tools"
-      />
-      <hr className="mx-2 my-2 shrink-0 border-line" />
-      <NavigationGroup
-        items={editorDestinations}
-        onNavigate={onNavigate}
-        pathname={pathname}
-        title="Editor"
       />
       <div
         className="workspace-sidebar-fold workspace-recents-fold"

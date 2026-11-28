@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { agentCutHref } from "../destinations";
 
 export type DemoResult = {
   prompt: string;
@@ -56,7 +57,7 @@ export function DemoResponse({ result }: { result: DemoResult }) {
       </p>
       <Link
         className="mt-3 inline-flex min-h-9 items-center text-sm font-medium text-accent underline underline-offset-4"
-        href="/timeline"
+        href={agentCutHref}
       >
         Open sample sequence →
       </Link>

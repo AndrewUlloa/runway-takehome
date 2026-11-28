@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { shots } from "../sequence";
+import { agentCutHref } from "./destinations";
 
 const cover = shots[0];
 
@@ -8,7 +9,7 @@ export function SampleSequenceCard() {
   return (
     <Link
       className="mt-5 block max-w-md overflow-hidden rounded-lg border border-line bg-panel hover:bg-hover"
-      href="/timeline"
+      href={agentCutHref}
     >
       <div className="relative aspect-video bg-panel">
         <Image
