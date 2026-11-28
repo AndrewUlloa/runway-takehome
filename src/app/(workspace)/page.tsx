@@ -7,8 +7,8 @@ import { SampleSequenceCard } from "./sample-sequence-card";
 
 export default function Home() {
   return (
-    <div className="mx-auto max-w-5xl px-4 pt-8 pb-10 sm:px-6 lg:px-8 lg:pt-12">
-      <div className="mx-auto max-w-3xl">
+    <div className="mx-auto w-full max-w-(--home-page-max-width) px-(--home-page-padding) pt-8 pb-10 lg:pt-12">
+      <div className="mx-auto w-full max-w-(--home-composer-max-width)">
         <h1 className="mb-6 text-2xl font-semibold tracking-tight sm:text-3xl">
           Start a creative draft
         </h1>
@@ -23,10 +23,7 @@ export default function Home() {
           Edit in Timeline
         </Link>
       </div>
-      <section
-        aria-labelledby="home-projects"
-        className="mx-auto mt-10 max-w-3xl"
-      >
+      <section aria-labelledby="home-projects" className="mt-10">
         <h2 className="text-xl font-semibold tracking-tight" id="home-projects">
           Projects
         </h2>

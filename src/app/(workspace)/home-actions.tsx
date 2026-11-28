@@ -41,7 +41,7 @@ export function HomeActions() {
   return (
     <fieldset
       aria-label="Workspace actions"
-      className="ml-auto flex shrink-0 items-center gap-1.5"
+      className="ml-auto flex shrink-0 items-center gap-2"
     >
       <Popover>
         <PopoverTrigger className={homeAction({ appearance: "outline" })}>

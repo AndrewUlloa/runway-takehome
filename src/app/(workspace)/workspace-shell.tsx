@@ -57,6 +57,7 @@ function Wordmark({
 
 export function WorkspaceShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
+  const isHome = pathname === "/";
   const router = useRouter();
   const [draft, setDraft] = useState(0);
   const pendingPromptFocus = useRef(false);
@@ -230,13 +231,23 @@ export function WorkspaceShell({ children }: { children: ReactNode }) {
           className="@container/workspace isolate flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden rounded-shell border-[length:var(--workspace-shell-border)] border-shell-edge bg-shell-surface shadow-shell"
           data-slot="workspace-surface"
         >
-          <header className="flex min-h-14 shrink-0 items-center justify-between gap-4 px-(--workspace-toolbar-padding)">
+          <header
+            className={cn(
+              "flex min-h-14 shrink-0 items-center justify-between",
+              isHome
+                ? "gap-3 ps-(--home-toolbar-padding-start) pe-(--home-toolbar-padding-end)"
+                : "gap-4 px-(--workspace-toolbar-padding)",
+            )}
+          >
             <span
-              className={`truncate text-xs font-medium text-muted ${pathname === "/" ? "hidden @min-[30rem]/workspace:block" : ""}`}
+              className={cn(
+                "truncate text-xs font-medium text-muted",
+                isHome && "hidden @min-[30rem]/workspace:block",
+              )}
             >
               Cutroom · Independent prototype
             </span>
-            {pathname === "/" ? (
+            {isHome ? (
               <HomeActions />
             ) : (
               <AppearancePopover>{appearance}</AppearancePopover>

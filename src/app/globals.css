@@ -93,6 +93,11 @@
   --workspace-sidebar-header-end: 0.75rem;
   --workspace-nav-radius: 0.5rem;
   --workspace-toolbar-padding: clamp(1rem, 2cqi + 0.5rem, 2rem);
+  --home-page-padding: 1.5rem;
+  --home-page-max-width: 72.5rem;
+  --home-composer-max-width: 52.5rem;
+  --home-toolbar-padding-start: 0.625rem;
+  --home-toolbar-padding-end: calc(var(--home-page-padding) / 2);
   --workspace-focus-width: 2px;
   --workspace-focus-offset: -2px;
   --sidebar-open-width: 16rem;
