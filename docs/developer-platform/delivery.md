@@ -290,7 +290,7 @@ A release is ready when all of these are true:
 
 ### Results
 
-The flow review's first round covered written specs only. 12 of the 55 flows at that time passed. After fixes to the product, legal and delivery files, 17 of 62 pass. Most of the rest wait on updated console and playground specs. Most failures trace to five blockers, listed here. Settled items still need a recheck by the flow review. DOC-1 was the first product screen submitted. No release has passed.
+The flow review has checked every written spec. 28 of 62 flows pass, up from 17 after the console spec was updated. In R1, 13 of 21 pass. The 8 that fail are ACC-2 and ACC-9 (console), KEY-4 (product) and PLY-1 to PLY-5 (playground, whose spec hasn't been updated yet and is the largest open item). A spec pass only means the flow is ready to draw. The table lists the five blockers from the first round and how each is being settled. No design has passed all three reviews, and no release has passed.
 
 | Blocker | How it is being settled | Owner |
 | --- | --- | --- |
@@ -307,11 +307,13 @@ The visual review has checked the card and OG samples for execution only, becaus
 
 KEY-1, BIL-1, ACC-1 and ACC-2 were submitted for review in dark on December 29, 2026, as 38 images in the project's `console/screens` folder. Every submitted state is at 390, and each flow's default is at 390, 768 and 1440. They can't pass until the light set and the remaining tablet and desktop states are supplied. The first accessibility review found no contrast failures in the sampled text. Before the demo, the console needs copied and copy failed states, creating and payment processing states, the date picker, and short-screen behavior. The current sidebar item needs a clearer marker, and ACC-2 has no page for choosing a new password. The API console thread owns these. The first visual review failed all four flows, mostly on shared component values such as corner radius, dialog size and header alignment, so a few component fixes should clear most findings. The design system thread is settling five shared values that the docs and console draw differently.
 
+The flow review failed all four designs too. ACC-1 shows a 6-digit code form but the email has 8 digits, which is a blocker. ACC-2 lacks the new password page. KEY-1 lacks a version for someone who already has credits, and a failed check. BIL-1 lacks card entry on a first purchase and shows the wrong date for the spending cap. All four lack the independent concept label. The code samples in PR 10 send correct requests to a local stand-in, not to Runway, with four major points open.
+
 Paper file checks: the design system file passes F1 to F4. The docs, console, playground and emails files are not reviewed yet.
 
 | Release | Visual | Flow | Accessibility |
 | --- | --- | --- | --- |
-| R1 | DOC-1 failed at all sizes, 7 findings. KEY-1, BIL-1, ACC-1 and ACC-2 failed at all sizes in dark. Card and OG samples passed except 1 | DOC-1 failed at all sizes, 4 major findings (S1 to S4) | DOC-1 in review, findings A to H open. KEY-1, BIL-1, ACC-1 and ACC-2 in review, not passed |
+| R1 | DOC-1 failed at all sizes, 7 findings. KEY-1, BIL-1, ACC-1 and ACC-2 failed at all sizes in dark. Card and OG samples passed except 1 | DOC-1 failed at all sizes, 4 major findings (S1 to S4). KEY-1, BIL-1, ACC-1 and ACC-2 failed, findings T1 to T6. 13 of 21 specs pass | DOC-1 in review, findings A to H open. KEY-1, BIL-1, ACC-1 and ACC-2 in review, not passed |
 | R2 | Not started | Specs failed | Not started |
 | R3 | Not started | Specs failed | Not started |
 | R4 | Not started | Specs failed | Not started |
