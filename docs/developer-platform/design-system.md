@@ -101,6 +101,28 @@ In Paper, set `size="touch"` on Button and Field, and `touch` on NavItem, Tab, M
 - **Dialog widths:** use 640 for anything with a form and 360 for a yes or no question. There is no 480.
 - **Disabled controls:** `action-disabled` fill, `text-tertiary` label and a `border-strong` edge. Runway's `text-disabled` is too faint to read. Disabled tabs and menu items use the same label color with no fill.
 
+## Gaps and padding
+
+Space between parts of a page grows smoothly with the window, using `clamp()`. This is the pattern from Andrew's other projects: a few tokens named for their job, each with a phone and a desktop size in rem.
+
+| Token | 390 | 768 | 1440 | Use it for |
+| --- | --- | --- | --- | --- |
+| `--space-gutter` | 16 | 20 | 24 | Side padding inside the shell |
+| `--space-gutter-half` | 8 | 10 | 12 | Half the gutter, for tighter edges |
+| `--space-page-block` | 24 | 36 | 48 | Top and bottom padding of a page |
+| `--space-section-gap` | 32 | 36 | 40 | Between sections of a page |
+| `--space-stack-gap` | 12 | 14 | 16 | Between a heading, its text and its content |
+| `--space-column-gap` | 32 | 48 | 64 | Between columns |
+| `--space-panel-padding` | 16 | 18 | 20 | Inside workspace panes and large panels |
+| `--text-page-title` | 32 / 40 | 34 / 42 | 36 / 44 | Page title size and line height |
+
+- **In code:** use the token by itself, such as `padding-inline: var(--space-gutter)`. Don't change it at a breakpoint. It already moves between 384 and 1152 wide and stops at both ends.
+- **In Paper:** there is no `clamp()`, so each token has three fixed values. Use the one for the board: `--spacing-gutter-mobile` on 390, `--spacing-gutter-tablet` on 768 and `--spacing-gutter-desktop` on 1440. These are the code's values rounded to a whole pixel.
+- **What stays fixed:** the header, side navigation, footer, the 12 gap around the shell, and the padding inside buttons, fields, menus and dialogs. Use `--space-1` to `--space-64` there. If the value never changes, don't wrap it in `clamp()`.
+- **Off the scale:** 5 in Toast and 14 in the touch side navigation. They center text and line up icons.
+
+To add one, give its phone and desktop sizes in `fluidSpacing` in `tokens.mjs` and rebuild. The build works out the CSS and the Paper values.
+
 ## Paper components
 
 The [Components page](https://app.paper.design/file/01MB1TDEFF08Y0Z3KSX42XX553/Pa6) shows every state in dark and light. All components take `theme` (`dark` or `light`), except `Icon`.
@@ -154,11 +176,11 @@ The rounded surface stays in place while the page scrolls. Content moves inside 
 
 The Components page has scrolled and end of page boards at 1440, 768 and 390, in dark and light.
 
-To build it, let the page scroll normally. This keeps the browser's own scrolling, find in page and phone toolbars working. Draw the border and cover the corners with a sticky frame that ignores clicks: `position: sticky; top: 72px; height: calc(100dvh - 84px); pointer-events: none`. On phones, use 56 and `calc(100dvh - 56px)`. Give headings a `scroll-margin-top` that clears the header and the "On this page" bar.
+To build it, let the page scroll normally. This keeps the browser's own scrolling, find in page and phone toolbars working. Draw the border and cover the corners with a sticky frame that ignores clicks: `position: sticky; top: 72px; height: calc(100dvh - 84px); pointer-events: none`. On phones, use 56 and `calc(100dvh - 56px)`. Give the content `--space-gutter` side padding and `--space-page-block` above and below. Give headings a `scroll-margin-top` that clears the header and the "On this page" bar.
 
 ### Docs page layout
 
-- **1440:** the article is 720 wide, then a 64 gap, then a 240 right column. `Shell` sets the gap. Pass the article as `children` and the right column as `aside`.
+- **1440:** the article is 720 wide, then the column gap (64), then a 240 right column. `Shell` sets the gap. Pass the article as `children` and the right column as `aside`.
 - **Right column:** "On this page", a 24 gap, Copy for LLMs, an 8 gap, then the updated date. It stays 24 below the top of the surface. If the list is too tall, only the list scrolls.
 - **API reference:** Copy for LLMs and the date sit at the top of the 472 wide examples column.
 - **Below 1024:** Copy for LLMs and the date sit under the page title. After scrolling, a 44 high "On this page" bar stays at the top of the surface, names the current heading and has an icon copy button.

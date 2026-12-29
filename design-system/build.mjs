@@ -24,6 +24,30 @@ const px = (group, prefix) =>
     ([name, value]) => `  --${prefix}-${name}: ${value}px;`,
   );
 
+// clamp(min, rem + vw, max). The rem part keeps the value growing with the reader's text size.
+const rem = (n) => `${Number((n / 16).toFixed(4))}rem`;
+const clamp = ([min, max]) => {
+  const [from, to] = t.fluidRange;
+  const slope = (max - min) / (to - from);
+  return `clamp(${rem(min)}, ${rem(min - slope * from)} + ${Number((slope * 100).toFixed(4))}vw, ${rem(max)})`;
+};
+const fluidCss = [
+  ...Object.entries(t.fluidSpacing).map(
+    ([name, range]) => `  --space-${name}: ${clamp(range)};`,
+  ),
+  ...Object.entries(t.fluidText).map(
+    ([name, [font, line]]) =>
+      `  --text-${name}: ${clamp(font)};\n  --text-${name}--line-height: ${clamp(line)};`,
+  ),
+].join("\n");
+const atBoards = (range) =>
+  Object.fromEntries(
+    Object.entries(t.boards).map(([board, width]) => [
+      board,
+      Math.round(t.fluidAt(range, width)),
+    ]),
+  );
+
 const dark = [...themed(1), ...shadows(1)].join("\n");
 const light = [...themed(0), ...shadows(0)].join("\n");
 const nested = (block) => block.replace(/^/gm, "  ");
@@ -67,6 +91,7 @@ ${Object.entries(t.text)
   )
   .join("\n")}
 ${t.spacing.map((n) => `  --space-${n}: ${n}px;`).join("\n")}
+${fluidCss}
 ${[...px(t.radius, "radius"), ...px(t.container, "container"), ...px(t.size, "size")].join("\n")}
 ${Object.entries(t.motion)
   .map(([n, v]) => `  --${n}: ${v};`)
@@ -107,6 +132,21 @@ out(
     font,
     localeFont,
     spacing,
+    fluidSpacing: Object.fromEntries(
+      Object.entries(t.fluidSpacing).map(([name, range]) => [
+        name,
+        { css: clamp(range), ...atBoards(range) },
+      ]),
+    ),
+    fluidText: Object.fromEntries(
+      Object.entries(t.fluidText).map(([name, [font, line]]) => [
+        name,
+        {
+          size: { css: clamp(font), ...atBoards(font) },
+          lineHeight: { css: clamp(line), ...atBoards(line) },
+        },
+      ]),
+    ),
     radius,
     breakpoint,
     container,
@@ -145,6 +185,20 @@ out(
       paper("letterSpacing", `--tracking-${n}`, v),
     ),
     ...spacing.map((n) => paper("spacing", `--spacing-${n}`, `${n}px`)),
+    // Paper has no clamp(), so each fluid value gets one token per board width.
+    ...Object.entries(t.fluidSpacing).flatMap(([n, range]) =>
+      Object.entries(atBoards(range)).map(([board, v]) =>
+        paper("spacing", `--spacing-${n}-${board}`, `${v}px`),
+      ),
+    ),
+    ...Object.entries(t.fluidText).flatMap(([n, [font, line]]) => [
+      ...Object.entries(atBoards(font)).map(([board, v]) =>
+        paper("fontSize", `--text-${n}-${board}`, `${v}px`),
+      ),
+      ...Object.entries(atBoards(line)).map(([board, v]) =>
+        paper("lineHeight", `--leading-${n}-${board}`, `${v}px`),
+      ),
+    ]),
     ...Object.entries(radius).map(([n, v]) =>
       paper("radius", `--radius-${n}`, `${v}px`),
     ),
@@ -154,8 +208,8 @@ out(
     ...Object.entries(t.size).map(([n, v]) =>
       paper("spacing", `--size-${n}`, `${v}px`),
     ),
-    ...Object.entries({ mobile: 390, tablet: 768, desktop: 1440 }).map(
-      ([n, v]) => paper("breakpoint", `--breakpoint-${n}`, `${v}px`),
+    ...Object.entries(t.boards).map(([n, v]) =>
+      paper("breakpoint", `--breakpoint-${n}`, `${v}px`),
     ),
   ]),
 );

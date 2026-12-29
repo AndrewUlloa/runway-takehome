@@ -1511,6 +1511,11 @@
   },
   {
     "type": "spacing",
+    "name": "--spacing-10",
+    "value": "10px"
+  },
+  {
+    "type": "spacing",
     "name": "--spacing-12",
     "value": "12px"
   },
@@ -1548,6 +1553,141 @@
     "type": "spacing",
     "name": "--spacing-64",
     "value": "64px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-gutter-mobile",
+    "value": "16px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-gutter-tablet",
+    "value": "20px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-gutter-desktop",
+    "value": "24px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-gutter-half-mobile",
+    "value": "8px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-gutter-half-tablet",
+    "value": "10px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-gutter-half-desktop",
+    "value": "12px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-page-block-mobile",
+    "value": "24px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-page-block-tablet",
+    "value": "36px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-page-block-desktop",
+    "value": "48px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-section-gap-mobile",
+    "value": "32px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-section-gap-tablet",
+    "value": "36px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-section-gap-desktop",
+    "value": "40px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-stack-gap-mobile",
+    "value": "12px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-stack-gap-tablet",
+    "value": "14px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-stack-gap-desktop",
+    "value": "16px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-column-gap-mobile",
+    "value": "32px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-column-gap-tablet",
+    "value": "48px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-column-gap-desktop",
+    "value": "64px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-panel-padding-mobile",
+    "value": "16px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-panel-padding-tablet",
+    "value": "18px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-panel-padding-desktop",
+    "value": "20px"
+  },
+  {
+    "type": "fontSize",
+    "name": "--text-page-title-mobile",
+    "value": "32px"
+  },
+  {
+    "type": "fontSize",
+    "name": "--text-page-title-tablet",
+    "value": "34px"
+  },
+  {
+    "type": "fontSize",
+    "name": "--text-page-title-desktop",
+    "value": "36px"
+  },
+  {
+    "type": "lineHeight",
+    "name": "--leading-page-title-mobile",
+    "value": "40px"
+  },
+  {
+    "type": "lineHeight",
+    "name": "--leading-page-title-tablet",
+    "value": "42px"
+  },
+  {
+    "type": "lineHeight",
+    "name": "--leading-page-title-desktop",
+    "value": "44px"
   },
   {
     "type": "radius",

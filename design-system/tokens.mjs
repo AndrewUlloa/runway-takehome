@@ -191,7 +191,36 @@ export const localeFont = {
 /** Family names Paper resolves. */
 export const paperFont = { sans: "Geist", mono: "Geist Mono" };
 
-export const spacing = [1, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48, 64];
+export const spacing = [1, 2, 4, 6, 8, 10, 12, 16, 20, 24, 32, 40, 48, 64];
+/**
+ * Page layout spacing that grows with the window: [phone, desktop] pixels.
+ * Values move in a straight line between these window widths and stop at both ends.
+ */
+export const fluidRange = [384, 1152];
+export const fluidSpacing = {
+  gutter: [16, 24],
+  "gutter-half": [8, 12],
+  "page-block": [24, 48],
+  "section-gap": [32, 40],
+  "stack-gap": [12, 16],
+  "column-gap": [32, 64],
+  "panel-padding": [16, 20],
+};
+/** Text that grows the same way: size and line height, each [phone, desktop]. */
+export const fluidText = {
+  "page-title": [
+    [32, 36],
+    [40, 44],
+  ],
+};
+/** The window widths of our Paper boards. */
+export const boards = { mobile: 390, tablet: 768, desktop: 1440 };
+/** The pixel value at one window width. Paper boards round to a whole pixel. */
+export const fluidAt = ([min, max], width) => {
+  const [from, to] = fluidRange;
+  const progress = Math.min(1, Math.max(0, (width - from) / (to - from)));
+  return min + (max - min) * progress;
+};
 export const radius = {
   xs: 4,
   sm: 6,
