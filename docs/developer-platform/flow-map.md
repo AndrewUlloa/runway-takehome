@@ -39,9 +39,10 @@ A flow is covered when it has a start, an end, every state in its "Also design" 
 | PLY-4 | Turn a run into code | Result → language → choose project and environment → create or pick key → copy | No permission to create keys, no SDK for the language | None | Partial | R1 |
 | PLY-5 | Free allowance ends | Remaining shown → used up → add credits → run continues | Not enough for this run, member who cannot buy, resets soon | None | Proposed | R1 |
 | PLY-6 | Import a creation | Choose from Runway → new or existing project → opens as an input | Accounts not connected, rights not confirmed, model not on the API, file expired | None | Proposed | R3 |
-| PLY-7 | Share | Share → choose what is visible → public page → stop sharing | Sharing turned off, reported, taken down, creator's account closed | None. Reports are PLY-9 | Proposed | R3 |
+| PLY-7 | Share | Share → choose what is visible → public page → viewer opens it or remixes it → stop sharing | Sharing turned off, reported, taken down, creator's account closed | None. Reports are PLY-9 | Proposed | R3 |
 | PLY-8 | Gift | Amount → send → claim → sign up → reward pending → released | Unclaimed, returned, own gift, existing customer, refund after gifting | Gift sent, received, expiring, reward released | Proposed | R3 |
 | PLY-9 | Report a shared creation | Report → reason → received → reviewed → kept or removed | Reporter signed out, urgent case hidden before review, creator appeals | Report received, decision to both sides | Proposed | R3 |
+| PLY-10 | Compare models | Prompt → pick models → see total cost → run → play results in sync → keep one | One model fails, models with different inputs, not enough credits for all | None | Proposed | R2 |
 
 ## Projects and environments
 
