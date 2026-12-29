@@ -84,7 +84,7 @@ Each status color also passes as a fill with a `--surface-panel` label (6.57 or 
 
 ### Reflow
 
-- Design at 390, 768 and 1440 px. Pages must also work at 320 px wide, which matches 400% zoom on a 1280 px screen, without horizontal page scrolling.
+- Design at 390, 768 and 1440 px, and check the layout changes at 767, 768, 1023 and 1024 px. Pages must also work at 320 px wide, which matches 400% zoom on a 1280 px screen, without horizontal page scrolling.
 - Code blocks, data tables and charts may scroll sideways inside their own labelled, focusable region.
 - Text must survive 200% zoom and increased text spacing without clipping. Avoid fixed heights on anything holding text.
 - Do not lock orientation. Sticky areas must not consume most of a short landscape screen.
@@ -159,6 +159,26 @@ Each status color also passes as a fill with a `--surface-panel` label (6.57 or 
 - Put the problem, deadline and action in the subject and first paragraph. Color is only support.
 - Use literal hex values, because support for `light-dark()` and custom properties varies by client. Check that logos and buttons remain visible when a client inverts colors.
 - Never include a full API key. Identify it by name and last four characters.
+
+## Checks by flow
+
+IDs come from the product thread's flow map. Review findings use the same IDs.
+
+| Flows | Check most closely |
+| --- | --- |
+| ACC-1, ACC-2, ACC-4, PLY-2 | Paste and password managers work, no puzzle-only checks, terms can be declined, license details can be corrected |
+| DOC-1, DOC-2, DOC-5 | Skip link, search, copy announcements, language names, focus and page position kept when the language changes |
+| PLY-1, PLY-3, PLY-4 | Input, Result and Code tabs keep their state on phones. A finished run is announced and the Result tab shows new content in text. The fixed Run button never covers focus |
+| PLY-6, PLY-7, PLY-8 | File selection without dragging, editable descriptions on shared media, clear share status |
+| KEY-1 to KEY-6 | One-time secret warning, readable masked keys, dates as well as countdowns, row actions on touch |
+| USE-1 to USE-5 | Table view for every chart. The phone series picker is labelled and announces the new series |
+| LIM-1 to LIM-3, BIL-1 to BIL-5, POL-1 to POL-3 | Status in words, amount and deadline, next step, purchase review |
+| ENT-1 to ENT-3, INT-1, INT-2 | Reachable sign-on errors, labelled log tables, dates for retirement and renewal |
+
+Two layout choices need care:
+
+- **Tablet icon rail:** every icon needs an accessible name and a way to expand to visible labels by tap. A hover tooltip is not enough.
+- **Single alert slot:** it shows only the most serious problem, so the others need a visible count and a list. Announce a new alert once, not on every page.
 
 ## Design review
 
