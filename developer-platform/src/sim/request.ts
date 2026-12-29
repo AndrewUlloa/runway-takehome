@@ -33,10 +33,8 @@ export const MODELS = {
   },
 } as const;
 
-// Runway documents this for gen4_image and gen4.5. For aleph2 its types only say
-// "non-empty", and the limit comes from the playground design.
+// Runway's OpenAPI file gives these limits for all three models.
 export const MAX_PROMPT_LENGTH = 1000;
-// Documented for gen4.5. The types for the other models give no range.
 export const MAX_SEED = 4_294_967_295;
 
 export interface ImageRequest {
