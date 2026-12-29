@@ -382,6 +382,7 @@ Covers C4, C5, C8, USE-1 to USE-5, and docs page analytics.
 7. Can Runway change Enterprise terms by posting an update, given the signed-writing rule in §11.9?
 8. Can existing keys and autobilling keep running after changed terms take effect if nobody has accepted them?
 9. When an organization closes or loses an appeal, may purchased or claimed gift credits be lost, and where not?
+10. If a closed organization sent a gift and nobody claims it, is returning it to that organization's record enough, or is a refund or other step needed?
 
 ### Product assumptions checked (December 29, 2026)
 
@@ -392,6 +393,8 @@ Checked against `product-plan.md` at `12d25be` on PR 4. The terms were re-read t
 | Changed terms not accepted by the date: playground, new keys and manual purchases pause, existing keys and autobilling continue | Reasonable. Runway's preamble treats continued use as acceptance, and stopping live keys would take down customers' products. Three conditions. The notice says that using existing keys after the date counts as accepting under Runway's terms. If the change affects prices or autobilling, autobilling pauses until someone agrees to it. Continued use never reads as giving up the 30 days to reject an arbitration change (§16.11). Lawyer question 8. |
 | A closed organization can be reopened for 30 days, then files are deleted and credits are lost | Change the credits part. Losing claimed gifts breaks "never expires" (C2) and may break gift card rules. Promotional credits can end. Purchased and claimed gift credits stay on record, and the person contacts support about them. Show each amount before closing. Runway publishes nothing on credits at closure. §14.3 allows deletion of account content on termination. Lawyer question 9. |
 | After a denied appeal, unused credits can't be used | Fine as a statement of access. Don't say the credits are forfeited or expired. Add "except where the law requires otherwise", which covers claimed gifts and location. Lawyer question 9. |
+
+Product adopted all three in `b8a4da8`. Gifts a closed organization already sent stay claimable until their date, then return to its record with its purchased credits. Lawyer question 10.
 
 ## Design reviews
 
