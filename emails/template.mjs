@@ -164,7 +164,7 @@ export function renderHtml(email, { locale, t, assets, concept }) {
 <style>
 :root{color-scheme:light dark}
 @media (max-width:639px){.pad{padding-left:24px !important;padding-right:24px !important}.full{width:100% !important}}
-@media (max-width:359px){.stack{display:block;width:100% !important;box-sizing:border-box}th.stack{padding-bottom:0 !important;border-bottom:0 !important}td.stack{padding-top:0 !important}.button a{padding-left:8px !important;padding-right:8px !important}}
+@media (max-width:359px){.stack{display:block;width:100% !important;box-sizing:border-box}th.stack{padding-bottom:0 !important;border-bottom:0 !important}td.stack{padding-top:0 !important}.button a{padding-left:4px !important;padding-right:4px !important}}
 @media (prefers-color-scheme:dark){${darkRules("")}}
 ${darkRules("[data-ogsc] ")}
 </style>
