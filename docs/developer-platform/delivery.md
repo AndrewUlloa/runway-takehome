@@ -33,7 +33,7 @@ Andrew chose on December 29, 2026 to build the first-call path as a working demo
 | | |
 | --- | --- |
 | Path | Read the quickstart, create a key, run one model in the playground, see the matching code |
-| Flows | DOC-1, KEY-1, PLY-1, PLY-2, PLY-3, PLY-4 |
+| Flows | DOC-1, KEY-1, PLY-1, PLY-2, PLY-3, PLY-4, and BIL-1 as a simulated step |
 | Needs first | Tokens and icons, the Paper screens for those flows after they pass all three reviews, terms wording |
 | Working assumption | Keys and generations are simulated and labeled as such, so no Runway credentials or credits are used. The demo has no field that accepts a real key, payment, ID or account details |
 | Ready when | The path works at mobile, tablet and desktop sizes, by keyboard, and with reduced motion, including one failed run |
@@ -66,7 +66,7 @@ Flow IDs come from product's flow map. Every flow in it has one release and one 
 | R3 | Keys and usage | KEY-6, USE-4, USE-5 | API console |
 | R4 | Enterprise | ENT-1, ENT-2, ENT-3 | API console, with product |
 
-R1 creates each key inside an environment, because adding that field later would mean redrawing the key screens. Creating and managing environments waits for R2. An empty balance and a refused request are in R1 because both can happen on a person's first run. Moving to an Enterprise contract is part of ENT-1, so ACC-5 covers only the move from individual to team.
+R1 creates each key inside an environment, because adding that field later would mean redrawing the key screens. Creating and managing environments waits for R2. An empty balance and a refused request are in R1 because both can happen on a person's first run. USE-1 includes a simple CSV export in R1, and USE-5 adds large and scheduled exports in R3. Moving to an Enterprise contract is part of ENT-1, so ACC-5 covers only the move from individual to team.
 
 ## Coverage
 
@@ -214,14 +214,21 @@ Each trigger needs a consistent answer everywhere the developer meets it. This i
 | Monthly spend cap reached | Purchases above the cap are blocked | Yes | Yes | Yes | No |
 | Credits low or empty | To confirm | Yes | Yes | Yes | No |
 | Payment or autobilling fails | Emailed and retried twice, 24 hours apart, then autobilling stops | Yes | Yes | No | Review |
-| Request moderated | Task is `FAILED` and still costs credits | Yes | On repeat | Yes | Yes |
+| Request refused by moderation | Task is `FAILED`. Refused inputs aren't refunded. Runway's pages disagree on refused outputs | Yes | On repeat | Yes | Yes |
 | Account suspended, and appeal | Suspended after too many moderated requests | Yes | Yes | Yes | Yes |
 | Key close to expiry | Expiry is not documented | Yes | Yes | No | No |
 | Key expired, disabled or leaked | Disabling is documented | Yes | Yes | No | No |
 | Person removed from a team | Their keys keep working | Yes | Yes | No | Review |
 | Model retired | Retired models have named replacements | Yes | Yes | Yes | No |
+| Project spend cap reached | Proposed | Yes | Yes | Yes | No |
+| Key spend cap reached | Proposed | Yes | Yes | No | No |
+| Webhook paused after failed deliveries | Proposed | Yes | Yes | No | No |
+| API outage | `502`, `503` or `504`, retryable | Yes | Yes, if the person opted in | Yes | No |
+| Terms changed | To confirm | Yes | Yes | Yes | Yes |
+| Enterprise invoice overdue | Contract terms | Yes | Yes | No | Review |
+| Gift sent, claimed, returned or canceled | Proposed | Yes | Yes | Yes | Review |
 
-Sources: [usage tiers](https://docs.dev.runwayml.com/usage/tiers/), [moderation](https://docs.dev.runwayml.com/api-details/moderation/), [autobilling](https://docs.dev.runwayml.com/usage/autobilling), [setup](https://docs.dev.runwayml.com/guides/setup/), [agent context](https://docs.dev.runwayml.com/ai-context.md). Read December 29, 2026.
+Sources: [usage tiers](https://docs.dev.runwayml.com/usage/tiers/), [moderation](https://docs.dev.runwayml.com/api-details/moderation/), [task failures](https://docs.dev.runwayml.com/errors/task-failures/), [autobilling](https://docs.dev.runwayml.com/usage/autobilling), [setup](https://docs.dev.runwayml.com/guides/setup/), [agent context](https://docs.dev.runwayml.com/ai-context.md). Read December 29, 2026.
 
 ## Gaps found
 
@@ -233,7 +240,7 @@ These are not in the brief, but the job posting asks for them or Runway's curren
 | G2 | Account setup and first run | The posting starts from account setup. The brief starts from keys | API console | R1 |
 | G3 | Authentication explained in developer terms | Named in the posting. Runway also requires a version header on each request | Content | R1 |
 | G4 | Official SDKs exist for Node and Python only | Go and other samples must be plain HTTP or labeled as unofficial, not shown as an SDK that doesn't exist | Content | R1 |
-| G5 | Moderated requests cost credits | The terms modal, the playground before a first run and the refused state all have to say so | Playground, with legal | R1 |
+| G5 | Moderated requests can cost credits | Certain only for refused inputs, because Runway's pages conflict on the rest. Say "can use credits" before a run, then show the actual charge | Playground, with legal | R1 |
 | G6 | Key secret is shown once, and keys outlive the person who made them | Lost key belongs in R1, rotation in R2 and offboarding in R3 | API console | R1 to R3 |
 | G7 | Output links are temporary | A shared creation needs its own stored copy, plus expiry, report and takedown states | Playground, with legal | R3 |
 | G8 | Runway already publishes llms.txt and Markdown pages | The work is to improve on that baseline, not to introduce it | Content | R1 |
@@ -280,14 +287,25 @@ A release is ready when all of these are true:
 
 ### Results
 
-No design has been submitted for review yet. The R0 design tokens (PR 8) passed accessibility review on December 29, 2026, after five requested changes. Detailed accessibility results are in that thread's `accessibility.md`.
+The flow review's first round covered written specs only: 12 of 55 flows passed and 43 failed. Most failures trace to five blockers, listed here. No design has been submitted, so no release has passed.
+
+| Blocker | How it is being settled | Owner |
+| --- | --- | --- |
+| The first API call fails, because nothing in the main path adds credits | Add credits (BIL-1) before the first API call, and state the $10 minimum early | Product |
+| Free credit amounts differ between product and playground | Product's table is the only one | Product |
+| Repeated refusals restrict different things | Proposed: product and legal's version, which restricts a model and then suspends the organization | Product |
+| Two permission tables disagree | Product's table is the only one | API console |
+| The console's screen list omits flows it owns | Draw ACC-1, ACC-2, PRJ-1 and BIL-1 first, then the rest by release | API console |
+
+Final drawing waits on the screens these touch.
+ The R0 design tokens (PR 8) passed accessibility review on December 29, 2026, after five requested changes. Detailed accessibility results are in that thread's `accessibility.md`.
 
 | Release | Visual | Flow | Accessibility |
 | --- | --- | --- | --- |
-| R1 | Not started | Not started | Not started |
-| R2 | Not started | Not started | Not started |
-| R3 | Not started | Not started | Not started |
-| R4 | Not started | Not started | Not started |
+| R1 | Not started | Specs failed | Not started |
+| R2 | Not started | Specs failed | Not started |
+| R3 | Not started | Specs failed | Not started |
+| R4 | Not started | Specs failed | Not started |
 
 ## Open questions
 
