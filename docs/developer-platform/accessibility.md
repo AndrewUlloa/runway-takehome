@@ -293,7 +293,7 @@ The text and background color pairs these screens rely on measure 4.69:1 or high
 
 Fixed since round 1: CON-A for the images viewed, CON-B (the current page now has a bar, 12.62:1 in light and 17.01:1 in dark), CON-C except the icon names now in CON-E, KEY-1-A, KEY-1-B, KEY-1-C, BIL-1-A except its announcement now in CON-G, ACC-1-B and ACC-2-A.
 
-Light chart colors can stay. Blue against brown is 1.19:1 and brown against purple is 1.00:1, so the colors alone do not separate two touching segments. The white gap between segments does, at 7.7:1 or higher, so it must stay at every size. The colors also stay apart in the color-blindness check. Purple segments are very thin, so people need the legend and the table to read them, which is why USE-1-A blocks.
+Light chart colors can stay. Blue against brown is 1.19:1 and brown against purple is 1.00:1, so the colors alone do not separate two touching segments. The white gap between segments does, at 3.7:1 or higher against every chart color, so it must stay at every size. The colors also stay apart in the color-blindness check. Purple segments are very thin, so people need the legend and the table to read them, which is why USE-1-A blocks.
 
 Notes that do not block: while a key is being created or a payment is running, Cancel is disabled but the close button looks active, so say what it does.
 
