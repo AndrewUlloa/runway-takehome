@@ -247,7 +247,7 @@ These are not in the brief, but the job posting asks for them or Runway's curren
 | G16 | Closed by PLY-9. Was: no flow for reporting a shared creation, or having it taken down | Needed before anything is public | Product, with legal | R3 |
 | G17 | Closed by DOC-6 (R1), INT-3 (R2). Was: no flow for searching the docs, or for an outage | Both are common ways into and out of a page | Product | R1 and R2 |
 | G18 | Closed by ACC-7. Was: no flow for notification preferences | Limit, billing and key emails need a place to manage who receives them | Product | R2 |
-| G19 | No wording for appeal outcomes | The suspension email is drafted, but not the upheld or reversed result | Legal, with emails | R2 |
+| G19 | Wording for appeal outcomes | Drafted by legal for the console and emails. Placeholders remain for when access ends, whether keys resume and who reviews. Still to be drawn | API console and emails | R2 |
 | G20 | Importing from an Enterprise workspace may lose its no-training protection | Needs a warning before import and an admin switch | Playground, with legal | R3 |
 
 ## Review and release gate
