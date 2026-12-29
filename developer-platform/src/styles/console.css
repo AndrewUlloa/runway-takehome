@@ -38,7 +38,6 @@ main:has(.auth) {
 .auth p,
 .console-page p {
   margin: 0;
-  text-wrap: pretty;
 }
 
 .auth-head p,
@@ -58,7 +57,11 @@ main:has(.auth) {
   gap: var(--space-16);
 }
 
+/* Sits centered under the button, with even lines. */
 .auth .muted {
+  color: var(--color-text-secondary);
+  text-align: center;
+  text-wrap: balance;
   font-size: var(--text-secondary);
   line-height: var(--text-secondary--line-height);
 }

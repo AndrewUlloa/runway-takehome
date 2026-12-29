@@ -74,11 +74,12 @@ Compared on 29 December 2026 with [Cloudflare's checks](https://blog.cloudflare.
 
 ## Rules for every page
 
-- Use `src/layouts/Shell.astro`, or `Docs.astro` and `Console.astro` on top of it. They add the label, `noindex`, skip link, header and phone menu.
+- Use `src/layouts/Shell.astro`, or `Docs.astro` and `Console.astro` on top of it. They add `noindex`, skip link, header and phone menu.
 - Inside any bar, panel or sheet, the space above and below matches the sides, measured from what people see.
 - Never use the device's own menus, date picker or checkbox. Use the components in `src/components/ui/`.
 - Add every new page to `src/docs/pages.ts`, which feeds its link preview, Markdown and `llms.txt`.
 - Never add a field that accepts a real key, payment, ID or account details.
+- Short text: `text-wrap: pretty` when it aligns to the start, which is the default, and centered with `text-wrap: balance` for a note under a button. Links to a named document don't wrap.
 - Don't publish the demo to a public URL without Andrew's approval, or use a domain containing "runway".
 
 ## Components
@@ -100,6 +101,12 @@ Screen readers hear "Copied" or "Couldn't copy. Select the text instead."
 ## Tokens
 
 `src/styles/tokens.css` is a copy of `design-system/tokens.css`. After the design system changes, run `pnpm sync:tokens`.
+
+## Before opening the site to anyone without a login
+
+1. Ask Andrew how the site should say that it's a concept. It uses Runway's name and has sign-up and card forms, and the pages carry no label. They rely on the login today.
+2. Ask Andrew to approve the public address and whether search engines may index it.
+3. Check that no field accepts a real key, card or account.
 
 ## Preview
 

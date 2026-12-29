@@ -1,12 +1,5 @@
 ---
-import {
-  ChartColumn,
-  CreditCard,
-  House,
-  KeyRound,
-  List,
-  Shield,
-} from "lucide-react";
+import { ChartColumn, CreditCard, House, KeyRound, List } from "lucide-react";
 import { ROUTES } from "../../docs/links";
 
 // Items without an href belong to the full console, so they are plain text.
@@ -22,10 +15,7 @@ const GROUPS = [
   },
   {
     label: "Account",
-    items: [
-      { label: "Billing", Icon: CreditCard, href: ROUTES.credits },
-      { label: "Policy", Icon: Shield },
-    ],
+    items: [{ label: "Billing", Icon: CreditCard, href: ROUTES.credits }],
   },
 ];
 

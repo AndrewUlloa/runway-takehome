@@ -7,11 +7,9 @@ interface Props {
   title: string;
   description: string;
   lang?: Lang;
-  /** Turn this off only when the layout carries the label itself. */
-  note?: boolean;
 }
 
-const { title, description, lang = "en", note = true } = Astro.props;
+const { title, description, lang = "en" } = Astro.props;
 ---
 
 <!doctype html>
@@ -31,13 +29,6 @@ const { title, description, lang = "en", note = true } = Astro.props;
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
-    {note && (
-    <aside class="concept-note" aria-label="About this site">
-        Independent concept by Andrew Ulloa. Not affiliated with Runway. Keys,
-        credits and generations are simulated. Links outside this demo are switched
-        off.
-      </aside>
-    )}
     <slot />
   </body>
 </html>

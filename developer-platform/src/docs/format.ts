@@ -14,3 +14,7 @@ export const day = (
     year: "numeric",
   },
 ) => new Date(time).toLocaleDateString("en-US", options);
+
+/** Keeps words such as "five-second" whole at the end of a line. */
+export const keepHyphens = (text: string) =>
+  text.replace(/(\S)-(?=\S)/g, "$1\u2060-\u2060");

@@ -13,6 +13,7 @@ import { CopyPage } from "../../components/docs/CopyPage";
 import { Feedback } from "../../components/docs/Feedback";
 import Toc from "../../components/docs/Toc.astro";
 import { buttonVariants } from "../../components/ui/button-variants";
+import { keepHyphens } from "../../docs/format";
 import { ROUTES } from "../../docs/links";
 import {
   DESCRIPTION,
@@ -55,7 +56,7 @@ const NEXT = [
         </ol>
       </nav>
       <h1>{TITLE}</h1>
-      <p class="summary">{SUMMARY}</p>
+      <p class="summary">{keepHyphens(SUMMARY)}</p>
       <div class="inline-actions">
         <CopyPage client:load href={markdownUrl} markdown={MARKDOWN} />
         <p class="updated">Updated <time datetime={UPDATED.iso}>{UPDATED.label}</time></p>
@@ -73,10 +74,10 @@ const NEXT = [
       <section>
         <h2 id="before-you-start">Before you start</h2>
         <ol class="steps">
-          <li><p><a href={ROUTES.signUp}>Create an account</a> and accept the API terms.</p></li>
+          <li><p><a href={ROUTES.signUp}>Create an account</a>.</p></li>
           <li>
             <p>
-              <a href={ROUTES.credits}>Add credits</a>. The smallest purchase is $10. This page
+              <a href={ROUTES.credits}>Add credits</a> and accept the API terms. The smallest purchase is $10. This page
               uses 60 credits, which cost $0.60.
             </p>
           </li>

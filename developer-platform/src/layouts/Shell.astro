@@ -27,7 +27,7 @@ const { title, description, navLabel, rail, workspace } = Astro.props;
 const hasSidebar = Astro.slots.has("sidebar");
 ---
 
-<Base title={title} description={description} note={false}>
+<Base title={title} description={description}>
   <slot name="head" slot="head" />
   <div class="shell" data-plain={!hasSidebar || undefined} data-rail={rail || undefined} data-workspace={workspace || undefined}>
     <header class="site-header">
@@ -59,15 +59,9 @@ const hasSidebar = Astro.slots.has("sidebar");
     </div>
 
     <footer class="site-footer">
-      <p>
-        Independent concept by Andrew Ulloa. Not affiliated with Runway. Accounts, payments, keys,
-        credits and generations are simulated.
-      </p>
-      <div class="footer-actions">
         <button class={buttonVariants()} data-slot="button" id="start-over" type="button">Start the demo over</button>
         <a class={buttonVariants()} data-slot="button" href="/llms.txt">llms.txt</a>
-        <ThemeSelect client:load />
-      </div>
+        <span class="footer-theme"><ThemeSelect client:load /></span>
     </footer>
     {hasSidebar && (
       <div class="menu-panel" id="menu" popover="auto" role="dialog" aria-label="Menu" tabindex="-1">

@@ -19,7 +19,12 @@ export function PolicyLink({
   children: string;
 }) {
   return (
-    <a className="text-link" href={LINKS[to]} rel="noreferrer" target="_blank">
+    <a
+      className="text-link whitespace-nowrap"
+      href={LINKS[to]}
+      rel="noreferrer"
+      target="_blank"
+    >
       {children}
       <span className="visually-hidden"> (opens in a new tab)</span>
     </a>

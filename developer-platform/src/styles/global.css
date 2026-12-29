@@ -35,6 +35,12 @@
     line-height: var(--text-primary--line-height);
   }
 
+  /* Text aligned to the start keeps full lines, but no word ends up alone on
+     the last one. Centered text uses `text-wrap: balance` for even lines. */
+  :where(h1, h2, h3, h4, h5, h6, p, li, dt, dd, label, figcaption, summary) {
+    text-wrap: pretty;
+  }
+
   a {
     color: var(--color-text-accent);
     text-decoration-line: underline;
@@ -62,15 +68,4 @@
 
 .skip-link:focus {
   transform: none;
-}
-
-.concept-note {
-  min-height: 32px;
-  padding: var(--space-6) var(--space-16);
-  border-block-end: 1px solid var(--color-border-default);
-  background: var(--color-bg-secondary);
-  color: var(--color-text-secondary);
-  font-size: var(--text-secondary);
-  line-height: var(--text-secondary--line-height);
-  text-align: center;
 }
