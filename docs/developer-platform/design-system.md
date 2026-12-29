@@ -82,8 +82,9 @@ All sizes are CSS pixels, measured from Runway's stylesheets.
 | Switch | 28 by 16, with a 12 knob |
 | Checkbox and radio | 16 |
 | Asset card | radius 16, padding 6; media radius 12 |
-| Notice, callout or inline alert | radius 10, padding 12 |
-| Code panel | radius 12 |
+| Notice, callout or inline alert | radius 10, padding 12; full-width bar on phones 16 |
+| Phone sheet | radius 20 at the top; padding 16, with 32 at the bottom for the home bar |
+| Code panel | radius 12; toolbar padding 8 around controls 32 high; code padding 16 |
 | Page shell | surface radius 16, gutter 12; header 72, or 56 on phones. See [Rounded shell](#rounded-shell) |
 
 ### Touch sizes
@@ -119,6 +120,8 @@ Space between parts of a page grows smoothly with the window, using `clamp()`. T
 - **In code:** use the token by itself, such as `padding-inline: var(--space-gutter)`. Don't change it at a breakpoint. It already moves between 384 and 1152 wide and stops at both ends.
 - **In Paper:** there is no `clamp()`, so each token has three fixed values. Use the one for the board: `--spacing-gutter-mobile` on 390, `--spacing-gutter-tablet` on 768 and `--spacing-gutter-desktop` on 1440. These are the code's values rounded to a whole pixel.
 - **What stays fixed:** the header, side navigation, footer, the 12 gap around the shell, and the padding inside buttons, fields, menus and dialogs. Use `--space-1` to `--space-64` there. If the value never changes, don't wrap it in `clamp()`.
+- **Same space on every side:** inside a bar, panel or sheet, the space above and below matches the sides. Measure from what people see, so a filled button counts from its fill and plain text from the text. Don't make a control taller to reach 44. Keep it 32 and extend its touch area, or the row gets extra space above and below.
+- **Between controls:** leave at least 8 beside anything that can gain a fill, such as a copy button that turns green.
 - **Off the scale:** 5 in Toast and 14 in the touch side navigation. They center text and line up icons.
 
 To add one, give its phone and desktop sizes in `fluidSpacing` in `tokens.mjs` and rebuild. The build works out the CSS and the Paper values.
@@ -175,14 +178,14 @@ The rounded surface stays in place while the page scrolls. Content moves inside 
 
 - **Header and side navigation:** they don't move with the content.
 - **Right column:** it stays 24 below the top of the surface.
-- **"On this page" bar:** it sits inside the surface, at the top, and the corners cut it off too.
+- **"On this page" bar:** it sits inside the surface, at the top, and the corners cut it off too. It has `--space-gutter` on all four sides: 16 on phones and 20 on tablets.
 - **Console:** it uses the same shell with its own side navigation. Pass it as `tree`.
 - **Log in and sign up:** they use the shell with `sidebar={false}`.
 - **Exceptions:** emails and share images have no shell.
 
 The Components page has scrolled and end of page boards at 1440, 768 and 390, in dark and light.
 
-To build it, let the page scroll normally. This keeps the browser's own scrolling, find in page and phone toolbars working. Draw the border and cover the corners with a sticky frame that ignores clicks: `position: sticky; top: 72px; height: calc(100dvh - 84px); pointer-events: none`. On phones, use 56 and `calc(100dvh - 56px)`. Give the content `--space-gutter` side padding and `--space-page-block` above and below. Give headings a `scroll-margin-top` that clears the header and the "On this page" bar.
+To build it, let the page scroll normally. This keeps the browser's own scrolling, find in page and phone toolbars working. Draw the border and cover the corners with a sticky frame that ignores clicks: `position: sticky; top: 72px; height: calc(100dvh - 84px); pointer-events: none`. On phones, use 56 and `calc(100dvh - 56px)`. Give the content `--space-gutter` side padding and `--space-page-block` above and below. Give headings a `scroll-margin-top` that clears the header and the "On this page" bar, which is 44 plus twice the gutter.
 
 ### Menus
 
@@ -220,7 +223,7 @@ Draw the page only, with no status bar or browser bar. These are websites, so th
 - **1440:** the article is 720 wide, then the column gap (64), then a 240 right column. `Shell` sets the gap. Pass the article as `children` and the right column as `aside`.
 - **Right column:** "On this page", a 24 gap, Copy for LLMs, an 8 gap, then the updated date. It stays 24 below the top of the surface. If the list is too tall, only the list scrolls.
 - **API reference:** Copy for LLMs and the date sit at the top of the 472 wide examples column.
-- **Below 1024:** Copy for LLMs and the date sit under the page title. After scrolling, a 44 high "On this page" bar stays at the top of the surface, names the current heading and has an icon copy button.
+- **Below 1024:** Copy for LLMs and the date sit under the page title. After scrolling, a 44 high "On this page" bar, with the gutter on all four sides, stays at the top of the surface, names the current heading and has an icon copy button.
 
 ### Use them in another Paper file
 
