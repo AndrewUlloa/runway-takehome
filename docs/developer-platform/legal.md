@@ -380,7 +380,7 @@ Covers C4, C5, C8, USE-1 to USE-5, and docs page analytics.
 5. Is Runway a "covered platform" once creations can be shared publicly?
 6. What must stay accessible to a suspended customer, and may autobilling continue?
 7. Can Runway change Enterprise terms by posting an update, given the signed-writing rule in §11.9?
-8. Can existing keys and autobilling keep running after changed terms take effect if nobody has accepted them?
+8. Can existing keys and autobilling keep running after changed terms take effect if nobody has accepted them? If prices change, which prices apply to those calls?
 9. When an organization closes or loses an appeal, may purchased or claimed gift credits be lost, and where not?
 10. If a closed organization sent a gift and nobody claims it, is returning it to that organization's record enough, or is a refund or other step needed?
 
@@ -480,6 +480,16 @@ PLY-9d and PLY-9e pass.
 | Restored date (PLY-7d) | Approved | January 27. It is the 10th business day after January 12, counting January 18 as a holiday. |
 | Why it stays removed (PLY-7e) | Approved | The person who made the claim told us they've gone to court. |
 | Further options (PLY-7e) | Edited | You may want to get legal advice. |
+
+### Account emails, round 4 (December 29, 2026)
+
+Checked at commit `b1db126` on PR 12, English text only. ER16 to ER19 and the sample values are in as written, and pass. ACC-4e is new: the reminder before terms that change prices or autobilling.
+
+| ID | Level | Email | Change |
+| --- | --- | --- | --- |
+| ER20 | Must fix | ACC-4e | Say which prices apply to calls made after the date if nobody has accepted. We suggest today's prices until someone accepts, which limits the cost to credits already bought and avoids charging a price nobody agreed to. Product decides. Leaving out "counts as accepting" is right with that rule. Runway's own terms (§8.4) treat continued use after a fee change as acceptance, so this is stricter. |
+| ER21 | Should fix | ACC-4e | It also goes out when only autobilling changes, but the copy says prices. Add that version. |
+| ER22 | Should fix | ACC-4a | When prices or autobilling change, the first notice says so too, not only the reminder. |
 
 ## Design review checklist
 
