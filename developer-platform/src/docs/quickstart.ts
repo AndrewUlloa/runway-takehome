@@ -82,11 +82,12 @@ const details = (lang: Lang) => {
  * language, since a copied page can't follow the tabs. */
 function markdown(lang: Lang) {
   const t = translator(lang);
-  const path = localPath(ROUTES.quickstart, lang);
+  const to = (path: string) => localPath(path, lang);
+  const path = to(ROUTES.quickstart);
   // The first [link] in a sentence gets the address. Others become plain text.
   const linked = (text: string, href?: string) =>
     t(text).replace(/\[([^\]]+)\]/, (_, label) =>
-      href ? link(label, href) : label,
+      href ? link(label, to(href)) : label,
     );
   const each = (part: "clip" | "fail") =>
     [
@@ -102,7 +103,12 @@ function markdown(lang: Lang) {
     description: lang === "en" ? DESCRIPTION : t(SUMMARY),
     path,
     updated: UPDATED,
-    related: [ROUTES.signUp, ROUTES.credits, ROUTES.keys, ROUTES.playground],
+    related: [
+      ROUTES.signUp,
+      ROUTES.credits,
+      ROUTES.keys,
+      ROUTES.playground,
+    ].map(to),
     body: `
 ${t(SUMMARY)}
 
@@ -113,7 +119,7 @@ ${t(SUMMARY)}
 3. ${linked("[Create an API key]. You see it once, so save it in a password manager.", ROUTES.keys)}
 4. ${t("Install Python 3.9 or later, or Node 20 or later.")}
 
-**${t("Want to try it first?")}** ${t("The playground needs no key and no code. Its free credits do not work with the API.")} ${link(t("Open the playground"), ROUTES.playground)}
+**${t("Want to try it first?")}** ${t("The playground needs no key and no code. Its free credits do not work with the API.")} ${link(t("Open the playground"), to(ROUTES.playground))}
 
 ## ${t("Save your key")}
 

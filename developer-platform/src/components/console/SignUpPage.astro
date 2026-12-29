@@ -1,0 +1,21 @@
+---
+import { ROUTES } from "../../docs/links";
+import { type Lang, localPath } from "../../docs/locales";
+import { translator, wordsFor } from "../../docs/translate";
+import Shell from "../../layouts/Shell.astro";
+import { cn } from "../../lib/utils";
+import { buttonVariants } from "../ui/button-variants";
+import { SignUp } from "./SignUp";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translator(lang);
+---
+
+<Shell lang={lang}>
+  <a class={cn(buttonVariants(), "docs-link")} data-slot="button" href={localPath(ROUTES.quickstart, lang)} slot="header">{t("Docs")}</a>
+  <SignUp client:load words={wordsFor(lang, "shared", "sign-up")} />
+</Shell>

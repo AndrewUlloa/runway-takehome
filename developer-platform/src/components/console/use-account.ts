@@ -1,15 +1,18 @@
 import { useEffect } from "react";
 import { ROUTES } from "../../docs/links";
+import { useText } from "../../docs/text";
 import type { DemoState } from "../../sim/store";
 import { useDemo } from "../../sim/use-demo";
 
 /** The console needs an account, so a visitor without one goes to sign-up. */
 export function useAccount(): DemoState | null {
+  const { to } = useText();
+  const signUp = to(ROUTES.signUp);
   const state = useDemo();
   const missing = state !== null && state.account === null;
   useEffect(() => {
-    if (missing) location.replace(ROUTES.signUp);
-  }, [missing]);
+    if (missing) location.replace(signUp);
+  }, [missing, signUp]);
   return missing ? null : state;
 }
 

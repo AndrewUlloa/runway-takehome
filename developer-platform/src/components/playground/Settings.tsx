@@ -1,5 +1,6 @@
 import { useId } from "react";
 import moss from "../../assets/moss.webp";
+import { useText } from "../../docs/text";
 import { PRESETS } from "../../sim/presets";
 import {
   type GenerationRequest,
@@ -52,12 +53,13 @@ export function Settings({
   onScenario,
 }: Props) {
   const id = useId();
+  const { t } = useText();
   return (
     <div className="grid content-start gap-5 p-(--space-panel-padding)">
       <h2 className="flex min-h-10 items-center font-medium text-title">
         {title}
       </h2>
-      <Field id={`${id}-model`} label="Model">
+      <Field id={`${id}-model`} label={t("Model")}>
         <OptionSelect
           disabled={locked}
           id={`${id}-model`}
@@ -68,7 +70,7 @@ export function Settings({
         />
       </Field>
       {request.model === "gen4_image" && (
-        <Field id={`${id}-size`} label="Size">
+        <Field id={`${id}-size`} label={t("Size")}>
           <OptionSelect
             disabled={locked}
             id={`${id}-size`}
@@ -81,7 +83,7 @@ export function Settings({
       )}
       {request.model === "aleph2" && (
         <div className="grid gap-1.5">
-          <p className="font-medium">Input video</p>
+          <p className="font-medium">{t("Input video")}</p>
           <div className="flex items-center gap-3 rounded-xl bg-bg-secondary p-2">
             <img
               alt=""
@@ -93,7 +95,7 @@ export function Settings({
             <div className="min-w-0">
               <p className="wrap-anywhere">lot-take-2.mp4</p>
               <p className="text-secondary text-text-secondary">
-                Sample clip, 3 seconds
+                {t("Sample clip, 3 seconds")}
               </p>
             </div>
           </div>
@@ -102,7 +104,7 @@ export function Settings({
       <Textarea
         error={errors.promptText}
         id="prompt"
-        label="Prompt"
+        label={t("Prompt")}
         onChange={(event) =>
           onChange({ ...request, promptText: event.target.value })
         }
@@ -112,29 +114,32 @@ export function Settings({
       />
       <Input
         error={errors.seed}
-        hint="Use the same number to get similar results."
+        hint={t("Use the same number to get similar results.")}
         id="seed"
         inputMode="numeric"
-        label="Seed"
+        label={t("Seed")}
         onChange={(event) => {
           const digits = event.target.value.replace(/\D/g, "");
           onChange({ ...request, seed: digits ? Number(digits) : undefined });
         }}
-        placeholder="Random"
+        placeholder={t("Random")}
         readOnly={locked}
         value={request.seed ?? ""}
       />
       <Field
-        hint="Only in this demo. It sets how your next run ends."
+        hint={t("Only in this demo. It sets how your next run ends.")}
         id="outcome"
-        label="Demo outcome"
+        label={t("Demo outcome")}
       >
         <OptionSelect
           aria-describedby="outcome-hint"
           disabled={locked}
           id="outcome"
           onChange={onScenario}
-          options={OUTCOMES}
+          options={OUTCOMES.map(({ value, label }) => ({
+            value,
+            label: t(label),
+          }))}
           value={scenario}
           variant="field"
         />

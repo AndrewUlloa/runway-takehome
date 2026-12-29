@@ -2,6 +2,7 @@ import { Dialog as Base } from "@base-ui/react/dialog";
 import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 import { type ReactNode, useCallback, useLayoutEffect, useRef } from "react";
+import { useText } from "../../docs/text";
 import { cn } from "../../lib/utils";
 import { buttonVariants } from "./button-variants";
 
@@ -63,6 +64,7 @@ export function Dialog({
   actions,
   children,
 }: Props) {
+  const { t } = useText();
   const popup = useRef<HTMLDivElement>(null);
   const shown = useRef<string>(undefined);
 
@@ -111,7 +113,7 @@ export function Dialog({
               {title}
             </Base.Title>
             <Base.Close
-              aria-label="Close"
+              aria-label={t("Close")}
               className={cn(
                 buttonVariants({ size: "icon" }),
                 "-mt-0.5 -me-1.5",

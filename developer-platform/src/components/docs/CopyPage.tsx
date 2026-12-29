@@ -1,5 +1,5 @@
 import { ChevronDown, FileText } from "lucide-react";
-import { say, type Words } from "../../docs/words";
+import { useText, type Words } from "../../docs/text";
 import { CopyButton } from "../CopyButton";
 import { buttonVariants } from "../ui/button-variants";
 import {
@@ -19,20 +19,21 @@ export function CopyPage({
   href: string;
   words?: Words;
 }) {
+  const { t } = useText(words);
   return (
     <div className="split inline-flex">
       <CopyButton
-        label={say(words, "Copy for LLMs")}
+        label={t("Copy for LLMs")}
         size="split-start"
         text={markdown}
         variant="secondary"
         words={words}
       >
-        {say(words, "Copy for LLMs")}
+        {t("Copy for LLMs")}
       </CopyButton>
       <DropdownMenu>
         <DropdownMenuTrigger
-          aria-label={say(words, "More ways to use this page")}
+          aria-label={t("More ways to use this page")}
           className={buttonVariants({
             variant: "secondary",
             size: "split-end",
@@ -44,7 +45,7 @@ export function CopyPage({
         <DropdownMenuContent>
           <DropdownMenuItem render={<a href={href} />}>
             <FileText aria-hidden size={16} strokeWidth={1.5} />
-            {say(words, "View as Markdown")}
+            {t("View as Markdown")}
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>

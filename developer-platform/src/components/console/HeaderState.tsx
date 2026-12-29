@@ -1,5 +1,5 @@
-import { credits } from "../../docs/format";
 import { ROUTES } from "../../docs/links";
+import { localized, useText } from "../../docs/text";
 import { balance } from "../../sim/store";
 import { useDemo } from "../../sim/use-demo";
 import { ButtonLink } from "../ui/button";
@@ -9,26 +9,30 @@ export function ProjectName() {
 }
 
 /** The playground works without an account until the first run. */
-export function PlaygroundAccount() {
-  if (useDemo()?.account) return <Credits />;
+export const PlaygroundAccount = localized(function PlaygroundAccount() {
+  const { t, to } = useText();
+  if (useDemo()?.account) return <CreditsLink />;
   return (
     <ButtonLink
       className="max-md:hidden"
-      href={ROUTES.keys}
+      href={to(ROUTES.keys)}
       size="lg"
       variant="secondary"
     >
-      Get an API key
+      {t("Get an API key")}
+    </ButtonLink>
+  );
+});
+
+function CreditsLink() {
+  const { t, to, credits } = useText();
+  const state = useDemo();
+  return (
+    <ButtonLink className="max-[359px]:px-1.5" href={to(ROUTES.credits)}>
+      {credits(state ? balance(state).paid : 0)}
+      <span className="visually-hidden">{t(", open billing")}</span>
     </ButtonLink>
   );
 }
 
-export function Credits() {
-  const state = useDemo();
-  return (
-    <ButtonLink className="max-[359px]:px-1.5" href={ROUTES.credits}>
-      {credits(state ? balance(state).paid : 0)}
-      <span className="visually-hidden">, open billing</span>
-    </ButtonLink>
-  );
-}
+export const Credits = localized(CreditsLink);

@@ -13,8 +13,8 @@ const t = translator(lang);
 
 const LINKS = [
   { label: "Docs", href: localPath(ROUTES.quickstart, lang) },
-  { label: "Playground", href: ROUTES.playground },
-  { label: "Console", href: ROUTES.keys },
+  { label: "Playground", href: localPath(ROUTES.playground, lang) },
+  { label: "Console", href: localPath(ROUTES.keys, lang) },
 ];
 ---
 

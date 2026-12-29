@@ -1,11 +1,18 @@
 // The approved translations, keyed by their English. Only the build loads them.
 
 import { fill, type Lang, LOCALES } from "./locales";
+import type { Words } from "./text";
 import translations from "./translations.json";
-import { WORDS, type Words } from "./words";
 
-const strings: Record<string, Record<Exclude<Lang, "en">, string> | undefined> =
-  translations;
+/** Which part of the site a text is in. A text used in two parts is in the
+ * smallest group that both load. */
+export type Group = keyof typeof translations;
+type Row = Record<Exclude<Lang, "en">, string>;
+const groups: Record<Group, Record<string, Row>> = translations;
+const strings: Record<string, Row | undefined> = Object.assign(
+  {},
+  ...Object.values(groups),
+);
 
 export type Translate = (
   text: string,
@@ -29,9 +36,17 @@ export const longDate = (iso: string, lang: Lang) =>
   );
 
 /** The words that an interactive part needs. English is built in. */
-export const wordsFor = (lang: Lang) =>
+export const wordsFor = (lang: Lang, ...needed: Group[]): Words | undefined =>
   lang === "en"
     ? undefined
-    : (Object.fromEntries(
-        WORDS.map((word) => [word, translator(lang)(word)]),
-      ) as Words);
+    : {
+        lang,
+        strings: Object.fromEntries(
+          ["controls" as const, ...needed].flatMap((group) =>
+            Object.entries(groups[group]).map(([text, row]) => [
+              text,
+              row[lang],
+            ]),
+          ),
+        ),
+      };

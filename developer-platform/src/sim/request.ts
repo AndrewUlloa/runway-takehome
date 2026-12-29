@@ -3,6 +3,8 @@
 // 4.32.0, price from https://docs.dev.runwayml.com/guides/pricing/ and clip
 // limits from https://docs.dev.runwayml.com/assets/inputs/
 
+import { fill } from "../docs/locales";
+
 export const API_BASE_URL = "https://api.dev.runwayml.com";
 export const API_VERSION = "2024-11-06";
 export const USD_PER_CREDIT = 0.01;
@@ -73,14 +75,20 @@ export type RequestErrors = Partial<
   Record<keyof VideoRequest | keyof EditRequest, string>
 >;
 
-export function validateDraft({ request, clipSeconds }: Draft): RequestErrors {
+export function validateDraft(
+  { request, clipSeconds }: Draft,
+  t = fill,
+): RequestErrors {
   const errors: RequestErrors = {};
   if (request.model === "aleph2") {
     const { minClipSeconds, maxClipSeconds } = MODELS.aleph2;
     if (request.videoUri === "" || clipSeconds === null) {
-      errors.videoUri = "Choose a clip.";
+      errors.videoUri = t("Choose a clip.");
     } else if (clipSeconds < minClipSeconds || clipSeconds > maxClipSeconds) {
-      errors.videoUri = `Choose a clip from ${minClipSeconds} to ${maxClipSeconds} seconds long.`;
+      errors.videoUri = t("Choose a clip from {min} to {max} seconds long.", {
+        min: String(minClipSeconds),
+        max: String(maxClipSeconds),
+      });
     }
   }
   if (request.model === "gen4.5") {
@@ -91,22 +99,36 @@ export function validateDraft({ request, clipSeconds }: Draft): RequestErrors {
       duration < minSeconds ||
       duration > maxSeconds
     ) {
-      errors.duration = `Enter a whole number from ${minSeconds} to ${maxSeconds} seconds.`;
+      errors.duration = t("Enter a whole number from {min} to {max} seconds.", {
+        min: String(minSeconds),
+        max: String(maxSeconds),
+      });
     }
   }
   // String length counts UTF-16 code units, which is how the API measures it.
   const { length } = request.promptText;
   if (request.promptText.trim() === "") {
-    errors.promptText = "Enter a prompt.";
+    errors.promptText = t("Enter a prompt.");
   } else if (length > MAX_PROMPT_LENGTH) {
-    errors.promptText = `Shorten the prompt to ${MAX_PROMPT_LENGTH} characters. It has ${length}.`;
+    errors.promptText = t(
+      "Shorten the prompt to {max} characters. It has {count}.",
+      {
+        max: String(MAX_PROMPT_LENGTH),
+        count: String(length),
+      },
+    );
   }
   const { seed } = request;
   if (
     seed !== undefined &&
     !(Number.isInteger(seed) && seed >= 0 && seed <= MAX_SEED)
   ) {
-    errors.seed = `Enter a whole number from 0 to ${MAX_SEED}, or leave it empty.`;
+    errors.seed = t(
+      "Enter a whole number from 0 to {max}, or leave it empty.",
+      {
+        max: String(MAX_SEED),
+      },
+    );
   }
   return errors;
 }

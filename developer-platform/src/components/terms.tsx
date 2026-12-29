@@ -1,3 +1,5 @@
+import { richParts } from "../docs/rich";
+import { type Text, useText } from "../docs/text";
 import { TERMS_VERSION } from "../sim/store";
 import { updateDemo } from "../sim/use-demo";
 import { Button } from "./ui/button";
@@ -18,6 +20,7 @@ export function PolicyLink({
   to: keyof typeof LINKS;
   children: string;
 }) {
+  const { t } = useText();
   return (
     <a
       className="text-link whitespace-nowrap"
@@ -26,8 +29,28 @@ export function PolicyLink({
       target="_blank"
     >
       {children}
-      <span className="visually-hidden"> (opens in a new tab)</span>
+      <span className="visually-hidden"> {t("(opens in a new tab)")}</span>
     </a>
+  );
+}
+
+/** Text whose [links] go to these policies, in order. */
+export function PolicyText({
+  text,
+  links,
+}: {
+  text: string;
+  links: readonly (keyof typeof LINKS)[];
+}) {
+  let next = 0;
+  return richParts(text).map((part) =>
+    part.kind === "link" ? (
+      <PolicyLink key={part.key} to={links[next++]}>
+        {part.text}
+      </PolicyLink>
+    ) : (
+      part.text
+    ),
   );
 }
 
@@ -47,8 +70,9 @@ const SUMMARY = [
 ];
 
 interface Options {
-  /** What the terms come before, such as "key" or "purchase". */
-  before: string;
+  text: Text;
+  /** Says what the terms come before. */
+  title: string;
   agreed: boolean;
   setAgreed: (agreed: boolean) => void;
   onAgree: () => void;
@@ -57,17 +81,18 @@ interface Options {
 
 /** Asked once per version, before the first run, key or purchase. */
 export const termsStep = ({
-  before,
+  text: { t },
+  title,
   agreed,
   setAgreed,
   onAgree,
   onDecline,
 }: Options): DialogStep => ({
-  title: `Before your first ${before}`,
+  title,
   actions: (
     <>
       <Button size="lg" onClick={onDecline} variant="secondary">
-        Not now
+        {t("Not now")}
       </Button>
       <Button
         size="lg"
@@ -82,7 +107,7 @@ export const termsStep = ({
         }}
         variant="primary"
       >
-        Agree and continue
+        {t("Agree and continue")}
       </Button>
     </>
   ),
@@ -91,12 +116,14 @@ export const termsStep = ({
       <dl className="terms">
         {SUMMARY.map(({ title, text }) => (
           <div key={title}>
-            <dt>{title}</dt>
-            <dd>{text}</dd>
+            <dt>{t(title)}</dt>
+            <dd>{t(text)}</dd>
           </div>
         ))}
       </dl>
-      <p className="muted">This is a summary. The full documents apply.</p>
+      <p className="muted">
+        {t("This is a summary. The full documents apply.")}
+      </p>
       <div className="agree">
         <Checkbox
           aria-labelledby="terms-label"
@@ -107,13 +134,18 @@ export const termsStep = ({
         />
 
         <label htmlFor="terms-agree" id="terms-label">
-          I agree to the <PolicyLink to="terms">Terms of Use</PolicyLink> and
-          the <PolicyLink to="usage">Usage Policy</PolicyLink>.
+          <PolicyText
+            links={["terms", "usage"]}
+            text={t("I agree to the [Terms of Use] and the [Usage Policy].")}
+          />
         </label>
         <Hint id="terms-hint">
-          Tick the box to continue. Read our{" "}
-          <PolicyLink to="privacy">Privacy Policy</PolicyLink>. This is a demo,
-          so your answer stays in this browser and binds you to nothing.
+          <PolicyText
+            links={["privacy"]}
+            text={t(
+              "Tick the box to continue. Read our [Privacy Policy]. This is a demo, so your answer stays in this browser and binds you to nothing.",
+            )}
+          />
         </Hint>
       </div>
     </>

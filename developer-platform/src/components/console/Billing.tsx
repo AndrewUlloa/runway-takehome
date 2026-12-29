@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { credits, dollars } from "../../docs/format";
 import { ROUTES } from "../../docs/links";
+import { localized, type Text, useText } from "../../docs/text";
 import {
   balance,
   type DemoState,
@@ -25,14 +25,8 @@ const MINIMUM = MINIMUM_PURCHASE_CREDITS / 100;
 const TAX_RATE = 0.08875;
 const PAYMENT_MS = 1400;
 
-const AMOUNTS = [
-  { value: "10", label: "$10" },
-  { value: "25", label: "$25" },
-  { value: "50", label: "$50" },
-  { value: "100", label: "$100" },
-  { value: "other", label: "Other" },
-] as const;
-type Amount = (typeof AMOUNTS)[number]["value"];
+const AMOUNTS = ["10", "25", "50", "100", "other"] as const;
+type Amount = (typeof AMOUNTS)[number];
 
 /** Sample cards. Nobody can enter a real one. */
 const CARDS = [
@@ -45,11 +39,11 @@ const USES = [
   { label: "5-second video with Gen-4.5", cost: 60 },
 ];
 
-function amountError(amount: number, text: string) {
+function amountError(amount: number, text: string, t: Text["t"]) {
   if (text.trim() === "" || amount < MINIMUM) {
-    return `Enter $${MINIMUM} or more.`;
+    return t("Enter $10 or more.");
   }
-  return Number.isInteger(amount) ? "" : "Enter whole dollars, such as 15.";
+  return Number.isInteger(amount) ? "" : t("Enter whole dollars, such as 15.");
 }
 
 function Rows({ rows }: { rows: [string, string][] }) {
@@ -65,12 +59,14 @@ function Rows({ rows }: { rows: [string, string][] }) {
   );
 }
 
-export function Billing() {
+export const Billing = localized(function Billing() {
   const state = useAccount();
   return state && <BillingPage state={state} />;
-}
+});
 
 function BillingPage({ state }: { state: DemoState }) {
+  const text = useText();
+  const { t, to, credits, dollars, number } = text;
   const [step, setStep] = useState<"terms" | "form" | "paid" | null>(null);
   const [agreed, setAgreed] = useState(false);
   const [choice, setChoice] = useState<Amount>("10");
@@ -100,8 +96,8 @@ function BillingPage({ state }: { state: DemoState }) {
   const limit = purchaseLimit(state);
   const amount = choice === "other" ? Number(other) : Number(choice);
   const error = Number.isNaN(amount)
-    ? "Enter whole dollars, such as 15."
-    : amountError(amount, choice === "other" ? other : choice);
+    ? t("Enter whole dollars, such as 15.")
+    : amountError(amount, choice === "other" ? other : choice, t);
   const overLimit = !error && amount > limit.left;
   const tax = Math.round(amount * TAX_RATE * 100) / 100;
   const total = dollars(amount + tax);
@@ -124,7 +120,9 @@ function BillingPage({ state }: { state: DemoState }) {
       setStatus("idle");
       if (hidden.current) {
         setNews(
-          `Payment complete. You now have ${credits(paid + amount * 100)}`,
+          t("Payment complete. You now have {credits}.", {
+            credits: credits(paid + amount * 100),
+          }),
         );
       } else setStep("paid");
     }, PAYMENT_MS);
@@ -139,15 +137,16 @@ function BillingPage({ state }: { state: DemoState }) {
   const steps: Record<"terms" | "form" | "paid", () => DialogStep> = {
     terms: () =>
       termsStep({
-        before: "purchase",
+        text,
+        title: t("Before your first purchase"),
         agreed,
         setAgreed,
         onAgree: () => setStep("form"),
         onDecline: close,
       }),
     form: () => ({
-      title: "Add credits",
-      description: `1 credit costs $0.01. The smallest amount is $${MINIMUM}.`,
+      title: t("Add credits"),
+      description: t("1 credit costs $0.01. The smallest amount is $10."),
       actions: (
         <>
           <Button
@@ -156,7 +155,7 @@ function BillingPage({ state }: { state: DemoState }) {
             onClick={close}
             variant="secondary"
           >
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             size="lg"
@@ -165,7 +164,11 @@ function BillingPage({ state }: { state: DemoState }) {
             onClick={pay}
             variant="primary"
           >
-            {paying ? `Paying ${total}…` : error ? "Pay" : `Pay ${total}`}
+            {paying
+              ? t("Paying {total}…", { total })
+              : error
+                ? t("Pay")
+                : t("Pay {total}", { total })}
           </Button>
         </>
       ),
@@ -173,20 +176,23 @@ function BillingPage({ state }: { state: DemoState }) {
         <>
           {status === "declined" && (
             <div className="outline-none" ref={declined} tabIndex={-1}>
-              <Alert live title="Your card was declined" tone="danger">
-                You weren't charged. Choose another card, or ask your bank.
+              <Alert live title={t("Your card was declined")} tone="danger">
+                {t(
+                  "You weren't charged. Choose another card, or ask your bank.",
+                )}
               </Alert>
             </div>
           )}
           {paying && (
-            <Alert live title="Taking your payment" tone="info">
-              You can close this and the payment still goes through. It's
-              simulated, so no money moves.
+            <Alert live title={t("Taking your payment")} tone="info">
+              {t(
+                "You can close this and the payment still goes through. It's simulated, so no money moves.",
+              )}
             </Alert>
           )}
           {!paying && (
             <Offline>
-              Nothing was charged. Reconnect to pay for your credits.
+              {t("Nothing was charged. Reconnect to pay for your credits.")}
             </Offline>
           )}
           {overLimit && (
@@ -201,49 +207,65 @@ function BillingPage({ state }: { state: DemoState }) {
                     }}
                     variant="secondary"
                   >
-                    Change to ${limit.left}
+                    {t("Change to ${amount}", { amount: number(limit.left) })}
                   </Button>
                 )
               }
               live
-              title={`$${amount} is more than your limit allows`}
+              title={t("${amount} is more than your limit allows", {
+                amount: number(amount),
+              })}
               tone="warning"
             >
-              Tier {limit.tier} can spend ${limit.cap} in any 30 days, and
-              you've used ${limit.cap - limit.left}.
+              {t(
+                "Tier {tier} can spend ${cap} in any 30 days, and you've used ${used}.",
+                {
+                  tier: String(limit.tier),
+                  cap: number(limit.cap),
+                  used: number(limit.cap - limit.left),
+                },
+              )}
             </Alert>
           )}
           <Choices
             disabled={paying}
             hint={
               limit.tier === 1
-                ? "Buying $50 in total moves you to Tier 2, with higher limits."
+                ? t(
+                    "Buying $50 in total moves you to Tier 2, with higher limits.",
+                  )
                 : undefined
             }
-            label="Amount"
+            label={t("Amount")}
             onChange={(value) => {
               setChoice(value);
               setStatus("idle");
             }}
-            options={AMOUNTS}
+            options={AMOUNTS.map((value) => ({
+              value,
+              label: value === "other" ? t("Other") : dollars(Number(value), 0),
+            }))}
             value={choice}
           />
           {choice === "other" && (
             <Input
               disabled={paying}
               error={other ? error : ""}
-              hint={error || `That buys ${credits(amount * 100)}.`}
+              hint={
+                error ||
+                t("That buys {credits}.", { credits: credits(amount * 100) })
+              }
               id="other"
               inputMode="numeric"
-              label="Other amount in dollars"
+              label={t("Other amount in dollars")}
               onChange={(event) => setOther(event.target.value)}
               value={other}
             />
           )}
           <Field
-            hint="Sample cards. Nothing is charged."
+            hint={t("Sample cards. Nothing is charged.")}
             id="card"
-            label="Pay with"
+            label={t("Pay with")}
           >
             <OptionSelect
               aria-describedby="card-hint"
@@ -253,7 +275,10 @@ function BillingPage({ state }: { state: DemoState }) {
                 setCard(next);
                 setStatus("idle");
               }}
-              options={CARDS}
+              options={CARDS.map(({ value, label }) => ({
+                value,
+                label: t(label),
+              }))}
               value={card}
               variant="field"
             />
@@ -262,8 +287,8 @@ function BillingPage({ state }: { state: DemoState }) {
             <Rows
               rows={[
                 [credits(amount * 100), dollars(amount)],
-                ["Sales tax (8.875%)", dollars(tax)],
-                ["Total today", total],
+                [t("Sales tax (8.875%)"), dollars(tax)],
+                [t("Total today"), total],
               ]}
             />
           )}
@@ -271,25 +296,31 @@ function BillingPage({ state }: { state: DemoState }) {
       ),
     }),
     paid: () => ({
-      title: `You have ${credits(paid)}`,
-      description: `In the real product, a receipt goes to ${SAMPLE_EMAIL}.`,
+      title: t("You have {credits}", { credits: credits(paid) }),
+      description: t("In the real product, a receipt goes to {email}.", {
+        email: SAMPLE_EMAIL,
+      }),
       size: "small",
       actions: state.keys.length ? (
         <>
-          <ButtonLink size="lg" variant="secondary" href={ROUTES.keys}>
-            Back to API keys
+          <ButtonLink size="lg" variant="secondary" href={to(ROUTES.keys)}>
+            {t("Back to API keys")}
           </ButtonLink>
-          <ButtonLink size="lg" variant="primary" href={ROUTES.playground}>
-            Make a test image
+          <ButtonLink size="lg" variant="primary" href={to(ROUTES.playground)}>
+            {t("Make a test image")}
           </ButtonLink>
         </>
       ) : (
-        <ButtonLink size="lg" variant="primary" href={`${ROUTES.keys}?create`}>
-          Create an API key
+        <ButtonLink
+          size="lg"
+          variant="primary"
+          href={`${to(ROUTES.keys)}?create`}
+        >
+          {t("Create an API key")}
         </ButtonLink>
       ),
       children: (
-        <Rows rows={USES.map(({ label, cost }) => [label, credits(cost)])} />
+        <Rows rows={USES.map(({ label, cost }) => [t(label), credits(cost)])} />
       ),
     }),
   };
@@ -298,28 +329,35 @@ function BillingPage({ state }: { state: DemoState }) {
     <>
       <div className="console-head">
         <div>
-          <h1>Billing</h1>
-          <p>Credits pay for everything you generate with the API.</p>
+          <h1>{t("Billing")}</h1>
+          <p>{t("Credits pay for everything you generate with the API.")}</p>
         </div>
       </div>
       <div role="status">
         {news && (
           <Alert title={news} tone="success">
-            The payment finished after you closed it.
+            {t("The payment finished after you closed it.")}
           </Alert>
         )}
       </div>
       <section aria-labelledby="balance" className="empty">
         <h2 id="balance">
-          {paid ? `You have ${credits(paid)}` : "You have no credits yet"}
+          {paid
+            ? t("You have {credits}", { credits: credits(paid) })
+            : t("You have no credits yet")}
         </h2>
         <p>
           {paid
-            ? `That's worth ${dollars(paid / 100)}. A 5-second video with Gen-4.5 uses 60 credits.`
-            : `The smallest amount is $${MINIMUM}, which buys ${credits(MINIMUM * 100)}. A 5-second video with Gen-4.5 uses 60.`}
+            ? t(
+                "That's worth {amount}. A 5-second video with Gen-4.5 uses 60 credits.",
+                { amount: dollars(paid / 100) },
+              )
+            : t(
+                "The smallest amount is $10, which buys 1,000 credits. A 5-second video with Gen-4.5 uses 60.",
+              )}
         </p>
         <Button size="lg" id="add-credits" onClick={open} variant="primary">
-          Add credits
+          {t("Add credits")}
         </Button>
       </section>
       <Dialog

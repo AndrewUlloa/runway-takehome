@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { highlight } from "../docs/highlight";
-import type { Words } from "../docs/words";
+import { useText, type Words } from "../docs/text";
 import type { Language } from "../sim/code";
 import { CopyButton } from "./CopyButton";
 
@@ -54,6 +54,7 @@ export function CodeBlock({
   onCopied,
   onFailed,
 }: Props) {
+  const { lang } = useText(words);
   return (
     <div className="code">
       <div className="code-bar">
@@ -70,7 +71,7 @@ export function CodeBlock({
         </CopyButton>
       </div>
       <section
-        aria-label={words ? String(title) : `${title} code`}
+        aria-label={lang === "en" ? `${title} code` : String(title)}
         className="code-panel"
         data-wrap={wrap}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region needs keyboard focus

@@ -2,6 +2,8 @@ import { cva } from "class-variance-authority";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { type ComponentProps, useState } from "react";
 import { DayPicker } from "react-day-picker";
+import { LOCALES } from "../../docs/locales";
+import { useText } from "../../docs/text";
 import { cn } from "../../lib/utils";
 import { buttonVariants } from "./button-variants";
 
@@ -27,6 +29,10 @@ interface Props {
 
 /** One month, for picking one day. It follows the date when that is typed. */
 export function Calendar({ selected, onSelect, disabled, startMonth }: Props) {
+  const { lang, t } = useText();
+  const write = (options: Intl.DateTimeFormatOptions) => (date: Date) =>
+    date.toLocaleDateString(LOCALES[lang].number, options);
+  const monthName = write({ month: "long", year: "numeric" });
   const [month, setMonth] = useState(selected ?? startMonth ?? new Date());
   const [followed, setFollowed] = useState(selected?.getTime());
   if (selected && selected.getTime() !== followed) {
@@ -66,10 +72,17 @@ export function Calendar({ selected, onSelect, disabled, startMonth }: Props) {
       }}
       data-slot="calendar"
       disabled={disabled}
+      formatters={{
+        formatCaption: monthName,
+        formatWeekdayName: write({ weekday: "short" }),
+      }}
       labels={{
         // The day's number stays as shown, so voice control can match it.
-        labelDayButton: (date) =>
-          date.toLocaleDateString("en-US", { dateStyle: "long" }),
+        labelDayButton: write({ dateStyle: "long" }),
+        labelGrid: monthName,
+        labelNext: () => t("Next month"),
+        labelPrevious: () => t("Previous month"),
+        labelWeekday: write({ weekday: "long" }),
       }}
       mode="single"
       month={month}
@@ -77,6 +90,7 @@ export function Calendar({ selected, onSelect, disabled, startMonth }: Props) {
       onSelect={(date) => date && onSelect(date)}
       selected={selected}
       startMonth={startMonth}
+      weekStartsOn={lang === "fr" ? 1 : 0}
     />
   );
 }

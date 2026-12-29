@@ -34,6 +34,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = translator(lang);
+const to = (path: string) => localPath(path, lang);
 const words = wordsFor(lang);
 const text = quickstart(lang);
 const { headings, markdown } = text;
@@ -41,7 +42,7 @@ const install = byLanguage("heading", t);
 const [beforeDate, afterDate] = t("Updated {date}").split("{date}");
 
 const icon = { size: 16, strokeWidth: 1.5, "aria-hidden": true } as const;
-const markdownUrl = `${localPath(ROUTES.quickstart, lang)}.md`;
+const markdownUrl = `${to(ROUTES.quickstart)}.md`;
 const NEXT = [
   {
     image: models,
@@ -57,7 +58,7 @@ const NEXT = [
 ];
 ---
 
-<Docs title={t("{page} · Runway Dev concept", { page: text.title })} description={text.description} lang={lang}>
+<Docs lang={lang}>
   <div class="page">
     <article class="article">
       <nav class="breadcrumbs" aria-label={t("Breadcrumbs")}>
@@ -86,17 +87,17 @@ const NEXT = [
       <section>
         <h2 id="before-you-start">{t("Before you start")}</h2>
         <ol class="steps">
-          <li><p><Rich text={t("[Create an account].")} href={ROUTES.signUp} /></p></li>
+          <li><p><Rich text={t("[Create an account].")} href={to(ROUTES.signUp)} /></p></li>
           <li>
             <p>
               <Rich
                 text={t(ADD_CREDITS)}
-                href={ROUTES.credits}
+                href={to(ROUTES.credits)}
               />
             </p>
           </li>
           <li>
-            <p><Rich text={t("[Create an API key]. You see it once, so save it in a password manager.")} href={ROUTES.keys} /></p>
+            <p><Rich text={t("[Create an API key]. You see it once, so save it in a password manager.")} href={to(ROUTES.keys)} /></p>
           </li>
           <li><p><ByLanguage client:load texts={byLanguage("need", t)} /></p></li>
         </ol>
@@ -106,7 +107,7 @@ const NEXT = [
             <p><strong>{t("Want to try it first?")}</strong></p>
             <p>{t("The playground needs no key and no code. Its free credits do not work with the API.")}</p>
           </div>
-          <a class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" href={ROUTES.playground}>
+          <a class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" href={to(ROUTES.playground)}>
             {t("Open the playground")}
           </a>
         </div>
@@ -157,7 +158,7 @@ const NEXT = [
           />
           <div class="result-foot">
             <span>{t("Still from a Runway demo")}</span>
-            <a class={buttonVariants()} data-slot="button" href={ROUTES.playground}>
+            <a class={buttonVariants()} data-slot="button" href={to(ROUTES.playground)}>
               {t("Open the playground")}
               <ArrowUpRight {...icon} />
             </a>
@@ -181,7 +182,7 @@ const NEXT = [
           </div>
           <div>
             <dt id="error-credits">{t("Not enough credits")}</dt>
-            <dd><Rich text={t("[Add credits], then send the request again.")} href={ROUTES.credits} /></dd>
+            <dd><Rich text={t("[Add credits], then send the request again.")} href={to(ROUTES.credits)} /></dd>
           </div>
           <div>
             <dt id="error-throttled">{t("Task throttled")}</dt>
@@ -221,7 +222,7 @@ const NEXT = [
       </section>
 
       <Feedback client:load words={words} />
-      <p class="next"><span>{t("Next")}</span><a href={ROUTES.signUp}>{t("Create your account")}</a></p>
+      <p class="next"><span>{t("Next")}</span><a href={to(ROUTES.signUp)}>{t("Create your account")}</a></p>
     </article>
 
     <aside class="aside" aria-label={t("Page tools")}>

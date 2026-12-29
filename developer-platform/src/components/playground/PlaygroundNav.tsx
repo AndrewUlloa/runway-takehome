@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { useSyncExternalStore } from "react";
 import { ROUTES } from "../../docs/links";
+import { localized, useText } from "../../docs/text";
 import { PRESETS } from "../../sim/presets";
 import { useDemo } from "../../sim/use-demo";
 
@@ -47,7 +48,8 @@ const subscribe = (listener: () => void) => {
   return () => window.removeEventListener("popstate", listener);
 };
 
-export function PlaygroundNav() {
+export const PlaygroundNav = localized(function PlaygroundNav() {
+  const { t, to } = useText();
   const search = useSyncExternalStore(
     subscribe,
     () => location.search,
@@ -62,13 +64,13 @@ export function PlaygroundNav() {
     <>
       {GROUPS.map(({ label, items }) => (
         <div className="nav-group" key={label}>
-          <p className="nav-heading">{label}</p>
+          <p className="nav-heading">{t(label)}</p>
           <ul>
             {items.map(({ label, Icon, ...item }) => {
               const content = (
                 <>
                   <Icon className="lg:hidden" {...icon} />
-                  <span className="nav-label">{label}</span>
+                  <span className="nav-label">{t(label)}</span>
                 </>
               );
               return (
@@ -79,7 +81,7 @@ export function PlaygroundNav() {
                         !run && item.start === start ? "page" : undefined
                       }
                       className="nav-item"
-                      href={`${ROUTES.playground}?start=${item.start}`}
+                      href={`${to(ROUTES.playground)}?start=${item.start}`}
                     >
                       {content}
                     </a>
@@ -101,7 +103,7 @@ export function PlaygroundNav() {
                 <a
                   aria-current={id === run ? "page" : undefined}
                   className="nav-item"
-                  href={`${ROUTES.playground}?run=${id}`}
+                  href={`${to(ROUTES.playground)}?run=${id}`}
                 >
                   <span className="truncate">{draft.request.promptText}</span>
                 </a>
@@ -112,4 +114,4 @@ export function PlaygroundNav() {
       )}
     </>
   );
-}
+});

@@ -1,13 +1,13 @@
 // Every page a reader or an assistant should find. The /components page is for
 // design review, so it isn't listed.
 
-import { MODELS, USD_PER_CREDIT } from "../sim/request";
-import { MINIMUM_PURCHASE_CREDITS, TRIAL_CREDITS } from "../sim/store";
-import { dollars } from "./format";
+import { MODELS } from "../sim/request";
+import { TRIAL_CREDITS } from "../sim/store";
 import { ROUTES } from "./links";
 import { LANGS, type Lang, localPath } from "./locales";
 import { link, markdownPage } from "./markdown";
 import { quickstart, UPDATED } from "./quickstart";
+import { type Translate, translator } from "./translate";
 
 export interface Page {
   path: string;
@@ -15,6 +15,8 @@ export interface Page {
   /** This page in each language, itself included. */
   versions: readonly { lang: Lang; path: string }[];
   title: string;
+  /** For search results and link previews. */
+  description: string;
   /** One line for llms.txt. */
   summary: string;
   updated: string;
@@ -24,63 +26,62 @@ export interface Page {
   markdown: string;
 }
 
-const page = (
-  entry: Omit<Page, "lang" | "versions" | "updated" | "schema" | "markdown"> & {
-    related: readonly string[];
-    body: string;
-  },
-): Page => {
-  const { related, body, ...rest } = entry;
-  return {
-    ...rest,
-    lang: "en",
-    versions: [{ lang: "en", path: entry.path }],
-    updated: UPDATED,
-    schema: "WebPage",
-    markdown: markdownPage({
-      title: entry.title,
-      description: entry.summary,
-      path: entry.path,
+const versionsOf = (path: string) =>
+  LANGS.map((lang) => ({ lang, path: localPath(path, lang) }));
+
+interface Entry extends Pick<Page, "path" | "title" | "summary" | "art"> {
+  /** For search results and link previews. Translated pages also use it in
+   * place of the summary. */
+  description: string;
+  related: readonly string[];
+  /** Each {link} in a text goes to the next address after it. */
+  body: (t: Translate, linked: Linked) => string;
+}
+type Linked = (text: string, ...paths: string[]) => string;
+
+/** One page in every language. */
+const page = ({ path, related, body, ...entry }: Entry): Page[] => {
+  const versions = versionsOf(path);
+  return versions.map((version): Page => {
+    const { lang } = version;
+    const t = translator(lang);
+    const title = t(entry.title);
+    const description = t(entry.description);
+    const summary = lang === "en" ? entry.summary : description;
+    const linked: Linked = (text, ...paths) => {
+      let next = 0;
+      return t(text).replace(/\[([^\]]+)\]/g, (_, label) =>
+        link(label, localPath(paths[next++], lang)),
+      );
+    };
+    return {
+      ...version,
+      versions,
+      title,
+      description,
+      summary,
+      art: entry.art,
       updated: UPDATED,
-      related,
-      body,
-    }),
-  };
+      schema: "WebPage",
+      markdown: markdownPage({
+        title,
+        description: summary,
+        path: version.path,
+        updated: UPDATED,
+        related: related.map((to) => localPath(to, lang)),
+        body: body(t, linked),
+      }),
+    };
+  });
 };
 
-const minimum = dollars(MINIMUM_PURCHASE_CREDITS * USD_PER_CREDIT);
-
 const MODEL_ROWS = [
-  [
-    MODELS.gen4_image.name,
-    "gen4_image",
-    MODELS.gen4_image.endpoint,
-    `${MODELS.gen4_image.credits} an image at 720p`,
-  ],
-  [
-    MODELS["gen4.5"].name,
-    "gen4.5",
-    MODELS["gen4.5"].endpoint,
-    `${MODELS["gen4.5"].creditsPerSecond} a second`,
-  ],
-  [
-    MODELS.aleph2.name,
-    "aleph2",
-    MODELS.aleph2.endpoint,
-    `${MODELS.aleph2.creditsPerSecond} a second, ${MODELS.aleph2.minimumCredits} at least`,
-  ],
-]
-  .map(
-    ([name, id, endpoint, price]) =>
-      `| ${name} | \`${id}\` | \`POST /v1/${endpoint}\` | ${price} |`,
-  )
-  .join("\n");
+  { model: MODELS.gen4_image, id: "gen4_image", price: "5 an image at 720p" },
+  { model: MODELS["gen4.5"], id: "gen4.5", price: "12 a second" },
+  { model: MODELS.aleph2, id: "aleph2", price: "28 a second, 56 at least" },
+];
 
-const versions = LANGS.map((lang) => ({
-  lang,
-  path: localPath(ROUTES.quickstart, lang),
-}));
-
+const versions = versionsOf(ROUTES.quickstart);
 const QUICKSTARTS = versions.map(({ lang, path }): Page => {
   const { title, description, markdown } = quickstart(lang);
   return {
@@ -88,6 +89,7 @@ const QUICKSTARTS = versions.map(({ lang, path }): Page => {
     lang,
     versions,
     title,
+    description,
     summary: description,
     updated: UPDATED,
     schema: "TechArticle",
@@ -107,34 +109,37 @@ const QUICKSTARTS = versions.map(({ lang, path }): Page => {
 
 export const PAGES: readonly Page[] = [
   ...QUICKSTARTS,
-  page({
+  ...page({
     path: ROUTES.signUp,
     title: "Create your account",
     summary:
       "Create an account and name your first project, which holds its own keys, usage and settings.",
+    description: "Create a sample account for this demo.",
     art: {
       file: "guides-setup",
       alt: { en: "Create your account. Guide. Runway Dev" },
     },
     related: [ROUTES.credits, ROUTES.keys, ROUTES.quickstart],
-    body: `
-An account needs an email address and one project. A project holds its own API keys, usage and settings.
+    body: (t, linked) => `
+${t("An account needs an email address and one project. A project holds its own API keys, usage and settings.")}
 
-1. Continue with Google or Apple, or use an email address and password.
-2. If you used email, enter the 8-digit code. It works for 10 minutes.
-3. Name your first project. You can rename it later.
+1. ${t("Continue with Google or Apple, or use an email address and password.")}
+2. ${t("If you used email, enter the 8-digit code. It works for 10 minutes.")}
+3. ${t("Name your first project. You can rename it later.")}
 
-You review the API terms before your first run, key or purchase, not when you sign up.
+${t("You review the API terms before your first run, key or purchase, not when you sign up.")}
 
-This demo fills in sample details and never accepts real ones.
+${t("This demo fills in sample details and never accepts real ones.")}
 
-Next: ${link("add credits", ROUTES.credits)}, then ${link("create an API key", ROUTES.keys)}.
+${linked("Next: [add credits], then [create an API key].", ROUTES.credits, ROUTES.keys)}
 `,
   }),
-  page({
+  ...page({
     path: ROUTES.credits,
     title: "Add credits",
-    summary: `Credits pay for API calls. One credit costs $0.01 and the smallest purchase is ${minimum}.`,
+    summary:
+      "Credits pay for API calls. One credit costs $0.01 and the smallest purchase is $10.",
+    description: "Add simulated credits with a sample card.",
     art: {
       file: "console",
       alt: {
@@ -146,49 +151,55 @@ Next: ${link("add credits", ROUTES.credits)}, then ${link("create an API key", R
       },
     },
     related: [ROUTES.keys, ROUTES.quickstart],
-    body: `
-One credit costs $0.01. The smallest purchase is ${minimum}, which buys 1,000 credits. An API call fails until the account has paid credits, even with a valid key.
+    body: (t, linked) => `
+${t("One credit costs $0.01. The smallest purchase is $10, which buys 1,000 credits. An API call fails until the account has paid credits, even with a valid key.")}
 
-| Model | Model ID | Endpoint | Credits |
+| ${[t("Model"), t("Model ID"), t("Endpoint"), t("Credits")].join(" | ")} |
 | --- | --- | --- | --- |
-${MODEL_ROWS}
+${MODEL_ROWS.map(
+  ({ model, id, price }) =>
+    `| ${model.name} | \`${id}\` | \`POST /v1/${model.endpoint}\` | ${t(price)} |`,
+).join("\n")}
 
-Free playground credits do not work with the API.
+${t("Free playground credits do not work with the API.")}
 
-The payment form in this demo uses sample cards and charges nothing.
+${t("The payment form in this demo uses sample cards and charges nothing.")}
 
-Next: ${link("create an API key", ROUTES.keys)}.
+${linked("Next: [create an API key].", ROUTES.keys)}
 `,
   }),
-  page({
+  ...page({
     path: ROUTES.keys,
     title: "API keys",
     summary:
       "Create, check and disable API keys. You see each full key once, when you create it.",
+    description: "Create a sample API key and check that it works.",
     art: {
       file: "guides-api-keys",
       alt: { en: "API keys. Guide. Runway Dev" },
     },
     related: [ROUTES.credits, ROUTES.quickstart],
-    body: `
-You see the full key once, when you create it. Save it in a password manager, then store it on your server as \`RUNWAYML_API_SECRET\`.
+    body: (t, linked) => `
+${t("You see the full key once, when you create it. Save it in a password manager, then store it on your server as `RUNWAYML_API_SECRET`.")}
 
-- **Environment:** each key works in one of development, staging or production.
-- **Expiry:** never, 30, 60 or 90 days, or a date you pick.
-- **Disabling:** this is final. Create a new key instead.
+- **${t("Environment")}:** ${t("each key works in one of development, staging or production.")}
+- **${t("Expiry")}:** ${t("never, 30, 60 or 90 days, or a date you pick.")}
+- **${t("Disabling")}:** ${t("this is final. Create a new key instead.")}
 
-A request with a missing, mistyped or disabled key returns \`401 Unauthorized\`.
+${t("A request with a missing, mistyped or disabled key returns `401 Unauthorized`.")}
 
-Environments and expiry dates are proposals in this concept. The keys here are samples and cannot sign in to Runway.
+${t("Environments and expiry dates are proposals in this concept. The keys here are samples and cannot sign in to Runway.")}
 
-Next: ${link("make your first video", ROUTES.quickstart)}.
+${linked("Next: [make your first video].", ROUTES.quickstart)}
 `,
   }),
-  page({
+  ...page({
     path: ROUTES.playground,
     title: "Playground",
     summary:
       "Try a prompt, see its price and copy the same request as code. No key needed.",
+    description:
+      "Try a prompt, see its price and copy the request as code. Runs are simulated.",
     art: {
       file: "playground",
       alt: {
@@ -201,19 +212,19 @@ Next: ${link("make your first video", ROUTES.quickstart)}.
       },
     },
     related: [ROUTES.quickstart, ROUTES.credits],
-    body: `
-The playground runs a prompt without a key or code. It shows the price before you run, then gives you the same request for the command line, Python, TypeScript, JavaScript, Go and cURL.
+    body: (t, linked) => `
+${t("The playground runs a prompt without a key or code. It shows the price before you run, then gives you the same request for the command line, Python, TypeScript, JavaScript, Go and cURL.")}
 
-It has two starting points:
+${t("It has two starting points:")}
 
-- **Create a still** makes an image with Gen-4 Image, for ${MODELS.gen4_image.credits} credits.
-- **Swap an object** edits a clip with Aleph 2.0, for ${MODELS.aleph2.creditsPerSecond} credits a second.
+- ${t("**Create a still** makes an image with Gen-4 Image, for {count} credits.", { count: `${MODELS.gen4_image.credits}` })}
+- ${t("**Swap an object** edits a clip with Aleph 2.0, for {count} credits a second.", { count: `${MODELS.aleph2.creditsPerSecond}` })}
 
-A new account gets ${TRIAL_CREDITS} trial credits. That amount is a proposal in this concept, not a Runway offer. Trial credits work only here, not with the API.
+${t("A new account gets {count} trial credits. That amount is a proposal in this concept, not a Runway offer. Trial credits work only here, not with the API.", { count: `${TRIAL_CREDITS}` })}
 
-Runs in this demo are simulated and return sample results.
+${t("Runs in this demo are simulated and return sample results.")}
 
-Next: ${link("make the same call from code", ROUTES.quickstart)}.
+${linked("Next: [make the same call from code].", ROUTES.quickstart)}
 `,
   }),
 ];

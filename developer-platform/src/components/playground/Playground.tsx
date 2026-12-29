@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { credits, dollars } from "../../docs/format";
 import { ROUTES } from "../../docs/links";
+import { localized, useText } from "../../docs/text";
 import { cn } from "../../lib/utils";
 import { PRESETS } from "../../sim/presets";
 import {
@@ -42,12 +42,9 @@ type View = (typeof VIEWS)[number]["id"];
 
 /** Changes the address without a new page, and tells the side navigation. */
 const show = (search: string) => {
-  history.replaceState(null, "", `${ROUTES.playground}?${search}`);
+  history.replaceState(null, "", `${location.pathname}?${search}`);
   dispatchEvent(new PopStateEvent("popstate"));
 };
-
-const trialCredits = (amount: number) =>
-  `${amount} trial ${amount === 1 ? "credit" : "credits"}`;
 
 /** The visible Run or Cancel button. Phones have one in each view. */
 const runButton = () =>
@@ -55,7 +52,7 @@ const runButton = () =>
     button.checkVisibility(),
   ) ?? null;
 
-export function Playground() {
+export const Playground = localized(function Playground() {
   const state = useDemo();
   // The address and the saved draft are known only in the browser.
   return state ? (
@@ -63,11 +60,13 @@ export function Playground() {
   ) : (
     <Workspace search="" state={emptyState()} />
   );
-}
+});
 
 type Step = SignUpStep | "terms" | "code";
 
 function Workspace({ state, search }: { state: DemoState; search: string }) {
+  const text = useText();
+  const { t, to, credits, dollars, trialCredits } = text;
   const [initial] = useState(() => {
     const params = new URLSearchParams(search);
     const run = state.runs.find(({ id }) => id === params.get("run"));
@@ -108,7 +107,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
 
   const draft = { request, clipSeconds: preset.draft.clipSeconds };
   const cost = creditCost(draft);
-  const errors = validateDraft(draft);
+  const errors = validateDraft(draft, t);
   const funds = balance(state, now);
   const ready = state.account !== null && !needsTerms(state);
   const source =
@@ -163,7 +162,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
     if (!state.account) ask("sign-up");
     else if (needsTerms(state)) ask("terms");
     else if (source) start();
-    else location.assign(`${ROUTES.credits}?add`);
+    else location.assign(`${to(ROUTES.credits)}?add`);
   };
 
   const ask = (next: Step) => {
@@ -203,35 +202,51 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
 
   const announcement = () => {
     if (!task) return "";
-    if (active && !online) return "You're offline. The run keeps going.";
+    if (active && !online) return t("You're offline. The run keeps going.");
     return {
-      PENDING: "Run started.",
-      THROTTLED: "Waiting for a free slot.",
-      RUNNING: "Running.",
-      SUCCEEDED: "Finished. The result is ready.",
+      PENDING: t("Run started."),
+      THROTTLED: t("Waiting for a free slot."),
+      RUNNING: t("Running."),
+      SUCCEEDED: t("Finished. The result is ready."),
       FAILED:
         task.credits > 0
-          ? `This request wasn't allowed. It used ${credits(task.credits)}.`
-          : "Something went wrong on our side. You weren't charged.",
-      CANCELLED: "Run cancelled.",
+          ? t("This request wasn't allowed. It used {credits}.", {
+              credits: credits(task.credits),
+            })
+          : t("Something went wrong on our side. You weren't charged."),
+      CANCELLED: t("Run cancelled."),
     }[task.status];
   };
 
   const creditNote = () => {
     if (active && task)
-      return `${credits(task.credits)} reserved for this run.`;
+      return t("{credits} reserved for this run.", {
+        credits: credits(task.credits),
+      });
     if (!state.account) {
-      return `Sign up first to get ${TRIAL_CREDITS} trial credits.`;
+      return t("Sign up first to get {count} trial credits.", {
+        count: String(TRIAL_CREDITS),
+      });
     }
     if (!ready)
-      return `Accept the terms to get ${TRIAL_CREDITS} trial credits.`;
+      return t("Accept the terms to get {count} trial credits.", {
+        count: String(TRIAL_CREDITS),
+      });
     if (source === "trial") {
-      return `${trialCredits(funds.trial - cost)} will be left after this run.`;
+      return t("{credits} will be left after this run.", {
+        credits: trialCredits(funds.trial - cost),
+      });
     }
-    const left = `You have ${trialCredits(funds.trial)} left`;
+    const trial = trialCredits(funds.trial);
     return source === "paid"
-      ? `${left}, so this run uses your balance. ${credits(funds.paid - cost)} will be left.`
-      : `${left}. This run needs ${cost}.`;
+      ? t(
+          "You have {trial} left, so this run uses your balance. {credits} will be left.",
+          { trial, credits: credits(funds.paid - cost) },
+        )
+      : t("You have {trial} left. This run needs {cost}.", {
+          trial,
+          cost: String(cost),
+        });
   };
 
   const runControl = active ? (
@@ -242,39 +257,41 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
       size="lg"
       variant="secondary"
     >
-      Cancel run
+      {t("Cancel run")}
     </Button>
   ) : ready && !source ? (
     <ButtonLink
       data-run
-      href={`${ROUTES.credits}?add`}
+      href={`${to(ROUTES.credits)}?add`}
       key="credits"
       size="lg"
       variant="primary"
     >
-      Add credits
+      {t("Add credits")}
     </ButtonLink>
   ) : (
     <Button data-run key="run" onClick={submit} size="lg" variant="primary">
-      {ready && source === "paid" ? "Run with my balance" : "Run"}
+      {ready && source === "paid" ? t("Run with my balance") : t("Run")}
     </Button>
   );
 
   const steps: Record<Step, () => DialogStep> = {
     ...signUpSteps({
+      text,
       go: setStep,
       onDone: () => (needsTerms(state) ? setStep("terms") : start()),
     }),
     terms: () =>
       termsStep({
-        before: "run",
+        text,
+        title: t("Before your first run"),
         agreed,
         setAgreed,
         onAgree: start,
         onDecline: () => setAsking(false),
       }),
     code: () => ({
-      title: "Code for this run",
+      title: t("Code for this run"),
       size: "drawer",
       actions: null,
       children: (
@@ -291,7 +308,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
   return (
     <div className="flex h-full flex-col max-md:min-h-[calc(100dvh-var(--header))] md:grid md:grid-cols-[minmax(270px,342px)_minmax(0,1fr)] xl:grid-rows-[minmax(0,1fr)_minmax(0,300px)]">
       <fieldset className="sticky top-(--header) z-9 flex border-b border-border-default bg-bg-primary md:hidden">
-        <legend className="visually-hidden">View</legend>
+        <legend className="visually-hidden">{t("View")}</legend>
         {VIEWS.map(({ id, label }) => (
           <button
             aria-pressed={view === id}
@@ -301,17 +318,17 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
             onClick={() => setView(id)}
             type="button"
           >
-            {label}
+            {t(label)}
           </button>
         ))}
       </fieldset>
-      <h1 className="visually-hidden">Playground</h1>
+      <h1 className="visually-hidden">{t("Playground")}</h1>
       <p className="visually-hidden" role="status">
         {announcement()}
       </p>
 
       <section
-        aria-label="Input"
+        aria-label={t("Input")}
         className={cn(
           "flex min-h-0 flex-col max-md:flex-1 md:border-e md:border-border-default xl:row-span-2",
           view !== "input" && "max-md:hidden",
@@ -327,13 +344,13 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
             preset={preset.id}
             request={request}
             scenario={scenario}
-            title={preset.title}
+            title={t(preset.title)}
           />
         </div>
         <div className={bar}>
           {notSent && (
-            <Alert live title="You're offline" tone="warning">
-              Nothing was sent or charged. Reconnect, then run it again.
+            <Alert live title={t("You're offline")} tone="warning">
+              {t("Nothing was sent or charged. Reconnect, then run it again.")}
             </Alert>
           )}
           <div>
@@ -344,13 +361,13 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
           </div>
           {runControl}
           <p className="text-secondary text-text-secondary">
-            Blocked requests can use credits.
+            {t("Blocked requests can use credits.")}
           </p>
         </div>
       </section>
 
       <section
-        aria-label="Result"
+        aria-label={t("Result")}
         className={cn(
           "flex min-h-0 flex-col max-md:flex-1",
           view !== "result" && "max-md:hidden",
@@ -384,7 +401,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
                 size="lg"
                 variant="secondary"
               >
-                View code
+                {t("View code")}
               </Button>
             }
           />
@@ -398,7 +415,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
                   size="lg"
                   variant="primary"
                 >
-                  Use in your app
+                  {t("Use in your app")}
                 </Button>
                 {run && <DownloadLink request={run.draft.request} />}
               </>
@@ -410,7 +427,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
       </section>
 
       <section
-        aria-label="Code"
+        aria-label={t("Code")}
         className={cn(
           "min-h-0 border-border-default max-md:flex-1 md:max-xl:hidden xl:border-t",
           view !== "code" && "max-md:hidden",

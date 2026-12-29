@@ -17,8 +17,9 @@ import { cn } from "../lib/utils";
 import Base from "./Base.astro";
 
 interface Props {
-  title: string;
-  description: string;
+  /** Left out when src/docs/pages.ts has them. */
+  title?: string;
+  description?: string;
   lang?: Lang;
   /** What the sidebar and the phone menu are called. */
   navLabel?: string;
@@ -28,18 +29,16 @@ interface Props {
   workspace?: boolean;
 }
 
-const {
-  title,
-  description,
-  lang = "en",
-  navLabel,
-  rail,
-  workspace,
-} = Astro.props;
+const page = findPage(Astro.url.pathname);
+const { lang = "en", navLabel, rail, workspace } = Astro.props;
 const t = translator(lang);
 const words = wordsFor(lang);
 const home = localPath(ROUTES.quickstart, lang);
-const versions = findPage(Astro.url.pathname)?.versions ?? [];
+const versions = page?.versions ?? [];
+const title =
+  Astro.props.title ??
+  t("{page} · Runway Dev concept", { page: page?.title ?? "" });
+const description = Astro.props.description ?? page?.description ?? "";
 const hasSidebar = Astro.slots.has("sidebar");
 ---
 

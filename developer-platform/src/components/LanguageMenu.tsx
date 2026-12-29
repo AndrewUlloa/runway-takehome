@@ -1,6 +1,6 @@
 import { Check, Languages } from "lucide-react";
 import { type Lang, LOCALES } from "../docs/locales";
-import { say, type Words } from "../docs/words";
+import { useText, type Words } from "../docs/text";
 import { buttonVariants } from "./ui/button-variants";
 import {
   DropdownMenu,
@@ -18,11 +18,12 @@ interface Props {
 
 /** Links to the same page in the other languages. */
 export function LanguageMenu({ lang, versions, words }: Props) {
+  const { t } = useText(words);
   const { name } = LOCALES[lang];
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label={`${say(words, "Language")}: ${name}`}
+        aria-label={`${t("Language")}: ${name}`}
         className={buttonVariants()}
         data-slot="button"
       >

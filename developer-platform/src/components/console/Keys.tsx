@@ -1,11 +1,13 @@
 import { Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { credits, day } from "../../docs/format";
+import { dateFormat, parseDate, typedDate } from "../../docs/format";
 import { ROUTES } from "../../docs/links";
+import { localized, type Text, useText } from "../../docs/text";
 import {
   type ApiKey,
   createKey,
   DAY_MS,
+  ENVIRONMENT_NAMES,
   ENVIRONMENTS,
   type Environment,
   keyNameError,
@@ -30,20 +32,8 @@ import { takeFlag, useAccount } from "./use-account";
 const REQUEST_MS = 900;
 const DEFAULT_NAME = "Local development";
 
-const EXPIRY = [
-  { value: "never", label: "Never" },
-  { value: "30", label: "30 days" },
-  { value: "60", label: "60 days" },
-  { value: "90", label: "90 days" },
-  { value: "date", label: "Pick a date" },
-] as const;
-type Expiry = (typeof EXPIRY)[number]["value"];
-
-const title = (text: string) => text[0].toUpperCase() + text.slice(1);
-const ENVIRONMENT_OPTIONS = ENVIRONMENTS.map((value) => ({
-  value,
-  label: title(value),
-}));
+const EXPIRY = ["never", "30", "60", "90", "date"] as const;
+type Expiry = (typeof EXPIRY)[number];
 
 const CHECK_REQUEST = `curl ${API_BASE_URL}/v1/organization \\
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \\
@@ -54,45 +44,34 @@ const tomorrow = () => {
   return new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1);
 };
 
-const typedDate = (date: Date) =>
-  day(date.getTime(), { month: "2-digit", day: "2-digit", year: "numeric" });
-
-/** Reads MM/DD/YYYY, and turns down days that don't exist. */
-function parseDate(text: string) {
-  const [, month, date, year] =
-    text
-      .trim()
-      .match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/)
-      ?.map(Number) ?? [];
-  const parsed = new Date(year, month - 1, date);
-  return parsed.getMonth() === month - 1 ? parsed : undefined;
-}
-
-function dateError(text: string) {
-  const date = parseDate(text);
-  if (!date) return "Enter a date as MM/DD/YYYY.";
+function dateError(text: string, { lang, t, day }: Text) {
+  const date = parseDate(text, lang);
+  if (!date)
+    return t("Enter a date as {format}.", { format: dateFormat(lang) });
   return date < tomorrow()
-    ? `That date has passed. Enter ${day(tomorrow().getTime(), { month: "long", day: "numeric", year: "numeric" })} or later.`
+    ? t("That date has passed. Enter {date} or later.", {
+        date: day(tomorrow().getTime(), true),
+      })
     : "";
 }
 
-function expiryText({ expiresAt }: ApiKey) {
-  if (expiresAt === null) return "Never";
+function expiryText({ expiresAt }: ApiKey, { t, day, daysLeft }: Text) {
+  if (expiresAt === null) return t("Never");
   const left = Math.ceil((expiresAt - Date.now()) / DAY_MS);
-  if (left <= 0) return `Expired ${day(expiresAt)}`;
-  return left <= 14
-    ? `${left} ${left === 1 ? "day" : "days"} left`
-    : day(expiresAt);
+  if (left <= 0) return t("Expired {date}", { date: day(expiresAt) });
+  return left <= 14 ? daysLeft(left) : day(expiresAt);
 }
 
 type Step = "terms" | "form" | "copy" | "leave" | "check" | "disable";
 
-export function Keys() {
+export const Keys = localized(function Keys() {
   const state = useAccount();
   return state && <KeysPage state={state} />;
-}
+});
 
 function KeysPage({ state }: { state: DemoState }) {
+  const text = useText();
+  const { lang, t, to, credits, day } = text;
   const online = useOnline();
   const [step, setStep] = useState<Step | null>(null);
   const [agreed, setAgreed] = useState(false);
@@ -160,8 +139,8 @@ function KeysPage({ state }: { state: DemoState }) {
     else setStep(null);
   };
 
-  const nameError = keyNameError(name, environment, state.keys) ?? "";
-  const expiryError = expiry === "date" ? dateError(date) : "";
+  const nameError = keyNameError(name, environment, state.keys, t) ?? "";
+  const expiryError = expiry === "date" ? dateError(date, text) : "";
 
   const create = () => {
     setSubmitted(true);
@@ -181,7 +160,7 @@ function KeysPage({ state }: { state: DemoState }) {
         expiry === "never"
           ? null
           : expiry === "date"
-            ? (parseDate(date) as Date).setHours(23, 59, 59)
+            ? (parseDate(date, lang) as Date).setHours(23, 59, 59)
             : Date.now() + Number(expiry) * DAY_MS;
       const made = createKey({ name, environment, expiresAt }, state.keys);
       updateDemo((current) => ({
@@ -239,16 +218,16 @@ function KeysPage({ state }: { state: DemoState }) {
       onClick={() => leave()}
       variant="secondary"
     >
-      Do this later
+      {t("Do this later")}
     </Button>
   );
   const requestBlock = (
     <CodeBlock
       code={CHECK_REQUEST}
-      copyLabel="Copy cURL"
-      copyText="Copy cURL"
+      copyLabel={t("Copy cURL")}
+      copyText={t("Copy cURL")}
       language="curl"
-      title="Request"
+      title={t("Request")}
       wrap
     />
   );
@@ -256,18 +235,19 @@ function KeysPage({ state }: { state: DemoState }) {
   const steps: Record<Step, () => DialogStep> = {
     terms: () =>
       termsStep({
-        before: "key",
+        text,
+        title: t("Before your first key"),
         agreed,
         setAgreed,
         onAgree: () => setStep("form"),
         onDecline: close,
       }),
     form: () => ({
-      title: "Create API key",
+      title: t("Create API key"),
       actions: (
         <>
           <Button size="lg" blocked={busy} onClick={close} variant="secondary">
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button
             size="lg"
@@ -277,7 +257,11 @@ function KeysPage({ state }: { state: DemoState }) {
             type="submit"
             variant="primary"
           >
-            {busy ? "Creating key…" : failed ? "Try again" : "Create key"}
+            {busy
+              ? t("Creating key…")
+              : failed
+                ? t("Try again")
+                : t("Create key")}
           </Button>
         </>
       ),
@@ -292,20 +276,21 @@ function KeysPage({ state }: { state: DemoState }) {
           }}
         >
           {failed && online && (
-            <Alert live title="The key wasn't created" tone="danger">
-              The connection dropped. Your choices are still here, so you can
-              try again.
+            <Alert live title={t("The key wasn't created")} tone="danger">
+              {t(
+                "The connection dropped. Your choices are still here, so you can try again.",
+              )}
             </Alert>
           )}
           <Offline>
-            Your choices are still here. Reconnect to create the key.
+            {t("Your choices are still here. Reconnect to create the key.")}
           </Offline>
           <Input
             data-autofocus
             error={submitted ? nameError : ""}
-            hint="Name it after the app or machine that will use it."
+            hint={t("Name it after the app or machine that will use it.")}
             id="key-name"
-            label="Name"
+            label={t("Name")}
             maxLength={MAX_KEY_NAME_LENGTH}
             onChange={(event) => setName(event.target.value)}
             readOnly={busy}
@@ -313,43 +298,60 @@ function KeysPage({ state }: { state: DemoState }) {
           />
           <Choices
             disabled={busy}
-            hint="A key can't move to another environment later."
-            label="Environment"
+            hint={t("A key can't move to another environment later.")}
+            label={t("Environment")}
             onChange={setEnvironment}
-            options={ENVIRONMENT_OPTIONS}
+            options={ENVIRONMENTS.map((value) => ({
+              value,
+              label: t(ENVIRONMENT_NAMES[value]),
+            }))}
             value={environment}
           />
           <Choices
             disabled={busy}
             hint={
               expiry === "never"
-                ? "It works until you disable it."
+                ? t("It works until you disable it.")
                 : expiry === "date"
                   ? undefined
-                  : `It stops working on ${day(Date.now() + Number(expiry) * DAY_MS)}.`
+                  : t("It stops working on {date}.", {
+                      date: day(Date.now() + Number(expiry) * DAY_MS),
+                    })
             }
-            label="Expires"
+            label={t("Expires")}
             onChange={setExpiry}
-            options={EXPIRY}
+            options={EXPIRY.map((value) => ({
+              value,
+              label:
+                value === "never"
+                  ? t("Never")
+                  : value === "date"
+                    ? t("Pick a date")
+                    : t("{count} days", { count: value }),
+            }))}
             value={expiry}
           />
           {expiry === "date" && (
             <div className="grid gap-3">
               <Input
                 error={submitted ? expiryError : ""}
-                hint="The key stops working at the end of this day, in your time zone."
+                hint={t(
+                  "The key stops working at the end of this day, in your time zone.",
+                )}
                 id="key-date"
                 inputMode="numeric"
-                label="Expiry date (MM/DD/YYYY)"
+                label={t("Expiry date ({format})", {
+                  format: dateFormat(lang),
+                })}
                 onChange={(event) => setDate(event.target.value)}
-                placeholder={typedDate(tomorrow())}
+                placeholder={typedDate(tomorrow(), lang)}
                 readOnly={busy}
                 value={date}
               />
               <Calendar
                 disabled={busy || { before: tomorrow() }}
-                onSelect={(picked) => setDate(typedDate(picked))}
-                selected={parseDate(date)}
+                onSelect={(picked) => setDate(typedDate(picked, lang))}
+                selected={parseDate(date, lang)}
                 startMonth={tomorrow()}
               />
             </div>
@@ -358,8 +360,11 @@ function KeysPage({ state }: { state: DemoState }) {
       ),
     }),
     copy: () => ({
-      title: "Copy your key now",
-      description: `${key?.name} is ready. This is the only time you'll see the full key.`,
+      title: t("Copy your key now"),
+      description: t(
+        "{name} is ready. This is the only time you'll see the full key.",
+        { name: key?.name ?? "" },
+      ),
       actions: (
         <>
           <Button
@@ -368,20 +373,26 @@ function KeysPage({ state }: { state: DemoState }) {
             onClick={() => leave()}
             variant="secondary"
           >
-            Done
+            {t("Done")}
           </Button>
           <Button size="lg" busy={busy} onClick={check} variant="primary">
-            {busy ? "Checking…" : "Check that it works"}
+            {busy ? t("Checking…") : t("Check that it works")}
           </Button>
         </>
       ),
       children: (
         <>
           {copyFailed && (
-            <Alert live title="Your browser blocked the copy" tone="warning">
+            <Alert
+              live
+              title={t("Your browser blocked the copy")}
+              tone="warning"
+            >
               {matchMedia("(pointer: coarse)").matches
-                ? "The full key is selected below. Touch and hold it, then choose Copy."
-                : "The full key is selected below. Copy it from there."}
+                ? t(
+                    "The full key is selected below. Touch and hold it, then choose Copy.",
+                  )
+                : t("The full key is selected below. Copy it from there.")}
             </Alert>
           )}
           {/* Copying the selected text by hand counts too. */}
@@ -389,41 +400,42 @@ function KeysPage({ state }: { state: DemoState }) {
             <CodeBlock
               autofocusCopy
               code={secret}
-              copyLabel="Copy key"
-              copyText="Copy key"
+              copyLabel={t("Copy key")}
+              copyText={t("Copy key")}
               onCopied={onCopied}
               onFailed={onCopyFailed}
-              title="Sample API key"
+              title={t("Sample API key")}
               wrap
             />
           </div>
           <CodeBlock
             code={`RUNWAYML_API_SECRET=${secret.slice(0, 13)}…${secret.slice(-4)}`}
-            copyLabel="Copy line"
-            copyText="Copy line"
+            copyLabel={t("Copy line")}
+            copyText={t("Copy line")}
             copyValue={`RUNWAYML_API_SECRET=${secret}`}
             onCopied={onCopied}
             onFailed={onCopyFailed}
-            title="For your .env file"
+            title={t("For your .env file")}
             wrap
           />
           {!copyFailed && (
-            <Alert title="Keep it on your server" tone="warning">
-              Anyone with a real key can spend your credits. Don't put it in a
-              browser, a mobile app or a public repository.
+            <Alert title={t("Keep it on your server")} tone="warning">
+              {t(
+                "Anyone with a real key can spend your credits. Don't put it in a browser, a mobile app or a public repository.",
+              )}
             </Alert>
           )}
         </>
       ),
     }),
     leave: () => ({
-      title: "Close without copying the key?",
-      description: "You won't be able to see it again.",
+      title: t("Close without copying the key?"),
+      description: t("You won't be able to see it again."),
       size: "small",
       actions: (
         <>
           <Button size="lg" onClick={finish} variant="secondary">
-            Close anyway
+            {t("Close anyway")}
           </Button>
           <Button
             size="lg"
@@ -431,43 +443,53 @@ function KeysPage({ state }: { state: DemoState }) {
             onClick={() => setStep("copy")}
             variant="primary"
           >
-            Go back and copy
+            {t("Go back and copy")}
           </Button>
         </>
       ),
       children: (
         <p>
-          If you close now, you'll need to disable this key and create another.
+          {t(
+            "If you close now, you'll need to disable this key and create another.",
+          )}
         </p>
       ),
     }),
     check: () =>
       failed
         ? {
-            title: "We couldn't check your key",
-            description:
+            title: t("We couldn't check your key"),
+            description: t(
               "Your key was created. Only the check failed, and it was free.",
+            ),
             actions: (
               <>
                 {later}
                 <Button size="lg" busy={busy} onClick={check} variant="primary">
-                  {busy ? "Checking…" : "Check again"}
+                  {busy ? t("Checking…") : t("Check again")}
                 </Button>
               </>
             ),
             children: (
               <>
                 {requestBlock}
-                <Badge tone="danger">No response</Badge>
-                <p>You seem to be offline. Reconnect, then check again.</p>
+                <Badge tone="danger">{t("No response")}</Badge>
+                <p>
+                  {t("You seem to be offline. Reconnect, then check again.")}
+                </p>
               </>
             ),
           }
         : {
-            title: "Your key works",
+            title: t("Your key works"),
             description: paid
-              ? `This check was free. You have ${credits(paid)}, so you can make something now.`
-              : "This check was free. To make something with the API, add credits. $10 buys 1,000.",
+              ? t(
+                  "This check was free. You have {credits}, so you can make something now.",
+                  { credits: credits(paid) },
+                )
+              : t(
+                  "This check was free. To make something with the API, add credits. $10 buys 1,000.",
+                ),
             actions: (
               <>
                 {later}
@@ -476,13 +498,13 @@ function KeysPage({ state }: { state: DemoState }) {
                   onClick={() =>
                     leave(
                       paid
-                        ? `${ROUTES.quickstart}#send-a-prompt`
-                        : `${ROUTES.credits}?add`,
+                        ? `${to(ROUTES.quickstart)}#send-a-prompt`
+                        : `${to(ROUTES.credits)}?add`,
                     )
                   }
                   variant="primary"
                 >
-                  {paid ? "Make your first request" : "Add credits"}
+                  {paid ? t("Make your first request") : t("Add credits")}
                 </Button>
               </>
             ),
@@ -492,16 +514,18 @@ function KeysPage({ state }: { state: DemoState }) {
                 <Badge tone="success">200 OK</Badge>
                 <CodeBlock
                   code={`{\n  "creditBalance": ${paid},\n  …\n}`}
-                  copyLabel="Copy response"
+                  copyLabel={t("Copy response")}
                   language="javascript"
-                  title="Response"
+                  title={t("Response")}
                 />
               </>
             ),
           },
     disable: () => ({
-      title: `Disable ${key?.name}?`,
-      description: "Requests with this key will stop working. This is final.",
+      title: t("Disable {name}?", { name: key?.name ?? "" }),
+      description: t(
+        "Requests with this key will stop working. This is final.",
+      ),
       size: "small",
       actions: (
         <>
@@ -511,10 +535,10 @@ function KeysPage({ state }: { state: DemoState }) {
             onClick={() => setStep(null)}
             variant="secondary"
           >
-            Cancel
+            {t("Cancel")}
           </Button>
           <Button size="lg" onClick={disable} variant="danger">
-            Disable key
+            {t("Disable key")}
           </Button>
         </>
       ),
@@ -524,7 +548,7 @@ function KeysPage({ state }: { state: DemoState }) {
   const createButton = (
     <Button size="lg" id="create-key" onClick={open} variant="primary">
       <Plus aria-hidden size={16} strokeWidth={1.5} />
-      Create API key
+      {t("Create API key")}
     </Button>
   );
 
@@ -532,27 +556,34 @@ function KeysPage({ state }: { state: DemoState }) {
     <>
       <div className="console-head">
         <div>
-          <h1>API keys</h1>
+          <h1>{t("API keys")}</h1>
           <p>
-            Each key works in one environment. You see the full key once, when
-            you create it.
+            {t(
+              "Each key works in one environment. You see the full key once, when you create it.",
+            )}
           </p>
         </div>
         {keys.length > 0 && createButton}
       </div>
       {keys.length === 0 ? (
         <section aria-labelledby="first-key" className="empty">
-          <h2 id="first-key">Create a key to connect your app</h2>
+          <h2 id="first-key">{t("Create a key to connect your app")}</h2>
           <p>
-            Your app sends the key with every request. Creating one is free.
+            {t(
+              "Your app sends the key with every request. Creating one is free.",
+            )}{" "}
             {paid
-              ? ` You have ${credits(paid)} ready to use.`
-              : " You'll need at least $10 in credits before you can use the API."}
+              ? t("You have {credits} ready to use.", {
+                  credits: credits(paid),
+                })
+              : t(
+                  "You'll need at least $10 in credits before you can use the API.",
+                )}
           </p>
           <div className="empty-actions">
             {createButton}
-            <ButtonLink size="lg" href={ROUTES.quickstart}>
-              Read the quickstart
+            <ButtonLink size="lg" href={to(ROUTES.quickstart)}>
+              {t("Read the quickstart")}
             </ButtonLink>
           </div>
         </section>
@@ -565,35 +596,37 @@ function KeysPage({ state }: { state: DemoState }) {
                 variant="secondary"
                 href={
                   paid
-                    ? `${ROUTES.quickstart}#send-a-prompt`
-                    : `${ROUTES.credits}?add`
+                    ? `${to(ROUTES.quickstart)}#send-a-prompt`
+                    : `${to(ROUTES.credits)}?add`
                 }
               >
-                {paid ? "Send a prompt" : "Add credits"}
+                {paid ? t("Send a prompt") : t("Add credits")}
               </ButtonLink>
             }
             title={
               paid
-                ? "You're ready for your first request"
-                : "Add credits before your first request"
+                ? t("You're ready for your first request")
+                : t("Add credits before your first request")
             }
             tone="info"
           >
             {paid
-              ? "The quickstart has the code. It uses 60 credits."
-              : "Keys are free, but making something uses credits. $10 buys 1,000."}
+              ? t("The quickstart has the code. It uses 60 credits.")
+              : t(
+                  "Keys are free, but making something uses credits. $10 buys 1,000.",
+                )}
           </Alert>
           <table className="keys">
-            <caption className="visually-hidden">API keys</caption>
+            <caption className="visually-hidden">{t("API keys")}</caption>
             <thead>
               <tr>
-                <th scope="col">Name</th>
-                <th scope="col">Key</th>
-                <th scope="col">Environment</th>
-                <th scope="col">Expires</th>
-                <th scope="col">Last used</th>
+                <th scope="col">{t("Name")}</th>
+                <th scope="col">{t("Key")}</th>
+                <th scope="col">{t("Environment")}</th>
+                <th scope="col">{t("Expires")}</th>
+                <th scope="col">{t("Last used")}</th>
                 <th scope="col">
-                  <span className="visually-hidden">Actions</span>
+                  <span className="visually-hidden">{t("Actions")}</span>
                 </th>
               </tr>
             </thead>
@@ -601,17 +634,19 @@ function KeysPage({ state }: { state: DemoState }) {
               {keys.map((item) => (
                 <tr key={item.id}>
                   <th scope="row">{item.name}</th>
-                  <td data-label="Key">
+                  <td data-label={t("Key")}>
                     <code>key_…{item.last4}</code>
                   </td>
-                  <td data-label="Environment">{title(item.environment)}</td>
-                  <td data-label="Expires">{expiryText(item)}</td>
-                  <td data-label="Last used">
-                    {item.lastUsedAt ? day(item.lastUsedAt) : "Never"}
+                  <td data-label={t("Environment")}>
+                    {t(ENVIRONMENT_NAMES[item.environment])}
+                  </td>
+                  <td data-label={t("Expires")}>{expiryText(item, text)}</td>
+                  <td data-label={t("Last used")}>
+                    {item.lastUsedAt ? day(item.lastUsedAt) : t("Never")}
                   </td>
                   <td>
                     <Button
-                      aria-label={`Disable ${item.name}`}
+                      aria-label={t("Disable {name}", { name: item.name })}
                       id={`disable-${item.id}`}
                       onClick={() => {
                         opener.current = `disable-${item.id}`;
@@ -619,7 +654,7 @@ function KeysPage({ state }: { state: DemoState }) {
                         setStep("disable");
                       }}
                     >
-                      Disable
+                      {t("Disable")}
                     </Button>
                   </td>
                 </tr>

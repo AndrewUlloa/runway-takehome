@@ -1,7 +1,14 @@
 // Simulated API keys. Nothing here can authenticate with Runway.
 
+import { fill } from "../docs/locales";
+
 export const ENVIRONMENTS = ["development", "staging", "production"] as const;
 export type Environment = (typeof ENVIRONMENTS)[number];
+export const ENVIRONMENT_NAMES: Record<Environment, string> = {
+  development: "Development",
+  staging: "Staging",
+  production: "Production",
+};
 
 export const MAX_KEY_NAME_LENGTH = 64;
 export const DAY_MS = 24 * 60 * 60 * 1000;
@@ -29,12 +36,15 @@ export function keyNameError(
   name: string,
   environment: Environment,
   existing: readonly ApiKey[],
+  t = fill,
 ): string | null {
   const trimmed = name.trim();
   if (trimmed === "")
-    return "Enter a name so you can tell this key apart later.";
+    return t("Enter a name so you can tell this key apart later.");
   if (trimmed.length > MAX_KEY_NAME_LENGTH) {
-    return `Use ${MAX_KEY_NAME_LENGTH} characters or fewer.`;
+    return t("Use {count} characters or fewer.", {
+      count: String(MAX_KEY_NAME_LENGTH),
+    });
   }
   const taken = existing.some(
     (key) =>
@@ -43,7 +53,9 @@ export function keyNameError(
       key.name.toLowerCase() === trimmed.toLowerCase(),
   );
   return taken
-    ? `A ${environment} key already uses this name. Choose another.`
+    ? t("A {environment} key already uses this name. Choose another.", {
+        environment: t(ENVIRONMENT_NAMES[environment]).toLowerCase(),
+      })
     : null;
 }
 

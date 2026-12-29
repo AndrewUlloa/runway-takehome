@@ -8,8 +8,8 @@ import { translator } from "../docs/translate";
 import Shell from "./Shell.astro";
 
 interface Props {
-  title: string;
-  description: string;
+  title?: string;
+  description?: string;
   lang?: Lang;
 }
 
@@ -21,16 +21,16 @@ const SITE_NAV = ["Models", "API reference", "Releases"];
 
 <Shell {...Astro.props} navLabel={t("Docs")}>
   <Fragment slot="header">
-    <nav class="site-nav" aria-label={lang === "en" ? "Site" : t("Runway Dev docs")}>
+    <nav class="site-nav" aria-label={t("Site")}>
       <a href={localPath(ROUTES.quickstart, lang)} aria-current="true">{t("Docs")}</a>
       {SITE_NAV.map((label) => <span>{t(label)}</span>)}
     </nav>
     <div class="site-actions">
-      <a class={buttonVariants()} data-slot="button" href={ROUTES.playground}>
+      <a class={buttonVariants()} data-slot="button" href={localPath(ROUTES.playground, lang)}>
         {t("Playground")}
         <ArrowUpRight aria-hidden size={16} strokeWidth={1.5} />
       </a>
-      <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={ROUTES.keys}>
+      <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={localPath(ROUTES.keys, lang)}>
         {t("Get an API key")}
       </a>
     </div>
@@ -38,7 +38,7 @@ const SITE_NAV = ["Models", "API reference", "Releases"];
   <Sidebar lang={lang} slot="sidebar" />
   <slot />
   <Sidebar lang={lang} panel slot="menu" />
-  <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={ROUTES.keys} slot="menu-action">
+  <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={localPath(ROUTES.keys, lang)} slot="menu-action">
     {t("Get an API key")}
   </a>
 </Shell>

@@ -1,7 +1,7 @@
 import { useLanguage } from "../../docs/language";
 import { richParts } from "../../docs/rich";
 import { BY_LANGUAGE } from "../../docs/setup";
-import type { Words } from "../../docs/words";
+import type { Words } from "../../docs/text";
 import type { Language } from "../../sim/code";
 import { LanguagePanel } from "../CodeSamples";
 

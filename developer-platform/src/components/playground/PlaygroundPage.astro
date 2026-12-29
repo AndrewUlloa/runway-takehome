@@ -1,0 +1,44 @@
+---
+import { ROUTES } from "../../docs/links";
+import { type Lang, localPath } from "../../docs/locales";
+import { translator, wordsFor } from "../../docs/translate";
+import Shell from "../../layouts/Shell.astro";
+import { PlaygroundAccount } from "../console/HeaderState";
+import { buttonVariants } from "../ui/button-variants";
+import { Playground } from "./Playground";
+import { PlaygroundNav } from "./PlaygroundNav";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translator(lang);
+const navWords = wordsFor(lang, "nav");
+---
+
+<Shell
+  lang={lang}
+  navLabel={t("Playground")}
+  rail
+  workspace
+>
+  <Fragment slot="header">
+    <nav class="site-nav" aria-label={t("Site")}>
+      <a href={localPath(ROUTES.quickstart, lang)}>{t("Docs")}</a>
+      {["Models", "API reference", "Releases"].map((label) => <span>{t(label)}</span>)}
+    </nav>
+    <div class="site-nav ms-auto">
+      <a href={localPath(ROUTES.playground, lang)} aria-current="page">{t("Playground")}</a>
+      <a class="max-lg:hidden" href={localPath(ROUTES.keys, lang)}>{t("Console")}</a>
+    </div>
+    <div class="flex max-md:ms-auto"><PlaygroundAccount client:load words={wordsFor(lang)} /></div>
+  </Fragment>
+  <PlaygroundNav client:load words={navWords} slot="sidebar" />
+  <noscript><p class="p-(--space-panel-padding)">{t("This demo needs JavaScript, because it runs in your browser.")}</p></noscript>
+  <Playground client:load words={wordsFor(lang, "shared", "nav", "playground")} />
+  <PlaygroundNav client:load words={navWords} slot="menu" />
+  <a class={buttonVariants({ size: "lg" })} data-slot="button" href={localPath(ROUTES.quickstart, lang)} slot="menu-action">
+    {t("Read the quickstart")}
+  </a>
+</Shell>

@@ -3,16 +3,15 @@ import { type ReactNode, type Ref, useState } from "react";
 import aquarium from "../../assets/aquarium.webp";
 import hay from "../../assets/hay.webp";
 import moss from "../../assets/moss.webp";
-import { credits } from "../../docs/format";
 import { ROUTES } from "../../docs/links";
+import { useText } from "../../docs/text";
 import { cn } from "../../lib/utils";
 import { AQUARIUM_PROMPT, PRESETS } from "../../sim/presets";
 import { creditCost, type GenerationRequest } from "../../sim/request";
 import type { Run, Task } from "../../sim/task";
 import { CopyButton } from "../CopyButton";
-import { PolicyLink } from "../terms";
+import { PolicyText } from "../terms";
 import { Button, ButtonLink } from "../ui/button";
-import { seconds } from "./CodePane";
 
 const sampleFor = ({ model, promptText }: GenerationRequest) =>
   model === "aleph2" && promptText === AQUARIUM_PROMPT
@@ -29,6 +28,7 @@ export function DownloadLink({
   request: GenerationRequest;
   className?: string;
 }) {
+  const { t } = useText();
   return (
     <ButtonLink
       className={className}
@@ -38,18 +38,21 @@ export function DownloadLink({
       variant="secondary"
     >
       <Download aria-hidden size={16} strokeWidth={1.5} />
-      Download
+      {t("Download")}
     </ButtonLink>
   );
 }
 
 /** Tablets leave the charge to the code drawer, because the pane is narrow. */
-const ended = (text: string, task: Task) => (
-  <span>
-    {text}
-    <span className="md:max-lg:hidden">, {credits(task.credits)} used</span>
-  </span>
-);
+function Ended({ text }: { text: string }) {
+  const at = text.search(/[,、]/);
+  return (
+    <span>
+      {text.slice(0, at)}
+      <span className="md:max-lg:hidden">{text.slice(at)}</span>
+    </span>
+  );
+}
 
 const isPortrait = (request: GenerationRequest) =>
   "ratio" in request && request.ratio === "720:1280";
@@ -67,10 +70,11 @@ function Still({
   image: { src: string; width: number; height: number; alt: string };
   badge?: string;
 }) {
+  const { t } = useText();
   return (
     <figure className="relative">
       <img
-        alt={image.alt}
+        alt={t(image.alt)}
         className={cn(
           frame(portrait),
           "rounded-xl bg-bg-secondary object-cover object-[62%_50%] transition-opacity duration-(--duration-base) starting:opacity-0",
@@ -133,23 +137,48 @@ interface Props {
 }
 
 export function ResultPane(props: Props) {
+  const { t, to, credits, trialCredits, seconds } = useText();
   const { request, run, task, online, titleRef, viewCode } = props;
   const [side, setSide] = useState<"original" | "result">("result");
 
   const status = () => {
-    if (!task) return "Sample result. Yours will look different.";
-    if (!online && !isDone(task)) return "Reconnecting…";
+    if (!task) return t("Sample result. Yours will look different.");
+    if (!online && !isDone(task)) return t("Reconnecting…");
     if (task.status === "SUCCEEDED") {
-      return ended(`Finished in ${seconds(task.elapsedMs)}`, task);
+      return (
+        <Ended
+          text={t("Finished in {time}, {credits} used", {
+            time: seconds(task.elapsedMs),
+            credits: credits(task.credits),
+          })}
+        />
+      );
     }
     if (task.status === "RUNNING") {
-      return `Running for ${seconds(task.elapsedMs - task.queuedMs)}`;
+      return t("Running for {time}", {
+        time: seconds(task.elapsedMs - task.queuedMs),
+      });
     }
     if (task.status === "FAILED") {
-      return ended(`Stopped after ${seconds(task.elapsedMs)}`, task);
+      return (
+        <Ended
+          text={t("Stopped after {time}, {credits} used", {
+            time: seconds(task.elapsedMs),
+            credits: credits(task.credits),
+          })}
+        />
+      );
     }
-    if (task.status === "CANCELLED") return ended("Cancelled", task);
-    return task.status === "THROTTLED" ? "In the queue" : "Starting";
+    if (task.status === "CANCELLED") {
+      return (
+        <Ended
+          text={t("Cancelled, {credits} used", {
+            credits: credits(task.credits),
+          })}
+        />
+      );
+    }
+    return task.status === "THROTTLED" ? t("In the queue") : t("Starting");
   };
 
   const body = () => {
@@ -167,40 +196,45 @@ export function ResultPane(props: Props) {
         size="lg"
         variant="primary"
       >
-        Run again for {credits(props.again.cost)}
+        {t("Run again for {credits}", {
+          credits: credits(props.again.cost),
+        })}
       </Button>
     ) : (
       <ButtonLink
         className={BESIDE_RUN}
-        href={`${ROUTES.credits}?add`}
+        href={`${to(ROUTES.credits)}?add`}
         size="lg"
         variant="primary"
       >
-        Add credits
+        {t("Add credits")}
       </ButtonLink>
     );
 
     if (!online && !isDone(task)) {
       return (
-        <Message title="You're offline" titleRef={titleRef}>
-          The run keeps going on Runway. The result shows here when you
-          reconnect.
+        <Message title={t("You're offline")} titleRef={titleRef}>
+          {t(
+            "The run keeps going on Runway. The result shows here when you reconnect.",
+          )}
         </Message>
       );
     }
     if (task.status === "THROTTLED") {
       return (
-        <Message title="Waiting for a free slot" titleRef={titleRef}>
-          This one starts when a slot opens up. Waiting is free, and you can
-          still cancel.
+        <Message title={t("Waiting for a free slot")} titleRef={titleRef}>
+          {t(
+            "This one starts when a slot opens up. Waiting is free, and you can still cancel.",
+          )}
         </Message>
       );
     }
     if (task.status === "CANCELLED") {
       return (
-        <Message actions={again} title="Run cancelled" titleRef={titleRef}>
-          Your prompt and settings are still here. The charge for this run is 0
-          credits.
+        <Message actions={again} title={t("Run cancelled")} titleRef={titleRef}>
+          {t(
+            "Your prompt and settings are still here. The charge for this run is 0 credits.",
+          )}
         </Message>
       );
     }
@@ -214,43 +248,53 @@ export function ResultPane(props: Props) {
               size="lg"
               variant="primary"
             >
-              Edit request
+              {t("Edit request")}
             </Button>
           }
-          title="This request wasn't allowed"
+          title={t("This request wasn't allowed")}
           titleRef={titleRef}
         >
-          It appears to break the{" "}
-          <PolicyLink to="usage">Usage Policy</PolicyLink>. It used{" "}
-          {credits(task.credits)}. Retrying the same request won't help.
+          <PolicyText
+            links={["usage"]}
+            text={t(
+              "It appears to break the [Usage Policy]. It used {credits}. Retrying the same request won't help.",
+              { credits: credits(task.credits) },
+            )}
+          />
         </Message>
       ) : (
         <Message
           actions={
             <>
               {again}
-              <CopyButton label="Copy task ID" text={task.id}>
-                Copy task ID
+              <CopyButton label={t("Copy task ID")} text={task.id}>
+                {t("Copy task ID")}
               </CopyButton>
             </>
           }
-          title="Something went wrong on our side"
+          title={t("Something went wrong on our side")}
           titleRef={titleRef}
         >
-          You weren't charged. The {creditCost(run.draft)}{" "}
           {run.source === "trial"
-            ? "trial credits are yours again."
-            : "credits are back in your balance."}
+            ? t("You weren't charged. The {credits} are yours again.", {
+                credits: trialCredits(creditCost(run.draft)),
+              })
+            : t(
+                "You weren't charged. The {credits} are back in your balance.",
+                {
+                  credits: credits(creditCost(run.draft)),
+                },
+              )}
         </Message>
       );
     }
     if (task.status !== "SUCCEEDED") {
       const percent = Math.round(task.progress * 100);
-      const label = edit ? "Editing your video" : "Creating your image";
+      const label = edit ? t("Editing your video") : t("Creating your image");
       return (
         <div className="grid gap-3">
           {edit ? (
-            <Still badge="Original" image={ORIGINAL} />
+            <Still badge={t("Original")} image={ORIGINAL} />
           ) : (
             <div
               className={cn(frame(portrait), "rounded-xl bg-bg-secondary")}
@@ -274,7 +318,7 @@ export function ResultPane(props: Props) {
               {label}, {percent}%
             </p>
             <p className="text-text-secondary">
-              You can close this page. The run keeps going.
+              {t("You can close this page. The run keeps going.")}
             </p>
           </div>
         </div>
@@ -291,11 +335,11 @@ export function ResultPane(props: Props) {
           />
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="text-secondary text-text-secondary md:max-lg:w-full">
-              Sample result. No model ran.
+              {t("Sample result. No model ran.")}
             </p>
             {edit && (
               <fieldset className="flex rounded-lg bg-bg-secondary p-1 max-md:w-full">
-                <legend className="visually-hidden">Show</legend>
+                <legend className="visually-hidden">{t("Show")}</legend>
                 {(["original", "result"] as const).map((value) => (
                   <Button
                     aria-pressed={side === value}
@@ -304,7 +348,7 @@ export function ResultPane(props: Props) {
                     key={value}
                     onClick={() => setSide(value)}
                   >
-                    {value === "original" ? "Original" : "Result"}
+                    {value === "original" ? t("Original") : t("Result")}
                   </Button>
                 ))}
               </fieldset>
@@ -319,30 +363,30 @@ export function ResultPane(props: Props) {
           <Next
             action={
               <Button
-                aria-label="Use prompt: carry an aquarium"
+                aria-label={t("Use the aquarium prompt")}
                 onClick={() => props.onSuggest(AQUARIUM_PROMPT)}
                 variant="secondary"
               >
-                Use prompt
+                {t("Use prompt")}
               </Button>
             }
             image={aquarium}
-            text="Fills in the prompt. Nothing runs yet."
-            title="Carry an aquarium"
+            text={t("Fills in the prompt. Nothing runs yet.")}
+            title={t("Carry an aquarium")}
           />
         ) : (
           <Next
             action={
               <ButtonLink
-                href={`${ROUTES.playground}?start=${PRESETS[1].id}`}
+                href={`${to(ROUTES.playground)}?start=${PRESETS[1].id}`}
                 variant="secondary"
               >
-                Open sample
+                {t("Open sample")}
               </ButtonLink>
             }
             image={moss}
-            text="Aleph 2.0 on a sample clip, 84 credits."
-            title="Now edit a video"
+            text={t("Aleph 2.0 on a sample clip, 84 credits.")}
+            title={t("Now edit a video")}
           />
         )}
       </div>

@@ -1,6 +1,15 @@
 ---
 import { ChartColumn, CreditCard, House, KeyRound, List } from "lucide-react";
 import { ROUTES } from "../../docs/links";
+import { type Lang, localPath } from "../../docs/locales";
+import { translator } from "../../docs/translate";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translator(lang);
 
 // Items without an href belong to the full console, so they are plain text.
 const GROUPS = [
@@ -8,14 +17,20 @@ const GROUPS = [
     label: "Project",
     items: [
       { label: "Home", Icon: House },
-      { label: "API keys", Icon: KeyRound, href: ROUTES.keys },
+      { label: "API keys", Icon: KeyRound, href: localPath(ROUTES.keys, lang) },
       { label: "Usage", Icon: ChartColumn },
       { label: "Requests", Icon: List },
     ],
   },
   {
     label: "Account",
-    items: [{ label: "Billing", Icon: CreditCard, href: ROUTES.credits }],
+    items: [
+      {
+        label: "Billing",
+        Icon: CreditCard,
+        href: localPath(ROUTES.credits, lang),
+      },
+    ],
   },
 ];
 
@@ -25,7 +40,7 @@ const path = Astro.url.pathname.replace(/\.html$|\/$/g, "");
 {
   GROUPS.map(({ label, items }) => (
     <div class="nav-group">
-      <p class="nav-heading">{label}</p>
+      <p class="nav-heading">{t(label)}</p>
       <ul>
         {items.map(({ label, Icon, href }) => {
           const Tag = href ? "a" : "span";
@@ -37,7 +52,7 @@ const path = Astro.url.pathname.replace(/\.html$|\/$/g, "");
                 aria-current={href === path ? "page" : undefined}
               >
                 <Icon aria-hidden size={16} strokeWidth={1.5} />
-                <span class="nav-label">{label}</span>
+                <span class="nav-label">{t(label)}</span>
               </Tag>
             </li>
           );

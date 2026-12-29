@@ -3,31 +3,36 @@ import { Credits, ProjectName } from "../components/console/HeaderState";
 import Sidebar from "../components/console/Sidebar.astro";
 import { buttonVariants } from "../components/ui/button-variants";
 import { ROUTES } from "../docs/links";
+import { type Lang, localPath } from "../docs/locales";
+import { translator, wordsFor } from "../docs/translate";
 import { cn } from "../lib/utils";
 import Shell from "./Shell.astro";
 
 interface Props {
-  title: string;
-  description: string;
+  lang: Lang;
 }
+
+const { lang } = Astro.props;
+const t = translator(lang);
+const words = wordsFor(lang);
 ---
 
-<Shell {...Astro.props} navLabel="Console" rail>
+<Shell lang={lang} navLabel={t("Console")} rail>
   <Fragment slot="header">
     <ProjectName client:load />
     <div class="console-actions">
-      <a class={cn(buttonVariants(), "max-lg:hidden")} data-slot="button" href={ROUTES.quickstart}>Docs</a>
-      <a class={cn(buttonVariants(), "max-lg:hidden")} data-slot="button" href={ROUTES.playground}>Playground</a>
-      <Credits client:load />
+      <a class={cn(buttonVariants(), "max-lg:hidden")} data-slot="button" href={localPath(ROUTES.quickstart, lang)}>{t("Docs")}</a>
+      <a class={cn(buttonVariants(), "max-lg:hidden")} data-slot="button" href={localPath(ROUTES.playground, lang)}>{t("Playground")}</a>
+      <Credits client:load words={words} />
     </div>
   </Fragment>
-  <Sidebar slot="sidebar" />
+  <Sidebar lang={lang} slot="sidebar" />
   <div class="console-page">
-    <noscript>This demo needs JavaScript, because it runs in your browser.</noscript>
+    <noscript>{t("This demo needs JavaScript, because it runs in your browser.")}</noscript>
     <slot />
   </div>
-  <Sidebar slot="menu" />
-  <a class={buttonVariants({ size: "lg" })} data-slot="button" href={ROUTES.quickstart} slot="menu-action">
-    Read the quickstart
+  <Sidebar lang={lang} slot="menu" />
+  <a class={buttonVariants({ size: "lg" })} data-slot="button" href={localPath(ROUTES.quickstart, lang)} slot="menu-action">
+    {t("Read the quickstart")}
   </a>
 </Shell>

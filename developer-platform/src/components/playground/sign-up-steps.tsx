@@ -1,3 +1,4 @@
+import type { Text } from "../../docs/text";
 import { SAMPLE_EMAIL, SAMPLE_PROJECT, TRIAL_CREDITS } from "../../sim/store";
 import { updateDemo } from "../../sim/use-demo";
 import { Button } from "../ui/button";
@@ -7,12 +8,14 @@ import { Input } from "../ui/field";
 export type SignUpStep = "sign-up" | "code-sent";
 
 interface Options {
+  text: Text;
   go: (step: SignUpStep) => void;
   onDone: () => void;
 }
 
 /** A short sign-up that keeps the draft on screen behind it. */
 export function signUpSteps({
+  text: { t },
   go,
   onDone,
 }: Options): Record<SignUpStep, () => DialogStep> {
@@ -22,12 +25,15 @@ export function signUpSteps({
   };
   return {
     "sign-up": () => ({
-      title: "Sign up to run this",
-      description: `Your prompt and settings are saved. New accounts get ${TRIAL_CREDITS} trial credits, with no card needed.`,
+      title: t("Sign up to run this"),
+      description: t(
+        "Your prompt and settings are saved. New accounts get {count} trial credits, with no card needed.",
+        { count: String(TRIAL_CREDITS) },
+      ),
       actions: (
         <>
           <Button onClick={finish} size="lg" variant="secondary">
-            Continue with Google
+            {t("Continue with Google")}
           </Button>
           <Button
             data-autofocus
@@ -35,15 +41,17 @@ export function signUpSteps({
             size="lg"
             variant="primary"
           >
-            Continue with email
+            {t("Continue with email")}
           </Button>
         </>
       ),
       children: (
         <Input
-          hint="A sample address, filled in for you. You can't type your own in this demo."
+          hint={t(
+            "A sample address, filled in for you. You can't type your own in this demo.",
+          )}
           id="sign-up-email"
-          label="Email"
+          label={t("Email")}
           readOnly
           type="email"
           value={SAMPLE_EMAIL}
@@ -51,23 +59,26 @@ export function signUpSteps({
       ),
     }),
     "code-sent": () => ({
-      title: "Check your email",
-      description: `We sent an 8-digit code to ${SAMPLE_EMAIL}. It works for 10 minutes.`,
+      title: t("Check your email"),
+      description: t(
+        "We sent an 8-digit code to {email}. It works for 10 minutes.",
+        { email: SAMPLE_EMAIL },
+      ),
       actions: (
         <>
           <Button onClick={() => go("sign-up")} size="lg" variant="secondary">
-            Back
+            {t("Back")}
           </Button>
           <Button data-autofocus onClick={finish} size="lg" variant="primary">
-            Confirm email
+            {t("Confirm email")}
           </Button>
         </>
       ),
       children: (
         <Input
-          hint="A sample code, filled in for you. No email was sent."
+          hint={t("A sample code, filled in for you. No email was sent.")}
           id="sign-up-code"
-          label="8-digit code"
+          label={t("8-digit code")}
           readOnly
           value="4826 1903"
         />

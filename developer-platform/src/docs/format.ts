@@ -1,19 +1,80 @@
-const number = new Intl.NumberFormat("en-US");
+import { type Lang, LOCALES } from "./locales";
+
+export const number = (amount: number, lang: Lang = "en") =>
+  amount.toLocaleString(LOCALES[lang].number);
 
 export const credits = (amount: number) =>
-  `${number.format(amount)} ${amount === 1 ? "credit" : "credits"}`;
+  `${number(amount)} ${amount === 1 ? "credit" : "credits"}`;
 
-export const dollars = (amount: number) =>
-  amount.toLocaleString("en-US", { style: "currency", currency: "USD" });
+/** Each language writes US dollars as the approved translations do. */
+export function dollars(amount: number, lang: Lang = "en", digits = 2) {
+  const text = amount.toLocaleString(LOCALES[lang].number, {
+    minimumFractionDigits: digits,
+    maximumFractionDigits: digits,
+  });
+  if (lang === "fr") return `${text}\u00a0$`;
+  if (lang === "pt-br") return `US$\u00a0${text}`;
+  return `$${text}`;
+}
 
-export const day = (
-  time: number,
-  options: Intl.DateTimeFormatOptions = {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  },
-) => new Date(time).toLocaleDateString("en-US", options);
+const SHORT_DATE: Intl.DateTimeFormatOptions = {
+  month: "short",
+  day: "numeric",
+  year: "numeric",
+};
+
+export const day = (time: number, lang: Lang = "en", long = false) =>
+  new Date(time).toLocaleDateString(
+    LOCALES[lang].number,
+    long ? { dateStyle: "long" } : SHORT_DATE,
+  );
+
+/** A date as people type it, such as 12/31/2026. */
+const TYPED: Record<Lang, { format: string; order: readonly DatePart[] }> = {
+  en: { format: "MM/DD/YYYY", order: ["month", "date", "year"] },
+  ja: { format: "YYYY/MM/DD", order: ["year", "month", "date"] },
+  ko: { format: "YYYY/MM/DD", order: ["year", "month", "date"] },
+  fr: { format: "JJ/MM/AAAA", order: ["date", "month", "year"] },
+  "pt-br": { format: "DD/MM/AAAA", order: ["date", "month", "year"] },
+};
+type DatePart = "year" | "month" | "date";
+
+export const dateFormat = (lang: Lang) => TYPED[lang].format;
+
+export function typedDate(date: Date, lang: Lang) {
+  const parts = {
+    year: String(date.getFullYear()),
+    month: String(date.getMonth() + 1).padStart(2, "0"),
+    date: String(date.getDate()).padStart(2, "0"),
+  };
+  return TYPED[lang].order.map((part) => parts[part]).join("/");
+}
+
+/** Turns down days that don't exist. */
+export function parseDate(text: string, lang: Lang) {
+  const { order } = TYPED[lang];
+  const digits = text.trim().split("/");
+  const parts = { year: Number.NaN, month: Number.NaN, date: Number.NaN };
+  if (digits.length !== order.length) return;
+  for (const [index, part] of order.entries()) {
+    const size = part === "year" ? /^\d{4}$/ : /^\d{1,2}$/;
+    if (!size.test(digits[index])) return;
+    parts[part] = Number(digits[index]);
+  }
+  const parsed = new Date(parts.year, parts.month - 1, parts.date);
+  return parsed.getMonth() === parts.month - 1 ? parsed : undefined;
+}
+
+export const seconds = (ms: number, lang: Lang = "en") => {
+  const amount = Math.round(ms / 1000);
+  return lang === "en"
+    ? `${amount} s`
+    : amount.toLocaleString(LOCALES[lang].html, {
+        style: "unit",
+        unit: "second",
+        unitDisplay: "short",
+      });
+};
 
 /** Keeps words such as "five-second" whole at the end of a line. */
 export const keepHyphens = (text: string) =>
