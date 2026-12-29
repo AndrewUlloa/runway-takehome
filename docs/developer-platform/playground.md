@@ -276,7 +276,7 @@ These come from the organization, not from one run. The playground uses the cons
 | Terms changed | Banner before the date. After it: the terms open when someone presses Run | Existing keys, and autobilling unless the change affects prices or autobilling. Then autobilling pauses until an Owner or Admin accepts, and the banner says calls stop when the balance runs out. Runs, new keys, purchases and gift claims pause for that person, or for everyone if nobody has accepted for the organization | The terms modal (PLY-2). Enterprise never sees this |
 
 - **Suspension** is announced to screen readers at once. The others are announced politely.
-- **Spend cap:** free credits don't count toward it, because they aren't purchased. This is our proposal.
+- **Spend cap:** runs paid from trial or daily credits don't count toward it, because a cap protects the balance the API can spend. Purchased, gifted and reward credits all count. Free runs still count toward the daily generation limit, so that limit can stop them. This is our proposal.
 - **Phones:** the banner is one or two lines above the tabs, with its link. The suspension page fills the surface.
 
 ## Starting points
