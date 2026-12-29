@@ -26,6 +26,20 @@ Three things start in R0 even though they finish later, because retrofitting the
 
 Every release gets a release blog post. That tests the blog template with real content.
 
+## Working prototype
+
+Andrew chose on December 29, 2026 to build the first-call path as a working demo, after it is designed in Paper. Everything else stays in Paper.
+
+| | |
+| --- | --- |
+| Path | Read the quickstart, create a key, run one model in the playground, see the matching code |
+| Flows | DOC-1, KEY-1, PLY-1, PLY-2, PLY-3, PLY-4 |
+| Needs first | Tokens and icons, the Paper screens for those flows, terms wording, a decision on where the Astro site lives |
+| Working assumption | Keys and generations are simulated and labeled as such, so no Runway credentials or credits are used |
+| Ready when | The path works at mobile, tablet and desktop sizes, by keyboard, and with reduced motion, including one failed run |
+
+One thread should own the build, since the path crosses the docs site, console and playground. Owner: to be assigned.
+
 ## Flow schedule
 
 Flow IDs come from product's flow map. Every flow in it has one release and one design owner.
@@ -248,7 +262,6 @@ A release is ready when all of these are true:
 | Question | Who decides | Working assumption |
 | --- | --- | --- |
 | Is there a deadline or interview date? | Andrew | None, so work is planned in order |
-| Is any part built as a working prototype, or is it all Paper? The posting asks for functional prototypes | Andrew | Paper first, then build the R1 path from quickstart to first call |
 | Who tells the story to Runway: a case study, a deck, or the site itself? No thread owns this | Andrew | The site plus a short case study after R1 |
 | Does the Astro site live in this repository or a new one? | Andrew, on advice from the docs site thread | Undecided. Cutroom stays as it is either way |
 | Does "license collection depending on state" mean a person's location, or the state of the interface? | Andrew, on advice from legal | Location |
