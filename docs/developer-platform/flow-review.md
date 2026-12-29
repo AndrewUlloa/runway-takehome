@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: 32 of 62 flows pass, 30 fail. Emails: 39 of the 41 flows that send one pass, 2 fail. Designs: nine flows reviewed (DOC-1, ACC-1, ACC-2, KEY-1, BIL-1, PLY-1 to PLY-4), and all nine fail.** The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, ACC-2, ACC-9 and KEY-4 still fail.
+**Specs: 32 of 62 flows pass, 30 fail. Emails: 39 of the 41 flows that send one pass, 2 fail. Designs: 15 flows reviewed, 6 pass and 9 fail.** ACC-1, PRJ-1, KEY-1, KEY-4, BIL-1 and POL-1 pass. ACC-2, ACC-9, USE-1, BIL-4, DOC-1 and PLY-1 to PLY-4 fail. The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, the specs for ACC-2, ACC-9 and KEY-4 still fail. Their missing states are now drawn, but the console plan doesn't list them yet.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -67,8 +67,8 @@ The findings above are kept as first reported. A finding closes only when every 
 | --- | --- | --- |
 | R1 to R12, R14 to R25 | Closed at `d2cc21f` or earlier. The demo and screens are checked against them as designs | |
 | R13 | Closed at emails `74f1ae7`. Project caps have their own emails, LIM-1g and LIM-1h, which go to Billing admins | |
-| R26 | Product decided: every R1 to R3 state is drawn. For R4, console draws the main path and specifies the other states in words | Console |
-| R27 | Product decided: Runway disables a key at once only when it confirms the full key is public. Otherwise the person chooses | Console: add the already disabled version. Emails are done: KEY-4a for a confirmed leak, KEY-4c for a possible one |
+| R26 | Product decided: every R1 to R3 state is drawn. For R4, console draws the main path and specifies the other states in words | Console. ACC-2 and ACC-9 states are now drawn. Add them to the plan |
+| R27 | Product decided: Runway disables a key at once only when it confirms the full key is public. Otherwise the person chooses | Console: the already disabled version is now drawn. Add it to the plan. Emails are done: KEY-4a for a confirmed leak, KEY-4c for a possible one |
 | R28, R30, R31 | Closed at playground `a48bbda`. The new screens match | |
 | R32 | Open | Playground |
 | R29 | Closed at emails `74f1ae7`. PLY-8f now says API too, 12 months, and 250 of 1,000. Two other gift emails still say playground (M5) | |
@@ -141,9 +141,50 @@ Correct: the order of credits, key and first call, the $10 minimum, 60 credits f
 
 Still to come from the docs thread: no credits, wrong key and failed task states. DOC-1 can't pass until those are reviewed.
 
-### ACC-1, ACC-2, KEY-1 and BIL-1 in the console
+### Console, first release
 
-**All four fail, December 29, 2026.** Checked all 38 dark images in `/mnt/project-files/developer-platform/console/screens/`, against the flow map, legal's modal wording and the emails each screen sends. Light versions, and most states at 768 and 1440, are still to come.
+**Recheck, December 29, 2026: 6 flows pass, 4 fail.** Covers the ten flows submitted in `/mnt/project-files/developer-platform/console/screens/`, which holds 322 images in each theme. A flow with only minor findings passes.
+
+How closely I looked: every dark state at 390 at reading size, plus nine dark states at 1440. The other 1440 and 768 dark states, and light at 390 and 1440, I compared as small thumbnails for missing or different content. I didn't open light at 768, the 320 wide keyboard state or the scrolling images. The README says all sizes and themes come from the same code.
+
+| Flow | Design | Open findings |
+| --- | --- | --- |
+| ACC-1, PRJ-1 | Pass | |
+| ACC-2 | Fail | T12, T23 |
+| ACC-9 | Fail | T12, T20, T24 |
+| KEY-1 | Pass | T10, T17 |
+| KEY-4 | Pass | T16, T18 |
+| BIL-1 | Pass | T25 |
+| BIL-4 | Fail | T13, T14 |
+| USE-1 | Fail | T15, T19 |
+| POL-1 | Pass | T21 |
+
+T1 to T9 and T11 are fixed. T10 is open: the key limit still isn't labeled Proposed in the console spec at `266d6e4`. Home isn't a flow of its own. Its findings are T17, T18 and T22.
+
+| ID | Level | Flow | Finding | Evidence | Suggested fix |
+| --- | --- | --- | --- | --- | --- |
+| T12 | Major | ACC-2, ACC-9 | Someone locked out can't reach support | `ACC-9-08-signed-out` is drawn for "I can't log in", but log in, reset and link sent only link to Docs. Its own example is a reset email that never arrives, so the link in that email doesn't help | Add Contact support to those screens |
+| T13 | Major | BIL-4 | Days of credits left is worked out from one project's unfinished day | The banner divides by "your usual 1,972 a day". That is Storyboard app's total for today so far, in `USE-1-03-table`. The balance is shared, and the project switcher shows Ad variations using 410 more today. At 2,382 a day, 13,800 credits last under 6 days, not 7. Email BIL-4a uses the organization's 7-day average | Use the organization's 7-day average on the banner too |
+| T14 | Major | BIL-4 | Autobilling on isn't drawn | The flow map requires it. The 7 day banner also says to turn on autobilling, with no link to do so | Draw the version with autobilling on, and link the sentence or remove it until R2 |
+| T15 | Major | USE-1 | Usage from a disabled key isn't drawn | The flow map requires it. Every key shown in Usage is unmarked | Keep the key in the chart and table, marked Disabled |
+| T16 | Minor | KEY-4 | A possible leak can't be reported or dismissed | The banner says Jonas Weber reported it, but no screen shows where. The only answers are rotate and disable, so a false alarm stays | Add "Report a leak" to the key's menu, and a way to say the key is safe |
+| T17 | Minor | KEY-1, Home | Two screens say nothing can be made without $10 | "Before you can make anything" and "before you can generate". New accounts get 100 trial credits in the playground | "before you can use the API" |
+| T18 | Minor | KEY-4, Home | First release screens lead to second release flows | Rotate is KEY-3, Change cap is KEY-7 and autobilling is BIL-2, all R2 | Delivery decides: hide them in R1 or move the flows |
+| T19 | Minor | USE-1 | Two sample numbers don't add up | Production web is up 21%, but its models are up 18%, up 9% and down 4%, which makes about 14%. The late state shows the same 48,260 total and bars as the complete one, though it stops at 9:00 AM | Correct the samples |
+| T20 | Minor | ACC-9 | The same number has two names | The screen says "case number". Emails ACC-9a and ACC-9b say "Request", which means an API request in the console | "Case" in both |
+| T21 | Minor | POL-1 | The failure code is labeled "Status code" | Runway's [task failures page](https://docs.dev.runwayml.com/errors/task-failures.md) calls the field `failureCode`. Status code suggests an HTTP number | "Failure code" |
+| T22 | Minor | Home | The concurrency limit reads as one total | "Your Tier 3 limit is 5 at once". Runway's [tiers page](https://docs.dev.runwayml.com/usage/tiers.md) sets it for each model | "5 at once for each model" |
+| T23 | Minor | ACC-2 | After an unknown login, nobody is told to check their keys | "No, change my password" ends at "Your API keys still work". An intruder could have copied or created one | On that path, add a link to review keys |
+| T24 | Minor | ACC-9 | The outage banner promises too much | "Failed tasks aren't charged". Refused inputs are, as POL-1 shows | "Tasks that fail because of this aren't charged" |
+| T25 | Minor | BIL-1 | One promised email doesn't exist | "We'll email you when we know" covers a payment that failed. Only the receipt is written, and BIL-3a is about autobilling | Write one, or promise only the receipt |
+
+To confirm: the support form shows `INTERNAL.BAD_OUTPUT.CODE01`. My reading tool reports the common code as `INTERNAL.BAD_OUTPUT.01`. Check it on the task failures page.
+
+Correct: usage totals, shares and daily rows add up. Tax, the 30-day window, key expiry dates and the 8-digit code are right. Refused requests show the actual charge. A confirmed leak is already disabled, and a possible one is the person's choice, as the emails say.
+
+#### First review of ACC-1, ACC-2, KEY-1 and BIL-1
+
+**All four failed, December 29, 2026.** Checked all 38 dark images in `/mnt/project-files/developer-platform/console/screens/`, against the flow map, legal's modal wording and the emails each screen sends. Light versions, and most states at 768 and 1440, had not arrived.
 
 Correct: terms appear once, before the first key or purchase, with an unticked box, legal's wording and a visible way to decline. The key check is a free call to `GET /v1/organization`, whose response does include `creditBalance`. Prices, the $10 minimum, tier thresholds, tax sums and the 1-credit test image are right. Session ended keeps the unsaved form. The Billing admin has a way forward.
 
@@ -247,7 +288,7 @@ Walked again in the specs at product `1c3ef46`, console `266d6e4` and playground
 | Customer | Result in the specs |
 | --- | --- |
 | Consumer, individual | Reaches a first image, then a first API call with the $10 minimum stated. The header now shows the same balance everywhere |
-| Pro, individual | Creates a key, adds credits and calls the API. Expiry rules now match everywhere. A password reset has no end screen (R26) |
+| Pro, individual | Creates a key, adds credits and calls the API. Expiry rules now match everywhere. A password reset now has its end screens. Someone who can't log in still has no link to support (T12) |
 | Pro, team | A blocked Developer can ask, and someone who can act is told (ACC-8, R3). What happens when nobody answers isn't in the console plan (R26) |
 | Enterprise, team | Every flow has a planned screen and shared flows have Enterprise states. The exceptions in R4 still need to be written (R26) |
 
