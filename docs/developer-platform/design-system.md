@@ -223,6 +223,7 @@ Below 1024, the header's menu button opens one full-screen menu. Docs, console a
 - **Panel:** it fills the screen below the header, which stays in view. It starts 56 from the top on phones and 72 on tablets. There is no scrim, because nothing shows behind it.
 - **Top links:** phones list every site link. Tablets list only the ones the header leaves out.
 - **Page list:** every section is open, under an uppercase 11 pixel heading with 20 above and 6 below. Rows are 44 high with radius 10. Rows with subpages have a chevron. The current row has a fill and a 1 pixel strong border, with no bar on the left.
+- **Alignment:** row text, headings and chevrons line up with the logo and the foot, 16 from the edge on phones and 24 on tablets. Rows have 12 inside, so the list is inset 4 on phones and 12 on tablets.
 - **Foot:** it stays in view, with the theme, the language, Log in and the main button. It takes two rows on phones and one on tablets. The main button is Get an API key, or Console when signed in. Set `action` when a product needs another one.
 - **Edges:** a 24 pixel fade shows when there is more to scroll to.
 - **Motion:** it opens over 250 ms from 90% opacity, 20 higher and with a 4 pixel blur, using `cubic-bezier(.25, .46, .45, .94)`. It closes over 250 ms to 0% opacity and 20 higher, using `cubic-bezier(.55, .085, .68, .53)`. Reduced motion uses a 150 ms fade.
