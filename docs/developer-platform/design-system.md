@@ -47,7 +47,7 @@ Keep trial font files out of this repository and the shared project folder.
 
 - **Akkurat and Akkurat Mono trials (Lineto):** quotes, brackets, `=`, `:`, `_`, `$`, `%` and most other punctuation print as dots, and accents are dropped. They can't set code, prices, French or Portuguese. Akkurat also has no 500 or 600 weight.
 - **ABC Normal (Dinamo):** not in Dinamo's public list or trial form. Don't load it from Runway's servers.
-- **Closest match:** we compared the widths of 62 letters and digits at equal cap height. The average difference from ABC Normal was 4.0% of cap height for Riforma, 4.4% for Geist and 5.4% for Akkurat.
+- **Closest match:** we compared the widths of 62 letters and digits at equal cap height. The root-mean-square difference from ABC Normal was 4.0% of cap height for Riforma, 4.4% for Geist and 5.4% for Akkurat.
 
 ### Change a token
 
