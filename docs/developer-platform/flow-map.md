@@ -62,7 +62,7 @@ Buttons and links say **Log in** and **Sign up**, matching Runway's docs header.
 | PRJ-1 | Create and switch projects | Switcher → new project → name → its own empty home | Name taken, no permission, long project list | None | Partial | R1 |
 | PRJ-2 | Cap or archive a project | Settings → monthly cap, or archive → affected keys → confirm | Cap below current spend, live keys still in use, restore | 80%, cap reached, archived | Proposed | R2 |
 | PRJ-3 | Manage environments | Settings → add, rename or remove → keys follow their environment | Production cannot be removed, environment still has keys | None | Proposed | R2 |
-| PRJ-4 | Manage Model Routers | New router → ID, name, allowed models, prefer cost, speed or quality, credit ceilings → dry run → copy the ID into code → edit or delete | ID fixed after creation, no model fits and which rule caused it, a listed model retires, edit applies to new requests only, delete while in use shows its recent calls and keys (Proposed), delete is permanent | None | Live | R2 |
+| PRJ-4 | Manage Model Routers | New router → ID, name, all models, an allow list or a block list, prefer cost, speed or quality, credit ceilings → dry run → copy the ID into code → edit or delete | ID fixed after creation, no model fits and which rule caused it, a block list lets new models join automatically, a listed model retires (Proposed), edit applies to new requests only, delete while in use shows its recent calls and keys (Proposed), delete is permanent | None | Live | R2 |
 
 Keys carry an environment from R1, using the three defaults. Managing environments waits for R2.
 
