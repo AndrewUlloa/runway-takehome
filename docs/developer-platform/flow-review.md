@@ -6,17 +6,17 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 | Read | Version |
 | --- | --- |
-| Product plan, information architecture, flow map | `4af162e`, rechecked at `f4dae8a` |
+| Product plan, information architecture, flow map | `4af162e`, rechecked at `43ffdad` |
 | Delivery plan | `e9409e7`, rechecked at `42c9200` |
 | Console spec | `fd37f3c`, rechecked at `266d6e4` |
-| Playground spec | `fd0bdb3`, rechecked at `a48bbda` |
-| Emails, all in English, with numbers compared in the other four languages | `74f1ae7`, rechecked at `79bfae3` |
+| Playground spec | `fd0bdb3`, rechecked at `0f4b7e4` |
+| Emails, all in English, with numbers compared in the other four languages | `74f1ae7`, rechecked at `b1db126` |
 | Content plan and code samples | `a3043c6`, rechecked at `431dab6` |
 | Legal requirements | `9449efc`, rechecked at `ef9057c` |
 
 ## Result
 
-**Specs: 32 of 62 flows pass, 30 fail. Emails: 39 of the 41 flows that send one pass, 2 fail. Designs: 15 flows reviewed, 6 pass and 9 fail.** ACC-1, PRJ-1, KEY-1, KEY-4, BIL-1 and POL-1 pass. ACC-2, ACC-9, USE-1, BIL-4, DOC-1 and PLY-1 to PLY-4 fail. The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, the specs for ACC-2, ACC-9 and KEY-4 still fail. Their missing states are now drawn, but the console plan doesn't list them yet.
+**Specs: 32 of 62 flows pass, 30 fail. Emails: all 41 flows that send one pass. Designs: 15 flows reviewed, 5 pass and 10 fail.** ACC-1, PRJ-1, KEY-1, BIL-1 and POL-1 pass. ACC-2, ACC-9, KEY-4, USE-1, BIL-4, DOC-1 and PLY-1 to PLY-4 fail. The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, the specs for ACC-2, ACC-9, KEY-4 and BIL-1 fail. Most of their missing states are now drawn, but the console plan doesn't list them yet. BIL-1 and PLY-8 passed until product added states at `43ffdad` (R33).
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -57,6 +57,7 @@ A spec pass only means the flow is ready to draw. It passes the full review when
 | R30 | Minor | Code tabs are in different orders | Playground: Node.js, Python, cURL, CLI. The docs plan puts the command line first, and the playground says it matches the docs | One order in both | Playground, content |
 | R31 | Minor | The terms button has different wording | Playground: "Agree and run". Legal T2 asks for "Agree and continue", repeating the checkbox | Use legal's | Playground |
 | R32 | Major | The playground plan lacks new sharing and report states | Product added them at `f4dae8a`, both R3. The playground plan at `a48bbda` has no copyright takedown or counter-notice in PLY-7, and no declined report or second review in PLY-9 | Add them to the plan | Playground |
+| R33 | Major | Product added states that the plans don't list | At `43ffdad`: BIL-1, a payment not confirmed yet, then added or failed. PLY-8 (R3), the sender's organization closed with the gift still claimable. ACC-4, old prices and paused autobilling until someone accepts. ACC-6, gifts not yet claimed, and closed but can be reopened | Add them to the console and playground plans. The BIL-1 waiting state is already drawn | Console, playground |
 | R23 | Minor | The state matrix omits events that have emails | No row for project cap, key cap, webhook paused, outage, changed terms, overdue invoice or gift | Add the rows | Delivery |
 
 ### Recheck status
@@ -70,7 +71,8 @@ The findings above are kept as first reported. A finding closes only when every 
 | R26 | Product decided: every R1 to R3 state is drawn. For R4, console draws the main path and specifies the other states in words | Console. ACC-2 and ACC-9 states are now drawn. Add them to the plan |
 | R27 | Product decided: Runway disables a key at once only when it confirms the full key is public. Otherwise the person chooses | Console: the already disabled version is now drawn. Add it to the plan. Emails are done: KEY-4a for a confirmed leak, KEY-4c for a possible one |
 | R28, R30, R31 | Closed at playground `a48bbda`. The new screens match | |
-| R32 | Open | Playground |
+| R32 | Closed at playground `0f4b7e4`, which lists every new state for PLY-7 and PLY-9. Their screens aren't drawn yet | |
+| R33 | Open. The playground's changed terms state also says autobilling keeps working, which isn't true when the change affects prices or autobilling | Console, playground |
 | R29 | Closed at emails `74f1ae7`. PLY-8f now says API too, 12 months, and 250 of 1,000. Two other gift emails still say playground (M5) | |
 
 ## Flow results
@@ -84,8 +86,9 @@ This table is the spec result. Designs are in the next section.
 | DOC-1 to DOC-8 | Pass | |
 | PLY-1 to PLY-4 | Pass | |
 | PLY-5 | Pass | |
-| PLY-6, PLY-8, PLY-10, PLY-11 | Pass | |
-| PLY-7, PLY-9 | Fail | R32 |
+| PLY-6, PLY-10, PLY-11 | Pass | |
+| PLY-8 | Fail | R33 |
+| PLY-7, PLY-9 | Pass | |
 | PRJ-1 | Pass | |
 | PRJ-2, PRJ-3 | Fail | R26 |
 | KEY-1, KEY-3, KEY-5, KEY-7 | Pass | |
@@ -94,7 +97,8 @@ This table is the spec result. Designs are in the next section.
 | USE-1, USE-2, USE-3 | Pass | |
 | USE-4, USE-5 | Fail | R26 |
 | LIM-1, LIM-2, LIM-3 | Pass | |
-| BIL-1, BIL-4 | Pass | |
+| BIL-4 | Pass | |
+| BIL-1 | Fail | R33 |
 | BIL-2, BIL-3, BIL-5 | Fail | R26 |
 | POL-1 | Pass | |
 | POL-2, POL-3 | Fail | R26 |
@@ -143,7 +147,7 @@ Still to come from the docs thread: no credits, wrong key and failed task states
 
 ### Console, first release
 
-**Recheck, December 29, 2026: 6 flows pass, 4 fail.** Covers the ten flows submitted in `/mnt/project-files/developer-platform/console/screens/`, which holds 322 images in each theme. A flow with only minor findings passes.
+**Recheck, December 29, 2026: 5 flows pass, 5 fail.** KEY-4 passed at first, then failed on T26. Covers the ten flows submitted in `/mnt/project-files/developer-platform/console/screens/`, which holds 322 images in each theme. A flow with only minor findings passes.
 
 How closely I looked: every dark state at 390 at reading size, plus twelve dark states at 1440. The other 1440 and 768 dark states, and light at 390 and 1440, I compared as small thumbnails for missing or different content. I didn't open light at 768 or the scrolling images. The README mentions a 320 wide keyboard state, but the folder has no 320 file. The README says all sizes and themes come from the same code.
 
@@ -151,15 +155,17 @@ How closely I looked: every dark state at 390 at reading size, plus twelve dark 
 | --- | --- | --- |
 | ACC-1, PRJ-1 | Pass | |
 | ACC-2 | Fail | T12, T23 |
-| ACC-9 | Fail | T12, T20, T24 |
+| ACC-9 | Fail | T12, T24 |
 | KEY-1 | Pass | T10, T17 |
-| KEY-4 | Pass | T18. T16 moved to R3 |
-| BIL-1 | Pass | T25 |
+| KEY-4 | Fail | T26, T18. T16 moved to R3 |
+| BIL-1 | Pass | |
 | BIL-4 | Fail | T13. T14 moved to R2 |
 | USE-1 | Fail | T15, T19 |
 | POL-1 | Pass | T21 |
 
 Delivery decided T18: in R1, hide Rotate, Change cap and autobilling. They appear in R2 with KEY-3, KEY-7 and BIL-2. A leaked key in R1 offers a replacement key, then Disable. BIL-4 with autobilling on (T14) moves to R2, and a leak reported by a teammate (T16) moves to R3. T18 closes when the screens no longer show those links.
+
+T20 and T25 closed in the emails at `b1db126`: both now say "Case", and BIL-3f covers the failed payment.
 
 T1 to T9 and T11 are fixed. T10 is open: the key limit still isn't labeled Proposed in the console spec at `266d6e4`. Home isn't a flow of its own. Its findings are T17, T18 and T22.
 
@@ -179,6 +185,7 @@ T1 to T9 and T11 are fixed. T10 is open: the key limit still isn't labeled Propo
 | T23 | Minor | ACC-2 | After an unknown login, nobody is told to check their keys | "No, change my password" ends at "Your API keys still work". An intruder could have copied or created one | On that path, add a link to review keys |
 | T24 | Minor | ACC-9 | The outage banner promises too much | "Failed tasks aren't charged". Refused inputs are, as POL-1 shows | "Tasks that fail because of this aren't charged" |
 | T25 | Minor | BIL-1 | One promised email doesn't exist | "We'll email you when we know" covers a payment that failed. Only the receipt is written, and BIL-3a is about autobilling | Write one, or promise only the receipt |
+| T26 | Major | KEY-4 | Unusual use of a key isn't drawn | Email KEY-4d is R1 and opens "Key detail, unusual use". Product's leaked key rule covers it too. With a teammate's report moved to R3, this is the only uncertain case left in R1 | Draw it with the numbers in the email, a way to say the traffic is expected, and for R1 a replacement key, then Disable |
 
 To confirm: the support form shows `INTERNAL.BAD_OUTPUT.CODE01`. My reading tool reports the common code as `INTERNAL.BAD_OUTPUT.01`. Check it on the task failures page.
 
@@ -230,15 +237,13 @@ The member and admin-request states are in R3, so they don't count against R1. S
 
 ### Emails
 
-**39 flows pass and 2 fail at `79bfae3`, December 29, 2026.** All 41 passed until product added states to PLY-7 and PLY-9 (M22). There are now 104 emails, and nine have a second version for Developers who opted in. I built them from source, read every change and new email in English, and compared the numbers and blanks in the other four languages. Every HTML file carries the concept label below the email.
+**All 41 flows pass at `b1db126`, December 29, 2026.** There are now 121 emails, and nine have a second version for Developers who opted in. I built them from source, read every change and new email in English, and compared the numbers and links in the other four languages, which match. Every HTML file carries the concept label.
 
-| Finding | Status at `79bfae3` |
+| Finding | Status at `b1db126` |
 | --- | --- |
-| M1 to M14, M16 to M19 | Closed |
-| M15 | Open, minor. The report that keeps a creation is written (PLY-9c). Four versions are listed in `emails.md` as still to write: a request for terms or access, unusual use of a key, an unused key, and an incident that changes or ends |
-| M20 | New, minor. The versions for opted-in Developers still tell them to add credits, update the card or raise the cap, which a Developer can't do. Say who can, or point to asking for credits (ACC-8). Needed by R3 |
-| M21 | New, minor. PLY-2a and PLY-2b now name Seedance 2.0 as needing an identity or age check. The legal file found no published rule per model. Use "this model", or mark it as an example |
-| M22 | Major, R3. Product added the counter-notice, second review and creation appeal to the flow map at `f4dae8a`. Three emails it now lists aren't written: counter-notice received, counter-notice result (PLY-7), and the result of a second review (PLY-9). Creation appeals are covered by POL-3j to POL-3l |
+| M1 to M22 | Closed |
+| M23 | New, minor. KEY-4c and KEY-4d are R1 and say "rotate or disable". Delivery hides Rotate until R2 (T18). In R1, say to create a replacement, then disable this key |
+| M24 | New, minor. ACC-4e covers a price change but doesn't say that calls made before anyone accepts use the old prices, as product decided at `43ffdad` |
 
 A pass covers the wording. The screens that the new emails open still have to be drawn and reviewed with their flows.
 
