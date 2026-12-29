@@ -491,6 +491,12 @@ Checked at commit `b1db126` on PR 12, English text only. ER16 to ER19 and the sa
 | ER21 | Should fix | ACC-4e | It also goes out when only autobilling changes, but the copy says prices. Add that version. |
 | ER22 | Should fix | ACC-4a | When prices or autobilling change, the first notice says so too, not only the reminder. |
 
+ER20 to ER22 are in at `c92ac0f`. ACC-4f is the autobilling version. One wording change remains.
+
+| ID | Level | Email | Change |
+| --- | --- | --- | --- |
+| ER23 | Must fix | ACC-4f | It says using existing keys counts as accepting, and also that autobilling stays paused until someone accepts. Say that use doesn't turn autobilling back on. New charge terms need their own agreement (C11). |
+
 ## Design review checklist
 
 Reviews of finished designs will check these:
