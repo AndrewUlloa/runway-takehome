@@ -178,7 +178,7 @@ How closely I looked: every page type and nearly every state at 390 in one theme
 | S20 | Minor | `DOC-4-release-post` | Previous names a post that isn't in the list | "Seedance 2.6 on Runway Dev" is "Seedance 2.6 makes 30-second video in 4K" on Releases | Use the same title |
 | S21 | Minor | `DOC-4-changelog-default` | "Every change" leaves changes out | The list goes from 17 to 14 December, then to 3 December. Runway's changelog has entries on 16, 15, 11, 8 and 7 December | Add them, or label the list as a sample |
 | S22 | Major | `DOC-5-guide-out-of-date` | The outdated translation is drawn in English | The notice says "The English page is newer" above an English page, so the state can't be judged | Draw it in French, with the translation's own date and a French notice |
-| S23 | Minor | Every R1 header, menu and footer | The language menu appears before its release | DOC-5 is R3 | Delivery to decide: hide it until R3, or move the menu earlier |
+| S23 | Minor | Every R1 header, menu and footer | The language menu appears before its release | DOC-5 is R3 | Delivery decided: the drawings keep the menu, and the R1 build leaves it out. Closes when the docs handoff document says so |
 
 Facts that match Runway's docs or the official SDK 4.32.0: `gen4.5` price, length, ratios and input limits, output format surcharges, the Product Ad price, versions and limits, Muse Video 2 references, Gen-4 Aleph's retirement on 30 July, and the exit code. Runway's inputs page also lists `672:1584` for `gen4.5` image to video. The SDK doesn't, so I left the screens' six ratios alone.
 
@@ -229,7 +229,7 @@ T1 to T9 and T11 are fixed. T10 is open: the key limit still isn't labeled Propo
 | T26 | Major | KEY-4 | Unusual use of a key isn't drawn | Email KEY-4d is R1 and opens "Key detail, unusual use". Product's leaked key rule covers it too. With a teammate's report moved to R3, this is the only uncertain case left in R1 | Draw it with the numbers in the email, a way to say the traffic is expected, and for R1 a replacement key, then Disable |
 | T27 | Minor | All | The side navigation links to flows that arrive in R2 | Performance (USE-2), Webhooks (INT-1), Limits (LIM-1 to LIM-3) and Project settings (PRJ-2, PRJ-3) are all R2. Model Routers has no flow in the flow map. Delivery's rule is that R1 screens don't link to later flows | Agreed: R1 screens hide all five until R2. Product added PRJ-4 for Model Routers. Recheck only the navigation when the screens return |
 | T28 | Minor | BIL-1 | The card form is drawn only for US addresses | The country menu offers Canada, France, Germany, Japan and the United Kingdom, but every version shows State, ZIP code and sales tax | Draw one address without states, and name the tax for that country |
-| T29 | Minor | All | Policy stays in the R1 navigation without a page behind it | Its flows, POL-2 and POL-3, are R2. POL-1 is R1 but lives in Requests | Hide it until R2, or draw what it shows in R1 |
+| T29 | Minor | All | Policy stays in the R1 navigation without a page behind it | Its flows, POL-2 and POL-3, are R2. POL-1 is R1 but lives in Requests | Delivery decided: hide it until R2. Waiting for the screens |
 
 To confirm: the support form shows `INTERNAL.BAD_OUTPUT.CODE01`. My reading tool reports the common code as `INTERNAL.BAD_OUTPUT.01`. Check it on the task failures page.
 
