@@ -40,6 +40,7 @@ Tolerance is 0 px in code and 1 px when measured from an image. Colors must matc
 | V18 | Rounded shell | Andrew's rule, 29 December 2026. Every docs, console and playground screen shows the rounded page shell, and it stays in place while the content scrolls and clips inside it. Checked in default, scrolled to the middle and scrolled to the end, at every size and in both themes. The exact shape at each size comes from the shared shell in the design system |
 | V19 | Gaps and padding | Andrew's rule, 29 December 2026. Space between parts of a page matches the `clamp()` tokens under "Page spacing" in `design-system.md`, for example 16, 20 and 24 px side padding and 24, 36 and 48 px page padding at 390, 768 and 1440. Built pages are also checked between those widths, such as 1024 |
 | V20 | Menus | Andrew's rule, 29 December 2026. No native select, menu or date picker. Every select, menu, combobox and popover has an open state from the shared set, including on phones. Rows are 36 px high, or 44 px with 16 px text on touch. A combobox or a list of more than seven options is a bottom sheet on phones |
+| V21 | Even padding | Andrew's rule, 29 December 2026. Inside a bar, panel, sheet, card or code block, the space above and below matches the sides, measured from what people see. Text may have 2 to 4 px less padding above and below, because its line height adds the rest. When a control changes, such as Copy to Copied, it stays at least 8 px from its neighbors and does not move them |
 
 ### Fix, but does not block
 
@@ -105,8 +106,8 @@ Where accessibility and Runway's own value conflict, accessibility wins. Use `fo
 
 Each finding names the file, element, check, measured value and expected value: "`KEY-1-create-key-default-390-dark.png`, Create button, V5: 36 px high, expected 40."
 
-- **Pass:** V1 to V13 and V18 to V20 all pass. Open V14 to V17 notes are listed.
-- **Fail:** any of V1 to V13 or V18 to V20 fails. The owning thread fixes it and sends the new export, and the same check runs again along with its neighbors.
+- **Pass:** V1 to V13 and V18 to V21 all pass. Open V14 to V17 notes are listed.
+- **Fail:** any of V1 to V13 or V18 to V21 fails. The owning thread fixes it and sends the new export, and the same check runs again along with its neighbors.
 - **Not reviewed:** no export yet, or a size or theme is missing. This is never counted as a pass.
 
 `scripts/visual-audit.mjs` measures V1, V2, V3, V5, V6 and V10 on built pages and HTML exports. The other checks, and all image-only exports, are reviewed by eye and by measuring the image.
@@ -117,18 +118,49 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 
 | Flow or surface | Files checked | 390 | 768 | 1440 | Open findings |
 | --- | --- | --- | --- | --- | --- |
-| DOC-1 | 18 redrawn files, 29 December 2026: default, scrolled and end, at three sizes in both themes | **Fail** | **Fail** | Pass | Re-check findings 1 and 2 at 768, and 3 at 390 and 768 |
-| KEY-1 | 57 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | First release findings 1 (768 and 1440), 2 and 3 |
+| DOC-1 | 18 redrawn files, 29 December 2026: default, scrolled and end, at three sizes in both themes | **Fail** | **Fail** | Pass | Re-check findings 1 and 2 at 768, and 3 at 390 and 768. Padding finding 1 |
+| KEY-1 | Second redraw, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
 | ACC-1 | 33 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | Pass | Pass | V18 at 390: the sign up form scrolls, and no scrolled images were supplied |
 | ACC-2 | 30 files a theme, redrawn, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
-| BIL-1 | 46 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | First release findings 1 (768 and 1440), 2 and 3 |
+| BIL-1 | Second redraw, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
 | KEY-4 and key list, BIL-4, USE-1, POL-1, PRJ-1, Home, ACC-9 | The other 156 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | First release findings 1 (768 and 1440), 2 and 3. ACC-9 also has no scrolled images |
-| PLY-1 | 11 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 2, 6, 7, 8, 11 and 12 |
+| PLY-1 | 11 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 2, 6, 7, 8, 11 and 12. Padding finding 2 at 768 |
 | PLY-2 | 5 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 6, 7 and 9 |
 | PLY-3 | 6 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 4, 5, 6, 7, 8, 10 and 12 |
 | PLY-4 | 4 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1 to 7 |
 
 Emails have two sizes, 390 and 640, and their results are under Emails below. Rows are added as other flows and the demo are submitted.
+
+### Padding and changing buttons (V21), 29 December 2026
+
+Andrew found less space above and below than at the sides of the sticky "On this page" bar, extra space above and below code, and no gap beside the green Copied button. This is the check of every surface that has something to measure. The demo was built from commit aec7801 and measured in a browser at 320, 390, 768, 1024 and 1440 px.
+
+| Surface | Result |
+| --- | --- |
+| Demo, sticky bar | Pass. 16 px on all four sides at 390 and 20 px at 768 |
+| Demo, code blocks | Pass. Headers are 49 px high with 8 px around their 32 px controls, which have 44 px of touch height. The space around the code matches |
+| Demo, Copy to Copied | The gap passes at 8 px at every size. The label beside it still moves. Finding 3 |
+| Demo, dialogs, sheets, notes, fields and menus | Pass |
+| Console, KEY-1 and BIL-1 | Pass. Sheets are 16 px, with 32 px at the bottom edge. Dialogs are 20 px. The Copied button keeps 8 px and moves nothing |
+| Docs, DOC-1 | Finding 1. Code blocks, the note and the result card pass |
+| Playground, PLY-1 and PLY-2 | Finding 2. Fields, the phone action bar, the terms box and the file card pass |
+| Design system boards | Pass |
+
+| # | Where | Finding | Expected |
+| --- | --- | --- | --- |
+| 1 | DOC-1 scrolled, 390 and 768 | The sticky bar has about 8 px above and below. Its sides are 16 px at 390 and about 25 px at 768 | 16 px on all sides at 390 and 20 px at 768 |
+| 2 | PLY-1 preset open, 768 | "View code" has about 8 px above and below and about 17 px at its right | The same space on each side |
+| 3 | Demo code header, 390 and 768 | "Official SDK" moves 13 px left when Copy turns to Copied | The tag beside the language picker, as in the docs drawing, so it does not move |
+| 4 | Demo, phone footer and key list | "Start the demo over" starts 13 px right of the text above it. "Disable" ends 13 px short of the values above it | Button text lines up with the text around it |
+| 5 | Demo, sample result card | 15 px above the caption, and 7 px below the button | The same space above and below |
+
+The demo also signs in alex@example.com with a project called My first app, where the settled content is Maya Chen and Storyboard app (V11). Other console, docs and playground flows are checked for this as they are redrawn.
+
+### Console second redraw: KEY-1 and BIL-1, 29 December 2026
+
+All 254 files viewed at contact sheet size, dark and light, with close-ups and measurements on a sample. The three first release findings are fixed: page padding is 16, 20 and 24 px, the project, environment, Pay with, Country and State menus have open states, and Maya Chen is the only person. Phone screens have no status bar. The member states are now files starting `R3-` and pass too.
+
+One open question for the console: phones have no control for the environment filter that 768 and 1440 show in the header.
 
 ### Console first release, 29 December 2026
 
