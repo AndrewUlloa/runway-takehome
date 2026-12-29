@@ -53,7 +53,7 @@ Flow IDs come from product's flow map. Every flow in it has one release and one 
 | R1 | Keys | KEY-1, KEY-4 | API console |
 | R1 | Usage and credits | USE-1, BIL-1, BIL-4 | API console |
 | R1 | Policy | POL-1 | Playground and API console, with legal |
-| R2 | Accounts and projects | ACC-4, ACC-7, PRJ-2, PRJ-3 | API console |
+| R2 | Accounts and projects | ACC-4, ACC-7, PRJ-2, PRJ-3, PRJ-4 | API console |
 | R2 | Playground | PLY-10 | Playground |
 | R2 | Keys | KEY-2, KEY-3, KEY-5, KEY-7 | API console |
 | R2 | Usage | USE-2, USE-3 | API console |
@@ -263,13 +263,13 @@ These are not in the brief, but the job posting asks for them or Runway's curren
 
 ### Links to later releases
 
-A screen never links to a flow from a later release (T18, T27). In R1, Rotate, Change cap and autobilling are hidden, and so are Performance, Webhooks, Limits and Project settings in the console's side navigation. Each one appears with its flow in R2. Model Routers stays out until product gives it a flow and a release.
+A screen never links to a flow from a later release (T18, T27). In R1, Rotate, Change cap and autobilling are hidden, and so are Performance, Webhooks, Limits and Project settings in the console's side navigation. Each one appears with its flow in R2. Model Routers (PRJ-4) does the same.
 
 ### Coverage check, December 29, 2026
 
 Checked against each thread's file on its branch, not against the screens.
 
-- **Schedule:** all 62 flows are in the same release here and in product's flow map.
+- **Schedule:** all 63 flows are in the same release here and in product's flow map. PRJ-4, Manage Model Routers, was added after the check, at `b297d25`. If R2 is too full, only its main path and delete warning are essential.
 - **Console and playground:** every flow has an entry in its owner's spec.
 - **Brief:** no item is without an owner. The docs site's handoff file isn't written yet, so D1, D2, D5 and D8 were checked against that thread's checklist only.
 - **State matrix:** one real gap, G22, since added to the playground spec.
@@ -309,7 +309,7 @@ A release is ready when all of these are true:
 
 ### Results
 
-The flow review has checked every written spec. 32 of 62 flows pass, up from 17 before the console and playground specs were updated. In R1, 17 of 21 pass. The 4 that fail are ACC-2, ACC-9, KEY-4 and BIL-1. Most of their missing states are drawn, but the console plan doesn't list them yet (R26, R33). PLY-7 and PLY-9 (R3) now pass. PLY-8 (R3) and BIL-1 fail because product added states at `43ffdad` (R33). A spec pass only means the flow is ready to draw. The table lists the five blockers from the first round and how each is being settled. No design has passed all three reviews, and no release has passed.
+The flow review has checked every written spec. 32 of 62 flows pass, up from 17 before the console and playground specs were updated. PRJ-4 is new and not reviewed yet. In R1, 17 of 21 pass. The 4 that fail are ACC-2, ACC-9, KEY-4 and BIL-1. Most of their missing states are drawn, but the console plan doesn't list them yet (R26, R33). PLY-7 and PLY-9 (R3) now pass. PLY-8 (R3) and BIL-1 fail because product added states at `43ffdad` (R33). A spec pass only means the flow is ready to draw. The table lists the five blockers from the first round and how each is being settled. No design has passed all three reviews, and no release has passed.
 
 | Blocker | How it is being settled | Owner |
 | --- | --- | --- |
