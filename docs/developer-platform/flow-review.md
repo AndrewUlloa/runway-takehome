@@ -6,15 +6,15 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 | Read | Version |
 | --- | --- |
-| Product plan, information architecture, flow map | `4af162e`, rechecked at `a02a5b0` |
+| Product plan, information architecture, flow map | `4af162e`, rechecked at `2677af3` |
 | Delivery plan | `e9409e7`, rechecked at `42c9200` |
 | Console spec | `fd37f3c` |
 | Playground spec | `fd0bdb3` |
-| Legal requirements | `9449efc`, rechecked at `d895f55` |
+| Legal requirements | `9449efc`, rechecked at `ef9057c` |
 
 ## Result
 
-**Specs: 17 of 62 flows pass, 45 fail. Designs: one screen reviewed, the DOC-1 default, which fails.** Product and legal have fixed their parts of round 1, and product added seven flows. Most remaining failures wait on the console and playground specs, which have not changed yet.
+**Specs: 16 of 62 flows pass, 46 fail. Designs: one screen reviewed, the DOC-1 default, which fails.** Product and legal have fixed their parts of round 1, and product added seven flows. Most remaining failures wait on the console and playground specs, which have not changed yet.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -60,7 +60,7 @@ The findings above are kept as first reported. A finding closes only when every 
 | R1 | Product fixed | Console and demo. The quickstart page now passes this point |
 | R2, R14 | Product fixed. Free credits cover images and video | Playground |
 | R3 | Product and legal agree: model, then organization | Console |
-| R6 | Product and legal agree: once, before the first run or first key | Playground, and the key form in the console |
+| R6 | Product and legal agree: once per version, before the first run, key, purchase or gift claim, whichever comes first | Playground (the modal covers only the first run, and gift claims skip it). Console (key form and checkout, plus "Waiting for an admin" for a billing admin in R3) |
 | R7 | Legal and product fixed | Playground and console |
 | R9 | Product added ACC-8. It ships in R3 with invitations, because R1 and R2 are designed for a single owner | Console and emails |
 | R10, R13, R15 | Product published one set of levels, recipients and alert order | Console and emails |
@@ -88,7 +88,8 @@ This table is the spec result. Designs are in the next section.
 | PLY-3 | Fail | R7 |
 | PLY-4 | Fail | R18 |
 | PLY-5 | Fail | R2 |
-| PLY-6, PLY-8, PLY-9, PLY-10 | Pass | |
+| PLY-6, PLY-9, PLY-10 | Pass | |
+| PLY-8 | Fail. The playground spec lets someone claim a gift without accepting the terms | R6 |
 | PLY-7 | Pass | R20 |
 | PLY-11 | Pass | |
 | PRJ-1, PRJ-3 | Fail | R5 |
@@ -106,7 +107,8 @@ This table is the spec result. Designs are in the next section.
 | LIM-1 | Fail | R10 |
 | LIM-2 | Pass | |
 | LIM-3 | Fail | R5, no screen for a pending, approved or declined request |
-| BIL-1, BIL-2, BIL-5 | Fail | R5 |
+| BIL-1 | Fail | R5, R6 |
+| BIL-2, BIL-5 | Fail | R5 |
 | BIL-3 | Fail | R15 |
 | BIL-4 | Fail | R10, R13, R15 |
 | POL-1 | Fail | R7 |
@@ -130,7 +132,7 @@ Correct: the order of credits, key and first call, the $10 minimum, 60 credits f
 | S2 | Major | The advice for a failed task doesn't work with the sample shown | On failure the script stops with `TaskFailedError: Task failed` and prints no code. In Python the field is `failure_code`, on the error's `task_details` | Catch the error in the sample and print the code, or show those lines beside "Task failed", in the selected language |
 | S3 | Major | Choosing another language has no design | Install shows only `pip install runwayml`, and the text names a Python method. A CLI, TypeScript or cURL reader would follow the wrong install step | One language choice drives install, text and sample. Draw the CLI state, and one plain HTTP state with its label |
 | S4 | Major | There is no way to log in | The information architecture puts "Console or Log in" in the header. The 1440 header has only Get an API key, and the menus at 768 and 390 aren't drawn | Add Log in, a signed-in header with Console, and the open menu |
-| S5 | Minor | Terms are placed at account creation | The agreed rule is the first run or first key. Product's DOC-1 row also lists terms before credits, so product needs to settle the order | Match product's answer |
+| S5 | Minor | Terms are placed at account creation | Settled by product and legal: sign-up only links to the terms, and they are accepted before the first purchase. In this guide that is the credits step | Move accepting the terms from the account step to the start of the credits step |
 | S6 | Minor | Next leads backward | After finishing, Next opens "Create your account", which was step 1 | Point to "Choose a model", or move account setup before the quickstart |
 | S7 | Minor | A rejected key can't be matched to the error | The row says "Unauthorized" with no `401`, and leaves out a suspended account | "401 Unauthorized", with suspension as a cause |
 | S8 | Minor | The cost of a blocked prompt isn't mentioned | Refused inputs aren't refunded | Add "Blocked requests can use credits" to the Task failed row |
