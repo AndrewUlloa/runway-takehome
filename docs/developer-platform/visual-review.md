@@ -34,7 +34,7 @@ Tolerance is 0 px in code and 1 px when measured from an image. Colors must matc
 | V8 | Consistency | The same component has the same size, color, label style and states on every surface |
 | V9 | Light and dark | Both use the same layout, with each color switched to its token pair. Nothing disappears |
 | V10 | Responsive | No clipping, overlap or sideways page scroll at 390, 768 or 1440 px. Layouts follow the smaller screens table in `information-architecture.md` |
-| V11 | Content | No lorem ipsum, "Label" or "User name". Names, dates, model IDs, prices, totals and charts agree with each other and with Runway's public docs. Proposed features are labeled in the documentation |
+| V11 | Content | No lorem ipsum, "Label" or "User name". Names, dates, model IDs, prices, totals and charts agree with each other and with Runway's public docs. Proposed features are labeled in the documentation. The sample customer is Northlight everywhere, with Maya Chen as owner, Jonas Weber as a Developer and Priya Nair as the Enterprise account manager |
 | V12 | Text fit | No accidental ellipsis, single-word last line in a heading, or label wrapping inside a button. Long names and 40% longer text still fit |
 | V13 | Brand | "Runway", not "RunwayML" or "Runway AI", outside URLs and code. Wordmark at least 24 px high, never beside the symbol |
 
