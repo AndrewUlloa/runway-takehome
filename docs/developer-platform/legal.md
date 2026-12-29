@@ -66,7 +66,7 @@ Covers ACC-1, ACC-4 and PLY-2.
 | T5 | Closing the modal, pressing Escape or tapping outside counts as declining. | Proposed |
 | T6 | The summary states moderation cost, training, and responsibility for keys. It says the full documents control. | Proposed |
 | T7 | Record person, organization, document, version, time, language shown and method. Show this history under Organization, Policy. | Proposed |
-| T8 | Only an owner or admin accepts for an organization. Members see "Waiting for an admin" and still accept the Usage Policy themselves. | Proposed, Lawyer |
+| T8 | Only an owner or admin accepts for an organization. Members see "Waiting for an admin" and still accept the Terms of Use and Usage Policy for themselves. Enterprise members accept only the Usage Policy. | Proposed, Lawyer |
 | T9 | Changed terms show what changed, the effective date and a link to the earlier version. Changes to the arbitration clause need their own line, because the Terms allow 30 days from the effective date to reject them, by mailed letter (§16.11). Agreeing in the modal must not read as giving up that right. | Published, Proposed |
 | T10 | Enterprise organizations never see the standard terms modal, because their contract governs. | Published, Proposed |
 | T11 | Translated modals say which language version controls. | Lawyer |
@@ -499,6 +499,36 @@ ER20 to ER22 are in at `c92ac0f`. ACC-4f is the autobilling version. One wording
 | ID | Level | Email | Change |
 | --- | --- | --- | --- |
 | ER23 | Must fix | ACC-4f | It says using existing keys counts as accepting, and also that autobilling stays paused until someone accepts. Say that use doesn't turn autobilling back on. New charge terms need their own agreement (C11). |
+
+### Playground, round 2 (December 29, 2026)
+
+Files: the exports dated 23:55 UTC in `playground/screens/`. Viewed: every terms, ID check, report, sharing, gift, import and credit state board, plus the sign-up, gift, shared, suspended, restricted and terms banner pages, each at one or two sizes. Not viewed: every size and theme, or the translated screens.
+
+DR1 to DR7, DR9 and DR10 are fixed. DR8 is mostly fixed, see DR21. No page legally needs the concept label, and Andrew has decided to drop it.
+
+**Counter-notice form.** "10 to 14 business days" matches the statute. The perjury line is right in substance. The court line and the missing item below need changes. Source for all: [17 U.S.C. 512(g)(3)](https://www.law.cornell.edu/uscode/text/17/512), read through a page reader that paraphrases. A lawyer has to approve the final text.
+
+| ID | Level | Screen | Change |
+| --- | --- | --- | --- |
+| DR11 | Must fix | Counter-notice form | Show what was removed and where it was: the title and the page address, filled in. The law requires both in the notice. |
+| DR12 | Must fix | Counter-notice form | Court line, US address: "I consent to the jurisdiction of the US federal district court for the area of my address, and I'll accept legal papers from the person who made the claim or their agent." Outside the US: "I consent to the jurisdiction of any US federal district court where Runway can be found, and I'll accept legal papers from the person who made the claim or their agent." Add a country field to choose between them. |
+| DR13 | Must fix | Member, waiting for an admin | The box covers only the Usage Policy. Product's rule is that each person accepts both documents, so use "I agree to the Terms of Use and the Usage Policy." with both linked. Our T8 caused this and is corrected. Enterprise members still accept only the Usage Policy. |
+| DR14 | Must fix | Terms changed, Nobody agreed in time | Say what keeps working: "Existing keys and autobilling keep working. Under our terms, using them after that date counts as accepting." Add the price and autobilling versions, to match ACC-4e and ACC-4f. |
+| DR15 | Must fix | Share this result | The rights box needs permission too: "I have the rights to share this, and permission from everyone shown or heard." |
+| DR16 | Must fix | Share this result, Link ready | The shared page shows "Shared by Maya Chen", but neither dialog says the name is visible. Say so before the link is created. |
+| DR17 | Must fix | Send a gift | Remove the email field. The agreed flow is that the sender shares a link, and the invitation email was dropped (C9, C10). The button becomes "Create gift link". |
+| DR18 | Must fix | Report details, intimate image | The email is optional and there is no signature. [The law's removal request](https://www.law.cornell.edu/uscode/text/47/223a) needs a signature, contact details, what and where, and a short statement that it was shared without consent. Ask for these on this path. Keep hiding the page at once, even if the request is incomplete. |
+| DR19 | Should fix | Report reasons | Give a child's safety its own choice, and hide the page before review. It is now under "Something else" next to spam. |
+| DR20 | Should fix | Reporter, page stays up, and the second review result | Add the further options line, as in PLY-9c and PLY-9e. Draw the second review results. |
+| DR21 | Should fix | Links in checkboxes | Link "Terms of Use" in the organization version, and "Google's rules". People need to open what they agree to. |
+| DR22 | Should fix | Link ready | Add that Runway may keep content that was made public (§14.3). |
+| DR23 | Should fix | Send a gift | Say the reward is promotional and expires after 12 months. The offer is where this matters most (C12). |
+| DR24 | Should fix | Claimed, reward pending | The sender sees when Sam signed up and whether Sam has bought anything. Show only "Reward pending". |
+| DR25 | Should fix | Gift page | Link the Terms of Use and gift terms. |
+| DR26 | Should fix | Suspended | Say that autobilling is off, and that usage, invoices and keys are still in the console (E7). Add the neutral version for severe harm, without the rule (E2). |
+| DR27 | Should fix | Copyright report | The report opens a copyright form that isn't drawn. It needs the work, the page, contact details, a good-faith statement, a statement of accuracy and authority under penalty of perjury, and a signature. |
+
+The import, credit, sign-up, restricted and shared pages pass. The Enterprise import warning is clear and starts unticked. The gift page has the claim date, terms, cash wording and sender reward.
 
 ## Design review checklist
 
