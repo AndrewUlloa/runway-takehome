@@ -1,6 +1,14 @@
 # API playground and sharing
 
-Flows, states and credit rules for the Runway developer playground. Facts were checked on December 29, 2026. Items marked **Proposal** are ours and have not been agreed with Runway.
+Flows, states and rules for the Runway developer playground. Facts were checked on December 29, 2026. The design is a proposal and has not been agreed with Runway. Prices, model limits and task states are Runway's. Credit allowances, gifts, rewards, sharing and imports are ours.
+
+**Designs:** [Runway Dev · Playground in Paper](https://app.paper.design/file/01MB1TA0P8W2TJDM2CRJB5FS5C)
+
+Related files, each the only source for its subject:
+
+- `product-plan.md`: credit amounts, balances, roles and limits
+- `flow-map.md`: flow IDs, releases and required states
+- `legal.md`: terms, verification, sharing and gift rules
 
 ## What exists today
 
@@ -8,169 +16,252 @@ Runway already has a playground. It [launched for all API users](https://x.com/R
 
 | Product | Documented strengths | What we add |
 | --- | --- | --- |
-| [Black Forest Labs](https://help.bfl.ai/articles/8667153955-what-is-the-bfl-playground) | The playground costs the same as the API. Every successful result exports Python, JavaScript or cURL. | Code is visible before the first run. The price and the credits paying for it sit on the Generate button. |
+| [Black Forest Labs](https://help.bfl.ai/articles/8667153955-what-is-the-bfl-playground) ([open it](https://dashboard.bfl.ai/playground)) | The playground costs the same as the API. Every successful result exports Python, JavaScript or cURL. | Code is visible before the first run. The price and the credits paying for it sit beside the Run button. |
 | [fal Sandbox](https://fal.ai/docs/documentation/model-apis/sandbox) | One prompt across several models, a cost estimate, search, and share links that work without an account and can be remixed. | Comparison ends in a decision: pick a result and leave with its code or a Model Router config. Sharing can carry a gift. |
 | [OpenAI](https://developers.openai.com/api/docs/guides/image-generation) | Playground for the Image API. Some models may require organization verification. | Verification appears only when a model or location needs it, and the rest of the playground stays usable. |
 | [Google AI Studio](https://ai.google.dev/gemini-api/docs/google-ai-plans) | Free quota with daily resets, then a paid key. | The remaining allowance and reset time are always visible. Switching to paid credits is an explicit choice. |
 
-The competitor research thread owns the full comparison. This table covers only what shaped the playground.
+The competitor research has the full comparison. This table covers only what shaped the playground.
 
 ## Principles
 
 1. Show the cost, and which credits pay for it, before every run.
 2. Never move from free credits to paid credits without a choice by the person.
 3. Everything on screen maps to a real API request.
-4. A failed run keeps the prompt, inputs and settings.
-5. Limits explain what happened, when it resets and what to do now.
+4. A failed, blocked or cancelled run keeps the prompt, inputs and settings.
+5. A limit explains what happened, when it resets and what to do now.
 
-## Credit policy
+## Layout
 
-### Options
+The playground uses the docs site's shell: the same header, sidebar and rounded page surface, so moving between a model page and the playground keeps everything in place.
 
-| Option | Benefit | Risk |
-| --- | --- | --- |
-| Same free daily limit for everyone | Easy to explain. Low friction. | New accounts can be farmed. Costs grow with sign-ups, not customers. |
-| Own credits from the start, as Black Forest Labs does | Almost no abuse. One balance to understand. | A $10 minimum purchase stands before the first result. |
-| Free daily credits by usage tier | Rewards customers and scales with purchases. | Harder to explain. Gives new visitors nothing unless paired with a trial. |
+| Part | What it holds |
+| --- | --- |
+| Header | Docs navigation, search, help, language, and Playground marked as current. Signed out: Log in and Get an API key. Signed in: Console, project switcher, balance and account |
+| Sidebar | **Playground:** Create, Compare, History, Shared. **Start from:** the six starting points. **Project name:** recent runs in the current project, only when signed in |
+| Surface, left | The input: model, settings, prompt, cost and Run |
+| Surface, right | The result above, and its code below |
 
-### Recommendation (Proposal)
+Run is the only primary button on the page.
 
-Use tier-based daily credits, with a small one-time trial and paid credits for all video.
+| Width | Behavior |
+| --- | --- |
+| 1024 px and up | Full 240 px sidebar. Input beside the result, with code under the result |
+| 768 to 1023 px | The sidebar is a 48 px strip of icons with names for screen readers and on focus. Input beside the result. Code opens in a drawer |
+| Below 768 px | The sidebar opens from the header menu. Input, Result and Code are tabs, and Run stays fixed at the bottom. Dialogs fill the screen |
 
-| Organization | Free playground credits | Most it can cost at list price |
-| --- | --- | --- |
-| New, email verified, no purchase | 10, once | $0.10 in total |
-| Tier 1 | 5 a day | $1.50 per 30 days |
-| Tier 2 | 10 a day | $3.00 per 30 days |
-| Tier 3 | 15 a day | $4.50 per 30 days |
-| Tier 4 | 25 a day | $7.50 per 30 days |
-| Tier 5 | 40 a day | $12.00 per 30 days |
-| Enterprise | Set by contract, with an admin switch | Set by contract |
+## Addresses
 
-Tiers follow [Runway's published usage tiers](https://docs.dev.runwayml.com/usage/tiers/). A credit costs [$0.01](https://docs.dev.runwayml.com/guides/pricing/). Five credits buys five `muse_image` images or one medium `gpt_image_2` image.
+| Page | Address |
+| --- | --- |
+| Start | `/playground` |
+| One model | `/playground/{model}` |
+| Compare, history, everything shared | `/playground/compare`, `/playground/history`, `/playground/shared` |
+| A shared creation | `/share/{id}` |
+| A gift | `/gift/{code}` |
 
-Rules:
+## Credits
 
-- Free credits cover image models only. Video uses the project's paid balance. Five seconds of `gen4.5` costs 60 credits.
-- Daily credits require a purchase in the last 30 days. They reset at 00:00 UTC and do not roll over.
-- The allowance belongs to the organization, so extra projects, keys or members do not add to it.
-- Free credits work only in the playground. They cannot be called by an API key, gifted, transferred or refunded.
-- A run uses one source of credits. If the free allowance cannot cover it, the person chooses paid credits.
-- Credits held for a run return if the run fails on our side. What happens after a moderation rejection must follow Runway's billing rules, which we still need to confirm.
-- Paid playground runs count toward the project's normal concurrency, daily generation and monthly spend limits.
-- Runway [keeps web app and API credits separate](https://help.runwayml.com/hc/en-us/articles/21668552945171-Runway-API-FAQs). Moving a creation between them moves files and settings, never credits.
+The amounts, the 30-day purchase rule and the spending order are in the [product plan](product-plan.md). This file does not repeat the table. How the playground applies it:
 
-The allowance is too small to replace a paid plan, which is the main protection against abuse. Rate limits by device, payment method and organization back it up.
+- Trial and daily credits cover any playground model, image or video, if enough remains for the whole run. They don't work with the API.
+- The header shows trial credits until they are used or expire. After that it shows the **balance**, which is everything the API can spend. The **free allowance** for today is shown separately, beside Run and in the credits panel, with its reset time in local time.
+- Text above Run states the cost in credits and dollars, which credits pay, and what is left afterward.
+- If the free allowance can't cover the whole run, the person chooses to spend their balance. The two are never mixed silently.
+- Free credits can't be called by an API key, gifted, transferred or refunded.
+- Paid playground runs count toward the project's normal concurrency, daily and monthly limits.
+- Refused requests can use credits. We say "Blocked requests can use credits" before the run, promise no refund, and show the actual charge after each refusal.
+
+**Why this can't replace buying credits.** The allowance is small, belongs to the organization, never accumulates and needs a purchase in the last 30 days. More projects, keys or members don't add to it. Rate limits by account, device and payment method back it up.
 
 ## Flows
 
-### 1. First run
+The IDs match the flow map.
 
-1. A visitor can browse starting points, prices and code without an account.
-2. Choosing Generate asks them to sign in and keeps their draft.
-3. The terms modal appears before the first run.
-4. If the model or location requires it, a separate verification step follows.
-5. The run starts and the result opens with its request, code and actions.
+### PLY-1 First try
 
-### 2. Generate
+1. A visitor opens the playground without an account and sees starting points, prices and code. The first one is an image: Gen-4 Image at 5 credits ($0.05), so a new person gets a result quickly and cheaply. Video starting points show their price.
+2. They choose Run. A sign-up dialog opens, says the prompt is saved, and offers Log in for existing accounts. Sign-up links to the terms but doesn't ask anyone to accept them.
+3. They verify their email. The draft is saved to the account, so the same prompt, settings and inputs come back.
+4. The terms open (PLY-2). Accepting them adds 100 trial credits.
+5. The run starts. The finished result offers a second step: edit a sample video with Aleph 2.0, with its price shown.
 
-Choose a starting point or model, add a prompt and inputs, check the price, generate, then review. Task states use the API's own names: pending, throttled, running, succeeded, failed and cancelled. Throttled means the request is waiting for a free slot and is not an error.
+| State | What happens |
+| --- | --- |
+| Sign-up abandoned | The draft stays in this browser. Coming back restores it |
+| Verified on another device | The new device opens the saved draft. The first device says "Email verified. Continue here" and doesn't start a second run |
+| Link expired, wrong address | Send a new link or change the address. The draft stays |
+| Trial already used | Log in to the account that has it, or add credits. The page says why there is no second trial |
+| Video costs more than the trial has left | Show the amount missing, then Add credits or a cheaper starting point |
 
-### 3. Compare
+### PLY-2 Accept terms and rules
 
-Add up to four models to one prompt. Each column keeps its own settings, price, time and state, so one failure does not hide the others. Choose a winner to get its code, or save the choice as a [Model Router](https://docs.dev.runwayml.com/changelog/) config.
+The modal opens **once per person and version, before the first playground run, first key, first purchase or gift claim, whichever comes first.** Someone who already accepted never sees it here. The wording is in `legal.md`.
 
-### 4. Start from Runway
+1. **Platform terms.** A short summary, including "Blocked requests can use credits", links to the full documents, and one unticked box. Agree and run, or Not now.
+2. **Model rules,** once per organization, only for models that have them.
+3. **ID or age check,** only if a rule for the model or location requires it. It is off by default.
+4. The run they asked for starts.
 
-Starting points come from Runway's published recipes, workflows and models. Each one shows its output, price and required inputs. Opening one fills the composer and never starts a run.
+We record the person, organization, version and time. An owner or admin also accepts for the organization. Enterprise members don't see the standard terms, because their contract replaces them. They see who agreed, and accept only the usage rules. Permission to use a real person's face or voice is confirmed on every upload, not here.
 
-### 5. Bring in an existing creation
+| State | What happens |
+| --- | --- |
+| Not now | Back to the draft. Browsing, prices and code still work |
+| Terms changed | The modal opens again with what changed first |
+| Only an admin can accept | Ask an admin. The request shows as sent, approved, declined or expired, and the admin gets an email and a console item |
+| Check needed | Why, what is needed and who runs it, before any personal detail is asked for |
+| Choose location, then a method | Country, then region if a rule depends on it. At least one method without a driver's license, where the law allows |
+| Handed off, verified | A specialist provider does the check. We keep the result, date and rule, never the document or its number |
+| Could not verify, expired, refused, unavailable here | Say what still works, offer another method or model, and support. Only the affected models are blocked |
 
-1. Choose a creation from the Runway app or upload a file.
-2. Create a new developer project or add it to an existing one.
+No screen names a US state as requiring ID, because the legal review found none that does for a developer website. The example wording is "This model requires ID verification".
+
+### PLY-3 Run a task
+
+Choose a model or starting point, add the prompt and inputs, check the cost, run, review, then download, add to a project or share.
+
+| State | What the person sees |
+| --- | --- |
+| Queued | Waiting for a free slot. It is not an error. The API calls this `THROTTLED` or `PENDING` |
+| Running | Elapsed time, progress in words and a bar, the original beside it, Cancel run, and "You can close this page" |
+| Finished | Result, time, credits charged, code, and suggestions that fill in the prompt without running |
+| Cancelled | The actual charge, and Run again |
+| Prompt or input blocked | What to change, the actual charge, and the usage rules |
+| Result blocked | The same, without showing the result |
+| Failed and refunded | The credits returned, the task ID, and Run again |
+| Failed and not refunded | The charge, the task ID, and Contact support |
+| Invalid or oversized input | The limit beside the field, before anything runs |
+| Offline | The task keeps running. The page reconnects and says so |
+| Result link expired | API links last 24 to 48 hours. The saved copy still plays in History, and the API needs a new run |
+
+Aleph 2.0 clips are 2 to 30 seconds, and a charge covers at least 56 credits.
+
+### PLY-4 Turn a run into code
+
+1. Code is visible before the first run and updates with every setting. Tabs: Node.js, Python, cURL, CLI, and More for the other languages. The choice is remembered and matches the docs.
+2. Choose Create API key, then a project and environment.
+3. The key is shown once, with Copy key and an environment variable. Copy code never includes the key.
+4. The note says API calls use purchased, gifted or reward credits, not trial credits.
+
+| State | What happens |
+| --- | --- |
+| Existing key | Pick it by name. Its value is never shown again |
+| No permission to create keys | Ask an admin, with the same four request states |
+| No SDK for the language | Plain HTTP, labeled as such |
+| Code copied | Confirmed in words, and announced to screen readers |
+
+### PLY-5 Free allowance ends
+
+The allowance and reset time are always visible. When it runs out, the prompt and settings stay in place while the person adds credits, and the run continues afterward.
+
+States: some left, not enough for this run, used up, resets soon, trial expired, balance too low, daily or monthly limit reached, adding credits, payment failed, and credits added. A member who can't buy sends a request to a billing admin, which shows as sent, approved, declined or expired. Enterprise shows the contract allowance and never a checkout.
+
+### PLY-6 Import a creation
+
+1. Choose a creation from the Runway app, or upload a file.
+2. Create a new project with it, or add it to an existing one.
 3. Review what comes across: file, prompt, model and settings.
-4. If the original model is not in the API, pick a suggested replacement. Never swap it silently.
-5. Open the draft. Nothing is charged until Generate.
+4. If the model isn't on the API, choose a suggested replacement. It is never swapped silently.
+5. Open it as a draft. Importing is free, and nothing is charged until Run.
 
-The same dialog works in the other direction, from a playground result to a Runway app project. API output URLs [expire within 24 to 48 hours](https://help.runwayml.com/hc/en-us/articles/21668552945171-Runway-API-FAQs), so both directions copy the file.
+A result can go the other way, to a project in the Runway app. Both directions copy the file and settings, never credits.
 
-### 6. Share
+States: accounts not connected, empty library, rights not confirmed, **Enterprise warning** (work leaving an Enterprise workspace may lose its no-training protection, shown before the import), imports turned off by an admin, model not on the API, file expired, copying, partly copied, no permission, and done.
+
+### PLY-7 Share
 
 1. Choose Share on a finished result.
-2. Set access: only people with the link, organization only, or public.
-3. Choose whether to include the prompt and settings. Reference inputs are excluded by default, because they may show real people or private work.
-4. Optionally add a gift.
-5. Copy the link. The owner can change access or turn it off at any time.
+2. Choose who can open it: anyone with the link, or only the organization. Listing it publicly is a separate choice.
+3. Choose whether to include the prompt and settings. Reference inputs are off by default, because they may show real people or private work.
+4. Copy the link. We save a copy of the result, because API links expire within 48 hours, and say so.
 
-Viewers can watch without an account. "Remix in Playground" copies the visible settings into their own draft and uses their own credits.
+Viewers need no account. The page shows "Made with AI", the model name and Report. **Remix** copies the visible settings into the viewer's own draft, and uses their own credits.
 
-### 7. Gift and credit back (Proposal)
+States: link created, organization only, prompt hidden, sharing turned off by the organization, sharing stopped, reported, taken down, and creator's account closed.
 
-1. The sender picks 500, 1,000 or 2,500 credits from their **paid** balance. The credits are held when the link is created.
-2. The first eligible person to claim gets them in their developer project.
-3. Unclaimed credits return to the sender after 30 days. The sender can cancel before a claim.
-4. If the recipient is new to the developer platform and makes a first purchase of $10 or more, the sender earns 200 credits after 14 days.
-5. A sender can earn this ten times a month.
+### PLY-8 Gift credits
 
-Paying the reward at sign-up alone would let one person farm it with extra accounts. Runway's app referral program also [waits for both people to be on a paid plan](https://help.runwayml.com/hc/en-us/articles/45681304402707-How-do-I-use-referral-codes). The sender still sees "Joined" at sign-up, so progress is visible.
+1. The sender chooses an amount from their **purchased** credits, checks it and creates a link. They share the link themselves. The credits are held.
+2. The recipient opens `/gift/{code}`. The page says who sent it, the amount, the claim date, and that the sender may earn credits.
+3. They sign up or log in.
+4. They accept the terms, unless they already have.
+5. They claim. The credits join their balance and work with the API.
+6. The sender sees the reward as pending. It is released after the recipient's first purchase clears.
 
-Self-gifts, shared payment methods and refunded purchases do not earn credit back. Enterprise admins can turn off gifts and public links.
-
-## Terms and verification
-
-The legal review owns the wording and decides when verification is required. The design provides these slots.
-
-**Terms modal.** Shown before the first run and again after a material change. It has a short summary, links to the full documents, one unticked agreement box, and Decline. Declining keeps browsing available. We record the person, organization, document version and time. An owner or admin accepts for the organization. Each member accepts the usage policy.
-
-**Verification.** Off by default. [Runway's terms](https://runway.com/en/terms-of-use) set a minimum age of 13, with a parent's or guardian's permission under 18, and mention no identity check. We recommend against collecting a driver's license unless legal identifies a law or model provider rule that requires it. If one applies:
-
-- Ask for country and state first, and explain why.
-- Offer a method that does not need a license where the law allows.
-- Send the person to a specialist provider. Store the result, date and rule, never the image or license number.
-- Block only the affected models.
-
-## States
-
-| Area | States |
+| Rule | Example in the designs (illustrative) |
 | --- | --- |
-| Access | Signed out, first visit, terms needed, terms updated, terms declined, member waiting for an admin |
-| Verification | Location, method, in progress, verified, could not verify, declined, unavailable in this region |
-| Composer | Empty, starting point loaded, ready, invalid input, uploading, upload failed, model unavailable |
-| Run | Pending, throttled, running, succeeded, failed, cancelled, blocked input, blocked output, offline and reconnecting |
-| Compare | Two to four models, mixed progress, one failed, winner chosen |
-| Credits | Free available, free too low, free used up, paid balance, balance too low, daily generation limit, monthly spend limit, member cannot buy credits |
-| Import | Choose, empty library, new project, existing project, model replacement, copying, partly copied, done, no permission |
-| Share | Private, link created, public, prompt hidden, access off, link removed, blocked by organization |
-| Gift | Offer, held, claimed, expired, cancelled, already claimed, not eligible, joined, credit earned, monthly cap reached |
+| Gift | 500 credits ($5.00) |
+| Claim within 30 days, or it returns to the sender | Sent December 29, 2026, claim by January 28, 2027 |
+| A claimed gift never expires | |
+| Reward | 250 credits, up to 1,000 a month |
+| A reward is labeled promotional and expires after 12 months | "Use by January 5, 2028" |
 
-## Responsive behavior
+Wording: "Can't be exchanged for cash, except where the law requires it." Developers can't gift, because they can't spend the organization's money. Paying the reward at sign-up alone would let one person farm it with extra accounts. Runway's app referral program also [waits for both people to be on a paid plan](https://help.runwayml.com/hc/en-us/articles/45681304402707-How-do-I-use-referral-codes).
 
-- **Desktop, 1024 px and up:** composer, result and request inspector side by side.
-- **Tablet, 768 to 1023 px:** composer and result side by side. The inspector becomes a drawer.
-- **Mobile, below 768 px:** result first, with a prompt bar fixed at the bottom. Settings, code and share open as sheets. Compare becomes a swipeable set with a summary table.
+States: ready to send, held, sent, claimed, cancelled before a claim, unclaimed and returned, already claimed, own gift, existing customer (gets the gift, but no reward is earned), reward pending, released, refund after gifting, monthly cap reached, and gifts turned off by an admin.
 
-Actions never depend on hover. Touch targets are at least 44 px on touch layouts. With reduced motion, results do not autoplay and progress uses text and a static bar. State is always given in words as well as color. Progress is announced politely to screen readers, and errors move focus to the message.
+### PLY-9 Report a shared creation
 
-## Shared page metadata and OG assets
+Report works without an account and asks for a reason: intimate image, copyright, or another violation. The reporter gets a reference. Urgent cases are hidden before review. The result is kept or removed, both sides are told, and the creator can appeal.
 
-| Field | Requirement |
+### PLY-10 Compare models
+
+Choose two to four models for one prompt, see the total cost, run, play results in sync, and keep one. The designs compare three: 60, 79 and 160 credits, 299 in total. Each column has its own settings, price, time and state, so one failure doesn't hide the others. The chosen result leads to its code or a [Model Router](https://docs.dev.runwayml.com/changelog/) config.
+
+States: mixed progress, one model failed, models with different inputs, not enough credits for all, and one kept.
+
+### PLY-11 Manage what I have shared
+
+`/playground/shared` lists every shared creation with who can open it and when it was shared. The person can open it, change what is visible, or stop sharing one or all.
+
+States: none shared, under review, taken down, and shared by a former member.
+
+## Starting points
+
+Each comes from something Runway publishes, shows its result, price and required inputs, and fills in the input without running.
+
+| Starting point | Model or recipe |
 | --- | --- |
-| URL | `/playground/s/{id}`, with a random ID |
-| Title | Creation title, then "Made with Runway Dev". Fall back to the model name. |
-| Description | Model and output type. Include the prompt only if the owner shared it. |
-| Image | 1200 × 630. Creation still, title, model. Safe area of 64 px. |
-| Gift image | Same frame plus the gift amount. Never include the recipient's name. |
-| Video | Muted preview of up to 6 seconds, with the image as a fallback |
-| Indexing | `noindex` for link-only pages. Public pages can be indexed and use `VideoObject` or `ImageObject` data. |
-| Language | Interface text and OG labels are localized. Prompts stay in their original language. |
-| Removed or expired | Generic Runway Dev image. Removed pages return 410. Previews already cached by other services may remain. |
+| Create a still | Gen-4 Image |
+| Swap an object | Aleph 2.0 |
+| Change over time | Aleph 2.0 |
+| Turn text into a shot | Gen-4.5 |
+| Animate a still | Gen-4 Turbo |
+| Localize an ad | Ad Localization recipe |
+
+The stills in the designs are frames from Runway's own Aleph 2.0 demo, used as placeholders.
+
+## Accessibility and motion
+
+- No action depends on hover. On touch layouts, controls that desktop reveals on hover are always visible, pressed states replace hover, and targets are at least 44 px.
+- With reduced motion, results don't autoplay, the spinner is replaced by text and a still bar, and drawers and dialogs appear without sliding.
+- State is given in words as well as color. Progress is announced politely, and errors move focus to the message.
+- Dialogs trap focus and return it to the button that opened them. Escape closes them, except while a payment is processing.
+- Compared results share one play control, and each has its own mute.
+
+## Localization
+
+Launch languages follow the platform: English, Japanese, Korean, French and Brazilian Portuguese. The interface, dates, reset times and link preview labels are translated. Prompts, file names, code and API values stay as written. Prices stay in US dollars, because Runway bills in dollars. Labels can grow by 40% without being cut, so buttons wrap to a second row before text shrinks.
+
+## Shared page metadata and preview images
+
+| Field | Shared creation | Gift |
+| --- | --- | --- |
+| URL | `/share/{id}`, with a random ID | `/gift/{code}` |
+| Title | Creation title, then "Made with Runway Dev" | "You've been sent 500 Runway developer credits" |
+| Description | Model and output type. The prompt only if the owner shared it | Claim date and what credits do |
+| Image | 1200 × 630. Still, title, model and "Made with AI", with 64 px kept clear at the edges | The amount. Never the recipient's name |
+| Video | Muted preview of up to 6 seconds, with the image as a fallback | None |
+| Indexing | `noindex` for link-only pages. Listed pages use `VideoObject` or `ImageObject` | Always `noindex` |
+| Removed or expired | General Runway Dev image. The page returns 410. Previews cached by other services may remain | The same |
 
 ## Measurement
 
-Track the share of new accounts that reach a first result, the time it takes, code copies, first API call after a playground run, free-to-paid conversion, comparison winners, share-to-remix rate, gift claims, and free credit cost per new customer. Do not send prompts or media to analytics.
+Track the share of new accounts that reach a first result, the time it takes, code copies, first API call after a playground run, free-to-paid conversion, comparison choices, share-to-remix rate, gift claims, and free credit cost per new customer. Never send prompts or media to analytics.
 
 ## Open questions
 
-- Legal: the verification rules, whether gifted credits count as stored value, and the referral terms.
-- Runway: what a moderation rejection costs, and how the signed-in playground behaves today.
-- Product: the free amounts, gift sizes and credit back value are starting points to test.
+- **Legal:** whether gifts count as stored value, the reward terms, and which models need a check.
+- **Runway:** when a refused request is refunded, since its own pages differ, and how the signed-in playground behaves today.
+- **Product:** the allowance, gift and reward amounts are illustrative and need testing.
