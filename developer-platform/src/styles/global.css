@@ -5,6 +5,7 @@
 @import "./components.css" layer(components);
 @import "./docs.css" layer(components);
 @import "./console.css" layer(components);
+@import "./ask.css" layer(components);
 
 /* The tokens name these families. The Latin files cover English, French and
    Portuguese. Japanese and Korean fall back to system fonts for now. */
@@ -44,6 +45,11 @@
   /* Korean lines break between words, not inside them. */
   :lang(ko) {
     word-break: keep-all;
+  }
+
+  /* Japanese has no spaces, so the browser finds the phrases. */
+  :lang(ja) {
+    word-break: auto-phrase;
   }
 
   a {

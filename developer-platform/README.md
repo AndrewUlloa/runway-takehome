@@ -42,6 +42,18 @@ Everything. The demo never calls Runway, spends credits or asks for a real key.
 
 A blocked prompt uses credits, as Runway documents. An internal error returns them. The 100 trial credits are a proposal, not a Runway offer. The image costs 5 and the 3 second edit costs 84. Trial credits work only in the playground, so an API call needs a simulated purchase first, as it would on Runway.
 
+## Ask AI
+
+The button in the docs header opens a panel that answers questions about the Quickstart. No model runs and no question leaves the browser. It picks from prepared answers.
+
+| File | What it does |
+| --- | --- |
+| `src/docs/ask.ts` | The answers, built from the Quickstart's own texts, with the words that find each one. Published as `/ask.json` |
+| `src/docs/ask-match.ts` | Picks an answer in the browser, and lists the subjects it must turn down |
+| `src/components/ask/` | The button, the panel and the conversation, which lasts until the tab closes |
+
+From 1200 px the panel sits beside the page and pushes it. From 768 px it is a card over the page, and below that it fills the screen. It is on the English pages only, until its own words are translated.
+
 ## Search, link previews and AI assistants
 
 Everything here is built and tested, but the preview stays hidden. `HIDDEN` in `src/docs/site.ts` keeps the `noindex` tag and the `Disallow` rule, and `vercel.json` sends the same rule as a header. A test fails if they disagree.

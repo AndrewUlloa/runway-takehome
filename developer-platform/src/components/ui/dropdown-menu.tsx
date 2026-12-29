@@ -1,5 +1,6 @@
 import { Menu } from "@base-ui/react/menu";
 import type { VariantProps } from "class-variance-authority";
+import { Check } from "lucide-react";
 import { watchFade } from "../../lib/scroll-fade";
 import {
   COLLISION_PADDING,
@@ -16,14 +17,20 @@ export const DropdownMenuTrigger = Menu.Trigger;
 
 export function DropdownMenuContent({
   align = "end",
+  side,
+  container,
   children,
-}: Pick<Menu.Positioner.Props, "align" | "children">) {
+}: Pick<Menu.Positioner.Props, "align" | "side" | "children"> & {
+  /** Where to put the menu, when that can't be the page itself. */
+  container?: Menu.Portal.Props["container"];
+}) {
   return (
-    <Menu.Portal>
+    <Menu.Portal container={container}>
       <Menu.Positioner
         align={align}
         className={layer}
         collisionPadding={COLLISION_PADDING}
+        side={side}
         sideOffset={6}
       >
         <Menu.Popup className={popup.join(" ")} data-slot="dropdown-menu">
@@ -46,4 +53,45 @@ export const DropdownMenuItem = ({
     data-slot="dropdown-menu-item"
     {...props}
   />
+);
+
+export const DropdownMenuSeparator = () => (
+  <Menu.Separator className="my-1.5 border-border-default border-t" />
+);
+
+interface RadioGroupProps<Value extends string> {
+  label: string;
+  options: readonly { value: Value; label: string; lang?: string }[];
+  value: Value;
+  onChange: (value: Value) => void;
+}
+
+/** A named set of choices, with a tick on the current one. */
+export const DropdownMenuRadioGroup = <Value extends string>({
+  label,
+  options,
+  value,
+  onChange,
+}: RadioGroupProps<Value>) => (
+  <Menu.Group>
+    <Menu.GroupLabel className="px-2 py-1 text-secondary text-text-secondary">
+      {label}
+    </Menu.GroupLabel>
+    <Menu.RadioGroup onValueChange={onChange} value={value}>
+      {options.map((option) => (
+        <Menu.RadioItem
+          className={itemVariants()}
+          data-slot="dropdown-menu-item"
+          key={option.value}
+          lang={option.lang}
+          value={option.value}
+        >
+          <span className="flex-1">{option.label}</span>
+          <Menu.RadioItemIndicator className="flex">
+            <Check aria-hidden size={16} strokeWidth={1.5} />
+          </Menu.RadioItemIndicator>
+        </Menu.RadioItem>
+      ))}
+    </Menu.RadioGroup>
+  </Menu.Group>
 );

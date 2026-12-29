@@ -4,16 +4,30 @@ import { useText, type Words } from "../docs/text";
 import type { Language } from "../sim/code";
 import { CopyButton } from "./CopyButton";
 
+/** Lets a long address wrap before its path, not in the middle of a word. */
+const BreakAfterHost = ({ text }: { text: string }) => {
+  const [host, ...path] = text.split(/(?<=\.com)(?=\/)/);
+  return path.length ? (
+    <>
+      {host}
+      <wbr />
+      {path}
+    </>
+  ) : (
+    text
+  );
+};
+
 export function Code({ code, language }: { code: string; language: Language }) {
   return (
     <pre dir="ltr" translate="no">
       <code>
         {highlight(code, language).map(({ kind, text, at }) =>
           kind === "plain" ? (
-            text
+            <BreakAfterHost key={at} text={text} />
           ) : (
             <span data-token={kind} key={at}>
-              {text}
+              <BreakAfterHost text={text} />
             </span>
           ),
         )}
@@ -26,7 +40,8 @@ interface Props {
   code: string;
   language?: Language;
   title: ReactNode;
-  copyLabel: string;
+  /** Leave out for code nobody needs to copy. */
+  copyLabel?: string;
   /** The visible label on the copy button. */
   copyText?: string;
   /** Copied in place of the code, when the code on screen is shortened. */
@@ -59,16 +74,18 @@ export function CodeBlock({
     <div className="code">
       <div className="code-bar">
         <span className="code-title">{title}</span>
-        <CopyButton
-          autofocus={autofocusCopy}
-          label={copyLabel}
-          onCopied={onCopied}
-          onFailed={onFailed}
-          text={copyValue}
-          words={words}
-        >
-          {copyText}
-        </CopyButton>
+        {copyLabel && (
+          <CopyButton
+            autofocus={autofocusCopy}
+            label={copyLabel}
+            onCopied={onCopied}
+            onFailed={onFailed}
+            text={copyValue}
+            words={words}
+          >
+            {copyText}
+          </CopyButton>
+        )}
       </div>
       <section
         aria-label={lang === "en" ? `${title} code` : String(title)}

@@ -1,3 +1,4 @@
+import { Plus } from "lucide-react";
 import { ROUTES } from "../../docs/links";
 import { localized, useText } from "../../docs/text";
 import { balance } from "../../sim/store";
@@ -28,7 +29,11 @@ function CreditsLink() {
   const { t, to, credits } = useText();
   const state = useDemo();
   return (
-    <ButtonLink className="max-[359px]:px-1.5" href={to(ROUTES.credits)}>
+    <ButtonLink
+      className="max-[359px]:px-1.5 lg:min-h-10 lg:rounded-xl lg:border-control-border-accessible lg:bg-action-secondary lg:px-4"
+      href={to(ROUTES.credits)}
+    >
+      <Plus aria-hidden className="max-lg:hidden" size={16} strokeWidth={1.5} />
       {credits(state ? balance(state).paid : 0)}
       <span className="visually-hidden">{t(", open billing")}</span>
     </ButtonLink>

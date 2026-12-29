@@ -1,0 +1,38 @@
+import { Sparkles } from "lucide-react";
+import { useEffect } from "react";
+import { Button } from "../ui/button";
+import { Tooltip } from "../ui/tooltip";
+import { matchesShortcut, useShortcutLabel } from "./shortcut";
+import { toggle, useAsk } from "./store";
+
+/** Opens and closes the panel. On phones it shows its icon only. */
+export function AskButton() {
+  const { column, sheet } = useAsk();
+  const shortcut = useShortcutLabel();
+
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (!matchesShortcut(event) || event.defaultPrevented) return;
+      event.preventDefault();
+      toggle();
+    };
+    addEventListener("keydown", onKeyDown);
+    return () => removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  return (
+    <Tooltip shortcut={shortcut} text="Ask about this page">
+      <Button
+        aria-label="Ask AI"
+        aria-pressed={column || sheet}
+        id="ask-button"
+        onClick={toggle}
+        size="header"
+        variant="secondary"
+      >
+        <Sparkles aria-hidden size={16} strokeWidth={1.5} />
+        <span className="max-md:hidden">Ask AI</span>
+      </Button>
+    </Tooltip>
+  );
+}

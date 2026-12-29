@@ -1,7 +1,8 @@
 ---
 // The rounded frame that every page sits in. Leave the "sidebar" slot empty for
 // pages without navigation. The phone menu uses the "menu" slot,
-// and "menu-action" for one link in its foot.
+// and "menu-action" for one link in its foot. "header-end" is the last thing in
+// the header, and "panel" is a column beside the page.
 
 import Lockup from "../assets/runway-dev.svg";
 import { LanguageMenu } from "../components/LanguageMenu";
@@ -25,12 +26,14 @@ interface Props {
   navLabel?: string;
   /** Shows the sidebar as icons below 1024 px. */
   rail?: boolean;
+  /** A page behind sign-in. Its account menu takes the footer's place. */
+  console?: boolean;
   /** Fills the window with panes, and has no page padding. */
   workspace?: boolean;
 }
 
 const page = findPage(Astro.url.pathname);
-const { lang = "en", navLabel, rail, workspace } = Astro.props;
+const { lang = "en", navLabel, rail, console, workspace } = Astro.props;
 const t = translator(lang);
 const words = wordsFor(lang);
 const home = localPath(ROUTES.quickstart, lang);
@@ -44,12 +47,13 @@ const hasSidebar = Astro.slots.has("sidebar");
 
 <Base title={title} description={description} lang={lang}>
   <slot name="head" slot="head" />
-  <div class="shell" data-plain={!hasSidebar || undefined} data-rail={rail || undefined} data-workspace={workspace || undefined}>
+  <div class="shell" data-plain={!hasSidebar || undefined} data-rail={rail || undefined} data-console={console || undefined} data-workspace={workspace || undefined}>
     <header class="site-header">
       <a class="brand" href={home} aria-label={t("Runway Dev docs")}>
         <Lockup aria-hidden="true" height={30} width={174} />
       </a>
       <slot name="header" />
+      <slot name="header-end" />
       {hasSidebar && (
         <button
           class={cn(buttonVariants({ size: "icon" }), "menu-button lg:hidden")}
@@ -75,12 +79,15 @@ const hasSidebar = Astro.slots.has("sidebar");
       <div class="surface-edge" data-edge="bottom" aria-hidden="true"></div>
     </div>
 
-    <footer class="site-footer">
+    {!console && (
+      <footer class="site-footer">
         <button class={buttonVariants()} data-slot="button" id="start-over" type="button" data-home={home}>{t("Start the demo over")}</button>
         <a class={buttonVariants()} data-slot="button" href="/llms.txt">llms.txt</a>
         {versions.length > 1 && <LanguageMenu client:load lang={lang} versions={versions} words={words} />}
         <span class="footer-theme"><ThemeSelect client:load words={words} /></span>
-    </footer>
+      </footer>
+    )}
+    <slot name="panel" />
     {hasSidebar && (
       <div class="menu-panel" id="menu" popover="auto" role="dialog" aria-label={t("Menu")} tabindex="-1">
         <nav class="menu-list" aria-label={navLabel}>
@@ -99,7 +106,7 @@ const hasSidebar = Astro.slots.has("sidebar");
 <script>
   import { watchFade } from "../lib/scroll-fade";
   import "./phone-menu";
-  import { STORAGE_KEY } from "../sim/store";
+  import { startOver } from "../sim/start-over";
 
   for (const list of document.querySelectorAll<HTMLElement>(
     ".sidebar, .menu-list, .toc",
@@ -107,13 +114,8 @@ const hasSidebar = Astro.slots.has("sidebar");
     watchFade(list);
   }
 
-  const startOver = document.querySelector<HTMLElement>("#start-over");
-  startOver?.addEventListener("click", () => {
-    try {
-      localStorage.removeItem(STORAGE_KEY);
-    } catch {
-      // Nothing was saved, so there is nothing to clear.
-    }
-    location.assign(startOver.dataset.home ?? "/");
-  });
+  const button = document.querySelector<HTMLElement>("#start-over");
+  button?.addEventListener("click", () =>
+    startOver(button.dataset.home ?? "/"),
+  );
 </script>

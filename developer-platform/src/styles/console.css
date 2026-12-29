@@ -116,12 +116,67 @@ main:has(.auth) {
 
 .console-actions {
   display: flex;
-  gap: var(--space-8);
+  align-items: center;
   margin-inline-start: auto;
 }
 
 .console-actions [data-slot="button"] {
   font-variant-numeric: tabular-nums;
+}
+
+/* Pages inside the console have no footer, so the surface closes at the gutter
+   and the account sits at the foot of the side navigation. */
+.shell[data-console] {
+  padding-block-end: var(--gutter);
+}
+
+/* The page's own padding starts at the frame, not below its corners. */
+.shell[data-console] main {
+  margin-block: calc(var(--radius-3xl) * -1);
+}
+
+@media (width >= 768px) {
+  .shell[data-console] .sidebar {
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - var(--header) - var(--gutter));
+    padding-block-end: 0;
+  }
+}
+
+.nav-foot {
+  margin-block-start: auto;
+}
+
+.nav-foot button.nav-item {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .nav-foot button.nav-item:hover {
+    background: var(--color-bg-hover);
+  }
+}
+
+@media (width >= 1024px) {
+  .shell[data-console] {
+    --side-width: 264px;
+    grid-template-columns: var(--side-width) minmax(0, 1fr);
+  }
+
+  /* The project name lines up with the page below it. */
+  .shell[data-console] .brand {
+    width: 241px;
+  }
+
+  .console-actions astro-island [data-slot="button"] {
+    margin-inline-start: var(--space-12);
+  }
 }
 
 .nav-heading {
@@ -157,7 +212,6 @@ main:has(.auth) {
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--space-section-gap);
-  max-width: 1120px;
   padding: var(--space-page-block) var(--space-gutter);
 }
 
@@ -170,6 +224,7 @@ main:has(.auth) {
 }
 
 .console-head > div {
+  flex: 1 1 18rem;
   display: grid;
   gap: var(--space-4);
 }
@@ -200,6 +255,30 @@ main:has(.auth) {
   gap: var(--space-8);
 }
 
+/* A message across the top of the page, up to the rounded frame. */
+.notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: calc(var(--space-page-block) * -1) calc(var(--space-gutter) * -1) 0;
+  padding: var(--space-12) var(--space-gutter);
+  outline-offset: -4px;
+  background: var(--color-bg-success-subtle);
+}
+
+.notice > svg {
+  flex: none;
+  align-self: start;
+  margin-block-start: 3px;
+  color: var(--color-text-success);
+}
+
+.notice > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .keys {
   width: 100%;
   border-collapse: collapse;
@@ -208,35 +287,73 @@ main:has(.auth) {
 }
 
 .keys :is(th, td) {
-  padding: var(--space-12) var(--space-16) var(--space-12) 0;
+  padding: 0 var(--space-16) 0 0;
   border-block-end: 1px solid var(--color-border-default);
   font-weight: var(--font-weight-normal);
   text-align: start;
 }
 
 .keys thead th {
+  width: 148px;
+  height: 40px;
   color: var(--color-text-secondary);
   font-size: var(--text-secondary);
 }
 
-.keys tbody th {
+.keys thead th:first-child {
+  width: auto;
+}
+
+.keys thead th:last-child {
+  width: 32px;
+}
+
+.keys tbody :is(th, td) {
+  height: 64px;
+}
+
+.keys :is(small, .key-id) {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+}
+
+.key-name {
   font-weight: var(--font-weight-medium);
   overflow-wrap: anywhere;
 }
 
 .keys code {
-  color: var(--color-text-secondary);
   font-family: var(--font-mono);
-  font-size: var(--text-secondary);
 }
 
-.keys td:last-child {
-  padding-inline-end: 0;
-  text-align: end;
+.keys [data-tone="warning"] small {
+  color: var(--color-text-warning);
+}
 
-  /* Lines up the words, not the edge of the borderless button. */
-  [data-slot="button"] {
-    margin-inline-end: -13px;
+.keys [data-tone="danger"] small {
+  color: var(--color-text-danger);
+}
+
+.keys :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+/* The environment has its own column only where there is room. */
+@media (width >= 1024px) {
+  .key-id > span {
+    display: none;
+  }
+}
+
+@media (768px <= width < 1024px) {
+  .keys :is([data-wide], [data-cell="where"]) {
+    display: none;
+  }
+
+  .key-id > span {
+    margin-inline-end: var(--space-4);
   }
 }
 
@@ -370,9 +487,20 @@ main:has(.auth) {
     justify-content: start;
   }
 
-  /* Each key becomes a card with its own labels. */
+  .notice {
+    flex-wrap: wrap;
+  }
+
+  .notice > [data-slot="button"] {
+    width: 100%;
+    min-height: var(--size-control-l);
+    margin-block-start: var(--space-4);
+    border-radius: var(--radius-xl);
+  }
+
+  /* Each key becomes three short lines, with its menu at the end. */
   .keys,
-  .keys :is(tbody, tr, th, td) {
+  .keys tbody {
     display: block;
   }
 
@@ -381,24 +509,66 @@ main:has(.auth) {
   }
 
   .keys tr {
-    padding-block: var(--space-12);
+    display: grid;
+    grid-template:
+      "name status more" auto
+      "where id more" auto
+      "used expires more" auto / minmax(0, 1fr) auto auto;
+    gap: var(--space-4) var(--space-8);
+    align-items: center;
+    padding-block: 14px;
     border-block-end: 1px solid var(--color-border-default);
   }
 
-  .keys :is(tbody th, td) {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--space-16);
-    padding: var(--space-4) 0;
+  .keys tbody :is(th, td) {
+    height: auto;
+    padding: 0;
     border: 0;
   }
 
-  .keys td[data-label]::before {
-    content: attr(data-label);
-    color: var(--color-text-secondary);
+  .keys tbody th {
+    display: contents;
   }
 
-  .keys td:last-child {
-    justify-content: end;
+  .key-name {
+    grid-area: name;
+  }
+
+  .key-id {
+    grid-area: id;
+  }
+
+  .key-id > span {
+    display: none;
+  }
+
+  .keys :is(.key-id, [data-cell="status"], [data-cell="expires"]) {
+    justify-self: end;
+    text-align: end;
+  }
+
+  .keys [data-cell="where"] {
+    grid-area: where;
+    color: var(--color-text-secondary);
+    font-size: var(--text-secondary);
+  }
+
+  .keys [data-cell="status"] {
+    grid-area: status;
+  }
+
+  .keys [data-cell="used"] {
+    grid-area: used;
+  }
+
+  .keys [data-cell="expires"] {
+    grid-area: expires;
+  }
+
+  /* Lines up the dots with the page edge. A disabled key keeps the space. */
+  .keys [data-cell="more"] {
+    grid-area: more;
+    width: 32px;
+    margin-inline-end: calc(var(--space-8) * -1);
   }
 }
