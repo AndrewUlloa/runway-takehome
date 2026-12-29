@@ -140,6 +140,7 @@ This is the only table of free credit amounts. Other files link here.
 - The first preset is an image, so a new person sees a result quickly. Video presets show their price.
 - The allowance is spent before other credits, and the run button says which will be used.
 - When it runs out, the prompt and settings stay in place while the person adds credits.
+- Runs paid from the allowance don't count toward a project's spend cap, and still work when the cap is reached (Proposed). A cap protects the balance, so purchased, gifted and reward credits all count toward it. Free runs still count toward the daily generation limit.
 
 **Two numbers, not four.** The console shows a **balance**, which is everything the API can spend, and the playground shows its **free allowance** separately. Opening the balance lists each kind.
 
