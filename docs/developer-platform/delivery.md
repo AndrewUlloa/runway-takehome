@@ -300,10 +300,12 @@ The flow review has checked every written spec. 34 of 62 flows pass, up from 17 
 | Two permission tables disagree | Product's table is the only one | API console |
 | The console's screen list omits flows it owns | Draw ACC-1, ACC-2, PRJ-1 and BIL-1 first, then the rest by release | API console |
 
+Every surface uses one sample customer: Northlight, with Maya Chen as the owner. The emails already use it in five languages, so the playground changes from Northbound Studio and Dana Reyes.
+
 Final drawing waits on the screens these touch.
 The R0 design tokens (PR 8) passed accessibility review on December 29, 2026, after five requested changes. Detailed accessibility results are in that thread's `accessibility.md`.
 
-The visual review has checked the card and OG samples for execution only, because Andrew hasn't chosen a direction yet. All 16 OG images, 5 long-title tests and 10 of 11 cards passed. `console-card.jpg` failed and is being fixed. The video loop is not reviewed.
+Andrew approved the card art direction, and `console-card.jpg` passes after a fix. The full art set is in PR 13, and its results are below.
 
 KEY-1, BIL-1, ACC-1 and ACC-2 were submitted for review in dark on December 29, 2026, as 38 images in the project's `console/screens` folder. Every submitted state is at 390, and each flow's default is at 390, 768 and 1440. They can't pass until the light set and the remaining tablet and desktop states are supplied. The first accessibility review found no contrast failures in the sampled text. Before the demo, the console needs copied and copy failed states, creating and payment processing states, the date picker, and short-screen behavior. The current sidebar item needs a clearer marker, and ACC-2 has no page for choosing a new password. The API console thread owns these. The first visual review failed all four flows, mostly on shared component values such as corner radius, dialog size and header alignment, so a few component fixes should clear most findings. The design system thread is settling five shared values that the docs and console draw differently.
 
@@ -311,15 +313,17 @@ The flow review failed all four designs too. ACC-1 shows a 6-digit code form but
 
 PLY-1 to PLY-4 were submitted for review in dark at 390, 768 and 1440 on December 29, 2026, as 28 images in the project's `playground/screens` folder. They can't pass until the light set is supplied. The flow review failed all four. PLY-1 and PLY-3 miss some states, PLY-3 also shows a wrong top-up amount and sends a refund to the wrong place, and all four need the signed-in menu fixed and the concept label added. The terms wording in PLY-2 is right. The visual review failed all four at every size, with 12 mostly small, shared findings. Layout and prices pass. The accessibility review found no contrast failures in sampled text and fields. It still needs light versions, phone and tablet states, stronger selected states on two controls, a fix to the tablet icon strip, and focus and announcement notes. The playground thread owns the fixes.
 
-The flow review checked all 93 emails at `74f1ae7`. They pass for 30 of the 42 flows that send email. They fail for ACC-3, ACC-4, ACC-6, DOC-8, PLY-8, USE-4, LIM-1, LIM-3, BIL-3, BIL-4, POL-3 and INT-2. Only BIL-4 is in R1, and its problem, no opt-out for a Developer who opted in, starts with R3. The emails also need the concept label wherever they are shown. The accessibility review failed all 93, because they share one template whose content runs off the side when text is enlarged to 200%. One CSS change fixed every case in the reviewer's test. Contrast, headings, language tags and plain text versions pass. Screen readers and real email clients are not checked. The emails thread owns the fixes.
+The flow review checked all 93 emails at `74f1ae7`. They pass for 30 of the 42 flows that send email. They fail for ACC-3, ACC-4, ACC-6, DOC-8, PLY-8, USE-4, LIM-1, LIM-3, BIL-3, BIL-4, POL-3 and INT-2. Only BIL-4 is in R1, and its problem, no opt-out for a Developer who opted in, starts with R3. The emails also need the concept label wherever they are shown. The accessibility review failed all 93, because they share one template whose content runs off the side when text is enlarged to 200%. One CSS change fixed every case in the reviewer's test. Contrast, headings, language tags and plain text versions pass. Screen readers and real email clients are not checked. The visual review passed ACC-1a and ACC-2a and failed the other 91 at both sizes. 88 share one wrong row line color. 12 show text in braces, and six of those wait on facts from Runway. In the emails Paper file, the cover, order and spacing pass and the artboard names fail. The emails thread owns the fixes.
 
-The shared Components page and the Brand guidelines file pass visual review, except the Imagery page, which waits for final art.
+In the card and social art, 174 page cards, 239 page images and 13 share samples pass visual review. `gift-card.jpg` fails on size, and all 8 loops fail on uneven motion at the repeat.
+
+The shared Components page and the Brand guidelines file pass visual review, including the Imagery page.
 
 Paper file checks: the design system file passes F1 to F4. The docs, console, playground and emails files are not reviewed yet.
 
 | Release | Visual | Flow | Accessibility |
 | --- | --- | --- | --- |
-| R1 | DOC-1 failed at all sizes, 7 findings. KEY-1, BIL-1, ACC-1 and ACC-2 failed at all sizes in dark, first set of screens. PLY-1 to PLY-4 failed at all sizes in dark, 12 findings. Card and OG samples passed except 1 | DOC-1 failed at all sizes, 4 major findings (S1 to S4). KEY-1, BIL-1, ACC-1 and ACC-2 failed, findings T1 to T6. PLY-1 to PLY-4 failed, findings P1 to P12. 18 of 21 specs pass | DOC-1 in review, findings A to H open. KEY-1, BIL-1, ACC-1 and ACC-2 in review on the first set of screens, not passed. PLY-1 to PLY-4 in review, not passed, findings PLY-A to PLY-I and three flow findings open |
+| R1 | DOC-1 failed at all sizes, 7 findings. KEY-1, BIL-1, ACC-1 and ACC-2 failed at all sizes in dark, first set of screens. PLY-1 to PLY-4 failed at all sizes in dark, 12 findings. Cards and page images pass, `gift-card.jpg` and the 8 loops failed | DOC-1 failed at all sizes, 4 major findings (S1 to S4). KEY-1, BIL-1, ACC-1 and ACC-2 failed, findings T1 to T6. PLY-1 to PLY-4 failed, findings P1 to P12. 18 of 21 specs pass | DOC-1 in review, findings A to H open. KEY-1, BIL-1, ACC-1 and ACC-2 in review on the first set of screens, not passed. PLY-1 to PLY-4 in review, not passed, findings PLY-A to PLY-I and three flow findings open |
 | R2 | Not started | Specs failed | Not started |
 | R3 | Not started | Specs failed | Not started |
 | R4 | Not started | Specs failed | Not started |
