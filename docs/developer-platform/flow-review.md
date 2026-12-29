@@ -6,7 +6,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 | Read | Version |
 | --- | --- |
-| Product plan, information architecture, flow map | `4af162e`, rechecked at `8810eb8` |
+| Product plan, information architecture, flow map | `4af162e`, rechecked at `f4dae8a` |
 | Delivery plan | `e9409e7`, rechecked at `42c9200` |
 | Console spec | `fd37f3c`, rechecked at `266d6e4` |
 | Playground spec | `fd0bdb3`, rechecked at `a48bbda` |
@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: 34 of 62 flows pass, 28 fail. Emails: all 41 flows that send one pass. Designs: nine flows reviewed (DOC-1, ACC-1, ACC-2, KEY-1, BIL-1, PLY-1 to PLY-4), and all nine fail.** The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, ACC-2, ACC-9 and KEY-4 still fail.
+**Specs: 32 of 62 flows pass, 30 fail. Emails: 39 of the 41 flows that send one pass, 2 fail. Designs: nine flows reviewed (DOC-1, ACC-1, ACC-2, KEY-1, BIL-1, PLY-1 to PLY-4), and all nine fail.** The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, ACC-2, ACC-9 and KEY-4 still fail.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -56,6 +56,7 @@ A spec pass only means the flow is ready to draw. It passes the full review when
 | R29 | Major | The reward email contradicts the reward | Email PLY-8f says to use rewards "in the playground" by April 9, about three months. Product says rewards work with the API and last 12 months. The amounts also differ: 500 with 5,000 a month, against 250 with 1,000 a month in the playground | Email follows product, and both use one sample amount | Emails, playground |
 | R30 | Minor | Code tabs are in different orders | Playground: Node.js, Python, cURL, CLI. The docs plan puts the command line first, and the playground says it matches the docs | One order in both | Playground, content |
 | R31 | Minor | The terms button has different wording | Playground: "Agree and run". Legal T2 asks for "Agree and continue", repeating the checkbox | Use legal's | Playground |
+| R32 | Major | The playground plan lacks new sharing and report states | Product added them at `f4dae8a`, both R3. The playground plan at `a48bbda` has no copyright takedown or counter-notice in PLY-7, and no declined report or second review in PLY-9 | Add them to the plan | Playground |
 | R23 | Minor | The state matrix omits events that have emails | No row for project cap, key cap, webhook paused, outage, changed terms, overdue invoice or gift | Add the rows | Delivery |
 
 ### Recheck status
@@ -69,6 +70,7 @@ The findings above are kept as first reported. A finding closes only when every 
 | R26 | Product decided: every R1 to R3 state is drawn. For R4, console draws the main path and specifies the other states in words | Console |
 | R27 | Product decided: Runway disables a key at once only when it confirms the full key is public. Otherwise the person chooses | Console: add the already disabled version. Emails are done: KEY-4a for a confirmed leak, KEY-4c for a possible one |
 | R28, R30, R31 | Closed at playground `a48bbda`. The new screens match | |
+| R32 | Open | Playground |
 | R29 | Closed at emails `74f1ae7`. PLY-8f now says API too, 12 months, and 250 of 1,000. Two other gift emails still say playground (M5) | |
 
 ## Flow results
@@ -82,7 +84,8 @@ This table is the spec result. Designs are in the next section.
 | DOC-1 to DOC-8 | Pass | |
 | PLY-1 to PLY-4 | Pass | |
 | PLY-5 | Pass | |
-| PLY-6 to PLY-11 | Pass | |
+| PLY-6, PLY-8, PLY-10, PLY-11 | Pass | |
+| PLY-7, PLY-9 | Fail | R32 |
 | PRJ-1 | Pass | |
 | PRJ-2, PRJ-3 | Fail | R26 |
 | KEY-1, KEY-3, KEY-5, KEY-7 | Pass | |
@@ -184,7 +187,7 @@ The member and admin-request states are in R3, so they don't count against R1. S
 
 ### Emails
 
-**All 41 flows pass at `79bfae3`, December 29, 2026.** There are now 104 emails, and nine have a second version for Developers who opted in. I built them from source, read every change and new email in English, and compared the numbers and blanks in the other four languages. Every HTML file carries the concept label below the email.
+**39 flows pass and 2 fail at `79bfae3`, December 29, 2026.** All 41 passed until product added states to PLY-7 and PLY-9 (M22). There are now 104 emails, and nine have a second version for Developers who opted in. I built them from source, read every change and new email in English, and compared the numbers and blanks in the other four languages. Every HTML file carries the concept label below the email.
 
 | Finding | Status at `79bfae3` |
 | --- | --- |
@@ -192,7 +195,7 @@ The member and admin-request states are in R3, so they don't count against R1. S
 | M15 | Open, minor. The report that keeps a creation is written (PLY-9c). Four versions are listed in `emails.md` as still to write: a request for terms or access, unusual use of a key, an unused key, and an incident that changes or ends |
 | M20 | New, minor. The versions for opted-in Developers still tell them to add credits, update the card or raise the cap, which a Developer can't do. Say who can, or point to asking for credits (ACC-8). Needed by R3 |
 | M21 | New, minor. PLY-2a and PLY-2b now name Seedance 2.0 as needing an identity or age check. The legal file found no published rule per model. Use "this model", or mark it as an example |
-| M22 | New, minor, for product. Three emails lead to steps that the flow map doesn't list: a counter-notice (PLY-7b), asking for another review of a report (PLY-9c), and the result of appealing a removed creation (POL-3j to POL-3l) |
+| M22 | Major, R3. Product added the counter-notice, second review and creation appeal to the flow map at `f4dae8a`. Three emails it now lists aren't written: counter-notice received, counter-notice result (PLY-7), and the result of a second review (PLY-9). Creation appeals are covered by POL-3j to POL-3l |
 
 A pass covers the wording. The screens that the new emails open still have to be drawn and reviewed with their flows.
 
