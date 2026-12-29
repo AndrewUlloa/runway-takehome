@@ -34,7 +34,8 @@ interface Props {
   flush?: boolean;
 }
 
-/** Small screens get a menu, because six tabs don't fit. */
+/** Small screens get a menu, because six tabs don't fit. On a docs page every
+ * language is in the HTML, so search and assistants can read the hidden ones. */
 export function LanguagePanel({ code, flush }: Props) {
   const language = useLanguage();
   const selected = LANGUAGES.find(({ id }) => id === language);
@@ -72,7 +73,12 @@ export function LanguagePanel({ code, flush }: Props) {
         </div>
       </div>
       {LANGUAGES.map(({ id }) => (
-        <Tabs.Panel className="code-panel" key={id} value={id}>
+        <Tabs.Panel
+          className="code-panel"
+          keepMounted={!flush}
+          key={id}
+          value={id}
+        >
           <Code code={code(id)} language={id} />
         </Tabs.Panel>
       ))}

@@ -1,7 +1,7 @@
 import type { APIRoute } from "astro";
-import { MARKDOWN } from "../../docs/quickstart";
+import { skill } from "../../../../docs/discovery";
 
 export const GET: APIRoute = () =>
-  new Response(MARKDOWN, {
+  new Response(skill(), {
     headers: { "Content-Type": "text/markdown; charset=utf-8" },
   });

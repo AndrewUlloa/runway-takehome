@@ -14,7 +14,6 @@ const SITE_NAV = ["Models", "API reference", "Releases"];
 ---
 
 <Shell {...Astro.props} navLabel="Docs">
-  <link slot="head" rel="alternate" type="text/markdown" href={`${ROUTES.quickstart}.md`}>
   <Fragment slot="header">
     <nav class="site-nav" aria-label="Site">
       <a href={ROUTES.quickstart} aria-current="true">Docs</a>

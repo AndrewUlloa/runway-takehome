@@ -15,6 +15,8 @@ import Toc from "../../components/docs/Toc.astro";
 import { buttonVariants } from "../../components/ui/button-variants";
 import { ROUTES } from "../../docs/links";
 import {
+  DESCRIPTION,
+  DETAILS,
   HEADINGS,
   MARKDOWN,
   SUMMARY,
@@ -42,7 +44,7 @@ const NEXT = [
 ];
 ---
 
-<Docs title={`${TITLE} · Runway Dev concept`} description={SUMMARY}>
+<Docs title={`${TITLE} · Runway Dev concept`} description={DESCRIPTION}>
   <div class="page">
     <article class="article">
       <nav class="breadcrumbs" aria-label="Breadcrumbs">
@@ -119,6 +121,20 @@ const NEXT = [
       </section>
 
       <section>
+        <h2 id="request-details">Request details</h2>
+        <dl class="rows">
+          {
+            DETAILS.map(({ label, value }) => (
+              <div>
+                <dt>{label}</dt>
+                <dd>{value.split("`").map((text, index) => (index % 2 ? <code>{text}</code> : text))}</dd>
+              </div>
+            ))
+          }
+        </dl>
+      </section>
+
+      <section>
         <h2 id="get-the-clip">Get the clip</h2>
         <p><ByLanguage client:load part="clip" /></p>
         <figure class="result">
@@ -151,25 +167,25 @@ const NEXT = [
         <h2 id="if-it-fails">If it fails</h2>
         <dl class="rows">
           <div>
-            <dt>401 Unauthorized</dt>
+            <dt id="error-401">401 Unauthorized</dt>
             <dd>
               The key is missing, mistyped or disabled, or the account is suspended.
               Check <code>RUNWAYML_API_SECRET</code>, then your account.
             </dd>
           </div>
           <div>
-            <dt>Not enough credits</dt>
+            <dt id="error-credits">Not enough credits</dt>
             <dd><a href={ROUTES.credits}>Add credits</a>, then send the request again.</dd>
           </div>
           <div>
-            <dt>Task throttled</dt>
+            <dt id="error-throttled">Task throttled</dt>
             <dd>
-              You are at your limit. The task starts when a slot opens, so there is nothing to
-              resend.
+              You are at your limit, so the task's status is <code>THROTTLED</code>. It starts when a
+              slot opens, so there is nothing to resend.
             </dd>
           </div>
           <div>
-            <dt>Task failed</dt>
+            <dt id="error-failed">Task failed</dt>
             <dd>
               <ByLanguage client:load part="fail" /> Look it up in Task failures. Blocked requests can
               use credits.

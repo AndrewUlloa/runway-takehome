@@ -65,6 +65,7 @@ const hasSidebar = Astro.slots.has("sidebar");
       </p>
       <div class="footer-actions">
         <button class={buttonVariants()} data-slot="button" id="start-over" type="button">Start the demo over</button>
+        <a class={buttonVariants()} data-slot="button" href="/llms.txt">llms.txt</a>
         <ThemeSelect client:load />
       </div>
     </footer>

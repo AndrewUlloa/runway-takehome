@@ -31,9 +31,39 @@ Everything. The demo never calls Runway, spends credits or asks for a real key.
 
 A blocked prompt uses credits, as Runway documents. An internal error returns them. The 100 trial credits are a proposal, not a Runway offer. The image costs 5 and the 3 second edit costs 84. Trial credits work only in the playground, so an API call needs a simulated purchase first, as it would on Runway.
 
+## Search, link previews and AI assistants
+
+Everything here is built and tested, but the preview stays hidden. `HIDDEN` in `src/docs/site.ts` keeps the `noindex` tag and the `Disallow` rule, and `vercel.json` sends the same rule as a header. A test fails if they disagree.
+
+| What | Where |
+| --- | --- |
+| List of public pages, their link images and their Markdown | `src/docs/pages.ts`. A test fails if a page is missing |
+| Title, canonical address, link preview tags and structured data | `src/components/Head.astro` |
+| `llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, `openapi.json`, API catalog and agent skill | `src/docs/discovery.ts` |
+| Markdown when an assistant asks for it | `middleware.ts`, which runs on Vercel but not in `pnpm dev` |
+| A page as Markdown | Its address plus `.md`. The copy button on the quickstart uses the same text |
+
+**Link images and videos** go in `public/og/`, named like `guides-quickstart-og-en.jpg`. Rendered files come from `imagery/`. A page gets its `og:video` tags when the matching `.mp4` is there, and the build stops if its image is missing. The tags support English, Japanese, Korean, French and Brazilian Portuguese: pass `lang` to `Base.astro` and add that language's files. No translated pages exist yet, so only English files are here.
+
+### Cloudflare agent readiness
+
+Compared on 29 December 2026 with [Cloudflare's checks](https://blog.cloudflare.com/agent-readiness/) and [its scanner's guide](https://isitagentready.com/llms-full.txt). The scanner itself has not run, because the preview is behind a login.
+
+| Check | State |
+| --- | --- |
+| `robots.txt` and sitemap | Built |
+| AI crawler rules and content signals | Built. All say no while hidden, and yes at launch |
+| `Link` headers | Built |
+| Markdown on request | Built, including the home address |
+| API catalog and agent skills | Built |
+| MCP server card, WebMCP | Not built. The demo has no MCP server or tools |
+| Sign-in discovery, bot identity, commerce | Not needed for docs |
+
+**To launch:** set `HIDDEN` to `false`, remove `X-Robots-Tag` from `vercel.json`, change `SITE` and `site` in `astro.config.mjs` to the final address, and turn off the Vercel login. Then run the scanner. Allowing AI training is a choice for Runway's legal team.
+
 ## Rules for every page
 
-- Use `src/layouts/Base.astro`. It adds the independent concept label, `noindex` and the skip link.
+- Use `src/layouts/Base.astro`. It adds the independent concept label, `noindex` and the skip link. Add the page to `src/docs/pages.ts`.
 - Never add a field that accepts a real key, payment, ID or account details.
 - Don't publish the demo to a public URL without Andrew's approval, or use a domain containing "runway".
 

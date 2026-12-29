@@ -1,24 +1,25 @@
 ---
 import "../styles/global.css";
+import Head from "../components/Head.astro";
+import type { Lang } from "../docs/pages";
 
 interface Props {
   title: string;
   description: string;
+  lang?: Lang;
   /** Turn this off only when the layout carries the label itself. */
   note?: boolean;
 }
 
-const { title, description, note = true } = Astro.props;
+const { title, description, lang = "en", note = true } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en" dir="ltr" data-theme="dark">
+<html lang={lang === "pt-br" ? "pt-BR" : lang} dir="ltr" data-theme="dark">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="robots" content="noindex, nofollow">
-    <meta name="description" content={description}>
-    <title>{title}</title>
+    <Head title={title} description={description} lang={lang} />
     <slot name="head" />
     <script is:inline>
       try {

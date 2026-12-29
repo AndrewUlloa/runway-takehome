@@ -1,0 +1,258 @@
+// The files that crawlers and coding agents look for.
+
+import { createHash } from "node:crypto";
+import { codeFor } from "../sim/code";
+import { QUICKSTART } from "../sim/presets";
+import {
+  API_BASE_URL,
+  API_VERSION,
+  MAX_PROMPT_LENGTH,
+  MAX_SEED,
+  MODELS,
+} from "../sim/request";
+import { ROUTES } from "./links";
+import { fence, link } from "./markdown";
+import { PAGES } from "./pages";
+import { BY_LANGUAGE, SAVE_KEY } from "./setup";
+import { absolute, HIDDEN, NOTICE, OFFICIAL_DOCS } from "./site";
+
+const model = MODELS["gen4.5"];
+
+/** Crawlers for ChatGPT, Claude and Gemini. Naming them shows the choice was
+ * made on purpose. */
+export const AI_CRAWLERS = [
+  "OAI-SearchBot",
+  "ChatGPT-User",
+  "GPTBot",
+  "Claude-SearchBot",
+  "Claude-User",
+  "ClaudeBot",
+  "Google-Extended",
+];
+
+/** One group for everyone, because a crawler with its own group ignores "*". */
+export function robots(hidden = HIDDEN) {
+  const choice = hidden ? "no" : "yes";
+  return `${["*", ...AI_CRAWLERS].map((name) => `User-agent: ${name}`).join("\n")}
+Content-Signal: search=${choice}, ai-input=${choice}, ai-train=${choice}
+${hidden ? "Disallow" : "Allow"}: /
+
+Sitemap: ${absolute("/sitemap.xml")}
+`;
+}
+
+export const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${PAGES.map(
+  ({ path, updated }) =>
+    `  <url><loc>${absolute(path)}</loc><lastmod>${updated}</lastmod></url>`,
+).join("\n")}
+</urlset>
+`;
+
+const entry = (path: string) => {
+  const page = PAGES.find((item) => item.path === path);
+  if (!page) throw new Error(`No page at ${path}`);
+  return `- ${link(page.title, `${path}.md`)}: ${page.summary}`;
+};
+
+export const llms = () => `# Runway Dev concept
+
+> ${NOTICE} It shows how a developer makes a first call to the Runway API.
+
+Runway's official docs are at ${OFFICIAL_DOCS}. Use them for anything this demo does not cover.
+
+Rules for the API:
+
+- Send \`X-Runway-Version: ${API_VERSION}\` with every HTTP request.
+- Creating a generation returns a task ID, not a file. Read \`GET /v1/tasks/{id}\` no more than once every five seconds.
+- Official SDKs exist for Python and Node.js only. There is also an official command line tool.
+- An API key works only after the account has paid credits.
+
+## Start
+
+${entry(ROUTES.quickstart)}
+${entry(ROUTES.playground)}
+
+## Set up
+
+${entry(ROUTES.signUp)}
+${entry(ROUTES.credits)}
+${entry(ROUTES.keys)}
+
+## Reference
+
+- ${link("OpenAPI", "/openapi.json")}: the two operations the quickstart uses
+- ${link("Agent skill", "/.well-known/agent-skills/make-a-first-video/SKILL.md")}: steps for a coding agent to make a first video
+
+## Optional
+
+- ${link("All pages in one file", "/llms-full.txt")}
+`;
+
+export const llmsFull = () => PAGES.map(({ markdown }) => markdown).join("\n");
+
+const id = { type: "string", format: "uuid" };
+const taskStates = [
+  "PENDING",
+  "THROTTLED",
+  "RUNNING",
+  "SUCCEEDED",
+  "FAILED",
+  "CANCELLED",
+];
+const version = {
+  name: "X-Runway-Version",
+  in: "header",
+  required: true,
+  schema: { type: "string", const: API_VERSION },
+};
+const json = (description: string, properties: object, required: string[]) => ({
+  description,
+  content: {
+    "application/json": { schema: { type: "object", properties, required } },
+  },
+});
+const unauthorized = {
+  description: "The key is missing, mistyped or disabled.",
+};
+
+/** Only what the quickstart uses, in our own words. */
+export const openapi = () => ({
+  openapi: "3.1.0",
+  info: {
+    title: "Runway API, first call only",
+    version: API_VERSION,
+    description: `${NOTICE} This describes two operations. Runway publishes the full file at ${OFFICIAL_DOCS}/openapi.json.`,
+  },
+  servers: [{ url: API_BASE_URL }],
+  security: [{ key: [] }],
+  paths: {
+    [`/v1/${model.endpoint}`]: {
+      post: {
+        operationId: "createTextToVideo",
+        summary: "Start a video from a text prompt",
+        parameters: [version],
+        requestBody: {
+          required: true,
+          content: {
+            "application/json": {
+              schema: {
+                type: "object",
+                required: ["model", "promptText", "ratio", "duration"],
+                properties: {
+                  model: { const: "gen4.5" },
+                  promptText: {
+                    type: "string",
+                    minLength: 1,
+                    maxLength: MAX_PROMPT_LENGTH,
+                  },
+                  ratio: { enum: model.ratios },
+                  duration: {
+                    type: "integer",
+                    minimum: model.minSeconds,
+                    maximum: model.maxSeconds,
+                  },
+                  seed: { type: "integer", minimum: 0, maximum: MAX_SEED },
+                },
+              },
+              example: QUICKSTART.request,
+            },
+          },
+        },
+        responses: {
+          200: json("The task was created.", { id }, ["id"]),
+          401: unauthorized,
+        },
+      },
+    },
+    "/v1/tasks/{id}": {
+      get: {
+        operationId: "getTask",
+        summary: "Read a task, at most once every five seconds",
+        parameters: [
+          { name: "id", in: "path", required: true, schema: id },
+          version,
+        ],
+        responses: {
+          200: json(
+            "The task. A finished task has output, and a failed one has failureCode.",
+            {
+              id,
+              status: { enum: taskStates },
+              output: {
+                type: "array",
+                items: { type: "string", format: "uri" },
+                description: "Links that stop working after 24 to 48 hours.",
+              },
+              failureCode: { type: "string" },
+            },
+            ["id", "status"],
+          ),
+          401: unauthorized,
+        },
+      },
+    },
+  },
+  components: { securitySchemes: { key: { type: "http", scheme: "bearer" } } },
+});
+
+/** RFC 9727. There is no status page to list. */
+export const apiCatalog = () => ({
+  linkset: [
+    {
+      anchor: API_BASE_URL,
+      "service-desc": [
+        { href: absolute("/openapi.json"), type: "application/json" },
+      ],
+      "service-doc": [
+        { href: absolute(ROUTES.quickstart), type: "text/html" },
+        { href: absolute(`${ROUTES.quickstart}.md`), type: "text/markdown" },
+      ],
+    },
+  ],
+});
+
+const SKILL = {
+  name: "make-a-first-video",
+  description:
+    "Use when someone wants to generate a video from a text prompt with the Runway API for the first time, in Python, Node.js, Go, cURL or the command line. Independent concept, not published by Runway.",
+};
+
+export const skill = () => `---
+name: ${SKILL.name}
+description: ${JSON.stringify(SKILL.description)}
+---
+
+# Make a first video with the Runway API
+
+> ${NOTICE}
+
+1. Check that \`RUNWAYML_API_SECRET\` is set. If it isn't, ask the person to create a key and run the command below themselves. Never ask them to paste a key into the chat.
+
+${fence("sh", SAVE_KEY)}
+
+2. Say what it costs before running anything. Gen-4.5 uses ${model.creditsPerSecond} credits a second, and one credit is $0.01. Wait for a yes.
+3. Install the SDK with \`${BY_LANGUAGE.python.install}\` or \`${BY_LANGUAGE.typescript.install}\`.
+4. Send the request. Lengths are whole seconds from ${model.minSeconds} to ${model.maxSeconds}, and sizes are ${model.ratios.join(" or ")}.
+
+${fence("python", codeFor("python", QUICKSTART.request))}
+
+5. Download the file at once. The link stops working after 24 to 48 hours.
+
+If the status is \`THROTTLED\`, wait and do not resend. If it is \`FAILED\`, report \`failureCode\`. On \`401\`, check the key.
+
+Samples in other languages: ${absolute(`${ROUTES.quickstart}.md`)}
+`;
+
+export const skillIndex = () => ({
+  $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  skills: [
+    {
+      ...SKILL,
+      type: "skill-md",
+      url: `/.well-known/agent-skills/${SKILL.name}/SKILL.md`,
+      digest: `sha256:${createHash("sha256").update(skill()).digest("hex")}`,
+    },
+  ],
+});
