@@ -65,7 +65,7 @@ Run is the only primary button on the page.
 The amounts, the 30-day purchase rule and the spending order are in the [product plan](product-plan.md). This file does not repeat the table. How the playground applies it:
 
 - Trial and daily credits cover any playground model, image or video, if enough remains for the whole run. They don't work with the API.
-- The header shows trial credits until they are used or expire. After that it shows the **balance**, which is everything the API can spend. The **free allowance** for today is shown separately, beside Run and in the credits panel, with its reset time in local time.
+- The header always shows the **balance** the API can spend, so it reads 0 credits until someone buys credits or claims a gift. Trial credits and today's **free allowance** work only in the playground. They are shown beside Run and in the credits panel, with the trial end date or the daily reset time in local time.
 - Text above Run states the cost in credits and dollars, which credits pay, and what is left afterward.
 - If the free allowance can't cover the whole run, the person chooses to spend their balance. The two are never mixed silently.
 - Free credits can't be called by an API key, gifted, transferred or refunded.
@@ -98,7 +98,7 @@ The IDs match the flow map.
 
 The modal opens **once per person and version, before the first playground run, first key, first purchase or gift claim, whichever comes first.** Someone who already accepted never sees it here. The wording is in `legal.md`.
 
-1. **Platform terms.** A short summary, including "Blocked requests can use credits", links to the full documents, and one unticked box. Agree and run, or Not now.
+1. **Platform terms.** A short summary, including "Blocked requests can use credits", links to the full documents, and one unticked box. Agree and continue, or Not now.
 2. **Model rules,** once per organization, only for models that have them.
 3. **ID or age check,** only if a rule for the model or location requires it. It is off by default.
 4. The run they asked for starts.
@@ -139,7 +139,7 @@ Aleph 2.0 clips are 2 to 30 seconds, and a charge covers at least 56 credits.
 
 ### PLY-4 Turn a run into code
 
-1. Code is visible before the first run and updates with every setting. Tabs: Node.js, Python, cURL, CLI, and More for the other languages. The choice is remembered and matches the docs.
+1. Code is visible before the first run and updates with every setting. Tabs: CLI, Node.js, Python, cURL, and More for the other languages. The choice is remembered and matches the docs.
 2. Choose Create API key, then a project and environment.
 3. The key is shown once, with Copy key and an environment variable. Copy code never includes the key.
 4. The note says API calls use purchased, gifted or reward credits, not trial credits.
