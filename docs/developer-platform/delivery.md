@@ -290,7 +290,7 @@ A release is ready when all of these are true:
 
 ### Results
 
-The flow review has checked every written spec. 33 of 62 flows pass, up from 17 before the console and playground specs were updated. In R1, 18 of 21 pass. The 3 that fail are ACC-2 and ACC-9 (R26, states missing from the console plan) and KEY-4 (R27, decided by product, waiting on console and emails). In R3, PLY-8 fails because its reward email contradicts product (R29). A spec pass only means the flow is ready to draw. The table lists the five blockers from the first round and how each is being settled. No design has passed all three reviews, and no release has passed.
+The flow review has checked every written spec. 34 of 62 flows pass, up from 17 before the console and playground specs were updated. In R1, 18 of 21 pass. The 3 that fail are ACC-2 and ACC-9 (R26, states missing from the console plan) and KEY-4 (R27, decided by product, waiting on console and emails). A spec pass only means the flow is ready to draw. The table lists the five blockers from the first round and how each is being settled. No design has passed all three reviews, and no release has passed.
 
 | Blocker | How it is being settled | Owner |
 | --- | --- | --- |
@@ -310,6 +310,8 @@ KEY-1, BIL-1, ACC-1 and ACC-2 were submitted for review in dark on December 29, 
 The flow review failed all four designs too. ACC-1 shows a 6-digit code form but the email has 8 digits, which is a blocker. ACC-2 lacks the new password page. KEY-1 lacks a version for someone who already has credits, and a failed check. BIL-1 lacks card entry on a first purchase and shows the wrong date for the spending cap. All four lack the independent concept label. The console thread has since replaced these screens with a newer set, so all three console results above apply only to the first set. The code samples in PR 10 passed the flow review's recheck at `431dab6`. All 590 send correct requests, and 120 also report a failed task correctly. The checks used a local stand-in, not Runway, so a run with a real key is still needed before the docs are published.
 
 PLY-1 to PLY-4 were submitted for review in dark at 390, 768 and 1440 on December 29, 2026, as 28 images in the project's `playground/screens` folder. They can't pass until the light set is supplied. The flow review failed all four. PLY-1 and PLY-3 miss some states, PLY-3 also shows a wrong top-up amount and sends a refund to the wrong place, and all four need the signed-in menu fixed and the concept label added. The terms wording in PLY-2 is right. The visual review failed all four at every size, with 12 mostly small, shared findings. Layout and prices pass. The accessibility review found no contrast failures in sampled text and fields. It still needs light versions, phone and tablet states, stronger selected states on two controls, a fix to the tablet icon strip, and focus and announcement notes. The playground thread owns the fixes.
+
+The flow review checked all 93 emails at `74f1ae7`. They pass for 30 of the 42 flows that send email. They fail for ACC-3, ACC-4, ACC-6, DOC-8, PLY-8, USE-4, LIM-1, LIM-3, BIL-3, BIL-4, POL-3 and INT-2. Only BIL-4 is in R1, and its problem, no opt-out for a Developer who opted in, starts with R3. The emails also need the concept label wherever they are shown. The emails thread owns the fixes.
 
 The shared Components page and the Brand guidelines file pass visual review, except the Imagery page, which waits for final art.
 
