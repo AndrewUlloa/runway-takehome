@@ -115,10 +115,10 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 | Flow or surface | Files checked | 390 | 768 | 1440 | Open findings |
 | --- | --- | --- | --- | --- | --- |
 | DOC-1 | 5 files, 29 December 2026: 1440 dark and light, 768 dark, 390 dark and light | **Fail** | **Fail** | **Fail** | 8, listed below. 768 light was not supplied |
-| KEY-1 | 10 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 to 9 |
-| ACC-1 | 9 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 and 6 |
-| ACC-2 | 7 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 and 6 |
-| BIL-1 | 12 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 to 7, and 9 |
+| KEY-1 | 20 redrawn files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console re-check findings 1 (768) and 2 |
+| ACC-1 | 8 redrawn files, dark only, 29 December 2026 | Pass | **Fail** | Pass | Console re-check finding 1 |
+| ACC-2 | 7 redrawn files, dark only, 29 December 2026 | Pass | Not reviewed | Pass | None. No 768 image was supplied |
+| BIL-1 | 14 redrawn files, dark only, 29 December 2026 | **Fail** | Not reviewed | **Fail** | Console re-check finding 2. No 768 image was supplied |
 | PLY-1 | 11 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 2, 6, 7, 8, 11 and 12 |
 | PLY-2 | 5 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 6, 7 and 9 |
 | PLY-3 | 6 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 4, 5, 6, 7, 8, 10 and 12 |
@@ -176,6 +176,25 @@ Notes that do not block:
 The 44 px touch sizes were added after this review, so the 40 px fields at 390 and 768 need checking against them next time.
 
 The design system thread settled the shared values the same day. The table above and the component sizes use its answers.
+
+### Console re-check, 29 December 2026
+
+Checked all 49 redrawn images in `console/screens/`, dark only. Light was not supplied, so it is not reviewed. All are JPEGs, 48 of them at 1x, so positions are good to about 1 px. The nine earlier findings are fixed: 12 px buttons, 10 px fields and navigation rows, 240 px rows, 10 px alerts, one left edge, the Runway Dev lockup, the disabled button, 12 px code panels and the Model Routers icon.
+
+| # | Check | Finding | Expected |
+| --- | --- | --- | --- |
+| 1 | V5 | Fields at 768 are 40 px high with 14 px text, in `ACC-1-sign-up-default-768` and `KEY-1-create-key-date-has-passed-768` | 44 px with 16 px text below 1024 px, as at 390 |
+| 2 | V8 | The page frame is the reverse of the docs and playground: black content on a `#0f0f14` frame, with `#0f0f14` content on black there. At 768 and 1440 the gutter is 8 px and the header 60 px. Phones also have black content | One frame: `#0f0f14` content on black, 12 px gutter, 72 px header. Or a console frame written into the design system on purpose |
+
+What passes, measured: fields at 390 are 44 px, buttons 40 px, forms 640 px and yes or no dialogs 360 px wide, navigation rows 36 px at 1440 and 44 px in the 768 menu, and the lockup 30 px high. The tax, totals, tier cap and calendars add up. Muse Image at 1 credit and Gen-4.5 at 12 credits a second match Runway's pricing page.
+
+The 360 px size is accepted for short messages without a form, such as Waiting for an admin. The first review asked for 640 px there, which was too strict.
+
+Notes that do not block:
+
+- The close icon still ends about 3 px inside the content edge at 1440.
+- "Privacy Policy" breaks across two lines on Sign up, and its underline runs past the word.
+- The sample organization is Northlight Studio with Priya Shah here. The emails use Northlight with Maya Chen, where Priya Nair is the account manager. The playground uses Northbound Studio.
 
 ### Playground: PLY-1 to PLY-4, 29 December 2026
 
