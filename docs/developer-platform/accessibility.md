@@ -236,8 +236,8 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | Flow | Artboards or files, version | Phone | Tablet | Desktop | Findings |
 | --- | --- | --- | --- | --- | --- |
 | DOC-1 | `DOC-1-quickstart-default`, files dated 29 December 2026 21:28 UTC. Dark tablet only, light tablet missing | In review | In review | In review | DOC-1 findings below |
-| KEY-1 | `KEY-1-*`, 20 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
-| BIL-1 | `BIL-1-*`, 16 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
+| KEY-1 | `KEY-1-*` and `R3-KEY-1-*`, console round 3, 29 December 2026 | Fail | Fail | Fail | KEY-1-E, and CON-D on phones |
+| BIL-1 | `BIL-1-*` and `R3-BIL-1-*`, console round 3, 29 December 2026 | Fail | Fail | Fail | BIL-1-C, and CON-D on phones |
 | ACC-1 | `ACC-1-*`, 11 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
 | ACC-2 | `ACC-2-*`, 10 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
 | ACC-9 | 9 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
@@ -251,7 +251,7 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | PLY-2 | `PLY-2-*`, 5 dark files, same date. State sheets at desktop only | In review | In review | In review | Playground findings below |
 | PLY-3 | `PLY-3-*`, 6 dark files, same date. Running and state sheet at desktop only | In review | In review | In review | Playground findings below |
 | PLY-4 | `PLY-4-*`, 4 dark files, same date. Key steps at desktop only | In review | In review | In review | Playground findings below |
-| All emails | 104 emails, 113 versions, 5 languages, built from commit 79bfae3. Phone is 390 px, desktop is 640 px, tablet does not apply | Fail | Not applicable | Fail | EM-E below. EM-A to EM-D are fixed |
+| All emails | 121 emails, 130 versions, 5 languages, built from commit b1db126. Phone is 390 px, desktop is 640 px, tablet does not apply | Pass | Not applicable | Pass | EM-A to EM-E are fixed. Email clients and screen readers not checked |
 
 Design tokens passed on 29 December 2026, after the requested changes were rechecked. See "Design system tokens".
 
@@ -282,13 +282,13 @@ The text and background color pairs these screens rely on measure 4.69:1 or high
 
 | ID | Size | Needed before a pass |
 | --- | --- | --- |
-| CON-D | Phone | The keyboard-open screens are there at 390 px. The 320 px images named in the README are not in the folder |
-| CON-E | All | Annotations: option chips are radio groups with a group name. Icon-only controls have names, including each icon in the tablet rail. Repeated buttons name their item, such as "Rotate Render worker" and "More actions for Staging". Also focus return, heading levels, reading order and reduced motion |
-| CON-F | Phone | One French or Portuguese and one Japanese or Korean layout test, with draft text |
-| CON-G | All | Annotate what is announced: loading, copied, creating, payment and offline messages. Usage loading shows no words, so add "Loading usage", as the key list does |
+| CON-D | Phone | The keyboard-open screens are there at 390 px. Show the tallest sheet at 320 px too |
+| CON-E | All | Done for KEY-1 and BIL-1, open for the other flows. Annotations: option chips are radio groups with a group name. Icon-only controls have names, including each icon in the tablet rail. Repeated buttons name their item, such as "Rotate Render worker" and "More actions for Staging". Also focus return, heading levels, reading order and reduced motion |
+| CON-F | Phone | Done for KEY-1 and BIL-1, open for the other flows. One French or Portuguese and one Japanese or Korean layout test, with draft text |
+| CON-G | All | Done for KEY-1 and BIL-1, open for the other flows. Annotate what is announced: loading, copied, creating, payment and offline messages. Usage loading shows no words, so add "Loading usage", as the key list does |
 | USE-1-A | All | The table must give the same data as the chart. It shows 8 of 30 days with no way to reach the rest, leaves out Load test on tablet and desktop, and shows only the total on phones. Add "Show all 30 days", a Load test column, and a key picker or per-key rows on phones. A CSV download does not replace this |
-| KEY-1-D | All | "Go back and copy" has focus, which is right. Note that Escape and the close button also go back, and never discard the key |
-| BIL-1-B | All | Note that declined and paid messages are announced and receive focus, and that the bank check announces its result |
+| KEY-1-E | All | While a key is being created, Escape and close do nothing. That is fine for a short wait, but there is no way out if the answer never comes. Set a time limit, then show a message with a way out. Do not say the key was not created unless that is known: say it may exist, and link to the key list. Show the close button as off during the wait |
+| BIL-1-C | All | The notes say the bank result arrives without moving focus, but the dialog and its focused button are replaced, so focus would be lost. If the dialog is open, move focus to the new title. If it was hidden, announce the result and leave focus alone |
 | ACC-1-A | All | The paste hint and "New code sent" are there. Note that the boxes act as one labelled field, with `autocomplete="one-time-code"`, and accept a pasted space |
 
 Fixed since round 1: CON-A for the images viewed, CON-B (the current page now has a bar, 12.62:1 in light and 17.01:1 in dark), CON-C except the icon names now in CON-E, KEY-1-A, KEY-1-B, KEY-1-C, BIL-1-A except its announcement now in CON-G, ACC-1-B and ACC-2-A.
@@ -296,6 +296,10 @@ Fixed since round 1: CON-A for the images viewed, CON-B (the current page now ha
 Light chart colors can stay. Blue against brown is 1.19:1 and brown against purple is 1.00:1, so the colors alone do not separate two touching segments. The white gap between segments does, at 3.7:1 or higher against every chart color, so it must stay at every size. The colors also stay apart in the color-blindness check. Purple segments are very thin, so people need the legend and the table to read them, which is why USE-1-A blocks.
 
 Notes that do not block: while a key is being created or a payment is running, Cancel is disabled but the close button looks active, so say what it does.
+
+Round 3 redraws KEY-1 and BIL-1 only. I viewed 127 of its 254 images, so that every size was seen once: light phone, dark tablet and dark desktop. I also read `accessibility-notes.md`. The French and Japanese drafts fit at 390 px, KEY-1-D and BIL-1-B are answered, and hiding the dialog while a payment continues is fine because the screen says so.
+
+Round 3 notes that do not block: a message that receives focus should not also be announced, or it is read twice. Say where the payment result appears once the dialog is hidden.
 
 #### Playground findings (PLY-1 to PLY-4)
 
@@ -322,13 +326,15 @@ Notes that do not block: show "Tick the box to continue", or a matching reason, 
 
 #### Email findings
 
-Round 2 ran 565 HTML files (113 versions in five languages, commit 79bfae3) in Chromium. Nothing runs off the side at 320 px, or at 390 and 640 px with text at 200%. At 320 px with text at 200%, detail tables split some words, and one email (PLY-7b in Brazilian Portuguese) is 13 px too wide. This is a note, not a failure. The commit after it, which adds one email, has not been checked.
+Round 3 ran 650 HTML files (130 versions in five languages, commit b1db126) in Chromium, and I looked at five screenshots. The lowest text contrast is 5.63:1 in light and 5.42:1 in dark. Nothing makes the page scroll sideways at 320 px, or at 320, 390 and 640 px with text at 200%. One note: at 320 px with text at 200%, the button text in PLY-7b and PLY-7c in Brazilian Portuguese is slightly wider than its button.
+
+Round 2 ran 565 HTML files (113 versions in five languages, commit 79bfae3) in Chromium. Nothing runs off the side at 320 px, or at 390 and 640 px with text at 200%. At 320 px with text at 200%, detail tables split some words, and one email (PLY-7b in Brazilian Portuguese) is 13 px too wide. This is a note, not a failure.
 
 Round 1 ran 465 HTML files (93 emails) and looked at 11 screenshots. Each file has the right `lang`, a title, one level 1 heading, image alt text, marked layout tables, row headers in detail tables and a plain text version. The lowest text contrast was 5.63:1 in light and 5.42:1 in dark. EM-E is the exception found in round 2. Status is given in words, and the smallest link target is 30 px tall.
 
 | ID | Size | Needed before a pass |
 | --- | --- | --- |
-| EM-E | Phone, desktop | Open. In dark mode, the list text in ACC-1b and DOC-4 is 1.51:1 in every language. The `<li>` has a fixed dark color and lacks the `ink` class that lightens other text |
+| EM-E | Phone, desktop | Fixed. Was: In dark mode, the list text in ACC-1b and DOC-4 was 1.51:1 in every language |
 | EM-A | Phone, desktop | Fixed. Was: With text at 200%, content runs off the side in 182 of 465 files at 390 px and 9 at 640 px. Without larger text, 6 files are too wide at 320 px, by 2 to 15 px. Adding `table-layout:fixed` to the full-width layout tables brought every count to zero |
 | EM-B | All | Fixed. Was: Titles join their last words with non-breaking spaces. At 200%, once EM-A is fixed, this splits a word in the middle, as in "tomo" and "rrow" (KEY-5b). Use normal spaces, or join only short words |
 | EM-C | All | Fixed. Was: The three steps in ACC-1b are paragraphs with typed numbers. Use an ordered list. The updates in DOC-4 should be a list too |
