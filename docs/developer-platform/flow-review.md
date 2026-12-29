@@ -6,7 +6,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 | Read | Version |
 | --- | --- |
-| Product plan, information architecture, flow map | `4af162e`, rechecked at `43ffdad` |
+| Product plan, information architecture, flow map | `4af162e`, rechecked at `b297d25` |
 | Delivery plan | `e9409e7`, rechecked at `42c9200` |
 | Console spec | `fd37f3c`, rechecked at `266d6e4` |
 | Playground spec | `fd0bdb3`, rechecked at `0f4b7e4` |
@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: 32 of 62 flows pass, 30 fail. Emails: all 41 flows that send one pass. Designs: 15 flows reviewed, 5 pass and 10 fail.** ACC-1, PRJ-1, KEY-1, BIL-1 and POL-1 pass. ACC-2, ACC-9, KEY-4, USE-1, BIL-4, DOC-1 and PLY-1 to PLY-4 fail. The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, the specs for ACC-2, ACC-9, KEY-4 and BIL-1 fail. Most of their missing states are now drawn, but the console plan doesn't list them yet. BIL-1 and PLY-8 passed until product added states at `43ffdad` (R33).
+**Specs: 32 of 63 flows pass, 31 fail. Emails: all 41 flows that send one pass. Designs: 15 flows reviewed, 5 pass and 10 fail.** ACC-1, PRJ-1, KEY-1, BIL-1 and POL-1 pass. ACC-2, ACC-9, KEY-4, USE-1, BIL-4, DOC-1 and PLY-1 to PLY-4 fail. The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, the specs for ACC-2, ACC-9, KEY-4 and BIL-1 fail. Most of their missing states are now drawn, but the console plan doesn't list them yet. BIL-1 and PLY-8 passed until product added states at `43ffdad` (R33).
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -57,7 +57,7 @@ A spec pass only means the flow is ready to draw. It passes the full review when
 | R30 | Minor | Code tabs are in different orders | Playground: Node.js, Python, cURL, CLI. The docs plan puts the command line first, and the playground says it matches the docs | One order in both | Playground, content |
 | R31 | Minor | The terms button has different wording | Playground: "Agree and run". Legal T2 asks for "Agree and continue", repeating the checkbox | Use legal's | Playground |
 | R32 | Major | The playground plan lacks new sharing and report states | Product added them at `f4dae8a`, both R3. The playground plan at `a48bbda` has no copyright takedown or counter-notice in PLY-7, and no declined report or second review in PLY-9 | Add them to the plan | Playground |
-| R33 | Major | Product added states that the plans don't list | At `43ffdad`: BIL-1, a payment not confirmed yet, then added or failed. PLY-8 (R3), the sender's organization closed with the gift still claimable. ACC-4, old prices and paused autobilling until someone accepts. ACC-6, gifts not yet claimed, and closed but can be reopened | Add them to the console and playground plans. The BIL-1 waiting state is already drawn | Console, playground |
+| R33 | Major | Product added states that the plans don't list | At `b297d25`: PRJ-4 Manage Model Routers (R2), a new flow. At `43ffdad`: BIL-1, a payment not confirmed yet, then added or failed. PLY-8 (R3), the sender's organization closed with the gift still claimable. ACC-4, old prices and paused autobilling until someone accepts. ACC-6, gifts not yet claimed, and closed but can be reopened | Add them to the console and playground plans. The BIL-1 waiting state is already drawn | Console, playground |
 | R23 | Minor | The state matrix omits events that have emails | No row for project cap, key cap, webhook paused, outage, changed terms, overdue invoice or gift | Add the rows | Delivery |
 
 ### Recheck status
@@ -91,6 +91,7 @@ This table is the spec result. Designs are in the next section.
 | PLY-7, PLY-9 | Pass | |
 | PRJ-1 | Pass | |
 | PRJ-2, PRJ-3 | Fail | R26 |
+| PRJ-4 | Fail | R33 |
 | KEY-1, KEY-3, KEY-5, KEY-7 | Pass | |
 | KEY-2, KEY-6 | Fail | R26 |
 | KEY-4 | Fail | R27 |
@@ -188,7 +189,7 @@ T1 to T9 and T11 are fixed. T10 is open: the key limit still isn't labeled Propo
 | T24 | Minor | ACC-9 | The outage banner promises too much | "Failed tasks aren't charged". Refused inputs are, as POL-1 shows | "Tasks that fail because of this aren't charged" |
 | T25 | Minor | BIL-1 | One promised email doesn't exist | "We'll email you when we know" covers a payment that failed. Only the receipt is written, and BIL-3a is about autobilling | Write one, or promise only the receipt |
 | T26 | Major | KEY-4 | Unusual use of a key isn't drawn | Email KEY-4d is R1 and opens "Key detail, unusual use". Product's leaked key rule covers it too. With a teammate's report moved to R3, this is the only uncertain case left in R1 | Draw it with the numbers in the email, a way to say the traffic is expected, and for R1 a replacement key, then Disable |
-| T27 | Minor | All | The side navigation links to flows that arrive in R2 | Performance (USE-2), Webhooks (INT-1), Limits (LIM-1 to LIM-3) and Project settings (PRJ-2, PRJ-3) are all R2. Model Routers has no flow in the flow map. Delivery's rule is that R1 screens don't link to later flows | Hide each item until its flow arrives. Product decides whether Model Routers needs a flow |
+| T27 | Minor | All | The side navigation links to flows that arrive in R2 | Performance (USE-2), Webhooks (INT-1), Limits (LIM-1 to LIM-3) and Project settings (PRJ-2, PRJ-3) are all R2. Model Routers has no flow in the flow map. Delivery's rule is that R1 screens don't link to later flows | Agreed: R1 screens hide all five until R2. Product added PRJ-4 for Model Routers. Recheck only the navigation when the screens return |
 | T28 | Minor | BIL-1 | The card form is drawn only for US addresses | The country menu offers Canada, France, Germany, Japan and the United Kingdom, but every version shows State, ZIP code and sales tax | Draw one address without states, and name the tax for that country |
 
 To confirm: the support form shows `INTERNAL.BAD_OUTPUT.CODE01`. My reading tool reports the common code as `INTERNAL.BAD_OUTPUT.01`. Check it on the task failures page.
@@ -307,7 +308,7 @@ Walked again in the specs at product `1c3ef46`, console `266d6e4` and playground
 
 I listed the requirements from Andrew's messages before opening the delivery plan. Every one has an owner and a release there. One has an owner but nothing to look at: analytics for each docs page (D10), which had no flow or screen (R16). Product has since added DOC-8.
 
-In round 1 the flow map and delivery schedule matched, with 55 flows each scheduled once. They match again after seven additions, with 62 flows each scheduled once.
+In round 1 the flow map and delivery schedule matched, with 55 flows each scheduled once. They match again after seven additions, with 62 flows each scheduled once. Product added a 63rd, PRJ-4, at `b297d25`. I haven't checked its place in the delivery schedule yet.
 
 ## Facts checked
 
@@ -340,6 +341,8 @@ Read on December 29, 2026 through a tool that summarizes pages, often from a sto
 - The [moderation page](https://docs.dev.runwayml.com/api-details/moderation/) in the current docs index says moderated generations cost the same as successful ones.
 - The [task failures page](https://docs.dev.runwayml.com/errors/task-failures.md) says `SAFETY.INPUT.*` failures are not refunded, "unlike other failures". That implies refused outputs are.
 - An [older address](https://docs.dev.runwayml.com/usage/moderation) says moderated generations are refunded. It isn't in the current index and its stored copy has no date, so treat it as out of date. The console spec cites this one and should switch.
+
+- PRJ-4 matches Runway's [router configuration](https://docs.dev.runwayml.com/model-routers/configuration.md) and [generating](https://docs.dev.runwayml.com/model-routers/generating.md) pages: the ID is fixed, there is one credit ceiling each for video, image and audio, edits apply to new requests, delete is permanent, and a dry run is free. Two details to draw: a router can list blocked models instead of allowed ones, and then new models join automatically. The pages don't say what happens when a listed model retires, so label that state Proposed.
 
 ## Code samples
 
