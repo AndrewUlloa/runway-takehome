@@ -114,7 +114,7 @@ The current sidebar (Live since 25 November 2026) has API keys and Usage at the 
 | Project | Performance | Latency, queue time, failures and throttling by key and model |
 | Project | Requests | Request history with task detail |
 | Project | Webhooks | Endpoints and delivery log (Proposed) |
-| Project | Model Routers | Saved routing configurations |
+| Project | Model Routers | Saved routing configurations (PRJ-4, R2) |
 | Project | Project settings | Name, spend cap, environments, archive |
 | Organization | Overview | All projects compared. Team and Enterprise only, shown from the second project |
 | Organization | Members | People, roles, invitations |
@@ -125,6 +125,8 @@ The current sidebar (Live since 25 November 2026) has API keys and Usage at the 
 | Organization | Connections | Link to a Runway app workspace |
 | Organization | Security | Single sign-on, key rules, audit log. Enterprise only |
 | Account | Profile, Notifications, Language, Appearance | Personal settings |
+
+Each design release shows only the items whose flows it covers, so Model Routers appears in R2. Today's portal also has Characters and Workflows beside Model Routers under Build. We don't redesign those two. A real launch would keep every existing page reachable until its new version ships.
 
 Help is in the header on every surface and opens docs search, system status and contact support. Docs page analytics is for the team that runs the docs, so it is a separate internal page and customers never see it.
 
