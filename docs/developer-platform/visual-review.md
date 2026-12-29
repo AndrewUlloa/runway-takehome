@@ -119,12 +119,13 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 | Flow or surface | Files checked | 390 | 768 | 1440 | Open findings |
 | --- | --- | --- | --- | --- | --- |
 | DOC-1 to DOC-7 | 325 files, dark and light, 29 December 2026: 12 page types at rest, in the middle and at the end, and every open menu and state | **Fail** | Pass | **Fail** | Docs site findings 2 and 3 (390) and 1 (1440). Everything else passes |
-| KEY-1 | Fourth export, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
+| KEY-1 | Round 4, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
 | ACC-1 | 33 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | Pass | Pass | V18 at 390: the sign up form scrolls, and no scrolled images were supplied |
 | ACC-2 | 30 files a theme, redrawn, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
-| BIL-1 | Fourth export, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
-| KEY-4 and key list | 77 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | Pass | Pass | Key list findings 1 and 2 (390) |
-| BIL-4, USE-1, POL-1, PRJ-1, Home, ACC-9 | The other 156 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | First release findings 1 (768 and 1440), 2 and 3. ACC-9 also has no scrolled images |
+| BIL-1 | Round 4, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
+| KEY-4 and key list | 106 files a theme, round 4, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
+| USE-1 | 60 files a theme, round 4, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | Usage findings 1 to 3 |
+| BIL-4, POL-1, PRJ-1, Home, ACC-9 | The other 156 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | First release findings 1 (768 and 1440), 2 and 3. ACC-9 also has no scrolled images |
 | PLY-1 | 11 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 2, 6, 7, 8, 11 and 12. Padding finding 2 at 768 |
 | PLY-2 | 5 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 6, 7 and 9 |
 | PLY-3 | 6 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 4, 5, 6, 7, 8, 10 and 12 |
@@ -183,6 +184,16 @@ Every KEY-1 and BIL-1 image that has an earlier version was compared with it. Th
 | 2 | V12 | `KEY-4-detail` at 390: "today." is alone on a line under "Is this traffic yours?" in 05, and "usual." under "Requests by hour" in 05, 07 and 08 | Balance these lines like the dialog titles, or shorten the text |
 
 Does not block: the arrow before "API keys" on a key page starts at 21.5 px, and the title starts at 18 px. The arrow at the end of each phone row stops 5.5 px short of the buttons' right edge. Both come from space inside the icon.
+
+#### Round 4, with usage
+
+Both key list findings, the two arrows and the missing phone search are fixed. In KEY-1 and BIL-1 the only changes are balanced lines, the new marks in the site menu, and the "Independent concept" line, which Andrew asked to remove. Usage was viewed at every size in dark, and at 390 and in a sample at 768 and 1440 in light. Its totals, shares and prices add up.
+
+| # | Check | Finding | Expected |
+| --- | --- | --- | --- |
+| 1 | V4 | Every usage chart: the numbers beside the chart drift up from their lines. The top one is 1 px above its line, the middle one 4 px, and "0" is 8 px above | Each number centered on its line |
+| 2 | V4 | "Dec 14" sits at the middle of the chart, between the bars for December 14 and 15. It is about 16 px off at 1440 | Centered under the December 14 bar |
+| 3 | V6 | USE-1-14 custom dates: dark corners show between the blue first and last days and the gray range | The gray runs behind both blue days |
 
 ### Site menu in the design system, 29 December 2026
 
