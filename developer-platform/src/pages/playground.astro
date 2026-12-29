@@ -26,6 +26,7 @@ import Shell from "../layouts/Shell.astro";
     <div class="flex max-md:ms-auto"><PlaygroundAccount client:load /></div>
   </Fragment>
   <PlaygroundNav client:load slot="sidebar" />
+  <noscript><p class="p-(--space-panel-padding)">The playground needs JavaScript, because it runs in your browser.</p></noscript>
   <Playground client:load />
   <PlaygroundNav client:load slot="menu" />
   <a class={buttonVariants({ size: "lg" })} data-slot="button" href={ROUTES.quickstart} slot="menu-action">

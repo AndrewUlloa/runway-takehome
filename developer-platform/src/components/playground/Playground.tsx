@@ -29,7 +29,7 @@ import { Button, ButtonLink } from "../ui/button";
 import { Dialog, type DialogStep } from "../ui/dialog";
 import { CodePane } from "./CodePane";
 import { useNow, useOnline } from "./hooks";
-import { ResultPane } from "./ResultPane";
+import { DownloadLink, ResultPane } from "./ResultPane";
 import { Settings } from "./Settings";
 import { type SignUpStep, signUpSteps } from "./sign-up-steps";
 
@@ -136,6 +136,8 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
     const next = startRun({ draft, scenario, source: source ?? "trial" });
     updateDemo((current) => ({ ...current, runs: [next, ...current.runs] }));
     setRunId(next.id);
+    // A demo outcome applies once, so running again shows the recovery.
+    setScenario("success");
     setOpen(true);
     setAsking(false);
     setView("result");
@@ -179,28 +181,25 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
   };
 
   // Run, Cancel and the view buttons replace each other. When the one with focus
-  // goes, focus moves to what took its place, or to the reason a run stopped.
-  const stopped = task?.status === "FAILED" || task?.status === "CANCELLED";
+  // goes, focus moves to what took its place. A run that ends on its own never
+  // moves focus from anything still on screen.
+  const cancelled = task?.status === "CANCELLED";
+  const stopped = cancelled || task?.status === "FAILED";
   const place = `${view} ${active} ${stopped}`;
   const lastPlace = useRef(place);
-  const wasActive = useRef(active);
   useEffect(() => {
     if (lastPlace.current === place) return;
     const { activeElement } = document;
     const lost =
       activeElement === document.body || !activeElement?.checkVisibility();
-    const ended = wasActive.current && stopped;
     lastPlace.current = place;
-    wasActive.current = active;
-    if (ended && (lost || activeElement?.matches("[data-run]"))) {
-      title.current?.focus();
-    } else if (lost) {
-      const target =
-        runButton() ??
-        document.querySelector<HTMLElement>(`[data-view="${view}"]`);
-      target?.focus({ preventScroll: true });
-    }
-  }, [active, place, stopped, view]);
+    if (!lost) return;
+    const target =
+      (cancelled ? title.current : runButton()) ??
+      title.current ??
+      document.querySelector<HTMLElement>(`[data-view="${view}"]`);
+    target?.focus({ preventScroll: true });
+  }, [cancelled, place, view]);
 
   const announcement = () => {
     if (!task) return "";
@@ -210,7 +209,10 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
       THROTTLED: "Waiting for a free slot.",
       RUNNING: "Running.",
       SUCCEEDED: "Finished. The result is ready.",
-      FAILED: "The run failed.",
+      FAILED:
+        task.credits > 0
+          ? `This request wasn't allowed. It used ${credits(task.credits)}.`
+          : "Something went wrong on our side. You weren't charged.",
       CANCELLED: "Run cancelled.",
     }[task.status];
   };
@@ -276,7 +278,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
       size: "drawer",
       actions: null,
       children: (
-        <div className="-mx-4 min-h-0">
+        <div className="-mx-4 min-h-0 [&_.code-select]:block [&_.code-tabs]:hidden">
           <CodePane request={request} task={task} />
         </div>
       ),
@@ -284,10 +286,10 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
   };
 
   const bar =
-    "sticky bottom-0 z-9 grid gap-3 border-t border-border-default bg-bg-primary p-(--space-panel-padding)";
+    "sticky bottom-0 z-9 grid gap-3 [@media(height<480px)]:max-md:static border-t border-border-default bg-bg-primary p-(--space-panel-padding)";
 
   return (
-    <div className="flex h-full flex-col max-md:min-h-[calc(100dvh-var(--header))] md:grid md:grid-cols-[minmax(270px,342px)_minmax(0,1fr)] lg:grid-rows-[minmax(0,1fr)_minmax(0,300px)]">
+    <div className="flex h-full flex-col max-md:min-h-[calc(100dvh-var(--header))] md:grid md:grid-cols-[minmax(270px,342px)_minmax(0,1fr)] xl:grid-rows-[minmax(0,1fr)_minmax(0,300px)]">
       <fieldset className="sticky top-(--header) z-9 flex border-b border-border-default bg-bg-primary md:hidden">
         <legend className="visually-hidden">View</legend>
         {VIEWS.map(({ id, label }) => (
@@ -303,6 +305,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
           </button>
         ))}
       </fieldset>
+      <h1 className="visually-hidden">Playground</h1>
       <p className="visually-hidden" role="status">
         {announcement()}
       </p>
@@ -310,7 +313,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
       <section
         aria-label="Input"
         className={cn(
-          "flex min-h-0 flex-col max-md:flex-1 md:border-e md:border-border-default lg:row-span-2",
+          "flex min-h-0 flex-col max-md:flex-1 md:border-e md:border-border-default xl:row-span-2",
           view !== "input" && "max-md:hidden",
         )}
       >
@@ -362,7 +365,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
                 document.getElementById("prompt")?.focus(),
               );
             }}
-            onRunAgain={submit}
+            again={ready && !source ? null : { cost, onClick: submit }}
             onSuggest={(promptText) => {
               change({ ...request, promptText });
               setView("input");
@@ -376,7 +379,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
             titleRef={title}
             viewCode={
               <Button
-                className="max-md:hidden lg:hidden"
+                className="max-md:hidden xl:hidden"
                 onClick={() => ask("code")}
                 size="lg"
                 variant="secondary"
@@ -389,13 +392,16 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
         {!stopped && (
           <div className={cn(bar, "md:hidden")}>
             {task?.status === "SUCCEEDED" ? (
-              <Button
-                onClick={() => setView("code")}
-                size="lg"
-                variant="primary"
-              >
-                Use in your app
-              </Button>
+              <>
+                <Button
+                  onClick={() => setView("code")}
+                  size="lg"
+                  variant="primary"
+                >
+                  Use in your app
+                </Button>
+                {run && <DownloadLink request={run.draft.request} />}
+              </>
             ) : (
               runControl
             )}
@@ -406,7 +412,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
       <section
         aria-label="Code"
         className={cn(
-          "min-h-0 border-border-default max-md:flex-1 md:max-lg:hidden lg:border-t",
+          "min-h-0 border-border-default max-md:flex-1 md:max-xl:hidden xl:border-t",
           view !== "code" && "max-md:hidden",
         )}
       >
