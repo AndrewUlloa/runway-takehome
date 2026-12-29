@@ -67,7 +67,7 @@ Covers ACC-1, ACC-4 and PLY-2.
 | T6 | The summary states moderation cost, training, and responsibility for keys. It says the full documents control. | Proposed |
 | T7 | Record person, organization, document, version, time, language shown and method. Show this history under Organization, Policy. | Proposed |
 | T8 | Only an owner or admin accepts for an organization. Members see "Waiting for an admin" and still accept the Usage Policy themselves. | Proposed, Lawyer |
-| T9 | Changed terms show what changed, the effective date and a link to the earlier version. Changes to the arbitration clause need their own line, because the Terms allow 30 days to reject them (§16.11). | Published, Proposed |
+| T9 | Changed terms show what changed, the effective date and a link to the earlier version. Changes to the arbitration clause need their own line, because the Terms allow 30 days from the effective date to reject them, by mailed letter (§16.11). Agreeing in the modal must not read as giving up that right. | Published, Proposed |
 | T10 | Enterprise organizations never see the standard terms modal, because their contract governs. | Published, Proposed |
 | T11 | Translated modals say which language version controls. | Lawyer |
 | T12 | Ask once per version, before the first playground run, first key, first purchase or first gift claim, whichever comes first. Sign-up only links to the terms. A Billing admin who reaches checkout first sees "Waiting for an admin" if nobody has accepted for the organization (T8). | Proposed, agreed with product |
@@ -131,7 +131,7 @@ When a check is triggered:
 | L1 | Say which rule requires it, which models it unlocks and what happens on refusal, before asking for anything. | Proposed |
 | L2 | Hand off to a specialist provider. Store the result, date and rule. Never store the image or license number. | Proposed |
 | L3 | Accept other government ID. Not everyone has a driver's license. | Proposed |
-| L4 | A selfie or face match needs its own written consent screen and a published deletion schedule. [Illinois](https://www.venable.com/insights/publications/2026/07/biometric-data-in-focus-what-businesses-need) lets individuals sue. Texas and Washington also require consent. | Law |
+| L4 | A selfie or face match needs its own written consent screen and a published deletion schedule. The screen names the company doing the scan, the purpose and [how long the scan is kept](https://ilga.gov/legislation/ilcs/documents/074000140K15.htm). [Illinois](https://www.venable.com/insights/publications/2026/07/biometric-data-in-focus-what-businesses-need) lets individuals sue. Texas and Washington also require consent. | Law |
 | L5 | Block only the affected models. | Proposed |
 
 A lawyer should confirm the current state list before launch, because several of these laws start in 2027 or are in court.
@@ -380,6 +380,25 @@ Covers C4, C5, C8, USE-1 to USE-5, and docs page analytics.
 5. Is Runway a "covered platform" once creations can be shared publicly?
 6. What must stay accessible to a suspended customer, and may autobilling continue?
 7. Can Runway change Enterprise terms by posting an update, given the signed-writing rule in §11.9?
+
+## Design reviews
+
+### Playground terms and ID check, round 1 (December 29, 2026)
+
+Files: the PLY-2 screens and the PLY-1 sign-up screen, in `playground/screens/`. The first terms dialog passes at all three sizes. The unticked box, matching button, visible Decline and reason text are right.
+
+| ID | Level | Screen | Change |
+| --- | --- | --- | --- |
+| DR1 | Must fix | Terms board: individual, key, purchase, gift | "Runway may use your content" drops the training sentence. Use the first dialog's full three points everywhere, with the Privacy Policy link. |
+| DR2 | Must fix | Terms changed | Say how to reject and by when. Runway asks for a mailed letter within 30 days after the change takes effect. State that agreeing here doesn't end that right, and link to instructions. Add the organization version of the checkbox, and what stops on February 1 if nobody agrees. |
+| DR3 | Must fix | Selfie consent | Name the company doing the scan. Consent covers purpose and storage, not only the scan. The 30 days is our placeholder: show it as sample data and say what it counts from. |
+| DR4 | Must fix | Refused or unavailable | Split it. "You haven't completed the check" can be fixed by the person. "Not offered in your location" can't. |
+| DR5 | Should fix | Check needed | Say whose rule it is, and that without a check only this model is off. |
+| DR6 | Should fix | Choose an ID | Nothing preselected. |
+| DR7 | Should fix | Face or voice | Cover groups: "Everyone shown or heard is me or has given permission". The under-18 line is right for characters. |
+| DR8 | Should fix | Extra model rules | Name the provider and rules version. Label the under-18 rule as an example, because it comes from Google's own API terms and may not apply through Runway. |
+| DR9 | Should fix | Verified | Say that deleting the record means checking again. |
+| DR10 | Should fix | Sign-up | Link the Privacy Policy, because this is where the email address is collected. Call the trial credits promotional. |
 
 ## Design review checklist
 
