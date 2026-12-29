@@ -1,6 +1,6 @@
 # Developer platform accessibility
 
-Requirements for the docs site, console, playground, blog and emails, plus a contrast check of the tokens they will inherit. The design threads can treat every "must" here as an acceptance criterion. Design reviews are logged at the end.
+Requirements for the docs site, console, playground, blog and emails, plus a contrast check of the design tokens. Every requirement here is an acceptance criterion unless it is marked as a house rule. Design reviews are logged at the end.
 
 **Target:** WCAG 2.2 level AA. It is also the level used by the current European standard, [EN 301 549 v4.1.1](https://www.dwt.com/insights/2026/09/european-accessibility-act-ict-standards-update), published in September 2026. Items marked *(house rule)* go further than AA.
 
@@ -194,14 +194,14 @@ IDs come from the product thread's flow map. Review findings use the same IDs.
 
 | Flows | Check most closely |
 | --- | --- |
-| ACC-1, ACC-2, ACC-4, PLY-2 | Paste and password managers work, no puzzle-only checks, terms can be declined, license details can be corrected |
-| DOC-1, DOC-2, DOC-5 | Skip link, search, copy announcements, language names, focus and page position kept when the language changes |
-| PLY-1, PLY-3, PLY-4 | Input, Result and Code tabs keep their state on phones. A finished run is announced and the Result tab shows new content in text. The fixed Run button never covers focus |
-| PLY-6, PLY-7, PLY-8 | File selection without dragging, editable descriptions on shared media, clear share status |
-| KEY-1 to KEY-6 | One-time secret warning, readable masked keys, dates as well as countdowns, row actions on touch |
+| ACC-1 to ACC-7, PRJ-1 to PRJ-3, PLY-2 | Paste and password managers work, no puzzle-only checks, terms can be declined, license details can be corrected |
+| DOC-1 to DOC-6 | Skip link, search, copy announcements, language names, focus and page position kept when the language changes |
+| PLY-1, PLY-3, PLY-4, PLY-5 | Input, Result and Code tabs keep their state on phones. A finished run is announced and the Result tab shows new content in text. The fixed Run button never covers focus |
+| PLY-6 to PLY-9 | File selection without dragging, editable descriptions on shared media, clear share status |
+| KEY-1 to KEY-7 | One-time secret warning, readable masked keys, dates as well as countdowns, row actions on touch |
 | USE-1 to USE-5 | Table view for every chart. The phone series picker is labelled and announces the new series |
 | LIM-1 to LIM-3, BIL-1 to BIL-5, POL-1 to POL-3 | Status in words, amount and deadline, next step, purchase review |
-| ENT-1 to ENT-3, INT-1, INT-2 | Reachable sign-on errors, labelled log tables, dates for retirement and renewal |
+| ENT-1 to ENT-3, INT-1 to INT-3 | Reachable sign-on errors, labelled log tables, dates for retirement and renewal |
 
 Two layout choices need care:
 
@@ -220,14 +220,23 @@ For each main screen, provide:
 
 Contrast and layout can be checked from designs. Keyboard, screen reader, zoom and forced colors need the built pages, so passing a design review does not mean WCAG conformance. Before release, test with VoiceOver on Safari and iOS, NVDA on Firefox or Chrome, and TalkBack on Android.
 
-| Surface | Status | Findings |
-| --- | --- | --- |
-| Design tokens | Changes requested 29 December 2026 | See "Design system tokens" |
-| Docs and blog | Waiting for designs | |
-| Console and API keys | Waiting for designs | |
-| Charts | Waiting for designs | |
-| Playground and sharing | Waiting for designs | |
-| Terms, license and billing modals | Waiting for designs | |
-| Emails | Waiting for designs | |
+### Pass and fail
+
+Reviews follow the release order in the delivery plan, starting with R1. Each result covers one flow at one screen size, in one named version of the artboards.
+
+- **Pass:** the five items above are present and no blocking finding is open.
+- **Fail (blocking):** the design breaks a WCAG 2.2 A or AA criterion, or a requirement in this document, or a required state is missing.
+- **Note:** an improvement or house rule that does not block. House rules marked above are notes unless the owning thread adopts them.
+- **Not checked:** needs a built page. It is recorded as such, never as a pass.
+
+A changed screen loses its pass and is reviewed again. Fixes are rechecked before the result changes.
+
+### Results
+
+| Flow | Artboards or files, version | Phone | Tablet | Desktop | Findings |
+| --- | --- | --- | --- | --- | --- |
+| None submitted yet | | | | | |
+
+Design tokens were reviewed on 29 December 2026, with changes requested. See "Design system tokens".
 
 WCAG references: [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [What's new in 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)
