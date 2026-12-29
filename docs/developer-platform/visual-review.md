@@ -129,7 +129,7 @@ Checked from `docs/screens/DOC-1-quickstart-default-*.png`, in the default state
 | 4 | V4 | A table row that contains inline code is 0.5 px taller than the others (47.5 against 47 px), so everything below sits on half pixels. The 390 and 768 artboards end at 3928.5 and 3817.5 px | Whole pixel rows |
 | 5 | V13 | The header sets "Dev" in gray type beside the wordmark. The Open Graph images use the Runway Dev lockup | One lockup everywhere |
 | 6 | V8 | The page title is "Make your first video". The card and Open Graph image for this page say "Generate your first video" | One title |
-| 7 | V10 | The Go live card uses `console-card.jpg`, which has the cut-off step at its right edge | The corrected image |
+| 7 | V10 | The Go live card uses `console-card.jpg`, which has the cut-off step at its right edge | The corrected `console-card.jpg`, which now passes |
 
 What passes, measured: header 72 and 56 px, side navigation 240 px with 36 px rows, 720 px text column, card radius 16 px, code and callout radius 12 px, and type sizes and line heights. Large flat colors match the tokens within 1 per channel. Light and dark have the same layout, and nothing is clipped. The example cost (60 credits, $0.60), ratio, language versions and link expiry match Runway's docs.
 
@@ -143,13 +143,13 @@ Notes that do not block:
 
 ### Card and Open Graph samples, 29 December 2026
 
-Checked against `cards/imagery.md`. Andrew has not chosen the direction, so these results cover execution only.
+Checked against `cards/imagery.md`. These results cover the samples only. Andrew has since approved the direction, and the full set will be checked separately when it lands, against the 64 px margin on all sides that the art thread is moving to.
 
 | Files | Result | Measured |
 | --- | --- | --- |
 | 16 `*-og-*.jpg` page samples, and 5 `long-title-og-*.jpg` | Pass | All 1200 × 630 px. Lockup starts at x 64, y 56 in every file. Text stays inside the 64 px side margins and 940 px title width. Lowest sampled contrast is 6.9:1 |
 | 10 of 11 `*-card.jpg` | Pass | All 1280 × 720 px, with no visible defects |
-| `console-card.jpg` | **Fail** | A sliver of a ninth step, about 11 px wide, is cut off at the right edge (x 1269 to 1280, y 64 to 82) |
+| `console-card.jpg` | Pass after a fix | The first version had a sliver of a ninth step about 11 px wide at the right edge. In the corrected file the last step is about 93 px wide |
 | Card titles and captions, `quickstart-loop.mp4` | Not reviewed | Card text will be checked on the docs pages |
 
 Notes that do not block:
