@@ -84,7 +84,7 @@ All sizes are CSS pixels, measured from Runway's stylesheets.
 | Asset card | radius 16, padding 6; media radius 12 |
 | Notice, callout or inline alert | radius 10, padding 10 above and below text and 12 at the sides; full-width bar on phones 14 and 16. Below a button, use the side value |
 | Phone sheet | radius 20 at the top; padding 16, with 32 at the bottom for the home bar |
-| Code panel | radius 12; toolbar padding 8 around controls 32 high; code padding 12 above and below, 16 at the sides |
+| Code panel | radius 12; toolbar padding 8 around controls 32 high; source label 12 after the languages or title, so it stays still when Copy changes width; code padding 12 above and below, 16 at the sides |
 | Page shell | surface radius 16, gutter 12; header 72, or 56 on phones. See [Rounded shell](#rounded-shell) |
 
 ### Touch sizes
@@ -182,6 +182,7 @@ The rounded surface stays in place while the page scrolls. Content moves inside 
 - **"On this page" bar:** it sits inside the surface, at the top, and the corners cut it off too. It has `--space-gutter` on all four sides: 16 on phones and 20 on tablets.
 - **Console:** it uses the same shell with its own side navigation. Pass it as `tree`.
 - **Log in and sign up:** they use the shell with `sidebar={false}`.
+- **Footer:** one row, 60 high, with links at the start and the theme at the end. Its words line up with the header's side padding: 24, or 16 on phones.
 - **Exceptions:** emails and share images have no shell.
 
 The Components page has scrolled and end of page boards at 1440, 768 and 390, in dark and light.
@@ -230,6 +231,16 @@ Below 1024, the header's menu button opens one full-screen menu. Docs, console a
 - **Behavior:** the page behind doesn't scroll. The list opens with the current row in the middle. Focus moves into the menu and Tab stays inside it, header included. Escape, picking a link or pressing the button again closes it, and focus returns to the button.
 
 In Paper, pass your list as `tree` and your top links as `links`. The DS-5 boards show it open at 390 and 768 in dark and light, halfway through opening, and with the console's list.
+
+### Short text
+
+- **Text that aligns to the start:** use `text-wrap: pretty`, so no word ends up alone on the last line. This is the default for headings, paragraphs, help text, notices, toasts and dialogs.
+- **A short note under a button:** center it and use `text-wrap: balance`, so its lines are close to the same length. Use it for up to about three lines, in 13 pixel secondary text. The terms note on sign up is the example.
+- **Card titles and descriptions:** keep them at the start and use `text-wrap: balance`.
+- **Words that stay together:** links to named documents, such as Terms of Use, and words with a hyphen, such as "five-second". Use `white-space: nowrap`.
+- **Links that open a new tab:** the words "(opens in a new tab)" are for screen readers only. Don't draw them.
+
+Paper supports `textWrap` in component code, and the shared components already set it.
 
 ### Phone boards
 
