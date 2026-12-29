@@ -34,7 +34,7 @@ Andrew chose on December 29, 2026 to build the first-call path as a working demo
 | --- | --- |
 | Path | Read the quickstart, create a key, run one model in the playground, see the matching code |
 | Flows | DOC-1, KEY-1, PLY-1, PLY-2, PLY-3, PLY-4 |
-| Needs first | Tokens and icons, the Paper screens for those flows, terms wording |
+| Needs first | Tokens and icons, the Paper screens for those flows after they pass all three reviews, terms wording |
 | Working assumption | Keys and generations are simulated and labeled as such, so no Runway credentials or credits are used |
 | Ready when | The path works at mobile, tablet and desktop sizes, by keyboard, and with reduced motion, including one failed run |
 
@@ -161,6 +161,8 @@ C6 reads "lifeline" in the brief as [Liveline](https://github.com/benjitaylor/li
 | X10 | Every flow covered end to end | Product | Delivery | Every release |
 | X11 | Release planning with product | Delivery | Product | R0 |
 | X12 | Everything documented | Each thread | Delivery | Every release |
+| X13 | Pixel-perfect screens | Visual review | All design threads | Every release |
+| X14 | Independent check that no flow has a gap | Flow review | Product, delivery | Every release |
 
 ## Dependencies
 
@@ -180,7 +182,7 @@ flowchart LR
   C --> E
   D --> A
   N[Docs content] --> D
-  D --> Q[Accessibility check]
+  D --> Q[Visual, flow and accessibility reviews]
   C --> Q
   G --> Q
   E --> Q
@@ -244,18 +246,42 @@ These are not in the brief, but the job posting asks for them or Runway's curren
 | G17 | No flow for searching the docs, or for an outage | Both are common ways into and out of a page | Product | R1 |
 | G18 | No flow for notification preferences | Limit, billing and key emails need a place to manage who receives them | Product | R2 |
 
-## Release gate
+## Review and release gate
+
+Andrew asked for pixel-perfect work with nothing missed, so every design is checked three times by threads that did not draw it.
+
+| Review | Thread | Passes when |
+| --- | --- | --- |
+| Visual | Check every screen is pixel perfect | Spacing, type, color, icons and components match the tokens and each other, at mobile, tablet and desktop sizes |
+| Flow | Check every flow for gaps | Each scheduled flow can be followed from start to finish, including empty, loading, error and limit states |
+| Accessibility | Check developer platform accessibility | Its criteria are met, with no blocking findings open |
+
+A design is done only when all three have passed the same version. How a review works:
+
+1. The design thread names the exact artboards or files that are ready.
+2. Each reviewer records pass or fail against flow IDs and screen sizes, with evidence for every failure.
+3. A failure goes to the owning thread and to delivery. The owner fixes it, and the reviewer who failed it checks it again.
+4. A change made after a pass sends the affected screens back through all three.
+5. A failure is never waived silently. Anything deferred is listed here with its reason.
 
 A release is ready when all of these are true:
 
-1. Every coverage row in the release links to a finished Paper artboard, file or page.
-2. Each screen exists at mobile, tablet and desktop sizes, with its empty, loading and error states.
-3. Accessibility has reviewed it and blocking findings are fixed.
-4. Legal has reviewed anything about terms, enforcement, money, sharing or brand use. This is a review by Claude and does not replace a lawyer.
-5. Proposed functionality is labeled where Runway doesn't offer it today.
-6. Every flow scheduled for the release can be followed from start to finish without a missing screen.
-7. The thread's documentation is in `docs/developer-platform/` in its own file.
-8. The release blog post is drafted.
+1. Every coverage row and scheduled flow in the release links to finished work that has passed all three reviews.
+2. Legal has reviewed anything about terms, enforcement, money, sharing or brand use. This is a review by Claude and does not replace a lawyer.
+3. Proposed functionality is labeled where Runway doesn't offer it today.
+4. Each thread's documentation is in `docs/developer-platform/` in its own file.
+5. The release blog post is drafted.
+
+### Results
+
+No design has been submitted for review yet.
+
+| Release | Visual | Flow | Accessibility |
+| --- | --- | --- | --- |
+| R1 | Not started | Not started | Not started |
+| R2 | Not started | Not started | Not started |
+| R3 | Not started | Not started | Not started |
+| R4 | Not started | Not started | Not started |
 
 ## Open questions
 
