@@ -118,11 +118,11 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 | Flow or surface | Files checked | 390 | 768 | 1440 | Open findings |
 | --- | --- | --- | --- | --- | --- |
 | DOC-1 | 18 redrawn files, 29 December 2026: default, scrolled and end, at three sizes in both themes | **Fail** | **Fail** | Pass | Re-check findings 1 and 2 at 768, and 3 at 390 and 768 |
-| KEY-1 | 57 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | First release findings 1 (768 and 1440) and 2 |
+| KEY-1 | 57 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | First release findings 1 (768 and 1440), 2 and 3 |
 | ACC-1 | 33 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | Pass | Pass | V18 at 390: the sign up form scrolls, and no scrolled images were supplied |
 | ACC-2 | 30 files a theme, redrawn, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
-| BIL-1 | 46 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | First release findings 1 (768 and 1440) and 2 |
-| KEY-4 and key list, BIL-4, USE-1, POL-1, PRJ-1, Home, ACC-9 | The other 156 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | First release findings 1 (768 and 1440) and 2. ACC-9 also has no scrolled images |
+| BIL-1 | 46 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | First release findings 1 (768 and 1440), 2 and 3 |
+| KEY-4 and key list, BIL-4, USE-1, POL-1, PRJ-1, Home, ACC-9 | The other 156 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | First release findings 1 (768 and 1440), 2 and 3. ACC-9 also has no scrolled images |
 | PLY-1 | 11 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 2, 6, 7, 8, 11 and 12 |
 | PLY-2 | 5 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 6, 7 and 9 |
 | PLY-3 | 6 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 4, 5, 6, 7, 8, 10 and 12 |
@@ -138,6 +138,7 @@ Checked all 322 files in `console/screens/dark` at contact sheet size, 12 light 
 | --- | --- | --- | --- |
 | 1 | V19 | Side padding inside the shell is 24 px at 768. Top padding is about 32 px at 768 and 1440. The spacing rule arrived after these were drawn | 20 px at the sides at 768. 36 and 48 px at the top |
 | 2 | V20 | The project switcher is the only menu drawn open. The environment, status, creator, date range, key, model and tag filters, the row menu, Pay with, Country, State and the support topic have no open state | An open state for each, from the shared set. Country and State are bottom sheets on phones |
+| 3 | V11 | The first two releases are for a single owner, but these screens show other people. Alex Kim is the signed-in person in KEY-1, BIL-1, Home 01 and 02, and USE-1 04 and 05, and is the name on the card in BIL-1. Mei Tanaka and Jonas Weber are in the Created by column of every filled key list, KEY-4 included. Member states are drawn in KEY-1 10, KEY list 04, BIL-1 08 and 09, BIL-4 04, KEY-4 05 and PRJ-1 04. Found in the render code, with six screens checked by eye at 1440 | Maya Chen as the only person. The member states move to the third release |
 
 What passes, measured: the header is 72 px and the gap 12 px on every page at 768 and 1440, with 16 px corners. Phones have a 56 px header under the status bar, rounded top corners, and rounded bottom corners at the end of the page. Fields are 44 px with 16 px text at 768. The three differences from the shared shell are accepted: the project in the header, the 64 px icon rail at 768, and the concept label inside the surface.
 
@@ -145,7 +146,7 @@ Notes that do not block:
 
 - Console phone screens include a status bar. Docs, playground and design system screens do not.
 - The project is Storyboard app here and Storefront in the emails. Settled: it is Storyboard app everywhere, and the emails are changing.
-- Sam Ortiz, Mei Tanaka and Alex Kim appear beside the three agreed people. Settled: they are fine from the third release on, and must not appear on screens in the first two.
+- Sam Ortiz, Mei Tanaka and Alex Kim appear beside the three agreed people. Settled: they are fine from the third release on, and must not appear on screens in the first two. See finding 3.
 - In light, `chart-2` and `chart-3` are both very dark and hard to tell apart where they touch. This belongs to the design system.
 
 ### Menus and spacing in the design system, 29 December 2026
