@@ -119,11 +119,12 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 | Flow or surface | Files checked | 390 | 768 | 1440 | Open findings |
 | --- | --- | --- | --- | --- | --- |
 | DOC-1 to DOC-7 | 325 files, dark and light, 29 December 2026: 12 page types at rest, in the middle and at the end, and every open menu and state | **Fail** | Pass | **Fail** | Docs site findings 2 and 3 (390) and 1 (1440). Everything else passes |
-| KEY-1 | Third export, dark and light, 29 December 2026 | **Fail** | **Fail** | Pass | Third export findings 1 (390) and 3 (390 and 768) |
+| KEY-1 | Fourth export, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
 | ACC-1 | 33 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | Pass | Pass | V18 at 390: the sign up form scrolls, and no scrolled images were supplied |
 | ACC-2 | 30 files a theme, redrawn, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
-| BIL-1 | Third export, dark and light, 29 December 2026 | **Fail** | **Fail** | Pass | Third export findings 2 (390) and 3 (390 and 768) |
-| KEY-4 and key list, BIL-4, USE-1, POL-1, PRJ-1, Home, ACC-9 | The other 156 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | First release findings 1 (768 and 1440), 2 and 3. ACC-9 also has no scrolled images |
+| BIL-1 | Fourth export, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
+| KEY-4 and key list | 77 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | Pass | Pass | Key list findings 1 and 2 (390) |
+| BIL-4, USE-1, POL-1, PRJ-1, Home, ACC-9 | The other 156 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | First release findings 1 (768 and 1440), 2 and 3. ACC-9 also has no scrolled images |
 | PLY-1 | 11 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 2, 6, 7, 8, 11 and 12. Padding finding 2 at 768 |
 | PLY-2 | 5 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 6, 7 and 9 |
 | PLY-3 | 6 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 4, 5, 6, 7, 8, 10 and 12 |
@@ -171,6 +172,17 @@ Compared every file with the second redraw and viewed the changed areas and new 
 | 1 | V12 | `KEY-1-22-no-answer-390`: the title leaves "created" alone on its second line | A shorter title, or two even lines |
 | 2 | V10 | `BIL-1-20-add-card-germany-390`: a scroll bar shows, but every field fits with space left below | No scroll bar |
 | 3 | V5 | The header's menu button has three lines, and KEY-1-10 opens a side drawer. The shared menu arrived after these were drawn | The shared two-bar button, and `SiteMenu` full screen below the header |
+
+#### Fourth export, key list and key pages
+
+Every KEY-1 and BIL-1 image that has an earlier version was compared with it. The only changes are the menu button, Policy leaving the navigation, and the two fixes, so all three findings above are fixed. The key list and key pages were viewed at every size in dark, and in light at 390, 768 and a sample at 1440.
+
+| # | Check | Finding | Expected |
+| --- | --- | --- | --- |
+| 1 | V21 | `KEY-4-03-leaked-390` and the scrolled version: "See where" has 30 px below it to the end of the red band, and the sides are 16 px | About 16 px below the words. The tap area can reach into the padding |
+| 2 | V12 | `KEY-4-detail` at 390: "today." is alone on a line under "Is this traffic yours?" in 05, and "usual." under "Requests by hour" in 05, 07 and 08 | Balance these lines like the dialog titles, or shorten the text |
+
+Does not block: the arrow before "API keys" on a key page starts at 21.5 px, and the title starts at 18 px. The arrow at the end of each phone row stops 5.5 px short of the buttons' right edge. Both come from space inside the icon.
 
 ### Site menu in the design system, 29 December 2026
 
