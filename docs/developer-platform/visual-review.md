@@ -144,14 +144,27 @@ What passes, measured: the header is 72 px and the gap 12 px on every page at 76
 
 Notes that do not block:
 
-- Console phone screens include a status bar. Docs, playground and design system screens do not.
+- Console phone screens include a status bar. Docs, playground and design system screens do not. Settled: phone screens show the web page only, with no status bar and no browser bar, so the console changes.
 - The project is Storyboard app here and Storefront in the emails. Settled: it is Storyboard app everywhere, and the emails are changing.
 - Sam Ortiz, Mei Tanaka and Alex Kim appear beside the three agreed people. Settled: they are fine from the third release on, and must not appear on screens in the first two. See finding 3.
-- In light, `chart-2` and `chart-3` are both very dark and hard to tell apart where they touch. This belongs to the design system.
+- In light, `chart-2` and `chart-3` are both very dark and hard to tell apart where they touch. This belongs to the design system. Fixed there: light `chart-2`, `chart-4` and `chart-5` changed.
 
 ### Menus and spacing in the design system, 29 December 2026
 
-The six menu boards pass: 36 px rows, 44 px on touch, checks beside the picked option, and a sheet for the combobox at 390. Two words differ from the console: "Revoke key" where the console says "Disable key", and the role "Billing" where the emails say "Billing admin".
+The six menu boards pass: 36 px rows, 44 px on touch, checks beside the picked option, and a sheet for the combobox at 390. Two words differed from the other surfaces and are fixed: "Disable key" and "Billing admin".
+
+Re-checked at 22:46 in both themes, with the new date field and calendar on the 1440 boards and the four component images:
+
+- The light chart colors pass. Each one differs from the next by at least 1.86 to 1, and has at least 3.86 to 1 on the page backgrounds. In dark, neighbors 1 to 2 and 2 to 3 differ by 1.41 and 1.47, but their hues are far apart. Charts still need a legend or labels.
+- The calendar passes: the weekdays are right for December 2026 and January 2027, past days are struck through, and today, focus and the picked day look different from each other.
+- The refreshed shell images at 390 and 768 pass V18 again.
+
+| # | Check | Finding | Expected |
+| --- | --- | --- | --- |
+| 1 | V20 | In the Theme menu the picked option has a check but regular weight. Every other picked option is medium | Medium weight |
+| 2 | Coverage | The component boards are 4098 px high and the two images cover the top and bottom 2000 px, so 98 px in the middle, through the narrow notice, is in neither image | An image of the narrow notice in both themes |
+
+Notes: the three date examples have no captions, unlike every other group on the board, and the 1440 menu images are 1436 px wide, so they are slightly reduced.
 
 ### Rounded shell (V18), 29 December 2026
 
