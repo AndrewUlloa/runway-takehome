@@ -1,0 +1,66 @@
+@import "@fontsource-variable/geist/index.css";
+@import "@fontsource-variable/geist-mono/index.css";
+@import "./tokens.css";
+
+:root {
+  /* Fontsource registers the families under these names. The Japanese and
+     Korean fallbacks cover scripts that Geist has no glyphs for. */
+  --font-sans:
+    "Geist Variable", "Hiragino Sans", "Noto Sans JP", "Apple SD Gothic Neo",
+    "Noto Sans KR", system-ui, sans-serif;
+  --font-mono: "Geist Mono Variable", ui-monospace, Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--color-bg-primary);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: var(--text-primary);
+  line-height: var(--text-primary--line-height);
+}
+
+a {
+  color: var(--color-text-accent);
+  text-underline-offset: 0.2em;
+}
+
+/* An outline survives forced colors mode. A box shadow does not. */
+:focus-visible {
+  outline: 2px solid var(--color-focus-solid);
+  outline-offset: 2px;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  inset-block-start: var(--space-8);
+  inset-inline-start: var(--space-8);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-md);
+  background: var(--color-action-primary);
+  color: var(--color-text-on-accent);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+.concept-note {
+  margin: 0;
+  padding: var(--space-8) var(--space-16);
+  border-block-end: 1px solid var(--color-border-default);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+  text-align: center;
+}

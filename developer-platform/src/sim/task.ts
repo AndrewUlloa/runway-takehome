@@ -1,0 +1,123 @@
+// Simulated generation tasks. State is worked out from the clock, so a run
+// survives a reload and tests don't need to wait.
+// Statuses and failure codes follow https://docs.dev.runwayml.com/errors/task-failures.md
+
+import { creditCost, type GenerationRequest } from "./request";
+
+export type TaskStatus =
+  | "PENDING"
+  | "THROTTLED"
+  | "RUNNING"
+  | "SUCCEEDED"
+  | "FAILED"
+  | "CANCELLED";
+
+export type Scenario = "success" | "throttled" | "moderated" | "internal";
+
+interface Failure {
+  failureCode: string;
+  failure: string;
+  /** Runway charges for input moderation and refunds other failures. */
+  charged: boolean;
+}
+
+const FAILURES: Partial<Record<Scenario, Failure>> = {
+  moderated: {
+    failureCode: "SAFETY.INPUT.TEXT",
+    failure: "The prompt was rejected by content moderation.",
+    charged: true,
+  },
+  internal: {
+    failureCode: "INTERNAL",
+    failure: "Something went wrong while generating.",
+    charged: false,
+  },
+};
+
+const PENDING_MS = 1200;
+const THROTTLED_MS = 4000;
+const RUNNING_MS: Record<Scenario, number> = {
+  success: 7000,
+  throttled: 7000,
+  moderated: 1500,
+  internal: 4000,
+};
+
+export interface Run {
+  id: string;
+  request: GenerationRequest;
+  scenario: Scenario;
+  createdAt: number;
+  cancelledAt: number | null;
+}
+
+export interface Task {
+  id: string;
+  status: TaskStatus;
+  /** 0 to 1. Only meaningful while running. */
+  progress: number;
+  elapsedMs: number;
+  /** Credits held while the task is open, or charged once it ends. */
+  credits: number;
+  failure?: string;
+  failureCode?: string;
+}
+
+export function startRun(
+  request: GenerationRequest,
+  scenario: Scenario = "success",
+  now = Date.now(),
+): Run {
+  return {
+    id: crypto.randomUUID(),
+    request,
+    scenario,
+    createdAt: now,
+    cancelledAt: null,
+  };
+}
+
+export function readTask(run: Run, now = Date.now()): Task {
+  const runningAt =
+    PENDING_MS + (run.scenario === "throttled" ? THROTTLED_MS : 0);
+  const endsAt = runningAt + RUNNING_MS[run.scenario];
+  const at = Math.max(0, (run.cancelledAt ?? now) - run.createdAt);
+  const cost = creditCost(run.request);
+  const base = {
+    id: run.id,
+    progress: Math.min(
+      1,
+      Math.max(0, (at - runningAt) / RUNNING_MS[run.scenario]),
+    ),
+    elapsedMs: Math.min(at, endsAt),
+    credits: cost,
+  };
+
+  if (run.cancelledAt !== null) {
+    return { ...base, status: "CANCELLED", credits: 0 };
+  }
+  if (at < PENDING_MS) return { ...base, status: "PENDING" };
+  if (at < runningAt) return { ...base, status: "THROTTLED" };
+  if (at < endsAt) return { ...base, status: "RUNNING" };
+
+  const failed = FAILURES[run.scenario];
+  if (!failed) return { ...base, status: "SUCCEEDED" };
+  return {
+    ...base,
+    status: "FAILED",
+    credits: failed.charged ? cost : 0,
+    failure: failed.failure,
+    failureCode: failed.failureCode,
+  };
+}
+
+export function isFinished({ status }: Task): boolean {
+  return (
+    status === "SUCCEEDED" || status === "FAILED" || status === "CANCELLED"
+  );
+}
+
+/** A finished task can't be cancelled, so it is returned unchanged. */
+export function cancelRun(run: Run, now = Date.now()): Run {
+  return isFinished(readTask(run, now)) ? run : { ...run, cancelledAt: now };
+}

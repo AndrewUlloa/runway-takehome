@@ -1,0 +1,21 @@
+{
+  "root": false,
+  "extends": "//",
+  "files": {
+    "includes": ["**", "!dist", "!.astro", "!src/styles/tokens.css"]
+  },
+  "overrides": [
+    {
+      // Biome can't see that Astro templates use frontmatter imports.
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedImports": "off",
+            "noUnusedVariables": "off"
+          }
+        }
+      }
+    }
+  ]
+}

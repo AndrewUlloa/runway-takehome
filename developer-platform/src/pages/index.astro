@@ -1,0 +1,32 @@
+---
+import Base from "../layouts/Base.astro";
+---
+
+<Base
+  title="First-call demo"
+  description="Foundation for the first-call demo. Screens follow the Paper designs."
+>
+  <main id="main" tabindex="-1">
+    <h1>First-call demo</h1>
+    <p>
+      The quickstart, key creation and playground screens will be built here from
+      the Paper designs.
+    </p>
+  </main>
+</Base>
+
+<style>
+  main {
+    max-width: var(--container-prose);
+    margin-inline: auto;
+    padding: var(--space-64) var(--space-24);
+  }
+
+  h1 {
+    margin: 0 0 var(--space-12);
+    font-size: var(--text-heading-1);
+    line-height: var(--text-heading-1--line-height);
+    font-weight: var(--font-weight-semibold);
+    letter-spacing: var(--tracking-heading);
+  }
+</style>
