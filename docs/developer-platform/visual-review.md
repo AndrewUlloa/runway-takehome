@@ -119,7 +119,10 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 | ACC-1 | 9 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 and 6 |
 | ACC-2 | 7 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 and 6 |
 | BIL-1 | 12 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 to 7, and 9 |
-| PLY-1 to PLY-4 | None yet | Not reviewed | Not reviewed | Not reviewed | |
+| PLY-1 | 11 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 2, 6, 7, 8, 11 and 12 |
+| PLY-2 | 5 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 6, 7 and 9 |
+| PLY-3 | 6 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 4, 5, 6, 7, 8, 10 and 12 |
+| PLY-4 | 4 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1 to 7 |
 
 Rows are added as other flows, emails and the demo are submitted.
 
@@ -172,6 +175,35 @@ Notes that do not block:
 
 The design system thread settled the shared values the same day. The table above and the component sizes use its answers.
 
+### Playground: PLY-1 to PLY-4, 29 December 2026
+
+Checked from all 26 images in `playground/screens/`. They are exactly 2x. Light was not supplied. Also missing: the start page and first result at 768, a running task at 390 and 768, and creating a key at 390 and 768. The states boards are drawn only at 1440.
+
+| # | Check | Finding | Expected |
+| --- | --- | --- | --- |
+| 1 | V13 | Every header sets "Dev" in gray type beside a 24 px wordmark, 142 px wide in total | The Runway Dev lockup, 30 px high |
+| 2 | V5 | At 1440, Sign up is 400 px wide and Create an API key is 480 px. Sign up is also 400 px at 768 | 640 px, like Before your first run |
+| 3 | V6 | The code panel in `PLY-4-code-open-390` has a 16 px radius | 12 px |
+| 4 | V1 | The selected code tab at 390 is `#262630`, and the selected half of Original / Result is `#2d3039` at every size | `tab-selected`, `#31323f` |
+| 5 | V8 | Code tabs have an underline at 1440 and in the 768 drawer, and a filled pill at 390. The languages also differ from the docs | The shared code panel tabs, in the same order |
+| 6 | V7 | Close is a 16 px white icon in dialogs, but a 20 px gray one in Sign up at 390 and the code drawer. The 768 icon strip looks about 18 px | 16 px and one color |
+| 7 | V8 | At 1440 the side navigation marks the starting point or the run. At 768 it always marks Create | The same current item at both sizes |
+| 8 | V8 | At 1440 the first result reads "Finished in 9 s, 5 credits used" without an icon. The video result has the icon but not the credits. At 390 both have both | One pattern |
+| 9 | V8 | The agreement checkbox sits in a filled box in the terms, and in an outlined box for the face scan | One style |
+| 10 | V11 | Failed, not charged says the 84 credits "are back in your balance". These were trial credits, and the header balance is 0 | Say the trial credits are back |
+| 11 | V11 | The sample says "Yours will look different", then the first result is the same picture | A different picture |
+| 12 | V8 | Phone fields are 40 px high with 14 px text. The shared phone field is 44 px with 16 px text | The shared phone field, once the size is in the component table |
+
+What passes, measured: header 72 and 56 px, side navigation 240 px with 36 px rows and 10 px radius, page surface radius 16 px, gutter 12 px, buttons 40 px with 12 px radius and 32 px with 8 px, fields 10 px, cards 16 px with 6 px padding and 12 px media, the terms dialog 640 px, and the drawer 400 px with an 8 px inset. Sampled flat colors match the tokens, apart from finding 4. Nothing is clipped. Prices match Runway's pricing page: 5 credits for a 720p Gen-4 Image, 28 a second for Aleph 2.0, 12 for Gen-4.5, 5 for Gen-4 Turbo and 21 for an ad localization. The trial credit sums add up.
+
+Notes that do not block:
+
+- At 768 the open example leaves most of the right pane empty. The code could sit there instead of behind View code.
+- "Agree to the terms to get 100 trial credits." leaves one word on its last line at 768.
+- The code shortens the prompt with an ellipsis, although every value on screen should match the real request. Wrapping it would fix this.
+- Underlines run past the word where a link breaks across lines, after "Terms of" and "Usage".
+- Dialog states are drawn 437 px wide, so wrapping will change at the real width.
+
 ### Card and Open Graph samples, 29 December 2026
 
 Checked against `cards/imagery.md`. These results cover the samples only. Andrew has since approved the direction, and the full set will be checked separately when it lands, against the 64 px margin on all sides that the art thread is moving to.
@@ -206,14 +238,12 @@ The Icons page asks for company names in text without logos, so the Google and A
 
 ### Components page, 29 December 2026
 
-Checked from the component and shell images in `design-system/file/`. The page isn't passed yet.
+Checked from the component and shell images in `design-system/file/`. Pass after fixes, in light and dark.
 
-| # | Check | Finding | Expected |
-| --- | --- | --- | --- |
-| 1 | V4 | In the phone sheet, the close icon sits about 8 px lower than the title. In the modal and drawer they line up | Lined up |
-| 2 | V1 | The disabled tab label is about `#a1a1a4` in light, which is `text-disabled`. Disabled buttons, fields and choices use the darker label | `text-tertiary` |
-| 3 | V13 | The site header sets "Dev" in gray type beside the wordmark | The Runway Dev lockup |
+Three findings were fixed and re-checked the same day: the phone sheet's close icon now lines up with its title within 1 px, disabled tab labels use `text-tertiary`, and the site header draws the Runway Dev lockup 30 px high. The disabled menu item isn't drawn on the page, so it is not reviewed.
 
-What passes: 40 px buttons have a 12 px radius and 40 px fields 10 px. The 32 and 28 px sizes have 8 px. The modal, confirmation, drawer and toast widths match. The shell surface has a 16 px radius. The page shell in light and the 390 shell were not exported, so they are not reviewed.
+One open question: the page shows a phone field 44 px high with 16 px text, but the component size table doesn't list it.
+
+What passes: 40 px buttons have a 12 px radius and 40 px fields 10 px. The 32 and 28 px sizes have 8 px. The modal, confirmation, drawer and toast widths match. The shell surface has a 16 px radius.
 
 Both suggestions on the design system file were fixed and re-checked the same day: the type sample now shows all 12 sizes, and the standard allows its Start here page to link to every file.
