@@ -10,7 +10,7 @@ Requirements for the docs site, console, playground, blog and emails, plus a con
 2. **Add status tokens.** There are none for danger, warning, success or info, and billing, limits and key expiry all need them. Tested candidates are below.
 3. **Add chart and code syntax tokens.** Neither exists. Both need light and dark sets.
 4. **Give the blue tile its own focus ring.** The light accent ring on `--surface-new-chat-tile` is 1.11:1. A ring drawn outside the button with a visible gap avoids this.
-5. **Choose fonts for more scripts before localizing.** The bundled Geist file has no Arabic, Hebrew, Devanagari, Chinese, Japanese or Korean glyphs. It does cover extended Latin, Vietnamese, Greek and Cyrillic.
+5. **Add Japanese and Korean fonts before launch.** The bundled Geist file has neither script. It covers English, French and Brazilian Portuguese. It also lacks Arabic, Hebrew, Devanagari and Chinese, which matters only if those languages are added later.
 
 ## Token contrast
 
@@ -91,13 +91,14 @@ Each status color also passes as a fill with a `--surface-panel` label (6.57 or 
 
 ### Localization
 
-- Runway's Help Center says the app is [currently only available in American English](https://help.runwayml.com/hc/en-us/articles/25563791920147-Translating-Runway-into-a-different-language) and points people to Chrome translation. There is no existing language list to match, so the launch languages need a product decision.
+- Launch languages match Runway's marketing site: English, [Japanese](https://runway.com/ja), [Korean](https://runway.com/ko), [French](https://runway.com/fr) and [Brazilian Portuguese](https://runway.com/pt-br). The app itself is [currently only available in American English](https://help.runwayml.com/hc/en-us/articles/25563791920147-Translating-Runway-into-a-different-language).
+- For Japanese and Korean, allow more line height, do not use italics or letter spacing for emphasis, and check line breaks in headings and buttons. Use `word-break: keep-all` for Korean, with `overflow-wrap: anywhere` as a fallback.
 - Allow 40% text growth, and 100% for labels under about 10 characters *(house rule)*. Labels wrap. They do not truncate.
 - Use logical properties such as `margin-inline-start`, never left or right. Flip arrows, breadcrumbs, drawers and progress in right-to-left layouts. Do not flip code, media controls, logos or numerals.
 - Code, API keys, URLs and model IDs stay left-to-right inside right-to-left text. Wrap them in `<bdi>` or `dir="ltr"`, and mark them `translate="no"`.
 - Set `lang` and `dir` on the page, and `lang` on passages in another language. List languages by their own names, without flags.
 - Format dates, numbers and currency by locale. Show the time zone on usage data and key expiry.
-- Provide one German-length mock and one right-to-left mock for each main template.
+- Provide one French or Portuguese mock and one Japanese or Korean mock for each main template. No launch language is right-to-left, so a right-to-left mock is optional. Build with the direction rules above so one can be added later.
 
 ## Requirements by surface
 
@@ -188,7 +189,7 @@ For each main screen, provide:
 2. Focus, touch, loading, empty, error and permission states.
 3. Reading order, heading levels and names for icon-only controls.
 4. A reduced motion note for anything that moves.
-5. A long-text version and a right-to-left version of the template.
+5. A French or Portuguese version and a Japanese or Korean version of the template.
 
 Contrast and layout can be checked from designs. Keyboard, screen reader, zoom and forced colors need the built pages, so passing a design review does not mean WCAG conformance. Before release, test with VoiceOver on Safari and iOS, NVDA on Firefox or Chrome, and TalkBack on Android.
 
