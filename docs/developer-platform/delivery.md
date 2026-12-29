@@ -259,7 +259,9 @@ Andrew asked for pixel-perfect work with nothing missed, so every design is chec
 | Flow | Check every flow for gaps | Each scheduled flow can be followed from start to finish, including empty, loading, error and limit states |
 | Accessibility | Check developer platform accessibility | Its criteria are met, with no blocking findings open |
 
-A design is done only when all three have passed the same version. How a review works:
+A design is done only when all three have passed the same version. Keyboard, screen reader, zoom and forced colors can't be judged in Paper. Accessibility marks those "not checked", and they must pass in the built demo for the first-call path. For screens that stay in Paper, they remain listed as not checked.
+
+How a review works:
 
 1. The design thread names the exact artboards or files that are ready.
 2. Each reviewer records pass or fail against flow IDs and screen sizes, with evidence for every failure.
@@ -277,7 +279,7 @@ A release is ready when all of these are true:
 
 ### Results
 
-No design has been submitted for review yet.
+No design has been submitted for review yet. R0 tokens are on hold: accessibility asked for five changes and will recheck them. Detailed accessibility results are in that thread's `accessibility.md`.
 
 | Release | Visual | Flow | Accessibility |
 | --- | --- | --- | --- |
