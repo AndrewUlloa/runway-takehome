@@ -1,0 +1,2 @@
+examples/*.md linguist-generated=true
+examples/core.md -linguist-generated
