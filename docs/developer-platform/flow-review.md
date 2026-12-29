@@ -10,13 +10,13 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 | Delivery plan | `e9409e7`, rechecked at `42c9200` |
 | Console spec | `fd37f3c`, rechecked at `266d6e4` |
 | Playground spec | `fd0bdb3`, rechecked at `0f4b7e4` |
-| Emails, all in English, with numbers compared in the other four languages | `74f1ae7`, rechecked at `c92ac0f` |
+| Emails, all in English, with numbers compared in the other four languages | `74f1ae7`, rechecked at `f717c20` |
 | Content plan and code samples | `a3043c6`, rechecked at `431dab6` |
 | Legal requirements | `9449efc`, rechecked at `ef9057c` |
 
 ## Result
 
-**Specs: 32 of 63 flows pass, 31 fail. Emails: all 41 flows that send one passed, but the docs review has since found that DOC-4 needs a confirmation email (S18). Designs: 21 flows reviewed, 10 pass and 11 fail.** ACC-1, PRJ-1, KEY-1, KEY-4, BIL-1, POL-1, DOC-2, DOC-3, DOC-6 and DOC-7 pass. ACC-2, ACC-9, USE-1, BIL-4, DOC-1, DOC-4, DOC-5 and PLY-1 to PLY-4 fail. The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, the specs for ACC-2, ACC-9, KEY-4 and BIL-1 fail. Most of their missing states are now drawn, but the console plan doesn't list them yet. BIL-1 and PLY-8 passed until product added states at `43ffdad` (R33).
+**Specs: 32 of 63 flows pass, 31 fail. Emails: all 41 flows that send one pass. Designs: 21 flows reviewed, 10 pass and 11 fail.** ACC-1, PRJ-1, KEY-1, KEY-4, BIL-1, POL-1, DOC-2, DOC-3, DOC-6 and DOC-7 pass. ACC-2, ACC-9, USE-1, BIL-4, DOC-1, DOC-4, DOC-5 and PLY-1 to PLY-4 fail. The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, the specs for ACC-2, ACC-9, KEY-4 and BIL-1 fail. Most of their missing states are now drawn, but the console plan doesn't list them yet. BIL-1 and PLY-8 passed until product added states at `43ffdad` (R33).
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -173,7 +173,7 @@ How closely I looked: every page type and nearly every state at 390 in one theme
 | S15 | Minor | `DOC-3-model-list`, docs home | The count of 89 models doesn't match the source | A stored copy of Runway's models page, read by a summarizing tool, gave 91 IDs, two of them without a listed price | Recount, and say what is counted |
 | S16 | Minor | `DOC-3-model-restricted`, `DOC-3-model-list-restricted` | An admin turns models off, but R1 has one owner and no other admin | Teams arrive in R3. The model page also drops limits, sizes and code, although it says "You can read about it" | Mark both as R3, and keep the full page under the notice |
 | S17 | Major | All DOC-4 Get updates boxes | The sign-up promise doesn't match the email | The page says "One email when something ships. No marketing" and "New posts go to". The email is a monthly digest, classed as promotional | "One email a month about what shipped", and drop "No marketing" |
-| S18 | Major | `DOC-4-changelog-check-email` | The confirmation email doesn't exist | "Open the link we sent" lasts 24 hours, but the email set has only the digest. An expired link has no screen | Add the email, and an expired link state that sends a new one |
+| S18 | Major | `DOC-4-changelog-check-email` | An expired confirmation link has no screen | The link lasts 24 hours. The email itself was missing too, and now exists as DOC-4b at `f717c20` | Draw an expired link state that sends a new one |
 | S19 | Major | `DOC-4-changelog-subscribed` | Change topics leads nowhere | No topics screen is drawn, and the digest has no topics | Remove it, or draw it and add topics to the email |
 | S20 | Minor | `DOC-4-release-post` | Previous names a post that isn't in the list | "Seedance 2.6 on Runway Dev" is "Seedance 2.6 makes 30-second video in 4K" on Releases | Use the same title |
 | S21 | Minor | `DOC-4-changelog-default` | "Every change" leaves changes out | The list goes from 17 to 14 December, then to 3 December. Runway's changelog has entries on 16, 15, 11, 8 and 7 December | Add them, or label the list as a sample |
@@ -286,9 +286,9 @@ The member and admin-request states are in R3, so they don't count against R1. S
 
 ### Emails
 
-**All 41 flows pass at `c92ac0f`, December 29, 2026.** There are now 122 emails, and nine have a second version for Developers who opted in. I built them from source, read every change and new email in English, and compared the numbers and links in the other four languages, which match. Every HTML file carries the concept label.
+**All 41 flows pass at `f717c20`, December 29, 2026.** That version adds DOC-4b, which confirms a subscription and closes the email half of S18. It also gives the retiring model emails made-up names. There are now 123 emails, and nine have a second version for Developers who opted in. I built them from source, read every change and new email in English, and compared the numbers and links in the other four languages, which match. Every HTML file carries the concept label.
 
-| Finding | Status at `c92ac0f` |
+| Finding | Status at `f717c20` |
 | --- | --- |
 | M1 to M24 | Closed |
 
