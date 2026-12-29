@@ -10,13 +10,13 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 | Delivery plan | `e9409e7`, rechecked at `42c9200` |
 | Console spec | `fd37f3c`, rechecked at `266d6e4` |
 | Playground spec | `fd0bdb3`, rechecked at `a48bbda` |
-| Emails, English source, read against the console only | `c5d8881` |
+| Emails, all 93 in English, with numbers and links compared in the other four languages | `74f1ae7` |
 | Content plan and code samples | `a3043c6`, rechecked at `431dab6` |
 | Legal requirements | `9449efc`, rechecked at `ef9057c` |
 
 ## Result
 
-**Specs: 33 of 62 flows pass, 29 fail. Designs: nine flows reviewed (DOC-1, ACC-1, ACC-2, KEY-1, BIL-1, PLY-1 to PLY-4), and all nine fail.** The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, ACC-2, ACC-9 and KEY-4 still fail.
+**Specs: 34 of 62 flows pass, 28 fail. Emails: 30 of the 42 flows that send one pass, 12 fail. Designs: nine flows reviewed (DOC-1, ACC-1, ACC-2, KEY-1, BIL-1, PLY-1 to PLY-4), and all nine fail.** The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, ACC-2, ACC-9 and KEY-4 still fail.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -65,11 +65,11 @@ The findings above are kept as first reported. A finding closes only when every 
 | Finding | Status | Still needed |
 | --- | --- | --- |
 | R1 to R12, R14 to R25 | Closed at `d2cc21f` or earlier. The demo and screens are checked against them as designs | |
-| R13 | Console and most emails match product | Emails LIM-1a and LIM-1b cover project caps but leave out Billing admins |
+| R13 | Closed at emails `74f1ae7`. Project caps have their own emails, LIM-1g and LIM-1h, which go to Billing admins | |
 | R26 | Product decided: every R1 to R3 state is drawn. For R4, console draws the main path and specifies the other states in words | Console |
-| R27 | Product decided: Runway disables a key at once only when it confirms the full key is public. Otherwise the person chooses | Console: add the already disabled version. Emails: KEY-4a fits a confirmed leak, and a possible leak needs its own email |
+| R27 | Product decided: Runway disables a key at once only when it confirms the full key is public. Otherwise the person chooses | Console: add the already disabled version. Emails are done: KEY-4a for a confirmed leak, KEY-4c for a possible one |
 | R28, R30, R31 | Closed at playground `a48bbda`. The new screens match | |
-| R29 | Open | Emails |
+| R29 | Closed at emails `74f1ae7`. PLY-8f now says API too, 12 months, and 250 of 1,000. Two other gift emails still say playground (M5) | |
 
 ## Flow results
 
@@ -82,11 +82,9 @@ This table is the spec result. Designs are in the next section.
 | DOC-1 to DOC-8 | Pass | |
 | PLY-1 to PLY-4 | Pass | |
 | PLY-5 | Pass | |
-| PLY-6, PLY-7, PLY-9, PLY-10, PLY-11 | Pass | |
-| PLY-8 | Fail | R29 |
+| PLY-6 to PLY-11 | Pass | |
 | PRJ-1 | Pass | |
-| PRJ-2 | Fail | R13, R26 |
-| PRJ-3 | Fail | R26 |
+| PRJ-2, PRJ-3 | Fail | R26 |
 | KEY-1, KEY-3, KEY-5, KEY-7 | Pass | |
 | KEY-2, KEY-6 | Fail | R26 |
 | KEY-4 | Fail | R27 |
@@ -184,6 +182,48 @@ Correct: the header shows only the balance the API can spend (R28), the command 
 
 The member and admin-request states are in R3, so they don't count against R1. Still to come: the light set, running at 768 and 390, and the state sheets at 768 and 390.
 
+### Emails
+
+**30 flows pass and 12 fail, December 29, 2026.** Read all 93 emails in English at `74f1ae7`, with the map in `emails.md`, against the flow map, product's roles and recipients, legal's wording and the current console screens. In French, Japanese, Korean and Brazilian Portuguese I compared every number and the count of links, and found no difference. I didn't judge the translations. I looked at four emails as images. Visual quality and accessibility are reviewed separately.
+
+Correct: warning levels, the three payment attempts 24 hours apart, tier numbers and caps, credit sums, the contract notice date, the 31 days overdue and 11 days' notice before suspension, and gift return dates. No email shows a full key or a prompt. Policy emails follow legal's drafts, and none promises a warning first. ACC-1a's 8-digit code and 10 minutes match the console's newest screen. Sending nothing for `THROTTLED` tasks and single blocked requests is right.
+
+| Flows | Emails |
+| --- | --- |
+| ACC-1, ACC-2, ACC-5, ACC-7, ACC-8, ACC-9, DOC-4, PLY-2, PLY-7, PLY-9, PRJ-2, KEY-1, KEY-3 to KEY-7, USE-2, USE-5, BIL-1, BIL-2, BIL-5, POL-2, ENT-1 to ENT-5, INT-1, INT-3 | Pass |
+| POL-3 | Fail, M1 |
+| ACC-3, ACC-6 | Fail, M2. ACC-6 also M6 |
+| ACC-4 | Fail, M3 |
+| INT-2 | Fail, M4 |
+| PLY-8 | Fail, M5 |
+| LIM-1, LIM-3, USE-4 | Fail, M6. LIM-1 and LIM-3 also M7 |
+| BIL-3, BIL-4 | Fail, M7 |
+| DOC-8 | Fail, M8 |
+
+Of these, only BIL-4 is in R1, and M7 affects it only once Developers join in R3. No email finding holds up R1 except the label (M9).
+
+| ID | Level | Flow | Finding | Evidence | Suggested fix |
+| --- | --- | --- | --- | --- | --- |
+| M1 | Major | POL-3 | Appeals cover only a suspension | POL-2c lets someone appeal a restricted model, and PLY-7 a removed creation. POL-3a then says "Northlight stays suspended until then". POL-3c and POL-3d also speak only of a suspension, and POL-3d cancels the plan | Write received, more details, restored and unchanged for a restricted model and for a removed creation. Only a refused suspension appeal ends the plan |
+| M2 | Major | ACC-3, ACC-6 | Billing admins are said to manage members | ACC-6a: "You can now add credits, change payment methods and manage members". The map says a Billing admin can send ACC-3a. Product removed both rights | Drop "manage members" from ACC-6a, and "or Billing admin" from the ACC-3a trigger |
+| M3 | Major | ACC-4 | Members aren't told that they must accept too | ACC-4a and ACC-4b go to everyone but say only an Owner or Admin needs to accept. Product asks each person once per version, and an Owner or Admin also accepts for the organization | Two versions: Owners and Admins accept for both, and everyone else accepts for themselves |
+| M4 | Major | INT-2 | The retirement notice reaches fewer people than planned | INT-2a goes to those who used the model in the last 30 days. Product says 90 days | Use 90 days in the trigger and the sentence |
+| M5 | Major | PLY-8 | Gifted credits sound playground only, and Runway sends the gift | PLY-8a: "credits for Runway's playground". PLY-8d: "you can use them in the playground now". Product says gifts work with the API. PLY-8a is sent when the "sender asks Runway to email the gift", but the playground spec and legal C9 have the sender share the link | "in the playground or the API". Drop PLY-8a, or product adds emailing a gift to the flow |
+| M6 | Major | LIM-1, LIM-3, USE-4, ACC-6 | Organization and project share one name | Product puts balance, tiers and limits on the organization, and caps on a project. Northlight is both, so LIM-1h's "every key" could mean one project or all of them. LIM-1c, LIM-3a and the map say a project has the tier limit. ACC-6c closes "this project", which is PRJ-2 | Once there are two projects, name both. Tier, balance and closing belong to the organization, and LIM-1g and LIM-1h to a named project. USE-4 should compare projects |
+| M7 | Major | BIL-3, BIL-4, LIM-1, LIM-3 | A Developer who opts in can't opt out | Nine emails go to Developers who chose them: BIL-3c, BIL-4a to 4c, LIM-1c, 1d, 1g, 1h and LIM-3a. None has a settings link, and six say they can't be turned off | A second footer for people who opted in, with Email settings |
+| M8 | Major | DOC-8 | The weekly docs summary is missing | The flow map lists "Weekly summary, opt-in". None of the 93 is DOC-8 | Add it, or product drops it |
+| M9 | Major | All | Nothing marks these as a concept | The HTML and images carry Runway's wordmark and "© 2027 Runway", with no label. Legal requires one on every page | Label every page or gallery that shows them, and add a note outside the email body in each HTML file |
+| M10 | Minor | ACC-1 | The welcome steps are in a different order | ACC-1b: key, credits, request. The quickstart adds credits first, and neither step mentions the terms | Use the quickstart's order |
+| M11 | Minor | POL-2 | The tag is missing | Product says the key and tag are always named. POL-2a to POL-2c name only the key | Add a Tag row when there is one |
+| M12 | Minor | POL-2 | Recipients differ for severe cases | POL-2e goes to the Owner only. Product sends suspensions to Owner and Admins | Product decides, then both match |
+| M13 | Minor | BIL-4, DOC-4 | R1 emails mention R2 features | BIL-4a offers autobilling (BIL-2) and DOC-4 announces monthly key caps (KEY-7) | Leave them out until R2 |
+| M14 | Minor | ACC-1, ACC-3 | Two optional emails are sent without being chosen | ACC-1c and ACC-3b. The sending rules say optional emails are off until chosen | Change the rule or the type |
+| M15 | Minor | ACC-8, KEY-4, KEY-5, INT-3, PLY-9 | Only one version is written | Not written: a request for terms or access, unusual use, an unused key that expires (KEY-5a says it's still in use), an incident that changes or ends, and a report where the creation stays | Write each one, or list it as a variant in the map |
+| M16 | Minor | LIM-1 | "Only the Tier 5 cap can stop a purchase" is too strong | One purchase larger than the room left can be stopped at any tier. Example: $150 at Tier 1, where the cap is $100 | Limit the sentence to purchases that add up over time |
+| M17 | Minor | POL-3 | Autobilling is paused, then off | POL-2d says "Paused". POL-3c says it's off until turned on again | "Off" in both |
+| M18 | Minor | ENT-3, ENT-5 | Two samples differ from the other files | The console's invoice is INV-2041, the email's RW-2041. ENT-3b leaves a blank where product has an example: calls continue and overage is invoiced | One invoice number, and product's example |
+| M19 | Minor | None | The file describes Andrew's inboxes | "I searched five connected inboxes", with dates and counts. Anyone given the repository can read it | Keep only what the existing emails look like |
+
 ## Walk by customer
 
 Walked again in the specs at product `1c3ef46`, console `266d6e4` and playground `a48bbda`. Screens are walked separately as they arrive.
@@ -261,7 +301,7 @@ The Python sample on the DOC-1 screen also runs, as recorded under Design review
 
 - Runway's signed-in portal, playground and account emails.
 - The OpenAPI file, which was too long for the reading tool to return in full.
-- Emails as designs. I read only the English text that the console screens depend on.
+- Emails in a real mail app, the quality of the translations, and most emails as images.
 - Playground screens from PLY-5 on, card art and the demo, until they are submitted.
 
 ## How a retest works
