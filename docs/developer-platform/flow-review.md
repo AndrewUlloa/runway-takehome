@@ -6,15 +6,17 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 | Read | Version |
 | --- | --- |
-| Product plan, information architecture, flow map | `4af162e`, rechecked at `2677af3` |
+| Product plan, information architecture, flow map | `4af162e`, rechecked at `4abb300` |
 | Delivery plan | `e9409e7`, rechecked at `42c9200` |
-| Console spec | `fd37f3c` |
+| Console spec | `fd37f3c`, rechecked at `266d6e4` |
 | Playground spec | `fd0bdb3` |
+| Emails, English source, read against the console only | `c5d8881` |
+| Content plan and code samples | `a3043c6` |
 | Legal requirements | `9449efc`, rechecked at `ef9057c` |
 
 ## Result
 
-**Specs: 16 of 62 flows pass, 46 fail. Designs: one screen reviewed, the DOC-1 default, which fails.** Product and legal have fixed their parts of round 1, and product added seven flows. Most remaining failures wait on the console and playground specs, which have not changed yet.
+**Specs: 28 of 62 flows pass, 34 fail. Designs: five flows reviewed (DOC-1, ACC-1, ACC-2, KEY-1, BIL-1), and all five fail.** The console spec now matches product on roles, limits, policy steps, key rules and alerts, which helped close ten findings. What remains is mostly states that the console plan doesn't list yet (R26), and the playground spec, which has not changed.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -48,6 +50,8 @@ A spec pass only means the flow is ready to draw. It passes the full review when
 | R22 | Minor | Exports have two releases | USE-1 includes export in R1. USE-5 is R3 | Keep CSV in R1 and large or scheduled exports in R3 | Product, delivery |
 | R24 | Major | Seven new flows have no release owner in the delivery plan | ACC-8, ACC-9, DOC-7, DOC-8, PLY-11, ENT-4 and ENT-5 are in the flow map at `9d554bc`, but not in the schedule at `2be0feb` | Schedule each one. ACC-8 is R2, while three R1 flows (PLY-2, PLY-5, BIL-4) can block a member, so move it to R1 or move those states later | Delivery, product |
 | R25 | Minor | Runway's Enterprise terms describe two ways to change them | The opening says Runway can post an update, and continued use accepts it. Section 11.9 requires a change signed by both sides. ACC-4 and the legal file state only the first | Label the Enterprise notice in ACC-4 as an example, and add the conflict to the questions for a lawyer | Legal, product |
+| R26 | Major | The console's screen plan leaves out states the flow map requires | See the list under the flow results. Example: POL-3 has an email asking for more details, and no screen to give them | Add each state to the plan, or agree with product to drop it | Console |
+| R27 | Major | A leaked key is handled two ways | Email KEY-4a says Runway found the key and already disabled it. The console spec opens a banner and lets the person choose to rotate or disable | Choose one. Disabling at once protects credits but stops the app, so the banner and email must both say which happened | Product, console, emails |
 | R23 | Minor | The state matrix omits events that have emails | No row for project cap, key cap, webhook paused, outage, changed terms, overdue invoice or gift | Add the rows | Delivery |
 
 ### Recheck status
@@ -56,16 +60,13 @@ The findings above are kept as first reported. A finding closes only when every 
 
 | Finding | Status | Still needed |
 | --- | --- | --- |
-| R8, R16, R17, R21, R22, R23, R24, R25 | Closed | |
-| R1 | Product fixed | Console and demo. The quickstart page now passes this point |
+| R1, R3, R4, R5, R8, R9, R10, R11, R12, R15, R16, R17, R19, R21, R22, R23, R24, R25 | Closed. The demo and screens are checked against them as designs | |
 | R2, R14 | Product fixed. Free credits cover images and video | Playground |
-| R3 | Product and legal agree: model, then organization | Console |
-| R6 | Product and legal agree: once per version, before the first run, key, purchase or gift claim, whichever comes first | Playground (the modal covers only the first run, and gift claims skip it). Console (key form and checkout, plus "Waiting for an admin" for a billing admin in R3) |
-| R7 | Legal and product fixed | Playground and console |
-| R9 | Product added ACC-8. It ships in R3 with invitations, because R1 and R2 are designed for a single owner | Console and emails |
-| R10, R13, R15 | Product published one set of levels, recipients and alert order | Console and emails |
-| R19 | Product proposes `402` for caps and an empty balance | Console |
-| R4, R5, R11, R12, R18, R20 | Open | Owner's change |
+| R6 | Product, legal and console agree: once per version, before the first run, key, purchase or gift claim, whichever comes first | Playground. Its modal covers only the first run, and gift claims skip it |
+| R7 | Legal, product and console fixed | Playground |
+| R13 | Console and most emails match product | Emails LIM-1a and LIM-1b cover project caps but leave out Billing admins |
+| R18 | Content plan and samples include the command line tool | Playground (PLY-4). The quickstart screen is S3 |
+| R20, R26, R27 | Open | Owner's change |
 
 ## Flow results
 
@@ -73,50 +74,51 @@ This table is the spec result. Designs are in the next section.
 
 | Flow | Spec | Open findings |
 | --- | --- | --- |
-| ACC-1 | Fail | R5 |
-| ACC-2 | Fail | R5 |
-| ACC-3 | Fail | R4, R5 |
-| ACC-4 | Fail | R5, R15 |
-| ACC-5, ACC-6, ACC-7 | Fail | R5 |
-| ACC-8 | Fail | R5, R9 |
-| ACC-9 | Fail | R5 |
-| DOC-1 | Fail | R1, R18 |
-| DOC-2, DOC-3, DOC-4, DOC-5, DOC-6 | Pass | |
-| DOC-7, DOC-8 | Pass | |
+| ACC-1 | Pass | |
+| ACC-2 to ACC-9 | Fail | R26 |
+| DOC-1 to DOC-8 | Pass | |
 | PLY-1 | Fail | R2, R14 |
 | PLY-2 | Fail | R6, R7 |
 | PLY-3 | Fail | R7 |
 | PLY-4 | Fail | R18 |
 | PLY-5 | Fail | R2 |
-| PLY-6, PLY-9, PLY-10 | Pass | |
+| PLY-6, PLY-9, PLY-10, PLY-11 | Pass | |
+| PLY-7 | Pass | R20, minor |
 | PLY-8 | Fail. The playground spec lets someone claim a gift without accepting the terms | R6 |
-| PLY-7 | Pass | R20 |
-| PLY-11 | Pass | |
-| PRJ-1, PRJ-3 | Fail | R5 |
-| PRJ-2 | Fail | R5, R10, R19 |
-| KEY-1 | Fail | R1, R6 |
-| KEY-2 | Fail | R12 |
-| KEY-3 | Fail | R5 |
-| KEY-4 | Fail | R5, R11 |
-| KEY-5 | Pass | |
-| KEY-6 | Fail | R5 |
-| KEY-7 | Fail | R4, R10, R19 |
-| USE-1 | Pass | |
-| USE-2 | Pass | |
-| USE-3, USE-4, USE-5 | Fail | R5 |
-| LIM-1 | Fail | R10 |
-| LIM-2 | Pass | |
-| LIM-3 | Fail | R5, no screen for a pending, approved or declined request |
-| BIL-1 | Fail | R5, R6 |
-| BIL-2, BIL-5 | Fail | R5 |
-| BIL-3 | Fail | R15 |
-| BIL-4 | Fail | R10, R13, R15 |
-| POL-1 | Fail | R7 |
-| POL-2 | Fail | R3, R13 |
-| POL-3 | Fail | R4, R5 |
-| ENT-1, ENT-2, ENT-3 | Fail | R5 |
-| ENT-4, ENT-5 | Fail | R5 |
-| INT-1, INT-2, INT-3 | Fail | R5, R15 |
+| PRJ-1 | Pass | |
+| PRJ-2 | Fail | R13, R26 |
+| PRJ-3 | Fail | R26 |
+| KEY-1, KEY-3, KEY-5, KEY-7 | Pass | |
+| KEY-2, KEY-6 | Fail | R26 |
+| KEY-4 | Fail | R27 |
+| USE-1, USE-2, USE-3 | Pass | |
+| USE-4, USE-5 | Fail | R26 |
+| LIM-1, LIM-2, LIM-3 | Pass | |
+| BIL-1, BIL-4 | Pass | |
+| BIL-2, BIL-3, BIL-5 | Fail | R26 |
+| POL-1 | Pass | |
+| POL-2, POL-3 | Fail | R26 |
+| ENT-1 to ENT-5 | Fail | R26 |
+| INT-1, INT-2, INT-3 | Fail | R26 |
+
+### States missing from the console plan (R26)
+
+First release first.
+
+| Flow | Not in the plan |
+| --- | --- |
+| ACC-2 (R1) | Choose a new password, reset link expired, new sign-in to review |
+| ACC-9 (R1) | Suspended, outage, Enterprise contact |
+| ACC-4 | Date passed |
+| ACC-7 | Address bouncing |
+| PRJ-2, PRJ-3 | Live keys still in use, restore. Production can't be removed |
+| KEY-2 | Rule set by the organization, date in the past |
+| BIL-2, BIL-3, BIL-5 | Autobilling changed or turned off. Expired card, insufficient funds. Tax details |
+| POL-2, POL-3 | Restriction lifted, serious case. More information needed, already appealed |
+| INT-1, INT-2, INT-3 | Secret rotated. No direct replacement, still in use at the deadline. Console itself affected, stuck tasks |
+| ACC-3, ACC-5, ACC-6, ACC-8 | Revoked. Invitation not accepted, back to one person. Last admin, balance left, active keys, transfer declined. Nobody available, already requested, expired |
+| KEY-6, USE-4, USE-5 | No other admin. Projects this person can't see. No rows, schedule failed |
+| ENT-1 to ENT-5 | Pilot, moving a project. Locked-out admin, people outside the domain. Unused commitment, notice given or missed, expired. First sign-in, provider down, access removed. Disputed, wrong contact, payment on its way |
 
 ## Design reviews
 
@@ -139,9 +141,29 @@ Correct: the order of credits, key and first call, the $10 minimum, 60 credits f
 
 Still to come from the docs thread: no credits, wrong key and failed task states. DOC-1 can't pass until those are reviewed.
 
+### ACC-1, ACC-2, KEY-1 and BIL-1 in the console
+
+**All four fail, December 29, 2026.** Checked all 38 dark images in `/mnt/project-files/developer-platform/console/screens/`, against the flow map, legal's modal wording and the emails each screen sends. Light versions, and most states at 768 and 1440, are still to come.
+
+Correct: terms appear once, before the first key or purchase, with an unticked box, legal's wording and a visible way to decline. The key check is a free call to `GET /v1/organization`, whose response does include `creditBalance`. Prices, the $10 minimum, tier thresholds, tax sums and the 1-credit test image are right. Session ended keeps the unsaved form. The Billing admin has a way forward.
+
+| ID | Level | Flow | Finding | Evidence | Suggested fix |
+| --- | --- | --- | --- | --- | --- |
+| T1 | Blocker | ACC-1 | The code in the email doesn't fit the form | The screen has six boxes and says "6-digit code". Email ACC-1a sends eight digits, `4821 9036` | One length in both. Console and emails agree which |
+| T2 | Major | ACC-2 | A password reset can't be finished | The link sent screen is the last one. Email ACC-2a opens "Choose a new password", which isn't drawn, and neither is an expired link | Draw both, then return to sign-in |
+| T3 | Major | BIL-1 | A first purchase has no way to enter a card | Every state shows a saved Visa, even for a new account with 0 credits | Add card and billing address entry, with its field errors. The address also sets the tax |
+| T4 | Major | BIL-1 | The date for buying again is wrong | The over limit state says "wait until January 1". Runway's [tiers page](https://docs.dev.runwayml.com/usage/tiers/) describes a 30-day window, and email LIM-1f counts 30 days | Show the date when earlier purchases leave the 30-day window |
+| T5 | Major | KEY-1 | The key check assumes an empty balance | The docs path adds credits before the key, so many people arrive with credits. "Your key works" always says to add them, and the empty state always says you'll need $10. A failed check isn't drawn | Add a version with credits that leads to a first request, and a failed check |
+| T6 | Major | All four | No screen carries the concept label | Legal requires "Independent concept by Andrew Ulloa. Not affiliated with Runway." on every page | Add it to the sign-in pages and the console shell |
+| T7 | Minor | ACC-1 | The terms sentence is incomplete | "You'll review the API terms before you create a key." It can also be a run or a purchase | "before your first run, key or purchase" |
+| T8 | Minor | BIL-1 | The bank check has no failed or timed out state | Only waiting is drawn | Add one, and say that nobody was charged |
+| T9 | Minor | ACC-2 | Single sign-on leads nowhere until R4 | The button is on the R1 screen. ENT-4 is R4 | Hide it until R4, or draw its first step |
+| T10 | Minor | KEY-1 | The key limit has no source | Runway's [setup page](https://docs.dev.runwayml.com/guides/setup/) gives no maximum | Label it Proposed in the spec |
+| T11 | Minor | ACC-2 | Two names for one action | Product's header says "Log in". The console says "Sign in" | Product picks one |
+
 ## Walk by customer
 
-As first walked in round 1. It will be walked again when the console and playground specs change.
+As first walked in round 1. The console spec has since fixed R1, R4, R5, R9 and R12. I'll walk it again when the playground spec changes.
 
 | Customer | Where the walk stops |
 | --- | --- |
@@ -169,6 +191,7 @@ Read on December 29, 2026 through a tool that summarizes pages, often from a sto
 | `gen4.5` is 12 credits a second, `muse_image` 1 an image, `gpt_image_2` medium 5 at 1K or 2K | Correct | [Pricing](https://docs.dev.runwayml.com/guides/pricing/) |
 | Autobilling: hourly check, three attempts 24 hours apart, manual restart, fails under $10 of cap | Correct | [Autobilling](https://docs.dev.runwayml.com/usage/autobilling/) |
 | Three roles plus an owner, invitations default to Admin, billing admins can change roles, keys survive a removal | Correct | [Projects and roles](https://docs.dev.runwayml.com/usage/organizations-and-roles/) |
+| The monthly spend cap covers a 30-day window, not a calendar month | Correct. The page doesn't say whether it rolls | [Tiers](https://docs.dev.runwayml.com/usage/tiers/) |
 | 89 models | Matches the page's count | [Models](https://docs.dev.runwayml.com/guides/models/) |
 | Output links expire in 24 to 48 hours | Correct | [Outputs](https://docs.dev.runwayml.com/assets/outputs/) |
 | A disabled key or suspended account is rejected | Correct. Listed as a cause of a rejected key | [Troubleshooting](https://docs.dev.runwayml.com/errors/troubleshooting/) |
@@ -186,21 +209,32 @@ Read on December 29, 2026 through a tool that summarizes pages, often from a sto
 
 ## Code samples
 
-The Python sample on the DOC-1 screen runs, as recorded under Design reviews. No other project sample has been submitted to this review. To prepare, I wrote a two-step image then video script against the official SDKs and ran it against a local stand-in for the API.
+### Content thread's samples, `a3043c6`
 
-| Check | Result |
-| --- | --- |
-| Node, `@runwayml/sdk` 4.32.0 | Type-checks and runs |
-| Python, `runwayml` 5.32.0 | Runs |
-| Both send `Authorization: Bearer` and `X-Runway-Version: 2024-11-06`, and read `RUNWAYML_API_SECRET` | Confirmed from the requests received |
+**The samples send correct requests. Four major points need fixing before they are published.** I ran the thread's own checker from a clean install with Node SDK 4.32.0, Python SDK 5.32.0 and CLI 0.1.1. All 590 samples sent the expected method, address, headers and body, and regenerating the pages gave identical files. The checker itself then failed on TypeScript types (C1).
 
-This proves request shape only. It doesn't prove that Runway accepts the values, that a model produces a result, or what an error looks like. Those need a real key. Each project sample will get the same check, and plain HTTP samples will be compared with the same recorded requests.
+I also ran representative samples against failures, which the checker doesn't cover: failed and cancelled tasks, `401`, `402`, `429`, a brief `503` and a failed upload. The Python SDK sent a `402` request once and a `429` request three times, which supports the `402` proposal.
+
+| ID | Level | Finding | Evidence | Suggested fix |
+| --- | --- | --- | --- | --- |
+| C1 | Major | The TypeScript check fails when set up as documented | 77 `TS1309` errors, because the setup creates a CommonJS project. With `"type": "module"` all 74 pass | Add `npm pkg set type=module` to the checker's setup, and to the TypeScript install step readers see |
+| C2 | Major | "Neither SDK has a working wait helper" for workflows is wrong | `workflow_invocations.retrieve(id).wait_for_task_output()` in Python and `workflowInvocations.retrieve(id).waitForTaskOutput()` in Node both waited and returned `SUCCEEDED` | Use the helper in the samples, and correct the plan and the page |
+| C3 | Major | Generation samples hide why a task failed | Python ends with only `TaskFailedError: Task failed`. The plan promises an explanation beside every generation sample, and the pages have none | Print the failure code, and add "Blocked requests can use credits" to each generation page |
+| C4 | Major | One brief outage ends the wait | The cURL, Go, Java, PHP and Ruby wait samples stopped on a single `503`, though the same page says to retry it. The task keeps running and its ID may be lost | Keep polling after `429`, `502`, `503` and `504` |
+| C5 | Minor | Failure looks like success to a script | The Python and TypeScript wait samples exit with 0 after a failed task. The workflow samples print a failed run as if it were the result | Exit with an error |
+| C6 | Minor | The error table omits an empty balance | It lists `429` as "a limit was reached" and says to retry | Add a `402` row labeled Proposed |
+| C7 | Minor | "Every API operation gets samples in eight languages" isn't quite true | Transform audio has no SDK samples, and upload has no Java sample. Both pages say so | Say "with two exceptions" |
+
+### What this does and doesn't prove
+
+The Python sample on the DOC-1 screen also runs, as recorded under Design reviews. All of these checks use a local stand-in, so they prove request shape and how the code behaves. They don't prove that Runway accepts the values or that a model produces a result. That needs a real key.
 
 ## Not checked
 
 - Runway's signed-in portal, playground and account emails.
 - The OpenAPI file, which was too long for the reading tool to return in full.
-- Screens, emails, card art, the demo and project code samples, until they are submitted.
+- Emails as designs. I read only the English text that the console screens depend on.
+- Playground screens, card art and the demo, until they are submitted.
 
 ## How a retest works
 
