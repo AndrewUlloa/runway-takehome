@@ -35,18 +35,20 @@ Today (Live) a project holds its own members, credits, keys and billing. There i
 
 ## Docs
 
-Keep every existing URL and change only the navigation. That avoids redirects and protects search and AI citations. New pages follow the same pattern.
+Keep every existing URL and change only the navigation. The one exception is `/api-details/api_changelog/`, which repeats the changelog and should redirect to `/changelog/`. Stable URLs protect search and AI citations. New pages follow the same pattern.
 
 | Group | Pages today that move here | New pages (Proposed) |
 | --- | --- | --- |
 | **Get started** | Quickstart, Create your account, Using the API, Install the plugin, Connect the MCP | Authentication, Choose a model, Build with AI tools |
 | **Generate** | Models, Inputs, Uploads, Outputs, Professional outputs | One guide each for Video, Image, Audio, 3D, Upscale and HDR |
-| **Build** | Model Routers, Workflows, Recipes, Characters (keeps its own subtree), Sample apps | none |
+| **Build** | Model Routers, Workflows, Recipes (with Reference media guidelines), Characters (keeps its own subtree), Sample apps | none |
 | **Run in production** | Go-live checklist, SDKs, HTTP errors, Task failures, Troubleshooting, Content moderation, Usage tiers, API versions | Task lifecycle, Webhooks, Handling limits and empty balance |
 | **Manage** | Projects and roles, Request tags, Workspace reporting, Pricing, Autobilling, AWS Marketplace | Projects and environments, API keys, Usage and performance, Enterprise |
 | **Policies** | Attribution | Usage rules by model, Data and retention, Warnings and appeals |
 
-Models also gets its own header tab: a filterable catalog with one page per model. API reference stays at `/api` and is generated from the OpenAPI file.
+The docs home page sits above the groups at `/`. It offers three ways in: get a first result, choose a model, and see what changed.
+
+Models also gets its own header tab: a filterable catalog with one page per model. Each model's input limits move from Inputs to its own page, and Inputs keeps the rules that all models share. API reference stays at `/api` and is generated from the OpenAPI file.
 
 ### Page types
 
