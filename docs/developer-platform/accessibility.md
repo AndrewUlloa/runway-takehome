@@ -244,6 +244,7 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | PLY-2 | `PLY-2-*`, 5 dark files, same date. State sheets at desktop only | In review | In review | In review | Playground findings below |
 | PLY-3 | `PLY-3-*`, 6 dark files, same date. Running and state sheet at desktop only | In review | In review | In review | Playground findings below |
 | PLY-4 | `PLY-4-*`, 4 dark files, same date. Key steps at desktop only | In review | In review | In review | Playground findings below |
+| All emails | `emails/html/`, 93 emails in 5 languages, read 29 December 2026 21:58 UTC. Phone is 390 px, desktop is 640 px, tablet does not apply | Fail | Not applicable | Fail | Email findings below. All share one template, so one fix covers most |
 
 Design tokens passed on 29 December 2026, after the requested changes were rechecked. See "Design system tokens".
 
@@ -312,5 +313,22 @@ Phone buttons drawn 40 px tall are fine with a 44 px touch area. WCAG AA needs 2
 | PLY-4-A | All | Copied and copy failed states. The new key can be selected by hand, and "Done", Escape and close ask first if it was not copied, as in KEY-1 |
 
 Notes that do not block: show "Tick the box to continue", or a matching reason, wherever the main button is disabled, and keep that button focusable. The empty part of the run progress bar is 1.28:1, which is acceptable only because "35%" is written beside it. "Copy code" must copy the full prompt where the screen shows "…".
+
+#### Email findings
+
+I ran all 465 HTML files (93 emails in five languages) in Chromium, and looked at 11 screenshots. Each file has the right `lang`, a title, one level 1 heading, image alt text, marked layout tables, row headers in detail tables and a plain text version. The lowest text contrast is 5.63:1 in light and 5.42:1 in dark. Status is given in words, and the smallest link target is 30 px tall.
+
+| ID | Size | Needed before a pass |
+| --- | --- | --- |
+| EM-A | Phone, desktop | With text at 200%, content runs off the side in 182 of 465 files at 390 px and 9 at 640 px. Without larger text, 6 files are too wide at 320 px, by 2 to 15 px. Adding `table-layout:fixed` to the full-width layout tables brought every count to zero |
+| EM-B | All | Titles join their last words with non-breaking spaces. At 200%, once EM-A is fixed, this splits a word in the middle, as in "tomo" and "rrow" (KEY-5b). Use normal spaces, or join only short words |
+| EM-C | All | The three steps in ACC-1b are paragraphs with typed numbers. Use an ordered list. The updates in DOC-4 should be a list too |
+| EM-D | All | The "Copy gift link" button in PLY-8b is a link, and an email cannot copy. Say what it opens, such as "Get gift link" |
+
+The six files too wide at 320 px are BIL-3a, PLY-2b, POL-2a and PRJ-2 in Japanese, and DOC-4 and PLY-2a in Brazilian Portuguese.
+
+Notes that do not block: footer text is 14 px and its links are 30 px tall, against house rules of 16 px and 44 px. Five emails still show placeholders such as `{model}`, so test them with the longest real names. The sign-up code is shown as "4821 9036", so the code field must accept a pasted space.
+
+Not checked: screen readers, and real email clients, including clients that invert colors. Text size was tested by doubling every font and line height in the browser, which clients may do differently.
 
 WCAG references: [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [What's new in 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)
