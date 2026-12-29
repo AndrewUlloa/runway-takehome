@@ -115,10 +115,10 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 
 | Flow or surface | Files checked | 390 | 768 | 1440 | Open findings |
 | --- | --- | --- | --- | --- | --- |
-| DOC-1 | 18 redrawn files, 29 December 2026: default, scrolled and end, at three sizes in both themes | Pass | **Fail** | Pass | Re-check findings 1 and 2, both at 768 |
+| DOC-1 | 18 redrawn files, 29 December 2026: default, scrolled and end, at three sizes in both themes | **Fail** | **Fail** | Pass | Re-check findings 1 and 2 at 768, and 3 at 390 and 768 |
 | KEY-1 | 20 redrawn files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console re-check findings 1 (768) and 2 |
-| ACC-1 | 8 redrawn files, dark only, 29 December 2026 | Pass, V18 open | **Fail** | Pass, V18 open | Console re-check finding 1 |
-| ACC-2 | 7 redrawn files, dark only, 29 December 2026 | Pass, V18 open | Not reviewed | Pass, V18 open | None. No 768 image was supplied |
+| ACC-1 | 8 redrawn files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | V18 at every size. Console re-check finding 1 |
+| ACC-2 | 7 redrawn files, dark only, 29 December 2026 | **Fail** | Not reviewed | **Fail** | V18. No 768 image was supplied |
 | BIL-1 | 14 redrawn files, dark only, 29 December 2026 | **Fail** | Not reviewed | **Fail** | Console re-check finding 2. No 768 image was supplied |
 | PLY-1 | 11 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 2, 6, 7, 8, 11 and 12 |
 | PLY-2 | 5 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 6, 7 and 9 |
@@ -132,22 +132,23 @@ Emails have two sizes, 390 and 640, and their results are under Emails below. Ro
 | Surface | At rest | Scrolled |
 | --- | --- | --- |
 | Docs | Pass on DOC-1, all sizes and both themes. Other page types not supplied | Pass on DOC-1, scrolled and at the end, all sizes and both themes. This is the screen Andrew flagged as DOC-2, since renamed. Other page types not supplied |
-| Playground | Rounded at 768 and 1440 on PLY-1. Square at 390 | Not supplied |
-| Console | Rounded at 768 and 1440 on KEY-1. No shell at 390 | Not supplied |
-| Design system shell | Rounded at 768 and 1440. Square at 390 | Being added |
+| Playground | **Fail** at 390, which is square. Rounded at 768 and 1440 on PLY-1 | Not supplied |
+| Console | **Fail.** KEY-1 and BIL-1 are rounded at 768 and 1440 but do not use the shared shell, and have no shell at 390. ACC-1 and ACC-2 have no shell at any size | Not supplied |
+| Design system shell | Pass at 390 (workspace layout, dark) | Pass, scrolled and at the end, all sizes and both themes |
 
-No docs, console or playground flow can pass until its scrolled screens are checked, so results of Pass below cover the other checks only. ACC-1 and ACC-2 are signed-out pages without the shell, and the design system needs to say whether that is an exception.
+The rule is settled in `design-system.md` under "Rounded shell". The console uses the shared shell with its own side navigation, log in and sign up use it without side navigation, and only emails and share images are exempt. The exports reviewed here were made before the rule, so ACC-1 and ACC-2 no longer pass.
 
 The docs shell, measured: 16 px corners and a 1 px border. At 1440 and 768 it starts at 72 with a 12 px gap on the right and bottom. At 390 it starts at 56, runs to both screen edges and is rounded at the top, and its bottom corners show at the end of the page.
 
 ### DOC-1 re-check, 29 December 2026
 
-Checked from the 18 files exported at 22:17. Findings 1 to 3 and 5 to 9 below are fixed at every size, and finding 4 is fixed at 390 and 1440. Two remain, both at 768:
+Checked from the 18 files exported at 22:17. Findings 1 to 3 and 5 to 9 below are fixed at every size, and finding 4 is fixed at 390 and 1440. Two remain, both at 768, and the third was found when the shared shell arrived:
 
 | # | Check | Finding | Expected |
 | --- | --- | --- | --- |
 | 1 | V4 | The full page is 3872.5 px high and its lines are blurred across half pixels. The likely cause is the sample image, which is 440 px wide, so 16:9 makes it 247.5 px high | Whole pixel heights, for example 440 by 248 |
 | 2 | V5 | Open the playground, in the first notice, is 32 px high. It is 40 px at 390 | 40 px below 1024 |
+| 3 | V13 | The scrolled "On this page" bar differs from the shared one, at 390 and 768. Docs: `#303136` border in dark, `#dddddf` border and `#f6f6f8` fill in light. Design system: about `#95969b` in dark, about `#86858b` and white in light | One version. The design system border is easier to see |
 
 ### DOC-1 Quickstart, 29 December 2026
 
