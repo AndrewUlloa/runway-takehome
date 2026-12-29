@@ -1,7 +1,13 @@
 // node imagery/render.mjs <out-dir> [--only slug] [--loop slug] [--shard 1/3] [--pages file.json]
 // Draws card (16:9) and Open Graph (1200x630) images for every page in pages.json.
 import { execFileSync } from "node:child_process";
-import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import {
+  existsSync,
+  mkdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -24,6 +30,7 @@ const uri = (p, mime) => `data:${mime};base64,${read(p).toString("base64")}`;
 const pages = JSON.parse(read(flag("--pages") ?? "pages.json")).filter(
   (_, i) => loop || only || i % shards === shard - 1,
 );
+const kinds = JSON.parse(read("kinds.json"));
 const fontDir = process.env.CJK_FONT_DIR;
 const cjk = fontDir
   ? ["jp", "kr"]
@@ -49,15 +56,13 @@ body{background:#000}
 #og canvas,#card canvas{position:absolute;inset:0;width:100%;height:100%}
 #card{position:relative;width:1280px;height:720px}
 .shade{position:absolute;inset:0;background:radial-gradient(ellipse 560px 260px at 14% 8%,rgb(0 0 0/.62),transparent),linear-gradient(to top,rgb(0 0 0/.76),rgb(0 0 0/.56) 42%,transparent 78%)}
-.logo{position:absolute;left:64px;top:56px;height:36px}
-.text{position:absolute;left:64px;right:64px;bottom:56px}
+.logo{position:absolute;left:64px;top:64px;height:36px}
+.text{position:absolute;left:64px;right:64px;bottom:64px}
 h1{font-weight:600;font-size:80px;line-height:1.04;letter-spacing:-.035em;max-width:940px;text-wrap:balance}
 #og:lang(ja) h1,#og:lang(ko) h1{letter-spacing:-.01em;line-height:1.18}
 #og:lang(ja) h1{word-break:auto-phrase;overflow-wrap:anywhere}#og:lang(ko) h1{word-break:keep-all;overflow-wrap:anywhere}
 .kind{margin-top:22px;font-size:30px;line-height:1.3;font-weight:450;letter-spacing:-.01em;opacity:.86}
-.share h1{font-size:52px}.share .kind{margin-top:12px;font-size:26px}
-.share .shade{background:radial-gradient(ellipse 560px 260px at 14% 8%,rgb(0 0 0/.5),transparent),radial-gradient(ellipse 1000px 330px at 18% 100%,rgb(0 0 0/.85),transparent)}
-.media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:bottom}`;
+.overlay,.overlay #og{background:transparent}.overlay canvas{display:none}`;
 
 const browser = await chromium.launch({
   args: [
@@ -79,7 +84,7 @@ await page.waitForFunction(() => window.art);
 
 async function mount(kind, entry, lang) {
   await page.evaluate(
-    ({ kind, entry, lang, logo, media }) => {
+    ({ kind, entry, lang, logo, label }) => {
       const root = document.querySelector("#root");
       const el = document.createElement("div");
       el.id = kind;
@@ -96,18 +101,18 @@ async function mount(kind, entry, lang) {
         return n;
       };
       if (kind === "og") {
-        if (media) add("img", "media", { src: media });
         add("div", "shade", {});
         add("img", "logo", { src: logo });
         const text = add("div", "text", {});
         add("h1", "", { textContent: entry.title[lang] }, text);
-        add("p", "kind", { textContent: entry.kind[lang] }, text);
+        add("p", "kind", { textContent: label }, text);
       }
       root.replaceChildren(el);
-      window.paint = (t) =>
+      window.paint = (t, grain = 1) =>
         window.art.draw(canvas, {
           ...window.art.artFor(entry),
           t,
+          grain,
           shift: kind === "og" ? 0.16 : 0,
         });
       window.paint(0);
@@ -117,14 +122,14 @@ async function mount(kind, entry, lang) {
       entry,
       lang,
       logo: uri("logo-dark.svg", "image/svg+xml"),
-      media: entry.media ? uri(entry.media, "image/webp") : null,
+      label: entry.kind?.[lang] ?? kinds[entry.type]?.[lang] ?? "",
     },
   );
   await page.evaluate(async () => {
     await document.fonts.ready;
     await Promise.all([...document.images].map((i) => i.decode()));
     // The largest title size that fits two lines. The smallest size may use three.
-    const h1 = document.querySelector("#og:not(.share) h1");
+    const h1 = document.querySelector("#og h1");
     if (!h1) return;
     for (const size of [80, 68, 56]) {
       h1.style.fontSize = `${size}px`;
@@ -233,11 +238,26 @@ for (const entry of pages) {
     const frames = join(out, `.${name}-frames`);
     mkdirSync(frames, { recursive: true });
     await mount("og", entry, "en");
+    // Text and shade are one still layer. Only the art behind them is drawn per frame.
+    const overlay = join(frames, "overlay.png");
+    await page.evaluate(() => document.body.classList.add("overlay"));
+    await page
+      .locator("#og")
+      .screenshot({ path: overlay, omitBackground: true });
     for (let i = 0; i < FPS * SECONDS; i++) {
-      await page.evaluate((t) => window.paint(t), i / (FPS * SECONDS));
-      await page.locator("#og").screenshot({
-        path: join(frames, `${String(i).padStart(4, "0")}.png`),
-      });
+      const data = await page.evaluate(
+        (t) => {
+          window.paint(t, 0.55);
+          return document
+            .querySelector("#og canvas")
+            .toDataURL("image/jpeg", 0.96);
+        },
+        i / (FPS * SECONDS),
+      );
+      writeFileSync(
+        join(frames, `${String(i).padStart(4, "0")}.jpg`),
+        Buffer.from(data.split(",")[1], "base64"),
+      );
     }
     execFileSync("ffmpeg", [
       "-y",
@@ -246,13 +266,15 @@ for (const entry of pages) {
       "-framerate",
       String(FPS),
       "-i",
-      join(frames, "%04d.png"),
+      join(frames, "%04d.jpg"),
+      "-i",
+      overlay,
+      "-filter_complex",
+      "[0][1]overlay=format=auto,format=yuv420p",
       "-c:v",
       "libx264",
       "-crf",
-      "23",
-      "-pix_fmt",
-      "yuv420p",
+      "27",
       "-movflags",
       "+faststart",
       join(out, `${name}-loop.mp4`),
@@ -260,10 +282,17 @@ for (const entry of pages) {
     if (existsSync(frames)) rmSync(frames, { recursive: true });
     continue;
   }
-  if (!entry.media) {
-    await mount("card", entry, "en");
-    await shot("#card", join(out, `${name}-card.jpg`));
+  if (entry.plain) {
+    // Art only, at Open Graph size. share.mjs writes its text on top.
+    await mount("og", { ...entry, title: { en: "" } }, "en");
+    await page.addStyleTag({
+      content: "#og>:not(canvas){visibility:hidden}",
+    });
+    await shot("#og", join(out, `${name}.jpg`));
+    continue;
   }
+  await mount("card", entry, "en");
+  await shot("#card", join(out, `${name}-card.jpg`));
   for (const lang of Object.keys(entry.title)) {
     await mount("og", entry, lang);
     await check(`${name} ${lang}`);

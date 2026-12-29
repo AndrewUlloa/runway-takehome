@@ -1,0 +1,72 @@
+{
+  "quickstart": {
+    "en": "Quickstart",
+    "ja": "クイックスタート",
+    "ko": "빠른 시작",
+    "fr": "Démarrage rapide",
+    "pt-br": "Início rápido"
+  },
+  "guide": {
+    "en": "Guide",
+    "ja": "ガイド",
+    "ko": "가이드",
+    "fr": "Guide",
+    "pt-br": "Guia"
+  },
+  "concept": {
+    "en": "Concept",
+    "ja": "コンセプト",
+    "ko": "개념",
+    "fr": "Concept",
+    "pt-br": "Conceito"
+  },
+  "model": {
+    "en": "Model",
+    "ja": "モデル",
+    "ko": "모델",
+    "fr": "Modèle",
+    "pt-br": "Modelo"
+  },
+  "recipe": {
+    "en": "Recipe",
+    "ja": "レシピ",
+    "ko": "레시피",
+    "fr": "Recette",
+    "pt-br": "Receita"
+  },
+  "reference": {
+    "en": "Reference",
+    "ja": "リファレンス",
+    "ko": "레퍼런스",
+    "fr": "Référence",
+    "pt-br": "Referência"
+  },
+  "policy": {
+    "en": "Policy",
+    "ja": "ポリシー",
+    "ko": "정책",
+    "fr": "Règles",
+    "pt-br": "Política"
+  },
+  "release": {
+    "en": "Release",
+    "ja": "リリース",
+    "ko": "릴리스",
+    "fr": "Nouveauté",
+    "pt-br": "Lançamento"
+  },
+  "playground": {
+    "en": "Playground",
+    "ja": "プレイグラウンド",
+    "ko": "플레이그라운드",
+    "fr": "Playground",
+    "pt-br": "Playground"
+  },
+  "console": {
+    "en": "Console",
+    "ja": "コンソール",
+    "ko": "콘솔",
+    "fr": "Console",
+    "pt-br": "Console"
+  }
+}

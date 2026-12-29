@@ -1,0 +1,138 @@
+import assert from "node:assert/strict";
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { test } from "node:test";
+import sharp from "sharp";
+import { createShareHandler, describe, renderShare } from "./share.mjs";
+
+const media = readFileSync(
+  new URL("../public/stills/hay.webp", import.meta.url),
+);
+const creation = (over = {}) => ({
+  creation: {
+    status: "public",
+    title: "A truck, now carrying hay",
+    model: "Aleph 2.0",
+    media,
+    ...over,
+  },
+});
+const gift = (over = {}) => ({
+  gift: {
+    status: "claimable",
+    credits: 1000,
+    sender: "Mina",
+    showSender: true,
+    ...over,
+  },
+});
+const save = process.env.SAVE_DIR;
+const keep = (name, image) => {
+  if (!save) return;
+  mkdirSync(save, { recursive: true });
+  writeFileSync(`${save}/${name}.jpg`, image);
+};
+
+// Text must sit inside the 64 px margin, with its last line near the bottom of it.
+const inside = ({ box }) => {
+  assert.ok(box.left >= 63 && box.top >= 63, JSON.stringify(box));
+  assert.ok(box.right <= 1004 && box.bottom <= 566, JSON.stringify(box));
+  assert.ok(box.bottom >= 545, JSON.stringify(box));
+};
+
+test("hidden states never reveal the creation", () => {
+  for (const status of [
+    "organization",
+    "off",
+    "removed",
+    "review",
+    undefined,
+  ]) {
+    assert.deepEqual(describe(creation({ status })), { state: "neutral" });
+    assert.deepEqual(describe({ ...creation({ status }), ...gift() }), {
+      state: "neutral",
+    });
+  }
+  assert.deepEqual(describe(null), { state: "neutral" });
+});
+
+test("a gift shows only while it can be claimed", () => {
+  assert.equal(describe(gift()).state, "gift");
+  for (const status of ["held", "claimed", "expired", "cancelled"]) {
+    assert.equal(describe(gift({ status })).state, "neutral");
+  }
+});
+
+test("the sender is named only with permission", () => {
+  assert.match(describe(gift()).kind, /Mina/);
+  assert.doesNotMatch(describe(gift({ showSender: false })).kind, /Mina/);
+});
+
+test("every language renders at size and is readable", async () => {
+  for (const lang of ["en", "ja", "ko", "fr", "pt-br"]) {
+    for (const [name, record] of [
+      ["share", creation()],
+      ["gift", gift()],
+    ]) {
+      const made = await renderShare(record, lang);
+      const { width, height } = await sharp(made.image).metadata();
+      assert.deepEqual([width, height], [1200, 630]);
+      assert.notEqual(made.state, "neutral");
+      inside(made);
+      assert.ok(made.contrast >= 4.5, `${name} ${lang} ${made.contrast}`);
+      keep(`${name}-${lang}`, made.image);
+    }
+  }
+});
+
+test("a white creation still gets readable text", async () => {
+  const white = await sharp({
+    create: { width: 1600, height: 900, channels: 3, background: "#fff" },
+  })
+    .png()
+    .toBuffer();
+  const made = await renderShare(creation({ media: white }));
+  keep("share-white", made.image);
+  assert.ok(made.contrast >= 4.5, String(made.contrast));
+});
+
+test("tall creations, long titles and unsupported scripts", async () => {
+  const tall = await sharp(media)
+    .resize(720, 1280, { fit: "cover" })
+    .toBuffer();
+  const made = await renderShare(
+    creation({
+      media: tall,
+      title:
+        "A very long description of a small white truck that was parked in an empty lot and is now carrying far too much hay",
+    }),
+  );
+  keep("share-tall", made.image);
+  assert.ok(made.contrast >= 4.5);
+  inside(made);
+  const arabic = await renderShare(creation({ title: "شاحنة تحمل القش" }));
+  const plain = await renderShare(creation({ title: "" }));
+  keep("share-unsupported", arabic.image);
+  assert.ok(arabic.image.equals(plain.image));
+});
+
+test("shared creations keep their AI label in the file", async () => {
+  const { image } = await renderShare(creation());
+  assert.match(image.toString("latin1"), /trainedAlgorithmicMedia/);
+});
+
+test("the handler rejects odd ids and caches briefly", async () => {
+  const asked = [];
+  const handle = createShareHandler({
+    load: async (id) => {
+      asked.push(id);
+      return creation();
+    },
+  });
+  const ok = await handle(
+    new Request("https://example.test/og/share/abcd1234?lang=ja"),
+  );
+  assert.equal(ok.headers.get("content-type"), "image/jpeg");
+  assert.equal(ok.headers.get("cache-control"), "public, max-age=300");
+  await handle(new Request("https://example.test/og/share/..%2Fsecret"));
+  assert.deepEqual(asked, ["abcd1234"]);
+});

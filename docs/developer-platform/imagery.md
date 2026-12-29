@@ -1,6 +1,6 @@
 # Card and Open Graph art
 
-Owner: imagery. Status: first samples, waiting for Andrew's reaction. Code is in `imagery/`.
+Owner: imagery. Status: direction approved by Andrew on 29 December 2026. Code is in `imagery/`.
 
 This is independent concept work, not published by Runway. The Runway Dev lockup is Runway's, used unchanged.
 
@@ -25,28 +25,28 @@ Three rules make any future page match without a designer:
 | Concept | Split | One idea and its parts |
 | Model | Field | No form. The name is the subject, as on Runway's cards today |
 | Recipe | Overlap | Ingredients becoming one result |
-| Reference | Index | Many entries, one edge each |
+| Reference | Index | Rows of entries, as in a table |
 | Policy | Line | A clear boundary |
 | Release | Horizon | Something new coming up |
 | Playground | Aperture | A place to look through and try |
 | Console | Steps | Measured growth |
 | Shared creation | The creation itself | The work is the hero |
-| Gift | Horizon, in amber | An arrival |
+| Gift | Handoff | One gives to another |
 
 ### Color by group
 
 | Group | Ramp (dark, mid, light, highlight) | Second hue in the ground |
 | --- | --- | --- |
-| Get started, and gifts | `#3a1b05` `#c9721c` `#fdbd81` `#fff0d2` | `#a83a18` |
-| Generate | brand 30, 50, 70, 90 | purple 60 |
+| Get started, and gifts | `#3a1f05` `#c97d1c` `#fdc581` `#fff0d2` | `#a83a18` |
+| Generate | brand 30, 50, 70, 90 | purple 60. Model pages use one of five cool hues, so they differ |
 | Build | magenta 20, 60, 80, 95 | orange 50 |
 | Run in production | green 20, 60, 80, 95 | aqua 40 |
 | Manage, and console | aqua 20, 60, 80, 95 | brand 50 |
 | Policies | gray 180, 130, 90, 20 | yellow 40 |
-| Releases | orange 20, 60, 80, 95 | magenta 40 |
-| Playground | purple 20, 60, 80, 95 | brand 50 |
+| Releases | `#3d0a10` `#d9381c` `#ff7a55` `#ffe0cf` | magenta 40 |
+| Playground | pink 20, 60, 80, 95 | purple 50 |
 
-Names refer to the ramps in `design-system/tokens.json`. Amber is the one exception. The yellow ramp renders olive, so this ramp is built around `#fdbd81`, the orange on docs.dev.runwayml.com.
+Names refer to the ramps in `design-system/tokens.json`. Amber and coral are the exceptions. They are built around `#fdbd81` and `#ff552f` from docs.dev.runwayml.com, because the yellow ramp renders olive and the orange ramp sits too close to amber.
 
 Color is never the only signal. The page type is always written next to the art.
 
@@ -63,13 +63,12 @@ Color is never the only signal. The page type is always written next to the art.
 
 | Element | Position | Style |
 | --- | --- | --- |
-| Lockup | x 64, y 56, height 36 (208 wide) | White, unchanged artwork |
+| Lockup | x 64, y 64, height 36 (208 wide) | White, unchanged artwork |
 | Title | x 64, sits on the type line, at most 940 wide | Geist 600, white, tracking -0.035em |
-| Type | x 64, bottom margin 56 | Geist 450, 30/39, white at 86% |
-| Safe margin | 64 left and right, 56 top and bottom | Forms may bleed. Text and lockup may not |
+| Type | x 64, bottom margin 64 | Geist 450, 30/39, white at 86% |
+| Safe margin | 64 on every side | Forms may bleed. Text and lockup may not |
 
 - **Title size:** the largest of 80, 68 or 56 px that fits two lines. At 56 px it may use three. Line height is 1.04, or 1.18 for Japanese and Korean.
-- **Shared creation:** title 52 px, type 26 px, 12 px apart. The creation fills the frame. Any watermark in the creation stays visible.
 - **Languages:** `en`, `ja`, `ko`, `fr`, `pt-br`. Japanese and Korean fall back to Noto Sans. Japanese breaks at phrases, Korean between words.
 - **Metadata:** set `og:image:alt` to the title and type, `og:locale` to the page language, and `twitter:card` to `summary_large_image`.
 
@@ -78,32 +77,51 @@ The renderer checks every image and exits with an error if one fails: contrast o
 ## Making the images
 
 ```sh
-npm install --prefix <dir> @fontsource-variable/noto-sans-jp @fontsource-variable/noto-sans-kr
-CJK_FONT_DIR=<dir>/node_modules/@fontsource-variable node imagery/render.mjs out
-node imagery/render.mjs out --only guides/quickstart
-node imagery/render.mjs out --loop guides/quickstart
+cd imagery
+npm install
+export CJK_FONT_DIR=node_modules/@fontsource-variable
+node render.mjs out                          # every page
+node render.mjs out --shard 1/3              # a third of them, to run in parallel
+node render.mjs out --only guides/quickstart
+node render.mjs out --loop guides/quickstart
+npm test
 ```
 
-Needs Playwright with Chromium, and ffmpeg for loops. To add a page, add one entry to `imagery/pages.json`. No image model is involved, so new art uses no credits.
+Rendering needs Playwright with Chromium, and ffmpeg for loops. To add a page, add one entry to `pages.json` with its address, type, group and title. Don't change a page's address or `zoom` and `tilt` later, because that changes its picture.
 
-## Dynamic images (proposed)
+No image model is involved, so new art uses no credits. The images are build output, so they are not committed. The latest set is in the project files under `developer-platform/cards/`.
 
-- **Docs and releases:** render at build time from each page's title, type, group and address. A page without a translation uses the English image.
-- **Shared creations and gifts:** render on request, then cache by content, language and template version.
-- **Privacy:** never put a prompt, email address or key in an image or its URL. Show a creator's name only if they chose to. A private or removed creation gets the plain Playground image.
-- **Gifts:** show the amount only while the gift can be claimed. A claimed or expired gift gets a neutral image.
+A page without a translated title uses the English image.
+
+## Shared creations and gifts
+
+`share.mjs` makes these on request, without a browser or GPU. `createShareHandler({ load })` returns a web-standard handler for `/og/share/{id}?lang=ja`. The caller supplies `load(id)`.
+
+| State | Image |
+| --- | --- |
+| Shared by link or public | The creation, its title, then "Made with AI" and the model |
+| Untitled, or a title in a script we have no font for | The model name as the title |
+| Gift that can be claimed | The amount, over the creation if there is one, or the Handoff art |
+| Organization only, turned off, removed, under review | The neutral Playground image |
+| Gift that is held, claimed, expired or canceled | The neutral Playground image |
+
+- **Layout:** creation title 52 px, two lines, then an ellipsis. Type 26 px, 12 px below. Gifts use the standard sizes.
+- **Tall creations** sit whole at the right, over a blurred copy.
+- **Contrast:** the dark layer gets stronger until the text reaches 4.5:1, even on a white creation.
+- **Privacy:** no prompt, email address or key ever appears. A sender's name appears only if they chose to show it.
+- **AI label:** the file carries the IPTC "trained algorithmic media" tag. It does not carry a signed C2PA record. That needs Runway's signing key.
+- **Caching:** five minutes. The site should also clear the image when a creation is removed or a gift is claimed. Copies held by other apps may remain.
 
 ## Loops
 
-Five seconds, 24 frames per second, ending where it starts. Only the light moves. Text stays still.
+Five seconds, 24 frames per second, no sound, ending where it starts. Only the light moves. Text stays still.
 
-- The still must work alone. We have not yet verified which apps play `og:video` in a link preview, so treat the loop as an extra.
-- On our own pages, show the still by default for people who prefer reduced motion. Anything that loops for more than five seconds beside other content needs a pause control.
-- The first sample is 2.9 MB, mostly film grain. Reduce that before using loops on the site.
+- The still must work alone. We have not verified which apps play `og:video` in a link preview, so treat the loop as an extra.
+- On our own pages, show the still by default for people who prefer reduced motion. A loop that keeps playing beside other content needs a pause control.
 
 ## Open points
 
-- Translations in the samples were written by Claude and need a native reader.
-- Page titles are samples. Final titles come from the docs content.
+- Claude wrote the translations. They need a native reader.
+- New page titles follow the information architecture. Update `pages.json` when the docs titles are final.
 - The shared creation sample uses a still from Runway's public Aleph 2.0 demo.
-- After the direction is agreed: full set, main page loops, on-request endpoint, and a reusable skill.
+- Titles on shared creations are written by people, so they need the same moderation as the page itself.
