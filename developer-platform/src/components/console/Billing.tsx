@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { keepHyphens } from "../../docs/format";
 import { ROUTES } from "../../docs/links";
 import { localized, type Text, useText } from "../../docs/text";
 import {
@@ -66,7 +67,7 @@ export const Billing = localized(function Billing() {
 
 function BillingPage({ state }: { state: DemoState }) {
   const text = useText();
-  const { t, to, credits, dollars, number } = text;
+  const { t, to, credits, dollars, monthDay, number } = text;
   const [step, setStep] = useState<"terms" | "form" | "paid" | null>(null);
   const [agreed, setAgreed] = useState(false);
   const [choice, setChoice] = useState<Amount>("10");
@@ -116,6 +117,7 @@ function BillingPage({ state }: { state: DemoState }) {
       updateDemo((current) => ({
         ...current,
         purchasedCredits: current.purchasedCredits + amount * 100,
+        lastPurchaseAt: Date.now(),
       }));
       setStatus("idle");
       if (hidden.current) {
@@ -223,6 +225,16 @@ function BillingPage({ state }: { state: DemoState }) {
                   tier: String(limit.tier),
                   cap: number(limit.cap),
                   used: number(limit.cap - limit.left),
+                },
+              )}{" "}
+              {t(
+                limit.left >= MINIMUM
+                  ? "Add ${left} or less now, or ${cap} from {date}."
+                  : "You can add ${cap} from {date}.",
+                {
+                  left: number(limit.left),
+                  cap: number(limit.cap),
+                  date: monthDay(limit.resetsAt),
                 },
               )}
             </Alert>
@@ -347,14 +359,16 @@ function BillingPage({ state }: { state: DemoState }) {
             : t("You have no credits yet")}
         </h2>
         <p>
-          {paid
-            ? t(
-                "That's worth {amount}. A 5-second video with Gen-4.5 uses 60 credits.",
-                { amount: dollars(paid / 100) },
-              )
-            : t(
-                "The smallest amount is $10, which buys 1,000 credits. A 5-second video with Gen-4.5 uses 60.",
-              )}
+          {keepHyphens(
+            paid
+              ? t(
+                  "That's worth {amount}. A 5-second video with Gen-4.5 uses 60 credits.",
+                  { amount: dollars(paid / 100) },
+                )
+              : t(
+                  "The smallest amount is $10, which buys 1,000 credits. A 5-second video with Gen-4.5 uses 60.",
+                ),
+          )}
         </p>
         <Button size="lg" id="add-credits" onClick={open} variant="primary">
           {t("Add credits")}

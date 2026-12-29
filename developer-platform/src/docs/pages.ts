@@ -35,7 +35,7 @@ interface Entry extends Pick<Page, "path" | "title" | "summary" | "art"> {
   description: string;
   related: readonly string[];
   /** Each {link} in a text goes to the next address after it. */
-  body: (t: Translate, linked: Linked) => string;
+  body: (t: Translate, linked: Linked, colon: string) => string;
 }
 type Linked = (text: string, ...paths: string[]) => string;
 
@@ -69,7 +69,7 @@ const page = ({ path, related, body, ...entry }: Entry): Page[] => {
         path: version.path,
         updated: UPDATED,
         related: related.map((to) => localPath(to, lang)),
-        body: body(t, linked),
+        body: body(t, linked, lang === "fr" ? "\u00a0:" : ":"),
       }),
     };
   });
@@ -179,12 +179,12 @@ ${linked("Next: [create an API key].", ROUTES.keys)}
       alt: { en: "API keys. Guide. Runway Dev" },
     },
     related: [ROUTES.credits, ROUTES.quickstart],
-    body: (t, linked) => `
+    body: (t, linked, colon) => `
 ${t("You see the full key once, when you create it. Save it in a password manager, then store it on your server as `RUNWAYML_API_SECRET`.")}
 
-- **${t("Environment")}:** ${t("each key works in one of development, staging or production.")}
-- **${t("Expiry")}:** ${t("never, 30, 60 or 90 days, or a date you pick.")}
-- **${t("Disabling")}:** ${t("this is final. Create a new key instead.")}
+- **${t("Environment")}${colon}** ${t("each key works in one of development, staging or production.")}
+- **${t("Expiry")}${colon}** ${t("never, 30, 60 or 90 days, or a date you pick.")}
+- **${t("Disabling")}${colon}** ${t("this is final. Create a new key instead.")}
 
 ${t("A request with a missing, mistyped or disabled key returns `401 Unauthorized`.")}
 

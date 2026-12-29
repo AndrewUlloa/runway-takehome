@@ -58,11 +58,12 @@ Everything here is built and tested, but the preview stays hidden. `HIDDEN` in `
 
 ### Languages
 
-The quickstart is in English, Japanese, Korean, French and Brazilian Portuguese, at addresses such as `/ja/guides/quickstart`. Every other page is in English. All five versions come from `src/components/docs/Quickstart.astro`.
+Every page is in English, Japanese, Korean, French and Brazilian Portuguese, at addresses such as `/ja/guides/quickstart`. The files in `src/pages/` only pick the language. The page itself is one component, such as `src/components/console/BillingPage.astro`.
 
-- `src/docs/translations.json` holds the approved translations, keyed by the English with straight apostrophes. The build stops if a text has none, so change the English and its translations together.
-- Words inside interactive parts are listed in `src/docs/words.ts`, so the browser loads one language only.
-- To translate another page, give it a `versions` list in `src/docs/pages.ts`, add its paths to `middleware.ts` and add its link images. Language links appear only for pages that exist.
+- `src/docs/translations.json` holds the approved translations, keyed by the English with straight apostrophes. The build stops if a page text has none, so change the English and its translations together.
+- An interactive part gets its text from `useText()` in `src/docs/text.tsx`. Its page passes the words in with `wordsFor(lang, "shared", "billing")`, so the browser loads one language and only the groups it needs. A test checks that each part gets every text it uses.
+- `src/docs/format.ts` writes numbers, prices and dates the way each language does.
+- To add a page, add it to `src/docs/pages.ts` and `middleware.ts`, and add its link images. A page without a translated image uses the English one.
 - A native speaker should read each language before a public launch.
 
 ### Cloudflare agent readiness

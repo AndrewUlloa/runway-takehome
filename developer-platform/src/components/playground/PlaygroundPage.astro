@@ -32,7 +32,7 @@ const navWords = wordsFor(lang, "nav");
       <a href={localPath(ROUTES.playground, lang)} aria-current="page">{t("Playground")}</a>
       <a class="max-lg:hidden" href={localPath(ROUTES.keys, lang)}>{t("Console")}</a>
     </div>
-    <div class="flex max-md:ms-auto"><PlaygroundAccount client:load words={wordsFor(lang)} /></div>
+    <div class="flex max-md:ms-auto"><div class="flex max-[359px]:hidden"><PlaygroundAccount client:load words={wordsFor(lang)} /></div></div>
   </Fragment>
   <PlaygroundNav client:load words={navWords} slot="sidebar" />
   <noscript><p class="p-(--space-panel-padding)">{t("This demo needs JavaScript, because it runs in your browser.")}</p></noscript>

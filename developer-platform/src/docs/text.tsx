@@ -2,7 +2,16 @@
 // in, so the browser never downloads every translation. English is built in.
 
 import { type ComponentType, createContext, useContext } from "react";
-import { ago, day, dollars, number, seconds, sinceDay } from "./format";
+import {
+  ago,
+  day,
+  dollars,
+  monthDay,
+  number,
+  percent,
+  seconds,
+  sinceDay,
+} from "./format";
 import { fill, type Lang, localPath } from "./locales";
 
 export interface Words {
@@ -36,6 +45,8 @@ export function textFor(words?: Words) {
     ago: (time: number) => ago(time, lang) ?? t("just now"),
     /** Such as "today" or "2 days ago". */
     sinceDay: (time: number) => sinceDay(time, lang),
+    monthDay: (time: number) => monthDay(time, lang),
+    percent: (part: number) => percent(part, lang),
     seconds: (ms: number) => seconds(ms, lang),
     /** The same page in this language. */
     to: (path: string) => localPath(path, lang),

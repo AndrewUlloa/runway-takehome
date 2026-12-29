@@ -46,6 +46,11 @@
     word-break: keep-all;
   }
 
+  /* Japanese has no spaces, so the browser finds the phrases. */
+  :lang(ja) {
+    word-break: auto-phrase;
+  }
+
   a {
     color: var(--color-text-accent);
     text-decoration-line: underline;
