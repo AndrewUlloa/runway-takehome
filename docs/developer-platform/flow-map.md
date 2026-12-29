@@ -148,7 +148,7 @@ Enterprise has a contract instead of a prepaid balance, so these flows need thei
 | Flow | On an Enterprise contract |
 | --- | --- |
 | ACC-1, PLY-2 | The contract replaces the standard terms. People see who agreed and accept only the usage rules |
-| ACC-4 | Standard term changes do not apply. Runway can also update its Enterprise terms by posting them, so owners and admins see a notice |
+| ACC-4 | Standard term changes do not apply. Example: owners and admins see a notice when Enterprise terms change. Runway's Enterprise terms say both that posting an update can be enough and that changes must be signed (section 11.9) |
 | PLY-5 | The allowance is set by contract, or the playground draws on the commitment |
 | BIL-3 | No card. ENT-5 replaces it |
 | BIL-4 | No empty state. Usage counts against the commitment |
