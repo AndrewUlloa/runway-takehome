@@ -37,7 +37,7 @@ const hasSidebar = Astro.slots.has("sidebar");
       <slot name="header" />
       {hasSidebar && (
         <button
-          class={cn(buttonVariants({ size: "icon" }), "menu-button", rail ? "lg:hidden" : "md:hidden")}
+          class={cn(buttonVariants({ size: "icon" }), "menu-button lg:hidden")}
           data-slot="button"
           type="button"
           popovertarget="menu"

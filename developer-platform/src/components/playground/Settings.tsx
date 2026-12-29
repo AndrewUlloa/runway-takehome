@@ -54,9 +54,9 @@ export function Settings({
   const id = useId();
   return (
     <div className="grid content-start gap-5 p-(--space-panel-padding)">
-      <h1 className="flex min-h-10 items-center font-medium text-title">
+      <h2 className="flex min-h-10 items-center font-medium text-title">
         {title}
-      </h1>
+      </h2>
       <Field id={`${id}-model`} label="Model">
         <OptionSelect
           disabled={locked}
@@ -112,7 +112,7 @@ export function Settings({
       />
       <Input
         error={errors.seed}
-        hint="Set a number to repeat a result."
+        hint="Use the same number to get similar results."
         id="seed"
         inputMode="numeric"
         label="Seed"
@@ -125,7 +125,7 @@ export function Settings({
         value={request.seed ?? ""}
       />
       <Field
-        hint="Only in this demo. It picks what the simulated run does."
+        hint="Only in this demo. It sets how your next run ends."
         id="outcome"
         label="Demo outcome"
       >

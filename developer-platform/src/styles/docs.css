@@ -267,6 +267,7 @@ a.nav-item {
 }
 
 .menu-panel {
+  --menu-edge: var(--space-16);
   --panel-duration: 250ms;
   --panel-from-opacity: 0.9;
   --panel-y: -20px;
@@ -293,6 +294,16 @@ a.nav-item {
     overlay var(--panel-duration) allow-discrete,
     display var(--panel-duration) allow-discrete;
   transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@media (width >= 768px) {
+  .site-actions + .menu-button {
+    margin-inline-start: 0;
+  }
+
+  .menu-panel {
+    --menu-edge: var(--space-24);
+  }
 }
 
 .menu-panel:popover-open {
@@ -338,7 +349,9 @@ html:has(.menu-panel:popover-open) {
   overflow-y: auto;
   overscroll-behavior: contain;
   scroll-padding-block: var(--space-24);
-  padding: var(--space-8) var(--space-8) var(--space-24);
+  /* Rows have 12 px of their own, so their words line up with the logo. */
+  padding: var(--space-8) calc(var(--menu-edge) - var(--space-12))
+    var(--space-24);
 }
 
 @supports (animation-timeline: scroll(self)) {
@@ -421,7 +434,7 @@ html:has(.menu-panel:popover-open) {
   align-items: center;
   justify-content: space-between;
   gap: var(--space-8);
-  padding: var(--space-16) var(--space-16)
+  padding: var(--space-16) var(--menu-edge)
     max(var(--space-16), env(safe-area-inset-bottom));
   border-block-start: 1px solid var(--color-border-default);
 }

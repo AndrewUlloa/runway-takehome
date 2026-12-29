@@ -1,10 +1,11 @@
-import { CircleCheck, Download } from "lucide-react";
+import { CircleAlert, CircleCheck, Download, LoaderCircle } from "lucide-react";
 import { type ReactNode, type Ref, useState } from "react";
 import aquarium from "../../assets/aquarium.webp";
 import hay from "../../assets/hay.webp";
 import moss from "../../assets/moss.webp";
 import { credits } from "../../docs/format";
 import { ROUTES } from "../../docs/links";
+import { cn } from "../../lib/utils";
 import { AQUARIUM_PROMPT, PRESETS } from "../../sim/presets";
 import { creditCost, type GenerationRequest } from "../../sim/request";
 import type { Run, Task } from "../../sim/task";
@@ -20,10 +21,49 @@ const sampleFor = ({ model, promptText }: GenerationRequest) =>
 
 const ORIGINAL = { ...moss, alt: "The same lot, with a truck lost in vines." };
 
+/** The sample file stands in for the result. No model runs. */
+export function DownloadLink({
+  request,
+  className,
+}: {
+  request: GenerationRequest;
+  className?: string;
+}) {
+  return (
+    <ButtonLink
+      className={className}
+      download="sample-result.webp"
+      href={sampleFor(request).src}
+      size="lg"
+      variant="secondary"
+    >
+      <Download aria-hidden size={16} strokeWidth={1.5} />
+      Download
+    </ButtonLink>
+  );
+}
+
+/** Tablets leave the charge to the code drawer, because the pane is narrow. */
+const ended = (text: string, task: Task) => (
+  <span>
+    {text}
+    <span className="md:max-lg:hidden">, {credits(task.credits)} used</span>
+  </span>
+);
+
+const isPortrait = (request: GenerationRequest) =>
+  "ratio" in request && request.ratio === "720:1280";
+
+/** Tall images keep to the height a wide one would have. */
+const frame = (portrait?: boolean) =>
+  portrait ? "mx-auto aspect-9/16 w-full max-w-[280px]" : "aspect-video w-full";
+
 function Still({
   image,
   badge,
+  portrait,
 }: {
+  portrait?: boolean;
   image: { src: string; width: number; height: number; alt: string };
   badge?: string;
 }) {
@@ -31,7 +71,10 @@ function Still({
     <figure className="relative">
       <img
         alt={image.alt}
-        className="aspect-video w-full rounded-xl bg-bg-secondary object-cover transition-opacity duration-(--duration-base) starting:opacity-0"
+        className={cn(
+          frame(portrait),
+          "rounded-xl bg-bg-secondary object-cover object-[62%_50%] transition-opacity duration-(--duration-base) starting:opacity-0",
+        )}
         height={image.height}
         key={image.src}
         src={image.src}
@@ -45,6 +88,10 @@ function Still({
     </figure>
   );
 }
+
+/** Run stays the one primary button where both are on screen. Phones hide it. */
+const BESIDE_RUN =
+  "md:border-control-border-accessible md:bg-action-secondary md:text-text-primary";
 
 function Message({
   title,
@@ -80,7 +127,8 @@ interface Props {
   titleRef: Ref<HTMLHeadingElement>;
   viewCode: ReactNode;
   onEdit: () => void;
-  onRunAgain: () => void;
+  /** Null when the credits left don't cover another run. */
+  again: { cost: number; onClick: () => void } | null;
   onSuggest: (prompt: string) => void;
 }
 
@@ -92,24 +140,44 @@ export function ResultPane(props: Props) {
     if (!task) return "Sample result. Yours will look different.";
     if (!online && !isDone(task)) return "Reconnecting…";
     if (task.status === "SUCCEEDED") {
-      return `Finished in ${seconds(task.elapsedMs)}, ${credits(task.credits)} used`;
+      return ended(`Finished in ${seconds(task.elapsedMs)}`, task);
     }
     if (task.status === "RUNNING") {
       return `Running for ${seconds(task.elapsedMs - task.queuedMs)}`;
     }
-    return { PENDING: "Starting", THROTTLED: "In the queue" }[
-      task.status as string
-    ];
+    if (task.status === "FAILED") {
+      return ended(`Stopped after ${seconds(task.elapsedMs)}`, task);
+    }
+    if (task.status === "CANCELLED") return ended("Cancelled", task);
+    return task.status === "THROTTLED" ? "In the queue" : "Starting";
   };
 
   const body = () => {
-    if (!run || !task) return <Still image={sampleFor(request)} />;
-    const cost = creditCost(run.draft);
+    if (!run || !task) {
+      return (
+        <Still image={sampleFor(request)} portrait={isPortrait(request)} />
+      );
+    }
+    const portrait = isPortrait(run.draft.request);
     const edit = run.draft.request.model === "aleph2";
-    const again = (
-      <Button onClick={props.onRunAgain} size="lg" variant="primary">
-        Run again for {credits(cost)}
+    const again = props.again ? (
+      <Button
+        className={BESIDE_RUN}
+        onClick={props.again.onClick}
+        size="lg"
+        variant="primary"
+      >
+        Run again for {credits(props.again.cost)}
       </Button>
+    ) : (
+      <ButtonLink
+        className={BESIDE_RUN}
+        href={`${ROUTES.credits}?add`}
+        size="lg"
+        variant="primary"
+      >
+        Add credits
+      </ButtonLink>
     );
 
     if (!online && !isDone(task)) {
@@ -140,7 +208,12 @@ export function ResultPane(props: Props) {
       return task.credits > 0 ? (
         <Message
           actions={
-            <Button onClick={props.onEdit} size="lg" variant="primary">
+            <Button
+              className={BESIDE_RUN}
+              onClick={props.onEdit}
+              size="lg"
+              variant="primary"
+            >
               Edit request
             </Button>
           }
@@ -164,7 +237,10 @@ export function ResultPane(props: Props) {
           title="Something went wrong on our side"
           titleRef={titleRef}
         >
-          You weren't charged. The {credits(cost)} are back in your balance.
+          You weren't charged. The {creditCost(run.draft)}{" "}
+          {run.source === "trial"
+            ? "trial credits are yours again."
+            : "credits are back in your balance."}
         </Message>
       );
     }
@@ -176,7 +252,9 @@ export function ResultPane(props: Props) {
           {edit ? (
             <Still badge="Original" image={ORIGINAL} />
           ) : (
-            <div className="aspect-video rounded-xl bg-bg-secondary" />
+            <div
+              className={cn(frame(portrait), "rounded-xl bg-bg-secondary")}
+            />
           )}
           <div
             aria-label={label}
@@ -207,9 +285,12 @@ export function ResultPane(props: Props) {
     return (
       <div className="grid items-start gap-(--space-gutter) lg:grid-cols-[minmax(0,1fr)_150px]">
         <div className="grid gap-3">
-          <Still image={edit && side === "original" ? ORIGINAL : image} />
+          <Still
+            image={edit && side === "original" ? ORIGINAL : image}
+            portrait={portrait}
+          />
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-secondary text-text-secondary">
+            <p className="text-secondary text-text-secondary md:max-lg:w-full">
               Sample result. No model ran.
             </p>
             {edit && (
@@ -218,7 +299,8 @@ export function ResultPane(props: Props) {
                 {(["original", "result"] as const).map((value) => (
                   <Button
                     aria-pressed={side === value}
-                    className="max-md:flex-1"
+                    // The ring marks the choice where the fill is too faint.
+                    className="max-md:flex-1 aria-pressed:border-control-border-accessible"
                     key={value}
                     onClick={() => setSide(value)}
                   >
@@ -227,13 +309,17 @@ export function ResultPane(props: Props) {
                 ))}
               </fieldset>
             )}
+            <DownloadLink
+              className="max-md:hidden lg:hidden"
+              request={run.draft.request}
+            />
           </div>
         </div>
         {edit ? (
           <Next
             action={
               <Button
-                aria-label="Use the aquarium prompt"
+                aria-label="Use prompt: carry an aquarium"
                 onClick={() => props.onSuggest(AQUARIUM_PROMPT)}
                 variant="secondary"
               >
@@ -265,29 +351,40 @@ export function ResultPane(props: Props) {
 
   return (
     <div className="flex min-h-full flex-col gap-3 p-(--space-panel-padding)">
-      <div className="flex min-h-10 flex-wrap items-center justify-between gap-2">
-        <p className="flex items-center gap-2 text-text-secondary tabular-nums">
+      <div className="flex min-h-10 items-center justify-between gap-2">
+        <p className="flex min-w-0 items-center gap-2 text-text-secondary tabular-nums">
+          {task && !isDone(task) && online && (
+            <LoaderCircle
+              aria-hidden
+              className="flex-none animate-spin text-text-accent motion-reduce:hidden"
+              size={16}
+              strokeWidth={1.5}
+            />
+          )}
+          {task?.status === "FAILED" && (
+            <CircleAlert
+              aria-hidden
+              className="flex-none text-text-danger"
+              size={16}
+              strokeWidth={1.5}
+            />
+          )}
           {task?.status === "SUCCEEDED" && (
             <CircleCheck
               aria-hidden
-              className="text-text-success"
+              className="flex-none text-text-success"
               size={16}
               strokeWidth={1.5}
             />
           )}
           {status()}
         </p>
-        <div className="flex gap-2">
-          {task?.status === "SUCCEEDED" && (
-            <ButtonLink
-              className="max-md:hidden"
-              download="sample-result.webp"
-              href={sampleFor((run as Run).draft.request).src}
-              size="lg"
-            >
-              <Download aria-hidden size={16} strokeWidth={1.5} />
-              Download
-            </ButtonLink>
+        <div className="flex flex-none gap-2">
+          {run && task?.status === "SUCCEEDED" && (
+            <DownloadLink
+              className="max-lg:hidden"
+              request={run.draft.request}
+            />
           )}
           {viewCode}
         </div>
