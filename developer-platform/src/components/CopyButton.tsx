@@ -7,6 +7,7 @@ import {
 } from "motion/react";
 import * as m from "motion/react-m";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { say, type Words } from "../docs/words";
 import { cn } from "../lib/utils";
 import { buttonVariants } from "./ui/button-variants";
 
@@ -22,6 +23,7 @@ interface Props {
   size?: "md" | "split-start" | "attached";
   /** Gets focus when its dialog opens. */
   autofocus?: boolean;
+  words?: Words;
   onCopied?: () => void;
   onFailed?: () => void;
 }
@@ -43,7 +45,8 @@ const ICONS = { idle: Copy, copied: Check, failed: CircleAlert };
 export function CopyButton({
   text,
   label,
-  children = "Copy",
+  words,
+  children = say(words, "Copy"),
   iconOnly = false,
   variant,
   size = "md",
@@ -86,7 +89,11 @@ export function CopyButton({
   };
 
   const Icon = ICONS[state];
-  const visible = { idle: children, copied: "Copied", failed: "Couldn't copy" };
+  const visible = {
+    idle: children,
+    copied: say(words, "Copied"),
+    failed: say(words, "Couldn't copy"),
+  };
   const transition = reduceMotion ? COPY_MOTION.reduced : COPY_MOTION.spring;
 
   return (
@@ -130,8 +137,9 @@ export function CopyButton({
         </m.span>
       </button>
       <span className="visually-hidden" role="status">
-        {state === "copied" && "Copied"}
-        {state === "failed" && "Couldn't copy. Select the text instead."}
+        {state === "copied" && say(words, "Copied")}
+        {state === "failed" &&
+          say(words, "Couldn't copy. Select the text instead.")}
       </span>
     </LazyMotion>
   );

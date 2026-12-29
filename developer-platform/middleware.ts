@@ -10,6 +10,10 @@ export const config = {
   matcher: [
     "/",
     "/guides/quickstart",
+    "/ja/guides/quickstart",
+    "/ko/guides/quickstart",
+    "/fr/guides/quickstart",
+    "/pt-br/guides/quickstart",
     "/sign-up",
     "/console/billing",
     "/console/keys",

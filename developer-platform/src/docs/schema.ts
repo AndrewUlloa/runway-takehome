@@ -1,11 +1,15 @@
-import type { Lang, Page } from "./pages";
+import { LOCALES } from "./locales";
+import type { Page } from "./pages";
 import { AUTHOR, absolute, SITE_NAME } from "./site";
+import { translator } from "./translate";
 
 /** Structured data. It names Andrew as the author, never Runway. */
 export function structuredData(
   page: Page,
-  { description, lang = "en" }: { description: string; lang?: Lang },
+  { description }: { description: string },
 ) {
+  const { lang } = page;
+  const art = page.art.alt[lang] ? lang : "en";
   const url = absolute(page.path);
   const author = { "@type": "Person", name: AUTHOR };
   const article = page.schema === "TechArticle";
@@ -23,11 +27,11 @@ export function structuredData(
           mainEntityOfPage: url,
         }),
         description,
-        inLanguage: lang,
+        inLanguage: LOCALES[lang].html,
         dateModified: page.updated,
         author,
         publisher: author,
-        image: absolute(`/og/${page.art.file}-og-en.jpg`),
+        image: absolute(`/og/${page.art.file}-og-${art}.jpg`),
         isPartOf: {
           "@type": "WebSite",
           "@id": `${absolute("/")}#site`,
@@ -41,7 +45,7 @@ export function structuredData(
               "@type": "BreadcrumbList",
               "@id": `${url}#breadcrumbs`,
               itemListElement: [
-                { name: "Docs", item: absolute("/") },
+                { name: translator(lang)("Docs"), item: absolute("/") },
                 { name: page.title, item: url },
               ].map((item, index) => ({
                 "@type": "ListItem",

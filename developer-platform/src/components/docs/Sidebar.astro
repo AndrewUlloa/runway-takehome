@@ -1,13 +1,20 @@
 ---
 import { ChevronRight } from "lucide-react";
-import { SIDEBAR } from "../../docs/links";
+import { ROUTES, SIDEBAR } from "../../docs/links";
+import { type Lang, localPath } from "../../docs/locales";
+import { translator } from "../../docs/translate";
 
 interface Props {
+  lang: Lang;
   /** The phone menu shows every group open, under plain headings. */
   panel?: boolean;
 }
 
-const { panel } = Astro.props;
+const { lang, panel } = Astro.props;
+const t = translator(lang);
+// The quickstart is the only translated page.
+const local = (href: string) =>
+  href === ROUTES.quickstart ? localPath(href, lang) : href;
 const Group = panel ? "div" : "details";
 const path = Astro.url.pathname.replace(/\.html$|\/$/g, "");
 ---
@@ -16,10 +23,10 @@ const path = Astro.url.pathname.replace(/\.html$|\/$/g, "");
   SIDEBAR.map(({ label, open, items }) => (
     <Group class="nav-group" open={panel ? undefined : open}>
       {panel ? (
-        <h2 class="nav-heading">{label}</h2>
+        <h2 class="nav-heading">{t(label)}</h2>
       ) : (
         <summary>
-          {label}
+          {t(label)}
           <ChevronRight aria-hidden size={16} strokeWidth={1.5} />
         </summary>
       )}
@@ -29,13 +36,13 @@ const path = Astro.url.pathname.replace(/\.html$|\/$/g, "");
             {item.href ? (
               <a
                 class="nav-item"
-                href={item.href}
-                aria-current={item.href === path ? "page" : undefined}
+                href={local(item.href)}
+                aria-current={local(item.href) === path ? "page" : undefined}
               >
-                {item.label}
+                {t(item.label)}
               </a>
             ) : (
-              <span class="nav-item">{item.label}</span>
+              <span class="nav-item">{t(item.label)}</span>
             )}
           </li>
         ))}

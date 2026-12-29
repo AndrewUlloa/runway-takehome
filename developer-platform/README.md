@@ -54,7 +54,16 @@ Everything here is built and tested, but the preview stays hidden. `HIDDEN` in `
 | Markdown when an assistant asks for it | `middleware.ts`, which runs on Vercel but not in `pnpm dev` |
 | A page as Markdown | Its address plus `.md`. The copy button on the quickstart uses the same text |
 
-**Link images and videos** go in `public/og/`, named like `guides-quickstart-og-en.jpg`. Rendered files come from `imagery/`. A page gets its `og:video` tags when the matching `.mp4` is there, and the build stops if its image is missing. The tags support English, Japanese, Korean, French and Brazilian Portuguese: pass `lang` to `Base.astro` and add that language's files. No translated pages exist yet, so only English files are here.
+**Link images and videos** go in `public/og/`, named like `guides-quickstart-og-en.jpg`. Rendered files come from `imagery/`. A page gets its `og:video` tags when the matching `.mp4` is there, and the build stops if its image is missing.
+
+### Languages
+
+The quickstart is in English, Japanese, Korean, French and Brazilian Portuguese, at addresses such as `/ja/guides/quickstart`. Every other page is in English. All five versions come from `src/components/docs/Quickstart.astro`.
+
+- `src/docs/translations.json` holds the approved translations, keyed by the English with straight apostrophes. The build stops if a text has none, so change the English and its translations together.
+- Words inside interactive parts are listed in `src/docs/words.ts`, so the browser loads one language only.
+- To translate another page, give it a `versions` list in `src/docs/pages.ts`, add its paths to `middleware.ts` and add its link images. Language links appear only for pages that exist.
+- A native speaker should read each language before a public launch.
 
 ### Cloudflare agent readiness
 

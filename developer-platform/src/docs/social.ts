@@ -3,7 +3,8 @@
 
 import { existsSync } from "node:fs";
 import { join } from "node:path";
-import { type Lang, LOCALES, type Page } from "./pages";
+import { LOCALES } from "./locales";
+import type { Page } from "./pages";
 import { absolute, SITE_NAME } from "./site";
 
 export type Tag =
@@ -17,7 +18,6 @@ const published = (path: string) =>
 interface Options {
   title: string;
   description: string;
-  lang?: Lang;
   /** Whether a file is in the public folder. Tests replace it. */
   exists?: (path: string) => boolean;
 }
@@ -26,8 +26,9 @@ interface Options {
  * is added once its file exists. */
 export function socialTags(
   page: Page,
-  { title, description, lang = "en", exists = published }: Options,
+  { title, description, exists = published }: Options,
 ): Tag[] {
+  const { lang } = page;
   // A page without translated art uses the English files.
   const art = page.art.alt[lang] ? lang : "en";
   const alt = page.art.alt[art] ?? page.art.alt.en;
@@ -42,7 +43,13 @@ export function socialTags(
     { property: "og:title", content: title },
     { property: "og:description", content: description },
     { property: "og:url", content: absolute(page.path) },
-    { property: "og:locale", content: LOCALES[lang] },
+    { property: "og:locale", content: LOCALES[lang].og },
+    ...page.versions
+      .filter((version) => version.lang !== lang)
+      .map((version) => ({
+        property: "og:locale:alternate",
+        content: LOCALES[version.lang].og,
+      })),
     { property: "og:image", content: image },
     { property: "og:image:type", content: "image/jpeg" },
     { property: "og:image:width", content: SIZE.width },

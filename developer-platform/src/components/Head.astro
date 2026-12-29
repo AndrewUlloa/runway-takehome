@@ -1,6 +1,7 @@
 ---
 // Everything a search engine, link preview or assistant reads about a page.
-import { findPage, type Lang } from "../docs/pages";
+import { LOCALES } from "../docs/locales";
+import { findPage } from "../docs/pages";
 import { structuredData } from "../docs/schema";
 import { absolute, HIDDEN } from "../docs/site";
 import { socialTags } from "../docs/social";
@@ -8,14 +9,13 @@ import { socialTags } from "../docs/social";
 interface Props {
   title: string;
   description: string;
-  lang: Lang;
 }
 
-const { title, description, lang } = Astro.props;
+const { title, description } = Astro.props;
 const page = findPage(Astro.url.pathname);
 const data =
   page &&
-  JSON.stringify(structuredData(page, { description, lang })).replaceAll(
+  JSON.stringify(structuredData(page, { description })).replaceAll(
     "<",
     "\\u003c",
   );
@@ -28,5 +28,11 @@ const data =
   <link rel="canonical" href={absolute(page.path)}>
   <link rel="alternate" type="text/markdown" href={`${page.path}.md`}>
 )}
-{page && socialTags(page, { title: page.title, description, lang }).map((tag) => <meta {...tag}>)}
+{page && page.versions.length > 1 && (
+  <>
+    {page.versions.map(({ lang, path }) => <link rel="alternate" hreflang={LOCALES[lang].html} href={absolute(path)}>)}
+    <link rel="alternate" hreflang="x-default" href={absolute(page.versions[0].path)}>
+  </>
+)}
+{page && socialTags(page, { title: page.title, description }).map((tag) => <meta {...tag}>)}
 {data && <script is:inline type="application/ld+json" set:html={data} />}

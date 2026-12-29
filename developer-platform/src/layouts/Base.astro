@@ -1,7 +1,8 @@
 ---
 import "../styles/global.css";
 import Head from "../components/Head.astro";
-import type { Lang } from "../docs/pages";
+import { type Lang, LOCALES } from "../docs/locales";
+import { translator } from "../docs/translate";
 
 interface Props {
   title: string;
@@ -13,11 +14,11 @@ const { title, description, lang = "en" } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={lang === "pt-br" ? "pt-BR" : lang} dir="ltr" data-theme="dark">
+<html lang={LOCALES[lang].html} dir="ltr" data-theme="dark">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <Head title={title} description={description} lang={lang} />
+    <Head title={title} description={description} />
     <slot name="head" />
     <script is:inline>
       try {
@@ -28,7 +29,7 @@ const { title, description, lang = "en" } = Astro.props;
     </script>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">{translator(lang)("Skip to content")}</a>
     <slot />
   </body>
 </html>

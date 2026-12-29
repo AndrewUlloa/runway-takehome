@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { highlight } from "../docs/highlight";
+import type { Words } from "../docs/words";
 import type { Language } from "../sim/code";
 import { CopyButton } from "./CopyButton";
 
@@ -34,6 +35,7 @@ interface Props {
   wrap?: boolean;
   /** Puts focus on the copy button when its dialog opens. */
   autofocusCopy?: boolean;
+  words?: Words;
   onCopied?: () => void;
   onFailed?: () => void;
 }
@@ -48,6 +50,7 @@ export function CodeBlock({
   copyValue = code,
   wrap,
   autofocusCopy,
+  words,
   onCopied,
   onFailed,
 }: Props) {
@@ -61,12 +64,13 @@ export function CodeBlock({
           onCopied={onCopied}
           onFailed={onFailed}
           text={copyValue}
+          words={words}
         >
           {copyText}
         </CopyButton>
       </div>
       <section
-        aria-label={`${title} code`}
+        aria-label={words ? String(title) : `${title} code`}
         className="code-panel"
         data-wrap={wrap}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region needs keyboard focus

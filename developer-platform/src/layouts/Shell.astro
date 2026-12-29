@@ -4,17 +4,22 @@
 // and "menu-action" for one link in its foot.
 
 import Lockup from "../assets/runway-dev.svg";
+import { LanguageMenu } from "../components/LanguageMenu";
 import MenuLinks from "../components/MenuLinks.astro";
 import { ThemeSelect } from "../components/ThemeSelect";
 import { ThemeSwitch } from "../components/ThemeSwitch";
 import { buttonVariants } from "../components/ui/button-variants";
 import { ROUTES } from "../docs/links";
+import { type Lang, localPath } from "../docs/locales";
+import { findPage } from "../docs/pages";
+import { translator, wordsFor } from "../docs/translate";
 import { cn } from "../lib/utils";
 import Base from "./Base.astro";
 
 interface Props {
   title: string;
   description: string;
+  lang?: Lang;
   /** What the sidebar and the phone menu are called. */
   navLabel?: string;
   /** Shows the sidebar as icons below 1024 px. */
@@ -23,15 +28,26 @@ interface Props {
   workspace?: boolean;
 }
 
-const { title, description, navLabel, rail, workspace } = Astro.props;
+const {
+  title,
+  description,
+  lang = "en",
+  navLabel,
+  rail,
+  workspace,
+} = Astro.props;
+const t = translator(lang);
+const words = wordsFor(lang);
+const home = localPath(ROUTES.quickstart, lang);
+const versions = findPage(Astro.url.pathname)?.versions ?? [];
 const hasSidebar = Astro.slots.has("sidebar");
 ---
 
-<Base title={title} description={description}>
+<Base title={title} description={description} lang={lang}>
   <slot name="head" slot="head" />
   <div class="shell" data-plain={!hasSidebar || undefined} data-rail={rail || undefined} data-workspace={workspace || undefined}>
     <header class="site-header">
-      <a class="brand" href={ROUTES.quickstart} aria-label="Runway Dev docs">
+      <a class="brand" href={home} aria-label={t("Runway Dev docs")}>
         <Lockup aria-hidden="true" height={30} width={174} />
       </a>
       <slot name="header" />
@@ -41,7 +57,9 @@ const hasSidebar = Astro.slots.has("sidebar");
           data-slot="button"
           type="button"
           popovertarget="menu"
-          aria-label="Open the menu"
+          aria-label={t("Open the menu")}
+          data-open={t("Open the menu")}
+          data-close={t("Close the menu")}
           aria-expanded="false"
           aria-controls="menu"
         >
@@ -59,18 +77,19 @@ const hasSidebar = Astro.slots.has("sidebar");
     </div>
 
     <footer class="site-footer">
-        <button class={buttonVariants()} data-slot="button" id="start-over" type="button">Start the demo over</button>
+        <button class={buttonVariants()} data-slot="button" id="start-over" type="button" data-home={home}>{t("Start the demo over")}</button>
         <a class={buttonVariants()} data-slot="button" href="/llms.txt">llms.txt</a>
-        <span class="footer-theme"><ThemeSelect client:load /></span>
+        {versions.length > 1 && <LanguageMenu client:load lang={lang} versions={versions} words={words} />}
+        <span class="footer-theme"><ThemeSelect client:load words={words} /></span>
     </footer>
     {hasSidebar && (
-      <div class="menu-panel" id="menu" popover="auto" role="dialog" aria-label="Menu" tabindex="-1">
+      <div class="menu-panel" id="menu" popover="auto" role="dialog" aria-label={t("Menu")} tabindex="-1">
         <nav class="menu-list" aria-label={navLabel}>
-          <MenuLinks />
+          <MenuLinks lang={lang} />
           <slot name="menu" />
         </nav>
         <div class="menu-foot">
-          <ThemeSwitch client:load />
+          <ThemeSwitch client:load words={words} />
           <slot name="menu-action" />
         </div>
       </div>
@@ -79,16 +98,16 @@ const hasSidebar = Astro.slots.has("sidebar");
 </Base>
 
 <script>
-  import { ROUTES } from "../docs/links";
   import "./phone-menu";
   import { STORAGE_KEY } from "../sim/store";
 
-  document.querySelector("#start-over")?.addEventListener("click", () => {
+  const startOver = document.querySelector<HTMLElement>("#start-over");
+  startOver?.addEventListener("click", () => {
     try {
       localStorage.removeItem(STORAGE_KEY);
     } catch {
       // Nothing was saved, so there is nothing to clear.
     }
-    location.assign(ROUTES.quickstart);
+    location.assign(startOver.dataset.home ?? "/");
   });
 </script>

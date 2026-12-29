@@ -1,4 +1,5 @@
 import { setTheme, useTheme } from "../docs/theme";
+import { say, type Words } from "../docs/words";
 import { OptionSelect } from "./OptionSelect";
 
 const THEMES = [
@@ -7,13 +8,16 @@ const THEMES = [
   { value: "system", label: "System" },
 ] as const;
 
-export function ThemeSelect() {
+export function ThemeSelect({ words }: { words?: Words }) {
   return (
     <OptionSelect
       align="end"
-      aria-label="Theme"
+      aria-label={say(words, "Theme")}
       onChange={setTheme}
-      options={THEMES}
+      options={THEMES.map(({ value, label }) => ({
+        value,
+        label: say(words, label),
+      }))}
       value={useTheme()}
     />
   );

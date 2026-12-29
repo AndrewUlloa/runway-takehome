@@ -8,20 +8,22 @@ import {
 } from "../sim/request";
 import { credits, dollars } from "./format";
 import { ROUTES } from "./links";
+import { type Lang, localPath } from "./locales";
 import { fence, link, markdownPage } from "./markdown";
 import { BY_LANGUAGE, SAVE_KEY } from "./setup";
+import { longDate, translator } from "./translate";
 
 const model = MODELS["gen4.5"];
 const price = creditCost(QUICKSTART);
 
-export const TITLE = "Make your first video";
-export const SUMMARY =
+const TITLE = "Make your first video";
+const SUMMARY =
   "Send one prompt and download a five-second clip. Allow about ten minutes.";
 /** For search results and link previews, where the page around it is missing. */
-export const DESCRIPTION = `Turn a text prompt into a five-second video with the Runway API and Gen-4.5. Samples for the command line, Python, Node.js, Go and cURL. Costs ${dollars(price * USD_PER_CREDIT)}.`;
-export const UPDATED = { iso: "2026-12-29", label: "29 December 2026" };
+const DESCRIPTION = `Turn a text prompt into a five-second video with the Runway API and Gen-4.5. Samples for the command line, Python, Node.js, Go and cURL. Costs ${dollars(price * USD_PER_CREDIT)}.`;
+export const UPDATED = "2026-12-29";
 
-export const HEADINGS = [
+const HEADINGS = [
   { id: "before-you-start", label: "Before you start" },
   { id: "save-your-key", label: "Save your key" },
   { id: "install", label: "Install the SDK" },
@@ -33,7 +35,7 @@ export const HEADINGS = [
 ] as const;
 
 /** The facts people ask an assistant for. Backticks mark code. */
-export const DETAILS: readonly { label: string; value: string }[] = [
+const DETAILS: readonly { label: string; value: string }[] = [
   { label: "Endpoint", value: `\`POST /v1/${model.endpoint}\`` },
   { label: "Model", value: `${model.name}, sent as \`gen4.5\`` },
   {
@@ -55,93 +57,129 @@ export const DETAILS: readonly { label: string; value: string }[] = [
   { label: "API version", value: `\`X-Runway-Version: ${API_VERSION}\`` },
 ];
 
+export const ADD_CREDITS = `[Add credits] and accept the API terms. The smallest purchase is $10. This page uses ${credits(price)}, which cost ${dollars(price * USD_PER_CREDIT)}.`;
+export const THROTTLED =
+  "You are at your limit, so the task's status is `THROTTLED`. It starts when a slot opens, so there is nothing to resend.";
+
 const SAMPLES = [
-  { id: "cli", label: "Command line", fence: "sh" },
+  { id: "cli", label: "CLI", fence: "sh" },
   { id: "python", label: "Python", fence: "python" },
-  { id: "typescript", label: "TypeScript and JavaScript", fence: "ts" },
-  {
-    id: "go",
-    label: "Go, over HTTP. Runway has no official Go SDK",
-    fence: "go",
-  },
+  { id: "typescript", label: "TypeScript, JavaScript", fence: "ts" },
+  { id: "go", label: "Go", fence: "go" },
   { id: "curl", label: "cURL", fence: "sh" },
 ] as const;
 
-const samples = SAMPLES.map(
-  (sample) => `### ${sample.label}
+/** Values that are only code are the same in every language. */
+const details = (lang: Lang) => {
+  const t = translator(lang);
+  return DETAILS.map(({ label, value }) => ({
+    label: t(label),
+    value: /^`[^`]+`$/.test(value) ? value : t(value),
+  }));
+};
 
-${BY_LANGUAGE[sample.id].send}
+/** The .md address and the copy button both use this. It holds every code
+ * language, since a copied page can't follow the tabs. */
+function markdown(lang: Lang) {
+  const t = translator(lang);
+  const path = localPath(ROUTES.quickstart, lang);
+  // The first [link] in a sentence gets the address. Others become plain text.
+  const linked = (text: string, href?: string) =>
+    t(text).replace(/\[([^\]]+)\]/, (_, label) =>
+      href ? link(label, href) : label,
+    );
+  const each = (part: "clip" | "fail") =>
+    [
+      ["CLI", "cli"] as const,
+      ["Python, TypeScript, JavaScript", "python"] as const,
+      ["Go, cURL", "curl"] as const,
+    ]
+      .map(([label, id]) => `- ${label}: ${linked(BY_LANGUAGE[id][part])}`)
+      .join("\n");
 
-${fence(sample.fence, codeFor(sample.id, QUICKSTART.request))}`,
-).join("\n\n");
+  return markdownPage({
+    title: t(TITLE),
+    description: lang === "en" ? DESCRIPTION : t(SUMMARY),
+    path,
+    updated: UPDATED,
+    related: [ROUTES.signUp, ROUTES.credits, ROUTES.keys, ROUTES.playground],
+    body: `
+${t(SUMMARY)}
 
-/** The .md address and the copy button both use this. It holds every language,
- * since a copied page can't follow the language tabs. */
-export const MARKDOWN = markdownPage({
-  title: TITLE,
-  description: DESCRIPTION,
-  path: ROUTES.quickstart,
-  updated: UPDATED.iso,
-  related: [ROUTES.signUp, ROUTES.credits, ROUTES.keys, ROUTES.playground],
-  body: `
-${SUMMARY}
+## ${t("Before you start")}
 
-## Before you start
+1. ${linked("[Create an account].", ROUTES.signUp)}
+2. ${linked(ADD_CREDITS, ROUTES.credits)}
+3. ${linked("[Create an API key]. You see it once, so save it in a password manager.", ROUTES.keys)}
+4. ${t("Install Python 3.9 or later, or Node 20 or later.")}
 
-1. ${link("Create an account", ROUTES.signUp)}.
-2. ${link("Add credits", ROUTES.credits)} and accept the API terms. The smallest purchase is $10. This page uses ${credits(price)}, which cost ${dollars(price * USD_PER_CREDIT)}.
-3. ${link("Create an API key", ROUTES.keys)}. You see it once, so save it in a password manager.
-4. Pick a language. Python needs 3.9 or later, and Node needs 20 or later.
+**${t("Want to try it first?")}** ${t("The playground needs no key and no code. Its free credits do not work with the API.")} ${link(t("Open the playground"), ROUTES.playground)}
 
-To try it first, open the ${link("playground", ROUTES.playground)}. It needs no key and no code. Its free credits do not work with the API.
+## ${t("Save your key")}
 
-## Save your key
-
-Every sample reads your key from \`RUNWAYML_API_SECRET\`. Keep it on your server and out of your code.
+${t(BY_LANGUAGE.python.reader)}
 
 ${fence("sh", SAVE_KEY)}
 
-## Install the SDK
+## ${t("Install the SDK")}
 
-${fence("sh", `# Command line\n${BY_LANGUAGE.cli.install}\n\n# Python\n${BY_LANGUAGE.python.install}\n\n# Node\n${BY_LANGUAGE.typescript.install}`)}
+${fence("sh", `# CLI\n${BY_LANGUAGE.cli.install}\n\n# Python\n${BY_LANGUAGE.python.install}\n\n# Node\n${BY_LANGUAGE.typescript.install}`)}
 
-Go and cURL need no SDK.
+## ${t("Send a prompt")}
 
-## Send a prompt
+${SAMPLES.map(
+  ({ id, label, fence: code }) => `### ${label} (${t(BY_LANGUAGE[id].tag)})
 
-${samples}
+${t(BY_LANGUAGE[id].send)}
 
-## Request details
+${fence(code, codeFor(id, QUICKSTART.request))}`,
+).join("\n\n")}
 
-| Detail | Value |
+## ${t("Request details")}
+
+| | |
 | --- | --- |
-${DETAILS.map(({ label, value }) => `| ${label} | ${value} |`).join("\n")}
+${details(lang)
+  .map(({ label, value }) => `| ${label} | ${value} |`)
+  .join("\n")}
 
-## Get the clip
+## ${t("Get the clip")}
 
-The command line tool saves \`output.mp4\`. The SDK samples print a link to the finished video. Over HTTP, the link is the first item in \`output\`. Links stop working after 24 to 48 hours, so save the file to your own storage.
+${each("clip")}
 
-## If it fails
+${t("Links stop working after 24 to 48 hours. Save the file to your own storage.")}
 
-### 401 Unauthorized
+## ${t("If it fails")}
 
-The key is missing, mistyped or disabled, or the account is suspended. Check \`RUNWAYML_API_SECRET\`, then your account.
+### ${t("401 Unauthorized")}
 
-### Not enough credits
+${linked("The key is missing, mistyped or disabled, or the account is suspended. Check `RUNWAYML_API_SECRET`, then [your account].")}
 
-${link("Add credits", ROUTES.credits)}, then send the request again.
+### ${t("Not enough credits")}
 
-### Task throttled
+${linked("[Add credits], then send the request again.", ROUTES.credits)}
 
-You are at your limit, so the task's status is \`THROTTLED\`. It starts when a slot opens, so there is nothing to resend.
+### ${t("Task throttled")}
 
-### Task failed
+${t(THROTTLED)}
 
-The task's status is \`FAILED\`. Read \`failureCode\` for the reason. The command line tool prints it after \`Code:\`. Blocked requests can use credits.
+### ${t("Task failed")}
 
-## Next steps
-
-- ${link("Try other prompts in the playground", ROUTES.playground)}, with no code.
-- ${link("Create a key for each environment", ROUTES.keys)} before you go live.
+${each("fail")}
 `,
-});
+  });
+}
+
+/** Everything the page, its head and its Markdown need in one language. */
+export function quickstart(lang: Lang) {
+  const t = translator(lang);
+  return {
+    title: t(TITLE),
+    summary: t(SUMMARY),
+    description: lang === "en" ? DESCRIPTION : t(SUMMARY),
+    updated: longDate(UPDATED, lang),
+    headings: HEADINGS.map(({ id, label }) => ({ id, label: t(label) })),
+    details: details(lang),
+    markdown: markdown(lang),
+  };
+}

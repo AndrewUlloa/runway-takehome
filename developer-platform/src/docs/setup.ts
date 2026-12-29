@@ -1,20 +1,23 @@
-import type { Language } from "../sim/code";
+import { LANGUAGES, type Language } from "../sim/code";
+import type { Translate } from "./translate";
 
 export const SAVE_KEY = 'export RUNWAYML_API_SECRET="your-api-key"';
 
 const SDK = {
-  tag: "Official SDK",
+  tag: "Official SDK" as const,
   heading: "Install the SDK",
-  reader: "The SDK",
+  reader:
+    "The SDK reads your key from `RUNWAYML_API_SECRET`. Keep it on your server and out of your code.",
   clip: "The script prints a link to the finished video.",
-  fail: "The script prints a failure code.",
+  fail: "The task's status is `FAILED`. The script prints a failure code. Look it up in [Task failures]. Blocked requests can use credits.",
 };
 
 const HTTP = {
-  tag: "HTTP example",
-  reader: "The sample",
+  tag: "HTTP example" as const,
+  reader:
+    "The sample reads your key from `RUNWAYML_API_SECRET`. Keep it on your server and out of your code.",
   clip: "The link is the first item in `output`.",
-  fail: "Read `failureCode` in the response.",
+  fail: "The task's status is `FAILED`. Read `failureCode` in the response. Look it up in [Task failures]. Blocked requests can use credits.",
 };
 
 const NODE = {
@@ -25,7 +28,7 @@ const NODE = {
 };
 
 export interface LanguageText {
-  tag: string;
+  tag: "Official SDK" | "HTTP example" | "Runway CLI";
   need: string;
   reader: string;
   heading: string;
@@ -36,17 +39,18 @@ export interface LanguageText {
 }
 
 /** One language choice drives the install step, the code and the text around
- * them. Backticks mark code. */
+ * them. Backticks mark code, and square brackets mark a link. */
 export const BY_LANGUAGE: Record<Language, LanguageText> = {
   cli: {
     tag: "Runway CLI",
     need: "Install Homebrew.",
-    reader: "The command line tool",
+    reader:
+      "The command line tool reads your key from `RUNWAYML_API_SECRET`. Keep it on your server and out of your code.",
     heading: "Install the command line tool",
     install: "brew install runwayml/tap/runway",
     send: "Generation takes a while. The command waits for the result, then saves the clip in the folder you are in.",
     clip: "Open `output.mp4` in that folder.",
-    fail: "The task's status is `FAILED`. The command prints a failure code after `Code:`.",
+    fail: "The task's status is `FAILED`. The command stops with exit code 1. Look it up in [Task failures]. Blocked requests can use credits.",
   },
   python: {
     ...SDK,
@@ -71,3 +75,9 @@ export const BY_LANGUAGE: Record<Language, LanguageText> = {
     send: "Generation takes a while, so the API returns a task ID first. Put it in the second request and send that every five seconds until `status` is `SUCCEEDED`.",
   },
 };
+
+/** One part of the text in every code language, for the browser to pick from. */
+export const byLanguage = (part: keyof LanguageText, t: Translate) =>
+  Object.fromEntries(
+    LANGUAGES.map(({ id }) => [id, t(BY_LANGUAGE[id][part])]),
+  ) as Record<Language, string>;

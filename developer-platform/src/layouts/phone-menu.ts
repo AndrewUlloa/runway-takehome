@@ -11,7 +11,7 @@ if (panel && button) {
     button.setAttribute("aria-expanded", String(open));
     button.setAttribute(
       "aria-label",
-      open ? "Close the menu" : "Open the menu",
+      (open ? button.dataset.close : button.dataset.open) ?? "",
     );
     if (open) {
       panel.focus({ preventScroll: true });
