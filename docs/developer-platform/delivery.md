@@ -259,6 +259,18 @@ These are not in the brief, but the job posting asks for them or Runway's curren
 | G19 | Wording for appeal outcomes | Drafted by legal for the console and emails. Placeholders remain for when access ends, whether keys resume and who reviews. Still to be drawn | API console and emails | R2 |
 | G20 | Importing from an Enterprise workspace may lose its no-training protection | Needs a warning before import and an admin switch | Playground, with legal | R3 |
 | G21 | Screens that the emails open but nobody has drawn | Emails lead to an appeal for a restricted model (POL-3), terms for a member (ACC-8, PLY-2), an appeal for a removed creation (a POL-3 state), a second review of a report (PLY-9) and a counter-notice (PLY-7). Product added the missing ones to the flow map at `f4dae8a`, with no new flows. The screens are still to be drawn | API console for the restricted model appeal and ACC-8, playground for the rest | R2 for the restricted model appeal, R3 for the others |
+| G22 | The playground spec has no account-level states | The state matrix needs a playground answer for a suspended organization, a restricted model, an outage, a retired model, a project spend cap and changed terms. `playground.md` covers balance, daily and monthly limits, refusals and going offline, but not these | Playground, using the console's banner order and legal's wording | R2 |
+
+### Coverage check, December 29, 2026
+
+Checked against each thread's file on its branch, not against the screens.
+
+- **Schedule:** all 62 flows are in the same release here and in product's flow map.
+- **Console and playground:** every flow has an entry in its owner's spec.
+- **Brief:** no item is without an owner. The docs site's handoff file isn't written yet, so D1, D2, D5 and D8 were checked against that thread's checklist only.
+- **State matrix:** one real gap, G22.
+- **Demo:** the source has the independent concept label and `noindex` in both the page and the response header. The published preview could not be opened from here, so it was not checked.
+- **Single owner in R1:** member states and keys made by teammates move to R3. This includes seven console boards: KEY-1 10, the key list 04, BIL-1 08 and 09, BIL-4 04, KEY-4 05 and PRJ-1 04.
 
 ## Review and release gate
 
