@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: 32 of 63 flows pass, 31 fail. Emails: all 41 flows that send one pass. Designs: 21 flows reviewed, 14 pass and 7 fail.** ACC-1, ACC-2, ACC-9, PRJ-1, KEY-1, KEY-4, USE-1, BIL-1, BIL-4, POL-1, DOC-2, DOC-3, DOC-6 and DOC-7 pass. DOC-1, DOC-4, DOC-5 and PLY-1 to PLY-4 fail. The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, the specs for ACC-2, ACC-9, KEY-4 and BIL-1 fail. Most of their missing states are now drawn, but the console plan doesn't list them yet. BIL-1 and PLY-8 passed until product added states at `43ffdad` (R33).
+**Specs: 32 of 63 flows pass, 31 fail. Emails: all 41 flows that send one pass. Designs: 22 flows reviewed, 17 pass and 5 fail.** ACC-1, ACC-2, ACC-9, PRJ-1, KEY-1, KEY-4, USE-1, BIL-1, BIL-4, POL-1, DOC-2, DOC-3, DOC-6, DOC-7 and PLY-2 to PLY-4 pass. DOC-1, DOC-4, DOC-5, PLY-1 and PLY-5 fail. The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, the specs for ACC-2, ACC-9, KEY-4 and BIL-1 fail. Most of their missing states are now drawn, but the console plan doesn't list them yet. BIL-1 and PLY-8 passed until product added states at `43ffdad` (R33).
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -267,9 +267,20 @@ Correct: terms appear once, before the first key or purchase, with an unticked b
 | T10 | Minor | KEY-1 | The key limit has no source | Runway's [setup page](https://docs.dev.runwayml.com/guides/setup/) gives no maximum | Label it Proposed in the spec |
 | T11 | Minor | ACC-2 | Two names for one action | Product's header says "Log in". The console says "Sign in" | Settled by product: "Log in" and "Sign up" everywhere. "Single sign-on" stays |
 
-### PLY-1 to PLY-4 in the playground
+### PLY-1 to PLY-5 in the playground
 
-**All four fail, December 29, 2026.** Checked all 26 images in `/mnt/project-files/developer-platform/playground/screens/`, against the playground spec at `a48bbda`, the flow map, legal's modal wording and the SDK. The playground thread counted 28 files. All are dark. PLY-5 onward isn't redrawn yet.
+**Recheck, December 29, 2026: PLY-2, PLY-3 and PLY-4 pass. PLY-1 and PLY-5 fail.** Covers the new export of 171 images and the spec at `c71f26b`.
+
+| Flow | Design | Open findings |
+| --- | --- | --- |
+| PLY-1 | Fail | P14 |
+| PLY-2, PLY-4 | Pass | |
+| PLY-3 | Pass | P16 |
+| PLY-5 | Fail | P15 |
+
+P1 to P5 and P7 to P13 are fixed. P6 is withdrawn, because Andrew removed the concept label. The new prices in the model menu match Runway's [pricing page](https://docs.dev.runwayml.com/guides/pricing/) for 720p: 15.7 credits a second for Kling 4.0 and 32 for Seedance 2.6. The credit sums still work. I read the state boards for sign-up, terms, ID check, runs, keys and credits, and the 390 screens for PLY-1 to PLY-5 in the one theme most are exported in. I compared seven screens at 1440 and one at 768 as thumbnails. PLY-6 onward and the sharing, gift, import and appeal boards aren't reviewed yet.
+
+**First review, December 29, 2026: all four failed.** Checked all 26 images in `/mnt/project-files/developer-platform/playground/screens/`, against the playground spec at `a48bbda`, the flow map, legal's modal wording and the SDK. The playground thread counted 28 files. All are dark. PLY-5 onward isn't redrawn yet.
 
 Correct: the header shows only the balance the API can spend (R28), the command line comes first in the code tabs (R30), and the button says "Agree and continue" (R31). The credit sums work: 100, less 5, less 84, leaves 11. Prices, the 21-credit ad recipe, clip limits, error codes and SDK field names are right. The modal uses legal's wording with an unticked box and a visible way to decline. The first run is an image, and the prompt is kept through sign-up. Closing the page or going offline doesn't lose a run.
 
@@ -288,6 +299,10 @@ Correct: the header shows only the balance the API can spend (R28), the command 
 | P11 | Minor | PLY-4 | The key dialog leaves out expiry, and one word differs | KEY-1 includes expiry, with none by default. "Turn this one off" is "Disable" in the console | Say "No expiry. You can change this in the console", and use "disable" |
 | P12 | Minor | PLY-4 | Code copied has no confirmation | It is a listed state and no file shows it | Draw it |
 | P13 | Minor | PLY-1 | Single sign-on leads nowhere until R4 | The button is on an R1 dialog. Same as T9 | Same decision as T9 |
+| P14 | Blocker | PLY-1 | The playground signs people up in a different way | The playground emails a link that works for 15 minutes, in `check-email-*` and `states-sign-up`. The console and email ACC-1a use an 8-digit code that works for 10 minutes, and no email has the link. The playground also offers no password or Apple, while the console's log in asks for a password | Use the console's ACC-1 steps in the dialog: the same three methods, then the 8-digit code. Replace "link expired" with "code expired" |
+| P15 | Major | PLY-5 | The limit states are wrong or missing | `states-credits` says Northlight can spend $100 a month until January 1, and an admin can raise it. $100 is Runway's Tier 1 limit, which counts 30 days (T4) and isn't raised by an admin. The plan gives a monthly cap to projects and keys, not the organization. The spec also lists a daily limit reached, which isn't drawn | Show the date when earlier purchases leave the 30-day window, with how to reach the next tier. Draw the daily limit |
+| P16 | Minor | PLY-3 | Support has a second kind of number | `states-run-failed` shows "Reference S-55310". The console and emails say "Case 20418" | "Case" and a five-digit number |
+| P17 | Minor | All | First release screens lead to later releases | Compare is R2 (PLY-10). Shared, Share, gift credits and Bring in from Runway are R3, and so are the language menu and Northlight team | Delivery decides, as in T18 and T27 |
 
 The member and admin-request states are in R3, so they don't count against R1. Still to come: the light set, running at 768 and 390, and the state sheets at 768 and 390.
 
@@ -422,7 +437,7 @@ The Python sample on the DOC-1 screen also runs, as recorded under Design review
 - Runway's signed-in portal, playground and account emails.
 - The OpenAPI file, which was too long for the reading tool to return in full.
 - Emails in a real mail app, the quality of the translations, and most emails as images.
-- Playground screens from PLY-5 on, card art and the demo, until they are submitted.
+- Playground screens from PLY-6 on, card art and the demo, until they are submitted.
 
 ## How a retest works
 
