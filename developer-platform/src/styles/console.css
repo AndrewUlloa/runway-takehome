@@ -300,6 +300,7 @@ main:has(.auth) {
 /* Tablets get a rail of icons, and the menu button opens the labels. */
 @media (768px <= width < 1024px) {
   .shell[data-rail] {
+    --side-width: 52px;
     grid-template-columns: 64px minmax(0, 1fr);
   }
 

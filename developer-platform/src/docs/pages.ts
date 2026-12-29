@@ -5,11 +5,15 @@ import { MODELS, USD_PER_CREDIT } from "../sim/request";
 import { MINIMUM_PURCHASE_CREDITS, TRIAL_CREDITS } from "../sim/store";
 import { dollars } from "./format";
 import { ROUTES } from "./links";
+import { LANGS, type Lang, localPath } from "./locales";
 import { link, markdownPage } from "./markdown";
-import { DESCRIPTION, MARKDOWN, TITLE, UPDATED } from "./quickstart";
+import { quickstart, UPDATED } from "./quickstart";
 
 export interface Page {
   path: string;
+  lang: Lang;
+  /** This page in each language, itself included. */
+  versions: readonly { lang: Lang; path: string }[];
   title: string;
   /** One line for llms.txt. */
   summary: string;
@@ -20,17 +24,8 @@ export interface Page {
   markdown: string;
 }
 
-export const LOCALES = {
-  en: "en_US",
-  ja: "ja_JP",
-  ko: "ko_KR",
-  fr: "fr_FR",
-  "pt-br": "pt_BR",
-} as const;
-export type Lang = keyof typeof LOCALES;
-
 const page = (
-  entry: Omit<Page, "updated" | "schema" | "markdown"> & {
+  entry: Omit<Page, "lang" | "versions" | "updated" | "schema" | "markdown"> & {
     related: readonly string[];
     body: string;
   },
@@ -38,13 +33,15 @@ const page = (
   const { related, body, ...rest } = entry;
   return {
     ...rest,
-    updated: UPDATED.iso,
+    lang: "en",
+    versions: [{ lang: "en", path: entry.path }],
+    updated: UPDATED,
     schema: "WebPage",
     markdown: markdownPage({
       title: entry.title,
       description: entry.summary,
       path: entry.path,
-      updated: UPDATED.iso,
+      updated: UPDATED,
       related,
       body,
     }),
@@ -79,12 +76,20 @@ const MODEL_ROWS = [
   )
   .join("\n");
 
-export const PAGES: readonly Page[] = [
-  {
-    path: ROUTES.quickstart,
-    title: TITLE,
-    summary: DESCRIPTION,
-    updated: UPDATED.iso,
+const versions = LANGS.map((lang) => ({
+  lang,
+  path: localPath(ROUTES.quickstart, lang),
+}));
+
+const QUICKSTARTS = versions.map(({ lang, path }): Page => {
+  const { title, description, markdown } = quickstart(lang);
+  return {
+    path,
+    lang,
+    versions,
+    title,
+    summary: description,
+    updated: UPDATED,
     schema: "TechArticle",
     art: {
       file: "guides-quickstart",
@@ -96,8 +101,12 @@ export const PAGES: readonly Page[] = [
         "pt-br": "Crie seu primeiro vídeo. Início rápido. Runway Dev",
       },
     },
-    markdown: MARKDOWN,
-  },
+    markdown,
+  };
+});
+
+export const PAGES: readonly Page[] = [
+  ...QUICKSTARTS,
   page({
     path: ROUTES.signUp,
     title: "Create your account",

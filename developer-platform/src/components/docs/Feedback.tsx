@@ -1,17 +1,18 @@
 import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { useState } from "react";
+import { say, type Words } from "../../docs/words";
 import { Button } from "../ui/button";
 
 const ANSWERS = [
   { label: "Yes", Icon: ThumbsUp },
   { label: "No", Icon: ThumbsDown },
-];
+] as const;
 
-export function Feedback() {
+export function Feedback({ words }: { words?: Words }) {
   const [answer, setAnswer] = useState("");
   return (
     <div className="feedback">
-      <p id="feedback-question">Was this page helpful?</p>
+      <p id="feedback-question">{say(words, "Was this page helpful?")}</p>
       {/* biome-ignore lint/a11y/useSemanticElements: a fieldset adds form styles for two buttons */}
       <div
         aria-labelledby="feedback-question"
@@ -27,12 +28,12 @@ export function Feedback() {
             variant="secondary"
           >
             <Icon aria-hidden size={16} strokeWidth={1.5} />
-            {label}
+            {say(words, label)}
           </Button>
         ))}
       </div>
       <p className="feedback-status" role="status">
-        {answer && "Thanks. This demo doesn't send your answer."}
+        {answer && say(words, "Thanks. This demo doesn't send your answer.")}
       </p>
     </div>
   );

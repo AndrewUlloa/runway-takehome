@@ -41,6 +41,11 @@
     text-wrap: pretty;
   }
 
+  /* Korean lines break between words, not inside them. */
+  :lang(ko) {
+    word-break: keep-all;
+  }
+
   a {
     color: var(--color-text-accent);
     text-decoration-line: underline;

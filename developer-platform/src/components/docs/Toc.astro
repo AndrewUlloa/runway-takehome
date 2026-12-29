@@ -1,18 +1,21 @@
 ---
+import type { Language } from "../../sim/code";
 import { ByLanguage } from "./ByLanguage";
 
 interface Props {
   headings: readonly { id: string; label: string }[];
+  /** The install heading, which follows the code language. */
+  install: Record<Language, string>;
 }
 
-const { headings } = Astro.props;
+const { headings, install } = Astro.props;
 ---
 
 <ul class="toc">
   {headings.map(({ id, label }) => (
     <li>
       <a href={`#${id}`}>
-        {id === "install" ? <ByLanguage client:load part="heading" /> : label}
+        {id === "install" ? <ByLanguage client:load texts={install} /> : label}
       </a>
     </li>
   ))}

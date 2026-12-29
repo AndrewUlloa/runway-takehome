@@ -11,6 +11,7 @@ import {
   MODELS,
 } from "../sim/request";
 import { ROUTES } from "./links";
+import { LOCALES } from "./locales";
 import { fence, link } from "./markdown";
 import { PAGES } from "./pages";
 import { BY_LANGUAGE, SAVE_KEY } from "./setup";
@@ -42,10 +43,19 @@ Sitemap: ${absolute("/sitemap.xml")}
 }
 
 export const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${PAGES.map(
-  ({ path, updated }) =>
-    `  <url><loc>${absolute(path)}</loc><lastmod>${updated}</lastmod></url>`,
+  ({ path, updated, versions }) =>
+    `  <url><loc>${absolute(path)}</loc><lastmod>${updated}</lastmod>${
+      versions.length > 1
+        ? versions
+            .map(
+              (version) =>
+                `<xhtml:link rel="alternate" hreflang="${LOCALES[version.lang].html}" href="${absolute(version.path)}"/>`,
+            )
+            .join("")
+        : ""
+    }</url>`,
 ).join("\n")}
 </urlset>
 `;
@@ -85,12 +95,25 @@ ${entry(ROUTES.keys)}
 - ${link("OpenAPI", "/openapi.json")}: the two operations the quickstart uses
 - ${link("Agent skill", "/.well-known/agent-skills/make-a-first-video/SKILL.md")}: steps for a coding agent to make a first video
 
+## Other languages
+
+${PAGES.filter(({ lang }) => lang !== "en")
+  .map(
+    ({ path, lang, title }) =>
+      `- ${link(title, `${path}.md`)}: ${LOCALES[lang].name}`,
+  )
+  .join("\n")}
+
 ## Optional
 
 - ${link("All pages in one file", "/llms-full.txt")}
 `;
 
-export const llmsFull = () => PAGES.map(({ markdown }) => markdown).join("\n");
+/** English only, so the same page isn't in the file five times. */
+export const llmsFull = () =>
+  PAGES.filter(({ lang }) => lang === "en")
+    .map(({ markdown }) => markdown)
+    .join("\n");
 
 const id = { type: "string", format: "uuid" };
 const taskStates = [

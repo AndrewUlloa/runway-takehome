@@ -11,17 +11,17 @@ import {
   skill,
   skillIndex,
 } from "./discovery";
-import { type Lang, LOCALES, PAGES } from "./pages";
+import { LANGS, LOCALES, localPath } from "./locales";
+import { findPage, PAGES } from "./pages";
 import { structuredData } from "./schema";
 import { HIDDEN, SITE, SOURCE } from "./site";
 import { socialTags } from "./social";
 
 const text = { title: "Title", description: "Description" };
-const tags = (page: (typeof PAGES)[number], lang: Lang, video = true) =>
+const tags = (page: (typeof PAGES)[number], video = true) =>
   Object.fromEntries(
     socialTags(page, {
       ...text,
-      lang,
       exists: (path) => video || path.endsWith(".jpg"),
     }).map((tag) => ["property" in tag ? tag.property : tag.name, tag.content]),
   );
@@ -35,24 +35,21 @@ const target = (response: Response) =>
 describe("link previews", () => {
   it("has an image and a matching video in every language", () => {
     for (const page of PAGES) {
-      for (const lang of Object.keys(LOCALES) as Lang[]) {
-        const found = tags(page, lang);
-        const art = page.art.alt[lang] ? lang : "en";
-        expect(found["og:image"]).toBe(
-          `${SITE}/og/${page.art.file}-og-${art}.jpg`,
-        );
-        expect(found["og:video"]).toBe(
-          found["og:image"].replace(".jpg", ".mp4"),
-        );
-        expect(found["og:locale"]).toBe(LOCALES[lang]);
-        expect(found["og:image:alt"]).toBe(page.art.alt[art]);
-      }
+      const { lang } = page;
+      const found = tags(page);
+      const art = page.art.alt[lang] ? lang : "en";
+      expect(found["og:image"]).toBe(
+        `${SITE}/og/${page.art.file}-og-${art}.jpg`,
+      );
+      expect(found["og:video"]).toBe(found["og:image"].replace(".jpg", ".mp4"));
+      expect(found["og:locale"]).toBe(LOCALES[lang].og);
+      expect(found["og:image:alt"]).toBe(page.art.alt[art]);
     }
   });
 
   it("leaves the video out until its file exists", () => {
-    expect(tags(PAGES[0], "en", false)["og:video"]).toBeUndefined();
-    expect(tags(PAGES[0], "en", false)["og:image"]).toBeDefined();
+    expect(tags(PAGES[0], false)["og:video"]).toBeUndefined();
+    expect(tags(PAGES[0], false)["og:image"]).toBeDefined();
   });
 
   it("stops the build when an image is missing", () => {
@@ -127,7 +124,14 @@ describe("discovery files", () => {
     const built = readdirSync("src/pages", { recursive: true })
       .map(String)
       .filter((file) => file.endsWith(".astro") && file !== "components.astro")
-      .map((file) => `/${file.replace(".astro", "")}`);
+      .flatMap((file) => {
+        const path = `/${file.replace(".astro", "")}`;
+        return path.startsWith("/[lang]")
+          ? LANGS.filter((lang) => lang !== "en").map((lang) =>
+              localPath(path.replace("/[lang]", ""), lang),
+            )
+          : path;
+      });
     expect(PAGES.map(({ path }) => path).sort()).toEqual(built.sort());
     for (const { path } of PAGES) {
       expect(llms()).toContain(`(${SITE}${path}.md)`);
@@ -164,6 +168,33 @@ describe("structured data", () => {
         author: { "@type": "Person", name: "Andrew Ulloa" },
         publisher: { name: "Andrew Ulloa" },
       });
+    }
+  });
+});
+
+describe("translated pages", () => {
+  const translated = PAGES.filter(({ lang }) => lang !== "en");
+
+  it("covers the four languages, and links every version to the others", () => {
+    expect(translated.map(({ lang }) => lang)).toEqual([
+      "ja",
+      "ko",
+      "fr",
+      "pt-br",
+    ]);
+    for (const { path, versions } of translated) {
+      expect(versions.map((version) => version.lang)).toEqual(LANGS);
+      expect(versions.some((version) => version.path === path)).toBe(true);
+      for (const version of versions)
+        expect(findPage(version.path)?.versions).toEqual(versions);
+    }
+  });
+
+  it("has no English sentences left in the Markdown", () => {
+    for (const { markdown } of translated) {
+      const prose = markdown.replace(/```[\s\S]*?```/g, "");
+      expect(prose).not.toMatch(/\b(the|your|you|with|and)\b/i);
+      expect(prose).not.toMatch(/undefined|\{\w+\}(?!`)/);
     }
   });
 });

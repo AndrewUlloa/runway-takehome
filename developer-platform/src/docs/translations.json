@@ -1,0 +1,914 @@
+{
+  "Make your first video": {
+    "ja": "最初の動画を作る",
+    "ko": "첫 번째 동영상 만들기",
+    "fr": "Créez votre première vidéo",
+    "pt-br": "Crie seu primeiro vídeo"
+  },
+  "Send one prompt and download a five-second clip. Allow about ten minutes.": {
+    "ja": "プロンプトを1つ送り、5秒のクリップをダウンロードします。所要時間は約10分です。",
+    "ko": "프롬프트 하나를 보내고 5초짜리 클립을 다운로드하세요. 약 10분 걸립니다.",
+    "fr": "Envoyez un prompt et téléchargez un clip de cinq secondes. Comptez une dizaine de minutes.",
+    "pt-br": "Envie um prompt e baixe um clipe de cinco segundos. Reserve cerca de dez minutos."
+  },
+  "{page} · Runway Dev concept": {
+    "ja": "{page} · Runway Devのコンセプト",
+    "ko": "{page} · Runway Dev 콘셉트",
+    "fr": "{page} · Concept Runway Dev",
+    "pt-br": "{page} · Conceito Runway Dev"
+  },
+  "Docs": {
+    "ja": "ドキュメント",
+    "ko": "문서",
+    "fr": "Documentation",
+    "pt-br": "Documentação"
+  },
+  "Get started": {
+    "ja": "はじめに",
+    "ko": "시작하기",
+    "fr": "Premiers pas",
+    "pt-br": "Primeiros passos"
+  },
+  "Quickstart": {
+    "ja": "クイックスタート",
+    "ko": "빠른 시작",
+    "fr": "Guide de démarrage",
+    "pt-br": "Guia rápido"
+  },
+  "Before you start": {
+    "ja": "始める前に",
+    "ko": "시작하기 전에",
+    "fr": "Avant de commencer",
+    "pt-br": "Antes de começar"
+  },
+  "Create your account": {
+    "ja": "アカウントを作成",
+    "ko": "계정 만들기",
+    "fr": "Créer votre compte",
+    "pt-br": "Criar sua conta"
+  },
+  "[Create an API key]. You see it once, so save it in a password manager.": {
+    "ja": "[APIキーを作成]します。キーは一度しか表示されないため、パスワードマネージャーに保存してください。",
+    "ko": "[API 키를 만드세요]. 키는 한 번만 표시되므로 비밀번호 관리자에 저장하세요.",
+    "fr": "[Créez une clé API]. Elle ne s’affiche qu’une fois : enregistrez-la dans un gestionnaire de mots de passe.",
+    "pt-br": "[Crie uma chave de API]. Ela aparece só uma vez, então salve-a em um gerenciador de senhas."
+  },
+  "Install Python 3.9 or later.": {
+    "ja": "Python 3.9以降をインストールします。",
+    "ko": "Python 3.9 이상을 설치하세요.",
+    "fr": "Installez Python 3.9 ou une version ultérieure.",
+    "pt-br": "Instale o Python 3.9 ou mais recente."
+  },
+  "Install Node 20 or later.": {
+    "ja": "Node 20以降をインストールします。",
+    "ko": "Node 20 이상을 설치하세요.",
+    "fr": "Installez Node 20 ou une version ultérieure.",
+    "pt-br": "Instale o Node 20 ou mais recente."
+  },
+  "Install Python 3.9 or later, or Node 20 or later.": {
+    "ja": "Python 3.9以降、またはNode 20以降をインストールします。",
+    "ko": "Python 3.9 이상 또는 Node 20 이상을 설치하세요.",
+    "fr": "Installez Python 3.9 ou Node 20, ou une version ultérieure.",
+    "pt-br": "Instale o Python 3.9 ou o Node 20, ou uma versão mais recente."
+  },
+  "Install Homebrew.": {
+    "ja": "Homebrewをインストールします。",
+    "ko": "Homebrew를 설치하세요.",
+    "fr": "Installez Homebrew.",
+    "pt-br": "Instale o Homebrew."
+  },
+  "Install Go.": {
+    "ja": "Goをインストールします。",
+    "ko": "Go를 설치하세요.",
+    "fr": "Installez Go.",
+    "pt-br": "Instale o Go."
+  },
+  "Open a terminal. macOS, Windows and most Linux systems include curl.": {
+    "ja": "ターミナルを開きます。macOS、Windows、ほとんどのLinuxにはcurlが入っています。",
+    "ko": "터미널을 여세요. macOS, Windows, 대부분의 Linux에는 curl이 포함되어 있습니다.",
+    "fr": "Ouvrez un terminal. macOS, Windows et la plupart des systèmes Linux incluent curl.",
+    "pt-br": "Abra um terminal. macOS, Windows e a maioria dos sistemas Linux já incluem o curl."
+  },
+  "Want to try it first?": {
+    "ja": "先に試してみますか？",
+    "ko": "먼저 사용해 보고 싶으신가요?",
+    "fr": "Envie d’essayer d’abord ?",
+    "pt-br": "Quer experimentar primeiro?"
+  },
+  "The playground needs no key and no code. Its free credits do not work with the API.": {
+    "ja": "プレイグラウンドにはキーもコードも必要ありません。無料クレジットはAPIでは使えません。",
+    "ko": "플레이그라운드에는 키도 코드도 필요 없습니다. 무료 크레딧은 API에서 사용할 수 없습니다.",
+    "fr": "Le playground ne demande ni clé ni code. Ses crédits gratuits ne fonctionnent pas avec l’API.",
+    "pt-br": "O playground não exige chave nem código. Os créditos grátis dele não funcionam com a API."
+  },
+  "Open the playground": {
+    "ja": "プレイグラウンドを開く",
+    "ko": "플레이그라운드 열기",
+    "fr": "Ouvrir le playground",
+    "pt-br": "Abrir o playground"
+  },
+  "Save your key": {
+    "ja": "キーを保存する",
+    "ko": "키 저장하기",
+    "fr": "Enregistrer votre clé",
+    "pt-br": "Salve sua chave"
+  },
+  "The SDK reads your key from `RUNWAYML_API_SECRET`. Keep it on your server and out of your code.": {
+    "ja": "SDKは`RUNWAYML_API_SECRET`からキーを読み取ります。キーはサーバーに置き、コードには書かないでください。",
+    "ko": "SDK는 `RUNWAYML_API_SECRET`에서 키를 읽습니다. 키는 서버에 보관하고 코드에 넣지 마세요.",
+    "fr": "Le SDK lit votre clé dans `RUNWAYML_API_SECRET`. Gardez-la sur votre serveur, jamais dans votre code.",
+    "pt-br": "O SDK lê sua chave em `RUNWAYML_API_SECRET`. Mantenha-a no seu servidor e fora do código."
+  },
+  "The command line tool reads your key from `RUNWAYML_API_SECRET`. Keep it on your server and out of your code.": {
+    "ja": "コマンドラインツールは`RUNWAYML_API_SECRET`からキーを読み取ります。キーはサーバーに置き、コードには書かないでください。",
+    "ko": "명령줄 도구는 `RUNWAYML_API_SECRET`에서 키를 읽습니다. 키는 서버에 보관하고 코드에 넣지 마세요.",
+    "fr": "L’outil en ligne de commande lit votre clé dans `RUNWAYML_API_SECRET`. Gardez-la sur votre serveur, jamais dans votre code.",
+    "pt-br": "A ferramenta de linha de comando lê sua chave em `RUNWAYML_API_SECRET`. Mantenha-a no seu servidor e fora do código."
+  },
+  "The sample reads your key from `RUNWAYML_API_SECRET`. Keep it on your server and out of your code.": {
+    "ja": "サンプルは`RUNWAYML_API_SECRET`からキーを読み取ります。キーはサーバーに置き、コードには書かないでください。",
+    "ko": "샘플은 `RUNWAYML_API_SECRET`에서 키를 읽습니다. 키는 서버에 보관하고 코드에 넣지 마세요.",
+    "fr": "L’exemple lit votre clé dans `RUNWAYML_API_SECRET`. Gardez-la sur votre serveur, jamais dans votre code.",
+    "pt-br": "O exemplo lê sua chave em `RUNWAYML_API_SECRET`. Mantenha-a no seu servidor e fora do código."
+  },
+  "Copy key command": {
+    "ja": "キーのコマンドをコピー",
+    "ko": "키 명령 복사",
+    "fr": "Copier la commande de la clé",
+    "pt-br": "Copiar comando da chave"
+  },
+  "Install the SDK": {
+    "ja": "SDKをインストールする",
+    "ko": "SDK 설치하기",
+    "fr": "Installer le SDK",
+    "pt-br": "Instale o SDK"
+  },
+  "Install the command line tool": {
+    "ja": "コマンドラインツールをインストールする",
+    "ko": "명령줄 도구 설치하기",
+    "fr": "Installer l’outil en ligne de commande",
+    "pt-br": "Instale a ferramenta de linha de comando"
+  },
+  "Check that Go is installed": {
+    "ja": "Goが入っているか確認する",
+    "ko": "Go 설치 확인하기",
+    "fr": "Vérifier que Go est installé",
+    "pt-br": "Confira se o Go está instalado"
+  },
+  "Check that curl is installed": {
+    "ja": "curlが入っているか確認する",
+    "ko": "curl 설치 확인하기",
+    "fr": "Vérifier que curl est installé",
+    "pt-br": "Confira se o curl está instalado"
+  },
+  "Send a prompt": {
+    "ja": "プロンプトを送る",
+    "ko": "프롬프트 보내기",
+    "fr": "Envoyer un prompt",
+    "pt-br": "Envie um prompt"
+  },
+  "Generation takes a while, so the API returns a task first. `wait_for_task_output()` checks it for you and returns when the clip is ready.": {
+    "ja": "生成には時間がかかるため、APIはまずタスクを返します。`wait_for_task_output()`が状態を確認し、クリップができたら結果を返します。",
+    "ko": "생성에는 시간이 걸리므로 API는 먼저 작업을 반환합니다. `wait_for_task_output()`이 상태를 확인하고 클립이 준비되면 결과를 반환합니다.",
+    "fr": "La génération prend un moment, donc l’API renvoie d’abord une tâche. `wait_for_task_output()` la suit pour vous et répond quand le clip est prêt.",
+    "pt-br": "A geração leva um tempo, então a API devolve uma tarefa primeiro. `wait_for_task_output()` acompanha a tarefa e responde quando o clipe estiver pronto."
+  },
+  "Generation takes a while, so the API returns a task first. `waitForTaskOutput()` checks it for you and returns when the clip is ready.": {
+    "ja": "生成には時間がかかるため、APIはまずタスクを返します。`waitForTaskOutput()`が状態を確認し、クリップができたら結果を返します。",
+    "ko": "생성에는 시간이 걸리므로 API는 먼저 작업을 반환합니다. `waitForTaskOutput()`이 상태를 확인하고 클립이 준비되면 결과를 반환합니다.",
+    "fr": "La génération prend un moment, donc l’API renvoie d’abord une tâche. `waitForTaskOutput()` la suit pour vous et répond quand le clip est prêt.",
+    "pt-br": "A geração leva um tempo, então a API devolve uma tarefa primeiro. `waitForTaskOutput()` acompanha a tarefa e responde quando o clipe estiver pronto."
+  },
+  "Generation takes a while. The command waits for the result, then saves the clip in the folder you are in.": {
+    "ja": "生成には時間がかかります。コマンドは結果を待ち、クリップを現在のフォルダに保存します。",
+    "ko": "생성에는 시간이 걸립니다. 명령이 결과를 기다린 뒤 현재 폴더에 클립을 저장합니다.",
+    "fr": "La génération prend un moment. La commande attend le résultat, puis enregistre le clip dans le dossier où vous êtes.",
+    "pt-br": "A geração leva um tempo. O comando espera o resultado e salva o clipe na pasta em que você está."
+  },
+  "Generation takes a while, so the API returns a task ID first. Put it in the second request and send that every five seconds until `status` is `SUCCEEDED`.": {
+    "ja": "生成には時間がかかるため、APIはまずタスクIDを返します。それを2つ目のリクエストに入れ、`status`が`SUCCEEDED`になるまで5秒ごとに送信します。",
+    "ko": "생성에는 시간이 걸리므로 API는 먼저 작업 ID를 반환합니다. 이 ID를 두 번째 요청에 넣고 `status`가 `SUCCEEDED`가 될 때까지 5초마다 보내세요.",
+    "fr": "La génération prend un moment, donc l’API renvoie d’abord un ID de tâche. Placez-le dans la seconde requête et envoyez-la toutes les cinq secondes jusqu’à ce que `status` soit `SUCCEEDED`.",
+    "pt-br": "A geração leva um tempo, então a API devolve um ID de tarefa primeiro. Coloque-o na segunda requisição e envie-a a cada cinco segundos até `status` ser `SUCCEEDED`."
+  },
+  "Generation takes a while, so the program prints a task ID first. Request `/v1/tasks/{id}` every five seconds until `status` is `SUCCEEDED`.": {
+    "ja": "生成には時間がかかるため、プログラムはまずタスクIDを表示します。`status`が`SUCCEEDED`になるまで、5秒ごとに`/v1/tasks/{id}`へリクエストを送信します。",
+    "ko": "생성에는 시간이 걸리므로 프로그램은 먼저 작업 ID를 출력합니다. `status`가 `SUCCEEDED`가 될 때까지 5초마다 `/v1/tasks/{id}`를 요청하세요.",
+    "fr": "La génération prend un moment, donc le programme affiche d’abord un ID de tâche. Appelez `/v1/tasks/{id}` toutes les cinq secondes jusqu’à ce que `status` soit `SUCCEEDED`.",
+    "pt-br": "A geração leva um tempo, então o programa mostra um ID de tarefa primeiro. Consulte `/v1/tasks/{id}` a cada cinco segundos até `status` ser `SUCCEEDED`."
+  },
+  "Get the clip": {
+    "ja": "クリップを受け取る",
+    "ko": "클립 받기",
+    "fr": "Récupérer le clip",
+    "pt-br": "Baixe o clipe"
+  },
+  "The script prints a link to the finished video.": {
+    "ja": "スクリプトが、完成した動画のリンクを表示します。",
+    "ko": "스크립트가 완성된 동영상의 링크를 출력합니다.",
+    "fr": "Le script affiche un lien vers la vidéo terminée.",
+    "pt-br": "O script mostra um link para o vídeo pronto."
+  },
+  "The link is the first item in `output`.": {
+    "ja": "リンクは`output`の最初の項目です。",
+    "ko": "링크는 `output`의 첫 번째 항목입니다.",
+    "fr": "Le lien est le premier élément de `output`.",
+    "pt-br": "O link é o primeiro item de `output`."
+  },
+  "Open `output.mp4` in that folder.": {
+    "ja": "そのフォルダの`output.mp4`を開きます。",
+    "ko": "해당 폴더에서 `output.mp4`를 여세요.",
+    "fr": "Ouvrez `output.mp4` dans ce dossier.",
+    "pt-br": "Abra `output.mp4` nessa pasta."
+  },
+  "Sample result": {
+    "ja": "結果の例",
+    "ko": "결과 예시",
+    "fr": "Exemple de résultat",
+    "pt-br": "Exemplo de resultado"
+  },
+  "Still from a Runway demo": {
+    "ja": "Runwayのデモの静止画",
+    "ko": "Runway 데모의 정지 이미지",
+    "fr": "Image tirée d’une démo Runway",
+    "pt-br": "Imagem de uma demonstração da Runway"
+  },
+  "A small white truck in a wet, empty lot, carrying a large lit aquarium full of coral and fish.": {
+    "ja": "ぬれた空き地に停まる白い小型トラック。サンゴと魚でいっぱいの、明かりのついた大きな水槽を載せています。",
+    "ko": "젖은 공터에 서 있는 작은 흰색 트럭. 산호와 물고기로 가득한 크고 환한 수족관을 싣고 있습니다.",
+    "fr": "Un petit camion blanc sur un terrain vide et mouillé, qui transporte un grand aquarium éclairé, rempli de coraux et de poissons.",
+    "pt-br": "Um caminhãozinho branco em um terreno vazio e molhado, levando um grande aquário iluminado, cheio de corais e peixes."
+  },
+  "Output links expire": {
+    "ja": "出力リンクには期限があります",
+    "ko": "출력 링크는 만료됩니다",
+    "fr": "Les liens de sortie expirent",
+    "pt-br": "Os links de saída expiram"
+  },
+  "Links stop working after 24 to 48 hours. Save the file to your own storage.": {
+    "ja": "リンクは24～48時間で使えなくなります。ファイルは自分のストレージに保存してください。",
+    "ko": "링크는 24~48시간 후 작동하지 않습니다. 파일을 자체 저장소에 저장하세요.",
+    "fr": "Les liens cessent de fonctionner après 24 à 48 heures. Enregistrez le fichier dans votre propre stockage.",
+    "pt-br": "Os links param de funcionar após 24 a 48 horas. Salve o arquivo no seu próprio armazenamento."
+  },
+  "If it fails": {
+    "ja": "うまくいかないとき",
+    "ko": "실패했을 때",
+    "fr": "En cas d’échec",
+    "pt-br": "Se falhar"
+  },
+  "401 Unauthorized": {
+    "ja": "401 Unauthorized",
+    "ko": "401 Unauthorized",
+    "fr": "401 Unauthorized",
+    "pt-br": "401 Unauthorized"
+  },
+  "The key is missing, mistyped or disabled, or the account is suspended. Check `RUNWAYML_API_SECRET`, then [your account].": {
+    "ja": "キーがない、入力が間違っている、無効になっている、またはアカウントが利用停止中です。`RUNWAYML_API_SECRET`を確認し、次に[アカウント]を確認してください。",
+    "ko": "키가 없거나 잘못 입력되었거나 비활성화되었거나, 계정이 정지된 상태입니다. `RUNWAYML_API_SECRET`을 확인한 다음 [계정]을 확인하세요.",
+    "fr": "La clé est absente, mal saisie ou désactivée, ou le compte est suspendu. Vérifiez `RUNWAYML_API_SECRET`, puis [votre compte].",
+    "pt-br": "A chave está ausente, incorreta ou desativada, ou a conta está suspensa. Verifique `RUNWAYML_API_SECRET` e depois [sua conta]."
+  },
+  "Not enough credits": {
+    "ja": "クレジット不足",
+    "ko": "크레딧 부족",
+    "fr": "Crédits insuffisants",
+    "pt-br": "Créditos insuficientes"
+  },
+  "[Add credits], then send the request again.": {
+    "ja": "[クレジットを追加]してから、もう一度リクエストを送信してください。",
+    "ko": "[크레딧을 추가한] 다음 요청을 다시 보내세요.",
+    "fr": "[Ajoutez des crédits], puis renvoyez la requête.",
+    "pt-br": "[Adicione créditos] e envie a requisição de novo."
+  },
+  "Task throttled": {
+    "ja": "タスクの待機",
+    "ko": "작업 대기",
+    "fr": "Tâche en attente",
+    "pt-br": "Tarefa em espera"
+  },
+  "Task failed": {
+    "ja": "タスクの失敗",
+    "ko": "작업 실패",
+    "fr": "Échec de la tâche",
+    "pt-br": "Falha na tarefa"
+  },
+  "Next steps": {
+    "ja": "次のステップ",
+    "ko": "다음 단계",
+    "fr": "Étapes suivantes",
+    "pt-br": "Próximos passos"
+  },
+  "Choose a model": {
+    "ja": "モデルを選ぶ",
+    "ko": "모델 선택하기",
+    "fr": "Choisir un modèle",
+    "pt-br": "Escolher um modelo"
+  },
+  "Compare price, length and inputs.": {
+    "ja": "料金、長さ、入力を比べます。",
+    "ko": "가격, 길이, 입력을 비교하세요.",
+    "fr": "Comparez le prix, la durée et les entrées.",
+    "pt-br": "Compare preço, duração e entradas."
+  },
+  "Start from an image": {
+    "ja": "画像から始める",
+    "ko": "이미지로 시작하기",
+    "fr": "Partir d’une image",
+    "pt-br": "Começar com uma imagem"
+  },
+  "Animate a still you already have.": {
+    "ja": "手元の静止画を動かします。",
+    "ko": "가지고 있는 정지 이미지를 움직이게 하세요.",
+    "fr": "Animez une image que vous avez déjà.",
+    "pt-br": "Anime uma imagem que você já tem."
+  },
+  "Go live": {
+    "ja": "本番に進む",
+    "ko": "출시하기",
+    "fr": "Passer en production",
+    "pt-br": "Entrar em produção"
+  },
+  "Check limits, errors and storage.": {
+    "ja": "上限、エラー、保存先を確認します。",
+    "ko": "한도, 오류, 저장소를 확인하세요.",
+    "fr": "Vérifiez les limites, les erreurs et le stockage.",
+    "pt-br": "Confira limites, erros e armazenamento."
+  },
+  "Related": {
+    "ja": "関連ページ",
+    "ko": "관련 페이지",
+    "fr": "Pages associées",
+    "pt-br": "Relacionados"
+  },
+  "Task lifecycle": {
+    "ja": "タスクの流れ",
+    "ko": "작업의 진행 과정",
+    "fr": "Cycle de vie d’une tâche",
+    "pt-br": "Ciclo de vida da tarefa"
+  },
+  "How a task moves from pending to done": {
+    "ja": "タスクが待機から完了まで進む流れ",
+    "ko": "작업이 대기에서 완료까지 진행되는 과정",
+    "fr": "Les étapes d’une tâche, de l’attente à la fin",
+    "pt-br": "Como uma tarefa vai da espera à conclusão"
+  },
+  "Task failures": {
+    "ja": "タスクの失敗",
+    "ko": "작업 실패",
+    "fr": "Échecs de tâches",
+    "pt-br": "Falhas de tarefas"
+  },
+  "Look up a failure code and what to do next": {
+    "ja": "失敗コードと対処方法を調べる",
+    "ko": "실패 코드와 해결 방법 찾아보기",
+    "fr": "Trouvez un code d’échec et la marche à suivre",
+    "pt-br": "Procure um código de falha e o que fazer"
+  },
+  "Handling limits": {
+    "ja": "上限への対応",
+    "ko": "한도 대응하기",
+    "fr": "Gérer les limites",
+    "pt-br": "Lidar com limites"
+  },
+  "What to do when a request is throttled": {
+    "ja": "リクエストが待機になったときの対処",
+    "ko": "요청이 대기 상태가 되었을 때 할 일",
+    "fr": "Que faire quand une requête est mise en attente",
+    "pt-br": "O que fazer quando uma requisição fica em espera"
+  },
+  "Next": {
+    "ja": "次へ",
+    "ko": "다음",
+    "fr": "Suivant",
+    "pt-br": "Próximo"
+  },
+  "On this page": {
+    "ja": "このページの内容",
+    "ko": "이 페이지의 내용",
+    "fr": "Sur cette page",
+    "pt-br": "Nesta página"
+  },
+  "Updated {date}": {
+    "ja": "{date}更新",
+    "ko": "{date} 업데이트",
+    "fr": "Mis à jour le {date}",
+    "pt-br": "Atualizado em {date}"
+  },
+  "Breadcrumbs": {
+    "ja": "パンくずリスト",
+    "ko": "이동 경로",
+    "fr": "Fil d’Ariane",
+    "pt-br": "Trilha de navegação"
+  },
+  "Page tools": {
+    "ja": "ページのツール",
+    "ko": "페이지 도구",
+    "fr": "Outils de la page",
+    "pt-br": "Ferramentas da página"
+  },
+  "Menu": {
+    "ja": "メニュー",
+    "ko": "메뉴",
+    "fr": "Menu",
+    "pt-br": "Menu"
+  },
+  "Open the menu": {
+    "ja": "メニューを開く",
+    "ko": "메뉴 열기",
+    "fr": "Ouvrir le menu",
+    "pt-br": "Abrir menu"
+  },
+  "Close the menu": {
+    "ja": "メニューを閉じる",
+    "ko": "메뉴 닫기",
+    "fr": "Fermer le menu",
+    "pt-br": "Fechar menu"
+  },
+  "Runway Dev docs": {
+    "ja": "Runway Devのドキュメント",
+    "ko": "Runway Dev 문서",
+    "fr": "Documentation Runway Dev",
+    "pt-br": "Documentação do Runway Dev"
+  },
+  "Skip to content": {
+    "ja": "本文へ移動",
+    "ko": "본문으로 건너뛰기",
+    "fr": "Aller au contenu",
+    "pt-br": "Ir para o conteúdo"
+  },
+  "Start the demo over": {
+    "ja": "デモを最初からやり直す",
+    "ko": "데모 처음부터 다시 시작",
+    "fr": "Recommencer la démo",
+    "pt-br": "Recomeçar a demonstração"
+  },
+  "Get an API key": {
+    "ja": "APIキーを取得",
+    "ko": "API 키 받기",
+    "fr": "Obtenir une clé API",
+    "pt-br": "Obter chave de API"
+  },
+  "Models": {
+    "ja": "モデル",
+    "ko": "모델",
+    "fr": "Modèles",
+    "pt-br": "Modelos"
+  },
+  "API reference": {
+    "ja": "APIリファレンス",
+    "ko": "API 레퍼런스",
+    "fr": "Référence API",
+    "pt-br": "Referência da API"
+  },
+  "Releases": {
+    "ja": "リリース",
+    "ko": "릴리스",
+    "fr": "Nouveautés",
+    "pt-br": "Novidades"
+  },
+  "Playground": {
+    "ja": "プレイグラウンド",
+    "ko": "플레이그라운드",
+    "fr": "Playground",
+    "pt-br": "Playground"
+  },
+  "Console": {
+    "ja": "コンソール",
+    "ko": "콘솔",
+    "fr": "Console",
+    "pt-br": "Console"
+  },
+  "Terminal": {
+    "ja": "ターミナル",
+    "ko": "터미널",
+    "fr": "Terminal",
+    "pt-br": "Terminal"
+  },
+  "Language": {
+    "ja": "言語",
+    "ko": "언어",
+    "fr": "Langue",
+    "pt-br": "Idioma"
+  },
+  "Theme": {
+    "ja": "テーマ",
+    "ko": "테마",
+    "fr": "Thème",
+    "pt-br": "Tema"
+  },
+  "Dark": {
+    "ja": "ダーク",
+    "ko": "다크",
+    "fr": "Sombre",
+    "pt-br": "Escuro"
+  },
+  "Light": {
+    "ja": "ライト",
+    "ko": "라이트",
+    "fr": "Clair",
+    "pt-br": "Claro"
+  },
+  "System": {
+    "ja": "システム",
+    "ko": "시스템",
+    "fr": "Système",
+    "pt-br": "Sistema"
+  },
+  "Follow the device": {
+    "ja": "デバイスの設定に合わせる",
+    "ko": "기기 설정에 따름",
+    "fr": "Suivre l’appareil",
+    "pt-br": "Seguir o dispositivo"
+  },
+  "Copy": {
+    "ja": "コピー",
+    "ko": "복사",
+    "fr": "Copier",
+    "pt-br": "Copiar"
+  },
+  "Copied": {
+    "ja": "コピーしました",
+    "ko": "복사됨",
+    "fr": "Copié",
+    "pt-br": "Copiado"
+  },
+  "Couldn't copy": {
+    "ja": "コピーできませんでした",
+    "ko": "복사하지 못함",
+    "fr": "Échec de la copie",
+    "pt-br": "Não foi possível copiar"
+  },
+  "Couldn't copy. Select the text instead.": {
+    "ja": "コピーできませんでした。テキストを選択してコピーしてください。",
+    "ko": "복사하지 못했습니다. 텍스트를 직접 선택해 복사하세요.",
+    "fr": "Échec de la copie. Sélectionnez plutôt le texte.",
+    "pt-br": "Não foi possível copiar. Selecione o texto."
+  },
+  "Copy for LLMs": {
+    "ja": "LLM用にコピー",
+    "ko": "LLM용으로 복사",
+    "fr": "Copier pour les LLM",
+    "pt-br": "Copiar para LLMs"
+  },
+  "More ways to use this page": {
+    "ja": "このページのその他の使い方",
+    "ko": "이 페이지를 사용하는 다른 방법",
+    "fr": "Autres façons d’utiliser cette page",
+    "pt-br": "Outras formas de usar esta página"
+  },
+  "View as Markdown": {
+    "ja": "Markdownで表示",
+    "ko": "Markdown으로 보기",
+    "fr": "Afficher en Markdown",
+    "pt-br": "Ver em Markdown"
+  },
+  "Code language": {
+    "ja": "コードの言語",
+    "ko": "코드 언어",
+    "fr": "Langage du code",
+    "pt-br": "Linguagem do código"
+  },
+  "Copy {language} code": {
+    "ja": "{language}のコードをコピー",
+    "ko": "{language} 코드 복사",
+    "fr": "Copier le code {language}",
+    "pt-br": "Copiar código {language}"
+  },
+  "Official SDK": {
+    "ja": "公式SDK",
+    "ko": "공식 SDK",
+    "fr": "SDK officiel",
+    "pt-br": "SDK oficial"
+  },
+  "HTTP example": {
+    "ja": "HTTPの例",
+    "ko": "HTTP 예시",
+    "fr": "Exemple HTTP",
+    "pt-br": "Exemplo HTTP"
+  },
+  "Runway CLI": {
+    "ja": "Runway CLI",
+    "ko": "Runway CLI",
+    "fr": "Runway CLI",
+    "pt-br": "Runway CLI"
+  },
+  "Was this page helpful?": {
+    "ja": "このページは役に立ちましたか？",
+    "ko": "이 페이지가 도움이 되었나요?",
+    "fr": "Cette page vous a-t-elle aidé ?",
+    "pt-br": "Esta página foi útil?"
+  },
+  "Yes": {
+    "ja": "はい",
+    "ko": "예",
+    "fr": "Oui",
+    "pt-br": "Sim"
+  },
+  "No": {
+    "ja": "いいえ",
+    "ko": "아니요",
+    "fr": "Non",
+    "pt-br": "Não"
+  },
+  "Thanks. This demo doesn't send your answer.": {
+    "ja": "ありがとうございます。このデモでは回答は送信されません。",
+    "ko": "감사합니다. 이 데모에서는 답변이 전송되지 않습니다.",
+    "fr": "Merci. Cette démo n’envoie pas votre réponse.",
+    "pt-br": "Agradecemos. Esta demonstração não envia sua resposta."
+  },
+  "Using the API": {
+    "ja": "APIの使い方",
+    "ko": "API 사용하기",
+    "fr": "Utiliser l’API",
+    "pt-br": "Usar a API"
+  },
+  "Build with AI tools": {
+    "ja": "AIツールで開発する",
+    "ko": "AI 도구로 개발하기",
+    "fr": "Développer avec des outils d’IA",
+    "pt-br": "Criar com ferramentas de IA"
+  },
+  "Install the plugin": {
+    "ja": "プラグインをインストール",
+    "ko": "플러그인 설치",
+    "fr": "Installer le plugin",
+    "pt-br": "Instalar o plugin"
+  },
+  "Connect the MCP": {
+    "ja": "MCPに接続",
+    "ko": "MCP 연결",
+    "fr": "Connecter le MCP",
+    "pt-br": "Conectar o MCP"
+  },
+  "Generate": {
+    "ja": "生成",
+    "ko": "생성",
+    "fr": "Générer",
+    "pt-br": "Gerar"
+  },
+  "Video": {
+    "ja": "動画",
+    "ko": "동영상",
+    "fr": "Vidéo",
+    "pt-br": "Vídeo"
+  },
+  "Image": {
+    "ja": "画像",
+    "ko": "이미지",
+    "fr": "Image",
+    "pt-br": "Imagem"
+  },
+  "Audio": {
+    "ja": "音声",
+    "ko": "오디오",
+    "fr": "Audio",
+    "pt-br": "Áudio"
+  },
+  "3D": {
+    "ja": "3D",
+    "ko": "3D",
+    "fr": "3D",
+    "pt-br": "3D"
+  },
+  "Upscale and HDR": {
+    "ja": "アップスケールとHDR",
+    "ko": "업스케일 및 HDR",
+    "fr": "Agrandissement et HDR",
+    "pt-br": "Upscale e HDR"
+  },
+  "Inputs and uploads": {
+    "ja": "入力とアップロード",
+    "ko": "입력 및 업로드",
+    "fr": "Entrées et imports",
+    "pt-br": "Entradas e uploads"
+  },
+  "Outputs": {
+    "ja": "出力",
+    "ko": "출력",
+    "fr": "Sorties",
+    "pt-br": "Saídas"
+  },
+  "Build": {
+    "ja": "開発",
+    "ko": "개발",
+    "fr": "Créer",
+    "pt-br": "Criar"
+  },
+  "Model Routers": {
+    "ja": "Model Routers",
+    "ko": "Model Routers",
+    "fr": "Model Routers",
+    "pt-br": "Model Routers"
+  },
+  "Workflows": {
+    "ja": "Workflows",
+    "ko": "Workflows",
+    "fr": "Workflows",
+    "pt-br": "Workflows"
+  },
+  "Recipes": {
+    "ja": "Recipes",
+    "ko": "Recipes",
+    "fr": "Recipes",
+    "pt-br": "Recipes"
+  },
+  "Characters": {
+    "ja": "Characters",
+    "ko": "Characters",
+    "fr": "Characters",
+    "pt-br": "Characters"
+  },
+  "Sample apps": {
+    "ja": "サンプルアプリ",
+    "ko": "샘플 앱",
+    "fr": "Exemples d’applications",
+    "pt-br": "Apps de exemplo"
+  },
+  "Run in production": {
+    "ja": "本番運用",
+    "ko": "운영",
+    "fr": "Passer en production",
+    "pt-br": "Operar em produção"
+  },
+  "Go-live checklist": {
+    "ja": "本番公開チェックリスト",
+    "ko": "출시 체크리스트",
+    "fr": "Liste de mise en production",
+    "pt-br": "Checklist de lançamento"
+  },
+  "Webhooks": {
+    "ja": "Webhook",
+    "ko": "웹훅",
+    "fr": "Webhooks",
+    "pt-br": "Webhooks"
+  },
+  "Manage": {
+    "ja": "管理",
+    "ko": "관리",
+    "fr": "Gérer",
+    "pt-br": "Gerenciar"
+  },
+  "Projects and environments": {
+    "ja": "プロジェクトと環境",
+    "ko": "프로젝트 및 환경",
+    "fr": "Projets et environnements",
+    "pt-br": "Projetos e ambientes"
+  },
+  "API keys": {
+    "ja": "APIキー",
+    "ko": "API 키",
+    "fr": "Clés API",
+    "pt-br": "Chaves de API"
+  },
+  "Usage and performance": {
+    "ja": "使用状況とパフォーマンス",
+    "ko": "사용량 및 성능",
+    "fr": "Utilisation et performances",
+    "pt-br": "Uso e desempenho"
+  },
+  "Pricing": {
+    "ja": "料金",
+    "ko": "요금",
+    "fr": "Tarifs",
+    "pt-br": "Preços"
+  },
+  "Policies": {
+    "ja": "ポリシー",
+    "ko": "정책",
+    "fr": "Règles",
+    "pt-br": "Políticas"
+  },
+  "Usage rules by model": {
+    "ja": "モデル別の利用ルール",
+    "ko": "모델별 사용 규칙",
+    "fr": "Règles d’utilisation par modèle",
+    "pt-br": "Regras de uso por modelo"
+  },
+  "Data and retention": {
+    "ja": "データと保存期間",
+    "ko": "데이터 및 보관 기간",
+    "fr": "Données et conservation",
+    "pt-br": "Dados e retenção"
+  },
+  "Attribution": {
+    "ja": "帰属表示",
+    "ko": "출처 표시",
+    "fr": "Attribution",
+    "pt-br": "Atribuição"
+  },
+  "[Create an account].": {
+    "ja": "[アカウントを作成]します。",
+    "ko": "[계정을 만드세요].",
+    "fr": "[Créez un compte].",
+    "pt-br": "[Crie uma conta]."
+  },
+  "[Add credits] and accept the API terms. The smallest purchase is $10. This page uses 60 credits, which cost $0.60.": {
+    "ja": "[クレジットを追加]し、APIの規約に同意します。最低購入額は$10です。このページでは60クレジット（$0.60）を使います。",
+    "ko": "[크레딧을 추가하고] API 약관에 동의하세요. 최소 구매 금액은 $10입니다. 이 페이지에서는 60 크레딧($0.60)을 사용합니다.",
+    "fr": "[Ajoutez des crédits] et acceptez les conditions de l’API. L’achat minimum est de 10 $. Cette page utilise 60 crédits, soit 0,60 $.",
+    "pt-br": "[Adicione créditos] e aceite os termos da API. A compra mínima é de US$ 10. Esta página usa 60 créditos, que custam US$ 0,60."
+  },
+  "Request details": {
+    "ja": "リクエストの詳細",
+    "ko": "요청 세부 정보",
+    "fr": "Détails de la requête",
+    "pt-br": "Detalhes da requisição"
+  },
+  "Endpoint": {
+    "ja": "エンドポイント",
+    "ko": "엔드포인트",
+    "fr": "Point de terminaison",
+    "pt-br": "Endpoint"
+  },
+  "Model": {
+    "ja": "モデル",
+    "ko": "모델",
+    "fr": "Modèle",
+    "pt-br": "Modelo"
+  },
+  "Gen-4.5, sent as `gen4.5`": {
+    "ja": "Gen-4.5（`gen4.5`として送信）",
+    "ko": "Gen-4.5(`gen4.5`로 전송)",
+    "fr": "Gen-4.5, envoyé sous la forme `gen4.5`",
+    "pt-br": "Gen-4.5, enviado como `gen4.5`"
+  },
+  "Length": {
+    "ja": "長さ",
+    "ko": "길이",
+    "fr": "Durée",
+    "pt-br": "Duração"
+  },
+  "2 to 10 seconds, in whole seconds": {
+    "ja": "2～10秒（整数のみ）",
+    "ko": "2~10초, 초 단위 정수",
+    "fr": "De 2 à 10 secondes, en secondes entières",
+    "pt-br": "De 2 a 10 segundos, em segundos inteiros"
+  },
+  "Size": {
+    "ja": "サイズ",
+    "ko": "크기",
+    "fr": "Format",
+    "pt-br": "Tamanho"
+  },
+  "`1280:720` or `720:1280`": {
+    "ja": "`1280:720`または`720:1280`",
+    "ko": "`1280:720` 또는 `720:1280`",
+    "fr": "`1280:720` ou `720:1280`",
+    "pt-br": "`1280:720` ou `720:1280`"
+  },
+  "Price": {
+    "ja": "料金",
+    "ko": "가격",
+    "fr": "Prix",
+    "pt-br": "Preço"
+  },
+  "12 credits a second, or $0.12. This clip costs $0.60.": {
+    "ja": "1秒あたり12クレジット（$0.12）。このクリップの料金は$0.60です。",
+    "ko": "초당 12 크레딧($0.12). 이 클립의 비용은 $0.60입니다.",
+    "fr": "12 crédits par seconde, soit 0,12 $. Ce clip coûte 0,60 $.",
+    "pt-br": "12 créditos por segundo, ou US$ 0,12. Este clipe custa US$ 0,60."
+  },
+  "Response": {
+    "ja": "レスポンス",
+    "ko": "응답",
+    "fr": "Réponse",
+    "pt-br": "Resposta"
+  },
+  "A task ID. Read `GET /v1/tasks/{id}` until the task ends.": {
+    "ja": "タスクID。タスクが終わるまで`GET /v1/tasks/{id}`で状態を確認します。",
+    "ko": "작업 ID. 작업이 끝날 때까지 `GET /v1/tasks/{id}`로 확인하세요.",
+    "fr": "Un ID de tâche. Interrogez `GET /v1/tasks/{id}` jusqu’à la fin de la tâche.",
+    "pt-br": "Um ID de tarefa. Consulte `GET /v1/tasks/{id}` até a tarefa terminar."
+  },
+  "API version": {
+    "ja": "APIバージョン",
+    "ko": "API 버전",
+    "fr": "Version de l’API",
+    "pt-br": "Versão da API"
+  },
+  "You are at your limit, so the task's status is `THROTTLED`. It starts when a slot opens, so there is nothing to resend.": {
+    "ja": "上限に達しているため、タスクの状態は`THROTTLED`です。枠が空くと始まるため、再送信は不要です。",
+    "ko": "한도에 도달하여 작업 상태가 `THROTTLED`입니다. 자리가 나면 시작되므로 다시 보낼 필요가 없습니다.",
+    "fr": "Vous avez atteint votre limite, donc le statut de la tâche est `THROTTLED`. Elle démarre dès qu’une place se libère : inutile de la renvoyer.",
+    "pt-br": "Você atingiu seu limite, então o status da tarefa é `THROTTLED`. Ela começa quando abrir uma vaga, então não é preciso reenviar nada."
+  },
+  "The task's status is `FAILED`. The script prints a failure code. Look it up in [Task failures]. Blocked requests can use credits.": {
+    "ja": "タスクの状態は`FAILED`です。スクリプトが失敗コードを表示します。[タスクの失敗]で調べてください。ブロックされたリクエストでもクレジットを使う場合があります。",
+    "ko": "작업 상태는 `FAILED`입니다. 스크립트가 실패 코드를 출력합니다. [작업 실패]에서 찾아보세요. 차단된 요청도 크레딧을 사용할 수 있습니다.",
+    "fr": "Le statut de la tâche est `FAILED`. Le script affiche un code d’échec. Cherchez-le dans [Échecs de tâches]. Une requête bloquée peut consommer des crédits.",
+    "pt-br": "O status da tarefa é `FAILED`. O script mostra um código de falha. Procure-o em [Falhas de tarefas]. Requisições bloqueadas podem usar créditos."
+  },
+  "The task's status is `FAILED`. The command stops with exit code 1. Look it up in [Task failures]. Blocked requests can use credits.": {
+    "ja": "タスクの状態は`FAILED`です。コマンドは終了コード1で止まります。[タスクの失敗]で調べてください。ブロックされたリクエストでもクレジットを使う場合があります。",
+    "ko": "작업 상태는 `FAILED`입니다. 명령이 종료 코드 1로 중단됩니다. [작업 실패]에서 찾아보세요. 차단된 요청도 크레딧을 사용할 수 있습니다.",
+    "fr": "Le statut de la tâche est `FAILED`. La commande s’arrête avec le code de sortie 1. Consultez [Échecs de tâches]. Une requête bloquée peut consommer des crédits.",
+    "pt-br": "O status da tarefa é `FAILED`. O comando para com o código de saída 1. Consulte [Falhas de tarefas]. Requisições bloqueadas podem usar créditos."
+  },
+  "The task's status is `FAILED`. Read `failureCode` in the response. Look it up in [Task failures]. Blocked requests can use credits.": {
+    "ja": "タスクの状態は`FAILED`です。レスポンスの`failureCode`を確認し、[タスクの失敗]で調べてください。ブロックされたリクエストでもクレジットを使う場合があります。",
+    "ko": "작업 상태는 `FAILED`입니다. 응답의 `failureCode`를 확인하고 [작업 실패]에서 찾아보세요. 차단된 요청도 크레딧을 사용할 수 있습니다.",
+    "fr": "Le statut de la tâche est `FAILED`. Lisez `failureCode` dans la réponse, puis cherchez-le dans [Échecs de tâches]. Une requête bloquée peut consommer des crédits.",
+    "pt-br": "O status da tarefa é `FAILED`. Leia `failureCode` na resposta e procure-o em [Falhas de tarefas]. Requisições bloqueadas podem usar créditos."
+  }
+}

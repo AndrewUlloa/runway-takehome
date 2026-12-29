@@ -1,14 +1,23 @@
 ---
 // The top of the phone menu: the parts of the site that the header leaves out.
 import { ROUTES } from "../docs/links";
+import { type Lang, localPath } from "../docs/locales";
+import { translator } from "../docs/translate";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = translator(lang);
 
 const LINKS = [
-  { label: "Docs", href: ROUTES.quickstart },
+  { label: "Docs", href: localPath(ROUTES.quickstart, lang) },
   { label: "Playground", href: ROUTES.playground },
   { label: "Console", href: ROUTES.keys },
 ];
 ---
 
 <ul class="menu-links">
-  {LINKS.map(({ label, href }) => <li><a class="nav-item" href={href}>{label}</a></li>)}
+  {LINKS.map(({ label, href }) => <li><a class="nav-item" href={href}>{t(label)}</a></li>)}
 </ul>
