@@ -244,7 +244,7 @@ async function frame(media) {
 const shade = (k, textTop) => {
   const reach = (H - textTop) / H + 0.03;
   return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}"><defs>
-<radialGradient id="a" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(168 82) scale(520 230)"><stop offset="0" stop-opacity="${k}"/><stop offset=".45" stop-opacity="${k * 0.8}"/><stop offset="1" stop-opacity="0"/></radialGradient>
+<linearGradient id="a" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="300"><stop offset="0" stop-opacity="${k}"/><stop offset=".36" stop-opacity="${k * 0.86}"/><stop offset=".68" stop-opacity="${k * 0.3}"/><stop offset="1" stop-opacity="0"/></linearGradient>
 <linearGradient id="b" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-opacity="${k}"/><stop offset="${reach}" stop-opacity="${k * 0.82}"/><stop offset="${reach + 0.3}" stop-opacity="0"/></linearGradient></defs>
 <rect width="100%" height="100%" fill="url(#a)"/><rect width="100%" height="100%" fill="url(#b)"/></svg>`);
 };

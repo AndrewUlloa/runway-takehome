@@ -83,11 +83,12 @@ export CJK_FONT_DIR=node_modules/@fontsource-variable
 node render.mjs out                          # every page
 node render.mjs out --shard 1/3              # a third of them, to run in parallel
 node render.mjs out --only guides/quickstart
-node render.mjs out --loop guides/quickstart
+node render.mjs out --loop guides/quickstart  # its video, in every language
+node render.mjs out --loops --resume         # every video, skipping finished ones
 npm test
 ```
 
-Rendering needs Playwright with Chromium, and ffmpeg for loops. To add a page, add one entry to `pages.json` with its address, type, group and title. Don't change a page's address or `zoom` and `tilt` later, because that changes its picture.
+Rendering needs Playwright with Chromium, and ffmpeg for videos. To add a page, add one entry to `pages.json` with its address, type, group and title. Don't change a page's address or `zoom` and `tilt` later, because that changes its picture.
 
 No image model is involved, so new art uses no credits. The images are build output, so they are not committed. The latest set is in the project files under `developer-platform/cards/`.
 
@@ -114,16 +115,29 @@ A page without a translated title uses the English image.
 - **AI label:** the file carries the IPTC "trained algorithmic media" tag. It does not carry a signed C2PA record. That needs Runway's signing key.
 - **Caching:** five minutes. The site should also clear the image when a creation is removed or a gift is claimed. Copies held by other apps may remain.
 
-## Loops
+## Videos
 
-Five seconds, 24 frames per second, no sound, ending where it starts. The light and form drift slowly. Text stays still.
+Every Open Graph image has a matching video with the same name, ending in `.mp4`. Five seconds, 24 frames per second, no sound, about 1 MB. The light and form drift slowly. The text and the film grain stay still, so the first frame matches the image and the repeat has no jump.
 
-- The still must work alone. We have not verified which apps play `og:video` in a link preview, so treat the loop as an extra.
-- On our own pages, show the still by default for people who prefer reduced motion. A loop that keeps playing beside other content needs a pause control.
+- **Where they play:** [Apple says Messages plays `og:video` files automatically](https://developer.apple.com/documentation/technotes/tn3156-create-rich-previews-for-messages.md) if the page's images and videos total under 10 MB. [Discord plays them only when `og:type` is a video type](https://docs.discord.com/developers/link-previews/overview.md), and then drops the description. Docs pages stay `website`, so Discord shows their still. We have not tested other apps.
+- **The still always works alone.** It is `og:image` on every page.
+- **Shared creations** use their own video and `og:type` `video.other`, only while they are shared. Gifts and neutral states have no video.
+- On our own pages, show the still by default for people who prefer reduced motion. A video that keeps playing beside other content needs a pause control.
+
+## Link preview tags
+
+`meta.mjs` returns the image, video, locale and X tags as plain objects. The page adds its own `og:title`, `og:description`, `og:url` and `og:site_name`.
+
+```js
+pageMeta(entry, { lang: "ja", base: "https://example.com/og" });
+shareMeta(record, { id, lang: "ja", origin: "https://example.com" });
+```
+
+For a creation with a video, `load(id)` also returns `creation.video` as `{ url, type, width, height }`. The address must be HTTPS and point straight at the file. It must stop working when the creation is no longer shared.
 
 ## Open points
 
-- Claude wrote the translations. They need a native reader.
+- Claude wrote the translations. Andrew read and approved all of them on 29 December 2026. Tell Andrew about any translated text that changes after that.
 - New page titles follow the information architecture. Update `pages.json` when the docs titles are final.
 - The shared creation sample uses a still from Runway's public Aleph 2.0 demo.
 - Titles on shared creations are written by people, so they need the same moderation as the page itself.

@@ -1,10 +1,11 @@
-// node imagery/render.mjs <out-dir> [--only slug] [--loop slug] [--shard 1/3] [--pages file.json]
+// node imagery/render.mjs <out-dir> [--only slug] [--loop slug] [--loops] [--resume] [--shard 1/3] [--pages file.json]
 // Draws card (16:9) and Open Graph (1200x630) images for every page in pages.json.
 import { execFileSync } from "node:child_process";
 import {
   existsSync,
   mkdirSync,
   readFileSync,
+  renameSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
@@ -22,7 +23,11 @@ const flag = (name) => {
 };
 const only = flag("--only");
 const loop = flag("--loop");
+const loops = loop || process.argv.includes("--loops");
+const resume = process.argv.includes("--resume");
 const [shard, shards] = (flag("--shard") ?? "1/1").split("/").map(Number);
+// The drift is slow, so 60 frames are drawn and blended to 24 frames per second.
+const DRAWN = 60;
 const FPS = 24;
 const SECONDS = 5;
 const read = (p) => readFileSync(resolve(here, p));
@@ -108,11 +113,10 @@ async function mount(kind, entry, lang) {
         add("p", "kind", { textContent: label }, text);
       }
       root.replaceChildren(el);
-      window.paint = (t, grain = 1) =>
+      window.paint = (t) =>
         window.art.draw(canvas, {
           ...window.art.artFor(entry),
           t,
-          grain,
           shift: kind === "og" ? 0.16 : 0,
         });
       window.paint(0);
@@ -227,59 +231,65 @@ async function check(name) {
 }
 const failures = [];
 
+function encode(frames, overlay, path) {
+  const partial = `${path}.part`;
+  execFileSync("ffmpeg", [
+    ..."-y -loglevel error -framerate".split(" "),
+    String(DRAWN / SECONDS),
+    "-i",
+    frames,
+    "-i",
+    overlay,
+    "-filter_complex",
+    `[0]minterpolate=fps=${FPS}:mi_mode=blend:scd=none,format=gbrp[art];[art][1]overlay=format=gbrp,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p`,
+    "-frames:v",
+    String(FPS * SECONDS),
+    ..."-c:v libx264 -crf 18 -tune grain -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart -f mp4".split(
+      " ",
+    ),
+    partial,
+  ]);
+  renameSync(partial, path);
+}
+
 const shot = (id, path) =>
   page.locator(id).screenshot({ path, type: "jpeg", quality: 86 });
 for (const entry of pages) {
   if (only && entry.slug !== only) continue;
   const name = entry.slug.replaceAll("/", "-");
   mkdirSync(out, { recursive: true });
-  if (loop) {
-    if (loop !== entry.slug) continue;
+  if (loops) {
+    if ((loop && loop !== entry.slug) || entry.plain) continue;
+    const langs = Object.keys(entry.title);
+    const file = (lang) => join(out, `${name}-og-${lang}.mp4`);
+    if (resume && langs.every((lang) => existsSync(file(lang)))) continue;
     const frames = join(out, `.${name}-frames`);
     mkdirSync(frames, { recursive: true });
-    await mount("og", entry, "en");
-    // Text and shade are one still layer. Only the art behind them is drawn per frame.
-    const overlay = join(frames, "overlay.png");
-    await page.evaluate(() => document.body.classList.add("overlay"));
-    await page
-      .locator("#og")
-      .screenshot({ path: overlay, omitBackground: true });
-    for (let i = 0; i < FPS * SECONDS; i++) {
-      const data = await page.evaluate(
-        (t) => {
-          window.paint(t, 0.55);
-          return document
-            .querySelector("#og canvas")
-            .toDataURL("image/jpeg", 0.96);
-        },
-        i / (FPS * SECONDS),
-      );
-      writeFileSync(
-        join(frames, `${String(i).padStart(4, "0")}.jpg`),
-        Buffer.from(data.split(",")[1], "base64"),
-      );
+    const frame = (i) => join(frames, `${String(i).padStart(4, "0")}.jpg`);
+    await mount("og", entry, langs[0]);
+    // Two frames past the end repeat the start, so blending runs across the repeat.
+    for (let i = 0; i < DRAWN + 2; i++) {
+      const data = await page.evaluate((t) => {
+        window.paint(t);
+        return document
+          .querySelector("#og canvas")
+          .toDataURL("image/jpeg", 0.96);
+      }, i / DRAWN);
+      writeFileSync(frame(i), Buffer.from(data.split(",")[1], "base64"));
     }
-    execFileSync("ffmpeg", [
-      "-y",
-      "-loglevel",
-      "error",
-      "-framerate",
-      String(FPS),
-      "-i",
-      join(frames, "%04d.jpg"),
-      "-i",
-      overlay,
-      "-filter_complex",
-      "[0][1]overlay=format=auto,format=yuv420p",
-      "-c:v",
-      "libx264",
-      "-crf",
-      "27",
-      "-movflags",
-      "+faststart",
-      join(out, `${name}-loop.mp4`),
-    ]);
-    if (existsSync(frames)) rmSync(frames, { recursive: true });
+    for (const lang of langs) {
+      // Text and shade are one still layer. Only the art behind them moves.
+      await mount("og", entry, lang);
+      const overlay = join(frames, `${lang}.png`);
+      await page.evaluate(() => document.body.classList.add("overlay"));
+      await page
+        .locator("#og")
+        .screenshot({ path: overlay, omitBackground: true });
+      await page.evaluate(() => document.body.classList.remove("overlay"));
+      encode(join(frames, "%04d.jpg"), overlay, file(lang));
+    }
+    rmSync(frames, { recursive: true });
+    console.log(name, "loop", langs.join(" "));
     continue;
   }
   if (entry.plain) {
@@ -289,6 +299,8 @@ for (const entry of pages) {
       content: "#og>:not(canvas){visibility:hidden}",
     });
     await shot("#og", join(out, `${name}.jpg`));
+    await mount("card", entry, "en");
+    await shot("#card", join(out, `${name}-card.jpg`));
     continue;
   }
   await mount("card", entry, "en");

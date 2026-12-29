@@ -20,7 +20,7 @@ const gift = (over = {}) => ({
   gift: {
     status: "claimable",
     credits: 1000,
-    sender: "Mina",
+    sender: "Maya Chen",
     showSender: true,
     ...over,
   },
@@ -63,8 +63,8 @@ test("a gift shows only while it can be claimed", () => {
 });
 
 test("the sender is named only with permission", () => {
-  assert.match(describe(gift()).kind, /Mina/);
-  assert.doesNotMatch(describe(gift({ showSender: false })).kind, /Mina/);
+  assert.match(describe(gift()).kind, /Maya Chen/);
+  assert.doesNotMatch(describe(gift({ showSender: false })).kind, /Maya Chen/);
 });
 
 test("every language renders at size and is readable", async () => {

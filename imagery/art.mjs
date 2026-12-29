@@ -4,7 +4,7 @@
 // docs.dev.runwayml.com, so every group stays a distinct hue.
 const FRAG = `#version 300 es
 precision highp float;
-uniform vec2 uRes; uniform float uT, uSeed, uShift, uZoom; uniform int uForm; uniform vec3 uPal[4]; uniform vec3 uAlt; uniform float uGrain, uTilt;
+uniform vec2 uRes; uniform float uT, uSeed, uShift, uZoom; uniform int uForm; uniform vec3 uPal[4]; uniform vec3 uAlt; uniform float uTilt;
 out vec4 o;
 #define TAU 6.2831853
 float h1(float n){return fract(sin(n*127.1+311.7)*43758.5453);}
@@ -83,9 +83,9 @@ void main(){
   for(int i=0;i<28;i++){ float u=(float(i)+j)/28.; float w=exp(-u*3.2); c+=scene(p-dir*u*.075)*w; W+=w; }
   c/=W;
   c=1.-exp(-c*1.75); c=pow(c,vec3(.86));
-  vec2 g=floor(gl_FragCoord.xy*(1080./uRes.y)*.95); float f=floor(uT*24.);
-  float gr=(h2(g+f*17.)+h2(g+409.+f*5.)-1.); vec3 gc=vec3(h2(g+3.),h2(g+701.),h2(g+1103.))-.5;
-  float L=dot(c,vec3(.3,.6,.1)); c+=(gr*.17+gc*.07)*uGrain*(.25+.75*sqrt(L));
+  vec2 g=floor(gl_FragCoord.xy*(1080./uRes.y)*.95);
+  float gr=(h2(g)+h2(g+409.)-1.); vec3 gc=vec3(h2(g+3.),h2(g+701.),h2(g+1103.))-.5;
+  float L=dot(c,vec3(.3,.6,.1)); c+=(gr*.17+gc*.07)*(.25+.75*sqrt(L));
   o=vec4(clamp(c,0.,1.),1.);
 }`;
 
@@ -194,17 +194,7 @@ const hex = (h) =>
   [1, 3, 5].map((i) => (parseInt(h.slice(i, i + 2), 16) / 255) ** 1.6);
 export function draw(
   cv,
-  {
-    form,
-    ramp,
-    alt,
-    seed = 0.3,
-    t = 0,
-    shift = 0,
-    zoom = 1,
-    tilt = 0,
-    grain = 1,
-  },
+  { form, ramp, alt, seed = 0.3, t = 0, shift = 0, zoom = 1, tilt = 0 },
 ) {
   const gl = cv.getContext("webgl2", {
     preserveDrawingBuffer: true,
@@ -251,7 +241,6 @@ in vec2 a;void main(){gl_Position=vec4(a,0,1);}`,
   gl.uniform1f(u("uShift"), shift);
   gl.uniform1f(u("uZoom"), zoom);
   gl.uniform1f(u("uTilt"), tilt);
-  gl.uniform1f(u("uGrain"), grain);
   gl.uniform1i(u("uForm"), FORMS.indexOf(form));
   gl.uniform3fv(u("uPal"), ramp.flatMap(hex));
   gl.uniform3fv(u("uAlt"), hex(alt));
