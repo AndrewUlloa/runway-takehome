@@ -174,7 +174,7 @@ Compared every file with the second redraw and viewed the changed areas and new 
 
 ### Site menu in the design system, 29 December 2026
 
-Six images at 390 and 768. The shell, component and phone menu images with corrected padding pass, and so does the site menu, apart from one finding: at 390 the row text and headings start at 20 px, while the logo and buttons start at 16 px. At 768 they line up.
+Six images at 390 and 768. The shell, component and phone menu images with corrected padding pass, and so does the site menu. One finding is fixed: at 390 the row text and headings started at 20 px, and now start at 16 px like the logo and buttons.
 
 ### Console first release, 29 December 2026
 
