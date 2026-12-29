@@ -1,17 +1,17 @@
 import { execFileSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
-import { codeFor } from "./code";
+import { codeFor, LANGUAGES } from "./code";
 import { createKey, keyNameError } from "./keys";
 import { creditCost, type GenerationRequest, validateRequest } from "./request";
 import { balance, emptyState, loadState, needsTerms, saveState } from "./store";
 import { cancelRun, readTask, type Scenario, startRun } from "./task";
 
 const request: GenerationRequest = {
-  model: "gen4.5",
-  promptText: "A van covered in vines",
-  ratio: "1280:720",
-  duration: 5,
+  model: "aleph2",
+  videoUri: "https://example.com/van.mp4",
+  promptText: "Cover the van in vines",
 };
+const CLIP_SECONDS = 3;
 
 function memoryStorage() {
   const data = new Map<string, string>();
@@ -23,19 +23,24 @@ function memoryStorage() {
 }
 
 describe("request", () => {
-  it("prices five seconds of gen4.5 at 60 credits", () => {
-    expect(creditCost(request)).toBe(60);
+  it("prices a clip by its length, with a minimum", () => {
+    expect(creditCost(CLIP_SECONDS)).toBe(84);
+    expect(creditCost(1)).toBe(56);
   });
 
   it("accepts a valid request and explains each invalid field", () => {
-    expect(validateRequest(request)).toEqual({});
+    expect(validateRequest(request, CLIP_SECONDS)).toEqual({});
+    expect(validateRequest({ ...request, seed: 0 }, CLIP_SECONDS)).toEqual({});
     expect(
       Object.keys(
-        validateRequest({ ...request, promptText: " ", duration: 11 }),
+        validateRequest({ ...request, promptText: " ", seed: 1.5 }, 31),
       ),
-    ).toEqual(["promptText", "duration"]);
+    ).toEqual(["videoUri", "promptText", "seed"]);
     expect(
-      validateRequest({ ...request, promptText: "a".repeat(1001) }).promptText,
+      validateRequest(
+        { ...request, promptText: "a".repeat(1001) },
+        CLIP_SECONDS,
+      ).promptText,
     ).toContain("1001");
   });
 });
@@ -71,7 +76,7 @@ describe("keys", () => {
 
 describe("tasks", () => {
   const statuses = (scenario: Scenario, times: number[]) => {
-    const run = startRun(request, scenario, 0);
+    const run = startRun(request, CLIP_SECONDS, scenario, 0);
     return times.map((time) => readTask(run, time).status);
   };
 
@@ -90,12 +95,16 @@ describe("tasks", () => {
   });
 
   it("charges for a moderated prompt and refunds an internal failure", () => {
-    expect(readTask(startRun(request, "moderated", 0), 60_000)).toMatchObject({
+    expect(
+      readTask(startRun(request, CLIP_SECONDS, "moderated", 0), 60_000),
+    ).toMatchObject({
       status: "FAILED",
       failureCode: "SAFETY.INPUT.TEXT",
-      credits: 60,
+      credits: 84,
     });
-    expect(readTask(startRun(request, "internal", 0), 60_000)).toMatchObject({
+    expect(
+      readTask(startRun(request, CLIP_SECONDS, "internal", 0), 60_000),
+    ).toMatchObject({
       status: "FAILED",
       failureCode: "INTERNAL",
       credits: 0,
@@ -103,7 +112,7 @@ describe("tasks", () => {
   });
 
   it("cancels an open run but not a finished one", () => {
-    const run = startRun(request, "success", 0);
+    const run = startRun(request, CLIP_SECONDS, "success", 0);
     expect(readTask(cancelRun(run, 2000), 60_000)).toMatchObject({
       status: "CANCELLED",
       credits: 0,
@@ -120,7 +129,7 @@ describe("store", () => {
     expect(needsTerms(state)).toBe(true);
     state.termsAccepted = { version: "old", at: 0 };
     expect(needsTerms(state)).toBe(true);
-    state.runs = [startRun(request, "success", 0)];
+    state.runs = [startRun(request, CLIP_SECONDS, "success", 0)];
     expect(saveState(storage, state)).toBe(true);
     expect(loadState(storage)).toEqual(state);
   });
@@ -146,16 +155,23 @@ describe("store", () => {
   it("holds credits while a run is open and returns them on a refund", () => {
     const state = {
       ...emptyState(),
-      runs: [startRun(request, "internal", 0)],
+      runs: [startRun(request, CLIP_SECONDS, "internal", 0)],
     };
-    expect(balance(state, 0)).toEqual({ available: 940, held: 60 });
-    expect(balance(state, 60_000)).toEqual({ available: 1000, held: 0 });
+    expect(balance(state, 0)).toEqual({ available: 16, held: 84 });
+    expect(balance(state, 60_000)).toEqual({ available: 100, held: 0 });
   });
 });
 
 describe("code", () => {
+  it("leaves out a seed that wasn't set", () => {
+    for (const { id } of LANGUAGES) {
+      expect(codeFor(id, request)).not.toContain("seed");
+      expect(codeFor(id, { ...request, seed: 0 })).toContain("seed");
+    }
+  });
+
   const awkward = `It's "quoted" \\ $HOME \`x\`\nline two \u2028 \u00e9 \ud83c\udf3f`;
-  const tricky = { ...request, promptText: awkward };
+  const tricky = { ...request, promptText: awkward, seed: 7 };
 
   it("passes any prompt through the shell unchanged", () => {
     const script = codeFor("curl", tricky).replace(/^curl/, "print_body");

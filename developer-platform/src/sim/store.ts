@@ -7,7 +7,8 @@ import { isFinished, type Run, readTask } from "./task";
 const STORAGE_KEY = "runway-dev-concept";
 /** The accepted version is stored so a wording change can ask again. */
 export const TERMS_VERSION = "draft-1";
-const STARTING_CREDITS = 1000;
+/** A one-time trial. The amount is a proposal from the product plan. */
+export const TRIAL_CREDITS = 100;
 
 export interface DemoState {
   keys: ApiKey[];
@@ -57,7 +58,7 @@ export function balance(state: DemoState, now = Date.now()) {
   const total = (list: typeof tasks) =>
     list.reduce((sum, task) => sum + task.credits, 0);
   return {
-    available: STARTING_CREDITS - total(tasks),
+    available: TRIAL_CREDITS - total(tasks),
     held: total(tasks.filter((task) => !isFinished(task))),
   };
 }

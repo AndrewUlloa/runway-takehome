@@ -20,15 +20,27 @@ const quote = (value: string) =>
     char === "\u2028" ? "\\u2028" : "\\u2029",
   );
 
-const jsonBody = (request: GenerationRequest, indent: string) =>
-  [
-    "{",
-    `${indent}  "model": ${quote(request.model)},`,
-    `${indent}  "promptText": ${quote(request.promptText)},`,
-    `${indent}  "ratio": ${quote(request.ratio)},`,
-    `${indent}  "duration": ${request.duration}`,
-    `${indent}}`,
-  ].join("\n");
+/** One line per field, leaving out a seed that wasn't set. */
+const fields = (
+  request: GenerationRequest,
+  line: (name: keyof GenerationRequest, value: string) => string,
+) =>
+  (["model", "videoUri", "promptText", "seed"] as const)
+    .filter((name) => request[name] !== undefined)
+    .map((name) => {
+      const value = request[name];
+      return line(name, typeof value === "string" ? quote(value) : `${value}`);
+    });
+
+const PYTHON_NAMES = {
+  model: "model",
+  videoUri: "video_uri",
+  promptText: "prompt_text",
+  seed: "seed",
+};
+
+const jsonBody = (request: GenerationRequest) =>
+  `{\n${fields(request, (name, value) => `    "${name}": ${value}`).join(",\n")}\n  }`;
 
 const node = (
   r: GenerationRequest,
@@ -38,12 +50,9 @@ const node = (
 const client = new RunwayML();
 
 try {
-  const task = await client.textToVideo
+  const task = await client.videoToVideo
     .create({
-      model: ${quote(r.model)},
-      promptText: ${quote(r.promptText)},
-      ratio: ${quote(r.ratio)},
-      duration: ${r.duration},
+${fields(r, (name, value) => `      ${name}: ${value},`).join("\n")}
     })
     .waitForTaskOutput();
   console.log(task);
@@ -64,11 +73,8 @@ const python = (
 client = RunwayML()
 
 try:
-    task = client.text_to_video.create(
-        model=${quote(r.model)},
-        prompt_text=${quote(r.promptText)},
-        ratio=${quote(r.ratio)},
-        duration=${r.duration},
+    task = client.video_to_video.create(
+${fields(r, (name, value) => `        ${PYTHON_NAMES[name]}=${value},`).join("\n")}
     ).wait_for_task_output()
     print(task)
 except TaskFailedError as error:
@@ -77,11 +83,11 @@ except TaskFailedError as error:
 
 const curl = (
   r: GenerationRequest,
-) => `curl -X POST ${API_BASE_URL}/v1/text_to_video \\
+) => `curl -X POST ${API_BASE_URL}/v1/video_to_video \\
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \\
   -H "X-Runway-Version: ${API_VERSION}" \\
   -H "Content-Type: application/json" \\
-  -d '${jsonBody(r, "  ").replaceAll("'", "'\\''")}'
+  -d '${jsonBody(r).replaceAll("'", "'\\''")}'
 `;
 
 const go = (r: GenerationRequest) => `package main
@@ -97,16 +103,13 @@ import (
 
 func main() {
 	body, err := json.Marshal(map[string]any{
-		"model":      ${quote(r.model)},
-		"promptText": ${quote(r.promptText)},
-		"ratio":      ${quote(r.ratio)},
-		"duration":   ${r.duration},
+${fields(r, (name, value) => `\t\t${`"${name}":`.padEnd(13)} ${value},`).join("\n")}
 	})
 	if err != nil {
 		panic(err)
 	}
 
-	req, err := http.NewRequest("POST", "${API_BASE_URL}/v1/text_to_video", strings.NewReader(string(body)))
+	req, err := http.NewRequest("POST", "${API_BASE_URL}/v1/video_to_video", strings.NewReader(string(body)))
 	if err != nil {
 		panic(err)
 	}

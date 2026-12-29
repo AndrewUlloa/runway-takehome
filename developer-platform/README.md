@@ -22,13 +22,13 @@ Everything. The demo never calls Runway, spends credits or asks for a real key.
 
 | File | What it does |
 | --- | --- |
-| `src/sim/request.ts` | The `gen4.5` text-to-video rules and price, from Runway's public docs |
+| `src/sim/request.ts` | The `aleph2` video edit rules and price, from Runway's public docs and SDK types |
 | `src/sim/keys.ts` | Sample keys starting with `key_demo_`. The secret is returned once and never saved |
 | `src/sim/task.ts` | Task states worked out from the clock: success, throttled, blocked prompt and internal error |
 | `src/sim/code.ts` | The same request as Node, Python, cURL and Go. Only Node and Python have official SDKs |
 | `src/sim/store.ts` | Keys, runs, terms and balance, kept in this browser |
 
-A blocked prompt uses credits, as Runway documents. An internal error returns them. The starting balance of 1,000 credits is made up.
+A blocked prompt uses credits, as Runway documents. An internal error returns them. The 100 trial credits are a proposal, not a Runway offer. A 3 second clip costs 84 of them.
 
 ## Rules for every page
 
