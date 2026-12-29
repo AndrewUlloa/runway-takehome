@@ -79,7 +79,7 @@ All sizes are CSS pixels, measured from Runway's stylesheets.
 | Page shell | surface radius 16, gutter 12; header 72, or 56 on phones |
 
 - **Dialog widths:** use 640 for anything with a form and 360 for a yes or no question. There is no 480.
-- **Disabled controls:** `action-disabled` fill, `text-tertiary` label and a `border-strong` edge. Runway's `text-disabled` is too faint to read, so we use the lighter text here.
+- **Disabled controls:** `action-disabled` fill, `text-tertiary` label and a `border-strong` edge. Runway's `text-disabled` is too faint to read. Disabled tabs and menu items use the same label color with no fill.
 
 ## Paper components
 
@@ -102,7 +102,7 @@ The [Components page](https://app.paper.design/file/01MB1TDEFF08Y0Z3KSX42XX553/P
 | Toast | `CaD` | `tone`, `title`, `body`, `action`, `close`, `compact` |
 | Menu | `CaE` | `heading`, `children` |
 | CodePanel | `CaF` | `code`, `language`, `languages`, `title`, `tag`, `numbers`, `highlight`, `copy`, `labels`, `focusedTab`, `compact`, `footer` |
-| Wordmark | `CaG` | `height`, 24 or more |
+| Wordmark | `CaG` | `height`, `product` (none, dev) |
 | Sidebar | `CaH` | `tree`, `current`, `focused`, `hovered`, `touch`, `width` |
 | SiteHeader | `CaI` | `size`, `current`, `signedIn`, `menuOpen`, `language`, `labels`, `shortcut`, `actions` |
 | Shell | `CaJ` | `size`, `section`, `tree`, `current`, `layout` (page, workspace), `height`, `sidebar`, `actions`, `children`, `footer` |
@@ -178,7 +178,7 @@ This is a working summary, not legal advice.
 | ABC Normal and Akkurat Mono | Commercial fonts used by Runway. Don't copy the files. [Dinamo](https://abcdinamo.com/faq) says the client should own the license. |
 | Geist and Noto Sans | Open Font License. Keep the license with any font files we ship. |
 | Lucide | [ISC, with some icons under MIT](https://lucide.dev/license). Keep `design-system/icons/LICENSE.txt` with the icons. |
-| Runway name and wordmark | Follow the [brand guidelines](https://runway.com/brand-guidelines). Write "Runway". Show the wordmark at least 24 pixels high, in black or white, and never retype it. |
+| Runway name and wordmark | Follow the [brand guidelines](https://runway.com/brand-guidelines). Write "Runway". Show the wordmark at least 24 pixels high, in black or white, and never retype it. Site and console headers use the Runway Dev lockup from Runway's docs, 28 pixels high, unchanged. |
 | Other companies' logos | Trademarks. None are included, so use names in text. |
 
 Arche is Runway's internal system. These are recorded measurements of its public pages, and Runway hasn't published it for reuse.
