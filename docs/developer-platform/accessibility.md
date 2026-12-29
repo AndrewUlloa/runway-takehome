@@ -236,8 +236,8 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | Flow | Artboards or files, version | Phone | Tablet | Desktop | Findings |
 | --- | --- | --- | --- | --- | --- |
 | DOC-1 | `DOC-1-quickstart-default`, files dated 29 December 2026 21:28 UTC. Dark tablet only, light tablet missing | In review | In review | In review | DOC-1 findings below |
-| KEY-1 | `KEY-1-*` and `R3-KEY-1-*`, console round 3, 29 December 2026 | Fail | Fail | Fail | KEY-1-E, and CON-D on phones |
-| BIL-1 | `BIL-1-*` and `R3-BIL-1-*`, console round 3, 29 December 2026 | Fail | Fail | Fail | BIL-1-C, and CON-D on phones |
+| KEY-1 | `KEY-1-*` and `R3-KEY-1-*`, console round 4, files dated 29 December 2026 23:04 UTC or earlier | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| BIL-1 | `BIL-1-*` and `R3-BIL-1-*`, console round 4, files dated 29 December 2026 23:04 UTC or earlier | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | ACC-1 | `ACC-1-*`, 11 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
 | ACC-2 | `ACC-2-*`, 10 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
 | ACC-9 | 9 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
@@ -282,24 +282,26 @@ The text and background color pairs these screens rely on measure 4.69:1 or high
 
 | ID | Size | Needed before a pass |
 | --- | --- | --- |
-| CON-D | Phone | The keyboard-open screens are there at 390 px. Show the tallest sheet at 320 px too |
+| CON-D | Phone | Done for KEY-1 and BIL-1 at 390 and 320 px. Other flows with a form in a sheet need the same |
 | CON-E | All | Done for KEY-1 and BIL-1, open for the other flows. Annotations: option chips are radio groups with a group name. Icon-only controls have names, including each icon in the tablet rail. Repeated buttons name their item, such as "Rotate Render worker" and "More actions for Staging". Also focus return, heading levels, reading order and reduced motion |
 | CON-F | Phone | Done for KEY-1 and BIL-1, open for the other flows. One French or Portuguese and one Japanese or Korean layout test, with draft text |
 | CON-G | All | Done for KEY-1 and BIL-1, open for the other flows. Annotate what is announced: loading, copied, creating, payment and offline messages. Usage loading shows no words, so add "Loading usage", as the key list does |
 | USE-1-A | All | The table must give the same data as the chart. It shows 8 of 30 days with no way to reach the rest, leaves out Load test on tablet and desktop, and shows only the total on phones. Add "Show all 30 days", a Load test column, and a key picker or per-key rows on phones. A CSV download does not replace this |
-| KEY-1-E | All | While a key is being created, Escape and close do nothing. That is fine for a short wait, but there is no way out if the answer never comes. Set a time limit, then show a message with a way out. Do not say the key was not created unless that is known: say it may exist, and link to the key list. Show the close button as off during the wait |
-| BIL-1-C | All | The notes say the bank result arrives without moving focus, but the dialog and its focused button are replaced, so focus would be lost. If the dialog is open, move focus to the new title. If it was hidden, announce the result and leave focus alone |
+| KEY-1-E | All | Fixed. Was: no way out if creating a key never gets an answer |
+| BIL-1-C | All | Fixed. Was: focus would be lost when the bank result replaces the dialog |
 | ACC-1-A | All | The paste hint and "New code sent" are there. Note that the boxes act as one labelled field, with `autocomplete="one-time-code"`, and accept a pasted space |
 
 Fixed since round 1: CON-A for the images viewed, CON-B (the current page now has a bar, 12.62:1 in light and 17.01:1 in dark), CON-C except the icon names now in CON-E, KEY-1-A, KEY-1-B, KEY-1-C, BIL-1-A except its announcement now in CON-G, ACC-1-B and ACC-2-A.
 
 Light chart colors can stay. Blue against brown is 1.19:1 and brown against purple is 1.00:1, so the colors alone do not separate two touching segments. The white gap between segments does, at 3.7:1 or higher against every chart color, so it must stay at every size. The colors also stay apart in the color-blindness check. Purple segments are very thin, so people need the legend and the table to read them, which is why USE-1-A blocks.
 
-Notes that do not block: while a key is being created or a payment is running, Cancel is disabled but the close button looks active, so say what it does.
-
 Round 3 redraws KEY-1 and BIL-1 only. I viewed 127 of its 254 images, so that every size was seen once: light phone, dark tablet and dark desktop. I also read `accessibility-notes.md`. The French and Japanese drafts fit at 390 px, KEY-1-D and BIL-1-B are answered, and hiding the dialog while a payment continues is fine because the screen says so.
 
 Round 3 notes that do not block: a message that receives focus should not also be announced, or it is read twice. Say where the payment result appears once the dialog is hidden.
+
+Round 4 passes KEY-1 and BIL-1. I viewed 140 of the 280 images, so that every screen and size was seen once: dark phone, light tablet, light desktop and the four light 320 px screens. After 30 seconds without an answer, a new screen says the key may exist and leads to the key list. Focus moves to the new title when a payment result arrives, and stays put if the dialog was hidden.
+
+One note that does not block: on phones the main button is drawn above Cancel, but the notes put Cancel first in the reading order. Make the order in the code match what is drawn.
 
 #### Playground findings (PLY-1 to PLY-4)
 
