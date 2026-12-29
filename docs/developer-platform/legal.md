@@ -1,0 +1,325 @@
+# Terms, policy and legal requirements
+
+Requirements for the design threads, drawn from Runway's published terms and the main laws that touch these flows. Pages were read on December 29, 2026. Dates in brackets are each document's own "last updated" date.
+
+**This is research by Claude, not legal advice.** A lawyer has to approve anything that would ship. This project is an independent concept, so nothing here is Runway's position.
+
+How to read the labels:
+
+- **Published** is stated in a Runway or model provider document linked here.
+- **Law** is a legal rule, with a link to the source we read. Many of these are regulator pages or law firm summaries, not the statute.
+- **Proposed** is our design recommendation.
+- **Lawyer** means the answer changes the design and we can't settle it.
+
+Most pages were read through a tool that summarizes them, so check exact wording at the link before quoting it. Quotation marks here are used only for text the tool returned as an exact quote.
+
+## The ten that change designs
+
+1. Accept terms with an unticked checkbox and a button that says what it does. Never by closing the modal.
+2. Runway can suspend immediately and without notice. Warnings are our proposal, so never write copy that promises one.
+3. Moderated requests cost the same credits as successful ones. Say so before the first run and in the failure state.
+4. Under the standard terms Runway may train on inputs and outputs. Under Enterprise terms it may not. Never write "we don't train on your data" without checking the plan.
+5. Moving a creation from an Enterprise workspace into a standard developer project could change which of those rules applies. Warn first and let admins block it.
+6. Do not collect ID by default. Nothing we read requires a driver's license for a developer website.
+7. Gifts paid from purchased credits may be treated as gift cards. Once claimed, they must not expire.
+8. Every shared page needs a Report control that works without an account, and a process that can remove intimate imagery within 48 hours.
+9. Usage analytics should show metadata by default. Prompts and media are a separate permission.
+10. The concept site stays unindexed and carries a visible "independent concept" label.
+
+## Which terms apply
+
+| Customer | Governing terms | Training on content | Attribution |
+| --- | --- | --- | --- |
+| Individual, Pro, Team and self-serve API | [Terms of Use](https://runway.com/terms-of-use) [October 23, 2026] | Allowed. §4.4: "Inputs and Outputs may be used by the Company to train and improve its AI models". We found no opt-out on the page. | Apps shown to end users "must prominently display “Powered by Runway” and link to runway.com" (§1) |
+| Enterprise contract | [Enterprise Services Terms](https://runway.com/enterprise-terms) [June 1, 2026] | Not allowed. §5.2: "Runway may not use Customer Content as training data for the Services." | None found in these terms. The order form may differ. |
+
+Both sit alongside the [Usage Policy](https://runway.com/safety/usage-policy) [March 6, 2026] and the [Privacy Policy](https://runway.com/privacy-policy) [October 23, 2026]. No separate API terms document was found. The Terms of Use cover the API.
+
+**Conflict to route around:** the Terms say to link to runway.com, while the [attribution page](https://docs.dev.runwayml.com/usage/attribution) says Runwayml.com. Use runway.com, because the Terms are the contract.
+
+Other published rules the docs should state plainly:
+
+- The developer is responsible for everything done with their keys, and must not share them (§2.1).
+- The developer's own users must be bound by an enforceable end user agreement (§2.5).
+- Outputs may not be used to build or train competing products (§5(viii)).
+- Users must be at least 13, and under-18s need a parent or guardian's permission (§2.2).
+
+## 1. Terms acceptance
+
+Covers ACC-1, ACC-4 and PLY-2.
+
+**Law.** In [Godun v. JustAnswer](https://www.fenwick.com/insights/publications/ninth-circuit-reinforces-stricter-standards-for-online-user-agreements) (Ninth Circuit, April 15, 2025) terms were not enforceable. The notice was small, low in contrast or far from the button, and the button text didn't match the notice. There is no official checklist, and courts look at the whole screen.
+
+| ID | Requirement | Basis |
+| --- | --- | --- |
+| T1 | One unticked checkbox next to the primary button. The button is disabled, with the reason given in text, until it is ticked. | Law, Proposed |
+| T2 | The button repeats the checkbox's wording: "Agree and continue". Not "Get started" or "Generate". | Law |
+| T3 | Links to the Terms and Usage Policy are visibly links, in body-size text at normal contrast, beside the checkbox. The Privacy Policy is linked as information, not as something agreed to. | Law, Proposed |
+| T4 | Decline is a visible button. Declining keeps docs, prices and code samples open and keeps the draft prompt. | Proposed |
+| T5 | Closing the modal, pressing Escape or tapping outside counts as declining. | Proposed |
+| T6 | The summary states moderation cost, training, and responsibility for keys. It says the full documents control. | Proposed |
+| T7 | Record person, organization, document, version, time, language shown and method. Show this history under Organization, Policy. | Proposed |
+| T8 | Only an owner or admin accepts for an organization. Members see "Waiting for an admin" and still accept the Usage Policy themselves. | Proposed, Lawyer |
+| T9 | Changed terms show what changed, the effective date and a link to the earlier version. Changes to the arbitration clause need their own line, because the Terms allow 30 days to reject them (§16.11). | Published, Proposed |
+| T10 | Enterprise organizations never see the standard terms modal, because their contract governs. | Published, Proposed |
+| T11 | Translated modals say which language version controls. | Lawyer |
+
+Runway's Terms treat continued use as acceptance of a change. Asking again is stricter than Runway's own rule, and we recommend it.
+
+### Draft modal
+
+> **Before your first run**
+>
+> - **You pay for blocked requests.** If a request breaks the Usage Policy, it uses the same credits as a successful one.
+> - **Runway may use your content.** On this plan, inputs and outputs may be used to train and improve Runway's models.
+> - **You're responsible for your keys.** That includes anything other people make with them.
+>
+> This is a summary. The full documents apply.
+>
+> ☐ I agree to the Terms of Use and the Usage Policy, and I'm allowed to accept them for {organization}.
+>
+> [Agree and continue] [Not now]
+>
+> Privacy Policy
+
+For an individual account, end the checkbox sentence after "Usage Policy". The second bullet is only for organizations on the standard terms.
+
+## 2. Model rules
+
+Runway's [model list](https://docs.dev.runwayml.com/guides/models/) includes models from Google, ByteDance, Kling, OpenAI, ElevenLabs and others. It states no per-model restrictions. Runway's agreements with those providers aren't public, so the provider rules below show what kinds of rules exist. They don't prove which ones reach a Runway API customer.
+
+| Provider | Rule on its own service | Design consequence |
+| --- | --- | --- |
+| OpenAI | May require [organization or ID verification](https://help.openai.com/en/articles/10910291) for some models. Mobile driver's licenses and scans are not accepted. | A "verification required" state on the model |
+| Google | [Gemini API terms](https://ai.google.dev/gemini-api/terms) [April 28, 2026]: users must be 18 or older, and apps can't be directed at or likely used by under-18s. | An 18+ label and confirmation. Stricter than Runway's 13. |
+| ByteDance | [BytePlus rules](https://docs.byteplus.com/en/docs/ModelArk/BytePlus_Real_Person_Verification_H5_and_API_Usage_Rules) for real-person checks need explicit consent, with no pre-ticked boxes or bundling. [Venice](https://docs.venice.ai/guides/media/seedance-face-consent), a reseller, asks for three confirmations when it detects a face, and doesn't charge for the prompt to confirm. | A consent step when a real face is uploaded |
+| ElevenLabs | Has its own [use policy](https://elevenlabs.io/use-policy) [October 9, 2026], covering impersonation and minors. The full text wasn't readable. | A voice consent step for cloned voices |
+
+| ID | Requirement | Basis |
+| --- | --- | --- |
+| M1 | Each model page has a "Usage rules" block: provider, extra terms, age, face and voice rules, region. Empty fields read "No extra rules published", not "None". | Proposed |
+| M2 | Extra model terms are accepted once per organization for each version, in a separate step from the main terms. | Proposed, Lawyer |
+| M3 | Uploading a recognizable person asks: "This is me, or I have this person's permission". Ask per upload, since permission is about the person shown, not the model. | Published, Proposed |
+| M4 | Characters cannot use the face or voice of anyone under 18. State it in the uploader, before a file is chosen. | [Published](https://runway.com/safety/usage-policy) |
+| M5 | Consent never overrides a block. Don't offer "confirm and retry" on a policy rejection. | Proposed |
+| M6 | Enterprise admins can already turn third-party models on and off [one by one](https://help.runwayml.com/hc/en-us/articles/51248305153683-Enterprise-FAQ-Third-party-Models-in-Runway). Show "Turned off by your admin", not an error. | Published |
+
+## 3. "License collection depending on state"
+
+The brief can be read three ways. The question is with Andrew. Until he answers, build the first reading, off by default.
+
+| Reading | What we found | What it needs |
+| --- | --- | --- |
+| **ID or age check by location** (assumed) | The new [app store age laws](https://securityboulevard.com/2026/12/app-store-age-laws-what-changes-on-january-1-2027/) in Texas, Alabama, Utah, Louisiana and California apply to app stores, operating systems and app developers. That source reads California's as not reaching websites. None was described as making developers collect a driver's license. Some model providers do ask for ID. | A step that appears only when a rule triggers it |
+| **Business or tax documents by US state** | [About 20 states and DC](https://stripe.com/resources/more/software-sales-tax-for-saas-companies) tax software subscriptions, and some treat business use differently. Exempt buyers normally provide a certificate. Runway already says sales tax [may apply](https://docs.dev.runwayml.com/guides/pricing/). | A tax section in billing: address, business details, certificate upload, pending, accepted, expired |
+| **Model or commercial license** | Black Forest Labs sells a [commercial license](https://bfl.ai/legal/self-hosted-commercial-license-terms) for models that customers host themselves. Runway's API is hosted, and its Terms don't restrict commercial use of outputs. | Probably nothing beyond M2 |
+
+If an ID check is ever triggered:
+
+| ID | Requirement | Basis |
+| --- | --- | --- |
+| L1 | Say which rule requires it, which models it unlocks and what happens on refusal, before asking for anything. | Proposed |
+| L2 | Hand off to a specialist provider. Store the result, date and rule. Never store the image or license number. | Proposed |
+| L3 | Accept other government ID. Not everyone has a driver's license. | Proposed |
+| L4 | A selfie or face match needs its own written consent screen and a published deletion schedule. [Illinois](https://www.venable.com/insights/publications/2026/07/biometric-data-in-focus-what-businesses-need) lets individuals sue. Texas and Washington also require consent. | Law |
+| L5 | Block only the affected models. | Proposed |
+
+A lawyer should confirm the current state list before launch, because several of these laws start in 2027 or are in court.
+
+## 4. Disallowed requests, warnings and suspension
+
+Covers POL-1 to POL-3, and the policy emails.
+
+**What Runway publishes:**
+
+- Moderated requests return `FAILED` and [cost the same credits](https://docs.dev.runwayml.com/api-details/moderation/). Too many may lead to suspension. This answers the open question in the playground plan.
+- [Failure codes](https://docs.dev.runwayml.com/errors/task-failures/) beginning `SAFETY.INPUT` should not be retried or refunded. The last part of the code is for diagnosis and shouldn't be shown to end users. `THIRD_PARTY.UNAVAILABLE` and `INTERNAL` errors are not policy failures.
+- §14.2 lets Runway "immediately and without notice, suspend or terminate any Services provided to you".
+- Enterprise terms list specific grounds for suspension (§10.3). Suspending for overdue fees needs them to be undisputed, 30 or more days late, and at least 10 days' prior notice.
+- Child sexual abuse material is reported to NCMEC, and all associated accounts are suspended indefinitely.
+- Appeals go to [suspension@runwayml.com](https://runway.com/safety/account-suspensions), or through the help center for API accounts. If an appeal is denied, the plan is canceled with no refund and the account's assets are lost.
+
+**Law.** For EU users, [Article 17 of the Digital Services Act](https://www.springlex.eu/en/packages/dsa/dsa-regulation/article-17/) requires hosting services to give reasons when they restrict content or accounts. The reasons cover what was restricted, for how long, the facts, whether automation was used, the rule broken and how to challenge it. They are due by the time the restriction starts.
+
+### Proposed ladder
+
+| Step | Trigger | Console | Email |
+| --- | --- | --- | --- |
+| 1. Blocked request | One policy failure | Inline: the rule, the credits used, a link to the policy | No |
+| 2. Pattern notice | Repeated blocks. Threshold set by Runway, never shown | Project banner, with affected keys | Owner and admins |
+| 3. Model restricted | Continued blocks on one model | That model is off, others work | Owner and admins, with reasons |
+| 4. Suspended | Serious or continued violation | Full-page state: reasons, scope, appeal, billing | Owner and admins, with reasons |
+| 5. Appeal | The person disputes it | Received, needs information, upheld, reversed | At each change |
+
+| ID | Requirement | Basis |
+| --- | --- | --- |
+| E1 | Any step can be skipped. Copy never says "you will be warned first" or counts down strikes. | Published |
+| E2 | Severe harm, including anything involving children, goes straight to suspension. Use a short neutral notice with no detail about detection. | Published, Proposed |
+| E3 | Emails and banners name the rule, project, key name and time. They never include the prompt, the media, or the end user's details. | Proposed |
+| E4 | Notices have four parts: what happened, the rule, what is restricted, what to do. Say whether the decision was automated. | Law, Proposed |
+| E5 | Don't publish exact thresholds or the detector that fired. | Proposed |
+| E6 | Say "this request" or "requests from this key", not "you". The developer's end user may have written it. | Proposed |
+| E7 | Keep usage history, invoices, key disabling and the appeal available while suspended. Say what happens to autobilling. | Proposed, Lawyer |
+| E8 | Keep billing, limit and policy failures visually and verbally distinct. Only policy failures point to the Usage Policy. | Proposed |
+| E9 | Policy notices are service messages. Don't mix promotion into them, because the [subject and opening](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) help decide whether an email counts as marketing. | Law |
+
+### Draft copy
+
+**Blocked request, inline**
+
+> This request wasn't allowed. It appears to break the Usage Policy on {category}. It used {n} credits. Retrying the same request won't help.
+> [Read the policy] [Edit request]
+
+Use the category only if the API provides one that can be shown. Otherwise drop "on {category}".
+
+**Pattern notice, email**
+
+> Subject: Requests from {project} are being blocked
+>
+> Several requests from the key "{key name}" were blocked between {start} and {end} under the Usage Policy. Blocked requests use credits, and continued blocks can lead to suspension.
+>
+> Check what your app is sending, and add your own moderation before calling the API.
+>
+> [Review blocked requests] [Read the Usage Policy]
+
+**Suspension, email**
+
+> Subject: {organization} has been suspended
+>
+> We suspended {organization} on {date} for breaking the Usage Policy on {category}. API requests and the playground are off {until date / until further notice}. This decision was made {by automated systems / after review by a person}.
+>
+> You can still see usage, invoices and keys. If you think this is a mistake, you can appeal.
+>
+> [Appeal this decision]
+
+## 5. Free credits, gifts and rewards
+
+Covers P6, P7, PLY-5, PLY-8 and G10.
+
+**What Runway publishes:** app and API credits are [separate and never transfer](https://help.runwayml.com/hc/en-us/articles/15124877443219-How-do-credits-work). Fees are generally non-refundable (§8.5). Each user gets one promotional membership (§8.4). The app's [referral program](https://help.runwayml.com/hc/en-us/articles/45681304402707-How-do-I-use-referral-codes) gives both people 1,000 credits after two paid months. The Terms don't mention gifts or credit transfers, so gifting needs new terms.
+
+**Law.** A gift someone paid for may count as a gift card.
+
+- [Federal rules](https://www.consumerfinance.gov/rules-policy/regulations/1005/20/) stop the funds expiring for at least five years. They cover cards mainly for personal, family or household use, so a developer gift might fall outside them.
+- [California](https://www.morganlewis.com/pubs/2026/03/california-raises-gift-card-cash-out-threshold-to-15) generally bans expiry dates on gift certificates, including electronic ones. Balances under $15 must be redeemable for cash since April 1, 2026.
+- Promotional credits that nobody paid for are treated differently in both. Federal rules still need the front to say they are promotional and when they expire.
+
+At $0.01 a credit, the planned gifts of 500 and 1,000 credits are worth $5 and $10, which is under California's cash-out line.
+
+| ID | Requirement | Basis |
+| --- | --- | --- |
+| C1 | Keep three balances apart in data and in the interface: purchased, gifted, promotional. | Proposed |
+| C2 | Claimed gifts paid from purchased credits never expire and carry no fees. | Law |
+| C3 | Returning an unclaimed gift to the sender after 30 days is reasonable, if both people see the date. Nobody loses money. | Proposed, Lawyer |
+| C4 | Don't write "no cash value" or "cannot be cashed out" on purchased gifts. Write "Can't be exchanged for cash, except where the law requires it". | Law |
+| C5 | Free daily credits and rewards are promotional. Show "Promotional" and the expiry or reset time wherever the amount appears. | Law, Proposed |
+| C6 | Free and promotional credits can't be gifted, transferred or refunded. | Proposed |
+| C7 | Purchased credits are held when the gift is made. If the original payment is refunded or disputed, cancel the unclaimed gift. If claimed, recover from the sender, not the recipient. | Proposed, Lawyer |
+| C8 | The reward waits for the recipient's first purchase to clear, and has a monthly cap. The gift page tells the recipient that the sender may earn credits. | Proposed |
+| C9 | The sender shares the link themselves. If Runway emails the recipient, treat it as marketing, with an opt-out and postal address. A reward for sending can bring [CAN-SPAM](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) duties. | Law |
+| C10 | Runway's privacy policy asks people not to share someone's contact details without permission. Ask for a recipient's email only if there is no other way. | Published |
+| C11 | Turning on autobilling needs its own action, showing the threshold, amount, monthly cap and how to stop. Never a pre-ticked box at checkout. California asks for [express consent](https://www.cooley.com/news/insight/2025/2025-06-04-california-automatic-renewal-law-amendments-take-effect-on-july-1-2025) to consumer renewals. Whether it reaches top-ups or business buyers is unclear. | Law, Lawyer |
+
+**Fallback:** if a lawyer rejects purchased gifts, keep the same flow and have Runway fund the gift as promotional credit. Only the balance label and expiry line change.
+
+## 6. Sharing creations
+
+Covers PLY-7, P8 and P10.
+
+**Law.**
+
+- Under the [Take It Down Act](https://www.ftc.gov/business-guidance/resources/complying-take-it-down-act), covered platforms must remove non-consensual intimate images, including AI-made ones, and known copies within 48 hours of a valid request. The FTC has enforced this since May 19, 2026. A public gallery of user work makes coverage more likely.
+- [Copyright safe harbor](https://copyright.gov/512/) needs a registered agent, a takedown process and a repeat infringer policy.
+- The [EU AI Act, Article 50](https://usercentrics.com/knowledge-hub/eu-ai-act-high-risk-delay-article-50-transparency-consent/) has applied since August 2, 2026. Providers must mark generated media in machine-readable form, and people publishing deepfakes must say so. Older systems had until December 2, 2026 for marking.
+- [California's AI Transparency Act](https://www.mofo.com/resources/insights/261001-california-revamps-ai-transparency-requirements), as amended September 30, 2026, requires hidden provenance data in generated media. Duties for large platforms start January 1, 2027.
+
+| ID | Requirement | Basis |
+| --- | --- | --- |
+| S1 | Private by default. Link-only and public are separate choices, and link-only pages are `noindex`. | Proposed |
+| S2 | Publishing shows a preview of exactly what becomes visible: media, prompt, settings, name. Prompt and reference files are off by default. | Proposed |
+| S3 | Before publishing, the person confirms they have the rights to it and permission from anyone shown (§4.2). | Published |
+| S4 | The dialog says that turning a link off doesn't recall copies, and that Runway may keep content that was made public (§14.3). | Published |
+| S5 | Every shared page shows "Made with AI" and the model name. Downloads and OG images keep provenance data. | Law, Proposed |
+| S6 | Every shared page has Report, usable without an account, with separate paths for intimate images, copyright, and other violations. Runway already has a [report page](https://runway.com/report-content). | Law, Published |
+| S7 | Reporting ends with a reference number and what happens next. | Law, recommended by the FTC |
+| S8 | Removed pages show a neutral message with no thumbnail, name or reason. The OG image is replaced too. | Proposed |
+| S9 | The owner is told what was removed and how to appeal. For copyright, that includes a counter-notice. | Law |
+| S10 | Never generate an OG image from a creation that is under review or reported. | Proposed |
+
+**Importing creations (PLY-6).** Files from an Enterprise workspace are covered by the no-training rule. Imported into a standard developer project, they may fall under terms that allow training. Show this before import, require permission to export from the workspace, and let Enterprise admins turn it off. Whether the original terms follow the file is a question for a lawyer.
+
+## 7. Analytics and data retention
+
+Covers C4, C5, C8, USE-1 to USE-5, and docs page analytics.
+
+**What Runway publishes:** output links expire within [24 to 48 hours](https://docs.dev.runwayml.com/assets/outputs/). That is link expiry, not deletion. The privacy policy gives no fixed period for most data. Face scans and voiceprints are kept no longer than needed, and at most three years after the last interaction. [Request tags](https://docs.dev.runwayml.com/usage/request-tags/) must not hold end users' personal data, and can be queried for up to 90 days. Enterprise content can be exported for 30 days after termination (§10.4).
+
+| ID | Requirement | Basis |
+| --- | --- | --- |
+| D1 | Request lists show time, key name, model, status, duration, cost and tags. No prompts or thumbnails. | Proposed |
+| D2 | Opening prompt or media is a separate permission. For teams, log who opened it. | Proposed |
+| D3 | Show a retention label wherever content appears. Leave the period as `{n} days`, because Runway hasn't published one. | Published gap |
+| D4 | Treat "link expired", "deleted by you" and "removed by policy" as three different states. | Proposed |
+| D5 | The tag field warns against names, emails and customer IDs that identify a person. | Published |
+| D6 | Team views report by key and project first. A per-person view is limited to admins, and members can see that it exists. | Proposed, Lawyer |
+| D7 | Exports carry the same content permission as the screen. | Proposed |
+| D8 | Docs analytics count pages and actions. They don't capture playground prompts, search text containing keys, or page contents. | Proposed |
+| D9 | Provide a cookie choice and honor Global Privacy Control, as Runway [says it does](https://runway.com/privacy-policy). | Published |
+| D10 | A plan's training status appears in project settings: "May be used for training" or "Not used for training under your contract". | Published |
+
+## 8. Using Runway's brand in this project
+
+| Asset | What we found | Rule for this project |
+| --- | --- | --- |
+| Name | Say ["Runway"](https://runway.com/brand-guidelines), not "RunwayML" or "Runway AI". | Applies to all copy. Keep `runwayml` only in real URLs and package names. |
+| Wordmark | Minimum digital height 24 px, black or white only, never retyped or combined with the symbol. | Follow it. Use the symbol where 24 px won't fit. |
+| Font | Runway's site uses ABC Normal, as recorded in `docs/runway-reference.md`. The "ABC" prefix suggests Dinamo, though we couldn't confirm it. [Dinamo's license](https://abcdinamo.com/licenses) is tied to the customer's own domain, and bars sharing or converting files. Free trial fonts may be used to pitch design directions. | Never copy font files from Runway's site. Keep Geist, or use an official trial for static pitch images only. |
+| Icons | No public icon license found. The Terms bar copying parts of the Services except as stated (§1.3(f)). | Inspecting icons to match them is lower risk. Prefer Lucide equivalents. If exact icons are extracted, keep them in the private repo and out of any public site or downloadable file. |
+| Tokens | Measured colors, sizes and spacing. | Lower risk. Record them as observations, not copied stylesheets. |
+| Demo media | Runway's own videos and stills. | Prefer work generated for this project. Credit anything borrowed. |
+| Other companies' logos | Model providers and competitors. | Names in text only. |
+
+**Showing the concept in public (G13).** We agree with delivery's proposal:
+
+- Every page carries "Independent concept by Andrew Ulloa. Not affiliated with Runway." The Usage Policy bars misrepresenting affiliation.
+- Use `noindex`, and no domain that contains "runway".
+- No working sign-up, payment, ID upload or API key fields. A lookalike that collects any of these would resemble phishing.
+- Demonstrate search and AI optimization in the built pages and a written audit. Leave the live copy out of search.
+- Label example data as sample data, and mark features that Runway doesn't offer as proposed.
+
+**Existing work:** `docs/runway-reference.md` records Cutroom's sidebar wordmark at 65 × 15 px, below the 24 px minimum. It was left unchanged, as asked.
+
+## Answers to other threads
+
+| Assumption | Verdict |
+| --- | --- |
+| Terms accepted once per person and version | Works. Add organization acceptance by an owner or admin (T8). |
+| Model rules accepted once per organization | Works for provider terms. Permission for a real person's face or voice is asked per upload (M3). |
+| ID collected only where a rule requires it | Keep. |
+| Gifts only from purchased balance | Allowed as a design, but this is what triggers gift card rules. See C2 to C4. |
+| Gifts cannot be cashed out | Change the wording (C4). |
+| Unclaimed gifts return after 30 days | Keep, and show the date to both people (C3). |
+| Moderation cost "still to confirm" | Confirmed in Runway's docs: blocked requests cost credits. |
+
+## Questions for a lawyer
+
+1. Do gifted API credits count as gift cards when the buyer is a developer or a business?
+2. Which provider terms does Runway have to pass on to API customers, and does Google's 18+ rule apply through Runway?
+3. Can a member be bound by an admin's acceptance?
+4. Does Enterprise content keep its no-training protection after import into a standard project?
+5. Is Runway a "covered platform" once creations can be shared publicly?
+6. What must stay accessible to a suspended customer, and may autobilling continue?
+
+## Design review checklist
+
+Reviews of finished designs will check these:
+
+- [ ] Terms modal: T1 to T11, including declined, waiting for admin, changed terms, and keyboard dismissal
+- [ ] Playground: credit cost before running, blocked state, model rules, face and voice permission
+- [ ] Verification: reason first, alternatives, refusal path, nothing stored
+- [ ] Policy states: all five steps, plus appeal outcomes
+- [ ] Emails: no prompts or end user details, no promised warnings, no promotion in service messages
+- [ ] Gifts: three balances, dates, sender reward disclosed, cancelled and refunded states
+- [ ] Sharing: preview, rights confirmation, AI label, report, removed page
+- [ ] Console: content permission, retention labels, training status
+- [ ] Public site: independent label, `noindex`, no live data collection, font and icon sources
