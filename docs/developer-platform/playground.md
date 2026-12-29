@@ -232,7 +232,7 @@ The legal thread supplies the statements and signature wording. The form isn't f
 
 Wording: "Can't be exchanged for cash, except where the law requires it." Developers can't gift, because they can't spend the organization's money. Paying the reward at sign-up alone would let one person farm it with extra accounts. Runway's app referral program also [waits for both people to be on a paid plan](https://help.runwayml.com/hc/en-us/articles/45681304402707-How-do-I-use-referral-codes).
 
-States: ready to send, held, sent, claimed, cancelled before a claim, unclaimed and returned, already claimed, own gift, existing customer (gets the gift, but no reward is earned), reward pending, released, refund after gifting, monthly cap reached, and gifts turned off by an admin.
+States: ready to send, held, sent, claimed, cancelled before a claim, unclaimed and returned, already claimed, own gift, existing customer (gets the gift, but no reward is earned), reward pending, released, refund after gifting, sender's organization closed (the gift can still be claimed until its date, and no reward is paid), monthly cap reached, and gifts turned off by an admin.
 
 ### PLY-9 Report a shared creation
 
@@ -273,7 +273,7 @@ These come from the organization, not from one run. The playground uses the cons
 | Model restricted | Banner naming the model. It stays in the model picker, marked Restricted, and can't be chosen | Every other model | The restricted model appeal, in the console |
 | Project spend cap reached | Banner, and beside Run: "This project has reached its spend cap for the month", with the reset date | Runs paid from free credits, code, history, and other projects | Limits, in the console. Someone who can't change it sees who can |
 | Model retired | Before the date: a banner with the date and the suggested replacement. After it: the model leaves the picker | Old results open and play. Run again offers the replacement and shows its price. Nothing is swapped silently | The migration guide in the docs |
-| Terms changed | Banner before the date. After it: the terms open when someone presses Run | Existing keys and autobilling. Runs, new keys, purchases and gift claims pause for that person, or for everyone if nobody has accepted for the organization | The terms modal (PLY-2). Enterprise never sees this |
+| Terms changed | Banner before the date. After it: the terms open when someone presses Run | Existing keys, and autobilling unless the change affects prices or autobilling. Then autobilling pauses until an Owner or Admin accepts, and the banner says calls stop when the balance runs out. Runs, new keys, purchases and gift claims pause for that person, or for everyone if nobody has accepted for the organization | The terms modal (PLY-2). Enterprise never sees this |
 
 - **Suspension** is announced to screen readers at once. The others are announced politely.
 - **Spend cap:** free credits don't count toward it, because they aren't purchased. This is our proposal.
