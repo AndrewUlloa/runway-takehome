@@ -2,19 +2,19 @@
 
 Independent check of every flow for missing states, dead ends, contradictions between surfaces, and wrong facts about Runway. The reviewer does not draw or write the specs. Visual quality and accessibility are reviewed separately.
 
-Round 1, December 29, 2026. It covers written specs only. No screens, emails or code samples had been submitted.
+Round 1, December 29, 2026, with the first rechecks included. It covers written specs only. No screens, emails or code samples had been submitted.
 
 | Read | Version |
 | --- | --- |
-| Product plan, information architecture, flow map | `4af162e` |
-| Delivery plan | `e9409e7` |
+| Product plan, information architecture, flow map | `4af162e`, rechecked at `9d554bc` |
+| Delivery plan | `e9409e7`, rechecked at `2be0feb` |
 | Console spec | `fd37f3c` |
 | Playground spec | `fd0bdb3` |
-| Legal requirements | `9449efc` |
+| Legal requirements | `9449efc`, rechecked at `f220131` |
 
 ## Result
 
-**Specs: 12 of 55 flows pass, 43 fail. Designs: none reviewed yet.** The flow map covers the brief well. Most failures come from specs written in parallel that chose different rules, and from screens the console has not listed yet.
+**Specs: 14 of 62 flows pass, 48 fail. Designs: none reviewed yet.** Product and legal have fixed their parts of round 1, and product added seven flows. Most remaining failures wait on the console and playground specs, which have not changed yet.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -46,7 +46,25 @@ A spec pass only means the flow is ready to draw. It passes the full review when
 | R20 | Minor | Shared pages have two addresses | `/share/{id}` and `/playground/s/{id}` | Use product's | Playground |
 | R21 | Minor | Appeals are labeled Live | Runway documents appeals by email, from an address tied to the portal login. An appeal inside the console is Proposed | Relabel POL-3 as Partial | Product |
 | R22 | Minor | Exports have two releases | USE-1 includes export in R1. USE-5 is R3 | Keep CSV in R1 and large or scheduled exports in R3 | Product, delivery |
+| R24 | Major | Seven new flows have no release owner in the delivery plan | ACC-8, ACC-9, DOC-7, DOC-8, PLY-11, ENT-4 and ENT-5 are in the flow map at `9d554bc`, but not in the schedule at `2be0feb` | Schedule each one. ACC-8 is R2, while three R1 flows (PLY-2, PLY-5, BIL-4) can block a member, so move it to R1 or move those states later | Delivery, product |
 | R23 | Minor | The state matrix omits events that have emails | No row for project cap, key cap, webhook paused, outage, changed terms, overdue invoice or gift | Add the rows | Delivery |
+
+### Recheck status
+
+The findings above are kept as first reported. A finding closes only when every surface it names agrees.
+
+| Finding | Status | Still needed |
+| --- | --- | --- |
+| R8, R16, R17, R21, R22, R23 | Closed | |
+| R1 | Product fixed | Docs page, console and demo, when submitted |
+| R2, R14 | Product fixed. Free credits cover images and video | Playground |
+| R3 | Product and legal agree: model, then organization | Console |
+| R6 | Product and legal agree: once, before the first run or first key | Playground, and the key form in the console |
+| R7 | Legal and product fixed | Playground and console |
+| R9 | Product added ACC-8 | Console and emails |
+| R10, R13, R15 | Product published one set of levels, recipients and alert order | Console and emails |
+| R19 | Product proposes `402` for caps and an empty balance | Console |
+| R4, R5, R11, R12, R18, R20, R24 | Open | Owner's change |
 
 ## Flow results
 
@@ -54,21 +72,24 @@ A spec pass only means the flow is ready to draw. It passes the full review when
 
 | Flow | Spec | Open findings |
 | --- | --- | --- |
-| ACC-1 | Fail | R5, R6, R17 |
-| ACC-2 | Fail | R5, R16 |
+| ACC-1 | Fail | R5 |
+| ACC-2 | Fail | R5 |
 | ACC-3 | Fail | R4, R5 |
-| ACC-4 | Fail | R5, R15, R17 |
+| ACC-4 | Fail | R5, R15 |
 | ACC-5, ACC-6, ACC-7 | Fail | R5 |
+| ACC-8 | Fail | R9, R24 |
+| ACC-9 | Fail | R24 |
 | DOC-1 | Fail | R1, R18 |
 | DOC-2, DOC-3, DOC-4, DOC-5, DOC-6 | Pass | |
+| DOC-7, DOC-8 | Fail | R24 |
 | PLY-1 | Fail | R2, R14 |
-| PLY-2 | Fail | R6, R7, R9, R17 |
+| PLY-2 | Fail | R6, R7, R9 |
 | PLY-3 | Fail | R7 |
 | PLY-4 | Fail | R18 |
-| PLY-5 | Fail | R2, R8, R9, R17 |
-| PLY-6, PLY-9, PLY-10 | Pass | |
-| PLY-7 | Fail | R16, R20 |
-| PLY-8 | Fail | R8 |
+| PLY-5 | Fail | R2, R9 |
+| PLY-6, PLY-8, PLY-9, PLY-10 | Pass | |
+| PLY-7 | Pass | R20 |
+| PLY-11 | Fail | R24 |
 | PRJ-1, PRJ-3 | Fail | R5 |
 | PRJ-2 | Fail | R5, R10, R19 |
 | KEY-1 | Fail | R1, R6 |
@@ -78,24 +99,25 @@ A spec pass only means the flow is ready to draw. It passes the full review when
 | KEY-5 | Pass | |
 | KEY-6 | Fail | R5 |
 | KEY-7 | Fail | R4, R10, R19 |
-| USE-1 | Pass | R22 |
+| USE-1 | Pass | |
 | USE-2 | Pass | |
 | USE-3, USE-4, USE-5 | Fail | R5 |
 | LIM-1 | Fail | R10 |
 | LIM-2 | Pass | |
 | LIM-3 | Fail | R9 |
 | BIL-1, BIL-2, BIL-5 | Fail | R5 |
-| BIL-3 | Fail | R17 |
-| BIL-4 | Fail | R9, R13, R17 |
+| BIL-3 | Fail | R15 |
+| BIL-4 | Fail | R9, R10, R13, R15 |
 | POL-1 | Fail | R7 |
 | POL-2 | Fail | R3, R13 |
-| POL-3 | Fail | R4, R5, R21 |
-| ENT-1, ENT-2 | Fail | R5 |
-| ENT-3 | Fail | R5, R17 |
-| INT-1 | Fail | R5, R15 |
-| INT-2, INT-3 | Fail | R5, R15 |
+| POL-3 | Fail | R4, R5 |
+| ENT-1, ENT-2, ENT-3 | Fail | R5 |
+| ENT-4, ENT-5 | Fail | R24 |
+| INT-1, INT-2, INT-3 | Fail | R5, R15 |
 
 ## Walk by customer
+
+As first walked in round 1. It will be walked again when the console and playground specs change.
 
 | Customer | Where the walk stops |
 | --- | --- |
@@ -106,9 +128,9 @@ A spec pass only means the flow is ready to draw. It passes the full review when
 
 ## Coverage of the brief
 
-I listed the requirements from Andrew's messages before opening the delivery plan. Every one has an owner and a release there. One has an owner but nothing to look at: analytics for each docs page (D10), which has no flow or screen (R16).
+I listed the requirements from Andrew's messages before opening the delivery plan. Every one has an owner and a release there. One has an owner but nothing to look at: analytics for each docs page (D10), which had no flow or screen (R16). Product has since added DOC-8.
 
-The flow map and the delivery schedule match: 55 flows, each scheduled once, in the same release.
+In round 1 the flow map and delivery schedule matched, with 55 flows each scheduled once. Seven flows added since then are not scheduled yet (R24).
 
 ## Facts checked
 
