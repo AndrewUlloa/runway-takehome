@@ -37,6 +37,13 @@ Both sit alongside the [Usage Policy](https://runway.com/safety/usage-policy) [M
 
 **Conflict to route around:** the Terms say to link to runway.com, while the [attribution page](https://docs.dev.runwayml.com/usage/attribution) says Runwayml.com. Use runway.com, because the Terms are the contract.
 
+Enterprise facts that shape screens, from the Enterprise Services Terms:
+
+- Contracts renew for one-year terms unless either side gives written notice at least 60 days before the order expires, or the order says otherwise (§10.1). Show that notice date, not only the renewal date.
+- Usage limits come from the order (§2.1). The terms don't mention overage, so whether calls stop or are billed past the commitment is a contract question. Label either behavior as an example.
+- Overdue balances may carry a finance charge of 1.5% a month (§4.1). Suspension for non-payment needs an undisputed fee 30 or more days overdue, and at least 10 days' prior notice (§10.3).
+- Runway may also update these terms by posting them, and continued use counts as acceptance. Changes don't always arrive as a contract amendment.
+
 Other published rules the docs should state plainly:
 
 - The developer is responsible for everything done with their keys, and must not share them (§2.1).
@@ -63,6 +70,7 @@ Covers ACC-1, ACC-4 and PLY-2.
 | T9 | Changed terms show what changed, the effective date and a link to the earlier version. Changes to the arbitration clause need their own line, because the Terms allow 30 days to reject them (§16.11). | Published, Proposed |
 | T10 | Enterprise organizations never see the standard terms modal, because their contract governs. | Published, Proposed |
 | T11 | Translated modals say which language version controls. | Lawyer |
+| T12 | Ask once per version, before the first run or first key, whichever comes first. Sign-up only links to the terms. | Proposed, agreed with product |
 
 Runway's Terms treat continued use as acceptance of a change. Asking again is stricter than Runway's own rule, and we recommend it.
 
@@ -154,7 +162,7 @@ Covers POL-1 to POL-3, and the policy emails.
 | 4. Suspended | Serious or continued violation | Full-page state: reasons, scope, appeal, billing | Owner and admins, with reasons |
 | 5. Appeal | The person disputes it | Received, needs information, upheld, reversed | At each change |
 
-**Scope of each step.** Restrict the model, then suspend the organization. Runway's docs describe suspension of the account, not of a key or project. Restricting only a key is easy to get around by creating another. The key and tag that caused the blocks are shown as evidence, with a "Disable this key" action the customer can choose. This is our proposal, and product owns the final ladder.
+**Scope of each step.** Restrict the model, then suspend the organization. Runway's docs describe suspension of the account, not of a key or project. Restricting only a key is easy to get around by creating another. The key and tag that caused the blocks are shown as evidence, with a "Disable this key" action the customer can choose. This is our proposal, and product has confirmed it as final.
 
 | ID | Requirement | Basis |
 | --- | --- | --- |
@@ -277,6 +285,7 @@ At $0.01 a credit, the planned gifts of 500 and 1,000 credits are worth $5 and $
 | C9 | The sender shares the link themselves. If Runway emails the recipient, treat it as marketing, with an opt-out and postal address. A reward for sending can bring [CAN-SPAM](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) duties. | Law |
 | C10 | Runway's privacy policy asks people not to share someone's contact details without permission. Ask for a recipient's email only if there is no other way. | Published |
 | C11 | Turning on autobilling needs its own action, showing the threshold, amount, monthly cap and how to stop. Never a pre-ticked box at checkout. California asks for [express consent](https://www.cooley.com/news/insight/2025/2025-06-04-california-automatic-renewal-law-amendments-take-effect-on-july-1-2025) to consumer renewals. Whether it reaches top-ups or business buyers is unclear. | Law, Lawyer |
+| C12 | Reward credits may expire, because nobody paid for them. Show "Promotional" and the exact expiry date at the offer, on the balance and in the email. The 12 months in the product plan is an example. | Law, Proposed |
 
 **Fallback:** if a lawyer rejects purchased gifts, keep the same flow and have Runway fund the gift as promotional credit. Only the balance label and expiry line change.
 
@@ -375,7 +384,7 @@ Covers C4, C5, C8, USE-1 to USE-5, and docs page analytics.
 
 Reviews of finished designs will check these:
 
-- [ ] Terms modal: T1 to T11, including declined, waiting for admin, changed terms, and keyboard dismissal
+- [ ] Terms modal: T1 to T12, including declined, waiting for admin, changed terms, and keyboard dismissal
 - [ ] Playground: credit cost before running, blocked state, model rules, face and voice permission
 - [ ] Verification: reason first, alternatives, refusal path, nothing stored
 - [ ] Policy states: all five steps, plus appeal outcomes
