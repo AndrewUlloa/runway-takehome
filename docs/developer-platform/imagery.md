@@ -91,6 +91,8 @@ Rendering needs Playwright with Chromium, and ffmpeg for loops. To add a page, a
 
 No image model is involved, so new art uses no credits. The images are build output, so they are not committed. The latest set is in the project files under `developer-platform/cards/`.
 
+The project folder adds Content Credentials (C2PA) to image copies. The pixels do not change.
+
 A page without a translated title uses the English image.
 
 ## Shared creations and gifts
@@ -114,7 +116,7 @@ A page without a translated title uses the English image.
 
 ## Loops
 
-Five seconds, 24 frames per second, no sound, ending where it starts. Only the light moves. Text stays still.
+Five seconds, 24 frames per second, no sound, ending where it starts. The light and form drift slowly. Text stays still.
 
 - The still must work alone. We have not verified which apps play `og:video` in a link preview, so treat the loop as an extra.
 - On our own pages, show the still by default for people who prefer reduced motion. A loop that keeps playing beside other content needs a pause control.
