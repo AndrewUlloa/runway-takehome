@@ -148,9 +148,10 @@ The [Components page](https://app.paper.design/file/01MB1TDEFF08Y0Z3KSX42XX553/P
 | DropdownMenuContent | `CaE` | `heading`, `presentation` (popover, touch, sheet), `children` |
 | CodePanel | `CaF` | `code`, `language`, `languages`, `title`, `tag`, `numbers`, `highlight`, `copy`, `labels`, `focusedTab`, `moreOpen`, `compact`, `columns`, `footer` |
 | Wordmark | `CaG` | `height`, `product` (none, dev) |
-| Sidebar | `CaH` | `tree`, `current`, `focused`, `hovered`, `touch`, `width` |
-| SiteHeader | `CaI` | `size`, `current`, `signedIn`, `menuOpen`, `language`, `labels`, `shortcut`, `focused`, `actions` |
+| Sidebar | `CaH` | `tree`, `current`, `focused`, `hovered`, `touch`, `menu`, `width`. In `tree`, `#name` adds an icon |
+| SiteHeader | `CaI` | `size`, `current`, `signedIn`, `menu` (closed, opening, open), `language`, `labels`, `shortcut`, `focused`, `actions` |
 | Shell | `CaJ` | `size`, `section`, `tree`, `current`, `layout` (page, screen, workspace), `scroll`, `end`, `height`, `sidebar`, `actions`, `children`, `aside`, `bar`, `footer` |
+| SiteMenu | `CaR` | `size`, `state` (opening, open), `signedIn`, `section`, `links`, `current`, `tree`, `scroll`, `language`, `themeChoice`, `action`, `actionVariant`, `focused`. See [Site menu](#site-menu) |
 | ShellExample | `CaK` | `size`, `layout` (screen, page), `scroll`, `end`, `currentHeading`. A sample page for checking `Shell`. Don't copy it |
 | SelectItem | `CaL` | `label`, `detail`, `selected`, `highlighted`, `focused`, `disabled`, `touch`. Also used for combobox rows |
 | PopoverContent | `CaM` | `title`, `description`, `width`, `presentation` (popover, sheet), `children`, `footer` |
@@ -214,6 +215,21 @@ In code, write variants with `cva` and merge classes with `cn`. Selects, menus a
 
 The DS-4 boards show every open state at 1440, and a select and a combobox sheet at 390, in dark and light.
 
+### Site menu
+
+Below 1024, the header's menu button opens one full-screen menu. Docs, console and playground all use `SiteMenu`, each with its own page list.
+
+- **Button:** two bars, 14 wide, 1.5 thick and 7 apart, in a 44 pixel target. They turn into a cross in the same place, over 200 ms.
+- **Panel:** it fills the screen below the header, which stays in view. It starts 56 from the top on phones and 72 on tablets. There is no scrim, because nothing shows behind it.
+- **Top links:** phones list every site link. Tablets list only the ones the header leaves out.
+- **Page list:** every section is open, under an uppercase 11 pixel heading with 20 above and 6 below. Rows are 44 high with radius 10. Rows with subpages have a chevron. The current row has a fill and a 1 pixel strong border, with no bar on the left.
+- **Foot:** it stays in view, with the theme, the language, Log in and the main button. It takes two rows on phones and one on tablets. The main button is Get an API key, or Console when signed in. Set `action` when a product needs another one.
+- **Edges:** a 24 pixel fade shows when there is more to scroll to.
+- **Motion:** it opens over 250 ms from 90% opacity, 20 higher and with a 4 pixel blur, using `cubic-bezier(.25, .46, .45, .94)`. It closes over 250 ms to 0% opacity and 20 higher, using `cubic-bezier(.55, .085, .68, .53)`. Reduced motion uses a 150 ms fade.
+- **Behavior:** the page behind doesn't scroll. The list opens with the current row in the middle. Focus moves into the menu and Tab stays inside it, header included. Escape, picking a link or pressing the button again closes it, and focus returns to the button.
+
+In Paper, pass your list as `tree` and your top links as `links`. The DS-5 boards show it open at 390 and 768 in dark and light, halfway through opening, and with the console's list.
+
 ### Phone boards
 
 Draw the page only, with no status bar or browser bar. These are websites, so the phone draws those itself, and the boards can then be compared with the built pages at the same size.
@@ -240,7 +256,7 @@ In the built version, name each icon button for what it does, such as "Copy key 
 
 ## Behavior
 
-- **Layout:** the main changes are at 640, 768 and 1024. Below 768, side navigation becomes a drawer.
+- **Layout:** the main changes are at 640, 768 and 1024. Below 768, side navigation moves into the [site menu](#site-menu).
 - **Touch:** put hover styles inside `@media (hover: hover)`. Actions shown on hover must stay visible on touch screens. Give touch controls a 44 pixel target, even when the visible control is smaller. See [Touch sizes](#touch-sizes).
 - **Reduced motion:** the duration tokens drop to zero automatically. Animations that don't use those tokens need their own rule.
 - **Copy:** every copy button uses the same pop layout animation. See [Copy buttons](#copy-buttons).
