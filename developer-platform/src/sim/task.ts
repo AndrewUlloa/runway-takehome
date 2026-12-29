@@ -2,7 +2,7 @@
 // survives a reload and tests don't need to wait.
 // Statuses and failure codes follow https://docs.dev.runwayml.com/errors/task-failures.md
 
-import { creditCost, type GenerationRequest } from "./request";
+import { creditCost, type Draft } from "./request";
 
 export type TaskStatus =
   | "PENDING"
@@ -43,11 +43,14 @@ const RUNNING_MS: Record<Scenario, number> = {
   internal: 4000,
 };
 
+/** Trial credits work only in the playground. API calls need paid credits. */
+export type CreditSource = "trial" | "paid";
+
 export interface Run {
   id: string;
-  request: GenerationRequest;
-  clipSeconds: number;
+  draft: Draft;
   scenario: Scenario;
+  source: CreditSource;
   createdAt: number;
   cancelledAt: number | null;
 }
@@ -64,16 +67,20 @@ export interface Task {
   failureCode?: string;
 }
 
+export interface NewRun {
+  draft: Draft;
+  source: CreditSource;
+  scenario?: Scenario;
+}
+
 export function startRun(
-  request: GenerationRequest,
-  clipSeconds: number,
-  scenario: Scenario = "success",
+  { draft, source, scenario = "success" }: NewRun,
   now = Date.now(),
 ): Run {
   return {
     id: crypto.randomUUID(),
-    request,
-    clipSeconds,
+    draft,
+    source,
     scenario,
     createdAt: now,
     cancelledAt: null,
@@ -85,7 +92,7 @@ export function readTask(run: Run, now = Date.now()): Task {
     PENDING_MS + (run.scenario === "throttled" ? THROTTLED_MS : 0);
   const endsAt = runningAt + RUNNING_MS[run.scenario];
   const at = Math.max(0, (run.cancelledAt ?? now) - run.createdAt);
-  const cost = creditCost(run.clipSeconds);
+  const cost = creditCost(run.draft);
   const base = {
     id: run.id,
     progress: Math.min(

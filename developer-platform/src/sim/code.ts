@@ -1,9 +1,16 @@
 // Turns a request into code that would work against the real API.
 // Only Node and Python have official Runway SDKs. Go is a plain HTTP example.
+// CLI flags follow the @runwayml/cli 0.1.1 readme.
 
-import { API_BASE_URL, API_VERSION, type GenerationRequest } from "./request";
+import {
+  API_BASE_URL,
+  API_VERSION,
+  type GenerationRequest,
+  MODELS,
+} from "./request";
 
 export const LANGUAGES = [
+  { id: "cli", label: "CLI", sdk: false },
   { id: "node", label: "Node", sdk: true },
   { id: "python", label: "Python", sdk: true },
   { id: "curl", label: "cURL", sdk: false },
@@ -20,27 +27,46 @@ const quote = (value: string) =>
     char === "\u2028" ? "\\u2028" : "\\u2029",
   );
 
-/** One line per field, leaving out a seed that wasn't set. */
+const FIELD_ORDER = ["model", "videoUri", "promptText", "ratio", "seed"];
+
+/** The fields that are set, in a fixed order, as name and value pairs. */
+const entries = (request: GenerationRequest): [string, string | number][] =>
+  Object.entries(request)
+    .filter(([, value]) => value !== undefined)
+    .sort(([a], [b]) => FIELD_ORDER.indexOf(a) - FIELD_ORDER.indexOf(b));
+
 const fields = (
   request: GenerationRequest,
-  line: (name: keyof GenerationRequest, value: string) => string,
+  line: (name: string, value: string) => string,
 ) =>
-  (["model", "videoUri", "promptText", "seed"] as const)
-    .filter((name) => request[name] !== undefined)
-    .map((name) => {
-      const value = request[name];
-      return line(name, typeof value === "string" ? quote(value) : `${value}`);
-    });
+  entries(request).map(([name, value]) =>
+    line(name, typeof value === "string" ? quote(value) : `${value}`),
+  );
 
-const PYTHON_NAMES = {
-  model: "model",
-  videoUri: "video_uri",
-  promptText: "prompt_text",
-  seed: "seed",
-};
+const split = (name: string, separator: string) =>
+  name.replace(/[A-Z]/g, (letter) => `${separator}${letter.toLowerCase()}`);
+
+/** text_to_image */
+const endpoint = (request: GenerationRequest) => MODELS[request.model].endpoint;
+
+/** textToImage */
+const nodeMethod = (request: GenerationRequest) =>
+  endpoint(request).replace(/_(\w)/g, (_, letter) => letter.toUpperCase());
 
 const jsonBody = (request: GenerationRequest) =>
   `{\n${fields(request, (name, value) => `    "${name}": ${value}`).join(",\n")}\n  }`;
+
+const shellQuote = (value: string) => `'${value.replaceAll("'", "'\\''")}'`;
+
+const cli = (r: GenerationRequest) =>
+  [
+    `runway generate ${endpoint(r).replaceAll("_", "-")}`,
+    ...entries(r).map(
+      ([name, value]) =>
+        `--${split(name, "-")} ${typeof value === "string" && name !== "model" ? shellQuote(value) : value}`,
+    ),
+    `-o output.${r.model === "gen4_image" ? "png" : "mp4"}\n`,
+  ].join(" \\\n  ");
 
 const node = (
   r: GenerationRequest,
@@ -50,7 +76,7 @@ const node = (
 const client = new RunwayML();
 
 try {
-  const task = await client.videoToVideo
+  const task = await client.${nodeMethod(r)}
     .create({
 ${fields(r, (name, value) => `      ${name}: ${value},`).join("\n")}
     })
@@ -73,8 +99,8 @@ const python = (
 client = RunwayML()
 
 try:
-    task = client.video_to_video.create(
-${fields(r, (name, value) => `        ${PYTHON_NAMES[name]}=${value},`).join("\n")}
+    task = client.${endpoint(r)}.create(
+${fields(r, (name, value) => `        ${split(name, "_")}=${value},`).join("\n")}
     ).wait_for_task_output()
     print(task)
 except TaskFailedError as error:
@@ -83,11 +109,11 @@ except TaskFailedError as error:
 
 const curl = (
   r: GenerationRequest,
-) => `curl -X POST ${API_BASE_URL}/v1/video_to_video \\
+) => `curl -X POST ${API_BASE_URL}/v1/${endpoint(r)} \\
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \\
   -H "X-Runway-Version: ${API_VERSION}" \\
   -H "Content-Type: application/json" \\
-  -d '${jsonBody(r).replaceAll("'", "'\\''")}'
+  -d ${shellQuote(jsonBody(r))}
 `;
 
 const go = (r: GenerationRequest) => `package main
@@ -109,7 +135,7 @@ ${fields(r, (name, value) => `\t\t${`"${name}":`.padEnd(13)} ${value},`).join("\
 		panic(err)
 	}
 
-	req, err := http.NewRequest("POST", "${API_BASE_URL}/v1/video_to_video", strings.NewReader(string(body)))
+	req, err := http.NewRequest("POST", "${API_BASE_URL}/v1/${endpoint(r)}", strings.NewReader(string(body)))
 	if err != nil {
 		panic(err)
 	}
@@ -133,6 +159,7 @@ ${fields(r, (name, value) => `\t\t${`"${name}":`.padEnd(13)} ${value},`).join("\
 `;
 
 const GENERATORS: Record<Language, (request: GenerationRequest) => string> = {
+  cli,
   node,
   python,
   curl,

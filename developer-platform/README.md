@@ -22,19 +22,24 @@ Everything. The demo never calls Runway, spends credits or asks for a real key.
 
 | File | What it does |
 | --- | --- |
-| `src/sim/request.ts` | The `aleph2` video edit rules and price, from Runway's public docs and SDK types |
+| `src/sim/request.ts` | Rules and prices for `gen4_image` and `aleph2`, from Runway's public docs and SDK types |
+| `src/sim/presets.ts` | The playground's starting points. Swap a model, prompt or clip here |
 | `src/sim/keys.ts` | Sample keys starting with `key_demo_`. The secret is returned once and never saved |
 | `src/sim/task.ts` | Task states worked out from the clock: success, throttled, blocked prompt and internal error |
-| `src/sim/code.ts` | The same request as Node, Python, cURL and Go. Only Node and Python have official SDKs |
+| `src/sim/code.ts` | The same request for the Runway CLI, Node, Python, cURL and Go. Only Node and Python have official SDKs |
 | `src/sim/store.ts` | Keys, runs, terms and balance, kept in this browser |
 
-A blocked prompt uses credits, as Runway documents. An internal error returns them. The 100 trial credits are a proposal, not a Runway offer. A 3 second clip costs 84 of them.
+A blocked prompt uses credits, as Runway documents. An internal error returns them. The 100 trial credits are a proposal, not a Runway offer. The image costs 5 and the 3 second edit costs 84. Trial credits work only in the playground, so an API call needs a simulated purchase first, as it would on Runway.
 
 ## Rules for every page
 
 - Use `src/layouts/Base.astro`. It adds the independent concept label, `noindex` and the skip link.
 - Never add a field that accepts a real key, payment, ID or account details.
 - Don't publish the demo to a public URL without Andrew's approval, or use a domain containing "runway".
+
+## Base components
+
+[localhost:4321/components](http://localhost:4321/components) shows the shared buttons, fields, alerts, modal and code samples. Styles are in `src/styles/components.css`.
 
 ## Tokens
 

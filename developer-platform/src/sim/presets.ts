@@ -1,0 +1,38 @@
+// Starting points for the playground. The first one opens by default.
+
+import type { Draft } from "./request";
+
+export interface Preset {
+  id: string;
+  title: string;
+  draft: Draft;
+}
+
+export const PRESETS: readonly Preset[] = [
+  {
+    id: "hay-truck",
+    title: "Generate an image",
+    draft: {
+      clipSeconds: null,
+      request: {
+        model: "gen4_image",
+        promptText:
+          "A small white truck carrying tall, loosely stacked hay bales, parked in an empty, rain-soaked lot below misty mountains. Overcast light.",
+        ratio: "1280:720",
+      },
+    },
+  },
+  {
+    id: "replace-truck",
+    title: "Edit a video",
+    draft: {
+      clipSeconds: 3,
+      request: {
+        model: "aleph2",
+        videoUri: "https://example.com/lot-take-2.mp4",
+        promptText:
+          "Replace the overgrown truck with a clean white one carrying tall, loosely stacked hay bales. Keep the camera move and the overcast light.",
+      },
+    },
+  },
+];
