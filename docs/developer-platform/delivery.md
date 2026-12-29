@@ -261,6 +261,10 @@ These are not in the brief, but the job posting asks for them or Runway's curren
 | G21 | Screens that the emails open but nobody has drawn | Emails lead to an appeal for a restricted model (POL-3), terms for a member (ACC-8, PLY-2), an appeal for a removed creation (a POL-3 state), a second review of a report (PLY-9) and a counter-notice (PLY-7). Product added the missing ones to the flow map at `f4dae8a`, with no new flows. The screens are still to be drawn | API console for the restricted model appeal and ACC-8, playground for the rest | R2 for the restricted model appeal, R3 for the others |
 | G22 | The playground spec had no account-level states | The state matrix needs a playground answer for a suspended organization, a restricted model, an outage, a retired model, a project spend cap and changed terms. The spec covers all six since PR 14 (`0f4b7e4`). The screens are still to be drawn. Product settled the open rule at `12a3e85`: runs paid from free credits don't count toward a project's spend cap, but do count toward the daily generation limit | Playground | R2 |
 
+### Links to later releases
+
+A screen never links to a flow from a later release (T18, T27). In R1, Rotate, Change cap and autobilling are hidden, and so are Performance, Webhooks, Limits and Project settings in the console's side navigation. Each one appears with its flow in R2. Model Routers stays out until product gives it a flow and a release.
+
 ### Coverage check, December 29, 2026
 
 Checked against each thread's file on its branch, not against the screens.
