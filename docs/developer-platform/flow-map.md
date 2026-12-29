@@ -118,7 +118,7 @@ Gaps in Runway's public docs, plus places where two parts of the brief conflict.
 | 1 | The autobilling and error pages we read don't say what a call returns when credits run out | Give it a distinct error, a docs page and a console alert. Until confirmed, mark the response as an assumption | BIL-4 |
 | 2 | `429` covers both too many requests and a reached limit, but the fixes differ | The console and docs name which limit was reached and when it frees up | LIM-1 |
 | 3 | The docs mention suspension but no warning | Add the steps in POL-2 | POL-2 |
-| 4 | Refused requests are charged, and people find out afterwards | Say so before the first run and on every refusal | PLY-3, POL-1 |
+| 4 | Refused requests can be charged, and Runway's own pages differ on when a refusal is refunded | Confirm one rule. State it before the first run, and show charged or refunded on every refusal | PLY-3, POL-1 |
 | 5 | Removing a person leaves their keys working | Review keys as part of removal | KEY-6 |
 | 6 | A billing admin can raise their own role, and invitations default to Admin | Change both. See the permission matrix | ACC-3 |
 | 7 | A disabled key stops at once, with no documented rotation | Allow an overlap where both keys work | KEY-3 |
