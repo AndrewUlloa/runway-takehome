@@ -58,7 +58,7 @@ Everything here is built and tested, but the preview stays hidden. `HIDDEN` in `
 
 ### Cloudflare agent readiness
 
-Compared on 29 December 2026 with [Cloudflare's checks](https://blog.cloudflare.com/agent-readiness/) and [its scanner's guide](https://isitagentready.com/llms-full.txt). The scanner itself has not run, because the preview is behind a login.
+Compared on 29 December 2026 with [Cloudflare's checks](https://blog.cloudflare.com/agent-readiness/) and [its scanner's guide](https://isitagentready.com/llms-full.txt). The scanner itself has not run.
 
 | Check | State |
 | --- | --- |
@@ -70,7 +70,7 @@ Compared on 29 December 2026 with [Cloudflare's checks](https://blog.cloudflare.
 | MCP server card, WebMCP | Not built. The demo has no MCP server or tools |
 | Sign-in discovery, bot identity, commerce | Not needed for docs |
 
-**To launch:** set `HIDDEN` to `false`, remove `X-Robots-Tag` from `vercel.json`, change `SITE` and `site` in `astro.config.mjs` to the final address, and turn off the Vercel login. Then run the scanner. Allowing AI training is a choice for Runway's legal team.
+**To launch:** set `HIDDEN` to `false`, remove `X-Robots-Tag` from `vercel.json`, and change `SITE` and `site` in `astro.config.mjs` to the final address. Then run the scanner. Allowing AI training is a choice for Runway's legal team.
 
 ## Rules for every page
 
