@@ -118,7 +118,7 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 
 | Flow or surface | Files checked | 390 | 768 | 1440 | Open findings |
 | --- | --- | --- | --- | --- | --- |
-| DOC-1 | 18 redrawn files, 29 December 2026: default, scrolled and end, at three sizes in both themes | **Fail** | **Fail** | Pass | Re-check findings 1 and 2 at 768, and 3 at 390 and 768. Padding finding 1 |
+| DOC-1 to DOC-7 | 325 files, dark and light, 29 December 2026: 12 page types at rest, in the middle and at the end, and every open menu and state | **Fail** | Pass | **Fail** | Docs site findings 2 and 3 (390) and 1 (1440). Everything else passes |
 | KEY-1 | Third export, dark and light, 29 December 2026 | **Fail** | **Fail** | Pass | Third export findings 1 (390) and 3 (390 and 768) |
 | ACC-1 | 33 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | Pass | Pass | V18 at 390: the sign up form scrolls, and no scrolled images were supplied |
 | ACC-2 | 30 files a theme, redrawn, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
@@ -142,7 +142,7 @@ Andrew found less space above and below than at the sides of the sticky "On this
 | Demo, Copy to Copied | Pass. The gap is at least 8 px at every size, and the label beside it stays still |
 | Demo, dialogs, sheets, notes, fields and menus | Pass |
 | Console, KEY-1 and BIL-1 | Pass. Sheets are 16 px, with 32 px at the bottom edge. Dialogs are 20 px. The Copied button keeps 8 px and moves nothing |
-| Docs, DOC-1 | Finding 1. Code blocks, the note and the result card pass |
+| Docs, DOC-1 | Finding 1, since fixed. Code blocks, the note and the result card pass |
 | Playground, PLY-1 and PLY-2 | Finding 2. Fields, the phone action bar, the terms box and the file card pass |
 | Design system boards | Pass |
 
@@ -224,6 +224,24 @@ Both were fixed and pass in both themes at 22:48. The date examples also have ca
 The rule is settled in `design-system.md` under "Rounded shell". The console uses the shared shell with its own side navigation, log in and sign up use it without side navigation, and only emails and share images are exempt. The first console exports were made before the rule, and the redrawn ones follow it.
 
 The docs shell, measured: 16 px corners and a 1 px border. At 1440 and 768 it starts at 72 with a 12 px gap on the right and bottom. At 390 it starts at 56, runs to both screen edges and is rounded at the top, and its bottom corners show at the end of the page.
+
+### Docs site, 29 December 2026
+
+All 325 files. Every dark page type was viewed in full at 390, 768 and 1440, and so were the open menus and most states. All 160 light files were viewed at contact sheet size.
+
+| # | Check | Finding | Expected |
+| --- | --- | --- | --- |
+| 1 | V21 | Code header from 816 up: "Runway CLI" moves 11 px left when Copy turns to Copied, and further for "Couldn't copy". The demo does the same by 13 px at 1024 and 1440 | The label stays still, for example with room reserved for the longest state, or the label beside the tabs |
+| 2 | V8 | `DOC-4-releases-email-error-390`: the error sits under the Subscribe button | Directly under the email field, 8 px below, with the button after it |
+| 3 | V12 | `DOC-5-quickstart-french-390`: "0,60 $" breaks before the dollar sign, which is alone on a line | A non-breaking space before the sign |
+
+What passes, measured: the sticky bar has 16 px on all four sides at 390 and 20 px at 768, on every page type checked. The bar is 44 px high. The rounded shell shows on every page and stays in place while scrolling. The site menu, search, language, code language, copy and "On this page" menus all use the shared set.
+
+Notes that do not block:
+
+- Docs home at 1440 and Releases at 390 end on a half pixel, because the 16:9 card pictures sit in a flexible column. Accepted, because the browser does the same.
+- Docs home and the model list have a line under "Was this page helpful?" with nothing below it. The line can go.
+- Gen-4 Aleph retires on 30 July 2026 in the docs and on 31 March 2027 in emails INT-2a to INT-2c. Runway's own changelog says it is already gone, so the emails need another model.
 
 ### DOC-1 re-check, 29 December 2026
 
