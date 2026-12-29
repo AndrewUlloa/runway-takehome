@@ -122,8 +122,8 @@ export function renderHtml(email, { locale, t, assets }) {
 
   const links = email.links
     .map(
-      (label) =>
-        `<a href="{link}" style="display:inline-block;padding:4px 24px 4px 0;color:${ON_BAR};text-decoration:underline">${html(label)}</a>`,
+      (label, i) =>
+        `<a href="{link}" style="display:inline-block;padding:4px ${i < email.links.length - 1 ? 24 : 0}px 4px 0;color:${ON_BAR};text-decoration:underline">${html(label)}</a>`,
     )
     .join("");
 
