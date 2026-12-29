@@ -80,7 +80,7 @@ Compared on 29 December 2026 with [Cloudflare's checks](https://blog.cloudflare.
 - Add every new page to `src/docs/pages.ts`, which feeds its link preview, Markdown and `llms.txt`.
 - Never add a field that accepts a real key, payment, ID or account details.
 - Short text: `text-wrap: pretty` when it aligns to the start, which is the default, and centered with `text-wrap: balance` for a note under a button. Links to a named document don't wrap.
-- Don't publish the demo to a public URL without Andrew's approval, or use a domain containing "runway".
+- Don't publish the demo to another address without Andrew's approval, or use a domain containing "runway".
 
 ## Components
 
@@ -102,12 +102,13 @@ Screen readers hear "Copied" or "Couldn't copy. Select the text instead."
 
 `src/styles/tokens.css` is a copy of `design-system/tokens.css`. After the design system changes, run `pnpm sync:tokens`.
 
-## Before opening the site to anyone without a login
+## Who can open the site
 
-1. Ask Andrew how the site should say that it's a concept. It uses Runway's name and has sign-up and card forms, and the pages carry no label. They rely on the login today.
-2. Ask Andrew to approve the public address and whether search engines may index it.
-3. Check that no field accepts a real key, card or account.
+Andrew removed the Vercel login on 29 December 2026, so anyone with the link can open it. Andrew sends the link to people who know it's a concept, so the pages carry no label.
+
+- Keep `noindex` and the crawler rules. Ask Andrew before search engines may list the site, or before the link is posted publicly.
+- Keep the email, password, code and card fields filled in with samples that nobody can edit. Nothing typed elsewhere leaves the browser.
 
 ## Preview
 
-Vercel builds the `first-call-demo` project from this folder. Deployments are started by hand, and the preview requires a Vercel login.
+Vercel builds the `first-call-demo` project from this folder. Deployments are started by hand.
