@@ -6,6 +6,8 @@ Owner: product. Flow IDs are stable, so design files, emails, tests and releases
 
 A flow is covered when it has a start, an end, every state in its "Also design" column, its email where listed, and phone, tablet and desktop layouts. Loading, error, no-permission and offline states apply to every flow, so they are not repeated.
 
+R1 and R2 are designed for a single owner. States for a member who cannot act, in any flow, arrive in R3 with invitations (ACC-3) and requests (ACC-8).
+
 ## Account
 
 | ID | Flow | Path | Also design | Email | Status | Release |
@@ -17,7 +19,7 @@ A flow is covered when it has a start, an end, every state in its "Also design" 
 | ACC-5 | Become a team | Invite first person → role → Team view appears | Invitation not accepted yet, features that unlock, back to one person | Team created | Partial | R3 |
 | ACC-6 | Leave or close | Leave, transfer ownership, or close → consequences → confirm | Last admin, balance left, active keys, transfer declined | Transfer request, closure confirmed | Partial | R3 |
 | ACC-7 | Choose notifications | Account → pick topics and channels → save | Required billing, key and policy notices that cannot be turned off, address bouncing | Address change confirmed | Proposed | R2 |
-| ACC-8 | Ask someone who can act | Blocked by role → request credits, terms or access → owner, admin or billing admin sees it → approve or decline → requester told | Nobody available, already requested, expired after 7 days, resolved another way | Request waiting, approved, declined, expired | Proposed | R1 |
+| ACC-8 | Ask someone who can act | Blocked by role → request credits, terms or access → owner, admin or billing admin sees it → approve or decline → requester told | Nobody available, already requested, expired after 7 days, resolved another way | Request waiting, approved, declined, expired | Proposed | R3 |
 | ACC-9 | Contact support | Help → topic → details filled in from the page or request → sent → reply | Signed out, suspended, outage, Enterprise contact | Received, reply | Partial | R1 |
 
 ## Docs and releases
