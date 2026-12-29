@@ -419,7 +419,7 @@ The set follows E1, E3 and E6. Policy emails name the rule, key and dates, promi
 | ER9 | Should fix | ENT-3c, ENT-3d | Say that notice must be in writing, and where to send it. |
 | ER10 | Should fix | PLY-9b | Add "We didn't remove the creation", with a way to ask for another review. |
 | ER11 | Should fix | ACC-1c | It is a tip, so treat it as marketing and add the postal address, as DOC-4 does. |
-| ER12 | Ship blocker | ENT-3b, ACC-4b, ACC-6c, POL-3d | The bracketed placeholders are right for the concept. Nobody should fill them with a guess, because Runway hasn't published the answers. |
+| ER12 | Ship blocker | ENT-3b, ACC-4b, ACC-6c, POL-3d | The bracketed placeholders are right for the concept. Nobody should fill them with a guess, because Runway hasn't published the answers. Round 3 allows marked examples. |
 
 POL-2e keeps its neutral wording. Whether it gives enough reasons for EU users is a question for a lawyer.
 
@@ -435,7 +435,36 @@ PLY-8a was dropped, because senders share the link themselves (C9). Its duties m
 | ER14 | Should fix | PLY-9c | Add the `{Further options for the person's location}` placeholder. EU rules ask that people who report content are told how to challenge the decision ([Article 16(5)](https://www.springlex.eu/en/packages/dsa/dsa-regulation/article-16/)). |
 | ER15 | Should fix | PLY-7b | Link to the claim, so the person can see which work it names before sending a legal statement. |
 
-ER13 to ER15 were fixed in commit `65978ea` (POL-3m is the new Enterprise version) and checked in the English text. The email review is closed.
+ER13 to ER15 were fixed in commit `65978ea` (POL-3m is the new Enterprise version) and checked in the English text. 
+
+### Account emails, round 3 (December 29, 2026)
+
+Checked at commit `45a73e5` on PR 12, English text only: PLY-7c to PLY-7e, PLY-9d, PLY-9e, ACC-8e and ACC-8g, plus proposed sample values for the placeholders.
+
+| ID | Level | Email | Change |
+| --- | --- | --- | --- |
+| ER16 | Must fix | ACC-8e, ACC-8g | Don't send these to Enterprise organizations, because their contract governs (T10). |
+| ER17 | Should fix | ACC-8g | "Accepted by", not "Approved by". Say when the person is asked: the first time they use the playground or create a key (T12). |
+| ER18 | Should fix | PLY-7c | Say that the copy sent to the claimant includes the person's contact details. |
+| ER19 | Should fix | PLY-7e | This isn't Runway's decision, so "Decision on your counter-notice" and "Read the decision" are wrong. Use "Update on your counter-notice" and "View case". |
+
+PLY-9d and PLY-9e pass.
+
+**Sample values.** This replaces the ER12 rule against filling placeholders. A sample is fine if it stays in braces, starts with "Example:" and is listed in the emails document as an assumption, not a Runway fact. No sample may contradict the law, the published terms or an agreed rule.
+
+| Placeholder | Result | Sample to use |
+| --- | --- | --- |
+| Further options | Edited | If you're in the EU, you may be able to use an independent dispute body or go to court. |
+| Unused credits (POL-3d, POL-3e) | Edited | You can't use remaining credits. Contact support with questions about them. The proposed "stay on the account" contradicted losing the account. |
+| Nobody accepts (ACC-4b) | Edited | From March 1, API requests and the playground stop until an Owner or Admin accepts. |
+| You don't accept (ACC-4d) | Edited | From March 1, you can't use the playground or create keys until you accept. Invoices and usage stay open (E7). |
+| Closing (ACC-6c) | Refused as written | Stored files are deleted after 30 days. Contact support about remaining credits before then. Deleting gifted credits would break C2. |
+| Notice address (ENT-3c, ENT-3d) | No sample needed | "The address in your contract", without braces. An example email address would suggest that email counts as written notice. |
+| Copyright address (PLY-7b), postal address (ACC-1c, DOC-4) | Approved | As proposed, on `example.com` and Example Street. |
+| What happens next (PLY-7c) | Edited | Under US law, we restore the page 10 to 14 business days after we get your counter-notice, unless the person who made the claim tells us they've gone to court. Source: [17 U.S.C. 512(g)(2)](https://www.law.cornell.edu/uscode/text/17/512), read as a summary. |
+| Restored date (PLY-7d) | Approved | January 27. It is the 10th business day after January 12, counting January 18 as a holiday. |
+| Why it stays removed (PLY-7e) | Approved | The person who made the claim told us they've gone to court. |
+| Further options (PLY-7e) | Edited | You may want to get legal advice. |
 
 ## Design review checklist
 
