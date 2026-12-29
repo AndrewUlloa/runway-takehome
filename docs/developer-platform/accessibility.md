@@ -252,7 +252,7 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | PLY-2 | `PLY-2-*`, 5 dark files, same date. State sheets at desktop only | In review | In review | In review | Playground findings below |
 | PLY-3 | `PLY-3-*`, 6 dark files, same date. Running and state sheet at desktop only | In review | In review | In review | Playground findings below |
 | PLY-4 | `PLY-4-*`, 4 dark files, same date. Key steps at desktop only | In review | In review | In review | Playground findings below |
-| All emails | 123 emails, 132 versions, 5 languages, built from commit f717c20. Phone is 390 px, desktop is 640 px, tablet does not apply | Pass | Not applicable | Fail | EM-F. EM-A to EM-E are still fixed. Email clients and screen readers not checked |
+| All emails | 123 emails, 132 versions, 5 languages, built from commit a0b607b. Phone is 390 px, desktop is 640 px, tablet does not apply | Pass | Not applicable | Fail | EM-G. EM-A to EM-F are fixed. Email clients and screen readers not checked |
 
 Design tokens passed on 29 December 2026, after the requested changes were rechecked. See "Design system tokens".
 
@@ -339,6 +339,8 @@ Notes that do not block: show "Tick the box to continue", or a matching reason, 
 
 #### Email findings
 
+Round 5 ran the 660 HTML files again at commit a0b607b. Nothing runs off the side at 320, 360, 375, 390, 412 or 640 px with text at 200%, or at 320 and 390 px without it. The lowest contrast is unchanged. The fix for EM-F caused EM-G. One note: with text at 200%, some labels break inside a word, such as "Reporte" and "d" in KEY-4c. Nothing is lost, so this is not a failure. Stacking the label above its value on all phones, not only below 360 px, would solve it and EM-G together.
+
 Round 4 ran 660 HTML files (132 versions in five languages, commit f717c20) in Chromium, and I looked at ten screenshots, including five of the emails with new text. The lowest contrast is still 5.63:1 in light and 5.42:1 in dark. The buttons in PLY-7b and PLY-7c now hold their text at 320 px with text at 200%. Keeping names on one line caused EM-F, which was not there at b1db126.
 
 Round 3 ran 650 HTML files (130 versions in five languages, commit b1db126) in Chromium, and I looked at five screenshots. The lowest text contrast is 5.63:1 in light and 5.42:1 in dark. Nothing makes the page scroll sideways at 320 px, or at 320, 390 and 640 px with text at 200%. One note: at 320 px with text at 200%, the button text in PLY-7b and PLY-7c in Brazilian Portuguese is slightly wider than its button.
@@ -349,7 +351,8 @@ Round 1 ran 465 HTML files (93 emails) and looked at 11 screenshots. Each file h
 
 | ID | Size | Needed before a pass |
 | --- | --- | --- |
-| EM-F | Phone | Blocks. With text at 200%, 24 emails run off the side. It happens in all five languages at 360 px, by up to 26 px, and in English, French and Portuguese at 375 px (17 px) and 390 px (8 px). "Production web" and "Storyboard app" are kept on one line in the detail table, where the column is too narrow. Use the same rule there as for "Example Model", so that a long name can break. On a scratch copy, that brought every count to zero |
+| EM-G | Phone | Blocks. With text at 200%, a name in the label column covers the start of its value. It happens in KEY-6 ("Production web") and USE-4 ("Storyboard app") in all five languages from 360 to 412 px, by 19 to 44 px. In labels, leave names out of the one-line rule. On a scratch copy that brought every count to zero |
+| EM-F | Phone | Fixed. Was: with text at 200%, "Production web" and "Storyboard app" could not break in the detail table, so 24 emails ran off the side at 360 to 390 px |
 | EM-E | Phone, desktop | Fixed. Was: In dark mode, the list text in ACC-1b and DOC-4 was 1.51:1 in every language |
 | EM-A | Phone, desktop | Fixed. Was: With text at 200%, content runs off the side in 182 of 465 files at 390 px and 9 at 640 px. Without larger text, 6 files are too wide at 320 px, by 2 to 15 px. Adding `table-layout:fixed` to the full-width layout tables brought every count to zero |
 | EM-B | All | Fixed. Was: Titles join their last words with non-breaking spaces. At 200%, once EM-A is fixed, this splits a word in the middle, as in "tomo" and "rrow" (KEY-5b). Use normal spaces, or join only short words |
