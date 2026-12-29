@@ -140,4 +140,4 @@ Notes that do not block:
 | --- | --- | --- | --- | --- | --- | --- |
 | Design system | 29 December 2026, from `design-system/file/` | Pass | Pass | Pass | Pass | All 19 flat color swatches in each theme match the tokens within 1 per channel. Page positions come from the thread's own list, not a direct look at Paper |
 
-Notes that do not block, for the design system file: the type sample shows 7 of the 12 sizes, and its Start here page links to the other files as well as its own pages, which the standard does not mention.
+Both suggestions on the design system file were fixed and re-checked the same day: the type sample now shows all 12 sizes, and the standard allows its Start here page to link to every file.
