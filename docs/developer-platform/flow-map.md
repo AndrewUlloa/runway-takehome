@@ -72,7 +72,7 @@ Keys carry an environment from R1, using the three defaults. Managing environmen
 | KEY-1 | Create | Accept terms if not yet accepted → name → environment → expiry → create → copy once → add credits if the balance is empty → test call | Closed before copying, no permission, key limit reached | Production key created, to admins | Live | R1 |
 | KEY-2 | Change expiry | Key → set 30, 60 or 90 days, a date, or none | Rule set by the organization, date in the past | None | Proposed | R2 |
 | KEY-3 | Rotate | Rotate → new key → both work for a set time → old key's traffic reaches zero → disable | Old key still in use, overlap ending | Overlap ending | Proposed | R2 |
-| KEY-4 | Disable | Disable → recent use and consequence → confirm → requests return `401` | Runway confirms the key is public, someone reports a possible leak, cannot be undone | Disabled, leaked key | Live | R1 |
+| KEY-4 | Disable | Disable → recent use and consequence → confirm → requests return `401` | Runway confirms the key is public, someone reports a possible leak (R3 when a teammate reports it), cannot be undone | Disabled, leaked key | Live | R1 |
 | KEY-5 | Expire | 14 days, 3 days and 1 day before → expired → rotate | Unused key, expired but still called | Each notice, to creator and admins | Proposed | R2 |
 | KEY-6 | Review a leaver's keys | Remove member → see keys they created → keep, reassign, rotate or disable | No other admin, production key in use | Keys need review, to admins | Partial | R3 |
 | KEY-7 | Cap a key's spend | Key → monthly cap → warned at 80% → stops at 100% | Cap raised, task already running at the cap | 80%, 100% | Proposed | R2 |
@@ -104,7 +104,7 @@ A confirmed leak has no rotation overlap.
 | BIL-1 | Add credits | Accept terms if not yet accepted → amount from $10 → tax → pay → balance updates | Card declined, bank check, monthly cap leaves less room, billing admin waiting for an admin to accept the terms | Receipt | Live | R1 |
 | BIL-2 | Set autobilling | Card → recharge below → recharge amount → on | Amount reduced by monthly cap, changed, turned off | Turned on, receipt | Live | R2 |
 | BIL-3 | Payment fails | First failure → retry after 24 hours → retry after 24 more → stopped → fix card → restart | Expired card, insufficient funds, under $10 of monthly cap left | Each failure, stopped, restored | Live | R2 |
-| BIL-4 | Balance runs out | Estimated days left → low → empty → calls fail → add credits → recovered | Tasks already running, autobilling on, Developer who must ask billing | 7 days left, 1 day left, empty | Partial | R1 |
+| BIL-4 | Balance runs out | Estimated days left → low → empty → calls fail → add credits → recovered | Tasks already running, autobilling on (R2), Developer who must ask billing | 7 days left, 1 day left, empty | Partial | R1 |
 | BIL-5 | Receipts and refunds | Billing history → receipt, or question a charge | Refund for failed task shown as its own line, tax details | Refund issued | Partial | R2 |
 
 ## Policy
