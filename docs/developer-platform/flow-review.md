@@ -9,14 +9,14 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 | Product plan, information architecture, flow map | `4af162e`, rechecked at `1c3ef46` |
 | Delivery plan | `e9409e7`, rechecked at `42c9200` |
 | Console spec | `fd37f3c`, rechecked at `266d6e4` |
-| Playground spec | `fd0bdb3` |
+| Playground spec | `fd0bdb3`, rechecked at `d2cc21f` |
 | Emails, English source, read against the console only | `c5d8881` |
 | Content plan and code samples | `a3043c6` |
 | Legal requirements | `9449efc`, rechecked at `ef9057c` |
 
 ## Result
 
-**Specs: 28 of 62 flows pass, 34 fail. Designs: five flows reviewed (DOC-1, ACC-1, ACC-2, KEY-1, BIL-1), and all five fail.** The console spec now matches product on roles, limits, policy steps, key rules and alerts, which helped close ten findings. What remains is mostly states that the console plan doesn't list yet (R26), and the playground spec, which has not changed.
+**Specs: 32 of 62 flows pass, 30 fail. Designs: five flows reviewed (DOC-1, ACC-1, ACC-2, KEY-1, BIL-1), and all five fail.** The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, ACC-2, ACC-9, KEY-4 and PLY-5 still fail.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -52,6 +52,10 @@ A spec pass only means the flow is ready to draw. It passes the full review when
 | R25 | Minor | Runway's Enterprise terms describe two ways to change them | The opening says Runway can post an update, and continued use accepts it. Section 11.9 requires a change signed by both sides. ACC-4 and the legal file state only the first | Label the Enterprise notice in ACC-4 as an example, and add the conflict to the questions for a lawyer | Legal, product |
 | R26 | Major | The console's screen plan leaves out states the flow map requires | See the list under the flow results. Example: POL-3 has an email asking for more details, and no screen to give them | Add each state to the plan, or agree with product to drop it | Console |
 | R27 | Major | A leaked key is handled two ways | Email KEY-4a says Runway found the key and already disabled it. The console spec opens a banner and lets the person choose to rotate or disable | Choose one. Disabling at once protects credits but stops the app, so the banner and email must both say which happened | Product, console, emails |
+| R28 | Major | The header shows two different numbers for one account | The playground header shows trial credits until they are used, then the balance. Product and the console header always show the balance the API can spend. Someone with 1,000 bought and 100 trial credits sees 100 in one and 1,000 in the other | Always show the balance in the header. Keep free credits beside Run | Playground |
+| R29 | Major | The reward email contradicts the reward | Email PLY-8f says to use rewards "in the playground" by April 9, about three months. Product says rewards work with the API and last 12 months. The amounts also differ: 500 with 5,000 a month, against 250 with 1,000 a month in the playground | Email follows product, and both use one sample amount | Emails, playground |
+| R30 | Minor | Code tabs are in different orders | Playground: Node.js, Python, cURL, CLI. The docs plan puts the command line first, and the playground says it matches the docs | One order in both | Playground, content |
+| R31 | Minor | The terms button has different wording | Playground: "Agree and run". Legal T2 asks for "Agree and continue", repeating the checkbox | Use legal's | Playground |
 | R23 | Minor | The state matrix omits events that have emails | No row for project cap, key cap, webhook paused, outage, changed terms, overdue invoice or gift | Add the rows | Delivery |
 
 ### Recheck status
@@ -60,15 +64,11 @@ The findings above are kept as first reported. A finding closes only when every 
 
 | Finding | Status | Still needed |
 | --- | --- | --- |
-| R1, R3, R4, R5, R8, R9, R10, R11, R12, R15, R16, R17, R19, R21, R22, R23, R24, R25 | Closed. The demo and screens are checked against them as designs | |
-| R2, R14 | Product fixed. Free credits cover images and video | Playground |
-| R6 | Product, legal and console agree: once per version, before the first run, key, purchase or gift claim, whichever comes first | Playground. Its modal covers only the first run, and gift claims skip it |
-| R7 | Legal, product and console fixed | Playground |
+| R1 to R12, R14 to R25 | Closed at `d2cc21f` or earlier. The demo and screens are checked against them as designs | |
 | R13 | Console and most emails match product | Emails LIM-1a and LIM-1b cover project caps but leave out Billing admins |
-| R18 | Content plan and samples include the command line tool | Playground (PLY-4). The quickstart screen is S3 |
 | R26 | Product decided: every R1 to R3 state is drawn. For R4, console draws the main path and specifies the other states in words | Console |
 | R27 | Product decided: Runway disables a key at once only when it confirms the full key is public. Otherwise the person chooses | Console: add the already disabled version. Emails: KEY-4a fits a confirmed leak, and a possible leak needs its own email |
-| R20 | Open | Playground |
+| R28, R29, R30, R31 | Open | Owner's change |
 
 ## Flow results
 
@@ -79,14 +79,10 @@ This table is the spec result. Designs are in the next section.
 | ACC-1 | Pass | |
 | ACC-2 to ACC-9 | Fail | R26 |
 | DOC-1 to DOC-8 | Pass | |
-| PLY-1 | Fail | R2, R14 |
-| PLY-2 | Fail | R6, R7 |
-| PLY-3 | Fail | R7 |
-| PLY-4 | Fail | R18 |
-| PLY-5 | Fail | R2 |
-| PLY-6, PLY-9, PLY-10, PLY-11 | Pass | |
-| PLY-7 | Pass | R20, minor |
-| PLY-8 | Fail. The playground spec lets someone claim a gift without accepting the terms | R6 |
+| PLY-1 to PLY-4 | Pass | PLY-2 has R31 and PLY-4 has R30, both minor |
+| PLY-5 | Fail | R28 |
+| PLY-6, PLY-7, PLY-9, PLY-10, PLY-11 | Pass | |
+| PLY-8 | Fail | R29 |
 | PRJ-1 | Pass | |
 | PRJ-2 | Fail | R13, R26 |
 | PRJ-3 | Fail | R26 |
@@ -165,14 +161,14 @@ Correct: terms appear once, before the first key or purchase, with an unticked b
 
 ## Walk by customer
 
-As first walked in round 1. The console spec has since fixed R1, R4, R5, R9 and R12. I'll walk it again when the playground spec changes.
+Walked again in the specs at product `1c3ef46`, console `266d6e4` and playground `d2cc21f`. Screens are walked separately as they arrive.
 
-| Customer | Where the walk stops |
+| Customer | Result in the specs |
 | --- | --- |
-| Consumer, individual | Reaches a first image. Stops at video or the API, where nothing has said that $10 is needed (R1, R14) |
-| Pro, individual | Can create a key. The test call fails at zero credits (R1). Key expiry behaves differently from the docs (R12) |
-| Pro, team | A Developer who runs out of credits can ask, but nobody receives it (R9). What each role may do depends on which spec was followed (R4) |
-| Enterprise, team | Contract, sign-in, access and invoice flows have no screens yet (R5, R16), and shared flows assume prepaid credits (R17) |
+| Consumer, individual | Reaches a first image, then a first API call with the $10 minimum stated. The header number can differ between playground and console (R28) |
+| Pro, individual | Creates a key, adds credits and calls the API. Expiry rules now match everywhere. A password reset has no end screen (R26) |
+| Pro, team | A blocked Developer can ask, and someone who can act is told (ACC-8, R3). What happens when nobody answers isn't in the console plan (R26) |
+| Enterprise, team | Every flow has a planned screen and shared flows have Enterprise states. The exceptions in R4 still need to be written (R26) |
 
 ## Coverage of the brief
 
@@ -190,6 +186,7 @@ Read on December 29, 2026 through a tool that summarizes pages, often from a sto
 | Going over concurrency queues as `THROTTLED`. Going over the daily limit returns `429` | Correct | [Tiers](https://docs.dev.runwayml.com/usage/tiers.md) |
 | Tier upgrades apply at once | The tiers page says so. The [go-live page](https://docs.dev.runwayml.com/guides/go-live/) mentions waiting intervals | Conflict in Runway's docs |
 | Credits cost $0.01 with a $10 minimum | Correct | [Setup](https://docs.dev.runwayml.com/guides/setup/) |
+| `gen4_image` is 5 credits at 720p and 8 at 1080p. `aleph2` is 28 a second with a 56 minimum | Correct. The playground's 5 credits needs the 720p setting | [Pricing](https://docs.dev.runwayml.com/guides/pricing/) |
 | `gen4.5` is 12 credits a second, `muse_image` 1 an image, `gpt_image_2` medium 5 at 1K or 2K | Correct | [Pricing](https://docs.dev.runwayml.com/guides/pricing/) |
 | Autobilling: hourly check, three attempts 24 hours apart, manual restart, fails under $10 of cap | Correct | [Autobilling](https://docs.dev.runwayml.com/usage/autobilling/) |
 | Three roles plus an owner, invitations default to Admin, billing admins can change roles, keys survive a removal | Correct | [Projects and roles](https://docs.dev.runwayml.com/usage/organizations-and-roles/) |
