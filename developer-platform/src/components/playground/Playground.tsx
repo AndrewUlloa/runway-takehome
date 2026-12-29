@@ -278,7 +278,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
       size: "drawer",
       actions: null,
       children: (
-        <div className="-mx-4 min-h-0 [&_.code-select]:block [&_.code-tabs]:hidden">
+        <div className="-mx-1 min-h-0">
           <CodePane request={request} task={task} />
         </div>
       ),

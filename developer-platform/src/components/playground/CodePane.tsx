@@ -36,7 +36,7 @@ interface Props {
 /** The request as code, and what it takes to run it outside the playground. */
 export function CodePane({ request, task }: Props) {
   return (
-    <div className="flex h-full min-h-0 flex-col xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,260px)]">
+    <div className="flex h-full min-h-0 flex-col max-[1439px]:[&_.code-select]:block max-[1439px]:[&_.code-tabs]:hidden xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,260px)]">
       <CodeSamples flush request={request} />
       <div className="grid content-start gap-4 border-border-default p-(--space-panel-padding) max-xl:flex-none max-xl:border-t xl:overflow-y-auto xl:border-s">
         {task && <Timing task={task} />}
