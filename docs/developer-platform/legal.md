@@ -24,7 +24,7 @@ Most pages were read through a tool that summarizes them, so check exact wording
 7. Gifts paid from purchased credits may be treated as gift cards. Once claimed, they must not expire.
 8. Every shared page needs a Report control that works without an account, and a process that can remove intimate imagery within 48 hours.
 9. Usage analytics should show metadata by default. Prompts and media are a separate permission.
-10. The concept site stays unindexed and carries a visible "independent concept" label.
+10. The concept site stays unindexed and never accepts real account, card or key details. Andrew decided on December 29, 2026 to drop the visible "independent concept" label.
 
 ## Which terms apply
 
@@ -348,11 +348,14 @@ Covers C4, C5, C8, USE-1 to USE-5, and docs page analytics.
 
 **Showing the concept in public (G13).** We agree with delivery's proposal:
 
-- Every page carries "Independent concept by Andrew Ulloa. Not affiliated with Runway." The Usage Policy bars misrepresenting affiliation.
+- No visible concept label. Andrew removed it, and the demo's login, on December 29, 2026: "Only people who receive the link will know it's a concept so don't worry". A missing label is not a finding in any review.
 - Use `noindex`, and no domain that contains "runway".
 - No working sign-up, payment, ID upload or API key fields. A lookalike that collects any of these would resemble phishing.
 - Demonstrate search and AI optimization in the built pages and a written audit. Leave the live copy out of search.
+- Keep the short sample notes on the forms, such as "Sample details, filled in for you. You can't type your own in this demo." and "Sample cards. Nothing is charged." They are now the only sign on the page that it is a demo.
 - Label example data as sample data, and mark features that Runway doesn't offer as proposed.
+
+**Remaining risk after that decision.** The Usage Policy bars misrepresenting affiliation, and the demo uses Runway's name and look. Someone who gets a forwarded link could take it for a real Runway page, and automated phishing checks could flag it. We rate this low while the link is shared directly, the pages stay `noindex` and the forms take no real details. We read the demo's code at `83346b7` on PR 7: the email, password and code fields are read-only samples, cards are picked from a sample list, and pages and headers send `noindex`. Ask Andrew again before the link is posted publicly, the site is indexed, or any form accepts real details.
 
 **Existing work:** `docs/runway-reference.md` records Cutroom's sidebar wordmark at 65 × 15 px, below the 24 px minimum. It was left unchanged, as asked.
 
@@ -509,4 +512,4 @@ Reviews of finished designs will check these:
 - [ ] Gifts: labeled breakdown, dates, sender reward disclosed, cancelled and refunded states
 - [ ] Sharing: preview, rights confirmation, AI label, report, removed page
 - [ ] Console: content permission, retention labels, training status
-- [ ] Public site: independent label, `noindex`, no live data collection, font and icon sources
+- [ ] Public site: sample notes on forms, `noindex`, no live data collection, font and icon sources
