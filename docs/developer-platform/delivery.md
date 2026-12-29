@@ -35,7 +35,7 @@ Andrew chose on December 29, 2026 to build the first-call path as a working demo
 | Path | Read the quickstart, create a key, run one model in the playground, see the matching code |
 | Flows | DOC-1, KEY-1, PLY-1, PLY-2, PLY-3, PLY-4 |
 | Needs first | Tokens and icons, the Paper screens for those flows after they pass all three reviews, terms wording |
-| Working assumption | Keys and generations are simulated and labeled as such, so no Runway credentials or credits are used |
+| Working assumption | Keys and generations are simulated and labeled as such, so no Runway credentials or credits are used. The demo has no field that accepts a real key, payment, ID or account details |
 | Ready when | The path works at mobile, tablet and desktop sizes, by keyboard, and with reduced motion, including one failed run |
 
 One thread should own the build, since the path crosses the docs site, console and playground. Owner: the "Build working first-call demo" thread. Delivery tells it when the tokens and Paper screens are ready.
@@ -115,7 +115,7 @@ C6 reads "lifeline" in the brief as [Liveline](https://github.com/benjitaylor/li
 | --- | --- | --- | --- | --- |
 | P1 | Playground better than OpenAI, Google Nano Banana, fal and Black Forest Labs | Playground | Research | R1 |
 | P2 | Terms modal before first use, with its states in Paper | Playground | Legal | R1 |
-| P3 | License collection, depending on state | Legal | Playground | R1 |
+| P3 | ID or age check by the person's location, off unless a rule requires it (the brief's "license collection depending on state") | Legal | Playground | R1 |
 | P4 | Platform experiences as playground starting points | Playground | Product | R3 |
 | P5 | Bring a creation into the platform as a new project or into an existing one | Playground | Product, API console | R3 |
 | P6 | Daily limit or own credits, so the playground can't replace paid use | Playground | Product, legal | R1 |
@@ -232,20 +232,22 @@ These are not in the brief, but the job posting asks for them or Runway's curren
 | G2 | Account setup and first run | The posting starts from account setup. The brief starts from keys | API console | R1 |
 | G3 | Authentication explained in developer terms | Named in the posting. Runway also requires a version header on each request | Content | R1 |
 | G4 | Official SDKs exist for Node and Python only | Go and other samples must be plain HTTP or labeled as unofficial, not shown as an SDK that doesn't exist | Content | R1 |
-| G5 | Moderated requests cost credits | The playground has to say so before a person runs one | Playground, with legal | R1 |
+| G5 | Moderated requests cost credits | The terms modal, the playground before a first run and the refused state all have to say so | Playground, with legal | R1 |
 | G6 | Key secret is shown once, and keys outlive the person who made them | Lost key belongs in R1, rotation in R2 and offboarding in R3 | API console | R1 to R3 |
 | G7 | Output links are temporary | A shared creation needs its own stored copy, plus expiry, report and takedown states | Playground, with legal | R3 |
 | G8 | Runway already publishes llms.txt and Markdown pages | The work is to improve on that baseline, not to introduce it | Content | R1 |
 | G9 | Model retirement | Affects docs, console, blog and email together | Product | R2 |
-| G10 | Gift abuse, expiry and refunds | Gifted credit has value and will be gamed | Legal, with playground | R3 |
+| G10 | Gift abuse, expiry and refunds | Rules set by legal: claimed gifts bought with purchased credits don't expire, and unclaimed ones return to the sender after 30 days. Still to be drawn | Playground, with legal | R3 |
 | G11 | Empty, loading, error and outage states | Easy to miss when each thread draws its main flow first | Each design thread | Every release |
 | G12 | Localized emails | The brief localizes the site and OG assets, and doesn't mention email | Emails, with content | R3 |
-| G13 | A public Runway lookalike conflicts with search optimization | A site that looks like Runway's docs shouldn't be indexed as if it were. Keep the preview unindexed and labeled as an independent concept, and check optimization against the built pages | Legal, with docs site | R1 |
+| G13 | A public Runway lookalike conflicts with search optimization | Settled with legal: keep it unindexed and labeled as an independent concept, with no working sign-up, payment, ID or key fields. Check optimization on the built pages | Docs site and first-call demo | R1 |
 | G14 | Closed by PRJ-1 (R1), PRJ-2 (R2). Was: no flow for managing projects: create a second one, switch, set a spend cap, archive | Structure has project settings, but the flow map has nothing that reaches them | Product | R1 and R2 |
 | G15 | Closed by PRJ-3. Was: no flow for managing environments | Keys belong to one, so someone has to create and edit them | Product | R2 |
 | G16 | Closed by PLY-9. Was: no flow for reporting a shared creation, or having it taken down | Needed before anything is public | Product, with legal | R3 |
 | G17 | Closed by DOC-6 (R1), INT-3 (R2). Was: no flow for searching the docs, or for an outage | Both are common ways into and out of a page | Product | R1 and R2 |
 | G18 | Closed by ACC-7. Was: no flow for notification preferences | Limit, billing and key emails need a place to manage who receives them | Product | R2 |
+| G19 | No wording for appeal outcomes | The suspension email is drafted, but not the upheld or reversed result | Legal, with emails | R2 |
+| G20 | Importing from an Enterprise workspace may lose its no-training protection | Needs a warning before import and an admin switch | Playground, with legal | R3 |
 
 ## Review and release gate
 
@@ -291,4 +293,3 @@ No design has been submitted for review yet.
 | Is there a deadline or interview date? | Andrew | None, so work is planned in order |
 | Who tells the story to Runway: a case study, a deck, or the site itself? No thread owns this | Andrew | The site plus a short case study after R1 |
 | Does the Astro site stay in this repository? | Andrew can change this | Yes, in its own new folder, chosen by the coordinator. Cutroom stays as it is |
-| Does "license collection depending on state" mean a person's location, or the state of the interface? | Andrew, on advice from legal | Location |
