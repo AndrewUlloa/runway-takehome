@@ -487,7 +487,7 @@ Checked at commit `b1db126` on PR 12, English text only. ER16 to ER19 and the sa
 
 | ID | Level | Email | Change |
 | --- | --- | --- | --- |
-| ER20 | Must fix | ACC-4e | Say which prices apply to calls made after the date if nobody has accepted. We suggest today's prices until someone accepts, which limits the cost to credits already bought and avoids charging a price nobody agreed to. Product decides. Leaving out "counts as accepting" is right with that rule. Runway's own terms (§8.4) treat continued use after a fee change as acceptance, so this is stricter. |
+| ER20 | Must fix | ACC-4e | Say which prices apply to calls made after the date if nobody has accepted. We suggest today's prices until someone accepts, which limits the cost to credits already bought and avoids charging a price nobody agreed to. Product agreed in `43ffdad` on PR 4. Leaving out "counts as accepting" is right with that rule. Runway's own terms (§8.4) treat continued use after a fee change as acceptance, so this is stricter. |
 | ER21 | Should fix | ACC-4e | It also goes out when only autobilling changes, but the copy says prices. Add that version. |
 | ER22 | Should fix | ACC-4a | When prices or autobilling change, the first notice says so too, not only the reminder. |
 
