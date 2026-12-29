@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 
-const alertVariants = cva("flex gap-2 rounded-lg p-3", {
+const alertVariants = cva("flex gap-2 rounded-lg px-3 py-2.5", {
   variants: {
     tone: {
       info: "bg-bg-info-subtle [&>svg]:text-text-info",

@@ -174,7 +174,8 @@
 
 .code-panel {
   overflow-x: auto;
-  padding: var(--space-16);
+  /* Each line has 4 px of its own above and below the letters. */
+  padding: var(--space-12) var(--space-16);
   font-family: var(--font-mono);
   font-size: var(--text-secondary);
   line-height: var(--text-secondary--line-height);

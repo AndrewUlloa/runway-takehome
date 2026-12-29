@@ -10,7 +10,7 @@ const dialogVariants = cva(
     "fixed inset-0 z-40 m-auto flex h-fit max-h-[calc(100dvh-32px)] flex-col gap-5 rounded-modal border border-border-strong bg-bg-elevated p-5 [box-shadow:var(--shadow-lg)]",
     "transition-[opacity,translate] duration-(--duration-base) ease-standard data-starting-style:translate-y-2 data-starting-style:opacity-0",
     // A sheet from the bottom edge on phones.
-    "max-sm:top-auto max-sm:m-0 max-sm:max-h-[calc(100dvh-48px)] max-sm:w-full max-sm:rounded-b-none max-sm:border-x-0 max-sm:border-b-0 max-sm:px-4 max-sm:pb-[max(32px,env(safe-area-inset-bottom))]",
+    "max-sm:top-auto max-sm:m-0 max-sm:max-h-[calc(100dvh-48px)] max-sm:w-full max-sm:rounded-b-none max-sm:border-x-0 max-sm:border-b-0 max-sm:p-4 max-sm:pb-[max(16px,env(safe-area-inset-bottom))]",
     // On a short window, such as a phone on its side or 400% zoom, everything
     // scrolls together.
     "[@media(height<480px)]:overflow-y-auto [@media(height<480px)]:*:flex-none",

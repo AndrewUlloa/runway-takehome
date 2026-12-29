@@ -10,7 +10,7 @@ const triggerVariants = cva(
       variant: {
         /** Sits in a toolbar. */
         ghost:
-          "min-h-8 rounded-md px-2 hover:bg-bg-hover data-popup-open:bg-bg-selected pointer-coarse:min-h-11",
+          "relative min-h-8 rounded-md px-2 hover:bg-bg-hover data-popup-open:bg-bg-selected pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5",
         /** Matches Input. */
         field:
           "min-h-10 w-full rounded-lg border border-control-border-accessible bg-control-bg px-3 hover:bg-control-bg-hover max-lg:min-h-11 max-lg:text-title pointer-coarse:min-h-11 pointer-coarse:text-title",
