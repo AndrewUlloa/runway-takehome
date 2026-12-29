@@ -47,7 +47,9 @@ Keep trial font files out of this repository and the shared project folder.
 
 - **Akkurat and Akkurat Mono trials (Lineto):** quotes, brackets, `=`, `:`, `_`, `$`, `%` and most other punctuation print as dots, and accents are dropped. They can't set code, prices, French or Portuguese. Akkurat also has no 500 or 600 weight.
 - **ABC Normal (Dinamo):** not in Dinamo's public list or trial form. Don't load it from Runway's servers.
-- **Closest match:** we compared the widths of 62 letters and digits at equal cap height. The root-mean-square difference from ABC Normal was 4.0% of cap height for Riforma, 4.4% for Geist and 5.4% for Akkurat.
+- **Closest match:** we compared the widths of 62 letters and digits at equal cap height. The root-mean-square difference from ABC Normal was 4.0% of cap height for Riforma, 4.4% for Geist, 4.6% for Allo, 5.1% for Circular Std Book and 5.4% for Akkurat.
+- **Allo (Josh Puckett):** free under the Open Font License, with weights 400 to 800. It could be used here, but its rounded stroke ends look less like Runway than Geist does.
+- **Circular Std (Lineto):** a commercial font. We found no license for this project, and only Book and Bold.
 
 ### Change a token
 
@@ -83,6 +85,18 @@ All sizes are CSS pixels, measured from Runway's stylesheets.
 | Notice, callout or inline alert | radius 10, padding 12 |
 | Code panel | radius 12 |
 | Page shell | surface radius 16, gutter 12; header 72, or 56 on phones |
+
+### Touch sizes
+
+Use these below 1024 pixels wide, and on touch screens of any width (`@media (pointer: coarse)`). They are our choice, not Runway values.
+
+| Component | Touch size |
+| --- | --- |
+| Field | 44 high, 16 pixel text, radius 10. Smaller text makes iPhones zoom in on focus |
+| Button | drawn 40 high, with a 44 pixel tap area |
+| Tab, side navigation row and menu row | 44 high, with the usual text size |
+
+In Paper, set `size="touch"` on Button and Field, and `touch` on NavItem, Tab, MenuItem and Sidebar.
 
 - **Dialog widths:** use 640 for anything with a form and 360 for a yes or no question. There is no 480.
 - **Disabled controls:** `action-disabled` fill, `text-tertiary` label and a `border-strong` edge. Runway's `text-disabled` is too faint to read. Disabled tabs and menu items use the same label color with no fill.
@@ -131,7 +145,7 @@ In the built version, name each icon button for what it does, such as "Copy key 
 ## Behavior
 
 - **Layout:** the main changes are at 640, 768 and 1024. Below 768, side navigation becomes a drawer.
-- **Touch:** put hover styles inside `@media (hover: hover)`. Actions shown on hover must stay visible on touch screens. Give touch controls a 44 pixel target, even when the visible control is smaller.
+- **Touch:** put hover styles inside `@media (hover: hover)`. Actions shown on hover must stay visible on touch screens. Give touch controls a 44 pixel target, even when the visible control is smaller. See [Touch sizes](#touch-sizes).
 - **Reduced motion:** the duration tokens drop to zero automatically. Animations that don't use those tokens need their own rule.
 - **Focus:** use `--focus-ring`. It leaves a 2 pixel gap, so the ring stays visible around a primary button.
 - **Selected rows:** use `text-accent-on-selected` for accent text.
