@@ -236,6 +236,10 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | Flow | Artboards or files, version | Phone | Tablet | Desktop | Findings |
 | --- | --- | --- | --- | --- | --- |
 | DOC-1 | `DOC-1-quickstart-default`, files dated 29 December 2026 21:28 UTC. Dark tablet only, light tablet missing | In review | In review | In review | DOC-1 findings below |
+| KEY-1 | `KEY-1-create-key-*`, 10 dark files received 29 December 2026. Tablet and desktop default only | In review | In review | In review | KEY-1 findings below |
+| BIL-1 | `BIL-1-add-credits-*`, 12 dark files received 29 December 2026. Tablet default, desktop default and admin wait only | In review | In review | In review | BIL-1 findings below |
+| ACC-1 | `ACC-1-*`, 9 dark files received 29 December 2026. Tablet and desktop sign-up default only | In review | In review | In review | ACC-1 findings below |
+| ACC-2 | `ACC-2-*`, 7 dark files received 29 December 2026. Tablet and desktop sign-in default only | In review | In review | In review | ACC-2 findings below |
 
 Design tokens passed on 29 December 2026, after the requested changes were rechecked. See "Design system tokens".
 
@@ -257,5 +261,29 @@ Sampled text in the rendered desktop screens measures 5.14:1 or higher in light 
 | DOC-1-H | All | Focus, touch, search, copy failure and drawer states, heading levels and reading order, a reduced motion note, and one French or Portuguese and one Japanese or Korean layout test at phone size, with draft text |
 
 Notes that do not block: the "Official SDK" label disappears on phones, so put it in the picker or under the code. The install command should follow the chosen language without moving the page. The search shortcut should read "Ctrl K" on Windows and Linux.
+
+#### Console findings (KEY-1, BIL-1, ACC-1, ACC-2)
+
+Text sampled in eight phone states measures 5.37:1 or higher. Errors sit beside their fields in words, chosen options have a check mark as well as color, focus rings are clear, terms start unchecked with a "Not now" choice, and the total is shown before payment.
+
+| ID | Size | Needed before a pass |
+| --- | --- | --- |
+| CON-A | All | Light versions, and every state at tablet and desktop |
+| CON-B | Tablet, desktop | The current page in the sidebar is shown mainly by a fill, about 1.2:1 against the sidebar. Add a bar, as the docs sidebar does |
+| CON-C | Tablet | The icon rail needs its tap-to-expand state with visible labels, and a name for each icon |
+| CON-D | Phone | Show the tallest sheet with the keyboard open and on a short or 320 px screen. Content scrolls, and the focused field and actions stay reachable |
+| CON-E | All | Annotations: option chips are radio groups with a group name, each close button and "0 credits +" has a specific name, focus returns to the trigger, plus heading levels, reading order and reduced motion |
+| CON-F | Phone | One French or Portuguese and one Japanese or Korean layout test, with draft text |
+| KEY-1-A | All | "Copied" and copy failed states. If copying fails, the key can still be selected by hand |
+| KEY-1-B | All | "Pick a date" open, with typed entry as well as a calendar, and an invalid date error |
+| KEY-1-C | All | Creating and failed-to-create states |
+| KEY-1-D | All | In "Close without copying the key?", Escape and the close button go back to the key. They never discard it |
+| BIL-1-A | All | Processing state that prevents a second payment and is announced |
+| BIL-1-B | All | The declined and paid messages are announced, and focus moves to them. The bank check announces its result when the page updates |
+| ACC-1-A | All | The code is one labelled field, or six that act as one, with paste and `autocomplete="one-time-code"`. Add a "New code sent" confirmation |
+| ACC-1-B | All | Wrong code, invalid email and password too short states |
+| ACC-2-A | All | The page where someone chooses a new password, its errors, and an expired reset link |
+
+Notes that do not block: add a show password button. Make "Sign in" and "reset your password" links inside the error messages. The terms checkbox looks about 16 px wide, so its label should be part of a target at least 44 px tall.
 
 WCAG references: [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [What's new in 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)
