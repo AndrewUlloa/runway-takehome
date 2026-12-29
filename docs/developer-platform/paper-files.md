@@ -11,6 +11,7 @@ All files are in the [Runway Dev folder](https://app.paper.design/files/01MB1V03
 | File name | Cover title | Cover purpose line | Cover icon |
 | --- | --- | --- | --- |
 | Runway Dev · Design system | Design / system | Foundations | `swatch-book` |
+| Runway Dev · Brand guidelines | Brand / guidelines | Foundations | `badge-check` |
 | Runway Dev · Docs site | Docs / site | Developer platform | `book-open` |
 | Runway Dev · Console | Console | Developer platform | `layout-dashboard` |
 | Runway Dev · Playground | Playground | Developer platform | `play` |
@@ -39,7 +40,7 @@ Keep pages in this order. A divider separates the three groups.
 | `Cover · {File} · File thumbnail` | left -1680, top 0 | 1440 × 900 |
 | `Start here · {File}` | left 0, top 0 | 1000 wide, height fits |
 
-The Start here card says what the file is for, then lists each page with one line about it and its Paper link. The archive comes last. The Design system file also links to the other four files, because it is the way in to the whole set. It has 48 padding, 32 between sections, a 16 radius and a `bg-primary` fill. The title is 36 / 44, the text 16 / 26, row names 16 / 26 semibold, row notes 14 / 22 and links 13 / 20.
+The Start here card says what the file is for, then lists each page with one line about it and its Paper link. The archive comes last. The Design system file also links to the other five files, because it is the way in to the whole set. It has 48 padding, 32 between sections, a 16 radius and a `bg-primary` fill. The title is 36 / 44, the text 16 / 26, row names 16 / 26 semibold, row notes 14 / 22 and links 13 / 20.
 
 ## Artboard names
 
@@ -58,7 +59,7 @@ For example, `KEY-1 Create key · default · 390 · dark`.
 | What | Value |
 | --- | --- |
 | First group | Starts at left 0, top 0 |
-| Group label | 1440 × 80, no fill, at the left edge of its row |
+| Group label | 1440 × 80, white fill so the text reads on Paper's dark canvas, at the left edge of its row |
 | Label text | Title 36 / 44 and one line at 16 / 26, in `light-text-primary` and `light-text-secondary` |
 | Label top to artboard top | 120 |
 | Gap between artboards in a row | 80, so a 1440 artboard steps by 1520, 768 by 848 and 390 by 470 |

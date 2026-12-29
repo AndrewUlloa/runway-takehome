@@ -450,16 +450,16 @@
 
 :lang(ja) {
   --font-sans:
-    "Geist Sans", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui,
-    sans-serif;
+    "Geist Sans", "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic",
+    system-ui, sans-serif;
   --tracking-heading: 0;
   --tracking-display: 0;
 }
 
 :lang(ko) {
   --font-sans:
-    "Geist Sans", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",
-    system-ui, sans-serif;
+    "Geist Sans", "Inter", "Noto Sans KR", "Apple SD Gothic Neo",
+    "Malgun Gothic", system-ui, sans-serif;
   --tracking-heading: 0;
   --tracking-display: 0;
 }

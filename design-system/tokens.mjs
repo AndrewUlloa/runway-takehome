@@ -176,14 +176,17 @@ export const tracking = {
   display: "-0.025em",
   overline: "0.08em",
 };
+/** The only place to change the font families. Paper uses its own names below. */
+const sans = '"Geist Sans", "Inter"';
+const mono = '"Geist Mono"';
 export const font = {
-  sans: '"Geist Sans", "Inter", system-ui, sans-serif',
-  mono: '"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace',
+  sans: `${sans}, system-ui, sans-serif`,
+  mono: `${mono}, ui-monospace, "SF Mono", Menlo, monospace`,
 };
 /** Geist has no Japanese or Korean glyphs, so these fonts follow it for those languages. */
 export const localeFont = {
-  ja: '"Geist Sans", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif',
-  ko: '"Geist Sans", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif',
+  ja: `${sans}, "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif`,
+  ko: `${sans}, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif`,
 };
 /** Family names Paper resolves. */
 export const paperFont = { sans: "Geist", mono: "Geist Mono" };

@@ -1,6 +1,6 @@
 # Runway Dev design system
 
-We build on the design system Runway already uses in its app and developer site. The tokens, 132 icons and a specimen page live in `design-system/`. The same values are loaded in the Paper file [Runway Dev · Design system](https://app.paper.design/file/01MB1TDEFF08Y0Z3KSX42XX553).
+We build on the design system Runway already uses in its app and developer site. The tokens, 133 icons and a specimen page live in `design-system/`. The same values are loaded in the Paper file [Runway Dev · Design system](https://app.paper.design/file/01MB1TDEFF08Y0Z3KSX42XX553).
 
 Everything here was read from public pages on 29 December 2026, in a guest session. We didn't inspect the signed-in developer console, so check its layouts before claiming an exact match.
 
@@ -32,6 +32,16 @@ Load the font files separately: the token file names Geist Sans, Geist Mono, Not
 ### Paper
 
 Names match the CSS. `--color-bg-primary` is the dark value, and `--color-light-bg-primary` is the light one. Sizes such as `--size-control-l` use Paper's spacing type. Paper has no token type for shadows or motion, so components write shadows out. Paper calls the font `Geist`, not `Geist Sans`.
+
+### Change the font
+
+Every text style reads `--font-sans` or `--font-mono`, so a font swap needs no redrawing.
+
+1. In `tokens.mjs`, change `sans` and `mono` for code, and `paperFont` for Paper. Rebuild.
+2. In each Paper file, set `--font-sans` and `--font-mono` to the new family.
+3. Check that weights 400, 500 and 600 exist, then look for missing characters, wrapped labels and clipped text. Japanese and Korean still need their own fonts.
+
+Keep trial font files out of this repository and the shared project folder.
 
 ### Change a token
 
@@ -126,7 +136,7 @@ In the built version, name each icon button for what it does, such as "Copy key 
 
 Runway uses [Lucide](https://lucide.dev). Its class names appear in both the app and developer site, and the app bundle contains about 290 Lucide icon names. The docs site mainly uses Starlight's built-in icons.
 
-`design-system/icons/` has 132 icons from Lucide 0.563.0, at 16 pixels with the 1.5 stroke measured in Runway's navigation. `manifest.json` separates the 117 we matched to Runway from 15 we added for API work, such as keys, webhooks and receipts. The matching was done by eye against the bundle's names, so treat it as a guide.
+`design-system/icons/` has 133 icons from Lucide 0.563.0, at 16 pixels with the 1.5 stroke measured in Runway's navigation. `manifest.json` separates the 117 we matched to Runway from 16 we added for API work, such as keys, webhooks and receipts. The matching was done by eye against the bundle's names, so treat it as a guide. Use `route` for Model Routers.
 
 No icon artwork was copied from Runway.
 
