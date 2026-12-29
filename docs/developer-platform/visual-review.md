@@ -115,7 +115,7 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 
 | Flow or surface | Files checked | 390 | 768 | 1440 | Open findings |
 | --- | --- | --- | --- | --- | --- |
-| DOC-1 | 5 files, 29 December 2026: 1440 dark and light, 768 dark, 390 dark and light | **Fail** | **Fail** | **Fail** | 9, listed below. 768 light was not supplied |
+| DOC-1 | 18 redrawn files, 29 December 2026: default, scrolled and end, at three sizes in both themes | Pass | **Fail** | Pass | Re-check findings 1 and 2, both at 768 |
 | KEY-1 | 20 redrawn files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console re-check findings 1 (768) and 2 |
 | ACC-1 | 8 redrawn files, dark only, 29 December 2026 | Pass, V18 open | **Fail** | Pass, V18 open | Console re-check finding 1 |
 | ACC-2 | 7 redrawn files, dark only, 29 December 2026 | Pass, V18 open | Not reviewed | Pass, V18 open | None. No 768 image was supplied |
@@ -129,14 +129,25 @@ Emails have two sizes, 390 and 640, and their results are under Emails below. Ro
 
 ### Rounded shell (V18), 29 December 2026
 
-| Surface | At rest, dark | Scrolled |
+| Surface | At rest | Scrolled |
 | --- | --- | --- |
-| Docs | Rounded at 768 and 1440 on DOC-1. Square at 390 | Andrew found DOC-2 scrolled at 1440 without it. No scrolled screen has been sent for review |
+| Docs | Pass on DOC-1, all sizes and both themes. Other page types not supplied | Pass on DOC-1, scrolled and at the end, all sizes and both themes. This is the screen Andrew flagged as DOC-2, since renamed. Other page types not supplied |
 | Playground | Rounded at 768 and 1440 on PLY-1. Square at 390 | Not supplied |
 | Console | Rounded at 768 and 1440 on KEY-1. No shell at 390 | Not supplied |
 | Design system shell | Rounded at 768 and 1440. Square at 390 | Being added |
 
 No docs, console or playground flow can pass until its scrolled screens are checked, so results of Pass below cover the other checks only. ACC-1 and ACC-2 are signed-out pages without the shell, and the design system needs to say whether that is an exception.
+
+The docs shell, measured: 16 px corners and a 1 px border. At 1440 and 768 it starts at 72 with a 12 px gap on the right and bottom. At 390 it starts at 56, runs to both screen edges and is rounded at the top, and its bottom corners show at the end of the page.
+
+### DOC-1 re-check, 29 December 2026
+
+Checked from the 18 files exported at 22:17. Findings 1 to 3 and 5 to 9 below are fixed at every size, and finding 4 is fixed at 390 and 1440. Two remain, both at 768:
+
+| # | Check | Finding | Expected |
+| --- | --- | --- | --- |
+| 1 | V4 | The full page is 3872.5 px high and its lines are blurred across half pixels. The likely cause is the sample image, which is 440 px wide, so 16:9 makes it 247.5 px high | Whole pixel heights, for example 440 by 248 |
+| 2 | V5 | Open the playground, in the first notice, is 32 px high. It is 40 px at 390 | 40 px below 1024 |
 
 ### DOC-1 Quickstart, 29 December 2026
 
