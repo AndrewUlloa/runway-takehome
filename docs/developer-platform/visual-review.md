@@ -83,10 +83,13 @@ The full list is under "Component sizes" in `design-system.md`. These are the on
 | --- | --- |
 | Button | 28, 32 or 40 px high, with 10, 12 or 16 px side padding and 8, 8 or 12 px radius |
 | Field | 28, 32 or 40 px high, with 8, 8 or 10 px radius |
-| Side navigation | 240 px wide, 36 px rows with 10 px radius, 48 px when collapsed |
+| Side navigation | 240 px column, 36 px rows that fill it with 10 px radius, 48 px when collapsed |
 | Docs header | 72 px, and 56 px on phones |
 | Modal | 640 px wide, 20 px radius, 20 px padding |
-| Dialog | 360 px wide, 16 px radius, 24 px padding |
+| Confirmation dialog | 360 px wide, 16 px radius, 24 px padding. For a yes or no question only |
+| Notice, callout, inline alert | 10 px radius, 12 px padding |
+| Code panel | 12 px radius |
+| Disabled button | `action-disabled` fill, `text-tertiary` label, `border-strong` edge |
 | Drawer | 400 px wide, 20 px radius, 8 px inset |
 | Toast | 480 px wide, 12 px radius |
 | Asset card | 16 px radius, 6 px padding, 12 px radius on media inside |
@@ -111,7 +114,7 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 
 | Flow or surface | Files checked | 390 | 768 | 1440 | Open findings |
 | --- | --- | --- | --- | --- | --- |
-| DOC-1 | 5 files, 29 December 2026: 1440 dark and light, 768 dark, 390 dark and light | **Fail** | **Fail** | **Fail** | 7, listed below. 768 light was not supplied |
+| DOC-1 | 5 files, 29 December 2026: 1440 dark and light, 768 dark, 390 dark and light | **Fail** | **Fail** | **Fail** | 8, listed below. 768 light was not supplied |
 | KEY-1 | 10 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 to 8 |
 | ACC-1 | 9 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 and 6 |
 | ACC-2 | 7 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 and 6 |
@@ -133,8 +136,9 @@ Checked from `docs/screens/DOC-1-quickstart-default-*.png`, in the default state
 | 5 | V13 | The header sets "Dev" in gray type beside the wordmark. The Open Graph images use the Runway Dev lockup | One lockup everywhere |
 | 6 | V8 | The page title is "Make your first video". The card and Open Graph image for this page say "Generate your first video" | One title |
 | 7 | V10 | The Go live card uses `console-card.jpg`, which has the cut-off step at its right edge | The corrected `console-card.jpg`, which now passes |
+| 8 | V6 | The callout has a 12 px radius. Added after the design system settled the value | 10 px radius, 12 px padding |
 
-What passes, measured: header 72 and 56 px, side navigation 240 px with 36 px rows, 720 px text column, card radius 16 px, code and callout radius 12 px, and type sizes and line heights. Large flat colors match the tokens within 1 per channel. Light and dark have the same layout, and nothing is clipped. The example cost (60 credits, $0.60), ratio, language versions and link expiry match Runway's docs.
+What passes, measured: header 72 and 56 px, side navigation 240 px with 36 px rows, 720 px text column, card radius 16 px, code radius 12 px, and type sizes and line heights. Large flat colors match the tokens within 1 per channel. Light and dark have the same layout, and nothing is clipped. The example cost (60 credits, $0.60), ratio, language versions and link expiry match Runway's docs.
 
 Notes that do not block:
 
@@ -151,13 +155,13 @@ Checked from all 38 images in `console/screens/`. Every supplied state was viewe
 | # | Check | Finding | Expected |
 | --- | --- | --- | --- |
 | 1 | V6 | All 40 px buttons sampled have an 8 px radius, and so do the 40 px fields | Buttons 12 px, fields 10 px |
-| 2 | V6 | The selected side navigation row has about 8 px radius at 768 and 1440 | 10 px |
+| 2 | V5, V6 | The selected side navigation row has about 8 px radius at 768 and 1440. At 1440, rows are 216 px wide | 10 px radius, and rows fill the 240 px column |
 | 3 | V6, V3 | Inline alerts have an 8 px radius and about 16 px padding | 10 px radius, 12 px padding |
-| 4 | V5 | The Waiting for an admin dialog at 1440 is 480 px wide with about 20 px radius | 360 px wide, 16 px radius, 24 px padding |
+| 4 | V5 | The Waiting for an admin dialog at 1440 is 480 px wide with about 20 px radius | 640 px wide, 20 px radius, 20 px padding |
 | 5 | V4 | At 1440 the project name starts at x 266 and the page title at x 274. At 768 both start at x 74 | One left edge |
 | 6 | V13 | The header shows only "runway", while the docs header and Open Graph images say Runway Dev | One lockup everywhere |
-| 7 | V1 | The disabled button uses `#191a1f` with light gray text and the same bright border as Cancel | `action-disabled` `#1f212a` with `text-disabled` `#5f6170`, or a new shared token |
-| 8 | V8 | Code boxes have an 8 px radius. The quickstart uses 12 px | One value |
+| 7 | V1 | The disabled button uses `#191a1f` with light gray text and the same bright border as Cancel | `action-disabled` `#1f212a`, `text-tertiary` `#a3a4ad` and a `border-strong` edge |
+| 8 | V8 | Code boxes have an 8 px radius. The quickstart uses 12 px | 12 px |
 
 What passes, measured on the samples: buttons and fields 40 px high, the environment picker 32 px with 8 px radius, navigation rows 36 px, the collapsed rail 48 px, the modal 640 px with about 20 px radius, the wordmark 24 px high, and type sizes and line heights. Sampled flat colors match the tokens within 1 per channel, apart from finding 7. Nothing is clipped, and the amounts and tax add up.
 
@@ -166,7 +170,7 @@ Notes that do not block:
 - The Google and Apple buttons have no logos.
 - The close icon ends about 10 px left of the content edge, and the phone menu icon starts about 4 px right of it.
 
-Shared values for the design system thread to settle: code box radius, whether a docs callout (12 px) is an inline alert (10 px), and the side navigation row, which is 240 px wide in the docs and 216 px in the console.
+The design system thread settled the shared values the same day. The table above and the component sizes use its answers.
 
 ### Card and Open Graph samples, 29 December 2026
 
@@ -190,5 +194,17 @@ Notes that do not block:
 | File | Checked | F1 | F2 | F3 | F4 | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | Design system | 29 December 2026, from `design-system/file/` | Pass | Pass | Pass | Pass | All 19 flat color swatches in each theme match the tokens within 1 per channel. Page positions come from the thread's own list, not a direct look at Paper |
+
+### Components page, 29 December 2026
+
+Checked from the component and shell images in `design-system/file/`. The page isn't passed yet.
+
+| # | Check | Finding | Expected |
+| --- | --- | --- | --- |
+| 1 | V4 | In the phone sheet, the close icon sits about 8 px lower than the title. In the modal and drawer they line up | Lined up |
+| 2 | V1 | The disabled tab label is about `#a1a1a4` in light, which is `text-disabled`. Disabled buttons, fields and choices use the darker label | `text-tertiary` |
+| 3 | V13 | The site header sets "Dev" in gray type beside the wordmark | The Runway Dev lockup |
+
+What passes: 40 px buttons have a 12 px radius and 40 px fields 10 px. The 32 and 28 px sizes have 8 px. The modal, confirmation, drawer and toast widths match. The shell surface has a 16 px radius. The page shell in light and the 390 shell were not exported, so they are not reviewed.
 
 Both suggestions on the design system file were fixed and re-checked the same day: the type sample now shows all 12 sizes, and the standard allows its Start here page to link to every file.
