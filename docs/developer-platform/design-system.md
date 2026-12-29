@@ -235,17 +235,21 @@ In Paper, pass your list as `tree` and your top links as `links`. The DS-5 board
 
 ### Scrolling lists
 
-The side navigation, the site menu and long menus fade at an edge when more of the list lies past it. Page content never fades.
+The side navigation, the site menu, "On this page" and long menus fade at an edge when more of the list lies past it. Page content never fades.
 
 | Position | Top edge | Bottom edge |
 | --- | --- | --- |
-| At the top | none | 24 pixel fade |
-| In the middle | 24 pixel fade | 24 pixel fade |
-| At the end | 24 pixel fade | none |
+| At the top | none | 32 pixel fade |
+| In the middle | 32 pixel fade | 32 pixel fade |
+| At the end | 32 pixel fade | none |
 | Everything fits | none | none |
 
+- **Shape:** a straight line from transparent to solid. It grows with scrolling, so 16 pixels past the edge gives a 16 pixel fade, up to 32.
+- **Menus and selects:** only the list inside fades. The border and padding of the popup don't.
+- **End of a page:** the side navigation gets shorter, so its fade sits just above the footer.
+- **Forced colors:** no fade.
 - **In code:** use a `mask-image` gradient on the scrolling element, driven by `animation-timeline: scroll(self)`. The mask works on any background. Browsers without scroll timelines show no fade.
-- **Keyboard:** set `scroll-padding-block: 24px`, so a focused row stops clear of the fade.
+- **Keyboard:** set `scroll-padding-block: 32px`, so a focused row stops clear of the fade.
 - **In Paper:** `Shell` fades its side navigation by itself on `screen` and `workspace` boards. Set `sidebarScroll` to move the list. On `Sidebar`, `SelectContent` and `ComboboxContent`, set `view` to the height you can see and `scroll` to how far the list has moved. For any other list, use `ScrollFade`.
 
 The DS-6 boards show every position in dark and light.
