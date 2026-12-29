@@ -166,6 +166,7 @@ C6 reads "lifeline" in the brief as [Liveline](https://github.com/benjitaylor/li
 | X12 | Everything documented | Each thread | Delivery | Every release |
 | X13 | Pixel-perfect screens | Visual review | All design threads | Every release |
 | X14 | Independent check that no flow has a gap | Flow review | Product, delivery | Every release |
+| X15 | Organized Paper files with covers | Each design thread | Visual review | Every release |
 
 ## Dependencies
 
@@ -281,14 +282,15 @@ How a review works:
 A release is ready when all of these are true:
 
 1. Every coverage row and scheduled flow in the release links to finished work that has passed all three reviews.
-2. Legal has reviewed anything about terms, enforcement, money, sharing or brand use. This is a review by Claude and does not replace a lawyer.
-3. Proposed functionality is labeled where Runway doesn't offer it today.
-4. Each thread's documentation is in `docs/developer-platform/` in its own file.
-5. The release blog post is drafted.
+2. Every Paper file the release uses passes the visual review's file checks (F1 to F4) for covers and organization.
+3. Legal has reviewed anything about terms, enforcement, money, sharing or brand use. This is a review by Claude and does not replace a lawyer.
+4. Proposed functionality is labeled where Runway doesn't offer it today.
+5. Each thread's documentation is in `docs/developer-platform/` in its own file.
+6. The release blog post is drafted.
 
 ### Results
 
-The flow review's first round covered written specs only. 12 of the 55 flows at that time passed. After fixes to the product, legal and delivery files, 14 of 62 pass. Most of the rest wait on updated console and playground specs. Most failures trace to five blockers, listed here. Settled items still need a recheck by the flow review. No product screen has been submitted, so no release has passed.
+The flow review's first round covered written specs only. 12 of the 55 flows at that time passed. After fixes to the product, legal and delivery files, 17 of 62 pass. Most of the rest wait on updated console and playground specs. Most failures trace to five blockers, listed here. Settled items still need a recheck by the flow review. No product screen has been submitted, so no release has passed.
 
 | Blocker | How it is being settled | Owner |
 | --- | --- | --- |
@@ -302,6 +304,8 @@ Final drawing waits on the screens these touch.
 The R0 design tokens (PR 8) passed accessibility review on December 29, 2026, after five requested changes. Detailed accessibility results are in that thread's `accessibility.md`.
 
 The visual review has checked the card and OG samples for execution only, because Andrew hasn't chosen a direction yet. All 16 OG images, 5 long-title tests and 10 of 11 cards passed. `console-card.jpg` failed and is being fixed. The video loop is not reviewed.
+
+Paper file checks: the design system file passes F1 to F4. The docs, console, playground and emails files are not reviewed yet.
 
 | Release | Visual | Flow | Accessibility |
 | --- | --- | --- | --- |
