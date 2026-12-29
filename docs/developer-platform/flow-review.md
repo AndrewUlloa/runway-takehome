@@ -6,11 +6,11 @@ Round 1, December 29, 2026, with the first rechecks included. It covers written 
 
 | Read | Version |
 | --- | --- |
-| Product plan, information architecture, flow map | `4af162e`, rechecked at `ce71b02` |
+| Product plan, information architecture, flow map | `4af162e`, rechecked at `a02a5b0` |
 | Delivery plan | `e9409e7`, rechecked at `42c9200` |
 | Console spec | `fd37f3c` |
 | Playground spec | `fd0bdb3` |
-| Legal requirements | `9449efc`, rechecked at `6bdd5bd` |
+| Legal requirements | `9449efc`, rechecked at `d895f55` |
 
 ## Result
 
@@ -56,7 +56,7 @@ The findings above are kept as first reported. A finding closes only when every 
 
 | Finding | Status | Still needed |
 | --- | --- | --- |
-| R8, R16, R17, R21, R22, R23, R24 | Closed | |
+| R8, R16, R17, R21, R22, R23, R24, R25 | Closed | |
 | R1 | Product fixed | Docs page, console and demo, when submitted |
 | R2, R14 | Product fixed. Free credits cover images and video | Playground |
 | R3 | Product and legal agree: model, then organization | Console |
@@ -65,7 +65,7 @@ The findings above are kept as first reported. A finding closes only when every 
 | R9 | Product added ACC-8. It ships in R3 with invitations, because R1 and R2 are designed for a single owner | Console and emails |
 | R10, R13, R15 | Product published one set of levels, recipients and alert order | Console and emails |
 | R19 | Product proposes `402` for caps and an empty balance | Console |
-| R4, R5, R11, R12, R18, R20, R25 | Open | Owner's change |
+| R4, R5, R11, R12, R18, R20 | Open | Owner's change |
 
 ## Flow results
 
@@ -76,7 +76,7 @@ The findings above are kept as first reported. A finding closes only when every 
 | ACC-1 | Fail | R5 |
 | ACC-2 | Fail | R5 |
 | ACC-3 | Fail | R4, R5 |
-| ACC-4 | Fail | R5, R15, R25 |
+| ACC-4 | Fail | R5, R15 |
 | ACC-5, ACC-6, ACC-7 | Fail | R5 |
 | ACC-8 | Fail | R5, R9 |
 | ACC-9 | Fail | R5 |
