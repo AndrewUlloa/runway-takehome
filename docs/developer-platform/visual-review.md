@@ -115,10 +115,10 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 | Flow or surface | Files checked | 390 | 768 | 1440 | Open findings |
 | --- | --- | --- | --- | --- | --- |
 | DOC-1 | 5 files, 29 December 2026: 1440 dark and light, 768 dark, 390 dark and light | **Fail** | **Fail** | **Fail** | 8, listed below. 768 light was not supplied |
-| KEY-1 | 10 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 to 8 |
+| KEY-1 | 10 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 to 9 |
 | ACC-1 | 9 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 and 6 |
 | ACC-2 | 7 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 and 6 |
-| BIL-1 | 12 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 to 7 |
+| BIL-1 | 12 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 to 7, and 9 |
 | PLY-1 to PLY-4 | None yet | Not reviewed | Not reviewed | Not reviewed | |
 
 Rows are added as other flows, emails and the demo are submitted.
@@ -162,12 +162,12 @@ Checked from all 38 images in `console/screens/`. Every supplied state was viewe
 | 6 | V13 | The header shows only "runway", while the docs header and Open Graph images say Runway Dev | One lockup everywhere |
 | 7 | V1 | The disabled button uses `#191a1f` with light gray text and the same bright border as Cancel | `action-disabled` `#1f212a`, `text-tertiary` `#a3a4ad` and a `border-strong` edge |
 | 8 | V8 | Code boxes have an 8 px radius. The quickstart uses 12 px | 12 px |
+| 9 | V7 | Model Routers in the side navigation uses a route icon. Added after the Icons page set one icon per meaning | `waypoints` |
 
 What passes, measured on the samples: buttons and fields 40 px high, the environment picker 32 px with 8 px radius, navigation rows 36 px, the collapsed rail 48 px, the modal 640 px with about 20 px radius, the wordmark 24 px high, and type sizes and line heights. Sampled flat colors match the tokens within 1 per channel, apart from finding 7. Nothing is clipped, and the amounts and tax add up.
 
 Notes that do not block:
 
-- The Google and Apple buttons have no logos.
 - The close icon ends about 10 px left of the content edge, and the phone menu icon starts about 4 px right of it.
 
 The design system thread settled the shared values the same day. The table above and the component sizes use its answers.
@@ -194,6 +194,18 @@ Notes that do not block:
 | File | Checked | F1 | F2 | F3 | F4 | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | Design system | 29 December 2026, from `design-system/file/` | Pass | Pass | Pass | Pass | All 19 flat color swatches in each theme match the tokens within 1 per channel. Page positions come from the thread's own list, not a direct look at Paper |
+| Brand guidelines | 29 December 2026, from `brand/file/` | Pass | Pass | Pass | Open | F4 waits on one rule for group labels, below. Shared cover parts sit exactly where they do on the design system cover. Every color swatch matches the tokens within 1 per channel. Positions come from the thread's own list |
+
+### Brand guidelines pages, 29 December 2026
+
+All ten guide pages were viewed. The early art on the Imagery page is a known gap and isn't counted. Open findings:
+
+1. The Color page says one blue button per view. The Layout page says one main button per area. There should be one rule.
+2. The Layout page's sizes don't include the values settled today: field, notice and code panel sizes, and 360 px dialogs only for a yes or no question.
+3. The Typography page gives page titles as 36 px. Console page titles are 24 px, and the quickstart title is 28 px on phones.
+4. Group labels have a white fill, but `paper-files.md` says no fill. The brand file is also missing from that standard's file table.
+
+The Icons page asks for company names in text without logos, so the Google and Apple sign-in buttons are right as drawn.
 
 ### Components page, 29 December 2026
 
