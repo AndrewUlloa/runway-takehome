@@ -216,7 +216,7 @@ For each main screen, provide:
 2. Focus, touch, loading, empty, error and permission states.
 3. Reading order, heading levels and names for icon-only controls.
 4. A reduced motion note for anything that moves.
-5. A French or Portuguese version and a Japanese or Korean version of the template.
+5. A French or Portuguese version and a Japanese or Korean version of the template. For R1 and R2, these are layout tests at phone size with draft text marked as draft. Reviewed translations at all sizes are due in R3.
 
 Contrast and layout can be checked from designs. Keyboard, screen reader, zoom and forced colors need the built pages, so passing a design review does not mean WCAG conformance. Before release, test with VoiceOver on Safari and iOS, NVDA on Firefox or Chrome, and TalkBack on Android.
 
@@ -254,7 +254,7 @@ Sampled text in the rendered desktop screens measures 5.14:1 or higher in light 
 | DOC-1-E | All | Name each copy button by its content, such as "Copy Python code" |
 | DOC-1-F | All | "If it fails" needs column headers, or to be marked up as a description list |
 | DOC-1-G | All | In sidebar rows that both open a page and expand, the link and the toggle are separate targets with separate names |
-| DOC-1-H | All | Focus, touch, search, copy failure and drawer states, heading levels and reading order, a reduced motion note, and one French or Portuguese and one Japanese or Korean version |
+| DOC-1-H | All | Focus, touch, search, copy failure and drawer states, heading levels and reading order, a reduced motion note, and one French or Portuguese and one Japanese or Korean layout test at phone size, with draft text |
 
 Notes that do not block: the "Official SDK" label disappears on phones, so put it in the picker or under the code. The install command should follow the chosen language without moving the page. The search shortcut should read "Ctrl K" on Windows and Linux.
 
