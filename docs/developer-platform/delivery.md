@@ -46,25 +46,26 @@ Flow IDs come from product's flow map. Every flow in it has one release and one 
 
 | Release | Area | Flows | Design owner |
 | --- | --- | --- | --- |
-| R1 | Accounts | ACC-1, ACC-2 | API console |
-| R1 | Docs | DOC-1, DOC-2, DOC-3, DOC-4 | Docs site |
+| R1 | Accounts | ACC-1, ACC-2, PRJ-1 | API console |
+| R1 | Docs | DOC-1, DOC-2, DOC-3, DOC-4, DOC-6 | Docs site |
 | R1 | Playground | PLY-1, PLY-2, PLY-3, PLY-4, PLY-5 | Playground |
 | R1 | Keys | KEY-1, KEY-4 | API console |
-| R1 | Usage and credits | USE-1, BIL-1 | API console |
-| R2 | Accounts | ACC-4 | API console |
-| R2 | Keys | KEY-2, KEY-3, KEY-5 | API console |
+| R1 | Usage and credits | USE-1, BIL-1, BIL-4 | API console |
+| R1 | Policy | POL-1 | Playground and API console, with legal |
+| R2 | Accounts and projects | ACC-4, ACC-7, PRJ-2, PRJ-3 | API console |
+| R2 | Keys | KEY-2, KEY-3, KEY-5, KEY-7 | API console |
 | R2 | Usage | USE-2, USE-3 | API console |
 | R2 | Limits | LIM-1, LIM-2, LIM-3 | API console |
-| R2 | Billing | BIL-2, BIL-3, BIL-4, BIL-5 | API console |
-| R2 | Policy | POL-1, POL-2, POL-3 | API console, with legal |
-| R2 | Integration | INT-1, INT-2 | API console, with content |
+| R2 | Billing | BIL-2, BIL-3, BIL-5 | API console |
+| R2 | Policy | POL-2, POL-3 | API console, with legal |
+| R2 | Integration | INT-1, INT-2, INT-3 | API console, with content |
 | R3 | Accounts | ACC-3, ACC-5, ACC-6 | API console |
 | R3 | Docs | DOC-5 | Docs site, with content |
-| R3 | Playground | PLY-6, PLY-7, PLY-8 | Playground |
+| R3 | Playground | PLY-6, PLY-7, PLY-8, PLY-9 | Playground |
 | R3 | Keys and usage | KEY-6, USE-4, USE-5 | API console |
 | R4 | Enterprise | ENT-1, ENT-2, ENT-3 | API console, with product |
 
-R1 creates each key inside an environment, because adding that field later would mean redrawing the key screens. Creating and managing environments waits for R2. Moving to an Enterprise contract is part of ENT-1, so ACC-5 covers only the move from individual to team.
+R1 creates each key inside an environment, because adding that field later would mean redrawing the key screens. Creating and managing environments waits for R2. An empty balance and a refused request are in R1 because both can happen on a person's first run. Moving to an Enterprise contract is part of ENT-1, so ACC-5 covers only the move from individual to team.
 
 ## Coverage
 
@@ -240,11 +241,11 @@ These are not in the brief, but the job posting asks for them or Runway's curren
 | G11 | Empty, loading, error and outage states | Easy to miss when each thread draws its main flow first | Each design thread | Every release |
 | G12 | Localized emails | The brief localizes the site and OG assets, and doesn't mention email | Emails, with content | R3 |
 | G13 | A public Runway lookalike conflicts with search optimization | A site that looks like Runway's docs shouldn't be indexed as if it were. Keep the preview unindexed and labeled as an independent concept, and check optimization against the built pages | Legal, with docs site | R1 |
-| G14 | No flow for managing projects: create a second one, switch, set a spend cap, archive | Structure has project settings, but the flow map has nothing that reaches them | Product | R2 |
-| G15 | No flow for managing environments | Keys belong to one, so someone has to create and edit them | Product | R2 |
-| G16 | No flow for reporting a shared creation, or having it taken down | Needed before anything is public | Product, with legal | R3 |
-| G17 | No flow for searching the docs, or for an outage | Both are common ways into and out of a page | Product | R1 |
-| G18 | No flow for notification preferences | Limit, billing and key emails need a place to manage who receives them | Product | R2 |
+| G14 | Closed by PRJ-1 (R1), PRJ-2 (R2). Was: no flow for managing projects: create a second one, switch, set a spend cap, archive | Structure has project settings, but the flow map has nothing that reaches them | Product | R1 and R2 |
+| G15 | Closed by PRJ-3. Was: no flow for managing environments | Keys belong to one, so someone has to create and edit them | Product | R2 |
+| G16 | Closed by PLY-9. Was: no flow for reporting a shared creation, or having it taken down | Needed before anything is public | Product, with legal | R3 |
+| G17 | Closed by DOC-6 (R1), INT-3 (R2). Was: no flow for searching the docs, or for an outage | Both are common ways into and out of a page | Product | R1 and R2 |
+| G18 | Closed by ACC-7. Was: no flow for notification preferences | Limit, billing and key emails need a place to manage who receives them | Product | R2 |
 
 ## Review and release gate
 
