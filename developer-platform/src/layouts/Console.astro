@@ -1,9 +1,11 @@
 ---
+import { AccountMenu } from "../components/console/AccountMenu";
 import { Credits, ProjectName } from "../components/console/HeaderState";
 import Sidebar from "../components/console/Sidebar.astro";
 import { buttonVariants } from "../components/ui/button-variants";
 import { ROUTES } from "../docs/links";
 import { type Lang, localPath } from "../docs/locales";
+import { findPage } from "../docs/pages";
 import { translator, wordsFor } from "../docs/translate";
 import { cn } from "../lib/utils";
 import Shell from "./Shell.astro";
@@ -14,25 +16,26 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = translator(lang);
-const words = wordsFor(lang);
+const words = wordsFor(lang, "shared");
+const versions = findPage(Astro.url.pathname)?.versions ?? [];
 ---
 
-<Shell lang={lang} navLabel={t("Console")} rail>
+<Shell lang={lang} navLabel={t("Console")} console rail>
   <Fragment slot="header">
     <ProjectName client:load />
     <div class="console-actions">
-      <a class={cn(buttonVariants(), "max-lg:hidden")} data-slot="button" href={localPath(ROUTES.quickstart, lang)}>{t("Docs")}</a>
-      <a class={cn(buttonVariants(), "max-lg:hidden")} data-slot="button" href={localPath(ROUTES.playground, lang)}>{t("Playground")}</a>
+      <a class={cn(buttonVariants(), "max-lg:hidden text-text-secondary!")} data-slot="button" href={localPath(ROUTES.quickstart, lang)}>{t("Docs")}</a>
+      <a class={cn(buttonVariants(), "max-lg:hidden text-text-secondary!")} data-slot="button" href={localPath(ROUTES.playground, lang)}>{t("Playground")}</a>
       <Credits client:load words={words} />
     </div>
   </Fragment>
-  <Sidebar lang={lang} slot="sidebar" />
+  <Sidebar lang={lang} slot="sidebar">
+    <AccountMenu client:load versions={versions} words={words} />
+  </Sidebar>
   <div class="console-page">
     <noscript>{t("This demo needs JavaScript, because it runs in your browser.")}</noscript>
     <slot />
   </div>
   <Sidebar lang={lang} slot="menu" />
-  <a class={buttonVariants({ size: "lg" })} data-slot="button" href={localPath(ROUTES.quickstart, lang)} slot="menu-action">
-    {t("Read the quickstart")}
-  </a>
+  <AccountMenu client:load phone slot="menu-action" versions={versions} words={words} />
 </Shell>

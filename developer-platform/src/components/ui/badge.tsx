@@ -1,5 +1,12 @@
 import { cva, type VariantProps } from "class-variance-authority";
-import { CircleAlert, CircleCheck } from "lucide-react";
+import {
+  CircleAlert,
+  CircleCheck,
+  type LucideIcon,
+  Minus,
+  TriangleAlert,
+} from "lucide-react";
+import { cn } from "../../lib/utils";
 
 const badgeVariants = cva(
   "inline-flex items-center gap-1.5 justify-self-start rounded-sm px-2 py-0.5 text-secondary font-medium",
@@ -7,6 +14,8 @@ const badgeVariants = cva(
     variants: {
       tone: {
         success: "bg-bg-success-subtle text-text-success",
+        warning: "bg-bg-warning-subtle text-text-warning",
+        neutral: "bg-bg-inset text-text-secondary",
         danger: "bg-bg-danger-subtle text-text-danger",
       },
     },
@@ -14,13 +23,34 @@ const badgeVariants = cva(
   },
 );
 
+export type Tone = NonNullable<VariantProps<typeof badgeVariants>["tone"]>;
+
+const ICONS: Record<Tone, LucideIcon> = {
+  success: CircleCheck,
+  warning: TriangleAlert,
+  danger: CircleAlert,
+  neutral: Minus,
+};
+
 export function Badge({
-  tone,
+  tone = "success",
   children,
-}: VariantProps<typeof badgeVariants> & { children: string }) {
-  const Icon = tone === "danger" ? CircleAlert : CircleCheck;
+  plainOnPhones,
+}: {
+  tone?: Tone;
+  children: string;
+  /** Drops the tint on phones, where a list has many. */
+  plainOnPhones?: boolean;
+}) {
+  const Icon = ICONS[tone];
   return (
-    <span className={badgeVariants({ tone })} data-slot="badge">
+    <span
+      className={cn(
+        badgeVariants({ tone }),
+        plainOnPhones && "max-md:bg-transparent max-md:px-0",
+      )}
+      data-slot="badge"
+    >
       <Icon aria-hidden size={14} strokeWidth={1.5} />
       {children}
     </span>

@@ -1,12 +1,6 @@
 import { useText, type Words } from "../docs/text";
-import { setTheme, useTheme } from "../docs/theme";
+import { setTheme, THEMES, useTheme } from "../docs/theme";
 import { OptionSelect } from "./OptionSelect";
-
-const THEMES = [
-  { value: "dark", label: "Dark" },
-  { value: "light", label: "Light" },
-  { value: "system", label: "System" },
-] as const;
 
 export function ThemeSelect({ words }: { words?: Words }) {
   const { t } = useText(words);

@@ -1,6 +1,11 @@
-import { Plus } from "lucide-react";
+import { Ban, CircleCheck, Ellipsis, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { dateFormat, parseDate, typedDate } from "../../docs/format";
+import {
+  capitalize,
+  dateFormat,
+  parseDate,
+  typedDate,
+} from "../../docs/format";
 import { ROUTES } from "../../docs/links";
 import { localized, type Text, useText } from "../../docs/text";
 import {
@@ -22,14 +27,22 @@ import { termsStep } from "../terms";
 import { Alert } from "../ui/alert";
 import { Badge } from "../ui/badge";
 import { Button, ButtonLink } from "../ui/button";
+import { buttonVariants } from "../ui/button-variants";
 import { Calendar } from "../ui/calendar";
 import { Choices } from "../ui/choices";
 import { Dialog, type DialogStep } from "../ui/dialog";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "../ui/dropdown-menu";
 import { Input } from "../ui/field";
 import { Offline } from "./Offline";
 import { takeFlag, useAccount } from "./use-account";
 
 const REQUEST_MS = 900;
+const EXPIRING_DAYS = 14;
 const DEFAULT_NAME = "Local development";
 
 const EXPIRY = ["never", "30", "60", "90", "date"] as const;
@@ -55,12 +68,42 @@ function dateError(text: string, { lang, t, day }: Text) {
     : "";
 }
 
-function expiryText({ expiresAt }: ApiKey, { t, day, daysLeft }: Text) {
-  if (expiresAt === null) return t("Never");
+/** The badge, and the two lines under "Expires". `phone` is the one line that
+ * phones have room for. */
+function describe(key: ApiKey, { t, day, daysLeft, sinceDay }: Text) {
+  const { createdAt, disabledAt, expiresAt, lastUsedAt } = key;
+  const created = t("Created {time}", { time: sinceDay(createdAt) });
+  if (disabledAt !== null) {
+    const title = t("Disabled {time}", { time: sinceDay(disabledAt) });
+    return {
+      tone: "neutral",
+      status: t("Disabled"),
+      expiry: title,
+      detail: t("by you"),
+      phone: title,
+    } as const;
+  }
+  const active =
+    lastUsedAt === null
+      ? ({ tone: "neutral", status: t("Unused") } as const)
+      : ({ tone: "success", status: t("Active") } as const);
+  if (expiresAt === null) {
+    const expiry = t("No expiry");
+    return { ...active, expiry, detail: created, phone: expiry };
+  }
   const left = Math.ceil((expiresAt - Date.now()) / DAY_MS);
-  if (left <= 0) return t("Expired {date}", { date: day(expiresAt) });
-  return left <= 14 ? daysLeft(left) : day(expiresAt);
+  const detail = left > 0 ? daysLeft(left) : capitalize(sinceDay(expiresAt));
+  const lines = { expiry: day(expiresAt), detail, phone: detail };
+  if (left <= 0)
+    return { ...lines, tone: "danger", status: t("Expired") } as const;
+  if (left <= EXPIRING_DAYS)
+    return { ...lines, tone: "warning", status: t("Expiring") } as const;
+  return { ...lines, ...active };
 }
+
+/** Brings the calendar into view when it opens below the fold. */
+const showDate = (dates: HTMLElement | null) =>
+  dates?.scrollIntoView({ block: "nearest" });
 
 type Step = "terms" | "form" | "copy" | "leave" | "check" | "disable";
 
@@ -71,7 +114,7 @@ export const Keys = localized(function Keys() {
 
 function KeysPage({ state }: { state: DemoState }) {
   const text = useText();
-  const { lang, t, to, credits, day } = text;
+  const { lang, t, to, ago, credits, day } = text;
   const online = useOnline();
   const [step, setStep] = useState<Step | null>(null);
   const [agreed, setAgreed] = useState(false);
@@ -94,15 +137,21 @@ function KeysPage({ state }: { state: DemoState }) {
   const opener = useRef("create-key");
   const secretPanel = useRef<HTMLDivElement>(null);
 
-  const keys = state.keys.filter(({ disabledAt }) => disabledAt === null);
+  /** Says which key was just disabled, and takes focus from the modal. */
+  const [disabled, setDisabled] = useState<ApiKey | null>(null);
+  const notice = useRef<HTMLElement>(null);
+
+  const { keys } = state;
+  const usable = keys.some(({ disabledAt }) => disabledAt === null);
   const paid = balance(state).paid;
 
-  const open = () => {
+  /** A replacement starts from the old key's settings. */
+  const open = (from?: ApiKey) => {
+    const suggested = from?.name ?? DEFAULT_NAME;
+    const where = from?.environment ?? "development";
     opener.current = "create-key";
-    setName(
-      keyNameError(DEFAULT_NAME, "development", state.keys) ? "" : DEFAULT_NAME,
-    );
-    setEnvironment("development");
+    setName(keyNameError(suggested, where, keys) ? "" : suggested);
+    setEnvironment(where);
     setExpiry("never");
     setDate("");
     setAgreed(false);
@@ -139,7 +188,7 @@ function KeysPage({ state }: { state: DemoState }) {
     else setStep(null);
   };
 
-  const nameError = keyNameError(name, environment, state.keys, t) ?? "";
+  const nameError = keyNameError(name, environment, keys, t) ?? "";
   const expiryError = expiry === "date" ? dateError(date, text) : "";
 
   const create = () => {
@@ -162,11 +211,12 @@ function KeysPage({ state }: { state: DemoState }) {
           : expiry === "date"
             ? (parseDate(date, lang) as Date).setHours(23, 59, 59)
             : Date.now() + Number(expiry) * DAY_MS;
-      const made = createKey({ name, environment, expiresAt }, state.keys);
+      const made = createKey({ name, environment, expiresAt }, keys);
       updateDemo((current) => ({
         ...current,
         keys: [made.key, ...current.keys],
       }));
+      setDisabled(null);
       setKey(made.key);
       setSecret(made.secret);
       setStep("copy");
@@ -202,6 +252,7 @@ function KeysPage({ state }: { state: DemoState }) {
   };
 
   const disable = () => {
+    setDisabled(key);
     updateDemo((current) => ({
       ...current,
       keys: current.keys.map((item) =>
@@ -244,6 +295,7 @@ function KeysPage({ state }: { state: DemoState }) {
       }),
     form: () => ({
       title: t("Create API key"),
+      pinned: expiry === "date",
       actions: (
         <>
           <Button size="lg" blocked={busy} onClick={close} variant="secondary">
@@ -311,7 +363,9 @@ function KeysPage({ state }: { state: DemoState }) {
             disabled={busy}
             hint={
               expiry === "never"
-                ? t("It works until you disable it.")
+                ? t(
+                    "It works until you disable it. You can add an expiry date at any time.",
+                  )
                 : expiry === "date"
                   ? undefined
                   : t("It stops working on {date}.", {
@@ -332,7 +386,10 @@ function KeysPage({ state }: { state: DemoState }) {
             value={expiry}
           />
           {expiry === "date" && (
-            <div className="grid gap-3">
+            <div
+              className="grid items-start gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6"
+              ref={showDate}
+            >
               <Input
                 error={submitted ? expiryError : ""}
                 hint={t(
@@ -514,7 +571,6 @@ function KeysPage({ state }: { state: DemoState }) {
                 <Badge tone="success">200 OK</Badge>
                 <CodeBlock
                   code={`{\n  "creditBalance": ${paid},\n  …\n}`}
-                  copyLabel={t("Copy response")}
                   language="javascript"
                   title={t("Response")}
                 />
@@ -523,9 +579,11 @@ function KeysPage({ state }: { state: DemoState }) {
           },
     disable: () => ({
       title: t("Disable {name}?", { name: key?.name ?? "" }),
-      description: t(
-        "Requests with this key will stop working. This is final.",
-      ),
+      description: `${
+        key?.lastUsedAt
+          ? t("Your app used this key {time}.", { time: ago(key.lastUsedAt) })
+          : t("Nothing has used this key yet.")
+      } ${t("Requests that use it will fail right away with a 401 error. You can't turn it back on.")}`,
       size: "small",
       actions: (
         <>
@@ -542,11 +600,28 @@ function KeysPage({ state }: { state: DemoState }) {
           </Button>
         </>
       ),
+      children: key?.lastUsedAt && (
+        <p>
+          {t("To avoid downtime, switch your app to a new key first.")}{" "}
+          <button
+            className="cursor-pointer font-medium underline underline-offset-2"
+            onClick={() => open(key)}
+            type="button"
+          >
+            {t("Create a replacement key")}
+          </button>
+        </p>
+      ),
     }),
   };
 
   const createButton = (
-    <Button size="lg" id="create-key" onClick={open} variant="primary">
+    <Button
+      size="lg"
+      id="create-key"
+      onClick={() => open()}
+      variant={disabled ? "secondary" : "primary"}
+    >
       <Plus aria-hidden size={16} strokeWidth={1.5} />
       {t("Create API key")}
     </Button>
@@ -554,6 +629,27 @@ function KeysPage({ state }: { state: DemoState }) {
 
   return (
     <>
+      {disabled && (
+        <section
+          aria-labelledby="disabled-title"
+          className="notice"
+          ref={notice}
+          tabIndex={-1}
+        >
+          <CircleCheck aria-hidden size={16} strokeWidth={1.5} />
+          <div>
+            <p className="font-medium" id="disabled-title">
+              {t("{name} is disabled", { name: disabled.name })}
+            </p>
+            <p className="text-secondary">
+              {t("Requests that use it now fail with a 401 error.")}
+            </p>
+          </div>
+          <Button onClick={() => open(disabled)} variant="secondary">
+            {t("Create a replacement key")}
+          </Button>
+        </section>
+      )}
       <div className="console-head">
         <div>
           <h1>{t("API keys")}</h1>
@@ -589,40 +685,44 @@ function KeysPage({ state }: { state: DemoState }) {
         </section>
       ) : (
         <>
-          <Alert
-            action={
-              <ButtonLink
-                size="lg"
-                variant="secondary"
-                href={
-                  paid
-                    ? `${to(ROUTES.quickstart)}#send-a-prompt`
-                    : `${to(ROUTES.credits)}?add`
-                }
-              >
-                {paid ? t("Send a prompt") : t("Add credits")}
-              </ButtonLink>
-            }
-            title={
-              paid
-                ? t("You're ready for your first request")
-                : t("Add credits before your first request")
-            }
-            tone="info"
-          >
-            {paid
-              ? t("The quickstart has the code. It uses 60 credits.")
-              : t(
-                  "Keys are free, but making something uses credits. $10 buys 1,000.",
-                )}
-          </Alert>
+          {usable && !disabled && (
+            <Alert
+              action={
+                <ButtonLink
+                  size="lg"
+                  variant="secondary"
+                  href={
+                    paid
+                      ? `${to(ROUTES.quickstart)}#send-a-prompt`
+                      : `${to(ROUTES.credits)}?add`
+                  }
+                >
+                  {paid ? t("Send a prompt") : t("Add credits")}
+                </ButtonLink>
+              }
+              title={
+                paid
+                  ? t("You're ready for your first request")
+                  : t("Add credits before your first request")
+              }
+              tone="info"
+            >
+              {paid
+                ? t("The quickstart has the code. It uses 60 credits.")
+                : t(
+                    "Keys are free, but making something uses credits. $10 buys 1,000.",
+                  )}
+            </Alert>
+          )}
           <table className="keys">
             <caption className="visually-hidden">{t("API keys")}</caption>
             <thead>
               <tr>
                 <th scope="col">{t("Name")}</th>
-                <th scope="col">{t("Key")}</th>
-                <th scope="col">{t("Environment")}</th>
+                <th data-wide scope="col">
+                  {t("Environment")}
+                </th>
+                <th scope="col">{t("Status")}</th>
                 <th scope="col">{t("Expires")}</th>
                 <th scope="col">{t("Last used")}</th>
                 <th scope="col">
@@ -631,34 +731,72 @@ function KeysPage({ state }: { state: DemoState }) {
               </tr>
             </thead>
             <tbody>
-              {keys.map((item) => (
-                <tr key={item.id}>
-                  <th scope="row">{item.name}</th>
-                  <td data-label={t("Key")}>
-                    <code>key_…{item.last4}</code>
-                  </td>
-                  <td data-label={t("Environment")}>
-                    {t(ENVIRONMENT_NAMES[item.environment])}
-                  </td>
-                  <td data-label={t("Expires")}>{expiryText(item, text)}</td>
-                  <td data-label={t("Last used")}>
-                    {item.lastUsedAt ? day(item.lastUsedAt) : t("Never")}
-                  </td>
-                  <td>
-                    <Button
-                      aria-label={t("Disable {name}", { name: item.name })}
-                      id={`disable-${item.id}`}
-                      onClick={() => {
-                        opener.current = `disable-${item.id}`;
-                        setKey(item);
-                        setStep("disable");
-                      }}
-                    >
-                      {t("Disable")}
-                    </Button>
-                  </td>
-                </tr>
-              ))}
+              {keys.map((item) => {
+                const shown = describe(item, text);
+                const where = t(ENVIRONMENT_NAMES[item.environment]);
+                const used = item.lastUsedAt && ago(item.lastUsedAt);
+                return (
+                  <tr key={item.id}>
+                    <th scope="row">
+                      <span className="key-name">{item.name}</span>
+                      <span className="key-id">
+                        <span>{where}</span> <code>key_…{item.last4}</code>
+                      </span>
+                    </th>
+                    <td data-cell="where">{where}</td>
+                    <td data-cell="status">
+                      <Badge plainOnPhones tone={shown.tone}>
+                        {shown.status}
+                      </Badge>
+                    </td>
+                    <td data-cell="expires" data-tone={shown.tone}>
+                      <span className="max-md:hidden">{shown.expiry}</span>
+                      <small className="max-md:hidden">{shown.detail}</small>
+                      <small className="md:hidden">{shown.phone}</small>
+                    </td>
+                    <td data-cell="used">
+                      <span className="max-md:hidden">
+                        {used ? capitalize(used) : t("Never")}
+                      </span>
+                      <small className="md:hidden">
+                        {used
+                          ? t("Used {time}", { time: used })
+                          : t("Never used")}
+                      </small>
+                    </td>
+                    <td data-cell="more">
+                      {item.disabledAt === null && (
+                        <DropdownMenu>
+                          <DropdownMenuTrigger
+                            aria-label={t("More actions for {name}", {
+                              name: item.name,
+                            })}
+                            className={buttonVariants({ size: "icon" })}
+                            data-slot="button"
+                            id={`more-${item.id}`}
+                          >
+                            <Ellipsis aria-hidden size={16} strokeWidth={1.5} />
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent>
+                            <DropdownMenuItem
+                              onClick={() => {
+                                opener.current = `more-${item.id}`;
+                                setDisabled(null);
+                                setKey(item);
+                                setStep("disable");
+                              }}
+                              variant="destructive"
+                            >
+                              <Ban aria-hidden size={16} strokeWidth={1.5} />
+                              {t("Disable")}
+                            </DropdownMenuItem>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      )}
+                    </td>
+                  </tr>
+                );
+              })}
             </tbody>
           </table>
         </>
@@ -669,6 +807,7 @@ function KeysPage({ state }: { state: DemoState }) {
         onClose={close}
         open={step !== null}
         returnTo={() =>
+          notice.current ??
           document.getElementById(opener.current) ??
           document.getElementById("create-key")
         }

@@ -76,6 +76,31 @@ export const seconds = (ms: number, lang: Lang = "en") => {
       });
 };
 
+const relative = (lang: Lang) =>
+  new Intl.RelativeTimeFormat(LOCALES[lang].html, { numeric: "auto" });
+
+const midnight = (time: number) => new Date(time).setHours(0, 0, 0, 0);
+
+/** Counts by the calendar, so yesterday evening is yesterday. */
+export const sinceDay = (time: number, lang: Lang) =>
+  relative(lang).format(
+    -Math.round((midnight(Date.now()) - midnight(time)) / 86_400_000),
+    "day",
+  );
+
+/** Nothing for the last minute. */
+export function ago(time: number, lang: Lang) {
+  const minutes = Math.floor((Date.now() - time) / 60_000);
+  if (minutes < 1) return;
+  if (minutes < 60) return relative(lang).format(-minutes, "minute");
+  if (minutes < 60 * 24)
+    return relative(lang).format(-Math.floor(minutes / 60), "hour");
+  return sinceDay(time, lang);
+}
+
+export const capitalize = (text: string) =>
+  text.charAt(0).toUpperCase() + text.slice(1);
+
 /** Keeps words such as "five-second" whole at the end of a line. */
 export const keepHyphens = (text: string) =>
   text.replace(/(\S)-(?=\S)/g, "$1\u2060-\u2060");

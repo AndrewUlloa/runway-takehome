@@ -1,5 +1,12 @@
 ---
-import { ChartColumn, CreditCard, House, KeyRound, List } from "lucide-react";
+import {
+  ChartColumn,
+  CircleQuestionMark,
+  CreditCard,
+  House,
+  KeyRound,
+  List,
+} from "lucide-react";
 import { ROUTES } from "../../docs/links";
 import { type Lang, localPath } from "../../docs/locales";
 import { translator } from "../../docs/translate";
@@ -61,7 +68,10 @@ const path = Astro.url.pathname.replace(/\.html$|\/$/g, "");
     </div>
   ))
 }
-<div class="nav-item person">
-  <span class="avatar" aria-hidden="true">AK</span>
-  <span class="nav-label">Alex Kim</span>
+<div class="nav-foot">
+  <span class="nav-item">
+    <CircleQuestionMark aria-hidden size={16} strokeWidth={1.5} />
+    <span class="nav-label">{t("Help")}</span>
+  </span>
+  <slot />
 </div>

@@ -7,6 +7,12 @@ const STORAGE_KEY = "runway-dev-concept:theme";
 
 export type Theme = "light" | "dark" | "system";
 
+export const THEMES = [
+  { value: "dark", label: "Dark" },
+  { value: "light", label: "Light" },
+  { value: "system", label: "System" },
+] as const;
+
 const listeners = new Set<() => void>();
 
 export const setTheme = (theme: Theme) => {
