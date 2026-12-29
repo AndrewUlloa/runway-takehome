@@ -119,7 +119,7 @@ The 3 day key, 30 day model and 90% commitment emails reuse the copy of the leve
 | Severe harm | POL-2e | All requests stop, and the text stays neutral |
 | Appeal | POL-3a to POL-3d | Received, more information needed, access restored, suspension stays |
 
-No email promises that every step happens in order, because Runway may act at once. Each names the rule, project, key and time, and says whether a system or a person decided. None gives the number of blocked requests that leads to the next step.
+No email promises that every step happens in order, because Runway may act at once. POL-2a to POL-2d name the rule, the project, the dates and whether a system or a person decided. The first three also name the key. POL-2e leaves out the rule and the reviewer on purpose. None gives the number of blocked requests that leads to the next step.
 
 ### Leaked keys
 
