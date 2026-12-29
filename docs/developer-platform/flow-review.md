@@ -6,15 +6,15 @@ Round 1, December 29, 2026, with the first rechecks included. It covers written 
 
 | Read | Version |
 | --- | --- |
-| Product plan, information architecture, flow map | `4af162e`, rechecked at `9d554bc` |
-| Delivery plan | `e9409e7`, rechecked at `2be0feb` |
+| Product plan, information architecture, flow map | `4af162e`, rechecked at `ce71b02` |
+| Delivery plan | `e9409e7`, rechecked at `42c9200` |
 | Console spec | `fd37f3c` |
 | Playground spec | `fd0bdb3` |
-| Legal requirements | `9449efc`, rechecked at `f220131` |
+| Legal requirements | `9449efc`, rechecked at `6bdd5bd` |
 
 ## Result
 
-**Specs: 14 of 62 flows pass, 48 fail. Designs: none reviewed yet.** Product and legal have fixed their parts of round 1, and product added seven flows. Most remaining failures wait on the console and playground specs, which have not changed yet.
+**Specs: 17 of 62 flows pass, 45 fail. Designs: none reviewed yet.** Product and legal have fixed their parts of round 1, and product added seven flows. Most remaining failures wait on the console and playground specs, which have not changed yet.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -47,6 +47,7 @@ A spec pass only means the flow is ready to draw. It passes the full review when
 | R21 | Minor | Appeals are labeled Live | Runway documents appeals by email, from an address tied to the portal login. An appeal inside the console is Proposed | Relabel POL-3 as Partial | Product |
 | R22 | Minor | Exports have two releases | USE-1 includes export in R1. USE-5 is R3 | Keep CSV in R1 and large or scheduled exports in R3 | Product, delivery |
 | R24 | Major | Seven new flows have no release owner in the delivery plan | ACC-8, ACC-9, DOC-7, DOC-8, PLY-11, ENT-4 and ENT-5 are in the flow map at `9d554bc`, but not in the schedule at `2be0feb` | Schedule each one. ACC-8 is R2, while three R1 flows (PLY-2, PLY-5, BIL-4) can block a member, so move it to R1 or move those states later | Delivery, product |
+| R25 | Minor | Runway's Enterprise terms describe two ways to change them | The opening says Runway can post an update, and continued use accepts it. Section 11.9 requires a change signed by both sides. ACC-4 and the legal file state only the first | Label the Enterprise notice in ACC-4 as an example, and add the conflict to the questions for a lawyer | Legal, product |
 | R23 | Minor | The state matrix omits events that have emails | No row for project cap, key cap, webhook paused, outage, changed terms, overdue invoice or gift | Add the rows | Delivery |
 
 ### Recheck status
@@ -55,16 +56,16 @@ The findings above are kept as first reported. A finding closes only when every 
 
 | Finding | Status | Still needed |
 | --- | --- | --- |
-| R8, R16, R17, R21, R22, R23 | Closed | |
+| R8, R16, R17, R21, R22, R23, R24 | Closed | |
 | R1 | Product fixed | Docs page, console and demo, when submitted |
 | R2, R14 | Product fixed. Free credits cover images and video | Playground |
 | R3 | Product and legal agree: model, then organization | Console |
 | R6 | Product and legal agree: once, before the first run or first key | Playground, and the key form in the console |
 | R7 | Legal and product fixed | Playground and console |
-| R9 | Product added ACC-8 | Console and emails |
+| R9 | Product added ACC-8. It ships in R3 with invitations, because R1 and R2 are designed for a single owner | Console and emails |
 | R10, R13, R15 | Product published one set of levels, recipients and alert order | Console and emails |
 | R19 | Product proposes `402` for caps and an empty balance | Console |
-| R4, R5, R11, R12, R18, R20, R24 | Open | Owner's change |
+| R4, R5, R11, R12, R18, R20, R25 | Open | Owner's change |
 
 ## Flow results
 
@@ -75,21 +76,21 @@ The findings above are kept as first reported. A finding closes only when every 
 | ACC-1 | Fail | R5 |
 | ACC-2 | Fail | R5 |
 | ACC-3 | Fail | R4, R5 |
-| ACC-4 | Fail | R5, R15 |
+| ACC-4 | Fail | R5, R15, R25 |
 | ACC-5, ACC-6, ACC-7 | Fail | R5 |
-| ACC-8 | Fail | R9, R24 |
-| ACC-9 | Fail | R24 |
+| ACC-8 | Fail | R5, R9 |
+| ACC-9 | Fail | R5 |
 | DOC-1 | Fail | R1, R18 |
 | DOC-2, DOC-3, DOC-4, DOC-5, DOC-6 | Pass | |
-| DOC-7, DOC-8 | Fail | R24 |
+| DOC-7, DOC-8 | Pass | |
 | PLY-1 | Fail | R2, R14 |
-| PLY-2 | Fail | R6, R7, R9 |
+| PLY-2 | Fail | R6, R7 |
 | PLY-3 | Fail | R7 |
 | PLY-4 | Fail | R18 |
-| PLY-5 | Fail | R2, R9 |
+| PLY-5 | Fail | R2 |
 | PLY-6, PLY-8, PLY-9, PLY-10 | Pass | |
 | PLY-7 | Pass | R20 |
-| PLY-11 | Fail | R24 |
+| PLY-11 | Pass | |
 | PRJ-1, PRJ-3 | Fail | R5 |
 | PRJ-2 | Fail | R5, R10, R19 |
 | KEY-1 | Fail | R1, R6 |
@@ -104,15 +105,15 @@ The findings above are kept as first reported. A finding closes only when every 
 | USE-3, USE-4, USE-5 | Fail | R5 |
 | LIM-1 | Fail | R10 |
 | LIM-2 | Pass | |
-| LIM-3 | Fail | R9 |
+| LIM-3 | Fail | R5, no screen for a pending, approved or declined request |
 | BIL-1, BIL-2, BIL-5 | Fail | R5 |
 | BIL-3 | Fail | R15 |
-| BIL-4 | Fail | R9, R10, R13, R15 |
+| BIL-4 | Fail | R10, R13, R15 |
 | POL-1 | Fail | R7 |
 | POL-2 | Fail | R3, R13 |
 | POL-3 | Fail | R4, R5 |
 | ENT-1, ENT-2, ENT-3 | Fail | R5 |
-| ENT-4, ENT-5 | Fail | R24 |
+| ENT-4, ENT-5 | Fail | R5 |
 | INT-1, INT-2, INT-3 | Fail | R5, R15 |
 
 ## Walk by customer
@@ -130,7 +131,7 @@ As first walked in round 1. It will be walked again when the console and playgro
 
 I listed the requirements from Andrew's messages before opening the delivery plan. Every one has an owner and a release there. One has an owner but nothing to look at: analytics for each docs page (D10), which had no flow or screen (R16). Product has since added DOC-8.
 
-In round 1 the flow map and delivery schedule matched, with 55 flows each scheduled once. Seven flows added since then are not scheduled yet (R24).
+In round 1 the flow map and delivery schedule matched, with 55 flows each scheduled once. They match again after seven additions, with 62 flows each scheduled once.
 
 ## Facts checked
 
@@ -148,6 +149,7 @@ Read on December 29, 2026 through a tool that summarizes pages, often from a sto
 | 89 models | Matches the page's count | [Models](https://docs.dev.runwayml.com/guides/models/) |
 | Output links expire in 24 to 48 hours | Correct | [Outputs](https://docs.dev.runwayml.com/assets/outputs/) |
 | A disabled key or suspended account is rejected | Correct. Listed as a cause of a rejected key | [Troubleshooting](https://docs.dev.runwayml.com/errors/troubleshooting/) |
+| Enterprise renewal needs 60 days' notice. Suspension for non-payment needs a fee 30 days overdue and 10 days' notice | Correct | [Enterprise terms](https://runway.com/enterprise-terms) |
 | What a call returns with no credits | Not found on the error, troubleshooting, setup or autobilling pages | Still unknown |
 | Webhooks | Not in the docs index. Proposed is the right label | [Docs index](https://docs.dev.runwayml.com/llms.txt) |
 | Languages: Japanese, Korean, French, Brazilian Portuguese on the marketing site | Correct. All four pages open in their language. The Help Center says the product is only in American English | [ja](https://runway.com/ja), [ko](https://runway.com/ko), [fr](https://runway.com/fr), [pt-br](https://runway.com/pt-br), [Help Center](https://help.runwayml.com/hc/en-us/articles/25563791920147-Translating-Runway-into-a-different-language) |
