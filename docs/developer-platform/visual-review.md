@@ -94,7 +94,7 @@ The full list is under "Component sizes" in `design-system.md`. These are the on
 | Toast | 480 px wide, 12 px radius |
 | Asset card | 16 px radius, 6 px padding, 12 px radius on media inside |
 | Switch, checkbox, radio | 28 × 16 px, 16 px, 16 px |
-| Touch area on phones | 44 × 44 px, even when the visible control is smaller |
+| Below 1024 px, and on touch screens | Fields 44 px high with 16 px text. Tabs, side navigation rows and menu rows 44 px high. Buttons stay 40 px with a 44 px tap area |
 
 Where accessibility and Runway's own value conflict, accessibility wins. Use `focus-solid` and `control-border-accessible`, not `border-focus` and `control-border`.
 
@@ -173,6 +173,8 @@ Notes that do not block:
 
 - The close icon ends about 10 px left of the content edge, and the phone menu icon starts about 4 px right of it.
 
+The 44 px touch sizes were added after this review, so the 40 px fields at 390 and 768 need checking against them next time.
+
 The design system thread settled the shared values the same day. The table above and the component sizes use its answers.
 
 ### Playground: PLY-1 to PLY-4, 29 December 2026
@@ -192,7 +194,7 @@ Checked from all 26 images in `playground/screens/`. They are exactly 2x. Light 
 | 9 | V8 | The agreement checkbox sits in a filled box in the terms, and in an outlined box for the face scan | One style |
 | 10 | V11 | Failed, not charged says the 84 credits "are back in your balance". These were trial credits, and the header balance is 0 | Say the trial credits are back |
 | 11 | V11 | The sample says "Yours will look different", then the first result is the same picture | A different picture |
-| 12 | V8 | Phone fields are 40 px high with 14 px text. The shared phone field is 44 px with 16 px text | The shared phone field, once the size is in the component table |
+| 12 | V8 | Fields at 390 and 768 are 40 px high with 14 px text | 44 px with 16 px text below 1024 px |
 
 What passes, measured: header 72 and 56 px, side navigation 240 px with 36 px rows and 10 px radius, page surface radius 16 px, gutter 12 px, buttons 40 px with 12 px radius and 32 px with 8 px, fields 10 px, cards 16 px with 6 px padding and 12 px media, the terms dialog 640 px, and the drawer 400 px with an 8 px inset. Sampled flat colors match the tokens, apart from finding 4. Nothing is clipped. Prices match Runway's pricing page: 5 credits for a 720p Gen-4 Image, 28 a second for Aleph 2.0, 12 for Gen-4.5, 5 for Gen-4 Turbo and 21 for an ad localization. The trial credit sums add up.
 
@@ -241,8 +243,6 @@ The Icons page asks for company names in text without logos, so the Google and A
 Checked from the component and shell images in `design-system/file/`. Pass after fixes, in light and dark.
 
 Three findings were fixed and re-checked the same day: the phone sheet's close icon now lines up with its title within 1 px, disabled tab labels use `text-tertiary`, and the site header draws the Runway Dev lockup 30 px high. The disabled menu item isn't drawn on the page, so it is not reviewed.
-
-One open question: the page shows a phone field 44 px high with 16 px text, but the component size table doesn't list it.
 
 What passes: 40 px buttons have a 12 px radius and 40 px fields 10 px. The 32 and 28 px sizes have 8 px. The modal, confirmation, drawer and toast widths match. The shell surface has a 16 px radius.
 
