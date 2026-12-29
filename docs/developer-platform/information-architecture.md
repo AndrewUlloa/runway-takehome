@@ -63,7 +63,7 @@ Every page is one of these. The type sets its template, card art and Open Graph 
 | Policy | What am I allowed to do? | Plain summary, rule, consequence, appeal route |
 | Release | What changed for me? | Change, who it affects, action needed, links |
 
-Every page also carries copy for LLMs, view as Markdown, last updated, related pages and page feedback. Copy for LLMs and Markdown pages are Live today, so they are a baseline to keep.
+Every page also carries copy for LLMs, view as Markdown, last updated, related pages and page feedback (DOC-7). Copy for LLMs and Markdown pages are Live today, so they are a baseline to keep.
 
 ### Room for new content
 
@@ -94,6 +94,7 @@ Runway shipped about 19 model entries between 1 and 21 December 2026. A post for
 | `/playground/{model}` | Model workspace: inputs, settings, cost before running, result, code |
 | `/playground/compare` | Same prompt across models (Proposed) |
 | `/playground/history` | Past runs, save to a project |
+| `/playground/shared` | Everything I have shared, with stop sharing |
 | `/share/{id}` | Public creation page with its own metadata |
 | `/gift/{code}` | Claim a gifted balance (Proposed) |
 
@@ -116,13 +117,16 @@ The current sidebar (Live since 25 November 2026) has API keys and Usage at the 
 | Organization | Overview | All projects compared. Team and Enterprise only, shown from the second project |
 | Organization | Members | People, roles, invitations |
 | Organization | Billing | Balance, autobilling, invoices, gifts and rewards |
+| Organization | Requests | Credits, terms and access that members have asked for (Proposed) |
 | Organization | Limits | Tier, progress to the next tier, exception requests |
 | Organization | Policy | Accepted terms, warnings, restrictions, appeals |
 | Organization | Connections | Link to a Runway app workspace |
 | Organization | Security | Single sign-on, key rules, audit log. Enterprise only |
 | Account | Profile, Notifications, Language, Appearance | Personal settings |
 
-The header holds the organization and project switcher, an environment filter, the balance (Live) and one alert slot. The alert slot shows only the most serious problem, in this order: suspended, payment failed, balance empty, model restricted, limit reached, key expiring, balance low. It also shows how many other alerts are active and opens the full list, so a lower problem is never hidden.
+Help is in the header on every surface and opens docs search, system status and contact support. Docs page analytics is for the team that runs the docs, so it is a separate internal page and customers never see it.
+
+The header holds the organization and project switcher, an environment filter, the balance (Live) and one alert slot. The alert slot shows only the most serious problem, in this order: suspended, outage, balance empty, payment failed or invoice overdue, model restricted, limit or cap reached, webhook paused, key expiring, model retiring, terms changing, balance low. It also shows how many other alerts are active and opens the full list, so a lower problem is never hidden.
 
 ## Smaller screens
 

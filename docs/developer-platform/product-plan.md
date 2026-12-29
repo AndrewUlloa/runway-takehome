@@ -120,7 +120,9 @@ A person without permission sees the control disabled, the reason, and who can h
 
 ## Free credits, imports and gifts (Proposed)
 
-**Free allowance.** API calls always use purchased credits. Only the playground has a free allowance.
+This is the only table of free credit amounts. Other files link here.
+
+**Free allowance.** It works only in the playground. API calls use purchased, gifted or reward credits.
 
 | Who | Allowance (*illustrative*) |
 | --- | --- |
@@ -134,8 +136,20 @@ A person without permission sees the control disabled, the reason, and who can h
 - The amounts match tier thresholds, but look at the last 30 days. Tiers last, so a one-time buyer would otherwise get free credits forever.
 - At $0.01 a credit, the daily allowance costs at most $7.50 a month for a $50 buyer and $60 for a $5,000 buyer.
 - The allowance belongs to the organization, resets at 00:00 UTC (shown in local time), and does not accumulate. Extra projects or members do not add more.
-- It is spent before purchased credits, and the run button says which will be used.
+- Trial and daily credits cover any playground model, images and video, if enough remains for the whole run. A 5-second Gen-4 Turbo clip costs 25 credits, and a 5-second Gen-4.5 clip costs 60.
+- The first preset is an image, so a new person sees a result quickly. Video presets show their price.
+- The allowance is spent before other credits, and the run button says which will be used.
 - When it runs out, the prompt and settings stay in place while the person adds credits.
+
+**Two numbers, not four.** The console shows a **balance**, which is everything the API can spend, and the playground shows its **free allowance** separately. Opening the balance lists each kind.
+
+| Credits | Works with the API | Expires | Spent |
+| --- | --- | --- | --- |
+| Daily allowance | No | Daily | First, playground only |
+| Trial | No | 14 days | Second, playground only |
+| Reward, labeled promotional | Yes | 12 months (*illustrative*) | Third |
+| Gifted | Yes | Never once claimed | Fourth |
+| Purchased | Yes | Under Runway's terms | Last |
 
 **Imports.** Bringing in a creation from the Runway app is free. Generating from it uses developer credits. Runway keeps web app and API credits separate, and this design does not blur that. Importing from an Enterprise workspace may lose its no-training protection, so the import warns about that first, and Enterprise admins can turn imports off.
 
@@ -143,12 +157,18 @@ A person without permission sees the control disabled, the reason, and who can h
 
 ## Terms, rules and identity checks (Proposed)
 
-- Each person accepts the terms once per version. An owner or admin also accepts for the organization.
+- Each person accepts the terms once per version, in a modal before their first playground run or first key, whichever comes first. Sign-up links to the terms but does not ask. An owner or admin also accepts for the organization.
 - Extra rules for a model are accepted once per organization, only where a model has them.
 - Permission to use a real person's face or voice is confirmed on every upload.
 - An ID or age check by location is off by default, and appears only when a rule requires it. We keep the result, never the document.
 
 The legal thread's file has the reasoning and sources.
+
+## Repeated refusals
+
+One ladder applies in the console, emails and API errors: **notice, warning, model restricted, organization suspended**. The first three are Proposed.
+
+Steps apply to the organization, not to a key or project. The organization accepted the terms, and anyone blocked by key could simply create another. The key and tag that caused the refusals are always named, so the team can disable that key and stop the problem. A serious case can go straight to suspension.
 
 ## Model retirement
 
@@ -171,7 +191,7 @@ This uses the releases in the delivery plan.
 | Release | Product scope |
 | --- | --- |
 | R0 | This plan, the information architecture and the flow map |
-| R1 First call | One path from docs page to working code, including terms, one key, the trial allowance and an empty balance |
+| R1 First call | One path from docs page to working code, including adding credits, terms, one key, the trial allowance and an empty balance |
 | R2 Production | Environments, expiry, rotation, caps, performance, limits, billing failure, policy warnings, webhooks, model retirement |
 | R3 Teams and growth | Roles, project comparison, offboarding, sharing, imports, gifts, languages |
 | R4 Enterprise | Contract setup, single sign-on, key rules, audit log, renewal |
