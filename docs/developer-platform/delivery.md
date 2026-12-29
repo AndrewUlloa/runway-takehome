@@ -6,7 +6,7 @@ The project is an independent concept for Runway's [Sr./Staff Product Designer, 
 
 ## The through line
 
-The posting describes the job as owning "the moment someone goes from reading a reference page to a working integration". The releases follow that developer: make a first call, run it in production, bring a team, then share and reach more people.
+The posting describes the job as owning "the moment someone goes from reading a reference page to a working integration". The releases follow that developer: make a first call, run it in production, grow with a team and share, then buy as an enterprise. The order follows product's flow map.
 
 ## Releases
 
@@ -15,8 +15,8 @@ The posting describes the job as owning "the moment someone goes from reading a 
 | R0 Foundations | (internal) | Scope, information architecture, roles and plans, tokens, icons, competitor findings, accessibility criteria, legal constraints | Product, design system, legal and accessibility have each published a first version that the design threads can use |
 | R1 First call | Read a page, get a key, try a model, and run the code | Docs templates, quickstart, code samples, LLM-readable pages, sign-up and project setup, key creation, core playground with terms, release blog template, first card and OG set | The path from docs page to successful task is complete in Paper at three sizes, including its error states |
 | R2 Production | See usage, stay within limits, and recover when something breaks | Usage and performance per key and project, key expiry and rotation, limits, billing failure, policy enforcement, all matching emails, webhooks | Every row in the state matrix below has a screen, an email where needed, and approved wording |
-| R3 Teams | Manage people, projects and contracts | Individual and team views, permission matrix, enterprise contract states, team reporting | Each role and plan has been walked through every flow it can reach |
-| R4 Share and reach | Share work and use the site in their language | Sharing, gifted credits, starting points and project import, localization, localized OG assets, OG video, page analytics | Shared pages have moderation and takedown states, and each supported language has been checked in the real layouts |
+| R3 Teams and growth | Compare projects, share work, and use the site in their language | Organization and team views, sharing, gifted credits, import from Runway, localization, localized OG assets, OG video, page analytics | Shared pages have report and takedown states, and each supported language has been checked in the real layouts |
+| R4 Enterprise | Buy, secure and govern at scale | Contract states, single sign-on, key rules, audit log | Each role and plan has been walked through every flow it can reach |
 
 Three things start in R0 even though they finish later, because retrofitting them is expensive:
 
@@ -25,6 +25,32 @@ Three things start in R0 even though they finish later, because retrofitting the
 - **Room for new content.** Each release has to add a model, a guide and a blog post without changing navigation.
 
 Every release gets a release blog post. That tests the blog template with real content.
+
+## Flow schedule
+
+Flow IDs come from product's flow map. Every flow in it has one release and one design owner.
+
+| Release | Area | Flows | Design owner |
+| --- | --- | --- | --- |
+| R1 | Accounts | ACC-1, ACC-2 | API console |
+| R1 | Docs | DOC-1, DOC-2, DOC-3, DOC-4 | Docs site |
+| R1 | Playground | PLY-1, PLY-2, PLY-3, PLY-4, PLY-5 | Playground |
+| R1 | Keys | KEY-1, KEY-4 | API console |
+| R1 | Usage and credits | USE-1, BIL-1 | API console |
+| R2 | Accounts | ACC-4 | API console |
+| R2 | Keys | KEY-2, KEY-3, KEY-5 | API console |
+| R2 | Usage | USE-2, USE-3 | API console |
+| R2 | Limits | LIM-1, LIM-2, LIM-3 | API console |
+| R2 | Billing | BIL-2, BIL-3, BIL-4, BIL-5 | API console |
+| R2 | Policy | POL-1, POL-2, POL-3 | API console, with legal |
+| R2 | Integration | INT-1, INT-2 | API console, with content |
+| R3 | Accounts | ACC-3, ACC-5, ACC-6 | API console |
+| R3 | Docs | DOC-5 | Docs site, with content |
+| R3 | Playground | PLY-6, PLY-7, PLY-8 | Playground |
+| R3 | Keys and usage | KEY-6, USE-4, USE-5 | API console |
+| R4 | Enterprise | ENT-1, ENT-2, ENT-3 | API console, with product |
+
+R1 creates each key inside an environment, because adding that field later would mean redrawing the key screens. Creating and managing environments waits for R2. Moving to an Enterprise contract is part of ENT-1, so ACC-5 covers only the move from individual to team.
 
 ## Coverage
 
@@ -43,23 +69,23 @@ Each item in the brief has one accountable thread. Supporting threads contribute
 | D7 | llms.txt and LLM-friendly pages | Content | Docs site | R1 |
 | D8 | "Copy for LLMs" button on each page | Docs site | Content | R1 |
 | D9 | Comparison with Mintlify | Research | Docs site, content | R0 |
-| D10 | Analytics for each docs page | Content | Docs site | R4 |
+| D10 | Analytics for each docs page | Content | Docs site | R3 |
 | D11 | Links between related pages, and how OpenAI and Vercel do this | Content | Research | R1 |
 | D12 | Answer-engine optimization for ChatGPT, Claude and Gemini | Content | Docs site | R1 |
 | D13 | Cloudflare AI readiness | Content | Docs site | R1 |
-| D14 | Localization in the languages Runway supports | Content | All design threads | R4 |
+| D14 | Localization in the languages Runway supports | Content | All design threads | R3 |
 
 ### API console
 
 | ID | Item in the brief | Owner | Supporting | Release |
 | --- | --- | --- | --- | --- |
 | C1 | Paper files for the key management area, with Groq's console as reference | API console | Design system | R1 |
-| C2 | Keys per project and per environment, with last used | API console | Product | R1 |
+| C2 | Keys per project and per environment, with last used | API console | Product | R1, with environment management in R2 |
 | C3 | Key expiry: set a lifetime, see time remaining, handle expiry | API console | Emails | R2 |
 | C4 | Usage analytics per key | API console | Product | R2 |
 | C5 | Observability per key, per project | API console | Product | R2 |
 | C6 | Performance per key, using Liveline | API console | Accessibility | R2 |
-| C7 | Consumer, pro and enterprise customers | Product | API console, legal | R3 |
+| C7 | Consumer, pro and enterprise customers | Product | API console, legal | R4 |
 | C8 | Separate individual and team views of usage and analytics | API console | Product | R3 |
 | C9 | API management across permissions and tiers | API console | Product | R3 |
 | C10 | Console states for failing billing | API console | Emails | R2 |
@@ -75,13 +101,13 @@ C6 reads "lifeline" in the brief as [Liveline](https://github.com/benjitaylor/li
 | P1 | Playground better than OpenAI, Google Nano Banana, fal and Black Forest Labs | Playground | Research | R1 |
 | P2 | Terms modal before first use, with its states in Paper | Playground | Legal | R1 |
 | P3 | License collection, depending on state | Legal | Playground | R1 |
-| P4 | Platform experiences as playground starting points | Playground | Product | R4 |
-| P5 | Bring a creation into the platform as a new project or into an existing one | Playground | Product, API console | R4 |
+| P4 | Platform experiences as playground starting points | Playground | Product | R3 |
+| P5 | Bring a creation into the platform as a new project or into an existing one | Playground | Product, API console | R3 |
 | P6 | Daily limit or own credits, so the playground can't replace paid use | Playground | Product, legal | R1 |
 | P7 | Free daily credits by usage tier | Product | Playground | R1 |
-| P8 | Share a creation | Playground | Legal | R4 |
-| P9 | Gift a balance, with credit back on sign-up | Playground | Legal, product | R4 |
-| P10 | Metadata and OG image for shared creations and gifts | Card art | Playground | R4 |
+| P8 | Share a creation | Playground | Legal | R3 |
+| P9 | Gift a balance, with credit back on sign-up | Playground | Legal, product | R3 |
+| P10 | Metadata and OG image for shared creations and gifts | Card art | Playground | R3 |
 
 ### Emails
 
@@ -101,9 +127,9 @@ C6 reads "lifeline" in the brief as [Liveline](https://github.com/benjitaylor/li
 | A2 | Card image for each docs page | Card art | Docs site | R1 |
 | A3 | A theme that new articles and cards can reuse | Card art | Design system | R1 |
 | A4 | A skill that produces new on-brand cards | Card art | None | R1 |
-| A5 | OG videos for the main pages | Card art | Docs site | R4 |
+| A5 | OG videos for the main pages | Card art | Docs site | R3 |
 | A6 | Dynamic OG assets | Card art | Docs site | R1 |
-| A7 | Localized OG assets | Card art | Content | R4 |
+| A7 | Localized OG assets | Card art | Content | R3 |
 
 ### Across everything
 
@@ -169,7 +195,7 @@ Each trigger needs a consistent answer everywhere the developer meets it. This i
 | Daily generation limit reached | `429`, on a rolling 24-hour window | Yes | Yes | Yes | No |
 | Monthly spend cap reached | Purchases above the cap are blocked | Yes | Yes | Yes | No |
 | Credits low or empty | To confirm | Yes | Yes | Yes | No |
-| Payment or autobilling fails | To confirm | Yes | Yes | No | Review |
+| Payment or autobilling fails | Emailed and retried twice, 24 hours apart, then autobilling stops | Yes | Yes | No | Review |
 | Request moderated | Task is `FAILED` and still costs credits | Yes | On repeat | Yes | Yes |
 | Account suspended, and appeal | Suspended after too many moderated requests | Yes | Yes | Yes | Yes |
 | Key close to expiry | Expiry is not documented | Yes | Yes | No | No |
@@ -177,7 +203,7 @@ Each trigger needs a consistent answer everywhere the developer meets it. This i
 | Person removed from a team | Their keys keep working | Yes | Yes | No | Review |
 | Model retired | Retired models have named replacements | Yes | Yes | Yes | No |
 
-Sources: [usage tiers](https://docs.dev.runwayml.com/usage/tiers/), [moderation](https://docs.dev.runwayml.com/api-details/moderation/), [setup](https://docs.dev.runwayml.com/guides/setup/), [agent context](https://docs.dev.runwayml.com/ai-context.md). Read December 29, 2026.
+Sources: [usage tiers](https://docs.dev.runwayml.com/usage/tiers/), [moderation](https://docs.dev.runwayml.com/api-details/moderation/), [autobilling](https://docs.dev.runwayml.com/usage/autobilling), [setup](https://docs.dev.runwayml.com/guides/setup/), [agent context](https://docs.dev.runwayml.com/ai-context.md). Read December 29, 2026.
 
 ## Gaps found
 
@@ -190,14 +216,19 @@ These are not in the brief, but the job posting asks for them or Runway's curren
 | G3 | Authentication explained in developer terms | Named in the posting. Runway also requires a version header on each request | Content | R1 |
 | G4 | Official SDKs exist for Node and Python only | Go and other samples must be plain HTTP or labeled as unofficial, not shown as an SDK that doesn't exist | Content | R1 |
 | G5 | Moderated requests cost credits | The playground has to say so before a person runs one | Playground, with legal | R1 |
-| G6 | Key secret is shown once, and keys outlive the person who made them | Needs lost key, rotation and offboarding flows | API console | R1 |
-| G7 | Output links are temporary | A shared creation needs its own stored copy, plus expiry, report and takedown states | Playground, with legal | R4 |
+| G6 | Key secret is shown once, and keys outlive the person who made them | Lost key belongs in R1, rotation in R2 and offboarding in R3 | API console | R1 to R3 |
+| G7 | Output links are temporary | A shared creation needs its own stored copy, plus expiry, report and takedown states | Playground, with legal | R3 |
 | G8 | Runway already publishes llms.txt and Markdown pages | The work is to improve on that baseline, not to introduce it | Content | R1 |
 | G9 | Model retirement | Affects docs, console, blog and email together | Product | R2 |
-| G10 | Gift abuse, expiry and refunds | Gifted credit has value and will be gamed | Legal, with playground | R4 |
+| G10 | Gift abuse, expiry and refunds | Gifted credit has value and will be gamed | Legal, with playground | R3 |
 | G11 | Empty, loading, error and outage states | Easy to miss when each thread draws its main flow first | Each design thread | Every release |
-| G12 | Localized emails | The brief localizes the site and OG assets, and doesn't mention email | Emails, with content | R4 |
+| G12 | Localized emails | The brief localizes the site and OG assets, and doesn't mention email | Emails, with content | R3 |
 | G13 | A public Runway lookalike conflicts with search optimization | A site that looks like Runway's docs shouldn't be indexed as if it were. Keep the preview unindexed and labeled as an independent concept, and check optimization against the built pages | Legal, with docs site | R1 |
+| G14 | No flow for managing projects: create a second one, switch, set a spend cap, archive | Structure has project settings, but the flow map has nothing that reaches them | Product | R2 |
+| G15 | No flow for managing environments | Keys belong to one, so someone has to create and edit them | Product | R2 |
+| G16 | No flow for reporting a shared creation, or having it taken down | Needed before anything is public | Product, with legal | R3 |
+| G17 | No flow for searching the docs, or for an outage | Both are common ways into and out of a page | Product | R1 |
+| G18 | No flow for notification preferences | Limit, billing and key emails need a place to manage who receives them | Product | R2 |
 
 ## Release gate
 
@@ -208,8 +239,9 @@ A release is ready when all of these are true:
 3. Accessibility has reviewed it and blocking findings are fixed.
 4. Legal has reviewed anything about terms, enforcement, money, sharing or brand use. This is a review by Claude and does not replace a lawyer.
 5. Proposed functionality is labeled where Runway doesn't offer it today.
-6. The thread's documentation is in `docs/developer-platform/` in its own file.
-7. The release blog post is drafted.
+6. Every flow scheduled for the release can be followed from start to finish without a missing screen.
+7. The thread's documentation is in `docs/developer-platform/` in its own file.
+8. The release blog post is drafted.
 
 ## Open questions
 
