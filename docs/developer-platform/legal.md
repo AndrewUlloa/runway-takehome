@@ -380,6 +380,18 @@ Covers C4, C5, C8, USE-1 to USE-5, and docs page analytics.
 5. Is Runway a "covered platform" once creations can be shared publicly?
 6. What must stay accessible to a suspended customer, and may autobilling continue?
 7. Can Runway change Enterprise terms by posting an update, given the signed-writing rule in §11.9?
+8. Can existing keys and autobilling keep running after changed terms take effect if nobody has accepted them?
+9. When an organization closes or loses an appeal, may purchased or claimed gift credits be lost, and where not?
+
+### Product assumptions checked (December 29, 2026)
+
+Checked against `product-plan.md` at `12d25be` on PR 4. The terms were re-read the same day through a page reader that paraphrases.
+
+| Assumption | Result |
+| --- | --- |
+| Changed terms not accepted by the date: playground, new keys and manual purchases pause, existing keys and autobilling continue | Reasonable. Runway's preamble treats continued use as acceptance, and stopping live keys would take down customers' products. Three conditions. The notice says that using existing keys after the date counts as accepting under Runway's terms. If the change affects prices or autobilling, autobilling pauses until someone agrees to it. Continued use never reads as giving up the 30 days to reject an arbitration change (§16.11). Lawyer question 8. |
+| A closed organization can be reopened for 30 days, then files are deleted and credits are lost | Change the credits part. Losing claimed gifts breaks "never expires" (C2) and may break gift card rules. Promotional credits can end. Purchased and claimed gift credits stay on record, and the person contacts support about them. Show each amount before closing. Runway publishes nothing on credits at closure. §14.3 allows deletion of account content on termination. Lawyer question 9. |
+| After a denied appeal, unused credits can't be used | Fine as a statement of access. Don't say the credits are forfeited or expired. Add "except where the law requires otherwise", which covers claimed gifts and location. Lawyer question 9. |
 
 ## Design reviews
 
@@ -456,9 +468,9 @@ PLY-9d and PLY-9e pass.
 | --- | --- | --- |
 | Further options | Edited | If you're in the EU, you may be able to use an independent dispute body or go to court. |
 | Unused credits (POL-3d, POL-3e) | Edited | You can't use remaining credits. Contact support with questions about them. The proposed "stay on the account" contradicted losing the account. |
-| Nobody accepts (ACC-4b) | Edited | From March 1, API requests and the playground stop until an Owner or Admin accepts. |
-| You don't accept (ACC-4d) | Edited | From March 1, you can't use the playground or create keys until you accept. Invoices and usage stay open (E7). |
-| Closing (ACC-6c) | Refused as written | Stored files are deleted after 30 days. Contact support about remaining credits before then. Deleting gifted credits would break C2. |
+| Nobody accepts (ACC-4b) | Edited | From March 1, the playground, new keys and purchases pause until an Owner or Admin accepts. Existing keys and autobilling keep working. Under our terms, using them after that date counts as accepting. |
+| You don't accept (ACC-4d) | Edited | From March 1, the playground, new keys and purchases pause for you until you accept. |
+| Closing (ACC-6c) | Refused as written | You can reopen the organization for 30 days. After that, stored files are deleted. Contact support about remaining credits. Deleting gifted credits would break C2. |
 | Notice address (ENT-3c, ENT-3d) | No sample needed | "The address in your contract", without braces. An example email address would suggest that email counts as written notice. |
 | Copyright address (PLY-7b), postal address (ACC-1c, DOC-4) | Approved | As proposed, on `example.com` and Example Street. |
 | What happens next (PLY-7c) | Edited | Under US law, we restore the page 10 to 14 business days after we get your counter-notice, unless the person who made the claim tells us they've gone to court. Source: [17 U.S.C. 512(g)(2)](https://www.law.cornell.edu/uscode/text/17/512), read as a summary. |
