@@ -379,11 +379,12 @@ html:has(.menu-panel:popover-open) {
 }
 
 .menu-list .nav-item[aria-current] {
-  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+  background: var(--color-bg-selected);
 }
 
+/* 20 px tall, in a 44 px row. */
 .menu-list .nav-item[aria-current]::before {
-  content: none;
+  inset-block: var(--space-12);
 }
 
 .menu-foot {

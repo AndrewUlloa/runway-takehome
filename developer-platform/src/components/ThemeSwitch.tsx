@@ -18,7 +18,7 @@ export function ThemeSwitch({ words }: { words?: Words }) {
         <button
           aria-label={say(words, label)}
           aria-pressed={theme === value}
-          className="relative flex size-8 cursor-pointer items-center justify-center rounded-full text-text-secondary transition-colors duration-(--duration-fast) after:absolute after:-inset-y-1.5 after:inset-x-0 hover:text-text-primary aria-pressed:bg-bg-elevated aria-pressed:text-text-primary forced-colors:aria-pressed:outline-2"
+          className="relative flex size-8 cursor-pointer items-center justify-center rounded-full text-text-secondary transition-colors duration-(--duration-fast) after:absolute after:-inset-y-1.5 after:inset-x-0 hover:text-text-primary aria-pressed:bg-bg-elevated aria-pressed:text-text-primary aria-pressed:ring-1 aria-pressed:ring-text-primary forced-colors:aria-pressed:outline-2"
           key={value}
           onClick={() => setTheme(value)}
           type="button"
