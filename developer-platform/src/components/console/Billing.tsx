@@ -124,7 +124,7 @@ function BillingPage({ state }: { state: DemoState }) {
       setStatus("idle");
       if (hidden.current) {
         setNews(
-          `Payment complete. You now have ${credits(paid + amount * 100)}.`,
+          `Payment complete. You now have ${credits(paid + amount * 100)}`,
         );
       } else setStep("paid");
     }, PAYMENT_MS);
@@ -302,9 +302,13 @@ function BillingPage({ state }: { state: DemoState }) {
           <p>Credits pay for everything you generate with the API.</p>
         </div>
       </div>
-      <p className="visually-hidden" role="status">
-        {news}
-      </p>
+      <div role="status">
+        {news && (
+          <Alert title={news} tone="success">
+            The payment finished after you closed it.
+          </Alert>
+        )}
+      </div>
       <section aria-labelledby="balance" className="empty">
         <h2 id="balance">
           {paid ? `You have ${credits(paid)}` : "You have no credits yet"}
