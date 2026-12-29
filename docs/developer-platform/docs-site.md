@@ -1,0 +1,244 @@
+# Docs site and release blog
+
+The design handoff for the Runway Dev docs, changelog and release blog. The drawings are in Paper: [Runway Dev · Docs site](https://app.paper.design/file/01MB1TAJRKHQE8A7NCHFDKB1TJ).
+
+This file covers how the pages are put together and how they behave. These related files hold the rest:
+
+| Topic | File |
+| --- | --- |
+| Colors, type, spacing, shared components | `design-system.md` |
+| What each page says, code samples, page analytics events, link rules | `docs-content.md` |
+| Which pages exist and their addresses | `information-architecture.md` |
+| Card art and link images | `imagery.md` |
+| Accessibility requirements | `accessibility.md` |
+
+**Live** means Runway's public docs described it on 29 December 2026. **Proposed** means it is our design, and Runway has not said it plans it.
+
+## Page types
+
+This list is stable. Each type has one template, one kind of card art and one share image.
+
+| Type | Example drawn | Parts it must have | Right column from 1024 |
+| --- | --- | --- | --- |
+| Docs home | Build with Runway | Three ways in, all groups, latest changes | none |
+| Quickstart | Make your first video | Before you start, key, install, request, result, failures, next steps | Outline, copy, date |
+| Guide | Animate an image | What you need, steps with code, result, failures | Outline, copy, date |
+| Concept | Task lifecycle | Definition first, diagram, guides that use it | Outline, copy, date |
+| Model | Gen-4.5 | Key facts, input limits, output sizes, price, usage rules, code | Outline, copy, date |
+| Model list | Models | Search, filters, price on each row | Copy, date |
+| Recipe | Make a product ad | Cost, result, inputs, code | Outline, copy, date |
+| Reference | Image to video | Address, parameters, responses, errors | Copy, date, then examples, 472 wide |
+| Policy | Content moderation | Rule, consequence, how to ask for a review | Outline, copy, date |
+| Release list | Releases | Cards with art, filters, email sign-up, RSS | none |
+| Changelog | Changelog | Every change by date, filters | none |
+| Release post | Direct Muse Video 2 with clips and sound | What changed, limits and price, who it affects, what to do | Outline, copy, date |
+
+The docs home and the release list have no copy button.
+
+## Layout
+
+| | Phone, below 768 | Tablet, 768 to 1023 | Desktop, from 1024 |
+| --- | --- | --- | --- |
+| Header | 56 | 72 | 72 |
+| Page list | In the menu | In the side nav and the menu | Side nav, 240 wide |
+| Article | Full width | Full width, 720 at most | 720 wide |
+| Outline, copy and date | Copy and date under the title, "On this page" as a bar | Same as phone | Right column, 240 wide, 64 from the article |
+
+Order in the right column: outline, 24, Copy for LLMs, 8, date. It stays in view 24 below the top of the page surface. Below 1024 the "On this page" bar stays in view and carries a copy button.
+
+### Rounded page surface
+
+The page sits in a surface with 16 px corners, and that surface doesn't move. Content scrolls inside it and is cut off at its edges.
+
+- **From 768:** it starts 72 from the top and leaves 12 on the right and bottom, with a 1 px border.
+- **Below 768:** it starts 56 from the top and fills the width. Only the top corners are round.
+- **At the end of a page:** the bottom edge moves up and the footer sits below it.
+
+Build it with normal page scrolling, so browser bars, anchors and find in page keep working. Draw the edges in a sticky frame that ignores clicks:
+
+```css
+.frame {
+  position: sticky;
+  top: 72px; /* 56px below 768 */
+  height: calc(100dvh - 84px); /* 100dvh - 56px below 768 */
+  pointer-events: none;
+}
+```
+
+Give every heading a `scroll-margin-top`, so a link to it doesn't land under the header or the "On this page" bar.
+
+### Spacing
+
+Page gaps grow with the window. Use the shared variables, which hold the `clamp()` values between 384 and 1152.
+
+| Gap | 390 | 768 | 1440 |
+| --- | --- | --- | --- |
+| Gutter | 16 | 20 | 24 |
+| Top of the page | 24 | 36 | 48 |
+| Between sections | 32 | 36 | 40 |
+| Inside a section | 12 | 14 | 16 |
+| Panel padding | 16 | 18 | 20 |
+| Page title | 32/40 | 34/42 | 36/44 |
+
+The header, side nav, footer and the 12 px around the surface stay fixed, and so does the padding inside buttons, fields and menus.
+
+## Navigation
+
+- **Header:** Docs, Models, API reference and Releases, then Playground, search, language, Log in, Get an API key and Ask AI. Signed-in people see Console instead of Log in and Get an API key.
+- **Side nav:** six groups. Nothing goes deeper than group, page, subpage.
+- **Edges of a scrolling list:** the side nav and long menus fade over up to 32 px where more of the list lies past the edge. Page content never fades. Forced colors turn the fade off.
+- **Footer:** one row, 60 high, with links at the start and language and theme at the end. On phones the links take one or two rows, depending on the language.
+
+### Phone and tablet menu
+
+The two bars in the header turn into a cross, and one panel opens below the header with every page in it.
+
+| | Value |
+| --- | --- |
+| Opens | 250 ms, from 90% opacity, 20 higher, blur 4, `cubic-bezier(0.25, 0.46, 0.45, 0.94)` |
+| Closes | 250 ms, to 0% opacity, 20 higher, `cubic-bezier(0.55, 0.085, 0.68, 0.53)` |
+| Bars | Turn 45° in 200 ms |
+| Reduced motion | 150 ms fade only |
+
+The page behind doesn't scroll. Focus moves into the panel, and the list opens with the current page in the middle. Tab stays inside. Escape, the button and picking a page all close it, and focus returns to the button. The button's name changes between "Open the page list" and "Close the page list".
+
+### Menus
+
+Never use the browser's own `<select>`. Use the shared shadcn components on Base UI, with `cva` and `cn`.
+
+- A menu opens 6 px from its button and stays at least 12 px from the window's edges. It flips when there is no room, and scrolls inside.
+- Touch rows are 44 high with 16 px text. On phones, a list of more than seven opens as a sheet from the bottom.
+- The picked item has a check and medium weight. The arrow keys move the highlight, Enter picks and Escape closes.
+
+### Search
+
+Search opens a dialog with recent pages before you type. Results are grouped by page type, and the matching words are marked. It is drawn in these states: empty, results, a code term, a misspelled word, no results, loading and failed. On phones it fills the screen.
+
+## Code examples
+
+- **One choice for the whole site.** Picking Python on one page keeps it on the next. The Quickstart also changes its install step and text.
+- **Six choices:** Runway CLI, Python, TypeScript, JavaScript, cURL and Go. Only Python and Node have official SDKs, so the label beside the picker says "Official SDK", "Runway CLI" or "HTTP example".
+- **The label stays put.** It sits 12 px after the picker, so only the copy button changes width.
+- **Long lines scroll sideways.** The scroll area can take focus and has a name.
+- **Name each control by its content**, such as "Copy Python code". The picker is "Code language".
+
+### Copy
+
+All copy buttons use the same motion. The old label leaves and the new one arrives in the same place, while the button's width follows.
+
+| | Value |
+| --- | --- |
+| Motion | `AnimatePresence mode="popLayout"`, spring of 0.22 s with 0.12 bounce |
+| Hidden label | Opacity 0, scale 0.94, blur 2 |
+| Copied | Shows for 1.4 s |
+| Failed | Shows for 3 s |
+| Reduced motion | Changes at once |
+| Screen reader | "Copied", or "Couldn't copy. Select the text instead." |
+
+**Copy for LLMs** copies the page as Markdown. The arrow beside it offers View as Markdown, Open in ChatGPT, Open in Claude and Connect to Cursor. It has a state for when an app isn't installed. Keep it on every page that has a body.
+
+### Sample result
+
+The video on the Quickstart and in guides never plays by itself. It has eight states: sample, waiting, throttled, running, ready, playing, failed and cancelled. Progress shows as text as well as a bar, and there is always a button to pause.
+
+## Ask AI
+
+The button is last in the header, 8 px after Get an API key. On phones it shows its icon only, before the menu button.
+
+| Window | How it opens | Size |
+| --- | --- | --- |
+| From 1200 | A panel beside the page, which gets narrower. "On this page" becomes the bar | 360 wide, 12 gutter, radius 16 |
+| From 1440 | The same panel can get wider | Window minus 840, 720 at most |
+| 768 to 1199 | A card over the page, with a scrim | 360 wide, 12 from the edges |
+| Below 768 | Full screen | |
+
+The panel beside the page moves in 180 ms, the card and the full screen in 400 ms, all with `cubic-bezier(0.215, 0.61, 0.355, 1)`. With reduced motion, the panel appears at once and the other two fade in 150 ms.
+
+States: empty with four questions, looking, answered, no answer, stopped, failed, and a long conversation with "Jump to latest". Every answer links to the section it came from. "New conversation" shows once there is a question.
+
+## Languages
+
+English, Japanese (`/ja`), Korean (`/ko`), French (`/fr`) and Brazilian Portuguese (`/pt-br`). Andrew approved the translations. A native speaker should read each language before a public launch.
+
+- Code, model IDs, status codes, sample prompts and changelog entries stay in English.
+- Korean breaks lines between words only: `word-break: keep-all`. Japanese titles and card text break between phrases: `word-break: auto-phrase` with `lang="ja"`.
+- A currency sign and its number stay on one line.
+- A page without a translation shows English with a notice. A translation older than the English page shows a notice with a link to the English page.
+
+**First release:** the language menu arrives with translated pages in release R3. Until then, leave it out of the header, the phone menu and the footer. The drawings show the finished site.
+
+## Text
+
+- Text at the start of the line: `text-wrap: pretty`. Card titles, card descriptions and short centered notes: `text-wrap: balance`.
+- Links to named documents stay on one line.
+- "(opens in a new tab)" is for screen readers only.
+
+## Page states
+
+| State | What the reader sees |
+| --- | --- |
+| Model retiring | Warning with the replacement |
+| Model or page retired | Notice that it no longer works. The address stays |
+| Restricted by an admin | Notice on top. The full page stays readable. Release R3 |
+| Newer update exists | Link to the latest post |
+| Not translated, or translation out of date | Notice with the language kept |
+| Page not found | Search, and links to the main pages |
+| Feedback | Question, then a short form, sending, sent and failed |
+| Release email | Empty, wrong address, sending, check your email, subscribed, unsubscribed, link expired |
+
+## Accessibility
+
+- **Reading order:** header, side nav, page title, copy and date, outline, article, feedback, previous and next, footer. The right column comes before the article in the code.
+- **Headings:** one `h1` for the title, `h2` for sections, `h3` inside them. "On this page" and side nav groups are not page headings.
+- **Touch:** targets are 44 px below 1024. Two controls that can gain a fill sit at least 8 px apart.
+- **Hover:** put every hover style inside `@media (hover: hover)`. Nothing appears on hover alone.
+- **Focus:** a 2 px ring in the focus color.
+- **Card art** is decorative, so its `alt` stays empty.
+- **Charts** have a legend, labels and a table with the same numbers.
+
+## Links between pages
+
+Four kinds of links tie the pages together:
+
+1. **Before you start:** up to two pages the reader needs first.
+2. **In the text:** where a term is explained elsewhere.
+3. **Next step:** one to three pages.
+4. **Used by:** up to five pages that link here, worked out at build time.
+
+The build fails on a broken or missing required link, and warns when fewer than two pages link to a page. It also writes `/docs-graph.json`. The required links for each page type are in `docs-content.md`.
+
+## Page analytics
+
+This is an internal tool for the team that runs the docs. Customers never see it. The screens cover an overview, one page, links between pages, searches and the empty, loading and failed states.
+
+A page "needs work" when its traffic is in the top quarter for its type and its code copies are in the bottom quarter. The events and the consent rules are in `docs-content.md`. Never record code, prompts or anything that looks like a key.
+
+## Building it in Astro
+
+**Recommendation:** keep the site in this repository, in `developer-platform/`. The demo already lives there as a separate Astro project with its own lockfile, shared tokens and components, so a second repository would split them. Andrew makes the final call.
+
+| Drawing | Code today | Still to build |
+| --- | --- | --- |
+| Header, side nav, surface, footer | `src/layouts/Shell.astro`, `Docs.astro` | Tabs for Models, API reference and Releases |
+| Phone menu | `src/layouts/phone-menu.ts` | none |
+| Code panel and picker | `CodeSamples.tsx`, `CodeBlock.tsx` | none |
+| Copy for LLMs | `docs/CopyPage.tsx` | none |
+| Ask AI | `components/ask/` (pull request 18) | Answers for more pages |
+| Quickstart | `docs/Quickstart.astro` | none |
+| Page list | `src/docs/pages.ts` | One list for the side nav, previous and next, search and share images |
+| Other page types | none | One layout for each type, with content collections |
+| Search | none | A search index made at build time |
+| Releases, changelog, RSS | none | Content collections and two feeds |
+| Page analytics | none | Events first, then the screens |
+
+The drawings go further than the demo on purpose. The demo leaves out search, the page language in the phone menu, Log in and subpages.
+
+**Before anyone can open a preview without logging in:** keep `noindex` on, and ask Andrew how the site should say that it is a concept. The drawings carry no such line, because Andrew asked to leave it out.
+
+## Proposed, not live
+
+- Status `402` for an account without credits. In translations it appears as "Not enough credits" without a code.
+- `/releases`, the monthly email, page feedback, Task lifecycle as a page of its own, and Ask AI.
+- The policy steps shown in Content moderation: a notice, a warning, one model turned off, then a suspension.
+
+The model list says 89 models. That count comes from Runway's public model pages on 29 December 2026, so recount it before launch.
