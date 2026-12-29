@@ -4,6 +4,8 @@
 
 Set `RUNWAYML_API_SECRET` first. Replace every `example.com` link and `YOUR_ID` with your own. The TypeScript samples need `npm pkg set type=module` in your project.
 
+**Blocked requests can use credits.** Moderation can fail a generation after the request succeeds. When that happens, read the [failure code](https://docs.dev.runwayml.com/errors/task-failures/) before trying again.
+
 ## List published workflows
 
 <!-- operation: list-workflows -->
