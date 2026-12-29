@@ -19,7 +19,7 @@ Buttons and links say **Log in** and **Sign up**, matching Runway's docs header.
 | ACC-1 | Sign up | Sign up → verify email → name project → return to where they started, draft kept | Email already used, link expired, verified on another device, unsupported region | Verify, welcome | Partial | R1 |
 | ACC-2 | Log back in | Log in → last project | Forgotten password, session expired mid-task, new device | Reset, new login | Partial | R1 |
 | ACC-3 | Accept an invitation | Email → log in or sign up → see role and projects → join | Wrong account, expired, revoked, already a member | Invitation, joined | Live | R3 |
-| ACC-4 | Accept changed terms | Notice before the date → review changes → accept | Notice period, date passed and new actions paused while existing keys keep working, autobilling paused if the change affects prices or autobilling, person without authority | Terms changing, reminder | Proposed | R2 |
+| ACC-4 | Accept changed terms | Notice before the date → review changes → accept | Notice period, date passed and new actions paused while existing keys keep working, autobilling paused if the change affects prices or autobilling, person without authority | Terms changing, reminder, reminder that autobilling will pause (owner and admins, 7 days before) | Proposed | R2 |
 | ACC-5 | Become a team | Invite first person → role → Team view appears | Invitation not accepted yet, features that unlock, back to one person | Team created | Partial | R3 |
 | ACC-6 | Leave or close | Leave, transfer ownership, or close → consequences → confirm | Last admin, balance left by type, sent gifts not yet claimed, active keys, transfer declined, closed and can still be reopened | Transfer request, closure confirmed | Partial | R3 |
 | ACC-7 | Choose notifications | Account → pick topics and channels → save | Required billing, key and policy notices that cannot be turned off, address bouncing | Address change confirmed | Proposed | R2 |
@@ -202,4 +202,4 @@ One set for the console, playground and emails.
 
 ## Emails
 
-About 80 messages follow from these flows. They share seven templates: verify, invite, receipt, notice, warning, action required and digest. Each states what happened, what it affects, when, and one action. Recipients are in the table above.
+About 120 messages follow from these flows, listed in `emails.md`. They share seven templates: verify, invite, receipt, notice, warning, action required and digest. Each states what happened, what it affects, when, and one action. Recipients are in the table above.
