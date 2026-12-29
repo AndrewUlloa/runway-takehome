@@ -2,7 +2,7 @@
 
 These three samples support every other page. Set `RUNWAYML_API_SECRET` first.
 
-Runway publishes official SDKs for Python and Node.js. Go, Java, PHP and Ruby have no official SDK, so those samples are plain HTTP and use only the standard library (PHP also needs its cURL extension).
+Runway publishes official SDKs for Python and Node.js, and an official command line tool (`npm install -g @runwayml/cli`, or `brew install runwayml/tap/runway`). Go, Java, PHP and Ruby have no official SDK, so those samples are plain HTTP and use only the standard library (PHP also needs its cURL extension).
 
 Every HTTP request needs two headers: `Authorization: Bearer <key>` and `X-Runway-Version: 2024-11-06`. The SDKs add both. Keep the key on your server and never send it to a browser or an app.
 
@@ -13,6 +13,12 @@ Every HTTP request needs two headers: `Authorization: Bearer <key>` and `X-Runwa
 `GET /v1/tasks/{id}`
 
 `PENDING`, `RUNNING` and `THROTTLED` mean keep waiting. `THROTTLED` is a queue, not an error. `SUCCEEDED` has the `output` links, which expire, so download the files. `FAILED` and `CANCELLED` are final. The samples wait five seconds plus a random part of a second between checks.
+
+#### Command line (official CLI)
+
+```sh
+runway tasks wait YOUR_ID -o ./output/
+```
 
 #### Python (official SDK)
 
@@ -250,7 +256,7 @@ end
 
 `POST /v1/uploads`
 
-Use this when your file has no public HTTPS link. Files can be 512 bytes to 200 MB, and the `runway://` link lasts 24 hours. With HTTP there are two steps: ask for an upload slot, then send the file to `uploadUrl` with every entry from `fields` first and `file` last. If the second step fails, start again from the first.
+Use this when your file has no public HTTPS link. Files can be 512 bytes to 200 MB, and the `runway://` link lasts 24 hours. With HTTP there are two steps: ask for an upload slot, then send the file to `uploadUrl` with every entry from `fields` first and `file` last. If the second step fails, start again from the first. The command line tool needs no upload step: pass a local file path to `runway generate` and it uploads the file for you.
 
 #### Python (official SDK)
 

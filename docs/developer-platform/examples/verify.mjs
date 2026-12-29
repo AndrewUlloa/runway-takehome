@@ -2,7 +2,7 @@
 // It never contacts Runway and spends no credits.
 //
 // Setup, in an empty folder outside this repository:
-//   npm install @runwayml/sdk typescript @types/node
+//   npm install @runwayml/sdk @runwayml/cli typescript @types/node
 //   python3 -m venv venv && venv/bin/pip install runwayml pyright
 // Run: node verify.mjs <that folder>
 // Recheck a few: node verify.mjs <that folder> run-workflow poll
@@ -37,6 +37,7 @@ const runners = {
   ts: ["main.ts", process.execPath, ["--experimental-strip-types", "main.ts"]],
   js: ["main.mjs", process.execPath, ["main.mjs"]],
   bash: ["main.sh", "bash", ["main.sh"]],
+  sh: ["cli.sh", "bash", ["cli.sh"]], // command line tool samples
   go: ["main.go", "go", ["run", "main.go"]],
   java: ["Main.java", "java", ["Main.java"]],
   php: ["main.php", "php", ["main.php"]],
@@ -60,7 +61,42 @@ for (const file of readdirSync(here).filter((f) => f.endsWith(".md"))) {
 const TASK = "17f20503-6c24-4c16-946b-35dbbce2af2f";
 const seenIds = new Set(samples.map((s) => s.id));
 
-function reply(id, request, polls) {
+// The command line tool builds its flags from this list, so describe only the request under test.
+function catalog(id) {
+  const op = operations.get(id);
+  const models = [];
+  if (op?.body?.model) {
+    const properties = Object.fromEntries(
+      Object.entries(op.body).map(([key, value]) => [
+        key,
+        key === "model"
+          ? { const: value }
+          : Array.isArray(value)
+            ? { type: "array" }
+            : { type: typeof value },
+      ]),
+    );
+    const { model } = op.body;
+    models.push({
+      id: model,
+      name: model,
+      medium: "video",
+      entries: [
+        {
+          path: op.path,
+          requestName: model,
+          state: "available",
+          inputSchema: { type: "object", properties, required: ["model"] },
+        },
+      ],
+    });
+  }
+  return { schemaVersion: 1, models, ungroupedEntries: [] };
+}
+
+function reply(id, request, polls, lang) {
+  if (request.path === "/output.mp4") return {};
+  if (lang === "sh" && request.path === "/v1/model_catalog") return catalog(id);
   if (request.path === "/upload") return {};
   if (id === "upload") {
     return {
@@ -75,16 +111,26 @@ function reply(id, request, polls) {
       id: TASK,
       createdAt: "2026-12-29T00:00:00Z",
       status: done ? "SUCCEEDED" : "THROTTLED",
-      output: done ? ["https://example.com/output.mp4"] : undefined,
+      output: done
+        ? [
+            lang === "sh"
+              ? `http://${request.headers.host}/output.mp4`
+              : "https://example.com/output.mp4",
+          ]
+        : undefined,
     };
   }
   if (operations.get(id)?.kind === "list") return { data: [{ id: TASK }] };
   return { id: TASK };
 }
 
-function problems(id, requests) {
+function problems(id, requests, lang) {
   const found = [];
-  const api = requests.filter((r) => r.path !== "/upload");
+  const api = requests.filter(
+    (r) =>
+      r.path.startsWith("/v1/") &&
+      (lang !== "sh" || id === "list-models" || r.path !== "/v1/model_catalog"),
+  );
   for (const r of api) {
     if (r.headers.authorization !== "Bearer test-key") found.push("no key");
     if (r.headers["x-runway-version"] !== "2024-11-06")
@@ -114,6 +160,8 @@ function problems(id, requests) {
   }
   const body = first.raw ? JSON.parse(first.raw) : undefined;
   if (!isDeepStrictEqual(body, op.body)) found.push(`body ${first.raw}`);
+  // The command line tool fetches the whole catalog and filters it on your computer.
+  if (lang === "sh") return found;
   for (const [key, value] of Object.entries(op.query ?? {})) {
     const sent = first.query.get(key);
     const same =
@@ -145,7 +193,7 @@ async function check({ id, lang, code }, index) {
     ).length;
     if (req.method === "DELETE") return res.writeHead(204).end();
     res.setHeader("Content-Type", "application/json");
-    return res.end(JSON.stringify(reply(id, request, polls)));
+    return res.end(JSON.stringify(reply(id, request, polls, lang)));
   });
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -160,11 +208,15 @@ async function check({ id, lang, code }, index) {
       timeout: 120_000,
       env: {
         ...process.env,
+        PATH: `${join(tools, "node_modules/.bin")}:${process.env.PATH}`,
+        CI: "1",
+        RUNWAY_CACHE_DIR: join(cwd, "cache"),
+        RUNWAY_CONFIG_DIR: join(cwd, "config"),
         RUNWAYML_API_SECRET: "test-key",
         RUNWAYML_BASE_URL: base,
       },
     });
-    return problems(id, requests);
+    return problems(id, requests, lang);
   } catch (error) {
     return [String(error.stderr || error.message).slice(-600)];
   } finally {

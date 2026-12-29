@@ -12,6 +12,21 @@ Set `RUNWAYML_API_SECRET` first. Replace every `example.com` link and `YOUR_ID` 
 
 Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
 
+#### Command line (official CLI)
+
+```sh
+runway generate text-to-speech --model eleven_v4 \
+  -o ./output/ --input - <<'JSON'
+{
+  "promptText": "Welcome back. Your render is ready.",
+  "voice": {
+    "type": "runway-preset",
+    "presetId": "Maya"
+  }
+}
+JSON
+```
+
 #### Python (official SDK)
 
 ```python
@@ -248,6 +263,15 @@ puts response.body
 
 Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
 
+#### Command line (official CLI)
+
+```sh
+runway generate sound-effect --model eleven_text_to_sound_v2 \
+  --prompt-text "Rain on a tin roof with distant thunder" \
+  --duration 5 \
+  -o ./output/
+```
+
 #### Python (official SDK)
 
 ```python
@@ -459,6 +483,16 @@ puts response.body
 `POST /v1/text_to_music`
 
 Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+
+#### Command line (official CLI)
+
+```sh
+runway generate text-to-music --model eleven_music_v2_5 \
+  --prompt-text "Warm analog synths, slow tempo, hopeful" \
+  --duration 30 \
+  --instrumental \
+  -o ./output/
+```
 
 #### Python (official SDK)
 
@@ -680,6 +714,15 @@ puts response.body
 
 Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
 
+#### Command line (official CLI)
+
+```sh
+runway generate video-to-audio --model mirelo_sfx_2_0 \
+  --video-uri https://example.com/clip.mp4 \
+  --duration 5 \
+  -o ./output/
+```
+
 #### Python (official SDK)
 
 ```python
@@ -891,6 +934,24 @@ puts response.body
 `POST /v1/speech_to_speech`
 
 Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+
+#### Command line (official CLI)
+
+```sh
+runway generate speech-to-speech --model eleven_multilingual_sts_v2 \
+  -o ./output/ --input - <<'JSON'
+{
+  "media": {
+    "type": "audio",
+    "uri": "https://example.com/voice.mp3"
+  },
+  "voice": {
+    "type": "runway-preset",
+    "presetId": "Bernard"
+  }
+}
+JSON
+```
 
 #### Python (official SDK)
 
@@ -1152,6 +1213,15 @@ puts response.body
 
 Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
 
+#### Command line (official CLI)
+
+```sh
+runway generate voice-dubbing --model eleven_voice_dubbing \
+  --audio-uri https://example.com/voice.mp3 \
+  --target-lang ja \
+  -o ./output/
+```
+
 #### Python (official SDK)
 
 ```python
@@ -1364,6 +1434,14 @@ puts response.body
 
 Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
 
+#### Command line (official CLI)
+
+```sh
+runway generate voice-isolation --model eleven_voice_isolation \
+  --audio-uri https://example.com/voice.mp3 \
+  -o ./output/
+```
+
 #### Python (official SDK)
 
 ```python
@@ -1549,6 +1627,179 @@ request.body = <<~JSON
   {
     "model": "eleven_voice_isolation",
     "audioUri": "https://example.com/voice.mp3"
+  }
+JSON
+
+response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+  http.request(request)
+end
+raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+puts response.body
+```
+
+## Transform audio
+
+<!-- operation: audio-to-audio -->
+
+`POST /v1/audio_to_audio`
+
+Returns a task ID. The command line sample waits and downloads the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+
+Neither official SDK has this endpoint yet.
+
+#### Command line (official CLI)
+
+```sh
+runway generate audio-to-audio --model seed_audio_1_5 \
+  --audio-uri https://example.com/voice.mp3 \
+  --prompt-text "Extract the lead vocal as its own track" \
+  -o ./output/
+```
+
+#### cURL (HTTP)
+
+```bash
+curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/audio_to_audio" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06" \
+  -H "Content-Type: application/json" \
+  -d '{
+  "model": "seed_audio_1_5",
+  "audioUri": "https://example.com/voice.mp3",
+  "promptText": "Extract the lead vocal as its own track"
+}'
+```
+
+#### Go (HTTP, no official SDK)
+
+```go
+package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+	"os"
+	"strings"
+)
+
+func main() {
+	body := strings.NewReader(`{
+  "model": "seed_audio_1_5",
+  "audioUri": "https://example.com/voice.mp3",
+  "promptText": "Extract the lead vocal as its own track"
+}`)
+	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/audio_to_audio", body)
+	if err != nil {
+		panic(err)
+	}
+	req.Header.Set("Authorization", "Bearer "+os.Getenv("RUNWAYML_API_SECRET"))
+	req.Header.Set("X-Runway-Version", "2024-11-06")
+	req.Header.Set("Content-Type", "application/json")
+
+	res, err := http.DefaultClient.Do(req)
+	if err != nil {
+		panic(err)
+	}
+	defer res.Body.Close()
+
+	data, err := io.ReadAll(res.Body)
+	if err != nil {
+		panic(err)
+	}
+	if res.StatusCode >= 400 {
+		panic(fmt.Sprintf("%s: %s", res.Status, data))
+	}
+	fmt.Println(string(data))
+}
+```
+
+#### Java (HTTP, no official SDK)
+
+```java
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class Main {
+  public static void main(String[] args) throws Exception {
+    String body = """
+        {
+          "model": "seed_audio_1_5",
+          "audioUri": "https://example.com/voice.mp3",
+          "promptText": "Extract the lead vocal as its own track"
+        }
+        """;
+
+    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/audio_to_audio"))
+        .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
+        .header("X-Runway-Version", "2024-11-06")
+        .header("Content-Type", "application/json")
+        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .build();
+
+    HttpResponse<String> response =
+        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+    if (response.statusCode() >= 400) {
+      throw new RuntimeException(response.statusCode() + ": " + response.body());
+    }
+    System.out.println(response.body());
+  }
+}
+```
+
+#### PHP (HTTP, no official SDK)
+
+```php
+<?php
+
+$request = curl_init("https://api.dev.runwayml.com/v1/audio_to_audio");
+curl_setopt_array($request, [
+    CURLOPT_CUSTOMREQUEST => "POST",
+    CURLOPT_RETURNTRANSFER => true,
+    CURLOPT_HTTPHEADER => [
+        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+        "X-Runway-Version: 2024-11-06",
+        "Content-Type: application/json",
+    ],
+    CURLOPT_POSTFIELDS => <<<'JSON'
+        {
+          "model": "seed_audio_1_5",
+          "audioUri": "https://example.com/voice.mp3",
+          "promptText": "Extract the lead vocal as its own track"
+        }
+        JSON,
+]);
+
+$response = curl_exec($request);
+if ($response === false) {
+    throw new RuntimeException(curl_error($request));
+}
+$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+if ($status >= 400) {
+    throw new RuntimeException("$status: $response");
+}
+
+echo $response;
+```
+
+#### Ruby (HTTP, no official SDK)
+
+```ruby
+require "net/http"
+
+uri = URI("https://api.dev.runwayml.com/v1/audio_to_audio")
+request = Net::HTTP::Post.new(uri)
+request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+request["X-Runway-Version"] = "2024-11-06"
+request["Content-Type"] = "application/json"
+request.body = <<~JSON
+  {
+    "model": "seed_audio_1_5",
+    "audioUri": "https://example.com/voice.mp3",
+    "promptText": "Extract the lead vocal as its own track"
   }
 JSON
 

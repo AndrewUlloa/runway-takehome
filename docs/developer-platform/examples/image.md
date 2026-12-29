@@ -12,6 +12,24 @@ Set `RUNWAYML_API_SECRET` first. Replace every `example.com` link and `YOUR_ID` 
 
 Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
 
+#### Command line (official CLI)
+
+```sh
+runway generate text-to-image --model gen4_image \
+  -o ./output/ --input - <<'JSON'
+{
+  "promptText": "@bottle on wet black stone, soft side light",
+  "ratio": "1920:1080",
+  "referenceImages": [
+    {
+      "uri": "https://example.com/product.jpg",
+      "tag": "bottle"
+    }
+  ]
+}
+JSON
+```
+
 #### Python (official SDK)
 
 ```python
@@ -272,6 +290,15 @@ puts response.body
 
 Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
 
+#### Command line (official CLI)
+
+```sh
+runway generate image-upscale --model magnific_precision_upscaler_v2 \
+  --image-uri https://example.com/product.jpg \
+  --scale-factor 2 \
+  -o ./output/
+```
+
 #### Python (official SDK)
 
 ```python
@@ -483,6 +510,14 @@ puts response.body
 `POST /v1/image_to_vector`
 
 Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+
+#### Command line (official CLI)
+
+```sh
+runway generate image-to-vector --model ideogram_vector \
+  --image-uri https://example.com/product.jpg \
+  -o ./output/
+```
 
 #### Python (official SDK)
 

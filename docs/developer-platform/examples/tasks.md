@@ -10,6 +10,12 @@ Set `RUNWAYML_API_SECRET` first. Replace every `example.com` link and `YOUR_ID` 
 
 `GET /v1/tasks/{id}`
 
+#### Command line (official CLI)
+
+```sh
+runway tasks get YOUR_ID
+```
+
 #### Python (official SDK)
 
 ```python
@@ -158,6 +164,12 @@ puts response.body
 
 `DELETE /v1/tasks/{id}`
 
+#### Command line (official CLI)
+
+```sh
+runway tasks cancel YOUR_ID
+```
+
 #### Python (official SDK)
 
 ```python
@@ -301,6 +313,12 @@ puts response.body
 <!-- operation: list-models -->
 
 `GET /v1/model_catalog`
+
+#### Command line (official CLI)
+
+```sh
+runway models list --endpoint text-to-video
+```
 
 #### Python (official SDK)
 

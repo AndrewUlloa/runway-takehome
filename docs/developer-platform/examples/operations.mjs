@@ -258,6 +258,21 @@ export const groups = [
           body: { model: "eleven_voice_isolation", audioUri: AUDIO },
         },
       ),
+      // In neither SDK as of Python 5.32.0 and Node 4.32.0, so it gets HTTP and command line samples only.
+      op(
+        "audio-to-audio",
+        "Transform audio",
+        "task",
+        "POST /v1/audio_to_audio",
+        null,
+        {
+          body: {
+            model: "seed_audio_1_5",
+            audioUri: AUDIO,
+            promptText: "Extract the lead vocal as its own track",
+          },
+        },
+      ),
     ],
   },
   {

@@ -12,6 +12,16 @@ Set `RUNWAYML_API_SECRET` first. Replace every `example.com` link and `YOUR_ID` 
 
 Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
 
+#### Command line (official CLI)
+
+```sh
+runway generate text-to-video --model gen4.5 \
+  --prompt-text "A slow dolly through a greenhouse at dawn, mist on the glass" \
+  --ratio 1280:720 \
+  --duration 5 \
+  -o ./output/
+```
+
 #### Python (official SDK)
 
 ```python
@@ -231,6 +241,17 @@ puts response.body
 `POST /v1/image_to_video`
 
 Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+
+#### Command line (official CLI)
+
+```sh
+runway generate image-to-video --model gen4.5 \
+  --prompt-image https://example.com/product.jpg \
+  --prompt-text "The camera circles the bottle as light moves across it" \
+  --ratio 1280:720 \
+  --duration 5 \
+  -o ./output/
+```
 
 #### Python (official SDK)
 
@@ -460,6 +481,15 @@ puts response.body
 
 Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
 
+#### Command line (official CLI)
+
+```sh
+runway generate video-to-video --model aleph2 \
+  --video-uri https://example.com/clip.mp4 \
+  --prompt-text "Change the season to winter and add falling snow" \
+  -o ./output/
+```
+
 #### Python (official SDK)
 
 ```python
@@ -671,6 +701,25 @@ puts response.body
 `POST /v1/character_performance`
 
 Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+
+#### Command line (official CLI)
+
+```sh
+runway generate character-performance --model act_two \
+  -o ./output/ --input - <<'JSON'
+{
+  "character": {
+    "type": "image",
+    "uri": "https://example.com/portrait.jpg"
+  },
+  "reference": {
+    "type": "video",
+    "uri": "https://example.com/clip.mp4"
+  },
+  "ratio": "1280:720"
+}
+JSON
+```
 
 #### Python (official SDK)
 
@@ -940,6 +989,14 @@ puts response.body
 
 Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
 
+#### Command line (official CLI)
+
+```sh
+runway generate video-upscale --model magnific_video_upscaler_creative \
+  --video-uri https://example.com/clip.mp4 \
+  -o ./output/
+```
+
 #### Python (official SDK)
 
 ```python
@@ -1143,6 +1200,14 @@ puts response.body
 `POST /v1/video_to_hdr`
 
 Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+
+#### Command line (official CLI)
+
+```sh
+runway generate video-to-hdr --model ruby \
+  --video-uri https://example.com/clip.mp4 \
+  -o ./output/
+```
 
 #### Python (official SDK)
 

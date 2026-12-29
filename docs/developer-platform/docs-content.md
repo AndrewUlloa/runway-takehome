@@ -5,20 +5,21 @@ Checked 29 December 2026. **Live** means Runway's public site or packages show i
 ## Decisions
 
 1. **Launch in five languages:** English, Japanese, Korean, French and Brazilian Portuguese. runway.com is already published in these. The app, Help Center and developer docs are English only.
-2. **Every API operation gets samples in eight languages.** Python, TypeScript and JavaScript use Runway's official SDKs. cURL, Go, Java, PHP and Ruby are plain HTTP and say so, because Runway has no official SDK for them.
+2. **Every API operation gets samples in eight languages.** Generation and task operations also get Runway's official command line tool. Python, TypeScript and JavaScript use the official SDKs. cURL, Go, Java, PHP and Ruby are plain HTTP and say so, because Runway has no official SDK for them.
 3. **Samples are generated and tested, never pasted.** One list of operations produces every sample.
-4. **Beat the current AI support rather than rebuild it.** Runway already has llms.txt, Markdown pages and a copy button. The gaps are freshness dates, related links, page-address Markdown and measurement.
-5. **Treat AI search as good documentation plus access.** Google says llms.txt, chunking and special markup do nothing for its AI results. We publish llms.txt for coding agents, not for ranking.
+4. **Start from Runway's real text.** All 63 current pages are extracted word for word and mapped to the new groups. See [Current content](#current-content).
+5. **Beat the current AI support rather than rebuild it.** Runway already has llms.txt, Markdown pages and a copy button. The gaps are freshness dates, related links, page-address Markdown and measurement.
+6. **Treat AI search as good documentation plus access.** Google says llms.txt, chunking and special markup do nothing for its AI results. We publish llms.txt for coding agents, not for ranking.
 
 ## What the API covers
 
-The Python SDK 5.32.0 and Node SDK 4.32.0 (8 December 2026) expose 73 operations: 72 generated from the API definition, plus file upload.
+Runway's OpenAPI file lists 74 operations. The Python SDK 5.32.0 and Node SDK 4.32.0 (8 December 2026) cover 73 of them.
 
 | Group | Operations | Covers | Samples |
 | --- | --- | --- | --- |
 | Video | 6 | Text, image and video to video, character performance, upscale, HDR | [video.md](examples/video.md) |
 | Image and vector | 3 | Text or image to image, upscale, image to vector | [image.md](examples/image.md) |
-| Audio | 7 | Speech, sound effects, music, video to audio, voice change, dubbing, isolation | [audio.md](examples/audio.md) |
+| Audio | 8 | Speech, sound effects, music, video to audio, voice change, dubbing, isolation, track extraction | [audio.md](examples/audio.md) |
 | 3D | 2 | Text and image to mesh | [3d.md](examples/3d.md) |
 | Tasks and models | 3 | Read or cancel a task, list models | [tasks.md](examples/tasks.md) |
 | Model Routers | 10 | Manage routers and send routed video, image, audio and mesh requests | [model-routers.md](examples/model-routers.md) |
@@ -33,34 +34,55 @@ What a developer would trip over, and what the docs should do about it:
 
 | Finding | Docs response |
 | --- | --- |
-| The API reference lists 74 entries. One, "Transform audio", is in neither SDK, and I could not read its path or fields. It has no sample yet. | Add it once someone can open the reference entry |
+| `POST /v1/audio_to_audio` ("Transform audio") is in neither SDK | Show the command line and HTTP samples, and say the SDKs do not have it yet |
+| No page says what the API returns when the credit balance is empty | Ask Runway, then document it. We propose `402`, because both SDKs retry `429` on their own. Use `402` for spending caps too |
+| A key is not enough. The first call fails until the project has credits, and the minimum purchase is $10 | Put "Add credits" before the first call in every quickstart, with the $10 stated |
 | Models released after 8 December (for example `kling_4_5`, `seedance2_6`, `nano_banana_3`) are in the docs but not in the SDK types | Show the first SDK version that supports each model. Until then, show the HTTP sample first |
 | Workflow runs use a different status address from tasks, and neither SDK has a working wait helper for them | The workflow samples poll by hand and say why |
 | Allowed ratios and durations change with the model | Each model page lists its own values. Never share one table |
 | A moderated generation returns success first and fails later | Explain it beside every generation sample |
-| The SDK page says Python 3.8. The current package requires 3.9 | Generate version requirements from the package |
+| The SDK page is out of date. It says Python 3.8 (now 3.9), a ten minute wait limit (now 30), and `CANCELED` (the types say `CANCELLED`) | Generate these facts from the packages |
 
 ### Who offers which SDKs
 
 | Company | Official SDKs |
 | --- | --- |
-| Runway | Python, Node.js |
+| Runway | Python, Node.js, and a command line tool |
 | OpenAI | Python, TypeScript, .NET, Java, Go, Ruby |
 | fal | Python, JavaScript, Swift, Kotlin and Java, Dart |
 
 **Recommendation:** Go should be Runway's next official SDK. OpenAI has one, fal does not, and it is the language Andrew's brief names that Runway lacks. Label HTTP samples "No official SDK" in the language menu so nobody searches for a package that does not exist.
 
+## Current content
+
+Runway's docs were copied from the live site on 29 December 2026: 63 pages, about 146,000 words, plus the OpenAPI file and the files for AI assistants. The text is Runway's, so it stays in the private project folder and is not in this repository. Anything public needs a rewrite or Runway's permission.
+
+| New group | Current pages | Main change |
+| --- | --- | --- |
+| Docs home | 1 | Keep the model cards and quickstart |
+| Get started | 5 | Split Using the API, so waiting for a task gets its own page |
+| Generate | 5 | Split Models into one page per model, and move each model's input limits there |
+| Build | 33 | Keep Model Routers, Workflows, Recipes and Characters. Rename four Characters pages whose titles are too vague alone |
+| Run in production | 9 | Fix the SDKs page. Give each error its own heading |
+| Manage | 6 | Keep. Take prices from one source |
+| Policies | 1 | Attribution stays. The other policy pages are new |
+| Releases | 2 | Both hold the same changelog, so redirect one |
+| API reference | 1 | Generate from the OpenAPI file |
+
+Every current address keeps working. Ten pages have no link from any other page's text, which the link rules below fix.
+
 ## Code samples
 
 [operations.mjs](examples/operations.mjs) is the source. [generate.mjs](examples/generate.mjs) writes the pages. [verify.mjs](examples/verify.mjs) runs each sample against a local stand-in for the API and compares the method, address, headers and body with the source. It also type-checks the Python and TypeScript samples against the official SDKs.
 
-All 562 samples pass. **They have not been run against the live API**, which needs a key and spends credits. That is the check to do before publishing.
+All 590 samples pass, and every request body was checked against Runway's OpenAPI file. The only differences are the `YOUR_ID` placeholders, where the API expects a real ID. **The samples have not been run against the live API**, which needs a key and spends credits. That is the check to do before publishing.
 
 Rules for the site:
 
 - The language menu remembers the choice across pages and visits, and the URL can set it (`?lang=go`).
-- Order: Python, TypeScript, JavaScript, cURL, Go, Java, PHP, Ruby.
+- Order: command line, Python, TypeScript, JavaScript, cURL, Go, Java, PHP, Ruby.
 - Samples read the key from `RUNWAYML_API_SECRET`. Never show a key in code, even a fake one.
+- The command line comes first because Runway's own quickstart recommends it. It covers 22 operations, plus waiting for a task. Hide the tab elsewhere instead of showing an empty one.
 - Every sample is complete. A reader can paste it into an empty file and run it.
 - Prefer Runway's own models in samples. Pin Recipe versions to a date, never `unsafe-latest`.
 - Code stays in English in every locale. Translate the prose around it.
@@ -102,7 +124,7 @@ One or two sentences that answer the page's question.
 (page body, tables and code)
 ```
 
-- **Code:** the `.md` page includes Python, TypeScript and cURL. The other languages have their own address, such as `text-to-video.go.md`. On the text to video sample, three languages come to about a third of the length of all eight.
+- **Code:** the `.md` page includes the command line, Python, TypeScript and cURL. The other languages have their own address, such as `text-to-video.go.md`. On the text to video sample, these four come to about a quarter of the length of all nine.
 - **Copy for LLMs** copies the same Markdown, but with only the language the reader picked. It confirms with "Copied" and announces that to screen readers.
 - **Leave out** navigation, card art, cookie text and playground controls. Turn diagrams into a sentence or list.
 - **Localized pages** have their own `.md` address, for example `/ja/guides/models.md`.
@@ -117,10 +139,10 @@ Keep it short enough to read in one request, and link to a smaller index per sec
 > Generate and edit video, images, audio and 3D, and run realtime characters, over HTTP.
 
 Rules: send `X-Runway-Version: 2024-11-06`. Creating a generation returns a task ID, not a file.
-Poll `/v1/tasks/{id}`. Official SDKs exist for Python and Node.js only. Use only model IDs listed in Models.
+Poll `/v1/tasks/{id}`. Official SDKs exist for Python and Node.js only. There is an official CLI. Use only model IDs listed in Models.
 
 ## Start
-- [Quickstart](/guides/quickstart.md): first video in Python or Node.js
+- [Quickstart](/guides/quickstart.md): first image and video with the command line, Python or Node.js
 - [Core samples](/guides/core.md): wait for a task, upload a file, handle errors
 
 ## Choose
@@ -306,14 +328,15 @@ Legal pages need approved translations. Until then, show English and say it is t
 | Item | Who can settle it |
 | --- | --- |
 | Run the samples with a real key | Andrew, or anyone with API credits |
-| Read the "Transform audio" entry | Anyone who can open the API reference |
+| What the API returns when the balance is empty | Runway |
+| Permission to reuse Runway's docs text in public | Runway |
 | Send the "Not tested" requests in the tables above | Anyone with normal network access |
 | Confirm the language list from inside Runway | Runway's localization owner |
 | Allow training crawlers, page insights sharing, joining page views to API calls | Runway legal |
 
 ## Sources
 
-- **Runway:** [API reference](https://docs.dev.runwayml.com/api), [SDKs](https://docs.dev.runwayml.com/api-details/sdks/), [models](https://docs.dev.runwayml.com/guides/models/), [changelog](https://docs.dev.runwayml.com/changelog/), [AI context file](https://docs.dev.runwayml.com/ai-context.md), [robots.txt](https://docs.dev.runwayml.com/robots.txt), [Node package](https://www.npmjs.com/package/@runwayml/sdk), [Python package](https://pypi.org/project/runwayml/)
+- **Runway:** [API reference](https://docs.dev.runwayml.com/api), [SDKs](https://docs.dev.runwayml.com/api-details/sdks/), [models](https://docs.dev.runwayml.com/guides/models/), [changelog](https://docs.dev.runwayml.com/changelog/), [AI context file](https://docs.dev.runwayml.com/ai-context.md), [OpenAPI file](https://docs.dev.runwayml.com/openapi.json), [command line tool](https://github.com/runwayml/cli), [robots.txt](https://docs.dev.runwayml.com/robots.txt), [Node package](https://www.npmjs.com/package/@runwayml/sdk), [Python package](https://pypi.org/project/runwayml/)
 - **Languages:** [Japanese](https://runway.com/ja), [Korean](https://runway.com/ko), [French](https://runway.com/fr), [Brazilian Portuguese](https://runway.com/pt-br), [app language](https://help.runwayml.com/hc/en-us/articles/25563791920147-Translating-Runway-into-a-different-language), [prompt languages](https://help.runwayml.com/hc/en-us/articles/24342920074131-What-languages-can-I-prompt-in), [Starlight](https://starlight.astro.build/guides/i18n)
 - **AI search:** [Google guide](https://developers.google.cn/search/docs/fundamentals/ai-optimization-guide), [OpenAI crawlers](https://developers.openai.com/api/docs/bots), [ChatGPT referral links](https://help.openai.com/en/articles/12627856-publishers-and-developers-faq), [Anthropic crawlers](https://support.claude.com/en/articles/8896518)
 - **Cloudflare:** [readiness score](https://blog.cloudflare.com/agent-readiness/), [Markdown for Agents](https://developers.cloudflare.com/fundamentals/reference/markdown-for-agents), [bot controls](https://blog.cloudflare.com/content-independence-day-ai-options/), [Search for Agents](https://infoq.com/news/2026/12/cloudflare-search-for-agents), [page insights](https://developers.cloudflare.com/agent-readiness/features/page-insights/index.md)
