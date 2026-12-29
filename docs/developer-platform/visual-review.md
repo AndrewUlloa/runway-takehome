@@ -338,13 +338,30 @@ Notes that do not block:
 - **Two Runway marks** appear on `share-sample-og-en.jpg`: the lockup and the watermark in the creation. The specification keeps the watermark on purpose.
 - **Page type is unreadable at 240 px wide.** The title still reads, and the type is also in the alternative text.
 
+### Emails with example values, and new emails, 29 December 2026
+
+Measured all 131 English files and their translations, opted-in versions included: 1,572 renders at 390 and 640 in five languages. Viewed the 33 changed or new emails in English at both sizes, and seven of them in Japanese and Korean at 390.
+
+| Emails | 390 | 640 | Open findings |
+| --- | --- | --- | --- |
+| PLY-7c | **Fail** | Pass | V12: the title breaks inside "counter-notice", leaving "notice" alone on the second line. Keep the word whole |
+| The other changed and new emails | Pass | Pass | None |
+
+Facts only Runway can supply now show an example in braces, starting "Example:". That is accepted for a concept, and every one is listed in `emails.md`. No sideways scroll, clipped text, half pixels or three-line titles, and every type pair, color and button matches the earlier pass. "Storefront" is gone.
+
+Notes that do not block, all at 390:
+
+- PLY-7c in Japanese splits "10～14営業日" after the wave dash.
+- POL-3m in Japanese splits "Priya Nair" across two lines.
+- KEY-4d in Korean splits "Production web" across two lines.
+
 ### Emails re-check, 29 December 2026
 
 Checked all 105 emails and nine opted-in versions: 1,368 renders at 390 and 640 in five languages, and every English, Japanese and Korean 390 image.
 
 | Emails | 390 | 640 | Open findings |
 | --- | --- | --- | --- |
-| 20 emails: ACC-1c, ACC-4a, ACC-4b, ACC-4c, ACC-4d, ACC-6c, DOC-4, ENT-3b, ENT-3c, ENT-3d, ENT-5c, PLY-7b, PLY-9c, POL-2d, POL-3d, POL-3e, POL-3f, POL-3i, POL-3l, POL-3m | **Waiting** | **Waiting** | V11: a legal, contract or address fact in braces that only Runway can supply |
+| 20 emails, since filled in and re-checked above: ACC-1c, ACC-4a, ACC-4b, ACC-4c, ACC-4d, ACC-6c, DOC-4, ENT-3b, ENT-3c, ENT-3d, ENT-5c, PLY-7b, PLY-9c, POL-2d, POL-3d, POL-3e, POL-3f, POL-3i, POL-3l, POL-3m | **Waiting** | **Waiting** | V11: a legal, contract or address fact in braces that only Runway can supply |
 | The other emails | Pass | Pass | None |
 
 Findings 1, 2 and 4 below are fixed, and so is every sample that didn't need a Runway fact. No sideways scroll, clipped text, half pixels or three-line titles.
