@@ -4,15 +4,42 @@ Requirements for the docs site, console, playground, blog and emails, plus a con
 
 **Target:** WCAG 2.2 level AA. It is also the level used by the current European standard, [EN 301 549 v4.1.1](https://www.dwt.com/insights/2026/09/european-accessibility-act-ict-standards-update), published in September 2026. Items marked *(house rule)* go further than AA.
 
-## What to fix first
+## Design system tokens
 
-1. **Add a control border token.** `--border-default` and `--border-shell` measure 1.05 to 1.85:1. They work as dividers, but cannot be the only thing that shows where an input, checkbox or outlined button is.
-2. **Add status tokens.** There are none for danger, warning, success or info, and billing, limits and key expiry all need them. Tested candidates are below.
-3. **Add chart and code syntax tokens.** Neither exists. Both need light and dark sets.
-4. **Give the blue tile its own focus ring.** The light accent ring on `--surface-new-chat-tile` is 1.11:1. A ring drawn outside the button with a visible gap avoids this.
-5. **Add Japanese and Korean fonts before launch.** The bundled Geist file has neither script. It covers English, French and Brazilian Portuguese. It also lacks Arabic, Hebrew, Devanagari and Chinese, which matters only if those languages are added later.
+The design system thread extracted Runway's own colors on 29 December 2026 (`design-system/tokens.json`). **Use those, not the Cutroom tokens or the earlier candidates further down.** I rechecked them on base, primary, secondary and elevated surfaces, then with the hover, selected and status tints layered on top.
 
-## Token contrast
+Primary, secondary and tertiary text, links, status text and code colors pass in light and dark on every background tested. Accent text and the solid focus color pass on plain surfaces. These need a change or a usage rule:
+
+| Token | Problem | Change |
+| --- | --- | --- |
+| `text-placeholder`, light | 4.28 to 4.62:1 on plain surfaces | Use `#5f6170`, 5.67 or higher on plain surfaces |
+| `action-danger` hover, dark | White label drops to 4.16:1 because the overlay lightens the button | Darken on hover. Black at 10% gives 5.59:1 |
+| `chart-2` with `chart-5`, `chart-2` with `chart-4`, dark `chart-1` with `chart-3` | Nearly the same under simulated color blindness | Use the set below, or never rely on these pairs without labels and line styles |
+| `control-border-accessible`, dark | 2.58:1 on a selected row in an elevated surface | Use `#9495a1`, 3.80 or higher everywhere tested |
+| `text-accent`, dark | 4.31:1 on a selected row in an elevated surface | Use `#99b7fd` there, 5.67 or higher |
+| `status-success` and `status-warning`, light | 1.98 and 1.43:1 as dots or icons | Decoration beside a written status only. Use the matching `text-*` color for an icon that carries meaning |
+| `focus-solid` on `action-primary`, light | Same color, 1:1 | Keep a 2 px gap in the surface color between button and ring |
+| `control-off` and `control-track` | 1.08 to 1.51:1 against primary and secondary | Outline switches and sliders with the accessible control border |
+| `text-disabled` and `text-faint` | 1.38 to 3.43:1 across the backgrounds tested | Disabled or decorative text only |
+| `text-link` | Same gray as tertiary text in light | Always underline inside body text |
+
+Runway's `border-focus` and `control-border` stay below 3:1, so use `focus-solid` and `control-border-accessible` in their place.
+
+**Chart candidates from Runway's palette.** Each is at least 3:1 on all four plain surfaces. The smallest difference between any two colors, across normal vision and three simulated types of color blindness, is 12.9 in light and 16.6 in dark (OKLab distance × 100). The proposed set drops to 2.3.
+
+| Series | Light | Dark |
+| --- | --- | --- |
+| 1 | `#2c22fa` | `#5176fb` |
+| 2 | `#7a3113` | `#84c2f3` |
+| 3 | `#4f3c7f` | `#e4f3e5` |
+| 4 | `#009394` | `#c05881` |
+| 5 | `#a27900` | `#d7b672` |
+
+**Fonts:** the bundled Geist file has no Japanese or Korean glyphs. Both are launch languages, so the font stack needs a face for each. It covers English, French and Brazilian Portuguese.
+
+## Cutroom token contrast
+
+Background for the existing prototype. The design system tokens above replace these for the developer platform.
 
 Measured from the hex values in `src/app/globals.css` with the WCAG relative luminance formula. Text needs 4.5:1, or 3:1 when large. Meaningful non-text parts need 3:1. "Range" covers all eight surface tokens: canvas, panel, popover, hover, active, shell backdrop, shell and preview banner.
 
@@ -35,7 +62,7 @@ WCAG exempts disabled controls. *(house rule)* If someone needs to know why a co
 
 ### Candidate tokens
 
-These are proposals for the design system thread, not brand decisions. Ranges cover the same eight surfaces.
+These were stand-ins until Runway's own values were found, and are kept only for Cutroom. Ranges cover the same eight surfaces.
 
 | Proposed token | Light | Range | Dark | Range |
 | --- | --- | --- | --- | --- |
@@ -195,7 +222,7 @@ Contrast and layout can be checked from designs. Keyboard, screen reader, zoom a
 
 | Surface | Status | Findings |
 | --- | --- | --- |
-| Design tokens | Reviewed 29 December 2026 | See "What to fix first" |
+| Design tokens | Changes requested 29 December 2026 | See "Design system tokens" |
 | Docs and blog | Waiting for designs | |
 | Console and API keys | Waiting for designs | |
 | Charts | Waiting for designs | |
