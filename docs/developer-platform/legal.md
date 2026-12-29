@@ -42,7 +42,7 @@ Enterprise facts that shape screens, from the Enterprise Services Terms:
 - Contracts renew for one-year terms unless either side gives written notice at least 60 days before the order expires, or the order says otherwise (§10.1). Show that notice date, not only the renewal date.
 - Usage limits come from the order (§2.1). The terms don't mention overage, so whether calls stop or are billed past the commitment is a contract question. Label either behavior as an example.
 - Overdue balances may carry a finance charge of 1.5% a month (§4.1). Suspension for non-payment needs an undisputed fee 30 or more days overdue, and at least 10 days' prior notice (§10.3).
-- Runway may also update these terms by posting them, and continued use counts as acceptance. Changes don't always arrive as a contract amendment.
+- The terms conflict on changes. The preamble says updates are "effective upon posting" and that continued use is acceptance. Section 11.9 says no modification is effective unless it is in writing and signed by both parties. The page doesn't reconcile them. Design a notice of posted changes, and don't say that continued use accepts them.
 
 Other published rules the docs should state plainly:
 
@@ -379,6 +379,7 @@ Covers C4, C5, C8, USE-1 to USE-5, and docs page analytics.
 4. Does Enterprise content keep its no-training protection after import into a standard project?
 5. Is Runway a "covered platform" once creations can be shared publicly?
 6. What must stay accessible to a suspended customer, and may autobilling continue?
+7. Can Runway change Enterprise terms by posting an update, given the signed-writing rule in §11.9?
 
 ## Design review checklist
 
