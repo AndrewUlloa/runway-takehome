@@ -194,16 +194,13 @@ Notes that do not block:
 | File | Checked | F1 | F2 | F3 | F4 | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | Design system | 29 December 2026, from `design-system/file/` | Pass | Pass | Pass | Pass | All 19 flat color swatches in each theme match the tokens within 1 per channel. Page positions come from the thread's own list, not a direct look at Paper |
-| Brand guidelines | 29 December 2026, from `brand/file/` | Pass | Pass | Pass | Open | F4 waits on one rule for group labels, below. Shared cover parts sit exactly where they do on the design system cover. Every color swatch matches the tokens within 1 per channel. Positions come from the thread's own list |
+| Brand guidelines | 29 December 2026, from `brand/file/` | Pass | Pass | Pass | Pass | Shared cover parts sit exactly where they do on the design system cover. Every color swatch matches the tokens within 1 per channel. Positions come from the thread's own list |
 
 ### Brand guidelines pages, 29 December 2026
 
-All ten guide pages were viewed. The early art on the Imagery page is a known gap and isn't counted. Open findings:
+All ten guide pages were viewed. Pass after fixes, except Imagery, which waits for the final art.
 
-1. The Color page says one blue button per view. The Layout page says one main button per area. There should be one rule.
-2. The Layout page's sizes don't include the values settled today: field, notice and code panel sizes, and 360 px dialogs only for a yes or no question.
-3. The Typography page gives page titles as 36 px. Console page titles are 24 px, and the quickstart title is 28 px on phones.
-4. Group labels have a white fill, but `paper-files.md` says no fill. The brand file is also missing from that standard's file table.
+Four findings were fixed and re-checked the same day: one button rule on both pages, the settled component sizes on the Layout page, page title sizes for the docs, phones and console, and one rule for group labels (white fill) in `paper-files.md`. The page 10 checklist and this one agree.
 
 The Icons page asks for company names in text without logos, so the Google and Apple sign-in buttons are right as drawn.
 
