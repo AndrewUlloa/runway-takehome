@@ -379,7 +379,7 @@ Four findings were fixed and re-checked the same day: one button rule on both pa
 
 The Icons page asks for company names in text without logos, so the Google and Apple sign-in buttons are right as drawn.
 
-Color, Typography, Layout and the checklist changed at 22:46 and were checked again. Nothing is clipped or misaligned. The ten chart swatches match the tokens, and the shell, page spacing, page titles and menu rules match the design system. These are left:
+Color, Typography, Layout and the checklist changed at 22:46 and were checked again. Nothing is clipped or misaligned. The ten chart swatches match the tokens, and the shell, page spacing, page titles and menu rules match the design system. Four small findings came up:
 
 | # | Page | Finding | Expected |
 | --- | --- | --- | --- |
@@ -387,6 +387,8 @@ Color, Typography, Layout and the checklist changed at 22:46 and were checked ag
 | 2 | Layout, Sizes | Fields and navigation rows give only the desktop heights | Add that below 1024 fields are 44 with 16 px text, and navigation rows are 44 |
 | 3 | Layout, Menus | The picture shows the picked theme in regular weight, above a rule that says medium | A new picture once the design system fixes its board |
 | 4 | Typography | The sample text says "Created by Mina" | Maya |
+
+All four were fixed and pass at 22:48. Nothing is open on the brand guidelines pages.
 
 ### Components page, 29 December 2026
 
