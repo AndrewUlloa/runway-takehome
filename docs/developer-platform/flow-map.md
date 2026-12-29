@@ -40,7 +40,7 @@ R1 and R2 are designed for a single owner. States for a member who cannot act, i
 | ID | Flow | Path | Also design | Email | Status | Release |
 | --- | --- | --- | --- | --- | --- | --- |
 | PLY-1 | First try | Open signed out → edit image preset → Run → sign up → same prompt restored → terms → result | Trial already used, sign-up abandoned, verified on another device, video costs more than the trial has left | None | Partial | R1 |
-| PLY-2 | Accept terms and rules | First run or first key → platform terms, once per version → model rules if any → ID or age check if required → run | Declined, changed version, only an admin can accept, check failed or expired, face or voice permission on each upload | Check result | Proposed | R1 |
+| PLY-2 | Accept terms and rules | First run, key or purchase → platform terms, once per version → model rules if any → ID or age check if required → run | Declined, changed version, only an admin can accept, check failed or expired, face or voice permission on each upload | Check result | Proposed | R1 |
 | PLY-3 | Run a task | See cost → run → queued → running → result → save | Queued, cancelled, moderated, failed and refunded, failed and not refunded, result link expired | None | Live | R1 |
 | PLY-4 | Turn a run into code | Result → language → choose project and environment → create or pick key → copy | No permission to create keys, no SDK for the language | None | Partial | R1 |
 | PLY-5 | Free allowance ends | Remaining shown → used up → add credits → run continues | Not enough for this run, member who cannot buy, resets soon | None | Proposed | R1 |
@@ -90,7 +90,7 @@ Keys carry an environment from R1, using the three defaults. Managing environmen
 
 | ID | Flow | Path | Also design | Email | Status | Release |
 | --- | --- | --- | --- | --- | --- | --- |
-| BIL-1 | Add credits | Amount from $10 → tax → pay → balance updates | Card declined, bank check, monthly cap leaves less room | Receipt | Live | R1 |
+| BIL-1 | Add credits | Accept terms if not yet accepted → amount from $10 → tax → pay → balance updates | Card declined, bank check, monthly cap leaves less room | Receipt | Live | R1 |
 | BIL-2 | Set autobilling | Card → recharge below → recharge amount → on | Amount reduced by monthly cap, changed, turned off | Turned on, receipt | Live | R2 |
 | BIL-3 | Payment fails | First failure → retry after 24 hours → retry after 24 more → stopped → fix card → restart | Expired card, insufficient funds, under $10 of monthly cap left | Each failure, stopped, restored | Live | R2 |
 | BIL-4 | Balance runs out | Estimated days left → low → empty → calls fail → add credits → recovered | Tasks already running, autobilling on, Developer who must ask billing | 7 days left, 1 day left, empty | Partial | R1 |

@@ -157,7 +157,7 @@ This is the only table of free credit amounts. Other files link here.
 
 ## Terms, rules and identity checks (Proposed)
 
-- Each person accepts the terms once per version, in a modal before their first playground run or first key, whichever comes first. Sign-up links to the terms but does not ask. An owner or admin also accepts for the organization.
+- Each person accepts the terms once per version, in a modal before their first playground run, first key or first purchase, whichever comes first. Nobody pays before agreeing to the terms. Sign-up links to the terms but does not ask. An owner or admin also accepts for the organization.
 - Extra rules for a model are accepted once per organization, only where a model has them.
 - Permission to use a real person's face or voice is confirmed on every upload.
 - An ID or age check by location is off by default, and appears only when a rule requires it. We keep the result, never the document.
