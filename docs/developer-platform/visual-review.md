@@ -291,7 +291,7 @@ Notes that do not block:
 
 - Button side padding is 20 px, not the 16 px of a 40 px button. Add it to the documented exceptions.
 - "Production web, ending 4f2a" breaks before "4f2a" at 390. A non-breaking space after "ending" keeps the two together.
-- The sample customer is Northlight with Maya Chen here, and Northbound Studio with Dana Reyes in the playground. The gift email is from Maya, and the gift image is from Mina.
+- The sample customer is Northlight with Maya Chen here, and Northbound Studio with Dana Reyes in the playground. The gift email is from Maya, and the gift image was from Mina. The gift images now say Maya Chen.
 
 ### Full card and Open Graph set, 29 December 2026
 
@@ -302,12 +302,12 @@ Checked all 427 images in `cards/screens/` and `cards/share/` at contact sheet s
 | 174 page cards | Pass | All 1280 × 720 px. No two are nearly the same picture, and no slivers or defects were seen |
 | 234 page images and 5 long titles | Pass | All 1200 × 630 px. The lockup is at x 64, y 64 and 36 px high in every file |
 | 13 shared creation and gift samples | Pass, with a note | Same size and lockup position |
-| `gift-card.jpg` | **Fail** | 1200 × 630 px. Every other card is 1280 × 720 px |
-| 8 loops | **Fail** | 1200 × 630 px, 5 seconds, 24 frames a second. Finding below |
+| `gift-card.jpg` | Pass | Fixed and re-checked at 22:21. It was 1200 × 630 px and is now 1280 × 720 px |
+| 8 loops | **Fail** | 1200 × 630 px, 5 seconds, 24 frames a second. Finding below . Being replaced by a video for each of the 234 Open Graph images, not yet supplied |
 
 **Loops:** the movement is uneven. In the three loops measured closely, the change between frames swings from about 0.1 to 1.0 instead of staying steady. In all eight, the jump from the last frame to the first is 3 to 5 times the average step (1.1 to 1.7 against 0.2 to 0.4), so a hitch is likely each time it repeats. The likely cause is compression, at about 570 kb a second in the quickstart loop. This was measured from frames, not watched in a player. A higher quality export should fix it.
 
-**Note on `share-white.jpg`:** the shade behind the lockup is a gray oval with a visible edge, which looks like a smudge on a white creation. A shade across the full width would look intended.
+**Note on `share-white.jpg`:** the shade behind the lockup is a gray oval with a visible edge, which looks like a smudge on a white creation. A shade across the full width would look intended. Fixed at 22:21: the shade now runs the full width.
 
 ### Paper files
 
