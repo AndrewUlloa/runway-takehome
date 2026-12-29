@@ -114,7 +114,7 @@ Space between parts of a page grows smoothly with the window, using `clamp()`. T
 | `--space-stack-gap` | 12 | 14 | 16 | Between a heading, its text and its content |
 | `--space-column-gap` | 32 | 48 | 64 | Between columns |
 | `--space-panel-padding` | 16 | 18 | 20 | Inside workspace panes and large panels |
-| `--text-page-title` | 32 / 40 | 34 / 42 | 36 / 44 | Page title size and line height |
+| `--text-page-title` | 32 / 40 | 34 / 42 | 36 / 44 | Docs page title size and line height. Console page titles stay at 24 |
 
 - **In code:** use the token by itself, such as `padding-inline: var(--space-gutter)`. Don't change it at a breakpoint. It already moves between 384 and 1152 wide and stops at both ends.
 - **In Paper:** there is no `clamp()`, so each token has three fixed values. Use the one for the board: `--spacing-gutter-mobile` on 390, `--spacing-gutter-tablet` on 768 and `--spacing-gutter-desktop` on 1440. These are the code's values rounded to a whole pixel.
