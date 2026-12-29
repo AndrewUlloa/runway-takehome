@@ -4,7 +4,7 @@ Flows, states and rules for the Runway developer playground. Facts were checked 
 
 **Designs:** [Runway Dev · Playground in Paper](https://app.paper.design/file/01MB1TA0P8W2TJDM2CRJB5FS5C)
 
-**Not drawn yet:** open menus, the account-level states, and the copyright, appeal and report review states. Everything else has at least one screen or state board.
+**What is drawn:** every flow below, in light and dark at 1440, 768 and 390 px, with the scrolled views, menus, account states, focus order and motion. Smaller states sit on state boards at 1440 px in dark. French and Japanese are drawn on phones.
 
 Related files, each the only source for its subject:
 
@@ -44,7 +44,7 @@ The playground uses the docs site's shell: the same header, sidebar and rounded 
 | Surface, left | The input: model, settings, prompt, cost and Run |
 | Surface, right | The result above, and its code below |
 
-Run is the only primary button on the page. The label "Independent concept by Andrew Ulloa. Not affiliated with Runway." appears on every page. The designs use the shared sample customer: Northlight, owned by Maya Chen, with Jonas Weber as a Developer.
+Run is the only primary button on the page. The designs use the shared sample customer: Northlight, owned by Maya Chen, with Jonas Weber as a Developer.
 
 | Width | Behavior |
 | --- | --- |
@@ -52,7 +52,7 @@ Run is the only primary button on the page. The label "Independent concept by An
 | 768 to 1023 px | The sidebar is a 48 px strip of icons with names for screen readers and on focus. Input beside the result, with code under the result |
 | Below 768 px | The sidebar opens from the header menu. Input, Result and Code are tabs, and Run stays fixed at the bottom. Dialogs fill the screen |
 
-**Scrolling.** The rounded surface never moves. Content scrolls inside it and is clipped by its corners.
+**Scrolling.** The rounded surface never moves. Content scrolls inside it and is clipped by its corners. The sidebar, site menu and long menus fade over 32 px at an edge when more of the list is past it. Page content never fades.
 
 | Page | What scrolls |
 | --- | --- |
@@ -104,7 +104,7 @@ The IDs match the flow map.
 | --- | --- |
 | Sign-up abandoned | The draft stays in this browser. Coming back restores it |
 | Verified on another device | The new device opens the saved draft. The first device says "Email verified. Continue here" and doesn't start a second run |
-| Link expired, wrong address | Send a new link or change the address. The draft stays |
+| Link expired, wrong address | The email link works once, for 15 minutes. Send a new link or change the address. The draft stays |
 | Trial already used | Log in to the account that has it, or add credits. The page says why there is no second trial |
 | Video costs more than the trial has left | Show the amount missing, then Add credits or a cheaper starting point |
 
@@ -153,10 +153,10 @@ Aleph 2.0 clips are 2 to 30 seconds, and a charge covers at least 56 credits. Re
 
 ### PLY-4 Turn a run into code
 
-1. Code is visible before the first run and updates with every setting. Tabs: CLI, Python, TypeScript, JavaScript, cURL, Go, and More for the other languages. The choice is remembered and matches the docs.
+1. Code is visible before the first run and updates with every setting. Tabs: CLI, Python, TypeScript, JavaScript, cURL, Go, and More for Java, C# and Ruby, which are labeled HTTP examples. The choice is remembered and matches the docs.
 2. Choose Create API key, then a project and environment.
 3. The key is shown once, with Copy key and an environment variable. Copy code never includes the key.
-4. The note says API calls use purchased, gifted or reward credits, not trial credits.
+4. The note says API calls use purchased, gifted or reward credits, not trial or daily free credits.
 
 | State | What happens |
 | --- | --- |
@@ -307,7 +307,7 @@ The stills in the designs are frames from Runway's own Aleph 2.0 demo, used as p
 
 ## Localization
 
-Launch languages follow the platform: English, Japanese, Korean, French and Brazilian Portuguese. The interface, dates, reset times and link preview labels are translated. Prompts, file names, code and API values stay as written. Prices stay in US dollars, because Runway bills in dollars. Labels can grow by 40% without being cut, so buttons wrap to a second row before text shrinks.
+Launch languages follow the platform: English, Japanese, Korean, French and Brazilian Portuguese. The interface, dates, reset times and link preview labels are translated. Prompts, file names, code and API values stay as written. Prices stay in US dollars, because Runway bills in dollars. Labels can grow by 40% without being cut, so buttons wrap to a second row before text shrinks. Japanese lines break between phrases, never inside a word.
 
 ## Shared page metadata and preview images
 
