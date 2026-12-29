@@ -124,7 +124,7 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 | PLY-3 | 6 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 4, 5, 6, 7, 8, 10 and 12 |
 | PLY-4 | 4 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1 to 7 |
 
-Rows are added as other flows, emails and the demo are submitted.
+Emails have two sizes, 390 and 640, and their results are under Emails below. Rows are added as other flows and the demo are submitted.
 
 ### DOC-1 Quickstart, 29 December 2026
 
@@ -223,16 +223,59 @@ Notes that do not block:
 - **Two Runway marks** appear on `share-sample-og-en.jpg`: the lockup and the watermark in the creation. The specification keeps the watermark on purpose.
 - **Page type is unreadable at 240 px wide.** The title still reads, and the type is also in the alternative text.
 
+### Emails, 29 December 2026
+
+Checked all 93 emails. The HTML was measured at 390 and 640 in five languages, English in light and dark and the rest in light (1,116 renders). The supplied English 390 light images were all viewed, with samples of the other sizes, themes and languages. Page heights in the supplied English, French and Portuguese images match the HTML exactly. Japanese and Korean were judged only from a sample of the images, because their fonts aren't installed here.
+
+| Emails | 390 | 640 | Open findings |
+| --- | --- | --- | --- |
+| ACC-1a, ACC-2a | Pass | Pass | None |
+| PLY-2a, PLY-2b | **Fail** | **Fail** | 3 |
+| DOC-4 | **Fail** | **Fail** | 3, waiting on Runway's postal address |
+| The other 88 | **Fail** | **Fail** | 1 on all of them. 2, 3 and 4 only where named |
+
+| # | Check | Finding | Expected |
+| --- | --- | --- | --- |
+| 1 | V1 | The line between detail rows is `#e3e4e7` in light and `#31323f` in dark. Neither is a border token | `border-default`, drawn solid: `#e5e5e5` on white and `#202025` on `#0f0f14` |
+| 2 | V8 | "Action needed" is amber in ACC-4b, ENT-2 and INT-2a, and red in the 14 other emails that use it | One color for one label, or a different label for the less urgent ones |
+| 3 | V11 | Text in braces shows in 12 emails. PLY-2a, PLY-2b, INT-2a, INT-2b, INT-2c and ACC-9b can use sample content now. ACC-4b, ACC-6c, ENT-3b, POL-3d, DOC-4 and PLY-8a wait on a fact from Runway | Realistic sample content, with open questions kept in the documentation |
+| 4 | V12 | Eight Korean titles at 390 leave only 있습니다 or 없습니다 on the last line: ACC-2b, ENT-4, LIM-3c, PLY-8c, POL-2a, POL-2b, POL-2f and USE-2 | Keep it with the word before |
+
+What passes, measured: no sideways scroll or clipped text, every type pair, every text and background color, 44 px buttons with a 12 px radius and one per email at most, the wordmark 24 px high, and whole-pixel heights. French and Portuguese titles fit two lines. The amounts, dates and rates checked by hand agree within each email. The black header and footer and the 44 px buttons are accepted exceptions.
+
+Notes that do not block:
+
+- Button side padding is 20 px, not the 16 px of a 40 px button. Add it to the documented exceptions.
+- "Production web, ending 4f2a" breaks before "4f2a" at 390. A non-breaking space after "ending" keeps the two together.
+- The sample customer is Northlight with Maya Chen here, and Northbound Studio with Dana Reyes in the playground. The gift email is from Maya, and the gift image is from Mina.
+
+### Full card and Open Graph set, 29 December 2026
+
+Checked all 427 images in `cards/screens/` and `cards/share/` at contact sheet size, with positions measured on every Open Graph image, and every frame of the eight loops.
+
+| Files | Result | Measured |
+| --- | --- | --- |
+| 174 page cards | Pass | All 1280 × 720 px. No two are nearly the same picture, and no slivers or defects were seen |
+| 234 page images and 5 long titles | Pass | All 1200 × 630 px. The lockup is at x 64, y 64 and 36 px high in every file |
+| 13 shared creation and gift samples | Pass, with a note | Same size and lockup position |
+| `gift-card.jpg` | **Fail** | 1200 × 630 px. Every other card is 1280 × 720 px |
+| 8 loops | **Fail** | 1200 × 630 px, 5 seconds, 24 frames a second. Finding below |
+
+**Loops:** the movement is uneven. In the three loops measured closely, the change between frames swings from about 0.1 to 1.0 instead of staying steady. In all eight, the jump from the last frame to the first is 3 to 5 times the average step (1.1 to 1.7 against 0.2 to 0.4), so a hitch is likely each time it repeats. The likely cause is compression, at about 570 kb a second in the quickstart loop. This was measured from frames, not watched in a player. A higher quality export should fix it.
+
+**Note on `share-white.jpg`:** the shade behind the lockup is a gray oval with a visible edge, which looks like a smudge on a white creation. A shade across the full width would look intended.
+
 ### Paper files
 
 | File | Checked | F1 | F2 | F3 | F4 | Notes |
 | --- | --- | --- | --- | --- | --- | --- |
 | Design system | 29 December 2026, from `design-system/file/` | Pass | Pass | Pass | Pass | All 19 flat color swatches in each theme match the tokens within 1 per channel. Page positions come from the thread's own list, not a direct look at Paper |
 | Brand guidelines | 29 December 2026, from `brand/file/` | Pass | Pass | Pass | Pass | Shared cover parts sit exactly where they do on the design system cover. Every color swatch matches the tokens within 1 per channel. Positions come from the thread's own list |
+| Emails | 29 December 2026, from `emails/file/` | Pass | Pass | **Fail** | Pass | Shared cover parts sit exactly where they do on the design system cover. Row gaps are all even. Names join width and theme and leave out the state, as in "ACC-1a Verify email · 640 light". The standard is "ACC-1a Verify email · default · 640 · light". Pages 01 to 09 are composites, so Paper itself was not seen |
 
 ### Brand guidelines pages, 29 December 2026
 
-All ten guide pages were viewed. Pass after fixes, except Imagery, which waits for the final art.
+All ten guide pages were viewed. Pass after fixes. Imagery and the new Japanese and Korean samples on Typography passed once the final art was in.
 
 Four findings were fixed and re-checked the same day: one button rule on both pages, the settled component sizes on the Layout page, page title sizes for the docs, phones and console, and one rule for group labels (white fill) in `paper-files.md`. The page 10 checklist and this one agree.
 
