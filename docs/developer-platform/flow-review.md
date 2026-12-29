@@ -11,7 +11,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 | Console spec | `fd37f3c`, rechecked at `266d6e4` |
 | Playground spec | `fd0bdb3`, rechecked at `d2cc21f` |
 | Emails, English source, read against the console only | `c5d8881` |
-| Content plan and code samples | `a3043c6` |
+| Content plan and code samples | `a3043c6`, rechecked at `431dab6` |
 | Legal requirements | `9449efc`, rechecked at `ef9057c` |
 
 ## Result
@@ -208,9 +208,11 @@ Read on December 29, 2026 through a tool that summarizes pages, often from a sto
 
 ## Code samples
 
-### Content thread's samples, `a3043c6`
+### Content thread's samples
 
-**The samples send correct requests. Four major points need fixing before they are published.** I ran the thread's own checker from a clean install with Node SDK 4.32.0, Python SDK 5.32.0 and CLI 0.1.1. All 590 samples sent the expected method, address, headers and body, and regenerating the pages gave identical files. The checker itself then failed on TypeScript types (C1).
+**Pass at `431dab6`, December 29, 2026, against a local stand-in.** C1 to C7 are fixed. From a new clean install, all 590 samples sent correct requests, 120 reported a failed task correctly, and both type checks passed. My own tests agree: the wait samples in all eight languages show the failure code and exit with an error, the five plain HTTP ones carry on after a `503`, and the workflow samples use the SDK helper. The live API is still untested.
+
+The first review, at `a3043c6`, is kept below. I ran the thread's own checker from a clean install with Node SDK 4.32.0, Python SDK 5.32.0 and CLI 0.1.1. All 590 samples sent the expected method, address, headers and body, and regenerating the pages gave identical files. The checker itself then failed on TypeScript types (C1).
 
 I also ran representative samples against failures, which the checker doesn't cover: failed and cancelled tasks, `401`, `402`, `429`, a brief `503` and a failed upload. The Python SDK sent a `402` request once and a `429` request three times, which supports the `402` proposal.
 
