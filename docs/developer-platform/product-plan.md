@@ -137,9 +137,18 @@ A person without permission sees the control disabled, the reason, and who can h
 - It is spent before purchased credits, and the run button says which will be used.
 - When it runs out, the prompt and settings stay in place while the person adds credits.
 
-**Imports.** Bringing in a creation from the Runway app is free. Generating from it uses developer credits. Runway keeps web app and API credits separate, and this design does not blur that.
+**Imports.** Bringing in a creation from the Runway app is free. Generating from it uses developer credits. Runway keeps web app and API credits separate, and this design does not blur that. Importing from an Enterprise workspace may lose its no-training protection, so the import warns about that first, and Enterprise admins can turn imports off.
 
-**Gifts.** Only purchased credits can be gifted. An unclaimed gift returns after 30 days. The brief says the giver earns credit when the recipient signs up. We show the reward as pending at sign-up and release it after the recipient's first purchase, because paying on sign-up alone rewards fake accounts. Legal needs to review this.
+**Gifts.** Only purchased credits can be gifted. An unclaimed gift returns after 30 days. The brief says the giver earns credit when the recipient signs up. We show the reward as pending at sign-up and release it after the recipient's first purchase, because paying on sign-up alone rewards fake accounts. A claimed gift never expires. The wording is "Can't be exchanged for cash, except where the law requires it", because gift card rules may apply. A lawyer should review gifts before any launch.
+
+## Terms, rules and identity checks (Proposed)
+
+- Each person accepts the terms once per version. An owner or admin also accepts for the organization.
+- Extra rules for a model are accepted once per organization, only where a model has them.
+- Permission to use a real person's face or voice is confirmed on every upload.
+- An ID or age check by location is off by default, and appears only when a rule requires it. We keep the result, never the document.
+
+The legal thread's file has the reasoning and sources.
 
 ## Model retirement
 
