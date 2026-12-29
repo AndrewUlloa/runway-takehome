@@ -93,7 +93,8 @@ ${Object.entries(t.localeFont)
 
 const { colors, proposed, palette, text, weight, tracking, font, localeFont } =
   t;
-const { spacing, radius, breakpoint, container, size, motion, shadow } = t;
+const { spacing, radius, breakpoint, container, size, motion, spring, shadow } =
+  t;
 out(
   "tokens.json",
   json({
@@ -111,6 +112,7 @@ out(
     container,
     size,
     motion,
+    spring,
     shadow,
   }),
 );

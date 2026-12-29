@@ -234,6 +234,11 @@ export const motion = {
   "ease-in-out-soft": "cubic-bezier(0.45, 0, 0.55, 1)",
 };
 
+// Options for the Motion library. CSS can't express these, so they are only in tokens.json.
+export const spring = {
+  swap: { type: "spring", visualDuration: 0.22, bounce: 0.12 },
+};
+
 export const shadow = {
   xs: ["0 1px 2px #1313160a"],
   sm: ["0 1px 2px #1313160a, 0 2px 8px #1313160a"],

@@ -147,10 +147,27 @@ In the built version, name each icon button for what it does, such as "Copy key 
 - **Layout:** the main changes are at 640, 768 and 1024. Below 768, side navigation becomes a drawer.
 - **Touch:** put hover styles inside `@media (hover: hover)`. Actions shown on hover must stay visible on touch screens. Give touch controls a 44 pixel target, even when the visible control is smaller. See [Touch sizes](#touch-sizes).
 - **Reduced motion:** the duration tokens drop to zero automatically. Animations that don't use those tokens need their own rule.
+- **Copy:** every copy button uses the same pop layout animation. See [Copy buttons](#copy-buttons).
 - **Focus:** use `--focus-ring`. It leaves a 2 pixel gap, so the ring stays visible around a primary button.
 - **Selected rows:** use `text-accent-on-selected` for accent text.
 - **Status:** always pair a status dot with text. The success and warning dots are too faint alone on light surfaces.
 - **Charts:** use `chart-1` to `chart-5` in order, with a legend and labels. For more than five series, group the rest as Other.
+
+### Copy buttons
+
+The old icon and label shrink and blur out while the new ones come in, and the button's width follows. The pattern is the Install button in Side Glance's header.
+
+| Part | Rule |
+| --- | --- |
+| Swap | `AnimatePresence` with `mode="popLayout"`, on the icon and label together |
+| Hidden state | opacity 0, scale 0.94, blur 2 pixels |
+| Timing | the `spring.swap` token (0.22 seconds, bounce 0.12) for both the swap and the width |
+| Copied | `check` icon, "Copied", `text-success` on `bg-success-subtle`, for 1.4 seconds |
+| Failed | `circle-alert` icon, "Couldn't copy", `text-danger`, for 3 seconds |
+| Reduced motion | the label and width change at once |
+| Screen readers | a status message says "Copied" or "Couldn't copy. Select the text instead." |
+
+`spring.swap` is in `tokens.json`, because CSS can't express a Motion spring. In Paper, `CodePanel` shows the still states with `copy="copied"` and `copy="failed"`.
 
 ## Icons
 
