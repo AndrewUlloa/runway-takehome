@@ -309,7 +309,7 @@ Paper file checks: the design system file passes F1 to F4. The docs, console, pl
 
 | Release | Visual | Flow | Accessibility |
 | --- | --- | --- | --- |
-| R1 | Card and OG samples only, 1 failure open | DOC-1 failed at all sizes, 4 major findings (S1 to S4) | DOC-1 in review, findings A to H open |
+| R1 | DOC-1 failed at all sizes, 7 findings. Card and OG samples passed except 1 | DOC-1 failed at all sizes, 4 major findings (S1 to S4) | DOC-1 in review, findings A to H open |
 | R2 | Not started | Specs failed | Not started |
 | R3 | Not started | Specs failed | Not started |
 | R4 | Not started | Specs failed | Not started |
