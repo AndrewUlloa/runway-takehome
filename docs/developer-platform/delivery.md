@@ -53,7 +53,7 @@ Flow IDs come from product's flow map. Every flow in it has one release and one 
 | R1 | Keys | KEY-1, KEY-4 | API console |
 | R1 | Usage and credits | USE-1, BIL-1, BIL-4 | API console |
 | R1 | Policy | POL-1 | Playground and API console, with legal |
-| R2 | Accounts and projects | ACC-4, ACC-7, ACC-8, PRJ-2, PRJ-3 | API console |
+| R2 | Accounts and projects | ACC-4, ACC-7, PRJ-2, PRJ-3 | API console |
 | R2 | Playground | PLY-10 | Playground |
 | R2 | Keys | KEY-2, KEY-3, KEY-5, KEY-7 | API console |
 | R2 | Usage | USE-2, USE-3 | API console |
@@ -61,13 +61,13 @@ Flow IDs come from product's flow map. Every flow in it has one release and one 
 | R2 | Billing | BIL-2, BIL-3, BIL-5 | API console |
 | R2 | Policy | POL-2, POL-3 | API console, with legal |
 | R2 | Integration | INT-1, INT-2, INT-3 | API console, with content |
-| R3 | Accounts | ACC-3, ACC-5, ACC-6 | API console |
+| R3 | Accounts | ACC-3, ACC-5, ACC-6, ACC-8 | API console |
 | R3 | Docs | DOC-5, DOC-8 | Docs site, with content |
 | R3 | Playground | PLY-6, PLY-7, PLY-8, PLY-9, PLY-11 | Playground |
 | R3 | Keys and usage | KEY-6, USE-4, USE-5 | API console |
 | R4 | Enterprise | ENT-1, ENT-2, ENT-3, ENT-4, ENT-5 | API console, with product |
 
-R1 creates each key inside an environment, because adding that field later would mean redrawing the key screens. Creating and managing environments waits for R2. An empty balance and a refused request are in R1 because both can happen on a person's first run. USE-1 includes a simple CSV export in R1, and USE-5 adds large and scheduled exports in R3. Moving to an Enterprise contract is part of ENT-1, so ACC-5 covers only the move from individual to team.
+R1 creates each key inside an environment, because adding that field later would mean redrawing the key screens. Creating and managing environments waits for R2. An empty balance and a refused request are in R1 because both can happen on a person's first run. States for a member who can't act, such as in PLY-2, PLY-5 and BIL-4, move to R3 with ACC-8. Invitations (ACC-3) arrive in R3, so R1 and R2 are designed for a single owner. USE-1 includes a simple CSV export in R1, and USE-5 adds large and scheduled exports in R3. Moving to an Enterprise contract is part of ENT-1, so ACC-5 covers only the move from individual to team.
 
 ## Coverage
 
@@ -288,7 +288,7 @@ A release is ready when all of these are true:
 
 ### Results
 
-The flow review's first round covered written specs only: 12 of the 55 flows at that time passed and 43 failed. The map has since grown to 62. Most failures trace to five blockers, listed here. Settled items still need a recheck by the flow review. No product screen has been submitted, so no release has passed.
+The flow review's first round covered written specs only. 12 of the 55 flows at that time passed. After fixes to the product, legal and delivery files, 14 of 62 pass. Most of the rest wait on updated console and playground specs. Most failures trace to five blockers, listed here. Settled items still need a recheck by the flow review. No product screen has been submitted, so no release has passed.
 
 | Blocker | How it is being settled | Owner |
 | --- | --- | --- |
