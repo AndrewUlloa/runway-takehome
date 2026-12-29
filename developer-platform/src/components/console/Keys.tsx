@@ -15,6 +15,7 @@ import { API_BASE_URL, API_VERSION } from "../../sim/request";
 import { balance, type DemoState, needsTerms } from "../../sim/store";
 import { updateDemo } from "../../sim/use-demo";
 import { CodeBlock } from "../CodeBlock";
+import { useOnline } from "../playground/hooks";
 import { termsStep } from "../terms";
 import { Alert } from "../ui/alert";
 import { Badge } from "../ui/badge";
@@ -23,6 +24,7 @@ import { Calendar } from "../ui/calendar";
 import { Choices } from "../ui/choices";
 import { Dialog, type DialogStep } from "../ui/dialog";
 import { Input } from "../ui/field";
+import { Offline } from "./Offline";
 import { takeFlag, useAccount } from "./use-account";
 
 const REQUEST_MS = 900;
@@ -91,6 +93,7 @@ export function Keys() {
 }
 
 function KeysPage({ state }: { state: DemoState }) {
+  const online = useOnline();
   const [step, setStep] = useState<Step | null>(null);
   const [agreed, setAgreed] = useState(false);
   const [name, setName] = useState(DEFAULT_NAME);
@@ -268,6 +271,7 @@ function KeysPage({ state }: { state: DemoState }) {
           </Button>
           <Button
             size="lg"
+            blocked={busy || !online}
             busy={busy}
             form="key-form"
             type="submit"
@@ -284,15 +288,18 @@ function KeysPage({ state }: { state: DemoState }) {
           noValidate
           onSubmit={(event) => {
             event.preventDefault();
-            if (!busy) create();
+            if (!busy && online) create();
           }}
         >
-          {failed && (
+          {failed && online && (
             <Alert live title="The key wasn't created" tone="danger">
-              You seem to be offline. Your choices are still here, so you can
+              The connection dropped. Your choices are still here, so you can
               try again.
             </Alert>
           )}
+          <Offline>
+            Your choices are still here. Reconnect to create the key.
+          </Offline>
           <Input
             data-autofocus
             error={submitted ? nameError : ""}
@@ -372,12 +379,15 @@ function KeysPage({ state }: { state: DemoState }) {
         <>
           {copyFailed && (
             <Alert live title="Your browser blocked the copy" tone="warning">
-              The full key is selected below. Copy it from there.
+              {matchMedia("(pointer: coarse)").matches
+                ? "The full key is selected below. Touch and hold it, then choose Copy."
+                : "The full key is selected below. Copy it from there."}
             </Alert>
           )}
           {/* Copying the selected text by hand counts too. */}
           <div onCopy={onCopied} ref={secretPanel}>
             <CodeBlock
+              autofocusCopy
               code={secret}
               copyLabel="Copy key"
               copyText="Copy key"
@@ -457,7 +467,7 @@ function KeysPage({ state }: { state: DemoState }) {
             title: "Your key works",
             description: paid
               ? `This check was free. You have ${credits(paid)}, so you can make something now.`
-              : "This check was free. To make something, add credits. $10 buys 1,000.",
+              : "This check was free. To make something with the API, add credits. $10 buys 1,000.",
             actions: (
               <>
                 {later}
@@ -537,7 +547,7 @@ function KeysPage({ state }: { state: DemoState }) {
             Your app sends the key with every request. Creating one is free.
             {paid
               ? ` You have ${credits(paid)} ready to use.`
-              : " You'll need at least $10 in credits before you can make anything."}
+              : " You'll need at least $10 in credits before you can use the API."}
           </p>
           <div className="empty-actions">
             {createButton}

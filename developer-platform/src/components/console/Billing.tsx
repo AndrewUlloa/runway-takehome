@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { credits, dollars } from "../../docs/format";
 import { ROUTES } from "../../docs/links";
 import {
@@ -7,15 +7,18 @@ import {
   MINIMUM_PURCHASE_CREDITS,
   needsTerms,
   purchaseLimit,
+  SAMPLE_EMAIL,
 } from "../../sim/store";
 import { updateDemo } from "../../sim/use-demo";
 import { OptionSelect } from "../OptionSelect";
+import { useOnline } from "../playground/hooks";
 import { termsStep } from "../terms";
 import { Alert } from "../ui/alert";
 import { Button, ButtonLink } from "../ui/button";
 import { Choices } from "../ui/choices";
 import { Dialog, type DialogStep } from "../ui/dialog";
 import { Field, Input } from "../ui/field";
+import { Offline } from "./Offline";
 import { takeFlag, useAccount } from "./use-account";
 
 const MINIMUM = MINIMUM_PURCHASE_CREDITS / 100;
@@ -34,7 +37,7 @@ type Amount = (typeof AMOUNTS)[number]["value"];
 /** Sample cards. Nobody can enter a real one. */
 const CARDS = [
   { value: "4242", label: "Visa ending in 4242" },
-  { value: "0002", label: "Visa ending in 0002 (sample that gets declined)" },
+  { value: "0002", label: "Visa ending in 0002 (gets declined)" },
 ];
 
 const USES = [
@@ -73,11 +76,18 @@ function BillingPage({ state }: { state: DemoState }) {
   const [choice, setChoice] = useState<Amount>("10");
   const [other, setOther] = useState("");
   const [card, setCard] = useState(CARDS[0].value);
+  /** Said on the page when a payment ends after the dialog was closed. */
+  const [news, setNews] = useState("");
+  const hidden = useRef(false);
+  const declined = useRef<HTMLDivElement>(null);
+  const online = useOnline();
   const [status, setStatus] = useState<"idle" | "paying" | "declined">("idle");
 
   const open = () => {
+    hidden.current = false;
+    setNews("");
     setAgreed(false);
-    setStatus("idle");
+    if (!paying) setStatus("idle");
     setStep(needsTerms(state) ? "terms" : "form");
   };
 
@@ -103,6 +113,8 @@ function BillingPage({ state }: { state: DemoState }) {
     setTimeout(() => {
       if (card !== CARDS[0].value) {
         setStatus("declined");
+        setStep("form");
+        requestAnimationFrame(() => declined.current?.focus());
         return;
       }
       updateDemo((current) => ({
@@ -110,12 +122,18 @@ function BillingPage({ state }: { state: DemoState }) {
         purchasedCredits: current.purchasedCredits + amount * 100,
       }));
       setStatus("idle");
-      setStep("paid");
+      if (hidden.current) {
+        setNews(
+          `Payment complete. You now have ${credits(paid + amount * 100)}.`,
+        );
+      } else setStep("paid");
     }, PAYMENT_MS);
   };
 
+  /** The payment carries on without the dialog. */
   const close = () => {
-    if (!paying) setStep(null);
+    hidden.current = true;
+    setStep(null);
   };
 
   const steps: Record<"terms" | "form" | "paid", () => DialogStep> = {
@@ -142,7 +160,7 @@ function BillingPage({ state }: { state: DemoState }) {
           </Button>
           <Button
             size="lg"
-            blocked={paying || blocked}
+            blocked={paying || blocked || !online}
             busy={paying}
             onClick={pay}
             variant="primary"
@@ -154,14 +172,22 @@ function BillingPage({ state }: { state: DemoState }) {
       children: (
         <>
           {status === "declined" && (
-            <Alert live title="Your card was declined" tone="danger">
-              You weren't charged. Choose another card, or ask your bank.
-            </Alert>
+            <div className="outline-none" ref={declined} tabIndex={-1}>
+              <Alert live title="Your card was declined" tone="danger">
+                You weren't charged. Choose another card, or ask your bank.
+              </Alert>
+            </div>
           )}
           {paying && (
             <Alert live title="Taking your payment" tone="info">
-              This is a simulated payment. No money moves.
+              You can close this and the payment still goes through. It's
+              simulated, so no money moves.
             </Alert>
+          )}
+          {!paying && (
+            <Offline>
+              Nothing was charged. Reconnect to pay for your credits.
+            </Offline>
           )}
           {overLimit && (
             <Alert
@@ -246,19 +272,15 @@ function BillingPage({ state }: { state: DemoState }) {
     }),
     paid: () => ({
       title: `You have ${credits(paid)}`,
-      description: "In the real product, a receipt goes to alex@example.com.",
+      description: `In the real product, a receipt goes to ${SAMPLE_EMAIL}.`,
       size: "small",
       actions: state.keys.length ? (
         <>
           <ButtonLink size="lg" variant="secondary" href={ROUTES.keys}>
             Back to API keys
           </ButtonLink>
-          <ButtonLink
-            size="lg"
-            variant="primary"
-            href={`${ROUTES.quickstart}#send-a-prompt`}
-          >
-            Send a prompt
+          <ButtonLink size="lg" variant="primary" href={ROUTES.playground}>
+            Make a test image
           </ButtonLink>
         </>
       ) : (
@@ -280,6 +302,9 @@ function BillingPage({ state }: { state: DemoState }) {
           <p>Credits pay for everything you generate with the API.</p>
         </div>
       </div>
+      <p className="visually-hidden" role="status">
+        {news}
+      </p>
       <section aria-labelledby="balance" className="empty">
         <h2 id="balance">
           {paid ? `You have ${credits(paid)}` : "You have no credits yet"}
@@ -295,7 +320,6 @@ function BillingPage({ state }: { state: DemoState }) {
       </section>
       <Dialog
         {...steps[step ?? "form"]()}
-        keepOpenOutside={paying}
         onClose={close}
         open={step !== null}
         returnTo={() => document.getElementById("add-credits")}

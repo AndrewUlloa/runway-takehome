@@ -20,6 +20,8 @@ interface Props {
   iconOnly?: boolean;
   variant?: "secondary" | "attached";
   size?: "md" | "split-start" | "attached";
+  /** Gets focus when its dialog opens. */
+  autofocus?: boolean;
   onCopied?: () => void;
   onFailed?: () => void;
 }
@@ -45,6 +47,7 @@ export function CopyButton({
   iconOnly = false,
   variant,
   size = "md",
+  autofocus,
   onCopied,
   onFailed,
 }: Props) {
@@ -97,6 +100,7 @@ export function CopyButton({
           }),
           "copy-button data-[state=copied]:bg-bg-success-subtle data-[state=copied]:text-text-success data-[state=failed]:text-text-danger",
         )}
+        data-autofocus={autofocus}
         data-slot="button"
         data-state={state}
         onClick={copy}

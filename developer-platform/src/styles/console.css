@@ -230,6 +230,11 @@ main:has(.auth) {
 .keys td:last-child {
   padding-inline-end: 0;
   text-align: end;
+
+  /* Lines up the words, not the edge of the borderless button. */
+  [data-slot="button"] {
+    margin-inline-end: -13px;
+  }
 }
 
 .terms {
