@@ -19,9 +19,9 @@ Buttons and links say **Log in** and **Sign up**, matching Runway's docs header.
 | ACC-1 | Sign up | Sign up → verify email → name project → return to where they started, draft kept | Email already used, link expired, verified on another device, unsupported region | Verify, welcome | Partial | R1 |
 | ACC-2 | Log back in | Log in → last project | Forgotten password, session expired mid-task, new device | Reset, new login | Partial | R1 |
 | ACC-3 | Accept an invitation | Email → log in or sign up → see role and projects → join | Wrong account, expired, revoked, already a member | Invitation, joined | Live | R3 |
-| ACC-4 | Accept changed terms | Notice before the date → review changes → accept | Notice period, date passed, person without authority | Terms changing, reminder | Proposed | R2 |
+| ACC-4 | Accept changed terms | Notice before the date → review changes → accept | Notice period, date passed and new actions paused while existing keys keep working, person without authority | Terms changing, reminder | Proposed | R2 |
 | ACC-5 | Become a team | Invite first person → role → Team view appears | Invitation not accepted yet, features that unlock, back to one person | Team created | Partial | R3 |
-| ACC-6 | Leave or close | Leave, transfer ownership, or close → consequences → confirm | Last admin, balance left, active keys, transfer declined | Transfer request, closure confirmed | Partial | R3 |
+| ACC-6 | Leave or close | Leave, transfer ownership, or close → consequences → confirm | Last admin, balance left, active keys, transfer declined, closed and can still be reopened | Transfer request, closure confirmed | Partial | R3 |
 | ACC-7 | Choose notifications | Account → pick topics and channels → save | Required billing, key and policy notices that cannot be turned off, address bouncing | Address change confirmed | Proposed | R2 |
 | ACC-8 | Ask someone who can act | Blocked by role → request credits, terms or access → owner, admin or billing admin sees it → approve or decline → requester told | Nobody available, already requested, expired after 7 days, resolved another way | Request waiting, approved, declined, expired | Proposed | R3 |
 | ACC-9 | Contact support | Help → topic → details filled in from the page or request → sent → reply | Signed out, suspended, outage, Enterprise contact | Received, reply | Partial | R1 |
@@ -101,7 +101,7 @@ A confirmed leak has no rotation overlap.
 
 | ID | Flow | Path | Also design | Email | Status | Release |
 | --- | --- | --- | --- | --- | --- | --- |
-| BIL-1 | Add credits | Accept terms if not yet accepted → amount from $10 → tax → pay → balance updates | Card declined, bank check, monthly cap leaves less room, billing admin waiting for an admin to accept the terms | Receipt | Live | R1 |
+| BIL-1 | Add credits | Accept terms if not yet accepted → amount from $10 → tax → pay → balance updates | Card declined, bank check, monthly cap leaves less room, billing admin waiting for an admin to accept the terms, payment not confirmed yet then added or failed | Receipt, payment failed after an unconfirmed payment | Live | R1 |
 | BIL-2 | Set autobilling | Card → recharge below → recharge amount → on | Amount reduced by monthly cap, changed, turned off | Turned on, receipt | Live | R2 |
 | BIL-3 | Payment fails | First failure → retry after 24 hours → retry after 24 more → stopped → fix card → restart | Expired card, insufficient funds, under $10 of monthly cap left | Each failure, stopped, restored | Live | R2 |
 | BIL-4 | Balance runs out | Estimated days left → low → empty → calls fail → add credits → recovered | Tasks already running, autobilling on (R2), Developer who must ask billing | 7 days left, 1 day left, empty | Partial | R1 |

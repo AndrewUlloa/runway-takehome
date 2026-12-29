@@ -158,6 +158,9 @@ This is the only table of free credit amounts. Other files link here.
 ## Terms, rules and identity checks (Proposed)
 
 - Each person accepts the terms once per version, in a modal before their first playground run, key, purchase or gift claim, whichever comes first. Nobody holds spendable credits before agreeing to the terms. Sign-up links to the terms but does not ask. An owner or admin also accepts for the organization.
+- If changed terms are not accepted by their date, the playground, new keys and manual purchases pause until they are. If nobody has accepted for the organization, they pause for everyone. If one person hasn't accepted, they pause for that person. Existing keys and autobilling keep working, because a missed notice should not take down a customer's product. Assumption: legal needs to confirm that existing keys can keep running.
+- Closing an organization stops its keys at once. Example: it can be reopened for 30 days, then stored files are deleted and remaining credits are lost. The person sees this before confirming. Runway publishes no period for this.
+- After a denied appeal, unused credits can't be used. This is an assumption, because Runway publishes only that fees already paid aren't refunded.
 - Extra rules for a model are accepted once per organization, only where a model has them.
 - Permission to use a real person's face or voice is confirmed on every upload.
 - An ID or age check by location is off by default, and appears only when a rule requires it. We keep the result, never the document.
