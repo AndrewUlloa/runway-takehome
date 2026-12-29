@@ -3,8 +3,8 @@
     "en": "Quickstart",
     "ja": "クイックスタート",
     "ko": "빠른 시작",
-    "fr": "Démarrage rapide",
-    "pt-br": "Início rápido"
+    "fr": "Guide de démarrage",
+    "pt-br": "Guia rápido"
   },
   "guide": {
     "en": "Guide",
@@ -29,10 +29,10 @@
   },
   "recipe": {
     "en": "Recipe",
-    "ja": "レシピ",
-    "ko": "레시피",
-    "fr": "Recette",
-    "pt-br": "Receita"
+    "ja": "Recipe",
+    "ko": "Recipe",
+    "fr": "Recipe",
+    "pt-br": "Recipe"
   },
   "reference": {
     "en": "Reference",

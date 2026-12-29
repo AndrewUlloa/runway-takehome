@@ -139,10 +139,10 @@
     "tilt": 0,
     "title": {
       "en": "Model Routers",
-      "ja": "モデルルーター",
-      "ko": "모델 라우터",
-      "fr": "Routeurs de modèles",
-      "pt-br": "Roteadores de modelos"
+      "ja": "Model Routers",
+      "ko": "Model Routers",
+      "fr": "Model Routers",
+      "pt-br": "Model Routers"
     }
   },
   {
@@ -152,10 +152,10 @@
     "main": true,
     "title": {
       "en": "Workflows",
-      "ja": "ワークフロー",
-      "ko": "워크플로",
+      "ja": "Workflows",
+      "ko": "Workflows",
       "fr": "Workflows",
-      "pt-br": "Fluxos de trabalho"
+      "pt-br": "Workflows"
     }
   },
   {
@@ -165,10 +165,10 @@
     "main": true,
     "title": {
       "en": "Recipes",
-      "ja": "レシピ",
-      "ko": "레시피",
-      "fr": "Recettes",
-      "pt-br": "Receitas"
+      "ja": "Recipes",
+      "ko": "Recipes",
+      "fr": "Recipes",
+      "pt-br": "Recipes"
     }
   },
   {
@@ -178,10 +178,10 @@
     "main": true,
     "title": {
       "en": "Characters",
-      "ja": "キャラクター",
-      "ko": "캐릭터",
-      "fr": "Personnages",
-      "pt-br": "Personagens"
+      "ja": "Characters",
+      "ko": "Characters",
+      "fr": "Characters",
+      "pt-br": "Characters"
     }
   },
   {
@@ -373,7 +373,7 @@
       "en": "Go-live checklist",
       "ja": "本番公開チェックリスト",
       "ko": "출시 체크리스트",
-      "fr": "Liste de contrôle avant la mise en production",
+      "fr": "Liste de mise en production",
       "pt-br": "Checklist de lançamento"
     }
   },
@@ -552,7 +552,7 @@
       "en": "API reference",
       "ja": "APIリファレンス",
       "ko": "API 레퍼런스",
-      "fr": "Référence de l’API",
+      "fr": "Référence API",
       "pt-br": "Referência da API"
     }
   },
@@ -564,9 +564,9 @@
     "title": {
       "en": "Changelog",
       "ja": "変更履歴",
-      "ko": "변경 로그",
-      "fr": "Journal des modifications",
-      "pt-br": "Registro de alterações"
+      "ko": "변경 기록",
+      "fr": "Journal des changements",
+      "pt-br": "Registro de mudanças"
     }
   },
   {
@@ -576,8 +576,8 @@
     "main": true,
     "title": {
       "en": "Releases",
-      "ja": "リリース情報",
-      "ko": "릴리스 소식",
+      "ja": "リリース",
+      "ko": "릴리스",
       "fr": "Nouveautés",
       "pt-br": "Novidades"
     }

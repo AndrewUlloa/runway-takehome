@@ -90,7 +90,7 @@ npm test
 
 Rendering needs Playwright with Chromium, and ffmpeg for videos. To add a page, add one entry to `pages.json` with its address, type, group and title. Don't change a page's address or `zoom` and `tilt` later, because that changes its picture.
 
-No image model is involved, so new art uses no credits. The images are build output, so they are not committed. The latest set is in the project files under `developer-platform/cards/`.
+No image model is involved, so new art uses no credits. The images are build output, so they are not committed. The latest set is in the project files under `developer-platform/cards/`, with images in `screens/` and videos in `videos/`.
 
 The project folder adds Content Credentials (C2PA) to image copies. The pixels do not change.
 
@@ -137,7 +137,7 @@ For a creation with a video, `load(id)` also returns `creation.video` as `{ url,
 
 ## Open points
 
-- Claude wrote the translations. Andrew read and approved all of them on 29 December 2026. Tell Andrew about any translated text that changes after that.
+- Andrew approved the translations, and any later ones, on 29 December 2026. Titles use the wording in `content/translations/all.json` in the project files. Model Routers, Workflows, Recipes and Characters stay in English. A native speaker should read each language before a public launch.
 - New page titles follow the information architecture. Update `pages.json` when the docs titles are final.
 - The shared creation sample uses a still from Runway's public Aleph 2.0 demo.
 - Titles on shared creations are written by people, so they need the same moderation as the page itself.
