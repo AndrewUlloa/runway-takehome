@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { describe, expect, it } from "vitest";
 import { codeFor, LANGUAGES } from "./code";
 import { createKey, keyNameError } from "./keys";
-import { PRESETS } from "./presets";
+import { PRESETS, QUICKSTART } from "./presets";
 import { creditCost, validateDraft } from "./request";
 import {
   balance,
@@ -37,12 +37,14 @@ function memoryStorage() {
 describe("request", () => {
   it("prices the presets, with a minimum for short clips", () => {
     expect(creditCost(image)).toBe(5);
+    expect(creditCost(QUICKSTART)).toBe(60);
     expect(creditCost(edit)).toBe(84);
     expect(creditCost({ ...edit, clipSeconds: 1 })).toBe(56);
   });
 
   it("accepts the presets and explains each invalid field", () => {
     expect(validateDraft(image)).toEqual({});
+    expect(validateDraft(QUICKSTART)).toEqual({});
     expect(validateDraft(edit)).toEqual({});
     expect(
       Object.keys(
@@ -192,6 +194,9 @@ describe("code", () => {
     expect(codeFor("python", image.request)).toContain("client.text_to_image");
     expect(codeFor("curl", image.request)).toContain("/v1/text_to_image");
     expect(codeFor("cli", image.request)).toContain("generate text-to-image");
+    expect(codeFor("python", QUICKSTART.request)).toContain(
+      "client.text_to_video",
+    );
     expect(codeFor("cli", request)).toContain("generate video-to-video");
   });
 

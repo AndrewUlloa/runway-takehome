@@ -27,7 +27,14 @@ const quote = (value: string) =>
     char === "\u2028" ? "\\u2028" : "\\u2029",
   );
 
-const FIELD_ORDER = ["model", "videoUri", "promptText", "ratio", "seed"];
+const FIELD_ORDER = [
+  "model",
+  "videoUri",
+  "promptText",
+  "ratio",
+  "duration",
+  "seed",
+];
 
 /** The fields that are set, in a fixed order, as name and value pairs. */
 const entries = (request: GenerationRequest): [string, string | number][] =>

@@ -36,3 +36,15 @@ export const PRESETS: readonly Preset[] = [
     },
   },
 ];
+
+/** The request on the quickstart page. It is an API call, so it needs paid
+ * credits. */
+export const QUICKSTART: Draft = {
+  clipSeconds: null,
+  request: {
+    model: "gen4.5",
+    promptText: "Truck with an aquarium",
+    ratio: "1280:720",
+    duration: 5,
+  },
+};

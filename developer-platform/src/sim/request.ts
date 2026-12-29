@@ -15,6 +15,14 @@ export const MODELS = {
     ratios: ["1280:720", "720:1280"],
     credits: 5,
   },
+  "gen4.5": {
+    name: "Gen-4.5",
+    endpoint: "text_to_video",
+    ratios: ["1280:720", "720:1280"],
+    creditsPerSecond: 12,
+    minSeconds: 2,
+    maxSeconds: 10,
+  },
   aleph2: {
     name: "Aleph 2.0",
     endpoint: "video_to_video",
@@ -25,16 +33,24 @@ export const MODELS = {
   },
 } as const;
 
-// Runway documents this for gen4_image. For aleph2 its types only say
+// Runway documents this for gen4_image and gen4.5. For aleph2 its types only say
 // "non-empty", and the limit comes from the playground design.
 export const MAX_PROMPT_LENGTH = 1000;
-// Documented for gen4.5. The types for these two models give no range.
+// Documented for gen4.5. The types for the other models give no range.
 export const MAX_SEED = 4_294_967_295;
 
 export interface ImageRequest {
   model: "gen4_image";
   promptText: string;
   ratio: (typeof MODELS.gen4_image.ratios)[number];
+  seed?: number;
+}
+
+export interface VideoRequest {
+  model: "gen4.5";
+  promptText: string;
+  ratio: (typeof MODELS)["gen4.5"]["ratios"][number];
+  duration: number;
   seed?: number;
 }
 
@@ -46,7 +62,7 @@ export interface EditRequest {
 }
 
 /** The JSON body sent to the model's endpoint. */
-export type GenerationRequest = ImageRequest | EditRequest;
+export type GenerationRequest = ImageRequest | VideoRequest | EditRequest;
 
 /** What a run needs. The API reads a clip's length from the file, so the
  * length sits beside the request and never appears in the code. */
@@ -56,7 +72,7 @@ export interface Draft {
 }
 
 export type RequestErrors = Partial<
-  Record<keyof ImageRequest | keyof EditRequest, string>
+  Record<keyof VideoRequest | keyof EditRequest, string>
 >;
 
 export function validateDraft({ request, clipSeconds }: Draft): RequestErrors {
@@ -67,6 +83,17 @@ export function validateDraft({ request, clipSeconds }: Draft): RequestErrors {
       errors.videoUri = "Choose a clip.";
     } else if (clipSeconds < minClipSeconds || clipSeconds > maxClipSeconds) {
       errors.videoUri = `Choose a clip from ${minClipSeconds} to ${maxClipSeconds} seconds long.`;
+    }
+  }
+  if (request.model === "gen4.5") {
+    const { minSeconds, maxSeconds } = MODELS["gen4.5"];
+    const { duration } = request;
+    if (
+      !Number.isInteger(duration) ||
+      duration < minSeconds ||
+      duration > maxSeconds
+    ) {
+      errors.duration = `Enter a whole number from ${minSeconds} to ${maxSeconds} seconds.`;
     }
   }
   // String length counts UTF-16 code units, which is how the API measures it.
@@ -90,6 +117,9 @@ export function validateDraft({ request, clipSeconds }: Draft): RequestErrors {
  * seconds, so demo clips should be a whole number of seconds long. */
 export function creditCost({ request, clipSeconds }: Draft): number {
   if (request.model === "gen4_image") return MODELS.gen4_image.credits;
+  if (request.model === "gen4.5") {
+    return request.duration * MODELS["gen4.5"].creditsPerSecond;
+  }
   const { minimumCredits, creditsPerSecond } = MODELS.aleph2;
   return Math.max(minimumCredits, (clipSeconds ?? 0) * creditsPerSecond);
 }

@@ -22,8 +22,8 @@ Everything. The demo never calls Runway, spends credits or asks for a real key.
 
 | File | What it does |
 | --- | --- |
-| `src/sim/request.ts` | Rules and prices for `gen4_image` and `aleph2`, from Runway's public docs and SDK types |
-| `src/sim/presets.ts` | The playground's starting points. Swap a model, prompt or clip here |
+| `src/sim/request.ts` | Rules and prices for `gen4_image`, `gen4.5` and `aleph2`, from Runway's public docs and SDK types |
+| `src/sim/presets.ts` | The playground's starting points and the quickstart request. Swap a model, prompt or clip here |
 | `src/sim/keys.ts` | Sample keys starting with `key_demo_`. The secret is returned once and never saved |
 | `src/sim/task.ts` | Task states worked out from the clock: success, throttled, blocked prompt and internal error |
 | `src/sim/code.ts` | The same request for the Runway CLI, Node, Python, cURL and Go. Only Node and Python have official SDKs |
