@@ -129,6 +129,13 @@ The [Components page](https://app.paper.design/file/01MB1TDEFF08Y0Z3KSX42XX553/P
 
 The docs and playground both use `Shell`. Docs use `layout="page"`, which grows with the content. The playground uses `layout="workspace"`, which fills the screen and has no padding, so its panes can sit side by side.
 
+### Docs page layout
+
+- **1440:** the article is 720 wide, then a 64 gap, then a 240 right column. `Shell` sets the gap, so pass the two columns as its children.
+- **Right column:** "On this page", a 24 gap, Copy for LLMs, an 8 gap, then the updated date. It sticks 24 below the 72 header. If the list is too tall, only the list scrolls.
+- **API reference:** Copy for LLMs and the date sit at the top of the 472 wide examples column.
+- **Below 1024:** Copy for LLMs and the date sit under the page title. After scrolling, a 44 high "On this page" bar sticks under the header, names the current heading and has an icon copy button.
+
 ### Use them in another Paper file
 
 Paper can't share components or tokens between files yet, so each file holds a copy. This file is the source.
