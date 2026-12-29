@@ -10,13 +10,13 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 | Delivery plan | `e9409e7`, rechecked at `42c9200` |
 | Console spec | `fd37f3c`, rechecked at `266d6e4` |
 | Playground spec | `fd0bdb3`, rechecked at `a48bbda` |
-| Emails, all 93 in English, with numbers and links compared in the other four languages | `74f1ae7` |
+| Emails, all in English, with numbers compared in the other four languages | `74f1ae7`, rechecked at `79bfae3` |
 | Content plan and code samples | `a3043c6`, rechecked at `431dab6` |
 | Legal requirements | `9449efc`, rechecked at `ef9057c` |
 
 ## Result
 
-**Specs: 34 of 62 flows pass, 28 fail. Emails: 30 of the 41 flows that send one pass, 11 fail. Designs: nine flows reviewed (DOC-1, ACC-1, ACC-2, KEY-1, BIL-1, PLY-1 to PLY-4), and all nine fail.** The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, ACC-2, ACC-9 and KEY-4 still fail.
+**Specs: 34 of 62 flows pass, 28 fail. Emails: all 41 flows that send one pass. Designs: nine flows reviewed (DOC-1, ACC-1, ACC-2, KEY-1, BIL-1, PLY-1 to PLY-4), and all nine fail.** The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, ACC-2, ACC-9 and KEY-4 still fail.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -184,11 +184,25 @@ The member and admin-request states are in R3, so they don't count against R1. S
 
 ### Emails
 
-**30 flows pass and 11 fail, December 29, 2026.** Read all 93 emails in English at `74f1ae7`, with the map in `emails.md`, against the flow map, product's roles and recipients, legal's wording and the current console screens. In French, Japanese, Korean and Brazilian Portuguese I compared every number and the count of links, and found no difference. I didn't judge the translations. I looked at four emails as images. Visual quality and accessibility are reviewed separately.
+**All 41 flows pass at `79bfae3`, December 29, 2026.** There are now 104 emails, and nine have a second version for Developers who opted in. I built them from source, read every change and new email in English, and compared the numbers and blanks in the other four languages. Every HTML file carries the concept label below the email.
+
+| Finding | Status at `79bfae3` |
+| --- | --- |
+| M1 to M14, M16 to M19 | Closed |
+| M15 | Open, minor. The report that keeps a creation is written (PLY-9c). Four versions are listed in `emails.md` as still to write: a request for terms or access, unusual use of a key, an unused key, and an incident that changes or ends |
+| M20 | New, minor. The versions for opted-in Developers still tell them to add credits, update the card or raise the cap, which a Developer can't do. Say who can, or point to asking for credits (ACC-8). Needed by R3 |
+| M21 | New, minor. PLY-2a and PLY-2b now name Seedance 2.0 as needing an identity or age check. The legal file found no published rule per model. Use "this model", or mark it as an example |
+| M22 | New, minor, for product. Three emails lead to steps that the flow map doesn't list: a counter-notice (PLY-7b), asking for another review of a report (PLY-9c), and the result of appealing a removed creation (POL-3j to POL-3l) |
+
+A pass covers the wording. The screens that the new emails open still have to be drawn and reviewed with their flows.
+
+#### First review
+
+30 flows passed and 11 failed at `74f1ae7`. The findings are kept as first reported. Read all 93 emails in English at `74f1ae7`, with the map in `emails.md`, against the flow map, product's roles and recipients, legal's wording and the current console screens. In French, Japanese, Korean and Brazilian Portuguese I compared every number and the count of links, and found no difference. I didn't judge the translations. I looked at four emails as images. Visual quality and accessibility are reviewed separately.
 
 Correct: warning levels, the three payment attempts 24 hours apart, tier numbers and caps, credit sums, the contract notice date, the 31 days overdue and 11 days' notice before suspension, and gift return dates. No email shows a full key or a prompt. Policy emails follow legal's drafts, and none promises a warning first. ACC-1a's 8-digit code and 10 minutes match the console's newest screen. Sending nothing for `THROTTLED` tasks and single blocked requests is right.
 
-| Flows | Emails |
+| Flows | Emails at `74f1ae7` |
 | --- | --- |
 | ACC-1, ACC-2, ACC-5, ACC-7, ACC-8, ACC-9, DOC-4, PLY-2, PLY-7, PLY-9, PRJ-2, KEY-1, KEY-3 to KEY-7, USE-2, USE-5, BIL-1, BIL-2, BIL-5, POL-2, ENT-1 to ENT-5, INT-1, INT-3 | Pass |
 | POL-3 | Fail, M1 |
