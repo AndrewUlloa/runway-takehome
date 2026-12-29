@@ -8,13 +8,17 @@ A flow is covered when it has a start, an end, every state in its "Also design" 
 
 R1 and R2 are designed for a single owner. States for a member who cannot act, in any flow, arrive in R3 with invitations (ACC-3) and requests (ACC-8).
 
+R1 to R3 states are drawn. For the Enterprise flows in R4, draw the main path and specify the "Also design" states in words.
+
+Buttons and links say **Log in** and **Sign up**, matching Runway's docs header. "Single sign-on" stays as the name of the feature.
+
 ## Account
 
 | ID | Flow | Path | Also design | Email | Status | Release |
 | --- | --- | --- | --- | --- | --- | --- |
 | ACC-1 | Sign up | Sign up → verify email → name project → return to where they started, draft kept | Email already used, link expired, verified on another device, unsupported region | Verify, welcome | Partial | R1 |
-| ACC-2 | Sign back in | Sign in → last project | Forgotten password, session expired mid-task, new device | Reset, new sign-in | Partial | R1 |
-| ACC-3 | Accept an invitation | Email → sign in or sign up → see role and projects → join | Wrong account, expired, revoked, already a member | Invitation, joined | Live | R3 |
+| ACC-2 | Log back in | Log in → last project | Forgotten password, session expired mid-task, new device | Reset, new login | Partial | R1 |
+| ACC-3 | Accept an invitation | Email → log in or sign up → see role and projects → join | Wrong account, expired, revoked, already a member | Invitation, joined | Live | R3 |
 | ACC-4 | Accept changed terms | Notice before the date → review changes → accept | Notice period, date passed, person without authority | Terms changing, reminder | Proposed | R2 |
 | ACC-5 | Become a team | Invite first person → role → Team view appears | Invitation not accepted yet, features that unlock, back to one person | Team created | Partial | R3 |
 | ACC-6 | Leave or close | Leave, transfer ownership, or close → consequences → confirm | Last admin, balance left, active keys, transfer declined | Transfer request, closure confirmed | Partial | R3 |
@@ -68,10 +72,17 @@ Keys carry an environment from R1, using the three defaults. Managing environmen
 | KEY-1 | Create | Accept terms if not yet accepted → name → environment → expiry → create → copy once → add credits if the balance is empty → test call | Closed before copying, no permission, key limit reached | Production key created, to admins | Live | R1 |
 | KEY-2 | Change expiry | Key → set 30, 60 or 90 days, a date, or none | Rule set by the organization, date in the past | None | Proposed | R2 |
 | KEY-3 | Rotate | Rotate → new key → both work for a set time → old key's traffic reaches zero → disable | Old key still in use, overlap ending | Overlap ending | Proposed | R2 |
-| KEY-4 | Disable | Disable → recent use and consequence → confirm → requests return `401` | Leaked key found, cannot be undone | Disabled, leaked key | Live | R1 |
+| KEY-4 | Disable | Disable → recent use and consequence → confirm → requests return `401` | Runway confirms the key is public, someone reports a possible leak, cannot be undone | Disabled, leaked key | Live | R1 |
 | KEY-5 | Expire | 14 days, 3 days and 1 day before → expired → rotate | Unused key, expired but still called | Each notice, to creator and admins | Proposed | R2 |
 | KEY-6 | Review a leaver's keys | Remove member → see keys they created → keep, reassign, rotate or disable | No other admin, production key in use | Keys need review, to admins | Partial | R3 |
 | KEY-7 | Cap a key's spend | Key → monthly cap → warned at 80% → stops at 100% | Cap raised, task already running at the cap | 80%, 100% | Proposed | R2 |
+
+**Leaked keys (Proposed).** Who disables the key depends on how sure we are:
+
+- **Runway confirms the full key is public**, for example in a public repository: Runway disables it at once. The console and email both say it is already disabled, where it was found, and how to create a replacement. A public key can spend the whole balance, which is worse than an interruption.
+- **Anything less certain**, such as unusual use or a member's report: nothing is disabled automatically. The console and email ask the person to rotate or disable it.
+
+A confirmed leak has no rotation overlap.
 
 ## Usage and limits
 
@@ -113,7 +124,7 @@ Runway's docs say accounts with too many moderated requests are suspended. They 
 | ENT-1 | Get set up | Contact → contract → setup checklist → first production key | Pilot, moving an existing project, invoice contact | Contract active | Partial | R4 |
 | ENT-2 | Control access | Single sign-on → test → require → key rules → audit log | Locked-out admin, people outside the domain, keys that break a new rule | Rule starts soon | Partial | R4 |
 | ENT-3 | Track the contract | Commitment used → forecast → last day to give notice → renew or end | Over commitment, unused commitment, notice given, notice date missed, expired | 75%, 90%, 100%, notice date, renewal | Proposed | R4 |
-| ENT-4 | Sign in with single sign-on | Email → company sign-in → organization | Not assigned, first sign-in creates account, provider down, access removed | Access added | Partial | R4 |
+| ENT-4 | Log in with single sign-on | Email → company login → organization | Not assigned, first login creates account, provider down, access removed | Access added | Partial | R4 |
 | ENT-5 | Invoice overdue | Due → overdue → notice with suspension date → suspended → paid → restored | Disputed, wrong contact, payment on its way | Due, overdue, final, restored | Proposed | R4 |
 | INT-1 | Add a webhook | URL → events → signing secret → test → live → delivery log | Failing endpoint, retry, paused after repeated failures, secret rotated | Endpoint paused | Proposed | R2 |
 | INT-2 | Something is retired | Notice → affected projects and keys → replacement → test → date passes | Still in use at the deadline, no direct replacement | Notice, 30 days, 7 days, retired | Partial | R2 |
