@@ -39,7 +39,7 @@ Keep every existing URL and change only the navigation. That avoids redirects an
 
 | Group | Pages today that move here | New pages (Proposed) |
 | --- | --- | --- |
-| **Get started** | Quickstart, Create your account, Using the API, Install the plugin, Connect the MCP | Choose a model, Build with AI tools |
+| **Get started** | Quickstart, Create your account, Using the API, Install the plugin, Connect the MCP | Authentication, Choose a model, Build with AI tools |
 | **Generate** | Models, Inputs, Uploads, Outputs, Professional outputs | One guide each for Video, Image, Audio, 3D, Upscale and HDR |
 | **Build** | Model Routers, Workflows, Recipes, Characters (keeps its own subtree), Sample apps | none |
 | **Run in production** | Go-live checklist, SDKs, HTTP errors, Task failures, Troubleshooting, Content moderation, Usage tiers, API versions | Task lifecycle, Webhooks, Handling limits and empty balance |
@@ -112,16 +112,17 @@ The current sidebar (Live since 25 November 2026) has API keys and Usage at the 
 | Project | Requests | Request history with task detail |
 | Project | Webhooks | Endpoints and delivery log (Proposed) |
 | Project | Model Routers | Saved routing configurations |
-| Project | Project settings | Name, spend cap, environments, Connections, archive |
-| Organization | Overview | All projects compared. Team and Enterprise only |
+| Project | Project settings | Name, spend cap, environments, archive |
+| Organization | Overview | All projects compared. Team and Enterprise only, shown from the second project |
 | Organization | Members | People, roles, invitations |
 | Organization | Billing | Balance, autobilling, invoices, gifts and rewards |
 | Organization | Limits | Tier, progress to the next tier, exception requests |
 | Organization | Policy | Accepted terms, warnings, restrictions, appeals |
+| Organization | Connections | Link to a Runway app workspace |
 | Organization | Security | Single sign-on, key rules, audit log. Enterprise only |
 | Account | Profile, Notifications, Language, Appearance | Personal settings |
 
-The header holds the organization and project switcher, an environment filter, the balance (Live) and one alert slot. The alert slot shows only the most serious problem, in this order: suspended, payment failed, balance empty, model restricted, limit reached, key expiring, balance low.
+The header holds the organization and project switcher, an environment filter, the balance (Live) and one alert slot. The alert slot shows only the most serious problem, in this order: suspended, payment failed, balance empty, model restricted, limit reached, key expiring, balance low. It also shows how many other alerts are active and opens the full list, so a lower problem is never hidden.
 
 ## Smaller screens
 
@@ -129,6 +130,6 @@ The header holds the organization and project switcher, an environment filter, t
 | --- | --- | --- | --- |
 | Docs | Menu drawer, page outline collapses under the title | Sidebar, collapsed outline | Sidebar, content, outline |
 | Playground | Input, Result and Code as tabs, Run fixed at the bottom | Input and result, code in a sheet | Input, result and code together |
-| Console | Tables become lists, charts keep one series with a picker | Icon rail | Full sidebar |
+| Console | Tables become lists, charts keep one series with a picker | Icon rail that opens on tap to show labels | Full sidebar |
 
 Anything shown on hover needs a tap or always-visible equivalent. Every console task can be finished on a phone.
