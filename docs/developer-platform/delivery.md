@@ -35,6 +35,7 @@ Andrew chose on December 29, 2026 to build the first-call path as a working demo
 | Path | Read the quickstart, create a key, run one model in the playground, see the matching code |
 | Flows | DOC-1, KEY-1, PLY-1, PLY-2, PLY-3, PLY-4, and BIL-1 as a simulated step |
 | Needs first | Tokens and icons, the Paper screens for those flows after they pass all three reviews, terms wording |
+| First run | An image preset, chosen so a new person sees a result quickly and can run more than once on the trial. The Aleph 2.0 video edit is the second preset, with its 84 credit price shown |
 | Working assumption | Keys and generations are simulated and labeled as such, so no Runway credentials or credits are used. The demo has no field that accepts a real key, payment, ID or account details |
 | Ready when | The path works at mobile, tablet and desktop sizes, by keyboard, and with reduced motion, including one failed run |
 
@@ -46,13 +47,13 @@ Flow IDs come from product's flow map. Every flow in it has one release and one 
 
 | Release | Area | Flows | Design owner |
 | --- | --- | --- | --- |
-| R1 | Accounts | ACC-1, ACC-2, PRJ-1 | API console |
-| R1 | Docs | DOC-1, DOC-2, DOC-3, DOC-4, DOC-6 | Docs site |
+| R1 | Accounts | ACC-1, ACC-2, ACC-9, PRJ-1 | API console |
+| R1 | Docs | DOC-1, DOC-2, DOC-3, DOC-4, DOC-6, DOC-7 | Docs site |
 | R1 | Playground | PLY-1, PLY-2, PLY-3, PLY-4, PLY-5 | Playground |
 | R1 | Keys | KEY-1, KEY-4 | API console |
 | R1 | Usage and credits | USE-1, BIL-1, BIL-4 | API console |
 | R1 | Policy | POL-1 | Playground and API console, with legal |
-| R2 | Accounts and projects | ACC-4, ACC-7, PRJ-2, PRJ-3 | API console |
+| R2 | Accounts and projects | ACC-4, ACC-7, ACC-8, PRJ-2, PRJ-3 | API console |
 | R2 | Playground | PLY-10 | Playground |
 | R2 | Keys | KEY-2, KEY-3, KEY-5, KEY-7 | API console |
 | R2 | Usage | USE-2, USE-3 | API console |
@@ -61,10 +62,10 @@ Flow IDs come from product's flow map. Every flow in it has one release and one 
 | R2 | Policy | POL-2, POL-3 | API console, with legal |
 | R2 | Integration | INT-1, INT-2, INT-3 | API console, with content |
 | R3 | Accounts | ACC-3, ACC-5, ACC-6 | API console |
-| R3 | Docs | DOC-5 | Docs site, with content |
-| R3 | Playground | PLY-6, PLY-7, PLY-8, PLY-9 | Playground |
+| R3 | Docs | DOC-5, DOC-8 | Docs site, with content |
+| R3 | Playground | PLY-6, PLY-7, PLY-8, PLY-9, PLY-11 | Playground |
 | R3 | Keys and usage | KEY-6, USE-4, USE-5 | API console |
-| R4 | Enterprise | ENT-1, ENT-2, ENT-3 | API console, with product |
+| R4 | Enterprise | ENT-1, ENT-2, ENT-3, ENT-4, ENT-5 | API console, with product |
 
 R1 creates each key inside an environment, because adding that field later would mean redrawing the key screens. Creating and managing environments waits for R2. An empty balance and a refused request are in R1 because both can happen on a person's first run. USE-1 includes a simple CSV export in R1, and USE-5 adds large and scheduled exports in R3. Moving to an Enterprise contract is part of ENT-1, so ACC-5 covers only the move from individual to team.
 
@@ -204,7 +205,7 @@ The tightest path is product structure, then docs templates, then card and OG ty
 
 ## State matrix
 
-Each trigger needs a consistent answer everywhere the developer meets it. This is the gap check for R2. Facts about current behavior come from Runway's public docs, linked below the table.
+Each trigger needs a consistent answer everywhere the developer meets it. This is the gap check for R2. Warning levels and recipients are set in the "Warning levels" and "Who is told" sections of product's `flow-map.md`, which win if this table differs. Facts about current behavior come from Runway's public docs, linked below the table.
 
 | Trigger | API behavior today | Console | Email | Playground | Legal wording |
 | --- | --- | --- | --- | --- | --- |
@@ -225,7 +226,7 @@ Each trigger needs a consistent answer everywhere the developer meets it. This i
 | Webhook paused after failed deliveries | Proposed | Yes | Yes | No | No |
 | API outage | `502`, `503` or `504`, retryable | Yes | Yes, if the person opted in | Yes | No |
 | Terms changed | To confirm | Yes | Yes | Yes | Yes |
-| Enterprise invoice overdue | Contract terms | Yes | Yes | No | Review |
+| Enterprise invoice overdue (ENT-5) | Contract terms | Yes | Yes | No | Review |
 | Gift sent, claimed, returned or canceled | Proposed | Yes | Yes | Yes | Review |
 
 Sources: [usage tiers](https://docs.dev.runwayml.com/usage/tiers/), [moderation](https://docs.dev.runwayml.com/api-details/moderation/), [task failures](https://docs.dev.runwayml.com/errors/task-failures/), [autobilling](https://docs.dev.runwayml.com/usage/autobilling), [setup](https://docs.dev.runwayml.com/guides/setup/), [agent context](https://docs.dev.runwayml.com/ai-context.md). Read December 29, 2026.
@@ -287,13 +288,13 @@ A release is ready when all of these are true:
 
 ### Results
 
-The flow review's first round covered written specs only: 12 of 55 flows passed and 43 failed. Most failures trace to five blockers, listed here. No design has been submitted, so no release has passed.
+The flow review's first round covered written specs only: 12 of the 55 flows at that time passed and 43 failed. The map has since grown to 62. Most failures trace to five blockers, listed here. Settled items still need a recheck by the flow review. No design has been submitted, so no release has passed.
 
 | Blocker | How it is being settled | Owner |
 | --- | --- | --- |
-| The first API call fails, because nothing in the main path adds credits | Add credits (BIL-1) before the first API call, and state the $10 minimum early | Product |
-| Free credit amounts differ between product and playground | Product's table is the only one | Product |
-| Repeated refusals restrict different things | Proposed: product and legal's version, which restricts a model and then suspends the organization | Product |
+| The first API call fails, because nothing in the main path adds credits | Settled in the flow map: credits are added before the first API call, and the $10 minimum is stated early | Product |
+| Free credit amounts differ between product and playground | Settled: product's illustrative amounts, usable only in the playground | Playground |
+| Repeated refusals restrict different things | Settled: notice, warning, model restricted, organization suspended | API console |
 | Two permission tables disagree | Product's table is the only one | API console |
 | The console's screen list omits flows it owns | Draw ACC-1, ACC-2, PRJ-1 and BIL-1 first, then the rest by release | API console |
 
