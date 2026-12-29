@@ -435,6 +435,8 @@ PLY-8a was dropped, because senders share the link themselves (C9). Its duties m
 | ER14 | Should fix | PLY-9c | Add the `{Further options for the person's location}` placeholder. EU rules ask that people who report content are told how to challenge the decision ([Article 16(5)](https://www.springlex.eu/en/packages/dsa/dsa-regulation/article-16/)). |
 | ER15 | Should fix | PLY-7b | Link to the claim, so the person can see which work it names before sending a legal statement. |
 
+ER13 to ER15 were fixed in commit `65978ea` (POL-3m is the new Enterprise version) and checked in the English text. The email review is closed.
+
 ## Design review checklist
 
 Reviews of finished designs will check these:
