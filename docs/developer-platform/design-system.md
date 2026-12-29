@@ -148,16 +148,17 @@ The [Components page](https://app.paper.design/file/01MB1TDEFF08Y0Z3KSX42XX553/P
 | DropdownMenuContent | `CaE` | `heading`, `presentation` (popover, touch, sheet), `children` |
 | CodePanel | `CaF` | `code`, `language`, `languages`, `title`, `tag`, `numbers`, `highlight`, `copy`, `labels`, `focusedTab`, `moreOpen`, `compact`, `columns`, `footer` |
 | Wordmark | `CaG` | `height`, `product` (none, dev) |
-| Sidebar | `CaH` | `tree`, `current`, `focused`, `hovered`, `touch`, `menu`, `width`. In `tree`, `#name` adds an icon |
+| Sidebar | `CaH` | `tree`, `current`, `focused`, `hovered`, `touch`, `menu`, `width`, `view`, `scroll`. In `tree`, `#name` adds an icon |
 | SiteHeader | `CaI` | `size`, `current`, `signedIn`, `menu` (closed, opening, open), `language`, `labels`, `shortcut`, `focused`, `actions` |
-| Shell | `CaJ` | `size`, `section`, `tree`, `current`, `layout` (page, screen, workspace), `scroll`, `end`, `height`, `sidebar`, `actions`, `children`, `aside`, `bar`, `footer` |
+| Shell | `CaJ` | `size`, `section`, `tree`, `current`, `layout` (page, screen, workspace), `scroll`, `sidebarScroll`, `end`, `height`, `sidebar`, `actions`, `children`, `aside`, `bar`, `footer` |
 | SiteMenu | `CaR` | `size`, `state` (opening, open), `signedIn`, `section`, `links`, `current`, `tree`, `scroll`, `language`, `themeChoice`, `action`, `actionVariant`, `focused`. See [Site menu](#site-menu) |
 | ShellExample | `CaK` | `size`, `layout` (screen, page), `scroll`, `end`, `currentHeading`. A sample page for checking `Shell`. Don't copy it |
 | SelectItem | `CaL` | `label`, `detail`, `selected`, `highlighted`, `focused`, `disabled`, `touch`. Also used for combobox rows |
 | PopoverContent | `CaM` | `title`, `description`, `width`, `presentation` (popover, sheet), `children`, `footer` |
-| SelectContent | `CaN` | `options`, `details`, `selected`, `highlighted`, `keyboard`, `disabled`, `heading`, `width`, `presentation` (popover, touch, sheet) |
-| ComboboxContent | `CaO` | `query`, `placeholder`, `options`, `details`, `selected`, `highlighted`, `keyboard`, `heading`, `empty`, `status`, `width`, `presentation` (popover, touch, sheet) |
+| SelectContent | `CaN` | `options`, `details`, `selected`, `highlighted`, `keyboard`, `disabled`, `heading`, `width`, `view`, `scroll`, `presentation` (popover, touch, sheet) |
+| ComboboxContent | `CaO` | `query`, `placeholder`, `options`, `details`, `selected`, `highlighted`, `keyboard`, `heading`, `empty`, `status`, `width`, `view`, `scroll`, `presentation` (popover, touch, sheet) |
 | Calendar | `CaQ` | `month`, `offset`, `days`, `selected`, `today`, `firstDay`, `focused`, `weekdays`, `touch` |
+| ScrollFade | `CaS` | `view`, `content`, `scroll`, `surface` (base, elevated), `children`. See [Scrolling lists](#scrolling-lists) |
 | MenusExample | `CaP` | A sample sheet of open menus. Don't copy it |
 
 Every product page uses `Shell`, with one of three layouts:
@@ -226,11 +227,28 @@ Below 1024, the header's menu button opens one full-screen menu. Docs, console a
 - **Page list:** every section is open, under an uppercase 11 pixel heading with 20 above and 6 below. Rows are 44 high with radius 10. Rows with subpages have a chevron. The current row has a fill and a 1 pixel strong border, with no bar on the left.
 - **Alignment:** row text, headings and chevrons line up with the logo and the foot, 16 from the edge on phones and 24 on tablets. Rows have 12 inside, so the list is inset 4 on phones and 12 on tablets.
 - **Foot:** it stays in view, with the theme, the language, Log in and the main button. It takes two rows on phones and one on tablets. The main button is Get an API key, or Console when signed in. Set `action` when a product needs another one.
-- **Edges:** a 24 pixel fade shows when there is more to scroll to.
+- **Edges:** they fade when there is more to scroll to. See [Scrolling lists](#scrolling-lists).
 - **Motion:** it opens over 250 ms from 90% opacity, 20 higher and with a 4 pixel blur, using `cubic-bezier(.25, .46, .45, .94)`. It closes over 250 ms to 0% opacity and 20 higher, using `cubic-bezier(.55, .085, .68, .53)`. Reduced motion uses a 150 ms fade.
 - **Behavior:** the page behind doesn't scroll. The list opens with the current row in the middle. Focus moves into the menu and Tab stays inside it, header included. Escape, picking a link or pressing the button again closes it, and focus returns to the button.
 
 In Paper, pass your list as `tree` and your top links as `links`. The DS-5 boards show it open at 390 and 768 in dark and light, halfway through opening, and with the console's list.
+
+### Scrolling lists
+
+The side navigation, the site menu and long menus fade at an edge when more of the list lies past it. Page content never fades.
+
+| Position | Top edge | Bottom edge |
+| --- | --- | --- |
+| At the top | none | 24 pixel fade |
+| In the middle | 24 pixel fade | 24 pixel fade |
+| At the end | 24 pixel fade | none |
+| Everything fits | none | none |
+
+- **In code:** use a `mask-image` gradient on the scrolling element, driven by `animation-timeline: scroll(self)`. The mask works on any background. Browsers without scroll timelines show no fade.
+- **Keyboard:** set `scroll-padding-block: 24px`, so a focused row stops clear of the fade.
+- **In Paper:** `Shell` fades its side navigation by itself on `screen` and `workspace` boards. Set `sidebarScroll` to move the list. On `Sidebar`, `SelectContent` and `ComboboxContent`, set `view` to the height you can see and `scroll` to how far the list has moved. For any other list, use `ScrollFade`.
+
+The DS-6 boards show every position in dark and light.
 
 ### Short text
 
