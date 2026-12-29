@@ -6,7 +6,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 | Read | Version |
 | --- | --- |
-| Product plan, information architecture, flow map | `4af162e`, rechecked at `4abb300` |
+| Product plan, information architecture, flow map | `4af162e`, rechecked at `1c3ef46` |
 | Delivery plan | `e9409e7`, rechecked at `42c9200` |
 | Console spec | `fd37f3c`, rechecked at `266d6e4` |
 | Playground spec | `fd0bdb3` |
@@ -66,7 +66,9 @@ The findings above are kept as first reported. A finding closes only when every 
 | R7 | Legal, product and console fixed | Playground |
 | R13 | Console and most emails match product | Emails LIM-1a and LIM-1b cover project caps but leave out Billing admins |
 | R18 | Content plan and samples include the command line tool | Playground (PLY-4). The quickstart screen is S3 |
-| R20, R26, R27 | Open | Owner's change |
+| R26 | Product decided: every R1 to R3 state is drawn. For R4, console draws the main path and specifies the other states in words | Console |
+| R27 | Product decided: Runway disables a key at once only when it confirms the full key is public. Otherwise the person chooses | Console: add the already disabled version. Emails: KEY-4a fits a confirmed leak, and a possible leak needs its own email |
+| R20 | Open | Playground |
 
 ## Flow results
 
@@ -159,7 +161,7 @@ Correct: terms appear once, before the first key or purchase, with an unticked b
 | T8 | Minor | BIL-1 | The bank check has no failed or timed out state | Only waiting is drawn | Add one, and say that nobody was charged |
 | T9 | Minor | ACC-2 | Single sign-on leads nowhere until R4 | The button is on the R1 screen. ENT-4 is R4 | Hide it until R4, or draw its first step |
 | T10 | Minor | KEY-1 | The key limit has no source | Runway's [setup page](https://docs.dev.runwayml.com/guides/setup/) gives no maximum | Label it Proposed in the spec |
-| T11 | Minor | ACC-2 | Two names for one action | Product's header says "Log in". The console says "Sign in" | Product picks one |
+| T11 | Minor | ACC-2 | Two names for one action | Product's header says "Log in". The console says "Sign in" | Settled by product: "Log in" and "Sign up" everywhere. "Single sign-on" stays |
 
 ## Walk by customer
 
