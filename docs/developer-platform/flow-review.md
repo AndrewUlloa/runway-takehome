@@ -145,7 +145,7 @@ Still to come from the docs thread: no credits, wrong key and failed task states
 
 **Recheck, December 29, 2026: 6 flows pass, 4 fail.** Covers the ten flows submitted in `/mnt/project-files/developer-platform/console/screens/`, which holds 322 images in each theme. A flow with only minor findings passes.
 
-How closely I looked: every dark state at 390 at reading size, plus nine dark states at 1440. The other 1440 and 768 dark states, and light at 390 and 1440, I compared as small thumbnails for missing or different content. I didn't open light at 768, the 320 wide keyboard state or the scrolling images. The README says all sizes and themes come from the same code.
+How closely I looked: every dark state at 390 at reading size, plus twelve dark states at 1440. The other 1440 and 768 dark states, and light at 390 and 1440, I compared as small thumbnails for missing or different content. I didn't open light at 768 or the scrolling images. The README mentions a 320 wide keyboard state, but the folder has no 320 file. The README says all sizes and themes come from the same code.
 
 | Flow | Design | Open findings |
 | --- | --- | --- |
