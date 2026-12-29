@@ -238,16 +238,16 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | DOC-1 | `DOC-1-quickstart-default`, files dated 29 December 2026 21:28 UTC. Dark tablet only, light tablet missing | In review | In review | In review | DOC-1 findings below |
 | KEY-1 | `KEY-1-*` and `R3-KEY-1-*`, console round 6, files dated 29 December 2026 23:36 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | BIL-1 | `BIL-1-*` and `R3-BIL-1-*`, console round 6, files dated 29 December 2026 23:36 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
-| ACC-1 | `ACC-1-*`, 11 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
-| ACC-2 | `ACC-2-*`, 10 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
-| ACC-9 | 9 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
-| ACC-Home | 3 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
-| PRJ-1 | 7 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
+| ACC-1 | `ACC-1-*`, console round 7, 29 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| ACC-2 | `ACC-2-*`, console round 7, 29 December 2026 | In review | In review | In review | ACC-2-B |
+| ACC-9 | `ACC-9-*` and `R3-ACC-9-*`, console round 7, 29 December 2026 | In review | In review | In review | CON-F |
+| ACC-Home | `ACC-Home-*` and `R3-ACC-Home-*`, console round 7, 29 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| PRJ-1 | `PRJ-1-*` and `R3-PRJ-1-*`, console round 7, 29 December 2026 | In review | In review | In review | CON-D, CON-F, PRJ-1-A |
 | KEY-list | `KEY-list-*` and `R3-KEY-list-*`, console round 6, files dated 29 December 2026 23:36 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | KEY-4, KEY-4-detail | `KEY-4-*` and `R3-KEY-4-*`, console round 6, files dated 29 December 2026 23:36 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
-| BIL-4 | 5 states and a scroll set, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
+| BIL-4 | `BIL-4-*` and `R3-BIL-4-*`, console round 7, 29 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | POL-1 | 2 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
-| USE-1 | `USE-1-*`, console round 6, files dated 29 December 2026 23:36 UTC | In review | In review | In review | USE-1-B, CON-D |
+| USE-1 | `USE-1-*`, console round 7, 29 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | PLY-1 | `PLY-1-*`, 11 dark files dated 29 December 2026 21:49 to 21:52 UTC. Tablet has preset and sign-up only | In review | In review | In review | Playground findings below |
 | PLY-2 | `PLY-2-*`, 5 dark files, same date. State sheets at desktop only | In review | In review | In review | Playground findings below |
 | PLY-3 | `PLY-3-*`, 6 dark files, same date. Running and state sheet at desktop only | In review | In review | In review | Playground findings below |
@@ -283,18 +283,20 @@ The text and background color pairs these screens rely on measure 4.69:1 or high
 
 | ID | Size | Needed before a pass |
 | --- | --- | --- |
-| CON-D | Phone | Done for KEY-1, BIL-1 and KEY-4 at 390 and 320 px. Other flows with a form in a sheet need the same, including Custom dates in USE-1 |
-| CON-E | All | Done for KEY-1, BIL-1, KEY-list, KEY-4 and USE-1. Open for the other flows. Annotations: option chips are radio groups with a group name. Icon-only controls have names, including each icon in the tablet rail. Repeated buttons name their item, such as "Rotate Render worker" and "More actions for Staging". Also focus return, heading levels, reading order and reduced motion |
-| CON-F | Phone | Done for KEY-1, BIL-1, KEY-list, KEY-4 and USE-1, open for the other flows. One French or Portuguese and one Japanese or Korean layout test, with draft text |
-| CON-G | All | Done for KEY-1, BIL-1, KEY-list, KEY-4 and USE-1, open for the other flows. Annotate what is announced: loading, copied, creating, payment and offline messages. |
+| CON-D | Phone | Done for KEY-1, BIL-1, KEY-4 and USE-1 at 390 and 320 px. Still needed for New project in PRJ-1 |
+| CON-E | All | Done for every flow except POL-1. Annotations: option chips are radio groups with a group name. Icon-only controls have names, including each icon in the tablet rail. Repeated buttons name their item, such as "Rotate Render worker" and "More actions for Staging". Also focus return, heading levels, reading order and reduced motion |
+| CON-F | Phone | Still needed for PRJ-1, ACC-9 and POL-1. The ACC-1 drafts also cover ACC-2, and the BIL-4 drafts also cover ACC-Home, because they share a layout. One French or Portuguese and one Japanese or Korean layout test, with draft text |
+| CON-G | All | Done for every flow except POL-1. Annotate what is announced: loading, copied, creating, payment and offline messages. |
 | USE-1-A | All | Fixed. Was: the table showed 8 of 30 days, left out Load test, and gave only the total on phones |
-| USE-1-B | All | Custom dates accepts typed dates, so draw or describe a wrong date, a To before From, and a date in the future. Say where focus goes, as in KEY-1 |
+| USE-1-B | All | Fixed. Was: Custom dates had no error states |
+| ACC-2-B | All | Draw or describe Log in, Send reset link and Save password while they work, when they fail, and when there are too many tries. One line that points to the ACC-1 pattern is enough for the first two |
+| PRJ-1-A | All | Say what Escape and close do while a project is being created, and what happens if no answer comes. KEY-1 already has both rules |
 | KEY-1-E | All | Fixed. Was: no way out if creating a key never gets an answer |
 | BIL-1-C | All | Fixed. Was: focus would be lost when the bank result replaces the dialog |
 | KEY-1-F | Tablet, phone | Fixed. Was: the current page and the chosen theme in the site menu were marked too faintly |
 | KEY-list-A | All | Fixed. Was: the phone row link left out the key ending, and the notes did not say what opens a key's page |
 | KEY-4-A | All | Fixed. Was: Rename and Disable had no failure states |
-| ACC-1-A | All | The paste hint and "New code sent" are there. Note that the boxes act as one labelled field, with `autocomplete="one-time-code"`, and accept a pasted space |
+| ACC-1-A | All | Fixed. Was: the code boxes needed a note that they act as one labelled field |
 
 Fixed since round 1: CON-A for the images viewed, CON-B (the current page now has a bar, 12.62:1 in light and 17.01:1 in dark), CON-C except the icon names now in CON-E, KEY-1-A, KEY-1-B, KEY-1-C, BIL-1-A except its announcement now in CON-G, ACC-1-B and ACC-2-A.
 
@@ -313,6 +315,10 @@ Round 5 covers the key list, the page for one key and the new site menu. I viewe
 Round 6 passes KEY-1, BIL-1, KEY-list and KEY-4. I viewed 115 of the 230 key list and key page images, 60 of the 120 usage images and 140 of the 280 KEY-1 and BIL-1 images, so that every screen and size was seen once. The menu bar now measures 11.91:1 in light and 17.07:1 in dark at 390 px, and the ring on the chosen theme 9.83:1 or higher. The usage table has every day and every key, and phones compare one key with the total. The French and Japanese drafts fit at 390 px.
 
 Round 6 notes that do not block: in the French usage draft, the scale beside the chart still uses English number format. On phones, name the button that closes the key search, and keep a sign that a search is on after it closes, as the wider sizes do with "Search: billing".
+
+Round 7 passes USE-1, ACC-1, ACC-Home and BIL-4. I viewed 206 images: every ACC, PRJ-1 and BIL-4 screen and size in one theme (191 of 382), and the 15 new or redrawn usage images. No blocking design problem was found in ACC-2, ACC-9 or PRJ-1. They wait for the items above.
+
+Round 7 notes that do not block: the footer button that shows "Device" should be named "Theme, Device". In ACC-1, describe an empty project name and a wrong code that is being checked, as the other forms do.
 
 #### Playground findings (PLY-1 to PLY-4)
 
