@@ -1747,11 +1747,12 @@ export const groups = [
         opens: "Key detail, possible leak",
         category: "Keys · Action needed",
         subject: "Check this key: Production web may be public",
-        preview: "We haven’t disabled it. Rotate or disable it if it leaked.",
+        preview:
+          "We haven’t disabled it. If it leaked, replace it, then disable it.",
         title: "A key may have leaked",
         body: [
           "Someone reported that Production web may be public. We couldn’t confirm it, so we haven’t disabled the key and your app still works.",
-          "If it did leak, rotate or disable it now. Anyone who has the key can spend your credits.",
+          "If it did leak, create a replacement now, then disable this key. Anyone who has the key can spend your credits.",
         ],
         rows: [
           ["Key", "Production web, ending 4f2a"],
@@ -1888,7 +1889,7 @@ export const groups = [
         title: "Is this traffic yours?",
         body: [
           "Production web sent 6,200 requests in the last hour. It usually sends about 50. We haven’t disabled the key, so your app still works.",
-          "If this isn’t you, rotate or disable the key now. Anyone who has it can spend your credits.",
+          "If this isn’t you, create a replacement now, then disable this key. Anyone who has it can spend your credits.",
         ],
         rows: [
           ["Key", "Production web, ending 4f2a"],
@@ -2108,6 +2109,7 @@ export const groups = [
         title: "Our Terms of Use are changing",
         body: [
           "The updated terms take effect on March 1. Please accept them by then, for yourself and for Northlight.",
+          "{Only if prices change: They change prices.} {Only if autobilling changes: They change how autobilling works.}",
           "The summary shows what changed, next to the full text.",
         ],
         rows: [
@@ -2211,7 +2213,7 @@ export const groups = [
         status: "proposed",
         release: "R2",
         trigger:
-          "7 days before new terms that change prices or autobilling take effect, still not accepted",
+          "7 days before new terms that change prices take effect, still not accepted",
         to: "Owner, Admins. Not sent to Enterprise organizations",
         opens: "Review changed terms",
         category: "Account · Heads-up",
@@ -2220,7 +2222,36 @@ export const groups = [
         title: "Accept the new prices by March 1",
         body: [
           "Nobody has accepted the updated Terms of Use for Northlight yet. They change prices and take effect on March 1.",
-          "{Example: From March 1, the playground, new keys, purchases and autobilling pause until an Owner or Admin accepts. Existing keys keep working, but calls stop when your credits run out.}",
+          "{Example: From March 1, the playground, new keys, purchases and autobilling pause until an Owner or Admin accepts. Until then, existing keys keep working at today’s prices, and calls stop when your credits run out.}",
+        ],
+        rows: [
+          ["Takes effect", "March 1, 2027"],
+
+          ["You accept for", "Yourself and Northlight"],
+        ],
+        action: "Review the changes",
+        note: "{Only if the arbitration section changes: You can reject that change by mailing us a letter within 30 days after it takes effect. Accepting the terms here doesn’t give up that right.}",
+        reason: WHY.terms,
+        links: ["Updated terms", "Earlier version", ...HELP],
+      },
+      {
+        id: "ACC-4f",
+        slug: "terms-reminder-autobilling",
+        tone: "warning",
+        kind: "required",
+        status: "proposed",
+        release: "R2",
+        trigger:
+          "7 days before new terms that change autobilling, but not prices, take effect, still not accepted",
+        to: "Owner, Admins. Not sent to Enterprise organizations",
+        opens: "Review changed terms",
+        category: "Account · Heads-up",
+        subject: "7 days left to accept the new autobilling terms",
+        preview: "Nobody has accepted them for Northlight yet.",
+        title: "Accept the new terms by March 1",
+        body: [
+          "Nobody has accepted the updated Terms of Use for Northlight yet. They change how autobilling works and take effect on March 1.",
+          "{Example: From March 1, the playground, new keys, purchases and autobilling pause until an Owner or Admin accepts. Existing keys keep working, but calls stop when your credits run out. Under our terms, using existing keys after that date counts as accepting.}",
         ],
         rows: [
           ["Takes effect", "March 1, 2027"],

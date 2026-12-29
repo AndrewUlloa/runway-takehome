@@ -6,7 +6,7 @@ Every email the developer platform sends, what triggers it, who gets it and whic
 
 - **Paper file:** [Runway Dev · Emails](https://app.paper.design/file/01MB1TAD077V0A866Y0K2ZCYBH/Pa2)
 - **Source:** `emails/content.mjs` (copy), `emails/template.mjs` (layout), `emails/locales/` (translations)
-- **Size:** 121 emails in English, Japanese, Korean, French and Brazilian Portuguese, as HTML and plain text, light and dark. Nine have a second version for Developers who opted in, with a next step a Developer can take
+- **Size:** 122 emails in English, Japanese, Korean, French and Brazilian Portuguese, as HTML and plain text, light and dark. Nine have a second version for Developers who opted in, with a next step a Developer can take
 
 These are designs. Nothing here sends email. Names, amounts and dates are samples, and each sample stands alone. In the samples, **Northlight** is the organization and **Storyboard app** is one of its projects.
 
@@ -18,7 +18,7 @@ Each HTML file carries the concept label below the email. The label is not part 
 | --- | --- | --- |
 | Live | Runway's public docs show this email, or the event it reports, exists today. The copy here is new | 7 |
 | Partial | Only part of it is documented, such as an event with no email | 19 |
-| Proposed | The feature or rule is new in this plan | 95 |
+| Proposed | The feature or rule is new in this plan | 96 |
 
 ## What Runway sends today
 
@@ -105,7 +105,7 @@ The 3 day key, 30 day model and 90% commitment emails reuse the copy of the leve
 | Payments, balance, limits and project caps | Owner, Admins, Billing admins |
 | Keys | Owner, Admins and the person who created the key |
 | Policy notices, warnings, restrictions, suspensions | Owner and Admins only |
-| Terms changes, for the organization and yourself | Owner and Admins (ACC-4a, ACC-4b, ACC-4e) |
+| Terms changes, for the organization and yourself | Owner and Admins (ACC-4a, ACC-4b, ACC-4e, ACC-4f) |
 | Terms changes, for yourself | Billing admins, Developers and Viewers (ACC-4c, ACC-4d) |
 
 Enterprise organizations have their own contract, so they don't get the terms emails.
@@ -164,13 +164,13 @@ English (US) is the source. The other four are Japanese, Korean, French and Braz
 
 **Runway's app is English only today**, according to its Help Center, so there were no existing translations or approved terms to reuse. These four are this plan's choice. Claude wrote the translations.
 
-**Review status:** Andrew approved the translations twice on December 29, 2026: the 824 texts in commit `74f1ae7`, then the 133 newer ones up to `79bfae3`. Today's emails use 1,058 texts in each language. 933 are approved and unchanged. The other 125 came later and are **not approved yet**. They include 24 that replace approved texts: 9 where the sample project is now Storyboard app, 10 that fill in a placeholder, 3 support texts and 2 identity check texts.
+**Review status:** Andrew approved the translations twice on December 29, 2026: the 824 texts in commit `74f1ae7`, then the 133 newer ones up to `79bfae3`. Today's emails use 1,062 texts in each language. 931 are approved and unchanged. The other 131 came later and are **not approved yet**. They include 26 that replace approved texts: 9 where the sample project is now Storyboard app, 10 that fill in a placeholder, 3 support texts, 2 identity check texts and 2 about a key that may have leaked.
 
 - Product names, model names, key names, code and URLs stay in English.
 - Each file sets its `lang`. Japanese titles break between phrases, not inside words.
 - The build fails if a string has no translation.
 
-## All 121 emails
+## All 122 emails
 
 This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` after changing it.
 
@@ -284,7 +284,8 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | ACC-4b | 7 days left to accept the updated Terms of Use | 7 days before new terms take effect, still not accepted | Owner, Admins. Not sent to Enterprise organizations | Review changed terms | Required | Proposed | R2 |
 | ACC-4c | Please review our updated Terms of Use | Terms change in a way that needs acceptance | Billing admins, Developers, Viewers. Not sent to Enterprise organizations | Review changed terms | Required | Proposed | R2 |
 | ACC-4d | 7 days left to accept the updated Terms of Use | 7 days before new terms take effect, this person hasn’t accepted | Billing admins, Developers, Viewers. Not sent to Enterprise organizations | Review changed terms | Required | Proposed | R2 |
-| ACC-4e | 7 days left to accept the new terms and prices | 7 days before new terms that change prices or autobilling take effect, still not accepted | Owner, Admins. Not sent to Enterprise organizations | Review changed terms | Required | Proposed | R2 |
+| ACC-4e | 7 days left to accept the new terms and prices | 7 days before new terms that change prices take effect, still not accepted | Owner, Admins. Not sent to Enterprise organizations | Review changed terms | Required | Proposed | R2 |
+| ACC-4f | 7 days left to accept the new autobilling terms | 7 days before new terms that change autobilling, but not prices, take effect, still not accepted | Owner, Admins. Not sent to Enterprise organizations | Review changed terms | Required | Proposed | R2 |
 
 ### Team and projects
 
@@ -365,11 +366,11 @@ To change a sentence, edit `content.mjs`, then update the same key in each file 
 
 ## Checked
 
-- All 121 emails in five languages at 390 and 640 px, plus the nine opted-in versions: no overflow, no title over two lines, no wrapped button. English was also checked in dark.
+- All 122 emails in five languages at 390 and 640 px, plus the nine opted-in versions: no overflow, no title over two lines, no wrapped button. English was also checked in dark.
 - The same files at 320 px, and with text at 200%: nothing is cut off. Below 360 px, detail labels sit above their values.
 - Colors, type and spacing against the design tokens, in light and dark, with the exceptions above.
-- The contrast of every text, 23,504 in all, in light and dark: the lowest is 5.4:1.
-- All images off, on all 121 emails in English and the nine opted-in versions.
+- The contrast of every text, 23,694 in all, in light and dark: the lowest is 5.4:1.
+- All images off, on all 122 emails in English and the nine opted-in versions.
 
 Not checked: screen readers, and real email clients such as Gmail, Outlook and Apple Mail. The checks ran in Chromium only. Outlook on Windows ignores rounded corners, and some clients change dark colors themselves.
 
@@ -394,7 +395,8 @@ Only Runway can settle these. The emails show an example in braces, such as `{Ex
 | POL-3d, POL-3e | Access ends on February 20. Remaining credits can't be used, and support answers questions about them |
 | ACC-4b | If nobody accepts by March 1, the playground, new keys and purchases pause. Existing keys and autobilling keep working, and using them after that date counts as accepting |
 | ACC-4d | The same pause, for one person |
-| ACC-4e | If the new terms change prices, autobilling pauses too, and calls stop when credits run out |
+| ACC-4e | If the new terms change prices, autobilling pauses too. Existing keys keep working at today's prices until someone accepts, and calls stop when credits run out |
+| ACC-4f | If only autobilling changes, it pauses too, and calls stop when credits run out. Using existing keys after that date counts as accepting |
 | ACC-6c | A closed organization can be reopened for 30 days. After that, stored files are deleted |
 | PLY-7b | Copyright notices go to copyright@example.com |
 | PLY-7c | Under US law, the page comes back 10 to 14 business days after the counter-notice, unless the person who made the claim goes to court |
@@ -403,7 +405,7 @@ Only Runway can settle these. The emails show an example in braces, such as `{Ex
 | ACC-1c, DOC-4 | Runway's postal address is 100 Example Street, New York, NY 10001 |
 | ENT-3b | Requests keep working after a commitment is used up, and extra use is invoiced |
 
-Two more lines appear only when they apply: the right to reject an arbitration change (ACC-4a to ACC-4e), and not suspending access over a disputed amount (ENT-5c).
+Some lines appear only when they apply: whether prices or autobilling change (ACC-4a), the right to reject an arbitration change (ACC-4a to ACC-4f), and not suspending access over a disputed amount (ENT-5c).
 
 Model names, retirement dates and support replies are samples instead. The Gen-4 Aleph dates in INT-2a to INT-2c are made up, not Runway's.
 
