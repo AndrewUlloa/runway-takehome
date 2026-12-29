@@ -2309,7 +2309,7 @@
     "Cancelled, {credits} used": {
       "ja": "キャンセル済み、{credits}を使用",
       "ko": "취소됨, {credits} 사용",
-      "fr": "Annulé, {credits} utilisés",
+      "fr": "Annulé, coût : {credits}",
       "pt-br": "Cancelado, uso de {credits}"
     },
     "Carry an aquarium": {
@@ -2435,7 +2435,7 @@
     "Finished in {time}, {credits} used": {
       "ja": "{time}で完了、{credits}を使用",
       "ko": "{time} 만에 완료, {credits} 사용",
-      "fr": "Terminé en {time}, {credits} utilisés",
+      "fr": "Terminé en {time}, coût : {credits}",
       "pt-br": "Pronto em {time}, uso de {credits}"
     },
     "Finished. The result is ready.": {
@@ -2687,7 +2687,7 @@
     "Stopped after {time}, {credits} used": {
       "ja": "{time}で停止、{credits}を使用",
       "ko": "{time} 후 중지, {credits} 사용",
-      "fr": "Arrêté après {time}, {credits} utilisés",
+      "fr": "Arrêté après {time}, coût : {credits}",
       "pt-br": "Interrompido após {time}, uso de {credits}"
     },
     "Swap an object": {
