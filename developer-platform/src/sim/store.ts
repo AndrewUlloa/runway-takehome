@@ -26,6 +26,7 @@ export interface DemoState {
   /** Unfinished playground requests, by preset. */
   drafts: Partial<Record<string, GenerationRequest>>;
   purchasedCredits: number;
+  lastPurchaseAt: number | null;
   termsAccepted: { version: string; at: number } | null;
 }
 
@@ -35,6 +36,7 @@ export const emptyState = (): DemoState => ({
   runs: [],
   drafts: {},
   purchasedCredits: 0,
+  lastPurchaseAt: null,
   termsAccepted: null,
 });
 
@@ -71,17 +73,26 @@ export const needsTerms = (state: DemoState) =>
 
 export interface Limit {
   tier: number;
-  /** Dollars a month, from Runway's published tiers. */
+  /** Dollars in any 30 days, from Runway's published tiers. */
   cap: number;
   /** Dollars left under that cap. */
   left: number;
+  /** When the whole cap is free again, if nothing else is bought. */
+  resetsAt: number;
 }
 
+const LIMIT_DAYS = 30;
+
 /** Buying $50 in total moves an account from Tier 1 to Tier 2. */
-export function purchaseLimit({ purchasedCredits }: DemoState): Limit {
+export function purchaseLimit(
+  { purchasedCredits, lastPurchaseAt }: DemoState,
+  now = Date.now(),
+): Limit {
   const spent = purchasedCredits / 100;
   const [tier, cap] = spent >= 50 ? [2, 500] : [1, 100];
-  return { tier, cap, left: Math.max(0, cap - spent) };
+  const resetsAt = (lastPurchaseAt ?? now) + LIMIT_DAYS * 24 * 60 * 60 * 1000;
+  const recent = resetsAt > now ? spent : 0;
+  return { tier, cap, left: Math.max(0, cap - recent), resetsAt };
 }
 
 /** What is left to spend. Credits held by open runs are already taken off. */

@@ -13,9 +13,11 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = translator(lang);
+// The logo also opens the docs. Longer words than "Docs" need its place on the
+// smallest phones.
 ---
 
 <Shell lang={lang}>
-  <a class={cn(buttonVariants(), "docs-link")} data-slot="button" href={localPath(ROUTES.quickstart, lang)} slot="header">{t("Docs")}</a>
+  <a class={cn(buttonVariants(), "docs-link", lang !== "en" && "max-[359px]:hidden")} data-slot="button" href={localPath(ROUTES.quickstart, lang)} slot="header">{t("Docs")}</a>
   <SignUp client:load words={wordsFor(lang, "shared", "sign-up")} />
 </Shell>

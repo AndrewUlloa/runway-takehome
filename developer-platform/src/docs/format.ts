@@ -29,6 +29,13 @@ export const day = (time: number, lang: Lang = "en", long = false) =>
     long ? { dateStyle: "long" } : SHORT_DATE,
   );
 
+/** A day in the next year, such as January 28. */
+export const monthDay = (time: number, lang: Lang = "en") =>
+  new Date(time).toLocaleDateString(LOCALES[lang].number, {
+    month: "long",
+    day: "numeric",
+  });
+
 /** A date as people type it, such as 12/31/2026. */
 const TYPED: Record<Lang, { format: string; order: readonly DatePart[] }> = {
   en: { format: "MM/DD/YYYY", order: ["month", "date", "year"] },
@@ -65,15 +72,21 @@ export function parseDate(text: string, lang: Lang) {
   return parsed.getMonth() === parts.month - 1 ? parsed : undefined;
 }
 
+export const percent = (part: number, lang: Lang = "en") =>
+  part.toLocaleString(LOCALES[lang].number, {
+    style: "percent",
+    maximumFractionDigits: 0,
+  });
+
 export const seconds = (ms: number, lang: Lang = "en") => {
   const amount = Math.round(ms / 1000);
-  return lang === "en"
-    ? `${amount} s`
-    : amount.toLocaleString(LOCALES[lang].html, {
-        style: "unit",
-        unit: "second",
-        unitDisplay: "short",
-      });
+  if (lang === "en") return `${amount} s`;
+  if (lang === "ja") return `${amount}秒`;
+  return amount.toLocaleString(LOCALES[lang].html, {
+    style: "unit",
+    unit: "second",
+    unitDisplay: "short",
+  });
 };
 
 /** Keeps words such as "five-second" whole at the end of a line. */

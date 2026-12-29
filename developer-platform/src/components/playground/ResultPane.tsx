@@ -137,7 +137,8 @@ interface Props {
 }
 
 export function ResultPane(props: Props) {
-  const { t, to, credits, trialCredits, seconds } = useText();
+  const text = useText();
+  const { lang, t, to, credits, trialCredits, seconds } = text;
   const { request, run, task, online, titleRef, viewCode } = props;
   const [side, setSide] = useState<"original" | "result">("result");
 
@@ -315,7 +316,9 @@ export function ResultPane(props: Props) {
           </div>
           <div className="flex flex-wrap justify-between gap-x-4 text-secondary">
             <p className="tabular-nums">
-              {label}, {percent}%
+              {label}
+              {lang === "ja" ? "、" : ", "}
+              {text.percent(task.progress)}
             </p>
             <p className="text-text-secondary">
               {t("You can close this page. The run keeps going.")}

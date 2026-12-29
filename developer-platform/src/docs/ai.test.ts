@@ -11,11 +11,12 @@ import {
   skill,
   skillIndex,
 } from "./discovery";
-import { LANGS, LOCALES, localPath } from "./locales";
+import { LANGS, LOCALES, localPath, TRANSLATED } from "./locales";
 import { findPage, PAGES } from "./pages";
 import { structuredData } from "./schema";
 import { HIDDEN, SITE, SOURCE } from "./site";
 import { socialTags } from "./social";
+import { type Group, wordsFor } from "./translate";
 
 const text = { title: "Title", description: "Description" };
 const tags = (page: (typeof PAGES)[number], video = true) =>
@@ -176,17 +177,49 @@ describe("translated pages", () => {
   const translated = PAGES.filter(({ lang }) => lang !== "en");
 
   it("covers the four languages, and links every version to the others", () => {
-    expect(translated.map(({ lang }) => lang)).toEqual([
-      "ja",
-      "ko",
-      "fr",
-      "pt-br",
-    ]);
+    expect(translated).toHaveLength(
+      (TRANSLATED.length * PAGES.length) / LANGS.length,
+    );
     for (const { path, versions } of translated) {
       expect(versions.map((version) => version.lang)).toEqual(LANGS);
       expect(versions.some((version) => version.path === path)).toBe(true);
       for (const version of versions)
         expect(findPage(version.path)?.versions).toEqual(versions);
+    }
+  });
+
+  // A missing word would only show as English in the browser.
+  it("sends every interactive part the words it uses", () => {
+    const parts: Record<string, Group[]> = {
+      "CodeBlock.tsx": [],
+      "CodeSamples.tsx": [],
+      "CopyButton.tsx": [],
+      "LanguageMenu.tsx": [],
+      "ThemeSelect.tsx": [],
+      "ThemeSwitch.tsx": [],
+      "docs/ByLanguage.tsx": [],
+      "docs/CopyPage.tsx": [],
+      "docs/Feedback.tsx": [],
+      "console/HeaderState.tsx": [],
+      "console/Offline.tsx": ["shared"],
+      "terms.tsx": ["shared"],
+      "ui/dialog.tsx": ["shared"],
+      "ui/calendar.tsx": ["shared", "keys"],
+      "console/Billing.tsx": ["shared", "billing"],
+      "console/Keys.tsx": ["shared", "keys"],
+      "console/SignUp.tsx": ["shared", "sign-up"],
+      "playground/PlaygroundNav.tsx": ["nav"],
+      "playground/CodePane.tsx": ["shared", "nav", "playground"],
+      "playground/Playground.tsx": ["shared", "nav", "playground"],
+      "playground/ResultPane.tsx": ["shared", "nav", "playground"],
+      "playground/Settings.tsx": ["shared", "nav", "playground"],
+      "playground/sign-up-steps.tsx": ["shared", "nav", "playground"],
+    };
+    for (const [file, groups] of Object.entries(parts)) {
+      const source = readFileSync(`src/components/${file}`, "utf8");
+      const sent = wordsFor("fr", ...groups)?.strings ?? {};
+      for (const [, text] of source.matchAll(/\bt\(\s*"([^"]+)"/g))
+        expect(sent, `${file}: ${text}`).toHaveProperty([text]);
     }
   });
 

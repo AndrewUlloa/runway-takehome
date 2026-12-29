@@ -10,6 +10,7 @@ import {
   loadState,
   MINIMUM_PURCHASE_CREDITS,
   needsTerms,
+  purchaseLimit,
   saveState,
 } from "./store";
 import {
@@ -182,6 +183,7 @@ describe("store", () => {
     const state = {
       ...emptyState(),
       purchasedCredits: MINIMUM_PURCHASE_CREDITS,
+      lastPurchaseAt: null,
       runs: [start("success", "paid")],
     };
     expect(balance(state, 60_000)).toEqual({ trial: 100, paid: 916 });
@@ -251,5 +253,24 @@ describe("code", () => {
     expect(codeFor("typescript", tricky)).toContain(
       `promptText: ${JSON.stringify(awkward).replace("\u2028", "\\u2028")}`,
     );
+  });
+});
+
+describe("purchase limit", () => {
+  const DAY = 24 * 60 * 60 * 1000;
+  const bought = (dollars: number, at: number) => ({
+    ...emptyState(),
+    purchasedCredits: dollars * 100,
+    lastPurchaseAt: at,
+  });
+
+  it("frees the whole cap 30 days after the last purchase", () => {
+    expect(purchaseLimit(bought(10, 0), 1)).toEqual({
+      tier: 1,
+      cap: 100,
+      left: 90,
+      resetsAt: 30 * DAY,
+    });
+    expect(purchaseLimit(bought(10, 0), 30 * DAY).left).toBe(100);
   });
 });
