@@ -1,0 +1,99 @@
+[
+  {
+    "slug": "guides/quickstart",
+    "type": "quickstart",
+    "group": "get-started",
+    "title": {
+      "en": "Generate your first video",
+      "ja": "最初の動画を生成する",
+      "ko": "첫 번째 동영상 생성하기",
+      "fr": "Générez votre première vidéo",
+      "pt-br": "Gere seu primeiro vídeo"
+    },
+    "kind": {
+      "en": "Quickstart",
+      "ja": "クイックスタート",
+      "ko": "빠른 시작",
+      "fr": "Démarrage rapide",
+      "pt-br": "Início rápido"
+    }
+  },
+  {
+    "slug": "guides/video",
+    "type": "guide",
+    "group": "generate",
+    "title": { "en": "Generate video from an image" },
+    "kind": { "en": "Guide" }
+  },
+  {
+    "slug": "model-routers",
+    "type": "concept",
+    "group": "build",
+    "title": { "en": "How Model Routers choose a model" },
+    "kind": { "en": "Concept" }
+  },
+  {
+    "slug": "models/aleph-2",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Aleph 2.0" },
+    "kind": { "en": "Model" }
+  },
+  {
+    "slug": "recipes/product-ad",
+    "type": "recipe",
+    "group": "build",
+    "title": { "en": "Product Ad" },
+    "kind": { "en": "Recipe" }
+  },
+  {
+    "slug": "errors/errors",
+    "type": "reference",
+    "group": "production",
+    "title": { "en": "HTTP errors" },
+    "kind": { "en": "Reference" }
+  },
+  {
+    "slug": "console",
+    "type": "console",
+    "group": "manage",
+    "title": { "en": "Keys, usage and billing" },
+    "kind": { "en": "Console" }
+  },
+  {
+    "slug": "policies/usage-rules",
+    "type": "policy",
+    "group": "policies",
+    "title": { "en": "Usage rules by model" },
+    "kind": { "en": "Policy" }
+  },
+  {
+    "slug": "releases/key-expiry",
+    "type": "release",
+    "group": "releases",
+    "title": { "en": "API keys can now expire" },
+    "kind": { "en": "Release" }
+  },
+  {
+    "slug": "playground",
+    "type": "playground",
+    "group": "playground",
+    "title": { "en": "Try every model in one place" },
+    "kind": { "en": "Playground" }
+  },
+  {
+    "slug": "share/sample",
+    "type": "share",
+    "group": "playground",
+    "media": "../public/stills/hay.webp",
+    "title": { "en": "A truck, now carrying hay" },
+    "kind": { "en": "Made with Aleph 2.0" }
+  },
+  {
+    "slug": "gift/sample",
+    "type": "gift",
+    "group": "get-started",
+    "title": { "en": "You have 500 credits to spend" },
+    "kind": { "en": "A gift from Mina" }
+  }
+]

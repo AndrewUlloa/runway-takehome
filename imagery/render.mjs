@@ -1,0 +1,279 @@
+// node imagery/render.mjs <out-dir> [--only slug] [--loop slug] [--shard 1/3] [--pages file.json]
+// Draws card (16:9) and Open Graph (1200x630) images for every page in pages.json.
+import { execFileSync } from "node:child_process";
+import { existsSync, mkdirSync, readFileSync, rmSync } from "node:fs";
+import { createRequire } from "node:module";
+import { dirname, join, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const require = createRequire(import.meta.url);
+const { chromium } = require("playwright");
+const here = dirname(fileURLToPath(import.meta.url));
+const out = resolve(process.argv[2] ?? "imagery-out");
+const flag = (name) => {
+  const i = process.argv.indexOf(name);
+  return i < 0 ? null : process.argv[i + 1];
+};
+const only = flag("--only");
+const loop = flag("--loop");
+const [shard, shards] = (flag("--shard") ?? "1/1").split("/").map(Number);
+const FPS = 24;
+const SECONDS = 5;
+const read = (p) => readFileSync(resolve(here, p));
+const uri = (p, mime) => `data:${mime};base64,${read(p).toString("base64")}`;
+const pages = JSON.parse(read(flag("--pages") ?? "pages.json")).filter(
+  (_, i) => loop || only || i % shards === shard - 1,
+);
+const fontDir = process.env.CJK_FONT_DIR;
+const cjk = fontDir
+  ? ["jp", "kr"]
+      .map((k) => {
+        const css = readFileSync(
+          join(fontDir, `noto-sans-${k}`, "index.css"),
+          "utf8",
+        );
+        return css.replace(/url\(\.\/files\/([^)]+)\)/g, (_, f) => {
+          const file = join(fontDir, `noto-sans-${k}`, "files", f);
+          return `url(data:font/woff2;base64,${readFileSync(file).toString("base64")})`;
+        });
+      })
+      .join("\n")
+  : "";
+
+const css = `${cjk}
+@font-face{font-family:Geist;src:url(${uri("../public/fonts/geist-sans-variable.woff2", "font/woff2")});font-weight:100 900}
+*{margin:0;box-sizing:border-box}
+body{background:#000}
+#og{position:relative;width:1200px;height:630px;overflow:hidden;color:#fff;font-family:Geist,"Noto Sans JP Variable","Noto Sans KR Variable",sans-serif}
+#og:lang(ko){font-family:Geist,"Noto Sans KR Variable",sans-serif}
+#og canvas,#card canvas{position:absolute;inset:0;width:100%;height:100%}
+#card{position:relative;width:1280px;height:720px}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse 560px 260px at 14% 8%,rgb(0 0 0/.62),transparent),linear-gradient(to top,rgb(0 0 0/.76),rgb(0 0 0/.56) 42%,transparent 78%)}
+.logo{position:absolute;left:64px;top:56px;height:36px}
+.text{position:absolute;left:64px;right:64px;bottom:56px}
+h1{font-weight:600;font-size:80px;line-height:1.04;letter-spacing:-.035em;max-width:940px;text-wrap:balance}
+#og:lang(ja) h1,#og:lang(ko) h1{letter-spacing:-.01em;line-height:1.18}
+#og:lang(ja) h1{word-break:auto-phrase;overflow-wrap:anywhere}#og:lang(ko) h1{word-break:keep-all;overflow-wrap:anywhere}
+.kind{margin-top:22px;font-size:30px;line-height:1.3;font-weight:450;letter-spacing:-.01em;opacity:.86}
+.share h1{font-size:52px}.share .kind{margin-top:12px;font-size:26px}
+.share .shade{background:radial-gradient(ellipse 560px 260px at 14% 8%,rgb(0 0 0/.5),transparent),radial-gradient(ellipse 1000px 330px at 18% 100%,rgb(0 0 0/.85),transparent)}
+.media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:bottom}`;
+
+const browser = await chromium.launch({
+  args: [
+    "--use-gl=angle",
+    "--use-angle=swiftshader",
+    "--enable-unsafe-swiftshader",
+  ],
+});
+const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+page.on("pageerror", (e) => {
+  throw e;
+});
+await page.setContent(`<style>${css}</style><div id="root"></div>`);
+await page.addScriptTag({
+  type: "module",
+  content: `${read("art.mjs")}\nwindow.art={draw,artFor};`,
+});
+await page.waitForFunction(() => window.art);
+
+async function mount(kind, entry, lang) {
+  await page.evaluate(
+    ({ kind, entry, lang, logo, media }) => {
+      const root = document.querySelector("#root");
+      const el = document.createElement("div");
+      el.id = kind;
+      el.lang = lang;
+      el.className = entry.type;
+      const canvas = document.createElement("canvas");
+      canvas.width = kind === "og" ? 1200 : 1280;
+      canvas.height = kind === "og" ? 630 : 720;
+      el.append(canvas);
+      const add = (tag, cls, props, parent = el) => {
+        const n = Object.assign(document.createElement(tag), props);
+        n.className = cls;
+        parent.append(n);
+        return n;
+      };
+      if (kind === "og") {
+        if (media) add("img", "media", { src: media });
+        add("div", "shade", {});
+        add("img", "logo", { src: logo });
+        const text = add("div", "text", {});
+        add("h1", "", { textContent: entry.title[lang] }, text);
+        add("p", "kind", { textContent: entry.kind[lang] }, text);
+      }
+      root.replaceChildren(el);
+      window.paint = (t) =>
+        window.art.draw(canvas, {
+          ...window.art.artFor(entry),
+          t,
+          shift: kind === "og" ? 0.16 : 0,
+        });
+      window.paint(0);
+    },
+    {
+      kind,
+      entry,
+      lang,
+      logo: uri("logo-dark.svg", "image/svg+xml"),
+      media: entry.media ? uri(entry.media, "image/webp") : null,
+    },
+  );
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all([...document.images].map((i) => i.decode()));
+    // The largest title size that fits two lines. The smallest size may use three.
+    const h1 = document.querySelector("#og:not(.share) h1");
+    if (!h1) return;
+    for (const size of [80, 68, 56]) {
+      h1.style.fontSize = `${size}px`;
+      const lineHeight = Number.parseFloat(getComputedStyle(h1).lineHeight);
+      if (Math.round(h1.offsetHeight / lineHeight) <= 2) break;
+    }
+  });
+}
+
+// Every image must pass before it is written: WCAG contrast behind the text, and no collisions.
+async function check(name) {
+  await page.addStyleTag({
+    content: ".probe .logo,.probe .text{visibility:hidden}",
+  });
+  await page.evaluate(() =>
+    document.querySelector("#og").classList.add("probe"),
+  );
+  const png = (await page.locator("#og").screenshot()).toString("base64");
+  const found = await page.evaluate(async (data) => {
+    const og = document.querySelector("#og");
+    og.classList.remove("probe");
+    const img = new Image();
+    img.src = `data:image/png;base64,${data}`;
+    await img.decode();
+    const c = Object.assign(document.createElement("canvas"), {
+      width: 1200,
+      height: 630,
+    });
+    const g = c.getContext("2d");
+    g.drawImage(img, 0, 0);
+    const base = og.getBoundingClientRect();
+    const lin = (v) =>
+      v / 255 <= 0.04045 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4;
+    const boxes = (el) => {
+      if (el.tagName === "IMG") return [el.getBoundingClientRect()];
+      const range = document.createRange();
+      range.selectNodeContents(el);
+      return [...range.getClientRects()];
+    };
+    const worst = (sel) => {
+      let min = 21;
+      const a = Number(getComputedStyle(og.querySelector(sel)).opacity);
+      for (const b of boxes(og.querySelector(sel))) {
+        // average 6px tiles, so film grain is judged as tone and not as single pixels
+        for (let y = b.top - base.top; y < b.bottom - base.top - 6; y += 6)
+          for (
+            let x = b.left - base.left;
+            x < b.right - base.left - 6;
+            x += 6
+          ) {
+            const d = g.getImageData(x, y, 6, 6).data;
+            const rgb = [0, 1, 2].map((k) => {
+              let sum = 0;
+              for (let i = k; i < d.length; i += 4) sum += d[i];
+              return sum / 36;
+            });
+            const lum = (v) =>
+              0.2126 * lin(v[0]) + 0.7152 * lin(v[1]) + 0.0722 * lin(v[2]);
+            const fg = lum(rgb.map((v) => 255 * a + v * (1 - a)));
+            min = Math.min(min, (fg + 0.05) / (lum(rgb) + 0.05));
+          }
+      }
+      return min;
+    };
+    const logo = og.querySelector(".logo").getBoundingClientRect();
+    const h1 = og.querySelector("h1").getBoundingClientRect();
+    return {
+      logo: worst(".logo"),
+      title: worst("h1"),
+      kind: worst(".kind"),
+      gap: h1.top - logo.bottom,
+      right:
+        base.right -
+        Math.max(...boxes(og.querySelector("h1")).map((b) => b.right)),
+      size: Number.parseFloat(
+        getComputedStyle(og.querySelector("h1")).fontSize,
+      ),
+    };
+  }, png);
+  console.log(
+    name,
+    Object.entries(found)
+      .map(([k, v]) => `${k} ${v.toFixed(1)}`)
+      .join("  "),
+  );
+  if (
+    found.logo < 4.5 ||
+    found.title < 4.5 ||
+    found.kind < 4.5 ||
+    found.gap < 32 ||
+    found.right < 64
+  ) {
+    failures.push(name);
+  }
+}
+const failures = [];
+
+const shot = (id, path) =>
+  page.locator(id).screenshot({ path, type: "jpeg", quality: 86 });
+for (const entry of pages) {
+  if (only && entry.slug !== only) continue;
+  const name = entry.slug.replaceAll("/", "-");
+  mkdirSync(out, { recursive: true });
+  if (loop) {
+    if (loop !== entry.slug) continue;
+    const frames = join(out, `.${name}-frames`);
+    mkdirSync(frames, { recursive: true });
+    await mount("og", entry, "en");
+    for (let i = 0; i < FPS * SECONDS; i++) {
+      await page.evaluate((t) => window.paint(t), i / (FPS * SECONDS));
+      await page
+        .locator("#og")
+        .screenshot({
+          path: join(frames, `${String(i).padStart(4, "0")}.png`),
+        });
+    }
+    execFileSync("ffmpeg", [
+      "-y",
+      "-loglevel",
+      "error",
+      "-framerate",
+      String(FPS),
+      "-i",
+      join(frames, "%04d.png"),
+      "-c:v",
+      "libx264",
+      "-crf",
+      "23",
+      "-pix_fmt",
+      "yuv420p",
+      "-movflags",
+      "+faststart",
+      join(out, `${name}-loop.mp4`),
+    ]);
+    if (existsSync(frames)) rmSync(frames, { recursive: true });
+    continue;
+  }
+  if (!entry.media) {
+    await mount("card", entry, "en");
+    await shot("#card", join(out, `${name}-card.jpg`));
+  }
+  for (const lang of Object.keys(entry.title)) {
+    await mount("og", entry, lang);
+    await check(`${name} ${lang}`);
+    await shot("#og", join(out, `${name}-og-${lang}.jpg`));
+  }
+}
+await browser.close();
+if (failures.length) {
+  console.error(`Failed contrast or fit: ${failures.join(", ")}`);
+  process.exitCode = 1;
+}
