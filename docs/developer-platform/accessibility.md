@@ -1,0 +1,185 @@
+# Developer platform accessibility
+
+Requirements for the docs site, console, playground, blog and emails, plus a contrast check of the tokens they will inherit. The design threads can treat every "must" here as an acceptance criterion. Design reviews are logged at the end.
+
+**Target:** WCAG 2.2 level AA. It is also the level used by the current European standard, [EN 301 549 v4.1.1](https://www.dwt.com/insights/2026/09/european-accessibility-act-ict-standards-update), published in September 2026. Items marked *(house rule)* go further than AA.
+
+## What to fix first
+
+1. **Add a control border token.** `--border-default` and `--border-shell` measure 1.05 to 1.85:1. They work as dividers, but cannot be the only thing that shows where an input, checkbox or outlined button is.
+2. **Add status tokens.** There are none for danger, warning, success or info, and billing, limits and key expiry all need them. Tested candidates are below.
+3. **Add chart and code syntax tokens.** Neither exists. Both need light and dark sets.
+4. **Give the blue tile its own focus ring.** The light accent ring on `--surface-new-chat-tile` is 1.11:1. A ring drawn outside the button with a visible gap avoids this.
+5. **Choose fonts for more scripts before localizing.** The bundled Geist file has no Arabic, Hebrew, Devanagari, Chinese, Japanese or Korean glyphs. It does cover extended Latin, Vietnamese, Greek and Cyrillic.
+
+## Token contrast
+
+Measured from the hex values in `src/app/globals.css` with the WCAG relative luminance formula. Text needs 4.5:1, or 3:1 when large. Meaningful non-text parts need 3:1. "Range" covers all eight surface tokens: canvas, panel, popover, hover, active, shell backdrop, shell and preview banner.
+
+| Pair | Light range | Dark range | Result |
+| --- | --- | --- | --- |
+| `--text-primary` on surfaces | 12.80 to 16.37 | 11.19 to 18.93 | Pass |
+| `--text-muted` on surfaces | 4.81 to 6.16 | 5.61 to 9.48 | Pass. Lowest is on `--surface-active`, so never add opacity to it |
+| `--text-accent` on surfaces | 6.16 to 7.88 | 9.35 to 15.81 | Pass as text and as a focus ring |
+| `--surface-panel` label on `--text-accent` fill | 7.88 | 13.35 | Pass for primary buttons |
+| White label on `--surface-new-chat-tile` | 7.07 | 7.55 | Pass |
+| `--surface-new-chat-tile` against surfaces | 5.53 to 7.07 | 1.65 to 2.78 | The dark shape falls below 3:1, so its label or icon must identify it |
+| `--border-default` on surfaces | 1.15 to 1.47 | 1.09 to 1.85 | Dividers only |
+| `--border-shell` on surfaces | 1.18 to 1.50 | 1.05 to 1.77 | Dividers only |
+| `--surface-hover` against panel, canvas, shell | 1.05 to 1.15 | 1.22 to 1.45 | Hover hint only |
+| `--surface-active` against panel | 1.28 | 1.43 | Selected state needs a second cue |
+| Primary text at 40% opacity on panel | 2.45 | 3.56 | Disabled only |
+| Muted text at 40% opacity on panel | 1.82 | 2.35 | Do not use |
+
+WCAG exempts disabled controls. *(house rule)* If someone needs to know why a control is disabled, keep it focusable with `aria-disabled` and show the reason in normal text.
+
+### Candidate tokens
+
+These are proposals for the design system thread, not brand decisions. Ranges cover the same eight surfaces.
+
+| Proposed token | Light | Range | Dark | Range |
+| --- | --- | --- | --- | --- |
+| `--border-control` | `#777870` | 3.49 to 4.46 | `#858a99` | 3.60 to 6.09 |
+| `--text-danger` | `#b42318` | 5.14 to 6.57 | `#ff9b8f` | 6.11 to 10.34 |
+| `--text-warning` | `#7f4a00` | 5.70 to 7.29 | `#f5c15c` | 7.49 to 12.67 |
+| `--text-success` | `#256029` | 5.90 to 7.54 | `#8bd993` | 7.36 to 12.44 |
+| `--text-info` | `#2f3bd0` | 6.18 to 7.90 | `#a9b4ff` | 6.30 to 10.66 |
+
+Each status color also passes as a fill with a `--surface-panel` label (6.57 or higher), and as text on its own 12% tint over the panel (5.38 or higher).
+
+## Rules for every surface
+
+### Color and focus
+
+- Status must never rely on color alone. Pair it with a word, and an icon where space allows.
+- Links inside body text must be underlined.
+- Every interactive component needs default, hover, focus, pressed, disabled, loading and error states in the design file, in light and dark.
+- Focus is a 2 px outline with at least 3:1 contrast against what it sits on. Over images or video, use a light and dark double ring.
+- Sticky headers, cookie notices and toasts must not cover the focused element. Set `scroll-padding` to the sticky header height.
+- In forced colors mode, keep real borders and outlines. Draw logos and icons as SVG using `currentColor`, because a masked background color can disappear.
+
+### Keyboard and screen readers
+
+- Everything works with a keyboard, in reading order, with no traps. A skip link is the first stop.
+- Each page has one `h1`, ordered headings, labelled landmarks and a unique title.
+- Use native elements first. For menus, tabs, comboboxes and dialogs, use the Base UI primitives already in the repository, or match their behavior in Astro.
+- Icon-only buttons need a name that includes the object, such as "Revoke key Production".
+- Announce results politely: "Copied", "Key created", "12 results". Use an assertive alert only when something needs action now.
+- Field errors sit beside the field, are linked with `aria-describedby`, and say how to fix it. Failed submits move focus to the first error or an error summary.
+- Do not ask for the same information twice in one flow. Sign-in must allow paste and password managers, and cannot depend solely on a puzzle.
+
+### Touch and no hover
+
+- Nothing may be available only on hover. Under `@media (hover: none)`, copy buttons, row actions, heading links and card details are always visible or sit in a labelled menu.
+- Tooltips never hold essential information. Any that exist also open on focus, close with Escape and stay open while hovered.
+- Targets are at least 24 × 24 px. *(house rule)* Use 44 × 44 px when the pointer is coarse. Existing 28, 32 and 36 px controls therefore need a larger touch area on mobile.
+- Dragging always has a tap or button alternative.
+
+### Reduced motion
+
+- Under `prefers-reduced-motion: reduce`, remove movement, parallax, scaling, smooth scrolling and autoplay. Keep instant state changes or a short fade.
+- New motion uses duration tokens that become `0ms`, as the sidebar tokens do today.
+- Loading must still read as loading without motion, so include text such as "Generating" and elapsed time or progress.
+- Anything that moves on its own for more than five seconds needs a visible pause control. Nothing flashes more than three times a second.
+
+### Reflow
+
+- Design at 390, 768 and 1440 px. Pages must also work at 320 px wide, which matches 400% zoom on a 1280 px screen, without horizontal page scrolling.
+- Code blocks, data tables and charts may scroll sideways inside their own labelled, focusable region.
+- Text must survive 200% zoom and increased text spacing without clipping. Avoid fixed heights on anything holding text.
+- Do not lock orientation. Sticky areas must not consume most of a short landscape screen.
+
+### Localization
+
+- Runway's Help Center says the app is [currently only available in American English](https://help.runwayml.com/hc/en-us/articles/25563791920147-Translating-Runway-into-a-different-language) and points people to Chrome translation. There is no existing language list to match, so the launch languages need a product decision.
+- Allow 40% text growth, and 100% for labels under about 10 characters *(house rule)*. Labels wrap. They do not truncate.
+- Use logical properties such as `margin-inline-start`, never left or right. Flip arrows, breadcrumbs, drawers and progress in right-to-left layouts. Do not flip code, media controls, logos or numerals.
+- Code, API keys, URLs and model IDs stay left-to-right inside right-to-left text. Wrap them in `<bdi>` or `dir="ltr"`, and mark them `translate="no"`.
+- Set `lang` and `dir` on the page, and `lang` on passages in another language. List languages by their own names, without flags.
+- Format dates, numbers and currency by locale. Show the time zone on usage data and key expiry.
+- Provide one German-length mock and one right-to-left mock for each main template.
+
+## Requirements by surface
+
+### Docs and blog
+
+- Header, sidebar, page contents, article and footer are separate landmarks. The current page uses `aria-current="page"` and a cue beyond background color.
+- On mobile, the sidebar becomes a modal drawer that returns focus to its trigger.
+- Search opens from a visible button as well as a shortcut. Arrow keys move through results, and the result count is announced. Single-character shortcuts can be turned off or only work when their component has focus.
+- Language tabs for code use the tab pattern. The choice persists and does not move the page when other blocks change.
+- Code blocks have a language label, a persistent copy button and syntax colors at 4.5:1. Diffs and highlighted lines use a symbol as well as color.
+- "Copy for LLMs" announces success and failure. If it opens a menu, the menu works by keyboard.
+- Cards contain one link whose name is the title. Decorative card art has empty alt text. Informative diagrams have alt text or a nearby description.
+- Social images need `og:image:alt`. Any text in the image must also appear in the page title or description.
+
+### Console and API keys
+
+- The new key dialog shows the secret once, says so in text before it closes, and has a labelled copy button. Do not close it on an outside click.
+- Masked keys have a readable name, such as "Key ending in 4f2a", not a string of bullets.
+- Tables use real headers with `aria-sort`. On mobile, rows become labelled lists or scroll within their own region. Row actions stay visible.
+- Expiry shows a date as well as "in 3 days". Active, expiring, expired and revoked are written out.
+- Revoke and delete name the key and its consequences, and start focus on the safe action.
+- Usage and limit warnings state the number, limit, reset time and next step. A meter has a text value.
+- If permissions hide or disable an action, explain which role can do it.
+- Warn before a session times out and let people extend it without losing form data.
+
+### Charts
+
+- Each chart has a title, a one-sentence summary and a "View as table" option with the same data.
+- Separate series by direct label, line style, marker or pattern as well as color. Lines, bars and markers need 3:1 against the chart background, so test them on panel, canvas and popover.
+- Tooltip values are reachable by tap and keyboard. Arrow keys move between points and Escape dismisses the tooltip.
+- Do not use only red and green for errors and success. Mark thresholds with a labelled line.
+- Live charts update without announcing each point and can be paused. Reduced motion removes draw-in animation.
+- Design the empty, loading, partial, error and no-permission states.
+
+### Playground
+
+- Order is prompt, settings, run, result. On mobile, the run button must not cover the focused field or sit under the keyboard.
+- Sliders have a paired number input. Upload works by button as well as drop. Reordering has move buttons.
+- Announce queued, generating, complete and failed once each. Do not move focus to a finished result. Failures explain the cause and whether credits were charged.
+- Show cost and remaining credits as text before running.
+- Generated video never autoplays with sound, and has keyboard controls and a pause button. Runway-made video with speech has captions, and an audio description where the visuals carry meaning.
+- Generated media uses the prompt as a starting description, and people can edit it before sharing. Shared pages show that description.
+- Switching between interface and code views keeps settings, and tells assistive technology which view is active.
+
+### Modals, including terms and billing
+
+- Use a labelled dialog. Focus moves in, stays in, and returns to the trigger. Escape closes it unless a choice is required.
+- If terms acceptance is required, there is still a clear way out, such as "Decline and leave".
+- Do not require scrolling to the end to enable acceptance. The terms area is focusable, has headings and links to a full page.
+- Checkboxes start unchecked and have specific labels. The accept action states what is accepted.
+- At 320 px or 400% zoom, the dialog becomes full screen, its content scrolls and its actions stay reachable.
+- Before a purchase, plan change or license submission, let people review and correct their entries.
+
+### Emails
+
+- Set `lang`, `dir` and a title. Layout tables use `role="presentation"`. Use real headings and a logical order.
+- Use live text, not text in images. The email must make sense with images off. Include a plain text version.
+- Use at least 16 px body text *(house rule)*, one column on mobile, and 44 px tall buttons with specific labels, such as "Update payment method".
+- Put the problem, deadline and action in the subject and first paragraph. Color is only support.
+- Use literal hex values, because support for `light-dark()` and custom properties varies by client. Check that logos and buttons remain visible when a client inverts colors.
+- Never include a full API key. Identify it by name and last four characters.
+
+## Design review
+
+For each main screen, provide:
+
+1. Mobile, tablet and desktop, in light and dark.
+2. Focus, touch, loading, empty, error and permission states.
+3. Reading order, heading levels and names for icon-only controls.
+4. A reduced motion note for anything that moves.
+5. A long-text version and a right-to-left version of the template.
+
+Contrast and layout can be checked from designs. Keyboard, screen reader, zoom and forced colors need the built pages, so passing a design review does not mean WCAG conformance. Before release, test with VoiceOver on Safari and iOS, NVDA on Firefox or Chrome, and TalkBack on Android.
+
+| Surface | Status | Findings |
+| --- | --- | --- |
+| Design tokens | Reviewed 29 December 2026 | See "What to fix first" |
+| Docs and blog | Waiting for designs | |
+| Console and API keys | Waiting for designs | |
+| Charts | Waiting for designs | |
+| Playground and sharing | Waiting for designs | |
+| Terms, license and billing modals | Waiting for designs | |
+| Emails | Waiting for designs | |
+
+WCAG references: [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [What's new in 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)
