@@ -82,9 +82,9 @@ All sizes are CSS pixels, measured from Runway's stylesheets.
 | Switch | 28 by 16, with a 12 knob |
 | Checkbox and radio | 16 |
 | Asset card | radius 16, padding 6; media radius 12 |
-| Notice, callout or inline alert | radius 10, padding 12; full-width bar on phones 16 |
+| Notice, callout or inline alert | radius 10, padding 10 above and below text and 12 at the sides; full-width bar on phones 14 and 16. Below a button, use the side value |
 | Phone sheet | radius 20 at the top; padding 16, with 32 at the bottom for the home bar |
-| Code panel | radius 12; toolbar padding 8 around controls 32 high; code padding 16 |
+| Code panel | radius 12; toolbar padding 8 around controls 32 high; code padding 12 above and below, 16 at the sides |
 | Page shell | surface radius 16, gutter 12; header 72, or 56 on phones. See [Rounded shell](#rounded-shell) |
 
 ### Touch sizes
@@ -120,7 +120,7 @@ Space between parts of a page grows smoothly with the window, using `clamp()`. T
 - **In code:** use the token by itself, such as `padding-inline: var(--space-gutter)`. Don't change it at a breakpoint. It already moves between 384 and 1152 wide and stops at both ends.
 - **In Paper:** there is no `clamp()`, so each token has three fixed values. Use the one for the board: `--spacing-gutter-mobile` on 390, `--spacing-gutter-tablet` on 768 and `--spacing-gutter-desktop` on 1440. These are the code's values rounded to a whole pixel.
 - **What stays fixed:** the header, side navigation, footer, the 12 gap around the shell, and the padding inside buttons, fields, menus and dialogs. Use `--space-1` to `--space-64` there. If the value never changes, don't wrap it in `clamp()`.
-- **Same space on every side:** inside a bar, panel or sheet, the space above and below matches the sides. Measure from what people see, so a filled button counts from its fill and plain text from the text. Don't make a control taller to reach 44. Keep it 32 and extend its touch area, or the row gets extra space above and below.
+- **Same space on every side:** inside a bar, panel or sheet, the space above and below matches the sides. Measure from what people see: a button counts from its edge, and text from its letters. Line height already adds space above and below text, so its padding is 2 to 4 smaller there. For example, code has 12 above and below and 16 at the sides. Don't make a control taller to reach 44. Keep it 32 and extend its touch area, or the row gets extra space above and below.
 - **Between controls:** leave at least 8 beside anything that can gain a fill, such as a copy button that turns green.
 - **Off the scale:** 5 in Toast and 14 in the touch side navigation. They center text and line up icons.
 
