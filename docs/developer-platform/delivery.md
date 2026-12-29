@@ -290,7 +290,7 @@ A release is ready when all of these are true:
 
 ### Results
 
-The flow review's first round covered written specs only. 12 of the 55 flows at that time passed. After fixes to the product, legal and delivery files, 17 of 62 pass. Most of the rest wait on updated console and playground specs. Most failures trace to five blockers, listed here. Settled items still need a recheck by the flow review. DOC-1 is the first product screen submitted. No release has passed.
+The flow review's first round covered written specs only. 12 of the 55 flows at that time passed. After fixes to the product, legal and delivery files, 17 of 62 pass. Most of the rest wait on updated console and playground specs. Most failures trace to five blockers, listed here. Settled items still need a recheck by the flow review. DOC-1 was the first product screen submitted. No release has passed.
 
 | Blocker | How it is being settled | Owner |
 | --- | --- | --- |
@@ -304,6 +304,8 @@ Final drawing waits on the screens these touch.
 The R0 design tokens (PR 8) passed accessibility review on December 29, 2026, after five requested changes. Detailed accessibility results are in that thread's `accessibility.md`.
 
 The visual review has checked the card and OG samples for execution only, because Andrew hasn't chosen a direction yet. All 16 OG images, 5 long-title tests and 10 of 11 cards passed. `console-card.jpg` failed and is being fixed. The video loop is not reviewed.
+
+KEY-1, BIL-1, ACC-1 and ACC-2 were submitted for review in dark on December 29, 2026, as 38 images in the project's `console/screens` folder. Every submitted state is at 390, and each flow's default is at 390, 768 and 1440. They can't pass until the light set and the remaining tablet and desktop states are supplied.
 
 Paper file checks: the design system file passes F1 to F4. The docs, console, playground and emails files are not reviewed yet.
 
