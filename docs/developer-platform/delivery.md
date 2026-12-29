@@ -280,7 +280,7 @@ A release is ready when all of these are true:
 
 ### Results
 
-No design has been submitted for review yet. R0 tokens are on hold: accessibility asked for five changes and will recheck them. Detailed accessibility results are in that thread's `accessibility.md`.
+No design has been submitted for review yet. The R0 design tokens (PR 8) passed accessibility review on December 29, 2026, after five requested changes. Detailed accessibility results are in that thread's `accessibility.md`.
 
 | Release | Visual | Flow | Accessibility |
 | --- | --- | --- | --- |
