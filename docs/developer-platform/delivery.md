@@ -290,7 +290,7 @@ A release is ready when all of these are true:
 
 ### Results
 
-The flow review has checked every written spec. 32 of 62 flows pass, up from 17 before the console and playground specs were updated. In R1, 17 of 21 pass. The 4 that fail are ACC-2 and ACC-9 (R26, states missing from the console plan), KEY-4 (R27, decided by product, waiting on console and emails) and PLY-5 (R28, the header shows a different number from the console). In R3, PLY-8 fails because its reward email contradicts product (R29). A spec pass only means the flow is ready to draw. The table lists the five blockers from the first round and how each is being settled. No design has passed all three reviews, and no release has passed.
+The flow review has checked every written spec. 33 of 62 flows pass, up from 17 before the console and playground specs were updated. In R1, 18 of 21 pass. The 3 that fail are ACC-2 and ACC-9 (R26, states missing from the console plan) and KEY-4 (R27, decided by product, waiting on console and emails). In R3, PLY-8 fails because its reward email contradicts product (R29). A spec pass only means the flow is ready to draw. The table lists the five blockers from the first round and how each is being settled. No design has passed all three reviews, and no release has passed.
 
 | Blocker | How it is being settled | Owner |
 | --- | --- | --- |
@@ -309,13 +309,13 @@ KEY-1, BIL-1, ACC-1 and ACC-2 were submitted for review in dark on December 29, 
 
 The flow review failed all four designs too. ACC-1 shows a 6-digit code form but the email has 8 digits, which is a blocker. ACC-2 lacks the new password page. KEY-1 lacks a version for someone who already has credits, and a failed check. BIL-1 lacks card entry on a first purchase and shows the wrong date for the spending cap. All four lack the independent concept label. The code samples in PR 10 passed the flow review's recheck at `431dab6`. All 590 send correct requests, and 120 also report a failed task correctly. The checks used a local stand-in, not Runway, so a run with a real key is still needed before the docs are published.
 
-PLY-1 to PLY-4 were submitted for review in dark at 390, 768 and 1440 on December 29, 2026, as 28 images in the project's `playground/screens` folder. They can't pass until the light set is supplied.
+PLY-1 to PLY-4 were submitted for review in dark at 390, 768 and 1440 on December 29, 2026, as 28 images in the project's `playground/screens` folder. They can't pass until the light set is supplied. The flow review failed all four. PLY-1 and PLY-3 miss some states, PLY-3 also shows a wrong top-up amount and sends a refund to the wrong place, and all four need the signed-in menu fixed and the concept label added. The terms wording in PLY-2 is right. The playground thread owns the fixes.
 
 Paper file checks: the design system file passes F1 to F4. The docs, console, playground and emails files are not reviewed yet.
 
 | Release | Visual | Flow | Accessibility |
 | --- | --- | --- | --- |
-| R1 | DOC-1 failed at all sizes, 7 findings. KEY-1, BIL-1, ACC-1 and ACC-2 failed at all sizes in dark. Card and OG samples passed except 1 | DOC-1 failed at all sizes, 4 major findings (S1 to S4). KEY-1, BIL-1, ACC-1 and ACC-2 failed, findings T1 to T6. 17 of 21 specs pass | DOC-1 in review, findings A to H open. KEY-1, BIL-1, ACC-1 and ACC-2 in review, not passed |
+| R1 | DOC-1 failed at all sizes, 7 findings. KEY-1, BIL-1, ACC-1 and ACC-2 failed at all sizes in dark. Card and OG samples passed except 1 | DOC-1 failed at all sizes, 4 major findings (S1 to S4). KEY-1, BIL-1, ACC-1 and ACC-2 failed, findings T1 to T6. PLY-1 to PLY-4 failed, findings P1 to P12. 18 of 21 specs pass | DOC-1 in review, findings A to H open. KEY-1, BIL-1, ACC-1 and ACC-2 in review, not passed |
 | R2 | Not started | Specs failed | Not started |
 | R3 | Not started | Specs failed | Not started |
 | R4 | Not started | Specs failed | Not started |
