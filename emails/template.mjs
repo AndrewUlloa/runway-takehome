@@ -55,10 +55,10 @@ const wrapRule = (locale) =>
     ko: "word-break:keep-all;",
   })[locale] ?? "";
 
-/** Model names such as Gen-4.5 and key endings stay on one line. */
+/** Model, key, project and people's names, key endings and day ranges stay on one line. */
 const keepNames = (text) =>
   text.replace(
-    /Gen-[\d.]*\d|Aleph 2\.0|(?:[Ee]nding|끝자리|final|par) 4f2a/gu,
+    /Gen-[\d.]*\d|Example Model \d|(?:[Ee]nding|끝자리|final|par) 4f2a|counter-notice|\d+～\d+営業日|Production web|Batch tests|Old test|Storyboard app|Priya Nair|Maya Chen|Jonas Weber/gu,
     '<span style="white-space:nowrap">$&</span>',
   );
 
@@ -90,11 +90,18 @@ export function renderHtml(email, { locale, t, assets, concept }) {
   const body = text(16, 28, LIGHT.ink);
   const html = (value) => escapeHtml(t(value));
   const rich = (value) => keepNames(html(value));
+  // In titles and values, a long name may still break when it's wider than the line.
+  const soft = (markup) =>
+    markup.replace(
+      /white-space:nowrap">(counter-notice|Example Model)/g,
+      'display:inline-block">$1',
+    );
+  const richTitle = (value) => soft(rich(value));
   // Korean titles keep a short last word, such as 있습니다, with the one before it.
   const title =
     locale === "ko"
-      ? rich(email.title).replace(/ ([^ <>]{1,4})$/u, "\u00a0$1")
-      : rich(email.title);
+      ? richTitle(email.title).replace(/ ([^ <>]{1,4})$/u, "\u00a0$1")
+      : richTitle(email.title);
 
   const gap = (index) => (index ? "padding-top:16px;" : "");
   const list = (tag, items, first) =>
@@ -132,7 +139,7 @@ export function renderHtml(email, { locale, t, assets, concept }) {
     ? `<tr><td style="padding-top:24px"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;table-layout:fixed">${email.rows
         .map(
           ([label, value]) =>
-            `<tr><th class="muted line stack" scope="row" align="left" valign="top" width="40%" style="box-sizing:border-box;width:40%;padding:12px 16px 12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.muted)}text-align:left">${rich(label)}</th><td class="ink line stack" valign="top" style="padding:12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.ink)}">${rich(value)}</td></tr>`,
+            `<tr><th class="muted line stack" scope="row" align="left" valign="top" width="40%" style="box-sizing:border-box;width:40%;padding:12px 16px 12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.muted)}text-align:left">${rich(label)}</th><td class="ink line stack" valign="top" style="padding:12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.ink)}">${soft(rich(value))}</td></tr>`,
         )
         .join("")}</table></td></tr>`
     : "";
