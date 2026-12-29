@@ -235,8 +235,27 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 
 | Flow | Artboards or files, version | Phone | Tablet | Desktop | Findings |
 | --- | --- | --- | --- | --- | --- |
-| None submitted yet | | | | | |
+| DOC-1 | `DOC-1-quickstart-default`, files dated 29 December 2026 21:28 UTC. Dark tablet only, light tablet missing | In review | In review | In review | DOC-1 findings below |
 
 Design tokens passed on 29 December 2026, after the requested changes were rechecked. See "Design system tokens".
+
+"In review" means a partial submission. It is not a pass.
+
+#### DOC-1 findings
+
+Sampled text in the rendered desktop screens measures 5.14:1 or higher in light and 7.00:1 or higher in dark, and the search field border passes in both. Links are underlined, copy buttons are always visible, the current page has a bar as well as a fill, and tables stack on phones. The native language picker is a good choice. Code scrolling inside its own panel is allowed.
+
+| ID | Size | Needed before a pass |
+| --- | --- | --- |
+| DOC-1-A | Tablet | Light version of the default screen |
+| DOC-1-B | All | The sample clip needs a text description, and a playing state with a pause control |
+| DOC-1-C | Desktop | "More" is a menu button, so it sits beside the language tabs, not inside the tab list |
+| DOC-1-D | Phone, tablet | The language picker needs the accessible name "Code language". The code panel needs a name, keyboard focus and a visible cue when it scrolls |
+| DOC-1-E | All | Name each copy button by its content, such as "Copy Python code" |
+| DOC-1-F | All | "If it fails" needs column headers, or to be marked up as a description list |
+| DOC-1-G | All | In sidebar rows that both open a page and expand, the link and the toggle are separate targets with separate names |
+| DOC-1-H | All | Focus, touch, search, copy failure and drawer states, heading levels and reading order, a reduced motion note, and one French or Portuguese and one Japanese or Korean version |
+
+Notes that do not block: the "Official SDK" label disappears on phones, so put it in the picker or under the code. The install command should follow the chosen language without moving the page. The search shortcut should read "Ctrl K" on Windows and Linux.
 
 WCAG references: [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [What's new in 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)
