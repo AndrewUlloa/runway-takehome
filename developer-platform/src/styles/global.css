@@ -63,8 +63,8 @@ a {
 }
 
 .concept-note {
-  margin: 0;
-  padding: var(--space-8) var(--space-16);
+  min-height: 32px;
+  padding: var(--space-6) var(--space-16);
   border-block-end: 1px solid var(--color-border-default);
   background: var(--color-bg-secondary);
   color: var(--color-text-secondary);
