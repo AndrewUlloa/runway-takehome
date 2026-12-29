@@ -147,7 +147,7 @@ This is the only table of free credit amounts. Other files link here.
 | --- | --- | --- | --- |
 | Daily allowance | No | Daily | First, playground only |
 | Trial | No | 14 days | Second, playground only |
-| Reward, labeled promotional | Yes | 12 months (*illustrative*) | Third |
+| Reward, labeled promotional | Yes | 12 months (*illustrative*), exact date always shown | Third |
 | Gifted | Yes | Never once claimed | Fourth |
 | Purchased | Yes | Under Runway's terms | Last |
 

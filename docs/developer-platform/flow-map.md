@@ -110,9 +110,9 @@ Runway's docs say accounts with too many moderated requests are suspended. They 
 | --- | --- | --- | --- | --- | --- | --- |
 | ENT-1 | Get set up | Contact → contract → setup checklist → first production key | Pilot, moving an existing project, invoice contact | Contract active | Partial | R4 |
 | ENT-2 | Control access | Single sign-on → test → require → key rules → audit log | Locked-out admin, people outside the domain, keys that break a new rule | Rule starts soon | Partial | R4 |
-| ENT-3 | Track the contract | Commitment used → forecast → notice → renew | Over commitment, unused commitment, expired | 75%, 90%, renewal | Proposed | R4 |
+| ENT-3 | Track the contract | Commitment used → forecast → last day to give notice → renew or end | Over commitment, unused commitment, notice given, notice date missed, expired | 75%, 90%, 100%, notice date, renewal | Proposed | R4 |
 | ENT-4 | Sign in with single sign-on | Email → company sign-in → organization | Not assigned, first sign-in creates account, provider down, access removed | Access added | Partial | R4 |
-| ENT-5 | Invoice overdue | Due → overdue → final notice → access limited → paid → restored | Disputed, wrong contact, payment on its way | Due, overdue, final, restored | Proposed | R4 |
+| ENT-5 | Invoice overdue | Due → overdue → notice with suspension date → suspended → paid → restored | Disputed, wrong contact, payment on its way | Due, overdue, final, restored | Proposed | R4 |
 | INT-1 | Add a webhook | URL → events → signing secret → test → live → delivery log | Failing endpoint, retry, paused after repeated failures, secret rotated | Endpoint paused | Proposed | R2 |
 | INT-2 | Something is retired | Notice → affected projects and keys → replacement → test → date passes | Still in use at the deadline, no direct replacement | Notice, 30 days, 7 days, retired | Partial | R2 |
 | INT-3 | The API has an outage | Requests fail or slow → banner says it is Runway, not you → status page → resolved | One model or provider affected, console itself affected, tasks stuck | Incident updates, opt-in | Partial | R2 |
@@ -146,13 +146,14 @@ Enterprise has a contract instead of a prepaid balance, so these flows need thei
 | Flow | On an Enterprise contract |
 | --- | --- |
 | ACC-1, PLY-2 | The contract replaces the standard terms. People see who agreed and accept only the usage rules |
-| ACC-4 | Standard term changes do not apply. Contract changes go to the contract owner |
+| ACC-4 | Standard term changes do not apply. Runway can also update its Enterprise terms by posting them, so owners and admins see a notice |
 | PLY-5 | The allowance is set by contract, or the playground draws on the commitment |
 | BIL-3 | No card. ENT-5 replaces it |
 | BIL-4 | No empty state. Usage counts against the commitment |
-| ENT-3 | Going over the commitment does not stop calls. Overage is invoiced unless the customer has set a hard cap |
+| ENT-3 | Example contract: going over the commitment does not stop calls, and overage is invoiced unless the customer has set a hard cap. Runway's Enterprise terms leave this to each order |
+| ENT-5 | Suspension needs an undisputed fee at least 30 days overdue and at least 10 days' notice. Show both dates |
 
-These are working assumptions. A real contract would decide them.
+These are working assumptions, checked by the legal thread against Runway's [Enterprise terms](https://runwayml.com/enterprise-terms). A real contract would decide them.
 
 ## Warning levels
 
@@ -166,6 +167,7 @@ One set for the console, playground and emails.
 | Rotation overlap | 1 day before the old key stops |
 | Model or version retirement | Announcement, 30 days, 7 days, retired |
 | Enterprise commitment | 75%, 90%, 100% |
+| Enterprise renewal | 90 days before expiry, then 7 days before the last day to give notice. That day is 60 days before expiry, and the contract then renews for a year |
 
 ## Who is told
 
