@@ -38,6 +38,8 @@ Tolerance is 0 px in code and 1 px when measured from an image. Colors must matc
 | V12 | Text fit | No accidental ellipsis, single-word last line in a heading, or label wrapping inside a button. Long names and 40% longer text still fit |
 | V13 | Brand | "Runway", not "RunwayML" or "Runway AI", outside URLs and code. Wordmark at least 24 px high, never beside the symbol |
 | V18 | Rounded shell | Andrew's rule, 29 December 2026. Every docs, console and playground screen shows the rounded page shell, and it stays in place while the content scrolls and clips inside it. Checked in default, scrolled to the middle and scrolled to the end, at every size and in both themes. The exact shape at each size comes from the shared shell in the design system |
+| V19 | Gaps and padding | Andrew's rule, 29 December 2026. Space between parts of a page matches the `clamp()` tokens under "Page spacing" in `design-system.md`, for example 16, 20 and 24 px side padding and 24, 36 and 48 px page padding at 390, 768 and 1440. Built pages are also checked between those widths, such as 1024 |
+| V20 | Menus | Andrew's rule, 29 December 2026. No native select, menu or date picker. Every select, menu, combobox and popover has an open state from the shared set, including on phones. Rows are 36 px high, or 44 px with 16 px text on touch. A combobox or a list of more than seven options is a bottom sheet on phones |
 
 ### Fix, but does not block
 
@@ -103,8 +105,8 @@ Where accessibility and Runway's own value conflict, accessibility wins. Use `fo
 
 Each finding names the file, element, check, measured value and expected value: "`KEY-1-create-key-default-390-dark.png`, Create button, V5: 36 px high, expected 40."
 
-- **Pass:** V1 to V13 and V18 all pass. Open V14 to V17 notes are listed.
-- **Fail:** any of V1 to V13 or V18 fails. The owning thread fixes it and sends the new export, and the same check runs again along with its neighbors.
+- **Pass:** V1 to V13 and V18 to V20 all pass. Open V14 to V17 notes are listed.
+- **Fail:** any of V1 to V13 or V18 to V20 fails. The owning thread fixes it and sends the new export, and the same check runs again along with its neighbors.
 - **Not reviewed:** no export yet, or a size or theme is missing. This is never counted as a pass.
 
 `scripts/visual-audit.mjs` measures V1, V2, V3, V5, V6 and V10 on built pages and HTML exports. The other checks, and all image-only exports, are reviewed by eye and by measuring the image.
@@ -116,10 +118,11 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 | Flow or surface | Files checked | 390 | 768 | 1440 | Open findings |
 | --- | --- | --- | --- | --- | --- |
 | DOC-1 | 18 redrawn files, 29 December 2026: default, scrolled and end, at three sizes in both themes | **Fail** | **Fail** | Pass | Re-check findings 1 and 2 at 768, and 3 at 390 and 768 |
-| KEY-1 | 20 redrawn files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console re-check findings 1 (768) and 2 |
-| ACC-1 | 8 redrawn files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | V18 at every size. Console re-check finding 1 |
-| ACC-2 | 7 redrawn files, dark only, 29 December 2026 | **Fail** | Not reviewed | **Fail** | V18. No 768 image was supplied |
-| BIL-1 | 14 redrawn files, dark only, 29 December 2026 | **Fail** | Not reviewed | **Fail** | Console re-check finding 2. No 768 image was supplied |
+| KEY-1 | 57 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | First release findings 1 (768 and 1440) and 2 |
+| ACC-1 | 33 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | Pass | Pass | V18 at 390: the sign up form scrolls, and no scrolled images were supplied |
+| ACC-2 | 30 files a theme, redrawn, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
+| BIL-1 | 46 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | First release findings 1 (768 and 1440) and 2 |
+| KEY-4 and key list, BIL-4, USE-1, POL-1, PRJ-1, Home, ACC-9 | The other 156 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | First release findings 1 (768 and 1440) and 2. ACC-9 also has no scrolled images |
 | PLY-1 | 11 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 2, 6, 7, 8, 11 and 12 |
 | PLY-2 | 5 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 6, 7 and 9 |
 | PLY-3 | 6 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 4, 5, 6, 7, 8, 10 and 12 |
@@ -127,16 +130,38 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 
 Emails have two sizes, 390 and 640, and their results are under Emails below. Rows are added as other flows and the demo are submitted.
 
+### Console first release, 29 December 2026
+
+Checked all 322 files in `console/screens/dark` at contact sheet size, 12 light files closely, and the shell position in all 644. The files are rendered from the Paper component code, so Paper itself still needs a check.
+
+| # | Check | Finding | Expected |
+| --- | --- | --- | --- |
+| 1 | V19 | Side padding inside the shell is 24 px at 768. Top padding is about 32 px at 768 and 1440. The spacing rule arrived after these were drawn | 20 px at the sides at 768. 36 and 48 px at the top |
+| 2 | V20 | The project switcher is the only menu drawn open. The environment, status, creator, date range, key, model and tag filters, the row menu, Pay with, Country, State and the support topic have no open state | An open state for each, from the shared set. Country and State are bottom sheets on phones |
+
+What passes, measured: the header is 72 px and the gap 12 px on every page at 768 and 1440, with 16 px corners. Phones have a 56 px header under the status bar, rounded top corners, and rounded bottom corners at the end of the page. Fields are 44 px with 16 px text at 768. The three differences from the shared shell are accepted: the project in the header, the 64 px icon rail at 768, and the concept label inside the surface.
+
+Notes that do not block:
+
+- Console phone screens include a status bar. Docs, playground and design system screens do not.
+- The project is Storyboard app here and Storefront in the emails.
+- Sam Ortiz, Mei Tanaka and Alex Kim appear beside the three agreed people.
+- In light, `chart-2` and `chart-3` are both very dark and hard to tell apart where they touch. This belongs to the design system.
+
+### Menus and spacing in the design system, 29 December 2026
+
+The six menu boards pass: 36 px rows, 44 px on touch, checks beside the picked option, and a sheet for the combobox at 390. Two words differ from the console: "Revoke key" where the console says "Disable key", and the role "Billing" where the emails say "Billing admin".
+
 ### Rounded shell (V18), 29 December 2026
 
 | Surface | At rest | Scrolled |
 | --- | --- | --- |
 | Docs | Pass on DOC-1, all sizes and both themes. Other page types not supplied | Pass on DOC-1, scrolled and at the end, all sizes and both themes. This is the screen Andrew flagged as DOC-2, since renamed. Other page types not supplied |
 | Playground | **Fail** at 390, which is square. Rounded at 768 and 1440 on PLY-1 | Not supplied |
-| Console | **Fail.** KEY-1 and BIL-1 are rounded at 768 and 1440 but do not use the shared shell, and have no shell at 390. ACC-1 and ACC-2 have no shell at any size | Not supplied |
+| Console | Pass on every screen, 322 files in each theme | Pass on Keys, Home and Usage, at all sizes and in both themes. Support and sign up at 390 not supplied |
 | Design system shell | Pass at 390 (workspace layout, dark) | Pass, scrolled and at the end, all sizes and both themes |
 
-The rule is settled in `design-system.md` under "Rounded shell". The console uses the shared shell with its own side navigation, log in and sign up use it without side navigation, and only emails and share images are exempt. The exports reviewed here were made before the rule, so ACC-1 and ACC-2 no longer pass.
+The rule is settled in `design-system.md` under "Rounded shell". The console uses the shared shell with its own side navigation, log in and sign up use it without side navigation, and only emails and share images are exempt. The first console exports were made before the rule, and the redrawn ones follow it.
 
 The docs shell, measured: 16 px corners and a 1 px border. At 1440 and 768 it starts at 72 with a 12 px gap on the right and bottom. At 390 it starts at 56, runs to both screen edges and is rounded at the top, and its bottom corners show at the end of the page.
 
@@ -267,6 +292,17 @@ Notes that do not block:
 - **Two Runway marks** appear on `share-sample-og-en.jpg`: the lockup and the watermark in the creation. The specification keeps the watermark on purpose.
 - **Page type is unreadable at 240 px wide.** The title still reads, and the type is also in the alternative text.
 
+### Emails re-check, 29 December 2026
+
+Checked all 105 emails and nine opted-in versions: 1,368 renders at 390 and 640 in five languages, and every English, Japanese and Korean 390 image.
+
+| Emails | 390 | 640 | Open findings |
+| --- | --- | --- | --- |
+| 19 emails: ACC-1c, ACC-4a, ACC-4b, ACC-4c, ACC-4d, ACC-6c, DOC-4, ENT-3b, ENT-3c, ENT-3d, PLY-7b, PLY-9c, POL-2d, POL-3d, POL-3e, POL-3f, POL-3i, POL-3l, POL-3m | **Waiting** | **Waiting** | V11: a legal, contract or address fact in braces that only Runway can supply |
+| The other emails | Pass | Pass | None |
+
+Findings 1, 2 and 4 below are fixed, and so is every sample that didn't need a Runway fact. No sideways scroll, clipped text, half pixels or three-line titles.
+
 ### Emails, 29 December 2026
 
 Checked all 93 emails. The HTML was measured at 390 and 640 in five languages, English in light and dark and the rest in light (1,116 renders). The supplied English 390 light images were all viewed, with samples of the other sizes, themes and languages. Page heights in the supplied English, French and Portuguese images match the HTML exactly. Japanese and Korean were judged only from a sample of the images, because their fonts aren't installed here.
@@ -308,6 +344,10 @@ Checked all 427 images in `cards/screens/` and `cards/share/` at contact sheet s
 **Loops:** the movement is uneven. In the three loops measured closely, the change between frames swings from about 0.1 to 1.0 instead of staying steady. In all eight, the jump from the last frame to the first is 3 to 5 times the average step (1.1 to 1.7 against 0.2 to 0.4), so a hitch is likely each time it repeats. The likely cause is compression, at about 570 kb a second in the quickstart loop. This was measured from frames, not watched in a player. A higher quality export should fix it.
 
 **Note on `share-white.jpg`:** the shade behind the lockup is a gray oval with a visible edge, which looks like a smudge on a white creation. A shade across the full width would look intended. Fixed at 22:21: the shade now runs the full width.
+
+### Social videos, early check of ten, 29 December 2026
+
+The movement passes in all ten: 1200 × 630 px, 24 frames a second, 120 frames. Averaged over 16 px blocks, which hides the grain, the largest change at the repeat never exceeds the largest change in an ordinary step. One export problem remains: the first frame is 4 to 9% softer than the rest because its grain is compressed harder, so the grain sharpens after each repeat. A better first frame fixes it. Measured from frames, not watched in a player.
 
 ### Paper files
 
