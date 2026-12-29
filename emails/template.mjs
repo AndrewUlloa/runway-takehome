@@ -7,7 +7,7 @@ const LIGHT = {
   canvas: "#ffffff",
   ink: "#31323f",
   muted: "#5f6170",
-  line: "#e3e4e7",
+  line: "#e5e5e5",
   panel: "#f6f6f8",
   action: "#2c22fa",
   neutral: "#5f6170",
@@ -21,7 +21,7 @@ const DARK = {
   canvas: "#0f0f14",
   ink: "#f6f6f8",
   muted: "#a3a4ad",
-  line: "#31323f",
+  line: "#202025",
   panel: "#191a1f",
   action: "#3a55fb",
   neutral: "#a3a4ad",
@@ -48,9 +48,6 @@ const escapeHtml = (text) =>
     .replaceAll(">", "&gt;")
     .replaceAll('"', "&quot;");
 
-/** Keeps the last two words of a heading together, so no word sits alone. */
-const noWidow = (text) => text.replace(/ ([^ ]+)$/u, "\u00a0$1");
-
 /** Breaks Japanese between phrases and Korean between words, where supported. */
 const wrapRule = (locale) =>
   ({
@@ -58,9 +55,12 @@ const wrapRule = (locale) =>
     ko: "word-break:keep-all;",
   })[locale] ?? "";
 
-/** Model names such as Gen-4.5 stay on one line. */
+/** Model names such as Gen-4.5 and key endings stay on one line. */
 const keepNames = (text) =>
-  text.replace(/Gen-[\d.]*\d/gu, '<span style="white-space:nowrap">$&</span>');
+  text.replace(
+    /Gen-[\d.]*\d|Aleph 2\.0|(?:[Ee]nding|끝자리|final|par) 4f2a/gu,
+    '<span style="white-space:nowrap">$&</span>',
+  );
 
 const darkRules = (prefix) =>
   [
@@ -79,7 +79,9 @@ const darkRules = (prefix) =>
     .map(([name, rule]) => `${prefix}.${name}{${rule} !important}`)
     .join("");
 
-export function renderHtml(email, { locale, t, assets }) {
+const STEP = /^\d+\. /;
+
+export function renderHtml(email, { locale, t, assets, concept }) {
   const font = FONTS[locale] ?? LATIN;
   const isCjk = locale in FONTS;
   const wrap = wrapRule(locale);
@@ -88,26 +90,49 @@ export function renderHtml(email, { locale, t, assets }) {
   const body = text(16, 28, LIGHT.ink);
   const html = (value) => escapeHtml(t(value));
   const rich = (value) => keepNames(html(value));
-  const title = isCjk
-    ? rich(email.title)
-    : keepNames(noWidow(html(email.title)));
+  // Korean titles keep a short last word, such as 있습니다, with the one before it.
+  const title =
+    locale === "ko"
+      ? rich(email.title).replace(/ ([^ <>]{1,4})$/u, "\u00a0$1")
+      : rich(email.title);
 
-  const paragraphs = email.body
-    .map(
-      (line, index) =>
-        `<p class="ink" style="${body}${index ? "padding-top:16px;" : ""}">${rich(line)}</p>`,
-    )
-    .join("\n");
+  const gap = (index) => (index ? "padding-top:16px;" : "");
+  const list = (tag, items, first) =>
+    `<${tag} class="ink" style="${body}padding-left:24px;${gap(first)}">${items
+      .map(
+        (item, i) =>
+          `<li style="${body}${gap(i)}">${keepNames(escapeHtml(item))}</li>`,
+      )
+      .join("")}</${tag}>`;
+  const lines = email.body.map(t);
+  const steps = lines.filter((line) => STEP.test(line));
+  const firstStep = lines.findIndex((line) => STEP.test(line));
+  const paragraphs = email.bullets
+    ? list("ul", lines, 0)
+    : lines
+        .map((line, index) => {
+          if (!STEP.test(line)) {
+            return `<p class="ink" style="${body}${gap(index)}">${keepNames(escapeHtml(line))}</p>`;
+          }
+          return index === firstStep
+            ? list(
+                "ol",
+                steps.map((step) => step.replace(STEP, "")),
+                index,
+              )
+            : "";
+        })
+        .join("\n");
 
   const code = email.code
-    ? `<tr><td style="padding-top:24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td class="panel ink" style="background-color:${LIGHT.panel};border-radius:12px;padding:20px 24px;font-family:${MONO};font-size:32px;line-height:40px;font-weight:600;color:${LIGHT.ink}">${html(email.code)}</td></tr></table></td></tr>`
+    ? `<tr><td style="padding-top:24px"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed"><tr><td class="panel ink" style="background-color:${LIGHT.panel};border-radius:12px;padding:20px 24px;font-family:${MONO};font-size:32px;line-height:40px;font-weight:600;color:${LIGHT.ink}">${html(email.code)}</td></tr></table></td></tr>`
     : "";
 
   const rows = email.rows.length
     ? `<tr><td style="padding-top:24px"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;table-layout:fixed">${email.rows
         .map(
           ([label, value]) =>
-            `<tr><th class="muted line" scope="row" align="left" valign="top" width="40%" style="width:40%;padding:12px 16px 12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.muted)}text-align:left">${rich(label)}</th><td class="ink line" valign="top" style="padding:12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.ink)}">${rich(value)}</td></tr>`,
+            `<tr><th class="muted line" scope="row" align="left" valign="top" width="40%" style="box-sizing:border-box;width:40%;padding:12px 16px 12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.muted)}text-align:left">${rich(label)}</th><td class="ink line" valign="top" style="padding:12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.ink)}">${rich(value)}</td></tr>`,
         )
         .join("")}</table></td></tr>`
     : "";
@@ -145,11 +170,11 @@ ${darkRules("[data-ogsc] ")}
 </head>
 <body class="board" style="margin:0;padding:0;background-color:${LIGHT.board};-webkit-text-size-adjust:100%">
 <div style="display:none;max-height:0;overflow:hidden">${html(email.preview)}${"&#847;&zwnj;&nbsp;".repeat(40)}</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td align="center">
-<table role="presentation" class="canvas" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:640px;background-color:${LIGHT.canvas}">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed"><tr><td align="center">
+<table role="presentation" class="canvas" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed;max-width:640px;background-color:${LIGHT.canvas}">
 <tr><td class="pad" bgcolor="${BAR}" style="background-color:${BAR};padding:20px 64px"><img src="${assets}/runway-wordmark.png" width="106" height="24" alt="Runway" style="display:block;border:0;color:#ffffff;font-family:${LATIN};font-size:16px;line-height:24px"></td></tr>
 <tr><td class="pad" style="padding:48px 64px" role="article" aria-label="${html(email.subject)}">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="table-layout:fixed">
 <tr><td><p class="tone-${email.tone}" style="${text(14, 22, LIGHT[email.tone], 500)}">${html(email.category)}</p></td></tr>
 <tr><td style="padding-top:8px"><h1 class="ink" style="${text(28, 36, LIGHT.ink, 500)}letter-spacing:${isCjk ? "0" : "-0.02em"}">${title}</h1></td></tr>
 <tr><td style="padding-top:16px">${paragraphs}</td></tr>
@@ -161,6 +186,7 @@ ${code}${rows}${action}${note}
 <p style="${text(14, 22, ON_BAR)}">© ${YEAR} Runway</p></td></tr>
 </table>
 </td></tr></table>
+${concept ? `<p class="muted" lang="en" style="${text(14, 22, LIGHT.muted)}padding:16px 24px;text-align:center">${escapeHtml(concept)}</p>` : ""}
 </body>
 </html>
 `;

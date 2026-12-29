@@ -2,7 +2,7 @@
 // Usage: node emails/build.mjs <output folder>
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { emails } from "./content.mjs";
+import { emails, OPT_IN_FOOTER } from "./content.mjs";
 import { renderHtml, renderText } from "./template.mjs";
 
 export const LOCALES = ["en", "ja", "ko", "fr", "pt-BR"];
@@ -14,7 +14,24 @@ if (!out) {
   process.exit(2);
 }
 
+// Shown under each design file, outside the email itself. Remove it before real use.
+const CONCEPT =
+  "Independent concept by Andrew Ulloa. Not affiliated with Runway. Sample data.";
+
 const missing = [];
+
+// Emails that Developers can opt in to also get a version they can turn off.
+function withOptIn(email) {
+  if (!email.to.includes("Developers can opt in")) {
+    return [email];
+  }
+  const { reason, link, action } = OPT_IN_FOOTER;
+  const links = [link, ...email.links.filter((label) => label !== link)];
+  return [
+    email,
+    { ...email, slug: `${email.slug}-opted-in`, reason, links, action },
+  ];
+}
 
 async function translator(locale) {
   if (locale === "en") {
@@ -47,9 +64,9 @@ for (const locale of LOCALES) {
   const t = await translator(locale);
   const folder = join(out, locale);
   await mkdir(folder, { recursive: true });
-  for (const email of emails) {
+  for (const email of emails.flatMap(withOptIn)) {
     const name = `${email.id}-${email.slug}`;
-    const options = { locale, t, assets: "../assets" };
+    const options = { locale, t, assets: "../assets", concept: CONCEPT };
     await writeFile(
       join(folder, `${name}.html`),
       renderHtml(email, options).replace(/\n+/g, "\n"),

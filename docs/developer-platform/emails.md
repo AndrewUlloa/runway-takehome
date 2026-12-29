@@ -1,34 +1,28 @@
 # Developer account emails
 
+> Independent concept by Andrew Ulloa. Not affiliated with Runway.
+
 Every email the developer platform sends, what triggers it, who gets it and which screen it matches. Flow IDs come from the [flow map](flow-map.md).
 
 - **Paper file:** [Runway Dev · Emails](https://app.paper.design/file/01MB1TAD077V0A866Y0K2ZCYBH/Pa2)
 - **Source:** `emails/content.mjs` (copy), `emails/template.mjs` (layout), `emails/locales/` (translations)
-- **Size:** 93 emails in English, Japanese, Korean, French and Brazilian Portuguese, as HTML and plain text, light and dark
+- **Size:** 104 emails in English, Japanese, Korean, French and Brazilian Portuguese, as HTML and plain text, light and dark. Nine have a second version for Developers who opted in
 
-These are designs. Nothing here sends email. Names, amounts and dates are samples, and each sample stands alone.
+These are designs. Nothing here sends email. Names, amounts and dates are samples, and each sample stands alone. In the samples, **Northlight** is the organization and **Storefront** is one of its projects.
+
+Each HTML file carries the concept label below the email. The label is not part of the design.
 
 ## Status words
 
 | Status | Meaning | Emails |
 | --- | --- | --- |
 | Live | Runway's public docs show this email, or the event it reports, exists today. The copy here is new | 7 |
-| Partial | Only part of it is documented, such as an event with no email | 16 |
-| Proposed | The feature or rule is new in this plan | 70 |
+| Partial | Only part of it is documented, such as an event with no email | 17 |
+| Proposed | The feature or rule is new in this plan | 80 |
 
 ## What Runway sends today
 
-I searched five connected inboxes for mail from Runway's domains, with permission, and read only those messages. One inbox had five emails. The other four had none.
-
-| Sent | Subject |
-| --- | --- |
-| Nov 28, 2026 | Welcome to Runway. Let's make something. |
-| Nov 29, 2026 | Two quick things to try |
-| Dec 1, 2026 | Start with an image you already have |
-| Dec 3, 2026 | Runway: Now in Claude, ChatGPT and Cursor |
-| Dec 5, 2026 | Runway – Start here |
-
-All five are onboarding for the creative app. None covers the API, billing, limits, keys or policy, so I could not compare the new emails with Runway's own versions of those.
+Runway's existing onboarding emails cover the creative app. None that I found covers the API, billing, limits, keys or policy, so I could not compare the new emails with Runway's own versions of those.
 
 What the new template keeps: the black header with the white wordmark, a white body, a black footer and one narrow column.
 
@@ -50,7 +44,7 @@ What it changes:
 | Title | 28/36, weight 500, two lines at most |
 | Body | 16/28 |
 | Detail rows | 16/26, label then value |
-| Button | 44 px high, 12 px radius, `#2c22fa` in light, `#3a55fb` in dark |
+| Button | 44 px high, 20 px side padding, 12 px radius, `#2c22fa` in light, `#3a55fb` in dark |
 | Footer | 14/22 on black: why you got this, then links |
 | Font | Geist where installed, then Inter, then Arial |
 
@@ -69,31 +63,36 @@ All text passes WCAG AA (4.5:1).
 | Success | 5.6 | 10.3 |
 | Button label | 7.7 | 5.4 |
 
+### Category line
+
+The colored line above the title says how serious the email is. Red is for something that has stopped, or needs action now. Amber is a heads-up. "Action needed" is always red.
+
 ### Exceptions to the design system
 
 - The header and footer stay black in both themes, to match Runway's current emails.
-- Buttons are 44 px high, larger than in the console, because email is often read on a phone.
+- Buttons are 44 px high with 20 px side padding, larger than in the console, because email is often read on a phone.
 
 ## Sending rules
 
 1. **Required emails cannot be turned off.** They cover money, access, keys, policy and terms. They have no unsubscribe link, and the footer says why.
-2. **Optional emails are off until chosen.** They have a link to email preferences.
-3. **Promotional emails need consent and one-click unsubscribe.** These are the release digest (DOC-4) and the gift email to its recipient (PLY-8a). Both also need Runway's postal address.
+2. **Optional emails are off until chosen, with one exception.** ACC-3b, which tells someone their invitation was accepted, is on by default. All of them link to Email settings, where they can be turned off.
+3. **Promotional emails need consent and one-click unsubscribe.** These are the first request tip (ACC-1c) and the monthly release digest (DOC-4). Both also need Runway's postal address.
 4. **One email per event.** Limits send at 80% and 100%, once each per period. A payment incident sends one email per attempt, then one when it recovers.
 5. **No email when nothing is needed.** Tasks marked `THROTTLED` are waiting for a free slot and run on their own. A single blocked request returns an error in the API and the console, not an email.
 6. **Never include** a full API key, a prompt, an output or details about an end user.
 7. **Every email has a matching screen**, so someone who misses the email still finds the problem in the console.
-8. **Send from a Runway domain with SPF, DKIM and DMARC.** Keep account mail separate from marketing mail, so complaints about one do not affect the other.
+8. **Runway never emails someone who has not claimed a gift.** The sender shares the link. The first email to the recipient is PLY-8d, after they claim it.
+9. **Send from a Runway domain with SPF, DKIM and DMARC.** Keep account mail separate from marketing mail, so complaints about one do not affect the other.
 
 ### Warning levels
 
 | Subject | Emails |
 | --- | --- |
-| Daily limit, monthly spend cap, project cap | 80%, 100% |
+| Daily limit, purchase cap, key cap, project cap | 80%, 100% |
 | Balance | 7 days left at the recent rate, 1 day left, empty |
 | Key expiry | 14 days, 3 days, 1 day, expired |
 | Rotation | 1 day before the old key stops |
-| Model retirement | Announcement, 30 days, 7 days, retired |
+| Model retirement | Announcement, 30 days, 7 days, retired. Goes to organizations that used the model in the last 90 days, and names the projects and keys |
 | Enterprise commitment | 75%, 90%, 100% |
 | Enterprise renewal | 90 days before expiry, then 7 days before the last day to give notice |
 
@@ -103,10 +102,21 @@ The 3 day key, 30 day model and 90% commitment emails reuse the copy of the leve
 
 | Subject | Sent to |
 | --- | --- |
-| Payments, invoices, balance, limits and caps | Owner, Admins, Billing admins. Developers can opt in |
+| Payments, balance, limits and project caps | Owner, Admins, Billing admins |
 | Keys | Owner, Admins and the person who created the key |
 | Policy notices, warnings, restrictions, suspensions | Owner and Admins only |
-| Terms changes | Everyone |
+| Terms changes, for the organization and yourself | Owner and Admins (ACC-4a, ACC-4b) |
+| Terms changes, for yourself | Billing admins, Developers and Viewers (ACC-4c, ACC-4d) |
+
+Enterprise organizations have their own contract, so they don't get the terms emails.
+
+**Developers can opt in** to nine emails: BIL-3c, BIL-4a, BIL-4b, BIL-4c, LIM-1c, LIM-1d, LIM-1g, LIM-1h and LIM-3a. Their version has a different footer with a link to Email settings, so they can opt out again. The files end in `-opted-in`.
+
+### Organization or project
+
+| Belongs to the organization | Belongs to a project |
+| --- | --- |
+| Balance, tier, daily limits, purchase cap, policy steps, members, closing | Keys, project cap, archiving |
 
 ### Requests that break the usage policy
 
@@ -117,9 +127,18 @@ The 3 day key, 30 day model and 90% commitment emails reuse the copy of the leve
 | One model restricted | POL-2c | That model stops. The rest keep working |
 | Organization suspended | POL-2d | All requests stop |
 | Severe harm | POL-2e | All requests stop, and the text stays neutral |
-| Appeal | POL-3a to POL-3d | Received, more information needed, access restored, suspension stays |
 
 No email promises that every step happens in order, because Runway may act at once. POL-2a to POL-2d name the rule, the project, the dates and whether a system or a person decided. The first three also name the key. POL-2e leaves out the rule and the reviewer on purpose. None gives the number of blocked requests that leads to the next step.
+
+### Appeals
+
+| Appeal of | Received | Restored | Decision stays |
+| --- | --- | --- | --- |
+| Suspended organization | POL-3a | POL-3c | POL-3d, POL-3e for severe harm, POL-3f for Enterprise |
+| Restricted model | POL-3g | POL-3h | POL-3i |
+| Removed creation | POL-3j | POL-3k | POL-3l |
+
+POL-3b asks for more information on any appeal. POL-3e gives no reason on purpose. A creation removed after a copyright claim uses a counter-notice instead (PLY-7b).
 
 ### Leaked keys
 
@@ -129,13 +148,26 @@ If Runway confirms the full key is public, it disables the key at once and sends
 
 English (US) is the source. The other four are Japanese, Korean, French and Brazilian Portuguese.
 
-**Runway's app is English only today**, according to its Help Center, so there were no existing translations or approved terms to reuse. These four are this plan's choice. The translations were written by Claude and **need review by a native speaker** before use, starting with policy, billing and terms.
+**Runway's app is English only today**, according to its Help Center, so there were no existing translations or approved terms to reuse. These four are this plan's choice. Claude wrote the translations.
+
+**Review status:** Andrew read and approved the translations on December 29, 2026. That covers the version in commit `74f1ae7`: 824 of today's 957 texts in each language. The other 133 were added later, for the new emails and the fixes from review, and are **not approved yet**. No approved text changed.
 
 - Product names, model names, key names, code and URLs stay in English.
 - Each file sets its `lang`. Japanese titles break between phrases, not inside words.
 - The build fails if a string has no translation.
 
-## All 93 emails
+## Versions still to write
+
+Each of these events has one sample. The others need their own words before launch.
+
+| Email | Written | Not written |
+| --- | --- | --- |
+| ACC-8a to ACC-8d | A request for credits | A request to accept terms, or for access |
+| KEY-4c | A report that a key may be public | Unusual use that Runway noticed |
+| KEY-5a, KEY-5b | A key still in use | An unused key |
+| INT-3 | An incident that is open | An incident that changed or ended |
+
+## All 104 emails
 
 This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` after changing it.
 
@@ -168,13 +200,13 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | LIM-1a | Production web has used 80% of its monthly cap | A key reaches 80% of its monthly cap | Owner, Admins, and the key’s creator | Limits, cap near | Required | Proposed | R2 |
 | LIM-1b | Production web has stopped: monthly cap reached | A key reaches its monthly cap | Owner, Admins, and the key’s creator | Limits, cap reached | Required | Proposed | R2 |
-| LIM-1g | Northlight has used 80% of its monthly cap | A project reaches 80% of its monthly cap | Owner, Admins, Billing admins. Developers can opt in | Limits, cap near | Required | Proposed | R2 |
-| LIM-1h | Northlight has stopped: monthly cap reached | A project reaches its monthly cap | Owner, Admins, Billing admins. Developers can opt in | Limits, cap reached | Required | Proposed | R2 |
-| LIM-1c | Close to the daily limit for Gen-4.5 | A project reaches 80% of a model’s daily limit | Owner, Admins, Billing admins. Developers can opt in. At most one a day per model | Limits, daily limit near | Required | Partial | R2 |
+| LIM-1g | Storefront has used 80% of its monthly cap | A project reaches 80% of its monthly cap | Owner, Admins, Billing admins. Developers can opt in | Limits, cap near | Required | Proposed | R2 |
+| LIM-1h | Storefront has stopped: monthly cap reached | A project reaches its monthly cap | Owner, Admins, Billing admins. Developers can opt in | Limits, cap reached | Required | Proposed | R2 |
+| LIM-1c | Close to the daily limit for Gen-4.5 | The organization reaches 80% of a model’s daily limit | Owner, Admins, Billing admins. Developers can opt in. At most one a day per model | Limits, daily limit near | Required | Partial | R2 |
 | LIM-1d | Daily limit reached for Gen-4.5 | First 429 for a model’s daily limit | Owner, Admins, Billing admins. Developers can opt in. At most one a day per model | Limits, daily limit reached | Required | Partial | R2 |
 | LIM-1e | Northlight is close to its purchase cap | Purchases reach 80% of the tier’s 30-day cap | Owner, Admins, Billing admins | Billing, purchase cap near | Required | Proposed | R2 |
 | LIM-1f | Northlight can’t buy more credits yet | Purchases reach the tier’s 30-day cap, or autobilling fails because of it | Owner, Admins, Billing admins | Billing, purchase cap reached | Required | Live | R2 |
-| LIM-3a | Northlight moved up to Tier 3 | Purchases qualify the project for the next usage tier | Owner, Admins, Billing admins. Developers can opt in | Limits, current tier | Required | Partial | R2 |
+| LIM-3a | Northlight moved up to Tier 3 | Purchases qualify the organization for the next usage tier | Owner, Admins, Billing admins. Developers can opt in | Limits, current tier | Required | Partial | R2 |
 | LIM-3b | Your higher Gen-4.5 limit is on | Runway approves a request for a higher limit | The person who asked, Owner, Admins | Limits, current limits | Required | Proposed | R2 |
 | LIM-3c | About your request for a higher limit | Runway declines a request for a higher limit | The person who asked, Owner, Admins | Limits, request declined | Required | Proposed | R2 |
 
@@ -197,18 +229,26 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | POL-2b | Requests from Northlight are still being blocked | Blocks continue after a notice | Owner, Admins | Key detail, policy warning | Required | Proposed | R2 |
 | POL-2c | Gen-4.5 is turned off for Northlight | Continued blocks on one model | Owner, Admins | Model restricted, with appeal | Required | Proposed | R2 |
 | POL-2d | Northlight has been suspended | Serious or continued violation | Owner, Admins | Organization suspended, with appeal | Required | Partial | R2 |
-| POL-2e | Your Runway account has been suspended | Severe harm. Goes straight to suspension, with no detail | Owner only | Account suspended | Required | Partial | R2 |
+| POL-2e | Your Runway account has been suspended | Severe harm. Goes straight to suspension, with no detail | Owner, Admins | Account suspended | Required | Partial | R2 |
 | POL-2f | Gen-4.5 is back on for Northlight | A model restriction ends without an appeal | Owner, Admins | Models, restriction lifted | Required | Proposed | R2 |
-| POL-3a | We got your appeal for Northlight | An appeal is submitted | The person who appealed, Owner, Admins | Appeal status, received | Required | Partial | R2 |
-| POL-3b | We need more details for your appeal | The reviewer needs more information | The person who appealed, Owner, Admins | Appeal status, more information needed | Required | Proposed | R2 |
+| POL-3a | We got your appeal for Northlight | An appeal of a suspension is submitted | The person who appealed, Owner, Admins | Appeal status, received | Required | Partial | R2 |
+| POL-3b | We need more details for your appeal | The reviewer needs more information about any appeal | The person who appealed, Owner, Admins | Appeal status, more information needed | Required | Proposed | R2 |
 | POL-3c | Northlight is restored | The suspension is lifted after an appeal | The person who appealed, Owner, Admins | Appeal status, restored | Required | Partial | R2 |
-| POL-3d | Decision on your appeal for Northlight | The suspension stays after an appeal | The person who appealed, Owner, Admins | Appeal status, suspension stays | Required | Partial | R2 |
+| POL-3d | Decision on your appeal for Northlight | The suspension stays after an appeal, standard terms | The person who appealed, Owner, Admins | Appeal status, suspension stays | Required | Partial | R2 |
+| POL-3e | Decision on your appeal | The suspension stays after an appeal, severe harm. Leaves out the reason on purpose | The person who appealed, Owner, Admins | Appeal status, suspension stays | Required | Partial | R2 |
+| POL-3f | Decision on your appeal for Northlight | The suspension stays after an appeal, Enterprise contract | The person who appealed, Owner, Admins | Appeal status, suspension stays | Required | Proposed | R4 |
+| POL-3g | We got your appeal for Gen-4.5 | An appeal of a model restriction is submitted | The person who appealed, Owner, Admins | Appeal status, received | Required | Proposed | R2 |
+| POL-3h | Gen-4.5 is back on for Northlight | A model restriction is lifted after an appeal | The person who appealed, Owner, Admins | Appeal status, restored | Required | Proposed | R2 |
+| POL-3i | Decision on your appeal for Gen-4.5 | A model restriction stays after an appeal | The person who appealed, Owner, Admins | Appeal status, restriction stays | Required | Proposed | R2 |
+| POL-3j | We got your appeal for a removed creation | An appeal of a removed creation is submitted | The person who shared it | Appeal status, received | Required | Proposed | R3 |
+| POL-3k | Your creation is public again | A removed creation is restored after an appeal | The person who shared it | Appeal status, restored | Required | Proposed | R3 |
+| POL-3l | Decision on your appeal for a removed creation | A creation stays removed after an appeal | The person who shared it | Appeal status, removal stays | Required | Proposed | R3 |
 
 ### Keys: created, expiring, rotated and exposed
 
 | ID | Subject | Sent when | Sent to | Matching screen | Type | Status | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| KEY-1 | New API key for Northlight: Production web | A production API key is created | Owner, Admins, and the key’s creator | Key detail | Required | Proposed | R1 |
+| KEY-1 | New API key for Storefront: Production web | A production API key is created | Owner, Admins, and the key’s creator | Key detail | Required | Proposed | R1 |
 | KEY-3 | Your old key stops tomorrow and is still in use | 1 day before a rotated key stops, if it still gets traffic | Owner, Admins, and the key’s creator | Key detail, rotation | Required | Proposed | R2 |
 | KEY-4a | We disabled a leaked key: Production web | Runway confirms the full key is public and disables it | The key’s creator, Owner, Admins | Key detail, disabled | Required | Proposed | R1 |
 | KEY-4b | Production web was disabled | Someone disables a production key | Owner, Admins, and the key’s creator | Key detail, disabled | Required | Proposed | R1 |
@@ -223,25 +263,27 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | ID | Subject | Sent when | Sent to | Matching screen | Type | Status | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ACC-1a | 48219036 is your Runway code | Sign-up, or a new login email | The address being verified | Sign up, enter code | Required | Live | R1 |
-| ACC-1b | Northlight is ready. Make your first request | First project is created | The project owner | Project home, first steps | Required | Proposed | R1 |
-| ACC-1c | Need a hand with your first request? | No successful request 3 days after the first key. Sent once | The key’s creator | Quickstart | Optional | Proposed | R2 |
+| ACC-1b | Storefront is ready. Make your first request | First project is created | The Owner | Project home, first steps | Required | Proposed | R1 |
+| ACC-1c | Need a hand with your first request? | No successful request 3 days after the first key. Sent once | The key’s creator | Quickstart | Promotional | Proposed | R2 |
 | ACC-2a | Reset your Runway password | Someone asks to reset a password | The account holder | Choose a new password | Required | Partial | R1 |
 | ACC-2b | New login to your Runway account | Login from a device we haven’t seen | The account holder | Account, security | Required | Proposed | R1 |
 | ACC-7 | Your Runway email address changed | The email address on an account changes | The old address and the new one | Account, notifications | Required | Proposed | R2 |
-| ACC-4a | Please review our updated API terms | Terms change in a way that needs acceptance | Everyone in the organization | Review changed terms | Required | Proposed | R2 |
-| ACC-4b | 7 days left to accept the updated API terms | 7 days before new terms take effect, still not accepted | Everyone in the organization | Review changed terms | Required | Proposed | R2 |
+| ACC-4a | Please review our updated Terms of Use | Terms change in a way that needs acceptance | Owner, Admins. Not sent to Enterprise organizations | Review changed terms | Required | Proposed | R2 |
+| ACC-4b | 7 days left to accept the updated Terms of Use | 7 days before new terms take effect, still not accepted | Owner, Admins. Not sent to Enterprise organizations | Review changed terms | Required | Proposed | R2 |
+| ACC-4c | Please review our updated Terms of Use | Terms change in a way that needs acceptance | Billing admins, Developers, Viewers. Not sent to Enterprise organizations | Review changed terms | Required | Proposed | R2 |
+| ACC-4d | 7 days left to accept the updated Terms of Use | 7 days before new terms take effect, this person hasn’t accepted | Billing admins, Developers, Viewers. Not sent to Enterprise organizations | Review changed terms | Required | Proposed | R2 |
 
 ### Team and projects
 
 | ID | Subject | Sent when | Sent to | Matching screen | Type | Status | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACC-3a | Maya Chen invited you to Northlight on Runway | An Admin or Billing admin invites someone | The invited address | Accept invitation | Required | Live | R3 |
+| ACC-3a | Maya Chen invited you to Northlight on Runway | An Owner or Admin invites someone | The invited address | Accept invitation | Required | Live | R3 |
 | ACC-3b | Jonas Weber joined Northlight | Someone accepts an invitation | The person who invited them | Members | Optional | Proposed | R3 |
-| ACC-5 | Northlight is now a team | The first invited person joins a one-person project | The project owner | Project home, Team view | Required | Proposed | R3 |
+| ACC-5 | Northlight is now a team | The first invited person joins a one-person organization | The Owner | Project home, Team view | Required | Proposed | R3 |
 | ACC-6a | Your role in Northlight is now Billing admin | A member’s role changes | The member | Project home | Required | Proposed | R3 |
-| ACC-6b | Maya Chen wants to make you the owner of Northlight | An Owner asks someone to take over a project | The proposed new owner | Transfer, accept or decline | Required | Proposed | R3 |
-| ACC-6c | Northlight is closed | An Owner closes a project | Owner, Admins, Billing admins | Closed project | Required | Proposed | R3 |
-| PRJ-2 | Northlight Staging was archived | A project is archived | Owner, Admins, and creators of its keys | Archived project, restore | Required | Proposed | R2 |
+| ACC-6b | Maya Chen wants to make you the owner of Northlight | An Owner asks someone to take over the organization | The proposed new owner | Transfer, accept or decline | Required | Proposed | R3 |
+| ACC-6c | Northlight is closed | The Owner closes the organization | Owner, Admins, Billing admins | Closed organization | Required | Proposed | R3 |
+| PRJ-2 | Catalog tests was archived | A project is archived | Owner, Admins, and creators of its keys | Archived project, restore | Required | Proposed | R2 |
 
 ### Playground: sharing, gifts and checks
 
@@ -250,26 +292,27 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | PLY-2a | Your check is done | An identity or age check passes after the person left | The person who took the check | Playground, model unlocked | Required | Proposed | R1 |
 | PLY-2b | We couldn’t complete your check | An identity or age check doesn’t pass | The person who took the check | Playground, model locked | Required | Proposed | R1 |
 | PLY-7 | We removed a creation you shared | A shared creation is taken down | The creation’s owner | Creation, removed, with appeal | Required | Proposed | R3 |
-| PLY-8a | Maya Chen sent you 1,000 Runway credits | Sender asks Runway to email the gift | The recipient | Claim gift | Promotional | Proposed | R3 |
+| PLY-7b | We removed a creation after a copyright claim | A shared creation is taken down after a copyright claim | The creation’s owner | Creation, removed, with counter-notice | Required | Proposed | R3 |
 | PLY-8b | Your gift is ready to share | A gift is created | The sender | Gifts, waiting to be claimed | Required | Proposed | R3 |
 | PLY-8c | Your gift hasn’t been claimed yet | A gift is still unclaimed 5 days before it returns | The sender | Gifts, waiting to be claimed | Required | Proposed | R3 |
 | PLY-8d | 1,000 gifted credits are in your account | A gift is claimed | The recipient | Playground, gifted balance | Required | Proposed | R3 |
 | PLY-8e | Your gift wasn’t claimed. Credits returned | A gift is unclaimed after 30 days | The sender | Billing, purchased balance | Required | Proposed | R3 |
 | PLY-8f | You earned 250 credits | The recipient’s first purchase clears | The sender | Billing, promotional balance | Required | Proposed | R3 |
 | PLY-9a | We got your report | Someone reports a shared creation and leaves an email | The person who reported it | Report status | Required | Proposed | R3 |
-| PLY-9b | Decision on your report | The report is decided. Sample shows a removal | The person who reported it | Report status, decided | Required | Proposed | R3 |
+| PLY-9b | Decision on your report | The report is decided and the creation is removed | The person who reported it | Report status, decided | Required | Proposed | R3 |
+| PLY-9c | Decision on your report | The report is decided and the creation stays | The person who reported it | Report status, decided | Required | Proposed | R3 |
 
 ### Usage, models, webhooks and releases
 
 | ID | Subject | Sent when | Sent to | Matching screen | Type | Status | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | USE-2 | Production web is slower than usual | A performance alert someone set up is crossed | Members who turned the alert on | Performance, this key and hour | Optional | Proposed | R2 |
-| USE-4 | Northlight last week: 9,420 credits used | Mondays, if the project had traffic | Members who turned it on | Usage, last 7 days | Optional | Proposed | R3 |
+| USE-4 | Northlight last week: 9,420 credits used | Mondays, if the organization had traffic | Members who turned it on | Usage, last 7 days | Optional | Proposed | R3 |
 | USE-5 | Your usage export is ready | A large export finishes | The person who asked for it | Exports, login required | Required | Proposed | R3 |
 | INT-1 | We paused a failing webhook | Deliveries fail for 24 hours and the endpoint is paused | Owner, Admins, and the webhook’s creator | Webhook, paused | Required | Proposed | R2 |
-| INT-2a | A model you use retires on March 31 | A model used in the last 30 days gets a retirement date. Repeats at 30 days | Owner, Admins, and creators of keys that use it | Migration guide | Required | Partial | R2 |
-| INT-2b | 7 days until {old model} stops working | 7 days before a model retires, still in use | Owner, Admins, and creators of keys that use it | Requests, filtered to the model | Required | Proposed | R2 |
-| INT-2c | Requests to {old model} are failing | A retired model still receives requests | Owner, Admins, and creators of keys that use it | Requests, filtered to the model | Required | Proposed | R2 |
+| INT-2a | A model you use retires on March 31 | A model used in the last 90 days gets a retirement date. Repeats at 30 days | Owner, Admins, and creators of keys that use it | Migration guide | Required | Partial | R2 |
+| INT-2b | 7 days until Gen-4 Aleph stops working | 7 days before a model retires, still in use | Owner, Admins, and creators of keys that use it | Requests, filtered to the model | Required | Proposed | R2 |
+| INT-2c | Requests to Gen-4 Aleph are failing | A retired model still receives requests | Owner, Admins, and creators of keys that use it | Requests, filtered to the model | Required | Proposed | R2 |
 | INT-3 | Gen-4.5 tasks are slower than usual | An incident opens, changes or ends. Sample shows an open one | People who follow the status page | Status page, this incident | Optional | Partial | R2 |
 | DOC-4 | New for developers in January | Monthly, if something shipped | People who subscribed | Developer blog | Promotional | Proposed | R1 |
 
@@ -284,9 +327,9 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | ENT-3c | Your Runway contract renews on July 1 | 90 days before a contract ends | Owner, Admins, Billing admins, and the contract’s billing contact | Contract, renewal | Required | Proposed | R4 |
 | ENT-3d | 7 days left to change your Runway contract | 7 days before the last day to give notice | Owner, Admins, Billing admins, and the contract’s billing contact | Contract, renewal | Required | Proposed | R4 |
 | ENT-4 | You now have access to Northlight on Runway | First login through single sign-on | The person who logged in | Project home | Required | Partial | R4 |
-| ENT-5a | Invoice RW-2041 is ready | An Enterprise invoice is issued | Owner, Admins, Billing admins, and the contract’s billing contact | Billing, invoice due | Required | Proposed | R4 |
-| ENT-5b | Invoice RW-2041 is overdue | An invoice is unpaid 1 day after its due date | Owner, Admins, Billing admins, and the contract’s billing contact | Billing, invoice overdue | Required | Proposed | R4 |
-| ENT-5c | Pay invoice RW-2041 by February 26 to keep access | Undisputed and at least 30 days overdue. Sent at least 10 days before suspension | Owner, Admins, Billing admins, and the contract’s billing contact | Billing, suspension scheduled | Required | Proposed | R4 |
+| ENT-5a | Invoice INV-2041 is ready | An Enterprise invoice is issued | Owner, Admins, Billing admins, and the contract’s billing contact | Billing, invoice due | Required | Proposed | R4 |
+| ENT-5b | Invoice INV-2041 is overdue | An invoice is unpaid 1 day after its due date | Owner, Admins, Billing admins, and the contract’s billing contact | Billing, invoice overdue | Required | Proposed | R4 |
+| ENT-5c | Pay invoice INV-2041 by February 26 to keep access | Undisputed and at least 30 days overdue. Sent at least 10 days before suspension | Owner, Admins, Billing admins, and the contract’s billing contact | Billing, suspension scheduled | Required | Proposed | R4 |
 | ENT-5d | Payment received. Northlight is back on | A suspended contract is paid | Owner, Admins, Billing admins, and the contract’s billing contact | Billing, healthy | Required | Proposed | R4 |
 
 <!-- map:end -->
@@ -302,11 +345,12 @@ To change a sentence, edit `content.mjs`, then update the same key in each file 
 
 ## Checked
 
-- All 93 emails in five languages at 390 and 640 px: no overflow, no title over two lines, no wrapped button. English was also checked in dark.
+- All 104 emails in five languages at 390 and 640 px, plus the nine opted-in versions: no overflow, no title over two lines, no wrapped button. English was also checked in dark.
+- The same files at 320 px, and with text at 200%: nothing is cut off.
 - Colors, type and spacing against the design tokens, in light and dark, with the exceptions above.
-- All images off.
+- All images off, on all 104 emails in English and the nine opted-in versions.
 
-Not checked: real email clients such as Gmail, Outlook and Apple Mail. The checks ran in Chromium only. Outlook on Windows ignores rounded corners, and some clients change dark colors themselves.
+Not checked: screen readers, and real email clients such as Gmail, Outlook and Apple Mail. The checks ran in Chromium only. Outlook on Windows ignores rounded corners, and some clients change dark colors themselves.
 
 ## Open questions for Runway
 
@@ -319,11 +363,15 @@ Not checked: real email clients such as Gmail, Outlook and Apple Mail. The check
 7. Gift rules, including expiry and refunds, need a lawyer.
 8. What happens to leftover credits and stored files when an account closes?
 
-Where the answer is not known, the copy keeps a visible `{placeholder}`, so it cannot be sent by mistake.
+Where the answer is a rule, a contract term or a legal point, the copy keeps a visible `{placeholder}`. Only Runway can fill those in, and they should not be guessed. They are in ACC-1c, ACC-4a to ACC-4d, ACC-6c, DOC-4, ENT-3b to ENT-3d, ENT-5c, PLY-7b, POL-2d, POL-3d to POL-3f, POL-3i and POL-3l.
+
+Model names, retirement dates and support replies are samples instead. The Gen-4 Aleph dates in INT-2a to INT-2c are made up, not Runway's.
 
 ### Something to know about the spend limit
 
-Buying credits raises the tier at once, and the tier's monthly cap rises with it. From the published numbers, a customer reaches the next tier before reaching the current cap. **In practice only the Tier 5 cap of $100,000 in 30 days can stop a purchase**, so the purchase cap samples (LIM-1e, LIM-1f) use Tier 5.
+Buying credits raises the tier at once, and the tier's monthly cap rises with it. From the published numbers, purchases that add up over time reach the next tier before they reach the current cap, until Tier 5 and its cap of $100,000 in 30 days. The purchase cap samples (LIM-1e, LIM-1f) use Tier 5 for that reason.
+
+One large purchase can still be blocked at any tier. For example, $150 is over the $100 cap at Tier 1.
 
 ## Sources
 
