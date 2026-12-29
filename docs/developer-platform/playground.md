@@ -4,6 +4,8 @@ Flows, states and rules for the Runway developer playground. Facts were checked 
 
 **Designs:** [Runway Dev · Playground in Paper](https://app.paper.design/file/01MB1TA0P8W2TJDM2CRJB5FS5C)
 
+**Not drawn yet:** open menus, the account-level states, and the copyright, appeal and report review states. Everything else has at least one screen or state board.
+
 Related files, each the only source for its subject:
 
 - `product-plan.md`: credit amounts, balances, roles and limits
@@ -42,13 +44,25 @@ The playground uses the docs site's shell: the same header, sidebar and rounded 
 | Surface, left | The input: model, settings, prompt, cost and Run |
 | Surface, right | The result above, and its code below |
 
-Run is the only primary button on the page.
+Run is the only primary button on the page. The label "Independent concept by Andrew Ulloa. Not affiliated with Runway." appears on every page. The designs use the shared sample customer: Northlight, owned by Maya Chen, with Jonas Weber as a Developer.
 
 | Width | Behavior |
 | --- | --- |
 | 1024 px and up | Full 240 px sidebar. Input beside the result, with code under the result |
-| 768 to 1023 px | The sidebar is a 48 px strip of icons with names for screen readers and on focus. Input beside the result. Code opens in a drawer |
+| 768 to 1023 px | The sidebar is a 48 px strip of icons with names for screen readers and on focus. Input beside the result, with code under the result |
 | Below 768 px | The sidebar opens from the header menu. Input, Result and Code are tabs, and Run stays fixed at the bottom. Dialogs fill the screen |
+
+**Scrolling.** The rounded surface never moves. Content scrolls inside it and is clipped by its corners.
+
+| Page | What scrolls |
+| --- | --- |
+| Create and compare | The inputs and the result scroll separately. The page heading, cost and Run stay in view |
+| Start, shared creation and gift | The page. On phones, the bottom corners and the footer appear when the page ends |
+| Phone tabs | The open tab. The tabs and the action bar stay in view |
+
+**Spacing.** Panes, gutters and gaps between sections use the design system's spacing tokens, which grow with the window. Padding inside controls is fixed.
+
+**Menus.** No menu is the browser's own. The model picker is a searchable combobox, and a bottom sheet on phones. Size, length and code language are selects. Share and More actions are dropdown menus. All of them follow the Menus section of the design system.
 
 ## Addresses
 
@@ -108,7 +122,7 @@ We record the person, organization, version and time. An owner or admin also acc
 | State | What happens |
 | --- | --- |
 | Not now | Back to the draft. Browsing, prices and code still work |
-| Terms changed | The modal opens again with what changed first |
+| Terms changed | The modal opens again with what changed first. See [Account-level states](#account-level-states) for what pauses |
 | Only an admin can accept | Ask an admin. The request shows as sent, approved, declined or expired, and the admin gets an email and a console item |
 | Check needed | Why, what is needed and who runs it, before any personal detail is asked for |
 | Choose location, then a method | Country, then region if a rule depends on it. At least one method without a driver's license, where the law allows |
@@ -131,15 +145,15 @@ Choose a model or starting point, add the prompt and inputs, check the cost, run
 | Result blocked | The same, without showing the result |
 | Failed and refunded | The credits returned, the task ID, and Run again |
 | Failed and not refunded | The charge, the task ID, and Contact support |
-| Invalid or oversized input | The limit beside the field, before anything runs |
+| Missing, invalid or oversized input | The problem beside each field, before anything runs. Focus moves to the first one |
 | Offline | The task keeps running. The page reconnects and says so |
 | Result link expired | API links last 24 to 48 hours. The saved copy still plays in History, and the API needs a new run |
 
-Aleph 2.0 clips are 2 to 30 seconds, and a charge covers at least 56 credits.
+Aleph 2.0 clips are 2 to 30 seconds, and a charge covers at least 56 credits. Reusing a seed gives similar results, not identical ones.
 
 ### PLY-4 Turn a run into code
 
-1. Code is visible before the first run and updates with every setting. Tabs: CLI, Node.js, Python, cURL, and More for the other languages. The choice is remembered and matches the docs.
+1. Code is visible before the first run and updates with every setting. Tabs: CLI, Python, TypeScript, JavaScript, cURL, Go, and More for the other languages. The choice is remembered and matches the docs.
 2. Choose Create API key, then a project and environment.
 3. The key is shown once, with Copy key and an environment variable. Copy code never includes the key.
 4. The note says API calls use purchased, gifted or reward credits, not trial credits.
@@ -149,7 +163,11 @@ Aleph 2.0 clips are 2 to 30 seconds, and a charge covers at least 56 credits.
 | Existing key | Pick it by name. Its value is never shown again |
 | No permission to create keys | Ask an admin, with the same four request states |
 | No SDK for the language | Plain HTTP, labeled as such |
-| Code copied | Confirmed in words, and announced to screen readers |
+| Copied | The button changes to a check and "Copied" for 1.4 seconds, and screen readers hear "Copied" |
+| Couldn't copy | The button says "Couldn't copy" for 3 seconds, and screen readers hear "Couldn't copy. Select the text instead." |
+| Key dialog closed before copying | Ask first: "Close without copying?" The key can't be shown again |
+
+Every copy button in the playground works this way.
 
 ### PLY-5 Free allowance ends
 
@@ -178,7 +196,22 @@ States: accounts not connected, empty library, rights not confirmed, **Enterpris
 
 Viewers need no account. The page shows "Made with AI", the model name and Report. **Remix** copies the visible settings into the viewer's own draft, and uses their own credits.
 
-States: link created, organization only, prompt hidden, sharing turned off by the organization, sharing stopped, reported, taken down, and creator's account closed.
+States: link created, organization only, prompt hidden, sharing turned off by the organization, sharing stopped, reported, and creator's account closed.
+
+**Taken down.** Visitors see a neutral page with no image, name or reason. The creator sees more:
+
+| State | What the creator sees |
+| --- | --- |
+| Taken down | Which creation, the rule it broke, whether the decision was automated, and Appeal |
+| Appeal received (POL-3) | A reference, and that the page stays down during the review. No promised date |
+| Restored | The link works again, with the same address |
+| Stays removed | The reason, and any further options |
+| Taken down after a copyright claim | What was claimed, who claimed it, and Send a counter-notice. There is no appeal, because the claim isn't Runway's decision |
+| Counter-notice form | Contact details, the statements the law requires, and a typed signature. Before sending, it says that the person who made the claim gets a copy with these contact details |
+| Counter-notice sent | "Under US law, we restore the page 10 to 14 business days after we get your counter-notice, unless the person who made the claim tells us they've gone to court." |
+| Counter-notice result | "Update on your counter-notice": restored, or still removed because "The person who made the claim told us they've gone to court. You may want to get legal advice." |
+
+The legal thread supplies the statements and signature wording. The form isn't final until a lawyer has read it.
 
 ### PLY-8 Gift credits
 
@@ -203,11 +236,23 @@ States: ready to send, held, sent, claimed, cancelled before a claim, unclaimed 
 
 ### PLY-9 Report a shared creation
 
-Report works without an account and asks for a reason: intimate image, copyright, or another violation. The reporter gets a reference. Urgent cases are hidden before review. The result is kept or removed, both sides are told, and the creator can appeal.
+Report works without an account and asks for a reason: intimate image, copyright, or another violation. The reporter gets a reference. Urgent cases are hidden before review. The result is kept or removed, both sides are told, and the creator can appeal (PLY-7).
+
+| State | What the reporter sees |
+| --- | --- |
+| Received | The reference and what happens next |
+| Removed | That the page was taken down |
+| Declined | That the page stays up, why, and Ask for another review |
+| Another review requested | The same reference, marked as under review again |
+| Result of that review | Removed, or stays up. This is the last step |
+
+Someone without an account opens these pages from the link in their email.
 
 ### PLY-10 Compare models
 
 Choose two to four models for one prompt, see the total cost, run, play results in sync, and keep one. The designs compare three: 60, 79 and 160 credits, 299 in total. Each column has its own settings, price, time and state, so one failure doesn't hide the others. The chosen result leads to its code or a [Model Router](https://docs.dev.runwayml.com/changelog/) config.
+
+On phones, Input, Results and Code are tabs, and the shared play control stays at the bottom.
 
 States: mixed progress, one model failed, models with different inputs, not enough credits for all, and one kept.
 
@@ -216,6 +261,23 @@ States: mixed progress, one model failed, models with different inputs, not enou
 `/playground/shared` lists every shared creation with who can open it and when it was shared. The person can open it, change what is visible, or stop sharing one or all.
 
 States: none shared, under review, taken down, and shared by a former member.
+
+## Account-level states
+
+These come from the organization, not from one run. The playground uses the console's banner component, order and wording, and shows one banner at a time. The console order is in `api-console.md`. The prompt, inputs and settings stay in place in every state, and past results stay visible unless the table says otherwise.
+
+| State | What the person sees | What still works | Where the link goes |
+| --- | --- | --- | --- |
+| Organization suspended | A full page instead of the workspace: what happened, the rule, the date, and whether the decision was automated | Viewing past results and prices. No runs, sharing or gifts | Appeal, in the console. Developers see who can appeal |
+| API outage | Banner with the affected models and the last update. Run is off only for those models | Everything else, including editing the draft. Running tasks keep going and update when service returns | The status page |
+| Model restricted | Banner naming the model. It stays in the model picker, marked Restricted, and can't be chosen | Every other model | The restricted model appeal, in the console |
+| Project spend cap reached | Banner, and beside Run: "This project has reached its spend cap for the month", with the reset date | Runs paid from free credits, code, history, and other projects | Limits, in the console. Someone who can't change it sees who can |
+| Model retired | Before the date: a banner with the date and the suggested replacement. After it: the model leaves the picker | Old results open and play. Run again offers the replacement and shows its price. Nothing is swapped silently | The migration guide in the docs |
+| Terms changed | Banner before the date. After it: the terms open when someone presses Run | Existing keys and autobilling. Runs, new keys, purchases and gift claims pause for that person, or for everyone if nobody has accepted for the organization | The terms modal (PLY-2). Enterprise never sees this |
+
+- **Suspension** is announced to screen readers at once. The others are announced politely.
+- **Spend cap:** free credits don't count toward it, because they aren't purchased. This is our proposal.
+- **Phones:** the banner is one or two lines above the tabs, with its link. The suspension page fills the surface.
 
 ## Starting points
 
@@ -235,10 +297,13 @@ The stills in the designs are frames from Runway's own Aleph 2.0 demo, used as p
 ## Accessibility and motion
 
 - No action depends on hover. On touch layouts, controls that desktop reveals on hover are always visible, pressed states replace hover, and targets are at least 44 px.
-- With reduced motion, results don't autoplay, the spinner is replaced by text and a still bar, and drawers and dialogs appear without sliding.
-- State is given in words as well as color. Progress is announced politely, and errors move focus to the message.
+- With reduced motion, results don't autoplay, the spinner is replaced by text and a still bar, drawers and dialogs appear without sliding, and copy buttons change at once.
+- Otherwise, a copy button's old label shrinks and fades as the new one takes its place (`popLayout`, a 0.22 second spring).
+- State is given in words as well as color.
+- Focus moves only because of something the person just did. Pressing Run with a problem moves it to the first invalid field. A run that finishes or fails later is announced and never moves focus.
 - Dialogs trap focus and return it to the button that opened them. Escape closes them, except while a payment is processing.
 - Compared results share one play control, and each has its own mute.
+- At 320 px wide, the balance moves into the menu and nothing scrolls sideways.
 
 ## Localization
 
@@ -255,6 +320,8 @@ Launch languages follow the platform: English, Japanese, Korean, French and Braz
 | Video | Muted preview of up to 6 seconds, with the image as a fallback | None |
 | Indexing | `noindex` for link-only pages. Listed pages use `VideoObject` or `ImageObject` | Always `noindex` |
 | Removed or expired | General Runway Dev image. The page returns 410. Previews cached by other services may remain | The same |
+
+Preview images for shared creations come from `createShareHandler` in the card art system, at `/og/share/{id}`. Anything private, off, removed or under review gets a neutral image. It never shows the prompt, and shows the creator's name only if they chose to.
 
 ## Measurement
 
