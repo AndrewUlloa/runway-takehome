@@ -194,6 +194,59 @@ Use the category only if the API provides one that can be shown. Otherwise drop 
 >
 > [Appeal this decision]
 
+### Appeal outcomes
+
+Tracked as G19 in the delivery plan. Two published facts shape the wording: a denied appeal means the plan is canceled with no refund, and access to the account and its assets is lost. Enterprise contracts have their own terms, so an Enterprise outcome should come from the account team with the contract's wording.
+
+| ID | Requirement | Basis |
+| --- | --- | --- |
+| E10 | The appeal form says what a denial means before the person submits. | Published, Proposed |
+| E11 | Say "upheld" and "reversed" only inside Runway. To the customer, say "The suspension stays in place" and "Your account is restored". | Proposed |
+| E12 | A denial gives the reason, the consequences and any further options. For EU users, that includes [the ways to challenge it](https://www.springlex.eu/en/packages/dsa/dsa-regulation/article-17/). | Law, Lawyer |
+| E13 | Don't promise refunds, credits or a data export in either outcome. Runway publishes none for these cases. Show those lines only if they are true for the account. | Published |
+| E14 | A reversal lists what is back on and what still needs action. Autobilling stays off until the person turns it on again. | Proposed |
+| E15 | For severe harm, use the denial email without the reason line or any detail. | Proposed |
+
+**Suspension stays, console**
+
+> **The suspension stays in place**
+> We reviewed your appeal and confirmed that {organization} broke the Usage Policy on {category}. Your plan is canceled, and fees already paid aren't refunded. You will lose access to this account and its assets {on date}.
+> [Read the decision] [See your options]
+
+**Suspension stays, email**
+
+> Subject: Decision on your appeal for {organization}
+>
+> We reviewed your appeal of the suspension on {date}. The suspension stays in place.
+>
+> **Why:** {reason, naming the rule}. This appeal was reviewed {by a person / by automated systems}.
+>
+> **What happens now:** Your plan is canceled, and fees already paid aren't refunded. You will lose access to the account and its assets {on date}. API keys no longer work.
+>
+> **Your options:** {further options for the person's location}
+>
+> [Read the decision]
+
+**Account restored, console**
+
+> **Your account is restored**
+> We reviewed your appeal and lifted the suspension on {organization}. The playground and API are back on. Autobilling is off until you turn it on again.
+> [Review API keys] [Turn on autobilling]
+
+**Account restored, email**
+
+> Subject: {organization} is restored
+>
+> We reviewed your appeal and lifted the suspension from {date}. We're sorry for the disruption.
+>
+> **Back on:** API requests and the playground.
+> **Check these:** Autobilling is off until you turn it on again. Requests made during the suspension weren't run, so send them again if you still need them.
+> {Credits line, only if credits were returned: We returned {n} credits.}
+>
+> [Open {project}]
+
+Before use, Runway would need to confirm whether access ends on a set date, whether keys resume after a reversal, and who reviews appeals. If no date is given, drop "{on date}". If keys don't resume, replace the "Back on" line with a step to create new ones.
+
 ## 5. Free credits, gifts and rewards
 
 Covers P6, P7, PLY-5, PLY-8 and G10.
