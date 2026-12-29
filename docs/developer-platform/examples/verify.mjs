@@ -1,7 +1,9 @@
 // Runs every sample in this folder against a local stand-in for the API and checks what it sends.
+// Samples that wait for a result also run a second time against a task that fails.
 // It never contacts Runway and spends no credits.
 //
 // Setup, in an empty folder outside this repository:
+//   npm init -y && npm pkg set type=module
 //   npm install @runwayml/sdk @runwayml/cli typescript @types/node
 //   python3 -m venv venv && venv/bin/pip install runwayml pyright
 // Run: node verify.mjs <that folder>
@@ -59,6 +61,7 @@ for (const file of readdirSync(here).filter((f) => f.endsWith(".md"))) {
 }
 
 const TASK = "17f20503-6c24-4c16-946b-35dbbce2af2f";
+const FAILURE = "SAFETY.INPUT.TEXT";
 const seenIds = new Set(samples.map((s) => s.id));
 
 // The command line tool builds its flags from this list, so describe only the request under test.
@@ -94,7 +97,7 @@ function catalog(id) {
   return { schemaVersion: 1, models, ungroupedEntries: [] };
 }
 
-function reply(id, request, polls, lang) {
+function reply(id, request, polls, lang, fails) {
   if (request.path === "/output.mp4") return {};
   if (lang === "sh" && request.path === "/v1/model_catalog") return catalog(id);
   if (request.path === "/upload") return {};
@@ -106,7 +109,17 @@ function reply(id, request, polls, lang) {
     };
   }
   if (/^\/v1\/(tasks|workflow_invocations)\//.test(request.path)) {
-    const done = id !== "poll" || polls > 1;
+    // The first check of the wait sample gets a 503, the second is still queued.
+    const done = id !== "poll" || polls > 2;
+    if (fails) {
+      return {
+        id: TASK,
+        createdAt: "2026-12-29T00:00:00Z",
+        status: "FAILED",
+        failure: "The task failed.",
+        failureCode: FAILURE,
+      };
+    }
     return {
       id: TASK,
       createdAt: "2026-12-29T00:00:00Z",
@@ -138,7 +151,7 @@ function problems(id, requests, lang) {
   }
   if (id === "poll") {
     const polls = api.filter((r) => r.path.startsWith("/v1/tasks/"));
-    if (polls.length !== 2) found.push(`polled ${polls.length} times`);
+    if (polls.length !== 3) found.push(`polled ${polls.length} times`);
     return found;
   }
   if (id === "upload") {
@@ -171,7 +184,7 @@ function problems(id, requests, lang) {
   return found;
 }
 
-async function check({ id, lang, code }, index) {
+async function check({ id, lang, code, fails }, index) {
   const [name, command, args] = runners[lang];
   const cwd = join(work, `${index}-${id}-${lang}`);
   mkdirSync(cwd);
@@ -193,7 +206,14 @@ async function check({ id, lang, code }, index) {
     ).length;
     if (req.method === "DELETE") return res.writeHead(204).end();
     res.setHeader("Content-Type", "application/json");
-    return res.end(JSON.stringify(reply(id, request, polls, lang)));
+    if (
+      id === "poll" &&
+      !fails &&
+      polls === 1 &&
+      request.path.includes("/tasks/")
+    )
+      return res.writeHead(503).end('{"error":"busy"}');
+    return res.end(JSON.stringify(reply(id, request, polls, lang, fails)));
   });
   await new Promise((done) => server.listen(0, "127.0.0.1", done));
   const base = `http://127.0.0.1:${server.address().port}`;
@@ -216,8 +236,12 @@ async function check({ id, lang, code }, index) {
         RUNWAYML_BASE_URL: base,
       },
     });
-    return problems(id, requests, lang);
+    return fails ? ["hid a failed task"] : problems(id, requests, lang);
   } catch (error) {
+    if (fails) {
+      const said = `${error.stdout}${error.stderr}`;
+      return said.includes(FAILURE) ? [] : ["did not say why the task failed"];
+    }
     return [String(error.stderr || error.message).slice(-600)];
   } finally {
     server.closeAllConnections();
@@ -233,7 +257,20 @@ for (const id of operations.keys()) {
   }
 }
 
-const queue = samples.map((sample, index) => ({ sample, index }));
+const waits = ({ id, lang }) => {
+  if (id === "poll") return true;
+  const kind = operations.get(id)?.kind;
+  const helper = ["python", "ts", "js", "sh"].includes(lang);
+  return helper && (kind === "task" || kind === "workflow");
+};
+const failures = samples
+  .filter(waits)
+  .map((sample) => ({ ...sample, fails: true }));
+
+const queue = [...samples, ...failures].map((sample, index) => ({
+  sample,
+  index,
+}));
 const counts = {};
 const worker = async () => {
   for (let job = queue.shift(); job; job = queue.shift()) {
@@ -243,7 +280,9 @@ const worker = async () => {
     counts[sample.lang][found.length ? "failed" : "passed"] += 1;
     if (found.length) {
       failed += 1;
-      console.error(`${sample.id} (${sample.lang}): ${found.join("; ")}`);
+      console.error(
+        `${sample.id} (${sample.lang}${sample.fails ? ", failed task" : ""}): ${found.join("; ")}`,
+      );
     }
   }
 };
@@ -299,4 +338,6 @@ if (failed) {
   process.exit(1);
 }
 rmSync(work, { recursive: true });
-console.log(`All ${samples.length} samples passed.`);
+console.log(
+  `All ${samples.length} samples passed, and ${failures.length} reported a failed task correctly.`,
+);

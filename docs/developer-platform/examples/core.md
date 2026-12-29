@@ -1,6 +1,6 @@
 # Core: wait, upload and handle errors
 
-These three samples support every other page. Set `RUNWAYML_API_SECRET` first.
+These three samples support every other page. Set `RUNWAYML_API_SECRET` first. For the TypeScript and JavaScript samples, run `npm install @runwayml/sdk` and `npm pkg set type=module` in your project.
 
 Runway publishes official SDKs for Python and Node.js, and an official command line tool (`npm install -g @runwayml/cli`, or `brew install runwayml/tap/runway`). Go, Java, PHP and Ruby have no official SDK, so those samples are plain HTTP and use only the standard library (PHP also needs its cURL extension).
 
@@ -12,7 +12,7 @@ Every HTTP request needs two headers: `Authorization: Bearer <key>` and `X-Runwa
 
 `GET /v1/tasks/{id}`
 
-`PENDING`, `RUNNING` and `THROTTLED` mean keep waiting. `THROTTLED` is a queue, not an error. `SUCCEEDED` has the `output` links, which expire, so download the files. `FAILED` and `CANCELLED` are final. The samples wait five seconds plus a random part of a second between checks.
+`PENDING`, `RUNNING` and `THROTTLED` mean keep waiting. `THROTTLED` is a queue, not an error. `SUCCEEDED` has the `output` links, which expire, so download the files. `FAILED` and `CANCELLED` are final. The samples wait about five seconds between checks, with some random variation. A brief outage does not stop the task, so they keep checking after a 429, 502, 503 or 504. If the task fails, they print the reason and exit with an error.
 
 #### Command line (official CLI)
 
@@ -37,7 +37,7 @@ try:
     if task.status == "SUCCEEDED":
         print(task.output)
 except TaskFailedError as error:
-    print("Task failed:", error.task_details)
+    raise SystemExit(f"Task failed: {error.task_details}")
 ```
 
 #### TypeScript and JavaScript (official SDK)
@@ -60,6 +60,7 @@ try {
 } catch (error) {
   if (!(error instanceof TaskFailedError)) throw error;
   console.error("Task failed:", error.taskDetails);
+  process.exitCode = 1;
 }
 ```
 
@@ -69,12 +70,20 @@ try {
 TASK_ID="YOUR_ID"
 
 while true; do
-  TASK=$(curl --silent --fail-with-body "https://api.dev.runwayml.com/v1/tasks/$TASK_ID" \
+  RESPONSE=$(curl --silent --show-error --write-out '\n%{http_code}' \
+    "https://api.dev.runwayml.com/v1/tasks/$TASK_ID" \
     -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
-    -H "X-Runway-Version: 2024-11-06") || { echo "$TASK" >&2; exit 1; }
-  case "$(echo "$TASK" | jq -r .status)" in
-    SUCCEEDED) echo "$TASK" | jq -r '.output[]'; break ;;
-    FAILED | CANCELLED) echo "$TASK" >&2; exit 1 ;;
+    -H "X-Runway-Version: 2024-11-06") || exit 1
+  CODE=${RESPONSE##*$'\n'}
+  TASK=${RESPONSE%$'\n'*}
+  case "$CODE" in
+    200)
+      case "$(echo "$TASK" | jq -r .status)" in
+        SUCCEEDED) echo "$TASK" | jq -r '.output[]'; break ;;
+        FAILED | CANCELLED) echo "$TASK" >&2; exit 1 ;;
+      esac ;;
+    429 | 502 | 503 | 504) ;; # Busy. Check again.
+    *) echo "$TASK" >&2; exit 1 ;;
   esac
   sleep "5.$((RANDOM % 10))"
 done
@@ -95,9 +104,10 @@ import (
 )
 
 type Task struct {
-	Status  string   `json:"status"`
-	Output  []string `json:"output"`
-	Failure string   `json:"failure"`
+	Status      string   `json:"status"`
+	Output      []string `json:"output"`
+	Failure     string   `json:"failure"`
+	FailureCode string   `json:"failureCode"`
 }
 
 func getTask(id string) (Task, error) {
@@ -114,7 +124,11 @@ func getTask(id string) (Task, error) {
 		return task, err
 	}
 	defer res.Body.Close()
-	if res.StatusCode >= 400 {
+	switch res.StatusCode {
+	case 200:
+	case 429, 502, 503, 504:
+		return task, nil // Busy. Check again.
+	default:
 		return task, fmt.Errorf("get task: %s", res.Status)
 	}
 	err = json.NewDecoder(res.Body).Decode(&task)
@@ -132,7 +146,7 @@ func main() {
 			fmt.Println(task.Output)
 			return
 		case "FAILED", "CANCELLED":
-			panic(task.Status + " " + task.Failure)
+			panic(task.Status + " " + task.FailureCode + ": " + task.Failure)
 		}
 		time.Sleep(5*time.Second + time.Duration(rand.Intn(1000))*time.Millisecond)
 	}
@@ -146,6 +160,7 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -164,6 +179,10 @@ public class Main {
     while (true) {
       HttpResponse<String> response =
           client.send(request, HttpResponse.BodyHandlers.ofString());
+      if (List.of(429, 502, 503, 504).contains(response.statusCode())) {
+        Thread.sleep(5000 + (long) (Math.random() * 1000)); // Busy. Check again.
+        continue;
+      }
       if (response.statusCode() >= 400) {
         throw new RuntimeException(response.statusCode() + ": " + response.body());
       }
@@ -188,7 +207,7 @@ public class Main {
 ```php
 <?php
 
-function getTask(string $id): array
+function getTask(string $id): ?array
 {
     $request = curl_init("https://api.dev.runwayml.com/v1/tasks/$id");
     curl_setopt_array($request, [
@@ -200,6 +219,9 @@ function getTask(string $id): array
     ]);
     $response = curl_exec($request);
     $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if (in_array($status, [429, 502, 503, 504], true)) {
+        return null; // Busy. Check again.
+    }
     if ($response === false || $status >= 400) {
         throw new RuntimeException("$status: " . ($response ?: curl_error($request)));
     }
@@ -208,11 +230,12 @@ function getTask(string $id): array
 
 while (true) {
     $task = getTask("YOUR_ID");
-    if ($task["status"] === "SUCCEEDED") {
+    $status = $task["status"] ?? null;
+    if ($status === "SUCCEEDED") {
         print_r($task["output"]);
         break;
     }
-    if (in_array($task["status"], ["FAILED", "CANCELLED"], true)) {
+    if (in_array($status, ["FAILED", "CANCELLED"], true)) {
         throw new RuntimeException(json_encode($task));
     }
     usleep(5_000_000 + random_int(0, 1_000_000));
@@ -232,6 +255,7 @@ def get_task(id)
     "X-Runway-Version" => "2024-11-06"
   }
   response = Net::HTTP.get_response(uri, headers)
+  return {} if %w[429 502 503 504].include?(response.code) # Busy. Check again.
   raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
 
   JSON.parse(response.body)
@@ -450,9 +474,10 @@ Java has no multipart support in its standard library, so there is no Java uploa
 | --- | --- | --- |
 | 400 | A field is wrong. Read `error` in the response | No |
 | 401 | The key is missing or not valid | No |
+| 402 (Proposed) | The credit balance is empty or a spending cap was reached. Runway does not document what it returns today | No. Add credits or raise the cap |
 | 404 | The item does not exist or is not yours | No |
 | 405 | Wrong HTTP method for this path | No |
-| 429 | Too many requests, or a limit was reached | Yes |
+| 429 | Too many requests, or the daily generation limit was reached | Yes, but a daily limit clears over 24 hours |
 | 502, 503, 504 | Runway is overloaded | Yes |
 
 Retry with increasing waits and add up to 50% at random. The SDKs retry on their own, twice by default. A generation that fails moderation is not an HTTP error: the create call succeeds and the task later becomes `FAILED`.

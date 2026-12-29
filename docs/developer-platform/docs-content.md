@@ -5,7 +5,7 @@ Checked 29 December 2026. **Live** means Runway's public site or packages show i
 ## Decisions
 
 1. **Launch in five languages:** English, Japanese, Korean, French and Brazilian Portuguese. runway.com is already published in these. The app, Help Center and developer docs are English only.
-2. **Every API operation gets samples in eight languages.** Generation and task operations also get Runway's official command line tool. Python, TypeScript and JavaScript use the official SDKs. cURL, Go, Java, PHP and Ruby are plain HTTP and say so, because Runway has no official SDK for them.
+2. **Every API operation gets samples in eight languages, with two exceptions.** Transform audio is not in either SDK yet, and file upload has no Java sample. Generation and task operations also get Runway's official command line tool. Python, TypeScript and JavaScript use the official SDKs. cURL, Go, Java, PHP and Ruby are plain HTTP and say so, because Runway has no official SDK for them.
 3. **Samples are generated and tested, never pasted.** One list of operations produces every sample.
 4. **Start from Runway's real text.** All 63 current pages are extracted word for word and mapped to the new groups. See [Current content](#current-content).
 5. **Beat the current AI support rather than rebuild it.** Runway already has llms.txt, Markdown pages and a copy button. The gaps are freshness dates, related links, page-address Markdown and measurement.
@@ -38,9 +38,9 @@ What a developer would trip over, and what the docs should do about it:
 | No page says what the API returns when the credit balance is empty | Ask Runway, then document it. We propose `402`, because both SDKs retry `429` on their own. Use `402` for spending caps too |
 | A key is not enough. The first call fails until the project has credits, and the minimum purchase is $10 | Put "Add credits" before the first call in every quickstart, with the $10 stated |
 | Models released after 8 December (for example `kling_4_5`, `seedance2_6`, `nano_banana_3`) are in the docs but not in the SDK types | Show the first SDK version that supports each model. Until then, show the HTTP sample first |
-| Workflow runs use a different status address from tasks, and neither SDK has a working wait helper for them | The workflow samples poll by hand and say why |
+| Workflow runs use a different status address from tasks. The SDK wait helper is on reading the run, not on starting it | The workflow samples start the run, then wait with `workflow_invocations.retrieve(id)` |
 | Allowed ratios and durations change with the model | Each model page lists its own values. Never share one table |
-| A moderated generation returns success first and fails later | Explain it beside every generation sample |
+| A moderated generation returns success first and fails later, and can still use credits | Say so on every generation page. SDK samples print the failure code |
 | The SDK page is out of date. It says Python 3.8 (now 3.9), a ten minute wait limit (now 30), and `CANCELED` (the types say `CANCELLED`) | Generate these facts from the packages |
 
 ### Who offers which SDKs
@@ -75,7 +75,7 @@ Every current address keeps working. Ten pages have no link from any other page'
 
 [operations.mjs](examples/operations.mjs) is the source. [generate.mjs](examples/generate.mjs) writes the pages. [verify.mjs](examples/verify.mjs) runs each sample against a local stand-in for the API and compares the method, address, headers and body with the source. It also type-checks the Python and TypeScript samples against the official SDKs.
 
-All 590 samples pass, and every request body was checked against Runway's OpenAPI file. The only differences are the `YOUR_ID` placeholders, where the API expects a real ID. **The samples have not been run against the live API**, which needs a key and spends credits. That is the check to do before publishing.
+All 590 samples pass. The 120 that wait for a result also run against a task that fails, and they exit with an error and the reason. Every request body was also checked against Runway's OpenAPI file. The only differences are the `YOUR_ID` placeholders, where the API expects a real ID. **The samples have not been run against the live API**, which needs a key and spends credits. That is the check to do before publishing.
 
 Rules for the site:
 
