@@ -10,7 +10,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 | Delivery plan | `e9409e7`, rechecked at `42c9200` |
 | Console spec | `fd37f3c`, rechecked at `266d6e4` |
 | Playground spec | `fd0bdb3`, rechecked at `0f4b7e4` |
-| Emails, all in English, with numbers compared in the other four languages | `74f1ae7`, rechecked at `b1db126` |
+| Emails, all in English, with numbers compared in the other four languages | `74f1ae7`, rechecked at `c92ac0f` |
 | Content plan and code samples | `a3043c6`, rechecked at `431dab6` |
 | Legal requirements | `9449efc`, rechecked at `ef9057c` |
 
@@ -242,13 +242,11 @@ The member and admin-request states are in R3, so they don't count against R1. S
 
 ### Emails
 
-**All 41 flows pass at `b1db126`, December 29, 2026.** There are now 121 emails, and nine have a second version for Developers who opted in. I built them from source, read every change and new email in English, and compared the numbers and links in the other four languages, which match. Every HTML file carries the concept label.
+**All 41 flows pass at `c92ac0f`, December 29, 2026.** There are now 122 emails, and nine have a second version for Developers who opted in. I built them from source, read every change and new email in English, and compared the numbers and links in the other four languages, which match. Every HTML file carries the concept label.
 
-| Finding | Status at `b1db126` |
+| Finding | Status at `c92ac0f` |
 | --- | --- |
-| M1 to M22 | Closed |
-| M23 | New, minor. KEY-4c and KEY-4d are R1 and say "rotate or disable". Delivery hides Rotate until R2 (T18). In R1, say to create a replacement, then disable this key |
-| M24 | New, minor. ACC-4e covers a price change but doesn't say that calls made before anyone accepts use the old prices, as product decided at `43ffdad` |
+| M1 to M24 | Closed |
 
 A pass covers the wording. The screens that the new emails open still have to be drawn and reviewed with their flows.
 
