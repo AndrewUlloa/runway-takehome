@@ -298,7 +298,7 @@ Checked all 105 emails and nine opted-in versions: 1,368 renders at 390 and 640 
 
 | Emails | 390 | 640 | Open findings |
 | --- | --- | --- | --- |
-| 19 emails: ACC-1c, ACC-4a, ACC-4b, ACC-4c, ACC-4d, ACC-6c, DOC-4, ENT-3b, ENT-3c, ENT-3d, PLY-7b, PLY-9c, POL-2d, POL-3d, POL-3e, POL-3f, POL-3i, POL-3l, POL-3m | **Waiting** | **Waiting** | V11: a legal, contract or address fact in braces that only Runway can supply |
+| 20 emails: ACC-1c, ACC-4a, ACC-4b, ACC-4c, ACC-4d, ACC-6c, DOC-4, ENT-3b, ENT-3c, ENT-3d, ENT-5c, PLY-7b, PLY-9c, POL-2d, POL-3d, POL-3e, POL-3f, POL-3i, POL-3l, POL-3m | **Waiting** | **Waiting** | V11: a legal, contract or address fact in braces that only Runway can supply |
 | The other emails | Pass | Pass | None |
 
 Findings 1, 2 and 4 below are fixed, and so is every sample that didn't need a Runway fact. No sideways scroll, clipped text, half pixels or three-line titles.
