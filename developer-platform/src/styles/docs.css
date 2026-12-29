@@ -218,6 +218,8 @@ a.nav-item {
 }
 
 .footer-actions {
+  /* Lines up the first button's words with the text above it. */
+  margin-inline-start: -13px;
   display: flex;
   align-items: center;
   gap: var(--space-8);
@@ -606,6 +608,10 @@ html:has(.menu-panel:popover-open) {
   gap: var(--space-4) var(--space-12);
   padding: var(--space-8) var(--space-8) var(--space-8) var(--space-16);
   font-size: var(--text-secondary);
+}
+
+.result-foot [data-slot="button"] {
+  margin-inline-start: -13px;
 }
 
 .result img {

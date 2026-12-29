@@ -8,6 +8,10 @@ import { type CreditSource, type Run, readTask } from "./task";
 export const STORAGE_KEY = "runway-dev-concept";
 /** The accepted version is stored so a wording change can ask again. */
 export const TERMS_VERSION = "draft-1";
+/** The person and project every sample screen uses. */
+export const SAMPLE_EMAIL = "maya@northlight.example";
+export const SAMPLE_PROJECT = "Storyboard app";
+
 /** A one-time trial. The amount is a proposal from the product plan. */
 export const TRIAL_CREDITS = 100;
 

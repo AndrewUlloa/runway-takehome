@@ -32,6 +32,8 @@ interface Props {
   copyValue?: string;
   /** Breaks long values onto new lines, so all of a key is visible. */
   wrap?: boolean;
+  /** Puts focus on the copy button when its dialog opens. */
+  autofocusCopy?: boolean;
   onCopied?: () => void;
   onFailed?: () => void;
 }
@@ -45,6 +47,7 @@ export function CodeBlock({
   copyText,
   copyValue = code,
   wrap,
+  autofocusCopy,
   onCopied,
   onFailed,
 }: Props) {
@@ -53,6 +56,7 @@ export function CodeBlock({
       <div className="code-bar">
         <span className="code-title">{title}</span>
         <CopyButton
+          autofocus={autofocusCopy}
           label={copyLabel}
           onCopied={onCopied}
           onFailed={onFailed}

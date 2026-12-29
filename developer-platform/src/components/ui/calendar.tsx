@@ -8,11 +8,11 @@ import { buttonVariants } from "./button-variants";
 const dayVariants = cva("p-0 text-center", {
   variants: {
     state: {
-      today: "underline underline-offset-4",
+      today: "[&>button]:underline [&>button]:underline-offset-4",
       selected:
         "[&>button]:bg-action-primary [&>button]:font-medium [&>button]:text-text-on-accent",
       disabled:
-        "text-text-tertiary line-through [&>button]:cursor-not-allowed [&>button]:hover:bg-transparent",
+        "text-text-tertiary [&>button]:line-through [&>button]:cursor-not-allowed [&>button]:hover:bg-transparent",
       outside: "invisible",
     },
   },

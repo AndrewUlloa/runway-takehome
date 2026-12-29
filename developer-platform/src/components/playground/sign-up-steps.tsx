@@ -1,12 +1,10 @@
-import { TRIAL_CREDITS } from "../../sim/store";
+import { SAMPLE_EMAIL, SAMPLE_PROJECT, TRIAL_CREDITS } from "../../sim/store";
 import { updateDemo } from "../../sim/use-demo";
 import { Button } from "../ui/button";
 import type { DialogStep } from "../ui/dialog";
 import { Input } from "../ui/field";
 
 export type SignUpStep = "sign-up" | "code-sent";
-
-const EMAIL = "alex@example.com";
 
 interface Options {
   go: (step: SignUpStep) => void;
@@ -19,7 +17,7 @@ export function signUpSteps({
   onDone,
 }: Options): Record<SignUpStep, () => DialogStep> {
   const finish = () => {
-    updateDemo((state) => ({ ...state, account: { project: "My first app" } }));
+    updateDemo((state) => ({ ...state, account: { project: SAMPLE_PROJECT } }));
     onDone();
   };
   return {
@@ -48,13 +46,13 @@ export function signUpSteps({
           label="Email"
           readOnly
           type="email"
-          value={EMAIL}
+          value={SAMPLE_EMAIL}
         />
       ),
     }),
     "code-sent": () => ({
       title: "Check your email",
-      description: `We sent an 8-digit code to ${EMAIL}. It works for 10 minutes.`,
+      description: `We sent an 8-digit code to ${SAMPLE_EMAIL}. It works for 10 minutes.`,
       actions: (
         <>
           <Button onClick={() => go("sign-up")} size="lg" variant="secondary">

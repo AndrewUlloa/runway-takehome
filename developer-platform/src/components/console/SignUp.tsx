@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { ROUTES } from "../../docs/links";
+import { SAMPLE_EMAIL, SAMPLE_PROJECT } from "../../sim/store";
 import { updateDemo } from "../../sim/use-demo";
 import { PolicyLink } from "../terms";
 import { Alert } from "../ui/alert";
@@ -7,7 +8,7 @@ import { Button } from "../ui/button";
 import { Hint, Input } from "../ui/field";
 
 const SAMPLE = {
-  email: "alex@example.com",
+  email: SAMPLE_EMAIL,
   password: "sample-password",
   code: "4826 1903",
 };
@@ -18,7 +19,7 @@ type Step = "account" | "email" | "project";
 export function SignUp() {
   const [step, setStep] = useState<Step>("account");
   const [resent, setResent] = useState(false);
-  const [project, setProject] = useState("My first app");
+  const [project, setProject] = useState(SAMPLE_PROJECT);
   const [error, setError] = useState("");
   const [unsaved, setUnsaved] = useState(false);
   const heading = useRef<HTMLHeadingElement>(null);
