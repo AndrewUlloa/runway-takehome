@@ -253,7 +253,7 @@ Notes that do not block:
 
 - Docs home at 1440 and Releases at 390 end on a half pixel, because the 16:9 card pictures sit in a flexible column. Accepted, because the browser does the same.
 - Docs home and the model list have a line under "Was this page helpful?" with nothing below it. The line can go.
-- Gen-4 Aleph retires on 30 July 2026 in the docs and on 31 March 2027 in emails INT-2a to INT-2c. Runway's own changelog says it is already gone, so the emails need another model.
+- Gen-4 Aleph retires on 30 July 2026 in the docs and on 31 March 2027 in emails INT-2a to INT-2c. Runway's own changelog says it is already gone, so the emails now use "Example Model 1" and "Example Model 2".
 
 ### DOC-1 re-check, 29 December 2026
 
@@ -388,16 +388,12 @@ Measured all 131 English files and their translations, opted-in versions include
 
 | Emails | 390 | 640 | Open findings |
 | --- | --- | --- | --- |
-| PLY-7c | **Fail** | Pass | V12: the title breaks inside "counter-notice", leaving "notice" alone on the second line. Keep the word whole |
+| PLY-7c | Pass | Pass | None. The title broke inside "counter-notice", and is now fixed |
 | The other changed and new emails | Pass | Pass | None |
 
 Facts only Runway can supply now show an example in braces, starting "Example:". That is accepted for a concept, and every one is listed in `emails.md`. No sideways scroll, clipped text, half pixels or three-line titles, and every type pair, color and button matches the earlier pass. "Storefront" is gone.
 
-Notes that do not block, all at 390:
-
-- PLY-7c in Japanese splits "10～14営業日" after the wave dash.
-- POL-3m in Japanese splits "Priya Nair" across two lines.
-- KEY-4d in Korean splits "Production web" across two lines.
+**After the fixes:** measured all 132 files in five languages again, 1,584 renders, with nothing cut off and no sideways scroll. The new DOC-4b and the three INT-2 emails were viewed in every language at 390 and in English at 640, and pass. "counter-notice", dates in Japanese, people's names and project names stay on one line. One note does not block: the row label "Catalog tests" in USE-4 breaks over two lines in French at 390 and in Japanese at both sizes.
 
 ### Emails re-check, 29 December 2026
 
