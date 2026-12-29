@@ -4,7 +4,7 @@
 import type { ApiKey } from "./keys";
 import { type CreditSource, type Run, readTask } from "./task";
 
-const STORAGE_KEY = "runway-dev-concept";
+export const STORAGE_KEY = "runway-dev-concept";
 /** The accepted version is stored so a wording change can ask again. */
 export const TERMS_VERSION = "draft-1";
 /** A one-time trial. The amount is a proposal from the product plan. */
@@ -14,6 +14,8 @@ export const TRIAL_CREDITS = 100;
 export const MINIMUM_PURCHASE_CREDITS = 1000;
 
 export interface DemoState {
+  /** The sample account, once the sign-up steps are done. */
+  account: { project: string } | null;
   keys: ApiKey[];
   runs: Run[];
   purchasedCredits: number;
@@ -21,6 +23,7 @@ export interface DemoState {
 }
 
 export const emptyState = (): DemoState => ({
+  account: null,
   keys: [],
   runs: [],
   purchasedCredits: 0,
@@ -38,7 +41,7 @@ export function loadState(storage: Store): DemoState {
       Array.isArray(saved.runs) &&
       typeof saved.purchasedCredits === "number" &&
       "termsAccepted" in saved
-      ? saved
+      ? { ...emptyState(), ...saved }
       : emptyState();
   } catch {
     return emptyState();
@@ -57,6 +60,21 @@ export function saveState(storage: Store, state: DemoState): boolean {
 
 export const needsTerms = (state: DemoState) =>
   state.termsAccepted?.version !== TERMS_VERSION;
+
+export interface Limit {
+  tier: number;
+  /** Dollars a month, from Runway's published tiers. */
+  cap: number;
+  /** Dollars left under that cap. */
+  left: number;
+}
+
+/** Buying $50 in total moves an account from Tier 1 to Tier 2. */
+export function purchaseLimit({ purchasedCredits }: DemoState): Limit {
+  const spent = purchasedCredits / 100;
+  const [tier, cap] = spent >= 50 ? [2, 500] : [1, 100];
+  return { tier, cap, left: Math.max(0, cap - spent) };
+}
 
 /** What is left to spend. Credits held by open runs are already taken off. */
 export function balance(state: DemoState, now = Date.now()) {

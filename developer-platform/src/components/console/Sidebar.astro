@@ -1,0 +1,72 @@
+---
+import {
+  Activity,
+  ChartColumn,
+  CreditCard,
+  Gauge,
+  House,
+  KeyRound,
+  List,
+  Settings,
+  Shield,
+  Waypoints,
+  Webhook,
+} from "lucide-react";
+import { ROUTES } from "../../docs/links";
+
+// Items without an href belong to the full console, so they are plain text.
+const GROUPS = [
+  {
+    label: "Project",
+    items: [
+      { label: "Home", Icon: House },
+      { label: "API keys", Icon: KeyRound, href: ROUTES.keys },
+      { label: "Usage", Icon: ChartColumn },
+      { label: "Performance", Icon: Activity },
+      { label: "Requests", Icon: List },
+      { label: "Webhooks", Icon: Webhook },
+      { label: "Model Routers", Icon: Waypoints },
+      { label: "Project settings", Icon: Settings },
+    ],
+  },
+  {
+    label: "Account",
+    items: [
+      { label: "Billing", Icon: CreditCard, href: ROUTES.credits },
+      { label: "Limits", Icon: Gauge },
+      { label: "Policy", Icon: Shield },
+    ],
+  },
+];
+
+const path = Astro.url.pathname.replace(/\.html$|\/$/g, "");
+---
+
+{
+  GROUPS.map(({ label, items }) => (
+    <div class="nav-group">
+      <p class="nav-heading">{label}</p>
+      <ul>
+        {items.map(({ label, Icon, href }) => {
+          const Tag = href ? "a" : "span";
+          return (
+            <li>
+              <Tag
+                class="nav-item"
+                href={href}
+                aria-current={href === path ? "page" : undefined}
+              >
+                <Icon aria-hidden size={16} strokeWidth={1.5} />
+                <span class="nav-label">{label}</span>
+              </Tag>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  ))
+}
+<div class="nav-item person">
+  <span class="avatar" aria-hidden="true">AK</span>
+  <span class="nav-label">Alex Kim</span>
+</div>

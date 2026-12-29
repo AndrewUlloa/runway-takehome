@@ -405,6 +405,7 @@
   --space-4: 4px;
   --space-6: 6px;
   --space-8: 8px;
+  --space-10: 10px;
   --space-12: 12px;
   --space-16: 16px;
   --space-20: 20px;
@@ -413,6 +414,15 @@
   --space-40: 40px;
   --space-48: 48px;
   --space-64: 64px;
+  --space-gutter: clamp(1rem, 0.75rem + 1.0417vw, 1.5rem);
+  --space-gutter-half: clamp(0.5rem, 0.375rem + 0.5208vw, 0.75rem);
+  --space-page-block: clamp(1.5rem, 0.75rem + 3.125vw, 3rem);
+  --space-section-gap: clamp(2rem, 1.75rem + 1.0417vw, 2.5rem);
+  --space-stack-gap: clamp(0.75rem, 0.625rem + 0.5208vw, 1rem);
+  --space-column-gap: clamp(2rem, 1rem + 4.1667vw, 4rem);
+  --space-panel-padding: clamp(1rem, 0.875rem + 0.5208vw, 1.25rem);
+  --text-page-title: clamp(2rem, 1.875rem + 0.5208vw, 2.25rem);
+  --text-page-title--line-height: clamp(2.5rem, 2.375rem + 0.5208vw, 2.75rem);
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 8px;
@@ -450,16 +460,16 @@
 
 :lang(ja) {
   --font-sans:
-    "Geist Sans", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui,
-    sans-serif;
+    "Geist Sans", "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic",
+    system-ui, sans-serif;
   --tracking-heading: 0;
   --tracking-display: 0;
 }
 
 :lang(ko) {
   --font-sans:
-    "Geist Sans", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",
-    system-ui, sans-serif;
+    "Geist Sans", "Inter", "Noto Sans KR", "Apple SD Gothic Neo",
+    "Malgun Gothic", system-ui, sans-serif;
   --tracking-heading: 0;
   --tracking-display: 0;
 }

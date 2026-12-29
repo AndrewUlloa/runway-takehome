@@ -26,18 +26,48 @@ interface Props {
   language?: Language;
   title: ReactNode;
   copyLabel: string;
+  /** The visible label on the copy button. */
+  copyText?: string;
+  /** Copied in place of the code, when the code on screen is shortened. */
+  copyValue?: string;
+  /** Breaks long values onto new lines, so all of a key is visible. */
+  wrap?: boolean;
+  onCopied?: () => void;
+  onFailed?: () => void;
 }
 
 /** One command or file, without language tabs. */
-export function CodeBlock({ code, language = "cli", title, copyLabel }: Props) {
+export function CodeBlock({
+  code,
+  language = "cli",
+  title,
+  copyLabel,
+  copyText,
+  copyValue = code,
+  wrap,
+  onCopied,
+  onFailed,
+}: Props) {
   return (
     <div className="code">
       <div className="code-bar">
         <span className="code-title">{title}</span>
-        <CopyButton label={copyLabel} text={code} />
+        <CopyButton
+          label={copyLabel}
+          onCopied={onCopied}
+          onFailed={onFailed}
+          text={copyValue}
+        >
+          {copyText}
+        </CopyButton>
       </div>
-      {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region needs keyboard focus */}
-      <section aria-label={`${title} code`} className="code-panel" tabIndex={0}>
+      <section
+        aria-label={`${title} code`}
+        className="code-panel"
+        data-wrap={wrap}
+        // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region needs keyboard focus
+        tabIndex={0}
+      >
         <Code code={code} language={language} />
       </section>
     </div>

@@ -1,0 +1,102 @@
+---
+// The rounded frame that every page sits in. Leave the "sidebar" slot empty for
+// pages without navigation. The phone menu uses the "drawer" slot.
+
+import { Menu, X } from "lucide-react";
+import Lockup from "../assets/runway-dev.svg";
+import { ThemeSelect } from "../components/ThemeSelect";
+import { buttonVariants } from "../components/ui/button-variants";
+import { ROUTES } from "../docs/links";
+import { cn } from "../lib/utils";
+import Base from "./Base.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  /** What the sidebar and the phone menu are called. */
+  navLabel?: string;
+  /** Shows the sidebar as icons below 1024 px. */
+  rail?: boolean;
+}
+
+const { title, description, navLabel, rail } = Astro.props;
+const hasSidebar = Astro.slots.has("sidebar");
+const icon = { size: 20, strokeWidth: 1.5, "aria-hidden": true } as const;
+---
+
+<Base title={title} description={description} note={false}>
+  <slot name="head" slot="head" />
+  <div class="shell" data-plain={!hasSidebar || undefined} data-rail={rail || undefined}>
+    <header class="site-header">
+      <a class="brand" href={ROUTES.quickstart} aria-label="Runway Dev docs">
+        <Lockup aria-hidden="true" height={30} width={174} />
+      </a>
+      <slot name="header" />
+      {hasSidebar && (
+        <button class={cn(buttonVariants({ size: "icon" }), "menu-button", rail ? "lg:hidden" : "md:hidden")} data-slot="button" aria-label="Open menu" type="button">
+          <Menu {...icon} />
+        </button>
+      )}
+    </header>
+
+    {hasSidebar && <nav class="sidebar" aria-label={navLabel}><slot name="sidebar" /></nav>}
+
+    <div class="surface">
+      <div class="surface-edge" data-edge="top" aria-hidden="true"></div>
+      <main id="main" tabindex="-1"><slot /></main>
+      <div class="surface-edge" data-edge="bottom" aria-hidden="true"></div>
+    </div>
+
+    <footer class="site-footer">
+      <p>
+        Independent concept by Andrew Ulloa. Not affiliated with Runway. Accounts, payments, keys,
+        credits and generations are simulated.
+      </p>
+      <div class="footer-actions">
+        <button class={buttonVariants()} data-slot="button" id="start-over" type="button">Start the demo over</button>
+        <ThemeSelect client:load />
+      </div>
+    </footer>
+  </div>
+
+  {hasSidebar && (
+    <dialog class="drawer" aria-label="Menu">
+      <div class="drawer-bar">
+        <button class={buttonVariants({ size: "icon" })} data-slot="button" aria-label="Close menu" type="button">
+          <X {...icon} />
+        </button>
+      </div>
+      <slot name="drawer-actions" />
+      <nav aria-label={navLabel}><slot name="drawer" /></nav>
+    </dialog>
+  )}
+</Base>
+
+<script>
+  import { ROUTES } from "../docs/links";
+  import { STORAGE_KEY } from "../sim/store";
+
+  const drawer = document.querySelector<HTMLDialogElement>(".drawer");
+  const menuButton = document.querySelector<HTMLElement>(".menu-button");
+  menuButton?.addEventListener("click", () => drawer?.showModal());
+  drawer
+    ?.querySelector("button")
+    ?.addEventListener("click", () => drawer.close());
+  // A click on the backdrop lands on the dialog itself.
+  drawer?.addEventListener("click", (event) => {
+    if (event.target === drawer) drawer.close();
+  });
+  // The menu closes at the width where its button goes away.
+  addEventListener("resize", () => {
+    if (drawer?.open && !menuButton?.checkVisibility()) drawer.close();
+  });
+
+  document.querySelector("#start-over")?.addEventListener("click", () => {
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // Nothing was saved, so there is nothing to clear.
+    }
+    location.assign(ROUTES.quickstart);
+  });
+</script>

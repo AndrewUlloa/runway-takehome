@@ -1,0 +1,380 @@
+/* Sign-up and console pages. The frame itself is in docs.css. */
+
+.docs-link {
+  margin-inline-start: auto;
+}
+
+.auth {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-24);
+  width: min(100% - 2 * var(--space-gutter), var(--container-dialog));
+  min-height: 100%;
+  margin-inline: auto;
+  padding-block: var(--space-page-block);
+}
+
+/* The form fills the surface through the island around it. */
+main:has(.auth) {
+  display: grid;
+}
+
+.auth-head {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.auth h1,
+.console-head h1 {
+  margin: 0;
+  outline: none;
+  font-size: var(--text-heading-4);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-heading-4--line-height);
+  letter-spacing: var(--tracking-heading);
+}
+
+.auth p,
+.console-page p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.auth-head p,
+.console-head p,
+.empty p {
+  color: var(--color-text-secondary);
+}
+
+.stack,
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+.form {
+  gap: var(--space-16);
+}
+
+.auth .muted {
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border-strong);
+}
+
+.code-boxes,
+.code-boxes > span {
+  display: flex;
+  flex: 1;
+  gap: var(--space-6);
+}
+
+.code-boxes {
+  gap: var(--space-16);
+}
+
+.code-boxes > span > span {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  height: 48px;
+  border: 1px solid var(--color-control-border-accessible);
+  border-radius: var(--radius-lg);
+  background: var(--color-control-bg);
+  font-size: var(--text-heading-5);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Header and side navigation */
+
+.project {
+  overflow: hidden;
+  min-width: 0;
+  font-weight: var(--font-weight-medium);
+  text-overflow: ellipsis;
+}
+
+.console-actions {
+  display: flex;
+  gap: var(--space-8);
+  margin-inline-start: auto;
+}
+
+.console-actions [data-slot="button"] {
+  font-variant-numeric: tabular-nums;
+}
+
+.nav-heading {
+  margin: 0;
+  padding-inline: var(--space-12);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--size-nav-item);
+}
+
+.nav-item > svg {
+  flex: none;
+  margin-inline-end: var(--space-8);
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-inline: calc(var(--space-4) * -1) var(--space-8);
+  border-radius: var(--radius-full);
+  background: var(--color-control-off);
+  color: var(--color-text-primary);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Pages */
+
+.console-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-section-gap);
+  max-width: 1120px;
+  padding: var(--space-page-block) var(--space-gutter);
+}
+
+.console-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-16) var(--space-24);
+}
+
+.console-head > div {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-8);
+  max-width: 480px;
+}
+
+.empty h2 {
+  margin: 0;
+  font-size: var(--text-heading-5);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-heading-5--line-height);
+  letter-spacing: var(--tracking-heading);
+}
+
+.empty > [data-slot="button"],
+.empty-actions {
+  margin-block-start: var(--space-16);
+}
+
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.keys {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+
+.keys :is(th, td) {
+  padding: var(--space-12) var(--space-16) var(--space-12) 0;
+  border-block-end: 1px solid var(--color-border-default);
+  font-weight: var(--font-weight-normal);
+  text-align: start;
+}
+
+.keys thead th {
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+}
+
+.keys tbody th {
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.keys code {
+  color: var(--color-text-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-secondary);
+}
+
+.keys td:last-child {
+  padding-inline-end: 0;
+  text-align: end;
+}
+
+.terms {
+  display: grid;
+  gap: var(--space-12);
+  margin: 0;
+}
+
+.terms dt {
+  font-weight: var(--font-weight-medium);
+}
+
+.terms dd {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.agree {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-6) var(--space-8);
+}
+
+.agree p {
+  grid-column: 2;
+}
+
+.amounts {
+  margin: 0;
+  border-block-start: 1px solid var(--color-border-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.amounts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding-block: var(--space-12);
+}
+
+.amounts > div:last-child {
+  padding-block-end: 0;
+}
+
+.amounts > div + div {
+  border-block-start: 1px solid var(--color-border-default);
+}
+
+.amounts dd {
+  margin: 0;
+  text-align: end;
+}
+
+/* Tablets get a rail of icons, and the menu button opens the labels. */
+@media (768px <= width < 1024px) {
+  .shell[data-rail] {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+
+  .shell[data-rail] .menu-button {
+    margin-inline-start: 0;
+  }
+
+  .shell[data-rail] .sidebar {
+    padding-block-end: var(--space-12);
+  }
+
+  .shell[data-rail] .nav-item {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .shell[data-rail] .nav-item > :is(svg, .avatar) {
+    margin: 0;
+  }
+
+  .shell[data-rail] .nav-heading,
+  .shell[data-rail] .nav-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* The project name takes the brand's place on phones, as in the design. */
+@media (width < 768px) {
+  .shell[data-rail] .brand {
+    display: none;
+  }
+
+  .shell[data-rail] .menu-button {
+    margin-inline-start: 0;
+  }
+
+  .shell[data-rail] .site-header {
+    gap: var(--space-8);
+    padding-inline-end: var(--space-6);
+  }
+
+  .empty > [data-slot="button"],
+  .empty-actions,
+  .console-head > [data-slot="button"] {
+    width: 100%;
+  }
+
+  .empty-actions {
+    flex-direction: column;
+  }
+
+  .auth {
+    justify-content: start;
+  }
+
+  /* Each key becomes a card with its own labels. */
+  .keys,
+  .keys :is(tbody, tr, th, td) {
+    display: block;
+  }
+
+  .keys thead {
+    display: none;
+  }
+
+  .keys tr {
+    padding-block: var(--space-12);
+    border-block-end: 1px solid var(--color-border-default);
+  }
+
+  .keys :is(tbody th, td) {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-16);
+    padding: var(--space-4) 0;
+    border: 0;
+  }
+
+  .keys td[data-label]::before {
+    content: attr(data-label);
+    color: var(--color-text-secondary);
+  }
+
+  .keys td:last-child {
+    justify-content: end;
+  }
+}

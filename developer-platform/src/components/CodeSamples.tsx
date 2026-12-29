@@ -5,6 +5,12 @@ import { codeFor, LANGUAGES, type Language } from "../sim/code";
 import type { GenerationRequest } from "../sim/request";
 import { Code } from "./CodeBlock";
 import { CopyButton } from "./CopyButton";
+import { OptionSelect } from "./OptionSelect";
+
+const LANGUAGE_OPTIONS = LANGUAGES.map(({ id, label }) => ({
+  value: id,
+  label,
+}));
 
 /** One request in every language. */
 export function CodeSamples({ request }: { request: GenerationRequest }) {
@@ -30,18 +36,14 @@ export function LanguagePanel({ code }: Props) {
             </Tabs.Tab>
           ))}
         </Tabs.List>
-        <select
-          aria-label="Code language"
-          className="select code-select"
-          onChange={(event) => setLanguage(event.target.value)}
-          value={language}
-        >
-          {LANGUAGES.map(({ id, label }) => (
-            <option key={id} value={id}>
-              {label}
-            </option>
-          ))}
-        </select>
+        <div className="code-select">
+          <OptionSelect
+            aria-label="Code language"
+            onChange={setLanguage}
+            options={LANGUAGE_OPTIONS}
+            value={language}
+          />
+        </div>
         <div className="code-actions">
           <span className="code-tag">{BY_LANGUAGE[language].tag}</span>
           <CopyButton

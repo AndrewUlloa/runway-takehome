@@ -7,6 +7,8 @@ import {
 } from "motion/react";
 import * as m from "motion/react-m";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { cn } from "../lib/utils";
+import { buttonVariants } from "./ui/button-variants";
 
 interface Props {
   text: string;
@@ -16,8 +18,10 @@ interface Props {
   children?: string;
   /** Shows icons without a visible label, for tight spots. */
   iconOnly?: boolean;
-  variant?: "secondary";
+  variant?: "secondary" | "attached";
+  size?: "md" | "split-start" | "attached";
   onCopied?: () => void;
+  onFailed?: () => void;
 }
 
 /** The pop layout swap from the Install button in Side Glance's header. */
@@ -40,7 +44,9 @@ export function CopyButton({
   children = "Copy",
   iconOnly = false,
   variant,
+  size = "md",
   onCopied,
+  onFailed,
 }: Props) {
   const [state, setState] = useState<keyof typeof ICONS>("idle");
   const [width, setWidth] = useState<number | "auto">("auto");
@@ -69,6 +75,7 @@ export function CopyButton({
       await navigator.clipboard.writeText(text);
     } catch {
       show("failed", COPY_MOTION.failedFor);
+      onFailed?.();
       return;
     }
     show("copied", COPY_MOTION.copiedFor);
@@ -83,10 +90,15 @@ export function CopyButton({
     <LazyMotion features={domAnimation} strict>
       <button
         aria-label={state === "idle" || iconOnly ? label : visible[state]}
-        className="button copy-button"
-        data-icon-only={iconOnly || undefined}
+        className={cn(
+          buttonVariants({
+            variant,
+            size: iconOnly && size === "md" ? "icon" : size,
+          }),
+          "copy-button data-[state=copied]:bg-bg-success-subtle data-[state=copied]:text-text-success data-[state=failed]:text-text-danger",
+        )}
+        data-slot="button"
         data-state={state}
-        data-variant={variant}
         onClick={copy}
         type="button"
       >

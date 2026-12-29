@@ -1,40 +1,40 @@
-import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import { PRESETS } from "../sim/presets";
 import { CodeSamples } from "./CodeSamples";
 import { CopyButton } from "./CopyButton";
-import { Modal } from "./Modal";
+import { OptionSelect } from "./OptionSelect";
+import { Alert } from "./ui/alert";
+import { Badge } from "./ui/badge";
+import { Button } from "./ui/button";
+import { Choices } from "./ui/choices";
+import { Dialog } from "./ui/dialog";
+import { Input, Textarea } from "./ui/field";
 
-const ALERTS = [
-  { tone: "info", Icon: Info, text: "Blocked requests can use credits." },
-  { tone: "success", Icon: CircleCheck, text: "Key created." },
-  { tone: "warning", Icon: TriangleAlert, text: "11 trial credits left." },
-  { tone: "danger", Icon: CircleAlert, text: "This request wasn't allowed." },
-];
+const COLORS = ["Dark", "Light", "System"].map((label) => ({
+  value: label,
+  label,
+}));
 
 export function Specimen() {
   const [open, setOpen] = useState(false);
+  const [choice, setChoice] = useState("Dark");
   return (
     <div className="specimen">
       <div className="specimen-row">
-        <button
-          className="button"
-          data-size="l"
-          data-variant="primary"
-          onClick={() => setOpen(true)}
-          type="button"
-        >
-          Open modal
-        </button>
-        <button className="button" data-variant="secondary" type="button">
-          Secondary
-        </button>
-        <button className="button" data-variant="danger" type="button">
-          Danger
-        </button>
-        <button className="button" disabled type="button">
+        <Button onClick={() => setOpen(true)} size="lg" variant="primary">
+          Open dialog
+        </Button>
+        <Button variant="secondary">Secondary</Button>
+        <Button variant="danger">Danger</Button>
+        <Button>Ghost</Button>
+        <Button blocked variant="primary">
           Disabled
-        </button>
+        </Button>
+        <Button busy variant="primary">
+          Working…
+        </Button>
+        <Badge>200 OK</Badge>
+        <Badge tone="danger">No response</Badge>
       </div>
       <div className="specimen-row">
         <CopyButton
@@ -48,62 +48,43 @@ export function Specimen() {
           Copy key
         </CopyButton>
         <CopyButton iconOnly label="Copy task ID" text="task_demo_sample" />
-      </div>
-      <div className="field">
-        <label className="field-label" htmlFor="specimen-name">
-          Key name
-        </label>
-        <input
-          aria-describedby="specimen-hint"
-          autoComplete="off"
-          className="input"
-          id="specimen-name"
-          placeholder="Production web"
+        <OptionSelect
+          aria-label="Theme sample"
+          onChange={setChoice}
+          options={COLORS}
+          value={choice}
         />
-        <p className="field-hint" id="specimen-hint">
-          Use up to 64 characters.
-        </p>
       </div>
-      <div className="field">
-        <label className="field-label" htmlFor="specimen-prompt">
-          Prompt
-        </label>
-        <textarea
-          aria-describedby="specimen-error"
-          aria-invalid="true"
-          className="input"
-          id="specimen-prompt"
-          rows={3}
-        />
-        <p className="field-error" id="specimen-error">
-          Enter a prompt.
-        </p>
-      </div>
-      {ALERTS.map(({ tone, Icon, text }) => (
-        <div className="alert" data-tone={tone} key={tone}>
-          <Icon aria-hidden size={16} strokeWidth={1.5} />
-          <p>{text}</p>
-        </div>
-      ))}
+      <Choices
+        label="Theme"
+        onChange={setChoice}
+        options={COLORS}
+        value={choice}
+      />
+      <Input
+        hint="Use up to 64 characters."
+        id="specimen-name"
+        label="Key name"
+        placeholder="Production web"
+      />
+      <Textarea error="Enter a prompt." id="specimen-prompt" label="Prompt" />
+      <Alert title="Blocked requests can use credits." tone="info" />
+      <Alert title="Key created." tone="success" />
+      <Alert title="11 trial credits left." tone="warning" />
+      <Alert title="This request wasn't allowed." tone="danger" />
       <CodeSamples request={PRESETS[0].draft.request} />
-      <Modal
+      <Dialog
         actions={
-          <button
-            className="button"
-            data-size="l"
-            data-variant="primary"
-            onClick={() => setOpen(false)}
-            type="button"
-          >
+          <Button onClick={() => setOpen(false)} size="lg" variant="primary">
             Done
-          </button>
+          </Button>
         }
         onClose={() => setOpen(false)}
         open={open}
-        title="Sample modal"
+        title="Sample dialog"
       >
-        <p>Focus stays here until the modal closes.</p>
-      </Modal>
+        <p>Focus stays here until the dialog closes.</p>
+      </Dialog>
     </div>
   );
 }

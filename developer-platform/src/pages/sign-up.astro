@@ -1,0 +1,12 @@
+---
+import { SignUp } from "../components/console/SignUp";
+import { buttonVariants } from "../components/ui/button-variants";
+import { ROUTES } from "../docs/links";
+import Shell from "../layouts/Shell.astro";
+import { cn } from "../lib/utils";
+---
+
+<Shell title="Create your account · Runway Dev concept" description="Create a sample account for this demo.">
+  <a class={cn(buttonVariants(), "docs-link")} data-slot="button" href={ROUTES.quickstart} slot="header">Docs</a>
+  <SignUp client:load />
+</Shell>

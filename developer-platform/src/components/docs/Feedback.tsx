@@ -1,5 +1,6 @@
 import { ThumbsDown, ThumbsUp } from "lucide-react";
 import { useState } from "react";
+import { Button } from "../ui/button";
 
 const ANSWERS = [
   { label: "Yes", Icon: ThumbsUp },
@@ -18,18 +19,16 @@ export function Feedback() {
         role="group"
       >
         {ANSWERS.map(({ label, Icon }) => (
-          <button
+          <Button
             aria-pressed={answer === label}
-            className="button"
-            data-size="l"
-            data-variant="secondary"
             key={label}
             onClick={() => setAnswer(label)}
-            type="button"
+            size="lg"
+            variant="secondary"
           >
             <Icon aria-hidden size={16} strokeWidth={1.5} />
             {label}
-          </button>
+          </Button>
         ))}
       </div>
       <p className="feedback-status" role="status">

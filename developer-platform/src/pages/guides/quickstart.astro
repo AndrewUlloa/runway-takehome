@@ -12,6 +12,7 @@ import { ByLanguage, Install } from "../../components/docs/ByLanguage";
 import { CopyPage } from "../../components/docs/CopyPage";
 import { Feedback } from "../../components/docs/Feedback";
 import Toc from "../../components/docs/Toc.astro";
+import { buttonVariants } from "../../components/ui/button-variants";
 import { ROUTES } from "../../docs/links";
 import {
   HEADINGS,
@@ -62,7 +63,9 @@ const NEXT = [
           <summary><span>On this page</span><ChevronDown {...icon} /></summary>
           <nav aria-label="On this page"><Toc headings={HEADINGS} /></nav>
         </details>
-        <CopyButton client:load iconOnly label="Copy for LLMs" text={MARKDOWN} />
+        <div class="toc-copy">
+          <CopyButton client:load iconOnly size="attached" variant="attached" label="Copy for LLMs" text={MARKDOWN} />
+        </div>
       </div>
 
       <section>
@@ -89,7 +92,7 @@ const NEXT = [
             <p><strong>Want to try it first?</strong></p>
             <p>The playground needs no key and no code. Its free credits do not work with the API.</p>
           </div>
-          <a class="button" data-size="l" data-variant="secondary" href={ROUTES.playground}>
+          <a class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" href={ROUTES.playground}>
             Open the playground
           </a>
         </div>
@@ -129,7 +132,7 @@ const NEXT = [
           />
           <div class="result-foot">
             <span>Still from a Runway demo</span>
-            <a class="button" href={ROUTES.playground}>
+            <a class={buttonVariants()} data-slot="button" href={ROUTES.playground}>
               Open the playground
               <ArrowUpRight {...icon} />
             </a>

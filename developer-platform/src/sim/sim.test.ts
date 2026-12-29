@@ -66,7 +66,7 @@ describe("request", () => {
 describe("keys", () => {
   it("keeps the secret out of the stored record", () => {
     const { key, secret } = createKey(
-      { name: " Web ", environment: "development", expiresInDays: 90 },
+      { name: " Web ", environment: "development", expiresAt: 90 },
       [],
       0,
     );
@@ -75,19 +75,19 @@ describe("keys", () => {
     expect(key).toMatchObject({
       name: "Web",
       last4: secret.slice(-4),
-      expiresAt: 90 * 24 * 60 * 60 * 1000,
+      expiresAt: 90,
     });
   });
 
   it("rejects a repeated name only within the same environment", () => {
     const { key } = createKey(
-      { name: "Web", environment: "development", expiresInDays: null },
+      { name: "Web", environment: "development", expiresAt: null },
       [],
     );
     expect(keyNameError("web", "development", [key])).toContain("already");
     expect(keyNameError("web", "production", [key])).toBeNull();
     expect(keyNameError("  ", "production", [])).toBe(
-      "Enter a name for this key.",
+      "Enter a name so you can tell this key apart later.",
     );
   });
 });

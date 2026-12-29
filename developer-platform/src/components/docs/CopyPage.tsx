@@ -1,6 +1,12 @@
-import { Menu } from "@base-ui/react/menu";
 import { ChevronDown, FileText } from "lucide-react";
 import { CopyButton } from "../CopyButton";
+import { buttonVariants } from "../ui/button-variants";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "../ui/dropdown-menu";
 
 /** Copies the page as Markdown. The menu opens the same file. */
 export function CopyPage({
@@ -11,29 +17,33 @@ export function CopyPage({
   href: string;
 }) {
   return (
-    <div className="split">
-      <CopyButton label="Copy for LLMs" text={markdown} variant="secondary">
+    <div className="split inline-flex">
+      <CopyButton
+        label="Copy for LLMs"
+        size="split-start"
+        text={markdown}
+        variant="secondary"
+      >
         Copy for LLMs
       </CopyButton>
-      <Menu.Root>
-        <Menu.Trigger
+      <DropdownMenu>
+        <DropdownMenuTrigger
           aria-label="More ways to use this page"
-          className="button split-menu"
-          data-variant="secondary"
+          className={buttonVariants({
+            variant: "secondary",
+            size: "split-end",
+          })}
+          data-slot="button"
         >
           <ChevronDown aria-hidden size={16} strokeWidth={1.5} />
-        </Menu.Trigger>
-        <Menu.Portal>
-          <Menu.Positioner align="end" className="menu-layer" sideOffset={8}>
-            <Menu.Popup className="menu">
-              <Menu.Item className="menu-item" render={<a href={href} />}>
-                <FileText aria-hidden size={16} strokeWidth={1.5} />
-                View as Markdown
-              </Menu.Item>
-            </Menu.Popup>
-          </Menu.Positioner>
-        </Menu.Portal>
-      </Menu.Root>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent>
+          <DropdownMenuItem render={<a href={href} />}>
+            <FileText aria-hidden size={16} strokeWidth={1.5} />
+            View as Markdown
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
     </div>
   );
 }

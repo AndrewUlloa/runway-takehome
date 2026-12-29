@@ -1,0 +1,24 @@
+import { useEffect } from "react";
+import { ROUTES } from "../../docs/links";
+import type { DemoState } from "../../sim/store";
+import { useDemo } from "../../sim/use-demo";
+
+/** The console needs an account, so a visitor without one goes to sign-up. */
+export function useAccount(): DemoState | null {
+  const state = useDemo();
+  const missing = state !== null && state.account === null;
+  useEffect(() => {
+    if (missing) location.replace(ROUTES.signUp);
+  }, [missing]);
+  return missing ? null : state;
+}
+
+/** Reads a flag such as ?add once, then drops it, so a reload doesn't repeat
+ * the action. */
+export function takeFlag(name: string): boolean {
+  const url = new URL(location.href);
+  if (!url.searchParams.has(name)) return false;
+  url.searchParams.delete(name);
+  history.replaceState(null, "", url);
+  return true;
+}

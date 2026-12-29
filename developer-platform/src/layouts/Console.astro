@@ -1,0 +1,34 @@
+---
+import { Credits, ProjectName } from "../components/console/HeaderState";
+import Sidebar from "../components/console/Sidebar.astro";
+import { buttonVariants } from "../components/ui/button-variants";
+import { ROUTES } from "../docs/links";
+import { cn } from "../lib/utils";
+import Shell from "./Shell.astro";
+
+interface Props {
+  title: string;
+  description: string;
+}
+---
+
+<Shell {...Astro.props} navLabel="Console" rail>
+  <Fragment slot="header">
+    <ProjectName client:load />
+    <div class="console-actions">
+      <a class={cn(buttonVariants(), "max-lg:hidden")} data-slot="button" href={ROUTES.quickstart}>Docs</a>
+      <a class={cn(buttonVariants(), "max-lg:hidden")} data-slot="button" href={ROUTES.playground}>Playground</a>
+      <Credits client:load />
+    </div>
+  </Fragment>
+  <Sidebar slot="sidebar" />
+  <div class="console-page">
+    <noscript>This demo needs JavaScript, because it runs in your browser.</noscript>
+    <slot />
+  </div>
+  <div class="drawer-actions" slot="drawer-actions">
+    <a class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" href={ROUTES.quickstart}>Docs</a>
+    <a class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" href={ROUTES.playground}>Playground</a>
+  </div>
+  <Sidebar slot="drawer" />
+</Shell>

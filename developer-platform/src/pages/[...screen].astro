@@ -1,15 +1,11 @@
 ---
+import { buttonVariants } from "../components/ui/button-variants";
 import { ROUTES } from "../docs/links";
 import Base from "../layouts/Base.astro";
 
 // These screens are replaced one at a time as they are built.
 export const getStaticPaths = () =>
-  [
-    { route: ROUTES.signUp, name: "Create your account" },
-    { route: ROUTES.credits, name: "Add credits" },
-    { route: ROUTES.keys, name: "Create an API key" },
-    { route: ROUTES.playground, name: "Playground" },
-  ].map(({ route, name }) => ({
+  [{ route: ROUTES.playground, name: "Playground" }].map(({ route, name }) => ({
     params: { screen: route.slice(1) },
     props: { name },
   }));
@@ -21,7 +17,7 @@ const { name } = Astro.props;
   <main class="placeholder" id="main" tabindex="-1">
     <h1>{name}</h1>
     <p>This screen is being built.</p>
-    <a class="button" data-variant="secondary" href={ROUTES.quickstart}>Back to the quickstart</a>
+    <a class={buttonVariants({ variant: "secondary" })} data-slot="button" href={ROUTES.quickstart}>Back to the quickstart</a>
   </main>
 </Base>
 
