@@ -18,7 +18,7 @@ Sizes are 390, 768 and 1440 px wide. Emails are 390 and 640 px. Open Graph image
 
 ## Checklist
 
-Tolerance is 0 px in code and 1 px when measured from an image. Colors must match exactly in code, or within 2 per channel in an image. Measure image colors in flat areas, because Paper's exports shift the color of thin lines and small text.
+Tolerance is 0 px in code and 1 px when measured from an image. Colors must match exactly in code, or within 2 per channel in an image. Paper can export with a Display P3 profile, so convert an image to sRGB before measuring its colors, and measure them in flat areas.
 
 ### Blocks a pass
 
@@ -111,11 +111,35 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 
 | Flow or surface | Files checked | 390 | 768 | 1440 | Open findings |
 | --- | --- | --- | --- | --- | --- |
-| DOC-1 | None yet | Not reviewed | Not reviewed | Not reviewed | |
+| DOC-1 | 5 files, 29 December 2026: 1440 dark and light, 768 dark, 390 dark and light | **Fail** | **Fail** | **Fail** | 7, listed below. 768 light was not supplied |
 | KEY-1 | None yet | Not reviewed | Not reviewed | Not reviewed | |
 | PLY-1 to PLY-4 | None yet | Not reviewed | Not reviewed | Not reviewed | |
 
 Rows are added as other flows, emails and the demo are submitted.
+
+### DOC-1 Quickstart, 29 December 2026
+
+Checked from `docs/screens/DOC-1-quickstart-default-*.png`, in the default state only. The page is one component, so each finding applies to every size unless a size is named.
+
+| # | Check | Finding | Expected |
+| --- | --- | --- | --- |
+| 1 | V6 | The 40 px controls have an 8 px radius: Get an API key, Copy for LLMs, Yes, No and Search. The selected side navigation row also has 8 px, and so does On this page | Buttons 12 px. Search field and navigation row 10 px |
+| 2 | V5 | On this page is 46 px high at 390 (y 348 to 394) and 768 (y 357 to 403) | 40 px, or 44 px with the border included |
+| 3 | V1 | The selected code tab in dark is `#2f303a` | `tab-selected`, `#31323f` |
+| 4 | V4 | A table row that contains inline code is 0.5 px taller than the others (47.5 against 47 px), so everything below sits on half pixels. The 390 and 768 artboards end at 3928.5 and 3817.5 px | Whole pixel rows |
+| 5 | V13 | The header sets "Dev" in gray type beside the wordmark. The Open Graph images use the Runway Dev lockup | One lockup everywhere |
+| 6 | V8 | The page title is "Make your first video". The card and Open Graph image for this page say "Generate your first video" | One title |
+| 7 | V10 | The Go live card uses `console-card.jpg`, which has the cut-off step at its right edge | The corrected image |
+
+What passes, measured: header 72 and 56 px, side navigation 240 px with 36 px rows, 720 px text column, card radius 16 px, code and callout radius 12 px, and type sizes and line heights. Large flat colors match the tokens within 1 per channel. Light and dark have the same layout, and nothing is clipped. The example cost (60 credits, $0.60), ratio, language versions and link expiry match Runway's docs.
+
+Notes that do not block:
+
+- "Next: Create your account" follows a quickstart that already needs an account.
+- Choose a model appears in both Next steps and Related.
+- Install the SDK shows only pip, although Node is offered.
+- Get an API key is only in the menu at 390 and 768.
+- Three card descriptions at 1440 end in a one-word line: "inputs.", "have." and "storage."
 
 ### Card and Open Graph samples, 29 December 2026
 
