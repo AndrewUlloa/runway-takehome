@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: 32 of 63 flows pass, 31 fail. Emails: all 41 flows that send one pass. Designs: 15 flows reviewed, 5 pass and 10 fail.** ACC-1, PRJ-1, KEY-1, BIL-1 and POL-1 pass. ACC-2, ACC-9, KEY-4, USE-1, BIL-4, DOC-1 and PLY-1 to PLY-4 fail. The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, the specs for ACC-2, ACC-9, KEY-4 and BIL-1 fail. Most of their missing states are now drawn, but the console plan doesn't list them yet. BIL-1 and PLY-8 passed until product added states at `43ffdad` (R33).
+**Specs: 32 of 63 flows pass, 31 fail. Emails: all 41 flows that send one passed, but the docs review has since found that DOC-4 needs a confirmation email (S18). Designs: 21 flows reviewed, 9 pass and 12 fail.** ACC-1, PRJ-1, KEY-1, BIL-1, POL-1, DOC-2, DOC-3, DOC-6 and DOC-7 pass. ACC-2, ACC-9, KEY-4, USE-1, BIL-4, DOC-1, DOC-4, DOC-5 and PLY-1 to PLY-4 fail. The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, the specs for ACC-2, ACC-9, KEY-4 and BIL-1 fail. Most of their missing states are now drawn, but the console plan doesn't list them yet. BIL-1 and PLY-8 passed until product added states at `43ffdad` (R33).
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -144,7 +144,43 @@ Correct: the order of credits, key and first call, the $10 minimum, 60 credits f
 | S7 | Minor | A rejected key can't be matched to the error | The row says "Unauthorized" with no `401`, and leaves out a suspended account | "401 Unauthorized", with suspension as a cause |
 | S8 | Minor | The cost of a blocked prompt isn't mentioned | Refused inputs aren't refunded | Add "Blocked requests can use credits" to the Task failed row |
 
-Still to come from the docs thread: no credits, wrong key and failed task states. DOC-1 can't pass until those are reviewed.
+S1 to S4 and S6 to S8 are fixed in the second export. S5 is still open. See the next section.
+
+### Docs, DOC-1 to DOC-7
+
+**December 29, 2026: 4 flows pass, 3 fail.** Covers the second export in `/mnt/project-files/developer-platform/docs/screens/`, 325 images. DOC-8 isn't drawn yet.
+
+How closely I looked: every page type and nearly every state at 390 in one theme at reading size. States drawn only at 1440 I read there. I compared most DOC-1 pages at 768 and 1440 in light as thumbnails. I didn't open the scrolled and end images, or compare every state in its second theme. French and Japanese were checked for structure and numbers, not wording.
+
+| Flow | Design | Open findings |
+| --- | --- | --- |
+| DOC-1 | Fail | S5, S9 to S14. The video result's playing, failed and cancelled states are still to come |
+| DOC-2 | Pass | |
+| DOC-3 | Pass | S15, S16 |
+| DOC-4 | Fail | S17 to S21 |
+| DOC-5 | Fail | S22, S23 |
+| DOC-6 | Pass | |
+| DOC-7 | Pass | |
+
+| ID | Level | Where | Finding | Evidence | Suggested fix |
+| --- | --- | --- | --- | --- | --- |
+| S9 | Major | `DOC-1-code-panel-states` | The CLI sample can't run | It shows `runway login` and `runway generate video --prompt`. The official CLI 0.1.1 uses `runway auth login` and `runway generate text-to-video --prompt-text`, as the command line quickstart already does | Use the quickstart's command |
+| S10 | Minor | `DOC-1-quickstart-command-line` | "Exit code 1. Look it up" points at the wrong value | Exit code 1 covers every general error. The CLI prints the failure code on its own `Code:` line | "The command prints a failure code after `Code:`. Look it up in Task failures" |
+| S11 | Major | `DOC-1-api-reference`, `DOC-1-guide` | Running out of credits isn't listed as an error | It is the likeliest first failure, and product specifies `402`, marked Proposed. The reference lists 400, 401, 429 and 502 to 504 | Add `402` with a link to add credits, marked Proposed. Add the row to the guide |
+| S12 | Minor | `DOC-1-policy` | Enforcement jumps from a blocked request to suspension | The agreed steps are notice, warning, model restricted, suspended. Only a suspension can be reviewed on this page | Name the steps, and let someone ask for a review of a warning or restriction too |
+| S13 | Minor | `DOC-1-concept` | One page has two names and two places | Quickstart links to "Task lifecycle". The page is titled "How a task runs" and sits at "Using the API". The information architecture puts Task lifecycle under Run in production | Use one name and one place |
+| S14 | Minor | `DOC-1-site-menu-open` | The signed-in menu isn't drawn below 1440 | The 390 and 768 menus show Log in and Get an API key. Console appears only in the 1440 no credits screen | Draw the signed-in menu footer |
+| S15 | Minor | `DOC-3-model-list`, docs home | The count of 89 models doesn't match the source | A stored copy of Runway's models page, read by a summarizing tool, gave 91 IDs, two of them without a listed price | Recount, and say what is counted |
+| S16 | Minor | `DOC-3-model-restricted`, `DOC-3-model-list-restricted` | An admin turns models off, but R1 has one owner and no other admin | Teams arrive in R3. The model page also drops limits, sizes and code, although it says "You can read about it" | Mark both as R3, and keep the full page under the notice |
+| S17 | Major | All DOC-4 Get updates boxes | The sign-up promise doesn't match the email | The page says "One email when something ships. No marketing" and "New posts go to". The email is a monthly digest, classed as promotional | "One email a month about what shipped", and drop "No marketing" |
+| S18 | Major | `DOC-4-changelog-check-email` | The confirmation email doesn't exist | "Open the link we sent" lasts 24 hours, but the email set has only the digest. An expired link has no screen | Add the email, and an expired link state that sends a new one |
+| S19 | Major | `DOC-4-changelog-subscribed` | Change topics leads nowhere | No topics screen is drawn, and the digest has no topics | Remove it, or draw it and add topics to the email |
+| S20 | Minor | `DOC-4-release-post` | Previous names a post that isn't in the list | "Seedance 2.6 on Runway Dev" is "Seedance 2.6 makes 30-second video in 4K" on Releases | Use the same title |
+| S21 | Minor | `DOC-4-changelog-default` | "Every change" leaves changes out | The list goes from 17 to 14 December, then to 3 December. Runway's changelog has entries on 16, 15, 11, 8 and 7 December | Add them, or label the list as a sample |
+| S22 | Major | `DOC-5-guide-out-of-date` | The outdated translation is drawn in English | The notice says "The English page is newer" above an English page, so the state can't be judged | Draw it in French, with the translation's own date and a French notice |
+| S23 | Minor | Every R1 header, menu and footer | The language menu appears before its release | DOC-5 is R3 | Delivery to decide: hide it until R3, or move the menu earlier |
+
+Facts that match Runway's docs or the official SDK 4.32.0: `gen4.5` price, length, ratios and input limits, output format surcharges, the Product Ad price, versions and limits, Muse Video 2 references, Gen-4 Aleph's retirement on 30 July, and the exit code. Runway's inputs page also lists `672:1584` for `gen4.5` image to video. The SDK doesn't, so I left the screens' six ratios alone.
 
 ### Console, first release
 
