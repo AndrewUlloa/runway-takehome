@@ -190,7 +190,9 @@ describe("store", () => {
 
 describe("code", () => {
   it("calls the endpoint that matches the model", () => {
-    expect(codeFor("node", image.request)).toContain("client.textToImage");
+    expect(codeFor("typescript", image.request)).toContain(
+      "client.textToImage",
+    );
     expect(codeFor("python", image.request)).toContain("client.text_to_image");
     expect(codeFor("curl", image.request)).toContain("/v1/text_to_image");
     expect(codeFor("cli", image.request)).toContain("generate text-to-image");
@@ -211,7 +213,9 @@ describe("code", () => {
   const tricky = { ...request, promptText: awkward, seed: 7 };
 
   it("passes any prompt through the shell unchanged", () => {
-    const script = codeFor("curl", tricky).replace(/^curl/, "print_body");
+    const script = codeFor("curl", tricky)
+      .replace(/^curl/, "print_body")
+      .split("\n\ncurl")[0];
     const body = execFileSync(
       "bash",
       ["-c", `print_body() { printf '%s' "\${@: -1}"; }\n${script}`],
@@ -244,7 +248,7 @@ describe("code", () => {
       { encoding: "utf8" },
     );
     expect(JSON.parse(printed)).toBe(awkward);
-    expect(codeFor("node", tricky)).toContain(
+    expect(codeFor("typescript", tricky)).toContain(
       `promptText: ${JSON.stringify(awkward).replace("\u2028", "\\u2028")}`,
     );
   });

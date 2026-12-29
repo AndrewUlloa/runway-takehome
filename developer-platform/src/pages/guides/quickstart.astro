@@ -1,0 +1,268 @@
+---
+import { Image } from "astro:assets";
+import { ArrowUpRight, ChevronDown, ChevronRight, Info } from "lucide-react";
+import aquarium from "../../assets/aquarium.webp";
+import models from "../../assets/art/choose-a-model.png";
+import live from "../../assets/art/go-live.png";
+import still from "../../assets/art/start-from-an-image.png";
+import { CodeBlock } from "../../components/CodeBlock";
+import { CodeSamples } from "../../components/CodeSamples";
+import { CopyButton } from "../../components/CopyButton";
+import { ByLanguage, Install } from "../../components/docs/ByLanguage";
+import { CopyPage } from "../../components/docs/CopyPage";
+import { Feedback } from "../../components/docs/Feedback";
+import Toc from "../../components/docs/Toc.astro";
+import { ROUTES } from "../../docs/links";
+import {
+  HEADINGS,
+  MARKDOWN,
+  SUMMARY,
+  TITLE,
+  UPDATED,
+} from "../../docs/quickstart";
+import { SAVE_KEY } from "../../docs/setup";
+import Docs from "../../layouts/Docs.astro";
+import { QUICKSTART } from "../../sim/presets";
+
+const icon = { size: 16, strokeWidth: 1.5, "aria-hidden": true } as const;
+const markdownUrl = `${ROUTES.quickstart}.md`;
+const NEXT = [
+  {
+    image: models,
+    title: "Choose a model",
+    text: "Compare price, length and inputs.",
+  },
+  {
+    image: still,
+    title: "Start from an image",
+    text: "Animate a still you already have.",
+  },
+  { image: live, title: "Go live", text: "Check limits, errors and storage." },
+];
+---
+
+<Docs title={`${TITLE} · Runway Dev concept`} description={SUMMARY}>
+  <div class="page">
+    <article class="article">
+      <nav class="breadcrumbs" aria-label="Breadcrumbs">
+        <ol>
+          <li>Docs</li>
+          <li><ChevronRight {...icon} />Get started</li>
+          <li aria-current="page"><ChevronRight {...icon} />Quickstart</li>
+        </ol>
+      </nav>
+      <h1>{TITLE}</h1>
+      <p class="summary">{SUMMARY}</p>
+      <div class="inline-actions">
+        <CopyPage client:load href={markdownUrl} markdown={MARKDOWN} />
+        <p class="updated">Updated <time datetime={UPDATED.iso}>{UPDATED.label}</time></p>
+      </div>
+      <div class="toc-bar">
+        <details>
+          <summary><span>On this page</span><ChevronDown {...icon} /></summary>
+          <nav aria-label="On this page"><Toc headings={HEADINGS} /></nav>
+        </details>
+        <CopyButton client:load iconOnly label="Copy for LLMs" text={MARKDOWN} />
+      </div>
+
+      <section>
+        <h2 id="before-you-start">Before you start</h2>
+        <ol class="steps">
+          <li><p><a href={ROUTES.signUp}>Create an account</a> and accept the API terms.</p></li>
+          <li>
+            <p>
+              <a href={ROUTES.credits}>Add credits</a>. The smallest purchase is $10. This page
+              uses 60 credits, which cost $0.60.
+            </p>
+          </li>
+          <li>
+            <p>
+              <a href={ROUTES.keys}>Create an API key</a>. You see it once, so save it in a password
+              manager.
+            </p>
+          </li>
+          <li><p><ByLanguage client:load part="need" /></p></li>
+        </ol>
+        <div class="callout">
+          <Info {...icon} />
+          <div>
+            <p><strong>Want to try it first?</strong></p>
+            <p>The playground needs no key and no code. Its free credits do not work with the API.</p>
+          </div>
+          <a class="button" data-size="l" data-variant="secondary" href={ROUTES.playground}>
+            Open the playground
+          </a>
+        </div>
+      </section>
+
+      <section>
+        <h2 id="save-your-key">Save your key</h2>
+        <p>
+          <ByLanguage client:load part="reader" /> reads your key from <code>RUNWAYML_API_SECRET</code>.
+          Keep it on your server and out of your code.
+        </p>
+        <CodeBlock client:load code={SAVE_KEY} copyLabel="Copy key command" title="Terminal" />
+      </section>
+
+      <section>
+        <h2 id="install"><ByLanguage client:load part="heading" /></h2>
+        <Install client:load />
+      </section>
+
+      <section>
+        <h2 id="send-a-prompt">Send a prompt</h2>
+        <p><ByLanguage client:load part="send" /></p>
+        <CodeSamples client:load request={QUICKSTART.request} />
+      </section>
+
+      <section>
+        <h2 id="get-the-clip">Get the clip</h2>
+        <p><ByLanguage client:load part="clip" /></p>
+        <figure class="result">
+          <figcaption>Sample result</figcaption>
+          <Image
+            src={aquarium}
+            alt="A small white truck in a wet, empty lot, carrying a large lit aquarium full of coral and fish."
+            widths={[720, 1440]}
+            sizes="(width < 768px) 100vw, 720px"
+            data-audit-skip
+          />
+          <div class="result-foot">
+            <span>Still from a Runway demo</span>
+            <a class="button" href={ROUTES.playground}>
+              Open the playground
+              <ArrowUpRight {...icon} />
+            </a>
+          </div>
+        </figure>
+        <div class="callout" data-tone="info">
+          <Info {...icon} />
+          <div>
+            <p><strong>Output links expire</strong></p>
+            <p>Links stop working after 24 to 48 hours. Save the file to your own storage.</p>
+          </div>
+        </div>
+      </section>
+
+      <section>
+        <h2 id="if-it-fails">If it fails</h2>
+        <dl class="rows">
+          <div>
+            <dt>401 Unauthorized</dt>
+            <dd>
+              The key is missing, mistyped or disabled, or the account is suspended. Check
+              <code>RUNWAYML_API_SECRET</code>, then your account.
+            </dd>
+          </div>
+          <div>
+            <dt>Not enough credits</dt>
+            <dd><a href={ROUTES.credits}>Add credits</a>, then send the request again.</dd>
+          </div>
+          <div>
+            <dt>Task throttled</dt>
+            <dd>
+              You are at your limit. The task starts when a slot opens, so there is nothing to
+              resend.
+            </dd>
+          </div>
+          <div>
+            <dt>Task failed</dt>
+            <dd>
+              <ByLanguage client:load part="fail" /> Look it up in Task failures. Blocked requests can
+              use credits.
+            </dd>
+          </div>
+        </dl>
+      </section>
+
+      <section>
+        <h2 id="next-steps">Next steps</h2>
+        <ul class="cards">
+          {
+            NEXT.map(({ image, title, text }) => (
+              <li class="card">
+                <Image src={image} alt="" width={460} data-audit-skip />
+                <div>
+                  <h3>{title}</h3>
+                  <p>{text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class="related">
+        <h2>Related</h2>
+        <dl class="rows">
+          <div><dt>Task lifecycle</dt><dd>How a task moves from pending to done</dd></div>
+          <div><dt>Task failures</dt><dd>Look up a failure code and what to do next</dd></div>
+          <div><dt>Handling limits</dt><dd>What to do when a request is throttled</dd></div>
+        </dl>
+      </section>
+
+      <Feedback client:visible />
+      <p class="next"><span>Next</span><a href={ROUTES.signUp}>Create your account</a></p>
+    </article>
+
+    <aside class="aside" aria-label="Page tools">
+      <nav aria-labelledby="toc-title">
+        <h2 id="toc-title">On this page</h2>
+        <Toc headings={HEADINGS} />
+      </nav>
+      <CopyPage client:load href={markdownUrl} markdown={MARKDOWN} />
+      <p class="updated">Updated <time datetime={UPDATED.iso}>{UPDATED.label}</time></p>
+    </aside>
+  </div>
+</Docs>
+
+<script>
+  const headings = [...document.querySelectorAll<HTMLElement>(".article h2[id]")];
+  const links = document.querySelectorAll<HTMLAnchorElement>(".toc a");
+  const bar = document.querySelector<HTMLElement>(".toc-bar");
+  const details = bar?.querySelector("details");
+  const label = bar?.querySelector("summary span");
+  let queued = false;
+
+  const update = () => {
+    queued = false;
+    // A heading is current once it passes the top quarter of the window.
+    const passed = headings.filter(
+      (heading) => heading.getBoundingClientRect().top < innerHeight / 4,
+    );
+    const atEnd =
+      scrollY > 0 &&
+      innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    const current = (atEnd ? headings : passed).at(-1) ?? headings[0];
+    for (const link of links) {
+      if (link.hash === `#${current.id}`)
+        link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+
+    if (!(bar && label)) return;
+    const stuck =
+      bar.getBoundingClientRect().top <=
+      Number.parseFloat(getComputedStyle(bar).insetBlockStart);
+    bar.toggleAttribute("data-stuck", stuck);
+    label.textContent =
+      stuck && passed.length > 0 ? current.textContent : "On this page";
+  };
+
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  update();
+
+  for (const link of links)
+    link.addEventListener("click", () => details?.removeAttribute("open"));
+  details?.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape") return;
+    details.open = false;
+    details.querySelector("summary")?.focus();
+  });
+</script>

@@ -1,0 +1,19 @@
+---
+import { ByLanguage } from "./ByLanguage";
+
+interface Props {
+  headings: readonly { id: string; label: string }[];
+}
+
+const { headings } = Astro.props;
+---
+
+<ul class="toc">
+  {headings.map(({ id, label }) => (
+    <li>
+      <a href={`#${id}`}>
+        {id === "install" ? <ByLanguage client:load part="heading" /> : label}
+      </a>
+    </li>
+  ))}
+</ul>

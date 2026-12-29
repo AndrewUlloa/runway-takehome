@@ -1,4 +1,5 @@
 // Turns a request into code that would work against the real API.
+// TypeScript and JavaScript share one sample.
 // Only Node and Python have official Runway SDKs. Go is a plain HTTP example.
 // CLI flags follow the @runwayml/cli 0.1.1 readme.
 
@@ -10,11 +11,12 @@ import {
 } from "./request";
 
 export const LANGUAGES = [
-  { id: "cli", label: "CLI", sdk: false },
-  { id: "node", label: "Node", sdk: true },
-  { id: "python", label: "Python", sdk: true },
-  { id: "curl", label: "cURL", sdk: false },
-  { id: "go", label: "Go", sdk: false },
+  { id: "cli", label: "CLI" },
+  { id: "python", label: "Python" },
+  { id: "typescript", label: "TypeScript" },
+  { id: "javascript", label: "JavaScript" },
+  { id: "go", label: "Go" },
+  { id: "curl", label: "cURL" },
 ] as const;
 
 export type Language = (typeof LANGUAGES)[number]["id"];
@@ -79,7 +81,6 @@ const node = (
   r: GenerationRequest,
 ) => `import RunwayML, { TaskFailedError } from "@runwayml/sdk";
 
-// Reads your key from RUNWAYML_API_SECRET.
 const client = new RunwayML();
 
 try {
@@ -88,13 +89,10 @@ try {
 ${fields(r, (name, value) => `      ${name}: ${value},`).join("\n")}
     })
     .waitForTaskOutput();
-  console.log(task);
+  console.log(task.output[0]);
 } catch (error) {
-  if (error instanceof TaskFailedError) {
-    console.error(error.taskDetails);
-  } else {
-    throw error;
-  }
+  if (!(error instanceof TaskFailedError)) throw error;
+  console.error(error.taskDetails.failureCode);
 }
 `;
 
@@ -102,16 +100,15 @@ const python = (
   r: GenerationRequest,
 ) => `from runwayml import RunwayML, TaskFailedError
 
-# Reads your key from RUNWAYML_API_SECRET.
 client = RunwayML()
 
 try:
     task = client.${endpoint(r)}.create(
 ${fields(r, (name, value) => `        ${split(name, "_")}=${value},`).join("\n")}
     ).wait_for_task_output()
-    print(task)
+    print(task.output[0])
 except TaskFailedError as error:
-    print(error.task_details)
+    print(error.task_details.failure_code)
 `;
 
 const curl = (
@@ -121,6 +118,10 @@ const curl = (
   -H "X-Runway-Version: ${API_VERSION}" \\
   -H "Content-Type: application/json" \\
   -d ${shellQuote(jsonBody(r))}
+
+curl ${API_BASE_URL}/v1/tasks/TASK_ID \\
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \\
+  -H "X-Runway-Version: ${API_VERSION}"
 `;
 
 const go = (r: GenerationRequest) => `package main
@@ -167,8 +168,9 @@ ${fields(r, (name, value) => `\t\t${`"${name}":`.padEnd(13)} ${value},`).join("\
 
 const GENERATORS: Record<Language, (request: GenerationRequest) => string> = {
   cli,
-  node,
   python,
+  typescript: node,
+  javascript: node,
   curl,
   go,
 };

@@ -1,40 +1,27 @@
 import { Tabs } from "@base-ui/react/tabs";
-import { useEffect, useState } from "react";
+import { setLanguage, useLanguage } from "../docs/language";
+import { BY_LANGUAGE } from "../docs/setup";
 import { codeFor, LANGUAGES, type Language } from "../sim/code";
 import type { GenerationRequest } from "../sim/request";
+import { Code } from "./CodeBlock";
 import { CopyButton } from "./CopyButton";
 
-const STORAGE_KEY = "runway-dev-concept:language";
-const isLanguage = (value: unknown): value is Language =>
-  LANGUAGES.some(({ id }) => id === value);
-
-/** One request in every language. The chosen language is remembered. */
+/** One request in every language. */
 export function CodeSamples({ request }: { request: GenerationRequest }) {
-  const [language, setLanguage] = useState<Language>("node");
+  return <LanguagePanel code={(language) => codeFor(language, request)} />;
+}
 
-  // Read after mounting, because the server can't know the saved choice.
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (isLanguage(saved)) setLanguage(saved);
-    } catch {
-      // Storage is blocked, so the default stays.
-    }
-  }, []);
+interface Props {
+  code: (language: Language) => string;
+}
 
-  const choose = (value: unknown) => {
-    if (!isLanguage(value)) return;
-    setLanguage(value);
-    try {
-      localStorage.setItem(STORAGE_KEY, value);
-    } catch {
-      // The choice still applies to this page.
-    }
-  };
+/** Small screens get a menu, because six tabs don't fit. */
+export function LanguagePanel({ code }: Props) {
+  const language = useLanguage();
+  const selected = LANGUAGES.find(({ id }) => id === language);
 
-  const label = LANGUAGES.find(({ id }) => id === language)?.label;
   return (
-    <Tabs.Root className="code" onValueChange={choose} value={language}>
+    <Tabs.Root className="code" onValueChange={setLanguage} value={language}>
       <div className="code-bar">
         <Tabs.List aria-label="Code language" className="code-tabs">
           {LANGUAGES.map(({ id, label }) => (
@@ -43,17 +30,30 @@ export function CodeSamples({ request }: { request: GenerationRequest }) {
             </Tabs.Tab>
           ))}
         </Tabs.List>
-        <CopyButton
-          key={language}
-          label={`Copy ${label} code`}
-          text={codeFor(language, request)}
-        />
+        <select
+          aria-label="Code language"
+          className="select code-select"
+          onChange={(event) => setLanguage(event.target.value)}
+          value={language}
+        >
+          {LANGUAGES.map(({ id, label }) => (
+            <option key={id} value={id}>
+              {label}
+            </option>
+          ))}
+        </select>
+        <div className="code-actions">
+          <span className="code-tag">{BY_LANGUAGE[language].tag}</span>
+          <CopyButton
+            key={language}
+            label={`Copy ${selected?.label} code`}
+            text={code(language)}
+          />
+        </div>
       </div>
       {LANGUAGES.map(({ id }) => (
         <Tabs.Panel className="code-panel" key={id} value={id}>
-          <pre dir="ltr" translate="no">
-            <code>{codeFor(id, request)}</code>
-          </pre>
+          <Code code={code(id)} language={id} />
         </Tabs.Panel>
       ))}
     </Tabs.Root>

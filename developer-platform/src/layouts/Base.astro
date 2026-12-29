@@ -4,9 +4,11 @@ import "../styles/global.css";
 interface Props {
   title: string;
   description: string;
+  /** Turn this off only when the layout carries the label itself. */
+  note?: boolean;
 }
 
-const { title, description } = Astro.props;
+const { title, description, note = true } = Astro.props;
 ---
 
 <!doctype html>
@@ -17,14 +19,24 @@ const { title, description } = Astro.props;
     <meta name="robots" content="noindex, nofollow">
     <meta name="description" content={description}>
     <title>{title}</title>
+    <slot name="head" />
+    <script is:inline>
+      try {
+        const theme = localStorage.getItem("runway-dev-concept:theme");
+        if (["light", "system"].includes(theme))
+          document.documentElement.dataset.theme = theme;
+      } catch {}
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
+    {note && (
     <aside class="concept-note" aria-label="About this site">
-      Independent concept by Andrew Ulloa. Not affiliated with Runway. Keys,
-      credits and generations are simulated. Links outside this demo are switched
-      off.
-    </aside>
+        Independent concept by Andrew Ulloa. Not affiliated with Runway. Keys,
+        credits and generations are simulated. Links outside this demo are switched
+        off.
+      </aside>
+    )}
     <slot />
   </body>
 </html>

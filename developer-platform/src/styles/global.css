@@ -1,5 +1,6 @@
 @import "./tokens.css";
 @import "./components.css";
+@import "./docs.css";
 
 /* The tokens name these families. The Latin files cover English, French and
    Portuguese. Japanese and Korean fall back to system fonts for now. */
