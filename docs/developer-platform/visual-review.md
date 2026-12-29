@@ -37,6 +37,7 @@ Tolerance is 0 px in code and 1 px when measured from an image. Colors must matc
 | V11 | Content | No lorem ipsum, "Label" or "User name". Names, dates, model IDs, prices, totals and charts agree with each other and with Runway's public docs. Proposed features are labeled in the documentation. The sample customer is Northlight everywhere, with Maya Chen as owner, Jonas Weber as a Developer and Priya Nair as the Enterprise account manager |
 | V12 | Text fit | No accidental ellipsis, single-word last line in a heading, or label wrapping inside a button. Long names and 40% longer text still fit |
 | V13 | Brand | "Runway", not "RunwayML" or "Runway AI", outside URLs and code. Wordmark at least 24 px high, never beside the symbol |
+| V18 | Rounded shell | Andrew's rule, 29 December 2026. Every docs, console and playground screen shows the rounded page shell, and it stays in place while the content scrolls and clips inside it. Checked in default, scrolled to the middle and scrolled to the end, at every size and in both themes. The exact shape at each size comes from the shared shell in the design system |
 
 ### Fix, but does not block
 
@@ -102,8 +103,8 @@ Where accessibility and Runway's own value conflict, accessibility wins. Use `fo
 
 Each finding names the file, element, check, measured value and expected value: "`KEY-1-create-key-default-390-dark.png`, Create button, V5: 36 px high, expected 40."
 
-- **Pass:** V1 to V13 all pass. Open V14 to V17 notes are listed.
-- **Fail:** any of V1 to V13 fails. The owning thread fixes it and sends the new export, and the same check runs again along with its neighbors.
+- **Pass:** V1 to V13 and V18 all pass. Open V14 to V17 notes are listed.
+- **Fail:** any of V1 to V13 or V18 fails. The owning thread fixes it and sends the new export, and the same check runs again along with its neighbors.
 - **Not reviewed:** no export yet, or a size or theme is missing. This is never counted as a pass.
 
 `scripts/visual-audit.mjs` measures V1, V2, V3, V5, V6 and V10 on built pages and HTML exports. The other checks, and all image-only exports, are reviewed by eye and by measuring the image.
@@ -114,10 +115,10 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 
 | Flow or surface | Files checked | 390 | 768 | 1440 | Open findings |
 | --- | --- | --- | --- | --- | --- |
-| DOC-1 | 5 files, 29 December 2026: 1440 dark and light, 768 dark, 390 dark and light | **Fail** | **Fail** | **Fail** | 8, listed below. 768 light was not supplied |
+| DOC-1 | 5 files, 29 December 2026: 1440 dark and light, 768 dark, 390 dark and light | **Fail** | **Fail** | **Fail** | 9, listed below. 768 light was not supplied |
 | KEY-1 | 20 redrawn files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console re-check findings 1 (768) and 2 |
-| ACC-1 | 8 redrawn files, dark only, 29 December 2026 | Pass | **Fail** | Pass | Console re-check finding 1 |
-| ACC-2 | 7 redrawn files, dark only, 29 December 2026 | Pass | Not reviewed | Pass | None. No 768 image was supplied |
+| ACC-1 | 8 redrawn files, dark only, 29 December 2026 | Pass, V18 open | **Fail** | Pass, V18 open | Console re-check finding 1 |
+| ACC-2 | 7 redrawn files, dark only, 29 December 2026 | Pass, V18 open | Not reviewed | Pass, V18 open | None. No 768 image was supplied |
 | BIL-1 | 14 redrawn files, dark only, 29 December 2026 | **Fail** | Not reviewed | **Fail** | Console re-check finding 2. No 768 image was supplied |
 | PLY-1 | 11 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 2, 6, 7, 8, 11 and 12 |
 | PLY-2 | 5 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 6, 7 and 9 |
@@ -125,6 +126,17 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 | PLY-4 | 4 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1 to 7 |
 
 Emails have two sizes, 390 and 640, and their results are under Emails below. Rows are added as other flows and the demo are submitted.
+
+### Rounded shell (V18), 29 December 2026
+
+| Surface | At rest, dark | Scrolled |
+| --- | --- | --- |
+| Docs | Rounded at 768 and 1440 on DOC-1. Square at 390 | Andrew found DOC-2 scrolled at 1440 without it. No scrolled screen has been sent for review |
+| Playground | Rounded at 768 and 1440 on PLY-1. Square at 390 | Not supplied |
+| Console | Rounded at 768 and 1440 on KEY-1. No shell at 390 | Not supplied |
+| Design system shell | Rounded at 768 and 1440. Square at 390 | Being added |
+
+No docs, console or playground flow can pass until its scrolled screens are checked, so results of Pass below cover the other checks only. ACC-1 and ACC-2 are signed-out pages without the shell, and the design system needs to say whether that is an exception.
 
 ### DOC-1 Quickstart, 29 December 2026
 
@@ -140,6 +152,7 @@ Checked from `docs/screens/DOC-1-quickstart-default-*.png`, in the default state
 | 6 | V8 | The page title is "Make your first video". The card and Open Graph image for this page say "Generate your first video" | One title |
 | 7 | V10 | The Go live card uses `console-card.jpg`, which has the cut-off step at its right edge | The corrected `console-card.jpg`, which now passes |
 | 8 | V6 | The callout has a 12 px radius. Added after the design system settled the value | 10 px radius, 12 px padding |
+| 9 | V13 | The footer says "Not made or endorsed by Runway." Added in a later look | "Independent concept by Andrew Ulloa. Not affiliated with Runway.", as on the console |
 
 What passes, measured: header 72 and 56 px, side navigation 240 px with 36 px rows, 720 px text column, card radius 16 px, code radius 12 px, and type sizes and line heights. Large flat colors match the tokens within 1 per channel. Light and dark have the same layout, and nothing is clipped. The example cost (60 credits, $0.60), ratio, language versions and link expiry match Runway's docs.
 
