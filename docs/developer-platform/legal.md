@@ -423,6 +423,18 @@ The set follows E1, E3 and E6. Policy emails name the rule, key and dates, promi
 
 POL-2e keeps its neutral wording. Whether it gives enough reasons for EU users is a question for a lawyer.
 
+### Account emails, round 2 (December 29, 2026)
+
+Checked at commit `79bfae3` on PR 12, by building the emails and reading the English text of the changed ones. ER1 to ER12 are resolved. All 113 English HTML files carry the concept label. Other languages weren't checked. No must-fix findings remain.
+
+PLY-8a was dropped, because senders share the link themselves (C9). Its duties move to the gift claim page: the sender's possible reward (C8), the claim date, and accepting the terms to claim. The gift screen review will check them.
+
+| ID | Level | Email | Change |
+| --- | --- | --- | --- |
+| ER13 | Should fix | POL-3e, POL-3f | An Enterprise customer suspended for severe harm fits neither. Use POL-3e's neutral opening with POL-3f's contract paragraph. |
+| ER14 | Should fix | PLY-9c | Add the `{Further options for the person's location}` placeholder. EU rules ask that people who report content are told how to challenge the decision ([Article 16(5)](https://eur-lex.europa.eu/eli/reg/2022/2065/oj)). |
+| ER15 | Should fix | PLY-7b | Link to the claim, so the person can see which work it names before sending a legal statement. |
+
 ## Design review checklist
 
 Reviews of finished designs will check these:
