@@ -20,7 +20,7 @@ The posting describes the job as owning "the moment someone goes from reading a 
 
 Three things start in R0 even though they finish later, because retrofitting them is expensive:
 
-- **Localization.** Templates allow for longer strings from the start.
+- **Localization.** Templates allow for longer strings from the start. In R1, one long-text and one Japanese or Korean layout test is enough. Reviewed translations come in R3.
 - **Accessibility, touch and reduced motion.** These are acceptance criteria for every release, not a final pass.
 - **Room for new content.** Each release has to add a model, a guide and a blog post without changing navigation.
 
@@ -290,7 +290,7 @@ A release is ready when all of these are true:
 
 ### Results
 
-The flow review's first round covered written specs only. 12 of the 55 flows at that time passed. After fixes to the product, legal and delivery files, 17 of 62 pass. Most of the rest wait on updated console and playground specs. Most failures trace to five blockers, listed here. Settled items still need a recheck by the flow review. No product screen has been submitted, so no release has passed.
+The flow review's first round covered written specs only. 12 of the 55 flows at that time passed. After fixes to the product, legal and delivery files, 17 of 62 pass. Most of the rest wait on updated console and playground specs. Most failures trace to five blockers, listed here. Settled items still need a recheck by the flow review. DOC-1 is the first product screen submitted. No release has passed.
 
 | Blocker | How it is being settled | Owner |
 | --- | --- | --- |
@@ -309,7 +309,7 @@ Paper file checks: the design system file passes F1 to F4. The docs, console, pl
 
 | Release | Visual | Flow | Accessibility |
 | --- | --- | --- | --- |
-| R1 | Card and OG samples only, 1 failure open | Specs failed | Not started |
+| R1 | Card and OG samples only, 1 failure open | Specs failed | DOC-1 in review, findings A to H open |
 | R2 | Not started | Specs failed | Not started |
 | R3 | Not started | Specs failed | Not started |
 | R4 | Not started | Specs failed | Not started |
