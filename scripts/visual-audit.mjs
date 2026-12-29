@@ -96,13 +96,21 @@ function measure({ colors, pairs, spacing, radii, heights, weights }) {
     if (rgba(css.backgroundColor)[3] > 0 && !onToken(css.backgroundColor)) {
       add(el, "V1", "background", css.backgroundColor);
     }
+    const toggle = el.matches("[role=switch], [role=checkbox], [role=radio]");
+    const control =
+      !toggle &&
+      (el.matches("button, select, [role=button], [role=combobox]") ||
+        (el.matches("input") && !/checkbox|radio|range|file/.test(el.type)));
     for (const side of ["Top", "Right", "Bottom", "Left"]) {
       const border = css[`border${side}Color`];
-      if (Number.parseFloat(css[`border${side}Width`]) && !onToken(border)) {
+      const visible =
+        Number.parseFloat(css[`border${side}Width`]) && rgba(border)[3] > 0;
+      if (visible && !onToken(border)) {
         add(el, "V1", `border-${side.toLowerCase()}`, border);
       }
       const padding = Number.parseFloat(css[`padding${side}`]);
-      if (!near(spacing, padding)) {
+      // Small controls use 10 px side padding, which is not a layout spacing step.
+      if (!(near(spacing, padding) || (control && padding === 10))) {
         add(el, "V3", `padding-${side.toLowerCase()}`, `${padding}px`);
       }
     }
@@ -121,9 +129,6 @@ function measure({ colors, pairs, spacing, radii, heights, weights }) {
         break;
       }
     }
-    const control =
-      el.matches("button, select, [role=button], [role=combobox]") ||
-      (el.matches("input") && !/checkbox|radio|range|file/.test(el.type));
     if (control && !near(heights, box.height)) {
       add(el, "V5", "height", `${Math.round(box.height * 100) / 100}px`);
     }

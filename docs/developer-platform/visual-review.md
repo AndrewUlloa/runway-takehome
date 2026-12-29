@@ -2,7 +2,7 @@
 
 The pass or fail standard for every screen, card, email and built page of the developer platform. The reviewer does not draw. Flow gaps and accessibility are reviewed separately, and a design is done only when all three reviews pass the same version.
 
-**Reference, in this order:** the current `design-system/tokens.json` and icons, then `design-system.md`, then Runway's live product. If a token changes, the new value applies to anything not yet passed, and passed screens are checked again.
+**Reference, in this order:** the current `design-system/tokens.json` and icons, then `design-system.md`, then Runway's live product. The baseline is the token set in PR 8 at commit `5edde1e`, which passed the accessibility check on 29 December 2026. A screen drawn with earlier values fails. If a token changes again, passed screens are checked again.
 
 ## Submitting a screen
 
@@ -26,7 +26,7 @@ Tolerance is 0 px in code and 1 px when measured from an image. Colors must matc
 | --- | --- | --- |
 | V1 | Color | Every flat color is a token used for its named role. No untokened hex values. Photos, generated media and card art are exempt |
 | V2 | Type | Geist or Geist Mono, with a fallback for Japanese and Korean. Every size and line height is a pair below. Weight is 400, 500 or 600 |
-| V3 | Spacing | Padding and gaps are 0, 1, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48 or 64 px. Space left over from centering or filling is exempt |
+| V3 | Spacing | Padding and gaps are 0, 1, 2, 4, 6, 8, 12, 16, 20, 24, 32, 40, 48 or 64 px. Small controls may use 10 px side padding. Space left over from centering or filling is exempt |
 | V4 | Alignment | Items meant to share an edge, baseline or center differ by 0 px. Opposite padding matches. No fractional positions |
 | V5 | Component size | Controls are 28, 32 or 40 px high, and match when side by side. Other sizes are listed below |
 | V6 | Radius, border and shadow | Values are tokens. A nested corner equals the outer radius minus the padding between them, to the nearest token, unless the design system sets the pair |
@@ -64,13 +64,20 @@ Headings use -0.02em tracking and display uses -0.025em. Japanese and Korean may
 
 ### Component sizes
 
+The full list is under "Component sizes" in `design-system.md`. These are the ones checked most often.
+
 | Component | Size |
 | --- | --- |
-| Side navigation | 240 px wide, 36 px rows, 48 px when collapsed |
+| Button | 28, 32 or 40 px high, with 10, 12 or 16 px side padding and 8, 8 or 12 px radius |
+| Field | 28, 32 or 40 px high, with 8, 8 or 10 px radius |
+| Side navigation | 240 px wide, 36 px rows with 10 px radius, 48 px when collapsed |
 | Docs header | 72 px, and 56 px on phones |
-| Dialog, drawer, toast, modal | 360, 400, 480 and 640 px wide |
-| Modal | 20 px radius and padding |
-| Card | 16 px radius, with 12 px on media inside |
+| Modal | 640 px wide, 20 px radius, 20 px padding |
+| Dialog | 360 px wide, 16 px radius, 24 px padding |
+| Drawer | 400 px wide, 20 px radius, 8 px inset |
+| Toast | 480 px wide, 12 px radius |
+| Asset card | 16 px radius, 6 px padding, 12 px radius on media inside |
+| Switch, checkbox, radio | 28 × 16 px, 16 px, 16 px |
 | Touch area on phones | 44 × 44 px, even when the visible control is smaller |
 
 Where accessibility and Runway's own value conflict, accessibility wins. Use `focus-solid` and `control-border-accessible`, not `border-focus` and `control-border`.
@@ -95,4 +102,21 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 | KEY-1 | None yet | Not reviewed | Not reviewed | Not reviewed | |
 | PLY-1 to PLY-4 | None yet | Not reviewed | Not reviewed | Not reviewed | |
 
-Rows are added as other flows, emails, card art and the demo are submitted.
+Rows are added as other flows, emails and the demo are submitted.
+
+### Card and Open Graph samples, 29 December 2026
+
+Checked against `cards/imagery.md`. Andrew has not chosen the direction, so these results cover execution only.
+
+| Files | Result | Measured |
+| --- | --- | --- |
+| 16 `*-og-*.jpg` page samples, and 5 `long-title-og-*.jpg` | Pass | All 1200 × 630 px. Lockup starts at x 64, y 56 in every file. Text stays inside the 64 px side margins and 940 px title width. Lowest sampled contrast is 6.9:1 |
+| 10 of 11 `*-card.jpg` | Pass | All 1280 × 720 px, with no visible defects |
+| `console-card.jpg` | **Fail** | A sliver of a ninth step, about 11 px wide, is cut off at the right edge (x 1269 to 1280, y 64 to 82) |
+| Card titles and captions, `quickstart-loop.mp4` | Not reviewed | Card text will be checked on the docs pages |
+
+Notes that do not block:
+
+- **Color families are close.** Mean hue is 241° and 245° for Generate and 248° for Playground, and 28° for Get started and 14° for Releases. Gift and release also share a form, so those two images are nearly the same picture.
+- **Two Runway marks** appear on `share-sample-og-en.jpg`: the lockup and the watermark in the creation. The specification keeps the watermark on purpose.
+- **Page type is unreadable at 240 px wide.** The title still reads, and the type is also in the alternative text.
