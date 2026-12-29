@@ -82,7 +82,7 @@ export function CopyButton({
   return (
     <LazyMotion features={domAnimation} strict>
       <button
-        aria-label={label}
+        aria-label={state === "idle" || iconOnly ? label : visible[state]}
         className="button copy-button"
         data-icon-only={iconOnly || undefined}
         data-state={state}
