@@ -366,7 +366,6 @@ export function ResultPane(props: Props) {
           <Next
             action={
               <Button
-                aria-label={t("Use the aquarium prompt")}
                 onClick={() => props.onSuggest(AQUARIUM_PROMPT)}
                 variant="secondary"
               >
