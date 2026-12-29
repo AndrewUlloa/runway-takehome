@@ -51,9 +51,16 @@ const escapeHtml = (text) =>
 /** Keeps the last two words of a heading together, so no word sits alone. */
 const noWidow = (text) => text.replace(/ ([^ ]+)$/u, "\u00a0$1");
 
-/** Stops Korean words, code and addresses from breaking in odd places. */
+/** Breaks Japanese between phrases and Korean between words, where supported. */
 const wrapRule = (locale) =>
-  locale === "ko" ? "word-break:keep-all;overflow-wrap:break-word;" : "";
+  ({
+    ja: "word-break:auto-phrase;",
+    ko: "word-break:keep-all;",
+  })[locale] ?? "";
+
+/** Model names such as Gen-4.5 stay on one line. */
+const keepNames = (text) =>
+  text.replace(/Gen-[\d.]*\d/gu, '<span style="white-space:nowrap">$&</span>');
 
 const darkRules = (prefix) =>
   [
@@ -77,15 +84,18 @@ export function renderHtml(email, { locale, t, assets }) {
   const isCjk = locale in FONTS;
   const wrap = wrapRule(locale);
   const text = (size, line, color, weight = 400) =>
-    `margin:0;font-family:${font};font-size:${size}px;line-height:${line}px;font-weight:${weight};color:${color};${wrap}`;
+    `margin:0;font-family:${font};font-size:${size}px;line-height:${line}px;font-weight:${weight};color:${color};overflow-wrap:break-word;${wrap}`;
   const body = text(16, 28, LIGHT.ink);
   const html = (value) => escapeHtml(t(value));
-  const title = isCjk ? html(email.title) : noWidow(html(email.title));
+  const rich = (value) => keepNames(html(value));
+  const title = isCjk
+    ? rich(email.title)
+    : keepNames(noWidow(html(email.title)));
 
   const paragraphs = email.body
     .map(
       (line, index) =>
-        `<p class="ink" style="${body}${index ? "padding-top:16px;" : ""}">${html(line)}</p>`,
+        `<p class="ink" style="${body}${index ? "padding-top:16px;" : ""}">${rich(line)}</p>`,
     )
     .join("\n");
 
@@ -94,10 +104,10 @@ export function renderHtml(email, { locale, t, assets }) {
     : "";
 
   const rows = email.rows.length
-    ? `<tr><td style="padding-top:24px"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse">${email.rows
+    ? `<tr><td style="padding-top:24px"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;table-layout:fixed">${email.rows
         .map(
           ([label, value]) =>
-            `<tr><th class="muted line" scope="row" align="left" valign="top" width="40%" style="width:40%;padding:12px 16px 12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.muted)}text-align:left">${html(label)}</th><td class="ink line" valign="top" style="padding:12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.ink)}">${html(value)}</td></tr>`,
+            `<tr><th class="muted line" scope="row" align="left" valign="top" width="40%" style="width:40%;padding:12px 16px 12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.muted)}text-align:left">${rich(label)}</th><td class="ink line" valign="top" style="padding:12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.ink)}">${rich(value)}</td></tr>`,
         )
         .join("")}</table></td></tr>`
     : "";
@@ -107,13 +117,13 @@ export function renderHtml(email, { locale, t, assets }) {
     : "";
 
   const note = email.note
-    ? `<tr><td style="padding-top:24px"><p class="muted" style="${text(16, 28, LIGHT.muted)}">${html(email.note)}</p></td></tr>`
+    ? `<tr><td style="padding-top:24px"><p class="muted" style="${text(16, 28, LIGHT.muted)}">${rich(email.note)}</p></td></tr>`
     : "";
 
   const links = email.links
     .map(
       (label) =>
-        `<a href="{link}" style="display:inline-block;padding:12px 24px 12px 0;color:${ON_BAR};text-decoration:underline">${html(label)}</a>`,
+        `<a href="{link}" style="display:inline-block;padding:4px 24px 4px 0;color:${ON_BAR};text-decoration:underline">${html(label)}</a>`,
     )
     .join("");
 
@@ -147,7 +157,7 @@ ${code}${rows}${action}${note}
 </table>
 </td></tr>
 <tr><td class="pad" bgcolor="${BAR}" style="background-color:${BAR};padding:32px 64px"><p style="${text(14, 22, ON_BAR)}">${html(email.reason)}</p>
-<div style="padding:4px 0;font-family:${font};font-size:14px;line-height:22px;color:${ON_BAR}">${links}</div>
+<div style="padding:12px 0;font-family:${font};font-size:14px;line-height:22px;color:${ON_BAR}">${links}</div>
 <p style="${text(14, 22, ON_BAR)}">© ${YEAR} Runway</p></td></tr>
 </table>
 </td></tr></table>
