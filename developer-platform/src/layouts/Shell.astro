@@ -80,8 +80,15 @@ const hasSidebar = Astro.slots.has("sidebar");
 
 <script>
   import { ROUTES } from "../docs/links";
+  import { watchFade } from "../lib/scroll-fade";
   import "./phone-menu";
   import { STORAGE_KEY } from "../sim/store";
+
+  for (const list of document.querySelectorAll<HTMLElement>(
+    ".sidebar, .menu-list, .toc",
+  )) {
+    watchFade(list);
+  }
 
   document.querySelector("#start-over")?.addEventListener("click", () => {
     try {

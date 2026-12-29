@@ -1,6 +1,13 @@
 import { Menu } from "@base-ui/react/menu";
 import type { VariantProps } from "class-variance-authority";
-import { COLLISION_PADDING, itemVariants, layer, popup } from "./menu-styles";
+import { watchFade } from "../../lib/scroll-fade";
+import {
+  COLLISION_PADDING,
+  itemVariants,
+  layer,
+  popup,
+  popupList,
+} from "./menu-styles";
 
 export const DropdownMenu = (props: Menu.Root.Props) => (
   <Menu.Root modal={false} {...props} />
@@ -20,7 +27,9 @@ export function DropdownMenuContent({
         sideOffset={6}
       >
         <Menu.Popup className={popup.join(" ")} data-slot="dropdown-menu">
-          {children}
+          <div className={popupList} ref={watchFade}>
+            {children}
+          </div>
         </Menu.Popup>
       </Menu.Positioner>
     </Menu.Portal>

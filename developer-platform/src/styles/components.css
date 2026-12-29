@@ -208,3 +208,80 @@
   clip-path: inset(50%);
   white-space: nowrap;
 }
+
+/* Lists that scroll inside a panel. Each end fades only while more lies past
+   it, over the last 32 px of scrolling. The page itself never fades. */
+.scroll-fade,
+.sidebar,
+.menu-list,
+.toc {
+  --fade: 32px;
+  --fade-start: 0px;
+  --fade-end: 0px;
+  /* Keyboard focus lands clear of the fade. */
+  scroll-padding-block: var(--fade);
+  mask-image: linear-gradient(
+    transparent,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent
+  );
+}
+
+/* Elsewhere, src/lib/scroll-fade.ts sets the two lengths. */
+@supports (animation-timeline: scroll(self)) {
+  .scroll-fade,
+  .sidebar,
+  .menu-list,
+  .toc {
+    animation-name: fade-start, fade-end;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(self), scroll(self);
+    animation-range:
+      0 var(--fade),
+      calc(100% - var(--fade)) 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  .scroll-fade,
+  .sidebar,
+  .menu-list,
+  .toc {
+    mask-image: none;
+  }
+}
+
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes fade-start {
+  from {
+    --fade-start: 0px;
+  }
+
+  to {
+    --fade-start: 32px;
+  }
+}
+
+@keyframes fade-end {
+  from {
+    --fade-end: 32px;
+  }
+
+  to {
+    --fade-end: 0px;
+  }
+}

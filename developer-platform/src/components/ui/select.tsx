@@ -1,7 +1,14 @@
 import { Select as Base } from "@base-ui/react/select";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Check, ChevronDown } from "lucide-react";
-import { COLLISION_PADDING, itemVariants, layer, popup } from "./menu-styles";
+import { watchFade } from "../../lib/scroll-fade";
+import {
+  COLLISION_PADDING,
+  itemVariants,
+  layer,
+  popup,
+  popupList,
+} from "./menu-styles";
 
 const triggerVariants = cva(
   "inline-flex cursor-pointer items-center justify-between gap-2 text-start text-text-primary data-disabled:cursor-not-allowed data-disabled:text-text-tertiary",
@@ -61,7 +68,9 @@ export function SelectContent({
         sideOffset={6}
       >
         <Base.Popup className={popup.join(" ")} data-slot="select-content">
-          <Base.List className="outline-none">{children}</Base.List>
+          <Base.List className={popupList} ref={watchFade}>
+            {children}
+          </Base.List>
         </Base.Popup>
       </Base.Positioner>
     </Base.Portal>

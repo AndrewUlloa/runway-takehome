@@ -6,9 +6,13 @@ import { cva } from "class-variance-authority";
 export const layer = "z-50 outline-none";
 
 export const popup = [
-  "max-h-(--available-height) max-w-(--available-width) min-w-(--anchor-width) overflow-y-auto overscroll-contain rounded-2xl border border-border-strong bg-bg-elevated p-1.5 text-text-primary [box-shadow:var(--shadow-lg)] outline-none",
+  "flex max-h-(--available-height) max-w-(--available-width) min-w-(--anchor-width) flex-col rounded-2xl border border-border-strong bg-bg-elevated p-1.5 text-text-primary [box-shadow:var(--shadow-lg)] outline-none",
   "origin-(--transform-origin) transition-[opacity,scale] duration-(--duration-fast) ease-standard data-ending-style:scale-97 data-ending-style:opacity-0 data-starting-style:scale-97 data-starting-style:opacity-0",
 ];
+
+/** The list scrolls inside the popup, so its fade leaves the border alone. */
+export const popupList =
+  "scroll-fade min-h-0 overflow-y-auto overscroll-contain outline-none";
 
 /** The pointer gets a fill. The arrow keys get a ring as well. */
 export const itemVariants = cva(

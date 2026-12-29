@@ -332,61 +332,14 @@ html:has(.menu-panel:popover-open) {
   overflow: hidden;
 }
 
-/* The list scrolls on its own. Each end fades only while more lies past it. */
 .menu-list {
   flex: 1;
   min-height: 0;
   overflow-y: auto;
   overscroll-behavior: contain;
-  scroll-padding-block: var(--space-24);
   /* Rows have 12 px of their own, so their words line up with the logo. */
   padding: var(--space-8) calc(var(--menu-edge) - var(--space-12))
     var(--space-24);
-}
-
-@supports (animation-timeline: scroll(self)) {
-  .menu-list {
-    --fade-start: 0px;
-    --fade-end: 0px;
-    mask-image: linear-gradient(
-      transparent,
-      #000 var(--fade-start),
-      #000 calc(100% - var(--fade-end)),
-      transparent
-    );
-    animation: menu-fade linear both;
-    animation-timeline: scroll(self);
-  }
-}
-
-@property --fade-start {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
-@property --fade-end {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
-@keyframes menu-fade {
-  0% {
-    --fade-start: 0px;
-    --fade-end: 24px;
-  }
-
-  5%,
-  95% {
-    --fade-start: 24px;
-    --fade-end: 24px;
-  }
-
-  100% {
-    --fade-start: 24px;
-    --fade-end: 0px;
-  }
 }
 
 .menu-links {
