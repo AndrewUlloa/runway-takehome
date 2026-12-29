@@ -1374,6 +1374,36 @@ export const groups = [
         reason: "You’re getting this because you sent this appeal.",
         links: ["Usage Policy", "Contact support"],
       },
+      {
+        id: "POL-3m",
+        slug: "appeal-suspension-stays-severe-enterprise",
+        tone: "danger",
+        kind: "required",
+        status: "proposed",
+        release: "R4",
+        trigger:
+          "The suspension stays after an appeal, severe harm, Enterprise contract. Leaves out the reason on purpose",
+        to: APPEAL_PEOPLE,
+        opens: "Appeal status, suspension stays",
+        category: "Policy · Decision",
+        subject: "Decision on your appeal",
+        preview: "The suspension stays in place.",
+        title: "The suspension stays in place",
+        body: [
+          "We reviewed your appeal. The suspension from January 18 stays in place.",
+          "API keys no longer work. Your contract sets what happens to fees and credits, and when access ends. Priya Nair, your account manager, can go through it with you.",
+          "{Further options for the person’s location}",
+        ],
+        rows: [
+          ["Case", "58213"],
+          ["Decided", "January 21, 13:15 UTC"],
+          ["Account manager", "Priya Nair"],
+        ],
+        action: "Read the decision",
+
+        reason: WHY.appeal,
+        links: ["Usage Policy", "Contact support"],
+      },
     ],
   },
   {
@@ -2208,7 +2238,11 @@ export const groups = [
         note: "A counter-notice is a legal statement. It needs your contact details and signature, and we send a copy to the person who made the claim.",
         reason:
           "You’re getting this because you shared this creation. Policy notices can’t be turned off.",
-        links: ["How counter-notices work", "Contact support"],
+        links: [
+          "Read the claim",
+          "How counter-notices work",
+          "Contact support",
+        ],
       },
       {
         id: "PLY-8b",
@@ -2411,6 +2445,7 @@ export const groups = [
         body: [
           "We reviewed your report and found that the creation doesn’t break the Usage Policy, so its public link still works.",
           "If you have more to tell us, you can ask for another review.",
+          "{Further options for the person’s location}",
         ],
         rows: [
           ["Case", "60417"],

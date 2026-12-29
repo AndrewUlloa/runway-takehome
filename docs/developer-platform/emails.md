@@ -6,7 +6,7 @@ Every email the developer platform sends, what triggers it, who gets it and whic
 
 - **Paper file:** [Runway Dev · Emails](https://app.paper.design/file/01MB1TAD077V0A866Y0K2ZCYBH/Pa2)
 - **Source:** `emails/content.mjs` (copy), `emails/template.mjs` (layout), `emails/locales/` (translations)
-- **Size:** 104 emails in English, Japanese, Korean, French and Brazilian Portuguese, as HTML and plain text, light and dark. Nine have a second version for Developers who opted in
+- **Size:** 105 emails in English, Japanese, Korean, French and Brazilian Portuguese, as HTML and plain text, light and dark. Nine have a second version for Developers who opted in
 
 These are designs. Nothing here sends email. Names, amounts and dates are samples, and each sample stands alone. In the samples, **Northlight** is the organization and **Storefront** is one of its projects.
 
@@ -18,7 +18,7 @@ Each HTML file carries the concept label below the email. The label is not part 
 | --- | --- | --- |
 | Live | Runway's public docs show this email, or the event it reports, exists today. The copy here is new | 7 |
 | Partial | Only part of it is documented, such as an event with no email | 17 |
-| Proposed | The feature or rule is new in this plan | 80 |
+| Proposed | The feature or rule is new in this plan | 81 |
 
 ## What Runway sends today
 
@@ -134,11 +134,11 @@ No email promises that every step happens in order, because Runway may act at on
 
 | Appeal of | Received | Restored | Decision stays |
 | --- | --- | --- | --- |
-| Suspended organization | POL-3a | POL-3c | POL-3d, POL-3e for severe harm, POL-3f for Enterprise |
+| Suspended organization | POL-3a | POL-3c | POL-3d, POL-3e for severe harm, POL-3f for Enterprise, POL-3m for both |
 | Restricted model | POL-3g | POL-3h | POL-3i |
 | Removed creation | POL-3j | POL-3k | POL-3l |
 
-POL-3b asks for more information on any appeal. POL-3e gives no reason on purpose. A creation removed after a copyright claim uses a counter-notice instead (PLY-7b).
+POL-3b asks for more information on any appeal. POL-3e and POL-3m give no reason on purpose. A creation removed after a copyright claim uses a counter-notice instead (PLY-7b).
 
 ### Leaked keys
 
@@ -150,7 +150,7 @@ English (US) is the source. The other four are Japanese, Korean, French and Braz
 
 **Runway's app is English only today**, according to its Help Center, so there were no existing translations or approved terms to reuse. These four are this plan's choice. Claude wrote the translations.
 
-**Review status:** Andrew read and approved the translations on December 29, 2026. That covers the version in commit `74f1ae7`: 824 of today's 957 texts in each language. The other 133 were added later, for the new emails and the fixes from review, and are **not approved yet**. No approved text changed.
+**Review status:** Andrew read and approved the translations on December 29, 2026. That covers the version in commit `74f1ae7`: 824 of today's 958 texts in each language. The other 134 were added later, for the new emails and the fixes from review, and are **not approved yet**. No approved text changed.
 
 - Product names, model names, key names, code and URLs stay in English.
 - Each file sets its `lang`. Japanese titles break between phrases, not inside words.
@@ -167,7 +167,7 @@ Each of these events has one sample. The others need their own words before laun
 | KEY-5a, KEY-5b | A key still in use | An unused key |
 | INT-3 | An incident that is open | An incident that changed or ended |
 
-## All 104 emails
+## All 105 emails
 
 This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` after changing it.
 
@@ -243,6 +243,7 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | POL-3j | We got your appeal for a removed creation | An appeal of a removed creation is submitted | The person who shared it | Appeal status, received | Required | Proposed | R3 |
 | POL-3k | Your creation is public again | A removed creation is restored after an appeal | The person who shared it | Appeal status, restored | Required | Proposed | R3 |
 | POL-3l | Decision on your appeal for a removed creation | A creation stays removed after an appeal | The person who shared it | Appeal status, removal stays | Required | Proposed | R3 |
+| POL-3m | Decision on your appeal | The suspension stays after an appeal, severe harm, Enterprise contract. Leaves out the reason on purpose | The person who appealed, Owner, Admins | Appeal status, suspension stays | Required | Proposed | R4 |
 
 ### Keys: created, expiring, rotated and exposed
 
@@ -345,10 +346,10 @@ To change a sentence, edit `content.mjs`, then update the same key in each file 
 
 ## Checked
 
-- All 104 emails in five languages at 390 and 640 px, plus the nine opted-in versions: no overflow, no title over two lines, no wrapped button. English was also checked in dark.
+- All 105 emails in five languages at 390 and 640 px, plus the nine opted-in versions: no overflow, no title over two lines, no wrapped button. English was also checked in dark.
 - The same files at 320 px, and with text at 200%: nothing is cut off.
 - Colors, type and spacing against the design tokens, in light and dark, with the exceptions above.
-- All images off, on all 104 emails in English and the nine opted-in versions.
+- All images off, on all 105 emails in English and the nine opted-in versions.
 
 Not checked: screen readers, and real email clients such as Gmail, Outlook and Apple Mail. The checks ran in Chromium only. Outlook on Windows ignores rounded corners, and some clients change dark colors themselves.
 
@@ -363,7 +364,7 @@ Not checked: screen readers, and real email clients such as Gmail, Outlook and A
 7. Gift rules, including expiry and refunds, need a lawyer.
 8. What happens to leftover credits and stored files when an account closes?
 
-Where the answer is a rule, a contract term or a legal point, the copy keeps a visible `{placeholder}`. Only Runway can fill those in, and they should not be guessed. They are in ACC-1c, ACC-4a to ACC-4d, ACC-6c, DOC-4, ENT-3b to ENT-3d, ENT-5c, PLY-7b, POL-2d, POL-3d to POL-3f, POL-3i and POL-3l.
+Where the answer is a rule, a contract term or a legal point, the copy keeps a visible `{placeholder}`. Only Runway can fill those in, and they should not be guessed. They are in ACC-1c, ACC-4a to ACC-4d, ACC-6c, DOC-4, ENT-3b to ENT-3d, ENT-5c, PLY-7b, POL-2d, PLY-9c, POL-3d to POL-3f, POL-3i, POL-3l and POL-3m.
 
 Model names, retirement dates and support replies are samples instead. The Gen-4 Aleph dates in INT-2a to INT-2c are made up, not Runway's.
 
