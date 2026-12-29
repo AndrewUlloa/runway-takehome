@@ -6,9 +6,9 @@ Every email the developer platform sends, what triggers it, who gets it and whic
 
 - **Paper file:** [Runway Dev · Emails](https://app.paper.design/file/01MB1TAD077V0A866Y0K2ZCYBH/Pa2)
 - **Source:** `emails/content.mjs` (copy), `emails/template.mjs` (layout), `emails/locales/` (translations)
-- **Size:** 120 emails in English, Japanese, Korean, French and Brazilian Portuguese, as HTML and plain text, light and dark. Nine have a second version for Developers who opted in, with a next step a Developer can take
+- **Size:** 121 emails in English, Japanese, Korean, French and Brazilian Portuguese, as HTML and plain text, light and dark. Nine have a second version for Developers who opted in, with a next step a Developer can take
 
-These are designs. Nothing here sends email. Names, amounts and dates are samples, and each sample stands alone. In the samples, **Northlight** is the organization and **Storefront** is one of its projects.
+These are designs. Nothing here sends email. Names, amounts and dates are samples, and each sample stands alone. In the samples, **Northlight** is the organization and **Storyboard app** is one of its projects.
 
 Each HTML file carries the concept label below the email. The label is not part of the design.
 
@@ -18,7 +18,7 @@ Each HTML file carries the concept label below the email. The label is not part 
 | --- | --- | --- |
 | Live | Runway's public docs show this email, or the event it reports, exists today. The copy here is new | 7 |
 | Partial | Only part of it is documented, such as an event with no email | 19 |
-| Proposed | The feature or rule is new in this plan | 94 |
+| Proposed | The feature or rule is new in this plan | 95 |
 
 ## What Runway sends today
 
@@ -77,7 +77,7 @@ The colored line above the title says how serious the email is. Red is for somet
 1. **Required emails cannot be turned off.** They cover money, access, keys, policy and terms. They have no unsubscribe link, and the footer says why.
 2. **Optional emails are off until chosen, with one exception.** ACC-3b, which tells someone their invitation was accepted, is on by default. All of them link to Email settings, where they can be turned off.
 3. **Promotional emails need consent and one-click unsubscribe.** These are the first request tip (ACC-1c) and the monthly release digest (DOC-4). Both also need Runway's postal address.
-4. **One email per event.** Limits send at 80% and 100%, once each per period. A payment incident sends one email per attempt, then one when it recovers.
+4. **One email per event.** Limits send at 80% and 100%, once each per period. A payment incident sends one email per attempt, then one when it recovers. If the console can't confirm a one-time payment, the next email is the receipt (BIL-1) or the failure (BIL-3f).
 5. **No email when nothing is needed.** Tasks marked `THROTTLED` are waiting for a free slot and run on their own. A single blocked request returns an error in the API and the console, not an email.
 6. **Never include** a full API key, a prompt, an output or details about an end user.
 7. **Every email has a matching screen**, so someone who misses the email still finds the problem in the console.
@@ -105,7 +105,7 @@ The 3 day key, 30 day model and 90% commitment emails reuse the copy of the leve
 | Payments, balance, limits and project caps | Owner, Admins, Billing admins |
 | Keys | Owner, Admins and the person who created the key |
 | Policy notices, warnings, restrictions, suspensions | Owner and Admins only |
-| Terms changes, for the organization and yourself | Owner and Admins (ACC-4a, ACC-4b) |
+| Terms changes, for the organization and yourself | Owner and Admins (ACC-4a, ACC-4b, ACC-4e) |
 | Terms changes, for yourself | Billing admins, Developers and Viewers (ACC-4c, ACC-4d) |
 
 Enterprise organizations have their own contract, so they don't get the terms emails.
@@ -140,7 +140,7 @@ No email promises that every step happens in order, because Runway may act at on
 
 POL-3b asks for more information on any appeal. POL-3e and POL-3m give no reason on purpose.
 
-A creation removed after a copyright claim uses a counter-notice instead (PLY-7b). PLY-7c confirms it arrived, PLY-7d says the creation is public again and PLY-7e says it stays removed. The waiting period and any next step stay as placeholders, because they are legal points.
+A creation removed after a copyright claim uses a counter-notice instead (PLY-7b). PLY-7c confirms it arrived, PLY-7d says the creation is public again and PLY-7e says it stays removed. The waiting period and the reason are marked examples, because they are legal points.
 
 Someone who reported a creation can ask for a second review. PLY-9d and PLY-9e give that decision.
 
@@ -152,7 +152,7 @@ Someone who reported a creation can ask for a second review. PLY-9d and PLY-9e g
 | Accept the terms | ACC-8e | ACC-8g | ACC-8h | ACC-8i |
 | A different role | ACC-8f | ACC-6a | ACC-8h | ACC-8i |
 
-ACC-8h and ACC-8i show a role request. A terms request uses the same layout with its own request row.
+ACC-8h and ACC-8i show a role request. A terms request uses the same layout with its own request row. Requests to accept the terms are not sent to Enterprise organizations.
 
 ### Leaked keys
 
@@ -164,13 +164,13 @@ English (US) is the source. The other four are Japanese, Korean, French and Braz
 
 **Runway's app is English only today**, according to its Help Center, so there were no existing translations or approved terms to reuse. These four are this plan's choice. Claude wrote the translations.
 
-**Review status:** Andrew approved the translations twice on December 29, 2026: the 824 texts in commit `74f1ae7`, then the 133 newer ones up to `79bfae3`. Today's emails use 1,052 texts in each language. 952 are approved and unchanged. The other 100 came later and are **not approved yet**. Five approved texts are no longer used, because their English changed: two in the identity check emails (PLY-2a, PLY-2b) and three in the support emails (ACC-9a, ACC-9b).
+**Review status:** Andrew approved the translations twice on December 29, 2026: the 824 texts in commit `74f1ae7`, then the 133 newer ones up to `79bfae3`. Today's emails use 1,058 texts in each language. 933 are approved and unchanged. The other 125 came later and are **not approved yet**. They include 24 that replace approved texts: 9 where the sample project is now Storyboard app, 10 where an example fills a placeholder, 3 support texts and 2 identity check texts.
 
 - Product names, model names, key names, code and URLs stay in English.
 - Each file sets its `lang`. Japanese titles break between phrases, not inside words.
 - The build fails if a string has no translation.
 
-## All 120 emails
+## All 121 emails
 
 This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` after changing it.
 
@@ -204,8 +204,8 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | LIM-1a | Production web has used 80% of its monthly cap | A key reaches 80% of its monthly cap | Owner, Admins, and the key’s creator | Limits, cap near | Required | Proposed | R2 |
 | LIM-1b | Production web has stopped: monthly cap reached | A key reaches its monthly cap | Owner, Admins, and the key’s creator | Limits, cap reached | Required | Proposed | R2 |
-| LIM-1g | Storefront has used 80% of its monthly cap | A project reaches 80% of its monthly cap | Owner, Admins, Billing admins. Developers can opt in | Limits, cap near | Required | Proposed | R2 |
-| LIM-1h | Storefront has stopped: monthly cap reached | A project reaches its monthly cap | Owner, Admins, Billing admins. Developers can opt in | Limits, cap reached | Required | Proposed | R2 |
+| LIM-1g | Storyboard app has used 80% of its monthly cap | A project reaches 80% of its monthly cap | Owner, Admins, Billing admins. Developers can opt in | Limits, cap near | Required | Proposed | R2 |
+| LIM-1h | Storyboard app has stopped: monthly cap reached | A project reaches its monthly cap | Owner, Admins, Billing admins. Developers can opt in | Limits, cap reached | Required | Proposed | R2 |
 | LIM-1c | Close to the daily limit for Gen-4.5 | The organization reaches 80% of a model’s daily limit | Owner, Admins, Billing admins. Developers can opt in. At most one a day per model | Limits, daily limit near | Required | Partial | R2 |
 | LIM-1d | Daily limit reached for Gen-4.5 | First 429 for a model’s daily limit | Owner, Admins, Billing admins. Developers can opt in. At most one a day per model | Limits, daily limit reached | Required | Partial | R2 |
 | LIM-1e | Northlight is close to its purchase cap | Purchases reach 80% of the tier’s 30-day cap | Owner, Admins, Billing admins | Billing, purchase cap near | Required | Proposed | R2 |
@@ -224,9 +224,9 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | ACC-8d | Nobody answered your request for credits | Nobody answers a request for credits for 7 days | The person who asked | Request, expired | Required | Proposed | R3 |
 | ACC-9a | We got your message | Someone sends a support request | The person who wrote in | Support case | Required | Partial | R1 |
 | ACC-9b | Re: Failed tasks in Northlight | Support replies | The person who wrote in | Support case | Required | Partial | R1 |
-| ACC-8e | Jonas Weber is asking you to accept the Terms of Use | A member needs the terms accepted for the organization | Owner, Admins | Terms, pending request | Required | Proposed | R3 |
+| ACC-8e | Jonas Weber is asking you to accept the Terms of Use | A member needs the terms accepted for the organization | Owner, Admins. Not sent to Enterprise organizations | Terms, pending request | Required | Proposed | R3 |
 | ACC-8f | Jonas Weber is asking for the Developer role | A member asks for a different role | Owner, Admins | Members, pending request | Required | Proposed | R3 |
-| ACC-8g | The Terms of Use are accepted for Northlight | An Owner or Admin accepts the terms after a request. A new role sends ACC-6a | The person who asked | Playground | Required | Proposed | R3 |
+| ACC-8g | The Terms of Use are accepted for Northlight | An Owner or Admin accepts the terms after a request. A new role sends ACC-6a | The person who asked. Not sent to Enterprise organizations | Playground | Required | Proposed | R3 |
 | ACC-8h | Your request for access was declined | Someone declines a request for terms or access. Sample shows access | The person who asked | Request, declined | Required | Proposed | R3 |
 | ACC-8i | Nobody answered your request for access | Nobody answers a request for terms or access for 7 days. Sample shows access | The person who asked | Request, expired | Required | Proposed | R3 |
 
@@ -258,7 +258,7 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 
 | ID | Subject | Sent when | Sent to | Matching screen | Type | Status | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| KEY-1 | New API key for Storefront: Production web | A production API key is created | Owner, Admins, and the key’s creator | Key detail | Required | Proposed | R1 |
+| KEY-1 | New API key for Storyboard app: Production web | A production API key is created | Owner, Admins, and the key’s creator | Key detail | Required | Proposed | R1 |
 | KEY-3 | Your old key stops tomorrow and is still in use | 1 day before a rotated key stops, if it still gets traffic | Owner, Admins, and the key’s creator | Key detail, rotation | Required | Proposed | R2 |
 | KEY-4a | We disabled a leaked key: Production web | Runway confirms the full key is public and disables it | The key’s creator, Owner, Admins | Key detail, disabled | Required | Proposed | R1 |
 | KEY-4b | Production web was disabled | Someone disables a production key | Owner, Admins, and the key’s creator | Key detail, disabled | Required | Proposed | R1 |
@@ -275,7 +275,7 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | ID | Subject | Sent when | Sent to | Matching screen | Type | Status | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | ACC-1a | 48219036 is your Runway code | Sign-up, or a new login email | The address being verified | Sign up, enter code | Required | Live | R1 |
-| ACC-1b | Storefront is ready. Make your first request | First project is created | The Owner | Project home, first steps | Required | Proposed | R1 |
+| ACC-1b | Storyboard app is ready. Make your first request | First project is created | The Owner | Project home, first steps | Required | Proposed | R1 |
 | ACC-1c | Need a hand with your first request? | No successful request 3 days after the first key. Sent once | The key’s creator | Quickstart | Promotional | Proposed | R2 |
 | ACC-2a | Reset your Runway password | Someone asks to reset a password | The account holder | Choose a new password | Required | Partial | R1 |
 | ACC-2b | New login to your Runway account | Login from a device we haven’t seen | The account holder | Account, security | Required | Proposed | R1 |
@@ -284,6 +284,7 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | ACC-4b | 7 days left to accept the updated Terms of Use | 7 days before new terms take effect, still not accepted | Owner, Admins. Not sent to Enterprise organizations | Review changed terms | Required | Proposed | R2 |
 | ACC-4c | Please review our updated Terms of Use | Terms change in a way that needs acceptance | Billing admins, Developers, Viewers. Not sent to Enterprise organizations | Review changed terms | Required | Proposed | R2 |
 | ACC-4d | 7 days left to accept the updated Terms of Use | 7 days before new terms take effect, this person hasn’t accepted | Billing admins, Developers, Viewers. Not sent to Enterprise organizations | Review changed terms | Required | Proposed | R2 |
+| ACC-4e | 7 days left to accept the new terms and prices | 7 days before new terms that change prices or autobilling take effect, still not accepted | Owner, Admins. Not sent to Enterprise organizations | Review changed terms | Required | Proposed | R2 |
 
 ### Team and projects
 
@@ -315,7 +316,7 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | PLY-9c | Decision on your report | The report is decided and the creation stays | The person who reported it | Report status, decided | Required | Proposed | R3 |
 | PLY-7c | We got your counter-notice | The creation’s owner sends a counter-notice | The creation’s owner | Creation, counter-notice received | Required | Proposed | R3 |
 | PLY-7d | Your creation is public again | A creation is restored after a counter-notice | The creation’s owner | Creation, public | Required | Proposed | R3 |
-| PLY-7e | Decision on your counter-notice | A creation stays removed after a counter-notice | The creation’s owner | Creation, removed, decision | Required | Proposed | R3 |
+| PLY-7e | Update on your counter-notice | A creation stays removed after a counter-notice | The creation’s owner | Creation, removed, counter-notice update | Required | Proposed | R3 |
 | PLY-9d | Decision on your second review | A second review of a report removes the creation | The person who reported it | Report status, second decision | Required | Proposed | R3 |
 | PLY-9e | Decision on your second review | A second review of a report keeps the creation | The person who reported it | Report status, second decision | Required | Proposed | R3 |
 
@@ -364,11 +365,11 @@ To change a sentence, edit `content.mjs`, then update the same key in each file 
 
 ## Checked
 
-- All 120 emails in five languages at 390 and 640 px, plus the nine opted-in versions: no overflow, no title over two lines, no wrapped button. English was also checked in dark.
+- All 121 emails in five languages at 390 and 640 px, plus the nine opted-in versions: no overflow, no title over two lines, no wrapped button. English was also checked in dark.
 - The same files at 320 px, and with text at 200%: nothing is cut off. Below 360 px, detail labels sit above their values.
 - Colors, type and spacing against the design tokens, in light and dark, with the exceptions above.
-- The contrast of every text, 23,324 in all, in light and dark: the lowest is 5.4:1.
-- All images off, on all 120 emails in English and the nine opted-in versions.
+- The contrast of every text, 23,504 in all, in light and dark: the lowest is 5.4:1.
+- All images off, on all 121 emails in English and the nine opted-in versions.
 
 Not checked: screen readers, and real email clients such as Gmail, Outlook and Apple Mail. The checks ran in Chromium only. Outlook on Windows ignores rounded corners, and some clients change dark colors themselves.
 
@@ -383,7 +384,26 @@ Not checked: screen readers, and real email clients such as Gmail, Outlook and A
 7. Gift rules, including expiry and refunds, need a lawyer.
 8. What happens to leftover credits and stored files when an account closes?
 
-Where the answer is a rule, a contract term or a legal point, the copy keeps a visible `{placeholder}`. Only Runway can fill those in, and they should not be guessed. They are in ACC-1c, ACC-4a to ACC-4d, ACC-6c, DOC-4, ENT-3b to ENT-3d, ENT-5c, PLY-7b, POL-2d, PLY-7c to PLY-7e, PLY-9c, PLY-9e, POL-3d to POL-3f, POL-3i, POL-3l and POL-3m.
+### Example values we assumed
+
+Only Runway can settle these. The emails show an example in braces, such as `{Example: February 20}`, so nobody takes it for a fact. The legal and product reviews agreed the wording on December 29, 2026. Replace each one before real use.
+
+| Emails | Example shown |
+| --- | --- |
+| POL-2d, POL-3d to POL-3f, POL-3i, POL-3l, POL-3m, PLY-9c, PLY-9e | In the EU, someone may be able to use an independent dispute body or go to court |
+| POL-3d, POL-3e | Access ends on February 20. Remaining credits can't be used, and support answers questions about them |
+| ACC-4b | If nobody accepts by March 1, the playground, new keys and purchases pause. Existing keys and autobilling keep working, and using them after that date counts as accepting |
+| ACC-4d | The same pause, for one person |
+| ACC-4e | If the new terms change prices, autobilling pauses too, and calls stop when credits run out |
+| ACC-6c | A closed organization can be reopened for 30 days. After that, stored files are deleted |
+| PLY-7b | Copyright notices go to copyright@example.com |
+| PLY-7c | Under US law, the page comes back 10 to 14 business days after the counter-notice, unless the person who made the claim goes to court |
+| PLY-7d | Restored on January 27 |
+| PLY-7e | The claimant has gone to court, and legal advice may help |
+| ACC-1c, DOC-4 | Runway's postal address is 100 Example Street, New York, NY 10001 |
+| ENT-3b | Requests keep working after a commitment is used up, and extra use is invoiced |
+
+Two more lines appear only when they apply: the right to reject an arbitration change (ACC-4a to ACC-4e), and not suspending access over a disputed amount (ENT-5c).
 
 Model names, retirement dates and support replies are samples instead. The Gen-4 Aleph dates in INT-2a to INT-2c are made up, not Runway's.
 

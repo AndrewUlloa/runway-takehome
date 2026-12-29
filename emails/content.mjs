@@ -446,7 +446,7 @@ export const groups = [
         ],
         rows: [
           ["Key", KEY],
-          ["Project", "Storefront"],
+          ["Project", "Storyboard app"],
           ["Used", "40,000 of 50,000 credits"],
           ["Top model", "Gen-4.5, 31,000 credits"],
         ],
@@ -476,7 +476,7 @@ export const groups = [
         ],
         rows: [
           ["Key", KEY],
-          ["Project", "Storefront"],
+          ["Project", "Storyboard app"],
           ["Used", "50,000 of 50,000 credits"],
           ["Stopped", "January 24, 09:12 UTC"],
         ],
@@ -496,22 +496,22 @@ export const groups = [
         to: "Owner, Admins, Billing admins. Developers can opt in",
         opens: "Limits, cap near",
         category: "Limits · Heads-up",
-        subject: "Storefront has used 80% of its monthly cap",
+        subject: "Storyboard app has used 80% of its monthly cap",
         preview: "48,000 of 60,000 credits used. The cap resets February 1.",
         title: "80% of this project’s cap is used",
         body: [
-          "Storefront has used 48,000 of its 60,000 credits for January. At this pace it reaches the cap around January 24.",
+          "Storyboard app has used 48,000 of its 60,000 credits for January. At this pace it reaches the cap around January 24.",
           "When it does, new requests with every key in this project fail until February 1 or until you raise the cap.",
         ],
         rows: [
-          ["Project", "Storefront"],
+          ["Project", "Storyboard app"],
           ["Used", "48,000 of 60,000 credits"],
           ["Top key", "Production web, 40,000 credits"],
         ],
         action: "Review project cap",
         optIn: {
           body: [
-            "Storefront has used 48,000 of its 60,000 credits for January. At this pace it reaches the cap around January 24.",
+            "Storyboard app has used 48,000 of its 60,000 credits for January. At this pace it reaches the cap around January 24.",
             "When it does, new requests with every key in this project fail until February 1, unless the cap is raised.",
             "An Owner, Admin or Billing admin can raise the cap.",
           ],
@@ -530,16 +530,16 @@ export const groups = [
         to: "Owner, Admins, Billing admins. Developers can opt in",
         opens: "Limits, cap reached",
         category: "Limits · Action needed",
-        subject: "Storefront has stopped: monthly cap reached",
+        subject: "Storyboard app has stopped: monthly cap reached",
         preview:
           "Requests in this project fail until February 1, or until you raise it.",
         title: "This project reached its cap",
         body: [
-          "Storefront has used its 60,000 credits for January, so new requests with every key in this project are failing. Tasks already running will finish, and your other projects still work.",
+          "Storyboard app has used its 60,000 credits for January, so new requests with every key in this project are failing. Tasks already running will finish, and your other projects still work.",
           "Raise the cap to start again now, or wait for the reset on February 1 at 00:00 UTC.",
         ],
         rows: [
-          ["Project", "Storefront"],
+          ["Project", "Storyboard app"],
           ["Used", "60,000 of 60,000 credits"],
           ["Stopped", "January 24, 09:12 UTC"],
         ],
@@ -548,7 +548,7 @@ export const groups = [
           preview:
             "Requests in this project fail until February 1, unless the cap is raised.",
           body: [
-            "Storefront has used its 60,000 credits for January, so new requests with every key in this project are failing. Tasks already running will finish, and your other projects still work.",
+            "Storyboard app has used its 60,000 credits for January, so new requests with every key in this project are failing. Tasks already running will finish, and your other projects still work.",
             "The cap resets on February 1 at 00:00 UTC. An Owner, Admin or Billing admin can raise the cap.",
           ],
         },
@@ -879,16 +879,16 @@ export const groups = [
         opens: "Support case",
         category: "Support · Received",
         subject: "We got your message",
-        preview: "Case 71402. We’ll reply by email.",
+        preview: "Case 20418. We’ll reply by email.",
         title: "We got your message",
         body: [
           "Thanks for writing. We’ll reply to this address.",
           "To add more, reply to this email. Please don’t include passwords or API keys.",
         ],
         rows: [
-          ["Case", "71402"],
+          ["Case", "20418"],
           ["Topic", "Failed tasks"],
-          ["Project", "Storefront"],
+          ["Project", "Storyboard app"],
         ],
         action: "View case",
         reason: "You’re getting this because you contacted support.",
@@ -906,14 +906,14 @@ export const groups = [
         opens: "Support case",
         category: "Support · Reply",
         subject: "Re: Failed tasks in Northlight",
-        preview: "We replied to case 71402.",
+        preview: "We replied to case 20418.",
         title: "We replied to your message",
         body: [
           "The three tasks failed because their image links had expired. Create new links and send the tasks again.",
           "Reply to this email to continue the conversation.",
         ],
         rows: [
-          ["Case", "71402"],
+          ["Case", "20418"],
           ["Topic", "Failed tasks"],
         ],
         action: "View conversation",
@@ -928,7 +928,7 @@ export const groups = [
         status: "proposed",
         release: "R3",
         trigger: "A member needs the terms accepted for the organization",
-        to: POLICY_PEOPLE,
+        to: "Owner, Admins. Not sent to Enterprise organizations",
         opens: "Terms, pending request",
         category: "Request · Reply needed",
         subject: "Jonas Weber is asking you to accept the Terms of Use",
@@ -985,18 +985,18 @@ export const groups = [
         release: "R3",
         trigger:
           "An Owner or Admin accepts the terms after a request. A new role sends ACC-6a",
-        to: "The person who asked",
+        to: "The person who asked. Not sent to Enterprise organizations",
         opens: "Playground",
         category: "Request · Approved",
         subject: "The Terms of Use are accepted for Northlight",
         preview: "Maya Chen accepted them for the organization.",
         title: "The terms are accepted",
         body: [
-          "Maya Chen accepted the Terms of Use for Northlight. If you haven’t accepted them for yourself, you’ll be asked the first time you run a request.",
+          "Maya Chen accepted the Terms of Use for Northlight. If you haven’t accepted them for yourself, you’ll be asked the first time you use the playground or create a key.",
         ],
         rows: [
           ["Request", "Accept the Terms of Use"],
-          ["Approved by", "Maya Chen"],
+          ["Accepted by", "Maya Chen"],
         ],
         action: "Open the playground",
         reason: "You’re getting this because you sent this request.",
@@ -1172,7 +1172,7 @@ export const groups = [
         body: [
           "We suspended the Northlight organization on January 18 for breaking the Usage Policy on content that may violate the rights of others. API requests and the playground are off until further notice.",
           "You can still see usage, invoices and keys. If you think this is a mistake, you can appeal.",
-          "{Further options for the person’s location}",
+          "{Example: If you’re in the EU, you may be able to use an independent dispute body or go to court.}",
         ],
         rows: [
           ["Suspended", "January 18, 15:05 UTC"],
@@ -1339,9 +1339,9 @@ export const groups = [
         title: "The suspension stays in place",
         body: [
           "We reviewed your appeal of the suspension on January 18 and confirmed that requests from Northlight broke the Usage Policy on content that may violate the rights of others.",
-          "Your plan is canceled, and fees already paid aren’t refunded. API keys no longer work. You will lose access to the account and its assets on {access end date}.",
-          "{What happens to unused credits}",
-          "{Further options for the person’s location}",
+          "Your plan is canceled, and fees already paid aren’t refunded. API keys no longer work. You will lose access to the account and its assets on {Example: February 20}.",
+          "{Example: You can’t use remaining credits. Contact support with questions about them.}",
+          "{Example: If you’re in the EU, you may be able to use an independent dispute body or go to court.}",
         ],
         rows: [
           ["Case", "58213"],
@@ -1369,9 +1369,9 @@ export const groups = [
         title: "The suspension stays in place",
         body: [
           "We reviewed your appeal. The suspension from January 18 stays in place.",
-          "Your plan is canceled, and fees already paid aren’t refunded. API keys no longer work. You will lose access to the account and its assets on {access end date}.",
-          "{What happens to unused credits}",
-          "{Further options for the person’s location}",
+          "Your plan is canceled, and fees already paid aren’t refunded. API keys no longer work. You will lose access to the account and its assets on {Example: February 20}.",
+          "{Example: You can’t use remaining credits. Contact support with questions about them.}",
+          "{Example: If you’re in the EU, you may be able to use an independent dispute body or go to court.}",
         ],
         rows: [
           ["Case", "58213"],
@@ -1400,7 +1400,7 @@ export const groups = [
         body: [
           "We reviewed your appeal of the suspension on January 18 and confirmed that requests from Northlight broke the Usage Policy on content that may violate the rights of others.",
           "API keys no longer work. Your contract sets what happens to fees and credits, and when access ends. Priya Nair, your account manager, can go through it with you.",
-          "{Further options for the person’s location}",
+          "{Example: If you’re in the EU, you may be able to use an independent dispute body or go to court.}",
         ],
         rows: [
           ["Case", "58213"],
@@ -1487,7 +1487,7 @@ export const groups = [
         body: [
           "We reviewed your appeal of the restriction on January 15 and confirmed that requests from Northlight broke the Usage Policy on content that may violate the rights of others.",
           "Other models and all your keys still work.",
-          "{Further options for the person’s location}",
+          "{Example: If you’re in the EU, you may be able to use an independent dispute body or go to court.}",
         ],
         rows: [
           ["Case", "58213"],
@@ -1571,7 +1571,7 @@ export const groups = [
         body: [
           "We reviewed your appeal and confirmed that the creation you shared on January 8 broke the Usage Policy on content that may violate the rights of others.",
           "Your account isn’t affected.",
-          "{Further options for the person’s location}",
+          "{Example: If you’re in the EU, you may be able to use an independent dispute body or go to court.}",
         ],
         rows: [
           ["Case", "58240"],
@@ -1601,7 +1601,7 @@ export const groups = [
         body: [
           "We reviewed your appeal. The suspension from January 18 stays in place.",
           "API keys no longer work. Your contract sets what happens to fees and credits, and when access ends. Priya Nair, your account manager, can go through it with you.",
-          "{Further options for the person’s location}",
+          "{Example: If you’re in the EU, you may be able to use an independent dispute body or go to court.}",
         ],
         rows: [
           ["Case", "58213"],
@@ -1630,17 +1630,17 @@ export const groups = [
         to: KEY_PEOPLE,
         opens: "Key detail",
         category: "Keys · Security",
-        subject: "New API key for Storefront: Production web",
+        subject: "New API key for Storyboard app: Production web",
         preview:
           "Created by Jonas Weber on January 6. Not expected? Disable it.",
         title: "A new API key was created",
         body: [
-          "Jonas Weber created a key called Production web in Storefront.",
+          "Jonas Weber created a key called Production web in Storyboard app.",
           "If you expected this, there’s nothing to do. If you didn’t, disable the key now.",
         ],
         rows: [
           ["Key", KEY],
-          ["Project", "Storefront"],
+          ["Project", "Storyboard app"],
           ["Environment", "Production"],
           ["Created", "January 6, 10:22 UTC"],
           ["Expires", "April 6, 2027"],
@@ -1970,17 +1970,17 @@ export const groups = [
         to: "The Owner",
         opens: "Project home, first steps",
         category: "Account · Welcome",
-        subject: "Storefront is ready. Make your first request",
+        subject: "Storyboard app is ready. Make your first request",
         preview: "Add credits, create a key, and send a request.",
         title: "Your project is ready",
         body: [
-          "Storefront is set up. Three steps get you to a first result:",
+          "Storyboard app is set up. Three steps get you to a first result:",
           "1. Accept the terms and add credits. The minimum is $10, which buys 1,000.",
           "2. Create an API key and save it as RUNWAYML_API_SECRET.",
           "3. Send your first request. The quickstart has code you can copy.",
         ],
         rows: [
-          ["Project", "Storefront"],
+          ["Project", "Storyboard app"],
           ["Organization", "Northlight"],
           ["Your role", "Owner"],
           ["Usage tier", "Tier 1"],
@@ -2010,12 +2010,12 @@ export const groups = [
         ],
         rows: [
           ["Key", "Development, ending 77d0"],
-          ["Project", "Storefront"],
+          ["Project", "Storyboard app"],
           ["Successful requests", "0"],
         ],
         action: "Open the quickstart",
         reason:
-          "You’re getting this tip because you created an API key. {Runway postal address}",
+          "You’re getting this tip because you created an API key. {Example: 100 Example Street, New York, NY 10001}",
         links: ["Unsubscribe from tips", "Email settings", "Help Center"],
       },
       {
@@ -2136,7 +2136,7 @@ export const groups = [
         title: "Accept the new terms by March 1",
         body: [
           "Nobody has accepted the updated Terms of Use for Northlight yet. They take effect on March 1.",
-          "{What happens if nobody accepts by the date}",
+          "{Example: From March 1, the playground, new keys and purchases pause until an Owner or Admin accepts. Existing keys and autobilling keep working. Under our terms, using them after that date counts as accepting.}",
         ],
         rows: [
           ["Takes effect", "March 1, 2027"],
@@ -2192,7 +2192,7 @@ export const groups = [
         title: "Accept the new terms by March 1",
         body: [
           "You haven’t accepted the updated Terms of Use yet. They take effect on March 1.",
-          "{What happens if you don’t accept by the date}",
+          "{Example: From March 1, the playground, new keys and purchases pause for you until you accept.}",
         ],
         rows: [
           ["Takes effect", "March 1, 2027"],
@@ -2202,6 +2202,35 @@ export const groups = [
         note: "{Only if the arbitration section changes: You can reject that change by mailing us a letter within 30 days after it takes effect. Accepting the terms here doesn’t give up that right.}",
         reason: WHY.terms,
         links: ["Updated terms", "Earlier version", "Contact support"],
+      },
+      {
+        id: "ACC-4e",
+        slug: "terms-reminder-prices",
+        tone: "warning",
+        kind: "required",
+        status: "proposed",
+        release: "R2",
+        trigger:
+          "7 days before new terms that change prices or autobilling take effect, still not accepted",
+        to: "Owner, Admins. Not sent to Enterprise organizations",
+        opens: "Review changed terms",
+        category: "Account · Heads-up",
+        subject: "7 days left to accept the new terms and prices",
+        preview: "Nobody has accepted them for Northlight yet.",
+        title: "Accept the new prices by March 1",
+        body: [
+          "Nobody has accepted the updated Terms of Use for Northlight yet. They change prices and take effect on March 1.",
+          "{Example: From March 1, the playground, new keys, purchases and autobilling pause until an Owner or Admin accepts. Existing keys keep working, but calls stop when your credits run out.}",
+        ],
+        rows: [
+          ["Takes effect", "March 1, 2027"],
+
+          ["You accept for", "Yourself and Northlight"],
+        ],
+        action: "Review the changes",
+        note: "{Only if the arbitration section changes: You can reject that change by mailing us a letter within 30 days after it takes effect. Accepting the terms here doesn’t give up that right.}",
+        reason: WHY.terms,
+        links: ["Updated terms", "Earlier version", ...HELP],
       },
     ],
   },
@@ -2359,7 +2388,7 @@ export const groups = [
         title: "Northlight is closed",
         body: [
           "Maya Chen closed this organization on January 28. All of its projects and keys have stopped working, and autobilling is off.",
-          "{What happens to remaining credits and stored files}",
+          "{Example: You can reopen the organization for 30 days. After that, stored files are deleted. Contact support about remaining credits.}",
         ],
         rows: [
           ["Closed", "January 28, 12:00 UTC"],
@@ -2497,7 +2526,7 @@ export const groups = [
         rows: [
           ["Shared", "January 8, 2027"],
           ["Removed", "January 10, 12:00 UTC"],
-          ["Or send it to", "{Address for copyright notices}"],
+          ["Or send it to", "{Example: copyright@example.com}"],
         ],
         action: "Send a counter-notice",
         note: "A counter-notice is a legal statement. It needs your contact details and signature, and we send a copy to the person who made the claim.",
@@ -2710,7 +2739,7 @@ export const groups = [
         body: [
           "We reviewed your report and found that the creation doesn’t break the Usage Policy, so its public link still works.",
           "If you have more to tell us, you can ask for another review.",
-          "{Further options for the person’s location}",
+          "{Example: If you’re in the EU, you may be able to use an independent dispute body or go to court.}",
         ],
         rows: [
           ["Case", "60417"],
@@ -2737,8 +2766,8 @@ export const groups = [
         preview: "The public link stays off for now.",
         title: "We got your counter-notice",
         body: [
-          "We’re sending a copy to the person who made the claim. The public link stays off for now.",
-          "{What happens next, and how long it can take}",
+          "We’re sending a copy, including your contact details, to the person who made the claim. The public link stays off for now.",
+          "{Example: Under US law, we restore the page 10 to 14 business days after we get your counter-notice, unless the person who made the claim tells us they’ve gone to court.}",
         ],
         rows: [
           ["Case", "61302"],
@@ -2767,7 +2796,7 @@ export const groups = [
         ],
         rows: [
           ["Case", "61302"],
-          ["Restored", "{Date, after any waiting period}"],
+          ["Restored", "{Example: January 27}"],
         ],
         action: "Open creation",
         reason: "You’re getting this because you sent a counter-notice.",
@@ -2782,18 +2811,18 @@ export const groups = [
         release: "R3",
         trigger: "A creation stays removed after a counter-notice",
         to: "The creation’s owner",
-        opens: "Creation, removed, decision",
-        category: "Copyright · Decision",
-        subject: "Decision on your counter-notice",
+        opens: "Creation, removed, counter-notice update",
+        category: "Copyright · Update",
+        subject: "Update on your counter-notice",
         preview: "The creation stays removed.",
         title: "The creation stays removed",
         body: [
           "After your counter-notice, the public page for the creation you shared on January 8 stays off.",
-          "{Why it stays removed}",
-          "{Further options for the person’s location}",
+          "{Example: The person who made the claim told us they’ve gone to court.}",
+          "{Example: You may want to get legal advice.}",
         ],
         rows: [["Case", "61302"]],
-        action: "Read the decision",
+        action: "View case",
         reason: "You’re getting this because you sent a counter-notice.",
         links: ["How counter-notices work", "Contact support"],
       },
@@ -2839,7 +2868,7 @@ export const groups = [
         title: "We didn’t remove the creation",
         body: [
           "We reviewed your report again and found that the creation doesn’t break the Usage Policy. Its public link still works.",
-          "{Further options for the person’s location}",
+          "{Example: If you’re in the EU, you may be able to use an independent dispute body or go to court.}",
         ],
         rows: [
           ["Case", "60417"],
@@ -2898,10 +2927,10 @@ export const groups = [
         preview: "Up 12% from the week before. 98.2% of tasks succeeded.",
         title: "Your week, January 4 to 10",
         body: [
-          "Northlight used 9,420 credits, up 12% from the week before. Storefront used the most, and Catalog tests grew the fastest.",
+          "Northlight used 9,420 credits, up 12% from the week before. Storyboard app used the most, and Catalog tests grew the fastest.",
         ],
         rows: [
-          ["Storefront", "7,610 credits, up 4%"],
+          ["Storyboard app", "7,610 credits, up 4%"],
           ["Catalog tests", "1,810 credits, up 66%"],
           ["Tasks", "1,310, and 98.2% succeeded"],
           ["Top model", "Gen-4.5, 7,900 credits"],
@@ -2992,7 +3021,7 @@ export const groups = [
           ["Retires", "March 31, 2027"],
           ["Replacement", "Aleph 2.0"],
           ["Your last 90 days", "6,420 requests"],
-          ["Project", "Storefront"],
+          ["Project", "Storyboard app"],
           ["Keys using it", "Production web, Batch tests"],
         ],
         action: "Read the migration guide",
@@ -3020,7 +3049,7 @@ export const groups = [
         rows: [
           ["Retires", "March 31, 2027"],
           ["Replacement", "Aleph 2.0"],
-          ["Project", "Storefront"],
+          ["Project", "Storyboard app"],
           ["Keys using it", "Production web"],
         ],
         action: "Find these requests",
@@ -3048,7 +3077,7 @@ export const groups = [
         rows: [
           ["Replacement", "Aleph 2.0"],
           ["Failed since then", "84 requests"],
-          ["Project", "Storefront"],
+          ["Project", "Storyboard app"],
           ["Keys using it", "Production web"],
         ],
         action: "Read the migration guide",
@@ -3105,7 +3134,7 @@ export const groups = [
         rows: [],
         action: "Read the release notes",
         reason:
-          "You’re getting this because you subscribed to developer updates. {Runway postal address}",
+          "You’re getting this because you subscribed to developer updates. {Example: 100 Example Street, New York, NY 10001}",
         links: ["Unsubscribe", "Changelog", "Help Center"],
       },
       {
@@ -3299,7 +3328,7 @@ export const groups = [
         rows: [
           ["Contract ends", "June 30, 2027"],
           ["Give notice by", "May 1, 2027"],
-          ["Send notice to", "{Notice address in the contract}"],
+          ["Send notice to", "The address in your contract"],
           ["Account manager", "Priya Nair"],
         ],
         action: "Review contract",
@@ -3326,7 +3355,7 @@ export const groups = [
         ],
         rows: [
           ["Give notice by", "May 1, 2027"],
-          ["Send notice to", "{Notice address in the contract}"],
+          ["Send notice to", "The address in your contract"],
           ["Renews", "July 1, 2027"],
           ["Account manager", "Priya Nair"],
         ],
