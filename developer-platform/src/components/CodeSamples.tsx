@@ -13,21 +13,39 @@ const LANGUAGE_OPTIONS = LANGUAGES.map(({ id, label }) => ({
 }));
 
 /** One request in every language. */
-export function CodeSamples({ request }: { request: GenerationRequest }) {
-  return <LanguagePanel code={(language) => codeFor(language, request)} />;
+export function CodeSamples({
+  request,
+  flush,
+}: {
+  request: GenerationRequest;
+  flush?: boolean;
+}) {
+  return (
+    <LanguagePanel
+      code={(language) => codeFor(language, request)}
+      flush={flush}
+    />
+  );
 }
 
 interface Props {
   code: (language: Language) => string;
+  /** Fills a pane, without a box of its own. */
+  flush?: boolean;
 }
 
 /** Small screens get a menu, because six tabs don't fit. */
-export function LanguagePanel({ code }: Props) {
+export function LanguagePanel({ code, flush }: Props) {
   const language = useLanguage();
   const selected = LANGUAGES.find(({ id }) => id === language);
 
   return (
-    <Tabs.Root className="code" onValueChange={setLanguage} value={language}>
+    <Tabs.Root
+      className="code"
+      data-flush={flush || undefined}
+      onValueChange={setLanguage}
+      value={language}
+    >
       <div className="code-bar">
         <Tabs.List aria-label="Code language" className="code-tabs">
           {LANGUAGES.map(({ id, label }) => (

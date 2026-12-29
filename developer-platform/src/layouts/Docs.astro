@@ -32,13 +32,8 @@ const SITE_NAV = ["Models", "API reference", "Releases"];
   </Fragment>
   <Sidebar slot="sidebar" />
   <slot />
-  <div class="drawer-actions" slot="drawer-actions">
-    <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={ROUTES.keys}>
-      Get an API key
-    </a>
-    <a class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" href={ROUTES.playground}>
-      Playground
-    </a>
-  </div>
-  <Sidebar slot="drawer" />
+  <Sidebar panel slot="menu" />
+  <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={ROUTES.keys} slot="menu-action">
+    Get an API key
+  </a>
 </Shell>

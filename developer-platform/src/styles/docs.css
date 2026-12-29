@@ -57,7 +57,7 @@
   text-decoration: none;
 }
 
-.site-nav a::after {
+.site-nav [aria-current]::after {
   content: "";
   position: absolute;
   inset: auto 0 0;
@@ -148,7 +148,7 @@ a.nav-item {
 }
 
 .sidebar :focus-visible,
-.drawer nav :focus-visible {
+.menu-list :focus-visible {
   outline-offset: -2px;
 }
 
@@ -223,34 +223,205 @@ a.nav-item {
   gap: var(--space-8);
 }
 
-.drawer {
-  width: min(var(--container-dialog), 100% - var(--space-48));
+/* The phone menu follows the Fair Case design site: two bars that turn into a
+   cross in the same place, and a panel that drops in under the header. */
+
+.menu-glyph {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+.menu-glyph > span {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-start: calc(50% - 0.75px);
+  height: 1.5px;
+  border-radius: 0.5px;
+  background: currentcolor;
+  transition:
+    translate 200ms ease-out,
+    rotate 200ms ease-out;
+}
+
+.menu-glyph > span:first-child {
+  translate: 0 -3.5px;
+}
+
+.menu-glyph > span:last-child {
+  translate: 0 3.5px;
+}
+
+[aria-expanded="true"] > .menu-glyph > span {
+  translate: 0 0;
+}
+
+[aria-expanded="true"] > .menu-glyph > span:first-child {
+  rotate: 45deg;
+}
+
+[aria-expanded="true"] > .menu-glyph > span:last-child {
+  rotate: -45deg;
+}
+
+.menu-panel {
+  --panel-duration: 250ms;
+  --panel-from-opacity: 0.9;
+  --panel-y: -20px;
+  --panel-blur: 4px;
+  position: fixed;
+  inset: var(--header) 0 0;
+  flex-direction: column;
+  width: auto;
   max-width: none;
-  height: 100dvh;
+  height: auto;
   max-height: none;
-  margin: 0 0 0 auto;
-  padding: 0 var(--space-12) var(--space-24);
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
   border: 0;
-  border-inline-start: 1px solid var(--color-border-default);
+  outline: none;
   background: var(--color-bg-base);
   color: var(--color-text-primary);
+  transition:
+    opacity var(--panel-duration),
+    translate var(--panel-duration),
+    filter var(--panel-duration),
+    overlay var(--panel-duration) allow-discrete,
+    display var(--panel-duration) allow-discrete;
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
 }
 
-.drawer::backdrop {
-  background: var(--color-bg-scrim);
-}
-
-.drawer-bar {
+.menu-panel:popover-open {
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  height: var(--size-docs-header-mobile);
 }
 
-.drawer-actions {
-  display: grid;
+.menu-panel:not(:popover-open) {
+  opacity: 0;
+  translate: 0 var(--panel-y);
+  transition-timing-function: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+}
+
+@starting-style {
+  .menu-panel:popover-open {
+    opacity: var(--panel-from-opacity);
+    translate: 0 var(--panel-y);
+    filter: blur(var(--panel-blur));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel {
+    --panel-duration: 150ms;
+    --panel-from-opacity: 0;
+    --panel-y: 0px;
+    --panel-blur: 0px;
+  }
+
+  .menu-glyph > span {
+    transition: none;
+  }
+}
+
+/* The page behind stays where it is. */
+html:has(.menu-panel:popover-open) {
+  overflow: hidden;
+}
+
+/* The list scrolls on its own. Each end fades only while more lies past it. */
+.menu-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: var(--space-24);
+  padding: var(--space-8) var(--space-8) var(--space-24);
+}
+
+@supports (animation-timeline: scroll(self)) {
+  .menu-list {
+    --fade-start: 0px;
+    --fade-end: 0px;
+    mask-image: linear-gradient(
+      transparent,
+      #000 var(--fade-start),
+      #000 calc(100% - var(--fade-end)),
+      transparent
+    );
+    animation: menu-fade linear both;
+    animation-timeline: scroll(self);
+  }
+}
+
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes menu-fade {
+  0% {
+    --fade-start: 0px;
+    --fade-end: 24px;
+  }
+
+  5%,
+  95% {
+    --fade-start: 24px;
+    --fade-end: 24px;
+  }
+
+  100% {
+    --fade-start: 24px;
+    --fade-end: 0px;
+  }
+}
+
+.menu-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-list .nav-group {
+  margin: 0;
+}
+
+.menu-list .nav-heading {
+  margin: 0;
+  padding: var(--space-20) var(--space-12) var(--space-6);
+  color: var(--color-text-secondary);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-caption--line-height);
+  letter-spacing: var(--tracking-overline);
+  text-transform: uppercase;
+}
+
+.menu-list .nav-item[aria-current] {
+  box-shadow: inset 0 0 0 1px var(--color-border-strong);
+}
+
+.menu-list .nav-item[aria-current]::before {
+  content: none;
+}
+
+.menu-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
   gap: var(--space-8);
-  padding: 0 var(--space-12) var(--space-24);
+  padding: var(--space-12) var(--space-16)
+    max(var(--space-12), env(safe-area-inset-bottom));
+  border-block-start: 1px solid var(--color-border-default);
 }
 
 /* Page */

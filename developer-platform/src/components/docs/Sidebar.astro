@@ -2,16 +2,27 @@
 import { ChevronRight } from "lucide-react";
 import { SIDEBAR } from "../../docs/links";
 
+interface Props {
+  /** The phone menu shows every group open, under plain headings. */
+  panel?: boolean;
+}
+
+const { panel } = Astro.props;
+const Group = panel ? "div" : "details";
 const path = Astro.url.pathname.replace(/\.html$|\/$/g, "");
 ---
 
 {
   SIDEBAR.map(({ label, open, items }) => (
-    <details class="nav-group" open={open}>
-      <summary>
-        {label}
-        <ChevronRight aria-hidden size={16} strokeWidth={1.5} />
-      </summary>
+    <Group class="nav-group" open={panel ? undefined : open}>
+      {panel ? (
+        <h2 class="nav-heading">{label}</h2>
+      ) : (
+        <summary>
+          {label}
+          <ChevronRight aria-hidden size={16} strokeWidth={1.5} />
+        </summary>
+      )}
       <ul>
         {items.map((item) => (
           <li>
@@ -29,6 +40,6 @@ const path = Astro.url.pathname.replace(/\.html$|\/$/g, "");
           </li>
         ))}
       </ul>
-    </details>
+    </Group>
   ))
 }

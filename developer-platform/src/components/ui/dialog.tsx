@@ -19,6 +19,9 @@ const dialogVariants = cva(
     variants: {
       size: {
         default: "sm:w-[min(var(--container-modal),100%-32px)]",
+        /** Comes in from the side, from tablets up. */
+        drawer:
+          "sm:me-2 sm:h-[calc(100dvh-16px)] sm:max-h-none sm:w-[min(var(--container-drawer),100%-32px)] sm:data-starting-style:translate-x-2 sm:data-starting-style:translate-y-0",
         /** For a yes or no question. */
         small: "sm:w-[min(var(--container-dialog),100%-32px)]",
       },
@@ -128,7 +131,7 @@ export function Dialog({
           {children && (
             // The negative margin leaves room for focus rings.
             <div
-              className="-m-1 grid min-h-0 grid-cols-[minmax(0,1fr)] content-start gap-4 overflow-y-auto p-1"
+              className="-m-1 grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-4 overflow-y-auto p-1"
               key={`${title} content`}
             >
               {children}

@@ -10,8 +10,8 @@ export interface Preset {
 
 export const PRESETS: readonly Preset[] = [
   {
-    id: "hay-truck",
-    title: "Generate an image",
+    id: "create-a-still",
+    title: "Create a still",
     draft: {
       clipSeconds: null,
       request: {
@@ -23,8 +23,8 @@ export const PRESETS: readonly Preset[] = [
     },
   },
   {
-    id: "replace-truck",
-    title: "Edit a video",
+    id: "swap-an-object",
+    title: "Swap an object",
     draft: {
       clipSeconds: 3,
       request: {
@@ -36,6 +36,10 @@ export const PRESETS: readonly Preset[] = [
     },
   },
 ];
+
+/** A second prompt to try on the sample clip. */
+export const AQUARIUM_PROMPT =
+  "Replace the overgrown truck with a clean white one carrying a glass aquarium full of coral and fish. Keep the camera move and the overcast light.";
 
 /** The request on the quickstart page. It is an API call, so it needs paid
  * credits. */

@@ -283,6 +283,12 @@ main:has(.auth) {
   text-align: end;
 }
 
+/* Playground: the panes reach the frame, and scroll inside it. */
+.shell[data-workspace] main {
+  height: max(calc(100dvh - var(--header) - var(--gutter)), 640px);
+  margin-block: calc(var(--radius-3xl) * -1);
+}
+
 /* Tablets get a rail of icons, and the menu button opens the labels. */
 @media (768px <= width < 1024px) {
   .shell[data-rail] {
@@ -297,17 +303,22 @@ main:has(.auth) {
     padding-block-end: var(--space-12);
   }
 
-  .shell[data-rail] .nav-item {
+  .shell[data-rail] .sidebar .nav-item {
     justify-content: center;
     padding: 0;
   }
 
-  .shell[data-rail] .nav-item > :is(svg, .avatar) {
+  .shell[data-rail] .sidebar .nav-item > :is(svg, .avatar) {
     margin: 0;
   }
 
-  .shell[data-rail] .nav-heading,
-  .shell[data-rail] .nav-label {
+  /* Plain items lead nowhere yet, so the rail leaves them out. */
+  .shell[data-workspace] .sidebar .nav-item:not(a, [data-slot]) {
+    display: none;
+  }
+
+  .shell[data-rail] .sidebar .nav-heading,
+  .shell[data-rail] .sidebar .nav-label {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -319,7 +330,11 @@ main:has(.auth) {
 
 /* The project name takes the brand's place on phones, as in the design. */
 @media (width < 768px) {
-  .shell[data-rail] .brand {
+  .shell[data-workspace] main {
+    height: auto;
+  }
+
+  .shell[data-rail]:has(.project) .brand {
     display: none;
   }
 

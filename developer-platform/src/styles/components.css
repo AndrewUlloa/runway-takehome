@@ -47,6 +47,22 @@
   color: var(--color-code-text);
 }
 
+/* Fills a pane, which already has its own edges. */
+.code[data-flush] {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.code[data-flush] .code-panel {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
 .code-bar {
   display: flex;
   align-items: center;
@@ -67,20 +83,26 @@
   color: var(--color-text-secondary);
 }
 
+/* The gap keeps the label clear of the button when a copy fills it in. */
 .code-actions {
   display: flex;
-  flex: none;
   align-items: center;
+  gap: var(--space-8);
+  min-width: 0;
   margin-inline-start: auto;
 }
 
 .code-tag {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--color-text-tertiary);
   font-size: var(--text-secondary);
 }
 
 .code-select {
   display: none;
+  flex: none;
 }
 
 @media (width < 1024px) {
@@ -90,6 +112,13 @@
 
   .code-select {
     display: block;
+  }
+}
+
+/* The language menu already says which language this is. */
+@media (width < 360px) {
+  .code-tag {
+    display: none;
   }
 }
 

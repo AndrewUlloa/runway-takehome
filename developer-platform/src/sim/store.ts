@@ -2,6 +2,7 @@
 // playground. It stays in this browser. Secrets are never written here.
 
 import type { ApiKey } from "./keys";
+import type { GenerationRequest } from "./request";
 import { type CreditSource, type Run, readTask } from "./task";
 
 export const STORAGE_KEY = "runway-dev-concept";
@@ -18,6 +19,8 @@ export interface DemoState {
   account: { project: string } | null;
   keys: ApiKey[];
   runs: Run[];
+  /** Unfinished playground requests, by preset. */
+  drafts: Partial<Record<string, GenerationRequest>>;
   purchasedCredits: number;
   termsAccepted: { version: string; at: number } | null;
 }
@@ -26,6 +29,7 @@ export const emptyState = (): DemoState => ({
   account: null,
   keys: [],
   runs: [],
+  drafts: {},
   purchasedCredits: 0,
   termsAccepted: null,
 });

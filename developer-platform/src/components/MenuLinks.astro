@@ -1,0 +1,14 @@
+---
+// The top of the phone menu: the parts of the site that the header leaves out.
+import { ROUTES } from "../docs/links";
+
+const LINKS = [
+  { label: "Docs", href: ROUTES.quickstart },
+  { label: "Playground", href: ROUTES.playground },
+  { label: "Console", href: ROUTES.keys },
+];
+---
+
+<ul class="menu-links">
+  {LINKS.map(({ label, href }) => <li><a class="nav-item" href={href}>{label}</a></li>)}
+</ul>

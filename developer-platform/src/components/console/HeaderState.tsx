@@ -9,6 +9,21 @@ export function ProjectName() {
   return <span className="project">{useDemo()?.account?.project}</span>;
 }
 
+/** The playground works without an account until the first run. */
+export function PlaygroundAccount() {
+  if (useDemo()?.account) return <Credits />;
+  return (
+    <ButtonLink
+      className="max-md:hidden"
+      href={ROUTES.keys}
+      size="lg"
+      variant="secondary"
+    >
+      Get an API key
+    </ButtonLink>
+  );
+}
+
 export function Credits() {
   const state = useDemo();
   return (

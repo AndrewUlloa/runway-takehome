@@ -61,6 +61,8 @@ export interface Task {
   /** 0 to 1. Only meaningful while running. */
   progress: number;
   elapsedMs: number;
+  /** The part of `elapsedMs` before it started running. */
+  queuedMs: number;
   /** Credits held while the task is open, or charged once it ends. */
   credits: number;
   failure?: string;
@@ -100,6 +102,7 @@ export function readTask(run: Run, now = Date.now()): Task {
       Math.max(0, (at - runningAt) / RUNNING_MS[run.scenario]),
     ),
     elapsedMs: Math.min(at, endsAt),
+    queuedMs: Math.min(at, runningAt),
     credits: cost,
   };
 

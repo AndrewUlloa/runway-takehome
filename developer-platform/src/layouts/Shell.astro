@@ -1,10 +1,12 @@
 ---
 // The rounded frame that every page sits in. Leave the "sidebar" slot empty for
-// pages without navigation. The phone menu uses the "drawer" slot.
+// pages without navigation. The phone menu uses the "menu" slot,
+// and "menu-action" for one link in its foot.
 
-import { Menu, X } from "lucide-react";
 import Lockup from "../assets/runway-dev.svg";
+import MenuLinks from "../components/MenuLinks.astro";
 import { ThemeSelect } from "../components/ThemeSelect";
+import { ThemeSwitch } from "../components/ThemeSwitch";
 import { buttonVariants } from "../components/ui/button-variants";
 import { ROUTES } from "../docs/links";
 import { cn } from "../lib/utils";
@@ -17,24 +19,33 @@ interface Props {
   navLabel?: string;
   /** Shows the sidebar as icons below 1024 px. */
   rail?: boolean;
+  /** Fills the window with panes, and has no page padding. */
+  workspace?: boolean;
 }
 
-const { title, description, navLabel, rail } = Astro.props;
+const { title, description, navLabel, rail, workspace } = Astro.props;
 const hasSidebar = Astro.slots.has("sidebar");
-const icon = { size: 20, strokeWidth: 1.5, "aria-hidden": true } as const;
 ---
 
 <Base title={title} description={description} note={false}>
   <slot name="head" slot="head" />
-  <div class="shell" data-plain={!hasSidebar || undefined} data-rail={rail || undefined}>
+  <div class="shell" data-plain={!hasSidebar || undefined} data-rail={rail || undefined} data-workspace={workspace || undefined}>
     <header class="site-header">
       <a class="brand" href={ROUTES.quickstart} aria-label="Runway Dev docs">
         <Lockup aria-hidden="true" height={30} width={174} />
       </a>
       <slot name="header" />
       {hasSidebar && (
-        <button class={cn(buttonVariants({ size: "icon" }), "menu-button", rail ? "lg:hidden" : "md:hidden")} data-slot="button" aria-label="Open menu" type="button">
-          <Menu {...icon} />
+        <button
+          class={cn(buttonVariants({ size: "icon" }), "menu-button", rail ? "lg:hidden" : "md:hidden")}
+          data-slot="button"
+          type="button"
+          popovertarget="menu"
+          aria-label="Open the menu"
+          aria-expanded="false"
+          aria-controls="menu"
+        >
+          <span class="menu-glyph" aria-hidden="true"><span></span><span></span></span>
         </button>
       )}
     </header>
@@ -57,39 +68,25 @@ const icon = { size: 20, strokeWidth: 1.5, "aria-hidden": true } as const;
         <ThemeSelect client:load />
       </div>
     </footer>
-  </div>
-
-  {hasSidebar && (
-    <dialog class="drawer" aria-label="Menu">
-      <div class="drawer-bar">
-        <button class={buttonVariants({ size: "icon" })} data-slot="button" aria-label="Close menu" type="button">
-          <X {...icon} />
-        </button>
+    {hasSidebar && (
+      <div class="menu-panel" id="menu" popover="auto" role="dialog" aria-label="Menu" tabindex="-1">
+        <nav class="menu-list" aria-label={navLabel}>
+          <MenuLinks />
+          <slot name="menu" />
+        </nav>
+        <div class="menu-foot">
+          <ThemeSwitch client:load />
+          <slot name="menu-action" />
+        </div>
       </div>
-      <slot name="drawer-actions" />
-      <nav aria-label={navLabel}><slot name="drawer" /></nav>
-    </dialog>
-  )}
+    )}
+  </div>
 </Base>
 
 <script>
   import { ROUTES } from "../docs/links";
+  import "./phone-menu";
   import { STORAGE_KEY } from "../sim/store";
-
-  const drawer = document.querySelector<HTMLDialogElement>(".drawer");
-  const menuButton = document.querySelector<HTMLElement>(".menu-button");
-  menuButton?.addEventListener("click", () => drawer?.showModal());
-  drawer
-    ?.querySelector("button")
-    ?.addEventListener("click", () => drawer.close());
-  // A click on the backdrop lands on the dialog itself.
-  drawer?.addEventListener("click", (event) => {
-    if (event.target === drawer) drawer.close();
-  });
-  // The menu closes at the width where its button goes away.
-  addEventListener("resize", () => {
-    if (drawer?.open && !menuButton?.checkVisibility()) drawer.close();
-  });
 
   document.querySelector("#start-over")?.addEventListener("click", () => {
     try {
