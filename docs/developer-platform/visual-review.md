@@ -47,6 +47,19 @@ Tolerance is 0 px in code and 1 px when measured from an image. Colors must matc
 | V16 | Line length | Body text is 45 to 80 characters per line and stays inside the 720 px prose width |
 | V17 | Fit with Runway | Beside a live Runway Dev screen, density, corner shape and emphasis look like the same product |
 
+### Each Paper file
+
+Andrew asked for the Paper files to be as well organized as the Fair Case files, with a cover on each. These checks apply once per file and block the file, not its screens. The design system thread is writing the naming, page order, layout and cover template, and that convention decides the details.
+
+| ID | Check | Passes when |
+| --- | --- | --- |
+| F1 | Cover | The file has a finished cover from the shared template, with the correct title. Covers match across files in size, type, margins and placement |
+| F2 | Order | Pages and artboards follow the convention, grouped by flow and in reading order. Sizes and themes of one screen sit together |
+| F3 | Names | Every page and artboard is named, with its flow ID, state, width and theme where they apply. No "Frame 12", "Untitled" or "copy" |
+| F4 | Clean canvas | Artboards align and have even gaps. No overlaps, strays, leftover drafts or empty artboards |
+
+To submit a file, export its cover and one zoomed-out image of each page to `{surface}/file/`, with the list of page and artboard names.
+
 ### Type pairs
 
 | Name | Size / line height |
