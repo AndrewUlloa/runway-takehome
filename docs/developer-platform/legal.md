@@ -106,15 +106,17 @@ Runway's [model list](https://docs.dev.runwayml.com/guides/models/) includes mod
 
 ## 3. "License collection depending on state"
 
-The brief can be read three ways. The question is with Andrew. Until he answers, build the first reading, off by default.
+Andrew confirmed on December 29, 2026 that this means an ID or age check by location. Design it as a step that is off by default and appears only when a rule triggers it. The other two readings are recorded here for reference and are not in scope.
 
 | Reading | What we found | What it needs |
 | --- | --- | --- |
-| **ID or age check by location** (assumed) | The new [app store age laws](https://securityboulevard.com/2026/12/app-store-age-laws-what-changes-on-january-1-2027/) in Texas, Alabama, Utah, Louisiana and California apply to app stores, operating systems and app developers. That source reads California's as not reaching websites. None was described as making developers collect a driver's license. Some model providers do ask for ID. | A step that appears only when a rule triggers it |
+| **ID or age check by location** (confirmed) | The new [app store age laws](https://securityboulevard.com/2026/12/app-store-age-laws-what-changes-on-january-1-2027/) in Texas, Alabama, Utah, Louisiana and California apply to app stores, operating systems and app developers. That source reads California's as not reaching websites. None was described as making developers collect a driver's license. Some model providers do ask for ID. | A step that appears only when a rule triggers it |
 | **Business or tax documents by US state** | [About 20 states and DC](https://stripe.com/resources/more/software-sales-tax-for-saas-companies) tax software subscriptions, and some treat business use differently. Exempt buyers normally provide a certificate. Runway already says sales tax [may apply](https://docs.dev.runwayml.com/guides/pricing/). | A tax section in billing: address, business details, certificate upload, pending, accepted, expired |
 | **Model or commercial license** | Black Forest Labs sells a [commercial license](https://bfl.ai/legal/self-hosted-commercial-license-terms) for models that customers host themselves. Runway's API is hosted, and its Terms don't restrict commercial use of outputs. | Probably nothing beyond M2 |
 
-If an ID check is ever triggered:
+States to draw: choose location, check not needed, check needed and why, choose a method, handed off, verified, could not verify, refused, and unavailable in this location. Use a sample rule in the designs, such as "This model requires ID verification". Don't name a US state as requiring ID, because we found none that does for a developer website.
+
+When a check is triggered:
 
 | ID | Requirement | Basis |
 | --- | --- | --- |
