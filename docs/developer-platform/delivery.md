@@ -305,13 +305,13 @@ The R0 design tokens (PR 8) passed accessibility review on December 29, 2026, af
 
 The visual review has checked the card and OG samples for execution only, because Andrew hasn't chosen a direction yet. All 16 OG images, 5 long-title tests and 10 of 11 cards passed. `console-card.jpg` failed and is being fixed. The video loop is not reviewed.
 
-KEY-1, BIL-1, ACC-1 and ACC-2 were submitted for review in dark on December 29, 2026, as 38 images in the project's `console/screens` folder. Every submitted state is at 390, and each flow's default is at 390, 768 and 1440. They can't pass until the light set and the remaining tablet and desktop states are supplied. The first accessibility review found no contrast failures in the sampled text. Before the demo, the console needs copied and copy failed states, creating and payment processing states, the date picker, and short-screen behavior. The current sidebar item needs a clearer marker, and ACC-2 has no page for choosing a new password. The API console thread owns these.
+KEY-1, BIL-1, ACC-1 and ACC-2 were submitted for review in dark on December 29, 2026, as 38 images in the project's `console/screens` folder. Every submitted state is at 390, and each flow's default is at 390, 768 and 1440. They can't pass until the light set and the remaining tablet and desktop states are supplied. The first accessibility review found no contrast failures in the sampled text. Before the demo, the console needs copied and copy failed states, creating and payment processing states, the date picker, and short-screen behavior. The current sidebar item needs a clearer marker, and ACC-2 has no page for choosing a new password. The API console thread owns these. The first visual review failed all four flows, mostly on shared component values such as corner radius, dialog size and header alignment, so a few component fixes should clear most findings. The design system thread is settling five shared values that the docs and console draw differently.
 
 Paper file checks: the design system file passes F1 to F4. The docs, console, playground and emails files are not reviewed yet.
 
 | Release | Visual | Flow | Accessibility |
 | --- | --- | --- | --- |
-| R1 | DOC-1 failed at all sizes, 7 findings. Card and OG samples passed except 1 | DOC-1 failed at all sizes, 4 major findings (S1 to S4) | DOC-1 in review, findings A to H open. KEY-1, BIL-1, ACC-1 and ACC-2 in review, not passed |
+| R1 | DOC-1 failed at all sizes, 7 findings. KEY-1, BIL-1, ACC-1 and ACC-2 failed at all sizes in dark. Card and OG samples passed except 1 | DOC-1 failed at all sizes, 4 major findings (S1 to S4) | DOC-1 in review, findings A to H open. KEY-1, BIL-1, ACC-1 and ACC-2 in review, not passed |
 | R2 | Not started | Specs failed | Not started |
 | R3 | Not started | Specs failed | Not started |
 | R4 | Not started | Specs failed | Not started |
