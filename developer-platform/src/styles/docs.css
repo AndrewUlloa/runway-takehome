@@ -170,6 +170,7 @@ a.nav-item {
 }
 
 .surface > main {
+  container: page / inline-size;
   flex: 1;
   min-width: 0;
 }
@@ -764,8 +765,9 @@ html:has(.menu-panel:popover-open) {
   display: none;
 }
 
-/* The article needs about 600 px beside the right column. */
-@media (width < 1200px) {
+/* The article needs about 600 px beside the right column. The page is 934 px
+   wide in a window of 1200, and narrower while Ask AI is open. */
+@container page (width < 934px) {
   .page {
     grid-template-columns: minmax(0, var(--container-prose));
   }
