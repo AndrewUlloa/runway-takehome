@@ -432,7 +432,7 @@ PLY-8a was dropped, because senders share the link themselves (C9). Its duties m
 | ID | Level | Email | Change |
 | --- | --- | --- | --- |
 | ER13 | Should fix | POL-3e, POL-3f | An Enterprise customer suspended for severe harm fits neither. Use POL-3e's neutral opening with POL-3f's contract paragraph. |
-| ER14 | Should fix | PLY-9c | Add the `{Further options for the person's location}` placeholder. EU rules ask that people who report content are told how to challenge the decision ([Article 16(5)](https://eur-lex.europa.eu/eli/reg/2022/2065/oj)). |
+| ER14 | Should fix | PLY-9c | Add the `{Further options for the person's location}` placeholder. EU rules ask that people who report content are told how to challenge the decision ([Article 16(5)](https://www.springlex.eu/en/packages/dsa/dsa-regulation/article-16/)). |
 | ER15 | Should fix | PLY-7b | Link to the claim, so the person can see which work it names before sending a legal statement. |
 
 ## Design review checklist
