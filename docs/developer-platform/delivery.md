@@ -34,11 +34,11 @@ Andrew chose on December 29, 2026 to build the first-call path as a working demo
 | --- | --- |
 | Path | Read the quickstart, create a key, run one model in the playground, see the matching code |
 | Flows | DOC-1, KEY-1, PLY-1, PLY-2, PLY-3, PLY-4 |
-| Needs first | Tokens and icons, the Paper screens for those flows, terms wording, a decision on where the Astro site lives |
+| Needs first | Tokens and icons, the Paper screens for those flows, terms wording |
 | Working assumption | Keys and generations are simulated and labeled as such, so no Runway credentials or credits are used |
 | Ready when | The path works at mobile, tablet and desktop sizes, by keyboard, and with reduced motion, including one failed run |
 
-One thread should own the build, since the path crosses the docs site, console and playground. Owner: to be assigned.
+One thread should own the build, since the path crosses the docs site, console and playground. Owner: the "Build working first-call demo" thread. Delivery tells it when the tokens and Paper screens are ready.
 
 ## Flow schedule
 
@@ -263,5 +263,5 @@ A release is ready when all of these are true:
 | --- | --- | --- |
 | Is there a deadline or interview date? | Andrew | None, so work is planned in order |
 | Who tells the story to Runway: a case study, a deck, or the site itself? No thread owns this | Andrew | The site plus a short case study after R1 |
-| Does the Astro site live in this repository or a new one? | Andrew, on advice from the docs site thread | Undecided. Cutroom stays as it is either way |
+| Does the Astro site stay in this repository? | Andrew can change this | Yes, in its own new folder, chosen by the coordinator. Cutroom stays as it is |
 | Does "license collection depending on state" mean a person's location, or the state of the interface? | Andrew, on advice from legal | Location |
