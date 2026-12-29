@@ -400,6 +400,29 @@ Files: the PLY-2 screens and the PLY-1 sign-up screen, in `playground/screens/`.
 | DR9 | Should fix | Verified | Say that deleting the record means checking again. |
 | DR10 | Should fix | Sign-up | Link the Privacy Policy, because this is where the email address is collected. Call the trial credits promotional. |
 
+### Account emails, round 1 (December 29, 2026)
+
+Files: the English text versions in `emails/html/en/` from PR 12. Read in full: POL-2 to POL-3, ACC-4, ACC-6c, PLY-2, PLY-7 to PLY-9, ENT-3b to ENT-3d, ENT-5, and a sample of the billing, key, usage and docs emails. Other languages weren't checked.
+
+The set follows E1, E3 and E6. Policy emails name the rule, key and dates, promise no warnings, and carry no prompts or promotion. The renewal dates (60 days' notice) and overdue dates (31 days late, 11 days' notice) fit the published Enterprise terms.
+
+| ID | Level | Email | Change |
+| --- | --- | --- | --- |
+| ER1 | Must fix | POL-3d | Add a severe-harm version with no reason line or detail (E15). Add an Enterprise version, because "Your plan is canceled, and fees already paid aren't refunded" comes from the standard terms. Say what happens to unused credits, as a placeholder. |
+| ER2 | Must fix | ACC-4a, ACC-4b | Runway's document is the "Terms of Use", not "API terms". Link the earlier version. If the arbitration section changes, say how to reject it: a mailed letter within 30 days after it takes effect. Don't send these to Enterprise organizations (T9, T10). |
+| ER3 | Must fix | PLY-8a, PLY-8d | Claimed gifts also work with the API. "Credits for Runway's playground" and "use them in the playground now" are too narrow. Say in PLY-8a that claiming means accepting the terms. |
+| ER4 | Must fix | PLY-7 | Add a copyright-claim version that says how to send a counter-notice. |
+| ER5 | Must fix | ENT-5c | Say that disputing the invoice in good faith stops the suspension, if the contract says so. The published terms allow suspension only for undisputed fees. |
+| ER6 | Should fix | POL-2c | It says the project broke "the rules for Gen-4.5" but lists a Usage Policy rule. Use one basis. |
+| ER7 | Should fix | POL-2d | Say whether the project or the whole organization is suspended, because "Northlight" is used for both. Add the `{Further options}` placeholder that POL-3d has, and how the issue was found, in general terms (E5). |
+| ER8 | Should fix | POL-3a, POL-3b, POL-3c, POL-3d | Add a version for a model restriction. "Stays suspended" is only true for suspensions. |
+| ER9 | Should fix | ENT-3c, ENT-3d | Say that notice must be in writing, and where to send it. |
+| ER10 | Should fix | PLY-9b | Add "We didn't remove the creation", with a way to ask for another review. |
+| ER11 | Should fix | ACC-1c | It is a tip, so treat it as marketing and add the postal address, as DOC-4 does. |
+| ER12 | Ship blocker | ENT-3b, ACC-4b, ACC-6c, POL-3d | The bracketed placeholders are right for the concept. Nobody should fill them with a guess, because Runway hasn't published the answers. |
+
+POL-2e keeps its neutral wording. Whether it gives enough reasons for EU users is a question for a lawyer.
+
 ## Design review checklist
 
 Reviews of finished designs will check these:
