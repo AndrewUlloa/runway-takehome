@@ -244,7 +244,7 @@ function encode(frames, overlay, path) {
     `[0]minterpolate=fps=${FPS}:mi_mode=blend:scd=none,format=gbrp[art];[art][1]overlay=format=gbrp,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p`,
     "-frames:v",
     String(FPS * SECONDS),
-    ..."-c:v libx264 -crf 18 -tune grain -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart -f mp4".split(
+    ..."-c:v libx264 -crf 18 -x264-params no-psy=1:deblock=-2,-2:mbtree=0:no-dct-decimate=1 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart -f mp4".split(
       " ",
     ),
     partial,
