@@ -1,5 +1,7 @@
 {
-  "files": { "includes": ["**", "!.next", "!next-env.d.ts", "!design-system/icons"] },
+  "files": {
+    "includes": ["**", "!.next", "!next-env.d.ts", "!design-system/icons"]
+  },
   "css": { "parser": { "tailwindDirectives": true } },
   "formatter": { "indentStyle": "space" }
 }

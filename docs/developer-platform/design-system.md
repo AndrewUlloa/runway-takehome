@@ -1,0 +1,128 @@
+# Runway Dev design system
+
+We build on the design system Runway already uses in its app and developer site. The tokens, 132 icons and a specimen page live in `design-system/`. The same values are loaded in the Paper file [Runway Dev · Design system](https://app.paper.design/file/01MB1TDEFF08Y0Z3KSX42XX553).
+
+Everything here was read from public pages on 29 December 2026, in a guest session. We didn't inspect the signed-in developer console, so check its layouts before claiming an exact match.
+
+## What we chose
+
+**Runway has two sets of tokens in public view.** The app and `dev.runwayml.com` share a system named Arche. The docs site uses an earlier-looking set with a different gray ramp. We use Arche, because the docs, console and playground should feel like one product. That the docs set is older is our inference.
+
+**The Cutroom tokens were only a partial match.** Its sidebar geometry and motion were measured from Runway. Most of its semantic colors, including the green accent, were chosen for Cutroom. They stay in Cutroom and are not used here.
+
+**Runway's docs already run on Astro and Starlight**, so an Astro docs site fits its current stack.
+
+## Use it
+
+### Astro
+
+Import `design-system/tokens.css` once, in the root layout. Dark is the default. Set `data-theme` on `<html>` to `light`, `dark` or `system`.
+
+```css
+.button {
+  height: var(--size-control-l);
+  background: var(--color-action-primary);
+  color: var(--color-text-on-accent);
+  border-radius: var(--radius-xl);
+}
+```
+
+Load the font files separately: the token file names Geist Sans, Geist Mono, Noto Sans JP and Noto Sans KR but doesn't include them. Set `lang` on the page so Japanese and Korean pick up the right font.
+
+### Paper
+
+Names match the CSS. `--color-bg-primary` is the dark value, and `--color-light-bg-primary` is the light one. Paper calls the font `Geist`, not `Geist Sans`.
+
+### Change a token
+
+Edit `design-system/tokens.mjs`, then run:
+
+```sh
+node design-system/build.mjs
+node design-system/specimen.mjs
+pnpm exec biome check --write design-system
+```
+
+This rebuilds the CSS, JSON, Paper values, contrast report and specimen. Paper doesn't update itself, so change the value there too.
+
+## Component sizes
+
+All sizes are CSS pixels, measured from Runway's stylesheets.
+
+| Component | Size |
+| --- | --- |
+| Button | 28, 32 or 40 high; 10, 12 or 16 side padding; radius 8, 8 or 12 |
+| Field | 28, 32 or 40 high; radius 8, 8 or 10 |
+| Side navigation | 240 wide, 48 collapsed; rows 36 high, radius 10 |
+| Menu | 240 wide, radius 14; rows 36 high, radius 8 |
+| Modal | 640 wide, radius 20, padding 20 |
+| Dialog | 360 wide, radius 16, padding 24 |
+| Drawer | 400 wide, radius 20, inset 8 |
+| Toast | 480 wide, radius 12 |
+| Tooltip | 260 maximum, radius 10, padding 12 by 8 |
+| Tab | 32 high, padding 12 |
+| Switch | 28 by 16, with a 12 knob |
+| Checkbox and radio | 16 |
+| Asset card | radius 16, padding 6; media radius 12 |
+| Inline alert | radius 10, padding 12 |
+
+## Behavior
+
+- **Layout:** the main changes are at 640, 768 and 1024. Below 768, side navigation becomes a drawer.
+- **Touch:** put hover styles inside `@media (hover: hover)`. Actions shown on hover must stay visible on touch screens. Give touch controls a 44 pixel target, even when the visible control is smaller.
+- **Reduced motion:** the duration tokens drop to zero automatically. Animations that don't use those tokens need their own rule.
+- **Focus:** use `--focus-ring`. It leaves a 2 pixel gap, so the ring stays visible around a primary button.
+- **Selected rows:** use `text-accent-on-selected` for accent text.
+- **Status:** always pair a status dot with text. The success and warning dots are too faint alone on light surfaces.
+- **Charts:** use `chart-1` to `chart-5` in order, with a legend and labels. For more than five series, group the rest as Other.
+
+## Icons
+
+Runway uses [Lucide](https://lucide.dev). Its class names appear in both the app and developer site, and the app bundle contains about 290 Lucide icon names. The docs site mainly uses Starlight's built-in icons.
+
+`design-system/icons/` has 132 icons from Lucide 0.563.0, at 16 pixels with the 1.5 stroke measured in Runway's navigation. `manifest.json` separates the 117 we matched to Runway from 15 we added for API work, such as keys, webhooks and receipts. The matching was done by eye against the bundle's names, so treat it as a guide.
+
+No icon artwork was copied from Runway.
+
+## Where we differ from Runway
+
+These values are proposals. They use steps from Runway's palette, except where noted.
+
+| Token | Why |
+| --- | --- |
+| Light `text-placeholder` | Runway's `#727482` misses 4.5:1 on gray surfaces. We use `#5f6170`. |
+| `focus-solid` | Runway's translucent focus ring measures 1.53:1 in light and 2.85:1 in dark. Focus needs 3:1. |
+| `control-border-accessible` | Runway's field border measures 1.25:1 in light and 1.17:1 in dark. Use this one where the border identifies the control. |
+| `text-accent-on-selected` | Keeps dark accent text readable on a selected row. |
+| `action-danger-overlay-hover` | Darkens on hover in both themes, which keeps white text readable. This is black at 10%, not a palette step. |
+| `chart-1` to `chart-5` | We found no Runway chart colors. |
+| `code-*` | Syntax colors matched to the app palette. Runway's docs use the Night Owl theme. |
+
+Runway's original `border-focus` and `control-border` are still in the set for comparison. The full results are in [contrast.md](../../design-system/contrast.md).
+
+The five chart colors pass our color-blindness and 3:1 contrast checks for every pair, in both themes. Some fall outside the checker's preferred lightness range, and two dark colors are pale. That is why labels are required.
+
+## Sources
+
+| Group | Source |
+| --- | --- |
+| Color, shadow, radius, control sizes, motion | Arche values on [app.runwayml.com](https://app.runwayml.com/) and [dev.runwayml.com](https://dev.runwayml.com/) |
+| Docs header, prose width and line height | [docs.dev.runwayml.com](https://docs.dev.runwayml.com/) |
+| Large display type | [dev.runwayml.com](https://dev.runwayml.com/), rounded |
+| Touch target | Our choice, not a Runway value |
+| Japanese and Korean fonts | Our choice |
+| Languages | English, Japanese, Korean, French and Brazilian Portuguese, from the project's language notes |
+
+## Licenses
+
+This is a working summary, not legal advice.
+
+| Asset | Rule |
+| --- | --- |
+| ABC Normal and Akkurat Mono | Commercial fonts used by Runway. Don't copy the files. [Dinamo](https://abcdinamo.com/faq) says the client should own the license. |
+| Geist and Noto Sans | Open Font License. Keep the license with any font files we ship. |
+| Lucide | [ISC, with some icons under MIT](https://lucide.dev/license). Keep `design-system/icons/LICENSE.txt` with the icons. |
+| Runway name and wordmark | Follow the [brand guidelines](https://runway.com/brand-guidelines). Write "Runway". Show the wordmark at least 24 pixels high, in black or white, and never retype it. |
+| Other companies' logos | Trademarks. None are included, so use names in text. |
+
+Arche is Runway's internal system. These are recorded measurements of its public pages, and Runway hasn't published it for reuse.

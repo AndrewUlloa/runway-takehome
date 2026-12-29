@@ -116,6 +116,11 @@
   },
   {
     "type": "color",
+    "name": "--color-text-accent-on-selected",
+    "value": "#99b7fd"
+  },
+  {
+    "type": "color",
     "name": "--color-text-on-accent",
     "value": "#ffffff"
   },
@@ -196,6 +201,11 @@
   },
   {
     "type": "color",
+    "name": "--color-action-danger-overlay-hover",
+    "value": "#0000001a"
+  },
+  {
+    "type": "color",
     "name": "--color-control-bg",
     "value": "#191a1f"
   },
@@ -262,7 +272,7 @@
   {
     "type": "color",
     "name": "--color-control-border-accessible",
-    "value": "#727482"
+    "value": "#9495a1"
   },
   {
     "type": "color",
@@ -272,22 +282,22 @@
   {
     "type": "color",
     "name": "--color-chart-2",
-    "value": "#c45f38"
+    "value": "#df8260"
   },
   {
     "type": "color",
     "name": "--color-chart-3",
-    "value": "#1387cc"
+    "value": "#84c2f3"
   },
   {
     "type": "color",
     "name": "--color-chart-4",
-    "value": "#c05881"
+    "value": "#ad5ea8"
   },
   {
     "type": "color",
     "name": "--color-chart-5",
-    "value": "#a27900"
+    "value": "#ecd9b2"
   },
   {
     "type": "color",
@@ -412,7 +422,7 @@
   {
     "type": "color",
     "name": "--color-light-text-placeholder",
-    "value": "#727482"
+    "value": "#5f6170"
   },
   {
     "type": "color",
@@ -437,6 +447,11 @@
   {
     "type": "color",
     "name": "--color-light-text-accent",
+    "value": "#2c22fa"
+  },
+  {
+    "type": "color",
+    "name": "--color-light-text-accent-on-selected",
     "value": "#2c22fa"
   },
   {
@@ -521,6 +536,11 @@
   },
   {
     "type": "color",
+    "name": "--color-light-action-danger-overlay-hover",
+    "value": "#0000001a"
+  },
+  {
+    "type": "color",
     "name": "--color-light-control-bg",
     "value": "#ffffff"
   },
@@ -597,17 +617,17 @@
   {
     "type": "color",
     "name": "--color-light-chart-2",
-    "value": "#c45f38"
+    "value": "#7a3113"
   },
   {
     "type": "color",
     "name": "--color-light-chart-3",
-    "value": "#1387cc"
+    "value": "#4f3c7f"
   },
   {
     "type": "color",
     "name": "--color-light-chart-4",
-    "value": "#c05881"
+    "value": "#009394"
   },
   {
     "type": "color",

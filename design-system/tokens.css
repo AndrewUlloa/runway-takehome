@@ -26,6 +26,7 @@
   --color-text-inverse: #0f0f14;
   --color-text-link: #bbbcc2;
   --color-text-accent: #7497fc;
+  --color-text-accent-on-selected: #99b7fd;
   --color-text-on-accent: #ffffff;
   --color-text-danger: #f2a2a1;
   --color-text-info: #9cbaf8;
@@ -42,6 +43,7 @@
   --color-action-disabled: #1f212a;
   --color-action-overlay-hover: #ffffff1a;
   --color-action-overlay-pressed: #00000033;
+  --color-action-danger-overlay-hover: #0000001a;
   --color-control-bg: #191a1f;
   --color-control-bg-hover: #1f212a;
   --color-control-bg-pressed: #31323f;
@@ -55,12 +57,12 @@
   --color-status-error: #e30e2d;
   --color-status-info: #3f74ff;
   --color-focus-solid: #7497fc;
-  --color-control-border-accessible: #727482;
+  --color-control-border-accessible: #9495a1;
   --color-chart-1: #5176fb;
-  --color-chart-2: #c45f38;
-  --color-chart-3: #1387cc;
-  --color-chart-4: #c05881;
-  --color-chart-5: #a27900;
+  --color-chart-2: #df8260;
+  --color-chart-3: #84c2f3;
+  --color-chart-4: #ad5ea8;
+  --color-chart-5: #ecd9b2;
   --color-code-bg: #191a1f;
   --color-code-text: #f6f6f8;
   --color-code-comment: #a3a4ad;
@@ -95,12 +97,13 @@
   --color-text-primary: #31323f;
   --color-text-secondary: #484a59;
   --color-text-tertiary: #5f6170;
-  --color-text-placeholder: #727482;
+  --color-text-placeholder: #5f6170;
   --color-text-disabled: #a3a4ad;
   --color-text-faint: #c5c6cb;
   --color-text-inverse: #ffffff;
   --color-text-link: #5f6170;
   --color-text-accent: #2c22fa;
+  --color-text-accent-on-selected: #2c22fa;
   --color-text-on-accent: #ffffff;
   --color-text-danger: #b50a24;
   --color-text-info: #3d5fad;
@@ -117,6 +120,7 @@
   --color-action-disabled: #f6f6f8;
   --color-action-overlay-hover: #0000001a;
   --color-action-overlay-pressed: #00000033;
+  --color-action-danger-overlay-hover: #0000001a;
   --color-control-bg: #ffffff;
   --color-control-bg-hover: #fafafa;
   --color-control-bg-pressed: #f6f6f8;
@@ -132,9 +136,9 @@
   --color-focus-solid: #2c22fa;
   --color-control-border-accessible: #838592;
   --color-chart-1: #2c22fa;
-  --color-chart-2: #c45f38;
-  --color-chart-3: #1387cc;
-  --color-chart-4: #c05881;
+  --color-chart-2: #7a3113;
+  --color-chart-3: #4f3c7f;
+  --color-chart-4: #009394;
   --color-chart-5: #a27900;
   --color-code-bg: #f6f6f8;
   --color-code-text: #31323f;
@@ -172,12 +176,13 @@
     --color-text-primary: #31323f;
     --color-text-secondary: #484a59;
     --color-text-tertiary: #5f6170;
-    --color-text-placeholder: #727482;
+    --color-text-placeholder: #5f6170;
     --color-text-disabled: #a3a4ad;
     --color-text-faint: #c5c6cb;
     --color-text-inverse: #ffffff;
     --color-text-link: #5f6170;
     --color-text-accent: #2c22fa;
+    --color-text-accent-on-selected: #2c22fa;
     --color-text-on-accent: #ffffff;
     --color-text-danger: #b50a24;
     --color-text-info: #3d5fad;
@@ -194,6 +199,7 @@
     --color-action-disabled: #f6f6f8;
     --color-action-overlay-hover: #0000001a;
     --color-action-overlay-pressed: #00000033;
+    --color-action-danger-overlay-hover: #0000001a;
     --color-control-bg: #ffffff;
     --color-control-bg-hover: #fafafa;
     --color-control-bg-pressed: #f6f6f8;
@@ -209,9 +215,9 @@
     --color-focus-solid: #2c22fa;
     --color-control-border-accessible: #838592;
     --color-chart-1: #2c22fa;
-    --color-chart-2: #c45f38;
-    --color-chart-3: #1387cc;
-    --color-chart-4: #c05881;
+    --color-chart-2: #7a3113;
+    --color-chart-3: #4f3c7f;
+    --color-chart-4: #009394;
     --color-chart-5: #a27900;
     --color-code-bg: #f6f6f8;
     --color-code-text: #31323f;
@@ -440,6 +446,22 @@
   --ease-in-out-soft: cubic-bezier(0.45, 0, 0.55, 1);
   --focus-ring:
     0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-solid);
+}
+
+:lang(ja) {
+  --font-sans:
+    "Geist Sans", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui,
+    sans-serif;
+  --tracking-heading: 0;
+  --tracking-display: 0;
+}
+
+:lang(ko) {
+  --font-sans:
+    "Geist Sans", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic",
+    system-ui, sans-serif;
+  --tracking-heading: 0;
+  --tracking-display: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {

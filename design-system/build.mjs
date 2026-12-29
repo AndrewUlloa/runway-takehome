@@ -74,6 +74,13 @@ ${Object.entries(t.motion)
   --focus-ring: 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-solid);
 }
 
+${Object.entries(t.localeFont)
+  .map(
+    ([lang, stack]) =>
+      `:lang(${lang}) {\n  --font-sans: ${stack};\n  --tracking-heading: 0;\n  --tracking-display: 0;\n}`,
+  )
+  .join("\n\n")}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --duration-fast: 0ms;
@@ -84,7 +91,8 @@ ${Object.entries(t.motion)
 `,
 );
 
-const { colors, proposed, palette, text, weight, tracking, font } = t;
+const { colors, proposed, palette, text, weight, tracking, font, localeFont } =
+  t;
 const { spacing, radius, breakpoint, container, size, motion, shadow } = t;
 out(
   "tokens.json",
@@ -96,6 +104,7 @@ out(
     weight,
     tracking,
     font,
+    localeFont,
     spacing,
     radius,
     breakpoint,
