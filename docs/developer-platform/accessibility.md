@@ -8,9 +8,9 @@ Requirements for the docs site, console, playground, blog and emails, plus a con
 
 The design system thread extracted Runway's own colors on 29 December 2026 (`design-system/tokens.json`). **Use those, not the Cutroom tokens or the earlier candidates further down.** I rechecked them on base, primary, secondary and elevated surfaces, then with the hover, selected and status tints layered on top.
 
-Primary, secondary and tertiary text, links, status text and code colors pass in light and dark on every background tested. Accent text and the solid focus color pass on plain surfaces. These need a change or a usage rule:
+Primary, secondary and tertiary text, links, status text and code colors pass in light and dark on every background tested. Accent text and the solid focus color pass on plain surfaces. The first review found the issues below. The five value changes were made in [PR 8](https://github.com/AndrewUlloa/runway-takehome/pull/8) and passed a recheck on 29 December 2026. The other rows are rules for using the tokens.
 
-| Token | Problem | Change |
+| Token | Problem found | Fix or rule |
 | --- | --- | --- |
 | `text-placeholder`, light | 4.28 to 4.62:1 on plain surfaces | Use `#5f6170`, 5.67 or higher on plain surfaces |
 | `action-danger` hover, dark | White label drops to 4.16:1 because the overlay lightens the button | Darken on hover. Black at 10% gives 5.59:1 |
@@ -25,17 +25,17 @@ Primary, secondary and tertiary text, links, status text and code colors pass in
 
 Runway's `border-focus` and `control-border` stay below 3:1, so use `focus-solid` and `control-border-accessible` in their place.
 
-**Chart candidates from Runway's palette.** Each is at least 3:1 on all four plain surfaces. The smallest difference between any two colors, across normal vision and three simulated types of color blindness, is 12.9 in light and 16.6 in dark (OKLab distance × 100). The proposed set drops to 2.3.
+**Final chart set.** Each color is at least 3:1 on all four plain surfaces. The smallest difference between any two, across normal vision and three simulated types of color blindness, is 12.9 in light and 12.4 in dark (OKLab distance × 100). The first set dropped to 2.3. Charts still need a legend or direct labels.
 
 | Series | Light | Dark |
 | --- | --- | --- |
 | 1 | `#2c22fa` | `#5176fb` |
-| 2 | `#7a3113` | `#84c2f3` |
-| 3 | `#4f3c7f` | `#e4f3e5` |
-| 4 | `#009394` | `#c05881` |
-| 5 | `#a27900` | `#d7b672` |
+| 2 | `#7a3113` | `#df8260` |
+| 3 | `#4f3c7f` | `#84c2f3` |
+| 4 | `#009394` | `#ad5ea8` |
+| 5 | `#a27900` | `#ecd9b2` |
 
-**Fonts:** the bundled Geist file has no Japanese or Korean glyphs. Both are launch languages, so the font stack needs a face for each. It covers English, French and Brazilian Portuguese.
+**Fonts:** the bundled Geist file has no Japanese or Korean glyphs. Both are launch languages, so the font stack now adds Noto Sans JP and Noto Sans KR with system fallbacks. The built site must load those files. It covers English, French and Brazilian Portuguese.
 
 ## Cutroom token contrast
 
@@ -237,6 +237,6 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | --- | --- | --- | --- | --- | --- |
 | None submitted yet | | | | | |
 
-Design tokens were reviewed on 29 December 2026, with changes requested. See "Design system tokens".
+Design tokens passed on 29 December 2026, after the requested changes were rechecked. See "Design system tokens".
 
 WCAG references: [WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [What's new in 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/)
