@@ -260,6 +260,7 @@ The DS-6 boards show every position in dark and light.
 - **A short note under a button:** center it and use `text-wrap: balance`, so its lines are close to the same length. Use it for up to about three lines, in 13 pixel secondary text. The terms note on sign up is the example.
 - **Card titles and descriptions:** keep them at the start and use `text-wrap: balance`.
 - **Words that stay together:** links to named documents, such as Terms of Use, and words with a hyphen, such as "five-second". Use `white-space: nowrap`.
+- **Japanese:** balanced lines can split a word. Set `lang="ja"` and `word-break: auto-phrase`, which breaks between phrases in Chromium browsers. Others ignore it, so for short centered notes use `word-break: keep-all` with a `<wbr>` between phrases. In Paper, set the breaks by hand.
 - **Links that open a new tab:** the words "(opens in a new tab)" are for screen readers only. Don't draw them.
 
 Paper supports `textWrap` in component code, and the shared components already set it.
