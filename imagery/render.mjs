@@ -235,11 +235,9 @@ for (const entry of pages) {
     await mount("og", entry, "en");
     for (let i = 0; i < FPS * SECONDS; i++) {
       await page.evaluate((t) => window.paint(t), i / (FPS * SECONDS));
-      await page
-        .locator("#og")
-        .screenshot({
-          path: join(frames, `${String(i).padStart(4, "0")}.png`),
-        });
+      await page.locator("#og").screenshot({
+        path: join(frames, `${String(i).padStart(4, "0")}.png`),
+      });
     }
     execFileSync("ffmpeg", [
       "-y",
