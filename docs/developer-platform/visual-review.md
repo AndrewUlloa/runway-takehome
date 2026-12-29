@@ -379,6 +379,15 @@ Four findings were fixed and re-checked the same day: one button rule on both pa
 
 The Icons page asks for company names in text without logos, so the Google and Apple sign-in buttons are right as drawn.
 
+Color, Typography, Layout and the checklist changed at 22:46 and were checked again. Nothing is clipped or misaligned. The ten chart swatches match the tokens, and the shell, page spacing, page titles and menu rules match the design system. These are left:
+
+| # | Page | Finding | Expected |
+| --- | --- | --- | --- |
+| 1 | Color, checklist | The danger color is for "Revoke, delete and remove", and the checklist says "Delete and revoke" | "Disable", the settled word |
+| 2 | Layout, Sizes | Fields and navigation rows give only the desktop heights | Add that below 1024 fields are 44 with 16 px text, and navigation rows are 44 |
+| 3 | Layout, Menus | The picture shows the picked theme in regular weight, above a rule that says medium | A new picture once the design system fixes its board |
+| 4 | Typography | The sample text says "Created by Mina" | Maya |
+
 ### Components page, 29 December 2026
 
 Checked from the component and shell images in `design-system/file/`. Pass after fixes, in light and dark.
