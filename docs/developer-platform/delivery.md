@@ -288,7 +288,7 @@ A release is ready when all of these are true:
 
 ### Results
 
-The flow review's first round covered written specs only: 12 of the 55 flows at that time passed and 43 failed. The map has since grown to 62. Most failures trace to five blockers, listed here. Settled items still need a recheck by the flow review. No design has been submitted, so no release has passed.
+The flow review's first round covered written specs only: 12 of the 55 flows at that time passed and 43 failed. The map has since grown to 62. Most failures trace to five blockers, listed here. Settled items still need a recheck by the flow review. No product screen has been submitted, so no release has passed.
 
 | Blocker | How it is being settled | Owner |
 | --- | --- | --- |
@@ -299,11 +299,13 @@ The flow review's first round covered written specs only: 12 of the 55 flows at 
 | The console's screen list omits flows it owns | Draw ACC-1, ACC-2, PRJ-1 and BIL-1 first, then the rest by release | API console |
 
 Final drawing waits on the screens these touch.
- The R0 design tokens (PR 8) passed accessibility review on December 29, 2026, after five requested changes. Detailed accessibility results are in that thread's `accessibility.md`.
+The R0 design tokens (PR 8) passed accessibility review on December 29, 2026, after five requested changes. Detailed accessibility results are in that thread's `accessibility.md`.
+
+The visual review has checked the card and OG samples for execution only, because Andrew hasn't chosen a direction yet. All 16 OG images, 5 long-title tests and 10 of 11 cards passed. `console-card.jpg` failed and is being fixed. The video loop is not reviewed.
 
 | Release | Visual | Flow | Accessibility |
 | --- | --- | --- | --- |
-| R1 | Not started | Specs failed | Not started |
+| R1 | Card and OG samples only, 1 failure open | Specs failed | Not started |
 | R2 | Not started | Specs failed | Not started |
 | R3 | Not started | Specs failed | Not started |
 | R4 | Not started | Specs failed | Not started |
