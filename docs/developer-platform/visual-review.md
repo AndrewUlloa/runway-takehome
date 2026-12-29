@@ -164,7 +164,7 @@ Re-checked at 22:46 in both themes, with the new date field and calendar on the 
 | 1 | V20 | In the Theme menu the picked option has a check but regular weight. Every other picked option is medium | Medium weight |
 | 2 | Coverage | The component boards are 4098 px high and the two images cover the top and bottom 2000 px, so 98 px in the middle, through the narrow notice, is in neither image | An image of the narrow notice in both themes |
 
-Notes: the three date examples have no captions, unlike every other group on the board, and the 1440 menu images are 1436 px wide, so they are slightly reduced.
+Both were fixed and pass in both themes at 22:48. The date examples also have captions now, and the 1440 menu images are a true 1440 px wide. Nothing is open on the menu and component boards.
 
 ### Rounded shell (V18), 29 December 2026
 
