@@ -6,7 +6,7 @@ Every email the developer platform sends, what triggers it, who gets it and whic
 
 - **Paper file:** [Runway Dev · Emails](https://app.paper.design/file/01MB1TAD077V0A866Y0K2ZCYBH/Pa2)
 - **Source:** `emails/content.mjs` (copy), `emails/template.mjs` (layout), `emails/locales/` (translations)
-- **Size:** 105 emails in English, Japanese, Korean, French and Brazilian Portuguese, as HTML and plain text, light and dark. Nine have a second version for Developers who opted in
+- **Size:** 120 emails in English, Japanese, Korean, French and Brazilian Portuguese, as HTML and plain text, light and dark. Nine have a second version for Developers who opted in, with a next step a Developer can take
 
 These are designs. Nothing here sends email. Names, amounts and dates are samples, and each sample stands alone. In the samples, **Northlight** is the organization and **Storefront** is one of its projects.
 
@@ -17,8 +17,8 @@ Each HTML file carries the concept label below the email. The label is not part 
 | Status | Meaning | Emails |
 | --- | --- | --- |
 | Live | Runway's public docs show this email, or the event it reports, exists today. The copy here is new | 7 |
-| Partial | Only part of it is documented, such as an event with no email | 17 |
-| Proposed | The feature or rule is new in this plan | 81 |
+| Partial | Only part of it is documented, such as an event with no email | 19 |
+| Proposed | The feature or rule is new in this plan | 94 |
 
 ## What Runway sends today
 
@@ -110,7 +110,7 @@ The 3 day key, 30 day model and 90% commitment emails reuse the copy of the leve
 
 Enterprise organizations have their own contract, so they don't get the terms emails.
 
-**Developers can opt in** to nine emails: BIL-3c, BIL-4a, BIL-4b, BIL-4c, LIM-1c, LIM-1d, LIM-1g, LIM-1h and LIM-3a. Their version has a different footer with a link to Email settings, so they can opt out again. The files end in `-opted-in`.
+**Developers can opt in** to nine emails: BIL-3c, BIL-4a, BIL-4b, BIL-4c, LIM-1c, LIM-1d, LIM-1g, LIM-1h and LIM-3a. Their version has a different footer with a link to Email settings, so they can opt out again. Developers can't pay or raise a cap, so six of them (BIL-3c, BIL-4a, BIL-4b, BIL-4c, LIM-1g and LIM-1h) say who can. BIL-4a to BIL-4c also have an **Ask for credits** button. The files end in `-opted-in`.
 
 ### Organization or project
 
@@ -138,7 +138,21 @@ No email promises that every step happens in order, because Runway may act at on
 | Restricted model | POL-3g | POL-3h | POL-3i |
 | Removed creation | POL-3j | POL-3k | POL-3l |
 
-POL-3b asks for more information on any appeal. POL-3e and POL-3m give no reason on purpose. A creation removed after a copyright claim uses a counter-notice instead (PLY-7b).
+POL-3b asks for more information on any appeal. POL-3e and POL-3m give no reason on purpose.
+
+A creation removed after a copyright claim uses a counter-notice instead (PLY-7b). PLY-7c confirms it arrived, PLY-7d says the creation is public again and PLY-7e says it stays removed. The waiting period and any next step stay as placeholders, because they are legal points.
+
+Someone who reported a creation can ask for a second review. PLY-9d and PLY-9e give that decision.
+
+### Requests to an Owner or Admin
+
+| Request | Asked | Approved | Declined | Expired |
+| --- | --- | --- | --- | --- |
+| Credits | ACC-8a | ACC-8b | ACC-8c | ACC-8d |
+| Accept the terms | ACC-8e | ACC-8g | ACC-8h | ACC-8i |
+| A different role | ACC-8f | ACC-6a | ACC-8h | ACC-8i |
+
+ACC-8h and ACC-8i show a role request. A terms request uses the same layout with its own request row.
 
 ### Leaked keys
 
@@ -150,24 +164,13 @@ English (US) is the source. The other four are Japanese, Korean, French and Braz
 
 **Runway's app is English only today**, according to its Help Center, so there were no existing translations or approved terms to reuse. These four are this plan's choice. Claude wrote the translations.
 
-**Review status:** Andrew read and approved the translations on December 29, 2026. That covers the version in commit `74f1ae7`: 824 of today's 958 texts in each language. The other 134 were added later, for the new emails and the fixes from review, and are **not approved yet**. No approved text changed.
+**Review status:** Andrew approved the translations twice on December 29, 2026: the 824 texts in commit `74f1ae7`, then the 133 newer ones up to `79bfae3`. Today's emails use 1,052 texts in each language. 952 are approved and unchanged. The other 100 came later and are **not approved yet**. Five approved texts are no longer used, because their English changed: two in the identity check emails (PLY-2a, PLY-2b) and three in the support emails (ACC-9a, ACC-9b).
 
 - Product names, model names, key names, code and URLs stay in English.
 - Each file sets its `lang`. Japanese titles break between phrases, not inside words.
 - The build fails if a string has no translation.
 
-## Versions still to write
-
-Each of these events has one sample. The others need their own words before launch.
-
-| Email | Written | Not written |
-| --- | --- | --- |
-| ACC-8a to ACC-8d | A request for credits | A request to accept terms, or for access |
-| KEY-4c | A report that a key may be public | Unusual use that Runway noticed |
-| KEY-5a, KEY-5b | A key still in use | An unused key |
-| INT-3 | An incident that is open | An incident that changed or ended |
-
-## All 105 emails
+## All 120 emails
 
 This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` after changing it.
 
@@ -193,6 +196,7 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | BIL-4b | Northlight could run out of credits tomorrow | 1 day of credits left at the recent rate, autobilling off | Owner, Admins, Billing admins. Developers can opt in | Billing, low balance | Required | Proposed | R1 |
 | BIL-4c | Northlight is out of credits | Balance can’t cover a request, first time in 24 hours | Owner, Admins, Billing admins. Developers can opt in | Billing, out of credits | Required | Proposed | R1 |
 | BIL-5a | We returned 240 credits to Northlight | Runway returns credits or refunds a charge | Owner, Admins, Billing admins | Billing history, this refund | Required | Partial | R2 |
+| BIL-3f | Your payment failed. No credits were added | A one-time payment fails after the console couldn’t confirm it | Owner, Admins, Billing admins | Billing, buy credits | Required | Proposed | R1 |
 
 ### Limits: getting close, reached and raised
 
@@ -214,12 +218,17 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 
 | ID | Subject | Sent when | Sent to | Matching screen | Type | Status | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ACC-8a | Jonas Weber is asking for credits for Northlight | A member asks for credits, terms or access. Sample shows credits | Owner, Admins, and Billing admins for credits only | Billing, pending request | Required | Proposed | R3 |
-| ACC-8b | Maya Chen added 5,000 credits | Someone approves the request | The person who asked | Project home | Required | Proposed | R3 |
-| ACC-8c | Your request for credits was declined | Someone declines the request | The person who asked | Request, declined | Required | Proposed | R3 |
-| ACC-8d | Nobody answered your request for credits | Nobody answers a request for 7 days | The person who asked | Request, expired | Required | Proposed | R3 |
-| ACC-9a | We got your message | Someone sends a support request | The person who wrote in | Support request | Required | Partial | R1 |
-| ACC-9b | Re: Failed tasks in Northlight | Support replies | The person who wrote in | Support request | Required | Partial | R1 |
+| ACC-8a | Jonas Weber is asking for credits for Northlight | A member asks for credits | Owner, Admins, Billing admins | Billing, pending request | Required | Proposed | R3 |
+| ACC-8b | Maya Chen added 5,000 credits | Someone approves a request for credits | The person who asked | Project home | Required | Proposed | R3 |
+| ACC-8c | Your request for credits was declined | Someone declines a request for credits | The person who asked | Request, declined | Required | Proposed | R3 |
+| ACC-8d | Nobody answered your request for credits | Nobody answers a request for credits for 7 days | The person who asked | Request, expired | Required | Proposed | R3 |
+| ACC-9a | We got your message | Someone sends a support request | The person who wrote in | Support case | Required | Partial | R1 |
+| ACC-9b | Re: Failed tasks in Northlight | Support replies | The person who wrote in | Support case | Required | Partial | R1 |
+| ACC-8e | Jonas Weber is asking you to accept the Terms of Use | A member needs the terms accepted for the organization | Owner, Admins | Terms, pending request | Required | Proposed | R3 |
+| ACC-8f | Jonas Weber is asking for the Developer role | A member asks for a different role | Owner, Admins | Members, pending request | Required | Proposed | R3 |
+| ACC-8g | The Terms of Use are accepted for Northlight | An Owner or Admin accepts the terms after a request. A new role sends ACC-6a | The person who asked | Playground | Required | Proposed | R3 |
+| ACC-8h | Your request for access was declined | Someone declines a request for terms or access. Sample shows access | The person who asked | Request, declined | Required | Proposed | R3 |
+| ACC-8i | Nobody answered your request for access | Nobody answers a request for terms or access for 7 days. Sample shows access | The person who asked | Request, expired | Required | Proposed | R3 |
 
 ### Policy: notice, restriction, suspension and appeal
 
@@ -253,11 +262,13 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | KEY-3 | Your old key stops tomorrow and is still in use | 1 day before a rotated key stops, if it still gets traffic | Owner, Admins, and the key’s creator | Key detail, rotation | Required | Proposed | R2 |
 | KEY-4a | We disabled a leaked key: Production web | Runway confirms the full key is public and disables it | The key’s creator, Owner, Admins | Key detail, disabled | Required | Proposed | R1 |
 | KEY-4b | Production web was disabled | Someone disables a production key | Owner, Admins, and the key’s creator | Key detail, disabled | Required | Proposed | R1 |
-| KEY-4c | Check this key: Production web may be public | Someone reports a possible leak, or Runway sees unusual use it can’t confirm | The key’s creator, Owner, Admins | Key detail, possible leak | Required | Proposed | R1 |
-| KEY-5a | Production web expires in 14 days | 14 days before a key expires. Repeats at 3 days | Owner, Admins, and the key’s creator | Key detail, rotate | Required | Proposed | R2 |
-| KEY-5b | Production web expires tomorrow | 1 day before a key expires | Owner, Admins, and the key’s creator | Key detail, rotate | Required | Proposed | R2 |
+| KEY-4c | Check this key: Production web may be public | Someone reports a possible leak that Runway can’t confirm | The key’s creator, Owner, Admins | Key detail, possible leak | Required | Proposed | R1 |
+| KEY-5a | Production web expires in 14 days | 14 days before a key in use expires. Repeats at 3 days | Owner, Admins, and the key’s creator | Key detail, rotate | Required | Proposed | R2 |
+| KEY-5b | Production web expires tomorrow | 1 day before a key in use expires | Owner, Admins, and the key’s creator | Key detail, rotate | Required | Proposed | R2 |
 | KEY-5c | Production web expired and requests are failing | An expired key still receives requests | Owner, Admins, and the key’s creator | Key detail, expired | Required | Proposed | R2 |
 | KEY-6 | Jonas Weber left, but 2 of their keys still work | A member with active keys leaves or is removed | Owner, Admins | Keys, filtered to that creator | Required | Partial | R3 |
+| KEY-4d | Check this key: unusual use of Production web | Runway sees unusual use of a key that it can’t confirm | The key’s creator, Owner, Admins | Key detail, unusual use | Required | Proposed | R1 |
+| KEY-5d | An unused key expires in 14 days: Old test | 14 days before an unused key expires. Repeats at 3 days and 1 day | Owner, Admins, and the key’s creator | Key detail, rotate | Required | Proposed | R2 |
 
 ### Account: sign up, log in and terms
 
@@ -302,6 +313,11 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | PLY-9a | We got your report | Someone reports a shared creation and leaves an email | The person who reported it | Report status | Required | Proposed | R3 |
 | PLY-9b | Decision on your report | The report is decided and the creation is removed | The person who reported it | Report status, decided | Required | Proposed | R3 |
 | PLY-9c | Decision on your report | The report is decided and the creation stays | The person who reported it | Report status, decided | Required | Proposed | R3 |
+| PLY-7c | We got your counter-notice | The creation’s owner sends a counter-notice | The creation’s owner | Creation, counter-notice received | Required | Proposed | R3 |
+| PLY-7d | Your creation is public again | A creation is restored after a counter-notice | The creation’s owner | Creation, public | Required | Proposed | R3 |
+| PLY-7e | Decision on your counter-notice | A creation stays removed after a counter-notice | The creation’s owner | Creation, removed, decision | Required | Proposed | R3 |
+| PLY-9d | Decision on your second review | A second review of a report removes the creation | The person who reported it | Report status, second decision | Required | Proposed | R3 |
+| PLY-9e | Decision on your second review | A second review of a report keeps the creation | The person who reported it | Report status, second decision | Required | Proposed | R3 |
 
 ### Usage, models, webhooks and releases
 
@@ -314,8 +330,10 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | INT-2a | A model you use retires on March 31 | A model used in the last 90 days gets a retirement date. Repeats at 30 days | Owner, Admins, and creators of keys that use it | Migration guide | Required | Partial | R2 |
 | INT-2b | 7 days until Gen-4 Aleph stops working | 7 days before a model retires, still in use | Owner, Admins, and creators of keys that use it | Requests, filtered to the model | Required | Proposed | R2 |
 | INT-2c | Requests to Gen-4 Aleph are failing | A retired model still receives requests | Owner, Admins, and creators of keys that use it | Requests, filtered to the model | Required | Proposed | R2 |
-| INT-3 | Gen-4.5 tasks are slower than usual | An incident opens, changes or ends. Sample shows an open one | People who follow the status page | Status page, this incident | Optional | Partial | R2 |
+| INT-3 | Gen-4.5 tasks are slower than usual | An incident opens | People who follow the status page | Status page, this incident | Optional | Partial | R2 |
 | DOC-4 | New for developers in January | Monthly, if something shipped | People who subscribed | Developer blog | Promotional | Proposed | R1 |
+| INT-3b | Update: Gen-4.5 tasks are still slow | An open incident changes | People who follow the status page | Status page, this incident | Optional | Partial | R2 |
+| INT-3c | Resolved: Gen-4.5 tasks are back to normal | An incident ends | People who follow the status page | Status page, this incident | Optional | Partial | R2 |
 
 ### Enterprise
 
@@ -346,10 +364,11 @@ To change a sentence, edit `content.mjs`, then update the same key in each file 
 
 ## Checked
 
-- All 105 emails in five languages at 390 and 640 px, plus the nine opted-in versions: no overflow, no title over two lines, no wrapped button. English was also checked in dark.
-- The same files at 320 px, and with text at 200%: nothing is cut off.
+- All 120 emails in five languages at 390 and 640 px, plus the nine opted-in versions: no overflow, no title over two lines, no wrapped button. English was also checked in dark.
+- The same files at 320 px, and with text at 200%: nothing is cut off. Below 360 px, detail labels sit above their values.
 - Colors, type and spacing against the design tokens, in light and dark, with the exceptions above.
-- All images off, on all 105 emails in English and the nine opted-in versions.
+- The contrast of every text, 23,324 in all, in light and dark: the lowest is 5.4:1.
+- All images off, on all 120 emails in English and the nine opted-in versions.
 
 Not checked: screen readers, and real email clients such as Gmail, Outlook and Apple Mail. The checks ran in Chromium only. Outlook on Windows ignores rounded corners, and some clients change dark colors themselves.
 
@@ -364,7 +383,7 @@ Not checked: screen readers, and real email clients such as Gmail, Outlook and A
 7. Gift rules, including expiry and refunds, need a lawyer.
 8. What happens to leftover credits and stored files when an account closes?
 
-Where the answer is a rule, a contract term or a legal point, the copy keeps a visible `{placeholder}`. Only Runway can fill those in, and they should not be guessed. They are in ACC-1c, ACC-4a to ACC-4d, ACC-6c, DOC-4, ENT-3b to ENT-3d, ENT-5c, PLY-7b, POL-2d, PLY-9c, POL-3d to POL-3f, POL-3i, POL-3l and POL-3m.
+Where the answer is a rule, a contract term or a legal point, the copy keeps a visible `{placeholder}`. Only Runway can fill those in, and they should not be guessed. They are in ACC-1c, ACC-4a to ACC-4d, ACC-6c, DOC-4, ENT-3b to ENT-3d, ENT-5c, PLY-7b, POL-2d, PLY-7c to PLY-7e, PLY-9c, PLY-9e, POL-3d to POL-3f, POL-3i, POL-3l and POL-3m.
 
 Model names, retirement dates and support replies are samples instead. The Gen-4 Aleph dates in INT-2a to INT-2c are made up, not Runway's.
 

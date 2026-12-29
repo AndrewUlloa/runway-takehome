@@ -29,7 +29,14 @@ function withOptIn(email) {
   const links = [link, ...email.links.filter((label) => label !== link)];
   return [
     email,
-    { ...email, slug: `${email.slug}-opted-in`, reason, links, action },
+    {
+      ...email,
+      action,
+      ...email.optIn,
+      slug: `${email.slug}-opted-in`,
+      reason,
+      links,
+    },
   ];
 }
 

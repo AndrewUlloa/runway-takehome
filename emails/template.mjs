@@ -101,7 +101,7 @@ export function renderHtml(email, { locale, t, assets, concept }) {
     `<${tag} class="ink" style="${body}padding-left:24px;${gap(first)}">${items
       .map(
         (item, i) =>
-          `<li style="${body}${gap(i)}">${keepNames(escapeHtml(item))}</li>`,
+          `<li class="ink" style="${body}${gap(i)}">${keepNames(escapeHtml(item))}</li>`,
       )
       .join("")}</${tag}>`;
   const lines = email.body.map(t);
@@ -132,7 +132,7 @@ export function renderHtml(email, { locale, t, assets, concept }) {
     ? `<tr><td style="padding-top:24px"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;table-layout:fixed">${email.rows
         .map(
           ([label, value]) =>
-            `<tr><th class="muted line" scope="row" align="left" valign="top" width="40%" style="box-sizing:border-box;width:40%;padding:12px 16px 12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.muted)}text-align:left">${rich(label)}</th><td class="ink line" valign="top" style="padding:12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.ink)}">${rich(value)}</td></tr>`,
+            `<tr><th class="muted line stack" scope="row" align="left" valign="top" width="40%" style="box-sizing:border-box;width:40%;padding:12px 16px 12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.muted)}text-align:left">${rich(label)}</th><td class="ink line stack" valign="top" style="padding:12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.ink)}">${rich(value)}</td></tr>`,
         )
         .join("")}</table></td></tr>`
     : "";
@@ -164,6 +164,7 @@ export function renderHtml(email, { locale, t, assets, concept }) {
 <style>
 :root{color-scheme:light dark}
 @media (max-width:639px){.pad{padding-left:24px !important;padding-right:24px !important}.full{width:100% !important}}
+@media (max-width:359px){.stack{display:block;width:100% !important;box-sizing:border-box}th.stack{padding-bottom:0 !important;border-bottom:0 !important}td.stack{padding-top:0 !important}.button a{padding-left:8px !important;padding-right:8px !important}}
 @media (prefers-color-scheme:dark){${darkRules("")}}
 ${darkRules("[data-ogsc] ")}
 </style>
