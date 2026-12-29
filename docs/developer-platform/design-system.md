@@ -84,7 +84,7 @@ All sizes are CSS pixels, measured from Runway's stylesheets.
 | Asset card | radius 16, padding 6; media radius 12 |
 | Notice, callout or inline alert | radius 10, padding 12 |
 | Code panel | radius 12 |
-| Page shell | surface radius 16, gutter 12; header 72, or 56 on phones |
+| Page shell | surface radius 16, gutter 12; header 72, or 56 on phones. See [Rounded shell](#rounded-shell) |
 
 ### Touch sizes
 
@@ -125,16 +125,43 @@ The [Components page](https://app.paper.design/file/01MB1TDEFF08Y0Z3KSX42XX553/P
 | Wordmark | `CaG` | `height`, `product` (none, dev) |
 | Sidebar | `CaH` | `tree`, `current`, `focused`, `hovered`, `touch`, `width` |
 | SiteHeader | `CaI` | `size`, `current`, `signedIn`, `menuOpen`, `language`, `labels`, `shortcut`, `focused`, `actions` |
-| Shell | `CaJ` | `size`, `section`, `tree`, `current`, `layout` (page, workspace), `height`, `sidebar`, `actions`, `children`, `footer` |
+| Shell | `CaJ` | `size`, `section`, `tree`, `current`, `layout` (page, screen, workspace), `scroll`, `end`, `height`, `sidebar`, `actions`, `children`, `aside`, `bar`, `footer` |
+| ShellExample | `CaK` | `size`, `layout` (screen, page), `scroll`, `end`, `currentHeading`. A sample page for checking `Shell`. Don't copy it |
 
-The docs and playground both use `Shell`. Docs use `layout="page"`, which grows with the content. The playground uses `layout="workspace"`, which fills the screen and has no padding, so its panes can sit side by side.
+Every product page uses `Shell`, with one of three layouts:
+
+- **`page`** shows the full length of a page.
+- **`screen`** shows one screen of that page. Set `scroll` for how far it has moved, or `end` for the bottom. Use it for every scrolled board.
+- **`workspace`** fills the screen and has no padding, so panes can sit side by side. The playground uses it.
+
+### Rounded shell
+
+The rounded surface stays in place while the page scrolls. Content moves inside it and is cut off by its edges, so the corners are always visible.
+
+| | 768 and wider | Phones |
+| --- | --- | --- |
+| Position | 72 from the top, with a 12 gap on the right and bottom | 56 from the top, full width |
+| Corners while scrolling | 16 on all four | 16 on the top two |
+| Border | 1 pixel on all sides | 1 pixel on the top edge |
+| At the end of the page | the bottom edge moves up and the footer sits below it | the same, and the bottom corners and border appear |
+
+- **Header and side navigation:** they don't move with the content.
+- **Right column:** it stays 24 below the top of the surface.
+- **"On this page" bar:** it sits inside the surface, at the top, and the corners cut it off too.
+- **Console:** it uses the same shell with its own side navigation. Pass it as `tree`.
+- **Log in and sign up:** they use the shell with `sidebar={false}`.
+- **Exceptions:** emails and share images have no shell.
+
+The Components page has scrolled and end of page boards at 1440, 768 and 390, in dark and light.
+
+To build it, let the page scroll normally. This keeps the browser's own scrolling, find in page and phone toolbars working. Draw the border and cover the corners with a sticky frame that ignores clicks: `position: sticky; top: 72px; height: calc(100dvh - 84px); pointer-events: none`. On phones, use 56 and `calc(100dvh - 56px)`. Give headings a `scroll-margin-top` that clears the header and the "On this page" bar.
 
 ### Docs page layout
 
-- **1440:** the article is 720 wide, then a 64 gap, then a 240 right column. `Shell` sets the gap, so pass the two columns as its children.
-- **Right column:** "On this page", a 24 gap, Copy for LLMs, an 8 gap, then the updated date. It sticks 24 below the 72 header. If the list is too tall, only the list scrolls.
+- **1440:** the article is 720 wide, then a 64 gap, then a 240 right column. `Shell` sets the gap. Pass the article as `children` and the right column as `aside`.
+- **Right column:** "On this page", a 24 gap, Copy for LLMs, an 8 gap, then the updated date. It stays 24 below the top of the surface. If the list is too tall, only the list scrolls.
 - **API reference:** Copy for LLMs and the date sit at the top of the 472 wide examples column.
-- **Below 1024:** Copy for LLMs and the date sit under the page title. After scrolling, a 44 high "On this page" bar sticks under the header, names the current heading and has an icon copy button.
+- **Below 1024:** Copy for LLMs and the date sit under the page title. After scrolling, a 44 high "On this page" bar stays at the top of the surface, names the current heading and has an icon copy button.
 
 ### Use them in another Paper file
 
