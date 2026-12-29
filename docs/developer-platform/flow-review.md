@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: 32 of 63 flows pass, 31 fail. Emails: all 41 flows that send one pass. Designs: 21 flows reviewed, 11 pass and 10 fail.** ACC-1, PRJ-1, KEY-1, KEY-4, USE-1, BIL-1, POL-1, DOC-2, DOC-3, DOC-6 and DOC-7 pass. ACC-2, ACC-9, BIL-4, DOC-1, DOC-4, DOC-5 and PLY-1 to PLY-4 fail. The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, the specs for ACC-2, ACC-9, KEY-4 and BIL-1 fail. Most of their missing states are now drawn, but the console plan doesn't list them yet. BIL-1 and PLY-8 passed until product added states at `43ffdad` (R33).
+**Specs: 32 of 63 flows pass, 31 fail. Emails: all 41 flows that send one pass. Designs: 21 flows reviewed, 14 pass and 7 fail.** ACC-1, ACC-2, ACC-9, PRJ-1, KEY-1, KEY-4, USE-1, BIL-1, BIL-4, POL-1, DOC-2, DOC-3, DOC-6 and DOC-7 pass. DOC-1, DOC-4, DOC-5 and PLY-1 to PLY-4 fail. The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, the specs for ACC-2, ACC-9, KEY-4 and BIL-1 fail. Most of their missing states are now drawn, but the console plan doesn't list them yet. BIL-1 and PLY-8 passed until product added states at `43ffdad` (R33).
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -184,25 +184,23 @@ Facts that match Runway's docs or the official SDK 4.32.0: `gen4.5` price, lengt
 
 ### Console, first release
 
-**Recheck, December 29, 2026: 7 flows pass, 3 fail.** KEY-4 passed at first, failed on T26, and passes again after the key list export. Covers the ten flows submitted in `/mnt/project-files/developer-platform/console/screens/`, which holds 322 images in each theme. A flow with only minor findings passes.
+**Recheck, December 29, 2026: all 10 flows pass.** KEY-4 passed at first, failed on T26, and passed again after the key list export. ACC-2, ACC-9 and BIL-4 passed in round 5. Covers the ten flows submitted in `/mnt/project-files/developer-platform/console/screens/`, which held 322 images in each theme at the first recheck. A flow with only minor findings passes.
 
-How closely I looked: every dark state at 390 at reading size, plus twelve dark states at 1440. The other 1440 and 768 dark states, and light at 390 and 1440, I compared as small thumbnails for missing or different content. I didn't open light at 768 or the scrolling images. The README mentions a 320 wide keyboard state, but the folder has no 320 file. The README says all sizes and themes come from the same code.
+How closely I looked in that first recheck: every dark state at 390 at reading size, plus twelve dark states at 1440. The other 1440 and 768 dark states, and light at 390 and 1440, I compared as small thumbnails for missing or different content. I didn't open light at 768 or the scrolling images. The README mentions a 320 wide keyboard state, but the folder has no 320 file. The README says all sizes and themes come from the same code.
 
 | Flow | Design | Open findings |
 | --- | --- | --- |
-| ACC-1, PRJ-1 | Pass | |
-| ACC-2 | Fail | T12, T23 |
-| ACC-9 | Fail | T12, T24 |
+| ACC-1, ACC-2, ACC-9, PRJ-1 | Pass | |
 | KEY-1 | Pass | T10 |
 | KEY-4 | Pass | T16 moved to R3 |
 | BIL-1 | Pass | |
-| BIL-4 | Fail | T13. T14 moved to R2 |
-| USE-1 | Pass | T33 |
+| BIL-4 | Pass | T34. T14 moved to R2 |
+| USE-1 | Pass | |
 | POL-1 | Pass | T21 |
 
 Delivery decided T18: in R1, hide Rotate, Change cap and autobilling. They appear in R2 with KEY-3, KEY-7 and BIL-2. A leaked key in R1 offers a replacement key, then Disable. BIL-4 with autobilling on (T14) moves to R2, and a leak reported by a teammate (T16) moves to R3. T18 closes when the screens no longer show those links.
 
-**Round 3 of KEY-1 and BIL-1, December 29, 2026: both still pass.** I read all their dark states at 390 and light at 390, and compared 768 and 1440 in both themes as thumbnails. New and correct: the failed result after "We're still checking your payment", which matches email BIL-3f, the open menus, and one owner throughout. Admin and Viewer states are now marked as R3. T17 is fixed in KEY-1 and still open on Home. The French and Japanese drafts are layout tests, and I didn't judge their wording. The other flows below are still round 2.
+**Round 3 of KEY-1 and BIL-1, December 29, 2026: both still pass.** I read all their dark states at 390 and light at 390, and compared 768 and 1440 in both themes as thumbnails. New and correct: the failed result after "We're still checking your payment", which matches email BIL-3f, the open menus, and one owner throughout. Admin and Viewer states are now marked as R3. T17 is fixed in KEY-1. The French and Japanese drafts are layout tests, and I didn't judge their wording. The other flows below are still round 2.
 
 **Second export of KEY-1 and BIL-1, the same day: both pass.** The navigation no longer shows R2 pages, so T27 is fixed on these two flows. T28 is fixed: a German address has no state, and the tax reads VAT at 19%. A new state covers no answer after 30 seconds. It says we don't know if the key was created and leads to the key list, so nobody creates a second key by accident. I read the new states in both themes, and compared the rest as thumbnails in dark at 390 and 1440.
 
@@ -210,9 +208,13 @@ Delivery decided T18: in R1, hide Rotate, Change cap and autobilling. They appea
 
 **Usage, December 29, 2026: USE-1 passes.** T15 and T19 are fixed. A disabled key keeps its usage and says when it was disabled. The totals agree across keys, models and all 30 days, the changes work out to 14%, and the late state has its own lower total. T30 to T32 are fixed too: the key list shows unusual use, Disable and Rename cover saving, failing and no answer, and the phone menu no longer offers languages. I read the dark states at 390, and compared light at 390 and dark at 1440 as thumbnails. I didn't open 768.
 
+**Round 5, December 29, 2026: ACC-1, ACC-2, ACC-9, BIL-4 and PRJ-1 pass.** T12, T13, T17, T18, T22, T23, T24 and T33 are fixed. Every signed-out page links to support. After an unknown login, the password change leads to Review your API keys. The credit banners now use a 7-day average of 2,180 a day, as email BIL-4a does, and each days left figure follows from it. I couldn't recompute the 2,180, because no screen lists seven days for every project. New states cover creating, sending, loading, failing and being offline. T34 and T35 are new and minor. I read the new and changed dark states at 390, and compared light at 390 as thumbnails, plus 17 dark states at 1440. I didn't open 768 or light at 1440, or review the states now marked R3.
+
+T6 is withdrawn. The concept label is no longer required: [legal's plan](legal.md) records that Andrew removed it on December 29, 2026. P6 in the playground is withdrawn for the same reason.
+
 T20 and T25 closed in the emails at `b1db126`: both now say "Case", and BIL-3f covers the failed payment.
 
-T1 to T9 and T11 are fixed. T10 is open: the key limit still isn't labeled Proposed in the console spec at `266d6e4`. Home isn't a flow of its own. Its findings are T17, T18 and T22.
+T1 to T5, T7 to T9 and T11 are fixed. T10 is open: the key limit still isn't labeled Proposed in the console spec at `266d6e4`. Home isn't a flow of its own. Its open finding is T35.
 
 | ID | Level | Flow | Finding | Evidence | Suggested fix |
 | --- | --- | --- | --- | --- | --- |
@@ -238,6 +240,8 @@ T1 to T9 and T11 are fixed. T10 is open: the key limit still isn't labeled Propo
 | T31 | Minor | KEY-4 | Nothing covers Disable failing or getting no answer | In a leak, someone may believe the key is off. KEY-1 already has this state | "We don't know if the key was disabled", with the key's current status and Try again |
 | T32 | Minor | Phone and tablet menu | The menu offers languages | Languages are R3. Delivery's exception (S23) covers only the docs drawings | Hide it until R3, or ask delivery to extend the exception |
 | T33 | Minor | USE-1 | The small account belongs to Alex Kim | Delivery keeps Alex Kim for R3, as a teammate at Northlight. R1 shows Maya Chen | Use Maya Chen, or a name that isn't used elsewhere |
+| T34 | Minor | BIL-4 | Requests that failed for lack of credits aren't in the numbers | `BIL-4-03` and `BIL-4-04` say requests failed with a 402, and offer See failed requests. Home still shows the same "4 of 292 requests failed" as before the balance ran out | Count them, or say the number covers tasks that started |
+| T35 | Minor | Home | Setup still ties a first video to paying | `ACC-Home-01` says "Two steps left before your first video". A new account can make things in the playground with trial credits | "Two steps left before your first API request" |
 
 To confirm: the support form shows `INTERNAL.BAD_OUTPUT.CODE01`. My reading tool reports the common code as `INTERNAL.BAD_OUTPUT.01`. Check it on the task failures page.
 
