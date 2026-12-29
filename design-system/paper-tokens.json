@@ -617,7 +617,7 @@
   {
     "type": "color",
     "name": "--color-light-chart-2",
-    "value": "#7a3113"
+    "value": "#c45f38"
   },
   {
     "type": "color",
@@ -627,12 +627,12 @@
   {
     "type": "color",
     "name": "--color-light-chart-4",
-    "value": "#009394"
+    "value": "#ad5ea8"
   },
   {
     "type": "color",
     "name": "--color-light-chart-5",
-    "value": "#a27900"
+    "value": "#7a3113"
   },
   {
     "type": "color",

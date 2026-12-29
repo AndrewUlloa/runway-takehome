@@ -153,6 +153,7 @@ The [Components page](https://app.paper.design/file/01MB1TDEFF08Y0Z3KSX42XX553/P
 | PopoverContent | `CaM` | `title`, `description`, `width`, `presentation` (popover, sheet), `children`, `footer` |
 | SelectContent | `CaN` | `options`, `details`, `selected`, `highlighted`, `keyboard`, `disabled`, `heading`, `width`, `presentation` (popover, touch, sheet) |
 | ComboboxContent | `CaO` | `query`, `placeholder`, `options`, `details`, `selected`, `highlighted`, `keyboard`, `heading`, `empty`, `status`, `width`, `presentation` (popover, touch, sheet) |
+| Calendar | `CaQ` | `month`, `offset`, `days`, `selected`, `today`, `firstDay`, `focused`, `weekdays`, `touch` |
 | MenusExample | `CaP` | A sample sheet of open menus. Don't copy it |
 
 Every product page uses `Shell`, with one of three layouts:
@@ -196,18 +197,23 @@ Never use the browser's own `<select>` or date picker, on any device. Build ever
 | Naming an icon button, or a short note | the control itself | `TooltipContent` | `Tooltip` |
 
 - **Position:** 6 from the trigger and at least 12 from the window edges. Flip to the other side when there's no room, and scroll inside the list when it's too tall. Set `alignItemWithTrigger={false}` on the select, so the list doesn't cover its trigger.
-- **Width:** a select is at least as wide as its trigger. A dropdown menu is 240 and a combobox or popover is 320.
+- **Width:** a select is at least as wide as its trigger, and grows to fit its options. A dropdown menu is 240 and a combobox or popover is 320.
 - **Touch screens:** rows are 44 high with 16 pixel text. That matches the trigger and stops phones zooming in on the search field.
 - **Phones:** a short select or menu, such as code language, still opens next to its trigger. A combobox, or a list with more than seven options, opens as a bottom sheet with a title and a close button.
 - **Keyboard:** the arrow keys move a highlight with a 2 pixel ring. Enter picks, Escape closes, and focus returns to the trigger. In a combobox, focus stays in the search field.
 - **Picked option:** a check and medium weight, never color alone.
 - **Destructive items:** they go last, with `variant="destructive"`.
+- **Dates:** a typed field with `Calendar` below it. Days are 36 high, or 44 on touch. Days that can't be picked are crossed out, and today is underlined. For usage date ranges, start with a select of presets.
 - **Tooltips:** they don't show on touch screens, so never put something there that isn't said elsewhere.
 - **Motion:** fade and scale from 0.97 over `--duration-fast`. Reduced motion removes the scale.
 
 In code, write variants with `cva` and merge classes with `cn`. Selects, menus and comboboxes share one set of row styles, so they can't drift apart.
 
 The DS-4 boards show every open state at 1440, and a select and a combobox sheet at 390, in dark and light.
+
+### Phone boards
+
+Draw the page only, with no status bar or browser bar. These are websites, so the phone draws those itself, and the boards can then be compared with the built pages at the same size.
 
 ### Docs page layout
 
@@ -280,7 +286,7 @@ These values are proposals. They use steps from Runway's palette, except where n
 
 Runway's original `border-focus` and `control-border` are still in the set for comparison. The full results are in [contrast.md](../../design-system/contrast.md).
 
-The five chart colors pass our color-blindness and 3:1 contrast checks for every pair, in both themes. Some fall outside the checker's preferred lightness range, and two dark colors are pale. That is why labels are required.
+The five chart colors pass our color-blindness and 3:1 contrast checks for every pair, in both themes. Neighboring colors also differ in brightness, by at least 1.4 to 1, so stacked bars stay readable. Two light colors are darker than the checker prefers, and two dark colors are paler. That is why labels are required.
 
 ## Sources
 
