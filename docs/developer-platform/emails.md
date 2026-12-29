@@ -164,7 +164,7 @@ English (US) is the source. The other four are Japanese, Korean, French and Braz
 
 **Runway's app is English only today**, according to its Help Center, so there were no existing translations or approved terms to reuse. These four are this plan's choice. Claude wrote the translations.
 
-**Review status:** Andrew approved the translations twice on December 29, 2026: the 824 texts in commit `74f1ae7`, then the 133 newer ones up to `79bfae3`. Today's emails use 1,058 texts in each language. 933 are approved and unchanged. The other 125 came later and are **not approved yet**. They include 24 that replace approved texts: 9 where the sample project is now Storyboard app, 10 where an example fills a placeholder, 3 support texts and 2 identity check texts.
+**Review status:** Andrew approved the translations twice on December 29, 2026: the 824 texts in commit `74f1ae7`, then the 133 newer ones up to `79bfae3`. Today's emails use 1,058 texts in each language. 933 are approved and unchanged. The other 125 came later and are **not approved yet**. They include 24 that replace approved texts: 9 where the sample project is now Storyboard app, 10 that fill in a placeholder, 3 support texts and 2 identity check texts.
 
 - Product names, model names, key names, code and URLs stay in English.
 - Each file sets its `lang`. Japanese titles break between phrases, not inside words.
