@@ -1054,11 +1054,11 @@
   "Accept the new prices by March 1": "3月1日までに新しい料金に同意してください",
   "Nobody has accepted the updated Terms of Use for Northlight yet. They change prices and take effect on March 1.": "Northlightでは、改定された利用規約にまだ誰も同意していません。この改定では料金が変わり、3月1日に発効します。",
   "{Example: From March 1, the playground, new keys, purchases and autobilling pause until an Owner or Admin accepts. Until then, existing keys keep working at today’s prices, and calls stop when your credits run out.}": "{例：3月1日以降、オーナーまたは管理者が同意するまで、プレイグラウンド、新しいキーの作成、購入、自動チャージが一時停止します。それまでの間、既存のキーは現在の料金で引き続き使え、クレジットがなくなると呼び出しは停止します。}",
-  "{Example: From March 1, the playground, new keys, purchases and autobilling pause until an Owner or Admin accepts. Existing keys keep working, but calls stop when your credits run out. Under our terms, using existing keys after that date counts as accepting.}": "{例：3月1日以降、オーナーまたは管理者が同意するまで、プレイグラウンド、新しいキーの作成、購入、自動チャージが一時停止します。既存のキーは引き続き使えますが、クレジットがなくなると呼び出しは停止します。規約上、その日以降に既存のキーを使うと同意したものとみなされます。}",
   "{Only if prices change: They change prices.} {Only if autobilling changes: They change how autobilling works.}": "{料金が変わる場合のみ：この改定では料金が変わります。}{自動チャージが変わる場合のみ：この改定では自動チャージの仕組みが変わります。}",
   "7 days left to accept the new autobilling terms": "自動チャージの新しい規約への同意期限まであと7日です",
   "Nobody has accepted the updated Terms of Use for Northlight yet. They change how autobilling works and take effect on March 1.": "Northlightでは、改定された利用規約にまだ誰も同意していません。この改定では自動チャージの仕組みが変わり、3月1日に発効します。",
   "We haven’t disabled it. If it leaked, replace it, then disable it.": "キーは無効にしていません。漏えいした場合は、代わりのキーを作成してから、このキーを無効にしてください。",
   "If it did leak, create a replacement now, then disable this key. Anyone who has the key can spend your credits.": "漏えいした場合は、今すぐ代わりのキーを作成してから、このキーを無効にしてください。キーを持っている人は誰でもクレジットを使えます。",
-  "If this isn’t you, create a replacement now, then disable this key. Anyone who has it can spend your credits.": "心当たりがない場合は、今すぐ代わりのキーを作成してから、このキーを無効にしてください。キーを持っている人は誰でもクレジットを使えます。"
+  "If this isn’t you, create a replacement now, then disable this key. Anyone who has it can spend your credits.": "心当たりがない場合は、今すぐ代わりのキーを作成してから、このキーを無効にしてください。キーを持っている人は誰でもクレジットを使えます。",
+  "{Example: From March 1, the playground, new keys, purchases and autobilling pause until an Owner or Admin accepts. Existing keys keep working, but calls stop when your credits run out. Under our terms, using existing keys after that date counts as accepting, but it doesn’t turn autobilling back on.}": "{例：3月1日以降、オーナーまたは管理者が同意するまで、プレイグラウンド、新しいキーの作成、購入、自動チャージが一時停止します。既存のキーは引き続き使えますが、クレジットがなくなると呼び出しは停止します。規約上、その日以降に既存のキーを使うと同意したものとみなされますが、自動チャージは再開されません。}"
 }

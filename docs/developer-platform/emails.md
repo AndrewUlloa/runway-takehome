@@ -396,7 +396,7 @@ Only Runway can settle these. The emails show an example in braces, such as `{Ex
 | ACC-4b | If nobody accepts by March 1, the playground, new keys and purchases pause. Existing keys and autobilling keep working, and using them after that date counts as accepting |
 | ACC-4d | The same pause, for one person |
 | ACC-4e | If the new terms change prices, autobilling pauses too. Existing keys keep working at today's prices until someone accepts, and calls stop when credits run out |
-| ACC-4f | If only autobilling changes, it pauses too, and calls stop when credits run out. Using existing keys after that date counts as accepting |
+| ACC-4f | If only autobilling changes, it pauses too, and calls stop when credits run out. Using existing keys after that date counts as accepting, but doesn't turn autobilling back on |
 | ACC-6c | A closed organization can be reopened for 30 days. After that, stored files are deleted |
 | PLY-7b | Copyright notices go to copyright@example.com |
 | PLY-7c | Under US law, the page comes back 10 to 14 business days after the counter-notice, unless the person who made the claim goes to court |
@@ -404,6 +404,8 @@ Only Runway can settle these. The emails show an example in braces, such as `{Ex
 | PLY-7e | The claimant has gone to court, and legal advice may help |
 | ACC-1c, DOC-4 | Runway's postal address is 100 Example Street, New York, NY 10001 |
 | ENT-3b | Requests keep working after a commitment is used up, and extra use is invoiced |
+
+If one update changes both prices and autobilling, send ACC-4e, not ACC-4f, because its price rule protects the customer more.
 
 Some lines appear only when they apply: whether prices or autobilling change (ACC-4a), the right to reject an arbitration change (ACC-4a to ACC-4f), and not suspending access over a disputed amount (ENT-5c).
 

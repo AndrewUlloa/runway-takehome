@@ -2251,7 +2251,7 @@ export const groups = [
         title: "Accept the new terms by March 1",
         body: [
           "Nobody has accepted the updated Terms of Use for Northlight yet. They change how autobilling works and take effect on March 1.",
-          "{Example: From March 1, the playground, new keys, purchases and autobilling pause until an Owner or Admin accepts. Existing keys keep working, but calls stop when your credits run out. Under our terms, using existing keys after that date counts as accepting.}",
+          "{Example: From March 1, the playground, new keys, purchases and autobilling pause until an Owner or Admin accepts. Existing keys keep working, but calls stop when your credits run out. Under our terms, using existing keys after that date counts as accepting, but it doesn’t turn autobilling back on.}",
         ],
         rows: [
           ["Takes effect", "March 1, 2027"],

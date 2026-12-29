@@ -1054,11 +1054,11 @@
   "Accept the new prices by March 1": "3월 1일까지 새 요금에 동의하세요",
   "Nobody has accepted the updated Terms of Use for Northlight yet. They change prices and take effect on March 1.": "Northlight에서 아직 아무도 변경된 이용 약관에 동의하지 않았습니다. 요금이 변경되며 3월 1일부터 적용됩니다.",
   "{Example: From March 1, the playground, new keys, purchases and autobilling pause until an Owner or Admin accepts. Until then, existing keys keep working at today’s prices, and calls stop when your credits run out.}": "{예: 3월 1일부터 소유자 또는 관리자가 동의할 때까지 플레이그라운드, 새 키 만들기, 구매, 자동 충전이 일시 중지됩니다. 그때까지 기존 키는 현재 요금으로 계속 작동하며, 크레딧이 소진되면 호출이 중단됩니다.}",
-  "{Example: From March 1, the playground, new keys, purchases and autobilling pause until an Owner or Admin accepts. Existing keys keep working, but calls stop when your credits run out. Under our terms, using existing keys after that date counts as accepting.}": "{예: 3월 1일부터 소유자 또는 관리자가 동의할 때까지 플레이그라운드, 새 키 만들기, 구매, 자동 충전이 일시 중지됩니다. 기존 키는 계속 작동하지만 크레딧이 소진되면 호출이 중단됩니다. 약관에 따라 그날 이후 기존 키를 사용하면 동의한 것으로 간주됩니다.}",
   "{Only if prices change: They change prices.} {Only if autobilling changes: They change how autobilling works.}": "{요금이 변경되는 경우에만: 이번 변경으로 요금이 바뀝니다.} {자동 충전이 변경되는 경우에만: 이번 변경으로 자동 충전 방식이 바뀝니다.}",
   "7 days left to accept the new autobilling terms": "새 자동 충전 약관에 동의할 기간이 7일 남았습니다",
   "Nobody has accepted the updated Terms of Use for Northlight yet. They change how autobilling works and take effect on March 1.": "Northlight에서 아직 아무도 변경된 이용 약관에 동의하지 않았습니다. 자동 충전 방식이 변경되며 3월 1일부터 적용됩니다.",
   "We haven’t disabled it. If it leaked, replace it, then disable it.": "아직 비활성화하지 않았습니다. 유출되었다면 대체 키를 만든 다음 이 키를 비활성화하세요.",
   "If it did leak, create a replacement now, then disable this key. Anyone who has the key can spend your credits.": "유출되었다면 지금 대체 키를 만든 다음 이 키를 비활성화하세요. 키를 가진 사람은 누구나 크레딧을 사용할 수 있습니다.",
-  "If this isn’t you, create a replacement now, then disable this key. Anyone who has it can spend your credits.": "직접 사용한 것이 아니라면 지금 대체 키를 만든 다음 이 키를 비활성화하세요. 키를 가진 사람은 누구나 크레딧을 사용할 수 있습니다."
+  "If this isn’t you, create a replacement now, then disable this key. Anyone who has it can spend your credits.": "직접 사용한 것이 아니라면 지금 대체 키를 만든 다음 이 키를 비활성화하세요. 키를 가진 사람은 누구나 크레딧을 사용할 수 있습니다.",
+  "{Example: From March 1, the playground, new keys, purchases and autobilling pause until an Owner or Admin accepts. Existing keys keep working, but calls stop when your credits run out. Under our terms, using existing keys after that date counts as accepting, but it doesn’t turn autobilling back on.}": "{예: 3월 1일부터 소유자 또는 관리자가 동의할 때까지 플레이그라운드, 새 키 만들기, 구매, 자동 충전이 일시 중지됩니다. 기존 키는 계속 작동하지만 크레딧이 소진되면 호출이 중단됩니다. 약관에 따라 그날 이후 기존 키를 사용하면 동의한 것으로 간주되지만, 자동 충전이 다시 켜지지는 않습니다.}"
 }
