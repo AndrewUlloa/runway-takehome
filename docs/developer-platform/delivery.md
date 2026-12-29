@@ -309,6 +309,8 @@ KEY-1, BIL-1, ACC-1 and ACC-2 were submitted for review in dark on December 29, 
 
 The flow review failed all four designs too. ACC-1 shows a 6-digit code form but the email has 8 digits, which is a blocker. ACC-2 lacks the new password page. KEY-1 lacks a version for someone who already has credits, and a failed check. BIL-1 lacks card entry on a first purchase and shows the wrong date for the spending cap. All four lack the independent concept label. The code samples in PR 10 passed the flow review's recheck at `431dab6`. All 590 send correct requests, and 120 also report a failed task correctly. The checks used a local stand-in, not Runway, so a run with a real key is still needed before the docs are published.
 
+PLY-1 to PLY-4 were submitted for review in dark at 390, 768 and 1440 on December 29, 2026, as 28 images in the project's `playground/screens` folder. They can't pass until the light set is supplied.
+
 Paper file checks: the design system file passes F1 to F4. The docs, console, playground and emails files are not reviewed yet.
 
 | Release | Visual | Flow | Accessibility |
