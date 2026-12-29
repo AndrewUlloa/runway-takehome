@@ -240,6 +240,12 @@
       "fr": "Données et conservation",
       "pt-br": "Dados e retenção"
     },
+    "Disable {name}": {
+      "ja": "{name}を無効にする",
+      "ko": "{name} 키 비활성화",
+      "fr": "Désactiver {name}",
+      "pt-br": "Desativar {name}"
+    },
     "Disabling": {
       "ja": "無効化",
       "ko": "비활성화",
@@ -354,6 +360,12 @@
       "fr": "Gérer les limites",
       "pt-br": "Lidar com limites"
     },
+    "Help": {
+      "ja": "ヘルプ",
+      "ko": "도움말",
+      "fr": "Aide",
+      "pt-br": "Ajuda"
+    },
     "Home": {
       "ja": "ホーム",
       "ko": "홈",
@@ -443,6 +455,18 @@
       "ko": "시작하는 방법은 두 가지입니다.",
       "fr": "Il propose deux points de départ :",
       "pt-br": "Há dois pontos de partida:"
+    },
+    "It works until you disable it.": {
+      "ja": "無効にするまで使えます。",
+      "ko": "비활성화할 때까지 작동합니다.",
+      "fr": "Elle fonctionne jusqu’à ce que vous la désactiviez.",
+      "pt-br": "Ela funciona até você desativá-la."
+    },
+    "Key": {
+      "ja": "キー",
+      "ko": "키",
+      "fr": "Clé",
+      "pt-br": "Chave"
     },
     "Length": {
       "ja": "長さ",
@@ -738,17 +762,17 @@
       "fr": "Partir d’une image",
       "pt-br": "Começar com uma imagem"
     },
-    "Start the demo over": {
-      "ja": "デモを最初からやり直す",
-      "ko": "데모 처음부터 다시 시작",
-      "fr": "Recommencer la démo",
-      "pt-br": "Recomeçar a demonstração"
-    },
     "Still from a Runway demo": {
       "ja": "Runwayのデモの静止画",
       "ko": "Runway 데모의 정지 이미지",
       "fr": "Image tirée d’une démo Runway",
       "pt-br": "Imagem de uma demonstração da Runway"
+    },
+    "System": {
+      "ja": "システム",
+      "ko": "시스템",
+      "fr": "Système",
+      "pt-br": "Sistema"
     },
     "Task failed": {
       "ja": "タスクの失敗",
@@ -1100,12 +1124,6 @@
       "fr": "Non",
       "pt-br": "Não"
     },
-    "System": {
-      "ja": "システム",
-      "ko": "시스템",
-      "fr": "Système",
-      "pt-br": "Sistema"
-    },
     "Thanks. This demo doesn't send your answer.": {
       "ja": "ありがとうございます。このデモでは回答は送信されません。",
       "ko": "감사합니다. 이 데모에서는 답변이 전송되지 않습니다.",
@@ -1135,6 +1153,12 @@
       "ko": "예",
       "fr": "Oui",
       "pt-br": "Sim"
+    },
+    "just now": {
+      "ja": "たった今",
+      "ko": "방금",
+      "fr": "à l’instant",
+      "pt-br": "agora mesmo"
     },
     "{count} credit": {
       "ja": "{count}クレジット",
@@ -1287,6 +1311,12 @@
       "ko": "Runway가 콘텐츠를 사용할 수 있습니다.",
       "fr": "Runway peut utiliser votre contenu.",
       "pt-br": "A Runway pode usar seu conteúdo."
+    },
+    "Start the demo over": {
+      "ja": "デモを最初からやり直す",
+      "ko": "데모 처음부터 다시 시작",
+      "fr": "Recommencer la démo",
+      "pt-br": "Recomeçar a demonstração"
     },
     "That includes anything other people make with them.": {
       "ja": "ほかの人がそのキーで作成したものも含まれます。",
@@ -1782,6 +1812,12 @@
       "fr": "Actions",
       "pt-br": "Ações"
     },
+    "Active": {
+      "ja": "有効",
+      "ko": "활성",
+      "fr": "Active",
+      "pt-br": "Ativa"
+    },
     "Add credits before your first request": {
       "ja": "最初のリクエストの前にクレジットを追加してください",
       "ko": "첫 요청 전에 크레딧을 추가하세요",
@@ -1848,12 +1884,6 @@
       "fr": "Copier la ligne",
       "pt-br": "Copiar linha"
     },
-    "Copy response": {
-      "ja": "レスポンスをコピー",
-      "ko": "응답 복사",
-      "fr": "Copier la réponse",
-      "pt-br": "Copiar resposta"
-    },
     "Copy your key now": {
       "ja": "今すぐキーをコピーしてください",
       "ko": "지금 키를 복사하세요",
@@ -1866,11 +1896,23 @@
       "fr": "Créez une clé pour connecter votre application",
       "pt-br": "Crie uma chave para conectar seu app"
     },
+    "Create a replacement key": {
+      "ja": "代わりのキーを作成",
+      "ko": "대체 키 만들기",
+      "fr": "Créer une clé de remplacement",
+      "pt-br": "Criar uma chave substituta"
+    },
     "Create key": {
       "ja": "キーを作成",
       "ko": "키 만들기",
       "fr": "Créer la clé",
       "pt-br": "Criar chave"
+    },
+    "Created {time}": {
+      "ja": "作成：{time}",
+      "ko": "{time} 생성",
+      "fr": "Créée {time}",
+      "pt-br": "Criada {time}"
     },
     "Creating key…": {
       "ja": "キーを作成しています…",
@@ -1896,17 +1938,23 @@
       "fr": "Désactiver la clé",
       "pt-br": "Desativar chave"
     },
-    "Disable {name}": {
-      "ja": "{name}を無効にする",
-      "ko": "{name} 키 비활성화",
-      "fr": "Désactiver {name}",
-      "pt-br": "Desativar {name}"
-    },
     "Disable {name}?": {
       "ja": "{name}を無効にしますか？",
       "ko": "{name} 키를 비활성화할까요?",
       "fr": "Désactiver {name} ?",
       "pt-br": "Desativar {name}?"
+    },
+    "Disabled": {
+      "ja": "無効",
+      "ko": "비활성화됨",
+      "fr": "Désactivée",
+      "pt-br": "Desativada"
+    },
+    "Disabled {time}": {
+      "ja": "無効化：{time}",
+      "ko": "{time} 비활성화",
+      "fr": "Désactivée {time}",
+      "pt-br": "Desativada {time}"
     },
     "Do this later": {
       "ja": "あとで行う",
@@ -1944,17 +1992,23 @@
       "fr": "Environnement",
       "pt-br": "Ambiente"
     },
-    "Expired {date}": {
-      "ja": "{date}に期限切れ",
-      "ko": "{date}에 만료됨",
-      "fr": "Expirée le {date}",
-      "pt-br": "Expirou em {date}"
+    "Expired": {
+      "ja": "期限切れ",
+      "ko": "만료됨",
+      "fr": "Expirée",
+      "pt-br": "Expirada"
     },
     "Expires": {
       "ja": "有効期限",
       "ko": "만료",
       "fr": "Expire",
       "pt-br": "Expira"
+    },
+    "Expiring": {
+      "ja": "まもなく期限切れ",
+      "ko": "곧 만료",
+      "fr": "Expire bientôt",
+      "pt-br": "Expira em breve"
     },
     "Expiry date ({format})": {
       "ja": "有効期限（{format}）",
@@ -1986,23 +2040,17 @@
       "fr": "Elle cessera de fonctionner le {date}.",
       "pt-br": "Ela para de funcionar em {date}."
     },
-    "It works until you disable it.": {
-      "ja": "無効にするまで使えます。",
-      "ko": "비활성화할 때까지 작동합니다.",
-      "fr": "Elle fonctionne jusqu’à ce que vous la désactiviez.",
-      "pt-br": "Ela funciona até você desativá-la."
+    "It works until you disable it. You can add an expiry date at any time.": {
+      "ja": "無効にするまで使えます。有効期限はいつでも設定できます。",
+      "ko": "비활성화할 때까지 작동합니다. 만료일은 언제든지 추가할 수 있습니다.",
+      "fr": "Elle fonctionne jusqu’à ce que vous la désactiviez. Vous pouvez ajouter une date d’expiration à tout moment.",
+      "pt-br": "Ela funciona até você desativá-la. Você pode adicionar uma data de expiração quando quiser."
     },
     "Keep it on your server": {
       "ja": "キーはサーバーに置いてください",
       "ko": "키는 서버에 보관하세요",
       "fr": "Gardez-la sur votre serveur",
       "pt-br": "Mantenha-a no seu servidor"
-    },
-    "Key": {
-      "ja": "キー",
-      "ko": "키",
-      "fr": "Clé",
-      "pt-br": "Chave"
     },
     "Keys are free, but making something uses credits. $10 buys 1,000.": {
       "ja": "キーは無料ですが、生成にはクレジットを使います。$10で1,000クレジットを購入できます。",
@@ -2022,6 +2070,12 @@
       "fr": "Envoyer votre première requête",
       "pt-br": "Fazer sua primeira requisição"
     },
+    "More actions for {name}": {
+      "ja": "{name}のその他の操作",
+      "ko": "{name} 키의 추가 작업",
+      "fr": "Autres actions pour {name}",
+      "pt-br": "Mais ações para {name}"
+    },
     "Name": {
       "ja": "名前",
       "ko": "이름",
@@ -2040,17 +2094,35 @@
       "fr": "Jamais",
       "pt-br": "Nunca"
     },
+    "Never used": {
+      "ja": "使用履歴なし",
+      "ko": "사용한 적 없음",
+      "fr": "Jamais utilisée",
+      "pt-br": "Nunca usada"
+    },
     "Next month": {
       "ja": "翌月",
       "ko": "다음 달",
       "fr": "Mois suivant",
       "pt-br": "Próximo mês"
     },
+    "No expiry": {
+      "ja": "無期限",
+      "ko": "만료 없음",
+      "fr": "Sans expiration",
+      "pt-br": "Não expira"
+    },
     "No response": {
       "ja": "応答なし",
       "ko": "응답 없음",
       "fr": "Pas de réponse",
       "pt-br": "Sem resposta"
+    },
+    "Nothing has used this key yet.": {
+      "ja": "このキーはまだ使われていません。",
+      "ko": "이 키는 아직 사용된 적이 없습니다.",
+      "fr": "Cette clé n’a pas encore été utilisée.",
+      "pt-br": "Esta chave ainda não foi usada."
     },
     "Pick a date": {
       "ja": "日付を選ぶ",
@@ -2082,11 +2154,17 @@
       "fr": "Requête",
       "pt-br": "Requisição"
     },
-    "Requests with this key will stop working. This is final.": {
-      "ja": "このキーを使ったリクエストは動作しなくなります。元に戻すことはできません。",
-      "ko": "이 키를 사용하는 요청이 작동하지 않게 됩니다. 되돌릴 수 없습니다.",
-      "fr": "Les requêtes avec cette clé cesseront de fonctionner. Cette action est définitive.",
-      "pt-br": "As requisições com esta chave vão parar de funcionar. Isso não pode ser desfeito."
+    "Requests that use it now fail with a 401 error.": {
+      "ja": "このキーを使ったリクエストは、401エラーで失敗するようになりました。",
+      "ko": "이제 이 키를 사용하는 요청은 401 오류로 실패합니다.",
+      "fr": "Les requêtes qui l’utilisent échouent désormais avec une erreur 401.",
+      "pt-br": "As requisições que a usam agora falham com um erro 401."
+    },
+    "Requests that use it will fail right away with a 401 error. You can't turn it back on.": {
+      "ja": "このキーを使ったリクエストは、すぐに401エラーで失敗します。もう一度有効にすることはできません。",
+      "ko": "이 키를 사용하는 요청은 즉시 401 오류로 실패합니다. 다시 활성화할 수 없습니다.",
+      "fr": "Les requêtes qui l’utilisent échoueront aussitôt avec une erreur 401. Vous ne pourrez pas la réactiver.",
+      "pt-br": "As requisições que a usam vão falhar na hora com um erro 401. Não é possível reativá-la."
     },
     "Response": {
       "ja": "レスポンス",
@@ -2111,6 +2189,12 @@
       "ko": "스테이징",
       "fr": "Préproduction",
       "pt-br": "Homologação"
+    },
+    "Status": {
+      "ja": "ステータス",
+      "ko": "상태",
+      "fr": "État",
+      "pt-br": "Status"
     },
     "That date has passed. Enter {date} or later.": {
       "ja": "その日付は過ぎています。{date}以降を入力してください。",
@@ -2166,17 +2250,35 @@
       "fr": "Cette vérification était gratuite. Vous avez {credits}, vous pouvez donc générer dès maintenant.",
       "pt-br": "Esta verificação foi grátis. Você tem {credits}, então já pode gerar algo."
     },
+    "To avoid downtime, switch your app to a new key first.": {
+      "ja": "サービスを止めないために、先にアプリを新しいキーに切り替えてください。",
+      "ko": "서비스가 중단되지 않도록 먼저 앱을 새 키로 바꾸세요.",
+      "fr": "Pour éviter toute interruption, passez d’abord votre application à une nouvelle clé.",
+      "pt-br": "Para evitar interrupções, mude antes seu app para uma chave nova."
+    },
     "Try again": {
       "ja": "もう一度試す",
       "ko": "다시 시도",
       "fr": "Réessayer",
       "pt-br": "Tentar de novo"
     },
+    "Unused": {
+      "ja": "未使用",
+      "ko": "미사용",
+      "fr": "Inutilisée",
+      "pt-br": "Sem uso"
+    },
     "Use {count} characters or fewer.": {
       "ja": "{count}文字以内で入力してください。",
       "ko": "{count}자 이하로 입력하세요.",
       "fr": "Utilisez {count} caractères maximum.",
       "pt-br": "Use no máximo {count} caracteres."
+    },
+    "Used {time}": {
+      "ja": "使用：{time}",
+      "ko": "{time} 사용",
+      "fr": "Utilisée {time}",
+      "pt-br": "Usada {time}"
     },
     "We couldn't check your key": {
       "ja": "キーを確認できませんでした",
@@ -2220,6 +2322,12 @@
       "fr": "Votre application envoie la clé avec chaque requête. Créer une clé est gratuit.",
       "pt-br": "Seu app envia a chave em cada requisição. Criar uma é grátis."
     },
+    "Your app used this key {time}.": {
+      "ja": "アプリによるこのキーの最終使用：{time}",
+      "ko": "앱이 이 키를 {time} 사용했습니다.",
+      "fr": "Votre application a utilisé cette clé {time}.",
+      "pt-br": "Seu app usou esta chave {time}."
+    },
     "Your browser blocked the copy": {
       "ja": "ブラウザがコピーをブロックしました",
       "ko": "브라우저가 복사를 차단했습니다",
@@ -2244,11 +2352,23 @@
       "fr": "Votre clé fonctionne",
       "pt-br": "Sua chave funciona"
     },
+    "by you": {
+      "ja": "実行者：自分",
+      "ko": "직접 비활성화함",
+      "fr": "par vous",
+      "pt-br": "por você"
+    },
     "{count} days": {
       "ja": "{count}日",
       "ko": "{count}일",
       "fr": "{count} jours",
       "pt-br": "{count} dias"
+    },
+    "{name} is disabled": {
+      "ja": "{name}は無効です",
+      "ko": "{name} 키가 비활성화되었습니다",
+      "fr": "{name} est désactivée",
+      "pt-br": "{name} está desativada"
     },
     "{name} is ready. This is the only time you'll see the full key.": {
       "ja": "{name}を作成しました。キー全体が表示されるのは今回だけです。",

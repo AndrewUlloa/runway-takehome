@@ -200,6 +200,7 @@ describe("translated pages", () => {
       "docs/ByLanguage.tsx": [],
       "docs/CopyPage.tsx": [],
       "docs/Feedback.tsx": [],
+      "console/AccountMenu.tsx": ["shared"],
       "console/HeaderState.tsx": [],
       "console/Offline.tsx": ["shared"],
       "terms.tsx": ["shared"],
