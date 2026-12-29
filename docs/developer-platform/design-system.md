@@ -31,7 +31,7 @@ Load the font files separately: the token file names Geist Sans, Geist Mono, Not
 
 ### Paper
 
-Names match the CSS. `--color-bg-primary` is the dark value, and `--color-light-bg-primary` is the light one. Paper calls the font `Geist`, not `Geist Sans`.
+Names match the CSS. `--color-bg-primary` is the dark value, and `--color-light-bg-primary` is the light one. Sizes such as `--size-control-l` use Paper's spacing type. Paper has no token type for shadows or motion, so components write shadows out. Paper calls the font `Geist`, not `Geist Sans`.
 
 ### Change a token
 
@@ -53,10 +53,10 @@ All sizes are CSS pixels, measured from Runway's stylesheets.
 | --- | --- |
 | Button | 28, 32 or 40 high; 10, 12 or 16 side padding; radius 8, 8 or 12 |
 | Field | 28, 32 or 40 high; radius 8, 8 or 10 |
-| Side navigation | 240 wide, 48 collapsed; rows 36 high, radius 10 |
+| Side navigation | 240 column with rows that fill it, 48 collapsed; rows 36 high, radius 10 |
 | Menu | 240 wide, radius 14; rows 36 high, radius 8 |
 | Modal | 640 wide, radius 20, padding 20 |
-| Dialog | 360 wide, radius 16, padding 24 |
+| Confirmation dialog | 360 wide, radius 16, padding 24 |
 | Drawer | 400 wide, radius 20, inset 8 |
 | Toast | 480 wide, radius 12 |
 | Tooltip | 260 maximum, radius 10, padding 12 by 8 |
@@ -64,7 +64,53 @@ All sizes are CSS pixels, measured from Runway's stylesheets.
 | Switch | 28 by 16, with a 12 knob |
 | Checkbox and radio | 16 |
 | Asset card | radius 16, padding 6; media radius 12 |
-| Inline alert | radius 10, padding 12 |
+| Notice, callout or inline alert | radius 10, padding 12 |
+| Code panel | radius 12 |
+| Page shell | surface radius 16, gutter 12; header 72, or 56 on phones |
+
+- **Dialog widths:** use 640 for anything with a form and 360 for a yes or no question. There is no 480.
+- **Disabled controls:** `action-disabled` fill, `text-tertiary` label and a `border-strong` edge. Runway's `text-disabled` is too faint to read, so we use the lighter text here.
+
+## Paper components
+
+The [Components page](https://app.paper.design/file/01MB1TDEFF08Y0Z3KSX42XX553/Pa6) shows every state in dark and light. All components take `theme` (`dark` or `light`), except `Icon`.
+
+| Component | ID | Main props |
+| --- | --- | --- |
+| Icon | `Ca1` | `name` (Lucide), `size`, `color` |
+| Button | `Ca2` | `label`, `variant`, `size`, `icon`, `state`, `disabled`, `focused`, `full` |
+| Field | `Ca3` | `label`, `value`, `placeholder`, `help`, `error`, `meta`, `size`, `leading`, `trailing`, `rows`, `mono`, `state`, `disabled`, `focused` |
+| Choice | `Ca4` | `kind` (checkbox, radio, switch), `checked`, `label`, `detail`, `trailing`, `boxed`, `disabled`, `focused` |
+| Status | `Ca5` | `tone`, `label`, `icon`, `plain` |
+| NavItem | `Ca6` | `label`, `icon`, `selected`, `state`, `focused`, `collapsed`, `count`, `touch` |
+| Tab | `Ca7` | `label`, `icon`, `selected`, `state`, `focused`, `disabled`, `touch` |
+| MenuItem | `Ca8` | `label`, `icon`, `detail`, `selected`, `danger`, `state`, `disabled`, `focused`, `touch` |
+| Meter | `Ca9` | `label`, `value`, `percent`, `tone`, `note` |
+| Tooltip | `CaA` | `text` |
+| Notice | `CaB` | `tone`, `title`, `body`, `action`, `secondary`, `layout`, `compact` |
+| Dialog | `CaC` | `title`, `description`, `step`, `layout` (modal, confirm, drawer, sheet), `children`, `footer` |
+| Toast | `CaD` | `tone`, `title`, `body`, `action`, `close`, `compact` |
+| Menu | `CaE` | `heading`, `children` |
+| CodePanel | `CaF` | `code`, `language`, `languages`, `title`, `tag`, `numbers`, `highlight`, `copy`, `labels`, `focusedTab`, `compact`, `footer` |
+| Wordmark | `CaG` | `height`, 24 or more |
+| Sidebar | `CaH` | `tree`, `current`, `focused`, `hovered`, `touch`, `width` |
+| SiteHeader | `CaI` | `size`, `current`, `signedIn`, `menuOpen`, `language`, `labels`, `shortcut`, `actions` |
+| Shell | `CaJ` | `size`, `section`, `tree`, `current`, `layout` (page, workspace), `height`, `sidebar`, `actions`, `children`, `footer` |
+
+The docs and playground both use `Shell`. Docs use `layout="page"`, which grows with the content. The playground uses `layout="workspace"`, which fills the screen and has no padding, so its panes can sit side by side.
+
+### Use them in another Paper file
+
+Paper can't share components or tokens between files yet, so each file holds a copy. This file is the source.
+
+1. Load `design-system/paper-tokens.json` with `create_tokens`, or `set_tokens` for ones that exist.
+2. Read the component here with `get_jsx_component`.
+3. Remove the `$id` attributes, and change each `paper:components/…` import to that component's ID in the other file.
+4. Paste it with `write_jsx_component`. Pass the existing `componentId` to replace an old version and keep the instances already placed.
+
+Copy `Icon` first, then `Button`, `Wordmark` and `Field`, because others import them. Change a component here before copying it again. Components used by only one product, such as email layouts and table rows, stay in that product's file.
+
+In the built version, name each icon button for what it does, such as "Copy key ID" or "Close dialog".
 
 ## Behavior
 

@@ -149,6 +149,9 @@ out(
     ...Object.entries(container).map(([n, v]) =>
       paper("container", `--container-${n}`, `${v}px`),
     ),
+    ...Object.entries(t.size).map(([n, v]) =>
+      paper("spacing", `--size-${n}`, `${v}px`),
+    ),
     ...Object.entries({ mobile: 390, tablet: 768, desktop: 1440 }).map(
       ([n, v]) => paper("breakpoint", `--breakpoint-${n}`, `${v}px`),
     ),

@@ -1630,6 +1630,51 @@
     "value": "720px"
   },
   {
+    "type": "spacing",
+    "name": "--size-control-s",
+    "value": "28px"
+  },
+  {
+    "type": "spacing",
+    "name": "--size-control-m",
+    "value": "32px"
+  },
+  {
+    "type": "spacing",
+    "name": "--size-control-l",
+    "value": "40px"
+  },
+  {
+    "type": "spacing",
+    "name": "--size-touch-target",
+    "value": "44px"
+  },
+  {
+    "type": "spacing",
+    "name": "--size-nav-item",
+    "value": "36px"
+  },
+  {
+    "type": "spacing",
+    "name": "--size-sidenav-collapsed",
+    "value": "48px"
+  },
+  {
+    "type": "spacing",
+    "name": "--size-docs-header",
+    "value": "72px"
+  },
+  {
+    "type": "spacing",
+    "name": "--size-docs-header-mobile",
+    "value": "56px"
+  },
+  {
+    "type": "spacing",
+    "name": "--size-icon",
+    "value": "16px"
+  },
+  {
     "type": "breakpoint",
     "name": "--breakpoint-mobile",
     "value": "390px"

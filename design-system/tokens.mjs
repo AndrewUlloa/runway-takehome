@@ -282,4 +282,17 @@ export const contrast = [
     [`chart-${n}`, "bg-primary", 3],
     [`chart-${n}`, "bg-secondary", 3],
   ]),
+  // Pairs the shared Paper components use.
+  ["text-primary", "bg-danger-subtle", 4.5],
+  ["text-primary", "bg-info-subtle", 4.5],
+  ["text-primary", "bg-success-subtle", 4.5],
+  ["text-primary", "bg-warning-subtle", 4.5],
+  ["text-primary", "bg-selected", 4.5],
+  ["text-secondary", "bg-inset", 4.5],
+  ["text-tertiary", "action-disabled", 4.5],
+  ["text-placeholder", "control-bg", 4.5],
+  ["text-inverse", "bg-inverse", 4.5],
+  ["focus-solid", "bg-elevated", 3],
+  ["control-border-accessible", "bg-elevated", 3],
+  ["chart-1", "bg-elevated", 3],
 ];
