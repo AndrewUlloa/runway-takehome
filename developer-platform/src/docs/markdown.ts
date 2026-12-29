@@ -1,5 +1,5 @@
 import { API_VERSION } from "../sim/request";
-import { absolute, NOTICE } from "./site";
+import { absolute } from "./site";
 
 interface MarkdownPage {
   title: string;
@@ -31,8 +31,6 @@ docs_index: ${absolute("/llms.txt")}
 ---
 
 # ${title}
-
-> ${NOTICE}
 
 ${body.trim()}
 `;

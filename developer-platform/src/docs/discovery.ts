@@ -14,7 +14,7 @@ import { ROUTES } from "./links";
 import { fence, link } from "./markdown";
 import { PAGES } from "./pages";
 import { BY_LANGUAGE, SAVE_KEY } from "./setup";
-import { absolute, HIDDEN, NOTICE, OFFICIAL_DOCS } from "./site";
+import { absolute, HIDDEN, OFFICIAL_DOCS, SOURCE } from "./site";
 
 const model = MODELS["gen4.5"];
 
@@ -58,7 +58,7 @@ const entry = (path: string) => {
 
 export const llms = () => `# Runway Dev concept
 
-> ${NOTICE} It shows how a developer makes a first call to the Runway API.
+> How to make a first call to the Runway API. ${SOURCE} The accounts, keys, credits and results on this site are simulated.
 
 Runway's official docs are at ${OFFICIAL_DOCS}. Use them for anything this demo does not cover.
 
@@ -123,7 +123,7 @@ export const openapi = () => ({
   info: {
     title: "Runway API, first call only",
     version: API_VERSION,
-    description: `${NOTICE} This describes two operations. Runway publishes the full file at ${OFFICIAL_DOCS}/openapi.json.`,
+    description: `${SOURCE} This describes two operations. Runway publishes the full file at ${OFFICIAL_DOCS}/openapi.json.`,
   },
   servers: [{ url: API_BASE_URL }],
   security: [{ key: [] }],
@@ -216,7 +216,7 @@ export const apiCatalog = () => ({
 const SKILL = {
   name: "make-a-first-video",
   description:
-    "Use when someone wants to generate a video from a text prompt with the Runway API for the first time, in Python, Node.js, Go, cURL or the command line. Independent concept, not published by Runway.",
+    "Use when someone wants to generate a video from a text prompt with the Runway API for the first time, in Python, Node.js, Go, cURL or the command line. Not published by Runway.",
 };
 
 export const skill = () => `---
@@ -225,8 +225,6 @@ description: ${JSON.stringify(SKILL.description)}
 ---
 
 # Make a first video with the Runway API
-
-> ${NOTICE}
 
 1. Check that \`RUNWAYML_API_SECRET\` is set. If it isn't, ask the person to create a key and run the command below themselves. Never ask them to paste a key into the chat.
 

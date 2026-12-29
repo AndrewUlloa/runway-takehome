@@ -137,7 +137,7 @@ You are at your limit, so the task's status is \`THROTTLED\`. It starts when a s
 
 ### Task failed
 
-The task's status is \`FAILED\`. Read \`failureCode\` for the reason. Blocked requests can use credits.
+The task's status is \`FAILED\`. Read \`failureCode\` for the reason. The command line tool prints it after \`Code:\`. Blocked requests can use credits.
 
 ## Next steps
 
