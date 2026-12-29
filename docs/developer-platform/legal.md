@@ -17,7 +17,7 @@ Most pages were read through a tool that summarizes them, so check exact wording
 
 1. Accept terms with an unticked checkbox and a button that says what it does. Never by closing the modal.
 2. Runway can suspend immediately and without notice. Warnings are our proposal, so never write copy that promises one.
-3. Moderated requests cost the same credits as successful ones. Say so before the first run and in the failure state.
+3. Blocked requests can use credits, and Runway's pages disagree on when. Say so before the first run, and show the actual charge on each refusal.
 4. Under the standard terms Runway may train on inputs and outputs. Under Enterprise terms it may not. Never write "we don't train on your data" without checking the plan.
 5. Moving a creation from an Enterprise workspace into a standard developer project could change which of those rules applies. Warn first and let admins block it.
 6. Do not collect ID by default. Nothing we read requires a driver's license for a developer website.
@@ -70,7 +70,7 @@ Runway's Terms treat continued use as acceptance of a change. Asking again is st
 
 > **Before your first run**
 >
-> - **You pay for blocked requests.** If a request breaks the Usage Policy, it uses the same credits as a successful one.
+> - **Blocked requests can use credits.** This applies when a request breaks the Usage Policy. You'll see the charge on each one.
 > - **Runway may use your content.** On this plan, inputs and outputs may be used to train and improve Runway's models.
 > - **You're responsible for your keys.** That includes anything other people make with them.
 >
@@ -134,7 +134,8 @@ Covers POL-1 to POL-3, and the policy emails.
 
 **What Runway publishes:**
 
-- Moderated requests return `FAILED` and [cost the same credits](https://docs.dev.runwayml.com/api-details/moderation/). Too many may lead to suspension. This answers the open question in the playground plan.
+- Moderated requests return `FAILED`. Too many lead to suspension of the account.
+- Runway's pages conflict on cost. The [moderation page](https://docs.dev.runwayml.com/api-details/moderation/) says "Moderated generations have the same credit cost as successful generations." The [task failures page](https://docs.dev.runwayml.com/errors/task-failures/) says refused inputs aren't refunded, unlike other failures, which implies refused outputs might be. Only the charge for refused inputs is consistent across both, so don't promise a charge or a refund for refused outputs.
 - [Failure codes](https://docs.dev.runwayml.com/errors/task-failures/) beginning `SAFETY.INPUT` should not be retried or refunded. The last part of the code is for diagnosis and shouldn't be shown to end users. `THIRD_PARTY.UNAVAILABLE` and `INTERNAL` errors are not policy failures.
 - §14.2 lets Runway "immediately and without notice, suspend or terminate any Services provided to you".
 - Enterprise terms list specific grounds for suspension (§10.3). Suspending for overdue fees needs them to be undisputed, 30 or more days late, and at least 10 days' prior notice.
@@ -153,6 +154,8 @@ Covers POL-1 to POL-3, and the policy emails.
 | 4. Suspended | Serious or continued violation | Full-page state: reasons, scope, appeal, billing | Owner and admins, with reasons |
 | 5. Appeal | The person disputes it | Received, needs information, upheld, reversed | At each change |
 
+**Scope of each step.** Restrict the model, then suspend the organization. Runway's docs describe suspension of the account, not of a key or project. Restricting only a key is easy to get around by creating another. The key and tag that caused the blocks are shown as evidence, with a "Disable this key" action the customer can choose. This is our proposal, and product owns the final ladder.
+
 | ID | Requirement | Basis |
 | --- | --- | --- |
 | E1 | Any step can be skipped. Copy never says "you will be warned first" or counts down strikes. | Published |
@@ -169,7 +172,7 @@ Covers POL-1 to POL-3, and the policy emails.
 
 **Blocked request, inline**
 
-> This request wasn't allowed. It appears to break the Usage Policy on {category}. It used {n} credits. Retrying the same request won't help.
+> This request wasn't allowed. It appears to break the Usage Policy on {category}. {It used {n} credits. / No credits were used.} Retrying the same request won't help.
 > [Read the policy] [Edit request]
 
 Use the category only if the API provides one that can be shown. Otherwise drop "on {category}".
@@ -178,7 +181,7 @@ Use the category only if the API provides one that can be shown. Otherwise drop 
 
 > Subject: Requests from {project} are being blocked
 >
-> Several requests from the key "{key name}" were blocked between {start} and {end} under the Usage Policy. Blocked requests use credits, and continued blocks can lead to suspension.
+> Several requests from the key "{key name}" were blocked between {start} and {end} under the Usage Policy. Blocked requests can use credits, and continued blocks can lead to suspension.
 >
 > Check what your app is sending, and add your own moderation before calling the API.
 >
@@ -263,7 +266,7 @@ At $0.01 a credit, the planned gifts of 500 and 1,000 credits are worth $5 and $
 
 | ID | Requirement | Basis |
 | --- | --- | --- |
-| C1 | Keep three balances apart in data and in the interface: purchased, gifted, promotional. | Proposed |
+| C1 | Record purchased, gifted and promotional credits separately. The interface may show one total, if a labeled breakdown is beside it or one tap away, with expiry dates and the order they are spent. Credits that can't be used with the API never count toward an API total. | Proposed |
 | C2 | Claimed gifts paid from purchased credits never expire and carry no fees. | Law |
 | C3 | Returning an unclaimed gift to the sender after 30 days is reasonable, if both people see the date. Nobody loses money. | Proposed, Lawyer |
 | C4 | Don't write "no cash value" or "cannot be cashed out" on purchased gifts. Write "Can't be exchanged for cash, except where the law requires it". | Law |
@@ -354,7 +357,10 @@ Covers C4, C5, C8, USE-1 to USE-5, and docs page analytics.
 | Gifts only from purchased balance | Allowed as a design, but this is what triggers gift card rules. See C2 to C4. |
 | Gifts cannot be cashed out | Change the wording (C4). |
 | Unclaimed gifts return after 30 days | Keep, and show the date to both people (C3). |
-| Moderation cost "still to confirm" | Confirmed in Runway's docs: blocked requests cost credits. |
+| Moderation cost "still to confirm" | Still open for refused outputs. Runway's pages agree only that refused inputs are charged. |
+| One balance with a labeled breakdown | Meets C1. |
+| Terms accepted once, before the first run or first key | Works. Sign-up can then link to the terms without a second gate. |
+| Restrict a key, then suspend a project | Use model, then organization. See the note under the ladder. |
 
 ## Questions for a lawyer
 
@@ -374,7 +380,7 @@ Reviews of finished designs will check these:
 - [ ] Verification: reason first, alternatives, refusal path, nothing stored
 - [ ] Policy states: all five steps, plus appeal outcomes
 - [ ] Emails: no prompts or end user details, no promised warnings, no promotion in service messages
-- [ ] Gifts: three balances, dates, sender reward disclosed, cancelled and refunded states
+- [ ] Gifts: labeled breakdown, dates, sender reward disclosed, cancelled and refunded states
 - [ ] Sharing: preview, rights confirmation, AI label, report, removed page
 - [ ] Console: content permission, retention labels, training status
 - [ ] Public site: independent label, `noindex`, no live data collection, font and icon sources
