@@ -24,6 +24,7 @@ interface Props {
 export const COPY_MOTION = {
   hidden: { opacity: 0, scale: 0.94, filter: "blur(2px)" },
   shown: { opacity: 1, scale: 1, filter: "blur(0px)" },
+  /** The design system token spring.swap. CSS cannot hold it, so it is copied here. */
   spring: { type: "spring", visualDuration: 0.22, bounce: 0.12 },
   reduced: { duration: 0 },
   copiedFor: 1400,
