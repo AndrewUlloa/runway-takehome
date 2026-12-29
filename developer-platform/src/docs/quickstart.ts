@@ -88,8 +88,8 @@ ${SUMMARY}
 
 ## Before you start
 
-1. ${link("Create an account", ROUTES.signUp)} and accept the API terms.
-2. ${link("Add credits", ROUTES.credits)}. The smallest purchase is $10. This page uses ${credits(price)}, which cost ${dollars(price * USD_PER_CREDIT)}.
+1. ${link("Create an account", ROUTES.signUp)}.
+2. ${link("Add credits", ROUTES.credits)} and accept the API terms. The smallest purchase is $10. This page uses ${credits(price)}, which cost ${dollars(price * USD_PER_CREDIT)}.
 3. ${link("Create an API key", ROUTES.keys)}. You see it once, so save it in a password manager.
 4. Pick a language. Python needs 3.9 or later, and Node needs 20 or later.
 
@@ -137,7 +137,7 @@ You are at your limit, so the task's status is \`THROTTLED\`. It starts when a s
 
 ### Task failed
 
-The task's status is \`FAILED\`. Read \`failureCode\` for the reason. Blocked requests can use credits.
+The task's status is \`FAILED\`. Read \`failureCode\` for the reason. The command line tool prints it after \`Code:\`. Blocked requests can use credits.
 
 ## Next steps
 

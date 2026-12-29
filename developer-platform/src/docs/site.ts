@@ -3,8 +3,8 @@
 export const SITE = "https://first-call-demo.vercel.app";
 export const SITE_NAME = "Runway Dev concept by Andrew Ulloa";
 export const AUTHOR = "Andrew Ulloa";
-export const NOTICE =
-  "Independent concept by Andrew Ulloa. Not affiliated with Runway. Accounts, payments, keys, credits and generations are simulated.";
+/** For files that only machines read. Pages and copied text leave it out. */
+export const SOURCE = "Sample docs, not Runway's official ones.";
 export const OFFICIAL_DOCS = "https://docs.dev.runwayml.com";
 
 /** Keeps every page out of search. Making the site public is Andrew's choice.

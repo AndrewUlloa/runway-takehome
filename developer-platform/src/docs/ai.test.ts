@@ -13,7 +13,7 @@ import {
 } from "./discovery";
 import { type Lang, LOCALES, PAGES } from "./pages";
 import { structuredData } from "./schema";
-import { HIDDEN, NOTICE, SITE } from "./site";
+import { HIDDEN, SITE, SOURCE } from "./site";
 import { socialTags } from "./social";
 
 const text = { title: "Title", description: "Description" };
@@ -85,11 +85,11 @@ describe("staying hidden", () => {
 });
 
 describe("Markdown", () => {
-  it("carries its own address, date and label on every page", () => {
+  it("carries its own address and date on every page", () => {
     for (const { markdown, path } of PAGES) {
       expect(markdown).toContain(`url: ${SITE}${path}\n`);
       expect(markdown).toMatch(/last_updated: \d{4}-\d{2}-\d{2}\n/);
-      expect(markdown).toContain(NOTICE);
+      expect(markdown).not.toMatch(/independent concept/i);
       expect(markdown).not.toMatch(/undefined|\]\(\//);
     }
   });
@@ -133,6 +133,12 @@ describe("discovery files", () => {
       expect(llms()).toContain(`(${SITE}${path}.md)`);
       expect(sitemap()).toContain(`<loc>${SITE}${path}</loc>`);
     }
+  });
+
+  it("says where the machine-read files come from", () => {
+    expect(llms()).toContain(SOURCE);
+    expect(openapi().info.description).toContain(SOURCE);
+    expect(skill()).toContain("Not published by Runway.");
   });
 
   it("gives the skill's real checksum", () => {
