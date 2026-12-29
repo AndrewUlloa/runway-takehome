@@ -20,7 +20,7 @@ The posting describes the job as owning "the moment someone goes from reading a 
 
 Three things start in R0 even though they finish later, because retrofitting them is expensive:
 
-- **Localization.** Templates allow for longer strings from the start. In R1, one long-text and one Japanese or Korean layout test is enough. Reviewed translations come in R3.
+- **Localization.** Templates allow for longer strings from the start. In R1, one long-text and one Japanese or Korean layout test is enough. Reviewed translations of the docs, console and playground come in R3. Andrew read and approved the translations in the emails and social images on December 29, 2026, so that review is done. Anything translated or reworded after that approval still needs Andrew's review.
 - **Accessibility, touch and reduced motion.** These are acceptance criteria for every release, not a final pass.
 - **Room for new content.** Each release has to add a model, a guide and a blog post without changing navigation.
 
