@@ -6,7 +6,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 | Read | Version |
 | --- | --- |
-| Product plan, information architecture, flow map | `4af162e`, rechecked at `1c3ef46` |
+| Product plan, information architecture, flow map | `4af162e`, rechecked at `8810eb8` |
 | Delivery plan | `e9409e7`, rechecked at `42c9200` |
 | Console spec | `fd37f3c`, rechecked at `266d6e4` |
 | Playground spec | `fd0bdb3`, rechecked at `a48bbda` |
@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: 34 of 62 flows pass, 28 fail. Emails: 30 of the 42 flows that send one pass, 12 fail. Designs: nine flows reviewed (DOC-1, ACC-1, ACC-2, KEY-1, BIL-1, PLY-1 to PLY-4), and all nine fail.** The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, ACC-2, ACC-9 and KEY-4 still fail.
+**Specs: 34 of 62 flows pass, 28 fail. Emails: 30 of the 41 flows that send one pass, 11 fail. Designs: nine flows reviewed (DOC-1, ACC-1, ACC-2, KEY-1, BIL-1, PLY-1 to PLY-4), and all nine fail.** The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, ACC-2, ACC-9 and KEY-4 still fail.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -184,7 +184,7 @@ The member and admin-request states are in R3, so they don't count against R1. S
 
 ### Emails
 
-**30 flows pass and 12 fail, December 29, 2026.** Read all 93 emails in English at `74f1ae7`, with the map in `emails.md`, against the flow map, product's roles and recipients, legal's wording and the current console screens. In French, Japanese, Korean and Brazilian Portuguese I compared every number and the count of links, and found no difference. I didn't judge the translations. I looked at four emails as images. Visual quality and accessibility are reviewed separately.
+**30 flows pass and 11 fail, December 29, 2026.** Read all 93 emails in English at `74f1ae7`, with the map in `emails.md`, against the flow map, product's roles and recipients, legal's wording and the current console screens. In French, Japanese, Korean and Brazilian Portuguese I compared every number and the count of links, and found no difference. I didn't judge the translations. I looked at four emails as images. Visual quality and accessibility are reviewed separately.
 
 Correct: warning levels, the three payment attempts 24 hours apart, tier numbers and caps, credit sums, the contract notice date, the 31 days overdue and 11 days' notice before suspension, and gift return dates. No email shows a full key or a prompt. Policy emails follow legal's drafts, and none promises a warning first. ACC-1a's 8-digit code and 10 minutes match the console's newest screen. Sending nothing for `THROTTLED` tasks and single blocked requests is right.
 
@@ -198,7 +198,6 @@ Correct: warning levels, the three payment attempts 24 hours apart, tier numbers
 | PLY-8 | Fail, M5 |
 | LIM-1, LIM-3, USE-4 | Fail, M6. LIM-1 and LIM-3 also M7 |
 | BIL-3, BIL-4 | Fail, M7 |
-| DOC-8 | Fail, M8 |
 
 Of these, only BIL-4 is in R1, and M7 affects it only once Developers join in R3. No email finding holds up R1 except the label (M9).
 
@@ -208,14 +207,14 @@ Of these, only BIL-4 is in R1, and M7 affects it only once Developers join in R3
 | M2 | Major | ACC-3, ACC-6 | Billing admins are said to manage members | ACC-6a: "You can now add credits, change payment methods and manage members". The map says a Billing admin can send ACC-3a. Product removed both rights | Drop "manage members" from ACC-6a, and "or Billing admin" from the ACC-3a trigger |
 | M3 | Major | ACC-4 | Members aren't told that they must accept too | ACC-4a and ACC-4b go to everyone but say only an Owner or Admin needs to accept. Product asks each person once per version, and an Owner or Admin also accepts for the organization | Two versions: Owners and Admins accept for both, and everyone else accepts for themselves |
 | M4 | Major | INT-2 | The retirement notice reaches fewer people than planned | INT-2a goes to those who used the model in the last 30 days. Product says 90 days | Use 90 days in the trigger and the sentence |
-| M5 | Major | PLY-8 | Gifted credits sound playground only, and Runway sends the gift | PLY-8a: "credits for Runway's playground". PLY-8d: "you can use them in the playground now". Product says gifts work with the API. PLY-8a is sent when the "sender asks Runway to email the gift", but the playground spec and legal C9 have the sender share the link | "in the playground or the API". Drop PLY-8a, or product adds emailing a gift to the flow |
+| M5 | Major | PLY-8 | Gifted credits sound playground only, and Runway sends the gift | PLY-8a: "credits for Runway's playground". PLY-8d: "you can use them in the playground now". Product says gifts work with the API. PLY-8a is sent when the "sender asks Runway to email the gift", but the playground spec and legal C9 have the sender share the link | "in the playground or the API". Settled by product: drop PLY-8a, because the sender shares the link |
 | M6 | Major | LIM-1, LIM-3, USE-4, ACC-6 | Organization and project share one name | Product puts balance, tiers and limits on the organization, and caps on a project. Northlight is both, so LIM-1h's "every key" could mean one project or all of them. LIM-1c, LIM-3a and the map say a project has the tier limit. ACC-6c closes "this project", which is PRJ-2 | Once there are two projects, name both. Tier, balance and closing belong to the organization, and LIM-1g and LIM-1h to a named project. USE-4 should compare projects |
 | M7 | Major | BIL-3, BIL-4, LIM-1, LIM-3 | A Developer who opts in can't opt out | Nine emails go to Developers who chose them: BIL-3c, BIL-4a to 4c, LIM-1c, 1d, 1g, 1h and LIM-3a. None has a settings link, and six say they can't be turned off | A second footer for people who opted in, with Email settings |
-| M8 | Major | DOC-8 | The weekly docs summary is missing | The flow map lists "Weekly summary, opt-in". None of the 93 is DOC-8 | Add it, or product drops it |
+| M8 | Major | DOC-8 | The weekly docs summary is missing | The flow map lists "Weekly summary, opt-in". None of the 93 is DOC-8 | Closed. Product dropped the email at `8810eb8` |
 | M9 | Major | All | Nothing marks these as a concept | The HTML and images carry Runway's wordmark and "© 2027 Runway", with no label. Legal requires one on every page | Label every page or gallery that shows them, and add a note outside the email body in each HTML file |
 | M10 | Minor | ACC-1 | The welcome steps are in a different order | ACC-1b: key, credits, request. The quickstart adds credits first, and neither step mentions the terms | Use the quickstart's order |
 | M11 | Minor | POL-2 | The tag is missing | Product says the key and tag are always named. POL-2a to POL-2c name only the key | Add a Tag row when there is one |
-| M12 | Minor | POL-2 | Recipients differ for severe cases | POL-2e goes to the Owner only. Product sends suspensions to Owner and Admins | Product decides, then both match |
+| M12 | Minor | POL-2 | Recipients differ for severe cases | POL-2e goes to the Owner only. Product sends suspensions to Owner and Admins | Settled by product: Owner and Admins, with neutral wording and no detail. Update POL-2e |
 | M13 | Minor | BIL-4, DOC-4 | R1 emails mention R2 features | BIL-4a offers autobilling (BIL-2) and DOC-4 announces monthly key caps (KEY-7) | Leave them out until R2 |
 | M14 | Minor | ACC-1, ACC-3 | Two optional emails are sent without being chosen | ACC-1c and ACC-3b. The sending rules say optional emails are off until chosen | Change the rule or the type |
 | M15 | Minor | ACC-8, KEY-4, KEY-5, INT-3, PLY-9 | Only one version is written | Not written: a request for terms or access, unusual use, an unused key that expires (KEY-5a says it's still in use), an incident that changes or ends, and a report where the creation stays | Write each one, or list it as a variant in the map |
