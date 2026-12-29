@@ -89,25 +89,35 @@ export const seconds = (ms: number, lang: Lang = "en") => {
   });
 };
 
-const relative = (lang: Lang) =>
-  new Intl.RelativeTimeFormat(LOCALES[lang].html, { numeric: "auto" });
+/** The site's Japanese has no space after a number, but the browser adds one. */
+const relative = (
+  amount: number,
+  unit: Intl.RelativeTimeFormatUnit,
+  lang: Lang,
+) => {
+  const text = new Intl.RelativeTimeFormat(LOCALES[lang].html, {
+    numeric: "auto",
+  }).format(amount, unit);
+  return lang === "ja" ? text.replaceAll(" ", "") : text;
+};
 
 const midnight = (time: number) => new Date(time).setHours(0, 0, 0, 0);
 
 /** Counts by the calendar, so yesterday evening is yesterday. */
 export const sinceDay = (time: number, lang: Lang) =>
-  relative(lang).format(
+  relative(
     -Math.round((midnight(Date.now()) - midnight(time)) / 86_400_000),
     "day",
+    lang,
   );
 
 /** Nothing for the last minute. */
 export function ago(time: number, lang: Lang) {
   const minutes = Math.floor((Date.now() - time) / 60_000);
   if (minutes < 1) return;
-  if (minutes < 60) return relative(lang).format(-minutes, "minute");
+  if (minutes < 60) return relative(-minutes, "minute", lang);
   if (minutes < 60 * 24)
-    return relative(lang).format(-Math.floor(minutes / 60), "hour");
+    return relative(-Math.floor(minutes / 60), "hour", lang);
   return sinceDay(time, lang);
 }
 
