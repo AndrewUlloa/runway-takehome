@@ -263,7 +263,9 @@ These are not in the brief, but the job posting asks for them or Runway's curren
 
 ### Links to later releases
 
-A screen never links to a flow from a later release (T18, T27). In R1, Rotate, Change cap and autobilling are hidden, and so are Performance, Webhooks, Limits and Project settings in the console's side navigation. Each one appears with its flow in R2. Model Routers (PRJ-4) does the same.
+A screen never links to a flow from a later release (T18, T27). In R1, Rotate, Change cap and autobilling are hidden, and so are Performance, Webhooks, Limits and Project settings in the console's side navigation. Each one appears with its flow in R2. Model Routers (PRJ-4) does the same, and so does Policy (T29), whose flows POL-2 and POL-3 are R2. POL-1 is R1 and lives in Requests.
+
+The docs language menu is the one exception (S23). DOC-5 is R3, but its menu and states are already drawn, so the docs drawings keep the menu and show the finished header. The R1 build leaves it out, as the demo already does, and the docs handoff says so. No R1 docs screen fails for showing it.
 
 ### Coverage check, December 29, 2026
 
@@ -342,7 +344,7 @@ Paper file checks: the design system file passes F1 to F4. The docs, console, pl
 
 | Release | Visual | Flow | Accessibility |
 | --- | --- | --- | --- |
-| R1 | DOC-1 failed at all sizes, 7 findings. The console passes the rounded shell check on all 644 images. ACC-2 passes at every size, and ACC-1 at 768 and 1440. KEY-1 and BIL-1 have the new spacing, open menus and shorter navigation, and are waiting for a recheck of the 23:03 UTC export. The rest still need both. PLY-1 to PLY-4 failed at all sizes in dark, 12 findings. Cards and page images pass, the social videos need a better first frame | DOC-1 failed at all sizes, 4 major findings (S1 to S4). ACC-1, PRJ-1, KEY-1, BIL-1 and POL-1 pass. KEY-1 and BIL-1 need a short recheck, because their navigation changed after the pass. ACC-2, ACC-9, KEY-4, BIL-4 and USE-1 fail (T12, T13, T15, T26). PLY-1 to PLY-4 failed, findings P1 to P12. 17 of 21 specs pass | DOC-1 in review, findings A to H open. USE-1 fails at all sizes, because its table leaves out data the chart shows (USE-1-A). KEY-1 and BIL-1 pass at all sizes in the 23:03 UTC export. The other console R1 flows are in review, not passed. PLY-1 to PLY-4 in review, not passed, findings PLY-A to PLY-I and three flow findings open |
+| R1 | The docs pages (325 images) pass apart from three small findings: the code header shifts at 1440, one email error sits in the wrong place, and French prices break before the dollar sign (DOC-5, R3). The console passes the rounded shell check on all 644 images. ACC-2 passes at every size, and ACC-1 at 768 and 1440. KEY-1 and BIL-1 have the new spacing, open menus and shorter navigation, and are waiting for a recheck of the 23:03 UTC export. The rest still need both. PLY-1 to PLY-4 failed at all sizes in dark, 12 findings. Cards and page images pass, the social videos need a better first frame | DOC-2, DOC-3, DOC-6 and DOC-7 pass. DOC-1 fails (S5, S9, S11) and DOC-4 fails (S17 to S19). ACC-1, PRJ-1, KEY-1, BIL-1 and POL-1 pass. KEY-1 and BIL-1 still pass after the 23:03 UTC export. ACC-2, ACC-9, KEY-4, BIL-4 and USE-1 fail (T12, T13, T15, T26). PLY-1 to PLY-4 failed, findings P1 to P12. 17 of 21 specs pass | The new docs export hasn't been reviewed yet. Findings A to H on the earlier DOC-1 stay open until then. USE-1 fails at all sizes, because its table leaves out data the chart shows (USE-1-A). KEY-1 and BIL-1 pass at all sizes in the 23:03 UTC export. The other console R1 flows are in review, not passed. PLY-1 to PLY-4 in review, not passed, findings PLY-A to PLY-I and three flow findings open |
 | R2 | Not started | Specs failed | Not started |
 | R3 | Not started | Specs failed | Not started |
 | R4 | Not started | Specs failed | Not started |
