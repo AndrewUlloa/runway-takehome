@@ -1,16 +1,11 @@
 ---
 import {
-  Activity,
   ChartColumn,
   CreditCard,
-  Gauge,
   House,
   KeyRound,
   List,
-  Settings,
   Shield,
-  Waypoints,
-  Webhook,
 } from "lucide-react";
 import { ROUTES } from "../../docs/links";
 
@@ -22,18 +17,13 @@ const GROUPS = [
       { label: "Home", Icon: House },
       { label: "API keys", Icon: KeyRound, href: ROUTES.keys },
       { label: "Usage", Icon: ChartColumn },
-      { label: "Performance", Icon: Activity },
       { label: "Requests", Icon: List },
-      { label: "Webhooks", Icon: Webhook },
-      { label: "Model Routers", Icon: Waypoints },
-      { label: "Project settings", Icon: Settings },
     ],
   },
   {
     label: "Account",
     items: [
       { label: "Billing", Icon: CreditCard, href: ROUTES.credits },
-      { label: "Limits", Icon: Gauge },
       { label: "Policy", Icon: Shield },
     ],
   },

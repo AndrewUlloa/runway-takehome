@@ -112,12 +112,27 @@
 
   .code-select {
     display: block;
+
+    + .code-actions {
+      flex: 1;
+
+      .code-tag {
+        margin-inline-end: auto;
+      }
+    }
   }
 }
 
 /* The language menu already says which language this is. */
 @media (width < 360px) {
   .code-tag {
+    display: none;
+  }
+}
+
+/* The playground's code pane is narrow beside its six languages. */
+@media (1024px <= width < 1600px) {
+  [data-flush] .code-tag {
     display: none;
   }
 }

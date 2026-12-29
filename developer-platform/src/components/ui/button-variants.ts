@@ -15,7 +15,7 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         ghost:
-          "border-transparent text-text-primary hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-bg-hover)]",
+          "border-transparent text-text-primary aria-pressed:bg-bg-selected hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-bg-hover)]",
         primary:
           "border-transparent bg-action-primary text-text-on-accent hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-action-overlay-hover)]",
         secondary:

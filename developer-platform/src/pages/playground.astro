@@ -1,0 +1,34 @@
+---
+import { PlaygroundAccount } from "../components/console/HeaderState";
+import { Playground } from "../components/playground/Playground";
+import { PlaygroundNav } from "../components/playground/PlaygroundNav";
+import { buttonVariants } from "../components/ui/button-variants";
+import { ROUTES } from "../docs/links";
+import Shell from "../layouts/Shell.astro";
+---
+
+<Shell
+  title="Playground · Runway Dev concept"
+  description="Try a prompt, see its price and copy the request as code. Runs are simulated."
+  navLabel="Playground"
+  rail
+  workspace
+>
+  <Fragment slot="header">
+    <nav class="site-nav" aria-label="Site">
+      <a href={ROUTES.quickstart}>Docs</a>
+      {["Models", "API reference", "Releases"].map((label) => <span>{label}</span>)}
+    </nav>
+    <div class="site-nav ms-auto">
+      <a href={ROUTES.playground} aria-current="page">Playground</a>
+      <a class="max-lg:hidden" href={ROUTES.keys}>Console</a>
+    </div>
+    <div class="flex max-md:ms-auto"><PlaygroundAccount client:load /></div>
+  </Fragment>
+  <PlaygroundNav client:load slot="sidebar" />
+  <Playground client:load />
+  <PlaygroundNav client:load slot="menu" />
+  <a class={buttonVariants({ size: "lg" })} data-slot="button" href={ROUTES.quickstart} slot="menu-action">
+    Read the quickstart
+  </a>
+</Shell>
