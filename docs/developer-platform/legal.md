@@ -70,7 +70,7 @@ Covers ACC-1, ACC-4 and PLY-2.
 | T9 | Changed terms show what changed, the effective date and a link to the earlier version. Changes to the arbitration clause need their own line, because the Terms allow 30 days to reject them (§16.11). | Published, Proposed |
 | T10 | Enterprise organizations never see the standard terms modal, because their contract governs. | Published, Proposed |
 | T11 | Translated modals say which language version controls. | Lawyer |
-| T12 | Ask once per version, before the first run or first key, whichever comes first. Sign-up only links to the terms. | Proposed, agreed with product |
+| T12 | Ask once per version, before the first playground run, first key, first purchase or first gift claim, whichever comes first. Sign-up only links to the terms. A Billing admin who reaches checkout first sees "Waiting for an admin" if nobody has accepted for the organization (T8). | Proposed, agreed with product |
 
 Runway's Terms treat continued use as acceptance of a change. Asking again is stricter than Runway's own rule, and we recommend it.
 
@@ -368,7 +368,7 @@ Covers C4, C5, C8, USE-1 to USE-5, and docs page analytics.
 | Unclaimed gifts return after 30 days | Keep, and show the date to both people (C3). |
 | Moderation cost "still to confirm" | Still open for refused outputs. Runway's pages agree only that refused inputs are charged. |
 | One balance with a labeled breakdown | Meets C1. |
-| Terms accepted once, before the first run or first key | Works. Sign-up can then link to the terms without a second gate. |
+| Terms accepted once, before the first run, key or purchase | Works. Add claiming a gift (T12). Sign-up can then link to the terms without a second gate. |
 | Restrict a key, then suspend a project | Use model, then organization. See the note under the ladder. |
 
 ## Questions for a lawyer
