@@ -43,6 +43,12 @@ Every text style reads `--font-sans` or `--font-mono`, so a font swap needs no r
 
 Keep trial font files out of this repository and the shared project folder.
 
+**Fonts checked on December 29, 2026:** we stay on Geist and Geist Mono.
+
+- **Akkurat and Akkurat Mono trials (Lineto):** quotes, brackets, `=`, `:`, `_`, `$`, `%` and most other punctuation print as dots, and accents are dropped. They can't set code, prices, French or Portuguese. Akkurat also has no 500 or 600 weight.
+- **ABC Normal (Dinamo):** not in Dinamo's public list or trial form. Don't load it from Runway's servers.
+- **Closest match:** we compared the widths of 62 letters and digits at equal cap height. The average difference from ABC Normal was 4.0% of cap height for Riforma, 4.4% for Geist and 5.4% for Akkurat.
+
 ### Change a token
 
 Edit `design-system/tokens.mjs`, then run:
@@ -101,10 +107,10 @@ The [Components page](https://app.paper.design/file/01MB1TDEFF08Y0Z3KSX42XX553/P
 | Dialog | `CaC` | `title`, `description`, `step`, `layout` (modal, confirm, drawer, sheet), `children`, `footer` |
 | Toast | `CaD` | `tone`, `title`, `body`, `action`, `close`, `compact` |
 | Menu | `CaE` | `heading`, `children` |
-| CodePanel | `CaF` | `code`, `language`, `languages`, `title`, `tag`, `numbers`, `highlight`, `copy`, `labels`, `focusedTab`, `compact`, `footer` |
+| CodePanel | `CaF` | `code`, `language`, `languages`, `title`, `tag`, `numbers`, `highlight`, `copy`, `labels`, `focusedTab`, `moreOpen`, `compact`, `columns`, `footer` |
 | Wordmark | `CaG` | `height`, `product` (none, dev) |
 | Sidebar | `CaH` | `tree`, `current`, `focused`, `hovered`, `touch`, `width` |
-| SiteHeader | `CaI` | `size`, `current`, `signedIn`, `menuOpen`, `language`, `labels`, `shortcut`, `actions` |
+| SiteHeader | `CaI` | `size`, `current`, `signedIn`, `menuOpen`, `language`, `labels`, `shortcut`, `focused`, `actions` |
 | Shell | `CaJ` | `size`, `section`, `tree`, `current`, `layout` (page, workspace), `height`, `sidebar`, `actions`, `children`, `footer` |
 
 The docs and playground both use `Shell`. Docs use `layout="page"`, which grows with the content. The playground uses `layout="workspace"`, which fills the screen and has no padding, so its panes can sit side by side.
@@ -178,7 +184,7 @@ This is a working summary, not legal advice.
 | ABC Normal and Akkurat Mono | Commercial fonts used by Runway. Don't copy the files. [Dinamo](https://abcdinamo.com/faq) says the client should own the license. |
 | Geist and Noto Sans | Open Font License. Keep the license with any font files we ship. |
 | Lucide | [ISC, with some icons under MIT](https://lucide.dev/license). Keep `design-system/icons/LICENSE.txt` with the icons. |
-| Runway name and wordmark | Follow the [brand guidelines](https://runway.com/brand-guidelines). Write "Runway". Show the wordmark at least 24 pixels high, in black or white, and never retype it. Site and console headers use the Runway Dev lockup from Runway's docs, 28 pixels high, unchanged. |
+| Runway name and wordmark | Follow the [brand guidelines](https://runway.com/brand-guidelines). Write "Runway". Show the wordmark at least 24 pixels high, in black or white, and never retype it. Site and console headers use the Runway Dev lockup from Runway's docs, 30 pixels high, unchanged. |
 | Other companies' logos | Trademarks. None are included, so use names in text. |
 
 Arche is Runway's internal system. These are recorded measurements of its public pages, and Runway hasn't published it for reuse.
