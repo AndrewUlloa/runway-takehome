@@ -2,7 +2,7 @@
 
 Independent check of every flow for missing states, dead ends, contradictions between surfaces, and wrong facts about Runway. The reviewer does not draw or write the specs. Visual quality and accessibility are reviewed separately.
 
-Round 1, December 29, 2026, with the first rechecks included. It covers written specs only. No screens, emails or code samples had been submitted.
+Round 1, December 29, 2026, with the first rechecks included. Round 1 covers written specs only. Screens are recorded under Design reviews as they arrive.
 
 | Read | Version |
 | --- | --- |
@@ -14,7 +14,7 @@ Round 1, December 29, 2026, with the first rechecks included. It covers written 
 
 ## Result
 
-**Specs: 17 of 62 flows pass, 45 fail. Designs: none reviewed yet.** Product and legal have fixed their parts of round 1, and product added seven flows. Most remaining failures wait on the console and playground specs, which have not changed yet.
+**Specs: 17 of 62 flows pass, 45 fail. Designs: one screen reviewed, the DOC-1 default, which fails.** Product and legal have fixed their parts of round 1, and product added seven flows. Most remaining failures wait on the console and playground specs, which have not changed yet.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -57,7 +57,7 @@ The findings above are kept as first reported. A finding closes only when every 
 | Finding | Status | Still needed |
 | --- | --- | --- |
 | R8, R16, R17, R21, R22, R23, R24, R25 | Closed | |
-| R1 | Product fixed | Docs page, console and demo, when submitted |
+| R1 | Product fixed | Console and demo. The quickstart page now passes this point |
 | R2, R14 | Product fixed. Free credits cover images and video | Playground |
 | R3 | Product and legal agree: model, then organization | Console |
 | R6 | Product and legal agree: once, before the first run or first key | Playground, and the key form in the console |
@@ -69,7 +69,7 @@ The findings above are kept as first reported. A finding closes only when every 
 
 ## Flow results
 
-"Not reviewed" applies to every design. This table is the spec result.
+This table is the spec result. Designs are in the next section.
 
 | Flow | Spec | Open findings |
 | --- | --- | --- |
@@ -115,6 +115,27 @@ The findings above are kept as first reported. A finding closes only when every 
 | ENT-1, ENT-2, ENT-3 | Fail | R5 |
 | ENT-4, ENT-5 | Fail | R5 |
 | INT-1, INT-2, INT-3 | Fail | R5, R15 |
+
+## Design reviews
+
+### DOC-1 Quickstart, default state
+
+**Fail, December 29, 2026.** Checked all five files named `DOC-1-quickstart-default-*` in `/mnt/project-files/developer-platform/docs/screens/`: 1440 dark and light, 768 dark, 390 dark and light. The content is the same at each size, so each finding applies to all of them.
+
+Correct: the order of credits, key and first call, the $10 minimum, 60 credits for five seconds of `gen4.5`, the note that free playground credits don't work with the API, the 24 to 48 hour link expiry, throttling, and the independent concept label. The Python sample runs unchanged against the official SDK and a local stand-in.
+
+| ID | Level | Finding | Evidence | Suggested fix |
+| --- | --- | --- | --- | --- |
+| S1 | Major | The required versions are too old | The page says Python 3.8 and Node 18. Python SDK 5.32.0 requires 3.9 or later, and the Node SDK 4.32.0 README asks for Node 20 or later. Runway's SDK page still says 3.8 and 18, but its quickstart says Node 20 | "Python 3.9 or later, or Node 20 or later" |
+| S2 | Major | The advice for a failed task doesn't work with the sample shown | On failure the script stops with `TaskFailedError: Task failed` and prints no code. In Python the field is `failure_code`, on the error's `task_details` | Catch the error in the sample and print the code, or show those lines beside "Task failed", in the selected language |
+| S3 | Major | Choosing another language has no design | Install shows only `pip install runwayml`, and the text names a Python method. A CLI, TypeScript or cURL reader would follow the wrong install step | One language choice drives install, text and sample. Draw the CLI state, and one plain HTTP state with its label |
+| S4 | Major | There is no way to log in | The information architecture puts "Console or Log in" in the header. The 1440 header has only Get an API key, and the menus at 768 and 390 aren't drawn | Add Log in, a signed-in header with Console, and the open menu |
+| S5 | Minor | Terms are placed at account creation | The agreed rule is the first run or first key. Product's DOC-1 row also lists terms before credits, so product needs to settle the order | Match product's answer |
+| S6 | Minor | Next leads backward | After finishing, Next opens "Create your account", which was step 1 | Point to "Choose a model", or move account setup before the quickstart |
+| S7 | Minor | A rejected key can't be matched to the error | The row says "Unauthorized" with no `401`, and leaves out a suspended account | "401 Unauthorized", with suspension as a cause |
+| S8 | Minor | The cost of a blocked prompt isn't mentioned | Refused inputs aren't refunded | Add "Blocked requests can use credits" to the Task failed row |
+
+Still to come from the docs thread: no credits, wrong key and failed task states. DOC-1 can't pass until those are reviewed.
 
 ## Walk by customer
 
@@ -163,7 +184,7 @@ Read on December 29, 2026 through a tool that summarizes pages, often from a sto
 
 ## Code samples
 
-No project samples have been submitted, so none are tested. To prepare, I wrote a two-step image then video script against the official SDKs and ran it against a local stand-in for the API.
+The Python sample on the DOC-1 screen runs, as recorded under Design reviews. No other project sample has been submitted to this review. To prepare, I wrote a two-step image then video script against the official SDKs and ran it against a local stand-in for the API.
 
 | Check | Result |
 | --- | --- |
