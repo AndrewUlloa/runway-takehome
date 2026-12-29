@@ -307,7 +307,7 @@ The visual review has checked the card and OG samples for execution only, becaus
 
 KEY-1, BIL-1, ACC-1 and ACC-2 were submitted for review in dark on December 29, 2026, as 38 images in the project's `console/screens` folder. Every submitted state is at 390, and each flow's default is at 390, 768 and 1440. They can't pass until the light set and the remaining tablet and desktop states are supplied. The first accessibility review found no contrast failures in the sampled text. Before the demo, the console needs copied and copy failed states, creating and payment processing states, the date picker, and short-screen behavior. The current sidebar item needs a clearer marker, and ACC-2 has no page for choosing a new password. The API console thread owns these. The first visual review failed all four flows, mostly on shared component values such as corner radius, dialog size and header alignment, so a few component fixes should clear most findings. The design system thread is settling five shared values that the docs and console draw differently.
 
-The flow review failed all four designs too. ACC-1 shows a 6-digit code form but the email has 8 digits, which is a blocker. ACC-2 lacks the new password page. KEY-1 lacks a version for someone who already has credits, and a failed check. BIL-1 lacks card entry on a first purchase and shows the wrong date for the spending cap. All four lack the independent concept label. The code samples in PR 10 send correct requests to a local stand-in, not to Runway, with four major points open.
+The flow review failed all four designs too. ACC-1 shows a 6-digit code form but the email has 8 digits, which is a blocker. ACC-2 lacks the new password page. KEY-1 lacks a version for someone who already has credits, and a failed check. BIL-1 lacks card entry on a first purchase and shows the wrong date for the spending cap. All four lack the independent concept label. The code samples in PR 10 passed the flow review's recheck at `431dab6`. All 590 send correct requests, and 120 also report a failed task correctly. The checks used a local stand-in, not Runway, so a run with a real key is still needed before the docs are published.
 
 Paper file checks: the design system file passes F1 to F4. The docs, console, playground and emails files are not reviewed yet.
 
@@ -323,5 +323,6 @@ Paper file checks: the design system file passes F1 to F4. The docs, console, pl
 | Question | Who decides | Working assumption |
 | --- | --- | --- |
 | Is there a deadline or interview date? | Andrew | None, so work is planned in order |
+| Will Andrew supply a Runway API key with credits, so the code samples can be run for real? | Andrew | Needed before the docs are published, not for design work. Until then the samples count as checked against a local stand-in only |
 | Who tells the story to Runway: a case study, a deck, or the site itself? No thread owns this | Andrew | The site plus a short case study after R1 |
 | Does the Astro site stay in this repository? | Andrew can change this | Yes, in its own new folder, chosen by the coordinator. Cutroom stays as it is |
