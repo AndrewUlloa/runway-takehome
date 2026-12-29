@@ -153,11 +153,13 @@ How closely I looked: every dark state at 390 at reading size, plus twelve dark 
 | ACC-2 | Fail | T12, T23 |
 | ACC-9 | Fail | T12, T20, T24 |
 | KEY-1 | Pass | T10, T17 |
-| KEY-4 | Pass | T16, T18 |
+| KEY-4 | Pass | T18. T16 moved to R3 |
 | BIL-1 | Pass | T25 |
-| BIL-4 | Fail | T13, T14 |
+| BIL-4 | Fail | T13. T14 moved to R2 |
 | USE-1 | Fail | T15, T19 |
 | POL-1 | Pass | T21 |
+
+Delivery decided T18: in R1, hide Rotate, Change cap and autobilling. They appear in R2 with KEY-3, KEY-7 and BIL-2. A leaked key in R1 offers a replacement key, then Disable. BIL-4 with autobilling on (T14) moves to R2, and a leak reported by a teammate (T16) moves to R3. T18 closes when the screens no longer show those links.
 
 T1 to T9 and T11 are fixed. T10 is open: the key limit still isn't labeled Proposed in the console spec at `266d6e4`. Home isn't a flow of its own. Its findings are T17, T18 and T22.
 
