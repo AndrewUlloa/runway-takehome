@@ -41,6 +41,18 @@ A blocked prompt uses credits, as Runway documents. An internal error returns th
 
 [localhost:4321/components](http://localhost:4321/components) shows the shared buttons, fields, alerts, modal and code samples. Styles are in `src/styles/components.css`.
 
+Use `CopyButton` for every copy action. Its pop layout animation matches the Install button in Side Glance's header:
+
+| Part | Value |
+| --- | --- |
+| Label and icon swap | `AnimatePresence` with `mode="popLayout"`, from and to opacity 0, scale 0.94, blur 2 px |
+| Swap and width | Spring, `visualDuration` 0.22 s, `bounce` 0.12 |
+| Time in the copied state | 1.4 s |
+| Time in the failed state | 3 s |
+| Reduced motion | The label and width change at once |
+
+Screen readers hear "Copied" or "Couldn't copy. Select the text instead."
+
 ## Tokens
 
 `src/styles/tokens.css` is a copy of `design-system/tokens.css`. After the design system changes, run `pnpm sync:tokens`.

@@ -2,6 +2,7 @@ import { CircleAlert, CircleCheck, Info, TriangleAlert } from "lucide-react";
 import { useState } from "react";
 import { PRESETS } from "../sim/presets";
 import { CodeSamples } from "./CodeSamples";
+import { CopyButton } from "./CopyButton";
 import { Modal } from "./Modal";
 
 const ALERTS = [
@@ -34,6 +35,19 @@ export function Specimen() {
         <button className="button" disabled type="button">
           Disabled
         </button>
+      </div>
+      <div className="specimen-row">
+        <CopyButton
+          label="Copy for LLMs"
+          text="# Base components"
+          variant="secondary"
+        >
+          Copy for LLMs
+        </CopyButton>
+        <CopyButton label="Copy sample key" text="key_demo_sample">
+          Copy key
+        </CopyButton>
+        <CopyButton iconOnly label="Copy task ID" text="task_demo_sample" />
       </div>
       <div className="field">
         <label className="field-label" htmlFor="specimen-name">

@@ -66,6 +66,43 @@
   cursor: not-allowed;
 }
 
+.copy-button {
+  flex: none;
+  white-space: nowrap;
+}
+
+.copy-button[data-state="copied"] {
+  background: var(--color-bg-success-subtle);
+  color: var(--color-text-success);
+}
+
+.copy-button[data-state="failed"] {
+  color: var(--color-text-danger);
+}
+
+/* The clip is inside the button, so the button's touch area stays whole. */
+.copy-clip {
+  position: relative;
+  display: inline-flex;
+  overflow: hidden;
+}
+
+.copy-measure {
+  display: inline-flex;
+  flex: none;
+  width: max-content;
+}
+
+.copy-state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.copy-state svg {
+  flex: none;
+}
+
 /* A finger gets 44 px even when the control looks smaller. */
 @media (pointer: coarse) {
   .button::after,
@@ -253,6 +290,7 @@ textarea.input {
 
 .code-tabs {
   display: flex;
+  min-width: 0;
   overflow-x: auto;
 }
 
