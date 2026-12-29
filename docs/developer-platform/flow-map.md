@@ -37,7 +37,7 @@ Buttons and links say **Log in** and **Sign up**, matching Runway's docs header.
 | DOC-5 | Change language | Pick language → same page, translated | Page not translated yet, translation out of date, code stays in English | None | Proposed | R3 |
 | DOC-6 | Search the docs | Open search → type → results by page type → page | No result, error code pasted, model name misspelled | None | Partial | R1 |
 | DOC-7 | Give page feedback | Was this useful → reason → optional comment → thanks | Key pasted into the comment, sent twice, offline | None | Proposed | R1 |
-| DOC-8 | Read docs analytics (internal) | Overview → page → visits, feedback, code copies, links in and out, AI referrals → fix | New page with little data, consent declined, failed searches | Weekly summary, opt-in | Proposed | R3 |
+| DOC-8 | Read docs analytics (internal) | Overview → page → visits, feedback, code copies, links in and out, AI referrals → fix | New page with little data, consent declined, failed searches | None | Proposed | R3 |
 
 ## Playground
 
@@ -50,7 +50,7 @@ Buttons and links say **Log in** and **Sign up**, matching Runway's docs header.
 | PLY-5 | Free allowance ends | Remaining shown → used up → add credits → run continues | Not enough for this run, member who cannot buy, resets soon | None | Proposed | R1 |
 | PLY-6 | Import a creation | Choose from Runway → new or existing project → opens as an input | Accounts not connected, rights not confirmed, Enterprise no-training warning, imports turned off by an admin, model not on the API, file expired | None | Proposed | R3 |
 | PLY-7 | Share | Share → choose what is visible → public page → viewer opens it or remixes it → stop sharing | Sharing turned off, reported, taken down, creator's account closed | None. Reports are PLY-9 | Proposed | R3 |
-| PLY-8 | Gift | Amount → send → recipient opens it → sign up → accept terms → claim → reward pending → released | Unclaimed after 30 days and returned, own gift, existing customer, refund after gifting, claimed gift never expires | Gift sent, received, expiring, reward released | Proposed | R3 |
+| PLY-8 | Gift | Amount → create → sender shares the link → recipient opens it → sign up → accept terms → claim → reward pending → released | Unclaimed after 30 days and returned, own gift, existing customer, refund after gifting, claimed gift never expires | To the sender: gift created, returning soon, reward released. To the recipient after claiming: gift added | Proposed | R3 |
 | PLY-9 | Report a shared creation | Report → reason → received → reviewed → kept or removed | Reporter signed out, urgent case hidden before review, creator appeals | Report received, decision to both sides | Proposed | R3 |
 | PLY-10 | Compare models | Prompt → pick models → see total cost → run → play results in sync → keep one | One model fails, models with different inputs, not enough credits for all | None | Proposed | R2 |
 | PLY-11 | Manage what I have shared | Shared list → open, change what is visible, or stop sharing one or all | None shared, under review, taken down, shared by a former member | None | Proposed | R3 |
@@ -116,6 +116,8 @@ A confirmed leak has no rotation overlap.
 | POL-3 | Appeal | Decision → explain → received → upheld or reversed | More information needed, already appealed | Received, decision | Partial | R2 |
 
 Runway's docs say accounts with too many moderated requests are suspended. They describe no steps before that and no number. The three earlier steps are Proposed, and thresholds are deliberately not shown, because publishing them invites people to stay just under.
+
+In a severe case, the owner and admins still get the suspension email, because their service has stopped. It uses neutral wording and gives no detail.
 
 ## Enterprise and integration
 
@@ -191,7 +193,7 @@ One set for the console, playground and emails.
 | Payment, invoice, balance low or empty | Email | Email | Email | Optional | No |
 | Daily limit, spend cap, project cap | Email | Email | Email | Optional | No |
 | Key cap, expiry, rotation or disabled | Email | Email | No | Email if they created the key, otherwise optional | No |
-| Policy notice, warning, restriction or suspension | Email | Email | No | No | No |
+| Policy notice, warning, restriction or suspension, including severe cases | Email | Email | No | No | No |
 | Model retirement | Email | Email | No | Email if a key they created uses it | No |
 | Webhook paused | Email | Email | No | Email if they created it | No |
 | Terms changing | Email | Email | Email | Email | Email |
