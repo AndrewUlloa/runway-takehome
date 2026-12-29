@@ -18,7 +18,7 @@ Sizes are 390, 768 and 1440 px wide. Emails are 390 and 640 px. Open Graph image
 
 ## Checklist
 
-Tolerance is 0 px in code and 1 px when measured from an image. Colors must match exactly in code, or within 2 per channel in an image.
+Tolerance is 0 px in code and 1 px when measured from an image. Colors must match exactly in code, or within 2 per channel in an image. Measure image colors in flat areas, because Paper's exports shift the color of thin lines and small text.
 
 ### Blocks a pass
 
@@ -49,7 +49,7 @@ Tolerance is 0 px in code and 1 px when measured from an image. Colors must matc
 
 ### Each Paper file
 
-Andrew asked for the Paper files to be as well organized as the Fair Case files, with a cover on each. These checks apply once per file and block the file, not its screens. The design system thread is writing the naming, page order, layout and cover template, and that convention decides the details.
+Andrew asked for the Paper files to be as well organized as the Fair Case files, with a cover on each. These checks apply once per file and block the file, not its screens. The naming, page order, layout and cover template are in `paper-files.md`, and that standard decides the details. Covers use its type sizes, not the pairs below.
 
 | ID | Check | Passes when |
 | --- | --- | --- |
@@ -133,3 +133,11 @@ Notes that do not block:
 - **Color families are close.** Mean hue is 241° and 245° for Generate and 248° for Playground, and 28° for Get started and 14° for Releases. Gift and release also share a form, so those two images are nearly the same picture.
 - **Two Runway marks** appear on `share-sample-og-en.jpg`: the lockup and the watermark in the creation. The specification keeps the watermark on purpose.
 - **Page type is unreadable at 240 px wide.** The title still reads, and the type is also in the alternative text.
+
+### Paper files
+
+| File | Checked | F1 | F2 | F3 | F4 | Notes |
+| --- | --- | --- | --- | --- | --- | --- |
+| Design system | 29 December 2026, from `design-system/file/` | Pass | Pass | Pass | Pass | All 19 flat color swatches in each theme match the tokens within 1 per channel. Page positions come from the thread's own list, not a direct look at Paper |
+
+Notes that do not block, for the design system file: the type sample shows 7 of the 12 sizes, and its Start here page links to the other files as well as its own pages, which the standard does not mention.
