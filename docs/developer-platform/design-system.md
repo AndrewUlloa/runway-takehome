@@ -72,7 +72,7 @@ All sizes are CSS pixels, measured from Runway's stylesheets.
 | Button | 28, 32 or 40 high; 10, 12 or 16 side padding; radius 8, 8 or 12 |
 | Field | 28, 32 or 40 high; radius 8, 8 or 10 |
 | Side navigation | 240 column with rows that fill it, 48 collapsed; rows 36 high, radius 10 |
-| Menu | 240 wide, radius 14; rows 36 high, radius 8 |
+| Menus and lists | radius 14, padding 6; rows 36 high (44 on touch), radius 8. See [Menus](#menus) |
 | Modal | 640 wide, radius 20, padding 20 |
 | Confirmation dialog | 360 wide, radius 16, padding 24 |
 | Drawer | 400 wide, radius 20, inset 8 |
@@ -96,7 +96,7 @@ Use these below 1024 pixels wide, and on touch screens of any width (`@media (po
 | Button | drawn 40 high, with a 44 pixel tap area |
 | Tab, side navigation row and menu row | 44 high, with the usual text size |
 
-In Paper, set `size="touch"` on Button and Field, and `touch` on NavItem, Tab, MenuItem and Sidebar.
+In Paper, set `size="touch"` on Button and Field, and `touch` on NavItem, Tab, SelectItem, DropdownMenuItem and Sidebar. For open menus, set `presentation` to `touch` or `sheet`.
 
 - **Dialog widths:** use 640 for anything with a form and 360 for a yes or no question. There is no 480.
 - **Disabled controls:** `action-disabled` fill, `text-tertiary` label and a `border-strong` edge. Runway's `text-disabled` is too faint to read. Disabled tabs and menu items use the same label color with no fill.
@@ -136,19 +136,24 @@ The [Components page](https://app.paper.design/file/01MB1TDEFF08Y0Z3KSX42XX553/P
 | Status | `Ca5` | `tone`, `label`, `icon`, `plain` |
 | NavItem | `Ca6` | `label`, `icon`, `selected`, `state`, `focused`, `collapsed`, `count`, `touch` |
 | Tab | `Ca7` | `label`, `icon`, `selected`, `state`, `focused`, `disabled`, `touch` |
-| MenuItem | `Ca8` | `label`, `icon`, `detail`, `selected`, `danger`, `state`, `disabled`, `focused`, `touch` |
+| DropdownMenuItem | `Ca8` | `label`, `icon`, `detail`, `selected`, `variant` (default, destructive), `state`, `disabled`, `focused`, `touch` |
 | Meter | `Ca9` | `label`, `value`, `percent`, `tone`, `note` |
-| Tooltip | `CaA` | `text` |
+| TooltipContent | `CaA` | `text`, `shortcut` |
 | Notice | `CaB` | `tone`, `title`, `body`, `action`, `secondary`, `layout`, `compact` |
 | Dialog | `CaC` | `title`, `description`, `step`, `layout` (modal, confirm, drawer, sheet), `children`, `footer` |
 | Toast | `CaD` | `tone`, `title`, `body`, `action`, `close`, `compact` |
-| Menu | `CaE` | `heading`, `children` |
+| DropdownMenuContent | `CaE` | `heading`, `presentation` (popover, touch, sheet), `children` |
 | CodePanel | `CaF` | `code`, `language`, `languages`, `title`, `tag`, `numbers`, `highlight`, `copy`, `labels`, `focusedTab`, `moreOpen`, `compact`, `columns`, `footer` |
 | Wordmark | `CaG` | `height`, `product` (none, dev) |
 | Sidebar | `CaH` | `tree`, `current`, `focused`, `hovered`, `touch`, `width` |
 | SiteHeader | `CaI` | `size`, `current`, `signedIn`, `menuOpen`, `language`, `labels`, `shortcut`, `focused`, `actions` |
 | Shell | `CaJ` | `size`, `section`, `tree`, `current`, `layout` (page, screen, workspace), `scroll`, `end`, `height`, `sidebar`, `actions`, `children`, `aside`, `bar`, `footer` |
 | ShellExample | `CaK` | `size`, `layout` (screen, page), `scroll`, `end`, `currentHeading`. A sample page for checking `Shell`. Don't copy it |
+| SelectItem | `CaL` | `label`, `detail`, `selected`, `highlighted`, `focused`, `disabled`, `touch`. Also used for combobox rows |
+| PopoverContent | `CaM` | `title`, `description`, `width`, `presentation` (popover, sheet), `children`, `footer` |
+| SelectContent | `CaN` | `options`, `details`, `selected`, `highlighted`, `keyboard`, `disabled`, `heading`, `width`, `presentation` (popover, touch, sheet) |
+| ComboboxContent | `CaO` | `query`, `placeholder`, `options`, `details`, `selected`, `highlighted`, `keyboard`, `heading`, `empty`, `status`, `width`, `presentation` (popover, touch, sheet) |
+| MenusExample | `CaP` | A sample sheet of open menus. Don't copy it |
 
 Every product page uses `Shell`, with one of three layouts:
 
@@ -177,6 +182,32 @@ The rounded surface stays in place while the page scrolls. Content moves inside 
 The Components page has scrolled and end of page boards at 1440, 768 and 390, in dark and light.
 
 To build it, let the page scroll normally. This keeps the browser's own scrolling, find in page and phone toolbars working. Draw the border and cover the corners with a sticky frame that ignores clicks: `position: sticky; top: 72px; height: calc(100dvh - 84px); pointer-events: none`. On phones, use 56 and `calc(100dvh - 56px)`. Give the content `--space-gutter` side padding and `--space-page-block` above and below. Give headings a `scroll-margin-top` that clears the header and the "On this page" bar.
+
+### Menus
+
+Never use the browser's own `<select>` or date picker, on any device. Build every menu with shadcn components on Base UI. Paper and code use the same names.
+
+| Use it for | Opens from | Paper | In code |
+| --- | --- | --- | --- |
+| Picking one value from a short list | Field or Button with a chevron | `SelectContent`, `SelectItem` | `Select` |
+| Actions, or one setting such as the theme | Button | `DropdownMenuContent`, `DropdownMenuItem` | `DropdownMenu` |
+| Picking from a long list, with search | Field or Button with a chevron | `ComboboxContent`, `SelectItem` | `Combobox` |
+| Short content or a small form | Button | `PopoverContent` | `Popover` |
+| Naming an icon button, or a short note | the control itself | `TooltipContent` | `Tooltip` |
+
+- **Position:** 6 from the trigger and at least 12 from the window edges. Flip to the other side when there's no room, and scroll inside the list when it's too tall. Set `alignItemWithTrigger={false}` on the select, so the list doesn't cover its trigger.
+- **Width:** a select is at least as wide as its trigger. A dropdown menu is 240 and a combobox or popover is 320.
+- **Touch screens:** rows are 44 high with 16 pixel text. That matches the trigger and stops phones zooming in on the search field.
+- **Phones:** a short select or menu, such as code language, still opens next to its trigger. A combobox, or a list with more than seven options, opens as a bottom sheet with a title and a close button.
+- **Keyboard:** the arrow keys move a highlight with a 2 pixel ring. Enter picks, Escape closes, and focus returns to the trigger. In a combobox, focus stays in the search field.
+- **Picked option:** a check and medium weight, never color alone.
+- **Destructive items:** they go last, with `variant="destructive"`.
+- **Tooltips:** they don't show on touch screens, so never put something there that isn't said elsewhere.
+- **Motion:** fade and scale from 0.97 over `--duration-fast`. Reduced motion removes the scale.
+
+In code, write variants with `cva` and merge classes with `cn`. Selects, menus and comboboxes share one set of row styles, so they can't drift apart.
+
+The DS-4 boards show every open state at 1440, and a select and a combobox sheet at 390, in dark and light.
 
 ### Docs page layout
 
