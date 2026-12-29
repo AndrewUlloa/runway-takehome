@@ -53,6 +53,7 @@ Flow IDs come from product's flow map. Every flow in it has one release and one 
 | R1 | Usage and credits | USE-1, BIL-1, BIL-4 | API console |
 | R1 | Policy | POL-1 | Playground and API console, with legal |
 | R2 | Accounts and projects | ACC-4, ACC-7, PRJ-2, PRJ-3 | API console |
+| R2 | Playground | PLY-10 | Playground |
 | R2 | Keys | KEY-2, KEY-3, KEY-5, KEY-7 | API console |
 | R2 | Usage | USE-2, USE-3 | API console |
 | R2 | Limits | LIM-1, LIM-2, LIM-3 | API console |
