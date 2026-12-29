@@ -112,7 +112,10 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 | Flow or surface | Files checked | 390 | 768 | 1440 | Open findings |
 | --- | --- | --- | --- | --- | --- |
 | DOC-1 | 5 files, 29 December 2026: 1440 dark and light, 768 dark, 390 dark and light | **Fail** | **Fail** | **Fail** | 7, listed below. 768 light was not supplied |
-| KEY-1 | None yet | Not reviewed | Not reviewed | Not reviewed | |
+| KEY-1 | 10 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 to 8 |
+| ACC-1 | 9 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 and 6 |
+| ACC-2 | 7 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 and 6 |
+| BIL-1 | 12 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Console findings 1 to 7 |
 | PLY-1 to PLY-4 | None yet | Not reviewed | Not reviewed | Not reviewed | |
 
 Rows are added as other flows, emails and the demo are submitted.
@@ -140,6 +143,30 @@ Notes that do not block:
 - Install the SDK shows only pip, although Node is offered.
 - Get an API key is only in the menu at 390 and 768.
 - Three card descriptions at 1440 end in a one-word line: "inputs.", "have." and "storage."
+
+### Console: ACC-1, ACC-2, KEY-1 and BIL-1, 29 December 2026
+
+Checked from all 38 images in `console/screens/`. Every supplied state was viewed at 390. At 768 and 1440 only the defaults were supplied, plus Waiting for an admin at 1440, so the other states are not reviewed at those sizes. No light images were supplied, so light is not reviewed either. The 768 and 1440 files are JPEGs scaled to about 1.95 and 1.39 times, so positions there are good to about 1 px.
+
+| # | Check | Finding | Expected |
+| --- | --- | --- | --- |
+| 1 | V6 | All 40 px buttons sampled have an 8 px radius, and so do the 40 px fields | Buttons 12 px, fields 10 px |
+| 2 | V6 | The selected side navigation row has about 8 px radius at 768 and 1440 | 10 px |
+| 3 | V6, V3 | Inline alerts have an 8 px radius and about 16 px padding | 10 px radius, 12 px padding |
+| 4 | V5 | The Waiting for an admin dialog at 1440 is 480 px wide with about 20 px radius | 360 px wide, 16 px radius, 24 px padding |
+| 5 | V4 | At 1440 the project name starts at x 266 and the page title at x 274. At 768 both start at x 74 | One left edge |
+| 6 | V13 | The header shows only "runway", while the docs header and Open Graph images say Runway Dev | One lockup everywhere |
+| 7 | V1 | The disabled button uses `#191a1f` with light gray text and the same bright border as Cancel | `action-disabled` `#1f212a` with `text-disabled` `#5f6170`, or a new shared token |
+| 8 | V8 | Code boxes have an 8 px radius. The quickstart uses 12 px | One value |
+
+What passes, measured on the samples: buttons and fields 40 px high, the environment picker 32 px with 8 px radius, navigation rows 36 px, the collapsed rail 48 px, the modal 640 px with about 20 px radius, the wordmark 24 px high, and type sizes and line heights. Sampled flat colors match the tokens within 1 per channel, apart from finding 7. Nothing is clipped, and the amounts and tax add up.
+
+Notes that do not block:
+
+- The Google and Apple buttons have no logos.
+- The close icon ends about 10 px left of the content edge, and the phone menu icon starts about 4 px right of it.
+
+Shared values for the design system thread to settle: code box radius, whether a docs callout (12 px) is an inline alert (10 px), and the side navigation row, which is 240 px wide in the docs and 216 px in the console.
 
 ### Card and Open Graph samples, 29 December 2026
 
