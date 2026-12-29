@@ -236,14 +236,15 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | Flow | Artboards or files, version | Phone | Tablet | Desktop | Findings |
 | --- | --- | --- | --- | --- | --- |
 | DOC-1 | `DOC-1-quickstart-default`, files dated 29 December 2026 21:28 UTC. Dark tablet only, light tablet missing | In review | In review | In review | DOC-1 findings below |
-| KEY-1 | `KEY-1-*` and `R3-KEY-1-*`, console round 4, files dated 29 December 2026 23:04 UTC or earlier | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
-| BIL-1 | `BIL-1-*` and `R3-BIL-1-*`, console round 4, files dated 29 December 2026 23:04 UTC or earlier | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| KEY-1 | `KEY-1-*` and `R3-KEY-1-*`, console round 5, files dated 29 December 2026 23:15 UTC | Pass | Fail | Fail | KEY-1-F, the new site menu. The rest passed in round 4 |
+| BIL-1 | `BIL-1-*` and `R3-BIL-1-*`, console round 5, files dated 29 December 2026 23:15 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked. The shared site menu is tracked as KEY-1-F |
 | ACC-1 | `ACC-1-*`, 11 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
 | ACC-2 | `ACC-2-*`, 10 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
 | ACC-9 | 9 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
 | ACC-Home | 3 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
 | PRJ-1 | 7 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
-| KEY-list, KEY-4 | 10 states and a scroll set, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
+| KEY-list | `KEY-list-*` and `R3-KEY-list-*`, console round 5, files dated 29 December 2026 23:15 UTC | In review | In review | In review | CON-F, KEY-list-A |
+| KEY-4, KEY-4-detail | `KEY-4-*` and `R3-KEY-4-*`, console round 5, files dated 29 December 2026 23:15 UTC | In review | In review | In review | CON-D, CON-F, KEY-4-A |
 | BIL-4 | 5 states and a scroll set, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
 | POL-1 | 2 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
 | USE-1 | 7 states and a scroll set, console round 2, 29 December 2026 | Fail | Fail | Fail | Console findings below, USE-1-A |
@@ -282,13 +283,16 @@ The text and background color pairs these screens rely on measure 4.69:1 or high
 
 | ID | Size | Needed before a pass |
 | --- | --- | --- |
-| CON-D | Phone | Done for KEY-1 and BIL-1 at 390 and 320 px. Other flows with a form in a sheet need the same |
-| CON-E | All | Done for KEY-1 and BIL-1, open for the other flows. Annotations: option chips are radio groups with a group name. Icon-only controls have names, including each icon in the tablet rail. Repeated buttons name their item, such as "Rotate Render worker" and "More actions for Staging". Also focus return, heading levels, reading order and reduced motion |
+| CON-D | Phone | Done for KEY-1 and BIL-1 at 390 and 320 px. Other flows with a form in a sheet need the same, including Rename key in KEY-4 |
+| CON-E | All | Done for KEY-1, BIL-1, KEY-list and KEY-4 except the names in KEY-1-F and KEY-list-A. Open for the other flows. Annotations: option chips are radio groups with a group name. Icon-only controls have names, including each icon in the tablet rail. Repeated buttons name their item, such as "Rotate Render worker" and "More actions for Staging". Also focus return, heading levels, reading order and reduced motion |
 | CON-F | Phone | Done for KEY-1 and BIL-1, open for the other flows. One French or Portuguese and one Japanese or Korean layout test, with draft text |
-| CON-G | All | Done for KEY-1 and BIL-1, open for the other flows. Annotate what is announced: loading, copied, creating, payment and offline messages. Usage loading shows no words, so add "Loading usage", as the key list does |
+| CON-G | All | Done for KEY-1, BIL-1, KEY-list and KEY-4, open for the other flows. Annotate what is announced: loading, copied, creating, payment and offline messages. Usage loading shows no words, so add "Loading usage", as the key list does |
 | USE-1-A | All | The table must give the same data as the chart. It shows 8 of 30 days with no way to reach the rest, leaves out Load test on tablet and desktop, and shows only the total on phones. Add "Show all 30 days", a Load test column, and a key picker or per-key rows on phones. A CSV download does not replace this |
 | KEY-1-E | All | Fixed. Was: no way out if creating a key never gets an answer |
 | BIL-1-C | All | Fixed. Was: focus would be lost when the bank result replaces the dialog |
+| KEY-1-F | Tablet, phone | Blocks. In the new full-screen site menu, the current page has lost its bar. Its fill is 1.03:1 against the page in light and 1.21:1 in dark, and its border is at most 1.31:1 and 1.62:1. Bring back the bar, or use another mark of 3:1 or more. The chosen theme icon has the same problem, at 1.12:1 and 1.20:1. Name the theme group and its three choices, the language picker and the account button in the notes |
+| KEY-list-A | All | Phone rows: add the key ending to the link's name, because it is shown. Tablet and desktop: say which control opens the key's page |
+| KEY-4-A | All | Draw or describe Rename with an empty name and with a name in use, and what happens when Rename or Disable fails or gets no answer |
 | ACC-1-A | All | The paste hint and "New code sent" are there. Note that the boxes act as one labelled field, with `autocomplete="one-time-code"`, and accept a pasted space |
 
 Fixed since round 1: CON-A for the images viewed, CON-B (the current page now has a bar, 12.62:1 in light and 17.01:1 in dark), CON-C except the icon names now in CON-E, KEY-1-A, KEY-1-B, KEY-1-C, BIL-1-A except its announcement now in CON-G, ACC-1-B and ACC-2-A.
@@ -302,6 +306,8 @@ Round 3 notes that do not block: a message that receives focus should not also b
 Round 4 passes KEY-1 and BIL-1. I viewed 140 of the 280 images, so that every screen and size was seen once: dark phone, light tablet, light desktop and the four light 320 px screens. After 30 seconds without an answer, a new screen says the key may exist and leads to the key list. Focus moves to the new title when a payment result arrives, and stays put if the dialog was hidden.
 
 One note that does not block: on phones the main button is drawn above Cancel, but the notes put Cancel first in the reading order. Make the order in the code match what is drawn.
+
+Round 5 covers the key list, the page for one key and the new site menu. I viewed 86 of the 172 key list and key page images, so that every screen and size was seen once: light phone, dark tablet and light desktop. I also viewed the site menu at both sizes in both themes, and KEY-1-22 and BIL-1-20 at 390 px in both themes. The key list and key page have no blocking design problem so far, but they can't pass until the language drafts, the Rename sheet at 320 px and with the keyboard open, and the missing failure states are there.
 
 #### Playground findings (PLY-1 to PLY-4)
 
