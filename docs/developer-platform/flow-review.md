@@ -156,14 +156,16 @@ How closely I looked: every dark state at 390 at reading size, plus twelve dark 
 | ACC-1, PRJ-1 | Pass | |
 | ACC-2 | Fail | T12, T23 |
 | ACC-9 | Fail | T12, T24 |
-| KEY-1 | Pass | T10, T17 |
+| KEY-1 | Pass | T10, T27 |
 | KEY-4 | Fail | T26, T18. T16 moved to R3 |
-| BIL-1 | Pass | |
+| BIL-1 | Pass | T27, T28 |
 | BIL-4 | Fail | T13. T14 moved to R2 |
 | USE-1 | Fail | T15, T19 |
 | POL-1 | Pass | T21 |
 
 Delivery decided T18: in R1, hide Rotate, Change cap and autobilling. They appear in R2 with KEY-3, KEY-7 and BIL-2. A leaked key in R1 offers a replacement key, then Disable. BIL-4 with autobilling on (T14) moves to R2, and a leak reported by a teammate (T16) moves to R3. T18 closes when the screens no longer show those links.
+
+**Round 3 of KEY-1 and BIL-1, December 29, 2026: both still pass.** I read all their dark states at 390 and light at 390, and compared 768 and 1440 in both themes as thumbnails. New and correct: the failed result after "We're still checking your payment", which matches email BIL-3f, the open menus, and one owner throughout. Admin and Viewer states are now marked as R3. T17 is fixed in KEY-1 and still open on Home. The French and Japanese drafts are layout tests, and I didn't judge their wording. The other flows below are still round 2.
 
 T20 and T25 closed in the emails at `b1db126`: both now say "Case", and BIL-3f covers the failed payment.
 
@@ -186,6 +188,8 @@ T1 to T9 and T11 are fixed. T10 is open: the key limit still isn't labeled Propo
 | T24 | Minor | ACC-9 | The outage banner promises too much | "Failed tasks aren't charged". Refused inputs are, as POL-1 shows | "Tasks that fail because of this aren't charged" |
 | T25 | Minor | BIL-1 | One promised email doesn't exist | "We'll email you when we know" covers a payment that failed. Only the receipt is written, and BIL-3a is about autobilling | Write one, or promise only the receipt |
 | T26 | Major | KEY-4 | Unusual use of a key isn't drawn | Email KEY-4d is R1 and opens "Key detail, unusual use". Product's leaked key rule covers it too. With a teammate's report moved to R3, this is the only uncertain case left in R1 | Draw it with the numbers in the email, a way to say the traffic is expected, and for R1 a replacement key, then Disable |
+| T27 | Minor | All | The side navigation links to flows that arrive in R2 | Performance (USE-2), Webhooks (INT-1), Limits (LIM-1 to LIM-3) and Project settings (PRJ-2, PRJ-3) are all R2. Model Routers has no flow in the flow map. Delivery's rule is that R1 screens don't link to later flows | Hide each item until its flow arrives. Product decides whether Model Routers needs a flow |
+| T28 | Minor | BIL-1 | The card form is drawn only for US addresses | The country menu offers Canada, France, Germany, Japan and the United Kingdom, but every version shows State, ZIP code and sales tax | Draw one address without states, and name the tax for that country |
 
 To confirm: the support form shows `INTERNAL.BAD_OUTPUT.CODE01`. My reading tool reports the common code as `INTERNAL.BAD_OUTPUT.01`. Check it on the task failures page.
 
