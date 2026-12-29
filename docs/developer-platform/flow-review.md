@@ -9,14 +9,14 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 | Product plan, information architecture, flow map | `4af162e`, rechecked at `1c3ef46` |
 | Delivery plan | `e9409e7`, rechecked at `42c9200` |
 | Console spec | `fd37f3c`, rechecked at `266d6e4` |
-| Playground spec | `fd0bdb3`, rechecked at `d2cc21f` |
+| Playground spec | `fd0bdb3`, rechecked at `a48bbda` |
 | Emails, English source, read against the console only | `c5d8881` |
 | Content plan and code samples | `a3043c6`, rechecked at `431dab6` |
 | Legal requirements | `9449efc`, rechecked at `ef9057c` |
 
 ## Result
 
-**Specs: 32 of 62 flows pass, 30 fail. Designs: five flows reviewed (DOC-1, ACC-1, ACC-2, KEY-1, BIL-1), and all five fail.** The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, ACC-2, ACC-9, KEY-4 and PLY-5 still fail.
+**Specs: 33 of 62 flows pass, 29 fail. Designs: nine flows reviewed (DOC-1, ACC-1, ACC-2, KEY-1, BIL-1, PLY-1 to PLY-4), and all nine fail.** The console and playground specs now follow product and legal. Most remaining failures are states that the console plan doesn't list yet (R26). In the first release, ACC-2, ACC-9 and KEY-4 still fail.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -68,7 +68,8 @@ The findings above are kept as first reported. A finding closes only when every 
 | R13 | Console and most emails match product | Emails LIM-1a and LIM-1b cover project caps but leave out Billing admins |
 | R26 | Product decided: every R1 to R3 state is drawn. For R4, console draws the main path and specifies the other states in words | Console |
 | R27 | Product decided: Runway disables a key at once only when it confirms the full key is public. Otherwise the person chooses | Console: add the already disabled version. Emails: KEY-4a fits a confirmed leak, and a possible leak needs its own email |
-| R28, R29, R30, R31 | Open | Owner's change |
+| R28, R30, R31 | Closed at playground `a48bbda`. The new screens match | |
+| R29 | Open | Emails |
 
 ## Flow results
 
@@ -79,8 +80,8 @@ This table is the spec result. Designs are in the next section.
 | ACC-1 | Pass | |
 | ACC-2 to ACC-9 | Fail | R26 |
 | DOC-1 to DOC-8 | Pass | |
-| PLY-1 to PLY-4 | Pass | PLY-2 has R31 and PLY-4 has R30, both minor |
-| PLY-5 | Fail | R28 |
+| PLY-1 to PLY-4 | Pass | |
+| PLY-5 | Pass | |
 | PLY-6, PLY-7, PLY-9, PLY-10, PLY-11 | Pass | |
 | PLY-8 | Fail | R29 |
 | PRJ-1 | Pass | |
@@ -159,13 +160,37 @@ Correct: terms appear once, before the first key or purchase, with an unticked b
 | T10 | Minor | KEY-1 | The key limit has no source | Runway's [setup page](https://docs.dev.runwayml.com/guides/setup/) gives no maximum | Label it Proposed in the spec |
 | T11 | Minor | ACC-2 | Two names for one action | Product's header says "Log in". The console says "Sign in" | Settled by product: "Log in" and "Sign up" everywhere. "Single sign-on" stays |
 
+### PLY-1 to PLY-4 in the playground
+
+**All four fail, December 29, 2026.** Checked all 26 images in `/mnt/project-files/developer-platform/playground/screens/`, against the playground spec at `a48bbda`, the flow map, legal's modal wording and the SDK. The playground thread counted 28 files. All are dark. PLY-5 onward isn't redrawn yet.
+
+Correct: the header shows only the balance the API can spend (R28), the command line comes first in the code tabs (R30), and the button says "Agree and continue" (R31). The credit sums work: 100, less 5, less 84, leaves 11. Prices, the 21-credit ad recipe, clip limits, error codes and SDK field names are right. The modal uses legal's wording with an unticked box and a visible way to decline. The first run is an image, and the prompt is kept through sign-up. Closing the page or going offline doesn't lose a run.
+
+| ID | Level | Flow | Finding | Evidence | Suggested fix |
+| --- | --- | --- | --- | --- | --- |
+| P1 | Major | PLY-3 | "Add 73 or more to run this again" is wrong twice | `PLY-3-run-complete-*` at 1440 and 768. The smallest purchase is $10, or 1,000 credits. Product also says trial credits apply only if they cover the whole run, so the 11 left can't be combined with 73 | "This run needs 84 credits. You have 11 trial credits left. The smallest purchase is $10 (1,000 credits)." Also offer something 11 credits can run, because both Try next ideas are Aleph 2.0 edits |
+| P2 | Major | PLY-3 | A refund is said to go to the wrong place | "The 84 credits are back in your balance", in `PLY-3-run-states`. The balance is what the API can spend, and it reads 0 on these screens | "Your 84 trial credits are back", naming the kind that was used |
+| P3 | Major | PLY-1 | Its own states aren't drawn | Verified on another device, link expired or wrong address, trial already used, and sign-up abandoned are in the spec and flow map. No file shows them | Draw them, or point to the console's ACC-1 screen where it is the same |
+| P4 | Major | PLY-3 | Two run states aren't drawn | Failed and not refunded, with Contact support. Input over the limit, shown beside the field before anything runs. "We couldn't read" covers only a failure after Run | Draw both |
+| P5 | Major | All four | The signed-in menu isn't drawn | At 768 and 390 the signed-in header has no Console link or project name. `PLY-1-menu-open-390-dark` is signed out | Draw the signed-in menu with Console, project, recent runs, account and log out |
+| P6 | Major | All four | No screen carries the concept label | Legal requires "Independent concept by Andrew Ulloa. Not affiliated with Runway." on every page | Add it to the shared layout |
+| P7 | Minor | PLY-1, PLY-3 | The trial end date is missing | The spec shows it beside Run. The screens show only the amount left | "11 trial credits left, until January 12" |
+| P8 | Minor | PLY-3 | A phone result can't be added to a project | 1440 and 768 have Add to project. 390 has only Share and Download | Add it, or a More menu |
+| P9 | Minor | PLY-3 | A seed doesn't repeat a result | "Set a number to repeat a result." The SDK's `aleph2` note says the same seed gives "similar results" | "Use the same number to get similar results" |
+| P10 | Minor | PLY-3 | A bad output is blamed only on Runway | "Something went wrong on our side", for `INTERNAL.BAD_OUTPUT`. Runway's [task failures page](https://docs.dev.runwayml.com/errors/task-failures.md) says logos or watermarks in the input, or asking for text, often cause it | Keep the refund line and add what to change before running again |
+| P11 | Minor | PLY-4 | The key dialog leaves out expiry, and one word differs | KEY-1 includes expiry, with none by default. "Turn this one off" is "Disable" in the console | Say "No expiry. You can change this in the console", and use "disable" |
+| P12 | Minor | PLY-4 | Code copied has no confirmation | It is a listed state and no file shows it | Draw it |
+| P13 | Minor | PLY-1 | Single sign-on leads nowhere until R4 | The button is on an R1 dialog. Same as T9 | Same decision as T9 |
+
+The member and admin-request states are in R3, so they don't count against R1. Still to come: the light set, running at 768 and 390, and the state sheets at 768 and 390.
+
 ## Walk by customer
 
-Walked again in the specs at product `1c3ef46`, console `266d6e4` and playground `d2cc21f`. Screens are walked separately as they arrive.
+Walked again in the specs at product `1c3ef46`, console `266d6e4` and playground `a48bbda`. Screens are walked separately as they arrive.
 
 | Customer | Result in the specs |
 | --- | --- |
-| Consumer, individual | Reaches a first image, then a first API call with the $10 minimum stated. The header number can differ between playground and console (R28) |
+| Consumer, individual | Reaches a first image, then a first API call with the $10 minimum stated. The header now shows the same balance everywhere |
 | Pro, individual | Creates a key, adds credits and calls the API. Expiry rules now match everywhere. A password reset has no end screen (R26) |
 | Pro, team | A blocked Developer can ask, and someone who can act is told (ACC-8, R3). What happens when nobody answers isn't in the console plan (R26) |
 | Enterprise, team | Every flow has a planned screen and shared flows have Enterprise states. The exceptions in R4 still need to be written (R26) |
@@ -195,6 +220,8 @@ Read on December 29, 2026 through a tool that summarizes pages, often from a sto
 | Output links expire in 24 to 48 hours | Correct | [Outputs](https://docs.dev.runwayml.com/assets/outputs/) |
 | A disabled key or suspended account is rejected | Correct. Listed as a cause of a rejected key | [Troubleshooting](https://docs.dev.runwayml.com/errors/troubleshooting/) |
 | Enterprise renewal needs 60 days' notice. Suspension for non-payment needs a fee 30 days overdue and 10 days' notice | Correct | [Enterprise terms](https://runway.com/enterprise-terms) |
+| Ad localization recipe is 21 credits an image. `gen4_turbo` is 5 a second | Correct | [Pricing](https://docs.dev.runwayml.com/guides/pricing/) |
+| Cancelling a run costs 0 credits, as the playground shows | Not found on the pricing or task failures pages. Treat the amount as an example | Still unknown |
 | What a call returns with no credits | Not found on the error, troubleshooting, setup or autobilling pages | Still unknown |
 | Webhooks | Not in the docs index. Proposed is the right label | [Docs index](https://docs.dev.runwayml.com/llms.txt) |
 | Languages: Japanese, Korean, French, Brazilian Portuguese on the marketing site | Correct. All four pages open in their language. The Help Center says the product is only in American English | [ja](https://runway.com/ja), [ko](https://runway.com/ko), [fr](https://runway.com/fr), [pt-br](https://runway.com/pt-br), [Help Center](https://help.runwayml.com/hc/en-us/articles/25563791920147-Translating-Runway-into-a-different-language) |
@@ -235,7 +262,7 @@ The Python sample on the DOC-1 screen also runs, as recorded under Design review
 - Runway's signed-in portal, playground and account emails.
 - The OpenAPI file, which was too long for the reading tool to return in full.
 - Emails as designs. I read only the English text that the console screens depend on.
-- Playground screens, card art and the demo, until they are submitted.
+- Playground screens from PLY-5 on, card art and the demo, until they are submitted.
 
 ## How a retest works
 
