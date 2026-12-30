@@ -1,41 +1,59 @@
 ---
 // What each empty category says. The script shows the one that applies.
+import type { Lang } from "@repo/shared/content/locales";
+import { translator } from "@repo/shared/content/translate";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
 import { CATEGORIES, type Category } from "../../releases/changes";
 
+type Noun = "posts" | "changes";
 interface Props {
+  lang?: Lang;
   /** The categories that have something in them. */
   used: readonly Category[];
-  /** Such as "posts". */
-  noun: "posts" | "changes";
+  noun: Noun;
 }
 
-const { used, noun } = Astro.props;
-const WHAT: Record<Category, string> = {
-  Models: "New models and changes to them",
-  Features: "New features",
-  SDKs: "Updates to the Python and Node.js SDKs",
-  Deprecations: "Models and features about to be turned off",
-  Policy: "Changes to terms and usage rules",
+const { lang = "en", used, noun } = Astro.props;
+const t = translator(lang);
+const TEXTS: Record<Category, Record<Noun | "text", string>> = {
+  Models: {
+    posts: "No model posts yet",
+    changes: "No model changes yet",
+    text: "New models and changes to them will appear here.",
+  },
+  Features: {
+    posts: "No feature posts yet",
+    changes: "No feature changes yet",
+    text: "New features will appear here.",
+  },
+  SDKs: {
+    posts: "No SDK posts yet",
+    changes: "No SDK changes yet",
+    text: "Updates to the Python and Node.js SDKs will appear here.",
+  },
+  Deprecations: {
+    posts: "No deprecation posts yet",
+    changes: "No deprecation changes yet",
+    text: "Models and features about to be turned off will appear here.",
+  },
+  Policy: {
+    posts: "No policy posts yet",
+    changes: "No policy changes yet",
+    text: "Changes to terms and usage rules will appear here.",
+  },
 };
-const NAME: Record<Category, string> = {
-  Models: "model",
-  Features: "feature",
-  SDKs: "SDK",
-  Deprecations: "deprecation",
-  Policy: "policy",
-};
+const ALL = { posts: "Show all posts", changes: "Show all changes" };
 ---
 
 {CATEGORIES.filter((category) => !used.includes(category)).map((category) => (
   <div class="empty" data-empty={category} hidden>
-    <h2>No {NAME[category]} {noun} yet</h2>
+    <h2>{t(TEXTS[category][noun])}</h2>
     <p>
-      {WHAT[category]} will appear here.
-      {noun === "posts" && " The changelog lists every smaller change."}
+      {t(TEXTS[category].text)}
+      {noun === "posts" && ` ${t("The changelog lists every smaller change.")}`}
     </p>
     <button type="button" class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" data-show-all>
-      Show all {noun}
+      {t(ALL[noun])}
     </button>
   </div>
 ))}
