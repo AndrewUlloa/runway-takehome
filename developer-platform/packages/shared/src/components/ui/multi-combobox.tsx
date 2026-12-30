@@ -23,6 +23,8 @@ interface Props {
   id: string;
   /** On the closed control. */
   label: string;
+  /** The visible label, when `label` only says what is chosen. */
+  name?: string;
   options: readonly ComboboxOption[];
   values: readonly string[];
   onChange: (values: string[]) => void;
@@ -45,6 +47,7 @@ interface Props {
 export function MultiCombobox({
   id,
   label,
+  name,
   options,
   values,
   onChange,
@@ -84,7 +87,7 @@ export function MultiCombobox({
       <Base.Trigger
         aria-describedby={describedBy}
         aria-invalid={invalid || undefined}
-        aria-label={label}
+        aria-label={name ? `${name}, ${label}` : label}
         className={triggerVariants({ variant: "field" })}
         data-slot="select-trigger"
         id={id}

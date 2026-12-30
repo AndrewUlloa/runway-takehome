@@ -449,6 +449,21 @@ describe("translated pages", () => {
         "log-in",
         "company",
       ],
+      "apps/platform/src/components/console/status/ApiStatus.tsx": [
+        "shared",
+        "console",
+        "status",
+      ],
+      "apps/platform/src/components/console/status/UpdatesDialog.tsx": [
+        "shared",
+        "console",
+        "status",
+      ],
+      "apps/platform/src/components/console/status/CancelDialog.tsx": [
+        "shared",
+        "console",
+        "status",
+      ],
       "packages/shared/src/sim/settings.ts": ["shared", "console"],
       "apps/platform/src/components/console/routers/RouterPages.tsx": [
         "shared",

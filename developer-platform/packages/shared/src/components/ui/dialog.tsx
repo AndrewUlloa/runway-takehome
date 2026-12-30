@@ -161,7 +161,6 @@ export function Dialog({
               {step && (
                 <span className="mb-1 block font-normal text-secondary text-text-secondary tracking-normal">
                   {step}
-                  <span className="visually-hidden">.</span>
                 </span>
               )}
               {title}

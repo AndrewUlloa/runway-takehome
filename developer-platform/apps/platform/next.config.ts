@@ -19,6 +19,7 @@ const PAGES = [
   "console/settings",
   "console/security",
   "console/contract",
+  "console/status",
   "console/help",
 ];
 
