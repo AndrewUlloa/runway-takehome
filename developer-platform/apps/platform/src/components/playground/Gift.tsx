@@ -71,7 +71,8 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
         <PolicyText
           links={["terms"]}
           text={t(
-            "You'll agree to the [Terms of Use] first. After you claim them, these credits never expire.",
+            "You'll agree to the [Terms of Use] first. {name} can take the gift back until you claim it. After that, these credits never expire.",
+            { name: GIFT.firstName },
           )}
         />
       ),

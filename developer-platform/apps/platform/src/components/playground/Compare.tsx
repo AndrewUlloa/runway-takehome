@@ -42,7 +42,7 @@ import {
 } from "@repo/shared/ui/dropdown-menu";
 import { Field, Textarea } from "@repo/shared/ui/field";
 import { LoaderCircle, Plus, X } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { clipUri, LIBRARY, type Still, sampleFor } from "./clips";
 import { useNow, useOnline } from "./hooks";
 import { ShareDialog } from "./ShareDialog";
@@ -112,6 +112,9 @@ function Workspace({ state }: { state: DemoState }) {
   const [checked, setChecked] = useState(false);
   const [notSent, setNotSent] = useState(false);
   const [sharing, setSharing] = useState(false);
+  /** Read out, because the change itself is only on screen. */
+  const [said, setSaid] = useState("");
+  const heard = useRef<Record<string, string>>({});
   const online = useOnline();
   const { gate, gateDialog } = useGate(
     // Phones have one in each pane.
@@ -137,6 +140,39 @@ function Workspace({ state }: { state: DemoState }) {
   });
   const active = tasks.some((task) => task && !isFinished(task));
   if (open !== active) setOpen(active);
+
+  // Says each finish or failure once, by name.
+  useEffect(() => {
+    const news: string[] = [];
+    const over = tasks.filter((task) => task && isFinished(task)).length;
+    models.forEach((model, index) => {
+      const task = tasks[index];
+      const id = runs[model];
+      if (!task || !id) return;
+      const before = heard.current[id];
+      heard.current[id] = task.status;
+      if (!before || before === task.status || !isFinished(task)) return;
+      const { name } = MODELS[model];
+      if (task.status === "SUCCEEDED")
+        news.push(
+          t("{model} finished. {count} of {total} done.", {
+            model: name,
+            count: String(over),
+            total: String(tasks.filter(Boolean).length),
+          }),
+        );
+      else if (task.status === "FAILED")
+        news.push(
+          t("{model} didn't respond. You weren't charged for it.", {
+            model: name,
+          }),
+        );
+    });
+    if (news.length > 0) setSaid(news.join(" "));
+  });
+  useEffect(() => {
+    if (active && !online) setSaid(t("You're offline. The runs keep going."));
+  }, [active, online, t]);
 
   const finished = tasks.filter((task) => task?.status === "SUCCEEDED").length;
   const started = tasks.some(Boolean);
@@ -242,6 +278,8 @@ function Workspace({ state }: { state: DemoState }) {
         ]
           .find((place) => place.checkVisibility())
           ?.focus({ preventScroll: true });
+      // Phones scroll the whole page, so Results would open part of the way down.
+      if (matchMedia("(width < 768px)").matches) scrollTo(0, 0);
       // At high zoom the screen has room for one of them, so show the progress.
       if (innerHeight < 480)
         document
@@ -297,6 +335,13 @@ function Workspace({ state }: { state: DemoState }) {
     const index = models.indexOf(model);
     const left = models.filter((other) => other !== model);
     change({ models: left, kept: kept === model ? null : kept });
+    setSaid(
+      t("Removed {model}. {count} of {total} models.", {
+        model: MODELS[model].name,
+        count: String(left.length),
+        total: String(MOST),
+      }),
+    );
     requestAnimationFrame(() =>
       (
         document.getElementById(
@@ -524,6 +569,9 @@ function Workspace({ state }: { state: DemoState }) {
 
   return (
     <div className="flex h-full flex-col max-md:min-h-[calc(100dvh-var(--header))] md:grid md:grid-cols-[minmax(270px,342px)_minmax(0,1fr)] xl:grid-rows-[minmax(0,1fr)_minmax(0,240px)]">
+      <p className="visually-hidden" role="status">
+        {said}
+      </p>
       {/* Phones hide the pane that shows it. */}
       <h1 className="visually-hidden">{t("Compare models")}</h1>
       <ViewTabs onChange={setView} view={view} views={VIEWS} />
@@ -695,7 +743,7 @@ function Workspace({ state }: { state: DemoState }) {
         >
           <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-4 p-(--space-panel-padding) xl:overflow-y-auto">
             <div className="flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-1">
-              <p className="flex items-center gap-2" role="status">
+              <p className="flex items-center gap-2">
                 {active && online && (
                   <LoaderCircle
                     aria-hidden
@@ -723,9 +771,28 @@ function Workspace({ state }: { state: DemoState }) {
                   key={model}
                   locked={active}
                   model={model}
-                  onKeep={() => change({ kept: kept === model ? null : model })}
+                  onKeep={() => {
+                    change({ kept: kept === model ? null : model });
+                    setSaid(
+                      kept === model
+                        ? t(
+                            "No result kept. The code uses {model}, the first in your list.",
+                            { model: MODELS[models[0]].name },
+                          )
+                        : t("Kept {model}. The code now uses it.", {
+                            model: MODELS[model].name,
+                          }),
+                    );
+                  }}
                   onRetry={() => {
                     start([model]);
+                    if (sourceFor(state, costOf(model)))
+                      setSaid(
+                        t("Running {model}. This uses {credits}.", {
+                          model: MODELS[model].name,
+                          credits: credits(costOf(model)),
+                        }),
+                      );
                     requestAnimationFrame(() =>
                       document.getElementById(`result-${model}`)?.focus(),
                     );
@@ -781,7 +848,16 @@ function Workspace({ state }: { state: DemoState }) {
             {share("w-full xl:hidden")}
           </div>
           {(active || !started) && (
-            <div className={cn(PANE_BAR, "md:hidden")}>{control}</div>
+            <div className={cn(PANE_BAR, "md:hidden")}>
+              {active ? (
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                  <p>{status()}</p>
+                  {control}
+                </div>
+              ) : (
+                control
+              )}
+            </div>
           )}
         </section>
 
@@ -949,14 +1025,14 @@ function Card({
         />
       ) : (
         <img
-          alt={t(still.alt)}
+          alt={t("{model}: {text}", { model: name, text: t(still.alt) })}
           className="aspect-video w-full rounded-xl object-cover"
           height={still.height}
           src={still.src}
           width={still.width}
         />
       )}
-      <div className="flex min-h-10 items-center justify-between gap-3">
+      <div className="flex min-h-10 flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <div className="min-w-0">
           {title(name)}
           <p className="text-secondary text-text-secondary tabular-nums">
@@ -967,8 +1043,8 @@ function Card({
           <Button
             aria-label={
               kept
-                ? t("Kept: {model}", { model: name })
-                : t("Keep this one: {model}", { model: name })
+                ? t("Kept, {model}", { model: name })
+                : t("Keep this one, {model}", { model: name })
             }
             aria-pressed={kept}
             className="flex-none"

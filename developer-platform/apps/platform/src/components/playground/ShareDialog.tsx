@@ -286,10 +286,7 @@ export function ShareDialog({
           />
           <Facts
             rows={[
-              [
-                t("Visible"),
-                capital(t("{parts}, your name", { parts: parts.shown })),
-              ],
+              [t("Visible"), capital(parts.visible)],
               ...(parts.hidden ? [[t("Hidden"), capital(parts.hidden)]] : []),
               ...(out.length > 0 ? [[t("Not included"), out.join("; ")]] : []),
             ]}

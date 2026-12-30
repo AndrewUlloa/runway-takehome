@@ -253,10 +253,7 @@ export function LinkDialog({
         <Facts
           rows={[
             [t("Page"), share.title],
-            [
-              t("Visible"),
-              capital(t("{parts}, your name", { parts: parts.shown })),
-            ],
+            [t("Visible"), capital(parts.visible)],
             ...(parts.hidden ? [[t("Hidden"), capital(parts.hidden)]] : []),
           ]}
         />

@@ -38,8 +38,8 @@ export function sharedParts(share: Omit<Choices, "title" | "alt">, text: Text) {
       ? [{ on: true, name: t("your pick") }]
       : []),
   ];
-  return {
-    shown: join([
+  const list = (whole: boolean) =>
+    join([
       results
         ? t("{count} videos", { count: String(results.length) })
         : request.model === "gen4_image"
@@ -47,8 +47,14 @@ export function sharedParts(share: Omit<Choices, "title" | "alt">, text: Text) {
           : t("video"),
       t("title"),
       results ? t("models") : t("model"),
+      ...(results && whole ? [t("prices and run times")] : []),
       ...extras.filter(({ on }) => on).map(({ name }) => name),
-    ]),
+    ]);
+  return {
+    /** Short enough for a row in a list. */
+    shown: list(false),
+    /** Everything, for someone about to make the page public. */
+    visible: t("{parts}, your name", { parts: list(true) }),
     hidden: join(extras.filter(({ on }) => !on).map(({ name }) => name)),
   };
 }

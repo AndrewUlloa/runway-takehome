@@ -3909,6 +3909,12 @@
       "ko": "{date}까지 받으세요",
       "fr": "À récupérer avant le {date} inclus",
       "pt-br": "Receba até {date}"
+    },
+    "{model}: {text}": {
+      "ja": "{model}：{text}",
+      "ko": "{model}: {text}",
+      "fr": "{model} : {text}",
+      "pt-br": "{model}: {text}"
     }
   },
   "nav": {
@@ -8692,18 +8698,6 @@
       "fr": "Progression de {model}",
       "pt-br": "Progresso de {model}"
     },
-    "Kept: {model}": {
-      "ja": "採用済み：{model}",
-      "ko": "선택됨: {model}",
-      "fr": "Gardé : {model}",
-      "pt-br": "Escolhido: {model}"
-    },
-    "Keep this one: {model}": {
-      "ja": "これを採用：{model}",
-      "ko": "이 결과 선택: {model}",
-      "fr": "Garder celui-ci : {model}",
-      "pt-br": "Ficar com este: {model}"
-    },
     "Kept": {
       "ja": "採用済み",
       "ko": "선택됨",
@@ -8902,7 +8896,25 @@
       "fr": "{credits} pour les deux ({price})",
       "pt-br": "{credits} pelos dois ({price})"
     },
-    "Share comparison": {}
+    "Share comparison": {},
+    "Kept, {model}": {
+      "ja": "採用済み、{model}",
+      "ko": "선택됨, {model}",
+      "fr": "Gardé, {model}",
+      "pt-br": "Escolhido, {model}"
+    },
+    "Keep this one, {model}": {
+      "ja": "これを採用、{model}",
+      "ko": "이 결과 선택, {model}",
+      "fr": "Garder celui-ci, {model}",
+      "pt-br": "Ficar com este, {model}"
+    },
+    "No result kept. The code uses {model}, the first in your list.": {},
+    "Kept {model}. The code now uses it.": {},
+    "Running {model}. This uses {credits}.": {},
+    "Removed {model}. {count} of {total} models.": {},
+    "{model} finished. {count} of {total} done.": {},
+    "{model} didn't respond. You weren't charged for it.": {}
   },
   "sharing": {
     "Link turned on.": {
@@ -9684,7 +9696,8 @@
     "{credits}, {time}": {},
     "{name}'s pick": {},
     "Rainy truck, two models": {},
-    "The same white truck in the rain, twice. One carries hay bales, and one carries a lit aquarium.": {}
+    "The same white truck in the rain, twice. One carries hay bales, and one carries a lit aquarium.": {},
+    "prices and run times": {}
   },
   "import": {
     "Connect your Runway app account": {
@@ -9929,12 +9942,6 @@
       "fr": "Essaie-le sur tes images du magasin de vélos.",
       "pt-br": "Teste nas suas imagens da loja de bicicletas."
     },
-    "You'll agree to the [Terms of Use] first. After you claim them, these credits never expire.": {
-      "ja": "先に[利用規約]に同意します。受け取ったクレジットに有効期限はありません。",
-      "ko": "먼저 [이용 약관]에 동의해야 합니다. 받은 크레딧은 만료되지 않습니다.",
-      "fr": "Vous devrez d’abord accepter les [Conditions d’utilisation]. Une fois récupérés, ces crédits n’expirent jamais.",
-      "pt-br": "Você aceita os [Termos de Uso] primeiro. Depois de recebidos, estes créditos nunca expiram."
-    },
     "They get {count} promotional credits if you sign up and later buy credits.": {
       "ja": "あなたが登録し、その後クレジットを購入すると、相手に特典クレジットが{count}付きます。",
       "ko": "가입한 뒤 나중에 크레딧을 구매하면 선물한 사람이 프로모션 크레딧 {count}을 받습니다.",
@@ -9949,7 +9956,8 @@
     },
     "You sent this gift": {},
     "You can't claim your own gift. Send the link to someone else, or take the credits back.": {},
-    "It may be claimed already, canceled or past its date. New accounts still get {count} trial credits.": {}
+    "It may be claimed already, canceled or past its date. New accounts still get {count} trial credits.": {},
+    "You'll agree to the [Terms of Use] first. {name} can take the gift back until you claim it. After that, these credits never expire.": {}
   },
   "lists": {
     "Sign up to save your runs": {
@@ -14142,7 +14150,6 @@
     "Someone claims it before you take it back": {},
     "You have {count} purchased credits you can gift. Gifted and trial credits can't be gifted.": {},
     "You earn {count} promotional credits if someone new signs up with your gift and later buys credits. They expire after 12 months.": {},
-    "If the payment behind a gift is refunded or disputed, we cancel the gift. If someone has claimed it, we take the credits from your balance.": {},
     "{credits} are waiting": {},
     "Send the link to someone. In this demo, it opens only in this browser.": {},
     "Claim by": {},
@@ -14159,6 +14166,7 @@
     "Purchased credits": {},
     "Someone just claimed this gift": {},
     "They claimed it before you took it back, so the credits are in their balance now.": {},
-    "Pending": {}
+    "Pending": {},
+    "If the payment behind a gift is refunded or disputed, we cancel the gift. If someone has claimed it, we take the credits from your purchased credits.": {}
   }
 }

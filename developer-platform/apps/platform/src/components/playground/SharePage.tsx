@@ -311,7 +311,10 @@ function Result({
   return (
     <li className="grid content-start gap-3">
       <img
-        alt={t(alt)}
+        alt={t("{model}: {text}", {
+          model: MODELS[request.model].name,
+          text: t(alt),
+        })}
         className="aspect-video w-full rounded-xl object-cover object-[62%_50%]"
         height={height}
         src={src}

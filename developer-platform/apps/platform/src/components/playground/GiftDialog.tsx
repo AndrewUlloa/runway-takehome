@@ -214,7 +214,7 @@ export function GiftDialog({ code, onClose, returnTo }: Props) {
             </p>
             <p>
               {t(
-                "If the payment behind a gift is refunded or disputed, we cancel the gift. If someone has claimed it, we take the credits from your balance.",
+                "If the payment behind a gift is refunded or disputed, we cancel the gift. If someone has claimed it, we take the credits from your purchased credits.",
               )}
             </p>
           </div>
