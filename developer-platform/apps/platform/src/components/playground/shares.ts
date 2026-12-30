@@ -63,7 +63,7 @@ export const RESTORED_CLAIM: Share = {
   ...PRESETS[1].draft,
   request: { ...PRESETS[1].draft.request, promptText: AQUARIUM_PROMPT },
   id: "a5k9d",
-  title: "Aquarium delivery",
+  title: "Aquarium, lot version",
   alt: "A white truck carrying a glass aquarium of coral.",
   showPrompt: false,
   createdAt: 0,

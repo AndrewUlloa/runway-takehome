@@ -32,9 +32,12 @@ const aquarium = {
   request: { ...swap.draft.request, promptText: AQUARIUM_PROMPT },
 };
 
+/** The page in every example of an open copyright claim. */
+export const CLAIMED = page("q4n8t", "Aquarium delivery", 8, aquarium);
+
 const REMOVED: readonly (Page & { why: "policy" | "claim" })[] = [
   { ...page("t8w2p", "Truck test 11", 7), why: "policy" },
-  { ...page("q4n8t", "Aquarium delivery", 8, aquarium), why: "claim" },
+  { ...CLAIMED, why: "claim" },
 ];
 
 const LEFT: readonly Page[] = [

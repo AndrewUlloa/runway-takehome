@@ -13332,12 +13332,6 @@
       "fr": "Lien activé.",
       "pt-br": "Link ativado."
     },
-    "All links turned off.": {
-      "ja": "すべてのリンクをオフにしました。",
-      "ko": "모든 링크를 껐습니다.",
-      "fr": "Tous les liens sont désactivés.",
-      "pt-br": "Todos os links foram desativados."
-    },
     "Turn all off": {
       "ja": "すべてオフにする",
       "ko": "모두 끄기",
@@ -14561,6 +14555,12 @@
       "ko": "{name} 님이 {organization}에서 나가기 전에 껐으므로 꺼진 상태로 유지됩니다. 그 사람이 나갈 때 켜져 있던 링크만 켤 수 있습니다.",
       "fr": "{name} l’a fait avant de quitter {organization} : il reste donc désactivé. Vous pouvez seulement réactiver un lien qui était activé au départ de la personne.",
       "pt-br": "{name} fez isso antes de sair de {organization}, então ele continua desativado. Você só pode reativar um link que estava ativado quando a pessoa saiu."
+    },
+    "Your links are turned off.": {
+      "ja": "自分のリンクをオフにしました。",
+      "ko": "내 링크를 껐습니다.",
+      "fr": "Vos liens sont désactivés.",
+      "pt-br": "Seus links foram desativados."
     }
   },
   "import": {
@@ -30806,12 +30806,6 @@
       "fr": "Nous avons retiré votre page partagée",
       "pt-br": "Removemos sua página compartilhada"
     },
-    "“{title}” broke the Usage Policy on real people without consent. A person made this decision. Your result is still in History.": {
-      "ja": "「{title}」は、同意のない実在の人物に関する利用ポリシーに違反していました。この決定は人が行いました。結果は履歴に残っています。",
-      "ko": "“{title}”은(는) 동의 없는 실제 인물에 관한 사용 정책을 위반했습니다. 이 결정은 사람이 내렸습니다. 결과는 기록에 남아 있습니다.",
-      "fr": "« {title} » a enfreint la Politique d’utilisation sur les personnes réelles sans leur accord. Cette décision a été prise par une personne. Votre résultat reste dans l’historique.",
-      "pt-br": "“{title}” violou a Política de Uso sobre pessoas reais sem consentimento. Uma pessoa tomou esta decisão. Seu resultado continua no Histórico."
-    },
     "Your page is back": {
       "ja": "ページが復元されました",
       "ko": "페이지가 복원되었습니다",
@@ -30979,18 +30973,6 @@
       "ko": "내 페이지: 저작권 침해 신고",
       "fr": "Votre page : réclamation de droits d’auteur",
       "pt-br": "Sua página: reivindicação de direitos autorais"
-    },
-    "Your counter-notice: page is back": {
-      "ja": "自分の反対通知：ページを復元",
-      "ko": "내 반론 통지: 페이지 복원됨",
-      "fr": "Votre contre-notification : page rétablie",
-      "pt-br": "Sua contranotificação: página restaurada"
-    },
-    "Your counter-notice: page stays removed": {
-      "ja": "自分の反対通知：ページは削除のまま",
-      "ko": "내 반론 통지: 페이지 삭제 유지",
-      "fr": "Votre contre-notification : page toujours retirée",
-      "pt-br": "Sua contranotificação: página continua removida"
     },
     "Your report: page removed": {
       "ja": "自分の報告：ページを削除",
@@ -31195,6 +31177,24 @@
       "ko": "접수 내용 보기",
       "fr": "Voir le dossier",
       "pt-br": "Ver protocolo"
+    },
+    "Counter-notice: page is back": {
+      "ja": "反対通知：ページを復元",
+      "ko": "반론 통지: 페이지 복원됨",
+      "fr": "Contre-notification : page rétablie",
+      "pt-br": "Contranotificação: página restaurada"
+    },
+    "Counter-notice: stays removed": {
+      "ja": "反対通知：削除のまま",
+      "ko": "반론 통지: 삭제 유지",
+      "fr": "Contre-notification : toujours retirée",
+      "pt-br": "Contranotificação: continua removida"
+    },
+    "“{title}” broke the Usage Policy on real people without consent. A person made this decision.": {
+      "ja": "「{title}」は、同意のない実在の人物に関する利用ポリシーに違反していました。この決定は人が行いました。",
+      "ko": "“{title}”은(는) 동의 없는 실제 인물에 관한 사용 정책을 위반했습니다. 이 결정은 사람이 내렸습니다.",
+      "fr": "« {title} » a enfreint la Politique d’utilisation sur les personnes réelles sans leur accord. Cette décision a été prise par une personne.",
+      "pt-br": "“{title}” violou a Política de Uso sobre pessoas reais sem consentimento. Uma pessoa tomou esta decisão."
     }
   }
 }
