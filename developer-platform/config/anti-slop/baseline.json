@@ -79,7 +79,6 @@
     {"file":"apps/docs/src/content/sample-language.ts","rule":"no-unknown-parameters","hash":"3507ab591a0b8a9cb29ba129bf3d185bb5f14f021ef1c1e97b06851f6d981efe","count":1},
     {"file":"apps/docs/src/content/sample-language.ts","rule":"require-safety-comment-for-type-assertion","hash":"a237c3221c1f544c9d8e13c6a60db06fbb0600ea7cb80206e5aab49bca8d8a77","count":1},
     {"file":"apps/docs/src/pages/[lang]/search.json.ts","rule":"require-safety-comment-for-type-assertion","hash":"830805a3f75c3c9d51f5f6238caef629a5c4df6425df1e80d4c631cf92c55a19","count":1},
-    {"file":"apps/docs/src/releases/changes.ts","rule":"no-known-value-widening","hash":"87caa01d562b80c0f71e6a3f8b8307c1ca79bf520a86cd0e5c6d0d70d185b97a","count":1},
     {"file":"apps/docs/src/releases/posts.ts","rule":"no-object-parameters","hash":"f7f93c52bdeeb94bbfab38943399530144e09251c23df17a09f27a11111d8d69","count":1},
     {"file":"apps/docs/src/releases/posts.ts","rule":"require-safety-comment-for-type-assertion","hash":"5dfe8a6338058e5aee446ccdba744327e681214282c55ee54fa3348cd4d1b2d6","count":1},
     {"file":"apps/docs/src/releases/posts.ts","rule":"require-safety-comment-for-type-assertion","hash":"5e0f1025747bf2fdd36d84323b3b3f55062721590657bdda6ba316095dd87036","count":1},

@@ -1,11 +1,18 @@
 // Runway's own changelog. runway-changelog.md has its text, word for word, and
-// this file points the links at our pages. Never edit the words here.
+// this file points the links at our pages. Never edit the words here. Runway
+// writes only in English, so the other files are our translations. They have the
+// same entries in the same order.
 
 import { ROUTES } from "@repo/shared/content/links";
+import { LANGS, type Lang, localPath } from "@repo/shared/content/locales";
 import { absolute } from "@repo/shared/content/site";
 import { PRESETS } from "@repo/shared/sim/presets";
 import { Marked } from "marked";
-import source from "./runway-changelog.md?raw";
+import fr from "./runway-changelog.fr.md?raw";
+import ja from "./runway-changelog.ja.md?raw";
+import ko from "./runway-changelog.ko.md?raw";
+import en from "./runway-changelog.md?raw";
+import ptBr from "./runway-changelog.pt-br.md?raw";
 
 export const RUNWAY_CHANGELOG = "https://docs.dev.runwayml.com/changelog/";
 
@@ -64,40 +71,71 @@ const slug = (text: string) =>
 export const plain = (markdown: string) =>
   markdown.replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").replace(/[`*]/g, "");
 
-/** Enough sentences to say what is new. */
-function leadOf(body: string) {
+/** Enough sentences to say what is new. Japanese and Korean say more with fewer
+ * characters. */
+function leadOf(body: string, lang: Lang) {
+  const enough = lang === "ja" || lang === "ko" ? 50 : 70;
   let lead = "";
   for (const sentence of plain(body.split("\n\n")[0]).split(
-    /(?<=[.!?])\s+(?=[A-Z])/,
+    /(?<=[.!?])\s+(?=\p{Lu}|\p{Lo})|(?<=。)/u,
   )) {
-    if (lead.length >= 70) break;
-    lead = `${lead} ${sentence}`.trim();
+    if (lead.length >= enough) break;
+    lead = `${lead}${lang === "ja" ? "" : " "}${sentence}`.trim();
   }
   return lead;
 }
 
-export const ENTRIES: readonly Entry[] = source
-  .split(/^## /m)
-  .slice(1)
-  .map((text) => {
-    const [heading, , line, , ...rest] = text.split("\n");
-    const date = new Date(`${line.split(" · ")[0]} UTC`)
+const partsOf = (source: string) =>
+  source
+    .split(/^## /m)
+    .slice(1)
+    .map((text) => {
+      const [heading, , line, , ...rest] = text.split("\n");
+      return { heading, line, written: rest.join("\n").trim() };
+    });
+
+const ENGLISH = partsOf(en);
+
+/** The English gives each entry its date, address and models, so a link to an
+ * entry works in every language. */
+const entriesOf = (source: string, lang: Lang): readonly Entry[] =>
+  partsOf(source).map(({ heading, written }, index) => {
+    const english = ENGLISH[index];
+    const date = new Date(`${english.line.split(" · ")[0]} UTC`)
       .toISOString()
       .slice(0, 10);
-    const written = rest.join("\n").trim();
-    const models = [...written.matchAll(/\(`([\w.]+)`\)/g)].map(([, id]) => id);
-    const body = written.replace(
-      /\]\(([^)\s]+)\)/g,
-      (_, to) => `](${addressOf(to, models)})`,
+    const models = [...english.written.matchAll(/\(`([\w.]+)`\)/g)].map(
+      ([, id]) => id,
     );
+    const body = written.replace(/\]\(([^)\s]+)\)/g, (_, to) => {
+      const address = addressOf(to, models);
+      return `](${address.startsWith("/") ? localPath(address, lang) : address})`;
+    });
     return {
       date,
       title: plain(heading),
-      id: `${date}-${slug(heading)}`,
+      id: `${date}-${slug(english.heading)}`,
       body,
-      lead: leadOf(body),
+      lead: leadOf(body, lang),
     };
   });
+
+const SOURCES: Record<Lang, string> = { en, ja, ko, fr, "pt-br": ptBr };
+const TRANSLATED = new Map(
+  LANGS.map((lang) => [
+    lang,
+    new Map(entriesOf(SOURCES[lang], lang).map((entry) => [entry.id, entry])),
+  ]),
+);
+
+export const ENTRIES: readonly Entry[] = entriesOf(en, "en");
+
+/** The same entry in another language. */
+export function entryIn({ id }: Entry, lang: Lang): Entry {
+  const entry = TRANSLATED.get(lang)?.get(id);
+  if (!entry) throw new Error(`No ${lang} translation of the change "${id}"`);
+  return entry;
+}
 
 const marked = new Marked();
 export const htmlOf = (markdown: string) =>

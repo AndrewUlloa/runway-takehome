@@ -18,6 +18,7 @@ import { htmlOf, RUNWAY_CHANGELOG } from "../../releases/runway";
 import { CopyPage } from "../docs/CopyPage";
 import Aside from "./Aside.astro";
 import Browse from "./Browse.astro";
+import Credit from "./Credit.astro";
 import Empty from "./Empty.astro";
 import { Subscribe } from "./Subscribe";
 
@@ -35,12 +36,6 @@ const headings = DAYS_OF_CHANGES.map(({ date }) => ({
   id: date,
   label: longDate(date, lang),
 }));
-
-/** Keeps "10-bit" on one line. A browser may break it after the hyphen. */
-const unbroken = (text: string) =>
-  text
-    .split(/(\d+-[a-z]+)/)
-    .map((part, index) => ({ part, joined: index % 2 }));
 
 /** The release post, or the model's page once the site has it. */
 const linkOf = ({ post, model }: Change) =>
@@ -65,7 +60,7 @@ const linkOf = ({ post, model }: Change) =>
               <li data-category={change.category} id={change.runway.id}>
                 <p class="release-meta">{t(change.category)}</p>
                 <h3>{linkOf(change) ? <a href={linkOf(change)}>{change.title}</a> : change.title}</h3>
-                {lang === "en" ? <div class="entry" set:html={htmlOf(change.text)} /> : <p>{unbroken(change.text).map(({ part, joined }) => (joined ? <span class="unbroken">{part}</span> : part))}</p>}
+                <div class="entry" set:html={htmlOf(change.text)} />
               </li>
             ))}
           </ul>
@@ -75,7 +70,7 @@ const linkOf = ({ post, model }: Change) =>
       <button type="button" class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" data-older hidden>
         {t("Show older changes")}
       </button>
-      {lang === "en" && <p class="text-source">Text from <a href={RUNWAY_CHANGELOG}>Runway’s changelog</a>.</p>}
+      <Credit lang={lang} kind="text" href={RUNWAY_CHANGELOG} />
       <Subscribe client:load feed={`${path}/rss.xml`} words={wordsFor(lang, "releases")} />
     </article>
     <Aside lang={lang} headings={headings} href={href} markdown={markdown}>

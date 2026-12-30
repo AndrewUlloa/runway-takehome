@@ -8,14 +8,14 @@ import { type Page, versionsOf } from "@repo/shared/content/page";
 import { longDate, translator } from "@repo/shared/content/translate";
 import { CHANGES, DAYS_OF_CHANGES, wordsOfChange } from "./changes";
 import {
+  examplesOf,
   namesOf,
   POSTS,
   type Post,
   postPath,
   runwayOf,
-  SECTIONS,
 } from "./posts";
-import { RUNWAY_CHANGELOG, withFullLinks } from "./runway";
+import { entryIn, RUNWAY_CHANGELOG, withFullLinks } from "./runway";
 
 /** The languages of the posts, their list and the changelog. */
 export const RELEASE_LANGS: readonly Lang[] = ["en", "ja", "ko", "fr", "pt-br"];
@@ -28,48 +28,37 @@ export const LATEST = CHANGES[0].date;
 
 const colonIn = (lang: Lang) => (lang === "fr" ? "\u00a0:" : ":");
 
-/** Runway's words, then the examples from its guides. */
-function runwayBody(post: Post) {
-  const examples = (post.examples ?? []).map(
+/** Whose words a page has. Runway writes only in English. */
+const creditOf = (lang: Lang, id?: string) => {
+  const t = translator(lang);
+  const source = link(
+    t("Runway’s changelog"),
+    id ? `${RUNWAY_CHANGELOG}#${id}` : RUNWAY_CHANGELOG,
+  );
+  return t(
+    lang === "en"
+      ? "Text from {source}."
+      : "Translated from English. Source: {source}",
+    { source },
+  );
+};
+
+/** Runway's words, or their translation, then the examples from its guides. */
+function postBody(post: Post, lang: Lang) {
+  const t = translator(lang);
+  const examples = examplesOf(post, lang).map(
     ({ title, text, sample }) =>
       `## ${title}\n\n${text}\n\n${fence(sample.fence, sample.code)}`,
   );
   const newer = post.newer
-    ? `Some details here have changed since this was published. [Read the latest update](${post.newer})`
+    ? `${t("Some details here have changed since this was published.")} ${link(t("Read the latest update"), localPath(post.newer, lang))}`
     : [];
-  const source = `Text: [Runway's changelog](${RUNWAY_CHANGELOG}#${runwayOf(post).id})`;
+  const runway = runwayOf(post);
   return withFullLinks(
-    [runwayOf(post).body, ...examples, newer, source].flat().join("\n\n"),
+    [entryIn(runway, lang).body, ...examples, newer, creditOf(lang, runway.id)]
+      .flat()
+      .join("\n\n"),
   );
-}
-
-function postBody(post: Post, lang: Lang) {
-  if (lang === "en") return runwayBody(post);
-  const t = translator(lang);
-  const [changed, limits, affects, todo] = SECTIONS.map(({ label }) =>
-    t(label),
-  );
-  return `
-${t(post.summary)}
-
-## ${changed}
-
-${post.changed.map((text) => t(text)).join("\n\n")}
-${post.sample ? `\n${fence(post.sample.fence, post.sample.code)}\n` : ""}
-## ${limits}
-
-${post.limits.map(({ label, value }) => `- ${t(label)}${colonIn(lang)} ${t(value)}`).join("\n")}
-
-## ${affects}
-
-${t(post.affects)}
-
-## ${todo}
-
-**${t(post.todo.title)}**
-
-${t(post.todo.text)}
-${post.newer ? `\n${t("Some details here have changed since this was published.")} ${link(t("Read the latest update"), localPath(post.newer, lang))}\n` : ""}`;
 }
 
 const postPage = (post: Post): Page[] => {
@@ -144,22 +133,11 @@ const changelogPages = changelogVersions.map(({ lang, path }): Page => {
   const title = t("Changelog");
   const description = t("Every change to the API, newest first.");
   const days = DAYS_OF_CHANGES.map(({ date, changes }) => {
-    if (lang === "en") {
-      const entries = changes.map(
-        ({ category, runway }) =>
-          `### ${runway.title}\n\n${category}\n\n${withFullLinks(runway.body)}`,
-      );
-      return `## ${longDate(date, lang)}\n\n${entries.join("\n\n")}`;
-    }
-    const lines = changes.map((change) => {
-      const { category, post } = change;
+    const entries = changes.map((change) => {
       const { title, text } = wordsOfChange(change, lang);
-      const name = post
-        ? link(title, `${localPath(postPath(post), lang)}.md`)
-        : title;
-      return `- ${t(category)}${colonIn(lang)} ${name}. ${text}`;
+      return `### ${title}\n\n${t(change.category)}\n\n${withFullLinks(text)}`;
     });
-    return `## ${longDate(date, lang)}\n\n${lines.join("\n")}`;
+    return `## ${longDate(date, lang)}\n\n${entries.join("\n\n")}`;
   });
   return {
     path,
@@ -178,7 +156,7 @@ const changelogPages = changelogVersions.map(({ lang, path }): Page => {
       path,
       updated: LATEST,
       related: [localPath(ROUTES.releases, lang)],
-      body: `${description}\n\n${days.join("\n\n")}`,
+      body: `${description}\n\n${days.join("\n\n")}\n\n${creditOf(lang)}`,
     }),
   };
 });
