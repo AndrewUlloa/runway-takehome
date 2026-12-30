@@ -118,7 +118,7 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 
 | Flow or surface | Files checked | 390 | 768 | 1440 | Open findings |
 | --- | --- | --- | --- | --- | --- |
-| DOC-1 to DOC-9 | Round 2, 432 files, dark and light, 30 December 2026 | Pass | Pass | Pass | Second review point 6, date order, small |
+| DOC-1 to DOC-9 | Round 2, 432 files, dark and light, 30 December 2026 | Pass | Pass | Pass | None |
 | KEY-1 | Round 4, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
 | ACC-1, ACC-2, ACC-9, PRJ-1, Home | Round 5, dark and light, 30 December 2026 | Pass | Pass | Pass | None |
 | BIL-1 | Round 4, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
@@ -343,7 +343,7 @@ The docs shell, measured: 16 px corners and a 1 px border. At 1440 and 768 it st
 
 426 files, exported at 02:30 to 02:33, plus the cover and the 11 page overviews. All page types, menus, states, languages, analytics pages and Ask AI screens were viewed, most in one theme at reading size. The other theme was viewed smaller or checked by size only. Every dark and light pair has the same size.
 
-The three findings from 29 December are fixed. Six small points were found. **Points 1 to 5 are fixed**, re-checked the same day in the new exports. Point 6 is open in the drawings: the rule is now month first, and the day-first dates are on almost every screen.
+The three findings from 29 December are fixed. Six small points were found. **All six are fixed**, re-checked the same day in the new exports. English dates put the month first on every changed page viewed, and translated screens are unchanged.
 
 | # | Check | Finding | Expected |
 | --- | --- | --- | --- |
@@ -357,6 +357,8 @@ The three findings from 29 December are fixed. Six small points were found. **Po
 Passes: the rounded shell while scrolling, the fades on the side navigation, the one-row footer from 768 up, the signed-in menus, the expired email link, the video result states and the analytics totals. The page overviews match the artboard list, with one row for each group and no overlaps.
 
 **Later exports, 432 files.** Six new screens for an API key pasted into Ask AI, the two new buttons on the "no answer" screens, and the new Agents line color in light analytics all pass. Every other file is unchanged from the reviewed set, apart from the fixes above.
+
+The exports from 03:02 were compared with that set: 225 files changed, for the dates and the code language menus, and none changed size. The menus list all eleven languages and sit below their button at 768 and 1440, and in the sheet at 390. Nothing is open.
 
 Notes that do not block:
 
