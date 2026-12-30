@@ -322,6 +322,12 @@ Runway uses [Lucide](https://lucide.dev). Its class names appear in both the app
 
 `design-system/icons/` has 133 icons from Lucide 0.563.0, at 16 pixels with the 1.5 stroke measured in Runway's navigation. `manifest.json` separates the 117 we matched to Runway from 16 we added for API work, such as keys, webhooks and receipts. The matching was done by eye against the bundle's names, so treat it as a guide. Use `route` for Model Routers.
 
+Every icon draws a 1 pixel line on screen, whatever its size:
+
+- **At 16 pixels:** keep Lucide's 24 viewBox and the 1.5 stroke, which draws at 1 pixel. Use this size unless there is no room.
+- **At any other size:** in code, set `absoluteStrokeWidth` and `strokeWidth={1}`. Resizing an icon with CSS alone changes its stroke.
+- **Drawn by hand:** the menu button's two bars and the checkbox tick are 1 pixel too.
+
 No icon artwork was copied from Runway.
 
 ## Where we differ from Runway
