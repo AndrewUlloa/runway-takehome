@@ -468,7 +468,7 @@ Asked, not blocking: the top bar says "0 credits" while the panel says "95 trial
 3. Shared links show Sam Ortiz as someone who left Northlight. In the console, Sam is a current Viewer.
 4. On the state boards, text in the newer cards starts 21 px from the edge, and 20 px in the older ones.
 
-**Round 4, 30 December 2026.** These four points are fixed. The new shared comparison, Gifts and account menu pictures pass. `preview-share-comparison` now matches the finished link image. The French and Japanese Compare pictures and the Disconnect button pass too. One small point is open: the darker unplayed video track is on Compare, the shared comparison and `run-complete` at 1440, but not yet on the other result and shared pictures.
+**Round 4, 30 December 2026.** These four points are fixed. The new shared comparison, Gifts and account menu pictures pass. `preview-share-comparison` now matches the finished link image. The French and Japanese Compare pictures and the Disconnect button pass too. The darker unplayed video track was measured on the 46 dark pictures where one was found, and all use the new gray. Nothing is open on the playground drawings.
 
 The ten new link images in `playground/og/`, for a gift and a shared comparison in five languages, pass. The translations were not reviewed.
 
