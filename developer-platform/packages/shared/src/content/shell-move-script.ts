@@ -27,3 +27,9 @@ export const SHELL_MOVE_SCRIPT = `{
       viewTransition.skipTransition();
   });
 }`;
+
+/** Turns the animation on. It sits in the page head, because Chrome can show a
+ * page before it applies this rule from a stylesheet, and then skips the
+ * animation. On phones the panel never changes, so they keep plain page loads. */
+export const SHELL_MOVE_STYLE =
+  "@media (width >= 768px) and (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }";

@@ -1,14 +1,8 @@
 /* Going from a page with a sidebar to one without, or back, the panel moves to
    its new size while the old page leaves and the new one comes in. Each page
    loads by itself, so the browser carries the panel over. The script in
-   content/shell-move-script.ts skips this where the panel stays the same. */
-
-/* On phones the panel never changes, so they keep plain page loads. */
-@media (width >= 768px) and (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-}
+   content/shell-move-script.ts turns this on, and skips it where the panel
+   stays the same. */
 
 /* The header stays itself, so a press on it works during the motion. */
 :root {
