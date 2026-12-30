@@ -5314,12 +5314,6 @@
       "fr": "Connexion…",
       "pt-br": "Entrando…"
     },
-    "Developer": {
-      "ja": "開発者",
-      "ko": "개발자",
-      "fr": "Développeur",
-      "pt-br": "Desenvolvedor"
-    },
     "Your email": {
       "ja": "メールアドレス",
       "ko": "이메일",
@@ -5505,30 +5499,6 @@
       "ko": "문의 번호는 {number}입니다.",
       "fr": "Votre numéro de dossier est {number}.",
       "pt-br": "O número do seu atendimento é {number}."
-    },
-    "Owner": {
-      "ja": "オーナー",
-      "ko": "소유자",
-      "fr": "Propriétaire",
-      "pt-br": "Proprietário"
-    },
-    "Admin": {
-      "ja": "管理者",
-      "ko": "관리자",
-      "fr": "Administrateur",
-      "pt-br": "Administrador"
-    },
-    "Billing admin": {
-      "ja": "請求管理者",
-      "ko": "결제 관리자",
-      "fr": "Administrateur de facturation",
-      "pt-br": "Administrador de cobrança"
-    },
-    "Viewer": {
-      "ja": "閲覧者",
-      "ko": "뷰어",
-      "fr": "Lecteur",
-      "pt-br": "Leitor"
     },
     "Created": {
       "ja": "作成",
@@ -5733,6 +5703,36 @@
       "ko": "아직 아무도 Runway 이용 약관에 동의하지 않아 요청이 실행되지 않습니다. 소유자나 관리자만 동의할 수 있습니다.",
       "fr": "Personne n’a encore accepté les Conditions d’utilisation de Runway, donc les requêtes ne s’exécutent pas. Seul un propriétaire ou un administrateur peut le faire.",
       "pt-br": "Ninguém aceitou os Termos de Uso da Runway ainda, então as requisições não rodam. Só um proprietário ou administrador pode aceitar."
+    },
+    "Owner": {
+      "ja": "オーナー",
+      "ko": "소유자",
+      "fr": "Propriétaire",
+      "pt-br": "Proprietário"
+    },
+    "Admin": {
+      "ja": "管理者",
+      "ko": "관리자",
+      "fr": "Administrateur",
+      "pt-br": "Administrador"
+    },
+    "Developer": {
+      "ja": "開発者",
+      "ko": "개발자",
+      "fr": "Développeur",
+      "pt-br": "Desenvolvedor"
+    },
+    "Billing admin": {
+      "ja": "請求管理者",
+      "ko": "결제 관리자",
+      "fr": "Administrateur de facturation",
+      "pt-br": "Administrador de cobrança"
+    },
+    "Viewer": {
+      "ja": "閲覧者",
+      "ko": "뷰어",
+      "fr": "Lecteur",
+      "pt-br": "Leitor"
     }
   },
   "nav": {
@@ -14643,6 +14643,33 @@
       "ko": "선물 받는 중",
       "fr": "Récupération du cadeau",
       "pt-br": "Resgatando presente"
+    },
+    "{organization} is closed": {
+      "ja": "{organization}は閉鎖されています",
+      "ko": "{organization}이(가) 닫혔습니다",
+      "fr": "{organization} est fermée",
+      "pt-br": "{organization} está encerrada"
+    },
+    "Your account is closed": {
+      "ja": "アカウントは閉鎖されています",
+      "ko": "계정이 닫혔습니다",
+      "fr": "Votre compte est fermé",
+      "pt-br": "Sua conta está encerrada"
+    },
+    "It can't be reopened anymore. Claim this gift with another account.": {},
+    "Reopen it to claim this gift by {date}.": {},
+    "{name} can reopen it. Then you can claim this gift until {date}.": {},
+    "Reopen {organization}": {
+      "ja": "{organization}を再開",
+      "ko": "{organization} 다시 열기",
+      "fr": "Rouvrir {organization}",
+      "pt-br": "Reabrir {organization}"
+    },
+    "Reopen account": {
+      "ja": "アカウントを再開",
+      "ko": "계정 다시 열기",
+      "fr": "Rouvrir le compte",
+      "pt-br": "Reabrir conta"
     }
   },
   "lists": {
@@ -23842,18 +23869,6 @@
       "fr": "Toutes les clés s’arrêtent. Réouverture possible pendant 30 jours.",
       "pt-br": "Todas as chaves param. Você pode reabrir por 30 dias."
     },
-    "Your contract runs until {date}. Priya Nair can tell you what closing means for it": {
-      "ja": "契約は{date}まで続きます。閉鎖した場合の契約の扱いは、Priya Nairに確認できます",
-      "ko": "계약은 {date}까지입니다. 닫으면 계약이 어떻게 되는지는 Priya Nair 님에게 확인하세요",
-      "fr": "Votre contrat court jusqu’au {date}. Priya Nair peut vous dire ce qu’une fermeture implique",
-      "pt-br": "Seu contrato vai até {date}. Priya Nair pode explicar o que o encerramento significa para ele"
-    },
-    "Talk to Priya": {
-      "ja": "Priyaに相談する",
-      "ko": "Priya 님에게 문의",
-      "fr": "Parler à Priya",
-      "pt-br": "Falar com Priya"
-    },
     "Turn off now, and come back if you reopen": {
       "ja": "今すぐオフになり、再開すると元に戻ります",
       "ko": "지금 꺼지며 다시 열면 돌아옵니다",
@@ -23865,6 +23880,18 @@
       "ko": "영수증은 계속 다운로드할 수 있습니다.",
       "fr": "Vous pouvez toujours télécharger les reçus.",
       "pt-br": "Você ainda pode baixar os recibos."
+    },
+    "Your contract runs until {date}. Priya Nair can tell you what closing means for it": {
+      "ja": "契約は{date}まで続きます。閉鎖した場合の契約の扱いは、Priya Nairに確認できます",
+      "ko": "계약은 {date}까지입니다. 닫으면 계약이 어떻게 되는지는 Priya Nair 님에게 확인하세요",
+      "fr": "Votre contrat court jusqu’au {date}. Priya Nair peut vous dire ce qu’une fermeture implique",
+      "pt-br": "Seu contrato vai até {date}. Priya Nair pode explicar o que o encerramento significa para ele"
+    },
+    "Talk to Priya": {
+      "ja": "Priyaに相談する",
+      "ko": "Priya 님에게 문의",
+      "fr": "Parler à Priya",
+      "pt-br": "Falar com Priya"
     }
   },
   "webhooks": {
@@ -26249,6 +26276,1488 @@
       "pt-br": "Vamos adicionar vídeo ao nosso app em março, por isso esperamos mais requisições."
     }
   },
+  "performance": {
+    "A chart needs at least 20 requests, so here is each one.": {
+      "ja": "グラフには20件以上のリクエストが必要なため、1件ずつ表示しています。",
+      "ko": "차트에는 요청이 20개 이상 필요하므로 하나씩 보여 드립니다.",
+      "fr": "Un graphique demande au moins 20 requêtes : voici donc chacune d’elles.",
+      "pt-br": "Um gráfico precisa de pelo menos 20 requisições, então aqui está cada uma."
+    },
+    "A gap is a time with no requests.": {
+      "ja": "途切れているところは、リクエストがなかった時間です。",
+      "ko": "빈 곳은 요청이 없었던 시간입니다.",
+      "fr": "Un vide correspond à un moment sans requête.",
+      "pt-br": "Um espaço vazio é um período sem requisições."
+    },
+    "A key needs 5 requests for a typical time.": {
+      "ja": "標準的な時間を出すには、キーごとに5件のリクエストが必要です。",
+      "ko": "일반적인 시간을 계산하려면 키마다 요청이 5개 필요합니다.",
+      "fr": "Il faut 5 requêtes par clé pour calculer une durée habituelle.",
+      "pt-br": "Uma chave precisa de 5 requisições para ter um tempo típico."
+    },
+    "By key": {
+      "ja": "キー別",
+      "ko": "키별",
+      "fr": "Par clé",
+      "pt-br": "Por chave"
+    },
+    "Choose a longer time, another model or another key.": {
+      "ja": "期間を長くするか、別のモデルまたはキーを選んでください。",
+      "ko": "더 긴 기간, 다른 모델 또는 다른 키를 고르세요.",
+      "fr": "Choisissez une période plus longue, un autre modèle ou une autre clé.",
+      "pt-br": "Escolha um período maior, outro modelo ou outra chave."
+    },
+    "Dashed line: your Tier {tier} limit, {count} at once": {
+      "ja": "破線：ティア{tier}の上限、同時に{count}件",
+      "ko": "점선: 티어 {tier} 한도, 동시에 {count}개",
+      "fr": "Ligne pointillée : votre limite du palier {tier}, {count} à la fois",
+      "pt-br": "Linha tracejada: seu limite do Nível {tier}, {count} por vez"
+    },
+    "Each request": {
+      "ja": "各リクエスト",
+      "ko": "각 요청",
+      "fr": "Chaque requête",
+      "pt-br": "Cada requisição"
+    },
+    "How long its requests take, and why.": {
+      "ja": "リクエストにかかる時間と、その理由。",
+      "ko": "요청에 걸리는 시간과 그 이유입니다.",
+      "fr": "La durée de ses requêtes, et pourquoi.",
+      "pt-br": "Quanto tempo as requisições dela levam e por quê."
+    },
+    "How long requests take, and why.": {
+      "ja": "リクエストにかかる時間と、その理由。",
+      "ko": "요청에 걸리는 시간과 그 이유입니다.",
+      "fr": "La durée des requêtes, et pourquoi.",
+      "pt-br": "Quanto tempo as requisições levam e por quê."
+    },
+    "It's Runway, not your app": {
+      "ja": "原因はアプリではなくRunwayです",
+      "ko": "앱이 아니라 Runway 쪽 문제입니다",
+      "fr": "Cela vient de Runway, pas de votre application",
+      "pt-br": "É a Runway, não seu app"
+    },
+    "Its time shows up here when it finishes.": {
+      "ja": "完了すると、かかった時間がここに表示されます。",
+      "ko": "끝나면 걸린 시간이 여기에 표시됩니다.",
+      "fr": "Sa durée s’affichera ici quand elle sera terminée.",
+      "pt-br": "O tempo dela aparece aqui quando terminar."
+    },
+    "Last 24 hours": {
+      "ja": "過去24時間",
+      "ko": "지난 24시간",
+      "fr": "Dernières 24 heures",
+      "pt-br": "Últimas 24 horas"
+    },
+    "Live": {
+      "ja": "ライブ",
+      "ko": "실시간",
+      "fr": "En direct",
+      "pt-br": "Ao vivo"
+    },
+    "Loading performance": {
+      "ja": "パフォーマンスを読み込んでいます",
+      "ko": "성능을 불러오는 중",
+      "fr": "Chargement des performances",
+      "pt-br": "Carregando desempenho"
+    },
+    "Making": {
+      "ja": "生成",
+      "ko": "만들기",
+      "fr": "Création",
+      "pt-br": "Criação"
+    },
+    "Making the image": {
+      "ja": "画像の生成",
+      "ko": "이미지 만들기",
+      "fr": "Création de l’image",
+      "pt-br": "Criação da imagem"
+    },
+    "Making the video": {
+      "ja": "動画の生成",
+      "ko": "동영상 만들기",
+      "fr": "Création de la vidéo",
+      "pt-br": "Criação do vídeo"
+    },
+    "Most at once": {
+      "ja": "最大同時数",
+      "ko": "최대 동시 실행",
+      "fr": "Maximum simultané",
+      "pt-br": "Máximo simultâneo"
+    },
+    "Most requests running at once": {
+      "ja": "同時に実行されたリクエストの最大数",
+      "ko": "동시에 실행된 최대 요청 수",
+      "fr": "Maximum de requêtes simultanées",
+      "pt-br": "Máximo de requisições simultâneas"
+    },
+    "No finished requests": {
+      "ja": "完了したリクエストなし",
+      "ko": "끝난 요청 없음",
+      "fr": "Aucune requête terminée",
+      "pt-br": "Nenhuma requisição concluída"
+    },
+    "No requests": {
+      "ja": "リクエストなし",
+      "ko": "요청 없음",
+      "fr": "Aucune requête",
+      "pt-br": "Nenhuma requisição"
+    },
+    "No {model} request finished in this time.": {
+      "ja": "この期間に完了した{model}のリクエストはありません。",
+      "ko": "이 기간에 끝난 {model} 요청이 없습니다.",
+      "fr": "Aucune requête {model} ne s’est terminée pendant cette période.",
+      "pt-br": "Nenhuma requisição do {model} terminou neste período."
+    },
+    "Open a key to see more about it.": {
+      "ja": "キーを開くと、詳しく見られます。",
+      "ko": "키를 열면 자세히 볼 수 있습니다.",
+      "fr": "Ouvrez une clé pour en savoir plus.",
+      "pt-br": "Abra uma chave para saber mais sobre ela."
+    },
+    "Pause": {
+      "ja": "一時停止",
+      "ko": "일시 정지",
+      "fr": "Pause",
+      "pt-br": "Pausar"
+    },
+    "Paused at {time}": {
+      "ja": "{time}に一時停止",
+      "ko": "{time}에 일시 중지됨",
+      "fr": "En pause depuis {time}",
+      "pt-br": "Pausado às {time}"
+    },
+    "Performance": {
+      "ja": "パフォーマンス",
+      "ko": "성능",
+      "fr": "Performances",
+      "pt-br": "Desempenho"
+    },
+    "Performance doesn't load": {
+      "ja": "パフォーマンスが読み込めない",
+      "ko": "성능을 불러오지 못함",
+      "fr": "Les performances ne se chargent pas",
+      "pt-br": "O desempenho não carrega"
+    },
+    "Queue": {
+      "ja": "待機列",
+      "ko": "대기열",
+      "fr": "File d’attente",
+      "pt-br": "Fila"
+    },
+    "Refused prompts aren't counted": {
+      "ja": "拒否されたプロンプトは含みません",
+      "ko": "거부된 프롬프트는 세지 않습니다",
+      "fr": "Les prompts refusés ne sont pas comptés",
+      "pt-br": "Prompts recusados não são contados"
+    },
+    "Requests are waiting because you're running {limit} at once": {
+      "ja": "同時に{limit}件を実行しているため、リクエストが待機しています",
+      "ko": "동시에 {limit}개를 실행하고 있어 요청이 기다리고 있습니다",
+      "fr": "Des requêtes attendent, car vous en exécutez {limit} à la fois",
+      "pt-br": "Requisições estão em espera porque você está executando {limit} ao mesmo tempo"
+    },
+    "Requests can also be slow.": {
+      "ja": "リクエストが遅い状態も選べます。",
+      "ko": "요청이 느린 상태도 볼 수 있습니다.",
+      "fr": "Les requêtes peuvent aussi être lentes.",
+      "pt-br": "As requisições também podem ficar lentas."
+    },
+    "Resume": {
+      "ja": "再開",
+      "ko": "다시 시작",
+      "fr": "Reprendre",
+      "pt-br": "Retomar"
+    },
+    "Runway is slow": {
+      "ja": "Runwayが遅い",
+      "ko": "Runway가 느림",
+      "fr": "Runway est lent",
+      "pt-br": "A Runway está lenta"
+    },
+    "Same as last week": {
+      "ja": "先週と同じ",
+      "ko": "지난주와 같음",
+      "fr": "Comme la semaine dernière",
+      "pt-br": "Igual à semana passada"
+    },
+    "Same as the 30 days before": {
+      "ja": "その前の30日間と同じ",
+      "ko": "이전 30일과 같음",
+      "fr": "Comme les 30 jours précédents",
+      "pt-br": "Igual aos 30 dias anteriores"
+    },
+    "Seconds per request": {
+      "ja": "リクエストあたりの秒数",
+      "ko": "요청당 초",
+      "fr": "Secondes par requête",
+      "pt-br": "Segundos por requisição"
+    },
+    "Show the last 24 hours": {
+      "ja": "過去24時間を表示",
+      "ko": "지난 24시간 보기",
+      "fr": "Afficher les dernières 24 heures",
+      "pt-br": "Mostrar as últimas 24 horas"
+    },
+    "Show the last 30 days": {
+      "ja": "過去30日間を表示",
+      "ko": "지난 30일 보기",
+      "fr": "Afficher les 30 derniers jours",
+      "pt-br": "Mostrar os últimos 30 dias"
+    },
+    "Show the last 7 days": {
+      "ja": "過去7日間を表示",
+      "ko": "지난 7일 보기",
+      "fr": "Afficher les 7 derniers jours",
+      "pt-br": "Mostrar os últimos 7 dias"
+    },
+    "Slowest": {
+      "ja": "最長",
+      "ko": "가장 느림",
+      "fr": "La plus lente",
+      "pt-br": "Mais lenta"
+    },
+    "Stopped at {time}": {
+      "ja": "{time}に停止",
+      "ko": "{time}에 멈춤",
+      "fr": "Arrêté à {time}",
+      "pt-br": "Parado às {time}"
+    },
+    "Successful": {
+      "ja": "成功",
+      "ko": "성공",
+      "fr": "Réussies",
+      "pt-br": "Bem-sucedidas"
+    },
+    "These times stopped at {time}.": {
+      "ja": "表示されている時間は{time}時点のものです。",
+      "ko": "이 시간은 {time}에 멈췄습니다.",
+      "fr": "Ces durées se sont arrêtées à {time}.",
+      "pt-br": "Estes tempos pararam às {time}."
+    },
+    "They catch up when you're connected again.": {
+      "ja": "接続が戻ると、最新の内容になります。",
+      "ko": "다시 연결되면 최신 내용으로 바뀝니다.",
+      "fr": "Elles se mettront à jour une fois la connexion rétablie.",
+      "pt-br": "Eles se atualizam quando você se reconectar."
+    },
+    "Time to result": {
+      "ja": "結果が出るまでの時間",
+      "ko": "결과까지 걸린 시간",
+      "fr": "Délai jusqu’au résultat",
+      "pt-br": "Tempo até o resultado"
+    },
+    "Too few": {
+      "ja": "件数不足",
+      "ko": "요청 부족",
+      "fr": "Trop peu",
+      "pt-br": "Poucas"
+    },
+    "Updates once a minute": {
+      "ja": "1分ごとに更新",
+      "ko": "1분마다 업데이트",
+      "fr": "Mis à jour chaque minute",
+      "pt-br": "Atualiza a cada minuto"
+    },
+    "Use the arrow keys to read each time.": {
+      "ja": "矢印キーで、それぞれの時刻の値を確認できます。",
+      "ko": "화살표 키로 각 시점의 값을 읽을 수 있습니다.",
+      "fr": "Utilisez les flèches pour lire chaque moment.",
+      "pt-br": "Use as setas para ler cada momento."
+    },
+    "Usually {time}": {
+      "ja": "通常は{time}",
+      "ko": "보통 {time}",
+      "fr": "D’habitude {time}",
+      "pt-br": "Normalmente {time}"
+    },
+    "View charts": {
+      "ja": "グラフを見る",
+      "ko": "차트 보기",
+      "fr": "Voir les graphiques",
+      "pt-br": "Ver gráficos"
+    },
+    "Waiting in the queue": {
+      "ja": "待機列での待ち時間",
+      "ko": "대기열에서 기다린 시간",
+      "fr": "Attente dans la file",
+      "pt-br": "Espera na fila"
+    },
+    "We couldn't load performance": {
+      "ja": "パフォーマンスを読み込めませんでした",
+      "ko": "성능을 불러오지 못했습니다",
+      "fr": "Impossible de charger les performances",
+      "pt-br": "Não foi possível carregar o desempenho"
+    },
+    "Worked": {
+      "ja": "成功",
+      "ko": "성공",
+      "fr": "Réussies",
+      "pt-br": "Deram certo"
+    },
+    "Yesterday, {time}": {
+      "ja": "昨日、{time}",
+      "ko": "어제, {time}",
+      "fr": "Hier, {time}",
+      "pt-br": "Ontem, {time}"
+    },
+    "Your limit counts all your keys together.": {
+      "ja": "上限は、すべてのキーを合わせて数えます。",
+      "ko": "한도는 모든 키를 합쳐서 셉니다.",
+      "fr": "Votre limite compte toutes vos clés ensemble.",
+      "pt-br": "Seu limite conta todas as suas chaves juntas."
+    },
+    "Your limit counts each model on its own.": {
+      "ja": "上限は、モデルごとに別々に数えます。",
+      "ko": "한도는 모델마다 따로 셉니다.",
+      "fr": "Votre limite compte chaque modèle séparément.",
+      "pt-br": "Seu limite conta cada modelo separadamente."
+    },
+    "Your requests are not affected.": {
+      "ja": "リクエストへの影響はありません。",
+      "ko": "요청에는 영향이 없습니다.",
+      "fr": "Vos requêtes ne sont pas concernées.",
+      "pt-br": "Suas requisições não são afetadas."
+    },
+    "{count} request in the last hour": {
+      "ja": "過去1時間に{count}件のリクエスト",
+      "ko": "지난 1시간 동안 요청 {count}개",
+      "fr": "{count} requête au cours de la dernière heure",
+      "pt-br": "{count} requisição na última hora"
+    },
+    "{count} requests in the last hour": {
+      "ja": "過去1時間に{count}件のリクエスト",
+      "ko": "지난 1시간 동안 요청 {count}개",
+      "fr": "{count} requêtes au cours de la dernière heure",
+      "pt-br": "{count} requisições na última hora"
+    },
+    "{key} sends {model} requests faster than {limit} can run. They will all finish. Spread them out, or raise your limit.": {
+      "ja": "{key}は、同時に実行できる{limit}件より速く{model}のリクエストを送っています。すべて最後まで実行されます。間隔を空けて送るか、上限を引き上げてください。",
+      "ko": "{key} 키가 동시에 실행할 수 있는 {limit}개보다 빠르게 {model} 요청을 보내고 있습니다. 모두 끝까지 실행됩니다. 간격을 두고 보내거나 한도를 올리세요.",
+      "fr": "{key} envoie des requêtes {model} plus vite que {limit} à la fois ne peuvent s’exécuter. Elles iront toutes au bout. Espacez-les, ou augmentez votre limite.",
+      "pt-br": "{key} envia requisições do {model} mais rápido do que {limit} por vez conseguem rodar. Todas vão terminar. Espace os envios ou aumente seu limite."
+    },
+    "{model} has taken about twice as long since {time}. We're working on it. {others} are normal.": {
+      "ja": "{model}は、{time}から通常の約2倍の時間がかかっています。対応を進めています。{others}は通常どおりです。",
+      "ko": "{model}은(는) {time}부터 약 두 배 오래 걸리고 있습니다. 해결하고 있습니다. {others}은(는) 정상입니다.",
+      "fr": "{model} prend environ deux fois plus de temps depuis {time}. Nous y travaillons. Durée normale pour {others}.",
+      "pt-br": "{model} está levando cerca do dobro do tempo desde {time}. Estamos trabalhando nisso. {others} estão normais."
+    },
+    "{model} requests": {
+      "ja": "{model}のリクエスト",
+      "ko": "{model} 요청",
+      "fr": "Requêtes {model}",
+      "pt-br": "Requisições do {model}"
+    },
+    "Half of the requests were faster, half slower.": {
+      "ja": "リクエストの半分はこれより速く、半分は遅く完了しました。",
+      "ko": "요청의 절반은 이보다 빨랐고 절반은 느렸습니다.",
+      "fr": "La moitié des requêtes ont été plus rapides, l’autre moitié plus lentes.",
+      "pt-br": "Metade das requisições foi mais rápida, e metade, mais lenta."
+    }
+  },
+  "models": {
+    "Makes": {
+      "ja": "作れるもの",
+      "ko": "결과물",
+      "fr": "Résultat",
+      "pt-br": "Cria"
+    },
+    "What it does": {
+      "ja": "できること",
+      "ko": "하는 일",
+      "fr": "Ce qu’il fait",
+      "pt-br": "O que faz"
+    },
+    "What it makes": {
+      "ja": "作れるもの",
+      "ko": "만드는 것",
+      "fr": "Ce qu’il crée",
+      "pt-br": "O que ele cria"
+    },
+    "Show more models": {
+      "ja": "モデルをもっと見る",
+      "ko": "모델 더 보기",
+      "fr": "Afficher plus de modèles",
+      "pt-br": "Mostrar mais modelos"
+    },
+    "Did you mean": {
+      "ja": "お探しのモデル：",
+      "ko": "혹시 찾는 모델:",
+      "fr": "Vouliez-vous dire",
+      "pt-br": "Você quis dizer"
+    },
+    "No models match “{query}”": {
+      "ja": "「{query}」に一致するモデルはありません",
+      "ko": "“{query}”와 일치하는 모델이 없습니다",
+      "fr": "Aucun modèle ne correspond à « {query} »",
+      "pt-br": "Nenhum modelo corresponde a “{query}”"
+    },
+    "No models match “{query}” in {kind}": {
+      "ja": "{kind}に「{query}」と一致するモデルはありません",
+      "ko": "{kind}에 “{query}”와 일치하는 모델이 없습니다",
+      "fr": "Aucun modèle ne correspond à « {query} » dans {kind}",
+      "pt-br": "Nenhum modelo corresponde a “{query}” em {kind}"
+    },
+    "You can search by model ID, maker or what it makes.": {
+      "ja": "モデルID、開発元、作れるもので検索できます。",
+      "ko": "모델 ID, 만든 곳, 결과물로 검색할 수 있습니다.",
+      "fr": "Vous pouvez chercher par ID de modèle, par éditeur ou par type de résultat.",
+      "pt-br": "Você pode buscar por ID do modelo, por quem o criou ou pelo que ele cria."
+    },
+    "{shown} of {total} models": {
+      "ja": "{total}モデル中{shown}件",
+      "ko": "모델 {total}개 중 {shown}개",
+      "fr": "{shown} modèles sur {total}",
+      "pt-br": "{shown} de {total} modelos"
+    },
+    "Price": {
+      "ja": "料金",
+      "ko": "가격",
+      "fr": "Prix",
+      "pt-br": "Preço"
+    },
+    "Clear search": {
+      "ja": "検索をクリア",
+      "ko": "검색 지우기",
+      "fr": "Effacer la recherche",
+      "pt-br": "Limpar busca"
+    },
+    "Search models": {
+      "ja": "モデルを検索",
+      "ko": "모델 검색",
+      "fr": "Rechercher un modèle",
+      "pt-br": "Buscar modelos"
+    }
+  },
+  "enterprise": {
+    "We want to pay by invoice, and our IT team needs single sign-on.": {
+      "ja": "請求書で支払いたいと考えています。また、IT部門がシングルサインオンを必要としています。",
+      "ko": "청구서로 결제하고 싶고, IT 팀에 싱글 사인온이 필요합니다.",
+      "fr": "Nous voulons payer sur facture, et notre équipe informatique a besoin de l’authentification unique.",
+      "pt-br": "Queremos pagar por fatura, e nossa equipe de TI precisa de login único."
+    },
+    "Ask about Enterprise": {
+      "ja": "Enterpriseについて問い合わせる",
+      "ko": "Enterprise 문의",
+      "fr": "Se renseigner sur Enterprise",
+      "pt-br": "Perguntar sobre o Enterprise"
+    },
+    "For contracts, invoices, single sign-on and higher limits.": {
+      "ja": "契約、請求書払い、シングルサインオン、上限の引き上げに。",
+      "ko": "계약, 청구서, 싱글 사인온, 더 높은 한도가 필요할 때.",
+      "fr": "Pour les contrats, les factures, l’authentification unique et des limites plus élevées.",
+      "pt-br": "Para contratos, faturas, login único e limites maiores."
+    },
+    "We got your message": {
+      "ja": "メッセージを受け取りました",
+      "ko": "메시지를 받았습니다",
+      "fr": "Nous avons bien reçu votre message",
+      "pt-br": "Recebemos sua mensagem"
+    },
+    "Someone from Runway will reply to {email}.": {
+      "ja": "Runwayの担当者が{email}に返信します。",
+      "ko": "Runway 담당자가 {email}로 답변합니다.",
+      "fr": "Une personne de Runway répondra à {email}.",
+      "pt-br": "Alguém da Runway vai responder para {email}."
+    },
+    "Your keys, credits and limits stay as they are until you sign something.": {
+      "ja": "契約に署名するまで、キー、クレジット、上限はそのままです。",
+      "ko": "서명하기 전까지 키, 크레딧, 한도는 그대로입니다.",
+      "fr": "Vos clés, crédits et limites ne changent pas tant que vous n’avez rien signé.",
+      "pt-br": "Suas chaves, créditos e limites ficam como estão até você assinar algo."
+    },
+    "Back to billing": {
+      "ja": "お支払いに戻る",
+      "ko": "결제로 돌아가기",
+      "fr": "Retour à la facturation",
+      "pt-br": "Voltar para cobrança"
+    },
+    "See what happens next": {
+      "ja": "次の流れを見る",
+      "ko": "다음 단계 보기",
+      "fr": "Voir la suite",
+      "pt-br": "Ver o que acontece depois"
+    },
+    "We couldn't send your message": {
+      "ja": "メッセージを送信できませんでした",
+      "ko": "메시지를 보내지 못했습니다",
+      "fr": "Impossible d’envoyer votre message",
+      "pt-br": "Não foi possível enviar sua mensagem"
+    },
+    "Everything you wrote is still here. Try again in a moment.": {
+      "ja": "入力した内容は残っています。少ししてからもう一度お試しください。",
+      "ko": "작성한 내용은 그대로 있습니다. 잠시 후 다시 시도하세요.",
+      "fr": "Tout ce que vous avez écrit est conservé. Réessayez dans un instant.",
+      "pt-br": "Tudo o que você escreveu continua aqui. Tente de novo daqui a pouco."
+    },
+    "Enter the name of your company.": {
+      "ja": "会社名を入力してください。",
+      "ko": "회사 이름을 입력하세요.",
+      "fr": "Saisissez le nom de votre entreprise.",
+      "pt-br": "Digite o nome da sua empresa."
+    },
+    "Company": {
+      "ja": "会社",
+      "ko": "회사",
+      "fr": "Entreprise",
+      "pt-br": "Empresa"
+    },
+    "You used {count} in the last {days} days.": {
+      "ja": "過去{days}日間に{count}クレジットを使いました。",
+      "ko": "지난 {days}일 동안 {count}크레딧을 사용했습니다.",
+      "fr": "Vous en avez utilisé {count} ces {days} derniers jours.",
+      "pt-br": "Você usou {count} nos últimos {days} dias."
+    },
+    "Credits you expect to use each month": {
+      "ja": "1か月に使う見込みのクレジット",
+      "ko": "매월 사용할 것으로 예상하는 크레딧",
+      "fr": "Crédits que vous pensez utiliser chaque mois",
+      "pt-br": "Créditos que você espera usar por mês"
+    },
+    "Under {count}": {
+      "ja": "{count}未満",
+      "ko": "{count} 미만",
+      "fr": "Moins de {count}",
+      "pt-br": "Menos de {count}"
+    },
+    "Not sure": {
+      "ja": "わからない",
+      "ko": "잘 모름",
+      "fr": "Je ne sais pas",
+      "pt-br": "Não sei"
+    },
+    "Tell us what you need, so the right person can reply.": {
+      "ja": "適切な担当者が返信できるよう、必要なことを入力してください。",
+      "ko": "알맞은 담당자가 답변할 수 있도록 필요한 내용을 알려 주세요.",
+      "fr": "Dites-nous ce dont vous avez besoin, pour que la bonne personne vous réponde.",
+      "pt-br": "Conte do que você precisa, para que a pessoa certa responda."
+    },
+    "Don't paste an API key or a password.": {
+      "ja": "APIキーやパスワードは貼り付けないでください。",
+      "ko": "API 키나 비밀번호를 붙여넣지 마세요.",
+      "fr": "Ne collez ni clé API ni mot de passe.",
+      "pt-br": "Não cole uma chave de API nem uma senha."
+    },
+    "What do you need?": {
+      "ja": "何が必要ですか？",
+      "ko": "무엇이 필요하신가요?",
+      "fr": "De quoi avez-vous besoin ?",
+      "pt-br": "Do que você precisa?"
+    },
+    "Send message": {
+      "ja": "メッセージを送信",
+      "ko": "메시지 보내기",
+      "fr": "Envoyer le message",
+      "pt-br": "Enviar mensagem"
+    },
+    "What happens next": {
+      "ja": "次の流れ",
+      "ko": "다음 단계",
+      "fr": "La suite",
+      "pt-br": "O que acontece depois"
+    },
+    "We talk about what you need": {
+      "ja": "必要なことを相談します",
+      "ko": "필요한 내용을 상의합니다",
+      "fr": "Nous parlons de vos besoins",
+      "pt-br": "Conversamos sobre o que você precisa"
+    },
+    "Someone from Runway replies by email": {
+      "ja": "Runwayの担当者がメールで返信します",
+      "ko": "Runway 담당자가 이메일로 답변합니다",
+      "fr": "Une personne de Runway répond par e-mail",
+      "pt-br": "Alguém da Runway responde por e-mail"
+    },
+    "You can try it first": {
+      "ja": "先に試すことができます",
+      "ko": "먼저 사용해 볼 수 있습니다",
+      "fr": "Vous pouvez d’abord l’essayer",
+      "pt-br": "Você pode testar antes"
+    },
+    "A pilot has its own credits and an end date": {
+      "ja": "パイロットには専用のクレジットと終了日があります",
+      "ko": "파일럿에는 별도의 크레딧과 종료일이 있습니다",
+      "fr": "Un pilote a ses propres crédits et une date de fin",
+      "pt-br": "Um piloto tem créditos próprios e uma data de término"
+    },
+    "Your company signs a contract": {
+      "ja": "会社が契約に署名します",
+      "ko": "회사가 계약에 서명합니다",
+      "fr": "Votre entreprise signe un contrat",
+      "pt-br": "Sua empresa assina um contrato"
+    },
+    "It sets your price, credits and limits": {
+      "ja": "料金、クレジット、上限が決まります",
+      "ko": "가격, 크레딧, 한도가 정해집니다",
+      "fr": "Il fixe votre prix, vos crédits et vos limites",
+      "pt-br": "Ele define seu preço, créditos e limites"
+    },
+    "You set it up here": {
+      "ja": "ここで設定します",
+      "ko": "여기에서 설정합니다",
+      "fr": "Vous configurez tout ici",
+      "pt-br": "Você configura aqui"
+    },
+    "Your projects and keys stay in {organization}": {
+      "ja": "プロジェクトとキーは{organization}に残ります",
+      "ko": "프로젝트와 키는 {organization}에 그대로 있습니다",
+      "fr": "Vos projets et vos clés restent dans {organization}",
+      "pt-br": "Seus projetos e chaves ficam em {organization}"
+    },
+    "Loading your setup": {
+      "ja": "設定を読み込んでいます",
+      "ko": "설정을 불러오는 중",
+      "fr": "Chargement de votre configuration",
+      "pt-br": "Carregando sua configuração"
+    },
+    "A pilot is running": {
+      "ja": "パイロット実施中",
+      "ko": "파일럿 진행 중",
+      "fr": "Un pilote est en cours",
+      "pt-br": "Um piloto está em andamento"
+    },
+    "The pilot ends soon": {
+      "ja": "パイロットがまもなく終了",
+      "ko": "파일럿이 곧 종료됨",
+      "fr": "Le pilote se termine bientôt",
+      "pt-br": "O piloto termina em breve"
+    },
+    "Pilot credits are used up": {
+      "ja": "パイロットのクレジットを使い切った",
+      "ko": "파일럿 크레딧을 모두 사용함",
+      "fr": "Les crédits du pilote sont épuisés",
+      "pt-br": "Os créditos do piloto acabaram"
+    },
+    "The pilot has ended": {
+      "ja": "パイロットが終了した",
+      "ko": "파일럿이 종료됨",
+      "fr": "Le pilote est terminé",
+      "pt-br": "O piloto terminou"
+    },
+    "Waiting for a signature": {
+      "ja": "署名待ち",
+      "ko": "서명 대기 중",
+      "fr": "En attente d’une signature",
+      "pt-br": "Esperando uma assinatura"
+    },
+    "Everyone has signed": {
+      "ja": "全員が署名済み",
+      "ko": "모두 서명함",
+      "fr": "Tout le monde a signé",
+      "pt-br": "Todos assinaram"
+    },
+    "The contract starts": {
+      "ja": "契約が始まる",
+      "ko": "계약이 시작됨",
+      "fr": "Le contrat commence",
+      "pt-br": "O contrato começa"
+    },
+    "Some steps are done": {
+      "ja": "一部の手順が完了",
+      "ko": "일부 단계 완료",
+      "fr": "Certaines étapes sont terminées",
+      "pt-br": "Algumas etapas estão prontas"
+    },
+    "Setup is finished": {
+      "ja": "設定が完了しました",
+      "ko": "설정이 완료되었습니다",
+      "fr": "La configuration est terminée",
+      "pt-br": "A configuração terminou"
+    },
+    "What a developer sees": {
+      "ja": "開発者に見える画面",
+      "ko": "개발자에게 보이는 화면",
+      "fr": "Ce que voit un développeur",
+      "pt-br": "O que um desenvolvedor vê"
+    },
+    "The page can't load": {
+      "ja": "ページを読み込めない",
+      "ko": "페이지를 불러올 수 없음",
+      "fr": "La page ne se charge pas",
+      "pt-br": "A página não carrega"
+    },
+    "Choose a later day to see what happens after you ask.": {
+      "ja": "問い合わせのあとの流れを見るには、後の日を選んでください。",
+      "ko": "문의한 뒤에 어떻게 되는지 보려면 이후 날짜를 선택하세요.",
+      "fr": "Choisissez un jour ultérieur pour voir ce qui suit votre demande.",
+      "pt-br": "Escolha um dia posterior para ver o que acontece depois que você pergunta."
+    },
+    "The contract and prices are made up.": {
+      "ja": "契約と料金は架空のものです。",
+      "ko": "계약과 가격은 가상으로 만든 것입니다.",
+      "fr": "Le contrat et les prix sont fictifs.",
+      "pt-br": "O contrato e os preços são fictícios."
+    },
+    "Set up {organization} Enterprise": {
+      "ja": "{organization} Enterpriseを設定",
+      "ko": "{organization} Enterprise 설정",
+      "fr": "Configurer {organization} Enterprise",
+      "pt-br": "Configurar {organization} Enterprise"
+    },
+    "We couldn't load your setup": {
+      "ja": "設定を読み込めませんでした",
+      "ko": "설정을 불러오지 못했습니다",
+      "fr": "Impossible de charger votre configuration",
+      "pt-br": "Não foi possível carregar sua configuração"
+    },
+    "Your contract and keys are not affected.": {
+      "ja": "契約とキーに影響はありません。",
+      "ko": "계약과 키에는 영향이 없습니다.",
+      "fr": "Votre contrat et vos clés ne sont pas concernés.",
+      "pt-br": "Seu contrato e suas chaves não foram afetados."
+    },
+    "Use purchased credits": {
+      "ja": "購入済みクレジットを使う",
+      "ko": "구매한 크레딧 사용",
+      "fr": "Utiliser les crédits achetés",
+      "pt-br": "Usar créditos comprados"
+    },
+    "{project} uses purchased credits now": {
+      "ja": "{project}は購入済みクレジットを使うようになりました",
+      "ko": "이제 {project} 프로젝트는 구매한 크레딧을 사용합니다",
+      "fr": "{project} utilise désormais les crédits achetés",
+      "pt-br": "{project} agora usa créditos comprados"
+    },
+    "Requests work again, with your usual limits. You have {count} credits.": {
+      "ja": "リクエストが再び使えるようになりました。上限は通常どおりです。{count}クレジットがあります。",
+      "ko": "평소 한도로 요청이 다시 작동합니다. {count}크레딧이 있습니다.",
+      "fr": "Les requêtes fonctionnent à nouveau, avec vos limites habituelles. Vous avez {count} crédits.",
+      "pt-br": "As requisições voltaram a funcionar, com seus limites normais. Você tem {count} créditos."
+    },
+    "New requests stop on {date} unless a contract starts first.": {
+      "ja": "先に契約が始まらない場合、新しいリクエストは{date}に止まります。",
+      "ko": "그 전에 계약이 시작되지 않으면 {date}에 새 요청이 중단됩니다.",
+      "fr": "Les nouvelles requêtes s’arrêteront le {date}, sauf si un contrat commence avant.",
+      "pt-br": "Novas requisições param em {date}, a menos que um contrato comece antes."
+    },
+    "Ask Priya for more": {
+      "ja": "Priyaに追加を依頼",
+      "ko": "Priya 님에게 추가 요청",
+      "fr": "En demander plus à Priya",
+      "pt-br": "Pedir mais a Priya"
+    },
+    "Your pilot ended on {date}": {
+      "ja": "パイロットは{date}に終了しました",
+      "ko": "파일럿이 {date}에 종료되었습니다",
+      "fr": "Votre pilote s’est terminé le {date}",
+      "pt-br": "Seu piloto terminou em {date}"
+    },
+    "Your pilot credits are used up": {
+      "ja": "パイロットのクレジットを使い切りました",
+      "ko": "파일럿 크레딧을 모두 사용했습니다",
+      "fr": "Vos crédits pilotes sont épuisés",
+      "pt-br": "Seus créditos do piloto acabaram"
+    },
+    "Your keys, results and usage are still here.": {
+      "ja": "キー、結果、使用状況は残っています。",
+      "ko": "키, 결과, 사용량은 그대로 있습니다.",
+      "fr": "Vos clés, vos résultats et votre utilisation sont toujours là.",
+      "pt-br": "Suas chaves, resultados e uso continuam aqui."
+    },
+    "Priya can add more until {date}, or you can use purchased credits.": {
+      "ja": "{date}まではPriyaが追加できます。購入済みクレジットを使うこともできます。",
+      "ko": "{date}까지 Priya 님이 추가할 수 있으며, 구매한 크레딧을 사용할 수도 있습니다.",
+      "fr": "Priya peut en ajouter jusqu’au {date}, ou vous pouvez utiliser les crédits achetés.",
+      "pt-br": "Priya pode adicionar mais até {date}, ou você pode usar créditos comprados."
+    },
+    "Your Enterprise pilot": {
+      "ja": "Enterpriseのパイロット",
+      "ko": "Enterprise 파일럿",
+      "fr": "Votre pilote Enterprise",
+      "pt-br": "Seu piloto do Enterprise"
+    },
+    "Try Enterprise with your own app before you sign a contract.": {
+      "ja": "契約に署名する前に、自分のアプリでEnterpriseを試せます。",
+      "ko": "계약에 서명하기 전에 내 앱으로 Enterprise를 사용해 보세요.",
+      "fr": "Essayez Enterprise avec votre propre application avant de signer un contrat.",
+      "pt-br": "Teste o Enterprise com seu próprio app antes de assinar um contrato."
+    },
+    "Pilot credits": {
+      "ja": "パイロットのクレジット",
+      "ko": "파일럿 크레딧",
+      "fr": "Crédits du pilote",
+      "pt-br": "Créditos do piloto"
+    },
+    "{used} of {total}": {
+      "ja": "{used} / {total}",
+      "ko": "{total} 중 {used}",
+      "fr": "{used} sur {total}",
+      "pt-br": "{used} de {total}"
+    },
+    "What was left ended with the pilot.": {
+      "ja": "残っていた分は、パイロットの終了とともになくなりました。",
+      "ko": "남은 크레딧은 파일럿과 함께 종료되었습니다.",
+      "fr": "Le reste a pris fin avec le pilote.",
+      "pt-br": "O que restava acabou junto com o piloto."
+    },
+    "Used up on {date}. Nothing was charged.": {
+      "ja": "{date}に使い切りました。請求は発生していません。",
+      "ko": "{date}에 모두 사용했습니다. 청구된 금액은 없습니다.",
+      "fr": "Épuisés le {date}. Rien n’a été débité.",
+      "pt-br": "Acabaram em {date}. Nada foi cobrado."
+    },
+    "When they run out, requests stop. Nothing is charged.": {
+      "ja": "なくなるとリクエストは止まります。請求は発生しません。",
+      "ko": "다 쓰면 요청이 중단됩니다. 청구되는 금액은 없습니다.",
+      "fr": "Une fois épuisés, les requêtes s’arrêtent. Rien n’est débité.",
+      "pt-br": "Quando acabam, as requisições param. Nada é cobrado."
+    },
+    "Pilot credits you haven't used end on {date}.": {
+      "ja": "使わなかったパイロットのクレジットは{date}に失効します。",
+      "ko": "사용하지 않은 파일럿 크레딧은 {date}에 종료됩니다.",
+      "fr": "Les crédits du pilote non utilisés prennent fin le {date}.",
+      "pt-br": "Os créditos do piloto que você não usar terminam em {date}."
+    },
+    "Pilot": {
+      "ja": "パイロット",
+      "ko": "파일럿",
+      "fr": "Pilote",
+      "pt-br": "Piloto"
+    },
+    "{count} tasks at once for each model": {
+      "ja": "モデルごとに同時に{count}件のタスク",
+      "ko": "모델마다 동시에 작업 {count}개",
+      "fr": "{count} tâches simultanées par modèle",
+      "pt-br": "{count} tarefas ao mesmo tempo por modelo"
+    },
+    "Terms": {
+      "ja": "規約",
+      "ko": "약관",
+      "fr": "Conditions",
+      "pt-br": "Termos"
+    },
+    "Terms of Use until a contract starts. Your content may be used for training": {
+      "ja": "契約が始まるまでは利用規約が適用されます。コンテンツは学習に使われる場合があります",
+      "ko": "계약이 시작될 때까지 이용 약관이 적용됩니다. 콘텐츠가 학습에 사용될 수 있습니다",
+      "fr": "Conditions d’utilisation jusqu’au début d’un contrat. Votre contenu peut servir à l’entraînement",
+      "pt-br": "Termos de Uso até um contrato começar. Seu conteúdo pode ser usado para treinamento"
+    },
+    "Account manager": {
+      "ja": "アカウント担当者",
+      "ko": "계정 담당자",
+      "fr": "Responsable de compte",
+      "pt-br": "Gerente de conta"
+    },
+    "What you can do": {
+      "ja": "できること",
+      "ko": "할 수 있는 일",
+      "fr": "Ce que vous pouvez faire",
+      "pt-br": "O que você pode fazer"
+    },
+    "Before it ends": {
+      "ja": "終了する前に",
+      "ko": "종료되기 전에",
+      "fr": "Avant la fin",
+      "pt-br": "Antes de terminar"
+    },
+    "Start a contract": {
+      "ja": "契約を始める",
+      "ko": "계약 시작하기",
+      "fr": "Commencer un contrat",
+      "pt-br": "Começar um contrato"
+    },
+    "Your project and keys carry over": {
+      "ja": "プロジェクトとキーは引き継がれます",
+      "ko": "프로젝트와 키가 그대로 이어집니다",
+      "fr": "Votre projet et vos clés sont conservés",
+      "pt-br": "Seu projeto e suas chaves continuam"
+    },
+    "Use them": {
+      "ja": "使う",
+      "ko": "사용하기",
+      "fr": "Les utiliser",
+      "pt-br": "Usar"
+    },
+    "Go back to purchased credits": {
+      "ja": "購入済みクレジットに戻す",
+      "ko": "구매한 크레딧으로 돌아가기",
+      "fr": "Revenir aux crédits achetés",
+      "pt-br": "Voltar aos créditos comprados"
+    },
+    "You have {count}. Your usual limits apply again": {
+      "ja": "{count}クレジットがあります。通常の上限に戻ります",
+      "ko": "{count}크레딧이 있습니다. 평소 한도가 다시 적용됩니다",
+      "fr": "Vous en avez {count}. Vos limites habituelles s’appliquent à nouveau",
+      "pt-br": "Você tem {count}. Seus limites normais voltam a valer"
+    },
+    "Set up single sign-on": {
+      "ja": "シングルサインオンを設定",
+      "ko": "싱글 사인온 설정",
+      "fr": "Configurer l’authentification unique",
+      "pt-br": "Configurar login único"
+    },
+    "Set up": {
+      "ja": "設定",
+      "ko": "설정하기",
+      "fr": "Configurer",
+      "pt-br": "Configurar"
+    },
+    "Test single sign-on": {
+      "ja": "シングルサインオンを試す",
+      "ko": "싱글 사인온 테스트",
+      "fr": "Tester l’authentification unique",
+      "pt-br": "Testar login único"
+    },
+    "It works in a pilot too": {
+      "ja": "パイロットでも使えます",
+      "ko": "파일럿에서도 작동합니다",
+      "fr": "Elle fonctionne aussi pendant un pilote",
+      "pt-br": "Também funciona em um piloto"
+    },
+    "Check your usage": {
+      "ja": "使用状況を確認",
+      "ko": "사용량 확인",
+      "fr": "Vérifier votre utilisation",
+      "pt-br": "Conferir seu uso"
+    },
+    "It helps you choose how many credits to commit to": {
+      "ja": "契約するクレジット数を決めるのに役立ちます",
+      "ko": "약정할 크레딧 양을 정하는 데 도움이 됩니다",
+      "fr": "Utile pour choisir le nombre de crédits à engager",
+      "pt-br": "Ajuda a escolher quantos créditos contratar"
+    },
+    "Decide what comes next": {
+      "ja": "次にどうするかを決める",
+      "ko": "다음 단계 정하기",
+      "fr": "Décider de la suite",
+      "pt-br": "Decidir o próximo passo"
+    },
+    "A contract, or purchased credits again": {
+      "ja": "契約するか、購入済みクレジットに戻すか",
+      "ko": "계약, 또는 다시 구매한 크레딧",
+      "fr": "Un contrat, ou de nouveau les crédits achetés",
+      "pt-br": "Um contrato ou créditos comprados de novo"
+    },
+    "Your pilot ends in {count} day": {
+      "ja": "パイロットはあと{count}日で終了します",
+      "ko": "파일럿이 {count}일 뒤 종료됩니다",
+      "fr": "Votre pilote se termine dans {count} jour",
+      "pt-br": "Seu piloto termina em {count} dia"
+    },
+    "Your pilot ends in {count} days": {
+      "ja": "パイロットはあと{count}日で終了します",
+      "ko": "파일럿이 {count}일 뒤 종료됩니다",
+      "fr": "Votre pilote se termine dans {count} jours",
+      "pt-br": "Seu piloto termina em {count} dias"
+    },
+    "Connect single sign-on": {
+      "ja": "シングルサインオンを接続",
+      "ko": "싱글 사인온 연결",
+      "fr": "Connecter l’authentification unique",
+      "pt-br": "Conectar login único"
+    },
+    "So people log in with your company account": {
+      "ja": "メンバーが会社のアカウントでログインできるようにします",
+      "ko": "사람들이 회사 계정으로 로그인하게 합니다",
+      "fr": "Pour que chacun se connecte avec son compte d’entreprise",
+      "pt-br": "Para as pessoas entrarem com a conta da empresa"
+    },
+    "Okta, required for {domain}": {
+      "ja": "Okta、{domain}では必須",
+      "ko": "Okta, {domain} 필수",
+      "fr": "Okta, obligatoire pour {domain}",
+      "pt-br": "Okta, obrigatório para {domain}"
+    },
+    "Add an invoice contact": {
+      "ja": "請求書の連絡先を追加",
+      "ko": "청구서 연락처 추가",
+      "fr": "Ajouter un contact de facturation",
+      "pt-br": "Adicionar um contato de faturas"
+    },
+    "Invoices go to Dana Wells until you do": {
+      "ja": "追加するまで、請求書はDana Wellsに届きます",
+      "ko": "추가할 때까지 청구서는 Dana Wells 님에게 갑니다",
+      "fr": "D’ici là, les factures sont envoyées à Dana Wells",
+      "pt-br": "Até lá, as faturas vão para Dana Wells"
+    },
+    "Invite your team": {
+      "ja": "チームを招待",
+      "ko": "팀 초대",
+      "fr": "Inviter votre équipe",
+      "pt-br": "Convidar sua equipe"
+    },
+    "You're the only person so far": {
+      "ja": "今はあなた1人だけです",
+      "ko": "아직 혼자입니다",
+      "fr": "Pour l’instant, il n’y a que vous",
+      "pt-br": "Por enquanto, só tem você"
+    },
+    "Move your current project": {
+      "ja": "今のプロジェクトを移行",
+      "ko": "현재 프로젝트 옮기기",
+      "fr": "Transférer votre projet actuel",
+      "pt-br": "Mover seu projeto atual"
+    },
+    "{project} still uses purchased credits": {
+      "ja": "{project}はまだ購入済みクレジットを使っています",
+      "ko": "{project} 프로젝트는 아직 구매한 크레딧을 사용합니다",
+      "fr": "{project} utilise encore les crédits achetés",
+      "pt-br": "{project} ainda usa créditos comprados"
+    },
+    "{project} uses contract credits": {
+      "ja": "{project}は契約クレジットを使っています",
+      "ko": "{project} 프로젝트는 계약 크레딧을 사용합니다",
+      "fr": "{project} utilise les crédits du contrat",
+      "pt-br": "{project} usa créditos do contrato"
+    },
+    "Create your first production key": {
+      "ja": "最初の本番用キーを作成",
+      "ko": "첫 프로덕션 키 만들기",
+      "fr": "Créer votre première clé de production",
+      "pt-br": "Criar sua primeira chave de produção"
+    },
+    "It will use contract credits": {
+      "ja": "契約クレジットを使います",
+      "ko": "계약 크레딧을 사용합니다",
+      "fr": "Elle utilisera les crédits du contrat",
+      "pt-br": "Ela vai usar créditos do contrato"
+    },
+    "{key}, used a minute ago": {
+      "ja": "{key}、1分前に使用",
+      "ko": "{key}, 1분 전 사용",
+      "fr": "{key}, utilisée il y a une minute",
+      "pt-br": "{key}, usada há um minuto"
+    },
+    "Invite": {
+      "ja": "招待",
+      "ko": "초대",
+      "fr": "Inviter",
+      "pt-br": "Convidar"
+    },
+    "Review moving {project}": {
+      "ja": "{project}の移行を確認",
+      "ko": "{project} 이전 검토",
+      "fr": "Vérifier le transfert de {project}",
+      "pt-br": "Revisar a mudança de {project}"
+    },
+    "Create key": {
+      "ja": "キーを作成",
+      "ko": "키 만들기",
+      "fr": "Créer la clé",
+      "pt-br": "Criar chave"
+    },
+    "{key} made its first request. This list goes away tomorrow.": {
+      "ja": "{key}で最初のリクエストが実行されました。このリストは明日消えます。",
+      "ko": "{key} 키로 첫 요청을 보냈습니다. 이 목록은 내일 사라집니다.",
+      "fr": "{key} a servi à une première requête. Cette liste disparaîtra demain.",
+      "pt-br": "{key} fez a primeira requisição. Esta lista some amanhã."
+    },
+    "{project} uses contract credits now": {
+      "ja": "{project}は契約クレジットを使うようになりました",
+      "ko": "이제 {project} 프로젝트는 계약 크레딧을 사용합니다",
+      "fr": "{project} utilise désormais les crédits du contrat",
+      "pt-br": "{project} agora usa créditos do contrato"
+    },
+    "Its keys kept working, and nothing changes in your code.": {
+      "ja": "キーは止まることなく使えており、コードの変更も不要です。",
+      "ko": "키는 계속 작동했으며 코드에서 바꿀 것은 없습니다.",
+      "fr": "Ses clés ont continué de fonctionner, et rien ne change dans votre code.",
+      "pt-br": "As chaves continuaram funcionando, e nada muda no seu código."
+    },
+    "Invoice contact added": {
+      "ja": "請求書の連絡先を追加しました",
+      "ko": "청구서 연락처를 추가했습니다",
+      "fr": "Contact de facturation ajouté",
+      "pt-br": "Contato de faturas adicionado"
+    },
+    "{email} gets the next invoice. They don't need a Runway account.": {
+      "ja": "次の請求書は{email}に届きます。Runwayアカウントは必要ありません。",
+      "ko": "다음 청구서는 {email}로 갑니다. Runway 계정이 없어도 됩니다.",
+      "fr": "{email} recevra la prochaine facture, sans avoir besoin d’un compte Runway.",
+      "pt-br": "{email} recebe a próxima fatura. Não é preciso ter uma conta Runway."
+    },
+    "Your contract is active": {
+      "ja": "契約が有効になりました",
+      "ko": "계약이 활성 상태입니다",
+      "fr": "Votre contrat est actif",
+      "pt-br": "Seu contrato está ativo"
+    },
+    "Contract credits and limits are on now.": {
+      "ja": "契約クレジットと契約の上限が適用されています。",
+      "ko": "이제 계약 크레딧과 한도가 적용됩니다.",
+      "fr": "Les crédits et les limites du contrat s’appliquent désormais.",
+      "pt-br": "Os créditos e limites do contrato já estão valendo."
+    },
+    "Open billing": {
+      "ja": "お支払いを開く",
+      "ko": "결제 열기",
+      "fr": "Ouvrir la facturation",
+      "pt-br": "Abrir cobrança"
+    },
+    "Your contract started on {date}.": {
+      "ja": "契約は{date}に始まりました。",
+      "ko": "계약이 {date}에 시작되었습니다.",
+      "fr": "Votre contrat a commencé le {date}.",
+      "pt-br": "Seu contrato começou em {date}."
+    },
+    "{name} is your account manager.": {
+      "ja": "アカウント担当者は{name}です。",
+      "ko": "계정 담당자는 {name} 님입니다.",
+      "fr": "{name} est votre responsable de compte.",
+      "pt-br": "{name} cuida da sua conta."
+    },
+    "Setup": {
+      "ja": "設定",
+      "ko": "설정",
+      "fr": "Configuration",
+      "pt-br": "Configuração"
+    },
+    "{done} of {total} done": {
+      "ja": "{done} / {total} 完了",
+      "ko": "{total}개 중 {done}개 완료",
+      "fr": "{done} sur {total} terminées",
+      "pt-br": "{done} de {total} prontas"
+    },
+    "All done.": {
+      "ja": "すべて完了しました。",
+      "ko": "모두 완료되었습니다.",
+      "fr": "Tout est terminé.",
+      "pt-br": "Tudo pronto."
+    },
+    "Do these in any order.": {
+      "ja": "順番は自由です。",
+      "ko": "순서는 상관없습니다.",
+      "fr": "Dans l’ordre de votre choix.",
+      "pt-br": "Faça em qualquer ordem."
+    },
+    "A contract also changes how an organization is closed.": {
+      "ja": "契約があると、組織を閉鎖する方法も変わります。",
+      "ko": "계약이 있으면 조직을 닫는 방법도 달라집니다.",
+      "fr": "Un contrat change aussi la façon de fermer une organisation.",
+      "pt-br": "Um contrato também muda como uma organização é encerrada."
+    },
+    "See organization settings with a contract": {
+      "ja": "契約がある組織の設定を見る",
+      "ko": "계약이 있는 조직 설정 보기",
+      "fr": "Voir les réglages d’une organisation avec contrat",
+      "pt-br": "Ver configurações de organização com contrato"
+    },
+    "You can do this one": {
+      "ja": "あなたが対応できます",
+      "ko": "직접 할 수 있습니다",
+      "fr": "À votre portée",
+      "pt-br": "Você pode fazer esta"
+    },
+    "For owners and admins": {
+      "ja": "オーナーと管理者向け",
+      "ko": "소유자 및 관리자용",
+      "fr": "Pour les propriétaires et les administrateurs",
+      "pt-br": "Para proprietários e administradores"
+    },
+    "Ask {name}": {
+      "ja": "{name}さんに依頼",
+      "ko": "{name} 님에게 문의",
+      "fr": "Demander à {name}",
+      "pt-br": "Falar com {name}"
+    },
+    "{name} is setting this up": {
+      "ja": "{name}さんが設定しています",
+      "ko": "{name} 님이 설정하고 있습니다",
+      "fr": "{name} s’occupe de la configuration",
+      "pt-br": "{name} está configurando isto"
+    },
+    "Your role is Developer, so the contract and invoices aren't shown to you.": {
+      "ja": "ロールが開発者のため、契約と請求書は表示されません。",
+      "ko": "역할이 개발자이므로 계약과 청구서가 표시되지 않습니다.",
+      "fr": "Votre rôle est Développeur : le contrat et les factures ne vous sont pas présentés.",
+      "pt-br": "Sua função é Desenvolvedor, então o contrato e as faturas não aparecem para você."
+    },
+    "{count} person": {
+      "ja": "{count}人",
+      "ko": "{count}명",
+      "fr": "{count} personne",
+      "pt-br": "{count} pessoa"
+    },
+    "{count} people": {
+      "ja": "{count}人",
+      "ko": "{count}명",
+      "fr": "{count} personnes",
+      "pt-br": "{count} pessoas"
+    },
+    "They get invoices and payment reminders by email. They don't need a Runway account, and they can't log in.": {
+      "ja": "請求書と支払いのリマインドがメールで届きます。Runwayアカウントは不要で、ログインはできません。",
+      "ko": "청구서와 결제 알림을 이메일로 받습니다. Runway 계정이 필요 없으며 로그인할 수 없습니다.",
+      "fr": "Ce contact reçoit les factures et les rappels de paiement par e-mail. Il n’a pas besoin de compte Runway et ne peut pas se connecter.",
+      "pt-br": "O contato recebe faturas e lembretes de pagamento por e-mail. Não precisa de conta Runway e não pode entrar."
+    },
+    "Add contact": {
+      "ja": "連絡先を追加",
+      "ko": "연락처 추가",
+      "fr": "Ajouter le contact",
+      "pt-br": "Adicionar contato"
+    },
+    "The contact wasn't added": {
+      "ja": "連絡先を追加できませんでした",
+      "ko": "연락처를 추가하지 못했습니다",
+      "fr": "Le contact n’a pas été ajouté",
+      "pt-br": "O contato não foi adicionado"
+    },
+    "A shared address works well, so invoices still arrive if someone leaves.": {
+      "ja": "共有のアドレスにすると、担当者が退職しても請求書を受け取れます。",
+      "ko": "공용 주소를 쓰면 누군가 떠나도 청구서를 받을 수 있습니다.",
+      "fr": "Une adresse partagée convient bien : les factures arrivent même si quelqu’un part.",
+      "pt-br": "Um endereço compartilhado funciona bem: as faturas chegam mesmo se alguém sair."
+    },
+    "We print it on every invoice.": {
+      "ja": "すべての請求書に記載されます。",
+      "ko": "모든 청구서에 표시됩니다.",
+      "fr": "Il figure sur chaque facture.",
+      "pt-br": "Ele aparece em todas as faturas."
+    },
+    "Purchase order number (optional)": {
+      "ja": "発注番号（任意）",
+      "ko": "구매 주문 번호(선택 사항)",
+      "fr": "Numéro de bon de commande (facultatif)",
+      "pt-br": "Número do pedido de compra (opcional)"
+    },
+    "These are samples, and you can't type your own here.": {
+      "ja": "これらはサンプルで、ここには自分の情報を入力できません。",
+      "ko": "샘플이므로 여기에 직접 입력할 수 없습니다.",
+      "fr": "Ce sont des exemples, vous ne pouvez pas saisir les vôtres ici.",
+      "pt-br": "São exemplos, e você não pode digitar os seus aqui."
+    },
+    "Move {project} to your contract": {
+      "ja": "{project}を契約に移行",
+      "ko": "{project} 프로젝트를 계약으로 옮기기",
+      "fr": "Transférer {project} vers votre contrat",
+      "pt-br": "Mover {project} para seu contrato"
+    },
+    "This takes a few seconds. Your app keeps running.": {
+      "ja": "数秒で終わります。アプリは止まりません。",
+      "ko": "몇 초면 됩니다. 앱은 계속 작동합니다.",
+      "fr": "Cela prend quelques secondes. Votre application continue de fonctionner.",
+      "pt-br": "Leva alguns segundos. Seu app continua funcionando."
+    },
+    "Moving…": {
+      "ja": "移行しています…",
+      "ko": "옮기는 중…",
+      "fr": "Transfert…",
+      "pt-br": "Movendo…"
+    },
+    "Move project": {
+      "ja": "プロジェクトを移行",
+      "ko": "프로젝트 옮기기",
+      "fr": "Transférer le projet",
+      "pt-br": "Mover projeto"
+    },
+    "We couldn't move the project": {
+      "ja": "プロジェクトを移行できませんでした",
+      "ko": "프로젝트를 옮기지 못했습니다",
+      "fr": "Impossible de transférer le projet",
+      "pt-br": "Não foi possível mover o projeto"
+    },
+    "Nothing changed. {project} still uses purchased credits.": {
+      "ja": "何も変わっていません。{project}はまだ購入済みクレジットを使っています。",
+      "ko": "바뀐 것이 없습니다. {project} 프로젝트는 아직 구매한 크레딧을 사용합니다.",
+      "fr": "Rien n’a changé. {project} utilise encore les crédits achetés.",
+      "pt-br": "Nada mudou. {project} ainda usa créditos comprados."
+    },
+    "All keep working. Nothing changes in your code": {
+      "ja": "すべて引き続き使えます。コードの変更は不要です",
+      "ko": "모두 계속 작동합니다. 코드에서 바꿀 것은 없습니다",
+      "fr": "Toutes continuent de fonctionner. Rien ne change dans votre code",
+      "pt-br": "Todas continuam funcionando. Nada muda no seu código"
+    },
+    "New requests use contract credits": {
+      "ja": "新しいリクエストには契約クレジットを使います",
+      "ko": "새 요청은 계약 크레딧을 사용합니다",
+      "fr": "Les nouvelles requêtes utilisent les crédits du contrat",
+      "pt-br": "Novas requisições usam créditos do contrato"
+    },
+    "{credits} purchased credits": {
+      "ja": "購入済みクレジット{credits}",
+      "ko": "구매한 크레딧 {credits}",
+      "fr": "{credits} crédits achetés",
+      "pt-br": "{credits} créditos comprados"
+    },
+    "Stay in {organization}. Ask Priya how you can use them": {
+      "ja": "{organization}に残ります。使い方はPriyaに確認してください",
+      "ko": "{organization}에 그대로 있습니다. 사용 방법은 Priya 님에게 문의하세요",
+      "fr": "Restent dans {organization}. Demandez à Priya comment les utiliser",
+      "pt-br": "Ficam em {organization}. Pergunte a Priya como usá-los"
+    },
+    "Turns off, so your card isn't charged": {
+      "ja": "オフになるため、カードには請求されません",
+      "ko": "꺼지므로 카드로 결제되지 않습니다",
+      "fr": "Se désactive, votre carte n’est donc pas débitée",
+      "pt-br": "É desativada, então seu cartão não é cobrado"
+    },
+    "Your contract limits apply": {
+      "ja": "契約の上限が適用されます",
+      "ko": "계약 한도가 적용됩니다",
+      "fr": "Les limites de votre contrat s’appliquent",
+      "pt-br": "Valem os limites do seu contrato"
+    },
+    "Training": {
+      "ja": "学習",
+      "ko": "학습",
+      "fr": "Entraînement",
+      "pt-br": "Treinamento"
+    },
+    "New content isn't used for training. Earlier content came under the Terms of Use": {
+      "ja": "新しいコンテンツは学習に使われません。以前のコンテンツには利用規約が適用されていました",
+      "ko": "새 콘텐츠는 학습에 사용되지 않습니다. 이전 콘텐츠에는 이용 약관이 적용되었습니다",
+      "fr": "Le nouveau contenu ne sert pas à l’entraînement. Le contenu antérieur relevait des Conditions d’utilisation",
+      "pt-br": "Conteúdo novo não é usado para treinamento. O conteúdo anterior seguia os Termos de Uso"
+    },
+    "Until then you use purchased credits": {
+      "ja": "それまでは購入済みクレジットを使います",
+      "ko": "그때까지는 구매한 크레딧을 사용합니다",
+      "fr": "D’ici là, vous utilisez les crédits achetés",
+      "pt-br": "Até lá, você usa créditos comprados"
+    },
+    "{organization} Enterprise": {
+      "ja": "{organization} Enterprise",
+      "ko": "{organization} Enterprise",
+      "fr": "{organization} Enterprise",
+      "pt-br": "{organization} Enterprise"
+    },
+    "Everyone has signed. Your contract starts on {date}.": {
+      "ja": "全員が署名しました。契約は{date}に始まります。",
+      "ko": "모두 서명했습니다. 계약은 {date}에 시작됩니다.",
+      "fr": "Tout le monde a signé. Votre contrat commence le {date}.",
+      "pt-br": "Todos assinaram. Seu contrato começa em {date}."
+    },
+    "Your contract is ready. {name} needs to sign it.": {
+      "ja": "契約書の準備ができました。{name}さんの署名が必要です。",
+      "ko": "계약서가 준비되었습니다. {name} 님의 서명이 필요합니다.",
+      "fr": "Votre contrat est prêt. {name} doit le signer.",
+      "pt-br": "Seu contrato está pronto. {name} precisa assiná-lo."
+    },
+    "Progress": {
+      "ja": "進み具合",
+      "ko": "진행 상황",
+      "fr": "Progression",
+      "pt-br": "Andamento"
+    },
+    "The contract wasn't sent again": {
+      "ja": "契約書を再送信できませんでした",
+      "ko": "계약서를 다시 보내지 못했습니다",
+      "fr": "Le contrat n’a pas été renvoyé",
+      "pt-br": "O contrato não foi enviado de novo"
+    },
+    "Sent again": {
+      "ja": "再送信しました",
+      "ko": "다시 보냈습니다",
+      "fr": "Renvoyé",
+      "pt-br": "Enviado de novo"
+    },
+    "Details agreed": {
+      "ja": "内容に合意",
+      "ko": "세부 사항 합의",
+      "fr": "Détails convenus",
+      "pt-br": "Detalhes combinados"
+    },
+    "{date}, by {name} and {other}": {
+      "ja": "{date}、{name}さんと{other}",
+      "ko": "{date}, {name} 님과 {other} 님",
+      "fr": "{date}, par {name} et {other}",
+      "pt-br": "{date}, por {name} e {other}"
+    },
+    "Send the contract to {name} again": {
+      "ja": "契約書を{name}さんに再送信",
+      "ko": "{name} 님에게 계약서 다시 보내기",
+      "fr": "Renvoyer le contrat à {name}",
+      "pt-br": "Enviar o contrato para {name} de novo"
+    },
+    "Send it again": {
+      "ja": "もう一度送る",
+      "ko": "다시 보내기",
+      "fr": "Renvoyer",
+      "pt-br": "Enviar de novo"
+    },
+    "Signed by {name}": {
+      "ja": "{name}の署名",
+      "ko": "{name} 서명",
+      "fr": "Signature de {name}",
+      "pt-br": "Assinatura de {name}"
+    },
+    "{date}, by {name}": {
+      "ja": "{date}、{name}さん",
+      "ko": "{date}, {name} 님",
+      "fr": "{date}, par {name}",
+      "pt-br": "{date}, por {name}"
+    },
+    "Sent to {email} on {date}": {
+      "ja": "{date}に{email}へ送信",
+      "ko": "{date}에 {email}로 보냄",
+      "fr": "Envoyé à {email} le {date}",
+      "pt-br": "Enviado para {email} em {date}"
+    },
+    "After {organization} signs": {
+      "ja": "{organization}の署名後",
+      "ko": "{organization} 서명 후",
+      "fr": "Après la signature de {organization}",
+      "pt-br": "Depois que {organization} assinar"
+    },
+    "Contract starts": {
+      "ja": "契約の開始",
+      "ko": "계약 시작",
+      "fr": "Début du contrat",
+      "pt-br": "Início do contrato"
+    },
+    "{date}, if both sides have signed.": {
+      "ja": "双方が署名していれば{date}。",
+      "ko": "양쪽이 모두 서명했다면 {date}.",
+      "fr": "Le {date}, si les deux parties ont signé.",
+      "pt-br": "{date}, se os dois lados tiverem assinado."
+    },
+    "In {count} day": {
+      "ja": "{count}日後",
+      "ko": "{count}일 후",
+      "fr": "Dans {count} jour",
+      "pt-br": "Em {count} dia"
+    },
+    "In {count} days": {
+      "ja": "{count}日後",
+      "ko": "{count}일 후",
+      "fr": "Dans {count} jours",
+      "pt-br": "Em {count} dias"
+    },
+    "Your contract": {
+      "ja": "契約",
+      "ko": "내 계약",
+      "fr": "Votre contrat",
+      "pt-br": "Seu contrato"
+    },
+    "Contract credits": {
+      "ja": "契約クレジット",
+      "ko": "계약 크레딧",
+      "fr": "Crédits du contrat",
+      "pt-br": "Créditos do contrato"
+    },
+    "Price": {
+      "ja": "料金",
+      "ko": "가격",
+      "fr": "Prix",
+      "pt-br": "Preço"
+    },
+    "{price} a credit": {
+      "ja": "1クレジット{price}",
+      "ko": "크레딧당 {price}",
+      "fr": "{price} par crédit",
+      "pt-br": "{price} por crédito"
+    },
+    "Contract year": {
+      "ja": "契約年度",
+      "ko": "계약 연도",
+      "fr": "Année du contrat",
+      "pt-br": "Ano do contrato"
+    },
+    "Not used for training under your contract": {
+      "ja": "契約により学習には使われません",
+      "ko": "계약에 따라 학습에 사용되지 않음",
+      "fr": "Non utilisé pour l’entraînement selon votre contrat",
+      "pt-br": "Não usado para treinamento, conforme seu contrato"
+    },
+    "Contract owner": {
+      "ja": "契約の責任者",
+      "ko": "계약 담당자",
+      "fr": "Responsable du contrat",
+      "pt-br": "Responsável pelo contrato"
+    }
+  },
   "terms": {
     "Loading the changes": {
       "ja": "変更内容を読み込んでいます",
@@ -27663,386 +29172,6 @@
       "pt-br": "1 hora"
     }
   },
-  "performance": {
-    "A chart needs at least 20 requests, so here is each one.": {
-      "ja": "グラフには20件以上のリクエストが必要なため、1件ずつ表示しています。",
-      "ko": "차트에는 요청이 20개 이상 필요하므로 하나씩 보여 드립니다.",
-      "fr": "Un graphique demande au moins 20 requêtes : voici donc chacune d’elles.",
-      "pt-br": "Um gráfico precisa de pelo menos 20 requisições, então aqui está cada uma."
-    },
-    "A gap is a time with no requests.": {
-      "ja": "途切れているところは、リクエストがなかった時間です。",
-      "ko": "빈 곳은 요청이 없었던 시간입니다.",
-      "fr": "Un vide correspond à un moment sans requête.",
-      "pt-br": "Um espaço vazio é um período sem requisições."
-    },
-    "A key needs 5 requests for a typical time.": {
-      "ja": "標準的な時間を出すには、キーごとに5件のリクエストが必要です。",
-      "ko": "일반적인 시간을 계산하려면 키마다 요청이 5개 필요합니다.",
-      "fr": "Il faut 5 requêtes par clé pour calculer une durée habituelle.",
-      "pt-br": "Uma chave precisa de 5 requisições para ter um tempo típico."
-    },
-    "By key": {
-      "ja": "キー別",
-      "ko": "키별",
-      "fr": "Par clé",
-      "pt-br": "Por chave"
-    },
-    "Choose a longer time, another model or another key.": {
-      "ja": "期間を長くするか、別のモデルまたはキーを選んでください。",
-      "ko": "더 긴 기간, 다른 모델 또는 다른 키를 고르세요.",
-      "fr": "Choisissez une période plus longue, un autre modèle ou une autre clé.",
-      "pt-br": "Escolha um período maior, outro modelo ou outra chave."
-    },
-    "Dashed line: your Tier {tier} limit, {count} at once": {
-      "ja": "破線：ティア{tier}の上限、同時に{count}件",
-      "ko": "점선: 티어 {tier} 한도, 동시에 {count}개",
-      "fr": "Ligne pointillée : votre limite du palier {tier}, {count} à la fois",
-      "pt-br": "Linha tracejada: seu limite do Nível {tier}, {count} por vez"
-    },
-    "Each request": {
-      "ja": "各リクエスト",
-      "ko": "각 요청",
-      "fr": "Chaque requête",
-      "pt-br": "Cada requisição"
-    },
-    "How long its requests take, and why.": {
-      "ja": "リクエストにかかる時間と、その理由。",
-      "ko": "요청에 걸리는 시간과 그 이유입니다.",
-      "fr": "La durée de ses requêtes, et pourquoi.",
-      "pt-br": "Quanto tempo as requisições dela levam e por quê."
-    },
-    "How long requests take, and why.": {
-      "ja": "リクエストにかかる時間と、その理由。",
-      "ko": "요청에 걸리는 시간과 그 이유입니다.",
-      "fr": "La durée des requêtes, et pourquoi.",
-      "pt-br": "Quanto tempo as requisições levam e por quê."
-    },
-    "It's Runway, not your app": {
-      "ja": "原因はアプリではなくRunwayです",
-      "ko": "앱이 아니라 Runway 쪽 문제입니다",
-      "fr": "Cela vient de Runway, pas de votre application",
-      "pt-br": "É a Runway, não seu app"
-    },
-    "Its time shows up here when it finishes.": {
-      "ja": "完了すると、かかった時間がここに表示されます。",
-      "ko": "끝나면 걸린 시간이 여기에 표시됩니다.",
-      "fr": "Sa durée s’affichera ici quand elle sera terminée.",
-      "pt-br": "O tempo dela aparece aqui quando terminar."
-    },
-    "Last 24 hours": {
-      "ja": "過去24時間",
-      "ko": "지난 24시간",
-      "fr": "Dernières 24 heures",
-      "pt-br": "Últimas 24 horas"
-    },
-    "Live": {
-      "ja": "ライブ",
-      "ko": "실시간",
-      "fr": "En direct",
-      "pt-br": "Ao vivo"
-    },
-    "Loading performance": {
-      "ja": "パフォーマンスを読み込んでいます",
-      "ko": "성능을 불러오는 중",
-      "fr": "Chargement des performances",
-      "pt-br": "Carregando desempenho"
-    },
-    "Making": {
-      "ja": "生成",
-      "ko": "만들기",
-      "fr": "Création",
-      "pt-br": "Criação"
-    },
-    "Making the image": {
-      "ja": "画像の生成",
-      "ko": "이미지 만들기",
-      "fr": "Création de l’image",
-      "pt-br": "Criação da imagem"
-    },
-    "Making the video": {
-      "ja": "動画の生成",
-      "ko": "동영상 만들기",
-      "fr": "Création de la vidéo",
-      "pt-br": "Criação do vídeo"
-    },
-    "Most at once": {
-      "ja": "最大同時数",
-      "ko": "최대 동시 실행",
-      "fr": "Maximum simultané",
-      "pt-br": "Máximo simultâneo"
-    },
-    "Most requests running at once": {
-      "ja": "同時に実行されたリクエストの最大数",
-      "ko": "동시에 실행된 최대 요청 수",
-      "fr": "Maximum de requêtes simultanées",
-      "pt-br": "Máximo de requisições simultâneas"
-    },
-    "No finished requests": {
-      "ja": "完了したリクエストなし",
-      "ko": "끝난 요청 없음",
-      "fr": "Aucune requête terminée",
-      "pt-br": "Nenhuma requisição concluída"
-    },
-    "No requests": {
-      "ja": "リクエストなし",
-      "ko": "요청 없음",
-      "fr": "Aucune requête",
-      "pt-br": "Nenhuma requisição"
-    },
-    "No {model} request finished in this time.": {
-      "ja": "この期間に完了した{model}のリクエストはありません。",
-      "ko": "이 기간에 끝난 {model} 요청이 없습니다.",
-      "fr": "Aucune requête {model} ne s’est terminée pendant cette période.",
-      "pt-br": "Nenhuma requisição do {model} terminou neste período."
-    },
-    "Open a key to see more about it.": {
-      "ja": "キーを開くと、詳しく見られます。",
-      "ko": "키를 열면 자세히 볼 수 있습니다.",
-      "fr": "Ouvrez une clé pour en savoir plus.",
-      "pt-br": "Abra uma chave para saber mais sobre ela."
-    },
-    "Pause": {
-      "ja": "一時停止",
-      "ko": "일시 정지",
-      "fr": "Pause",
-      "pt-br": "Pausar"
-    },
-    "Paused at {time}": {
-      "ja": "{time}に一時停止",
-      "ko": "{time}에 일시 중지됨",
-      "fr": "En pause depuis {time}",
-      "pt-br": "Pausado às {time}"
-    },
-    "Performance": {
-      "ja": "パフォーマンス",
-      "ko": "성능",
-      "fr": "Performances",
-      "pt-br": "Desempenho"
-    },
-    "Performance doesn't load": {
-      "ja": "パフォーマンスが読み込めない",
-      "ko": "성능을 불러오지 못함",
-      "fr": "Les performances ne se chargent pas",
-      "pt-br": "O desempenho não carrega"
-    },
-    "Queue": {
-      "ja": "待機列",
-      "ko": "대기열",
-      "fr": "File d’attente",
-      "pt-br": "Fila"
-    },
-    "Refused prompts aren't counted": {
-      "ja": "拒否されたプロンプトは含みません",
-      "ko": "거부된 프롬프트는 세지 않습니다",
-      "fr": "Les prompts refusés ne sont pas comptés",
-      "pt-br": "Prompts recusados não são contados"
-    },
-    "Requests are waiting because you're running {limit} at once": {
-      "ja": "同時に{limit}件を実行しているため、リクエストが待機しています",
-      "ko": "동시에 {limit}개를 실행하고 있어 요청이 기다리고 있습니다",
-      "fr": "Des requêtes attendent, car vous en exécutez {limit} à la fois",
-      "pt-br": "Requisições estão em espera porque você está executando {limit} ao mesmo tempo"
-    },
-    "Requests can also be slow.": {
-      "ja": "リクエストが遅い状態も選べます。",
-      "ko": "요청이 느린 상태도 볼 수 있습니다.",
-      "fr": "Les requêtes peuvent aussi être lentes.",
-      "pt-br": "As requisições também podem ficar lentas."
-    },
-    "Resume": {
-      "ja": "再開",
-      "ko": "다시 시작",
-      "fr": "Reprendre",
-      "pt-br": "Retomar"
-    },
-    "Runway is slow": {
-      "ja": "Runwayが遅い",
-      "ko": "Runway가 느림",
-      "fr": "Runway est lent",
-      "pt-br": "A Runway está lenta"
-    },
-    "Same as last week": {
-      "ja": "先週と同じ",
-      "ko": "지난주와 같음",
-      "fr": "Comme la semaine dernière",
-      "pt-br": "Igual à semana passada"
-    },
-    "Same as the 30 days before": {
-      "ja": "その前の30日間と同じ",
-      "ko": "이전 30일과 같음",
-      "fr": "Comme les 30 jours précédents",
-      "pt-br": "Igual aos 30 dias anteriores"
-    },
-    "Seconds per request": {
-      "ja": "リクエストあたりの秒数",
-      "ko": "요청당 초",
-      "fr": "Secondes par requête",
-      "pt-br": "Segundos por requisição"
-    },
-    "Show the last 24 hours": {
-      "ja": "過去24時間を表示",
-      "ko": "지난 24시간 보기",
-      "fr": "Afficher les dernières 24 heures",
-      "pt-br": "Mostrar as últimas 24 horas"
-    },
-    "Show the last 30 days": {
-      "ja": "過去30日間を表示",
-      "ko": "지난 30일 보기",
-      "fr": "Afficher les 30 derniers jours",
-      "pt-br": "Mostrar os últimos 30 dias"
-    },
-    "Show the last 7 days": {
-      "ja": "過去7日間を表示",
-      "ko": "지난 7일 보기",
-      "fr": "Afficher les 7 derniers jours",
-      "pt-br": "Mostrar os últimos 7 dias"
-    },
-    "Slowest": {
-      "ja": "最長",
-      "ko": "가장 느림",
-      "fr": "La plus lente",
-      "pt-br": "Mais lenta"
-    },
-    "Stopped at {time}": {
-      "ja": "{time}に停止",
-      "ko": "{time}에 멈춤",
-      "fr": "Arrêté à {time}",
-      "pt-br": "Parado às {time}"
-    },
-    "Successful": {
-      "ja": "成功",
-      "ko": "성공",
-      "fr": "Réussies",
-      "pt-br": "Bem-sucedidas"
-    },
-    "These times stopped at {time}.": {
-      "ja": "表示されている時間は{time}時点のものです。",
-      "ko": "이 시간은 {time}에 멈췄습니다.",
-      "fr": "Ces durées se sont arrêtées à {time}.",
-      "pt-br": "Estes tempos pararam às {time}."
-    },
-    "They catch up when you're connected again.": {
-      "ja": "接続が戻ると、最新の内容になります。",
-      "ko": "다시 연결되면 최신 내용으로 바뀝니다.",
-      "fr": "Elles se mettront à jour une fois la connexion rétablie.",
-      "pt-br": "Eles se atualizam quando você se reconectar."
-    },
-    "Time to result": {
-      "ja": "結果が出るまでの時間",
-      "ko": "결과까지 걸린 시간",
-      "fr": "Délai jusqu’au résultat",
-      "pt-br": "Tempo até o resultado"
-    },
-    "Too few": {
-      "ja": "件数不足",
-      "ko": "요청 부족",
-      "fr": "Trop peu",
-      "pt-br": "Poucas"
-    },
-    "Updates once a minute": {
-      "ja": "1分ごとに更新",
-      "ko": "1분마다 업데이트",
-      "fr": "Mis à jour chaque minute",
-      "pt-br": "Atualiza a cada minuto"
-    },
-    "Use the arrow keys to read each time.": {
-      "ja": "矢印キーで、それぞれの時刻の値を確認できます。",
-      "ko": "화살표 키로 각 시점의 값을 읽을 수 있습니다.",
-      "fr": "Utilisez les flèches pour lire chaque moment.",
-      "pt-br": "Use as setas para ler cada momento."
-    },
-    "Usually {time}": {
-      "ja": "通常は{time}",
-      "ko": "보통 {time}",
-      "fr": "D’habitude {time}",
-      "pt-br": "Normalmente {time}"
-    },
-    "View charts": {
-      "ja": "グラフを見る",
-      "ko": "차트 보기",
-      "fr": "Voir les graphiques",
-      "pt-br": "Ver gráficos"
-    },
-    "Waiting in the queue": {
-      "ja": "待機列での待ち時間",
-      "ko": "대기열에서 기다린 시간",
-      "fr": "Attente dans la file",
-      "pt-br": "Espera na fila"
-    },
-    "We couldn't load performance": {
-      "ja": "パフォーマンスを読み込めませんでした",
-      "ko": "성능을 불러오지 못했습니다",
-      "fr": "Impossible de charger les performances",
-      "pt-br": "Não foi possível carregar o desempenho"
-    },
-    "Worked": {
-      "ja": "成功",
-      "ko": "성공",
-      "fr": "Réussies",
-      "pt-br": "Deram certo"
-    },
-    "Yesterday, {time}": {
-      "ja": "昨日、{time}",
-      "ko": "어제, {time}",
-      "fr": "Hier, {time}",
-      "pt-br": "Ontem, {time}"
-    },
-    "Your limit counts all your keys together.": {
-      "ja": "上限は、すべてのキーを合わせて数えます。",
-      "ko": "한도는 모든 키를 합쳐서 셉니다.",
-      "fr": "Votre limite compte toutes vos clés ensemble.",
-      "pt-br": "Seu limite conta todas as suas chaves juntas."
-    },
-    "Your limit counts each model on its own.": {
-      "ja": "上限は、モデルごとに別々に数えます。",
-      "ko": "한도는 모델마다 따로 셉니다.",
-      "fr": "Votre limite compte chaque modèle séparément.",
-      "pt-br": "Seu limite conta cada modelo separadamente."
-    },
-    "Your requests are not affected.": {
-      "ja": "リクエストへの影響はありません。",
-      "ko": "요청에는 영향이 없습니다.",
-      "fr": "Vos requêtes ne sont pas concernées.",
-      "pt-br": "Suas requisições não são afetadas."
-    },
-    "{count} request in the last hour": {
-      "ja": "過去1時間に{count}件のリクエスト",
-      "ko": "지난 1시간 동안 요청 {count}개",
-      "fr": "{count} requête au cours de la dernière heure",
-      "pt-br": "{count} requisição na última hora"
-    },
-    "{count} requests in the last hour": {
-      "ja": "過去1時間に{count}件のリクエスト",
-      "ko": "지난 1시간 동안 요청 {count}개",
-      "fr": "{count} requêtes au cours de la dernière heure",
-      "pt-br": "{count} requisições na última hora"
-    },
-    "{key} sends {model} requests faster than {limit} can run. They will all finish. Spread them out, or raise your limit.": {
-      "ja": "{key}は、同時に実行できる{limit}件より速く{model}のリクエストを送っています。すべて最後まで実行されます。間隔を空けて送るか、上限を引き上げてください。",
-      "ko": "{key} 키가 동시에 실행할 수 있는 {limit}개보다 빠르게 {model} 요청을 보내고 있습니다. 모두 끝까지 실행됩니다. 간격을 두고 보내거나 한도를 올리세요.",
-      "fr": "{key} envoie des requêtes {model} plus vite que {limit} à la fois ne peuvent s’exécuter. Elles iront toutes au bout. Espacez-les, ou augmentez votre limite.",
-      "pt-br": "{key} envia requisições do {model} mais rápido do que {limit} por vez conseguem rodar. Todas vão terminar. Espace os envios ou aumente seu limite."
-    },
-    "{model} has taken about twice as long since {time}. We're working on it. {others} are normal.": {
-      "ja": "{model}は、{time}から通常の約2倍の時間がかかっています。対応を進めています。{others}は通常どおりです。",
-      "ko": "{model}은(는) {time}부터 약 두 배 오래 걸리고 있습니다. 해결하고 있습니다. {others}은(는) 정상입니다.",
-      "fr": "{model} prend environ deux fois plus de temps depuis {time}. Nous y travaillons. Durée normale pour {others}.",
-      "pt-br": "{model} está levando cerca do dobro do tempo desde {time}. Estamos trabalhando nisso. {others} estão normais."
-    },
-    "{model} requests": {
-      "ja": "{model}のリクエスト",
-      "ko": "{model} 요청",
-      "fr": "Requêtes {model}",
-      "pt-br": "Requisições do {model}"
-    },
-    "Half of the requests were faster, half slower.": {
-      "ja": "リクエストの半分はこれより速く、半分は遅く完了しました。",
-      "ko": "요청의 절반은 이보다 빨랐고 절반은 느렸습니다.",
-      "fr": "La moitié des requêtes ont été plus rapides, l’autre moitié plus lentes.",
-      "pt-br": "Metade das requisições foi mais rápida, e metade, mais lenta."
-    }
-  },
   "exports": {
     "Turn on": {
       "ja": "オンにする",
@@ -28682,1108 +29811,6 @@
     },
     "Turning off…": {},
     "Monthly exports weren't turned off": {}
-  },
-  "enterprise": {
-    "We want to pay by invoice, and our IT team needs single sign-on.": {
-      "ja": "請求書で支払いたいと考えています。また、IT部門がシングルサインオンを必要としています。",
-      "ko": "청구서로 결제하고 싶고, IT 팀에 싱글 사인온이 필요합니다.",
-      "fr": "Nous voulons payer sur facture, et notre équipe informatique a besoin de l’authentification unique.",
-      "pt-br": "Queremos pagar por fatura, e nossa equipe de TI precisa de login único."
-    },
-    "Ask about Enterprise": {
-      "ja": "Enterpriseについて問い合わせる",
-      "ko": "Enterprise 문의",
-      "fr": "Se renseigner sur Enterprise",
-      "pt-br": "Perguntar sobre o Enterprise"
-    },
-    "For contracts, invoices, single sign-on and higher limits.": {
-      "ja": "契約、請求書払い、シングルサインオン、上限の引き上げに。",
-      "ko": "계약, 청구서, 싱글 사인온, 더 높은 한도가 필요할 때.",
-      "fr": "Pour les contrats, les factures, l’authentification unique et des limites plus élevées.",
-      "pt-br": "Para contratos, faturas, login único e limites maiores."
-    },
-    "We got your message": {
-      "ja": "メッセージを受け取りました",
-      "ko": "메시지를 받았습니다",
-      "fr": "Nous avons bien reçu votre message",
-      "pt-br": "Recebemos sua mensagem"
-    },
-    "Someone from Runway will reply to {email}.": {
-      "ja": "Runwayの担当者が{email}に返信します。",
-      "ko": "Runway 담당자가 {email}로 답변합니다.",
-      "fr": "Une personne de Runway répondra à {email}.",
-      "pt-br": "Alguém da Runway vai responder para {email}."
-    },
-    "Your keys, credits and limits stay as they are until you sign something.": {
-      "ja": "契約に署名するまで、キー、クレジット、上限はそのままです。",
-      "ko": "서명하기 전까지 키, 크레딧, 한도는 그대로입니다.",
-      "fr": "Vos clés, crédits et limites ne changent pas tant que vous n’avez rien signé.",
-      "pt-br": "Suas chaves, créditos e limites ficam como estão até você assinar algo."
-    },
-    "Back to billing": {
-      "ja": "お支払いに戻る",
-      "ko": "결제로 돌아가기",
-      "fr": "Retour à la facturation",
-      "pt-br": "Voltar para cobrança"
-    },
-    "See what happens next": {
-      "ja": "次の流れを見る",
-      "ko": "다음 단계 보기",
-      "fr": "Voir la suite",
-      "pt-br": "Ver o que acontece depois"
-    },
-    "We couldn't send your message": {
-      "ja": "メッセージを送信できませんでした",
-      "ko": "메시지를 보내지 못했습니다",
-      "fr": "Impossible d’envoyer votre message",
-      "pt-br": "Não foi possível enviar sua mensagem"
-    },
-    "Everything you wrote is still here. Try again in a moment.": {
-      "ja": "入力した内容は残っています。少ししてからもう一度お試しください。",
-      "ko": "작성한 내용은 그대로 있습니다. 잠시 후 다시 시도하세요.",
-      "fr": "Tout ce que vous avez écrit est conservé. Réessayez dans un instant.",
-      "pt-br": "Tudo o que você escreveu continua aqui. Tente de novo daqui a pouco."
-    },
-    "Enter the name of your company.": {
-      "ja": "会社名を入力してください。",
-      "ko": "회사 이름을 입력하세요.",
-      "fr": "Saisissez le nom de votre entreprise.",
-      "pt-br": "Digite o nome da sua empresa."
-    },
-    "Company": {
-      "ja": "会社",
-      "ko": "회사",
-      "fr": "Entreprise",
-      "pt-br": "Empresa"
-    },
-    "You used {count} in the last {days} days.": {
-      "ja": "過去{days}日間に{count}クレジットを使いました。",
-      "ko": "지난 {days}일 동안 {count}크레딧을 사용했습니다.",
-      "fr": "Vous en avez utilisé {count} ces {days} derniers jours.",
-      "pt-br": "Você usou {count} nos últimos {days} dias."
-    },
-    "Credits you expect to use each month": {
-      "ja": "1か月に使う見込みのクレジット",
-      "ko": "매월 사용할 것으로 예상하는 크레딧",
-      "fr": "Crédits que vous pensez utiliser chaque mois",
-      "pt-br": "Créditos que você espera usar por mês"
-    },
-    "Under {count}": {
-      "ja": "{count}未満",
-      "ko": "{count} 미만",
-      "fr": "Moins de {count}",
-      "pt-br": "Menos de {count}"
-    },
-    "Not sure": {
-      "ja": "わからない",
-      "ko": "잘 모름",
-      "fr": "Je ne sais pas",
-      "pt-br": "Não sei"
-    },
-    "Tell us what you need, so the right person can reply.": {
-      "ja": "適切な担当者が返信できるよう、必要なことを入力してください。",
-      "ko": "알맞은 담당자가 답변할 수 있도록 필요한 내용을 알려 주세요.",
-      "fr": "Dites-nous ce dont vous avez besoin, pour que la bonne personne vous réponde.",
-      "pt-br": "Conte do que você precisa, para que a pessoa certa responda."
-    },
-    "Don't paste an API key or a password.": {
-      "ja": "APIキーやパスワードは貼り付けないでください。",
-      "ko": "API 키나 비밀번호를 붙여넣지 마세요.",
-      "fr": "Ne collez ni clé API ni mot de passe.",
-      "pt-br": "Não cole uma chave de API nem uma senha."
-    },
-    "What do you need?": {
-      "ja": "何が必要ですか？",
-      "ko": "무엇이 필요하신가요?",
-      "fr": "De quoi avez-vous besoin ?",
-      "pt-br": "Do que você precisa?"
-    },
-    "Send message": {
-      "ja": "メッセージを送信",
-      "ko": "메시지 보내기",
-      "fr": "Envoyer le message",
-      "pt-br": "Enviar mensagem"
-    },
-    "What happens next": {
-      "ja": "次の流れ",
-      "ko": "다음 단계",
-      "fr": "La suite",
-      "pt-br": "O que acontece depois"
-    },
-    "We talk about what you need": {
-      "ja": "必要なことを相談します",
-      "ko": "필요한 내용을 상의합니다",
-      "fr": "Nous parlons de vos besoins",
-      "pt-br": "Conversamos sobre o que você precisa"
-    },
-    "Someone from Runway replies by email": {
-      "ja": "Runwayの担当者がメールで返信します",
-      "ko": "Runway 담당자가 이메일로 답변합니다",
-      "fr": "Une personne de Runway répond par e-mail",
-      "pt-br": "Alguém da Runway responde por e-mail"
-    },
-    "You can try it first": {
-      "ja": "先に試すことができます",
-      "ko": "먼저 사용해 볼 수 있습니다",
-      "fr": "Vous pouvez d’abord l’essayer",
-      "pt-br": "Você pode testar antes"
-    },
-    "A pilot has its own credits and an end date": {
-      "ja": "パイロットには専用のクレジットと終了日があります",
-      "ko": "파일럿에는 별도의 크레딧과 종료일이 있습니다",
-      "fr": "Un pilote a ses propres crédits et une date de fin",
-      "pt-br": "Um piloto tem créditos próprios e uma data de término"
-    },
-    "Your company signs a contract": {
-      "ja": "会社が契約に署名します",
-      "ko": "회사가 계약에 서명합니다",
-      "fr": "Votre entreprise signe un contrat",
-      "pt-br": "Sua empresa assina um contrato"
-    },
-    "It sets your price, credits and limits": {
-      "ja": "料金、クレジット、上限が決まります",
-      "ko": "가격, 크레딧, 한도가 정해집니다",
-      "fr": "Il fixe votre prix, vos crédits et vos limites",
-      "pt-br": "Ele define seu preço, créditos e limites"
-    },
-    "You set it up here": {
-      "ja": "ここで設定します",
-      "ko": "여기에서 설정합니다",
-      "fr": "Vous configurez tout ici",
-      "pt-br": "Você configura aqui"
-    },
-    "Your projects and keys stay in {organization}": {
-      "ja": "プロジェクトとキーは{organization}に残ります",
-      "ko": "프로젝트와 키는 {organization}에 그대로 있습니다",
-      "fr": "Vos projets et vos clés restent dans {organization}",
-      "pt-br": "Seus projetos e chaves ficam em {organization}"
-    },
-    "Loading your setup": {
-      "ja": "設定を読み込んでいます",
-      "ko": "설정을 불러오는 중",
-      "fr": "Chargement de votre configuration",
-      "pt-br": "Carregando sua configuração"
-    },
-    "A pilot is running": {
-      "ja": "パイロット実施中",
-      "ko": "파일럿 진행 중",
-      "fr": "Un pilote est en cours",
-      "pt-br": "Um piloto está em andamento"
-    },
-    "The pilot ends soon": {
-      "ja": "パイロットがまもなく終了",
-      "ko": "파일럿이 곧 종료됨",
-      "fr": "Le pilote se termine bientôt",
-      "pt-br": "O piloto termina em breve"
-    },
-    "Pilot credits are used up": {
-      "ja": "パイロットのクレジットを使い切った",
-      "ko": "파일럿 크레딧을 모두 사용함",
-      "fr": "Les crédits du pilote sont épuisés",
-      "pt-br": "Os créditos do piloto acabaram"
-    },
-    "The pilot has ended": {
-      "ja": "パイロットが終了した",
-      "ko": "파일럿이 종료됨",
-      "fr": "Le pilote est terminé",
-      "pt-br": "O piloto terminou"
-    },
-    "Waiting for a signature": {
-      "ja": "署名待ち",
-      "ko": "서명 대기 중",
-      "fr": "En attente d’une signature",
-      "pt-br": "Esperando uma assinatura"
-    },
-    "Everyone has signed": {
-      "ja": "全員が署名済み",
-      "ko": "모두 서명함",
-      "fr": "Tout le monde a signé",
-      "pt-br": "Todos assinaram"
-    },
-    "The contract starts": {
-      "ja": "契約が始まる",
-      "ko": "계약이 시작됨",
-      "fr": "Le contrat commence",
-      "pt-br": "O contrato começa"
-    },
-    "Some steps are done": {
-      "ja": "一部の手順が完了",
-      "ko": "일부 단계 완료",
-      "fr": "Certaines étapes sont terminées",
-      "pt-br": "Algumas etapas estão prontas"
-    },
-    "Setup is finished": {
-      "ja": "設定が完了しました",
-      "ko": "설정이 완료되었습니다",
-      "fr": "La configuration est terminée",
-      "pt-br": "A configuração terminou"
-    },
-    "What a developer sees": {
-      "ja": "開発者に見える画面",
-      "ko": "개발자에게 보이는 화면",
-      "fr": "Ce que voit un développeur",
-      "pt-br": "O que um desenvolvedor vê"
-    },
-    "The page can't load": {
-      "ja": "ページを読み込めない",
-      "ko": "페이지를 불러올 수 없음",
-      "fr": "La page ne se charge pas",
-      "pt-br": "A página não carrega"
-    },
-    "Choose a later day to see what happens after you ask.": {
-      "ja": "問い合わせのあとの流れを見るには、後の日を選んでください。",
-      "ko": "문의한 뒤에 어떻게 되는지 보려면 이후 날짜를 선택하세요.",
-      "fr": "Choisissez un jour ultérieur pour voir ce qui suit votre demande.",
-      "pt-br": "Escolha um dia posterior para ver o que acontece depois que você pergunta."
-    },
-    "The contract and prices are made up.": {
-      "ja": "契約と料金は架空のものです。",
-      "ko": "계약과 가격은 가상으로 만든 것입니다.",
-      "fr": "Le contrat et les prix sont fictifs.",
-      "pt-br": "O contrato e os preços são fictícios."
-    },
-    "Set up {organization} Enterprise": {
-      "ja": "{organization} Enterpriseを設定",
-      "ko": "{organization} Enterprise 설정",
-      "fr": "Configurer {organization} Enterprise",
-      "pt-br": "Configurar {organization} Enterprise"
-    },
-    "We couldn't load your setup": {
-      "ja": "設定を読み込めませんでした",
-      "ko": "설정을 불러오지 못했습니다",
-      "fr": "Impossible de charger votre configuration",
-      "pt-br": "Não foi possível carregar sua configuração"
-    },
-    "Your contract and keys are not affected.": {
-      "ja": "契約とキーに影響はありません。",
-      "ko": "계약과 키에는 영향이 없습니다.",
-      "fr": "Votre contrat et vos clés ne sont pas concernés.",
-      "pt-br": "Seu contrato e suas chaves não foram afetados."
-    },
-    "Use purchased credits": {
-      "ja": "購入済みクレジットを使う",
-      "ko": "구매한 크레딧 사용",
-      "fr": "Utiliser les crédits achetés",
-      "pt-br": "Usar créditos comprados"
-    },
-    "{project} uses purchased credits now": {
-      "ja": "{project}は購入済みクレジットを使うようになりました",
-      "ko": "이제 {project} 프로젝트는 구매한 크레딧을 사용합니다",
-      "fr": "{project} utilise désormais les crédits achetés",
-      "pt-br": "{project} agora usa créditos comprados"
-    },
-    "Requests work again, with your usual limits. You have {count} credits.": {
-      "ja": "リクエストが再び使えるようになりました。上限は通常どおりです。{count}クレジットがあります。",
-      "ko": "평소 한도로 요청이 다시 작동합니다. {count}크레딧이 있습니다.",
-      "fr": "Les requêtes fonctionnent à nouveau, avec vos limites habituelles. Vous avez {count} crédits.",
-      "pt-br": "As requisições voltaram a funcionar, com seus limites normais. Você tem {count} créditos."
-    },
-    "New requests stop on {date} unless a contract starts first.": {
-      "ja": "先に契約が始まらない場合、新しいリクエストは{date}に止まります。",
-      "ko": "그 전에 계약이 시작되지 않으면 {date}에 새 요청이 중단됩니다.",
-      "fr": "Les nouvelles requêtes s’arrêteront le {date}, sauf si un contrat commence avant.",
-      "pt-br": "Novas requisições param em {date}, a menos que um contrato comece antes."
-    },
-    "Ask Priya for more": {
-      "ja": "Priyaに追加を依頼",
-      "ko": "Priya 님에게 추가 요청",
-      "fr": "En demander plus à Priya",
-      "pt-br": "Pedir mais a Priya"
-    },
-    "Your pilot ended on {date}": {
-      "ja": "パイロットは{date}に終了しました",
-      "ko": "파일럿이 {date}에 종료되었습니다",
-      "fr": "Votre pilote s’est terminé le {date}",
-      "pt-br": "Seu piloto terminou em {date}"
-    },
-    "Your pilot credits are used up": {
-      "ja": "パイロットのクレジットを使い切りました",
-      "ko": "파일럿 크레딧을 모두 사용했습니다",
-      "fr": "Vos crédits pilotes sont épuisés",
-      "pt-br": "Seus créditos do piloto acabaram"
-    },
-    "Your keys, results and usage are still here.": {
-      "ja": "キー、結果、使用状況は残っています。",
-      "ko": "키, 결과, 사용량은 그대로 있습니다.",
-      "fr": "Vos clés, vos résultats et votre utilisation sont toujours là.",
-      "pt-br": "Suas chaves, resultados e uso continuam aqui."
-    },
-    "Priya can add more until {date}, or you can use purchased credits.": {
-      "ja": "{date}まではPriyaが追加できます。購入済みクレジットを使うこともできます。",
-      "ko": "{date}까지 Priya 님이 추가할 수 있으며, 구매한 크레딧을 사용할 수도 있습니다.",
-      "fr": "Priya peut en ajouter jusqu’au {date}, ou vous pouvez utiliser les crédits achetés.",
-      "pt-br": "Priya pode adicionar mais até {date}, ou você pode usar créditos comprados."
-    },
-    "Your Enterprise pilot": {
-      "ja": "Enterpriseのパイロット",
-      "ko": "Enterprise 파일럿",
-      "fr": "Votre pilote Enterprise",
-      "pt-br": "Seu piloto do Enterprise"
-    },
-    "Try Enterprise with your own app before you sign a contract.": {
-      "ja": "契約に署名する前に、自分のアプリでEnterpriseを試せます。",
-      "ko": "계약에 서명하기 전에 내 앱으로 Enterprise를 사용해 보세요.",
-      "fr": "Essayez Enterprise avec votre propre application avant de signer un contrat.",
-      "pt-br": "Teste o Enterprise com seu próprio app antes de assinar um contrato."
-    },
-    "Pilot credits": {
-      "ja": "パイロットのクレジット",
-      "ko": "파일럿 크레딧",
-      "fr": "Crédits du pilote",
-      "pt-br": "Créditos do piloto"
-    },
-    "{used} of {total}": {
-      "ja": "{used} / {total}",
-      "ko": "{total} 중 {used}",
-      "fr": "{used} sur {total}",
-      "pt-br": "{used} de {total}"
-    },
-    "What was left ended with the pilot.": {
-      "ja": "残っていた分は、パイロットの終了とともになくなりました。",
-      "ko": "남은 크레딧은 파일럿과 함께 종료되었습니다.",
-      "fr": "Le reste a pris fin avec le pilote.",
-      "pt-br": "O que restava acabou junto com o piloto."
-    },
-    "Used up on {date}. Nothing was charged.": {
-      "ja": "{date}に使い切りました。請求は発生していません。",
-      "ko": "{date}에 모두 사용했습니다. 청구된 금액은 없습니다.",
-      "fr": "Épuisés le {date}. Rien n’a été débité.",
-      "pt-br": "Acabaram em {date}. Nada foi cobrado."
-    },
-    "When they run out, requests stop. Nothing is charged.": {
-      "ja": "なくなるとリクエストは止まります。請求は発生しません。",
-      "ko": "다 쓰면 요청이 중단됩니다. 청구되는 금액은 없습니다.",
-      "fr": "Une fois épuisés, les requêtes s’arrêtent. Rien n’est débité.",
-      "pt-br": "Quando acabam, as requisições param. Nada é cobrado."
-    },
-    "Pilot": {
-      "ja": "パイロット",
-      "ko": "파일럿",
-      "fr": "Pilote",
-      "pt-br": "Piloto"
-    },
-    "{count} tasks at once for each model": {
-      "ja": "モデルごとに同時に{count}件のタスク",
-      "ko": "모델마다 동시에 작업 {count}개",
-      "fr": "{count} tâches simultanées par modèle",
-      "pt-br": "{count} tarefas ao mesmo tempo por modelo"
-    },
-    "Account manager": {
-      "ja": "アカウント担当者",
-      "ko": "계정 담당자",
-      "fr": "Responsable de compte",
-      "pt-br": "Gerente de conta"
-    },
-    "What you can do": {
-      "ja": "できること",
-      "ko": "할 수 있는 일",
-      "fr": "Ce que vous pouvez faire",
-      "pt-br": "O que você pode fazer"
-    },
-    "Before it ends": {
-      "ja": "終了する前に",
-      "ko": "종료되기 전에",
-      "fr": "Avant la fin",
-      "pt-br": "Antes de terminar"
-    },
-    "Start a contract": {
-      "ja": "契約を始める",
-      "ko": "계약 시작하기",
-      "fr": "Commencer un contrat",
-      "pt-br": "Começar um contrato"
-    },
-    "Your project and keys carry over": {
-      "ja": "プロジェクトとキーは引き継がれます",
-      "ko": "프로젝트와 키가 그대로 이어집니다",
-      "fr": "Votre projet et vos clés sont conservés",
-      "pt-br": "Seu projeto e suas chaves continuam"
-    },
-    "Use them": {
-      "ja": "使う",
-      "ko": "사용하기",
-      "fr": "Les utiliser",
-      "pt-br": "Usar"
-    },
-    "Go back to purchased credits": {
-      "ja": "購入済みクレジットに戻す",
-      "ko": "구매한 크레딧으로 돌아가기",
-      "fr": "Revenir aux crédits achetés",
-      "pt-br": "Voltar aos créditos comprados"
-    },
-    "You have {count}. Your usual limits apply again": {
-      "ja": "{count}クレジットがあります。通常の上限に戻ります",
-      "ko": "{count}크레딧이 있습니다. 평소 한도가 다시 적용됩니다",
-      "fr": "Vous en avez {count}. Vos limites habituelles s’appliquent à nouveau",
-      "pt-br": "Você tem {count}. Seus limites normais voltam a valer"
-    },
-    "Set up single sign-on": {
-      "ja": "シングルサインオンを設定",
-      "ko": "싱글 사인온 설정",
-      "fr": "Configurer l’authentification unique",
-      "pt-br": "Configurar login único"
-    },
-    "Set up": {
-      "ja": "設定",
-      "ko": "설정하기",
-      "fr": "Configurer",
-      "pt-br": "Configurar"
-    },
-    "Test single sign-on": {
-      "ja": "シングルサインオンを試す",
-      "ko": "싱글 사인온 테스트",
-      "fr": "Tester l’authentification unique",
-      "pt-br": "Testar login único"
-    },
-    "It works in a pilot too": {
-      "ja": "パイロットでも使えます",
-      "ko": "파일럿에서도 작동합니다",
-      "fr": "Elle fonctionne aussi pendant un pilote",
-      "pt-br": "Também funciona em um piloto"
-    },
-    "Check your usage": {
-      "ja": "使用状況を確認",
-      "ko": "사용량 확인",
-      "fr": "Vérifier votre utilisation",
-      "pt-br": "Conferir seu uso"
-    },
-    "It helps you choose how many credits to commit to": {
-      "ja": "契約するクレジット数を決めるのに役立ちます",
-      "ko": "약정할 크레딧 양을 정하는 데 도움이 됩니다",
-      "fr": "Utile pour choisir le nombre de crédits à engager",
-      "pt-br": "Ajuda a escolher quantos créditos contratar"
-    },
-    "Decide what comes next": {
-      "ja": "次にどうするかを決める",
-      "ko": "다음 단계 정하기",
-      "fr": "Décider de la suite",
-      "pt-br": "Decidir o próximo passo"
-    },
-    "A contract, or purchased credits again": {
-      "ja": "契約するか、購入済みクレジットに戻すか",
-      "ko": "계약, 또는 다시 구매한 크레딧",
-      "fr": "Un contrat, ou de nouveau les crédits achetés",
-      "pt-br": "Um contrato ou créditos comprados de novo"
-    },
-    "Your pilot ends in {count} day": {
-      "ja": "パイロットはあと{count}日で終了します",
-      "ko": "파일럿이 {count}일 뒤 종료됩니다",
-      "fr": "Votre pilote se termine dans {count} jour",
-      "pt-br": "Seu piloto termina em {count} dia"
-    },
-    "Your pilot ends in {count} days": {
-      "ja": "パイロットはあと{count}日で終了します",
-      "ko": "파일럿이 {count}일 뒤 종료됩니다",
-      "fr": "Votre pilote se termine dans {count} jours",
-      "pt-br": "Seu piloto termina em {count} dias"
-    },
-    "Connect single sign-on": {
-      "ja": "シングルサインオンを接続",
-      "ko": "싱글 사인온 연결",
-      "fr": "Connecter l’authentification unique",
-      "pt-br": "Conectar login único"
-    },
-    "So people log in with your company account": {
-      "ja": "メンバーが会社のアカウントでログインできるようにします",
-      "ko": "사람들이 회사 계정으로 로그인하게 합니다",
-      "fr": "Pour que chacun se connecte avec son compte d’entreprise",
-      "pt-br": "Para as pessoas entrarem com a conta da empresa"
-    },
-    "Okta, required for {domain}": {
-      "ja": "Okta、{domain}では必須",
-      "ko": "Okta, {domain} 필수",
-      "fr": "Okta, obligatoire pour {domain}",
-      "pt-br": "Okta, obrigatório para {domain}"
-    },
-    "Add an invoice contact": {
-      "ja": "請求書の連絡先を追加",
-      "ko": "청구서 연락처 추가",
-      "fr": "Ajouter un contact de facturation",
-      "pt-br": "Adicionar um contato de faturas"
-    },
-    "Invoices go to Dana Wells until you do": {
-      "ja": "追加するまで、請求書はDana Wellsに届きます",
-      "ko": "추가할 때까지 청구서는 Dana Wells 님에게 갑니다",
-      "fr": "D’ici là, les factures sont envoyées à Dana Wells",
-      "pt-br": "Até lá, as faturas vão para Dana Wells"
-    },
-    "Invite your team": {
-      "ja": "チームを招待",
-      "ko": "팀 초대",
-      "fr": "Inviter votre équipe",
-      "pt-br": "Convidar sua equipe"
-    },
-    "You're the only person so far": {
-      "ja": "今はあなた1人だけです",
-      "ko": "아직 혼자입니다",
-      "fr": "Pour l’instant, il n’y a que vous",
-      "pt-br": "Por enquanto, só tem você"
-    },
-    "Move your current project": {
-      "ja": "今のプロジェクトを移行",
-      "ko": "현재 프로젝트 옮기기",
-      "fr": "Transférer votre projet actuel",
-      "pt-br": "Mover seu projeto atual"
-    },
-    "{project} still uses purchased credits": {
-      "ja": "{project}はまだ購入済みクレジットを使っています",
-      "ko": "{project} 프로젝트는 아직 구매한 크레딧을 사용합니다",
-      "fr": "{project} utilise encore les crédits achetés",
-      "pt-br": "{project} ainda usa créditos comprados"
-    },
-    "{project} uses contract credits": {
-      "ja": "{project}は契約クレジットを使っています",
-      "ko": "{project} 프로젝트는 계약 크레딧을 사용합니다",
-      "fr": "{project} utilise les crédits du contrat",
-      "pt-br": "{project} usa créditos do contrato"
-    },
-    "Create your first production key": {
-      "ja": "最初の本番用キーを作成",
-      "ko": "첫 프로덕션 키 만들기",
-      "fr": "Créer votre première clé de production",
-      "pt-br": "Criar sua primeira chave de produção"
-    },
-    "It will use contract credits": {
-      "ja": "契約クレジットを使います",
-      "ko": "계약 크레딧을 사용합니다",
-      "fr": "Elle utilisera les crédits du contrat",
-      "pt-br": "Ela vai usar créditos do contrato"
-    },
-    "{key}, used a minute ago": {
-      "ja": "{key}、1分前に使用",
-      "ko": "{key}, 1분 전 사용",
-      "fr": "{key}, utilisée il y a une minute",
-      "pt-br": "{key}, usada há um minuto"
-    },
-    "Invite": {
-      "ja": "招待",
-      "ko": "초대",
-      "fr": "Inviter",
-      "pt-br": "Convidar"
-    },
-    "Review moving {project}": {
-      "ja": "{project}の移行を確認",
-      "ko": "{project} 이전 검토",
-      "fr": "Vérifier le transfert de {project}",
-      "pt-br": "Revisar a mudança de {project}"
-    },
-    "Create key": {
-      "ja": "キーを作成",
-      "ko": "키 만들기",
-      "fr": "Créer la clé",
-      "pt-br": "Criar chave"
-    },
-    "{key} made its first request. This list goes away tomorrow.": {
-      "ja": "{key}で最初のリクエストが実行されました。このリストは明日消えます。",
-      "ko": "{key} 키로 첫 요청을 보냈습니다. 이 목록은 내일 사라집니다.",
-      "fr": "{key} a servi à une première requête. Cette liste disparaîtra demain.",
-      "pt-br": "{key} fez a primeira requisição. Esta lista some amanhã."
-    },
-    "{project} uses contract credits now": {
-      "ja": "{project}は契約クレジットを使うようになりました",
-      "ko": "이제 {project} 프로젝트는 계약 크레딧을 사용합니다",
-      "fr": "{project} utilise désormais les crédits du contrat",
-      "pt-br": "{project} agora usa créditos do contrato"
-    },
-    "Its keys kept working, and nothing changes in your code.": {
-      "ja": "キーは止まることなく使えており、コードの変更も不要です。",
-      "ko": "키는 계속 작동했으며 코드에서 바꿀 것은 없습니다.",
-      "fr": "Ses clés ont continué de fonctionner, et rien ne change dans votre code.",
-      "pt-br": "As chaves continuaram funcionando, e nada muda no seu código."
-    },
-    "Invoice contact added": {
-      "ja": "請求書の連絡先を追加しました",
-      "ko": "청구서 연락처를 추가했습니다",
-      "fr": "Contact de facturation ajouté",
-      "pt-br": "Contato de faturas adicionado"
-    },
-    "{email} gets the next invoice. They don't need a Runway account.": {
-      "ja": "次の請求書は{email}に届きます。Runwayアカウントは必要ありません。",
-      "ko": "다음 청구서는 {email}로 갑니다. Runway 계정이 없어도 됩니다.",
-      "fr": "{email} recevra la prochaine facture, sans avoir besoin d’un compte Runway.",
-      "pt-br": "{email} recebe a próxima fatura. Não é preciso ter uma conta Runway."
-    },
-    "Your contract is active": {
-      "ja": "契約が有効になりました",
-      "ko": "계약이 활성 상태입니다",
-      "fr": "Votre contrat est actif",
-      "pt-br": "Seu contrato está ativo"
-    },
-    "Contract credits and limits are on now.": {
-      "ja": "契約クレジットと契約の上限が適用されています。",
-      "ko": "이제 계약 크레딧과 한도가 적용됩니다.",
-      "fr": "Les crédits et les limites du contrat s’appliquent désormais.",
-      "pt-br": "Os créditos e limites do contrato já estão valendo."
-    },
-    "Open billing": {
-      "ja": "お支払いを開く",
-      "ko": "결제 열기",
-      "fr": "Ouvrir la facturation",
-      "pt-br": "Abrir cobrança"
-    },
-    "Your contract started on {date}.": {
-      "ja": "契約は{date}に始まりました。",
-      "ko": "계약이 {date}에 시작되었습니다.",
-      "fr": "Votre contrat a commencé le {date}.",
-      "pt-br": "Seu contrato começou em {date}."
-    },
-    "{name} is your account manager.": {
-      "ja": "アカウント担当者は{name}です。",
-      "ko": "계정 담당자는 {name} 님입니다.",
-      "fr": "{name} est votre responsable de compte.",
-      "pt-br": "{name} cuida da sua conta."
-    },
-    "Setup": {
-      "ja": "設定",
-      "ko": "설정",
-      "fr": "Configuration",
-      "pt-br": "Configuração"
-    },
-    "{done} of {total} done": {
-      "ja": "{done} / {total} 完了",
-      "ko": "{total}개 중 {done}개 완료",
-      "fr": "{done} sur {total} terminées",
-      "pt-br": "{done} de {total} prontas"
-    },
-    "All done.": {
-      "ja": "すべて完了しました。",
-      "ko": "모두 완료되었습니다.",
-      "fr": "Tout est terminé.",
-      "pt-br": "Tudo pronto."
-    },
-    "Do these in any order.": {
-      "ja": "順番は自由です。",
-      "ko": "순서는 상관없습니다.",
-      "fr": "Dans l’ordre de votre choix.",
-      "pt-br": "Faça em qualquer ordem."
-    },
-    "A contract also changes how an organization is closed.": {
-      "ja": "契約があると、組織を閉鎖する方法も変わります。",
-      "ko": "계약이 있으면 조직을 닫는 방법도 달라집니다.",
-      "fr": "Un contrat change aussi la façon de fermer une organisation.",
-      "pt-br": "Um contrato também muda como uma organização é encerrada."
-    },
-    "See organization settings with a contract": {
-      "ja": "契約がある組織の設定を見る",
-      "ko": "계약이 있는 조직 설정 보기",
-      "fr": "Voir les réglages d’une organisation avec contrat",
-      "pt-br": "Ver configurações de organização com contrato"
-    },
-    "You can do this one": {
-      "ja": "あなたが対応できます",
-      "ko": "직접 할 수 있습니다",
-      "fr": "À votre portée",
-      "pt-br": "Você pode fazer esta"
-    },
-    "For owners and admins": {
-      "ja": "オーナーと管理者向け",
-      "ko": "소유자 및 관리자용",
-      "fr": "Pour les propriétaires et les administrateurs",
-      "pt-br": "Para proprietários e administradores"
-    },
-    "Ask {name}": {
-      "ja": "{name}さんに依頼",
-      "ko": "{name} 님에게 문의",
-      "fr": "Demander à {name}",
-      "pt-br": "Falar com {name}"
-    },
-    "{name} is setting this up": {
-      "ja": "{name}さんが設定しています",
-      "ko": "{name} 님이 설정하고 있습니다",
-      "fr": "{name} s’occupe de la configuration",
-      "pt-br": "{name} está configurando isto"
-    },
-    "Your role is Developer, so the contract and invoices aren't shown to you.": {
-      "ja": "ロールが開発者のため、契約と請求書は表示されません。",
-      "ko": "역할이 개발자이므로 계약과 청구서가 표시되지 않습니다.",
-      "fr": "Votre rôle est Développeur : le contrat et les factures ne vous sont pas présentés.",
-      "pt-br": "Sua função é Desenvolvedor, então o contrato e as faturas não aparecem para você."
-    },
-    "{count} person": {
-      "ja": "{count}人",
-      "ko": "{count}명",
-      "fr": "{count} personne",
-      "pt-br": "{count} pessoa"
-    },
-    "{count} people": {
-      "ja": "{count}人",
-      "ko": "{count}명",
-      "fr": "{count} personnes",
-      "pt-br": "{count} pessoas"
-    },
-    "They get invoices and payment reminders by email. They don't need a Runway account, and they can't log in.": {
-      "ja": "請求書と支払いのリマインドがメールで届きます。Runwayアカウントは不要で、ログインはできません。",
-      "ko": "청구서와 결제 알림을 이메일로 받습니다. Runway 계정이 필요 없으며 로그인할 수 없습니다.",
-      "fr": "Ce contact reçoit les factures et les rappels de paiement par e-mail. Il n’a pas besoin de compte Runway et ne peut pas se connecter.",
-      "pt-br": "O contato recebe faturas e lembretes de pagamento por e-mail. Não precisa de conta Runway e não pode entrar."
-    },
-    "Add contact": {
-      "ja": "連絡先を追加",
-      "ko": "연락처 추가",
-      "fr": "Ajouter le contact",
-      "pt-br": "Adicionar contato"
-    },
-    "The contact wasn't added": {
-      "ja": "連絡先を追加できませんでした",
-      "ko": "연락처를 추가하지 못했습니다",
-      "fr": "Le contact n’a pas été ajouté",
-      "pt-br": "O contato não foi adicionado"
-    },
-    "A shared address works well, so invoices still arrive if someone leaves.": {
-      "ja": "共有のアドレスにすると、担当者が退職しても請求書を受け取れます。",
-      "ko": "공용 주소를 쓰면 누군가 떠나도 청구서를 받을 수 있습니다.",
-      "fr": "Une adresse partagée convient bien : les factures arrivent même si quelqu’un part.",
-      "pt-br": "Um endereço compartilhado funciona bem: as faturas chegam mesmo se alguém sair."
-    },
-    "We print it on every invoice.": {
-      "ja": "すべての請求書に記載されます。",
-      "ko": "모든 청구서에 표시됩니다.",
-      "fr": "Il figure sur chaque facture.",
-      "pt-br": "Ele aparece em todas as faturas."
-    },
-    "Purchase order number (optional)": {
-      "ja": "発注番号（任意）",
-      "ko": "구매 주문 번호(선택 사항)",
-      "fr": "Numéro de bon de commande (facultatif)",
-      "pt-br": "Número do pedido de compra (opcional)"
-    },
-    "These are samples, and you can't type your own here.": {
-      "ja": "これらはサンプルで、ここには自分の情報を入力できません。",
-      "ko": "샘플이므로 여기에 직접 입력할 수 없습니다.",
-      "fr": "Ce sont des exemples, vous ne pouvez pas saisir les vôtres ici.",
-      "pt-br": "São exemplos, e você não pode digitar os seus aqui."
-    },
-    "Move {project} to your contract": {
-      "ja": "{project}を契約に移行",
-      "ko": "{project} 프로젝트를 계약으로 옮기기",
-      "fr": "Transférer {project} vers votre contrat",
-      "pt-br": "Mover {project} para seu contrato"
-    },
-    "This takes a few seconds. Your app keeps running.": {
-      "ja": "数秒で終わります。アプリは止まりません。",
-      "ko": "몇 초면 됩니다. 앱은 계속 작동합니다.",
-      "fr": "Cela prend quelques secondes. Votre application continue de fonctionner.",
-      "pt-br": "Leva alguns segundos. Seu app continua funcionando."
-    },
-    "Moving…": {
-      "ja": "移行しています…",
-      "ko": "옮기는 중…",
-      "fr": "Transfert…",
-      "pt-br": "Movendo…"
-    },
-    "Move project": {
-      "ja": "プロジェクトを移行",
-      "ko": "프로젝트 옮기기",
-      "fr": "Transférer le projet",
-      "pt-br": "Mover projeto"
-    },
-    "We couldn't move the project": {
-      "ja": "プロジェクトを移行できませんでした",
-      "ko": "프로젝트를 옮기지 못했습니다",
-      "fr": "Impossible de transférer le projet",
-      "pt-br": "Não foi possível mover o projeto"
-    },
-    "Nothing changed. {project} still uses purchased credits.": {
-      "ja": "何も変わっていません。{project}はまだ購入済みクレジットを使っています。",
-      "ko": "바뀐 것이 없습니다. {project} 프로젝트는 아직 구매한 크레딧을 사용합니다.",
-      "fr": "Rien n’a changé. {project} utilise encore les crédits achetés.",
-      "pt-br": "Nada mudou. {project} ainda usa créditos comprados."
-    },
-    "All keep working. Nothing changes in your code": {
-      "ja": "すべて引き続き使えます。コードの変更は不要です",
-      "ko": "모두 계속 작동합니다. 코드에서 바꿀 것은 없습니다",
-      "fr": "Toutes continuent de fonctionner. Rien ne change dans votre code",
-      "pt-br": "Todas continuam funcionando. Nada muda no seu código"
-    },
-    "New requests use contract credits": {
-      "ja": "新しいリクエストには契約クレジットを使います",
-      "ko": "새 요청은 계약 크레딧을 사용합니다",
-      "fr": "Les nouvelles requêtes utilisent les crédits du contrat",
-      "pt-br": "Novas requisições usam créditos do contrato"
-    },
-    "{credits} purchased credits": {
-      "ja": "購入済みクレジット{credits}",
-      "ko": "구매한 크레딧 {credits}",
-      "fr": "{credits} crédits achetés",
-      "pt-br": "{credits} créditos comprados"
-    },
-    "Stay in {organization}. Ask Priya how you can use them": {
-      "ja": "{organization}に残ります。使い方はPriyaに確認してください",
-      "ko": "{organization}에 그대로 있습니다. 사용 방법은 Priya 님에게 문의하세요",
-      "fr": "Restent dans {organization}. Demandez à Priya comment les utiliser",
-      "pt-br": "Ficam em {organization}. Pergunte a Priya como usá-los"
-    },
-    "Turns off, so your card isn't charged": {
-      "ja": "オフになるため、カードには請求されません",
-      "ko": "꺼지므로 카드로 결제되지 않습니다",
-      "fr": "Se désactive, votre carte n’est donc pas débitée",
-      "pt-br": "É desativada, então seu cartão não é cobrado"
-    },
-    "Your contract limits apply": {
-      "ja": "契約の上限が適用されます",
-      "ko": "계약 한도가 적용됩니다",
-      "fr": "Les limites de votre contrat s’appliquent",
-      "pt-br": "Valem os limites do seu contrato"
-    },
-    "Until then you use purchased credits": {
-      "ja": "それまでは購入済みクレジットを使います",
-      "ko": "그때까지는 구매한 크레딧을 사용합니다",
-      "fr": "D’ici là, vous utilisez les crédits achetés",
-      "pt-br": "Até lá, você usa créditos comprados"
-    },
-    "{organization} Enterprise": {
-      "ja": "{organization} Enterprise",
-      "ko": "{organization} Enterprise",
-      "fr": "{organization} Enterprise",
-      "pt-br": "{organization} Enterprise"
-    },
-    "Everyone has signed. Your contract starts on {date}.": {
-      "ja": "全員が署名しました。契約は{date}に始まります。",
-      "ko": "모두 서명했습니다. 계약은 {date}에 시작됩니다.",
-      "fr": "Tout le monde a signé. Votre contrat commence le {date}.",
-      "pt-br": "Todos assinaram. Seu contrato começa em {date}."
-    },
-    "Your contract is ready. {name} needs to sign it.": {
-      "ja": "契約書の準備ができました。{name}さんの署名が必要です。",
-      "ko": "계약서가 준비되었습니다. {name} 님의 서명이 필요합니다.",
-      "fr": "Votre contrat est prêt. {name} doit le signer.",
-      "pt-br": "Seu contrato está pronto. {name} precisa assiná-lo."
-    },
-    "Progress": {
-      "ja": "進み具合",
-      "ko": "진행 상황",
-      "fr": "Progression",
-      "pt-br": "Andamento"
-    },
-    "The contract wasn't sent again": {
-      "ja": "契約書を再送信できませんでした",
-      "ko": "계약서를 다시 보내지 못했습니다",
-      "fr": "Le contrat n’a pas été renvoyé",
-      "pt-br": "O contrato não foi enviado de novo"
-    },
-    "Sent again": {
-      "ja": "再送信しました",
-      "ko": "다시 보냈습니다",
-      "fr": "Renvoyé",
-      "pt-br": "Enviado de novo"
-    },
-    "{date}, by {name} and {other}": {
-      "ja": "{date}、{name}さんと{other}",
-      "ko": "{date}, {name} 님과 {other} 님",
-      "fr": "{date}, par {name} et {other}",
-      "pt-br": "{date}, por {name} e {other}"
-    },
-    "Send the contract to {name} again": {
-      "ja": "契約書を{name}さんに再送信",
-      "ko": "{name} 님에게 계약서 다시 보내기",
-      "fr": "Renvoyer le contrat à {name}",
-      "pt-br": "Enviar o contrato para {name} de novo"
-    },
-    "Send it again": {
-      "ja": "もう一度送る",
-      "ko": "다시 보내기",
-      "fr": "Renvoyer",
-      "pt-br": "Enviar de novo"
-    },
-    "Signed by {name}": {
-      "ja": "{name}の署名",
-      "ko": "{name} 서명",
-      "fr": "Signature de {name}",
-      "pt-br": "Assinatura de {name}"
-    },
-    "{date}, by {name}": {
-      "ja": "{date}、{name}さん",
-      "ko": "{date}, {name} 님",
-      "fr": "{date}, par {name}",
-      "pt-br": "{date}, por {name}"
-    },
-    "Sent to {email} on {date}": {
-      "ja": "{date}に{email}へ送信",
-      "ko": "{date}에 {email}로 보냄",
-      "fr": "Envoyé à {email} le {date}",
-      "pt-br": "Enviado para {email} em {date}"
-    },
-    "After {organization} signs": {
-      "ja": "{organization}の署名後",
-      "ko": "{organization} 서명 후",
-      "fr": "Après la signature de {organization}",
-      "pt-br": "Depois que {organization} assinar"
-    },
-    "Contract starts": {
-      "ja": "契約の開始",
-      "ko": "계약 시작",
-      "fr": "Début du contrat",
-      "pt-br": "Início do contrato"
-    },
-    "{date}, if both sides have signed.": {
-      "ja": "双方が署名していれば{date}。",
-      "ko": "양쪽이 모두 서명했다면 {date}.",
-      "fr": "Le {date}, si les deux parties ont signé.",
-      "pt-br": "{date}, se os dois lados tiverem assinado."
-    },
-    "In {count} day": {
-      "ja": "{count}日後",
-      "ko": "{count}일 후",
-      "fr": "Dans {count} jour",
-      "pt-br": "Em {count} dia"
-    },
-    "In {count} days": {
-      "ja": "{count}日後",
-      "ko": "{count}일 후",
-      "fr": "Dans {count} jours",
-      "pt-br": "Em {count} dias"
-    },
-    "Your contract": {
-      "ja": "契約",
-      "ko": "내 계약",
-      "fr": "Votre contrat",
-      "pt-br": "Seu contrato"
-    },
-    "Contract credits": {
-      "ja": "契約クレジット",
-      "ko": "계약 크레딧",
-      "fr": "Crédits du contrat",
-      "pt-br": "Créditos do contrato"
-    },
-    "Price": {
-      "ja": "料金",
-      "ko": "가격",
-      "fr": "Prix",
-      "pt-br": "Preço"
-    },
-    "{price} a credit": {
-      "ja": "1クレジット{price}",
-      "ko": "크레딧당 {price}",
-      "fr": "{price} par crédit",
-      "pt-br": "{price} por crédito"
-    },
-    "Contract year": {
-      "ja": "契約年度",
-      "ko": "계약 연도",
-      "fr": "Année du contrat",
-      "pt-br": "Ano do contrato"
-    },
-    "Contract owner": {
-      "ja": "契約の責任者",
-      "ko": "계약 담당자",
-      "fr": "Responsable du contrat",
-      "pt-br": "Responsável pelo contrato"
-    },
-    "Pilot credits you haven't used end on {date}.": {
-      "ja": "使わなかったパイロットのクレジットは{date}に失効します。",
-      "ko": "사용하지 않은 파일럿 크레딧은 {date}에 종료됩니다.",
-      "fr": "Les crédits du pilote non utilisés prennent fin le {date}.",
-      "pt-br": "Os créditos do piloto que você não usar terminam em {date}."
-    },
-    "Terms": {
-      "ja": "規約",
-      "ko": "약관",
-      "fr": "Conditions",
-      "pt-br": "Termos"
-    },
-    "Terms of Use until a contract starts. Your content may be used for training": {
-      "ja": "契約が始まるまでは利用規約が適用されます。コンテンツは学習に使われる場合があります",
-      "ko": "계약이 시작될 때까지 이용 약관이 적용됩니다. 콘텐츠가 학습에 사용될 수 있습니다",
-      "fr": "Conditions d’utilisation jusqu’au début d’un contrat. Votre contenu peut servir à l’entraînement",
-      "pt-br": "Termos de Uso até um contrato começar. Seu conteúdo pode ser usado para treinamento"
-    },
-    "Training": {
-      "ja": "学習",
-      "ko": "학습",
-      "fr": "Entraînement",
-      "pt-br": "Treinamento"
-    },
-    "New content isn't used for training. Earlier content came under the Terms of Use": {
-      "ja": "新しいコンテンツは学習に使われません。以前のコンテンツには利用規約が適用されていました",
-      "ko": "새 콘텐츠는 학습에 사용되지 않습니다. 이전 콘텐츠에는 이용 약관이 적용되었습니다",
-      "fr": "Le nouveau contenu ne sert pas à l’entraînement. Le contenu antérieur relevait des Conditions d’utilisation",
-      "pt-br": "Conteúdo novo não é usado para treinamento. O conteúdo anterior seguia os Termos de Uso"
-    },
-    "Details agreed": {
-      "ja": "内容に合意",
-      "ko": "세부 사항 합의",
-      "fr": "Détails convenus",
-      "pt-br": "Detalhes combinados"
-    },
-    "Not used for training under your contract": {
-      "ja": "契約により学習には使われません",
-      "ko": "계약에 따라 학습에 사용되지 않음",
-      "fr": "Non utilisé pour l’entraînement selon votre contrat",
-      "pt-br": "Não usado para treinamento, conforme seu contrato"
-    }
-  },
-  "models": {
-    "Makes": {
-      "ja": "作れるもの",
-      "ko": "결과물",
-      "fr": "Résultat",
-      "pt-br": "Cria"
-    },
-    "What it does": {
-      "ja": "できること",
-      "ko": "하는 일",
-      "fr": "Ce qu’il fait",
-      "pt-br": "O que faz"
-    },
-    "What it makes": {
-      "ja": "作れるもの",
-      "ko": "만드는 것",
-      "fr": "Ce qu’il crée",
-      "pt-br": "O que ele cria"
-    },
-    "Show more models": {
-      "ja": "モデルをもっと見る",
-      "ko": "모델 더 보기",
-      "fr": "Afficher plus de modèles",
-      "pt-br": "Mostrar mais modelos"
-    },
-    "Did you mean": {
-      "ja": "お探しのモデル：",
-      "ko": "혹시 찾는 모델:",
-      "fr": "Vouliez-vous dire",
-      "pt-br": "Você quis dizer"
-    },
-    "No models match “{query}”": {
-      "ja": "「{query}」に一致するモデルはありません",
-      "ko": "“{query}”와 일치하는 모델이 없습니다",
-      "fr": "Aucun modèle ne correspond à « {query} »",
-      "pt-br": "Nenhum modelo corresponde a “{query}”"
-    },
-    "No models match “{query}” in {kind}": {
-      "ja": "{kind}に「{query}」と一致するモデルはありません",
-      "ko": "{kind}에 “{query}”와 일치하는 모델이 없습니다",
-      "fr": "Aucun modèle ne correspond à « {query} » dans {kind}",
-      "pt-br": "Nenhum modelo corresponde a “{query}” em {kind}"
-    },
-    "You can search by model ID, maker or what it makes.": {
-      "ja": "モデルID、開発元、作れるもので検索できます。",
-      "ko": "모델 ID, 만든 곳, 결과물로 검색할 수 있습니다.",
-      "fr": "Vous pouvez chercher par ID de modèle, par éditeur ou par type de résultat.",
-      "pt-br": "Você pode buscar por ID do modelo, por quem o criou ou pelo que ele cria."
-    },
-    "{shown} of {total} models": {
-      "ja": "{total}モデル中{shown}件",
-      "ko": "모델 {total}개 중 {shown}개",
-      "fr": "{shown} modèles sur {total}",
-      "pt-br": "{shown} de {total} modelos"
-    },
-    "Price": {
-      "ja": "料金",
-      "ko": "가격",
-      "fr": "Prix",
-      "pt-br": "Preço"
-    },
-    "Clear search": {
-      "ja": "検索をクリア",
-      "ko": "검색 지우기",
-      "fr": "Effacer la recherche",
-      "pt-br": "Limpar busca"
-    },
-    "Search models": {
-      "ja": "モデルを検索",
-      "ko": "모델 검색",
-      "fr": "Rechercher un modèle",
-      "pt-br": "Buscar modelos"
-    }
   },
   "id-check": {
     "The model needs a check": {
