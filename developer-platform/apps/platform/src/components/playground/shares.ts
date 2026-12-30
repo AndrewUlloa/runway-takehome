@@ -1,5 +1,6 @@
-import { liveLinks } from "@repo/shared/sim/organization";
-import { PRESETS } from "@repo/shared/sim/presets";
+import { liveLinks, organizationOf } from "@repo/shared/sim/organization";
+import { AQUARIUM_PROMPT, PRESETS } from "@repo/shared/sim/presets";
+import { leftPage } from "@repo/shared/sim/sample-links";
 import type { DemoState, Share, SharedResult } from "@repo/shared/sim/store";
 
 /** A page that works in every browser, for links from outside. */
@@ -47,7 +48,28 @@ export const SAMPLE_COMPARISON: Share = {
   createdAt: 0,
   on: true,
 };
-const SAMPLES = [SAMPLE_SHARE, SAMPLE_COMPARISON];
+
+/** Pages that came back after an appeal and after a counter-notice. */
+export const RESTORED: Share = {
+  ...PRESETS[2].draft,
+  id: "m3v9c",
+  title: "Overgrown lot",
+  alt: "A truck lost in vines in a wet, empty lot.",
+  showPrompt: false,
+  createdAt: 0,
+  on: true,
+};
+export const RESTORED_CLAIM: Share = {
+  ...PRESETS[1].draft,
+  request: { ...PRESETS[1].draft.request, promptText: AQUARIUM_PROMPT },
+  id: "a5k9d",
+  title: "Aquarium, lot version",
+  alt: "A white truck carrying a glass aquarium of coral.",
+  showPrompt: false,
+  createdAt: 0,
+  on: true,
+};
+const SAMPLES = [SAMPLE_SHARE, SAMPLE_COMPARISON, RESTORED, RESTORED_CLAIM];
 export const isSample = (id: string) => SAMPLES.some((item) => item.id === id);
 
 /** A comparison's link image, which names its models. */
@@ -81,7 +103,9 @@ export function visibleShare(state: DemoState | null, id: string) {
   if (state?.reported.includes(id)) return null;
   const share = state?.shares.find((item) => item.id === id);
   if (state && share) return liveLinks(state).includes(share) ? share : null;
-  return SAMPLES.find((item) => item.id === id) ?? null;
+  const left =
+    state && organizationOf(state).closed ? null : leftPage(state, id);
+  return left ?? SAMPLES.find((item) => item.id === id) ?? null;
 }
 
 export const newShareId = () => crypto.randomUUID().slice(0, 8);

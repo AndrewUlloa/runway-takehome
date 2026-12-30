@@ -2,15 +2,23 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
+import { may, organizationOf, viewerOf } from "@repo/shared/sim/organization";
+import {
+  FORMER_MEMBER,
+  leftLinks,
+  removedLinks,
+} from "@repo/shared/sim/sample-links";
 import type { DemoState, Share } from "@repo/shared/sim/store";
+import { SAMPLE_PERSON } from "@repo/shared/sim/store";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Dialog } from "@repo/shared/ui/dialog";
 import { DropdownMenuItem } from "@repo/shared/ui/dropdown-menu";
 import { CircleAlert, ExternalLink, Eye, EyeOff, Pencil } from "lucide-react";
-import { useRef, useState } from "react";
+import { type ReactNode, useRef, useState } from "react";
 import { LINKS } from "../terms";
 import { sampleFor } from "./clips";
+import { type LeftAction, LeftDialog } from "./LeftDialog";
 import { type LinkAction, LinkDialog } from "./LinkDialog";
 import {
   CopyItem,
@@ -30,10 +38,16 @@ import { sharePath, shownResults } from "./shares";
 import { useGate } from "./use-gate";
 
 type Filter = "all" | "on" | "off" | "review";
-type Status = Exclude<Filter, "all">;
+type Status = Exclude<Filter, "all"> | "removed";
 
 const statusOf = (state: DemoState, { id, on }: Share): Status =>
   state.reported.includes(id) ? "review" : on ? "on" : "off";
+
+/** Links that Runway took down are the sample person's. */
+const removedOf = (state: DemoState) =>
+  viewerOf(state).name === SAMPLE_PERSON ? removedLinks(state) : [];
+const leftOf = (state: DemoState) =>
+  may(viewerOf(state), "people") ? leftLinks(state) : [];
 
 /** Every link the person has made. */
 export const SharedList = localized(function SharedList() {
@@ -88,7 +102,10 @@ export const SharedList = localized(function SharedList() {
       </ListPage>
     );
 
-  const ready = state && !demo && state.shares.length > 0;
+  const some =
+    state !== null &&
+    state.shares.length + removedOf(state).length + leftOf(state).length > 0;
+  const ready = some && !demo;
   const on = state
     ? state.shares.filter((share) => statusOf(state, share) === "on")
     : [];
@@ -99,10 +116,11 @@ export const SharedList = localized(function SharedList() {
         "Links you've made to your results. Turning one off doesn't remove copies other people saved.",
       )}
       action={
-        ready && (
+        ready &&
+        on.length > 0 && (
           <Button
-            blocked={on.length === 0}
             className="max-md:w-full"
+            id="turn-all-off"
             onClick={() => setAsking(true)}
             size="lg"
             variant="secondary"
@@ -129,7 +147,7 @@ export const SharedList = localized(function SharedList() {
         >
           {t("Links that are on still work for other people.")}
         </ListMessage>
-      ) : state.shares.length === 0 ? (
+      ) : !some ? (
         <ListMessage
           actions={
             <ButtonLink href={to(ROUTES.history)} size="lg" variant="primary">
@@ -165,7 +183,7 @@ export const SharedList = localized(function SharedList() {
                   ),
                 }));
                 setAsking(false);
-                setSaid(t("All links turned off."));
+                setSaid(t("Your links are turned off."));
               }}
               size="lg"
               variant="danger"
@@ -181,6 +199,10 @@ export const SharedList = localized(function SharedList() {
         )}
         onClose={() => setAsking(false)}
         open={asking}
+        returnTo={() =>
+          document.getElementById("turn-all-off") ??
+          document.getElementById("list-title")
+        }
         title={t("Turn off your links?")}
       >
         <p className="text-text-secondary">
@@ -189,6 +211,14 @@ export const SharedList = localized(function SharedList() {
           )}
         </p>
         <Facts rows={on.map(({ title }) => [title, t("On")])} />
+        {state &&
+          leftOf(state).some((link) => statusOf(state, link) === "on") && (
+            <p className="text-text-secondary">
+              {t("Links from people who left {organization} stay on.", {
+                organization: organizationOf(state).name,
+              })}
+            </p>
+          )}
       </Dialog>
     </ListPage>
   );
@@ -210,11 +240,28 @@ function Links({
   );
   const [reviewing, setReviewing] = useState(false);
   const query = search.trim();
-  const found = state.shares.filter(
-    (share) =>
-      (filter === "all" || statusOf(state, share) === filter) &&
-      share.title.toLowerCase().includes(query.toLowerCase()),
+  const matches = (share: Share, status: Status) =>
+    (filter === "all" || status === filter) &&
+    share.title.toLowerCase().includes(query.toLowerCase());
+  const own = state.shares.filter((share) =>
+    matches(share, statusOf(state, share)),
   );
+  const removed = removedOf(state).filter((share) => matches(share, "removed"));
+  const left = leftOf(state).filter((share) =>
+    matches(share, statusOf(state, share)),
+  );
+  const mine = own.length + removed.length;
+  const found = mine + left.length;
+  const [leaving, setLeaving] = useState<{
+    id: string;
+    action: LeftAction;
+  } | null>(null);
+  const former = leftOf(state).find(({ id }) => id === leaving?.id);
+  const menuOf = (id: string) => () =>
+    document
+      .getElementById(`share-${id}`)
+      ?.querySelector<HTMLElement>("[aria-haspopup]") ??
+    document.getElementById("list-title");
   const edited = state.shares.find(({ id }) => id === open?.id);
 
   const none = query
@@ -237,9 +284,9 @@ function Links({
           { value: "review", label: t("Under review") },
         ]}
         found={
-          found.length === 0
+          found === 0
             ? t("No links")
-            : count(found.length, "{count} link", "{count} links")
+            : count(found, "{count} link", "{count} links")
         }
         onFilter={setFilter}
         onSearch={setSearch}
@@ -247,7 +294,7 @@ function Links({
         search={search}
         searchRef={field}
       />
-      {found.length === 0 ? (
+      {found === 0 ? (
         <ListMessage
           actions={
             <Button
@@ -269,33 +316,81 @@ function Links({
             : t("Your other links are under All.")}
         </ListMessage>
       ) : (
-        <ul className="border-border-default border-t">
-          {found.map((share) => (
-            <Row
-              key={share.id}
-              onAction={(action) => {
-                onSaid("");
-                setOpen({ id: share.id, action });
-              }}
-              onReview={() => setReviewing(true)}
-              share={share}
-              status={statusOf(state, share)}
-            />
-          ))}
-        </ul>
+        <>
+          {mine > 0 && (
+            <Group title={t("Your links")}>
+              {own.map((share) => (
+                <Row
+                  key={share.id}
+                  onAction={(action) => {
+                    onSaid("");
+                    setOpen({ id: share.id, action });
+                  }}
+                  onReview={() => setReviewing(true)}
+                  share={share}
+                  status={statusOf(state, share)}
+                />
+              ))}
+              {removed.map((share) => (
+                <Row
+                  key={share.id}
+                  share={share}
+                  status="removed"
+                  why={
+                    share.why === "claim"
+                      ? share.answered
+                        ? t("Counter-notice sent")
+                        : t("See the copyright claim")
+                      : share.answered
+                        ? t("Appeal received")
+                        : t("See why, or appeal")
+                  }
+                />
+              ))}
+            </Group>
+          )}
+          {left.length > 0 && (
+            <Group
+              title={t("From people who left {organization}", {
+                organization: organizationOf(state).name,
+              })}
+            >
+              {left.map((share) => (
+                <Row
+                  key={share.id}
+                  left={{
+                    returns: share.returns,
+                    onAction: (action) => {
+                      onSaid("");
+                      setLeaving({ id: share.id, action });
+                    },
+                  }}
+                  onReview={() => setReviewing(true)}
+                  share={share}
+                  status={statusOf(state, share)}
+                />
+              ))}
+            </Group>
+          )}
+        </>
       )}
       {edited && open && (
         <LinkDialog
           action={open.action}
           onClose={() => setOpen(null)}
           onSaved={onSaid}
-          returnTo={() =>
-            document
-              .getElementById(`share-${edited.id}`)
-              ?.querySelector<HTMLElement>("[aria-haspopup]") ??
-            document.getElementById("list-title")
-          }
+          returnTo={menuOf(edited.id)}
           share={edited}
+        />
+      )}
+      {former && leaving && (
+        <LeftDialog
+          action={leaving.action}
+          onClose={() => setLeaving(null)}
+          onSaved={onSaid}
+          returnTo={menuOf(former.id)}
+          share={former}
+          state={state}
         />
       )}
       <Dialog
@@ -335,52 +430,78 @@ function Links({
   );
 }
 
+function Group({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className="grid gap-3">
+      <h2 className="font-medium">{title}</h2>
+      <ul className="border-border-default border-t">{children}</ul>
+    </section>
+  );
+}
+
 function Row({
   share,
   status,
+  why,
+  left,
   onAction,
   onReview,
 }: {
   share: Share;
   status: Status;
-  onAction: (action: LinkAction) => void;
-  onReview: () => void;
+  /** For a page that was taken down: what its decision says now. */
+  why?: string;
+  /** For a link from someone who left. */
+  left?: { returns: boolean; onAction: (action: LeftAction) => void };
+  onAction?: (action: LinkAction) => void;
+  onReview?: () => void;
 }) {
   const text = useText();
   const { t, to, monthDay } = text;
   const { id, title, request, createdAt } = share;
   const results = shownResults(share);
+  const removed = status === "removed";
   const path = to(sharePath(id));
+  const decision = `${to(ROUTES.decision)}?page=${id}`;
+  const by = share.by ?? FORMER_MEMBER;
   const words = {
     on: [t("On"), t("Anyone with the link")],
     off: [t("Off"), t("Link doesn't work")],
     review: [t("Under review"), t("Hidden while we check it")],
+    removed: [t("Taken down"), why],
   }[status];
   const quiet = "text-secondary text-text-secondary";
   const date = t("Shared {date}", { date: monthDay(createdAt) });
+  const shows = t("Shows {parts}", { parts: sharedParts(share, text).shown });
   return (
     <li className={ROW} id={`share-${id}`}>
       <Thumb
         second={results?.[1] && sampleFor(results[1].request)}
-        still={sampleFor(results?.[0]?.request ?? request)}
+        still={
+          removed ? undefined : sampleFor(results?.[0]?.request ?? request)
+        }
       />
       <div className="min-w-0 flex-1">
-        <h2 className="wrap-anywhere font-medium">
-          {status === "on" ? (
+        <h3 className="wrap-anywhere font-medium">
+          {status === "on" || removed ? (
             <a
               className="text-text-primary no-underline after:absolute after:inset-0 hover:underline"
-              href={path}
+              href={removed ? decision : path}
             >
               {title}
             </a>
           ) : (
             title
           )}
-        </h2>
+        </h3>
         <p className="md:hidden">{words[0]}</p>
-        <p className={`${quiet} lg:hidden`}>{date}</p>
+        <p className={`${quiet} lg:hidden`}>
+          {left
+            ? t("{name}, {date}", { name: by, date: monthDay(createdAt) })
+            : date}
+        </p>
         <p className={`${quiet} max-lg:hidden`}>
-          {t("Shows {parts}", { parts: sharedParts(share, text).shown })}
+          {left ? `${t("Shared by {name}.", { name: by })} ${shows}` : shows}
         </p>
       </div>
       <p className="w-44 flex-none max-lg:hidden">{date}</p>
@@ -389,7 +510,12 @@ function Row({
         <p className={quiet}>{words[1]}</p>
       </div>
       <RowMenu label={t("More for: {title}", { title })}>
-        {status === "review" ? (
+        {removed ? (
+          <DropdownMenuItem render={<a href={decision} />}>
+            <CircleAlert aria-hidden size={16} strokeWidth={1.5} />
+            {why}
+          </DropdownMenuItem>
+        ) : status === "review" ? (
           <DropdownMenuItem onClick={onReview}>
             <CircleAlert aria-hidden size={16} strokeWidth={1.5} />
             {t("What happens now")}
@@ -407,20 +533,31 @@ function Row({
                 </CopyItem>
               </>
             )}
-            <DropdownMenuItem onClick={() => onAction("edit")}>
-              <Pencil aria-hidden size={16} strokeWidth={1.5} />
-              {t("Change what it shows")}
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              onClick={() => onAction(status === "on" ? "off" : "on")}
-            >
-              {status === "on" ? (
-                <EyeOff aria-hidden size={16} strokeWidth={1.5} />
-              ) : (
-                <Eye aria-hidden size={16} strokeWidth={1.5} />
-              )}
-              {status === "on" ? t("Turn off link") : t("Turn on link")}
-            </DropdownMenuItem>
+            {onAction && (
+              <DropdownMenuItem onClick={() => onAction("edit")}>
+                <Pencil aria-hidden size={16} strokeWidth={1.5} />
+                {t("Change what it shows")}
+              </DropdownMenuItem>
+            )}
+            {left && !left.returns ? (
+              <DropdownMenuItem onClick={() => left.onAction("why")}>
+                <CircleAlert aria-hidden size={16} strokeWidth={1.5} />
+                {t("Why it stays off")}
+              </DropdownMenuItem>
+            ) : (
+              <DropdownMenuItem
+                onClick={() =>
+                  (left?.onAction ?? onAction)?.(status === "on" ? "off" : "on")
+                }
+              >
+                {status === "on" ? (
+                  <EyeOff aria-hidden size={16} strokeWidth={1.5} />
+                ) : (
+                  <Eye aria-hidden size={16} strokeWidth={1.5} />
+                )}
+                {status === "on" ? t("Turn off link") : t("Turn on link")}
+              </DropdownMenuItem>
+            )}
           </>
         )}
       </RowMenu>
