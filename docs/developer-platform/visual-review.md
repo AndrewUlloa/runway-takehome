@@ -619,7 +619,7 @@ Dark pictures were viewed at 390, 768 and 1440. The light column says how much o
 | POL-2, POL-3 | Pass | 390 | None. The scroll position and the Details gap are fixed |
 | POL-1 | Pass | Not viewed | None. The restored pictures were viewed in dark |
 | Members, new states | Pass | 390 | None. Members 16 uses the ACC-6-03 dialog |
-| BIL-1 page, BIL-2, BIL-3, BIL-5, LIM, USE-2 | Pass, one question | 390, 768 and 1440 for the round 9 changes. 390, and an earlier set at 1440, for the rest | Round 9 stacks the buttons in LIM-3-08. BIL-2-02, 03, 04 and 12 show the full autobilling terms above the button at 390 only. The console thread was asked if that is on purpose |
+| BIL-1 page, BIL-2, BIL-3, BIL-5, LIM, USE-2 | Pass, one small point | 390, 768 and 1440 for the round 9 changes. 390, and an earlier set at 1440, for the rest | Round 9 stacks the buttons in LIM-3-08. BIL-2-02, 03, 04, 06, 12 and the new 14 show the full autobilling terms above the buttons at every size. At 320, BIL-2-change and BIL-2-change-and-pay stack their buttons, where the other 320 sheets put them side by side |
 | KEY-2, KEY-3, KEY-5, KEY-6, KEY-7, R2 key pages | Pass | 390. KEY-6 and the changed KEY-3 and KEY-7 screens at 768 too | None. The 320 pictures were viewed too |
 | Request details: USE-3-11 to 17, POL-1-01 and R3-USE-3-01 | Pass | 390, and some at 768 | None. Labels and values share a line, measured at 390. Sentences say "canceled", and the status label keeps "Cancelled" to match the API |
 
