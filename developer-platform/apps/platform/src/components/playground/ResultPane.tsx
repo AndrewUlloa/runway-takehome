@@ -1,24 +1,27 @@
-import aquarium from "@repo/shared/assets/aquarium.webp";
 import { CopyButton } from "@repo/shared/CopyButton";
-import { ROUTES } from "@repo/shared/content/links";
 import { useText } from "@repo/shared/content/text";
 import { cn } from "@repo/shared/lib/utils";
-import { AQUARIUM_PROMPT, PRESETS } from "@repo/shared/sim/presets";
+import {
+  AQUARIUM_STILL_PROMPT,
+  type Preset,
+  presetById,
+  presetFor,
+} from "@repo/shared/sim/presets";
 import { creditCost, type GenerationRequest } from "@repo/shared/sim/request";
 import type { Run, Task } from "@repo/shared/sim/task";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
-import { CircleAlert, CircleCheck, Download, LoaderCircle } from "lucide-react";
-import { type ReactNode, type Ref, useState } from "react";
-import hay from "../../assets/hay.webp";
-import moss from "../../assets/moss.webp";
-import { PolicyText } from "../terms";
-
-const sampleFor = ({ model, promptText }: GenerationRequest) =>
-  model === "aleph2" && promptText === AQUARIUM_PROMPT
-    ? { ...aquarium, alt: "A white truck carrying a glass aquarium of coral." }
-    : { ...hay, alt: "A small white truck stacked high with hay bales." };
-
-const ORIGINAL = { ...moss, alt: "The same lot, with a truck lost in vines." };
+import {
+  CircleAlert,
+  CircleCheck,
+  Clock,
+  Download,
+  LoaderCircle,
+} from "lucide-react";
+import { type ComponentProps, type ReactNode, type Ref, useState } from "react";
+import { LINKS } from "../terms";
+import { clipOf, STILLS, sampleFor } from "./clips";
+import { isWithheld } from "./runs";
+import { ShareButton } from "./ShareDialog";
 
 /** The sample file stands in for the result. No model runs. */
 export function DownloadLink({
@@ -40,17 +43,6 @@ export function DownloadLink({
       <Download aria-hidden size={16} strokeWidth={1.5} />
       {t("Download")}
     </ButtonLink>
-  );
-}
-
-/** Tablets leave the charge to the code drawer, because the pane is narrow. */
-function Ended({ text }: { text: string }) {
-  const at = text.search(/[,、]/);
-  return (
-    <span>
-      {text.slice(0, at)}
-      <span className="md:max-lg:hidden">{text.slice(at)}</span>
-    </span>
   );
 }
 
@@ -123,37 +115,62 @@ function Message({
   );
 }
 
+/** The clip stays on screen while its edit waits, or after it failed. */
+function Beside({
+  image,
+  title,
+  titleRef,
+  children,
+  actions,
+}: {
+  image: ComponentProps<typeof Still>["image"];
+  title: string;
+  titleRef: Ref<HTMLHeadingElement>;
+  children: ReactNode;
+  actions?: ReactNode;
+}) {
+  const { t } = useText();
+  return (
+    <div className={cn(WITH_ASIDE, "grid gap-3")}>
+      <Still badge={t("Original")} image={image} />
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="grid flex-1 basis-60 gap-1">
+          <h2 className="font-medium outline-none" ref={titleRef} tabIndex={-1}>
+            {title}
+          </h2>
+          <p className="text-text-secondary">{children}</p>
+        </div>
+        {actions}
+      </div>
+    </div>
+  );
+}
+
+/** As wide as a result, which has suggestions at its side. */
+const WITH_ASIDE = "xl:me-[calc(150px+var(--space-gutter))]";
+
 interface Props {
   request: GenerationRequest;
   run: Run | null;
   task: Task | null;
   online: boolean;
   titleRef: Ref<HTMLHeadingElement>;
-  viewCode: ReactNode;
   onEdit: () => void;
-  /** Null when the credits left don't cover another run. */
-  again: { cost: number; onClick: () => void } | null;
-  onSuggest: (prompt: string) => void;
+  /** Opens another starting point, with a prompt of its own if there is one. */
+  onSuggest: (preset: string, prompt?: string) => void;
 }
 
 export function ResultPane(props: Props) {
   const text = useText();
-  const { lang, t, to, credits, trialCredits, seconds } = text;
-  const { request, run, task, online, titleRef, viewCode } = props;
+  const { lang, t, credits, trialCredits, seconds } = text;
+  const { request, run, task, online, titleRef } = props;
   const [side, setSide] = useState<"original" | "result">("result");
 
   const status = () => {
     if (!task) return t("Sample result. Yours will look different.");
     if (!online && !isDone(task)) return t("Reconnecting…");
     if (task.status === "SUCCEEDED") {
-      return (
-        <Ended
-          text={t("Finished in {time}, {credits} used", {
-            time: seconds(task.elapsedMs),
-            credits: credits(task.credits),
-          })}
-        />
-      );
+      return t("Finished in {time}", { time: seconds(task.elapsedMs) });
     }
     if (task.status === "RUNNING") {
       return t("Running for {time}", {
@@ -161,25 +178,10 @@ export function ResultPane(props: Props) {
       });
     }
     if (task.status === "FAILED") {
-      return (
-        <Ended
-          text={t("Stopped after {time}, {credits} used", {
-            time: seconds(task.elapsedMs),
-            credits: credits(task.credits),
-          })}
-        />
-      );
+      if (task.credits > 0) return t("Blocked");
+      return isWithheld(task) ? t("Not released") : t("Failed");
     }
-    if (task.status === "CANCELLED") {
-      return (
-        <Ended
-          text={t("Canceled, {credits} used", {
-            credits: credits(task.credits),
-          })}
-        />
-      );
-    }
-    return task.status === "THROTTLED" ? t("In the queue") : t("Starting");
+    return task.status === "CANCELLED" ? t("Canceled") : t("Queued");
   };
 
   const body = () => {
@@ -190,26 +192,9 @@ export function ResultPane(props: Props) {
     }
     const portrait = isPortrait(run.draft.request);
     const edit = run.draft.request.model === "aleph2";
-    const again = props.again ? (
-      <Button
-        className={BESIDE_RUN}
-        onClick={props.again.onClick}
-        size="lg"
-        variant="primary"
-      >
-        {t("Run again for {credits}", {
-          credits: credits(props.again.cost),
-        })}
-      </Button>
-    ) : (
-      <ButtonLink
-        className={BESIDE_RUN}
-        href={`${to(ROUTES.credits)}?add`}
-        size="lg"
-        variant="primary"
-      >
-        {t("Add credits")}
-      </ButtonLink>
+    const original = clipOf(run.draft.request)?.still ?? STILLS.moss;
+    const waiting = t(
+      "Your organization can run 1 video at a time. This one starts when the current run finishes. Waiting is free.",
     );
 
     if (!online && !isDone(task)) {
@@ -222,17 +207,23 @@ export function ResultPane(props: Props) {
       );
     }
     if (task.status === "THROTTLED") {
-      return (
+      return edit ? (
+        <Beside
+          image={original}
+          title={t("Waiting for a free slot")}
+          titleRef={titleRef}
+        >
+          {waiting}
+        </Beside>
+      ) : (
         <Message title={t("Waiting for a free slot")} titleRef={titleRef}>
-          {t(
-            "This one starts when a slot opens up. Waiting is free, and you can still cancel.",
-          )}
+          {waiting}
         </Message>
       );
     }
     if (task.status === "CANCELLED") {
       return (
-        <Message actions={again} title={t("Run canceled")} titleRef={titleRef}>
+        <Message title={t("Run canceled")} titleRef={titleRef}>
           {t(
             "Your prompt and settings are still here. The charge for this run is 0 credits.",
           )}
@@ -240,62 +231,91 @@ export function ResultPane(props: Props) {
       );
     }
     if (task.status === "FAILED") {
-      return task.credits > 0 ? (
-        <Message
-          actions={
-            <Button
-              className={BESIDE_RUN}
-              onClick={props.onEdit}
-              size="lg"
-              variant="primary"
-            >
-              {t("Edit request")}
-            </Button>
-          }
-          title={t("This request wasn't allowed")}
+      const cost = (run.source === "trial" ? trialCredits : credits)(
+        creditCost(run.draft),
+      );
+      if (task.credits > 0 || isWithheld(task))
+        return (
+          <Message
+            actions={
+              <>
+                <Button
+                  className={BESIDE_RUN}
+                  onClick={props.onEdit}
+                  size="lg"
+                  variant="primary"
+                >
+                  {t("Edit request")}
+                </Button>
+                <ButtonLink
+                  href={LINKS.usage}
+                  rel="noreferrer"
+                  size="lg"
+                  target="_blank"
+                  variant="secondary"
+                >
+                  {t("Read the policy")}
+                  <span className="visually-hidden">
+                    {" "}
+                    {t("(opens in a new tab)")}
+                  </span>
+                </ButtonLink>
+              </>
+            }
+            title={
+              task.credits > 0
+                ? t("This request wasn't allowed")
+                : t("The result wasn't allowed")
+            }
+            titleRef={titleRef}
+          >
+            {task.credits > 0
+              ? t(
+                  "It appears to break the Usage Policy. It used {credits}. Retrying the same request won't help.",
+                  { credits: cost },
+                )
+              : t(
+                  "Runway checked the finished result and didn't release it. Your {credits} are back. A different prompt may work.",
+                  { credits: cost },
+                )}
+          </Message>
+        );
+      const copy = (
+        <CopyButton label={t("Copy task ID")} text={task.id}>
+          {t("Copy task ID")}
+        </CopyButton>
+      );
+      const words = t(
+        "Your {credits} are back. Try an input without a logo, watermark or text.",
+        { credits: cost },
+      );
+      const heading = t("We couldn't finish this result");
+      return edit ? (
+        <Beside
+          actions={copy}
+          image={original}
+          title={heading}
           titleRef={titleRef}
         >
-          <PolicyText
-            links={["usage"]}
-            text={t(
-              "It appears to break the [Usage Policy]. It used {credits}. Retrying the same request won't help.",
-              { credits: credits(task.credits) },
-            )}
-          />
-        </Message>
+          {words}
+        </Beside>
       ) : (
-        <Message
-          actions={
-            <>
-              {again}
-              <CopyButton label={t("Copy task ID")} text={task.id}>
-                {t("Copy task ID")}
-              </CopyButton>
-            </>
-          }
-          title={t("Something went wrong on our side")}
-          titleRef={titleRef}
-        >
-          {run.source === "trial"
-            ? t("You weren't charged. The {credits} are yours again.", {
-                credits: trialCredits(creditCost(run.draft)),
-              })
-            : t(
-                "You weren't charged. The {credits} are back in your balance.",
-                {
-                  credits: credits(creditCost(run.draft)),
-                },
-              )}
+        <Message actions={copy} title={heading} titleRef={titleRef}>
+          {words}
         </Message>
       );
     }
     if (task.status !== "SUCCEEDED") {
       const percent = Math.round(task.progress * 100);
-      const label = edit ? t("Editing your video") : t("Creating your image");
+      const label = edit
+        ? t("Editing your video")
+        : run.draft.request.model === "gen4_image"
+          ? t("Creating your image")
+          : t("Creating your video");
       return (
-        <div className="grid gap-3">
+        <div className={cn(WITH_ASIDE, "grid gap-3")}>
           {edit ? (
-            <Still badge={t("Original")} image={ORIGINAL} />
+            <Still badge={t("Original")} image={original} />
           ) : (
             <div
               className={cn(frame(portrait), "rounded-xl bg-bg-secondary")}
@@ -320,9 +340,7 @@ export function ResultPane(props: Props) {
               {lang === "ja" ? "、" : ", "}
               {text.percent(task.progress)}
             </p>
-            <p className="text-text-secondary">
-              {t("You can close this page. The run keeps going.")}
-            </p>
+            <p className="text-text-secondary">{t("Your prompt is saved")}</p>
           </div>
         </div>
       );
@@ -330,15 +348,15 @@ export function ResultPane(props: Props) {
 
     const image = sampleFor(run.draft.request);
     return (
-      <div className="grid items-start gap-(--space-gutter) lg:grid-cols-[minmax(0,1fr)_150px]">
+      <div className="grid items-start gap-(--space-gutter) xl:grid-cols-[minmax(0,1fr)_150px]">
         <div className="grid gap-3">
           <Still
-            image={edit && side === "original" ? ORIGINAL : image}
+            image={edit && side === "original" ? original : image}
             portrait={portrait}
           />
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-secondary text-text-secondary md:max-lg:w-full">
-              {t("Sample result. No model ran.")}
+            <p className="text-secondary text-text-secondary md:max-xl:w-full">
+              {t("Sample result, shown as a still. No model ran.")}
             </p>
             {edit && (
               <fieldset className="flex rounded-lg bg-bg-secondary p-1 max-md:w-full">
@@ -356,41 +374,31 @@ export function ResultPane(props: Props) {
                 ))}
               </fieldset>
             )}
-            <DownloadLink
-              className="max-md:hidden lg:hidden"
-              request={run.draft.request}
-            />
+            <div className="flex flex-wrap gap-2 max-md:hidden xl:hidden">
+              <DownloadLink request={run.draft.request} />
+              <ShareButton run={run} />
+            </div>
           </div>
         </div>
-        {edit ? (
-          <Next
-            action={
-              <Button
-                onClick={() => props.onSuggest(AQUARIUM_PROMPT)}
-                variant="secondary"
-              >
-                {t("Use prompt")}
-              </Button>
-            }
-            image={aquarium}
-            text={t("Fills in the prompt. Nothing runs yet.")}
-            title={t("Carry an aquarium")}
-          />
-        ) : (
-          <Next
-            action={
-              <ButtonLink
-                href={`${to(ROUTES.playground)}?start=${PRESETS[1].id}`}
-                variant="secondary"
-              >
-                {t("Open sample")}
-              </ButtonLink>
-            }
-            image={moss}
-            text={t("Aleph 2.0 on a sample clip, 84 credits.")}
-            title={t("Now edit a video")}
-          />
-        )}
+        <section className="grid gap-3 max-xl:grid-cols-2">
+          <div className="max-xl:col-span-2">
+            <h2 className="font-medium">
+              {edit ? t("Try next") : t("Now edit a video")}
+            </h2>
+            <p className="text-secondary text-text-secondary">
+              {t("Fills in the prompt. Nothing runs yet.")}
+            </p>
+          </div>
+          {suggestions(run.draft.request).map((item) => (
+            <Next
+              image={item.image}
+              key={item.title}
+              onClick={() => props.onSuggest(item.preset, item.prompt)}
+              price={credits(creditCost(presetOf(item.preset).draft))}
+              title={t(item.title)}
+            />
+          ))}
+        </section>
       </div>
     );
   };
@@ -398,8 +406,16 @@ export function ResultPane(props: Props) {
   return (
     <div className="flex min-h-full flex-col gap-3 p-(--space-panel-padding)">
       <div className="flex min-h-10 items-center justify-between gap-2">
-        <p className="flex min-w-0 items-center gap-2 text-text-secondary tabular-nums">
-          {task && !isDone(task) && online && (
+        <p className="flex min-w-0 items-center gap-2 tabular-nums max-md:flex-1">
+          {isQueued(task) && online && (
+            <Clock
+              aria-hidden
+              className="flex-none text-text-accent"
+              size={16}
+              strokeWidth={1.5}
+            />
+          )}
+          {task?.status === "RUNNING" && online && (
             <LoaderCircle
               aria-hidden
               className="flex-none animate-spin text-text-accent motion-reduce:hidden"
@@ -424,15 +440,24 @@ export function ResultPane(props: Props) {
             />
           )}
           {status()}
+          {task && task.status !== "RUNNING" && (
+            <span className="text-secondary text-text-secondary max-md:ms-auto max-md:text-end">
+              {isDone(task)
+                ? t("{credits} used", { credits: credits(task.credits) })
+                : t("{credits} reserved", { credits: credits(task.credits) })}
+            </span>
+          )}
         </p>
         <div className="flex flex-none gap-2">
           {run && task?.status === "SUCCEEDED" && (
-            <DownloadLink
-              className="max-lg:hidden"
-              request={run.draft.request}
-            />
+            <>
+              <DownloadLink
+                className="max-xl:hidden"
+                request={run.draft.request}
+              />
+              <ShareButton className="max-xl:hidden" run={run} />
+            </>
           )}
-          {viewCode}
         </div>
       </div>
       {body()}
@@ -443,31 +468,65 @@ export function ResultPane(props: Props) {
 const isDone = ({ status }: Task) =>
   status === "SUCCEEDED" || status === "FAILED" || status === "CANCELLED";
 
-function Next({
+const isQueued = (task: Task | null) =>
+  task?.status === "PENDING" || task?.status === "THROTTLED";
+
+const presetOf = (id: string) => presetById(id) as Preset;
+
+const SWAP = {
+  preset: "swap-an-object",
+  title: "Swap the truck",
+  image: STILLS.hay,
+};
+const OVERGROW = {
+  preset: "change-over-time",
+  title: "Overgrow the truck",
+  image: STILLS.moss,
+};
+const AQUARIUM = {
+  preset: "create-a-still",
+  title: "Aquarium still",
+  image: STILLS.aquarium,
+  prompt: AQUARIUM_STILL_PROMPT,
+};
+
+const suggestions = (
+  request: GenerationRequest,
+): readonly (typeof SWAP & { prompt?: string })[] => {
+  if (request.model !== "aleph2") return [SWAP, OVERGROW];
+  return [
+    AQUARIUM,
+    presetFor(request).id === OVERGROW.preset ? SWAP : OVERGROW,
+  ];
+};
+
+/** One suggestion. It fills in the settings and never starts a run. */
+const Next = ({
   image,
   title,
-  text,
-  action,
+  price,
+  onClick,
 }: {
   image: { src: string; width: number; height: number };
   title: string;
-  text: string;
-  action: ReactNode;
-}) {
-  return (
-    <section className="grid gap-x-3 gap-y-2 max-lg:grid-cols-[120px_minmax(0,1fr)] max-lg:items-center max-lg:rounded-xl max-lg:bg-bg-secondary max-lg:p-2">
-      <img
-        alt=""
-        className="aspect-video w-full rounded-lg object-cover"
-        height={image.height}
-        src={image.src}
-        width={image.width}
-      />
-      <div className="grid justify-items-start gap-1">
-        <h2 className="font-medium">{title}</h2>
-        <p className="text-secondary text-text-secondary">{text}</p>
-        <div className="mt-1">{action}</div>
-      </div>
-    </section>
-  );
-}
+  price: string;
+  onClick: () => void;
+}) => (
+  <button
+    className="group grid w-full cursor-pointer gap-2 rounded-lg text-start text-text-primary max-xl:grid-cols-[48px_minmax(0,1fr)] max-xl:items-center"
+    onClick={onClick}
+    type="button"
+  >
+    <img
+      alt=""
+      className="aspect-video w-full rounded-lg object-cover max-xl:aspect-square"
+      height={image.height}
+      src={image.src}
+      width={image.width}
+    />
+    <span className="grid">
+      <span className="group-hover:underline">{title}</span>
+      <span className="text-secondary text-text-secondary">{price}</span>
+    </span>
+  </button>
+);

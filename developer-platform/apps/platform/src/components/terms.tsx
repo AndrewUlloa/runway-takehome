@@ -7,7 +7,7 @@ import { Checkbox } from "@repo/shared/ui/checkbox";
 import type { DialogStep } from "@repo/shared/ui/dialog";
 import { Hint } from "@repo/shared/ui/field";
 
-const LINKS = {
+export const LINKS = {
   terms: "https://runway.com/terms-of-use",
   usage: "https://runway.com/safety/usage-policy",
   privacy: "https://runway.com/privacy-policy",

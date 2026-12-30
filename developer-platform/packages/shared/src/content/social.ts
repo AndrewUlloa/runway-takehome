@@ -17,6 +17,9 @@ const SIZE = { width: "1200", height: "630" };
 const published = (path: string) =>
   existsSync(join(process.cwd(), "../docs/public", path));
 
+/** What a link preview shows of a page. */
+export type Card = Pick<Page, "path" | "lang" | "versions" | "art">;
+
 interface Options {
   title: string;
   description: string;
@@ -27,7 +30,7 @@ interface Options {
 /** The image comes first, so an app that can't play video shows it. The video
  * is added once its file exists. */
 export function socialTags(
-  page: Page,
+  page: Card,
   { title, description, exists = published }: Options,
 ): Tag[] {
   const { lang } = page;

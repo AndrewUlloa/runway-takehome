@@ -33,6 +33,9 @@ export const buttonVariants = cva(
         /** For actions on a page. Larger on tablets and phones. */
         page: "text-secondary min-h-8 rounded-md px-3 max-lg:text-primary max-lg:min-h-10 max-lg:rounded-xl max-lg:px-4",
         icon: "size-8 rounded-md p-0",
+        /** An icon among a page's actions. */
+        "page-icon":
+          "size-8 flex-none rounded-md p-0 max-lg:size-10 max-lg:rounded-xl",
         round: "size-8 flex-none rounded-full p-0",
         pill: "text-secondary min-h-8 rounded-full ps-2.5 pe-3",
         /** For a whole question, which can take two lines. */

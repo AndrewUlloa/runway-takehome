@@ -15,6 +15,20 @@ import { SAMPLE_KEYS, type SampleKey } from "./sample";
 
 export const CONSOLE_MODELS = {
   "gen4.5": { name: "Gen-4.5", kind: "Video", size: "720p", perSecond: 12 },
+  // The next three come only from comparing models in the playground.
+  kling_4: { name: "Kling 4.0", kind: "Video", size: "720p", perSecond: 15.7 },
+  seedance2_6: {
+    name: "Seedance 2.6",
+    kind: "Video",
+    size: "720p",
+    perSecond: 32,
+  },
+  seedance2_5: {
+    name: "Seedance 2.5",
+    kind: "Video",
+    size: "720p",
+    perSecond: 30,
+  },
   aleph2: {
     name: "Aleph 2.0",
     kind: "Video editing",
@@ -779,11 +793,12 @@ function replay(state: DemoState, now: number) {
 export const arrivedCredits = (state: DemoState, now: number) =>
   arrived(state, now).reduce((sum, entry) => sum + entry.charged, 0);
 
-const isQuickstart = ({ request }: Draft) =>
+/** The quickstart sends this request from code. */
+export const isQuickstart = ({ request }: Draft) =>
   request.promptText === QUICKSTART.request.promptText;
 
 const lengthOf = (request: GenerationRequest, clipSeconds: number | null) =>
-  request.model === "gen4.5"
+  "duration" in request
     ? request.duration
     : request.model === "aleph2"
       ? clipSeconds
@@ -822,12 +837,17 @@ function fromRun(run: Run, { keys }: DemoState): Entry {
     outcome:
       cancelledAt !== null
         ? "cancelled"
-        : scenario === "moderated"
+        : scenario === "moderated" || scenario === "withheld"
           ? "refused"
           : scenario === "internal"
             ? "failed"
             : "succeeded",
-    code: cancelledAt === null ? (CODES[scenario] ?? null) : null,
+    code:
+      cancelledAt !== null
+        ? null
+        : scenario === "withheld"
+          ? (end.failureCode ?? null)
+          : (CODES[scenario] ?? null),
     cost: creditCost(draft),
     charged: end.credits,
     trial: run.source === "trial",

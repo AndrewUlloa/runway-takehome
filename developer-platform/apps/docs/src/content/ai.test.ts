@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { LANGS, LOCALES, localPath } from "@repo/shared/content/locales";
 import { markdownPath, versionsOf } from "@repo/shared/content/page";
-import { PLATFORM_PAGES } from "@repo/shared/content/platform-pages";
+import { PLATFORM_PAGES, UNLISTED } from "@repo/shared/content/platform-pages";
 import { structuredData } from "@repo/shared/content/schema";
 import { HIDDEN, SITE, SOURCE } from "@repo/shared/content/site";
 import { socialTags } from "@repo/shared/content/social";
@@ -59,6 +59,13 @@ describe("link previews", () => {
   it("leaves the video out until its file exists", () => {
     expect(tags(PAGES[0], false)["og:video"]).toBeUndefined();
     expect(tags(PAGES[0], false)["og:image"]).toBeDefined();
+  });
+
+  it("has images for the sample gift and share in every language", () => {
+    const files = readdirSync(repo("apps/docs/public/og"));
+    for (const lang of LANGS)
+      for (const file of ["gift", "share"])
+        expect(files).toContain(`${file}-og-${lang}.jpg`);
   });
 
   it("stops the build when an image is missing", () => {
@@ -133,6 +140,14 @@ describe("Markdown", () => {
     ])
       expect(route(path, "text/markdown").path).toBe(path);
   });
+
+  it("answers with the page when it has no Markdown", () => {
+    for (const path of ["/playground/shared", "/share/k7p2m", "/fr/gift/k3f9a"])
+      expect(route(path, "text/markdown")).toMatchObject({
+        service: "platform",
+        path,
+      });
+  });
 });
 
 describe("discovery files", () => {
@@ -164,7 +179,8 @@ describe("discovery files", () => {
         .map((file) => `/${file.replace(".astro", "")}`),
       ...files("apps/platform/app/[lang]")
         .filter((file) => file.endsWith("page.tsx"))
-        .map((file) => `/${file.replace("/page.tsx", "")}`),
+        .map((file) => `/${file.replace("/page.tsx", "")}`)
+        .filter((path) => !UNLISTED.includes(path)),
     ].flatMap(everyLanguage);
     // One file makes a page for each operation in Runway's API. In English only.
     const reference = [
@@ -431,6 +447,77 @@ describe("translated pages", () => {
       ],
       "apps/platform/src/components/console/SignUp.tsx": ["shared", "sign-up"],
       "apps/platform/src/components/playground/PlaygroundNav.tsx": ["nav"],
+      "apps/platform/src/components/playground/Compare.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "compare",
+      ],
+      "apps/platform/src/components/playground/Gift.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "gift",
+      ],
+      "apps/platform/src/components/playground/Import.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "import",
+      ],
+      "apps/platform/src/components/playground/ReportDialog.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
+      ],
+      "apps/platform/src/components/playground/History.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "lists",
+      ],
+      "apps/platform/src/components/playground/List.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "lists",
+      ],
+      "apps/platform/src/components/playground/runs.ts": [
+        "shared",
+        "nav",
+        "playground",
+        "lists",
+      ],
+      "apps/platform/src/components/playground/Start.tsx": [
+        "shared",
+        "nav",
+        "playground",
+      ],
+      "apps/platform/src/components/playground/SharedList.tsx": [
+        "lists",
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
+      ],
+      "apps/platform/src/components/playground/ShareDialog.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
+      ],
+      "apps/platform/src/components/playground/SharePage.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
+      ],
+      "apps/platform/src/components/playground/use-gate.tsx": [
+        "shared",
+        "nav",
+        "playground",
+      ],
       "apps/platform/src/components/playground/CodePane.tsx": [
         "shared",
         "nav",
