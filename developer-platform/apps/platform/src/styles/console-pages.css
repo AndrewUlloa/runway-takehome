@@ -451,6 +451,7 @@ button.project > svg {
 }
 
 .project-credits > .share-bar {
+  background: var(--color-bg-selected);
   flex: 1;
   min-width: 0;
   height: 8px;
@@ -722,6 +723,13 @@ button.project > svg {
   background: var(--color-control-bg);
   color: var(--color-text-primary);
   font: inherit;
+}
+
+@media (768px <= width < 1024px) {
+  .search-field > input {
+    height: 40px;
+    border-radius: var(--radius-xl);
+  }
 }
 
 .search-field > button {
@@ -1332,7 +1340,7 @@ button.project > svg {
   overflow: hidden;
   height: 6px;
   border-radius: var(--radius-full);
-  background: var(--color-bg-selected);
+  background: var(--color-control-off);
 }
 
 .meter > div > span {
@@ -1865,7 +1873,7 @@ button.project > svg {
   overflow: hidden;
   height: 6px;
   border-radius: var(--radius-full);
-  background: var(--color-bg-selected);
+  background: var(--color-control-off);
 }
 
 .share-bar > span {
@@ -2332,12 +2340,32 @@ button.project > svg {
   margin-block-start: var(--space-8);
 }
 
-.keys-of {
+.key-list {
+  display: grid;
+  gap: var(--space-8);
+  min-width: 0;
+}
+
+.key-list > p {
+  margin-block-start: var(--space-24);
+}
+
+.key-filters + .empty {
+  padding-block-start: var(--space-24);
+}
+
+.key-filters {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: var(--space-8) var(--space-16);
+  gap: var(--space-16);
+}
+
+.key-filters > p {
+  flex: none;
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
 }
 
 .auth[data-invitation] {
@@ -2345,8 +2373,35 @@ button.project > svg {
 }
 
 /* Who a key belongs to has its own column only where there is room. */
-@media (width >= 1360px) {
-  .keys small[data-keeper] {
+.keys [data-cell="status"] {
+  white-space: nowrap;
+}
+
+/* The last two columns go first as the page gets narrow. */
+@media (width >= 768px) {
+  .key-list {
+    gap: var(--space-16);
+  }
+
+  .key-filters .search-field {
+    width: 240px;
+  }
+
+  .keys thead th {
+    width: 132px;
+  }
+
+  .keys :is(th, td)[data-spent] {
+    text-align: end;
+  }
+
+  .keys :is(th, td)[data-keeper] {
+    padding-inline-start: var(--space-16);
+  }
+}
+
+@media (width < 1280px) {
+  .keys :is(th, td)[data-spent] {
     display: none;
   }
 }
@@ -2354,13 +2409,6 @@ button.project > svg {
 @media (width < 1360px) {
   .keys :is(th, td)[data-keeper] {
     display: none;
-  }
-}
-
-/* Under the name it makes a third line. */
-@media (768px <= width < 1360px) {
-  .keys tbody th:has(small[data-keeper]) {
-    padding-block: var(--space-12);
   }
 }
 
@@ -3106,4 +3154,13 @@ button.project > svg {
   .key-section .key-actions > [data-slot="button"] {
     flex: 1 0 100%;
   }
+}
+
+/* A sentence that leads to an example. */
+.demo-note {
+  color: var(--color-text-secondary);
+}
+
+.demo-note a {
+  color: var(--color-text-primary);
 }

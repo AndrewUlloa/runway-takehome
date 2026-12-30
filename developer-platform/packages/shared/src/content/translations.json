@@ -7818,18 +7818,6 @@
       "fr": "Vous pouvez voir les clés, mais pas les modifier. Pour en créer : {people}.",
       "pt-br": "Você pode ver as chaves, mas não mudá-las. Quem pode criá-las: {people}."
     },
-    "Keys that belong to {name}": {
-      "ja": "{name}さんのキー",
-      "ko": "{name} 님의 키",
-      "fr": "Clés de {name}",
-      "pt-br": "Chaves de {name}"
-    },
-    "Show every key": {
-      "ja": "すべてのキーを表示",
-      "ko": "모든 키 보기",
-      "fr": "Afficher toutes les clés",
-      "pt-br": "Mostrar todas as chaves"
-    },
     "No keys here belong to {name}.": {
       "ja": "ここに{name}さんのキーはありません。",
       "ko": "여기에 {name} 님의 키는 없습니다.",
@@ -7841,7 +7829,19 @@
       "ko": "담당자",
       "fr": "Appartient à",
       "pt-br": "Pertence a"
-    }
+    },
+    "Belongs to anyone": {},
+    "Clear the filters to see all {count} keys.": {},
+    "Clear the filters to see your key.": {},
+    "Credits, 24 hours": {},
+    "No key has “{query}” in its name or ending.": {},
+    "No keys match": {},
+    "{count} day old": {},
+    "{count} days old": {},
+    "{count} need attention": {},
+    "{count} needs attention": {},
+    "{count} of {total} keys match": {},
+    "{count} of {total} keys matches": {}
   },
   "playground": {
     "A sample address, filled in for you. You can't type your own in this demo.": {
@@ -10164,6 +10164,42 @@
       "fr": "aujourd’hui",
       "pt-br": "hoje"
     },
+    "Any status": {
+      "ja": "すべての状態",
+      "ko": "모든 상태",
+      "fr": "Tous les statuts",
+      "pt-br": "Qualquer status"
+    },
+    "Credits update hourly, last at {time}.": {
+      "ja": "クレジットは1時間ごとに更新されます。最終更新：{time}。",
+      "ko": "크레딧은 1시간마다 업데이트됩니다. 마지막 업데이트: {time}.",
+      "fr": "Les crédits sont mis à jour toutes les heures. Dernière mise à jour : {time}.",
+      "pt-br": "Os créditos são atualizados a cada hora. Última atualização: {time}."
+    },
+    "Times are in {zone}.": {
+      "ja": "時刻は{zone}で表示しています。",
+      "ko": "시간은 {zone} 기준입니다.",
+      "fr": "Les heures sont en {zone}.",
+      "pt-br": "Os horários estão em {zone}."
+    },
+    "{count} key.": {
+      "ja": "{count}個のキー。",
+      "ko": "키 {count}개.",
+      "fr": "{count} clé.",
+      "pt-br": "{count} chave."
+    },
+    "{count} keys.": {
+      "ja": "{count}個のキー。",
+      "ko": "키 {count}개.",
+      "fr": "{count} clés.",
+      "pt-br": "{count} chaves."
+    },
+    "Close search": {
+      "ja": "検索を閉じる",
+      "ko": "검색 닫기",
+      "fr": "Fermer la recherche",
+      "pt-br": "Fechar busca"
+    },
     "No keys": {
       "ja": "なし",
       "ko": "없음",
@@ -10388,18 +10424,6 @@
       "fr": "Jusqu’à {count} à la fois par modèle",
       "pt-br": "Até {count} de uma vez por modelo"
     },
-    "{count} key.": {
-      "ja": "{count}個のキー。",
-      "ko": "키 {count}개.",
-      "fr": "{count} clé.",
-      "pt-br": "{count} chave."
-    },
-    "{count} keys.": {
-      "ja": "{count}個のキー。",
-      "ko": "키 {count}개.",
-      "fr": "{count} clés.",
-      "pt-br": "{count} chaves."
-    },
     "{count} of {all} requests failed": {
       "ja": "{all}件中{count}件のリクエストが失敗",
       "ko": "요청 {all}건 중 {count}건 실패",
@@ -10521,12 +10545,6 @@
       "ko": "여기에는 1시간 안에, 요청 페이지에는 바로 표시됩니다.",
       "fr": "Elle apparaît ici en moins d’une heure, et tout de suite dans Requêtes.",
       "pt-br": "Ela aparece aqui em até uma hora e, em Requisições, na hora."
-    },
-    "Credits update hourly, last at {time}.": {
-      "ja": "クレジットは1時間ごとに更新されます。最終更新：{time}。",
-      "ko": "크레딧은 1시간마다 업데이트됩니다. 마지막 업데이트: {time}.",
-      "fr": "Les crédits sont mis à jour toutes les heures. Dernière mise à jour : {time}.",
-      "pt-br": "Os créditos são atualizados a cada hora. Última atualização: {time}."
     },
     "These totals are from {time}.": {
       "ja": "この合計は{time}時点のものです。",
@@ -11123,18 +11141,6 @@
       "ko": "요청 ID로 검색",
       "fr": "Rechercher par ID de requête",
       "pt-br": "Buscar por ID da requisição"
-    },
-    "Close search": {
-      "ja": "検索を閉じる",
-      "ko": "검색 닫기",
-      "fr": "Fermer la recherche",
-      "pt-br": "Fechar busca"
-    },
-    "Any status": {
-      "ja": "すべての状態",
-      "ko": "모든 상태",
-      "fr": "Tous les statuts",
-      "pt-br": "Qualquer status"
     },
     "No requests match": {
       "ja": "一致するリクエストはありません",
@@ -16269,12 +16275,6 @@
       "ko": "감사 로그",
       "fr": "Journal d’audit",
       "pt-br": "Log de auditoria"
-    },
-    "Times are in {zone}.": {
-      "ja": "時刻は{zone}で表示しています。",
-      "ko": "시간은 {zone} 기준입니다.",
-      "fr": "Les heures sont en {zone}.",
-      "pt-br": "Os horários estão em {zone}."
     },
     "See all of the audit log": {
       "ja": "監査ログをすべて見る",
@@ -24615,7 +24615,8 @@
       "ko": "나갔습니다",
       "fr": "Vous avez quitté l’organisation",
       "pt-br": "Você saiu"
-    }
+    },
+    "To replace it without downtime, keep it now and rotate it from its page.": {}
   },
   "webhooks": {
     "A task succeeds": {

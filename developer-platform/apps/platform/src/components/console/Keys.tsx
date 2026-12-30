@@ -1,27 +1,26 @@
 "use client";
 
 import { CodeBlock } from "@repo/shared/CodeBlock";
-import {
-  capitalize,
-  dateFormat,
-  parseDate,
-  typedDate,
-} from "@repo/shared/content/format";
 import { ROUTES } from "@repo/shared/content/links";
-import { localized, type Text, useText } from "@repo/shared/content/text";
-import { activityOf } from "@repo/shared/sim/key-activity";
+import { localized, useText } from "@repo/shared/content/text";
+import { lastUpdate } from "@repo/shared/sim/console/ledger";
+import { activityOf, spentByKey } from "@repo/shared/sim/key-activity";
 import {
   type ApiKey,
   createKey,
-  DAY_MS,
   type Environment,
   keyNameError,
   MAX_KEY_NAME_LENGTH,
 } from "@repo/shared/sim/keys";
 import { cappedOf } from "@repo/shared/sim/limits";
-import { isTeam, keeperOf, may, viewerOf } from "@repo/shared/sim/organization";
+import {
+  keeperOf,
+  leavers,
+  may,
+  viewerOf,
+} from "@repo/shared/sim/organization";
 import { API_BASE_URL, API_VERSION } from "@repo/shared/sim/request";
-import { daysUntil, latestExpiry, rotationOf } from "@repo/shared/sim/rotation";
+import { latestExpiry } from "@repo/shared/sim/rotation";
 import {
   environmentName,
   environmentsOf,
@@ -32,31 +31,29 @@ import { updateDemo } from "@repo/shared/sim/use-demo";
 import { Alert } from "@repo/shared/ui/alert";
 import { Badge } from "@repo/shared/ui/badge";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
-import { buttonVariants } from "@repo/shared/ui/button-variants";
-import { Calendar } from "@repo/shared/ui/calendar";
 import { Choices } from "@repo/shared/ui/choices";
 import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@repo/shared/ui/dropdown-menu";
 import { Input } from "@repo/shared/ui/field";
-import { Ban, CircleCheck, Ellipsis, Plus, RefreshCw } from "lucide-react";
+import { CircleCheck, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useOnline } from "../playground/hooks";
 import { termsStep } from "../terms";
-import { EnvironmentFilter } from "./Filter";
 import { DisableDialog } from "./keys/DisableDialog";
 import { ExpiryFields, useExpiry } from "./keys/Expiry";
+import { KeyFilters, matches } from "./keys/KeyFilters";
+import { canRotate, describe, KeyTable } from "./keys/KeyTable";
 import { Secret } from "./keys/Secret";
-import { hasExpired, statusOf } from "./keys/words";
+import { KEY_STATUSES, NEEDS_ATTENTION } from "./keys/words";
 import { Message } from "./Message";
 import { Offline } from "./Offline";
 import { RoleNote } from "./RoleNote";
-import { takeFlag, takeParam, useAccount } from "./use-account";
-import { openInPlace, setQuery, useEnvironment, useQuery } from "./use-query";
+import {
+  takeFlag,
+  takeParam,
+  useAccount,
+  useWholeAccount,
+} from "./use-account";
+import { setQuery, useEnvironment, useQuery } from "./use-query";
 
 const REQUEST_MS = 900;
 const DEFAULT_NAME = "Local development";
@@ -65,53 +62,34 @@ const CHECK_REQUEST = `curl ${API_BASE_URL}/v1/organization \\
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \\
   -H "X-Runway-Version: ${API_VERSION}"`;
 
-/** The badge, and the two lines under "Expires". `phone` is the one line that
- * phones have room for. */
-function describe(key: ApiKey, capped: boolean, text: Text) {
-  const { t, day, daysLeft, sinceDay } = text;
-  const { createdAt, disabledAt, expiresAt, lastUsedAt } = key;
-  const now = Date.now();
-  const shown = statusOf(
-    key,
-    {
-      now,
-      used: lastUsedAt !== null,
-      capped,
-      rotating: rotationOf(key, now) !== null,
-    },
-    text,
-  );
-  const badge = { tone: shown.tone, status: shown.label };
-  const created = t("Created {time}", { time: sinceDay(createdAt) });
-  if (disabledAt !== null) {
-    const title = t("Disabled {time}", { time: sinceDay(disabledAt) });
-    return {
-      ...badge,
-      expiry: title,
-      detail: t("by you"),
-      phone: title,
-    };
-  }
-  if (expiresAt === null) {
-    const expiry = t("No expiry");
-    return { ...badge, expiry, detail: created, phone: expiry };
-  }
-  const detail = hasExpired(key, now)
-    ? capitalize(sinceDay(expiresAt))
-    : daysLeft(Math.max(1, daysUntil(expiresAt, now)));
-  return { ...badge, expiry: day(expiresAt), detail, phone: detail };
-}
-
 type Step = "terms" | "form" | "copy" | "leave" | "check";
 
 export const Keys = localized(function Keys() {
   const state = useAccount();
-  return state && <KeysPage state={state} />;
+  const whole = useWholeAccount();
+  return (
+    state &&
+    whole && (
+      <KeysPage
+        // The notice about them has the main button.
+        left={may(viewerOf(whole), "keys") && leavers(whole).length > 0}
+        state={state}
+      />
+    )
+  );
 });
 
-function KeysPage({ state }: { state: DemoState }) {
+function KeysPage({
+  state,
+  left,
+}: {
+  state: DemoState;
+  /** Someone left, and their keys still work. */
+  left: boolean;
+}) {
   const text = useText();
-  const { lang, t, to, ago, credits, day } = text;
+  const { lang, t, to, ago, count, clock, credits, day, number, timeZone } =
+    text;
   const online = useOnline();
   const [step, setStep] = useState<Step | null>(null);
   const [agreed, setAgreed] = useState(false);
@@ -139,23 +117,62 @@ function KeysPage({ state }: { state: DemoState }) {
 
   const { keys } = state;
   const only = useEnvironment();
-  const team = isTeam(state);
   const allowed = may(viewerOf(state), "keys");
-  const person = useQuery().get("person");
-  const listed = keys.filter(
-    (item) =>
-      (!only || item.environment === only) &&
-      (!person || keeperOf(state, item) === person),
-  );
+  const query = useQuery();
+  const person = query.get("person");
+  const status = KEY_STATUSES.find((name) => name === query.get("status"));
+  const [search, setSearch] = useState("");
+  /** Changes when the filters are cleared, which closes the search. */
+  const [cleared, setCleared] = useState(0);
+  const now = Date.now();
   const stopped = new Set(
-    cappedOf(state, Date.now())
+    cappedOf(state, now)
       .filter(({ use }) => use.stoppedAt !== null)
       .map(({ id }) => id),
   );
+  const read = (item: ApiKey) => describe(item, stopped.has(item.id), text);
+  const listed = keys.filter(
+    (item) =>
+      (!only || item.environment === only) &&
+      (!person || keeperOf(state, item) === person) &&
+      (!status || read(item).status === status) &&
+      matches(item, search),
+  );
+  const attention = keys.filter((item) =>
+    NEEDS_ATTENTION.includes(read(item).status),
+  ).length;
+  const filtered = Boolean(only || person || status || search.trim());
+  const found = !filtered
+    ? attention > 0
+      ? `${count(keys.length, "{count} key.", "{count} keys.")} ${count(attention, "{count} needs attention", "{count} need attention")}`
+      : count(keys.length, "{count} key", "{count} keys")
+    : listed.length === 0
+      ? t("No keys match")
+      : count(
+          listed.length,
+          "{count} of {total} keys matches",
+          "{count} of {total} keys match",
+          { total: number(keys.length) },
+        );
+  const spent = spentByKey(state, state.projectId, now);
   const usable = keys.some(({ disabledAt }) => disabledAt === null);
   const paid = balance(state).paid;
 
   const nameOf = (id: string) => environmentName(state, state.projectId, id, t);
+  /** Only when one filter is on, so it's clear which. */
+  const on = [only, person, status, search.trim()].filter(Boolean).length;
+  const why =
+    on !== 1
+      ? ""
+      : person
+        ? t("No keys here belong to {name}.", { name: person })
+        : only
+          ? t("No keys use {environment}.", { environment: nameOf(only) })
+          : status
+            ? ""
+            : t("No key has “{query}” in its name or ending.", {
+                query: search.trim(),
+              });
   const environments = environmentsOf(state, state.projectId, t);
 
   /** A replacement starts from the old key's settings. */
@@ -275,12 +292,6 @@ function KeysPage({ state }: { state: DemoState }) {
     />
   );
 
-  /** Not while it already has two keys that someone may use. */
-  const canRotate = (item: ApiKey) => {
-    const now = Date.now();
-    const rotation = rotationOf(item, now);
-    return !hasExpired(item, now) && (!rotation || rotation.copiedAt === null);
-  };
   const returnTo = () =>
     notice.current ??
     document.getElementById(opener.current) ??
@@ -509,11 +520,11 @@ function KeysPage({ state }: { state: DemoState }) {
 
   const createButton = (
     <Button
-      size="lg"
+      size={keys.length > 0 ? "page" : "lg"}
       blocked={isArchived(state, state.projectId)}
       id="create-key"
       onClick={() => open()}
-      variant={disabled ? "secondary" : "primary"}
+      variant={disabled || left ? "secondary" : "primary"}
     >
       <Plus aria-hidden size={16} strokeWidth={1.5} />
       {t("Create API key")}
@@ -550,11 +561,16 @@ function KeysPage({ state }: { state: DemoState }) {
       <div className="console-head">
         <div>
           <h1>{t("API keys")}</h1>
-          <p>
+          <p className={keys.length > 0 ? "max-md:hidden" : undefined}>
             {t(
               "Each key works in one environment. You see the full key once, when you create it.",
             )}
           </p>
+          {keys.length > 0 && (
+            <p className="md:hidden" role="status">
+              {found}
+            </p>
+          )}
           <RoleNote ability="keys" state={state}>
             {(people) =>
               t(
@@ -619,176 +635,74 @@ function KeysPage({ state }: { state: DemoState }) {
                   )}
             </Alert>
           )}
-          <div className="filters md:hidden">
-            <EnvironmentFilter />
-          </div>
-          {person && listed.length > 0 && (
-            <div className="keys-of">
-              <p>{t("Keys that belong to {name}", { name: person })}</p>
-              <Button
-                onClick={() => {
-                  setQuery({ person: null });
-                  // This button goes away with the filter.
-                  document.getElementById("create-key")?.focus();
-                }}
-                size="page"
-                variant="secondary"
+          <div className="key-list">
+            <KeyFilters
+              found={found}
+              key={cleared}
+              onSearch={setSearch}
+              person={person}
+              search={search}
+              state={state}
+              status={status}
+            />
+            {listed.length === 0 ? (
+              <Message
+                actions={
+                  <Button
+                    onClick={() => {
+                      setQuery({
+                        environment: null,
+                        person: null,
+                        status: null,
+                      });
+                      setSearch("");
+                      setCleared((current) => current + 1);
+                      // This button goes away with the filters.
+                      requestAnimationFrame(() =>
+                        document.getElementById("search-keys")?.focus(),
+                      );
+                    }}
+                    size="lg"
+                    variant="secondary"
+                  >
+                    {t("Clear filters")}
+                  </Button>
+                }
+                title={t("No keys match these filters")}
               >
-                {t("Show every key")}
-              </Button>
-            </div>
-          )}
-          {listed.length === 0 ? (
-            <Message
-              actions={
-                <Button
-                  onClick={() => {
-                    setQuery({ environment: null, person: null });
-                    // This button goes away with the filter.
-                    document.getElementById("create-key")?.focus();
-                  }}
-                  size="lg"
-                  variant="secondary"
-                >
-                  {t("Clear filters")}
-                </Button>
-              }
-              title={t("No keys match these filters")}
-            >
-              {person
-                ? t("No keys here belong to {name}.", { name: person })
-                : t("No keys use {environment}.", {
-                    environment: nameOf(only ?? ""),
+                {why && `${why} `}
+                {count(
+                  keys.length,
+                  "Clear the filters to see your key.",
+                  "Clear the filters to see all {count} keys.",
+                )}
+              </Message>
+            ) : (
+              <>
+                <KeyTable
+                  keys={listed}
+                  onDisable={
+                    allowed
+                      ? (item) => {
+                          opener.current = `more-${item.id}`;
+                          setDisabled(null);
+                          setStopping({ item, open: true });
+                        }
+                      : undefined
+                  }
+                  read={read}
+                  spent={spent}
+                  state={state}
+                />
+                <p className="text-secondary text-text-secondary">
+                  {t("Times are in {zone}.", { zone: timeZone() })}{" "}
+                  {t("Credits update hourly, last at {time}.", {
+                    time: clock(lastUpdate(now)),
                   })}
-            </Message>
-          ) : (
-            <table className="keys">
-              <caption className="visually-hidden">{t("API keys")}</caption>
-              <thead>
-                <tr>
-                  <th scope="col">{t("Name")}</th>
-                  <th data-wide scope="col">
-                    {t("Environment")}
-                  </th>
-                  {team && (
-                    <th data-keeper scope="col">
-                      {t("Belongs to")}
-                    </th>
-                  )}
-                  <th scope="col">{t("Status")}</th>
-                  <th scope="col">{t("Expires")}</th>
-                  <th scope="col">{t("Last used")}</th>
-                  <th scope="col">
-                    <span className="visually-hidden">{t("Actions")}</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {listed.map((item) => {
-                  const shown = describe(item, stopped.has(item.id), text);
-                  const where = nameOf(item.environment);
-                  const used = item.lastUsedAt && ago(item.lastUsedAt);
-                  return (
-                    <tr key={item.id}>
-                      <th scope="row">
-                        <a
-                          className="key-name"
-                          href={`${to(ROUTES.keys)}?key=${encodeURIComponent(item.id)}`}
-                          id={`key-${item.id}`}
-                          onClick={(event) =>
-                            openInPlace(event, { key: item.id })
-                          }
-                        >
-                          {item.name}
-                        </a>
-                        <span className="key-id">
-                          <span>{where}</span> <code>key_…{item.last4}</code>
-                        </span>
-                        {team && (
-                          <small data-keeper>{keeperOf(state, item)}</small>
-                        )}
-                      </th>
-                      <td data-cell="where">{where}</td>
-                      {team && (
-                        <td data-cell="keeper" data-keeper>
-                          {keeperOf(state, item)}
-                        </td>
-                      )}
-                      <td data-cell="status">
-                        <Badge plainOnPhones tone={shown.tone}>
-                          {shown.status}
-                        </Badge>
-                      </td>
-                      <td data-cell="expires" data-tone={shown.tone}>
-                        <span className="max-md:hidden">{shown.expiry}</span>
-                        <small className="max-md:hidden">{shown.detail}</small>
-                        <small className="md:hidden">{shown.phone}</small>
-                      </td>
-                      <td data-cell="used">
-                        <span className="max-md:hidden">
-                          {used ? capitalize(used) : t("Never")}
-                        </span>
-                        <small className="md:hidden">
-                          {used
-                            ? t("Used {time}", { time: used })
-                            : t("Never used")}
-                        </small>
-                      </td>
-                      <td data-cell="more">
-                        {item.disabledAt === null && allowed && (
-                          <DropdownMenu>
-                            <DropdownMenuTrigger
-                              aria-label={t("More actions for {name}", {
-                                name: item.name,
-                              })}
-                              className={buttonVariants({ size: "icon" })}
-                              data-slot="button"
-                              id={`more-${item.id}`}
-                            >
-                              <Ellipsis
-                                aria-hidden
-                                size={16}
-                                strokeWidth={1.5}
-                              />
-                            </DropdownMenuTrigger>
-                            <DropdownMenuContent>
-                              {canRotate(item) && (
-                                <DropdownMenuItem
-                                  disabled={!online}
-                                  onClick={() =>
-                                    setQuery({ key: item.id, rotate: "" }, true)
-                                  }
-                                >
-                                  <RefreshCw
-                                    aria-hidden
-                                    size={16}
-                                    strokeWidth={1.5}
-                                  />
-                                  {t("Rotate")}
-                                </DropdownMenuItem>
-                              )}
-                              <DropdownMenuItem
-                                disabled={!online}
-                                onClick={() => {
-                                  opener.current = `more-${item.id}`;
-                                  setDisabled(null);
-                                  setStopping({ item, open: true });
-                                }}
-                                variant="destructive"
-                              >
-                                <Ban aria-hidden size={16} strokeWidth={1.5} />
-                                {t("Disable")}
-                              </DropdownMenuItem>
-                            </DropdownMenuContent>
-                          </DropdownMenu>
-                        )}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          )}
+                </p>
+              </>
+            )}
+          </div>
         </>
       )}
       <Dialog

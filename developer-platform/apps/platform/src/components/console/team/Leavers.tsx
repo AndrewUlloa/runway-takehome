@@ -13,6 +13,7 @@ import {
   workingKeysOf,
 } from "@repo/shared/sim/organization";
 import { FIRST_PROJECT, projectsOf } from "@repo/shared/sim/projects";
+import { HOUR_MS } from "@repo/shared/sim/rotation";
 import { environmentName } from "@repo/shared/sim/settings";
 import type { DemoState } from "@repo/shared/sim/store";
 import { updateDemo } from "@repo/shared/sim/use-demo";
@@ -180,6 +181,7 @@ function ReviewDialog({
   const [owner, setOwner] = useState(viewer.name);
   /** The list as it was, so it holds while the dialog closes. */
   const [keys] = useState(() => workingKeysOf(state, name));
+  const [opened] = useState(() => Date.now());
 
   const first = firstName(name);
   const { name: organization } = organizationOf(state);
@@ -303,7 +305,11 @@ function ReviewDialog({
                       "Requests that use it fail right away with a 401 error, and you can't turn it back on.",
                     )
                   : t("Nothing has used it. You can't turn it back on.")
-                : undefined
+                : key.lastUsedAt && opened - key.lastUsedAt < HOUR_MS
+                  ? t(
+                      "To replace it without downtime, keep it now and rotate it from its page.",
+                    )
+                  : undefined
             }
             key={key.id}
             label={key.name}

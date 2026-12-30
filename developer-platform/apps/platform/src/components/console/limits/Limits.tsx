@@ -512,7 +512,7 @@ function LimitsPage({
       </section>
       <TierTable heading={tiers} mine={tier} />
       {!example && (
-        <p className="text-text-secondary">
+        <p className="demo-note">
           {t("Limits and caps can also be reached.")}{" "}
           <a
             href="?example=near"
