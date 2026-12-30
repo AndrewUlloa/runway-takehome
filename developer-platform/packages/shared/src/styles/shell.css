@@ -71,12 +71,13 @@
 }
 
 /* With wide text spacing the links scroll, so the header still fits. The
-   padding leaves room for the focus ring. */
+   padding leaves room for the focus ring, and for the line to swing past the
+   first and last link. */
 @media (768px <= width < 1280px) {
   .site-nav {
     min-width: 0;
-    margin: -4px;
-    padding: 4px;
+    margin: -4px -12px;
+    padding: 4px 12px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -127,6 +128,8 @@
   inset: auto 0 0;
   height: 2px;
   background: currentcolor;
+  /* It springs here from the last page's link. See shell-move-script.ts. */
+  transform-origin: left;
 }
 
 .site-actions {
