@@ -13,6 +13,7 @@ import { CONTENT } from "./content";
 import {
   AI_CRAWLERS,
   llms,
+  llmsFull,
   openapi,
   robots,
   sitemap,
@@ -127,6 +128,14 @@ describe("Markdown", () => {
 });
 
 describe("discovery files", () => {
+  // The component sheet is for design review, and a blog draft isn't finished.
+  const unlisted = [
+    "components.astro",
+    "blog/rebuilding-the-docs.astro",
+    // This one draws the Markdown pages, which are counted on their own.
+    "[...page].astro",
+  ];
+
   it("lists every page, and only pages that exist", () => {
     const files = (folder: string) =>
       readdirSync(repo(folder), { recursive: true }).map(String);
@@ -134,7 +143,12 @@ describe("discovery files", () => {
       LANGS.map((lang) => localPath(path, lang));
     const built = [
       ...files("apps/docs/src/pages")
-        .filter((file) => /^(?!components|\[).*\.astro$/.test(file))
+        .filter(
+          (file) =>
+            file.endsWith(".astro") &&
+            !file.startsWith("[lang]") &&
+            !unlisted.includes(file),
+        )
         .map((file) => `/${file.replace(".astro", "")}`),
       ...files("apps/platform/app/[lang]")
         .filter((file) => file.endsWith("page.tsx"))
@@ -148,6 +162,11 @@ describe("discovery files", () => {
       expect(llms()).toContain(`(${SITE}${markdownPath(path)})`);
       expect(sitemap()).toContain(`<loc>${SITE}${path}</loc>`);
     }
+  });
+
+  it("keeps the blog draft away from assistants and search", () => {
+    for (const file of [llms(), llmsFull(), sitemap()])
+      expect(file).not.toMatch(/\/blog|rebuilding/i);
   });
 
   it("says where the machine-read files come from", () => {
@@ -187,6 +206,11 @@ describe("translated pages", () => {
   const translated = PAGES.filter(({ lang }) => lang !== "en");
 
   it("links every version of a page to the others", () => {
+    // A page is in every language, or in English only until it's approved.
+    for (const { versions } of PAGES)
+      expect([["en"], LANGS]).toContainEqual(
+        versions.map((version) => version.lang),
+      );
     for (const { path, versions } of translated) {
       expect(versions[0].lang).toBe("en");
       expect(versions.some((version) => version.path === path)).toBe(true);
@@ -208,6 +232,10 @@ describe("translated pages", () => {
       "apps/docs/src/components/docs/CopyPage.tsx": [],
       "apps/docs/src/components/docs/Feedback.tsx": [],
       "apps/docs/src/components/docs/SamplePanel.tsx": [],
+      "apps/docs/src/components/ask/AskButton.tsx": ["ask"],
+      "apps/docs/src/components/ask/AskPanel.tsx": ["shared", "ask"],
+      "apps/docs/src/components/ask/Composer.tsx": ["ask"],
+      "apps/docs/src/components/ask/Conversation.tsx": ["shared", "ask"],
       "apps/platform/src/components/console/AccountMenu.tsx": ["shared"],
       "apps/platform/src/components/console/HeaderState.tsx": [],
       "apps/platform/src/components/console/Offline.tsx": ["shared"],

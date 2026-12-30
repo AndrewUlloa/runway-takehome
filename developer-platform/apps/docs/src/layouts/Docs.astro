@@ -11,7 +11,7 @@ import { ArrowUpRight } from "lucide-react";
 import { AskButton } from "../components/ask/AskButton";
 import { AskPanel } from "../components/ask/AskPanel";
 import Sidebar from "../components/docs/Sidebar.astro";
-import { SUGGESTIONS } from "../content/ask";
+import { suggestions } from "../content/ask";
 import { findPage, resolve } from "../content/pages";
 import Base from "./Base.astro";
 
@@ -30,8 +30,8 @@ const t = translator(lang);
 const words = wordsFor(lang);
 const versions = findPage(Astro.url.pathname)?.versions ?? [];
 
-// The answers are in English only so far.
-const hasAsk = lang === "en" && section !== "releases";
+const askWords = wordsFor(lang, "shared", "ask");
+const hasAsk = section !== "releases";
 const hasSidebar = section !== "releases";
 /** Until the docs home exists, the Quickstart stands in for it. */
 const home = resolve(ROUTES.home, lang) ?? localPath(ROUTES.quickstart, lang);
@@ -64,7 +64,7 @@ const SITE_NAV = [
       </a>
     </div>
   </Fragment>
-  {hasAsk && <div class="ask-trigger" slot="header-end"><AskButton client:load /></div>}
+  {hasAsk && <div class="ask-trigger" slot="header-end"><AskButton client:load words={askWords} /></div>}
   {hasSidebar && <Sidebar lang={lang} groups={groups} slot="sidebar" />}
   <slot />
   {hasSidebar && <Sidebar lang={lang} groups={groups} panel slot="menu" />}
@@ -80,7 +80,7 @@ const SITE_NAV = [
             document.documentElement.setAttribute("data-ask-open", "");
         } catch {}
       </script>
-      <AskPanel client:load suggestions={SUGGESTIONS} />
+      <AskPanel client:load suggestions={suggestions(lang)} words={askWords} />
     </div>
   )}
   {versions.length > 1 && <LanguageMenu client:load lang={lang} slot="language-menu" versions={versions} words={words} />}

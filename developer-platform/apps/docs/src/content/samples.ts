@@ -1,9 +1,7 @@
-// Every code sample on the content pages, as data. The docs content thread
-// writes and tests them, so a page only names the one it wants.
+// The languages a code sample can be in. The samples are in sample-data.ts, which
+// stays out of the browser.
 
-import type { CodeLanguage } from "@repo/shared/content/highlight";
 import { LANGUAGES, type Language } from "@repo/shared/sim/code";
-import samples from "../samples/samples.json";
 
 /** The languages with tabs, then the ones under "More". */
 export const MORE_LANGUAGES = [
@@ -63,22 +61,3 @@ export const tagOf = (language: SampleLanguage) =>
     : SDK.includes(language)
       ? "Official SDK"
       : "HTTP example";
-
-export interface Sample {
-  title: string;
-  /** The page of Runway's docs whose snippet this covers. */
-  source?: string;
-  /** For a snippet that is a whole file. */
-  file?: string;
-  /** In every language, or in one form that isn't a language to choose, such as
-   * "json" or "tsx". */
-  code: SampleCode & Partial<Record<CodeLanguage, string>>;
-}
-
-const SAMPLES: Record<string, Sample | undefined> = samples;
-
-export function getSample(id: string) {
-  const sample = SAMPLES[id];
-  if (!sample) throw new Error(`No sample named "${id}"`);
-  return sample;
-}

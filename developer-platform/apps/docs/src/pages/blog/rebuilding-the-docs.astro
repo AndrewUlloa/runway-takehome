@@ -1,0 +1,281 @@
+---
+// A draft. It isn't in src/content/pages.ts, so llms.txt, the sitemap and the menus
+// leave it out. The same text is in the Paper file "Runway Dev · Blog post".
+import { Image } from "astro:assets";
+import { CodeBlock } from "@repo/shared/CodeBlock";
+import { ROUTES } from "@repo/shared/content/links";
+import { ChevronDown } from "lucide-react";
+import afterDark from "../../assets/blog/after-dark.jpg";
+import afterLight from "../../assets/blog/after-light.jpg";
+import apiKeys from "../../assets/blog/api-keys.jpg";
+import askDark from "../../assets/blog/ask-ai-dark.jpg";
+import askLight from "../../assets/blog/ask-ai-light.jpg";
+import before from "../../assets/blog/before.jpg";
+import cornersDark from "../../assets/blog/corners-dark.jpg";
+import cornersLight from "../../assets/blog/corners-light.jpg";
+import cover from "../../assets/blog/cover.jpg";
+import playground from "../../assets/blog/playground.jpg";
+import quickstart from "../../assets/blog/quickstart.jpg";
+import Figure from "../../components/blog/Figure.astro";
+import Plain from "../../components/blog/Plain.astro";
+import Todo from "../../components/blog/Todo.astro";
+import Blog from "../../layouts/Blog.astro";
+
+const title = "Rebuilding the Runway Dev docs";
+const summary =
+  "We moved our developer docs to a new site and made more of what they say checkable. Here is what changed, and what we got wrong on the way.";
+
+const HEADINGS = {
+  kept: "What we kept",
+  groups: "Six groups for 63 pages",
+  samples: "One list, 590 code samples",
+  credits: "The first call that would have failed",
+  details: "Details we got wrong first",
+  assistant: "An assistant that can say no",
+  languages: "Five languages and a stubborn build",
+  contrast: "Lines you can see, and a dollar sign",
+  open: "What isn’t done",
+};
+
+const GROUPS = [
+  ["Get started", "Your account, your first call, coding agents"],
+  ["Generate", "Models, inputs and outputs"],
+  ["Build", "Model Routers, Workflows, Recipes, Characters, sample apps"],
+  ["Run in production", "SDKs, errors, limits, API versions"],
+  ["Manage", "Projects, roles, pricing, billing"],
+  ["Policies", "Attribution and usage rules"],
+];
+
+const OPERATION = `op("text-to-video", "Text to video", "task",
+  "POST /v1/text_to_video", "text_to_video.create", {
+    type: "TextToVideoCreateParams",
+    body: {
+      model: "gen4.5",
+      promptText: "A slow dolly through a greenhouse at dawn, mist on the glass",
+      ratio: "1280:720",
+      duration: 5,
+    },
+  });`;
+
+const PYTHON = `from runwayml import RunwayML, TaskFailedError
+
+client = RunwayML()
+
+try:
+    result = client.text_to_video.create(
+        model="gen4.5",
+        prompt_text="A slow dolly through a greenhouse at dawn, mist on the glass",
+        ratio="1280:720",
+        duration=5,
+    ).wait_for_task_output()
+except TaskFailedError as error:
+    raise SystemExit(f"Task failed: {error.task_details}")
+
+print(result)`;
+
+const VERIFY = `return fails ? ["hid a failed task"] : problems(id, requests, lang);`;
+
+const EDGE = `.surface-edge {
+  position: sticky;
+  height: var(--radius-3xl);
+  box-shadow: 0 0 0 var(--radius-3xl) var(--color-bg-base);
+  pointer-events: none;
+}`;
+
+const GUTTER = "--space-gutter: clamp(1rem, 0.75rem + 1.0417vw, 1.5rem);";
+
+const MATCH = String.raw`const NOT_COVERED =
+  /\b(3d|audio|avatar|character|commercial|image|lip.?sync|refund|voice|…)/;`;
+
+const MORE = [
+  {
+    image: quickstart,
+    type: "Quickstart",
+    title: "Make your first video",
+    href: ROUTES.quickstart,
+  },
+  {
+    image: playground,
+    type: "Playground",
+    title: "Try a prompt without a key",
+    href: ROUTES.playground,
+  },
+  {
+    image: apiKeys,
+    type: "Console",
+    title: "Create an API key",
+    href: ROUTES.keys,
+  },
+];
+---
+
+<Blog title={`${title} · Draft`} description={summary} draft>
+  <div class="post-page">
+    <header class="post-header">
+      <div class="post-heading">
+        <p class="post-kicker">News <span aria-hidden="true">/</span> <strong>Engineering</strong></p>
+        <h1>{title}</h1>
+        <p class="post-summary">{summary}</p>
+        <div class="post-byline">
+          <p><Todo inline>Publish date</Todo> · by <strong>Andrew Ulloa</strong></p>
+          <p>This is a concept. Runway hasn’t written, reviewed or published it.</p>
+        </div>
+      </div>
+      <Image class="post-cover" src={cover} alt="" widths={[720, 1280]} sizes="(width < 1024px) 100vw, 360px" loading="eager" />
+    </header>
+
+    <div class="post-columns">
+      <details class="post-contents-bar">
+        <summary>Contents<ChevronDown aria-hidden size={16} strokeWidth={1.5} /></summary>
+        <nav aria-label="Contents">
+          <ul>{Object.entries(HEADINGS).map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+        </nav>
+      </details>
+      <nav class="post-contents" aria-labelledby="contents">
+        <p id="contents">Contents</p>
+        <ul>{Object.entries(HEADINGS).map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+      </nav>
+
+      <article class="post">
+        <p>Our old developer docs did plenty of things well. The Quickstart came in four versions: command line, Node, Python and cURL. Pages had a Copy page button and a Markdown copy, and an <code>llms.txt</code> file told coding agents where to look.</p>
+        <p>What the site couldn’t do was tell us when it was wrong. While planning this move, we read the SDK page next to the SDKs themselves. The page asked for Python 3.8, and the package needs 3.9. It said a waiting call gives up after ten minutes, and the default is 30. It spelled one task status <code>CANCELED</code>. The SDKs check for <code>CANCELLED</code>, so code that copied our spelling would never have matched.</p>
+        <p>Docs go stale this way all the time. The SDK changes, the page doesn’t, and nothing connects the two.</p>
+        <p>So we asked the same question of everything we moved: if this is wrong, what will tell us? For code samples and translations, a build or a script now does. For other things it’s still a person reading carefully, and we’ll say which.</p>
+        <Figure dark={before} alt="The old Quickstart page, with ten sidebar groups and a list of the page’s sections" caption="Before. The Quickstart on the old docs site, in its dark theme." />
+        <Figure dark={afterDark} light={afterLight} alt="The new Quickstart page, titled Make your first video, inside a panel with rounded corners" caption="After. The same page in the new shell, with credits listed before the first step." />
+
+        <h2 id="kept">{HEADINGS.kept}</h2>
+        <p>We kept Astro. Docs are pages to read, and Astro sends them as plain HTML, with JavaScript only for the parts that need it, such as the code tabs and the menus.</p>
+        <p>The console and the playground are a different kind of thing. You sign in, change settings, run a model and come back to the result. We designed that side as a Next.js app on the App Router. The two share one set of components, colors and spacing, so moving from a guide to the playground shouldn’t feel like changing sites.</p>
+        <Todo>Confirm before publishing: the Next.js app is live and both share one address.</Todo>
+        <p>We also kept the addresses. People link to our docs from blog posts, support replies and code comments, and a redesign is a poor reason to break those links. There is one exception. We had been publishing the same changelog at two addresses, so one now redirects to the other.</p>
+        <p>The first release covers one path: the Quickstart, sign-up, credits, API keys and the playground. Every other page stays where it is until its new version is ready.</p>
+
+        <h2 id="groups">{HEADINGS.groups}</h2>
+        <p>Before we drew a menu, we pulled the text of all 63 pages, about 146,000 words, and read it as one document. The old sidebar held the Quickstart and ten groups. Ten pages weren’t linked from the text of any other page. Unless you spotted one in the sidebar or searched for it, you wouldn’t know it existed.</p>
+        <p>The new menu has six groups:</p>
+        <dl class="post-rows">
+          {GROUPS.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+        </dl>
+        <p>We set one rule to keep it that way. A seventh group can only be added if two of the existing ones merge.</p>
+        <p>It isn’t a tidy split. Thirty-three of the 63 pages land in Build, and Characters is big enough to keep a menu of its own inside it.</p>
+
+        <h2 id="samples">{HEADINGS.samples}</h2>
+        <p>The API has 74 operations. We wanted each one in Python, TypeScript, Go, Java, PHP, Ruby and cURL, plus JavaScript and our command line tool where they apply. That came to 590 samples, and nobody keeps 590 samples correct by hand.</p>
+        <p>So nobody writes them. Each operation is one entry in a list:</p>
+        <CodeBlock client:visible code={OPERATION} copyLabel="Copy operations.mjs code" language="javascript" title="operations.mjs" />
+        <p>A script turns that entry into every language. This is the Python it writes:</p>
+        <CodeBlock client:visible code={PYTHON} copyLabel="Copy Python code" language="python" title="Python" />
+        <p>A second script runs all 590 against a stand-in for the API on our own machine and checks the request each one sends. Then it does something we’d recommend to anyone who writes samples: it makes the task fail. A sample that waits for a result has to stop and say why. If it exits as though nothing happened, the check reports it:</p>
+        <CodeBlock client:visible code={VERIFY} copyLabel="Copy verify.mjs code" language="javascript" title="verify.mjs" />
+        <p>All 590 pass, and so do the 120 runs where the task fails. That shows the samples send the request we meant them to send. It doesn’t show that the live API accepts it, because the stand-in is ours too.</p>
+        <Todo>Result of running the samples against the live API.</Todo>
+        <p>Writing the list also turned up a gap. Our Python and Node SDKs cover 73 of the 74 operations, and <code>POST /v1/audio_to_audio</code> is in neither. Its page says so. Go, Java, PHP and Ruby have no official SDK, so their samples are labeled as plain HTTP.</p>
+
+        <h2 id="credits">{HEADINGS.credits}</h2>
+        <p>We mapped 63 things a developer might come to do, step by step, and had them reviewed by a reader who hadn’t drawn them. The review came back with 23 problems.</p>
+        <p>The worst one was ours. Our new path went from sign-up to an API key to the first call, and it never mentioned credits. A new account needs them before it can generate anything, so every new developer would have done exactly what we said and got an error. The old Quickstart had this step. Our draft had lost it.</p>
+        <p>The new Quickstart asks you to add credits before you write any code, and says that the smallest purchase is $10.</p>
+        <p>While fixing it, we noticed that no page says what the API returns when the balance is empty.</p>
+        <Todo>The error an empty balance returns, and a link to its page.</Todo>
+
+        <h2 id="details">{HEADINGS.details}</h2>
+        <p>Every page sits in one shell: a header, a sidebar and a panel with rounded corners. Most of our design review went into that shell, and most of the notes were about small things that looked fine until you used them.</p>
+        <p><strong>The corners scrolled away.</strong> The panel looked right at the top of a page. One scroll later its rounded edge had gone and a square one met the header. The quick fix is to let the panel scroll by itself, but phone browsers only tuck their toolbars away when the page scrolls. So the page still scrolls, and a thin strip stays in place and redraws the corners:</p>
+        <Plain code={EDGE} title="CSS" />
+        <p>The shadow is the useful part. It paints the background color outside the curve, which hides the text passing behind it.</p>
+        <Figure dark={cornersDark} light={cornersLight} alt="A docs page scrolled partway down, with the panel’s rounded corners still in view" caption="Halfway down a page, the corners stay where they were." />
+        <p><strong>The menus belonged to the browser.</strong> Our first language picker was a native select, so its list looked like the operating system’s and not like ours. We rebuilt the menus on Base UI, which looks after the keyboard and screen readers and leaves the styling to us.</p>
+        <p><strong>The spacing jumped.</strong> Padding used to change in steps, so a window a few pixels narrower could suddenly look like a different design. Now it moves with the window. This is the page’s side padding, which grows from 16 to 24 pixels:</p>
+        <Plain code={GUTTER} title="CSS" />
+        <p><strong>The sidebar was cut off mid-line.</strong> A long list stopped at a hard edge, with no sign that it carried on. It now fades over its last 32 pixels, only at an end that has more to show. A CSS mask tied to the scroll position does the work, and it turns off in forced-colors mode.</p>
+        <p><strong>“Copied” bumped into its neighbor.</strong> When you copy code, the button’s label changes from Copy to Copied. The longer word touched the label beside it. There are now always 8 pixels between them, and the two words blend for a fraction of a second instead of swapping.</p>
+
+        <h2 id="assistant">{HEADINGS.assistant}</h2>
+        <p>The Quickstart has an Ask AI panel. We should be plain about what it is today: 15 answers we wrote from that page, and some code that matches your question to one of them. No model runs, and your question never leaves the browser.</p>
+        <p>The matching was easy. Knowing when not to answer took more care. Ask what an image costs, and a simple matcher sees “cost” and gives you the price of a video. So there’s a list of subjects the page doesn’t cover, and it’s checked before anything else is guessed. Here is part of it:</p>
+        <Plain code={MATCH} title="ask-match.ts" />
+        <p>If your question touches one of those, the panel says it can’t answer.</p>
+        <Figure dark={askDark} light={askLight} alt="The Ask AI panel open beside the Quickstart, with four suggested questions" caption="Ask AI opens beside the page on a wide screen, so you can keep reading." />
+        <Todo>Whether a version that reads all the docs is planned, and when.</Todo>
+
+        <h2 id="languages">{HEADINGS.languages}</h2>
+        <p>Our docs have been in English only. The path from the Quickstart to the first call now also comes in Japanese, Korean, French and Brazilian Portuguese.</p>
+        <p>Translated docs usually go stale quietly. Someone adds a sentence in English and the other languages fall behind. Ours can’t ship that way, because the build stops at the first piece of text without a translation. It has already stopped over a single word:</p>
+        <Plain code={'No ja translation for "Help"'} title="Build log" />
+        <p>That’s annoying for whoever added the word, and we’d still rather hear it from the build than from a reader in Tokyo.</p>
+        <Todo>Who reviewed each translation.</Todo>
+
+        <h2 id="contrast">{HEADINGS.contrast}</h2>
+        <p>The outline that shows which button the keyboard is on had a contrast of 1.53 to 1 in the light theme and 2.85 in the dark one. Accessibility guidelines ask for 3. The new outline measures 7.73 and 6.89.</p>
+        <p>We set the site in Geist and Geist Mono, after comparing five typefaces for width against the one we use elsewhere. Geist came second, within 4.4 percent. A trial file of another candidate had a dot where its dollar sign should be, so a $25 price read as •25. It’s worth testing a font with your own prices before you fall for its lowercase g.</p>
+
+        <h2 id="open">{HEADINGS.open}</h2>
+        <ul>
+          <li>Most of the 63 pages still have to move.</li>
+          <li>The samples are checked against our stand-in, not the live API.</li>
+          <li>Prices, limits and ordinary sentences are still checked by people. Nothing fails if one of them is wrong.</li>
+          <li>Ask AI knows one page, in English.</li>
+        </ul>
+        <Todo>What we’ve learned since launch, once there’s something to report.</Todo>
+        <p>The new docs are available <Todo inline>on this date</Todo> at <Todo inline>address</Todo>. If you find something wrong, <Todo inline>how to tell us</Todo>.</p>
+        <p>Start building at <a href="https://dev.runwayml.com">dev.runwayml.com</a>.</p>
+      </article>
+    </div>
+
+    <section class="post-more" aria-labelledby="more">
+      <h2 id="more">Discover more</h2>
+      <ul>
+        {MORE.map(({ image, type, title, href }) => (
+          <li>
+            <a href={href}>
+              <Image src={image} alt="" widths={[480, 960]} sizes="(width < 768px) 100vw, 380px" />
+              <span>{type}</span>
+              <strong>{title}</strong>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Blog>
+
+<script>
+  import { watchFade } from "@repo/shared/lib/scroll-fade";
+
+  for (const panel of document.querySelectorAll<HTMLElement>(
+    ".post .code-panel",
+  )) {
+    watchFade(panel, "x");
+  }
+
+  const headings = [...document.querySelectorAll<HTMLElement>(".post h2[id]")];
+  const links = document.querySelectorAll<HTMLAnchorElement>(".post-contents a");
+  const bar = document.querySelector<HTMLDetailsElement>(".post-contents-bar");
+  let queued = false;
+
+  // A heading is current once it passes the top quarter of the window.
+  const update = () => {
+    queued = false;
+    const current = headings
+      .filter((heading) => heading.getBoundingClientRect().top < innerHeight / 4)
+      .at(-1);
+    for (const link of links) {
+      if (link.hash === `#${current?.id}`)
+        link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  };
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  update();
+
+  bar?.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("a")) bar.open = false;
+  });
+</script>

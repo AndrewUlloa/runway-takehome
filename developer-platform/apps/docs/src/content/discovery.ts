@@ -124,7 +124,7 @@ ${entry(ROUTES.signUp)}
 ${entry(ROUTES.credits)}
 ${entry(ROUTES.keys)}
 
-${docs()}## Files
+${docs()}## Reference
 
 - ${link("OpenAPI", "/openapi.json")}: the two operations the quickstart uses
 - ${link("Agent skill", "/.well-known/agent-skills/make-a-first-video/SKILL.md")}: steps for a coding agent to make a first video

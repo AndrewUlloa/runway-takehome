@@ -38,6 +38,7 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/console/billing` | Add simulated credits, with one sample card that is declined |
 | `/playground` | Run an image or a video edit. **Demo outcome** picks a finished, queued, blocked or failed run |
 | `/components` | Shared components, for review |
+| `/blog/rebuilding-the-docs` | A draft post about the redesign. Nothing links to it, and `llms.txt` and the sitemap leave it out |
 
 **Start the demo over** in the footer clears everything saved in the browser.
 
@@ -62,11 +63,12 @@ The button in the docs header opens a panel that answers questions about the Qui
 
 | File | What it does |
 | --- | --- |
-| `apps/docs/src/content/ask.ts` | The answers, built from the Quickstart's own texts, with the words that find each one. Published as `/ask.json` |
+| `apps/docs/src/content/ask.ts` | The answers, built from the Quickstart's own texts in every language. Published as `/ask.json` and `/ja/ask.json` |
+| `apps/docs/src/content/ask-words.ts` | The words that find each answer, for each language |
 | `apps/docs/src/content/ask-match.ts` | Picks an answer in the browser, and lists the subjects it must turn down |
 | `apps/docs/src/components/ask/` | The button, the panel and the conversation, which lasts until the tab closes |
 
-From 1200 px the panel sits beside the page and pushes it. From 768 px it is a card over the page, and below that it fills the screen. It is on the English pages only, until its own words are translated.
+From 1200 px the panel sits beside the page and pushes it. From 768 px it is a card over the page, and below that it fills the screen. It works in all five languages. On a translated page it looks for that language's words first, then the English ones.
 
 ## On-screen keyboard
 
@@ -81,7 +83,7 @@ Everything here is built and tested, but the preview stays hidden. `HIDDEN` in `
 | List of public pages, their link images and their Markdown | `apps/docs/src/content/pages.ts`. A test fails if a page is missing |
 | Title, canonical address, link preview tags and structured data | `packages/shared/src/components/Head.tsx` |
 | `llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, `openapi.json`, API catalog and agent skill | `apps/docs/src/content/discovery.ts` |
-| Markdown when an assistant asks for it | The `has` rules in `vercel.json`, which also run in `pnpm preview`, but not in `pnpm dev`. A page without Markdown needs its name in them, as `components` has |
+| Markdown when an assistant asks for it | The rules in `vercel.json` with a `has` condition, which also run in `pnpm preview`, but not in `pnpm dev`. A page without Markdown needs its name in them, as `components` has |
 | A page as Markdown | Its address plus `.md`. The copy button on the quickstart uses the same text |
 
 **Link images and videos** go in `apps/docs/public/og/`, named like `guides-quickstart-og-en.jpg`. Rendered files come from `imagery/`. A page gets its `og:video` tags when the matching `.mp4` is there, and the build stops if its image is missing.
@@ -117,7 +119,7 @@ Compared on 29 December 2026 with [Cloudflare's checks](https://blog.cloudflare.
 - Use the shared `Shell`: through `Docs.astro` in the docs, and `PlatformShell` or `ConsoleShell` in the platform. Render the shared `Head` on each page, which adds `noindex`.
 - Inside any bar, panel or sheet, the space above and below matches the sides, measured from what people see.
 - Never use the device's own menus, date picker or checkbox. Use the components in `packages/shared/src/components/ui/`.
-- Add every new page to its page list, which feeds its link preview, Markdown and `llms.txt`.
+- Add every new page to its page list, which feeds its link preview, Markdown and `llms.txt`. A blog draft goes in the test's `unlisted` list until it's finished.
 - Never add a field that accepts a real key, payment, ID or account details.
 - Short text: `text-wrap: pretty` when it aligns to the start, which is the default, and centered with `text-wrap: balance` for a note under a button. Links to a named document don't wrap.
 - Don't publish the demo to another address without Andrew's approval, or use a domain containing "runway".

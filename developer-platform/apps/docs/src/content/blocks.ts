@@ -31,9 +31,9 @@ import {
   isHeading,
 } from "./content";
 import { resolve } from "./pages";
+import { getSample } from "./sample-data";
 import {
   FENCES,
-  getSample,
   isSampleLanguage,
   MARKDOWN_LANGUAGES,
   SAMPLE_LANGUAGES,
@@ -79,8 +79,10 @@ export type Block =
 export type Tone = "note" | "info" | "warning";
 
 /** Fence names, and how to color them. */
-const CODE: Record<string, CodeLanguage> = {
+/** How each kind of code is colored. */
+export const CODE: Record<string, CodeLanguage> = {
   bash: "sh",
+  dotenv: "text",
   go: "go",
   html: "html",
   js: "javascript",
