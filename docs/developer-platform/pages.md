@@ -1,6 +1,6 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 03:09 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 03:10 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
@@ -24,7 +24,7 @@ Rules for going live:
 | 1. Console, first release | Build remaining console pages | Nothing. All designs pass all three reviews | Every page is live and translated, with Log out |
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | Nothing. The docs drawings are finished. All nine flows, DOC-1 to DOC-9, pass accessibility at every size. The second visual review is open | Every page is live, and 79 guides and other docs pages are in all five languages. The 91 model pages and the API reference are in English only |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
-| 4. Playground, other pages | Build the working playground | Two accessibility findings to recheck in PR 77, which has merged: some new text on the Shared list is English that isn't marked on translated pages (BLD-AI), and choosing an example on the decision pages loses the keyboard position (BLD-AJ) | Every page is live. The ID check, and what gifts and reports say while they are sent (PR 68), go out in the next publish. Decisions on taken-down pages, appeals, counter-notices and links from people who left (PR 77, merged, in the next publish) pass the flow review, and its three minor findings are fixed at `bdc51a3`. Its new text is being translated in PR 82, the state for no answer after 30 seconds isn't built, and a lawyer has to approve the counter-notice wording |
+| 4. Playground, other pages | Build the working playground | One small accessibility finding: the menu item "Shared" is still English on every playground page in the other four languages (the rest of BLD-AI) | Every page is live. The ID check, and what gifts and reports say while they are sent (PR 68), go out in the next publish. Decisions on taken-down pages, appeals, counter-notices and links from people who left (PR 77, merged, in the next publish) pass the flow review, and its three minor findings are fixed at `bdc51a3`. Its new text is being translated in PR 82, the state for no answer after 30 seconds isn't built, and a lawyer has to approve the counter-notice wording |
 | 5. Console, later pages | Build billing, limits and key pages; Build team and organization pages; Build remaining console pages | Nothing. Changed terms, email settings, exports and the team overview (ACC-4, ACC-7, USE-5, USE-4) wait for the visual review | Everything is built. Most of it is live in all five languages. Key expiry, rotation and caps (PR 69), changed terms, email settings and exports (PR 66) and the new team overview (PR 73) go out in the next publish |
 | 6. Enterprise | Build team and organization pages; Build remaining console pages | Nothing. All five flows pass all three reviews | Security, contracts, overdue invoices and company login are live. The setup checklist (PR 67) goes out in the next publish |
 
@@ -39,7 +39,7 @@ Rules for going live:
 | Playground | `/playground` | PLY-1 to PLY-5 | Fail | Pass, on the corrected drawings | Pass, PLY-1 to PLY-4 | Passes |
 | Component reference | `/components` | None | Not applicable | Not applicable | Not applicable | Not reviewed |
 
-The built pages were checked again in local builds, up to `3a5c948` for the console and `f279af1` for the playground. Webhooks, changed terms, email settings, policy, exports, the ID check, sending gifts, sharing and the Shared list pass. The gift page and the shared page with its reports pass at `828a4f0` (PR 77), which isn't live yet. There, the new text on the Shared list (BLD-AI) and the new decision pages (BLD-AJ) fail, and the playground build thread has both. BLD-V, Disable key while offline, is fixed in PR 69 and waits for a recheck. The menu button that was empty with high contrast colors (BLD-AF) is fixed there too. No real screen reader, Safari, Firefox or phone has been used yet.
+The built pages were checked again in local builds, up to `3a5c948` for the console and `f279af1` for the playground. Webhooks, changed terms, email settings, policy, exports, the ID check, sending gifts, sharing and the Shared list pass. The gift page and the shared page with its reports pass at `828a4f0` (PR 77), which isn't live yet. The Shared list and the decision pages pass at `bdc51a3`. The playground menu fails in French, Japanese, Korean and Portuguese because "Shared" is still English (the rest of BLD-AI), and the playground build thread has it. BLD-V, Disable key while offline, is fixed in PR 69 and waits for a recheck. The menu button that was empty with high contrast colors (BLD-AF) is fixed there too. No real screen reader, Safari, Firefox or phone has been used yet.
 
 All but the component reference also exist in Japanese, Korean, French and Brazilian Portuguese. `llms.txt`, `llms-full.txt`, `openapi.json`, the Markdown versions and the agent skill are live too.
 
@@ -134,7 +134,7 @@ All five languages: the Quickstart is live in all five, and so are 42 more docs 
 | ID or age check by location | `/playground/id-check`, a labeled example | PLY-2 | Not reviewed as built | Pass, in the build at `a99c812` | Pass, in the build | Next publish (PR 68). Nothing is collected, stored or sent |
 | Past runs | `/playground/history` | PLY-3 | Not reviewed | Pass | Not reviewed | Yes |
 | Import from Runway | Opens over the playground | PLY-6 | Fail | Pass | Not reviewed | Yes |
-| Shared by me | `/playground/shared` | PLY-11 | Fail | Pass | Passes as it is live. The new text in PR 77 fails (BLD-AI) | Yes |
+| Shared by me | `/playground/shared` | PLY-11 | Fail | Pass | Pass, in the build of PR 77 | Yes |
 | Public creation, with report | `/share/{id}` | PLY-7, PLY-9 | Fail | Pass | Pass, in the build of PR 77 | Yes |
 | Gift | `/gift/{code}` | PLY-8 | Fail | Pass | Pass, in the build of PR 77 | Yes |
 
