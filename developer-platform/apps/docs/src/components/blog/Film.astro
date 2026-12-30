@@ -1,0 +1,90 @@
+---
+// The film that opens a post, in the theme of the page. film/record.mjs makes it.
+import { buttonVariants } from "@repo/shared/ui/button-variants";
+
+interface Props {
+  /** The files in public/blog, without the theme and the ending. */
+  name: string;
+  alt: string;
+  caption: string;
+}
+
+const { name, alt, caption } = Astro.props;
+const themes = [
+  { theme: "dark", shown: "on-dark" },
+  { theme: "light", shown: "on-light" },
+];
+const button = buttonVariants({ variant: "secondary" });
+---
+
+<figure class="post-figure post-film">
+  <div class="post-screen" role="img" aria-label={alt}>
+    {themes.map(({ theme, shown }) => (
+      <video class={shown} src={`/blog/${name}-${theme}.mp4`} poster={`/blog/${name}-${theme}.jpg`} width="1920" height="1080" preload="none" loop muted playsinline></video>
+    ))}
+  </div>
+  <div class="post-film-bar">
+    <figcaption>{caption}</figcaption>
+    <div class="post-film-buttons">
+      <button type="button" class={button} data-slot="button" data-film-play>Play</button>
+      <button type="button" class={button} data-slot="button" data-film-sound>Turn sound on</button>
+    </div>
+  </div>
+</figure>
+
+<script>
+  // The film plays without sound while it's in view. Someone who prefers less
+  // motion sees a still, and presses play first.
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+  for (const film of document.querySelectorAll(".post-film")) {
+    const videos = [...film.querySelectorAll("video")];
+    const play = film.querySelector("[data-film-play]");
+    const sound = film.querySelector("[data-film-sound]");
+    if (!(play && sound)) continue;
+    let wanted = !still.matches;
+    let inView = false;
+
+    const update = () => {
+      play.textContent = wanted ? "Pause" : "Play";
+      for (const video of videos) {
+        // The other theme's video isn't laid out, and never loads.
+        if (!(wanted && inView && video.checkVisibility())) {
+          video.pause();
+          continue;
+        }
+        video.play().catch((error: DOMException) => {
+          if (error.name !== "NotAllowedError") return;
+          // The browser refused, such as in low power mode.
+          wanted = false;
+          play.textContent = "Play";
+        });
+      }
+    };
+
+    play.addEventListener("click", () => {
+      wanted = !wanted;
+      update();
+    });
+    sound.addEventListener("click", () => {
+      const muted = !videos[0].muted;
+      for (const video of videos) video.muted = muted;
+      sound.textContent = muted ? "Turn sound on" : "Turn sound off";
+      if (muted || wanted) return;
+      wanted = true;
+      update();
+    });
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      update();
+    }).observe(film);
+    // The theme can change while the film plays.
+    new MutationObserver(update).observe(document.documentElement, {
+      attributeFilter: ["data-theme"],
+    });
+    matchMedia("(prefers-color-scheme: light)").addEventListener(
+      "change",
+      update,
+    );
+  }
+</script>
