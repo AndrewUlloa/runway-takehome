@@ -119,7 +119,7 @@ export function Shell({
       {!console && (
         <footer className="site-footer">
           <button
-            className={buttonVariants()}
+            className={cn(buttonVariants(), "font-normal")}
             data-home={home}
             data-slot="button"
             id="start-over"
@@ -128,7 +128,7 @@ export function Shell({
             {t("Start the demo over")}
           </button>
           <a
-            className={cn(buttonVariants(), "max-md:hidden")}
+            className={cn(buttonVariants(), "font-normal max-md:hidden")}
             data-slot="button"
             href="/llms.txt"
           >
