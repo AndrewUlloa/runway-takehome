@@ -36,6 +36,8 @@ const dialogVariants = cva(
 /** One screen of a dialog. A flow swaps these inside a single open dialog. */
 export interface DialogStep extends VariantProps<typeof dialogVariants> {
   title: string;
+  /** Above the title and part of its name, such as "Step 1 of 3". */
+  step?: string;
   description?: ReactNode;
   actions: ReactNode;
   children?: ReactNode;
@@ -65,6 +67,7 @@ interface Props extends DialogStep {
  * control with `data-autofocus` to start there instead of on the title. */
 export function Dialog({
   title,
+  step,
   description,
   size,
   pinned,
@@ -154,6 +157,12 @@ export function Dialog({
               )}
               tabIndex={-1}
             >
+              {step && (
+                <span className="mb-1 block font-normal text-secondary text-text-secondary tracking-normal">
+                  {step}
+                  <span className="visually-hidden">.</span>
+                </span>
+              )}
               {title}
             </Base.Title>
             <Base.Close

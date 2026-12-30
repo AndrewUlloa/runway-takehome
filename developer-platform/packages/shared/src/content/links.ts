@@ -24,6 +24,7 @@ export const ROUTES = {
   requests: "/console/requests",
   routers: "/console/routers",
   settings: "/console/settings",
+  security: "/console/security",
   help: "/console/help",
 } as const;
 
