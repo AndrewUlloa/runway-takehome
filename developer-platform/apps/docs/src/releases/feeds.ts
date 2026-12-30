@@ -14,7 +14,7 @@ export function releasesFeed(lang: Lang) {
     feed(
       {
         title: t("Releases"),
-        text: t("What is new and what to do about it."),
+        text: t("New models and API changes."),
         path: localPath(ROUTES.releases, lang),
         lang,
       },
