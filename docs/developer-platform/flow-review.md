@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: 59 of 63 flows pass, 4 fail. Emails: all 41 flows that send one pass. Designs: 22 flows reviewed, 17 pass and 5 fail.** ACC-1, ACC-2, ACC-9, PRJ-1, KEY-1, KEY-4, USE-1, BIL-1, BIL-4, POL-1, DOC-2, DOC-3, DOC-6, DOC-7 and PLY-2 to PLY-4 pass. DOC-1, DOC-4, DOC-5, PLY-1 and PLY-5 fail. The console and playground specs now follow product and legal, and every spec in the first release passes. KEY-6, LIM-2, ENT-1 and ENT-2 each still miss one state (R34).
+**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: 23 flows reviewed, 18 pass and 5 fail.** ACC-1, ACC-2, ACC-9, PRJ-1, KEY-1, KEY-4, USE-1, USE-3, BIL-1, BIL-4, POL-1, DOC-2, DOC-3, DOC-6, DOC-7 and PLY-2 to PLY-4 pass. DOC-1, DOC-4, DOC-5, PLY-1 and PLY-5 fail. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -58,7 +58,7 @@ A spec pass only means the flow is ready to draw. It passes the full review when
 | R31 | Minor | The terms button has different wording | Playground: "Agree and run". Legal T2 asks for "Agree and continue", repeating the checkbox | Use legal's | Playground |
 | R32 | Major | The playground plan lacks new sharing and report states | Product added them at `f4dae8a`, both R3. The playground plan at `a48bbda` has no copyright takedown or counter-notice in PLY-7, and no declined report or second review in PLY-9 | Add them to the plan | Playground |
 | R33 | Major | Product added states that the plans don't list | At `b297d25`: PRJ-4 Manage Model Routers (R2), a new flow. At `43ffdad`: BIL-1, a payment not confirmed yet, then added or failed. PLY-8 (R3), the sender's organization closed with the gift still claimable. ACC-4, old prices and paused autobilling until someone accepts. ACC-6, gifts not yet claimed, and closed but can be reopened | Add them to the console and playground plans. The BIL-1 waiting state is already drawn | Console, playground |
-| R34 | Minor | Five states are missing from the console plan | See the list under the flow results | Add each one | Console |
+| R34 | Minor | Five states are missing from the console plan | BIL-4 with autobilling on, LIM-2 heavy system load, KEY-6 a leaver's production key still in use, ENT-1 invoice contact, ENT-2 existing keys that break a new rule | Add each one | Console |
 | R23 | Minor | The state matrix omits events that have emails | No row for project cap, key cap, webhook paused, outage, changed terms, overdue invoice or gift | Add the rows | Delivery |
 
 ### Recheck status
@@ -74,6 +74,7 @@ The findings above are kept as first reported. A finding closes only when every 
 | R28, R30, R31 | Closed at playground `a48bbda`. The new screens match | |
 | R32 | Closed at playground `0f4b7e4`, which lists every new state for PLY-7 and PLY-9. Their screens aren't drawn yet | |
 | R33 | Closed at console `d9191ff` and playground `c71f26b` | |
+| R34 | Closed at console `376a4a8` | |
 | R29 | Closed at emails `74f1ae7`. PLY-8f now says API too, 12 months, and 250 of 1,000. Two other gift emails still say playground (M5) | |
 
 ## Flow results
@@ -94,30 +95,17 @@ This table is the spec result. Designs are in the next section.
 | PRJ-2, PRJ-3, PRJ-4 | Pass | |
 | KEY-1, KEY-3, KEY-5, KEY-7 | Pass | |
 | KEY-2, KEY-4 | Pass | |
-| KEY-6 | Fail | R34 |
+| KEY-6 | Pass | |
 | USE-1, USE-2, USE-3 | Pass | |
 | USE-4, USE-5 | Pass | |
-| LIM-1, LIM-3 | Pass | |
-| LIM-2 | Fail | R34 |
-| BIL-1, BIL-2, BIL-3, BIL-5 | Pass | |
-| BIL-4 | Pass | R34, for its R2 state |
+| LIM-1, LIM-2, LIM-3 | Pass | |
+| BIL-1 to BIL-5 | Pass | |
 | POL-1 | Pass | |
 | POL-2, POL-3 | Pass | |
-| ENT-1, ENT-2 | Fail | R34 |
-| ENT-3, ENT-4, ENT-5 | Pass | |
+| ENT-1 to ENT-5 | Pass | |
 | INT-1, INT-2, INT-3 | Pass | |
 
-### States missing from the console plan (R34)
-
-The console plan at `d9191ff` lists every state named in R26, R27 and R33. Comparing it with the flow map once more, I found five states that my earlier list should have included. BIL-4 passes because the missing state is R2.
-
-| Flow | Not in the plan |
-| --- | --- |
-| BIL-4 (R2 part) | Balance running out with autobilling on |
-| LIM-2 (R2) | Heavy system load |
-| KEY-6 (R3) | A leaver's production key still in use |
-| ENT-1 (R4) | Invoice contact |
-| ENT-2 (R4) | Existing keys that break a new rule |
+The console plan at `376a4a8` lists every state named in R26, R27, R33 and R34.
 
 ## Design reviews
 
@@ -178,7 +166,7 @@ Facts that match Runway's docs or the official SDK 4.32.0: `gen4.5` price, lengt
 
 ### Console, first release
 
-**Recheck, December 29, 2026: all 10 flows pass.** KEY-4 passed at first, failed on T26, and passed again after the key list export. ACC-2, ACC-9 and BIL-4 passed in round 5. Covers the ten flows submitted in `/mnt/project-files/developer-platform/console/screens/`, which held 322 images in each theme at the first recheck. A flow with only minor findings passes.
+**Recheck, December 29, 2026: all 10 flows submitted for the first release pass, and so does USE-3.** KEY-4 passed at first, failed on T26, and passed again after the key list export. ACC-2, ACC-9 and BIL-4 passed in round 5. Covers the ten flows submitted in `/mnt/project-files/developer-platform/console/screens/`, which held 322 images in each theme at the first recheck. A flow with only minor findings passes.
 
 How closely I looked in that first recheck: every dark state at 390 at reading size, plus twelve dark states at 1440. The other 1440 and 768 dark states, and light at 390 and 1440, I compared as small thumbnails for missing or different content. I didn't open light at 768 or the scrolling images. The README mentions a 320 wide keyboard state, but the folder has no 320 file. The README says all sizes and themes come from the same code.
 
@@ -188,9 +176,10 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 | KEY-1 | Pass | |
 | KEY-4 | Pass | T16 moved to R3 |
 | BIL-1 | Pass | |
-| BIL-4 | Pass | T34. T14 moved to R2 |
+| BIL-4 | Pass | T14 moved to R2 |
 | USE-1 | Pass | |
-| POL-1 | Pass | T21 |
+| USE-3 | Pass | T38, T40, T41 |
+| POL-1 | Pass | T39 |
 
 Delivery decided T18: in R1, hide Rotate, Change cap and autobilling. They appear in R2 with KEY-3, KEY-7 and BIL-2. A leaked key in R1 offers a replacement key, then Disable. BIL-4 with autobilling on (T14) moves to R2, and a leak reported by a teammate (T16) moves to R3. T18 closes when the screens no longer show those links.
 
@@ -208,11 +197,13 @@ T6 is withdrawn. The concept label is no longer required: [legal's plan](legal.m
 
 **Usage, exported again at 23:54 UTC on December 29, 2026: USE-1 passes.** This is the current version. The new custom dates error names the earliest date that works and offers another way out, and the phone keyboard state keeps the title and buttons in view. I added up all 30 days again: 48,260 for all keys and 29,840 for Production web. The late total, 47,510, also adds up. Storyboard app averages 1,804 credits a day over the last 7 days, so an organization average of 2,180 leaves about 376 for the other projects, which is believable. I read every dark state at 390 except the scroll views, and compared light at 390 and dark at 1440 as thumbnails. I didn't open 768 or 320.
 
+**Round 6, December 30, 2026: BIL-4, POL-1 and USE-3 pass.** T21, T34 and T35 are fixed. The 402 failures now count on Home, and the sums are right: 41 of 329 failed, which leaves 87.5%. USE-3, the Requests page, is new and complete enough to pass, with minor findings T38, T40 and T41. The console plan now puts it in R1, because POL-1, ACC-9 and BIL-4 all lead there. The flow map and delivery schedule still say R2. I read these dark states at 390, and compared light at 390 and dark at 1440 as thumbnails. I didn't open 768 or 320, the scroll views, or the input hidden state marked R3.
+
 T36 closed in the emails at `4bf9457`. BIL-4a now has 15,300 credits and BIL-4b 2,100, at 2,180 a day, in all five languages. I read the source changes and didn't rebuild the emails.
 
 T20 and T25 closed in the emails at `b1db126`: both now say "Case", and BIL-3f covers the failed payment.
 
-T1 to T5, T7 to T9 and T11 are fixed. T10 is fixed in the console spec at `d9191ff`. The console thread has changed T34 and T35 in Paper, and I'll check the images when they are exported. The new T34 sums are right: 292 and 37 make 329 requests, 4 and 37 make 41 failures, and 87.5% succeeded. Home isn't a flow of its own. Its open finding is T35.
+T1 to T5, T7 to T9 and T11 are fixed. T10 is fixed in the console spec at `d9191ff`. Home isn't a flow of its own, and all its findings are fixed.
 
 | ID | Level | Flow | Finding | Evidence | Suggested fix |
 | --- | --- | --- | --- | --- | --- |
@@ -242,6 +233,10 @@ T1 to T5, T7 to T9 and T11 are fixed. T10 is fixed in the console spec at `d9191
 | T35 | Minor | Home | Setup still ties a first video to paying | `ACC-Home-01` says "Two steps left before your first video". A new account can make things in the playground with trial credits | "Two steps left before your first API request" |
 | T36 | Minor | BIL-4 | The credit banner and the emails use different sample numbers | The banner has 15,300 credits at 2,180 a day. Emails BIL-4a and BIL-4b have 1,750 and 240 credits at 250 a day, for the same organization | Use one set. The emails are translated already, so check with that thread first |
 | T37 | Minor | USE-4 (R3) | The weekly summary doesn't fit the other usage numbers | The email says Northlight used 9,420 credits last week, and names a project, Catalog tests, that isn't one of the three in the console's switcher, `PRJ-1-01-switcher`. At 2,180 a day a week is about 15,260, and Storyboard app alone used 12,627 in the last 7 days of `USE-1-03-table` | Settle the total and the project names when the console draws USE-4 |
+| T38 | Minor | USE-3 | A bad output is blamed only on Runway | `USE-3-12-failed` says "Your request was fine" and "Trying again usually works". Runway's [task failures page](https://docs.dev.runwayml.com/errors/task-failures.md) says logos, watermarks or text in the input, or a prompt asking for text, often cause `INTERNAL.BAD_OUTPUT.01`. The playground had the same problem and fixed it (P10) | Use the playground's wording: "A logo, a watermark or a request for text can cause this, so try changing the input first" |
+| T39 | Minor | POL-1, PLY-3 | The same refusal costs different amounts | For `SAFETY.OUTPUT.VIDEO`, the console returns all 60 credits and the playground keeps 84. Runway's pages conflict: the task failures page says only `SAFETY.INPUT` isn't refunded, and the moderation page says moderated generations cost the same as successful ones | Product picks one for both screens and marks it as unconfirmed in the plans |
+| T40 | Minor | USE-3 | The queue is out of order | `USE-3-01-list` shows a Gen-4.5 request sent at 2:08:41 already running, while one sent at 2:08:12 still waits. The waiting page says that one is next in line | Swap the two statuses or times |
+| T41 | Minor | USE-3 | Three states aren't drawn | Runway tasks can be `CANCELLED`, and neither the status menu nor the list has it. Pause updates has no paused version. "See failed requests" on BIL-4 leads to requests that failed with a 402, and that detail page isn't drawn | Add all three |
 
 To confirm: the support form shows `INTERNAL.BAD_OUTPUT.CODE01`. My reading tool reports the common code as `INTERNAL.BAD_OUTPUT.01`. Check it on the task failures page.
 
@@ -366,7 +361,7 @@ Walked again in the specs at product `1c3ef46`, console `266d6e4` and playground
 | Consumer, individual | Reaches a first image, then a first API call with the $10 minimum stated. The header now shows the same balance everywhere |
 | Pro, individual | Creates a key, adds credits and calls the API. Expiry rules now match everywhere. A password reset now has its end screens. Someone who can't log in still has no link to support (T12) |
 | Pro, team | A blocked Developer can ask, and someone who can act is told (ACC-8, R3). The console plan now covers a request that nobody answers |
-| Enterprise, team | Every flow has a planned screen and shared flows have Enterprise states. Two exceptions in R4 still need to be written (R34) |
+| Enterprise, team | Every flow has a planned screen and shared flows have Enterprise states. The R4 exceptions are now written too |
 
 ## Coverage of the brief
 
