@@ -64,8 +64,8 @@ body{background:#000}
 .logo{position:absolute;left:64px;top:64px;height:36px}
 .text{position:absolute;left:64px;right:64px;bottom:64px}
 h1{font-weight:600;font-size:80px;line-height:1.04;letter-spacing:-.035em;max-width:940px;text-wrap:balance}
-#og:lang(ja) h1,#og:lang(ko) h1{letter-spacing:-.01em;line-height:1.18}
-#og:lang(ja) h1{word-break:auto-phrase;overflow-wrap:anywhere}#og:lang(ko) h1{word-break:keep-all;overflow-wrap:anywhere}
+#og h1:lang(ja),#og h1:lang(ko){letter-spacing:-.01em;line-height:1.18}
+#og h1:lang(ja){word-break:auto-phrase;overflow-wrap:anywhere}#og h1:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
 .kind{margin-top:22px;font-size:30px;line-height:1.3;font-weight:450;letter-spacing:-.01em;opacity:.86}
 .overlay,.overlay #og{background:transparent}.overlay canvas{display:none}`;
 
@@ -109,7 +109,10 @@ async function mount(kind, entry, lang) {
         add("div", "shade", {});
         add("img", "logo", { src: logo });
         const text = add("div", "text", {});
-        add("h1", "", { textContent: entry.title[lang] }, text);
+        const title = entry.title[lang];
+        // An English name keeps Latin spacing on Japanese and Korean images.
+        const script = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(title);
+        add("h1", "", { textContent: title, lang: script ? lang : "en" }, text);
         add("p", "kind", { textContent: label }, text);
       }
       root.replaceChildren(el);

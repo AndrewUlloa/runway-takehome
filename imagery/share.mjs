@@ -135,7 +135,7 @@ const el = (type, style, children, props = {}) => ({
 async function drawText({ title, kind, lang, sizes, gap, kindSize, maxWidth }) {
   assets ??= loadAssets();
   const { fonts, logo } = await assets;
-  const cjk = lang === "ja" || lang === "ko";
+  const cjk = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(title);
   const lineHeight = cjk ? 1.18 : 1.04;
   const family =
     lang === "ko" ? "Geist, Noto KR, Noto JP" : "Geist, Noto JP, Noto KR";
