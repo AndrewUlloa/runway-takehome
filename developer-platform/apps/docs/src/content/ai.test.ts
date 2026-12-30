@@ -142,7 +142,13 @@ describe("Markdown", () => {
   });
 
   it("answers with the page when it has no Markdown", () => {
-    for (const path of ["/playground/shared", "/share/k7p2m", "/fr/gift/k3f9a"])
+    for (const path of [
+      "/playground/shared",
+      "/playground/gifts",
+      "/share/k7p2m",
+      "/share/r4d8w",
+      "/fr/gift/k3f9a",
+    ])
       expect(route(path, "text/markdown")).toMatchObject({
         service: "platform",
         path,
@@ -486,13 +492,40 @@ describe("translated pages", () => {
         "shared",
         "nav",
         "playground",
+        "sharing",
         "compare",
       ],
       "apps/platform/src/components/playground/Gift.tsx": [
         "shared",
         "nav",
         "playground",
+        "gifts",
         "gift",
+      ],
+      "apps/platform/src/components/playground/Gifts.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "lists",
+        "gifts",
+      ],
+      "apps/platform/src/components/playground/GiftDialog.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "gifts",
+      ],
+      "apps/platform/src/components/playground/ShareFields.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
+      ],
+      "apps/platform/src/components/playground/LinkDialog.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
       ],
       "apps/platform/src/components/playground/Import.tsx": [
         "shared",

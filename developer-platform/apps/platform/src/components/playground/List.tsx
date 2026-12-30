@@ -8,7 +8,13 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@repo/shared/ui/dropdown-menu";
-import { CircleAlert, Clock, Ellipsis, Search } from "lucide-react";
+import {
+  CircleAlert,
+  Clock,
+  Ellipsis,
+  Gift as GiftIcon,
+  Search,
+} from "lucide-react";
 import {
   type ReactNode,
   type Ref,
@@ -74,6 +80,33 @@ export function ListMessage({
   );
 }
 
+export function Filters<Value extends string>({
+  filters,
+  filter,
+  onFilter,
+}: {
+  filters: readonly { value: Value; label: string }[];
+  filter: Value;
+  onFilter: (value: Value) => void;
+}) {
+  const { t } = useText();
+  return (
+    <fieldset className="flex min-w-0 flex-wrap gap-1">
+      <legend className="visually-hidden">{t("Show")}</legend>
+      {filters.map(({ value, label }) => (
+        <Button
+          aria-pressed={value === filter}
+          className="font-normal! text-text-secondary aria-pressed:font-medium! aria-pressed:text-text-primary max-lg:min-h-10"
+          key={value}
+          onClick={() => onFilter(value)}
+        >
+          {label}
+        </Button>
+      ))}
+    </fieldset>
+  );
+}
+
 export function ListTools<Value extends string>({
   filters,
   filter,
@@ -91,22 +124,9 @@ export function ListTools<Value extends string>({
   placeholder: string;
   searchRef?: Ref<HTMLInputElement>;
 }) {
-  const { t } = useText();
   return (
     <div className="flex items-center justify-between gap-x-6 gap-y-3 max-md:flex-col-reverse max-md:items-stretch">
-      <fieldset className="flex min-w-0 flex-wrap gap-1">
-        <legend className="visually-hidden">{t("Show")}</legend>
-        {filters.map(({ value, label }) => (
-          <Button
-            aria-pressed={value === filter}
-            className="font-normal! text-text-secondary aria-pressed:font-medium! aria-pressed:text-text-primary max-lg:min-h-10"
-            key={value}
-            onClick={() => onFilter(value)}
-          >
-            {label}
-          </Button>
-        ))}
-      </fieldset>
+      <Filters filter={filter} filters={filters} onFilter={onFilter} />
       <div className="search-field max-w-60 flex-none max-md:max-w-none md:[&>input]:h-10">
         <Search aria-hidden size={16} strokeWidth={1.5} />
         <input
@@ -127,15 +147,39 @@ export function ListTools<Value extends string>({
 export const ROW =
   "relative flex items-center gap-4 border-border-default border-b py-3 max-md:gap-3";
 
+interface Picture {
+  src: string;
+  width: number;
+  height: number;
+}
+
 /** A row's picture, or an icon while there is nothing to show. */
 export function Thumb({
   still,
+  second,
   icon,
 }: {
-  still?: { src: string; width: number; height: number };
-  icon?: "clock" | "alert";
+  still?: Picture;
+  /** Stands beside the first, for a comparison. */
+  second?: Picture;
+  icon?: "clock" | "alert" | "gift";
 }) {
   const box = "aspect-video w-24 flex-none rounded-lg";
+  if (still && second)
+    return (
+      <span className={cn(box, "flex gap-0.5 overflow-hidden")}>
+        {[still, second].map(({ src, width, height }) => (
+          <img
+            alt=""
+            className="h-full w-0 flex-1 object-cover object-[62%_50%]"
+            height={height}
+            key={src}
+            src={src}
+            width={width}
+          />
+        ))}
+      </span>
+    );
   if (still && !icon)
     return (
       <img
@@ -146,7 +190,9 @@ export function Thumb({
         width={still.width}
       />
     );
-  const Icon = icon === "clock" ? Clock : CircleAlert;
+  const Icon = { clock: Clock, alert: CircleAlert, gift: GiftIcon }[
+    icon ?? "alert"
+  ];
   return (
     <span
       className={cn(

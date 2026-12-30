@@ -22,7 +22,14 @@ export default async function PlaygroundPage({
         }}
       />
       <Playground
-        words={wordsFor(lang, "shared", "nav", "sharing", "playground")}
+        words={wordsFor(
+          lang,
+          "shared",
+          "nav",
+          "sharing",
+          "gifts",
+          "playground",
+        )}
       />
     </PlaygroundShell>
   );
