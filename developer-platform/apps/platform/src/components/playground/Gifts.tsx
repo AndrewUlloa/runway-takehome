@@ -11,6 +11,7 @@ import {
 import { useDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { DropdownMenuItem } from "@repo/shared/ui/dropdown-menu";
+import { RefreshCw } from "lucide-react";
 import { useState } from "react";
 import { GiftDialog } from "./GiftDialog";
 import { giftPath } from "./gifts";
@@ -245,6 +246,7 @@ function Row({
             {t("Copy link")}
           </CopyItem>
           <DropdownMenuItem onClick={onTakeBack}>
+            <RefreshCw aria-hidden size={16} strokeWidth={1.5} />
             {t("Take back gift")}
           </DropdownMenuItem>
         </RowMenu>
