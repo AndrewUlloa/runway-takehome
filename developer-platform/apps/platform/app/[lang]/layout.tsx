@@ -1,0 +1,39 @@
+import "@repo/shared/styles/fonts.css";
+import "../globals.css";
+import { LANGS, LOCALES } from "@repo/shared/content/locales";
+import { THEME_SCRIPT } from "@repo/shared/content/theme-script";
+import { translator } from "@repo/shared/content/translate";
+import { langOf } from "../../src/lang";
+
+/** English has no language in its address. next.config.ts sends it here. */
+export const generateStaticParams = () => LANGS.map((lang) => ({ lang }));
+export const dynamicParams = false;
+
+export default async function RootLayout({
+  children,
+  params,
+}: LayoutProps<"/[lang]">) {
+  const lang = await langOf(params);
+  return (
+    // The script in the head may change the theme before React starts.
+    <html
+      data-theme="dark"
+      dir="ltr"
+      lang={LOCALES[lang].html}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed text of our own
+          dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }}
+        />
+      </head>
+      <body>
+        <a className="skip-link" href="#main">
+          {translator(lang)("Skip to content")}
+        </a>
+        {children}
+      </body>
+    </html>
+  );
+}

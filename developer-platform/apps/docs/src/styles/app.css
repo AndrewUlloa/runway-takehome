@@ -1,0 +1,3 @@
+@import "@repo/shared/styles/global.css";
+@import "./docs.css" layer(components);
+@import "./ask.css" layer(components);

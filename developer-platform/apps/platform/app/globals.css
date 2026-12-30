@@ -1,0 +1,2 @@
+@import "@repo/shared/styles/global.css";
+@import "../src/styles/console.css" layer(components);

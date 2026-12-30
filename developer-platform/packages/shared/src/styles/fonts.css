@@ -1,0 +1,20 @@
+/* Each layout imports this file directly, so that both build tools find the
+   font packages next to it. */
+
+/* The tokens name these families. The Latin files cover English, French and
+   Portuguese. Japanese and Korean fall back to system fonts for now. */
+@font-face {
+  font-family: "Geist Sans";
+  src: url("@fontsource-variable/geist/files/geist-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
