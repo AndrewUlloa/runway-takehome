@@ -76,6 +76,18 @@ function BlockView({ block, language }: { block: Block; language: Language }) {
   );
 }
 
+/** A button that asks goes away when it's pressed, so focus moves to the
+ * conversation first. */
+const keepFocus = ({ currentTarget }: MouseEvent<HTMLElement>) =>
+  currentTarget
+    .closest<HTMLElement>("[role=log]")
+    ?.focus({ preventScroll: true });
+
+const askAgain = (event: MouseEvent<HTMLElement>) => {
+  keepFocus(event);
+  return retry();
+};
+
 const preparedText = (turn: Turn, language: Language) =>
   (turn.answer?.blocks ?? [])
     .map((block) =>
@@ -99,7 +111,10 @@ function Suggestions({
         <li key={question}>
           <Button
             blocked={busy}
-            onClick={() => ask(question)}
+            onClick={(event) => {
+              keepFocus(event);
+              ask(question);
+            }}
             size="wrap"
             variant="attached"
           >
@@ -139,7 +154,7 @@ function Problem({
         </p>
         {last && (
           <div className="ask-more">
-            <Button onClick={retry} size="lg" variant="secondary">
+            <Button onClick={askAgain} size="lg" variant="secondary">
               {t("Try again")}
             </Button>
             <Button
@@ -213,7 +228,11 @@ function Foot({
         <CopyButton iconOnly label={t("Copy answer")} text={text} />
         {last && (
           <Tooltip text={t("Answer again")}>
-            <Button aria-label={t("Answer again")} onClick={retry} size="icon">
+            <Button
+              aria-label={t("Answer again")}
+              onClick={askAgain}
+              size="icon"
+            >
               <RotateCcw aria-hidden size={16} strokeWidth={1.5} />
             </Button>
           </Tooltip>
@@ -221,6 +240,13 @@ function Foot({
       </div>
     </div>
   );
+}
+
+function Looking({ search }: { search?: string }) {
+  const { t } = useText();
+  return search
+    ? t("Searching for “{query}”", { query: search })
+    : t("Reading the docs");
 }
 
 /** A finished answer never changes, so a new one doesn't draw it again. */
@@ -243,9 +269,7 @@ const Reply = memo(function Reply({
   if (state === "looking")
     return (
       <p className="ask-looking" key={search}>
-        {search
-          ? t("Searching for “{query}”", { query: search })
-          : t("Reading the docs")}
+        <Looking search={search} />
       </p>
     );
 
@@ -301,7 +325,7 @@ const Reply = memo(function Reply({
         <div className="ask-stopped">
           <p>{t("You stopped this answer.")}</p>
           {last && (
-            <Button onClick={retry} size="lg" variant="secondary">
+            <Button onClick={askAgain} size="lg" variant="secondary">
               {t("Try again")}
             </Button>
           )}
@@ -489,6 +513,11 @@ export function Conversation({
           )}
         </div>
       </div>
+      {/* The conversation is busy while an answer arrives, so a screen reader
+          may keep its status to itself. */}
+      <p className="visually-hidden" role="status">
+        {latest?.state === "looking" && <Looking search={latest.search} />}
+      </p>
       <div className="ask-jump" data-shown={atEnd ? undefined : ""}>
         <Button onClick={jump} size="pill" variant="secondary">
           <ArrowDown aria-hidden size={16} strokeWidth={1.5} />

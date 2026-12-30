@@ -16,7 +16,7 @@ import {
 import { openSearch } from "../search/open";
 import { Composer } from "./Composer";
 import { Conversation } from "./Conversation";
-import { arrive, follow, sectionAt } from "./landing";
+import { arrive, follow, isPlain, land, targetHere } from "./landing";
 import { useShortcutLabel } from "./shortcut";
 import {
   adapt,
@@ -176,6 +176,14 @@ export const AskPanel = localized(function AskPanel({
   // A link from an answer leads to a section on this page or another one.
   useEffect(arrive, []);
 
+  // The sheet asks where focus goes after it has closed, so both stay until it
+  // opens again.
+  useEffect(() => {
+    if (!sheet) return;
+    next.current = "";
+    search.current = "";
+  }, [sheet]);
+
   // Focus moves in when a person opens the panel, and not when a new page
   // finds it already open.
   useEffect(() => {
@@ -190,12 +198,13 @@ export const AskPanel = localized(function AskPanel({
   };
 
   const followFromSheet = (event: MouseEvent, href: string) => {
-    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
-    follow(event, href);
-    const url = new URL(href);
-    if (url.pathname !== location.pathname || !url.hash) return;
+    const here = isPlain(event) && targetHere(href);
+    if (!here) {
+      follow(event, href);
+      return;
+    }
     event.preventDefault();
-    next.current = url.hash;
+    next.current = here;
     close();
   };
 
@@ -225,20 +234,14 @@ export const AskPanel = localized(function AskPanel({
         />
       </aside>
       <Sheet
-        finalFocus={() => (next.current ? false : trigger())}
+        finalFocus={() => (next.current || search.current ? false : trigger())}
         initialFocus={() =>
           isTouch() ? sheetTitle.current : sheetInput.current
         }
         onClose={close}
         onClosed={() => {
           if (search.current) openSearch(search.current);
-          search.current = "";
-          if (!next.current) return;
-          location.hash = next.current;
-          // The address may already have that section.
-          sectionAt(next.current)?.scrollIntoView();
-          arrive();
-          next.current = "";
+          if (next.current) land(next.current);
         }}
         open={sheet}
         side={phone ? "full" : "end"}
