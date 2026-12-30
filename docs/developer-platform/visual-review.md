@@ -219,6 +219,15 @@ Findings 1 to 6 are fixed at commit d46ebf9, checked at 390, 768, 1024 and 1440 
 
 The new Home, Usage and Requests pages were compared with ACC-Home-03, USE-1-01 and USE-3-01 at the same commit, in dark. The layout, charts and tables match. Seven points were sent to the Next.js move: filter borders, sidebar text color, the environment picker's height, 32 px button text size, the gap between Home's two buttons, "Tick" and "cancelled", and key endings.
 
+**Commit 19e5685 (PR 39).** The later seven points on Home, Usage and Requests are fixed, viewed in dark and light at 390, 768 and 1440. The new key, request and Help pages have four open points:
+
+1. "Create a replacement key", "More actions" and "Copy ID" are 32 px high at 390 and 768. They are drawn 40 px.
+2. "More actions" is level with the back link. It is drawn level with the title.
+3. "See usage" on the key page sits beside the heading at 390, where it is drawn full width below the bars. At 1440 it is about 10 px low.
+4. "Contact support" on a refused request is blue and in the paragraph. It is drawn in the text color, on its own line.
+
+The notice about other refused requests, and two of the three links in Help, are drawn but not built. The building thread was asked if that is on purpose.
+
 The playground's drawings are now checked. The demo's version is older than they are, so it is compared when PR 29 is ready.
 
 Ask AI passes at commit d46006c (PR 23). It was first checked at 390 to 1920 in both themes. Two findings are fixed: long code lines now fade at the edge, and links in answers match the page. The no answer, error, stopped, long conversation and wide panel states pass too.
@@ -432,6 +441,13 @@ Asked, not blocking: the top bar says "0 credits" while the panel says "95 trial
 4. The sidebar's Truck campaign group is in a different order on History and Shared.
 5. The language menu at 1440 has a focus ring on its first option, and the account and share menus don't.
 6. "Cancelled" should be "canceled" in sentences.
+
+**Round 3, 30 December 2026.** All six points are fixed. The new Compare and Shared pictures and the changed state boards were viewed too, and pass. Four small points are open:
+
+1. On `compare-short`, the second button has two wordings, "Run the other 2" at 768 and "Run 2 without Seedance 2.6" at 390 and 1440.
+2. The Compare player says "Play all in sync" at 1440 and "Play in sync" at 390 and 768.
+3. Shared links show Sam Ortiz as someone who left Northlight. In the console, Sam is a current Viewer.
+4. On the state boards, text in the newer cards starts 21 px from the edge, and 20 px in the older ones.
 
 ### Card and Open Graph samples, 29 December 2026
 
