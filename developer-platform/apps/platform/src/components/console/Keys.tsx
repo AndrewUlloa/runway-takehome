@@ -13,6 +13,7 @@ import {
 import {
   type ApiKey,
   createKey,
+  DAY_MS,
   type Environment,
   isReported,
   isUnusual,
@@ -176,6 +177,10 @@ export function KeysPage({
       (!person || keeperOf(state, item) === person) &&
       (!status || read(item).status === status) &&
       matches(item, search),
+  );
+  /** A key was last used longer ago than Runway's real list looks back. */
+  const beyond = listed.some(
+    ({ lastUsedAt }) => lastUsedAt && now - lastUsedAt > 30 * DAY_MS,
   );
   const attention = keys.filter(
     (item) =>
@@ -900,6 +905,13 @@ export function KeysPage({
                     time: clock(lastUpdate(now)),
                   })}
                 </p>
+                {beyond && (
+                  <p className="demo-note">
+                    {t(
+                      "In Runway's own console, Last used only covers the past 30 days. This concept also shows older dates.",
+                    )}
+                  </p>
+                )}
                 {!example && (
                   <p className="demo-note">
                     {t("A key can also be made public by mistake.")}{" "}

@@ -8057,7 +8057,8 @@
       "ko": "자세히 보기",
       "fr": "Voir les détails",
       "pt-br": "Ver detalhes"
-    }
+    },
+    "In Runway's own console, Last used only covers the past 30 days. This concept also shows older dates.": {}
   },
   "playground": {
     "A sample address, filled in for you. You can't type your own in this demo.": {
