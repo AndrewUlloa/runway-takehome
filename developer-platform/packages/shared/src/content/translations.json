@@ -25791,7 +25791,6 @@
     "Progress": {},
     "The contract wasn't sent again": {},
     "Sent again": {},
-    "Terms agreed": {},
     "{date}, by {name} and {other}": {},
     "Send the contract to {name} again": {},
     "Send it again": {},
@@ -25820,10 +25819,7 @@
     "Training": {},
     "New content isn't used for training. Earlier content came under the Terms of Use": {},
     "Details agreed": {},
-    "Not used for training under your contract": {},
-    "Enter the name of your company.": {},
-    "Tell us what you need, so the right person can reply.": {},
-    "Don't paste an API key or a password.": {}
+    "Not used for training under your contract": {}
   },
   "terms": {
     "Loading the changes": {},
