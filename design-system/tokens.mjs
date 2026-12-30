@@ -200,7 +200,6 @@ export const fluidRange = [384, 1152];
 export const fluidSpacing = {
   gutter: [16, 24],
   "gutter-half": [8, 12],
-  "page-block": [24, 48],
   "section-gap": [32, 40],
   "stack-gap": [12, 16],
   "column-gap": [32, 64],

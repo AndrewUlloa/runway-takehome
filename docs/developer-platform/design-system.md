@@ -108,19 +108,18 @@ Space between parts of a page grows smoothly with the window, using `clamp()`. T
 
 | Token | 390 | 768 | 1440 | Use it for |
 | --- | --- | --- | --- | --- |
-| `--space-gutter` | 16 | 20 | 24 | Side padding inside the shell |
-| `--space-gutter-half` | 8 | 10 | 12 | Half the gutter, for tighter edges |
-| `--space-page-block` | 24 | 36 | 48 | Top and bottom padding of a page |
+| `--space-gutter` | 16 | 20 | 24 | Page padding inside the shell, the same on all four sides |
+| `--space-gutter-half` | 8 | 10 | 12 | Half the gutter, such as the gap beside the shell on phones |
 | `--space-section-gap` | 32 | 36 | 40 | Between sections of a page |
 | `--space-stack-gap` | 12 | 14 | 16 | Between a heading, its text and its content |
 | `--space-column-gap` | 32 | 48 | 64 | Between columns |
 | `--space-panel-padding` | 16 | 18 | 20 | Inside workspace panes and large panels |
 | `--text-page-title` | 32 / 40 | 34 / 42 | 36 / 44 | Docs page title size and line height. Console page titles stay at 24 |
 
-- **In code:** use the token by itself, such as `padding-inline: var(--space-gutter)`. Don't change it at a breakpoint. It already moves between 384 and 1152 wide and stops at both ends.
+- **In code:** use the token by itself, such as `padding: var(--space-gutter)`. Don't change it at a breakpoint. It already moves between 384 and 1152 wide and stops at both ends.
 - **In Paper:** there is no `clamp()`, so each token has three fixed values. Use the one for the board: `--spacing-gutter-mobile` on 390, `--spacing-gutter-tablet` on 768 and `--spacing-gutter-desktop` on 1440. These are the code's values rounded to a whole pixel.
-- **What stays fixed:** the header, side navigation, footer, the 12 gap around the shell, and the padding inside buttons, fields, menus and dialogs. Use `--space-1` to `--space-64` there. If the value never changes, don't wrap it in `clamp()`.
-- **Same space on every side:** inside a bar, panel or sheet, the space above and below matches the sides. Measure from what people see: a button counts from its edge, and text from its letters. Line height already adds space above and below text, so its padding is 2 to 4 smaller there. For example, code has 12 above and below and 16 at the sides. Don't make a control taller to reach 44. Keep it 32 and extend its touch area, or the row gets extra space above and below.
+- **What stays fixed:** the header, side navigation, footer, the 12 gap around the shell from 768 wide, and the padding inside buttons, fields, menus and dialogs. Use `--space-1` to `--space-64` there. If the value never changes, don't wrap it in `clamp()`.
+- **Same space on every side:** a page has the gutter above, below and at both sides. Don't add extra space at the top or bottom. Inside a bar, panel or sheet, the space above and below matches the sides. Measure from what people see: a button counts from its edge, and text from its letters. Line height already adds space above and below text, so its padding is 2 to 4 smaller there. For example, code has 12 above and below and 16 at the sides. Don't make a control taller to reach 44. Keep it 32 and extend its touch area, or the row gets extra space above and below.
 - **Between controls:** leave at least 8 beside anything that can gain a fill, such as a copy button that turns green.
 - **Off the scale:** 5 in Toast and 14 in the touch side navigation. They center text and line up icons.
 
@@ -173,9 +172,9 @@ The rounded surface stays in place while the page scrolls. Content moves inside 
 
 | | 768 and wider | Phones |
 | --- | --- | --- |
-| Position | 72 from the top, with a 12 gap on the right and bottom | 56 from the top, full width |
+| Position | 72 from the top, with a 12 gap on the right and bottom | 56 from the top, with half the gutter on each side: 8 at 390 |
 | Corners while scrolling | 16 on all four | 16 on the top two |
-| Border | 1 pixel on all sides | 1 pixel on the top edge |
+| Border | 1 pixel on all sides | 1 pixel on the top and both sides |
 | At the end of the page | the bottom edge moves up and the footer sits below it | the same, and the bottom corners and border appear |
 
 - **Header and side navigation:** they don't move with the content.
@@ -188,7 +187,7 @@ The rounded surface stays in place while the page scrolls. Content moves inside 
 
 The Components page has scrolled and end of page boards at 1440, 768 and 390, in dark and light.
 
-To build it, let the page scroll normally. This keeps the browser's own scrolling, find in page and phone toolbars working. Draw the border and cover the corners with a sticky frame that ignores clicks: `position: sticky; top: 72px; height: calc(100dvh - 84px); pointer-events: none`. On phones, use 56 and `calc(100dvh - 56px)`. Give the content `--space-gutter` side padding and `--space-page-block` above and below. Give headings a `scroll-margin-top` that clears the header and the "On this page" bar, which is 44 plus twice the gutter.
+To build it, let the page scroll normally. This keeps the browser's own scrolling, find in page and phone toolbars working. Draw the border and cover the corners with a sticky frame that ignores clicks: `position: sticky; top: 72px; height: calc(100dvh - 84px); pointer-events: none`. On phones, use 56 and `calc(100dvh - 56px)`, with `margin-inline: var(--space-gutter-half)`. Give the content `--space-gutter` on all four sides. Give headings a `scroll-margin-top` that clears the header and the "On this page" bar, which is 44 plus twice the gutter.
 
 ### Menus
 

@@ -74,8 +74,7 @@
   --shadow-sm: 0 1px 2px #1313160a, 0 2px 8px #1313160a;
   --shadow-md: 0 1px 2px #0000000a, 0 6px 16px #0000000a;
   --shadow-lg: 0 1px 2px #0000004d, 0 8px 24px #00000066;
-  --shadow-float:
-    0 1px 2px #0000001a, 0 4px 8px #0000002e, 0 8px 32px #0000001a;
+  --shadow-float: 0 1px 2px #0000001a, 0 4px 8px #0000002e, 0 8px 32px #0000001a;
 }
 
 [data-theme="light"] {
@@ -151,9 +150,7 @@
   --shadow-sm: 0 1px 2px #1313160a, 0 2px 8px #1313160a;
   --shadow-md: 0 1px 2px #0000000a, 0 6px 16px #0000000a;
   --shadow-lg: 0 1px 2px #1313160a, 0 8px 24px #13131614;
-  --shadow-float:
-    0 0 0 1px #0000000f, 0 1px 2px #0000000d, 0 4px 7px #00000008,
-    0 8px 12px #0000000a;
+  --shadow-float: 0 0 0 1px #0000000f, 0 1px 2px #0000000d, 0 4px 7px #00000008, 0 8px 12px #0000000a;
 }
 
 @media (prefers-color-scheme: light) {
@@ -230,9 +227,7 @@
     --shadow-sm: 0 1px 2px #1313160a, 0 2px 8px #1313160a;
     --shadow-md: 0 1px 2px #0000000a, 0 6px 16px #0000000a;
     --shadow-lg: 0 1px 2px #1313160a, 0 8px 24px #13131614;
-    --shadow-float:
-      0 0 0 1px #0000000f, 0 1px 2px #0000000d, 0 4px 7px #00000008,
-      0 8px 12px #0000000a;
+    --shadow-float: 0 0 0 1px #0000000f, 0 1px 2px #0000000d, 0 4px 7px #00000008, 0 8px 12px #0000000a;
   }
 }
 
@@ -416,7 +411,6 @@
   --space-64: 64px;
   --space-gutter: clamp(1rem, 0.75rem + 1.0417vw, 1.5rem);
   --space-gutter-half: clamp(0.5rem, 0.375rem + 0.5208vw, 0.75rem);
-  --space-page-block: clamp(1.5rem, 0.75rem + 3.125vw, 3rem);
   --space-section-gap: clamp(2rem, 1.75rem + 1.0417vw, 2.5rem);
   --space-stack-gap: clamp(0.75rem, 0.625rem + 0.5208vw, 1rem);
   --space-column-gap: clamp(2rem, 1rem + 4.1667vw, 4rem);
@@ -454,22 +448,17 @@
   --ease-standard: cubic-bezier(0.2, 0, 0, 1);
   --ease-out-soft: cubic-bezier(0, 0, 0.58, 1);
   --ease-in-out-soft: cubic-bezier(0.45, 0, 0.55, 1);
-  --focus-ring:
-    0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-solid);
+  --focus-ring: 0 0 0 2px var(--color-bg-primary), 0 0 0 4px var(--color-focus-solid);
 }
 
 :lang(ja) {
-  --font-sans:
-    "Geist Sans", "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic",
-    system-ui, sans-serif;
+  --font-sans: "Geist Sans", "Inter", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
   --tracking-heading: 0;
   --tracking-display: 0;
 }
 
 :lang(ko) {
-  --font-sans:
-    "Geist Sans", "Inter", "Noto Sans KR", "Apple SD Gothic Neo",
-    "Malgun Gothic", system-ui, sans-serif;
+  --font-sans: "Geist Sans", "Inter", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
   --tracking-heading: 0;
   --tracking-display: 0;
 }
