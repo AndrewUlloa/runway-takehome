@@ -240,7 +240,6 @@ ${linked("See [usage] for totals.", ROUTES.usage)}
     description: "A sample project's Model Routers and their rules.",
     art: CONSOLE_ART,
     related: [ROUTES.models, ROUTES.requests, ROUTES.settings],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("A router picks the model for each request, using rules you set.")} ${t("Send its ID as configId.")} ${t("You don't name a model.")}
 
@@ -301,7 +300,6 @@ ${linked("Create a key in [API keys].", ROUTES.keys)}
     description: "Try single sign-on and key rules in a sample organization.",
     art: CONSOLE_ART,
     related: [ROUTES.keys, ROUTES.settings, ROUTES.logIn],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("Choose how people log in, and what keys are allowed to do.")} ${t("Every project follows the same rules.")}
 
@@ -334,7 +332,6 @@ ${linked("See your keys in [API keys].", ROUTES.keys)}
     description: "See contract billing in a sample organization.",
     art: CONSOLE_ART,
     related: [ROUTES.credits, ROUTES.usage, ROUTES.security],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("Some organizations agree to a number of credits for a year and pay by invoice.")} ${t("This page shows how much of it is used.")}
 
@@ -401,7 +398,6 @@ ${linked("Forgot your password? [Reset it]. New here? [Create your account].", R
     description: "Try company login with sample details.",
     art: CONSOLE_ART,
     related: [ROUTES.logIn, ROUTES.security, ROUTES.support],
-    langs: ["en"],
     body: (t, linked) => `
 1. ${t("Enter your work email.")}
 2. ${t("Log in on your company's page, such as Okta.")}
