@@ -1,12 +1,13 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 04:09 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 04:30 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
 ## How to read this
 
-- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `fcd4e86`, live by 04:02 UTC on December 30. Every planned page is in it, with the page feedback form and pages that follow each person's role. The next publish, `ffdb0ea`, is being checked. It has the API reference, the changelog and both feeds in the other four languages (PR 95, 99), links that keep the page's language (PR 97), and the last two role fixes (PR 96, 98). "Test the live demo site" last tested the version before, `3961641`: all 1,154 addresses open with no dead links, and all 1,136 pages fit at five widths. Not tested: Safari, Firefox, phones, tablets, screen readers and translation quality. The full list is in `review/live-site.md` in the project files.
+- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `8096914`, live by 04:21 UTC on December 30. Every planned page is in it, in all five languages, including the API reference, the changelog and both feeds. It also has the last role fixes and links that keep the page's language. The demo thread checked 1,438 pages at four sizes before publishing. "Test the live demo site" is testing this version. It last finished `3961641`: all 1,154 addresses open with no dead links, and all 1,136 pages fit at five widths. Not tested: Safari, Firefox, phones, tablets, screen readers and translation quality. The full list is in `review/live-site.md` in the project files.
+- **Built site against the drawings:** the visual review compared `ffdb0ea` with the final drawings in dark at 390, 768 and 1440. The layouts match, with 21 defects, listed in `review/visual-review.md`. They were found after `8096914` was prepared, so they are on the live site until the next publish. Who has each: Build billing, limits and key pages (1, 12, 13, 14, 17, 20), Build remaining console pages (2, 10, 15, 16, 18, 19), Build team and organization pages (11, 12), Build remaining docs pages (3, 4, 5, 21), Move platform to Next.js (6 to 9). Where the site and a drawing differ by choice, the site follows the drawing unless that breaks accessibility, touch size or a translated layout. The console and docs design threads update Paper where the site is newer on purpose. Still to compare: KEY-6, BIL-4, POL-1, DOC-7, parts of KEY-4, ACC-8 and ENT-2, the Korean and video guide pages, and light.
 - **Visual**, **Flow** and **Access.** are the three design reviews. A design is final when all three pass the same version. "Open" means a review is unfinished or waiting on a small fix. "Fail" means a finding has to be fixed first.
 - **Not drawn** means no screen has been submitted for review.
 
@@ -22,10 +23,10 @@ Rules for going live:
 | Group | Builder | Blocked by | Next |
 | --- | --- | --- | --- |
 | 1. Console, first release | Build remaining console pages | Nothing. All designs pass all three reviews | Every page is live and translated, with Log out |
-| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | Nothing. The docs drawings are finished. All nine flows, DOC-1 to DOC-9, pass accessibility at every size. The second visual review passes, with nothing open | Every page is live, and 79 guides and other docs pages are in all five languages. So are the models list and model pages. The API reference in the other four goes out in the next publish |
-| 3. Releases, changelog, search | Build releases, changelog and search | Live: both lists, seven posts and search. All of it passes flow, checked in the build. The DOC-4 drawings pass the visual review | The posts and search are in all five languages. So are the changelog and the feeds, from the next publish |
-| 4. Playground, other pages | Build the working playground | Nothing | Every page is live, including the ID check and decisions on reported shared pages. The last flow finding, D24, is fixed in PR 98, in the next publish. The state for no answer after 30 seconds isn't built, and a lawyer has to approve the counter-notice wording |
-| 5. Console, later pages | Build remaining console pages | Nothing. The last accessibility note, BLD-AO, is fixed in PR 100 (`116ce48`), which isn't live yet | Every page is live in all five languages, and follows each person's role (D18 to D22). The last fix, D25, is in the next publish. "Test the live demo site" confirms the roles on the live site |
+| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | Nothing. The docs drawings are finished. All nine flows, DOC-1 to DOC-9, pass accessibility at every size. The second visual review passes, with nothing open | Every page is live, and 79 guides and other docs pages are in all five languages. So are the models list, the model pages and the API reference |
+| 3. Releases, changelog, search | Build releases, changelog and search | Live: both lists, seven posts and search. All of it passes flow, checked in the build. The DOC-4 drawings pass the visual review | The posts and search are in all five languages. So are the changelog and the feeds |
+| 4. Playground, other pages | Build the working playground | Nothing | Every page is live, including the ID check and decisions on reported shared pages. The last flow finding, D24, is fixed in PR 98 and live. The state for no answer after 30 seconds isn't built, and a lawyer has to approve the counter-notice wording |
+| 5. Console, later pages | Build remaining console pages | Nothing. The last accessibility note, BLD-AO, is fixed in PR 100 (`116ce48`) and live | Every page is live in all five languages, and follows each person's role (D18 to D22). The last fix, D25, is live. "Test the live demo site" confirms the roles on the live site |
 | 6. Enterprise | Build remaining console pages | Nothing | Every page is live. All five flows pass all three reviews |
 
 ## Live now
@@ -112,7 +113,7 @@ All the pages, from product's page map:
 
 Docs analytics (DOC-8) is an internal page. It passes flow and accessibility as a design. The visual review is open. It is live: `/docs-analytics`, `/docs-analytics/links` and `/docs-analytics/searches`. It is left out of the menu, `llms.txt` and the page list on purpose.
 
-All five languages: the Quickstart is live in all five, and so are 42 more docs pages. The rest still need Japanese, Korean, French and Brazilian Portuguese. Make docs ready for AI search translates the new pages.
+All five languages: every docs page is live in English, Japanese, Korean, French and Brazilian Portuguese.
 
 ## 3. Releases, changelog and search
 
