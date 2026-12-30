@@ -48,9 +48,9 @@ export function Start() {
       className="grid content-start gap-8 overflow-y-auto px-(--space-gutter) py-(--space-page-block) max-md:px-(--space-panel-padding) md:h-full [html[data-opening]_&]:invisible"
       data-start
     >
-      <div className="flex flex-wrap items-end justify-between gap-4">
+      <div className="grid gap-4 lg:flex lg:flex-wrap lg:items-end lg:justify-between">
         <div className="grid flex-1 basis-80 gap-1">
-          <h1 className="text-balance font-medium text-heading-4 tracking-heading">
+          <h1 className="text-balance font-medium text-heading-4 tracking-heading md:text-heading-2">
             {t("Start from an example that already works")}
           </h1>
           <p className="text-text-secondary">

@@ -2,6 +2,7 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
+import { cn } from "@repo/shared/lib/utils";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { useEffect, useRef, useState } from "react";
@@ -9,6 +10,7 @@ import { PolicyText } from "../terms";
 import { STILLS } from "./clips";
 import { GIFT } from "./gifts";
 import { useGate } from "./use-gate";
+import { PANE_BAR } from "./ViewTabs";
 
 const CLAIM_DAYS = 30;
 const DAY = 24 * 60 * 60 * 1000;
@@ -49,7 +51,7 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
   };
 
   const heading =
-    "text-balance font-medium text-heading-3 tracking-heading outline-none lg:text-heading-2";
+    "text-balance font-medium text-heading-3 tracking-heading outline-none md:text-heading-1 xl:text-display-2";
   const facts = [
     {
       title: state
@@ -83,8 +85,28 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
     },
   ];
 
+  const done = claimedHere || (taken && code === GIFT.code);
+  const claims = (
+    <>
+      <Button onClick={claim} size="lg" variant="primary">
+        {state?.account
+          ? t("Claim {credits}", { credits: amount })
+          : t("Sign up and claim")}
+      </Button>
+      {!state?.account && (
+        <ButtonLink
+          href={`${to(ROUTES.logIn)}?next=${encodeURIComponent(to(`/gift/${code}`))}`}
+          size="lg"
+          variant="secondary"
+        >
+          {t("Log in and claim")}
+        </ButtonLink>
+      )}
+    </>
+  );
+
   const body = () => {
-    if (claimedHere || (taken && code === GIFT.code)) {
+    if (done) {
       return (
         <div className="grid justify-items-start gap-2">
           <h1 className={heading} ref={title} tabIndex={-1}>
@@ -136,7 +158,7 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
     }
     return (
       <div className="grid gap-6 md:gap-8">
-        <div className="grid gap-2">
+        <div className="grid gap-2 xl:text-title">
           <p className="text-text-secondary">
             {t("From {name}", { name: GIFT.from })}
           </p>
@@ -147,22 +169,7 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
             <q>{t(GIFT.note)}</q>
           </p>
         </div>
-        <div className="flex flex-wrap gap-2 max-md:grid">
-          <Button onClick={claim} size="lg" variant="primary">
-            {state?.account
-              ? t("Claim {credits}", { credits: amount })
-              : t("Sign up and claim")}
-          </Button>
-          {!state?.account && (
-            <ButtonLink
-              href={`${to(ROUTES.logIn)}?next=${encodeURIComponent(to(`/gift/${code}`))}`}
-              size="lg"
-              variant="secondary"
-            >
-              {t("Log in and claim")}
-            </ButtonLink>
-          )}
-        </div>
+        <div className="flex flex-wrap gap-2 max-md:hidden">{claims}</div>
         <dl className="grid gap-4">
           {facts.map(({ title, text }) => (
             <div key={title}>
@@ -176,7 +183,7 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
   };
 
   return (
-    <div className="grid h-full content-start md:max-lg:overflow-y-auto lg:grid-cols-[minmax(0,1fr)_minmax(0,0.93fr)] lg:content-stretch">
+    <div className="grid h-full content-start max-md:min-h-[calc(100dvh-var(--header))] max-md:grid-rows-[auto_1fr_auto] md:max-lg:overflow-y-auto lg:grid-cols-[minmax(0,1fr)_minmax(0,0.93fr)] lg:content-stretch">
       <div className="max-lg:p-(--space-panel-padding) lg:order-last lg:min-h-0">
         <img
           alt={t(STILLS.aquarium.alt)}
@@ -187,10 +194,13 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
         />
       </div>
       <div className="flex min-h-0 lg:overflow-y-auto">
-        <div className="my-auto w-full max-w-[560px] px-(--space-gutter) py-(--space-page-block) max-lg:px-(--space-panel-padding) max-lg:pt-2">
+        <div className="w-full max-w-[560px] md:my-auto md:max-lg:max-w-none xl:ps-12 px-(--space-gutter) py-(--space-page-block) max-lg:px-(--space-panel-padding) max-lg:pt-2">
           {body()}
         </div>
       </div>
+      {code === GIFT.code && !done && (
+        <div className={cn(PANE_BAR, "gap-2 md:hidden")}>{claims}</div>
+      )}
       {gateDialog}
     </div>
   );

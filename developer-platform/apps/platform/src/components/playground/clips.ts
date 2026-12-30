@@ -75,6 +75,9 @@ export const clipOf = (request: GenerationRequest): Clip | null =>
 export const sampleFor = (request: GenerationRequest): Still => {
   if ([AQUARIUM_PROMPT, AQUARIUM_STILL_PROMPT].includes(request.promptText))
     return STILLS.aquarium;
+  // Models differ, so a comparison has something to compare.
+  if (request.model === "kling_4" || request.model === "seedance2_5")
+    return STILLS.aquarium;
   return "videoUri" in request && request.videoUri === clipUri(CLEAN)
     ? STILLS.moss
     : STILLS.hay;

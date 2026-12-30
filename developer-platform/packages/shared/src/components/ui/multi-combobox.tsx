@@ -57,7 +57,7 @@ export function MultiCombobox({
   invalid,
   disabled,
 }: Props) {
-  const { t } = useText();
+  const { t, textLang } = useText();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
@@ -115,6 +115,7 @@ export function MultiCombobox({
               sheetPopup,
             )}
             data-slot="combobox"
+            lang={textLang}
             // Focus in the field would open a phone's keyboard over the list.
             initialFocus={(type) => (type === "touch" ? true : input.current)}
           >

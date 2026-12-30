@@ -666,12 +666,6 @@
       "fr": "Sorties professionnelles",
       "pt-br": "Saídas profissionais"
     },
-    "Project": {
-      "ja": "プロジェクト",
-      "ko": "프로젝트",
-      "fr": "Projet",
-      "pt-br": "Projeto"
-    },
     "Projects and environments": {
       "ja": "プロジェクトと環境",
       "ko": "프로젝트 및 환경",
@@ -3355,7 +3349,78 @@
       "ko": "다시 확인",
       "fr": "Vérifier à nouveau",
       "pt-br": "Verificar de novo"
-    }
+    },
+    "Hay bales, take 4": {
+      "ja": "干し草の束、テイク4",
+      "ko": "건초 더미, 테이크 4",
+      "fr": "Bottes de foin, prise 4",
+      "pt-br": "Fardos de feno, tomada 4"
+    },
+    "Aquarium, take 2": {
+      "ja": "水槽、テイク2",
+      "ko": "수족관, 테이크 2",
+      "fr": "Aquarium, prise 2",
+      "pt-br": "Aquário, tomada 2"
+    },
+    "Overgrown lot": {
+      "ja": "草木に覆われた空き地",
+      "ko": "풀이 우거진 공터",
+      "fr": "Terrain envahi par la végétation",
+      "pt-br": "Terreno tomado pelo mato"
+    },
+    "Enter a project name.": {
+      "ja": "プロジェクト名を入力してください。",
+      "ko": "프로젝트 이름을 입력하세요.",
+      "fr": "Saisissez un nom de projet.",
+      "pt-br": "Digite um nome de projeto."
+    },
+    "You already have a project with this name. Try another.": {
+      "ja": "この名前のプロジェクトはすでにあります。別の名前にしてください。",
+      "ko": "같은 이름의 프로젝트가 이미 있습니다. 다른 이름을 사용하세요.",
+      "fr": "Vous avez déjà un projet portant ce nom. Essayez-en un autre.",
+      "pt-br": "Você já tem um projeto com este nome. Tente outro."
+    },
+    "{from} to {to}": {
+      "ja": "{from}～{to}",
+      "ko": "{from}~{to}",
+      "fr": "du {from} au {to}",
+      "pt-br": "{from} a {to}"
+    },
+    "Your message wasn't sent": {
+      "ja": "メッセージを送信できませんでした",
+      "ko": "메시지가 전송되지 않았습니다",
+      "fr": "Votre message n’a pas été envoyé",
+      "pt-br": "Sua mensagem não foi enviada"
+    },
+    "credits": {},
+    "Saved": {},
+    "Save": {},
+    "The change wasn't saved": {},
+    "Billing": {
+      "ja": "お支払い",
+      "ko": "결제",
+      "fr": "Facturation",
+      "pt-br": "Cobrança"
+    },
+    "Project": {
+      "ja": "プロジェクト",
+      "ko": "프로젝트",
+      "fr": "Projet",
+      "pt-br": "Projeto"
+    },
+    "Amount": {
+      "ja": "金額",
+      "ko": "금액",
+      "fr": "Montant",
+      "pt-br": "Valor"
+    },
+    "Download": {
+      "ja": "ダウンロード",
+      "ko": "다운로드",
+      "fr": "Télécharger",
+      "pt-br": "Baixar"
+    },
+    "Reference": {}
   },
   "nav": {
     "Animate a still": {
@@ -3513,12 +3578,6 @@
       "fr": "Ajoutez {left} $ au maximum dès maintenant, ou {cap} $ à partir du {date}.",
       "pt-br": "Adicione até US$ {left} agora, ou US$ {cap} a partir de {date}."
     },
-    "Amount": {
-      "ja": "金額",
-      "ko": "금액",
-      "fr": "Montant",
-      "pt-br": "Valor"
-    },
     "Back to API keys": {
       "ja": "APIキーに戻る",
       "ko": "API 키로 돌아가기",
@@ -3530,12 +3589,6 @@
       "ko": "첫 구매 전에",
       "fr": "Avant votre premier achat",
       "pt-br": "Antes da sua primeira compra"
-    },
-    "Billing": {
-      "ja": "お支払い",
-      "ko": "결제",
-      "fr": "Facturation",
-      "pt-br": "Cobrança"
     },
     "Buying $50 in total moves you to Tier 2, with higher limits.": {
       "ja": "合計$50を購入すると、上限の高いティア2になります。",
@@ -3734,6 +3787,18 @@
       "ko": "카드 승인이 거절되었습니다",
       "fr": "Votre carte a été refusée",
       "pt-br": "Seu cartão foi recusado"
+    },
+    "Some organizations pay by contract.": {
+      "ja": "契約でお支払いいただく組織もあります。",
+      "ko": "계약으로 결제하는 조직도 있습니다.",
+      "fr": "Certaines organisations paient par contrat.",
+      "pt-br": "Algumas organizações pagam por contrato."
+    },
+    "See an example": {
+      "ja": "例を見る",
+      "ko": "예시 보기",
+      "fr": "Voir un exemple",
+      "pt-br": "Ver um exemplo"
     }
   },
   "keys": {
@@ -4248,12 +4313,6 @@
       "ko": "데모 결과",
       "fr": "Résultat de la démo",
       "pt-br": "Resultado da demonstração"
-    },
-    "Download": {
-      "ja": "ダウンロード",
-      "ko": "다운로드",
-      "fr": "Télécharger",
-      "pt-br": "Baixar"
     },
     "Edit request": {
       "ja": "リクエストを編集",
@@ -4855,24 +4914,6 @@
       "fr": "Coût : {credits}",
       "pt-br": "Uso de {credits}"
     },
-    "Hay bales, take 4": {
-      "ja": "干し草の束、テイク4",
-      "ko": "건초 더미, 테이크 4",
-      "fr": "Bottes de foin, prise 4",
-      "pt-br": "Fardos de feno, tomada 4"
-    },
-    "Aquarium, take 2": {
-      "ja": "水槽、テイク2",
-      "ko": "수족관, 테이크 2",
-      "fr": "Aquarium, prise 2",
-      "pt-br": "Aquário, tomada 2"
-    },
-    "Overgrown lot": {
-      "ja": "草木に覆われた空き地",
-      "ko": "풀이 우거진 공터",
-      "fr": "Terrain envahi par la végétation",
-      "pt-br": "Terreno tomado pelo mato"
-    },
     "The result wasn't allowed. You weren't charged.": {},
     "You have {trial}, until {date}. The smallest purchase is {amount}.": {},
     "You can leave this page while it runs.": {},
@@ -4912,7 +4953,11 @@
     "Open any example to see its inputs, price and code. You need an account only to run it.": {},
     "Blank draft": {},
     "{model}, video": {},
-    "New draft": {}
+    "New draft": {},
+    "Use this project's API key. API calls can't use free credits.": {},
+    "Use this project's API key. API calls can't use trial credits.": {},
+    "See API keys": {},
+    "Disconnect": {}
   },
   "ask": {
     "Ask AI": {
@@ -5379,18 +5424,6 @@
       "fr": "Effacer la recherche",
       "pt-br": "Limpar busca"
     },
-    "Enter a project name.": {
-      "ja": "プロジェクト名を入力してください。",
-      "ko": "프로젝트 이름을 입력하세요.",
-      "fr": "Saisissez un nom de projet.",
-      "pt-br": "Digite um nome de projeto."
-    },
-    "You already have a project with this name. Try another.": {
-      "ja": "この名前のプロジェクトはすでにあります。別の名前にしてください。",
-      "ko": "같은 이름의 프로젝트가 이미 있습니다. 다른 이름을 사용하세요.",
-      "fr": "Vous avez déjà un projet portant ce nom. Essayez-en un autre.",
-      "pt-br": "Você já tem um projeto com este nome. Tente outro."
-    },
     "Open the quickstart": {
       "ja": "クイックスタートを開く",
       "ko": "빠른 시작 열기",
@@ -5832,12 +5865,6 @@
       "ko": "{format} 형식으로 입력하거나 아래에서 날짜를 선택하세요.",
       "fr": "Saisissez {format} ou choisissez les jours ci-dessous.",
       "pt-br": "Digite {format} ou escolha os dias abaixo."
-    },
-    "{from} to {to}": {
-      "ja": "{from}～{to}",
-      "ko": "{from}~{to}",
-      "fr": "du {from} au {to}",
-      "pt-br": "{from} a {to}"
     },
     "Credits, {from} to {to}": {
       "ja": "クレジット、{from}～{to}",
@@ -6999,12 +7026,6 @@
       "fr": "Lire la documentation",
       "pt-br": "Ler a documentação"
     },
-    "Your message wasn't sent": {
-      "ja": "メッセージを送信できませんでした",
-      "ko": "메시지가 전송되지 않았습니다",
-      "fr": "Votre message n’a pas été envoyé",
-      "pt-br": "Sua mensagem não foi enviada"
-    },
     "We couldn't reach our server. Your message is still here, so you can try again.": {
       "ja": "サーバーに接続できませんでした。メッセージは残っているので、もう一度試せます。",
       "ko": "서버에 연결하지 못했습니다. 메시지는 그대로 있으니 다시 시도할 수 있습니다.",
@@ -7851,12 +7872,6 @@
       "fr": "Ajouter un modèle",
       "pt-br": "Adicionar um modelo"
     },
-    "You can close this page. The runs keep going.": {
-      "ja": "このページを閉じても、実行は続きます。",
-      "ko": "이 페이지를 닫아도 실행은 계속됩니다.",
-      "fr": "Vous pouvez fermer cette page. Les générations continuent.",
-      "pt-br": "Você pode fechar esta página. As execuções continuam."
-    },
     "New accounts get {count} trial credits. This needs more.": {
       "ja": "新しいアカウントにはお試しクレジットが{count}付きます。この実行にはそれ以上必要です。",
       "ko": "새 계정에는 체험 크레딧 {count}이 제공됩니다. 이번 실행에는 더 필요합니다.",
@@ -7880,12 +7895,6 @@
       "ko": "{count}개 모두 실행",
       "fr": "Lancer les {count}",
       "pt-br": "Executar os {count}"
-    },
-    "Sample results. Yours will look different.": {
-      "ja": "結果の例です。実際の結果とは異なります。",
-      "ko": "결과 예시입니다. 실제 결과는 다르게 보입니다.",
-      "fr": "Exemples de résultats. Les vôtres seront différents.",
-      "pt-br": "Exemplos de resultados. Os seus serão diferentes."
     },
     "You're offline. The runs keep going.": {
       "ja": "オフラインです。実行は続いています。",
@@ -7941,12 +7950,6 @@
       "fr": "Résultats",
       "pt-br": "Resultados"
     },
-    "Sample results. No model ran.": {
-      "ja": "結果の例です。モデルは実行していません。",
-      "ko": "결과 예시입니다. 모델은 실행되지 않았습니다.",
-      "fr": "Exemples de résultats. Aucun modèle n’a été lancé.",
-      "pt-br": "Exemplos de resultados. Nenhum modelo foi executado."
-    },
     "Code for {model}": {
       "ja": "{model}のコード",
       "ko": "{model} 코드",
@@ -7989,12 +7992,6 @@
       "fr": "{credits}, terminé en {time}",
       "pt-br": "{credits}, pronto em {time}"
     },
-    "Running, {percent}": {
-      "ja": "実行中、{percent}",
-      "ko": "실행 중, {percent}",
-      "fr": "En cours, {percent}",
-      "pt-br": "Em execução, {percent}"
-    },
     "{model} progress": {
       "ja": "{model}の進み具合",
       "ko": "{model} 진행률",
@@ -8035,7 +8032,33 @@
     "Sample results, shown as stills. No model ran.": {},
     "Room for one more": {},
     "Compare up to {count} models on the same prompt.": {},
-    "This follows the result you keep. Keep another one to change it.": {}
+    "This follows the result you keep. Keep another one to change it.": {},
+    "Add a video": {},
+    "{finished} finished, {running} running, {waiting} waiting": {},
+    "You have {credits}. Without {model}, it's {count}.": {},
+    "You have {credits}. This run needs more.": {},
+    "{model} adds {credits} for a {count}-second video.": {},
+    "Run {count} without {model}": {},
+    "Cancel the other {count}": {},
+    "Cancel the last one": {},
+    "Needs a video": {},
+    "Only {model} uses it. The others work from your prompt.": {},
+    "{credits} for {count} of {total} ({price})": {},
+    "Add a video to edit": {},
+    "{model} changes a video you already have. It can't start from a prompt alone.": {},
+    "Not enough credits for this one": {},
+    "The others would leave you {credits}.": {},
+    "Ready to run": {},
+    "Uses only your prompt": {},
+    "Your result will appear here": {},
+    "This is the first model in your list. Keep a result to change it.": {},
+    "{credits}, {time} so far": {},
+    "Making your video, {percent}": {},
+    "It starts by itself when there's room.": {},
+    "Waiting to start": {},
+    "Run both": {},
+    "Run both again": {},
+    "{credits} for both ({price})": {}
   },
   "sharing": {
     "Link turned on.": {
@@ -8440,7 +8463,6 @@
     "The page changes for everyone right away.": {},
     "Change what it shows": {},
     "Show my input video": {},
-    "It's hidden while we check it, usually within 2 days. You don't need to do anything. We'll email you the decision and how to appeal.": {},
     "Someone reported this page": {},
     "Anyone with the link": {},
     "Link doesn't work": {},
@@ -8471,8 +8493,6 @@
     "We received your claim": {},
     "We'll check that it's complete. If it is, we take the page down and tell the person who shared it.": {},
     "The page is hidden while we review it.": {},
-    "We'll review it, usually within 2 days. The page stays up until we decide.": {},
-    "Reference": {},
     "intimate": {},
     "child": {},
     "copyright": {},
@@ -8501,7 +8521,10 @@
     "Phone": {},
     "I believe in good faith that this use isn't allowed by the copyright owner, their agent or the law.": {},
     "This information is accurate. Under penalty of perjury, I own the copyright or can act for the owner.": {},
-    "Check both boxes to continue.": {}
+    "Check both boxes to continue.": {},
+    "Case": {},
+    "We'll review it. The page stays up until we decide.": {},
+    "It's hidden while we check it. You don't need to do anything. We'll email you the decision and how to appeal.": {}
   },
   "import": {
     "Connect your Runway app account": {
@@ -8771,7 +8794,6 @@
   },
   "lists": {
     "Sign up to save your runs": {},
-    "We save them to your account. You can try the starting points without one.": {},
     "Your playground runs in {project}, with their prompt, settings and code.": {},
     "Your playground runs, with their prompt, settings and code.": {},
     "Loading your history": {},
@@ -8803,7 +8825,8 @@
     "Finished": {},
     "{credits} back": {},
     "New accounts get {count} trial credits, with no card needed.": {},
-    "Log in to see your runs": {}
+    "Log in to see your runs": {},
+    "We save them to your account. You can open the starting points without one.": {}
   },
   "routers": {
     "Use it in your code": {},
@@ -8859,7 +8882,6 @@
     "Lower cost": {},
     "Speed": {},
     "Quality": {},
-    "credits": {},
     "Models that would cost more than this are skipped.": {},
     "Gen-4.5 costs 60 credits for 5 seconds of video.": {},
     "Try the next model when one is busy": {},
@@ -9148,15 +9170,239 @@
     "Close without saving": {},
     "For everyone who logs in with {provider} for the first time.": {},
     "People already here keep their role.": {},
-    "Save": {},
-    "The change wasn't saved": {},
     "Your choices are still here.": {},
     "Role": {},
     "No projects match “{query}”.": {},
     "Choose projects": {},
     "{count} person can't use {provider}": {},
     "{count} people can't use {provider}": {},
-    "Saved": {},
     "Choose at least one project.": {}
+  },
+  "contract": {
+    "Your payment for {id} is on its way": {},
+    "You told us that you sent {amount}.": {},
+    "Bank transfers take up to 5 business days.": {},
+    "Access comes back when it arrives.": {},
+    "Requests still work.": {},
+    "{amount} of {id} is still due on {date}": {},
+    "Priya Nair is checking the other {amount}, and we won't suspend access over it.": {},
+    "Pay the part you agree with to turn access back on.": {},
+    "Pay the part you agree with to keep every key working.": {},
+    "Pay {amount}": {},
+    "Priya Nair is checking {id}": {},
+    "Access stays off until it's settled.": {},
+    "We won't suspend access while it's being checked.": {},
+    "Pay invoice": {},
+    "Something is wrong with it": {},
+    "Invoices now go to {email}": {},
+    "{id} is still due on {date}.": {},
+    "{amount}, due on {date}. It went to {email}.": {},
+    "API access is off": {},
+    "Every request fails until {amount} arrives.": {},
+    "Your keys, settings and files are still here.": {},
+    "API access stops on {date}": {},
+    "Pay {amount} before {date} to keep every key working.": {},
+    "If it is unpaid on {date}, we can suspend API access after at least 10 more days' notice.": {},
+    "Requests are stopped by your hard cap": {},
+    "You reached the {count} credits you set.": {},
+    "New requests fail with a 402 error until someone raises the cap or removes it.": {},
+    "Change hard cap": {},
+    "Requests work again": {},
+    "Extra use is invoiced each month at {price} a credit.": {},
+    "They stop when you reach {count} credits.": {},
+    "Your contract ended on {date}": {},
+    "API requests and the playground are off.": {},
+    "You can still see usage, download invoices and disable keys.": {},
+    "Talk to Priya": {},
+    "We have your notice": {},
+    "The contract ends on {date} and does not renew.": {},
+    "Your keys work until the end of that day.": {},
+    "Plan the last weeks": {},
+    "We're checking that your notice arrived": {},
+    "You told us that you sent it.": {},
+    "Priya Nair confirms it here once we have it.": {},
+    "Until then, the contract is still set to renew.": {},
+    "7 days left to change or end your contract": {},
+    "It renews for a year on {date}.": {},
+    "To change or end it, send written notice by {date}.": {},
+    "If you want to renew as it is, do nothing.": {},
+    "Plan with Priya": {},
+    "See how to end it": {},
+    "Your contract renews on {date}": {},
+    "The last day to give notice was {date}, so it runs for another year.": {},
+    "If something has changed, talk to Priya Nair.": {},
+    "API access is back on": {},
+    "We received {amount} for invoice {id}.": {},
+    "Requests sent while access was off didn't run, so send them again if you need them.": {},
+    "Set a hard cap": {},
+    "You've used all {count} committed credits": {},
+    "Requests keep working.": {},
+    "So far it is {count} credits.": {},
+    "About {count} credits may go unused": {},
+    "At about {count} a day, you'll have used {used} when the contract ends on {date}.": {},
+    "Your contract says what happens to the rest.": {},
+    "You've used {percent} of your committed credits": {},
+    "At about {count} a day, they run out around {date}.": {},
+    "Requests keep working after that.": {},
+    "Requests stop when you reach {count} credits.": {},
+    "Dismiss": {},
+    "{amount} of {id} is still {count} day overdue": {},
+    "{amount} of {id} is still {count} days overdue": {},
+    "{id} is still {count} day overdue.": {},
+    "{id} is still {count} days overdue.": {},
+    "Invoice {id} is due in {count} day": {},
+    "Invoice {id} is due in {count} days": {},
+    "Invoice {id} is {count} day overdue.": {},
+    "Invoice {id} is {count} days overdue.": {},
+    "Invoice {id} is {count} day overdue": {},
+    "Invoice {id} is {count} days overdue": {},
+    "Loading your contract": {},
+    "Nothing to do": {},
+    "An invoice is due": {},
+    "An invoice is overdue": {},
+    "Final notice": {},
+    "Access is suspended": {},
+    "Access is back": {},
+    "75% is used": {},
+    "90% is used": {},
+    "Credits may go unused": {},
+    "A hard cap is reached": {},
+    "All credits are used": {},
+    "7 days to give notice": {},
+    "Notice has arrived": {},
+    "The notice date has passed": {},
+    "The contract has ended": {},
+    "Examples": {},
+    "The page as it looks on {date}.": {},
+    "The contract, invoices and prices are made up.": {},
+    "Choose an example": {},
+    "{share}, {count} credits over": {},
+    "Final total. {count} over, {cost} extra": {},
+    "Of {count}.": {},
+    "Nothing is used while access is off": {},
+    "{count} over, {cost} extra so far": {},
+    "Your hard cap is on": {},
+    "On track to use them all around {date}": {},
+    "On track for {count} by {date}": {},
+    "Extra use, {month}": {},
+    "Contract, {part} of 4": {},
+    "Paid": {},
+    "On its way": {},
+    "Part overdue": {},
+    "Part due": {},
+    "Being checked": {},
+    "Overdue": {},
+    "Due {date}": {},
+    "You can't change anything until you're connected again.": {},
+    "{organization} pays by contract.": {},
+    "Contract owner: {name}.": {},
+    "Download contract": {},
+    "Committed credits used": {},
+    "Commitment": {},
+    "Contract year {from} to {to}.": {},
+    "Extra use": {},
+    "{count} credits, {cost} in total": {},
+    "Allowed, invoiced each month": {},
+    "Stopped at {count} credits": {},
+    "Stops at {count} credits": {},
+    "Change the hard cap": {},
+    "Invoices go to": {},
+    "Change who gets invoices": {},
+    "Renewal": {},
+    "Not renewed. Ended {date}": {},
+    "Off. The contract ends {date}": {},
+    "Renews {date} for a year": {},
+    "Renews {date}.": {},
+    "Give notice by {date} to change or end it": {},
+    "Review": {},
+    "Review renewal": {},
+    "Credits by project": {},
+    "Share of the total": {},
+    "Invoices": {},
+    "Date": {},
+    "Invoice": {},
+    "For": {},
+    "Download invoice {id}": {},
+    "Download invoice": {},
+    "SAMPLE from a design concept. Not a real document, and nothing is owed.": {},
+    "Contract for {organization}": {},
+    "{count} credits at {price} each": {},
+    "Invoice {id} for {organization}": {},
+    "Bank details would be here.": {},
+    "{organization} ends its contract on {date}.": {},
+    "This notice must arrive by {date}.": {},
+    "Signed for {organization}:": {},
+    "Enter a whole number of credits.": {},
+    "You've already used {count}. Enter a higher number.": {},
+    "Enter an amount, such as {amount}.": {},
+    "Enter less than {amount}, the amount on the invoice.": {},
+    "What you entered is still here.": {},
+    "This is a sample, and you can't type your own here.": {},
+    "Stop at": {},
+    "Stop requests at a number you choose, instead of paying for extra use.": {},
+    "Set hard cap": {},
+    "The hard cap wasn't set": {},
+    "Your commitment is {count}. You've used {used}.": {},
+    "At today's pace, you reach your commitment around {date}": {},
+    "A hard cap stops requests": {},
+    "When the cap is reached, new requests with every key fail with a 402 error.": {},
+    "Change your hard cap": {},
+    "Requests start working again as soon as you save.": {},
+    "Requests stop when you reach it.": {},
+    "Remove hard cap": {},
+    "Save hard cap": {},
+    "The hard cap wasn't changed": {},
+    "What to do": {},
+    "Change it": {},
+    "Remove it": {},
+    "Extra use is then invoiced each month at {price} a credit.": {},
+    "At your usual {count} a day, that is about {cost} a day.": {},
+    "You've used {used}.": {},
+    "End your contract": {},
+    "Runway needs notice in writing.": {},
+    "Pressing a button here doesn't end the contract.": {},
+    "I've sent it": {},
+    "Download notice letter": {},
+    "We couldn't save that": {},
+    "Nothing has changed.": {},
+    "Send it to": {},
+    "The address in your contract": {},
+    "It must arrive by": {},
+    "Contract ends": {},
+    "After that": {},
+    "API access stops": {},
+    "Someone who can sign for {organization} needs to sign the letter.": {},
+    "Pay invoice {id}": {},
+    "Pay by bank transfer, with the reference below.": {},
+    "The bank details are on the invoice.": {},
+    "I've sent the payment": {},
+    "Due": {},
+    "Copy reference": {},
+    "We never send new bank details by email.": {},
+    "If you get any, check with Priya Nair before you pay.": {},
+    "In this demo, there is nothing to pay.": {},
+    "What's wrong with {id}?": {},
+    "Priya Nair, your account manager, would reply. This demo sends nothing.": {},
+    "Choose one": {},
+    "Wrong amount": {},
+    "Wrong person": {},
+    "Already paid": {},
+    "You can pay this part now.": {},
+    "We won't suspend access over the rest while we look into it.": {},
+    "Amount you agree with": {},
+    "What happened": {},
+    "100,000 credits should have been taken off for tasks that failed in October.": {},
+    "This invoice should go to our finance team.": {},
+    "We paid this invoice on December 10.": {},
+    "The purchase order number is missing.": {},
+    "This person gets every invoice and reminder.": {},
+    "They don't need a Runway account.": {},
+    "Invoices went to {email} until now.": {},
+    "Send": {
+      "ja": "送信",
+      "ko": "보내기",
+      "fr": "Envoyer",
+      "pt-br": "Enviar"
+    }
   }
 }

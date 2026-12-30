@@ -355,7 +355,7 @@ function Links({
           </>
         }
         description={t(
-          "It's hidden while we check it, usually within 2 days. You don't need to do anything. We'll email you the decision and how to appeal.",
+          "It's hidden while we check it. You don't need to do anything. We'll email you the decision and how to appeal.",
         )}
         onClose={() => setReviewing(false)}
         open={reviewing}
