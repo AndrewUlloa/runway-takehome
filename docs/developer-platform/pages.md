@@ -1,6 +1,6 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 04:30 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 04:24 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
