@@ -47,12 +47,11 @@ export function revealOnScroll(selector: string) {
   const root = page === document.documentElement ? null : page;
   const playing = new WeakMap<Element, Animation>();
   // An island has no box of its own, so its first element stands in for it.
-  const parts = [...document.querySelectorAll<HTMLElement>(selector)].map(
-    (part) =>
-      part.localName === "astro-island"
-        ? ((part.firstElementChild as HTMLElement | null) ?? part)
-        : part,
-  );
+  const parts = [...document.querySelectorAll(selector)]
+    .map((part) =>
+      part.localName === "astro-island" ? part.firstElementChild : part,
+    )
+    .filter((part) => part instanceof HTMLElement);
 
   const hide = (part: HTMLElement) => {
     playing.get(part)?.cancel();
@@ -91,7 +90,7 @@ export function revealOnScroll(selector: string) {
   const leaving = new IntersectionObserver(
     (entries) => {
       for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) hide(target as HTMLElement);
+        if (!isIntersecting && target instanceof HTMLElement) hide(target);
       }
     },
     { root },
@@ -101,7 +100,8 @@ export function revealOnScroll(selector: string) {
       showAll(
         entries
           .filter(({ isIntersecting }) => isIntersecting)
-          .map(({ target }) => target as HTMLElement),
+          .map(({ target }) => target)
+          .filter((target) => target instanceof HTMLElement),
       ),
     { root, rootMargin: `-${TOP}px 0px -${BOTTOM * 100}% 0px` },
   );
