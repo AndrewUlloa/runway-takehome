@@ -214,7 +214,7 @@ Built pages are reviewed separately from the designs. A pass here covers what th
 
 ### Current results
 
-Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version is 0d50d9f. The console fixes are in 31746d4 (pull request 45) and were not live when this was written.
+Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version was 0d50d9f when the docs were checked. Later commits may not be live. The newest check is a2985ce (pull request 50).
 
 | Page | Flows | Commit | Phone | Tablet | Desktop | Open findings |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -224,13 +224,15 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | Key details | KEY-4 | 31746d4 | Pass | Pass | Pass | |
 | Billing | BIL-1 | 66239cd | Pass | Pass | Pass | |
 | Playground | PLY-1, PLY-3 | 66239cd | Pass | Pass | Pass | BLD-F, note only |
-| Home, new project | ACC-Home, PRJ-1 | 31746d4 | Pass in English | Pass in English | Pass in English | BLD-S, BLD-T |
-| Usage | USE-1 | 31746d4 | Pass in English | Pass in English | Pass in English | BLD-S, BLD-T |
-| Requests | USE-3 | 31746d4 | Pass in English | Pass in English | Pass in English | BLD-L, BLD-S, BLD-T |
+| Home, new project | ACC-Home, PRJ-1 | 31746d4, languages at a2985ce | Pass | Pass | Pass | BLD-S |
+| Usage | USE-1 | 31746d4, languages at a2985ce | Pass | Pass | Pass | BLD-S |
+| Requests | USE-3 | 31746d4, languages at a2985ce | Pass | Pass | Pass | BLD-S |
 | Log in, reset password | ACC-2 | 31746d4 | Pass | Pass | Pass | |
 | Support, help | ACC-9 | 66239cd | Pass | Pass | Pass | |
-| Project settings | PRJ-2, PRJ-3 | f1040dc | Pass in English | Pass in English | Pass in English | BLD-S, BLD-T |
-| Model Routers | PRJ-4 | f1040dc | Fail | Fail | Fail | BLD-S, BLD-T, BLD-U, BLD-W |
+| Project settings | PRJ-2, PRJ-3 | f1040dc, languages at a2985ce | Pass | Pass | Pass | BLD-S |
+| Model Routers | PRJ-4 | f1040dc, fixes at a2985ce | Fail | Fail | Fail | BLD-S, model picker only |
+| Security, audit log | ENT-2 | a2985ce | Fail | Fail | Fail | BLD-X, BLD-Y, BLD-Z |
+| Billing by contract, all 15 examples | ENT-3, ENT-5 | a2985ce | Pass | Pass | Pass | |
 
 | ID | Where | Finding |
 | --- | --- | --- |
@@ -239,27 +241,31 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | BLD-I | Docs pages, phone | Note. Related links are 18 px tall. The space around them is enough for WCAG 2.5.8, but the house rule is 44 px on touch |
 | BLD-J | Key details, new project, project settings | Fixed in 31746d4. Was: blocking. "Saving…" and "Disabling key…" were in the page behind the dialog, which is hidden from screen readers while the dialog is open |
 | BLD-K | Requests | Fixed in 31746d4. Was: blocking. Choosing a filter announced nothing when there were results. It now says how many match |
-| BLD-L | Request details | **Open until translated.** In Japanese, Korean, French and Portuguese the copy button showed a translated word but had the English name "Copy the request body". The page now stays in English until it is translated. The translated name must start with the visible word |
+| BLD-L | Request details | Fixed in a2985ce. The copy button now starts with the visible word in French, Japanese, Korean and Portuguese. Was: a translated word on screen with an English name |
 | BLD-M | Home | Fixed in 31746d4. Was: blocking. The credit number changed about every 30 seconds inside a live region, so the whole message could be read again and again |
 | BLD-N | Console, offline | Fixed in 31746d4. Was: links that are off could not be reached with Tab |
 | BLD-O | Usage | Fixed in 31746d4. Was: the bars and legend squares disappeared in high contrast colors |
 | BLD-P | Log in, reset password | Fixed in 31746d4 for "Forgot your password?", now 24 px. Was: 22 px tall |
 | BLD-Q | Log in, reset password | Closed. The 5 px of sideways scroll with WCAG text spacing at 390 px came from a header link that the builder reports is gone. Not measured again |
 | BLD-R | Project settings | Fixed in f1040dc (pull request 46). Add, Rename, Remove for an environment with keys, Archive, Restore, New project and Delete router now show and announce the reason in the dialog. Was: blocking. If the connection dropped with a dialog open, the main button turned off without a reason |
-| BLD-S | Every menu and list in the console and playground | **Open, blocking.** In high contrast colors, the item someone is on has no mark, because the outline has no style. In normal colors, the model picker and the project list mark it only with a 1.2:1 fill. Other menus and lists also draw a ring. This fails WCAG 2.4.7 in high contrast colors. It was missed in the earlier high contrast check |
-| BLD-T | Home, Usage, Requests, Project settings, Model Routers | **Open, blocking outside English.** The French pages show English text but are marked as French, so a screen reader uses the wrong voice (WCAG 3.1.1). Only French was checked. Mark the English part `lang="en"` until it is translated. This was missed in the earlier console check |
-| BLD-U | Model Routers list | **Open.** After one router is deleted, cancelling a second delete from a row sends focus to the old "was deleted" message, not to that row's menu button |
+| BLD-S | Every menu and list in the console and playground | **Open for lists with a search field.** In a2985ce, the item someone is on has a 2 px outline in high contrast colors in the model picker, project list, menus and selects. Was: no mark, which failed WCAG 2.4.7. In normal colors, lists with a search field still mark that item only with a 1.2:1 fill, below the 3:1 of WCAG 1.4.11. Keep the ring on the field, and add a 2 px bar of at least 3:1 at the left of the item |
+| BLD-T | Home, Usage, Requests, Project settings, Model Routers | Fixed in a2985ce. Home, Usage, Requests and Project settings are translated. The routers, Security and contract pages stay in English and are marked `lang="en"`, with their menus and dialogs. Was: English text marked as French (WCAG 3.1.1) |
+| BLD-U | Model Routers list | Fixed in a2985ce. Cancelling a second delete returns to that row's menu button. Was: focus went to the old "was deleted" message |
 | BLD-V | API keys list | **Open.** While offline, Disable key says that the key is disabled. It should turn off with the reason, as the other dialogs do |
-| BLD-W | Model Routers, phone | Note. The crosses on chosen models are 24 px. That passes WCAG 2.5.8, but the design asks for a 44 px tap area |
+| BLD-W | Model Routers, phone | Fixed in a2985ce. The crosses now have a 44 px tap area on touch |
+| BLD-X | Security, "New people join as" | **Open, blocking.** The project picker is named only with what is chosen, such as "Storyboard app, Catalog tests". Its visible label "Projects" is not in the name (WCAG 2.5.3). Name it "Projects, Storyboard app, Catalog tests" |
+| BLD-Y | Security, replacing codes | **Open.** On "Close without saving the codes?", Escape closes everything and drops the new codes. Pressing Escape twice loses them. Escape should do the same as Go back. The old codes still work, so nobody is locked out |
+| BLD-Z | Security | Note. Dialog names read "Step 1 of 3 . Connect your login provider", with a stray period. "Require it, single sign-on" would read better as "Require it for single sign-on" |
 
 What was checked:
 
 - **Docs, 0d50d9f:** the automated rules on every docs page, half in dark and half in light, at 1440 and 390 px, with no contrast failures. Width at 320 px on every page. Tab and Shift+Tab on nine views at 1440, 720, 390 and 320 px, with no hidden stop.
 - **Console, 66239cd and 31746d4:** the automated rules on 32 states and on project settings. Tab and Shift+Tab in both directions at up to four sizes. Creating, renaming, disabling, archiving, restoring, saving, filters, dates, search, errors and focus return by keyboard. Zoom to 400% and all five languages.
 - **Model Routers and dialogs, f1040dc:** the automated rules on the list, a new router, a saved router, a missing router and open dialogs. Creating, choosing models, errors, testing, saving, undoing, deleting and dropped connections by keyboard. Tab in both directions at 1440, 720, 390 and 320 px, with no hidden stop. Five languages at 320 px, and WCAG text spacing at 390 px.
-- **High contrast colors:** Usage, the playground and Model Routers, by eye. Lists and menus were measured at f1040dc.
+- **Security and the contract page, a2985ce:** the automated rules on Security, the audit log, all 15 contract examples and the open dialogs, in dark, and on six page views in light. Connecting a provider, requiring it, replacing codes, key rules, the hard cap, paying, disputing, ending, changing the contact and the log filters by keyboard. Saving with a dropped connection was checked in the hard cap and "stop requiring" dialogs only. Tab in both directions on four views at 1440, 720, 390 and 320 px, with no hidden stop. Five languages at 320 px, and WCAG text spacing at 390 px.
+- **High contrast colors:** Usage, the playground, Model Routers and the contract page, by eye. Lists and menus were measured at a2985ce.
 
-BLD-S affects every page with a menu or list. Pages that passed before it was found keep their result, and will be checked again when it is fixed.
+What is left of BLD-S affects the project list on every console page, the model picker and the project picker. Pages that passed before it was found keep their result.
 
 Not checked: VoiceOver, NVDA or any other screen reader, Safari, Firefox and real phones. What a screen reader would hear is read from the browser's accessibility tree. The rows at 66239cd were not tested again at 31746d4.
 
