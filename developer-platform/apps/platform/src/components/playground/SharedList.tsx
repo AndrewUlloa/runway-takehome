@@ -44,9 +44,16 @@ type Status = Exclude<Filter, "all"> | "removed";
 const statusOf = (state: DemoState, { id, on }: Share): Status =>
   state.reported.includes(id) ? "review" : on ? "on" : "off";
 
-/** Links that Runway took down are the sample person's. */
+/** Links of the sample person's that Runway took down. */
 const removedOf = (state: DemoState) =>
-  viewerOf(state).name === SAMPLE_PERSON ? removedLinks(state) : [];
+  viewerOf(state).name === SAMPLE_PERSON
+    ? removedLinks(state).filter(({ by }) => by === SAMPLE_PERSON)
+    : [];
+/** The same for people who left. Owners and admins can answer for them. */
+const leftRemovedOf = (state: DemoState) =>
+  may(viewerOf(state), "people")
+    ? removedLinks(state).filter(({ by }) => by !== SAMPLE_PERSON)
+    : [];
 const leftOf = (state: DemoState) =>
   may(viewerOf(state), "people") ? leftLinks(state) : [];
 
@@ -258,8 +265,12 @@ function Links({
   const left = leftOf(state).filter((share) =>
     matches(share, statusOf(state, share)),
   );
+  const leftRemoved = leftRemovedOf(state).filter((share) =>
+    matches(share, "removed"),
+  );
   const mine = own.length + removed.length;
-  const found = mine + left.length;
+  const others = left.length + leftRemoved.length;
+  const found = mine + others;
   const [leaving, setLeaving] = useState<{
     id: string;
     action: LeftAction;
@@ -271,6 +282,24 @@ function Links({
       ?.querySelector<HTMLElement>("[aria-haspopup]") ??
     document.getElementById("list-title");
   const edited = state.shares.find(({ id }) => id === open?.id);
+
+  const removedRow = (share: ReturnType<typeof removedLinks>[number]) => (
+    <Row
+      key={share.id}
+      leftBy={share.by === SAMPLE_PERSON ? undefined : share.by}
+      share={share}
+      status="removed"
+      why={
+        share.why === "claim"
+          ? share.answered
+            ? t("Counter-notice sent")
+            : t("See the copyright claim")
+          : share.answered
+            ? t("Appeal received")
+            : t("See why, or appeal")
+      }
+    />
+  );
 
   const none = query
     ? t("No links match “{query}”", { query })
@@ -340,25 +369,10 @@ function Links({
                   status={statusOf(state, share)}
                 />
               ))}
-              {removed.map((share) => (
-                <Row
-                  key={share.id}
-                  share={share}
-                  status="removed"
-                  why={
-                    share.why === "claim"
-                      ? share.answered
-                        ? t("Counter-notice sent")
-                        : t("See the copyright claim")
-                      : share.answered
-                        ? t("Appeal received")
-                        : t("See why, or appeal")
-                  }
-                />
-              ))}
+              {removed.map(removedRow)}
             </Group>
           )}
-          {left.length > 0 && (
+          {others > 0 && (
             <Group
               title={t("From people who left {organization}", {
                 organization: organizationOf(state).name,
@@ -367,6 +381,7 @@ function Links({
               {left.map((share) => (
                 <Row
                   key={share.id}
+                  leftBy={share.by ?? FORMER_MEMBER}
                   left={{
                     returns: share.returns,
                     onAction: (action) => {
@@ -380,6 +395,7 @@ function Links({
                   status={statusOf(state, share)}
                 />
               ))}
+              {leftRemoved.map(removedRow)}
             </Group>
           )}
         </>
@@ -454,6 +470,7 @@ function Row({
   status,
   why,
   left,
+  leftBy,
   onAction,
   onReview,
   stopped = false,
@@ -464,6 +481,8 @@ function Row({
   why?: string;
   /** For a link from someone who left. */
   left?: { returns: boolean; onAction: (action: LeftAction) => void };
+  /** Who shared it, if they left. */
+  leftBy?: string;
   onAction?: (action: LinkAction) => void;
   onReview?: () => void;
   /** The person's role can't share. The page says why. Turning off still works. */
@@ -476,7 +495,6 @@ function Row({
   const removed = status === "removed";
   const path = to(sharePath(id));
   const decision = `${to(ROUTES.decision)}?page=${id}`;
-  const by = share.by ?? FORMER_MEMBER;
   const words = {
     on: [t("On"), t("Anyone with the link")],
     off: [t("Off"), t("Link doesn't work")],
@@ -513,12 +531,14 @@ function Row({
         </h3>
         <p className="md:hidden">{words[0]}</p>
         <p className={`${quiet} lg:hidden`}>
-          {left
-            ? t("{name}, {date}", { name: by, date: monthDay(createdAt) })
+          {leftBy
+            ? t("{name}, {date}", { name: leftBy, date: monthDay(createdAt) })
             : date}
         </p>
         <p className={`${quiet} max-lg:hidden`}>
-          {left ? `${t("Shared by {name}.", { name: by })} ${shows}` : shows}
+          {leftBy
+            ? `${t("Shared by {name}.", { name: leftBy })} ${shows}`
+            : shows}
         </p>
       </div>
       <p className="w-44 flex-none max-lg:hidden">{date}</p>

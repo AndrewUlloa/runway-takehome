@@ -5,7 +5,6 @@ import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { may, viewerOf } from "@repo/shared/sim/organization";
 import { CLAIMED, removedLinks } from "@repo/shared/sim/sample-links";
-import { SAMPLE_PERSON } from "@repo/shared/sim/store";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Dialog } from "@repo/shared/ui/dialog";
@@ -60,11 +59,12 @@ export const Decision = localized(function Decision() {
   const viewer = viewerOf(state);
   return own ? (
     <DecisionPage
-      answerable={viewer.name === SAMPLE_PERSON || may(viewer, "people")}
+      answerable={viewer.name === own.by || may(viewer, "people")}
       answered={own.answered}
       example={own.why === "claim" ? "claim" : "removed"}
       key={own.id}
       page={own}
+      sharer={viewer.name === own.by ? undefined : own.by}
     />
   ) : (
     <DecisionPage example={example} key="example" />
@@ -76,6 +76,7 @@ function DecisionPage({
   page,
   answered = false,
   answerable = true,
+  sharer = "",
 }: {
   example: Example;
   /** The visitor's own page. Without it, this is an example. */
@@ -84,6 +85,8 @@ function DecisionPage({
   /** Whoever shared a page can answer, whatever their role is now. So can
    * owners and admins. In an example, that is the visitor. */
   answerable?: boolean;
+  /** Who shared it, if that is someone else. */
+  sharer?: string;
 }) {
   const { t, to } = useText();
   const [open, setOpen] = useState<Open>(null);
@@ -177,7 +180,9 @@ function DecisionPage({
             facts: [[t("Page"), title], ...caseOf(APPEAL)],
           }
         : {
-            title: t("We removed your shared page"),
+            title: sharer
+              ? t("We removed {name}'s shared page", { name: sharer })
+              : t("We removed your shared page"),
             about: t(
               "“{title}” broke the Usage Policy on real people without consent. A person made this decision.",
               named,
@@ -339,7 +344,7 @@ function DecisionPage({
             id="answer-role"
             reason={t(
               "{name} shared this page. Only they, an owner or an admin can answer this decision.",
-              { name: SAMPLE_PERSON },
+              { name: sharer },
             )}
           />
         )}
