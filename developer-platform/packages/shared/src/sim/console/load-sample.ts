@@ -1,5 +1,6 @@
 import { DAY_MS } from "../keys";
 import { FIRST_PROJECT } from "../projects";
+import { withSampleRouters } from "../routers";
 import { changeSettings, settingsOf } from "../settings";
 import { type DemoState, TERMS_VERSION } from "../store";
 import { requestsOf } from "./ledger";
@@ -41,7 +42,7 @@ export function loadSample(state: DemoState, now = Date.now()): DemoState {
   // A cap that the visitor already set stays.
   const { caps } = settingsOf(state, FIRST_PROJECT);
   const loaded: DemoState = {
-    ...changeSettings(state, FIRST_PROJECT, {
+    ...changeSettings(withSampleRouters(state), FIRST_PROJECT, {
       caps: caps.length ? caps : [{ at: 0, credits: SAMPLE_CAP }],
     }),
     sample: { at: now, balance: SAMPLE_BALANCE },

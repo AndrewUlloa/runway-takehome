@@ -373,6 +373,47 @@ describe("translated pages", () => {
         "settings",
       ],
       "packages/shared/src/sim/settings.ts": ["shared", "console"],
+      "apps/platform/src/components/console/routers/RouterPages.tsx": [
+        "shared",
+        "console",
+        "routers",
+      ],
+      "apps/platform/src/components/console/routers/RouterList.tsx": [
+        "shared",
+        "console",
+        "routers",
+      ],
+      "apps/platform/src/components/console/routers/NewRouter.tsx": [
+        "shared",
+        "console",
+        "routers",
+      ],
+      "apps/platform/src/components/console/routers/RouterDetail.tsx": [
+        "shared",
+        "console",
+        "routers",
+      ],
+      "apps/platform/src/components/console/routers/RouterTest.tsx": [
+        "shared",
+        "console",
+        "routers",
+      ],
+      "apps/platform/src/components/console/routers/RulesFields.tsx": [
+        "shared",
+        "console",
+        "routers",
+      ],
+      "apps/platform/src/components/console/routers/draft.ts": [
+        "shared",
+        "console",
+        "routers",
+      ],
+      "packages/shared/src/sim/routers.ts": ["shared", "console", "routers"],
+      "packages/shared/src/components/ui/multi-combobox.tsx": [
+        "shared",
+        "console",
+        "routers",
+      ],
       "apps/platform/src/components/console/account/LogIn.tsx": [
         "shared",
         "log-in",

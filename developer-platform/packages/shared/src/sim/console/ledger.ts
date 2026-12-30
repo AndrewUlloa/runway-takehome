@@ -6,6 +6,7 @@
 import { QUICKSTART } from "../presets";
 import { FIRST_PROJECT } from "../projects";
 import { creditCost, type Draft, type GenerationRequest } from "../request";
+import { routerExisted } from "../routers";
 import { type Cap, settingsOf } from "../settings";
 import type { DemoState } from "../store";
 import { type Run, readTask } from "../task";
@@ -69,6 +70,8 @@ export interface Entry {
   model: ConsoleModel;
   seconds: number | null;
   tag: string | null;
+  /** The router that picked the model, if the request named one. */
+  configId: string | null;
   body: Record<string, unknown>;
   sentAt: number;
   /** From sent to finished. */
@@ -150,11 +153,31 @@ function bodyOf(
   model: ConsoleModel,
   seconds: number | null,
   promptText: string,
+  configId: string | null,
 ): Record<string, unknown> {
+  if (configId)
+    return {
+      configId,
+      input:
+        model === "aleph2"
+          ? { videoUri: "https://example.com/take-4.mp4", promptText }
+          : model === "muse_image"
+            ? { promptText, aspectRatio: "16:9" }
+            : { promptText, aspectRatio: "16:9", duration: seconds },
+    };
   if (model === "muse_image") return { model, promptText, ratio: "1920:1080" };
   if (model === "aleph2")
     return { model, videoUri: "https://example.com/take-4.mp4", promptText };
   return { model, promptText, ratio: "1280:720", duration: seconds };
+}
+
+/** The sample's routers, and which requests name them. */
+function routerFor(keyId: string, model: ConsoleModel, cost: number) {
+  if (keyId === "sample-render-worker" && model !== "muse_image")
+    return "final-export";
+  const previews =
+    keyId === "sample-production-web" || keyId === "sample-mobile-app";
+  return previews && model !== "aleph2" && cost <= 60 ? "preview-fast" : null;
 }
 
 interface Draw {
@@ -225,6 +248,8 @@ function draw(key: SampleKey, random: () => number, want: Draw): Entry {
   }
   const returned =
     kind === "refusedOutput" || kind === "badOutput" || kind === "unpaid";
+  // The ones with their own ID are in the design, which shows their model.
+  const configId = want.id ? null : routerFor(key.id, model, cost);
   return {
     id: want.id ?? idFrom(random),
     projectId: key.projectId,
@@ -232,7 +257,8 @@ function draw(key: SampleKey, random: () => number, want: Draw): Entry {
     model,
     seconds,
     tag,
-    body: bodyOf(model, seconds, prompt),
+    configId,
+    body: bodyOf(model, seconds, prompt, configId),
     sentAt: Math.round(want.sentAt),
     tookMs: want.tookMs ?? Math.round(kind ? took[kind] : usual),
     waitedMs: 0,
@@ -561,6 +587,17 @@ function allowed({ keys }: DemoState) {
   return (entry: Entry) => entry.sentAt < (stops.get(entry.keyId) ?? Infinity);
 }
 
+/** Fails what names a router that was deleted by then. */
+function routed(state: DemoState) {
+  return (entry: Entry) =>
+    entry.configId === null ||
+    routerExisted(state, entry.projectId, entry.configId, entry.sentAt)
+      ? entry
+      : unpaid(entry, NO_ROUTER);
+}
+
+/** From Runway's API reference. */
+export const NO_ROUTER = "404 router_config_not_found";
 export const OUT_OF_CREDITS = "402 out_of_credits";
 export const CAP_REACHED = "402 project_cap_reached";
 
@@ -679,6 +716,7 @@ function meterBefore(state: DemoState, projectId: string): Before {
   const entries = sample
     ? history(sample.at, projectId, cappedDays(sample.at, caps))
         .filter(allowed(state))
+        .map(routed(state))
         .sort((a, b) => a.sentAt - b.sentAt)
     : [];
   for (const entry of entries)
@@ -733,11 +771,14 @@ function replay(state: DemoState, now: number) {
   };
   let left = sample.balance;
   const paid = payments.filter(({ at }) => at > sample.at);
-  for (const entry of stream(sample.at).filter(allowed(state))) {
+  const check = routed(state);
+  for (const sent of stream(sample.at).filter(allowed(state))) {
+    const entry = check(sent);
     if (entry.sentAt > now) break;
     while (paid[0]?.at <= entry.sentAt) left += paid.shift()?.credits ?? 0;
     const meter = meterOf(entry.projectId);
-    if (!meter.allows(entry)) list.push(unpaid(entry, CAP_REACHED));
+    if (entry.code === NO_ROUTER) list.push(entry);
+    else if (!meter.allows(entry)) list.push(unpaid(entry, CAP_REACHED));
     else if (entry.charged > left) list.push(unpaid(entry, OUT_OF_CREDITS));
     else {
       left -= entry.charged;
@@ -788,6 +829,7 @@ function fromRun(run: Run, { keys }: DemoState): Entry {
     model: request.model,
     seconds: lengthOf(request, clipSeconds),
     tag: null,
+    configId: null,
     body: { ...request },
     sentAt: run.createdAt,
     tookMs: end.elapsedMs,
@@ -836,6 +878,7 @@ function before(state: DemoState, projectId: string, entries: Entry[]) {
   const { stopped } = meterBefore(state, projectId);
   return entries
     .filter(allowed(state))
+    .map(routed(state))
     .map((entry) =>
       stopped.has(entry.id) ? unpaid(entry, CAP_REACHED) : entry,
     );

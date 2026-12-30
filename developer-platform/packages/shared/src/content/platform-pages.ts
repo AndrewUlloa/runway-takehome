@@ -236,6 +236,40 @@ ${linked("See [usage] for totals.", ROUTES.usage)}
 `,
   }),
   ...page({
+    path: ROUTES.routers,
+    title: "Model Routers",
+    summary:
+      "Set rules once, and let a router pick the model for each request.",
+    description: "A sample project's Model Routers and their rules.",
+    art: CONSOLE_ART,
+    related: [ROUTES.models, ROUTES.requests, ROUTES.settings],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("A router picks the model for each request, using rules you set.")} ${t("Send its ID as configId.")} ${t("You don't name a model.")}
+
+## ${t("Rules")}
+
+- **${t("Allowed models")}.** ${t("All models, only the ones you choose, or all except the ones you choose.")}
+- **${t("Prefer")}.** ${t("Lower cost, speed or quality.")}
+- **${t("Most credits for one result")}.** ${t("Models that would cost more than this are skipped.")}
+- **${t("Try the next model when one is busy")}.** ${t("Otherwise requests wait their turn when you reach the most you can run at once.")}
+
+${t("Changes apply to new requests only.")}
+
+## ${t("Test it")}
+
+${t("Shows which model your saved rules would pick.")} ${t("Nothing is made and it's free.")}
+
+## ${t("Delete router")}
+
+${t("Requests that send its ID fail right away.")} ${t("This can't be undone.")}
+
+${t("Everything here is simulated. The order for speed and quality is made up.")}
+
+${linked("See what your requests did in [Requests].", ROUTES.requests)}
+`,
+  }),
+  ...page({
     path: ROUTES.settings,
     title: "Project settings",
     summary: "Set a monthly cap, manage environments, rename or archive.",

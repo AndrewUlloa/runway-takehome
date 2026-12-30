@@ -399,6 +399,7 @@ export function EnvironmentsSection({
       <Dialog
         {...steps[step]()}
         keepOpenOutside={busy}
+        offline={!online}
         onClose={close}
         open={open}
         returnTo={() =>

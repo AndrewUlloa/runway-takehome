@@ -382,6 +382,7 @@ function SettingsPage({ state, project, keys }: Console) {
       <Dialog
         {...steps[step]()}
         keepOpenOutside={busy}
+        offline={!online}
         onClose={close}
         open={open}
         returnTo={() => notice.current ?? document.getElementById("archive")}
