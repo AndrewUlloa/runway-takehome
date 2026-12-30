@@ -35,6 +35,7 @@ const HEADINGS = {
   assistant: "An assistant that can say no",
   languages: "Five languages and a stubborn build",
   contrast: "Lines you can see, and a dollar sign",
+  checks: "What the last checks caught",
   open: "What isn’t done",
 };
 
@@ -213,17 +214,23 @@ const MORE = [
         <Todo>Whether a version that reads all the docs is planned, and when.</Todo>
 
         <h2 id="languages">{HEADINGS.languages}</h2>
-        <p>Our docs have been in English only. The Quickstart and 78 more pages now also come in Japanese, Korean, French and Brazilian Portuguese, and so do Ask AI, the playground and the console. The API reference, the model pages and the release posts are in English only for now.</p>
-        <p>Translated docs usually go stale quietly. Someone adds a sentence in English and the other languages fall behind. For the Quickstart and the text around every page, the build stops at the first piece of text without a translation. It has already stopped over a single word:</p>
+        <p>Our docs have been in English only. Every docs page now also comes in Japanese, Korean, French and Brazilian Portuguese. That includes the API reference, the model pages, the release posts and the changelog, and also Ask AI, search, the playground and the console.</p>
+        <p>Translated docs usually go stale quietly. Someone adds a sentence in English and the other languages fall behind. For the Quickstart, the API reference and the text around every page, the build stops at the first piece of text without a translation. It has already stopped over a single word:</p>
         <Plain code={'No ja translation for "Help"'} title="Build log" />
         <p>That’s annoying for whoever added the word, and we’d still rather hear it from the build than from a reader in Tokyo.</p>
-        <p>The other translated pages have a test that checks for the same headings, links and code samples as the English. The playground and console are looser, because they grow faster than their translations. A new screen can go out in English first. Today every screen has all five.</p>
-        <p>None of this tells us whether a translation reads well. No native speaker has read the 78 pages yet.</p>
+        <p>The guides have a test that checks for the same headings, links and code samples as the English. The playground and console are looser, because they grow faster than their translations. A new screen can go out in English first, and its translation follows.</p>
+        <p>Translating also made us read our own English closely. The reference told people to describe “what should happen in the video” for some models that make images or speech. Voice tags such as <code>[laughs]</code> had lost their brackets on the page.</p>
+        <p>None of this tells us whether a translation reads well. No native speaker has read them yet.</p>
         <Todo>Who reviewed each translation.</Todo>
 
         <h2 id="contrast">{HEADINGS.contrast}</h2>
         <p>The outline that shows which button the keyboard is on had a contrast of 1.53 to 1 in the light theme and 2.85 in the dark one. Accessibility guidelines ask for 3. The new outline measures 7.73 and 6.89.</p>
         <p>We set the site in Geist and Geist Mono, after comparing five typefaces for width against the one we use elsewhere. Geist came second, within 4.4 percent. A trial file of another candidate had a dot where its dollar sign should be, so a $25 price read as •25. It’s worth testing a font with your own prices before you fall for its lowercase g.</p>
+
+        <h2 id="checks">{HEADINGS.checks}</h2>
+        <p>Near the end, we compared the built site with its drawings, page by page. The layouts matched, and we still found 33 small differences to fix. On a phone, a long line of code stopped at a hard edge where the drawing fades it. In the light theme, the empty part of a meter was so pale that it almost disappeared.</p>
+        <p>Then we tested the live site. A script followed 192,053 links across 1,466 addresses, and none were broken. We measured the pages at five widths from 320 to 1440 pixels, and none scrolled sideways.</p>
+        <p>Neither check would have found the next one. The console should show people only what their role allows, so we opened 21 pages as each of six sample people. Someone who could see a single project could still read the credits of two others on the contract page. We’ve fixed that.</p>
 
         <h2 id="open">{HEADINGS.open}</h2>
         <ul>
@@ -231,7 +238,7 @@ const MORE = [
           <li>The samples are checked against our stand-in, not the live API.</li>
           <li>Prices, limits and ordinary sentences are still checked by people. Nothing fails if one of them is wrong.</li>
           <li>Ask AI knows the Quickstart and little else.</li>
-          <li>The API reference, the model pages, the release posts and the changelog are in English only.</li>
+          <li>No native speaker has read the translations.</li>
         </ul>
         <Todo>What we’ve learned since launch, once there’s something to report.</Todo>
         <p>The new docs are available <Todo inline>on this date</Todo> at <Todo inline>address</Todo>. If you find something wrong, <Todo inline>how to tell us</Todo>.</p>
