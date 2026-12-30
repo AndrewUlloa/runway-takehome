@@ -1911,7 +1911,7 @@
       "fr": "{count} secondes",
       "pt-br": "{count} segundos"
     },
-    "Cancelled": {
+    "Canceled": {
       "ja": "キャンセル済み",
       "ko": "취소됨",
       "fr": "Annulé",
@@ -2780,7 +2780,7 @@
       "fr": "Annuler la génération",
       "pt-br": "Cancelar execução"
     },
-    "Cancelled, {credits} used": {
+    "Canceled, {credits} used": {
       "ja": "キャンセル済み、{credits}を使用",
       "ko": "취소됨, {credits} 사용",
       "fr": "Annulé, coût : {credits}",
@@ -3008,13 +3008,13 @@
       "fr": "Relancer pour {credits}",
       "pt-br": "Executar de novo por {credits}"
     },
-    "Run cancelled": {
+    "Run canceled": {
       "ja": "実行をキャンセルしました",
       "ko": "실행이 취소되었습니다",
       "fr": "Génération annulée",
       "pt-br": "Execução cancelada"
     },
-    "Run cancelled.": {
+    "Run canceled.": {
       "ja": "実行をキャンセルしました。",
       "ko": "실행이 취소되었습니다.",
       "fr": "Génération annulée.",
@@ -3956,8 +3956,8 @@
     "We couldn't make this video": {},
     "The model returned something we couldn't use, so we returned your {credits}.": {},
     "A logo, a watermark or a request for text can cause this, so try changing the input first.": {},
-    "This request was cancelled": {},
-    "It was cancelled after {time}.": {},
+    "This request was canceled": {},
+    "It was canceled after {time}.": {},
     "The model had already started, so it used {credits}.": {},
     "This request is waiting its turn": {},
     "This is not an error.": {},
@@ -4235,7 +4235,7 @@
       "fr": "{model} n’a pas répondu",
       "pt-br": "{model} não respondeu"
     },
-    "{model} was cancelled": {
+    "{model} was canceled": {
       "ja": "{model}をキャンセルしました",
       "ko": "{model} 취소됨",
       "fr": "{model} : génération annulée",

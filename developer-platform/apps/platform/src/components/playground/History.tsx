@@ -308,7 +308,6 @@ function Row({
         <p className={`${quiet} tabular-nums`}>{credits}</p>
       </div>
       <RowMenu label={t("More for: {title}", { title })}>
-        {/* biome-ignore lint/a11y/useAnchorContent: the menu item fills it */}
         <DropdownMenuItem render={<a href={href} />}>
           {t("Open")}
         </DropdownMenuItem>

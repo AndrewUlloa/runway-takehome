@@ -155,7 +155,6 @@ interface Props {
   task: Task | null;
   online: boolean;
   titleRef: Ref<HTMLHeadingElement>;
-  viewCode: ReactNode;
   onEdit: () => void;
   /** Opens another starting point, with a prompt of its own if there is one. */
   onSuggest: (preset: string, prompt?: string) => void;
@@ -164,7 +163,7 @@ interface Props {
 export function ResultPane(props: Props) {
   const text = useText();
   const { lang, t, credits, trialCredits, seconds } = text;
-  const { request, run, task, online, titleRef, viewCode } = props;
+  const { request, run, task, online, titleRef } = props;
   const [side, setSide] = useState<"original" | "result">("result");
 
   const status = () => {
@@ -182,7 +181,7 @@ export function ResultPane(props: Props) {
       if (task.credits > 0) return t("Blocked");
       return isWithheld(task) ? t("Not released") : t("Failed");
     }
-    return task.status === "CANCELLED" ? t("Cancelled") : t("Queued");
+    return task.status === "CANCELLED" ? t("Canceled") : t("Queued");
   };
 
   const body = () => {
@@ -224,7 +223,7 @@ export function ResultPane(props: Props) {
     }
     if (task.status === "CANCELLED") {
       return (
-        <Message title={t("Run cancelled")} titleRef={titleRef}>
+        <Message title={t("Run canceled")} titleRef={titleRef}>
           {t(
             "Your prompt and settings are still here. The charge for this run is 0 credits.",
           )}
@@ -461,7 +460,6 @@ export function ResultPane(props: Props) {
               <ShareButton className="max-lg:hidden" run={run} />
             </>
           )}
-          {viewCode}
         </div>
       </div>
       {body()}

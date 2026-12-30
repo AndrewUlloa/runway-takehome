@@ -425,7 +425,6 @@ function Row({
           <>
             {status === "on" && (
               <>
-                {/* biome-ignore lint/a11y/useAnchorContent: the menu item fills it */}
                 <DropdownMenuItem render={<a href={path} />}>
                   {t("Open page")}
                 </DropdownMenuItem>

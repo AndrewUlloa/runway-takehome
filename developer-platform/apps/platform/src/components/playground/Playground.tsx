@@ -107,7 +107,7 @@ export const Playground = localized(function Playground({
   );
 });
 
-type Step = SignUpStep | "terms" | "code" | "daily-limit" | "project-cap";
+type Step = SignUpStep | "terms" | "daily-limit" | "project-cap";
 
 function Workspace({
   state,
@@ -289,7 +289,7 @@ function Workspace({
           : isWithheld(task)
             ? t("The result wasn't allowed. You weren't charged.")
             : t("We couldn't finish this result. You weren't charged."),
-      CANCELLED: t("Run cancelled."),
+      CANCELLED: t("Run canceled."),
     }[task.status];
   };
 
@@ -486,12 +486,6 @@ function Workspace({
         </>
       ),
     }),
-    code: () => ({
-      title: t("Code for this run"),
-      size: "drawer",
-      actions: null,
-      children: <div className="-mx-1 min-h-0">{code}</div>,
-    }),
   };
 
   return (
@@ -531,90 +525,81 @@ function Workspace({
         </div>
       </section>
 
-      <section
-        aria-label={t("Result")}
-        className={cn(
-          "flex min-h-0 flex-col max-md:flex-1",
-          view !== "result" && "max-md:hidden",
-        )}
-      >
-        <div className="min-h-0 flex-1 md:overflow-y-auto">
-          <ResultPane
-            online={online}
-            onEdit={() => {
-              setView("input");
-              requestAnimationFrame(() =>
-                document.getElementById("prompt")?.focus(),
-              );
-            }}
-            onSuggest={(id, promptText) => {
-              choosePreset(id, promptText);
-              setView("input");
-              requestAnimationFrame(() =>
-                document.getElementById("prompt")?.focus(),
-              );
-            }}
-            request={request}
-            run={run}
-            task={task}
-            titleRef={title}
-            viewCode={
-              <Button
-                className="max-md:hidden xl:hidden"
-                onClick={() => ask("code")}
-                size="lg"
-                variant="secondary"
-              >
-                {t("View code")}
-              </Button>
-            }
-          />
-        </div>
-        {!blocked && (
-          <div className={cn(bar, "md:hidden")}>
-            {task?.status === "SUCCEEDED" ? (
-              <>
-                <Button
-                  onClick={() => setView("code")}
-                  size="lg"
-                  variant="primary"
-                >
-                  {t("Use in your app")}
-                </Button>
-                {run && (
-                  <div className="grid grid-cols-2 gap-2">
-                    <DownloadLink request={run.draft.request} />
-                    <ShareButton run={run} />
-                  </div>
-                )}
-              </>
-            ) : (
-              foot
-            )}
+      {/* Tablets scroll the result and its code together, in one column. */}
+      <div className="contents md:max-xl:block md:max-xl:min-h-0 md:max-xl:overflow-y-auto">
+        <section
+          aria-label={t("Result")}
+          className={cn(
+            "flex min-h-0 flex-col max-md:flex-1",
+            view !== "result" && "max-md:hidden",
+          )}
+        >
+          <div className="min-h-0 flex-1 xl:overflow-y-auto">
+            <ResultPane
+              online={online}
+              onEdit={() => {
+                setView("input");
+                requestAnimationFrame(() =>
+                  document.getElementById("prompt")?.focus(),
+                );
+              }}
+              onSuggest={(id, promptText) => {
+                choosePreset(id, promptText);
+                setView("input");
+                requestAnimationFrame(() =>
+                  document.getElementById("prompt")?.focus(),
+                );
+              }}
+              request={request}
+              run={run}
+              task={task}
+              titleRef={title}
+            />
           </div>
-        )}
-      </section>
+          {!blocked && (
+            <div className={cn(bar, "md:hidden")}>
+              {task?.status === "SUCCEEDED" ? (
+                <>
+                  <Button
+                    onClick={() => setView("code")}
+                    size="lg"
+                    variant="primary"
+                  >
+                    {t("Use in your app")}
+                  </Button>
+                  {run && (
+                    <div className="grid grid-cols-2 gap-2">
+                      <DownloadLink request={run.draft.request} />
+                      <ShareButton run={run} />
+                    </div>
+                  )}
+                </>
+              ) : (
+                foot
+              )}
+            </div>
+          )}
+        </section>
 
-      <section
-        aria-label={t("Code")}
-        className={cn(
-          "min-h-0 border-border-default max-md:flex-1 md:max-xl:hidden xl:border-t",
-          view !== "code" && "max-md:hidden",
-        )}
-      >
-        {code}
-      </section>
+        <section
+          aria-label={t("Code")}
+          className={cn(
+            "min-h-0 border-border-default max-md:flex-1 md:border-t",
+            view !== "code" && "max-md:hidden",
+          )}
+        >
+          {code}
+        </section>
+      </div>
 
       <Dialog
         {...steps[step]()}
         onClose={() => setAsking(false)}
         open={asking}
         returnTo={
-          step === "code"
-            ? undefined
-            : choosing
-              ? () => document.querySelector("[data-model] button")
-              : runButton
+          choosing
+            ? () => document.querySelector("[data-model] button")
+            : runButton
         }
       />
     </div>

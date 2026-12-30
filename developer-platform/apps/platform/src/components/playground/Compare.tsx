@@ -575,7 +575,7 @@ function Card({
         {title(
           task.status === "FAILED"
             ? t("{model} didn't respond", { model: name })
-            : t("{model} was cancelled", { model: name }),
+            : t("{model} was canceled", { model: name }),
         )}
         <p className="text-text-secondary">
           {t("You weren't charged for it. The other results are safe.")}

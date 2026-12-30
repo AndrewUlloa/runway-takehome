@@ -36,7 +36,7 @@ export function statusName(status: RequestStatus, { t }: Text) {
     case "refused":
       return t("Refused");
     case "cancelled":
-      return t("Cancelled");
+      return t("Canceled");
   }
 }
 

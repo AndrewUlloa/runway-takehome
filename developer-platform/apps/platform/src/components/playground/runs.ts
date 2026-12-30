@@ -33,7 +33,7 @@ export function outcomeOf(run: Run, task: Task, { t, credits }: Text) {
     THROTTLED: t("Queued"),
     RUNNING: t("Running"),
     SUCCEEDED: t("Finished"),
-    CANCELLED: t("Cancelled"),
+    CANCELLED: t("Canceled"),
     FAILED: isWithheld(task)
       ? t("Not released")
       : task.credits > 0
