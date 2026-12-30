@@ -118,7 +118,7 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 
 | Flow or surface | Files checked | 390 | 768 | 1440 | Open findings |
 | --- | --- | --- | --- | --- | --- |
-| DOC-1 to DOC-7 | 325 files, dark and light, 29 December 2026: 12 page types at rest, in the middle and at the end, and every open menu and state | **Fail** | Pass | **Fail** | Docs site findings 2 and 3 (390) and 1 (1440). Everything else passes |
+| DOC-1 to DOC-9 | Round 2, 426 files, dark and light, 30 December 2026 | Pass | Pass | Pass | Second review points 1 to 5, all small |
 | KEY-1 | Round 4, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
 | ACC-1, ACC-2, ACC-9, PRJ-1, Home | Round 5, dark and light, 30 December 2026 | Pass | Pass | Pass | None |
 | BIL-1 | Round 4, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
@@ -330,6 +330,27 @@ Both were fixed and pass in both themes at 22:48. The date examples also have ca
 The rule is settled in `design-system.md` under "Rounded shell". The console uses the shared shell with its own side navigation, log in and sign up use it without side navigation, and only emails and share images are exempt. The first console exports were made before the rule, and the redrawn ones follow it.
 
 The docs shell, measured: 16 px corners and a 1 px border. At 1440 and 768 it starts at 72 with a 12 px gap on the right and bottom. At 390 it starts at 56, runs to both screen edges and is rounded at the top, and its bottom corners show at the end of the page.
+
+### Docs site, second review, 30 December 2026
+
+426 files, exported at 02:30 to 02:33, plus the cover and the 11 page overviews. All page types, menus, states, languages, analytics pages and Ask AI screens were viewed, most in one theme at reading size. The other theme was viewed smaller or checked by size only. Every dark and light pair has the same size.
+
+The three findings from 29 December are fixed. Five small points are open:
+
+| # | Check | Finding | Expected |
+| --- | --- | --- | --- |
+| 1 | V13 | DOC-1 Concept, scrolled and end, 768 and 1440: the side navigation selects "Using the API" under Get started. The same page at rest selects "Task lifecycle" under Run in production | "Task lifecycle" in all of them |
+| 2 | V13 | DOC-1 Quickstart, scrolled and end, and the open "On this page" menu at 390 and 768: the list has no "Request details". The page at rest lists it, and the heading is on the page | The same eight entries everywhere |
+| 3 | V12 | "Seedance 2.6 makes 30-second video in 4K" breaks after "30-" on the Releases cards at 390, 768 and 1440, and in the previous link of the release post at 390 | "30-second" stays on one line |
+| 4 | V13 | DOC-7, Sending: the button stays blue, and Yes, No, the reasons and the note look usable. In the console a busy button is gray with "…" and the fields are off | The console pattern |
+| 5 | V12 | `DOC-9-ask-ai-french-768-light`: the field text is cut to "Une question sur le guide de démar…". It fits at 390 and 1440 | A shorter text, or one that fits |
+
+Passes: the rounded shell while scrolling, the fades on the side navigation, the one-row footer from 768 up, the signed-in menus, the expired email link, the video result states and the analytics totals. The page overviews match the artboard list, with one row for each group and no overlaps.
+
+Notes that do not block:
+
+- The cover still says "Independent concept by Andrew Ulloa". Andrew asked to remove that line from the screens. Whether covers keep it is a question for all Paper files, not this one alone.
+- The Paper file itself was not opened, only its exports.
 
 ### Docs site, 29 December 2026
 
