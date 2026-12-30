@@ -12,6 +12,7 @@ import {
   Lock,
   type LucideIcon,
   Settings,
+  Shield,
   Users,
   Waypoints,
 } from "lucide-react";
@@ -49,6 +50,7 @@ const GROUPS: readonly {
       { label: "Overview", Icon: Layers, href: ROUTES.overview, team: true },
       { label: "Members", Icon: Users, href: ROUTES.members, team: true },
       { label: "Billing", Icon: CreditCard, href: ROUTES.credits },
+      { label: "Policy", Icon: Shield, href: ROUTES.policy },
       { label: "Security", Icon: Lock, href: ROUTES.security, team: true },
     ],
   },

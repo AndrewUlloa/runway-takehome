@@ -145,6 +145,7 @@ ${entry(ROUTES.overview)}
 ${entry(ROUTES.members)}
 ${entry(ROUTES.status)}
 ${entry(ROUTES.retiring)}
+${entry(ROUTES.policy)}
 ${entry(ROUTES.logIn)}
 ${entry(ROUTES.companyLogIn)}
 ${entry(ROUTES.resetPassword)}

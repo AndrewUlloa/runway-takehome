@@ -27,6 +27,7 @@ const PAGES = [
   "organization/:page",
   "console/status",
   "console/retiring",
+  "console/policy",
   "console/help",
 ];
 

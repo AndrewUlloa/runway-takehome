@@ -537,6 +537,21 @@ describe("translated pages", () => {
         "console",
         "retiring",
       ],
+      "apps/platform/src/components/console/policy/Appeal.tsx": [
+        "shared",
+        "console",
+        "policy",
+      ],
+      "apps/platform/src/components/console/policy/DisableKey.tsx": [
+        "shared",
+        "console",
+        "policy",
+      ],
+      "apps/platform/src/components/console/policy/Policy.tsx": [
+        "shared",
+        "console",
+        "policy",
+      ],
       "packages/shared/src/sim/settings.ts": ["shared", "console"],
       "apps/platform/src/components/console/routers/RouterPages.tsx": [
         "shared",

@@ -188,6 +188,9 @@ export function CapSection({ project, use, reachedAt, online, now }: Props) {
           </p>
         </div>
       )}
+      <p className="row-body">
+        {t("This counts every request right away. Usage updates every hour.")}
+      </p>
       <form
         className="form"
         noValidate

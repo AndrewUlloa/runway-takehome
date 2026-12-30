@@ -397,6 +397,27 @@ ${t("This page is a proposal. Its models, prices and numbers are made up, and tr
 `,
   }),
   ...page({
+    path: ROUTES.policy,
+    title: "Policy",
+    summary:
+      "Notices, warnings and suspensions under the Usage Policy, and how to appeal.",
+    description: "See how a policy decision and an appeal could work.",
+    art: CONSOLE_ART,
+    related: [ROUTES.requests, ROUTES.keys, ROUTES.help],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("This page shows decisions about your account: a notice, a warning, a model that is turned off, or a suspension.")} ${t("Each one says what happened, what to do next, and whether you can appeal.")}
+
+1. ${t("Read the decision, and review the blocked requests.")}
+2. ${t("Fix the cause, or disable the key that sent them.")}
+3. ${t("If you think the decision is a mistake, appeal it from the same page.")}
+
+${linked("Blocked requests are listed in [Requests] with the reason for each one.", ROUTES.requests)}
+
+${t("This page is a proposal. Its decisions are made up, and the appeal is a fixed example that is never sent.")}
+`,
+  }),
+  ...page({
     path: ROUTES.overview,
     title: "Overview",
     summary:

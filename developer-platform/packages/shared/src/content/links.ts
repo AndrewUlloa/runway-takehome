@@ -34,6 +34,7 @@ export const ROUTES = {
   left: "/organization/left",
   status: "/console/status",
   retiring: "/console/retiring",
+  policy: "/console/policy",
   help: "/console/help",
 } as const;
 
