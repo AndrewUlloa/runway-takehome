@@ -7830,18 +7830,78 @@
       "fr": "Appartient à",
       "pt-br": "Pertence a"
     },
-    "Belongs to anyone": {},
-    "Clear the filters to see all {count} keys.": {},
-    "Clear the filters to see your key.": {},
-    "Credits, 24 hours": {},
-    "No key has “{query}” in its name or ending.": {},
-    "No keys match": {},
-    "{count} day old": {},
-    "{count} days old": {},
-    "{count} need attention": {},
-    "{count} needs attention": {},
-    "{count} of {total} keys match": {},
-    "{count} of {total} keys matches": {}
+    "Belongs to anyone": {
+      "ja": "管理者：全員",
+      "ko": "담당자: 전체",
+      "fr": "Clés de tout le monde",
+      "pt-br": "De qualquer pessoa"
+    },
+    "Clear the filters to see all {count} keys.": {
+      "ja": "フィルターをクリアすると、{count}個のキーがすべて表示されます。",
+      "ko": "필터를 지우면 키 {count}개가 모두 표시됩니다.",
+      "fr": "Effacez les filtres pour voir les {count} clés.",
+      "pt-br": "Limpe os filtros para ver todas as {count} chaves."
+    },
+    "Clear the filters to see your key.": {
+      "ja": "フィルターをクリアすると、キーが表示されます。",
+      "ko": "필터를 지우면 키가 표시됩니다.",
+      "fr": "Effacez les filtres pour voir votre clé.",
+      "pt-br": "Limpe os filtros para ver sua chave."
+    },
+    "Credits, 24 hours": {
+      "ja": "クレジット/24h",
+      "ko": "크레딧, 24시간",
+      "fr": "Crédits, 24 h",
+      "pt-br": "Créditos, 24 h"
+    },
+    "No key has “{query}” in its name or ending.": {
+      "ja": "名前または末尾に「{query}」を含むキーはありません。",
+      "ko": "이름이나 끝자리에 “{query}”이(가) 있는 키가 없습니다.",
+      "fr": "Aucune clé ne contient « {query} » dans son nom ou sa fin.",
+      "pt-br": "Nenhuma chave tem “{query}” no nome ou no final."
+    },
+    "No keys match": {
+      "ja": "一致するキーはありません",
+      "ko": "일치하는 키 없음",
+      "fr": "Aucune clé ne correspond",
+      "pt-br": "Nenhuma chave corresponde"
+    },
+    "{count} day old": {
+      "ja": "作成から{count}日",
+      "ko": "만든 지 {count}일",
+      "fr": "Âge : {count} jour",
+      "pt-br": "Criada há {count} dia"
+    },
+    "{count} days old": {
+      "ja": "作成から{count}日",
+      "ko": "만든 지 {count}일",
+      "fr": "Âge : {count} jours",
+      "pt-br": "Criada há {count} dias"
+    },
+    "{count} need attention": {
+      "ja": "{count}個は確認が必要です",
+      "ko": "{count}개 확인 필요",
+      "fr": "{count} à vérifier",
+      "pt-br": "{count} requerem atenção"
+    },
+    "{count} needs attention": {
+      "ja": "{count}個は確認が必要です",
+      "ko": "{count}개 확인 필요",
+      "fr": "{count} à vérifier",
+      "pt-br": "{count} requer atenção"
+    },
+    "{count} of {total} keys match": {
+      "ja": "{total}個中{count}個のキーが一致",
+      "ko": "키 {total}개 중 {count}개 일치",
+      "fr": "{count} clés sur {total} correspondent",
+      "pt-br": "{count} de {total} chaves correspondem"
+    },
+    "{count} of {total} keys matches": {
+      "ja": "{total}個中{count}個のキーが一致",
+      "ko": "키 {total}개 중 {count}개 일치",
+      "fr": "{count} clé sur {total} correspond",
+      "pt-br": "{count} de {total} chaves corresponde"
+    }
   },
   "playground": {
     "A sample address, filled in for you. You can't type your own in this demo.": {
@@ -24616,7 +24676,12 @@
       "fr": "Vous avez quitté l’organisation",
       "pt-br": "Você saiu"
     },
-    "To replace it without downtime, keep it now and rotate it from its page.": {}
+    "To replace it without downtime, keep it now and rotate it from its page.": {
+      "ja": "サービスを止めずに置き換えるには、今は残しておき、キーのページでローテーションしてください。",
+      "ko": "중단 없이 바꾸려면 지금은 유지하고 키 페이지에서 교체하세요.",
+      "fr": "Pour la remplacer sans interruption, gardez-la pour l’instant et renouvelez-la depuis sa page.",
+      "pt-br": "Para substituí-la sem interrupção, mantenha-a por enquanto e rotacione-a na página dela."
+    }
   },
   "webhooks": {
     "A task succeeds": {
