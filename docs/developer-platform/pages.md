@@ -21,7 +21,7 @@ Rules for going live:
 
 | Group | Builder | Blocked by | Next |
 | --- | --- | --- | --- |
-| 1. Console, first release | Build remaining console pages | The move to Next.js, which is nearly done. All designs pass the visual and flow reviews. Log in, support, projects and Requests still wait on accessibility, and low balance needs a quick accessibility recheck | Home and Usage can go up first |
+| 1. Console, first release | Build remaining console pages | The move to Next.js, which is nearly done. All designs pass all three reviews | Build all of them. Keyboard, screen reader and zoom checks need the built pages |
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The new folder structure. The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | The templates are drawn, so page content can be prepared now |
 | 3. Releases, changelog, search | Build releases, changelog and search | DOC-4 fails flow (S17 to S19). Search passes flow | Search first, then the changelog and posts |
 | 4. Playground, other pages | Build the working playground, asked on December 30 | The move to Next.js, and playground findings in all three reviews. Past runs isn't drawn | Fix the shared findings, then compare |
@@ -47,11 +47,11 @@ All but the component reference also exist in Japanese, Korean, French and Brazi
 | --- | --- | --- | --- | --- | --- |
 | Home | ACC-Home | Pass | Pass, reviewed with BIL-4 | Pass | No |
 | Usage | USE-1 | Pass | Pass | Pass | No |
-| Log in and reset password | ACC-2 | Pass | Pass | Open | No |
-| Contact support | ACC-9 | Pass | Pass | Open | No |
-| Create and switch projects | PRJ-1 | Pass | Pass | Open | No |
-| Requests and request detail | USE-3, POL-1 | Pass | Pass | Open | No |
-| Low and empty balance | BIL-4 | Pass | Pass | Pass, before the banner was reworded | No |
+| Log in and reset password | ACC-2 | Pass | Pass | Pass | No |
+| Contact support | ACC-9 | Pass | Pass | Pass | No |
+| Create and switch projects | PRJ-1 | Pass | Pass | Pass | No |
+| Requests and request detail | USE-3, POL-1 | Pass | Pass | Pass | No |
+| Low and empty balance | BIL-4 | Pass | Pass | Pass | No |
 | Key detail | KEY-4 | Pass | Pass | Pass | No |
 
 ## 2. Docs
