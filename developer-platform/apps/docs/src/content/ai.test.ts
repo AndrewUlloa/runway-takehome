@@ -346,7 +346,52 @@ describe("translated pages", () => {
       "packages/shared/src/sim/projects.ts": ["shared", "console"],
       "packages/shared/src/components/ui/combobox.tsx": ["shared", "console"],
       "packages/shared/src/components/ui/popover.tsx": ["shared"],
-      "apps/platform/src/components/console/Billing.tsx": ["shared", "billing"],
+      "apps/platform/src/components/console/billing/AddCredits.tsx": [
+        "shared",
+        "console",
+        "billing",
+      ],
+      "apps/platform/src/components/console/billing/AutobillingDialog.tsx": [
+        "shared",
+        "console",
+        "billing",
+      ],
+      "apps/platform/src/components/console/billing/Billing.tsx": [
+        "shared",
+        "console",
+        "billing",
+      ],
+      "apps/platform/src/components/console/billing/BillingNotice.tsx": [
+        "shared",
+        "console",
+        "billing",
+      ],
+      "apps/platform/src/components/console/billing/History.tsx": [
+        "shared",
+        "console",
+        "billing",
+      ],
+      "apps/platform/src/components/console/billing/PayDialog.tsx": [
+        "shared",
+        "console",
+        "billing",
+      ],
+      "apps/platform/src/components/console/billing/PayWith.tsx": [
+        "shared",
+        "console",
+        "billing",
+      ],
+      "apps/platform/src/components/console/billing/Receipts.tsx": [
+        "shared",
+        "console",
+        "billing",
+      ],
+      "apps/platform/src/components/console/billing/words.ts": [
+        "shared",
+        "console",
+        "billing",
+      ],
+      "apps/platform/src/components/console/ExampleChooser.tsx": ["console"],
       "apps/platform/src/components/console/Keys.tsx": [
         "shared",
         "console",

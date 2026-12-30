@@ -17,7 +17,8 @@ import {
 } from "@repo/shared/sim/console/usage";
 import { type ApiKey, DAY_MS } from "@repo/shared/sim/keys";
 import { FIRST_PROJECT } from "@repo/shared/sim/projects";
-import { balance, purchaseLimit } from "@repo/shared/sim/store";
+import { balance } from "@repo/shared/sim/store";
+import { purchaseLimit } from "@repo/shared/sim/tiers";
 import { ButtonLink } from "@repo/shared/ui/button";
 import {
   Ban,

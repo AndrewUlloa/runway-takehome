@@ -18,17 +18,10 @@ import {
 import { ORGANIZATION } from "@repo/shared/sim/organization";
 import { Badge } from "@repo/shared/ui/badge";
 import { Button } from "@repo/shared/ui/button";
-import { Field } from "@repo/shared/ui/field";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@repo/shared/ui/select";
 import { Clock, Download } from "lucide-react";
 import { useRef, useState } from "react";
 import { useOnline } from "../../playground/hooks";
+import { ExampleChooser } from "../ExampleChooser";
 import { Loading } from "../Message";
 import { Offline } from "../Offline";
 import { Stat } from "../Stat";
@@ -55,13 +48,13 @@ export const Contract = localized(function Contract() {
   const id = isExample(chosen) ? chosen : FIRST;
   return (
     <>
-      <ExampleChooser id={id} />
+      <Chooser id={id} />
       <Page id={id} key={id} />
     </>
   );
 });
 
-function ExampleChooser({ id }: { id: ExampleId }) {
+function Chooser({ id }: { id: ExampleId }) {
   const { t, day } = useText();
   const names: Record<ExampleId, string> = {
     contract: t("Nothing to do"),
@@ -85,36 +78,12 @@ function ExampleChooser({ id }: { id: ExampleId }) {
     label: names[value],
   }));
   return (
-    <section aria-label={t("Examples")} className="example-chooser">
-      <Field
-        hint={`${t("The page as it looks on {date}.", { date: day(EXAMPLES[id].day, true) })} ${t("The contract, invoices and prices are made up.")}`}
-        id="example"
-        label={t("Choose an example")}
-      >
-        <Select
-          items={options}
-          onValueChange={(next) => {
-            if (next) setQuery({ example: next === FIRST ? null : next });
-          }}
-          value={id}
-        >
-          <SelectTrigger
-            aria-describedby="example-hint"
-            id="example"
-            variant="field"
-          >
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {options.map(({ value, label }) => (
-              <SelectItem key={value} value={value}>
-                {label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </Field>
-    </section>
+    <ExampleChooser
+      hint={`${t("The page as it looks on {date}.", { date: day(EXAMPLES[id].day, true) })} ${t("The contract, invoices and prices are made up.")}`}
+      onChange={(next) => setQuery({ example: next === FIRST ? null : next })}
+      options={options}
+      value={id}
+    />
   );
 }
 

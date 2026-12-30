@@ -37,7 +37,7 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/changelog` | Every API change by date, with a feed at `/changelog/rss.xml` |
 | `/sign-up` | A sample account, email code and project |
 | `/console/keys` | Create, copy, check and disable sample keys |
-| `/console/billing` | Add simulated credits, with one sample card that is declined |
+| `/console/billing` | Add simulated credits, set up autobilling, and see receipts. One sample card is declined. Add `?example=failed` to see a failed payment, and pick other examples there |
 | `/playground` | Start from an example, a blank draft or your own files. **Demo outcome** picks how a run ends: finished, queued, blocked, not released, failed, or stopped by a limit |
 | `/playground/{model}` | The playground with `gen4_image`, `gen4.5` or `aleph2` chosen |
 | `/playground/compare` | Run one prompt on two to four video models. Aleph 2.0 needs a sample input video. **Demo outcome** makes one fail |

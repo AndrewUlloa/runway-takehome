@@ -1,8 +1,8 @@
 // Demo state that follows a person from the docs to the console to the
 // playground. It stays in this browser. Secrets are never written here.
 
+import { autobill, type BillingState, emptyBilling } from "./billing";
 import { arrivedCredits } from "./console/ledger";
-import { SAMPLE_TIER } from "./console/sample";
 import type { ApiKey } from "./keys";
 import type { Organization } from "./organization";
 import { FIRST_PROJECT, type Project } from "./projects";
@@ -10,6 +10,7 @@ import type { CompareModel, GenerationRequest } from "./request";
 import { type Router, withSampleRouters } from "./routers";
 import type { ProjectSettings } from "./settings";
 import { type CreditSource, type Run, readTask } from "./task";
+import type { Payment } from "./tiers";
 
 export const STORAGE_KEY = "runway-dev-concept";
 /** The accepted version is stored so a wording change can ask again. */
@@ -52,11 +53,6 @@ export interface Share {
   on: boolean;
 }
 
-export interface Payment {
-  at: number;
-  credits: number;
-}
-
 export interface DemoState {
   /** The sample account, once the sign-up steps are done. */
   account: { project: string } | null;
@@ -72,7 +68,12 @@ export interface DemoState {
   organization: Organization | null;
   /** The Northlight example, once a visitor asks to see sample activity. Its
    * requests are worked out from when it was loaded, so none are saved. */
-  sample: { at: number; balance: number } | null;
+  sample: {
+    at: number;
+    balance: number;
+    /** Only for an example of its own. */
+    payments?: Payment[];
+  } | null;
   keys: ApiKey[];
   runs: Run[];
   /** Unfinished playground requests, by preset. */
@@ -80,6 +81,7 @@ export interface DemoState {
   purchasedCredits: number;
   lastPurchaseAt: number | null;
   payments: Payment[];
+  billing: BillingState;
   termsAccepted: { version: string; at: number } | null;
   comparison: Comparison | null;
   shares: Share[];
@@ -106,6 +108,7 @@ export const emptyState = (): DemoState => ({
   purchasedCredits: 0,
   lastPurchaseAt: null,
   payments: [],
+  billing: emptyBilling(),
   termsAccepted: null,
   comparison: null,
   shares: [],
@@ -148,34 +151,6 @@ export function saveState(storage: Store, state: DemoState): boolean {
 export const needsTerms = (state: DemoState) =>
   state.termsAccepted?.version !== TERMS_VERSION;
 
-export interface Limit {
-  tier: number;
-  /** Dollars in any 30 days, from Runway's published tiers. */
-  cap: number;
-  /** Dollars left under that cap. */
-  left: number;
-  /** When the whole cap is free again, if nothing else is bought. */
-  resetsAt: number;
-}
-
-const LIMIT_DAYS = 30;
-
-/** Buying $50 in total moves an account from Tier 1 to Tier 2. */
-export function purchaseLimit(
-  { purchasedCredits, lastPurchaseAt, sample }: DemoState,
-  now = Date.now(),
-): Limit {
-  const spent = purchasedCredits / 100;
-  const [tier, cap] = sample
-    ? [SAMPLE_TIER, 2000]
-    : spent >= 50
-      ? [2, 500]
-      : [1, 100];
-  const resetsAt = (lastPurchaseAt ?? now) + LIMIT_DAYS * 24 * 60 * 60 * 1000;
-  const recent = resetsAt > now ? spent : 0;
-  return { tier, cap, left: Math.max(0, cap - recent), resetsAt };
-}
-
 /** What is left to spend. Credits held by open runs are already taken off. */
 export function balance(state: DemoState, now = Date.now()) {
   const used = (source: CreditSource) =>
@@ -186,6 +161,10 @@ export function balance(state: DemoState, now = Date.now()) {
     (sum, amount = 0) => sum + amount,
     0,
   );
+  const returned = state.billing.returned.reduce(
+    (sum, { credits }) => sum + credits,
+    0,
+  );
   return {
     trial: TRIAL_CREDITS - used("trial"),
     paid: Math.max(
@@ -193,14 +172,15 @@ export function balance(state: DemoState, now = Date.now()) {
       (state.sample?.balance ?? 0) -
         arrivedCredits(state, now) +
         state.purchasedCredits +
-        gifted -
+        gifted +
+        returned -
         used("paid"),
     ),
   };
 }
 
 /** Records what a change means for the console: the project that a new key or
- * run belongs to, and when credits were bought. */
+ * run belongs to, when credits were bought, and whether autobilling adds more. */
 export function settle(
   before: DemoState,
   after: DemoState,
@@ -212,13 +192,17 @@ export function settle(
       ? items.map((item) => (item.projectId ? item : { ...item, projectId }))
       : items;
   const bought = purchasedCredits - before.purchasedCredits;
-  return {
-    ...after,
-    keys: own(after.keys),
-    runs: own(after.runs),
-    payments:
-      bought > 0
-        ? [...after.payments, { at: now, credits: bought }]
-        : after.payments,
-  };
+  const known = after.payments !== before.payments;
+  return autobill(
+    {
+      ...after,
+      keys: own(after.keys),
+      runs: own(after.runs),
+      payments:
+        bought > 0 && !known
+          ? [...after.payments, { at: now, credits: bought }]
+          : after.payments,
+    },
+    now,
+  );
 }

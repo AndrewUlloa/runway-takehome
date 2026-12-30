@@ -6,7 +6,6 @@ import { FIRST_PROJECT } from "../projects";
 
 /** What is left to spend when the sample is loaded. */
 export const SAMPLE_BALANCE = 12_480;
-export const SAMPLE_TIER = 3;
 /** The most that the first project can use in a month. */
 export const SAMPLE_CAP = 60_000;
 

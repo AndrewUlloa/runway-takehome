@@ -9,6 +9,7 @@ import { ButtonLink } from "@repo/shared/ui/button";
 import { Plus } from "lucide-react";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useNow } from "../playground/hooks";
+import { useQuery } from "./use-query";
 
 /** The playground works without an account until the first run. */
 export const PlaygroundAccount = localized(function PlaygroundAccount() {
@@ -47,7 +48,12 @@ function CreditsLink({ trial = false }: { trial?: boolean }) {
   );
 }
 
-/** An organization that pays by contract has no balance. */
+/** An organization that pays by contract has no balance, and an example on
+ * Billing has its own. */
 export const Credits = localized(function Credits() {
-  return useSelectedLayoutSegment() === "contract" ? null : <CreditsLink />;
+  const page = useSelectedLayoutSegment();
+  const example = useQuery().has("example");
+  return page === "contract" || (page === "billing" && example) ? null : (
+    <CreditsLink />
+  );
 });

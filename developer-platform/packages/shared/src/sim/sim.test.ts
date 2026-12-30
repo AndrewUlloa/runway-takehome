@@ -10,7 +10,6 @@ import {
   loadState,
   MINIMUM_PURCHASE_CREDITS,
   needsTerms,
-  purchaseLimit,
   saveState,
 } from "./store";
 import {
@@ -20,6 +19,7 @@ import {
   type Scenario,
   startRun,
 } from "./task";
+import { purchaseLimit } from "./tiers";
 
 const [image, edit] = PRESETS.map(({ draft }) => draft);
 const request = edit.request;
@@ -270,6 +270,7 @@ describe("purchase limit", () => {
       cap: 100,
       left: 90,
       resetsAt: 30 * DAY,
+      next: { at: 30 * DAY, dollars: 10 },
     });
     expect(purchaseLimit(bought(10, 0), 30 * DAY).left).toBe(100);
   });

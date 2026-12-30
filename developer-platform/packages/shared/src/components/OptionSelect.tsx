@@ -9,7 +9,12 @@ import {
 
 interface Props<Value extends string>
   extends Omit<ComponentProps<typeof SelectTrigger>, "onChange" | "value"> {
-  options: readonly { value: Value; label: string }[];
+  options: readonly {
+    value: Value;
+    label: string;
+    /** At the end of its row in the list. */
+    detail?: string;
+  }[];
   value: Value | "";
   onChange: (value: Value) => void;
   align?: "start" | "end";
@@ -50,7 +55,16 @@ export function OptionSelect<Value extends string>({
       <SelectContent align={align}>
         {options.map((option) => (
           <SelectItem key={option.value} value={option.value}>
-            {option.label}
+            {option.detail ? (
+              <span className="flex justify-between gap-4">
+                {option.label}
+                <span className="text-secondary text-text-secondary">
+                  {option.detail}
+                </span>
+              </span>
+            ) : (
+              option.label
+            )}
           </SelectItem>
         ))}
       </SelectContent>
