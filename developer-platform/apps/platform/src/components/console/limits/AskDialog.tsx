@@ -25,7 +25,10 @@ import { Failure, useSave } from "../settings/use-save";
 import { askedFor, kindName, limitOf, modelName } from "./words";
 
 const KINDS: readonly LimitKind[] = ["daily", "at-once", "buying"];
-const MAX_WHY = 500;
+
+/** Fixed, because a demo shouldn't collect a real message. */
+const SAMPLE_WHY =
+  "We're adding video to our app in March, so we expect more requests.";
 
 interface Props {
   open: boolean;
@@ -62,7 +65,6 @@ export function AskDialog({
   const [kind, setKind] = useState(start.kind);
   const [model, setModel] = useState(start.model);
   const [amount, setAmount] = useState("");
-  const [why, setWhy] = useState("");
   const [tried, setTried] = useState(false);
   const { busy, failed, failure, save } = useSave();
 
@@ -94,14 +96,13 @@ export function AskDialog({
               count: show(now),
             })
           : "",
-    why: why.trim() ? "" : t("Tell us what it's for, so we can review it."),
   };
 
   const submit = () => {
     if (busy || !online) return;
     setTried(true);
-    if (errors.amount || errors.why) {
-      document.getElementById(errors.amount ? "amount" : "why")?.focus();
+    if (errors.amount) {
+      document.getElementById("amount")?.focus();
       return;
     }
     save(() => {
@@ -109,7 +110,6 @@ export function AskDialog({
         kind,
         model,
         amount: typed ?? 0,
-        why: why.trim(),
         at: Date.now(),
       };
       update((state) => ({ ...state, limitRequest }));
@@ -230,15 +230,14 @@ export function AskDialog({
           value={amount}
         />
         <Textarea
-          error={tried ? errors.why : ""}
-          hint={t("Tell us about your app and when you need this.")}
+          hint={t(
+            "A sample message. You can't type your own in this demo, and nothing is sent or saved.",
+          )}
           id="why"
           label={t("What it's for")}
-          maxLength={MAX_WHY}
-          onChange={(event) => setWhy(event.target.value)}
-          readOnly={busy}
+          readOnly
           rows={3}
-          value={why}
+          value={t(SAMPLE_WHY)}
         />
       </form>
     </Dialog>
@@ -260,7 +259,7 @@ export function RequestDialog({
   const online = useOnline();
   const [asking, setAsking] = useState(false);
   const { busy, failed, failure, save } = useSave();
-  const { kind, model, amount, why, at } = request;
+  const { kind, model, amount, at } = request;
   const show = (value: number) =>
     kind === "buying" ? plain(value, text) : number(value);
 
@@ -360,7 +359,7 @@ export function RequestDialog({
       </dl>
       <div className="written">
         <p>{t("What it's for")}</p>
-        <p>{why}</p>
+        <p>{t(SAMPLE_WHY)}</p>
       </div>
       <Hint>{t("This is a demo, so nothing was sent.")}</Hint>
     </Dialog>

@@ -2556,6 +2556,474 @@
       "fr": "Tous les cadeaux que vous avez envoyés, et s’ils ont été récupérés.",
       "pt-br": "Todos os presentes que você enviou e se foram resgatados."
     },
+    "See how long requests take in a sample account, and why.": {
+      "ja": "サンプルのアカウントで、リクエストにかかる時間とその理由を確認できます。",
+      "ko": "샘플 계정에서 요청에 걸리는 시간과 그 이유를 확인하세요.",
+      "fr": "Voyez la durée des requêtes dans un compte d’exemple, et pourquoi.",
+      "pt-br": "Veja quanto tempo as requisições levam em uma conta de exemplo e por quê."
+    },
+    "Choose a time, a model and a key. Models are never mixed, because each one takes a different time.": {
+      "ja": "期間、モデル、キーを選びます。かかる時間がモデルごとに違うため、モデルが混ざることはありません。",
+      "ko": "기간, 모델, 키를 고르세요. 모델마다 걸리는 시간이 다르므로 모델은 섞이지 않습니다.",
+      "fr": "Choisissez une période, un modèle et une clé. Les modèles ne sont jamais mélangés, car chacun prend un temps différent.",
+      "pt-br": "Escolha um período, um modelo e uma chave. Os modelos nunca se misturam, porque cada um leva um tempo diferente."
+    },
+    "Half of the requests were faster and half were slower. It needs at least five requests.": {
+      "ja": "リクエストの半分はこれより速く、半分は遅く完了しています。算出には5件以上のリクエストが必要です。",
+      "ko": "요청의 절반은 이보다 빨랐고 절반은 느렸습니다. 요청이 다섯 개 이상 필요합니다.",
+      "fr": "La moitié des requêtes ont été plus rapides et l’autre moitié plus lentes. Il faut au moins cinq requêtes.",
+      "pt-br": "Metade das requisições foi mais rápida e metade, mais lenta. São necessárias pelo menos cinco requisições."
+    },
+    "When this grows, more requests are sent than the account's limit can run at once. They still finish.": {
+      "ja": "これが増えるときは、アカウントの同時実行数の上限を超えてリクエストが送られています。それでも最後まで実行されます。",
+      "ko": "이 값이 커지면 계정 한도로 동시에 실행할 수 있는 것보다 많은 요청을 보내고 있는 것입니다. 그래도 끝까지 실행됩니다.",
+      "fr": "Quand cette valeur augmente, le compte envoie plus de requêtes que sa limite ne peut en exécuter à la fois. Elles vont quand même au bout.",
+      "pt-br": "Quando isto cresce, são enviadas mais requisições do que o limite da conta pode executar ao mesmo tempo. Mesmo assim, elas terminam."
+    },
+    "When this grows, Runway is slower than usual.": {
+      "ja": "これが増えるときは、Runwayが通常より遅くなっています。",
+      "ko": "이 값이 커지면 Runway가 평소보다 느린 것입니다.",
+      "fr": "Quand cette valeur augmente, Runway est plus lent que d’habitude.",
+      "pt-br": "Quando isto cresce, a Runway está mais lenta que o normal."
+    },
+    "Prompts that were refused aren't counted.": {
+      "ja": "拒否されたプロンプトは含みません。",
+      "ko": "거부된 프롬프트는 세지 않습니다.",
+      "fr": "Les prompts refusés ne sont pas comptés.",
+      "pt-br": "Prompts recusados não são contados."
+    },
+    "With fewer than 20 requests, the page lists each one. View as table shows the numbers in the charts.": {
+      "ja": "リクエストが20件未満の場合は、1件ずつ一覧に表示します。グラフの数値は「表で見る」で確認できます。",
+      "ko": "요청이 20개보다 적으면 하나씩 목록으로 보여 줍니다. 표로 보기를 누르면 차트의 숫자를 볼 수 있습니다.",
+      "fr": "Avec moins de 20 requêtes, la page les liste une par une. « Voir sous forme de tableau » montre les chiffres des graphiques.",
+      "pt-br": "Com menos de 20 requisições, a página lista cada uma. “Ver como tabela” mostra os números dos gráficos."
+    },
+    "The times in this demo are made up.": {
+      "ja": "このデモの時間は架空のものです。",
+      "ko": "이 데모의 시간은 가상으로 만든 것입니다.",
+      "fr": "Les durées de cette démo sont fictives.",
+      "pt-br": "Os tempos nesta demonstração são fictícios."
+    },
+    "To raise what can run at once, see [Limits].": {
+      "ja": "同時に実行できる数を増やすには、[上限]をご覧ください。",
+      "ko": "동시에 실행할 수 있는 수를 늘리려면 [한도]를 참고하세요.",
+      "fr": "Pour augmenter ce qui peut s’exécuter à la fois, voyez [Limites].",
+      "pt-br": "Para aumentar o que pode rodar ao mesmo tempo, veja [Limites]."
+    },
+    "See the limits of a sample account, and set caps.": {
+      "ja": "サンプルのアカウントの上限を確認し、独自の上限を設定できます。",
+      "ko": "샘플 계정의 한도를 확인하고 직접 한도를 정하세요.",
+      "fr": "Voyez les limites d’un compte d’exemple, et fixez des plafonds.",
+      "pt-br": "Veja os limites de uma conta de exemplo e defina os seus."
+    },
+    "All projects share the limits of the account's tier. The tier follows what was bought in total, and a new tier applies right away.": {
+      "ja": "アカウントのティアの上限は、すべてのプロジェクトで共有されます。ティアは購入総額で決まり、新しいティアはすぐに適用されます。",
+      "ko": "모든 프로젝트가 계정 티어의 한도를 함께 씁니다. 티어는 총 구매액에 따라 정해지며 새 티어는 바로 적용됩니다.",
+      "fr": "Tous les projets partagent les limites du palier du compte. Le palier dépend du total acheté, et un nouveau palier s’applique aussitôt.",
+      "pt-br": "Todos os projetos compartilham os limites do nível da conta. O nível depende do total comprado, e um novo nível vale na hora."
+    },
+    "Over the limit, new requests fail with a 429 error.": {
+      "ja": "上限を超えると、新しいリクエストは429エラーで失敗します。",
+      "ko": "한도를 넘으면 새 요청은 429 오류로 실패합니다.",
+      "fr": "Au-delà de la limite, les nouvelles requêtes échouent avec une erreur 429.",
+      "pt-br": "Acima do limite, novas requisições falham com um erro 429."
+    },
+    "A cap is the most credits a project or a key can use in a calendar month. New requests then fail with a 402 error, and running tasks finish.": {
+      "ja": "月間上限は、プロジェクトまたはキーが暦月に使えるクレジットの最大数です。上限に達すると、新しいリクエストは402エラーで失敗し、実行中のタスクは最後まで実行されます。",
+      "ko": "월 한도는 프로젝트나 키가 한 달(1일부터 말일까지)에 쓸 수 있는 최대 크레딧입니다. 한도에 도달하면 새 요청은 402 오류로 실패하고 실행 중인 작업은 끝까지 실행됩니다.",
+      "fr": "Un plafond est le nombre maximal de crédits qu’un projet ou une clé peut utiliser par mois calendaire. Ensuite, les nouvelles requêtes échouent avec une erreur 402, et les tâches en cours vont au bout.",
+      "pt-br": "O limite mensal é o máximo de créditos que um projeto ou uma chave pode usar em um mês do calendário. Depois disso, novas requisições falham com um erro 402, e as tarefas em execução terminam."
+    },
+    "Someone who needs more than the next tier gives can ask for it here. In this demo, nothing is sent.": {
+      "ja": "次のティアよりも多く必要な場合は、ここで依頼できます。このデモでは、何も送信されません。",
+      "ko": "다음 티어보다 더 많이 필요하면 여기서 요청할 수 있습니다. 이 데모에서는 아무것도 전송되지 않습니다.",
+      "fr": "Si le palier suivant ne suffit pas, la demande se fait ici. Dans cette démo, rien n’est envoyé.",
+      "pt-br": "Quem precisa de mais do que o próximo nível oferece pode pedir aqui. Nesta demonstração, nada é enviado."
+    },
+    "To move to a higher tier, add credits in [Billing].": {
+      "ja": "上のティアに進むには、[お支払い]でクレジットを追加します。",
+      "ko": "더 높은 티어로 올라가려면 [결제]에서 크레딧을 추가하세요.",
+      "fr": "Pour passer à un palier supérieur, ajoutez des crédits dans [Facturation].",
+      "pt-br": "Para subir de nível, adicione créditos em [Cobrança]."
+    },
+    "See a sample status page and a sample incident.": {
+      "ja": "稼働状況ページと障害のサンプルを確認できます。",
+      "ko": "샘플 상태 페이지와 샘플 장애를 살펴보세요.",
+      "fr": "Découvrez une page d’état et un incident d’exemple.",
+      "pt-br": "Veja uma página de status e um incidente de exemplo."
+    },
+    "See if a model, uploads, the console or billing has a problem.": {
+      "ja": "モデル、アップロード、コンソール、お支払いに問題があるかどうかを確認できます。",
+      "ko": "모델, 업로드, 콘솔, 결제에 문제가 있는지 확인하세요.",
+      "fr": "Voyez si un modèle, les imports, la console ou la facturation a un problème.",
+      "pt-br": "Veja se um modelo, os uploads, o console ou a cobrança têm algum problema."
+    },
+    "Each incident lists its updates, newest first, and says if you need to change anything.": {
+      "ja": "障害ごとに、経過が新しい順に表示され、何か変更が必要かどうかもわかります。",
+      "ko": "장애마다 최신순으로 진행 상황을 보여 주고 바꿔야 할 것이 있는지 알려 줍니다.",
+      "fr": "Chaque incident affiche son suivi, du plus récent au plus ancien, et indique si vous devez changer quelque chose.",
+      "pt-br": "Cada incidente lista as atualizações, das mais novas para as mais antigas, e diz se você precisa mudar algo."
+    },
+    "When tasks are slow to start": {
+      "ja": "タスクの開始が遅いとき",
+      "ko": "작업 시작이 느릴 때",
+      "fr": "Quand les tâches démarrent lentement",
+      "pt-br": "Quando as tarefas demoram para começar"
+    },
+    "Tasks you've already sent stay in the queue and start by themselves, oldest first. Sending them again only makes the wait longer. You can cancel the ones that haven't started.": {
+      "ja": "送信済みのタスクは待機列に残り、古いものから順に自動で始まります。もう一度送ると、待ち時間が長くなるだけです。まだ始まっていないタスクは取り消せます。",
+      "ko": "이미 보낸 작업은 대기열에 남아 오래된 것부터 자동으로 시작됩니다. 다시 보내면 대기 시간만 길어집니다. 아직 시작되지 않은 작업은 취소할 수 있습니다.",
+      "fr": "Les tâches déjà envoyées restent dans la file d’attente et démarrent d’elles-mêmes, les plus anciennes d’abord. Les renvoyer ne fait qu’allonger l’attente. Vous pouvez annuler celles qui n’ont pas commencé.",
+      "pt-br": "As tarefas já enviadas ficam na fila e começam sozinhas, das mais antigas para as mais novas. Enviá-las de novo só aumenta a espera. Você pode cancelar as que ainda não começaram."
+    },
+    "Choose an example to see what a problem looks like.": {
+      "ja": "例を選ぶと、問題が起きたときの表示を確認できます。",
+      "ko": "예시를 골라 문제가 있을 때 어떻게 보이는지 확인하세요.",
+      "fr": "Choisissez un exemple pour voir à quoi ressemble un problème.",
+      "pt-br": "Escolha um exemplo para ver como um problema aparece."
+    },
+    "This page is a proposal. Its incidents are made up, and it doesn't show the real status of Runway's API.": {
+      "ja": "このページは提案です。障害は架空のもので、Runway APIの実際の稼働状況を示すものではありません。",
+      "ko": "이 페이지는 제안입니다. 장애는 가상으로 만든 것이며 Runway API의 실제 상태를 보여 주지 않습니다.",
+      "fr": "Cette page est une proposition. Ses incidents sont fictifs, et elle n’indique pas l’état réel de l’API Runway.",
+      "pt-br": "Esta página é uma proposta. Os incidentes são fictícios, e ela não mostra o status real da API da Runway."
+    },
+    "If your own requests fail, look in [requests].": {
+      "ja": "自分のリクエストが失敗する場合は、[リクエスト]をご確認ください。",
+      "ko": "내 요청이 실패하면 [요청]을 확인하세요.",
+      "fr": "Si vos propres requêtes échouent, regardez dans les [requêtes].",
+      "pt-br": "Se suas próprias requisições falharem, veja em [requisições]."
+    },
+    "See a sample notice for a model that retires.": {
+      "ja": "モデル終了のお知らせのサンプルを確認できます。",
+      "ko": "종료되는 모델에 대한 샘플 안내를 살펴보세요.",
+      "fr": "Découvrez un exemple d’avis pour un modèle qui va être retiré.",
+      "pt-br": "Veja um aviso de exemplo para um modelo que será encerrado."
+    },
+    "A model can retire. After its last day, requests to it fail.": {
+      "ja": "モデルは終了することがあります。最終日を過ぎると、そのモデルへのリクエストは失敗します。",
+      "ko": "모델은 종료될 수 있습니다. 마지막 날이 지나면 그 모델로 보낸 요청은 실패합니다.",
+      "fr": "Un modèle peut être retiré. Après son dernier jour, les requêtes vers ce modèle échouent.",
+      "pt-br": "Um modelo pode ser encerrado. Depois do último dia, as requisições a ele falham."
+    },
+    "This page lists the keys and routers that still use it.": {
+      "ja": "このページには、まだそのモデルを使っているキーとルーターが表示されます。",
+      "ko": "이 페이지에는 아직 그 모델을 쓰는 키와 라우터가 표시됩니다.",
+      "fr": "Cette page liste les clés et les routeurs qui l’utilisent encore.",
+      "pt-br": "Esta página lista as chaves e os routers que ainda o usam."
+    },
+    "See what still uses the model.": {
+      "ja": "まだそのモデルを使っているものを確認します。",
+      "ko": "아직 그 모델을 쓰는 항목을 확인하세요.",
+      "fr": "Voyez ce qui utilise encore le modèle.",
+      "pt-br": "Veja o que ainda usa o modelo."
+    },
+    "Try your latest request on the new model.": {
+      "ja": "最新のリクエストを新しいモデルで試します。",
+      "ko": "가장 최근 요청을 새 모델에서 시험해 보세요.",
+      "fr": "Essayez votre dernière requête sur le nouveau modèle.",
+      "pt-br": "Teste sua última requisição no novo modelo."
+    },
+    "Change the model name in your code, and check the differences in price, length and shape.": {
+      "ja": "コードのモデル名を変更し、料金、長さ、縦横比の違いを確認します。",
+      "ko": "코드에서 모델 이름을 바꾸고 가격, 길이, 비율의 차이를 확인하세요.",
+      "fr": "Changez le nom du modèle dans votre code, et vérifiez les différences de prix, de durée et de format.",
+      "pt-br": "Mude o nome do modelo no seu código e confira as diferenças de preço, duração e formato."
+    },
+    "[Model Routers] skip a retired model, so you don't need to change code that uses one.": {
+      "ja": "[Model Routers]は終了したモデルを選ばないので、ルーターを使うコードを変更する必要はありません。",
+      "ko": "[Model Routers]는 종료된 모델을 건너뛰므로 라우터를 쓰는 코드는 바꿀 필요가 없습니다.",
+      "fr": "Les [Model Routers] ignorent un modèle retiré : inutile de changer le code qui en utilise un.",
+      "pt-br": "Os [Model Routers] pulam um modelo encerrado, então você não precisa mudar o código que usa um deles."
+    },
+    "Choose an example to see another day, such as when a model has retired and an app still calls it.": {
+      "ja": "例を選ぶと、モデルの終了後もアプリが呼び出している場合など、別の日の状態を確認できます。",
+      "ko": "예시를 골라 모델이 종료된 뒤에도 앱이 호출하는 경우처럼 다른 날의 상태를 확인하세요.",
+      "fr": "Choisissez un exemple pour voir un autre jour, par exemple quand un modèle est retiré et qu’une application l’appelle encore.",
+      "pt-br": "Escolha um exemplo para ver outro dia, como quando um modelo foi encerrado e um app ainda o chama."
+    },
+    "This page is a proposal. Its models, prices and numbers are made up, and trying a request charges nothing.": {
+      "ja": "このページは提案です。モデル、料金、数値は架空のもので、リクエストを試しても料金はかかりません。",
+      "ko": "이 페이지는 제안입니다. 모델, 가격, 숫자는 가상으로 만든 것이며 요청을 시험해도 요금이 청구되지 않습니다.",
+      "fr": "Cette page est une proposition. Ses modèles, prix et chiffres sont fictifs, et essayer une requête ne coûte rien.",
+      "pt-br": "Esta página é uma proposta. Os modelos, preços e números são fictícios, e testar uma requisição não cobra nada."
+    },
+    "Try a proposal for webhooks in the console.": {
+      "ja": "コンソールで使うWebhookの提案を試せます。",
+      "ko": "콘솔 웹훅에 대한 제안을 사용해 보세요.",
+      "fr": "Essayez une proposition de webhooks dans la console.",
+      "pt-br": "Teste uma proposta de webhooks no console."
+    },
+    "The Runway API doesn't send webhooks yet. This page shows how they could work in the console.": {
+      "ja": "Runway APIは、まだWebhookを送信しません。このページでは、コンソールでの動作の一例を紹介します。",
+      "ko": "Runway API는 아직 웹훅을 보내지 않습니다. 이 페이지는 콘솔에서 웹훅이 어떻게 작동할 수 있는지 보여 줍니다.",
+      "fr": "L’API Runway n’envoie pas encore de webhooks. Cette page montre comment ils pourraient fonctionner dans la console.",
+      "pt-br": "A API da Runway ainda não envia webhooks. Esta página mostra como eles poderiam funcionar no console."
+    },
+    "Choose an environment, and which events to hear about.": {
+      "ja": "環境と、通知を受け取るイベントを選びます。",
+      "ko": "환경과 알림을 받을 이벤트를 고르세요.",
+      "fr": "Choisissez un environnement, et les événements à recevoir.",
+      "pt-br": "Escolha um ambiente e quais eventos receber."
+    },
+    "Copy the signing secret. It's shown once.": {
+      "ja": "署名シークレットをコピーします。表示されるのは一度だけです。",
+      "ko": "서명 시크릿을 복사하세요. 한 번만 표시됩니다.",
+      "fr": "Copiez le secret de signature. Il ne s’affiche qu’une fois.",
+      "pt-br": "Copie o segredo de assinatura. Ele aparece uma única vez."
+    },
+    "Send a test, and see what the endpoint answered.": {
+      "ja": "テストを送信し、エンドポイントの応答を確認します。",
+      "ko": "테스트를 보내고 엔드포인트가 어떻게 응답했는지 확인하세요.",
+      "fr": "Envoyez un test, et voyez ce que le point de terminaison a répondu.",
+      "pt-br": "Envie um teste e veja o que o endpoint respondeu."
+    },
+    "Each delivery shows what was sent, what came back and every try. An endpoint that fails for 24 hours is paused, and missed deliveries can be sent later.": {
+      "ja": "配信ごとに、送信した内容、返ってきた内容、すべての試行が表示されます。24時間失敗し続けたエンドポイントは一時停止され、届かなかった配信はあとで送れます。",
+      "ko": "각 전송에는 보낸 내용, 돌아온 내용, 모든 시도가 표시됩니다. 24시간 동안 실패한 엔드포인트는 일시 중지되며 놓친 전송은 나중에 보낼 수 있습니다.",
+      "fr": "Chaque livraison montre ce qui a été envoyé, ce qui est revenu et chaque tentative. Un point de terminaison en échec pendant 24 heures est mis en pause, et les livraisons manquées peuvent être envoyées plus tard.",
+      "pt-br": "Cada entrega mostra o que foi enviado, o que voltou e cada tentativa. Um endpoint que falha por 24 horas é pausado, e as entregas perdidas podem ser enviadas depois."
+    },
+    "To learn when a task finishes today, read [Webhooks] in the docs.": {
+      "ja": "現時点でタスクの完了を知る方法は、ドキュメントの[Webhook]をご覧ください。",
+      "ko": "지금 작업이 끝났는지 알아내는 방법은 문서의 [웹훅]을 읽어 보세요.",
+      "fr": "Pour savoir dès aujourd’hui quand une tâche se termine, lisez [Webhooks] dans la documentation.",
+      "pt-br": "Para saber hoje quando uma tarefa termina, leia [Webhooks] na documentação."
+    },
+    "Everything here is simulated. The address is a fixed example, the secret signs nothing, and no request leaves your browser.": {
+      "ja": "ここにあるものはすべてシミュレーションです。アドレスは固定の例で、シークレットは何にも署名せず、リクエストがブラウザの外に送られることもありません。",
+      "ko": "여기 있는 것은 모두 시뮬레이션입니다. 주소는 고정된 예시이고, 시크릿은 아무것도 서명하지 않으며, 요청이 브라우저 밖으로 나가지 않습니다.",
+      "fr": "Tout est simulé ici. L’adresse est un exemple fixe, le secret ne signe rien, et aucune requête ne quitte votre navigateur.",
+      "pt-br": "Tudo aqui é simulado. O endereço é um exemplo fixo, o segredo não assina nada, e nenhuma requisição sai do seu navegador."
+    },
+    "See how a policy decision and an appeal could work.": {
+      "ja": "ポリシーに関する決定と異議申し立ての流れの例を確認できます。",
+      "ko": "정책 결정과 이의 제기가 어떻게 진행될 수 있는지 살펴보세요.",
+      "fr": "Voyez comment pourraient fonctionner une décision et un recours.",
+      "pt-br": "Veja como uma decisão de política e um recurso poderiam funcionar."
+    },
+    "This page shows decisions about your account: a notice, a warning, a model that is turned off, or a suspension.": {
+      "ja": "このページには、お知らせ、警告、モデルの停止、利用停止など、アカウントに関する決定が表示されます。",
+      "ko": "이 페이지에는 안내, 경고, 모델 끄기, 정지 등 계정에 관한 결정이 표시됩니다.",
+      "fr": "Cette page présente les décisions concernant votre compte : un avis, un avertissement, un modèle désactivé ou une suspension.",
+      "pt-br": "Esta página mostra decisões sobre sua conta: um aviso, uma advertência, um modelo desativado ou uma suspensão."
+    },
+    "Each one says what happened, what to do next, and whether you can appeal.": {
+      "ja": "それぞれに、何が起きたか、次に何をすべきか、異議を申し立てられるかどうかが示されます。",
+      "ko": "각 결정에는 무슨 일이 있었는지, 다음에 무엇을 해야 하는지, 이의를 제기할 수 있는지가 나옵니다.",
+      "fr": "Chacune indique ce qui s’est passé, quoi faire ensuite, et si vous pouvez faire un recours.",
+      "pt-br": "Cada uma diz o que aconteceu, o que fazer em seguida e se você pode recorrer."
+    },
+    "Read the decision, and review the blocked requests.": {
+      "ja": "決定の内容を読み、ブロックされたリクエストを確認します。",
+      "ko": "결정을 읽고 차단된 요청을 확인하세요.",
+      "fr": "Lisez la décision, et examinez les requêtes bloquées.",
+      "pt-br": "Leia a decisão e revise as requisições bloqueadas."
+    },
+    "Fix the cause, or disable the key that sent them.": {
+      "ja": "原因を修正するか、送信元のキーを無効にします。",
+      "ko": "원인을 고치거나 요청을 보낸 키를 비활성화하세요.",
+      "fr": "Corrigez la cause, ou désactivez la clé qui les a envoyées.",
+      "pt-br": "Corrija a causa ou desative a chave que as enviou."
+    },
+    "If you think the decision is a mistake, appeal it from the same page.": {
+      "ja": "決定が誤りだと思われる場合は、同じページから異議を申し立てます。",
+      "ko": "결정이 잘못되었다고 생각하면 같은 페이지에서 이의를 제기하세요.",
+      "fr": "Si vous pensez que la décision est une erreur, faites un recours depuis la même page.",
+      "pt-br": "Se achar que a decisão é um engano, recorra na mesma página."
+    },
+    "Blocked requests are listed in [Requests] with the reason for each one.": {
+      "ja": "ブロックされたリクエストは、それぞれの理由とともに[リクエスト]に表示されます。",
+      "ko": "차단된 요청은 각각의 이유와 함께 [요청]에 표시됩니다.",
+      "fr": "Les requêtes bloquées figurent dans [Requêtes], avec la raison de chacune.",
+      "pt-br": "As requisições bloqueadas aparecem em [Requisições], com o motivo de cada uma."
+    },
+    "This page is a proposal. Its decisions are made up, and the appeal is a fixed example that is never sent.": {
+      "ja": "このページは提案です。決定は架空のもので、異議申し立ては固定の例であり、送信されることはありません。",
+      "ko": "이 페이지는 제안입니다. 결정은 가상으로 만든 것이며 이의 제기는 전송되지 않는 고정된 예시입니다.",
+      "fr": "Cette page est une proposition. Ses décisions sont fictives, et le recours est un exemple fixe qui n’est jamais envoyé.",
+      "pt-br": "Esta página é uma proposta. As decisões são fictícias, e o recurso é um exemplo fixo que nunca é enviado."
+    },
+    "A sample organization's people and projects.": {
+      "ja": "サンプルの組織のメンバーとプロジェクトです。",
+      "ko": "샘플 조직의 사람과 프로젝트입니다.",
+      "fr": "Les membres et les projets d’une organisation d’exemple.",
+      "pt-br": "As pessoas e os projetos de uma organização de exemplo."
+    },
+    "This page appears once a second person joins.": {
+      "ja": "このページは、2人目のメンバーが参加すると表示されます。",
+      "ko": "이 페이지는 두 번째 사람이 참여하면 나타납니다.",
+      "fr": "Cette page apparaît dès qu’une deuxième personne rejoint l’organisation.",
+      "pt-br": "Esta página aparece quando uma segunda pessoa entra."
+    },
+    "It lists your projects, with their keys and credits for the last 30 days.": {
+      "ja": "プロジェクトの一覧と、それぞれのキー、過去30日間のクレジットが表示されます。",
+      "ko": "프로젝트와 각 프로젝트의 키, 지난 30일 동안의 크레딧이 표시됩니다.",
+      "fr": "Elle liste vos projets, avec leurs clés et leurs crédits des 30 derniers jours.",
+      "pt-br": "Ela lista seus projetos, com as chaves e os créditos dos últimos 30 dias."
+    },
+    "Owners and admins see what is new for a team. Everyone else sees what their role lets them do.": {
+      "ja": "オーナーと管理者には、チーム向けの新機能が表示されます。ほかの人には、自分のロールでできることが表示されます。",
+      "ko": "소유자와 관리자에게는 팀을 위한 새 기능이 표시됩니다. 다른 사람에게는 자기 역할로 할 수 있는 일이 표시됩니다.",
+      "fr": "Les propriétaires et administrateurs voient ce qui est nouveau pour une équipe. Les autres voient ce que leur rôle permet.",
+      "pt-br": "Proprietários e administradores veem o que há de novo para uma equipe. Os demais veem o que a função deles permite."
+    },
+    "Everything here is simulated.": {
+      "ja": "ここにあるものはすべてシミュレーションです。",
+      "ko": "여기 있는 것은 모두 시뮬레이션입니다.",
+      "fr": "Tout est simulé ici.",
+      "pt-br": "Tudo aqui é simulado."
+    },
+    "Choose roles in [Members].": {
+      "ja": "ロールは[メンバー]で選べます。",
+      "ko": "역할은 [멤버]에서 고르세요.",
+      "fr": "Choisissez les rôles dans [Membres].",
+      "pt-br": "Escolha funções em [Membros]."
+    },
+    "Try asking for credits or a role in a sample organization.": {
+      "ja": "サンプルの組織で、クレジットやロールの依頼を試せます。",
+      "ko": "샘플 조직에서 크레딧이나 역할을 요청해 보세요.",
+      "fr": "Essayez de demander des crédits ou un rôle dans une organisation d’exemple.",
+      "pt-br": "Teste pedir créditos ou uma função em uma organização de exemplo."
+    },
+    "A Developer or Viewer can ask for credits or for another role. A request ends after 7 days without an answer.": {
+      "ja": "開発者と閲覧者は、クレジットや別のロールを依頼できます。7日間回答がないと、依頼は終了します。",
+      "ko": "개발자나 뷰어는 크레딧이나 다른 역할을 요청할 수 있습니다. 7일 동안 답변이 없으면 요청이 만료됩니다.",
+      "fr": "Un Développeur ou un Lecteur peut demander des crédits ou un autre rôle. Sans réponse, une demande expire après 7 jours.",
+      "pt-br": "Um Desenvolvedor ou Leitor pode pedir créditos ou outra função. Um pedido expira após 7 dias sem resposta."
+    },
+    "Owners and admins see every request. Billing admins see requests for credits. Saying yes does it at once.": {
+      "ja": "オーナーと管理者にはすべての依頼が、請求管理者にはクレジットの依頼が表示されます。承認すると、すぐに反映されます。",
+      "ko": "소유자와 관리자는 모든 요청을 봅니다. 결제 관리자는 크레딧 요청을 봅니다. 승인하면 바로 적용됩니다.",
+      "fr": "Les propriétaires et administrateurs voient toutes les demandes. Les administrateurs de facturation voient les demandes de crédits. Accepter suffit : l’effet est immédiat.",
+      "pt-br": "Proprietários e administradores veem todos os pedidos. Administradores de cobrança veem os pedidos de créditos. Ao aprovar, a mudança acontece na hora."
+    },
+    "Everything here is simulated. No email is sent, and nothing is charged.": {
+      "ja": "ここにあるものはすべてシミュレーションです。メールの送信も請求もありません。",
+      "ko": "여기 있는 것은 모두 시뮬레이션입니다. 이메일을 보내지 않으며 요금도 청구되지 않습니다.",
+      "fr": "Tout est simulé ici. Aucun e-mail n’est envoyé, et rien n’est facturé.",
+      "pt-br": "Tudo aqui é simulado. Nenhum e-mail é enviado, e nada é cobrado."
+    },
+    "See what each role can do in [Members].": {
+      "ja": "各ロールでできることは、[メンバー]で確認できます。",
+      "ko": "각 역할이 할 수 있는 일은 [멤버]에서 확인하세요.",
+      "fr": "Voyez ce que permet chaque rôle dans [Membres].",
+      "pt-br": "Veja o que cada função pode fazer em [Membros]."
+    },
+    "Try transferring or closing a sample organization.": {
+      "ja": "サンプルの組織の譲渡や閉鎖を試せます。",
+      "ko": "샘플 조직을 이전하거나 닫아 보세요.",
+      "fr": "Essayez de transférer ou de fermer une organisation d’exemple.",
+      "pt-br": "Teste transferir ou encerrar uma organização de exemplo."
+    },
+    "Only the owner can rename, transfer or close the organization. Anyone else can leave it.": {
+      "ja": "組織の名前の変更、譲渡、閉鎖ができるのはオーナーだけです。ほかの人は退出できます。",
+      "ko": "조직의 이름을 바꾸거나 이전하거나 닫는 것은 소유자만 할 수 있습니다. 다른 사람은 나갈 수 있습니다.",
+      "fr": "Seul le propriétaire peut renommer, transférer ou fermer l’organisation. Les autres peuvent la quitter.",
+      "pt-br": "Só o proprietário pode mudar o nome, transferir ou encerrar a organização. Os demais podem sair dela."
+    },
+    "The new owner has 7 days to accept. Until then, nothing changes.": {
+      "ja": "新しいオーナーは7日以内に承諾します。それまでは何も変わりません。",
+      "ko": "새 소유자는 7일 안에 수락해야 합니다. 그때까지는 아무것도 바뀌지 않습니다.",
+      "fr": "Le nouveau propriétaire a 7 jours pour accepter. D’ici là, rien ne change.",
+      "pt-br": "O novo proprietário tem 7 dias para aceitar. Até lá, nada muda."
+    },
+    "Every key stops at once. The owner can reopen the organization for 30 days, but the old keys stay off.": {
+      "ja": "すべてのキーがすぐに使えなくなります。オーナーは30日間は組織を再開できますが、以前のキーは無効のままです。",
+      "ko": "모든 키가 바로 멈춥니다. 소유자는 30일 동안 조직을 다시 열 수 있지만 이전 키는 꺼진 상태로 유지됩니다.",
+      "fr": "Toutes les clés s’arrêtent aussitôt. Le propriétaire peut rouvrir l’organisation pendant 30 jours, mais les anciennes clés restent désactivées.",
+      "pt-br": "Todas as chaves param na hora. O proprietário pode reabrir a organização por 30 dias, mas as chaves antigas continuam desativadas."
+    },
+    "See who is in the organization in [Members].": {
+      "ja": "組織に誰がいるかは、[メンバー]で確認できます。",
+      "ko": "조직에 누가 있는지는 [멤버]에서 확인하세요.",
+      "fr": "Voyez qui fait partie de l’organisation dans [Membres].",
+      "pt-br": "Veja quem está na organização em [Membros]."
+    },
+    "Try roles and invitations in a sample organization.": {
+      "ja": "サンプルの組織で、ロールと招待を試せます。",
+      "ko": "샘플 조직에서 역할과 초대를 사용해 보세요.",
+      "fr": "Essayez les rôles et les invitations dans une organisation d’exemple.",
+      "pt-br": "Teste funções e convites em uma organização de exemplo."
+    },
+    "Each person logs in with their own account. A role decides what they can do.": {
+      "ja": "各自が自分のアカウントでログインします。できることはロールで決まります。",
+      "ko": "각자 자신의 계정으로 로그인합니다. 할 수 있는 일은 역할로 정해집니다.",
+      "fr": "Chaque personne se connecte avec son propre compte. Un rôle détermine ce qu’elle peut faire.",
+      "pt-br": "Cada pessoa entra com a própria conta. Uma função define o que ela pode fazer."
+    },
+    "Can": {
+      "ja": "できること",
+      "ko": "할 수 있는 일",
+      "fr": "Peut",
+      "pt-br": "Pode"
+    },
+    "Can't": {
+      "ja": "できないこと",
+      "ko": "할 수 없는 일",
+      "fr": "Ne peut pas",
+      "pt-br": "Não pode"
+    },
+    "Everything": {
+      "ja": "すべて",
+      "ko": "모두",
+      "fr": "Tout",
+      "pt-br": "Tudo"
+    },
+    "Invite people, change roles, buy credits and create keys": {
+      "ja": "メンバーの招待、ロールの変更、クレジットの購入、キーの作成",
+      "ko": "사람 초대, 역할 변경, 크레딧 구매, 키 만들기",
+      "fr": "Inviter des personnes, changer les rôles, acheter des crédits et créer des clés",
+      "pt-br": "Convidar pessoas, mudar funções, comprar créditos e criar chaves"
+    },
+    "Create and disable keys, see usage and requests": {
+      "ja": "キーの作成と無効化、使用状況とリクエストの確認",
+      "ko": "키 만들기와 비활성화, 사용량과 요청 보기",
+      "fr": "Créer et désactiver des clés, voir l’utilisation et les requêtes",
+      "pt-br": "Criar e desativar chaves, ver uso e requisições"
+    },
+    "See masked keys, usage and requests": {
+      "ja": "伏せ字のキー、使用状況、リクエストの確認",
+      "ko": "가려진 키, 사용량, 요청 보기",
+      "fr": "Voir les clés masquées, l’utilisation et les requêtes",
+      "pt-br": "Ver chaves mascaradas, uso e requisições"
+    },
+    "People can use every project, or only the ones you choose. Admins always have every project.": {
+      "ja": "メンバーが使えるのは、すべてのプロジェクト、または選んだプロジェクトだけです。管理者は常にすべてのプロジェクトを使えます。",
+      "ko": "사람들은 모든 프로젝트 또는 내가 고른 프로젝트만 쓸 수 있습니다. 관리자는 항상 모든 프로젝트를 쓸 수 있습니다.",
+      "fr": "Les membres peuvent utiliser tous les projets, ou seulement ceux que vous choisissez. Les administrateurs ont toujours accès à tous les projets.",
+      "pt-br": "As pessoas podem usar todos os projetos ou só os que você escolher. Administradores sempre têm todos os projetos."
+    },
+    "An invitation works for 7 days. Send it again to replace the link, or withdraw it.": {
+      "ja": "招待は7日間有効です。もう一度送るとリンクが新しくなります。取り消すこともできます。",
+      "ko": "초대는 7일 동안 유효합니다. 다시 보내 링크를 바꾸거나 취소할 수 있습니다.",
+      "fr": "Une invitation est valable 7 jours. Renvoyez-la pour remplacer le lien, ou retirez-la.",
+      "pt-br": "Um convite vale por 7 dias. Envie de novo para trocar o link ou retire-o."
+    },
+    "When someone leaves": {
+      "ja": "誰かが退出したとき",
+      "ko": "누군가 나갈 때",
+      "fr": "Quand quelqu’un part",
+      "pt-br": "Quando alguém sai"
+    },
+    "They lose access at once. Their keys keep working until someone who manages keys keeps or disables each one.": {
+      "ja": "その人はすぐにアクセスできなくなります。その人のキーは、キーを管理できる人が残すか無効にするかを決めるまで使えます。",
+      "ko": "바로 접근할 수 없게 됩니다. 그 사람의 키는 키를 관리하는 사람이 유지하거나 비활성화할 때까지 계속 작동합니다.",
+      "fr": "Cette personne perd aussitôt l’accès. Ses clés continuent de fonctionner jusqu’à ce que quelqu’un qui gère les clés garde ou désactive chacune.",
+      "pt-br": "A pessoa perde o acesso na hora. As chaves dela continuam funcionando até que alguém que gerencia chaves mantenha ou desative cada uma."
+    },
+    "Everything here is simulated, and no invitation email is sent.": {
+      "ja": "ここにあるものはすべてシミュレーションで、招待メールは送信されません。",
+      "ko": "여기 있는 것은 모두 시뮬레이션이며 초대 이메일은 보내지 않습니다.",
+      "fr": "Tout est simulé ici, et aucun e-mail d’invitation n’est envoyé.",
+      "pt-br": "Tudo aqui é simulado, e nenhum e-mail de convite é enviado."
+    },
+    "See who each key belongs to in [API keys].": {
+      "ja": "各キーの管理者は、[APIキー]で確認できます。",
+      "ko": "각 키가 누구 것인지는 [API 키]에서 확인하세요.",
+      "fr": "Voyez à qui appartient chaque clé dans [Clés API].",
+      "pt-br": "Veja de quem é cada chave em [Chaves de API]."
+    },
     "Configure a router": {
       "ja": "ルーターを設定する",
       "ko": "라우터 설정하기",
@@ -3347,474 +3815,6 @@
       "ko": "{date} 추가",
       "fr": "Ajouté le {date}",
       "pt-br": "Adicionado em {date}"
-    },
-    "See how long requests take in a sample account, and why.": {
-      "ja": "サンプルのアカウントで、リクエストにかかる時間とその理由を確認できます。",
-      "ko": "샘플 계정에서 요청에 걸리는 시간과 그 이유를 확인하세요.",
-      "fr": "Voyez la durée des requêtes dans un compte d’exemple, et pourquoi.",
-      "pt-br": "Veja quanto tempo as requisições levam em uma conta de exemplo e por quê."
-    },
-    "Choose a time, a model and a key. Models are never mixed, because each one takes a different time.": {
-      "ja": "期間、モデル、キーを選びます。かかる時間がモデルごとに違うため、モデルが混ざることはありません。",
-      "ko": "기간, 모델, 키를 고르세요. 모델마다 걸리는 시간이 다르므로 모델은 섞이지 않습니다.",
-      "fr": "Choisissez une période, un modèle et une clé. Les modèles ne sont jamais mélangés, car chacun prend un temps différent.",
-      "pt-br": "Escolha um período, um modelo e uma chave. Os modelos nunca se misturam, porque cada um leva um tempo diferente."
-    },
-    "Half of the requests were faster and half were slower. It needs at least five requests.": {
-      "ja": "リクエストの半分はこれより速く、半分は遅く完了しています。算出には5件以上のリクエストが必要です。",
-      "ko": "요청의 절반은 이보다 빨랐고 절반은 느렸습니다. 요청이 다섯 개 이상 필요합니다.",
-      "fr": "La moitié des requêtes ont été plus rapides et l’autre moitié plus lentes. Il faut au moins cinq requêtes.",
-      "pt-br": "Metade das requisições foi mais rápida e metade, mais lenta. São necessárias pelo menos cinco requisições."
-    },
-    "When this grows, more requests are sent than the account's limit can run at once. They still finish.": {
-      "ja": "これが増えるときは、アカウントの同時実行数の上限を超えてリクエストが送られています。それでも最後まで実行されます。",
-      "ko": "이 값이 커지면 계정 한도로 동시에 실행할 수 있는 것보다 많은 요청을 보내고 있는 것입니다. 그래도 끝까지 실행됩니다.",
-      "fr": "Quand cette valeur augmente, le compte envoie plus de requêtes que sa limite ne peut en exécuter à la fois. Elles vont quand même au bout.",
-      "pt-br": "Quando isto cresce, são enviadas mais requisições do que o limite da conta pode executar ao mesmo tempo. Mesmo assim, elas terminam."
-    },
-    "When this grows, Runway is slower than usual.": {
-      "ja": "これが増えるときは、Runwayが通常より遅くなっています。",
-      "ko": "이 값이 커지면 Runway가 평소보다 느린 것입니다.",
-      "fr": "Quand cette valeur augmente, Runway est plus lent que d’habitude.",
-      "pt-br": "Quando isto cresce, a Runway está mais lenta que o normal."
-    },
-    "Prompts that were refused aren't counted.": {
-      "ja": "拒否されたプロンプトは含みません。",
-      "ko": "거부된 프롬프트는 세지 않습니다.",
-      "fr": "Les prompts refusés ne sont pas comptés.",
-      "pt-br": "Prompts recusados não são contados."
-    },
-    "With fewer than 20 requests, the page lists each one. View as table shows the numbers in the charts.": {
-      "ja": "リクエストが20件未満の場合は、1件ずつ一覧に表示します。グラフの数値は「表で見る」で確認できます。",
-      "ko": "요청이 20개보다 적으면 하나씩 목록으로 보여 줍니다. 표로 보기를 누르면 차트의 숫자를 볼 수 있습니다.",
-      "fr": "Avec moins de 20 requêtes, la page les liste une par une. « Voir sous forme de tableau » montre les chiffres des graphiques.",
-      "pt-br": "Com menos de 20 requisições, a página lista cada uma. “Ver como tabela” mostra os números dos gráficos."
-    },
-    "The times in this demo are made up.": {
-      "ja": "このデモの時間は架空のものです。",
-      "ko": "이 데모의 시간은 가상으로 만든 것입니다.",
-      "fr": "Les durées de cette démo sont fictives.",
-      "pt-br": "Os tempos nesta demonstração são fictícios."
-    },
-    "To raise what can run at once, see [Limits].": {
-      "ja": "同時に実行できる数を増やすには、[上限]をご覧ください。",
-      "ko": "동시에 실행할 수 있는 수를 늘리려면 [한도]를 참고하세요.",
-      "fr": "Pour augmenter ce qui peut s’exécuter à la fois, voyez [Limites].",
-      "pt-br": "Para aumentar o que pode rodar ao mesmo tempo, veja [Limites]."
-    },
-    "See the limits of a sample account, and set caps.": {
-      "ja": "サンプルのアカウントの上限を確認し、独自の上限を設定できます。",
-      "ko": "샘플 계정의 한도를 확인하고 직접 한도를 정하세요.",
-      "fr": "Voyez les limites d’un compte d’exemple, et fixez des plafonds.",
-      "pt-br": "Veja os limites de uma conta de exemplo e defina os seus."
-    },
-    "All projects share the limits of the account's tier. The tier follows what was bought in total, and a new tier applies right away.": {
-      "ja": "アカウントのティアの上限は、すべてのプロジェクトで共有されます。ティアは購入総額で決まり、新しいティアはすぐに適用されます。",
-      "ko": "모든 프로젝트가 계정 티어의 한도를 함께 씁니다. 티어는 총 구매액에 따라 정해지며 새 티어는 바로 적용됩니다.",
-      "fr": "Tous les projets partagent les limites du palier du compte. Le palier dépend du total acheté, et un nouveau palier s’applique aussitôt.",
-      "pt-br": "Todos os projetos compartilham os limites do nível da conta. O nível depende do total comprado, e um novo nível vale na hora."
-    },
-    "Over the limit, new requests fail with a 429 error.": {
-      "ja": "上限を超えると、新しいリクエストは429エラーで失敗します。",
-      "ko": "한도를 넘으면 새 요청은 429 오류로 실패합니다.",
-      "fr": "Au-delà de la limite, les nouvelles requêtes échouent avec une erreur 429.",
-      "pt-br": "Acima do limite, novas requisições falham com um erro 429."
-    },
-    "A cap is the most credits a project or a key can use in a calendar month. New requests then fail with a 402 error, and running tasks finish.": {
-      "ja": "月間上限は、プロジェクトまたはキーが暦月に使えるクレジットの最大数です。上限に達すると、新しいリクエストは402エラーで失敗し、実行中のタスクは最後まで実行されます。",
-      "ko": "월 한도는 프로젝트나 키가 한 달(1일부터 말일까지)에 쓸 수 있는 최대 크레딧입니다. 한도에 도달하면 새 요청은 402 오류로 실패하고 실행 중인 작업은 끝까지 실행됩니다.",
-      "fr": "Un plafond est le nombre maximal de crédits qu’un projet ou une clé peut utiliser par mois calendaire. Ensuite, les nouvelles requêtes échouent avec une erreur 402, et les tâches en cours vont au bout.",
-      "pt-br": "O limite mensal é o máximo de créditos que um projeto ou uma chave pode usar em um mês do calendário. Depois disso, novas requisições falham com um erro 402, e as tarefas em execução terminam."
-    },
-    "Someone who needs more than the next tier gives can ask for it here. In this demo, nothing is sent.": {
-      "ja": "次のティアよりも多く必要な場合は、ここで依頼できます。このデモでは、何も送信されません。",
-      "ko": "다음 티어보다 더 많이 필요하면 여기서 요청할 수 있습니다. 이 데모에서는 아무것도 전송되지 않습니다.",
-      "fr": "Si le palier suivant ne suffit pas, la demande se fait ici. Dans cette démo, rien n’est envoyé.",
-      "pt-br": "Quem precisa de mais do que o próximo nível oferece pode pedir aqui. Nesta demonstração, nada é enviado."
-    },
-    "To move to a higher tier, add credits in [Billing].": {
-      "ja": "上のティアに進むには、[お支払い]でクレジットを追加します。",
-      "ko": "더 높은 티어로 올라가려면 [결제]에서 크레딧을 추가하세요.",
-      "fr": "Pour passer à un palier supérieur, ajoutez des crédits dans [Facturation].",
-      "pt-br": "Para subir de nível, adicione créditos em [Cobrança]."
-    },
-    "See a sample status page and a sample incident.": {
-      "ja": "稼働状況ページと障害のサンプルを確認できます。",
-      "ko": "샘플 상태 페이지와 샘플 장애를 살펴보세요.",
-      "fr": "Découvrez une page d’état et un incident d’exemple.",
-      "pt-br": "Veja uma página de status e um incidente de exemplo."
-    },
-    "See if a model, uploads, the console or billing has a problem.": {
-      "ja": "モデル、アップロード、コンソール、お支払いに問題があるかどうかを確認できます。",
-      "ko": "모델, 업로드, 콘솔, 결제에 문제가 있는지 확인하세요.",
-      "fr": "Voyez si un modèle, les imports, la console ou la facturation a un problème.",
-      "pt-br": "Veja se um modelo, os uploads, o console ou a cobrança têm algum problema."
-    },
-    "Each incident lists its updates, newest first, and says if you need to change anything.": {
-      "ja": "障害ごとに、経過が新しい順に表示され、何か変更が必要かどうかもわかります。",
-      "ko": "장애마다 최신순으로 진행 상황을 보여 주고 바꿔야 할 것이 있는지 알려 줍니다.",
-      "fr": "Chaque incident affiche son suivi, du plus récent au plus ancien, et indique si vous devez changer quelque chose.",
-      "pt-br": "Cada incidente lista as atualizações, das mais novas para as mais antigas, e diz se você precisa mudar algo."
-    },
-    "When tasks are slow to start": {
-      "ja": "タスクの開始が遅いとき",
-      "ko": "작업 시작이 느릴 때",
-      "fr": "Quand les tâches démarrent lentement",
-      "pt-br": "Quando as tarefas demoram para começar"
-    },
-    "Tasks you've already sent stay in the queue and start by themselves, oldest first. Sending them again only makes the wait longer. You can cancel the ones that haven't started.": {
-      "ja": "送信済みのタスクは待機列に残り、古いものから順に自動で始まります。もう一度送ると、待ち時間が長くなるだけです。まだ始まっていないタスクは取り消せます。",
-      "ko": "이미 보낸 작업은 대기열에 남아 오래된 것부터 자동으로 시작됩니다. 다시 보내면 대기 시간만 길어집니다. 아직 시작되지 않은 작업은 취소할 수 있습니다.",
-      "fr": "Les tâches déjà envoyées restent dans la file d’attente et démarrent d’elles-mêmes, les plus anciennes d’abord. Les renvoyer ne fait qu’allonger l’attente. Vous pouvez annuler celles qui n’ont pas commencé.",
-      "pt-br": "As tarefas já enviadas ficam na fila e começam sozinhas, das mais antigas para as mais novas. Enviá-las de novo só aumenta a espera. Você pode cancelar as que ainda não começaram."
-    },
-    "Choose an example to see what a problem looks like.": {
-      "ja": "例を選ぶと、問題が起きたときの表示を確認できます。",
-      "ko": "예시를 골라 문제가 있을 때 어떻게 보이는지 확인하세요.",
-      "fr": "Choisissez un exemple pour voir à quoi ressemble un problème.",
-      "pt-br": "Escolha um exemplo para ver como um problema aparece."
-    },
-    "This page is a proposal. Its incidents are made up, and it doesn't show the real status of Runway's API.": {
-      "ja": "このページは提案です。障害は架空のもので、Runway APIの実際の稼働状況を示すものではありません。",
-      "ko": "이 페이지는 제안입니다. 장애는 가상으로 만든 것이며 Runway API의 실제 상태를 보여 주지 않습니다.",
-      "fr": "Cette page est une proposition. Ses incidents sont fictifs, et elle n’indique pas l’état réel de l’API Runway.",
-      "pt-br": "Esta página é uma proposta. Os incidentes são fictícios, e ela não mostra o status real da API da Runway."
-    },
-    "If your own requests fail, look in [requests].": {
-      "ja": "自分のリクエストが失敗する場合は、[リクエスト]をご確認ください。",
-      "ko": "내 요청이 실패하면 [요청]을 확인하세요.",
-      "fr": "Si vos propres requêtes échouent, regardez dans les [requêtes].",
-      "pt-br": "Se suas próprias requisições falharem, veja em [requisições]."
-    },
-    "See a sample notice for a model that retires.": {
-      "ja": "モデル終了のお知らせのサンプルを確認できます。",
-      "ko": "종료되는 모델에 대한 샘플 안내를 살펴보세요.",
-      "fr": "Découvrez un exemple d’avis pour un modèle qui va être retiré.",
-      "pt-br": "Veja um aviso de exemplo para um modelo que será encerrado."
-    },
-    "A model can retire. After its last day, requests to it fail.": {
-      "ja": "モデルは終了することがあります。最終日を過ぎると、そのモデルへのリクエストは失敗します。",
-      "ko": "모델은 종료될 수 있습니다. 마지막 날이 지나면 그 모델로 보낸 요청은 실패합니다.",
-      "fr": "Un modèle peut être retiré. Après son dernier jour, les requêtes vers ce modèle échouent.",
-      "pt-br": "Um modelo pode ser encerrado. Depois do último dia, as requisições a ele falham."
-    },
-    "This page lists the keys and routers that still use it.": {
-      "ja": "このページには、まだそのモデルを使っているキーとルーターが表示されます。",
-      "ko": "이 페이지에는 아직 그 모델을 쓰는 키와 라우터가 표시됩니다.",
-      "fr": "Cette page liste les clés et les routeurs qui l’utilisent encore.",
-      "pt-br": "Esta página lista as chaves e os routers que ainda o usam."
-    },
-    "See what still uses the model.": {
-      "ja": "まだそのモデルを使っているものを確認します。",
-      "ko": "아직 그 모델을 쓰는 항목을 확인하세요.",
-      "fr": "Voyez ce qui utilise encore le modèle.",
-      "pt-br": "Veja o que ainda usa o modelo."
-    },
-    "Try your latest request on the new model.": {
-      "ja": "最新のリクエストを新しいモデルで試します。",
-      "ko": "가장 최근 요청을 새 모델에서 시험해 보세요.",
-      "fr": "Essayez votre dernière requête sur le nouveau modèle.",
-      "pt-br": "Teste sua última requisição no novo modelo."
-    },
-    "Change the model name in your code, and check the differences in price, length and shape.": {
-      "ja": "コードのモデル名を変更し、料金、長さ、縦横比の違いを確認します。",
-      "ko": "코드에서 모델 이름을 바꾸고 가격, 길이, 비율의 차이를 확인하세요.",
-      "fr": "Changez le nom du modèle dans votre code, et vérifiez les différences de prix, de durée et de format.",
-      "pt-br": "Mude o nome do modelo no seu código e confira as diferenças de preço, duração e formato."
-    },
-    "[Model Routers] skip a retired model, so you don't need to change code that uses one.": {
-      "ja": "[Model Routers]は終了したモデルを選ばないので、ルーターを使うコードを変更する必要はありません。",
-      "ko": "[Model Routers]는 종료된 모델을 건너뛰므로 라우터를 쓰는 코드는 바꿀 필요가 없습니다.",
-      "fr": "Les [Model Routers] ignorent un modèle retiré : inutile de changer le code qui en utilise un.",
-      "pt-br": "Os [Model Routers] pulam um modelo encerrado, então você não precisa mudar o código que usa um deles."
-    },
-    "Choose an example to see another day, such as when a model has retired and an app still calls it.": {
-      "ja": "例を選ぶと、モデルの終了後もアプリが呼び出している場合など、別の日の状態を確認できます。",
-      "ko": "예시를 골라 모델이 종료된 뒤에도 앱이 호출하는 경우처럼 다른 날의 상태를 확인하세요.",
-      "fr": "Choisissez un exemple pour voir un autre jour, par exemple quand un modèle est retiré et qu’une application l’appelle encore.",
-      "pt-br": "Escolha um exemplo para ver outro dia, como quando um modelo foi encerrado e um app ainda o chama."
-    },
-    "This page is a proposal. Its models, prices and numbers are made up, and trying a request charges nothing.": {
-      "ja": "このページは提案です。モデル、料金、数値は架空のもので、リクエストを試しても料金はかかりません。",
-      "ko": "이 페이지는 제안입니다. 모델, 가격, 숫자는 가상으로 만든 것이며 요청을 시험해도 요금이 청구되지 않습니다.",
-      "fr": "Cette page est une proposition. Ses modèles, prix et chiffres sont fictifs, et essayer une requête ne coûte rien.",
-      "pt-br": "Esta página é uma proposta. Os modelos, preços e números são fictícios, e testar uma requisição não cobra nada."
-    },
-    "Try a proposal for webhooks in the console.": {
-      "ja": "コンソールで使うWebhookの提案を試せます。",
-      "ko": "콘솔 웹훅에 대한 제안을 사용해 보세요.",
-      "fr": "Essayez une proposition de webhooks dans la console.",
-      "pt-br": "Teste uma proposta de webhooks no console."
-    },
-    "The Runway API doesn't send webhooks yet. This page shows how they could work in the console.": {
-      "ja": "Runway APIは、まだWebhookを送信しません。このページでは、コンソールでの動作の一例を紹介します。",
-      "ko": "Runway API는 아직 웹훅을 보내지 않습니다. 이 페이지는 콘솔에서 웹훅이 어떻게 작동할 수 있는지 보여 줍니다.",
-      "fr": "L’API Runway n’envoie pas encore de webhooks. Cette page montre comment ils pourraient fonctionner dans la console.",
-      "pt-br": "A API da Runway ainda não envia webhooks. Esta página mostra como eles poderiam funcionar no console."
-    },
-    "Choose an environment, and which events to hear about.": {
-      "ja": "環境と、通知を受け取るイベントを選びます。",
-      "ko": "환경과 알림을 받을 이벤트를 고르세요.",
-      "fr": "Choisissez un environnement, et les événements à recevoir.",
-      "pt-br": "Escolha um ambiente e quais eventos receber."
-    },
-    "Copy the signing secret. It's shown once.": {
-      "ja": "署名シークレットをコピーします。表示されるのは一度だけです。",
-      "ko": "서명 시크릿을 복사하세요. 한 번만 표시됩니다.",
-      "fr": "Copiez le secret de signature. Il ne s’affiche qu’une fois.",
-      "pt-br": "Copie o segredo de assinatura. Ele aparece uma única vez."
-    },
-    "Send a test, and see what the endpoint answered.": {
-      "ja": "テストを送信し、エンドポイントの応答を確認します。",
-      "ko": "테스트를 보내고 엔드포인트가 어떻게 응답했는지 확인하세요.",
-      "fr": "Envoyez un test, et voyez ce que le point de terminaison a répondu.",
-      "pt-br": "Envie um teste e veja o que o endpoint respondeu."
-    },
-    "Each delivery shows what was sent, what came back and every try. An endpoint that fails for 24 hours is paused, and missed deliveries can be sent later.": {
-      "ja": "配信ごとに、送信した内容、返ってきた内容、すべての試行が表示されます。24時間失敗し続けたエンドポイントは一時停止され、届かなかった配信はあとで送れます。",
-      "ko": "각 전송에는 보낸 내용, 돌아온 내용, 모든 시도가 표시됩니다. 24시간 동안 실패한 엔드포인트는 일시 중지되며 놓친 전송은 나중에 보낼 수 있습니다.",
-      "fr": "Chaque livraison montre ce qui a été envoyé, ce qui est revenu et chaque tentative. Un point de terminaison en échec pendant 24 heures est mis en pause, et les livraisons manquées peuvent être envoyées plus tard.",
-      "pt-br": "Cada entrega mostra o que foi enviado, o que voltou e cada tentativa. Um endpoint que falha por 24 horas é pausado, e as entregas perdidas podem ser enviadas depois."
-    },
-    "To learn when a task finishes today, read [Webhooks] in the docs.": {
-      "ja": "現時点でタスクの完了を知る方法は、ドキュメントの[Webhook]をご覧ください。",
-      "ko": "지금 작업이 끝났는지 알아내는 방법은 문서의 [웹훅]을 읽어 보세요.",
-      "fr": "Pour savoir dès aujourd’hui quand une tâche se termine, lisez [Webhooks] dans la documentation.",
-      "pt-br": "Para saber hoje quando uma tarefa termina, leia [Webhooks] na documentação."
-    },
-    "Everything here is simulated. The address is a fixed example, the secret signs nothing, and no request leaves your browser.": {
-      "ja": "ここにあるものはすべてシミュレーションです。アドレスは固定の例で、シークレットは何にも署名せず、リクエストがブラウザの外に送られることもありません。",
-      "ko": "여기 있는 것은 모두 시뮬레이션입니다. 주소는 고정된 예시이고, 시크릿은 아무것도 서명하지 않으며, 요청이 브라우저 밖으로 나가지 않습니다.",
-      "fr": "Tout est simulé ici. L’adresse est un exemple fixe, le secret ne signe rien, et aucune requête ne quitte votre navigateur.",
-      "pt-br": "Tudo aqui é simulado. O endereço é um exemplo fixo, o segredo não assina nada, e nenhuma requisição sai do seu navegador."
-    },
-    "See how a policy decision and an appeal could work.": {
-      "ja": "ポリシーに関する決定と異議申し立ての流れの例を確認できます。",
-      "ko": "정책 결정과 이의 제기가 어떻게 진행될 수 있는지 살펴보세요.",
-      "fr": "Voyez comment pourraient fonctionner une décision et un recours.",
-      "pt-br": "Veja como uma decisão de política e um recurso poderiam funcionar."
-    },
-    "This page shows decisions about your account: a notice, a warning, a model that is turned off, or a suspension.": {
-      "ja": "このページには、お知らせ、警告、モデルの停止、利用停止など、アカウントに関する決定が表示されます。",
-      "ko": "이 페이지에는 안내, 경고, 모델 끄기, 정지 등 계정에 관한 결정이 표시됩니다.",
-      "fr": "Cette page présente les décisions concernant votre compte : un avis, un avertissement, un modèle désactivé ou une suspension.",
-      "pt-br": "Esta página mostra decisões sobre sua conta: um aviso, uma advertência, um modelo desativado ou uma suspensão."
-    },
-    "Each one says what happened, what to do next, and whether you can appeal.": {
-      "ja": "それぞれに、何が起きたか、次に何をすべきか、異議を申し立てられるかどうかが示されます。",
-      "ko": "각 결정에는 무슨 일이 있었는지, 다음에 무엇을 해야 하는지, 이의를 제기할 수 있는지가 나옵니다.",
-      "fr": "Chacune indique ce qui s’est passé, quoi faire ensuite, et si vous pouvez faire un recours.",
-      "pt-br": "Cada uma diz o que aconteceu, o que fazer em seguida e se você pode recorrer."
-    },
-    "Read the decision, and review the blocked requests.": {
-      "ja": "決定の内容を読み、ブロックされたリクエストを確認します。",
-      "ko": "결정을 읽고 차단된 요청을 확인하세요.",
-      "fr": "Lisez la décision, et examinez les requêtes bloquées.",
-      "pt-br": "Leia a decisão e revise as requisições bloqueadas."
-    },
-    "Fix the cause, or disable the key that sent them.": {
-      "ja": "原因を修正するか、送信元のキーを無効にします。",
-      "ko": "원인을 고치거나 요청을 보낸 키를 비활성화하세요.",
-      "fr": "Corrigez la cause, ou désactivez la clé qui les a envoyées.",
-      "pt-br": "Corrija a causa ou desative a chave que as enviou."
-    },
-    "If you think the decision is a mistake, appeal it from the same page.": {
-      "ja": "決定が誤りだと思われる場合は、同じページから異議を申し立てます。",
-      "ko": "결정이 잘못되었다고 생각하면 같은 페이지에서 이의를 제기하세요.",
-      "fr": "Si vous pensez que la décision est une erreur, faites un recours depuis la même page.",
-      "pt-br": "Se achar que a decisão é um engano, recorra na mesma página."
-    },
-    "Blocked requests are listed in [Requests] with the reason for each one.": {
-      "ja": "ブロックされたリクエストは、それぞれの理由とともに[リクエスト]に表示されます。",
-      "ko": "차단된 요청은 각각의 이유와 함께 [요청]에 표시됩니다.",
-      "fr": "Les requêtes bloquées figurent dans [Requêtes], avec la raison de chacune.",
-      "pt-br": "As requisições bloqueadas aparecem em [Requisições], com o motivo de cada uma."
-    },
-    "This page is a proposal. Its decisions are made up, and the appeal is a fixed example that is never sent.": {
-      "ja": "このページは提案です。決定は架空のもので、異議申し立ては固定の例であり、送信されることはありません。",
-      "ko": "이 페이지는 제안입니다. 결정은 가상으로 만든 것이며 이의 제기는 전송되지 않는 고정된 예시입니다.",
-      "fr": "Cette page est une proposition. Ses décisions sont fictives, et le recours est un exemple fixe qui n’est jamais envoyé.",
-      "pt-br": "Esta página é uma proposta. As decisões são fictícias, e o recurso é um exemplo fixo que nunca é enviado."
-    },
-    "A sample organization's people and projects.": {
-      "ja": "サンプルの組織のメンバーとプロジェクトです。",
-      "ko": "샘플 조직의 사람과 프로젝트입니다.",
-      "fr": "Les membres et les projets d’une organisation d’exemple.",
-      "pt-br": "As pessoas e os projetos de uma organização de exemplo."
-    },
-    "This page appears once a second person joins.": {
-      "ja": "このページは、2人目のメンバーが参加すると表示されます。",
-      "ko": "이 페이지는 두 번째 사람이 참여하면 나타납니다.",
-      "fr": "Cette page apparaît dès qu’une deuxième personne rejoint l’organisation.",
-      "pt-br": "Esta página aparece quando uma segunda pessoa entra."
-    },
-    "It lists your projects, with their keys and credits for the last 30 days.": {
-      "ja": "プロジェクトの一覧と、それぞれのキー、過去30日間のクレジットが表示されます。",
-      "ko": "프로젝트와 각 프로젝트의 키, 지난 30일 동안의 크레딧이 표시됩니다.",
-      "fr": "Elle liste vos projets, avec leurs clés et leurs crédits des 30 derniers jours.",
-      "pt-br": "Ela lista seus projetos, com as chaves e os créditos dos últimos 30 dias."
-    },
-    "Owners and admins see what is new for a team. Everyone else sees what their role lets them do.": {
-      "ja": "オーナーと管理者には、チーム向けの新機能が表示されます。ほかの人には、自分のロールでできることが表示されます。",
-      "ko": "소유자와 관리자에게는 팀을 위한 새 기능이 표시됩니다. 다른 사람에게는 자기 역할로 할 수 있는 일이 표시됩니다.",
-      "fr": "Les propriétaires et administrateurs voient ce qui est nouveau pour une équipe. Les autres voient ce que leur rôle permet.",
-      "pt-br": "Proprietários e administradores veem o que há de novo para uma equipe. Os demais veem o que a função deles permite."
-    },
-    "Everything here is simulated.": {
-      "ja": "ここにあるものはすべてシミュレーションです。",
-      "ko": "여기 있는 것은 모두 시뮬레이션입니다.",
-      "fr": "Tout est simulé ici.",
-      "pt-br": "Tudo aqui é simulado."
-    },
-    "Choose roles in [Members].": {
-      "ja": "ロールは[メンバー]で選べます。",
-      "ko": "역할은 [멤버]에서 고르세요.",
-      "fr": "Choisissez les rôles dans [Membres].",
-      "pt-br": "Escolha funções em [Membros]."
-    },
-    "Try asking for credits or a role in a sample organization.": {
-      "ja": "サンプルの組織で、クレジットやロールの依頼を試せます。",
-      "ko": "샘플 조직에서 크레딧이나 역할을 요청해 보세요.",
-      "fr": "Essayez de demander des crédits ou un rôle dans une organisation d’exemple.",
-      "pt-br": "Teste pedir créditos ou uma função em uma organização de exemplo."
-    },
-    "A Developer or Viewer can ask for credits or for another role. A request ends after 7 days without an answer.": {
-      "ja": "開発者と閲覧者は、クレジットや別のロールを依頼できます。7日間回答がないと、依頼は終了します。",
-      "ko": "개발자나 뷰어는 크레딧이나 다른 역할을 요청할 수 있습니다. 7일 동안 답변이 없으면 요청이 만료됩니다.",
-      "fr": "Un Développeur ou un Lecteur peut demander des crédits ou un autre rôle. Sans réponse, une demande expire après 7 jours.",
-      "pt-br": "Um Desenvolvedor ou Leitor pode pedir créditos ou outra função. Um pedido expira após 7 dias sem resposta."
-    },
-    "Owners and admins see every request. Billing admins see requests for credits. Saying yes does it at once.": {
-      "ja": "オーナーと管理者にはすべての依頼が、請求管理者にはクレジットの依頼が表示されます。承認すると、すぐに反映されます。",
-      "ko": "소유자와 관리자는 모든 요청을 봅니다. 결제 관리자는 크레딧 요청을 봅니다. 승인하면 바로 적용됩니다.",
-      "fr": "Les propriétaires et administrateurs voient toutes les demandes. Les administrateurs de facturation voient les demandes de crédits. Accepter suffit : l’effet est immédiat.",
-      "pt-br": "Proprietários e administradores veem todos os pedidos. Administradores de cobrança veem os pedidos de créditos. Ao aprovar, a mudança acontece na hora."
-    },
-    "Everything here is simulated. No email is sent, and nothing is charged.": {
-      "ja": "ここにあるものはすべてシミュレーションです。メールの送信も請求もありません。",
-      "ko": "여기 있는 것은 모두 시뮬레이션입니다. 이메일을 보내지 않으며 요금도 청구되지 않습니다.",
-      "fr": "Tout est simulé ici. Aucun e-mail n’est envoyé, et rien n’est facturé.",
-      "pt-br": "Tudo aqui é simulado. Nenhum e-mail é enviado, e nada é cobrado."
-    },
-    "See what each role can do in [Members].": {
-      "ja": "各ロールでできることは、[メンバー]で確認できます。",
-      "ko": "각 역할이 할 수 있는 일은 [멤버]에서 확인하세요.",
-      "fr": "Voyez ce que permet chaque rôle dans [Membres].",
-      "pt-br": "Veja o que cada função pode fazer em [Membros]."
-    },
-    "Try transferring or closing a sample organization.": {
-      "ja": "サンプルの組織の譲渡や閉鎖を試せます。",
-      "ko": "샘플 조직을 이전하거나 닫아 보세요.",
-      "fr": "Essayez de transférer ou de fermer une organisation d’exemple.",
-      "pt-br": "Teste transferir ou encerrar uma organização de exemplo."
-    },
-    "Only the owner can rename, transfer or close the organization. Anyone else can leave it.": {
-      "ja": "組織の名前の変更、譲渡、閉鎖ができるのはオーナーだけです。ほかの人は退出できます。",
-      "ko": "조직의 이름을 바꾸거나 이전하거나 닫는 것은 소유자만 할 수 있습니다. 다른 사람은 나갈 수 있습니다.",
-      "fr": "Seul le propriétaire peut renommer, transférer ou fermer l’organisation. Les autres peuvent la quitter.",
-      "pt-br": "Só o proprietário pode mudar o nome, transferir ou encerrar a organização. Os demais podem sair dela."
-    },
-    "The new owner has 7 days to accept. Until then, nothing changes.": {
-      "ja": "新しいオーナーは7日以内に承諾します。それまでは何も変わりません。",
-      "ko": "새 소유자는 7일 안에 수락해야 합니다. 그때까지는 아무것도 바뀌지 않습니다.",
-      "fr": "Le nouveau propriétaire a 7 jours pour accepter. D’ici là, rien ne change.",
-      "pt-br": "O novo proprietário tem 7 dias para aceitar. Até lá, nada muda."
-    },
-    "Every key stops at once. The owner can reopen the organization for 30 days, but the old keys stay off.": {
-      "ja": "すべてのキーがすぐに使えなくなります。オーナーは30日間は組織を再開できますが、以前のキーは無効のままです。",
-      "ko": "모든 키가 바로 멈춥니다. 소유자는 30일 동안 조직을 다시 열 수 있지만 이전 키는 꺼진 상태로 유지됩니다.",
-      "fr": "Toutes les clés s’arrêtent aussitôt. Le propriétaire peut rouvrir l’organisation pendant 30 jours, mais les anciennes clés restent désactivées.",
-      "pt-br": "Todas as chaves param na hora. O proprietário pode reabrir a organização por 30 dias, mas as chaves antigas continuam desativadas."
-    },
-    "See who is in the organization in [Members].": {
-      "ja": "組織に誰がいるかは、[メンバー]で確認できます。",
-      "ko": "조직에 누가 있는지는 [멤버]에서 확인하세요.",
-      "fr": "Voyez qui fait partie de l’organisation dans [Membres].",
-      "pt-br": "Veja quem está na organização em [Membros]."
-    },
-    "Try roles and invitations in a sample organization.": {
-      "ja": "サンプルの組織で、ロールと招待を試せます。",
-      "ko": "샘플 조직에서 역할과 초대를 사용해 보세요.",
-      "fr": "Essayez les rôles et les invitations dans une organisation d’exemple.",
-      "pt-br": "Teste funções e convites em uma organização de exemplo."
-    },
-    "Each person logs in with their own account. A role decides what they can do.": {
-      "ja": "各自が自分のアカウントでログインします。できることはロールで決まります。",
-      "ko": "각자 자신의 계정으로 로그인합니다. 할 수 있는 일은 역할로 정해집니다.",
-      "fr": "Chaque personne se connecte avec son propre compte. Un rôle détermine ce qu’elle peut faire.",
-      "pt-br": "Cada pessoa entra com a própria conta. Uma função define o que ela pode fazer."
-    },
-    "Can": {
-      "ja": "できること",
-      "ko": "할 수 있는 일",
-      "fr": "Peut",
-      "pt-br": "Pode"
-    },
-    "Can't": {
-      "ja": "できないこと",
-      "ko": "할 수 없는 일",
-      "fr": "Ne peut pas",
-      "pt-br": "Não pode"
-    },
-    "Everything": {
-      "ja": "すべて",
-      "ko": "모두",
-      "fr": "Tout",
-      "pt-br": "Tudo"
-    },
-    "Invite people, change roles, buy credits and create keys": {
-      "ja": "メンバーの招待、ロールの変更、クレジットの購入、キーの作成",
-      "ko": "사람 초대, 역할 변경, 크레딧 구매, 키 만들기",
-      "fr": "Inviter des personnes, changer les rôles, acheter des crédits et créer des clés",
-      "pt-br": "Convidar pessoas, mudar funções, comprar créditos e criar chaves"
-    },
-    "Create and disable keys, see usage and requests": {
-      "ja": "キーの作成と無効化、使用状況とリクエストの確認",
-      "ko": "키 만들기와 비활성화, 사용량과 요청 보기",
-      "fr": "Créer et désactiver des clés, voir l’utilisation et les requêtes",
-      "pt-br": "Criar e desativar chaves, ver uso e requisições"
-    },
-    "See masked keys, usage and requests": {
-      "ja": "伏せ字のキー、使用状況、リクエストの確認",
-      "ko": "가려진 키, 사용량, 요청 보기",
-      "fr": "Voir les clés masquées, l’utilisation et les requêtes",
-      "pt-br": "Ver chaves mascaradas, uso e requisições"
-    },
-    "People can use every project, or only the ones you choose. Admins always have every project.": {
-      "ja": "メンバーが使えるのは、すべてのプロジェクト、または選んだプロジェクトだけです。管理者は常にすべてのプロジェクトを使えます。",
-      "ko": "사람들은 모든 프로젝트 또는 내가 고른 프로젝트만 쓸 수 있습니다. 관리자는 항상 모든 프로젝트를 쓸 수 있습니다.",
-      "fr": "Les membres peuvent utiliser tous les projets, ou seulement ceux que vous choisissez. Les administrateurs ont toujours accès à tous les projets.",
-      "pt-br": "As pessoas podem usar todos os projetos ou só os que você escolher. Administradores sempre têm todos os projetos."
-    },
-    "An invitation works for 7 days. Send it again to replace the link, or withdraw it.": {
-      "ja": "招待は7日間有効です。もう一度送るとリンクが新しくなります。取り消すこともできます。",
-      "ko": "초대는 7일 동안 유효합니다. 다시 보내 링크를 바꾸거나 취소할 수 있습니다.",
-      "fr": "Une invitation est valable 7 jours. Renvoyez-la pour remplacer le lien, ou retirez-la.",
-      "pt-br": "Um convite vale por 7 dias. Envie de novo para trocar o link ou retire-o."
-    },
-    "When someone leaves": {
-      "ja": "誰かが退出したとき",
-      "ko": "누군가 나갈 때",
-      "fr": "Quand quelqu’un part",
-      "pt-br": "Quando alguém sai"
-    },
-    "They lose access at once. Their keys keep working until someone who manages keys keeps or disables each one.": {
-      "ja": "その人はすぐにアクセスできなくなります。その人のキーは、キーを管理できる人が残すか無効にするかを決めるまで使えます。",
-      "ko": "바로 접근할 수 없게 됩니다. 그 사람의 키는 키를 관리하는 사람이 유지하거나 비활성화할 때까지 계속 작동합니다.",
-      "fr": "Cette personne perd aussitôt l’accès. Ses clés continuent de fonctionner jusqu’à ce que quelqu’un qui gère les clés garde ou désactive chacune.",
-      "pt-br": "A pessoa perde o acesso na hora. As chaves dela continuam funcionando até que alguém que gerencia chaves mantenha ou desative cada uma."
-    },
-    "Everything here is simulated, and no invitation email is sent.": {
-      "ja": "ここにあるものはすべてシミュレーションで、招待メールは送信されません。",
-      "ko": "여기 있는 것은 모두 시뮬레이션이며 초대 이메일은 보내지 않습니다.",
-      "fr": "Tout est simulé ici, et aucun e-mail d’invitation n’est envoyé.",
-      "pt-br": "Tudo aqui é simulado, e nenhum e-mail de convite é enviado."
-    },
-    "See who each key belongs to in [API keys].": {
-      "ja": "各キーの管理者は、[APIキー]で確認できます。",
-      "ko": "각 키가 누구 것인지는 [API 키]에서 확인하세요.",
-      "fr": "Voyez à qui appartient chaque clé dans [Clés API].",
-      "pt-br": "Veja de quem é cada chave em [Chaves de API]."
     }
   },
   "controls": {
@@ -19550,12 +19550,6 @@
       "fr": "Si la suspension est maintenue",
       "pt-br": "Se a suspensão for mantida"
     },
-    "Your plan is canceled, fees already paid aren't refunded, and you lose access to the account and its assets.": {
-      "ja": "プランは解約され、支払い済みの料金は返金されません。アカウントとそのアセットにもアクセスできなくなります。",
-      "ko": "요금제가 취소되고 이미 낸 요금은 환불되지 않으며, 계정과 계정의 에셋에 접근할 수 없게 됩니다.",
-      "fr": "Votre forfait est résilié, les frais déjà payés ne sont pas remboursés, et vous perdez l’accès au compte et à ses ressources.",
-      "pt-br": "Seu plano é cancelado, os valores já pagos não são reembolsados e você perde o acesso à conta e aos arquivos dela."
-    },
     "Your appeal wasn't sent": {
       "ja": "異議申し立ては送信されませんでした",
       "ko": "이의 제기를 보내지 못했습니다",
@@ -19633,6 +19627,18 @@
       "ko": "답변 보내기",
       "fr": "Envoyer la réponse",
       "pt-br": "Enviar resposta"
+    },
+    "Your plan is canceled, fees already paid aren't refunded, and you can't use your remaining credits.": {
+      "ja": "プランは解約され、支払い済みの料金は返金されません。残りのクレジットも使えなくなります。",
+      "ko": "요금제가 취소되고 이미 낸 요금은 환불되지 않으며, 남은 크레딧도 사용할 수 없습니다.",
+      "fr": "Votre forfait est résilié, les frais déjà payés ne sont pas remboursés, et vous ne pouvez plus utiliser vos crédits restants.",
+      "pt-br": "Seu plano é cancelado, os valores já pagos não são reembolsados e você não pode usar os créditos restantes."
+    },
+    "You also lose access to the account and its assets.": {
+      "ja": "アカウントとそのアセットにもアクセスできなくなります。",
+      "ko": "계정과 계정의 에셋에도 접근할 수 없게 됩니다.",
+      "fr": "Vous perdez aussi l’accès au compte et à ses ressources.",
+      "pt-br": "Você também perde o acesso à conta e aos arquivos dela."
     }
   },
   "team": {
@@ -22547,442 +22553,6 @@
       "pt-br": "Todas as chaves param. Você pode reabrir por 30 dias."
     }
   },
-  "gifts": {
-    "Gifts": {
-      "ja": "ギフト",
-      "ko": "선물",
-      "fr": "Cadeaux",
-      "pt-br": "Presentes"
-    },
-    "Sign up to send gifts": {
-      "ja": "ギフトを送るには登録してください",
-      "ko": "선물을 보내려면 가입하세요",
-      "fr": "Inscrivez-vous pour envoyer des cadeaux",
-      "pt-br": "Cadastre-se para enviar presentes"
-    },
-    "Gifts come from credits you buy. You can add them later.": {
-      "ja": "ギフトには購入したクレジットを使います。クレジットはあとで追加できます。",
-      "ko": "선물에는 구매한 크레딧을 씁니다. 크레딧은 나중에 추가할 수 있습니다.",
-      "fr": "Les cadeaux viennent des crédits que vous achetez. Vous pourrez en ajouter plus tard.",
-      "pt-br": "Os presentes vêm dos créditos que você compra. Você pode adicioná-los depois."
-    },
-    "Log in to see your gifts": {
-      "ja": "ギフトを見るにはログインしてください",
-      "ko": "선물을 보려면 로그인하세요",
-      "fr": "Connectez-vous pour voir vos cadeaux",
-      "pt-br": "Entre para ver seus presentes"
-    },
-    "We save them to your account.": {
-      "ja": "ギフトはアカウントに保存されます。",
-      "ko": "선물은 계정에 저장됩니다.",
-      "fr": "Nous les enregistrons dans votre compte.",
-      "pt-br": "Nós os salvamos na sua conta."
-    },
-    "Gift credits": {
-      "ja": "クレジットを贈る",
-      "ko": "크레딧 선물하기",
-      "fr": "Offrir des crédits",
-      "pt-br": "Presentear créditos"
-    },
-    "Credits you've sent from your purchased balance. We don't show who claimed them.": {
-      "ja": "購入済みの残高から送ったクレジットです。誰が受け取ったかは表示されません。",
-      "ko": "구매한 잔액에서 보낸 크레딧입니다. 누가 받았는지는 표시하지 않습니다.",
-      "fr": "Les crédits envoyés depuis votre solde acheté. Nous n’indiquons pas qui les a récupérés.",
-      "pt-br": "Créditos que você enviou do seu saldo comprado. Não mostramos quem os resgatou."
-    },
-    "Loading your gifts": {
-      "ja": "ギフトを読み込んでいます",
-      "ko": "선물을 불러오는 중",
-      "fr": "Chargement de vos cadeaux",
-      "pt-br": "Carregando seus presentes"
-    },
-    "We couldn't load your gifts": {
-      "ja": "ギフトを読み込めませんでした",
-      "ko": "선물을 불러오지 못했습니다",
-      "fr": "Impossible de charger vos cadeaux",
-      "pt-br": "Não foi possível carregar seus presentes"
-    },
-    "People can still claim the ones you've sent.": {
-      "ja": "送ったギフトは、引き続き受け取ってもらえます。",
-      "ko": "이미 보낸 선물은 계속 받을 수 있습니다.",
-      "fr": "Ceux que vous avez envoyés peuvent toujours être récupérés.",
-      "pt-br": "As pessoas ainda podem resgatar os que você enviou."
-    },
-    "You haven't sent a gift": {
-      "ja": "まだギフトを送っていません",
-      "ko": "아직 보낸 선물이 없습니다",
-      "fr": "Vous n’avez envoyé aucun cadeau",
-      "pt-br": "Você ainda não enviou nenhum presente"
-    },
-    "Give someone credits you've bought. They claim them with a link you send.": {
-      "ja": "購入したクレジットを誰かに贈れます。相手は、送られたリンクから受け取ります。",
-      "ko": "구매한 크레딧을 선물하세요. 상대는 보내 준 링크로 받습니다.",
-      "fr": "Offrez des crédits que vous avez achetés. La personne les récupère avec le lien que vous envoyez.",
-      "pt-br": "Dê a alguém créditos que você comprou. A pessoa os resgata com o link que você enviar."
-    },
-    "Not claimed": {
-      "ja": "未受け取り",
-      "ko": "받지 않음",
-      "fr": "Non récupéré",
-      "pt-br": "Não resgatado"
-    },
-    "Claimed": {
-      "ja": "受け取り済み",
-      "ko": "받음",
-      "fr": "Récupéré",
-      "pt-br": "Resgatado"
-    },
-    "Show all gifts": {
-      "ja": "すべてのギフトを表示",
-      "ko": "모든 선물 보기",
-      "fr": "Afficher tous les cadeaux",
-      "pt-br": "Mostrar todos os presentes"
-    },
-    "No gifts": {
-      "ja": "ギフトはありません",
-      "ko": "선물이 없습니다",
-      "fr": "Aucun cadeau",
-      "pt-br": "Nenhum presente"
-    },
-    "No gifts are waiting": {
-      "ja": "受け取り待ちのギフトはありません",
-      "ko": "기다리는 선물이 없습니다",
-      "fr": "Aucun cadeau en attente",
-      "pt-br": "Nenhum presente aguardando"
-    },
-    "No gifts are claimed": {
-      "ja": "受け取られたギフトはありません",
-      "ko": "받은 선물이 없습니다",
-      "fr": "Aucun cadeau récupéré",
-      "pt-br": "Nenhum presente resgatado"
-    },
-    "No gifts came back": {
-      "ja": "戻ってきたギフトはありません",
-      "ko": "돌아온 선물이 없습니다",
-      "fr": "Aucun cadeau n’est revenu",
-      "pt-br": "Nenhum presente voltou"
-    },
-    "Your other gifts are under All.": {
-      "ja": "ほかのギフトは「すべて」にあります。",
-      "ko": "다른 선물은 전체에 있습니다.",
-      "fr": "Vos autres cadeaux sont sous Tout.",
-      "pt-br": "Seus outros presentes estão em Todos."
-    },
-    "Reward pending": {
-      "ja": "特典は保留中",
-      "ko": "보상 대기 중",
-      "fr": "Récompense en attente",
-      "pt-br": "Recompensa pendente"
-    },
-    "Nobody claimed it": {
-      "ja": "受け取られませんでした",
-      "ko": "아무도 받지 않음",
-      "fr": "Personne ne l’a récupéré",
-      "pt-br": "Ninguém resgatou"
-    },
-    "Taken back": {
-      "ja": "取り戻しました",
-      "ko": "되돌려 받음",
-      "fr": "Repris",
-      "pt-br": "Pego de volta"
-    },
-    "Credits returned": {
-      "ja": "クレジットが戻りました",
-      "ko": "크레딧 반환됨",
-      "fr": "Crédits rendus",
-      "pt-br": "Créditos devolvidos"
-    },
-    "No note": {
-      "ja": "メッセージなし",
-      "ko": "메모 없음",
-      "fr": "Aucun mot",
-      "pt-br": "Sem mensagem"
-    },
-    "Created {date}": {
-      "ja": "{date}作成",
-      "ko": "{date} 생성",
-      "fr": "Créé le {date}",
-      "pt-br": "Criado em {date}"
-    },
-    "Take back gift": {
-      "ja": "ギフトを取り戻す",
-      "ko": "선물 되돌려 받기",
-      "fr": "Reprendre le cadeau",
-      "pt-br": "Pegar presente de volta"
-    },
-    "Enter {count} credits or more.": {
-      "ja": "{count}クレジット以上を入力してください。",
-      "ko": "{count}크레딧 이상을 입력하세요.",
-      "fr": "Saisissez au moins {count} crédits.",
-      "pt-br": "Digite {count} créditos ou mais."
-    },
-    "Enter {count} credits or fewer.": {
-      "ja": "{count}クレジット以下を入力してください。",
-      "ko": "{count}크레딧 이하를 입력하세요.",
-      "fr": "Saisissez {count} crédits au maximum.",
-      "pt-br": "Digite {count} créditos ou menos."
-    },
-    "You can gift up to {credits}.": {
-      "ja": "{credits}まで贈れます。",
-      "ko": "최대 {credits}까지 선물할 수 있습니다.",
-      "fr": "Vous pouvez offrir jusqu’à {credits}.",
-      "pt-br": "Você pode presentear até {credits}."
-    },
-    "Buy credits to send a gift": {
-      "ja": "ギフトを送るにはクレジットを購入してください",
-      "ko": "선물을 보내려면 크레딧을 구매하세요",
-      "fr": "Achetez des crédits pour envoyer un cadeau",
-      "pt-br": "Compre créditos para enviar um presente"
-    },
-    "Gifts come from credits you've bought, so trial and gifted credits don't count. The smallest purchase is {amount}.": {
-      "ja": "ギフトに使えるのは購入したクレジットだけです。お試しクレジットともらったクレジットは対象外です。最低購入額は{amount}です。",
-      "ko": "선물에는 구매한 크레딧만 쓸 수 있으므로 체험 크레딧과 선물받은 크레딧은 포함되지 않습니다. 최소 구매 금액은 {amount}입니다.",
-      "fr": "Les cadeaux viennent des crédits que vous avez achetés : les crédits d’essai et les crédits reçus en cadeau ne comptent pas. L’achat minimal est de {amount}.",
-      "pt-br": "Os presentes vêm dos créditos que você comprou, então créditos de teste e recebidos de presente não contam. A compra mínima é de {amount}."
-    },
-    "Create gift link": {
-      "ja": "ギフトのリンクを作成",
-      "ko": "선물 링크 만들기",
-      "fr": "Créer le lien cadeau",
-      "pt-br": "Criar link do presente"
-    },
-    "Worth {amount}": {
-      "ja": "{amount}相当",
-      "ko": "{amount} 상당",
-      "fr": "Valeur : {amount}",
-      "pt-br": "No valor de {amount}"
-    },
-    "Note (optional)": {
-      "ja": "メッセージ（任意）",
-      "ko": "메모(선택 사항)",
-      "fr": "Un mot (facultatif)",
-      "pt-br": "Mensagem (opcional)"
-    },
-    "Only in this demo. It sets what happens to your gift.": {
-      "ja": "このデモだけの設定です。ギフトがどうなるかを選びます。",
-      "ko": "이 데모에만 있습니다. 선물이 어떻게 될지 정합니다.",
-      "fr": "Uniquement dans cette démo. Ce choix décide de ce qui arrive à votre cadeau.",
-      "pt-br": "Só nesta demonstração. Define o que acontece com seu presente."
-    },
-    "Nobody claims it yet": {
-      "ja": "まだ誰も受け取らない",
-      "ko": "아직 아무도 받지 않음",
-      "fr": "Personne ne le récupère pour le moment",
-      "pt-br": "Ninguém resgata ainda"
-    },
-    "Someone claims it": {
-      "ja": "誰かが受け取る",
-      "ko": "누군가 받음",
-      "fr": "Quelqu’un le récupère",
-      "pt-br": "Alguém resgata"
-    },
-    "Someone claims it before you take it back": {
-      "ja": "取り戻す前に誰かが受け取る",
-      "ko": "되돌려 받기 전에 누군가 받음",
-      "fr": "Quelqu’un le récupère avant que vous le repreniez",
-      "pt-br": "Alguém resgata antes de você pegar de volta"
-    },
-    "You have {count} purchased credits you can gift. Gifted and trial credits can't be gifted.": {
-      "ja": "贈れる購入済みクレジットは{count}です。もらったクレジットとお試しクレジットは贈れません。",
-      "ko": "선물할 수 있는 구매 크레딧은 {count}입니다. 선물받은 크레딧과 체험 크레딧은 선물할 수 없습니다.",
-      "fr": "Vous avez {count} crédits achetés à offrir. Les crédits reçus en cadeau et les crédits d’essai ne peuvent pas être offerts.",
-      "pt-br": "Você tem {count} créditos comprados para presentear. Créditos recebidos de presente e de teste não podem ser dados."
-    },
-    "You earn {count} promotional credits if someone new signs up with your gift and later buys credits. They expire after 12 months.": {
-      "ja": "新しい人があなたのギフトから登録し、その後クレジットを購入すると、特典クレジットを{count}受け取れます。有効期限は12か月です。",
-      "ko": "새로운 사람이 내 선물로 가입하고 나중에 크레딧을 구매하면 프로모션 크레딧 {count}을 받습니다. 12개월 뒤에 만료됩니다.",
-      "fr": "Vous gagnez {count} crédits promotionnels si une nouvelle personne s’inscrit avec votre cadeau puis achète des crédits. Ils expirent après 12 mois.",
-      "pt-br": "Você ganha {count} créditos promocionais se uma pessoa nova se cadastrar com seu presente e depois comprar créditos. Eles expiram após 12 meses."
-    },
-    "{credits} are waiting": {
-      "ja": "{credits}が受け取りを待っています",
-      "ko": "{credits}이 기다리고 있습니다",
-      "fr": "En attente : {credits}",
-      "pt-br": "{credits} aguardando"
-    },
-    "Send the link to someone. In this demo, it opens only in this browser.": {
-      "ja": "リンクを誰かに送りましょう。このデモでは、このブラウザでのみ開けます。",
-      "ko": "링크를 누군가에게 보내세요. 이 데모에서는 이 브라우저에서만 열립니다.",
-      "fr": "Envoyez le lien à quelqu’un. Dans cette démo, il ne s’ouvre que dans ce navigateur.",
-      "pt-br": "Envie o link para alguém. Nesta demonstração, ele só abre neste navegador."
-    },
-    "Claim by": {
-      "ja": "受け取り期限",
-      "ko": "받을 수 있는 기한",
-      "fr": "À récupérer avant le",
-      "pt-br": "Resgatar até"
-    },
-    "Your reward": {
-      "ja": "あなたの特典",
-      "ko": "내 보상",
-      "fr": "Votre récompense",
-      "pt-br": "Sua recompensa"
-    },
-    "Not started": {
-      "ja": "未開始",
-      "ko": "시작 전",
-      "fr": "Pas commencée",
-      "pt-br": "Não iniciada"
-    },
-    "If nobody claims them, all {credits} come back to your balance.": {
-      "ja": "誰も受け取らなければ、{credits}はすべて残高に戻ります。",
-      "ko": "아무도 받지 않으면 {credits} 모두 잔액으로 돌아옵니다.",
-      "fr": "Si personne ne les récupère, la totalité ({credits}) revient sur votre solde.",
-      "pt-br": "Se ninguém resgatar, todos os {credits} voltam para seu saldo."
-    },
-    "Take back this gift?": {
-      "ja": "このギフトを取り戻しますか？",
-      "ko": "이 선물을 되돌려 받을까요?",
-      "fr": "Reprendre ce cadeau ?",
-      "pt-br": "Pegar este presente de volta?"
-    },
-    "Its link stops working right away, and all {credits} return to your balance. You can't turn the link back on, but you can make a new gift.": {
-      "ja": "リンクはすぐに使えなくなり、{credits}はすべて残高に戻ります。リンクを元に戻すことはできませんが、新しいギフトを作れます。",
-      "ko": "링크가 바로 작동하지 않게 되고 {credits} 모두 잔액으로 돌아옵니다. 링크를 다시 켤 수는 없지만 새 선물을 만들 수 있습니다.",
-      "fr": "Son lien cesse aussitôt de fonctionner, et la totalité ({credits}) revient sur votre solde. Vous ne pourrez pas réactiver le lien, mais vous pourrez créer un nouveau cadeau.",
-      "pt-br": "O link para de funcionar na hora, e todos os {credits} voltam para seu saldo. Não dá para reativar o link, mas você pode criar um presente novo."
-    },
-    "Keep gift": {
-      "ja": "そのままにする",
-      "ko": "선물 유지하기",
-      "fr": "Garder le cadeau",
-      "pt-br": "Manter presente"
-    },
-    "Gift": {
-      "ja": "ギフト",
-      "ko": "선물",
-      "fr": "Cadeau",
-      "pt-br": "Presente"
-    },
-    "Your {credits} are back": {
-      "ja": "{credits}が戻りました",
-      "ko": "{credits}이 돌아왔습니다",
-      "fr": "Crédits revenus : {credits}",
-      "pt-br": "Seus {credits} voltaram"
-    },
-    "The gift link no longer works. Anyone who opens it sees that the gift isn't available.": {
-      "ja": "ギフトのリンクは使えなくなりました。開いた人には、ギフトが利用できないと表示されます。",
-      "ko": "선물 링크는 더 이상 작동하지 않습니다. 링크를 여는 사람에게는 선물을 사용할 수 없다고 표시됩니다.",
-      "fr": "Le lien cadeau ne fonctionne plus. Toute personne qui l’ouvre voit que le cadeau n’est pas disponible.",
-      "pt-br": "O link do presente não funciona mais. Quem abrir verá que o presente não está disponível."
-    },
-    "Create another gift": {
-      "ja": "別のギフトを作成",
-      "ko": "다른 선물 만들기",
-      "fr": "Créer un autre cadeau",
-      "pt-br": "Criar outro presente"
-    },
-    "Purchased credits": {
-      "ja": "購入済みクレジット",
-      "ko": "구매한 크레딧",
-      "fr": "Crédits achetés",
-      "pt-br": "Créditos comprados"
-    },
-    "Someone just claimed this gift": {
-      "ja": "このギフトは今受け取られました",
-      "ko": "방금 누군가 이 선물을 받았습니다",
-      "fr": "Quelqu’un vient de récupérer ce cadeau",
-      "pt-br": "Alguém acabou de resgatar este presente"
-    },
-    "They claimed it before you took it back, so the credits are in their balance now.": {
-      "ja": "取り戻す前に受け取られたため、クレジットは相手の残高にあります。",
-      "ko": "되돌려 받기 전에 상대가 받아서 크레딧은 이제 상대의 잔액에 있습니다.",
-      "fr": "La personne l’a récupéré avant que vous le repreniez : les crédits sont maintenant sur son solde.",
-      "pt-br": "A pessoa resgatou antes de você pegar de volta, então os créditos agora estão no saldo dela."
-    },
-    "Pending": {
-      "ja": "保留中",
-      "ko": "대기 중",
-      "fr": "En attente",
-      "pt-br": "Pendente"
-    },
-    "If the payment behind a gift is refunded or disputed, we cancel the gift. If someone has claimed it, we take the credits from your purchased credits.": {
-      "ja": "ギフトの元になった支払いが返金または異議申し立ての対象になった場合、ギフトを取り消します。すでに誰かが受け取っている場合は、その分のクレジットをあなたの購入済みクレジットから差し引きます。",
-      "ko": "선물에 쓰인 결제가 환불되거나 결제에 이의가 제기되면 선물을 취소합니다. 이미 누군가 받았다면 그만큼의 크레딧을 구매한 크레딧에서 차감합니다.",
-      "fr": "Si le paiement à l’origine d’un cadeau est remboursé ou contesté, nous annulons le cadeau. Si quelqu’un l’a déjà récupéré, nous prélevons les crédits sur vos crédits achetés.",
-      "pt-br": "Se o pagamento por trás de um presente for reembolsado ou contestado, cancelamos o presente. Se alguém já o resgatou, descontamos os créditos dos seus créditos comprados."
-    },
-    "See gifts you've sent": {
-      "ja": "送ったギフトを見る",
-      "ko": "보낸 선물 보기",
-      "fr": "Voir les cadeaux envoyés",
-      "pt-br": "Ver presentes enviados"
-    }
-  },
-  "models": {
-    "Makes": {
-      "ja": "作れるもの",
-      "ko": "결과물",
-      "fr": "Résultat",
-      "pt-br": "Cria"
-    },
-    "What it does": {
-      "ja": "できること",
-      "ko": "하는 일",
-      "fr": "Ce qu’il fait",
-      "pt-br": "O que faz"
-    },
-    "What it makes": {
-      "ja": "作れるもの",
-      "ko": "만드는 것",
-      "fr": "Ce qu’il crée",
-      "pt-br": "O que ele cria"
-    },
-    "Show more models": {
-      "ja": "モデルをもっと見る",
-      "ko": "모델 더 보기",
-      "fr": "Afficher plus de modèles",
-      "pt-br": "Mostrar mais modelos"
-    },
-    "Did you mean": {
-      "ja": "お探しのモデル：",
-      "ko": "혹시 찾는 모델:",
-      "fr": "Vouliez-vous dire",
-      "pt-br": "Você quis dizer"
-    },
-    "No models match “{query}”": {
-      "ja": "「{query}」に一致するモデルはありません",
-      "ko": "“{query}”와 일치하는 모델이 없습니다",
-      "fr": "Aucun modèle ne correspond à « {query} »",
-      "pt-br": "Nenhum modelo corresponde a “{query}”"
-    },
-    "No models match “{query}” in {kind}": {
-      "ja": "{kind}に「{query}」と一致するモデルはありません",
-      "ko": "{kind}에 “{query}”와 일치하는 모델이 없습니다",
-      "fr": "Aucun modèle ne correspond à « {query} » dans {kind}",
-      "pt-br": "Nenhum modelo corresponde a “{query}” em {kind}"
-    },
-    "You can search by model ID, maker or what it makes.": {
-      "ja": "モデルID、開発元、作れるもので検索できます。",
-      "ko": "모델 ID, 만든 곳, 결과물로 검색할 수 있습니다.",
-      "fr": "Vous pouvez chercher par ID de modèle, par éditeur ou par type de résultat.",
-      "pt-br": "Você pode buscar por ID do modelo, por quem o criou ou pelo que ele cria."
-    },
-    "{shown} of {total} models": {
-      "ja": "{total}モデル中{shown}件",
-      "ko": "모델 {total}개 중 {shown}개",
-      "fr": "{shown} modèles sur {total}",
-      "pt-br": "{shown} de {total} modelos"
-    },
-    "Price": {
-      "ja": "料金",
-      "ko": "가격",
-      "fr": "Prix",
-      "pt-br": "Preço"
-    },
-    "Clear search": {
-      "ja": "検索をクリア",
-      "ko": "검색 지우기",
-      "fr": "Effacer la recherche",
-      "pt-br": "Limpar busca"
-    },
-    "Search models": {
-      "ja": "モデルを検索",
-      "ko": "모델 검색",
-      "fr": "Rechercher un modèle",
-      "pt-br": "Buscar modelos"
-    }
-  },
   "webhooks": {
     "A task succeeds": {
       "ja": "タスクが成功したとき",
@@ -24119,6 +23689,368 @@
       "pt-br": "{count} tentativas"
     }
   },
+  "gifts": {
+    "Gifts": {
+      "ja": "ギフト",
+      "ko": "선물",
+      "fr": "Cadeaux",
+      "pt-br": "Presentes"
+    },
+    "Sign up to send gifts": {
+      "ja": "ギフトを送るには登録してください",
+      "ko": "선물을 보내려면 가입하세요",
+      "fr": "Inscrivez-vous pour envoyer des cadeaux",
+      "pt-br": "Cadastre-se para enviar presentes"
+    },
+    "Gifts come from credits you buy. You can add them later.": {
+      "ja": "ギフトには購入したクレジットを使います。クレジットはあとで追加できます。",
+      "ko": "선물에는 구매한 크레딧을 씁니다. 크레딧은 나중에 추가할 수 있습니다.",
+      "fr": "Les cadeaux viennent des crédits que vous achetez. Vous pourrez en ajouter plus tard.",
+      "pt-br": "Os presentes vêm dos créditos que você compra. Você pode adicioná-los depois."
+    },
+    "Log in to see your gifts": {
+      "ja": "ギフトを見るにはログインしてください",
+      "ko": "선물을 보려면 로그인하세요",
+      "fr": "Connectez-vous pour voir vos cadeaux",
+      "pt-br": "Entre para ver seus presentes"
+    },
+    "We save them to your account.": {
+      "ja": "ギフトはアカウントに保存されます。",
+      "ko": "선물은 계정에 저장됩니다.",
+      "fr": "Nous les enregistrons dans votre compte.",
+      "pt-br": "Nós os salvamos na sua conta."
+    },
+    "Gift credits": {
+      "ja": "クレジットを贈る",
+      "ko": "크레딧 선물하기",
+      "fr": "Offrir des crédits",
+      "pt-br": "Presentear créditos"
+    },
+    "Credits you've sent from your purchased balance. We don't show who claimed them.": {
+      "ja": "購入済みの残高から送ったクレジットです。誰が受け取ったかは表示されません。",
+      "ko": "구매한 잔액에서 보낸 크레딧입니다. 누가 받았는지는 표시하지 않습니다.",
+      "fr": "Les crédits envoyés depuis votre solde acheté. Nous n’indiquons pas qui les a récupérés.",
+      "pt-br": "Créditos que você enviou do seu saldo comprado. Não mostramos quem os resgatou."
+    },
+    "Loading your gifts": {
+      "ja": "ギフトを読み込んでいます",
+      "ko": "선물을 불러오는 중",
+      "fr": "Chargement de vos cadeaux",
+      "pt-br": "Carregando seus presentes"
+    },
+    "We couldn't load your gifts": {
+      "ja": "ギフトを読み込めませんでした",
+      "ko": "선물을 불러오지 못했습니다",
+      "fr": "Impossible de charger vos cadeaux",
+      "pt-br": "Não foi possível carregar seus presentes"
+    },
+    "People can still claim the ones you've sent.": {
+      "ja": "送ったギフトは、引き続き受け取ってもらえます。",
+      "ko": "이미 보낸 선물은 계속 받을 수 있습니다.",
+      "fr": "Ceux que vous avez envoyés peuvent toujours être récupérés.",
+      "pt-br": "As pessoas ainda podem resgatar os que você enviou."
+    },
+    "You haven't sent a gift": {
+      "ja": "まだギフトを送っていません",
+      "ko": "아직 보낸 선물이 없습니다",
+      "fr": "Vous n’avez envoyé aucun cadeau",
+      "pt-br": "Você ainda não enviou nenhum presente"
+    },
+    "Give someone credits you've bought. They claim them with a link you send.": {
+      "ja": "購入したクレジットを誰かに贈れます。相手は、送られたリンクから受け取ります。",
+      "ko": "구매한 크레딧을 선물하세요. 상대는 보내 준 링크로 받습니다.",
+      "fr": "Offrez des crédits que vous avez achetés. La personne les récupère avec le lien que vous envoyez.",
+      "pt-br": "Dê a alguém créditos que você comprou. A pessoa os resgata com o link que você enviar."
+    },
+    "Not claimed": {
+      "ja": "未受け取り",
+      "ko": "받지 않음",
+      "fr": "Non récupéré",
+      "pt-br": "Não resgatado"
+    },
+    "Claimed": {
+      "ja": "受け取り済み",
+      "ko": "받음",
+      "fr": "Récupéré",
+      "pt-br": "Resgatado"
+    },
+    "Show all gifts": {
+      "ja": "すべてのギフトを表示",
+      "ko": "모든 선물 보기",
+      "fr": "Afficher tous les cadeaux",
+      "pt-br": "Mostrar todos os presentes"
+    },
+    "No gifts": {
+      "ja": "ギフトはありません",
+      "ko": "선물이 없습니다",
+      "fr": "Aucun cadeau",
+      "pt-br": "Nenhum presente"
+    },
+    "No gifts are waiting": {
+      "ja": "受け取り待ちのギフトはありません",
+      "ko": "기다리는 선물이 없습니다",
+      "fr": "Aucun cadeau en attente",
+      "pt-br": "Nenhum presente aguardando"
+    },
+    "No gifts are claimed": {
+      "ja": "受け取られたギフトはありません",
+      "ko": "받은 선물이 없습니다",
+      "fr": "Aucun cadeau récupéré",
+      "pt-br": "Nenhum presente resgatado"
+    },
+    "No gifts came back": {
+      "ja": "戻ってきたギフトはありません",
+      "ko": "돌아온 선물이 없습니다",
+      "fr": "Aucun cadeau n’est revenu",
+      "pt-br": "Nenhum presente voltou"
+    },
+    "Your other gifts are under All.": {
+      "ja": "ほかのギフトは「すべて」にあります。",
+      "ko": "다른 선물은 전체에 있습니다.",
+      "fr": "Vos autres cadeaux sont sous Tout.",
+      "pt-br": "Seus outros presentes estão em Todos."
+    },
+    "Reward pending": {
+      "ja": "特典は保留中",
+      "ko": "보상 대기 중",
+      "fr": "Récompense en attente",
+      "pt-br": "Recompensa pendente"
+    },
+    "Nobody claimed it": {
+      "ja": "受け取られませんでした",
+      "ko": "아무도 받지 않음",
+      "fr": "Personne ne l’a récupéré",
+      "pt-br": "Ninguém resgatou"
+    },
+    "Taken back": {
+      "ja": "取り戻しました",
+      "ko": "되돌려 받음",
+      "fr": "Repris",
+      "pt-br": "Pego de volta"
+    },
+    "Credits returned": {
+      "ja": "クレジットが戻りました",
+      "ko": "크레딧 반환됨",
+      "fr": "Crédits rendus",
+      "pt-br": "Créditos devolvidos"
+    },
+    "No note": {
+      "ja": "メッセージなし",
+      "ko": "메모 없음",
+      "fr": "Aucun mot",
+      "pt-br": "Sem mensagem"
+    },
+    "Created {date}": {
+      "ja": "{date}作成",
+      "ko": "{date} 생성",
+      "fr": "Créé le {date}",
+      "pt-br": "Criado em {date}"
+    },
+    "Take back gift": {
+      "ja": "ギフトを取り戻す",
+      "ko": "선물 되돌려 받기",
+      "fr": "Reprendre le cadeau",
+      "pt-br": "Pegar presente de volta"
+    },
+    "Enter {count} credits or more.": {
+      "ja": "{count}クレジット以上を入力してください。",
+      "ko": "{count}크레딧 이상을 입력하세요.",
+      "fr": "Saisissez au moins {count} crédits.",
+      "pt-br": "Digite {count} créditos ou mais."
+    },
+    "Enter {count} credits or fewer.": {
+      "ja": "{count}クレジット以下を入力してください。",
+      "ko": "{count}크레딧 이하를 입력하세요.",
+      "fr": "Saisissez {count} crédits au maximum.",
+      "pt-br": "Digite {count} créditos ou menos."
+    },
+    "You can gift up to {credits}.": {
+      "ja": "{credits}まで贈れます。",
+      "ko": "최대 {credits}까지 선물할 수 있습니다.",
+      "fr": "Vous pouvez offrir jusqu’à {credits}.",
+      "pt-br": "Você pode presentear até {credits}."
+    },
+    "Buy credits to send a gift": {
+      "ja": "ギフトを送るにはクレジットを購入してください",
+      "ko": "선물을 보내려면 크레딧을 구매하세요",
+      "fr": "Achetez des crédits pour envoyer un cadeau",
+      "pt-br": "Compre créditos para enviar um presente"
+    },
+    "Gifts come from credits you've bought, so trial and gifted credits don't count. The smallest purchase is {amount}.": {
+      "ja": "ギフトに使えるのは購入したクレジットだけです。お試しクレジットともらったクレジットは対象外です。最低購入額は{amount}です。",
+      "ko": "선물에는 구매한 크레딧만 쓸 수 있으므로 체험 크레딧과 선물받은 크레딧은 포함되지 않습니다. 최소 구매 금액은 {amount}입니다.",
+      "fr": "Les cadeaux viennent des crédits que vous avez achetés : les crédits d’essai et les crédits reçus en cadeau ne comptent pas. L’achat minimal est de {amount}.",
+      "pt-br": "Os presentes vêm dos créditos que você comprou, então créditos de teste e recebidos de presente não contam. A compra mínima é de {amount}."
+    },
+    "Create gift link": {
+      "ja": "ギフトのリンクを作成",
+      "ko": "선물 링크 만들기",
+      "fr": "Créer le lien cadeau",
+      "pt-br": "Criar link do presente"
+    },
+    "Worth {amount}": {
+      "ja": "{amount}相当",
+      "ko": "{amount} 상당",
+      "fr": "Valeur : {amount}",
+      "pt-br": "No valor de {amount}"
+    },
+    "Note (optional)": {
+      "ja": "メッセージ（任意）",
+      "ko": "메모(선택 사항)",
+      "fr": "Un mot (facultatif)",
+      "pt-br": "Mensagem (opcional)"
+    },
+    "Only in this demo. It sets what happens to your gift.": {
+      "ja": "このデモだけの設定です。ギフトがどうなるかを選びます。",
+      "ko": "이 데모에만 있습니다. 선물이 어떻게 될지 정합니다.",
+      "fr": "Uniquement dans cette démo. Ce choix décide de ce qui arrive à votre cadeau.",
+      "pt-br": "Só nesta demonstração. Define o que acontece com seu presente."
+    },
+    "Nobody claims it yet": {
+      "ja": "まだ誰も受け取らない",
+      "ko": "아직 아무도 받지 않음",
+      "fr": "Personne ne le récupère pour le moment",
+      "pt-br": "Ninguém resgata ainda"
+    },
+    "Someone claims it": {
+      "ja": "誰かが受け取る",
+      "ko": "누군가 받음",
+      "fr": "Quelqu’un le récupère",
+      "pt-br": "Alguém resgata"
+    },
+    "Someone claims it before you take it back": {
+      "ja": "取り戻す前に誰かが受け取る",
+      "ko": "되돌려 받기 전에 누군가 받음",
+      "fr": "Quelqu’un le récupère avant que vous le repreniez",
+      "pt-br": "Alguém resgata antes de você pegar de volta"
+    },
+    "You have {count} purchased credits you can gift. Gifted and trial credits can't be gifted.": {
+      "ja": "贈れる購入済みクレジットは{count}です。もらったクレジットとお試しクレジットは贈れません。",
+      "ko": "선물할 수 있는 구매 크레딧은 {count}입니다. 선물받은 크레딧과 체험 크레딧은 선물할 수 없습니다.",
+      "fr": "Vous avez {count} crédits achetés à offrir. Les crédits reçus en cadeau et les crédits d’essai ne peuvent pas être offerts.",
+      "pt-br": "Você tem {count} créditos comprados para presentear. Créditos recebidos de presente e de teste não podem ser dados."
+    },
+    "You earn {count} promotional credits if someone new signs up with your gift and later buys credits. They expire after 12 months.": {
+      "ja": "新しい人があなたのギフトから登録し、その後クレジットを購入すると、特典クレジットを{count}受け取れます。有効期限は12か月です。",
+      "ko": "새로운 사람이 내 선물로 가입하고 나중에 크레딧을 구매하면 프로모션 크레딧 {count}을 받습니다. 12개월 뒤에 만료됩니다.",
+      "fr": "Vous gagnez {count} crédits promotionnels si une nouvelle personne s’inscrit avec votre cadeau puis achète des crédits. Ils expirent après 12 mois.",
+      "pt-br": "Você ganha {count} créditos promocionais se uma pessoa nova se cadastrar com seu presente e depois comprar créditos. Eles expiram após 12 meses."
+    },
+    "{credits} are waiting": {
+      "ja": "{credits}が受け取りを待っています",
+      "ko": "{credits}이 기다리고 있습니다",
+      "fr": "En attente : {credits}",
+      "pt-br": "{credits} aguardando"
+    },
+    "Send the link to someone. In this demo, it opens only in this browser.": {
+      "ja": "リンクを誰かに送りましょう。このデモでは、このブラウザでのみ開けます。",
+      "ko": "링크를 누군가에게 보내세요. 이 데모에서는 이 브라우저에서만 열립니다.",
+      "fr": "Envoyez le lien à quelqu’un. Dans cette démo, il ne s’ouvre que dans ce navigateur.",
+      "pt-br": "Envie o link para alguém. Nesta demonstração, ele só abre neste navegador."
+    },
+    "Claim by": {
+      "ja": "受け取り期限",
+      "ko": "받을 수 있는 기한",
+      "fr": "À récupérer avant le",
+      "pt-br": "Resgatar até"
+    },
+    "Your reward": {
+      "ja": "あなたの特典",
+      "ko": "내 보상",
+      "fr": "Votre récompense",
+      "pt-br": "Sua recompensa"
+    },
+    "Not started": {
+      "ja": "未開始",
+      "ko": "시작 전",
+      "fr": "Pas commencée",
+      "pt-br": "Não iniciada"
+    },
+    "If nobody claims them, all {credits} come back to your balance.": {
+      "ja": "誰も受け取らなければ、{credits}はすべて残高に戻ります。",
+      "ko": "아무도 받지 않으면 {credits} 모두 잔액으로 돌아옵니다.",
+      "fr": "Si personne ne les récupère, la totalité ({credits}) revient sur votre solde.",
+      "pt-br": "Se ninguém resgatar, todos os {credits} voltam para seu saldo."
+    },
+    "Take back this gift?": {
+      "ja": "このギフトを取り戻しますか？",
+      "ko": "이 선물을 되돌려 받을까요?",
+      "fr": "Reprendre ce cadeau ?",
+      "pt-br": "Pegar este presente de volta?"
+    },
+    "Its link stops working right away, and all {credits} return to your balance. You can't turn the link back on, but you can make a new gift.": {
+      "ja": "リンクはすぐに使えなくなり、{credits}はすべて残高に戻ります。リンクを元に戻すことはできませんが、新しいギフトを作れます。",
+      "ko": "링크가 바로 작동하지 않게 되고 {credits} 모두 잔액으로 돌아옵니다. 링크를 다시 켤 수는 없지만 새 선물을 만들 수 있습니다.",
+      "fr": "Son lien cesse aussitôt de fonctionner, et la totalité ({credits}) revient sur votre solde. Vous ne pourrez pas réactiver le lien, mais vous pourrez créer un nouveau cadeau.",
+      "pt-br": "O link para de funcionar na hora, e todos os {credits} voltam para seu saldo. Não dá para reativar o link, mas você pode criar um presente novo."
+    },
+    "Keep gift": {
+      "ja": "そのままにする",
+      "ko": "선물 유지하기",
+      "fr": "Garder le cadeau",
+      "pt-br": "Manter presente"
+    },
+    "Gift": {
+      "ja": "ギフト",
+      "ko": "선물",
+      "fr": "Cadeau",
+      "pt-br": "Presente"
+    },
+    "Your {credits} are back": {
+      "ja": "{credits}が戻りました",
+      "ko": "{credits}이 돌아왔습니다",
+      "fr": "Crédits revenus : {credits}",
+      "pt-br": "Seus {credits} voltaram"
+    },
+    "The gift link no longer works. Anyone who opens it sees that the gift isn't available.": {
+      "ja": "ギフトのリンクは使えなくなりました。開いた人には、ギフトが利用できないと表示されます。",
+      "ko": "선물 링크는 더 이상 작동하지 않습니다. 링크를 여는 사람에게는 선물을 사용할 수 없다고 표시됩니다.",
+      "fr": "Le lien cadeau ne fonctionne plus. Toute personne qui l’ouvre voit que le cadeau n’est pas disponible.",
+      "pt-br": "O link do presente não funciona mais. Quem abrir verá que o presente não está disponível."
+    },
+    "Create another gift": {
+      "ja": "別のギフトを作成",
+      "ko": "다른 선물 만들기",
+      "fr": "Créer un autre cadeau",
+      "pt-br": "Criar outro presente"
+    },
+    "Purchased credits": {
+      "ja": "購入済みクレジット",
+      "ko": "구매한 크레딧",
+      "fr": "Crédits achetés",
+      "pt-br": "Créditos comprados"
+    },
+    "Someone just claimed this gift": {
+      "ja": "このギフトは今受け取られました",
+      "ko": "방금 누군가 이 선물을 받았습니다",
+      "fr": "Quelqu’un vient de récupérer ce cadeau",
+      "pt-br": "Alguém acabou de resgatar este presente"
+    },
+    "They claimed it before you took it back, so the credits are in their balance now.": {
+      "ja": "取り戻す前に受け取られたため、クレジットは相手の残高にあります。",
+      "ko": "되돌려 받기 전에 상대가 받아서 크레딧은 이제 상대의 잔액에 있습니다.",
+      "fr": "La personne l’a récupéré avant que vous le repreniez : les crédits sont maintenant sur son solde.",
+      "pt-br": "A pessoa resgatou antes de você pegar de volta, então os créditos agora estão no saldo dela."
+    },
+    "Pending": {
+      "ja": "保留中",
+      "ko": "대기 중",
+      "fr": "En attente",
+      "pt-br": "Pendente"
+    },
+    "If the payment behind a gift is refunded or disputed, we cancel the gift. If someone has claimed it, we take the credits from your purchased credits.": {
+      "ja": "ギフトの元になった支払いが返金または異議申し立ての対象になった場合、ギフトを取り消します。すでに誰かが受け取っている場合は、その分のクレジットをあなたの購入済みクレジットから差し引きます。",
+      "ko": "선물에 쓰인 결제가 환불되거나 결제에 이의가 제기되면 선물을 취소합니다. 이미 누군가 받았다면 그만큼의 크레딧을 구매한 크레딧에서 차감합니다.",
+      "fr": "Si le paiement à l’origine d’un cadeau est remboursé ou contesté, nous annulons le cadeau. Si quelqu’un l’a déjà récupéré, nous prélevons les crédits sur vos crédits achetés.",
+      "pt-br": "Se o pagamento por trás de um presente for reembolsado ou contestado, cancelamos o presente. Se alguém já o resgatou, descontamos os créditos dos seus créditos comprados."
+    },
+    "See gifts you've sent": {
+      "ja": "送ったギフトを見る",
+      "ko": "보낸 선물 보기",
+      "fr": "Voir les cadeaux envoyés",
+      "pt-br": "Ver presentes enviados"
+    }
+  },
   "limits": {
     "A cap is the most credits this key can use in a calendar month.": {
       "ja": "上限とは、このキーが暦月に使えるクレジットの最大数です。",
@@ -24551,18 +24483,6 @@
       "ko": "이미 실행 중인 작업은 끝까지 실행되며 다른 프로젝트도 계속 작동합니다.",
       "fr": "Les tâches en cours iront au bout, et les autres projets fonctionnent toujours.",
       "pt-br": "As tarefas em execução vão terminar, e os outros projetos ainda funcionam."
-    },
-    "Tell us about your app and when you need this.": {
-      "ja": "アプリの内容と、必要な時期を教えてください。",
-      "ko": "앱에 대한 설명과 필요한 시기를 알려 주세요.",
-      "fr": "Parlez-nous de votre application et dites-nous pour quand c’est nécessaire.",
-      "pt-br": "Conte sobre seu app e quando você precisa disso."
-    },
-    "Tell us what it's for, so we can review it.": {
-      "ja": "審査できるように、用途を教えてください。",
-      "ko": "검토할 수 있도록 용도를 알려 주세요.",
-      "fr": "Dites-nous à quoi cela servira, pour que nous puissions l’examiner.",
-      "pt-br": "Diga para que serve, para podermos analisar."
     },
     "The cap for {name} is now {credits}": {
       "ja": "{name}の上限が{credits}になりました",
@@ -25073,6 +24993,12 @@
       "ko": "{waiting}개 대기 중, 약 {count}분",
       "fr": "{waiting} en attente, environ {count} minutes",
       "pt-br": "{waiting} em espera, cerca de {count} minutos"
+    },
+    "We're adding video to our app in March, so we expect more requests.": {
+      "ja": "3月にアプリへ動画機能を追加するため、リクエストが増える見込みです。",
+      "ko": "3월에 앱에 동영상 기능을 추가할 예정이라 요청이 늘어날 것으로 예상합니다.",
+      "fr": "Nous ajoutons la vidéo à notre application en mars et prévoyons donc plus de requêtes.",
+      "pt-br": "Vamos adicionar vídeo ao nosso app em março, por isso esperamos mais requisições."
     }
   },
   "performance": {
@@ -25459,6 +25385,80 @@
       "ko": "요청의 절반은 이보다 빨랐고 절반은 느렸습니다.",
       "fr": "La moitié des requêtes ont été plus rapides, l’autre moitié plus lentes.",
       "pt-br": "Metade das requisições foi mais rápida, e metade, mais lenta."
+    }
+  },
+  "models": {
+    "Makes": {
+      "ja": "作れるもの",
+      "ko": "결과물",
+      "fr": "Résultat",
+      "pt-br": "Cria"
+    },
+    "What it does": {
+      "ja": "できること",
+      "ko": "하는 일",
+      "fr": "Ce qu’il fait",
+      "pt-br": "O que faz"
+    },
+    "What it makes": {
+      "ja": "作れるもの",
+      "ko": "만드는 것",
+      "fr": "Ce qu’il crée",
+      "pt-br": "O que ele cria"
+    },
+    "Show more models": {
+      "ja": "モデルをもっと見る",
+      "ko": "모델 더 보기",
+      "fr": "Afficher plus de modèles",
+      "pt-br": "Mostrar mais modelos"
+    },
+    "Did you mean": {
+      "ja": "お探しのモデル：",
+      "ko": "혹시 찾는 모델:",
+      "fr": "Vouliez-vous dire",
+      "pt-br": "Você quis dizer"
+    },
+    "No models match “{query}”": {
+      "ja": "「{query}」に一致するモデルはありません",
+      "ko": "“{query}”와 일치하는 모델이 없습니다",
+      "fr": "Aucun modèle ne correspond à « {query} »",
+      "pt-br": "Nenhum modelo corresponde a “{query}”"
+    },
+    "No models match “{query}” in {kind}": {
+      "ja": "{kind}に「{query}」と一致するモデルはありません",
+      "ko": "{kind}에 “{query}”와 일치하는 모델이 없습니다",
+      "fr": "Aucun modèle ne correspond à « {query} » dans {kind}",
+      "pt-br": "Nenhum modelo corresponde a “{query}” em {kind}"
+    },
+    "You can search by model ID, maker or what it makes.": {
+      "ja": "モデルID、開発元、作れるもので検索できます。",
+      "ko": "모델 ID, 만든 곳, 결과물로 검색할 수 있습니다.",
+      "fr": "Vous pouvez chercher par ID de modèle, par éditeur ou par type de résultat.",
+      "pt-br": "Você pode buscar por ID do modelo, por quem o criou ou pelo que ele cria."
+    },
+    "{shown} of {total} models": {
+      "ja": "{total}モデル中{shown}件",
+      "ko": "모델 {total}개 중 {shown}개",
+      "fr": "{shown} modèles sur {total}",
+      "pt-br": "{shown} de {total} modelos"
+    },
+    "Price": {
+      "ja": "料金",
+      "ko": "가격",
+      "fr": "Prix",
+      "pt-br": "Preço"
+    },
+    "Clear search": {
+      "ja": "検索をクリア",
+      "ko": "검색 지우기",
+      "fr": "Effacer la recherche",
+      "pt-br": "Limpar busca"
+    },
+    "Search models": {
+      "ja": "モデルを検索",
+      "ko": "모델 검색",
+      "fr": "Rechercher un modèle",
+      "pt-br": "Buscar modelos"
     }
   }
 }
