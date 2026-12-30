@@ -4,7 +4,7 @@ An independent concept by Andrew Ulloa for Runway's developer platform. Not affi
 
 ## Run locally
 
-Requires Node 24 and pnpm 12.9.1. This is a separate project from Cutroom, with its own lockfile.
+Requires Node 24 and pnpm 12.10.1. This is a separate project from Cutroom, with its own lockfile.
 
 ```sh
 cd developer-platform
