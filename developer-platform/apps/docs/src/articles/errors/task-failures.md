@@ -15,6 +15,8 @@ A failed task has the status `FAILED`, a message in `failure` and a code in `fai
 
 ## Which ones to retry
 
+In the terminal, the command prints the code after `Code:`.
+
 | Code starts with | What it means | Try again? |
 | --- | --- | --- |
 | `SAFETY` | The prompt, a file or the result was blocked | No. Change it first. |

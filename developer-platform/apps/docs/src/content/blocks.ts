@@ -5,6 +5,7 @@
 //   ::result A caption          The sample still, as the result of a call
 //   ::playground                A button that opens the playground
 //   ::browse                    Every section of the docs, with its first pages
+//   ::latest                    The newest posts from the release blog
 //   ::models                    The list of models
 //
 //   ```sh Terminal              Code in one language, with a title
@@ -22,8 +23,9 @@ import { SIDEBAR } from "@repo/shared/content/links";
 import type { Lang } from "@repo/shared/content/locales";
 import { fence, link } from "@repo/shared/content/markdown";
 import { absolute } from "@repo/shared/content/site";
-import { navLabel } from "@repo/shared/content/translate";
+import { longDate, navLabel } from "@repo/shared/content/translate";
 import { Marked, type Token, type Tokens } from "marked";
+import { POSTS, postPath } from "../releases/posts";
 import {
   type ContentPage,
   type Heading,
@@ -74,6 +76,7 @@ export type Block =
   | { kind: "states"; columns: StateColumn[] }
   | { kind: "playground" }
   | { kind: "browse" }
+  | { kind: "latest" }
   | { kind: "models" };
 
 export type Tone = "note" | "info" | "warning";
@@ -257,6 +260,7 @@ export function blocksOf({ tokens, lang }: ContentPage): Block[] {
         return { kind: "result", caption: value };
       case "playground":
       case "browse":
+      case "latest":
       case "models":
         return { kind: name };
       default:
@@ -293,6 +297,15 @@ export const sections = (lang: Lang) =>
         href: resolve(item.path, lang),
       }))
       .slice(0, 4),
+  }));
+
+/** The newest release posts, for the docs home. */
+export const latest = (lang: Lang) =>
+  POSTS.slice(0, 4).map(({ slug, title, date }) => ({
+    title,
+    href: postPath(slug),
+    date,
+    label: longDate(date, lang),
   }));
 
 /** The page as plain Markdown, with complete addresses. */
@@ -371,6 +384,10 @@ export function markdownBody({ tokens, lang }: ContentPage) {
             ({ title, pages }) =>
               `- ${title}: ${pages.map(({ label, href }) => (href ? link(label, href) : label)).join(", ")}`,
           )
+          .join("\n");
+      if (name === "latest")
+        return latest(lang)
+          .map(({ title, href, label }) => `- ${label}: ${link(title, href)}`)
           .join("\n");
       if (name) return "";
       return linked(token.raw.trim());

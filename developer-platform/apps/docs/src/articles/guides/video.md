@@ -73,3 +73,7 @@ You pay for both the draft and the finished video. Finish a Seedance draft withi
 ## If it fails
 
 Read `failureCode` on the task. `ASSET.INVALID` means that the image doesn't suit the model. A code that starts with `SAFETY` means that the prompt or image was blocked. See [Fix a failed task](/errors/task-failures) for the rest.
+
+In the terminal, the command prints this after `Code:`.
+
+If no task starts and you get a `402`, the project is out of credits. [Add credits](/console/billing), then send it again. This status is [proposed](/errors/errors#when-credits-run-out).

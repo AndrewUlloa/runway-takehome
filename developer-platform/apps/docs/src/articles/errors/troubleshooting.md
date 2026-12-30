@@ -29,6 +29,10 @@ Here the server that holds the image sent it with the type `application/octet-st
 
 The SDKs raise `BadRequestError` for this. With TypeScript or a Python type checker, you catch most of these before you run the code.
 
+## 402 Payment Required
+
+The project is out of credits, so nothing was generated. [Add credits](/console/billing), then send the request again. This status is [proposed](/errors/errors#when-credits-run-out).
+
 ## No eligible model
 
 A [Model Router](/model-routers) found no model that fits both its settings and your request. The error names the settings that ruled the models out. Turn on more models or raise the most a generation may cost.
