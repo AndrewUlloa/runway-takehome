@@ -2,6 +2,7 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
+import { OFFLINE_ID } from "@repo/shared/lib/use-online";
 import {
   CONSOLE_MODELS,
   type ConsoleModel,
@@ -273,7 +274,7 @@ function PerformancePage({
   return (
     <>
       {!online && (
-        <Notice title={t("You're offline")} tone="warning">
+        <Notice id={OFFLINE_ID} title={t("You're offline")} tone="warning">
           {t("These times stopped at {time}.", { time: clock(now) })}{" "}
           {t("They catch up when you're connected again.")}
         </Notice>

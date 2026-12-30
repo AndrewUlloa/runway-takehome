@@ -1,8 +1,24 @@
 import type { VariantProps } from "class-variance-authority";
 import { LoaderCircle } from "lucide-react";
-import type { ComponentProps } from "react";
+import { type ComponentProps, useContext } from "react";
+import {
+  DIALOG_OFFLINE_ID,
+  OFFLINE_ID,
+  OfflineDialog,
+  useOnline,
+} from "../../lib/use-online";
 import { cn } from "../../lib/utils";
 import { buttonVariants } from "./button-variants";
+
+/** Says why a button is off while there's no connection. */
+function useReason(blocked: boolean | undefined, own?: string) {
+  const online = useOnline();
+  const inDialog = useContext(OfflineDialog);
+  if (online || !blocked) return own;
+  return [own, inDialog ? DIALOG_OFFLINE_ID : OFFLINE_ID]
+    .filter(Boolean)
+    .join(" ");
+}
 
 interface Props
   extends ComponentProps<"button">,
@@ -24,6 +40,7 @@ export function Button({
   ...props
 }: Props) {
   const off = blocked || busy;
+  const reason = useReason(blocked, props["aria-describedby"]);
   return (
     <button
       aria-disabled={off || undefined}
@@ -35,6 +52,7 @@ export function Button({
       }}
       type="button"
       {...props}
+      aria-describedby={reason}
     >
       {busy && (
         <LoaderCircle
@@ -61,6 +79,7 @@ export function ButtonLink({
     /** Looks and acts disabled, but keyboard users can still reach it. */
     blocked?: boolean;
   }) {
+  const reason = useReason(blocked, props["aria-describedby"]);
   // Without an address it isn't a link, so it needs the role and a tab stop.
   const target = blocked
     ? ({ "aria-disabled": true, role: "link", tabIndex: 0 } as const)
@@ -71,6 +90,7 @@ export function ButtonLink({
       data-slot="button"
       {...props}
       {...target}
+      aria-describedby={reason}
     />
   );
 }

@@ -4,13 +4,22 @@ import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { addDays, requestsOf } from "@repo/shared/sim/console/ledger";
 import { may, viewerOf } from "@repo/shared/sim/organization";
-import { deleteRouter, type Router, routersOf } from "@repo/shared/sim/routers";
+import {
+  deleteRouter,
+  RETIRING_ROUTER,
+  type Router,
+  routersOf,
+  withRetiringModel,
+} from "@repo/shared/sim/routers";
+import type { DemoState } from "@repo/shared/sim/store";
 import { updateDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Dialog } from "@repo/shared/ui/dialog";
 import { ChevronLeft } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useOnline } from "../../playground/hooks";
+import type { Update } from "../billing/words";
+import { ExampleChooser } from "../ExampleChooser";
 import { Loading } from "../Message";
 import { Notice } from "../Notice";
 import { RoleNote } from "../RoleNote";
@@ -26,14 +35,57 @@ import { routerUse } from "./router-use";
 export const RouterPages = localized(function RouterPages() {
   const { t } = useText();
   const view = useConsole();
-  return view ? (
-    <Pages key={view.project.id} {...view} />
-  ) : (
-    <Loading label={t("Loading routers")} />
+  const query = useQuery();
+  if (!view) return <Loading label={t("Loading routers")} />;
+  const { state, project } = view;
+  const inExample = query.get("example") === "retiring";
+  return (
+    <>
+      {inExample ? (
+        <InExample key={`${project.id} example`} {...view} />
+      ) : (
+        <Pages account={state} key={project.id} update={updateDemo} {...view} />
+      )}
+      {(inExample || (state.sample && query.has("router"))) && (
+        <ExampleChooser
+          also={(next) =>
+            next === "retiring" ? { router: RETIRING_ROUTER } : undefined
+          }
+          hint={t(
+            "See how a router looks when it needs something. Your routers stay the same.",
+          )}
+          options={[
+            { value: "yours", label: t("Your routers") },
+            { value: "retiring", label: t("A model retires soon") },
+          ]}
+          value={inExample ? "retiring" : "yours"}
+        />
+      )}
+    </>
   );
 });
 
-function Pages({ state, project, keys }: Console) {
+/** Keeps what happens in the example out of the visitor's account. */
+function InExample(view: Console) {
+  const [state, setState] = useState(() =>
+    withRetiringModel(view.state, view.project.id),
+  );
+  return (
+    <Pages {...view} account={view.state} state={state} update={setState} />
+  );
+}
+
+function Pages({
+  state,
+  account,
+  update,
+  project,
+  keys,
+}: Console & {
+  /** The visitor's own account, which has the requests. */
+  account: DemoState;
+  update: Update;
+}) {
   const { t, to, count, ago, number } = useText();
   const query = useQuery();
   const now = useClock(30_000);
@@ -55,8 +107,8 @@ function Pages({ state, project, keys }: Console) {
   const routers = routersOf(state, project.id);
   const router = routers.find((one) => one.id === id);
   const requests = useMemo(
-    () => requestsOf(state, project.id, now),
-    [state, project.id, now],
+    () => requestsOf(account, project.id, now),
+    [account, project.id, now],
   );
 
   // Back on the list, focus goes to where the person came from.
@@ -94,7 +146,7 @@ function Pages({ state, project, keys }: Console) {
   const remove = () =>
     removing &&
     save(() => {
-      updateDemo((current) => deleteRouter(current, project.id, removing.id));
+      update((current) => deleteRouter(current, project.id, removing.id));
       gone.current = true;
       setOpen(false);
       setDeleted(removing);
@@ -118,6 +170,7 @@ function Pages({ state, project, keys }: Console) {
           }}
           project={project}
           routers={routers}
+          update={update}
         />
       ) : router ? (
         <RouterDetail
@@ -129,6 +182,7 @@ function Pages({ state, project, keys }: Console) {
           onDelete={() => askToDelete(router)}
           project={project}
           router={router}
+          update={update}
           use={routerUse(requests, router.id, now)}
         />
       ) : id && !deleted ? (

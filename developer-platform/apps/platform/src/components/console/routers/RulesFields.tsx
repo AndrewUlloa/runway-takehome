@@ -1,5 +1,6 @@
 import { useText } from "@repo/shared/content/text";
 import {
+  EXAMPLE_MODELS,
   MAX_DESCRIPTION_LENGTH,
   MAX_ROUTER_NAME_LENGTH,
   modelName,
@@ -9,7 +10,7 @@ import { Choices } from "@repo/shared/ui/choices";
 import { Hint, Input } from "@repo/shared/ui/field";
 import { MultiCombobox } from "@repo/shared/ui/multi-combobox";
 import { Switch } from "@repo/shared/ui/switch";
-import { X } from "lucide-react";
+import { TriangleAlert, X } from "lucide-react";
 import type { ReactNode } from "react";
 import { MAX_CAP_LENGTH } from "../settings/cap";
 import { type Draft, type Errors, LIMIT_IDS } from "./draft";
@@ -24,6 +25,7 @@ export function RulesFields({
   busy,
   autofocus,
   children,
+  retiring,
 }: {
   draft: Draft;
   onChange: (change: Partial<Draft>) => void;
@@ -31,6 +33,8 @@ export function RulesFields({
   busy: boolean;
   /** Starts in the name. */
   autofocus?: boolean;
+  /** A model that will stop working, and when. */
+  retiring?: { id: string; date: string };
   /** Goes after the name. */
   children?: ReactNode;
 }) {
@@ -102,7 +106,23 @@ export function RulesFields({
           <ul aria-label={t("Chosen models")} className="chips">
             {models.map((id) => (
               <li key={id}>
-                {modelName(id)}
+                {id === retiring?.id && (
+                  <TriangleAlert
+                    aria-hidden
+                    className="text-text-warning"
+                    size={16}
+                    strokeWidth={1.5}
+                  />
+                )}
+                <span>
+                  {modelName(id)}
+                  {id === retiring?.id && (
+                    <span className="visually-hidden">
+                      {" "}
+                      {t("Retires on {date}", { date: retiring.date })}
+                    </span>
+                  )}
+                </span>
                 <button
                   aria-disabled={busy || undefined}
                   aria-label={t("Remove {name}", { name: modelName(id) })}
@@ -138,7 +158,10 @@ export function RulesFields({
                   ],
                 })
               }
-              options={ROUTER_MODELS.map(({ id, name, makes }) => ({
+              options={[
+                ...(retiring ? EXAMPLE_MODELS : []),
+                ...ROUTER_MODELS,
+              ].map(({ id, name, makes }) => ({
                 value: id,
                 label: name,
                 detail: kinds[makes],

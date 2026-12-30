@@ -29,6 +29,7 @@ export function Notice({
   className,
   ref,
   quiet,
+  id,
 }: {
   tone: Tone;
   title: string;
@@ -39,6 +40,8 @@ export function Notice({
   ref?: Ref<HTMLElement>;
   /** For a message that comes with its page, and is read as part of it. */
   quiet?: boolean;
+  /** On its words, for what they describe. */
+  id?: string;
 }) {
   const Icon = ICONS[tone];
   return (
@@ -50,7 +53,7 @@ export function Notice({
       tabIndex={ref ? -1 : undefined}
     >
       <Icon aria-hidden size={16} strokeWidth={1.5} />
-      <div>
+      <div id={id}>
         <p
           className="font-medium"
           role={

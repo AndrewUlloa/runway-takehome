@@ -6,13 +6,17 @@ import { FIRST_PROJECT } from "./projects";
 import {
   addRouter,
   deleteRouter,
+  EXAMPLE_MODELS,
   NEW_RULES,
   pickModel,
+  RETIRING_MODEL,
+  RETIRING_ROUTER,
   routerIdError,
   routerIdFrom,
   routersOf,
   SAMPLE_ROUTERS,
   type Wanted,
+  withRetiringModel,
 } from "./routers";
 import { emptyState, loadState, STORAGE_KEY } from "./store";
 
@@ -107,4 +111,40 @@ test("a sample that was loaded earlier gets the routers", () => {
     setItem: () => undefined,
   };
   expect(routersOf(loadState(storage), FIRST_PROJECT)).toHaveLength(3);
+});
+
+test("the example of a retiring model changes one router in a copy", () => {
+  const own = loadSample(
+    { ...emptyState(), account: { project: "Storyboard app" } },
+    NOW,
+  );
+  const before = structuredClone(own);
+  const example = withRetiringModel(own, FIRST_PROJECT);
+  expect(own).toEqual(before);
+  const changed = routersOf(example, FIRST_PROJECT).filter(
+    ({ id, models }) =>
+      JSON.stringify(models) !==
+      JSON.stringify(
+        routersOf(own, FIRST_PROJECT).find((one) => one.id === id)?.models,
+      ),
+  );
+  expect(changed.map(({ id }) => id)).toEqual([RETIRING_ROUTER]);
+  expect(changed[0].models).toContain(RETIRING_MODEL.id);
+  // Someone who deleted it, or has no routers, still gets the example.
+  expect(routersOf(withRetiringModel(emptyState(), "p"), "p")).toHaveLength(1);
+});
+
+test("a made-up model is only picked when a router names it", () => {
+  const ids = EXAMPLE_MODELS.map(({ id }) => id);
+  for (const mode of ["all", "except"] as const)
+    for (const prefer of ["cost", "speed", "quality"] as const) {
+      const pick = pickModel({ ...NEW_RULES, mode, prefer }, VIDEO);
+      expect("model" in pick && ids.includes(pick.model.id)).toBe(false);
+    }
+  expect(
+    pickModel(
+      { ...NEW_RULES, mode: "only", models: [RETIRING_MODEL.id] },
+      VIDEO,
+    ),
+  ).toMatchObject({ credits: 50 });
 });

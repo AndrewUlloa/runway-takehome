@@ -1,10 +1,6 @@
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+
+export { useOnline } from "@repo/shared/lib/use-online";
 
 const TICK_MS = 200;
 
@@ -19,22 +15,6 @@ export function useNow(active: boolean) {
   }, [active]);
   return now;
 }
-
-const subscribe = (listener: () => void) => {
-  window.addEventListener("online", listener);
-  window.addEventListener("offline", listener);
-  return () => {
-    window.removeEventListener("online", listener);
-    window.removeEventListener("offline", listener);
-  };
-};
-
-export const useOnline = () =>
-  useSyncExternalStore(
-    subscribe,
-    () => navigator.onLine,
-    () => true,
-  );
 
 /** How long the demo takes to answer. */
 const ANSWER_MS = 1000;

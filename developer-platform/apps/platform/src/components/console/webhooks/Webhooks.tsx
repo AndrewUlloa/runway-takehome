@@ -1,6 +1,7 @@
 "use client";
 
 import { localized, useText } from "@repo/shared/content/text";
+import { OFFLINE_ID } from "@repo/shared/lib/use-online";
 import { cn } from "@repo/shared/lib/utils";
 import type { Environment } from "@repo/shared/sim/keys";
 import { may, viewerOf } from "@repo/shared/sim/organization";
@@ -288,8 +289,9 @@ function Pages({ example, state }: { example: Example; state: DemoState }) {
     title: string,
     body: string,
     action?: ReactNode,
+    id?: string,
   ) => (
-    <Notice action={action} key={title} title={title} tone={tone}>
+    <Notice action={action} id={id} key={title} title={title} tone={tone}>
       {body}
     </Notice>
   );
@@ -299,6 +301,8 @@ function Pages({ example, state }: { example: Example; state: DemoState }) {
       "warning",
       t("You're offline"),
       `${t("This page is from {time}.", { time: clock(loadedAt) })} ${t("You can't change webhooks until you're connected again.")}`,
+      undefined,
+      OFFLINE_ID,
     );
 
   const noticeFor = (one: Hook) => {

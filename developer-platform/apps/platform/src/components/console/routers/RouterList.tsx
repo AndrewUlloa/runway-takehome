@@ -1,5 +1,6 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { useText } from "@repo/shared/content/text";
+import { OFFLINE_ID } from "@repo/shared/lib/use-online";
 import { cn } from "@repo/shared/lib/utils";
 import type { ApiRequest } from "@repo/shared/sim/console/ledger";
 import type { Router } from "@repo/shared/sim/routers";
@@ -111,7 +112,7 @@ export function RouterList({
   return (
     <>
       {!online && (
-        <Notice title={t("You're offline")} tone="warning">
+        <Notice id={OFFLINE_ID} title={t("You're offline")} tone="warning">
           {t("This list is from {time}.", { time: clock(now) })}{" "}
           {t("You can't change routers until you're connected again.")}
         </Notice>

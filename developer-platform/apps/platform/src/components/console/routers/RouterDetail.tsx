@@ -1,13 +1,20 @@
 import { CodeBlock } from "@repo/shared/CodeBlock";
 import { useText } from "@repo/shared/content/text";
 import type { Project } from "@repo/shared/sim/projects";
-import { modelName, type Router, saveRules } from "@repo/shared/sim/routers";
-import { updateDemo } from "@repo/shared/sim/use-demo";
+import {
+  modelName,
+  REPLACEMENT_MODEL,
+  RETIRING_MODEL,
+  type Router,
+  saveRules,
+} from "@repo/shared/sim/routers";
 import { Button } from "@repo/shared/ui/button";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useOnline } from "../../playground/hooks";
+import type { Update } from "../billing/words";
 import { Notice } from "../Notice";
 import { Offline } from "../Offline";
+import { RETIRES } from "../retiring/models";
 import { Failure, useSave } from "../settings/use-save";
 import {
   type Errors,
@@ -41,6 +48,7 @@ export function RouterDetail({
   onDelete,
   note,
   allowed,
+  update,
 }: {
   router: Router;
   project: Project;
@@ -52,9 +60,10 @@ export function RouterDetail({
   /** Who can help, when the person's role can only look. */
   note: ReactNode;
   allowed: boolean;
+  update: Update;
 }) {
   const text = useText();
-  const { t, count, ago, credits, list } = text;
+  const { t, count, ago, credits, list, monthDay } = text;
   const online = useOnline();
   const [draft, setDraft] = useState(() => toDraft(router, text));
   const [errors, setErrors] = useState<Errors>({});
@@ -78,7 +87,7 @@ export function RouterDetail({
     }
     setSaved(false);
     save(() => {
-      updateDemo((state) => saveRules(state, project.id, router.id, rules));
+      update((state) => saveRules(state, project.id, router.id, rules));
       setDraft(toDraft(rules, text));
       setSaved(true);
     });
@@ -88,6 +97,13 @@ export function RouterDetail({
     setErrors({});
     clear();
     document.getElementById("router-name")?.focus();
+  };
+
+  const add = () => {
+    setDraft({ ...draft, models: [...draft.models, REPLACEMENT_MODEL.id] });
+    setErrors({});
+    // The button goes away, and the rules are saved next.
+    requestAnimationFrame(() => document.getElementById("save-rules")?.focus());
   };
 
   const { mode, models, prefer, limits, fallback, description } = router;
@@ -115,6 +131,14 @@ export function RouterDetail({
     [t("Most for audio"), most(limits.audio)],
     [t("Try the next model when one is busy"), fallback ? t("On") : t("Off")],
   ];
+
+  const retiring = mode === "only" && models.includes(RETIRING_MODEL.id);
+  const date = monthDay(RETIRES);
+  const addable =
+    allowed &&
+    draft.mode === "only" &&
+    !draft.models.includes(REPLACEMENT_MODEL.id);
+  const others = models.length - 1;
 
   const code = (
     <section aria-labelledby="use-title" className="setting">
@@ -179,6 +203,7 @@ export function RouterDetail({
               setErrors({});
               setSaved(false);
             }}
+            retiring={retiring ? { id: RETIRING_MODEL.id, date } : undefined}
           />
           {failed && (
             <Failure ref={failure} title={t("Your changes weren't saved")}>
@@ -189,6 +214,7 @@ export function RouterDetail({
             <Button
               blocked={busy || !edited || !online}
               busy={busy}
+              id="save-rules"
               size="page"
               type="submit"
               variant={edited && online ? "primary" : "secondary"}
@@ -230,15 +256,60 @@ export function RouterDetail({
           {t("Requests already sent don't change.")}
         </Notice>
       ) : (
-        fresh && (
-          <Notice
-            quiet
-            title={t("{name} is ready", { name: router.name })}
-            tone="success"
-          >
-            {t("Copy its ID into your code to start using it.")}
-          </Notice>
-        )
+        <>
+          {retiring && (
+            <Notice
+              action={
+                addable && (
+                  <Button
+                    blocked={busy}
+                    onClick={add}
+                    size="page"
+                    variant="secondary"
+                  >
+                    {t("Add {name}", { name: REPLACEMENT_MODEL.name })}
+                  </Button>
+                )
+              }
+              title={t("{model} retires on {date}", {
+                model: RETIRING_MODEL.name,
+                date,
+              })}
+              tone="warning"
+            >
+              {others === 0 ? (
+                t(
+                  "After that, its requests fail, because it has no other model.",
+                )
+              ) : (
+                <>
+                  {t("After that, this router skips it.")}{" "}
+                  {addable
+                    ? count(
+                        others,
+                        "Your other model stays, or you can add {model}, its replacement.",
+                        "Your other {count} models stay, or you can add {model}, its replacement.",
+                        { model: REPLACEMENT_MODEL.name },
+                      )
+                    : count(
+                        others,
+                        "Your other model stays.",
+                        "Your other {count} models stay.",
+                      )}
+                </>
+              )}
+            </Notice>
+          )}
+          {fresh && (
+            <Notice
+              quiet
+              title={t("{name} is ready", { name: router.name })}
+              tone="success"
+            >
+              {t("Copy its ID into your code to start using it.")}
+            </Notice>
+          )}
+        </>
       )}
       <Offline>
         {t("You can't change routers until you're connected again.")}

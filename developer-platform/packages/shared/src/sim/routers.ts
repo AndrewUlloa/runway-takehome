@@ -110,8 +110,30 @@ export const ROUTER_MODELS: readonly RouterModel[] = [
   },
 ];
 
+/** Made-up models for the example of one that retires. The prices are the ones
+ * on the page about it. */
+export const RETIRING_MODEL: RouterModel = {
+  id: "example_model_1",
+  name: "Example Model 1",
+  makes: "video",
+  price: { "720p": 10 },
+  lengths: (seconds) => seconds <= 10,
+};
+export const REPLACEMENT_MODEL: RouterModel = {
+  id: "example_model_2",
+  name: "Example Model 2",
+  makes: "video",
+  price: { "720p": 12 },
+  lengths: (seconds) => seconds <= 10,
+};
+export const EXAMPLE_MODELS: readonly RouterModel[] = [
+  RETIRING_MODEL,
+  REPLACEMENT_MODEL,
+];
+
 export const modelName = (id: string) =>
-  ROUTER_MODELS.find((model) => model.id === id)?.name ?? id;
+  [...ROUTER_MODELS, ...EXAMPLE_MODELS].find((model) => model.id === id)
+    ?.name ?? id;
 
 export type Mode = "all" | "only" | "except";
 export type Prefer = "cost" | "speed" | "quality";
@@ -192,6 +214,33 @@ export const withSampleRouters = (state: DemoState): DemoState => {
         ...own,
         ...SAMPLE_ROUTERS.filter(({ id }) => !used.has(id)),
       ],
+    },
+  };
+};
+
+export const RETIRING_ROUTER = "final-export";
+
+/** The project with a router that still allows a model that retires. */
+export const withRetiringModel = (
+  state: DemoState,
+  projectId: string,
+): DemoState => {
+  const routers = state.routers[projectId] ?? [];
+  const example = SAMPLE_ROUTERS.filter(({ id }) => id === RETIRING_ROUTER).map(
+    (router) => ({
+      ...router,
+      models: ["gen4.5", "aleph2", RETIRING_MODEL.id],
+    }),
+  );
+  const at = routers.findIndex(({ id }) => id === RETIRING_ROUTER);
+  return {
+    ...state,
+    routers: {
+      ...state.routers,
+      [projectId]:
+        at < 0
+          ? [...routers, ...example]
+          : routers.toSpliced(at, 1, ...example),
     },
   };
 };
@@ -329,9 +378,15 @@ export function pickModel(
   { mode, models, prefer, limits }: Rules,
   wanted: Wanted,
 ): Pick {
-  const fits = ROUTER_MODELS.filter(
-    ({ id }) => mode === "all" || models.includes(id) === (mode === "only"),
-  )
+  const fits = [
+    ...ROUTER_MODELS.filter(
+      ({ id }) => mode === "all" || models.includes(id) === (mode === "only"),
+    ),
+    // These aren't real, so a router has to name them.
+    ...EXAMPLE_MODELS.filter(
+      ({ id }) => mode === "only" && models.includes(id),
+    ),
+  ]
     .flatMap((model) => {
       const credits = costOf(model, wanted);
       return credits === null ? [] : [{ model, credits }];

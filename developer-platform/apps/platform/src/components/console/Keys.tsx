@@ -401,6 +401,7 @@ export function KeysPage({
       }),
     form: () => ({
       title: t("Create API key"),
+      saysOffline: true,
       pinned: expiry.choice === "date",
       actions: (
         <>

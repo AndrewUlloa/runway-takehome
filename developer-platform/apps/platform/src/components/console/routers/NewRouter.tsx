@@ -8,11 +8,11 @@ import {
   routerIdError,
   routerIdFrom,
 } from "@repo/shared/sim/routers";
-import { updateDemo } from "@repo/shared/sim/use-demo";
 import { Button } from "@repo/shared/ui/button";
 import { Input } from "@repo/shared/ui/field";
 import { type ReactNode, useState } from "react";
 import { useOnline } from "../../playground/hooks";
+import type { Update } from "../billing/words";
 import { Offline } from "../Offline";
 import { Failure, useSave } from "../settings/use-save";
 import { type Errors, focusFirst, readDraft, toDraft } from "./draft";
@@ -24,12 +24,14 @@ export function NewRouter({
   back,
   onCancel,
   onCreated,
+  update,
 }: {
   project: Project;
   routers: readonly Router[];
   back: ReactNode;
   onCancel: () => void;
   onCreated: (id: string) => void;
+  update: Update;
 }) {
   const text = useText();
   const { t } = text;
@@ -54,7 +56,7 @@ export function NewRouter({
       return;
     }
     save(() => {
-      updateDemo((state) => addRouter(state, project.id, id, rules));
+      update((state) => addRouter(state, project.id, id, rules));
       onCreated(id);
     });
   };
