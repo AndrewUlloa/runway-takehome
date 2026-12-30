@@ -1,15 +1,15 @@
 /* What the pages written in Markdown add to docs.css. */
 
-/* The list of models is wider than an article. */
+/* The list of models is a table, so it takes all the room beside the column. */
 @container page (width >= 934px) {
   .page[data-list] {
-    grid-template-columns: minmax(0, 812px) 240px;
+    grid-template-columns: minmax(0, 1fr) 240px;
   }
 }
 
 /* The docs home has no column beside it. */
 .page[data-wide] {
-  grid-template-columns: minmax(0, 1064px);
+  grid-template-columns: minmax(0, 1fr);
 }
 
 .article section > :is(ul, ol):not([class]) {
