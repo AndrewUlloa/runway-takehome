@@ -14,7 +14,6 @@ import {
 } from "@repo/shared/ui/dropdown-menu";
 import {
   ChevronRight,
-  Copy,
   Ellipsis,
   Pencil,
   Plus,

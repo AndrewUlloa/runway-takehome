@@ -152,6 +152,7 @@ export function RouterDetail({
         code={router.id}
         copyLabel={t("Copy ID")}
         copyText={t("Copy ID")}
+        language="text"
         title={t("Router ID")}
         wrap
       />
