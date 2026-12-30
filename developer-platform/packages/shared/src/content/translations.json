@@ -3720,7 +3720,6 @@
     "Logging in": {},
     "Something else": {},
     "Choose a topic so it reaches the right team.": {},
-    "Tell us what happened.": {},
     "Sent today at {time}": {},
     "We got your message": {},
     "We'll reply to {email}.": {},
@@ -3733,11 +3732,22 @@
     "Your email": {},
     "What is this about?": {},
     "Choose a topic": {},
-    "Don't paste an API key or a password. This demo doesn't send or save your message.": {},
     "What happened?": {},
     "Details we'll add": {},
     "We never add your full key or your prompt.": {},
-    "Send message": {}
+    "Send message": {},
+    "A sample message. You can't type your own in this demo, and nothing is sent or saved.": {
+      "ja": "サンプルのメッセージです。このデモではご自身のメッセージを入力できません。送信や保存もされません。",
+      "ko": "샘플 메시지입니다. 이 데모에서는 직접 입력할 수 없으며, 아무것도 전송되거나 저장되지 않습니다.",
+      "fr": "Un exemple de message. Vous ne pouvez pas écrire le vôtre dans cette démo, et rien n’est envoyé ni enregistré.",
+      "pt-br": "Uma mensagem de exemplo. Você não pode digitar a sua nesta demonstração, e nada é enviado nem salvo."
+    },
+    "This isn't working the way I expected. Can you help me find out why?": {
+      "ja": "期待どおりに動作しません。原因を調べるのを手伝っていただけますか？",
+      "ko": "예상한 대로 작동하지 않습니다. 원인을 찾도록 도와주시겠어요?",
+      "fr": "Cela ne fonctionne pas comme prévu. Pouvez-vous m’aider à comprendre pourquoi ?",
+      "pt-br": "Isso não está funcionando como eu esperava. Vocês podem me ajudar a descobrir o motivo?"
+    }
   },
   "key": {
     "We can't find this key": {},

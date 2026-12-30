@@ -258,11 +258,9 @@ ${linked("If the email doesn't arrive, [contact support].", ROUTES.support)}
     related: [ROUTES.logIn, ROUTES.resetPassword],
     langs: ["en"],
     body: (t, linked) => `
-${t("Choose a topic and say what happened. You don't need to log in. If you have an account, use its email address.")}
+${t("Choose a topic. You don't need to log in.")}
 
-${t("Don't paste an API key or a password.")}
-
-${t("This demo doesn't send or save your message.")}
+${t("The email address and the message are samples. You can't type your own in this demo, and nothing is sent or saved.")}
 
 ${linked("With an account, use [Help] in the console, which can add the details of a request.", ROUTES.help)}
 `,
