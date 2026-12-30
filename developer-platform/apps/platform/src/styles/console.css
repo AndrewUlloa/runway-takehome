@@ -69,7 +69,7 @@ html {
   width: min(100% - 2 * var(--space-gutter), var(--container-dialog));
   min-height: 100%;
   margin-inline: auto;
-  padding-block: var(--space-page-block);
+  padding-block: var(--space-gutter);
 }
 
 /* The form fills the surface. */
@@ -273,7 +273,7 @@ main:has(.auth) {
   grid-template-columns: minmax(0, 1fr);
   align-content: start;
   gap: var(--space-section-gap);
-  padding: var(--space-page-block) var(--space-gutter);
+  padding: var(--space-gutter);
 }
 
 /* An empty announcement takes no gap. It stays in the page, so screen readers
@@ -328,7 +328,7 @@ main:has(.auth) {
   display: flex;
   align-items: center;
   gap: var(--space-8);
-  margin: calc(var(--space-page-block) * -1) calc(var(--space-gutter) * -1) 0;
+  margin: calc(var(--space-gutter) * -1) calc(var(--space-gutter) * -1) 0;
   padding: var(--space-12) var(--space-gutter);
   outline-offset: -4px;
   background: var(--color-bg-success-subtle);

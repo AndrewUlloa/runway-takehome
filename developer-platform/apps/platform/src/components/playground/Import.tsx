@@ -96,7 +96,7 @@ export const Import = localized(function Import() {
 
   if (!state.imports) {
     return (
-      <div className="flex h-full items-center px-(--space-gutter) py-(--space-page-block)">
+      <div className="flex h-full items-center p-(--space-gutter)">
         <div className="empty">
           <h1 className="font-medium text-heading-5 tracking-heading">
             {t("Connect your Runway app account")}
@@ -138,7 +138,7 @@ export const Import = localized(function Import() {
   const { imports } = state;
   return (
     <div className="flex h-full flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,336px)]">
-      <div className="grid min-h-0 content-start gap-6 px-(--space-gutter) py-(--space-page-block) max-md:px-(--space-panel-padding) md:max-lg:flex-1 md:overflow-y-auto">
+      <div className="grid min-h-0 content-start gap-6 p-(--space-gutter) md:max-lg:flex-1 md:overflow-y-auto">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="grid flex-1 basis-60 gap-1">
             <h1

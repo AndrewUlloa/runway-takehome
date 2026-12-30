@@ -328,7 +328,7 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
         />
       </div>
       <div className="flex min-h-0 lg:overflow-y-auto">
-        <div className="w-full max-w-140 md:my-auto md:max-lg:max-w-none xl:ps-12 px-(--space-gutter) py-(--space-page-block) max-lg:px-(--space-panel-padding) max-lg:pt-2">
+        <div className="w-full max-w-140 md:my-auto md:max-lg:max-w-none xl:ps-12 px-(--space-gutter) py-(--space-gutter) max-lg:px-(--space-panel-padding) max-lg:pt-2">
           {body()}
         </div>
       </div>

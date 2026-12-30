@@ -8,12 +8,10 @@ export function watchHeaderPull(signal: AbortSignal) {
   // page moves, so nothing is put back when a finger lifts.
   document.addEventListener(
     "touchstart",
-    (event) => {
-      const target = event.target as Element;
-      root.toggleAttribute(
-        "data-header-pull",
-        target.closest(".site-header") !== null,
-      );
+    ({ target }) => {
+      const onHeader =
+        target instanceof Element && target.closest(".site-header") !== null;
+      root.toggleAttribute("data-header-pull", onHeader);
     },
     { passive: true, signal },
   );

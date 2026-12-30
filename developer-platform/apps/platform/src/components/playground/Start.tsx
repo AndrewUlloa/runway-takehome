@@ -45,7 +45,7 @@ export function Start() {
   ];
   return (
     <div
-      className="grid content-start gap-8 overflow-y-auto px-(--space-gutter) py-(--space-page-block) max-md:px-(--space-panel-padding) md:h-full [html[data-opening]_&]:invisible"
+      className="grid content-start gap-8 overflow-y-auto p-(--space-gutter) md:h-full [html[data-opening]_&]:invisible"
       data-start
     >
       <div className="grid gap-4 lg:flex lg:flex-wrap lg:items-end lg:justify-between">

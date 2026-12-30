@@ -18,12 +18,13 @@
   grid-template-columns: minmax(0, var(--container-prose)) 240px;
   justify-content: center;
   gap: var(--space-column-gap);
-  padding: var(--page-start) var(--space-gutter) var(--space-page-block);
+  padding: var(--page-block) var(--space-gutter);
 }
 
-/* The rounded edge above the page already takes 16 px of its space. */
+/* The page has the same padding on all four sides. The rounded edges above and
+   below it already take 16 px. */
 :root {
-  --page-start: calc(var(--space-page-block) - var(--radius-3xl));
+  --page-block: calc(var(--space-gutter) - var(--radius-3xl));
 }
 
 /* A page of one column, such as "page not found". */

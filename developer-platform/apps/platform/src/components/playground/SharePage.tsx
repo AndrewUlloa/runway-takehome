@@ -47,7 +47,7 @@ export const SharePage = localized(function SharePage({ id }: { id: string }) {
     // Only the browser knows about links made in it.
     if (!state) return null;
     return (
-      <div className="flex h-full items-center px-(--space-gutter) py-(--space-page-block)">
+      <div className="flex h-full items-center p-(--space-gutter)">
         <div className="empty">
           <h1
             className="font-medium text-heading-5 tracking-heading outline-none"
