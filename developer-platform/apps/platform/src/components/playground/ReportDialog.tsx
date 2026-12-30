@@ -16,7 +16,7 @@ import { sharePath } from "./shares";
 const REPORT = "60417";
 const CLAIM = "61302";
 /** Sample details. Nobody can type their own. */
-const REPORTER = { name: "Sam Ortiz", email: "sam@example.com" };
+const REPORTER = { name: "Ana Torres", email: "ana@example.com" };
 const CLAIMANT = {
   work: "Tank Truck, 2025",
   place: "harborfilms.example/tank-truck",
@@ -229,9 +229,13 @@ export function ReportDialog({ id, title, open, onClose }: Props) {
       pinned: true,
       actions: (
         <>
-          {!partial && (
+          {(working || failed || partial) && (
+            <Button onClick={close} size="lg" variant="secondary">
+              {partial && !working ? t("Finish later") : t("Close")}
+            </Button>
+          )}
+          {!working && !partial && (
             <Button
-              blocked={working}
               onClick={() => {
                 leave();
                 setStep("reason");
@@ -267,7 +271,7 @@ export function ReportDialog({ id, title, open, onClose }: Props) {
         <>
           <div className="grid gap-4" inert={working}>
             {formal && (
-              <dl className="amounts">
+              <dl className="amounts max-sm:border-t-0 max-sm:[&>:first-child]:pt-0">
                 {!claim && (
                   <div>
                     <dt>{t("Page")}</dt>

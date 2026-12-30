@@ -20,7 +20,7 @@ Requisições bloqueadas demais levam à suspensão. Os termos da Runway permite
 | | |
 | --- | --- |
 | Aviso | Algumas requisições foram bloqueadas. Você vê quais, e nada muda. |
-| Advertência | Continua acontecendo. Você vê o que corrigir e até quando. |
+| Advertência | Continua acontecendo. Você vê o que corrigir. |
 | Modelo restrito | Você não pode usar um modelo. Os outros continuam funcionando. |
 | Suspensão | Todas as chaves param de funcionar |
 
@@ -44,4 +44,4 @@ Com as etapas propostas, você também poderia questionar uma advertência ou um
 4. Conte o que aconteceu, o que você mudou e como vai evitar que se repita.
 
 > [!WARNING] Saiba o que significa uma recusa
-> Se a revisão for recusada, a Runway cancela o plano sem reembolso, e você perde a conta e os arquivos. Guarde cópias das suas saídas no seu próprio armazenamento.
+> Se a revisão for recusada, a Runway cancela o plano sem reembolso. Você não pode mais usar os créditos restantes e perde a conta e os arquivos. Guarde cópias das suas saídas no seu próprio armazenamento.
