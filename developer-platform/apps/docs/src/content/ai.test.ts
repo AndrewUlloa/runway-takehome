@@ -407,6 +407,26 @@ describe("translated pages", () => {
         "console",
         "security",
       ],
+      "apps/platform/src/components/console/contract/Contract.tsx": [
+        "shared",
+        "console",
+        "contract",
+      ],
+      "apps/platform/src/components/console/contract/ContractNotice.tsx": [
+        "shared",
+        "console",
+        "contract",
+      ],
+      "apps/platform/src/components/console/contract/ContractDialog.tsx": [
+        "shared",
+        "console",
+        "contract",
+      ],
+      "apps/platform/src/components/console/contract/files.ts": [
+        "shared",
+        "console",
+        "contract",
+      ],
       "packages/shared/src/sim/settings.ts": ["shared", "console"],
       "apps/platform/src/components/console/routers/RouterPages.tsx": [
         "shared",

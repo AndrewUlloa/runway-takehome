@@ -34,7 +34,7 @@ export function Popover({
   children,
   ...focus
 }: Props) {
-  const { t } = useText();
+  const { t, textLang } = useText();
   return (
     <Base.Root
       modal
@@ -53,6 +53,7 @@ export function Popover({
           sideOffset={6}
         >
           <Base.Popup
+            lang={textLang}
             className={cn(...popup, "w-80 gap-4 p-4!", sheetPopup)}
             data-slot="popover"
             {...focus}
