@@ -236,8 +236,8 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | Company login and recovery codes, all 9 examples | ENT-4 | e4ffcf5 | Pass | Pass | Pass | |
 | API status, all 6 examples and both incidents | INT-3 | e4ffcf5 | Pass | Pass | Pass | |
 | Retiring model, all 9 examples | INT-2 | f9f33ec | Pass | Pass | Pass | |
-| Policy and appeals, all 19 examples | POL | 537b6d5 | Pass | Pass | Pass | BLD-AB, note only |
-| Webhooks, all 7 examples | INT, webhooks | 537b6d5 | Fail | Fail | Fail | BLD-AA, BLD-AB |
+| Policy and appeals, all 19 examples | POL-1 to POL-3 | 537b6d5 | Pass | Pass | Pass | BLD-AB, note only |
+| Webhooks, all 7 examples | INT-1 | 537b6d5 | Fail | Fail | Fail | BLD-AA, BLD-AB |
 
 | ID | Where | Finding |
 | --- | --- | --- |
