@@ -95,6 +95,9 @@ export function Shell({
     <div
       className="shell"
       data-console={console || undefined}
+      data-footer={Boolean(footer) || undefined}
+      data-menu={hasMenu || undefined}
+      data-panel={Boolean(panel) || undefined}
       data-plain={!sidebar || undefined}
       data-rail={rail || undefined}
       data-workspace={workspace || undefined}
