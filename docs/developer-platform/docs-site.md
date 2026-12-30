@@ -68,7 +68,7 @@ Order in the right column: outline, 24, Copy for LLMs, 8, date. It stays in view
 The page sits in a surface with 16 px corners, and that surface doesn't move. Content scrolls inside it and is cut off at its edges.
 
 - **From 768:** it starts 72 from the top and leaves 12 on the right and bottom, with a 1 px border.
-- **Below 768:** it starts 56 from the top and fills the width. Only the top corners are round.
+- **Below 768:** it starts 56 from the top and leaves 8 on the left and right, with a 1 px border. At 390 the surface is 374 wide and its content is 340. Only the top corners are round until the end of the page.
 - **At the end of a page:** the bottom edge moves up and the footer sits below it.
 
 Build it with normal page scrolling, so browser bars, anchors and find in page keep working. Draw the edges in a sticky frame that ignores clicks:
@@ -90,14 +90,13 @@ Page gaps grow with the window. Use the shared variables, which hold the `clamp(
 
 | Gap | 390 | 768 | 1440 |
 | --- | --- | --- | --- |
-| Gutter | 16 | 20 | 24 |
-| Top of the page | 24 | 36 | 48 |
+| Page padding, the same on all four sides | 16 | 20 | 24 |
 | Between sections | 32 | 36 | 40 |
 | Inside a section | 12 | 14 | 16 |
 | Panel padding | 16 | 18 | 20 |
 | Page title | 32/40 | 34/42 | 36/44 |
 
-The header, side nav, footer and the 12 px around the surface stay fixed, and so does the padding inside buttons, fields and menus.
+The header, side nav, footer and the gap around the surface (12 px, or 8 px below 768) stay fixed, and so does the padding inside buttons, fields and menus.
 
 ## Navigation
 
