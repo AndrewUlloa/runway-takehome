@@ -1,0 +1,178 @@
+import { Dialog as Base } from "@base-ui/react/dialog";
+import { cva, type VariantProps } from "class-variance-authority";
+import { X } from "lucide-react";
+import { type ReactNode, useCallback, useLayoutEffect, useRef } from "react";
+import { useText } from "../../content/text";
+import { cn } from "../../lib/utils";
+import { buttonVariants } from "./button-variants";
+
+const dialogVariants = cva(
+  [
+    "fixed inset-0 z-40 m-auto flex h-fit max-h-[calc(100dvh-32px)] flex-col gap-5 rounded-modal border border-border-strong bg-bg-elevated p-5 [box-shadow:var(--shadow-lg)]",
+    "transition-[opacity,translate] duration-(--duration-base) ease-standard data-starting-style:translate-y-2 data-starting-style:opacity-0",
+    // A sheet from the bottom edge on phones.
+    "max-sm:top-auto max-sm:m-0 max-sm:max-h-[calc(100dvh-48px)] max-sm:w-full max-sm:rounded-b-none max-sm:border-x-0 max-sm:border-b-0 max-sm:p-4 max-sm:pb-[max(16px,env(safe-area-inset-bottom))]",
+    // On a short window, such as a phone on its side or 400% zoom, everything
+    // scrolls together.
+    "[@media(height<480px)]:overflow-y-auto [@media(height<480px)]:*:flex-none",
+  ],
+  {
+    variants: {
+      size: {
+        default: "sm:w-[min(var(--container-modal),100%-32px)]",
+        /** Comes in from the side, from tablets up. */
+        drawer:
+          "sm:me-2 sm:h-[calc(100dvh-16px)] sm:max-h-none sm:w-[min(var(--container-drawer),100%-32px)] sm:data-starting-style:translate-x-2 sm:data-starting-style:translate-y-0",
+        /** For a yes or no question. */
+        small:
+          "sm:w-[min(var(--container-dialog),100%-32px)] sm:rounded-2xl sm:p-6",
+      },
+    },
+    defaultVariants: { size: "default" },
+  },
+);
+
+/** One screen of a dialog. A flow swaps these inside a single open dialog. */
+export interface DialogStep extends VariantProps<typeof dialogVariants> {
+  title: string;
+  description?: ReactNode;
+  actions: ReactNode;
+  children?: ReactNode;
+  /** On phones, keeps the title and buttons in view while a long form
+   * scrolls between them. */
+  pinned?: boolean;
+}
+
+interface Props extends DialogStep {
+  open: boolean;
+  /** The close button, Escape and, unless `keepOpenOutside` is set, a press
+   * outside call this. */
+  onClose: () => void;
+  /** Use where an accidental press would lose something, such as a new key. */
+  keepOpenOutside?: boolean;
+  /** Finds the control that gets focus on close, for when the one that opened
+   * the dialog may be gone. */
+  returnTo?: () => HTMLElement | null;
+}
+
+/** Focus moves in, stays in, and returns to where it was on close. Mark a
+ * control with `data-autofocus` to start there instead of on the title. */
+export function Dialog({
+  title,
+  description,
+  size,
+  pinned,
+  open,
+  onClose,
+  keepOpenOutside = false,
+  returnTo,
+  actions,
+  children,
+}: Props) {
+  const { t } = useText();
+  const popup = useRef<HTMLDivElement>(null);
+  const shown = useRef<string>(undefined);
+
+  const start = useCallback(() => {
+    // Focus in a text field would open a phone's keyboard over the form.
+    const touch = matchMedia("(pointer: coarse)").matches;
+    return (
+      popup.current?.querySelector<HTMLElement>(
+        touch ? "button[data-autofocus]" : "[data-autofocus]",
+      ) ||
+      popup.current?.querySelector<HTMLElement>("h2") ||
+      true
+    );
+  }, []);
+
+  // A new step replaces the control that had focus.
+  useLayoutEffect(() => {
+    if (open && shown.current && shown.current !== title) {
+      const target = start();
+      if (target !== true) target.focus();
+    }
+    shown.current = open ? title : undefined;
+  }, [open, start, title]);
+
+  return (
+    <Base.Root
+      disablePointerDismissal={keepOpenOutside}
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+      open={open}
+    >
+      <Base.Portal>
+        <Base.Backdrop className="fixed inset-0 z-40 bg-bg-scrim" />
+        <Base.Popup
+          className={cn(dialogVariants({ size }), pinned && "max-sm:gap-0")}
+          data-slot="dialog"
+          finalFocus={returnTo}
+          initialFocus={start}
+          ref={popup}
+        >
+          <div
+            className={cn(
+              "grid grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1",
+              size === "small" && "sm:grid-cols-1",
+              pinned &&
+                "max-sm:-mx-4 max-sm:border-border-default max-sm:border-b max-sm:px-4 max-sm:pb-4",
+            )}
+          >
+            <Base.Title
+              className={cn(
+                "text-balance font-medium text-heading-5 tracking-heading outline-none",
+                size === "small" && "sm:text-title sm:tracking-normal",
+              )}
+              tabIndex={-1}
+            >
+              {title}
+            </Base.Title>
+            <Base.Close
+              aria-label={t("Close")}
+              className={cn(
+                buttonVariants({ size: "icon" }),
+                "-mt-0.5 -me-1.5",
+                // Its buttons already say both answers.
+                size === "small" && "sm:hidden",
+              )}
+              data-slot="button"
+            >
+              <X aria-hidden size={16} strokeWidth={1.5} />
+            </Base.Close>
+            {description && (
+              <Base.Description className="col-span-full text-text-secondary">
+                {description}
+              </Base.Description>
+            )}
+          </div>
+          {/* A step's controls must be new elements. Otherwise a press on one
+              step's button could submit the next step's form. */}
+          {children && (
+            // The negative margin leaves room for focus rings.
+            <div
+              className={cn(
+                "-m-1 grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-4 overflow-y-auto p-1",
+                pinned && "max-sm:-mx-4 max-sm:my-0 max-sm:p-4",
+              )}
+              key={`${title} content`}
+            >
+              {children}
+            </div>
+          )}
+          <div
+            className={cn(
+              "flex flex-wrap justify-end gap-2",
+              pinned
+                ? "max-sm:-mx-4 max-sm:border-border-default max-sm:border-t max-sm:px-4 max-sm:pt-4 max-sm:*:flex-1"
+                : "max-sm:flex-col-reverse max-sm:flex-nowrap",
+            )}
+            key={`${title} actions`}
+          >
+            {actions}
+          </div>
+        </Base.Popup>
+      </Base.Portal>
+    </Base.Root>
+  );
+}

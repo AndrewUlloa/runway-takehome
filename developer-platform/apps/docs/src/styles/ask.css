@@ -1,0 +1,455 @@
+/* Ask AI. How it opens, moves and scrolls follows the assistant in Andrew's
+   Tavi take-home. Its look comes from this design system. */
+
+/* The side panel pushes the page from 1200 px. The column spans the footer's
+   row too, so the panel stays in place at the end of the page. */
+.shell:has(.ask-column) {
+  grid-template-columns:
+    calc(var(--container-sidenav) + var(--gutter)) minmax(0, 1fr)
+    auto;
+}
+
+.shell:has(.ask-column) > .site-footer {
+  grid-column: 1 / 3;
+}
+
+.ask-column {
+  --ask-width: 360px;
+  position: relative;
+  /* Over the curve of the page's corners, and under the header. */
+  z-index: 12;
+  grid-row: 2 / 4;
+  grid-column: 3;
+  width: 0;
+  overflow-x: clip;
+}
+
+[data-ask-open] .ask-column {
+  width: calc(var(--ask-width) + var(--gutter));
+}
+
+.ask-panel {
+  position: sticky;
+  inset-block-start: var(--header);
+  display: flex;
+  flex-direction: column;
+  width: var(--ask-width);
+  height: calc(100dvh - var(--header) - var(--gutter));
+  overflow: hidden;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-3xl);
+  background: var(--color-bg-primary);
+}
+
+:root:not([data-ask-open]) .ask-panel {
+  visibility: hidden;
+  translate: calc(100% + var(--gutter));
+}
+
+/* Only after a press, so a panel that is already open doesn't slide in on each
+   new page. */
+[data-ask-ready] :is(.ask-column, .ask-panel) {
+  transition: 180ms cubic-bezier(0.215, 0.61, 0.355, 1);
+  transition-property: width, translate;
+}
+
+/* Hidden once it has left. On opening it shows at once, so focus can move in. */
+[data-ask-ready]:not([data-ask-open]) .ask-panel {
+  transition-property: translate, visibility;
+}
+
+/* Leaves the page the 564 px that it has at 1200. */
+@media (width >= 1440px) {
+  [data-ask-wide] .ask-column {
+    --ask-width: min(100vw - 840px, 720px);
+  }
+}
+
+@media (width < 1440px) {
+  .ask-widen {
+    display: none;
+  }
+}
+
+@media (width < 1200px) {
+  .shell:has(.ask-column) {
+    grid-template-columns: calc(var(--container-sidenav) + var(--gutter)) minmax(
+        0,
+        1fr
+      );
+  }
+
+  .shell:has(.ask-column) > .site-footer {
+    grid-column: 1 / -1;
+  }
+
+  .ask-column {
+    display: none;
+  }
+}
+
+/* The button keeps 8 px from its neighbors. The header's own gap is 24. */
+.ask-trigger {
+  display: flex;
+  margin-inline-start: calc(var(--space-8) - var(--space-24));
+}
+
+@media (width < 768px) {
+  .shell:has(.ask-column) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ask-trigger {
+    margin-inline-start: auto;
+  }
+}
+
+.ask-trigger + .menu-button {
+  margin-inline-start: calc(var(--space-8) - var(--space-24));
+}
+
+/* Over the page: a card at the side on tablets, the whole screen on phones. */
+
+.sheet-viewport[data-side="end"] {
+  padding: var(--space-12);
+}
+
+.sheet-viewport {
+  padding-block-end: var(--drawer-keyboard-inset, 0px);
+}
+
+.sheet,
+.sheet-backdrop {
+  transition: 400ms cubic-bezier(0.215, 0.61, 0.355, 1);
+  transition-property: transform, opacity;
+}
+
+.sheet-backdrop {
+  opacity: calc(1 - var(--drawer-swipe-progress, 0));
+}
+
+.sheet[data-side="end"] {
+  transform: translateX(var(--drawer-swipe-movement-x, 0px));
+}
+
+.sheet[data-side="full"] {
+  padding-block: env(safe-area-inset-top) env(safe-area-inset-bottom);
+  transform: translateY(var(--drawer-swipe-movement-y, 0px));
+}
+
+.sheet[data-side="end"]:is([data-starting-style], [data-ending-style]) {
+  transform: translateX(calc(100% + var(--space-16)));
+}
+
+.sheet[data-side="full"]:is([data-starting-style], [data-ending-style]) {
+  transform: translateY(100%);
+}
+
+.sheet-backdrop:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
+
+:is(.sheet, .sheet-backdrop)[data-swiping] {
+  transition-duration: 0ms;
+  user-select: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root[data-ask-ready] :is(.ask-column, .ask-panel) {
+    transition: none;
+  }
+
+  .sheet,
+  .sheet-backdrop {
+    transition-duration: 150ms;
+  }
+
+  .sheet[data-side]:is([data-starting-style], [data-ending-style]) {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+/* Inside the panel. The controls sit 12 px from the top and the side. */
+
+.ask-view {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ask-head {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-8);
+  padding: var(--space-12) var(--space-12) var(--space-12) var(--space-16);
+}
+
+.ask-head h2 {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  outline: none;
+  font-size: var(--text-title);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-title--line-height);
+}
+
+.ask-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.ask-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.ask-list:focus-visible {
+  outline-offset: -2px;
+}
+
+.ask-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  min-height: 100%;
+  padding: var(--space-8) var(--space-16) var(--space-16);
+}
+
+.ask-content :is(p, h3, ul) {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ask-empty {
+  display: grid;
+  gap: var(--space-16);
+  margin-block-start: auto;
+}
+
+.ask-mark {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-secondary);
+}
+
+.ask-empty h3 {
+  font-size: var(--text-title);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-title--line-height);
+}
+
+.ask-empty p {
+  margin-block-start: var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+.ask-suggestions {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--space-8);
+}
+
+.ask-turn,
+.ask-reply {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+  overflow-wrap: anywhere;
+}
+
+.ask-turn {
+  gap: var(--space-16);
+}
+
+.ask-question {
+  justify-self: end;
+  max-width: 85%;
+  padding: var(--space-8) 14px;
+  border-radius: var(--radius-3xl);
+  border-end-end-radius: var(--radius-sm);
+  background: var(--color-bg-selected);
+  white-space: pre-wrap;
+}
+
+.ask-reply code {
+  font-family: var(--font-mono);
+}
+
+.ask-reply :not(pre) > code {
+  font-size: 0.9em;
+}
+
+/* The words stay at full contrast, and only the dot pulses. */
+.ask-looking {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+.ask-looking::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: currentcolor;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ask-looking::before {
+    animation: ask-pulse 600ms ease-in-out infinite alternate;
+  }
+
+  .ask-block,
+  .ask-foot,
+  .ask-suggestions > li {
+    animation: ask-rise 400ms var(--ease-standard) backwards;
+  }
+
+  .ask-suggestions > li:nth-child(2) {
+    animation-delay: 25ms;
+  }
+
+  .ask-suggestions > li:nth-child(3) {
+    animation-delay: 50ms;
+  }
+
+  .ask-suggestions > li:nth-child(4) {
+    animation-delay: 75ms;
+  }
+}
+
+@keyframes ask-pulse {
+  to {
+    opacity: 0.3;
+  }
+}
+
+@keyframes ask-rise {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+}
+
+.ask-foot {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.ask-foot ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-16);
+}
+
+.ask-source {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: var(--size-control-m);
+}
+
+.ask-stopped {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+.ask-error {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-8);
+  padding: var(--space-10) var(--space-12) var(--space-12);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-danger-subtle);
+}
+
+.ask-error > svg {
+  margin-block-start: 3px;
+  color: var(--color-text-danger);
+}
+
+.ask-error > div {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-12);
+}
+
+.ask-jump {
+  position: absolute;
+  inset: auto 0 var(--space-12);
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.ask-jump > * {
+  pointer-events: auto;
+}
+
+/* 6 px inside a 1 px border, on every side of the round button. */
+.ask-composer {
+  position: relative;
+  display: flex;
+  flex: none;
+  align-items: end;
+  gap: var(--space-6);
+  margin: var(--space-4) var(--space-12) var(--space-12);
+  padding: var(--space-6) var(--space-6) var(--space-6) var(--space-16);
+  border: 1px solid var(--color-control-border-accessible);
+  border-radius: 23px;
+  background: var(--color-control-bg);
+}
+
+.ask-composer:has(textarea:focus-visible) {
+  outline: 2px solid var(--color-focus-solid);
+  outline-offset: 2px;
+}
+
+.ask-composer textarea {
+  flex: 1;
+  min-width: 0;
+  min-height: 32px;
+  max-height: 160px;
+  padding: 5px 0;
+  border: 0;
+  outline: none;
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  line-height: 22px;
+  resize: none;
+  field-sizing: content;
+}
+
+.ask-composer textarea::placeholder {
+  color: var(--color-text-placeholder);
+  opacity: 1;
+}
+
+/* Safari zooms in on a field with smaller text. */
+@media (width < 768px), (pointer: coarse) {
+  .ask-composer textarea {
+    font-size: 16px;
+  }
+}
