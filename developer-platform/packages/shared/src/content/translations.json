@@ -1199,6 +1199,414 @@
       "ko": "**텍스트로 장면 만들기**는 Gen-4.5로 동영상을 생성합니다. 초당 {count} 크레딧이 듭니다.",
       "fr": "**Transformer un texte en plan** génère une vidéo avec Gen-4.5, pour {count} crédits par seconde.",
       "pt-br": "**Transformar texto em tomada** gera um vídeo com o Gen-4.5, por {count} créditos por segundo."
+    },
+    "A new project lists the steps before its first API request: create a project, create an API key, add credits, then send a request.": {
+      "ja": "新しいプロジェクトには、最初のAPIリクエストまでの手順が表示されます。プロジェクトを作成し、APIキーを作成し、クレジットを追加してから、リクエストを送ります。",
+      "ko": "새 프로젝트에는 첫 API 요청까지의 단계가 표시됩니다. 프로젝트 만들기, API 키 만들기, 크레딧 추가, 요청 보내기 순서입니다.",
+      "fr": "Un nouveau projet affiche les étapes avant sa première requête API : créer un projet, créer une clé API, ajouter des crédits, puis envoyer une requête.",
+      "pt-br": "Um projeto novo lista os passos até a primeira requisição à API: criar um projeto, criar uma chave de API, adicionar créditos e enviar uma requisição."
+    },
+    "After the first request, the page shows:": {
+      "ja": "最初のリクエストの後は、次の内容が表示されます。",
+      "ko": "첫 요청 뒤에는 다음 내용이 표시됩니다.",
+      "fr": "Après la première requête, la page affiche :",
+      "pt-br": "Depois da primeira requisição, a página mostra:"
+    },
+    "Keys that expire within 14 days, and keys that expired in the last 30.": {
+      "ja": "14日以内に期限が切れるキーと、過去30日間に期限が切れたキー。",
+      "ko": "14일 안에 만료되는 키와 최근 30일 동안 만료된 키.",
+      "fr": "Les clés qui expirent dans les 14 jours et celles qui ont expiré au cours des 30 derniers.",
+      "pt-br": "As chaves que expiram em até 14 dias e as que expiraram nos últimos 30."
+    },
+    "Credits for the last 30 days, by key.": {
+      "ja": "過去30日間のキー別のクレジット。",
+      "ko": "최근 30일의 키별 크레딧.",
+      "fr": "Les crédits des 30 derniers jours, par clé.",
+      "pt-br": "Os créditos dos últimos 30 dias, por chave."
+    },
+    "The share of requests that worked in the last 24 hours, the typical time to a result, and what is running now.": {
+      "ja": "過去24時間に成功したリクエストの割合、結果までの標準的な時間、現在実行中のもの。",
+      "ko": "최근 24시간 동안 성공한 요청의 비율, 결과까지 걸리는 일반적인 시간, 지금 실행 중인 작업.",
+      "fr": "La part de requêtes réussies ces dernières 24 heures, le délai habituel jusqu’au résultat et ce qui est en cours.",
+      "pt-br": "A parcela de requisições que funcionaram nas últimas 24 horas, o tempo típico até o resultado e o que está em execução agora."
+    },
+    "A notice appears when credits will last a week or less at your current pace.": {
+      "ja": "現在のペースでクレジットの残りが1週間分以下になると、お知らせが表示されます。",
+      "ko": "현재 속도로 크레딧이 일주일치 이하로 남으면 알림이 표시됩니다.",
+      "fr": "Un avis s’affiche quand il vous reste une semaine de crédits ou moins à votre rythme actuel.",
+      "pt-br": "Um aviso aparece quando os créditos vão durar uma semana ou menos no ritmo atual."
+    },
+    "Choose Show sample activity in the account menu to fill this demo with an example account.": {
+      "ja": "アカウントメニューの「サンプルのデータを表示」を選ぶと、このデモにサンプルアカウントのデータが入ります。",
+      "ko": "계정 메뉴에서 샘플 활동 보기를 선택하면 이 데모가 예시 계정으로 채워집니다.",
+      "fr": "Choisissez Afficher une activité d’exemple dans le menu du compte pour remplir cette démo avec un compte d’exemple.",
+      "pt-br": "Escolha Mostrar atividade de exemplo no menu da conta para preencher esta demonstração com uma conta de exemplo."
+    },
+    "Credits update hourly. Refunded tasks are left out. One credit costs $0.01.": {
+      "ja": "クレジットは1時間ごとに更新されます。返却されたタスクは含まれません。1クレジットは$0.01です。",
+      "ko": "크레딧은 1시간마다 업데이트됩니다. 크레딧이 반환된 작업은 제외됩니다. 1 크레딧은 $0.01입니다.",
+      "fr": "Les crédits sont mis à jour toutes les heures. Les tâches remboursées ne sont pas comptées. Un crédit coûte 0,01 $.",
+      "pt-br": "Os créditos são atualizados a cada hora. Tarefas reembolsadas não entram na conta. Um crédito custa US$ 0,01."
+    },
+    "Filter by dates, environment, key, model or tag. The address keeps the filters, so you can share the same view.": {
+      "ja": "期間、環境、キー、モデル、タグで絞り込めます。フィルターはアドレスに残るので、同じ表示を共有できます。",
+      "ko": "날짜, 환경, 키, 모델, 태그로 필터링하세요. 필터는 주소에 저장되므로 같은 화면을 공유할 수 있습니다.",
+      "fr": "Filtrez par dates, environnement, clé, modèle ou étiquette. L’adresse conserve les filtres, vous pouvez donc partager la même vue.",
+      "pt-br": "Filtre por datas, ambiente, chave, modelo ou tag. O endereço guarda os filtros, então você pode compartilhar a mesma visão."
+    },
+    "The chart stacks each day's credits by key. View as table shows the same numbers.": {
+      "ja": "グラフは、1日ごとのクレジットをキー別に積み上げて表示します。「表で見る」でも同じ数値を確認できます。",
+      "ko": "차트는 하루 크레딧을 키별로 쌓아 보여줍니다. 표로 보기에서도 같은 숫자를 볼 수 있습니다.",
+      "fr": "Le graphique empile les crédits de chaque jour par clé. Voir sous forme de tableau affiche les mêmes chiffres.",
+      "pt-br": "O gráfico empilha os créditos de cada dia por chave. Ver como tabela mostra os mesmos números."
+    },
+    "Choose a key to see its credits by model.": {
+      "ja": "キーを選ぶと、モデル別のクレジットを確認できます。",
+      "ko": "키를 선택하면 모델별 크레딧을 볼 수 있습니다.",
+      "fr": "Choisissez une clé pour voir ses crédits par modèle.",
+      "pt-br": "Escolha uma chave para ver os créditos dela por modelo."
+    },
+    "Download CSV gives one row for each day, key, model and tag. It adds up to the total on the page.": {
+      "ja": "「CSVをダウンロード」では、日、キー、モデル、タグごとに1行が出力されます。合計はページの合計と一致します。",
+      "ko": "CSV 다운로드는 날짜, 키, 모델, 태그마다 한 행을 제공합니다. 합계는 페이지의 합계와 같습니다.",
+      "fr": "Télécharger le CSV donne une ligne par jour, clé, modèle et étiquette. La somme correspond au total de la page.",
+      "pt-br": "Baixar CSV gera uma linha para cada dia, chave, modelo e tag. A soma é igual ao total da página."
+    },
+    "A disabled key keeps its past usage. The usage in this demo is made up.": {
+      "ja": "無効にしたキーの過去の使用状況は残ります。このデモの使用状況は架空のものです。",
+      "ko": "비활성화한 키의 지난 사용량은 그대로 남습니다. 이 데모의 사용량은 가상으로 만든 것입니다.",
+      "fr": "Une clé désactivée conserve son utilisation passée. L’utilisation affichée dans cette démo est fictive.",
+      "pt-br": "Uma chave desativada mantém o uso anterior. O uso nesta demonstração é fictício."
+    },
+    "New requests appear as they arrive. Search by request ID, or filter by status, key or model.": {
+      "ja": "新しいリクエストは届いた順に表示されます。リクエストIDで検索するか、状態、キー、モデルで絞り込めます。",
+      "ko": "새 요청은 들어오는 대로 표시됩니다. 요청 ID로 검색하거나 상태, 키, 모델로 필터링하세요.",
+      "fr": "Les nouvelles requêtes s’affichent dès leur arrivée. Recherchez par ID de requête ou filtrez par statut, clé ou modèle.",
+      "pt-br": "Novas requisições aparecem assim que chegam. Busque por ID da requisição ou filtre por status, chave ou modelo."
+    },
+    "What it means": {
+      "ja": "意味",
+      "ko": "의미",
+      "fr": "Signification",
+      "pt-br": "O que significa"
+    },
+    "The model is working on it.": {
+      "ja": "モデルが処理しています。",
+      "ko": "모델이 처리하고 있습니다.",
+      "fr": "Le modèle y travaille.",
+      "pt-br": "O modelo está trabalhando nela."
+    },
+    "Shows what it costs if it finishes.": {
+      "ja": "完了した場合の料金を表示します。",
+      "ko": "완료될 때의 비용을 보여줍니다.",
+      "fr": "Affiche son coût si elle se termine.",
+      "pt-br": "Mostra quanto custa se terminar."
+    },
+    "Your account is at its limit for this model. It starts by itself.": {
+      "ja": "アカウントがこのモデルの上限に達しています。自動で開始します。",
+      "ko": "계정이 이 모델의 한도에 도달했습니다. 자동으로 시작됩니다.",
+      "fr": "Votre compte a atteint sa limite pour ce modèle. Elle démarre toute seule.",
+      "pt-br": "Sua conta está no limite para este modelo. Ela começa sozinha."
+    },
+    "The result is ready.": {
+      "ja": "結果ができています。",
+      "ko": "결과가 준비되었습니다.",
+      "fr": "Le résultat est prêt.",
+      "pt-br": "O resultado está pronto."
+    },
+    "Charged.": {
+      "ja": "請求されます。",
+      "ko": "청구됩니다.",
+      "fr": "Débités.",
+      "pt-br": "Cobrados."
+    },
+    "The model had a problem, or the account was out of credits.": {
+      "ja": "モデルに問題があったか、アカウントのクレジットがありませんでした。",
+      "ko": "모델에 문제가 있었거나 계정에 크레딧이 없었습니다.",
+      "fr": "Le modèle a rencontré un problème, ou le compte n’avait plus de crédits.",
+      "pt-br": "O modelo teve um problema ou a conta estava sem créditos."
+    },
+    "Returned, or never charged.": {
+      "ja": "返却されるか、請求されません。",
+      "ko": "반환되거나 청구되지 않습니다.",
+      "fr": "Rendus, ou jamais débités.",
+      "pt-br": "Devolvidos ou nunca cobrados."
+    },
+    "The input or the output appears to break the Usage Policy.": {
+      "ja": "入力か出力が利用ポリシーに違反している可能性があります。",
+      "ko": "입력이나 출력이 사용 정책을 위반하는 것으로 보입니다.",
+      "fr": "L’entrée ou la sortie semble enfreindre la Politique d’utilisation.",
+      "pt-br": "A entrada ou a saída parece violar a Política de Uso."
+    },
+    "Charged for a refused input. Returned for a refused output.": {
+      "ja": "入力が拒否された場合は請求され、出力が拒否された場合は返却されます。",
+      "ko": "입력이 거부되면 청구되고, 출력이 거부되면 반환됩니다.",
+      "fr": "Débités pour une entrée refusée. Rendus pour une sortie refusée.",
+      "pt-br": "Cobrados se a entrada for recusada. Devolvidos se a saída for recusada."
+    },
+    "Someone canceled it.": {
+      "ja": "誰かがキャンセルしました。",
+      "ko": "누군가 취소했습니다.",
+      "fr": "Quelqu’un l’a annulée.",
+      "pt-br": "Alguém a cancelou."
+    },
+    "Charged if the model had started.": {
+      "ja": "モデルが開始していた場合は請求されます。",
+      "ko": "모델이 이미 시작했다면 청구됩니다.",
+      "fr": "Débités si le modèle avait démarré.",
+      "pt-br": "Cobrados se o modelo já tinha começado."
+    },
+    "What you sent stays hidden until you choose Show, because it can include personal details. Inputs and outputs are kept for 30 days.": {
+      "ja": "送信した内容には個人情報が含まれる場合があるため、「表示」を選ぶまで非表示です。入力と出力は30日間保存されます。",
+      "ko": "보낸 내용에는 개인 정보가 포함될 수 있어 표시를 선택할 때까지 숨겨집니다. 입력과 출력은 30일 동안 보관됩니다.",
+      "fr": "Ce que vous avez envoyé reste masqué jusqu’à ce que vous choisissiez Afficher, car des données personnelles peuvent y figurer. Les entrées et les sorties sont conservées 30 jours.",
+      "pt-br": "O que você enviou fica oculto até você escolher Mostrar, porque pode incluir dados pessoais. Entradas e saídas são guardadas por 30 dias."
+    },
+    "The requests in this demo are made up.": {
+      "ja": "このデモのリクエストは架空のものです。",
+      "ko": "이 데모의 요청은 가상으로 만든 것입니다.",
+      "fr": "Les requêtes de cette démo sont fictives.",
+      "pt-br": "As requisições desta demonstração são fictícias."
+    },
+    "Each project has its own settings. Credits are shared.": {
+      "ja": "設定はプロジェクトごとに分かれています。クレジットは共有されます。",
+      "ko": "프로젝트마다 설정이 따로 있습니다. 크레딧은 함께 사용합니다.",
+      "fr": "Chaque projet a ses propres réglages. Les crédits sont partagés.",
+      "pt-br": "Cada projeto tem suas próprias configurações. Os créditos são compartilhados."
+    },
+    "Every project starts with Production, Staging and Development. Production can't be renamed or removed.": {
+      "ja": "どのプロジェクトにも、最初から本番、ステージング、開発の環境があります。本番の名前の変更や削除はできません。",
+      "ko": "모든 프로젝트는 프로덕션, 스테이징, 개발 환경으로 시작합니다. 프로덕션은 이름을 바꾸거나 삭제할 수 없습니다.",
+      "fr": "Chaque projet commence avec Production, Préproduction et Développement. Production ne peut être ni renommé ni supprimé.",
+      "pt-br": "Todo projeto começa com Produção, Homologação e Desenvolvimento. Produção não pode ser renomeado nem removido."
+    },
+    "Everything here is simulated, so no email is sent.": {
+      "ja": "ここにあるものはすべてシミュレーションのため、メールは送信されません。",
+      "ko": "여기의 모든 것은 시뮬레이션이므로 이메일은 전송되지 않습니다.",
+      "fr": "Tout est simulé ici, aucun e-mail n’est donc envoyé.",
+      "pt-br": "Tudo aqui é simulado, então nenhum e-mail é enviado."
+    },
+    "Log in the same way you signed up: with Google, Apple, or an email address and password.": {
+      "ja": "登録時と同じ方法でログインしてください。Google、Apple、またはメールアドレスとパスワードを使えます。",
+      "ko": "가입할 때와 같은 방법으로 로그인하세요. Google, Apple 또는 이메일 주소와 비밀번호를 사용할 수 있습니다.",
+      "fr": "Connectez-vous comme lors de votre inscription : avec Google, Apple, ou une adresse e-mail et un mot de passe.",
+      "pt-br": "Entre do mesmo jeito que criou a conta: com Google, Apple ou e-mail e senha."
+    },
+    "After an email about a login from a new device, you can confirm that it was you or change your password.": {
+      "ja": "新しい端末からのログインを知らせるメールが届いたら、本人であることを確認するか、パスワードを変更できます。",
+      "ko": "새 기기 로그인 알림 이메일을 받으면 본인임을 확인하거나 비밀번호를 바꿀 수 있습니다.",
+      "fr": "Après un e-mail signalant une connexion depuis un nouvel appareil, vous pouvez confirmer que c’était vous ou modifier votre mot de passe.",
+      "pt-br": "Depois de um e-mail sobre um login em um dispositivo novo, você pode confirmar que foi você ou trocar sua senha."
+    },
+    "Enter your email address. If it has an account, you get a link.": {
+      "ja": "メールアドレスを入力します。アカウントがある場合は、リンクが届きます。",
+      "ko": "이메일 주소를 입력하세요. 계정이 있으면 링크가 전송됩니다.",
+      "fr": "Saisissez votre adresse e-mail. Si un compte existe, vous recevez un lien.",
+      "pt-br": "Digite seu e-mail. Se houver uma conta, você recebe um link."
+    },
+    "Open the link. It works once, for 1 hour.": {
+      "ja": "リンクを開きます。1時間以内に1回だけ使えます。",
+      "ko": "링크를 여세요. 1시간 안에 한 번만 사용할 수 있습니다.",
+      "fr": "Ouvrez le lien. Il fonctionne une seule fois, pendant 1 heure.",
+      "pt-br": "Abra o link. Ele funciona uma vez, por 1 hora."
+    },
+    "Choose a password with at least 12 characters.": {
+      "ja": "12文字以上のパスワードを設定します。",
+      "ko": "12자 이상의 비밀번호를 정하세요.",
+      "fr": "Choisissez un mot de passe d’au moins 12 caractères.",
+      "pt-br": "Escolha uma senha com pelo menos 12 caracteres."
+    },
+    "Saving it logs you out on every other device. Your API keys still work.": {
+      "ja": "保存すると、他のすべての端末からログアウトされます。APIキーは引き続き使えます。",
+      "ko": "저장하면 다른 모든 기기에서 로그아웃됩니다. API 키는 계속 작동합니다.",
+      "fr": "L’enregistrer vous déconnecte de tous vos autres appareils. Vos clés API fonctionnent toujours.",
+      "pt-br": "Ao salvar, você sai da conta em todos os outros dispositivos. Suas chaves de API ainda funcionam."
+    },
+    "This demo sends no email and never accepts a real password.": {
+      "ja": "このデモはメールを送信せず、本物のパスワードも受け付けません。",
+      "ko": "이 데모는 이메일을 보내지 않으며 실제 비밀번호도 받지 않습니다.",
+      "fr": "Cette démo n’envoie aucun e-mail et n’accepte jamais de vrai mot de passe.",
+      "pt-br": "Esta demonstração não envia e-mails e nunca aceita uma senha real."
+    },
+    "Choose a topic. You don't need to log in.": {
+      "ja": "トピックを選んでください。ログインは必要ありません。",
+      "ko": "주제를 선택하세요. 로그인할 필요가 없습니다.",
+      "fr": "Choisissez un sujet. Vous n’avez pas besoin de vous connecter.",
+      "pt-br": "Escolha um assunto. Você não precisa entrar na conta."
+    },
+    "The email address and the message are samples. You can't type your own in this demo, and nothing is sent or saved.": {
+      "ja": "メールアドレスとメッセージはサンプルです。このデモではご自身のものを入力できません。送信や保存もされません。",
+      "ko": "이메일 주소와 메시지는 샘플입니다. 이 데모에서는 직접 입력할 수 없으며, 아무것도 전송되거나 저장되지 않습니다.",
+      "fr": "L’adresse e-mail et le message sont des exemples. Vous ne pouvez pas saisir les vôtres dans cette démo, et rien n’est envoyé ni enregistré.",
+      "pt-br": "O e-mail e a mensagem são exemplos. Você não pode digitar os seus nesta demonstração, e nada é enviado nem salvo."
+    },
+    "Choose a topic and say what happened.": {
+      "ja": "トピックを選び、何が起きたかを書いてください。",
+      "ko": "주제를 선택하고 어떤 일이 있었는지 알려주세요.",
+      "fr": "Choisissez un sujet et expliquez ce qui s’est passé.",
+      "pt-br": "Escolha um assunto e conte o que aconteceu."
+    },
+    "When you open Help from a failed request, its ID, failure code, key name and time are added. Your full key and your prompt never are.": {
+      "ja": "失敗したリクエストからヘルプを開くと、ID、エラーコード、キーの名前、時刻が追加されます。キー全体とプロンプトが追加されることはありません。",
+      "ko": "실패한 요청에서 도움말을 열면 ID, 실패 코드, 키 이름, 시간이 추가됩니다. 전체 키와 프롬프트는 절대 추가되지 않습니다.",
+      "fr": "Quand vous ouvrez l’aide depuis une requête en échec, son ID, son code d’échec, le nom de la clé et l’heure sont ajoutés. Votre clé complète et votre prompt ne le sont jamais.",
+      "pt-br": "Quando você abre a Ajuda a partir de uma requisição com falha, o ID, o código da falha, o nome da chave e o horário são incluídos. Sua chave completa e seu prompt nunca são."
+    },
+    "This demo doesn't send or save your message.": {
+      "ja": "このデモでは、メッセージは送信も保存もされません。",
+      "ko": "이 데모는 메시지를 보내거나 저장하지 않습니다.",
+      "fr": "Cette démo n’envoie pas et n’enregistre pas votre message.",
+      "pt-br": "Esta demonstração não envia nem salva sua mensagem."
+    },
+    "See [usage] and [requests].": {
+      "ja": "[使用状況]と[リクエスト]をご覧ください。",
+      "ko": "[사용량]과 [요청]을 확인하세요.",
+      "fr": "Consultez l’[utilisation] et les [requêtes].",
+      "pt-br": "Veja [uso] e [requisições]."
+    },
+    "To see single calls, open [requests].": {
+      "ja": "個々のリクエストを見るには、[リクエスト]を開いてください。",
+      "ko": "개별 호출을 보려면 [요청]을 여세요.",
+      "fr": "Pour voir chaque appel, ouvrez les [requêtes].",
+      "pt-br": "Para ver chamadas individuais, abra [requisições]."
+    },
+    "See [usage] for totals.": {
+      "ja": "合計は[使用状況]をご覧ください。",
+      "ko": "합계는 [사용량]에서 확인하세요.",
+      "fr": "Consultez l’[utilisation] pour les totaux.",
+      "pt-br": "Veja os totais em [uso]."
+    },
+    "Create a key in [API keys].": {
+      "ja": "[APIキー]でキーを作成できます。",
+      "ko": "[API 키]에서 키를 만드세요.",
+      "fr": "Créez une clé dans [Clés API].",
+      "pt-br": "Crie uma chave em [Chaves de API]."
+    },
+    "Forgot your password? [Reset it]. New here? [Create your account].": {
+      "ja": "パスワードをお忘れの場合は、[再設定]してください。初めての方は、[アカウントを作成]してください。",
+      "ko": "비밀번호를 잊으셨나요? [재설정하세요]. 처음이신가요? [계정을 만드세요].",
+      "fr": "Mot de passe oublié ? [Réinitialisez-le]. Vous débutez ? [Créez votre compte].",
+      "pt-br": "Esqueceu a senha? [Redefina]. É novo aqui? [Crie sua conta]."
+    },
+    "If the email doesn't arrive, [contact support].": {
+      "ja": "メールが届かない場合は、[サポートへ連絡]してください。",
+      "ko": "이메일이 오지 않으면 [지원팀에 문의하세요].",
+      "fr": "Si l’e-mail n’arrive pas, [contactez le support].",
+      "pt-br": "Se o e-mail não chegar, [fale com o suporte]."
+    },
+    "With an account, use [Help] in the console, which can add the details of a request.": {
+      "ja": "アカウントをお持ちの場合は、コンソールの[ヘルプ]を使うと、リクエストの詳細を追加できます。",
+      "ko": "계정이 있으면 콘솔의 [도움말]을 사용하세요. 요청의 세부 정보를 추가할 수 있습니다.",
+      "fr": "Si vous avez un compte, utilisez l’[Aide] de la console, qui peut ajouter les détails d’une requête.",
+      "pt-br": "Se você tem uma conta, use a [Ajuda] no console, que pode incluir os detalhes de uma requisição."
+    },
+    "Find a failed request in [requests].": {
+      "ja": "失敗したリクエストは[リクエスト]で探せます。",
+      "ko": "실패한 요청은 [요청]에서 찾을 수 있습니다.",
+      "fr": "Retrouvez une requête en échec dans les [requêtes].",
+      "pt-br": "Encontre uma requisição com falha em [requisições]."
+    },
+    "Project home": {
+      "ja": "プロジェクトホーム",
+      "ko": "프로젝트 홈",
+      "fr": "Accueil du projet",
+      "pt-br": "Início do projeto"
+    },
+    "What a project needs next, what it used in the last 30 days, and how well its requests are doing.": {
+      "ja": "プロジェクトで次に必要なこと、過去30日間の使用量、リクエストの状況を確認できます。",
+      "ko": "프로젝트에 다음으로 필요한 것, 최근 30일 사용량, 요청 상태를 보여줍니다.",
+      "fr": "Ce dont un projet a besoin ensuite, ce qu’il a utilisé ces 30 derniers jours et l’état de ses requêtes.",
+      "pt-br": "O que falta em um projeto, o que ele usou nos últimos 30 dias e como estão as requisições."
+    },
+    "A project's setup steps, credits and request health.": {
+      "ja": "プロジェクトの準備手順、クレジット、リクエストの状況。",
+      "ko": "프로젝트의 준비 단계, 크레딧, 요청 상태.",
+      "fr": "Les étapes de préparation, les crédits et l’état des requêtes d’un projet.",
+      "pt-br": "Os passos iniciais, os créditos e a situação das requisições de um projeto."
+    },
+    "Credits by day, API key, model and tag, as a chart, a table or a CSV file.": {
+      "ja": "日、APIキー、モデル、タグ別のクレジットを、グラフ、表、CSVファイルで確認できます。",
+      "ko": "날짜, API 키, 모델, 태그별 크레딧을 차트, 표, CSV 파일로 보여줍니다.",
+      "fr": "Les crédits par jour, clé API, modèle et étiquette, sous forme de graphique, de tableau ou de fichier CSV.",
+      "pt-br": "Créditos por dia, chave de API, modelo e tag, em gráfico, tabela ou arquivo CSV."
+    },
+    "See which keys, models and tags used your credits.": {
+      "ja": "どのキー、モデル、タグがクレジットを使ったかを確認できます。",
+      "ko": "어떤 키, 모델, 태그가 크레딧을 사용했는지 확인하세요.",
+      "fr": "Voyez quels modèles, clés et étiquettes ont utilisé vos crédits.",
+      "pt-br": "Veja quais chaves, modelos e tags usaram seus créditos."
+    },
+    "Every request from the last 30 days, with its status, time, cost and what to do when it fails.": {
+      "ja": "過去30日間のすべてのリクエストについて、状態、時間、料金、失敗したときの対処法を確認できます。",
+      "ko": "최근 30일의 모든 요청을 상태, 시간, 비용, 실패했을 때 할 일과 함께 보여줍니다.",
+      "fr": "Toutes les requêtes des 30 derniers jours, avec leur statut, leur durée, leur coût et que faire en cas d’échec.",
+      "pt-br": "Todas as requisições dos últimos 30 dias, com status, tempo, custo e o que fazer quando uma falha."
+    },
+    "Find a request, and see why it failed and what it cost.": {
+      "ja": "リクエストを探し、失敗の理由と料金を確認できます。",
+      "ko": "요청을 찾아 실패한 이유와 비용을 확인하세요.",
+      "fr": "Retrouvez une requête, la raison de son échec et son coût.",
+      "pt-br": "Encontre uma requisição e veja por que ela falhou e quanto custou."
+    },
+    "Set a monthly cap, manage environments, rename or archive.": {
+      "ja": "月間上限の設定、環境の管理、名前の変更、アーカイブができます。",
+      "ko": "월 한도를 설정하고, 환경을 관리하고, 이름을 바꾸거나 보관하세요.",
+      "fr": "Fixez un plafond mensuel, gérez les environnements, renommez ou archivez.",
+      "pt-br": "Defina um limite mensal, gerencie ambientes, renomeie ou arquive."
+    },
+    "A sample project's cap, environments and name.": {
+      "ja": "サンプルプロジェクトの上限、環境、名前。",
+      "ko": "샘플 프로젝트의 한도, 환경, 이름.",
+      "fr": "Le plafond, les environnements et le nom d’un projet d’exemple.",
+      "pt-br": "O limite, os ambientes e o nome de um projeto de exemplo."
+    },
+    "Log in with Google, Apple or your email address and password.": {
+      "ja": "Google、Apple、またはメールアドレスとパスワードでログインします。",
+      "ko": "Google, Apple 또는 이메일 주소와 비밀번호로 로그인하세요.",
+      "fr": "Connectez-vous avec Google, Apple, ou votre adresse e-mail et votre mot de passe.",
+      "pt-br": "Entre com Google, Apple ou seu e-mail e senha."
+    },
+    "Log in to the sample account for this demo.": {
+      "ja": "このデモのサンプルアカウントにログインします。",
+      "ko": "이 데모의 샘플 계정에 로그인하세요.",
+      "fr": "Connectez-vous au compte d’exemple de cette démo.",
+      "pt-br": "Entre na conta de exemplo desta demonstração."
+    },
+    "Get a link by email, then choose a new password.": {
+      "ja": "メールでリンクを受け取り、新しいパスワードを設定します。",
+      "ko": "이메일로 링크를 받은 뒤 새 비밀번호를 정하세요.",
+      "fr": "Recevez un lien par e-mail, puis choisissez un nouveau mot de passe.",
+      "pt-br": "Receba um link por e-mail e escolha uma nova senha."
+    },
+    "Go through a sample password reset. No email is sent.": {
+      "ja": "サンプルのパスワード再設定を試せます。メールは送信されません。",
+      "ko": "샘플 비밀번호 재설정을 체험해 보세요. 이메일은 전송되지 않습니다.",
+      "fr": "Parcourez un exemple de réinitialisation de mot de passe. Aucun e-mail n’est envoyé.",
+      "pt-br": "Veja um exemplo de redefinição de senha. Nenhum e-mail é enviado."
+    },
+    "Write to support without logging in.": {
+      "ja": "ログインせずにサポートへ連絡できます。",
+      "ko": "로그인하지 않고 지원팀에 문의하세요.",
+      "fr": "Écrivez au support sans vous connecter.",
+      "pt-br": "Escreva para o suporte sem entrar na conta."
+    },
+    "A sample support form for people who can't log in.": {
+      "ja": "ログインできない方のための、サンプルのお問い合わせフォーム。",
+      "ko": "로그인할 수 없는 사람을 위한 샘플 문의 양식.",
+      "fr": "Un formulaire de support d’exemple pour les personnes qui ne peuvent pas se connecter.",
+      "pt-br": "Um formulário de suporte de exemplo para quem não consegue entrar na conta."
+    },
+    "Send support a message from the console, with the details of a failed request.": {
+      "ja": "失敗したリクエストの詳細を添えて、コンソールからサポートにメッセージを送れます。",
+      "ko": "실패한 요청의 세부 정보와 함께 콘솔에서 지원팀에 메시지를 보내세요.",
+      "fr": "Envoyez un message au support depuis la console, avec les détails d’une requête en échec.",
+      "pt-br": "Envie uma mensagem ao suporte pelo console, com os detalhes de uma requisição com falha."
+    },
+    "Write to support, or look up an error.": {
+      "ja": "サポートに連絡するか、エラーを調べられます。",
+      "ko": "지원팀에 문의하거나 오류를 찾아보세요.",
+      "fr": "Écrivez au support ou recherchez une erreur.",
+      "pt-br": "Escreva para o suporte ou consulte um erro."
     }
   },
   "controls": {
@@ -1697,24 +2105,59 @@
       "pt-br": "Status"
     },
     "Running": {
-      "ja": "実行",
-      "ko": "실행",
-      "fr": "Exécution",
-      "pt-br": "Execução"
+      "ja": "実行中",
+      "ko": "실행 중",
+      "fr": "En cours",
+      "pt-br": "Em execução"
     },
     "Queued": {
-      "ja": "待機",
-      "ko": "대기",
-      "fr": "Attente",
+      "ja": "待機中",
+      "ko": "대기 중",
+      "fr": "En attente",
       "pt-br": "Na fila"
     },
-    "See usage": {},
-    "{name} expires in {count} day": {},
-    "{name} expires in {count} days": {},
-    "It may belong to another project, or the link may be incomplete.": {},
-    "Sent": {},
-    "Today, {time}": {},
-    "Details": {},
+    "See usage": {
+      "ja": "使用状況を見る",
+      "ko": "사용량 보기",
+      "fr": "Voir l’utilisation",
+      "pt-br": "Ver o uso"
+    },
+    "{name} expires in {count} day": {
+      "ja": "{name}はあと{count}日で期限切れになります",
+      "ko": "{name} 키가 {count}일 뒤 만료됩니다",
+      "fr": "{name} expire dans {count} jour",
+      "pt-br": "{name} expira em {count} dia"
+    },
+    "{name} expires in {count} days": {
+      "ja": "{name}はあと{count}日で期限切れになります",
+      "ko": "{name} 키가 {count}일 뒤 만료됩니다",
+      "fr": "{name} expire dans {count} jours",
+      "pt-br": "{name} expira em {count} dias"
+    },
+    "It may belong to another project, or the link may be incomplete.": {
+      "ja": "別のプロジェクトのものか、リンクが途中で切れている可能性があります。",
+      "ko": "다른 프로젝트에 속하거나 링크가 잘렸을 수 있습니다.",
+      "fr": "L’élément appartient peut-être à un autre projet, ou le lien est incomplet.",
+      "pt-br": "O item pode ser de outro projeto, ou o link pode estar incompleto."
+    },
+    "Sent": {
+      "ja": "送信",
+      "ko": "보낸 시간",
+      "fr": "Envoi",
+      "pt-br": "Envio"
+    },
+    "Today, {time}": {
+      "ja": "今日 {time}",
+      "ko": "오늘 {time}",
+      "fr": "Aujourd’hui, {time}",
+      "pt-br": "Hoje, {time}"
+    },
+    "Details": {
+      "ja": "詳細",
+      "ko": "세부 정보",
+      "fr": "Détails",
+      "pt-br": "Detalhes"
+    },
     "Continue with Apple": {
       "ja": "Appleで続ける",
       "ko": "Apple로 계속하기",
@@ -1895,11 +2338,36 @@
       "fr": "Contacter le support",
       "pt-br": "Falar com o suporte"
     },
-    "Back to log in": {},
-    "Sending…": {},
-    "Saving…": {},
-    "Go to console": {},
-    "None": {},
+    "Back to log in": {
+      "ja": "ログインに戻る",
+      "ko": "로그인으로 돌아가기",
+      "fr": "Retour à la connexion",
+      "pt-br": "Voltar ao login"
+    },
+    "Sending…": {
+      "ja": "送信しています…",
+      "ko": "보내는 중…",
+      "fr": "Envoi…",
+      "pt-br": "Enviando…"
+    },
+    "Saving…": {
+      "ja": "保存しています…",
+      "ko": "저장 중…",
+      "fr": "Enregistrement…",
+      "pt-br": "Salvando…"
+    },
+    "Go to console": {
+      "ja": "コンソールへ",
+      "ko": "콘솔로 이동",
+      "fr": "Aller à la console",
+      "pt-br": "Ir para o console"
+    },
+    "None": {
+      "ja": "なし",
+      "ko": "없음",
+      "fr": "Aucun",
+      "pt-br": "Nenhum"
+    },
     "Used {time}": {
       "ja": "使用：{time}",
       "ko": "{time} 사용",
@@ -1912,9 +2380,24 @@
       "fr": "Jamais utilisée",
       "pt-br": "Nunca usada"
     },
-    "Name saved": {},
-    "Save name": {},
-    "Rename": {},
+    "Name saved": {
+      "ja": "名前を保存しました",
+      "ko": "이름이 저장되었습니다",
+      "fr": "Nom enregistré",
+      "pt-br": "Nome salvo"
+    },
+    "Save name": {
+      "ja": "名前を保存",
+      "ko": "이름 저장",
+      "fr": "Enregistrer le nom",
+      "pt-br": "Salvar nome"
+    },
+    "Rename": {
+      "ja": "名前を変更",
+      "ko": "이름 변경",
+      "fr": "Renommer",
+      "pt-br": "Renomear"
+    },
     "Project settings": {
       "ja": "プロジェクト設定",
       "ko": "프로젝트 설정",
@@ -1933,15 +2416,30 @@
       "fr": "Saisissez un nom pour ce projet.",
       "pt-br": "Digite um nome para este projeto."
     },
-    "Today": {},
+    "Today": {
+      "ja": "今日",
+      "ko": "오늘",
+      "fr": "Aujourd’hui",
+      "pt-br": "Hoje"
+    },
     "All": {
       "ja": "All",
       "ko": "All",
       "fr": "All",
       "pt-br": "All"
     },
-    "Failed": {},
-    "Run again": {},
+    "Failed": {
+      "ja": "失敗",
+      "ko": "실패",
+      "fr": "Échec",
+      "pt-br": "Falhou"
+    },
+    "Run again": {
+      "ja": "もう一度実行",
+      "ko": "다시 실행",
+      "fr": "Relancer",
+      "pt-br": "Executar de novo"
+    },
     "{count} seconds, 720p": {
       "ja": "{count}秒、720p",
       "ko": "{count}초, 720p",
@@ -1960,12 +2458,17 @@
     "More for: {title}": {},
     "Sample result, shown as a still. No model ran.": {},
     "Already have an account?": {
-      "ja": "アカウントをお持ちですか？",
-      "ko": "이미 계정이 있으신가요?",
-      "fr": "Vous avez déjà un compte ?",
+      "ja": "すでにアカウントをお持ちですか？",
+      "ko": "이미 계정이 있나요?",
+      "fr": "Vous avez déjà un compte ?",
       "pt-br": "Já tem uma conta?"
     },
-    "Use a different email": {},
+    "Use a different email": {
+      "ja": "別のメールアドレスを使う",
+      "ko": "다른 이메일 사용",
+      "fr": "Utiliser un autre e-mail",
+      "pt-br": "Usar outro e-mail"
+    },
     "Table": {
       "ja": "表",
       "ko": "표",
@@ -1973,10 +2476,10 @@
       "pt-br": "Tabela"
     },
     "Sign up": {
-      "ja": "登録",
+      "ja": "新規登録",
       "ko": "가입하기",
       "fr": "S’inscrire",
-      "pt-br": "Cadastrar-se"
+      "pt-br": "Criar conta"
     },
     "{count} seconds": {
       "ja": "{count}秒",
@@ -2006,13 +2509,13 @@
       "ja": "その他",
       "ko": "기타",
       "fr": "Autre chose",
-      "pt-br": "Outra coisa"
+      "pt-br": "Outro assunto"
     },
     "Canceled": {
       "ja": "キャンセル済み",
       "ko": "취소됨",
-      "fr": "Annulé",
-      "pt-br": "Cancelado"
+      "fr": "Annulée",
+      "pt-br": "Cancelada"
     },
     "You can do this when you're connected again.": {
       "ja": "接続が戻ると、この操作ができます。",
@@ -2020,20 +2523,60 @@
       "fr": "Vous pourrez le faire une fois la connexion rétablie.",
       "pt-br": "Você poderá fazer isso quando a conexão voltar."
     },
-    "No requests yet.": {},
-    "Copy ID": {},
+    "No requests yet.": {
+      "ja": "リクエストはまだありません。",
+      "ko": "아직 요청이 없습니다.",
+      "fr": "Aucune requête pour l’instant.",
+      "pt-br": "Nenhuma requisição ainda."
+    },
+    "Copy ID": {
+      "ja": "IDをコピー",
+      "ko": "ID 복사",
+      "fr": "Copier l’ID",
+      "pt-br": "Copiar ID"
+    },
     "Model Routers": {
       "ja": "Model Routers",
       "ko": "Model Routers",
       "fr": "Model Routers",
       "pt-br": "Model Routers"
     },
-    "{count} second": {},
-    "This list is from {time}.": {},
-    "Undo": {},
-    "Enter a whole number of credits, such as {example}.": {},
-    "{name}, ending {last4}": {},
-    "{name} is ready": {},
+    "{count} second": {
+      "ja": "{count}秒",
+      "ko": "{count}초",
+      "fr": "{count} seconde",
+      "pt-br": "{count} segundo"
+    },
+    "This list is from {time}.": {
+      "ja": "この一覧は{time}時点のものです。",
+      "ko": "이 목록은 {time} 기준입니다.",
+      "fr": "Cette liste date de {time}.",
+      "pt-br": "Esta lista é das {time}."
+    },
+    "Undo": {
+      "ja": "元に戻す",
+      "ko": "실행 취소",
+      "fr": "Annuler la modification",
+      "pt-br": "Desfazer"
+    },
+    "Enter a whole number of credits, such as {example}.": {
+      "ja": "{example}のように、クレジット数を整数で入力してください。",
+      "ko": "{example}처럼 크레딧 수를 정수로 입력하세요.",
+      "fr": "Saisissez un nombre entier de crédits, par exemple {example}.",
+      "pt-br": "Digite um número inteiro de créditos, como {example}."
+    },
+    "{name}, ending {last4}": {
+      "ja": "{name}、末尾{last4}",
+      "ko": "{name}, 끝자리 {last4}",
+      "fr": "{name}, se terminant par {last4}",
+      "pt-br": "{name}, com final {last4}"
+    },
+    "{name} is ready": {
+      "ja": "{name}の準備ができました",
+      "ko": "{name} 환경이 준비되었습니다",
+      "fr": "{name} est prêt",
+      "pt-br": "{name} está pronto"
+    },
     "Audio": {
       "ja": "音声",
       "ko": "오디오",
@@ -2847,8 +3390,18 @@
       "fr": "{name} est prête. C’est la seule fois où vous verrez la clé complète.",
       "pt-br": "{name} está pronta. Esta é a única vez que você verá a chave completa."
     },
-    "No keys match these filters": {},
-    "No keys use {environment}.": {}
+    "No keys match these filters": {
+      "ja": "このフィルターに一致するキーはありません",
+      "ko": "이 필터와 일치하는 키가 없습니다",
+      "fr": "Aucune clé ne correspond à ces filtres",
+      "pt-br": "Nenhuma chave corresponde a estes filtros"
+    },
+    "No keys use {environment}.": {
+      "ja": "{environment}のキーはありません。",
+      "ko": "{environment} 환경의 키가 없습니다.",
+      "fr": "Aucune clé n’utilise l’environnement {environment}.",
+      "pt-br": "Nenhuma chave usa {environment}."
+    }
   },
   "playground": {
     "A sample address, filled in for you. You can't type your own in this demo.": {
@@ -3387,7 +3940,7 @@
     },
     "This project's monthly cap doesn't leave enough credits.": {
       "ja": "このプロジェクトの月間上限では、残りのクレジットが足りません。",
-      "ko": "이 프로젝트의 월간 한도에 남은 크레딧이 부족합니다.",
+      "ko": "이 프로젝트의 월 한도에 남은 크레딧이 부족합니다.",
       "fr": "Le plafond mensuel de ce projet ne laisse pas assez de crédits.",
       "pt-br": "O limite mensal deste projeto não deixa créditos suficientes."
     },
@@ -3862,266 +4415,1542 @@
     }
   },
   "console": {
-    "You're out of credits": {},
-    "New requests fail with a 402 error.": {},
-    "Requests work again as soon as you add credits.": {},
-    "See failed requests": {},
-    "Credits added. Requests work again": {},
-    "You have {credits}.": {},
-    "Any request that failed with a 402 error needs to be sent again.": {},
-    "Less than a day of credits left": {},
-    "Together, your projects use about {count} a day.": {},
-    "Requests will fail when they run out.": {},
-    "{count} running task will finish.": {},
-    "{count} running tasks will finish.": {},
-    "You have {credits}, about {count} day for all your projects.": {},
-    "You have {credits}, about {count} days for all your projects.": {},
-    "About {count} day of credits left": {},
-    "About {count} days of credits left": {},
-    "All keys": {},
-    "No keys match “{query}”.": {},
-    "Search keys": {},
-    "All environments": {},
-    "Show sample activity": {},
-    "Credits by day, {dates}.": {},
-    "{credits} in total.": {},
-    "The busiest day was {day}, with {credits}.": {},
-    "No projects match “{query}”. Check the spelling, or create it.": {},
-    "Projects": {},
-    "Search projects": {},
-    "Project, {name}": {},
-    "Creating…": {},
-    "Each project has its own keys, usage and settings.": {},
-    "Credits are shared.": {},
-    "The project wasn't created": {},
-    "The connection dropped.": {},
-    "The name is still here, so you can try again.": {},
-    "Clear search": {},
-    "Enter a project name.": {},
-    "You already have a project with this name. Try another.": {},
-    "Open the quickstart": {},
-    "Credits, last 30 days": {},
-    "last 30 days": {},
-    "Other keys": {},
-    "Filters": {},
-    "All models": {},
-    "Tag": {},
-    "Clear filters": {},
-    "{count} key": {},
-    "{count} keys": {},
-    "Archived": {},
-    "Enter a name.": {},
-    "This project already has an environment with this name.": {},
-    "Raise the cap, or wait for it to reset on {date}.": {},
-    "{project} is archived": {},
-    "Its keys are off for good.": {}
+    "You're out of credits": {
+      "ja": "クレジットがなくなりました",
+      "ko": "크레딧을 모두 사용했습니다",
+      "fr": "Vous n’avez plus de crédits",
+      "pt-br": "Seus créditos acabaram"
+    },
+    "New requests fail with a 402 error.": {
+      "ja": "新しいリクエストは402エラーで失敗します。",
+      "ko": "새 요청은 402 오류로 실패합니다.",
+      "fr": "Les nouvelles requêtes échouent avec une erreur 402.",
+      "pt-br": "Novas requisições falham com um erro 402."
+    },
+    "Requests work again as soon as you add credits.": {
+      "ja": "クレジットを追加すると、すぐにリクエストが使えるようになります。",
+      "ko": "크레딧을 추가하면 요청이 바로 다시 작동합니다.",
+      "fr": "Les requêtes fonctionnent à nouveau dès que vous ajoutez des crédits.",
+      "pt-br": "As requisições voltam a funcionar assim que você adiciona créditos."
+    },
+    "See failed requests": {
+      "ja": "失敗したリクエストを見る",
+      "ko": "실패한 요청 보기",
+      "fr": "Voir les requêtes en échec",
+      "pt-br": "Ver requisições com falha"
+    },
+    "Credits added. Requests work again": {
+      "ja": "クレジットを追加しました。リクエストを再び使えます",
+      "ko": "크레딧이 추가되었습니다. 요청이 다시 작동합니다",
+      "fr": "Crédits ajoutés. Les requêtes fonctionnent à nouveau",
+      "pt-br": "Créditos adicionados. As requisições voltaram a funcionar"
+    },
+    "You have {credits}.": {
+      "ja": "{credits}があります。",
+      "ko": "{credits}이 있습니다.",
+      "fr": "Vous avez {credits}.",
+      "pt-br": "Você tem {credits}."
+    },
+    "Any request that failed with a 402 error needs to be sent again.": {
+      "ja": "402エラーで失敗したリクエストは、送り直す必要があります。",
+      "ko": "402 오류로 실패한 요청은 다시 보내야 합니다.",
+      "fr": "Les requêtes qui ont échoué avec une erreur 402 doivent être renvoyées.",
+      "pt-br": "As requisições que falharam com um erro 402 precisam ser enviadas de novo."
+    },
+    "Less than a day of credits left": {
+      "ja": "クレジットの残りは1日分未満です",
+      "ko": "크레딧이 하루치도 남지 않았습니다",
+      "fr": "Il reste moins d’un jour de crédits",
+      "pt-br": "Resta menos de um dia de créditos"
+    },
+    "Together, your projects use about {count} a day.": {
+      "ja": "全プロジェクトの合計で、1日に約{count}クレジットを使っています。",
+      "ko": "모든 프로젝트를 합쳐 하루에 약 {count} 크레딧을 사용합니다.",
+      "fr": "Ensemble, vos projets utilisent environ {count} crédits par jour.",
+      "pt-br": "Juntos, seus projetos usam cerca de {count} créditos por dia."
+    },
+    "Requests will fail when they run out.": {
+      "ja": "クレジットがなくなると、リクエストは失敗します。",
+      "ko": "크레딧이 떨어지면 요청이 실패합니다.",
+      "fr": "Les requêtes échoueront quand ils seront épuisés.",
+      "pt-br": "As requisições vão falhar quando eles acabarem."
+    },
+    "{count} running task will finish.": {
+      "ja": "実行中の{count}件のタスクは最後まで完了します。",
+      "ko": "실행 중인 작업 {count}개는 끝까지 완료됩니다.",
+      "fr": "{count} tâche en cours se terminera.",
+      "pt-br": "{count} tarefa em execução vai terminar."
+    },
+    "{count} running tasks will finish.": {
+      "ja": "実行中の{count}件のタスクは最後まで完了します。",
+      "ko": "실행 중인 작업 {count}개는 끝까지 완료됩니다.",
+      "fr": "{count} tâches en cours se termineront.",
+      "pt-br": "{count} tarefas em execução vão terminar."
+    },
+    "You have {credits}, about {count} day for all your projects.": {
+      "ja": "{credits}があります。全プロジェクトで約{count}日分です。",
+      "ko": "{credits}이 있습니다. 모든 프로젝트를 합쳐 약 {count}일치입니다.",
+      "fr": "Vous avez {credits}, soit environ {count} jour pour tous vos projets.",
+      "pt-br": "Você tem {credits}, cerca de {count} dia para todos os seus projetos."
+    },
+    "You have {credits}, about {count} days for all your projects.": {
+      "ja": "{credits}があります。全プロジェクトで約{count}日分です。",
+      "ko": "{credits}이 있습니다. 모든 프로젝트를 합쳐 약 {count}일치입니다.",
+      "fr": "Vous avez {credits}, soit environ {count} jours pour tous vos projets.",
+      "pt-br": "Você tem {credits}, cerca de {count} dias para todos os seus projetos."
+    },
+    "About {count} day of credits left": {
+      "ja": "クレジットの残りは約{count}日分です",
+      "ko": "크레딧이 약 {count}일치 남았습니다",
+      "fr": "Il reste environ {count} jour de crédits",
+      "pt-br": "Resta cerca de {count} dia de créditos"
+    },
+    "About {count} days of credits left": {
+      "ja": "クレジットの残りは約{count}日分です",
+      "ko": "크레딧이 약 {count}일치 남았습니다",
+      "fr": "Il reste environ {count} jours de crédits",
+      "pt-br": "Restam cerca de {count} dias de créditos"
+    },
+    "All keys": {
+      "ja": "すべてのキー",
+      "ko": "모든 키",
+      "fr": "Toutes les clés",
+      "pt-br": "Todas as chaves"
+    },
+    "No keys match “{query}”.": {
+      "ja": "「{query}」に一致するキーはありません。",
+      "ko": "“{query}”와 일치하는 키가 없습니다.",
+      "fr": "Aucune clé ne correspond à « {query} ».",
+      "pt-br": "Nenhuma chave corresponde a “{query}”."
+    },
+    "Search keys": {
+      "ja": "キーを検索",
+      "ko": "키 검색",
+      "fr": "Rechercher une clé",
+      "pt-br": "Buscar chaves"
+    },
+    "All environments": {
+      "ja": "すべての環境",
+      "ko": "모든 환경",
+      "fr": "Tous les environnements",
+      "pt-br": "Todos os ambientes"
+    },
+    "Show sample activity": {
+      "ja": "サンプルのデータを表示",
+      "ko": "샘플 활동 보기",
+      "fr": "Afficher une activité d’exemple",
+      "pt-br": "Mostrar atividade de exemplo"
+    },
+    "Credits by day, {dates}.": {
+      "ja": "日別のクレジット、{dates}。",
+      "ko": "일별 크레딧, {dates}.",
+      "fr": "Crédits par jour, {dates}.",
+      "pt-br": "Créditos por dia, {dates}."
+    },
+    "{credits} in total.": {
+      "ja": "合計{credits}。",
+      "ko": "총 {credits}.",
+      "fr": "{credits} au total.",
+      "pt-br": "{credits} no total."
+    },
+    "The busiest day was {day}, with {credits}.": {
+      "ja": "最も多かったのは{day}で、{credits}でした。",
+      "ko": "가장 많이 사용한 날은 {day}이며 {credits}입니다.",
+      "fr": "Le jour le plus chargé est le {day}, avec {credits}.",
+      "pt-br": "O dia de maior uso foi {day}, com {credits}."
+    },
+    "No projects match “{query}”. Check the spelling, or create it.": {
+      "ja": "「{query}」に一致するプロジェクトはありません。表記を確認するか、新しく作成してください。",
+      "ko": "“{query}”와 일치하는 프로젝트가 없습니다. 철자를 확인하거나 새로 만드세요.",
+      "fr": "Aucun projet ne correspond à « {query} ». Vérifiez l’orthographe ou créez-le.",
+      "pt-br": "Nenhum projeto corresponde a “{query}”. Confira a grafia ou crie o projeto."
+    },
+    "Projects": {
+      "ja": "プロジェクト",
+      "ko": "프로젝트",
+      "fr": "Projets",
+      "pt-br": "Projetos"
+    },
+    "Search projects": {
+      "ja": "プロジェクトを検索",
+      "ko": "프로젝트 검색",
+      "fr": "Rechercher un projet",
+      "pt-br": "Buscar projetos"
+    },
+    "Project, {name}": {
+      "ja": "プロジェクト、{name}",
+      "ko": "프로젝트, {name}",
+      "fr": "Projet, {name}",
+      "pt-br": "Projeto, {name}"
+    },
+    "Creating…": {
+      "ja": "作成しています…",
+      "ko": "만드는 중…",
+      "fr": "Création…",
+      "pt-br": "Criando…"
+    },
+    "Each project has its own keys, usage and settings.": {
+      "ja": "キー、使用状況、設定はプロジェクトごとに分かれています。",
+      "ko": "프로젝트마다 키, 사용량, 설정이 따로 있습니다.",
+      "fr": "Chaque projet a ses propres clés, son utilisation et ses réglages.",
+      "pt-br": "Cada projeto tem suas próprias chaves, uso e configurações."
+    },
+    "Credits are shared.": {
+      "ja": "クレジットは共有されます。",
+      "ko": "크레딧은 함께 사용합니다.",
+      "fr": "Les crédits sont partagés.",
+      "pt-br": "Os créditos são compartilhados."
+    },
+    "The project wasn't created": {
+      "ja": "プロジェクトを作成できませんでした",
+      "ko": "프로젝트가 만들어지지 않았습니다",
+      "fr": "Le projet n’a pas été créé",
+      "pt-br": "O projeto não foi criado"
+    },
+    "The connection dropped.": {
+      "ja": "接続が切れました。",
+      "ko": "연결이 끊어졌습니다.",
+      "fr": "La connexion a été interrompue.",
+      "pt-br": "A conexão caiu."
+    },
+    "The name is still here, so you can try again.": {
+      "ja": "名前は残っているので、もう一度試せます。",
+      "ko": "이름은 그대로 있으니 다시 시도할 수 있습니다.",
+      "fr": "Le nom est conservé, vous pouvez réessayer.",
+      "pt-br": "O nome continua aqui, então você pode tentar de novo."
+    },
+    "Clear search": {
+      "ja": "検索をクリア",
+      "ko": "검색 지우기",
+      "fr": "Effacer la recherche",
+      "pt-br": "Limpar busca"
+    },
+    "Enter a project name.": {
+      "ja": "プロジェクト名を入力してください。",
+      "ko": "프로젝트 이름을 입력하세요.",
+      "fr": "Saisissez un nom de projet.",
+      "pt-br": "Digite um nome de projeto."
+    },
+    "You already have a project with this name. Try another.": {
+      "ja": "この名前のプロジェクトはすでにあります。別の名前にしてください。",
+      "ko": "같은 이름의 프로젝트가 이미 있습니다. 다른 이름을 사용하세요.",
+      "fr": "Vous avez déjà un projet portant ce nom. Essayez-en un autre.",
+      "pt-br": "Você já tem um projeto com este nome. Tente outro."
+    },
+    "Open the quickstart": {
+      "ja": "クイックスタートを開く",
+      "ko": "빠른 시작 열기",
+      "fr": "Ouvrir le guide de démarrage",
+      "pt-br": "Abrir o guia rápido"
+    },
+    "Credits, last 30 days": {
+      "ja": "クレジット、過去30日間",
+      "ko": "크레딧, 최근 30일",
+      "fr": "Crédits, 30 derniers jours",
+      "pt-br": "Créditos, últimos 30 dias"
+    },
+    "last 30 days": {
+      "ja": "過去30日間",
+      "ko": "최근 30일",
+      "fr": "30 derniers jours",
+      "pt-br": "últimos 30 dias"
+    },
+    "Other keys": {
+      "ja": "その他のキー",
+      "ko": "기타 키",
+      "fr": "Autres clés",
+      "pt-br": "Outras chaves"
+    },
+    "Filters": {
+      "ja": "フィルター",
+      "ko": "필터",
+      "fr": "Filtres",
+      "pt-br": "Filtros"
+    },
+    "All models": {
+      "ja": "すべてのモデル",
+      "ko": "모든 모델",
+      "fr": "Tous les modèles",
+      "pt-br": "Todos os modelos"
+    },
+    "Tag": {
+      "ja": "タグ",
+      "ko": "태그",
+      "fr": "Étiquette",
+      "pt-br": "Tag"
+    },
+    "Clear filters": {
+      "ja": "フィルターをクリア",
+      "ko": "필터 지우기",
+      "fr": "Effacer les filtres",
+      "pt-br": "Limpar filtros"
+    },
+    "{count} key": {
+      "ja": "{count}個のキー",
+      "ko": "키 {count}개",
+      "fr": "{count} clé",
+      "pt-br": "{count} chave"
+    },
+    "{count} keys": {
+      "ja": "{count}個のキー",
+      "ko": "키 {count}개",
+      "fr": "{count} clés",
+      "pt-br": "{count} chaves"
+    },
+    "Archived": {
+      "ja": "アーカイブ済み",
+      "ko": "보관됨",
+      "fr": "Archivé",
+      "pt-br": "Arquivado"
+    },
+    "Enter a name.": {
+      "ja": "名前を入力してください。",
+      "ko": "이름을 입력하세요.",
+      "fr": "Saisissez un nom.",
+      "pt-br": "Digite um nome."
+    },
+    "This project already has an environment with this name.": {
+      "ja": "このプロジェクトには、同じ名前の環境がすでにあります。",
+      "ko": "이 프로젝트에 같은 이름의 환경이 이미 있습니다.",
+      "fr": "Ce projet a déjà un environnement portant ce nom.",
+      "pt-br": "Este projeto já tem um ambiente com este nome."
+    },
+    "Raise the cap, or wait for it to reset on {date}.": {
+      "ja": "上限を引き上げるか、{date}のリセットをお待ちください。",
+      "ko": "한도를 올리거나 {date}에 초기화될 때까지 기다리세요.",
+      "fr": "Augmentez le plafond ou attendez sa réinitialisation le {date}.",
+      "pt-br": "Aumente o limite ou espere ele ser renovado em {date}."
+    },
+    "{project} is archived": {
+      "ja": "{project}はアーカイブ済みです",
+      "ko": "{project} 프로젝트가 보관되어 있습니다",
+      "fr": "{project} est archivé",
+      "pt-br": "{project} está arquivado"
+    },
+    "Its keys are off for good.": {
+      "ja": "キーは完全に無効になっています。",
+      "ko": "키는 영구적으로 비활성화되었습니다.",
+      "fr": "Ses clés sont désactivées définitivement.",
+      "pt-br": "As chaves dele foram desativadas de vez."
+    }
   },
   "home": {
-    "Loading your project": {},
-    "Open playground": {},
-    "It updates when you're connected again.": {},
-    "Your new project is ready. It has no keys yet.": {},
-    "Last request {time}.": {},
-    "Get set up": {},
-    "Create a key for this project": {},
-    "Keys from other projects count against those projects.": {},
-    "A new key keeps this app's usage apart.": {},
-    "Send your first request": {},
-    "Its usage and speed show up here.": {},
-    "One step left before your first API request.": {},
-    "Two steps left before your first API request.": {},
-    "Three steps left before your first API request.": {},
-    ", done": {},
-    "Create a project": {},
-    "{name} is ready.": {},
-    "Your app sends it with every request. Creating one is free.": {},
-    "{name} works. We checked it at {time}.": {},
-    "You need at least $10 in credits before you can use the API.": {},
-    "Copy a request from the quickstart, or build one in the playground.": {},
-    "Open quickstart": {},
-    "View key": {},
-    "{name} expired {time}": {},
-    "Requests that use it fail.": {},
-    "Nothing has used it since.": {},
-    "Its last request was {time}.": {},
-    "Replace it before {date} to avoid downtime.": {},
-    "Nothing has used it yet.": {},
-    "Needs attention": {},
-    "Updated at {time}": {},
-    "Successful, last 24 hours": {},
-    "No requests finished": {},
-    "{failed} of {count} failed, {unpaid} with a 402": {},
-    "Typical time to result": {},
-    "No results yet": {},
-    "Running now": {},
-    "Up to {count} at once for each model": {},
-    "Credits left": {},
-    "{count} key.": {},
-    "{count} keys.": {},
-    "{count} of {all} requests failed": {},
-    "The only request worked": {},
-    "All {count} requests worked": {},
-    "Enough for about {count} day": {},
-    "Enough for about {count} days": {},
-    "{count} second long": {},
-    "{count} seconds long": {},
-    "This page is from {time}.": {}
+    "Loading your project": {
+      "ja": "プロジェクトを読み込んでいます",
+      "ko": "프로젝트를 불러오는 중",
+      "fr": "Chargement de votre projet",
+      "pt-br": "Carregando seu projeto"
+    },
+    "Open playground": {
+      "ja": "プレイグラウンドを開く",
+      "ko": "플레이그라운드 열기",
+      "fr": "Ouvrir le playground",
+      "pt-br": "Abrir o playground"
+    },
+    "It updates when you're connected again.": {
+      "ja": "接続が戻ると更新されます。",
+      "ko": "다시 연결되면 업데이트됩니다.",
+      "fr": "Elle se mettra à jour quand vous serez reconnecté.",
+      "pt-br": "Ela será atualizada quando você se reconectar."
+    },
+    "Your new project is ready. It has no keys yet.": {
+      "ja": "新しいプロジェクトができました。キーはまだありません。",
+      "ko": "새 프로젝트가 준비되었습니다. 아직 키가 없습니다.",
+      "fr": "Votre nouveau projet est prêt. Il n’a pas encore de clé.",
+      "pt-br": "Seu novo projeto está pronto. Ele ainda não tem chaves."
+    },
+    "Last request {time}.": {
+      "ja": "最後のリクエスト：{time}。",
+      "ko": "마지막 요청: {time}.",
+      "fr": "Dernière requête {time}.",
+      "pt-br": "Última requisição {time}."
+    },
+    "Get set up": {
+      "ja": "準備する",
+      "ko": "시작 준비하기",
+      "fr": "Tout préparer",
+      "pt-br": "Prepare tudo"
+    },
+    "Create a key for this project": {
+      "ja": "このプロジェクトのキーを作成",
+      "ko": "이 프로젝트의 키 만들기",
+      "fr": "Créer une clé pour ce projet",
+      "pt-br": "Criar uma chave para este projeto"
+    },
+    "Keys from other projects count against those projects.": {
+      "ja": "他のプロジェクトのキーの使用分は、そのプロジェクトに計上されます。",
+      "ko": "다른 프로젝트의 키는 해당 프로젝트의 사용량으로 집계됩니다.",
+      "fr": "L’utilisation des clés d’autres projets est comptée dans ces projets.",
+      "pt-br": "O uso das chaves de outros projetos conta para aqueles projetos."
+    },
+    "A new key keeps this app's usage apart.": {
+      "ja": "新しいキーを使うと、このアプリの使用状況を分けて管理できます。",
+      "ko": "새 키를 사용하면 이 앱의 사용량을 따로 관리할 수 있습니다.",
+      "fr": "Une nouvelle clé permet de suivre à part l’utilisation de cette application.",
+      "pt-br": "Uma chave nova mantém separado o uso deste app."
+    },
+    "Send your first request": {
+      "ja": "最初のリクエストを送る",
+      "ko": "첫 요청 보내기",
+      "fr": "Envoyer votre première requête",
+      "pt-br": "Envie sua primeira requisição"
+    },
+    "Its usage and speed show up here.": {
+      "ja": "使用状況と速度がここに表示されます。",
+      "ko": "사용량과 속도가 여기에 표시됩니다.",
+      "fr": "Son utilisation et sa vitesse s’affichent ici.",
+      "pt-br": "O uso e a velocidade dela aparecem aqui."
+    },
+    "One step left before your first API request.": {
+      "ja": "最初のAPIリクエストまで、あと1ステップです。",
+      "ko": "첫 API 요청까지 한 단계 남았습니다.",
+      "fr": "Encore une étape avant votre première requête API.",
+      "pt-br": "Falta um passo para sua primeira requisição à API."
+    },
+    "Two steps left before your first API request.": {
+      "ja": "最初のAPIリクエストまで、あと2ステップです。",
+      "ko": "첫 API 요청까지 두 단계 남았습니다.",
+      "fr": "Encore deux étapes avant votre première requête API.",
+      "pt-br": "Faltam dois passos para sua primeira requisição à API."
+    },
+    "Three steps left before your first API request.": {
+      "ja": "最初のAPIリクエストまで、あと3ステップです。",
+      "ko": "첫 API 요청까지 세 단계 남았습니다.",
+      "fr": "Encore trois étapes avant votre première requête API.",
+      "pt-br": "Faltam três passos para sua primeira requisição à API."
+    },
+    ", done": {
+      "ja": "、完了",
+      "ko": ", 완료",
+      "fr": ", terminé",
+      "pt-br": ", concluído"
+    },
+    "Create a project": {
+      "ja": "プロジェクトを作成",
+      "ko": "프로젝트 만들기",
+      "fr": "Créer un projet",
+      "pt-br": "Criar um projeto"
+    },
+    "{name} is ready.": {
+      "ja": "{name}の準備ができました。",
+      "ko": "{name} 준비가 끝났습니다.",
+      "fr": "{name} est prêt.",
+      "pt-br": "{name} está pronto."
+    },
+    "Your app sends it with every request. Creating one is free.": {
+      "ja": "アプリはリクエストのたびにキーを送ります。作成は無料です。",
+      "ko": "앱은 모든 요청에 키를 함께 보냅니다. 만드는 것은 무료입니다.",
+      "fr": "Votre application l’envoie avec chaque requête. La création est gratuite.",
+      "pt-br": "Seu app a envia em cada requisição. Criar uma é grátis."
+    },
+    "{name} works. We checked it at {time}.": {
+      "ja": "{name}は正常に動作しています。確認時刻：{time}。",
+      "ko": "{name} 키가 작동합니다. {time}에 확인했습니다.",
+      "fr": "{name} fonctionne. Vérification faite à {time}.",
+      "pt-br": "{name} funciona. Verificamos às {time}."
+    },
+    "You need at least $10 in credits before you can use the API.": {
+      "ja": "APIを使うには、$10以上のクレジットが必要です。",
+      "ko": "API를 사용하려면 최소 $10의 크레딧이 필요합니다.",
+      "fr": "Il vous faut au moins 10 $ de crédits pour utiliser l’API.",
+      "pt-br": "Você precisa de pelo menos US$ 10 em créditos para usar a API."
+    },
+    "Copy a request from the quickstart, or build one in the playground.": {
+      "ja": "クイックスタートからリクエストをコピーするか、プレイグラウンドで作成してください。",
+      "ko": "빠른 시작에서 요청을 복사하거나 플레이그라운드에서 만드세요.",
+      "fr": "Copiez une requête du guide de démarrage ou créez-en une dans le playground.",
+      "pt-br": "Copie uma requisição do guia rápido ou monte uma no playground."
+    },
+    "Open quickstart": {
+      "ja": "クイックスタートを開く",
+      "ko": "빠른 시작 열기",
+      "fr": "Ouvrir le guide de démarrage",
+      "pt-br": "Abrir o guia rápido"
+    },
+    "View key": {
+      "ja": "キーを見る",
+      "ko": "키 보기",
+      "fr": "Voir la clé",
+      "pt-br": "Ver chave"
+    },
+    "{name} expired {time}": {
+      "ja": "{name}は{time}に期限切れになりました",
+      "ko": "{name} 키가 {time} 만료되었습니다",
+      "fr": "{name} a expiré {time}",
+      "pt-br": "{name} expirou {time}"
+    },
+    "Requests that use it fail.": {
+      "ja": "このキーを使うリクエストは失敗します。",
+      "ko": "이 키를 사용하는 요청은 실패합니다.",
+      "fr": "Les requêtes qui l’utilisent échouent.",
+      "pt-br": "As requisições que a usam falham."
+    },
+    "Nothing has used it since.": {
+      "ja": "その後は使われていません。",
+      "ko": "그 이후로는 사용되지 않았습니다.",
+      "fr": "Elle n’a pas été utilisée depuis.",
+      "pt-br": "Ela não foi usada desde então."
+    },
+    "Its last request was {time}.": {
+      "ja": "最後のリクエストは{time}です。",
+      "ko": "마지막 요청은 {time}입니다.",
+      "fr": "Sa dernière requête a eu lieu {time}.",
+      "pt-br": "A última requisição dela foi {time}."
+    },
+    "Replace it before {date} to avoid downtime.": {
+      "ja": "停止を避けるには、{date}より前に新しいキーに替えてください。",
+      "ko": "중단을 막으려면 {date} 전에 교체하세요.",
+      "fr": "Remplacez-la avant le {date} pour éviter une interruption.",
+      "pt-br": "Troque-a antes de {date} para evitar interrupções."
+    },
+    "Nothing has used it yet.": {
+      "ja": "まだ使われていません。",
+      "ko": "아직 사용된 적이 없습니다.",
+      "fr": "Elle n’a pas encore été utilisée.",
+      "pt-br": "Ela ainda não foi usada."
+    },
+    "Needs attention": {
+      "ja": "確認が必要です",
+      "ko": "확인 필요",
+      "fr": "À vérifier",
+      "pt-br": "Requer atenção"
+    },
+    "Updated at {time}": {
+      "ja": "更新：{time}",
+      "ko": "{time} 업데이트됨",
+      "fr": "Mis à jour à {time}",
+      "pt-br": "Atualizado às {time}"
+    },
+    "Successful, last 24 hours": {
+      "ja": "成功、過去24時間",
+      "ko": "성공, 최근 24시간",
+      "fr": "Réussies, dernières 24 heures",
+      "pt-br": "Bem-sucedidas, últimas 24 horas"
+    },
+    "No requests finished": {
+      "ja": "完了したリクエストはありません",
+      "ko": "완료된 요청이 없습니다",
+      "fr": "Aucune requête terminée",
+      "pt-br": "Nenhuma requisição concluída"
+    },
+    "{failed} of {count} failed, {unpaid} with a 402": {
+      "ja": "{count}件中{failed}件が失敗、うち{unpaid}件は402エラー",
+      "ko": "{count}건 중 {failed}건 실패, 그중 {unpaid}건은 402 오류",
+      "fr": "{failed} échecs sur {count}, dont {unpaid} avec une erreur 402",
+      "pt-br": "{failed} de {count} falharam, {unpaid} com erro 402"
+    },
+    "Typical time to result": {
+      "ja": "結果までの標準的な時間",
+      "ko": "결과까지 걸리는 일반적인 시간",
+      "fr": "Délai habituel jusqu’au résultat",
+      "pt-br": "Tempo típico até o resultado"
+    },
+    "No results yet": {
+      "ja": "結果はまだありません",
+      "ko": "아직 결과가 없습니다",
+      "fr": "Aucun résultat pour l’instant",
+      "pt-br": "Nenhum resultado ainda"
+    },
+    "Running now": {
+      "ja": "現在実行中",
+      "ko": "지금 실행 중",
+      "fr": "En cours",
+      "pt-br": "Em execução agora"
+    },
+    "Up to {count} at once for each model": {
+      "ja": "モデルごとに同時に{count}件まで",
+      "ko": "모델마다 동시에 최대 {count}개",
+      "fr": "Jusqu’à {count} à la fois par modèle",
+      "pt-br": "Até {count} de uma vez por modelo"
+    },
+    "Credits left": {
+      "ja": "残りのクレジット",
+      "ko": "남은 크레딧",
+      "fr": "Crédits restants",
+      "pt-br": "Créditos restantes"
+    },
+    "{count} key.": {
+      "ja": "{count}個のキー。",
+      "ko": "키 {count}개.",
+      "fr": "{count} clé.",
+      "pt-br": "{count} chave."
+    },
+    "{count} keys.": {
+      "ja": "{count}個のキー。",
+      "ko": "키 {count}개.",
+      "fr": "{count} clés.",
+      "pt-br": "{count} chaves."
+    },
+    "{count} of {all} requests failed": {
+      "ja": "{all}件中{count}件のリクエストが失敗",
+      "ko": "요청 {all}건 중 {count}건 실패",
+      "fr": "{count} requêtes sur {all} ont échoué",
+      "pt-br": "{count} de {all} requisições falharam"
+    },
+    "The only request worked": {
+      "ja": "唯一のリクエストは成功しました",
+      "ko": "요청 1건이 성공했습니다",
+      "fr": "La seule requête a réussi",
+      "pt-br": "A única requisição funcionou"
+    },
+    "All {count} requests worked": {
+      "ja": "{count}件のリクエストすべてが成功しました",
+      "ko": "요청 {count}건이 모두 성공했습니다",
+      "fr": "Les {count} requêtes ont réussi",
+      "pt-br": "Todas as {count} requisições funcionaram"
+    },
+    "Enough for about {count} day": {
+      "ja": "約{count}日分",
+      "ko": "약 {count}일 사용 가능",
+      "fr": "De quoi tenir environ {count} jour",
+      "pt-br": "Dá para cerca de {count} dia"
+    },
+    "Enough for about {count} days": {
+      "ja": "約{count}日分",
+      "ko": "약 {count}일 사용 가능",
+      "fr": "De quoi tenir environ {count} jours",
+      "pt-br": "Dá para cerca de {count} dias"
+    },
+    "{count} second long": {
+      "ja": "長さ{count}秒",
+      "ko": "길이 {count}초",
+      "fr": "durée de {count} seconde",
+      "pt-br": "{count} segundo de duração"
+    },
+    "{count} seconds long": {
+      "ja": "長さ{count}秒",
+      "ko": "길이 {count}초",
+      "fr": "durée de {count} secondes",
+      "pt-br": "{count} segundos de duração"
+    },
+    "This page is from {time}.": {
+      "ja": "このページは{time}時点のものです。",
+      "ko": "이 페이지는 {time} 기준입니다.",
+      "fr": "Cette page date de {time}.",
+      "pt-br": "Esta página é das {time}."
+    }
   },
   "usage": {
-    "Enter a date.": {},
-    "Enter a date like {date}.": {},
-    "Enter {date} or earlier.": {},
-    "Enter {date} or later, or change From.": {},
-    "Show usage": {},
-    "Custom dates": {},
-    "From": {},
-    "To": {},
-    "Type {format}, or pick days below.": {},
-    "{from} to {to}": {},
-    "Credits, {from} to {to}": {},
-    "Credits today": {},
-    "today": {},
-    "Last 7 days": {},
-    "Credits, last 7 days": {},
-    "last 7 days": {},
-    "Last 30 days": {},
-    "This month": {},
-    "Credits this month": {},
-    "this month": {},
-    "Last month": {},
-    "Credits last month": {},
-    "last month": {},
-    "Loading usage": {},
-    "No usage yet": {},
-    "Send a request with one of your keys.": {},
-    "It shows up here within an hour, and in Requests right away.": {},
-    "Credits update hourly, last at {time}.": {},
-    "These totals are from {time}.": {},
-    "Filters and downloads are off until you're connected again.": {},
-    "{environment} key.": {},
-    "Refunded tasks are left out.": {},
-    "Download CSV": {},
-    "Dates": {},
-    "All tags": {},
-    "{credits}, {dates}": {},
-    "No usage matches": {},
-    "{name} has no usage in these dates": {},
-    "This key hasn't been used yet.": {},
-    "Nothing was charged that fits these filters.": {},
-    "Choose other dates or another key.": {},
-    "Chart": {},
-    "View chart": {},
-    "View as table": {},
-    "Compare with all models": {},
-    "Compare with all keys": {},
-    "A disabled key keeps its past usage.": {},
-    "Tasks that were already running still finish and count.": {},
-    "New": {},
-    "{environment}, disabled {time}": {},
-    "Credits, {dates}": {},
-    "Type": {},
-    "Cost": {},
-    "Change": {},
-    "Column": {},
-    "Credits by day, {dates}": {},
-    "Day": {},
-    "Total": {},
-    "Show all {count} days": {},
-    "Showing all {count} days.": {},
-    "Showing {shown} of {count} days.": {},
-    "Today isn't finished.": {},
-    "Show {count} day": {},
-    "Show {count} days": {},
-    "up from {cost} the day before": {},
-    "up from {cost} the {count} days before": {},
-    "down from {cost} the day before": {},
-    "down from {cost} the {count} days before": {}
+    "Enter a date.": {
+      "ja": "日付を入力してください。",
+      "ko": "날짜를 입력하세요.",
+      "fr": "Saisissez une date.",
+      "pt-br": "Digite uma data."
+    },
+    "Enter a date like {date}.": {
+      "ja": "{date}のように日付を入力してください。",
+      "ko": "{date}처럼 날짜를 입력하세요.",
+      "fr": "Saisissez une date comme {date}.",
+      "pt-br": "Digite uma data como {date}."
+    },
+    "Enter {date} or earlier.": {
+      "ja": "{date}以前の日付を入力してください。",
+      "ko": "{date} 또는 그 이전 날짜를 입력하세요.",
+      "fr": "Saisissez le {date} ou une date antérieure.",
+      "pt-br": "Digite {date} ou uma data anterior."
+    },
+    "Enter {date} or later, or change From.": {
+      "ja": "{date}以降の日付を入力するか、開始日を変更してください。",
+      "ko": "{date} 또는 그 이후 날짜를 입력하거나 시작일을 바꾸세요.",
+      "fr": "Saisissez le {date} ou une date ultérieure, ou modifiez la date de début.",
+      "pt-br": "Digite {date} ou uma data posterior, ou mude a data inicial."
+    },
+    "Show usage": {
+      "ja": "使用状況を表示",
+      "ko": "사용량 보기",
+      "fr": "Afficher l’utilisation",
+      "pt-br": "Mostrar uso"
+    },
+    "Custom dates": {
+      "ja": "日付を指定",
+      "ko": "날짜 직접 선택",
+      "fr": "Dates personnalisées",
+      "pt-br": "Datas personalizadas"
+    },
+    "From": {
+      "ja": "開始日",
+      "ko": "시작일",
+      "fr": "Du",
+      "pt-br": "De"
+    },
+    "To": {
+      "ja": "終了日",
+      "ko": "종료일",
+      "fr": "Au",
+      "pt-br": "Até"
+    },
+    "Type {format}, or pick days below.": {
+      "ja": "{format}の形式で入力するか、下で日付を選んでください。",
+      "ko": "{format} 형식으로 입력하거나 아래에서 날짜를 선택하세요.",
+      "fr": "Saisissez {format} ou choisissez les jours ci-dessous.",
+      "pt-br": "Digite {format} ou escolha os dias abaixo."
+    },
+    "{from} to {to}": {
+      "ja": "{from}～{to}",
+      "ko": "{from}~{to}",
+      "fr": "du {from} au {to}",
+      "pt-br": "{from} a {to}"
+    },
+    "Credits, {from} to {to}": {
+      "ja": "クレジット、{from}～{to}",
+      "ko": "크레딧, {from}~{to}",
+      "fr": "Crédits, du {from} au {to}",
+      "pt-br": "Créditos, {from} a {to}"
+    },
+    "Credits today": {
+      "ja": "今日のクレジット",
+      "ko": "오늘 사용한 크레딧",
+      "fr": "Crédits aujourd’hui",
+      "pt-br": "Créditos hoje"
+    },
+    "today": {
+      "ja": "今日",
+      "ko": "오늘",
+      "fr": "aujourd’hui",
+      "pt-br": "hoje"
+    },
+    "Last 7 days": {
+      "ja": "過去7日間",
+      "ko": "최근 7일",
+      "fr": "7 derniers jours",
+      "pt-br": "Últimos 7 dias"
+    },
+    "Credits, last 7 days": {
+      "ja": "クレジット、過去7日間",
+      "ko": "크레딧, 최근 7일",
+      "fr": "Crédits, 7 derniers jours",
+      "pt-br": "Créditos, últimos 7 dias"
+    },
+    "last 7 days": {
+      "ja": "過去7日間",
+      "ko": "최근 7일",
+      "fr": "7 derniers jours",
+      "pt-br": "últimos 7 dias"
+    },
+    "Last 30 days": {
+      "ja": "過去30日間",
+      "ko": "최근 30일",
+      "fr": "30 derniers jours",
+      "pt-br": "Últimos 30 dias"
+    },
+    "This month": {
+      "ja": "今月",
+      "ko": "이번 달",
+      "fr": "Ce mois-ci",
+      "pt-br": "Este mês"
+    },
+    "Credits this month": {
+      "ja": "今月のクレジット",
+      "ko": "이번 달 크레딧",
+      "fr": "Crédits ce mois-ci",
+      "pt-br": "Créditos neste mês"
+    },
+    "this month": {
+      "ja": "今月",
+      "ko": "이번 달",
+      "fr": "ce mois-ci",
+      "pt-br": "este mês"
+    },
+    "Last month": {
+      "ja": "先月",
+      "ko": "지난달",
+      "fr": "Le mois dernier",
+      "pt-br": "Mês passado"
+    },
+    "Credits last month": {
+      "ja": "先月のクレジット",
+      "ko": "지난달 크레딧",
+      "fr": "Crédits du mois dernier",
+      "pt-br": "Créditos no mês passado"
+    },
+    "last month": {
+      "ja": "先月",
+      "ko": "지난달",
+      "fr": "le mois dernier",
+      "pt-br": "mês passado"
+    },
+    "Loading usage": {
+      "ja": "使用状況を読み込んでいます",
+      "ko": "사용량을 불러오는 중",
+      "fr": "Chargement de l’utilisation",
+      "pt-br": "Carregando o uso"
+    },
+    "No usage yet": {
+      "ja": "まだ使用されていません",
+      "ko": "아직 사용량이 없습니다",
+      "fr": "Aucune utilisation pour l’instant",
+      "pt-br": "Nenhum uso ainda"
+    },
+    "Send a request with one of your keys.": {
+      "ja": "いずれかのキーでリクエストを送ってください。",
+      "ko": "키 중 하나로 요청을 보내세요.",
+      "fr": "Envoyez une requête avec l’une de vos clés.",
+      "pt-br": "Envie uma requisição com uma das suas chaves."
+    },
+    "It shows up here within an hour, and in Requests right away.": {
+      "ja": "ここには1時間以内に、「リクエスト」にはすぐに表示されます。",
+      "ko": "여기에는 1시간 안에, 요청 페이지에는 바로 표시됩니다.",
+      "fr": "Elle apparaît ici en moins d’une heure, et tout de suite dans Requêtes.",
+      "pt-br": "Ela aparece aqui em até uma hora e, em Requisições, na hora."
+    },
+    "Credits update hourly, last at {time}.": {
+      "ja": "クレジットは1時間ごとに更新されます。最終更新：{time}。",
+      "ko": "크레딧은 1시간마다 업데이트됩니다. 마지막 업데이트: {time}.",
+      "fr": "Les crédits sont mis à jour toutes les heures. Dernière mise à jour : {time}.",
+      "pt-br": "Os créditos são atualizados a cada hora. Última atualização: {time}."
+    },
+    "These totals are from {time}.": {
+      "ja": "この合計は{time}時点のものです。",
+      "ko": "이 합계는 {time} 기준입니다.",
+      "fr": "Ces totaux datent de {time}.",
+      "pt-br": "Estes totais são das {time}."
+    },
+    "Filters and downloads are off until you're connected again.": {
+      "ja": "接続が戻るまで、フィルターとダウンロードは使えません。",
+      "ko": "다시 연결될 때까지 필터와 다운로드를 사용할 수 없습니다.",
+      "fr": "Les filtres et les téléchargements sont indisponibles jusqu’à votre reconnexion.",
+      "pt-br": "Filtros e downloads ficam indisponíveis até você se reconectar."
+    },
+    "{environment} key.": {
+      "ja": "{environment}のキー。",
+      "ko": "{environment} 키.",
+      "fr": "Clé {environment}.",
+      "pt-br": "Chave de {environment}."
+    },
+    "Refunded tasks are left out.": {
+      "ja": "返却されたタスクは含まれません。",
+      "ko": "크레딧이 반환된 작업은 제외됩니다.",
+      "fr": "Les tâches remboursées ne sont pas comptées.",
+      "pt-br": "Tarefas reembolsadas não entram na conta."
+    },
+    "Download CSV": {
+      "ja": "CSVをダウンロード",
+      "ko": "CSV 다운로드",
+      "fr": "Télécharger le CSV",
+      "pt-br": "Baixar CSV"
+    },
+    "Dates": {
+      "ja": "期間",
+      "ko": "날짜",
+      "fr": "Dates",
+      "pt-br": "Datas"
+    },
+    "All tags": {
+      "ja": "すべてのタグ",
+      "ko": "모든 태그",
+      "fr": "Toutes les étiquettes",
+      "pt-br": "Todas as tags"
+    },
+    "{credits}, {dates}": {
+      "ja": "{credits}、{dates}",
+      "ko": "{credits}, {dates}",
+      "fr": "{credits}, {dates}",
+      "pt-br": "{credits}, {dates}"
+    },
+    "No usage matches": {
+      "ja": "一致する使用状況はありません",
+      "ko": "일치하는 사용량이 없습니다",
+      "fr": "Aucune utilisation ne correspond",
+      "pt-br": "Nenhum uso corresponde"
+    },
+    "{name} has no usage in these dates": {
+      "ja": "{name}はこの期間に使われていません",
+      "ko": "이 기간에 {name} 사용량이 없습니다",
+      "fr": "{name} n’a pas été utilisée à ces dates",
+      "pt-br": "{name} não teve uso nessas datas"
+    },
+    "This key hasn't been used yet.": {
+      "ja": "このキーはまだ使われていません。",
+      "ko": "이 키는 아직 사용된 적이 없습니다.",
+      "fr": "Cette clé n’a pas encore été utilisée.",
+      "pt-br": "Esta chave ainda não foi usada."
+    },
+    "Nothing was charged that fits these filters.": {
+      "ja": "このフィルターに合う請求はありません。",
+      "ko": "이 필터에 맞는 청구 내역이 없습니다.",
+      "fr": "Aucun débit ne correspond à ces filtres.",
+      "pt-br": "Nenhuma cobrança corresponde a estes filtros."
+    },
+    "Choose other dates or another key.": {
+      "ja": "別の期間かキーを選んでください。",
+      "ko": "다른 날짜나 다른 키를 선택하세요.",
+      "fr": "Choisissez d’autres dates ou une autre clé.",
+      "pt-br": "Escolha outras datas ou outra chave."
+    },
+    "Chart": {
+      "ja": "グラフ",
+      "ko": "차트",
+      "fr": "Graphique",
+      "pt-br": "Gráfico"
+    },
+    "View chart": {
+      "ja": "グラフを見る",
+      "ko": "차트 보기",
+      "fr": "Voir le graphique",
+      "pt-br": "Ver gráfico"
+    },
+    "View as table": {
+      "ja": "表で見る",
+      "ko": "표로 보기",
+      "fr": "Voir sous forme de tableau",
+      "pt-br": "Ver como tabela"
+    },
+    "Compare with all models": {
+      "ja": "すべてのモデルと比べる",
+      "ko": "모든 모델과 비교",
+      "fr": "Comparer avec tous les modèles",
+      "pt-br": "Comparar com todos os modelos"
+    },
+    "Compare with all keys": {
+      "ja": "すべてのキーと比べる",
+      "ko": "모든 키와 비교",
+      "fr": "Comparer avec toutes les clés",
+      "pt-br": "Comparar com todas as chaves"
+    },
+    "A disabled key keeps its past usage.": {
+      "ja": "無効にしたキーの過去の使用状況は残ります。",
+      "ko": "비활성화한 키의 지난 사용량은 그대로 남습니다.",
+      "fr": "Une clé désactivée conserve son utilisation passée.",
+      "pt-br": "Uma chave desativada mantém o uso anterior."
+    },
+    "Tasks that were already running still finish and count.": {
+      "ja": "すでに実行中だったタスクは完了し、使用状況に加算されます。",
+      "ko": "이미 실행 중이던 작업은 완료되고 사용량에 포함됩니다.",
+      "fr": "Les tâches déjà en cours se terminent et sont comptées.",
+      "pt-br": "Tarefas que já estavam em execução terminam e são contadas."
+    },
+    "New": {
+      "ja": "新規",
+      "ko": "신규",
+      "fr": "Nouveau",
+      "pt-br": "Novo"
+    },
+    "{environment}, disabled {time}": {
+      "ja": "{environment}、無効化：{time}",
+      "ko": "{environment}, {time} 비활성화",
+      "fr": "{environment}, désactivée {time}",
+      "pt-br": "{environment}, desativada {time}"
+    },
+    "Credits, {dates}": {
+      "ja": "クレジット、{dates}",
+      "ko": "크레딧, {dates}",
+      "fr": "Crédits, {dates}",
+      "pt-br": "Créditos, {dates}"
+    },
+    "Type": {
+      "ja": "種類",
+      "ko": "유형",
+      "fr": "Type",
+      "pt-br": "Tipo"
+    },
+    "Cost": {
+      "ja": "料金",
+      "ko": "비용",
+      "fr": "Coût",
+      "pt-br": "Custo"
+    },
+    "Change": {
+      "ja": "増減",
+      "ko": "변화",
+      "fr": "Évolution",
+      "pt-br": "Variação"
+    },
+    "Column": {
+      "ja": "列",
+      "ko": "열",
+      "fr": "Colonne",
+      "pt-br": "Coluna"
+    },
+    "Credits by day, {dates}": {
+      "ja": "日別のクレジット、{dates}",
+      "ko": "일별 크레딧, {dates}",
+      "fr": "Crédits par jour, {dates}",
+      "pt-br": "Créditos por dia, {dates}"
+    },
+    "Day": {
+      "ja": "日",
+      "ko": "날짜",
+      "fr": "Jour",
+      "pt-br": "Dia"
+    },
+    "Total": {
+      "ja": "合計",
+      "ko": "합계",
+      "fr": "Total",
+      "pt-br": "Total"
+    },
+    "Show all {count} days": {
+      "ja": "{count}日分をすべて表示",
+      "ko": "{count}일 모두 보기",
+      "fr": "Afficher les {count} jours",
+      "pt-br": "Mostrar todos os {count} dias"
+    },
+    "Showing all {count} days.": {
+      "ja": "{count}日分をすべて表示しています。",
+      "ko": "{count}일을 모두 표시하고 있습니다.",
+      "fr": "Les {count} jours sont affichés.",
+      "pt-br": "Mostrando todos os {count} dias."
+    },
+    "Showing {shown} of {count} days.": {
+      "ja": "{count}日中{shown}日分を表示しています。",
+      "ko": "{count}일 중 {shown}일을 표시하고 있습니다.",
+      "fr": "{shown} jours affichés sur {count}.",
+      "pt-br": "Mostrando {shown} de {count} dias."
+    },
+    "Today isn't finished.": {
+      "ja": "今日の分はまだ途中です。",
+      "ko": "오늘은 아직 끝나지 않았습니다.",
+      "fr": "La journée n’est pas terminée.",
+      "pt-br": "O dia de hoje ainda não terminou."
+    },
+    "Show {count} day": {
+      "ja": "{count}日分を表示",
+      "ko": "{count}일 보기",
+      "fr": "Afficher {count} jour",
+      "pt-br": "Mostrar {count} dia"
+    },
+    "Show {count} days": {
+      "ja": "{count}日分を表示",
+      "ko": "{count}일 보기",
+      "fr": "Afficher {count} jours",
+      "pt-br": "Mostrar {count} dias"
+    },
+    "up from {cost} the day before": {
+      "ja": "前日の{cost}から増加",
+      "ko": "전날 {cost}에서 증가",
+      "fr": "en hausse, contre {cost} la veille",
+      "pt-br": "acima de {cost} no dia anterior"
+    },
+    "up from {cost} the {count} days before": {
+      "ja": "その前の{count}日間の{cost}から増加",
+      "ko": "이전 {count}일의 {cost}에서 증가",
+      "fr": "en hausse, contre {cost} les {count} jours précédents",
+      "pt-br": "acima de {cost} nos {count} dias anteriores"
+    },
+    "down from {cost} the day before": {
+      "ja": "前日の{cost}から減少",
+      "ko": "전날 {cost}에서 감소",
+      "fr": "en baisse, contre {cost} la veille",
+      "pt-br": "abaixo de {cost} no dia anterior"
+    },
+    "down from {cost} the {count} days before": {
+      "ja": "その前の{count}日間の{cost}から減少",
+      "ko": "이전 {count}일의 {cost}에서 감소",
+      "fr": "en baisse, contre {cost} les {count} jours précédents",
+      "pt-br": "abaixo de {cost} nos {count} dias anteriores"
+    },
+    "Share": {
+      "ja": "割合",
+      "ko": "비율",
+      "fr": "Part",
+      "pt-br": "Parcela"
+    }
   },
   "requests": {
-    "We can't find this request": {},
-    "You're in {project}.": {},
-    "Search requests": {},
-    "Time": {},
-    "{time} so far": {},
-    "Didn't start": {},
-    "Request {id}": {},
-    "Other requests from this key were refused today": {},
-    "Repeated refusals can lead to a model being turned off for your account.": {},
-    "Check prompts from your users before you send them.": {},
-    "See refused requests": {},
-    "What you sent": {},
-    "Shown until you leave this page.": {},
-    "Hidden, because it can include personal details.": {},
-    "Hide": {},
-    "What you sent is shown": {},
-    "Copy the request body": {},
-    "Request body": {},
-    "{credits} when it finishes": {},
-    "{credits}, {count} returned": {},
-    "The input and output are no longer kept": {},
-    "We keep them for 30 days.": {},
-    "The cost, status and timing stay in your history.": {},
-    "Edit in playground": {},
-    "The prompt appears to break the Usage Policy.": {},
-    "It used {credits}.": {},
-    "Sending the same prompt again won't help.": {},
-    "The video wasn't allowed": {},
-    "The video appears to break the Usage Policy.": {},
-    "We returned your {credits}.": {},
-    "A clearer prompt may help.": {},
-    "You were out of credits": {},
-    "This request didn't start and cost nothing.": {},
-    "You have credits again, so you can send it now.": {},
-    "Add credits, then send it again.": {},
-    "Read about this error": {},
-    "We couldn't make this image": {},
-    "We couldn't make this video": {},
-    "The model returned something we couldn't use, so we returned your {credits}.": {},
-    "A logo, a watermark or a request for text can cause this, so try changing the input first.": {},
-    "This request was canceled": {},
-    "It was canceled after {time}.": {},
-    "The model had already started, so it used {credits}.": {},
-    "This request is waiting its turn": {},
-    "This is not an error.": {},
-    "It will start by itself.": {},
-    "We're making this image": {},
-    "We're making this video": {},
-    "It will use {credits} if it finishes.": {},
-    "This request worked": {},
-    "It used {credits} and took {time}.": {},
-    "Loading requests": {},
-    "No requests yet": {},
-    "Requests show up here right away, with their status, cost and anything that went wrong.": {},
-    "New requests appear when you're connected again.": {},
-    "Paused at {time}.": {},
-    "The last 30 days.": {},
-    "New requests appear as they arrive.": {},
-    "Resume updates": {},
-    "Pause updates": {},
-    "Updates paused": {},
-    "Search by request ID": {},
-    "Close search": {},
-    "Any status": {},
-    "No requests match": {},
-    "No request in the last 30 days fits these filters with an ID that starts with {id}.": {},
-    "No request in the last 30 days fits these filters.": {},
-    "It may belong to another project.": {},
-    "Show earlier requests": {},
-    "Running and queued requests show what they'll cost if they finish.": {},
-    "{count} request has arrived since.": {},
-    "{count} requests have arrived since.": {},
-    "{count} request matches": {},
-    "{count} requests match": {},
-    "Show {count} new request": {},
-    "Show {count} new requests": {},
-    "Succeeded": {},
-    "Refused": {},
-    "Tier {tier} can run {count} {model} task at once.": {},
-    "Tier {tier} can run {count} {model} tasks at once.": {},
-    "Think this is a mistake? [Contact support].": {},
-    "Still failing? [Contact support].": {},
-    "This project had reached its cap": {},
-    "The project can send requests again, so you can send it now.": {},
+    "We can't find this request": {
+      "ja": "このリクエストが見つかりません",
+      "ko": "이 요청을 찾을 수 없습니다",
+      "fr": "Requête introuvable",
+      "pt-br": "Não encontramos esta requisição"
+    },
+    "You're in {project}.": {
+      "ja": "現在のプロジェクト：{project}。",
+      "ko": "현재 프로젝트는 {project}입니다.",
+      "fr": "Vous êtes dans {project}.",
+      "pt-br": "Você está em {project}."
+    },
+    "Search requests": {
+      "ja": "リクエストを検索",
+      "ko": "요청 검색",
+      "fr": "Rechercher une requête",
+      "pt-br": "Buscar requisições"
+    },
+    "Time": {
+      "ja": "所要時間",
+      "ko": "소요 시간",
+      "fr": "Durée",
+      "pt-br": "Duração"
+    },
+    "{time} so far": {
+      "ja": "{time}経過",
+      "ko": "{time} 경과",
+      "fr": "{time} écoulées",
+      "pt-br": "{time} até agora"
+    },
+    "Didn't start": {
+      "ja": "開始されませんでした",
+      "ko": "시작되지 않음",
+      "fr": "Non démarrée",
+      "pt-br": "Não começou"
+    },
+    "Request {id}": {
+      "ja": "リクエスト{id}",
+      "ko": "요청 {id}",
+      "fr": "Requête {id}",
+      "pt-br": "Requisição {id}"
+    },
+    "Other requests from this key were refused today": {
+      "ja": "このキーの他のリクエストも今日拒否されました",
+      "ko": "오늘 이 키의 다른 요청도 거부되었습니다",
+      "fr": "D’autres requêtes de cette clé ont été refusées aujourd’hui",
+      "pt-br": "Outras requisições desta chave foram recusadas hoje"
+    },
+    "Repeated refusals can lead to a model being turned off for your account.": {
+      "ja": "拒否が続くと、アカウントでモデルを使えなくなることがあります。",
+      "ko": "거부가 반복되면 계정에서 모델을 사용하지 못하게 될 수 있습니다.",
+      "fr": "Des refus répétés peuvent entraîner la désactivation d’un modèle pour votre compte.",
+      "pt-br": "Recusas repetidas podem fazer um modelo ser desativado na sua conta."
+    },
+    "Check prompts from your users before you send them.": {
+      "ja": "ユーザーのプロンプトは、送る前に確認してください。",
+      "ko": "사용자가 입력한 프롬프트는 보내기 전에 확인하세요.",
+      "fr": "Vérifiez les prompts de vos utilisateurs avant de les envoyer.",
+      "pt-br": "Verifique os prompts dos seus usuários antes de enviá-los."
+    },
+    "See refused requests": {
+      "ja": "拒否されたリクエストを見る",
+      "ko": "거부된 요청 보기",
+      "fr": "Voir les requêtes refusées",
+      "pt-br": "Ver requisições recusadas"
+    },
+    "What you sent": {
+      "ja": "送信した内容",
+      "ko": "보낸 내용",
+      "fr": "Ce que vous avez envoyé",
+      "pt-br": "O que você enviou"
+    },
+    "Shown until you leave this page.": {
+      "ja": "このページを離れるまで表示されます。",
+      "ko": "이 페이지를 떠날 때까지 표시됩니다.",
+      "fr": "Affiché jusqu’à ce que vous quittiez cette page.",
+      "pt-br": "Visível até você sair desta página."
+    },
+    "Hidden, because it can include personal details.": {
+      "ja": "個人情報が含まれる場合があるため、非表示にしています。",
+      "ko": "개인 정보가 포함될 수 있어 숨겼습니다.",
+      "fr": "Masqué, car des données personnelles peuvent y figurer.",
+      "pt-br": "Oculto, porque pode incluir dados pessoais."
+    },
+    "Hide": {
+      "ja": "非表示にする",
+      "ko": "숨기기",
+      "fr": "Masquer",
+      "pt-br": "Ocultar"
+    },
+    "What you sent is shown": {
+      "ja": "送信した内容を表示しています",
+      "ko": "보낸 내용이 표시되었습니다",
+      "fr": "Ce que vous avez envoyé est affiché",
+      "pt-br": "O que você enviou está visível"
+    },
+    "Copy the request body": {
+      "ja": "リクエスト本文をコピー",
+      "ko": "요청 본문 복사",
+      "fr": "Copier le corps de la requête",
+      "pt-br": "Copiar o corpo da requisição"
+    },
+    "Request body": {
+      "ja": "リクエスト本文",
+      "ko": "요청 본문",
+      "fr": "Corps de la requête",
+      "pt-br": "Corpo da requisição"
+    },
+    "{credits} when it finishes": {
+      "ja": "完了時に{credits}",
+      "ko": "완료되면 {credits}",
+      "fr": "{credits} une fois terminée",
+      "pt-br": "{credits} quando terminar"
+    },
+    "{credits}, {count} returned": {
+      "ja": "{credits}、{count}返却",
+      "ko": "{credits}, {count} 반환됨",
+      "fr": "{credits}, dont {count} rendus",
+      "pt-br": "{credits}, {count} devolvidos"
+    },
+    "The input and output are no longer kept": {
+      "ja": "入力と出力はすでに保存されていません",
+      "ko": "입력과 출력은 더 이상 보관되지 않습니다",
+      "fr": "L’entrée et la sortie ne sont plus conservées",
+      "pt-br": "A entrada e a saída não estão mais guardadas"
+    },
+    "We keep them for 30 days.": {
+      "ja": "保存期間は30日間です。",
+      "ko": "30일 동안 보관합니다.",
+      "fr": "Nous les conservons 30 jours.",
+      "pt-br": "Nós as guardamos por 30 dias."
+    },
+    "The cost, status and timing stay in your history.": {
+      "ja": "料金、状態、時間は履歴に残ります。",
+      "ko": "비용, 상태, 시간은 기록에 남습니다.",
+      "fr": "Le coût, le statut et les durées restent dans votre historique.",
+      "pt-br": "O custo, o status e os tempos ficam no seu histórico."
+    },
+    "Edit in playground": {
+      "ja": "プレイグラウンドで編集",
+      "ko": "플레이그라운드에서 편집",
+      "fr": "Modifier dans le playground",
+      "pt-br": "Editar no playground"
+    },
+    "The prompt appears to break the Usage Policy.": {
+      "ja": "プロンプトが利用ポリシーに違反している可能性があります。",
+      "ko": "프롬프트가 사용 정책을 위반하는 것으로 보입니다.",
+      "fr": "Le prompt semble enfreindre la Politique d’utilisation.",
+      "pt-br": "O prompt parece violar a Política de Uso."
+    },
+    "It used {credits}.": {
+      "ja": "{credits}を使いました。",
+      "ko": "{credits}이 사용되었습니다.",
+      "fr": "Coût : {credits}.",
+      "pt-br": "Ela usou {credits}."
+    },
+    "Sending the same prompt again won't help.": {
+      "ja": "同じプロンプトを送り直しても、結果は変わりません。",
+      "ko": "같은 프롬프트를 다시 보내도 소용이 없습니다.",
+      "fr": "Renvoyer le même prompt ne changera rien.",
+      "pt-br": "Enviar o mesmo prompt de novo não vai ajudar."
+    },
+    "The video wasn't allowed": {
+      "ja": "動画は許可されませんでした",
+      "ko": "동영상이 허용되지 않았습니다",
+      "fr": "La vidéo n’a pas été autorisée",
+      "pt-br": "O vídeo não foi permitido"
+    },
+    "The video appears to break the Usage Policy.": {
+      "ja": "動画が利用ポリシーに違反している可能性があります。",
+      "ko": "동영상이 사용 정책을 위반하는 것으로 보입니다.",
+      "fr": "La vidéo semble enfreindre la Politique d’utilisation.",
+      "pt-br": "O vídeo parece violar a Política de Uso."
+    },
+    "We returned your {credits}.": {
+      "ja": "{credits}を返却しました。",
+      "ko": "{credits}을 돌려드렸습니다.",
+      "fr": "Nous vous avons rendu {credits}.",
+      "pt-br": "Devolvemos {credits} a você."
+    },
+    "A clearer prompt may help.": {
+      "ja": "プロンプトをより明確にすると、うまくいくことがあります。",
+      "ko": "프롬프트를 더 명확하게 쓰면 도움이 될 수 있습니다.",
+      "fr": "Un prompt plus clair peut aider.",
+      "pt-br": "Um prompt mais claro pode ajudar."
+    },
+    "You were out of credits": {
+      "ja": "クレジットがありませんでした",
+      "ko": "크레딧이 없었습니다",
+      "fr": "Vous n’aviez plus de crédits",
+      "pt-br": "Você estava sem créditos"
+    },
+    "This request didn't start and cost nothing.": {
+      "ja": "このリクエストは開始されず、料金はかかっていません。",
+      "ko": "이 요청은 시작되지 않았으며 비용이 들지 않았습니다.",
+      "fr": "Cette requête n’a pas démarré et n’a rien coûté.",
+      "pt-br": "Esta requisição não começou e não custou nada."
+    },
+    "You have credits again, so you can send it now.": {
+      "ja": "クレジットがあるので、今すぐ送れます。",
+      "ko": "이제 크레딧이 있으니 바로 보낼 수 있습니다.",
+      "fr": "Vous avez de nouveau des crédits, vous pouvez donc l’envoyer.",
+      "pt-br": "Você tem créditos de novo, então já pode enviá-la."
+    },
+    "Add credits, then send it again.": {
+      "ja": "クレジットを追加してから、送り直してください。",
+      "ko": "크레딧을 추가한 뒤 다시 보내세요.",
+      "fr": "Ajoutez des crédits, puis renvoyez-la.",
+      "pt-br": "Adicione créditos e envie de novo."
+    },
+    "Read about this error": {
+      "ja": "このエラーについて読む",
+      "ko": "이 오류 알아보기",
+      "fr": "En savoir plus sur cette erreur",
+      "pt-br": "Ler sobre este erro"
+    },
+    "We couldn't make this image": {
+      "ja": "この画像を作成できませんでした",
+      "ko": "이 이미지를 만들지 못했습니다",
+      "fr": "Impossible de créer cette image",
+      "pt-br": "Não foi possível criar esta imagem"
+    },
+    "We couldn't make this video": {
+      "ja": "この動画を作成できませんでした",
+      "ko": "이 동영상을 만들지 못했습니다",
+      "fr": "Impossible de créer cette vidéo",
+      "pt-br": "Não foi possível criar este vídeo"
+    },
+    "The model returned something we couldn't use, so we returned your {credits}.": {
+      "ja": "モデルから使える結果が返らなかったため、{credits}を返却しました。",
+      "ko": "모델이 사용할 수 없는 결과를 반환하여 {credits}을 돌려드렸습니다.",
+      "fr": "Le modèle a renvoyé un résultat inutilisable, nous vous avons donc rendu {credits}.",
+      "pt-br": "O modelo retornou algo que não pudemos usar, então devolvemos {credits} a você."
+    },
+    "A logo, a watermark or a request for text can cause this, so try changing the input first.": {
+      "ja": "ロゴ、透かし、文字を入れる指示が原因になることがあります。まず入力を変えてみてください。",
+      "ko": "로고, 워터마크, 텍스트 요청 때문일 수 있으니 먼저 입력을 바꿔 보세요.",
+      "fr": "Un logo, un filigrane ou une demande de texte peut en être la cause. Essayez d’abord de modifier l’entrée.",
+      "pt-br": "Um logotipo, uma marca-d’água ou um pedido de texto pode causar isso, então tente mudar a entrada primeiro."
+    },
+    "This request was canceled": {
+      "ja": "このリクエストはキャンセルされました",
+      "ko": "이 요청은 취소되었습니다",
+      "fr": "Cette requête a été annulée",
+      "pt-br": "Esta requisição foi cancelada"
+    },
+    "It was canceled after {time}.": {
+      "ja": "{time}後にキャンセルされました。",
+      "ko": "{time} 뒤에 취소되었습니다.",
+      "fr": "Elle a été annulée après {time}.",
+      "pt-br": "Ela foi cancelada após {time}."
+    },
+    "The model had already started, so it used {credits}.": {
+      "ja": "モデルがすでに開始していたため、{credits}を使いました。",
+      "ko": "모델이 이미 시작된 상태여서 {credits}이 사용되었습니다.",
+      "fr": "Le modèle avait déjà démarré, elle a donc coûté {credits}.",
+      "pt-br": "O modelo já tinha começado, então ela usou {credits}."
+    },
+    "This request is waiting its turn": {
+      "ja": "このリクエストは順番待ちです",
+      "ko": "이 요청은 차례를 기다리고 있습니다",
+      "fr": "Cette requête attend son tour",
+      "pt-br": "Esta requisição está esperando a vez"
+    },
+    "This is not an error.": {
+      "ja": "これはエラーではありません。",
+      "ko": "오류가 아닙니다.",
+      "fr": "Ce n’est pas une erreur.",
+      "pt-br": "Isto não é um erro."
+    },
+    "It will start by itself.": {
+      "ja": "自動で開始します。",
+      "ko": "자동으로 시작됩니다.",
+      "fr": "Elle démarrera toute seule.",
+      "pt-br": "Ela vai começar sozinha."
+    },
+    "We're making this image": {
+      "ja": "この画像を作成しています",
+      "ko": "이 이미지를 만들고 있습니다",
+      "fr": "Création de cette image en cours",
+      "pt-br": "Estamos criando esta imagem"
+    },
+    "We're making this video": {
+      "ja": "この動画を作成しています",
+      "ko": "이 동영상을 만들고 있습니다",
+      "fr": "Création de cette vidéo en cours",
+      "pt-br": "Estamos criando este vídeo"
+    },
+    "It will use {credits} if it finishes.": {
+      "ja": "完了すると{credits}を使います。",
+      "ko": "완료되면 {credits}이 사용됩니다.",
+      "fr": "Elle coûtera {credits} si elle se termine.",
+      "pt-br": "Ela vai usar {credits} se terminar."
+    },
+    "This request worked": {
+      "ja": "このリクエストは成功しました",
+      "ko": "이 요청은 성공했습니다",
+      "fr": "Cette requête a réussi",
+      "pt-br": "Esta requisição funcionou"
+    },
+    "It used {credits} and took {time}.": {
+      "ja": "{credits}を使い、{time}かかりました。",
+      "ko": "{credits}이 사용되었고 {time} 걸렸습니다.",
+      "fr": "Coût : {credits}. Durée : {time}.",
+      "pt-br": "Ela usou {credits} e levou {time}."
+    },
+    "Loading requests": {
+      "ja": "リクエストを読み込んでいます",
+      "ko": "요청을 불러오는 중",
+      "fr": "Chargement des requêtes",
+      "pt-br": "Carregando requisições"
+    },
+    "No requests yet": {
+      "ja": "リクエストはまだありません",
+      "ko": "아직 요청이 없습니다",
+      "fr": "Aucune requête pour l’instant",
+      "pt-br": "Nenhuma requisição ainda"
+    },
+    "Requests show up here right away, with their status, cost and anything that went wrong.": {
+      "ja": "リクエストはすぐにここに表示され、状態、料金、問題の内容を確認できます。",
+      "ko": "요청은 상태, 비용, 문제 내용과 함께 여기에 바로 표시됩니다.",
+      "fr": "Les requêtes s’affichent ici aussitôt, avec leur statut, leur coût et les éventuels problèmes.",
+      "pt-br": "As requisições aparecem aqui na hora, com status, custo e qualquer problema."
+    },
+    "New requests appear when you're connected again.": {
+      "ja": "接続が戻ると、新しいリクエストが表示されます。",
+      "ko": "다시 연결되면 새 요청이 표시됩니다.",
+      "fr": "Les nouvelles requêtes s’afficheront quand vous serez reconnecté.",
+      "pt-br": "Novas requisições aparecem quando você se reconectar."
+    },
+    "Paused at {time}.": {
+      "ja": "{time}に一時停止しました。",
+      "ko": "{time}에 일시 중지되었습니다.",
+      "fr": "En pause depuis {time}.",
+      "pt-br": "Pausado às {time}."
+    },
+    "The last 30 days.": {
+      "ja": "過去30日間。",
+      "ko": "최근 30일.",
+      "fr": "Les 30 derniers jours.",
+      "pt-br": "Os últimos 30 dias."
+    },
+    "New requests appear as they arrive.": {
+      "ja": "新しいリクエストは届いた順に表示されます。",
+      "ko": "새 요청은 들어오는 대로 표시됩니다.",
+      "fr": "Les nouvelles requêtes s’affichent dès leur arrivée.",
+      "pt-br": "Novas requisições aparecem assim que chegam."
+    },
+    "Resume updates": {
+      "ja": "更新を再開",
+      "ko": "업데이트 다시 시작",
+      "fr": "Reprendre les mises à jour",
+      "pt-br": "Retomar atualizações"
+    },
+    "Pause updates": {
+      "ja": "更新を一時停止",
+      "ko": "업데이트 일시 중지",
+      "fr": "Suspendre les mises à jour",
+      "pt-br": "Pausar atualizações"
+    },
+    "Updates paused": {
+      "ja": "更新を一時停止しています",
+      "ko": "업데이트가 일시 중지됨",
+      "fr": "Mises à jour suspendues",
+      "pt-br": "Atualizações pausadas"
+    },
+    "Search by request ID": {
+      "ja": "リクエストIDで検索",
+      "ko": "요청 ID로 검색",
+      "fr": "Rechercher par ID de requête",
+      "pt-br": "Buscar por ID da requisição"
+    },
+    "Close search": {
+      "ja": "検索を閉じる",
+      "ko": "검색 닫기",
+      "fr": "Fermer la recherche",
+      "pt-br": "Fechar busca"
+    },
+    "Any status": {
+      "ja": "すべての状態",
+      "ko": "모든 상태",
+      "fr": "Tous les statuts",
+      "pt-br": "Qualquer status"
+    },
+    "No requests match": {
+      "ja": "一致するリクエストはありません",
+      "ko": "일치하는 요청이 없습니다",
+      "fr": "Aucune requête ne correspond",
+      "pt-br": "Nenhuma requisição corresponde"
+    },
+    "No request in the last 30 days fits these filters with an ID that starts with {id}.": {
+      "ja": "過去30日間に、このフィルターに合い、IDが{id}で始まるリクエストはありません。",
+      "ko": "최근 30일 동안 이 필터에 맞고 ID가 {id}(으)로 시작하는 요청이 없습니다.",
+      "fr": "Sur les 30 derniers jours, aucune requête dont l’ID commence par {id} ne correspond à ces filtres.",
+      "pt-br": "Nenhuma requisição dos últimos 30 dias com ID que começa com {id} corresponde a estes filtros."
+    },
+    "No request in the last 30 days fits these filters.": {
+      "ja": "過去30日間に、このフィルターに合うリクエストはありません。",
+      "ko": "최근 30일 동안 이 필터에 맞는 요청이 없습니다.",
+      "fr": "Aucune requête des 30 derniers jours ne correspond à ces filtres.",
+      "pt-br": "Nenhuma requisição dos últimos 30 dias corresponde a estes filtros."
+    },
+    "It may belong to another project.": {
+      "ja": "別のプロジェクトのものかもしれません。",
+      "ko": "다른 프로젝트의 요청일 수 있습니다.",
+      "fr": "Elle appartient peut-être à un autre projet.",
+      "pt-br": "Ela pode ser de outro projeto."
+    },
+    "Show earlier requests": {
+      "ja": "以前のリクエストを表示",
+      "ko": "이전 요청 보기",
+      "fr": "Afficher les requêtes précédentes",
+      "pt-br": "Mostrar requisições anteriores"
+    },
+    "Running and queued requests show what they'll cost if they finish.": {
+      "ja": "実行中と待機中のリクエストには、完了した場合の料金を表示しています。",
+      "ko": "실행 중이거나 대기 중인 요청에는 완료될 때의 비용이 표시됩니다.",
+      "fr": "Les requêtes en cours ou en attente affichent leur coût si elles se terminent.",
+      "pt-br": "Requisições em execução ou na fila mostram quanto vão custar se terminarem."
+    },
+    "{count} request has arrived since.": {
+      "ja": "その後{count}件のリクエストが届きました。",
+      "ko": "그 이후 요청 {count}건이 들어왔습니다.",
+      "fr": "{count} requête est arrivée depuis.",
+      "pt-br": "{count} requisição chegou desde então."
+    },
+    "{count} requests have arrived since.": {
+      "ja": "その後{count}件のリクエストが届きました。",
+      "ko": "그 이후 요청 {count}건이 들어왔습니다.",
+      "fr": "{count} requêtes sont arrivées depuis.",
+      "pt-br": "{count} requisições chegaram desde então."
+    },
+    "{count} request matches": {
+      "ja": "{count}件のリクエストが一致",
+      "ko": "요청 {count}건 일치",
+      "fr": "{count} requête correspond",
+      "pt-br": "{count} requisição corresponde"
+    },
+    "{count} requests match": {
+      "ja": "{count}件のリクエストが一致",
+      "ko": "요청 {count}건 일치",
+      "fr": "{count} requêtes correspondent",
+      "pt-br": "{count} requisições correspondem"
+    },
+    "Show {count} new request": {
+      "ja": "新しいリクエスト{count}件を表示",
+      "ko": "새 요청 {count}건 보기",
+      "fr": "Afficher {count} nouvelle requête",
+      "pt-br": "Mostrar {count} nova requisição"
+    },
+    "Show {count} new requests": {
+      "ja": "新しいリクエスト{count}件を表示",
+      "ko": "새 요청 {count}건 보기",
+      "fr": "Afficher {count} nouvelles requêtes",
+      "pt-br": "Mostrar {count} novas requisições"
+    },
+    "Succeeded": {
+      "ja": "成功",
+      "ko": "성공",
+      "fr": "Réussie",
+      "pt-br": "Concluída"
+    },
+    "Refused": {
+      "ja": "拒否",
+      "ko": "거부됨",
+      "fr": "Refusée",
+      "pt-br": "Recusada"
+    },
+    "Tier {tier} can run {count} {model} task at once.": {
+      "ja": "ティア{tier}では、{model}のタスクを同時に{count}件実行できます。",
+      "ko": "티어 {tier}에서는 {model} 작업을 동시에 {count}개 실행할 수 있습니다.",
+      "fr": "Le palier {tier} permet {count} tâche {model} à la fois.",
+      "pt-br": "O Nível {tier} executa {count} tarefa do {model} por vez."
+    },
+    "Tier {tier} can run {count} {model} tasks at once.": {
+      "ja": "ティア{tier}では、{model}のタスクを同時に{count}件実行できます。",
+      "ko": "티어 {tier}에서는 {model} 작업을 동시에 {count}개 실행할 수 있습니다.",
+      "fr": "Le palier {tier} permet {count} tâches {model} à la fois.",
+      "pt-br": "O Nível {tier} executa {count} tarefas do {model} ao mesmo tempo."
+    },
+    "Think this is a mistake? [Contact support].": {
+      "ja": "間違いだと思われる場合は、[サポートへ連絡]してください。",
+      "ko": "착오라고 생각하시나요? [지원팀에 문의하세요].",
+      "fr": "Vous pensez que c’est une erreur ? [Contactez le support].",
+      "pt-br": "Acha que é um engano? [Fale com o suporte]."
+    },
+    "Still failing? [Contact support].": {
+      "ja": "まだ失敗する場合は、[サポートへ連絡]してください。",
+      "ko": "계속 실패하나요? [지원팀에 문의하세요].",
+      "fr": "L’échec persiste ? [Contactez le support].",
+      "pt-br": "Continua falhando? [Fale com o suporte]."
+    },
+    "This project had reached its cap": {
+      "ja": "このプロジェクトは上限に達していました",
+      "ko": "이 프로젝트는 한도에 도달한 상태였습니다",
+      "fr": "Ce projet avait atteint son plafond",
+      "pt-br": "Este projeto tinha atingido o limite"
+    },
+    "The project can send requests again, so you can send it now.": {
+      "ja": "プロジェクトは再びリクエストを送れるので、今すぐ送れます。",
+      "ko": "이제 프로젝트에서 다시 요청할 수 있으니 바로 보낼 수 있습니다.",
+      "fr": "Le projet peut à nouveau envoyer des requêtes, vous pouvez donc l’envoyer.",
+      "pt-br": "O projeto pode enviar requisições de novo, então você já pode enviá-la."
+    },
     "This request named a deleted router": {},
     "Take the router's ID out of your code, or send a different one.": {}
   },
@@ -4132,68 +5961,368 @@
       "fr": "Support",
       "pt-br": "Suporte"
     },
-    "Reset your password": {},
-    "Enter your email and we'll send you a link to choose a new one.": {},
-    "Send reset link": {},
-    "If {email} has an account, you'll get a link to choose a new password. It works for 1 hour.": {},
-    "No email was sent, because this is a demo.": {},
-    "Open the sample link": {},
-    "Choose a new password": {},
-    "For {email}. Saving it logs you out on every other device.": {},
-    "New password": {},
-    "Save password": {},
-    "This link has expired": {},
-    "Reset links work once, for 1 hour. Your old password still works.": {},
-    "Send a new link": {},
-    "Your password is changed": {},
-    "We logged out every other device. Your API keys still work, so disable any you didn't create.": {},
-    "Use it the next time you log in. Your API keys still work.": {},
-    "Review your API keys": {},
-    "Forgot your password?": {},
-    "Logging in…": {},
-    "New to Runway Dev?": {},
-    "When": {},
-    "{day}, {time}": {},
-    "Device": {},
-    "{browser} on {system}": {},
-    "Near": {},
-    "Chicago, Illinois": {},
-    "Was this you?": {},
-    "Someone logged in to {email} from a device we have not seen before.": {},
-    "Yes, that was me": {},
-    "No, change my password": {},
-    "Show password": {},
-    "No email? Check your spam folder, or [contact support].": {}
+    "Reset your password": {
+      "ja": "パスワードを再設定",
+      "ko": "비밀번호 재설정",
+      "fr": "Réinitialiser votre mot de passe",
+      "pt-br": "Redefina sua senha"
+    },
+    "Enter your email and we'll send you a link to choose a new one.": {
+      "ja": "メールアドレスを入力すると、新しいパスワードを設定するリンクをお送りします。",
+      "ko": "이메일을 입력하면 새 비밀번호를 정할 수 있는 링크를 보내드립니다.",
+      "fr": "Saisissez votre e-mail et nous vous enverrons un lien pour en choisir un nouveau.",
+      "pt-br": "Digite seu e-mail e enviaremos um link para você escolher uma nova."
+    },
+    "Send reset link": {
+      "ja": "再設定リンクを送信",
+      "ko": "재설정 링크 보내기",
+      "fr": "Envoyer le lien",
+      "pt-br": "Enviar link de redefinição"
+    },
+    "If {email} has an account, you'll get a link to choose a new password. It works for 1 hour.": {
+      "ja": "{email}のアカウントがある場合、新しいパスワードを設定するリンクが届きます。有効期間は1時間です。",
+      "ko": "{email} 계정이 있으면 새 비밀번호를 정할 수 있는 링크가 전송됩니다. 링크는 1시간 동안 유효합니다.",
+      "fr": "Si {email} a un compte, vous recevrez un lien pour choisir un nouveau mot de passe. Il est valable 1 heure.",
+      "pt-br": "Se {email} tiver uma conta, você receberá um link para escolher uma nova senha. Ele vale por 1 hora."
+    },
+    "No email was sent, because this is a demo.": {
+      "ja": "これはデモのため、メールは送信されていません。",
+      "ko": "데모이므로 이메일은 전송되지 않았습니다.",
+      "fr": "Aucun e-mail n’a été envoyé, car ceci est une démo.",
+      "pt-br": "Nenhum e-mail foi enviado, porque esta é uma demonstração."
+    },
+    "Open the sample link": {
+      "ja": "サンプルのリンクを開く",
+      "ko": "샘플 링크 열기",
+      "fr": "Ouvrir le lien d’exemple",
+      "pt-br": "Abrir o link de exemplo"
+    },
+    "Choose a new password": {
+      "ja": "新しいパスワードを設定",
+      "ko": "새 비밀번호 정하기",
+      "fr": "Choisir un nouveau mot de passe",
+      "pt-br": "Escolha uma nova senha"
+    },
+    "For {email}. Saving it logs you out on every other device.": {
+      "ja": "{email}のパスワードです。保存すると、他のすべての端末からログアウトされます。",
+      "ko": "{email} 계정의 비밀번호입니다. 저장하면 다른 모든 기기에서 로그아웃됩니다.",
+      "fr": "Pour {email}. L’enregistrer vous déconnecte de tous vos autres appareils.",
+      "pt-br": "Para {email}. Ao salvar, você sai da conta em todos os outros dispositivos."
+    },
+    "New password": {
+      "ja": "新しいパスワード",
+      "ko": "새 비밀번호",
+      "fr": "Nouveau mot de passe",
+      "pt-br": "Nova senha"
+    },
+    "Save password": {
+      "ja": "パスワードを保存",
+      "ko": "비밀번호 저장",
+      "fr": "Enregistrer le mot de passe",
+      "pt-br": "Salvar senha"
+    },
+    "This link has expired": {
+      "ja": "このリンクは期限切れです",
+      "ko": "이 링크는 만료되었습니다",
+      "fr": "Ce lien a expiré",
+      "pt-br": "Este link expirou"
+    },
+    "Reset links work once, for 1 hour. Your old password still works.": {
+      "ja": "再設定リンクは1時間以内に1回だけ使えます。以前のパスワードは引き続き使えます。",
+      "ko": "재설정 링크는 1시간 안에 한 번만 사용할 수 있습니다. 기존 비밀번호는 계속 사용할 수 있습니다.",
+      "fr": "Ces liens fonctionnent une seule fois, pendant 1 heure. Votre ancien mot de passe reste valable.",
+      "pt-br": "Links de redefinição funcionam uma vez, por 1 hora. Sua senha antiga ainda vale."
+    },
+    "Send a new link": {
+      "ja": "新しいリンクを送信",
+      "ko": "새 링크 보내기",
+      "fr": "Envoyer un nouveau lien",
+      "pt-br": "Enviar um novo link"
+    },
+    "Your password is changed": {
+      "ja": "パスワードを変更しました",
+      "ko": "비밀번호가 변경되었습니다",
+      "fr": "Votre mot de passe a été modifié",
+      "pt-br": "Sua senha foi alterada"
+    },
+    "We logged out every other device. Your API keys still work, so disable any you didn't create.": {
+      "ja": "他のすべての端末からログアウトしました。APIキーは引き続き使えるので、自分で作成していないキーがあれば無効にしてください。",
+      "ko": "다른 모든 기기에서 로그아웃했습니다. API 키는 계속 작동하니 직접 만들지 않은 키가 있으면 비활성화하세요.",
+      "fr": "Tous vos autres appareils ont été déconnectés. Vos clés API fonctionnent toujours, désactivez donc celles que vous n’avez pas créées.",
+      "pt-br": "Encerramos a sessão em todos os outros dispositivos. Suas chaves de API ainda funcionam, então desative as que você não criou."
+    },
+    "Use it the next time you log in. Your API keys still work.": {
+      "ja": "次回のログインから使ってください。APIキーは引き続き使えます。",
+      "ko": "다음에 로그인할 때 사용하세요. API 키는 계속 작동합니다.",
+      "fr": "Utilisez-le lors de votre prochaine connexion. Vos clés API fonctionnent toujours.",
+      "pt-br": "Use-a no próximo login. Suas chaves de API ainda funcionam."
+    },
+    "Review your API keys": {
+      "ja": "APIキーを確認",
+      "ko": "API 키 확인",
+      "fr": "Vérifier vos clés API",
+      "pt-br": "Revisar suas chaves de API"
+    },
+    "Forgot your password?": {
+      "ja": "パスワードをお忘れですか？",
+      "ko": "비밀번호를 잊으셨나요?",
+      "fr": "Mot de passe oublié ?",
+      "pt-br": "Esqueceu a senha?"
+    },
+    "Logging in…": {
+      "ja": "ログインしています…",
+      "ko": "로그인 중…",
+      "fr": "Connexion…",
+      "pt-br": "Entrando…"
+    },
+    "New to Runway Dev?": {
+      "ja": "Runway Devは初めてですか？",
+      "ko": "Runway Dev가 처음이신가요?",
+      "fr": "Vous découvrez Runway Dev ?",
+      "pt-br": "É novo no Runway Dev?"
+    },
+    "When": {
+      "ja": "日時",
+      "ko": "시간",
+      "fr": "Quand",
+      "pt-br": "Quando"
+    },
+    "{day}, {time}": {
+      "ja": "{day} {time}",
+      "ko": "{day} {time}",
+      "fr": "{day}, {time}",
+      "pt-br": "{day}, {time}"
+    },
+    "Device": {
+      "ja": "端末",
+      "ko": "기기",
+      "fr": "Appareil",
+      "pt-br": "Dispositivo"
+    },
+    "{browser} on {system}": {
+      "ja": "{system}の{browser}",
+      "ko": "{system}의 {browser}",
+      "fr": "{browser} sur {system}",
+      "pt-br": "{browser} no {system}"
+    },
+    "Near": {
+      "ja": "場所",
+      "ko": "위치",
+      "fr": "Près de",
+      "pt-br": "Perto de"
+    },
+    "Chicago, Illinois": {
+      "ja": "イリノイ州シカゴ",
+      "ko": "일리노이주 시카고",
+      "fr": "Chicago, Illinois",
+      "pt-br": "Chicago, Illinois"
+    },
+    "Was this you?": {
+      "ja": "ご本人ですか？",
+      "ko": "본인이신가요?",
+      "fr": "Était-ce vous ?",
+      "pt-br": "Foi você?"
+    },
+    "Someone logged in to {email} from a device we have not seen before.": {
+      "ja": "これまで使われていない端末から{email}へのログインがありました。",
+      "ko": "처음 보는 기기에서 {email} 계정에 로그인했습니다.",
+      "fr": "Quelqu’un s’est connecté à {email} depuis un appareil inconnu.",
+      "pt-br": "Alguém entrou em {email} de um dispositivo que ainda não conhecíamos."
+    },
+    "Yes, that was me": {
+      "ja": "はい、自分です",
+      "ko": "네, 저입니다",
+      "fr": "Oui, c’était moi",
+      "pt-br": "Sim, fui eu"
+    },
+    "No, change my password": {
+      "ja": "いいえ、パスワードを変更します",
+      "ko": "아니요, 비밀번호를 바꿀게요",
+      "fr": "Non, modifier mon mot de passe",
+      "pt-br": "Não, trocar minha senha"
+    },
+    "Show password": {
+      "ja": "パスワードを表示",
+      "ko": "비밀번호 표시",
+      "fr": "Afficher le mot de passe",
+      "pt-br": "Mostrar senha"
+    },
+    "No email? Check your spam folder, or [contact support].": {
+      "ja": "メールが届かない場合は、迷惑メールフォルダを確認するか、[サポートへ連絡]してください。",
+      "ko": "이메일이 오지 않았나요? 스팸함을 확인하거나 [지원팀에 문의하세요].",
+      "fr": "Pas d’e-mail ? Regardez dans vos spams ou [contactez le support].",
+      "pt-br": "Não recebeu? Confira a pasta de spam ou [fale com o suporte]."
+    }
   },
   "help": {
-    "You don't need to log in.": {},
-    "Loading help": {},
-    "Send us a message, or find a quick answer.": {},
-    "Back to the request": {},
-    "Quick answers": {},
-    "Error reference": {},
-    "What each error means, and what to do.": {},
-    "A failed request": {},
-    "Billing and credits": {},
-    "Limits": {},
-    "Logging in": {},
-    "Choose a topic so it reaches the right team.": {},
-    "Sent today at {time}": {},
-    "We got your message": {},
-    "We'll reply to {email}.": {},
-    "Your case number is {number}.": {},
-    "Reply to that email to add anything else.": {},
-    "This is a demo, so nothing was sent.": {},
-    "Read the docs": {},
-    "Your message wasn't sent": {},
-    "We couldn't reach our server. Your message is still here, so you can try again.": {},
-    "Your email": {},
-    "What is this about?": {},
-    "Choose a topic": {},
-    "What happened?": {},
-    "Details we'll add": {},
-    "We never add your full key or your prompt.": {},
-    "Send message": {},
+    "You don't need to log in.": {
+      "ja": "ログインは必要ありません。",
+      "ko": "로그인할 필요가 없습니다.",
+      "fr": "Vous n’avez pas besoin de vous connecter.",
+      "pt-br": "Você não precisa entrar na conta."
+    },
+    "Loading help": {
+      "ja": "ヘルプを読み込んでいます",
+      "ko": "도움말을 불러오는 중",
+      "fr": "Chargement de l’aide",
+      "pt-br": "Carregando a ajuda"
+    },
+    "Send us a message, or find a quick answer.": {
+      "ja": "メッセージを送るか、すぐに分かる回答を探してください。",
+      "ko": "메시지를 보내거나 빠른 답변을 찾아보세요.",
+      "fr": "Envoyez-nous un message ou trouvez une réponse rapide.",
+      "pt-br": "Envie uma mensagem ou encontre uma resposta rápida."
+    },
+    "Back to the request": {
+      "ja": "リクエストに戻る",
+      "ko": "요청으로 돌아가기",
+      "fr": "Retour à la requête",
+      "pt-br": "Voltar à requisição"
+    },
+    "Quick answers": {
+      "ja": "よくある質問",
+      "ko": "빠른 답변",
+      "fr": "Réponses rapides",
+      "pt-br": "Respostas rápidas"
+    },
+    "Error reference": {
+      "ja": "エラー一覧",
+      "ko": "오류 목록",
+      "fr": "Liste des erreurs",
+      "pt-br": "Lista de erros"
+    },
+    "What each error means, and what to do.": {
+      "ja": "各エラーの意味と対処法です。",
+      "ko": "각 오류의 의미와 해결 방법입니다.",
+      "fr": "Ce que signifie chaque erreur et que faire.",
+      "pt-br": "O que cada erro significa e o que fazer."
+    },
+    "A failed request": {
+      "ja": "失敗したリクエスト",
+      "ko": "실패한 요청",
+      "fr": "Une requête en échec",
+      "pt-br": "Uma requisição com falha"
+    },
+    "Billing and credits": {
+      "ja": "お支払いとクレジット",
+      "ko": "결제 및 크레딧",
+      "fr": "Facturation et crédits",
+      "pt-br": "Cobrança e créditos"
+    },
+    "Limits": {
+      "ja": "上限",
+      "ko": "한도",
+      "fr": "Limites",
+      "pt-br": "Limites"
+    },
+    "Logging in": {
+      "ja": "ログイン",
+      "ko": "로그인",
+      "fr": "Connexion",
+      "pt-br": "Login"
+    },
+    "Choose a topic so it reaches the right team.": {
+      "ja": "担当チームに届くよう、トピックを選んでください。",
+      "ko": "담당 팀에 전달되도록 주제를 선택하세요.",
+      "fr": "Choisissez un sujet pour que votre message parvienne à la bonne équipe.",
+      "pt-br": "Escolha um assunto para que chegue à equipe certa."
+    },
+    "Sent today at {time}": {
+      "ja": "今日{time}に送信",
+      "ko": "오늘 {time}에 보냄",
+      "fr": "Envoyé aujourd’hui à {time}",
+      "pt-br": "Enviada hoje às {time}"
+    },
+    "We got your message": {
+      "ja": "メッセージを受け取りました",
+      "ko": "메시지를 받았습니다",
+      "fr": "Nous avons bien reçu votre message",
+      "pt-br": "Recebemos sua mensagem"
+    },
+    "We'll reply to {email}.": {
+      "ja": "{email}に返信します。",
+      "ko": "{email} 주소로 답장을 보내드립니다.",
+      "fr": "Nous répondrons à {email}.",
+      "pt-br": "Vamos responder para {email}."
+    },
+    "Your case number is {number}.": {
+      "ja": "お問い合わせ番号は{number}です。",
+      "ko": "문의 번호는 {number}입니다.",
+      "fr": "Votre numéro de dossier est {number}.",
+      "pt-br": "O número do seu atendimento é {number}."
+    },
+    "Reply to that email to add anything else.": {
+      "ja": "追加の情報は、そのメールに返信してお知らせください。",
+      "ko": "추가할 내용이 있으면 그 이메일에 답장하세요.",
+      "fr": "Répondez à cet e-mail pour ajouter des informations.",
+      "pt-br": "Responda a esse e-mail se quiser acrescentar algo."
+    },
+    "This is a demo, so nothing was sent.": {
+      "ja": "これはデモのため、何も送信されていません。",
+      "ko": "데모이므로 아무것도 전송되지 않았습니다.",
+      "fr": "Ceci est une démo, rien n’a été envoyé.",
+      "pt-br": "Esta é uma demonstração, então nada foi enviado."
+    },
+    "Read the docs": {
+      "ja": "ドキュメントを読む",
+      "ko": "문서 읽기",
+      "fr": "Lire la documentation",
+      "pt-br": "Ler a documentação"
+    },
+    "Your message wasn't sent": {
+      "ja": "メッセージを送信できませんでした",
+      "ko": "메시지가 전송되지 않았습니다",
+      "fr": "Votre message n’a pas été envoyé",
+      "pt-br": "Sua mensagem não foi enviada"
+    },
+    "We couldn't reach our server. Your message is still here, so you can try again.": {
+      "ja": "サーバーに接続できませんでした。メッセージは残っているので、もう一度試せます。",
+      "ko": "서버에 연결하지 못했습니다. 메시지는 그대로 있으니 다시 시도할 수 있습니다.",
+      "fr": "Notre serveur est injoignable. Votre message est conservé, vous pouvez réessayer.",
+      "pt-br": "Não conseguimos acessar nosso servidor. Sua mensagem continua aqui, então você pode tentar de novo."
+    },
+    "Your email": {
+      "ja": "メールアドレス",
+      "ko": "이메일",
+      "fr": "Votre e-mail",
+      "pt-br": "Seu e-mail"
+    },
+    "What is this about?": {
+      "ja": "どのようなご用件ですか？",
+      "ko": "무엇에 관한 문의인가요?",
+      "fr": "De quoi s’agit-il ?",
+      "pt-br": "Qual é o assunto?"
+    },
+    "Choose a topic": {
+      "ja": "トピックを選ぶ",
+      "ko": "주제 선택",
+      "fr": "Choisir un sujet",
+      "pt-br": "Escolher um assunto"
+    },
+    "What happened?": {
+      "ja": "何が起きましたか？",
+      "ko": "어떤 일이 있었나요?",
+      "fr": "Que s’est-il passé ?",
+      "pt-br": "O que aconteceu?"
+    },
+    "Details we'll add": {
+      "ja": "自動で追加される情報",
+      "ko": "자동으로 추가되는 정보",
+      "fr": "Informations que nous ajouterons",
+      "pt-br": "Dados que vamos incluir"
+    },
+    "We never add your full key or your prompt.": {
+      "ja": "キー全体やプロンプトを追加することはありません。",
+      "ko": "전체 키나 프롬프트는 절대 추가하지 않습니다.",
+      "fr": "Nous n’ajoutons jamais votre clé complète ni votre prompt.",
+      "pt-br": "Nunca incluímos sua chave completa nem seu prompt."
+    },
+    "Send message": {
+      "ja": "メッセージを送信",
+      "ko": "메시지 보내기",
+      "fr": "Envoyer le message",
+      "pt-br": "Enviar mensagem"
+    },
     "A sample message. You can't type your own in this demo, and nothing is sent or saved.": {
       "ja": "サンプルのメッセージです。このデモではご自身のメッセージを入力できません。送信や保存もされません。",
       "ko": "샘플 메시지입니다. 이 데모에서는 직접 입력할 수 없으며, 아무것도 전송되거나 저장되지 않습니다.",
@@ -4208,139 +6337,794 @@
     }
   },
   "key": {
-    "We can't find this key": {},
-    "See all keys": {},
-    "{day} at {time}, by you": {},
-    "Created": {},
-    "Credits, last 24 hours": {},
-    "Rename key": {},
-    "The name wasn't changed": {},
-    "The connection dropped. Your key still works.": {},
-    "Only the name changes. The key keeps working.": {},
-    "Every request that uses it will fail right away with a 401 error, including your own app's. You can't turn it back on.": {},
-    "Disabling key…": {},
-    "The key wasn't disabled": {},
-    "The connection dropped. {name} still works.": {},
-    "It stops working on {date}. Switch your app to a replacement key before then.": {},
-    "You can't change this key until you're connected.": {},
-    "Copy key ID": {},
-    "Key ID copied": {},
-    "Requests by hour": {},
-    "Hours start at the time shown, {zone}.": {},
-    "Hour": {},
-    "Restore the project to create new keys.": {}
+    "We can't find this key": {
+      "ja": "このキーが見つかりません",
+      "ko": "이 키를 찾을 수 없습니다",
+      "fr": "Clé introuvable",
+      "pt-br": "Não encontramos esta chave"
+    },
+    "See all keys": {
+      "ja": "すべてのキーを見る",
+      "ko": "모든 키 보기",
+      "fr": "Voir toutes les clés",
+      "pt-br": "Ver todas as chaves"
+    },
+    "{day} at {time}, by you": {
+      "ja": "{day} {time}、実行者：自分",
+      "ko": "{day} {time}, 본인",
+      "fr": "{day} à {time}, par vous",
+      "pt-br": "{day} às {time}, por você"
+    },
+    "Created": {
+      "ja": "作成",
+      "ko": "생성",
+      "fr": "Création",
+      "pt-br": "Criação"
+    },
+    "Credits, last 24 hours": {
+      "ja": "クレジット、過去24時間",
+      "ko": "크레딧, 최근 24시간",
+      "fr": "Crédits, dernières 24 heures",
+      "pt-br": "Créditos, últimas 24 horas"
+    },
+    "Rename key": {
+      "ja": "キーの名前を変更",
+      "ko": "키 이름 변경",
+      "fr": "Renommer la clé",
+      "pt-br": "Renomear chave"
+    },
+    "The name wasn't changed": {
+      "ja": "名前を変更できませんでした",
+      "ko": "이름이 변경되지 않았습니다",
+      "fr": "Le nom n’a pas été modifié",
+      "pt-br": "O nome não foi alterado"
+    },
+    "The connection dropped. Your key still works.": {
+      "ja": "接続が切れました。キーは引き続き使えます。",
+      "ko": "연결이 끊어졌습니다. 키는 계속 작동합니다.",
+      "fr": "La connexion a été interrompue. Votre clé fonctionne toujours.",
+      "pt-br": "A conexão caiu. Sua chave ainda funciona."
+    },
+    "Only the name changes. The key keeps working.": {
+      "ja": "変わるのは名前だけです。キーは引き続き使えます。",
+      "ko": "이름만 바뀝니다. 키는 계속 작동합니다.",
+      "fr": "Seul le nom change. La clé continue de fonctionner.",
+      "pt-br": "Só o nome muda. A chave continua funcionando."
+    },
+    "Every request that uses it will fail right away with a 401 error, including your own app's. You can't turn it back on.": {
+      "ja": "このキーを使うリクエストは、自分のアプリのものも含めて、すぐに401エラーで失敗します。もう一度有効にすることはできません。",
+      "ko": "내 앱을 포함해 이 키를 사용하는 모든 요청이 즉시 401 오류로 실패합니다. 다시 활성화할 수 없습니다.",
+      "fr": "Toutes les requêtes qui l’utilisent, y compris celles de votre application, échoueront aussitôt avec une erreur 401. Vous ne pourrez pas la réactiver.",
+      "pt-br": "Todas as requisições que a usam, inclusive as do seu app, vão falhar na hora com um erro 401. Não é possível reativá-la."
+    },
+    "Disabling key…": {
+      "ja": "キーを無効にしています…",
+      "ko": "키를 비활성화하는 중…",
+      "fr": "Désactivation de la clé…",
+      "pt-br": "Desativando chave…"
+    },
+    "The key wasn't disabled": {
+      "ja": "キーを無効にできませんでした",
+      "ko": "키가 비활성화되지 않았습니다",
+      "fr": "La clé n’a pas été désactivée",
+      "pt-br": "A chave não foi desativada"
+    },
+    "The connection dropped. {name} still works.": {
+      "ja": "接続が切れました。{name}は引き続き使えます。",
+      "ko": "연결이 끊어졌습니다. {name} 키는 계속 작동합니다.",
+      "fr": "La connexion a été interrompue. {name} fonctionne toujours.",
+      "pt-br": "A conexão caiu. {name} ainda funciona."
+    },
+    "It stops working on {date}. Switch your app to a replacement key before then.": {
+      "ja": "{date}に使えなくなります。それまでに、アプリを新しいキーに切り替えてください。",
+      "ko": "{date}에 작동이 중지됩니다. 그 전에 앱의 키를 새 키로 바꾸세요.",
+      "fr": "Elle cessera de fonctionner le {date}. D’ici là, passez votre application à une nouvelle clé.",
+      "pt-br": "Ela para de funcionar em {date}. Troque a chave do seu app antes disso."
+    },
+    "You can't change this key until you're connected.": {
+      "ja": "接続が戻るまで、このキーは変更できません。",
+      "ko": "다시 연결될 때까지 이 키를 변경할 수 없습니다.",
+      "fr": "Vous ne pouvez pas modifier cette clé tant que vous êtes hors ligne.",
+      "pt-br": "Você não pode alterar esta chave até se reconectar."
+    },
+    "Copy key ID": {
+      "ja": "キーIDをコピー",
+      "ko": "키 ID 복사",
+      "fr": "Copier l’ID de la clé",
+      "pt-br": "Copiar ID da chave"
+    },
+    "Key ID copied": {
+      "ja": "キーIDをコピーしました",
+      "ko": "키 ID가 복사되었습니다",
+      "fr": "ID de la clé copié",
+      "pt-br": "ID da chave copiado"
+    },
+    "Requests by hour": {
+      "ja": "時間別のリクエスト",
+      "ko": "시간별 요청",
+      "fr": "Requêtes par heure",
+      "pt-br": "Requisições por hora"
+    },
+    "Hours start at the time shown, {zone}.": {
+      "ja": "表示は各1時間の開始時刻です（{zone}）。",
+      "ko": "표시된 시각은 각 시간대의 시작 시각입니다({zone}).",
+      "fr": "Chaque heure commence à l’heure affichée ({zone}).",
+      "pt-br": "Cada hora começa no horário mostrado ({zone})."
+    },
+    "Hour": {
+      "ja": "時刻",
+      "ko": "시각",
+      "fr": "Heure",
+      "pt-br": "Hora"
+    },
+    "Restore the project to create new keys.": {
+      "ja": "新しいキーを作成するには、プロジェクトを復元してください。",
+      "ko": "새 키를 만들려면 프로젝트를 복원하세요.",
+      "fr": "Restaurez le projet pour créer de nouvelles clés.",
+      "pt-br": "Restaure o projeto para criar novas chaves."
+    }
   },
   "settings": {
-    "Loading settings": {},
-    "Archive {project}?": {},
-    "It has no working keys, so nothing stops working.": {},
-    "Archiving turns off every key for good, so apps that use them stop getting results.": {},
-    "Archiving…": {},
-    "Archive project": {},
-    "The project wasn't archived": {},
-    "Your keys still work.": {},
-    "Tasks already running will finish.": {},
-    "You can restore the project at any time, but you'll need to create new keys.": {},
-    "Usage and saved creations are kept.": {},
-    "Type {project} to confirm": {},
-    "Restore {project}?": {},
-    "The project, its settings and its history come back.": {},
-    "Its old keys stay off, so you'll need to create new ones.": {},
-    "Restoring…": {},
-    "Restore project": {},
-    "The project wasn't restored": {},
-    "It's still archived, and nothing was lost.": {},
-    "Its usage and saved creations are still here.": {},
-    "You can restore the project at any time, then create new keys.": {},
-    "{project} is restored": {},
-    "Its old keys stay off for good, so create a new key before you use it.": {},
-    "{project} has stopped because it reached its cap": {},
-    "New requests with every key in this project are failing.": {},
-    "Tasks already running will finish, and your other projects still work.": {},
-    "{project} has used {percent} of its monthly cap": {},
-    "At this pace it stops around {date}.": {},
-    "You can't change these settings until you're connected again.": {},
-    "These apply to {project} only.": {},
-    "Turns off every key for good.": {},
-    "You can restore the project at any time.": {},
-    "{count} key still works.": {},
-    "{count} keys still work.": {},
-    "{count} key still works, and it was used today.": {},
-    "Restore the project to rename it.": {},
-    "Keys, usage and your code stay the same.": {},
-    "The name wasn't saved": {},
-    "The connection dropped. It's still called {name}.": {},
-    "{project} will have no cap": {},
-    "It can use any of your credits, and we won't email you about this project's use.": {},
-    "A cap of 0 stops every request": {},
-    "New requests with every key in this project will fail.": {},
-    "For no cap, leave the field empty.": {},
-    "This is less than you've already used": {},
-    "{project} has used {credits} in {month}.": {},
-    "If you save {cap}, new requests fail right away, until {date}.": {},
-    "Used in {month}": {},
-    "{used} of {cap}": {},
-    "Monthly cap": {},
-    "Stops this project from using more than its share of credits.": {},
-    "Cap saved": {},
-    "{project} can now use up to {credits} a month.": {},
-    "Cap removed": {},
-    "{project} can now use any of your credits.": {},
-    "Your account limits still apply.": {},
-    "The cap wasn't saved": {},
-    "The connection dropped, so there is still no cap.": {},
-    "The connection dropped, so the cap is still {credits}.": {},
-    "Cap": {},
-    "Reached on {date}.": {},
-    "At this pace, the cap is reached around {date}.": {},
-    "{credits} left.": {},
-    "The cap resets on {date}.": {},
-    "Leave this empty for no cap.": {},
-    "With a cap, we email you at 80% and when it's reached.": {},
-    "New requests then fail with a 402 error.": {},
-    "We'll email you at 80% and when the cap is reached.": {},
-    "Playground runs paid with trial or daily credits still work.": {},
-    "Cap in credits": {},
-    "No cap": {},
-    "Save and stop requests": {},
-    "Remove cap": {},
-    "Save cap": {},
-    "No working keys": {},
-    "No keys yet": {},
-    "Can't be renamed or removed": {},
-    "{one}. {two}": {},
-    "Add an environment": {},
-    "Use environments to keep keys, usage and tests apart.": {},
-    "Credits and limits are still shared.": {},
-    "Add environment": {},
-    "Adding…": {},
-    "Up to {count} characters.": {},
-    "You can change it later.": {},
-    "The environment wasn't added": {},
-    "Rename {name}": {},
-    "Keys and usage stay with it.": {},
-    "Nothing changes in your code.": {},
-    "Remove {name}?": {},
-    "Its past usage stays in your totals.": {},
-    "Removing…": {},
-    "Remove": {},
-    "{name} wasn't removed": {},
-    "It's still in your list.": {},
-    "{name} still has keys": {},
-    "Disable its keys first, or keep the environment.": {},
-    "Keys can't move to another environment.": {},
-    "See these keys": {},
-    "Environments": {},
-    "Each key stays in the environment it was created in.": {},
-    "Add": {},
-    "environment": {},
-    "Choose it when you create a key.": {},
-    "{from} is now {name}": {},
-    "Its keys and usage stayed with it.": {},
-    "See keys": {},
-    "{name} was removed": {},
-    "{count} keys still work, and 1 was used today.": {},
-    "{count} keys still work, and {used} were used today.": {}
+    "Loading settings": {
+      "ja": "設定を読み込んでいます",
+      "ko": "설정을 불러오는 중",
+      "fr": "Chargement des réglages",
+      "pt-br": "Carregando configurações"
+    },
+    "Archive {project}?": {
+      "ja": "{project}をアーカイブしますか？",
+      "ko": "{project} 프로젝트를 보관할까요?",
+      "fr": "Archiver {project} ?",
+      "pt-br": "Arquivar {project}?"
+    },
+    "It has no working keys, so nothing stops working.": {
+      "ja": "有効なキーがないため、影響を受けるものはありません。",
+      "ko": "작동 중인 키가 없으므로 중단되는 것은 없습니다.",
+      "fr": "Il n’a aucune clé active, rien ne cessera donc de fonctionner.",
+      "pt-br": "Ele não tem chaves ativas, então nada para de funcionar."
+    },
+    "Archiving turns off every key for good, so apps that use them stop getting results.": {
+      "ja": "アーカイブするとすべてのキーが完全に無効になり、キーを使うアプリは結果を受け取れなくなります。",
+      "ko": "보관하면 모든 키가 영구적으로 비활성화되어, 키를 사용하는 앱이 더 이상 결과를 받지 못합니다.",
+      "fr": "L’archivage désactive définitivement toutes les clés : les applications qui les utilisent n’obtiendront plus de résultats.",
+      "pt-br": "Arquivar desativa todas as chaves de vez, então os apps que as usam param de receber resultados."
+    },
+    "Archiving…": {
+      "ja": "アーカイブしています…",
+      "ko": "보관하는 중…",
+      "fr": "Archivage…",
+      "pt-br": "Arquivando…"
+    },
+    "Archive project": {
+      "ja": "プロジェクトをアーカイブ",
+      "ko": "프로젝트 보관",
+      "fr": "Archiver le projet",
+      "pt-br": "Arquivar projeto"
+    },
+    "The project wasn't archived": {
+      "ja": "プロジェクトをアーカイブできませんでした",
+      "ko": "프로젝트가 보관되지 않았습니다",
+      "fr": "Le projet n’a pas été archivé",
+      "pt-br": "O projeto não foi arquivado"
+    },
+    "Your keys still work.": {
+      "ja": "キーは引き続き使えます。",
+      "ko": "키는 계속 작동합니다.",
+      "fr": "Vos clés fonctionnent toujours.",
+      "pt-br": "Suas chaves ainda funcionam."
+    },
+    "Tasks already running will finish.": {
+      "ja": "実行中のタスクは最後まで完了します。",
+      "ko": "이미 실행 중인 작업은 끝까지 완료됩니다.",
+      "fr": "Les tâches déjà en cours se termineront.",
+      "pt-br": "Tarefas já em execução vão terminar."
+    },
+    "You can restore the project at any time, but you'll need to create new keys.": {
+      "ja": "プロジェクトはいつでも復元できますが、キーは新しく作成する必要があります。",
+      "ko": "프로젝트는 언제든지 복원할 수 있지만 키는 새로 만들어야 합니다.",
+      "fr": "Vous pourrez restaurer le projet à tout moment, mais il faudra créer de nouvelles clés.",
+      "pt-br": "Você pode restaurar o projeto quando quiser, mas terá de criar novas chaves."
+    },
+    "Usage and saved creations are kept.": {
+      "ja": "使用状況と保存した作品は残ります。",
+      "ko": "사용량과 저장한 결과물은 유지됩니다.",
+      "fr": "L’utilisation et les créations enregistrées sont conservées.",
+      "pt-br": "O uso e as criações salvas são mantidos."
+    },
+    "Type {project} to confirm": {
+      "ja": "確認のため{project}と入力してください",
+      "ko": "확인하려면 {project} 이름을 입력하세요",
+      "fr": "Saisissez {project} pour confirmer",
+      "pt-br": "Digite {project} para confirmar"
+    },
+    "Restore {project}?": {
+      "ja": "{project}を復元しますか？",
+      "ko": "{project} 프로젝트를 복원할까요?",
+      "fr": "Restaurer {project} ?",
+      "pt-br": "Restaurar {project}?"
+    },
+    "The project, its settings and its history come back.": {
+      "ja": "プロジェクト、設定、履歴が元に戻ります。",
+      "ko": "프로젝트와 설정, 기록이 돌아옵니다.",
+      "fr": "Le projet, ses réglages et son historique sont rétablis.",
+      "pt-br": "O projeto, suas configurações e seu histórico voltam."
+    },
+    "Its old keys stay off, so you'll need to create new ones.": {
+      "ja": "以前のキーは無効のままなので、新しいキーを作成する必要があります。",
+      "ko": "이전 키는 비활성화된 상태로 남으므로 새 키를 만들어야 합니다.",
+      "fr": "Ses anciennes clés restent désactivées, il faudra donc en créer de nouvelles.",
+      "pt-br": "As chaves antigas continuam desativadas, então você terá de criar novas."
+    },
+    "Restoring…": {
+      "ja": "復元しています…",
+      "ko": "복원하는 중…",
+      "fr": "Restauration…",
+      "pt-br": "Restaurando…"
+    },
+    "Restore project": {
+      "ja": "プロジェクトを復元",
+      "ko": "프로젝트 복원",
+      "fr": "Restaurer le projet",
+      "pt-br": "Restaurar projeto"
+    },
+    "The project wasn't restored": {
+      "ja": "プロジェクトを復元できませんでした",
+      "ko": "프로젝트가 복원되지 않았습니다",
+      "fr": "Le projet n’a pas été restauré",
+      "pt-br": "O projeto não foi restaurado"
+    },
+    "It's still archived, and nothing was lost.": {
+      "ja": "アーカイブされたままで、失われたものはありません。",
+      "ko": "여전히 보관된 상태이며 사라진 것은 없습니다.",
+      "fr": "Il est toujours archivé et rien n’a été perdu.",
+      "pt-br": "Ele continua arquivado e nada foi perdido."
+    },
+    "Its usage and saved creations are still here.": {
+      "ja": "使用状況と保存した作品は残っています。",
+      "ko": "사용량과 저장한 결과물은 그대로 있습니다.",
+      "fr": "Son utilisation et ses créations enregistrées sont toujours là.",
+      "pt-br": "O uso e as criações salvas dele continuam aqui."
+    },
+    "You can restore the project at any time, then create new keys.": {
+      "ja": "プロジェクトはいつでも復元でき、その後に新しいキーを作成できます。",
+      "ko": "언제든지 프로젝트를 복원한 뒤 새 키를 만들 수 있습니다.",
+      "fr": "Vous pouvez restaurer le projet à tout moment, puis créer de nouvelles clés.",
+      "pt-br": "Você pode restaurar o projeto quando quiser e depois criar novas chaves."
+    },
+    "{project} is restored": {
+      "ja": "{project}を復元しました",
+      "ko": "{project} 프로젝트가 복원되었습니다",
+      "fr": "{project} est restauré",
+      "pt-br": "{project} foi restaurado"
+    },
+    "Its old keys stay off for good, so create a new key before you use it.": {
+      "ja": "以前のキーは完全に無効なので、使う前に新しいキーを作成してください。",
+      "ko": "이전 키는 영구적으로 비활성화되었으니 사용하기 전에 새 키를 만드세요.",
+      "fr": "Ses anciennes clés restent définitivement désactivées. Créez une nouvelle clé avant de l’utiliser.",
+      "pt-br": "As chaves antigas continuam desativadas de vez, então crie uma nova antes de usar o projeto."
+    },
+    "{project} has stopped because it reached its cap": {
+      "ja": "{project}は上限に達したため停止しています",
+      "ko": "{project} 프로젝트가 한도에 도달해 중지되었습니다",
+      "fr": "{project} est arrêté, car il a atteint son plafond",
+      "pt-br": "{project} parou porque atingiu o limite"
+    },
+    "New requests with every key in this project are failing.": {
+      "ja": "このプロジェクトのすべてのキーで、新しいリクエストが失敗しています。",
+      "ko": "이 프로젝트의 모든 키에서 새 요청이 실패하고 있습니다.",
+      "fr": "Les nouvelles requêtes échouent avec toutes les clés de ce projet.",
+      "pt-br": "Novas requisições com qualquer chave deste projeto estão falhando."
+    },
+    "Tasks already running will finish, and your other projects still work.": {
+      "ja": "実行中のタスクは最後まで完了し、他のプロジェクトは引き続き使えます。",
+      "ko": "이미 실행 중인 작업은 끝까지 완료되며 다른 프로젝트는 계속 작동합니다.",
+      "fr": "Les tâches déjà en cours se termineront, et vos autres projets fonctionnent toujours.",
+      "pt-br": "Tarefas já em execução vão terminar, e seus outros projetos ainda funcionam."
+    },
+    "{project} has used {percent} of its monthly cap": {
+      "ja": "{project}は月間上限の{percent}を使いました",
+      "ko": "{project} 프로젝트가 월 한도의 {percent}를 사용했습니다",
+      "fr": "{project} a utilisé {percent} de son plafond mensuel",
+      "pt-br": "{project} usou {percent} do limite mensal"
+    },
+    "At this pace it stops around {date}.": {
+      "ja": "このペースでは、{date}ごろに停止します。",
+      "ko": "이 속도라면 {date}쯤 중지됩니다.",
+      "fr": "À ce rythme, il s’arrêtera vers le {date}.",
+      "pt-br": "Nesse ritmo, ele para por volta de {date}."
+    },
+    "You can't change these settings until you're connected again.": {
+      "ja": "接続が戻るまで、この設定は変更できません。",
+      "ko": "다시 연결될 때까지 이 설정을 변경할 수 없습니다.",
+      "fr": "Vous ne pouvez pas modifier ces réglages tant que vous êtes hors ligne.",
+      "pt-br": "Você não pode alterar estas configurações até se reconectar."
+    },
+    "These apply to {project} only.": {
+      "ja": "この設定は{project}だけに適用されます。",
+      "ko": "이 설정은 {project} 프로젝트에만 적용됩니다.",
+      "fr": "Ces réglages ne concernent que {project}.",
+      "pt-br": "Elas valem apenas para {project}."
+    },
+    "Turns off every key for good.": {
+      "ja": "すべてのキーを完全に無効にします。",
+      "ko": "모든 키를 영구적으로 비활성화합니다.",
+      "fr": "Désactive définitivement toutes les clés.",
+      "pt-br": "Desativa todas as chaves de vez."
+    },
+    "You can restore the project at any time.": {
+      "ja": "プロジェクトはいつでも復元できます。",
+      "ko": "프로젝트는 언제든지 복원할 수 있습니다.",
+      "fr": "Vous pouvez restaurer le projet à tout moment.",
+      "pt-br": "Você pode restaurar o projeto quando quiser."
+    },
+    "{count} key still works.": {
+      "ja": "{count}個のキーが有効です。",
+      "ko": "키 {count}개가 아직 작동합니다.",
+      "fr": "{count} clé fonctionne encore.",
+      "pt-br": "{count} chave ainda funciona."
+    },
+    "{count} keys still work.": {
+      "ja": "{count}個のキーが有効です。",
+      "ko": "키 {count}개가 아직 작동합니다.",
+      "fr": "{count} clés fonctionnent encore.",
+      "pt-br": "{count} chaves ainda funcionam."
+    },
+    "{count} key still works, and it was used today.": {
+      "ja": "{count}個のキーが有効で、今日使われています。",
+      "ko": "키 {count}개가 아직 작동하며 오늘 사용되었습니다.",
+      "fr": "{count} clé fonctionne encore et a été utilisée aujourd’hui.",
+      "pt-br": "{count} chave ainda funciona e foi usada hoje."
+    },
+    "Restore the project to rename it.": {
+      "ja": "名前を変更するには、プロジェクトを復元してください。",
+      "ko": "이름을 바꾸려면 프로젝트를 복원하세요.",
+      "fr": "Restaurez le projet pour le renommer.",
+      "pt-br": "Restaure o projeto para renomeá-lo."
+    },
+    "Keys, usage and your code stay the same.": {
+      "ja": "キー、使用状況、コードはそのままです。",
+      "ko": "키, 사용량, 코드는 그대로 유지됩니다.",
+      "fr": "Les clés, l’utilisation et votre code ne changent pas.",
+      "pt-br": "As chaves, o uso e seu código continuam iguais."
+    },
+    "The name wasn't saved": {
+      "ja": "名前を保存できませんでした",
+      "ko": "이름이 저장되지 않았습니다",
+      "fr": "Le nom n’a pas été enregistré",
+      "pt-br": "O nome não foi salvo"
+    },
+    "The connection dropped. It's still called {name}.": {
+      "ja": "接続が切れました。名前は{name}のままです。",
+      "ko": "연결이 끊어졌습니다. 이름은 여전히 {name}입니다.",
+      "fr": "La connexion a été interrompue. Le nom est toujours {name}.",
+      "pt-br": "A conexão caiu. O nome continua sendo {name}."
+    },
+    "{project} will have no cap": {
+      "ja": "{project}の上限がなくなります",
+      "ko": "{project} 프로젝트의 한도가 없어집니다",
+      "fr": "{project} n’aura plus de plafond",
+      "pt-br": "{project} ficará sem limite"
+    },
+    "It can use any of your credits, and we won't email you about this project's use.": {
+      "ja": "クレジットをすべて使えるようになり、このプロジェクトの使用に関するメールは届きません。",
+      "ko": "보유한 크레딧을 모두 사용할 수 있으며, 이 프로젝트의 사용량에 대한 이메일을 보내지 않습니다.",
+      "fr": "Il pourra utiliser tous vos crédits, et nous ne vous enverrons pas d’e-mail sur son utilisation.",
+      "pt-br": "Ele poderá usar todos os seus créditos, e não enviaremos e-mails sobre o uso deste projeto."
+    },
+    "A cap of 0 stops every request": {
+      "ja": "上限を0にすると、すべてのリクエストが停止します",
+      "ko": "한도가 0이면 모든 요청이 중지됩니다",
+      "fr": "Un plafond de 0 bloque toutes les requêtes",
+      "pt-br": "Um limite de 0 interrompe todas as requisições"
+    },
+    "New requests with every key in this project will fail.": {
+      "ja": "このプロジェクトのすべてのキーで、新しいリクエストが失敗します。",
+      "ko": "이 프로젝트의 모든 키에서 새 요청이 실패합니다.",
+      "fr": "Les nouvelles requêtes échoueront avec toutes les clés de ce projet.",
+      "pt-br": "Novas requisições com qualquer chave deste projeto vão falhar."
+    },
+    "For no cap, leave the field empty.": {
+      "ja": "上限を設けない場合は、空欄にしてください。",
+      "ko": "한도를 두지 않으려면 비워 두세요.",
+      "fr": "Pour ne pas fixer de plafond, laissez le champ vide.",
+      "pt-br": "Para não ter limite, deixe o campo vazio."
+    },
+    "This is less than you've already used": {
+      "ja": "すでに使った分を下回っています",
+      "ko": "이미 사용한 양보다 적습니다",
+      "fr": "Ce plafond est inférieur à votre utilisation actuelle",
+      "pt-br": "Isto é menos do que você já usou"
+    },
+    "{project} has used {credits} in {month}.": {
+      "ja": "{project}は{month}に{credits}を使いました。",
+      "ko": "{project} 프로젝트가 {month}에 {credits}을 사용했습니다.",
+      "fr": "{project} a utilisé {credits} en {month}.",
+      "pt-br": "{project} usou {credits} em {month}."
+    },
+    "If you save {cap}, new requests fail right away, until {date}.": {
+      "ja": "{cap}で保存すると、{date}まで新しいリクエストはすぐに失敗します。",
+      "ko": "{cap}(으)로 저장하면 {date}까지 새 요청이 바로 실패합니다.",
+      "fr": "Si vous enregistrez {cap}, les nouvelles requêtes échoueront aussitôt, jusqu’au {date}.",
+      "pt-br": "Se você salvar {cap}, novas requisições vão falhar na hora, até {date}."
+    },
+    "Used in {month}": {
+      "ja": "{month}の使用量",
+      "ko": "{month} 사용량",
+      "fr": "Utilisation en {month}",
+      "pt-br": "Uso em {month}"
+    },
+    "{used} of {cap}": {
+      "ja": "{cap}中{used}",
+      "ko": "{cap} 중 {used}",
+      "fr": "{used} sur {cap}",
+      "pt-br": "{used} de {cap}"
+    },
+    "Monthly cap": {
+      "ja": "月間上限",
+      "ko": "월 한도",
+      "fr": "Plafond mensuel",
+      "pt-br": "Limite mensal"
+    },
+    "Stops this project from using more than its share of credits.": {
+      "ja": "このプロジェクトがクレジットを使いすぎるのを防ぎます。",
+      "ko": "이 프로젝트가 정해진 몫보다 많은 크레딧을 쓰지 않게 합니다.",
+      "fr": "Empêche ce projet d’utiliser plus que sa part de crédits.",
+      "pt-br": "Impede que este projeto use mais do que a parte dele dos créditos."
+    },
+    "Cap saved": {
+      "ja": "上限を保存しました",
+      "ko": "한도가 저장되었습니다",
+      "fr": "Plafond enregistré",
+      "pt-br": "Limite salvo"
+    },
+    "{project} can now use up to {credits} a month.": {
+      "ja": "{project}は1か月に{credits}まで使えるようになりました。",
+      "ko": "이제 {project} 프로젝트는 한 달에 최대 {credits}을 사용할 수 있습니다.",
+      "fr": "{project} peut désormais utiliser jusqu’à {credits} par mois.",
+      "pt-br": "{project} agora pode usar até {credits} por mês."
+    },
+    "Cap removed": {
+      "ja": "上限をなくしました",
+      "ko": "한도가 제거되었습니다",
+      "fr": "Plafond supprimé",
+      "pt-br": "Limite removido"
+    },
+    "{project} can now use any of your credits.": {
+      "ja": "{project}はクレジットをすべて使えるようになりました。",
+      "ko": "이제 {project} 프로젝트는 보유한 크레딧을 모두 사용할 수 있습니다.",
+      "fr": "{project} peut désormais utiliser tous vos crédits.",
+      "pt-br": "{project} agora pode usar todos os seus créditos."
+    },
+    "Your account limits still apply.": {
+      "ja": "アカウントの上限は引き続き適用されます。",
+      "ko": "계정 한도는 계속 적용됩니다.",
+      "fr": "Les limites de votre compte s’appliquent toujours.",
+      "pt-br": "Os limites da sua conta continuam valendo."
+    },
+    "The cap wasn't saved": {
+      "ja": "上限を保存できませんでした",
+      "ko": "한도가 저장되지 않았습니다",
+      "fr": "Le plafond n’a pas été enregistré",
+      "pt-br": "O limite não foi salvo"
+    },
+    "The connection dropped, so there is still no cap.": {
+      "ja": "接続が切れたため、上限はないままです。",
+      "ko": "연결이 끊어져서 여전히 한도가 없습니다.",
+      "fr": "La connexion a été interrompue, il n’y a donc toujours pas de plafond.",
+      "pt-br": "A conexão caiu, então ainda não há limite."
+    },
+    "The connection dropped, so the cap is still {credits}.": {
+      "ja": "接続が切れたため、上限は{credits}のままです。",
+      "ko": "연결이 끊어져서 한도는 여전히 {credits}입니다.",
+      "fr": "La connexion a été interrompue, le plafond est donc toujours de {credits}.",
+      "pt-br": "A conexão caiu, então o limite continua em {credits}."
+    },
+    "Cap": {
+      "ja": "上限",
+      "ko": "한도",
+      "fr": "Plafond",
+      "pt-br": "Limite"
+    },
+    "Reached on {date}.": {
+      "ja": "{date}に達しました。",
+      "ko": "{date}에 도달했습니다.",
+      "fr": "Atteint le {date}.",
+      "pt-br": "Atingido em {date}."
+    },
+    "At this pace, the cap is reached around {date}.": {
+      "ja": "このペースでは、{date}ごろに上限に達します。",
+      "ko": "이 속도라면 {date}쯤 한도에 도달합니다.",
+      "fr": "À ce rythme, le plafond sera atteint vers le {date}.",
+      "pt-br": "Nesse ritmo, o limite será atingido por volta de {date}."
+    },
+    "{credits} left.": {
+      "ja": "残り{credits}。",
+      "ko": "{credits} 남음.",
+      "fr": "Il reste {credits}.",
+      "pt-br": "Restam {credits}."
+    },
+    "The cap resets on {date}.": {
+      "ja": "上限は{date}にリセットされます。",
+      "ko": "한도는 {date}에 초기화됩니다.",
+      "fr": "Le plafond est réinitialisé le {date}.",
+      "pt-br": "O limite é renovado em {date}."
+    },
+    "Leave this empty for no cap.": {
+      "ja": "上限を設けない場合は空欄にしてください。",
+      "ko": "한도를 두지 않으려면 비워 두세요.",
+      "fr": "Laissez ce champ vide pour ne pas fixer de plafond.",
+      "pt-br": "Deixe em branco para não ter limite."
+    },
+    "With a cap, we email you at 80% and when it's reached.": {
+      "ja": "上限を設けると、80%の時点と上限に達した時点でメールをお送りします。",
+      "ko": "한도를 두면 80%일 때와 한도에 도달했을 때 이메일을 보내드립니다.",
+      "fr": "Avec un plafond, nous vous envoyons un e-mail à 80 % et quand il est atteint.",
+      "pt-br": "Com um limite, enviamos um e-mail aos 80% e quando ele for atingido."
+    },
+    "New requests then fail with a 402 error.": {
+      "ja": "その後、新しいリクエストは402エラーで失敗します。",
+      "ko": "그 뒤에는 새 요청이 402 오류로 실패합니다.",
+      "fr": "Les nouvelles requêtes échouent alors avec une erreur 402.",
+      "pt-br": "Depois disso, novas requisições falham com um erro 402."
+    },
+    "We'll email you at 80% and when the cap is reached.": {
+      "ja": "80%の時点と上限に達した時点でメールをお送りします。",
+      "ko": "80%일 때와 한도에 도달했을 때 이메일을 보내드립니다.",
+      "fr": "Nous vous enverrons un e-mail à 80 % et quand le plafond sera atteint.",
+      "pt-br": "Enviaremos um e-mail aos 80% e quando o limite for atingido."
+    },
+    "Playground runs paid with trial or daily credits still work.": {
+      "ja": "お試しクレジットや毎日のクレジットを使うプレイグラウンドの実行は、引き続き使えます。",
+      "ko": "체험 크레딧이나 일일 크레딧을 쓰는 플레이그라운드 실행은 계속 작동합니다.",
+      "fr": "Les générations du playground payées avec des crédits d’essai ou quotidiens fonctionnent toujours.",
+      "pt-br": "Execuções no playground pagas com créditos de teste ou diários ainda funcionam."
+    },
+    "Cap in credits": {
+      "ja": "上限（クレジット）",
+      "ko": "한도(크레딧)",
+      "fr": "Plafond en crédits",
+      "pt-br": "Limite em créditos"
+    },
+    "No cap": {
+      "ja": "上限なし",
+      "ko": "한도 없음",
+      "fr": "Aucun plafond",
+      "pt-br": "Sem limite"
+    },
+    "Save and stop requests": {
+      "ja": "保存してリクエストを停止",
+      "ko": "저장하고 요청 중지",
+      "fr": "Enregistrer et bloquer les requêtes",
+      "pt-br": "Salvar e interromper requisições"
+    },
+    "Remove cap": {
+      "ja": "上限をなくす",
+      "ko": "한도 제거",
+      "fr": "Supprimer le plafond",
+      "pt-br": "Remover limite"
+    },
+    "Save cap": {
+      "ja": "上限を保存",
+      "ko": "한도 저장",
+      "fr": "Enregistrer le plafond",
+      "pt-br": "Salvar limite"
+    },
+    "No working keys": {
+      "ja": "有効なキーはありません",
+      "ko": "작동 중인 키 없음",
+      "fr": "Aucune clé active",
+      "pt-br": "Nenhuma chave ativa"
+    },
+    "No keys yet": {
+      "ja": "キーはまだありません",
+      "ko": "아직 키 없음",
+      "fr": "Aucune clé pour l’instant",
+      "pt-br": "Nenhuma chave ainda"
+    },
+    "Can't be renamed or removed": {
+      "ja": "名前の変更や削除はできません",
+      "ko": "이름 변경 또는 삭제 불가",
+      "fr": "Ne peut être ni renommé ni supprimé",
+      "pt-br": "Não pode ser renomeado nem removido"
+    },
+    "{one}. {two}": {
+      "ja": "{one}。{two}",
+      "ko": "{one}. {two}",
+      "fr": "{one}. {two}",
+      "pt-br": "{one}. {two}"
+    },
+    "Add an environment": {
+      "ja": "環境を追加",
+      "ko": "환경 추가",
+      "fr": "Ajouter un environnement",
+      "pt-br": "Adicionar um ambiente"
+    },
+    "Use environments to keep keys, usage and tests apart.": {
+      "ja": "環境を使うと、キー、使用状況、テストを分けて管理できます。",
+      "ko": "환경을 사용하면 키, 사용량, 테스트를 따로 관리할 수 있습니다.",
+      "fr": "Les environnements séparent vos clés, votre utilisation et vos tests.",
+      "pt-br": "Use ambientes para separar chaves, uso e testes."
+    },
+    "Credits and limits are still shared.": {
+      "ja": "クレジットと上限は引き続き共有されます。",
+      "ko": "크레딧과 한도는 계속 함께 사용합니다.",
+      "fr": "Les crédits et les limites restent partagés.",
+      "pt-br": "Os créditos e os limites continuam compartilhados."
+    },
+    "Add environment": {
+      "ja": "環境を追加",
+      "ko": "환경 추가",
+      "fr": "Ajouter l’environnement",
+      "pt-br": "Adicionar ambiente"
+    },
+    "Adding…": {
+      "ja": "追加しています…",
+      "ko": "추가하는 중…",
+      "fr": "Ajout…",
+      "pt-br": "Adicionando…"
+    },
+    "Up to {count} characters.": {
+      "ja": "最大{count}文字。",
+      "ko": "최대 {count}자.",
+      "fr": "{count} caractères maximum.",
+      "pt-br": "Até {count} caracteres."
+    },
+    "You can change it later.": {
+      "ja": "あとで変更できます。",
+      "ko": "나중에 바꿀 수 있습니다.",
+      "fr": "Vous pourrez le modifier plus tard.",
+      "pt-br": "Você pode mudar depois."
+    },
+    "The environment wasn't added": {
+      "ja": "環境を追加できませんでした",
+      "ko": "환경이 추가되지 않았습니다",
+      "fr": "L’environnement n’a pas été ajouté",
+      "pt-br": "O ambiente não foi adicionado"
+    },
+    "Rename {name}": {
+      "ja": "{name}の名前を変更",
+      "ko": "{name} 이름 변경",
+      "fr": "Renommer {name}",
+      "pt-br": "Renomear {name}"
+    },
+    "Keys and usage stay with it.": {
+      "ja": "キーと使用状況はそのまま引き継がれます。",
+      "ko": "키와 사용량은 그대로 유지됩니다.",
+      "fr": "Il conserve ses clés et son utilisation.",
+      "pt-br": "As chaves e o uso continuam com ele."
+    },
+    "Nothing changes in your code.": {
+      "ja": "コードを変更する必要はありません。",
+      "ko": "코드는 바뀌지 않습니다.",
+      "fr": "Rien ne change dans votre code.",
+      "pt-br": "Nada muda no seu código."
+    },
+    "Remove {name}?": {
+      "ja": "{name}を削除しますか？",
+      "ko": "{name} 환경을 삭제할까요?",
+      "fr": "Supprimer {name} ?",
+      "pt-br": "Remover {name}?"
+    },
+    "Its past usage stays in your totals.": {
+      "ja": "過去の使用状況は合計に残ります。",
+      "ko": "지난 사용량은 합계에 그대로 남습니다.",
+      "fr": "Son utilisation passée reste comptée dans vos totaux.",
+      "pt-br": "O uso anterior continua nos seus totais."
+    },
+    "Removing…": {
+      "ja": "削除しています…",
+      "ko": "삭제하는 중…",
+      "fr": "Suppression…",
+      "pt-br": "Removendo…"
+    },
+    "Remove": {
+      "ja": "削除",
+      "ko": "삭제",
+      "fr": "Supprimer",
+      "pt-br": "Remover"
+    },
+    "{name} wasn't removed": {
+      "ja": "{name}を削除できませんでした",
+      "ko": "{name} 환경이 삭제되지 않았습니다",
+      "fr": "{name} n’a pas été supprimé",
+      "pt-br": "{name} não foi removido"
+    },
+    "It's still in your list.": {
+      "ja": "一覧に残っています。",
+      "ko": "목록에 그대로 있습니다.",
+      "fr": "Il est toujours dans votre liste.",
+      "pt-br": "Ele continua na sua lista."
+    },
+    "{name} still has keys": {
+      "ja": "{name}にはまだキーがあります",
+      "ko": "{name} 환경에 아직 키가 있습니다",
+      "fr": "{name} contient encore des clés",
+      "pt-br": "{name} ainda tem chaves"
+    },
+    "Disable its keys first, or keep the environment.": {
+      "ja": "先にキーを無効にするか、環境を残してください。",
+      "ko": "먼저 키를 비활성화하거나 환경을 유지하세요.",
+      "fr": "Désactivez d’abord ses clés ou conservez l’environnement.",
+      "pt-br": "Desative as chaves primeiro ou mantenha o ambiente."
+    },
+    "Keys can't move to another environment.": {
+      "ja": "キーを別の環境に移すことはできません。",
+      "ko": "키는 다른 환경으로 옮길 수 없습니다.",
+      "fr": "Les clés ne peuvent pas changer d’environnement.",
+      "pt-br": "As chaves não podem mudar de ambiente."
+    },
+    "See these keys": {
+      "ja": "これらのキーを見る",
+      "ko": "이 키 보기",
+      "fr": "Voir ces clés",
+      "pt-br": "Ver estas chaves"
+    },
+    "Environments": {
+      "ja": "環境",
+      "ko": "환경",
+      "fr": "Environnements",
+      "pt-br": "Ambientes"
+    },
+    "Each key stays in the environment it was created in.": {
+      "ja": "キーは、作成時の環境から移せません。",
+      "ko": "각 키는 만들어진 환경에 그대로 남습니다.",
+      "fr": "Chaque clé reste dans l’environnement où elle a été créée.",
+      "pt-br": "Cada chave fica no ambiente em que foi criada."
+    },
+    "Add": {
+      "ja": "追加",
+      "ko": "추가",
+      "fr": "Ajouter",
+      "pt-br": "Adicionar"
+    },
+    "environment": {
+      "ja": "環境",
+      "ko": "환경",
+      "fr": "un environnement",
+      "pt-br": "ambiente"
+    },
+    "Choose it when you create a key.": {
+      "ja": "キーを作成するときに選んでください。",
+      "ko": "키를 만들 때 선택하세요.",
+      "fr": "Choisissez-le quand vous créez une clé.",
+      "pt-br": "Escolha-o ao criar uma chave."
+    },
+    "{from} is now {name}": {
+      "ja": "{from}は{name}に変わりました",
+      "ko": "{from} 환경의 이름이 {name}(으)로 바뀌었습니다",
+      "fr": "{from} s’appelle désormais {name}",
+      "pt-br": "{from} agora se chama {name}"
+    },
+    "Its keys and usage stayed with it.": {
+      "ja": "キーと使用状況はそのまま引き継がれました。",
+      "ko": "키와 사용량은 그대로 유지되었습니다.",
+      "fr": "Il a conservé ses clés et son utilisation.",
+      "pt-br": "As chaves e o uso continuaram com ele."
+    },
+    "See keys": {
+      "ja": "キーを見る",
+      "ko": "키 보기",
+      "fr": "Voir les clés",
+      "pt-br": "Ver chaves"
+    },
+    "{name} was removed": {
+      "ja": "{name}を削除しました",
+      "ko": "{name} 환경이 삭제되었습니다",
+      "fr": "{name} a été supprimé",
+      "pt-br": "{name} foi removido"
+    },
+    "{count} keys still work, and 1 was used today.": {
+      "ja": "{count}個のキーが有効で、1個は今日使われています。",
+      "ko": "키 {count}개가 아직 작동하며 그중 1개는 오늘 사용되었습니다.",
+      "fr": "{count} clés fonctionnent encore, dont 1 utilisée aujourd’hui.",
+      "pt-br": "{count} chaves ainda funcionam, e 1 foi usada hoje."
+    },
+    "{count} keys still work, and {used} were used today.": {
+      "ja": "{count}個のキーが有効で、{used}個は今日使われています。",
+      "ko": "키 {count}개가 아직 작동하며 그중 {used}개는 오늘 사용되었습니다.",
+      "fr": "{count} clés fonctionnent encore, dont {used} utilisées aujourd’hui.",
+      "pt-br": "{count} chaves ainda funcionam, e {used} foram usadas hoje."
+    }
   },
   "compare": {
     "Add a model": {
