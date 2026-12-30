@@ -6,7 +6,12 @@ import type { ReactNode } from "react";
 import { useEnvironment } from "./use-query";
 
 /** Pages that an environment can filter. The first is Home. */
-export const FILTERED: readonly (string | null)[] = [null, "usage", "requests"];
+export const FILTERED: readonly (string | null)[] = [
+  null,
+  "keys",
+  "usage",
+  "requests",
+];
 
 /** A link between console pages, which keeps the frame around them in place.
  * It reads the page from the layout and not from the address, because English

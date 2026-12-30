@@ -102,7 +102,7 @@ export function KeyFilter({
       placeholder={t("Search keys")}
       trigger={{
         "aria-label": `${t("Key")}, ${shown}`,
-        className: `${buttonVariants({ size: "page", variant: "secondary" })} max-w-60 border-control-border-accessible!`,
+        className: `${buttonVariants({ size: "page", variant: "secondary" })} max-w-60`,
         children: (
           <>
             <span className="truncate">{shown}</span>
