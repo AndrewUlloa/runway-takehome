@@ -506,6 +506,7 @@ function PolicyPage({
               {appealButton(t("Appeal"))}
             </>
           ),
+          lists: [{ title: options, rows: [challenge] }],
           facts: [
             [
               t("Key behind the blocks"),
@@ -561,6 +562,7 @@ function PolicyPage({
           ),
           lists: [
             { title: stillCan, rows: still(t("See usage and requests")) },
+            { title: options, rows: [challenge] },
           ],
           facts: [
             [t("Affects"), t("All projects, keys and the playground")],
@@ -597,6 +599,7 @@ function PolicyPage({
                 { ...support(CASE), note: t("Ask about this decision.") },
               ],
             },
+            { title: options, rows: [challenge] },
           ],
           facts: [
             [t("Affects"), t("The API and playground")],
@@ -623,8 +626,11 @@ function PolicyPage({
               {usagePolicy}
             </>
           ),
+          lists: [{ title: options, rows: [challenge] }],
           facts: [
             [t("Shared"), monthDay(TIMES.shared)],
+            [t("Removed"), moment(TIMES.removed)],
+            automated,
             rule,
             [t("What is off"), t("The public page and its link")],
           ],

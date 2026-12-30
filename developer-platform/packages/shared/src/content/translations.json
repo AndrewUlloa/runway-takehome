@@ -19550,12 +19550,6 @@
       "fr": "Si la suspension est maintenue",
       "pt-br": "Se a suspensão for mantida"
     },
-    "Your plan is canceled, fees already paid aren't refunded, and you lose access to the account and its assets.": {
-      "ja": "プランは解約され、支払い済みの料金は返金されません。アカウントとそのアセットにもアクセスできなくなります。",
-      "ko": "요금제가 취소되고 이미 낸 요금은 환불되지 않으며, 계정과 계정의 에셋에 접근할 수 없게 됩니다.",
-      "fr": "Votre forfait est résilié, les frais déjà payés ne sont pas remboursés, et vous perdez l’accès au compte et à ses ressources.",
-      "pt-br": "Seu plano é cancelado, os valores já pagos não são reembolsados e você perde o acesso à conta e aos arquivos dela."
-    },
     "Your appeal wasn't sent": {
       "ja": "異議申し立ては送信されませんでした",
       "ko": "이의 제기를 보내지 못했습니다",
@@ -19633,6 +19627,18 @@
       "ko": "답변 보내기",
       "fr": "Envoyer la réponse",
       "pt-br": "Enviar resposta"
+    },
+    "Your plan is canceled, fees already paid aren't refunded, and you can't use your remaining credits.": {
+      "ja": "プランは解約され、支払い済みの料金は返金されません。残りのクレジットも使えなくなります。",
+      "ko": "요금제가 취소되고 이미 낸 요금은 환불되지 않으며, 남은 크레딧도 사용할 수 없습니다.",
+      "fr": "Votre forfait est résilié, les frais déjà payés ne sont pas remboursés, et vous ne pouvez plus utiliser vos crédits restants.",
+      "pt-br": "Seu plano é cancelado, os valores já pagos não são reembolsados e você não pode usar os créditos restantes."
+    },
+    "You also lose access to the account and its assets.": {
+      "ja": "アカウントとそのアセットにもアクセスできなくなります。",
+      "ko": "계정과 계정의 에셋에도 접근할 수 없게 됩니다.",
+      "fr": "Vous perdez aussi l’accès au compte et à ses ressources.",
+      "pt-br": "Você também perde o acesso à conta e aos arquivos dela."
     }
   },
   "team": {
@@ -24478,18 +24484,6 @@
       "fr": "Les tâches en cours iront au bout, et les autres projets fonctionnent toujours.",
       "pt-br": "As tarefas em execução vão terminar, e os outros projetos ainda funcionam."
     },
-    "Tell us about your app and when you need this.": {
-      "ja": "アプリの内容と、必要な時期を教えてください。",
-      "ko": "앱에 대한 설명과 필요한 시기를 알려 주세요.",
-      "fr": "Parlez-nous de votre application et dites-nous pour quand c’est nécessaire.",
-      "pt-br": "Conte sobre seu app e quando você precisa disso."
-    },
-    "Tell us what it's for, so we can review it.": {
-      "ja": "審査できるように、用途を教えてください。",
-      "ko": "검토할 수 있도록 용도를 알려 주세요.",
-      "fr": "Dites-nous à quoi cela servira, pour que nous puissions l’examiner.",
-      "pt-br": "Diga para que serve, para podermos analisar."
-    },
     "The cap for {name} is now {credits}": {
       "ja": "{name}の上限が{credits}になりました",
       "ko": "이제 {name}의 한도는 {credits}입니다",
@@ -24999,6 +24993,12 @@
       "ko": "{waiting}개 대기 중, 약 {count}분",
       "fr": "{waiting} en attente, environ {count} minutes",
       "pt-br": "{waiting} em espera, cerca de {count} minutos"
+    },
+    "We're adding video to our app in March, so we expect more requests.": {
+      "ja": "3月にアプリへ動画機能を追加するため、リクエストが増える見込みです。",
+      "ko": "3월에 앱에 동영상 기능을 추가할 예정이라 요청이 늘어날 것으로 예상합니다.",
+      "fr": "Nous ajoutons la vidéo à notre application en mars et prévoyons donc plus de requêtes.",
+      "pt-br": "Vamos adicionar vídeo ao nosso app em março, por isso esperamos mais requisições."
     }
   },
   "performance": {

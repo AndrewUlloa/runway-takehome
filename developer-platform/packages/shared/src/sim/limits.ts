@@ -24,7 +24,6 @@ export interface LimitRequest {
   kind: LimitKind;
   model: ConsoleModel;
   amount: number;
-  why: string;
   at: number;
 }
 
