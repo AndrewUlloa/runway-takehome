@@ -5488,7 +5488,14 @@
       "ko": "아직 아무도 Runway 이용 약관에 동의하지 않아 요청이 실행되지 않습니다. 소유자나 관리자만 동의할 수 있습니다.",
       "fr": "Personne n’a encore accepté les Conditions d’utilisation de Runway, donc les requêtes ne s’exécutent pas. Seul un propriétaire ou un administrateur peut le faire.",
       "pt-br": "Ninguém aceitou os Termos de Uso da Runway ainda, então as requisições não rodam. Só um proprietário ou administrador pode aceitar."
-    }
+    },
+    "{people} got your request. It ends on {date}.": {
+      "ja": "{people}に依頼が届きました。期限は{date}です。",
+      "ko": "{people} 님이 요청을 받았습니다. {date}에 만료됩니다.",
+      "fr": "Votre demande est arrivée à {people}. Elle expire le {date}.",
+      "pt-br": "Seu pedido chegou a {people}. Ele expira em {date}."
+    },
+    "See your request": {}
   },
   "nav": {
     "Animate a still": {
@@ -21608,12 +21615,6 @@
       "ko": "나에게도 알려 드립니다",
       "fr": "Nous vous préviendrons aussi",
       "pt-br": "Também avisaremos você"
-    },
-    "{people} got your request. It ends on {date}.": {
-      "ja": "{people}に依頼が届きました。期限は{date}です。",
-      "ko": "{people} 님이 요청을 받았습니다. {date}에 만료됩니다.",
-      "fr": "Votre demande est arrivée à {people}. Elle expire le {date}.",
-      "pt-br": "Seu pedido chegou a {people}. Ele expira em {date}."
     },
     "No email is sent in this demo, so answer it as one of them.": {
       "ja": "このデモではメールは送信されないので、受け取った人として回答してみてください。",

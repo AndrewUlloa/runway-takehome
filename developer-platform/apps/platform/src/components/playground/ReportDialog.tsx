@@ -229,18 +229,23 @@ export function ReportDialog({ id, title, open, onClose }: Props) {
       pinned: true,
       actions: (
         <>
-          {!partial && (
-            <Button
-              blocked={working}
-              onClick={() => {
-                leave();
-                setStep("reason");
-              }}
-              size="lg"
-              variant="secondary"
-            >
-              {t("Back")}
+          {working ? (
+            <Button onClick={close} size="lg" variant="secondary">
+              {t("Close")}
             </Button>
+          ) : (
+            !partial && (
+              <Button
+                onClick={() => {
+                  leave();
+                  setStep("reason");
+                }}
+                size="lg"
+                variant="secondary"
+              >
+                {t("Back")}
+              </Button>
+            )
           )}
           <Button
             aria-describedby={unsigned ? "report-faith" : undefined}

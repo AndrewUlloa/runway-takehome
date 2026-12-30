@@ -15,13 +15,16 @@ import { CheckRow } from "./CheckRow";
 import { ListPage } from "./List";
 import { COUNTRIES, STATES } from "./places";
 
+/** It needs only a prompt, so any draft works with it. */
+const OTHER = "gen4.5";
+
 // The model, its rule and the verification company are made up. The place, the
 // kind of ID and the consent live only in this component until it closes.
 const COMPANY = "Example ID";
 const DAYS = "30";
 const TRIES_LEFT = "2";
-const OTHER_MODEL = MODELS.aleph2.name;
-const OTHER_ROUTE = `${ROUTES.playground}/aleph2`;
+const OTHER_MODEL = MODELS[OTHER].name;
+const OTHER_ROUTE = `${ROUTES.playground}/${OTHER}`;
 
 const EXAMPLES = [
   "needed",

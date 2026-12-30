@@ -58,7 +58,8 @@ export function useGate(returnTo?: () => HTMLElement | null) {
     }),
     terms: () => {
       const onDecline = () => setOpen(false);
-      if (state && !mayAccept(state)) return askAdminStep({ text, onDecline });
+      if (state && !mayAccept(state))
+        return askAdminStep({ text, state, onDecline });
       return termsStep({
         text,
         title: copy.terms ?? "",
