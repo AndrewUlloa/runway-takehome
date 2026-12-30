@@ -372,6 +372,41 @@ describe("translated pages", () => {
         "console",
         "settings",
       ],
+      "apps/platform/src/components/console/security/Security.tsx": [
+        "shared",
+        "console",
+        "security",
+      ],
+      "apps/platform/src/components/console/security/AuditLog.tsx": [
+        "shared",
+        "console",
+        "security",
+      ],
+      "apps/platform/src/components/console/security/AuditTable.tsx": [
+        "shared",
+        "console",
+        "security",
+      ],
+      "apps/platform/src/components/console/security/SignOnDialog.tsx": [
+        "shared",
+        "console",
+        "security",
+      ],
+      "apps/platform/src/components/console/security/KeyRulesDialog.tsx": [
+        "shared",
+        "console",
+        "security",
+      ],
+      "apps/platform/src/components/console/security/CopyLines.tsx": [
+        "shared",
+        "console",
+        "security",
+      ],
+      "apps/platform/src/components/console/security/words.ts": [
+        "shared",
+        "console",
+        "security",
+      ],
       "packages/shared/src/sim/settings.ts": ["shared", "console"],
       "apps/platform/src/components/console/routers/RouterPages.tsx": [
         "shared",

@@ -294,6 +294,39 @@ ${linked("Create a key in [API keys].", ROUTES.keys)}
 `,
   }),
   ...page({
+    path: ROUTES.security,
+    title: "Security",
+    summary:
+      "Single sign-on, rules for API keys and an audit log, for an organization.",
+    description: "Try single sign-on and key rules in a sample organization.",
+    art: CONSOLE_ART,
+    related: [ROUTES.keys, ROUTES.settings, ROUTES.logIn],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("Choose how people log in, and what keys are allowed to do.")} ${t("Every project follows the same rules.")}
+
+## ${t("Single sign-on")}
+
+1. ${t("Connect a login provider, such as Okta or Microsoft Entra ID.")}
+2. ${t("Show that you own your company's domain, with a TXT record.")}
+3. ${t("Test it with your own account.")}
+
+${t("Passwords still work until you require single sign-on.")} ${t("Before that, you decide about people outside your domain and save recovery codes.")} ${t("API keys are not affected.")}
+
+## ${t("Key rules")}
+
+${t("Set the longest time a key can last, and who can create production keys.")} ${t("You see which keys don't follow the rule first, and it starts on a date you pick.")}
+
+## ${t("Audit log")}
+
+${t("Who changed what, when and from where.")} ${t("Filter it, or download it as a CSV file.")}
+
+${t("This page is a proposal, and everything here is simulated.")}
+
+${linked("See your keys in [API keys].", ROUTES.keys)}
+`,
+  }),
+  ...page({
     path: ROUTES.logIn,
     title: "Log in",
     summary: "Log in with Google, Apple or your email address and password.",

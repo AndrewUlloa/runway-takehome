@@ -1,0 +1,98 @@
+import type { Text } from "@repo/shared/content/text";
+import type {
+  Change,
+  KeyRules,
+  Kind,
+  Role,
+} from "@repo/shared/sim/organization";
+
+export const roleName = (role: Role, { t }: Text) =>
+  ({
+    owner: t("Owner"),
+    admin: t("Admin"),
+    developer: t("Developer"),
+    billing: t("Billing admin"),
+    viewer: t("Viewer"),
+  })[role];
+
+export const kindName = (kind: Kind, { t }: Text) =>
+  ({
+    people: t("Login and people"),
+    keys: t("Keys"),
+    money: t("Money and limits"),
+    projects: t("Projects"),
+    webhooks: t("Webhooks"),
+  })[kind];
+
+export const limitName = (days: KeyRules["days"], { t }: Text) =>
+  days === null
+    ? t("No limit")
+    : days === 365
+      ? t("1 year")
+      : t("{count} days", { count: String(days) });
+
+export const creatorsName = (creators: KeyRules["creators"], { t }: Text) =>
+  creators === "admins" ? t("Admins only") : t("Admins and Developers");
+
+/** One line of the audit log. */
+export function changeText(change: Change, text: Text): string {
+  const { t, count, credits, monthDay } = text;
+  switch (change.what) {
+    case "sso-connected":
+      return t("Connected {provider}", { provider: change.name });
+    case "sso-required":
+      return t("Required single sign-on with {provider}", {
+        provider: change.name,
+      });
+    case "sso-optional":
+      return t("Stopped requiring single sign-on");
+    case "removed":
+      return t("Removed {name}", { name: change.name });
+    case "join-as":
+      return t("New people join as {role}", {
+        role: roleName(change.role, text),
+      });
+    case "codes-replaced":
+      return t("Replaced the recovery codes");
+    case "rule-scheduled":
+      return t("Scheduled a key rule for {date}", {
+        date: monthDay(change.startsAt),
+      });
+    case "rule-moved":
+      return t("Moved the key rule to {date}", {
+        date: monthDay(change.startsAt),
+      });
+    case "rule-changed":
+      return t("Changed the key rules");
+    case "rule-started":
+      return change.keys === 0
+        ? t("Key rule started")
+        : `${t("Key rule started")}. ${count(change.keys, "{count} key stopped", "{count} keys stopped")}`;
+    case "invited":
+      return t("Invited {name} as {role}", {
+        name: change.name,
+        role: roleName(change.role, text),
+      });
+    case "role-changed":
+      return t("Changed {name} from {from} to {to}", {
+        name: change.name,
+        from: roleName(change.from, text),
+        to: roleName(change.to, text),
+      });
+    case "invoice":
+      return t("Downloaded invoice {number}", { number: change.name });
+    case "cap":
+      return change.credits === null
+        ? t("Removed the cap for {project}", { project: change.name })
+        : t("Set the cap for {project} to {credits}", {
+            project: change.name,
+            credits: credits(change.credits),
+          });
+    case "key-created":
+      return t("Created key {name} {last4}", change);
+    case "key-expired":
+      return t("Key {name} {last4} expired", change);
+    case "key-disabled":
+      return t("Disabled key {name} {last4}", change);
+  }
+}

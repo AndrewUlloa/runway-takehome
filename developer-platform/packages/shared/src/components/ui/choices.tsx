@@ -15,6 +15,8 @@ interface Props<Value extends string> {
   value: Value;
   onChange: (value: Value) => void;
   hint?: ReactNode;
+  /** Under the label. */
+  note?: string;
   disabled?: boolean;
 }
 
@@ -25,6 +27,7 @@ export function Choices<Value extends string>({
   value,
   onChange,
   hint,
+  note,
   disabled,
 }: Props<Value>) {
   const id = useId();
@@ -33,6 +36,9 @@ export function Choices<Value extends string>({
       <p className="font-medium" id={id}>
         {label}
       </p>
+      {note && (
+        <p className="-mt-1.5 text-secondary text-text-secondary">{note}</p>
+      )}
       <RadioGroup
         aria-describedby={hint ? `${id}-hint` : undefined}
         aria-labelledby={id}

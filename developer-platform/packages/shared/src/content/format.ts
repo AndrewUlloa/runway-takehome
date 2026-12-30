@@ -106,6 +106,10 @@ export const shortDay = (time: number, lang: Lang = "en", weekday = false) =>
     day: "numeric",
   });
 
+/** Such as "one, two and three". */
+export const list = (items: readonly string[], lang: Lang = "en") =>
+  new Intl.ListFormat(LOCALES[lang].html).format(items);
+
 /** Such as Eastern Time. */
 export const timeZone = (lang: Lang = "en") =>
   new Intl.DateTimeFormat(LOCALES[lang].number, { timeZoneName: "longGeneric" })
