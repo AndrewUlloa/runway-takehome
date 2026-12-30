@@ -131,7 +131,7 @@ All five languages: the Quickstart is live in all five, and so are 42 more docs 
 | --- | --- | --- | --- | --- | --- | --- |
 | Model workspace | `/playground/{model}` | PLY-3 | Fail | Pass | Pass | Yes |
 | Compare models | `/playground/compare` | PLY-10 | Fail | Pass | Not reviewed | Yes |
-| ID or age check by location | Opens over the playground | PLY-2 | Open | Pass | Pass | No. Drawn in 12 states and confirmed by legal, but never built. Found on December 30 at 02:25 UTC and sent to Build the working playground |
+| ID or age check by location | `/playground/id-check`, a labeled example | PLY-2 | Not reviewed as built | Not reviewed as built | Not reviewed as built | No. Built in PR 68, open, with all 12 states. Nothing is collected, stored or sent |
 | Past runs | `/playground/history` | PLY-3 | Not reviewed | Pass | Not reviewed | Yes |
 | Import from Runway | Opens over the playground | PLY-6 | Fail | Pass | Not reviewed | Yes |
 | Shared by me | `/playground/shared` | PLY-11 | Fail | Pass | Not reviewed | Yes |
