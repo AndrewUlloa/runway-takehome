@@ -6,7 +6,7 @@ On December 30, 2026 Andrew asked when all the other pages would be up. The work
 
 ## How to read this
 
-- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `d6cc8b0`. Delivery can't open that address, so this comes from the source and that thread's report.
+- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `a336212`. "Test the live demo site" opened every live page there on December 30 except the component reference, and all of them passed. Buttons and forms were tried in English only, in Chromium only. The table is in `review/live-site.md` in the project files.
 - **Visual**, **Flow** and **Access.** are the three design reviews. A design is final when all three pass the same version. "Open" means a review is unfinished or waiting on a small fix. "Fail" means a finding has to be fixed first.
 - **Not drawn** means no screen has been submitted for review.
 
@@ -88,7 +88,7 @@ All five languages: only the Quickstart is translated. Every other docs page sti
 | --- | --- | --- | --- | --- | --- | --- |
 | Release list | `/releases` | DOC-4 | Open | Fail | Open | No |
 | Release post | `/releases/{slug}` | DOC-4 | Open | Fail | Open | No |
-| Redesign blog post | `/releases/{slug}` | DOC-4 | In review | Not reviewed | Not reviewed | No |
+| Redesign blog post | `/blog/rebuilding-the-docs`, planned as `/releases/{slug}` | DOC-4 | In review | Not reviewed | Not reviewed | Yes, as a draft in English |
 | Changelog | `/changelog` | DOC-4 | Open | Fail | Open | No |
 | Feeds | `/releases/rss.xml`, `/changelog/rss.xml` | DOC-4 | Not applicable | Not applicable | Not applicable | No |
 | Docs search | Opens over any docs page | DOC-6 | Open | Pass | Open | No |
