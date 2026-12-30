@@ -123,10 +123,12 @@ ${linked("Next: [make your first video].", ROUTES.quickstart)}
     body: (t, linked) => `
 ${t("The playground runs a prompt without a key or code. It shows the price before you run, then gives you the same request for the command line, Python, TypeScript, JavaScript, Go and cURL.")}
 
-${t("It has two starting points:")}
+${t("It has four starting points:")}
 
 - ${t("**Create a still** makes an image with Gen-4 Image, for {count} credits.", { count: `${MODELS.gen4_image.credits}` })}
 - ${t("**Swap an object** edits a clip with Aleph 2.0, for {count} credits a second.", { count: `${MODELS.aleph2.creditsPerSecond}` })}
+- ${t("**Change over time** edits a clip with Aleph 2.0, for {count} credits a second.", { count: `${MODELS.aleph2.creditsPerSecond}` })}
+- ${t("**Turn text into a shot** makes a video with Gen-4.5, for {count} credits a second.", { count: `${MODELS["gen4.5"].creditsPerSecond}` })}
 
 ${t("A new account gets {count} trial credits. That amount is a proposal in this concept, not a Runway offer. Trial credits work only here, not with the API.", { count: `${TRIAL_CREDITS}` })}
 

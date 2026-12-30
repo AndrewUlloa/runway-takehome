@@ -474,12 +474,6 @@
       "fr": "Installer le plugin",
       "pt-br": "Instalar o plugin"
     },
-    "It has two starting points:": {
-      "ja": "始め方は2つあります。",
-      "ko": "시작하는 방법은 두 가지입니다.",
-      "fr": "Il propose deux points de départ :",
-      "pt-br": "Há dois pontos de partida:"
-    },
     "It works until you disable it.": {
       "ja": "無効にするまで使えます。",
       "ko": "비활성화할 때까지 작동합니다.",
@@ -1158,7 +1152,30 @@
       "fr": "Lancez un prompt sur quatre modèles vidéo au maximum. Les générations sont simulées.",
       "pt-br": "Execute um prompt em até quatro modelos de vídeo. As execuções são simuladas."
     },
-    "Every playground run in your project, with its prompt, settings and code.": {}
+    "Every playground run in your project, with its prompt, settings and code.": {
+      "ja": "プロジェクトのプレイグラウンドでの実行を、プロンプト、設定、コードとともに一覧できます。",
+      "ko": "프로젝트의 모든 플레이그라운드 실행을 프롬프트, 설정, 코드와 함께 볼 수 있습니다.",
+      "fr": "Toutes les exécutions du Playground dans votre projet, avec leur prompt, leurs réglages et leur code.",
+      "pt-br": "Todas as execuções do Playground no seu projeto, com prompt, configurações e código."
+    },
+    "It has four starting points:": {
+      "ja": "始め方は4つあります。",
+      "ko": "시작하는 방법은 네 가지입니다.",
+      "fr": "Il propose quatre points de départ :",
+      "pt-br": "Há quatro pontos de partida:"
+    },
+    "**Change over time** edits a clip with Aleph 2.0, for {count} credits a second.": {
+      "ja": "**時間の経過で変化させる**では、Aleph 2.0でクリップを編集します。1秒あたり{count}クレジットです。",
+      "ko": "**시간에 따라 변화시키기**는 Aleph 2.0으로 클립을 편집합니다. 초당 {count} 크레딧이 듭니다.",
+      "fr": "**Changer au fil du temps** modifie un clip avec Aleph 2.0, pour {count} crédits par seconde.",
+      "pt-br": "**Mudar ao longo do tempo** edita um clipe com o Aleph 2.0, por {count} créditos por segundo."
+    },
+    "**Turn text into a shot** makes a video with Gen-4.5, for {count} credits a second.": {
+      "ja": "**テキストからカットを作る**では、Gen-4.5で動画を生成します。1秒あたり{count}クレジットです。",
+      "ko": "**텍스트로 장면 만들기**는 Gen-4.5로 동영상을 생성합니다. 초당 {count} 크레딧이 듭니다.",
+      "fr": "**Transformer un texte en plan** génère une vidéo avec Gen-4.5, pour {count} crédits par seconde.",
+      "pt-br": "**Transformar texto em tomada** gera um vídeo com o Gen-4.5, por {count} créditos por segundo."
+    }
   },
   "controls": {
     ", open billing": {
