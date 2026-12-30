@@ -169,7 +169,7 @@ How closely I looked: every page type and nearly every state at 390 in one theme
 
 Facts that match Runway's docs or the official SDK 4.32.0: `gen4.5` price, length, ratios and input limits, output format surcharges, the Product Ad price, versions and limits, Muse Video 2 references, Gen-4 Aleph's retirement on 30 July, and the exit code. Runway's inputs page also lists `672:1584` for `gen4.5` image to video. The SDK doesn't, so I left the screens' six ratios alone.
 
-**Docs build again, December 30, 2026: DOC-1 now passes.** I built PR 31 at `2e5a6be`. Credits, tier, limits and members belong to the organization on every page, and the roles match the product plan. Links between docs pages work. I compared the Pricing page's rates with Runway's pricing page, through a tool that summarizes a stored copy from December 29, and found no difference.
+**Docs build again, December 30, 2026: DOC-1 now passes.** I built PR 31 at `2e5a6be`. Credits, tier, limits and members belong to the organization on every page, and the roles match the product plan. Links between docs pages work. I then built the published commit, `d46ebf9`, and the quickstart fixes for S5, S9, S10 and S14 are in it. The live site itself can't be reached from this review. I compared the Pricing page's rates with Runway's pricing page, through a tool that summarizes a stored copy from December 29, and found no difference.
 
 **Analytics, December 30, 2026: DOC-8 passes.** I built PR 34 at `2237e78` and opened the overview, one page, links, searches, and an unknown page at 390 in dark. There were no page errors, and nothing was sent to another site. The words on the nine release and changelog pages are the same as in PR 27.
 
