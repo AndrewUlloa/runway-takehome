@@ -123,7 +123,11 @@ describe("Markdown", () => {
 
 describe("discovery files", () => {
   // The component sheet is for design review, and a blog draft isn't finished.
-  const unlisted = ["components.astro", "blog/rebuilding-the-docs.astro"];
+  const unlisted = [
+    "404.astro",
+    "components.astro",
+    "blog/rebuilding-the-docs.astro",
+  ];
 
   it("lists every page, and only pages that exist", () => {
     const built = readdirSync("src/pages", { recursive: true })
