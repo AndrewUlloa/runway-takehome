@@ -25101,6 +25101,12 @@
       "ko": "중단 없이 바꾸려면 지금은 유지하고 키 페이지에서 교체하세요.",
       "fr": "Pour la remplacer sans interruption, gardez-la pour l’instant et renouvelez-la depuis sa page.",
       "pt-br": "Para substituí-la sem interrupção, mantenha-a por enquanto e rotacione-a na página dela."
+    },
+    "Close{organization}": {
+      "ja": "閉鎖{organization}",
+      "ko": "닫기{organization}",
+      "fr": "Fermer{organization}",
+      "pt-br": "Encerrar{organization}"
     }
   },
   "webhooks": {

@@ -404,7 +404,9 @@ function Settings({ state, contract }: Console & { contract: boolean }) {
                       name: owner.name,
                     }),
                 {
-                  label: t("Close"),
+                  // Its own text: other languages have one word for closing an
+                  // organization and another for closing a dialog.
+                  label: t("Close{organization}", { organization: "" }),
                   more: t("Close {organization}", { organization }),
                   off: !owns,
                   run: () => show("close", "close"),
