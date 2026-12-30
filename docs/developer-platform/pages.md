@@ -22,7 +22,7 @@ Rules for going live:
 | Group | Builder | Blocked by | Next |
 | --- | --- | --- | --- |
 | 1. Console, first release | Build remaining console pages | The move to Next.js, which is nearly done. All designs pass all three reviews | Build all of them. Keyboard, screen reader and zoom checks need the built pages |
-| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The new folder structure. The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | The demo thread checks and publishes the first 20 pages (PR 28) after the Next.js move |
+| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The new folder structure. The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | The demo thread checks and publishes 42 pages (PR 28 and PR 31) after the Next.js move |
 | 3. Releases, changelog, search | Build releases, changelog and search | Built in English in PR 27 (`9d7feaa`): both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | The demo thread checks and publishes PR 27 after the Next.js move |
 | 4. Playground, other pages | Build the working playground | The move to Next.js, and playground findings in all three reviews. Past runs isn't drawn | Fix the shared findings, then compare |
 | 5. Console, later pages | Build remaining console pages | Design. Flow review has started: project settings, environments and Model Routers pass. Everything else is still to be submitted, so this is the longest wait in the plan | Three threads now draw them: Design API key console (keys, usage, limits, billing), Design members, policy and connections, and Design Enterprise and organization pages |
@@ -74,6 +74,16 @@ Only the Quickstart is live. The first 20 pages are built in PR 28 (`c10492f`) a
 - `/errors/`: `errors`, `task-failures`, `troubleshooting`
 - `/api-details/`: `sdks`, `versioning`, `versions/2024-11-06`
 - `/usage/tiers`
+
+The next 22 pages are built in PR 31 (`fd6ddd9`). It also settles the flow review's S10 to S13, which the flow review still has to check:
+
+- `/guides/`: `video`, `image`, `audio`, `3d`, `upscale-hdr`, `professional-outputs`, `projects-and-environments`, `api-keys`, `usage-and-performance`, `pricing`, `enterprise`
+- `/assets/inputs`
+- `/usage/`: `organizations-and-roles`, `request-tags`, `autobilling`, `workspace-reporting`, `aws-marketplace`, `attribution`
+- `/policies/`: `usage-rules`, `data-and-retention`, `warnings-and-appeals`
+- `/api-details/moderation`
+
+Still to build: models, recipes, sample apps, Characters, Model Routers, Workflows, reference media guidelines and authentication. Build the API reference has `/api`.
 
 All the pages, from product's page map:
 
