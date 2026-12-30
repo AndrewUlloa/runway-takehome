@@ -39,7 +39,7 @@ export function RadioCards<Value extends string>({
         >
           <span
             aria-hidden
-            className="mt-0.5 flex size-[18px] flex-none items-center justify-center rounded-full border border-control-border-accessible in-data-checked:border-action-primary in-data-checked:bg-action-primary"
+            className="mt-0.5 flex size-4.5 flex-none items-center justify-center rounded-full border border-control-border-accessible in-data-checked:border-action-primary in-data-checked:bg-action-primary"
           >
             <Radio.Indicator className="size-1.5 rounded-full bg-text-on-accent" />
           </span>

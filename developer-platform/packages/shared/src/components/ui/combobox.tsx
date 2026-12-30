@@ -107,7 +107,7 @@ export function Combobox({
             <div className="relative">
               <Search
                 aria-hidden
-                className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-text-secondary"
+                className="pointer-events-none absolute top-1/2 inset-s-3 -translate-y-1/2 text-text-secondary"
                 size={16}
                 strokeWidth={1.5}
               />
@@ -122,7 +122,7 @@ export function Combobox({
                   aria-label={t("Clear search")}
                   className={cn(
                     buttonVariants({ size: "icon" }),
-                    "absolute! top-1/2 right-1 -translate-y-1/2",
+                    "absolute! top-1/2 inset-e-1 -translate-y-1/2",
                   )}
                   data-slot="button"
                   onClick={() => {

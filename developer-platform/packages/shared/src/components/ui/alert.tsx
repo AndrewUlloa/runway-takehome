@@ -65,7 +65,7 @@ export function Alert({
     >
       <Icon
         aria-hidden
-        className="mt-[3px] flex-none self-start"
+        className="mt-0.75 flex-none self-start"
         size={16}
         strokeWidth={1.5}
       />
