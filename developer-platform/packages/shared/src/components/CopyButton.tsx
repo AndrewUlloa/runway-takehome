@@ -6,7 +6,13 @@ import {
   useReducedMotion,
 } from "motion/react";
 import * as m from "motion/react-m";
-import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  type ReactNode,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from "react";
 import { useText, type Words } from "../content/text";
 import { cn } from "../lib/utils";
 import { buttonVariants } from "./ui/button-variants";
@@ -40,7 +46,39 @@ export const COPY_MOTION = {
   failedFor: 3000,
 } as const;
 
-const ICONS = { idle: Copy, copied: Check, failed: CircleAlert };
+const COPY_ICONS = { idle: Copy, copied: Check, failed: CircleAlert };
+
+export type CopyStatus = keyof typeof COPY_ICONS;
+
+/** The icon and words of one state. They swap in place, wherever something is
+ * copied. */
+export function CopyState({
+  state,
+  children,
+}: {
+  state: CopyStatus;
+  children: ReactNode;
+}) {
+  const reduceMotion = useReducedMotion();
+  const Icon = COPY_ICONS[state];
+  return (
+    <LazyMotion features={domAnimation} strict>
+      <AnimatePresence initial={false} mode="popLayout">
+        <m.span
+          animate={COPY_MOTION.shown}
+          className="copy-state"
+          exit={reduceMotion ? undefined : COPY_MOTION.hidden}
+          initial={reduceMotion ? false : COPY_MOTION.hidden}
+          key={state}
+          transition={reduceMotion ? COPY_MOTION.reduced : COPY_MOTION.spring}
+        >
+          <Icon aria-hidden size={16} strokeWidth={1.5} />
+          {children}
+        </m.span>
+      </AnimatePresence>
+    </LazyMotion>
+  );
+}
 
 export function CopyButton({
   text,
@@ -55,7 +93,7 @@ export function CopyButton({
   onFailed,
 }: Props) {
   const { t } = useText(words);
-  const [state, setState] = useState<keyof typeof ICONS>("idle");
+  const [state, setState] = useState<CopyStatus>("idle");
   const [width, setWidth] = useState<number | "auto">("auto");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const reduceMotion = useReducedMotion();
@@ -89,7 +127,6 @@ export function CopyButton({
     onCopied?.();
   };
 
-  const Icon = ICONS[state];
   const visible = {
     idle: children ?? t("Copy"),
     copied: t("Copied"),
@@ -121,19 +158,9 @@ export function CopyButton({
           transition={transition}
         >
           <span className="copy-measure" ref={measure}>
-            <AnimatePresence initial={false} mode="popLayout">
-              <m.span
-                animate={COPY_MOTION.shown}
-                className="copy-state"
-                exit={reduceMotion ? undefined : COPY_MOTION.hidden}
-                initial={reduceMotion ? false : COPY_MOTION.hidden}
-                key={state}
-                transition={transition}
-              >
-                <Icon aria-hidden size={16} strokeWidth={1.5} />
-                {!iconOnly && <span>{visible[state]}</span>}
-              </m.span>
-            </AnimatePresence>
+            <CopyState state={state}>
+              {!iconOnly && <span>{visible[state]}</span>}
+            </CopyState>
           </span>
         </m.span>
       </button>
