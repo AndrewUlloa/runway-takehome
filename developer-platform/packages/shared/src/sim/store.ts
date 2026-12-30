@@ -56,6 +56,8 @@ export interface Share {
   request: GenerationRequest;
   clipSeconds: number | null;
   title: string;
+  /** Who shared it, if it isn't the visitor. */
+  by?: string;
   /** For screen readers. */
   alt: string;
   showPrompt: boolean;
@@ -109,6 +111,11 @@ export interface DemoState {
   shares: Share[];
   /** Shared pages that someone reported. They stay hidden during the review. */
   reported: string[];
+  /** Pages that were taken down, once the visitor appealed or sent a
+   * counter-notice. */
+  answered: string[];
+  /** Links from people who left that an owner or admin turned off. */
+  turnedOff: string[];
   /** Gifts that were claimed, by code, and what they added to the balance. */
   gifts: Partial<Record<string, number>>;
   /** Gifts that the account sent, newest first. */
@@ -139,6 +146,8 @@ export const emptyState = (): DemoState => ({
   comparison: null,
   shares: [],
   reported: [],
+  answered: [],
+  turnedOff: [],
   gifts: {},
   sentGifts: [],
   imports: null,
@@ -175,12 +184,18 @@ export function saveState(storage: Store, state: DemoState): boolean {
   }
 }
 
-/** Only what a visitor without an account can see stays: shared pages, and the
- * ones that were reported. */
+/** Only what a visitor without an account can see stays: shared pages, and
+ * which ones were reported or turned off. */
 export function logOutOf(state: DemoState): DemoState {
   const { loggedOut: _, ...account } = state;
-  const { shares, reported } = state;
-  return { ...emptyState(), shares, reported, loggedOut: account };
+  const { shares, reported, turnedOff } = state;
+  return {
+    ...emptyState(),
+    shares,
+    reported,
+    turnedOff,
+    loggedOut: account,
+  };
 }
 
 /** Opens the account in this browser again, or the sample one. What the visitor

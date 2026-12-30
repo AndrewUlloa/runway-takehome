@@ -784,6 +784,7 @@ ${linked("Find a failed request in [requests].", ROUTES.requests)}
 export const UNLISTED = [
   ROUTES.history,
   ROUTES.shared,
+  ROUTES.decision,
   ROUTES.import,
   ROUTES.gifts,
   ROUTES.idCheck,
