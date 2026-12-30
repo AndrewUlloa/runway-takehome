@@ -188,7 +188,7 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 | KEY-1 | Pass | |
 | KEY-4 | Pass | T16 moved to R3 |
 | BIL-1 | Pass | |
-| BIL-4 | Pass | T34, T36. T14 moved to R2 |
+| BIL-4 | Pass | T34. T14 moved to R2 |
 | USE-1 | Pass | |
 | POL-1 | Pass | T21 |
 
@@ -207,6 +207,8 @@ Delivery decided T18: in R1, hide Rotate, Change cap and autobilling. They appea
 T6 is withdrawn. The concept label is no longer required: [legal's plan](legal.md) records that Andrew removed it on December 29, 2026. P6 in the playground is withdrawn for the same reason.
 
 **Usage, exported again at 23:54 UTC on December 29, 2026: USE-1 passes.** This is the current version. The new custom dates error names the earliest date that works and offers another way out, and the phone keyboard state keeps the title and buttons in view. I added up all 30 days again: 48,260 for all keys and 29,840 for Production web. The late total, 47,510, also adds up. Storyboard app averages 1,804 credits a day over the last 7 days, so an organization average of 2,180 leaves about 376 for the other projects, which is believable. I read every dark state at 390 except the scroll views, and compared light at 390 and dark at 1440 as thumbnails. I didn't open 768 or 320.
+
+T36 closed in the emails at `4bf9457`. BIL-4a now has 15,300 credits and BIL-4b 2,100, at 2,180 a day, in all five languages. I read the source changes and didn't rebuild the emails.
 
 T20 and T25 closed in the emails at `b1db126`: both now say "Case", and BIL-3f covers the failed payment.
 
@@ -239,6 +241,7 @@ T1 to T5, T7 to T9 and T11 are fixed. T10 is fixed in the console spec at `d9191
 | T34 | Minor | BIL-4 | Requests that failed for lack of credits aren't in the numbers | `BIL-4-03` and `BIL-4-04` say requests failed with a 402, and offer See failed requests. Home still shows the same "4 of 292 requests failed" as before the balance ran out | Count them, or say the number covers tasks that started |
 | T35 | Minor | Home | Setup still ties a first video to paying | `ACC-Home-01` says "Two steps left before your first video". A new account can make things in the playground with trial credits | "Two steps left before your first API request" |
 | T36 | Minor | BIL-4 | The credit banner and the emails use different sample numbers | The banner has 15,300 credits at 2,180 a day. Emails BIL-4a and BIL-4b have 1,750 and 240 credits at 250 a day, for the same organization | Use one set. The emails are translated already, so check with that thread first |
+| T37 | Minor | USE-4 (R3) | The weekly summary doesn't fit the other usage numbers | The email says Northlight used 9,420 credits last week, and names a project, Catalog tests, that isn't in the console's project list. At 2,180 a day a week is about 15,260, and Storyboard app alone used 12,627 in the last 7 days of `USE-1-03-table` | Settle the total and the project names when the console draws USE-4 |
 
 To confirm: the support form shows `INTERNAL.BAD_OUTPUT.CODE01`. My reading tool reports the common code as `INTERNAL.BAD_OUTPUT.01`. Check it on the task failures page.
 
