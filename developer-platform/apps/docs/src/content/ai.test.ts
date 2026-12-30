@@ -156,6 +156,7 @@ describe("Markdown", () => {
     for (const path of [
       "/playground/shared",
       "/playground/gifts",
+      "/playground/shared/decision",
       "/playground/id-check",
       "/share/k7p2m",
       "/share/r4d8w",
@@ -484,6 +485,11 @@ describe("translated pages", () => {
         "performance",
       ],
       "apps/platform/src/components/console/performance/Charts.tsx": [
+        "shared",
+        "console",
+        "performance",
+      ],
+      "apps/platform/src/components/console/performance/Queue.tsx": [
         "shared",
         "console",
         "performance",
@@ -857,6 +863,31 @@ describe("translated pages", () => {
         "playground",
         "gifts",
         "gift",
+      ],
+      "apps/platform/src/components/playground/Decision.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
+        "lists",
+        "console",
+        "decision",
+      ],
+      "apps/platform/src/components/playground/AnswerDialogs.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
+        "lists",
+        "console",
+        "decision",
+      ],
+      "apps/platform/src/components/playground/LeftDialog.tsx": [
+        "lists",
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
       ],
       "apps/platform/src/components/playground/IdCheck.tsx": [
         "shared",

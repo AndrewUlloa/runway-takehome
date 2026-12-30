@@ -5842,6 +5842,36 @@
       "fr": "Renouveler la clé",
       "pt-br": "Rotacionar chave"
     },
+    "View case": {
+      "ja": "お問い合わせを見る",
+      "ko": "문의 보기",
+      "fr": "Voir le dossier",
+      "pt-br": "Ver caso"
+    },
+    "Appeal": {
+      "ja": "異議申し立て",
+      "ko": "이의 제기",
+      "fr": "Faire un recours",
+      "pt-br": "Recorrer"
+    },
+    "Your answer": {
+      "ja": "回答",
+      "ko": "답변",
+      "fr": "Votre réponse",
+      "pt-br": "Sua resposta"
+    },
+    "Send appeal": {
+      "ja": "異議申し立てを送信",
+      "ko": "이의 제기 보내기",
+      "fr": "Envoyer le recours",
+      "pt-br": "Enviar recurso"
+    },
+    "Appeal this decision": {
+      "ja": "この決定に異議を申し立てる",
+      "ko": "이 결정에 이의 제기",
+      "fr": "Contester cette décision",
+      "pt-br": "Recorrer desta decisão"
+    },
     "Examples": {
       "ja": "例",
       "ko": "예시",
@@ -6993,12 +7023,6 @@
       "ko": "이 카드 사용",
       "fr": "Utiliser cette carte",
       "pt-br": "Usar este cartão"
-    },
-    "View case": {
-      "ja": "お問い合わせを見る",
-      "ko": "문의 보기",
-      "fr": "Voir le dossier",
-      "pt-br": "Ver caso"
     },
     "Visa ending in {last4}": {
       "ja": "末尾{last4}のVisa",
@@ -9983,12 +10007,6 @@
       "ko": "공개 링크 {count}개",
       "fr": "{count} liens publics",
       "pt-br": "{count} links públicos"
-    },
-    "Open Requests": {
-      "ja": "リクエストを開く",
-      "ko": "요청 열기",
-      "fr": "Ouvrir Requêtes",
-      "pt-br": "Abrir Requisições"
     }
   },
   "home": {
@@ -14417,7 +14435,26 @@
       "ko": "지금 나가도 요청이 접수될 수 있습니다.",
       "fr": "Si vous quittez maintenant, votre demande peut quand même nous parvenir.",
       "pt-br": "Se você sair agora, ainda podemos receber seu pedido."
-    }
+    },
+    "Links from people who left {organization} stay on.": {},
+    "Your links": {},
+    "Counter-notice sent": {},
+    "See the copyright claim": {},
+    "Appeal received": {},
+    "See why, or appeal": {},
+    "From people who left {organization}": {},
+    "Taken down": {},
+    "{name}, {date}": {},
+    "Shared by {name}.": {},
+    "Why it stays off": {},
+    "Link turned off.": {},
+    "Turn off {person}'s link?": {},
+    "{name} left {organization}, so owners and admins manage this link. You can turn it back on later, but you can't change what it shows.": {},
+    "Turn {person}'s link back on?": {},
+    "It was on when {name} left {organization}. Anyone with the link can see the page again, at the same address.": {},
+    "{parts}, {name}'s name": {},
+    "{name} turned this link off": {},
+    "{name} did that before leaving {organization}, so it stays off. You can only turn on a link that was on when the person left.": {}
   },
   "import": {
     "Connect your Runway app account": {
@@ -19982,12 +20019,6 @@
       "fr": "Il y a peut-être plus récent que cette page.",
       "pt-br": "Pode haver algo mais novo que esta página."
     },
-    "Appeal this decision": {
-      "ja": "この決定に異議を申し立てる",
-      "ko": "이 결정에 이의 제기",
-      "fr": "Contester cette décision",
-      "pt-br": "Recorrer desta decisão"
-    },
     "Rule": {
       "ja": "ルール",
       "ko": "규칙",
@@ -20467,12 +20498,6 @@
       "ko": "잘못된 결정이라고 생각하면 이의를 제기할 수 있습니다.",
       "fr": "Si vous pensez qu’il s’agit d’une erreur, vous pouvez faire un recours.",
       "pt-br": "Se você acha que é um engano, pode recorrer."
-    },
-    "Appeal": {
-      "ja": "異議申し立て",
-      "ko": "이의 제기",
-      "fr": "Faire un recours",
-      "pt-br": "Recorrer"
     },
     "Key behind the blocks": {
       "ja": "ブロックの原因となったキー",
@@ -21019,12 +21044,6 @@
       "ko": "업로드를 껐으며 이제 API에 전달되기 전에 하나씩 확인합니다.",
       "fr": "Nous avons désactivé les imports et vérifions maintenant chaque logo avant qu’il n’atteigne l’API.",
       "pt-br": "Desativamos os uploads e agora verificamos cada um antes que chegue à API."
-    },
-    "Send appeal": {
-      "ja": "異議申し立てを送信",
-      "ko": "이의 제기 보내기",
-      "fr": "Envoyer le recours",
-      "pt-br": "Enviar recurso"
     },
     "We'll email {email} when there's a decision.": {
       "ja": "決定したら{email}にメールでお知らせします。",
@@ -22989,12 +23008,6 @@
       "ko": "나에게도 알려 드립니다",
       "fr": "Nous vous préviendrons aussi",
       "pt-br": "Também avisaremos você"
-    },
-    "{people} got your request. It ends on {date}.": {
-      "ja": "{people}に依頼が届きました。期限は{date}です。",
-      "ko": "{people} 님이 요청을 받았습니다. {date}에 만료됩니다.",
-      "fr": "Votre demande est arrivée à {people}. Elle expire le {date}.",
-      "pt-br": "Seu pedido chegou a {people}. Ele expira em {date}."
     },
     "No email is sent in this demo, so answer it as one of them.": {
       "ja": "このデモではメールは送信されないので、受け取った人として回答してみてください。",
@@ -27179,7 +27192,19 @@
       "ko": "지난 1시간",
       "fr": "Dernière heure",
       "pt-br": "Última hora"
-    }
+    },
+    "10 minutes ago": {},
+    "5 minutes ago": {},
+    "A live chart needs at least 5 requests.": {},
+    "Longest": {},
+    "Longest wait": {},
+    "No request left the queue in this time.": {},
+    "Queue wait, last 10 minutes": {},
+    "The newest request waited {time}.": {},
+    "Typical": {},
+    "Typical wait": {},
+    "{count} request is waiting now.": {},
+    "{count} requests are waiting now.": {}
   },
   "models": {
     "Makes": {
@@ -28464,12 +28489,6 @@
       "fr": "Depuis le {date}",
       "pt-br": "Desde {date}"
     },
-    "Now": {
-      "ja": "現在",
-      "ko": "지금",
-      "fr": "Maintenant",
-      "pt-br": "Agora"
-    },
     "From {date}": {
       "ja": "{date}から",
       "ko": "{date}부터",
@@ -28871,12 +28890,6 @@
       "ko": "바뀌는 내용",
       "fr": "Ce qui change",
       "pt-br": "O que muda"
-    },
-    "Your answer": {
-      "ja": "回答",
-      "ko": "답변",
-      "fr": "Votre réponse",
-      "pt-br": "Sua resposta"
     },
     "Agreed": {
       "ja": "同意済み",
@@ -29287,12 +29300,6 @@
       "ko": "이메일 변경",
       "fr": "Modifier l’e-mail",
       "pt-br": "Mudar e-mail"
-    },
-    "Send again": {
-      "ja": "もう一度送る",
-      "ko": "다시 보내기",
-      "fr": "Renvoyer",
-      "pt-br": "Enviar de novo"
     },
     "Send a test": {
       "ja": "テストを送信",
@@ -29824,12 +29831,6 @@
       "fr": "En préparation",
       "pt-br": "Preparando"
     },
-    "Ready": {
-      "ja": "準備完了",
-      "ko": "준비됨",
-      "fr": "Prêt",
-      "pt-br": "Pronto"
-    },
     "Didn't finish": {
       "ja": "未完了",
       "ko": "미완료",
@@ -30064,12 +30065,6 @@
       "fr": "Configurer les exports mensuels",
       "pt-br": "Configurar exportações mensais"
     },
-    "Set up": {
-      "ja": "設定",
-      "ko": "설정하기",
-      "fr": "Configurer",
-      "pt-br": "Configurar"
-    },
     "{count} row": {
       "ja": "{count}行",
       "ko": "{count}행",
@@ -30213,12 +30208,6 @@
       "ko": "{count}행.",
       "fr": "{count} lignes.",
       "pt-br": "{count} linhas."
-    },
-    "Turning off…": {
-      "ja": "オフにしています…",
-      "ko": "끄는 중…",
-      "fr": "Désactivation…",
-      "pt-br": "Desativando…"
     },
     "Monthly exports weren't turned off": {
       "ja": "毎月のエクスポートをオフにできませんでした",
@@ -30611,6 +30600,88 @@
       "ko": "주 검색",
       "fr": "Rechercher un État",
       "pt-br": "Buscar estados"
+    }
+  },
+  "decision": {
+    "Example: If you're in the EU, you may be able to use an independent dispute body or go to court.": {},
+    "Claimed by": {},
+    "Work": {},
+    "We received your appeal": {},
+    "The page stays down while someone who wasn't part of the first decision reviews it. We'll email you the result.": {},
+    "We removed your shared page": {},
+    "“{title}” broke the Usage Policy on real people without consent. A person made this decision. Your result is still in History.": {},
+    "Your page is back": {},
+    "We looked again and the page follows the policy. The link works, with the same address.": {},
+    "Your page stays removed": {},
+    "We looked again and still think it breaks the Usage Policy on real people without consent.": {},
+    "We sent your counter-notice": {},
+    "Under US law, we restore the page 10 to 14 business days after we get your counter-notice, unless the person who made the claim tells us they've gone to court.": {},
+    "Someone claimed copyright": {},
+    "We took “{title}” down because of a legal claim. If you think it's a mistake, you can send a counter-notice.": {},
+    "View claim": {},
+    "Send counter-notice": {},
+    "Update on your counter-notice": {},
+    "The page is back at the same address. The person who made the claim didn't tell us they'd gone to court.": {},
+    "The page stays removed. The person who made the claim told us they've gone to court.": {},
+    "You may want to get legal advice.": {},
+    "We removed the page": {},
+    "Thank you for telling us. The link no longer works.": {},
+    "We're looking again": {},
+    "A different person will review it. This is the last review. We'll email you the result.": {},
+    "We didn't remove the page": {},
+    "We reviewed it and it follows the Usage Policy. If you disagree, ask for another review.": {},
+    "Ask for another review": {},
+    "We reviewed your report again and removed the page. The link no longer works.": {},
+    "The page stays up": {},
+    "We reviewed your report again. The page doesn't break the Usage Policy. Its public link still works.": {},
+    "Your page: removed": {},
+    "Your appeal: page is back": {},
+    "Your appeal: page stays removed": {},
+    "Your page: copyright claim": {},
+    "Your counter-notice: page is back": {},
+    "Your counter-notice: page stays removed": {},
+    "Your report: page removed": {},
+    "Your report: page stays up": {},
+    "Second review: page removed": {},
+    "Second review: page stays up": {},
+    "We couldn't send your request. The page is still up.": {},
+    "Back to Shared": {},
+    "The pages, people and decisions are made up. Nothing is sent.": {},
+    "This is what the person who made the claim sent us.": {},
+    "Case {id}": {},
+    "Copyright claim": {},
+    "Page stays removed": {},
+    "Page restored": {},
+    "Sending appeal": {},
+    "If you leave now, we may still get your appeal.": {},
+    "Tell us why “{title}” follows the policy. Someone who wasn't part of the first decision reviews it.": {},
+    "We couldn't send your appeal. The page is still down.": {},
+    "A sample appeal, filled in for you. Nothing is sent.": {},
+    "Why is this a mistake?": {},
+    "Nobody in this video is real. I made it from a video of an empty lot.": {},
+    "Sending counter-notice": {},
+    "If you leave now, we may still get your counter-notice.": {},
+    "The person who made the claim gets a copy, including your contact details.": {},
+    "The court statement changed with your country. Read it and check the box again.": {},
+    "We couldn't send your counter-notice. The page is still down.": {},
+    "Send a counter-notice": {},
+    "Removed page": {},
+    "A sample counter-notice, filled in for you. Nothing is sent.": {},
+    "Country": {},
+    "Under penalty of perjury, I believe in good faith that this was removed by mistake or misidentification.": {},
+    "I consent to the jurisdiction of the US federal district court for the area of my address, and I'll accept legal papers from the person who made the claim or their agent.": {},
+    "I consent to the jurisdiction of any US federal district court where Runway can be found, and I'll accept legal papers from the person who made the claim or their agent.": {},
+    "Decision about a page": {
+      "ja": "ページに関する決定",
+      "ko": "페이지에 대한 결정",
+      "fr": "Décision concernant une page",
+      "pt-br": "Decisão sobre uma página"
+    },
+    "What we decided about a shared page, and how to answer.": {
+      "ja": "共有ページに関する決定と、その回答方法。",
+      "ko": "공유 페이지에 대한 결정과 답변 방법입니다.",
+      "fr": "Ce que nous avons décidé au sujet d’une page partagée, et comment répondre.",
+      "pt-br": "O que decidimos sobre uma página compartilhada e como responder."
     }
   }
 }
