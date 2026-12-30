@@ -22,10 +22,10 @@ interface Props {
    * repository draws them. The build stops when the image is missing. */
   art: string;
   /** Keeps the post out of search engines, even once the docs are public. */
-  draft?: boolean;
+  unlisted?: boolean;
 }
 
-const { title, description, art, draft } = Astro.props;
+const { title, description, art, unlisted } = Astro.props;
 const card = {
   title,
   path: Astro.url.pathname.replace(/(\/|\.html)$/, ""),
@@ -36,9 +36,9 @@ const card = {
 };
 ---
 
-<Base title={draft ? `${title} · Draft` : title} description={description} card={card}>
+<Base title={title} description={description} card={card}>
   <Fragment slot="head">
-    {draft && !HIDDEN && <meta name="robots" content="noindex, nofollow">}
+    {unlisted && !HIDDEN && <meta name="robots" content="noindex, nofollow">}
   </Fragment>
   <div class="shell post-shell" data-plain>
     <header class="site-header">

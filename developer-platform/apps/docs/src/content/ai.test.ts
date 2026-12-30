@@ -224,7 +224,7 @@ describe("an address with no page", () => {
 });
 
 describe("discovery files", () => {
-  // The component sheet is for design review, and a blog draft isn't finished.
+  // The component sheet is for design review, and the redesign post is a concept.
   const unlisted = [
     "404.astro",
     "components.astro",
@@ -281,7 +281,7 @@ describe("discovery files", () => {
       expect(markdown, path).not.toMatch(/\]\([^)]*\/llms(-full)?\.txt/);
   });
 
-  it("keeps the blog draft away from assistants and search", () => {
+  it("keeps the redesign post away from assistants and search", () => {
     for (const file of [llms(), llmsFull(), sitemap()])
       expect(file).not.toMatch(/\/blog|rebuilding-the-docs/i);
   });
