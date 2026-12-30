@@ -71,7 +71,7 @@ The colored line above the title says how serious the email is. Red is for somet
 ## Sending rules
 
 1. **Required emails cannot be turned off.** They cover money, access, keys, policy and terms. They have no unsubscribe link, and the footer says why.
-2. **Optional emails are off until chosen, with one exception.** ACC-3b, which tells someone their invitation was accepted, is on by default. All of them link to Email settings, where they can be turned off.
+2. **Optional emails are off until chosen, with one exception.** ACC-3b, which tells someone their invitation was accepted, is on by default. Every one has a footer link that turns it off or opens Email settings.
 3. **Promotional emails need consent and one-click unsubscribe.** These are the first request tip (ACC-1c) and the monthly release digest (DOC-4). Both also need Runway's postal address. The digest starts only after the subscriber confirms the address (DOC-4b).
 4. **One email per event.** Limits send at 80% and 100%, once each per period. A payment incident sends one email per attempt, then one when it recovers. If the console can't confirm a one-time payment, the next email is the receipt (BIL-1) or the failure (BIL-3f).
 5. **No email when nothing is needed.** Tasks marked `THROTTLED` are waiting for a free slot and run on their own. A single blocked request returns an error in the API and the console, not an email.
@@ -79,6 +79,7 @@ The colored line above the title says how serious the email is. Red is for somet
 7. **Every email has a matching screen**, so someone who misses the email still finds the problem in the console.
 8. **Runway never emails someone who has not claimed a gift.** The sender shares the link. The first email to the recipient is PLY-8d, after they claim it.
 9. **Send from a Runway domain with SPF, DKIM and DMARC.** Keep account mail separate from marketing mail, so complaints about one do not affect the other.
+10. **A link in the email never unsubscribes by itself.** Some mail scanners open every link. The link opens a page with one **Turn off** button and no login (R3-ACC-7-03). The unsubscribe button in a mail app works at once, because it sends a POST request ([RFC 8058](https://www.rfc-editor.org/rfc/rfc8058)). Optional and promotional emails need the `List-Unsubscribe` and `List-Unsubscribe-Post` headers for that.
 
 ### Warning levels
 
