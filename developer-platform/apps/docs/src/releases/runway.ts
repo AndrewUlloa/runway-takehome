@@ -8,6 +8,7 @@ import { LANGS, type Lang, localPath } from "@repo/shared/content/locales";
 import { absolute } from "@repo/shared/content/site";
 import { PRESETS } from "@repo/shared/sim/presets";
 import { Marked } from "marked";
+import { findContent } from "../content/content";
 import fr from "./runway-changelog.fr.md?raw";
 import ja from "./runway-changelog.ja.md?raw";
 import ko from "./runway-changelog.ko.md?raw";
@@ -61,6 +62,14 @@ function addressOf(to: string, models: readonly string[]): string {
   return page;
 }
 
+/** The same page in this language, or in English while a guide isn't translated. */
+function addressIn(address: string, lang: Lang) {
+  if (!address.startsWith("/")) return address;
+  const [page] = address.split("#");
+  const onlyEnglish = findContent(page, "en") && !findContent(page, lang);
+  return onlyEnglish ? address : localPath(address, lang);
+}
+
 const slug = (text: string) =>
   text
     .toLowerCase()
@@ -107,10 +116,10 @@ const entriesOf = (source: string, lang: Lang): readonly Entry[] =>
     const models = [...english.written.matchAll(/\(`([\w.]+)`\)/g)].map(
       ([, id]) => id,
     );
-    const body = written.replace(/\]\(([^)\s]+)\)/g, (_, to) => {
-      const address = addressOf(to, models);
-      return `](${address.startsWith("/") ? localPath(address, lang) : address})`;
-    });
+    const body = written.replace(
+      /\]\(([^)\s]+)\)/g,
+      (_, to) => `](${addressIn(addressOf(to, models), lang)})`,
+    );
     return {
       date,
       title: plain(heading),

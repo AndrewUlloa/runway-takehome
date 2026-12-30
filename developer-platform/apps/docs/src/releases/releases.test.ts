@@ -7,7 +7,7 @@ import {
 } from "@repo/shared/content/locales";
 import { PRESETS } from "@repo/shared/sim/presets";
 import { describe, expect, it } from "vitest";
-import { findPage } from "../content/pages";
+import { findPage, resolve } from "../content/pages";
 import { CATEGORIES, CHANGES, DAYS_OF_CHANGES, wordsOfChange } from "./changes";
 import { feed } from "./feed";
 import { changelogFeed, releasesFeed } from "./feeds";
@@ -92,7 +92,11 @@ describe("release posts and the changelog", () => {
         );
         expect(links(body), name).toEqual(
           links(runway.body)
-            .map((to) => (to.startsWith("/") ? localPath(to, lang) : to))
+            .map((to) => {
+              if (!to.startsWith("/")) return to;
+              // The playground's models aren't in the list of pages.
+              return resolve(to, lang) ?? localPath(to, lang);
+            })
             .sort(),
         );
         for (const [, to] of body.matchAll(/\]\((\/[^)#]*)/g))
