@@ -1,5 +1,5 @@
 ---
-// A draft. The English Releases page has a card for it. It isn't in src/content/pages.ts,
+// The English Releases page has a card for this post. It isn't in src/content/pages.ts,
 // so llms.txt, the sitemap and the menus leave it out. The same text is in the Paper file "Runway Dev · Blog post".
 import { Image } from "astro:assets";
 import { CodeBlock } from "@repo/shared/CodeBlock";
@@ -37,7 +37,6 @@ import Figure from "../../components/blog/Figure.astro";
 import Film from "../../components/blog/Film.astro";
 import Languages from "../../components/blog/Languages.astro";
 import Plain from "../../components/blog/Plain.astro";
-import Todo from "../../components/blog/Todo.astro";
 import Blog from "../../layouts/Blog.astro";
 
 const title = "Rebuilding the Runway Dev docs";
@@ -47,7 +46,7 @@ const summary =
 const HEADINGS = {
   compare: "Side by side",
   kept: "What we kept",
-  pods: "One person, 32 pods",
+  pods: "One person, 38 pods",
   groups: "Six groups for 63 pages",
   samples: "3,220 code samples from three lists",
   credits: "The first call that would have failed",
@@ -147,6 +146,10 @@ const PODS = [
     "Checking, 5",
     "Pixels, flows, accessibility, the live site, missed requests",
   ],
+  [
+    "Fixing, 6",
+    "Lint rules, page edges on phones, breadcrumbs, the original wording, page titles on scroll, the docs home",
+  ],
   ["Writing, 1", "This post"],
 ];
 
@@ -214,7 +217,7 @@ const MORE = [
 ];
 ---
 
-<Blog title={title} description={summary} art="blog-rebuilding-the-docs" draft>
+<Blog title={title} description={summary} art="blog-rebuilding-the-docs" unlisted>
   <div class="post-page">
     <header class="post-header">
       <div class="post-heading">
@@ -227,7 +230,7 @@ const MORE = [
         <h1>{title}</h1>
         <p class="post-summary">{summary}</p>
         <div class="post-byline">
-          <p><Todo inline>Publish date</Todo> · by <strong>Andrew Ulloa</strong></p>
+          <p><time datetime="2026-12-30">December 30, 2026</time> · by <strong>Andrew Ulloa</strong></p>
           <p>This is a concept. Runway hasn’t written, reviewed or published it.</p>
         </div>
       </div>
@@ -310,18 +313,17 @@ const MORE = [
           ]}
           caption="An illustration of a Messages conversation, with the titles, pictures and videos the pages really send."
         />
-        <p>We took the old site’s pictures and measurements on December 30, 2026, in Chrome set to each size and in the dark theme. The devices around them are drawings. We haven’t repeated this on real ones.</p>
 
         <h2 id="kept">{HEADINGS.kept}</h2>
         <p>We kept Astro. Docs are pages to read, and Astro sends them as plain HTML, with JavaScript only for the parts that need it, such as the code tabs and the menus.</p>
         <p>The console and the playground are a different kind of thing. You sign in, change settings, run a model and come back to the result. That side is a Next.js app on the App Router. The two share one set of components, colors, text and translations, so moving from a guide to the playground shouldn’t feel like changing sites.</p>
         <p>They also share one address. A single deployment holds both apps, and a list of rules decides which one answers. That broke something. We had been using middleware to send Markdown to coding agents that ask for it, and middleware doesn’t run in this setup. The same rules do that job now.</p>
-        <p>We kept the words too, in the end. We had rewritten the guides, the API reference and the model pages as we moved them. Then the person directing the project asked why, and we put the original text back. What changed is how you find it, read it and copy from it. Four facts on the SDK page are corrected: the Python version, the timeout, a status and the name of an error. Pages the old site didn’t have, such as Limits and API keys, are new writing.</p>
+        <p>We kept the words too, in the end. We had rewritten the guides, the API reference and the model pages as we moved them. Then the person directing the project asked why, and we put the original text back. What changed is how you find it, read it and copy from it. The docs home is the one place we trimmed it, so that the description on every card fits on two lines. Four facts on the SDK page are corrected: the Python version, the timeout, a status and the name of an error. Pages the old site didn’t have, such as Limits and API keys, are new writing.</p>
         <p>We also kept the addresses. People link to our docs from blog posts, support replies and code comments, and a redesign is a poor reason to break those links. There is one exception. We had been publishing the same changelog at two addresses, so one now redirects to the other.</p>
         <p>We moved in steps. The Quickstart, sign-up, credits, API keys and the playground came first. The rest followed a group at a time. Build, the largest, came last. All 63 old pages now have a new version at the address they had before. There’s also a page for each of 91 models and two we’ve retired, a reference page for each API operation, seven release posts and a changelog of 107 entries.</p>
 
         <h2 id="pods">{HEADINGS.pods}</h2>
-        <p>One person directed this project. Claude agents did the research, drawing, building and checking. We called each agent a pod, and gave it a name, one job and its own list. So far there have been 32:</p>
+        <p>One person directed this project. Claude agents did the research, drawing, building and checking. We called each agent a pod, and gave it a name, one job and its own list. So far there have been 38:</p>
         <dl class="post-rows">
           {PODS.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
         </dl>
@@ -330,8 +332,8 @@ const MORE = [
         <p><strong>Nobody approved their own drawing.</strong> Each design went through three reviews: how it looks, whether the steps have gaps, and accessibility. The reviewers were pods that hadn’t drawn it. All three had to pass the same version, and a change after that sent the affected screens back to all three. It’s slow, and it’s how we caught the worst mistake in this post, which we’ll get to.</p>
         <p><strong>We lost work anyway.</strong> Less than two hours in, the person directing it all noticed that requests were going missing. So we started a pod whose only job was to compare everything we’d been asked for with what existed. Of 67 requests, 25 were done, 36 were underway, and six were on nobody’s list.</p>
         <p>Most of the six had a written plan. The pod that wrote the plans had finished, and nobody had picked them up. The share pictures were one of them: 239 had been made, and not one was connected to a page.</p>
-        <p>The fix was a list. It holds every request in its original words, with an owner and the evidence that it’s done, and the pod that runs releases keeps it. A written plan doesn’t count as done. At the last count it had 79 requests, with 72 done, seven underway and none missed.</p>
-        <p><strong>We started with too many designers.</strong> When we took that count, seven pods were drawing and one was building. We added builders, twelve in the end, and gave each its own part of the site. They sent their work as pull requests, more than 110 of them merged so far, and a single pod put the pieces together and published.</p>
+        <p>The fix was a list. It holds every request in its original words, with an owner and the evidence that it’s done, and the pod that runs releases keeps it. A written plan doesn’t count as done. At 21:41 UTC on December 30 it had 113 requests, with 100 done, 13 underway and none missed.</p>
+        <p><strong>We started with too many designers.</strong> When we took that count, seven pods were drawing and one was building. We added builders, twelve in the end, and gave each its own part of the site. They sent their work as pull requests, more than 135 of them merged so far, and a single pod put the pieces together and published. Near the end we added six more for smaller jobs, such as breadcrumbs that weren’t links.</p>
         <p><strong>Some decisions stayed with a person.</strong> The typeface, keeping docs in Astro and the platform in Next.js, how much to build, and whose name goes on this post. A pod could bring a choice with a recommendation. While it waited, it carried on with anything that could be undone.</p>
         <p>There’s a limit to this. The pods that check are the same kind of agent as the pods that build, so they can miss the same things. A pass from the legal pod isn’t a lawyer’s, and a pass from the accessibility pod isn’t the same as someone using the site with a screen reader every day. Neither of those has happened yet.</p>
 
@@ -356,7 +358,6 @@ const MORE = [
         <p>A second script runs all 3,220 against a stand-in for the API on our own machine and checks the request each one sends. Then it does something we’d recommend to anyone who writes samples: it makes the task fail. A sample that waits for a result has to stop and say why. If it exits as though nothing happened, the check reports it:</p>
         <CodeBlock client:visible code={VERIFY} copyLabel="Copy verify.mjs code" language="javascript" title="verify.mjs" />
         <p>All 3,220 pass, though the ones for each model share a template and skip the failing run. That shows the samples send the request we meant them to send. It doesn’t show that the live API accepts it, because the stand-in is ours too.</p>
-        <Todo>Result of running the samples against the live API.</Todo>
         <p>Writing the list also turned up a gap. Our Python and Node SDKs cover 73 of the 74 operations, and <code>POST /v1/audio_to_audio</code> is in neither. Its page says so. Go, Java, PHP and Ruby have no official SDK, so their samples are labeled as plain HTTP.</p>
 
         <h2 id="credits">{HEADINGS.credits}</h2>
@@ -364,7 +365,6 @@ const MORE = [
         <p>The worst one was ours. Our new path went from sign-up to an API key to the first call, and it never mentioned credits. A new account needs them before it can generate anything, so every new developer would have done exactly what we said and got an error. The old Quickstart had this step. Our draft had lost it.</p>
         <p>The Quickstart has the step again. You add credits before you generate anything.</p>
         <p>While fixing it, we noticed that no page of the old docs says what the API returns when the balance is empty. The demo’s console and our video guide say <code>402</code> for now, and that number is our guess.</p>
-        <Todo>The error an empty balance returns, and a link to its page.</Todo>
 
         <h2 id="console">{HEADINGS.console}</h2>
         <p>Credits shaped the rest of the platform too. In the playground you can now run one prompt on two to four video models and compare the results. The total is on the page before anything runs. If your balance won’t cover it, you can add credits, or run the comparison without the model that doesn’t fit.</p>
@@ -384,6 +384,7 @@ const MORE = [
         <p><strong>The spacing jumped.</strong> Padding used to change in steps, so a window a few pixels narrower could suddenly look like a different design. Now it moves with the window. This is the page’s side padding, which grows from 16 to 24 pixels:</p>
         <Plain code={GUTTER} title="CSS" />
         <p><strong>The sidebar was cut off mid-line.</strong> A long list stopped at a hard edge, with no sign that it carried on. It now fades over its last 32 pixels, only at an end that has more to show. A CSS mask tied to the scroll position does the work, and it turns off in forced-colors mode.</p>
+        <p><strong>The page lost its name.</strong> Partway down a guide on a phone, the bar at the top still listed the page’s sections, but the title had scrolled away. Now a small scroll up brings the title back, and scrolling down puts it away again. It’s the page’s own heading held in place, and not a copy, so a screen reader still finds one title. If you follow a link to a section, the title stays hidden, because it would cover the heading you came for.</p>
         <p><strong>“Copied” bumped into its neighbor.</strong> When you copy code, the button’s label changes from Copy to Copied. The longer word touched the label beside it. There are now always 8 pixels between them, and the two words blend for a fraction of a second instead of swapping.</p>
         <p><strong>The phone’s keyboard got in the way.</strong> An on-screen keyboard can cover the field you’re typing in. On Android, one setting makes the page shrink to fit. Safari ignored that setting until version 27.3, so everywhere else we measure the keyboard and keep the form above it. We’ve tested this with a simulated keyboard, and not yet on a real phone.</p>
 
@@ -394,7 +395,6 @@ const MORE = [
         <p>The suggested questions belong to the page you’re on. The pricing page suggests asking what a video costs, and the page about API keys asks what to do if one leaks.</p>
         <p>A model costs money each time it answers, so there’s a monthly limit. Once that’s spent, the panel goes back to a few prepared answers, which quote the docs, and tells you.</p>
         <Figure dark={askDark} light={askLight} alt="The Ask AI panel open beside the Quickstart, with four questions about that page" caption="Ask AI opens beside the page on a wide screen, so you can keep reading." />
-        <Todo>How often its answers are right, once we’ve measured it.</Todo>
 
         <h2 id="languages">{HEADINGS.languages}</h2>
         <p>Our docs have been in English only. The guides, the API reference, the model pages, the release posts and the changelog now also come in Japanese, Korean, French and Brazilian Portuguese. So do Ask AI, search, the playground and the console.</p>
@@ -408,7 +408,6 @@ const MORE = [
         <p>That’s annoying for whoever added the word, and we’d still rather hear it from the build than from a reader in Tokyo.</p>
         <p>The guides have a test that checks for the same headings, links and code samples as the English. When a page’s English changes, we mark its translations as out of date, and readers get the English until they’re redone. Putting the original text back did that to 58 guides, recipes and policies at once. All of them have been translated again. The playground and console are looser, because they grow faster than their translations. A new screen can go out in English first, and its translation follows.</p>
         <p>None of this tells us whether a translation reads well. No native speaker has read them yet.</p>
-        <Todo>Who reviewed each translation.</Todo>
 
         <h2 id="contrast">{HEADINGS.contrast}</h2>
         <p>The outline that shows which button the keyboard is on had a contrast of 1.53 to 1 in the light theme and 2.85 in the dark one. Accessibility guidelines ask for 3. The new outline measures 7.73 and 6.89.</p>
@@ -416,20 +415,21 @@ const MORE = [
 
         <h2 id="checks">{HEADINGS.checks}</h2>
         <p>Near the end, we compared the built site with its drawings, page by page. The layouts matched, and we still found 33 small differences to fix. On a phone, a long line of code stopped at a hard edge where the drawing fades it. In the light theme, the empty part of a meter was so pale that it almost disappeared.</p>
-        <p>Then we tested the live site. A script followed 192,053 links across 1,466 addresses, and none were broken. We measured the pages at five widths from 320 to 1440 pixels, and none scrolled sideways.</p>
+        <p>Then we tested the live site. A script followed 193,411 links within the site, across 1,466 addresses, and none were broken. We measured the pages at five widths from 320 to 1440 pixels, and none scrolled sideways.</p>
         <p>Neither check would have found the next one. The console should show people only what their role allows, so we opened 21 pages as each of six sample people. Someone who could see a single project could still read the credits of two others on the contract page. We’ve fixed that.</p>
+        <p>Some of the checking no longer waits for anyone to start it. Every pull request now runs the types, the tests, a full build and two extra sets of lint rules, one for interface mistakes and one for careless TypeScript. When we turned those rules on, they found 317 problems. We didn’t stop to fix them all. The ones we left are in a list that can only get shorter, and a new one fails the check. The list is down to 268.</p>
 
         <h2 id="open">{HEADINGS.open}</h2>
         <ul>
           <li>The playground and the console run on sample data.</li>
           <li>The samples are checked against our stand-in, not the live API.</li>
           <li>Prices, limits and ordinary sentences are still checked by people. Nothing fails if one of them is wrong.</li>
+          <li>The error for an empty balance is a guess until we’ve seen the real one.</li>
           <li>We haven’t measured how often Ask AI is right.</li>
           <li>No native speaker has read the translations.</li>
           <li>No lawyer has read the terms, and nobody who relies on a screen reader has tried the site.</li>
         </ul>
-        <Todo>What we’ve learned since launch, once there’s something to report.</Todo>
-        <p>The new docs are available <Todo inline>on this date</Todo> at <Todo inline>address</Todo>. If you find something wrong, <Todo inline>how to tell us</Todo>.</p>
+        <p>The new docs are available today, December 30, 2026, at <a href="/">first-call-demo.vercel.app</a>.</p>
         <p>Start building at <a href="https://dev.runwayml.com">dev.runwayml.com</a>.</p>
       </article>
     </div>

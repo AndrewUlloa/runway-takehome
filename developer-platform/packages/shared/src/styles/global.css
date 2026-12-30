@@ -35,6 +35,9 @@
      the last one. Centered text uses `text-wrap: balance` for even lines. */
   :where(h1, h2, h3, h4, h5, h6, p, li, dt, dd, label, figcaption, summary) {
     text-wrap: pretty;
+    /* Text with nowhere to break, such as a list of quoted values in Japanese,
+       still stays inside its column. */
+    overflow-wrap: break-word;
   }
 
   /* Korean lines break between words, not inside them. */
