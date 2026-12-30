@@ -15,15 +15,15 @@ A failed task has the status `FAILED`, a message in `failure` and a code in `fai
 
 ## Which ones to retry
 
-| Code starts with | Try again? | What to do |
+| Code starts with | What it means | Try again? |
 | --- | --- | --- |
-| `SAFETY` | No | Change the prompt or the file |
-| `INPUT_PREPROCESSING.SAFETY.TEXT` | No | Change the prompt |
-| `INPUT_PREPROCESSING.INTERNAL` | Yes, after a delay | Send the same request |
-| `INTERNAL.BAD_OUTPUT` | Yes | Change the prompt first |
-| `ASSET.INVALID` | No | Fix the file |
-| `THIRD_PARTY.UNAVAILABLE` | Yes, later | Wait for the provider |
-| `INTERNAL`, or empty | Yes, after a delay | Send the same request |
+| `SAFETY` | The prompt, a file or the result was blocked | No. Change it first. |
+| `INPUT_PREPROCESSING.SAFETY.TEXT` | The prompt was blocked | No. Change it first. |
+| `INPUT_PREPROCESSING.INTERNAL` | The check itself failed | Yes, after a delay |
+| `INTERNAL.BAD_OUTPUT` | The result wasn't good enough | Yes, after you change the prompt |
+| `ASSET.INVALID` | A file doesn't suit the model | No. Fix the file. |
+| `THIRD_PARTY.UNAVAILABLE` | The model's provider is down | Yes, later |
+| `INTERNAL` | Something went wrong at Runway | Yes, after a delay |
 
 ## SAFETY
 
