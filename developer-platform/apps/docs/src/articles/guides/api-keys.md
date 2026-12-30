@@ -1,6 +1,6 @@
 ---
 title: API keys
-summary: A key lets your server call the API and spend the project's credits. You see the full key once.
+summary: A key lets your server call the API and spend your credits. You see the full key once.
 type: guide
 updated: 2026-12-30
 related:

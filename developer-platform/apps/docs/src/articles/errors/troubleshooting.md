@@ -31,7 +31,7 @@ The SDKs raise `BadRequestError` for this. With TypeScript or a Python type chec
 
 ## 402 Payment Required
 
-The project is out of credits, so nothing was generated. [Add credits](/console/billing), then send the request again. This status is [proposed](/errors/errors#when-credits-run-out).
+Your organization is out of credits, so nothing was generated. [Add credits](/console/billing), then send the request again. This status is [proposed](/errors/errors#when-credits-run-out).
 
 ## No eligible model
 

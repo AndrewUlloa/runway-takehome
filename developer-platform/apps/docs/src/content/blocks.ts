@@ -372,7 +372,7 @@ export function markdownBody({ tokens, lang }: ContentPage) {
       if (token.type === "code") return code(token as Tokens.Code);
       if (token.type === "blockquote") {
         const { title, text } = calloutParts(token as Tokens.Blockquote);
-        return `**${title}.** ${linked(text)}`.trim();
+        return `**${title}${/[.?!]$/.test(title) ? "" : "."}** ${linked(text)}`.trim();
       }
       if (isHeading(token))
         return token.raw.trim().replace(/\s*\{#[\w.-]+\}$/, "");

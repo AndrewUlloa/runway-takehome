@@ -11,7 +11,7 @@ related:
 
 ## Check your balance and limits
 
-This returns the project's credits, its limits for each model and what it has used today.
+This returns your credits, your limits for each model and what you have used today.
 
 ::sample get-organization
 

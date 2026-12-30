@@ -15,7 +15,7 @@ related:
 | --- | --- | --- |
 | `400` | Something in the request is wrong. The `error` field says what. | No |
 | `401` | The key is missing, mistyped or disabled. | No |
-| `402` | The project has no credits left. [Add credits](/console/billing). Proposed. | No |
+| `402` | Your organization has no credits left. [Add credits](/console/billing). Proposed. | No |
 | `404` | There is nothing at that address, or it was deleted. | No |
 | `405` | The address doesn't accept this method, such as `GET`. | No |
 | `429` | You sent too many requests, or reached your daily limit. | Yes |

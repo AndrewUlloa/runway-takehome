@@ -11,7 +11,7 @@ related:
 
 ## How it works
 
-You buy credits first, from $10. Each generation takes credits from the project's balance. Sales tax can apply. Every model's page has its full price list.
+You buy credits first, from $10. Each generation takes credits from your organization's balance, whichever [project](/guides/projects-and-environments) it comes from. Sales tax can apply. Every model's page has its full price list.
 
 | For example | Credits | Cost |
 | --- | --- | --- |

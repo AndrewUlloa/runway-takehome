@@ -27,4 +27,4 @@ related:
 
 ## Get in touch
 
-Send an exception request from your project's usage page, or write to enterprise@runwayml.com. It helps to say which models you use, how many tasks you run at your busiest and when you plan to launch.
+Send an exception request from your usage page, or write to enterprise@runwayml.com. It helps to say which models you use, how many tasks you run at your busiest and when you plan to launch.

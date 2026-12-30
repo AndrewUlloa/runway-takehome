@@ -14,7 +14,7 @@ related:
 2. AWS sends you to the developer portal. Sign in, then choose a project or create one.
 3. Wait for Runway to approve it. A private offer doesn't need approval.
 
-While you wait, the project keeps using its credits, and you can buy more.
+While you wait, you keep using your credits, and you can buy more.
 
 ## What changes
 
@@ -28,4 +28,4 @@ While you wait, the project keeps using its credits, and you can buy more.
 
 ## Stop
 
-Cancel in the AWS Marketplace console. The project goes back to credits, so buy some before you cancel or your app will stop. AWS doesn't refund what you already used.
+Cancel in the AWS Marketplace console. You go back to credits, so buy some before you cancel or your app will stop. AWS doesn't refund what you already used.

@@ -10,12 +10,13 @@ related:
 
 ## Turn it on
 
-You need the Admin or Billing admin role.
+You need the Admin or Billing admin role. It stays off until you turn it on yourself.
 
 1. Open [Billing](/console/billing) and set up autobilling.
 2. Set **Recharge below**, the balance that starts a purchase.
 3. Set **Recharge amount**, the credits to buy. The least is 1,000 credits, or $10.
-4. Add a payment method.
+4. Check the **Monthly cap**, the most it can spend in 30 days. You can set it lower than your tier allows.
+5. Add a payment method, then turn autobilling on.
 
 ## Choose the numbers
 
@@ -25,7 +26,14 @@ For example, 50 Gen-4.5 videos of five seconds take 3,000 credits. If you can ma
 
 ## The most it can spend
 
-It never goes over your [tier's](/usage/tiers) limit for 30 days. If less than the recharge amount is left, it buys what is left. If less than $10 is left, the purchase fails.
+It never goes over your monthly cap, or your [tier's](/usage/tiers) limit for 30 days. If less than the recharge amount is left, it buys what is left. If less than $10 is left, the purchase fails.
+
+> [!NOTE] Proposed
+> A cap of your own is our proposal. Today your tier's limit is the only one.
+
+## Turn it off
+
+Open [Billing](/console/billing) and turn autobilling off. It stops at once, and you keep the credits you bought. Your calls then fail when the balance reaches zero, so watch it or add credits yourself.
 
 ## If a payment fails
 

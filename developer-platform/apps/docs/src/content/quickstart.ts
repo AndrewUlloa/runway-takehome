@@ -161,7 +161,7 @@ ${t("Links stop working after 24 to 48 hours. Save the file to your own storage.
 
 ${linked("The key is missing, mistyped or disabled, or the account is suspended. Check `RUNWAYML_API_SECRET`, then [your account].")}
 
-### ${t("Not enough credits")}
+### 402 ${t("Not enough credits")}
 
 ${linked("[Add credits], then send the request again.", ROUTES.credits)}
 

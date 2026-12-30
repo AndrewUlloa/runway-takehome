@@ -21,7 +21,7 @@ Too many blocked requests lead to a suspension. Runway's terms let it act at onc
 | --- | --- |
 | Notice | A few requests were blocked. You see which ones, and nothing changes. |
 | Warning | It keeps happening. You see what to fix, and by when. |
-| Model restricted | The project can't use one model. The others still work. |
+| Model restricted | You can't use one model. The others still work. |
 | Suspended | Every key stops working |
 
 Serious harm can skip straight to a suspension.
