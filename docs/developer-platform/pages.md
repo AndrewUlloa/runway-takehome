@@ -1,12 +1,12 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 01:40 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 01:45 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
 ## How to read this
 
-- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `0d50d9f`: 235 pages in English. "Test the live demo site" has checked this version. All 278 pages it opened, translations included, have no dead links and fit five widths. In the other languages, console Home, Usage, log in, reset password, support and Help are still partly in English. The fix that keeps Ask AI working through a publish is live and confirmed, and so is our own page for wrong addresses. Buttons and forms were tried mostly in English, and in Chromium only. The table is in `review/live-site.md` in the project files.
+- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `188cf6e`, since 01:38 UTC. It has every docs page, the whole playground except sending gifts, and the console with project settings, Security and Model Routers. "Test the live demo site" opened 523 addresses there, translations included, with no dead links, missing sections or failed files. Widths and the new pages are being tested now. On the version before, everything fitted five widths. Buttons and forms were tried mostly in English, and in Chromium only. The table is in `review/live-site.md` in the project files.
 - **Visual**, **Flow** and **Access.** are the three design reviews. A design is final when all three pass the same version. "Open" means a review is unfinished or waiting on a small fix. "Fail" means a finding has to be fixed first.
 - **Not drawn** means no screen has been submitted for review.
 
@@ -21,12 +21,12 @@ Rules for going live:
 
 | Group | Builder | Blocked by | Next |
 | --- | --- | --- | --- |
-| 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Every page is live, including log in, reset password, support and key detail. Fixes from the accessibility check (PR 45) and the mixed languages are on their way. Keyboard, screen reader and zoom checks need the built pages |
-| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility needs the light tablet screen for DOC-1 | 210 pages are live, including the API reference and 91 model pages. The last 38 docs pages (PR 42) and the first 42 pages in four more languages (PR 44) are in the next publish |
+| 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Every page is live and translated. A Log out item is still missing from the account menu |
+| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility needs the light tablet screen for DOC-1 | Every page is live, and 42 of them in all five languages. Small accessibility fixes (PR 53) are next, then the other translations |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
-| 4. Playground, other pages | Build the working playground | Nothing for publishing. The missing gift, compare and shared link screens (P18 to P20) are drawn and pass flow at `04c8c50`, so all 11 playground flows pass flow | All seven pages are built (PR 29, `67dccc5`), with Past runs. The copyright claim form that held them back is fixed (`d069c71`), so any version with that commit can go live. Sending gifts and sharing comparisons can now be built |
-| 5. Console, later pages | Build billing, limits and key pages; Build team and organization pages; Build remaining console pages (API status, retired models, policy and webhooks) | Every drawn page passes all three reviews, so nothing drawn is waiting on design. Four flows have no screens yet, and Design API key console owns all of them | Project settings (PR 40) and Model Routers (PR 46) are built, and the console translations (PR 48) are merged for the next publish. The other pages are split over three threads and underway |
-| 6. Enterprise | Build remaining console pages | Nothing. All five flows pass all three reviews | Security (PR 49) is merged for publishing. Contracts and overdue invoices are built (PR 50). Company login is next, and the setup checklist is with the team pages |
+| 4. Playground, other pages | Build the working playground | Nothing. All 11 flows pass flow. Eight small differences from the drawings are open in the visual review | All seven pages are live, with the corrected copyright claim form. The new Compare states (PR 47) are in the next publish. Sending gifts and sharing comparisons can now be built |
+| 5. Console, later pages | Build billing, limits and key pages; Build team and organization pages; Build remaining console pages (API status, retired models, policy and webhooks) | Every drawn page passes all three reviews, so nothing drawn is waiting on design. Changed terms and account settings (ACC-4, ACC-7) are in review. Overview and large exports (USE-4, USE-5) have no screens yet, and Design API key console owns them | Project settings, Model Routers and the console translations are live. The other pages are split over three threads and underway |
+| 6. Enterprise | Build remaining console pages | Nothing. All five flows pass all three reviews | Security is live. Contracts and overdue invoices (PR 50) are in the next publish. Company login is next, and the setup checklist is with the team pages |
 
 ## Live now
 
@@ -39,7 +39,7 @@ Rules for going live:
 | Playground | `/playground` | PLY-1 to PLY-5 | Fail | Pass, on the corrected drawings | Pass, PLY-1 to PLY-4 | Passes |
 | Component reference | `/components` | None | Not applicable | Not applicable | Not applicable | Not reviewed |
 
-The built pages were checked again in local builds, up to `f1040dc`. One blocking finding is open (BLD-S): in high contrast colors, menus and lists in the console and playground don't show which item someone is on. The style is shared, and the console build thread has it. All docs pages pass at `0d50d9f`. The other console pages pass in English, Project settings included. In the other languages they pass once their translations (PR 48) are live. Model Routers fails and isn't translated yet. The live version doesn't have the last fixes to Home, Requests and key details yet (PR 45). No real screen reader, Safari, Firefox or phone has been used yet.
+The built pages were checked again in local builds, up to `a2985ce`. Four findings are open: the model picker needs a visible mark on the current item (BLD-S), the project picker's name leaves out its label (BLD-X), Escape can drop new recovery codes (BLD-Y), and Disable key works while offline (BLD-V). All docs pages pass at `0d50d9f`. Home, Usage, Requests, Project settings and the contract page pass in every language. Security and Model Routers fail until those points are fixed. No real screen reader, Safari, Firefox or phone has been used yet.
 
 All but the component reference also exist in Japanese, Korean, French and Brazilian Portuguese. `llms.txt`, `llms-full.txt`, `openapi.json`, the Markdown versions and the agent skill are live too.
 
@@ -110,9 +110,9 @@ All the pages, from product's page map:
 | Models | One page for each of 91 models, live |
 | API reference | `/api` and one page for each of 74 endpoints, live |
 
-Docs analytics (DOC-8) is an internal page. It passes flow. Visual and accessibility haven't reviewed it. It is live, and a fix to its sample figures is in the next publish: `/docs-analytics`, `/docs-analytics/links` and `/docs-analytics/searches`. It is left out of the menu, `llms.txt` and the page list on purpose.
+Docs analytics (DOC-8) is an internal page. It passes flow. Visual and accessibility haven't reviewed it. It is live: `/docs-analytics`, `/docs-analytics/links` and `/docs-analytics/searches`. It is left out of the menu, `llms.txt` and the page list on purpose.
 
-All five languages: the Quickstart is live in all five, and 42 more docs pages are in the next publish (PR 44). The rest still need Japanese, Korean, French and Brazilian Portuguese. Make docs ready for AI search translates the new pages.
+All five languages: the Quickstart is live in all five, and so are 42 more docs pages. The rest still need Japanese, Korean, French and Brazilian Portuguese. Make docs ready for AI search translates the new pages.
 
 ## 3. Releases, changelog and search
 
@@ -129,15 +129,15 @@ All five languages: the Quickstart is live in all five, and 42 more docs pages a
 
 | Page | Address | Flow | Visual | Flow review | Access. | Live |
 | --- | --- | --- | --- | --- | --- | --- |
-| Model workspace | `/playground/{model}` | PLY-3 | Fail | Pass | Pass | No |
-| Compare models | `/playground/compare` | PLY-10 | Fail | Pass | Not reviewed | No |
-| Past runs | `/playground/history` | PLY-3 | Not reviewed | Pass | Not reviewed | No |
-| Import from Runway | Opens over the playground | PLY-6 | Fail | Pass | Not reviewed | No |
-| Shared by me | `/playground/shared` | PLY-11 | Fail | Pass | Not reviewed | No |
-| Public creation, with report | `/share/{id}` | PLY-7, PLY-9 | Fail | Pass | Not reviewed | No |
-| Gift | `/gift/{code}` | PLY-8 | Fail | Pass | Not reviewed | No |
+| Model workspace | `/playground/{model}` | PLY-3 | Fail | Pass | Pass | Yes |
+| Compare models | `/playground/compare` | PLY-10 | Fail | Pass | Not reviewed | Yes |
+| Past runs | `/playground/history` | PLY-3 | Not reviewed | Pass | Not reviewed | Yes |
+| Import from Runway | Opens over the playground | PLY-6 | Fail | Pass | Not reviewed | Yes |
+| Shared by me | `/playground/shared` | PLY-11 | Fail | Pass | Not reviewed | Yes |
+| Public creation, with report | `/share/{id}` | PLY-7, PLY-9 | Fail | Pass | Not reviewed | Yes |
+| Gift | `/gift/{code}` | PLY-8 | Fail | Pass | Not reviewed | Yes |
 
-All of these are built in PR 29 (`67dccc5`), merged for publishing at `9fe4dec`. The flow review used every page there and they work. The copyright claim form (D5) is fixed at `d069c71`, so publish a version that includes it, not PR 29 alone. Four minor points, D6 to D9, can follow. The visual review listed eight small differences, which the playground build thread is fixing in PR 47. About 190 texts show in English until they are translated. A Vercel preview has to check the Markdown response at `/share/k7p2m` before they are published.
+All of these are live at `188cf6e`. The flow review used every page and they work, and the copyright claim form (D5) is fixed. Four minor points, D6 to D9, are open. The visual review listed eight small differences, which the playground build thread is fixing. Compare and the copyright claim form are in English only until they are translated. The Markdown responses are confirmed on the live site.
 
 Three differences from the drawings to settle: the demo's gift comes from Sam Rivera, because everyone is signed in as Maya Chen. Results are labeled stills with no video player, because the demo has no sample videos. "Log in and claim" can now open the log in page, built in PR 36.
 
@@ -145,7 +145,7 @@ The visual failures are five findings for the playground as a whole, not one for
 
 ## 5. Console, later pages
 
-The flow review has read 29 of these flows as designs: all 29 pass. Four have no screens yet: ACC-4 and ACC-7 in the second release, and USE-4 and USE-5 in the third. Design API key console draws them.
+The flow review has read 29 of these flows as designs: all 29 pass. ACC-4 and ACC-7 are drawn and waiting for it. USE-4 and USE-5 in the third release have no screens yet, and Design API key console draws them.
 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
@@ -153,12 +153,12 @@ The flow review has read 29 of these flows as designs: all 29 pass. Four have no
 | Limits | LIM-1, LIM-2, LIM-3 | R2 | Passes all three |
 | Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | Passes all three, with how to stop autobilling beside the button at every size (DR35) |
 | Key expiry, rotation and caps | KEY-2, KEY-3, KEY-5, KEY-7 | R2 | Passes all three |
-| Project settings and environments, `/console/settings` | PRJ-2, PRJ-3 | R2 | Passes all three. In the next publish, PR 40 |
-| Model Routers, `/console/routers` | PRJ-4 | R2 | The design passes all three. Built, PR 46, but the built page fails accessibility: BLD-S, English text marked as another language, and where focus goes after a cancelled delete. The notice about a retiring model waits for the retired models pages |
+| Project settings and environments, `/console/settings` | PRJ-2, PRJ-3 | R2 | Passes all three. Live |
+| Model Routers, `/console/routers` | PRJ-4 | R2 | The design passes all three. Live, in English only, but the built page fails accessibility on one point (BLD-S). The notice about a retiring model waits for the retired models pages |
 | Webhooks | INT-1 | R2 | Passes all three |
-| Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | POL-2 and POL-3 pass all three. ACC-4 not drawn |
+| Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | POL-2 and POL-3 pass all three. ACC-4 is drawn and passes accessibility, visual and flow open |
 | Retired models | INT-2 | R2 | Passes all three |
-| Account and notifications | ACC-7 | R2 | Not drawn |
+| Account and notifications | ACC-7 | R2 | Drawn. Fails accessibility on desktop: the chosen theme in the account menu is too faint. Visual and flow open |
 | Members and invitations | ACC-3, ACC-5, ACC-6 | R3 | Passes all three |
 | Member requests | ACC-8 | R3 | Passes all three |
 | Overview | USE-4 | R3 | Not drawn |
@@ -171,7 +171,7 @@ The flow review has read 29 of these flows as designs: all 29 pass. Four have no
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
 | Setup checklist | ENT-1 | R4 | Passes all three |
-| Security: single sign-on, key rules, audit log, `/console/security` | ENT-2 | R4 | Passes all three. Built and merged for publishing, PR 49 (`5037450`), not live. Left out because the demo can't reach them: no access, load errors, a bad or new metadata link, and 7 more days for a key. Recovery code log in comes with ENT-4. In English only for now |
-| Contract and commitment, `/console/contract` | ENT-3 | R4 | Passes all three. Built, PR 50 (`a2985ce`), not live. Opens from Billing |
+| Security: single sign-on, key rules, audit log, `/console/security` | ENT-2 | R4 | Passes all three. Live. The built page fails accessibility on two points (BLD-X and BLD-Y). Left out because the demo can't reach them: no access, load errors, a bad or new metadata link, and 7 more days for a key. Recovery code log in comes with ENT-4. In English only for now |
+| Contract and commitment, `/console/contract` | ENT-3 | R4 | Passes all three. Built, PR 50 (`a2985ce`), and passes accessibility. In the next publish. Opens from Billing |
 | Single sign-on log in | ENT-4 | R4 | Passes all three |
-| Overdue invoice, `/console/contract` | ENT-5 | R4 | Passes all three. Built, PR 50, not live |
+| Overdue invoice, `/console/contract` | ENT-5 | R4 | Passes all three. Built, PR 50, in the next publish |
