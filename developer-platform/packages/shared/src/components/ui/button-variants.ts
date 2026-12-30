@@ -4,7 +4,7 @@ import { cva } from "class-variance-authority";
 export const buttonVariants = cva(
   [
     "relative inline-flex cursor-pointer items-center justify-center gap-1.5 border",
-    "text-primary font-medium no-underline",
+    "font-medium no-underline",
     "transition-shadow duration-(--duration-fast) ease-standard",
     "active:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-action-overlay-pressed)]",
     "aria-disabled:cursor-not-allowed aria-disabled:border-border-strong aria-disabled:bg-action-disabled aria-disabled:text-text-tertiary",
@@ -27,24 +27,25 @@ export const buttonVariants = cva(
           "border-transparent bg-action-danger text-text-on-accent hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-action-danger-overlay-hover)]",
       },
       size: {
-        md: "min-h-8 rounded-md px-3",
-        lg: "min-h-10 rounded-xl px-4",
+        /** 13 px text at 32 high, and 14 px at 40. */
+        md: "text-secondary min-h-8 rounded-md px-3",
+        lg: "text-primary min-h-10 rounded-xl px-4",
         /** For actions on a page. Larger on tablets and phones. */
-        page: "min-h-8 rounded-md px-3 max-lg:min-h-10 max-lg:rounded-xl max-lg:px-4",
+        page: "text-secondary min-h-8 rounded-md px-3 max-lg:text-primary max-lg:min-h-10 max-lg:rounded-xl max-lg:px-4",
         icon: "size-8 rounded-md p-0",
         round: "size-8 flex-none rounded-full p-0",
-        pill: "min-h-8 rounded-full ps-2.5 pe-3",
+        pill: "text-secondary min-h-8 rounded-full ps-2.5 pe-3",
         /** For a whole question, which can take two lines. */
-        wrap: "min-h-8 justify-start rounded-xl px-3 py-1.5 text-start font-normal",
+        wrap: "text-primary min-h-8 justify-start rounded-xl px-3 py-1.5 text-start font-normal",
         /** An icon alone on phones, where the header has no room for a label. */
         header:
-          "min-h-10 rounded-xl px-4 max-md:size-8 max-md:min-h-8 max-md:rounded-md max-md:border-transparent max-md:bg-transparent max-md:px-0",
+          "text-primary min-h-10 rounded-xl px-4 max-md:size-8 max-md:min-h-8 max-md:rounded-md max-md:border-transparent max-md:bg-transparent max-md:px-0",
         // Ends the "On this page" bar.
         attached:
           "-ms-px min-h-[calc(var(--size-touch-target)+2px)] w-11 rounded-e-lg",
         // The two halves of a split button.
-        "split-start": "min-h-10 rounded-s-md px-3",
-        "split-end": "-ms-px min-h-10 rounded-e-md px-3",
+        "split-start": "text-primary min-h-10 rounded-s-md px-3",
+        "split-end": "text-primary -ms-px min-h-10 rounded-e-md px-3",
       },
     },
     defaultVariants: { variant: "ghost", size: "md" },

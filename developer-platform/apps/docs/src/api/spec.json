@@ -5303,7 +5303,7 @@
           {
             "on": "status",
             "tag": "CANCELLED",
-            "text": "Someone cancelled the session.",
+            "text": "Someone canceled the session.",
             "fields": [
               {
                 "name": "id",
@@ -5450,7 +5450,7 @@
           {
             "on": "status",
             "tag": "CANCELLED",
-            "text": "Someone cancelled or deleted the task.",
+            "text": "Someone canceled or deleted the task.",
             "fields": [
               {
                 "name": "id",
@@ -31006,7 +31006,7 @@
           {
             "on": "status",
             "tag": "CANCELLED",
-            "text": "Someone cancelled or deleted the run.",
+            "text": "Someone canceled or deleted the run.",
             "fields": [
               {
                 "name": "id",

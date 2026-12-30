@@ -101,6 +101,11 @@ html:has(.shell) {
   margin-inline-start: auto;
 }
 
+/* Links in the header keep the size of the page text. */
+.site-header [data-slot="button"] {
+  font-size: var(--text-primary);
+}
+
 .menu-button {
   margin-inline-start: auto;
 }
@@ -349,7 +354,12 @@ a.nav-item {
 }
 
 @media (width >= 768px) {
-  .site-actions + .menu-button {
+  .site-actions + /* Links in the header keep the size of the page text. */
+  .site-header [data-slot="button"] {
+    font-size: var(--text-primary);
+  }
+
+  .menu-button {
     margin-inline-start: 0;
   }
 
