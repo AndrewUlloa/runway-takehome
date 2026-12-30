@@ -32,11 +32,11 @@ On December 30, 2026 Andrew asked for every page to go up and for all the work t
 
 | Done means | State on December 30, 2026 |
 | --- | --- |
-| Every page and flow in the plan is live at the demo link, with no dead links | Every planned page is live, up to `8096914`. The live test of `3961641` found no dead links, and `8096914` is being tested |
+| Every page and flow in the plan is live at the demo link, with no dead links | Every planned page is live, up to `8096914`. The live test of that version found no broken links |
 | Every page matches Paper and passes the visual, flow and accessibility reviews | All 64 flows pass all three design reviews. The build passes flow and accessibility with no blocking finding open, and the last fixes are live. The built site was compared with the drawings: the layouts match, with 21 defects being fixed, and a few flows and light left to compare |
 | Every Runway snippet is correct in every language tab | 1,254 samples match Runway's documentation or pass against a stand-in. None has run against the real API, which needs a key. The fixes to the Quickstart's Go sample and install steps are live |
 | All five languages work on phone, tablet and desktop | Everything is live in all five. No native speaker has read the translations |
-| The live site itself has been tested, not only local copies | `3961641` passes on all 1,154 addresses, and all 1,136 pages fit at five widths. `8096914` is being tested, with the last three small findings fixed in it. Safari, iPhone, Android, screen readers and the other languages' forms aren't tested |
+| The live site itself has been tested, not only local copies | `8096914` passes on all 1,466 addresses, fits at five widths and follows each sample person's role. Three small problems are open. Each new publish needs a short check. Safari, iPhone, Android, screen readers and the other languages' forms aren't tested |
 | Paper and the blog post match what shipped | The blog post stays a living draft until the end. Two Paper files stopped responding, so the work moved to copies that open. The Enterprise and the projects, policy and webhooks screens are finished in their own files, and the docs drawings are finished in a working copy and pass their second review. The console and docs drawings are being updated where the site is newer on purpose |
 | Every request in the checklist is checked off | See the counts at the top of the checklist |
 
