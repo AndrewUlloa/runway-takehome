@@ -16,7 +16,9 @@ const ICONS: Record<Tone, LucideIcon> = {
 };
 type Tone = "success" | "warning" | "danger" | "neutral";
 
-/** A message across the top of a page. A danger is read out right away. */
+/** A message across the top of a page. Only the title is read out when it
+ * appears, because the text under it can hold figures that keep changing. A
+ * danger is read out right away. */
 export function Notice({
   tone,
   title,
@@ -43,8 +45,13 @@ export function Notice({
       tabIndex={ref ? -1 : undefined}
     >
       <Icon aria-hidden size={16} strokeWidth={1.5} />
-      <div role={ref ? undefined : tone === "danger" ? "alert" : "status"}>
-        <p className="font-medium">{title}</p>
+      <div>
+        <p
+          className="font-medium"
+          role={ref ? undefined : tone === "danger" ? "alert" : "status"}
+        >
+          {title}
+        </p>
         <p className="text-secondary">{children}</p>
       </div>
       {action}

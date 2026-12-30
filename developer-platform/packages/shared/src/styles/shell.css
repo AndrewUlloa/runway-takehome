@@ -354,12 +354,7 @@ a.nav-item {
 }
 
 @media (width >= 768px) {
-  .site-actions + /* Links in the header keep the size of the page text. */
-  .site-header [data-slot="button"] {
-    font-size: var(--text-primary);
-  }
-
-  .menu-button {
+  .site-actions + .menu-button {
     margin-inline-start: 0;
   }
 

@@ -125,7 +125,7 @@ export const ResetPassword = localized(function ResetPassword() {
         <div className="demo-step">
           <Hint>{t("No email was sent, because this is a demo.")}</Hint>
           <button
-            className="text-link"
+            className="text-link inline-flex min-h-6 items-center pointer-coarse:min-h-11"
             onClick={() => setMoved("choose")}
             type="button"
           >

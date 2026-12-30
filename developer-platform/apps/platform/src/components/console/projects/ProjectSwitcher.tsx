@@ -160,6 +160,7 @@ export const ProjectSwitcher = localized(function ProjectSwitcher() {
             ? document.querySelector<HTMLElement>("main h1")
             : document.getElementById(TRIGGER)
         }
+        status={busy ? t("Creating…") : ""}
         title={t("New project")}
       >
         <form

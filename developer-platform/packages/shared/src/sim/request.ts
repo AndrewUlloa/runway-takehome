@@ -25,6 +25,28 @@ export const MODELS = {
     minSeconds: 2,
     maxSeconds: 10,
   },
+  // The next three are for comparing. IDs, prices and minimums are from the
+  // pricing page. Kling is at its list price, because its discount has ended.
+  kling_4: {
+    name: "Kling 4.0",
+    endpoint: "text_to_video",
+    ratios: ["1280:720", "720:1280"],
+    creditsPerSecond: 15.7,
+  },
+  seedance2_6: {
+    name: "Seedance 2.6",
+    endpoint: "text_to_video",
+    ratios: ["1280:720", "720:1280"],
+    creditsPerSecond: 32,
+    minimumCredits: 128,
+  },
+  seedance2_5: {
+    name: "Seedance 2.5",
+    endpoint: "text_to_video",
+    ratios: ["1280:720", "720:1280"],
+    creditsPerSecond: 30,
+    minimumCredits: 80,
+  },
   aleph2: {
     name: "Aleph 2.0",
     endpoint: "video_to_video",
@@ -46,8 +68,17 @@ export interface ImageRequest {
   seed?: number;
 }
 
+/** Models that make a video from a prompt, in the order they are offered. */
+export const VIDEO_MODELS = [
+  "gen4.5",
+  "kling_4",
+  "seedance2_6",
+  "seedance2_5",
+] as const;
+export type VideoModel = (typeof VIDEO_MODELS)[number];
+
 export interface VideoRequest {
-  model: "gen4.5";
+  model: VideoModel;
   promptText: string;
   ratio: (typeof MODELS)["gen4.5"]["ratios"][number];
   duration: number;
@@ -137,8 +168,13 @@ export function validateDraft(
  * seconds, so demo clips should be a whole number of seconds long. */
 export function creditCost({ request, clipSeconds }: Draft): number {
   if (request.model === "gen4_image") return MODELS.gen4_image.credits;
-  if (request.model === "gen4.5") {
-    return request.duration * MODELS["gen4.5"].creditsPerSecond;
+  if ("duration" in request) {
+    const model = MODELS[request.model];
+    const minimum = "minimumCredits" in model ? model.minimumCredits : 0;
+    return Math.max(
+      minimum,
+      Math.ceil(request.duration * model.creditsPerSecond),
+    );
   }
   const { minimumCredits, creditsPerSecond } = MODELS.aleph2;
   return Math.max(minimumCredits, (clipSeconds ?? 0) * creditsPerSecond);

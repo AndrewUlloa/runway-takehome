@@ -159,6 +159,7 @@ export function EnvironmentsSection({
   ): DialogStep => ({
     title,
     description,
+    status: busy ? working : "",
     actions: (
       <>
         {cancel()}
@@ -235,6 +236,7 @@ export function EnvironmentsSection({
       ),
     remove: () => ({
       title: t("Remove {name}?", { name: old }),
+      status: busy ? t("Removing…") : "",
       description: `${t("It has no working keys, so nothing stops working.")} ${t("Its past usage stays in your totals.")}`,
       size: "small",
       actions: (

@@ -172,6 +172,26 @@
   font-weight: var(--font-weight-medium);
 }
 
+/* The playground's code pane has the same underline as its views. */
+[data-flush] .code-bar {
+  min-height: 48px;
+  padding-block: 0;
+}
+
+[data-flush] .code-tabs {
+  align-self: stretch;
+}
+
+[data-flush] .tab {
+  height: 100%;
+  border-radius: 0;
+}
+
+[data-flush] .tab[data-active] {
+  background: none;
+  box-shadow: inset 0 -2px var(--color-text-primary);
+}
+
 .code-tabs .tab:focus-visible,
 .code-panel:focus-visible {
   outline-offset: -2px;

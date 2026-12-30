@@ -127,6 +127,7 @@ Rules for the API:
 
 ${entry(ROUTES.quickstart)}
 ${entry(ROUTES.playground)}
+${entry(ROUTES.compare)}
 
 ## Set up
 
