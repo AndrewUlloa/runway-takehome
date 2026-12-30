@@ -220,16 +220,17 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | --- | --- | --- | --- | --- | --- | --- |
 | All 229 docs pages and the 404 page | DOC-1 and the other docs flows | 0d50d9f | Pass | Pass | Pass | BLD-G, BLD-H, BLD-I, notes only |
 | Sign-up | ACC-1 | 66239cd | Pass | Pass | Pass | |
-| API keys, creating a key | KEY-1, KEY-list | 66239cd | Pass | Pass | Pass | |
+| API keys, creating a key | KEY-1, KEY-list | 66239cd | Pass | Pass | Pass | BLD-S, BLD-V |
 | Key details | KEY-4 | 31746d4 | Pass | Pass | Pass | |
 | Billing | BIL-1 | 66239cd | Pass | Pass | Pass | |
 | Playground | PLY-1, PLY-3 | 66239cd | Pass | Pass | Pass | BLD-F, note only |
-| Home, new project | ACC-Home, PRJ-1 | 31746d4 | Pass | Pass | Pass | |
-| Usage | USE-1 | 31746d4 | Pass | Pass | Pass | |
-| Requests | USE-3 | 31746d4 | Pass in English | Pass in English | Pass in English | BLD-L, before the page is translated |
+| Home, new project | ACC-Home, PRJ-1 | 31746d4 | Pass in English | Pass in English | Pass in English | BLD-S, BLD-T |
+| Usage | USE-1 | 31746d4 | Pass in English | Pass in English | Pass in English | BLD-S, BLD-T |
+| Requests | USE-3 | 31746d4 | Pass in English | Pass in English | Pass in English | BLD-L, BLD-S, BLD-T |
 | Log in, reset password | ACC-2 | 31746d4 | Pass | Pass | Pass | |
 | Support, help | ACC-9 | 66239cd | Pass | Pass | Pass | |
-| Project settings | PRJ-2, PRJ-3 | 31746d4 | Fail | Fail | Fail | BLD-R |
+| Project settings | PRJ-2, PRJ-3 | f1040dc | Pass in English | Pass in English | Pass in English | BLD-S, BLD-T |
+| Model Routers | PRJ-4 | f1040dc | Fail | Fail | Fail | BLD-S, BLD-T, BLD-U, BLD-W |
 
 | ID | Where | Finding |
 | --- | --- | --- |
@@ -244,13 +245,21 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | BLD-O | Usage | Fixed in 31746d4. Was: the bars and legend squares disappeared in high contrast colors |
 | BLD-P | Log in, reset password | Fixed in 31746d4 for "Forgot your password?", now 24 px. Was: 22 px tall |
 | BLD-Q | Log in, reset password | Closed. The 5 px of sideways scroll with WCAG text spacing at 390 px came from a header link that the builder reports is gone. Not measured again |
-| BLD-R | Project settings | **Open, blocking.** If the connection drops while a dialog is open, the main button turns off without a reason. The offline message is behind the dialog, so it can't be heard or reached, and Enter does nothing. Seen in Add an environment. The code for the other dialogs works the same way. Show the reason inside the dialog |
+| BLD-R | Project settings | Fixed in f1040dc (pull request 46). Add, Rename, Remove for an environment with keys, Archive, Restore, New project and Delete router now show and announce the reason in the dialog. Was: blocking. If the connection dropped with a dialog open, the main button turned off without a reason |
+| BLD-S | Every menu and list in the console and playground | **Open, blocking.** In high contrast colors, the item someone is on has no mark, because the outline has no style. In normal colors, the model picker and the project list mark it only with a 1.2:1 fill. Other menus and lists also draw a ring. This fails WCAG 2.4.7 in high contrast colors. It was missed in the earlier high contrast check |
+| BLD-T | Home, Usage, Requests, Project settings, Model Routers | **Open, blocking outside English.** The French pages show English text but are marked as French, so a screen reader uses the wrong voice (WCAG 3.1.1). Only French was checked. Mark the English part `lang="en"` until it is translated. This was missed in the earlier console check |
+| BLD-U | Model Routers list | **Open.** After one router is deleted, cancelling a second delete from a row sends focus to the old "was deleted" message, not to that row's menu button |
+| BLD-V | API keys list | **Open.** While offline, Disable key says that the key is disabled. It should turn off with the reason, as the other dialogs do |
+| BLD-W | Model Routers, phone | Note. The crosses on chosen models are 24 px. That passes WCAG 2.5.8, but the design asks for a 44 px tap area |
 
 What was checked:
 
 - **Docs, 0d50d9f:** the automated rules on every docs page, half in dark and half in light, at 1440 and 390 px, with no contrast failures. Width at 320 px on every page. Tab and Shift+Tab on nine views at 1440, 720, 390 and 320 px, with no hidden stop.
 - **Console, 66239cd and 31746d4:** the automated rules on 32 states and on project settings. Tab and Shift+Tab in both directions at up to four sizes. Creating, renaming, disabling, archiving, restoring, saving, filters, dates, search, errors and focus return by keyboard. Zoom to 400% and all five languages.
-- **High contrast colors:** Usage and the playground, by eye.
+- **Model Routers and dialogs, f1040dc:** the automated rules on the list, a new router, a saved router, a missing router and open dialogs. Creating, choosing models, errors, testing, saving, undoing, deleting and dropped connections by keyboard. Tab in both directions at 1440, 720, 390 and 320 px, with no hidden stop. Five languages at 320 px, and WCAG text spacing at 390 px.
+- **High contrast colors:** Usage, the playground and Model Routers, by eye. Lists and menus were measured at f1040dc.
+
+BLD-S affects every page with a menu or list. Pages that passed before it was found keep their result, and will be checked again when it is fixed.
 
 Not checked: VoiceOver, NVDA or any other screen reader, Safari, Firefox and real phones. What a screen reader would hear is read from the browser's accessibility tree. The rows at 66239cd were not tested again at 31746d4.
 
@@ -334,14 +343,14 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | USE-2 | `USE-2-*`, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | LIM-1 | `LIM-1-*`, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | LIM-2 | `LIM-2-*`, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
-| LIM-3 | `LIM-3-*`, files dated 30 December 2026 01:00 to 01:02 UTC | In review | In review | In review | LIM-3-A |
+| LIM-3 | `LIM-3-*`, files dated 30 December 2026 01:26 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | KEY-2 | `KEY-2-*`, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | KEY-3 | `KEY-3-*`, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | KEY-5 | `KEY-5-*`, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
-| KEY-6 | `KEY-6-*`, files dated 30 December 2026 01:00 to 01:02 UTC | In review | In review | In review | KEY-6-A |
-| KEY-7 | `KEY-7-*`, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
-| BIL-1-page, BIL-2, BIL-5 | `BIL-1-page-*`, `BIL-2-*`, `BIL-5-*`. New screens BIL-2-12 and 13, BIL-5-06 and 07, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
-| BIL-3 | `BIL-3-*`, files dated 30 December 2026 01:00 to 01:02 UTC | In review | In review | In review | BIL-3-A |
+| KEY-6 | `KEY-6-*`, files dated 30 December 2026 01:26 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| KEY-7 | `KEY-7-*`, files dated 30 December 2026 01:26 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| BIL-1-page, BIL-2, BIL-5 | `BIL-1-page-*`, `BIL-2-*`, `BIL-5-*`. BIL-2 files dated 30 December 2026 01:26 UTC, BIL-5-06 and 07 dated 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| BIL-3 | `BIL-3-*`, files dated 30 December 2026 01:26 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | PRJ-2, PRJ-3, PRJ-4 | `PRJ-2-PRJ-3-*`, `PRJ-4-*`, connections screens, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | INT-1, INT-2, INT-3 | `INT-1-*` to `INT-3-*`, connections screens, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | ENT-1 to ENT-5 | `ENT-1-*` to `ENT-5-*`, enterprise screens, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
@@ -424,13 +433,15 @@ Round 8 passes ACC-2, ACC-9, PRJ-1, POL-1 and USE-3, so every first release cons
 
 Round 8 notes that do not block: name the Show button "Show what you sent", because "Show" alone says little in a list of buttons. In the signed-out support form, describe a missing or wrong email address. Say what happens when a support message gets no answer after 30 seconds, as other forms do.
 
-Later releases, 30 December. For the console flows exported at 01:00 UTC, I viewed light phone, dark tablet and light desktop images, not every image in both themes. Some LIM-2 images were viewed in the export before this one, which had the same screens. Except for the three findings below, the written notes cover the 30-second rule and focus after a failure. In USE-2, the paused and offline chart lines were faded to 2.1:1 and now measure 4.4:1 or higher in both themes.
+Later releases, 30 December. For the console flows exported at 01:00 UTC, I viewed light phone, dark tablet and light desktop images, not every image in both themes. Some LIM-2 images were viewed in the export before this one, which had the same screens. The written notes cover the 30-second rule and focus after a failure. In USE-2, the paused and offline chart lines were faded to 2.1:1 and now measure 4.4:1 or higher in both themes.
 
 | ID | Flow | Status |
 | --- | --- | --- |
-| KEY-6-A | KEY-6 | **Open.** The notes must say where focus goes when saving fails, what is off while it saves, and that the 30-second rule applies |
-| BIL-3-A | BIL-3 | **Open.** After a declined card, the notes put focus on the message but BIL-3-09 draws it on Pay with. Make them match |
-| LIM-3-A | LIM-3 | **Open.** Say what Withdraw request in LIM-3-09 does, whether it asks first, where focus goes and what is announced |
+| KEY-6-A | KEY-6 | Fixed. The notes cover saving, a failed save and 30 seconds with no answer |
+| BIL-3-A | BIL-3 | Fixed. Focus goes to Pay with and the message is read as an alert, as BIL-3-10 shows |
+| LIM-3-A | LIM-3 | Fixed. Withdraw request asks first in LIM-3-10, and LIM-3-11 shows the result |
+
+Notes on BIL-2 that do not block: when the screen is short, the fixed footer with the autobilling terms should scroll with the form, because it takes about 40% of the sheet at 320 by 568. Show the same terms in the tablet dialog, where they are missing.
 
 #### Playground findings (PLY-1 to PLY-4)
 
