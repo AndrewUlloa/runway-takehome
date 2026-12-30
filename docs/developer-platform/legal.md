@@ -386,6 +386,7 @@ Covers C4, C5, C8, USE-1 to USE-5, and docs page analytics.
 8. Can existing keys and autobilling keep running after changed terms take effect if nobody has accepted them? If prices change, which prices apply to those calls?
 9. When an organization closes or loses an appeal, may purchased or claimed gift credits be lost, and where not?
 10. If a closed organization sent a gift and nobody claims it, is returning it to that organization's record enough, or is a refund or other step needed?
+11. Which terms cover an Enterprise pilot before a contract is signed, and may content from it be used for training?
 
 ### Product assumptions checked (December 29, 2026)
 
@@ -623,6 +624,31 @@ Files: ACC-4 and R3-ACC-4, exported around 01:37 UTC. Viewed in dark: ACC-4-01 a
 DR41 to DR48 are fixed. Checked in the dark 390 exports of round 11: ACC-4-01 to 03 and 09 to 11, and R3-ACC-4-01, 02 and 04 to 06. Leaving out "buying credits" for a Developer is right, because they can't buy them. A Billing admin can, so their version keeps it. The Enterprise note in the console spec was promised and not yet checked.
 
 "Not now" is right. It needn't say "Decline", because nothing is refused for good and the consequences are shown (T4). The box starts unticked, the button repeats its words, the earlier version is linked, and the page says that the full document applies. An owner or admin confirms that they may accept for the organization, and a member accepts only for themselves (T8). Enterprise organizations never see these pages (T10), and the console spec should say so.
+
+### Console policy, closing and Enterprise setup (December 30, 2026)
+
+Read in the page code, English only: `/console/policy` as merged in PR 59 (`548ce09`), and closing and Enterprise setup on PR 67 (`764df19`), which includes PR 63. Also viewed: 13 of the drawings, dark at 390. The live pages weren't opened, and translations weren't checked.
+
+| ID | Level | Page | Change |
+| --- | --- | --- | --- |
+| DR49 | Must fix | Policy, a creation is removed | Add when it was removed, and whether a person or an automated check decided. The other decisions show both (E4, and [Article 17](https://www.springlex.eu/en/packages/dsa/dsa-regulation/article-17/) for EU users). |
+| DR50 | Must fix | Policy, appeal form for a suspension | It says what a denial means but leaves out credits, and the denial then says "You can't use your remaining credits". Say it before the person sends the appeal (E10): "Your plan is canceled, fees already paid aren't refunded, and you can't use your remaining credits. You also lose access to the account and its assets." |
+| DR51 | Should fix | Policy, model off, suspended, creation removed | The EU line under "Challenge this decision" appears only after a denied appeal. Article 17 asks for it with the first decision, and the suspension email has it. Add the same row. It gives no detail, so it can also go on the serious case. |
+| DR52 | Should fix | Policy, appeal form with a contract | The form states the standard consequences. A contract organization needs "Your contract sets what happens to fees, credits and access", as its denial pages already say. A line in the spec is enough. |
+| DR53 | Should fix | Docs, Warnings and appeals | "You see what to fix, and by when" promises a deadline that the console doesn't give (E1). Drop "and by when". Add remaining credits to "Know what a refusal means". |
+| DR54 | Must fix | Closing | Only console pages check whether the account is closed. In the code, no playground page does, so it looks as if someone can still run models, send gifts and share after closing. Show the closed page there too. Gifts already sent stay claimable. |
+| DR55 | Should fix | Closing, step 1 | Say what happens to public pages the organization shared, because nobody can turn them off afterwards. Our proposal: "Public links: turn off now, and come back if you reopen". Product should confirm it. |
+| DR56 | Should fix | Closing, step 1 | The drawing says "Invoices stay available" and the page doesn't. Add "You can still download receipts." |
+| DR57 | Must fix | Enterprise pilot | The page says "Try Enterprise" before a contract, but not which terms apply. Without a contract, the Terms of Use allow training, and a customer would expect the Enterprise protection. Add a row: "Terms: Terms of Use until a contract starts. Your content may be used for training." This is an assumption, because Runway publishes no pilot terms. |
+| DR58 | Should fix | Enterprise, waiting for a signature, everyone has signed, and move a project | Training changes when the contract starts, and nothing says so. Add "Training" to Your contract: "Not used for training under your contract" (D10). In the move dialog, say that this covers new content, and earlier content came under the Terms of Use. |
+| DR59 | Should fix | Enterprise, pilot running and ending | "What was left ended with the pilot" appears only afterwards. Say it before, as the email does: "Pilot credits you haven't used end on June 16." |
+| DR60 | Should fix | Enterprise, waiting for a signature | "Terms agreed" on May 8 can read as a binding deal before anyone signs. Use "Details agreed". |
+
+**These pass.** Policy: notices describe requests and not people (E6), nothing counts strikes or shows a prompt (E1, E3, E5), the serious case stays neutral with no reason line (E2, E15), usage, receipts and key disabling stay open (E7), a restored account keeps autobilling off (E14), and contract denials point to the contract. Closing: every amount is shown first, purchased and gifted credits stay on record, and nothing says they are lost. A contract organization is sent to its account manager. Enterprise: the form promises no reply time and no change until something is signed, the sample contract says it is a sample, and purchased credits stay after the move.
+
+**For a lawyer:** which terms cover a pilot, and what the customer's content is protected by during it (question 11). The contract page's renewal date and notice weren't part of this review.
+
+The console spec now says that Enterprise organizations never see the changed terms pages, so the last open point from the section above is closed.
 
 ## Design review checklist
 
