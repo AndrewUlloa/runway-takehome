@@ -17175,7 +17175,7 @@
             {
               "name": "ratio",
               "type": "string",
-              "text": "Size of the image. Leave it out, or use `auto`, to keep the framing of the first image. You can only pick a size when you send 2 images or more.",
+              "text": "Size of the image. With `auto`, or without this field, the result is framed like the first image. You can only pick a size when you send 2 images or more.",
               "values": [
                 "1024:1024",
                 "768:1152",
@@ -18330,7 +18330,7 @@
             {
               "name": "referenceImages",
               "type": "array of objects",
-              "text": "Images to edit or combine, up to 16. The prompt calls them image 1, image 2 and so on. Each one adds to the price.",
+              "text": "Images to edit or combine, up to 16. Name them in the prompt by number, starting with image 1. Every image adds to the price.",
               "limits": {
                 "minItems": 0,
                 "maxItems": 16
@@ -18702,7 +18702,7 @@
               "name": "referenceImages",
               "type": "array of objects",
               "required": true,
-              "text": "The image to split into layers. Each layer is a transparent PNG, and the finished task lists its place in `layers`. If the model finds only foreground layers, the first layer is your own image as the background, without a place.",
+              "text": "The image to split into layers. You get one PNG with a clear background for each, and the finished task lists its place in `layers`. If the model finds only foreground layers, the first layer is your own image as the background, without a place.",
               "limits": {
                 "minItems": 1,
                 "maxItems": 1
@@ -22347,7 +22347,7 @@
             {
               "name": "lyrics",
               "type": "string",
-              "text": "The words to sing. Headings such as `[Verse]` and `[Chorus]` shape the song. Without them the model writes its own, unless `instrumental` is on.",
+              "text": "The words to sing. Mark its parts with headings, such as `[Verse]` and `[Chorus]`. Without them the model writes its own, unless `instrumental` is on.",
               "limits": {
                 "minLength": 1,
                 "maxLength": 5000
@@ -27207,7 +27207,7 @@
           {
             "name": "resultsByTag",
             "type": "array of objects",
-            "text": "Usage by tag, when you send `groupBy`. With `tag`, a generation with several tags counts in each, so the rows can add up to more than the total. With a key such as `tag:team`, each counts once.",
+            "text": "Usage by tag, when you send `groupBy`. With `tag`, a generation with several tags counts in each, so the sum of the rows can be above the total. With a key such as `tag:team`, each counts once.",
             "fields": [
               {
                 "name": "date",

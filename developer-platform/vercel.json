@@ -6,7 +6,31 @@
       "framework": "astro",
       "installCommand": "pnpm install --frozen-lockfile",
       "buildCommand": "pnpm build",
-      "outputDirectory": "dist"
+      "outputDirectory": "dist",
+      "routes": [
+        {
+          "src": "^/$",
+          "has": [
+            {
+              "type": "header",
+              "key": "accept",
+              "value": "(?!.*text/markdown\\s*;\\s*q=0).*text/markdown.*"
+            }
+          ],
+          "dest": "/index.md"
+        },
+        {
+          "src": "^/((?!components|blog/rebuilding-the-docs)[^.]+?)/?$",
+          "has": [
+            {
+              "type": "header",
+              "key": "accept",
+              "value": "(?!.*text/markdown\\s*;\\s*q=0).*text/markdown.*"
+            }
+          ],
+          "dest": "/$1.md"
+        }
+      ]
     },
     "platform": {
       "root": "apps/platform/",
@@ -26,12 +50,11 @@
         }
       ],
       "destination": {
-        "service": "docs",
-        "path": "/index.md"
+        "service": "docs"
       }
     },
     {
-      "source": "/((?!components|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)",
+      "source": "/((?!components|blog/rebuilding-the-docs|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)",
       "has": [
         {
           "type": "header",
@@ -40,8 +63,7 @@
         }
       ],
       "destination": {
-        "service": "docs",
-        "path": "/$1.md"
+        "service": "docs"
       }
     },
     {
@@ -124,7 +146,7 @@
       ]
     },
     {
-      "source": "/((?!components|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)",
+      "source": "/((?!components|blog/rebuilding-the-docs|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)",
       "missing": [
         {
           "type": "header",
@@ -168,7 +190,7 @@
       ]
     },
     {
-      "source": "/((?!components|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)",
+      "source": "/((?!components|blog/rebuilding-the-docs|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)",
       "has": [
         {
           "type": "header",

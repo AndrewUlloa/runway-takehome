@@ -1,3 +1,4 @@
+import { useText } from "@repo/shared/content/text";
 import { Button } from "@repo/shared/ui/button";
 import { Tooltip } from "@repo/shared/ui/tooltip";
 import { ArrowUp, Square } from "lucide-react";
@@ -11,6 +12,7 @@ export function Composer({
 }: {
   input: RefObject<HTMLTextAreaElement | null>;
 }) {
+  const { t } = useText();
   const hint = useId();
   const state = useAsk();
   const busy = isBusy(state);
@@ -24,7 +26,7 @@ export function Composer({
     if (!busy) ask(state.draft);
   };
 
-  const label = busy ? "Stop" : "Send";
+  const label = busy ? t("Stop") : t("Send");
   const Icon = busy ? Square : ArrowUp;
   return (
     <form
@@ -37,11 +39,11 @@ export function Composer({
     >
       <textarea
         aria-describedby={hint}
-        aria-label="Your question"
+        aria-label={t("Your question")}
         maxLength={500}
         onChange={(event) => setDraft(event.target.value)}
         onKeyDown={onKeyDown}
-        placeholder="Ask about the Quickstart"
+        placeholder={t("Ask about the Quickstart")}
         ref={input}
         rows={1}
         value={state.draft}
@@ -58,7 +60,7 @@ export function Composer({
         </Button>
       </Tooltip>
       <p className="visually-hidden" id={hint}>
-        Enter to send, Shift+Enter for a new line
+        {t("Enter to send, Shift+Enter for a new line")}
       </p>
     </form>
   );

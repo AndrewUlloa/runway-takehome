@@ -45,22 +45,31 @@ export interface Page {
 export const markdownPath = (path: string) =>
   path === "/" ? "/index.md" : `${path}.md`;
 
-export const versionsOf = (path: string) =>
-  LANGS.map((lang) => ({ lang, path: localPath(path, lang) }));
+export const versionsOf = (path: string, langs: readonly Lang[] = LANGS) =>
+  langs.map((lang) => ({ lang, path: localPath(path, lang) }));
 
 interface Entry extends Pick<Page, "path" | "title" | "summary" | "art"> {
   /** For search results and link previews. Translated pages also use it in
    * place of the summary. */
   description: string;
   related: readonly string[];
+  /** Left out when the page is in every language. A page whose translations
+   * aren't approved yet is ["en"]. */
+  langs?: readonly Lang[];
   /** Each {link} in a text goes to the next address after it. */
   body: (t: Translate, linked: Linked, colon: string) => string;
 }
 type Linked = (text: string, ...paths: string[]) => string;
 
-/** One page in every language. */
-export const page = ({ path, related, body, ...entry }: Entry): Page[] => {
-  const versions = versionsOf(path);
+/** One page in each of its languages. */
+export const page = ({
+  path,
+  related,
+  langs,
+  body,
+  ...entry
+}: Entry): Page[] => {
+  const versions = versionsOf(path, langs);
   return versions.map((version): Page => {
     const { lang } = version;
     const t = translator(lang);

@@ -9,10 +9,13 @@ import { socialTags } from "@repo/shared/content/social";
 import { type Group, wordsFor } from "@repo/shared/content/translate";
 import { describe, expect, it } from "vitest";
 import { route } from "../../../../scripts/routes";
+import { OPERATIONS } from "../api/operations";
+import spec from "../api/spec.json";
 import { CONTENT } from "./content";
 import {
   AI_CRAWLERS,
   llms,
+  llmsFull,
   openapi,
   robots,
   sitemap,
@@ -127,6 +130,9 @@ describe("Markdown", () => {
 });
 
 describe("discovery files", () => {
+  // The component sheet is for design review, and a blog draft isn't finished.
+  const unlisted = ["components.astro", "blog/rebuilding-the-docs.astro"];
+
   it("lists every page, and only pages that exist", () => {
     const files = (folder: string) =>
       readdirSync(repo(folder), { recursive: true }).map(String);
@@ -134,20 +140,36 @@ describe("discovery files", () => {
       LANGS.map((lang) => localPath(path, lang));
     const built = [
       ...files("apps/docs/src/pages")
-        .filter((file) => /^(?!components|\[).*\.astro$/.test(file))
+        .filter(
+          (file) =>
+            file.endsWith(".astro") &&
+            !file.startsWith("[") &&
+            !file.startsWith("api/") &&
+            !unlisted.includes(file),
+        )
         .map((file) => `/${file.replace(".astro", "")}`),
       ...files("apps/platform/app/[lang]")
         .filter((file) => file.endsWith("page.tsx"))
         .map((file) => `/${file.replace("/page.tsx", "")}`),
     ].flatMap(everyLanguage);
+    // One file makes a page for each operation in Runway's API. In English only.
+    const reference = [
+      "/api",
+      ...spec.map(({ at }) => OPERATIONS.find((entry) => entry.at === at)?.id),
+    ].map((id) => (id === "/api" ? id : `/api/${id}`));
     const written = CONTENT.map(({ path, lang }) => localPath(path, lang));
     expect(PAGES.map(({ path }) => path).sort()).toEqual(
-      [...built, ...written].sort(),
+      [...built, ...written, ...reference].sort(),
     );
     for (const { path } of PAGES) {
       expect(llms()).toContain(`(${SITE}${markdownPath(path)})`);
       expect(sitemap()).toContain(`<loc>${SITE}${path}</loc>`);
     }
+  });
+
+  it("keeps the blog draft away from assistants and search", () => {
+    for (const file of [llms(), llmsFull(), sitemap()])
+      expect(file).not.toMatch(/\/blog|rebuilding/i);
   });
 
   it("says where the machine-read files come from", () => {
@@ -186,7 +208,12 @@ describe("structured data", () => {
 describe("translated pages", () => {
   const translated = PAGES.filter(({ lang }) => lang !== "en");
 
-  it("links every version of a page to the others", () => {
+  it("covers the four languages, and links every version to the others", () => {
+    // A page is in every language, or in English only until it's approved.
+    for (const { versions } of PAGES)
+      expect([["en"], LANGS]).toContainEqual(
+        versions.map((version) => version.lang),
+      );
     for (const { path, versions } of translated) {
       expect(versions[0].lang).toBe("en");
       expect(versions.some((version) => version.path === path)).toBe(true);
@@ -208,6 +235,10 @@ describe("translated pages", () => {
       "apps/docs/src/components/docs/CopyPage.tsx": [],
       "apps/docs/src/components/docs/Feedback.tsx": [],
       "apps/docs/src/components/docs/SamplePanel.tsx": [],
+      "apps/docs/src/components/ask/AskButton.tsx": ["ask"],
+      "apps/docs/src/components/ask/AskPanel.tsx": ["shared", "ask"],
+      "apps/docs/src/components/ask/Composer.tsx": ["ask"],
+      "apps/docs/src/components/ask/Conversation.tsx": ["shared", "ask"],
       "apps/platform/src/components/console/AccountMenu.tsx": ["shared"],
       "apps/platform/src/components/console/HeaderState.tsx": [],
       "apps/platform/src/components/console/Offline.tsx": ["shared"],

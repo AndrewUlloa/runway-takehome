@@ -2,6 +2,7 @@ import { CodeBlock } from "@repo/shared/CodeBlock";
 import { CopyButton } from "@repo/shared/CopyButton";
 import { useLanguage } from "@repo/shared/content/language";
 import { richParts } from "@repo/shared/content/rich";
+import { useText } from "@repo/shared/content/text";
 import { watchFade } from "@repo/shared/lib/scroll-fade";
 import { LANGUAGES, type Language } from "@repo/shared/sim/code";
 import { Button } from "@repo/shared/ui/button";
@@ -21,6 +22,7 @@ import { ask, isBusy, retry, type Turn, useAsk } from "./store";
 const NEAR_END = 48;
 
 function BlockView({ block, language }: { block: Block; language: Language }) {
+  const { t } = useText();
   if (block.kind === "code") {
     const name = LANGUAGES.find(({ id }) => id === language)?.label;
     const varies = typeof block.code !== "string";
@@ -28,7 +30,11 @@ function BlockView({ block, language }: { block: Block; language: Language }) {
       <div ref={(box) => watchFade(box?.querySelector("section") ?? null, "x")}>
         <CodeBlock
           code={inLanguage(block.code, language)}
-          copyLabel={`Copy ${varies ? name : "terminal"} code`}
+          copyLabel={
+            varies
+              ? t("Copy {language} code", { language: name ?? "" })
+              : t("Copy terminal code")
+          }
           language={varies ? language : "cli"}
           title={varies ? name : block.title}
         />
@@ -97,19 +103,24 @@ function Reply({
   last: boolean;
   suggestions: readonly string[];
 }) {
+  const { t } = useText();
   const language = useLanguage();
   if (turn.state === "looking")
-    return <p className="ask-looking">Looking in the Quickstart</p>;
+    return <p className="ask-looking">{t("Looking in the Quickstart")}</p>;
 
   if (turn.state === "error")
     return (
       <div className="ask-error" role="alert">
         <CircleAlert aria-hidden size={16} strokeWidth={1.5} />
         <div>
-          <p>The answer didn’t load. Check your connection, then try again.</p>
+          <p>
+            {t(
+              "The answer didn't load. Check your connection, then try again.",
+            )}
+          </p>
           {last && (
             <Button onClick={retry} variant="secondary">
-              Try again
+              {t("Try again")}
             </Button>
           )}
         </div>
@@ -120,11 +131,12 @@ function Reply({
     return (
       <>
         <p>
-          I don’t have an answer for that. I can only answer from the
-          Quickstart, so try different words or one of these.
+          {t(
+            "I don't have an answer for that. I can only answer from the Quickstart, so try different words or one of these.",
+          )}
         </p>
         <Suggestions
-          label="Questions with an answer"
+          label={t("Questions with an answer")}
           questions={suggestions.filter((text) => text !== turn.question)}
         />
       </>
@@ -140,17 +152,17 @@ function Reply({
       ))}
       {turn.state === "stopped" && (
         <div className="ask-stopped">
-          <p>You stopped this answer.</p>
+          <p>{t("You stopped this answer.")}</p>
           {last && (
             <Button onClick={retry} variant="secondary">
-              Try again
+              {t("Try again")}
             </Button>
           )}
         </div>
       )}
       {turn.state === "done" && turn.answer && (
         <div className="ask-foot">
-          <ul aria-label="From the Quickstart">
+          <ul aria-label={t("From the Quickstart")}>
             {turn.answer.sources.map(({ href, label }) => (
               <li key={href}>
                 <a className="ask-source" href={href}>
@@ -162,7 +174,7 @@ function Reply({
           </ul>
           <CopyButton
             iconOnly
-            label="Copy answer"
+            label={t("Copy answer")}
             text={asText(turn, language)}
           />
         </div>
@@ -179,6 +191,7 @@ export function Conversation({
   suggestions: readonly string[];
   onFollow: (event: MouseEvent, href: string) => void;
 }) {
+  const { t } = useText();
   const { turns } = useAsk();
   const list = useRef<HTMLDivElement>(null);
   const content = useRef<HTMLDivElement>(null);
@@ -231,7 +244,7 @@ export function Conversation({
       {/* biome-ignore lint/a11y/useKeyWithClickEvents: Enter on a link is a click */}
       <div
         aria-busy={isBusy({ turns })}
-        aria-label="Conversation"
+        aria-label={t("Conversation")}
         className="ask-list scroll-fade"
         onClick={(event) => {
           const link = (event.target as Element).closest("a");
@@ -249,14 +262,15 @@ export function Conversation({
                 <Sparkles aria-hidden size={16} strokeWidth={1.5} />
               </span>
               <div>
-                <h3>Ask about the Quickstart</h3>
+                <h3>{t("Ask about the Quickstart")}</h3>
                 <p>
-                  It has prepared answers about setup, keys, cost, sending a
-                  prompt and errors, each with a link to its section.
+                  {t(
+                    "It has prepared answers about setup, keys, cost, sending a prompt and errors, each with a link to its section.",
+                  )}
                 </p>
               </div>
               <Suggestions
-                label="Questions to start with"
+                label={t("Questions to start with")}
                 questions={suggestions}
               />
             </div>
@@ -264,7 +278,7 @@ export function Conversation({
           {turns.map((turn, index) => (
             <div className="ask-turn" key={turn.id}>
               <div className="ask-question">
-                <span className="visually-hidden">You asked: </span>
+                <span className="visually-hidden">{t("You asked:")} </span>
                 {turn.question}
               </div>
               <div className="ask-reply">
@@ -282,7 +296,7 @@ export function Conversation({
         <div className="ask-jump">
           <Button onClick={toEnd} size="pill" variant="secondary">
             <ArrowDown aria-hidden size={16} strokeWidth={1.5} />
-            Jump to latest
+            {t("Jump to latest")}
           </Button>
         </div>
       )}

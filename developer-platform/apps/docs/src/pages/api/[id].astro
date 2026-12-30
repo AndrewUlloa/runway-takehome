@@ -55,9 +55,9 @@ const headings = [
   {sections.length > 0 && (
     <section>
       <h2 id="parameters">{t("Parameters")}</h2>
-      {sections.map((section) => (
+      {sections.map((section, index) => (
         <div class="reference-section">
-          {sections.length > 1 && <h3>{section.title}</h3>}
+          {(index > 0 || sections.length > 2) && <h3>{section.title}</h3>}
           {picker && section.title === t("Body") ? (
             <Fragment>
               <div class="variant-bar">

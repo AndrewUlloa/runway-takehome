@@ -198,7 +198,13 @@ export const REFERENCE = OPERATIONS.map((operation) => {
           first,
           variants: variants.map(({ tag, fields }) => ({
             tag,
-            ...rowsOf({ fields }),
+            // The field that chooses comes first, under its picker.
+            ...rowsOf({
+              fields: [
+                ...fields.filter(({ name }) => name === variants[0].on),
+                ...fields.filter(({ name }) => name !== variants[0].on),
+              ],
+            }),
           })),
         }
       : undefined;

@@ -110,6 +110,25 @@
   }
 }
 
+/* Translated headers are longer, so tablets and small laptops show the
+   icon only, like phones. */
+@media (768px <= width < 1200px) {
+  :root:not([lang="en"]) .ask-trigger span {
+    display: none;
+  }
+}
+
+/* The menu has these two links on a tablet, so the tabs get their room. */
+@media (width < 1024px) {
+  .site-header .site-nav + .site-actions {
+    display: none;
+  }
+
+  .ask-trigger {
+    margin-inline-start: auto;
+  }
+}
+
 .ask-trigger + .menu-button {
   margin-inline-start: calc(var(--space-8) - var(--space-24));
 }

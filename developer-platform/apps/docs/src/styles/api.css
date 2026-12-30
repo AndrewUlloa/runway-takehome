@@ -5,7 +5,8 @@
   grid-template-rows: auto 1fr;
   max-width: 1160px;
   margin-inline: auto;
-  row-gap: 0;
+  gap: 0 var(--space-40);
+  padding-inline: var(--space-48);
 }
 
 .reference-head,
@@ -47,6 +48,11 @@
 
 .reference-side .code-tag {
   margin-inline-start: var(--space-4);
+}
+
+/* A page gives its first section room above. A code panel needs none. */
+.article .reference-side .code-panel {
+  margin-block-start: 0;
 }
 
 .reference-side .code-panel[hidden] {
@@ -193,6 +199,10 @@
   border-inline-start: 1px solid var(--color-border-default);
 }
 
+.reference-body section > .field-group {
+  margin-block-start: var(--space-24);
+}
+
 .field-group .fields {
   margin-block-start: var(--space-8);
 }
@@ -219,6 +229,7 @@
   .reference {
     grid-template-columns: minmax(0, var(--container-prose));
     grid-template-rows: none;
+    padding-inline: var(--space-gutter);
   }
 
   .reference-side {

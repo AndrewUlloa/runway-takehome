@@ -1,7 +1,11 @@
+import { TRANSLATED } from "@repo/shared/content/locales";
 import { describe, expect, it } from "vitest";
-import { ANSWERS, SUGGESTIONS } from "./ask";
+import { answers, suggestions } from "./ask";
 import { findAnswer } from "./ask-match";
 import { quickstart } from "./quickstart";
+
+const ANSWERS = answers("en");
+const SUGGESTIONS = suggestions("en");
 
 const find = (question: string) => findAnswer(ANSWERS, question)?.id ?? null;
 
@@ -24,6 +28,10 @@ describe("Ask AI", () => {
     ["how long does it take", "ready"],
     ["can I make vertical clips", "length"],
     ["when do links expire", "download"],
+    ["which python version do i need", "runtime"],
+    ["does it work with node 18", "runtime"],
+    ["what version of the API do I use", "version"],
+    ["install the python sdk", "install"],
   ])("understands %j", (question, id) => {
     expect(find(question)).toBe(id);
   });
@@ -66,5 +74,76 @@ describe("Ask AI", () => {
         expect(plain(markdown)).toContain(text);
       }
     }
+  });
+
+  it.each(TRANSLATED)("answers every question it offers in %s", (lang) => {
+    const all = answers(lang);
+    for (const { id, question, blocks, sources } of all) {
+      expect(findAnswer(all, question, lang)?.id).toBe(id);
+      // The links stay in the reader's language.
+      for (const block of blocks)
+        if (block.kind === "text" && block.href)
+          expect(block.href).toMatch(new RegExp(`^/${lang}/`));
+      for (const { href } of sources) expect(href).toMatch(`/${lang}/`);
+    }
+    expect(all.map(({ id }) => id)).toEqual(ANSWERS.map(({ id }) => id));
+  });
+
+  it.each([
+    ["ja", "5秒の動画はいくら", "price"],
+    ["ja", "４０１エラーになります", "unauthorized"],
+    ["ja", "APIキーを作成したい", "key"],
+    ["ja", "キーはどこに保存する？", "save-key"],
+    ["ja", "失敗したタスクにクレジットはかかる？", "failed"],
+    ["ja", "クレジットが足りない", "credits"],
+    ["ja", "縦の動画は作れますか", "length"],
+    ["ja", "ダウンロードの方法", "download"],
+    ["ja", "無料で試せますか", "try"],
+    ["ja", "Pythonのバージョンは？", "runtime"],
+    ["ja", "APIのバージョンは？", "version"],
+    ["ja", "画像の料金はいくら", null],
+    ["ko", "5초 영상은 얼마예요", "price"],
+    ["ko", "키를 어디에 저장하나요", "save-key"],
+    ["ko", "API 키를 만들고 싶어요", "key"],
+    ["ko", "실패한 작업도 크레딧이 드나요", "failed"],
+    ["ko", "크레딧이 부족해요", "credits"],
+    ["ko", "얼마나 걸리나요", "ready"],
+    ["ko", "무료로 사용해 볼 수 있나요", "try"],
+    ["ko", "세로 영상을 만들 수 있나요", "length"],
+    ["ko", "파이썬 버전은 뭐가 필요해요", "runtime"],
+    ["ko", "이미지 비용은 얼마인가요", null],
+    ["fr", "quel est le prix d’une vidéo de 5 secondes", "price"],
+    ["fr", "où enregistrer ma clé ?", "save-key"],
+    ["fr", "j'ai une erreur 401", "unauthorized"],
+    ["fr", "je n'ai plus de crédits", "credits"],
+    ["fr", "une tâche échouée coûte-t-elle des crédits", "failed"],
+    ["fr", "combien de temps ça prend", "ready"],
+    ["fr", "comment envoyer une requête", "send"],
+    ["fr", "est-ce que je peux essayer gratuitement", "try"],
+    ["fr", "créer une vidéo verticale", "length"],
+    ["fr", "quelle version de Python faut-il", "runtime"],
+    ["fr", "combien coûte une image", null],
+    ["pt-br", "qual é o preço de um vídeo", "price"],
+    ["pt-br", "onde salvo minha chave?", "save-key"],
+    ["pt-br", "quero criar uma chave", "key"],
+    ["pt-br", "fiquei sem créditos", "credits"],
+    ["pt-br", "tarefa com falha gasta crédito?", "failed"],
+    ["pt-br", "quanto tempo demora", "ready"],
+    ["pt-br", "como baixar o vídeo", "download"],
+    ["pt-br", "é grátis?", "try"],
+    ["pt-br", "como criar um vídeo vertical", "length"],
+    ["pt-br", "qual versão do node preciso", "runtime"],
+    ["pt-br", "quanto custa uma imagem", null],
+  ] as const)("understands %s %j", (lang, question, id) => {
+    expect(findAnswer(answers(lang), question, lang)?.id ?? null).toBe(id);
+  });
+
+  it.each([
+    ["ja", "npm install", "install"],
+    ["ko", "how much does it cost", "price"],
+    ["fr", "where do I save my API key", "save-key"],
+    ["pt-br", "my task is throttled", "throttled"],
+  ] as const)("understands English on a %s page", (lang, question, id) => {
+    expect(findAnswer(answers(lang), question, lang)?.id).toBe(id);
   });
 });
