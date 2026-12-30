@@ -83,6 +83,27 @@ export function changeText(change: Change, text: Text): string {
         from: roleName(change.from, text),
         to: roleName(change.to, text),
       });
+    case "renamed":
+      return t("Renamed the organization to {name}", { name: change.name });
+    case "transfer-asked":
+      return t("Asked {name} to become the owner", { name: change.name });
+    case "transfer-cancelled":
+      return t("Took back the request to {name}", { name: change.name });
+    case "transfer-declined":
+      return t("Declined to become the owner");
+    case "owner-changed":
+      return t("{name} became the owner", { name: change.name });
+    case "closed":
+      return `${t("Closed the organization")}. ${count(change.keys, "{count} key stopped", "{count} keys stopped")}`;
+    case "reopened":
+      return t("Reopened the organization");
+    case "declined":
+      return t("Declined a request from {name}", { name: change.name });
+    case "credits-added":
+      return t("Added {credits} that {name} asked for", {
+        credits: credits(change.credits),
+        name: change.name,
+      });
     case "invoice":
       return t("Downloaded invoice {number}", { number: change.name });
     case "cap":

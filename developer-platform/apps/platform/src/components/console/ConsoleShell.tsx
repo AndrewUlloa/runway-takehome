@@ -7,6 +7,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { PlatformShell } from "../PlatformShell";
 import { AccountMenu } from "./AccountMenu";
+import { ClosedGate } from "./ClosedGate";
 import { CreditsNotice } from "./CreditsNotice";
 import { Credits } from "./HeaderState";
 import { HeaderEnvironment } from "./projects/HeaderEnvironment";
@@ -60,7 +61,7 @@ export function ConsoleShell({
           {t("This demo needs JavaScript, because it runs in your browser.")}
         </noscript>
         <CreditsNotice words={wordsFor(lang, "shared", "console")} />
-        {children}
+        <ClosedGate words={words}>{children}</ClosedGate>
       </div>
     </PlatformShell>
   );

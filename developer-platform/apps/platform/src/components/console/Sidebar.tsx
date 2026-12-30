@@ -2,9 +2,12 @@ import { ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
 import { navLabel, translator } from "@repo/shared/content/translate";
 import {
+  Building2,
   ChartColumn,
+  CircleCheck,
   CircleQuestionMark,
   CreditCard,
+  Gauge,
   House,
   KeyRound,
   Layers,
@@ -15,6 +18,7 @@ import {
   Shield,
   Users,
   Waypoints,
+  Webhook,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { NavLink } from "./NavLink";
@@ -38,6 +42,7 @@ const GROUPS: readonly {
       { label: "API keys", Icon: KeyRound, href: ROUTES.keys },
       { label: "Usage", Icon: ChartColumn, href: ROUTES.usage },
       { label: "Requests", Icon: List, href: ROUTES.requests },
+      { label: "Webhooks", Icon: Webhook, href: ROUTES.webhooks },
       { label: "Model Routers", Icon: Waypoints, href: ROUTES.routers },
       { label: "Project settings", Icon: Settings, href: ROUTES.settings },
     ],
@@ -49,9 +54,22 @@ const GROUPS: readonly {
     items: [
       { label: "Overview", Icon: Layers, href: ROUTES.overview, team: true },
       { label: "Members", Icon: Users, href: ROUTES.members, team: true },
+      {
+        label: "Approvals",
+        Icon: CircleCheck,
+        href: ROUTES.approvals,
+        team: true,
+      },
       { label: "Billing", Icon: CreditCard, href: ROUTES.credits },
+      { label: "Limits", Icon: Gauge, href: ROUTES.limits },
       { label: "Policy", Icon: Shield, href: ROUTES.policy },
       { label: "Security", Icon: Lock, href: ROUTES.security, team: true },
+      {
+        label: "Organization settings",
+        Icon: Building2,
+        href: ROUTES.organization,
+        team: true,
+      },
     ],
   },
 ];

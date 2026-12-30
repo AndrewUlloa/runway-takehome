@@ -30,11 +30,15 @@ export const ROUTES = {
   contract: "/console/contract",
   members: "/console/members",
   overview: "/console/overview",
+  approvals: "/console/approvals",
+  organization: "/console/organization",
   join: "/organization/join",
   left: "/organization/left",
+  limits: "/console/limits",
   status: "/console/status",
   retiring: "/console/retiring",
   policy: "/console/policy",
+  webhooks: "/console/webhooks",
   help: "/console/help",
 } as const;
 

@@ -2,6 +2,7 @@
 
 import { CopyButton } from "@repo/shared/CopyButton";
 import { ROUTES } from "@repo/shared/content/links";
+import { richParts } from "@repo/shared/content/rich";
 import { useText } from "@repo/shared/content/text";
 import { type Draft, MODELS } from "@repo/shared/sim/request";
 import { SAMPLE_PERSON, type SharedResult } from "@repo/shared/sim/store";
@@ -15,16 +16,16 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@repo/shared/ui/dropdown-menu";
-import { Input } from "@repo/shared/ui/field";
+import { Hint } from "@repo/shared/ui/field";
 import { Gift, Layers, Link } from "lucide-react";
-import { useRef, useState } from "react";
-import { sampleFor } from "./clips";
+import { useEffect, useRef, useState } from "react";
 import { GiftDialog } from "./GiftDialog";
 import {
   type Choices,
   capital,
   Facts,
   FEWEST_RESULTS,
+  LinkField,
   ShareFields,
   sharedParts,
 } from "./ShareFields";
@@ -81,6 +82,9 @@ export function ShareButton({
   );
 }
 
+/** How long the demo takes to make a link. */
+const CREATE_MS = 1000;
+
 interface Props {
   /** The result, or the first one of a comparison. */
   draft: Draft;
@@ -110,40 +114,71 @@ export function ShareDialog({
   const [choices, setChoices] = useState<Choices>({
     request: first.request,
     title: "",
-    alt: results ? "" : t(sampleFor(first.request).alt),
+    alt: "",
     showPrompt: false,
     showInput: false,
     ...(results && { results, pick, showPick: false }),
   });
   const [rights, setRights] = useState(false);
   const [checked, setChecked] = useState(false);
+  const [making, setMaking] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [uncopied, setUncopied] = useState(false);
+  const [said, setSaid] = useState("");
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const untitled = choices.title.trim() === "";
   const shown = shownResults(choices);
   const few = shown && shown.length < FEWEST_RESULTS;
 
+  // Closing the dialog throws the link away before it is made.
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const reason = few
+    ? t("A comparison needs two or more results.")
+    : rights
+      ? null
+      : t("Check the rights box to create the link.");
+
   const create = () => {
+    if (making) return;
+    if (reason) {
+      // Only a change is read out, so the same words need a difference.
+      setSaid((before) => (before === reason ? `${reason}\u00a0` : reason));
+      return;
+    }
     setChecked(true);
     if (untitled) {
       document.getElementById("share-title")?.focus();
       return;
     }
-    const next = newShareId();
-    updateDemo((state) => ({
-      ...state,
-      shares: [
-        {
-          ...draft,
-          ...choices,
-          id: next,
-          title: choices.title.trim(),
-          alt: choices.alt.trim(),
-          createdAt: Date.now(),
-          on: true,
-        },
-        ...state.shares,
-      ],
-    }));
-    setId(next);
+    setFailed(false);
+    setMaking(true);
+    setSaid(t("Creating link"));
+    timer.current = setTimeout(() => {
+      setMaking(false);
+      setSaid("");
+      if (!navigator.onLine) {
+        setFailed(true);
+        return;
+      }
+      const next = newShareId();
+      updateDemo((state) => ({
+        ...state,
+        shares: [
+          {
+            ...draft,
+            ...choices,
+            id: next,
+            title: choices.title.trim(),
+            alt: choices.alt.trim(),
+            createdAt: Date.now(),
+            on: true,
+          },
+          ...state.shares,
+        ],
+      }));
+      setId(next);
+    }, CREATE_MS);
   };
 
   /** Leaves the comparison for its one chosen result. */
@@ -155,33 +190,29 @@ export function ShareDialog({
       results: undefined,
       pick: undefined,
       showPick: undefined,
-      alt: choices.alt || t(sampleFor(request).alt),
     });
   };
 
-  const who = { name: SAMPLE_PERSON };
   const form = (): DialogStep => ({
     title: shown ? t("Share this comparison") : t("Share this result"),
-    description: shown ? (
+    description: making ? (
+      t("If you cancel now, we don't make the page public.")
+    ) : (
       <>
         {t(
           "Anyone with the link can see it, and that {name} shared it. Search engines won't list it.",
-          who,
+          { name: SAMPLE_PERSON },
         )}{" "}
-        {missing.length === 1
-          ? t("{model} isn't included because it didn't finish.", {
-              model: missing[0],
-            })
-          : missing.length > 1 &&
-            t("{models} aren't included because they didn't finish.", {
-              models: list(missing),
-            })}
+        {shown &&
+          (missing.length === 1
+            ? t("{model} isn't included because it didn't finish.", {
+                model: missing[0],
+              })
+            : missing.length > 1 &&
+              t("{models} aren't included because they didn't finish.", {
+                models: list(missing),
+              }))}
       </>
-    ) : (
-      t(
-        "Anyone with the link can see it, and that {name} shared it. Search engines won't list it. Confirm your rights below to create the link.",
-        who,
-      )
     ),
     pinned: true,
     actions: (
@@ -190,52 +221,68 @@ export function ShareDialog({
           {t("Cancel")}
         </Button>
         <Button
-          aria-describedby={few ? "share-few" : "share-rights-hint"}
-          blocked={!rights || few}
+          aria-describedby={reason ? "share-reason" : undefined}
+          aria-disabled={Boolean(reason) || making || undefined}
           onClick={create}
           size="lg"
           variant="primary"
         >
-          {t("Create link")}
+          {making
+            ? t("Creating link")
+            : failed
+              ? t("Try again")
+              : t("Create link")}
         </Button>
       </>
     ),
     children: (
       <>
-        <ShareFields
-          onChange={(next) => setChoices({ ...choices, ...next })}
-          onRights={setRights}
-          rights={rights}
-          untitled={checked && untitled}
-          value={choices}
-        />
-        <p className="visually-hidden" id="share-rights-hint">
-          {t("Confirm your rights to create the link.")}
+        <div className="grid gap-4" inert={making}>
+          <ShareFields
+            onChange={(next) => setChoices({ ...choices, ...next })}
+            onRights={setRights}
+            rights={rights}
+            untitled={checked && untitled}
+            value={choices}
+          />
+        </div>
+        {/* The words can include a button, so the plain reason is separate. */}
+        <p className="visually-hidden" id="share-reason">
+          {reason}
         </p>
-        <div
-          className="grid justify-items-start gap-3 empty:hidden"
-          role="status"
-        >
-          {few && (
-            <p className="text-text-secondary" id="share-few">
-              {shown.length === 1
-                ? t(
-                    "A comparison needs two or more results. Choose another, or share {model} by itself.",
+        <p className="visually-hidden" role="status">
+          {said || (few && reason)}
+        </p>
+        {reason && (
+          <p className="text-secondary text-text-secondary">
+            {shown?.length === 1
+              ? richParts(
+                  t(
+                    "A comparison needs two or more results. Choose another, or [share {model} by itself].",
                     { model: MODELS[shown[0].request.model].name },
-                  )
-                : t("A comparison needs two or more results.")}
-            </p>
-          )}
-          {few && shown.length === 1 && (
-            <Button
-              onClick={() => alone(shown[0])}
-              size="lg"
-              variant="secondary"
-            >
-              {t("Share only {model}", {
-                model: MODELS[shown[0].request.model].name,
-              })}
-            </Button>
+                  ),
+                ).map((part) =>
+                  part.kind === "link" ? (
+                    <button
+                      className="cursor-pointer text-text-primary underline underline-offset-2"
+                      key={part.key}
+                      onClick={() => alone(shown[0])}
+                      type="button"
+                    >
+                      {part.text}
+                    </button>
+                  ) : (
+                    part.text
+                  ),
+                )
+              : reason}
+          </p>
+        )}
+        <div role="alert">
+          {failed && (
+            <Hint tone="danger">
+              {t("We couldn't create the link. Nothing is public.")}
+            </Hint>
           )}
         </div>
       </>
@@ -259,12 +306,18 @@ export function ShareDialog({
       title: t("Your link is ready"),
       actions: (
         <>
-          <ButtonLink href={path} size="lg" variant="secondary">
-            {t("Preview page")}
-          </ButtonLink>
+          <div className="flex gap-2 max-sm:*:flex-1">
+            <ButtonLink href={path} size="lg" variant="secondary">
+              {t("Preview page")}
+            </ButtonLink>
+            <Button onClick={onClose} size="lg" variant="secondary">
+              {t("Done")}
+            </Button>
+          </div>
           <CopyButton
-            autofocus
             label={t("Copy link")}
+            onCopied={() => setUncopied(false)}
+            onFailed={() => setUncopied(true)}
             size="lg"
             text={link}
             variant="primary"
@@ -275,15 +328,12 @@ export function ShareDialog({
       ),
       children: (
         <>
-          <Input
-            hint={t(
+          <LinkField failed={uncopied} id="share-link" link={link} />
+          <p className="text-secondary text-text-secondary">
+            {t(
               "We keep a copy for this page, so it won't expire with your API result. In this demo, the page opens only in this browser.",
             )}
-            id="share-link"
-            label={t("Link")}
-            readOnly
-            value={link}
-          />
+          </p>
           <Facts
             rows={[
               [t("Visible"), capital(parts.visible)],

@@ -2,19 +2,12 @@
 // whether it is archived.
 
 import { fill } from "../content/locales";
-import { ENVIRONMENT_NAMES, ENVIRONMENTS } from "./keys";
+import { type Cap, ENVIRONMENT_NAMES, ENVIRONMENTS } from "./keys";
 import type { DemoState } from "./store";
 
 export const MAX_ENVIRONMENT_NAME_LENGTH = 30;
 /** Keys here can't lose their environment, so it stays as it is. */
 export const FIXED_ENVIRONMENT = "production";
-
-export interface Cap {
-  /** When it was saved. Requests before then were under the cap before it. */
-  at: number;
-  /** Null for no cap. */
-  credits: number | null;
-}
 
 interface SavedEnvironment {
   id: string;

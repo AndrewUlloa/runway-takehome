@@ -6,10 +6,8 @@ import type { DemoState, Share } from "@repo/shared/sim/store";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Dialog } from "@repo/shared/ui/dialog";
-import {
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-} from "@repo/shared/ui/dropdown-menu";
+import { DropdownMenuItem } from "@repo/shared/ui/dropdown-menu";
+import { CircleAlert, ExternalLink, Eye, EyeOff, Pencil } from "lucide-react";
 import { useRef, useState } from "react";
 import { LINKS } from "../terms";
 import { sampleFor } from "./clips";
@@ -394,6 +392,7 @@ function Row({
       <RowMenu label={t("More for: {title}", { title })}>
         {status === "review" ? (
           <DropdownMenuItem onClick={onReview}>
+            <CircleAlert aria-hidden size={16} strokeWidth={1.5} />
             {t("What happens now")}
           </DropdownMenuItem>
         ) : (
@@ -401,6 +400,7 @@ function Row({
             {status === "on" && (
               <>
                 <DropdownMenuItem render={<a href={path} />}>
+                  <ExternalLink aria-hidden size={16} strokeWidth={1.5} />
                   {t("Open page")}
                 </DropdownMenuItem>
                 <CopyItem text={`${location.origin}${path}`}>
@@ -409,12 +409,17 @@ function Row({
               </>
             )}
             <DropdownMenuItem onClick={() => onAction("edit")}>
+              <Pencil aria-hidden size={16} strokeWidth={1.5} />
               {t("Change what it shows")}
             </DropdownMenuItem>
-            <DropdownMenuSeparator />
             <DropdownMenuItem
               onClick={() => onAction(status === "on" ? "off" : "on")}
             >
+              {status === "on" ? (
+                <EyeOff aria-hidden size={16} strokeWidth={1.5} />
+              ) : (
+                <Eye aria-hidden size={16} strokeWidth={1.5} />
+              )}
               {status === "on" ? t("Turn off link") : t("Turn on link")}
             </DropdownMenuItem>
           </>

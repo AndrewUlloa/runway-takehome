@@ -143,9 +143,13 @@ ${entry(ROUTES.security)}
 ${entry(ROUTES.contract)}
 ${entry(ROUTES.overview)}
 ${entry(ROUTES.members)}
+${entry(ROUTES.approvals)}
+${entry(ROUTES.organization)}
+${entry(ROUTES.limits)}
 ${entry(ROUTES.status)}
 ${entry(ROUTES.retiring)}
 ${entry(ROUTES.policy)}
+${entry(ROUTES.webhooks)}
 ${entry(ROUTES.logIn)}
 ${entry(ROUTES.companyLogIn)}
 ${entry(ROUTES.resetPassword)}

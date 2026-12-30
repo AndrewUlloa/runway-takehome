@@ -4,6 +4,8 @@
 
 import { MODELS } from "../sim/request";
 import { TRIAL_CREDITS } from "../sim/store";
+import { TIERS } from "../sim/tiers";
+import { dollars, number } from "./format";
 import { ROUTES } from "./links";
 import { type Lang, localPath } from "./locales";
 import { page } from "./page";
@@ -13,6 +15,20 @@ const MODEL_ROWS = [
   { model: MODELS["gen4.5"], id: "gen4.5", price: "12 a second" },
   { model: MODELS.aleph2, id: "aleph2", price: "28 a second, 56 at least" },
 ];
+
+const TIER_ROWS = (start: string) =>
+  TIERS.map(({ tier, from, atOnce, daily, monthly }) => {
+    const range = ([low, high]: readonly [number, number]) =>
+      low === high ? number(low) : `${number(low)} to ${number(high)}`;
+    const cells = [
+      tier,
+      from ? dollars(from, "en", 0) : start,
+      range(atOnce),
+      range(daily),
+      dollars(monthly, "en", 0),
+    ];
+    return `| ${cells.join(" | ")} |`;
+  }).join("\n");
 
 const CONSOLE_ART = {
   file: "console",
@@ -351,6 +367,33 @@ ${linked("For credits you buy ahead, see [Billing].", ROUTES.credits)}
 `,
   }),
   ...page({
+    path: ROUTES.limits,
+    langs: ["en"],
+    title: "Limits",
+    summary:
+      "What the account can use at once, in a day and in a month, and the caps you set.",
+    description: "See the limits of a sample account, and set caps.",
+    art: CONSOLE_ART,
+    related: [ROUTES.usage, ROUTES.credits, ROUTES.settings],
+    body: (t, linked) => `
+${t("All projects share the limits of the account's tier. The tier follows what was bought in total, and a new tier applies right away.")}
+
+| ${[t("Tier"), t("Total bought"), t("At once"), t("Requests a day"), t("Buy in 30 days")].join(" | ")} |
+| --- | --- | --- | --- | --- |
+${TIER_ROWS(t("Start here"))}
+
+${t("Running at once and requests a day count for each model.")}
+
+- **${t("Running at once")}.** ${t("Extra requests wait. They don't fail")}.
+- **${t("Requests a day")}.** ${t("Each request stops counting after 24 hours")}. ${t("Over the limit, new requests fail with a 429 error.")}
+- **${t("Caps you set")}.** ${t("A cap is the most credits a project or a key can use in a calendar month. New requests then fail with a 402 error, and running tasks finish.")}
+
+${t("Someone who needs more than the next tier gives can ask for it here. In this demo, nothing is sent.")}
+
+${linked("To move to a higher tier, add credits in [Billing].", ROUTES.credits)}
+`,
+  }),
+  ...page({
     path: ROUTES.status,
     title: "API status",
     summary:
@@ -397,6 +440,29 @@ ${t("This page is a proposal. Its models, prices and numbers are made up, and tr
 `,
   }),
   ...page({
+    path: ROUTES.webhooks,
+    title: "Webhooks",
+    summary:
+      "A proposal for getting told when a task finishes, with a log of every delivery.",
+    description: "Try a proposal for webhooks in the console.",
+    art: CONSOLE_ART,
+    related: ["/guides/webhooks", ROUTES.requests, ROUTES.keys],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("The Runway API doesn't send webhooks yet. This page shows how they could work in the console.")}
+
+1. ${t("Choose an environment, and which events to hear about.")}
+2. ${t("Copy the signing secret. It's shown once.")}
+3. ${t("Send a test, and see what the endpoint answered.")}
+
+${t("Each delivery shows what was sent, what came back and every try. An endpoint that fails for 24 hours is paused, and missed deliveries can be sent later.")}
+
+${linked("To learn when a task finishes today, read [Webhooks] in the docs.", "/guides/webhooks")}
+
+${t("Everything here is simulated. The address is a fixed example, the secret signs nothing, and no request leaves your browser.")}
+`,
+  }),
+  ...page({
     path: ROUTES.policy,
     title: "Policy",
     summary:
@@ -434,6 +500,50 @@ ${t("Owners and admins see what is new for a team. Everyone else sees what their
 ${t("Everything here is simulated.")}
 
 ${linked("Choose roles in [Members].", ROUTES.members)}
+`,
+  }),
+  ...page({
+    path: ROUTES.approvals,
+    title: "Approvals",
+    summary:
+      "Ask for what your role can't do, such as buying credits, and answer what others ask for.",
+    description: "Try asking for credits or a role in a sample organization.",
+    art: CONSOLE_ART,
+    related: [ROUTES.members, ROUTES.credits, ROUTES.organization],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("A Developer or Viewer can ask for credits or for another role. A request ends after 7 days without an answer.")}
+
+${t("Owners and admins see every request. Billing admins see requests for credits. Saying yes does it at once.")}
+
+${t("Everything here is simulated. No email is sent, and nothing is charged.")}
+
+${linked("See what each role can do in [Members].", ROUTES.members)}
+`,
+  }),
+  ...page({
+    path: ROUTES.organization,
+    title: "Organization settings",
+    summary:
+      "Rename an organization, make someone else the owner, leave it, or close it.",
+    description: "Try transferring or closing a sample organization.",
+    art: CONSOLE_ART,
+    related: [ROUTES.members, ROUTES.approvals, ROUTES.security],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("Only the owner can rename, transfer or close the organization. Anyone else can leave it.")}
+
+## ${t("Transfer")}
+
+${t("The new owner has 7 days to accept. Until then, nothing changes.")}
+
+## ${t("Close")}
+
+${t("Every key stops at once. The owner can reopen the organization for 30 days, but the old keys stay off.")}
+
+${t("Everything here is simulated.")}
+
+${linked("See who is in the organization in [Members].", ROUTES.members)}
 `,
   }),
   ...page({

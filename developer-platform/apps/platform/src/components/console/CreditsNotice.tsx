@@ -5,6 +5,7 @@ import { localized, useText } from "@repo/shared/content/text";
 import { autobill, autobillingStatus } from "@repo/shared/sim/billing";
 import { OUT_OF_CREDITS, requestsOf } from "@repo/shared/sim/console/ledger";
 import { healthOf, paceOf } from "@repo/shared/sim/console/usage";
+import { may, organizationOf, viewerOf } from "@repo/shared/sim/organization";
 import { currentProject } from "@repo/shared/sim/projects";
 import { balance, type DemoState } from "@repo/shared/sim/store";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
@@ -14,6 +15,7 @@ import { useEffect } from "react";
 import { useOnline } from "../playground/hooks";
 import { Notice } from "./Notice";
 import { useClock } from "./use-console";
+import { useQuery } from "./use-query";
 
 const LOW_DAYS = 7;
 /** How long the page says that requests work again. */
@@ -25,9 +27,11 @@ export const CreditsNotice = localized(function CreditsNotice() {
   const state = useDemo();
   const online = useOnline();
   const page = useSelectedLayoutSegment();
+  const example = useQuery().has("example");
   useAutobilling(state);
-  if (!state?.account || !online || page === "billing" || page === "contract")
-    return null;
+  if (!state?.account || !online || organizationOf(state).closed) return null;
+  if (page === "billing" || page === "contract") return null;
+  if (page === "limits" && example) return null;
   return <State home={page === null} state={state} />;
 });
 
@@ -48,13 +52,18 @@ function State({ state, home }: { state: DemoState; home: boolean }) {
   const { sample, purchasedCredits, payments } = state;
   if (!sample && purchasedCredits === 0) return null;
 
+  const buys = may(viewerOf(state), "credits");
   const add = (
     <ButtonLink
-      href={`${to(ROUTES.credits)}?add`}
+      href={
+        buys
+          ? `${to(ROUTES.credits)}?add`
+          : `${to(ROUTES.approvals)}?ask=credits`
+      }
       size="page"
       variant="secondary"
     >
-      {t("Add credits")}
+      {buys ? t("Add credits") : t("Ask for credits")}
     </ButtonLink>
   );
   const requests = requestsOf(state, currentProject(state).id, now);

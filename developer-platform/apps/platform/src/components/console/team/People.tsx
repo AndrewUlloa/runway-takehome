@@ -13,6 +13,7 @@ import { type ReactNode, useEffect, useState } from "react";
 import { useOnline } from "../../playground/hooks";
 import { Notice } from "../Notice";
 import { takeFlag } from "../use-account";
+import { CloseDialog } from "./CloseDialog";
 import { useInviting } from "./use-inviting";
 
 /** Inviting the first person, from the settings of someone on their own. Gives
@@ -25,8 +26,9 @@ export function usePeople(state: DemoState, now: number, words?: Words) {
   useEffect(() => {
     if (takeFlag("alone")) setAlone(true);
   }, []);
-  if (!solo) return { notice: null, section: null };
+  if (!solo) return { notice: null, section: null, account: null };
   return {
+    account: <AccountSection state={state} words={words} />,
     notice: alone ? <Alone state={state} words={words} /> : inviting.notice,
     section: (
       <PeopleSection
@@ -138,5 +140,46 @@ const Alone = localized(function Alone({ state }: { state: DemoState }) {
     >
       {t("The team pages are hidden until you invite someone.")}
     </Notice>
+  );
+});
+
+/** Someone on their own closes their account here. */
+const AccountSection = localized(function AccountSection({
+  state,
+}: {
+  state: DemoState;
+}) {
+  const { t } = useText();
+  const online = useOnline();
+  const [open, setOpen] = useState(false);
+  /** A new number starts the dialog again with nothing left over. */
+  const [visit, setVisit] = useState(0);
+  return (
+    <section aria-labelledby="account-title" className="setting">
+      <div>
+        <h2 id="account-title">{t("Close your account")}</h2>
+        <p>{t("Every key stops. You can reopen it for 30 days.")}</p>
+      </div>
+      <div className="setting-actions">
+        <Button
+          blocked={!online}
+          id="close"
+          onClick={() => {
+            setVisit((current) => current + 1);
+            setOpen(true);
+          }}
+          size="page"
+          variant="secondary"
+        >
+          {t("Close your account")}
+        </Button>
+      </div>
+      <CloseDialog
+        key={visit}
+        onClose={() => setOpen(false)}
+        open={open}
+        state={state}
+      />
+    </section>
   );
 });

@@ -67,6 +67,7 @@ export function loadSample(state: DemoState, now = Date.now()): DemoState {
         last4: key.last4,
         createdAt: now - key.created * DAY_MS,
         disabledAt: null,
+        ...(key.cap && { caps: [{ at: 0, credits: key.cap }] }),
         ...datesOf(key, lastUsed, now),
       })),
     ],

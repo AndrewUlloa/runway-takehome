@@ -4083,7 +4083,33 @@
       "ko": "종료됨",
       "fr": "Terminé",
       "pt-br": "Encerrado"
-    }
+    },
+    "Limits": {
+      "ja": "上限",
+      "ko": "한도",
+      "fr": "Limites",
+      "pt-br": "Limites"
+    },
+    "Send request": {
+      "ja": "依頼を送信",
+      "ko": "요청 보내기",
+      "fr": "Envoyer la demande",
+      "pt-br": "Enviar pedido"
+    },
+    "We couldn't copy the link. Select it above and copy it yourself.": {},
+    "Turn on autobilling": {},
+    "Link": {
+      "ja": "リンク",
+      "ko": "링크",
+      "fr": "Lien",
+      "pt-br": "Link"
+    },
+    "See usage and requests": {},
+    "Choose at least one.": {},
+    "Failing": {},
+    "Open Requests": {},
+    "This is a fixed example, so you can't edit it.": {},
+    "Send again": {}
   },
   "nav": {
     "Animate a still": {
@@ -4642,12 +4668,6 @@
       "fr": "La facturation ne se charge pas",
       "pt-br": "A cobrança não carrega"
     },
-    "Bought in the last 30 days": {
-      "ja": "過去30日間の購入額",
-      "ko": "최근 30일 구매액",
-      "fr": "Achats des 30 derniers jours",
-      "pt-br": "Comprado nos últimos 30 dias"
-    },
     "Business name": {
       "ja": "会社名",
       "ko": "회사 이름",
@@ -4876,12 +4896,6 @@
       "fr": "Aucun paiement pour le moment.",
       "pt-br": "Nenhum pagamento ainda."
     },
-    "Nothing you do here changes your own account.": {
-      "ja": "ここでの操作は、あなた自身のアカウントに影響しません。",
-      "ko": "여기서 하는 일은 내 계정을 바꾸지 않습니다.",
-      "fr": "Rien de ce que vous faites ici ne modifie votre propre compte.",
-      "pt-br": "Nada do que você faz aqui muda sua própria conta."
-    },
     "Paid with {card}.": {
       "ja": "{card}で支払いました。",
       "ko": "{card} 카드로 결제했습니다.",
@@ -5020,12 +5034,6 @@
       "fr": "Code de sécurité",
       "pt-br": "Código de segurança"
     },
-    "See what happens then": {
-      "ja": "その場合の動作を見る",
-      "ko": "어떻게 되는지 보기",
-      "fr": "Voir ce qui se passe alors",
-      "pt-br": "Ver o que acontece então"
-    },
     "Send question": {
       "ja": "質問を送信",
       "ko": "문의 보내기",
@@ -5091,12 +5099,6 @@
       "ko": "이렇게 하면 티어 {tier}(으)로 올라가고 한도도 높아집니다.",
       "fr": "Vous passez aussi au palier {tier}, avec des limites plus élevées.",
       "pt-br": "Isso também leva você ao Nível {tier}, com limites maiores."
-    },
-    "The buying limit is reached": {
-      "ja": "購入上限に達した",
-      "ko": "구매 한도에 도달함",
-      "fr": "La limite d’achat est atteinte",
-      "pt-br": "O limite de compra foi atingido"
     },
     "The card has expired": {
       "ja": "カードの有効期限が切れている",
@@ -5218,7 +5220,6 @@
       "fr": "Activer et payer {total}",
       "pt-br": "Ativar e pagar {total}"
     },
-    "Turn on autobilling": {},
     "United States": {
       "ja": "アメリカ合衆国",
       "ko": "미국",
@@ -5441,12 +5442,6 @@
       "fr": "Votre limite du palier {tier}.",
       "pt-br": "Seu limite do Nível {tier}."
     },
-    "Your account": {
-      "ja": "あなたのアカウント",
-      "ko": "내 계정",
-      "fr": "Votre compte",
-      "pt-br": "Sua conta"
-    },
     "Your bank said there wasn't enough money.": {
       "ja": "残高が足りないと銀行から回答がありました。",
       "ko": "은행에서 잔액이 부족하다고 알려 왔습니다.",
@@ -5596,7 +5591,8 @@
       "ko": "{model}, {date}에 보냄.",
       "fr": "{model}, envoyée le {date}.",
       "pt-br": "{model}, enviada em {date}."
-    }
+    },
+    "You can see billing, but not change it. {people} can add credits.": {}
   },
   "keys": {
     "A key can't move to another environment later.": {
@@ -6024,7 +6020,8 @@
       "ko": "담당자",
       "fr": "Appartient à",
       "pt-br": "Pertence a"
-    }
+    },
+    "Ask for another role": {}
   },
   "playground": {
     "A sample address, filled in for you. You can't type your own in this demo.": {
@@ -7626,7 +7623,136 @@
       "ko": "이 데모를 사용할 사람",
       "fr": "Utiliser cette démo en tant que",
       "pt-br": "Usar esta demonstração como"
-    }
+    },
+    "Bought in the last 30 days": {},
+    "If you save {cap}, new requests fail right away, until {date}.": {
+      "ja": "{cap}で保存すると、{date}まで新しいリクエストはすぐに失敗します。",
+      "ko": "{cap}(으)로 저장하면 {date}까지 새 요청이 바로 실패합니다.",
+      "fr": "Si vous enregistrez {cap}, les nouvelles requêtes échoueront aussitôt, jusqu’au {date}.",
+      "pt-br": "Se você salvar {cap}, novas requisições vão falhar na hora, até {date}."
+    },
+    "No cap": {
+      "ja": "上限なし",
+      "ko": "한도 없음",
+      "fr": "Aucun plafond",
+      "pt-br": "Sem limite"
+    },
+    "Nothing you do here changes your own account.": {},
+    "Remove cap": {
+      "ja": "上限をなくす",
+      "ko": "한도 제거",
+      "fr": "Supprimer le plafond",
+      "pt-br": "Remover limite"
+    },
+    "Removing…": {
+      "ja": "削除しています…",
+      "ko": "삭제하는 중…",
+      "fr": "Suppression…",
+      "pt-br": "Removendo…"
+    },
+    "Save and stop requests": {
+      "ja": "保存してリクエストを停止",
+      "ko": "저장하고 요청 중지",
+      "fr": "Enregistrer et bloquer les requêtes",
+      "pt-br": "Salvar e interromper requisições"
+    },
+    "Save cap": {
+      "ja": "上限を保存",
+      "ko": "한도 저장",
+      "fr": "Enregistrer le plafond",
+      "pt-br": "Salvar limite"
+    },
+    "See requests": {
+      "ja": "リクエストを見る",
+      "ko": "요청 보기",
+      "fr": "Voir les requêtes",
+      "pt-br": "Ver requisições"
+    },
+    "See what happens then": {},
+    "The buying limit is reached": {},
+    "The cap wasn't saved": {
+      "ja": "上限を保存できませんでした",
+      "ko": "한도가 저장되지 않았습니다",
+      "fr": "Le plafond n’a pas été enregistré",
+      "pt-br": "O limite não foi salvo"
+    },
+    "The connection dropped, so the cap is still {credits}.": {
+      "ja": "接続が切れたため、上限は{credits}のままです。",
+      "ko": "연결이 끊어져서 한도는 여전히 {credits}입니다.",
+      "fr": "La connexion a été interrompue, le plafond est donc toujours de {credits}.",
+      "pt-br": "A conexão caiu, então o limite continua em {credits}."
+    },
+    "The connection dropped, so there is still no cap.": {
+      "ja": "接続が切れたため、上限はないままです。",
+      "ko": "연결이 끊어져서 여전히 한도가 없습니다.",
+      "fr": "La connexion a été interrompue, il n’y a donc toujours pas de plafond.",
+      "pt-br": "A conexão caiu, então ainda não há limite."
+    },
+    "View status": {},
+    "What it's for": {
+      "ja": "用途",
+      "ko": "용도",
+      "fr": "À quoi il sert",
+      "pt-br": "Para que serve"
+    },
+    "Withdrawing…": {},
+    "Your account": {},
+    "Ask for more": {},
+    "{organization} is open again": {},
+    "Your account is open again": {},
+    "Your projects and credits are back. Create new keys for your apps, because the old ones stay off.": {},
+    "Download receipts": {},
+    "You can't change anything until you're connected again.": {
+      "ja": "接続が戻るまで、変更はできません。",
+      "ko": "다시 연결될 때까지 아무것도 변경할 수 없습니다.",
+      "fr": "Vous ne pouvez rien modifier tant que vous êtes hors ligne.",
+      "pt-br": "Você não pode mudar nada até se reconectar."
+    },
+    "{organization} is closed": {},
+    "Your account is closed": {},
+    "You closed it on {date}.": {},
+    "{name} closed it on {date}.": {},
+    "You can't use {organization} right now": {},
+    "Its keys have stopped working, so apps that use them get a 401 error.": {},
+    "{name} can reopen it until {date}.": {},
+    "It can't be reopened anymore": {},
+    "The 30 days ended on {date}, and its stored files were deleted. Contact support about purchased credits.": {},
+    "Reopen {organization}": {},
+    "Reopen account": {},
+    "You can reopen it until {date}": {},
+    "After that, stored files are deleted and trial credits end. Contact support about purchased credits.": {},
+    "What stays on record": {},
+    "Purchased credits": {},
+    "Credits from gifts": {},
+    "Trial credits": {},
+    "{credits}, until {date}": {},
+    "Keys": {
+      "ja": "キー",
+      "ko": "키",
+      "fr": "Clés",
+      "pt-br": "Chaves"
+    },
+    "Deleted": {},
+    "Reopening…": {},
+    "Reopen": {},
+    "Projects, credits and files come back as they were.": {},
+    "Reopen {organization}?": {},
+    "Reopen your account?": {},
+    "It's still closed": {},
+    "Nothing was lost.": {},
+    "Stay off. Create new ones for your apps": {},
+    "Stays off until you turn it on": {},
+    "Members": {},
+    "{count} gift you sent": {},
+    "{count} gifts you sent": {},
+    "{count}, turned off": {},
+    "{count}, all off": {},
+    "{count} person can use it again": {},
+    "{count} people can use it again": {},
+    "Continue as {name}": {},
+    "Ask for credits": {},
+    "Approvals": {},
+    "Organization settings": {}
   },
   "home": {
     "Loading your project": {
@@ -8315,12 +8441,6 @@
       "fr": "Aucune utilisation payante pour l’instant",
       "pt-br": "Nenhum uso pago ainda"
     },
-    "See requests": {
-      "ja": "リクエストを見る",
-      "ko": "요청 보기",
-      "fr": "Voir les requêtes",
-      "pt-br": "Ver requisições"
-    },
     "Your playground runs used trial credits, so they don't count here. You can see them in Requests.": {
       "ja": "プレイグラウンドでの実行にはお試しクレジットが使われたため、ここには含まれません。「リクエスト」で確認できます。",
       "ko": "플레이그라운드 실행에는 체험 크레딧이 사용되어 여기에 포함되지 않습니다. 요청 페이지에서 볼 수 있습니다.",
@@ -8844,7 +8964,9 @@
       "ko": "코드에서 라우터 ID를 빼거나 다른 ID를 보내세요.",
       "fr": "Retirez l’ID du routeur de votre code ou envoyez-en un autre.",
       "pt-br": "Tire o ID do router do seu código ou envie outro."
-    }
+    },
+    "The key can send requests again, so you can send it now.": {},
+    "This key had reached its cap": {}
   },
   "log-in": {
     "Support": {
@@ -9076,12 +9198,6 @@
       "ko": "결제 및 크레딧",
       "fr": "Facturation et crédits",
       "pt-br": "Cobrança e créditos"
-    },
-    "Limits": {
-      "ja": "上限",
-      "ko": "한도",
-      "fr": "Limites",
-      "pt-br": "Limites"
     },
     "Logging in": {
       "ja": "ログイン",
@@ -9555,12 +9671,6 @@
       "fr": "{project} a utilisé {credits} en {month}.",
       "pt-br": "{project} usou {credits} em {month}."
     },
-    "If you save {cap}, new requests fail right away, until {date}.": {
-      "ja": "{cap}で保存すると、{date}まで新しいリクエストはすぐに失敗します。",
-      "ko": "{cap}(으)로 저장하면 {date}까지 새 요청이 바로 실패합니다.",
-      "fr": "Si vous enregistrez {cap}, les nouvelles requêtes échoueront aussitôt, jusqu’au {date}.",
-      "pt-br": "Se você salvar {cap}, novas requisições vão falhar na hora, até {date}."
-    },
     "Used in {month}": {
       "ja": "{month}の使用量",
       "ko": "{month} 사용량",
@@ -9608,24 +9718,6 @@
       "ko": "계정 한도는 계속 적용됩니다.",
       "fr": "Les limites de votre compte s’appliquent toujours.",
       "pt-br": "Os limites da sua conta continuam valendo."
-    },
-    "The cap wasn't saved": {
-      "ja": "上限を保存できませんでした",
-      "ko": "한도가 저장되지 않았습니다",
-      "fr": "Le plafond n’a pas été enregistré",
-      "pt-br": "O limite não foi salvo"
-    },
-    "The connection dropped, so there is still no cap.": {
-      "ja": "接続が切れたため、上限はないままです。",
-      "ko": "연결이 끊어져서 여전히 한도가 없습니다.",
-      "fr": "La connexion a été interrompue, il n’y a donc toujours pas de plafond.",
-      "pt-br": "A conexão caiu, então ainda não há limite."
-    },
-    "The connection dropped, so the cap is still {credits}.": {
-      "ja": "接続が切れたため、上限は{credits}のままです。",
-      "ko": "연결이 끊어져서 한도는 여전히 {credits}입니다.",
-      "fr": "La connexion a été interrompue, le plafond est donc toujours de {credits}.",
-      "pt-br": "A conexão caiu, então o limite continua em {credits}."
     },
     "Cap": {
       "ja": "上限",
@@ -9692,30 +9784,6 @@
       "ko": "한도(크레딧)",
       "fr": "Plafond en crédits",
       "pt-br": "Limite em créditos"
-    },
-    "No cap": {
-      "ja": "上限なし",
-      "ko": "한도 없음",
-      "fr": "Aucun plafond",
-      "pt-br": "Sem limite"
-    },
-    "Save and stop requests": {
-      "ja": "保存してリクエストを停止",
-      "ko": "저장하고 요청 중지",
-      "fr": "Enregistrer et bloquer les requêtes",
-      "pt-br": "Salvar e interromper requisições"
-    },
-    "Remove cap": {
-      "ja": "上限をなくす",
-      "ko": "한도 제거",
-      "fr": "Supprimer le plafond",
-      "pt-br": "Remover limite"
-    },
-    "Save cap": {
-      "ja": "上限を保存",
-      "ko": "한도 저장",
-      "fr": "Enregistrer le plafond",
-      "pt-br": "Salvar limite"
     },
     "No working keys": {
       "ja": "有効なキーはありません",
@@ -9818,12 +9886,6 @@
       "ko": "지난 사용량은 합계에 그대로 남습니다.",
       "fr": "Son utilisation passée reste comptée dans vos totaux.",
       "pt-br": "O uso anterior continua nos seus totais."
-    },
-    "Removing…": {
-      "ja": "削除しています…",
-      "ko": "삭제하는 중…",
-      "fr": "Suppression…",
-      "pt-br": "Removendo…"
     },
     "{name} wasn't removed": {
       "ja": "{name}を削除できませんでした",
@@ -10495,23 +10557,11 @@
       "fr": "Titre",
       "pt-br": "Título"
     },
-    "Description for screen readers": {
-      "ja": "スクリーンリーダー用の説明",
-      "ko": "화면 낭독기용 설명",
-      "fr": "Description pour les lecteurs d’écran",
-      "pt-br": "Descrição para leitores de tela"
-    },
     "Show my prompt": {
       "ja": "プロンプトを表示する",
       "ko": "내 프롬프트 표시",
       "fr": "Afficher mon prompt",
       "pt-br": "Mostrar meu prompt"
-    },
-    "Confirm your rights to create the link.": {
-      "ja": "リンクを作成するには、権利があることを確認してください。",
-      "ko": "링크를 만들려면 권리가 있음을 확인하세요.",
-      "fr": "Confirmez vos droits pour créer le lien.",
-      "pt-br": "Confirme seus direitos para criar o link."
     },
     "Your link is ready": {
       "ja": "リンクができました",
@@ -10524,12 +10574,6 @@
       "ko": "페이지 열기",
       "fr": "Ouvrir la page",
       "pt-br": "Abrir página"
-    },
-    "Link": {
-      "ja": "リンク",
-      "ko": "링크",
-      "fr": "Lien",
-      "pt-br": "Link"
     },
     "In this demo, the page opens only in this browser.": {
       "ja": "このデモでは、ページはこのブラウザでのみ開きます。",
@@ -10795,12 +10839,6 @@
       "fr": "Violence, haine, spam ou autre raison",
       "pt-br": "Violência, ódio, spam ou outro motivo"
     },
-    "Send request": {
-      "ja": "依頼を送信",
-      "ko": "요청 보내기",
-      "fr": "Envoyer la demande",
-      "pt-br": "Enviar pedido"
-    },
     "Send claim": {
       "ja": "申し立てを送信",
       "ko": "신고 보내기",
@@ -10902,12 +10940,6 @@
       "ko": "모델",
       "fr": "modèle",
       "pt-br": "modelo"
-    },
-    "Anyone with the link can see it, and that {name} shared it. Search engines won't list it. Confirm your rights below to create the link.": {
-      "ja": "リンクを知っている人は誰でも、内容と{name}さんが共有したことを確認できます。検索エンジンには表示されません。リンクを作成するには、下で権利を確認してください。",
-      "ko": "링크가 있는 사람은 누구나 내용과 {name} 님이 공유했다는 사실을 볼 수 있습니다. 검색 엔진에는 표시되지 않습니다. 링크를 만들려면 아래에서 권리를 확인하세요.",
-      "fr": "Toute personne disposant du lien peut voir la page et savoir que {name} l’a partagée. Les moteurs de recherche ne la référenceront pas. Confirmez vos droits ci-dessous pour créer le lien.",
-      "pt-br": "Qualquer pessoa com o link pode ver a página e que {name} a compartilhou. Os buscadores não vão listá-la. Confirme seus direitos abaixo para criar o link."
     },
     "I have the rights to share this, and permission from everyone shown or heard.": {
       "ja": "共有する権利があり、映っている人や声が入っている人全員の許可を得ています。",
@@ -11101,23 +11133,11 @@
       "fr": "{models} ne sont pas inclus, car ils n’ont pas terminé.",
       "pt-br": "{models} não estão incluídos porque não terminaram."
     },
-    "A comparison needs two or more results. Choose another, or share {model} by itself.": {
-      "ja": "比較には2つ以上の結果が必要です。もう1つ選ぶか、{model}だけを共有してください。",
-      "ko": "비교에는 결과가 두 개 이상 필요합니다. 하나 더 고르거나 {model}만 공유하세요.",
-      "fr": "Une comparaison demande au moins deux résultats. Choisissez-en un autre, ou partagez {model} seul.",
-      "pt-br": "Uma comparação precisa de dois ou mais resultados. Escolha outro ou compartilhe só {model}."
-    },
     "A comparison needs two or more results.": {
       "ja": "比較には2つ以上の結果が必要です。",
       "ko": "비교에는 결과가 두 개 이상 필요합니다.",
       "fr": "Une comparaison demande au moins deux résultats.",
       "pt-br": "Uma comparação precisa de dois ou mais resultados."
-    },
-    "Share only {model}": {
-      "ja": "{model}だけを共有",
-      "ko": "{model}만 공유",
-      "fr": "Partager seulement {model}",
-      "pt-br": "Compartilhar só {model}"
     },
     "{models}, didn't finish": {
       "ja": "{models}（完了しませんでした）",
@@ -11322,7 +11342,17 @@
       "ko": "가격과 실행 시간",
       "fr": "prix et durées d’exécution",
       "pt-br": "preços e tempos de execução"
-    }
+    },
+    "Description for screen readers (optional)": {},
+    "Check the rights box to create the link.": {},
+    "Creating link": {},
+    "If you cancel now, we don't make the page public.": {},
+    "We couldn't create the link. Nothing is public.": {},
+    "A comparison needs two or more results. Choose another, or [share {model} by itself].": {},
+    "AI-generated videos": {},
+    "AI-generated video": {},
+    "AI-generated image": {},
+    "Video {number} of {total}, {model}": {}
   },
   "import": {
     "Connect your Runway app account": {
@@ -11996,12 +12026,6 @@
       "ko": "설명(선택 사항)",
       "fr": "Description (facultatif)",
       "pt-br": "Descrição (opcional)"
-    },
-    "What it's for": {
-      "ja": "用途",
-      "ko": "용도",
-      "fr": "À quoi il sert",
-      "pt-br": "Para que serve"
     },
     "New models join by themselves when they launch.": {
       "ja": "新しいモデルは、公開されると自動で追加されます。",
@@ -13882,7 +13906,16 @@
       "ko": "{name} 님에게 키 {count}개 넘김",
       "fr": "A confié {count} clés à {name}",
       "pt-br": "Passou {count} chaves para {name}"
-    }
+    },
+    "Renamed the organization to {name}": {},
+    "Asked {name} to become the owner": {},
+    "Took back the request to {name}": {},
+    "Declined to become the owner": {},
+    "{name} became the owner": {},
+    "Closed the organization": {},
+    "Reopened the organization": {},
+    "Declined a request from {name}": {},
+    "Added {credits} that {name} asked for": {}
   },
   "contract": {
     "Your payment for {id} is on its way": {
@@ -15707,12 +15740,6 @@
       "fr": "Me prévenir pour",
       "pt-br": "Avisar sobre"
     },
-    "Choose at least one.": {
-      "ja": "1つ以上選んでください。",
-      "ko": "하나 이상 선택하세요.",
-      "fr": "Choisissez-en au moins un.",
-      "pt-br": "Escolha pelo menos um."
-    },
     "Checking every service": {
       "ja": "すべてのサービスを確認しています",
       "ko": "모든 서비스를 확인하는 중",
@@ -16048,12 +16075,6 @@
       "ko": "마지막 요청은 {time}에 성공했습니다.",
       "fr": "Votre dernière requête a réussi à {time}.",
       "pt-br": "Sua última requisição deu certo às {time}."
-    },
-    "View status": {
-      "ja": "稼働状況を見る",
-      "ko": "상태 보기",
-      "fr": "Voir l’état",
-      "pt-br": "Ver status"
     },
     "We couldn't load your project": {
       "ja": "プロジェクトを読み込めませんでした",
@@ -16416,12 +16437,6 @@
       "ko": "마지막은 2분 전",
       "fr": "Le dernier date d’il y a 2 minutes",
       "pt-br": "A última foi há 2 minutos"
-    },
-    "Failing": {
-      "ja": "失敗中",
-      "ko": "실패 중",
-      "fr": "En échec",
-      "pt-br": "Falhando"
     },
     "{count} requests in the last 7 days": {
       "ja": "過去7日間に{count}件のリクエスト",
@@ -17355,12 +17370,6 @@
       "fr": "Continuez de vérifier ce qu’envoie votre application, car de nouveaux blocages peuvent entraîner une autre restriction.",
       "pt-br": "Continue conferindo o que seu app envia, porque novos bloqueios podem levar a outra restrição."
     },
-    "Open Requests": {
-      "ja": "リクエストを開く",
-      "ko": "요청 열기",
-      "fr": "Ouvrir Requêtes",
-      "pt-br": "Abrir Requisições"
-    },
     "Restricted": {
       "ja": "制限対象",
       "ko": "제한 대상",
@@ -17379,7 +17388,6 @@
       "fr": "Les requêtes API et le playground sont désactivés jusqu’à nouvel ordre.",
       "pt-br": "As requisições à API e o playground estão desativados até novo aviso."
     },
-    "See usage and requests": {},
     "All projects, keys and the playground": {
       "ja": "すべてのプロジェクト、キー、Playground",
       "ko": "모든 프로젝트, 키, 플레이그라운드",
@@ -17529,12 +17537,6 @@
       "ko": "API 요청과 플레이그라운드가 다시 켜졌습니다.",
       "fr": "Les requêtes API et le playground sont réactivés.",
       "pt-br": "As requisições à API e o playground foram reativados."
-    },
-    "Turn on autobilling": {
-      "ja": "自動チャージをオンにする",
-      "ko": "자동 충전 켜기",
-      "fr": "Activer le rechargement automatique",
-      "pt-br": "Ativar recarga automática"
     },
     "Review API keys": {
       "ja": "APIキーを確認",
@@ -17769,12 +17771,6 @@
       "ko": "{amount}개, 끝까지 실행됩니다",
       "fr": "{amount}, et elles iront au bout",
       "pt-br": "{amount}, e elas vão terminar"
-    },
-    "This is a fixed example, so you can't edit it.": {
-      "ja": "固定の例なので、編集できません。",
-      "ko": "고정된 예시이므로 편집할 수 없습니다.",
-      "fr": "C’est un exemple fixe, vous ne pouvez pas le modifier.",
-      "pt-br": "Este é um exemplo fixo, então você não pode editá-lo."
     },
     "In this demo, nothing is sent.": {
       "ja": "このデモでは、何も送信されません。",
@@ -18084,12 +18080,6 @@
       "fr": "Vous pourrez réinviter cette personne à tout moment.",
       "pt-br": "Você pode convidar a pessoa de novo quando quiser."
     },
-    "Withdrawing…": {
-      "ja": "取り消しています…",
-      "ko": "취소하는 중…",
-      "fr": "Retrait…",
-      "pt-br": "Retirando…"
-    },
     "Keep it": {
       "ja": "そのままにする",
       "ko": "유지하기",
@@ -18221,12 +18211,6 @@
       "ko": "크레딧 구매, 사람 초대",
       "fr": "Acheter des crédits ou inviter des personnes",
       "pt-br": "Comprar créditos ou convidar pessoas"
-    },
-    "See usage and requests": {
-      "ja": "使用状況とリクエストを見る",
-      "ko": "사용량과 요청 보기",
-      "fr": "Voir l’utilisation et les requêtes",
-      "pt-br": "Ver uso e requisições"
     },
     "Change anything": {
       "ja": "内容の変更",
@@ -19446,12 +19430,6 @@
       "fr": "Renvoyer à {email}",
       "pt-br": "Enviar de novo para {email}"
     },
-    "Send again": {
-      "ja": "もう一度送る",
-      "ko": "다시 보내기",
-      "fr": "Renvoyer",
-      "pt-br": "Enviar de novo"
-    },
     "Remove the invitation for {email}": {
       "ja": "{email}への招待を削除",
       "ko": "{email} 초대 삭제",
@@ -19481,7 +19459,572 @@
       "ko": "만료된 초대 {count}개",
       "fr": "{count} invitations expirées",
       "pt-br": "{count} convites expirados"
-    }
+    },
+    "The request is still open.": {},
+    "Add {credits}?": {},
+    "{name} asked for them for {organization}.": {},
+    "Paying…": {},
+    "Pay {total}": {
+      "ja": "{total}を支払う",
+      "ko": "{total} 결제하기",
+      "fr": "Payer {total}",
+      "pt-br": "Pagar {total}"
+    },
+    "Your card was declined": {
+      "ja": "カードが拒否されました",
+      "ko": "카드 승인이 거절되었습니다",
+      "fr": "Votre carte a été refusée",
+      "pt-br": "Seu cartão foi recusado"
+    },
+    "You weren't charged, and the request is still open. Choose another card, or ask your bank.": {},
+    "Your payment didn't go through": {},
+    "${amount} is more than your limit allows": {
+      "ja": "${amount}は購入の上限を超えています",
+      "ko": "${amount}는 구매 한도를 초과합니다",
+      "fr": "{amount} $ dépassent votre limite",
+      "pt-br": "US$ {amount} está acima do seu limite"
+    },
+    "Tier {tier} can spend ${cap} in any 30 days, and you've used ${used}.": {
+      "ja": "ティア{tier}で購入できるのは30日間に${cap}までです。すでに${used}を使っています。",
+      "ko": "티어 {tier}에서는 30일 동안 ${cap}까지 구매할 수 있으며, 이미 ${used}를 사용했습니다.",
+      "fr": "Le palier {tier} permet {cap} $ d’achats sur 30 jours, et vous avez déjà utilisé {used} $.",
+      "pt-br": "O Nível {tier} permite US$ {cap} a cada 30 dias, e você já usou US$ {used}."
+    },
+    "You can add ${cap} from {date}.": {
+      "ja": "{date}以降は${cap}まで追加できます。",
+      "ko": "{date}부터 ${cap}까지 추가할 수 있습니다.",
+      "fr": "Vous pourrez ajouter {cap} $ à partir du {date}.",
+      "pt-br": "Você poderá adicionar US$ {cap} a partir de {date}."
+    },
+    "Price": {
+      "ja": "料金",
+      "ko": "가격",
+      "fr": "Prix",
+      "pt-br": "Preço"
+    },
+    "Sales tax (8.875%)": {
+      "ja": "売上税（8.875%）",
+      "ko": "판매세(8.875%)",
+      "fr": "Taxe de vente (8,875 %)",
+      "pt-br": "Imposto sobre vendas (8,875%)"
+    },
+    "Total today": {
+      "ja": "本日のお支払い合計",
+      "ko": "오늘 결제할 총액",
+      "fr": "Total aujourd’hui",
+      "pt-br": "Total hoje"
+    },
+    "Credits after": {},
+    "Decline this request?": {},
+    "{name} sees your message with the answer.": {},
+    "Declining…": {},
+    "Decline request": {},
+    "Your answer wasn't sent": {},
+    "Say what they can do instead.": {},
+    "Accept the terms for {organization}": {},
+    "Before your first purchase": {
+      "ja": "初めて購入する前に",
+      "ko": "첫 구매 전에",
+      "fr": "Avant votre premier achat",
+      "pt-br": "Antes da sua primeira compra"
+    },
+    "Change {name}'s role to {role}?": {},
+    "Their role is {role} now.": {},
+    "Change role": {},
+    "They can then": {},
+    "They still can't": {},
+    "Loading requests": {
+      "ja": "リクエストを読み込んでいます",
+      "ko": "요청을 불러오는 중",
+      "fr": "Chargement des requêtes",
+      "pt-br": "Carregando requisições"
+    },
+    "We couldn't load the requests": {},
+    "Nobody's request was lost or answered.": {},
+    "{role} role": {},
+    "Runway's terms": {},
+    "Approved": {},
+    "Declined": {},
+    "Not needed anymore": {},
+    "“{message}”": {},
+    "Nobody answered by {date}": {},
+    "Closed {time}, because it was done in another way": {},
+    "You answered {time}": {},
+    "{name} answered {time}": {},
+    "Review terms": {},
+    "{name} asks for {credits}": {},
+    "{name} asks for the {role} role": {},
+    "{name} asks someone to accept the terms": {},
+    "{price} before tax.": {},
+    "{people} asked too.": {},
+    "Sent {time}, ends {date}": {},
+    "{action} for {name}": {},
+    "Decline {name}'s request: {wish}": {},
+    "Decline": {},
+    "Sent {time} to {people}": {},
+    "{name} sent it {time}. You asked too": {},
+    "Withdraw your request: {wish}": {},
+    "Stop telling me": {},
+    "{name} sees your answer in Approvals.": {},
+    "Someone answered first": {},
+    "Nothing changed, and you weren't charged.": {},
+    "You declined the request": {},
+    "You added {credits}": {},
+    "You accepted the terms": {},
+    "{organization} has {credits}.": {},
+    "We won't tell you about it": {},
+    "Your request was withdrawn": {},
+    "You can ask again at any time.": {},
+    "We'll tell you too": {},
+    "{people} got your request. It ends on {date}.": {},
+    "No email is sent in this demo, so answer it as one of them.": {},
+    "Nobody answered in 7 days": {},
+    "Your request ended: {wish}.": {},
+    "{name} declined your request": {},
+    "They didn't leave a message.": {},
+    "{name} added {credits}": {},
+    "{organization} has more credits": {},
+    "If any requests failed, you can run them again.": {},
+    "Someone added them, so we closed your request.": {},
+    "Your role is now {role}": {},
+    "The terms are accepted": {},
+    "Requests can run now.": {},
+    "Another role": {},
+    "Accepting the terms": {},
+    "You can't answer until you're connected again.": {},
+    "You can't ask until you're connected again.": {},
+    "What you asked for, and the answers.": {},
+    "What people in {organization} are asking for.": {},
+    "You see requests for credits. Owners and admins see the rest.": {},
+    "Waiting for an answer": {},
+    "Nothing is waiting for you": {},
+    "When someone needs credits, a role or the terms accepted, they can ask here.": {},
+    "When someone needs credits, they can ask here.": {},
+    "Answered": {},
+    "{name}, {wish}": {},
+    "From the last 90 days.": {},
+    "Ask for something": {},
+    "Your role is {role}": {},
+    "{people} can add them": {},
+    "{people} can accept them": {},
+    "Ask: {wish}": {},
+    "Ask": {},
+    "Your requests": {},
+    "{count} person can answer": {},
+    "{count} people can answer": {},
+    "Ask for at least {credits}, the smallest amount to buy.": {},
+    "Ask for {credits} or fewer.": {},
+    "Credits are sold in hundreds, such as {count}.": {},
+    "Your request wasn't sent": {},
+    "Everything you wrote is still here.": {},
+    "Message (optional)": {},
+    "Your role is {role}, so someone else needs to buy them.": {},
+    "{people} can add credits, so they get your request.": {},
+    "{name} already asked": {},
+    "They asked for {credits} {time}, and nobody has answered yet.": {},
+    "Ask for a different amount": {},
+    "Tell me too": {},
+    "The answer comes to you as well.": {},
+    "Tell me too sends you the answer, and shows that you need the credits as well.": {},
+    "Ask for another role": {},
+    "You're a member with the {role} role. An owner or admin can change it.": {},
+    "Role you need": {},
+    "{people} get your request. It ends after 7 days.": {},
+    "Someone needs to accept the terms": {},
+    "Nobody has accepted Runway's Terms of Use yet, so requests don't run. Only an owner or admin can.": {},
+    "Withdraw your request?": {},
+    "Nobody can answer it anymore. You can ask again at any time.": {},
+    "Your request wasn't withdrawn": {},
+    "They can still answer it.": {},
+    "About {count} day at your usual pace.": {},
+    "About {count} days at your usual pace.": {},
+    "Keep {organization}": {},
+    "Stay on record. Contact support about them": {},
+    "Step {step} of {total}": {
+      "ja": "ステップ{step}／{total}",
+      "ko": "{total}단계 중 {step}단계",
+      "fr": "Étape {step} sur {total}",
+      "pt-br": "Etapa {step} de {total}"
+    },
+    "Close {organization}?": {},
+    "Close your account?": {},
+    "Here is what happens to your credits, files and keys.": {},
+    "Stop working at once": {},
+    "{credits} purchased credits": {},
+    "{credits} credits from gifts": {},
+    "{credits} trial credits": {},
+    "End on {date}": {},
+    "Can be claimed until {date}": {},
+    "Stored files": {},
+    "Deleted on {date}": {},
+    "Stops at once": {},
+    "You can reopen {organization} until {date}.": {},
+    "You can reopen your account until {date}.": {},
+    "Close {organization} now?": {},
+    "Close your account now?": {},
+    "It has no working keys, so nothing stops working.": {
+      "ja": "有効なキーがないため、影響を受けるものはありません。",
+      "ko": "작동 중인 키가 없으므로 중단되는 것은 없습니다.",
+      "fr": "Il n’a aucune clé active, rien ne cessera donc de fonctionner.",
+      "pt-br": "Ele não tem chaves ativas, então nada para de funcionar."
+    },
+    "Closing…": {},
+    "The name matches.": {},
+    "Close {organization}": {},
+    "Close account": {},
+    "We couldn't close {organization}": {},
+    "We couldn't close your account": {},
+    "Nothing changed, and your keys still work.": {},
+    "The button works once the name matches.": {},
+    "Type {name} to confirm": {},
+    "{count} active key": {},
+    "{count} active keys": {},
+    "{count} key stops working at once, so apps that use it stop too.": {},
+    "{count} keys stop working at once, so apps that use them stop too.": {},
+    "Choose a new owner": {},
+    "Choose who takes over.": {},
+    "Rename {organization}": {},
+    "People see the name on invitations and invoices.": {},
+    "The name wasn't saved": {
+      "ja": "名前を保存できませんでした",
+      "ko": "이름이 저장되지 않았습니다",
+      "fr": "Le nom n’a pas été enregistré",
+      "pt-br": "O nome não foi salvo"
+    },
+    "It's still called {name}.": {},
+    "{organization} needs an owner": {},
+    "You're the only one, so you can't leave yet. Make someone else the owner first, or close {organization}.": {},
+    "{count}, with {name} as Admin": {},
+    "Active keys": {},
+    "They become responsible for billing, terms and people. Nothing changes until they accept.": {},
+    "Nothing changed.": {},
+    "New owner": {},
+    "Choose a person": {},
+    "Admins can do everything except transfer or close {organization}.": {},
+    "Developers can create keys and see usage and requests.": {},
+    "You lose access once they accept. They manage your keys from then on.": {},
+    "Your role afterwards": {},
+    "If they don't answer by {date}, the request ends.": {},
+    "Cancel this request?": {},
+    "{name} can no longer accept it. You stay the owner.": {},
+    "Canceling…": {},
+    "Cancel request": {},
+    "The request wasn't canceled": {},
+    "They can still accept it.": {},
+    "Become the owner of {organization}": {},
+    "{name} asked you to take over. You'd be responsible for its billing, terms and people.": {},
+    "Become the owner": {},
+    "Your answer wasn't saved": {},
+    "Leaves {organization}": {},
+    "{name} becomes": {},
+    "The request ends on {date}. Nothing changes until you accept.": {},
+    "{keys}, in {count} project": {},
+    "{keys}, in {count} projects": {},
+    "Loading organization settings": {},
+    "We couldn't load these settings": {},
+    "Nothing changed in {organization}.": {},
+    "You're the owner of {organization}": {},
+    "Check the card that pays for credits, and who can buy them.": {},
+    "You declined to take over {organization}": {},
+    "Nothing changed. {name} sees your answer here.": {},
+    "It's called {name} now. Your keys and code stay the same.": {},
+    "The request was canceled": {},
+    "You're still the owner.": {},
+    "See the request": {},
+    "{name} asks you to become the owner": {},
+    "Nothing changes until you accept. The request ends on {date}.": {},
+    "Waiting for {name}": {},
+    "You stay the owner until they accept. The request ends on {date}.": {},
+    "No email is sent in this demo, so answer it as {name}.": {},
+    "Choose someone else": {},
+    "{name} declined": {},
+    "You are still the owner. Choose someone else, or talk to them first.": {},
+    "Ask again": {},
+    "{name} didn't answer": {},
+    "The request ended after 7 days. You are still the owner.": {},
+    "General": {},
+    "{name}. People see it on invitations and invoices": {},
+    "{name} (you). You asked {person} to take over": {},
+    "Transfer": {},
+    "Transfer {organization}": {},
+    "Leave or close": {},
+    "Someone else needs to be the owner first": {},
+    "The keys you manage keep working": {},
+    "Every key stops. You can reopen it for 30 days": {},
+    "Only the owner, {name}, can do this": {},
+    "Close your account": {},
+    "Every key stops. You can reopen it for 30 days.": {}
+  },
+  "webhooks": {
+    "A task succeeds": {},
+    "A task fails": {},
+    "A task is canceled": {},
+    "The webhook wasn't created": {},
+    "The webhook still works as it did before.": {},
+    "Your choices are still here, so you can try again.": {
+      "ja": "選択した内容は残っているので、もう一度試せます。",
+      "ko": "선택한 내용은 그대로 있으니 다시 시도할 수 있습니다.",
+      "fr": "Vos choix sont conservés, vous pouvez réessayer.",
+      "pt-br": "Suas escolhas continuam aqui, então você pode tentar de novo."
+    },
+    "We send a POST request to this address each time.": {},
+    "Endpoint URL": {},
+    "It hears about tasks from keys in this environment only.": {},
+    "You can't change this later.": {},
+    "Send a delivery when": {},
+    "Create webhook": {},
+    "Loading webhooks": {},
+    "Everything is accepted": {},
+    "No webhooks yet": {},
+    "An endpoint is failing": {},
+    "Paused, and fixed now": {},
+    "Paused, and still failing": {},
+    "Tests are rejected": {},
+    "Tests get no answer": {},
+    "Runway's API doesn't send webhooks yet, so this is a proposal.": {},
+    "Changes last until you leave this page.": {},
+    "Paused": {},
+    "Your generations aren't affected.": {},
+    "This page is from {time}.": {
+      "ja": "このページは{time}時点のものです。",
+      "ko": "이 페이지는 {time} 기준입니다.",
+      "fr": "Cette page date de {time}.",
+      "pt-br": "Esta página é das {time}."
+    },
+    "You can't change webhooks until you're connected again.": {},
+    "Sending missed deliveries": {},
+    "{done} of {total} sent, oldest first.": {},
+    "Your endpoint accepted the test": {},
+    "It answered 200 in 0.2 seconds.": {},
+    "You can turn the webhook back on.": {},
+    "The webhook stays off.": {},
+    "The next finished task is sent here too.": {},
+    "Your endpoint still isn't answering": {},
+    "It answered the test with 503, so the webhook stays paused.": {},
+    "Your endpoint didn't accept the test": {},
+    "It answered 503.": {},
+    "Check that your server is running, then send another.": {},
+    "Your endpoint didn't answer in 10 seconds": {},
+    "Answer with 200 first, then do the work.": {},
+    "If a firewall protects your server, let Runway through.": {},
+    "Changes saved": {
+      "ja": "変更を保存しました",
+      "ko": "변경 사항이 저장되었습니다",
+      "fr": "Modifications enregistrées",
+      "pt-br": "Mudanças salvas"
+    },
+    "New deliveries use them from now on.": {},
+    "All {count} missed deliveries were accepted": {},
+    "Nothing else is waiting.": {},
+    "The webhook is back on": {},
+    "{count} deliveries were missed while your endpoint was failing.": {},
+    "You can send them now, or leave them.": {},
+    "Send all {count}": {},
+    "Tasks that finish from now on are sent here.": {},
+    "Your endpoint isn't accepting deliveries": {},
+    "It has answered 503 since {time}.": {},
+    "If this lasts 24 hours, we'll pause the webhook.": {},
+    "This webhook is paused": {},
+    "Your endpoint hasn't accepted a delivery in 24 hours.": {},
+    "Fix the endpoint, send a test, then turn it back on.": {},
+    "This webhook is off": {},
+    "Tasks that finish now aren't sent here, and won't be sent later.": {},
+    "You can still get results from the API.": {},
+    "Turn on": {
+      "ja": "オンにする",
+      "ko": "켜기",
+      "fr": "Activer",
+      "pt-br": "Ativar"
+    },
+    "Your old secret works until {time}": {},
+    "Add the new one to your server before then.": {},
+    "Until then, we sign each delivery with both.": {},
+    "Stop old secret now": {},
+    "Sending it again…": {},
+    "This takes up to 10 seconds.": {},
+    "Your endpoint accepted it": {},
+    "Your endpoint didn't accept it": {},
+    "It answered 503 again.": {},
+    "Check that your server is running, then try once more.": {},
+    "New webhook": {},
+    "The webhook was deleted": {},
+    "We've stopped sending to {host}.": {},
+    "We paused a failing webhook": {},
+    "{host} hasn't accepted a delivery in 24 hours.": {},
+    "View webhook": {},
+    "Read about webhooks": {},
+    "Know when a task finishes": {},
+    "Give us an address on your server.": {},
+    "We'll tell it when a task succeeds, fails or is canceled, so your app doesn't have to keep asking.": {},
+    "We tell your server when a task finishes, so your app doesn't have to keep asking.": {},
+    "Endpoint": {
+      "ja": "エンドポイント",
+      "ko": "엔드포인트",
+      "fr": "Point de terminaison",
+      "pt-br": "Endpoint"
+    },
+    "Last delivery": {},
+    "Accepted {time}": {},
+    "None accepted lately": {},
+    "Nothing sent yet": {},
+    "Send a test": {},
+    "Delete": {
+      "ja": "削除",
+      "ko": "삭제",
+      "fr": "Supprimer",
+      "pt-br": "Excluir"
+    },
+    "Edit webhook": {},
+    "Succeeded": {
+      "ja": "成功",
+      "ko": "성공",
+      "fr": "Réussie",
+      "pt-br": "Concluída"
+    },
+    "Last response": {},
+    "Missed deliveries": {},
+    "Waiting to be sent": {},
+    "Failing since": {},
+    "Missed, not sent": {},
+    "{count} deliveries": {},
+    "Sends": {},
+    "Signing secret": {},
+    "Ends in {last}": {},
+    "Created by": {},
+    "Send another test": {},
+    "Sending a test…": {},
+    "New secret": {},
+    "Delete webhook": {},
+    "Turn off or delete": {},
+    "Tasks still run either way.": {},
+    "Deleting also removes the delivery log.": {},
+    "Turning off…": {},
+    "We'll stop telling your server about finished tasks.": {},
+    "Tasks still run, and you can still get results from the API.": {},
+    "It still works as before.": {
+      "ja": "これまでどおり使えます。",
+      "ko": "이전과 똑같이 작동합니다.",
+      "fr": "Il fonctionne comme avant.",
+      "pt-br": "Ele continua funcionando como antes."
+    },
+    "The webhook wasn't turned off": {},
+    "Turn off this webhook?": {},
+    "Stop old secret": {},
+    "Stopping…": {},
+    "If your server still uses it, it will reject our deliveries until you add the new one.": {},
+    "It still works.": {},
+    "The old secret wasn't stopped": {},
+    "Stop the old secret now?": {},
+    "Deleting…": {
+      "ja": "削除しています…",
+      "ko": "삭제하는 중…",
+      "fr": "Suppression…",
+      "pt-br": "Excluindo…"
+    },
+    "We'll stop sending to {host} right away.": {},
+    "Its delivery log goes too, and this can't be undone.": {},
+    "The webhook wasn't deleted": {},
+    "Delete this webhook?": {},
+    "This is the only time you'll see it.": {},
+    "Your old secret works until {time}.": {},
+    "Make new secret": {},
+    "Making…": {},
+    "You'll see the new secret once.": {},
+    "Then add it to your server.": {},
+    "Your current secret still works.": {},
+    "The new secret wasn't made": {},
+    "Make a new signing secret?": {},
+    "Until it stops, we sign each delivery with both secrets.": {},
+    "If the old one leaked, stop it now.": {},
+    "Old secret": {},
+    "Works for 24 hours": {},
+    "Stops now": {},
+    "Close anyway": {
+      "ja": "このまま閉じる",
+      "ko": "그래도 닫기",
+      "fr": "Fermer quand même",
+      "pt-br": "Fechar mesmo assim"
+    },
+    "Go back and copy": {
+      "ja": "戻ってコピーする",
+      "ko": "돌아가서 복사하기",
+      "fr": "Revenir et copier",
+      "pt-br": "Voltar e copiar"
+    },
+    "You won't be able to see it again, but you can make a new one.": {},
+    "Close without copying the secret?": {},
+    "Copy the signing secret now": {},
+    "Your browser blocked the copy": {
+      "ja": "ブラウザがコピーをブロックしました",
+      "ko": "브라우저가 복사를 차단했습니다",
+      "fr": "Votre navigateur a bloqué la copie",
+      "pt-br": "Seu navegador bloqueou a cópia"
+    },
+    "The secret is selected, so copy it from the keyboard or the menu.": {},
+    "Copy secret": {},
+    "Sample signing secret": {},
+    "Use it to check each delivery": {},
+    "Your server uses the secret to check our signature, so it knows the delivery came from Runway.": {},
+    "Keep it on your server.": {},
+    "Read how": {},
+    "Accepted": {},
+    "Trying again": {},
+    "Missed": {},
+    "No answer": {},
+    "Deliveries": {},
+    "We keep each one for 30 days.": {},
+    "Not accepted": {},
+    "Every delivery was accepted": {},
+    "Your endpoint has 10 seconds to answer.": {},
+    "Send a test, or wait for the next task in {environment} to finish.": {},
+    "Event": {},
+    "Result": {
+      "ja": "結果",
+      "ko": "결과",
+      "fr": "Résultat",
+      "pt-br": "Resultado"
+    },
+    "Response": {
+      "ja": "レスポンス",
+      "ko": "응답",
+      "fr": "Réponse",
+      "pt-br": "Resposta"
+    },
+    "First sent": {},
+    "Tries": {},
+    "{time}. Response: {answer}.": {},
+    "Show more": {},
+    "{shown} of {total}": {},
+    "Task succeeded": {},
+    "Task failed": {
+      "ja": "タスクの失敗",
+      "ko": "작업 실패",
+      "fr": "Échec de la tâche",
+      "pt-br": "Falha na tarefa"
+    },
+    "Task canceled": {},
+    "Test": {},
+    "Try now": {},
+    "What we sent": {},
+    "Use the task ID to get the result from the API.": {},
+    "Copy body": {},
+    "Body": {},
+    "Copy headers": {},
+    "Headers": {},
+    "What came back": {},
+    "Your endpoint didn't answer in 10 seconds.": {},
+    "We try up to 8 times over 24 hours, waiting longer each time.": {},
+    "Try {number}, {time}": {},
+    "200 in 0.2 seconds": {},
+    "Next": {
+      "ja": "次へ",
+      "ko": "다음",
+      "fr": "Suivant",
+      "pt-br": "Próximo"
+    },
+    "{count} delivery": {},
+    "{count} try": {},
+    "{count} tries": {}
   },
   "gifts": {
     "Gifts": {
@@ -19837,6 +20380,173 @@
       "ko": "선물에 쓰인 결제가 환불되거나 결제에 이의가 제기되면 선물을 취소합니다. 이미 누군가 받았다면 그만큼의 크레딧을 구매한 크레딧에서 차감합니다.",
       "fr": "Si le paiement à l’origine d’un cadeau est remboursé ou contesté, nous annulons le cadeau. Si quelqu’un l’a déjà récupéré, nous prélevons les crédits sur vos crédits achetés.",
       "pt-br": "Se o pagamento por trás de um presente for reembolsado ou contestado, cancelamos o presente. Se alguém já o resgatou, descontamos os créditos dos seus créditos comprados."
-    }
+    },
+    "See gifts you've sent": {}
+  },
+  "limits": {
+    "A cap is the most credits this key can use in a calendar month.": {},
+    "A cap is the most credits this project can use in a calendar month.": {},
+    "A daily limit is close": {},
+    "A daily limit is reached": {},
+    "A higher limit was approved": {},
+    "A higher limit was declined": {},
+    "A key reached its cap": {},
+    "A project is close to its cap": {},
+    "A project reached its cap": {},
+    "Add {amount} in credits to reach it, and the limit rises right away.": {},
+    "All your projects share these limits.": {},
+    "Ask for higher limits": {},
+    "Ask us if you need more than this": {},
+    "At once": {},
+    "At this rate you reach {count} around {time}.": {},
+    "Buy in 30 days": {},
+    "Buy up to {amount} in 30 days": {},
+    "Buy {amount} more and it applies right away": {},
+    "Buying credits": {},
+    "Cap reached": {},
+    "Caps start again on {date}.": {},
+    "Caps you set": {},
+    "Change cap": {},
+    "Change cap, {name}": {},
+    "Change model": {},
+    "Change model, {model}": {},
+    "Change the cap for {name}": {},
+    "Credits a month": {},
+    "Credits used in {month}.": {},
+    "Dollars in 30 days": {},
+    "Each model has its own limits.": {},
+    "Each payment stops counting after 30 days": {},
+    "Each request stops counting after 24 hours": {},
+    "Enter a whole number, such as {example}.": {},
+    "Extra requests wait. They don't fail": {},
+    "If it happens again, check the status page or contact support with request {id}.": {},
+    "If you change your mind, you need to send a new one.": {},
+    "In review": {},
+    "It started today at {time}.": {},
+    "It used {count} in {month}.": {},
+    "It used {credits} in {month}.": {},
+    "Its cap is now {credits}. New requests fail until {date}.": {},
+    "Keep request": {},
+    "Key in {project}": {},
+    "Limits and caps can also be reached.": {},
+    "Limits don't load": {},
+    "Loading your limits": {},
+    "New requests in this project fail with a 402 error until {date}.": {},
+    "New requests with this key fail with a 402 error until {date}.": {},
+    "New requests would then fail with a 429 error.": {},
+    "New {model} requests fail with a 429 error.": {},
+    "Nothing has failed, and a higher tier wouldn't change this.": {},
+    "Nothing has failed.": {},
+    "Other models still work.": {},
+    "Progress to Tier {tier}": {},
+    "Raised today at your request": {},
+    "Requests a day": {},
+    "Requests a day depend on the model.": {},
+    "Requests are waiting": {},
+    "Requests in this project work again.": {},
+    "Requests with this key work again.": {},
+    "Requests, last 24 hours": {},
+    "Running at once": {},
+    "Running at once and requests a day count for each model.": {},
+    "Runway is busy": {},
+    "Runway is busy, so {count} {model} request is waiting": {},
+    "Runway is busy, so {count} {model} requests are waiting": {},
+    "See options": {},
+    "Sent on {date}.": {},
+    "Set a cap for {name}": {},
+    "Set cap": {},
+    "Set cap, {name}": {},
+    "Showing {model}": {},
+    "Start here": {},
+    "Tasks already running will finish, and other keys still work.": {},
+    "Tasks already running will finish, and other projects still work.": {},
+    "Tell us about your app and when you need this.": {},
+    "Tell us what it's for, so we can review it.": {},
+    "The cap for {name} is now {credits}": {},
+    "The cap for {name} is removed": {},
+    "The cap starts over on {date}.": {},
+    "The limit is {amount} in any 30 days.": {},
+    "The numbers are made up.": {},
+    "The rest start by themselves, in about {count} minute.": {},
+    "The rest start by themselves, in about {count} minutes.": {},
+    "The rest start by themselves.": {},
+    "These numbers are from {time}.": {},
+    "This key can now use any of your credits.": {},
+    "This one replaces your request from {date}.": {},
+    "This project can now use any of your credits.": {},
+    "Tier": {},
+    "Tier {tier}": {},
+    "Tier {tier} gives you at least {more}.": {},
+    "Tier {tier} gives you {more}.": {},
+    "Tier {tier}, the highest": {},
+    "Total bought": {},
+    "Use this if the next tier isn't enough. We'll reply by email.": {},
+    "View request": {},
+    "We couldn't load your limits": {},
+    "We couldn't raise your Muse Image limit to {count}": {},
+    "We stop reviewing it, and your limits stay as they are.": {},
+    "We'd like you to try Tier {tier} first, which allows at least {count} a day.": {},
+    "We'll email {email} with an answer.": {},
+    "We're reviewing your request": {},
+    "What each tier allows": {},
+    "What you need more of": {},
+    "What you wrote is still here.": {},
+    "What your account can use, and the caps you set.": {},
+    "When it reaches the cap, new requests in this project fail with a 402 error.": {},
+    "When it reaches the cap, new requests with this key fail with a 402 error.": {},
+    "With {cap}, requests work again right away.": {},
+    "Withdraw request": {},
+    "Withdraw your request?": {},
+    "Without a cap, this key can use all your credits.": {},
+    "Without a cap, this project can use all your credits.": {},
+    "You already have a request in review": {},
+    "You already have {count}. Enter a higher number.": {},
+    "You asked for {count} {model} requests a day.": {},
+    "You asked to buy {amount} in 30 days.": {},
+    "You asked to run {count} {model} requests at once.": {},
+    "You can ask again at any time.": {},
+    "You can buy up to {amount} now.": {},
+    "You can buy {amount} more on {date}.": {},
+    "You can now send {count} Muse Image requests a day": {},
+    "You can see limits, but not change them. {people} can.": {},
+    "You can't change caps or ask for more until you're connected again.": {},
+    "You don't need to change your code.": {},
+    "You have {count} now.": {},
+    "You withdrew your request": {},
+    "You're on Tier {tier}.": {},
+    "You're on the highest tier, so we look at each request. We'll reply by email.": {},
+    "You're running {running}, the most Tier {tier} allows at once.": {},
+    "You're running {running}, which is below your limit.": {},
+    "You've bought all that Tier {tier} allows for now": {},
+    "You've reached today's limit for {model}": {},
+    "You've used {share} of today's {model} requests": {},
+    "Your limits and caps still apply, and requests are not affected.": {},
+    "Your limits stay as they are.": {},
+    "Your request": {},
+    "Your request is still in review": {},
+    "Your request wasn't sent": {},
+    "Your tier": {},
+    "Your tier sets how much you can buy.": {},
+    "Your {credits} still work.": {},
+    "{amount} bought in total": {},
+    "{amount} frees up on {date}": {},
+    "{count} at once, {daily} a day": {},
+    "{count} free up at {time}": {},
+    "{count} free up at {time}, and more after that.": {},
+    "{count} frees up at {time}": {},
+    "{count} frees up at {time}, and more after that.": {},
+    "{count} {model} request is waiting": {},
+    "{count} {model} requests are waiting": {},
+    "{count}. You have {has} now": {},
+    "{name} can't send new requests": {},
+    "{name} has used {share} of its cap": {},
+    "{name} reached its cap": {},
+    "{share} used": {},
+    "{used} of {cap} bought": {},
+    "{used} of {cap} this month.": {},
+    "{used} used": {},
+    "{waiting} waiting for Runway": {},
+    "{waiting} waiting, about {count} minute": {},
+    "{waiting} waiting, about {count} minutes": {}
   }
 }
