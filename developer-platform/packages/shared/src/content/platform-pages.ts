@@ -202,7 +202,7 @@ ${t("New requests appear as they arrive. Search by request ID, or filter by stat
 | ${t("Succeeded")} | ${t("The result is ready.")} | ${t("Charged.")} |
 | ${t("Failed")} | ${t("The model had a problem, or the account was out of credits.")} | ${t("Returned, or never charged.")} |
 | ${t("Refused")} | ${t("The input or the output appears to break the Usage Policy.")} | ${t("Charged for a refused input. Returned for a refused output.")} |
-| ${t("Cancelled")} | ${t("Someone cancelled it.")} | ${t("Charged if the model had started.")} |
+| ${t("Canceled")} | ${t("Someone canceled it.")} | ${t("Charged if the model had started.")} |
 
 ${t("What you sent stays hidden until you choose Show, because it can include personal details. Inputs and outputs are kept for 30 days.")}
 
