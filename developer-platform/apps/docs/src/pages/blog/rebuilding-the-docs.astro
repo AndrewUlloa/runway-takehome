@@ -11,11 +11,19 @@ import apiKeys from "../../assets/blog/api-keys.jpg";
 import askDark from "../../assets/blog/ask-ai-dark.jpg";
 import askLight from "../../assets/blog/ask-ai-light.jpg";
 import before from "../../assets/blog/before.jpg";
+import codeBefore from "../../assets/blog/code-before.jpg";
+import codeNow from "../../assets/blog/code-now.jpg";
 import cornersDark from "../../assets/blog/corners-dark.jpg";
 import cornersLight from "../../assets/blog/corners-light.jpg";
 import cover from "../../assets/blog/cover.jpg";
+import phoneBefore from "../../assets/blog/phone-before.jpg";
+import phoneNow from "../../assets/blog/phone-now.jpg";
 import playground from "../../assets/blog/playground.jpg";
 import quickstart from "../../assets/blog/quickstart.jpg";
+import shareBefore from "../../assets/blog/share-before.jpg";
+import tabletBefore from "../../assets/blog/tablet-before.jpg";
+import tabletNow from "../../assets/blog/tablet-now.jpg";
+import Compare from "../../components/blog/Compare.astro";
 import Figure from "../../components/blog/Figure.astro";
 import Plain from "../../components/blog/Plain.astro";
 import Todo from "../../components/blog/Todo.astro";
@@ -26,7 +34,9 @@ const summary =
   "We moved our developer docs to a new site and made more of what they say checkable. Here is what changed, and what we got wrong on the way.";
 
 const HEADINGS = {
+  compare: "Side by side",
   kept: "What we kept",
+  pods: "One person, 32 pods",
   groups: "Six groups for 63 pages",
   samples: "3,220 code samples from three lists",
   credits: "The first call that would have failed",
@@ -46,6 +56,39 @@ const GROUPS = [
   ["Run in production", "SDKs, errors, limits, API versions"],
   ["Manage", "Projects, roles, pricing, billing"],
   ["Policies", "Attribution and usage rules"],
+];
+
+const OLD_LINKS = [
+  { title: "Quickstart", image: shareBefore },
+  { title: "Available AI Models", image: shareBefore },
+  { title: "Production Launch Checklist", image: shareBefore },
+];
+
+const NEW_LINKS = [
+  ["Make your first video", "guides-quickstart"],
+  ["Models", "guides-models"],
+  ["Go live", "guides-go-live"],
+].map(([title, page]) => ({
+  title,
+  poster: `/og/${page}-og-en.jpg`,
+  video: `/og/${page}-og-en.mp4`,
+}));
+
+const PODS = [
+  ["Planning, 5", "Product, releases, competitor research, legal, content"],
+  [
+    "Design, 9",
+    "Design system, brand, docs, console, playground, emails, social pictures, Enterprise, projects and policy",
+  ],
+  [
+    "Building, 12",
+    "The first working path, the rest of the docs, the API reference, the console in three parts, the playground, search, Ask AI, AI search, the move to Next.js, the header’s menus",
+  ],
+  [
+    "Checking, 5",
+    "Pixels, flows, accessibility, the live site, missed requests",
+  ],
+  ["Writing, 1", "This post"],
 ];
 
 const OPERATION = `op("text-to-video", "Text to video", "task",
@@ -147,12 +190,78 @@ const MORE = [
         <Figure dark={before} alt="The old Quickstart page, with ten sidebar groups and a list of the page’s sections" caption="Before. The Quickstart on the old docs site, in its dark theme." />
         <Figure dark={afterDark} light={afterLight} alt="The new Quickstart page, titled Make your first video, inside a panel with rounded corners" caption="After. The same page in the new shell, with credits listed before the first step." />
 
+        <h2 id="compare">{HEADINGS.compare}</h2>
+        <p>At full width the two sites don’t look far apart. The differences showed up when we made the window smaller, copied some code, or sent someone a link. So here they are with numbers on, and the reason for each change.</p>
+        <p><strong>On a phone.</strong> The old Quickstart had no search and no menu, or so it seemed.</p>
+        <Compare
+          device="phone"
+          before={{ image: phoneBefore, alt: "The old Quickstart on a phone. The header shows only the logo.", pins: [[83.6, 11.9], [52.0, 26.9]], bar: "#131416" }}
+          now={{ image: phoneNow, alt: "The new Quickstart on a phone. The header has search, Ask AI and the menu.", pins: [[57.0, 12.1], [85.5, 24.5]] }}
+          notes={[
+            { change: "Search and the menu are on the screen.", why: "The old header was 542 pixels wide on a 402-pixel screen, so both buttons sat past the right edge. You had to drag the page sideways to find them." },
+            { change: "The title says what you’ll have at the end.", why: "“Quickstart” only says that it’s quick. The line under the new title says how long to allow." },
+          ]}
+          caption="The Quickstart on a screen 402 pixels wide."
+        />
+        <p>The cause took some finding. The Copy button opens a menu that’s at least 260 pixels wide. Even while it was closed, that menu hung off the side of the page where nobody could see it, and the header stretched to match. We measured five old pages at 390 pixels, and four of them scrolled sideways. Models was the widest at 680 pixels, because of its tables.</p>
+        <p><strong>Between a phone and a laptop.</strong> Sizes in the middle got the least care.</p>
+        <Compare
+          device="tablet"
+          before={{ image: tabletBefore, alt: "The old header on a tablet. API Reference and Log In each break onto two lines.", pins: [[70.7, 26.3], [30.4, 46.1]], bar: "#131416" }}
+          now={{ image: tabletNow, alt: "The new header on a tablet. Each link is on one line, beside search, Ask AI and a menu.", pins: [[61.6, 23.6], [19.8, 34.7]] }}
+          notes={[
+            { change: "Every link stays on one line.", why: "API Reference used to break in two, and Log In wrapped inside its own button. What doesn’t fit now moves into the menu." },
+            { change: "Group names look like headings.", why: "They were 11-pixel capitals, smaller and grayer than the links under them." },
+          ]}
+          caption="The top of the Quickstart on a tablet 820 pixels wide."
+        />
+        <p>One width was worse than the rest. The old stylesheet had rules for 800 pixels and up, and rules for 800 pixels and down. At exactly 800 both applied, so you got the wide header with its links missing, and the page scrolled sideways.</p>
+        <p><strong>Code.</strong> This is the part people come for, so it got the most changes.</p>
+        <Compare
+          device="display"
+          before={{ image: codeBefore, alt: "An old Python sample. Its bar shows a file name, and a long line is cut off above a scrollbar.", pins: [[42.3, 34.0], [94.2, 34.0], [95.6, 67.1]] }}
+          now={{ image: codeNow, alt: "A new Python sample. Its bar has six languages and a Copy button, and every line fits.", pins: [[76.9, 40.0], [85.3, 40.0], [65.3, 70.0]] }}
+          notes={[
+            { change: "You pick the language on the sample.", why: "The old page asked once, near the top, and offered four. Now it’s six, with a note when the SDK is official." },
+            { change: "Copy is always there.", why: "It was an icon that appeared when your pointer was over the code. On a phone it did stay visible, on top of the code it copied." },
+            { change: "Nothing is cut off.", why: "We picked a shorter prompt. When a line has to be long, it fades at the edge, so you can tell there’s more." },
+          ]}
+          caption="A Python sample in the Quickstart, in a window 1024 pixels wide."
+        />
+        <p><strong>Links people share.</strong> All 62 old pages used one picture, so three links in a chat looked like the same link three times.</p>
+        <Compare
+          device="phone"
+          before={{ links: OLD_LINKS, alt: "Three old docs links in a Messages conversation. All three show the same gray picture with the Runway Dev logo.", pins: [[19, 35]] }}
+          now={{ links: NEW_LINKS, alt: "Three new docs links in a Messages conversation. Each has its own moving picture with the page’s title on it.", pins: [[19, 35], [19, 56]] }}
+          notes={[
+            { change: "The picture names the page.", why: "There are 183 of them now, each in five languages. Pages for single API operations share one." },
+            { change: "It moves.", why: "Every picture has a five-second video with no sound. Apple says Messages can play these in the conversation. Apps that can’t play them show the picture." },
+          ]}
+          caption="An illustration of a Messages conversation, with the titles, pictures and videos the pages really send. We haven’t tried it on a real iPhone yet."
+        />
+        <p>We took the old site’s pictures and measurements on December 30, 2026, in Chrome set to each size and in the dark theme. The devices around them are drawings. We haven’t repeated this on real ones.</p>
+
         <h2 id="kept">{HEADINGS.kept}</h2>
         <p>We kept Astro. Docs are pages to read, and Astro sends them as plain HTML, with JavaScript only for the parts that need it, such as the code tabs and the menus.</p>
         <p>The console and the playground are a different kind of thing. You sign in, change settings, run a model and come back to the result. That side is a Next.js app on the App Router. The two share one set of components, colors, text and translations, so moving from a guide to the playground shouldn’t feel like changing sites.</p>
         <p>They also share one address. A single deployment holds both apps, and a list of rules decides which one answers. That broke something. We had been using middleware to send Markdown to coding agents that ask for it, and middleware doesn’t run in this setup. The same rules do that job now.</p>
         <p>We also kept the addresses. People link to our docs from blog posts, support replies and code comments, and a redesign is a poor reason to break those links. There is one exception. We had been publishing the same changelog at two addresses, so one now redirects to the other.</p>
         <p>We moved in steps. The Quickstart, sign-up, credits, API keys and the playground came first. The rest followed a group at a time. Build, the largest, came last. All 63 old pages now have a new version at the address they had before. There’s also a page for each of 91 models and two we’ve retired, a reference page for each API operation, seven release posts and a changelog of 107 entries.</p>
+
+        <h2 id="pods">{HEADINGS.pods}</h2>
+        <p>One person directed this project. Claude agents did the research, drawing, building and checking. We called each agent a pod, and gave it a name, one job and its own list. So far there have been 32:</p>
+        <dl class="post-rows">
+          {PODS.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
+        </dl>
+        <p>One more agent coordinated. It split up each new request, passed messages along and brought decisions back. It didn’t draw or build anything. The first twelve pods started within two minutes of the brief.</p>
+        <p><strong>Every request had one owner.</strong> Other pods could help or review, but one of them answered for it. When a pod needed something from another, such as a color or the wording of an error, it asked that pod directly.</p>
+        <p><strong>Nobody approved their own drawing.</strong> Each design went through three reviews: how it looks, whether the steps have gaps, and accessibility. The reviewers were pods that hadn’t drawn it. All three had to pass the same version, and a change after that sent the affected screens back to all three. It’s slow, and it’s how we caught the worst mistake in this post, which we’ll get to.</p>
+        <p><strong>We lost work anyway.</strong> Less than two hours in, the person directing it all noticed that requests were going missing. So we started a pod whose only job was to compare everything we’d been asked for with what existed. Of 67 requests, 25 were done, 36 were underway, and six were on nobody’s list.</p>
+        <p>Most of the six had a written plan. The pod that wrote the plans had finished, and nobody had picked them up. The share pictures were one of them: 239 had been made, and not one was connected to a page.</p>
+        <p>The fix was a list. It holds every request in its original words, with an owner and the evidence that it’s done, and the pod that runs releases keeps it. A written plan doesn’t count as done. At the last count it had 79 requests, with 72 done, seven underway and none missed.</p>
+        <p><strong>We started with too many designers.</strong> When we took that count, seven pods were drawing and one was building. We added builders, twelve in the end, and gave each its own part of the site. They sent their work as pull requests, more than 110 of them merged so far, and a single pod put the pieces together and published.</p>
+        <p><strong>Some decisions stayed with a person.</strong> The typeface, keeping docs in Astro and the platform in Next.js, how much to build, and whose name goes on this post. A pod could bring a choice with a recommendation. While it waited, it carried on with anything that could be undone.</p>
+        <p>There’s a limit to this. The pods that check are the same kind of agent as the pods that build, so they can miss the same things. A pass from the legal pod isn’t a lawyer’s, and a pass from the accessibility pod isn’t the same as someone using the site with a screen reader every day. Neither of those has happened yet.</p>
 
         <h2 id="groups">{HEADINGS.groups}</h2>
         <p>Before we drew a menu, we pulled the text of all 63 pages, about 146,000 words, and read it as one document. The old sidebar held the Quickstart and ten groups. Ten pages weren’t linked from the text of any other page. Unless you spotted one in the sidebar or searched for it, you wouldn’t know it existed.</p>
@@ -179,7 +288,7 @@ const MORE = [
         <p>Writing the list also turned up a gap. Our Python and Node SDKs cover 73 of the 74 operations, and <code>POST /v1/audio_to_audio</code> is in neither. Its page says so. Go, Java, PHP and Ruby have no official SDK, so their samples are labeled as plain HTTP.</p>
 
         <h2 id="credits">{HEADINGS.credits}</h2>
-        <p>We mapped 63 things a developer might come to do, step by step, and had them reviewed by a reader who hadn’t drawn them. The review came back with 23 problems.</p>
+        <p>We mapped 63 things a developer might come to do, step by step, and had them reviewed by a pod that hadn’t written them. The review came back with 23 problems.</p>
         <p>The worst one was ours. Our new path went from sign-up to an API key to the first call, and it never mentioned credits. A new account needs them before it can generate anything, so every new developer would have done exactly what we said and got an error. The old Quickstart had this step. Our draft had lost it.</p>
         <p>The new Quickstart asks you to add credits before you write any code, and says that the smallest purchase is $10.</p>
         <p>While fixing it, we noticed that no page says what the API returns when the balance is empty. The new errors page proposes a <code>402</code>, says that it’s only a proposal, and tells you not to retry.</p>
@@ -239,6 +348,7 @@ const MORE = [
           <li>Prices, limits and ordinary sentences are still checked by people. Nothing fails if one of them is wrong.</li>
           <li>Ask AI knows the Quickstart and little else.</li>
           <li>No native speaker has read the translations.</li>
+          <li>No lawyer has read the terms, and nobody who relies on a screen reader has tried the site.</li>
         </ul>
         <Todo>What we’ve learned since launch, once there’s something to report.</Todo>
         <p>The new docs are available <Todo inline>on this date</Todo> at <Todo inline>address</Todo>. If you find something wrong, <Todo inline>how to tell us</Todo>.</p>
