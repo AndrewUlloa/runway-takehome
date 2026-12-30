@@ -1,16 +1,19 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
-import { translator } from "@repo/shared/content/translate";
+import { navLabel, translator } from "@repo/shared/content/translate";
 import {
   ChartColumn,
   CircleQuestionMark,
   CreditCard,
   House,
   KeyRound,
+  Layers,
   List,
   Lock,
   type LucideIcon,
   Settings,
+  Shield,
+  Users,
   Waypoints,
 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -44,7 +47,10 @@ const GROUPS: readonly {
     // One person on their own never sees the word organization.
     team: "Organization",
     items: [
+      { label: "Overview", Icon: Layers, href: ROUTES.overview, team: true },
+      { label: "Members", Icon: Users, href: ROUTES.members, team: true },
       { label: "Billing", Icon: CreditCard, href: ROUTES.credits },
+      { label: "Policy", Icon: Shield, href: ROUTES.policy },
       { label: "Security", Icon: Lock, href: ROUTES.security, team: true },
     ],
   },
@@ -77,7 +83,7 @@ export function Sidebar({
               const content = (
                 <>
                   <Icon {...icon} />
-                  <span className="nav-label">{t(label)}</span>
+                  <span className="nav-label">{navLabel(label, lang)}</span>
                 </>
               );
               const item = (

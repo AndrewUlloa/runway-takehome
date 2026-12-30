@@ -36,7 +36,7 @@ export default async function GiftPage({
       />
       <Gift
         code={code}
-        words={wordsFor(lang, "shared", "nav", "playground", "gift")}
+        words={wordsFor(lang, "shared", "nav", "playground", "gifts", "gift")}
       />
     </PlaygroundShell>
   );

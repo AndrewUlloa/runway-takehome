@@ -153,7 +153,14 @@ describe("Markdown", () => {
   });
 
   it("answers with the page when it has no Markdown", () => {
-    for (const path of ["/playground/shared", "/share/k7p2m", "/fr/gift/k3f9a"])
+    for (const path of [
+      "/playground/shared",
+      "/playground/gifts",
+      "/share/k7p2m",
+      "/share/r4d8w",
+      "/fr/gift/k3f9a",
+      "/organization/join",
+    ])
       expect(route(path, "text/markdown")).toMatchObject({
         service: "platform",
         path,
@@ -357,7 +364,52 @@ describe("translated pages", () => {
       "packages/shared/src/sim/projects.ts": ["shared", "console"],
       "packages/shared/src/components/ui/combobox.tsx": ["shared", "console"],
       "packages/shared/src/components/ui/popover.tsx": ["shared"],
-      "apps/platform/src/components/console/Billing.tsx": ["shared", "billing"],
+      "apps/platform/src/components/console/billing/AddCredits.tsx": [
+        "shared",
+        "console",
+        "billing",
+      ],
+      "apps/platform/src/components/console/billing/AutobillingDialog.tsx": [
+        "shared",
+        "console",
+        "billing",
+      ],
+      "apps/platform/src/components/console/billing/Billing.tsx": [
+        "shared",
+        "console",
+        "billing",
+      ],
+      "apps/platform/src/components/console/billing/BillingNotice.tsx": [
+        "shared",
+        "console",
+        "billing",
+      ],
+      "apps/platform/src/components/console/billing/History.tsx": [
+        "shared",
+        "console",
+        "billing",
+      ],
+      "apps/platform/src/components/console/billing/PayDialog.tsx": [
+        "shared",
+        "console",
+        "billing",
+      ],
+      "apps/platform/src/components/console/billing/PayWith.tsx": [
+        "shared",
+        "console",
+        "billing",
+      ],
+      "apps/platform/src/components/console/billing/Receipts.tsx": [
+        "shared",
+        "console",
+        "billing",
+      ],
+      "apps/platform/src/components/console/billing/words.ts": [
+        "shared",
+        "console",
+        "billing",
+      ],
+      "apps/platform/src/components/console/ExampleChooser.tsx": ["console"],
       "apps/platform/src/components/console/Keys.tsx": [
         "shared",
         "console",
@@ -438,6 +490,23 @@ describe("translated pages", () => {
         "console",
         "contract",
       ],
+      ...Object.fromEntries(
+        [
+          "InviteDialog.tsx",
+          "Join.tsx",
+          "Leavers.tsx",
+          "Left.tsx",
+          "MemberDialog.tsx",
+          "Members.tsx",
+          "Overview.tsx",
+          "People.tsx",
+          "roles.ts",
+          "use-inviting.tsx",
+        ].map((file) => [
+          `apps/platform/src/components/console/team/${file}`,
+          ["shared", "console", "team"] as Group[],
+        ]),
+      ),
       "apps/platform/src/components/console/account/CompanyLogIn.tsx": [
         "shared",
         "log-in",
@@ -457,6 +526,31 @@ describe("translated pages", () => {
         "shared",
         "console",
         "status",
+      ],
+      "apps/platform/src/components/console/retiring/Retiring.tsx": [
+        "shared",
+        "console",
+        "retiring",
+      ],
+      "apps/platform/src/components/console/retiring/TryIt.tsx": [
+        "shared",
+        "console",
+        "retiring",
+      ],
+      "apps/platform/src/components/console/policy/Appeal.tsx": [
+        "shared",
+        "console",
+        "policy",
+      ],
+      "apps/platform/src/components/console/policy/DisableKey.tsx": [
+        "shared",
+        "console",
+        "policy",
+      ],
+      "apps/platform/src/components/console/policy/Policy.tsx": [
+        "shared",
+        "console",
+        "policy",
       ],
       "packages/shared/src/sim/settings.ts": ["shared", "console"],
       "apps/platform/src/components/console/routers/RouterPages.tsx": [
@@ -537,13 +631,40 @@ describe("translated pages", () => {
         "shared",
         "nav",
         "playground",
+        "sharing",
         "compare",
       ],
       "apps/platform/src/components/playground/Gift.tsx": [
         "shared",
         "nav",
         "playground",
+        "gifts",
         "gift",
+      ],
+      "apps/platform/src/components/playground/Gifts.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "lists",
+        "gifts",
+      ],
+      "apps/platform/src/components/playground/GiftDialog.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "gifts",
+      ],
+      "apps/platform/src/components/playground/ShareFields.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
+      ],
+      "apps/platform/src/components/playground/LinkDialog.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
       ],
       "apps/platform/src/components/playground/Import.tsx": [
         "shared",

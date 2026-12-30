@@ -13,6 +13,7 @@ export default async function SettingsPage({
     <>
       <Head page={platformPage(ROUTES.settings, lang)} />
       <ProjectSettings
+        teamWords={wordsFor(lang, "shared", "console", "team")}
         words={wordsFor(lang, "shared", "console", "settings")}
       />
     </>

@@ -17,6 +17,13 @@ import {
   keyNameError,
   MAX_KEY_NAME_LENGTH,
 } from "@repo/shared/sim/keys";
+import {
+  isTeam,
+  keeperOf,
+  may,
+  viewerOf,
+  whoMay,
+} from "@repo/shared/sim/organization";
 import { API_BASE_URL, API_VERSION } from "@repo/shared/sim/request";
 import {
   environmentName,
@@ -47,7 +54,7 @@ import { EnvironmentFilter } from "./Filter";
 import { Message } from "./Message";
 import { Offline } from "./Offline";
 import { takeFlag, takeParam, useAccount } from "./use-account";
-import { openInPlace, setQuery, useEnvironment } from "./use-query";
+import { openInPlace, setQuery, useEnvironment, useQuery } from "./use-query";
 
 const REQUEST_MS = 900;
 const EXPIRING_DAYS = 14;
@@ -122,7 +129,7 @@ export const Keys = localized(function Keys() {
 
 function KeysPage({ state }: { state: DemoState }) {
   const text = useText();
-  const { lang, t, to, ago, credits, day } = text;
+  const { lang, t, to, ago, credits, day, list } = text;
   const online = useOnline();
   const [step, setStep] = useState<Step | null>(null);
   const [agreed, setAgreed] = useState(false);
@@ -151,7 +158,14 @@ function KeysPage({ state }: { state: DemoState }) {
 
   const { keys } = state;
   const only = useEnvironment();
-  const listed = only ? keys.filter((item) => item.environment === only) : keys;
+  const team = isTeam(state);
+  const allowed = may(viewerOf(state), "keys");
+  const person = useQuery().get("person");
+  const listed = keys.filter(
+    (item) =>
+      (!only || item.environment === only) &&
+      (!person || keeperOf(state, item) === person),
+  );
   const usable = keys.some(({ disabledAt }) => disabledAt === null);
   const paid = balance(state).paid;
 
@@ -182,7 +196,7 @@ function KeysPage({ state }: { state: DemoState }) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: only on arrival
   useEffect(() => {
     const replaced = takeParam("replace");
-    if (takeFlag("create") && !isArchived(state, state.projectId))
+    if (takeFlag("create") && allowed && !isArchived(state, state.projectId))
       open(keys.find(({ id }) => id === replaced));
   }, []);
 
@@ -683,8 +697,18 @@ function KeysPage({ state }: { state: DemoState }) {
               "Each key works in one environment. You see the full key once, when you create it.",
             )}
           </p>
+          {!allowed && (
+            <p className="text-secondary">
+              {t(
+                "You can see keys, but not change them. {people} can create them.",
+                {
+                  people: list(whoMay(state, "keys").map(({ name }) => name)),
+                },
+              )}
+            </p>
+          )}
         </div>
-        {keys.length > 0 && createButton}
+        {keys.length > 0 && allowed && createButton}
       </div>
       {keys.length === 0 ? (
         <section aria-labelledby="first-key" className="empty">
@@ -702,7 +726,7 @@ function KeysPage({ state }: { state: DemoState }) {
                 )}
           </p>
           <div className="empty-actions">
-            {createButton}
+            {allowed && createButton}
             <ButtonLink size="lg" href={to(ROUTES.quickstart)}>
               {t("Read the quickstart")}
             </ButtonLink>
@@ -742,12 +766,28 @@ function KeysPage({ state }: { state: DemoState }) {
           <div className="filters md:hidden">
             <EnvironmentFilter />
           </div>
+          {person && listed.length > 0 && (
+            <div className="keys-of">
+              <p>{t("Keys that belong to {name}", { name: person })}</p>
+              <Button
+                onClick={() => {
+                  setQuery({ person: null });
+                  // This button goes away with the filter.
+                  document.getElementById("create-key")?.focus();
+                }}
+                size="page"
+                variant="secondary"
+              >
+                {t("Show every key")}
+              </Button>
+            </div>
+          )}
           {listed.length === 0 ? (
             <Message
               actions={
                 <Button
                   onClick={() => {
-                    setQuery({ environment: null });
+                    setQuery({ environment: null, person: null });
                     // This button goes away with the filter.
                     document.getElementById("create-key")?.focus();
                   }}
@@ -759,9 +799,11 @@ function KeysPage({ state }: { state: DemoState }) {
               }
               title={t("No keys match these filters")}
             >
-              {t("No keys use {environment}.", {
-                environment: nameOf(only ?? ""),
-              })}
+              {person
+                ? t("No keys here belong to {name}.", { name: person })
+                : t("No keys use {environment}.", {
+                    environment: nameOf(only ?? ""),
+                  })}
             </Message>
           ) : (
             <table className="keys">
@@ -772,6 +814,11 @@ function KeysPage({ state }: { state: DemoState }) {
                   <th data-wide scope="col">
                     {t("Environment")}
                   </th>
+                  {team && (
+                    <th data-keeper scope="col">
+                      {t("Belongs to")}
+                    </th>
+                  )}
                   <th scope="col">{t("Status")}</th>
                   <th scope="col">{t("Expires")}</th>
                   <th scope="col">{t("Last used")}</th>
@@ -801,8 +848,16 @@ function KeysPage({ state }: { state: DemoState }) {
                         <span className="key-id">
                           <span>{where}</span> <code>key_…{item.last4}</code>
                         </span>
+                        {team && (
+                          <small data-keeper>{keeperOf(state, item)}</small>
+                        )}
                       </th>
                       <td data-cell="where">{where}</td>
+                      {team && (
+                        <td data-cell="keeper" data-keeper>
+                          {keeperOf(state, item)}
+                        </td>
+                      )}
                       <td data-cell="status">
                         <Badge plainOnPhones tone={shown.tone}>
                           {shown.status}
@@ -824,7 +879,7 @@ function KeysPage({ state }: { state: DemoState }) {
                         </small>
                       </td>
                       <td data-cell="more">
-                        {item.disabledAt === null && (
+                        {item.disabledAt === null && allowed && (
                           <DropdownMenu>
                             <DropdownMenuTrigger
                               aria-label={t("More actions for {name}", {

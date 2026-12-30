@@ -8,6 +8,7 @@ import {
   keyNameError,
   MAX_KEY_NAME_LENGTH,
 } from "@repo/shared/sim/keys";
+import { isTeam, keeperOf, may, viewerOf } from "@repo/shared/sim/organization";
 import { environmentName } from "@repo/shared/sim/settings";
 import type { DemoState } from "@repo/shared/sim/store";
 import { updateDemo } from "@repo/shared/sim/use-demo";
@@ -144,6 +145,7 @@ function KeyPage({
   const lastUsedAt = Math.max(item.lastUsedAt ?? 0, requests[0]?.sentAt ?? 0);
   const shown = statusOf(item, lastUsedAt > 0, now, text);
   const disabled = item.disabledAt !== null;
+  const allowed = may(viewerOf(state), "keys");
 
   const last = lastUpdate(now);
   const hours = Array.from({ length: HOURS }, (_, index) => {
@@ -163,6 +165,7 @@ function KeyPage({
   const where = environmentName(state, state.projectId, item.environment, t);
   const facts = [
     [t("Environment"), where],
+    ...(isTeam(state) ? [[t("Belongs to"), keeperOf(state, item)]] : []),
     item.disabledAt !== null
       ? [
           t("Disabled"),
@@ -347,7 +350,7 @@ function KeyPage({
     }),
   };
 
-  const replaceButton = (
+  const replaceButton = allowed && (
     <Button onClick={replace} size="page" variant="secondary">
       {t("Create a replacement key")}
     </Button>
@@ -423,21 +426,25 @@ function KeyPage({
                 <Copy aria-hidden size={16} strokeWidth={1.5} />
                 {t("Copy key ID")}
               </DropdownMenuItem>
-              <DropdownMenuItem
-                disabled={!online}
-                onClick={() => show("rename")}
-              >
-                <Pencil aria-hidden size={16} strokeWidth={1.5} />
-                {t("Rename")}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                disabled={!online}
-                onClick={() => show("disable")}
-                variant="destructive"
-              >
-                <Ban aria-hidden size={16} strokeWidth={1.5} />
-                {t("Disable")}
-              </DropdownMenuItem>
+              {allowed && (
+                <>
+                  <DropdownMenuItem
+                    disabled={!online}
+                    onClick={() => show("rename")}
+                  >
+                    <Pencil aria-hidden size={16} strokeWidth={1.5} />
+                    {t("Rename")}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    disabled={!online}
+                    onClick={() => show("disable")}
+                    variant="destructive"
+                  >
+                    <Ban aria-hidden size={16} strokeWidth={1.5} />
+                    {t("Disable")}
+                  </DropdownMenuItem>
+                </>
+              )}
             </DropdownMenuContent>
           </DropdownMenu>
         )}

@@ -20,6 +20,8 @@ export interface ApiKey {
   id: string;
   /** Filled in when it is saved. */
   projectId?: string;
+  /** Who made it. Filled in when it is saved, and missing on sample keys. */
+  by?: string;
   name: string;
   environment: Environment;
   last4: string;

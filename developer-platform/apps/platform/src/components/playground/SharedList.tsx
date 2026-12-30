@@ -12,8 +12,8 @@ import {
 } from "@repo/shared/ui/dropdown-menu";
 import { useRef, useState } from "react";
 import { LINKS } from "../terms";
-import { CheckRow } from "./CheckRow";
 import { sampleFor } from "./clips";
+import { type LinkAction, LinkDialog } from "./LinkDialog";
 import {
   CopyItem,
   ListMessage,
@@ -27,8 +27,8 @@ import {
   useDemoState,
 } from "./List";
 import { useLogIn } from "./log-in";
-import { sharedParts } from "./ShareDialog";
-import { sharePath } from "./shares";
+import { Facts, sharedParts } from "./ShareFields";
+import { sharePath, shownResults } from "./shares";
 import { useGate } from "./use-gate";
 
 type Filter = "all" | "on" | "off" | "review";
@@ -90,16 +90,6 @@ export const SharedList = localized(function SharedList() {
       </ListPage>
     );
 
-  const change = (id: string, next: Partial<Share>, words: string) => {
-    updateDemo((current) => ({
-      ...current,
-      shares: current.shares.map((share) =>
-        share.id === id ? { ...share, ...next } : share,
-      ),
-    }));
-    setSaid(words);
-  };
-
   const ready = state && !demo && state.shares.length > 0;
   const on = state
     ? state.shares.filter((share) => statusOf(state, share) === "on")
@@ -155,7 +145,7 @@ export const SharedList = localized(function SharedList() {
           )}
         </ListMessage>
       ) : (
-        <Links onChange={change} state={state} />
+        <Links onSaid={setSaid} state={state} />
       )}
       <Dialog
         actions={
@@ -195,13 +185,12 @@ export const SharedList = localized(function SharedList() {
         open={asking}
         title={t("Turn off your links?")}
       >
-        <ul className="grid gap-2">
-          {on.map(({ id, title }) => (
-            <li className="wrap-anywhere" key={id}>
-              {title}
-            </li>
-          ))}
-        </ul>
+        <p className="text-text-secondary">
+          {t(
+            "This doesn't remove copies other people saved, and Runway may keep content that was public.",
+          )}
+        </p>
+        <Facts rows={on.map(({ title }) => [title, t("On")])} />
       </Dialog>
     </ListPage>
   );
@@ -209,16 +198,18 @@ export const SharedList = localized(function SharedList() {
 
 function Links({
   state,
-  onChange,
+  onSaid,
 }: {
   state: DemoState;
-  onChange: (id: string, next: Partial<Share>, words: string) => void;
+  onSaid: (words: string) => void;
 }) {
   const { t, count } = useText();
   const [filter, setFilter] = useState<Filter>("all");
   const [search, setSearch] = useState("");
   const field = useRef<HTMLInputElement>(null);
-  const [editing, setEditing] = useState<string | null>(null);
+  const [open, setOpen] = useState<{ id: string; action: LinkAction } | null>(
+    null,
+  );
   const [reviewing, setReviewing] = useState(false);
   const query = search.trim();
   const found = state.shares.filter(
@@ -226,7 +217,7 @@ function Links({
       (filter === "all" || statusOf(state, share) === filter) &&
       share.title.toLowerCase().includes(query.toLowerCase()),
   );
-  const edited = state.shares.find(({ id }) => id === editing);
+  const edited = state.shares.find(({ id }) => id === open?.id);
 
   const none = query
     ? t("No links match “{query}”", { query })
@@ -285,49 +276,31 @@ function Links({
           {found.map((share) => (
             <Row
               key={share.id}
-              onEdit={() => setEditing(share.id)}
+              onAction={(action) => {
+                onSaid("");
+                setOpen({ id: share.id, action });
+              }}
               onReview={() => setReviewing(true)}
-              onTurn={(on) =>
-                onChange(
-                  share.id,
-                  { on },
-                  on ? t("Link turned on.") : t("Link turned off."),
-                )
-              }
               share={share}
               status={statusOf(state, share)}
             />
           ))}
         </ul>
       )}
-      <Dialog
-        actions={
-          <Button onClick={() => setEditing(null)} size="lg" variant="primary">
-            {t("Done")}
-          </Button>
-        }
-        description={t("The page changes for everyone right away.")}
-        onClose={() => setEditing(null)}
-        open={Boolean(edited)}
-        title={t("Change what it shows")}
-      >
-        {edited && (
-          <div className="grid gap-2">
-            <CheckRow
-              checked={edited.showPrompt}
-              label={t("Show my prompt")}
-              onChange={(showPrompt) => onChange(edited.id, { showPrompt }, "")}
-            />
-            {"videoUri" in edited.request && (
-              <CheckRow
-                checked={Boolean(edited.showInput)}
-                label={t("Show my input video")}
-                onChange={(showInput) => onChange(edited.id, { showInput }, "")}
-              />
-            )}
-          </div>
-        )}
-      </Dialog>
+      {edited && open && (
+        <LinkDialog
+          action={open.action}
+          onClose={() => setOpen(null)}
+          onSaved={onSaid}
+          returnTo={() =>
+            document
+              .getElementById(`share-${edited.id}`)
+              ?.querySelector<HTMLElement>("[aria-haspopup]") ??
+            document.getElementById("list-title")
+          }
+          share={edited}
+        />
+      )}
       <Dialog
         actions={
           <>
@@ -368,19 +341,18 @@ function Links({
 function Row({
   share,
   status,
-  onTurn,
-  onEdit,
+  onAction,
   onReview,
 }: {
   share: Share;
   status: Status;
-  onTurn: (on: boolean) => void;
-  onEdit: () => void;
+  onAction: (action: LinkAction) => void;
   onReview: () => void;
 }) {
   const text = useText();
   const { t, to, monthDay } = text;
   const { id, title, request, createdAt } = share;
+  const results = shownResults(share);
   const path = to(sharePath(id));
   const words = {
     on: [t("On"), t("Anyone with the link")],
@@ -390,8 +362,11 @@ function Row({
   const quiet = "text-secondary text-text-secondary";
   const date = t("Shared {date}", { date: monthDay(createdAt) });
   return (
-    <li className={ROW}>
-      <Thumb still={sampleFor(request)} />
+    <li className={ROW} id={`share-${id}`}>
+      <Thumb
+        second={results?.[1] && sampleFor(results[1].request)}
+        still={sampleFor(results?.[0]?.request ?? request)}
+      />
       <div className="min-w-0 flex-1">
         <h2 className="wrap-anywhere font-medium">
           {status === "on" ? (
@@ -433,12 +408,14 @@ function Row({
                 </CopyItem>
               </>
             )}
-            <DropdownMenuItem onClick={onEdit}>
+            <DropdownMenuItem onClick={() => onAction("edit")}>
               {t("Change what it shows")}
             </DropdownMenuItem>
             <DropdownMenuSeparator />
-            <DropdownMenuItem onClick={() => onTurn(status !== "on")}>
-              {status === "on" ? t("Turn off") : t("Turn on")}
+            <DropdownMenuItem
+              onClick={() => onAction(status === "on" ? "off" : "on")}
+            >
+              {status === "on" ? t("Turn off link") : t("Turn on link")}
             </DropdownMenuItem>
           </>
         )}

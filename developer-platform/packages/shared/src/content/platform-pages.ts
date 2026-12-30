@@ -374,6 +374,104 @@ ${linked("If your own requests fail, look in [requests].", ROUTES.requests)}
 `,
   }),
   ...page({
+    path: ROUTES.retiring,
+    title: "When a model retires",
+    summary:
+      "Which keys and routers still use a retiring model, and how to switch.",
+    description: "See a sample notice for a model that retires.",
+    art: CONSOLE_ART,
+    related: [ROUTES.help, ROUTES.routers, ROUTES.keys],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("A model can retire. After its last day, requests to it fail.")} ${t("This page lists the keys and routers that still use it.")}
+
+1. ${t("See what still uses the model.")}
+2. ${t("Try your latest request on the new model.")}
+3. ${t("Change the model name in your code, and check the differences in price, length and shape.")}
+
+${linked("[Model Routers] skip a retired model, so you don't need to change code that uses one.", ROUTES.routers)}
+
+${t("Choose an example to see another day, such as when a model has retired and an app still calls it.")}
+
+${t("This page is a proposal. Its models, prices and numbers are made up, and trying a request charges nothing.")}
+`,
+  }),
+  ...page({
+    path: ROUTES.policy,
+    title: "Policy",
+    summary:
+      "Notices, warnings and suspensions under the Usage Policy, and how to appeal.",
+    description: "See how a policy decision and an appeal could work.",
+    art: CONSOLE_ART,
+    related: [ROUTES.requests, ROUTES.keys, ROUTES.help],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("This page shows decisions about your account: a notice, a warning, a model that is turned off, or a suspension.")} ${t("Each one says what happened, what to do next, and whether you can appeal.")}
+
+1. ${t("Read the decision, and review the blocked requests.")}
+2. ${t("Fix the cause, or disable the key that sent them.")}
+3. ${t("If you think the decision is a mistake, appeal it from the same page.")}
+
+${linked("Blocked requests are listed in [Requests] with the reason for each one.", ROUTES.requests)}
+
+${t("This page is a proposal. Its decisions are made up, and the appeal is a fixed example that is never sent.")}
+`,
+  }),
+  ...page({
+    path: ROUTES.overview,
+    title: "Overview",
+    summary:
+      "The people and projects of an organization, and what your role lets you do.",
+    description: "A sample organization's people and projects.",
+    art: CONSOLE_ART,
+    related: [ROUTES.members, ROUTES.keys, ROUTES.usage],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("This page appears once a second person joins.")} ${t("It lists your projects, with their keys and credits for the last 30 days.")}
+
+${t("Owners and admins see what is new for a team. Everyone else sees what their role lets them do.")}
+
+${t("Everything here is simulated.")}
+
+${linked("Choose roles in [Members].", ROUTES.members)}
+`,
+  }),
+  ...page({
+    path: ROUTES.members,
+    title: "Members",
+    summary:
+      "Invite people to an organization, choose what each one can do, and take them out again.",
+    description: "Try roles and invitations in a sample organization.",
+    art: CONSOLE_ART,
+    related: [ROUTES.overview, ROUTES.keys, ROUTES.security],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("Each person logs in with their own account. A role decides what they can do.")}
+
+| ${[t("Role"), t("Can"), t("Can't")].join(" | ")} |
+| --- | --- | --- |
+| ${t("Owner")} | ${t("Everything")} | |
+| ${t("Admin")} | ${t("Invite people, change roles, buy credits and create keys")} | ${t("Transfer or close the organization")} |
+| ${t("Billing admin")} | ${t("Buy credits, set caps and see invoices")} | ${t("Create keys or invite people")} |
+| ${t("Developer")} | ${t("Create and disable keys, see usage and requests")} | ${t("Buy credits or invite people")} |
+| ${t("Viewer")} | ${t("See masked keys, usage and requests")} | ${t("Change anything")} |
+
+${t("People can use every project, or only the ones you choose. Admins always have every project.")}
+
+## ${t("Invitations")}
+
+${t("An invitation works for 7 days. Send it again to replace the link, or withdraw it.")}
+
+## ${t("When someone leaves")}
+
+${t("They lose access at once. Their keys keep working until someone who manages keys keeps or disables each one.")}
+
+${t("Everything here is simulated, and no invitation email is sent.")}
+
+${linked("See who each key belongs to in [API keys].", ROUTES.keys)}
+`,
+  }),
+  ...page({
     path: ROUTES.logIn,
     title: "Log in",
     summary: "Log in with Google, Apple or your email address and password.",
@@ -477,6 +575,9 @@ export const UNLISTED = [
   ROUTES.history,
   ROUTES.shared,
   ROUTES.import,
+  ROUTES.gifts,
+  ROUTES.join,
+  ROUTES.left,
   "/playground/[model]",
   "/share/[id]",
   "/gift/[code]",

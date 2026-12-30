@@ -98,6 +98,19 @@ function HelpPage({ state, project, keys }: Console) {
                 <ChevronRight aria-hidden size={16} strokeWidth={1.5} />
               </a>
             </li>
+            <li>
+              <a href={to(ROUTES.retiring)}>
+                <span>
+                  <span className="font-medium">
+                    {t("When a model retires")}
+                  </span>
+                  <small>
+                    {t("See an example of the notice, and how to switch.")}
+                  </small>
+                </span>
+                <ChevronRight aria-hidden size={16} strokeWidth={1.5} />
+              </a>
+            </li>
           </ul>
         </section>
       </div>

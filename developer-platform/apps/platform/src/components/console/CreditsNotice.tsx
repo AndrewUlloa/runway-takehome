@@ -2,13 +2,15 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
+import { autobill, autobillingStatus } from "@repo/shared/sim/billing";
 import { OUT_OF_CREDITS, requestsOf } from "@repo/shared/sim/console/ledger";
 import { healthOf, paceOf } from "@repo/shared/sim/console/usage";
 import { currentProject } from "@repo/shared/sim/projects";
 import { balance, type DemoState } from "@repo/shared/sim/store";
-import { useDemo } from "@repo/shared/sim/use-demo";
+import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { ButtonLink } from "@repo/shared/ui/button";
 import { useSelectedLayoutSegment } from "next/navigation";
+import { useEffect } from "react";
 import { useOnline } from "../playground/hooks";
 import { Notice } from "./Notice";
 import { useClock } from "./use-console";
@@ -23,10 +25,21 @@ export const CreditsNotice = localized(function CreditsNotice() {
   const state = useDemo();
   const online = useOnline();
   const page = useSelectedLayoutSegment();
+  useAutobilling(state);
   if (!state?.account || !online || page === "billing" || page === "contract")
     return null;
   return <State home={page === null} state={state} />;
 });
+
+/** Adds credits when they run low, while any console page is open. */
+function useAutobilling(state: DemoState | null) {
+  const now = useClock(10_000);
+  const due = state?.account && autobill(state, now) !== state;
+  useEffect(() => {
+    // Every change to the account runs autobilling.
+    if (due) updateDemo((current) => ({ ...current }));
+  }, [due]);
+}
 
 function State({ state, home }: { state: DemoState; home: boolean }) {
   const { t, to, credits, count, number } = useText();
@@ -96,6 +109,8 @@ function State({ state, home }: { state: DemoState; home: boolean }) {
       </Notice>
     );
 
+  // The balance refills, so there is nothing to warn about.
+  if (autobillingStatus(state, now) === "on") return null;
   const critical = days <= 1;
   if (days > LOW_DAYS || !(home || critical)) return null;
   return (

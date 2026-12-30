@@ -1,18 +1,31 @@
-import { expect, test } from "vitest";
+import { describe, expect, test } from "vitest";
 import { loadSample } from "./console/load-sample";
-import { DAY_MS } from "./keys";
+import { createKey, DAY_MS } from "./keys";
 import {
   auditLog,
   breaking,
   changeOrganization,
+  endOf,
+  type Invitation,
+  invitationsOf,
   isOutside,
+  isTeam,
+  join,
+  keeperOf,
   kindOf,
+  leavers,
+  nextGuest,
   organizationOf,
   peopleOf,
+  remove,
+  saveInvitation,
   startDates,
   startKeyRules,
+  viewerOf,
+  whoMay,
+  workingKeysOf,
 } from "./organization";
-import { emptyState } from "./store";
+import { emptyState, settle } from "./store";
 
 const now = new Date(2026, 11, 29, 14).getTime();
 const sample = loadSample(
@@ -77,4 +90,120 @@ test("the audit log is in order and agrees with the keys and the cap", () => {
     expect.objectContaining({ what: "cap", credits: 60_000 }),
   );
   expect(log.filter((event) => kindOf(event) === "webhooks")).toEqual([]);
+});
+
+describe("people", () => {
+  const solo = { ...emptyState(), account: { project: "Storyboard app" } };
+  const invite = (state = solo) => {
+    const guest = nextGuest(state);
+    const invitation: Invitation = {
+      ...guest,
+      id: "one",
+      role: "developer",
+      projects: null,
+      by: viewerOf(state).name,
+      sentAt: now,
+      state: "open",
+    };
+    return {
+      invitation,
+      state: changeOrganization(state, saveInvitation(state, invitation), [
+        { what: "invited", name: guest.email, role: "developer" },
+      ]),
+    };
+  };
+
+  test("someone on their own is not a team until a person joins", () => {
+    expect(isTeam(solo)).toBe(false);
+    const { state, invitation } = invite();
+    expect(isTeam(state)).toBe(false);
+    expect(endOf(invitation)).toBe(now + 7 * DAY_MS);
+    const after = join(state, invitation);
+    expect(isTeam(after)).toBe(true);
+    expect(viewerOf(after)).toMatchObject({
+      name: "Jonas Weber",
+      role: "developer",
+    });
+    expect(invitationsOf(after)[0].state).toBe("joined");
+    expect(auditLog(after, now)[0]).toMatchObject({
+      what: "joined",
+      who: "Jonas Weber",
+    });
+  });
+
+  test("a new key belongs to who made it", () => {
+    const { state, invitation } = invite();
+    const before = join(state, invitation);
+    const { key } = createKey(
+      { name: "Mine", environment: "development", expiresAt: null },
+      [],
+    );
+    const after = settle(before, { ...before, keys: [key] });
+    expect(keeperOf(after, after.keys[0])).toBe("Jonas Weber");
+  });
+
+  test("the keys of someone who left wait until someone takes them", () => {
+    const [jonas] = peopleOf(sample).filter(
+      ({ name }) => name === "Jonas Weber",
+    );
+    expect(leavers(sample)).toEqual([]);
+    const gone = remove(sample, jonas);
+    expect(leavers(gone)).toEqual(["Jonas Weber"]);
+    const keys = workingKeysOf(gone, "Jonas Weber", now);
+    expect(keys.length).toBeGreaterThan(0);
+    const given = changeOrganization(gone, {
+      keepers: Object.fromEntries(keys.map(({ id }) => [id, "Dana Wells"])),
+    });
+    expect(leavers(given)).toEqual([]);
+    // Who made a key stays in the log.
+    expect(
+      auditLog(given, now).some(
+        ({ what, who }) => what === "key-created" && who === "Jonas Weber",
+      ),
+    ).toBe(true);
+  });
+
+  test("a role decides what someone can do", () => {
+    const names = (ability: Parameters<typeof whoMay>[1]) =>
+      whoMay(sample, ability).map(({ name }) => name);
+    expect(names("people")).toEqual(["Maya Chen", "Dana Wells"]);
+    expect(names("credits")).toEqual(["Maya Chen", "Dana Wells", "Mei Tanaka"]);
+    expect(names("organization")).toEqual(["Maya Chen"]);
+  });
+
+  test("the person here can leave, and the owner's account opens", () => {
+    const [jonas] = peopleOf(sample).filter(
+      ({ name }) => name === "Jonas Weber",
+    );
+    const asJonas = changeOrganization(sample, { viewer: jonas.email });
+    const after = remove(asJonas, jonas);
+    expect(organizationOf(after).events[0]).toMatchObject({
+      what: "left",
+      who: "Jonas Weber",
+    });
+    expect(viewerOf(after).name).toBe("Maya Chen");
+  });
+
+  test("no invitation goes to an address twice", () => {
+    let state = sample;
+    const seen = new Set(peopleOf(state).map(({ email }) => email));
+    seen.add("noor@northlight.example");
+    for (let index = 0; index < 8; index += 1) {
+      const guest = nextGuest(state);
+      expect(seen.has(guest.email)).toBe(false);
+      seen.add(guest.email);
+      state = changeOrganization(
+        state,
+        saveInvitation(state, {
+          ...guest,
+          id: String(index),
+          role: "viewer",
+          projects: null,
+          by: "Maya Chen",
+          sentAt: now,
+          state: "open",
+        }),
+      );
+    }
+  });
 });

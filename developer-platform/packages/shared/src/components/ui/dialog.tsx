@@ -47,7 +47,14 @@ export interface DialogStep extends VariantProps<typeof dialogVariants> {
   /** On phones, keeps the title and buttons in view while a long form
    * scrolls between them. */
   pinned?: boolean;
+  /** What a person agrees to by pressing the main button. It stays right above
+   * the buttons. Point the button at `DIALOG_TERMS`. */
+  terms?: string;
+  /** Keeps the dialog open while a payment goes through. */
+  locked?: boolean;
 }
+
+export const DIALOG_TERMS = "dialog-terms";
 
 interface Props extends DialogStep {
   open: boolean;
@@ -77,6 +84,8 @@ export function Dialog({
   returnTo,
   actions,
   children,
+  terms,
+  locked = false,
   status = "",
   offline = false,
 }: Props) {
@@ -120,7 +129,7 @@ export function Dialog({
     <Base.Root
       disablePointerDismissal={keepOpenOutside}
       onOpenChange={(next) => {
-        if (!next) onClose();
+        if (!(next || locked)) onClose();
       }}
       open={open}
     >
@@ -174,6 +183,7 @@ export function Dialog({
                 size === "small" && "sm:hidden",
               )}
               data-slot="button"
+              disabled={locked}
             >
               <X aria-hidden size={16} strokeWidth={1.5} />
             </Base.Close>
@@ -205,10 +215,22 @@ export function Dialog({
               {children}
             </div>
           )}
+          {terms && (
+            <p
+              className={cn(
+                "text-secondary text-text-secondary",
+                pinned &&
+                  "max-sm:-mx-4 max-sm:border-border-default max-sm:border-t max-sm:px-4 max-sm:pt-4 max-sm:pb-3",
+              )}
+              id={DIALOG_TERMS}
+            >
+              {terms}
+            </p>
+          )}
           <div
             className={cn(
               "flex flex-wrap justify-end gap-2",
-              pinned
+              pinned && !terms
                 ? "max-sm:-mx-4 max-sm:border-border-default max-sm:border-t max-sm:px-4 max-sm:pt-4 max-sm:*:flex-1"
                 : "max-sm:flex-col-reverse max-sm:flex-nowrap",
             )}

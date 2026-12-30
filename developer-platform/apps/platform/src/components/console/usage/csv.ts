@@ -88,10 +88,14 @@ export function usageCsv(
 }
 
 /** Saves a file that was made on this page. Nothing is sent. */
-export function download(name: string, content: string) {
-  const url = URL.createObjectURL(
+export const download = (name: string, content: string) =>
+  save(
+    name,
     new Blob([`\ufeff${content}\n`], { type: "text/csv;charset=utf-8" }),
   );
+
+export function save(name: string, file: Blob) {
+  const url = URL.createObjectURL(file);
   const link = Object.assign(document.createElement("a"), {
     href: url,
     download: name,
