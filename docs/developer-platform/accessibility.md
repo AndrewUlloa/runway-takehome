@@ -324,7 +324,7 @@ Round 7 notes that do not block: the footer button that shows "Device" should be
 
 Round 2 covers the finished screens. I viewed 135 of the 171 images: every phone and desktop screen in at least one theme, every tablet screen in one theme, both 320 px screens, the three focus and motion boards, and the state boards for sign-up, terms, ID checks, runs, failed runs, keys and credits. I did not open the boards for sharing, gifts, imports and reports. They belong to later flows, as do the compare, shared, gift and import screens, so those have no result yet.
 
-**Contrast passes in light and dark.** I sampled pixels in 21 screens. Text measures 5.12:1 or higher, and the lowest is the label on the dark blue Run button. Field borders are 3.63:1 or higher, the chosen side of "Original / Result" 3.66:1, the video track 3.68:1, focus rings 5.61:1, and error text 9.61:1. Disabled buttons also stay above 5:1.
+**Contrast passes in light and dark.** I sampled pixels in 31 of the images. Text measures 5.12:1 or higher, and the lowest is the label on the dark blue Run button. Field borders are 3.63:1 or higher, the chosen side of "Original / Result" 3.66:1, the video track 3.68:1, focus rings 5.61:1, and error text 9.61:1. Disabled buttons also stay above 5:1.
 
 | ID | Size | Status |
 | --- | --- | --- |
@@ -335,7 +335,7 @@ Round 2 covers the finished screens. I viewed 135 of the 171 images: every phone
 | PLY-E | All | **Open.** Pause and mute are drawn. Still needed: one line that says a result's text description starts as its prompt, for images and video |
 | PLY-F | All | **Open.** Focus and announcements are clear. Still needed: what is announced when a run is queued |
 | PLY-G | Phone | Fixed. Run opens the Result tab, focus stays on the button, and the bar does not cover the field with the keyboard open |
-| PLY-H | All | Fixed. Focus is drawn on fields, the upload button and a menu item. Tabs and buttons use the same ring |
+| PLY-H | All | Fixed. Focus is drawn on fields, the upload button and a menu item. Tabs and buttons use the same `--focus-ring` from the design system |
 | PLY-I | Phone | Fixed. The French and Japanese drafts fit at 390 px |
 | PLY-J | Tablet | **Open.** At 768 px, draw one dialog, a run in progress and the field errors. One dialog is enough if the others share its layout |
 | PLY-K | Phone | **Open.** At 390 px, draw one queued run and one failed run. They exist only as desktop cards |
