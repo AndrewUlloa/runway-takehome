@@ -5424,7 +5424,11 @@
       "ko": "만료",
       "fr": "Expiration",
       "pt-br": "Expiração"
-    }
+    },
+    "Use another model": {},
+    "Someone needs to accept the terms": {},
+    "Nobody has accepted Runway's Terms of Use yet, so requests don't run. Only an owner or admin can.": {},
+    "Ask an admin": {}
   },
   "nav": {
     "Animate a still": {
@@ -8297,7 +8301,8 @@
       "ko": "연결 해제",
       "fr": "Déconnecter",
       "pt-br": "Desconectar"
-    }
+    },
+    "See an ID check example": {}
   },
   "ask": {
     "Ask AI": {
@@ -26252,5 +26257,76 @@
     "Use one file": {},
     "{count} row.": {},
     "{count} rows.": {}
+  },
+  "id-check": {
+    "The model needs a check": {},
+    "No check is needed": {},
+    "The ID can't be verified": {},
+    "The check isn't finished": {},
+    "Verified on another device": {},
+    "ID checks aren't working": {},
+    "An example of what you'd see if a model had a rule about ID. No model in this demo has one, so the model and its rule are made up.": {},
+    "ID check example": {
+      "ja": "本人確認の例",
+      "ko": "신분증 확인 예시",
+      "fr": "Exemple de vérification d'identité",
+      "pt-br": "Exemplo de verificação de identidade"
+    },
+    "The example decides the answer, whatever place you choose.": {},
+    "Nothing is collected. There's no upload or camera, and the choices you make are forgotten when the example closes.": {},
+    "Run with Sample Model": {},
+    "The example ends here. With a real model, your run would start now.": {},
+    "Back to the playground": {},
+    "Use {model}": {},
+    "Where are you?": {},
+    "Some models have rules that depend on location. We use this only to check whether a rule applies.": {},
+    "Choose a state to continue.": {},
+    "Country or region": {},
+    "State": {},
+    "Choose a state": {},
+    "You're ready to run": {},
+    "No ID or age check applies to this model in your location. We'll ask again only if that changes.": {},
+    "This model requires ID verification": {},
+    "The company that provides this model requires the check in your location. If you skip it, only this model stays off.": {},
+    "Verify my ID": {},
+    "It takes about two minutes. A verification company checks your ID. Runway keeps only the result, the date and the rule, never the image or ID number.": {},
+    "Which ID will you use?": {},
+    "Choose an ID to continue.": {},
+    "Driver's license": {},
+    "Passport": {},
+    "Other government ID": {},
+    "For example, a state ID or residence card": {},
+    "Can we compare your face to your ID?": {},
+    "{company} would scan your face from a selfie and compare it with your ID photo. The scan is used only for this check.": {},
+    "Check the box to continue, or verify without a selfie.": {},
+    "Verify without a selfie": {},
+    "A real check would link to the face data policy here, to read before you decide.": {},
+    "I consent to {company} scanning my face to check my ID, and storing the scan for up to {count} days after the check.": {},
+    "Finish in the other tab": {},
+    "The verification page would open in a new tab. This page updates when you're done, and your draft is saved.": {},
+    "Continue the example": {},
+    "This example opens no tab. Continue here to see the answer.": {},
+    "Your ID is verified": {},
+    "Checked on {date}. You can see or delete this record in your account settings. If you delete it, you'll need a new check to use this model.": {},
+    "We couldn't verify your ID": {},
+    "The photo was too blurry to read. Try again in good light, or use another ID. You have {count} tries left today.": {},
+    "Get help": {},
+    "Finish the check to use this model": {},
+    "You haven't completed the ID check yet. You can finish it now, or use any other model without one. Your draft is saved.": {},
+    "Finish the check": {},
+    "This model isn't offered where you are": {},
+    "An ID check can't change this. Your prompt also works with {model}, and your draft is saved.": {},
+    "Change location": {},
+    "You're already verified": {},
+    "You finished the check on another device on {date}. It works for your whole account, so there's nothing more to do.": {},
+    "ID checks aren't working right now": {},
+    "Nothing was sent, and you weren't charged. Try again later, or use a model that doesn't need a check.": {},
+    "What you would see if a model had a rule about ID.": {
+      "ja": "モデルに本人確認のルールがある場合に表示される画面の例です。",
+      "ko": "모델에 신분증 확인 규칙이 있을 때 표시되는 화면의 예시입니다.",
+      "fr": "Ce que vous verriez si un modèle exigeait une vérification d'identité.",
+      "pt-br": "O que você veria se um modelo exigisse verificação de identidade."
+    },
+    "The model isn't offered here": {}
   }
 }

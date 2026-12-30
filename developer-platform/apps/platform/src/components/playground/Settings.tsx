@@ -193,7 +193,12 @@ export function Settings({
         value={request.seed ?? ""}
       />
       <Field
-        hint={t("Only in this demo. It sets how your next run ends.")}
+        hint={
+          <>
+            {t("Only in this demo. It sets how your next run ends.")}{" "}
+            <a href={to(ROUTES.idCheck)}>{t("See an ID check example")}</a>
+          </>
+        }
         id="outcome"
         label={t("Demo outcome")}
       >

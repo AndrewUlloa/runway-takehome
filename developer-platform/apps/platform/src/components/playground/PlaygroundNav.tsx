@@ -53,14 +53,21 @@ const GROUPS: { label: string; items: Item[] }[] = [
 ];
 
 /** Pages with their own item. The import page belongs to Create. */
-/** Gifts has no item of its own, so nothing is marked there. */
-export type Section = "compare" | "history" | "shared" | "import" | "gifts";
+/** Gifts and the ID check have no item, so nothing is marked there. */
+export type Section =
+  | "compare"
+  | "history"
+  | "shared"
+  | "import"
+  | "gifts"
+  | "id-check";
 const SECTION_ROUTES: Record<Section, string | null> = {
   compare: ROUTES.compare,
   history: ROUTES.history,
   shared: ROUTES.shared,
   import: ROUTES.playground,
   gifts: null,
+  "id-check": null,
 };
 
 const RECENT = 5;

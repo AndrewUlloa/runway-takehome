@@ -156,6 +156,7 @@ describe("Markdown", () => {
     for (const path of [
       "/playground/shared",
       "/playground/gifts",
+      "/playground/id-check",
       "/share/k7p2m",
       "/share/r4d8w",
       "/fr/gift/k3f9a",
@@ -854,6 +855,13 @@ describe("translated pages", () => {
         "playground",
         "gifts",
         "gift",
+      ],
+      "apps/platform/src/components/playground/IdCheck.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "console",
+        "id-check",
       ],
       "apps/platform/src/components/playground/Gifts.tsx": [
         "shared",

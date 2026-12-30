@@ -58,6 +58,7 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/share/r4d8w` | A sample shared comparison of two models |
 | `/gift/k3f9a` | A sample gift of 500 credits |
 | `/playground/gifts` | Gifts you've sent. Choose Gift credits to make one from bought credits |
+| `/playground/id-check` | An example of an ID check. No model here needs one, and nothing is collected. Pick other answers there, or add `?example=` with `none`, `failed`, `unfinished`, `unavailable`, `verified` or `down` |
 | `/components` | Shared components, for review |
 | `/api` and `/api/image-to-video` | The API reference: a front page and one page for each of the 74 operations, in English |
 | `/docs-analytics` | Which pages work, the links in and out of each page, and searches. For the docs team, so the menu and page lists leave it out. Visits, copies, votes and searches are made up, and nothing tracks a reader. The pages and links are real. Anyone with the address can open it, so a real site would need a sign-in |

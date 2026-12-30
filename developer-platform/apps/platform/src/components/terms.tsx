@@ -1,8 +1,11 @@
+import { ROUTES } from "@repo/shared/content/links";
 import { richParts } from "@repo/shared/content/rich";
 import { type Text, useText } from "@repo/shared/content/text";
-import { TERMS_VERSION } from "@repo/shared/sim/store";
+import { canAnswer } from "@repo/shared/sim/approvals";
+import { isTeam, viewerOf } from "@repo/shared/sim/organization";
+import { type DemoState, TERMS_VERSION } from "@repo/shared/sim/store";
 import { updateDemo } from "@repo/shared/sim/use-demo";
-import { Button } from "@repo/shared/ui/button";
+import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Checkbox } from "@repo/shared/ui/checkbox";
 import type { DialogStep } from "@repo/shared/ui/dialog";
 import { Hint } from "@repo/shared/ui/field";
@@ -78,6 +81,35 @@ interface Options {
   onAgree: () => void;
   onDecline: () => void;
 }
+
+/** In an organization, only an owner or admin can accept the terms. */
+export const mayAccept = (state: DemoState) =>
+  !isTeam(state) || canAnswer(viewerOf(state), { kind: "terms" });
+
+/** What everyone else sees instead of the terms. */
+export const askAdminStep = ({
+  text: { t, to },
+  onDecline,
+}: Pick<Options, "text" | "onDecline">): DialogStep => ({
+  title: t("Someone needs to accept the terms"),
+  description: t(
+    "Nobody has accepted Runway's Terms of Use yet, so requests don't run. Only an owner or admin can.",
+  ),
+  actions: (
+    <>
+      <Button onClick={onDecline} size="lg" variant="secondary">
+        {t("Not now")}
+      </Button>
+      <ButtonLink
+        href={`${to(ROUTES.approvals)}?ask=terms`}
+        size="lg"
+        variant="primary"
+      >
+        {t("Ask an admin")}
+      </ButtonLink>
+    </>
+  ),
+});
 
 /** Asked once per version, before the first run, key or purchase. */
 export const termsStep = ({
