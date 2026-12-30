@@ -1,6 +1,6 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 03:04 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 03:09 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
@@ -24,7 +24,7 @@ Rules for going live:
 | 1. Console, first release | Build remaining console pages | Nothing. All designs pass all three reviews | Every page is live and translated, with Log out |
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | Nothing. The docs drawings are finished. All nine flows, DOC-1 to DOC-9, pass accessibility at every size. The second visual review is open | Every page is live, and 79 guides and other docs pages are in all five languages. The 91 model pages and the API reference are in English only |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
-| 4. Playground, other pages | Build the working playground | Two accessibility findings in PR 77, before it merges: some new text on the Shared list is English that isn't marked on translated pages (BLD-AI), and choosing an example on the decision pages loses the keyboard position (BLD-AJ) | Every page is live. The ID check, and what gifts and reports say while they are sent (PR 68), go out in the next publish. Decisions on taken-down pages, appeals, counter-notices and links from people who left (PR 77, open) pass the flow review at `e46a991`, with three minor findings (D14 to D16). Its new text is in English in every language, the state for no answer after 30 seconds isn't built, and a lawyer has to approve the counter-notice wording |
+| 4. Playground, other pages | Build the working playground | Two accessibility findings to recheck in PR 77, which has merged: some new text on the Shared list is English that isn't marked on translated pages (BLD-AI), and choosing an example on the decision pages loses the keyboard position (BLD-AJ) | Every page is live. The ID check, and what gifts and reports say while they are sent (PR 68), go out in the next publish. Decisions on taken-down pages, appeals, counter-notices and links from people who left (PR 77, merged, in the next publish) pass the flow review, and its three minor findings are fixed at `bdc51a3`. Its new text is being translated in PR 82, the state for no answer after 30 seconds isn't built, and a lawyer has to approve the counter-notice wording |
 | 5. Console, later pages | Build billing, limits and key pages; Build team and organization pages; Build remaining console pages | Nothing. Changed terms, email settings, exports and the team overview (ACC-4, ACC-7, USE-5, USE-4) wait for the visual review | Everything is built. Most of it is live in all five languages. Key expiry, rotation and caps (PR 69), changed terms, email settings and exports (PR 66) and the new team overview (PR 73) go out in the next publish |
 | 6. Enterprise | Build team and organization pages; Build remaining console pages | Nothing. All five flows pass all three reviews | Security, contracts, overdue invoices and company login are live. The setup checklist (PR 67) goes out in the next publish |
 
@@ -64,7 +64,7 @@ The templates are reviewed, not each page. All docs templates share these result
 | --- | --- | --- |
 | Docs home, guide, concept, recipe, reference, policy | DOC-1 | Pass, in PR 31. S15 and S27, the last minor points, are corrected in PR 38, to be checked |
 | Model list and model page | DOC-3 | Pass |
-| Copy for LLMs, search, feedback | DOC-2, DOC-6, DOC-7 | Pass |
+| Copy for LLMs, search, feedback | DOC-2, DOC-6, DOC-7 | Pass as designs. The page feedback form (DOC-7) isn't built: the site only has Yes and No. Add Ask AI to docs has been asked to build it |
 
 The Quickstart and these 20 pages went live first:
 
