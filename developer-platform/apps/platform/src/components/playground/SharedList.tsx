@@ -236,18 +236,17 @@ function Links({
           { value: "off", label: t("Off") },
           { value: "review", label: t("Under review") },
         ]}
+        found={
+          found.length === 0
+            ? t("No links")
+            : count(found.length, "{count} link", "{count} links")
+        }
         onFilter={setFilter}
         onSearch={setSearch}
         placeholder={t("Search links")}
         search={search}
         searchRef={field}
       />
-      <p className="visually-hidden" role="status">
-        {(query || filter !== "all") &&
-          (found.length === 0
-            ? none
-            : count(found.length, "{count} link", "{count} links"))}
-      </p>
       {found.length === 0 ? (
         <ListMessage
           actions={

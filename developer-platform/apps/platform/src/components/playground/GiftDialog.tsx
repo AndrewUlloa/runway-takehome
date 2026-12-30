@@ -21,8 +21,10 @@ import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
 import { Field, Input } from "@repo/shared/ui/field";
 import { useState } from "react";
+import { flushSync } from "react-dom";
 import { giftPath } from "./gifts";
-import { Facts, LinkField } from "./ShareFields";
+import { useRequest } from "./hooks";
+import { Facts, LinkField, Outcome } from "./ShareFields";
 
 const MAX_NOTE = 120;
 type Step = "form" | "ready" | "ask" | "back" | "claimed";
@@ -47,6 +49,9 @@ export function GiftDialog({ code, onClose, returnTo }: Props) {
   const [outcome, setOutcome] = useState<GiftOutcome>("waits");
   const [checked, setChecked] = useState(false);
   const [uncopied, setUncopied] = useState(false);
+  // Closing cancels a new gift, but it can't stop one from being taken back.
+  const making = useRequest();
+  const taking = useRequest(true);
   if (!state) return null;
 
   const most = giftable(state);
@@ -73,32 +78,42 @@ export function GiftDialog({ code, onClose, returnTo }: Props) {
       document.getElementById("gift-credits")?.focus();
       return;
     }
-    const sent: SentGift = {
-      code: crypto.randomUUID().slice(0, 8),
-      credits: amount,
-      note: note.trim(),
-      createdAt: Date.now(),
-      outcome,
-      takenBackAt: null,
-    };
-    updateDemo((current) => ({
-      ...current,
-      sentGifts: [sent, ...current.sentGifts],
-    }));
-    setMade(sent.code);
-    setStep("ready");
+    making.send(() => {
+      const sent: SentGift = {
+        code: crypto.randomUUID().slice(0, 8),
+        credits: amount,
+        note: note.trim(),
+        createdAt: Date.now(),
+        outcome,
+        takenBackAt: null,
+      };
+      updateDemo((current) => ({
+        ...current,
+        sentGifts: [sent, ...current.sentGifts],
+      }));
+      setMade(sent.code);
+      setStep("ready");
+    });
   };
 
   const takeBack = () => {
     if (!gift) return;
-    const next = { ...gift, takenBackAt: Date.now() };
-    updateDemo((current) => ({
-      ...current,
-      sentGifts: current.sentGifts.map((item) =>
-        item.code === gift.code ? next : item,
-      ),
-    }));
-    setStep(giftStatus(next) === "claimed" ? "claimed" : "back");
+    taking.send(() => {
+      const next = { ...gift, takenBackAt: Date.now() };
+      updateDemo((current) => ({
+        ...current,
+        sentGifts: current.sentGifts.map((item) =>
+          item.code === gift.code ? next : item,
+        ),
+      }));
+      setStep(giftStatus(next) === "claimed" ? "claimed" : "back");
+    });
+  };
+
+  const close = () => {
+    // The list has to change first, so focus doesn't go to a menu that's gone.
+    if (taking.working) flushSync(taking.leave);
+    onClose();
   };
 
   const again = () => {
@@ -111,7 +126,7 @@ export function GiftDialog({ code, onClose, returnTo }: Props) {
   };
 
   const done = (
-    <Button data-autofocus onClick={onClose} size="lg" variant="primary">
+    <Button onClick={onClose} size="lg" variant="primary">
       {t("Done")}
     </Button>
   );
@@ -149,63 +164,92 @@ export function GiftDialog({ code, onClose, returnTo }: Props) {
   const steps: Record<Step, () => DialogStep> = {
     form: () => ({
       title: t("Gift credits"),
+      note: (
+        <Outcome
+          failed={
+            making.failed &&
+            t(
+              "We couldn't create the gift. Your {credits} are still in your balance.",
+              { credits: credits(amount ?? 0) },
+            )
+          }
+          working={making.working && t("Creating link")}
+        />
+      ),
+      description:
+        making.working &&
+        t("If you cancel now, your {credits} stay in your balance.", {
+          credits: credits(amount ?? 0),
+        }),
       pinned: true,
       actions: (
         <>
           <Button onClick={onClose} size="lg" variant="secondary">
             {t("Cancel")}
           </Button>
-          <Button onClick={create} size="lg" variant="primary">
-            {t("Create gift link")}
+          <Button
+            blocked={making.working}
+            onClick={create}
+            size="lg"
+            variant="primary"
+          >
+            {making.working
+              ? t("Creating link")
+              : making.failed
+                ? t("Try again")
+                : t("Create gift link")}
           </Button>
         </>
       ),
       children: (
         <>
-          <Input
-            aria-describedby={error ? "gift-credits-hint" : "gift-worth"}
-            data-autofocus
-            error={error}
-            id="gift-credits"
-            inputMode="numeric"
-            label={t("Credits")}
-            maxLength={7}
-            onChange={(event) => setTyped(event.target.value)}
-            suffix={amount === null ? undefined : dollars(amount / 100)}
-            value={typed}
-          />
-          <p className="visually-hidden" id="gift-worth">
-            {amount !== null &&
-              t("Worth {amount}", { amount: dollars(amount / 100) })}
-          </p>
-          <Input
-            id="gift-note"
-            label={t("Note (optional)")}
-            maxLength={MAX_NOTE}
-            onChange={(event) => setNote(event.target.value)}
-            value={note}
-          />
-          <Field
-            hint={t("Only in this demo. It sets what happens to your gift.")}
-            id="gift-outcome"
-            label={t("Demo outcome")}
-          >
-            <OptionSelect
-              aria-describedby="gift-outcome-hint"
-              id="gift-outcome"
-              onChange={(value) => setOutcome(value as GiftOutcome)}
-              options={[
-                { value: "waits", label: t("Nobody claims it yet") },
-                { value: "claimed", label: t("Someone claims it") },
-                {
-                  value: "raced",
-                  label: t("Someone claims it before you take it back"),
-                },
-              ]}
-              value={outcome}
-              variant="field"
+          <div className="grid gap-4" inert={making.working}>
+            <Input
+              aria-describedby={error ? "gift-credits-hint" : "gift-worth"}
+              data-autofocus
+              error={error}
+              id="gift-credits"
+              inputMode="numeric"
+              label={t("Credits")}
+              maxLength={7}
+              onChange={(event) => setTyped(event.target.value)}
+              suffix={amount === null ? undefined : dollars(amount / 100)}
+              value={typed}
             />
-          </Field>
+            <p className="visually-hidden" id="gift-worth">
+              {amount !== null &&
+                t("Worth {amount}", { amount: dollars(amount / 100) })}
+            </p>
+            <Input
+              id="gift-note"
+              label={t("Note (optional)")}
+              maxLength={MAX_NOTE}
+              onChange={(event) => setNote(event.target.value)}
+              value={note}
+            />
+            <Field
+              hint={t("Only in this demo. It sets what happens to your gift.")}
+              id="gift-outcome"
+              label={t("Demo outcome")}
+            >
+              <OptionSelect
+                aria-describedby="gift-outcome-hint"
+                id="gift-outcome"
+                onChange={(value) => setOutcome(value as GiftOutcome)}
+                options={[
+                  { value: "waits", label: t("Nobody claims it yet") },
+                  { value: "claimed", label: t("Someone claims it") },
+                  {
+                    value: "raced",
+                    label: t("Someone claims it before you take it back"),
+                  },
+                ]}
+                value={outcome}
+                variant="field"
+              />
+            </Field>
+          </div>
+
           <div className="grid gap-2 text-secondary text-text-secondary">
             <p>
               {t(
@@ -287,27 +331,52 @@ export function GiftDialog({ code, onClose, returnTo }: Props) {
     }),
     ask: () => ({
       title: t("Take back this gift?"),
-      description: t(
-        "Its link stops working right away, and all {credits} return to your balance. You can't turn the link back on, but you can make a new gift.",
-        { credits: size },
+      note: (
+        <Outcome
+          failed={
+            taking.failed &&
+            t(
+              "We couldn't take the gift back. Its link still works, and the gift still holds the {credits}.",
+              { credits: size },
+            )
+          }
+          working={taking.working && t("Taking back gift")}
+        />
       ),
+      description: taking.working
+        ? t("You can close this. We'll keep going, and Gifts shows the result.")
+        : t(
+            "Its link stops working right away, and all {credits} return to your balance. You can't turn the link back on, but you can make a new gift.",
+            { credits: size },
+          ),
       actions: (
         <>
-          <Button onClick={onClose} size="lg" variant="secondary">
-            {t("Keep gift")}
+          <Button onClick={close} size="lg" variant="secondary">
+            {taking.working ? t("Close") : t("Keep gift")}
           </Button>
-          <Button onClick={takeBack} size="lg" variant="danger">
-            {t("Take back gift")}
+          <Button
+            blocked={taking.working}
+            onClick={takeBack}
+            size="lg"
+            variant="danger"
+          >
+            {taking.working
+              ? t("Taking back gift")
+              : taking.failed
+                ? t("Try again")
+                : t("Take back gift")}
           </Button>
         </>
       ),
       children: gift && (
-        <Facts
-          rows={[
-            [t("Gift"), size],
-            [t("Claim by"), day(claimBy(gift), true)],
-          ]}
-        />
+        <>
+          <Facts
+            rows={[
+              [t("Gift"), size],
+              [t("Claim by"), day(claimBy(gift), true)],
+            ]}
+          />
+        </>
       ),
     }),
     back: () => ({
@@ -344,5 +413,5 @@ export function GiftDialog({ code, onClose, returnTo }: Props) {
 
   const screen =
     step === "form" && most < MIN_GIFT_CREDITS ? buy : steps[step]();
-  return <Dialog {...screen} onClose={onClose} open returnTo={returnTo} />;
+  return <Dialog {...screen} onClose={close} open returnTo={returnTo} />;
 }

@@ -6,20 +6,26 @@ import { RadioGroup } from "@base-ui/react/radio-group";
 interface Props<Value extends string> {
   /** Names the group. Give the id of a visible heading. */
   labelledBy: string;
+  /** Points to an error. */
+  describedBy?: string;
   options: readonly { value: Value; label: string; hint: string }[];
-  value: Value;
+  /** Nothing is chosen while this is null. */
+  value: Value | null;
   onChange: (value: Value) => void;
 }
 
 /** One choice, where each option needs a line of explanation. */
 export function RadioCards<Value extends string>({
   labelledBy,
+  describedBy,
   options,
   value,
   onChange,
 }: Props<Value>) {
   return (
     <RadioGroup
+      aria-describedby={describedBy}
+      aria-invalid={describedBy ? true : undefined}
       aria-labelledby={labelledBy}
       className="grid gap-2"
       onValueChange={(next) => onChange(next as Value)}

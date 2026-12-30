@@ -3820,6 +3820,12 @@
       "fr": "Connexion…",
       "pt-br": "Entrando…"
     },
+    "Developer": {
+      "ja": "開発者",
+      "ko": "개발자",
+      "fr": "Développeur",
+      "pt-br": "Desenvolvedor"
+    },
     "Your email": {
       "ja": "メールアドレス",
       "ko": "이메일",
@@ -3991,6 +3997,30 @@
       "fr": "Votre numéro de dossier est {number}.",
       "pt-br": "O número do seu atendimento é {number}."
     },
+    "Owner": {
+      "ja": "オーナー",
+      "ko": "소유자",
+      "fr": "Propriétaire",
+      "pt-br": "Proprietário"
+    },
+    "Admin": {
+      "ja": "管理者",
+      "ko": "관리자",
+      "fr": "Administrateur",
+      "pt-br": "Administrador"
+    },
+    "Billing admin": {
+      "ja": "請求管理者",
+      "ko": "결제 관리자",
+      "fr": "Administrateur de facturation",
+      "pt-br": "Administrador de cobrança"
+    },
+    "Viewer": {
+      "ja": "閲覧者",
+      "ko": "뷰어",
+      "fr": "Lecteur",
+      "pt-br": "Leitor"
+    },
     "Created": {
       "ja": "作成",
       "ko": "생성",
@@ -4052,7 +4082,6 @@
     "See usage and requests": {},
     "Choose at least one.": {},
     "Failing": {},
-    "Open Requests": {},
     "This is a fixed example, so you can't edit it.": {},
     "Send again": {},
     "Result": {
@@ -4061,36 +4090,16 @@
       "fr": "Résultat",
       "pt-br": "Resultado"
     },
-    "Owner": {
-      "ja": "オーナー",
-      "ko": "소유자",
-      "fr": "Propriétaire",
-      "pt-br": "Proprietário"
-    },
-    "Admin": {
-      "ja": "管理者",
-      "ko": "관리자",
-      "fr": "Administrateur",
-      "pt-br": "Administrador"
-    },
-    "Developer": {
-      "ja": "開発者",
-      "ko": "개발자",
-      "fr": "Développeur",
-      "pt-br": "Desenvolvedor"
-    },
-    "Billing admin": {
-      "ja": "請求管理者",
-      "ko": "결제 관리자",
-      "fr": "Administrateur de facturation",
-      "pt-br": "Administrador de cobrança"
-    },
-    "Viewer": {
-      "ja": "閲覧者",
-      "ko": "뷰어",
-      "fr": "Lecteur",
-      "pt-br": "Leitor"
-    }
+    "Creating link": {},
+    "Open Requests": {},
+    "Ask for another role": {},
+    "Purchased credits": {},
+    "Members": {},
+    "Canceling…": {},
+    "Your answer wasn't sent": {},
+    "You can ask again at any time.": {},
+    "Your request wasn't sent": {},
+    "Withdraw your request?": {}
   },
   "nav": {
     "Animate a still": {
@@ -5022,8 +5031,7 @@
     "Keys that belong to {name}": {},
     "Show every key": {},
     "No keys here belong to {name}.": {},
-    "Belongs to": {},
-    "Ask for another role": {}
+    "Belongs to": {}
   },
   "playground": {
     "A sample address, filled in for you. You can't type your own in this demo.": {
@@ -6722,7 +6730,6 @@
     "You can reopen it until {date}": {},
     "After that, stored files are deleted and trial credits end. Contact support about purchased credits.": {},
     "What stays on record": {},
-    "Purchased credits": {},
     "Credits from gifts": {},
     "Trial credits": {},
     "{credits}, until {date}": {},
@@ -6742,7 +6749,6 @@
     "Nothing was lost.": {},
     "Stay off. Create new ones for your apps": {},
     "Stays off until you turn it on": {},
-    "Members": {},
     "{count} gift you sent": {},
     "{count} gifts you sent": {},
     "{count}, turned off": {},
@@ -6773,7 +6779,6 @@
       "fr": "Aucune requête pour l’instant",
       "pt-br": "Nenhuma requisição ainda"
     },
-    "Open Requests": {},
     "Requests are waiting": {},
     "See options": {},
     "Send a request with one of your keys.": {
@@ -10084,14 +10089,30 @@
     "prices and run times": {},
     "Description for screen readers (optional)": {},
     "Check the rights box to create the link.": {},
-    "Creating link": {},
     "If you cancel now, we don't make the page public.": {},
     "We couldn't create the link. Nothing is public.": {},
     "A comparison needs two or more results. Choose another, or [share {model} by itself].": {},
     "AI-generated videos": {},
     "AI-generated video": {},
     "AI-generated image": {},
-    "Video {number} of {total}, {model}": {}
+    "Video {number} of {total}, {model}": {},
+    "Sending report": {},
+    "We couldn't send your report, so the page isn't hidden yet.": {},
+    "We couldn't send your report. The page is still up.": {},
+    "If you leave now, we may still get your report and hide the page.": {},
+    "If you leave now, we may still get your report.": {},
+    "Sending request": {},
+    "We couldn't send your request, so the page isn't hidden yet.": {},
+    "If you leave now, we may still get your request and hide the page.": {},
+    "Sending claim": {},
+    "We couldn't send your claim. The page is still up.": {},
+    "If you leave now, we may still get your claim.": {},
+    "Choose a reason.": {},
+    "If a child is in danger, contact your local emergency services.": {},
+    "The page is hidden": {},
+    "We need one more thing to finish your request. Check the box below, then send it again.": {},
+    "We couldn't send your request. The page is still hidden.": {},
+    "If you leave now, we may still get your request.": {}
   },
   "import": {
     "Connect your Runway app account": {
@@ -10351,7 +10372,10 @@
     "You sent this gift": {},
     "You can't claim your own gift. Send the link to someone else, or take the credits back.": {},
     "It may be claimed already, canceled or past its date. New accounts still get {count} trial credits.": {},
-    "You'll agree to the [Terms of Use] first. {name} can take the gift back until you claim it. After that, these credits never expire.": {}
+    "You'll agree to the [Terms of Use] first. {name} can take the gift back until you claim it. After that, these credits never expire.": {},
+    "If you leave this page, we'll keep going. Your balance shows the result.": {},
+    "We couldn't claim the gift. The {credits} are still waiting for you.": {},
+    "Claiming gift": {}
   },
   "lists": {
     "Sign up to save your runs": {
@@ -10557,7 +10581,8 @@
       "ko": "실행은 계정에 저장됩니다. 시작 예시는 계정 없이도 열 수 있습니다.",
       "fr": "Nous les enregistrons dans votre compte. Vous pouvez ouvrir les points de départ sans compte.",
       "pt-br": "Nós as salvamos na sua conta. Você pode abrir os pontos de partida sem ter uma."
-    }
+    },
+    "{filter}, {found}": {}
   },
   "routers": {
     "Use it in your code": {
@@ -14327,7 +14352,6 @@
     }
   },
   "status": {
-    "Canceling…": {},
     "Cancel tasks": {},
     "They were sent by {key} and haven't started.": {},
     "Your app will see them as canceled.": {},
@@ -14706,7 +14730,6 @@
     "We have turned uploads off and now check each one before it reaches the API.": {},
     "Send appeal": {},
     "We'll email {email} when there's a decision.": {},
-    "Your answer wasn't sent": {},
     "How does your app check what people submit before it calls the API?": {},
     "Each upload goes through our own moderation first.": {},
     "Anything it flags waits for a person on our team.": {},
@@ -14952,7 +14975,6 @@
     "{count} key you manage": {},
     "{count} keys you manage": {},
     "Loading members": {},
-    "Members": {},
     "We couldn't load your members": {},
     "Nobody's access has changed.": {},
     "You're the only person here": {},
@@ -15125,7 +15147,6 @@
     "{name} sees your message with the answer.": {},
     "Declining…": {},
     "Decline request": {},
-    "Your answer wasn't sent": {},
     "Say what they can do instead.": {},
     "Accept the terms for {organization}": {},
     "Before your first purchase": {
@@ -15180,7 +15201,6 @@
     "{organization} has {credits}.": {},
     "We won't tell you about it": {},
     "Your request was withdrawn": {},
-    "You can ask again at any time.": {},
     "We'll tell you too": {},
     "{people} got your request. It ends on {date}.": {},
     "No email is sent in this demo, so answer it as one of them.": {},
@@ -15221,7 +15241,6 @@
     "Ask for at least {credits}, the smallest amount to buy.": {},
     "Ask for {credits} or fewer.": {},
     "Credits are sold in hundreds, such as {count}.": {},
-    "Your request wasn't sent": {},
     "Everything you wrote is still here.": {},
     "Message (optional)": {},
     "Your role is {role}, so someone else needs to buy them.": {},
@@ -15232,13 +15251,11 @@
     "Tell me too": {},
     "The answer comes to you as well.": {},
     "Tell me too sends you the answer, and shows that you need the credits as well.": {},
-    "Ask for another role": {},
     "You're a member with the {role} role. An owner or admin can change it.": {},
     "Role you need": {},
     "{people} get your request. It ends after 7 days.": {},
     "Someone needs to accept the terms": {},
     "Nobody has accepted Runway's Terms of Use yet, so requests don't run. Only an owner or admin can.": {},
-    "Withdraw your request?": {},
     "Nobody can answer it anymore. You can ask again at any time.": {},
     "Your request wasn't withdrawn": {},
     "They can still answer it.": {},
@@ -15313,7 +15330,6 @@
     "If they don't answer by {date}, the request ends.": {},
     "Cancel this request?": {},
     "{name} can no longer accept it. You stay the owner.": {},
-    "Canceling…": {},
     "Cancel request": {},
     "The request wasn't canceled": {},
     "They can still accept it.": {},
@@ -15699,12 +15715,19 @@
     "Your {credits} are back": {},
     "The gift link no longer works. Anyone who opens it sees that the gift isn't available.": {},
     "Create another gift": {},
-    "Purchased credits": {},
     "Someone just claimed this gift": {},
     "They claimed it before you took it back, so the credits are in their balance now.": {},
     "Pending": {},
     "If the payment behind a gift is refunded or disputed, we cancel the gift. If someone has claimed it, we take the credits from your purchased credits.": {},
-    "See gifts you've sent": {}
+    "See gifts you've sent": {},
+    "If you cancel now, your {credits} stay in your balance.": {},
+    "We couldn't create the gift. Your {credits} are still in your balance.": {},
+    "You can close this. We'll keep going, and Gifts shows the result.": {},
+    "Taking back gift": {},
+    "We couldn't take the gift back. Its link still works, and the gift still holds the {credits}.": {},
+    "More actions for {credits} gift, {date}": {},
+    "{count} gift": {},
+    "{count} gifts": {}
   },
   "limits": {
     "A cap is the most credits this key can use in a calendar month.": {},
@@ -15812,7 +15835,6 @@
     "When it reaches the cap, new requests with this key fail with a 402 error.": {},
     "With {cap}, requests work again right away.": {},
     "Withdraw request": {},
-    "Withdraw your request?": {},
     "Without a cap, this key can use all your credits.": {},
     "Without a cap, this project can use all your credits.": {},
     "You already have a request in review": {},
@@ -15820,7 +15842,6 @@
     "You asked for {count} {model} requests a day.": {},
     "You asked to buy {amount} in 30 days.": {},
     "You asked to run {count} {model} requests at once.": {},
-    "You can ask again at any time.": {},
     "You can buy up to {amount} now.": {},
     "You can buy {amount} more on {date}.": {},
     "You can now send {count} Muse Image requests a day": {},
@@ -15840,7 +15861,6 @@
     "Your limits stay as they are.": {},
     "Your request": {},
     "Your request is still in review": {},
-    "Your request wasn't sent": {},
     "Your tier": {},
     "Your tier sets how much you can buy.": {},
     "Your {credits} still work.": {},

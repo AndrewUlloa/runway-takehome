@@ -84,29 +84,44 @@ export function ListMessage({
   );
 }
 
+interface FilterProps<Value extends string> {
+  filters: readonly { value: Value; label: string }[];
+  filter: Value;
+  onFilter: (value: Value) => void;
+  /** What the list shows now, such as "2 gifts". Read out when it changes. */
+  found: string;
+}
+
 export function Filters<Value extends string>({
   filters,
   filter,
   onFilter,
-}: {
-  filters: readonly { value: Value; label: string }[];
-  filter: Value;
-  onFilter: (value: Value) => void;
-}) {
+  found,
+  searching = false,
+}: FilterProps<Value> & { searching?: boolean }) {
   const { t } = useText();
+  const [used, setUsed] = useState(false);
+  const chosen = filters.find(({ value }) => value === filter)?.label ?? "";
   return (
     <fieldset className="flex min-w-0 flex-wrap gap-1">
       <legend className="visually-hidden">{t("Show")}</legend>
       {filters.map(({ value, label }) => (
         <Button
           aria-pressed={value === filter}
-          className="font-normal! text-text-secondary aria-pressed:font-medium! aria-pressed:text-text-primary max-lg:min-h-10"
+          className="font-normal! text-text-secondary aria-pressed:border-control-border-accessible aria-pressed:font-medium! aria-pressed:text-text-primary max-lg:min-h-10"
           key={value}
-          onClick={() => onFilter(value)}
+          onClick={() => {
+            setUsed(true);
+            onFilter(value);
+          }}
         >
           {label}
         </Button>
       ))}
+      <p className="visually-hidden" role="status">
+        {(used || searching) &&
+          t("{filter}, {found}", { filter: chosen, found })}
+      </p>
     </fieldset>
   );
 }
@@ -115,14 +130,12 @@ export function ListTools<Value extends string>({
   filters,
   filter,
   onFilter,
+  found,
   search,
   onSearch,
   placeholder,
   searchRef,
-}: {
-  filters: readonly { value: Value; label: string }[];
-  filter: Value;
-  onFilter: (value: Value) => void;
+}: FilterProps<Value> & {
   search: string;
   onSearch: (value: string) => void;
   placeholder: string;
@@ -130,7 +143,13 @@ export function ListTools<Value extends string>({
 }) {
   return (
     <div className="flex items-center justify-between gap-x-6 gap-y-3 max-md:flex-col-reverse max-md:items-stretch">
-      <Filters filter={filter} filters={filters} onFilter={onFilter} />
+      <Filters
+        filter={filter}
+        filters={filters}
+        found={found}
+        onFilter={onFilter}
+        searching={search.trim() !== ""}
+      />
       <div className="search-field max-w-60 flex-none max-md:max-w-none md:[&>input]:h-10">
         <Search aria-hidden size={16} strokeWidth={1.5} />
         <input
@@ -262,7 +281,7 @@ export function CopyItem({
   };
   return (
     <DropdownMenuItem closeOnClick={false} onClick={copy}>
-      <span aria-live="polite">
+      <span aria-live="polite" className="[&>.copy-state]:gap-2">
         <CopyState state={state}>
           {
             { idle: children, copied: t("Copied"), failed: t("Couldn't copy") }[
