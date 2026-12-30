@@ -10,9 +10,11 @@ import { useQuery } from "../use-query";
  * filters. */
 export const HeaderEnvironment = localized(function HeaderEnvironment() {
   const page = useSelectedLayoutSegment();
-  // One open request has nothing to filter.
-  const request = useQuery().has("request");
-  if (!FILTERED.includes(page) || request) return null;
+  // One open request or key has nothing to filter. On other pages, the key is a
+  // filter too.
+  const query = useQuery();
+  const one = query.has("request") || (page === "keys" && query.has("key"));
+  if (!FILTERED.includes(page) || one) return null;
   return (
     <div className="header-environment">
       <EnvironmentFilter variant="header" />

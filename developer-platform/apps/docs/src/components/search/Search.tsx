@@ -4,6 +4,7 @@ import { type Text, useText, type Words } from "@repo/shared/content/text";
 import { watchFade } from "@repo/shared/lib/scroll-fade";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import {
+  AppWindow,
   Clock,
   CodeXml,
   FileText,
@@ -43,6 +44,7 @@ const ICONS: Record<Group, LucideIcon> = {
   Guides: FileText,
   Models: Layers,
   "API reference": CodeXml,
+  Platform: AppWindow,
   Releases: Rss,
 };
 

@@ -331,7 +331,11 @@ describe("translated pages", () => {
       "packages/shared/src/components/ui/combobox.tsx": ["shared", "console"],
       "packages/shared/src/components/ui/popover.tsx": ["shared"],
       "apps/platform/src/components/console/Billing.tsx": ["shared", "billing"],
-      "apps/platform/src/components/console/Keys.tsx": ["shared", "keys"],
+      "apps/platform/src/components/console/Keys.tsx": [
+        "shared",
+        "console",
+        "keys",
+      ],
       "apps/platform/src/components/console/settings/ProjectSettings.tsx": [
         "shared",
         "console",
