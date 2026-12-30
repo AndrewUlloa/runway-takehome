@@ -1,5 +1,10 @@
 /* The frame around every page: header, side navigation, footer and phone menu. */
 
+/* Keeps a section link, or focus moving backward, clear of the fixed header. */
+html:has(.shell) {
+  scroll-padding-block-start: calc(var(--size-docs-header) + var(--space-24));
+}
+
 .shell {
   --gutter: var(--space-12);
   --header: var(--size-docs-header);
@@ -424,6 +429,13 @@ html:has(.menu-panel:popover-open) {
 }
 
 @media (width < 768px) {
+  html:has(.shell) {
+    scroll-padding-block-start: calc(
+      var(--size-docs-header-mobile) +
+      var(--space-24)
+    );
+  }
+
   .shell {
     --gutter: 0px;
     --header: var(--size-docs-header-mobile);
