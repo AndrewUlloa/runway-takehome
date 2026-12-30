@@ -357,7 +357,8 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 
 | Flow | Artboards or files, version | Phone | Tablet | Desktop | Findings |
 | --- | --- | --- | --- | --- | --- |
-| DOC-1 | `DOC-1-quickstart-default`, files dated 29 December 2026 21:28 UTC. Dark tablet only, light tablet missing | In review | In review | In review | DOC-1 findings below |
+| DOC-1 to DOC-8, docs pages, menus, search, copy, releases, languages, feedback and analytics | `DOC-1-*` to `DOC-8-*`, files as of 30 December 2026 02:46 UTC, notes at commit 33cc475 | Pass | Pass | Pass | Design only, notes DOC-1-G and DOC-1-I to DOC-1-M. Keyboard, screen reader and zoom are in the built page review |
+| DOC-9, Ask AI | `DOC-9-*`, files as of 30 December 2026 02:46 UTC, notes at commit 33cc475 | Fail | Fail | Fail | DOC-9-A. The drawings are fine, but the notes are missing focus, names and announcements |
 | KEY-1 | `KEY-1-*` and `R3-KEY-1-*`, console round 6, files dated 29 December 2026 23:36 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | BIL-1 | `BIL-1-*` and `R3-BIL-1-*`, console round 6, files dated 29 December 2026 23:36 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | ACC-1 | `ACC-1-*`, console round 8, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
@@ -407,22 +408,28 @@ Design tokens passed on 29 December 2026, after the requested changes were reche
 
 "In review" means a partial submission. It is not a pass.
 
-#### DOC-1 findings
+#### Docs findings (DOC-1 to DOC-9)
 
-Sampled text in the rendered desktop screens measures 5.14:1 or higher in light and 7.00:1 or higher in dark, and the search field border passes in both. Links are underlined, copy buttons are always visible, the current page has a bar as well as a fill, and tables stack on phones. The native language picker is a good choice. Code scrolling inside its own panel is allowed.
+Round 2 covers the drawings and notes named in the results table. I measured contrast on 221 of the 432 images: every main page at three sizes in both themes, the phone states of every flow, Ask AI at every size, and the desktop search, feedback and copy menus. I viewed about 90 of them: Ask AI on phones in both themes and at 768 and 1440 in one, the touch menus, search, copy, code, feedback and video states, and most page types on phones. The "scrolled" and "end" images were not opened.
 
-| ID | Size | Needed before a pass |
+No text is below 4.5:1, apart from text passing under a fade or behind an open dialog, and sending or turned-off controls. Field and button borders that need it are 3.16:1 or higher in light. The chart lines are 4.24:1 or higher in light.
+
+| ID | Size | Status |
 | --- | --- | --- |
-| DOC-1-A | Tablet | Light version of the default screen |
-| DOC-1-B | All | The sample clip needs a text description, and a playing state with a pause control |
-| DOC-1-C | Desktop | "More" is a menu button, so it sits beside the language tabs, not inside the tab list |
-| DOC-1-D | Phone, tablet | The language picker needs the accessible name "Code language". The code panel needs a name, keyboard focus and a visible cue when it scrolls |
-| DOC-1-E | All | Name each copy button by its content, such as "Copy Python code" |
-| DOC-1-F | All | "If it fails" needs column headers, or to be marked up as a description list |
-| DOC-1-G | All | In sidebar rows that both open a page and expand, the link and the toggle are separate targets with separate names |
-| DOC-1-H | All | Focus, touch, search, copy failure and drawer states, heading levels and reading order, a reduced motion note, and one French or Portuguese and one Japanese or Korean layout test at phone size, with draft text |
-
-Notes that do not block: the "Official SDK" label disappears on phones, so put it in the picker or under the code. The install command should follow the chosen language without moving the page. The search shortcut should read "Ctrl K" on Windows and Linux.
+| DOC-9-A | All | **Open, blocking.** The notes don't say how Ask AI works without sight or a mouse. Add: where focus goes when it opens (the question field on desktop, the title or Close on phones so the keyboard doesn't cover the page), that Tab stays inside the card and the full screen but not the panel beside the page, that Escape closes it, and that focus returns to the Ask AI button. Name the icon-only buttons: New conversation, Make wider, Make narrower, Close, Send, Stop and Copy answer. Announce "Looking", then the finished answer once, and also stopped, failed and the API key message. Say where focus goes after New conversation, Stop, Try again and Jump to latest |
+| DOC-1-I | All | Note. The fade at the edge of a long list covers up to 32 px, so an item reached with Tab can sit half faded. Scroll the focused item clear of the fade, with a `scroll-padding` of at least 32 px |
+| DOC-1-J | All | Note. Announce the video result's changes: waiting, running, ready, failed and canceled. Announce progress at most every 25%, not every percent |
+| DOC-1-K | Desktop | Note. The open menus don't show which item the arrow keys are on. Search does. Use the same bar and fill, and draw it once |
+| DOC-1-L | All | Note. The code language menu shows ten languages, and the notes list six |
+| DOC-1-M | All | Note. The search shortcut should read "Ctrl K" on Windows and Linux |
+| DOC-1-A | Tablet | Fixed. The light tablet version is drawn |
+| DOC-1-B | All | Fixed. The clip has a caption that says what it shows, and Play and Pause are labeled buttons |
+| DOC-1-C | Desktop | No longer applies. One picker replaces the language tabs |
+| DOC-1-D | Phone, tablet | Fixed. The picker is named "Code language", and the code panel has a name, takes focus and shows a scroll bar |
+| DOC-1-E | All | Fixed. Each copy button is named by its content |
+| DOC-1-F | All | Fixed in the build. The drawing still has no column headers |
+| DOC-1-G | All | Note. Rows such as Model Routers are drawn with an arrow, but the notes don't say what it does. If the row opens a page and the arrow opens the list, make them separate targets with their own names. The build at 3a5c948 has the links only |
+| DOC-1-H | All | Fixed. Focus, touch, search, copy failure and menu states are drawn, and the notes cover reading order, headings and reduced motion. French, Portuguese, Japanese and Korean are drawn at phone size |
 
 #### Console findings
 
