@@ -24,7 +24,7 @@ Rules for going live:
 | 1. Console, first release | Build remaining console pages | The move to Next.js, which is nearly done. All designs pass all three reviews | Build all of them. Keyboard, screen reader and zoom checks need the built pages |
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The new folder structure. The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | The templates are drawn, so page content can be prepared now |
 | 3. Releases, changelog, search | Build releases, changelog and search | DOC-4 fails flow (S17 to S19). Search passes flow | Search first, then the changelog and posts |
-| 4. Playground, other pages | Build the working playground, asked on December 30 | The move to Next.js, and playground findings in all three reviews. Past runs isn't drawn | Fix the shared findings, then compare |
+| 4. Playground, other pages | Build the working playground | The move to Next.js, and playground findings in all three reviews. Past runs isn't drawn | Fix the shared findings, then compare |
 | 5. Console, later pages | Build remaining console pages | Design. No screen has been submitted for review, so this is the longest wait in the plan | Three threads now draw them: Design API key console (keys, usage, limits, billing), Design members, policy and connections, and Design Enterprise and organization pages |
 | 6. Enterprise | Build remaining console pages | Mostly not drawn. Design Enterprise and organization pages has started | Last |
 
@@ -104,6 +104,8 @@ All five languages: only the Quickstart is translated. Every other docs page sti
 | Shared by me | `/playground/shared` | PLY-11 | Fail | Not reviewed | Not reviewed | No |
 | Public creation, with report | `/share/{id}` | PLY-7, PLY-9 | Fail | Not reviewed | Not reviewed | No |
 | Gift | `/gift/{code}` | PLY-8 | Fail | Not reviewed | Not reviewed | No |
+
+Three differences from the drawings to settle: the demo's gift comes from Sam Rivera, because everyone is signed in as Maya Chen. Results are labeled stills with no video player, because the demo has no sample videos. "Log in and claim" waits for the log in page.
 
 The visual failures are five findings for the playground as a whole, not one for each page. Some screens also have no tablet picture.
 
