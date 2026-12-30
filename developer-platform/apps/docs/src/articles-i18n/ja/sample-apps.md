@@ -31,6 +31,15 @@ related:
 | [sveltekit](https://github.com/runwayml/avatars-sdk-react/tree/main/examples/sveltekit) | Svelteアプリでの通話 | SvelteKit |
 | [runway-characters-meet](https://github.com/runwayml/runway-characters-meet) | [会議に参加する](/characters/video-meeting)キャラクター | 別のリポジトリ |
 
+## その他のアプリ {#other-apps}
+
+画像や動画を作るアプリです。
+
+- [Webアプリ：ヘアスタイルの変身](https://github.com/runwayml/hair-makeover-api-demo)
+- [Chrome拡張機能：どの画像からでも動画を生成](https://github.com/runwayml/chrome-extension-tutorial)
+- [Chrome拡張機能：バーチャル試着](https://github.com/runwayml/try-on-chrome-extension)
+- [Figmaプラグイン：画像と動画の生成](https://github.com/runwayml/figma-plugin)
+
 ## 実行する前に {#before-you-run-one}
 
 1. [APIキー](/console/keys)をアプリの`.env`ファイルに保存し、このファイルはGitに入れないでください。

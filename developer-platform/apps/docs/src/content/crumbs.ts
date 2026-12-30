@@ -3,7 +3,11 @@
 
 import { flatNav, ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
-import { navLabel, translator } from "@repo/shared/content/translate";
+import {
+  navLabel,
+  sidebarLabel,
+  translator,
+} from "@repo/shared/content/translate";
 import { HOME } from "../api/reference";
 import { anchorOf } from "./anchors";
 import type { ContentPage } from "./content";
@@ -22,6 +26,9 @@ export function crumbsTo(path: string, lang: Lang, title: string): Crumb[] {
   const [group, parent] = nav?.trail ?? [];
   const home = localPath(ROUTES.home, lang);
   const above = flatNav().find(({ label }) => label === parent);
+  // The section above a page explains its short name.
+  const name =
+    nav && (parent ? sidebarLabel(nav, lang) : navLabel(nav.label, lang));
   return [
     { label: translator(lang)("Docs"), href: home },
     ...(group
@@ -35,7 +42,7 @@ export function crumbsTo(path: string, lang: Lang, title: string): Crumb[] {
           },
         ]
       : []),
-    { label: nav ? navLabel(nav.label, lang) : title },
+    { label: name ?? title },
   ];
 }
 

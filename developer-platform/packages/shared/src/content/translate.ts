@@ -10,9 +10,12 @@ export type Group = keyof typeof translations;
 /** A language is missing until its translation is approved. */
 type Row = Partial<Record<Exclude<Lang, "en">, string>>;
 const groups: Record<Group, Record<string, Row>> = translations;
+/** Runway's one-word names in the sidebar. They mean something else on other
+ * pages, so only sidebarLabel reads them. */
+const { sidebar, ...rest } = groups;
 const strings: Record<string, Row | undefined> = Object.assign(
   {},
-  ...Object.values(groups),
+  ...Object.values(rest),
 );
 
 export type Translate = (
@@ -58,3 +61,14 @@ export const wordsFor = (lang: Lang, ...needed: Group[]): Words | undefined => {
  * name, because the link leads to the English page. */
 export const navLabel = (text: string, lang: Lang) =>
   lang === "en" ? text : (strings[text]?.[lang] ?? text);
+
+/** A page's name in the sidebar, under the name of its section. */
+export const sidebarLabel = (
+  { label, inSidebar }: { label: string; inSidebar?: string },
+  lang: Lang,
+) => {
+  if (!inSidebar) return navLabel(label, lang);
+  return lang === "en"
+    ? inSidebar
+    : (sidebar[inSidebar]?.[lang] ?? navLabel(label, lang));
+};

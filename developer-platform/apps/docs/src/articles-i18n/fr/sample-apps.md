@@ -31,6 +31,15 @@ Pour copier une autre application de la même collection, remplacez `nextjs-simp
 | [sveltekit](https://github.com/runwayml/avatars-sdk-react/tree/main/examples/sveltekit) | Un appel dans une application Svelte | SvelteKit |
 | [runway-characters-meet](https://github.com/runwayml/runway-characters-meet) | Un personnage qui [rejoint une réunion](/characters/video-meeting) | Son propre dépôt |
 
+## Autres applications {#other-apps}
+
+Ces applications créent des images et des vidéos.
+
+- [Application web : changement de coiffure](https://github.com/runwayml/hair-makeover-api-demo)
+- [Extension Chrome : générer une vidéo à partir de n’importe quelle image](https://github.com/runwayml/chrome-extension-tutorial)
+- [Extension Chrome : essayage virtuel](https://github.com/runwayml/try-on-chrome-extension)
+- [Plugin Figma : générateur d’images et de vidéos](https://github.com/runwayml/figma-plugin)
+
 ## Avant d’en lancer une {#before-you-run-one}
 
 1. Enregistrez votre [clé API](/console/keys) dans le fichier `.env` de l’application, et n’ajoutez pas ce fichier à Git.
