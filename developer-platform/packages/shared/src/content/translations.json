@@ -10097,6 +10097,72 @@
       "ko": "{page} · Runway Dev 콘셉트",
       "fr": "{page} · Concept Runway Dev",
       "pt-br": "{page} · Conceito Runway Dev"
+    },
+    "Credits last month": {
+      "ja": "先月のクレジット",
+      "ko": "지난달 크레딧",
+      "fr": "Crédits du mois dernier",
+      "pt-br": "Créditos no mês passado"
+    },
+    "Credits this month": {
+      "ja": "今月のクレジット",
+      "ko": "이번 달 크레딧",
+      "fr": "Crédits ce mois-ci",
+      "pt-br": "Créditos neste mês"
+    },
+    "Credits today": {
+      "ja": "今日のクレジット",
+      "ko": "오늘 사용한 크레딧",
+      "fr": "Crédits aujourd’hui",
+      "pt-br": "Créditos hoje"
+    },
+    "Credits, last 7 days": {
+      "ja": "クレジット、過去7日間",
+      "ko": "크레딧, 최근 7일",
+      "fr": "Crédits, 7 derniers jours",
+      "pt-br": "Créditos, últimos 7 dias"
+    },
+    "Credits, {from} to {to}": {
+      "ja": "クレジット、{from}～{to}",
+      "ko": "크레딧, {from}~{to}",
+      "fr": "Crédits, du {from} au {to}",
+      "pt-br": "Créditos, {from} a {to}"
+    },
+    "Last month": {
+      "ja": "先月",
+      "ko": "지난달",
+      "fr": "Le mois dernier",
+      "pt-br": "Mês passado"
+    },
+    "This month": {
+      "ja": "今月",
+      "ko": "이번 달",
+      "fr": "Ce mois-ci",
+      "pt-br": "Este mês"
+    },
+    "last 7 days": {
+      "ja": "過去7日間",
+      "ko": "최근 7일",
+      "fr": "7 derniers jours",
+      "pt-br": "últimos 7 dias"
+    },
+    "last month": {
+      "ja": "先月",
+      "ko": "지난달",
+      "fr": "le mois dernier",
+      "pt-br": "mês passado"
+    },
+    "this month": {
+      "ja": "今月",
+      "ko": "이번 달",
+      "fr": "ce mois-ci",
+      "pt-br": "este mês"
+    },
+    "today": {
+      "ja": "今日",
+      "ko": "오늘",
+      "fr": "aujourd’hui",
+      "pt-br": "hoje"
     }
   },
   "home": {
@@ -10431,72 +10497,6 @@
       "ko": "{format} 형식으로 입력하거나 아래에서 날짜를 선택하세요.",
       "fr": "Saisissez {format} ou choisissez les jours ci-dessous.",
       "pt-br": "Digite {format} ou escolha os dias abaixo."
-    },
-    "Credits, {from} to {to}": {
-      "ja": "クレジット、{from}～{to}",
-      "ko": "크레딧, {from}~{to}",
-      "fr": "Crédits, du {from} au {to}",
-      "pt-br": "Créditos, {from} a {to}"
-    },
-    "Credits today": {
-      "ja": "今日のクレジット",
-      "ko": "오늘 사용한 크레딧",
-      "fr": "Crédits aujourd’hui",
-      "pt-br": "Créditos hoje"
-    },
-    "today": {
-      "ja": "今日",
-      "ko": "오늘",
-      "fr": "aujourd’hui",
-      "pt-br": "hoje"
-    },
-    "Credits, last 7 days": {
-      "ja": "クレジット、過去7日間",
-      "ko": "크레딧, 최근 7일",
-      "fr": "Crédits, 7 derniers jours",
-      "pt-br": "Créditos, últimos 7 dias"
-    },
-    "last 7 days": {
-      "ja": "過去7日間",
-      "ko": "최근 7일",
-      "fr": "7 derniers jours",
-      "pt-br": "últimos 7 dias"
-    },
-    "This month": {
-      "ja": "今月",
-      "ko": "이번 달",
-      "fr": "Ce mois-ci",
-      "pt-br": "Este mês"
-    },
-    "Credits this month": {
-      "ja": "今月のクレジット",
-      "ko": "이번 달 크레딧",
-      "fr": "Crédits ce mois-ci",
-      "pt-br": "Créditos neste mês"
-    },
-    "this month": {
-      "ja": "今月",
-      "ko": "이번 달",
-      "fr": "ce mois-ci",
-      "pt-br": "este mês"
-    },
-    "Last month": {
-      "ja": "先月",
-      "ko": "지난달",
-      "fr": "Le mois dernier",
-      "pt-br": "Mês passado"
-    },
-    "Credits last month": {
-      "ja": "先月のクレジット",
-      "ko": "지난달 크레딧",
-      "fr": "Crédits du mois dernier",
-      "pt-br": "Créditos no mês passado"
-    },
-    "last month": {
-      "ja": "先月",
-      "ko": "지난달",
-      "fr": "le mois dernier",
-      "pt-br": "mês passado"
     },
     "Loading usage": {
       "ja": "使用状況を読み込んでいます",
@@ -30363,18 +30363,6 @@
       "ko": "{count}행",
       "fr": "{count} lignes",
       "pt-br": "{count} linhas"
-    },
-    "This month": {
-      "ja": "今月",
-      "ko": "이번 달",
-      "fr": "Ce mois-ci",
-      "pt-br": "Este mês"
-    },
-    "Last month": {
-      "ja": "先月",
-      "ko": "지난달",
-      "fr": "Le mois dernier",
-      "pt-br": "Mês passado"
     },
     "Last 3 months": {
       "ja": "過去3か月",
