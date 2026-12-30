@@ -5,7 +5,7 @@ import { buttonVariants } from "@repo/shared/ui/button-variants";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { ClosedGate } from "../console/ClosedGate";
-import { PlaygroundAccount } from "../console/HeaderState";
+import { PlaygroundCredits, PlaygroundKey } from "../console/HeaderState";
 import { PlatformShell } from "../PlatformShell";
 import { PlaygroundNav, type Section } from "./PlaygroundNav";
 
@@ -43,13 +43,12 @@ export function PlaygroundShell({ lang, route, section, children }: Props) {
               {t("Console")}
             </Link>
           </div>
-          <div className="flex min-w-0 max-md:ms-auto">
-            <div className="flex min-w-0 max-[359px]:hidden">
-              <PlaygroundAccount words={wordsFor(lang)} />
-            </div>
+          <div className="flex min-w-0 max-md:ms-auto md:empty:hidden">
+            <PlaygroundCredits words={wordsFor(lang)} />
           </div>
         </>
       }
+      headerEnd={<PlaygroundKey words={wordsFor(lang)} />}
       lang={lang}
       menu={nav}
       menuAction={

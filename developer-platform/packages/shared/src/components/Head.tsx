@@ -39,6 +39,9 @@ export function Head({ page, card, ...props }: Props) {
     <>
       {HIDDEN && <meta content="noindex, nofollow" name="robots" />}
       <title>{title}</title>
+      {/* Runway's own icon, from runway.com. The docs serve it for both apps. */}
+      <link href="/icon.png" rel="icon" sizes="320x320" type="image/png" />
+      <link href="/icon.png" rel="apple-touch-icon" />
       <meta content={description} name="description" />
       {card &&
         socialTags(card, {

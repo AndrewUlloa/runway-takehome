@@ -143,14 +143,16 @@
   margin-inline-start: auto;
 }
 
-/* The globe keeps 8 px from its neighbors, whatever the header's own gap is. */
+/* The globe and what follows it keep 8 px between them, whatever the header's
+   own gap is. */
 .language-trigger {
   display: flex;
   flex: none;
 }
 
 .language-trigger,
-.site-header .language-trigger + .menu-button {
+.site-header .language-trigger ~ *,
+.site-actions + .site-actions {
   margin-inline-start: calc(var(--space-8) - var(--header-gap));
 }
 

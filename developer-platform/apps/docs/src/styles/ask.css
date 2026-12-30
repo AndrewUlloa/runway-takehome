@@ -104,6 +104,11 @@
 .ask-trigger {
   display: flex;
   align-items: center;
+}
+
+.ask-trigger,
+.ask-trigger + .site-actions,
+.ask-trigger ~ .menu-button {
   margin-inline-start: calc(var(--space-8) - var(--header-gap));
 }
 
@@ -115,10 +120,6 @@
   .ask-trigger {
     margin-inline-start: auto;
   }
-}
-
-.ask-trigger + .menu-button {
-  margin-inline-start: calc(var(--space-8) - var(--header-gap));
 }
 
 /* Over the page: a card at the side on tablets, the whole screen on phones. */
