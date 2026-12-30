@@ -3,7 +3,7 @@
 
 import { DAY_MS } from "./keys";
 import { AQUARIUM_PROMPT, PRESETS } from "./presets";
-import type { DemoState, Share } from "./store";
+import { type DemoState, SAMPLE_PERSON, type Share } from "./store";
 
 export const FORMER_MEMBER = "Leo Park";
 
@@ -38,6 +38,10 @@ export const CLAIMED = page("q4n8t", "Aquarium delivery", 8, aquarium);
 const REMOVED: readonly (Page & { why: "policy" | "claim" })[] = [
   { ...page("t8w2p", "Truck test 11", 7), why: "policy" },
   { ...CLAIMED, why: "claim" },
+  {
+    ...page("c5j2w", "Lot test 9", 33, { ...change.draft, by: FORMER_MEMBER }),
+    why: "policy",
+  },
 ];
 
 const LEFT: readonly Page[] = [
@@ -60,11 +64,12 @@ const dated =
     createdAt: (sample?.at ?? 0) - days * DAY_MS,
   });
 
-/** Pages of the visitor's that Runway took down, and why. */
+/** Pages that Runway took down, who shared them, and why. */
 export const removedLinks = (state: DemoState) =>
   state.sample
     ? REMOVED.map(dated(state)).map((link) => ({
         ...link,
+        by: link.by ?? SAMPLE_PERSON,
         /** An appeal or a counter-notice is on its way. */
         answered: state.answered.includes(link.id),
       }))

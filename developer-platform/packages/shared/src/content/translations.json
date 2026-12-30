@@ -31473,6 +31473,12 @@
       "ko": "{name} 님이 이 페이지를 공유했습니다. 본인, 소유자, 관리자만 이 결정에 답할 수 있습니다.",
       "fr": "{name} a partagé cette page. Seuls cette personne, un propriétaire ou un administrateur peuvent répondre à cette décision.",
       "pt-br": "{name} compartilhou esta página. Só essa pessoa, um proprietário ou um administrador podem responder a esta decisão."
+    },
+    "We removed {name}'s shared page": {
+      "ja": "{name}さんの共有ページを削除しました",
+      "ko": "{name} 님의 공유 페이지를 삭제했습니다",
+      "fr": "Nous avons retiré la page partagée de {name}",
+      "pt-br": "Removemos a página compartilhada de {name}"
     }
   },
   "releases": {
