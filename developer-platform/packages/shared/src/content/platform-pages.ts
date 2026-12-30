@@ -9,7 +9,7 @@ import { artOf } from "./art";
 import { dollars, number } from "./format";
 import { ROUTES } from "./links";
 import { type Lang, localPath } from "./locales";
-import { page } from "./page";
+import { page, versionsOf } from "./page";
 
 const MODEL_ROWS = [
   { model: MODELS.gen4_image, id: "gen4_image", price: "5 an image at 720p" },
@@ -796,3 +796,14 @@ export function platformPage(route: string, lang: Lang) {
   if (!found) throw new Error(`Add ${path} to platform-pages.ts.`);
   return found;
 }
+
+/** The link preview of an unlisted page, with its own title and the image and
+ * video of its part of the platform. */
+export const sectionCard = (route: string, title: string, lang: Lang) => ({
+  title,
+  lang,
+  path: localPath(route, lang),
+  versions: versionsOf(route),
+  art: route.startsWith(ROUTES.playground) ? PLAYGROUND_ART : CONSOLE_ART,
+  built: true,
+});

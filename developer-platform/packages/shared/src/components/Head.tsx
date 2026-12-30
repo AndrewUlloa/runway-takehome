@@ -14,8 +14,9 @@ interface Props {
   /** Only for a page that isn't in the list, or to replace its own. */
   title?: string;
   description?: string;
-  /** The link preview of a page that isn't in the list. */
-  card?: Card & { title: string };
+  /** The link preview of a page that isn't in the list. `built` is for a page
+   * that the build makes, which can look for its video. */
+  card?: Card & { title: string; built?: boolean };
 }
 
 /** Some of these pages share a title with a guide, so theirs say what they are. */
@@ -43,9 +44,10 @@ export function Head({ page, card, ...props }: Props) {
         socialTags(card, {
           title: card.title,
           description,
-          // These pages are made on request, where the docs' files are out of
-          // reach. A test checks the images instead, and they have no videos.
-          exists: (path) => path.endsWith(".jpg"),
+          // The other pages are made on request, where the docs' files are out
+          // of reach. A test checks their images instead, and they have no
+          // videos.
+          exists: card.built ? undefined : (path) => path.endsWith(".jpg"),
         }).map((tag) => <meta key={Object.values(tag).join()} {...tag} />)}
       {page && (
         <>
