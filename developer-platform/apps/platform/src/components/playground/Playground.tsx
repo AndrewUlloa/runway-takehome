@@ -18,7 +18,6 @@ import {
   emptyState,
   MINIMUM_PURCHASE_CREDITS,
   needsTerms,
-  purchaseLimit,
   TRIAL_CREDITS,
 } from "@repo/shared/sim/store";
 import {
@@ -27,6 +26,7 @@ import {
   readTask,
   startRun,
 } from "@repo/shared/sim/task";
+import { purchaseLimit } from "@repo/shared/sim/tiers";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { Alert } from "@repo/shared/ui/alert";
 import { Button, ButtonLink } from "@repo/shared/ui/button";

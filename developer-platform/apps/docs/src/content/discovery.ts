@@ -141,6 +141,8 @@ ${entry(ROUTES.routers)}
 ${entry(ROUTES.settings)}
 ${entry(ROUTES.security)}
 ${entry(ROUTES.contract)}
+${entry(ROUTES.overview)}
+${entry(ROUTES.members)}
 ${entry(ROUTES.status)}
 ${entry(ROUTES.retiring)}
 ${entry(ROUTES.policy)}

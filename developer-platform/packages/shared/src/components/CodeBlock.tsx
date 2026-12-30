@@ -45,6 +45,8 @@ interface Props {
   code: string;
   language?: CodeLanguage;
   title: ReactNode;
+  /** What assistive technology calls the code, when the title repeats. */
+  name?: string;
   /** Leave out for code nobody needs to copy. */
   copyLabel?: string;
   /** The visible label on the copy button. */
@@ -65,6 +67,7 @@ export function CodeBlock({
   code,
   language = "cli",
   title,
+  name,
   copyLabel,
   copyText,
   copyValue = code,
@@ -93,7 +96,7 @@ export function CodeBlock({
         )}
       </div>
       <section
-        aria-label={lang === "en" ? `${title} code` : String(title)}
+        aria-label={name ?? (lang === "en" ? `${title} code` : String(title))}
         className="code-panel"
         data-wrap={wrap}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region needs keyboard focus

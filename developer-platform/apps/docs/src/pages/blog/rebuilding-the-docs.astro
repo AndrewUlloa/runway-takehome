@@ -30,6 +30,7 @@ const HEADINGS = {
   groups: "Six groups for 63 pages",
   samples: "3,220 code samples from three lists",
   credits: "The first call that would have failed",
+  console: "The price comes before the run",
   details: "Details we got wrong first",
   assistant: "An assistant that can say no",
   languages: "Five languages and a stubborn build",
@@ -85,7 +86,7 @@ const EDGE = `.surface-edge {
 const GUTTER = "--space-gutter: clamp(1rem, 0.75rem + 1.0417vw, 1.5rem);";
 
 const MATCH = String.raw`const NOT_COVERED = {
-  en: /\b(3d|act.?two|aleph|audio|avatar|cancel|character|…)/,
+  en: /\b(40[045]\b|50[0234]\b|3d|act.?two|aleph|audio|…)/,
   ja: /画像|音声|音楽|声|写真|返金|…/,`;
 
 const MORE = [
@@ -150,7 +151,7 @@ const MORE = [
         <p>The console and the playground are a different kind of thing. You sign in, change settings, run a model and come back to the result. That side is a Next.js app on the App Router. The two share one set of components, colors, text and translations, so moving from a guide to the playground shouldn’t feel like changing sites.</p>
         <p>They also share one address. A single deployment holds both apps, and a list of rules decides which one answers. That broke something. We had been using middleware to send Markdown to coding agents that ask for it, and middleware doesn’t run in this setup. The same rules do that job now.</p>
         <p>We also kept the addresses. People link to our docs from blog posts, support replies and code comments, and a redesign is a poor reason to break those links. There is one exception. We had been publishing the same changelog at two addresses, so one now redirects to the other.</p>
-        <p>We moved in steps. The Quickstart, sign-up, credits, API keys and the playground came first. The rest followed a group at a time. Every old page outside Build now has a new version. There’s also a page for each model, a reference page for each API operation, seven release posts and a changelog of 107 entries. The 33 pages in Build stay where they are until their new versions are ready.</p>
+        <p>We moved in steps. The Quickstart, sign-up, credits, API keys and the playground came first. The rest followed a group at a time. Build, the largest, came last. All 63 old pages now have a new version at the address they had before. There’s also a page for each of 91 models and two we’ve retired, a reference page for each API operation, seven release posts and a changelog of 107 entries.</p>
 
         <h2 id="groups">{HEADINGS.groups}</h2>
         <p>Before we drew a menu, we pulled the text of all 63 pages, about 146,000 words, and read it as one document. The old sidebar held the Quickstart and ten groups. Ten pages weren’t linked from the text of any other page. Unless you spotted one in the sidebar or searched for it, you wouldn’t know it existed.</p>
@@ -183,6 +184,12 @@ const MORE = [
         <p>While fixing it, we noticed that no page says what the API returns when the balance is empty. The new errors page proposes a <code>402</code>, says that it’s only a proposal, and tells you not to retry.</p>
         <Todo>The error an empty balance returns, and a link to its page.</Todo>
 
+        <h2 id="console">{HEADINGS.console}</h2>
+        <p>Credits shaped the rest of the platform too. In the playground you can now run one prompt on two to four video models and compare the results. The total is on the page before anything runs. If your balance won’t cover it, the button leads to adding credits instead.</p>
+        <p>Runs you’ve made are kept in History, and results you’ve shared are listed in one place, where you can turn a link off. The console has gained project settings with a monthly cap, a Security section for organizations, and Model Routers, which pick a model for each request using rules you set.</p>
+        <p>We got parts of this wrong first. If the connection dropped while you were creating a key, the button turned off and nothing said why. The dialog now tells you. Pages that weren’t fully translated mixed two languages, so now a part that isn’t ready stays in English.</p>
+        <p>For now, all of it runs on sample data. Results are still images, no request reaches the API and no card is charged. You can test a router before you use it, but the order it follows for speed and quality is a placeholder, because our docs don’t give one.</p>
+
         <h2 id="details">{HEADINGS.details}</h2>
         <p>Every page sits in one shell: a header, a sidebar and a panel with rounded corners. Most of our design review went into that shell, and most of the notes were about small things that looked fine until you used them.</p>
         <p><strong>The corners scrolled away.</strong> The panel looked right at the top of a page. One scroll later its rounded edge had gone and a square one met the header. The quick fix is to let the panel scroll by itself, but phone browsers only tuck their toolbars away when the page scrolls. So the page still scrolls, and a thin strip stays in place and redraws the corners:</p>
@@ -205,10 +212,12 @@ const MORE = [
         <Todo>Whether a version that reads all the docs is planned, and when.</Todo>
 
         <h2 id="languages">{HEADINGS.languages}</h2>
-        <p>Our docs have been in English only. The path from the Quickstart to the first call now also comes in Japanese, Korean, French and Brazilian Portuguese, and so does Ask AI. The pages we’ve added since are in English only for now.</p>
-        <p>Translated docs usually go stale quietly. Someone adds a sentence in English and the other languages fall behind. Ours can’t ship that way, because the build stops at the first piece of text without a translation. It has already stopped over a single word:</p>
+        <p>Our docs have been in English only. The Quickstart and 42 more pages now also come in Japanese, Korean, French and Brazilian Portuguese, and so do Ask AI and most of the console. Build, the API reference, the model pages and the release posts are in English only for now.</p>
+        <p>Translated docs usually go stale quietly. Someone adds a sentence in English and the other languages fall behind. For the Quickstart and the text around every page, the build stops at the first piece of text without a translation. It has already stopped over a single word:</p>
         <Plain code={'No ja translation for "Help"'} title="Build log" />
         <p>That’s annoying for whoever added the word, and we’d still rather hear it from the build than from a reader in Tokyo.</p>
+        <p>The other translated pages have a test that checks for the same headings, links and code samples as the English. The playground and console are looser, because they grow faster than their translations.</p>
+        <p>None of this tells us whether a translation reads well. No native speaker has read the 42 pages yet.</p>
         <Todo>Who reviewed each translation.</Todo>
 
         <h2 id="contrast">{HEADINGS.contrast}</h2>
@@ -217,11 +226,11 @@ const MORE = [
 
         <h2 id="open">{HEADINGS.open}</h2>
         <ul>
-          <li>The 33 pages in Build still have to move.</li>
+          <li>The playground and the console run on sample data.</li>
           <li>The samples are checked against our stand-in, not the live API.</li>
           <li>Prices, limits and ordinary sentences are still checked by people. Nothing fails if one of them is wrong.</li>
           <li>Ask AI knows the Quickstart and little else.</li>
-          <li>Most of the new pages, search, the release posts and the changelog are in English only.</li>
+          <li>Build, the API reference, the model pages, the release posts and the changelog are in English only.</li>
         </ul>
         <Todo>What we’ve learned since launch, once there’s something to report.</Todo>
         <p>The new docs are available <Todo inline>on this date</Todo> at <Todo inline>address</Todo>. If you find something wrong, <Todo inline>how to tell us</Todo>.</p>

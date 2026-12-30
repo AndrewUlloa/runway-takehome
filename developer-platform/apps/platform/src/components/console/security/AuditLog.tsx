@@ -5,7 +5,6 @@ import {
   addressOf,
   KINDS,
   kindOf,
-  ORGANIZATION,
 } from "@repo/shared/sim/organization";
 import { Button } from "@repo/shared/ui/button";
 import { Field } from "@repo/shared/ui/field";
@@ -37,9 +36,11 @@ const cell = (value: string) => `"${value.replaceAll('"', '""')}"`;
 export function AuditLog({
   events,
   now,
+  organization,
 }: {
   events: readonly AuditEvent[];
   now: number;
+  organization: string;
 }) {
   const text = useText();
   const { t, count, timeZone } = text;
@@ -137,7 +138,7 @@ export function AuditLog({
           </h1>
           <p>
             {t("Who changed what in {organization}.", {
-              organization: ORGANIZATION,
+              organization,
             })}{" "}
             {t("Times are in {zone}.", { zone: timeZone() })}
           </p>

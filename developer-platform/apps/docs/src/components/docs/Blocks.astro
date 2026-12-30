@@ -38,6 +38,27 @@ for (const block of blocks) {
   groups.at(-1)?.push(block);
 }
 
+/** Every table and code block is named after its heading, so that a page doesn't
+ * have several with one name. */
+const names = new Map<Block, string>();
+const used = new Map<string, number>();
+let heading = "";
+for (const block of blocks) {
+  if (block.kind === "heading") heading = block.heading.label;
+  else if (["table", "code", "sample", "restricted"].includes(block.kind)) {
+    const title =
+      block.kind === "code"
+        ? block.title
+        : block.kind === "sample"
+          ? (sampleOf(block.id).only?.title ?? "")
+          : "";
+    const name = [heading, title].filter(Boolean).join(", ") || t("Table");
+    const count = (used.get(name) ?? 0) + 1;
+    used.set(name, count);
+    names.set(block, count > 1 ? `${name}, ${count}` : name);
+  }
+}
+
 /** A sample with one form, such as a JSON answer, has no language to choose. */
 function sampleOf(id: string) {
   const { code, title, file } = getSample(id);
@@ -73,7 +94,7 @@ function sampleOf(id: string) {
           );
         case "table":
           return (
-            <div class="data-table" role="region" aria-label={t("Table")} tabindex="0">
+            <div class="data-table" role="region" aria-label={names.get(block)} tabindex="0">
               <table>
                 <thead><tr>{block.header.map((cell) => <th scope="col" set:html={cell} />)}</tr></thead>
                 <tbody>
@@ -85,7 +106,7 @@ function sampleOf(id: string) {
             </div>
           );
         case "code":
-          return <CodeBlock client:load code={block.code} language={block.language} wrap={block.language === "text"} title={block.title} copyLabel={t("Copy {language} code", { language: block.title })} words={words} />;
+          return <CodeBlock client:load code={block.code} language={block.language} wrap={block.language === "text"} title={block.title} name={names.get(block)} copyLabel={t("Copy {language} code", { language: block.title })} words={words} />;
         case "callout": {
           const Icon = block.tone === "warning" || block.tone === "danger" ? TriangleAlert : Info;
           return (
@@ -98,8 +119,8 @@ function sampleOf(id: string) {
         case "sample": {
           const { code, only } = sampleOf(block.id);
           return only
-            ? <CodeBlock client:load code={only.text} language={only.language} title={only.title} copyLabel={t("Copy {language} code", { language: only.title })} words={words} />
-            : <SamplePanel client:load code={code} words={words} />;
+            ? <CodeBlock client:load code={only.text} language={only.language} title={only.title} name={names.get(block)} copyLabel={t("Copy {language} code", { language: only.title })} words={words} />
+            : <SamplePanel client:load code={code} name={names.get(block)} words={words} />;
         }
         case "result":
           return <Result lang={lang} caption={block.caption} />;
@@ -121,7 +142,7 @@ function sampleOf(id: string) {
             </dl>
           );
         case "cards":
-          return <Cards cards={block.cards} />;
+          return <Cards cards={block.cards} heading={block === blocks[0] ? "h2" : "h3"} />;
         case "states":
           return <States columns={block.columns} />;
         case "playground":
@@ -163,7 +184,7 @@ function sampleOf(id: string) {
         case "restricted":
           return (
             <div class="models">
-              <table>
+              <table aria-label={names.get(block)}>
                 <thead><tr>{["Model", "Makes", "What it does", "Price"].map((name) => <th scope="col">{t(name)}</th>)}</tr></thead>
                 <tbody>
                   {RESTRICTED.map(({ id, name, makes, off }) => (
