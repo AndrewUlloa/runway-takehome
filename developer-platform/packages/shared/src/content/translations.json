@@ -3069,7 +3069,7 @@
     "Choose an example to see another day, or how it works in an organization. [Policy] lists other decisions about your account.": {
       "ja": "例を選ぶと、別の日の表示や、組織での動作を確認できます。アカウントに関するその他の決定は[ポリシー]にあります。",
       "ko": "예시를 선택하면 다른 날의 화면이나 조직에서의 방식을 볼 수 있습니다. 계정에 대한 다른 결정은 [정책]에 있습니다.",
-      "fr": "Choisissez un exemple pour voir un autre jour, ou le fonctionnement dans une organisation. [Politique] liste les autres décisions concernant votre compte.",
+      "fr": "Choisissez un exemple pour voir un autre jour, ou le fonctionnement dans une organisation. [Règles] liste les autres décisions concernant votre compte.",
       "pt-br": "Escolha um exemplo para ver outro dia ou como funciona em uma organização. [Política] lista outras decisões sobre sua conta."
     },
     "Everything here is made up. Your answer isn't saved and binds you to nothing.": {
@@ -3103,9 +3103,9 @@
       "pt-br": "Requisições lentas: escolha um modelo, uma chave e a partir de quando é lento demais."
     },
     "Problems at Runway: these follow the [API status] page.": {
-      "ja": "Runwayの問題：[APIの稼働状況]ページに合わせて届きます。",
+      "ja": "Runwayの問題：[APIのステータス]ページに合わせて届きます。",
       "ko": "Runway의 문제: [API 상태] 페이지를 따릅니다.",
-      "fr": "Problèmes chez Runway : ces e-mails suivent la page [État de l’API].",
+      "fr": "Problèmes chez Runway : ces e-mails suivent la page [Statut de l’API].",
       "pt-br": "Problemas na Runway: seguem a página [Status da API]."
     },
     "Tips and developer updates: off until you turn them on.": {
@@ -3983,6 +3983,72 @@
       "ko": "{date} 추가",
       "fr": "Ajouté le {date}",
       "pt-br": "Adicionado em {date}"
+    },
+    "Enterprise setup": {
+      "ja": "Enterpriseの設定",
+      "ko": "Enterprise 설정",
+      "fr": "Configuration Enterprise",
+      "pt-br": "Configuração do Enterprise"
+    },
+    "Ask about a contract, try a pilot, follow the signatures and set up your organization.": {
+      "ja": "契約の問い合わせ、パイロットの試用、署名の確認、組織の設定ができます。",
+      "ko": "계약을 문의하고, 파일럿을 사용해 보고, 서명 진행을 확인하고, 조직을 설정하세요.",
+      "fr": "Renseignez-vous sur un contrat, essayez un pilote, suivez les signatures et configurez votre organisation.",
+      "pt-br": "Pergunte sobre um contrato, teste um piloto, acompanhe as assinaturas e configure sua organização."
+    },
+    "See how a sample organization moves to a contract.": {
+      "ja": "サンプルの組織が契約に移行する流れを見る。",
+      "ko": "샘플 조직이 계약으로 옮겨 가는 과정을 확인하세요.",
+      "fr": "Voyez comment une organisation d’exemple passe à un contrat.",
+      "pt-br": "Veja como uma organização de exemplo passa a ter um contrato."
+    },
+    "Ask about contracts, invoices, single sign-on and higher limits. Your keys and credits stay as they are until you sign something.": {
+      "ja": "契約、請求書払い、シングルサインオン、上限の引き上げについて問い合わせられます。契約に署名するまで、キーとクレジットはそのままです。",
+      "ko": "계약, 청구서, 싱글 사인온, 더 높은 한도에 대해 문의하세요. 서명하기 전까지 키와 크레딧은 그대로입니다.",
+      "fr": "Renseignez-vous sur les contrats, les factures, l’authentification unique et des limites plus élevées. Vos clés et vos crédits ne changent pas tant que vous n’avez rien signé.",
+      "pt-br": "Pergunte sobre contratos, faturas, login único e limites maiores. Suas chaves e créditos ficam como estão até você assinar algo."
+    },
+    "It has its own credits and an end date. When either runs out, requests stop and nothing is charged.": {
+      "ja": "専用のクレジットと終了日があります。クレジットか期間のどちらかがなくなるとリクエストは止まり、請求は発生しません。",
+      "ko": "별도의 크레딧과 종료일이 있습니다. 어느 하나라도 끝나면 요청이 중단되며 청구되는 금액은 없습니다.",
+      "fr": "Il a ses propres crédits et une date de fin. Dès que l’un des deux arrive à terme, les requêtes s’arrêtent et rien n’est débité.",
+      "pt-br": "Tem créditos próprios e uma data de término. Quando um dos dois acaba, as requisições param e nada é cobrado."
+    },
+    "Signing": {
+      "ja": "署名",
+      "ko": "서명",
+      "fr": "Signature",
+      "pt-br": "Assinatura"
+    },
+    "Both sides sign, and the contract starts on its date.": {
+      "ja": "双方が署名し、契約は開始日に始まります。",
+      "ko": "양쪽이 서명하면 정해진 날짜에 계약이 시작됩니다.",
+      "fr": "Les deux parties signent, et le contrat commence à la date prévue.",
+      "pt-br": "Os dois lados assinam, e o contrato começa na data prevista."
+    },
+    "Connect single sign-on, add an invoice contact, invite your team, move your project and create a key. Moving a project changes only what pays for it.": {
+      "ja": "シングルサインオンの接続、請求書の連絡先の追加、チームの招待、プロジェクトの移行、キーの作成を行います。プロジェクトを移行しても、変わるのは支払いに使うクレジットだけです。",
+      "ko": "싱글 사인온을 연결하고, 청구서 연락처를 추가하고, 팀을 초대하고, 프로젝트를 옮기고, 키를 만듭니다. 프로젝트를 옮기면 결제 방식만 바뀝니다.",
+      "fr": "Connectez l’authentification unique, ajoutez un contact de facturation, invitez votre équipe, transférez votre projet et créez une clé. Transférer un projet ne change que ce qui le finance.",
+      "pt-br": "Conecte o login único, adicione um contato de faturas, convide sua equipe, mova seu projeto e crie uma chave. Mover um projeto muda só o que paga por ele."
+    },
+    "Choose an example to see the page on a later day.": {
+      "ja": "例を選ぶと、後の日のページを見られます。",
+      "ko": "예시를 선택하면 이후 날짜의 페이지를 볼 수 있습니다.",
+      "fr": "Choisissez un exemple pour voir la page un jour ultérieur.",
+      "pt-br": "Escolha um exemplo para ver a página em um dia posterior."
+    },
+    "This page is a proposal. The contract and prices are made up, and nothing is sent.": {
+      "ja": "このページは提案です。契約と料金は架空のもので、何も送信されません。",
+      "ko": "이 페이지는 제안입니다. 계약과 가격은 가상으로 만든 것이며 아무것도 전송되지 않습니다.",
+      "fr": "Cette page est une proposition. Le contrat et les prix sont fictifs, et rien n’est envoyé.",
+      "pt-br": "Esta página é uma proposta. O contrato e os preços são fictícios, e nada é enviado."
+    },
+    "See what a contract looks like later in [Billing with a contract].": {
+      "ja": "契約後の画面は[契約による請求]で見られます。",
+      "ko": "계약 이후의 모습은 [계약 결제]에서 확인하세요.",
+      "fr": "Voyez à quoi ressemble ensuite un contrat dans [Facturation par contrat].",
+      "pt-br": "Veja como fica um contrato depois em [Cobrança por contrato]."
     }
   },
   "controls": {
@@ -5554,7 +5620,12 @@
       "fr": "Résultat",
       "pt-br": "Resultado"
     },
-    "Ask an admin": {},
+    "Ask an admin": {
+      "ja": "管理者に依頼",
+      "ko": "관리자에게 요청",
+      "fr": "Demander à un administrateur",
+      "pt-br": "Pedir a um administrador"
+    },
     "Creating link": {
       "ja": "リンクを作成しています",
       "ko": "링크를 만드는 중",
@@ -7157,7 +7228,12 @@
       "fr": "Modifier",
       "pt-br": "Mudar"
     },
-    "or ask about Enterprise": {}
+    "or ask about Enterprise": {
+      "ja": "またはEnterpriseについて問い合わせる",
+      "ko": "또는 Enterprise 문의",
+      "fr": "ou renseignez-vous sur Enterprise",
+      "pt-br": "ou pergunte sobre o Enterprise"
+    }
   },
   "keys": {
     "A key can't move to another environment later.": {
@@ -8530,7 +8606,12 @@
       "fr": "Déconnecter",
       "pt-br": "Desconectar"
     },
-    "See an ID check example": {}
+    "See an ID check example": {
+      "ja": "本人確認の例を見る",
+      "ko": "신분증 확인 예시 보기",
+      "fr": "Voir un exemple de vérification d’identité",
+      "pt-br": "Ver um exemplo de verificação de identidade"
+    }
   },
   "ask": {
     "Ask AI": {
@@ -9801,9 +9882,24 @@
       "fr": "{name} a atteint son plafond",
       "pt-br": "{name} atingiu o limite"
     },
-    "Come back with the same address": {},
-    "{count} public link": {},
-    "{count} public links": {}
+    "Come back with the same address": {
+      "ja": "同じアドレスで元に戻ります",
+      "ko": "같은 주소로 다시 열립니다",
+      "fr": "Réapparaissent à la même adresse",
+      "pt-br": "Voltam com o mesmo endereço"
+    },
+    "{count} public link": {
+      "ja": "{count}件の公開リンク",
+      "ko": "공개 링크 {count}개",
+      "fr": "{count} lien public",
+      "pt-br": "{count} link público"
+    },
+    "{count} public links": {
+      "ja": "{count}件の公開リンク",
+      "ko": "공개 링크 {count}개",
+      "fr": "{count} liens publics",
+      "pt-br": "{count} links públicos"
+    }
   },
   "home": {
     "Loading your project": {
@@ -23746,15 +23842,30 @@
       "fr": "Toutes les clés s’arrêtent. Réouverture possible pendant 30 jours.",
       "pt-br": "Todas as chaves param. Você pode reabrir por 30 dias."
     },
-    "Your contract runs until {date}. Priya Nair can tell you what closing means for it": {},
+    "Your contract runs until {date}. Priya Nair can tell you what closing means for it": {
+      "ja": "契約は{date}まで続きます。閉鎖した場合の契約の扱いは、Priya Nairに確認できます",
+      "ko": "계약은 {date}까지입니다. 닫으면 계약이 어떻게 되는지는 Priya Nair 님에게 확인하세요",
+      "fr": "Votre contrat court jusqu’au {date}. Priya Nair peut vous dire ce qu’une fermeture implique",
+      "pt-br": "Seu contrato vai até {date}. Priya Nair pode explicar o que o encerramento significa para ele"
+    },
     "Talk to Priya": {
       "ja": "Priyaに相談する",
       "ko": "Priya 님에게 문의",
       "fr": "Parler à Priya",
       "pt-br": "Falar com Priya"
     },
-    "Turn off now, and come back if you reopen": {},
-    "You can still download receipts.": {}
+    "Turn off now, and come back if you reopen": {
+      "ja": "今すぐオフになり、再開すると元に戻ります",
+      "ko": "지금 꺼지며 다시 열면 돌아옵니다",
+      "fr": "Désactivés maintenant, rétablis si vous rouvrez",
+      "pt-br": "São desativados agora e voltam se você reabrir"
+    },
+    "You can still download receipts.": {
+      "ja": "領収書は引き続きダウンロードできます。",
+      "ko": "영수증은 계속 다운로드할 수 있습니다.",
+      "fr": "Vous pouvez toujours télécharger les reçus.",
+      "pt-br": "Você ainda pode baixar os recibos."
+    }
   },
   "webhooks": {
     "A task succeeds": {
@@ -26519,198 +26630,1032 @@
     }
   },
   "enterprise": {
-    "We want to pay by invoice, and our IT team needs single sign-on.": {},
-    "Ask about Enterprise": {},
-    "For contracts, invoices, single sign-on and higher limits.": {},
+    "We want to pay by invoice, and our IT team needs single sign-on.": {
+      "ja": "請求書で支払いたいと考えています。また、IT部門がシングルサインオンを必要としています。",
+      "ko": "청구서로 결제하고 싶고, IT 팀에 싱글 사인온이 필요합니다.",
+      "fr": "Nous voulons payer sur facture, et notre équipe informatique a besoin de l’authentification unique.",
+      "pt-br": "Queremos pagar por fatura, e nossa equipe de TI precisa de login único."
+    },
+    "Ask about Enterprise": {
+      "ja": "Enterpriseについて問い合わせる",
+      "ko": "Enterprise 문의",
+      "fr": "Se renseigner sur Enterprise",
+      "pt-br": "Perguntar sobre o Enterprise"
+    },
+    "For contracts, invoices, single sign-on and higher limits.": {
+      "ja": "契約、請求書払い、シングルサインオン、上限の引き上げに。",
+      "ko": "계약, 청구서, 싱글 사인온, 더 높은 한도가 필요할 때.",
+      "fr": "Pour les contrats, les factures, l’authentification unique et des limites plus élevées.",
+      "pt-br": "Para contratos, faturas, login único e limites maiores."
+    },
     "We got your message": {
       "ja": "メッセージを受け取りました",
       "ko": "메시지를 받았습니다",
       "fr": "Nous avons bien reçu votre message",
       "pt-br": "Recebemos sua mensagem"
     },
-    "Someone from Runway will reply to {email}.": {},
-    "Your keys, credits and limits stay as they are until you sign something.": {},
-    "Back to billing": {},
-    "See what happens next": {},
-    "We couldn't send your message": {},
-    "Everything you wrote is still here. Try again in a moment.": {},
-    "Enter the name of your company.": {},
-    "Company": {},
-    "You used {count} in the last {days} days.": {},
-    "Credits you expect to use each month": {},
-    "Under {count}": {},
-    "Not sure": {},
-    "Tell us what you need, so the right person can reply.": {},
-    "Don't paste an API key or a password.": {},
-    "What do you need?": {},
+    "Someone from Runway will reply to {email}.": {
+      "ja": "Runwayの担当者が{email}に返信します。",
+      "ko": "Runway 담당자가 {email}로 답변합니다.",
+      "fr": "Une personne de Runway répondra à {email}.",
+      "pt-br": "Alguém da Runway vai responder para {email}."
+    },
+    "Your keys, credits and limits stay as they are until you sign something.": {
+      "ja": "契約に署名するまで、キー、クレジット、上限はそのままです。",
+      "ko": "서명하기 전까지 키, 크레딧, 한도는 그대로입니다.",
+      "fr": "Vos clés, crédits et limites ne changent pas tant que vous n’avez rien signé.",
+      "pt-br": "Suas chaves, créditos e limites ficam como estão até você assinar algo."
+    },
+    "Back to billing": {
+      "ja": "お支払いに戻る",
+      "ko": "결제로 돌아가기",
+      "fr": "Retour à la facturation",
+      "pt-br": "Voltar para cobrança"
+    },
+    "See what happens next": {
+      "ja": "次の流れを見る",
+      "ko": "다음 단계 보기",
+      "fr": "Voir la suite",
+      "pt-br": "Ver o que acontece depois"
+    },
+    "We couldn't send your message": {
+      "ja": "メッセージを送信できませんでした",
+      "ko": "메시지를 보내지 못했습니다",
+      "fr": "Impossible d’envoyer votre message",
+      "pt-br": "Não foi possível enviar sua mensagem"
+    },
+    "Everything you wrote is still here. Try again in a moment.": {
+      "ja": "入力した内容は残っています。少ししてからもう一度お試しください。",
+      "ko": "작성한 내용은 그대로 있습니다. 잠시 후 다시 시도하세요.",
+      "fr": "Tout ce que vous avez écrit est conservé. Réessayez dans un instant.",
+      "pt-br": "Tudo o que você escreveu continua aqui. Tente de novo daqui a pouco."
+    },
+    "Enter the name of your company.": {
+      "ja": "会社名を入力してください。",
+      "ko": "회사 이름을 입력하세요.",
+      "fr": "Saisissez le nom de votre entreprise.",
+      "pt-br": "Digite o nome da sua empresa."
+    },
+    "Company": {
+      "ja": "会社",
+      "ko": "회사",
+      "fr": "Entreprise",
+      "pt-br": "Empresa"
+    },
+    "You used {count} in the last {days} days.": {
+      "ja": "過去{days}日間に{count}クレジットを使いました。",
+      "ko": "지난 {days}일 동안 {count}크레딧을 사용했습니다.",
+      "fr": "Vous en avez utilisé {count} ces {days} derniers jours.",
+      "pt-br": "Você usou {count} nos últimos {days} dias."
+    },
+    "Credits you expect to use each month": {
+      "ja": "1か月に使う見込みのクレジット",
+      "ko": "매월 사용할 것으로 예상하는 크레딧",
+      "fr": "Crédits que vous pensez utiliser chaque mois",
+      "pt-br": "Créditos que você espera usar por mês"
+    },
+    "Under {count}": {
+      "ja": "{count}未満",
+      "ko": "{count} 미만",
+      "fr": "Moins de {count}",
+      "pt-br": "Menos de {count}"
+    },
+    "Not sure": {
+      "ja": "わからない",
+      "ko": "잘 모름",
+      "fr": "Je ne sais pas",
+      "pt-br": "Não sei"
+    },
+    "Tell us what you need, so the right person can reply.": {
+      "ja": "適切な担当者が返信できるよう、必要なことを入力してください。",
+      "ko": "알맞은 담당자가 답변할 수 있도록 필요한 내용을 알려 주세요.",
+      "fr": "Dites-nous ce dont vous avez besoin, pour que la bonne personne vous réponde.",
+      "pt-br": "Conte do que você precisa, para que a pessoa certa responda."
+    },
+    "Don't paste an API key or a password.": {
+      "ja": "APIキーやパスワードは貼り付けないでください。",
+      "ko": "API 키나 비밀번호를 붙여넣지 마세요.",
+      "fr": "Ne collez ni clé API ni mot de passe.",
+      "pt-br": "Não cole uma chave de API nem uma senha."
+    },
+    "What do you need?": {
+      "ja": "何が必要ですか？",
+      "ko": "무엇이 필요하신가요?",
+      "fr": "De quoi avez-vous besoin ?",
+      "pt-br": "Do que você precisa?"
+    },
     "Send message": {
       "ja": "メッセージを送信",
       "ko": "메시지 보내기",
       "fr": "Envoyer le message",
       "pt-br": "Enviar mensagem"
     },
-    "What happens next": {},
-    "We talk about what you need": {},
-    "Someone from Runway replies by email": {},
-    "You can try it first": {},
-    "A pilot has its own credits and an end date": {},
-    "Your company signs a contract": {},
-    "It sets your price, credits and limits": {},
-    "You set it up here": {},
-    "Your projects and keys stay in {organization}": {},
-    "Loading your setup": {},
-    "A pilot is running": {},
-    "The pilot ends soon": {},
-    "Pilot credits are used up": {},
-    "The pilot has ended": {},
-    "Waiting for a signature": {},
-    "Everyone has signed": {},
-    "The contract starts": {},
-    "Some steps are done": {},
-    "Setup is finished": {},
-    "What a developer sees": {},
-    "The page can't load": {},
-    "Choose a later day to see what happens after you ask.": {},
-    "The contract and prices are made up.": {},
-    "Set up {organization} Enterprise": {},
-    "We couldn't load your setup": {},
-    "Your contract and keys are not affected.": {},
-    "Use purchased credits": {},
-    "{project} uses purchased credits now": {},
-    "Requests work again, with your usual limits. You have {count} credits.": {},
-    "New requests stop on {date} unless a contract starts first.": {},
-    "Ask Priya for more": {},
-    "Your pilot ended on {date}": {},
-    "Your pilot credits are used up": {},
-    "Your keys, results and usage are still here.": {},
-    "Priya can add more until {date}, or you can use purchased credits.": {},
-    "Your Enterprise pilot": {},
-    "Try Enterprise with your own app before you sign a contract.": {},
-    "Pilot credits": {},
-    "{used} of {total}": {},
-    "What was left ended with the pilot.": {},
-    "Used up on {date}. Nothing was charged.": {},
-    "When they run out, requests stop. Nothing is charged.": {},
-    "Pilot": {},
-    "{count} tasks at once for each model": {},
-    "Account manager": {},
-    "What you can do": {},
-    "Before it ends": {},
-    "Start a contract": {},
-    "Your project and keys carry over": {},
-    "Use them": {},
-    "Go back to purchased credits": {},
-    "You have {count}. Your usual limits apply again": {},
-    "Set up single sign-on": {},
-    "Set up": {},
-    "Test single sign-on": {},
-    "It works in a pilot too": {},
-    "Check your usage": {},
-    "It helps you choose how many credits to commit to": {},
-    "Decide what comes next": {},
-    "A contract, or purchased credits again": {},
-    "Your pilot ends in {count} day": {},
-    "Your pilot ends in {count} days": {},
-    "Connect single sign-on": {},
-    "So people log in with your company account": {},
-    "Okta, required for {domain}": {},
-    "Add an invoice contact": {},
-    "Invoices go to Dana Wells until you do": {},
-    "Invite your team": {},
-    "You're the only person so far": {},
-    "Move your current project": {},
-    "{project} still uses purchased credits": {},
-    "{project} uses contract credits": {},
-    "Create your first production key": {},
-    "It will use contract credits": {},
-    "{key}, used a minute ago": {},
-    "Invite": {},
-    "Review moving {project}": {},
+    "What happens next": {
+      "ja": "次の流れ",
+      "ko": "다음 단계",
+      "fr": "La suite",
+      "pt-br": "O que acontece depois"
+    },
+    "We talk about what you need": {
+      "ja": "必要なことを相談します",
+      "ko": "필요한 내용을 상의합니다",
+      "fr": "Nous parlons de vos besoins",
+      "pt-br": "Conversamos sobre o que você precisa"
+    },
+    "Someone from Runway replies by email": {
+      "ja": "Runwayの担当者がメールで返信します",
+      "ko": "Runway 담당자가 이메일로 답변합니다",
+      "fr": "Une personne de Runway répond par e-mail",
+      "pt-br": "Alguém da Runway responde por e-mail"
+    },
+    "You can try it first": {
+      "ja": "先に試すことができます",
+      "ko": "먼저 사용해 볼 수 있습니다",
+      "fr": "Vous pouvez d’abord l’essayer",
+      "pt-br": "Você pode testar antes"
+    },
+    "A pilot has its own credits and an end date": {
+      "ja": "パイロットには専用のクレジットと終了日があります",
+      "ko": "파일럿에는 별도의 크레딧과 종료일이 있습니다",
+      "fr": "Un pilote a ses propres crédits et une date de fin",
+      "pt-br": "Um piloto tem créditos próprios e uma data de término"
+    },
+    "Your company signs a contract": {
+      "ja": "会社が契約に署名します",
+      "ko": "회사가 계약에 서명합니다",
+      "fr": "Votre entreprise signe un contrat",
+      "pt-br": "Sua empresa assina um contrato"
+    },
+    "It sets your price, credits and limits": {
+      "ja": "料金、クレジット、上限が決まります",
+      "ko": "가격, 크레딧, 한도가 정해집니다",
+      "fr": "Il fixe votre prix, vos crédits et vos limites",
+      "pt-br": "Ele define seu preço, créditos e limites"
+    },
+    "You set it up here": {
+      "ja": "ここで設定します",
+      "ko": "여기에서 설정합니다",
+      "fr": "Vous configurez tout ici",
+      "pt-br": "Você configura aqui"
+    },
+    "Your projects and keys stay in {organization}": {
+      "ja": "プロジェクトとキーは{organization}に残ります",
+      "ko": "프로젝트와 키는 {organization}에 그대로 있습니다",
+      "fr": "Vos projets et vos clés restent dans {organization}",
+      "pt-br": "Seus projetos e chaves ficam em {organization}"
+    },
+    "Loading your setup": {
+      "ja": "設定を読み込んでいます",
+      "ko": "설정을 불러오는 중",
+      "fr": "Chargement de votre configuration",
+      "pt-br": "Carregando sua configuração"
+    },
+    "A pilot is running": {
+      "ja": "パイロット実施中",
+      "ko": "파일럿 진행 중",
+      "fr": "Un pilote est en cours",
+      "pt-br": "Um piloto está em andamento"
+    },
+    "The pilot ends soon": {
+      "ja": "パイロットがまもなく終了",
+      "ko": "파일럿이 곧 종료됨",
+      "fr": "Le pilote se termine bientôt",
+      "pt-br": "O piloto termina em breve"
+    },
+    "Pilot credits are used up": {
+      "ja": "パイロットのクレジットを使い切った",
+      "ko": "파일럿 크레딧을 모두 사용함",
+      "fr": "Les crédits du pilote sont épuisés",
+      "pt-br": "Os créditos do piloto acabaram"
+    },
+    "The pilot has ended": {
+      "ja": "パイロットが終了した",
+      "ko": "파일럿이 종료됨",
+      "fr": "Le pilote est terminé",
+      "pt-br": "O piloto terminou"
+    },
+    "Waiting for a signature": {
+      "ja": "署名待ち",
+      "ko": "서명 대기 중",
+      "fr": "En attente d’une signature",
+      "pt-br": "Esperando uma assinatura"
+    },
+    "Everyone has signed": {
+      "ja": "全員が署名済み",
+      "ko": "모두 서명함",
+      "fr": "Tout le monde a signé",
+      "pt-br": "Todos assinaram"
+    },
+    "The contract starts": {
+      "ja": "契約が始まる",
+      "ko": "계약이 시작됨",
+      "fr": "Le contrat commence",
+      "pt-br": "O contrato começa"
+    },
+    "Some steps are done": {
+      "ja": "一部の手順が完了",
+      "ko": "일부 단계 완료",
+      "fr": "Certaines étapes sont terminées",
+      "pt-br": "Algumas etapas estão prontas"
+    },
+    "Setup is finished": {
+      "ja": "設定が完了しました",
+      "ko": "설정이 완료되었습니다",
+      "fr": "La configuration est terminée",
+      "pt-br": "A configuração terminou"
+    },
+    "What a developer sees": {
+      "ja": "開発者に見える画面",
+      "ko": "개발자에게 보이는 화면",
+      "fr": "Ce que voit un développeur",
+      "pt-br": "O que um desenvolvedor vê"
+    },
+    "The page can't load": {
+      "ja": "ページを読み込めない",
+      "ko": "페이지를 불러올 수 없음",
+      "fr": "La page ne se charge pas",
+      "pt-br": "A página não carrega"
+    },
+    "Choose a later day to see what happens after you ask.": {
+      "ja": "問い合わせのあとの流れを見るには、後の日を選んでください。",
+      "ko": "문의한 뒤에 어떻게 되는지 보려면 이후 날짜를 선택하세요.",
+      "fr": "Choisissez un jour ultérieur pour voir ce qui suit votre demande.",
+      "pt-br": "Escolha um dia posterior para ver o que acontece depois que você pergunta."
+    },
+    "The contract and prices are made up.": {
+      "ja": "契約と料金は架空のものです。",
+      "ko": "계약과 가격은 가상으로 만든 것입니다.",
+      "fr": "Le contrat et les prix sont fictifs.",
+      "pt-br": "O contrato e os preços são fictícios."
+    },
+    "Set up {organization} Enterprise": {
+      "ja": "{organization} Enterpriseを設定",
+      "ko": "{organization} Enterprise 설정",
+      "fr": "Configurer {organization} Enterprise",
+      "pt-br": "Configurar {organization} Enterprise"
+    },
+    "We couldn't load your setup": {
+      "ja": "設定を読み込めませんでした",
+      "ko": "설정을 불러오지 못했습니다",
+      "fr": "Impossible de charger votre configuration",
+      "pt-br": "Não foi possível carregar sua configuração"
+    },
+    "Your contract and keys are not affected.": {
+      "ja": "契約とキーに影響はありません。",
+      "ko": "계약과 키에는 영향이 없습니다.",
+      "fr": "Votre contrat et vos clés ne sont pas concernés.",
+      "pt-br": "Seu contrato e suas chaves não foram afetados."
+    },
+    "Use purchased credits": {
+      "ja": "購入済みクレジットを使う",
+      "ko": "구매한 크레딧 사용",
+      "fr": "Utiliser les crédits achetés",
+      "pt-br": "Usar créditos comprados"
+    },
+    "{project} uses purchased credits now": {
+      "ja": "{project}は購入済みクレジットを使うようになりました",
+      "ko": "이제 {project} 프로젝트는 구매한 크레딧을 사용합니다",
+      "fr": "{project} utilise désormais les crédits achetés",
+      "pt-br": "{project} agora usa créditos comprados"
+    },
+    "Requests work again, with your usual limits. You have {count} credits.": {
+      "ja": "リクエストが再び使えるようになりました。上限は通常どおりです。{count}クレジットがあります。",
+      "ko": "평소 한도로 요청이 다시 작동합니다. {count}크레딧이 있습니다.",
+      "fr": "Les requêtes fonctionnent à nouveau, avec vos limites habituelles. Vous avez {count} crédits.",
+      "pt-br": "As requisições voltaram a funcionar, com seus limites normais. Você tem {count} créditos."
+    },
+    "New requests stop on {date} unless a contract starts first.": {
+      "ja": "先に契約が始まらない場合、新しいリクエストは{date}に止まります。",
+      "ko": "그 전에 계약이 시작되지 않으면 {date}에 새 요청이 중단됩니다.",
+      "fr": "Les nouvelles requêtes s’arrêteront le {date}, sauf si un contrat commence avant.",
+      "pt-br": "Novas requisições param em {date}, a menos que um contrato comece antes."
+    },
+    "Ask Priya for more": {
+      "ja": "Priyaに追加を依頼",
+      "ko": "Priya 님에게 추가 요청",
+      "fr": "En demander plus à Priya",
+      "pt-br": "Pedir mais a Priya"
+    },
+    "Your pilot ended on {date}": {
+      "ja": "パイロットは{date}に終了しました",
+      "ko": "파일럿이 {date}에 종료되었습니다",
+      "fr": "Votre pilote s’est terminé le {date}",
+      "pt-br": "Seu piloto terminou em {date}"
+    },
+    "Your pilot credits are used up": {
+      "ja": "パイロットのクレジットを使い切りました",
+      "ko": "파일럿 크레딧을 모두 사용했습니다",
+      "fr": "Vos crédits pilotes sont épuisés",
+      "pt-br": "Seus créditos do piloto acabaram"
+    },
+    "Your keys, results and usage are still here.": {
+      "ja": "キー、結果、使用状況は残っています。",
+      "ko": "키, 결과, 사용량은 그대로 있습니다.",
+      "fr": "Vos clés, vos résultats et votre utilisation sont toujours là.",
+      "pt-br": "Suas chaves, resultados e uso continuam aqui."
+    },
+    "Priya can add more until {date}, or you can use purchased credits.": {
+      "ja": "{date}まではPriyaが追加できます。購入済みクレジットを使うこともできます。",
+      "ko": "{date}까지 Priya 님이 추가할 수 있으며, 구매한 크레딧을 사용할 수도 있습니다.",
+      "fr": "Priya peut en ajouter jusqu’au {date}, ou vous pouvez utiliser les crédits achetés.",
+      "pt-br": "Priya pode adicionar mais até {date}, ou você pode usar créditos comprados."
+    },
+    "Your Enterprise pilot": {
+      "ja": "Enterpriseのパイロット",
+      "ko": "Enterprise 파일럿",
+      "fr": "Votre pilote Enterprise",
+      "pt-br": "Seu piloto do Enterprise"
+    },
+    "Try Enterprise with your own app before you sign a contract.": {
+      "ja": "契約に署名する前に、自分のアプリでEnterpriseを試せます。",
+      "ko": "계약에 서명하기 전에 내 앱으로 Enterprise를 사용해 보세요.",
+      "fr": "Essayez Enterprise avec votre propre application avant de signer un contrat.",
+      "pt-br": "Teste o Enterprise com seu próprio app antes de assinar um contrato."
+    },
+    "Pilot credits": {
+      "ja": "パイロットのクレジット",
+      "ko": "파일럿 크레딧",
+      "fr": "Crédits du pilote",
+      "pt-br": "Créditos do piloto"
+    },
+    "{used} of {total}": {
+      "ja": "{used} / {total}",
+      "ko": "{total} 중 {used}",
+      "fr": "{used} sur {total}",
+      "pt-br": "{used} de {total}"
+    },
+    "What was left ended with the pilot.": {
+      "ja": "残っていた分は、パイロットの終了とともになくなりました。",
+      "ko": "남은 크레딧은 파일럿과 함께 종료되었습니다.",
+      "fr": "Le reste a pris fin avec le pilote.",
+      "pt-br": "O que restava acabou junto com o piloto."
+    },
+    "Used up on {date}. Nothing was charged.": {
+      "ja": "{date}に使い切りました。請求は発生していません。",
+      "ko": "{date}에 모두 사용했습니다. 청구된 금액은 없습니다.",
+      "fr": "Épuisés le {date}. Rien n’a été débité.",
+      "pt-br": "Acabaram em {date}. Nada foi cobrado."
+    },
+    "When they run out, requests stop. Nothing is charged.": {
+      "ja": "なくなるとリクエストは止まります。請求は発生しません。",
+      "ko": "다 쓰면 요청이 중단됩니다. 청구되는 금액은 없습니다.",
+      "fr": "Une fois épuisés, les requêtes s’arrêtent. Rien n’est débité.",
+      "pt-br": "Quando acabam, as requisições param. Nada é cobrado."
+    },
+    "Pilot": {
+      "ja": "パイロット",
+      "ko": "파일럿",
+      "fr": "Pilote",
+      "pt-br": "Piloto"
+    },
+    "{count} tasks at once for each model": {
+      "ja": "モデルごとに同時に{count}件のタスク",
+      "ko": "모델마다 동시에 작업 {count}개",
+      "fr": "{count} tâches simultanées par modèle",
+      "pt-br": "{count} tarefas ao mesmo tempo por modelo"
+    },
+    "Account manager": {
+      "ja": "アカウント担当者",
+      "ko": "계정 담당자",
+      "fr": "Responsable de compte",
+      "pt-br": "Gerente de conta"
+    },
+    "What you can do": {
+      "ja": "できること",
+      "ko": "할 수 있는 일",
+      "fr": "Ce que vous pouvez faire",
+      "pt-br": "O que você pode fazer"
+    },
+    "Before it ends": {
+      "ja": "終了する前に",
+      "ko": "종료되기 전에",
+      "fr": "Avant la fin",
+      "pt-br": "Antes de terminar"
+    },
+    "Start a contract": {
+      "ja": "契約を始める",
+      "ko": "계약 시작하기",
+      "fr": "Commencer un contrat",
+      "pt-br": "Começar um contrato"
+    },
+    "Your project and keys carry over": {
+      "ja": "プロジェクトとキーは引き継がれます",
+      "ko": "프로젝트와 키가 그대로 이어집니다",
+      "fr": "Votre projet et vos clés sont conservés",
+      "pt-br": "Seu projeto e suas chaves continuam"
+    },
+    "Use them": {
+      "ja": "使う",
+      "ko": "사용하기",
+      "fr": "Les utiliser",
+      "pt-br": "Usar"
+    },
+    "Go back to purchased credits": {
+      "ja": "購入済みクレジットに戻す",
+      "ko": "구매한 크레딧으로 돌아가기",
+      "fr": "Revenir aux crédits achetés",
+      "pt-br": "Voltar aos créditos comprados"
+    },
+    "You have {count}. Your usual limits apply again": {
+      "ja": "{count}クレジットがあります。通常の上限に戻ります",
+      "ko": "{count}크레딧이 있습니다. 평소 한도가 다시 적용됩니다",
+      "fr": "Vous en avez {count}. Vos limites habituelles s’appliquent à nouveau",
+      "pt-br": "Você tem {count}. Seus limites normais voltam a valer"
+    },
+    "Set up single sign-on": {
+      "ja": "シングルサインオンを設定",
+      "ko": "싱글 사인온 설정",
+      "fr": "Configurer l’authentification unique",
+      "pt-br": "Configurar login único"
+    },
+    "Set up": {
+      "ja": "設定",
+      "ko": "설정하기",
+      "fr": "Configurer",
+      "pt-br": "Configurar"
+    },
+    "Test single sign-on": {
+      "ja": "シングルサインオンを試す",
+      "ko": "싱글 사인온 테스트",
+      "fr": "Tester l’authentification unique",
+      "pt-br": "Testar login único"
+    },
+    "It works in a pilot too": {
+      "ja": "パイロットでも使えます",
+      "ko": "파일럿에서도 작동합니다",
+      "fr": "Elle fonctionne aussi pendant un pilote",
+      "pt-br": "Também funciona em um piloto"
+    },
+    "Check your usage": {
+      "ja": "使用状況を確認",
+      "ko": "사용량 확인",
+      "fr": "Vérifier votre utilisation",
+      "pt-br": "Conferir seu uso"
+    },
+    "It helps you choose how many credits to commit to": {
+      "ja": "契約するクレジット数を決めるのに役立ちます",
+      "ko": "약정할 크레딧 양을 정하는 데 도움이 됩니다",
+      "fr": "Utile pour choisir le nombre de crédits à engager",
+      "pt-br": "Ajuda a escolher quantos créditos contratar"
+    },
+    "Decide what comes next": {
+      "ja": "次にどうするかを決める",
+      "ko": "다음 단계 정하기",
+      "fr": "Décider de la suite",
+      "pt-br": "Decidir o próximo passo"
+    },
+    "A contract, or purchased credits again": {
+      "ja": "契約するか、購入済みクレジットに戻すか",
+      "ko": "계약, 또는 다시 구매한 크레딧",
+      "fr": "Un contrat, ou de nouveau les crédits achetés",
+      "pt-br": "Um contrato ou créditos comprados de novo"
+    },
+    "Your pilot ends in {count} day": {
+      "ja": "パイロットはあと{count}日で終了します",
+      "ko": "파일럿이 {count}일 뒤 종료됩니다",
+      "fr": "Votre pilote se termine dans {count} jour",
+      "pt-br": "Seu piloto termina em {count} dia"
+    },
+    "Your pilot ends in {count} days": {
+      "ja": "パイロットはあと{count}日で終了します",
+      "ko": "파일럿이 {count}일 뒤 종료됩니다",
+      "fr": "Votre pilote se termine dans {count} jours",
+      "pt-br": "Seu piloto termina em {count} dias"
+    },
+    "Connect single sign-on": {
+      "ja": "シングルサインオンを接続",
+      "ko": "싱글 사인온 연결",
+      "fr": "Connecter l’authentification unique",
+      "pt-br": "Conectar login único"
+    },
+    "So people log in with your company account": {
+      "ja": "メンバーが会社のアカウントでログインできるようにします",
+      "ko": "사람들이 회사 계정으로 로그인하게 합니다",
+      "fr": "Pour que chacun se connecte avec son compte d’entreprise",
+      "pt-br": "Para as pessoas entrarem com a conta da empresa"
+    },
+    "Okta, required for {domain}": {
+      "ja": "Okta、{domain}では必須",
+      "ko": "Okta, {domain} 필수",
+      "fr": "Okta, obligatoire pour {domain}",
+      "pt-br": "Okta, obrigatório para {domain}"
+    },
+    "Add an invoice contact": {
+      "ja": "請求書の連絡先を追加",
+      "ko": "청구서 연락처 추가",
+      "fr": "Ajouter un contact de facturation",
+      "pt-br": "Adicionar um contato de faturas"
+    },
+    "Invoices go to Dana Wells until you do": {
+      "ja": "追加するまで、請求書はDana Wellsに届きます",
+      "ko": "추가할 때까지 청구서는 Dana Wells 님에게 갑니다",
+      "fr": "D’ici là, les factures sont envoyées à Dana Wells",
+      "pt-br": "Até lá, as faturas vão para Dana Wells"
+    },
+    "Invite your team": {
+      "ja": "チームを招待",
+      "ko": "팀 초대",
+      "fr": "Inviter votre équipe",
+      "pt-br": "Convidar sua equipe"
+    },
+    "You're the only person so far": {
+      "ja": "今はあなた1人だけです",
+      "ko": "아직 혼자입니다",
+      "fr": "Pour l’instant, il n’y a que vous",
+      "pt-br": "Por enquanto, só tem você"
+    },
+    "Move your current project": {
+      "ja": "今のプロジェクトを移行",
+      "ko": "현재 프로젝트 옮기기",
+      "fr": "Transférer votre projet actuel",
+      "pt-br": "Mover seu projeto atual"
+    },
+    "{project} still uses purchased credits": {
+      "ja": "{project}はまだ購入済みクレジットを使っています",
+      "ko": "{project} 프로젝트는 아직 구매한 크레딧을 사용합니다",
+      "fr": "{project} utilise encore les crédits achetés",
+      "pt-br": "{project} ainda usa créditos comprados"
+    },
+    "{project} uses contract credits": {
+      "ja": "{project}は契約クレジットを使っています",
+      "ko": "{project} 프로젝트는 계약 크레딧을 사용합니다",
+      "fr": "{project} utilise les crédits du contrat",
+      "pt-br": "{project} usa créditos do contrato"
+    },
+    "Create your first production key": {
+      "ja": "最初の本番用キーを作成",
+      "ko": "첫 프로덕션 키 만들기",
+      "fr": "Créer votre première clé de production",
+      "pt-br": "Criar sua primeira chave de produção"
+    },
+    "It will use contract credits": {
+      "ja": "契約クレジットを使います",
+      "ko": "계약 크레딧을 사용합니다",
+      "fr": "Elle utilisera les crédits du contrat",
+      "pt-br": "Ela vai usar créditos do contrato"
+    },
+    "{key}, used a minute ago": {
+      "ja": "{key}、1分前に使用",
+      "ko": "{key}, 1분 전 사용",
+      "fr": "{key}, utilisée il y a une minute",
+      "pt-br": "{key}, usada há um minuto"
+    },
+    "Invite": {
+      "ja": "招待",
+      "ko": "초대",
+      "fr": "Inviter",
+      "pt-br": "Convidar"
+    },
+    "Review moving {project}": {
+      "ja": "{project}の移行を確認",
+      "ko": "{project} 이전 검토",
+      "fr": "Vérifier le transfert de {project}",
+      "pt-br": "Revisar a mudança de {project}"
+    },
     "Create key": {
       "ja": "キーを作成",
       "ko": "키 만들기",
       "fr": "Créer la clé",
       "pt-br": "Criar chave"
     },
-    "{key} made its first request. This list goes away tomorrow.": {},
-    "{project} uses contract credits now": {},
-    "Its keys kept working, and nothing changes in your code.": {},
-    "Invoice contact added": {},
-    "{email} gets the next invoice. They don't need a Runway account.": {},
-    "Your contract is active": {},
-    "Contract credits and limits are on now.": {},
-    "Open billing": {},
-    "Your contract started on {date}.": {},
-    "{name} is your account manager.": {},
-    "Setup": {},
-    "{done} of {total} done": {},
-    "All done.": {},
-    "Do these in any order.": {},
-    "A contract also changes how an organization is closed.": {},
-    "See organization settings with a contract": {},
-    "You can do this one": {},
-    "For owners and admins": {},
-    "Ask {name}": {},
-    "{name} is setting this up": {},
-    "Your role is Developer, so the contract and invoices aren't shown to you.": {},
-    "{count} person": {},
-    "{count} people": {},
-    "They get invoices and payment reminders by email. They don't need a Runway account, and they can't log in.": {},
-    "Add contact": {},
-    "The contact wasn't added": {},
-    "A shared address works well, so invoices still arrive if someone leaves.": {},
-    "We print it on every invoice.": {},
-    "Purchase order number (optional)": {},
-    "These are samples, and you can't type your own here.": {},
-    "Move {project} to your contract": {},
-    "This takes a few seconds. Your app keeps running.": {},
-    "Moving…": {},
-    "Move project": {},
-    "We couldn't move the project": {},
-    "Nothing changed. {project} still uses purchased credits.": {},
-    "All keep working. Nothing changes in your code": {},
-    "New requests use contract credits": {},
-    "{credits} purchased credits": {},
-    "Stay in {organization}. Ask Priya how you can use them": {},
-    "Turns off, so your card isn't charged": {},
-    "Your contract limits apply": {},
-    "Until then you use purchased credits": {},
-    "{organization} Enterprise": {},
-    "Everyone has signed. Your contract starts on {date}.": {},
-    "Your contract is ready. {name} needs to sign it.": {},
-    "Progress": {},
-    "The contract wasn't sent again": {},
-    "Sent again": {},
-    "Terms agreed": {},
-    "{date}, by {name} and {other}": {},
-    "Send the contract to {name} again": {},
-    "Send it again": {},
-    "Signed by {name}": {},
-    "{date}, by {name}": {},
-    "Sent to {email} on {date}": {},
-    "After {organization} signs": {},
-    "Contract starts": {},
-    "{date}, if both sides have signed.": {},
-    "In {count} day": {},
-    "In {count} days": {},
-    "Your contract": {},
-    "Contract credits": {},
+    "{key} made its first request. This list goes away tomorrow.": {
+      "ja": "{key}で最初のリクエストが実行されました。このリストは明日消えます。",
+      "ko": "{key} 키로 첫 요청을 보냈습니다. 이 목록은 내일 사라집니다.",
+      "fr": "{key} a servi à une première requête. Cette liste disparaîtra demain.",
+      "pt-br": "{key} fez a primeira requisição. Esta lista some amanhã."
+    },
+    "{project} uses contract credits now": {
+      "ja": "{project}は契約クレジットを使うようになりました",
+      "ko": "이제 {project} 프로젝트는 계약 크레딧을 사용합니다",
+      "fr": "{project} utilise désormais les crédits du contrat",
+      "pt-br": "{project} agora usa créditos do contrato"
+    },
+    "Its keys kept working, and nothing changes in your code.": {
+      "ja": "キーは止まることなく使えており、コードの変更も不要です。",
+      "ko": "키는 계속 작동했으며 코드에서 바꿀 것은 없습니다.",
+      "fr": "Ses clés ont continué de fonctionner, et rien ne change dans votre code.",
+      "pt-br": "As chaves continuaram funcionando, e nada muda no seu código."
+    },
+    "Invoice contact added": {
+      "ja": "請求書の連絡先を追加しました",
+      "ko": "청구서 연락처를 추가했습니다",
+      "fr": "Contact de facturation ajouté",
+      "pt-br": "Contato de faturas adicionado"
+    },
+    "{email} gets the next invoice. They don't need a Runway account.": {
+      "ja": "次の請求書は{email}に届きます。Runwayアカウントは必要ありません。",
+      "ko": "다음 청구서는 {email}로 갑니다. Runway 계정이 없어도 됩니다.",
+      "fr": "{email} recevra la prochaine facture, sans avoir besoin d’un compte Runway.",
+      "pt-br": "{email} recebe a próxima fatura. Não é preciso ter uma conta Runway."
+    },
+    "Your contract is active": {
+      "ja": "契約が有効になりました",
+      "ko": "계약이 활성 상태입니다",
+      "fr": "Votre contrat est actif",
+      "pt-br": "Seu contrato está ativo"
+    },
+    "Contract credits and limits are on now.": {
+      "ja": "契約クレジットと契約の上限が適用されています。",
+      "ko": "이제 계약 크레딧과 한도가 적용됩니다.",
+      "fr": "Les crédits et les limites du contrat s’appliquent désormais.",
+      "pt-br": "Os créditos e limites do contrato já estão valendo."
+    },
+    "Open billing": {
+      "ja": "お支払いを開く",
+      "ko": "결제 열기",
+      "fr": "Ouvrir la facturation",
+      "pt-br": "Abrir cobrança"
+    },
+    "Your contract started on {date}.": {
+      "ja": "契約は{date}に始まりました。",
+      "ko": "계약이 {date}에 시작되었습니다.",
+      "fr": "Votre contrat a commencé le {date}.",
+      "pt-br": "Seu contrato começou em {date}."
+    },
+    "{name} is your account manager.": {
+      "ja": "アカウント担当者は{name}です。",
+      "ko": "계정 담당자는 {name} 님입니다.",
+      "fr": "{name} est votre responsable de compte.",
+      "pt-br": "{name} cuida da sua conta."
+    },
+    "Setup": {
+      "ja": "設定",
+      "ko": "설정",
+      "fr": "Configuration",
+      "pt-br": "Configuração"
+    },
+    "{done} of {total} done": {
+      "ja": "{done} / {total} 完了",
+      "ko": "{total}개 중 {done}개 완료",
+      "fr": "{done} sur {total} terminées",
+      "pt-br": "{done} de {total} prontas"
+    },
+    "All done.": {
+      "ja": "すべて完了しました。",
+      "ko": "모두 완료되었습니다.",
+      "fr": "Tout est terminé.",
+      "pt-br": "Tudo pronto."
+    },
+    "Do these in any order.": {
+      "ja": "順番は自由です。",
+      "ko": "순서는 상관없습니다.",
+      "fr": "Dans l’ordre de votre choix.",
+      "pt-br": "Faça em qualquer ordem."
+    },
+    "A contract also changes how an organization is closed.": {
+      "ja": "契約があると、組織を閉鎖する方法も変わります。",
+      "ko": "계약이 있으면 조직을 닫는 방법도 달라집니다.",
+      "fr": "Un contrat change aussi la façon de fermer une organisation.",
+      "pt-br": "Um contrato também muda como uma organização é encerrada."
+    },
+    "See organization settings with a contract": {
+      "ja": "契約がある組織の設定を見る",
+      "ko": "계약이 있는 조직 설정 보기",
+      "fr": "Voir les réglages d’une organisation avec contrat",
+      "pt-br": "Ver configurações de organização com contrato"
+    },
+    "You can do this one": {
+      "ja": "あなたが対応できます",
+      "ko": "직접 할 수 있습니다",
+      "fr": "À votre portée",
+      "pt-br": "Você pode fazer esta"
+    },
+    "For owners and admins": {
+      "ja": "オーナーと管理者向け",
+      "ko": "소유자 및 관리자용",
+      "fr": "Pour les propriétaires et les administrateurs",
+      "pt-br": "Para proprietários e administradores"
+    },
+    "Ask {name}": {
+      "ja": "{name}さんに依頼",
+      "ko": "{name} 님에게 문의",
+      "fr": "Demander à {name}",
+      "pt-br": "Falar com {name}"
+    },
+    "{name} is setting this up": {
+      "ja": "{name}さんが設定しています",
+      "ko": "{name} 님이 설정하고 있습니다",
+      "fr": "{name} s’occupe de la configuration",
+      "pt-br": "{name} está configurando isto"
+    },
+    "Your role is Developer, so the contract and invoices aren't shown to you.": {
+      "ja": "ロールが開発者のため、契約と請求書は表示されません。",
+      "ko": "역할이 개발자이므로 계약과 청구서가 표시되지 않습니다.",
+      "fr": "Votre rôle est Développeur : le contrat et les factures ne vous sont pas présentés.",
+      "pt-br": "Sua função é Desenvolvedor, então o contrato e as faturas não aparecem para você."
+    },
+    "{count} person": {
+      "ja": "{count}人",
+      "ko": "{count}명",
+      "fr": "{count} personne",
+      "pt-br": "{count} pessoa"
+    },
+    "{count} people": {
+      "ja": "{count}人",
+      "ko": "{count}명",
+      "fr": "{count} personnes",
+      "pt-br": "{count} pessoas"
+    },
+    "They get invoices and payment reminders by email. They don't need a Runway account, and they can't log in.": {
+      "ja": "請求書と支払いのリマインドがメールで届きます。Runwayアカウントは不要で、ログインはできません。",
+      "ko": "청구서와 결제 알림을 이메일로 받습니다. Runway 계정이 필요 없으며 로그인할 수 없습니다.",
+      "fr": "Ce contact reçoit les factures et les rappels de paiement par e-mail. Il n’a pas besoin de compte Runway et ne peut pas se connecter.",
+      "pt-br": "O contato recebe faturas e lembretes de pagamento por e-mail. Não precisa de conta Runway e não pode entrar."
+    },
+    "Add contact": {
+      "ja": "連絡先を追加",
+      "ko": "연락처 추가",
+      "fr": "Ajouter le contact",
+      "pt-br": "Adicionar contato"
+    },
+    "The contact wasn't added": {
+      "ja": "連絡先を追加できませんでした",
+      "ko": "연락처를 추가하지 못했습니다",
+      "fr": "Le contact n’a pas été ajouté",
+      "pt-br": "O contato não foi adicionado"
+    },
+    "A shared address works well, so invoices still arrive if someone leaves.": {
+      "ja": "共有のアドレスにすると、担当者が退職しても請求書を受け取れます。",
+      "ko": "공용 주소를 쓰면 누군가 떠나도 청구서를 받을 수 있습니다.",
+      "fr": "Une adresse partagée convient bien : les factures arrivent même si quelqu’un part.",
+      "pt-br": "Um endereço compartilhado funciona bem: as faturas chegam mesmo se alguém sair."
+    },
+    "We print it on every invoice.": {
+      "ja": "すべての請求書に記載されます。",
+      "ko": "모든 청구서에 표시됩니다.",
+      "fr": "Il figure sur chaque facture.",
+      "pt-br": "Ele aparece em todas as faturas."
+    },
+    "Purchase order number (optional)": {
+      "ja": "発注番号（任意）",
+      "ko": "구매 주문 번호(선택 사항)",
+      "fr": "Numéro de bon de commande (facultatif)",
+      "pt-br": "Número do pedido de compra (opcional)"
+    },
+    "These are samples, and you can't type your own here.": {
+      "ja": "これらはサンプルで、ここには自分の情報を入力できません。",
+      "ko": "샘플이므로 여기에 직접 입력할 수 없습니다.",
+      "fr": "Ce sont des exemples, vous ne pouvez pas saisir les vôtres ici.",
+      "pt-br": "São exemplos, e você não pode digitar os seus aqui."
+    },
+    "Move {project} to your contract": {
+      "ja": "{project}を契約に移行",
+      "ko": "{project} 프로젝트를 계약으로 옮기기",
+      "fr": "Transférer {project} vers votre contrat",
+      "pt-br": "Mover {project} para seu contrato"
+    },
+    "This takes a few seconds. Your app keeps running.": {
+      "ja": "数秒で終わります。アプリは止まりません。",
+      "ko": "몇 초면 됩니다. 앱은 계속 작동합니다.",
+      "fr": "Cela prend quelques secondes. Votre application continue de fonctionner.",
+      "pt-br": "Leva alguns segundos. Seu app continua funcionando."
+    },
+    "Moving…": {
+      "ja": "移行しています…",
+      "ko": "옮기는 중…",
+      "fr": "Transfert…",
+      "pt-br": "Movendo…"
+    },
+    "Move project": {
+      "ja": "プロジェクトを移行",
+      "ko": "프로젝트 옮기기",
+      "fr": "Transférer le projet",
+      "pt-br": "Mover projeto"
+    },
+    "We couldn't move the project": {
+      "ja": "プロジェクトを移行できませんでした",
+      "ko": "프로젝트를 옮기지 못했습니다",
+      "fr": "Impossible de transférer le projet",
+      "pt-br": "Não foi possível mover o projeto"
+    },
+    "Nothing changed. {project} still uses purchased credits.": {
+      "ja": "何も変わっていません。{project}はまだ購入済みクレジットを使っています。",
+      "ko": "바뀐 것이 없습니다. {project} 프로젝트는 아직 구매한 크레딧을 사용합니다.",
+      "fr": "Rien n’a changé. {project} utilise encore les crédits achetés.",
+      "pt-br": "Nada mudou. {project} ainda usa créditos comprados."
+    },
+    "All keep working. Nothing changes in your code": {
+      "ja": "すべて引き続き使えます。コードの変更は不要です",
+      "ko": "모두 계속 작동합니다. 코드에서 바꿀 것은 없습니다",
+      "fr": "Toutes continuent de fonctionner. Rien ne change dans votre code",
+      "pt-br": "Todas continuam funcionando. Nada muda no seu código"
+    },
+    "New requests use contract credits": {
+      "ja": "新しいリクエストには契約クレジットを使います",
+      "ko": "새 요청은 계약 크레딧을 사용합니다",
+      "fr": "Les nouvelles requêtes utilisent les crédits du contrat",
+      "pt-br": "Novas requisições usam créditos do contrato"
+    },
+    "{credits} purchased credits": {
+      "ja": "購入済みクレジット{credits}",
+      "ko": "구매한 크레딧 {credits}",
+      "fr": "{credits} crédits achetés",
+      "pt-br": "{credits} créditos comprados"
+    },
+    "Stay in {organization}. Ask Priya how you can use them": {
+      "ja": "{organization}に残ります。使い方はPriyaに確認してください",
+      "ko": "{organization}에 그대로 있습니다. 사용 방법은 Priya 님에게 문의하세요",
+      "fr": "Restent dans {organization}. Demandez à Priya comment les utiliser",
+      "pt-br": "Ficam em {organization}. Pergunte a Priya como usá-los"
+    },
+    "Turns off, so your card isn't charged": {
+      "ja": "オフになるため、カードには請求されません",
+      "ko": "꺼지므로 카드로 결제되지 않습니다",
+      "fr": "Se désactive, votre carte n’est donc pas débitée",
+      "pt-br": "É desativada, então seu cartão não é cobrado"
+    },
+    "Your contract limits apply": {
+      "ja": "契約の上限が適用されます",
+      "ko": "계약 한도가 적용됩니다",
+      "fr": "Les limites de votre contrat s’appliquent",
+      "pt-br": "Valem os limites do seu contrato"
+    },
+    "Until then you use purchased credits": {
+      "ja": "それまでは購入済みクレジットを使います",
+      "ko": "그때까지는 구매한 크레딧을 사용합니다",
+      "fr": "D’ici là, vous utilisez les crédits achetés",
+      "pt-br": "Até lá, você usa créditos comprados"
+    },
+    "{organization} Enterprise": {
+      "ja": "{organization} Enterprise",
+      "ko": "{organization} Enterprise",
+      "fr": "{organization} Enterprise",
+      "pt-br": "{organization} Enterprise"
+    },
+    "Everyone has signed. Your contract starts on {date}.": {
+      "ja": "全員が署名しました。契約は{date}に始まります。",
+      "ko": "모두 서명했습니다. 계약은 {date}에 시작됩니다.",
+      "fr": "Tout le monde a signé. Votre contrat commence le {date}.",
+      "pt-br": "Todos assinaram. Seu contrato começa em {date}."
+    },
+    "Your contract is ready. {name} needs to sign it.": {
+      "ja": "契約書の準備ができました。{name}さんの署名が必要です。",
+      "ko": "계약서가 준비되었습니다. {name} 님의 서명이 필요합니다.",
+      "fr": "Votre contrat est prêt. {name} doit le signer.",
+      "pt-br": "Seu contrato está pronto. {name} precisa assiná-lo."
+    },
+    "Progress": {
+      "ja": "進み具合",
+      "ko": "진행 상황",
+      "fr": "Progression",
+      "pt-br": "Andamento"
+    },
+    "The contract wasn't sent again": {
+      "ja": "契約書を再送信できませんでした",
+      "ko": "계약서를 다시 보내지 못했습니다",
+      "fr": "Le contrat n’a pas été renvoyé",
+      "pt-br": "O contrato não foi enviado de novo"
+    },
+    "Sent again": {
+      "ja": "再送信しました",
+      "ko": "다시 보냈습니다",
+      "fr": "Renvoyé",
+      "pt-br": "Enviado de novo"
+    },
+    "{date}, by {name} and {other}": {
+      "ja": "{date}、{name}さんと{other}",
+      "ko": "{date}, {name} 님과 {other} 님",
+      "fr": "{date}, par {name} et {other}",
+      "pt-br": "{date}, por {name} e {other}"
+    },
+    "Send the contract to {name} again": {
+      "ja": "契約書を{name}さんに再送信",
+      "ko": "{name} 님에게 계약서 다시 보내기",
+      "fr": "Renvoyer le contrat à {name}",
+      "pt-br": "Enviar o contrato para {name} de novo"
+    },
+    "Send it again": {
+      "ja": "もう一度送る",
+      "ko": "다시 보내기",
+      "fr": "Renvoyer",
+      "pt-br": "Enviar de novo"
+    },
+    "Signed by {name}": {
+      "ja": "{name}の署名",
+      "ko": "{name} 서명",
+      "fr": "Signature de {name}",
+      "pt-br": "Assinatura de {name}"
+    },
+    "{date}, by {name}": {
+      "ja": "{date}、{name}さん",
+      "ko": "{date}, {name} 님",
+      "fr": "{date}, par {name}",
+      "pt-br": "{date}, por {name}"
+    },
+    "Sent to {email} on {date}": {
+      "ja": "{date}に{email}へ送信",
+      "ko": "{date}에 {email}로 보냄",
+      "fr": "Envoyé à {email} le {date}",
+      "pt-br": "Enviado para {email} em {date}"
+    },
+    "After {organization} signs": {
+      "ja": "{organization}の署名後",
+      "ko": "{organization} 서명 후",
+      "fr": "Après la signature de {organization}",
+      "pt-br": "Depois que {organization} assinar"
+    },
+    "Contract starts": {
+      "ja": "契約の開始",
+      "ko": "계약 시작",
+      "fr": "Début du contrat",
+      "pt-br": "Início do contrato"
+    },
+    "{date}, if both sides have signed.": {
+      "ja": "双方が署名していれば{date}。",
+      "ko": "양쪽이 모두 서명했다면 {date}.",
+      "fr": "Le {date}, si les deux parties ont signé.",
+      "pt-br": "{date}, se os dois lados tiverem assinado."
+    },
+    "In {count} day": {
+      "ja": "{count}日後",
+      "ko": "{count}일 후",
+      "fr": "Dans {count} jour",
+      "pt-br": "Em {count} dia"
+    },
+    "In {count} days": {
+      "ja": "{count}日後",
+      "ko": "{count}일 후",
+      "fr": "Dans {count} jours",
+      "pt-br": "Em {count} dias"
+    },
+    "Your contract": {
+      "ja": "契約",
+      "ko": "내 계약",
+      "fr": "Votre contrat",
+      "pt-br": "Seu contrato"
+    },
+    "Contract credits": {
+      "ja": "契約クレジット",
+      "ko": "계약 크레딧",
+      "fr": "Crédits du contrat",
+      "pt-br": "Créditos do contrato"
+    },
     "Price": {
       "ja": "料金",
       "ko": "가격",
       "fr": "Prix",
       "pt-br": "Preço"
     },
-    "{price} a credit": {},
-    "Contract year": {},
-    "Contract owner": {},
-    "Pilot credits you haven't used end on {date}.": {},
-    "Terms": {},
-    "Terms of Use until a contract starts. Your content may be used for training": {},
-    "Training": {},
-    "New content isn't used for training. Earlier content came under the Terms of Use": {},
-    "Details agreed": {},
-    "Not used for training under your contract": {}
+    "{price} a credit": {
+      "ja": "1クレジット{price}",
+      "ko": "크레딧당 {price}",
+      "fr": "{price} par crédit",
+      "pt-br": "{price} por crédito"
+    },
+    "Contract year": {
+      "ja": "契約年度",
+      "ko": "계약 연도",
+      "fr": "Année du contrat",
+      "pt-br": "Ano do contrato"
+    },
+    "Contract owner": {
+      "ja": "契約の責任者",
+      "ko": "계약 담당자",
+      "fr": "Responsable du contrat",
+      "pt-br": "Responsável pelo contrato"
+    },
+    "Pilot credits you haven't used end on {date}.": {
+      "ja": "使わなかったパイロットのクレジットは{date}に失効します。",
+      "ko": "사용하지 않은 파일럿 크레딧은 {date}에 종료됩니다.",
+      "fr": "Les crédits du pilote non utilisés prennent fin le {date}.",
+      "pt-br": "Os créditos do piloto que você não usar terminam em {date}."
+    },
+    "Terms": {
+      "ja": "規約",
+      "ko": "약관",
+      "fr": "Conditions",
+      "pt-br": "Termos"
+    },
+    "Terms of Use until a contract starts. Your content may be used for training": {
+      "ja": "契約が始まるまでは利用規約が適用されます。コンテンツは学習に使われる場合があります",
+      "ko": "계약이 시작될 때까지 이용 약관이 적용됩니다. 콘텐츠가 학습에 사용될 수 있습니다",
+      "fr": "Conditions d’utilisation jusqu’au début d’un contrat. Votre contenu peut servir à l’entraînement",
+      "pt-br": "Termos de Uso até um contrato começar. Seu conteúdo pode ser usado para treinamento"
+    },
+    "Training": {
+      "ja": "学習",
+      "ko": "학습",
+      "fr": "Entraînement",
+      "pt-br": "Treinamento"
+    },
+    "New content isn't used for training. Earlier content came under the Terms of Use": {
+      "ja": "新しいコンテンツは学習に使われません。以前のコンテンツには利用規約が適用されていました",
+      "ko": "새 콘텐츠는 학습에 사용되지 않습니다. 이전 콘텐츠에는 이용 약관이 적용되었습니다",
+      "fr": "Le nouveau contenu ne sert pas à l’entraînement. Le contenu antérieur relevait des Conditions d’utilisation",
+      "pt-br": "Conteúdo novo não é usado para treinamento. O conteúdo anterior seguia os Termos de Uso"
+    },
+    "Details agreed": {
+      "ja": "内容に合意",
+      "ko": "세부 사항 합의",
+      "fr": "Détails convenus",
+      "pt-br": "Detalhes combinados"
+    },
+    "Not used for training under your contract": {
+      "ja": "契約により学習には使われません",
+      "ko": "계약에 따라 학습에 사용되지 않음",
+      "fr": "Non utilisé pour l’entraînement selon votre contrat",
+      "pt-br": "Não usado para treinamento, conforme seu contrato"
+    }
   },
   "models": {
     "Makes": {
@@ -26787,75 +27732,360 @@
     }
   },
   "id-check": {
-    "The model needs a check": {},
-    "No check is needed": {},
-    "The ID can't be verified": {},
-    "The check isn't finished": {},
-    "Verified on another device": {},
-    "ID checks aren't working": {},
-    "An example of what you'd see if a model had a rule about ID. No model in this demo has one, so the model and its rule are made up.": {},
+    "The model needs a check": {
+      "ja": "モデルに確認が必要",
+      "ko": "모델에 확인이 필요함",
+      "fr": "Le modèle exige une vérification",
+      "pt-br": "O modelo exige uma verificação"
+    },
+    "No check is needed": {
+      "ja": "確認は不要",
+      "ko": "확인이 필요 없음",
+      "fr": "Aucune vérification requise",
+      "pt-br": "Nenhuma verificação necessária"
+    },
+    "The ID can't be verified": {
+      "ja": "身分証を確認できない",
+      "ko": "신분증을 확인할 수 없음",
+      "fr": "La pièce d’identité ne peut pas être vérifiée",
+      "pt-br": "Não é possível verificar o documento"
+    },
+    "The check isn't finished": {
+      "ja": "確認が完了していない",
+      "ko": "확인이 끝나지 않음",
+      "fr": "La vérification n’est pas terminée",
+      "pt-br": "A verificação não terminou"
+    },
+    "Verified on another device": {
+      "ja": "別のデバイスで確認済み",
+      "ko": "다른 기기에서 확인됨",
+      "fr": "Vérifié sur un autre appareil",
+      "pt-br": "Verificado em outro dispositivo"
+    },
+    "ID checks aren't working": {
+      "ja": "本人確認が利用できない",
+      "ko": "신분증 확인이 작동하지 않음",
+      "fr": "Les vérifications d’identité ne fonctionnent pas",
+      "pt-br": "As verificações de identidade não estão funcionando"
+    },
+    "An example of what you'd see if a model had a rule about ID. No model in this demo has one, so the model and its rule are made up.": {
+      "ja": "モデルに身分証についてのルールがあった場合に表示される画面の例です。このデモにそのようなモデルはないため、モデルとルールは架空のものです。",
+      "ko": "모델에 신분증 관련 규칙이 있다면 보게 될 화면의 예시입니다. 이 데모에는 그런 모델이 없으므로 모델과 규칙은 가상으로 만든 것입니다.",
+      "fr": "Un exemple de ce que vous verriez si un modèle avait une règle sur l’identité. Aucun modèle de cette démo n’en a : le modèle et sa règle sont fictifs.",
+      "pt-br": "Um exemplo do que você veria se um modelo tivesse uma regra sobre identidade. Nenhum modelo desta demonstração tem, então o modelo e a regra são fictícios."
+    },
     "ID check example": {
       "ja": "本人確認の例",
       "ko": "신분증 확인 예시",
-      "fr": "Exemple de vérification d'identité",
+      "fr": "Exemple de vérification d’identité",
       "pt-br": "Exemplo de verificação de identidade"
     },
-    "The example decides the answer, whatever place you choose.": {},
-    "Nothing is collected. There's no upload or camera, and the choices you make are forgotten when the example closes.": {},
-    "Run with Sample Model": {},
-    "The example ends here. With a real model, your run would start now.": {},
-    "Back to the playground": {},
-    "Use {model}": {},
-    "Where are you?": {},
-    "Some models have rules that depend on location. We use this only to check whether a rule applies.": {},
-    "Choose a state to continue.": {},
-    "Country or region": {},
-    "State": {},
-    "Choose a state": {},
-    "You're ready to run": {},
-    "No ID or age check applies to this model in your location. We'll ask again only if that changes.": {},
-    "This model requires ID verification": {},
-    "The company that provides this model requires the check in your location. If you skip it, only this model stays off.": {},
-    "Verify my ID": {},
-    "It takes about two minutes. A verification company checks your ID. Runway keeps only the result, the date and the rule, never the image or ID number.": {},
-    "Which ID will you use?": {},
-    "Choose an ID to continue.": {},
-    "Driver's license": {},
-    "Passport": {},
-    "Other government ID": {},
-    "For example, a state ID or residence card": {},
-    "Can we compare your face to your ID?": {},
-    "{company} would scan your face from a selfie and compare it with your ID photo. The scan is used only for this check.": {},
-    "Check the box to continue, or verify without a selfie.": {},
-    "Verify without a selfie": {},
-    "A real check would link to the face data policy here, to read before you decide.": {},
-    "I consent to {company} scanning my face to check my ID, and storing the scan for up to {count} days after the check.": {},
-    "Finish in the other tab": {},
-    "The verification page would open in a new tab. This page updates when you're done, and your draft is saved.": {},
-    "Continue the example": {},
-    "This example opens no tab. Continue here to see the answer.": {},
-    "Your ID is verified": {},
-    "Checked on {date}. You can see or delete this record in your account settings. If you delete it, you'll need a new check to use this model.": {},
-    "We couldn't verify your ID": {},
-    "The photo was too blurry to read. Try again in good light, or use another ID. You have {count} tries left today.": {},
-    "Get help": {},
-    "Finish the check to use this model": {},
-    "You haven't completed the ID check yet. You can finish it now, or use any other model without one. Your draft is saved.": {},
-    "Finish the check": {},
-    "This model isn't offered where you are": {},
-    "An ID check can't change this. Your prompt also works with {model}, and your draft is saved.": {},
-    "Change location": {},
-    "You're already verified": {},
-    "You finished the check on another device on {date}. It works for your whole account, so there's nothing more to do.": {},
-    "ID checks aren't working right now": {},
-    "Nothing was sent, and you weren't charged. Try again later, or use a model that doesn't need a check.": {},
+    "The example decides the answer, whatever place you choose.": {
+      "ja": "どの場所を選んでも、結果は例によって決まります。",
+      "ko": "어떤 장소를 선택하든 결과는 예시에 따라 정해집니다.",
+      "fr": "L’exemple détermine la réponse, quel que soit le lieu choisi.",
+      "pt-br": "O exemplo define a resposta, seja qual for o lugar escolhido."
+    },
+    "Nothing is collected. There's no upload or camera, and the choices you make are forgotten when the example closes.": {
+      "ja": "何も収集されません。アップロードもカメラも使わず、選択した内容は例を閉じると消えます。",
+      "ko": "아무것도 수집하지 않습니다. 업로드나 카메라가 없으며, 선택한 내용은 예시를 닫으면 사라집니다.",
+      "fr": "Rien n’est collecté. Il n’y a ni import ni caméra, et vos choix sont oubliés à la fermeture de l’exemple.",
+      "pt-br": "Nada é coletado. Não há envio de arquivo nem câmera, e suas escolhas são esquecidas quando o exemplo fecha."
+    },
+    "Run with Sample Model": {
+      "ja": "Sample Modelで実行",
+      "ko": "Sample Model로 실행",
+      "fr": "Lancer avec Sample Model",
+      "pt-br": "Executar com Sample Model"
+    },
+    "The example ends here. With a real model, your run would start now.": {
+      "ja": "例はここまでです。実際のモデルなら、ここで実行が始まります。",
+      "ko": "예시는 여기까지입니다. 실제 모델이라면 지금 실행이 시작될 것입니다.",
+      "fr": "L’exemple s’arrête ici. Avec un vrai modèle, votre génération commencerait maintenant.",
+      "pt-br": "O exemplo termina aqui. Com um modelo real, sua execução começaria agora."
+    },
+    "Back to the playground": {
+      "ja": "プレイグラウンドに戻る",
+      "ko": "플레이그라운드로 돌아가기",
+      "fr": "Retour au playground",
+      "pt-br": "Voltar ao playground"
+    },
+    "Use {model}": {
+      "ja": "{model}を使う",
+      "ko": "{model} 사용",
+      "fr": "Utiliser {model}",
+      "pt-br": "Usar {model}"
+    },
+    "Where are you?": {
+      "ja": "どこにいますか？",
+      "ko": "어디에 계신가요?",
+      "fr": "Où êtes-vous ?",
+      "pt-br": "Onde você está?"
+    },
+    "Some models have rules that depend on location. We use this only to check whether a rule applies.": {
+      "ja": "モデルによっては、場所に応じたルールがあります。この情報は、ルールが適用されるかどうかの確認にのみ使います。",
+      "ko": "일부 모델에는 위치에 따른 규칙이 있습니다. 이 정보는 규칙이 적용되는지 확인하는 데만 사용합니다.",
+      "fr": "Certains modèles ont des règles qui dépendent du lieu. Nous utilisons cette information uniquement pour vérifier si une règle s’applique.",
+      "pt-br": "Alguns modelos têm regras que dependem do local. Usamos isto só para verificar se alguma regra se aplica."
+    },
+    "Choose a state to continue.": {
+      "ja": "続けるには州を選んでください。",
+      "ko": "계속하려면 주를 선택하세요.",
+      "fr": "Choisissez un État pour continuer.",
+      "pt-br": "Escolha um estado para continuar."
+    },
+    "Country or region": {
+      "ja": "国または地域",
+      "ko": "국가 또는 지역",
+      "fr": "Pays ou région",
+      "pt-br": "País ou região"
+    },
+    "State": {
+      "ja": "州",
+      "ko": "주",
+      "fr": "État",
+      "pt-br": "Estado"
+    },
+    "Choose a state": {
+      "ja": "州を選択",
+      "ko": "주 선택",
+      "fr": "Choisir un État",
+      "pt-br": "Escolher um estado"
+    },
+    "You're ready to run": {
+      "ja": "実行できます",
+      "ko": "실행할 준비가 되었습니다",
+      "fr": "Vous pouvez lancer la génération",
+      "pt-br": "Tudo pronto para executar"
+    },
+    "No ID or age check applies to this model in your location. We'll ask again only if that changes.": {
+      "ja": "お住まいの場所では、このモデルに本人確認や年齢確認は必要ありません。変更があった場合にのみ、もう一度確認します。",
+      "ko": "현재 위치에서는 이 모델에 신분증이나 나이 확인이 적용되지 않습니다. 바뀔 때만 다시 묻습니다.",
+      "fr": "Aucune vérification d’identité ou d’âge ne s’applique à ce modèle là où vous êtes. Nous ne vous redemanderons que si cela change.",
+      "pt-br": "Nenhuma verificação de identidade ou idade se aplica a este modelo onde você está. Só perguntaremos de novo se isso mudar."
+    },
+    "This model requires ID verification": {
+      "ja": "このモデルには本人確認が必要です",
+      "ko": "이 모델은 신분증 확인이 필요합니다",
+      "fr": "Ce modèle exige une vérification d’identité",
+      "pt-br": "Este modelo exige verificação de identidade"
+    },
+    "The company that provides this model requires the check in your location. If you skip it, only this model stays off.": {
+      "ja": "このモデルの提供会社が、お住まいの場所での確認を求めています。確認しない場合、使えないのはこのモデルだけです。",
+      "ko": "이 모델을 제공하는 회사가 현재 위치에서 확인을 요구합니다. 건너뛰면 이 모델만 사용할 수 없습니다.",
+      "fr": "L’entreprise qui fournit ce modèle exige cette vérification là où vous êtes. Si vous la passez, seul ce modèle reste désactivé.",
+      "pt-br": "A empresa que fornece este modelo exige a verificação onde você está. Se você pular, só este modelo fica desativado."
+    },
+    "Verify my ID": {
+      "ja": "本人確認をする",
+      "ko": "신분증 확인하기",
+      "fr": "Vérifier mon identité",
+      "pt-br": "Verificar minha identidade"
+    },
+    "It takes about two minutes. A verification company checks your ID. Runway keeps only the result, the date and the rule, never the image or ID number.": {
+      "ja": "約2分かかります。確認サービスの会社が身分証を確認します。Runwayが保存するのは結果、日付、ルールだけで、画像や身分証の番号は保存しません。",
+      "ko": "약 2분 걸립니다. 인증 회사가 신분증을 확인합니다. Runway는 결과, 날짜, 규칙만 보관하며 이미지나 신분증 번호는 절대 보관하지 않습니다.",
+      "fr": "Cela prend environ deux minutes. Une société de vérification contrôle votre pièce d’identité. Runway ne conserve que le résultat, la date et la règle, jamais l’image ni le numéro.",
+      "pt-br": "Leva cerca de dois minutos. Uma empresa de verificação confere seu documento. A Runway guarda só o resultado, a data e a regra, nunca a imagem nem o número do documento."
+    },
+    "Which ID will you use?": {
+      "ja": "どの身分証を使いますか？",
+      "ko": "어떤 신분증을 사용하시겠어요?",
+      "fr": "Quelle pièce d’identité utiliserez-vous ?",
+      "pt-br": "Qual documento você vai usar?"
+    },
+    "Choose an ID to continue.": {
+      "ja": "続けるには身分証を選んでください。",
+      "ko": "계속하려면 신분증을 선택하세요.",
+      "fr": "Choisissez une pièce d’identité pour continuer.",
+      "pt-br": "Escolha um documento para continuar."
+    },
+    "Driver's license": {
+      "ja": "運転免許証",
+      "ko": "운전면허증",
+      "fr": "Permis de conduire",
+      "pt-br": "Carteira de motorista"
+    },
+    "Passport": {
+      "ja": "パスポート",
+      "ko": "여권",
+      "fr": "Passeport",
+      "pt-br": "Passaporte"
+    },
+    "Other government ID": {
+      "ja": "その他の公的な身分証",
+      "ko": "기타 정부 발급 신분증",
+      "fr": "Autre pièce d’identité officielle",
+      "pt-br": "Outro documento oficial"
+    },
+    "For example, a state ID or residence card": {
+      "ja": "例：州の身分証、在留カード",
+      "ko": "예: 주 신분증, 거주 카드",
+      "fr": "Par exemple, une carte d’identité d’État ou un titre de séjour",
+      "pt-br": "Por exemplo, uma identidade estadual ou carteira de residente"
+    },
+    "Can we compare your face to your ID?": {
+      "ja": "顔と身分証を照合してもよいですか？",
+      "ko": "얼굴과 신분증을 비교해도 될까요?",
+      "fr": "Pouvons-nous comparer votre visage à votre pièce d’identité ?",
+      "pt-br": "Podemos comparar seu rosto com seu documento?"
+    },
+    "{company} would scan your face from a selfie and compare it with your ID photo. The scan is used only for this check.": {
+      "ja": "実際には、{company}が自撮り写真から顔をスキャンし、身分証の写真と照合します。スキャンはこの確認にのみ使われます。",
+      "ko": "실제로는 {company}가 셀카에서 얼굴을 스캔해 신분증 사진과 비교하게 됩니다. 스캔은 이 확인에만 사용됩니다.",
+      "fr": "{company} scannerait votre visage à partir d’un selfie et le comparerait à la photo de votre pièce d’identité. Le scan ne sert qu’à cette vérification.",
+      "pt-br": "{company} escanearia seu rosto a partir de uma selfie e o compararia com a foto do documento. A leitura é usada só nesta verificação."
+    },
+    "Check the box to continue, or verify without a selfie.": {
+      "ja": "続けるにはチェックを入れるか、自撮りなしで確認してください。",
+      "ko": "계속하려면 확인란을 선택하거나 셀카 없이 확인하세요.",
+      "fr": "Cochez la case pour continuer, ou faites la vérification sans selfie.",
+      "pt-br": "Marque a caixa para continuar ou verifique sem selfie."
+    },
+    "Verify without a selfie": {
+      "ja": "自撮りなしで確認",
+      "ko": "셀카 없이 확인",
+      "fr": "Vérifier sans selfie",
+      "pt-br": "Verificar sem selfie"
+    },
+    "A real check would link to the face data policy here, to read before you decide.": {
+      "ja": "実際の確認では、判断する前に読めるよう、ここに顔データのポリシーへのリンクが表示されます。",
+      "ko": "실제 확인이라면 결정하기 전에 읽을 수 있도록 여기에 얼굴 데이터 정책 링크가 있을 것입니다.",
+      "fr": "Une vraie vérification comporterait ici un lien vers la politique sur les données faciales, à lire avant de décider.",
+      "pt-br": "Uma verificação real teria aqui um link para a política de dados faciais, para ler antes de decidir."
+    },
+    "I consent to {company} scanning my face to check my ID, and storing the scan for up to {count} days after the check.": {
+      "ja": "{company}が本人確認のために顔をスキャンし、確認後最長{count}日間スキャンを保存することに同意します。",
+      "ko": "{company}가 신분증 확인을 위해 내 얼굴을 스캔하고 확인 후 최대 {count}일 동안 스캔을 보관하는 데 동의합니다.",
+      "fr": "J’accepte que {company} scanne mon visage pour vérifier mon identité et conserve le scan jusqu’à {count} jours après la vérification.",
+      "pt-br": "Autorizo {company} a escanear meu rosto para verificar minha identidade e a guardar a leitura por até {count} dias após a verificação."
+    },
+    "Finish in the other tab": {
+      "ja": "別のタブで完了してください",
+      "ko": "다른 탭에서 완료하세요",
+      "fr": "Terminez dans l’autre onglet",
+      "pt-br": "Termine na outra aba"
+    },
+    "The verification page would open in a new tab. This page updates when you're done, and your draft is saved.": {
+      "ja": "実際には、確認ページが新しいタブで開きます。完了するとこのページが更新され、下書きは保存されます。",
+      "ko": "실제로는 확인 페이지가 새 탭에서 열릴 것입니다. 완료하면 이 페이지가 업데이트되며 초안은 저장됩니다.",
+      "fr": "La page de vérification s’ouvrirait dans un nouvel onglet. Cette page se met à jour quand vous avez terminé, et votre brouillon est enregistré.",
+      "pt-br": "A página de verificação abriria em uma nova aba. Esta página é atualizada quando você termina, e seu rascunho fica salvo."
+    },
+    "Continue the example": {
+      "ja": "例を続ける",
+      "ko": "예시 계속하기",
+      "fr": "Continuer l’exemple",
+      "pt-br": "Continuar o exemplo"
+    },
+    "This example opens no tab. Continue here to see the answer.": {
+      "ja": "この例ではタブは開きません。続けると結果を見られます。",
+      "ko": "이 예시에서는 탭이 열리지 않습니다. 여기서 계속하면 결과를 볼 수 있습니다.",
+      "fr": "Cet exemple n’ouvre aucun onglet. Continuez ici pour voir la réponse.",
+      "pt-br": "Este exemplo não abre nenhuma aba. Continue aqui para ver a resposta."
+    },
+    "Your ID is verified": {
+      "ja": "本人確認が完了しました",
+      "ko": "신분증이 확인되었습니다",
+      "fr": "Votre identité est vérifiée",
+      "pt-br": "Sua identidade foi verificada"
+    },
+    "Checked on {date}. You can see or delete this record in your account settings. If you delete it, you'll need a new check to use this model.": {
+      "ja": "確認日：{date}。この記録はアカウント設定で確認、削除できます。削除した場合、このモデルを使うにはもう一度確認が必要です。",
+      "ko": "{date}에 확인했습니다. 이 기록은 계정 설정에서 보거나 삭제할 수 있습니다. 삭제하면 이 모델을 사용할 때 다시 확인해야 합니다.",
+      "fr": "Vérifiée le {date}. Vous pouvez voir ou supprimer cet enregistrement dans les réglages de votre compte. Si vous le supprimez, une nouvelle vérification sera nécessaire pour utiliser ce modèle.",
+      "pt-br": "Verificada em {date}. Você pode ver ou excluir este registro nas configurações da conta. Se excluir, vai precisar de uma nova verificação para usar este modelo."
+    },
+    "We couldn't verify your ID": {
+      "ja": "身分証を確認できませんでした",
+      "ko": "신분증을 확인하지 못했습니다",
+      "fr": "Nous n’avons pas pu vérifier votre pièce d’identité",
+      "pt-br": "Não foi possível verificar seu documento"
+    },
+    "The photo was too blurry to read. Try again in good light, or use another ID. You have {count} tries left today.": {
+      "ja": "写真がぼやけていて読み取れませんでした。明るい場所でもう一度試すか、別の身分証を使ってください。今日はあと{count}回試せます。",
+      "ko": "사진이 흐려서 읽을 수 없었습니다. 밝은 곳에서 다시 시도하거나 다른 신분증을 사용하세요. 오늘 {count}번 더 시도할 수 있습니다.",
+      "fr": "La photo était trop floue pour être lue. Réessayez avec un bon éclairage, ou utilisez une autre pièce d’identité. Il vous reste {count} essais aujourd’hui.",
+      "pt-br": "A foto estava borrada demais para ler. Tente de novo com boa luz ou use outro documento. Você ainda tem {count} tentativas hoje."
+    },
+    "Get help": {
+      "ja": "ヘルプを見る",
+      "ko": "도움받기",
+      "fr": "Obtenir de l’aide",
+      "pt-br": "Obter ajuda"
+    },
+    "Finish the check to use this model": {
+      "ja": "このモデルを使うには確認を完了してください",
+      "ko": "이 모델을 사용하려면 확인을 완료하세요",
+      "fr": "Terminez la vérification pour utiliser ce modèle",
+      "pt-br": "Termine a verificação para usar este modelo"
+    },
+    "You haven't completed the ID check yet. You can finish it now, or use any other model without one. Your draft is saved.": {
+      "ja": "本人確認がまだ完了していません。今完了するか、確認が不要なほかのモデルを使えます。下書きは保存されています。",
+      "ko": "아직 신분증 확인을 완료하지 않았습니다. 지금 완료하거나 확인이 필요 없는 다른 모델을 사용할 수 있습니다. 초안은 저장되어 있습니다.",
+      "fr": "Vous n’avez pas encore terminé la vérification d’identité. Vous pouvez la terminer maintenant, ou utiliser un autre modèle sans vérification. Votre brouillon est enregistré.",
+      "pt-br": "Você ainda não concluiu a verificação de identidade. Pode terminar agora ou usar qualquer outro modelo sem ela. Seu rascunho está salvo."
+    },
+    "Finish the check": {
+      "ja": "確認を完了する",
+      "ko": "확인 완료하기",
+      "fr": "Terminer la vérification",
+      "pt-br": "Terminar a verificação"
+    },
+    "This model isn't offered where you are": {
+      "ja": "このモデルはお住まいの場所では提供されていません",
+      "ko": "이 모델은 현재 위치에서 제공되지 않습니다",
+      "fr": "Ce modèle n’est pas proposé là où vous êtes",
+      "pt-br": "Este modelo não é oferecido onde você está"
+    },
+    "An ID check can't change this. Your prompt also works with {model}, and your draft is saved.": {
+      "ja": "本人確認をしても変わりません。このプロンプトは{model}でも使えます。下書きは保存されています。",
+      "ko": "신분증을 확인해도 바뀌지 않습니다. 프롬프트는 {model}에서도 사용할 수 있으며 초안은 저장되어 있습니다.",
+      "fr": "Une vérification d’identité n’y changera rien. Votre prompt fonctionne aussi avec {model}, et votre brouillon est enregistré.",
+      "pt-br": "Uma verificação de identidade não muda isso. Seu prompt também funciona com {model}, e seu rascunho está salvo."
+    },
+    "Change location": {
+      "ja": "場所を変更",
+      "ko": "위치 변경",
+      "fr": "Modifier le lieu",
+      "pt-br": "Mudar local"
+    },
+    "You're already verified": {
+      "ja": "すでに確認済みです",
+      "ko": "이미 확인되었습니다",
+      "fr": "Votre identité est déjà vérifiée",
+      "pt-br": "Sua identidade já foi verificada"
+    },
+    "You finished the check on another device on {date}. It works for your whole account, so there's nothing more to do.": {
+      "ja": "{date}に別のデバイスで確認を完了しています。アカウント全体で有効なので、ほかにすることはありません。",
+      "ko": "{date}에 다른 기기에서 확인을 완료했습니다. 계정 전체에 적용되므로 더 할 일은 없습니다.",
+      "fr": "Vous avez terminé la vérification sur un autre appareil le {date}. Elle vaut pour tout votre compte, vous n’avez rien d’autre à faire.",
+      "pt-br": "Você concluiu a verificação em outro dispositivo em {date}. Ela vale para toda a sua conta, então não há mais nada a fazer."
+    },
+    "ID checks aren't working right now": {
+      "ja": "現在、本人確認を利用できません",
+      "ko": "지금은 신분증 확인이 작동하지 않습니다",
+      "fr": "Les vérifications d’identité ne fonctionnent pas en ce moment",
+      "pt-br": "As verificações de identidade não estão funcionando agora"
+    },
+    "Nothing was sent, and you weren't charged. Try again later, or use a model that doesn't need a check.": {
+      "ja": "何も送信されておらず、請求も発生していません。あとでもう一度試すか、確認が不要なモデルを使ってください。",
+      "ko": "아무것도 전송되지 않았고 청구되지 않았습니다. 나중에 다시 시도하거나 확인이 필요 없는 모델을 사용하세요.",
+      "fr": "Rien n’a été envoyé, et vous n’avez pas été débité. Réessayez plus tard, ou utilisez un modèle qui n’exige pas de vérification.",
+      "pt-br": "Nada foi enviado e nada foi cobrado. Tente mais tarde ou use um modelo que não precise de verificação."
+    },
     "What you would see if a model had a rule about ID.": {
       "ja": "モデルに本人確認のルールがある場合に表示される画面の例です。",
       "ko": "모델에 신분증 확인 규칙이 있을 때 표시되는 화면의 예시입니다.",
       "fr": "Ce que vous verriez si un modèle exigeait une vérification d'identité.",
       "pt-br": "O que você veria se um modelo exigisse verificação de identidade."
     },
-    "The model isn't offered here": {}
+    "The model isn't offered here": {
+      "ja": "モデルが提供されていない場所",
+      "ko": "모델이 제공되지 않는 위치",
+      "fr": "Le modèle n’est pas proposé ici",
+      "pt-br": "O modelo não é oferecido aqui"
+    }
   },
   "terms": {
     "Loading the changes": {

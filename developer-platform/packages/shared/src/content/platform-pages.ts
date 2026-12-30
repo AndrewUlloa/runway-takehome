@@ -371,7 +371,6 @@ ${linked("See your keys in [API keys].", ROUTES.keys)}
     description: "See how a sample organization moves to a contract.",
     art: CONSOLE_ART,
     related: [ROUTES.contract, ROUTES.security, ROUTES.members],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("Ask about contracts, invoices, single sign-on and higher limits. Your keys and credits stay as they are until you sign something.")}
 
