@@ -212,7 +212,7 @@ States: accounts not connected, empty library, rights not confirmed, **Enterpris
 ### PLY-7 Share
 
 1. Choose Share on a finished result.
-2. Give it a title and a description for screen readers. The dialog says that anyone with the link can see it, with the name of the person sharing, and that search engines won't list it. To show work only to the organization, add it to a project instead.
+2. Give it a title and a description for screen readers. Both start empty, and neither is ever filled from the prompt while "Show my prompt" is off. The dialog says that anyone with the link can see it, with the name of the person sharing, and that search engines won't list it. To show work only to the organization, add it to a project instead.
 3. Choose whether to show the prompt and the input video. Both are off by default, because inputs may show real people or private work. Confirm the rights to share.
 4. Copy the link. We save a copy of the result, because API links expire within 48 hours, and say so.
 
@@ -358,7 +358,7 @@ The stills in the designs are frames from Runway's own Aleph 2.0 demo, used as p
 - Otherwise, a copy button's old label shrinks and fades as the new one takes its place (`popLayout`, a 0.22 second spring).
 - State is given in words as well as color.
 - Focus moves only because of something the person just did. Pressing Run with a problem moves it to the first invalid field. A run that is queued, starts, finishes or fails later is announced and never moves focus. Queued says "Queued. Waiting for a free slot. 84 credits reserved."
-- Every result, image or video, has a text description that starts as its prompt. On a shared page it is the description written in the share dialog, so a hidden prompt never shows up there.
+- Every result, image or video, has a text description that starts as its prompt. That is only for the person's own view. A shared page uses the description written in the share dialog, or "AI-generated video" or "AI-generated image" if it was left empty, so a hidden prompt never shows up there.
 - Dialogs trap focus and return it to the button that opened them. A form starts on its first field, Save your key starts on Copy key, and any other dialog starts on its title. Escape closes them, except while a payment is processing.
 - Compared results share one play control, and each has its own mute.
 - At 320 px wide, the balance moves into the menu and nothing scrolls sideways.
@@ -379,7 +379,7 @@ Launch languages follow the platform: English, Japanese, Korean, French and Braz
 | Indexing | `noindex` for link-only pages. Nothing is listed yet. If public listing is added, those pages use `VideoObject` or `ImageObject` | Always `noindex` |
 | Removed or expired | General Runway Dev image. The page returns 410. Previews cached by other services may remain | The same |
 
-Preview images for shared creations come from `createShareHandler` in the card art system, at `/og/share/{id}`. Anything private, off, removed or under review gets a neutral image. It never shows the prompt or the creator's name. The page itself does show the name, and the share dialog says so.
+Preview images for shared creations come from `createShareHandler` in the card art system, at `/og/share/{id}`. Anything private, off, removed or under review gets a neutral image. It never shows the prompt or the creator's name. While the prompt is hidden, the title, description and image text never come from it. An untitled creation uses the model name. The page itself does show the name, and the share dialog says so.
 
 ## Measurement
 
