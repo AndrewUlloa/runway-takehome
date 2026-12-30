@@ -179,11 +179,15 @@ print(result)`;
 
 const VERIFY = `return fails ? ["hid a failed task"] : problems(id, requests, lang, stdout);`;
 
-const EDGE = `.surface-edge {
-  position: sticky;
-  height: var(--radius-3xl);
-  box-shadow: 0 0 0 var(--radius-3xl) var(--color-bg-base);
-  pointer-events: none;
+const FRAME = `.surface {
+  overflow: clip;
+  border-radius: var(--radius-3xl);
+}
+
+.surface > main {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }`;
 
 const GUTTER = "--space-gutter: clamp(1rem, 0.75rem + 1.0417vw, 1.5rem);";
@@ -263,7 +267,7 @@ const MORE = [
         <Compare
           device="tablet"
           before={{ image: tabletBefore, alt: "The old header on a tablet. API Reference and Log In each break onto two lines.", pins: [[70.7, 26.3], [30.4, 46.1]], bar: "#131416" }}
-          now={{ image: tabletNow, alt: "The new header on a tablet. Each link is on one line, beside search, Ask AI and a menu.", pins: [[61.6, 23.6], [19.8, 34.7]] }}
+          now={{ image: tabletNow, alt: "The new header on a tablet. Each link is on one line, beside search, Ask AI and a menu.", pins: [[66.2, 23.6], [19.8, 34.7]] }}
           notes={[
             { change: "Every link stays on one line.", why: "API Reference used to break in two, and Log In wrapped inside its own button. What doesn’t fit now moves into the menu." },
             { change: "Group names look like headings.", why: "They were 11-pixel capitals, smaller and grayer than the links under them." },
@@ -275,7 +279,7 @@ const MORE = [
         <Compare
           device="display"
           before={{ image: codeBefore, alt: "An old Python sample. Its bar shows a file name, and a long line is cut off above a scrollbar.", pins: [[42.3, 34.0], [94.2, 34.0], [95.6, 67.1]] }}
-          now={{ image: codeNow, alt: "A new Python sample. Its bar has six languages and a Copy button, and every line fits.", pins: [[76.9, 40.0], [85.3, 40.0], [65.3, 70.0]] }}
+          now={{ image: codeNow, alt: "A new Python sample. Its bar has six languages and a Copy button, and every line fits.", pins: [[76.9, 33.4], [85.3, 33.4], [65.3, 63.4]] }}
           notes={[
             { change: "You pick the language on the sample.", why: "The old page asked once, near the top, and offered four. Now it’s six, with a note when the SDK is official." },
             { change: "Copy is always there.", why: "It was an icon that appeared when your pointer was over the code. On a phone it did stay visible, on top of the code it copied." },
@@ -358,9 +362,10 @@ const MORE = [
 
         <h2 id="details">{HEADINGS.details}</h2>
         <p>Every page sits in one shell: a header, a sidebar and a panel with rounded corners. Most of our design review went into that shell, and most of the notes were about small things that looked fine until you used them.</p>
-        <p><strong>The corners scrolled away.</strong> The panel looked right at the top of a page. One scroll later its rounded edge had gone and a square one met the header. The quick fix is to let the panel scroll by itself, but phone browsers only tuck their toolbars away when the page scrolls. So the page still scrolls, and a thin strip stays in place and redraws the corners:</p>
-        <Plain code={EDGE} title="CSS" />
-        <p>The shadow is the useful part. It paints the background color outside the curve, which hides the text passing behind it.</p>
+        <p><strong>The corners scrolled away.</strong> The panel looked right at the top of a page. One scroll later its rounded edge had gone and a square one met the header. So we let the page scroll and added a thin strip that stayed in place and redrew the corners.</p>
+        <p>That fixed the corners. The header, the menu and the panel were still one long page, though, and we wanted everything around the text to hold still. Now it does. The panel is a frame, and only what’s inside it scrolls:</p>
+        <Plain code={FRAME} title="CSS" />
+        <p>The CSS is short, and the work was in what a browser does for a whole page and not for part of one. We had to put you back where you were when you go back, and send the first press of the space bar to the text. Our first try at that broke links to headings. Chrome reports a new one much like going back, so the page jumped to the top. There’s a cost on phones too. Browsers there shrink their toolbars when the whole page scrolls, so we expect them to stay open now. We haven’t checked that on a real phone.</p>
         <Figure dark={cornersDark} light={cornersLight} alt="A docs page scrolled partway down, with the panel’s rounded corners still in view" caption="Halfway down a page, the corners stay where they were." />
         <p><strong>The menus belonged to the browser.</strong> Our first language picker was a native select, so its list looked like the operating system’s and not like ours. We rebuilt the menus on Base UI, which looks after the keyboard and screen readers and leaves the styling to us.</p>
         <p><strong>The spacing jumped.</strong> Padding used to change in steps, so a window a few pixels narrower could suddenly look like a different design. Now it moves with the window. This is the page’s side padding, which grows from 16 to 24 pixels:</p>
