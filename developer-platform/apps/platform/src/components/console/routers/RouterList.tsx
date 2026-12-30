@@ -28,12 +28,17 @@ export function RouterList({
   now,
   onDelete,
   notice,
+  note,
+  allowed,
 }: {
   routers: readonly Router[];
   requests: readonly ApiRequest[];
   now: number;
   onDelete: (router: Router) => void;
   notice: ReactNode;
+  /** Who can help, when the person's role can only look. */
+  note: ReactNode;
+  allowed: boolean;
 }) {
   const text = useText();
   const { t, to, clock, count, number } = text;
@@ -60,21 +65,24 @@ export function RouterList({
         <div className="console-head">
           <div>
             <h1>{t("Model Routers")}</h1>
+            {note}
           </div>
         </div>
         <Message
           actions={
             <>
-              <Button
-                blocked={!online}
-                id="new-router"
-                onClick={add}
-                size="lg"
-                variant="primary"
-              >
-                <Plus {...icon} />
-                {t("New router")}
-              </Button>
+              {allowed && (
+                <Button
+                  blocked={!online}
+                  id="new-router"
+                  onClick={add}
+                  size="lg"
+                  variant="primary"
+                >
+                  <Plus {...icon} />
+                  {t("New router")}
+                </Button>
+              )}
               <ButtonLink
                 href={READ}
                 rel="noreferrer"
@@ -119,18 +127,21 @@ export function RouterList({
             )}{" "}
             {t("Send its ID as configId.")}
           </p>
+          {note}
         </div>
-        <Button
-          blocked={!online}
-          className="max-md:w-full"
-          id="new-router"
-          onClick={add}
-          size="page"
-          variant="primary"
-        >
-          <Plus {...icon} />
-          {t("New router")}
-        </Button>
+        {allowed && (
+          <Button
+            blocked={!online}
+            className="max-md:w-full"
+            id="new-router"
+            onClick={add}
+            size="page"
+            variant="primary"
+          >
+            <Plus {...icon} />
+            {t("New router")}
+          </Button>
+        )}
       </div>
       <table className="figures" data-kind="routers">
         <caption className="visually-hidden">{t("Model Routers")}</caption>
@@ -195,20 +206,24 @@ export function RouterList({
                         <Copy {...icon} />
                         {t("Copy ID")}
                       </DropdownMenuItem>
-                      <DropdownMenuItem
-                        onClick={() => setQuery({ router: id }, true)}
-                      >
-                        <Pencil {...icon} />
-                        {t("Edit")}
-                      </DropdownMenuItem>
-                      <DropdownMenuItem
-                        disabled={!online}
-                        onClick={() => onDelete(router)}
-                        variant="destructive"
-                      >
-                        <Trash2 {...icon} />
-                        {t("Delete")}
-                      </DropdownMenuItem>
+                      {allowed && (
+                        <>
+                          <DropdownMenuItem
+                            onClick={() => setQuery({ router: id }, true)}
+                          >
+                            <Pencil {...icon} />
+                            {t("Edit")}
+                          </DropdownMenuItem>
+                          <DropdownMenuItem
+                            disabled={!online}
+                            onClick={() => onDelete(router)}
+                            variant="destructive"
+                          >
+                            <Trash2 {...icon} />
+                            {t("Delete")}
+                          </DropdownMenuItem>
+                        </>
+                      )}
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </td>

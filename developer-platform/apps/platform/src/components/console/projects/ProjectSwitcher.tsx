@@ -2,6 +2,7 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
+import { may, viewerOf } from "@repo/shared/sim/organization";
 import {
   currentProject,
   keysOf,
@@ -41,6 +42,7 @@ export const ProjectSwitcher = localized(function ProjectSwitcher() {
 
   const projects = projectsOf(state);
   const current = currentProject(state);
+  const allowed = may(viewerOf(state), "projects");
   const error = projectNameError(name, projects, t) ?? "";
 
   const close = () => {
@@ -76,21 +78,28 @@ export const ProjectSwitcher = localized(function ProjectSwitcher() {
   return (
     <>
       <Combobox
-        action={{
-          label: t("New project"),
-          icon: <Plus aria-hidden size={16} strokeWidth={1.5} />,
-          onClick: () => {
-            setName("");
-            setSubmitted(false);
-            setFailed(false);
-            created.current = false;
-            setOpen(true);
-          },
-        }}
+        action={
+          allowed
+            ? {
+                label: t("New project"),
+                icon: <Plus aria-hidden size={16} strokeWidth={1.5} />,
+                onClick: () => {
+                  setName("");
+                  setSubmitted(false);
+                  setFailed(false);
+                  created.current = false;
+                  setOpen(true);
+                },
+              }
+            : undefined
+        }
         empty={(query) =>
-          t("No projects match “{query}”. Check the spelling, or create it.", {
-            query,
-          })
+          allowed
+            ? t(
+                "No projects match “{query}”. Check the spelling, or create it.",
+                { query },
+              )
+            : t("No projects match “{query}”. Check the spelling.", { query })
         }
         heading={t("Projects")}
         onChange={(projectId) => {

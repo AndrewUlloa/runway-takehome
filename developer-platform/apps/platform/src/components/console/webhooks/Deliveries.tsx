@@ -203,7 +203,8 @@ export function DeliveryPage({
   heading: RefObject<HTMLHeadingElement | null>;
   notice: ReactNode;
   sending: boolean;
-  onSend: () => void;
+  /** Missing when the person's role can't send. */
+  onSend?: () => void;
 }) {
   const text = useText();
   const { t, to } = text;
@@ -238,19 +239,21 @@ export function DeliveryPage({
             </h1>
           </div>
           <div className="console-buttons max-md:flex-col">
-            <Button
-              blocked={!online || sending}
-              busy={sending}
-              onClick={onSend}
-              size="page"
-              variant={unsent ? "primary" : "secondary"}
-            >
-              {sending
-                ? t("Sending…")
-                : delivery.result === "retrying"
-                  ? t("Try now")
-                  : t("Send again")}
-            </Button>
+            {onSend && (
+              <Button
+                blocked={!online || sending}
+                busy={sending}
+                onClick={onSend}
+                size="page"
+                variant={unsent ? "primary" : "secondary"}
+              >
+                {sending
+                  ? t("Sending…")
+                  : delivery.result === "retrying"
+                    ? t("Try now")
+                    : t("Send again")}
+              </Button>
+            )}
             {delivery.event !== "test" && (
               <ButtonLink
                 href={to(ROUTES.requests)}

@@ -7389,6 +7389,30 @@
       "ko": "또는 Enterprise 문의",
       "fr": "ou renseignez-vous sur Enterprise",
       "pt-br": "ou pergunte sobre o Enterprise"
+    },
+    "Gifts and rewards": {
+      "ja": "ギフトと特典",
+      "ko": "선물 및 보상",
+      "fr": "Cadeaux et récompenses",
+      "pt-br": "Presentes e recompensas"
+    },
+    "Give credits to someone new, or see what you've earned": {
+      "ja": "初めての人にクレジットを贈るか、獲得した特典を確認できます",
+      "ko": "새로운 사람에게 크레딧을 선물하거나 받은 보상을 확인하세요",
+      "fr": "Offrez des crédits à un nouveau venu, ou voyez ce que vous avez gagné",
+      "pt-br": "Presenteie créditos a alguém novo ou veja o que você ganhou"
+    },
+    "Open gifts and rewards": {
+      "ja": "ギフトと特典を開く",
+      "ko": "선물 및 보상 열기",
+      "fr": "Ouvrir les cadeaux et récompenses",
+      "pt-br": "Abrir presentes e recompensas"
+    },
+    "Open": {
+      "ja": "開く",
+      "ko": "열기",
+      "fr": "Ouvrir",
+      "pt-br": "Abrir"
     }
   },
   "keys": {
@@ -10043,6 +10067,18 @@
       "ko": "공개 링크 {count}개",
       "fr": "{count} liens publics",
       "pt-br": "{count} links públicos"
+    },
+    "You can see this page, but not change it. {people} can.": {
+      "ja": "このページは見られますが、変更はできません。変更できるのは{people}です。",
+      "ko": "이 페이지를 볼 수는 있지만 바꿀 수는 없습니다. {people} 님이 바꿀 수 있습니다.",
+      "fr": "Vous pouvez voir cette page, pas la modifier. Pour cela, voyez avec {people}.",
+      "pt-br": "Você pode ver esta página, mas não mudá-la. Para isso, fale com {people}."
+    },
+    "No projects match “{query}”. Check the spelling.": {
+      "ja": "「{query}」に一致するプロジェクトはありません。表記を確認してください。",
+      "ko": "“{query}”와 일치하는 프로젝트가 없습니다. 철자를 확인하세요.",
+      "fr": "Aucun projet ne correspond à « {query} ». Vérifiez l’orthographe.",
+      "pt-br": "Nenhum projeto corresponde a “{query}”. Confira a grafia."
     }
   },
   "home": {
@@ -10321,6 +10357,12 @@
       "ko": "이 페이지는 {time} 기준입니다.",
       "fr": "Cette page date de {time}.",
       "pt-br": "Esta página é das {time}."
+    },
+    "Your role can't create keys. {people} can.": {
+      "ja": "あなたのロールではキーを作成できません。作成できるのは{people}です。",
+      "ko": "내 역할로는 키를 만들 수 없습니다. {people} 님이 만들 수 있습니다.",
+      "fr": "Votre rôle ne permet pas de créer des clés. Pour cela, voyez avec {people}.",
+      "pt-br": "Sua função não permite criar chaves. Para isso, fale com {people}."
     }
   },
   "usage": {
@@ -12961,6 +13003,12 @@
       "ko": "여기에는 모든 요청이 바로 집계됩니다. 사용량은 1시간마다 업데이트됩니다.",
       "fr": "Ce total compte chaque requête immédiatement. La page Utilisation est mise à jour toutes les heures.",
       "pt-br": "Este total conta cada requisição na hora. A página Uso é atualizada a cada hora."
+    },
+    "You can change the monthly cap here. {people} can change the rest.": {
+      "ja": "ここでは月間上限を変更できます。それ以外を変更できるのは{people}です。",
+      "ko": "여기서 월 한도를 바꿀 수 있습니다. 나머지는 {people} 님이 바꿀 수 있습니다.",
+      "fr": "Vous pouvez modifier le plafond mensuel ici. Pour le reste, voyez avec {people}.",
+      "pt-br": "Você pode mudar o limite mensal aqui. Para o resto, fale com {people}."
     }
   },
   "compare": {
@@ -17259,6 +17307,12 @@
       "ko": "{name} 님이 요청한 {credits} 추가",
       "fr": "A ajouté {credits} à la demande de {name}",
       "pt-br": "Adicionou {credits} a pedido de {name}"
+    },
+    "You can see these settings, but not change them or open the audit log. {people} can.": {
+      "ja": "この設定は見られますが、変更や監査ログの表示はできません。できるのは{people}です。",
+      "ko": "이 설정을 볼 수는 있지만 바꾸거나 감사 로그를 열 수는 없습니다. {people} 님이 할 수 있습니다.",
+      "fr": "Vous pouvez voir ces réglages, mais pas les modifier ni ouvrir le journal d’audit. Pour cela, voyez avec {people}.",
+      "pt-br": "Você pode ver estas configurações, mas não mudá-las nem abrir o log de auditoria. Para isso, fale com {people}."
     }
   },
   "contract": {
@@ -21235,6 +21289,12 @@
       "ko": "동의를 요청하는 방식의 예시입니다.",
       "fr": "Un exemple de la façon dont nous vous demanderions votre accord.",
       "pt-br": "Um exemplo de como pediríamos seu aceite."
+    },
+    "Your role can't appeal a decision. {people} can.": {
+      "ja": "あなたのロールでは異議を申し立てられません。申し立てできるのは{people}です。",
+      "ko": "내 역할로는 결정에 이의를 제기할 수 없습니다. {people} 님이 할 수 있습니다.",
+      "fr": "Votre rôle ne permet pas de contester une décision. Pour cela, voyez avec {people}.",
+      "pt-br": "Sua função não permite recorrer de uma decisão. Para isso, fale com {people}."
     }
   },
   "team": {

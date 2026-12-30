@@ -15,7 +15,8 @@ import {
   YEAR_ENDS,
   YEAR_STARTS,
 } from "@repo/shared/sim/contract";
-import { ORGANIZATION } from "@repo/shared/sim/organization";
+import { may, ORGANIZATION, viewerOf } from "@repo/shared/sim/organization";
+import type { DemoState } from "@repo/shared/sim/store";
 import { Badge } from "@repo/shared/ui/badge";
 import { Button } from "@repo/shared/ui/button";
 import { Clock, Download } from "lucide-react";
@@ -24,6 +25,7 @@ import { useOnline } from "../../playground/hooks";
 import { ExampleChooser } from "../ExampleChooser";
 import { Loading } from "../Message";
 import { Offline } from "../Offline";
+import { RoleNote } from "../RoleNote";
 import { Stat } from "../Stat";
 import { useWholeAccount } from "../use-account";
 import { useQuery } from "../use-query";
@@ -49,7 +51,7 @@ export const Contract = localized(function Contract() {
   return (
     <>
       <Examples id={id} />
-      <Page id={id} key={id} />
+      <Page id={id} key={id} state={account} />
     </>
   );
 });
@@ -86,10 +88,11 @@ function Examples({ id }: { id: ExampleId }) {
   );
 }
 
-function Page({ id }: { id: ExampleId }) {
+function Page({ id, state }: { id: ExampleId; state: DemoState }) {
   const text = useText();
   const { t, number, dollars, day, shortDay, month, monthDay, percent } = text;
   const online = useOnline();
+  const allowed = may(viewerOf(state), "credits");
   const contract = contractOf(id);
   const { total, extra, used, runsOut, expected, invoice } = contract;
   const [changes, setChanges] = useState<Changes>({
@@ -169,7 +172,7 @@ function Page({ id }: { id: ExampleId }) {
         <p className="font-medium">{title}</p>
         <p className="row-body">{body}</p>
       </div>
-      {action && (
+      {action && allowed && (
         <Button
           aria-label={action.more}
           blocked={!online}
@@ -225,6 +228,7 @@ function Page({ id }: { id: ExampleId }) {
     <>
       {!dismissed && (
         <ContractNotice
+          allowed={allowed}
           changes={changes}
           contract={contract}
           id={id}
@@ -251,6 +255,7 @@ function Page({ id }: { id: ExampleId }) {
             })}{" "}
             {t("Contract owner: {name}.", { name: "Dana Wells" })}
           </p>
+          <RoleNote ability="credits" state={state} />
         </div>
         <Button
           blocked={!online}

@@ -285,6 +285,12 @@ const ALLOWED = {
   keys: ["owner", "admin", "developer"],
   /** Transfer or close the organization. */
   organization: ["owner"],
+  /** Single sign-on, key rules and the audit log. */
+  security: ["owner", "admin"],
+  /** Create, rename and archive projects, and change their environments. */
+  projects: ["owner", "admin"],
+  /** Webhooks and Model Routers. */
+  connections: ["owner", "admin", "developer"],
 } as const satisfies Record<string, readonly Role[]>;
 export type Ability = keyof typeof ALLOWED;
 
@@ -649,18 +655,23 @@ export function auditLog(state: DemoState, now = Date.now()): AuditEvent[] {
     if (disabledAt !== null) {
       // The rule and the closing have a line of their own.
       if (!started?.keys.includes(id) && !closedKeys.includes(id))
-        all.push({ what: "key-disabled", ...named, at: disabledAt, who: ME });
+        all.push({
+          what: "key-disabled",
+          ...named,
+          at: disabledAt,
+          who: key.disabledBy ?? ME,
+        });
     } else if (expiresAt !== null && expiresAt <= now)
       all.push({ what: "key-expired", ...named, at: expiresAt, who: null });
   }
   for (const { id, name } of projectsOf(state))
-    for (const { at, credits } of state.settings[id]?.caps ?? [])
+    for (const { at, credits, by } of state.settings[id]?.caps ?? [])
       all.push({
         what: "cap",
         name,
         credits,
         at: at || past(12, 10, 4),
-        who: at ? ME : "Mei Tanaka",
+        who: at ? (by ?? ME) : "Mei Tanaka",
       });
   return all.sort((a, b) => b.at - a.at);
 }

@@ -1,7 +1,9 @@
 import { describe, expect, test } from "vitest";
 import { loadSample } from "./console/load-sample";
 import { createKey, DAY_MS } from "./keys";
+import { setCap } from "./limits";
 import {
+  type Ability,
   auditLog,
   breaking,
   changeOrganization,
@@ -16,10 +18,13 @@ import {
   kindOf,
   leavers,
   liveLinks,
+  may,
   nextGuest,
   organizationOf,
   ownerOf,
   peopleOf,
+  ROLE_NAMES,
+  type Role,
   remove,
   reopen,
   reopenUntil,
@@ -34,6 +39,7 @@ import {
   workingKeysOf,
 } from "./organization";
 import { PRESETS } from "./presets";
+import { FIRST_PROJECT } from "./projects";
 import { leftLinks, leftPage } from "./sample-links";
 import { type DemoState, emptyState, type Share, settle } from "./store";
 
@@ -43,6 +49,46 @@ const sample = loadSample(
   now,
 );
 const rules = { days: 90, creators: "admins" as const };
+
+test("each role does what the permission table says", () => {
+  const roles = {
+    security: ["owner", "admin"],
+    projects: ["owner", "admin"],
+    connections: ["owner", "admin", "developer"],
+    credits: ["owner", "admin", "billing"],
+    keys: ["owner", "admin", "developer"],
+    people: ["owner", "admin"],
+    organization: ["owner"],
+  } as const;
+  for (const [ability, allowed] of Object.entries(roles))
+    expect(
+      Object.keys(ROLE_NAMES).filter((role) =>
+        may({ role: role as Role }, ability as Ability),
+      ),
+    ).toEqual([...allowed]);
+});
+
+test("the audit log names who saved a cap or disabled a key", () => {
+  const mei = changeOrganization(sample, {
+    viewer: "mei@northlight.example",
+  });
+  const capped = setCap(mei, { projectId: FIRST_PROJECT }, 70_000, now);
+  expect(auditLog(capped, now)).toContainEqual(
+    expect.objectContaining({
+      what: "cap",
+      credits: 70_000,
+      who: "Mei Tanaka",
+    }),
+  );
+  const [key] = sample.keys;
+  const off = {
+    ...sample,
+    keys: [{ ...key, disabledAt: now, disabledBy: "Jonas Weber" }],
+  };
+  expect(auditLog(off, now)).toContainEqual(
+    expect.objectContaining({ what: "key-disabled", who: "Jonas Weber" }),
+  );
+});
 
 test("removing people leaves the rest", () => {
   expect(peopleOf(sample)).toHaveLength(6);

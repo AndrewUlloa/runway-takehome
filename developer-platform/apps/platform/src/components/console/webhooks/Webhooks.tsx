@@ -2,6 +2,8 @@
 
 import { localized, useText } from "@repo/shared/content/text";
 import type { Environment } from "@repo/shared/sim/keys";
+import { may, viewerOf } from "@repo/shared/sim/organization";
+import type { DemoState } from "@repo/shared/sim/store";
 import { Badge, type Tone } from "@repo/shared/ui/badge";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
@@ -27,6 +29,7 @@ import { useOnline } from "../../playground/hooks";
 import { ExampleChooser } from "../ExampleChooser";
 import { Loading, Message } from "../Message";
 import { Notice } from "../Notice";
+import { RoleNote } from "../RoleNote";
 import { useWholeAccount } from "../use-account";
 import { openInPlace, setQuery, useQuery } from "../use-query";
 import { DeliveryPage, Log, momentOf } from "./Deliveries";
@@ -73,7 +76,8 @@ export const Webhooks = localized(function Webhooks() {
   const { t } = useText();
   const chosen = useQuery().get("example");
   const example = EXAMPLES.find((one) => one === chosen) ?? "working";
-  if (!useWholeAccount()) return <Loading label={t("Loading webhooks")} />;
+  const state = useWholeAccount();
+  if (!state) return <Loading label={t("Loading webhooks")} />;
   const names: Record<Example, string> = {
     working: t("Everything is accepted"),
     empty: t("No webhooks yet"),
@@ -90,16 +94,17 @@ export const Webhooks = localized(function Webhooks() {
         options={EXAMPLES.map((value) => ({ value, label: names[value] }))}
         value={example}
       />
-      <Pages example={example} key={example} />
+      <Pages example={example} key={example} state={state} />
     </>
   );
 });
 
 /** `?new`, `?webhook=` with `&edit` or `&delivery=`, or the list. */
-function Pages({ example }: { example: Example }) {
+function Pages({ example, state }: { example: Example; state: DemoState }) {
   const text = useText();
   const { t, to, clock, monthDay, ago, number } = text;
   const online = useOnline();
+  const allowed = may(viewerOf(state), "connections");
   const query = useQuery();
   const [loadedAt] = useState(() => Date.now());
   const [hooks, setHooks] = useState(() => sampleHooks(example, loadedAt));
@@ -127,15 +132,16 @@ function Pages({ example }: { example: Example }) {
   const delivery = hook?.deliveries.find(
     ({ id }) => id === query.get("delivery"),
   );
-  const view = query.has("new")
-    ? "new"
-    : !hook
-      ? "list"
-      : query.has("edit")
-        ? "edit"
-        : delivery
-          ? "delivery"
-          : "hook";
+  const view =
+    allowed && query.has("new")
+      ? "new"
+      : !hook
+        ? "list"
+        : allowed && query.has("edit")
+          ? "edit"
+          : delivery
+            ? "delivery"
+            : "hook";
   const place = `${view} ${hook?.id} ${delivery?.id}`;
 
   // A new page moves focus to its title, unless its form takes focus.
@@ -356,17 +362,19 @@ function Pages({ example }: { example: Example }) {
               "success",
               t("The webhook is back on"),
               `${t("{count} deliveries were missed while your endpoint was failing.", { count: number(missed) })} ${t("You can send them now, or leave them.")}`,
-              <Button
-                blocked={!online}
-                onClick={() => {
-                  sendMissed(one.id, missed);
-                  heading.current?.focus();
-                }}
-                size="page"
-                variant="secondary"
-              >
-                {t("Send all {count}", { count: number(missed) })}
-              </Button>,
+              allowed && (
+                <Button
+                  blocked={!online}
+                  onClick={() => {
+                    sendMissed(one.id, missed);
+                    heading.current?.focus();
+                  }}
+                  size="page"
+                  variant="secondary"
+                >
+                  {t("Send all {count}", { count: number(missed) })}
+                </Button>
+              ),
             )
           : bar(
               "success",
@@ -391,17 +399,19 @@ function Pages({ example }: { example: Example }) {
         "neutral",
         t("This webhook is off"),
         `${t("Tasks that finish now aren't sent here, and won't be sent later.")} ${t("You can still get results from the API.")}`,
-        <Button
-          blocked={!online}
-          onClick={() => {
-            turnOn(one.id);
-            heading.current?.focus();
-          }}
-          size="page"
-          variant="secondary"
-        >
-          {t("Turn on")}
-        </Button>,
+        allowed && (
+          <Button
+            blocked={!online}
+            onClick={() => {
+              turnOn(one.id);
+              heading.current?.focus();
+            }}
+            size="page"
+            variant="secondary"
+          >
+            {t("Turn on")}
+          </Button>
+        ),
       );
     if (one.oldUntil !== null)
       return bar(
@@ -410,15 +420,17 @@ function Pages({ example }: { example: Example }) {
           time: later24(one.oldUntil),
         }),
         `${t("Add the new one to your server before then.")} ${t("Until then, we sign each delivery with both.")}`,
-        <Button
-          blocked={!online}
-          id="stop-old"
-          onClick={() => ask(one.id, "stop-old", "stop-old")}
-          size="page"
-          variant="secondary"
-        >
-          {t("Stop old secret now")}
-        </Button>,
+        allowed && (
+          <Button
+            blocked={!online}
+            id="stop-old"
+            onClick={() => ask(one.id, "stop-old", "stop-old")}
+            size="page"
+            variant="secondary"
+          >
+            {t("Stop old secret now")}
+          </Button>
+        ),
       );
     return null;
   };
@@ -453,18 +465,21 @@ function Pages({ example }: { example: Example }) {
     }
   };
 
-  const add = (primary: "page" | "lg") => (
-    <Button
-      blocked={!online}
-      className="max-md:w-full"
-      onClick={() => go({ new: "" })}
-      size={primary}
-      variant="primary"
-    >
-      <Plus {...icon} />
-      {t("New webhook")}
-    </Button>
-  );
+  const add = (primary: "page" | "lg") =>
+    allowed && (
+      <Button
+        blocked={!online}
+        className="max-md:w-full"
+        onClick={() => go({ new: "" })}
+        size={primary}
+        variant="primary"
+      >
+        <Plus {...icon} />
+        {t("New webhook")}
+      </Button>
+    );
+
+  const note = <RoleNote ability="connections" state={state} />;
 
   const list = () => {
     const paused = hooks.find(({ status }) => status === "paused");
@@ -501,6 +516,7 @@ function Pages({ example }: { example: Example }) {
               <h1 ref={heading} tabIndex={-1}>
                 {t("Webhooks")}
               </h1>
+              {note}
             </div>
           </div>
           <Message
@@ -534,6 +550,7 @@ function Pages({ example }: { example: Example }) {
                 "We tell your server when a task finishes, so your app doesn't have to keep asking.",
               )}
             </p>
+            {note}
           </div>
           {add("page")}
         </div>
@@ -589,71 +606,73 @@ function Pages({ example }: { example: Example }) {
                   </td>
                   <td className="max-lg:hidden">{when}</td>
                   <td>
-                    <DropdownMenu>
-                      <DropdownMenuTrigger
-                        aria-label={t("More actions for {name}", {
-                          name: one.host,
-                        })}
-                        className={buttonVariants({ size: "icon" })}
-                        data-slot="button"
-                        id={`more-${one.id}`}
-                      >
-                        <Ellipsis {...icon} />
-                      </DropdownMenuTrigger>
-                      <DropdownMenuContent>
-                        <DropdownMenuItem
-                          disabled={!online}
-                          onClick={() => {
-                            go({ webhook: one.id });
-                            test(one.id);
-                          }}
+                    {allowed && (
+                      <DropdownMenu>
+                        <DropdownMenuTrigger
+                          aria-label={t("More actions for {name}", {
+                            name: one.host,
+                          })}
+                          className={buttonVariants({ size: "icon" })}
+                          data-slot="button"
+                          id={`more-${one.id}`}
                         >
-                          <Send {...icon} />
-                          {t("Send a test")}
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                          disabled={!online}
-                          onClick={() => go({ webhook: one.id, edit: "" })}
-                        >
-                          <Pencil {...icon} />
-                          {t("Edit")}
-                        </DropdownMenuItem>
-                        {one.status === "off" ? (
+                          <Ellipsis {...icon} />
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent>
                           <DropdownMenuItem
                             disabled={!online}
                             onClick={() => {
                               go({ webhook: one.id });
-                              turnOn(one.id);
+                              test(one.id);
                             }}
                           >
-                            <Power {...icon} />
-                            {t("Turn on")}
+                            <Send {...icon} />
+                            {t("Send a test")}
                           </DropdownMenuItem>
-                        ) : (
-                          one.status !== "paused" && (
+                          <DropdownMenuItem
+                            disabled={!online}
+                            onClick={() => go({ webhook: one.id, edit: "" })}
+                          >
+                            <Pencil {...icon} />
+                            {t("Edit")}
+                          </DropdownMenuItem>
+                          {one.status === "off" ? (
                             <DropdownMenuItem
                               disabled={!online}
-                              onClick={() =>
-                                ask(one.id, "off", `more-${one.id}`)
-                              }
+                              onClick={() => {
+                                go({ webhook: one.id });
+                                turnOn(one.id);
+                              }}
                             >
-                              <Ban {...icon} />
-                              {t("Turn off")}
+                              <Power {...icon} />
+                              {t("Turn on")}
                             </DropdownMenuItem>
-                          )
-                        )}
-                        <DropdownMenuItem
-                          disabled={!online}
-                          onClick={() =>
-                            ask(one.id, "delete", `more-${one.id}`)
-                          }
-                          variant="destructive"
-                        >
-                          <Trash2 {...icon} />
-                          {t("Delete")}
-                        </DropdownMenuItem>
-                      </DropdownMenuContent>
-                    </DropdownMenu>
+                          ) : (
+                            one.status !== "paused" && (
+                              <DropdownMenuItem
+                                disabled={!online}
+                                onClick={() =>
+                                  ask(one.id, "off", `more-${one.id}`)
+                                }
+                              >
+                                <Ban {...icon} />
+                                {t("Turn off")}
+                              </DropdownMenuItem>
+                            )
+                          )}
+                          <DropdownMenuItem
+                            disabled={!online}
+                            onClick={() =>
+                              ask(one.id, "delete", `more-${one.id}`)
+                            }
+                            variant="destructive"
+                          >
+                            <Trash2 {...icon} />
+                            {t("Delete")}
+                          </DropdownMenuItem>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
+                    )}
                   </td>
                 </tr>
               );
@@ -788,46 +807,49 @@ function Pages({ example }: { example: Example }) {
               <h1 ref={heading} tabIndex={-1}>
                 {one.host}
               </h1>
+              {note}
             </div>
-            <div className="console-buttons max-md:flex-col">
-              <Button
-                blocked={!online || testing || catching}
-                busy={testing}
-                id="send-test"
-                onClick={() => test(one.id)}
-                size="page"
-                variant={main && !off ? "primary" : "secondary"}
-              >
-                {testing
-                  ? t("Sending…")
-                  : one.deliveries[0]?.event === "test"
-                    ? t("Send another test")
-                    : t("Send a test")}
-              </Button>
-              {paused && (
-                <>
-                  <Button
-                    aria-describedby={one.tested ? undefined : "test-first"}
-                    blocked={!online || !one.tested}
-                    onClick={() => {
-                      turnOn(one.id);
-                      heading.current?.focus();
-                    }}
-                    size="page"
-                    variant={one.tested ? "primary" : "secondary"}
-                  >
-                    {t("Turn on")}
-                  </Button>
-                  {!one.tested && (
-                    <span className="visually-hidden" id="test-first">
-                      {t(
-                        "Fix the endpoint, send a test, then turn it back on.",
-                      )}
-                    </span>
-                  )}
-                </>
-              )}
-            </div>
+            {allowed && (
+              <div className="console-buttons max-md:flex-col">
+                <Button
+                  blocked={!online || testing || catching}
+                  busy={testing}
+                  id="send-test"
+                  onClick={() => test(one.id)}
+                  size="page"
+                  variant={main && !off ? "primary" : "secondary"}
+                >
+                  {testing
+                    ? t("Sending…")
+                    : one.deliveries[0]?.event === "test"
+                      ? t("Send another test")
+                      : t("Send a test")}
+                </Button>
+                {paused && (
+                  <>
+                    <Button
+                      aria-describedby={one.tested ? undefined : "test-first"}
+                      blocked={!online || !one.tested}
+                      onClick={() => {
+                        turnOn(one.id);
+                        heading.current?.focus();
+                      }}
+                      size="page"
+                      variant={one.tested ? "primary" : "secondary"}
+                    >
+                      {t("Turn on")}
+                    </Button>
+                    {!one.tested && (
+                      <span className="visually-hidden" id="test-first">
+                        {t(
+                          "Fix the endpoint, send a test, then turn it back on.",
+                        )}
+                      </span>
+                    )}
+                  </>
+                )}
+              </div>
+            )}
           </div>
           <p className="visually-hidden" role="status">
             {testing ? t("Sending a test…") : ""}
@@ -851,76 +873,80 @@ function Pages({ example }: { example: Example }) {
                   </div>
                 ))}
               </dl>
-              <div className="row-buttons">
-                {missed > 0 && !paused && !catching && news !== "on" && (
+              {allowed && (
+                <div className="row-buttons">
+                  {missed > 0 && !paused && !catching && news !== "on" && (
+                    <Button
+                      blocked={!online}
+                      onClick={() => {
+                        sendMissed(one.id, missed);
+                        heading.current?.focus();
+                      }}
+                      size="page"
+                      variant="secondary"
+                    >
+                      {t("Send all {count}", { count: number(missed) })}
+                    </Button>
+                  )}
                   <Button
                     blocked={!online}
-                    onClick={() => {
-                      sendMissed(one.id, missed);
-                      heading.current?.focus();
-                    }}
+                    onClick={() => go({ webhook: one.id, edit: "" })}
                     size="page"
                     variant="secondary"
                   >
-                    {t("Send all {count}", { count: number(missed) })}
+                    <Pencil {...icon} />
+                    {t("Edit")}
                   </Button>
-                )}
-                <Button
-                  blocked={!online}
-                  onClick={() => go({ webhook: one.id, edit: "" })}
-                  size="page"
-                  variant="secondary"
-                >
-                  <Pencil {...icon} />
-                  {t("Edit")}
-                </Button>
-                <Button
-                  blocked={!online}
-                  id="rotate"
-                  onClick={() => ask(one.id, "rotate", "rotate")}
-                  size="page"
-                  variant="secondary"
-                >
-                  <RefreshCw {...icon} />
-                  {t("New secret")}
-                </Button>
-              </div>
-            </section>
-            <section aria-labelledby="stop" className="console-section">
-              <div>
-                <h2 id="stop">
-                  {paused || off
-                    ? t("Delete webhook")
-                    : t("Turn off or delete")}
-                </h2>
-                <p className="row-body">
-                  {t("Tasks still run either way.")}{" "}
-                  {t("Deleting also removes the delivery log.")}
-                </p>
-              </div>
-              <div className="row-buttons">
-                {!(paused || off) && (
                   <Button
                     blocked={!online}
-                    id="turn-off"
-                    onClick={() => ask(one.id, "off", "turn-off")}
+                    id="rotate"
+                    onClick={() => ask(one.id, "rotate", "rotate")}
                     size="page"
                     variant="secondary"
                   >
-                    {t("Turn off")}
+                    <RefreshCw {...icon} />
+                    {t("New secret")}
                   </Button>
-                )}
-                <Button
-                  blocked={!online}
-                  id="delete"
-                  onClick={() => ask(one.id, "delete", "delete")}
-                  size="page"
-                  variant="secondary"
-                >
-                  {t("Delete webhook")}
-                </Button>
-              </div>
+                </div>
+              )}
             </section>
+            {allowed && (
+              <section aria-labelledby="stop" className="console-section">
+                <div>
+                  <h2 id="stop">
+                    {paused || off
+                      ? t("Delete webhook")
+                      : t("Turn off or delete")}
+                  </h2>
+                  <p className="row-body">
+                    {t("Tasks still run either way.")}{" "}
+                    {t("Deleting also removes the delivery log.")}
+                  </p>
+                </div>
+                <div className="row-buttons">
+                  {!(paused || off) && (
+                    <Button
+                      blocked={!online}
+                      id="turn-off"
+                      onClick={() => ask(one.id, "off", "turn-off")}
+                      size="page"
+                      variant="secondary"
+                    >
+                      {t("Turn off")}
+                    </Button>
+                  )}
+                  <Button
+                    blocked={!online}
+                    id="delete"
+                    onClick={() => ask(one.id, "delete", "delete")}
+                    size="page"
+                    variant="secondary"
+                  >
+                    {t("Delete webhook")}
+                  </Button>
+                </div>
+              </section>
+            )}
           </div>
         </div>
       </>
@@ -946,7 +972,7 @@ function Pages({ example }: { example: Example }) {
               {deliveryNotice()}
             </>
           }
-          onSend={() => resend(hook.id, delivery.id)}
+          onSend={allowed ? () => resend(hook.id, delivery.id) : undefined}
           sending={sending}
         />
       )}

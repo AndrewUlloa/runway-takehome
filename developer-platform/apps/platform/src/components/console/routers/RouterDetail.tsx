@@ -1,7 +1,7 @@
 import { CodeBlock } from "@repo/shared/CodeBlock";
 import { useText } from "@repo/shared/content/text";
 import type { Project } from "@repo/shared/sim/projects";
-import { type Router, saveRules } from "@repo/shared/sim/routers";
+import { modelName, type Router, saveRules } from "@repo/shared/sim/routers";
 import { updateDemo } from "@repo/shared/sim/use-demo";
 import { Button } from "@repo/shared/ui/button";
 import { type ReactNode, useEffect, useRef, useState } from "react";
@@ -9,7 +9,14 @@ import { useOnline } from "../../playground/hooks";
 import { Notice } from "../Notice";
 import { Offline } from "../Offline";
 import { Failure, useSave } from "../settings/use-save";
-import { type Errors, focusFirst, isEdited, readDraft, toDraft } from "./draft";
+import {
+  type Errors,
+  focusFirst,
+  isEdited,
+  preferName,
+  readDraft,
+  toDraft,
+} from "./draft";
 import { RouterTest } from "./RouterTest";
 import { RulesFields } from "./RulesFields";
 import type { RouterUse } from "./router-use";
@@ -32,6 +39,8 @@ export function RouterDetail({
   fresh,
   back,
   onDelete,
+  note,
+  allowed,
 }: {
   router: Router;
   project: Project;
@@ -40,9 +49,12 @@ export function RouterDetail({
   fresh: boolean;
   back: ReactNode;
   onDelete: () => void;
+  /** Who can help, when the person's role can only look. */
+  note: ReactNode;
+  allowed: boolean;
 }) {
   const text = useText();
-  const { t, count, ago } = text;
+  const { t, count, ago, credits, list } = text;
   const online = useOnline();
   const [draft, setDraft] = useState(() => toDraft(router, text));
   const [errors, setErrors] = useState<Errors>({});
@@ -57,7 +69,7 @@ export function RouterDetail({
 
   const edited = isEdited(draft, router, text);
   const submit = () => {
-    if (!edited || busy || !online) return;
+    if (!allowed || !edited || busy || !online) return;
     const { rules, errors: found } = readDraft(draft, text);
     setErrors(found);
     if (Object.keys(found).length > 0) {
@@ -77,6 +89,32 @@ export function RouterDetail({
     clear();
     document.getElementById("router-name")?.focus();
   };
+
+  const { mode, models, prefer, limits, fallback, description } = router;
+  const most = (limit: number | null) =>
+    limit === null ? t("No limit") : credits(limit);
+  const names = list(models.map(modelName));
+  const facts: [string, string][] = [
+    ...(description
+      ? [[t("What it's for"), description] as [string, string]]
+      : []),
+    [
+      t("Allowed models"),
+      mode === "all"
+        ? t("All models")
+        : mode === "only"
+          ? t("Only these")
+          : t("All except these"),
+    ],
+    ...(mode === "all"
+      ? []
+      : [[t("Chosen models"), names] as [string, string]]),
+    [t("Prefer"), preferName(prefer, text)],
+    [t("Most for a video"), most(limits.video)],
+    [t("Most for an image"), most(limits.image)],
+    [t("Most for audio"), most(limits.audio)],
+    [t("Try the next model when one is busy"), fallback ? t("On") : t("Off")],
+  ];
 
   const code = (
     <section aria-labelledby="use-title" className="setting">
@@ -123,49 +161,64 @@ export function RouterDetail({
         <h2 id="rules-title">{t("Rules")}</h2>
         <p>{t("Changes apply to new requests only.")}</p>
       </div>
-      <form
-        className="grid gap-6"
-        noValidate
-        onSubmit={(event) => {
-          event.preventDefault();
-          submit();
-        }}
-      >
-        <RulesFields
-          busy={busy}
-          draft={draft}
-          errors={errors}
-          onChange={(change) => {
-            setDraft({ ...draft, ...change });
-            setErrors({});
-            setSaved(false);
+      {allowed ? (
+        <form
+          className="grid gap-6"
+          noValidate
+          onSubmit={(event) => {
+            event.preventDefault();
+            submit();
           }}
-        />
-        {failed && (
-          <Failure ref={failure} title={t("Your changes weren't saved")}>
-            {`${t("The connection dropped.")} ${t("The router still uses its old rules.")}`}
-          </Failure>
-        )}
-        <div className="setting-actions">
-          <Button
-            blocked={busy || !edited || !online}
+        >
+          <RulesFields
             busy={busy}
-            size="page"
-            type="submit"
-            variant={edited && online ? "primary" : "secondary"}
-          >
-            {busy ? t("Saving…") : failed ? t("Try again") : t("Save changes")}
-          </Button>
-          {edited && !busy && (
-            <Button onClick={undo} size="page" variant="ghost">
-              {t("Undo")}
-            </Button>
+            draft={draft}
+            errors={errors}
+            onChange={(change) => {
+              setDraft({ ...draft, ...change });
+              setErrors({});
+              setSaved(false);
+            }}
+          />
+          {failed && (
+            <Failure ref={failure} title={t("Your changes weren't saved")}>
+              {`${t("The connection dropped.")} ${t("The router still uses its old rules.")}`}
+            </Failure>
           )}
-        </div>
-        <p className="visually-hidden" role="status">
-          {busy ? t("Saving…") : ""}
-        </p>
-      </form>
+          <div className="setting-actions">
+            <Button
+              blocked={busy || !edited || !online}
+              busy={busy}
+              size="page"
+              type="submit"
+              variant={edited && online ? "primary" : "secondary"}
+            >
+              {busy
+                ? t("Saving…")
+                : failed
+                  ? t("Try again")
+                  : t("Save changes")}
+            </Button>
+            {edited && !busy && (
+              <Button onClick={undo} size="page" variant="ghost">
+                {t("Undo")}
+              </Button>
+            )}
+          </div>
+          <p className="visually-hidden" role="status">
+            {busy ? t("Saving…") : ""}
+          </p>
+        </form>
+      ) : (
+        <dl className="facts">
+          {facts.map(([name, value]) => (
+            <div key={name}>
+              <dt>{name}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
     </section>
   );
 
@@ -207,34 +260,37 @@ export function RouterDetail({
                   "{count} requests in the last 7 days.",
                 )} ${t("Last used {time}.", { time: ago(use.lastUsedAt) })}`}
           </p>
+          {note}
         </div>
       </div>
       <div className="router">
         {/* The code comes first for a new router. */}
         {fresh ? [side, rules] : [rules, side]}
-        <section
-          aria-labelledby="delete-title"
-          className="setting router-delete"
-        >
-          <div>
-            <h2 id="delete-title">{t("Delete router")}</h2>
-            <p>
-              {t("Requests that send its ID fail right away.")}{" "}
-              {t("This can't be undone.")}
-            </p>
-          </div>
-          <div className="setting-actions">
-            <Button
-              blocked={!online}
-              id="delete-router"
-              onClick={onDelete}
-              size="page"
-              variant="secondary"
-            >
-              {t("Delete router")}
-            </Button>
-          </div>
-        </section>
+        {allowed && (
+          <section
+            aria-labelledby="delete-title"
+            className="setting router-delete"
+          >
+            <div>
+              <h2 id="delete-title">{t("Delete router")}</h2>
+              <p>
+                {t("Requests that send its ID fail right away.")}{" "}
+                {t("This can't be undone.")}
+              </p>
+            </div>
+            <div className="setting-actions">
+              <Button
+                blocked={!online}
+                id="delete-router"
+                onClick={onDelete}
+                size="page"
+                variant="secondary"
+              >
+                {t("Delete router")}
+              </Button>
+            </div>
+          </section>
+        )}
       </div>
     </>
   );

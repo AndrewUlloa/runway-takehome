@@ -2,7 +2,8 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
-import { ORGANIZATION } from "@repo/shared/sim/organization";
+import { may, ORGANIZATION, viewerOf } from "@repo/shared/sim/organization";
+import type { DemoState } from "@repo/shared/sim/store";
 import { Badge, type Tone } from "@repo/shared/ui/badge";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
@@ -11,6 +12,7 @@ import { LINKS } from "../../terms";
 import { ExampleChooser } from "../ExampleChooser";
 import { Loading } from "../Message";
 import { Offline } from "../Offline";
+import { RoleNote } from "../RoleNote";
 import { useWholeAccount } from "../use-account";
 import { setQuery, useQuery } from "../use-query";
 import { AnswerForm, AppealForm } from "./Appeal";
@@ -55,7 +57,8 @@ export const Policy = localized(function Policy() {
   const query = useQuery();
   const chosen = query.get("example");
   const example = EXAMPLES.find((one) => one === chosen) ?? "clear";
-  if (!useWholeAccount()) return <Loading label={t("Loading decisions")} />;
+  const state = useWholeAccount();
+  if (!state) return <Loading label={t("Loading decisions")} />;
   const organization = { organization: ORGANIZATION };
   const names: Record<Example, string> = {
     clear: t("Nothing open"),
@@ -92,6 +95,7 @@ export const Policy = localized(function Policy() {
         appealing={query.has("appeal") && APPEALS.includes(example)}
         example={example}
         key={example}
+        state={state}
       />
     </>
   );
@@ -101,16 +105,19 @@ export const Policy = localized(function Policy() {
 function PolicyPage({
   example,
   appealing,
+  state,
 }: {
   example: Example;
   appealing: boolean;
+  state: DemoState;
 }) {
   const { t, to, clock, monthDay } = useText();
   const [done, setDone] = useState<Done>(null);
   const [open, setOpen] = useState(false);
   const [visit, setVisit] = useState(0);
   const heading = useRef<HTMLHeadingElement>(null);
-  const formOpen = appealing && done === null;
+  const appeals = may(viewerOf(state), "people");
+  const formOpen = appealing && appeals && done === null;
 
   // The form takes focus itself. Everything else moves it to the decision.
   const last = useRef({ done, formOpen });
@@ -196,16 +203,17 @@ function PolicyPage({
       <span className="visually-hidden"> {t("(opens in a new tab)")}</span>
     </ButtonLink>
   );
-  const appealButton = (label: string, primary = false) => (
-    <Button
-      onClick={appeal}
-      size="page"
-      variant={primary ? "primary" : "secondary"}
-    >
-      {label}
-    </Button>
-  );
-  const disable = (
+  const appealButton = (label: string, primary = false) =>
+    appeals && (
+      <Button
+        onClick={appeal}
+        size="page"
+        variant={primary ? "primary" : "secondary"}
+      >
+        {label}
+      </Button>
+    );
+  const disable = may(viewerOf(state), "keys") && (
     <Button
       id="disable-key"
       onClick={() => {
@@ -869,6 +877,15 @@ function PolicyPage({
         <div>
           <h1>{t("Policy")}</h1>
           <p>{t("Decisions about your account under the Usage Policy.")}</p>
+          {APPEALS.includes(example) && (
+            <RoleNote ability="people" state={state}>
+              {(people) =>
+                t("Your role can't appeal a decision. {people} can.", {
+                  people,
+                })
+              }
+            </RoleNote>
+          )}
         </div>
       </div>
       <div className="status-content">
@@ -882,7 +899,7 @@ function PolicyPage({
             <div className="decision-actions">{shown.actions}</div>
           )}
         </section>
-        {example === "question" && done === null && (
+        {example === "question" && done === null && appeals && (
           <AnswerForm
             onSent={() => {
               setDone("answered");
