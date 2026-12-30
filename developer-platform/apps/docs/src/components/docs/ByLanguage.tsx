@@ -13,10 +13,11 @@ export function ByLanguage({ texts }: { texts: Record<Language, string> }) {
   );
 }
 
-export function Install({ words }: { words?: Words }) {
+export function Install({ name, words }: { name: string; words?: Words }) {
   return (
     <LanguagePanel
       code={(language) => BY_LANGUAGE[language].install}
+      name={name}
       words={words}
     />
   );

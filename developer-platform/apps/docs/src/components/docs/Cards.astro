@@ -6,6 +6,8 @@ import type { Card } from "../../content/blocks";
 
 interface Props {
   cards: readonly Card[];
+  /** Cards at the top of a page have no heading above them. */
+  heading?: "h2" | "h3";
 }
 
 const ART = import.meta.glob<{ default: ImageMetadata }>(
@@ -19,7 +21,7 @@ const artOf = (name: string) => {
   return found.default;
 };
 
-const { cards } = Astro.props;
+const { cards, heading: Heading = "h3" } = Astro.props;
 ---
 
 <ul class="cards">
@@ -27,7 +29,7 @@ const { cards } = Astro.props;
     <li class="card">
       {image && <Image src={artOf(image)} alt="" width={680} data-audit-skip />}
       <div>
-        <h3>{href ? <a href={href}>{title}</a> : title}</h3>
+        <Heading>{href ? <a href={href}>{title}</a> : title}</Heading>
         <p>{keepHyphens(text)}</p>
       </div>
     </li>
