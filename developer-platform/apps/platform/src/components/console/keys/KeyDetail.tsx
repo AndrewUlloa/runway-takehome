@@ -1,14 +1,14 @@
 import { capitalize } from "@repo/shared/content/format";
 import { ROUTES } from "@repo/shared/content/links";
-import { type Text, useText } from "@repo/shared/content/text";
+import { localized, type Text, useText } from "@repo/shared/content/text";
 import { lastUpdate, requestsOf } from "@repo/shared/sim/console/ledger";
 import {
   type ApiKey,
   DAY_MS,
-  ENVIRONMENT_NAMES,
   keyNameError,
   MAX_KEY_NAME_LENGTH,
 } from "@repo/shared/sim/keys";
+import { environmentName } from "@repo/shared/sim/settings";
 import type { DemoState } from "@repo/shared/sim/store";
 import { updateDemo } from "@repo/shared/sim/use-demo";
 import { Alert } from "@repo/shared/ui/alert";
@@ -60,7 +60,13 @@ function statusOf(key: ApiKey, used: boolean, now: number, { t }: Text) {
     : ({ tone: "neutral", label: t("Unused") } as const);
 }
 
-export function KeyDetail({ id, state }: { id: string; state: DemoState }) {
+export const KeyDetail = localized(function KeyDetail({
+  id,
+  state,
+}: {
+  id: string;
+  state: DemoState;
+}) {
   const text = useText();
   const { t, to } = text;
   const title = useRef<HTMLHeadingElement>(null);
@@ -98,7 +104,7 @@ export function KeyDetail({ id, state }: { id: string; state: DemoState }) {
       </section>
     </div>
   );
-}
+});
 
 type Open = "rename" | "disable";
 
@@ -154,8 +160,9 @@ function KeyPage({
     .filter(({ sentAt, trial }) => !trial && sentAt >= now - DAY_MS)
     .reduce((sum, { charged }) => sum + charged, 0);
 
+  const where = environmentName(state, state.projectId, item.environment, t);
   const facts = [
-    [t("Environment"), t(ENVIRONMENT_NAMES[item.environment])],
+    [t("Environment"), where],
     item.disabledAt !== null
       ? [
           t("Disabled"),
@@ -207,7 +214,7 @@ function KeyPage({
   };
   const rename = () => {
     const others = state.keys.filter((one) => one.id !== item.id);
-    const error = keyNameError(name, item.environment, others, t) ?? "";
+    const error = keyNameError(name, item.environment, others, t, where) ?? "";
     setNameError(error);
     if (error) document.getElementById("key-new-name")?.focus();
     else save({ name: name.trim() }, "renamed");

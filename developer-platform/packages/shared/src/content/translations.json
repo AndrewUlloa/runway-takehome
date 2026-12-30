@@ -1857,7 +1857,29 @@
     "Back to log in": {},
     "Sending…": {},
     "Saving…": {},
-    "Go to console": {}
+    "Go to console": {},
+    "None": {},
+    "Used {time}": {
+      "ja": "使用：{time}",
+      "ko": "{time} 사용",
+      "fr": "Utilisée {time}",
+      "pt-br": "Usada {time}"
+    },
+    "Never used": {
+      "ja": "使用履歴なし",
+      "ko": "사용한 적 없음",
+      "fr": "Jamais utilisée",
+      "pt-br": "Nunca usada"
+    },
+    "Name saved": {},
+    "Save name": {},
+    "Rename": {},
+    "Project settings": {
+      "ja": "プロジェクト設定",
+      "ko": "프로젝트 설정",
+      "fr": "Réglages du projet",
+      "pt-br": "Configurações do projeto"
+    }
   },
   "nav": {
     "Animate a still": {
@@ -2431,12 +2453,6 @@
       "fr": "Donnez-lui le nom de l’application ou de la machine qui l’utilisera.",
       "pt-br": "Use o nome do app ou da máquina que vai usá-la."
     },
-    "Never used": {
-      "ja": "使用履歴なし",
-      "ko": "사용한 적 없음",
-      "fr": "Jamais utilisée",
-      "pt-br": "Nunca usada"
-    },
     "Next month": {
       "ja": "翌月",
       "ko": "다음 달",
@@ -2551,12 +2567,6 @@
       "fr": "Cette vérification était gratuite. Vous avez {credits}, vous pouvez donc générer dès maintenant.",
       "pt-br": "Esta verificação foi grátis. Você tem {credits}, então já pode gerar algo."
     },
-    "Used {time}": {
-      "ja": "使用：{time}",
-      "ko": "{time} 사용",
-      "fr": "Utilisée {time}",
-      "pt-br": "Usada {time}"
-    },
     "We couldn't check your key": {
       "ja": "キーを確認できませんでした",
       "ko": "키를 확인하지 못했습니다",
@@ -2646,7 +2656,9 @@
       "ko": "{name} 키가 준비되었습니다. 전체 키는 지금만 볼 수 있습니다.",
       "fr": "{name} est prête. C’est la seule fois où vous verrez la clé complète.",
       "pt-br": "{name} está pronta. Esta é a única vez que você verá a chave completa."
-    }
+    },
+    "No keys match these filters": {},
+    "No keys use {environment}.": {}
   },
   "playground": {
     "A sample address, filled in for you. You can't type your own in this demo.": {
@@ -3194,6 +3206,12 @@
       "ko": "이번 실행 후 남는 크레딧: {credits}",
       "fr": "Il restera {credits} après cette génération.",
       "pt-br": "Depois desta execução, seu saldo será de {credits}."
+    },
+    "This project's monthly cap doesn't leave enough credits.": {
+      "ja": "このプロジェクトの月間上限では、残りのクレジットが足りません。",
+      "ko": "이 프로젝트의 월간 한도에 남은 크레딧이 부족합니다.",
+      "fr": "Le plafond mensuel de ce projet ne laisse pas assez de crédits.",
+      "pt-br": "O limite mensal deste projeto não deixa créditos suficientes."
     }
   },
   "ask": {
@@ -3498,7 +3516,13 @@
     "Tag": {},
     "Clear filters": {},
     "{count} key": {},
-    "{count} keys": {}
+    "{count} keys": {},
+    "Archived": {},
+    "Enter a name.": {},
+    "This project already has an environment with this name.": {},
+    "Raise the cap, or wait for it to reset on {date}.": {},
+    "{project} is archived": {},
+    "Its keys are off for good.": {}
   },
   "home": {
     "Loading your project": {},
@@ -3629,7 +3653,6 @@
     "We can't find this request": {},
     "You're in {project}.": {},
     "Search requests": {},
-    "None": {},
     "Time": {},
     "{time} so far": {},
     "Didn't start": {},
@@ -3716,7 +3739,9 @@
     "Tier {tier} can run {count} {model} task at once.": {},
     "Tier {tier} can run {count} {model} tasks at once.": {},
     "Think this is a mistake? [Contact support].": {},
-    "Still failing? [Contact support].": {}
+    "Still failing? [Contact support].": {},
+    "This project had reached its cap": {},
+    "The project can send requests again, so you can send it now.": {}
   },
   "log-in": {
     "Support": {
@@ -3810,7 +3835,6 @@
     "Created": {},
     "Credits, last 24 hours": {},
     "Rename key": {},
-    "Save name": {},
     "The name wasn't changed": {},
     "The connection dropped. Your key still works.": {},
     "Only the name changes. The key keeps working.": {},
@@ -3821,11 +3845,126 @@
     "It stops working on {date}. Switch your app to a replacement key before then.": {},
     "You can't change this key until you're connected.": {},
     "Copy key ID": {},
-    "Rename": {},
     "Key ID copied": {},
-    "Name saved": {},
     "Requests by hour": {},
     "Hours start at the time shown, {zone}.": {},
-    "Hour": {}
+    "Hour": {},
+    "Restore the project to create new keys.": {}
+  },
+  "settings": {
+    "Loading settings": {},
+    "Archive {project}?": {},
+    "It has no working keys, so nothing stops working.": {},
+    "Archiving turns off every key for good, so apps that use them stop getting results.": {},
+    "Archiving…": {},
+    "Archive project": {},
+    "The project wasn't archived": {},
+    "Your keys still work.": {},
+    "Tasks already running will finish.": {},
+    "You can restore the project at any time, but you'll need to create new keys.": {},
+    "Usage and saved creations are kept.": {},
+    "Type {project} to confirm": {},
+    "Restore {project}?": {},
+    "The project, its settings and its history come back.": {},
+    "Its old keys stay off, so you'll need to create new ones.": {},
+    "Restoring…": {},
+    "Restore project": {},
+    "The project wasn't restored": {},
+    "It's still archived, and nothing was lost.": {},
+    "Its usage and saved creations are still here.": {},
+    "You can restore the project at any time, then create new keys.": {},
+    "{project} is restored": {},
+    "Its old keys stay off for good, so create a new key before you use it.": {},
+    "{project} has stopped because it reached its cap": {},
+    "New requests with every key in this project are failing.": {},
+    "Tasks already running will finish, and your other projects still work.": {},
+    "{project} has used {percent} of its monthly cap": {},
+    "At this pace it stops around {date}.": {},
+    "You can't change these settings until you're connected again.": {},
+    "These apply to {project} only.": {},
+    "Turns off every key for good.": {},
+    "You can restore the project at any time.": {},
+    "{count} key still works.": {},
+    "{count} keys still work.": {},
+    "{count} key still works, and it was used today.": {},
+    "Restore the project to rename it.": {},
+    "Keys, usage and your code stay the same.": {},
+    "The name wasn't saved": {},
+    "The connection dropped. It's still called {name}.": {},
+    "Undo": {},
+    "Enter a whole number of credits, such as {example}.": {},
+    "{project} will have no cap": {},
+    "It can use any of your credits, and we won't email you about this project's use.": {},
+    "A cap of 0 stops every request": {},
+    "New requests with every key in this project will fail.": {},
+    "For no cap, leave the field empty.": {},
+    "This is less than you've already used": {},
+    "{project} has used {credits} in {month}.": {},
+    "If you save {cap}, new requests fail right away, until {date}.": {},
+    "Used in {month}": {},
+    "{used} of {cap}": {},
+    "Monthly cap": {},
+    "Stops this project from using more than its share of credits.": {},
+    "Cap saved": {},
+    "{project} can now use up to {credits} a month.": {},
+    "Cap removed": {},
+    "{project} can now use any of your credits.": {},
+    "Your account limits still apply.": {},
+    "The cap wasn't saved": {},
+    "The connection dropped, so there is still no cap.": {},
+    "The connection dropped, so the cap is still {credits}.": {},
+    "Cap": {},
+    "Reached on {date}.": {},
+    "At this pace, the cap is reached around {date}.": {},
+    "{credits} left.": {},
+    "The cap resets on {date}.": {},
+    "Leave this empty for no cap.": {},
+    "With a cap, we email you at 80% and when it's reached.": {},
+    "New requests then fail with a 402 error.": {},
+    "We'll email you at 80% and when the cap is reached.": {},
+    "Playground runs paid with trial or daily credits still work.": {},
+    "Cap in credits": {},
+    "No cap": {},
+    "Save and stop requests": {},
+    "Remove cap": {},
+    "Save cap": {},
+    "No working keys": {},
+    "No keys yet": {},
+    "Can't be renamed or removed": {},
+    "{one}. {two}": {},
+    "Add an environment": {},
+    "Use environments to keep keys, usage and tests apart.": {},
+    "Credits and limits are still shared.": {},
+    "Add environment": {},
+    "Adding…": {},
+    "Up to {count} characters.": {},
+    "You can change it later.": {},
+    "The environment wasn't added": {},
+    "Rename {name}": {},
+    "Keys and usage stay with it.": {},
+    "Nothing changes in your code.": {},
+    "Remove {name}?": {},
+    "Its past usage stays in your totals.": {},
+    "Removing…": {},
+    "Remove": {},
+    "{name} wasn't removed": {},
+    "It's still in your list.": {},
+    "{name} still has keys": {},
+    "Disable its keys first, or keep the environment.": {},
+    "Keys can't move to another environment.": {},
+    "See these keys": {},
+    "{name}, ending {last4}": {},
+    "Environments": {},
+    "Each key stays in the environment it was created in.": {},
+    "Add": {},
+    "environment": {},
+    "{name} is ready": {},
+    "Choose it when you create a key.": {},
+    "{from} is now {name}": {},
+    "Its keys and usage stayed with it.": {},
+    "See keys": {},
+    "{name} was removed": {},
+    "{count} keys still work, and 1 was used today.": {},
+    "{count} keys still work, and {used} were used today.": {}
   }
 }

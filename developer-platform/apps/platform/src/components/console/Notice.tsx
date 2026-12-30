@@ -2,6 +2,7 @@ import { cn } from "@repo/shared/lib/utils";
 import {
   CircleAlert,
   CircleCheck,
+  Info,
   type LucideIcon,
   TriangleAlert,
 } from "lucide-react";
@@ -11,8 +12,9 @@ const ICONS: Record<Tone, LucideIcon> = {
   success: CircleCheck,
   warning: TriangleAlert,
   danger: CircleAlert,
+  neutral: Info,
 };
-type Tone = "success" | "warning" | "danger";
+type Tone = "success" | "warning" | "danger" | "neutral";
 
 /** A message across the top of a page. A danger is read out right away. */
 export function Notice({

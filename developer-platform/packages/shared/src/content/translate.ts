@@ -36,21 +36,23 @@ export const longDate = (iso: string, lang: Lang) =>
     { dateStyle: "long", timeZone: "UTC" },
   );
 
-/** The words that an interactive part needs. English is built in. */
-export const wordsFor = (lang: Lang, ...needed: Group[]): Words | undefined =>
-  lang === "en"
-    ? undefined
-    : {
-        lang,
-        strings: Object.fromEntries(
-          ["controls" as const, ...needed].flatMap((group) =>
-            Object.entries(groups[group]).map(([text, row]) => [
-              text,
-              row[lang],
-            ]),
-          ),
-        ),
-      };
+/** The words that an interactive part needs. English is built in. The last
+ * group is the part's own. Until it is translated, the whole part stays in
+ * English, because half of a sentence in each language helps nobody. */
+export const wordsFor = (lang: Lang, ...needed: Group[]): Words | undefined => {
+  if (lang === "en") return;
+  const own = Object.values(groups[needed.at(-1) ?? "controls"]);
+  if (own.filter((row) => row[lang]).length < own.length / 2)
+    return { lang, formats: "en", strings: {} };
+  return {
+    lang,
+    strings: Object.fromEntries(
+      ["controls" as const, ...needed].flatMap((group) =>
+        Object.entries(groups[group]).map(([text, row]) => [text, row[lang]]),
+      ),
+    ),
+  };
+};
 
 /** A page's name in a list. A page that isn't translated yet keeps its English
  * name, because the link leads to the English page. */

@@ -12,7 +12,10 @@ export default async function KeysPage({
   return (
     <>
       <Head page={platformPage(ROUTES.keys, lang)} />
-      <KeyPages words={wordsFor(lang, "shared", "console", "keys", "key")} />
+      <KeyPages
+        detailWords={wordsFor(lang, "shared", "console", "keys", "key")}
+        words={wordsFor(lang, "shared", "console", "key", "keys")}
+      />
     </>
   );
 }
