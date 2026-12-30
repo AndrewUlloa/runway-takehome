@@ -529,11 +529,13 @@ Layout, spacing, buttons and both themes pass. The three small points below are 
 
 Checked ACC-7b, USE-5b, USE-5c, USE-5d and the Size row in USE-5 at `2f699ea`. All 100 pictures were viewed: English at both sizes and themes, the other languages at 390 dark and 640 light in full, and at 390 light and 640 dark as small overviews. The rows in the Paper file were not viewed.
 
-Layout, spacing, colors, buttons and both themes pass. Dates, rows, size and request number match R3-USE-5-09, 10, 11 and 15 in the console. One small point is open:
+Layout, spacing, colors, buttons and both themes pass. Dates, rows, size and request number match R3-USE-5-09, 10, 11 and 15 in the console. One small point was found:
 
 | Email | Finding | Expected |
 | --- | --- | --- |
 | USE-5c in French and Portuguese, USE-5 in Portuguese and USE-5d in French and Portuguese, at 390 | Dates break in the body text: "1er / février", "1º / de fevereiro", "21 de / janeiro", "7 / décembre", "7 de / dezembro" | Each date stays on one line, as in Japanese |
+
+That is fixed for every email in the shared template at `e36a4f4`. The five emails above and 24 other French and Portuguese ones were viewed again at 390, and no date breaks. The rest were checked by the emails' author, and the changed Paper boards were not viewed.
 
 In Portuguese at 390 the period in USE-5b and the label "Próxima exportação" in USE-5c take two lines. That is accepted.
 
