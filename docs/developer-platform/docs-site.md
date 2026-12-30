@@ -16,7 +16,7 @@ This file covers how the pages are put together and how they behave. These relat
 
 ## Where each screen is
 
-426 screens, at 1440, 768 and 390 in dark and light. Page 00 of the file links to the others.
+432 screens, at 1440, 768 and 390 in dark and light. Page 00 of the file links to the others.
 
 | Page in Paper | Flow | What it holds |
 | --- | --- | --- |
@@ -29,7 +29,7 @@ This file covers how the pages are put together and how they behave. These relat
 | 07 Scrolled pages | DOC-1, DOC-3, DOC-4 | Every page type while reading and at the end |
 | 08 Page analytics | DOC-8 | Overview, one page, links, searches and their states |
 | 09 Languages | DOC-5 | Eleven pages, each drawn in one or more of the four languages |
-| 10 Ask AI | DOC-9 | Eight states, the wider panel, and French |
+| 10 Ask AI | DOC-9 | Nine states, the wider panel, and French |
 
 ## Page types
 
@@ -172,9 +172,11 @@ The button is last in the header, 8 px after Get an API key. On phones it shows 
 
 The panel beside the page moves in 180 ms, the card and the full screen in 400 ms, all with `cubic-bezier(0.215, 0.61, 0.355, 1)`. With reduced motion, the panel appears at once and the other two fade in 150 ms.
 
-States: empty with four questions, looking, answered, no answer, stopped, failed, and a long conversation with "Jump to latest". Every answer links to the section it came from. "New conversation" shows once there is a question.
+States: empty with four questions, looking, answered, no answer, stopped, failed, a long conversation with "Jump to latest", and an API key in the question. Every answer links to the section it came from. "New conversation" shows once there is a question.
 
-**API key in a question:** check the text in the browser before anything is sent. If part of it looks like a key, don't send it. Keep the text in the field, hide the middle of the key, and show "This looks like an API key. Remove it before you ask." below it. The message clears once the key is gone. Never store or log the text. Page feedback does the same. This state isn't drawn yet, and the demo doesn't have it.
+**No answer:** say so, offer the prepared questions, then "Search the docs" and "Get help". Search opens with the question filled in. Get help opens the Help Center in a new tab.
+
+**API key in a question:** check the text in the browser before anything is sent. If part of it looks like a key, don't send it. Keep the text in the field, hide the middle of the key, and show "This looks like an API key. Remove it before you ask." below it. The message clears once the key is gone. Never store or log the text. Page feedback does the same. The demo doesn't have this state yet.
 
 Ask AI is planned for release R3.
 
@@ -194,6 +196,8 @@ English, Japanese (`/ja`), Korean (`/ko`), French (`/fr`) and Brazilian Portugue
 - Text at the start of the line: `text-wrap: pretty`. Card titles, card descriptions and short centered notes: `text-wrap: balance`.
 - Links to named documents stay on one line.
 - "(opens in a new tab)" is for screen readers only.
+- English dates put the month first, "December 21, 2026", as the console and emails do. The drawings and the demo's docs pages still put the day first.
+- A number and its unit stay on one line, as in "30-second".
 
 ## Page states
 
@@ -205,7 +209,7 @@ English, Japanese (`/ja`), Korean (`/ko`), French (`/fr`) and Brazilian Portugue
 | Newer update exists | Link to the latest post |
 | Not translated, or translation out of date | Notice with the language kept |
 | Page not found | Search, and links to the main pages |
-| Feedback | Question, then a short form, sending, sent and failed |
+| Feedback | Question, then a short form, sending, sent and failed. While it sends, the button and the fields are off |
 | Release email | Empty, wrong address, sending, check your email, subscribed, unsubscribed, link expired |
 
 ## Accessibility
