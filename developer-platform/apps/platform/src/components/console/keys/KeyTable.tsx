@@ -171,7 +171,7 @@ export function KeyTable({
                 <small className="md:hidden">{shown.phone}</small>
               </td>
               <td data-cell="used">
-                <span className="max-md:hidden">
+                <span className="block text-balance max-md:hidden">
                   {lastUsed(item.lastUsedAt, text)}
                 </span>
                 <small className="md:hidden">
