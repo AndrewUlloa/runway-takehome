@@ -10,16 +10,10 @@ import type { DemoState } from "@repo/shared/sim/store";
 import { Button } from "@repo/shared/ui/button";
 import { Choices } from "@repo/shared/ui/choices";
 import { Dialog } from "@repo/shared/ui/dialog";
-import { Field, Input } from "@repo/shared/ui/field";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@repo/shared/ui/select";
+import { Input } from "@repo/shared/ui/field";
 import { useMemo, useState } from "react";
 import { useOnline } from "../../playground/hooks";
+import { PickField } from "../PickField";
 import { Failure, useSave } from "../settings/use-save";
 
 export interface SlowAlert {
@@ -104,37 +98,6 @@ export function SlowDialog({
     save(() => onSave({ model, key, over: amount, minutes: Number(minutes) }));
   };
 
-  const picker = <Value extends string>(
-    id: string,
-    label: string,
-    options: { value: Value; label: string }[],
-    value: Value,
-    onChange: (value: Value) => void,
-  ) => (
-    <Field id={id} label={label}>
-      <Select
-        disabled={busy}
-        items={options}
-        onValueChange={(next) => {
-          if (!next) return;
-          onChange(next);
-          setError("");
-        }}
-        value={value}
-      >
-        <SelectTrigger id={id} variant="field">
-          <SelectValue />
-        </SelectTrigger>
-        <SelectContent>
-          {options.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
-              {option.label}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </Field>
-  );
   const main = editing ? t("Save changes") : t("Turn on");
 
   return (
@@ -190,8 +153,28 @@ export function SlowDialog({
           </Failure>
         )}
         <div className="emails-pair">
-          {picker("slow-model", t("Model"), models, model, setModel)}
-          {picker("slow-key", t("Key"), keys, key, setKey)}
+          <PickField
+            disabled={busy}
+            id="slow-model"
+            label={t("Model")}
+            onChange={(next) => {
+              setModel(next);
+              setError("");
+            }}
+            options={models}
+            value={model}
+          />
+          <PickField
+            disabled={busy}
+            id="slow-key"
+            label={t("Key")}
+            onChange={(next) => {
+              setKey(next);
+              setError("");
+            }}
+            options={keys}
+            value={key}
+          />
         </div>
         <Input
           data-autofocus

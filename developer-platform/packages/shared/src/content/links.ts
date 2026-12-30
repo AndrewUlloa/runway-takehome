@@ -42,6 +42,7 @@ export const ROUTES = {
   webhooks: "/console/webhooks",
   terms: "/console/terms",
   emails: "/console/emails",
+  exports: "/console/exports",
   help: "/console/help",
 } as const;
 

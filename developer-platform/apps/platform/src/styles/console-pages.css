@@ -2676,6 +2676,10 @@ button.project > svg {
   align-items: center;
 }
 
+.emails-address > button {
+  flex: none;
+}
+
 .emails-address,
 .emails-rows {
   border-block-start: 1px solid var(--color-border-default);
@@ -2739,4 +2743,31 @@ button.project > svg {
   .emails-pair {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+}
+
+.figures[data-kind="exports"] tbody :is(th, td) {
+  height: 64px;
+}
+
+.figures[data-kind="exports"] :is(th, td):last-child {
+  text-align: end;
+}
+
+.export-cards {
+  margin: 0;
+  padding: 0;
+  border-block-start: 1px solid var(--color-border-default);
+  list-style: none;
+}
+
+.export-cards > li {
+  padding-block: var(--space-16);
+  border-block-end: 1px solid var(--color-border-default);
+}
+
+.export-cards > li > div {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-12);
 }

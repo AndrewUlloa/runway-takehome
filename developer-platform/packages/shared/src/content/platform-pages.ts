@@ -530,6 +530,30 @@ ${t("Everything here is simulated. The addresses and the code are samples, no em
 `,
   }),
   ...page({
+    path: ROUTES.exports,
+    title: "Exports",
+    summary: "Download larger usage files, or get one every month.",
+    description: "Export the demo account's usage by day, hour or request.",
+    art: CONSOLE_ART,
+    related: [ROUTES.usage, ROUTES.requests, ROUTES.emails],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("Export usage for one project or all of them.")} ${t("The totals match the Usage page.")}
+
+1. ${t("Choose the dates, and a row for each day, hour or request.")}
+2. ${t("Choose CSV or JSON Lines.")}
+3. ${t("Download the file when it's ready.")}
+
+${t("One file holds 25,000 rows. A longer export can be split into a file for each month.")}
+
+${t("A monthly export prepares the month before on the 1st.")}
+
+${linked("For a quick download of what you see now, use Export on [Usage].", ROUTES.usage)}
+
+${t("Everything here is simulated. Files are made in your browser from sample usage, and no email is sent.")}
+`,
+  }),
+  ...page({
     path: ROUTES.policy,
     title: "Policy",
     summary:

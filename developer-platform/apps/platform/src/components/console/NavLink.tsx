@@ -20,6 +20,7 @@ const PARENTS: Record<string, string> = {
   status: "help",
   retiring: "help",
   terms: "policy",
+  exports: "usage",
 };
 
 /** A link between console pages, which keeps the frame around them in place.

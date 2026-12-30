@@ -659,6 +659,26 @@ describe("translated pages", () => {
         "console",
         "emails",
       ],
+      "apps/platform/src/components/console/exports/Exports.tsx": [
+        "shared",
+        "console",
+        "exports",
+      ],
+      "apps/platform/src/components/console/exports/MonthlyDialog.tsx": [
+        "shared",
+        "console",
+        "exports",
+      ],
+      "apps/platform/src/components/console/exports/NewExport.tsx": [
+        "shared",
+        "console",
+        "exports",
+      ],
+      "apps/platform/src/components/console/exports/model.ts": [
+        "shared",
+        "console",
+        "exports",
+      ],
       "packages/shared/src/sim/settings.ts": ["shared", "console"],
       "apps/platform/src/components/console/routers/RouterPages.tsx": [
         "shared",

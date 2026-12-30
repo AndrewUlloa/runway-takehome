@@ -35,6 +35,7 @@ const PAGES = [
   "console/webhooks",
   "console/terms",
   "console/emails",
+  "console/exports",
   "console/help",
 ];
 
