@@ -11,7 +11,9 @@ related:
 ---
 
 > [!CAUTION] O Gen-4 Aleph foi encerrado em 30 de julho de 2026
-> As requisições para ele falham. Esta página fica aqui para consulta. Use o [Aleph 2.0](/models/aleph2) no lugar.
+> As requisições para ele falham. Esta página fica aqui para consulta.
+>
+> [Ver o Aleph 2.0](/models/aleph2)
 
 ## O que fazer {#what-to-do}
 

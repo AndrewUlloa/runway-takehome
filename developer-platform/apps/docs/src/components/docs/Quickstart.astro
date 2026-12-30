@@ -94,6 +94,7 @@ const NEXT = [
       <Breadcrumbs lang={lang} items={["Docs", "Get started", "Quickstart"].map((label) => ({ label: t(label) }))} />
       <h1>{text.title}</h1>
       <p class="summary">{keepHyphens(text.summary)}</p>
+      <PageTools place="actions" {...tools} />
       <PageTools place="bar" {...tools} />
 
       <section>
@@ -119,7 +120,7 @@ const NEXT = [
             <p><strong>{t("Want to try it first?")}</strong></p>
             <p>{t("The playground needs no key and no code. Its free credits do not work with the API.")}</p>
           </div>
-          <a class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" href={to(ROUTES.playground)}>
+          <a class={buttonVariants({ variant: "secondary", size: "page" })} data-slot="button" href={to(ROUTES.playground)}>
             {t("Open the playground")}
           </a>
         </div>

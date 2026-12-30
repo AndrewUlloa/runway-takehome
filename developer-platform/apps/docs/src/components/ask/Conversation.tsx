@@ -34,7 +34,7 @@ function BlockView({ block, language }: { block: Block; language: Language }) {
     const name = LANGUAGES.find(({ id }) => id === language)?.label;
     const varies = typeof block.code !== "string";
     return (
-      <div ref={(box) => watchFade(box?.querySelector("section") ?? null, "x")}>
+      <div>
         <CodeBlock
           code={inLanguage(block.code, language)}
           copyLabel={
@@ -89,6 +89,7 @@ function Suggestions({
         <li key={question}>
           <Button
             blocked={busy}
+            className="font-medium"
             onClick={() => ask(question)}
             size="wrap"
             variant="attached"

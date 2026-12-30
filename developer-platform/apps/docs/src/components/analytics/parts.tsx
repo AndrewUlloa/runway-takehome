@@ -83,7 +83,7 @@ export function Filter<Value extends string>({
         onChange={onChange}
         options={options}
         value={value}
-        variant="filter"
+        variant="outline"
       />
     </div>
   );

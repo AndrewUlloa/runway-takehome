@@ -28,6 +28,11 @@ const address = localPath(path, lang);
 const nav = flatNav().find((item) => item.path === path);
 
 const model = page.type === "model";
+const blocks = blocksOf(page);
+/** A model or a recipe opens with its facts and a button, so "On this page"
+ * goes below them. */
+const barLater =
+  (model || page.type === "recipe") && blocks[0]?.kind !== "heading";
 
 const crumbs = [
   model
@@ -73,8 +78,11 @@ const tools = {
       {!home && !list && <Breadcrumbs lang={lang} items={crumbs} />}
       <h1>{page.title}</h1>
       <p class="summary">{keepHyphens(page.summary)}</p>
-      {!home && <PageTools place="bar" {...tools} />}
-      <Blocks blocks={blocksOf(page)} lang={lang} />
+      {!home && <PageTools place="actions" {...tools} />}
+      {!home && !barLater && <PageTools place="bar" {...tools} />}
+      <Blocks blocks={blocks} lang={lang}>
+        {barLater && <PageTools place="bar" {...tools} slot="after-lead" />}
+      </Blocks>
       <PageFoot lang={lang} related={related} previous={home ? undefined : named(previous)} next={home ? undefined : named(next)} />
     </article>
     {!home && <PageTools place="aside" {...tools} />}

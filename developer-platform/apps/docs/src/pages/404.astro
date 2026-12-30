@@ -2,16 +2,50 @@
 // Vercel shows this page at any address that doesn't exist.
 import { ROUTES } from "@repo/shared/content/links";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
+import { SearchButton } from "../components/search/SearchButton";
 import Docs from "../layouts/Docs.astro";
+
+const PAGES = [
+  {
+    label: "Quickstart",
+    path: ROUTES.quickstart,
+    text: "Make your first video",
+  },
+  {
+    label: "Models",
+    path: ROUTES.models,
+    text: "Compare price, length and inputs",
+  },
+  {
+    label: "Errors",
+    path: "/errors/errors",
+    text: "Look up an error or failure code",
+  },
+  {
+    label: "Changelog",
+    path: ROUTES.changelog,
+    text: "See what moved, changed or retired",
+  },
+];
 ---
 
-<Docs title="Page not found · Runway Dev concept" description="There is no page at this address.">
-  <div class="not-found">
-    <h1>Page not found</h1>
-    <p>There is no page at this address. It may have moved, or the link may have a typo.</p>
-    <div class="not-found-links">
-      <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={ROUTES.quickstart}>Go to the Quickstart</a>
-      <a class={buttonVariants({ size: "lg" })} data-slot="button" href={ROUTES.playground}>Open the playground</a>
-    </div>
+<Docs title="Page not found · Runway Dev concept" description="There is no page at this address." section="none">
+  <div class="page" data-single>
+    <article class="article">
+      <h1>We could not find that page</h1>
+      <p class="summary">The address may be old or mistyped.</p>
+      <div class="missing-actions">
+        <SearchButton client:load />
+        <a class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" href={ROUTES.home}>Go to the docs home</a>
+      </div>
+      <section>
+        <h2>Pages people look for</h2>
+        <dl class="rows">
+          {PAGES.map(({ label, path, text }) => (
+            <div><dt>{label}</dt><dd><a href={path}>{text}</a></dd></div>
+          ))}
+        </dl>
+      </section>
+    </article>
   </div>
 </Docs>

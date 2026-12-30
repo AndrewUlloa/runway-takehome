@@ -124,7 +124,7 @@ export function Search({ words }: { words?: Words }) {
       onOpenSearch((asked) => {
         setQuestion(asked);
         setQuery(asked);
-        setActive(0);
+        setActive(asked ? 0 : -1);
         show();
       }),
     [show],

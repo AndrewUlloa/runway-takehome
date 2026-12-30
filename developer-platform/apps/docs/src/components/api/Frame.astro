@@ -28,6 +28,14 @@ const { lang, title, summary, crumbs, headings } = Astro.props;
 const path = localPath(Astro.props.path, lang);
 const markdown = findPage(path)?.markdown ?? "";
 const version = textIn(lang)("API version {version}", { version: API_VERSION });
+const tools = {
+  lang,
+  path,
+  markdown,
+  updated: UPDATED,
+  headings,
+  note: version,
+};
 ---
 
 <Docs lang={lang} section="api" groups={navIn(lang)}>
@@ -36,7 +44,8 @@ const version = textIn(lang)("API version {version}", { version: API_VERSION });
       {crumbs.length > 1 && <Breadcrumbs lang={lang} items={crumbs} />}
       <h1>{title}</h1>
       <p class="summary"><Rich text={summary} /></p>
-      <PageTools place="bar" lang={lang} path={path} markdown={markdown} updated={UPDATED} headings={headings} note={version} />
+      <PageTools place="actions" {...tools} />
+      <PageTools place="bar" {...tools} />
       <slot name="address" />
     </div>
     <div class="reference-side">

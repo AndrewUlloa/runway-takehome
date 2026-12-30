@@ -11,7 +11,9 @@ related:
 ---
 
 > [!CAUTION] Gen-4 Aleph a été retiré le 30 juillet 2026
-> Les requêtes vers ce modèle échouent. Cette page reste ici pour référence. Utilisez plutôt [Aleph 2.0](/models/aleph2).
+> Les requêtes vers ce modèle échouent. Cette page reste ici pour référence.
+>
+> [Voir Aleph 2.0](/models/aleph2)
 
 ## Que faire {#what-to-do}
 

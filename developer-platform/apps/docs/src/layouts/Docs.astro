@@ -22,7 +22,7 @@ interface Props {
   description?: string;
   lang?: Lang;
   /** The tab to mark in the header. */
-  section?: SiteTab;
+  section?: SiteTab | "none";
   /** The sidebar of a section with pages of its own. */
   groups?: readonly NavGroup[];
   /** The link to mark in the sidebar, for a page that has none of its own. */

@@ -1,14 +1,20 @@
 import { Menu } from "@base-ui/react/menu";
 import type { VariantProps } from "class-variance-authority";
-import { Check } from "lucide-react";
+import { Check, X } from "lucide-react";
 import { useText } from "../../content/text";
 import { watchFade } from "../../lib/scroll-fade";
+import { useMedia } from "../../lib/use-media";
+import { cn } from "../../lib/utils";
+import { buttonVariants } from "./button-variants";
 import {
   COLLISION_PADDING,
   itemVariants,
   layer,
   popup,
   popupList,
+  sheetBackdrop,
+  sheetLayer,
+  sheetPopup,
 } from "./menu-styles";
 
 export const DropdownMenu = (props: Menu.Root.Props) => (
@@ -19,30 +25,61 @@ export const DropdownMenuTrigger = Menu.Trigger;
 export function DropdownMenuContent({
   align = "end",
   side,
+  anchor,
   container,
+  sheet,
+  closeLabel,
   children,
-}: Pick<Menu.Positioner.Props, "align" | "side" | "children"> & {
+}: Pick<Menu.Positioner.Props, "align" | "anchor" | "side" | "children"> & {
   /** Where to put the menu, when that can't be the page itself. */
   container?: Menu.Portal.Props["container"];
+  /** Makes the menu a sheet on phones, with this title. */
+  sheet?: string;
+  /** Names the sheet's close button. */
+  closeLabel?: string;
 }) {
   const { textLang } = useText();
+  const phone = useMedia("(width < 640px)");
   return (
     <Menu.Portal container={container}>
+      {sheet && <Menu.Backdrop className={sheetBackdrop} />}
       <Menu.Positioner
         align={align}
-        className={layer}
+        anchor={anchor}
+        className={cn(layer, sheet && sheetLayer)}
         collisionPadding={COLLISION_PADDING}
         side={side}
         sideOffset={6}
       >
         <Menu.Popup
-          className={popup.join(" ")}
+          className={cn(...popup, sheet && ["max-sm:px-2!", sheetPopup])}
           data-slot="dropdown-menu"
           lang={textLang}
         >
           <div className={popupList} ref={watchFade}>
-            {children}
+            {sheet ? (
+              <Menu.Group>
+                <Menu.GroupLabel className="flex min-h-11 items-center px-2 font-medium text-heading-5 sm:hidden">
+                  {sheet}
+                </Menu.GroupLabel>
+                {children}
+              </Menu.Group>
+            ) : (
+              children
+            )}
           </div>
+          {sheet && phone && (
+            <Menu.Item
+              aria-label={closeLabel}
+              className={cn(
+                buttonVariants({ size: "icon" }),
+                "absolute! top-3 right-2",
+              )}
+              data-slot="button"
+            >
+              <X aria-hidden size={16} strokeWidth={1.5} />
+            </Menu.Item>
+          )}
         </Menu.Popup>
       </Menu.Positioner>
     </Menu.Portal>

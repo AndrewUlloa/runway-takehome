@@ -2,6 +2,7 @@ import { Tabs } from "@base-ui/react/tabs";
 import { setLanguage, useLanguage } from "../content/language";
 import { BY_LANGUAGE } from "../content/setup";
 import { useText, type Words } from "../content/text";
+import { watchCode } from "../lib/scroll-fade";
 import { codeFor, LANGUAGES, type Language } from "../sim/code";
 import type { GenerationRequest } from "../sim/request";
 import { Code } from "./CodeBlock";
@@ -92,6 +93,7 @@ export function LanguagePanel({ code, flush, name, words }: Props) {
           className="code-panel"
           keepMounted={!flush}
           key={id}
+          ref={watchCode}
           value={id}
         >
           <Code code={code(id)} language={id} />
