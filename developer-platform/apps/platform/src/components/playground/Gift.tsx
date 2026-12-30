@@ -157,6 +157,7 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
             <ButtonLink
               href={`${to(ROUTES.logIn)}?next=${encodeURIComponent(to(`/gift/${code}`))}`}
               size="lg"
+              variant="secondary"
             >
               {t("Log in and claim")}
             </ButtonLink>

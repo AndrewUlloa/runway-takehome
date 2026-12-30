@@ -38,10 +38,11 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/sign-up` | A sample account, email code and project |
 | `/console/keys` | Create, copy, check and disable sample keys |
 | `/console/billing` | Add simulated credits, with one sample card that is declined |
-| `/playground` | Run an image or a video edit. **Demo outcome** picks a finished, queued, blocked or failed run |
+| `/playground` | Start from an example, a blank draft or your own files. **Demo outcome** picks how a run ends: finished, queued, blocked, not released, failed, or stopped by a limit |
 | `/playground/{model}` | The playground with `gen4_image`, `gen4.5` or `aleph2` chosen |
 | `/playground/compare` | Run one prompt on two to four video models. **Demo outcome** makes one fail |
-| `/playground/shared` | Turn the links you shared on and off |
+| `/playground/history` | Find earlier runs. Add `?demo=loading` or `?demo=error` to see those states |
+| `/playground/shared` | Manage the links you shared. Add `?demo=error` to see it fail |
 | `/playground/import` | Copy sample files from the Runway app |
 | `/share/k7p2m` | A sample shared result. Links you make open only in your browser |
 | `/gift/k3f9a` | A sample gift of 500 credits |
@@ -65,11 +66,11 @@ Everything. The demo never calls Runway, spends credits or asks for a real key.
 | `packages/shared/src/sim/request.ts` | Rules and prices for `gen4_image`, `gen4.5` and `aleph2`, from Runway's public docs and SDK types |
 | `packages/shared/src/sim/presets.ts` | The playground's starting points and the quickstart request. Swap a model, prompt or clip here |
 | `packages/shared/src/sim/keys.ts` | Sample keys starting with `key_demo_`. The secret is returned once and never saved |
-| `packages/shared/src/sim/task.ts` | Task states worked out from the clock: success, throttled, blocked prompt and internal error |
+| `packages/shared/src/sim/task.ts` | Task states worked out from the clock: success, throttled, blocked prompt, result not released and internal error |
 | `packages/shared/src/sim/code.ts` | The same request for the Runway CLI, Node, Python, cURL and Go. Only Node and Python have official SDKs |
 | `packages/shared/src/sim/store.ts` | Keys, runs, terms and balance, kept in this browser |
 
-A blocked prompt uses credits, as Runway documents. An internal error returns them. The 100 trial credits are a proposal, not a Runway offer. The image costs 5 and the 3 second edit costs 84. Trial credits work only in the playground, so an API call needs a simulated purchase first, as it would on Runway.
+A blocked prompt uses credits, as Runway documents. An internal error or a result that isn't released returns them. The 100 trial credits are a proposal, not a Runway offer. The image costs 5 and the 3 second edit costs 84. Trial credits work only in the playground, so an API call needs a simulated purchase first, as it would on Runway.
 
 ## Ask AI
 

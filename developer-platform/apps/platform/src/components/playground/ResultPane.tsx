@@ -147,7 +147,7 @@ function Beside({
 }
 
 /** As wide as a result, which has suggestions at its side. */
-const WITH_ASIDE = "lg:me-[calc(150px+var(--space-gutter))]";
+const WITH_ASIDE = "xl:me-[calc(150px+var(--space-gutter))]";
 
 interface Props {
   request: GenerationRequest;
@@ -348,14 +348,14 @@ export function ResultPane(props: Props) {
 
     const image = sampleFor(run.draft.request);
     return (
-      <div className="grid items-start gap-(--space-gutter) lg:grid-cols-[minmax(0,1fr)_150px]">
+      <div className="grid items-start gap-(--space-gutter) xl:grid-cols-[minmax(0,1fr)_150px]">
         <div className="grid gap-3">
           <Still
             image={edit && side === "original" ? original : image}
             portrait={portrait}
           />
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <p className="text-secondary text-text-secondary md:max-lg:w-full">
+            <p className="text-secondary text-text-secondary md:max-xl:w-full">
               {t("Sample result, shown as a still. No model ran.")}
             </p>
             {edit && (
@@ -374,14 +374,14 @@ export function ResultPane(props: Props) {
                 ))}
               </fieldset>
             )}
-            <div className="flex flex-wrap gap-2 max-md:hidden lg:hidden">
+            <div className="flex flex-wrap gap-2 max-md:hidden xl:hidden">
               <DownloadLink request={run.draft.request} />
               <ShareButton run={run} />
             </div>
           </div>
         </div>
-        <section className="grid gap-3 max-lg:grid-cols-2">
-          <div className="max-lg:col-span-2">
+        <section className="grid gap-3 max-xl:grid-cols-2">
+          <div className="max-xl:col-span-2">
             <h2 className="font-medium">
               {edit ? t("Try next") : t("Now edit a video")}
             </h2>
@@ -440,10 +440,8 @@ export function ResultPane(props: Props) {
             />
           )}
           {status()}
-          {/* Tablets leave the charge to the code drawer, because the pane is
-              narrow. */}
           {task && task.status !== "RUNNING" && (
-            <span className="text-secondary text-text-secondary max-md:ms-auto max-md:text-end md:max-lg:hidden">
+            <span className="text-secondary text-text-secondary max-md:ms-auto max-md:text-end">
               {isDone(task)
                 ? t("{credits} used", { credits: credits(task.credits) })
                 : t("{credits} reserved", { credits: credits(task.credits) })}
@@ -454,10 +452,10 @@ export function ResultPane(props: Props) {
           {run && task?.status === "SUCCEEDED" && (
             <>
               <DownloadLink
-                className="max-lg:hidden"
+                className="max-xl:hidden"
                 request={run.draft.request}
               />
-              <ShareButton className="max-lg:hidden" run={run} />
+              <ShareButton className="max-xl:hidden" run={run} />
             </>
           )}
         </div>
@@ -515,13 +513,13 @@ const Next = ({
   onClick: () => void;
 }) => (
   <button
-    className="group grid w-full cursor-pointer gap-2 rounded-lg text-start text-text-primary max-lg:grid-cols-[48px_minmax(0,1fr)] max-lg:items-center"
+    className="group grid w-full cursor-pointer gap-2 rounded-lg text-start text-text-primary max-xl:grid-cols-[48px_minmax(0,1fr)] max-xl:items-center"
     onClick={onClick}
     type="button"
   >
     <img
       alt=""
-      className="aspect-video w-full rounded-lg object-cover max-lg:aspect-square"
+      className="aspect-video w-full rounded-lg object-cover max-xl:aspect-square"
       height={image.height}
       src={image.src}
       width={image.width}

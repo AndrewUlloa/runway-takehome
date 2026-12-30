@@ -47,7 +47,7 @@ export const History = localized(function History() {
         <ListMessage
           actions={
             <>
-              <ButtonLink href={logIn} size="lg">
+              <ButtonLink href={logIn} size="lg" variant="secondary">
                 {t("Log in")}
               </ButtonLink>
               <Button
