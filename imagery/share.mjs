@@ -11,6 +11,8 @@ const require = createRequire(import.meta.url);
 const W = 1200;
 const H = 630;
 const EDGE = 64;
+const DIVIDER = 4;
+const PANE = (W - DIVIDER) / 2;
 const LANGS = ["en", "ja", "ko", "fr", "pt-br"];
 const VISIBLE = new Set(["public", "link"]);
 const COPY = {
@@ -54,6 +56,8 @@ export function describe(record, lang = "en") {
   const { creation, gift } = record;
   const shown = creation && VISIBLE.has(creation.status) ? creation : null;
   if (creation && !shown) return neutral;
+  // A comparison has models and stills, for the results that are shown.
+  const [still, other] = shown?.stills ?? [shown?.media];
   if (gift?.status === "claimable") {
     // French groups digits with a narrow space that Geist does not have.
     const n = new Intl.NumberFormat(lang)
@@ -66,16 +70,19 @@ export function describe(record, lang = "en") {
         ? copy.from.replace("{name}", () => gift.sender)
         : copy.anon,
       fallback: null,
-      media: shown?.media ?? null,
+      media: still ?? null,
     };
   }
   if (!shown) return neutral;
+  const model = shown.models
+    ? new Intl.ListFormat(lang).format(shown.models)
+    : shown.model;
   return {
     state: "creation",
-    title: shown.title || shown.model,
-    kind: shown.title ? `${copy.made} · ${shown.model}` : copy.made,
-    fallback: { title: shown.model, kind: copy.made },
-    media: shown.media,
+    title: shown.title || model,
+    kind: shown.title ? `${copy.made} · ${model}` : copy.made,
+    fallback: { title: model, kind: copy.made },
+    media: other ? [still, other] : still,
   };
 }
 
@@ -219,8 +226,27 @@ async function drawText({ title, kind, lang, sizes, gap, kindSize, maxWidth }) {
 
 const isTall = ({ width, height }) => width / height < 1.2;
 
-/** Fills the frame. Tall creations sit whole at the right, over a blurred copy of themselves. */
+/** Fills the frame. A comparison shows two stills side by side. Tall creations sit whole at the right, over a blurred copy of themselves. */
 async function frame(media) {
+  if (Array.isArray(media)) {
+    const panes = await Promise.all(
+      media.map((still) =>
+        sharp(still).resize(PANE, H, { fit: "cover" }).png().toBuffer(),
+      ),
+    );
+    return sharp({
+      create: { width: W, height: H, channels: 3, background: "#000" },
+    })
+      .composite(
+        panes.map((input, i) => ({
+          input,
+          left: i * (PANE + DIVIDER),
+          top: 0,
+        })),
+      )
+      .png()
+      .toBuffer();
+  }
   if (!isTall(await sharp(media).metadata()))
     // Crop from the top, so a watermark in the bottom corner stays whole.
     return sharp(media)
@@ -313,7 +339,11 @@ export async function renderShare(record, lang = "en") {
     ? { sizes: [80, 68, 56], gap: 22, kindSize: 30 }
     : { sizes: [52], gap: 12, kindSize: 26 };
   layout.maxWidth = 940;
-  if (view.media) {
+  if (Array.isArray(view.media)) {
+    // Keep the title inside the first still.
+    layout.maxWidth = PANE - EDGE - 32;
+    layout.sizes = [52, 44];
+  } else if (view.media) {
     // Keep the title clear of a tall creation at the right.
     const size = await sharp(view.media).metadata();
     if (isTall(size)) {

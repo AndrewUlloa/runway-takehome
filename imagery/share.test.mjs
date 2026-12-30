@@ -138,6 +138,47 @@ test("tall creations, long titles and unsupported scripts", async () => {
   assert.ok(arabic.image.equals(plain.image));
 });
 
+test("a comparison names its models and shows two stills", async () => {
+  const comparison = {
+    creation: {
+      status: "link",
+      title: "Rainy truck, two models",
+      models: ["Gen-4.5", "Kling 4.0"],
+      stills: await Promise.all(
+        ["#c00", "#00c"].map((background) =>
+          sharp({
+            create: { width: 1600, height: 900, channels: 3, background },
+          })
+            .png()
+            .toBuffer(),
+        ),
+      ),
+    },
+  };
+  for (const [lang, models] of [
+    ["en", "Gen-4.5 and Kling 4.0"],
+    ["ja", "Gen-4.5、Kling 4.0"],
+    ["ko", "Gen-4.5 및 Kling 4.0"],
+    ["fr", "Gen-4.5 et Kling 4.0"],
+    ["pt-br", "Gen-4.5 e Kling 4.0"],
+  ]) {
+    assert.ok(describe(comparison, lang).kind.endsWith(models), lang);
+    const made = await renderShare(comparison, lang);
+    assert.equal(made.state, "creation");
+    assert.ok(made.contrast >= 4.5, `${lang} ${made.contrast}`);
+    assert.ok(made.box.right <= 598, `${lang} ${made.box.right}`);
+    const at = (left) =>
+      sharp(made.image)
+        .extract({ left, top: 300, width: 1, height: 1 })
+        .raw()
+        .toBuffer();
+    const [a, b] = await Promise.all([at(100), at(1100)]);
+    assert.ok(a[0] > a[2] && b[2] > b[0]);
+  }
+  comparison.creation.status = "off";
+  assert.equal(describe(comparison).state, "neutral");
+});
+
 test("shared creations keep their AI label in the file", async () => {
   const { image } = await renderShare(creation());
   assert.match(image.toString("latin1"), /trainedAlgorithmicMedia/);

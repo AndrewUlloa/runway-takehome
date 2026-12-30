@@ -103,6 +103,7 @@ A page without a translated title uses the English image.
 | State | Image |
 | --- | --- |
 | Shared by link or public | The creation, its title, then "Made with AI" and the model |
+| Shared comparison | Two of its stills side by side, its title, then "Made with AI" and every model shown |
 | Untitled, or a title in a script we have no font for | The model name as the title |
 | Gift that can be claimed | The amount, over the creation if there is one, or the Handoff art |
 | Organization only, turned off, removed, under review | The neutral Playground image |
@@ -110,6 +111,7 @@ A page without a translated title uses the English image.
 
 - **Layout:** creation title 52 px, two lines, then an ellipsis. Type 26 px, 12 px below. Gifts use the standard sizes.
 - **Crop:** wide creations lose height from the top only, so a watermark in the bottom corner stays whole.
+- **Comparisons** pass `models` and `stills` in place of `model` and `media`, with only the results that are shown. The title stays inside the first still.
 - **Tall creations** sit whole at the right, over a blurred copy.
 - **Contrast:** the dark layer gets stronger until the text reaches 4.5:1, even on a white creation.
 - **Privacy:** no prompt, email address or key ever appears. A sender's name appears only if they chose to show it.
