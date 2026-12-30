@@ -118,6 +118,7 @@ export function useAddCredits({
       }),
     form: () => ({
       title: t("Add credits"),
+      saysOffline: true,
       description: t("1 credit costs $0.01. The smallest amount is $10."),
       actions: (
         <>

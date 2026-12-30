@@ -1,5 +1,6 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { useText } from "@repo/shared/content/text";
+import { OFFLINE_ID } from "@repo/shared/lib/use-online";
 import { MINIMUM_DOLLARS } from "@repo/shared/sim/billing";
 import type { ConsoleModel } from "@repo/shared/sim/console/ledger";
 import {
@@ -80,7 +81,14 @@ export function LimitsNotice({
     action?: ReactNode,
     quiet = false,
   ) => (
-    <Notice action={action} key={title} quiet={quiet} title={title} tone={tone}>
+    <Notice
+      action={action}
+      id={online ? undefined : OFFLINE_ID}
+      key={title}
+      quiet={quiet}
+      title={title}
+      tone={tone}
+    >
       {body}
     </Notice>
   );

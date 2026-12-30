@@ -40,9 +40,19 @@ interface Props {
   beside?: boolean;
   /** Set when it appears after an action, so a screen reader reads it out. */
   live?: boolean;
+  /** On its words, for what they describe. */
+  id?: string;
 }
 
-export function Alert({ tone, title, children, action, beside, live }: Props) {
+export function Alert({
+  tone,
+  title,
+  children,
+  action,
+  beside,
+  live,
+  id,
+}: Props) {
   const Icon = ICONS[tone];
   return (
     <div
@@ -59,7 +69,7 @@ export function Alert({ tone, title, children, action, beside, live }: Props) {
         size={16}
         strokeWidth={1.5}
       />
-      <div className="grid flex-1 gap-1">
+      <div className="grid flex-1 gap-1" id={id}>
         <p className="font-medium">{title}</p>
         {children && <p className="text-secondary">{children}</p>}
         {action && !beside && <div className="mt-2">{action}</div>}

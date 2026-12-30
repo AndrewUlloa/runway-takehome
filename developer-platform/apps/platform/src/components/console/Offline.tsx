@@ -1,12 +1,18 @@
 import { useText } from "@repo/shared/content/text";
+import {
+  DIALOG_OFFLINE_ID,
+  OFFLINE_ID,
+  OfflineDialog,
+} from "@repo/shared/lib/use-online";
 import { Alert } from "@repo/shared/ui/alert";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
 import { useOnline } from "../playground/hooks";
 
 /** Says when the connection drops, and when it returns. */
 export function Offline({ children }: { children: string }) {
   const { t } = useText();
   const online = useOnline();
+  const inDialog = useContext(OfflineDialog);
   const [dropped, setDropped] = useState(false);
   useEffect(() => {
     if (!online) setDropped(true);
@@ -15,7 +21,12 @@ export function Offline({ children }: { children: string }) {
   return (
     <>
       {!online && (
-        <Alert live title={t("You're offline")} tone="warning">
+        <Alert
+          id={inDialog ? DIALOG_OFFLINE_ID : OFFLINE_ID}
+          live
+          title={t("You're offline")}
+          tone="warning"
+        >
           {children}
         </Alert>
       )}

@@ -3,6 +3,7 @@
 import { stopwatch } from "@repo/shared/content/format";
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
+import { OFFLINE_ID } from "@repo/shared/lib/use-online";
 import {
   type ApiRequest,
   CONSOLE_MODELS,
@@ -178,7 +179,7 @@ function RequestList({
   return (
     <>
       {!online && (
-        <Notice title={t("You're offline")} tone="warning">
+        <Notice id={OFFLINE_ID} title={t("You're offline")} tone="warning">
           {t("This list is from {time}.", { time: clock(now) })}{" "}
           {t("New requests appear when you're connected again.")}
         </Notice>

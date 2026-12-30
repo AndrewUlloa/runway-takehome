@@ -58,7 +58,7 @@ export function readDraft(draft: Draft, { t, number }: Text) {
     name: draft.name.trim(),
     description: draft.description.trim(),
     mode: draft.mode,
-    models: draft.mode === "all" ? [] : [...draft.models].sort(),
+    models: draft.mode === "all" ? [] : draft.models,
     prefer: draft.prefer,
     limits,
     fallback: draft.fallback,
@@ -66,13 +66,19 @@ export function readDraft(draft: Draft, { t, number }: Text) {
   return { rules, errors };
 }
 
+/** The models keep the order they were chosen in, which changes nothing. */
+const inOrder = (rules: Rules) => ({
+  ...rules,
+  models: [...rules.models].sort(),
+});
+
 /** Whether the form differs from what is saved. */
 export const isEdited = (draft: Draft, saved: Rules, text: Text) => {
   const { rules, errors } = readDraft(draft, text);
   const before = readDraft(toDraft(saved, text), text).rules;
   return (
     Object.keys(errors).length > 0 ||
-    JSON.stringify(rules) !== JSON.stringify(before)
+    JSON.stringify(inOrder(rules)) !== JSON.stringify(inOrder(before))
   );
 };
 

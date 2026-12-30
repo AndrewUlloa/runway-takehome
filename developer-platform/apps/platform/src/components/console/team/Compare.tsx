@@ -1,5 +1,6 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { type Text, useText } from "@repo/shared/content/text";
+import { OFFLINE_ID } from "@repo/shared/lib/use-online";
 import { lastUpdate, requestsOf } from "@repo/shared/sim/console/ledger";
 import {
   addTogether,
@@ -258,7 +259,7 @@ export function Compare({ state }: Console) {
           </Notice>
         )
       ) : (
-        <Notice title={t("You're offline")} tone="warning">
+        <Notice id={OFFLINE_ID} title={t("You're offline")} tone="warning">
           {t("These totals are from {time}.", { time: clock(lastUpdate(now)) })}{" "}
           {t("The buttons on this page are off until you're connected again.")}
         </Notice>

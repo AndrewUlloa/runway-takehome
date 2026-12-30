@@ -2,6 +2,7 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, type Text, useText } from "@repo/shared/content/text";
+import { OFFLINE_ID } from "@repo/shared/lib/use-online";
 import {
   CONSOLE_MODELS,
   lastUpdate,
@@ -109,7 +110,7 @@ function HomePage({ state, project, keys }: Console) {
   return (
     <>
       {!online && (
-        <Notice title={t("You're offline")} tone="warning">
+        <Notice id={OFFLINE_ID} title={t("You're offline")} tone="warning">
           {t("This page is from {time}.", { time: clock(now) })}{" "}
           {t("It updates when you're connected again.")}
         </Notice>

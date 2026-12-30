@@ -1,8 +1,10 @@
+import { REPLACEMENT_MODEL, RETIRING_MODEL } from "@repo/shared/sim/routers";
+
 /** Made-up models, in the emails too. */
-export const OLD = "Example Model 1";
-export const NEW = "Example Model 2";
+export const OLD = RETIRING_MODEL.name;
+export const NEW = REPLACEMENT_MODEL.name;
 export const THIRD = "Example Model 3";
-export const NEW_ID = "example_model_2";
+export const NEW_ID = REPLACEMENT_MODEL.id;
 
 const on = (month: number, date: number, hours = 12, minutes = 0) =>
   new Date(2027, month - 1, date, hours, minutes).getTime();

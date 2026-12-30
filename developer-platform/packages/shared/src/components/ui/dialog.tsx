@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import { type ReactNode, useCallback, useLayoutEffect, useRef } from "react";
 import { useText } from "../../content/text";
 import { watchFade } from "../../lib/scroll-fade";
+import { DIALOG_OFFLINE_ID, OfflineDialog } from "../../lib/use-online";
 import { cn } from "../../lib/utils";
 import { Alert } from "./alert";
 import { buttonVariants } from "./button-variants";
@@ -54,6 +55,8 @@ export interface DialogStep extends VariantProps<typeof dialogVariants> {
   /** Says right above the buttons what they need, or what went wrong. It stays
    * in view while a pinned form scrolls. */
   note?: ReactNode;
+  /** Its own words say why the main button is off without a connection. */
+  saysOffline?: boolean;
   /** Keeps the dialog open while a payment goes through. */
   locked?: boolean;
 }
@@ -93,6 +96,7 @@ export function Dialog({
   locked = false,
   status = "",
   offline = false,
+  saysOffline = false,
 }: Props) {
   const { t, textLang } = useText();
   const reason = t("You can do this when you're connected again.");
@@ -202,57 +206,63 @@ export function Dialog({
             )}
           </div>
           {offline && (
-            <Alert title={t("You're offline")} tone="warning">
+            <Alert
+              id={DIALOG_OFFLINE_ID}
+              title={t("You're offline")}
+              tone="warning"
+            >
               {reason}
             </Alert>
           )}
-          {/* A step's controls must be new elements. Otherwise a press on one
+          <OfflineDialog value={offline || saysOffline}>
+            {/* A step's controls must be new elements. Otherwise a press on one
               step's button could submit the next step's form. */}
-          {children && (
-            // The negative margin leaves room for focus rings.
-            <div
-              className={cn(
-                "scroll-fade -m-1 grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-4 overflow-y-auto p-1",
-                pinned && "max-sm:-mx-4 max-sm:my-0 max-sm:p-4",
-              )}
-              key={`${title} content`}
-              ref={watchFade}
-            >
-              {children}
-            </div>
-          )}
-          {terms && (
-            <p
-              className={cn(
-                "text-secondary text-text-secondary",
-                pinned &&
-                  "max-sm:-mx-4 max-sm:border-border-default max-sm:border-t max-sm:px-4 max-sm:pt-4 max-sm:pb-3",
-              )}
-              id={DIALOG_TERMS}
-            >
-              {terms}
-            </p>
-          )}
-          <div
-            className={cn(
-              pinned &&
-                !terms &&
-                "max-sm:-mx-4 max-sm:border-border-default max-sm:border-t max-sm:px-4 max-sm:pt-4",
+            {children && (
+              // The negative margin leaves room for focus rings.
+              <div
+                className={cn(
+                  "scroll-fade -m-1 grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-4 overflow-y-auto p-1",
+                  pinned && "max-sm:-mx-4 max-sm:my-0 max-sm:p-4",
+                )}
+                key={`${title} content`}
+                ref={watchFade}
+              >
+                {children}
+              </div>
             )}
-          >
-            {note && <div className="*:not-empty:mb-3">{note}</div>}
+            {terms && (
+              <p
+                className={cn(
+                  "text-secondary text-text-secondary",
+                  pinned &&
+                    "max-sm:-mx-4 max-sm:border-border-default max-sm:border-t max-sm:px-4 max-sm:pt-4 max-sm:pb-3",
+                )}
+                id={DIALOG_TERMS}
+              >
+                {terms}
+              </p>
+            )}
             <div
               className={cn(
-                "flex flex-wrap justify-end gap-2",
-                pinned && !terms
-                  ? "max-sm:*:flex-1 max-sm:*:whitespace-nowrap"
-                  : "max-sm:flex-col-reverse max-sm:flex-nowrap",
+                pinned &&
+                  !terms &&
+                  "max-sm:-mx-4 max-sm:border-border-default max-sm:border-t max-sm:px-4 max-sm:pt-4",
               )}
-              key={`${title} actions`}
             >
-              {actions}
+              {note && <div className="*:not-empty:mb-3">{note}</div>}
+              <div
+                className={cn(
+                  "flex flex-wrap justify-end gap-2",
+                  pinned && !terms
+                    ? "max-sm:*:flex-1 max-sm:*:whitespace-nowrap"
+                    : "max-sm:flex-col-reverse max-sm:flex-nowrap",
+                )}
+                key={`${title} actions`}
+              >
+                {actions}
+              </div>
             </div>
-          </div>
+          </OfflineDialog>
           {/* Out of the flow, so it adds no gap. */}
           <p className="visually-hidden" role="status">
             {offline ? `${t("You're offline")}. ${reason}` : status}
