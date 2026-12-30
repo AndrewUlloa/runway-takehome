@@ -221,7 +221,7 @@ Ask AI passes at commit d46006c (PR 23). It was first checked at 390 to 1920 in 
 
 ### Blog post, 30 December 2026
 
-All 42 captures of the web page were viewed, top to bottom, at 390, 768 and 1440 in both themes. 768 and 1440 pass. At 390, long code lines are cut at the panel's edge with no fade. The post has no rounded shell on purpose, because it follows Runway's own post layout.
+All 42 captures of the web page were viewed, top to bottom, at 390, 768 and 1440 in both themes. The page passes at commit b730140 (PR 22). Long code lines were cut at 390 with no fade, and that is fixed. The Paper boards still need the same changes. The post has no rounded shell on purpose, because it follows Runway's own post layout.
 
 ### Japanese and Korean card titles, 30 December 2026
 
