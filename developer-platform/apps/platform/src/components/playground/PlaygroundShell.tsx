@@ -21,7 +21,9 @@ interface Props {
 /** The frame around every playground page. */
 export function PlaygroundShell({ lang, route, section, children }: Props) {
   const t = translator(lang);
-  const nav = <PlaygroundNav section={section} words={wordsFor(lang, "nav")} />;
+  const nav = (
+    <PlaygroundNav section={section} words={wordsFor(lang, "shared", "nav")} />
+  );
   return (
     <PlatformShell
       header={

@@ -849,7 +849,10 @@ describe("translated pages", () => {
         "key",
       ],
       "apps/platform/src/components/console/SignUp.tsx": ["shared", "sign-up"],
-      "apps/platform/src/components/playground/PlaygroundNav.tsx": ["nav"],
+      "apps/platform/src/components/playground/PlaygroundNav.tsx": [
+        "shared",
+        "nav",
+      ],
       "apps/platform/src/components/playground/Compare.tsx": [
         "shared",
         "nav",
