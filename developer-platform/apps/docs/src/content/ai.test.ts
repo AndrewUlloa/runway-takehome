@@ -567,6 +567,7 @@ describe("translated pages", () => {
           "Approvals.tsx",
           "AskDialog.tsx",
           "CloseDialog.tsx",
+          "Compare.tsx",
           "InviteDialog.tsx",
           "Join.tsx",
           "Leavers.tsx",

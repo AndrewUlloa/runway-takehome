@@ -39,7 +39,7 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/console/keys` | Create, copy, check and disable sample keys |
 | `/console/keys?key=` | One key: its requests, expiry, rotation and monthly cap. `?example=` shows a key that needs something |
 | `/console/billing` | Add simulated credits, set up autobilling, and see receipts. One sample card is declined. Add `?example=failed` to see a failed payment, and pick other examples there |
-| `/console/overview` | The people and projects of an organization. Needs a second person |
+| `/console/overview` | Every project of an organization side by side. Needs a second person and a second project. `?example=late` and `?example=error` show those states |
 | `/console/members` | Invite people, change roles and projects, remove someone or leave. Add `?example=ended` for an invitation nobody answered, or `?example=error` |
 | `/console/approvals` | Ask for credits or a role, and answer as someone who can. **Use this demo as** in the account menu switches between them |
 | `/console/organization` | Rename, transfer, leave, close and reopen the organization. Add `?example=error` for the page when it can't load, or `?example=contract` for an organization that pays by contract |
