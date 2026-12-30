@@ -22,10 +22,10 @@ Rules for going live:
 | Group | Builder | Blocked by | Next |
 | --- | --- | --- | --- |
 | 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Home, usage, Requests, projects and low balance are built in English (`510bda8`) and wait for translations. Log in, support and key detail are left. Keyboard, screen reader and zoom checks need the built pages |
-| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | 20 pages are live. The demo thread publishes 22 more (PR 31) and the API reference's 75 pages (PR 30) next |
+| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | 20 pages are live. The API reference's 75 pages (PR 30) are next. 22 more guides (PR 31) wait for a correction to who owns credits and limits (S24) |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
 | 4. Playground, other pages | Build the working playground | Playground findings in all three reviews. Corrected drawings are on their way | Six pages are built (PR 29). Compare them with the corrected drawings, then publish |
-| 5. Console, later pages | Build remaining console pages | Design. Flow review has started: project settings, environments and Model Routers pass. Everything else is still to be submitted, so this is the longest wait in the plan | Three threads now draw them: Design API key console (keys, usage, limits, billing), Design members, policy and connections, and Design Enterprise and organization pages |
+| 5. Console, later pages | Build remaining console pages | Design. Flow review has started: 14 of the 19 flows it has read pass. Visual and accessibility reviews haven't started, so this is the longest wait in the plan | Three threads now draw them: Design API key console (keys, usage, limits, billing), Design members, policy and connections, and Design Enterprise and organization pages |
 | 6. Enterprise | Build remaining console pages | Mostly not submitted. Four of the five flows pass flow review. The setup checklist fails until pilots get warning emails (T61). Design Enterprise and organization pages has started | Last |
 
 ## Live now
@@ -62,7 +62,7 @@ The templates are reviewed, not each page. All docs templates share these result
 
 | Template | Flow | Flow review |
 | --- | --- | --- |
-| Docs home, guide, concept, recipe, reference, policy | DOC-1 | Fail (S5, S9, S11) |
+| Docs home, guide, concept, recipe, reference, policy | DOC-1 | Fail (S5, S9, S14 and S24. S10 to S13 are settled in PR 31, to be checked) |
 | Model list and model page | DOC-3 | Pass |
 | Copy for LLMs, search, feedback | DOC-2, DOC-6, DOC-7 | Pass |
 
@@ -134,22 +134,22 @@ The visual failures are five findings for the playground as a whole, not one for
 
 ## 5. Console, later pages
 
-Ten flows have had a first flow review. None has had a visual or accessibility review yet. "Drawn" means the console thread has the screen as a component but hasn't laid it out.
+The flow review has read 24 of these flows as designs, mostly at 390 in dark: 18 pass and 6 fail. None has had a visual or accessibility review yet. "Drawn" means the console thread has the screen as a component but hasn't laid it out.
 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
-| Performance | USE-2, INT-3 | R2 | Drawn |
-| Limits | LIM-1, LIM-2, LIM-3 | R2 | Drawn |
-| Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | Drawn |
+| Performance | USE-2, INT-3 | R2 | INT-3 passes flow. USE-2 fails: charts appear below the 20 request minimum (T68) |
+| Limits | LIM-1, LIM-2, LIM-3 | R2 | LIM-1 and LIM-2 pass flow. LIM-3 fails: the form can't take a request for a higher buying limit (T67) |
+| Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | BIL-5 passes flow. BIL-2 fails: no monthly cap, way to stop, or total with tax (T65). BIL-3 fails: fixing the card and paying again isn't drawn (T66) |
 | Key expiry, rotation and caps | KEY-2, KEY-3, KEY-5, KEY-7 | R2 | Drawn |
 | Project settings and environments | PRJ-2, PRJ-3 | R2 | Passes flow |
 | Model Routers | PRJ-4 | R2 | Passes flow, with minor points T52 to T54 open |
 | Webhooks | INT-1 | R2 | Passes flow, with minor points open |
-| Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | Not drawn |
-| Retired models | INT-2 | R2 | Not drawn |
+| Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | POL-2 and POL-3 pass flow. ACC-4 not submitted |
+| Retired models | INT-2 | R2 | Passes flow |
 | Account and notifications | ACC-7 | R2 | Not drawn |
-| Members and invitations | ACC-3, ACC-5, ACC-6 | R3 | ACC-3 passes flow, with minor points open. ACC-5 and ACC-6 not drawn |
-| Member requests | ACC-8 | R3 | Not drawn |
+| Members and invitations | ACC-3, ACC-5, ACC-6 | R3 | ACC-3 and ACC-5 pass flow. ACC-6 fails: someone working alone can't close their account (T74) |
+| Member requests | ACC-8 | R3 | Passes flow |
 | Overview | USE-4 | R3 | Not drawn |
 | Large and scheduled exports | USE-5 | R3 | Not drawn |
 | A leaver's keys | KEY-6 | R3 | Drawn |
