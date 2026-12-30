@@ -30,6 +30,12 @@ const headings = DAYS_OF_CHANGES.map(({ date }) => ({
   label: longDate(date, lang),
 }));
 
+/** Keeps "10-bit" on one line. A browser may break it after the hyphen. */
+const unbroken = (text: string) =>
+  text
+    .split(/(\d+-[a-z]+)/)
+    .map((part, index) => ({ part, joined: index % 2 }));
+
 /** The release post, or the model's page once the site has it. */
 const linkOf = ({ post, model }: Change) =>
   resolve(post ? postPath(post) : `/models/${model}`, lang);
@@ -53,7 +59,7 @@ const linkOf = ({ post, model }: Change) =>
               <li data-category={change.category}>
                 <p class="release-meta">{t(change.category)}</p>
                 <h3>{linkOf(change) ? <a href={linkOf(change)}>{t(change.title)}</a> : t(change.title)}</h3>
-                <p>{t(change.text)}</p>
+                <p>{unbroken(t(change.text)).map(({ part, joined }) => (joined ? <span class="unbroken">{part}</span> : part))}</p>
               </li>
             ))}
           </ul>
