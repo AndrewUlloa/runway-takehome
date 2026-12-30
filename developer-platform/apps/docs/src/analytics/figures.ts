@@ -194,10 +194,15 @@ export const total = (
   key: "people" | "agents" | "copies" | "succeeded" | "votes" | "helpful",
 ) => add(figures.map((item) => item[key] ?? 0));
 
-/** How often people followed a link. */
-export const clicksOf = (link: GraphLink, from?: PageFigures) =>
+/** How often people followed a link. The quieter page sets the limit, so a page
+ * doesn't get more people from links than it has. */
+export const clicksOf = (
+  link: GraphLink,
+  from?: PageFigures,
+  to?: PageFigures,
+) =>
   Math.round(
-    (from?.people ?? 0) *
+    Math.min(from?.people ?? 0, to?.people ?? 0) *
       (0.01 + 0.09 * chance(`${link.from}>${link.to}${link.place}`)),
   );
 
@@ -211,20 +216,6 @@ export function reasonsFor({ page, votes, helpful }: PageFigures) {
     (a, b) => b.value - a.value,
   );
 }
-
-/** Four of the sample searches, as if people ran them after this page. */
-export const searchesAfter = (
-  { page, people }: PageFigures,
-  searches: readonly GraphSearch[],
-) =>
-  searches
-    .map(({ query }) => ({ query, luck: chance(page.path + query) }))
-    .sort((a, b) => b.luck - a.luck)
-    .slice(0, 4)
-    .map(({ query, luck }, index) => ({
-      name: query,
-      value: Math.round((people * luck * 0.03) / (index + 1)),
-    }));
 
 /** How often each search ran, and how many opened a result or tried again. */
 export const searchFigures = (
@@ -250,3 +241,27 @@ export const searchFigures = (
       };
     })
     .sort((a, b) => b.times - a.times);
+
+/** The rest start on another site or on a page that isn't listed. */
+const SEARCHES_AFTER_A_PAGE = 0.6;
+
+/** What people searched for most after one page. Every page gets a part of a
+ * search's total, so the parts never add up to more than it. */
+export function searchesAfter(
+  { page }: PageFigures,
+  all: readonly PageFigures[],
+  searches: ReturnType<typeof searchFigures>,
+) {
+  const at = all.findIndex((item) => item.page.path === page.path);
+  return searches
+    .map(({ query, times }) => ({
+      name: query,
+      value: split(
+        Math.round(times * SEARCHES_AFTER_A_PAGE),
+        all.map((item) => item.people * (0.1 + chance(item.page.path + query))),
+      )[at],
+    }))
+    .filter(({ value }) => value > 0)
+    .sort((a, b) => b.value - a.value)
+    .slice(0, 4);
+}

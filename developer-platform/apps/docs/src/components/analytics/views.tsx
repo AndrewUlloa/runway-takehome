@@ -114,7 +114,9 @@ function lookAt({ page, votes, helpful }: PageFigures) {
   return age > 60 ? `Last updated ${age} days ago` : "Its first code sample";
 }
 
+/** Give it every page, because a link can lead to any type. */
 export function linkCounts(pages: Figures, graph: Graph) {
+  const byPath = new Map(pages.map((item) => [item.page.path, item]));
   return pages.map(({ page, people }) => {
     const { path } = page;
     const into = new Set(
@@ -123,7 +125,7 @@ export function linkCounts(pages: Figures, graph: Graph) {
     const links = graph.links.filter(({ from }) => from === path);
     const missing = needsOf(page, graph).filter(({ met }) => !met);
     const next = links.filter(({ place }) => place === "related");
-    const one = pages.find((item) => item.page === page);
+    const one = byPath.get(path);
     return {
       page,
       into,
@@ -131,7 +133,10 @@ export function linkCounts(pages: Figures, graph: Graph) {
       missing: missing.map(({ label }) => label),
       followed: people
         ? percent(
-            next.reduce((sum, link) => sum + clicksOf(link, one), 0),
+            next.reduce(
+              (sum, link) => sum + clicksOf(link, one, byPath.get(link.to)),
+              0,
+            ),
             people,
           )
         : "0%",
@@ -139,7 +144,7 @@ export function linkCounts(pages: Figures, graph: Graph) {
     };
   });
 }
-type Count = ReturnType<typeof linkCounts>[number];
+export type Count = ReturnType<typeof linkCounts>[number];
 
 function LinkStatus({ into, missing }: Count) {
   if (into === 0) return <Status tone="warning">No page links here</Status>;
@@ -156,11 +161,13 @@ function LinkStatus({ into, missing }: Count) {
 
 export function Overview({
   figures,
+  counts,
   graph,
   range,
   lang,
 }: {
   figures: Figures;
+  counts: readonly Count[];
   graph: Graph;
   range: Range;
   lang?: Lang;
@@ -173,7 +180,7 @@ export function Overview({
   const missed = searchFigures(graph.searches, range, lang).filter(
     ({ results, times }) => results === 0 && times > 0,
   );
-  const few = linkCounts(figures, graph)
+  const few = counts
     .filter(({ into }) => into < FEWEST_LINKS_IN)
     .sort((a, b) => a.into - b.into);
   return (
@@ -334,23 +341,21 @@ export function Overview({
 }
 
 export function Links({
-  figures,
-  graph,
+  counts,
   toFix,
   onShowAll,
 }: {
-  figures: Figures;
-  graph: Graph;
+  counts: readonly Count[];
   toFix: boolean;
   onShowAll: () => void;
 }) {
-  const counts = linkCounts(figures, graph).sort(
+  const sorted = [...counts].sort(
     (a, b) => Number(b.toFix) - Number(a.toFix) || a.into - b.into,
   );
-  const few = counts.filter(({ into }) => into < FEWEST_LINKS_IN).length;
+  const few = sorted.filter(({ into }) => into < FEWEST_LINKS_IN).length;
   const missing = counts.filter((count) => count.missing.length > 0).length;
   const links = counts.reduce((sum, { out }) => sum + out, 0);
-  const rows = counts.filter((count) => !toFix || count.toFix);
+  const rows = sorted.filter((count) => !toFix || count.toFix);
   return (
     <>
       <Tiles
@@ -512,14 +517,21 @@ export function OnePage({
   all,
   graph,
   range,
+  lang,
 }: {
   one: PageFigures;
   all: Figures;
   graph: Graph;
   range: Range;
+  lang?: Lang;
 }) {
   const { page, people, copies, votes, helpful, usualCopies } = one;
   const early = people < FEW_VISITS;
+  const searched = searchesAfter(
+    one,
+    all,
+    searchFigures(graph.searches, range, lang),
+  );
   const published = publishedOn(page);
   const needs = needsOf(page, graph);
   const left = `Needs ${FEW_VISITS - people} more visits`;
@@ -611,7 +623,14 @@ export function OnePage({
             text="What readers looked for next."
             title="Searched after this page"
           >
-            <Bars items={searchesAfter(one, graph.searches)} />
+            {searched.length ? (
+              <Bars items={searched} />
+            ) : (
+              <Nothing
+                text="Nobody searched after this page in this period."
+                title="No searches"
+              />
+            )}
           </Section>
         </div>
       )}
@@ -637,7 +656,7 @@ function Side({
     if (link[end === "from" ? "to" : "from"] !== path) continue;
     const item = found.get(link[end]) ?? { places: [], clicks: 0 };
     item.places.push(link.place === "related" ? "Related" : "Text");
-    item.clicks += clicksOf(link, byPath.get(link.from));
+    item.clicks += clicksOf(link, byPath.get(link.from), byPath.get(link.to));
     found.set(link[end], item);
   }
   const rows = [...found]

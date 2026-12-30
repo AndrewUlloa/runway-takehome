@@ -4,10 +4,12 @@ import { roundUp } from "../components/analytics/Chart";
 import { linkCounts } from "../components/analytics/views";
 import { findPage } from "../content/pages";
 import {
+  clicksOf,
   daysOf,
   FEW_VISITS,
   figuresFor,
   LAST_DAY,
+  searchesAfter,
   searchFigures,
   split,
   total,
@@ -111,6 +113,32 @@ describe("sample figures", () => {
     }
     for (const { times, opened } of searchFigures(real.searches, 28))
       expect(opened).toBeLessThanOrEqual(times);
+  });
+
+  it("never gives one page more than there is in all", () => {
+    for (const range of [7, 28, 90] as const) {
+      const all = figuresFor(real.pages, range);
+      const searches = searchFigures(real.searches, range);
+      const after = new Map<string, number>();
+      for (const one of all) {
+        for (const { name, value } of searchesAfter(one, all, searches))
+          after.set(name, (after.get(name) ?? 0) + value);
+        const arrived = real.links
+          .filter(({ to }) => to === one.page.path)
+          .map((link) =>
+            clicksOf(
+              link,
+              all.find(({ page }) => page.path === link.from),
+              one,
+            ),
+          )
+          .reduce((sum, clicks) => sum + clicks, 0);
+        expect(arrived, one.page.path).toBeLessThanOrEqual(one.people);
+      }
+      expect(after.size).toBeGreaterThan(0);
+      for (const { query, times } of searches)
+        expect(after.get(query) ?? 0).toBeLessThanOrEqual(times);
+    }
   });
 
   it("starts a release on its day", () => {
