@@ -1,10 +1,12 @@
 ---
 // The frame of a reference page: the title, the code beside it, and the fields
 // below. On a phone the code comes before the fields.
+import { type Lang, localPath } from "@repo/shared/content/locales";
 import { UPDATED } from "@repo/shared/content/page";
+import { wordsFor } from "@repo/shared/content/translate";
 import { API_VERSION } from "@repo/shared/sim/request";
-import { REFERENCE_NAV } from "../../api/reference";
-import { t } from "../../api/text";
+import { navIn } from "../../api/reference";
+import { textIn } from "../../api/text";
 import { findPage } from "../../content/pages";
 import Docs from "../../layouts/Docs.astro";
 import Breadcrumbs from "../docs/Breadcrumbs.astro";
@@ -13,6 +15,8 @@ import PageTools from "../docs/PageTools.astro";
 import Rich from "../docs/Rich.astro";
 
 interface Props {
+  lang: Lang;
+  /** The address in English. */
   path: string;
   title: string;
   summary: string;
@@ -20,23 +24,24 @@ interface Props {
   headings: readonly { id: string; label: string }[];
 }
 
-const { path, title, summary, crumbs, headings } = Astro.props;
+const { lang, title, summary, crumbs, headings } = Astro.props;
+const path = localPath(Astro.props.path, lang);
 const markdown = findPage(path)?.markdown ?? "";
-const version = t("API version {version}", { version: API_VERSION });
+const version = textIn(lang)("API version {version}", { version: API_VERSION });
 ---
 
-<Docs lang="en" section="api" groups={REFERENCE_NAV}>
+<Docs lang={lang} section="api" groups={navIn(lang)}>
   <div class="page reference article">
     <div class="reference-head">
-      {crumbs.length > 1 && <Breadcrumbs lang="en" items={crumbs} />}
+      {crumbs.length > 1 && <Breadcrumbs lang={lang} items={crumbs} />}
       <h1>{title}</h1>
       <p class="summary"><Rich text={summary} /></p>
-      <PageTools place="bar" lang="en" path={path} markdown={markdown} updated={UPDATED} headings={headings} note={version} />
+      <PageTools place="bar" lang={lang} path={path} markdown={markdown} updated={UPDATED} headings={headings} note={version} />
       <slot name="address" />
     </div>
     <div class="reference-side">
       <div class="reference-tools">
-        <CopyPage client:load href={`${path}.md`} markdown={markdown} />
+        <CopyPage client:load href={`${path}.md`} markdown={markdown} words={wordsFor(lang)} />
         <p class="updated">{version}</p>
       </div>
       <slot name="code" />

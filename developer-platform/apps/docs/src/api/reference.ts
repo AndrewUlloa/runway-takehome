@@ -1,6 +1,7 @@
 // Everything one page shows, from the facts, our texts and the samples.
 
 import type { NavGroup } from "@repo/shared/content/links";
+import { LANGS, type Lang } from "@repo/shared/content/locales";
 import { getSample } from "../content/sample-data";
 import type { SampleCode } from "../content/samples";
 import { type Cost, costOf, withCost } from "./costs";
@@ -11,10 +12,10 @@ import {
   type Shape,
   type Variant,
 } from "./fields";
-import { GROUPS, OPERATIONS } from "./operations";
+import { groupsIn, OPERATIONS, type Operation } from "./operations";
 import answers from "./responses.json";
 import spec from "./spec.json";
-import { t } from "./text";
+import { type Text, textIn } from "./text";
 
 interface Facts {
   at: string;
@@ -57,6 +58,7 @@ export const pathOf = (id: string) => `${HOME}/${id}`;
 
 /** A part of the parameters, such as the body. */
 export interface Section {
+  id: "path" | "query" | "body" | "headers";
   title: string;
   rows: readonly Row[];
   groups: readonly Group[];
@@ -69,7 +71,7 @@ export interface Picker {
   variants: readonly { tag: string; rows: readonly Row[] }[];
 }
 
-const TAGS: Row = {
+const tagsRow = (t: Text): Row => ({
   name: "X-Runway-Tags",
   type: "string",
   texts: [
@@ -83,7 +85,7 @@ const TAGS: Row = {
   values: [],
   meanings: [],
   groups: [],
-};
+});
 
 const COMMON_ERRORS = {
   400: "A field is missing or wrong. Read `error`, then fix the request.",
@@ -122,7 +124,7 @@ export interface ErrorRow {
   groups: readonly Group[];
 }
 
-function errorsOf(id: string, { path, responses }: Facts): ErrorRow[] {
+function errorsOf(t: Text, id: string, { path, responses }: Facts): ErrorRow[] {
   const own = new Map(
     responses
       .filter(({ status }) => !status.startsWith("2"))
@@ -138,7 +140,7 @@ function errorsOf(id: string, { path, responses }: Facts): ErrorRow[] {
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([status, text]) => {
       const shape = own.get(status);
-      const { rows, groups } = rowsOf(shape ?? {});
+      const { rows, groups } = rowsOf(shape ?? {}, t);
       return {
         status,
         text: t(text),
@@ -166,6 +168,7 @@ function samplesOf(id: string, tags?: readonly string[]) {
 
 /** What the sample costs, for each model or mode, when the response says. */
 function costsOf(
+  t: Text,
   id: string,
   answers: readonly Example[],
   code: SampleCode,
@@ -180,13 +183,15 @@ function costsOf(
   return Object.fromEntries(
     Object.entries(variants).map(([tag, code]) => [
       tag,
-      costOf(id, tag, (code as { json?: string }).json),
+      costOf(t, id, tag, (code as { json?: string }).json),
     ]),
   );
 }
 
-/** Every operation's page, in reading order. */
-export const REFERENCE = OPERATIONS.map((operation) => {
+function pageOf(
+  t: Text,
+  operation: Operation & { group: string; groupTitle: string },
+) {
   const { id, at } = operation;
   const found = facts.get(at);
   const responsesTo = examples[sampleId(id)];
@@ -205,22 +210,27 @@ export const REFERENCE = OPERATIONS.map((operation) => {
   );
   if (!code) throw new Error(`No sample for ${id}`);
 
-  const costs = costsOf(id, responsesTo, code, byVariant);
-  const answered = costs
-    ? responsesTo.map((example) => ({
-        ...example,
-        body: withCost(example.body, costs[first ?? ""]),
-      }))
-    : responsesTo;
+  const costs = costsOf(t, id, responsesTo, code, byVariant);
+  const answered = responsesTo.map(({ status, title, body }) => ({
+    status,
+    title: title && t(title),
+    body: costs ? withCost(body, costs[first ?? ""]) : body,
+  }));
 
   const sections: Section[] = [
-    { title: t("Path"), ...rowsOf({ fields: found.path }) },
-    { title: t("Query"), ...rowsOf({ fields: found.query }) },
+    { id: "path", title: t("Path"), ...rowsOf({ fields: found.path }, t) },
+    { id: "query", title: t("Query"), ...rowsOf({ fields: found.query }, t) },
     {
+      id: "body",
       title: t("Body"),
-      ...(variants ? { rows: [], groups: [] } : rowsOf(body ?? {})),
+      ...(variants ? { rows: [], groups: [] } : rowsOf(body ?? {}, t)),
     },
-    { title: t("Headers"), rows: tags ? [TAGS] : [], groups: [] },
+    {
+      id: "headers",
+      title: t("Headers"),
+      rows: tags ? [tagsRow(t)] : [],
+      groups: [],
+    },
   ];
   const picker: Picker | undefined =
     variants && first
@@ -230,12 +240,15 @@ export const REFERENCE = OPERATIONS.map((operation) => {
           variants: variants.map(({ tag, fields }) => ({
             tag,
             // The field that chooses comes first, under its picker.
-            ...rowsOf({
-              fields: [
-                ...fields.filter(({ name }) => name === variants[0].on),
-                ...fields.filter(({ name }) => name !== variants[0].on),
-              ],
-            }),
+            ...rowsOf(
+              {
+                fields: [
+                  ...fields.filter(({ name }) => name === variants[0].on),
+                  ...fields.filter(({ name }) => name !== variants[0].on),
+                ],
+              },
+              t,
+            ),
           })),
         }
       : undefined;
@@ -248,28 +261,44 @@ export const REFERENCE = OPERATIONS.map((operation) => {
     method,
     address,
     sections: sections.filter(
-      ({ title, rows, groups }) =>
-        rows.length || groups.length || (picker && title === "Body"),
+      ({ id, rows, groups }) =>
+        rows.length || groups.length || (picker && id === "body"),
     ),
     picker,
-    response: { status: success.status, ...rowsOf(success) },
-    errors: errorsOf(id, found),
+    response: { status: success.status, ...rowsOf(success, t) },
+    errors: errorsOf(t, id, found),
+    lang: t.lang,
     examples: responses.some(({ status }) => status === "429")
-      ? [...answered, { status: 429, body: answers.errors[429] }]
+      ? [
+          ...answered,
+          { status: 429, title: undefined, body: answers.errors[429] },
+        ]
       : answered,
     costs,
     code,
     variants: byVariant,
   };
-});
+}
 
-export type Reference = (typeof REFERENCE)[number];
+export type Reference = ReturnType<typeof pageOf>;
 
-const link = (id: string, text: string) => {
-  const found = OPERATIONS.find((operation) => operation.id === id);
-  if (!found) throw new Error(`No operation ${id}`);
-  return { label: found.title, reason: t(text), path: pathOf(id) };
-};
+const BY_LANG = new Map(
+  LANGS.map((lang): [Lang, readonly Reference[]] => {
+    const t = textIn(lang);
+    return [
+      lang,
+      groupsIn(t).flatMap(({ id, title, operations }) =>
+        operations.map((operation) =>
+          pageOf(t, { ...operation, group: id, groupTitle: title }),
+        ),
+      ),
+    ];
+  }),
+);
+
+/** Every operation's page in one language, in reading order. */
+export const referenceIn = (lang: Lang) => BY_LANG.get(lang) ?? [];
+export const REFERENCE = referenceIn("en");
 
 const MADE_BY: Record<string, string> = {
   Characters: "get-avatar",
@@ -277,7 +306,13 @@ const MADE_BY: Record<string, string> = {
 };
 
 /** Where to go next from a page. */
-export function relatedTo({ id, returns, group }: Reference) {
+export function relatedTo({ id, returns, group, lang }: Reference) {
+  const t = textIn(lang);
+  const link = (id: string, text: string) => {
+    const found = OPERATIONS.find((operation) => operation.id === id);
+    if (!found) throw new Error(`No operation ${id}`);
+    return { label: t(found.title), reason: t(text), path: pathOf(id) };
+  };
   const overview = {
     label: t("API reference"),
     reason: t("The address, headers and errors that every request shares"),
@@ -316,25 +351,26 @@ export function relatedTo({ id, returns, group }: Reference) {
   return all.filter(({ path }) => path !== pathOf(id));
 }
 
-export const neighbors = (id: string) => {
-  const at = REFERENCE.findIndex((entry) => entry.id === id);
+export const neighbors = ({ id, lang }: Reference) => {
+  const pages = referenceIn(lang);
+  const at = pages.findIndex((entry) => entry.id === id);
   const named = (entry?: Reference) =>
     entry && { label: entry.title, path: entry.path };
   return {
-    previous: named(REFERENCE[at - 1]) ?? {
-      label: t("API reference"),
+    previous: named(pages[at - 1]) ?? {
+      label: textIn(lang)("API reference"),
       path: HOME,
     },
-    next: named(REFERENCE[at + 1]),
+    next: named(pages[at + 1]),
   };
 };
 
-export const REFERENCE_NAV: readonly NavGroup[] = GROUPS.map(
-  ({ title, operations }) => ({
+export const navIn = (lang: Lang): readonly NavGroup[] =>
+  groupsIn(textIn(lang)).map(({ title, operations }) => ({
     label: title,
     items: operations.map(({ id, title }) => ({
       label: title,
       path: pathOf(id),
     })),
-  }),
-);
+  }));
+export const REFERENCE_NAV = navIn("en");

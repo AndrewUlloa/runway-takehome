@@ -1,20 +1,22 @@
 // The reference's entries in the page list. They bring the Markdown copies, the
 // link previews, the sitemap and llms.txt.
 
-import { type Page, UPDATED } from "@repo/shared/content/page";
+import { LANGS, type Lang, localPath } from "@repo/shared/content/locales";
+import { type Page, UPDATED, versionsOf } from "@repo/shared/content/page";
 import { operationMarkdown } from "./markdown";
-import { OVERVIEW, overviewMarkdown } from "./overview";
-import { HOME, REFERENCE } from "./reference";
+import { overviewIn, overviewMarkdown } from "./overview";
+import { HOME, referenceIn } from "./reference";
 
 const entry = (
+  lang: Lang,
   path: string,
   title: string,
   summary: string,
   markdown: () => string,
 ): Page => ({
-  path,
-  lang: "en",
-  versions: [{ lang: "en", path }],
+  path: localPath(path, lang),
+  lang,
+  versions: versionsOf(path),
   title,
   description: summary,
   summary,
@@ -29,9 +31,14 @@ const entry = (
   },
 });
 
-export const API_PAGES: readonly Page[] = [
-  entry(HOME, OVERVIEW.title, OVERVIEW.summary, overviewMarkdown),
-  ...REFERENCE.map((page) =>
-    entry(page.path, page.title, page.summary, () => operationMarkdown(page)),
-  ),
-];
+export const API_PAGES: readonly Page[] = LANGS.flatMap((lang) => {
+  const { title, summary } = overviewIn(lang);
+  return [
+    entry(lang, HOME, title, summary, () => overviewMarkdown(lang)),
+    ...referenceIn(lang).map((page) =>
+      entry(lang, page.path, page.title, page.summary, () =>
+        operationMarkdown(page),
+      ),
+    ),
+  ];
+});

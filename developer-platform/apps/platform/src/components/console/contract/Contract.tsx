@@ -90,7 +90,17 @@ function Examples({ id }: { id: ExampleId }) {
 
 function Page({ id, state }: { id: ExampleId; state: DemoState }) {
   const text = useText();
-  const { t, number, dollars, day, shortDay, month, monthDay, percent } = text;
+  const {
+    t,
+    number,
+    credits,
+    dollars,
+    day,
+    shortDay,
+    month,
+    monthDay,
+    percent,
+  } = text;
   const online = useOnline();
   const allowed = may(viewerOf(state), "credits");
   const contract = contractOf(id);
@@ -134,32 +144,36 @@ function Page({ id, state }: { id: ExampleId; state: DemoState }) {
       })
     : shareText;
 
-  const note = ended
-    ? t("Final total. {count} over, {cost} extra", {
-        count: number(extra),
-        cost: dollars(extra * RATE),
-      })
-    : id === "suspended"
-      ? `${t("Of {count}.", { count: number(COMMITMENT) })} ${t("Nothing is used while access is off")}`
-      : extra
-        ? t("{count} over, {cost} extra so far", {
+  // What extra use costs is on the invoices, so only some roles see it.
+  const note =
+    !allowed && extra
+      ? t("Of {count}.", { count: number(COMMITMENT) })
+      : ended
+        ? t("Final total. {count} over, {cost} extra", {
             count: number(extra),
             cost: dollars(extra * RATE),
           })
-        : stopped
-          ? `${t("Of {count}.", { count: number(COMMITMENT) })} ${t("Your hard cap is on")}`
-          : `${t("Of {count}.", { count: number(COMMITMENT) })} ${
-              runsOut
-                ? t("On track to use them all around {date}", {
-                    date: monthDay(runsOut),
-                  })
-                : total < COMMITMENT
-                  ? t("On track for {count} by {date}", {
-                      count: number(expected),
-                      date: monthDay(YEAR_ENDS),
-                    })
-                  : ""
-            }`;
+        : id === "suspended"
+          ? `${t("Of {count}.", { count: number(COMMITMENT) })} ${t("Nothing is used while access is off")}`
+          : extra
+            ? t("{count} over, {cost} extra so far", {
+                count: number(extra),
+                cost: dollars(extra * RATE),
+              })
+            : stopped
+              ? `${t("Of {count}.", { count: number(COMMITMENT) })} ${t("Your hard cap is on")}`
+              : `${t("Of {count}.", { count: number(COMMITMENT) })} ${
+                  runsOut
+                    ? t("On track to use them all around {date}", {
+                        date: monthDay(runsOut),
+                      })
+                    : total < COMMITMENT
+                      ? t("On track for {count} by {date}", {
+                          count: number(expected),
+                          date: monthDay(YEAR_ENDS),
+                        })
+                      : ""
+                }`;
 
   const row = (
     rowId: string,
@@ -326,10 +340,12 @@ function Page({ id, state }: { id: ExampleId; state: DemoState }) {
             "extra-use",
             t("Extra use"),
             ended
-              ? t("{count} credits, {cost} in total", {
-                  count: number(extra),
-                  cost: dollars(extra * RATE),
-                })
+              ? !allowed
+                ? credits(extra)
+                : t("{count} credits, {cost} in total", {
+                    count: number(extra),
+                    cost: dollars(extra * RATE),
+                  })
               : cap === null
                 ? t("Allowed, invoiced each month")
                 : stopped

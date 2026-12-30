@@ -1,0 +1,16 @@
+---
+import { TRANSLATED } from "@repo/shared/content/locales";
+import type { GetStaticPaths } from "astro";
+import { referenceIn } from "../../../api/reference";
+import Operation from "../../../components/api/Operation.astro";
+
+export const getStaticPaths = (() =>
+  TRANSLATED.flatMap((lang) =>
+    referenceIn(lang).map((page) => ({
+      params: { lang, id: page.id },
+      props: { page },
+    })),
+  )) satisfies GetStaticPaths;
+---
+
+<Operation {...Astro.props} />
