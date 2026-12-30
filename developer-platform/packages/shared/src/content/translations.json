@@ -21331,6 +21331,12 @@
       "ko": "내 역할로는 결정에 이의를 제기할 수 없습니다. {people} 님이 할 수 있습니다.",
       "fr": "Votre rôle ne permet pas de contester une décision. Pour cela, voyez avec {people}.",
       "pt-br": "Sua função não permite recorrer de uma decisão. Para isso, fale com {people}."
+    },
+    "Your role can't answer this question. {people} can.": {
+      "ja": "あなたのロールではこの質問に回答できません。回答できるのは{people}さんです。",
+      "ko": "내 역할로는 이 질문에 답변할 수 없습니다. {people} 님이 할 수 있습니다.",
+      "fr": "Votre rôle ne permet pas de répondre à cette question. Pour cela, voyez avec {people}.",
+      "pt-br": "Sua função não permite responder a esta pergunta. Para isso, fale com {people}."
     }
   },
   "team": {
