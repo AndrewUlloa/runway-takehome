@@ -13320,12 +13320,6 @@
       "fr": "Lien activé.",
       "pt-br": "Link ativado."
     },
-    "All links turned off.": {
-      "ja": "すべてのリンクをオフにしました。",
-      "ko": "모든 링크를 껐습니다.",
-      "fr": "Tous les liens sont désactivés.",
-      "pt-br": "Todos os links foram desativados."
-    },
     "Turn all off": {
       "ja": "すべてオフにする",
       "ko": "모두 끄기",
@@ -14436,25 +14430,126 @@
       "fr": "Si vous quittez maintenant, votre demande peut quand même nous parvenir.",
       "pt-br": "Se você sair agora, ainda podemos receber seu pedido."
     },
-    "Links from people who left {organization} stay on.": {},
-    "Your links": {},
-    "Counter-notice sent": {},
-    "See the copyright claim": {},
-    "Appeal received": {},
-    "See why, or appeal": {},
-    "From people who left {organization}": {},
-    "Taken down": {},
-    "{name}, {date}": {},
-    "Shared by {name}.": {},
-    "Why it stays off": {},
-    "Link turned off.": {},
-    "Turn off {person}'s link?": {},
-    "{name} left {organization}, so owners and admins manage this link. You can turn it back on later, but you can't change what it shows.": {},
-    "Turn {person}'s link back on?": {},
-    "It was on when {name} left {organization}. Anyone with the link can see the page again, at the same address.": {},
-    "{parts}, {name}'s name": {},
-    "{name} turned this link off": {},
-    "{name} did that before leaving {organization}, so it stays off. You can only turn on a link that was on when the person left.": {}
+    "Links from people who left {organization} stay on.": {
+      "ja": "{organization}を離れた人のリンクはオンのままです。",
+      "ko": "{organization}을(를) 떠난 사람의 링크는 켜진 상태로 유지됩니다.",
+      "fr": "Les liens des personnes qui ont quitté {organization} restent actifs.",
+      "pt-br": "Os links de quem saiu da {organization} continuam ativados."
+    },
+    "Your links": {
+      "ja": "あなたのリンク",
+      "ko": "내 링크",
+      "fr": "Vos liens",
+      "pt-br": "Seus links"
+    },
+    "Counter-notice sent": {
+      "ja": "異議申立通知を送信済み",
+      "ko": "이의 제기 통지 보냄",
+      "fr": "Contre-notification envoyée",
+      "pt-br": "Contranotificação enviada"
+    },
+    "See the copyright claim": {
+      "ja": "著作権の申し立てを見る",
+      "ko": "저작권 신고 보기",
+      "fr": "Voir la réclamation pour droits d’auteur",
+      "pt-br": "Ver a reclamação de direitos autorais"
+    },
+    "Appeal received": {
+      "ja": "異議申し立てを受領済み",
+      "ko": "이의 신청 접수됨",
+      "fr": "Appel reçu",
+      "pt-br": "Recurso recebido"
+    },
+    "See why, or appeal": {
+      "ja": "理由を見る、または異議を申し立てる",
+      "ko": "이유 보기 또는 이의 신청",
+      "fr": "Voir pourquoi, ou faire appel",
+      "pt-br": "Ver o motivo ou recorrer"
+    },
+    "From people who left {organization}": {
+      "ja": "{organization}を離れた人のリンク",
+      "ko": "{organization}을(를) 떠난 사람의 링크",
+      "fr": "Liens des personnes qui ont quitté {organization}",
+      "pt-br": "De quem saiu da {organization}"
+    },
+    "Taken down": {
+      "ja": "削除済み",
+      "ko": "삭제됨",
+      "fr": "Retirée",
+      "pt-br": "Removida"
+    },
+    "{name}, {date}": {
+      "ja": "{name}、{date}",
+      "ko": "{name}, {date}",
+      "fr": "{name}, {date}",
+      "pt-br": "{name}, {date}"
+    },
+    "Shared by {name}.": {
+      "ja": "{name}さんが共有。",
+      "ko": "{name} 님이 공유함.",
+      "fr": "Partagé par {name}.",
+      "pt-br": "Compartilhado por {name}."
+    },
+    "Why it stays off": {
+      "ja": "オフのままの理由",
+      "ko": "꺼진 상태로 유지되는 이유",
+      "fr": "Pourquoi il reste désactivé",
+      "pt-br": "Por que continua desativado"
+    },
+    "Link turned off.": {
+      "ja": "リンクをオフにしました。",
+      "ko": "링크를 껐습니다.",
+      "fr": "Lien désactivé.",
+      "pt-br": "Link desativado."
+    },
+    "Turn off {person}'s link?": {
+      "ja": "{person}さんのリンクをオフにしますか？",
+      "ko": "{person} 님의 링크를 끌까요?",
+      "fr": "Désactiver le lien de {person} ?",
+      "pt-br": "Desativar o link de {person}?"
+    },
+    "{name} left {organization}, so owners and admins manage this link. You can turn it back on later, but you can't change what it shows.": {
+      "ja": "{name}さんは{organization}を離れたため、このリンクはオーナーと管理者が管理します。後でオンに戻せますが、表示内容は変更できません。",
+      "ko": "{name} 님이 {organization}을(를) 떠났으므로 소유자와 관리자가 이 링크를 관리합니다. 나중에 다시 켤 수 있지만 표시되는 내용은 바꿀 수 없습니다.",
+      "fr": "{name} a quitté {organization}, donc les propriétaires et les administrateurs gèrent ce lien. Vous pourrez le réactiver plus tard, mais pas modifier ce qu’il montre.",
+      "pt-br": "{name} saiu da {organization}, então proprietários e administradores gerenciam este link. Você pode reativá-lo depois, mas não pode mudar o que ele mostra."
+    },
+    "Turn {person}'s link back on?": {
+      "ja": "{person}さんのリンクをオンに戻しますか？",
+      "ko": "{person} 님의 링크를 다시 켤까요?",
+      "fr": "Réactiver le lien de {person} ?",
+      "pt-br": "Reativar o link de {person}?"
+    },
+    "It was on when {name} left {organization}. Anyone with the link can see the page again, at the same address.": {
+      "ja": "{name}さんが{organization}を離れたとき、このリンクはオンでした。リンクを知っている人は誰でも、同じアドレスでページを再び見られます。",
+      "ko": "{name} 님이 {organization}을(를) 떠날 때 켜져 있던 링크입니다. 링크가 있는 사람은 누구나 같은 주소에서 페이지를 다시 볼 수 있습니다.",
+      "fr": "Il était actif quand {name} a quitté {organization}. Toute personne disposant du lien pourra revoir la page, à la même adresse.",
+      "pt-br": "Ele estava ativado quando {name} saiu da {organization}. Qualquer pessoa com o link poderá ver a página de novo, no mesmo endereço."
+    },
+    "{parts}, {name}'s name": {
+      "ja": "{parts}、{name}さんの名前",
+      "ko": "{parts}, {name} 님의 이름",
+      "fr": "{parts}, nom de {name}",
+      "pt-br": "{parts}, nome de {name}"
+    },
+    "{name} turned this link off": {
+      "ja": "{name}さんがこのリンクをオフにしました",
+      "ko": "{name} 님이 이 링크를 껐습니다",
+      "fr": "{name} a désactivé ce lien",
+      "pt-br": "{name} desativou este link"
+    },
+    "{name} did that before leaving {organization}, so it stays off. You can only turn on a link that was on when the person left.": {
+      "ja": "{name}さんが{organization}を離れる前にオフにしたため、オフのままです。オンにできるのは、本人が離れたときにオンだったリンクだけです。",
+      "ko": "{name} 님이 {organization}을(를) 떠나기 전에 껐으므로 꺼진 상태로 유지됩니다. 떠날 때 켜져 있던 링크만 켤 수 있습니다.",
+      "fr": "{name} l’a fait avant de quitter {organization}, donc il reste désactivé. Vous ne pouvez activer qu’un lien qui était actif au départ de la personne.",
+      "pt-br": "{name} fez isso antes de sair da {organization}, então ele continua desativado. Você só pode ativar um link que estava ativado quando a pessoa saiu."
+    },
+    "Your links are turned off.": {
+      "ja": "あなたのリンクをオフにしました。",
+      "ko": "내 링크를 껐습니다.",
+      "fr": "Vos liens sont désactivés.",
+      "pt-br": "Seus links foram desativados."
+    }
   },
   "import": {
     "Connect your Runway app account": {
@@ -30609,7 +30704,6 @@
     "We received your appeal": {},
     "The page stays down while someone who wasn't part of the first decision reviews it. We'll email you the result.": {},
     "We removed your shared page": {},
-    "“{title}” broke the Usage Policy on real people without consent. A person made this decision. Your result is still in History.": {},
     "Your page is back": {},
     "We looked again and the page follows the policy. The link works, with the same address.": {},
     "Your page stays removed": {},
@@ -30638,8 +30732,6 @@
     "Your appeal: page is back": {},
     "Your appeal: page stays removed": {},
     "Your page: copyright claim": {},
-    "Your counter-notice: page is back": {},
-    "Your counter-notice: page stays removed": {},
     "Your report: page removed": {},
     "Your report: page stays up": {},
     "Second review: page removed": {},
@@ -30682,6 +30774,9 @@
       "ko": "공유 페이지에 대한 결정과 답변 방법입니다.",
       "fr": "Ce que nous avons décidé au sujet d’une page partagée, et comment répondre.",
       "pt-br": "O que decidimos sobre uma página compartilhada e como responder."
-    }
+    },
+    "Counter-notice: page is back": {},
+    "Counter-notice: stays removed": {},
+    "“{title}” broke the Usage Policy on real people without consent. A person made this decision.": {}
   }
 }
