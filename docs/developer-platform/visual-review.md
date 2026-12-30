@@ -463,6 +463,18 @@ Facts only Runway can supply now show an example in braces, starting "Example:".
 
 **After the fixes:** measured all 132 files in five languages again, 1,584 renders, with nothing cut off and no sideways scroll. The new DOC-4b and the three INT-2 emails were viewed in every language at 390 and in English at 640, and pass. "counter-notice", dates in Japanese, people's names and project names stay on one line. One note does not block: the row label "Catalog tests" in USE-4 breaks over two lines in French at 390 and in Japanese at both sizes.
 
+### Eleven new emails, 30 December 2026
+
+Checked PR 12 at `c0fbb88`: ACC-6d to ACC-6f, ENT-1b to ENT-1e and ENT-2b to ENT-2e. Of the 220 pictures, 132 were viewed: English at 640 dark and 390 light, the four other languages at 390 dark, and all five languages at 640 light. The rows added to the Paper file were not viewed.
+
+Layout, spacing, buttons and both themes pass. Three small points are open:
+
+| Email | Finding | Expected |
+| --- | --- | --- |
+| ENT-2e | "Keys · Heads-up" is gray, because its tone is `neutral` | Amber, like the other 19 heads-up emails and the rule in `emails.md` |
+| ENT-1c, ENT-1e, ENT-2c in Japanese at 390 | Row labels break inside a word: 購入済みクレジ/ット and リカバリーコー/ド | Break between words, or use a shorter label |
+| ENT-2e in Japanese at 390 | The dates 2月1日 and 3月1日 break in the body text | Each date stays on one line |
+
 ### Emails re-check, 29 December 2026
 
 Checked all 105 emails and nine opted-in versions: 1,368 renders at 390 and 640 in five languages, and every English, Japanese and Korean 390 image.
@@ -570,13 +582,14 @@ Dark pictures were viewed at 390, 768 and 1440. The light column says how much o
 | Flow | Result | Light | Open findings |
 | --- | --- | --- | --- |
 | PRJ-2, PRJ-3, PRJ-4 | Pass | 390 | None |
-| ENT-1, ENT-2, ENT-4 | Pass | 390, not ENT-1 | None |
+| ENT-1, ENT-2, ENT-4 | Pass, two small points | 390 | ENT-1-21 has no "Loading …" label. The button in ENT-1-04 says "Send message" after a failure, where the other forms say "Try again" |
 | ENT-3, ENT-5 | Pass | 390, and samples at 1440 | None |
-| ACC-3 invitations | Pass | Not viewed | None |
-| ACC-5, ACC-6, ACC-8 | Pass, two small points | Not viewed | ACC-6-27 and ACC-8-29 have no "Loading …" label. ACC-8-09 names one person who can add credits, and the page behind it names three |
+| ACC-3 invitations | Pass | 390 | None |
+| ACC-5, ACC-6, ACC-8 | Pass | 390, and the five fixed screens at every size | None. The loading labels, ACC-8-09, the ACC-5-06 button and the focus ring in ACC-6-03 are fixed |
 | INT-1 webhooks | Pass | 390 | None. The spelling is fixed |
 | INT-2, INT-3 | Pass | 390 | None. Dimmed checkboxes and the scroll set are fixed |
 | POL-2, POL-3 | Pass | 390 | None. The scroll position and the Details gap are fixed |
-| Members, new states | Pass | Not viewed | None. Members 16 uses the ACC-6-03 dialog |
+| POL-1 | Pass | Not viewed | None. The restored pictures were viewed in dark |
+| Members, new states | Pass | 390 | None. Members 16 uses the ACC-6-03 dialog |
 | BIL-1 page, BIL-2, BIL-3, BIL-5, LIM, USE-2 | Fixes pending | 390 and 1440 | BIL-2 scrolled at 390 goes past the end. BIL-5-05 should show 12,540. USE-2-15 and LIM-1-13 leave a control on while offline. USE-2-12 and USE-2-06 disagree on the minimum number of requests. Open menus show two focus rings. USE-3-16 says "cancelled" |
 
