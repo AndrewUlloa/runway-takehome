@@ -1,5 +1,4 @@
 import { useText } from "@repo/shared/content/text";
-import { SAMPLE_EMAIL } from "@repo/shared/sim/store";
 import { Button } from "@repo/shared/ui/button";
 import { Checkbox } from "@repo/shared/ui/checkbox";
 import { Dialog } from "@repo/shared/ui/dialog";
@@ -13,12 +12,14 @@ export type Topic = "mine" | "others" | "console";
 
 export function UpdatesDialog({
   topics,
+  email,
   open,
   onClose,
   onSave,
   returnTo,
 }: {
   topics: readonly Topic[];
+  email: string;
   open: boolean;
   onClose: () => void;
   onSave: (topics: Topic[]) => void;
@@ -100,7 +101,7 @@ export function UpdatesDialog({
           label={t("Email")}
           readOnly
           type="email"
-          value={SAMPLE_EMAIL}
+          value={email}
         />
         <fieldset
           aria-describedby={empty ? "topics-error" : undefined}

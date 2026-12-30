@@ -3,6 +3,7 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { addDays, requestsOf } from "@repo/shared/sim/console/ledger";
+import { viewerOf } from "@repo/shared/sim/organization";
 import { ButtonLink } from "@repo/shared/ui/button";
 import { ChevronRight } from "lucide-react";
 import { useState } from "react";
@@ -68,6 +69,7 @@ function HelpPage({ state, project, keys }: Console) {
             )
           }
           details={details}
+          email={viewerOf(state).email}
           key={request?.id}
           topic={request && "request"}
         />

@@ -1,6 +1,5 @@
 import { useText } from "@repo/shared/content/text";
 import { ORGANIZATION } from "@repo/shared/sim/organization";
-import { SAMPLE_EMAIL } from "@repo/shared/sim/store";
 import { Alert } from "@repo/shared/ui/alert";
 import { Button } from "@repo/shared/ui/button";
 import { Textarea } from "@repo/shared/ui/field";
@@ -17,10 +16,13 @@ const Fixed = () => {
 /** Its text is fixed, because a demo shouldn't collect a real appeal. */
 export function AppealForm({
   example,
+  email,
   onSent,
   onCancel,
 }: {
   example: Example;
+  /** Who sends the appeal. */
+  email: string;
   onSent: () => void;
   onCancel: () => void;
 }) {
@@ -117,19 +119,19 @@ export function AppealForm({
           <Button
             blocked={!online || busy}
             busy={busy}
-            size="page"
+            size="lg"
             type="submit"
             variant="primary"
           >
             {busy ? t("Sending…") : failed ? t("Try again") : t("Send appeal")}
           </Button>
-          <Button blocked={busy} onClick={onCancel} size="page" variant="ghost">
+          <Button blocked={busy} onClick={onCancel} size="lg" variant="ghost">
             {t("Cancel")}
           </Button>
         </div>
         <p className="row-body">
           {t("We'll email {email} when there's a decision.", {
-            email: SAMPLE_EMAIL,
+            email,
           })}
         </p>
         <p className="visually-hidden" role="status">
@@ -174,7 +176,7 @@ export function AnswerForm({ onSent }: { onSent: () => void }) {
           blocked={!online || busy}
           busy={busy}
           className="max-md:w-full"
-          size="page"
+          size="lg"
           type="submit"
           variant="primary"
         >

@@ -45,7 +45,8 @@ html:has(.shell) {
   display: flex;
   align-items: center;
   gap: var(--space-8);
-  color: var(--color-text-primary);
+  /* The logo is black in light, darker than the text. */
+  color: light-dark(#000000, var(--color-text-primary));
   font-size: var(--text-title);
   text-decoration: none;
 }

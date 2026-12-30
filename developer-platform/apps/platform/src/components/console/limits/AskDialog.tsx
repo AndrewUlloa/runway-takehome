@@ -4,6 +4,7 @@ import {
   type ConsoleModel,
 } from "@repo/shared/sim/console/ledger";
 import type { LimitKind, LimitRequest } from "@repo/shared/sim/limits";
+import { viewerOf } from "@repo/shared/sim/organization";
 import { SAMPLE_EMAIL } from "@repo/shared/sim/store";
 import { Alert } from "@repo/shared/ui/alert";
 import { Button } from "@repo/shared/ui/button";
@@ -112,7 +113,10 @@ export function AskDialog({
         amount: typed ?? 0,
         at: Date.now(),
       };
-      update((state) => ({ ...state, limitRequest }));
+      update((state) => ({
+        ...state,
+        limitRequest: { ...limitRequest, email: viewerOf(state).email },
+      }));
       onSent();
     });
   };
@@ -332,7 +336,7 @@ export function RequestDialog({
           </Button>
         </>
       }
-      description={`${t("Sent on {date}.", { date: day(at, true) })} ${t("We'll email {email} with an answer.", { email: SAMPLE_EMAIL })}`}
+      description={`${t("Sent on {date}.", { date: day(at, true) })} ${t("We'll email {email} with an answer.", { email: request.email ?? SAMPLE_EMAIL })}`}
       offline={!online}
       onClose={onClose}
       open={open}

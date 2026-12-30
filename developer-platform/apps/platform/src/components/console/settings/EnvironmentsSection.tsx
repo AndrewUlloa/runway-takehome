@@ -336,7 +336,7 @@ export function EnvironmentsSection({
           {t("Its keys and usage stayed with it.")}
         </Alert>
       )}
-      <ul className="console-rows">
+      <ul className="console-rows" data-list>
         {environments.map((environment) => (
           <li key={environment.id}>
             <div>

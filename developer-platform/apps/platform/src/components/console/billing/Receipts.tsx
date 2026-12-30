@@ -2,6 +2,7 @@ import { textFor, useText } from "@repo/shared/content/text";
 import { OptionSelect } from "@repo/shared/OptionSelect";
 import { changeBilling, type Question, taxOn } from "@repo/shared/sim/billing";
 import { CONSOLE_MODELS, type Entry } from "@repo/shared/sim/console/ledger";
+import { viewerOf } from "@repo/shared/sim/organization";
 import { type DemoState, SAMPLE_EMAIL } from "@repo/shared/sim/store";
 import type { Payment } from "@repo/shared/sim/tiers";
 import { Button } from "@repo/shared/ui/button";
@@ -164,6 +165,7 @@ export function ReceiptsDialog({
   const send = () =>
     save(() => {
       const question: Question = {
+        email: viewerOf(state).email,
         at: Date.now(),
         request: request?.id ?? null,
         payment: payment?.at ?? null,
@@ -283,7 +285,7 @@ export function ReceiptsDialog({
       case "question":
         return {
           title: t("Question a charge"),
-          description: `${t("Tell us what looks wrong.")} ${t("We'll reply to {email}.", { email: SAMPLE_EMAIL })}`,
+          description: `${t("Tell us what looks wrong.")} ${t("We'll reply to {email}.", { email: viewerOf(state).email })}`,
           pinned: true,
           status: busy ? t("Sending…") : "",
           actions: (
@@ -377,7 +379,7 @@ export function ReceiptsDialog({
         const { question } = step;
         return {
           title: t("Case {number}", { number: CASE }),
-          description: `${t("Sent today at {time}", { time: clock(question.at) })}. ${t("We'll reply to {email}.", { email: SAMPLE_EMAIL })} ${t("Reply to that email to add anything else.")}`,
+          description: `${t("Sent today at {time}", { time: clock(question.at) })}. ${t("We'll reply to {email}.", { email: question.email ?? SAMPLE_EMAIL })} ${t("Reply to that email to add anything else.")}`,
           actions: (
             <Button onClick={onClose} size="lg" variant="primary">
               {t("Close")}
