@@ -1,6 +1,6 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 01:30 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 01:35 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
@@ -145,7 +145,7 @@ The visual failures are five findings for the playground as a whole, not one for
 
 ## 5. Console, later pages
 
-The flow review has read 29 of these flows as designs: 28 pass, and KEY-6 waits for one dialog (R3-Members-12) from the Members thread. Four have no screens yet: ACC-4 and ACC-7 in the second release, and USE-4 and USE-5 in the third. Design API key console draws them.
+The flow review has read 29 of these flows as designs: all 29 pass. Four have no screens yet: ACC-4 and ACC-7 in the second release, and USE-4 and USE-5 in the third. Design API key console draws them.
 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
@@ -163,7 +163,7 @@ The flow review has read 29 of these flows as designs: 28 pass, and KEY-6 waits 
 | Member requests | ACC-8 | R3 | Passes flow and accessibility, last visual check open |
 | Overview | USE-4 | R3 | Not drawn |
 | Large and scheduled exports | USE-5 | R3 | Not drawn |
-| A leaver's keys | KEY-6 | R3 | Passes accessibility. Fails flow until the Members thread fixes one dialog, R3-Members-12 (T78) |
+| A leaver's keys | KEY-6 | R3 | Passes flow and accessibility, visual open |
 | Connections | PLY-6 | R3 | Not in the console plan |
 
 ## 6. Enterprise
