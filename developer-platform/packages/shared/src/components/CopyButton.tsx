@@ -28,7 +28,7 @@ interface Props {
   /** Leaves out the icon until the text is copied, and never gets narrower, so
    * text beside it stays still. */
   plain?: boolean;
-  variant?: "primary" | "secondary" | "attached";
+  variant?: "primary" | "secondary" | "outline" | "attached";
   size?: "md" | "lg" | "page" | "split-start" | "attached";
   /** Gets focus when its dialog opens. */
   autofocus?: boolean;

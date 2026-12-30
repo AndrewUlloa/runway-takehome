@@ -27,6 +27,7 @@ export const AskButton = localized(function AskButton() {
       <Button
         aria-label={t("Ask AI")}
         aria-pressed={column || sheet}
+        className="border-control-border-accessible"
         id="ask-button"
         onClick={toggle}
         size="header"

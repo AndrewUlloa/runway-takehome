@@ -4,14 +4,15 @@ import type { Lang } from "@repo/shared/content/locales";
 import { markdownPath } from "@repo/shared/content/page";
 import { longDate, translator, wordsFor } from "@repo/shared/content/translate";
 import type { Language } from "@repo/shared/sim/code";
-// "On this page", copy and the date. It is drawn twice: "bar" goes under the
-// title in a narrow window, and "aside" is the column beside the article.
+// "On this page", copy and the date. They are drawn twice. In a narrow window,
+// "actions" goes under the title and "bar" above the first section. "aside" is
+// the column beside the article.
 import { ChevronDown } from "lucide-react";
 import { CopyPage } from "./CopyPage";
 import Toc from "./Toc.astro";
 
 interface Props {
-  place: "bar" | "aside";
+  place: "actions" | "bar" | "aside";
   lang: Lang;
   /** The page's address. */
   path: string;
@@ -22,7 +23,7 @@ interface Props {
   added?: string;
   headings: readonly { id: string; label: string }[];
   install?: Record<Language, string>;
-  /** Shown in the bar in place of the date. */
+  /** Shown under the title in place of the date. */
   note?: string;
 }
 
@@ -38,25 +39,24 @@ const href = markdownPath(path);
 const hasToc = headings.length > 0;
 ---
 
-{place === "bar" ? (
-  <Fragment>
-    <div class="inline-actions">
-      <CopyPage client:load href={href} markdown={markdown} words={words} />
-      <p class="updated">{note ?? <Fragment>{beforeDate}<time datetime={date}>{longDate(date, lang)}</time>{afterDate}</Fragment>}</p>
+{place === "actions" && (
+  <div class="inline-actions">
+    <CopyPage client:load href={href} markdown={markdown} words={words} />
+    <p class="updated">{note ?? <Fragment>{beforeDate}<time datetime={date}>{longDate(date, lang)}</time>{afterDate}</Fragment>}</p>
+  </div>
+)}
+{place === "bar" && hasToc && (
+  <div class="toc-bar" data-label={t("On this page")}>
+    <details>
+      <summary><span>{t("On this page")}</span><ChevronDown aria-hidden size={16} strokeWidth={1.5} /></summary>
+      <nav aria-label={t("On this page")}><Toc headings={headings} install={install} /></nav>
+    </details>
+    <div class="toc-copy">
+      <CopyButton client:load iconOnly size="attached" variant="attached" label={t("Copy for LLMs")} text={markdown} words={words} />
     </div>
-    {hasToc && (
-      <div class="toc-bar" data-label={t("On this page")}>
-        <details>
-          <summary><span>{t("On this page")}</span><ChevronDown aria-hidden size={16} strokeWidth={1.5} /></summary>
-          <nav aria-label={t("On this page")}><Toc headings={headings} install={install} /></nav>
-        </details>
-        <div class="toc-copy">
-          <CopyButton client:load iconOnly size="attached" variant="attached" label={t("Copy for LLMs")} text={markdown} words={words} />
-        </div>
-      </div>
-    )}
-  </Fragment>
-) : (
+  </div>
+)}
+{place === "aside" && (
   <aside class="aside" aria-label={t("Page tools")}>
     {hasToc && (
       <nav aria-labelledby="toc-title">

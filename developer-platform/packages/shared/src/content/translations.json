@@ -4064,11 +4064,23 @@
       "fr": ", ouvrir la facturation",
       "pt-br": ", abrir cobrança"
     },
+    "Close": {
+      "ja": "閉じる",
+      "ko": "닫기",
+      "fr": "Fermer",
+      "pt-br": "Fechar"
+    },
     "Code language": {
       "ja": "コードの言語",
       "ko": "코드 언어",
       "fr": "Langage du code",
       "pt-br": "Linguagem do código"
+    },
+    "Connect to Cursor": {
+      "ja": "Cursorに接続",
+      "ko": "Cursor에 연결",
+      "fr": "Connecter à Cursor",
+      "pt-br": "Conectar ao Cursor"
     },
     "Copied": {
       "ja": "コピーしました",
@@ -4082,11 +4094,23 @@
       "fr": "Copier",
       "pt-br": "Copiar"
     },
+    "Copy address": {
+      "ja": "アドレスをコピー",
+      "ko": "주소 복사",
+      "fr": "Copier l’adresse",
+      "pt-br": "Copiar endereço"
+    },
     "Copy for LLMs": {
       "ja": "LLM用にコピー",
       "ko": "LLM용으로 복사",
       "fr": "Copier pour les LLM",
       "pt-br": "Copiar para LLMs"
+    },
+    "Copy page as Markdown": {
+      "ja": "ページをMarkdownでコピー",
+      "ko": "페이지를 Markdown으로 복사",
+      "fr": "Copier la page en Markdown",
+      "pt-br": "Copiar página em Markdown"
     },
     "Copy {language} code": {
       "ja": "{language}のコードをコピー",
@@ -4106,6 +4130,12 @@
       "fr": "Échec de la copie. Sélectionnez plutôt le texte.",
       "pt-br": "Não foi possível copiar. Selecione o texto."
     },
+    "Cursor did not open": {
+      "ja": "Cursorが開きませんでした",
+      "ko": "Cursor가 열리지 않았습니다",
+      "fr": "Cursor ne s’est pas ouvert",
+      "pt-br": "O Cursor não abriu"
+    },
     "Dark": {
       "ja": "ダーク",
       "ko": "다크",
@@ -4123,6 +4153,12 @@
       "ko": "HTTP 예시",
       "fr": "Exemple HTTP",
       "pt-br": "Exemplo HTTP"
+    },
+    "Install Cursor, then try again. Or copy the address and add it yourself.": {
+      "ja": "Cursorをインストールしてから、もう一度お試しください。アドレスをコピーして自分で追加することもできます。",
+      "ko": "Cursor를 설치한 다음 다시 시도하세요. 또는 주소를 복사해 직접 추가하세요.",
+      "fr": "Installez Cursor, puis réessayez. Vous pouvez aussi copier l’adresse et l’ajouter vous-même.",
+      "pt-br": "Instale o Cursor e tente de novo. Ou copie o endereço e adicione você mesmo."
     },
     "Language": {
       "ja": "言語",
@@ -4166,17 +4202,47 @@
       "fr": "SDK officiel",
       "pt-br": "SDK oficial"
     },
+    "Open in ChatGPT": {
+      "ja": "ChatGPTで開く",
+      "ko": "ChatGPT에서 열기",
+      "fr": "Ouvrir dans ChatGPT",
+      "pt-br": "Abrir no ChatGPT"
+    },
+    "Open in Claude": {
+      "ja": "Claudeで開く",
+      "ko": "Claude에서 열기",
+      "fr": "Ouvrir dans Claude",
+      "pt-br": "Abrir no Claude"
+    },
+    "Read {address} so I can ask you about it.": {
+      "ja": "{address} を読んでください。内容について質問します。",
+      "ko": "{address} 페이지를 읽어 주세요. 내용에 대해 질문하겠습니다.",
+      "fr": "Lis {address} pour que je puisse te poser des questions dessus.",
+      "pt-br": "Leia {address} para que eu possa fazer perguntas sobre o conteúdo."
+    },
     "Runway CLI": {
       "ja": "Runway CLI",
       "ko": "Runway CLI",
       "fr": "Runway CLI",
       "pt-br": "Runway CLI"
     },
+    "System": {
+      "ja": "システム",
+      "ko": "시스템",
+      "fr": "Système",
+      "pt-br": "Sistema"
+    },
     "Theme": {
       "ja": "テーマ",
       "ko": "테마",
       "fr": "Thème",
       "pt-br": "Tema"
+    },
+    "Use this page": {
+      "ja": "このページを使う",
+      "ko": "이 페이지 사용하기",
+      "fr": "Utiliser cette page",
+      "pt-br": "Usar esta página"
     },
     "View as Markdown": {
       "ja": "Markdownで表示",
@@ -4237,12 +4303,6 @@
       "ko": "체험 크레딧 {count}",
       "fr": "{count} crédits d’essai",
       "pt-br": "{count} créditos de teste"
-    },
-    "System": {
-      "ja": "システム",
-      "ko": "시스템",
-      "fr": "Système",
-      "pt-br": "Sistema"
     }
   },
   "shared": {
@@ -4299,12 +4359,6 @@
       "ko": "이메일을 확인하세요",
       "fr": "Consultez vos e-mails",
       "pt-br": "Confira seu e-mail"
-    },
-    "Close": {
-      "ja": "閉じる",
-      "ko": "닫기",
-      "fr": "Fermer",
-      "pt-br": "Fechar"
     },
     "Confirm email": {
       "ja": "メールアドレスを確認",

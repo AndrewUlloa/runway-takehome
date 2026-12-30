@@ -215,6 +215,42 @@
   font: inherit;
 }
 
+/* Code wider than its panel. The ends fade while more lies past them, and the
+   line shows how much is in view. src/lib/scroll-fade.ts sets the lengths. */
+.code:not([data-flush]) > .code-panel[data-scrolls] {
+  scrollbar-width: none;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent
+  );
+}
+
+.code:not([data-flush]) > .code-panel[data-scrolls]::after {
+  content: "";
+  position: sticky;
+  inset-inline-start: 0;
+  display: block;
+  width: calc(100% * var(--seen));
+  height: 2px;
+  margin-block: var(--space-6) calc(var(--space-8) * -1);
+  border-radius: var(--radius-full);
+  background: var(--color-text-secondary);
+  translate: calc(100% * var(--past) * (1 - var(--seen)) / var(--seen));
+}
+
+@media (forced-colors: active) {
+  .code:not([data-flush]) > .code-panel[data-scrolls] {
+    mask-image: none;
+  }
+
+  .code:not([data-flush]) > .code-panel[data-scrolls]::after {
+    background: CanvasText;
+  }
+}
+
 .code-panel[data-wrap] pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;

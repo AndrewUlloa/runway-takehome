@@ -30,7 +30,12 @@ related:
 
 ## 클립 받기 {#get-the-clip}
 
-API가 작업 ID로 응답합니다. [작업](/guides/task-lifecycle)이 성공하면 `output`에 동영상 링크가 들어 있습니다. 링크는 24~48시간 동안 작동하므로 [파일을 저장하세요](/assets/outputs).
+API가 작업 ID로 응답합니다. [작업](/guides/task-lifecycle)이 성공하면 `output`에 동영상 링크가 들어 있습니다.
+
+::result
+
+> [!INFO] 출력 링크는 만료됩니다
+> 링크는 24~48시간 후 작동하지 않습니다. [파일을 자체 저장소에 저장하세요](/assets/outputs).
 
 ## 참조 자료로 동영상 이끌기 {#guide-the-video-with-references}
 

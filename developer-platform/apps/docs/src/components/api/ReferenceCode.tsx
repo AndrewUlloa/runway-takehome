@@ -1,6 +1,7 @@
 import { Code } from "@repo/shared/CodeBlock";
 import { CopyButton } from "@repo/shared/CopyButton";
 import { useText, type Words } from "@repo/shared/content/text";
+import { watchCode } from "@repo/shared/lib/scroll-fade";
 import { OptionSelect } from "@repo/shared/OptionSelect";
 import { useEffect, useState } from "react";
 import { sampleIn, TAGS } from "../../api/sample-code";
@@ -101,6 +102,7 @@ export function ReferenceCode({ code, first = "", more, words }: Props) {
             data-language={id}
             hidden={id !== language}
             key={id}
+            ref={watchCode}
             // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region needs keyboard focus
             tabIndex={0}
           >

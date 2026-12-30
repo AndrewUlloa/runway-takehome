@@ -1,5 +1,6 @@
 import { Drawer } from "@base-ui/react/drawer";
 import { localized, useText } from "@repo/shared/content/text";
+import { useMedia } from "@repo/shared/lib/use-media";
 import { Button } from "@repo/shared/ui/button";
 import { Sheet } from "@repo/shared/ui/sheet";
 import { Tooltip } from "@repo/shared/ui/tooltip";
@@ -10,7 +11,6 @@ import {
   type RefObject,
   useEffect,
   useRef,
-  useSyncExternalStore,
 } from "react";
 import { openSearch } from "../search/open";
 import { Composer } from "./Composer";
@@ -19,17 +19,6 @@ import { useShortcutLabel } from "./shortcut";
 import { adapt, COLUMN, close, startOver, toggleWide, useAsk } from "./store";
 
 const PHONE = "(width < 768px)";
-
-const useMedia = (query: string) =>
-  useSyncExternalStore(
-    (listener) => {
-      const media = matchMedia(query);
-      media.addEventListener("change", listener);
-      return () => media.removeEventListener("change", listener);
-    },
-    () => matchMedia(query).matches,
-    () => false,
-  );
 
 /** On a touch screen, focus in the field would open the keyboard at once. */
 const isTouch = () => matchMedia("(pointer: coarse)").matches;
