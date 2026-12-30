@@ -3,6 +3,7 @@
 /* The docs' side navigation is wider than the platform's, and quieter. */
 .shell {
   --container-sidenav: 252px;
+  --container-page: 1064px;
 }
 
 .sidebar a.nav-item:not([aria-current]) {
@@ -13,12 +14,19 @@
   background: light-dark(var(--color-bg-selected), var(--color-bg-secondary));
 }
 
+/* Every page has this width and padding, so its edges stay in place from one
+   page to the next. A page only chooses the columns inside. */
+:is(.page, .releases, .analytics) {
+  max-width: calc(var(--container-page) + 2 * var(--space-gutter));
+  margin-inline: auto;
+  padding: var(--space-gutter);
+}
+
 .page {
   display: grid;
   grid-template-columns: minmax(0, var(--container-prose)) 240px;
-  justify-content: center;
+  justify-content: space-between;
   gap: var(--space-column-gap);
-  padding: var(--space-gutter);
 }
 
 /* A page of one column, such as "page not found". */
@@ -565,6 +573,10 @@
 /* The article needs about 600 px beside the right column. The page is 934 px
    wide in a window of 1200, and narrower while Ask AI is open. */
 @container page (width < 934px) {
+  :is(.page, .releases, .analytics) {
+    max-width: calc(var(--container-prose) + 2 * var(--space-gutter));
+  }
+
   .page {
     grid-template-columns: minmax(0, var(--container-prose));
   }

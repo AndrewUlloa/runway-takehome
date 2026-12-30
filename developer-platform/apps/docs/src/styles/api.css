@@ -3,10 +3,7 @@
 .reference {
   grid-template-columns: minmax(0, 552fr) minmax(0, 472fr);
   grid-template-rows: auto 1fr;
-  max-width: 1160px;
-  margin-inline: auto;
   gap: 0 var(--space-40);
-  padding-inline: var(--space-48);
 }
 
 .reference-head,
@@ -133,8 +130,8 @@
 
 .reference-section h3 {
   margin: 0;
-  font-size: var(--text-title);
-  line-height: var(--text-title--line-height);
+  font-size: var(--text-heading-5);
+  line-height: var(--text-heading-5--line-height);
 }
 
 .variant-bar {
@@ -228,8 +225,6 @@
 @container page (width < 934px) {
   .reference {
     display: block;
-    max-width: calc(var(--container-prose) + 2 * var(--space-gutter));
-    padding-inline: var(--space-gutter);
   }
 
   /* The title and the bar can then stay at the top of the whole page. */
