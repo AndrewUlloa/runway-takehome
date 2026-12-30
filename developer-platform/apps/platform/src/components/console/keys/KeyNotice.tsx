@@ -247,7 +247,7 @@ export function KeyNotice({
         </Notice>
       );
     const actions = onRotate && (
-      <div className="notice-actions" data-under>
+      <div className="notice-actions">
         {button(t("Change expiry"), onExpiry, "ghost")}
         {button(t("Rotate key"), onRotate)}
       </div>
