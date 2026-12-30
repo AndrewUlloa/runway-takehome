@@ -474,7 +474,7 @@ On phones a row in the API keys list keeps its menu button, so Rotate and Disabl
 
 Phones 320 px wide are supported. A sheet that doesn't fit keeps its title and buttons in place while the middle scrolls.
 
-The header and sidebar stay still. Only the inside of the rounded surface scrolls, so its corners stay round. Console pages have no footer. Signed-out pages have one row with Status, Help Center, Terms, Privacy and the theme.
+The header, sidebar and rounded surface stay still, and only the inside of the surface scrolls. All four corners are always in view, also on phones, where the surface ends 8 px above the bottom of the window. Console pages have no footer. Signed-out pages have one 56 px row that stays in view, with Status, Help Center, Terms, Privacy and the theme.
 
 Menus are our own components on every device: Select for a short list, Combobox for a long one with search, Dropdown menu for actions, and Popover for a small form. A list fades at its edge, by up to 32 px, only where there is more to scroll to. Spacing uses the shared tokens, which set the page gutter to 16, 20 or 24 px and scale between sizes. A page has that gutter as padding on all four sides. On phones the rounded surface also has an 8 px gap at the sides and the bottom. Menus stay inside the surface when a filter button wraps to a new row.
 
