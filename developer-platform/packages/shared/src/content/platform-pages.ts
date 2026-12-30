@@ -375,7 +375,6 @@ ${linked("Forgot your password? [Reset it]. New here? [Create your account].", R
     description: "Try company login with sample details.",
     art: CONSOLE_ART,
     related: [ROUTES.logIn, ROUTES.security, ROUTES.support],
-    langs: ["en"],
     body: (t, linked) => `
 1. ${t("Enter your work email.")}
 2. ${t("Log in on your company's page, such as Okta.")}

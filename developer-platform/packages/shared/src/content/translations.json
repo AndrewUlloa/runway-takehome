@@ -2495,6 +2495,78 @@
       "ko": "이 페이지에서는 그중 얼마나 사용했는지 보여줍니다.",
       "fr": "Cette page indique combien vous en avez utilisé.",
       "pt-br": "Esta página mostra quanto já foi usado."
+    },
+    "If the login provider doesn't answer, an owner can use a recovery code and a second code from their email. Each recovery code works once.": {
+      "ja": "ログインプロバイダーが応答しない場合、オーナーはリカバリーコードと、メールで届く2つ目のコードを使えます。各リカバリーコードは1回だけ使えます。",
+      "ko": "로그인 제공업체가 응답하지 않으면 소유자는 복구 코드와 이메일로 받은 두 번째 코드를 사용할 수 있습니다. 각 복구 코드는 한 번만 사용할 수 있습니다.",
+      "fr": "Si le fournisseur d’identité ne répond pas, un propriétaire peut utiliser un code de récupération et un second code reçu par e-mail. Chaque code de récupération fonctionne une seule fois.",
+      "pt-br": "Se o provedor de login não responder, um proprietário pode usar um código de recuperação e um segundo código recebido por e-mail. Cada código de recuperação funciona uma vez."
+    },
+    "Log in through your company's login provider, or with a recovery code.": {
+      "ja": "会社のログインプロバイダー、またはリカバリーコードでログインします。",
+      "ko": "회사의 로그인 제공업체나 복구 코드로 로그인하세요.",
+      "fr": "Connectez-vous avec le fournisseur d’identité de votre entreprise ou un code de récupération.",
+      "pt-br": "Entre pelo provedor de login da sua empresa ou com um código de recuperação."
+    },
+    "Enter your work email.": {
+      "ja": "仕事用のメールアドレスを入力します。",
+      "ko": "업무용 이메일을 입력하세요.",
+      "fr": "Saisissez votre e-mail professionnel.",
+      "pt-br": "Digite seu e-mail de trabalho."
+    },
+    "API keys keep working.": {
+      "ja": "APIキーは引き続き使えます。",
+      "ko": "API 키는 계속 작동합니다.",
+      "fr": "Les clés API continuent de fonctionner.",
+      "pt-br": "As chaves de API continuam funcionando."
+    },
+    "If your company hasn't added you yet, you can ask for access.": {
+      "ja": "会社にまだ追加されていない場合は、アクセス権をリクエストできます。",
+      "ko": "회사에서 아직 추가하지 않았다면 액세스 권한을 요청할 수 있습니다.",
+      "fr": "Si votre entreprise ne vous a pas encore ajouté, vous pouvez demander l’accès.",
+      "pt-br": "Se sua empresa ainda não adicionou você, é possível pedir acesso."
+    },
+    "Set it up in [Security].": {
+      "ja": "設定は[セキュリティ]で行います。",
+      "ko": "[보안]에서 설정하세요.",
+      "fr": "Configurez-la dans [Sécurité].",
+      "pt-br": "Configure em [Segurança]."
+    },
+    "Try company login with sample details.": {
+      "ja": "サンプルの情報で、会社のログインを試せます。",
+      "ko": "샘플 정보로 회사 로그인을 사용해 보세요.",
+      "fr": "Essayez la connexion d’entreprise avec des informations d’exemple.",
+      "pt-br": "Teste o login da empresa com dados de exemplo."
+    },
+    "Choose an example at the bottom of the page to see what else can happen, such as a provider that is down.": {
+      "ja": "ページの下部で例を選ぶと、プロバイダーが停止しているときなど、ほかの状況を確認できます。",
+      "ko": "페이지 아래에서 예시를 선택하면 제공업체에 장애가 있을 때처럼 다른 상황을 볼 수 있습니다.",
+      "fr": "Choisissez un exemple en bas de la page pour voir d’autres cas, comme un fournisseur en panne.",
+      "pt-br": "Escolha um exemplo no fim da página para ver o que mais pode acontecer, como um provedor fora do ar."
+    },
+    "Log in on your company's page, such as Okta.": {
+      "ja": "Oktaなど、会社のページでログインします。",
+      "ko": "Okta 같은 회사 페이지에서 로그인합니다.",
+      "fr": "Connectez-vous sur la page de votre entreprise, comme Okta.",
+      "pt-br": "Entre na página da sua empresa, como o Okta."
+    },
+    "You come back here. The first time, you see your role and projects.": {
+      "ja": "ここに戻ります。初回は、役割とプロジェクトが表示されます。",
+      "ko": "여기로 돌아옵니다. 처음에는 역할과 프로젝트가 표시됩니다.",
+      "fr": "Vous revenez ici. La première fois, vous voyez votre rôle et vos projets.",
+      "pt-br": "Você volta para cá. Na primeira vez, vê sua função e seus projetos."
+    },
+    "This page is a proposal. It fills in sample details, never accepts real ones and sends no email.": {
+      "ja": "このページは提案です。サンプルの情報が入力され、実際の情報は受け付けません。メールも送信しません。",
+      "ko": "이 페이지는 제안입니다. 샘플 정보가 입력되며 실제 정보는 받지 않고 이메일도 보내지 않습니다.",
+      "fr": "Cette page est une proposition. Elle est remplie avec des informations d’exemple, n’en accepte jamais de vraies et n’envoie aucun e-mail.",
+      "pt-br": "Esta página é uma proposta. Ela usa dados de exemplo, nunca aceita dados reais e não envia e-mail."
+    },
+    "After 5 wrong codes, they stop working for an hour.": {
+      "ja": "コードを5回間違えると、1時間使えなくなります。",
+      "ko": "코드를 5번 잘못 입력하면 한 시간 동안 사용할 수 없습니다.",
+      "fr": "Après 5 codes incorrects, ils cessent de fonctionner pendant une heure.",
+      "pt-br": "Depois de 5 códigos errados, eles param de funcionar por uma hora."
     }
   },
   "controls": {
@@ -3382,12 +3454,6 @@
       "fr": "Utiliser un autre e-mail",
       "pt-br": "Usar outro e-mail"
     },
-    "Table": {
-      "ja": "表",
-      "ko": "표",
-      "fr": "Tableau",
-      "pt-br": "Tabela"
-    },
     "Sign up": {
       "ja": "新規登録",
       "ko": "가입하기",
@@ -3766,7 +3832,12 @@
       "fr": "Connexion…",
       "pt-br": "Entrando…"
     },
-    "Developer": {},
+    "Developer": {
+      "ja": "開発者",
+      "ko": "개발자",
+      "fr": "Développeur",
+      "pt-br": "Desenvolvedor"
+    },
     "Your email": {
       "ja": "メールアドレス",
       "ko": "이메일",
@@ -11174,8 +11245,8 @@
     "See all of the audit log": {
       "ja": "監査ログをすべて見る",
       "ko": "감사 로그 전체 보기",
-      "fr": "Voir tout le journal d’audit",
-      "pt-br": "Ver todo o log de auditoria"
+      "fr": "Tout voir dans le journal d’audit",
+      "pt-br": "Ver tudo no log de auditoria"
     },
     "See all": {
       "ja": "すべて見る",
@@ -12209,7 +12280,12 @@
       "fr": "Depuis",
       "pt-br": "Origem"
     },
-    "Logged in with a recovery code": {}
+    "Logged in with a recovery code": {
+      "ja": "リカバリーコードでログイン",
+      "ko": "복구 코드로 로그인",
+      "fr": "Connexion avec un code de récupération",
+      "pt-br": "Entrou com um código de recuperação"
+    }
   },
   "contract": {
     "Your payment for {id} is on its way": {
@@ -13534,78 +13610,443 @@
     }
   },
   "company": {
-    "Your first login": {},
-    "Your company isn't set up": {},
-    "Passwords are off": {},
-    "You don't have access yet": {},
-    "Okta isn't answering": {},
-    "The login fails": {},
-    "Your access ended": {},
-    "An owner uses a recovery code": {},
-    "A recovery code is wrong": {},
-    "Enter your work email. We'll take you to your company's login page.": {},
-    "This company hasn't set up single sign-on. Check the address, or log in with a password.": {},
-    "Work email": {},
-    "Log in with a password": {},
-    "Log in another way": {},
-    "Taking you to Okta": {},
-    "{organization} uses Okta for logging in. You come back here afterwards.": {},
-    "Opening {address}": {},
-    "Open Okta yourself": {},
-    "{organization} uses Okta": {},
-    "Passwords are off for {email}. Log in with your company account instead.": {},
-    "Continue with Okta": {},
-    "Use another email": {},
-    "Welcome to {organization}": {},
-    "Your company's login gave you access.": {},
-    "You don't need a Runway password.": {},
-    "Your role": {},
-    "You can": {},
-    "Create keys, see usage and requests": {},
-    "Open {organization}": {},
-    "In this demo, the console opens as Maya Chen, an owner.": {},
-    "You logged in to Okta as {email}, but your company hasn't added you to Runway.": {},
-    "Maya Chen manages access. An IT admin can also add you in Okta.": {},
-    "Message to Maya Chen (optional)": {},
-    "I'm joining the Storyboard app team.": {},
-    "Ask for access": {},
-    "Use another account": {},
-    "We asked Maya Chen": {},
-    "You'll get an email at {email} when you have access.": {},
-    "Requests stay open for 7 days.": {},
-    "We can't check who you are right now.": {},
-    "Your company's API keys still work.": {},
-    "Owner? Use a recovery code": {},
-    "We couldn't log you in": {},
-    "Okta sent an answer we couldn't use.": {},
-    "It may have taken too long, so try once more.": {},
-    "Your access to {organization} ended": {},
-    "Your company removed {email} from Runway.": {},
-    "Keys you created there may still work, and {organization} manages them.": {},
-    "Log in with another account": {},
-    "Use a recovery code": {},
-    "For owners of {organization} who can't log in with Okta.": {},
-    "We'll email you a second code to check it's you.": {},
-    "That code doesn't match, or it was used before.": {},
-    "It looks like {code}.": {},
-    "Each code works once.": {},
-    "Recovery code": {},
-    "Try Okta again": {},
-    "Your recovery code works.": {},
-    "Now enter the 8-digit code we sent to {email}.": {},
-    "It works for 10 minutes.": {},
-    "This demo sends no code. The sample still works.": {},
-    "Too many tries": {},
-    "Recovery codes are off for {email} until {time}.": {},
-    "Every owner and admin of {organization} would get an email.": {},
-    "You're in": {},
-    "That recovery code is used up, and 5 are left.": {},
-    "This login is in the audit log, and the other admins would get an email.": {},
-    "Okta still doesn't work": {},
-    "Nobody else can log in until you fix it or let people use passwords.": {},
-    "Fix single sign-on": {},
-    "Let people use passwords": {},
-    "You have {count} try left.": {},
-    "You have {count} tries left.": {}
+    "Your first login": {
+      "ja": "はじめてのログイン",
+      "ko": "첫 로그인",
+      "fr": "Votre première connexion",
+      "pt-br": "Seu primeiro login"
+    },
+    "Your company isn't set up": {
+      "ja": "会社が設定されていない",
+      "ko": "회사가 설정되지 않음",
+      "fr": "Votre entreprise n’est pas configurée",
+      "pt-br": "Sua empresa não está configurada"
+    },
+    "Passwords are off": {
+      "ja": "パスワードが使えない",
+      "ko": "비밀번호를 사용할 수 없음",
+      "fr": "Les mots de passe sont désactivés",
+      "pt-br": "As senhas estão desativadas"
+    },
+    "You don't have access yet": {
+      "ja": "まだアクセス権がない",
+      "ko": "아직 액세스 권한이 없음",
+      "fr": "Vous n’avez pas encore accès",
+      "pt-br": "Você ainda não tem acesso"
+    },
+    "Okta isn't answering": {
+      "ja": "Oktaが応答しない",
+      "ko": "Okta가 응답하지 않음",
+      "fr": "Okta ne répond pas",
+      "pt-br": "O Okta não responde"
+    },
+    "The login fails": {
+      "ja": "ログインに失敗する",
+      "ko": "로그인에 실패함",
+      "fr": "La connexion échoue",
+      "pt-br": "O login falha"
+    },
+    "Your access ended": {
+      "ja": "アクセス権が終了した",
+      "ko": "액세스 권한이 종료됨",
+      "fr": "Votre accès a pris fin",
+      "pt-br": "Seu acesso terminou"
+    },
+    "An owner uses a recovery code": {
+      "ja": "オーナーがリカバリーコードを使う",
+      "ko": "소유자가 복구 코드를 사용함",
+      "fr": "Un propriétaire utilise un code de récupération",
+      "pt-br": "Um proprietário usa um código de recuperação"
+    },
+    "A recovery code is wrong": {
+      "ja": "リカバリーコードが間違っている",
+      "ko": "복구 코드가 잘못됨",
+      "fr": "Un code de récupération est incorrect",
+      "pt-br": "Um código de recuperação está errado"
+    },
+    "Enter your work email. We'll take you to your company's login page.": {
+      "ja": "仕事用のメールアドレスを入力してください。会社のログインページに移動します。",
+      "ko": "업무용 이메일을 입력하세요. 회사의 로그인 페이지로 이동합니다.",
+      "fr": "Saisissez votre e-mail professionnel. Nous vous dirigerons vers la page de connexion de votre entreprise.",
+      "pt-br": "Digite seu e-mail de trabalho. Vamos levar você à página de login da sua empresa."
+    },
+    "This company hasn't set up single sign-on. Check the address, or log in with a password.": {
+      "ja": "この会社はシングルサインオンを設定していません。アドレスを確認するか、パスワードでログインしてください。",
+      "ko": "이 회사는 싱글 사인온을 설정하지 않았습니다. 주소를 확인하거나 비밀번호로 로그인하세요.",
+      "fr": "Cette entreprise n’a pas configuré l’authentification unique. Vérifiez l’adresse ou connectez-vous avec un mot de passe.",
+      "pt-br": "Esta empresa não configurou o login único. Confira o endereço ou entre com uma senha."
+    },
+    "Work email": {
+      "ja": "仕事用のメールアドレス",
+      "ko": "업무용 이메일",
+      "fr": "E-mail professionnel",
+      "pt-br": "E-mail de trabalho"
+    },
+    "Log in with a password": {
+      "ja": "パスワードでログイン",
+      "ko": "비밀번호로 로그인",
+      "fr": "Se connecter avec un mot de passe",
+      "pt-br": "Entrar com senha"
+    },
+    "Log in another way": {
+      "ja": "別の方法でログイン",
+      "ko": "다른 방법으로 로그인",
+      "fr": "Se connecter autrement",
+      "pt-br": "Entrar de outra forma"
+    },
+    "Taking you to Okta": {
+      "ja": "Oktaに移動しています",
+      "ko": "Okta로 이동하는 중",
+      "fr": "Redirection vers Okta",
+      "pt-br": "Levando você ao Okta"
+    },
+    "{organization} uses Okta for logging in. You come back here afterwards.": {
+      "ja": "{organization}はログインにOktaを使っています。ログイン後、ここに戻ります。",
+      "ko": "{organization}에서는 로그인에 Okta를 사용합니다. 로그인한 뒤 여기로 돌아옵니다.",
+      "fr": "{organization} utilise Okta pour la connexion. Vous reviendrez ici ensuite.",
+      "pt-br": "{organization} usa o Okta para o login. Depois você volta para cá."
+    },
+    "Opening {address}": {
+      "ja": "{address}を開いています",
+      "ko": "{address} 여는 중",
+      "fr": "Ouverture de {address}",
+      "pt-br": "Abrindo {address}"
+    },
+    "Open Okta yourself": {
+      "ja": "自分でOktaを開く",
+      "ko": "직접 Okta 열기",
+      "fr": "Ouvrir Okta vous-même",
+      "pt-br": "Abrir o Okta manualmente"
+    },
+    "{organization} uses Okta": {
+      "ja": "{organization}はOktaを使っています",
+      "ko": "{organization}에서는 Okta를 사용합니다",
+      "fr": "{organization} utilise Okta",
+      "pt-br": "{organization} usa o Okta"
+    },
+    "Passwords are off for {email}. Log in with your company account instead.": {
+      "ja": "{email}はパスワードでログインできません。会社のアカウントでログインしてください。",
+      "ko": "{email} 계정은 비밀번호를 사용할 수 없습니다. 회사 계정으로 로그인하세요.",
+      "fr": "Les mots de passe sont désactivés pour {email}. Connectez-vous avec votre compte d’entreprise.",
+      "pt-br": "As senhas estão desativadas para {email}. Entre com sua conta da empresa."
+    },
+    "Continue with Okta": {
+      "ja": "Oktaで続ける",
+      "ko": "Okta로 계속하기",
+      "fr": "Continuer avec Okta",
+      "pt-br": "Continuar com o Okta"
+    },
+    "Use another email": {
+      "ja": "別のメールアドレスを使う",
+      "ko": "다른 이메일 사용",
+      "fr": "Utiliser une autre adresse e-mail",
+      "pt-br": "Usar outro e-mail"
+    },
+    "Welcome to {organization}": {
+      "ja": "{organization}へようこそ",
+      "ko": "{organization}에 오신 것을 환영합니다",
+      "fr": "Bienvenue chez {organization}",
+      "pt-br": "Boas-vindas à {organization}"
+    },
+    "Your company's login gave you access.": {
+      "ja": "会社のログインでアクセスできるようになりました。",
+      "ko": "회사 로그인으로 액세스 권한을 받았습니다.",
+      "fr": "La connexion de votre entreprise vous a donné accès.",
+      "pt-br": "O login da sua empresa deu acesso a você."
+    },
+    "You don't need a Runway password.": {
+      "ja": "Runwayのパスワードは不要です。",
+      "ko": "Runway 비밀번호는 필요 없습니다.",
+      "fr": "Vous n’avez pas besoin de mot de passe Runway.",
+      "pt-br": "Você não precisa de uma senha da Runway."
+    },
+    "Your role": {
+      "ja": "あなたの役割",
+      "ko": "내 역할",
+      "fr": "Votre rôle",
+      "pt-br": "Sua função"
+    },
+    "You can": {
+      "ja": "できること",
+      "ko": "할 수 있는 일",
+      "fr": "Vous pouvez",
+      "pt-br": "Você pode"
+    },
+    "Create keys, see usage and requests": {
+      "ja": "キーの作成、使用状況とリクエストの確認",
+      "ko": "키 만들기, 사용량과 요청 보기",
+      "fr": "Créer des clés, voir l’utilisation et les requêtes",
+      "pt-br": "Criar chaves, ver o uso e as requisições"
+    },
+    "Open {organization}": {
+      "ja": "{organization}を開く",
+      "ko": "{organization} 열기",
+      "fr": "Ouvrir {organization}",
+      "pt-br": "Abrir {organization}"
+    },
+    "In this demo, the console opens as Maya Chen, an owner.": {
+      "ja": "このデモでは、コンソールはオーナーのMaya Chenとして開きます。",
+      "ko": "이 데모에서는 콘솔이 소유자인 Maya Chen으로 열립니다.",
+      "fr": "Dans cette démo, la console s’ouvre avec le compte de Maya Chen, propriétaire.",
+      "pt-br": "Nesta demonstração, o console abre com a conta de Maya Chen, que tem a função de proprietário."
+    },
+    "You logged in to Okta as {email}, but your company hasn't added you to Runway.": {
+      "ja": "{email}としてOktaにログインしましたが、会社がまだあなたをRunwayに追加していません。",
+      "ko": "{email} 계정으로 Okta에 로그인했지만 회사에서 아직 Runway에 추가하지 않았습니다.",
+      "fr": "Vous êtes connecté à Okta en tant que {email}, mais votre entreprise ne vous a pas ajouté à Runway.",
+      "pt-br": "Você entrou no Okta como {email}, mas sua empresa não adicionou você à Runway."
+    },
+    "Maya Chen manages access. An IT admin can also add you in Okta.": {
+      "ja": "アクセス権はMaya Chenが管理しています。IT管理者がOktaで追加することもできます。",
+      "ko": "Maya Chen 님이 액세스 권한을 관리합니다. IT 관리자가 Okta에서 추가할 수도 있습니다.",
+      "fr": "Maya Chen gère les accès. Un administrateur informatique peut aussi vous ajouter dans Okta.",
+      "pt-br": "Maya Chen gerencia os acessos. Um administrador de TI também pode adicionar você no Okta."
+    },
+    "Message to Maya Chen (optional)": {
+      "ja": "Maya Chenへのメッセージ（任意）",
+      "ko": "Maya Chen 님에게 보낼 메시지(선택 사항)",
+      "fr": "Message à Maya Chen (facultatif)",
+      "pt-br": "Mensagem para Maya Chen (opcional)"
+    },
+    "I'm joining the Storyboard app team.": {
+      "ja": "Storyboard appのチームに参加します。",
+      "ko": "Storyboard app 팀에 합류합니다.",
+      "fr": "Je rejoins l’équipe Storyboard app.",
+      "pt-br": "Vou entrar na equipe do Storyboard app."
+    },
+    "Ask for access": {
+      "ja": "アクセス権をリクエスト",
+      "ko": "액세스 권한 요청",
+      "fr": "Demander l’accès",
+      "pt-br": "Pedir acesso"
+    },
+    "Use another account": {
+      "ja": "別のアカウントを使う",
+      "ko": "다른 계정 사용",
+      "fr": "Utiliser un autre compte",
+      "pt-br": "Usar outra conta"
+    },
+    "We asked Maya Chen": {
+      "ja": "Maya Chenに依頼しました",
+      "ko": "Maya Chen 님에게 요청했습니다",
+      "fr": "Nous avons transmis votre demande à Maya Chen",
+      "pt-br": "Enviamos o pedido a Maya Chen"
+    },
+    "You'll get an email at {email} when you have access.": {
+      "ja": "アクセスできるようになると、{email}にメールが届きます。",
+      "ko": "액세스 권한을 받으면 {email} 주소로 이메일이 전송됩니다.",
+      "fr": "Vous recevrez un e-mail à {email} quand vous aurez accès.",
+      "pt-br": "Você receberá um e-mail em {email} quando tiver acesso."
+    },
+    "Requests stay open for 7 days.": {
+      "ja": "依頼は7日間有効です。",
+      "ko": "요청은 7일 동안 유효합니다.",
+      "fr": "Les demandes restent ouvertes 7 jours.",
+      "pt-br": "Os pedidos ficam abertos por 7 dias."
+    },
+    "We can't check who you are right now.": {
+      "ja": "現在、本人確認ができません。",
+      "ko": "지금은 본인 확인을 할 수 없습니다.",
+      "fr": "Nous ne pouvons pas vérifier votre identité pour le moment.",
+      "pt-br": "Não conseguimos confirmar sua identidade agora."
+    },
+    "Your company's API keys still work.": {
+      "ja": "会社のAPIキーは引き続き使えます。",
+      "ko": "회사의 API 키는 계속 작동합니다.",
+      "fr": "Les clés API de votre entreprise fonctionnent toujours.",
+      "pt-br": "As chaves de API da sua empresa ainda funcionam."
+    },
+    "Owner? Use a recovery code": {
+      "ja": "オーナーの方はリカバリーコードを使う",
+      "ko": "소유자라면 복구 코드 사용",
+      "fr": "Propriétaire ? Utilisez un code de récupération",
+      "pt-br": "É proprietário? Use um código de recuperação"
+    },
+    "We couldn't log you in": {
+      "ja": "ログインできませんでした",
+      "ko": "로그인하지 못했습니다",
+      "fr": "Impossible de vous connecter",
+      "pt-br": "Não foi possível fazer seu login"
+    },
+    "Okta sent an answer we couldn't use.": {
+      "ja": "Oktaからの応答を処理できませんでした。",
+      "ko": "Okta가 보낸 응답을 처리할 수 없었습니다.",
+      "fr": "Okta a envoyé une réponse que nous n’avons pas pu utiliser.",
+      "pt-br": "O Okta enviou uma resposta que não conseguimos usar."
+    },
+    "It may have taken too long, so try once more.": {
+      "ja": "時間がかかりすぎた可能性があります。もう一度お試しください。",
+      "ko": "시간이 너무 오래 걸렸을 수 있으니 다시 시도하세요.",
+      "fr": "L’opération a peut-être pris trop de temps, réessayez.",
+      "pt-br": "Pode ter demorado demais, então tente de novo."
+    },
+    "Your access to {organization} ended": {
+      "ja": "{organization}へのアクセス権が終了しました",
+      "ko": "{organization} 액세스 권한이 종료되었습니다",
+      "fr": "Votre accès à {organization} a pris fin",
+      "pt-br": "Seu acesso à {organization} terminou"
+    },
+    "Your company removed {email} from Runway.": {
+      "ja": "会社が{email}をRunwayから削除しました。",
+      "ko": "회사에서 {email} 계정을 Runway에서 삭제했습니다.",
+      "fr": "Votre entreprise a retiré {email} de Runway.",
+      "pt-br": "Sua empresa removeu {email} da Runway."
+    },
+    "Keys you created there may still work, and {organization} manages them.": {
+      "ja": "そこで作成したキーは引き続き使える場合があり、{organization}が管理しています。",
+      "ko": "그곳에서 만든 키는 계속 작동할 수 있으며 {organization}에서 관리합니다.",
+      "fr": "Les clés que vous y avez créées fonctionnent peut-être encore, et {organization} les gère.",
+      "pt-br": "As chaves que você criou lá talvez ainda funcionem, e {organization} as gerencia."
+    },
+    "Log in with another account": {
+      "ja": "別のアカウントでログイン",
+      "ko": "다른 계정으로 로그인",
+      "fr": "Se connecter avec un autre compte",
+      "pt-br": "Entrar com outra conta"
+    },
+    "Use a recovery code": {
+      "ja": "リカバリーコードを使う",
+      "ko": "복구 코드 사용",
+      "fr": "Utiliser un code de récupération",
+      "pt-br": "Usar um código de recuperação"
+    },
+    "For owners of {organization} who can't log in with Okta.": {
+      "ja": "Oktaでログインできない{organization}のオーナー向けです。",
+      "ko": "Okta로 로그인할 수 없는 {organization} 소유자를 위한 방법입니다.",
+      "fr": "Pour les propriétaires de {organization} qui ne peuvent pas se connecter avec Okta.",
+      "pt-br": "Para proprietários da {organization} que não conseguem entrar com o Okta."
+    },
+    "We'll email you a second code to check it's you.": {
+      "ja": "本人確認のため、2つ目のコードをメールでお送りします。",
+      "ko": "본인 확인을 위해 두 번째 코드를 이메일로 보내드립니다.",
+      "fr": "Nous vous enverrons un second code par e-mail pour vérifier que c’est bien vous.",
+      "pt-br": "Enviaremos um segundo código por e-mail para confirmar que é você."
+    },
+    "That code doesn't match, or it was used before.": {
+      "ja": "コードが一致しないか、すでに使用されています。",
+      "ko": "코드가 일치하지 않거나 이미 사용되었습니다.",
+      "fr": "Ce code ne correspond pas, ou il a déjà été utilisé.",
+      "pt-br": "Esse código não corresponde ou já foi usado."
+    },
+    "It looks like {code}.": {
+      "ja": "{code}のような形式です。",
+      "ko": "{code} 형식입니다.",
+      "fr": "Il ressemble à {code}.",
+      "pt-br": "Ele tem este formato: {code}."
+    },
+    "Each code works once.": {
+      "ja": "各コードは1回だけ使えます。",
+      "ko": "각 코드는 한 번만 사용할 수 있습니다.",
+      "fr": "Chaque code fonctionne une seule fois.",
+      "pt-br": "Cada código funciona uma vez."
+    },
+    "Recovery code": {
+      "ja": "リカバリーコード",
+      "ko": "복구 코드",
+      "fr": "Code de récupération",
+      "pt-br": "Código de recuperação"
+    },
+    "Try Okta again": {
+      "ja": "Oktaをもう一度試す",
+      "ko": "Okta 다시 시도",
+      "fr": "Réessayer avec Okta",
+      "pt-br": "Tentar o Okta de novo"
+    },
+    "Your recovery code works.": {
+      "ja": "リカバリーコードを確認しました。",
+      "ko": "복구 코드가 확인되었습니다.",
+      "fr": "Votre code de récupération est valide.",
+      "pt-br": "Seu código de recuperação é válido."
+    },
+    "Now enter the 8-digit code we sent to {email}.": {
+      "ja": "次に、{email}に送った8桁のコードを入力してください。",
+      "ko": "이제 {email} 주소로 보낸 8자리 코드를 입력하세요.",
+      "fr": "Saisissez maintenant le code à 8 chiffres envoyé à {email}.",
+      "pt-br": "Agora digite o código de 8 dígitos que enviamos para {email}."
+    },
+    "It works for 10 minutes.": {
+      "ja": "有効期間は10分です。",
+      "ko": "10분 동안 유효합니다.",
+      "fr": "Il est valable 10 minutes.",
+      "pt-br": "Ele vale por 10 minutos."
+    },
+    "This demo sends no code. The sample still works.": {
+      "ja": "このデモではコードは送信されません。サンプルのコードを使えます。",
+      "ko": "이 데모에서는 코드가 전송되지 않습니다. 샘플 코드를 사용할 수 있습니다.",
+      "fr": "Cette démo n’envoie aucun code. L’exemple fonctionne quand même.",
+      "pt-br": "Esta demonstração não envia código. O exemplo funciona mesmo assim."
+    },
+    "Too many tries": {
+      "ja": "試行回数が多すぎます",
+      "ko": "시도 횟수가 너무 많습니다",
+      "fr": "Trop de tentatives",
+      "pt-br": "Tentativas demais"
+    },
+    "Recovery codes are off for {email} until {time}.": {
+      "ja": "{email}のリカバリーコードは、{time}まで使えません。",
+      "ko": "{email} 계정은 {time}까지 복구 코드를 사용할 수 없습니다.",
+      "fr": "Les codes de récupération sont désactivés pour {email} jusqu’à {time}.",
+      "pt-br": "Os códigos de recuperação estão desativados para {email} até {time}."
+    },
+    "Every owner and admin of {organization} would get an email.": {
+      "ja": "実際には、{organization}のすべてのオーナーと管理者にメールが届きます。",
+      "ko": "실제로는 {organization}의 모든 소유자와 관리자에게 이메일이 전송됩니다.",
+      "fr": "Tous les propriétaires et administrateurs de {organization} recevraient un e-mail.",
+      "pt-br": "Todos os proprietários e administradores da {organization} receberiam um e-mail."
+    },
+    "You're in": {
+      "ja": "ログインしました",
+      "ko": "로그인되었습니다",
+      "fr": "Vous êtes connecté",
+      "pt-br": "Você entrou"
+    },
+    "That recovery code is used up, and 5 are left.": {
+      "ja": "このリカバリーコードは使用済みになり、残りは5個です。",
+      "ko": "이 복구 코드는 사용되었으며 5개가 남았습니다.",
+      "fr": "Ce code de récupération est utilisé, il en reste 5.",
+      "pt-br": "Esse código de recuperação já foi usado, e restam 5."
+    },
+    "This login is in the audit log, and the other admins would get an email.": {
+      "ja": "このログインは監査ログに記録されます。実際には、他の管理者にもメールが届きます。",
+      "ko": "이 로그인은 감사 로그에 기록되며, 실제로는 다른 관리자에게도 이메일이 전송됩니다.",
+      "fr": "Cette connexion figure dans le journal d’audit, et les autres administrateurs recevraient un e-mail.",
+      "pt-br": "Este login está no log de auditoria, e os outros administradores receberiam um e-mail."
+    },
+    "Okta still doesn't work": {
+      "ja": "Oktaはまだ使えません",
+      "ko": "Okta가 아직 작동하지 않습니다",
+      "fr": "Okta ne fonctionne toujours pas",
+      "pt-br": "O Okta ainda não funciona"
+    },
+    "Nobody else can log in until you fix it or let people use passwords.": {
+      "ja": "修正するか、パスワードの使用を許可するまで、他の人はログインできません。",
+      "ko": "문제를 해결하거나 비밀번호 사용을 허용할 때까지 다른 사람은 로그인할 수 없습니다.",
+      "fr": "Personne d’autre ne peut se connecter tant que vous n’avez pas corrigé le problème ou autorisé les mots de passe.",
+      "pt-br": "Ninguém mais consegue entrar até você corrigir isso ou permitir o uso de senhas."
+    },
+    "Fix single sign-on": {
+      "ja": "シングルサインオンを修正",
+      "ko": "싱글 사인온 문제 해결",
+      "fr": "Corriger l’authentification unique",
+      "pt-br": "Corrigir o login único"
+    },
+    "Let people use passwords": {
+      "ja": "パスワードの使用を許可",
+      "ko": "비밀번호 사용 허용",
+      "fr": "Autoriser les mots de passe",
+      "pt-br": "Permitir senhas"
+    },
+    "You have {count} try left.": {
+      "ja": "あと{count}回試せます。",
+      "ko": "{count}번 더 시도할 수 있습니다.",
+      "fr": "Il vous reste {count} tentative.",
+      "pt-br": "Você tem mais {count} tentativa."
+    },
+    "You have {count} tries left.": {
+      "ja": "あと{count}回試せます。",
+      "ko": "{count}번 더 시도할 수 있습니다.",
+      "fr": "Il vous reste {count} tentatives.",
+      "pt-br": "Você tem mais {count} tentativas."
+    }
   }
 }
