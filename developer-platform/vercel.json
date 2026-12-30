@@ -6,7 +6,31 @@
       "framework": "astro",
       "installCommand": "pnpm install --frozen-lockfile",
       "buildCommand": "pnpm build",
-      "outputDirectory": "dist"
+      "outputDirectory": "dist",
+      "routes": [
+        {
+          "src": "^/$",
+          "has": [
+            {
+              "type": "header",
+              "key": "accept",
+              "value": "(?!.*text/markdown\\s*;\\s*q=0).*text/markdown.*"
+            }
+          ],
+          "dest": "/index.md"
+        },
+        {
+          "src": "^/((?!components|blog/rebuilding-the-docs)[^.]+?)/?$",
+          "has": [
+            {
+              "type": "header",
+              "key": "accept",
+              "value": "(?!.*text/markdown\\s*;\\s*q=0).*text/markdown.*"
+            }
+          ],
+          "dest": "/$1.md"
+        }
+      ]
     },
     "platform": {
       "root": "apps/platform/",
@@ -26,8 +50,7 @@
         }
       ],
       "destination": {
-        "service": "docs",
-        "path": "/index.md"
+        "service": "docs"
       }
     },
     {
@@ -40,8 +63,7 @@
         }
       ],
       "destination": {
-        "service": "docs",
-        "path": "/$1.md"
+        "service": "docs"
       }
     },
     {

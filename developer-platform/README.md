@@ -83,7 +83,7 @@ Everything here is built and tested, but the preview stays hidden. `HIDDEN` in `
 | List of public pages, their link images and their Markdown | `apps/docs/src/content/pages.ts`. A test fails if a page is missing |
 | Title, canonical address, link preview tags and structured data | `packages/shared/src/components/Head.tsx` |
 | `llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, `openapi.json`, API catalog and agent skill | `apps/docs/src/content/discovery.ts` |
-| Markdown when an assistant asks for it | The `has` rules in `vercel.json`, which also run in `pnpm preview`, but not in `pnpm dev`. A page without Markdown needs its name in them, as `components` has |
+| Markdown when an assistant asks for it | The rules in `vercel.json` with a `has` condition, which also run in `pnpm preview`, but not in `pnpm dev`. A page without Markdown needs its name in them, as `components` has |
 | A page as Markdown | Its address plus `.md`. The copy button on the quickstart uses the same text |
 
 **Link images and videos** go in `apps/docs/public/og/`, named like `guides-quickstart-og-en.jpg`. Rendered files come from `imagery/`. A page gets its `og:video` tags when the matching `.mp4` is there, and the build stops if its image is missing.
