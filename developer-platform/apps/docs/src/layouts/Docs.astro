@@ -12,7 +12,7 @@ import { AskButton } from "../components/ask/AskButton";
 import { AskPanel } from "../components/ask/AskPanel";
 import Sidebar from "../components/docs/Sidebar.astro";
 import { Search } from "../components/search/Search";
-import { SUGGESTIONS } from "../content/ask";
+import { suggestions } from "../content/ask";
 import { findPage, resolve } from "../content/pages";
 import Base from "./Base.astro";
 
@@ -31,9 +31,8 @@ const t = translator(lang);
 const words = wordsFor(lang);
 const versions = findPage(Astro.url.pathname)?.versions ?? [];
 
-// The answers are in English only so far.
 const hasSidebar = section !== "releases";
-const hasAsk = lang === "en" && hasSidebar;
+const askWords = wordsFor(lang, "shared", "ask");
 // Its words aren't translated yet. The index already is.
 const hasSearch = lang === "en";
 /** Until the docs home exists, the Quickstart stands in for it. */
@@ -68,14 +67,14 @@ const SITE_NAV = [
       </a>
     </div>
   </Fragment>
-  {hasAsk && <div class="ask-trigger" slot="header-end"><AskButton client:load /></div>}
+  {hasSidebar && <div class="ask-trigger" slot="header-end"><AskButton client:load words={askWords} /></div>}
   {hasSidebar && <Sidebar lang={lang} groups={groups} slot="sidebar" />}
   <slot />
   {hasSidebar && <Sidebar lang={lang} groups={groups} panel slot="menu" />}
   <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={localPath(ROUTES.keys, lang)} slot="menu-action">
     {t("Get an API key")}
   </a>
-  {hasAsk && (
+  {hasSidebar && (
     <div class="ask-column" slot="panel">
       <script is:inline>
         try {
@@ -84,7 +83,7 @@ const SITE_NAV = [
             document.documentElement.setAttribute("data-ask-open", "");
         } catch {}
       </script>
-      <AskPanel client:load suggestions={SUGGESTIONS} />
+      <AskPanel client:load suggestions={suggestions(lang)} words={askWords} />
     </div>
   )}
   {versions.length > 1 && <LanguageMenu client:load lang={lang} slot="language-menu" versions={versions} words={words} />}
