@@ -5,14 +5,14 @@ import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { cn } from "@repo/shared/lib/utils";
 import { OptionSelect } from "@repo/shared/OptionSelect";
+import { capUse } from "@repo/shared/sim/console/ledger";
 import { presetById } from "@repo/shared/sim/presets";
 import {
+  COMPARE_MODELS,
+  type CompareModel,
   creditCost,
   type Draft,
   MODELS,
-  VIDEO_MODELS,
-  type VideoModel,
-  type VideoRequest,
   validateDraft,
 } from "@repo/shared/sim/request";
 import {
@@ -41,9 +41,9 @@ import {
   DropdownMenuTrigger,
 } from "@repo/shared/ui/dropdown-menu";
 import { Field, Textarea } from "@repo/shared/ui/field";
-import { Plus, X } from "lucide-react";
-import { useState } from "react";
-import { STILLS, type Still } from "./clips";
+import { LoaderCircle, Plus, X } from "lucide-react";
+import { type ReactNode, useState } from "react";
+import { clipUri, LIBRARY, STILLS, type Still } from "./clips";
 import { useNow, useOnline } from "./hooks";
 import { useGate } from "./use-gate";
 import { PANE_BAR, ViewTabs } from "./ViewTabs";
@@ -65,29 +65,45 @@ const START: Comparison = {
   kept: null,
 };
 
-const RESULTS: Record<VideoModel, Still> = {
+const RESULTS: Record<CompareModel, Still> = {
   "gen4.5": STILLS.hay,
   kling_4: STILLS.aquarium,
   seedance2_6: STILLS.hay,
   seedance2_5: STILLS.aquarium,
+  aleph2: STILLS.hay,
 };
 
-const requestFor = (model: VideoModel, prompt: string): VideoRequest => ({
-  model,
-  promptText: prompt,
-  ratio: "1280:720",
-  duration: SECONDS,
-});
-const draftFor = (model: VideoModel, prompt: string): Draft => ({
-  request: requestFor(model, prompt),
-  clipSeconds: null,
-});
-const costOf = (model: VideoModel) => creditCost(draftFor(model, ""));
+/** Aleph 2.0's price and code before it has a video. */
+const NO_VIDEO = "https://example.com/your-video.mp4";
+const clipFor = (videoUri?: string) =>
+  LIBRARY.find((clip) => clipUri(clip) === videoUri);
 
-/** One kind of credits has to cover every run. The two are never mixed. */
-const sourceFor = (state: DemoState, cost: number) => {
-  const funds = balance(state);
+const draftFor = (
+  model: CompareModel,
+  { prompt, videoUri }: Pick<Comparison, "prompt" | "videoUri">,
+): Draft =>
+  model === "aleph2"
+    ? {
+        request: { model, videoUri: videoUri ?? NO_VIDEO, promptText: prompt },
+        clipSeconds: clipFor(videoUri)?.seconds ?? SECONDS,
+      }
+    : {
+        request: {
+          model,
+          promptText: prompt,
+          ratio: "1280:720",
+          duration: SECONDS,
+        },
+        clipSeconds: null,
+      };
+
+/** One kind of credits has to cover every run. The two are never mixed. Trial
+ * runs don't count toward a project's cap. */
+const sourceFor = (state: DemoState, cost: number, now = Date.now()) => {
+  const funds = balance(state, now);
   if (funds.trial >= cost) return "trial";
+  const { cap, used, stoppedAt } = capUse(state, state.projectId, now);
+  if (stoppedAt !== null || (cap !== null && used + cost > cap)) return null;
   return funds.paid >= cost ? "paid" : null;
 };
 
@@ -112,8 +128,12 @@ function Workspace({ state }: { state: DemoState }) {
   );
 
   const comparison = state.comparison ?? START;
-  const { prompt, models, runs, kept } = comparison;
-  const found = (model: VideoModel) =>
+  const { prompt, models, runs, kept, videoUri } = comparison;
+  const costOf = (model: CompareModel) =>
+    creditCost(draftFor(model, comparison));
+  const sum = (some: readonly CompareModel[]) =>
+    some.reduce((total, model) => total + costOf(model), 0);
+  const found = (model: CompareModel) =>
     state.runs.find(({ id }) => id === runs[model]);
   const [open, setOpen] = useState(true);
   const now = useNow(open);
@@ -126,12 +146,28 @@ function Workspace({ state }: { state: DemoState }) {
 
   const finished = tasks.filter((task) => task?.status === "SUCCEEDED").length;
   const started = tasks.some(Boolean);
-  const total = models.reduce((sum, model) => sum + costOf(model), 0);
+  const left = tasks.filter((task) => task && !isFinished(task)).length;
+  const clip = clipFor(videoUri);
+  /** Aleph 2.0 waits for its video, and the others can run without it. */
+  const waiting = models.includes("aleph2") && !clip;
+  const included = waiting
+    ? models.filter((model) => model !== "aleph2")
+    : models;
+  const total = sum(included);
   const funds = balance(state, now);
-  const source = sourceFor(state, total);
+  const source = sourceFor(state, total, now);
   const short = state.account !== null && !source && !active;
+  const capped = short && funds.paid >= total;
+  /** The cheapest model to leave out, so that the balance covers the rest. */
+  const dropped =
+    short && !waiting && models.length > FEWEST
+      ? [...models]
+          .sort((one, other) => costOf(one) - costOf(other))
+          .find((model) => sourceFor(state, total - costOf(model), now))
+      : undefined;
+  const rest = models.filter((model) => model !== dropped);
   const error = checked
-    ? validateDraft(draftFor(models[0], prompt), t).promptText
+    ? validateDraft(draftFor(models[0], comparison), t).promptText
     : undefined;
   /** The code follows the kept result, or the first model until then. */
   const shown = kept && models.includes(kept) ? kept : models[0];
@@ -142,8 +178,8 @@ function Workspace({ state }: { state: DemoState }) {
       comparison: { ...(current.comparison ?? START), ...next },
     }));
 
-  const run = (wanted: readonly VideoModel[], fails: boolean) => {
-    const cost = wanted.reduce((sum, model) => sum + costOf(model), 0);
+  const run = (wanted: readonly CompareModel[], fails: boolean) => {
+    const cost = sum(wanted);
     let sent = false;
     updateDemo((current) => {
       const source = sourceFor(current, cost);
@@ -157,7 +193,7 @@ function Workspace({ state }: { state: DemoState }) {
       };
       const created = wanted.map((model, index) =>
         startRun({
-          draft: draftFor(model, (current.comparison ?? START).prompt),
+          draft: draftFor(model, current.comparison ?? START),
           scenario: scenario(index),
           source,
         }),
@@ -183,19 +219,34 @@ function Workspace({ state }: { state: DemoState }) {
     setOpen(true);
     setFailing(false);
     setView("result");
-    // On phones the pressed button leaves with its pane.
+    // The pressed button can leave with its pane, or when the run starts.
     requestAnimationFrame(() => {
       const { activeElement } = document;
-      if (activeElement !== document.body && activeElement?.checkVisibility())
-        return;
-      document.querySelector<HTMLElement>('[data-view="result"]')?.focus();
+      if (
+        activeElement === document.body ||
+        activeElement?.closest("[role=dialog]") ||
+        !activeElement?.checkVisibility()
+      )
+        [
+          ...document.querySelectorAll<HTMLElement>(
+            "[data-run], [data-view=result]",
+          ),
+        ]
+          .find((place) => place.checkVisibility())
+          ?.focus({ preventScroll: true });
+      // At high zoom the screen has room for one of them, so show the progress.
+      if (innerHeight < 480)
+        document
+          .getElementById(`result-${wanted[0]}`)
+          ?.closest("article")
+          ?.firstElementChild?.scrollIntoView({ block: "center" });
     });
   };
 
   const ready = () => {
     setChecked(true);
     setNotSent(false);
-    if (validateDraft(draftFor(models[0], prompt)).promptText) {
+    if (validateDraft(draftFor(models[0], comparison)).promptText) {
       setView("input");
       requestAnimationFrame(() =>
         document.getElementById("compare-prompt")?.focus(),
@@ -210,12 +261,16 @@ function Workspace({ state }: { state: DemoState }) {
     return true;
   };
 
-  const start = (wanted: readonly VideoModel[], fails = false) => {
+  const start = (wanted: readonly CompareModel[], fails = false) => {
     if (!ready()) return;
-    const cost = wanted.reduce((sum, model) => sum + costOf(model), 0);
+    const cost = sum(wanted);
     gate({ terms: t("Before your first run") }, () => {
       if (state.account && !sourceFor(state, cost))
-        location.assign(`${to(ROUTES.credits)}?add`);
+        location.assign(
+          balance(state).paid >= cost
+            ? to(ROUTES.settings)
+            : `${to(ROUTES.credits)}?add`,
+        );
       else run(wanted, fails);
     });
   };
@@ -230,7 +285,7 @@ function Workspace({ state }: { state: DemoState }) {
     }));
   };
 
-  const remove = (model: VideoModel) => {
+  const remove = (model: CompareModel) => {
     const index = models.indexOf(model);
     const left = models.filter((other) => other !== model);
     change({ models: left, kept: kept === model ? null : kept });
@@ -246,7 +301,7 @@ function Workspace({ state }: { state: DemoState }) {
     );
   };
 
-  const spare = VIDEO_MODELS.filter((model) => !models.includes(model));
+  const spare = COMPARE_MODELS.filter((model) => !models.includes(model));
   const add = (className?: string) =>
     models.length < MOST &&
     !active && (
@@ -289,15 +344,90 @@ function Workspace({ state }: { state: DemoState }) {
       </DropdownMenu>
     );
 
+  const chooseVideo = (id?: string, className?: string) => (
+    <DropdownMenu>
+      <DropdownMenuTrigger
+        render={
+          <Button
+            className={className}
+            id={id}
+            size="lg"
+            variant={clip ? "ghost" : "secondary"}
+          >
+            {clip ? t("Replace") : t("Add a video")}
+          </Button>
+        }
+      />
+      <DropdownMenuContent align="start">
+        {LIBRARY.map((item) => (
+          <DropdownMenuItem
+            key={item.id}
+            onClick={() => {
+              change({ videoUri: clipUri(item) });
+              // The button that opened the menu leaves or changes.
+              requestAnimationFrame(() =>
+                [
+                  document.getElementById("compare-video"),
+                  document.getElementById("result-aleph2"),
+                ]
+                  .find((place) => place?.checkVisibility())
+                  ?.focus(),
+              );
+            }}
+          >
+            <span className="flex flex-1 items-baseline justify-between gap-4">
+              {t(item.title)}
+              <span className="text-secondary text-text-secondary">
+                {t("{count} seconds", { count: String(item.seconds) })}
+              </span>
+            </span>
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+
   const note = () => {
     if (!state.account)
       return t("New accounts get {count} trial credits. This needs more.", {
         count: String(TRIAL_CREDITS),
       });
+    if (active) {
+      const running = tasks.filter((task) => task?.status === "RUNNING").length;
+      const queued = tasks.filter(
+        (task) => task && task.status !== "RUNNING" && !isFinished(task),
+      ).length;
+      return t("{finished} finished, {running} running, {waiting} waiting", {
+        finished: String(finished),
+        running: String(running),
+        waiting: String(queued),
+      });
+    }
+    if (capped)
+      return t("This project's monthly cap doesn't leave enough credits.");
+    if (dropped)
+      return t("You have {credits}. Without {model}, it's {count}.", {
+        credits:
+          sourceFor(state, sum(rest), now) === "trial"
+            ? trialCredits(funds.trial)
+            : credits(funds.paid),
+        model: MODELS[dropped].name,
+        count: String(sum(rest)),
+      });
     if (!source)
-      return t("You have {trial} left. The smallest purchase is {amount}.", {
-        trial: trialCredits(funds.trial),
-        amount: dollars(MINIMUM_PURCHASE_CREDITS / 100, 0),
+      return funds.paid > 0
+        ? t("You have {credits}. This run needs more.", {
+            credits: credits(funds.paid),
+          })
+        : t("You have {trial} left. The smallest purchase is {amount}.", {
+            trial: trialCredits(funds.trial),
+            amount: dollars(MINIMUM_PURCHASE_CREDITS / 100, 0),
+          });
+    if (waiting)
+      return t("{model} adds {credits} for a {count}-second video.", {
+        model: MODELS.aleph2.name,
+        credits: credits(costOf("aleph2")),
+        count: String(SECONDS),
       });
     return t("{credits} will be left after this run.", {
       credits:
@@ -307,36 +437,58 @@ function Workspace({ state }: { state: DemoState }) {
     });
   };
 
+  const without = (model: CompareModel, count: number) =>
+    t("Run {count} without {model}", {
+      count: String(count),
+      model: MODELS[model].name,
+    });
   const control = active ? (
     <Button data-run key="run" onClick={cancel} size="lg" variant="secondary">
-      {t("Cancel all")}
+      {finished === 0
+        ? t("Cancel all")
+        : left > 1
+          ? t("Cancel the other {count}", { count: String(left) })
+          : t("Cancel the last one")}
     </Button>
   ) : short ? (
-    <ButtonLink
-      data-run
-      href={`${to(ROUTES.credits)}?add`}
-      key="credits"
-      size="lg"
-      variant="primary"
-    >
-      {t("Add credits")}
-    </ButtonLink>
+    <>
+      <ButtonLink
+        data-run
+        href={capped ? to(ROUTES.settings) : `${to(ROUTES.credits)}?add`}
+        key="credits"
+        size="lg"
+        variant="primary"
+      >
+        {capped ? t("Project settings") : t("Add credits")}
+      </ButtonLink>
+      {dropped && (
+        <Button
+          onClick={() => start(rest, failing)}
+          size="lg"
+          variant="secondary"
+        >
+          {without(dropped, rest.length)}
+        </Button>
+      )}
+    </>
   ) : (
     <Button
       data-run
       key="run"
-      onClick={() => start(models, failing)}
+      onClick={() => start(included, failing)}
       size="lg"
       variant="primary"
     >
-      {started
-        ? t("Run all {count} again", { count: String(models.length) })
-        : t("Run all {count}", { count: String(models.length) })}
+      {waiting
+        ? without("aleph2", included.length)
+        : started
+          ? t("Run all {count} again", { count: String(models.length) })
+          : t("Run all {count}", { count: String(models.length) })}
     </Button>
   );
 
   const status = () => {
-    if (!started) return t("Sample results. Yours will look different.");
+    if (!started) return t("Results");
     if (active && !online) return t("You're offline. The runs keep going.");
     return t("{count} of {total} finished", {
       count: String(finished),
@@ -386,9 +538,19 @@ function Workspace({ state }: { state: DemoState }) {
                 >
                   <div className="min-w-0 flex-1">
                     <p>{MODELS[model].name}</p>
-                    <p className="text-secondary text-text-secondary">
-                      {t("{count} seconds, 720p", { count: String(SECONDS) })}
-                    </p>
+                    {model === "aleph2" && !clip ? (
+                      <p className="text-secondary text-text-warning">
+                        {t("Needs a video")}
+                      </p>
+                    ) : (
+                      <p className="text-secondary text-text-secondary">
+                        {t("{count} seconds, 720p", {
+                          count: String(
+                            model === "aleph2" && clip ? clip.seconds : SECONDS,
+                          ),
+                        })}
+                      </p>
+                    )}
                   </div>
                   <span className="text-secondary text-text-secondary tabular-nums">
                     {credits(costOf(model))}
@@ -410,6 +572,31 @@ function Workspace({ state }: { state: DemoState }) {
             </ul>
             {add(models.length === MOST - 1 ? "w-full xl:hidden" : "w-full")}
           </div>
+          {models.includes("aleph2") && (
+            <div className="grid gap-2">
+              <h2 className="font-medium">{t("Input video")}</h2>
+              <p className="text-secondary text-text-secondary">
+                {t("Only {model} uses it. The others work from your prompt.", {
+                  model: MODELS.aleph2.name,
+                })}
+              </p>
+              {clip ? (
+                <div className="flex items-center gap-2 rounded-xl bg-bg-secondary p-2">
+                  <img
+                    alt=""
+                    className="aspect-video w-16 flex-none rounded-md object-cover"
+                    height={clip.still.height}
+                    src={clip.still.src}
+                    width={clip.still.width}
+                  />
+                  <p className="min-w-0 flex-1 wrap-anywhere">{clip.file}</p>
+                  {!active && chooseVideo("compare-video", "flex-none")}
+                </div>
+              ) : (
+                chooseVideo("compare-video", "w-full")
+              )}
+            </div>
+          )}
           <Field
             hint={t("Only in this demo. It sets how your next run ends.")}
             id="compare-outcome"
@@ -437,11 +624,18 @@ function Workspace({ state }: { state: DemoState }) {
           )}
           <div>
             <p className="font-medium">
-              {t("{credits} for all {count} ({price})", {
-                credits: credits(total),
-                count: String(models.length),
-                price: dollars(total / 100),
-              })}
+              {waiting
+                ? t("{credits} for {count} of {total} ({price})", {
+                    credits: credits(total),
+                    count: String(included.length),
+                    total: String(models.length),
+                    price: dollars(total / 100),
+                  })
+                : t("{credits} for all {count} ({price})", {
+                    credits: credits(total),
+                    count: String(models.length),
+                    price: dollars(total / 100),
+                  })}
             </p>
             <p className="text-secondary text-text-secondary">{note()}</p>
           </div>
@@ -454,89 +648,138 @@ function Workspace({ state }: { state: DemoState }) {
         </div>
       </section>
 
-      <section
-        aria-label={t("Results")}
-        className={cn(
-          "flex min-h-0 flex-col max-md:flex-1",
-          view !== "result" && "max-md:hidden",
-        )}
-      >
-        <div className="grid min-h-0 flex-1 content-start gap-4 p-(--space-panel-padding) md:overflow-y-auto">
-          <div className="flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-1">
-            <p className="text-text-secondary" role="status">
-              {status()}
-            </p>
-            {started && (
-              <p className="text-secondary text-text-secondary">
-                {t("Sample results, shown as stills. No model ran.")}
+      {/* Tablets scroll the results and the code together, in one column. */}
+      <div className="contents md:max-xl:block md:max-xl:min-h-0 md:max-xl:overflow-y-auto">
+        <section
+          aria-label={t("Results")}
+          className={cn(
+            "flex min-h-0 flex-col max-md:flex-1",
+            view !== "result" && "max-md:hidden",
+          )}
+        >
+          <div className="grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-4 p-(--space-panel-padding) xl:overflow-y-auto">
+            <div className="flex min-h-10 flex-wrap items-center justify-between gap-x-4 gap-y-1">
+              <p className="flex items-center gap-2" role="status">
+                {active && online && (
+                  <LoaderCircle
+                    aria-hidden
+                    className="flex-none animate-spin text-text-accent motion-reduce:hidden"
+                    size={16}
+                    strokeWidth={1.5}
+                  />
+                )}
+                {status()}
               </p>
-            )}
-          </div>
-          <div className="grid gap-x-(--space-gutter) gap-y-6 grid-cols-[repeat(auto-fill,minmax(min(100%,260px),1fr))]">
-            {models.map((model, index) => (
-              <Card
-                cost={costOf(model)}
-                kept={kept === model}
-                key={model}
-                locked={active}
-                model={model}
-                onKeep={() => change({ kept: kept === model ? null : model })}
-                onRetry={() => {
-                  start([model]);
-                  requestAnimationFrame(() =>
-                    document.getElementById(`result-${model}`)?.focus(),
-                  );
-                }}
-                task={tasks[index]}
-              />
-            ))}
-            {models.length === MOST - 1 && !active && (
-              <div className="grid content-start justify-items-start gap-1 rounded-xl border border-border-strong border-dashed p-4 max-xl:hidden">
-                <h3 className="font-medium">{t("Room for one more")}</h3>
-                <p className="text-text-secondary">
-                  {t("Compare up to {count} models on the same prompt.", {
-                    count: String(MOST),
-                  })}
+              {started && (
+                <p className="text-secondary text-text-secondary">
+                  {t("Sample results, shown as stills. No model ran.")}
                 </p>
-                {add("mt-3")}
-              </div>
-            )}
-          </div>
-        </div>
-        {(active || !started) && (
-          <div className={cn(PANE_BAR, "md:hidden")}>{control}</div>
-        )}
-      </section>
-
-      <section
-        aria-label={t("Code")}
-        className={cn(
-          "min-h-0 border-border-default max-md:flex-1 md:max-xl:col-start-2 xl:border-t",
-          "md:max-xl:h-60 md:max-xl:border-t",
-          view !== "code" && "max-md:hidden",
-        )}
-      >
-        <div className="flex h-full min-h-0 flex-col max-[1439px]:[&_.code-select]:block max-[1439px]:[&_.code-tabs]:hidden xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,260px)]">
-          <CodeSamples flush request={requestFor(shown, prompt)} />
-          <div className="grid content-start gap-1 border-border-default p-(--space-panel-padding) max-xl:flex-none max-xl:border-t md:max-xl:hidden xl:overflow-y-auto xl:border-s">
-            <h2 className="font-medium">
-              {t("Code for {model}", { model: MODELS[shown].name })}
-            </h2>
-            <p className="text-secondary text-text-secondary">
-              {t(
-                "This follows the result you keep. Keep another one to change it.",
               )}
-            </p>
+            </div>
+            <div className="grid gap-x-(--space-gutter) gap-y-6 grid-cols-[repeat(auto-fill,minmax(min(100%,260px),1fr))]">
+              {models.map((model, index) => (
+                <Card
+                  cost={costOf(model)}
+                  kept={kept === model}
+                  key={model}
+                  locked={active}
+                  model={model}
+                  onKeep={() => change({ kept: kept === model ? null : model })}
+                  onRetry={() => {
+                    start([model]);
+                    requestAnimationFrame(() =>
+                      document.getElementById(`result-${model}`)?.focus(),
+                    );
+                  }}
+                  ready={
+                    model === "aleph2" && !clip
+                      ? {
+                          title: t("Add a video to edit"),
+                          text: t(
+                            "{model} changes a video you already have. It can't start from a prompt alone.",
+                            { model: MODELS.aleph2.name },
+                          ),
+                          action: !active && chooseVideo(),
+                        }
+                      : model === dropped
+                        ? {
+                            title: t("Not enough credits for this one"),
+                            text: t("The others would leave you {credits}.", {
+                              credits:
+                                sourceFor(state, sum(rest), now) === "trial"
+                                  ? trialCredits(funds.trial - sum(rest))
+                                  : credits(funds.paid - sum(rest)),
+                            }),
+                          }
+                        : {
+                            title: t("Ready to run"),
+                            text: waiting
+                              ? t("Uses only your prompt")
+                              : t("Your result will appear here"),
+                          }
+                  }
+                  task={tasks[index]}
+                />
+              ))}
+              {models.length === MOST - 1 && !active && (
+                <div className="grid content-start justify-items-start gap-1 rounded-xl border border-border-strong border-dashed p-4 max-xl:hidden">
+                  <h3 className="font-medium">{t("Room for one more")}</h3>
+                  <p className="text-text-secondary">
+                    {t("Compare up to {count} models on the same prompt.", {
+                      count: String(MOST),
+                    })}
+                  </p>
+                  {add("mt-3")}
+                </div>
+              )}
+            </div>
           </div>
-        </div>
-      </section>
+          {(active || !started) && (
+            <div className={cn(PANE_BAR, "md:hidden")}>{control}</div>
+          )}
+        </section>
+
+        <section
+          aria-label={t("Code")}
+          className={cn(
+            "min-h-0 border-border-default max-md:flex-1 md:border-t",
+            view !== "code" && "max-md:hidden",
+          )}
+        >
+          <div className="flex h-full min-h-0 flex-col max-[1439px]:[&_.code-select]:block max-[1439px]:[&_.code-tabs]:hidden xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,260px)]">
+            <CodeSamples flush request={draftFor(shown, comparison).request} />
+            <div className="grid content-start gap-1 border-border-default p-(--space-panel-padding) max-xl:flex-none max-xl:border-t md:max-xl:hidden xl:overflow-y-auto xl:border-s">
+              <h2 className="font-medium">
+                {t("Code for {model}", { model: MODELS[shown].name })}
+              </h2>
+              <p className="text-secondary text-text-secondary">
+                {kept === shown
+                  ? t(
+                      "This follows the result you keep. Keep another one to change it.",
+                    )
+                  : t(
+                      "This is the first model in your list. Keep a result to change it.",
+                    )}
+              </p>
+            </div>
+          </div>
+        </section>
+      </div>
       {gateDialog}
     </div>
   );
 }
 
+/** What a card says while it has no result. */
+interface Ready {
+  title: string;
+  text: string;
+  action?: ReactNode;
+}
+
 function Card({
   model,
+  ready,
   task,
   cost,
   kept,
@@ -544,7 +787,8 @@ function Card({
   onKeep,
   onRetry,
 }: {
-  model: VideoModel;
+  model: CompareModel;
+  ready: Ready;
   task: Task | null;
   cost: number;
   kept: boolean;
@@ -601,20 +845,31 @@ function Card({
         time: seconds(task.elapsedMs),
       });
     if (task.status === "RUNNING")
-      return t("Running, {percent}", { percent: text.percent(task.progress) });
-    return t("In the queue");
+      return t("{credits}, {time} so far", {
+        credits: credits(cost),
+        time: seconds(task.elapsedMs),
+      });
+    return credits(cost);
   };
 
   return (
     <article className="grid content-start gap-3">
-      {running ? (
-        <div className="flex aspect-video items-end rounded-xl bg-bg-secondary p-4">
+      {!task ? (
+        <Empty text={ready.text} title={ready.title}>
+          {ready.action}
+        </Empty>
+      ) : task.status === "RUNNING" ? (
+        <Empty
+          title={t("Making your video, {percent}", {
+            percent: text.percent(task.progress),
+          })}
+        >
           <div
             aria-label={t("{model} progress", { model: name })}
             aria-valuemax={100}
             aria-valuemin={0}
             aria-valuenow={Math.round(task.progress * 100)}
-            className="h-1 flex-1 overflow-hidden rounded-full bg-bg-elevated forced-colors:border"
+            className="h-1 w-50 max-w-full overflow-hidden rounded-full bg-bg-elevated forced-colors:border"
             role="progressbar"
           >
             <div
@@ -622,7 +877,12 @@ function Card({
               style={{ width: `${task.progress * 100}%` }}
             />
           </div>
-        </div>
+        </Empty>
+      ) : running ? (
+        <Empty
+          text={t("It starts by itself when there's room.")}
+          title={t("Waiting to start")}
+        />
       ) : (
         <img
           alt={t(still.alt)}
@@ -659,3 +919,26 @@ function Card({
     </article>
   );
 }
+
+/** Fills a result's place until there is one. */
+const Empty = ({
+  title,
+  text,
+  children,
+}: {
+  title: string;
+  text?: string;
+  children?: ReactNode;
+}) => (
+  <div className="grid aspect-video content-center justify-items-center gap-1 rounded-xl bg-bg-secondary p-4 text-center">
+    <p className="font-medium">{title}</p>
+    {text && (
+      <p className="max-w-[260px] text-balance text-secondary text-text-secondary">
+        {text}
+      </p>
+    )}
+    {children && (
+      <div className="mt-2 grid justify-items-center">{children}</div>
+    )}
+  </div>
+);
