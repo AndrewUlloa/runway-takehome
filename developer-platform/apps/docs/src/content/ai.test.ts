@@ -1,6 +1,11 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
-import { LANGS, LOCALES, localPath } from "@repo/shared/content/locales";
+import {
+  LANGS,
+  LOCALES,
+  localPath,
+  TRANSLATED,
+} from "@repo/shared/content/locales";
 import { markdownPath, versionsOf } from "@repo/shared/content/page";
 import { PLATFORM_PAGES, UNLISTED } from "@repo/shared/content/platform-pages";
 import { structuredData } from "@repo/shared/content/schema";
@@ -9,7 +14,7 @@ import { socialTags } from "@repo/shared/content/social";
 import { textFor } from "@repo/shared/content/text";
 import { type Group, wordsFor } from "@repo/shared/content/translate";
 import { describe, expect, it } from "vitest";
-import { route } from "../../../../scripts/routes";
+import { missing, route } from "../../../../scripts/routes";
 import { OPERATIONS } from "../api/operations";
 import spec from "../api/spec.json";
 import { RELEASE_PAGES } from "../releases/pages";
@@ -186,6 +191,16 @@ describe("Markdown", () => {
   });
 });
 
+describe("an address with no page", () => {
+  it("shows the page not found screen in the language of the address", () => {
+    for (const lang of TRANSLATED)
+      for (const path of [`/${lang}/nope`, `/${lang}/guides/nope/`, `/${lang}`])
+        expect(missing(path)).toBe(`/${lang}/404/index.html`);
+    for (const path of ["/nope", "/frame", "/guides/fr", "/en/nope"])
+      expect(missing(path)).toBe("/404.html");
+  });
+});
+
 describe("discovery files", () => {
   // The component sheet is for design review, and a blog draft isn't finished.
   const unlisted = [
@@ -216,7 +231,7 @@ describe("discovery files", () => {
       ...files("apps/platform/app/[lang]")
         .filter((file) => file.endsWith("page.tsx"))
         .map((file) => `/${file.replace("/page.tsx", "")}`)
-        .filter((path) => !UNLISTED.includes(path)),
+        .filter((path) => path !== "/missing" && !UNLISTED.includes(path)),
     ].flatMap(everyLanguage);
     // One file makes a page for each operation in Runway's API.
     const reference = [

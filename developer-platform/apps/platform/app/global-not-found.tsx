@@ -1,57 +1,39 @@
 import "@repo/shared/styles/fonts.css";
 import "./globals.css";
-import { ROUTES } from "@repo/shared/content/links";
+import { LOCALES, TRANSLATED } from "@repo/shared/content/locales";
 import { THEME_SCRIPT } from "@repo/shared/content/theme-script";
-import { Head } from "@repo/shared/Head";
-import { buttonVariants } from "@repo/shared/ui/button-variants";
-import { SignedOutLinks } from "../src/components/console/account/SignedOutLinks";
-import { PlatformShell } from "../src/components/PlatformShell";
+import { AddressLanguage } from "../src/components/AddressLanguage";
+import { NotFound } from "../src/components/NotFound";
 
-/** Any address with no page. It matches 404.astro in the docs, and like it has
- * no translations. */
+const HTML_LANGS = Object.fromEntries(
+  TRANSLATED.map((lang) => [lang, LOCALES[lang].html]),
+);
+/** Hides the English until the language of the address replaces it. See
+ * globals.css. */
+const LANGUAGE_SCRIPT = `{const lang=${JSON.stringify(HTML_LANGS)}[location.pathname.split("/")[1]];if(lang){document.documentElement.lang=lang;document.documentElement.dataset.waiting=""}}`;
+
+/** Any address with no page. Next.js has one file for all of them. */
 export default function GlobalNotFound() {
   return (
-    // The script in the head may change the theme before React starts.
+    // The scripts in the head may change the theme and language before React
+    // starts.
     <html data-theme="dark" dir="ltr" lang="en" suppressHydrationWarning>
       <head>
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed text of our own
-          dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }}
+          dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + LANGUAGE_SCRIPT }}
         />
       </head>
       <body>
-        <a className="skip-link" href="#main">
-          Skip to content
-        </a>
-        <PlatformShell header={<SignedOutLinks lang="en" />} lang="en">
-          <Head
-            description="There is no page at this address."
-            title="Page not found · Runway Dev concept"
-          />
-          <div className="not-found">
-            <h1>Page not found</h1>
-            <p>
-              There is no page at this address. It may have moved, or the link
-              may have a typo.
-            </p>
-            <div className="not-found-links">
-              <a
-                className={buttonVariants({ variant: "primary", size: "lg" })}
-                data-slot="button"
-                href={ROUTES.quickstart}
-              >
-                Go to the Quickstart
-              </a>
-              <a
-                className={buttonVariants({ size: "lg" })}
-                data-slot="button"
-                href={ROUTES.playground}
-              >
-                Open the playground
-              </a>
-            </div>
-          </div>
-        </PlatformShell>
+        <AddressLanguage
+          views={{
+            en: <NotFound lang="en" />,
+            ja: <NotFound lang="ja" />,
+            ko: <NotFound lang="ko" />,
+            fr: <NotFound lang="fr" />,
+            "pt-br": <NotFound lang="pt-br" />,
+          }}
+        />
       </body>
     </html>
   );
