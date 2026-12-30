@@ -530,6 +530,19 @@ DR1 to DR7, DR9 and DR10 are fixed. DR8 is mostly fixed, see DR21. No page legal
 
 The import, credit, sign-up, restricted and shared pages pass. The Enterprise import warning is clear and starts unticked. The gift page has the claim date, terms, cash wording and sender reward.
 
+### Playground, round 3 (December 30, 2026)
+
+Files: the exports dated 00:41 to 00:42 UTC, and `playground.md` at `6768b99`. Viewed: the terms, report, sharing, gift, credit and run state boards, and the gift, suspended and failed run pages, each at one size. English only. The ID check and import boards were not viewed again.
+
+DR11 to DR27 are fixed. Two points remain.
+
+| ID | Level | Screen | Change |
+| --- | --- | --- | --- |
+| DR28 | Must fix | Share this result | The written rules say a result's text description starts as its prompt, and don't say what the share dialog starts with. If it is filled from the prompt, a hidden prompt becomes public. Rule: the title and description never start as the prompt while "Show my prompt" is off. Start them empty or with a neutral text, and use the same rule for the page metadata and preview image. The drawn sample is fine. |
+| DR29 | Should fix | Not accepted in time, prices change | "Today's prices" can be read as the new prices, because the message appears after they start. Use "Existing keys keep working at the old prices until then." |
+
+**Refused input and refused result.** Keeping the charge for a refused input matches Runway's task failures page. Returning credits for a refused result is a design assumption, and marking it unconfirmed is right. The screen may show the credits as returned, because it reports what happened. Text shown before a run must not promise it.
+
 ## Design review checklist
 
 Reviews of finished designs will check these:
