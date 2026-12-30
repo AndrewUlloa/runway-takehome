@@ -1,4 +1,5 @@
 import { Drawer } from "@base-ui/react/drawer";
+import { localized, useText } from "@repo/shared/content/text";
 import { Button } from "@repo/shared/ui/button";
 import { Sheet } from "@repo/shared/ui/sheet";
 import { Tooltip } from "@repo/shared/ui/tooltip";
@@ -70,6 +71,7 @@ function View({
   onClose: () => void;
   onFollow: (event: MouseEvent, href: string) => void;
 }) {
+  const { t } = useText();
   const { turns, wide } = useAsk();
   const shortcut = useShortcutLabel();
   const icon = { "aria-hidden": true, size: 16, strokeWidth: 1.5 } as const;
@@ -79,7 +81,7 @@ function View({
         {title}
         {turns.length > 0 && (
           <HeaderButton
-            label="New conversation"
+            label={t("New conversation")}
             onClick={(event) => {
               const panel = event.currentTarget.closest("[data-ask-view]");
               startOver();
@@ -95,14 +97,14 @@ function View({
         {inColumn && (
           <HeaderButton
             className="ask-widen"
-            label={wide ? "Make narrower" : "Make wider"}
+            label={wide ? t("Make narrower") : t("Make wider")}
             onClick={toggleWide}
           >
             {wide ? <Minimize2 {...icon} /> : <Maximize2 {...icon} />}
           </HeaderButton>
         )}
         <HeaderButton
-          label="Close"
+          label={t("Close")}
           onClick={onClose}
           shortcut={inColumn ? shortcut : undefined}
         >
@@ -117,7 +119,12 @@ function View({
 
 /** Beside the page from 1200 px, a card over it on tablets, and the whole
  * screen on phones. All three show the same conversation. */
-export function AskPanel({ suggestions }: { suggestions: readonly string[] }) {
+export const AskPanel = localized(function AskPanel({
+  suggestions,
+}: {
+  suggestions: readonly string[];
+}) {
+  const { t } = useText();
   const { column, sheet, opened } = useAsk();
   const phone = useMedia(PHONE);
   const columnInput = useRef<HTMLTextAreaElement>(null);
@@ -175,7 +182,7 @@ export function AskPanel({ suggestions }: { suggestions: readonly string[] }) {
           onClose={closeColumn}
           onFollow={() => undefined}
           suggestions={suggestions}
-          title={<h2 id="ask-title">Ask AI</h2>}
+          title={<h2 id="ask-title">{t("Ask AI")}</h2>}
         />
       </aside>
       <Sheet
@@ -201,11 +208,11 @@ export function AskPanel({ suggestions }: { suggestions: readonly string[] }) {
           suggestions={suggestions}
           title={
             <Drawer.Title ref={sheetTitle} tabIndex={-1}>
-              Ask AI
+              {t("Ask AI")}
             </Drawer.Title>
           }
         />
       </Sheet>
     </>
   );
-}
+});

@@ -110,6 +110,13 @@
   }
 }
 
+/* Translated headers are longer, so tablets show the icon only, like phones. */
+@media (768px <= width < 1024px) {
+  :root:not([lang="en"]) .ask-trigger span {
+    display: none;
+  }
+}
+
 .ask-trigger + .menu-button {
   margin-inline-start: calc(var(--space-8) - var(--space-24));
 }
