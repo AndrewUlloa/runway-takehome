@@ -2,6 +2,7 @@
 // The page around a blog post. It has the docs header, without the sidebar and
 // the rounded panel.
 
+import { artOf } from "@repo/shared/content/art";
 import { ROUTES } from "@repo/shared/content/links";
 import { HIDDEN } from "@repo/shared/content/site";
 import { Lockup } from "@repo/shared/Lockup";
@@ -16,15 +17,26 @@ import "../styles/blog.css";
 interface Props {
   title: string;
   description: string;
+  /** The link image and video in public/og, without "-og-en". imagery/ in the
+   * repository draws them. The build stops when the image is missing. */
+  art: string;
   /** Keeps the post out of search engines, even once the docs are public. */
   draft?: boolean;
 }
 
-const { title, description, draft } = Astro.props;
+const { title, description, art, draft } = Astro.props;
+const card = {
+  title,
+  path: Astro.url.pathname.replace(/(\/|\.html)$/, ""),
+  lang: "en" as const,
+  versions: [],
+  art: artOf(art, `${title}. Blog. Runway Dev`),
+  built: true,
+};
 const SITE_NAV = ["Models", "API reference", "Releases"];
 ---
 
-<Base title={title} description={description}>
+<Base title={draft ? `${title} · Draft` : title} description={description} card={card}>
   <Fragment slot="head">
     {draft && !HIDDEN && <meta name="robots" content="noindex, nofollow">}
   </Fragment>
