@@ -412,7 +412,7 @@ describe("translated pages", () => {
         "console",
         "billing",
       ],
-      "apps/platform/src/components/console/ExampleChooser.tsx": ["console"],
+      "apps/platform/src/components/console/ExampleChooser.tsx": ["shared"],
       "apps/platform/src/components/console/Keys.tsx": [
         "shared",
         "console",
@@ -485,6 +485,11 @@ describe("translated pages", () => {
         "performance",
       ],
       "apps/platform/src/components/console/performance/Charts.tsx": [
+        "shared",
+        "console",
+        "performance",
+      ],
+      "apps/platform/src/components/console/performance/Queue.tsx": [
         "shared",
         "console",
         "performance",

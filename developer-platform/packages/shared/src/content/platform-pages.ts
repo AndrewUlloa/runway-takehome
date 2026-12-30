@@ -69,7 +69,7 @@ ${linked("Next: [add credits], then [create an API key].", ROUTES.credits, ROUTE
   }),
   ...page({
     path: ROUTES.credits,
-    title: "Add credits",
+    title: "Billing",
     summary:
       "Credits pay for API calls. One credit costs $0.01 and the smallest purchase is $10.",
     description: "Add simulated credits with a sample card.",

@@ -1,5 +1,10 @@
 import { useText } from "@repo/shared/content/text";
-import { type KeyboardEvent, type PointerEvent, useId } from "react";
+import {
+  type KeyboardEvent,
+  type PointerEvent,
+  type ReactNode,
+  useId,
+} from "react";
 
 export interface Line {
   name: string;
@@ -26,6 +31,8 @@ interface Props {
   limit?: { value: number; label: string };
   /** Marks the newest point while new requests keep arriving. */
   live: boolean;
+  /** Draws the lines in place of this chart, until a point is being read. */
+  drawing?: ReactNode;
   /** The point being read, or null. */
   read: number | null;
   onRead: (point: number | null) => void;
@@ -66,6 +73,7 @@ export function LineChart({
   speak = format,
   limit,
   live,
+  drawing,
   read,
   onRead,
 }: Props) {
@@ -73,6 +81,8 @@ export function LineChart({
   const id = useId();
   const last = places.length - 1;
   const at = read ?? last;
+  /** Whether this chart draws the lines itself. */
+  const drawn = !drawing || read !== null;
   const isGap = lines.every(({ values }) => values[at] === null);
 
   const pointTo = ({ currentTarget, clientX }: PointerEvent<HTMLElement>) => {
@@ -152,47 +162,51 @@ export function LineChart({
           tabIndex={0}
         >
           <div className="chart-area">
-            <svg
-              aria-hidden
-              height="100%"
-              preserveAspectRatio="none"
-              viewBox="0 0 100 100"
-              width="100%"
-            >
-              {limit && (
-                <path
-                  className="chart-limit"
-                  d={`M0 ${100 - (limit.value / top) * 100}H100`}
-                />
-              )}
-              {/* The first line is drawn last, on top of the others. */}
-              {[...lines].reverse().map(({ name, color, dashed, values }) => (
-                <path
-                  d={pathOf(values, places, top)}
-                  key={name}
-                  stroke={color}
-                  strokeDasharray={dashed ? "5 4" : undefined}
-                />
-              ))}
-            </svg>
-            {lines.map(({ name, color, values }) =>
-              values.map(
-                (value, index) =>
-                  value !== null &&
-                  isAlone(values, index) && (
-                    <span
-                      className="chart-dot"
-                      data-small
-                      key={`${name} ${places[index]}`}
-                      style={{
-                        background: color,
-                        insetInlineStart: `${places[index] * 100}%`,
-                        insetBlockStart: `${100 - (value / top) * 100}%`,
-                      }}
-                    />
-                  ),
-              ),
+            {drawing}
+            {drawn && (
+              <svg
+                aria-hidden
+                height="100%"
+                preserveAspectRatio="none"
+                viewBox="0 0 100 100"
+                width="100%"
+              >
+                {limit && (
+                  <path
+                    className="chart-limit"
+                    d={`M0 ${100 - (limit.value / top) * 100}H100`}
+                  />
+                )}
+                {/* The first line is drawn last, on top of the others. */}
+                {[...lines].reverse().map(({ name, color, dashed, values }) => (
+                  <path
+                    d={pathOf(values, places, top)}
+                    key={name}
+                    stroke={color}
+                    strokeDasharray={dashed ? "5 4" : undefined}
+                  />
+                ))}
+              </svg>
             )}
+            {drawn &&
+              lines.map(({ name, color, values }) =>
+                values.map(
+                  (value, index) =>
+                    value !== null &&
+                    isAlone(values, index) && (
+                      <span
+                        className="chart-dot"
+                        data-small
+                        key={`${name} ${places[index]}`}
+                        style={{
+                          background: color,
+                          insetInlineStart: `${places[index] * 100}%`,
+                          insetBlockStart: `${100 - (value / top) * 100}%`,
+                        }}
+                      />
+                    ),
+                ),
+              )}
             {read !== null && (
               <span
                 className="chart-cursor"
@@ -202,7 +216,9 @@ export function LineChart({
             {lines.map(({ name, color, values }, index) => {
               const shown = [
                 ...(read === null ? [] : [read]),
-                ...(live && index === 0 && read !== last ? [last] : []),
+                ...(live && drawn && index === 0 && read !== last
+                  ? [last]
+                  : []),
               ];
               return shown.map((point) => {
                 const value = values[point];

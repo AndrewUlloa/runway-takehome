@@ -3,7 +3,7 @@
 import { CopyButton } from "@repo/shared/CopyButton";
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
-import { removedLinks } from "@repo/shared/sim/sample-links";
+import { CLAIMED, removedLinks } from "@repo/shared/sim/sample-links";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Dialog } from "@repo/shared/ui/dialog";
@@ -62,7 +62,7 @@ export const Decision = localized(function Decision() {
       page={own}
     />
   ) : (
-    <DecisionPage example={example} key={example} />
+    <DecisionPage example={example} key="example" />
   );
 });
 
@@ -78,13 +78,24 @@ function DecisionPage({
 }) {
   const { t, to } = useText();
   const [open, setOpen] = useState<Open>(null);
-  /** In an example, this lasts until the page is left. */
+  /** In an example, this lasts until another one is chosen. A `key` would build
+   * the picker again, and focus would leave it. */
   const [sent, setSent] = useState(answered);
-  const again = useRequest(true);
+  const [last, setLast] = useState(example);
+  if (last !== example) {
+    setLast(example);
+    setSent(false);
+  }
   const opener = useRef<HTMLElement | null>(null);
   const claimed = example.startsWith("claim");
-  const restored = claimed ? RESTORED_CLAIM : RESTORED;
-  const { id, title } = page ?? restored;
+  const { id, title } =
+    page ??
+    // A page that is back has to open, so it isn't the one in the Shared list.
+    (example === "claim-restored"
+      ? RESTORED_CLAIM
+      : claimed
+        ? CLAIMED
+        : RESTORED);
   const named = { title };
   const heading = () => document.getElementById("list-title");
 
@@ -159,7 +170,7 @@ function DecisionPage({
         : {
             title: t("We removed your shared page"),
             about: t(
-              "“{title}” broke the Usage Policy on real people without consent. A person made this decision. Your result is still in History.",
+              "“{title}” broke the Usage Policy on real people without consent. A person made this decision.",
               named,
             ),
             actions: (
@@ -260,23 +271,12 @@ function DecisionPage({
             more: options,
             facts: caseOf(REPORT),
             actions: (
-              <Button
-                blocked={again.working}
-                onClick={() =>
-                  again.send(() => {
-                    setSent(true);
-                    heading()?.focus();
-                  })
-                }
-                size="lg"
-                variant="secondary"
-              >
-                {again.working
-                  ? t("Sending request")
-                  : again.failed
-                    ? t("Try again")
-                    : t("Ask for another review")}
-              </Button>
+              <AskAgain
+                onSent={() => {
+                  setSent(true);
+                  heading()?.focus();
+                }}
+              />
             ),
           },
     "second-removed": () => ({
@@ -302,8 +302,8 @@ function DecisionPage({
     restored: t("Your appeal: page is back"),
     stays: t("Your appeal: page stays removed"),
     claim: t("Your page: copyright claim"),
-    "claim-restored": t("Your counter-notice: page is back"),
-    "claim-stays": t("Your counter-notice: page stays removed"),
+    "claim-restored": t("Counter-notice: page is back"),
+    "claim-stays": t("Counter-notice: stays removed"),
     "report-removed": t("Your report: page removed"),
     "report-stays": t("Your report: page stays up"),
     "second-removed": t("Second review: page removed"),
@@ -315,17 +315,8 @@ function DecisionPage({
       <div className="grid max-w-[560px] gap-6">
         {view.more && <p className="text-text-secondary">{view.more}</p>}
         {view.facts && <Facts rows={view.facts} />}
-        {example === "report-stays" && (
-          <Outcome
-            failed={
-              again.failed &&
-              t("We couldn't send your request. The page is still up.")
-            }
-            working={again.working && t("Sending request")}
-          />
-        )}
         {view.actions && (
-          <div className="flex flex-wrap gap-2 max-md:*:flex-1">
+          <div className="flex flex-wrap gap-2 *:whitespace-nowrap max-md:*:flex-1">
             {view.actions}
           </div>
         )}
@@ -409,5 +400,34 @@ function DecisionPage({
         />
       </Dialog>
     </ListPage>
+  );
+}
+
+/** Asks for a second review of a report. */
+function AskAgain({ onSent }: { onSent: () => void }) {
+  const { t } = useText();
+  const { send, working, failed } = useRequest();
+  return (
+    <div className="grid gap-3">
+      <Outcome
+        failed={
+          failed && t("We couldn't send your request. The page is still up.")
+        }
+        working={working && t("Sending request")}
+      />
+      <Button
+        blocked={working}
+        className="md:justify-self-start"
+        onClick={() => send(onSent)}
+        size="lg"
+        variant="secondary"
+      >
+        {working
+          ? t("Sending request")
+          : failed
+            ? t("Try again")
+            : t("Ask for another review")}
+      </Button>
+    </div>
   );
 }

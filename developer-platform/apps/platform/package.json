@@ -11,6 +11,7 @@
   },
   "dependencies": {
     "@repo/shared": "workspace:*",
+    "liveline": "0.0.7",
     "lucide-react": "catalog:",
     "next": "16.5.3",
     "react": "catalog:",

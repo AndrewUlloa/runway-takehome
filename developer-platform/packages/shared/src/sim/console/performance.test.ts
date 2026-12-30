@@ -11,6 +11,9 @@ import {
   joinEmpty,
   makingOf,
   performanceExample,
+  QUEUE_MS,
+  queueMinutes,
+  queueOf,
   SPANS,
   slicesOf,
   startOf,
@@ -42,6 +45,38 @@ describe("performance", () => {
     const slices = slicesOf(video, "day", NOW);
     expect(slices).toHaveLength(13);
     expect(slices.some(({ making }) => making === null)).toBe(true);
+  });
+
+  it("follows the queue as requests leave it", () => {
+    const { change, state, projectId } = performanceExample(
+      { account },
+      "queue",
+      NOW,
+    );
+    const at = (now: number) =>
+      queueOf(
+        change(requestsOf(state, projectId, now, 9), now).filter(
+          ({ keyId, model }) =>
+            keyId === "sample-production-web" && model === "gen4.5",
+        ),
+        now,
+      );
+    const { left, waiting } = at(NOW);
+    expect(left.length).toBeGreaterThan(20);
+    expect(waiting).toBeGreaterThan(0);
+    for (const one of left) {
+      expect(one.at).toBeGreaterThan(NOW - QUEUE_MS);
+      expect(one.at).toBeLessThanOrEqual(NOW);
+    }
+    // A minute later, the same requests are still there, with new ones after.
+    const later = at(NOW + 60_000).left;
+    expect(later).toEqual(expect.arrayContaining(left.slice(-10)));
+    expect(later.at(-1)?.at).toBeGreaterThan(NOW);
+    const minutes = queueMinutes(left, NOW);
+    expect(minutes).toHaveLength(10);
+    expect(minutes.reduce((sum, { requests }) => sum + requests, 0)).toBe(
+      left.length,
+    );
   });
 
   it("joins the slices of a quiet night", () => {
