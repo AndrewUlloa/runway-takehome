@@ -582,6 +582,26 @@ describe("translated pages", () => {
         "console",
         "policy",
       ],
+      "apps/platform/src/components/console/webhooks/Deliveries.tsx": [
+        "shared",
+        "console",
+        "webhooks",
+      ],
+      "apps/platform/src/components/console/webhooks/HookForm.tsx": [
+        "shared",
+        "console",
+        "webhooks",
+      ],
+      "apps/platform/src/components/console/webhooks/Webhooks.tsx": [
+        "shared",
+        "console",
+        "webhooks",
+      ],
+      "apps/platform/src/components/console/webhooks/dialogs.tsx": [
+        "shared",
+        "console",
+        "webhooks",
+      ],
       "packages/shared/src/sim/settings.ts": ["shared", "console"],
       "apps/platform/src/components/console/routers/RouterPages.tsx": [
         "shared",
