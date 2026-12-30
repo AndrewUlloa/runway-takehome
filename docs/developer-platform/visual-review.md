@@ -255,10 +255,18 @@ The new Compare states pass: ready, adding Aleph 2.0, choosing a video, running,
 2. The gift box in each Gifts row is 96 × 54 px. It is drawn as a 54 px square.
 3. At 768, the shared comparison centers its pictures above the title. They are drawn at the top.
 
-**Commit dc1b9ed (PR 64).** Those three points are fixed. The share dialog's creating, failed, ready, copy failed and one-result states pass, and so do claimed and returned gifts, Turn all off, and a comparison with a model that didn't finish. The share dialogs and row menus were viewed at 390, 768 and 1440 in both themes. Claimed gifts, Turn all off and the unfinished model were viewed in dark at 390 and 1440. Two points are open:
+**Commit dc1b9ed (PR 64).** Those three points are fixed. The share dialog's creating, failed, ready, copy failed and one-result states pass, and so do claimed and returned gifts, Turn all off, and a comparison with a model that didn't finish. The share dialogs and row menus were viewed at 390, 768 and 1440 in both themes. Claimed gifts, Turn all off and the unfinished model were viewed in dark at 390 and 1440. Two points were found:
 
 1. On phones, the line under the choices in the share dialog scrolls with the form. With three models at 390 × 844, the footer cuts the reason or the error in half. At 320 × 568, the error after a failed try is out of view. The drawings keep that line in the fixed footer, above the buttons.
 2. In the Gifts, Shared and History row menus, the text of the Copy items starts 2 px left of the others, because the gap after the icon is 6 px and not 8 px.
+
+**Commit f279af1 (PR 68).** Both points are fixed. The gift screens match `states-gifts.jpg` in the states the demo has. The ID check and the report screens follow their drawings, in dark and light at 390, 768 and 1440, and the share and report dialogs at 320. No sideways overflow at 390 or wider. Not counted as findings: "Continue the example", the face data policy and gift terms without links, the reason line above Continue, and the extra demo texts. Five small points are open:
+
+1. **ID check, State and Country lists.** 51 states open in the plain menu. It covers the dialog, and the header at 390, and has no search. Expected: the demo's own list with search, which is a sheet on phones.
+2. **Copyright report at 768 and 1440.** The form scrolls, but nothing marks its edges, so content is cut hard. At 1440 × 900 "Type your full name to sign" shows with its field hidden, and the second box is cut in half. Expected: a line or fade where content continues.
+3. **Reports on phones.** "Ask us to remove it", "The page is hidden" and the copyright report show two lines, 16 px apart, under the header. Expected: one.
+4. **Report buttons.** While a report is being sent, Back and Send are both off. The drawing keeps a Close button on. "The page is hidden" has no "Finish later" button, and the drawing does.
+5. **Sample person.** The reporter is Sam Ortiz, who is a member of Northlight in the console. The drawing uses Ana Torres.
 
 Ask AI passes at commit d46006c (PR 23). It was first checked at 390 to 1920 in both themes. Two findings are fixed: long code lines now fade at the edge, and links in answers match the page. The no answer, error, stopped, long conversation and wide panel states pass too.
 
