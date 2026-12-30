@@ -317,7 +317,7 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
   };
 
   return (
-    <div className="grid h-full content-start max-md:min-h-[calc(100dvh-var(--header))] max-md:grid-rows-[auto_1fr_auto] md:max-lg:overflow-y-auto lg:grid-cols-[minmax(0,1fr)_minmax(0,0.93fr)] lg:content-stretch">
+    <div className="grid content-start md:h-full max-md:grid-rows-[auto_1fr_auto] md:max-lg:overflow-y-auto lg:grid-cols-[minmax(0,1fr)_minmax(0,0.93fr)] lg:content-stretch">
       <div className="max-lg:p-(--space-panel-padding) lg:order-last lg:min-h-0">
         <img
           alt={t(STILLS.aquarium.alt)}

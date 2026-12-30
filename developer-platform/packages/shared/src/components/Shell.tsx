@@ -64,6 +64,17 @@ export function Shell({
   const t = translator(lang);
   const sidebar = plain ? undefined : navigation;
   const hasMenu = Boolean(sidebar || menu);
+  /** In the footer, and in the phone menu, which takes the footer's place. */
+  const startOver = (className: string, slot?: string) => (
+    <button
+      className={className}
+      data-slot={slot}
+      data-start-over={home}
+      type="button"
+    >
+      {t("Start the demo over")}
+    </button>
+  );
   return (
     <div
       className="shell"
@@ -109,24 +120,14 @@ export function Shell({
       )}
 
       <div className="surface">
-        <div aria-hidden="true" className="surface-edge" data-edge="top" />
         <main id="main" tabIndex={-1}>
           {children}
         </main>
-        <div aria-hidden="true" className="surface-edge" data-edge="bottom" />
       </div>
 
       {!console && (
         <footer className="site-footer">
-          <button
-            className={cn(buttonVariants(), "font-normal")}
-            data-home={home}
-            data-slot="button"
-            id="start-over"
-            type="button"
-          >
-            {t("Start the demo over")}
-          </button>
+          {startOver(cn(buttonVariants(), "font-normal"), "button")}
           <span className="footer-theme">{themeSwitch}</span>
         </footer>
       )}
@@ -143,6 +144,7 @@ export function Shell({
           <nav aria-label={navLabel} className="menu-list">
             <MenuLinks lang={lang} />
             {menu}
+            {!console && startOver("nav-item md:hidden")}
           </nav>
           <div className="menu-foot">
             {themeSwitch}

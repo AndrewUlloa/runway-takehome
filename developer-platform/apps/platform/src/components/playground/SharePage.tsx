@@ -226,7 +226,7 @@ function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
       </div>
       <div
         className={cn(
-          "flex min-h-0 flex-col border-border-default max-md:flex-1 lg:border-s",
+          "flex min-h-0 flex-col border-border-default max-md:flex-[1_0_auto] lg:border-s",
           results
             ? "md:max-lg:min-h-80 md:max-lg:flex-1"
             : "md:max-lg:flex-none",

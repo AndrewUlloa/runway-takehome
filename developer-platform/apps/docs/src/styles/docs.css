@@ -18,13 +18,7 @@
   grid-template-columns: minmax(0, var(--container-prose)) 240px;
   justify-content: center;
   gap: var(--space-column-gap);
-  padding: var(--page-block) var(--space-gutter);
-}
-
-/* The page has the same padding on all four sides. The rounded edges above and
-   below it already take 16 px. */
-:root {
-  --page-block: calc(var(--space-gutter) - var(--radius-3xl));
+  padding: var(--space-gutter);
 }
 
 /* A page of one column, such as "page not found". */
@@ -482,11 +476,11 @@
 
 .aside {
   position: sticky;
-  inset-block-start: calc(var(--header) + var(--space-24));
+  inset-block-start: var(--space-24);
   align-self: start;
   display: flex;
   flex-direction: column;
-  max-height: calc(100dvh - var(--header) - var(--space-48));
+  max-height: calc(100dvh - var(--header) - var(--foot) - var(--space-48));
 }
 
 .aside h2 {
@@ -584,7 +578,7 @@
   .toc-bar {
     position: sticky;
     z-index: 9;
-    inset-block-start: var(--header);
+    inset-block-start: 0;
     display: flex;
     align-items: start;
     margin: var(--space-8) calc(var(--space-gutter) * -1) 0;
@@ -652,8 +646,8 @@
     display: block;
   }
 
-  /* The "On this page" bar stays under the header, so a section link, or focus
-     moving backward, has to clear both. The page clears the header itself. */
+  /* The "On this page" bar stays at the top, so a section link, or focus
+     moving backward, has to clear it. */
   .article :is(h2, h3, a, button, [tabindex]) {
     scroll-margin-block-start: calc(
       var(--size-touch-target) +

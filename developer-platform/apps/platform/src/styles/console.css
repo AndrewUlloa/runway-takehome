@@ -1,27 +1,16 @@
 /* Sign-up, console and playground pages. The frame itself is in the shared
    shell.css. */
 
-/* Keeps a focused control clear of the bars that stay in place. */
-html {
-  scroll-padding-block-start: calc(var(--size-docs-header) + var(--space-8));
-}
-
+/* The playground's Input, Result and Code bar, and the Run bar, stay in place on
+   phones. This keeps a focused control clear of both. */
 @media (width < 768px) {
-  html {
-    scroll-padding-block-start: calc(
-      var(--size-docs-header-mobile) +
-      var(--space-8)
-    );
-  }
-
-  /* The playground also has its Input, Result and Code bar, and the Run bar. */
-  html:has(.shell[data-workspace]) {
-    scroll-padding-block-start: calc(var(--size-docs-header-mobile) + 72px);
+  .shell[data-workspace] main {
+    scroll-padding-block-start: 72px;
   }
 }
 
 @media (width < 768px) and (height >= 480px) {
-  html:has(.shell[data-workspace]) {
+  .shell[data-workspace] main {
     scroll-padding-block-end: 240px;
   }
 }
@@ -182,22 +171,11 @@ main:has(.auth) {
   font-variant-numeric: tabular-nums;
 }
 
-/* Pages inside the console have no footer, so the surface closes at the gutter
-   and the account sits at the foot of the side navigation. */
-.shell[data-console] {
-  padding-block-end: var(--gutter);
-}
-
-/* The page's own padding starts at the frame, not below its corners. */
-.shell[data-console] main {
-  margin-block: calc(var(--radius-3xl) * -1);
-}
-
+/* The account sits at the foot of the side navigation. */
 @media (width >= 768px) {
   .shell[data-console] .sidebar {
     display: flex;
     flex-direction: column;
-    height: calc(100dvh - var(--header) - var(--gutter));
     padding-block-end: 0;
   }
 }
@@ -490,8 +468,14 @@ main:has(.auth) {
 
 /* Playground: the panes reach the frame, and scroll inside it. */
 .shell[data-workspace] main {
-  height: max(calc(100dvh - var(--header) - var(--gutter)), 640px);
-  margin-block: calc(var(--radius-3xl) * -1);
+  display: grid;
+  grid-template-rows: max(100%, 640px);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The panes keep the first row, which has the height. */
+.shell[data-workspace] main > noscript {
+  grid-row: 2;
 }
 
 /* Translated tabs and the credits fit side by side. */
@@ -547,8 +531,9 @@ main:has(.auth) {
 
 /* The project name takes the brand's place on phones, as in the design. */
 @media (width < 768px) {
+  /* One pane at a time, as long as what is in it. */
   .shell[data-workspace] main {
-    height: auto;
+    grid-template-rows: minmax(100%, auto);
   }
 
   .shell[data-rail]:has(.project) .brand {
@@ -572,11 +557,6 @@ main:has(.auth) {
 
   .empty-actions {
     flex-direction: column;
-  }
-
-  /* The page's own padding starts at the frame, not below its corners. */
-  main:has(.auth) {
-    margin-block-start: calc(var(--radius-3xl) * -1);
   }
 
   .auth {

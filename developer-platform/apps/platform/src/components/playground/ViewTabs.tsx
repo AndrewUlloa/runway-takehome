@@ -16,7 +16,7 @@ export function ViewTabs<View extends string>({
 }: Props<View>) {
   const { t } = useText();
   return (
-    <fieldset className="sticky top-(--header) z-9 flex border-b border-border-default bg-bg-primary md:hidden">
+    <fieldset className="sticky top-0 z-9 flex border-b border-border-default bg-bg-primary md:hidden">
       <legend className="visually-hidden">{t("View")}</legend>
       {views.map(({ id, label }) => (
         <button

@@ -223,7 +223,9 @@ function Workspace({
     show(to(ROUTES.playground), `run=${next.id}`);
     // Phones scroll the whole page, so Result would open part of the way down.
     if (matchMedia("(width < 768px)").matches)
-      requestAnimationFrame(() => scrollTo(0, 0));
+      requestAnimationFrame(() =>
+        document.getElementById("main")?.scrollTo(0, 0),
+      );
   };
 
   const submit = () => {
@@ -528,7 +530,7 @@ function Workspace({
   };
 
   return (
-    <div className="flex h-full flex-col max-md:min-h-[calc(100dvh-var(--header))] md:grid md:grid-cols-[minmax(270px,342px)_minmax(0,1fr)] xl:grid-rows-[minmax(0,1fr)_minmax(0,300px)]">
+    <div className="flex flex-col md:grid md:h-full md:grid-cols-[minmax(270px,342px)_minmax(0,1fr)] xl:grid-rows-[minmax(0,1fr)_minmax(0,300px)]">
       <ViewTabs onChange={setView} view={view} views={VIEWS} />
       <h1 className="visually-hidden">{t("Playground")}</h1>
       <p className="visually-hidden" role="status">
@@ -538,7 +540,7 @@ function Workspace({
       <section
         aria-label={t("Input")}
         className={cn(
-          "flex min-h-0 flex-col max-md:flex-1 md:border-e md:border-border-default xl:row-span-2",
+          "flex min-h-0 flex-col max-md:flex-[1_0_auto] md:border-e md:border-border-default xl:row-span-2",
           view !== "input" && "max-md:hidden",
         )}
       >
@@ -569,7 +571,7 @@ function Workspace({
         <section
           aria-label={t("Result")}
           className={cn(
-            "flex min-h-0 flex-col max-md:flex-1",
+            "flex min-h-0 flex-col max-md:flex-[1_0_auto]",
             view !== "result" && "max-md:hidden",
           )}
         >
@@ -623,7 +625,7 @@ function Workspace({
         <section
           aria-label={t("Code")}
           className={cn(
-            "min-h-0 border-border-default max-md:flex-1 md:border-t",
+            "min-h-0 border-border-default max-md:flex-[1_0_auto] md:border-t",
             view !== "code" && "max-md:hidden",
           )}
         >

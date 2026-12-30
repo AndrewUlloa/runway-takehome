@@ -47,7 +47,7 @@ export function ListPage({
   children: ReactNode;
 }) {
   return (
-    <div className="flex min-h-full flex-col gap-6 overflow-y-auto p-(--space-gutter) max-md:min-h-[calc(100dvh-var(--header))] max-md:gap-4 md:h-full md:min-h-0">
+    <div className="flex min-h-full flex-col gap-6 overflow-y-auto p-(--space-gutter) max-md:gap-4 md:h-full md:min-h-0">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="grid min-w-0 flex-1 basis-60 gap-1">
           <h1 className={HEADING} id="list-title" tabIndex={-1}>

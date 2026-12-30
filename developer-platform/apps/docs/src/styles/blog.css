@@ -1,5 +1,30 @@
 /* A blog post. Its measures come from the Paper file "Runway Dev · Blog post". */
 @layer components {
+  /* A post has no panel, so the whole page scrolls under the header. */
+  .shell.post-shell {
+    grid-template-rows: auto 1fr auto;
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  .post-shell > .site-footer {
+    padding-block: var(--space-12);
+  }
+
+  html:has(.post-shell) {
+    scroll-padding-block-start: calc(var(--size-docs-header) + var(--space-24));
+  }
+
+  @media (width < 768px) {
+    html:has(.post-shell) {
+      scroll-padding-block-start: calc(
+        var(--size-docs-header-mobile) +
+        var(--space-24)
+      );
+    }
+  }
+
   .post-shell > main {
     grid-column: 1 / -1;
     min-width: 0;

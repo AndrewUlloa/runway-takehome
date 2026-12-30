@@ -52,7 +52,6 @@ export function openInPlace(
   event.preventDefault();
   setQuery(changes, true);
   document.getElementById("main")?.scrollTo(0, 0);
-  window.scrollTo(0, 0);
 }
 
 /** Undefined means all environments. */
