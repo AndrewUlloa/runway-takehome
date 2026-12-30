@@ -3251,11 +3251,29 @@
       "fr": "Vous avez arrêté cette réponse.",
       "pt-br": "Você parou esta resposta."
     },
-    "From the Quickstart": {
-      "ja": "クイックスタートの該当箇所",
-      "ko": "빠른 시작의 관련 섹션",
-      "fr": "Dans le guide de démarrage",
-      "pt-br": "No guia rápido"
+    "From the docs": {
+      "ja": "ドキュメントの該当箇所",
+      "ko": "문서의 관련 섹션",
+      "fr": "Dans la documentation",
+      "pt-br": "Na documentação"
+    },
+    "What does a 429 error mean?": {
+      "ja": "429エラーは何を意味しますか？",
+      "ko": "429 오류는 무슨 뜻인가요?",
+      "fr": "Que signifie une erreur 429 ?",
+      "pt-br": "O que significa um erro 429?"
+    },
+    "You sent too many requests, or reached your daily limit.": {
+      "ja": "リクエストを送りすぎたか、1日の上限に達しました。",
+      "ko": "요청을 너무 많이 보냈거나 일일 한도에 도달했습니다.",
+      "fr": "Vous avez envoyé trop de requêtes ou atteint votre limite quotidienne.",
+      "pt-br": "Você enviou requisições demais ou atingiu seu limite diário."
+    },
+    "The SDKs retry a `429` a few times on their own. If it keeps coming back, hold the work and try again later.": {
+      "ja": "SDKは`429`を自動で数回再試行します。それでも続く場合は、処理を止めて後でもう一度お試しください。",
+      "ko": "SDK는 `429`를 자동으로 몇 번 재시도합니다. 계속 발생하면 작업을 멈췄다가 나중에 다시 시도하세요.",
+      "fr": "Les SDK réessaient automatiquement plusieurs fois après une erreur `429`. Si elle persiste, suspendez l’envoi et réessayez plus tard.",
+      "pt-br": "Os SDKs tentam de novo automaticamente algumas vezes após um `429`. Se ele continuar, pause o envio e tente mais tarde."
     },
     "Copy answer": {
       "ja": "回答をコピー",

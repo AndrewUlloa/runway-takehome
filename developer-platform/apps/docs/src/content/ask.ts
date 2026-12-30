@@ -9,6 +9,7 @@ import { codeFor, LANGUAGES, type Language } from "@repo/shared/sim/code";
 import { QUICKSTART } from "@repo/shared/sim/presets";
 import type { Answer, Block } from "./ask-match";
 import { MATCH } from "./ask-words";
+import { findContent } from "./content";
 import { ADD_CREDITS, quickstart, THROTTLED } from "./quickstart";
 
 const code = (value: string, title: string): Block => ({
@@ -66,6 +67,20 @@ export function answers(lang: Lang): readonly Answer[] {
   const START = section("before-you-start");
   const DETAILS = section("request-details");
   const FAILS = section("if-it-fails");
+  /** A guide without a translation yet opens in English, under its own name. */
+  const guide = (path: string, id: string) => {
+    const translated = findContent(path, lang);
+    const found = translated ?? findContent(path);
+    const heading = findContent(path)?.headings.findIndex(
+      (item) => item.id === id,
+    );
+    const target = heading === undefined ? null : found?.headings[heading];
+    if (!(found && target)) throw new Error(`${path} has no section "${id}"`);
+    return {
+      label: found.title,
+      href: `${translated ? at(path) : path}#${target.id}`,
+    };
+  };
   const failure = (id: string) => ({
     ...FAILS,
     href: `${at(ROUTES.quickstart)}#error-${id}`,
@@ -181,6 +196,22 @@ export function answers(lang: Lang): readonly Answer[] {
         text("[Add credits], then send the request again.", ROUTES.credits),
       ],
       sources: [failure("credits")],
+    },
+    // A 429 turns the request away. A throttled task is kept and starts later.
+    {
+      id: "too-many",
+      question: t("What does a 429 error mean?"),
+      match: words["too-many"],
+      blocks: [
+        text("You sent too many requests, or reached your daily limit."),
+        text(
+          "The SDKs retry a `429` a few times on their own. If it keeps coming back, hold the work and try again later.",
+        ),
+      ],
+      sources: [
+        guide("/guides/limits", "too-many-in-a-day"),
+        guide("/errors/errors", "every-code"),
+      ],
     },
     {
       id: "throttled",
