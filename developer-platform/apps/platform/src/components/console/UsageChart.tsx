@@ -24,12 +24,14 @@ export function axisTop(largest: number) {
 }
 
 interface Props {
-  usage: Usage;
+  usage: Pick<Usage, "days" | "credits">;
   series: readonly Series[];
   /** The dates in words, such as "last 30 days". */
   dates: string;
   legend?: boolean;
   size?: "home" | "usage";
+  /** Names each day under its bar, where there are few. */
+  everyDay?: boolean;
 }
 
 /** Credits by day, stacked. The bars are one image to a screen reader, and the
@@ -40,8 +42,9 @@ export function UsageChart({
   dates,
   legend = true,
   size = "usage",
+  everyDay,
 }: Props) {
-  const { t, number, credits, shortDay } = useText();
+  const { t, lang, textLang, number, credits, shortDay } = useText();
   const { days } = usage;
   const top = axisTop(Math.max(...days.map((day) => day.credits)));
   const busiest = days.reduce((best, day) =>
@@ -51,7 +54,7 @@ export function UsageChart({
   const labels =
     days.length < 3 ? days : [days[0], days[middle], days[days.length - 1]];
   return (
-    <div className="chart" data-size={size}>
+    <div className="chart" data-every={everyDay || undefined} data-size={size}>
       {legend && (
         <ul className="chart-legend">
           {series.map(({ id, name, color }) => (
@@ -91,9 +94,18 @@ export function UsageChart({
         </div>
       </div>
       <div aria-hidden className="chart-dates">
-        {labels.map(({ date }) => (
-          <span key={date}>{shortDay(date)}</span>
-        ))}
+        {everyDay
+          ? days.map(({ date }) => (
+              <span key={date}>
+                <span className="max-md:hidden">
+                  {new Date(date).toLocaleDateString(textLang ?? lang, {
+                    weekday: "short",
+                  })}{" "}
+                </span>
+                {new Date(date).getDate()}
+              </span>
+            ))
+          : labels.map(({ date }) => <span key={date}>{shortDay(date)}</span>)}
       </div>
     </div>
   );
