@@ -276,11 +276,9 @@ button.project > svg {
   letter-spacing: var(--tracking-heading);
 }
 
-@media (width >= 768px) {
-  .stat[data-large] .stat-value {
-    font-size: 36px;
-    line-height: 44px;
-  }
+.stat[data-large] .stat-value {
+  font-size: 36px;
+  line-height: 44px;
 }
 
 .report-head {
@@ -1312,7 +1310,7 @@ button.project > svg {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--color-action-primary);
+  background: var(--color-chart-1);
 }
 
 .meter[data-tone="warning"] > div > span {
@@ -1791,8 +1789,8 @@ button.project > svg {
   max-width: none;
 }
 
-.auth button.text-link {
-  color: var(--color-text-accent);
+.auth .text-link {
+  color: var(--color-text-primary);
   text-decoration-line: underline;
   text-underline-offset: 0.2em;
 }
@@ -1828,7 +1826,7 @@ button.project > svg {
   display: block;
   height: 100%;
   border-radius: inherit;
-  background: var(--color-action-primary);
+  background: var(--color-chart-1);
 }
 
 @media (forced-colors: active) {
@@ -1897,14 +1895,6 @@ button.project > svg {
 .billing-balance {
   display: grid;
   gap: var(--space-24);
-}
-
-/* The bar ends level with the rows beside it. */
-@media (width >= 1024px) {
-  .billing-balance {
-    align-self: stretch;
-    align-content: space-between;
-  }
 }
 
 .billing-settings > li {
@@ -3059,8 +3049,18 @@ button.project > svg {
   .key-section .key-actions > [data-slot="button"] {
     flex: 1 0 100%;
   }
+}
 
-  .notice .notice-actions[data-main-first] {
-    flex-direction: column;
+/* Tablets put the buttons under the text, with the main one first. */
+@media (768px <= width < 1024px) {
+  .notice:has(> .notice-actions[data-under]) {
+    flex-wrap: wrap;
+  }
+
+  .notice > .notice-actions[data-under] {
+    flex: 1 0 100%;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    padding-inline-start: var(--space-24);
   }
 }

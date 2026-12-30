@@ -9,10 +9,10 @@ import { Button } from "@repo/shared/ui/button";
 import { Hint, Input } from "@repo/shared/ui/field";
 import { useEffect, useRef, useState } from "react";
 import { PolicyText } from "../terms";
+import { SamplePassword } from "./account/sample";
 
 const SAMPLE = {
   email: SAMPLE_EMAIL,
-  password: "sample-password",
   code: "4826 1903",
 };
 
@@ -91,17 +91,11 @@ export const SignUp = localized(function SignUp() {
             type="email"
             value={SAMPLE.email}
           />
-          <Input
-            data-1p-ignore
-            data-lpignore="true"
+          <SamplePassword
             hint={t(
               "Sample details, filled in for you. You can't type your own in this demo.",
             )}
-            id="password"
             label={t("Password")}
-            readOnly
-            type="password"
-            value={SAMPLE.password}
           />
         </div>
         <Button size="lg" type="submit" variant="primary">

@@ -419,9 +419,7 @@ export function KeyPage({
         <DisableDialog
           {...dialog}
           key={opened.visit}
-          lastUsedAt={
-            opened.kind === "disable" ? lastUsedAt : activity.old.lastUsedAt
-          }
+          activity={activity}
           now={now}
           old={opened.kind === "disable-old"}
           onDone={() =>
