@@ -5410,24 +5410,84 @@
       "fr": "Résultat",
       "pt-br": "Resultado"
     },
-    "Creating link": {},
-    "Ask for another role": {},
-    "Purchased credits": {},
-    "Members": {},
-    "Canceling…": {},
-    "Your answer wasn't sent": {},
-    "You can ask again at any time.": {},
-    "Your request wasn't sent": {},
-    "Withdraw your request?": {},
+    "Creating link": {
+      "ja": "リンクを作成しています",
+      "ko": "링크를 만드는 중",
+      "fr": "Création du lien",
+      "pt-br": "Criando link"
+    },
+    "Ask for another role": {
+      "ja": "別のロールを依頼",
+      "ko": "다른 역할 요청",
+      "fr": "Demander un autre rôle",
+      "pt-br": "Pedir outra função"
+    },
+    "Purchased credits": {
+      "ja": "購入済みクレジット",
+      "ko": "구매한 크레딧",
+      "fr": "Crédits achetés",
+      "pt-br": "Créditos comprados"
+    },
+    "Members": {
+      "ja": "メンバー",
+      "ko": "멤버",
+      "fr": "Membres",
+      "pt-br": "Membros"
+    },
+    "Canceling…": {
+      "ja": "取り消しています…",
+      "ko": "취소하는 중…",
+      "fr": "Annulation…",
+      "pt-br": "Cancelando…"
+    },
+    "Your answer wasn't sent": {
+      "ja": "回答は送信されませんでした",
+      "ko": "답변을 보내지 못했습니다",
+      "fr": "Votre réponse n’a pas été envoyée",
+      "pt-br": "Sua resposta não foi enviada"
+    },
+    "You can ask again at any time.": {
+      "ja": "いつでもあらためて依頼できます。",
+      "ko": "언제든지 다시 요청할 수 있습니다.",
+      "fr": "Vous pourrez refaire une demande à tout moment.",
+      "pt-br": "Você pode pedir de novo quando quiser."
+    },
+    "Your request wasn't sent": {
+      "ja": "依頼を送れませんでした",
+      "ko": "요청을 보내지 못했습니다",
+      "fr": "Votre demande n’a pas été envoyée",
+      "pt-br": "Seu pedido não foi enviado"
+    },
+    "Withdraw your request?": {
+      "ja": "依頼を取り下げますか？",
+      "ko": "요청을 취소할까요?",
+      "fr": "Retirer votre demande ?",
+      "pt-br": "Retirar seu pedido?"
+    },
     "Expiry": {
       "ja": "有効期限",
       "ko": "만료",
       "fr": "Expiration",
       "pt-br": "Expiração"
     },
-    "Use another model": {},
-    "Someone needs to accept the terms": {},
-    "Nobody has accepted Runway's Terms of Use yet, so requests don't run. Only an owner or admin can.": {},
+    "Use another model": {
+      "ja": "別のモデルを使う",
+      "ko": "다른 모델 쓰기",
+      "fr": "Utiliser un autre modèle",
+      "pt-br": "Usar outro modelo"
+    },
+    "Someone needs to accept the terms": {
+      "ja": "誰かが規約に同意する必要があります",
+      "ko": "누군가 약관에 동의해야 합니다",
+      "fr": "Quelqu’un doit accepter les conditions",
+      "pt-br": "Alguém precisa aceitar os termos"
+    },
+    "Nobody has accepted Runway's Terms of Use yet, so requests don't run. Only an owner or admin can.": {
+      "ja": "Runwayの利用規約にまだ誰も同意していないため、リクエストは実行されません。同意できるのは、オーナーか管理者だけです。",
+      "ko": "아직 아무도 Runway 이용 약관에 동의하지 않아 요청이 실행되지 않습니다. 소유자나 관리자만 동의할 수 있습니다.",
+      "fr": "Personne n’a encore accepté les Conditions d’utilisation de Runway, donc les requêtes ne s’exécutent pas. Seul un propriétaire ou un administrateur peut le faire.",
+      "pt-br": "Ninguém aceitou os Termos de Uso da Runway ainda, então as requisições não rodam. Só um proprietário ou administrador pode aceitar."
+    },
     "Ask an admin": {}
   },
   "nav": {
@@ -7351,12 +7411,6 @@
       "ko": "담당자",
       "fr": "Appartient à",
       "pt-br": "Pertence a"
-    },
-    "Ask for another role": {
-      "ja": "別のロールを依頼",
-      "ko": "다른 역할 요청",
-      "fr": "Demander un autre rôle",
-      "pt-br": "Pedir outra função"
     }
   },
   "playground": {
@@ -8865,12 +8919,6 @@
       "fr": "Se déconnecter",
       "pt-br": "Sair"
     },
-    "Add": {
-      "ja": "追加",
-      "ko": "추가",
-      "fr": "Ajouter",
-      "pt-br": "Adicionar"
-    },
     "Credits left": {
       "ja": "残りのクレジット",
       "ko": "남은 크레딧",
@@ -8900,12 +8948,6 @@
       "ko": "요청은 계속 작동합니다.",
       "fr": "Les requêtes fonctionnent toujours.",
       "pt-br": "As requisições ainda funcionam."
-    },
-    "Save changes": {
-      "ja": "変更を保存",
-      "ko": "변경 사항 저장",
-      "fr": "Enregistrer les modifications",
-      "pt-br": "Salvar mudanças"
     },
     "What happened": {
       "ja": "状況の説明",
@@ -9183,12 +9225,6 @@
       "fr": "Ce qui est conservé",
       "pt-br": "O que fica registrado"
     },
-    "Purchased credits": {
-      "ja": "購入済みクレジット",
-      "ko": "구매한 크레딧",
-      "fr": "Crédits achetés",
-      "pt-br": "Créditos comprados"
-    },
     "Credits from gifts": {
       "ja": "ギフトのクレジット",
       "ko": "선물받은 크레딧",
@@ -9272,12 +9308,6 @@
       "ko": "켤 때까지 꺼져 있습니다",
       "fr": "Reste désactivé jusqu’à ce que vous l’activiez",
       "pt-br": "Continua desativada até você ativá-la"
-    },
-    "Members": {
-      "ja": "メンバー",
-      "ko": "멤버",
-      "fr": "Membres",
-      "pt-br": "Membros"
     },
     "{count} gift you sent": {
       "ja": "送ったギフト{count}件",
@@ -9369,12 +9399,6 @@
       "fr": "Aucune requête pour l’instant",
       "pt-br": "Nenhuma requisição ainda"
     },
-    "Open Requests": {
-      "ja": "リクエストを開く",
-      "ko": "요청 열기",
-      "fr": "Ouvrir Requêtes",
-      "pt-br": "Abrir Requisições"
-    },
     "Requests are waiting": {
       "ja": "リクエストが待機中",
       "ko": "요청이 기다리는 중",
@@ -9454,9 +9478,24 @@
       "fr": "Langue",
       "pt-br": "Idioma"
     },
-    "A cap is the most credits this key can use in a calendar month.": {},
-    "A cap is the most credits this project can use in a calendar month.": {},
-    "Cap reached": {},
+    "A cap is the most credits this key can use in a calendar month.": {
+      "ja": "上限とは、このキーが暦月に使えるクレジットの最大数です。",
+      "ko": "한도는 이 키가 한 달(1일부터 말일까지)에 쓸 수 있는 최대 크레딧입니다.",
+      "fr": "Un plafond est le nombre maximal de crédits que cette clé peut utiliser par mois calendaire.",
+      "pt-br": "O limite é o máximo de créditos que esta chave pode usar em um mês do calendário."
+    },
+    "A cap is the most credits this project can use in a calendar month.": {
+      "ja": "上限とは、このプロジェクトが暦月に使えるクレジットの最大数です。",
+      "ko": "한도는 이 프로젝트가 한 달(1일부터 말일까지)에 쓸 수 있는 최대 크레딧입니다.",
+      "fr": "Un plafond est le nombre maximal de crédits que ce projet peut utiliser par mois calendaire.",
+      "pt-br": "O limite é o máximo de créditos que este projeto pode usar em um mês do calendário."
+    },
+    "Cap reached": {
+      "ja": "上限に到達",
+      "ko": "한도 도달",
+      "fr": "Plafond atteint",
+      "pt-br": "Limite atingido"
+    },
     "Cap removed": {
       "ja": "上限をなくしました",
       "ko": "한도가 제거되었습니다",
@@ -9469,43 +9508,108 @@
       "fr": "Plafond enregistré",
       "pt-br": "Limite salvo"
     },
-    "Change cap": {},
-    "Change the cap for {name}": {},
-    "Credits a month": {},
-    "It used {count} in {month}.": {},
+    "Change cap": {
+      "ja": "上限を変更",
+      "ko": "한도 변경",
+      "fr": "Modifier le plafond",
+      "pt-br": "Mudar limite"
+    },
+    "Change the cap for {name}": {
+      "ja": "{name}の上限を変更",
+      "ko": "{name}의 한도 변경",
+      "fr": "Modifier le plafond de {name}",
+      "pt-br": "Mudar o limite de {name}"
+    },
+    "Credits a month": {
+      "ja": "1か月のクレジット",
+      "ko": "월 크레딧",
+      "fr": "Crédits par mois",
+      "pt-br": "Créditos por mês"
+    },
+    "It used {count} in {month}.": {
+      "ja": "{month}に{count}を使いました。",
+      "ko": "{month}에 {count}을 썼습니다.",
+      "fr": "Consommation en {month} : {count}.",
+      "pt-br": "Usou {count} em {month}."
+    },
     "Its last request was {time}.": {
       "ja": "最後のリクエストは{time}です。",
       "ko": "마지막 요청은 {time}입니다.",
       "fr": "Sa dernière requête a eu lieu {time}.",
       "pt-br": "A última requisição dela foi {time}."
     },
-    "Last hour": {},
+    "Last hour": {
+      "ja": "過去1時間",
+      "ko": "지난 1시간",
+      "fr": "Dernière heure",
+      "pt-br": "Última hora"
+    },
     "Monthly cap": {
       "ja": "月間上限",
       "ko": "월 한도",
       "fr": "Plafond mensuel",
       "pt-br": "Limite mensal"
     },
-    "Set a cap for {name}": {},
-    "Set cap": {},
+    "Set a cap for {name}": {
+      "ja": "{name}の上限を設定",
+      "ko": "{name}의 한도 설정",
+      "fr": "Fixer un plafond pour {name}",
+      "pt-br": "Definir um limite para {name}"
+    },
+    "Set cap": {
+      "ja": "上限を設定",
+      "ko": "한도 설정",
+      "fr": "Fixer un plafond",
+      "pt-br": "Definir limite"
+    },
     "Tasks already running will finish.": {
       "ja": "実行中のタスクは最後まで完了します。",
       "ko": "이미 실행 중인 작업은 끝까지 완료됩니다.",
       "fr": "Les tâches déjà en cours se termineront.",
       "pt-br": "Tarefas já em execução vão terminar."
     },
-    "This key can now use any of your credits.": {},
+    "This key can now use any of your credits.": {
+      "ja": "このキーは、すべてのクレジットを使えるようになりました。",
+      "ko": "이제 이 키로 모든 크레딧을 쓸 수 있습니다.",
+      "fr": "Cette clé peut maintenant utiliser tous vos crédits.",
+      "pt-br": "Esta chave agora pode usar todos os seus créditos."
+    },
     "Used in {month}": {
       "ja": "{month}の使用量",
       "ko": "{month} 사용량",
       "fr": "Utilisation en {month}",
       "pt-br": "Uso em {month}"
     },
-    "With {cap}, requests work again right away.": {},
-    "Without a cap, this key can use all your credits.": {},
-    "Without a cap, this project can use all your credits.": {},
-    "{name} has used {share} of its cap": {},
-    "{name} reached its cap": {},
+    "With {cap}, requests work again right away.": {
+      "ja": "{cap}にすると、リクエストがすぐに再び使えます。",
+      "ko": "{cap}(으)로 정하면 요청이 바로 다시 작동합니다.",
+      "fr": "Avec {cap}, les requêtes fonctionnent à nouveau aussitôt.",
+      "pt-br": "Com {cap}, as requisições voltam a funcionar na hora."
+    },
+    "Without a cap, this key can use all your credits.": {
+      "ja": "上限がない場合、このキーはすべてのクレジットを使えます。",
+      "ko": "한도가 없으면 이 키로 모든 크레딧을 쓸 수 있습니다.",
+      "fr": "Sans plafond, cette clé peut utiliser tous vos crédits.",
+      "pt-br": "Sem um limite, esta chave pode usar todos os seus créditos."
+    },
+    "Without a cap, this project can use all your credits.": {
+      "ja": "上限がない場合、このプロジェクトはすべてのクレジットを使えます。",
+      "ko": "한도가 없으면 이 프로젝트에서 모든 크레딧을 쓸 수 있습니다.",
+      "fr": "Sans plafond, ce projet peut utiliser tous vos crédits.",
+      "pt-br": "Sem um limite, este projeto pode usar todos os seus créditos."
+    },
+    "{name} has used {share} of its cap": {
+      "ja": "{name}は上限の{share}を使いました",
+      "ko": "{name}이(가) 한도의 {share}를 썼습니다",
+      "fr": "{name} a utilisé {share} de son plafond",
+      "pt-br": "{name} usou {share} do limite"
+    },
+    "{name} reached its cap": {
+      "ja": "{name}が上限に達しました",
+      "ko": "{name}이(가) 한도에 도달했습니다",
+      "fr": "{name} a atteint son plafond",
+      "pt-br": "{name} atingiu o limite"
+    },
     "Come back with the same address": {},
     "{count} public link": {},
     "{count} public links": {}
@@ -13145,12 +13249,6 @@
       "ko": "링크를 만들려면 권리 확인란을 선택하세요.",
       "fr": "Cochez la case sur les droits pour créer le lien.",
       "pt-br": "Marque a caixa sobre direitos para criar o link."
-    },
-    "Creating link": {
-      "ja": "リンクを作成しています",
-      "ko": "링크를 만드는 중",
-      "fr": "Création du lien",
-      "pt-br": "Criando link"
     },
     "If you cancel now, we don't make the page public.": {
       "ja": "今キャンセルすると、ページは公開されません。",
@@ -17545,12 +17643,6 @@
     }
   },
   "status": {
-    "Canceling…": {
-      "ja": "取り消しています…",
-      "ko": "취소하는 중…",
-      "fr": "Annulation…",
-      "pt-br": "Cancelando…"
-    },
     "Cancel tasks": {
       "ja": "タスクを取り消す",
       "ko": "작업 취소",
@@ -19547,12 +19639,6 @@
       "fr": "Nous avons examiné votre recours contre la restriction du {date} et confirmé que des requêtes de {organization} ont enfreint la Politique d’utilisation sur les contenus susceptibles de porter atteinte aux droits d’autrui.",
       "pt-br": "Analisamos seu recurso contra a restrição de {date} e confirmamos que requisições de {organization} violaram a Política de Uso sobre conteúdo que pode violar os direitos de outras pessoas."
     },
-    "Use another model": {
-      "ja": "別のモデルを使う",
-      "ko": "다른 모델 쓰기",
-      "fr": "Utiliser un autre modèle",
-      "pt-br": "Usar outro modelo"
-    },
     "Your other models work with the same keys.": {
       "ja": "ほかのモデルは同じキーで使えます。",
       "ko": "다른 모델은 같은 키로 작동합니다.",
@@ -19792,12 +19878,6 @@
       "ko": "결정이 나면 {email} 주소로 이메일을 보내 드립니다.",
       "fr": "Nous écrirons à {email} dès qu’une décision sera prise.",
       "pt-br": "Enviaremos um e-mail para {email} quando houver uma decisão."
-    },
-    "Your answer wasn't sent": {
-      "ja": "回答は送信されませんでした",
-      "ko": "답변을 보내지 못했습니다",
-      "fr": "Votre réponse n’a pas été envoyée",
-      "pt-br": "Sua resposta não foi enviada"
     },
     "How does your app check what people submit before it calls the API?": {
       "ja": "アプリでは、APIを呼び出す前に、利用者が送った内容をどのように確認していますか？",
@@ -20577,12 +20657,6 @@
       "fr": "Donner le rôle d’administrateur à {name}",
       "pt-br": "Tornar {name} administrador"
     },
-    "Save changes": {
-      "ja": "変更を保存",
-      "ko": "변경 사항 저장",
-      "fr": "Enregistrer les modifications",
-      "pt-br": "Salvar mudanças"
-    },
     "{name} can still do what they could before.": {
       "ja": "{name}さんができることは、以前と変わりません。",
       "ko": "{name} 님은 이전에 하던 일을 그대로 할 수 있습니다.",
@@ -20840,12 +20914,6 @@
       "ko": "멤버를 불러오는 중",
       "fr": "Chargement des membres",
       "pt-br": "Carregando membros"
-    },
-    "Members": {
-      "ja": "メンバー",
-      "ko": "멤버",
-      "fr": "Membres",
-      "pt-br": "Membros"
     },
     "We couldn't load your members": {
       "ja": "メンバーを読み込めませんでした",
@@ -21489,12 +21557,6 @@
       "fr": "Refuser la demande",
       "pt-br": "Recusar pedido"
     },
-    "Your answer wasn't sent": {
-      "ja": "回答は送信されませんでした",
-      "ko": "답변을 보내지 못했습니다",
-      "fr": "Votre réponse n’a pas été envoyée",
-      "pt-br": "Sua resposta não foi enviada"
-    },
     "Say what they can do instead.": {
       "ja": "代わりにできることを伝えましょう。",
       "ko": "대신 할 수 있는 일을 알려 주세요.",
@@ -21759,12 +21821,6 @@
       "fr": "Votre demande a été retirée",
       "pt-br": "Seu pedido foi retirado"
     },
-    "You can ask again at any time.": {
-      "ja": "いつでもあらためて依頼できます。",
-      "ko": "언제든지 다시 요청할 수 있습니다.",
-      "fr": "Vous pourrez refaire une demande à tout moment.",
-      "pt-br": "Você pode pedir de novo quando quiser."
-    },
     "We'll tell you too": {
       "ja": "あなたにもお知らせします",
       "ko": "나에게도 알려 드립니다",
@@ -22005,12 +22061,6 @@
       "fr": "Les crédits se vendent par centaines, par exemple {count}.",
       "pt-br": "Os créditos são vendidos em centenas, como {count}."
     },
-    "Your request wasn't sent": {
-      "ja": "依頼を送れませんでした",
-      "ko": "요청을 보내지 못했습니다",
-      "fr": "Votre demande n’a pas été envoyée",
-      "pt-br": "Seu pedido não foi enviado"
-    },
     "Everything you wrote is still here.": {
       "ja": "入力した内容はすべて残っています。",
       "ko": "작성한 내용은 모두 그대로 있습니다.",
@@ -22071,12 +22121,6 @@
       "fr": "« Me prévenir aussi » vous envoie la réponse, et montre que vous avez aussi besoin des crédits.",
       "pt-br": "“Avisar a mim também” envia a resposta a você e mostra que você também precisa dos créditos."
     },
-    "Ask for another role": {
-      "ja": "別のロールを依頼",
-      "ko": "다른 역할 요청",
-      "fr": "Demander un autre rôle",
-      "pt-br": "Pedir outra função"
-    },
     "You're a member with the {role} role. An owner or admin can change it.": {
       "ja": "現在は「{role}」ロールのメンバーです。変更できるのはオーナーか管理者です。",
       "ko": "{role} 역할의 멤버입니다. 소유자나 관리자가 바꿀 수 있습니다.",
@@ -22094,24 +22138,6 @@
       "ko": "{people} 님이 요청을 받습니다. 7일 뒤에 만료됩니다.",
       "fr": "Votre demande est envoyée à {people}. Elle expire après 7 jours.",
       "pt-br": "Seu pedido vai para {people}. Ele expira após 7 dias."
-    },
-    "Someone needs to accept the terms": {
-      "ja": "誰かが規約に同意する必要があります",
-      "ko": "누군가 약관에 동의해야 합니다",
-      "fr": "Quelqu’un doit accepter les conditions",
-      "pt-br": "Alguém precisa aceitar os termos"
-    },
-    "Nobody has accepted Runway's Terms of Use yet, so requests don't run. Only an owner or admin can.": {
-      "ja": "Runwayの利用規約にまだ誰も同意していないため、リクエストは実行されません。同意できるのは、オーナーか管理者だけです。",
-      "ko": "아직 아무도 Runway 이용 약관에 동의하지 않아 요청이 실행되지 않습니다. 소유자나 관리자만 동의할 수 있습니다.",
-      "fr": "Personne n’a encore accepté les Conditions d’utilisation de Runway, donc les requêtes ne s’exécutent pas. Seul un propriétaire ou un administrateur peut le faire.",
-      "pt-br": "Ninguém aceitou os Termos de Uso da Runway ainda, então as requisições não rodam. Só um proprietário ou administrador pode aceitar."
-    },
-    "Withdraw your request?": {
-      "ja": "依頼を取り下げますか？",
-      "ko": "요청을 취소할까요?",
-      "fr": "Retirer votre demande ?",
-      "pt-br": "Retirar seu pedido?"
     },
     "Nobody can answer it anymore. You can ask again at any time.": {
       "ja": "誰も回答できなくなります。いつでもあらためて依頼できます。",
@@ -22466,12 +22492,6 @@
       "ko": "{name} 님은 더 이상 수락할 수 없습니다. 소유자는 그대로 나입니다.",
       "fr": "{name} ne pourra plus l’accepter. Vous restez propriétaire.",
       "pt-br": "{name} não poderá mais aceitá-lo. Você continua como proprietário."
-    },
-    "Canceling…": {
-      "ja": "取り消しています…",
-      "ko": "취소하는 중…",
-      "fr": "Annulation…",
-      "pt-br": "Cancelando…"
     },
     "Cancel request": {
       "ja": "依頼を取り消す",
@@ -23732,12 +23752,6 @@
       "fr": "Événement",
       "pt-br": "Evento"
     },
-    "Result": {
-      "ja": "結果",
-      "ko": "결과",
-      "fr": "Résultat",
-      "pt-br": "Resultado"
-    },
     "Response": {
       "ja": "レスポンス",
       "ko": "응답",
@@ -24220,12 +24234,6 @@
       "fr": "Créer un autre cadeau",
       "pt-br": "Criar outro presente"
     },
-    "Purchased credits": {
-      "ja": "購入済みクレジット",
-      "ko": "구매한 크레딧",
-      "fr": "Crédits achetés",
-      "pt-br": "Créditos comprados"
-    },
     "Someone just claimed this gift": {
       "ja": "このギフトは今受け取られました",
       "ko": "방금 누군가 이 선물을 받았습니다",
@@ -24266,18 +24274,6 @@
     "{count} gifts": {}
   },
   "limits": {
-    "A cap is the most credits this key can use in a calendar month.": {
-      "ja": "上限とは、このキーが暦月に使えるクレジットの最大数です。",
-      "ko": "한도는 이 키가 한 달(1일부터 말일까지)에 쓸 수 있는 최대 크레딧입니다.",
-      "fr": "Un plafond est le nombre maximal de crédits que cette clé peut utiliser par mois calendaire.",
-      "pt-br": "O limite é o máximo de créditos que esta chave pode usar em um mês do calendário."
-    },
-    "A cap is the most credits this project can use in a calendar month.": {
-      "ja": "上限とは、このプロジェクトが暦月に使えるクレジットの最大数です。",
-      "ko": "한도는 이 프로젝트가 한 달(1일부터 말일까지)에 쓸 수 있는 최대 크레딧입니다.",
-      "fr": "Un plafond est le nombre maximal de crédits que ce projet peut utiliser par mois calendaire.",
-      "pt-br": "O limite é o máximo de créditos que este projeto pode usar em um mês do calendário."
-    },
     "A daily limit is close": {
       "ja": "1日の上限に近い",
       "ko": "일일 한도에 가까움",
@@ -24374,12 +24370,6 @@
       "fr": "Achat de crédits",
       "pt-br": "Compra de créditos"
     },
-    "Cap reached": {
-      "ja": "上限に到達",
-      "ko": "한도 도달",
-      "fr": "Plafond atteint",
-      "pt-br": "Limite atingido"
-    },
     "Caps start again on {date}.": {
       "ja": "上限は{date}にリセットされます。",
       "ko": "한도는 {date}에 다시 시작됩니다.",
@@ -24391,12 +24381,6 @@
       "ko": "내가 정한 한도",
       "fr": "Les plafonds que vous fixez",
       "pt-br": "Limites que você define"
-    },
-    "Change cap": {
-      "ja": "上限を変更",
-      "ko": "한도 변경",
-      "fr": "Modifier le plafond",
-      "pt-br": "Mudar limite"
     },
     "Change cap, {name}": {
       "ja": "上限を変更、{name}",
@@ -24415,18 +24399,6 @@
       "ko": "모델 변경, {model}",
       "fr": "Changer de modèle, {model}",
       "pt-br": "Mudar modelo, {model}"
-    },
-    "Change the cap for {name}": {
-      "ja": "{name}の上限を変更",
-      "ko": "{name}의 한도 변경",
-      "fr": "Modifier le plafond de {name}",
-      "pt-br": "Mudar o limite de {name}"
-    },
-    "Credits a month": {
-      "ja": "1か月のクレジット",
-      "ko": "월 크레딧",
-      "fr": "Crédits par mois",
-      "pt-br": "Créditos por mês"
     },
     "Credits used in {month}.": {
       "ja": "{month}に使ったクレジット。",
@@ -24487,12 +24459,6 @@
       "ko": "오늘 {time}에 시작되었습니다.",
       "fr": "Cela a commencé aujourd’hui à {time}.",
       "pt-br": "Começou hoje às {time}."
-    },
-    "It used {count} in {month}.": {
-      "ja": "{month}に{count}を使いました。",
-      "ko": "{month}에 {count}을 썼습니다.",
-      "fr": "Consommation en {month} : {count}.",
-      "pt-br": "Usou {count} em {month}."
     },
     "It used {credits} in {month}.": {
       "ja": "{month}に{credits}を使いました。",
@@ -24656,18 +24622,6 @@
       "fr": "Envoyée le {date}.",
       "pt-br": "Enviado em {date}."
     },
-    "Set a cap for {name}": {
-      "ja": "{name}の上限を設定",
-      "ko": "{name}의 한도 설정",
-      "fr": "Fixer un plafond pour {name}",
-      "pt-br": "Definir um limite para {name}"
-    },
-    "Set cap": {
-      "ja": "上限を設定",
-      "ko": "한도 설정",
-      "fr": "Fixer un plafond",
-      "pt-br": "Definir limite"
-    },
     "Set cap, {name}": {
       "ja": "上限を設定、{name}",
       "ko": "한도 설정, {name}",
@@ -24745,12 +24699,6 @@
       "ko": "{time} 기준 숫자입니다.",
       "fr": "Ces chiffres datent de {time}.",
       "pt-br": "Estes números são de {time}."
-    },
-    "This key can now use any of your credits.": {
-      "ja": "このキーは、すべてのクレジットを使えるようになりました。",
-      "ko": "이제 이 키로 모든 크레딧을 쓸 수 있습니다.",
-      "fr": "Cette clé peut maintenant utiliser tous vos crédits.",
-      "pt-br": "Esta chave agora pode usar todos os seus créditos."
     },
     "This one replaces your request from {date}.": {
       "ja": "{date}の依頼は、この依頼に置き換わります。",
@@ -24884,35 +24832,11 @@
       "fr": "Une fois le plafond atteint, les nouvelles requêtes avec cette clé échouent avec une erreur 402.",
       "pt-br": "Quando o limite é atingido, novas requisições com esta chave falham com um erro 402."
     },
-    "With {cap}, requests work again right away.": {
-      "ja": "{cap}にすると、リクエストがすぐに再び使えます。",
-      "ko": "{cap}(으)로 정하면 요청이 바로 다시 작동합니다.",
-      "fr": "Avec {cap}, les requêtes fonctionnent à nouveau aussitôt.",
-      "pt-br": "Com {cap}, as requisições voltam a funcionar na hora."
-    },
     "Withdraw request": {
       "ja": "依頼を取り下げる",
       "ko": "요청 취소",
       "fr": "Retirer la demande",
       "pt-br": "Retirar pedido"
-    },
-    "Withdraw your request?": {
-      "ja": "依頼を取り下げますか？",
-      "ko": "요청을 취소할까요?",
-      "fr": "Retirer votre demande ?",
-      "pt-br": "Retirar seu pedido?"
-    },
-    "Without a cap, this key can use all your credits.": {
-      "ja": "上限がない場合、このキーはすべてのクレジットを使えます。",
-      "ko": "한도가 없으면 이 키로 모든 크레딧을 쓸 수 있습니다.",
-      "fr": "Sans plafond, cette clé peut utiliser tous vos crédits.",
-      "pt-br": "Sem um limite, esta chave pode usar todos os seus créditos."
-    },
-    "Without a cap, this project can use all your credits.": {
-      "ja": "上限がない場合、このプロジェクトはすべてのクレジットを使えます。",
-      "ko": "한도가 없으면 이 프로젝트에서 모든 크레딧을 쓸 수 있습니다.",
-      "fr": "Sans plafond, ce projet peut utiliser tous vos crédits.",
-      "pt-br": "Sem um limite, este projeto pode usar todos os seus créditos."
     },
     "You already have a request in review": {
       "ja": "審査中の依頼がすでにあります",
@@ -24943,12 +24867,6 @@
       "ko": "{model} 요청을 동시에 {count}개 실행하도록 요청했습니다.",
       "fr": "Vous avez demandé à lancer {count} requêtes {model} à la fois.",
       "pt-br": "Você pediu para executar {count} requisições do {model} ao mesmo tempo."
-    },
-    "You can ask again at any time.": {
-      "ja": "いつでもあらためて依頼できます。",
-      "ko": "언제든지 다시 요청할 수 있습니다.",
-      "fr": "Vous pourrez refaire une demande à tout moment.",
-      "pt-br": "Você pode pedir de novo quando quiser."
     },
     "You can buy up to {amount} now.": {
       "ja": "今は{amount}まで購入できます。",
@@ -25064,12 +24982,6 @@
       "fr": "Votre demande est toujours en cours d’examen",
       "pt-br": "Seu pedido ainda está em análise"
     },
-    "Your request wasn't sent": {
-      "ja": "依頼を送れませんでした",
-      "ko": "요청을 보내지 못했습니다",
-      "fr": "Votre demande n’a pas été envoyée",
-      "pt-br": "Seu pedido não foi enviado"
-    },
     "Your tier": {
       "ja": "現在のティア",
       "ko": "내 티어",
@@ -25153,18 +25065,6 @@
       "ko": "{name}은(는) 새 요청을 보낼 수 없습니다",
       "fr": "{name} ne peut plus envoyer de requêtes",
       "pt-br": "{name} não pode enviar novas requisições"
-    },
-    "{name} has used {share} of its cap": {
-      "ja": "{name}は上限の{share}を使いました",
-      "ko": "{name}이(가) 한도의 {share}를 썼습니다",
-      "fr": "{name} a utilisé {share} de son plafond",
-      "pt-br": "{name} usou {share} do limite"
-    },
-    "{name} reached its cap": {
-      "ja": "{name}が上限に達しました",
-      "ko": "{name}이(가) 한도에 도달했습니다",
-      "fr": "{name} a atteint son plafond",
-      "pt-br": "{name} atingiu o limite"
     },
     "{share} used": {
       "ja": "{share}使用",
@@ -25287,12 +25187,6 @@
       "ko": "지난 24시간",
       "fr": "Dernières 24 heures",
       "pt-br": "Últimas 24 horas"
-    },
-    "Last hour": {
-      "ja": "過去1時間",
-      "ko": "지난 1시간",
-      "fr": "Dernière heure",
-      "pt-br": "Última hora"
     },
     "Live": {
       "ja": "ライブ",
@@ -25747,8 +25641,18 @@
     "When they run out, requests stop. Nothing is charged.": {},
     "Pilot": {},
     "{count} tasks at once for each model": {},
-    "Account manager": {},
-    "What you can do": {},
+    "Account manager": {
+      "ja": "アカウント担当者",
+      "ko": "계정 담당자",
+      "fr": "Responsable de compte",
+      "pt-br": "Gerente de conta"
+    },
+    "What you can do": {
+      "ja": "できること",
+      "ko": "할 수 있는 일",
+      "fr": "Ce que vous pouvez faire",
+      "pt-br": "O que você pode fazer"
+    },
     "Before it ends": {},
     "Start a contract": {},
     "Your project and keys carry over": {},
@@ -25793,7 +25697,12 @@
     "{email} gets the next invoice. They don't need a Runway account.": {},
     "Your contract is active": {},
     "Contract credits and limits are on now.": {},
-    "Open billing": {},
+    "Open billing": {
+      "ja": "お支払いを開く",
+      "ko": "결제 열기",
+      "fr": "Ouvrir la facturation",
+      "pt-br": "Abrir cobrança"
+    },
     "Your contract started on {date}.": {},
     "{name} is your account manager.": {},
     "Setup": {},
@@ -25807,8 +25716,18 @@
     "Ask {name}": {},
     "{name} is setting this up": {},
     "Your role is Developer, so the contract and invoices aren't shown to you.": {},
-    "{count} person": {},
-    "{count} people": {},
+    "{count} person": {
+      "ja": "{count}人",
+      "ko": "{count}명",
+      "fr": "{count} personne",
+      "pt-br": "{count} pessoa"
+    },
+    "{count} people": {
+      "ja": "{count}人",
+      "ko": "{count}명",
+      "fr": "{count} personnes",
+      "pt-br": "{count} pessoas"
+    },
     "They get invoices and payment reminders by email. They don't need a Runway account, and they can't log in.": {},
     "Add contact": {},
     "The contact wasn't added": {},
@@ -25824,7 +25743,12 @@
     "Nothing changed. {project} still uses purchased credits.": {},
     "All keep working. Nothing changes in your code": {},
     "New requests use contract credits": {},
-    "{credits} purchased credits": {},
+    "{credits} purchased credits": {
+      "ja": "購入済みクレジット{credits}",
+      "ko": "구매한 크레딧 {credits}",
+      "fr": "{credits} crédits achetés",
+      "pt-br": "{credits} créditos comprados"
+    },
     "Stay in {organization}. Ask Priya how you can use them": {},
     "Turns off, so your card isn't charged": {},
     "Your contract limits apply": {},
@@ -25920,7 +25844,12 @@
     "We don't know if your answer was saved": {},
     "We waited, and got no reply.": {},
     "Trying again is safe.": {},
-    "Your answer wasn't saved": {},
+    "Your answer wasn't saved": {
+      "ja": "回答を保存できませんでした",
+      "ko": "답변이 저장되지 않았습니다",
+      "fr": "Votre réponse n’a pas été enregistrée",
+      "pt-br": "Sua resposta não foi salva"
+    },
     "Something went wrong on our side.": {},
     "Nothing has changed, so you can try again.": {},
     "The playground and new keys are still paused": {},
@@ -26009,7 +25938,12 @@
     "From a link in an email": {},
     "The page doesn't load": {},
     "No email is sent.": {},
-    "Changes last until you leave this page.": {},
+    "Changes last until you leave this page.": {
+      "ja": "変更は、このページを離れるまで有効です。",
+      "ko": "변경 내용은 이 페이지를 떠날 때까지 유지됩니다.",
+      "fr": "Les modifications durent jusqu’à ce que vous quittiez cette page.",
+      "pt-br": "As alterações valem até você sair desta página."
+    },
     "You can't change these until you're connected again.": {},
     "When {model} typically takes over {over} for {duration}.": {},
     "Slow requests": {},
@@ -26054,8 +25988,12 @@
     "You still get the same emails as before.": {},
     "If it happens again, contact support.": {},
     "Change email": {},
-    "Send again": {},
-    "Send a test": {},
+    "Send a test": {
+      "ja": "テストを送信",
+      "ko": "테스트 보내기",
+      "fr": "Envoyer un test",
+      "pt-br": "Enviar um teste"
+    },
     "We sent a test to {email}": {},
     "We can't reach {email}": {},
     "If it arrives, open the link in it and this message goes away.": {},
@@ -26101,7 +26039,12 @@
     "Your email wasn't changed": {},
     "The code wasn't sent": {},
     "We still use {email}.": {},
-    "This is a sample. This demo sends no email.": {},
+    "This is a sample. This demo sends no email.": {
+      "ja": "これはサンプルです。このデモはメールを送信しません。",
+      "ko": "샘플입니다. 이 데모는 이메일을 보내지 않습니다.",
+      "fr": "Ceci est un exemple. Cette démo n’envoie aucun e-mail.",
+      "pt-br": "Isto é um exemplo. Esta demonstração não envia e-mails."
+    },
     "New email": {},
     "Enter a whole number of seconds, up to {max}.": {},
     "It usually takes {usual} seconds, so this would email you all the time.": {},
@@ -26131,7 +26074,12 @@
     "We keep each file for 7 days.": {},
     "Change monthly exports": {},
     "Export every month": {},
-    "All projects": {},
+    "All projects": {
+      "ja": "すべてのプロジェクト",
+      "ko": "모든 프로젝트",
+      "fr": "Tous les projets",
+      "pt-br": "Todos os projetos"
+    },
     "Each key and model gets its own rows.": {},
     "For a row for each request, make a new export.": {},
     "One row for each": {},
@@ -26157,7 +26105,12 @@
     "A monthly export doesn't finish": {},
     "The page doesn't load": {},
     "Files are made in your browser from the demo's usage, and no email is sent.": {},
-    "Changes last until you leave this page.": {},
+    "Changes last until you leave this page.": {
+      "ja": "変更は、このページを離れるまで有効です。",
+      "ko": "변경 내용은 이 페이지를 떠날 때까지 유지됩니다.",
+      "fr": "Les modifications durent jusqu’à ce que vous quittiez cette page.",
+      "pt-br": "As alterações valem até você sair desta página."
+    },
     "You can't make or download exports until you're connected again.": {},
     "By day, all projects": {},
     "By day, {project}": {},
