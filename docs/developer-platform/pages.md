@@ -22,7 +22,7 @@ Rules for going live:
 | Group | Builder | Blocked by | Next |
 | --- | --- | --- | --- |
 | 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Home, usage, Requests, projects and low balance are built in English (`510bda8`) and wait for translations. Log in, support and key detail are left. Keyboard, screen reader and zoom checks need the built pages |
-| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | 20 pages are live. The API reference's 75 pages (PR 30) are next. 22 more guides (PR 31) wait for a correction to who owns credits and limits (S24) |
+| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | 20 pages are live. The API reference's 75 pages (PR 30) are next. 22 more guides (PR 31) now have the correction to who owns credits and limits, and are ready to publish |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
 | 4. Playground, other pages | Build the working playground | The new reviews of the corrected drawings | Six pages are built (PR 29). Compare them with the corrected drawings, build Past runs, then publish |
 | 5. Console, later pages | Build remaining console pages | Design. Flow review has started: 14 of the 19 flows it has read pass. Visual and accessibility reviews haven't started, so this is the longest wait in the plan | Three threads now draw them: Design API key console (keys, usage, limits, billing), Design members, policy and connections, and Design Enterprise and organization pages |
@@ -62,7 +62,7 @@ The templates are reviewed, not each page. All docs templates share these result
 
 | Template | Flow | Flow review |
 | --- | --- | --- |
-| Docs home, guide, concept, recipe, reference, policy | DOC-1 | Fail (S5, S9, S14 and S24. S10 to S13 are settled in PR 31, to be checked) |
+| Docs home, guide, concept, recipe, reference, policy | DOC-1 | Fail (S5, S9, S14 and S15. S10 to S13, S24 and S25 are corrected in PR 31, to be checked. S15 comes with the models pages) |
 | Model list and model page | DOC-3 | Pass |
 | Copy for LLMs, search, feedback | DOC-2, DOC-6, DOC-7 | Pass |
 
@@ -75,7 +75,7 @@ The Quickstart and these 20 pages are live:
 - `/api-details/`: `sdks`, `versioning`, `versions/2024-11-06`
 - `/usage/tiers`
 
-The next 22 pages are built in PR 31 (`fd6ddd9`). It also settles the flow review's S10 to S13, which the flow review still has to check:
+The next 22 pages are built in PR 31 (`2e5a6be`). It also corrects live guides, including Usage tiers and Handle limits, and settles the flow review's S10 to S13, S24 and S25, which the flow review still has to check:
 
 - `/guides/`: `video`, `image`, `audio`, `3d`, `upscale-hdr`, `professional-outputs`, `projects-and-environments`, `api-keys`, `usage-and-performance`, `pricing`, `enterprise`
 - `/assets/inputs`
