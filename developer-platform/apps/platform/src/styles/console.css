@@ -1,6 +1,31 @@
 /* Sign-up, console and playground pages. The frame itself is in the shared
    shell.css. */
 
+/* Keeps a focused control clear of the bars that stay in place. */
+html {
+  scroll-padding-block-start: calc(var(--size-docs-header) + var(--space-8));
+}
+
+@media (width < 768px) {
+  html {
+    scroll-padding-block-start: calc(
+      var(--size-docs-header-mobile) +
+      var(--space-8)
+    );
+  }
+
+  /* The playground also has its Input, Result and Code bar, and the Run bar. */
+  html:has([data-workspace]) {
+    scroll-padding-block-start: calc(var(--size-docs-header-mobile) + 72px);
+  }
+}
+
+@media (width < 768px) and (height >= 480px) {
+  html:has([data-workspace]) {
+    scroll-padding-block-end: 240px;
+  }
+}
+
 .docs-link {
   --color-text-primary: var(--color-text-secondary);
   margin-inline-start: auto;
@@ -118,6 +143,7 @@ main:has(.auth) {
 
 .console-actions {
   display: flex;
+  min-width: 0;
   align-items: center;
   margin-inline-start: auto;
 }
