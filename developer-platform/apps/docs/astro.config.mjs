@@ -17,4 +17,7 @@ export default defineConfig({
     },
   },
   devToolbar: { enabled: false },
+  redirects: {
+    "/api-details/api_changelog": "/changelog",
+  },
 });

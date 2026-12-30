@@ -1,0 +1,13 @@
+---
+import type { GetStaticPaths } from "astro";
+import Post from "../../components/releases/Post.astro";
+import { POSTS } from "../../releases/posts";
+
+export const getStaticPaths = (() =>
+  POSTS.map((post, index) => ({
+    params: { slug: post.slug },
+    props: { post, older: POSTS[index + 1], newer: POSTS[index - 1] },
+  }))) satisfies GetStaticPaths;
+---
+
+<Post {...Astro.props} />

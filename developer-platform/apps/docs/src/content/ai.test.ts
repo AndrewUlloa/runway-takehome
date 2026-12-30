@@ -9,6 +9,7 @@ import { socialTags } from "@repo/shared/content/social";
 import { type Group, wordsFor } from "@repo/shared/content/translate";
 import { describe, expect, it } from "vitest";
 import { route } from "../../../../scripts/routes";
+import { RELEASE_PAGES } from "../releases/pages";
 import { CONTENT } from "./content";
 import {
   AI_CRAWLERS,
@@ -147,7 +148,7 @@ describe("discovery files", () => {
         .filter(
           (file) =>
             file.endsWith(".astro") &&
-            !file.startsWith("[lang]") &&
+            !/^(\[|releases|changelog)/.test(file) &&
             !unlisted.includes(file),
         )
         .map((file) => `/${file.replace(".astro", "")}`),
@@ -157,7 +158,7 @@ describe("discovery files", () => {
     ].flatMap(everyLanguage);
     const written = CONTENT.map(({ path, lang }) => localPath(path, lang));
     expect(PAGES.map(({ path }) => path).sort()).toEqual(
-      [...built, ...written].sort(),
+      [...built, ...written, ...RELEASE_PAGES.map(({ path }) => path)].sort(),
     );
     for (const { path } of PAGES) {
       expect(llms()).toContain(`(${SITE}${markdownPath(path)})`);

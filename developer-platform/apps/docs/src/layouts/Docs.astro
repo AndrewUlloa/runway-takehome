@@ -11,6 +11,7 @@ import { ArrowUpRight } from "lucide-react";
 import { AskButton } from "../components/ask/AskButton";
 import { AskPanel } from "../components/ask/AskPanel";
 import Sidebar from "../components/docs/Sidebar.astro";
+import { Search } from "../components/search/Search";
 import { suggestions } from "../content/ask";
 import { findPage, resolve } from "../content/pages";
 import Base from "./Base.astro";
@@ -30,21 +31,22 @@ const t = translator(lang);
 const words = wordsFor(lang);
 const versions = findPage(Astro.url.pathname)?.versions ?? [];
 
-const askWords = wordsFor(lang, "shared", "ask");
-const hasAsk = section !== "releases";
 const hasSidebar = section !== "releases";
+const askWords = wordsFor(lang, "shared", "ask");
+// Its words aren't translated yet. The index already is.
+const hasSearch = lang === "en";
 /** Until the docs home exists, the Quickstart stands in for it. */
 const home = resolve(ROUTES.home, lang) ?? localPath(ROUTES.quickstart, lang);
 const SITE_NAV = [
   { id: "docs", label: "Docs", path: ROUTES.home },
   { id: "models", label: "Models", path: ROUTES.models },
   { id: "api", label: "API reference", path: "/api" },
-  { id: "releases", label: "Releases", path: "/releases" },
+  { id: "releases", label: "Releases", path: ROUTES.releases },
 ] as const;
 ---
 
 <Base {...Astro.props}>
-<Shell lang={lang} home={home} navLabel={t("Docs")}>
+<Shell lang={lang} home={home} navLabel={t("Docs")} plain={!hasSidebar}>
   <Fragment slot="header">
     <nav class="site-nav" aria-label={t("Site")}>
       {SITE_NAV.map(({ id, label, path }) => {
@@ -54,6 +56,7 @@ const SITE_NAV = [
           : <span>{t(label)}</span>;
       })}
     </nav>
+    {hasSearch && <div class="search-trigger"><Search client:load /></div>}
     <div class="site-actions">
       <a class={buttonVariants()} data-slot="button" href={localPath(ROUTES.playground, lang)}>
         {t("Playground")}
@@ -64,14 +67,14 @@ const SITE_NAV = [
       </a>
     </div>
   </Fragment>
-  {hasAsk && <div class="ask-trigger" slot="header-end"><AskButton client:load words={askWords} /></div>}
+  {hasSidebar && <div class="ask-trigger" slot="header-end"><AskButton client:load words={askWords} /></div>}
   {hasSidebar && <Sidebar lang={lang} groups={groups} slot="sidebar" />}
   <slot />
   {hasSidebar && <Sidebar lang={lang} groups={groups} panel slot="menu" />}
   <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={localPath(ROUTES.keys, lang)} slot="menu-action">
     {t("Get an API key")}
   </a>
-  {hasAsk && (
+  {hasSidebar && (
     <div class="ask-column" slot="panel">
       <script is:inline>
         try {
