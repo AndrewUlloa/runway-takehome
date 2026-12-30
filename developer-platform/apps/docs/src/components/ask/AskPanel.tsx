@@ -9,14 +9,24 @@ import {
   type MouseEvent,
   type ReactNode,
   type RefObject,
+  useCallback,
   useEffect,
   useRef,
 } from "react";
 import { openSearch } from "../search/open";
 import { Composer } from "./Composer";
 import { Conversation } from "./Conversation";
+import { arrive, follow, sectionAt } from "./landing";
 import { useShortcutLabel } from "./shortcut";
-import { adapt, COLUMN, close, startOver, toggleWide, useAsk } from "./store";
+import {
+  adapt,
+  COLUMN,
+  close,
+  startOver,
+  stop,
+  toggleWide,
+  useAsk,
+} from "./store";
 
 const PHONE = "(width < 768px)";
 
@@ -49,7 +59,9 @@ function HeaderButton({
 function View({
   title,
   input,
+  page,
   suggestions,
+  prepared,
   inColumn = false,
   onClose,
   onFollow,
@@ -57,7 +69,9 @@ function View({
 }: {
   title: ReactNode;
   input: RefObject<HTMLTextAreaElement | null>;
+  page?: string;
   suggestions: readonly string[];
+  prepared: readonly string[];
   inColumn?: boolean;
   onClose: () => void;
   onFollow: (event: MouseEvent, href: string) => void;
@@ -66,6 +80,12 @@ function View({
   const { t } = useText();
   const { turns, wide } = useAsk();
   const shortcut = useShortcutLabel();
+  /** The person asked to write, so a touch screen may open its keyboard. */
+  const toInput = useCallback(() => {
+    const field = input.current;
+    field?.focus();
+    field?.setSelectionRange(field.value.length, field.value.length);
+  }, [input]);
   const icon = { "aria-hidden": true, size: 16, strokeWidth: 1.5 } as const;
   return (
     <div className="ask-view" data-ask-view>
@@ -104,8 +124,11 @@ function View({
         </HeaderButton>
       </div>
       <Conversation
+        onEdit={toInput}
         onFollow={onFollow}
         onSearch={onSearch}
+        page={page}
+        prepared={prepared}
         suggestions={suggestions}
       />
       <Composer input={input} />
@@ -116,9 +139,13 @@ function View({
 /** Beside the page from 1200 px, a card over it on tablets, and the whole
  * screen on phones. All three show the same conversation. */
 export const AskPanel = localized(function AskPanel({
+  page,
   suggestions,
+  prepared,
 }: {
+  page?: string;
   suggestions: readonly string[];
+  prepared: readonly string[];
 }) {
   const { t } = useText();
   const { column, sheet, opened } = useAsk();
@@ -139,6 +166,16 @@ export const AskPanel = localized(function AskPanel({
     return () => media.removeEventListener("change", onChange);
   }, []);
 
+  // An answer that is still arriving ends here. What there is of it stays in
+  // the conversation on the next page.
+  useEffect(() => {
+    addEventListener("pagehide", stop);
+    return () => removeEventListener("pagehide", stop);
+  }, []);
+
+  // A link from an answer leads to a section on this page or another one.
+  useEffect(arrive, []);
+
   // Focus moves in when a person opens the panel, and not when a new page
   // finds it already open.
   useEffect(() => {
@@ -154,6 +191,7 @@ export const AskPanel = localized(function AskPanel({
 
   const followFromSheet = (event: MouseEvent, href: string) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    follow(event, href);
     const url = new URL(href);
     if (url.pathname !== location.pathname || !url.hash) return;
     event.preventDefault();
@@ -178,8 +216,10 @@ export const AskPanel = localized(function AskPanel({
           inColumn
           input={columnInput}
           onClose={closeColumn}
-          onFollow={() => undefined}
+          onFollow={(event, href) => follow(event, href)}
           onSearch={openSearch}
+          page={page}
+          prepared={prepared}
           suggestions={suggestions}
           title={<h2 id="ask-title">{t("Ask AI")}</h2>}
         />
@@ -196,7 +236,8 @@ export const AskPanel = localized(function AskPanel({
           if (!next.current) return;
           location.hash = next.current;
           // The address may already have that section.
-          document.querySelector(next.current)?.scrollIntoView();
+          sectionAt(next.current)?.scrollIntoView();
+          arrive();
           next.current = "";
         }}
         open={sheet}
@@ -210,6 +251,8 @@ export const AskPanel = localized(function AskPanel({
             search.current = question;
             close();
           }}
+          page={page}
+          prepared={prepared}
           suggestions={suggestions}
           title={
             <Drawer.Title ref={sheetTitle} tabIndex={-1}>

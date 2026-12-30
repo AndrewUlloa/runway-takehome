@@ -12,7 +12,8 @@ const isLanguage = (value: unknown): value is Language =>
 const listeners = new Set<() => void>();
 let current: Language | undefined;
 
-const read = (): Language => {
+/** The saved choice, for code outside a component. */
+export const readLanguage = (): Language => {
   if (current) return current;
   current = FALLBACK;
   try {
@@ -44,4 +45,4 @@ const subscribe = (listener: () => void) => {
 
 /** The server renders the default, because it can't know the saved choice. */
 export const useLanguage = () =>
-  useSyncExternalStore(subscribe, read, () => FALLBACK);
+  useSyncExternalStore(subscribe, readLanguage, () => FALLBACK);

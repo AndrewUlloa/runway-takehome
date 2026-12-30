@@ -206,12 +206,13 @@ const MORE = [
         <p><strong>The phone’s keyboard got in the way.</strong> An on-screen keyboard can cover the field you’re typing in. On Android, one setting makes the page shrink to fit. Safari ignored that setting until version 27.3, so everywhere else we measure the keyboard and keep the form above it. We’ve tested this with a simulated keyboard, and not yet on a real phone.</p>
 
         <h2 id="assistant">{HEADINGS.assistant}</h2>
-        <p>The docs have an Ask AI panel. We should be plain about what it is today: 17 answers we wrote, nearly all from the Quickstart, and some code that matches your question to one of them. No model runs, and your question never leaves the browser.</p>
-        <p>The matching was easy. Knowing when not to answer took more care. Ask what an image costs, and a simple matcher sees “cost” and gives you the price of a video. So there’s a list of subjects the Quickstart doesn’t cover, and it’s checked before anything else is guessed. There’s one for each language. Here is part of it:</p>
-        <Plain code={MATCH} title="ask-match.ts" />
-        <p>If your question touches one of those, the panel says it can’t answer.</p>
-        <Figure dark={askDark} light={askLight} alt="The Ask AI panel open beside the Quickstart, with four suggested questions" caption="Ask AI opens beside the page on a wide screen, so you can keep reading." />
-        <Todo>Whether a version that reads all the docs is planned, and when.</Todo>
+        <p>The docs have an Ask AI panel. Its first version held 17 answers we wrote, nearly all from the Quickstart, and no model ran. Now a model answers, and it only gets sections of these docs to answer from.</p>
+        <p>Each page is split at its headings, which makes about 2,500 sections in each language. When you ask something, a keyword search picks the ones that fit best, with a head start for the page you’re reading. The model gets those sections with numbers, and it has to put a number after what it takes from them. The numbers become links, so you can check an answer where it came from.</p>
+        <p>Knowing when not to answer still takes the most care. If the sections don’t cover your question, the model can search twice more. After that it should say that the docs don’t cover it, and the panel offers search and our support team. It can still get things wrong, and the panel says so.</p>
+        <p>The suggested questions belong to the page you’re on. The pricing page suggests asking what a video costs, and the page about API keys asks what to do if one leaks.</p>
+        <p>A model costs money each time it answers, so there’s a monthly limit. Once that’s spent, the panel goes back to the answers we wrote, and tells you.</p>
+        <Figure dark={askDark} light={askLight} alt="The Ask AI panel open beside the Quickstart, with four questions about that page" caption="Ask AI opens beside the page on a wide screen, so you can keep reading." />
+        <Todo>How often its answers are right, once we’ve measured it.</Todo>
 
         <h2 id="languages">{HEADINGS.languages}</h2>
         <p>Our docs have been in English only. Every docs page now also comes in Japanese, Korean, French and Brazilian Portuguese. That includes the API reference, the model pages, the release posts and the changelog, and also Ask AI, search, the playground and the console.</p>
@@ -237,7 +238,7 @@ const MORE = [
           <li>The playground and the console run on sample data.</li>
           <li>The samples are checked against our stand-in, not the live API.</li>
           <li>Prices, limits and ordinary sentences are still checked by people. Nothing fails if one of them is wrong.</li>
-          <li>Ask AI knows the Quickstart and little else.</li>
+          <li>We haven’t measured how often Ask AI is right.</li>
           <li>No native speaker has read the translations.</li>
         </ul>
         <Todo>What we’ve learned since launch, once there’s something to report.</Todo>

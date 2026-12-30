@@ -1,0 +1,2177 @@
+{
+  "/": {
+    "en": [
+      "What can I build with the Runway API?",
+      "Where should I start?",
+      "What changed recently?"
+    ],
+    "ja": [
+      "Runway APIで何を作れますか？",
+      "どこから始めればよいですか？",
+      "最近の変更点は何ですか？"
+    ],
+    "ko": [
+      "Runway API로 무엇을 만들 수 있나요?",
+      "어디서부터 시작해야 하나요?",
+      "최근에 무엇이 바뀌었나요?"
+    ],
+    "fr": [
+      "Que puis-je créer avec l’API Runway ?",
+      "Par où commencer ?",
+      "Qu’est-ce qui a changé récemment ?"
+    ],
+    "pt-br": [
+      "O que posso criar com a API da Runway?",
+      "Por onde devo começar?",
+      "O que mudou recentemente?"
+    ]
+  },
+  "/api-details/sdks": {
+    "en": [
+      "How do I set a time limit?",
+      "Which languages have an official SDK?",
+      "How do I handle a failed task?"
+    ],
+    "ja": [
+      "時間制限はどう設定しますか？",
+      "公式SDKがある言語はどれですか？",
+      "失敗したタスクはどう処理しますか？"
+    ],
+    "ko": [
+      "시간 제한은 어떻게 설정하나요?",
+      "공식 SDK가 있는 언어는 무엇인가요?",
+      "실패한 작업은 어떻게 처리하나요?"
+    ],
+    "fr": [
+      "Comment fixer une limite de temps ?",
+      "Quels langages ont un SDK officiel ?",
+      "Comment gérer une tâche en échec ?"
+    ],
+    "pt-br": [
+      "Como defino um limite de tempo?",
+      "Quais linguagens têm um SDK oficial?",
+      "Como trato uma tarefa que falhou?"
+    ]
+  },
+  "/api-details/versioning": {
+    "en": [
+      "How do I set the API version?",
+      "How long does a version last?",
+      "How do I move to a new version?"
+    ],
+    "ja": [
+      "APIのバージョンはどう指定しますか？",
+      "バージョンはいつまで使えますか？",
+      "新しいバージョンに移るには？"
+    ],
+    "ko": [
+      "API 버전은 어떻게 지정하나요?",
+      "버전은 얼마나 오래 사용할 수 있나요?",
+      "새 버전으로 어떻게 옮기나요?"
+    ],
+    "fr": [
+      "Comment indiquer la version de l’API ?",
+      "Combien de temps une version reste-t-elle valable ?",
+      "Comment passer à une nouvelle version ?"
+    ],
+    "pt-br": [
+      "Como defino a versão da API?",
+      "Quanto tempo dura uma versão?",
+      "Como mudo para uma nova versão?"
+    ]
+  },
+  "/api-details/versions/2024-11-06": {
+    "en": [
+      "What changed in this version?",
+      "What do I need to change in my code?",
+      "How do I set the position of an image?"
+    ],
+    "ja": [
+      "このバージョンで何が変わりましたか？",
+      "コードのどこを変える必要がありますか？",
+      "画像の位置はどう指定しますか？"
+    ],
+    "ko": [
+      "이 버전에서 무엇이 바뀌었나요?",
+      "코드에서 무엇을 바꿔야 하나요?",
+      "이미지 위치는 어떻게 지정하나요?"
+    ],
+    "fr": [
+      "Qu’est-ce qui a changé dans cette version ?",
+      "Que dois-je modifier dans mon code ?",
+      "Comment indiquer la position d’une image ?"
+    ],
+    "pt-br": [
+      "O que mudou nesta versão?",
+      "O que preciso mudar no meu código?",
+      "Como defino a posição de uma imagem?"
+    ]
+  },
+  "/api-details/moderation": {
+    "en": [
+      "Do blocked requests cost credits?",
+      "Can I allow public figures?",
+      "How do I ask for a review?"
+    ],
+    "ja": [
+      "ブロックされたリクエストにもクレジットはかかりますか？",
+      "著名人を許可できますか？",
+      "見直しはどう依頼しますか？"
+    ],
+    "ko": [
+      "차단된 요청에도 크레딧이 드나요?",
+      "유명인을 허용할 수 있나요?",
+      "검토는 어떻게 요청하나요?"
+    ],
+    "fr": [
+      "Une requête bloquée coûte-t-elle des crédits ?",
+      "Puis-je autoriser les personnalités publiques ?",
+      "Comment demander un réexamen ?"
+    ],
+    "pt-br": [
+      "Uma requisição bloqueada gasta créditos?",
+      "Posso permitir figuras públicas?",
+      "Como peço uma revisão?"
+    ]
+  },
+  "/assets/inputs": {
+    "en": [
+      "What is the largest file I can send?",
+      "Which image and video formats work?",
+      "Should I use a link, a data URI or an upload?"
+    ],
+    "ja": [
+      "送れるファイルの最大サイズは？",
+      "使える画像と動画の形式は？",
+      "リンク、データURI、アップロードのどれを使うべきですか？"
+    ],
+    "ko": [
+      "보낼 수 있는 파일의 최대 크기는?",
+      "어떤 이미지와 동영상 형식을 쓸 수 있나요?",
+      "링크, 데이터 URI, 업로드 중 무엇을 써야 하나요?"
+    ],
+    "fr": [
+      "Quelle taille de fichier puis-je envoyer au maximum ?",
+      "Quels formats d’image et de vidéo sont acceptés ?",
+      "Lien, URI de données ou envoi de fichier : que choisir ?"
+    ],
+    "pt-br": [
+      "Qual é o maior arquivo que posso enviar?",
+      "Quais formatos de imagem e vídeo funcionam?",
+      "Devo usar um link, um data URI ou um upload?"
+    ]
+  },
+  "/assets/uploads": {
+    "en": [
+      "When should I upload a file?",
+      "How do I upload a file in code?",
+      "How long does an upload last?"
+    ],
+    "ja": [
+      "ファイルをアップロードするのはどんなときですか？",
+      "コードでファイルをアップロードするには？",
+      "アップロードしたファイルはいつまで使えますか？"
+    ],
+    "ko": [
+      "언제 파일을 업로드해야 하나요?",
+      "코드로 파일을 어떻게 업로드하나요?",
+      "업로드한 파일은 얼마나 오래 유지되나요?"
+    ],
+    "fr": [
+      "Quand faut-il envoyer un fichier ?",
+      "Comment envoyer un fichier dans le code ?",
+      "Combien de temps un fichier envoyé est-il conservé ?"
+    ],
+    "pt-br": [
+      "Quando devo fazer upload de um arquivo?",
+      "Como faço upload de um arquivo no código?",
+      "Quanto tempo dura um upload?"
+    ]
+  },
+  "/assets/outputs": {
+    "en": [
+      "When do output links stop working?",
+      "How do I save a file to my own storage?",
+      "What format is the file in?"
+    ],
+    "ja": [
+      "出力のリンクはいつ使えなくなりますか？",
+      "自分のストレージに保存するには？",
+      "ファイルの形式は何ですか？"
+    ],
+    "ko": [
+      "출력 링크는 언제 만료되나요?",
+      "내 저장소에 어떻게 저장하나요?",
+      "파일은 어떤 형식인가요?"
+    ],
+    "fr": [
+      "Quand les liens de sortie cessent-ils de fonctionner ?",
+      "Comment enregistrer un fichier dans mon propre stockage ?",
+      "Dans quel format est le fichier ?"
+    ],
+    "pt-br": [
+      "Quando os links de saída param de funcionar?",
+      "Como salvo um arquivo no meu armazenamento?",
+      "Em que formato vem o arquivo?"
+    ]
+  },
+  "/characters": {
+    "en": [
+      "What can I make with Characters?",
+      "What is the fastest way to start?",
+      "Can I bring my own agent?"
+    ],
+    "ja": [
+      "Charactersで何を作れますか？",
+      "いちばん早く始める方法は？",
+      "自分のエージェントを使えますか？"
+    ],
+    "ko": [
+      "Characters로 무엇을 만들 수 있나요?",
+      "가장 빠르게 시작하는 방법은?",
+      "내 에이전트를 사용할 수 있나요?"
+    ],
+    "fr": [
+      "Que puis-je créer avec Characters ?",
+      "Quel est le moyen le plus rapide de commencer ?",
+      "Puis-je utiliser mon propre agent ?"
+    ],
+    "pt-br": [
+      "O que posso criar com Characters?",
+      "Qual é o jeito mais rápido de começar?",
+      "Posso usar meu próprio agente?"
+    ]
+  },
+  "/characters/concepts": {
+    "en": [
+      "What happens in a session?",
+      "What makes a good picture for an avatar?",
+      "Can I read a call afterwards?"
+    ],
+    "ja": [
+      "セッションでは何が起こりますか？",
+      "アバターに向いた画像は？",
+      "通話の内容を後から読めますか？"
+    ],
+    "ko": [
+      "세션에서는 무슨 일이 일어나나요?",
+      "아바타에는 어떤 이미지가 좋나요?",
+      "통화 내용을 나중에 볼 수 있나요?"
+    ],
+    "fr": [
+      "Que se passe-t-il pendant une session ?",
+      "Quelle image convient à un avatar ?",
+      "Puis-je relire un appel ensuite ?"
+    ],
+    "pt-br": [
+      "O que acontece em uma sessão?",
+      "Que imagem funciona bem para um avatar?",
+      "Posso ler uma chamada depois?"
+    ]
+  },
+  "/characters/create-your-own": {
+    "en": [
+      "How do I create my own avatar?",
+      "What should I write in the instructions?",
+      "Can I change it later?"
+    ],
+    "ja": [
+      "自分のアバターを作るには？",
+      "指示には何を書けばよいですか？",
+      "後から変更できますか？"
+    ],
+    "ko": [
+      "나만의 아바타는 어떻게 만드나요?",
+      "지침에는 무엇을 써야 하나요?",
+      "나중에 바꿀 수 있나요?"
+    ],
+    "fr": [
+      "Comment créer mon propre avatar ?",
+      "Que faut-il écrire dans les instructions ?",
+      "Puis-je le modifier plus tard ?"
+    ],
+    "pt-br": [
+      "Como crio meu próprio avatar?",
+      "O que devo escrever nas instruções?",
+      "Posso mudar isso depois?"
+    ]
+  },
+  "/characters/custom-voice": {
+    "en": [
+      "How do I describe a voice?",
+      "What do I need to copy a voice?",
+      "How do I give a voice to a character?"
+    ],
+    "ja": [
+      "声はどう説明すればよいですか？",
+      "声をコピーするには何が必要ですか？",
+      "キャラクターに声を付けるには？"
+    ],
+    "ko": [
+      "목소리는 어떻게 설명하나요?",
+      "목소리를 복제하려면 무엇이 필요한가요?",
+      "캐릭터에 목소리를 어떻게 넣나요?"
+    ],
+    "fr": [
+      "Comment décrire une voix ?",
+      "Que faut-il pour copier une voix ?",
+      "Comment donner une voix à un personnage ?"
+    ],
+    "pt-br": [
+      "Como descrevo uma voz?",
+      "O que preciso para copiar uma voz?",
+      "Como dou uma voz a um personagem?"
+    ]
+  },
+  "/characters/documents": {
+    "en": [
+      "What should I put in a document?",
+      "How do I link a document to a character?",
+      "How long can a document be?"
+    ],
+    "ja": [
+      "ドキュメントには何を入れるべきですか？",
+      "ドキュメントをキャラクターに紐付けるには？",
+      "ドキュメントの長さの上限は？"
+    ],
+    "ko": [
+      "문서에는 무엇을 넣어야 하나요?",
+      "문서를 캐릭터에 어떻게 연결하나요?",
+      "문서는 얼마나 길 수 있나요?"
+    ],
+    "fr": [
+      "Que mettre dans un document ?",
+      "Comment associer un document à un personnage ?",
+      "Quelle longueur un document peut-il faire ?"
+    ],
+    "pt-br": [
+      "O que devo colocar em um documento?",
+      "Como vinculo um documento a um personagem?",
+      "Qual pode ser o tamanho de um documento?"
+    ]
+  },
+  "/characters/elevenlabs": {
+    "en": [
+      "Who does what, Runway or ElevenLabs?",
+      "What do I need before I start?",
+      "Show me the server route"
+    ],
+    "ja": [
+      "RunwayとElevenLabsの役割分担は？",
+      "始める前に何が必要ですか？",
+      "サーバー側のルートを見せて"
+    ],
+    "ko": [
+      "Runway와 ElevenLabs는 각각 무엇을 하나요?",
+      "시작하기 전에 무엇이 필요한가요?",
+      "서버 라우트를 보여 줘"
+    ],
+    "fr": [
+      "Qui fait quoi, Runway ou ElevenLabs ?",
+      "De quoi ai-je besoin avant de commencer ?",
+      "Montre-moi la route côté serveur"
+    ],
+    "pt-br": [
+      "Quem faz o quê, Runway ou ElevenLabs?",
+      "Do que preciso antes de começar?",
+      "Mostre a rota do servidor"
+    ]
+  },
+  "/characters/integration": {
+    "en": [
+      "How do the parts fit together?",
+      "Can I use it without React?",
+      "Which browsers work?"
+    ],
+    "ja": [
+      "各部分はどうつながりますか？",
+      "Reactなしで使えますか？",
+      "対応しているブラウザは？"
+    ],
+    "ko": [
+      "각 부분은 어떻게 연결되나요?",
+      "React 없이 사용할 수 있나요?",
+      "어떤 브라우저에서 작동하나요?"
+    ],
+    "fr": [
+      "Comment les éléments s’articulent-ils ?",
+      "Puis-je l’utiliser sans React ?",
+      "Quels navigateurs sont pris en charge ?"
+    ],
+    "pt-br": [
+      "Como as partes se encaixam?",
+      "Posso usar sem React?",
+      "Quais navegadores funcionam?"
+    ]
+  },
+  "/characters/livekit": {
+    "en": [
+      "What does the LiveKit plugin do?",
+      "How do I add the character to my agent?",
+      "What if the character can't start?"
+    ],
+    "ja": [
+      "LiveKitプラグインは何をしますか？",
+      "エージェントにキャラクターを追加するには？",
+      "キャラクターが開始できないときは？"
+    ],
+    "ko": [
+      "LiveKit 플러그인은 무엇을 하나요?",
+      "에이전트에 캐릭터를 어떻게 추가하나요?",
+      "캐릭터가 시작되지 않으면 어떻게 하나요?"
+    ],
+    "fr": [
+      "À quoi sert le plugin LiveKit ?",
+      "Comment ajouter le personnage à mon agent ?",
+      "Que faire si le personnage ne démarre pas ?"
+    ],
+    "pt-br": [
+      "O que o plugin do LiveKit faz?",
+      "Como adiciono o personagem ao meu agente?",
+      "E se o personagem não iniciar?"
+    ]
+  },
+  "/characters/quickstart": {
+    "en": [
+      "How do I run the sample app?",
+      "What do I need before I start?",
+      "Why doesn't the call start?"
+    ],
+    "ja": [
+      "サンプルアプリはどう実行しますか？",
+      "始める前に何が必要ですか？",
+      "通話が始まらないのはなぜですか？"
+    ],
+    "ko": [
+      "샘플 앱은 어떻게 실행하나요?",
+      "시작하기 전에 무엇이 필요한가요?",
+      "왜 통화가 시작되지 않나요?"
+    ],
+    "fr": [
+      "Comment lancer l’application d’exemple ?",
+      "De quoi ai-je besoin avant de commencer ?",
+      "Pourquoi l’appel ne démarre-t-il pas ?"
+    ],
+    "pt-br": [
+      "Como executo o app de exemplo?",
+      "Do que preciso antes de começar?",
+      "Por que a chamada não começa?"
+    ]
+  },
+  "/characters/screens": {
+    "en": [
+      "Can the character see my screen?",
+      "How do I turn the camera off?",
+      "How do I add my own buttons?"
+    ],
+    "ja": [
+      "キャラクターは画面を見られますか？",
+      "カメラをオフにするには？",
+      "独自のボタンを追加するには？"
+    ],
+    "ko": [
+      "캐릭터가 내 화면을 볼 수 있나요?",
+      "카메라는 어떻게 끄나요?",
+      "내 버튼을 어떻게 추가하나요?"
+    ],
+    "fr": [
+      "Le personnage peut-il voir mon écran ?",
+      "Comment désactiver la caméra ?",
+      "Comment ajouter mes propres boutons ?"
+    ],
+    "pt-br": [
+      "O personagem consegue ver minha tela?",
+      "Como desligo a câmera?",
+      "Como adiciono meus próprios botões?"
+    ]
+  },
+  "/characters/tools": {
+    "en": [
+      "What happens when a tool is called?",
+      "Do I need a client tool or a server tool?",
+      "What can I use tools for?"
+    ],
+    "ja": [
+      "ツールが呼び出されると何が起こりますか？",
+      "クライアントツールとサーバーツールのどちらが必要ですか？",
+      "ツールは何に使えますか？"
+    ],
+    "ko": [
+      "도구가 호출되면 무슨 일이 일어나나요?",
+      "클라이언트 도구와 서버 도구 중 무엇이 필요한가요?",
+      "도구는 어디에 쓸 수 있나요?"
+    ],
+    "fr": [
+      "Que se passe-t-il quand un outil est appelé ?",
+      "Faut-il un outil client ou un outil serveur ?",
+      "À quoi servent les outils ?"
+    ],
+    "pt-br": [
+      "O que acontece quando uma ferramenta é chamada?",
+      "Preciso de uma ferramenta de cliente ou de servidor?",
+      "Para que servem as ferramentas?"
+    ]
+  },
+  "/characters/tools/best-practices": {
+    "en": [
+      "How do I describe a tool well?",
+      "Why isn't my tool being called?",
+      "How should I test a tool?"
+    ],
+    "ja": [
+      "ツールを上手に説明するには？",
+      "ツールが呼び出されないのはなぜですか？",
+      "ツールはどうテストすればよいですか？"
+    ],
+    "ko": [
+      "도구를 어떻게 잘 설명하나요?",
+      "왜 도구가 호출되지 않나요?",
+      "도구는 어떻게 테스트하나요?"
+    ],
+    "fr": [
+      "Comment bien décrire un outil ?",
+      "Pourquoi mon outil n’est-il pas appelé ?",
+      "Comment tester un outil ?"
+    ],
+    "pt-br": [
+      "Como descrevo bem uma ferramenta?",
+      "Por que minha ferramenta não é chamada?",
+      "Como devo testar uma ferramenta?"
+    ]
+  },
+  "/characters/tools/client-tools": {
+    "en": [
+      "How do I send a tool with the session?",
+      "How does my page react to a tool?",
+      "Which page actions are ready to use?"
+    ],
+    "ja": [
+      "セッションと一緒にツールを送るには？",
+      "ページはツールにどう反応しますか？",
+      "すぐに使えるページ操作は？"
+    ],
+    "ko": [
+      "세션과 함께 도구를 어떻게 보내나요?",
+      "페이지는 도구에 어떻게 반응하나요?",
+      "바로 쓸 수 있는 페이지 동작은 무엇인가요?"
+    ],
+    "fr": [
+      "Comment envoyer un outil avec la session ?",
+      "Comment ma page réagit-elle à un outil ?",
+      "Quelles actions de page sont prêtes à l’emploi ?"
+    ],
+    "pt-br": [
+      "Como envio uma ferramenta com a sessão?",
+      "Como minha página reage a uma ferramenta?",
+      "Quais ações de página já vêm prontas?"
+    ]
+  },
+  "/characters/tools/server-tools": {
+    "en": [
+      "How does my server answer a tool?",
+      "How long can a tool take?",
+      "What happens if a tool fails?"
+    ],
+    "ja": [
+      "サーバーはツールにどう応答しますか？",
+      "ツールの制限時間は？",
+      "ツールが失敗するとどうなりますか？"
+    ],
+    "ko": [
+      "서버는 도구에 어떻게 응답하나요?",
+      "도구는 얼마나 오래 걸려도 되나요?",
+      "도구가 실패하면 어떻게 되나요?"
+    ],
+    "fr": [
+      "Comment mon serveur répond-il à un outil ?",
+      "Combien de temps un outil peut-il prendre ?",
+      "Que se passe-t-il si un outil échoue ?"
+    ],
+    "pt-br": [
+      "Como meu servidor responde a uma ferramenta?",
+      "Quanto tempo uma ferramenta pode levar?",
+      "O que acontece se uma ferramenta falhar?"
+    ]
+  },
+  "/characters/tools/reference": {
+    "en": [
+      "Which fields does a tool need?",
+      "Which value types can I use?",
+      "What are the limits for tools?"
+    ],
+    "ja": [
+      "ツールに必要なフィールドは？",
+      "使える値の型は？",
+      "ツールの制限は何ですか？"
+    ],
+    "ko": [
+      "도구에는 어떤 필드가 필요한가요?",
+      "어떤 값 유형을 쓸 수 있나요?",
+      "도구의 제한은 무엇인가요?"
+    ],
+    "fr": [
+      "Quels champs faut-il pour un outil ?",
+      "Quels types de valeurs puis-je utiliser ?",
+      "Quelles sont les limites des outils ?"
+    ],
+    "pt-br": [
+      "Quais campos uma ferramenta precisa?",
+      "Quais tipos de valor posso usar?",
+      "Quais são os limites das ferramentas?"
+    ]
+  },
+  "/characters/troubleshooting": {
+    "en": [
+      "Why is there no sound or picture?",
+      "How do I see the error?",
+      "What should I send when I ask for help?"
+    ],
+    "ja": [
+      "音や映像が出ないのはなぜですか？",
+      "エラーを確認するには？",
+      "サポートには何を送ればよいですか？"
+    ],
+    "ko": [
+      "왜 소리나 화면이 나오지 않나요?",
+      "오류는 어떻게 확인하나요?",
+      "도움을 요청할 때 무엇을 보내야 하나요?"
+    ],
+    "fr": [
+      "Pourquoi n’y a-t-il ni son ni image ?",
+      "Comment voir l’erreur ?",
+      "Que faut-il envoyer pour demander de l’aide ?"
+    ],
+    "pt-br": [
+      "Por que não há som nem imagem?",
+      "Como vejo o erro?",
+      "O que devo enviar ao pedir ajuda?"
+    ]
+  },
+  "/characters/video-meeting": {
+    "en": [
+      "How do I send a character to a meeting?",
+      "Which meeting apps work?",
+      "How do I mute it or make it leave?"
+    ],
+    "ja": [
+      "キャラクターを会議に参加させるには？",
+      "対応している会議アプリは？",
+      "ミュートや退出はどうしますか？"
+    ],
+    "ko": [
+      "캐릭터를 회의에 어떻게 보내나요?",
+      "어떤 회의 앱을 지원하나요?",
+      "음소거하거나 내보내려면 어떻게 하나요?"
+    ],
+    "fr": [
+      "Comment envoyer un personnage dans une réunion ?",
+      "Quelles applications de réunion fonctionnent ?",
+      "Comment couper son micro ou le faire partir ?"
+    ],
+    "pt-br": [
+      "Como envio um personagem para uma reunião?",
+      "Quais apps de reunião funcionam?",
+      "Como silencio ou faço o personagem sair?"
+    ]
+  },
+  "/characters/widget": {
+    "en": [
+      "Is the widget right for me?",
+      "How do I add it to my site?",
+      "Can I change how it looks?"
+    ],
+    "ja": [
+      "ウィジェットは自分に合っていますか？",
+      "自分のサイトに追加するには？",
+      "見た目を変えられますか？"
+    ],
+    "ko": [
+      "위젯이 나에게 맞나요?",
+      "내 사이트에 어떻게 추가하나요?",
+      "모양을 바꿀 수 있나요?"
+    ],
+    "fr": [
+      "Le widget me convient-il ?",
+      "Comment l’ajouter à mon site ?",
+      "Puis-je modifier son apparence ?"
+    ],
+    "pt-br": [
+      "O widget é a opção certa para mim?",
+      "Como adiciono ao meu site?",
+      "Posso mudar a aparência?"
+    ]
+  },
+  "/errors/errors": {
+    "en": [
+      "Which errors should I retry?",
+      "What does a 429 error mean?",
+      "What happens when credits run out?"
+    ],
+    "ja": [
+      "再試行すべきエラーは？",
+      "429エラーは何を意味しますか？",
+      "クレジットがなくなるとどうなりますか？"
+    ],
+    "ko": [
+      "어떤 오류를 재시도해야 하나요?",
+      "429 오류는 무슨 뜻인가요?",
+      "크레딧이 떨어지면 어떻게 되나요?"
+    ],
+    "fr": [
+      "Quelles erreurs faut-il réessayer ?",
+      "Que signifie une erreur 429 ?",
+      "Que se passe-t-il quand les crédits sont épuisés ?"
+    ],
+    "pt-br": [
+      "Quais erros devo tentar de novo?",
+      "O que significa um erro 429?",
+      "O que acontece quando os créditos acabam?"
+    ]
+  },
+  "/errors/task-failures": {
+    "en": [
+      "Which failures can I retry?",
+      "What does INTERNAL.BAD_OUTPUT mean?",
+      "Do failed tasks cost credits?"
+    ],
+    "ja": [
+      "再試行できる失敗は？",
+      "INTERNAL.BAD_OUTPUTとは何ですか？",
+      "失敗したタスクにもクレジットはかかりますか？"
+    ],
+    "ko": [
+      "어떤 실패를 재시도할 수 있나요?",
+      "INTERNAL.BAD_OUTPUT는 무슨 뜻인가요?",
+      "실패한 작업에도 크레딧이 드나요?"
+    ],
+    "fr": [
+      "Quels échecs puis-je réessayer ?",
+      "Que signifie INTERNAL.BAD_OUTPUT ?",
+      "Une tâche en échec coûte-t-elle des crédits ?"
+    ],
+    "pt-br": [
+      "Quais falhas posso tentar de novo?",
+      "O que significa INTERNAL.BAD_OUTPUT?",
+      "Tarefas com falha gastam créditos?"
+    ]
+  },
+  "/errors/troubleshooting": {
+    "en": [
+      "Why do I get a 401 error?",
+      "Why was my file refused?",
+      "What does \"No eligible model\" mean?"
+    ],
+    "ja": [
+      "401エラーが出るのはなぜですか？",
+      "ファイルが拒否されたのはなぜですか？",
+      "「No eligible model」とは何ですか？"
+    ],
+    "ko": [
+      "왜 401 오류가 발생하나요?",
+      "왜 파일이 거부되었나요?",
+      "\"No eligible model\"은 무슨 뜻인가요?"
+    ],
+    "fr": [
+      "Pourquoi est-ce que j’obtiens une erreur 401 ?",
+      "Pourquoi mon fichier a-t-il été refusé ?",
+      "Que signifie « No eligible model » ?"
+    ],
+    "pt-br": [
+      "Por que recebo um erro 401?",
+      "Por que meu arquivo foi recusado?",
+      "O que significa \"No eligible model\"?"
+    ]
+  },
+  "/guides/3d": {
+    "en": [
+      "Which 3D model should I pick?",
+      "How do I make a 3D object from a picture?",
+      "What file do I get?"
+    ],
+    "ja": [
+      "どの3Dモデルを選べばよいですか？",
+      "画像から3Dオブジェクトを作るには？",
+      "どんなファイルを受け取れますか？"
+    ],
+    "ko": [
+      "어떤 3D 모델을 골라야 하나요?",
+      "이미지로 3D 객체를 어떻게 만드나요?",
+      "어떤 파일을 받게 되나요?"
+    ],
+    "fr": [
+      "Quel modèle 3D choisir ?",
+      "Comment créer un objet 3D à partir d’une image ?",
+      "Quel fichier vais-je recevoir ?"
+    ],
+    "pt-br": [
+      "Qual modelo 3D devo escolher?",
+      "Como crio um objeto 3D a partir de uma imagem?",
+      "Que arquivo eu recebo?"
+    ]
+  },
+  "/guides/ai-tools": {
+    "en": [
+      "How do I connect my AI tool to Runway?",
+      "Should I use the MCP or the plugin?",
+      "How do I keep my key safe with an AI tool?"
+    ],
+    "ja": [
+      "AIツールをRunwayに接続するには？",
+      "MCPとプラグインのどちらを使うべきですか？",
+      "AIツールでキーを安全に保つには？"
+    ],
+    "ko": [
+      "AI 도구를 Runway에 어떻게 연결하나요?",
+      "MCP와 플러그인 중 무엇을 써야 하나요?",
+      "AI 도구에서 키를 어떻게 안전하게 지키나요?"
+    ],
+    "fr": [
+      "Comment connecter mon outil d’IA à Runway ?",
+      "Faut-il utiliser le MCP ou le plugin ?",
+      "Comment protéger ma clé avec un outil d’IA ?"
+    ],
+    "pt-br": [
+      "Como conecto minha ferramenta de IA à Runway?",
+      "Devo usar o MCP ou o plugin?",
+      "Como mantenho minha chave segura com uma ferramenta de IA?"
+    ]
+  },
+  "/guides/api-keys": {
+    "en": [
+      "How do I replace a key?",
+      "What should I do if a key leaks?",
+      "Where should I keep my key?"
+    ],
+    "ja": [
+      "キーを交換するには？",
+      "キーが漏れたらどうすればよいですか？",
+      "キーはどこに保存すればよいですか？"
+    ],
+    "ko": [
+      "키는 어떻게 교체하나요?",
+      "키가 유출되면 어떻게 하나요?",
+      "키는 어디에 보관해야 하나요?"
+    ],
+    "fr": [
+      "Comment remplacer une clé ?",
+      "Que faire si une clé fuite ?",
+      "Où dois-je conserver ma clé ?"
+    ],
+    "pt-br": [
+      "Como troco uma chave?",
+      "O que faço se uma chave vazar?",
+      "Onde devo guardar minha chave?"
+    ]
+  },
+  "/guides/audio": {
+    "en": [
+      "How do I turn text into speech?",
+      "How do I add sound to a video?",
+      "Can I remove background noise?"
+    ],
+    "ja": [
+      "テキストを音声にするには？",
+      "動画に音を付けるには？",
+      "背景の雑音を消せますか？"
+    ],
+    "ko": [
+      "텍스트를 음성으로 어떻게 바꾸나요?",
+      "동영상에 소리를 어떻게 넣나요?",
+      "배경 소음을 제거할 수 있나요?"
+    ],
+    "fr": [
+      "Comment transformer du texte en voix ?",
+      "Comment ajouter du son à une vidéo ?",
+      "Puis-je supprimer le bruit de fond ?"
+    ],
+    "pt-br": [
+      "Como transformo texto em fala?",
+      "Como adiciono som a um vídeo?",
+      "Posso remover o ruído de fundo?"
+    ]
+  },
+  "/guides/authentication": {
+    "en": [
+      "How do I send my key with a request?",
+      "Which key should I use?",
+      "Why was my key refused?"
+    ],
+    "ja": [
+      "リクエストでキーを送るには？",
+      "どのキーを使うべきですか？",
+      "キーが拒否されたのはなぜですか？"
+    ],
+    "ko": [
+      "요청에 키를 어떻게 보내나요?",
+      "어떤 키를 사용해야 하나요?",
+      "왜 키가 거부되었나요?"
+    ],
+    "fr": [
+      "Comment envoyer ma clé avec une requête ?",
+      "Quelle clé utiliser ?",
+      "Pourquoi ma clé a-t-elle été refusée ?"
+    ],
+    "pt-br": [
+      "Como envio minha chave em uma requisição?",
+      "Qual chave devo usar?",
+      "Por que minha chave foi recusada?"
+    ]
+  },
+  "/guides/choose-a-model": {
+    "en": [
+      "Which model is best for product videos?",
+      "Which video model costs the least?",
+      "How should I test models before I decide?"
+    ],
+    "ja": [
+      "商品動画に向いたモデルは？",
+      "いちばん安い動画モデルは？",
+      "決める前にモデルをどう試せばよいですか？"
+    ],
+    "ko": [
+      "제품 동영상에는 어떤 모델이 좋나요?",
+      "가장 저렴한 동영상 모델은 무엇인가요?",
+      "결정하기 전에 모델을 어떻게 테스트하나요?"
+    ],
+    "fr": [
+      "Quel modèle convient aux vidéos de produits ?",
+      "Quel modèle vidéo coûte le moins cher ?",
+      "Comment tester les modèles avant de choisir ?"
+    ],
+    "pt-br": [
+      "Qual modelo é melhor para vídeos de produto?",
+      "Qual modelo de vídeo custa menos?",
+      "Como testo os modelos antes de decidir?"
+    ]
+  },
+  "/guides/enterprise": {
+    "en": [
+      "When do I need Enterprise?",
+      "What changes with Enterprise?",
+      "How do I get in touch?"
+    ],
+    "ja": [
+      "Enterpriseが必要になるのはいつですか？",
+      "Enterpriseでは何が変わりますか？",
+      "問い合わせるには？"
+    ],
+    "ko": [
+      "언제 Enterprise가 필요한가요?",
+      "Enterprise에서는 무엇이 달라지나요?",
+      "어떻게 문의하나요?"
+    ],
+    "fr": [
+      "Quand ai-je besoin d’Enterprise ?",
+      "Que change Enterprise ?",
+      "Comment vous contacter ?"
+    ],
+    "pt-br": [
+      "Quando preciso do Enterprise?",
+      "O que muda com o Enterprise?",
+      "Como entro em contato?"
+    ]
+  },
+  "/guides/go-live": {
+    "en": [
+      "What should I check before launch?",
+      "What should I watch after launch?",
+      "How do I avoid a suspension?"
+    ],
+    "ja": [
+      "公開前に何を確認すべきですか？",
+      "公開後は何を見ればよいですか？",
+      "停止を避けるには？"
+    ],
+    "ko": [
+      "출시 전에 무엇을 확인해야 하나요?",
+      "출시 후에는 무엇을 지켜봐야 하나요?",
+      "계정 정지를 어떻게 피하나요?"
+    ],
+    "fr": [
+      "Que vérifier avant le lancement ?",
+      "Que surveiller après le lancement ?",
+      "Comment éviter une suspension ?"
+    ],
+    "pt-br": [
+      "O que devo conferir antes do lançamento?",
+      "O que devo acompanhar depois do lançamento?",
+      "Como evito uma suspensão?"
+    ]
+  },
+  "/guides/image": {
+    "en": [
+      "How do I make an image from a prompt?",
+      "How do I use reference images?",
+      "Can I edit only one part of an image?"
+    ],
+    "ja": [
+      "プロンプトから画像を作るには？",
+      "参照画像はどう使いますか？",
+      "画像の一部だけを編集できますか？"
+    ],
+    "ko": [
+      "프롬프트로 이미지를 어떻게 만드나요?",
+      "참조 이미지는 어떻게 사용하나요?",
+      "이미지의 한 부분만 편집할 수 있나요?"
+    ],
+    "fr": [
+      "Comment créer une image à partir d’un prompt ?",
+      "Comment utiliser des images de référence ?",
+      "Puis-je modifier une seule partie d’une image ?"
+    ],
+    "pt-br": [
+      "Como crio uma imagem a partir de um prompt?",
+      "Como uso imagens de referência?",
+      "Posso editar só uma parte da imagem?"
+    ]
+  },
+  "/guides/limits": {
+    "en": [
+      "How many tasks can I run at once?",
+      "Which limit did I reach?",
+      "How do I get higher limits?"
+    ],
+    "ja": [
+      "同時に実行できるタスクの数は？",
+      "どの上限に達したのですか？",
+      "上限を引き上げるには？"
+    ],
+    "ko": [
+      "동시에 몇 개의 작업을 실행할 수 있나요?",
+      "어떤 한도에 도달했나요?",
+      "한도를 어떻게 높이나요?"
+    ],
+    "fr": [
+      "Combien de tâches puis-je lancer en même temps ?",
+      "Quelle limite ai-je atteinte ?",
+      "Comment obtenir des limites plus élevées ?"
+    ],
+    "pt-br": [
+      "Quantas tarefas posso executar ao mesmo tempo?",
+      "Qual limite eu atingi?",
+      "Como consigo limites maiores?"
+    ]
+  },
+  "/guides/mcp": {
+    "en": [
+      "How do I connect Claude Code?",
+      "How do I connect Cursor?",
+      "How do I check the connection?"
+    ],
+    "ja": [
+      "Claude Codeを接続するには？",
+      "Cursorを接続するには？",
+      "接続を確認するには？"
+    ],
+    "ko": [
+      "Claude Code는 어떻게 연결하나요?",
+      "Cursor는 어떻게 연결하나요?",
+      "연결은 어떻게 확인하나요?"
+    ],
+    "fr": [
+      "Comment connecter Claude Code ?",
+      "Comment connecter Cursor ?",
+      "Comment vérifier la connexion ?"
+    ],
+    "pt-br": [
+      "Como conecto o Claude Code?",
+      "Como conecto o Cursor?",
+      "Como verifico a conexão?"
+    ]
+  },
+  "/guides/model-availability": {
+    "en": [
+      "What happens when a model retires?",
+      "Why is a model turned off for me?",
+      "How do I avoid surprises?"
+    ],
+    "ja": [
+      "モデルが終了するとどうなりますか？",
+      "モデルが使えないのはなぜですか？",
+      "急な変更に備えるには？"
+    ],
+    "ko": [
+      "모델이 종료되면 어떻게 되나요?",
+      "왜 모델이 꺼져 있나요?",
+      "갑작스러운 변화에 어떻게 대비하나요?"
+    ],
+    "fr": [
+      "Que se passe-t-il quand un modèle est retiré ?",
+      "Pourquoi un modèle est-il désactivé pour moi ?",
+      "Comment éviter les surprises ?"
+    ],
+    "pt-br": [
+      "O que acontece quando um modelo é desativado?",
+      "Por que um modelo está desligado para mim?",
+      "Como evito surpresas?"
+    ]
+  },
+  "/guides/models": {
+    "en": [
+      "Which models make video?",
+      "Which models make sound or speech?",
+      "How do I choose a model?"
+    ],
+    "ja": [
+      "動画を作れるモデルは？",
+      "音や音声を作れるモデルは？",
+      "モデルはどう選べばよいですか？"
+    ],
+    "ko": [
+      "동영상을 만드는 모델은 무엇인가요?",
+      "소리나 음성을 만드는 모델은 무엇인가요?",
+      "모델은 어떻게 고르나요?"
+    ],
+    "fr": [
+      "Quels modèles créent des vidéos ?",
+      "Quels modèles créent du son ou de la voix ?",
+      "Comment choisir un modèle ?"
+    ],
+    "pt-br": [
+      "Quais modelos criam vídeo?",
+      "Quais modelos criam som ou fala?",
+      "Como escolho um modelo?"
+    ]
+  },
+  "/guides/plugin": {
+    "en": [
+      "What does the plugin add?",
+      "How do I install it in Claude Code?",
+      "How do I check that it works?"
+    ],
+    "ja": [
+      "プラグインで何ができるようになりますか？",
+      "Claude Codeにインストールするには？",
+      "動作を確認するには？"
+    ],
+    "ko": [
+      "플러그인은 무엇을 추가하나요?",
+      "Claude Code에 어떻게 설치하나요?",
+      "작동하는지 어떻게 확인하나요?"
+    ],
+    "fr": [
+      "Qu’ajoute le plugin ?",
+      "Comment l’installer dans Claude Code ?",
+      "Comment vérifier qu’il fonctionne ?"
+    ],
+    "pt-br": [
+      "O que o plugin adiciona?",
+      "Como instalo no Claude Code?",
+      "Como verifico se funciona?"
+    ]
+  },
+  "/guides/pricing": {
+    "en": [
+      "How much does a video cost?",
+      "How much is one credit?",
+      "How do I work out a price?"
+    ],
+    "ja": [
+      "動画の料金はいくらですか？",
+      "1クレジットはいくらですか？",
+      "料金はどう計算しますか？"
+    ],
+    "ko": [
+      "동영상 비용은 얼마인가요?",
+      "크레딧 하나는 얼마인가요?",
+      "가격은 어떻게 계산하나요?"
+    ],
+    "fr": [
+      "Combien coûte une vidéo ?",
+      "Combien vaut un crédit ?",
+      "Comment calculer un prix ?"
+    ],
+    "pt-br": [
+      "Quanto custa um vídeo?",
+      "Quanto vale um crédito?",
+      "Como calculo um preço?"
+    ]
+  },
+  "/guides/professional-outputs": {
+    "en": [
+      "How do I get a ProRes file?",
+      "Which models can make HDR?",
+      "How much more does it cost?"
+    ],
+    "ja": [
+      "ProResファイルを受け取るには？",
+      "HDRに対応するモデルは？",
+      "追加料金はいくらですか？"
+    ],
+    "ko": [
+      "ProRes 파일은 어떻게 받나요?",
+      "어떤 모델이 HDR을 만들 수 있나요?",
+      "비용이 얼마나 더 드나요?"
+    ],
+    "fr": [
+      "Comment obtenir un fichier ProRes ?",
+      "Quels modèles prennent en charge le HDR ?",
+      "Quel est le surcoût ?"
+    ],
+    "pt-br": [
+      "Como consigo um arquivo ProRes?",
+      "Quais modelos fazem HDR?",
+      "Quanto custa a mais?"
+    ]
+  },
+  "/guides/projects-and-environments": {
+    "en": [
+      "What belongs in a project?",
+      "How should I separate staging and production?",
+      "Do projects share credits?"
+    ],
+    "ja": [
+      "プロジェクトには何を入れますか？",
+      "ステージングと本番はどう分ければよいですか？",
+      "プロジェクト間でクレジットは共有されますか？"
+    ],
+    "ko": [
+      "프로젝트에는 무엇이 들어가나요?",
+      "스테이징과 프로덕션을 어떻게 나누나요?",
+      "프로젝트끼리 크레딧을 공유하나요?"
+    ],
+    "fr": [
+      "Que met-on dans un projet ?",
+      "Comment séparer la préproduction et la production ?",
+      "Les projets partagent-ils leurs crédits ?"
+    ],
+    "pt-br": [
+      "O que fica em um projeto?",
+      "Como separo staging e produção?",
+      "Os projetos compartilham créditos?"
+    ]
+  },
+  "/guides/setup": {
+    "en": [
+      "What is the smallest amount I can buy?",
+      "How do I create a key?",
+      "How do I set the key on my computer?"
+    ],
+    "ja": [
+      "購入できる最小額は？",
+      "キーはどう作成しますか？",
+      "コンピューターにキーを設定するには？"
+    ],
+    "ko": [
+      "최소 구매 금액은 얼마인가요?",
+      "키는 어떻게 만드나요?",
+      "컴퓨터에 키를 어떻게 설정하나요?"
+    ],
+    "fr": [
+      "Quel est l’achat minimum ?",
+      "Comment créer une clé ?",
+      "Comment définir la clé sur mon ordinateur ?"
+    ],
+    "pt-br": [
+      "Qual é a compra mínima?",
+      "Como crio uma chave?",
+      "Como configuro a chave no meu computador?"
+    ]
+  },
+  "/guides/task-lifecycle": {
+    "en": [
+      "What does each task state mean?",
+      "How often should I check a task?",
+      "How do I cancel a task?"
+    ],
+    "ja": [
+      "各タスクの状態は何を意味しますか？",
+      "タスクはどのくらいの頻度で確認すべきですか？",
+      "タスクをキャンセルするには？"
+    ],
+    "ko": [
+      "각 작업 상태는 무슨 뜻인가요?",
+      "작업을 얼마나 자주 확인해야 하나요?",
+      "작업은 어떻게 취소하나요?"
+    ],
+    "fr": [
+      "Que signifie chaque état d’une tâche ?",
+      "À quelle fréquence vérifier une tâche ?",
+      "Comment annuler une tâche ?"
+    ],
+    "pt-br": [
+      "O que significa cada estado da tarefa?",
+      "Com que frequência devo consultar uma tarefa?",
+      "Como cancelo uma tarefa?"
+    ]
+  },
+  "/guides/upscale-hdr": {
+    "en": [
+      "How do I upscale a video to 4K?",
+      "Which model should I use?",
+      "How do I change the frame rate?"
+    ],
+    "ja": [
+      "動画を4Kに拡大するには？",
+      "どのモデルを使うべきですか？",
+      "フレームレートを変えるには？"
+    ],
+    "ko": [
+      "동영상을 4K로 어떻게 업스케일하나요?",
+      "어떤 모델을 사용해야 하나요?",
+      "프레임 속도는 어떻게 바꾸나요?"
+    ],
+    "fr": [
+      "Comment passer une vidéo en 4K ?",
+      "Quel modèle utiliser ?",
+      "Comment modifier la fréquence d’images ?"
+    ],
+    "pt-br": [
+      "Como aumento um vídeo para 4K?",
+      "Qual modelo devo usar?",
+      "Como mudo a taxa de quadros?"
+    ]
+  },
+  "/guides/usage-and-performance": {
+    "en": [
+      "How do I check my balance?",
+      "Which numbers should I watch?",
+      "How do I make it faster?"
+    ],
+    "ja": [
+      "残高を確認するには？",
+      "どの数値を見ればよいですか？",
+      "速くするには？"
+    ],
+    "ko": [
+      "잔액은 어떻게 확인하나요?",
+      "어떤 수치를 지켜봐야 하나요?",
+      "어떻게 더 빠르게 할 수 있나요?"
+    ],
+    "fr": [
+      "Comment vérifier mon solde ?",
+      "Quels chiffres surveiller ?",
+      "Comment aller plus vite ?"
+    ],
+    "pt-br": [
+      "Como confiro meu saldo?",
+      "Quais números devo acompanhar?",
+      "Como deixo mais rápido?"
+    ]
+  },
+  "/guides/using-the-api": {
+    "en": [
+      "How does a request work?",
+      "How do I turn an image into a video?",
+      "Can I send a file instead of a link?"
+    ],
+    "ja": [
+      "リクエストはどう動きますか？",
+      "画像を動画にするには？",
+      "リンクの代わりにファイルを送れますか？"
+    ],
+    "ko": [
+      "요청은 어떻게 작동하나요?",
+      "이미지를 동영상으로 어떻게 바꾸나요?",
+      "링크 대신 파일을 보낼 수 있나요?"
+    ],
+    "fr": [
+      "Comment fonctionne une requête ?",
+      "Comment transformer une image en vidéo ?",
+      "Puis-je envoyer un fichier au lieu d’un lien ?"
+    ],
+    "pt-br": [
+      "Como funciona uma requisição?",
+      "Como transformo uma imagem em vídeo?",
+      "Posso enviar um arquivo em vez de um link?"
+    ]
+  },
+  "/guides/video": {
+    "en": [
+      "How do I animate an image?",
+      "How do I try ideas for less?",
+      "Can I edit a video I already have?"
+    ],
+    "ja": [
+      "画像を動かすには？",
+      "費用を抑えて試すには？",
+      "すでにある動画を編集できますか？"
+    ],
+    "ko": [
+      "이미지를 어떻게 움직이게 하나요?",
+      "비용을 줄이며 시험하려면?",
+      "이미 있는 동영상을 편집할 수 있나요?"
+    ],
+    "fr": [
+      "Comment animer une image ?",
+      "Comment tester des idées à moindre coût ?",
+      "Puis-je modifier une vidéo existante ?"
+    ],
+    "pt-br": [
+      "Como animo uma imagem?",
+      "Como testo ideias gastando menos?",
+      "Posso editar um vídeo que já tenho?"
+    ]
+  },
+  "/guides/webhooks": {
+    "en": [
+      "Does the API send webhooks today?",
+      "How do I send my own?",
+      "How do I know when a task is done?"
+    ],
+    "ja": [
+      "APIは今Webhookを送りますか？",
+      "自分で送るには？",
+      "タスクの完了を知るには？"
+    ],
+    "ko": [
+      "API가 지금 웹훅을 보내나요?",
+      "직접 보내려면 어떻게 하나요?",
+      "작업이 끝났는지 어떻게 아나요?"
+    ],
+    "fr": [
+      "L’API envoie-t-elle des webhooks aujourd’hui ?",
+      "Comment envoyer les miens ?",
+      "Comment savoir qu’une tâche est terminée ?"
+    ],
+    "pt-br": [
+      "A API envia webhooks hoje?",
+      "Como envio os meus?",
+      "Como sei que uma tarefa terminou?"
+    ]
+  },
+  "/model-routers": {
+    "en": [
+      "What does a router do?",
+      "When should I use one?",
+      "How do I get started?"
+    ],
+    "ja": [
+      "ルーターは何をしますか？",
+      "どんなときに使うべきですか？",
+      "始めるには？"
+    ],
+    "ko": [
+      "라우터는 무엇을 하나요?",
+      "언제 사용해야 하나요?",
+      "어떻게 시작하나요?"
+    ],
+    "fr": [
+      "Que fait un routeur ?",
+      "Quand en utiliser un ?",
+      "Comment commencer ?"
+    ],
+    "pt-br": ["O que um roteador faz?", "Quando devo usar um?", "Como começo?"]
+  },
+  "/model-routers/configuration": {
+    "en": [
+      "Which goal should I pick?",
+      "How do I set a price limit?",
+      "Can I choose which models it uses?"
+    ],
+    "ja": [
+      "どの目標を選ぶべきですか？",
+      "価格の上限を設定するには？",
+      "使うモデルを選べますか？"
+    ],
+    "ko": [
+      "어떤 목표를 골라야 하나요?",
+      "가격 한도는 어떻게 설정하나요?",
+      "사용할 모델을 고를 수 있나요?"
+    ],
+    "fr": [
+      "Quel objectif choisir ?",
+      "Comment fixer une limite de prix ?",
+      "Puis-je choisir les modèles qu’il utilise ?"
+    ],
+    "pt-br": [
+      "Qual objetivo devo escolher?",
+      "Como defino um limite de preço?",
+      "Posso escolher quais modelos ele usa?"
+    ]
+  },
+  "/model-routers/generating": {
+    "en": [
+      "How do I make a video with a router?",
+      "How do I see which model it picked?",
+      "Can I test it for free?"
+    ],
+    "ja": [
+      "ルーターで動画を作るには？",
+      "選ばれたモデルを確認するには？",
+      "無料で試せますか？"
+    ],
+    "ko": [
+      "라우터로 동영상을 어떻게 만드나요?",
+      "어떤 모델을 골랐는지 어떻게 보나요?",
+      "무료로 테스트할 수 있나요?"
+    ],
+    "fr": [
+      "Comment créer une vidéo avec un routeur ?",
+      "Comment voir le modèle choisi ?",
+      "Puis-je le tester gratuitement ?"
+    ],
+    "pt-br": [
+      "Como crio um vídeo com um roteador?",
+      "Como vejo qual modelo ele escolheu?",
+      "Posso testar de graça?"
+    ]
+  },
+  "/policies/data-and-retention": {
+    "en": [
+      "Does Runway train on my content?",
+      "How long is my content kept?",
+      "How do I delete an output?"
+    ],
+    "ja": [
+      "Runwayは私のコンテンツを学習に使いますか？",
+      "コンテンツはどのくらい保存されますか？",
+      "出力を削除するには？"
+    ],
+    "ko": [
+      "Runway가 내 콘텐츠로 학습하나요?",
+      "내 콘텐츠는 얼마나 보관되나요?",
+      "출력은 어떻게 삭제하나요?"
+    ],
+    "fr": [
+      "Runway s’entraîne-t-il sur mes contenus ?",
+      "Combien de temps mes contenus sont-ils conservés ?",
+      "Comment supprimer un résultat ?"
+    ],
+    "pt-br": [
+      "A Runway treina com o meu conteúdo?",
+      "Por quanto tempo meu conteúdo é guardado?",
+      "Como excluo uma saída?"
+    ]
+  },
+  "/policies/usage-rules": {
+    "en": [
+      "Which rules apply to every model?",
+      "Do some models have extra rules?",
+      "How should I ask people for consent?"
+    ],
+    "ja": [
+      "すべてのモデルに共通のルールは？",
+      "追加のルールがあるモデルはありますか？",
+      "同意はどう求めればよいですか？"
+    ],
+    "ko": [
+      "모든 모델에 적용되는 규칙은?",
+      "추가 규칙이 있는 모델이 있나요?",
+      "사람들에게 동의를 어떻게 받나요?"
+    ],
+    "fr": [
+      "Quelles règles s’appliquent à tous les modèles ?",
+      "Certains modèles ont-ils des règles en plus ?",
+      "Comment demander le consentement des personnes ?"
+    ],
+    "pt-br": [
+      "Quais regras valem para todos os modelos?",
+      "Alguns modelos têm regras extras?",
+      "Como peço o consentimento das pessoas?"
+    ]
+  },
+  "/policies/warnings-and-appeals": {
+    "en": [
+      "What happens before a suspension?",
+      "How do I notice a problem early?",
+      "How do I ask for a review?"
+    ],
+    "ja": [
+      "停止の前に何が起こりますか？",
+      "問題に早く気づくには？",
+      "見直しはどう依頼しますか？"
+    ],
+    "ko": [
+      "정지되기 전에 무슨 일이 일어나나요?",
+      "문제를 어떻게 일찍 알아차리나요?",
+      "검토는 어떻게 요청하나요?"
+    ],
+    "fr": [
+      "Que se passe-t-il avant une suspension ?",
+      "Comment repérer un problème à temps ?",
+      "Comment demander un réexamen ?"
+    ],
+    "pt-br": [
+      "O que acontece antes de uma suspensão?",
+      "Como percebo um problema cedo?",
+      "Como peço uma revisão?"
+    ]
+  },
+  "/recipes": {
+    "en": [
+      "Which recipe fits a product ad?",
+      "How does a recipe work?",
+      "Should I use a recipe or a model?"
+    ],
+    "ja": [
+      "商品広告に合うレシピは？",
+      "レシピはどう動きますか？",
+      "レシピとモデルのどちらを使うべきですか？"
+    ],
+    "ko": [
+      "제품 광고에는 어떤 레시피가 맞나요?",
+      "레시피는 어떻게 작동하나요?",
+      "레시피와 모델 중 무엇을 써야 하나요?"
+    ],
+    "fr": [
+      "Quelle recette pour une publicité produit ?",
+      "Comment fonctionne une recette ?",
+      "Faut-il utiliser une recette ou un modèle ?"
+    ],
+    "pt-br": [
+      "Qual receita serve para um anúncio de produto?",
+      "Como funciona uma receita?",
+      "Devo usar uma receita ou um modelo?"
+    ]
+  },
+  "/recipes/reference-media": {
+    "en": [
+      "What makes a good product photo?",
+      "Can I use photos of people?",
+      "What are the rules for every file?"
+    ],
+    "ja": [
+      "よい商品写真の条件は？",
+      "人物の写真を使えますか？",
+      "すべてのファイルに共通のルールは？"
+    ],
+    "ko": [
+      "좋은 제품 사진의 조건은?",
+      "사람 사진을 사용할 수 있나요?",
+      "모든 파일에 적용되는 규칙은?"
+    ],
+    "fr": [
+      "Qu’est-ce qu’une bonne photo de produit ?",
+      "Puis-je utiliser des photos de personnes ?",
+      "Quelles règles valent pour tous les fichiers ?"
+    ],
+    "pt-br": [
+      "O que faz uma boa foto de produto?",
+      "Posso usar fotos de pessoas?",
+      "Quais regras valem para todo arquivo?"
+    ]
+  },
+  "/sample-apps": {
+    "en": [
+      "Which sample app should I start with?",
+      "What do I need to run one?",
+      "How do I build my own?"
+    ],
+    "ja": [
+      "どのサンプルアプリから始めるべきですか？",
+      "実行には何が必要ですか？",
+      "自分で作るには？"
+    ],
+    "ko": [
+      "어떤 샘플 앱부터 시작해야 하나요?",
+      "실행하려면 무엇이 필요한가요?",
+      "직접 만들려면 어떻게 하나요?"
+    ],
+    "fr": [
+      "Par quelle application d’exemple commencer ?",
+      "Que faut-il pour en lancer une ?",
+      "Comment créer la mienne ?"
+    ],
+    "pt-br": [
+      "Com qual app de exemplo devo começar?",
+      "O que preciso para executar um?",
+      "Como crio o meu?"
+    ]
+  },
+  "/usage/attribution": {
+    "en": [
+      "Do I need to credit Runway?",
+      "Where should the logo go?",
+      "Where can I get the logo files?"
+    ],
+    "ja": [
+      "Runwayの表示は必要ですか？",
+      "ロゴはどこに置くべきですか？",
+      "ロゴのファイルはどこにありますか？"
+    ],
+    "ko": [
+      "Runway를 표시해야 하나요?",
+      "로고는 어디에 넣어야 하나요?",
+      "로고 파일은 어디서 받나요?"
+    ],
+    "fr": [
+      "Dois-je mentionner Runway ?",
+      "Où placer le logo ?",
+      "Où trouver les fichiers du logo ?"
+    ],
+    "pt-br": [
+      "Preciso dar crédito à Runway?",
+      "Onde devo colocar o logotipo?",
+      "Onde encontro os arquivos do logotipo?"
+    ]
+  },
+  "/usage/autobilling": {
+    "en": [
+      "How do I turn on autobilling?",
+      "What is the most it can spend?",
+      "What happens if a payment fails?"
+    ],
+    "ja": [
+      "自動請求をオンにするには？",
+      "最大でいくら使われますか？",
+      "支払いに失敗するとどうなりますか？"
+    ],
+    "ko": [
+      "자동 결제는 어떻게 켜나요?",
+      "최대 얼마까지 쓸 수 있나요?",
+      "결제가 실패하면 어떻게 되나요?"
+    ],
+    "fr": [
+      "Comment activer la facturation automatique ?",
+      "Quel montant maximal peut être dépensé ?",
+      "Que se passe-t-il si un paiement échoue ?"
+    ],
+    "pt-br": [
+      "Como ativo a cobrança automática?",
+      "Quanto pode gastar no máximo?",
+      "O que acontece se um pagamento falhar?"
+    ]
+  },
+  "/usage/aws-marketplace": {
+    "en": [
+      "How do I subscribe through AWS?",
+      "What changes when I pay through AWS?",
+      "How do I stop?"
+    ],
+    "ja": [
+      "AWSから申し込むには？",
+      "AWSで支払うと何が変わりますか？",
+      "やめるには？"
+    ],
+    "ko": [
+      "AWS로 어떻게 구독하나요?",
+      "AWS로 결제하면 무엇이 달라지나요?",
+      "어떻게 중단하나요?"
+    ],
+    "fr": [
+      "Comment m’abonner via AWS ?",
+      "Que change le paiement via AWS ?",
+      "Comment arrêter ?"
+    ],
+    "pt-br": [
+      "Como assino pela AWS?",
+      "O que muda ao pagar pela AWS?",
+      "Como paro?"
+    ]
+  },
+  "/usage/organizations-and-roles": {
+    "en": [
+      "What can each role do?",
+      "How do I invite someone?",
+      "What happens when I remove someone?"
+    ],
+    "ja": [
+      "各ロールは何ができますか？",
+      "メンバーを招待するには？",
+      "メンバーを外すとどうなりますか？"
+    ],
+    "ko": [
+      "각 역할은 무엇을 할 수 있나요?",
+      "사람을 어떻게 초대하나요?",
+      "누군가를 제거하면 어떻게 되나요?"
+    ],
+    "fr": [
+      "Que peut faire chaque rôle ?",
+      "Comment inviter quelqu’un ?",
+      "Que se passe-t-il quand je retire quelqu’un ?"
+    ],
+    "pt-br": [
+      "O que cada função pode fazer?",
+      "Como convido alguém?",
+      "O que acontece quando removo alguém?"
+    ]
+  },
+  "/usage/request-tags": {
+    "en": [
+      "How do I tag a request?",
+      "How many tags can I add?",
+      "How do I split usage by tag?"
+    ],
+    "ja": [
+      "リクエストにタグを付けるには？",
+      "タグはいくつまで付けられますか？",
+      "タグごとに使用量を分けるには？"
+    ],
+    "ko": [
+      "요청에 태그를 어떻게 다나요?",
+      "태그는 몇 개까지 달 수 있나요?",
+      "태그별로 사용량을 어떻게 나누나요?"
+    ],
+    "fr": [
+      "Comment étiqueter une requête ?",
+      "Combien d’étiquettes puis-je ajouter ?",
+      "Comment répartir l’utilisation par étiquette ?"
+    ],
+    "pt-br": [
+      "Como marco uma requisição com uma tag?",
+      "Quantas tags posso adicionar?",
+      "Como separo o uso por tag?"
+    ]
+  },
+  "/usage/tiers": {
+    "en": [
+      "How do I reach the next tier?",
+      "How many tasks can I run at once?",
+      "Can I ask for more?"
+    ],
+    "ja": [
+      "次のティアに上がるには？",
+      "同時に実行できるタスクの数は？",
+      "上限の引き上げを依頼できますか？"
+    ],
+    "ko": [
+      "다음 등급으로 어떻게 올라가나요?",
+      "동시에 몇 개의 작업을 실행할 수 있나요?",
+      "한도를 더 요청할 수 있나요?"
+    ],
+    "fr": [
+      "Comment passer au palier suivant ?",
+      "Combien de tâches puis-je lancer en même temps ?",
+      "Puis-je demander davantage ?"
+    ],
+    "pt-br": [
+      "Como chego ao próximo nível?",
+      "Quantas tarefas posso executar ao mesmo tempo?",
+      "Posso pedir mais?"
+    ]
+  },
+  "/usage/workspace-reporting": {
+    "en": [
+      "What can I export?",
+      "How do I export a month of usage?",
+      "Can I run it every night?"
+    ],
+    "ja": [
+      "何を書き出せますか？",
+      "1か月分の使用量を書き出すには？",
+      "毎晩実行できますか？"
+    ],
+    "ko": [
+      "무엇을 내보낼 수 있나요?",
+      "한 달 사용량을 어떻게 내보내나요?",
+      "매일 밤 실행할 수 있나요?"
+    ],
+    "fr": [
+      "Que puis-je exporter ?",
+      "Comment exporter un mois d’utilisation ?",
+      "Puis-je le lancer chaque nuit ?"
+    ],
+    "pt-br": [
+      "O que posso exportar?",
+      "Como exporto um mês de uso?",
+      "Posso executar isso toda noite?"
+    ]
+  },
+  "/workflows": {
+    "en": [
+      "What is a workflow?",
+      "When should I use one?",
+      "How do I run one from code?"
+    ],
+    "ja": [
+      "ワークフローとは何ですか？",
+      "どんなときに使うべきですか？",
+      "コードから実行するには？"
+    ],
+    "ko": [
+      "워크플로란 무엇인가요?",
+      "언제 사용해야 하나요?",
+      "코드에서 어떻게 실행하나요?"
+    ],
+    "fr": [
+      "Qu’est-ce qu’un workflow ?",
+      "Quand en utiliser un ?",
+      "Comment en lancer un depuis le code ?"
+    ],
+    "pt-br": [
+      "O que é um workflow?",
+      "Quando devo usar um?",
+      "Como executo um pelo código?"
+    ]
+  },
+  "/workflows/publishing": {
+    "en": [
+      "How do I publish a workflow?",
+      "Where do I find the ID?",
+      "How do I move to a new version?"
+    ],
+    "ja": [
+      "ワークフローを公開するには？",
+      "IDはどこにありますか？",
+      "新しいバージョンに移るには？"
+    ],
+    "ko": [
+      "워크플로는 어떻게 게시하나요?",
+      "ID는 어디에 있나요?",
+      "새 버전으로 어떻게 옮기나요?"
+    ],
+    "fr": [
+      "Comment publier un workflow ?",
+      "Où trouver l’identifiant ?",
+      "Comment passer à une nouvelle version ?"
+    ],
+    "pt-br": [
+      "Como publico um workflow?",
+      "Onde encontro o ID?",
+      "Como mudo para uma nova versão?"
+    ]
+  },
+  "/workflows/running": {
+    "en": [
+      "How do I start a run?",
+      "How do I find my input IDs?",
+      "What does a run cost?"
+    ],
+    "ja": [
+      "実行を開始するには？",
+      "入力IDはどう見つけますか？",
+      "実行の料金はいくらですか？"
+    ],
+    "ko": [
+      "실행은 어떻게 시작하나요?",
+      "입력 ID는 어떻게 찾나요?",
+      "실행 비용은 얼마인가요?"
+    ],
+    "fr": [
+      "Comment lancer une exécution ?",
+      "Comment trouver les identifiants de mes entrées ?",
+      "Combien coûte une exécution ?"
+    ],
+    "pt-br": [
+      "Como inicio uma execução?",
+      "Como encontro os IDs das entradas?",
+      "Quanto custa uma execução?"
+    ]
+  },
+  "/api": {
+    "en": [
+      "How do I check that my key works?",
+      "Which headers does every request need?",
+      "Which endpoint makes a video from an image?"
+    ],
+    "ja": [
+      "キーが使えるか確認するには？",
+      "すべてのリクエストに必要なヘッダーは？",
+      "画像から動画を作るエンドポイントは？"
+    ],
+    "ko": [
+      "키가 작동하는지 어떻게 확인하나요?",
+      "모든 요청에 필요한 헤더는 무엇인가요?",
+      "이미지로 동영상을 만드는 엔드포인트는?"
+    ],
+    "fr": [
+      "Comment vérifier que ma clé fonctionne ?",
+      "Quels en-têtes faut-il pour chaque requête ?",
+      "Quel point de terminaison crée une vidéo à partir d’une image ?"
+    ],
+    "pt-br": [
+      "Como verifico se minha chave funciona?",
+      "Quais cabeçalhos toda requisição precisa?",
+      "Qual endpoint cria um vídeo a partir de uma imagem?"
+    ]
+  },
+  "/releases": {
+    "en": [
+      "What is new?",
+      "Do I need to change anything?",
+      "Which models were added?"
+    ],
+    "ja": [
+      "新着情報は？",
+      "何か変更する必要はありますか？",
+      "追加されたモデルは？"
+    ],
+    "ko": [
+      "새로운 소식은 무엇인가요?",
+      "바꿔야 할 것이 있나요?",
+      "어떤 모델이 추가되었나요?"
+    ],
+    "fr": [
+      "Quoi de neuf ?",
+      "Dois-je modifier quelque chose ?",
+      "Quels modèles ont été ajoutés ?"
+    ],
+    "pt-br": [
+      "O que há de novo?",
+      "Preciso mudar alguma coisa?",
+      "Quais modelos foram adicionados?"
+    ]
+  },
+  "/changelog": {
+    "en": [
+      "What changed most recently?",
+      "Which models were retired?",
+      "Do I need to change anything?"
+    ],
+    "ja": [
+      "直近の変更は何ですか？",
+      "終了したモデルは？",
+      "何か変更する必要はありますか？"
+    ],
+    "ko": [
+      "가장 최근에 무엇이 바뀌었나요?",
+      "어떤 모델이 종료되었나요?",
+      "바꿔야 할 것이 있나요?"
+    ],
+    "fr": [
+      "Quel est le changement le plus récent ?",
+      "Quels modèles ont été retirés ?",
+      "Dois-je modifier quelque chose ?"
+    ],
+    "pt-br": [
+      "Qual foi a mudança mais recente?",
+      "Quais modelos foram desativados?",
+      "Preciso mudar alguma coisa?"
+    ]
+  },
+  "model": {
+    "en": [
+      "What does {name} cost?",
+      "What can I send to {name}?",
+      "Show me {name} in code"
+    ],
+    "ja": [
+      "{name}の料金は？",
+      "{name}には何を送れますか？",
+      "{name}のコード例を見せて"
+    ],
+    "ko": [
+      "{name}의 비용은 얼마인가요?",
+      "{name}에는 무엇을 보낼 수 있나요?",
+      "{name} 코드 예를 보여 줘"
+    ],
+    "fr": [
+      "Combien coûte {name} ?",
+      "Que puis-je envoyer à {name} ?",
+      "Montre-moi {name} dans le code"
+    ],
+    "pt-br": [
+      "Quanto custa o {name}?",
+      "O que posso enviar para o {name}?",
+      "Mostre o {name} em código"
+    ]
+  },
+  "retired": {
+    "en": [
+      "What should I use instead of {name}?",
+      "What do I need to change in my code?",
+      "When did it stop working?"
+    ],
+    "ja": [
+      "{name}の代わりに何を使うべきですか？",
+      "コードのどこを変える必要がありますか？",
+      "いつ使えなくなりましたか？"
+    ],
+    "ko": [
+      "{name} 대신 무엇을 써야 하나요?",
+      "코드에서 무엇을 바꿔야 하나요?",
+      "언제부터 작동하지 않나요?"
+    ],
+    "fr": [
+      "Que faut-il utiliser à la place de {name} ?",
+      "Que dois-je modifier dans mon code ?",
+      "Quand a-t-il cessé de fonctionner ?"
+    ],
+    "pt-br": [
+      "O que devo usar no lugar do {name}?",
+      "O que preciso mudar no meu código?",
+      "Quando ele parou de funcionar?"
+    ]
+  },
+  "endpoint": {
+    "en": [
+      "Show me a request",
+      "Which fields are required?",
+      "What does it return?"
+    ],
+    "ja": [
+      "リクエストの例を見せて",
+      "必須のフィールドは？",
+      "何が返りますか？"
+    ],
+    "ko": [
+      "요청 예를 보여 줘",
+      "필수 필드는 무엇인가요?",
+      "무엇을 반환하나요?"
+    ],
+    "fr": [
+      "Montre-moi une requête",
+      "Quels champs sont obligatoires ?",
+      "Que renvoie-t-il ?"
+    ],
+    "pt-br": [
+      "Mostre uma requisição",
+      "Quais campos são obrigatórios?",
+      "O que ele retorna?"
+    ]
+  },
+  "recipe": {
+    "en": [
+      "What do I need for {name}?",
+      "What does {name} cost?",
+      "How do I get a better result?"
+    ],
+    "ja": [
+      "{name}には何が必要ですか？",
+      "{name}の料金は？",
+      "よりよい結果を得るには？"
+    ],
+    "ko": [
+      "{name}에는 무엇이 필요한가요?",
+      "{name}의 비용은 얼마인가요?",
+      "더 나은 결과를 얻으려면?"
+    ],
+    "fr": [
+      "De quoi ai-je besoin pour {name} ?",
+      "Combien coûte {name} ?",
+      "Comment obtenir un meilleur résultat ?"
+    ],
+    "pt-br": [
+      "O que preciso para {name}?",
+      "Quanto custa o {name}?",
+      "Como consigo um resultado melhor?"
+    ]
+  },
+  "release": {
+    "en": ["What changed?", "Does this affect me?", "What do I need to do?"],
+    "ja": [
+      "何が変わりましたか？",
+      "自分に影響はありますか？",
+      "何をする必要がありますか？"
+    ],
+    "ko": [
+      "무엇이 바뀌었나요?",
+      "나에게 영향이 있나요?",
+      "무엇을 해야 하나요?"
+    ],
+    "fr": [
+      "Qu’est-ce qui a changé ?",
+      "Suis-je concerné ?",
+      "Que dois-je faire ?"
+    ],
+    "pt-br": ["O que mudou?", "Isso me afeta?", "O que preciso fazer?"]
+  },
+  "page": {
+    "en": [
+      "What do I need to know first?",
+      "Show me an example",
+      "What can go wrong?"
+    ],
+    "ja": [
+      "最初に知っておくべきことは？",
+      "例を見せて",
+      "うまくいかないのはどんなときですか？"
+    ],
+    "ko": [
+      "먼저 알아야 할 것은 무엇인가요?",
+      "예를 보여 줘",
+      "어떤 문제가 생길 수 있나요?"
+    ],
+    "fr": [
+      "Que faut-il savoir en premier ?",
+      "Montre-moi un exemple",
+      "Qu’est-ce qui peut mal se passer ?"
+    ],
+    "pt-br": [
+      "O que preciso saber primeiro?",
+      "Mostre um exemplo",
+      "O que pode dar errado?"
+    ]
+  }
+}

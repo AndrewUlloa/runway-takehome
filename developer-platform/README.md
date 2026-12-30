@@ -91,18 +91,25 @@ A blocked prompt uses credits, as Runway documents. An internal error or a resul
 
 ## Ask AI
 
-The button in the docs header opens a panel that answers questions about the Quickstart. No model runs and no question leaves the browser. It picks from prepared answers.
+The button in the docs header opens a panel that answers questions about these docs. A question goes to `/ask-ai`, which finds the sections that fit and sends them to a model through [Vercel AI Gateway](https://vercel.com/docs/ai-gateway). The answer arrives as it is written, with links to the sections it used. The search is a keyword search (BM25), not embeddings, so there is no database to run.
 
 | File | What it does |
 | --- | --- |
-| `apps/docs/src/content/ask.ts` | The answers, built from the Quickstart's own texts in every language. Published as `/ask.json` and `/ja/ask.json` |
-| `apps/docs/src/content/ask-words.ts` | The words that find each answer, for each language |
-| `apps/docs/src/content/ask-match.ts` | Picks an answer in the browser, and lists the subjects it must turn down |
+| `apps/docs/src/content/ask-index.ts` | Splits every page at its headings, for each language. Published as `/ask-index.json` and `/ja/ask-index.json` |
+| `apps/platform/src/ask/retrieve.ts` | Finds the sections for a question, starting with the page being read |
+| `apps/platform/src/ask/answer.ts` | The instructions for the model, its own search, and the answer |
+| `apps/platform/app/ask-ai/route.ts` | Checks each question and sends the answer |
+| `apps/docs/src/content/ask-questions.json` | Three suggested questions for each page, in every language. Models, endpoints, recipes and releases share a set for each kind |
+| `apps/docs/src/content/ask.ts` | Prepared answers from the Quickstart, for when no model can answer. `ask-words.ts` and `ask-match.ts` pick one |
 | `apps/docs/src/components/ask/` | The button, the panel and the conversation, which lasts until the tab closes |
 
-From 1200 px the panel sits beside the page and pushes it. From 768 px it is a card over the page, and below that it fills the screen. It works in all five languages. On a translated page it looks for that language's words first, then the English ones.
+**Cost.** The Vercel project `first-call-demo` may spend $10 a month on AI Gateway. After that, the panel says that live answers are off and uses the prepared ones. One visitor can ask 10 questions a minute and 100 a day, counted on each server separately. Set `ASK_AI=off` on Vercel and redeploy to turn the model off.
 
-A question with an API key in it is never sent or saved. `packages/shared/src/lib/secrets.ts` finds and hides the key, and `key-guard.ts` beside it does so as soon as the key is in a field. The page feedback form uses it too. Use it for any other field where people can write freely. When no answer fits, the panel offers docs search, with the question filled in, and Runway's Help Center.
+**Privacy.** The route stores no questions and only logs the kind of an error. It asks the gateway for providers that keep nothing and don't train on what they get. A question with an API key in it is never sent or saved. `packages/shared/src/lib/secrets.ts` finds and hides the key, and `key-guard.ts` beside it does so as soon as the key is in a field. The page feedback form uses it too. Use it for any other field where people can write freely.
+
+**On your computer.** Without a sign-in to the gateway, the panel uses the prepared answers. `ASK_AI=mock pnpm preview` uses a stand-in for the model, which repeats the sections it gets. Ask it "test error", "test off", "test search" or "test long" to see those states.
+
+From 1200 px the panel sits beside the page and pushes it. From 768 px it is a card over the page, and below that it fills the screen. It works in all five languages.
 
 ## On-screen keyboard
 

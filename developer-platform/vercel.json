@@ -104,6 +104,12 @@
       }
     },
     {
+      "source": "/ask-ai",
+      "destination": {
+        "service": "platform"
+      }
+    },
+    {
       "source": "/_next/(.*)",
       "destination": {
         "service": "platform"

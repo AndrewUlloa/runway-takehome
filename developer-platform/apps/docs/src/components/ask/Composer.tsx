@@ -1,4 +1,5 @@
 import { useText } from "@repo/shared/content/text";
+import { MAX_QUESTION } from "@repo/shared/lib/ask";
 import { keyGuard } from "@repo/shared/lib/key-guard";
 import { hasKey } from "@repo/shared/lib/secrets";
 import { Button } from "@repo/shared/ui/button";
@@ -46,11 +47,11 @@ export function Composer({
           aria-describedby={key ? `${id}-key ${id}-hint` : `${id}-hint`}
           aria-invalid={key || undefined}
           aria-label={t("Your question")}
-          maxLength={500}
+          maxLength={MAX_QUESTION}
           onKeyDown={onKeyDown}
           // The French line is too long for the field.
           placeholder={
-            lang === "fr" ? t("Your question") : t("Ask about the Quickstart")
+            lang === "fr" ? t("Your question") : t("Ask about this page")
           }
           ref={input}
           rows={1}
@@ -65,7 +66,13 @@ export function Composer({
             type="submit"
             variant={busy ? "secondary" : "primary"}
           >
-            <Icon aria-hidden size={16} strokeWidth={1.5} />
+            <Icon
+              aria-hidden
+              className="ask-swap"
+              key={label}
+              size={16}
+              strokeWidth={1.5}
+            />
           </Button>
         </Tooltip>
       </div>
@@ -74,6 +81,11 @@ export function Composer({
           {t("This looks like an API key. Remove it before you ask.")}
         </Hint>
       )}
+      <p className="ask-note">
+        {t(
+          "An AI model answers and can make mistakes. Leave out personal details.",
+        )}
+      </p>
       <p className="visually-hidden" id={`${id}-hint`}>
         {t("Enter to send, Shift+Enter for a new line")}
       </p>
