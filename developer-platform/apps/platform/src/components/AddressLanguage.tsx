@@ -1,6 +1,6 @@
 "use client";
 
-import { LANGS, type Lang } from "@repo/shared/content/locales";
+import { LANGS, type Lang, LOCALES } from "@repo/shared/content/locales";
 import { type ReactNode, useLayoutEffect, useSyncExternalStore } from "react";
 
 const langOf = () => {
@@ -14,7 +14,10 @@ const never = () => () => undefined;
 export function AddressLanguage({ views }: { views: Record<Lang, ReactNode> }) {
   const lang = useSyncExternalStore(never, langOf, () => "en" as const);
   useLayoutEffect(() => {
-    if (lang === langOf()) delete document.documentElement.dataset.waiting;
+    if (lang !== langOf()) return;
+    const root = document.documentElement;
+    root.lang = LOCALES[lang].html;
+    delete root.dataset.waiting;
   }, [lang]);
   return (
     <div className="contents" key={lang}>

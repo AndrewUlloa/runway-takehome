@@ -708,13 +708,14 @@
   }
 }
 
-/* A related page opens from anywhere in its row, so that it's easy to touch. */
+/* These pages open from anywhere in their row, so that they're easy to touch. */
 @media (width < 1024px), (pointer: coarse) {
-  .related .rows > div {
+  :is(.related, .missing-pages) .rows > div {
     position: relative;
   }
 
-  .related dt a::after {
+  .related dt a::after,
+  .missing-pages dd a::after {
     content: "";
     position: absolute;
     inset: 0;

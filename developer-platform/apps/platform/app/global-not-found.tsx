@@ -8,9 +8,9 @@ import { NotFound } from "../src/components/NotFound";
 const HTML_LANGS = Object.fromEntries(
   TRANSLATED.map((lang) => [lang, LOCALES[lang].html]),
 );
-/** Hides the English until the language of the address replaces it. See
- * globals.css. */
-const LANGUAGE_SCRIPT = `{const lang=${JSON.stringify(HTML_LANGS)}[location.pathname.split("/")[1]];if(lang){document.documentElement.lang=lang;document.documentElement.dataset.waiting=""}}`;
+/** Hides the English until the language of the address replaces it. After a
+ * second it shows, and the page says that it is in English. See globals.css. */
+const LANGUAGE_SCRIPT = `{const lang=${JSON.stringify(HTML_LANGS)}[location.pathname.split("/")[1]];if(lang){const root=document.documentElement;root.lang=lang;root.dataset.waiting="";setTimeout(()=>{if("waiting" in root.dataset)root.lang="en"},1000)}}`;
 
 /** Any address with no page. Next.js has one file for all of them. */
 export default function GlobalNotFound() {
