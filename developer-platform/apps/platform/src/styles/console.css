@@ -26,9 +26,39 @@ html {
   }
 }
 
-.docs-link {
-  --color-text-primary: var(--color-text-secondary);
+/* With wide text spacing the links scroll, so the header still fits. The
+   padding leaves room for the focus ring. */
+.signed-out-links {
+  display: flex;
+  gap: var(--space-24);
+  min-width: 0;
+  margin: -4px;
   margin-inline-start: auto;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.signed-out-links a {
+  color: var(--color-text-secondary);
+  line-height: var(--size-touch-target);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .signed-out-links a:hover {
+    color: var(--color-text-primary);
+  }
+}
+
+@media (width < 768px) {
+  .signed-out-links {
+    gap: var(--space-16);
+  }
+
+  .site-header:has(.signed-out-links) {
+    gap: var(--space-8);
+  }
 }
 
 .auth {
@@ -447,6 +477,10 @@ main:has(.auth) {
 
 .amounts > div + div {
   border-block-start: 1px solid var(--color-border-default);
+}
+
+.amounts dt {
+  color: var(--color-text-secondary);
 }
 
 .amounts dd {

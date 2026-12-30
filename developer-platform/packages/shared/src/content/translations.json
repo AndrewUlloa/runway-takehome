@@ -12467,7 +12467,10 @@
       "ko": "변경",
       "fr": "Modifier",
       "pt-br": "Mudar"
-    }
+    },
+    "Tasks still running": {},
+    "{count}, and it will finish": {},
+    "{count}, and they will finish": {}
   },
   "settings": {
     "Loading settings": {
