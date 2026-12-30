@@ -6,7 +6,7 @@ Every email the developer platform sends, what triggers it, who gets it and whic
 
 - **Paper file:** [Runway Dev · Emails](https://app.paper.design/file/01MB1TAD077V0A866Y0K2ZCYBH/Pa2)
 - **Source:** `emails/content.mjs` (copy), `emails/template.mjs` (layout), `emails/locales/` (translations)
-- **Size:** 123 emails in English, Japanese, Korean, French and Brazilian Portuguese, as HTML and plain text, light and dark. Nine have a second version for Developers who opted in, with a next step a Developer can take
+- **Size:** 134 emails in English, Japanese, Korean, French and Brazilian Portuguese, as HTML and plain text, light and dark. Nine have a second version for Developers who opted in, with a next step a Developer can take
 
 These are designs. Nothing here sends email. Names, amounts and dates are samples, and each sample stands alone. In the samples, **Northlight** is the organization and **Storyboard app** is one of its projects.
 
@@ -93,6 +93,7 @@ The colored line above the title says how serious the email is. Red is for somet
 | Key expiry | 14 days, 3 days, 1 day, expired |
 | Rotation | 1 day before the old key stops |
 | Model retirement | Announcement, 30 days, 7 days, retired. Goes to organizations that used the model in the last 90 days, and names the projects and keys |
+| Enterprise pilot | Credits at 80% and 100%. 5 days before it ends, then when it ends |
 | Enterprise commitment | 75%, 90%, 100% |
 | Enterprise renewal | 90 days before expiry, then 7 days before the last day to give notice |
 
@@ -105,6 +106,8 @@ The 3 day key, 30 day model and 90% commitment emails reuse the copy of the leve
 | Payments, balance, limits and project caps | Owner, Admins, Billing admins |
 | Keys | Owner, Admins and the person who created the key |
 | Policy notices, warnings, restrictions, suspensions | Owner and Admins only |
+| Enterprise invoices | Owner, Admins, Billing admins and the invoice contact, who has no Runway account. For them, the button opens the invoice as a PDF |
+| Recovery codes | Every Owner and Admin. The one-time code goes only to the Owner who is logging in |
 | Terms changes, for the organization and yourself | Owner and Admins (ACC-4a, ACC-4b, ACC-4e, ACC-4f) |
 | Terms changes, for yourself | Billing admins, Developers and Viewers (ACC-4c, ACC-4d) |
 
@@ -164,13 +167,13 @@ English (US) is the source. The other four are Japanese, Korean, French and Braz
 
 **Runway's app is English only today**, according to its Help Center, so there were no existing translations or approved terms to reuse. These four are this plan's choice. Claude wrote the translations.
 
-**Review status:** Andrew approved every translation on December 29, 2026, in three steps: the 824 texts in commit `74f1ae7`, the 133 newer ones up to `79bfae3`, and the last 151 up to `f717c20`. That covers all 1,070 texts in each language. He also approved later translation changes in advance, so a translation that changes after a review does not go back to him.
+**Review status:** Andrew approved every translation on December 29, 2026, in three steps: the 824 texts in commit `74f1ae7`, the 133 newer ones up to `79bfae3`, and the last 151 up to `f717c20`. That covered all 1,070 texts at that commit. There are 1,161 now. He also approved later translation changes in advance, so a translation that changes after a review does not go back to him.
 
 - Product names, model names, key names, code and URLs stay in English.
 - Each file sets its `lang`. Japanese titles break between phrases, not inside words.
 - The build fails if a string has no translation.
 
-## All 123 emails
+## All 134 emails
 
 This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` after changing it.
 
@@ -225,7 +228,7 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | ACC-9a | We got your message | Someone sends a support request | The person who wrote in | Support case | Required | Partial | R1 |
 | ACC-9b | Re: Failed tasks in Northlight | Support replies | The person who wrote in | Support case | Required | Partial | R1 |
 | ACC-8e | Jonas Weber is asking you to accept the Terms of Use | A member needs the terms accepted for the organization | Owner, Admins. Not sent to Enterprise organizations | Terms, pending request | Required | Proposed | R3 |
-| ACC-8f | Jonas Weber is asking for the Developer role | A member asks for a different role | Owner, Admins | Members, pending request | Required | Proposed | R3 |
+| ACC-8f | Sam Ortiz is asking for the Developer role | A member asks for a different role | Owner, Admins | Members, pending request | Required | Proposed | R3 |
 | ACC-8g | The Terms of Use are accepted for Northlight | An Owner or Admin accepts the terms after a request. A new role sends ACC-6a | The person who asked. Not sent to Enterprise organizations | Playground | Required | Proposed | R3 |
 | ACC-8h | Your request for access was declined | Someone declines a request for terms or access. Sample shows access | The person who asked | Request, declined | Required | Proposed | R3 |
 | ACC-8i | Nobody answered your request for access | Nobody answers a request for terms or access for 7 days. Sample shows access | The person who asked | Request, expired | Required | Proposed | R3 |
@@ -297,6 +300,9 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | ACC-6a | Your role in Northlight is now Billing admin | A member’s role changes | The member | Project home | Required | Proposed | R3 |
 | ACC-6b | Maya Chen wants to make you the owner of Northlight | An Owner asks someone to take over the organization | The proposed new owner | Transfer, accept or decline | Required | Proposed | R3 |
 | ACC-6c | Northlight is closed | The Owner closes the organization | Owner, Admins, Billing admins | Closed organization | Required | Proposed | R3 |
+| ACC-6d | Mei Tanaka is now the owner of Northlight | Someone accepts a request to take over the organization | The previous Owner, Admins, Billing admins | Organization settings | Required | Proposed | R3 |
+| ACC-6e | Mei Tanaka didn’t take over Northlight | The person asked to take over declines, or doesn’t answer in 7 days. The Answer row says Declined or No answer | The Owner | Organization settings, transfer ended | Required | Proposed | R3 |
+| ACC-6f | Northlight is open again | The Owner reopens a closed organization | Owner, Admins, Billing admins | Project home | Required | Proposed | R3 |
 | PRJ-2 | Catalog tests was archived | A project is archived | Owner, Admins, and creators of its keys | Archived project, restore | Required | Proposed | R2 |
 
 ### Playground: sharing, gifts and checks
@@ -342,17 +348,25 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 
 | ID | Subject | Sent when | Sent to | Matching screen | Type | Status | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| ENT-1 | Northlight Enterprise is active | An Enterprise contract starts | Owner, Admins, Billing admins, and the contract’s billing contact | Enterprise setup checklist | Required | Proposed | R4 |
+| ENT-1 | Northlight Enterprise is active | An Enterprise contract starts | Owner, Admins, Billing admins | Enterprise setup checklist | Required | Proposed | R4 |
+| ENT-1b | Northlight has used 80% of its pilot credits | 80% of the pilot’s credits are used | Owner, Admins, Billing admins | Enterprise pilot | Required | Proposed | R4 |
+| ENT-1c | Northlight’s pilot credits have run out | The pilot’s credits run out before its end date | Owner, Admins, Billing admins | Enterprise pilot | Required | Proposed | R4 |
+| ENT-1d | Your Enterprise pilot ends in 5 days | 5 days before a pilot ends, with no contract signed | Owner, Admins, Billing admins | Enterprise pilot, ending | Required | Proposed | R4 |
+| ENT-1e | Your Enterprise pilot has ended | A pilot ends and no contract has started | Owner, Admins, Billing admins | Enterprise pilot, ended | Required | Proposed | R4 |
 | ENT-2 | A new key rule starts February 1 | An Admin schedules a new rule for keys | Owner, Admins, and creators of keys that break the rule | Keys, filtered to affected keys | Required | Proposed | R4 |
-| ENT-3a | Northlight has used 75% of its contract credits | 75% of a commitment is used. Repeats at 90% | Owner, Admins, Billing admins, and the contract’s billing contact | Contract usage | Required | Proposed | R4 |
-| ENT-3b | Northlight has used all of its contract credits | 100% of a commitment is used | Owner, Admins, Billing admins, and the contract’s billing contact | Contract usage, commitment used | Required | Proposed | R4 |
-| ENT-3c | Your Runway contract renews on May 17 | 90 days before a contract ends | Owner, Admins, Billing admins, and the contract’s billing contact | Contract, renewal | Required | Proposed | R4 |
-| ENT-3d | 7 days left to change your Runway contract | 7 days before the last day to give notice | Owner, Admins, Billing admins, and the contract’s billing contact | Contract, renewal | Required | Proposed | R4 |
+| ENT-2b | 73051862 is your Runway code | An Owner enters a correct recovery code | The Owner who is logging in | Company login, check your email | Required | Proposed | R4 |
+| ENT-2c | Maya Chen logged in with a recovery code | An Owner logs in with a recovery code | Every other Owner and Admin | Audit log | Required | Proposed | R4 |
+| ENT-2d | Too many wrong recovery codes for Northlight | 5 wrong recovery codes in a row | Every Owner and Admin | Audit log | Required | Proposed | R4 |
+| ENT-2e | The new key rule now starts March 1 | An Admin moves the start of a key rule | Owner, Admins, and creators of keys that break the rule | Keys, filtered to affected keys | Required | Proposed | R4 |
+| ENT-3a | Northlight has used 75% of its contract credits | 75% of a commitment is used. Repeats at 90% | Owner, Admins, Billing admins | Contract usage | Required | Proposed | R4 |
+| ENT-3b | Northlight has used all of its contract credits | 100% of a commitment is used | Owner, Admins, Billing admins | Contract usage, commitment used | Required | Proposed | R4 |
+| ENT-3c | Your Runway contract renews on May 17 | 90 days before a contract ends | Owner, Admins, Billing admins | Contract, renewal | Required | Proposed | R4 |
+| ENT-3d | 7 days left to change your Runway contract | 7 days before the last day to give notice | Owner, Admins, Billing admins | Contract, renewal | Required | Proposed | R4 |
 | ENT-4 | You now have access to Northlight on Runway | First login through single sign-on | The person who logged in | Project home | Required | Partial | R4 |
-| ENT-5a | Invoice INV-2041 is ready | An Enterprise invoice is issued | Owner, Admins, Billing admins, and the contract’s billing contact | Billing, invoice due | Required | Proposed | R4 |
-| ENT-5b | Invoice INV-2041 is overdue | An invoice is unpaid 1 day after its due date | Owner, Admins, Billing admins, and the contract’s billing contact | Billing, invoice overdue | Required | Proposed | R4 |
-| ENT-5c | Pay invoice INV-2041 by January 28 to keep access | Undisputed and at least 30 days overdue. Sent at least 10 days before suspension | Owner, Admins, Billing admins, and the contract’s billing contact | Billing, suspension scheduled | Required | Proposed | R4 |
-| ENT-5d | Payment received. Northlight is back on | A suspended contract is paid | Owner, Admins, Billing admins, and the contract’s billing contact | Billing, healthy | Required | Proposed | R4 |
+| ENT-5a | Invoice INV-2041 is ready | An Enterprise invoice is issued | Owner, Admins, Billing admins, and the invoice contact | Billing, invoice due. Invoice contact: the invoice PDF | Required | Proposed | R4 |
+| ENT-5b | Invoice INV-2041 is overdue | An invoice is unpaid 1 day after its due date | Owner, Admins, Billing admins, and the invoice contact | Billing, invoice overdue. Invoice contact: the invoice PDF | Required | Proposed | R4 |
+| ENT-5c | Pay invoice INV-2041 by January 28 to keep access | Undisputed and at least 30 days overdue. Sent at least 10 days before suspension | Owner, Admins, Billing admins, and the invoice contact | Billing, suspension scheduled. Invoice contact: the invoice PDF | Required | Proposed | R4 |
+| ENT-5d | Payment received. Northlight is back on | A suspended contract is paid | Owner, Admins, Billing admins, and the invoice contact | Billing, healthy. Invoice contact: the receipt PDF | Required | Proposed | R4 |
 
 <!-- map:end -->
 
@@ -367,11 +381,11 @@ To change a sentence, edit `content.mjs`, then update the same key in each file 
 
 ## Checked
 
-- All 123 emails in five languages at 390 and 640 px, plus the nine opted-in versions: no overflow, no title over two lines, no wrapped button. English was also checked in dark.
+- All 134 emails in five languages at 390 and 640 px, plus the nine opted-in versions: no overflow, no title over two lines, no wrapped button. English was also checked in dark.
 - The same files at 320 and 360 px, and with text at 200% at 320, 360, 375, 390, 412, 430 and 640 px: nothing is cut off or covered. Below 360 px, detail labels sit above their values.
 - Colors, type and spacing against the design tokens, in light and dark, with the exceptions above.
-- The contrast of every text, 24,742 in all, in light and dark: the lowest is 5.4:1.
-- All images off, on all 123 emails in English and the nine opted-in versions.
+- The contrast of every text, 26,800 in all, in light and dark: the lowest is 5.4:1.
+- All images off, on all 134 emails in English and the nine opted-in versions.
 
 Not checked: screen readers, and real email clients such as Gmail, Outlook and Apple Mail. The checks ran in Chromium only. Outlook on Windows ignores rounded corners, and some clients change dark colors themselves.
 
