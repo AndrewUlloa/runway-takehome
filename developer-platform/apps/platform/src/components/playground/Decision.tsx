@@ -15,6 +15,7 @@ import { AppealDialog, CounterNoticeDialog } from "./AnswerDialogs";
 import { useRequest } from "./hooks";
 import { ListPage } from "./List";
 import { CLAIM, CLAIMANT, REPORT } from "./ReportDialog";
+import { RoleNote, useRoleStop } from "./Role";
 import { Facts, Outcome } from "./ShareFields";
 import { RESTORED, RESTORED_CLAIM, sharePath } from "./shares";
 
@@ -77,6 +78,7 @@ function DecisionPage({
   answered?: boolean;
 }) {
   const { t, to } = useText();
+  const stop = useRoleStop("appeal");
   const [open, setOpen] = useState<Open>(null);
   /** In an example, this lasts until another one is chosen. A `key` would build
    * the picker again, and focus would leave it. */
@@ -176,7 +178,15 @@ function DecisionPage({
             actions: (
               <>
                 {policy}
-                {button(t("Appeal"), () => show("appeal"), "primary")}
+                <Button
+                  aria-describedby={stop ? "appeal-role" : undefined}
+                  blocked={stop !== null}
+                  onClick={() => show("appeal")}
+                  size="lg"
+                  variant="primary"
+                >
+                  {t("Appeal")}
+                </Button>
               </>
             ),
           },
@@ -313,6 +323,9 @@ function DecisionPage({
   return (
     <ListPage about={view.about} title={view.title}>
       <div className="grid max-w-[560px] gap-6">
+        {stop && example === "removed" && !sent && (
+          <RoleNote id="appeal-role" reason={stop} />
+        )}
         {view.more && <p className="text-text-secondary">{view.more}</p>}
         {view.facts && <Facts rows={view.facts} />}
         {view.actions && (

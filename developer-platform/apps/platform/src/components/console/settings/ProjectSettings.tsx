@@ -10,6 +10,7 @@ import {
 } from "@repo/shared/sim/console/ledger";
 import { lastDays } from "@repo/shared/sim/console/usage";
 import { DAY_MS } from "@repo/shared/sim/keys";
+import { may, viewerOf } from "@repo/shared/sim/organization";
 import { projectsOf } from "@repo/shared/sim/projects";
 import { changeSettings, settingsOf } from "@repo/shared/sim/settings";
 import { updateDemo } from "@repo/shared/sim/use-demo";
@@ -21,6 +22,7 @@ import { useOnline } from "../../playground/hooks";
 import { Loading } from "../Message";
 import { Notice } from "../Notice";
 import { Offline } from "../Offline";
+import { RoleNote } from "../RoleNote";
 import { usePeople } from "../team/People";
 import { type Console, useClock, useConsole } from "../use-console";
 import { CapSection } from "./CapSection";
@@ -61,6 +63,8 @@ function SettingsPage({
   const notice = useRef<HTMLElement>(null);
   const { busy, failed, failure, save, clear } = useSave();
   const { id, name } = project;
+  const allowed = may(viewerOf(state), "projects");
+  const capper = may(viewerOf(state), "credits");
   const people = usePeople(state, clock, teamWords);
 
   const { caps, archivedAt } = settingsOf(state, id);
@@ -121,7 +125,7 @@ function SettingsPage({
         ...changeSettings(current, id, { archivedAt: at }),
         keys: current.keys.map((key) =>
           own.has(key.id) && key.disabledAt === null
-            ? { ...key, disabledAt: at }
+            ? { ...key, disabledAt: at, disabledBy: viewerOf(current).name }
             : key,
         ),
       }));
@@ -271,14 +275,16 @@ function SettingsPage({
       ) : archived ? (
         <Notice
           action={
-            <Button
-              blocked={!online}
-              onClick={() => show("restore")}
-              size="page"
-              variant="secondary"
-            >
-              {t("Restore project")}
-            </Button>
+            allowed && (
+              <Button
+                blocked={!online}
+                onClick={() => show("restore")}
+                size="page"
+                variant="secondary"
+              >
+                {t("Restore project")}
+              </Button>
+            )
           }
           ref={notice}
           title={t("{project} is archived", { project: name })}
@@ -343,11 +349,21 @@ function SettingsPage({
         <div>
           <h1>{t("Project settings")}</h1>
           <p>{t("These apply to {project} only.", { project: name })}</p>
+          <RoleNote ability="projects" state={state}>
+            {capper && !archived
+              ? (people) =>
+                  t(
+                    "You can change the monthly cap here. {people} can change the rest.",
+                    { people },
+                  )
+              : undefined}
+          </RoleNote>
         </div>
       </div>
       <div className="settings">
         {!archived && (
           <CapSection
+            allowed={capper}
             now={now}
             online={online}
             project={project}
@@ -356,6 +372,7 @@ function SettingsPage({
           />
         )}
         <EnvironmentsSection
+          allowed={allowed}
           archived={archived}
           keys={keys}
           lastUsed={lastUsed}
@@ -363,14 +380,16 @@ function SettingsPage({
           project={project}
           state={state}
         />
-        <NameSection
-          archived={archived}
-          online={online}
-          project={project}
-          projects={projectsOf(state)}
-        />
+        {allowed && (
+          <NameSection
+            archived={archived}
+            online={online}
+            project={project}
+            projects={projectsOf(state)}
+          />
+        )}
         {people.section}
-        {!archived && (
+        {!archived && allowed && (
           <section aria-labelledby="archive-title" className="setting">
             <div>
               <h2 id="archive-title">{t("Archive project")}</h2>

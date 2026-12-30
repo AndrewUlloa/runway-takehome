@@ -7,6 +7,7 @@ import { Button } from "@repo/shared/ui/button";
 import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
 import { useState } from "react";
 import { useOnline } from "./hooks";
+import { useRoleStop } from "./Role";
 import {
   type Choices,
   capital,
@@ -43,6 +44,7 @@ export function LinkDialog({
   const [checked, setChecked] = useState(false);
   const [failed, setFailed] = useState(false);
   const online = useOnline();
+  const stop = useRoleStop("share");
 
   const change = (next: Partial<Share>) =>
     updateDemo((current) => ({
@@ -166,9 +168,11 @@ export function LinkDialog({
     }),
     off: () => ({
       title: t("Turn off this link?"),
-      description: t(
-        "The page stops working for everyone right away. You can turn it back on later, with the same address.",
-      ),
+      description: stop
+        ? t("The page stops working for everyone right away.")
+        : t(
+            "The page stops working for everyone right away. You can turn it back on later, with the same address.",
+          ),
       offline: !online,
       actions: (
         <>
@@ -209,17 +213,19 @@ export function LinkDialog({
       ),
       actions: (
         <>
-          <Button
-            onClick={() => {
-              change({ on: true });
-              onSaved(t("Link turned on."));
-              onClose();
-            }}
-            size="lg"
-            variant="secondary"
-          >
-            {t("Turn back on")}
-          </Button>
+          {!stop && (
+            <Button
+              onClick={() => {
+                change({ on: true });
+                onSaved(t("Link turned on."));
+                onClose();
+              }}
+              size="lg"
+              variant="secondary"
+            >
+              {t("Turn back on")}
+            </Button>
+          )}
           <Button data-autofocus onClick={onClose} size="lg" variant="primary">
             {t("Done")}
           </Button>

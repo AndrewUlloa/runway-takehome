@@ -28,6 +28,7 @@ export function ContractNotice({
   online,
   show,
   onDismiss,
+  allowed,
   ref,
 }: {
   id: ExampleId;
@@ -36,6 +37,8 @@ export function ContractNotice({
   online: boolean;
   show: (from: string, step: ContractStep) => void;
   onDismiss: () => void;
+  /** Their role can pay, dispute and change the cap. */
+  allowed: boolean;
   ref: Ref<HTMLElement>;
 }) {
   const { t, to, count, dollars, day, monthDay, number, percent } = useText();
@@ -43,17 +46,18 @@ export function ContractNotice({
   const { cap, contact, paid, dispute, noticeSent } = changes;
   const price = dollars(RATE, 3);
 
-  const button = (step: ContractStep, label: string, second?: boolean) => (
-    <Button
-      blocked={!online}
-      id={`notice-${step}`}
-      onClick={() => show(`notice-${step}`, step)}
-      size="page"
-      variant={second ? "ghost" : "secondary"}
-    >
-      {label}
-    </Button>
-  );
+  const button = (step: ContractStep, label: string, second?: boolean) =>
+    allowed && (
+      <Button
+        blocked={!online}
+        id={`notice-${step}`}
+        onClick={() => show(`notice-${step}`, step)}
+        size="page"
+        variant={second ? "ghost" : "secondary"}
+      >
+        {label}
+      </Button>
+    );
   const talk = (label: string, second?: boolean) => (
     <ButtonLink
       href={to(ROUTES.help)}
@@ -71,7 +75,7 @@ export function ContractNotice({
   ) => (
     <Notice
       action={
-        actions.length > 0 && <div className="notice-actions">{actions}</div>
+        actions.some(Boolean) && <div className="notice-actions">{actions}</div>
       }
       key={title}
       ref={ref}

@@ -30,6 +30,8 @@ export interface ApiKey {
   lastUsedAt: number | null;
   /** Disabling is final. */
   disabledAt: number | null;
+  /** Who disabled it, for the audit log. */
+  disabledBy?: string;
   /** Every monthly cap the key has had, oldest first. */
   caps?: Cap[];
   /** The last time it was rotated. */
@@ -55,6 +57,8 @@ export interface Cap {
   at: number;
   /** Null for no cap. */
   credits: number | null;
+  /** Who saved it, for the audit log. */
+  by?: string;
 }
 
 export interface NewKey {

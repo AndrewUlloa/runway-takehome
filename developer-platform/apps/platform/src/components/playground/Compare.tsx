@@ -45,6 +45,7 @@ import { LoaderCircle, Plus, X } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { clipUri, LIBRARY, type Still, sampleFor } from "./clips";
 import { useNow, useOnline } from "./hooks";
+import { BlockedRun, RoleNote, useRoleStop } from "./Role";
 import { ShareDialog } from "./ShareDialog";
 import { useGate } from "./use-gate";
 import { PANE_BAR, ViewTabs } from "./ViewTabs";
@@ -116,6 +117,8 @@ function Workspace({ state }: { state: DemoState }) {
   const [said, setSaid] = useState("");
   const heard = useRef<Record<string, string>>({});
   const online = useOnline();
+  const stop = useRoleStop("run");
+  const shareStop = useRoleStop("share");
   const { gate, gateDialog } = useGate(
     // Phones have one in each pane.
     () =>
@@ -200,7 +203,7 @@ function Workspace({ state }: { state: DemoState }) {
   const total = sum(included);
   const funds = balance(state, now);
   const source = sourceFor(state, total, now);
-  const short = state.account !== null && !source && !active;
+  const short = !stop && state.account !== null && !source && !active;
   const capped = short && funds.paid >= total;
   /** The cheapest model to leave out, so that the balance covers the rest. */
   const dropped =
@@ -496,6 +499,15 @@ function Workspace({ state }: { state: DemoState }) {
       model: MODELS[model].name,
     });
   const pair = models.length === 2;
+  const runLabel = waiting
+    ? without("aleph2", included.length)
+    : started
+      ? pair
+        ? t("Run both again")
+        : t("Run all {count} again", { count: String(models.length) })
+      : pair
+        ? t("Run both")
+        : t("Run all {count}", { count: String(models.length) });
   const control = active ? (
     <Button data-run key="run" onClick={cancel} size="lg" variant="secondary">
       {finished === 0
@@ -525,6 +537,8 @@ function Workspace({ state }: { state: DemoState }) {
         </Button>
       )}
     </>
+  ) : stop ? (
+    <BlockedRun label={runLabel} reason={stop} />
   ) : (
     <Button
       data-run
@@ -533,21 +547,15 @@ function Workspace({ state }: { state: DemoState }) {
       size="lg"
       variant="primary"
     >
-      {waiting
-        ? without("aleph2", included.length)
-        : started
-          ? pair
-            ? t("Run both again")
-            : t("Run all {count} again", { count: String(models.length) })
-          : pair
-            ? t("Run both")
-            : t("Run all {count}", { count: String(models.length) })}
+      {runLabel}
     </Button>
   );
 
   const share = (className: string) =>
     shareable && (
       <Button
+        aria-describedby={shareStop ? "share-role" : undefined}
+        blocked={shareStop !== null}
         className={className}
         data-share
         onClick={() => setSharing(true)}
@@ -721,14 +729,18 @@ function Workspace({ state }: { state: DemoState }) {
                       price: dollars(total / 100),
                     })}
             </p>
-            <p className="text-secondary text-text-secondary">{note()}</p>
+            {(active || !stop) && (
+              <p className="text-secondary text-text-secondary">{note()}</p>
+            )}
           </div>
           {control}
-          <p className="text-center text-secondary text-text-secondary">
-            {active
-              ? t("You can leave this page while they run.")
-              : t("Blocked requests can use credits.")}
-          </p>
+          {(active || !stop) && (
+            <p className="text-center text-secondary text-text-secondary">
+              {active
+                ? t("You can leave this page while they run.")
+                : t("Blocked requests can use credits.")}
+            </p>
+          )}
         </div>
       </section>
 
@@ -784,6 +796,7 @@ function Workspace({ state }: { state: DemoState }) {
                           }),
                     );
                   }}
+                  stop={stop}
                   onRetry={() => {
                     start([model]);
                     if (sourceFor(state, costOf(model)))
@@ -845,6 +858,9 @@ function Workspace({ state }: { state: DemoState }) {
                 </div>
               )}
             </div>
+            {shareable && shareStop && (
+              <RoleNote id="share-role" reason={shareStop} />
+            )}
             {share("w-full xl:hidden")}
           </div>
           {(active || !started) && (
@@ -925,6 +941,7 @@ function Card({
   locked,
   onKeep,
   onRetry,
+  stop,
 }: {
   model: CompareModel;
   /** Stands in for the result. */
@@ -936,6 +953,8 @@ function Card({
   locked: boolean;
   onKeep: () => void;
   onRetry: () => void;
+  /** Why the person's role can't run it. */
+  stop: string | null;
 }) {
   const text = useText();
   const { t, credits, seconds } = text;
@@ -964,8 +983,10 @@ function Card({
         <p className="text-text-secondary">
           {t("You weren't charged for it. The other results are safe.")}
         </p>
+        {stop && <RoleNote id={`role-${model}`} reason={stop} />}
         <Button
-          blocked={locked}
+          aria-describedby={stop ? `role-${model}` : undefined}
+          blocked={locked || stop !== null}
           className="mt-3"
           onClick={onRetry}
           size="lg"

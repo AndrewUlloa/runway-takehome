@@ -302,6 +302,10 @@ describe("translated pages", () => {
       ],
       "apps/platform/src/components/console/HeaderState.tsx": [],
       "apps/platform/src/components/console/Offline.tsx": ["shared"],
+      "apps/platform/src/components/console/RoleNote.tsx": [
+        "shared",
+        "console",
+      ],
       "apps/platform/src/components/terms.tsx": ["shared"],
       "packages/shared/src/components/ui/dialog.tsx": ["shared"],
       "packages/shared/src/components/ui/calendar.tsx": ["shared", "keys"],
@@ -992,6 +996,11 @@ describe("translated pages", () => {
         "playground",
       ],
       "apps/platform/src/components/playground/ResultPane.tsx": [
+        "shared",
+        "nav",
+        "playground",
+      ],
+      "apps/platform/src/components/playground/Role.tsx": [
         "shared",
         "nav",
         "playground",

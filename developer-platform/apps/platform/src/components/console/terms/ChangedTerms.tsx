@@ -3,7 +3,7 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { taxOn } from "@repo/shared/sim/billing";
-import { ORGANIZATION } from "@repo/shared/sim/organization";
+import { may, ORGANIZATION, viewerOf } from "@repo/shared/sim/organization";
 import { balance, type DemoState } from "@repo/shared/sim/store";
 import { Badge } from "@repo/shared/ui/badge";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
@@ -54,9 +54,12 @@ interface Change {
 export const ChangedTerms = localized(function ChangedTerms() {
   const { t } = useText();
   const chosen = useQuery().get("example");
-  const example = EXAMPLES.find((one) => one === chosen) ?? "review";
   const state = useWholeAccount();
   if (!state) return <Loading label={t("Loading the changes")} />;
+  // Only an owner or admin can agree for an organization.
+  const example =
+    EXAMPLES.find((one) => one === chosen) ??
+    (may(viewerOf(state), "people") ? "review" : "member");
   const names: Record<Example, string> = {
     review: t("Before the date"),
     prices: t("Before the date: a price changes"),

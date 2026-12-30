@@ -9,9 +9,11 @@ import {
   DOMAIN,
   isOutside,
   isTeam,
+  may,
   organizationOf,
   PROVIDERS,
   peopleOf,
+  viewerOf,
 } from "@repo/shared/sim/organization";
 import { projectsOf } from "@repo/shared/sim/projects";
 import { Badge } from "@repo/shared/ui/badge";
@@ -22,6 +24,7 @@ import { useOnline } from "../../playground/hooks";
 import { Loading, Message } from "../Message";
 import { Notice } from "../Notice";
 import { Offline } from "../Offline";
+import { RoleNote } from "../RoleNote";
 import { SampleButton } from "../SampleButton";
 import { roleName } from "../team/roles";
 import { type Console, useClock, useConsole } from "../use-console";
@@ -66,7 +69,7 @@ export const Security = localized(function Security() {
         </Message>
       </>
     );
-  return log ? (
+  return log && may(viewerOf(view.state), "security") ? (
     <AuditLog
       events={auditLog(view.state, now)}
       now={now}
@@ -85,6 +88,7 @@ function Settings({ state, now }: Console & { now: number }) {
   const text = useText();
   const { t, to, count, list, monthDay, timeZone } = text;
   const online = useOnline();
+  const allowed = may(viewerOf(state), "security");
   const [open, setOpen] = useState(false);
   const [what, setWhat] = useState<What>({ dialog: "sso", step: "connect" });
   /** A new number starts the dialogs again with nothing left over. */
@@ -145,16 +149,18 @@ function Settings({ state, now }: Console & { now: number }) {
         </p>
         <p className="row-body">{body}</p>
       </div>
-      <Button
-        aria-label={more}
-        blocked={!online}
-        id={id}
-        onClick={() => show(id, what)}
-        size="page"
-        variant={primary ? "primary" : "secondary"}
-      >
-        {action}
-      </Button>
+      {allowed && (
+        <Button
+          aria-label={more}
+          blocked={!online}
+          id={id}
+          onClick={() => show(id, what)}
+          size="page"
+          variant={primary ? "primary" : "secondary"}
+        >
+          {action}
+        </Button>
+      )}
     </li>
   );
   const scheduled = next && (
@@ -197,26 +203,28 @@ function Settings({ state, now }: Console & { now: number }) {
       ) : next ? (
         <Notice
           action={
-            <div className="notice-actions">
-              <Button
-                blocked={!online}
-                id="move-rule"
-                onClick={() => show("move-rule", rule("move"))}
-                size="page"
-              >
-                {t("Move the date")}
-              </Button>
-              {late.length > 0 && (
+            allowed && (
+              <div className="notice-actions">
                 <Button
-                  id="see-keys"
-                  onClick={() => show("see-keys", rule("keys"))}
+                  blocked={!online}
+                  id="move-rule"
+                  onClick={() => show("move-rule", rule("move"))}
                   size="page"
-                  variant="secondary"
                 >
-                  {count(late.length, "See the key", "See the {count} keys")}
+                  {t("Move the date")}
                 </Button>
-              )}
-            </div>
+                {late.length > 0 && (
+                  <Button
+                    id="see-keys"
+                    onClick={() => show("see-keys", rule("keys"))}
+                    size="page"
+                    variant="secondary"
+                  >
+                    {count(late.length, "See the key", "See the {count} keys")}
+                  </Button>
+                )}
+              </div>
+            )
           }
           ref={notice}
           title={t("A new key rule starts on {date}", { date: starts })}
@@ -232,13 +240,15 @@ function Settings({ state, now }: Console & { now: number }) {
         now - started.at < STARTED_DAYS * DAY_MS && (
           <Notice
             action={
-              <ButtonLink
-                href={`${to(ROUTES.keys)}?create`}
-                size="page"
-                variant="secondary"
-              >
-                {t("Create a new key")}
-              </ButtonLink>
+              allowed && (
+                <ButtonLink
+                  href={`${to(ROUTES.keys)}?create`}
+                  size="page"
+                  variant="secondary"
+                >
+                  {t("Create a new key")}
+                </ButtonLink>
+              )
             }
             quiet
             title={count(
@@ -265,6 +275,14 @@ function Settings({ state, now }: Console & { now: number }) {
               { organization: name },
             )}
           </p>
+          <RoleNote ability="security" state={state}>
+            {(people) =>
+              t(
+                "You can see these settings, but not change them or open the audit log. {people} can.",
+                { people },
+              )
+            }
+          </RoleNote>
         </div>
       </div>
       <p className="visually-hidden" role="status">
@@ -413,28 +431,30 @@ function Settings({ state, now }: Console & { now: number }) {
             )}
           </ul>
         </section>
-        <section aria-labelledby="log-title" className="setting">
-          <div className="setting-head">
-            <div>
-              <h2 id="log-title">{t("Audit log")}</h2>
-              <p>{t("Times are in {zone}.", { zone: timeZone() })}</p>
+        {allowed && (
+          <section aria-labelledby="log-title" className="setting">
+            <div className="setting-head">
+              <div>
+                <h2 id="log-title">{t("Audit log")}</h2>
+                <p>{t("Times are in {zone}.", { zone: timeZone() })}</p>
+              </div>
+              <ButtonLink
+                aria-label={t("See all of the audit log")}
+                blocked={!online}
+                href={`${to(ROUTES.security)}?log`}
+                id="see-log"
+                onClick={(event) => {
+                  if (online) openInPlace(event, { log: "" });
+                }}
+                size="page"
+                variant="secondary"
+              >
+                {t("See all")}
+              </ButtonLink>
             </div>
-            <ButtonLink
-              aria-label={t("See all of the audit log")}
-              blocked={!online}
-              href={`${to(ROUTES.security)}?log`}
-              id="see-log"
-              onClick={(event) => {
-                if (online) openInPlace(event, { log: "" });
-              }}
-              size="page"
-              variant="secondary"
-            >
-              {t("See all")}
-            </ButtonLink>
-          </div>
-          <AuditTable events={auditLog(state, now).slice(0, LATEST)} />
-        </section>
+            <AuditTable events={auditLog(state, now).slice(0, LATEST)} />
+          </section>
+        )}
       </div>
       {what.dialog === "sso" ? (
         <SignOnDialog

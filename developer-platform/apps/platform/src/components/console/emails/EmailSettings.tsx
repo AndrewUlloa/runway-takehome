@@ -3,8 +3,13 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { CONSOLE_MODELS } from "@repo/shared/sim/console/ledger";
-import { ORGANIZATION } from "@repo/shared/sim/organization";
-import { type DemoState, SAMPLE_EMAIL } from "@repo/shared/sim/store";
+import {
+  may,
+  ORGANIZATION,
+  type Person,
+  viewerOf,
+} from "@repo/shared/sim/organization";
+import type { DemoState } from "@repo/shared/sim/store";
 import { Badge } from "@repo/shared/ui/badge";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Hint } from "@repo/shared/ui/field";
@@ -32,9 +37,11 @@ const EXAMPLES = [
 ] as const;
 type Example = (typeof EXAMPLES)[number];
 
-const NEW_EMAIL = "maya.chen@northlight.example";
 const DEVELOPER_EMAIL = "jonas@northlight.example";
-const HIDDEN_EMAIL = "m•••@northlight.example";
+/** Such as maya.chen@ for Maya Chen, on the same domain. */
+const newAddress = ({ name, email }: Pick<Person, "name" | "email">) =>
+  `${name.toLowerCase().replaceAll(" ", ".")}@${email.split("@")[1]}`;
+const hidden = (email: string) => `${email[0]}•••@${email.split("@")[1]}`;
 const SAVE_MS = 900;
 const icon = { "aria-hidden": true, size: 16, strokeWidth: 1.5 } as const;
 
@@ -61,6 +68,7 @@ export const EmailSettings = localized(function EmailSettings() {
   const state = useWholeAccount();
   const [arrived, setArrived] = useState(false);
   if (!state) return <Loading label={t("Loading your choices")} />;
+  const viewer = viewerOf(state);
   const names: Record<Example, string> = {
     list: t("One person's account"),
     "not-saved": t("A choice isn't saved"),
@@ -81,12 +89,12 @@ export const EmailSettings = localized(function EmailSettings() {
         {t("You can't change these until you're connected again.")}
       </Offline>
       {example === "unsubscribe" ? (
-        <Unsubscribe onLeave={() => setArrived(true)} />
+        <Unsubscribe email={viewer.email} onLeave={() => setArrived(true)} />
       ) : (
         <Settings
           arrived={arrived}
           example={example}
-          key={example}
+          key={`${example} ${viewer.email}`}
           state={state}
         />
       )}
@@ -108,9 +116,14 @@ function Settings({
   const online = useOnline();
   const developer = example === "developer";
   const team = example === "organization" || developer;
-  const [address, setAddress] = useState(
-    developer ? DEVELOPER_EMAIL : SAMPLE_EMAIL,
-  );
+  const viewer = viewerOf(state);
+  // The developer example is Jonas for someone who runs the organization.
+  const person =
+    developer && may(viewer, "people")
+      ? { name: "Jonas Weber", email: DEVELOPER_EMAIL }
+      : viewer;
+  const changedTo = newAddress(person);
+  const [address, setAddress] = useState(person.email);
   const [on, setOn] = useState<readonly Choice[]>(ON[example] ?? ["problems"]);
   const [slow, setSlow] = useState<SlowAlert>({
     model: "gen4.5",
@@ -520,14 +533,14 @@ function Settings({
         onClose={() => setOpen(null)}
         onDone={() => {
           finished.current = true;
-          setAddress(address === NEW_EMAIL ? SAMPLE_EMAIL : NEW_EMAIL);
+          setAddress(address === changedTo ? person.email : changedTo);
           setBouncing("no");
           setNotice("address");
           setOpen(null);
         }}
         open={open === "address"}
         returnTo={returnTo}
-        to={address === NEW_EMAIL ? SAMPLE_EMAIL : NEW_EMAIL}
+        to={address === changedTo ? person.email : changedTo}
       />
       <SlowDialog
         alert={slow}
@@ -551,7 +564,13 @@ function Settings({
 
 /** Where a link in an email goes. It asks first, because a mail program can
  * open a link by itself. */
-function Unsubscribe({ onLeave }: { onLeave: () => void }) {
+function Unsubscribe({
+  email,
+  onLeave,
+}: {
+  email: string;
+  onLeave: () => void;
+}) {
   const { t } = useText();
   const online = useOnline();
   const [off, setOff] = useState(false);
@@ -569,8 +588,8 @@ function Unsubscribe({ onLeave }: { onLeave: () => void }) {
       </h1>
       <p className="text-text-secondary">
         {off
-          ? t("We turned them off for {email}.", { email: HIDDEN_EMAIL })
-          : t("They go to {email} on Mondays.", { email: HIDDEN_EMAIL })}{" "}
+          ? t("We turned them off for {email}.", { email: hidden(email) })
+          : t("They go to {email} on Mondays.", { email: hidden(email) })}{" "}
         {t("You still get emails about payments, keys and security.")}
       </p>
       <Button
