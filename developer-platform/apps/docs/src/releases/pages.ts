@@ -45,6 +45,7 @@ const postPage = (post: Post): Page => {
     description: summary,
     summary,
     updated: date,
+    type: "release",
     schema: "TechArticle",
     section: { name: "Releases", path: ROUTES.releases },
     art: {
@@ -77,6 +78,7 @@ export const RELEASE_PAGES: readonly Page[] = [
     ...index,
     summary: index.description,
     updated: LATEST,
+    type: "release",
     schema: "WebPage",
     art: { file: "releases", alt: { en: "Releases. Runway Dev" } },
     markdown: markdownPage({
@@ -98,6 +100,7 @@ ${POSTS.map(
     ...changelog,
     summary: changelog.description,
     updated: LATEST,
+    type: "release",
     schema: "WebPage",
     art: { file: "changelog", alt: { en: "Changelog. Runway Dev" } },
     markdown: markdownPage({

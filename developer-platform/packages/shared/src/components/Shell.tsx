@@ -14,6 +14,8 @@ import { buttonVariants } from "./ui/button-variants";
 
 interface Props {
   lang: Lang;
+  /** Where the logo leads. */
+  home?: string;
   /** What the sidebar and the phone menu are called. */
   navLabel?: string;
   /** Shows the sidebar as icons below 1024 px. */
@@ -28,7 +30,7 @@ interface Props {
   sidebar?: ReactNode;
   /** Leaves the sidebar out. Astro fills a slot even when nothing is in it. */
   plain?: boolean;
-  /** The phone menu's items. A page without a sidebar can still have them. */
+  /** The sidebar's items, in the phone menu. */
   menu?: ReactNode;
   /** One link or menu in the foot of the phone menu. */
   menuAction?: ReactNode;
@@ -44,6 +46,7 @@ interface Props {
 
 export function Shell({
   lang,
+  home = localPath(ROUTES.quickstart, lang),
   navLabel,
   rail,
   console,
@@ -63,7 +66,6 @@ export function Shell({
   const t = translator(lang);
   const sidebar = plain ? undefined : navigation;
   const hasMenu = Boolean(sidebar || menu);
-  const home = localPath(ROUTES.quickstart, lang);
   return (
     <div
       className="shell"

@@ -17,5 +17,8 @@ export default defineConfig({
     },
   },
   devToolbar: { enabled: false },
-  redirects: { "/": "/guides/quickstart" },
+  redirects: {
+    "/": "/guides/quickstart",
+    "/api-details/api_changelog": "/changelog",
+  },
 });

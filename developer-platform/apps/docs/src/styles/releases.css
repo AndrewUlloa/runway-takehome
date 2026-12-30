@@ -285,20 +285,8 @@
 
 /* Posts */
 
-.article .breadcrumbs a:not([data-slot="button"]) {
-  color: inherit;
-  text-decoration: none;
-}
-
 .breadcrumbs li:last-child a {
   color: var(--color-text-secondary);
-}
-
-@media (hover: hover) {
-  .article .breadcrumbs a:not([data-slot="button"]):hover {
-    color: var(--color-text-primary);
-    text-decoration: underline;
-  }
 }
 
 .release-post > .callout,
@@ -319,24 +307,6 @@
 
 .callout[data-tone="success"] > svg {
   color: var(--color-text-success);
-}
-
-.post-links {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-24);
-}
-
-.post-links .next {
-  grid-column: 2;
-  align-content: start;
-  text-align: end;
-}
-
-.post-links .next[data-side="start"] {
-  grid-column: 1;
-  justify-items: start;
-  text-align: start;
 }
 
 /* Get updates */

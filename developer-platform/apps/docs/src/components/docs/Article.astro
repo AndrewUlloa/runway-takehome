@@ -1,0 +1,72 @@
+---
+import { keepHyphens } from "@repo/shared/content/format";
+// One Markdown page in the docs frame.
+import { flatNav, ROUTES } from "@repo/shared/content/links";
+import { localPath } from "@repo/shared/content/locales";
+import { navLabel, translator } from "@repo/shared/content/translate";
+import { blocksOf } from "../../content/blocks";
+import type { ContentPage } from "../../content/content";
+import { findPage, neighbors, resolve } from "../../content/pages";
+import Docs from "../../layouts/Docs.astro";
+import Blocks from "./Blocks.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
+import PageFoot from "./PageFoot.astro";
+import PageTools from "./PageTools.astro";
+
+interface Props {
+  page: ContentPage;
+}
+
+const { page } = Astro.props;
+const { lang, path } = page;
+const t = translator(lang);
+const home = page.type === "home";
+const address = localPath(path, lang);
+const nav = flatNav().find((item) => item.path === path);
+
+const crumbs = [
+  { label: t("Docs"), href: resolve(ROUTES.home, lang) },
+  ...(nav?.trail ?? []).map((label) => ({
+    label: navLabel(label, lang),
+    href: resolve(
+      flatNav().find((item) => item.label === label)?.path ?? "",
+      lang,
+    ),
+  })),
+  { label: nav ? navLabel(nav.label, lang) : page.title },
+];
+
+/** A related page is named as the sidebar names it. */
+const related = page.related.map(({ path: to, reason }) => {
+  const item = flatNav().find((other) => other.path === to);
+  const label = item
+    ? navLabel(item.label, lang)
+    : (findPage(resolve(to, lang) ?? "")?.title ?? to);
+  return { label, path: to, reason };
+});
+const named = (item?: { label: string; path: string }) =>
+  item && { label: navLabel(item.label, lang), path: item.path };
+const { previous, next } = neighbors(path);
+
+const tools = {
+  lang,
+  path: address,
+  markdown: findPage(address)?.markdown ?? "",
+  updated: page.updated,
+  headings: page.headings,
+};
+---
+
+<Docs lang={lang} section={path === ROUTES.models || page.type === "model" ? "models" : "docs"}>
+  <div class="page" data-wide={home || undefined}>
+    <article class="article">
+      {!home && <Breadcrumbs lang={lang} items={crumbs} />}
+      <h1>{page.title}</h1>
+      <p class="summary">{keepHyphens(page.summary)}</p>
+      {!home && <PageTools place="bar" {...tools} />}
+      <Blocks blocks={blocksOf(page)} lang={lang} />
+      <PageFoot lang={lang} related={related} previous={home ? undefined : named(previous)} next={home ? undefined : named(next)} />
+    </article>
+    {!home && <PageTools place="aside" {...tools} />}
+  </div>
+</Docs>

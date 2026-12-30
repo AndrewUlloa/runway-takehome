@@ -17,7 +17,7 @@ import {
   SECTIONS,
 } from "../../releases/posts";
 import { CopyPage } from "../docs/CopyPage";
-import { Feedback } from "../docs/Feedback";
+import PageFoot from "../docs/PageFoot.astro";
 import Rich from "../docs/Rich.astro";
 import Aside from "./Aside.astro";
 
@@ -36,10 +36,6 @@ const minutes = minutesToRead(markdown);
 const icon = { size: 16, strokeWidth: 1.5, "aria-hidden": true } as const;
 const TodoIcon = post.todo.tone === "success" ? CircleCheck : Info;
 const [changed, limits, affects, todo] = SECTIONS;
-const related = [CHANGELOG_LINK, ...post.related].map((item) => ({
-  ...item,
-  live: Boolean(findPage(item.path)),
-}));
 ---
 
 <Docs section="releases">
@@ -121,23 +117,12 @@ const related = [CHANGELOG_LINK, ...post.related].map((item) => ({
         </div>
       </section>
 
-      <section class="related">
-        <h2>Related</h2>
-        <dl class="rows">
-          {related.map(({ label, path, text, live }) => (
-            <div>
-              <dt>{live ? <a href={path}>{label}</a> : label}</dt>
-              <dd>{text}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      <Feedback client:load />
-      <nav class="post-links" aria-label="More releases">
-        {older && <p class="next" data-side="start"><span>Previous</span><a href={postPath(older.slug)}>{keepHyphens(older.title)}</a></p>}
-        {newer && <p class="next"><span>Next</span><a href={postPath(newer.slug)}>{keepHyphens(newer.title)}</a></p>}
-      </nav>
+      <PageFoot
+        lang="en"
+        related={[CHANGELOG_LINK, ...post.related].map(({ label, path, text }) => ({ label, path, reason: text }))}
+        previous={older && { label: keepHyphens(older.title), path: postPath(older.slug) }}
+        next={newer && { label: keepHyphens(newer.title), path: postPath(newer.slug) }}
+      />
     </article>
     <Aside headings={SECTIONS} href={href} markdown={markdown}>
       <time datetime={post.date}>{longDate(post.date, "en")}</time> · {minutes} minute read

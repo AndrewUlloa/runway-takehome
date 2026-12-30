@@ -1,0 +1,378 @@
+// Turns a Markdown page into the blocks that Blocks.astro draws, and into the
+// Markdown copy that assistants read. Beyond plain Markdown, a page can hold:
+//
+//   ::sample image-to-video     A code sample, by its name in samples.json
+//   ::result A caption          The sample still, as the result of a call
+//   ::playground                A button that opens the playground
+//   ::browse                    Every section of the docs, with its first pages
+//   ::models                    The list of models
+//
+//   ```sh Terminal              Code in one language, with a title
+//   ```facts                    "Price: $0.12 a second", in a box
+//   ```fields                   "ratio | string | required | What it does"
+//   ```cards                    "[Title](/path): Text", and {image} at the end
+//   ```states                   A diagram: "# Column", then "NAME: what it is"
+//
+//   > [!NOTE] Title             A box. Also [!INFO] and [!WARNING].
+//
+// A table with an empty header is a list of names and what they mean.
+
+import type { CodeLanguage } from "@repo/shared/content/highlight";
+import { SIDEBAR } from "@repo/shared/content/links";
+import type { Lang } from "@repo/shared/content/locales";
+import { fence, link } from "@repo/shared/content/markdown";
+import { absolute } from "@repo/shared/content/site";
+import { navLabel } from "@repo/shared/content/translate";
+import { Marked, type Token, type Tokens } from "marked";
+import {
+  type ContentPage,
+  type Heading,
+  headingOf,
+  isHeading,
+} from "./content";
+import { resolve } from "./pages";
+import {
+  FENCES,
+  getSample,
+  isSampleLanguage,
+  MARKDOWN_LANGUAGES,
+  SAMPLE_LANGUAGES,
+} from "./samples";
+
+export interface Card {
+  title: string;
+  href?: string;
+  text: string;
+  /** A file in assets/art, without its ending. */
+  image?: string;
+}
+
+export interface Field {
+  name: string;
+  type: string;
+  required: boolean;
+  html: string;
+}
+
+export interface StateColumn {
+  title: string;
+  states: { name: string; text: string }[];
+}
+
+export type Block =
+  | { kind: "html"; html: string }
+  | { kind: "heading"; depth: number; heading: Heading; html: string }
+  | { kind: "rows"; rows: { term: string; html: string }[] }
+  | { kind: "table"; header: string[]; rows: string[][] }
+  | { kind: "code"; title: string; language: CodeLanguage; code: string }
+  | { kind: "callout"; tone: Tone; title: string; html: string }
+  | { kind: "sample"; id: string }
+  | { kind: "result"; caption: string }
+  | { kind: "facts"; facts: { label: string; html: string }[] }
+  | { kind: "fields"; fields: Field[] }
+  | { kind: "cards"; cards: Card[] }
+  | { kind: "states"; columns: StateColumn[] }
+  | { kind: "playground" }
+  | { kind: "browse" }
+  | { kind: "models" };
+
+export type Tone = "note" | "info" | "warning";
+
+/** Fence names, and how to color them. */
+const CODE: Record<string, CodeLanguage> = {
+  bash: "sh",
+  go: "go",
+  html: "html",
+  js: "javascript",
+  json: "json",
+  powershell: "powershell",
+  python: "python",
+  sh: "sh",
+  text: "text",
+  toml: "toml",
+  ts: "typescript",
+  tsx: "tsx",
+};
+
+/** One line about a page's part that isn't what the format allows. */
+const wrong = (line: string) => new Error(`Can't read "${line}"`);
+
+const lines = (token: Tokens.Code) =>
+  token.text.split("\n").filter((line) => line.trim());
+
+/** Splits "Label: the rest" at its first colon. */
+function pair(line: string): [string, string] {
+  const at = line.indexOf(": ");
+  if (at < 0) throw wrong(line);
+  return [line.slice(0, at), line.slice(at + 2)];
+}
+
+function cardParts(line: string) {
+  const [, title, path, text, image] =
+    /^\[(.+?)\]\((\S+?)\): (.+?)(?: \{([\w-]+)\})?$/.exec(line) ?? [];
+  if (!title) throw wrong(line);
+  return { title, path, text, image };
+}
+
+function fieldParts(line: string) {
+  const [name, type, required, ...text] = line.split(" | ");
+  if (!text.length) throw wrong(line);
+  return {
+    name,
+    type,
+    required: required === "required",
+    text: text.join(" | "),
+  };
+}
+
+const directive = (token: Token) =>
+  token.type === "paragraph"
+    ? /^::(\w+)(?: (.+))?$/.exec((token as Tokens.Paragraph).text)
+    : null;
+
+function calloutParts(token: Tokens.Blockquote) {
+  const [, name, title, text] =
+    /^\[!(NOTE|INFO|WARNING)\] (.+)\n?([\s\S]*)$/.exec(token.text) ?? [];
+  if (!name) throw wrong(token.text);
+  return { tone: name.toLowerCase() as Tone, title, text };
+}
+
+const isRows = (token: Tokens.Table) => token.header.every(({ text }) => !text);
+
+/** Markdown to HTML, with links in the page's language. */
+function renderer(lang: Lang) {
+  const marked = new Marked({
+    renderer: {
+      link({ href, tokens }) {
+        const words = this.parser.parseInline(tokens);
+        const to = /^[/#]/.test(href)
+          ? href.startsWith("#")
+            ? href
+            : resolve(href, lang)
+          : href;
+        // The page isn't written yet, so the words stay without a link.
+        return to ? `<a href="${to}">${words}</a>` : words;
+      },
+    },
+  });
+  return {
+    inline: (text: string) => marked.parseInline(text) as string,
+    block: (text: string) => marked.parse(text) as string,
+  };
+}
+
+/** Everything on a page, in order. */
+export function blocksOf({ tokens, lang }: ContentPage): Block[] {
+  const { inline, block } = renderer(lang);
+
+  const code = (token: Tokens.Code): Block => {
+    const [name, ...title] = (token.lang ?? "").split(" ");
+    switch (name) {
+      case "facts":
+        return {
+          kind: "facts",
+          facts: lines(token).map((line) => {
+            const [label, text] = pair(line);
+            return { label, html: inline(text) };
+          }),
+        };
+      case "fields":
+        return {
+          kind: "fields",
+          fields: lines(token).map((line) => {
+            const { text, ...field } = fieldParts(line);
+            return { ...field, html: inline(text) };
+          }),
+        };
+      case "cards":
+        return {
+          kind: "cards",
+          cards: lines(token).map((line) => {
+            const { path, ...card } = cardParts(line);
+            return { ...card, href: resolve(path, lang) };
+          }),
+        };
+      case "states": {
+        const columns: StateColumn[] = [];
+        for (const line of lines(token)) {
+          if (line.startsWith("# "))
+            columns.push({ title: line.slice(2), states: [] });
+          else {
+            const [state, text] = pair(line);
+            columns.at(-1)?.states.push({ name: state, text });
+          }
+        }
+        return { kind: "states", columns };
+      }
+      default: {
+        const language = CODE[name];
+        if (!language || !title.length) throw wrong(`\`\`\`${token.lang}`);
+        return {
+          kind: "code",
+          title: title.join(" "),
+          language,
+          code: token.text,
+        };
+      }
+    }
+  };
+
+  return tokens.flatMap((token): Block | [] => {
+    if (token.type === "space") return [];
+    if (isHeading(token)) {
+      const heading = headingOf(token);
+      return {
+        kind: "heading",
+        depth: token.depth,
+        heading,
+        html: inline(token.text.replace(/\s*\{#[\w.-]+\}$/, "")),
+      };
+    }
+    if (token.type === "code") return code(token as Tokens.Code);
+    if (token.type === "blockquote") {
+      const { text, ...callout } = calloutParts(token as Tokens.Blockquote);
+      return { kind: "callout", ...callout, html: block(text) };
+    }
+    if (token.type === "table") {
+      const table = token as Tokens.Table;
+      const rows = table.rows.map((row) => row.map(({ text }) => inline(text)));
+      return isRows(table)
+        ? { kind: "rows", rows: rows.map(([term, html]) => ({ term, html })) }
+        : {
+            kind: "table",
+            header: table.header.map(({ text }) => inline(text)),
+            rows,
+          };
+    }
+    const [, name, value = ""] = directive(token) ?? [];
+    switch (name) {
+      case undefined:
+        return { kind: "html", html: block(token.raw) };
+      case "sample":
+        getSample(value);
+        return { kind: "sample", id: value };
+      case "result":
+        return { kind: "result", caption: value };
+      case "playground":
+      case "browse":
+      case "models":
+        return { kind: name };
+      default:
+        throw wrong(token.raw);
+    }
+  });
+}
+
+/** Every address a page links to, for the test that checks them. */
+export const linksIn = ({ tokens }: ContentPage) =>
+  tokens
+    .filter(
+      (token) =>
+        token.type !== "code" || (token as Tokens.Code).lang === "cards",
+    )
+    .flatMap(({ raw }) =>
+      [...raw.matchAll(/\]\((\/[^)\s]*)\)/g)].map(([, path]) => path),
+    );
+
+/** The samples a page shows. */
+export const samplesIn = ({ tokens }: ContentPage) =>
+  tokens.flatMap((token) => {
+    const [, name, id] = directive(token) ?? [];
+    return name === "sample" ? [id] : [];
+  });
+
+/** The docs home's list of sections, with the first pages of each. */
+export const sections = (lang: Lang) =>
+  SIDEBAR.map(({ label, items }) => ({
+    title: navLabel(label, lang),
+    pages: items
+      .map((item) => ({
+        label: navLabel(item.label, lang),
+        href: resolve(item.path, lang),
+      }))
+      .slice(0, 4),
+  }));
+
+/** The page as plain Markdown, with complete addresses. */
+export function markdownBody({ tokens, lang }: ContentPage) {
+  const linked = (text: string) =>
+    text.replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, (_, label, path) => {
+      const to = resolve(path, lang);
+      return to ? `[${label}](${absolute(to)})` : label;
+    });
+
+  const sample = (id: string) => {
+    const { code, file, title } = getSample(id);
+    const known = MARKDOWN_LANGUAGES.filter((language) => code[language]);
+    if (!known.length)
+      return Object.entries(code)
+        .map(
+          ([name, text]) =>
+            `**${file ?? title}**\n\n${fence(isSampleLanguage(name) ? FENCES[name] : name, text)}`,
+        )
+        .join("\n\n");
+    return known
+      .map((language) => {
+        const { label } =
+          SAMPLE_LANGUAGES.find(({ id }) => id === language) ?? {};
+        return `**${label}: ${file ?? title}**\n\n${fence(FENCES[language], code[language] ?? "")}`;
+      })
+      .join("\n\n");
+  };
+
+  const code = (token: Tokens.Code) => {
+    const [name, ...title] = (token.lang ?? "").split(" ");
+    switch (name) {
+      case "facts":
+        return lines(token)
+          .map(pair)
+          .map(([label, text]) => `- ${label}: ${linked(text)}`)
+          .join("\n");
+      case "fields":
+        return lines(token)
+          .map(fieldParts)
+          .map(
+            ({ name, type, required, text }) =>
+              `- \`${name}\` (${type}${required ? ", required" : ""}): ${linked(text)}`,
+          )
+          .join("\n");
+      case "cards":
+        return lines(token)
+          .map((line) => `- ${linked(line.replace(/ \{[\w-]+\}$/, ""))}`)
+          .join("\n");
+      case "states":
+        return lines(token)
+          .filter((line) => !line.startsWith("# "))
+          .map(pair)
+          .map(([state, text]) => `- \`${state}\`: ${text}`)
+          .join("\n");
+      default:
+        return `**${title.join(" ")}**\n\n${fence(name, token.text)}`;
+    }
+  };
+
+  return tokens
+    .filter(({ type }) => type !== "space")
+    .map((token) => {
+      if (token.type === "code") return code(token as Tokens.Code);
+      if (token.type === "blockquote") {
+        const { title, text } = calloutParts(token as Tokens.Blockquote);
+        return `**${title}.** ${linked(text)}`.trim();
+      }
+      if (isHeading(token))
+        return token.raw.trim().replace(/\s*\{#[\w.-]+\}$/, "");
+      const [, name, value = ""] = directive(token) ?? [];
+      if (name === "sample") return sample(value);
+      if (name === "browse")
+        return sections(lang)
+          .map(
+            ({ title, pages }) =>
+              `- ${title}: ${pages.map(({ label, href }) => (href ? link(label, href) : label)).join(", ")}`,
+          )
+          .join("\n");
+      if (name) return "";
+      return linked(token.raw.trim());
+    })
+    .filter(Boolean)
+    .join("\n\n");
+}

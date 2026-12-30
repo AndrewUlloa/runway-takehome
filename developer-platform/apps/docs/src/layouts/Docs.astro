@@ -1,5 +1,5 @@
 ---
-import { ROUTES } from "@repo/shared/content/links";
+import { type NavGroup, ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
 import { translator, wordsFor } from "@repo/shared/content/translate";
 import { LanguageMenu } from "@repo/shared/LanguageMenu";
@@ -12,43 +12,47 @@ import { AskButton } from "../components/ask/AskButton";
 import { AskPanel } from "../components/ask/AskPanel";
 import Sidebar from "../components/docs/Sidebar.astro";
 import { SUGGESTIONS } from "../content/ask";
-import { findPage } from "../content/pages";
+import { findPage, resolve } from "../content/pages";
 import Base from "./Base.astro";
 
 interface Props {
   title?: string;
   description?: string;
   lang?: Lang;
-  /** The part of the site this page is in, which the header marks. Releases
-   * have no side navigation. */
-  section?: "docs" | "models" | "api" | "releases";
+  /** The tab to mark in the header. */
+  section?: (typeof SITE_NAV)[number]["id"];
+  /** The sidebar of a section with pages of its own. */
+  groups?: readonly NavGroup[];
 }
 
-const { lang = "en", section = "docs" } = Astro.props;
+const { lang = "en", section = "docs", groups } = Astro.props;
 const t = translator(lang);
 const words = wordsFor(lang);
 const versions = findPage(Astro.url.pathname)?.versions ?? [];
 
+// The answers are in English only so far.
 const hasSidebar = section !== "releases";
-// The answers are in English only so far, and only about the docs.
 const hasAsk = lang === "en" && hasSidebar;
-/** A part without an address isn't built yet, so it shows as plain text. */
+/** Until the docs home exists, the Quickstart stands in for it. */
+const home = resolve(ROUTES.home, lang) ?? localPath(ROUTES.quickstart, lang);
 const SITE_NAV = [
-  { id: "docs", label: "Docs", href: localPath(ROUTES.quickstart, lang) },
-  { id: "models", label: "Models" },
-  { id: "api", label: "API reference" },
-  { id: "releases", label: "Releases", href: ROUTES.releases },
-];
+  { id: "docs", label: "Docs", path: ROUTES.home },
+  { id: "models", label: "Models", path: ROUTES.models },
+  { id: "api", label: "API reference", path: "/api" },
+  { id: "releases", label: "Releases", path: ROUTES.releases },
+] as const;
 ---
 
 <Base {...Astro.props}>
-<Shell lang={lang} navLabel={t("Docs")} plain={!hasSidebar}>
+<Shell lang={lang} home={home} navLabel={t("Docs")} plain={!hasSidebar}>
   <Fragment slot="header">
     <nav class="site-nav" aria-label={t("Site")}>
-      {SITE_NAV.map(({ id, label, href }) =>
-        href ? <a href={href} aria-current={id === section ? "true" : undefined}>{t(label)}</a>
-        : <span>{t(label)}</span>
-      )}
+      {SITE_NAV.map(({ id, label, path }) => {
+        const href = id === "docs" ? home : resolve(path, lang);
+        return href
+          ? <a href={href} aria-current={id === section ? "true" : undefined}>{t(label)}</a>
+          : <span>{t(label)}</span>;
+      })}
     </nav>
     <div class="site-actions">
       <a class={buttonVariants()} data-slot="button" href={localPath(ROUTES.playground, lang)}>
@@ -61,9 +65,9 @@ const SITE_NAV = [
     </div>
   </Fragment>
   {hasAsk && <div class="ask-trigger" slot="header-end"><AskButton client:load /></div>}
-  {hasSidebar && <Sidebar lang={lang} slot="sidebar" />}
+  {hasSidebar && <Sidebar lang={lang} groups={groups} slot="sidebar" />}
   <slot />
-  <Sidebar lang={lang} panel slot="menu" />
+  {hasSidebar && <Sidebar lang={lang} groups={groups} panel slot="menu" />}
   <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={localPath(ROUTES.keys, lang)} slot="menu-action">
     {t("Get an API key")}
   </a>

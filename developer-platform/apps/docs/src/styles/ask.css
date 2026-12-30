@@ -46,6 +46,12 @@
   translate: calc(100% + var(--gutter));
 }
 
+/* A tablet's keyboard covers the end of the panel, where the field is. */
+[data-keyboard] .ask-panel {
+  inset-block-start: calc(var(--keyboard-top) + var(--header));
+  height: calc(var(--keyboard-view) - var(--header) - var(--gutter));
+}
+
 /* Only after a press, so a panel that is already open doesn't slide in on each
    new page. */
 [data-ask-ready] :is(.ask-column, .ask-panel) {
@@ -110,12 +116,16 @@
 
 /* Over the page: a card at the side on tablets, the whole screen on phones. */
 
-.sheet-viewport[data-side="end"] {
-  padding: var(--space-12);
+/* Stays between the top of the view and the on-screen keyboard. Base UI
+   measures the keyboard's side of it, and lib/keyboard.ts the top. */
+.sheet-viewport {
+  --edge: 0px;
+  padding: calc(var(--edge) + var(--keyboard-top, 0px)) var(--edge)
+    calc(var(--edge) + var(--drawer-keyboard-inset, 0px));
 }
 
-.sheet-viewport {
-  padding-block-end: var(--drawer-keyboard-inset, 0px);
+.sheet-viewport[data-side="end"] {
+  --edge: var(--space-12);
 }
 
 .sheet,
@@ -283,6 +293,44 @@
   border-end-end-radius: var(--radius-sm);
   background: var(--color-bg-selected);
   white-space: pre-wrap;
+}
+
+/* As links look on the page beside it. */
+.ask-reply a {
+  color: var(--color-text-primary);
+  text-decoration-thickness: 1px;
+}
+
+/* Long lines of code fade at the side while more lies past it, as lists do at
+   their ends. */
+.ask-reply .code-panel {
+  --fade: 32px;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent
+  );
+}
+
+@supports (animation-timeline: scroll(self x)) {
+  .ask-reply .code-panel {
+    animation-name: fade-start, fade-end;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(self x), scroll(self x);
+    animation-range:
+      0 var(--fade),
+      calc(100% - var(--fade)) 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  .ask-reply .code-panel {
+    mask-image: none;
+  }
 }
 
 .ask-reply code {
