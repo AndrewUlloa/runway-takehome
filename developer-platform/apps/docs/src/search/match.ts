@@ -118,6 +118,9 @@ function search(pages: readonly Prepared[], words: readonly string[]) {
       const title = page.fields[0].text;
       if (title === phrase) score += 20;
       else if (title.includes(phrase)) score += 8;
+      // "rate limit" is a name for the limits, though a model has "rate" in its title.
+      else if (words.length > 1 && page.fields[1].text.includes(phrase))
+        score += 6;
       return [{ entry: page.entry, score: score / asked.length }];
     })
     .sort((a, b) => b.score - a.score);

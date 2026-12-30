@@ -94,11 +94,16 @@ export function entriesFor(lang: Lang): Entry[] {
         // Each change has an entry of its own.
         names: isLog
           ? ""
-          : unique([
-              ...wordsOf(path.split("/").at(-1) ?? ""),
-              ...headingsOf(markdown).flatMap(wordsOf),
-              ...wordsOf(ALSO_CALLED[page.versions[0].path] ?? ""),
-            ]),
+          : [
+              // Kept whole, so the words count as one name.
+              ALSO_CALLED[page.versions[0].path] ?? "",
+              unique([
+                ...wordsOf(path.split("/").at(-1) ?? ""),
+                ...headingsOf(markdown).flatMap(wordsOf),
+              ]),
+            ]
+              .join(" ")
+              .trim(),
         words: isLog ? "" : unique(wordsOf(plain(markdown))),
       };
     }),
