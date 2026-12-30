@@ -122,7 +122,7 @@ Everything here is built and tested, but the preview stays hidden. `HIDDEN` in `
 
 **The API reference** comes from `apps/docs/src/api/`. One template makes every page from `spec.json`, the samples and the example responses. When Runway's API changes, download its OpenAPI file and run `node apps/docs/scripts/api/build.mjs path/to/openapi.json`. The script stops when a field's description is new, because `scripts/api/texts.json` needs our own words for it. `src/api/translations.json` holds the four translations of every text, keyed by its English, and the build stops when one is missing. Types, code and example responses stay in English. Tests fail if an operation, a model or a language is missing.
 
-**Link images and videos** go in `apps/docs/public/og/`, named like `guides-quickstart-og-en.jpg`. Rendered files come from `imagery/`. A page gets its `og:video` tags when the matching `.mp4` is there, and the build stops if its image is missing.
+**Link images and videos** go in `apps/docs/public/og/`, named like `guides-quickstart-og-en.jpg`. Rendered files come from `imagery/`. A page gets its `og:video` tags when the matching `.mp4` is there, and the build stops if its image is missing. The words on the translated images are in `packages/shared/src/content/art-alt.json`, which is also their alt text. When a title changes, a test asks for a new image.
 
 ### Languages
 

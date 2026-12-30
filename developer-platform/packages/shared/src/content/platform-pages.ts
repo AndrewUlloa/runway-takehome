@@ -5,6 +5,7 @@
 import { MODELS } from "../sim/request";
 import { TRIAL_CREDITS } from "../sim/store";
 import { TIERS } from "../sim/tiers";
+import { artOf } from "./art";
 import { dollars, number } from "./format";
 import { ROUTES } from "./links";
 import { type Lang, localPath } from "./locales";
@@ -30,6 +31,16 @@ const TIER_ROWS = (start: string) =>
     return `| ${cells.join(" | ")} |`;
   }).join("\n");
 
+const PLAYGROUND_ART = {
+  file: "playground",
+  alt: {
+    en: "Try every model in one place. Playground. Runway Dev",
+    ja: "すべてのモデルを一か所で試す. プレイグラウンド. Runway Dev",
+    ko: "모든 모델을 한곳에서 사용해 보기. 플레이그라운드. Runway Dev",
+    fr: "Essayez tous les modèles au même endroit. Playground. Runway Dev",
+    "pt-br": "Teste todos os modelos em um só lugar. Playground. Runway Dev",
+  },
+};
 const CONSOLE_ART = {
   file: "console",
   alt: {
@@ -48,10 +59,7 @@ export const PLATFORM_PAGES = [
     summary:
       "Create an account and name your first project, which holds its own keys, usage and settings.",
     description: "Create a sample account for this demo.",
-    art: {
-      file: "guides-setup",
-      alt: { en: "Create your account. Guide. Runway Dev" },
-    },
+    art: artOf("guides-setup", "Create your account. Guide. Runway Dev"),
     related: [ROUTES.credits, ROUTES.keys, ROUTES.quickstart],
     body: (t, linked) => `
 ${t("An account needs an email address and one project. A project holds its own API keys, usage and settings.")}
@@ -98,10 +106,7 @@ ${linked("Next: [create an API key].", ROUTES.keys)}
     summary:
       "Create, check and disable API keys. You see each full key once, when you create it.",
     description: "Create a sample API key and check that it works.",
-    art: {
-      file: "guides-api-keys",
-      alt: { en: "API keys. Guide. Runway Dev" },
-    },
+    art: artOf("guides-api-keys", "API keys. Guide. Runway Dev"),
     related: [ROUTES.credits, ROUTES.quickstart],
     body: (t, linked, colon) => `
 ${t("You see the full key once, when you create it. Save it in a password manager, then store it on your server as `RUNWAYML_API_SECRET`.")}
@@ -124,17 +129,7 @@ ${linked("Next: [make your first video].", ROUTES.quickstart)}
       "Try a prompt, see its price and copy the same request as code. No key needed.",
     description:
       "Try a prompt, see its price and copy the request as code. Runs are simulated.",
-    art: {
-      file: "playground",
-      alt: {
-        en: "Try every model in one place. Playground. Runway Dev",
-        ja: "すべてのモデルを一か所で試す. プレイグラウンド. Runway Dev",
-        ko: "모든 모델을 한곳에서 사용해 보기. 플레이그라운드. Runway Dev",
-        fr: "Essayez tous les modèles au même endroit. Playground. Runway Dev",
-        "pt-br":
-          "Teste todos os modelos em um só lugar. Playground. Runway Dev",
-      },
-    },
+    art: PLAYGROUND_ART,
     related: [ROUTES.quickstart, ROUTES.credits],
     body: (t, linked) => `
 ${t("The playground runs a prompt without a key or code. It shows the price before you run, then gives you the same request for the command line, Python, TypeScript, JavaScript, Go and cURL.")}
@@ -160,10 +155,7 @@ ${linked("Next: [make the same call from code].", ROUTES.quickstart)}
       "Run one prompt on two to four video models, see the total price first and keep the result you prefer.",
     description:
       "Run one prompt on up to four video models. Runs are simulated.",
-    art: {
-      file: "playground",
-      alt: { en: "Try every model in one place. Playground. Runway Dev" },
-    },
+    art: PLAYGROUND_ART,
     related: [ROUTES.playground, ROUTES.credits],
     body: (t, linked) => `
 ${t("Write one prompt and choose two to four models. The total price shows before you run. Then keep one result to get its code.")}

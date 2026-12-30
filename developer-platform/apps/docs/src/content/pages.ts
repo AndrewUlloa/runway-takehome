@@ -1,6 +1,7 @@
 // Every page a reader or an assistant should find. The /components page is for
 // design review, so it isn't listed.
 
+import { artOf } from "@repo/shared/content/art";
 import { flatNav, ROUTES } from "@repo/shared/content/links";
 import { LANGS, type Lang, localPath } from "@repo/shared/content/locales";
 import { markdownPage } from "@repo/shared/content/markdown";
@@ -64,10 +65,10 @@ function contentPage(content: ContentPage): Page {
     updated,
     type,
     schema: type === "home" ? "WebPage" : "TechArticle",
-    art: {
-      file: slug.replaceAll("/", "-"),
-      alt: { en: `${drawn.title}. ${drawn.type}. Runway Dev` },
-    },
+    art: artOf(
+      slug.replaceAll("/", "-"),
+      `${drawn.title}. ${drawn.type}. Runway Dev`,
+    ),
     // Built when it's asked for, because its links depend on the other pages.
     get markdown() {
       return markdownPage({

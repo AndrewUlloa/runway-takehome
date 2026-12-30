@@ -16,7 +16,8 @@ interface Rule {
 interface Config {
   /** The docs app's own routes pick the Markdown file. A `path` in a rewrite's
    * destination can't: Vercel answers 404 when it names a static file. The ones
-   * after "handle" are for addresses with no file, which show the 404 page. */
+   * after "handle" are for addresses with no file, which show the 404 page in
+   * the language of the address. */
   services: {
     docs: {
       routes: (
@@ -36,6 +37,18 @@ const config: Config = JSON.parse(
   readFileSync(new URL("../vercel.json", import.meta.url), "utf8"),
 );
 
+const fill = (text: string, [, first = ""]: RegExpMatchArray) =>
+  text.replaceAll("$1", first);
+
+/** The page for an address with no file. */
+export function missing(path: string) {
+  for (const item of config.services.docs.routes) {
+    const found = "status" in item && path.match(new RegExp(`^${item.src}$`));
+    if (found) return fill(item.dest, found);
+  }
+  throw new Error(`No page answers ${path}.`);
+}
+
 /** The app that answers a request, the file or page it gives, and the headers. */
 export function route(path: string, accept = "") {
   const holds = ({ value }: Condition) => new RegExp(`^${value}$`).test(accept);
@@ -44,8 +57,6 @@ export function route(path: string, accept = "") {
       ? // A slash at the end changes nothing.
         path.match(new RegExp(`^${source}/?$`))
       : null;
-  const fill = (text: string, [, first = ""]: RegExpMatchArray) =>
-    text.replaceAll("$1", first);
 
   const headers: Record<string, string> = {};
   for (const rule of config.headers) {
