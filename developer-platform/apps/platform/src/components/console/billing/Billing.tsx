@@ -452,7 +452,8 @@ function BillingPage({
       {!example && (
         <p className="text-text-secondary">
           {t("Some organizations pay by contract.")}{" "}
-          <a href={to(ROUTES.contract)}>{t("See an example")}</a>.{" "}
+          <a href={to(ROUTES.contract)}>{t("See an example")}</a>,{" "}
+          <a href={to(ROUTES.enterprise)}>{t("or ask about Enterprise")}</a>.{" "}
           {t("Payments can also fail.")}{" "}
           <a
             href="?example=failed"

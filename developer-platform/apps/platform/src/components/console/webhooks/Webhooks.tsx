@@ -110,6 +110,8 @@ function Pages({ example }: { example: Example }) {
   const [sentAll, setSentAll] = useState<{ done: number; of: number } | null>(
     null,
   );
+  /** Missed deliveries are being sent now. */
+  const catching = sentAll !== null && sentAll.done < sentAll.of;
   const [asking, setAsking] = useState<Asking>(null);
   const [target, setTarget] = useState("");
   const [visit, setVisit] = useState(0);
@@ -294,7 +296,7 @@ function Pages({ example }: { example: Example }) {
   const noticeFor = (one: Hook) => {
     const paused = one.status === "paused";
     const missed = missedIn(one);
-    if (sentAll && news !== "sent-all")
+    if (sentAll && catching)
       return bar(
         "info",
         t("Sending missed deliveries"),
@@ -751,7 +753,7 @@ function Pages({ example }: { example: Example }) {
               momentOf(one.since, text),
             ],
           ] as [string, string][])
-        : missed > 0 && !sentAll
+        : missed > 0 && !catching
           ? ([
               [
                 t("Missed, not sent"),
@@ -789,11 +791,7 @@ function Pages({ example }: { example: Example }) {
             </div>
             <div className="console-buttons max-md:flex-col">
               <Button
-                blocked={
-                  !online ||
-                  testing ||
-                  (sentAll !== null && news !== "sent-all")
-                }
+                blocked={!online || testing || catching}
                 busy={testing}
                 id="send-test"
                 onClick={() => test(one.id)}
@@ -854,7 +852,7 @@ function Pages({ example }: { example: Example }) {
                 ))}
               </dl>
               <div className="row-buttons">
-                {missed > 0 && !paused && !sentAll && news !== "on" && (
+                {missed > 0 && !paused && !catching && news !== "on" && (
                   <Button
                     blocked={!online}
                     onClick={() => {

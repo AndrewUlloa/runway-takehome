@@ -2,6 +2,7 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, type Text, useText } from "@repo/shared/content/text";
+import { cn } from "@repo/shared/lib/utils";
 import {
   CONSOLE_MODELS,
   type ConsoleModel,
@@ -18,7 +19,21 @@ import {
 } from "@repo/shared/sim/console/usage";
 import { environmentName } from "@repo/shared/sim/settings";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
-import { ChartColumn, ChevronLeft, Download, Table2 } from "lucide-react";
+import { buttonVariants } from "@repo/shared/ui/button-variants";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@repo/shared/ui/dropdown-menu";
+import {
+  ChartColumn,
+  ChevronDown,
+  ChevronLeft,
+  Download,
+  Table2,
+} from "lucide-react";
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useOnline } from "../../playground/hooks";
 import { ALL, EnvironmentFilter, Filter, KeyFilter } from "../Filter";
@@ -214,21 +229,36 @@ function UsagePage(view: Console) {
           </p>
         </div>
         {usage.credits > 0 && (
-          <Button
-            blocked={!online}
-            className="max-md:w-full"
-            onClick={() =>
-              download(
-                `usage_${writeDates(range)}.csv`,
-                usageCsv(view, range, filters, now, text),
-              )
-            }
-            size="page"
-            variant="secondary"
-          >
-            <Download aria-hidden size={16} strokeWidth={1.5} />
-            {t("Download CSV")}
-          </Button>
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              className={cn(
+                buttonVariants({ size: "page", variant: "secondary" }),
+                "max-md:w-full",
+              )}
+              data-slot="button"
+            >
+              {t("Export")}
+              <ChevronDown aria-hidden size={16} strokeWidth={1.5} />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent>
+              <DropdownMenuItem
+                disabled={!online}
+                onClick={() =>
+                  download(
+                    `usage_${writeDates(range)}.csv`,
+                    usageCsv(view, range, filters, now, text),
+                  )
+                }
+              >
+                <Download aria-hidden size={16} strokeWidth={1.5} />
+                {t("Download this view, CSV")}
+              </DropdownMenuItem>
+              <DropdownMenuItem render={<Link href={to(ROUTES.exports)} />}>
+                <Table2 aria-hidden size={16} strokeWidth={1.5} />
+                {t("Open Exports")}
+              </DropdownMenuItem>
+            </DropdownMenuContent>
+          </DropdownMenu>
         )}
       </div>
       <div className="console-stack">

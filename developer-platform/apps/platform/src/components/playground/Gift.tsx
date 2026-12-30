@@ -5,6 +5,14 @@ import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { cn } from "@repo/shared/lib/utils";
 import { giftStatus } from "@repo/shared/sim/gifts";
+import {
+  isTeam,
+  may,
+  organizationOf,
+  ownerOf,
+  reopenUntil,
+  viewerOf,
+} from "@repo/shared/sim/organization";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { useEffect, useRef, useState } from "react";
@@ -12,6 +20,8 @@ import { PolicyText } from "../terms";
 import { STILLS } from "./clips";
 import { GiftDialog } from "./GiftDialog";
 import { GIFT, giftPath } from "./gifts";
+import { useRequest } from "./hooks";
+import { Outcome } from "./ShareFields";
 import { useGate } from "./use-gate";
 import { PANE_BAR } from "./ViewTabs";
 
@@ -25,6 +35,9 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
   const { gate, gateDialog } = useGate();
   const [claimedHere, setClaimedHere] = useState<"new" | "existing">();
   const [takingBack, setTakingBack] = useState(false);
+  const { send, working, failed } = useRequest(true);
+  /** Signed up on this page, even if the first try to claim failed. */
+  const signedUp = useRef(false);
   const title = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -39,7 +52,8 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
   );
 
   const claim = () => {
-    const existing = Boolean(state?.account);
+    if (working) return;
+    if (!state?.account) signedUp.current = true;
     gate(
       {
         signUp: {
@@ -49,11 +63,13 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
         terms: t("Before you claim"),
       },
       () => {
-        updateDemo((current) => ({
-          ...current,
-          gifts: { ...current.gifts, [code]: GIFT.credits },
-        }));
-        setClaimedHere(existing ? "existing" : "new");
+        send(() => {
+          updateDemo((current) => ({
+            ...current,
+            gifts: { ...current.gifts, [code]: GIFT.credits },
+          }));
+          setClaimedHere(signedUp.current ? "new" : "existing");
+        });
       },
     );
   };
@@ -95,12 +111,81 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
   ];
 
   const done = claimedHere || (taken && code === GIFT.code);
-  const claims = (
+  // Credits would go into an account that can't use them.
+  const organization = state?.account ? organizationOf(state) : null;
+  const closed = organization?.closed;
+  const reopens = closed ? reopenUntil(closed) : 0;
+  const reopenable = reopens > now;
+  const reopener = state && reopenable && may(viewerOf(state), "organization");
+  const closedText = () => {
+    if (!state || !organization) return null;
+    const team = isTeam(state);
+    const { name } = organization;
+    const title = team
+      ? t("{organization} is closed", { organization: name })
+      : t("Your account is closed");
+    const until = Math.min(reopens, now + CLAIM_DAYS * DAY);
+    return (
+      <div className="grid gap-1" id="gift-closed">
+        <p className="font-medium">{title}</p>
+        <p className="text-text-secondary">
+          {!reopenable
+            ? t(
+                "It can't be reopened anymore. Claim this gift with another account.",
+              )
+            : reopener
+              ? t("Reopen it to claim this gift by {date}.", {
+                  date: day(until, true),
+                })
+              : t(
+                  "{name} can reopen it. Then you can claim this gift until {date}.",
+                  { name: ownerOf(state).name, date: day(until, true) },
+                )}
+        </p>
+      </div>
+    );
+  };
+  const reopenLink = reopener && (
+    <ButtonLink
+      aria-describedby="gift-closed"
+      href={to(ROUTES.organization)}
+      size="lg"
+      variant="primary"
+    >
+      {isTeam(state)
+        ? t("Reopen {organization}", { organization: organization?.name ?? "" })
+        : t("Reopen account")}
+    </ButtonLink>
+  );
+  const claims = closed ? (
+    reopenLink
+  ) : (
     <>
-      <Button onClick={claim} size="lg" variant="primary">
-        {state?.account
-          ? t("Claim {credits}", { credits: amount })
-          : t("Sign up and claim")}
+      {working && (
+        <p className="w-full text-secondary text-text-secondary">
+          {t(
+            "If you leave this page, we'll keep going. Your balance shows the result.",
+          )}
+        </p>
+      )}
+      <Outcome
+        failed={
+          failed &&
+          t(
+            "We couldn't claim the gift. The {credits} are still waiting for you.",
+            { credits: amount },
+          )
+        }
+        working={working && t("Claiming gift")}
+      />
+      <Button blocked={working} onClick={claim} size="lg" variant="primary">
+        {working
+          ? t("Claiming gift")
+          : failed
+            ? t("Try again")
+            : state?.account
+              ? t("Claim {credits}", { credits: amount })
+              : t("Sign up and claim")}
       </Button>
       {!state?.account && (
         <ButtonLink
@@ -210,7 +295,10 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
             <q>{t(GIFT.note)}</q>
           </p>
         </div>
-        <div className="flex flex-wrap gap-2 max-md:hidden">{claims}</div>
+        {closed && closedText()}
+        {claims && (
+          <div className="flex flex-wrap gap-2 max-md:hidden">{claims}</div>
+        )}
         <dl className="grid gap-4">
           {facts.map(({ title, text }) => (
             <div key={title}>
@@ -239,7 +327,7 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
           {body()}
         </div>
       </div>
-      {code === GIFT.code && !done && (
+      {code === GIFT.code && !done && claims && (
         <div className={cn(PANE_BAR, "gap-2 md:hidden")}>{claims}</div>
       )}
       {gateDialog}

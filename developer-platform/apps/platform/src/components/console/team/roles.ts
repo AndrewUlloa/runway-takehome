@@ -1,6 +1,13 @@
 import type { Text } from "@repo/shared/content/text";
-import type { Person, Role } from "@repo/shared/sim/organization";
-import type { Project } from "@repo/shared/sim/projects";
+import {
+  organizationOf,
+  type Person,
+  type Role,
+  viewerOf,
+} from "@repo/shared/sim/organization";
+import { type Project, projectsOf } from "@repo/shared/sim/projects";
+import { isArchived } from "@repo/shared/sim/settings";
+import type { DemoState } from "@repo/shared/sim/store";
 
 export const roleName = (role: Role, { t }: Text) =>
   ({
@@ -20,6 +27,22 @@ export const projectsFor = (
   { projects }: Pick<Person, "projects">,
   all: readonly Project[],
 ) => all.filter(({ id }) => projects === null || projects.includes(id));
+
+/** The projects someone sees on Overview. Archived ones are left out. */
+export const seenProjects = (state: DemoState, everyone = false) =>
+  (everyone
+    ? projectsOf(state)
+    : projectsFor(viewerOf(state), projectsOf(state))
+  ).filter(({ id }) => !isArchived(state, id));
+
+/** What Overview shows: a welcome to a team that just started, a comparison of
+ * projects, or that there is only one. The menu leaves it out then. */
+export const overviewOf = (state: DemoState) =>
+  seenProjects(state).length > 1
+    ? "compare"
+    : !state.sample && organizationOf(state).joined.length > 0
+      ? "welcome"
+      : "one";
 
 /** What a role allows, and what it doesn't. */
 export const abilities = (role: Role, { t }: Text): readonly [string, string] =>

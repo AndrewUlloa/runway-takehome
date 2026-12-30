@@ -146,6 +146,18 @@ export function usageOf(
   };
 }
 
+/** The same dates in several projects, as one. */
+export const addTogether = (
+  usages: readonly Usage[],
+): Pick<Usage, "days" | "credits" | "previous"> => ({
+  days: (usages[0]?.days ?? []).map(({ date }, index) => ({
+    date,
+    credits: usages.reduce((sum, { days }) => sum + days[index].credits, 0),
+  })),
+  credits: usages.reduce((sum, { credits }) => sum + credits, 0),
+  previous: usages.reduce((sum, { previous }) => sum + previous, 0),
+});
+
 /** Rises from one period to the next, such as 0.14. Null without an earlier
  * figure to compare with. */
 export const change = (credits: number, previous: number) =>

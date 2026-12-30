@@ -72,6 +72,7 @@ button.project > svg {
   gap: var(--space-4);
   width: fit-content;
   min-height: 24px;
+  text-decoration: none;
   margin-block-end: var(--space-8);
   margin-inline-start: -4px;
   padding: 0;
@@ -369,6 +370,128 @@ button.project > svg {
   display: flex;
   justify-content: space-between;
   padding-inline-end: var(--axis-width);
+}
+
+.chart[data-every] {
+  --axis-width: 60px;
+}
+
+.chart[data-every] .chart-bars span {
+  width: 75%;
+  max-width: 72px;
+}
+
+.chart[data-every] .chart-dates > span {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+/* Overview */
+
+.overview-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-24) var(--space-32);
+}
+
+.project-link {
+  color: inherit;
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+
+.project-credits {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.project-credits > .share-bar {
+  flex: 1;
+  min-width: 0;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.project-credits > .share-bar > span {
+  min-width: 2px;
+}
+
+.project-credits > span:last-child {
+  flex: none;
+  min-width: 56px;
+  text-align: end;
+}
+
+.figures[data-kind="projects"] {
+  table-layout: fixed;
+}
+
+.figures[data-kind="projects"] tbody :is(th, td) {
+  height: 64px;
+}
+
+.figures[data-kind="projects"] th:nth-child(2) {
+  width: 236px;
+}
+
+.figures[data-kind="projects"] th:nth-child(3) {
+  width: 136px;
+}
+
+.figures[data-kind="projects"] th:nth-child(n + 4) {
+  width: 112px;
+}
+
+.project-cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-cards > li {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-16);
+  border-block-end: 1px solid var(--color-border-default);
+}
+
+.project-cards p {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.project-cards p:last-child,
+.project-cards p > span {
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+}
+
+@media (width < 1024px) {
+  .figures[data-kind="projects"] th:nth-child(2) {
+    width: 176px;
+  }
+}
+
+@media (width < 768px) {
+  .overview-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chart[data-every] {
+    --axis-width: 48px;
+  }
+
+  .chart[data-every] .chart-bars span {
+    width: 84%;
+  }
 }
 
 /* Tables of figures */
@@ -1565,7 +1688,7 @@ button.project > svg {
   background: var(--color-bg-inset);
 }
 
-.example-chooser + .notice {
+.example-chooser ~ .notice {
   margin-block-start: 0;
 }
 
@@ -1593,6 +1716,13 @@ button.project > svg {
 .contract-use {
   display: grid;
   gap: var(--space-16);
+}
+
+.setup-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 20px;
 }
 
 .share-bar {
@@ -2160,6 +2290,14 @@ button.project > svg {
     min-width: 0;
   }
 
+  .console-rows[data-beside] > li {
+    flex-wrap: nowrap;
+  }
+
+  .console-rows[data-beside] > li > [data-slot="button"] {
+    flex: none;
+  }
+
   .setting .console-rows > .invitation {
     flex-wrap: wrap;
     gap: var(--space-12);
@@ -2547,5 +2685,280 @@ button.project > svg {
   .charts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: var(--space-32);
+  }
+}
+
+.terms-page,
+.terms-page > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: var(--space-32);
+}
+
+.terms-changes {
+  margin: 0;
+  padding: 0;
+  border-block-start: 1px solid var(--color-border-default);
+  list-style: none;
+}
+
+.terms-changes > li {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-16);
+  border-block-end: 1px solid var(--color-border-default);
+}
+
+.terms-changes h3 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: var(--font-weight-medium);
+  line-height: inherit;
+}
+
+.terms-changes dl {
+  display: grid;
+  gap: var(--space-8) var(--space-24);
+  margin: 0;
+}
+
+.terms-changes dt {
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+}
+
+.terms-changes dd {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+.terms-answer {
+  display: grid;
+  gap: var(--space-16);
+  padding: var(--space-16);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-2xl);
+}
+
+.terms-answer h2 {
+  margin: 0;
+  font-size: var(--text-title);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-title--line-height);
+}
+
+.terms-documents {
+  display: grid;
+  padding-block-start: var(--space-8);
+  border-block-start: 1px solid var(--color-border-default);
+}
+
+.terms-documents > * {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  text-align: start;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+@media (width >= 768px) {
+  .terms-changes dl {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .terms-answer {
+    padding: 20px;
+  }
+}
+
+@media (width >= 1280px) {
+  .terms-page {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 384px);
+    gap: var(--space-64);
+  }
+
+  .terms-documents > * {
+    min-height: 36px;
+  }
+}
+
+.emails {
+  display: grid;
+  gap: var(--space-40);
+  max-width: 720px;
+}
+
+.emails-address,
+.emails-rows > li {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding-block: var(--space-16);
+  border-block-end: 1px solid var(--color-border-default);
+}
+
+.emails-address {
+  align-items: center;
+}
+
+.emails-address > button {
+  flex: none;
+}
+
+.emails-address,
+.emails-rows {
+  border-block-start: 1px solid var(--color-border-default);
+}
+
+.emails-address > div,
+.emails-rows > li > div {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.emails-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.emails-rows label {
+  cursor: pointer;
+}
+
+.emails-always {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-6);
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: 24px;
+}
+
+.emails-pair {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.emails-link {
+  display: grid;
+  gap: var(--space-8);
+  width: 100%;
+  max-width: 400px;
+  margin-inline: auto;
+}
+
+.emails-link h1 {
+  margin: 0;
+  outline: none;
+  font-size: var(--text-heading-4);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-heading-4--line-height);
+  letter-spacing: var(--tracking-heading);
+  text-wrap: balance;
+}
+
+.emails-link > p {
+  margin-block-end: var(--space-16);
+  text-wrap: pretty;
+}
+
+@media (width >= 640px) {
+  .emails-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.figures[data-kind="exports"] tbody :is(th, td) {
+  height: 64px;
+}
+
+.figures[data-kind="exports"] :is(th, td):last-child {
+  text-align: end;
+}
+
+.export-cards {
+  margin: 0;
+  padding: 0;
+  border-block-start: 1px solid var(--color-border-default);
+  list-style: none;
+}
+
+.export-cards > li {
+  padding-block: var(--space-16);
+  border-block-end: 1px solid var(--color-border-default);
+}
+
+.export-cards > li > div {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-12);
+}
+
+/* One key */
+
+.key-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-32);
+}
+
+.key-section > div > h2 {
+  outline: none;
+}
+
+.key-section .key-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.key-hours[data-failing] td > span {
+  background: var(--color-chart-2);
+}
+
+.key-settings.console-rows > li {
+  flex-wrap: wrap;
+  gap: var(--space-12) var(--space-16);
+  padding-block: var(--space-12);
+}
+
+.key-settings.console-rows > li > [data-slot="button"] {
+  flex: none;
+}
+
+.key-settings.console-rows > li > .meter {
+  flex: 1 0 100%;
+  padding-block-end: var(--space-4);
+}
+
+.key-settings h3 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: var(--font-weight-medium);
+  line-height: inherit;
+}
+
+@media (width < 768px) {
+  .key-section .key-actions > [data-slot="button"] {
+    flex: 1 0 100%;
+  }
+
+  .notice .notice-actions[data-main-first] {
+    flex-direction: column;
   }
 }

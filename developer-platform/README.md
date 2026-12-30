@@ -37,11 +37,13 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/changelog` | Every API change by date, with a feed at `/changelog/rss.xml` |
 | `/sign-up` | A sample account, email code and project |
 | `/console/keys` | Create, copy, check and disable sample keys |
+| `/console/keys?key=` | One key: its requests, expiry, rotation and monthly cap. `?example=` shows a key that needs something |
 | `/console/billing` | Add simulated credits, set up autobilling, and see receipts. One sample card is declined. Add `?example=failed` to see a failed payment, and pick other examples there |
-| `/console/overview` | The people and projects of an organization. Needs a second person |
+| `/console/overview` | Every project of an organization side by side. Needs a second person and a second project. `?example=late` and `?example=error` show those states |
 | `/console/members` | Invite people, change roles and projects, remove someone or leave. Add `?example=ended` for an invitation nobody answered, or `?example=error` |
 | `/console/approvals` | Ask for credits or a role, and answer as someone who can. **Use this demo as** in the account menu switches between them |
-| `/console/organization` | Rename, transfer, leave, close and reopen the organization. Add `?example=error` for the page when it can't load |
+| `/console/organization` | Rename, transfer, leave, close and reopen the organization. Add `?example=error` for the page when it can't load, or `?example=contract` for an organization that pays by contract |
+| `/console/enterprise` | Ask about a contract. **Choose an example** goes on to a pilot, the signatures and the setup list, such as `?example=active` |
 | `/console/keys?review` | Decide about the keys of someone who left. Opens after you remove a person with working keys |
 | `/organization/join?invitation=noor` | An invitation, once the example organization is loaded. Add `&example=` with `new`, `wrong-account`, `ended` or `withdrawn` to see the other answers |
 | `/console/limits` | See what the tier allows, set caps, and ask for higher limits. Add `?example=near` to see a limit that is close, and pick other examples there |
@@ -56,6 +58,7 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/share/r4d8w` | A sample shared comparison of two models |
 | `/gift/k3f9a` | A sample gift of 500 credits |
 | `/playground/gifts` | Gifts you've sent. Choose Gift credits to make one from bought credits |
+| `/playground/id-check` | An example of an ID check. No model here needs one, and nothing is collected. Pick other answers there, or add `?example=` with `none`, `failed`, `unfinished`, `unavailable`, `verified` or `down` |
 | `/components` | Shared components, for review |
 | `/api` and `/api/image-to-video` | The API reference: a front page and one page for each of the 74 operations, in English |
 | `/docs-analytics` | Which pages work, the links in and out of each page, and searches. For the docs team, so the menu and page lists leave it out. Visits, copies, votes and searches are made up, and nothing tracks a reader. The pages and links are real. Anyone with the address can open it, so a real site would need a sign-in |
@@ -78,6 +81,7 @@ Everything. The demo never calls Runway, spends credits or asks for a real key.
 | `packages/shared/src/sim/request.ts` | Rules and prices for `gen4_image`, `gen4.5` and `aleph2`, from Runway's public docs and SDK types |
 | `packages/shared/src/sim/presets.ts` | The playground's starting points and the quickstart request. Swap a model, prompt or clip here |
 | `packages/shared/src/sim/keys.ts` | Sample keys starting with `key_demo_`. The secret is returned once and never saved |
+| `packages/shared/src/sim/rotation.ts` | Rotating a key. Its ID, settings and usage stay, and the old key works for a while |
 | `packages/shared/src/sim/task.ts` | Task states worked out from the clock: success, throttled, blocked prompt, result not released and internal error |
 | `packages/shared/src/sim/code.ts` | The same request for the Runway CLI, Node, Python, cURL and Go. Only Node and Python have official SDKs |
 | `packages/shared/src/sim/store.ts` | Keys, runs, terms and balance, kept in this browser |
