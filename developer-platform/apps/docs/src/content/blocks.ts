@@ -7,6 +7,7 @@
 //   ::browse                    Every section of the docs, with its first pages
 //   ::latest                    The newest posts from the release blog
 //   ::models                    The list of models
+//   ::restricted                A sample of that list, with a model turned off
 //
 //   ```sh Terminal              Code in one language, with a title
 //   ```facts                    "Price: $0.12 a second", in a box
@@ -14,7 +15,7 @@
 //   ```cards                    "[Title](/path): Text", and {image} at the end
 //   ```states                   A diagram: "# Column", then "NAME: what it is"
 //
-//   > [!NOTE] Title             A box. Also [!INFO] and [!WARNING].
+//   > [!NOTE] Title             A box. Also [!INFO], [!WARNING] and [!CAUTION].
 //
 // A table with an empty header is a list of names and what they mean.
 
@@ -23,7 +24,7 @@ import { SIDEBAR } from "@repo/shared/content/links";
 import type { Lang } from "@repo/shared/content/locales";
 import { fence, link } from "@repo/shared/content/markdown";
 import { absolute } from "@repo/shared/content/site";
-import { longDate, navLabel } from "@repo/shared/content/translate";
+import { longDate, navLabel, translator } from "@repo/shared/content/translate";
 import { Marked, type Token, type Tokens } from "marked";
 import { POSTS, postPath } from "../releases/posts";
 import {
@@ -78,9 +79,10 @@ export type Block =
   | { kind: "playground" }
   | { kind: "browse" }
   | { kind: "latest" }
-  | { kind: "models" };
+  | { kind: "models" }
+  | { kind: "restricted" };
 
-export type Tone = "note" | "info" | "warning";
+export type Tone = "note" | "info" | "warning" | "danger";
 
 /** Fence names, and how to color them. */
 /** How each kind of code is colored. */
@@ -138,9 +140,11 @@ const directive = (token: Token) =>
 
 function calloutParts(token: Tokens.Blockquote) {
   const [, name, title, text] =
-    /^\[!(NOTE|INFO|WARNING)\] (.+)\n?([\s\S]*)$/.exec(token.text) ?? [];
+    /^\[!(NOTE|INFO|WARNING|CAUTION)\] (.+)\n?([\s\S]*)$/.exec(token.text) ??
+    [];
   if (!name) throw wrong(token.text);
-  return { tone: name.toLowerCase() as Tone, title, text };
+  const tone = name === "CAUTION" ? "danger" : (name.toLowerCase() as Tone);
+  return { tone, title, text };
 }
 
 const isRows = (token: Tokens.Table) => token.header.every(({ text }) => !text);
@@ -263,6 +267,7 @@ export function blocksOf({ tokens, lang }: ContentPage): Block[] {
       case "browse":
       case "latest":
       case "models":
+      case "restricted":
         return { kind: name };
       default:
         throw wrong(token.raw);
@@ -288,17 +293,52 @@ export const samplesIn = ({ tokens }: ContentPage) =>
     return name === "sample" ? [id] : [];
   });
 
-/** The docs home's list of sections, with the first pages of each. */
+/** The pages that people look for most, for the docs home. */
+const POPULAR = new Set([
+  "/guides/quickstart",
+  "/guides/using-the-api",
+  "/guides/choose-a-model",
+  "/guides/ai-tools",
+  "/guides/video",
+  "/guides/image",
+  "/guides/audio",
+  "/guides/3d",
+  "/model-routers",
+  "/workflows",
+  "/recipes",
+  "/characters",
+  "/guides/go-live",
+  "/errors/task-failures",
+  "/guides/webhooks",
+  "/usage/tiers",
+  "/usage/organizations-and-roles",
+  "/guides/api-keys",
+  "/guides/usage-and-performance",
+  "/guides/pricing",
+  "/policies/usage-rules",
+  "/api-details/moderation",
+  "/policies/data-and-retention",
+  "/policies/warnings-and-appeals",
+]);
+
+/** The docs home's list of sections, with four pages from each. */
 export const sections = (lang: Lang) =>
   SIDEBAR.map(({ label, items }) => ({
     title: navLabel(label, lang),
     pages: items
+      .filter(({ path }) => POPULAR.has(path))
       .map((item) => ({
         label: navLabel(item.label, lang),
         href: resolve(item.path, lang),
-      }))
-      .slice(0, 4),
+      })),
   }));
+
+/** Invented models, because no real one is turned off. */
+export const RESTRICTED = [
+  { id: "sample_model_a", name: "Sample model A", makes: "Video", off: false },
+  { id: "sample_model_b", name: "Sample model B", makes: "Video", off: true },
+  { id: "sample_model_c", name: "Sample model C", makes: "Image", off: false },
+] as const;
 
 /** The newest release posts, for the docs home. */
 export const latest = (lang: Lang) =>
@@ -317,21 +357,23 @@ export function markdownBody({ tokens, lang }: ContentPage) {
       return to ? `[${label}](${absolute(to)})` : label;
     });
 
+  const t = translator(lang);
   const sample = (id: string) => {
     const { code, file, title } = getSample(id);
+    const name = file ?? t(title);
     const known = MARKDOWN_LANGUAGES.filter((language) => code[language]);
     if (!known.length)
       return Object.entries(code)
         .map(
-          ([name, text]) =>
-            `**${file ?? title}**\n\n${fence(isSampleLanguage(name) ? FENCES[name] : name, text)}`,
+          ([kind, text]) =>
+            `**${name}**\n\n${fence(isSampleLanguage(kind) ? FENCES[kind] : kind, text)}`,
         )
         .join("\n\n");
     return known
       .map((language) => {
         const { label } =
           SAMPLE_LANGUAGES.find(({ id }) => id === language) ?? {};
-        return `**${label}: ${file ?? title}**\n\n${fence(FENCES[language], code[language] ?? "")}`;
+        return `**${label}: ${name}**\n\n${fence(FENCES[language], code[language] ?? "")}`;
       })
       .join("\n\n");
   };
@@ -397,6 +439,15 @@ export function markdownBody({ tokens, lang }: ContentPage) {
           ...models(lang).map(
             ({ id, path, name, makes, text, price }) =>
               `| ${link(name, resolve(path, lang) ?? path)} \`${id}\` | ${MAKES[makes]} | ${text} | ${price} |`,
+          ),
+        ].join("\n");
+      if (name === "restricted")
+        return [
+          "| Model | Makes | What it does |",
+          "| --- | --- | --- |",
+          ...RESTRICTED.map(
+            (row) =>
+              `| ${row.name} \`${row.id}\` | ${row.makes} | [What it does]${row.off ? " (turned off by your admin)" : ""} |`,
           ),
         ].join("\n");
       if (name) return "";

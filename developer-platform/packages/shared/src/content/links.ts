@@ -49,6 +49,7 @@ export const SIDEBAR: readonly NavGroup[] = [
       { label: "Quickstart", path: "/guides/quickstart" },
       { label: "Create your account", path: "/guides/setup" },
       { label: "Using the API", path: "/guides/using-the-api" },
+      { label: "Authentication", path: "/guides/authentication" },
       { label: "Choose a model", path: "/guides/choose-a-model" },
       { label: "Build with AI tools", path: "/guides/ai-tools" },
       { label: "Install the plugin", path: "/guides/plugin" },
@@ -59,6 +60,7 @@ export const SIDEBAR: readonly NavGroup[] = [
     label: "Generate",
     items: [
       { label: "Models", path: "/guides/models" },
+      { label: "Model availability", path: "/guides/model-availability" },
       { label: "Video", path: "/guides/video" },
       { label: "Image", path: "/guides/image" },
       { label: "Audio", path: "/guides/audio" },

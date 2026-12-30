@@ -1,3 +1,4 @@
+import { ROUTES } from "@repo/shared/content/links";
 // Finds pages in the browser. The build writes the entries (search/index.ts), so
 // nothing a person types leaves the page.
 
@@ -81,6 +82,8 @@ export const prepare = (entries: readonly Entry[]): Prepared[] =>
     ],
   }));
 
+const QUICKSTART = /^quick(start?|sta?|s)?$/;
+
 /** How well one word fits a page. 0 when it isn't there. */
 function scoreWord({ fields }: Prepared, word: string) {
   let best = 0;
@@ -121,6 +124,12 @@ function search(pages: readonly Prepared[], words: readonly string[]) {
       // "rate limit" is a name for the limits, though a model has "rate" in its title.
       else if (words.length > 1 && page.fields[1].text.includes(phrase))
         score += 6;
+      // Someone who types "quick" wants the first quickstart, not a product's.
+      if (
+        page.entry.path.endsWith(ROUTES.quickstart) &&
+        QUICKSTART.test(phrase)
+      )
+        score += 12;
       return [{ entry: page.entry, score: score / asked.length }];
     })
     .sort((a, b) => b.score - a.score);

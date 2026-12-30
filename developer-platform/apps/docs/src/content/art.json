@@ -702,5 +702,21 @@
   "models/muse_video_2": {
     "title": "Muse Video 2",
     "type": "model"
+  },
+  "guides/authentication": {
+    "title": "Authentication",
+    "type": "guide"
+  },
+  "guides/model-availability": {
+    "title": "Model availability",
+    "type": "concept"
+  },
+  "models/gen4_aleph": {
+    "title": "Gen-4 Aleph",
+    "type": "model"
+  },
+  "models/gen3a_turbo": {
+    "title": "Gen-3 Alpha Turbo",
+    "type": "model"
   }
 }

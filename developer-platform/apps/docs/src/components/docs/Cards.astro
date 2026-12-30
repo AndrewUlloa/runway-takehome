@@ -9,11 +9,12 @@ interface Props {
 }
 
 const ART = import.meta.glob<{ default: ImageMetadata }>(
-  "../../assets/art/*.png",
+  "../../assets/art/*.{png,jpg}",
   { eager: true },
 );
 const artOf = (name: string) => {
-  const found = ART[`../../assets/art/${name}.png`];
+  const found =
+    ART[`../../assets/art/${name}.jpg`] ?? ART[`../../assets/art/${name}.png`];
   if (!found) throw new Error(`No image named "${name}" in assets/art`);
   return found.default;
 };

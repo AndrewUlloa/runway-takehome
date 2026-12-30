@@ -3,6 +3,7 @@
 import type { NavGroup } from "@repo/shared/content/links";
 import { getSample } from "../content/sample-data";
 import type { SampleCode } from "../content/samples";
+import { type Cost, costOf, withCost } from "./costs";
 import {
   type Group,
   type Row,
@@ -163,6 +164,27 @@ function samplesOf(id: string, tags?: readonly string[]) {
   return { code: variants[first], variants, first };
 }
 
+/** What the sample costs, for each model or mode, when the response says. */
+function costsOf(
+  id: string,
+  answers: readonly Example[],
+  code: SampleCode,
+  variants: Record<string, SampleCode> = { "": code },
+): Record<string, Cost> | undefined {
+  if (
+    !answers.some(
+      ({ body }) => Object(body).estimatedCost && !Object(body).status,
+    )
+  )
+    return;
+  return Object.fromEntries(
+    Object.entries(variants).map(([tag, code]) => [
+      tag,
+      costOf(id, tag, (code as { json?: string }).json),
+    ]),
+  );
+}
+
 /** Every operation's page, in reading order. */
 export const REFERENCE = OPERATIONS.map((operation) => {
   const { id, at } = operation;
@@ -182,6 +204,14 @@ export const REFERENCE = OPERATIONS.map((operation) => {
     variants?.map(({ tag }) => tag),
   );
   if (!code) throw new Error(`No sample for ${id}`);
+
+  const costs = costsOf(id, responsesTo, code, byVariant);
+  const answered = costs
+    ? responsesTo.map((example) => ({
+        ...example,
+        body: withCost(example.body, costs[first ?? ""]),
+      }))
+    : responsesTo;
 
   const sections: Section[] = [
     { title: t("Path"), ...rowsOf({ fields: found.path }) },
@@ -225,8 +255,9 @@ export const REFERENCE = OPERATIONS.map((operation) => {
     response: { status: success.status, ...rowsOf(success) },
     errors: errorsOf(id, found),
     examples: responses.some(({ status }) => status === "429")
-      ? [...responsesTo, { status: 429, body: answers.errors[429] }]
-      : responsesTo,
+      ? [...answered, { status: 429, body: answers.errors[429] }]
+      : answered,
+    costs,
     code,
     variants: byVariant,
   };
