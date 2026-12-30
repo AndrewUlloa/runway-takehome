@@ -20,10 +20,11 @@ import { Textarea } from "@repo/shared/ui/field";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useOnline } from "../../playground/hooks";
 import { ExampleChooser } from "../ExampleChooser";
+import { Facts } from "../Facts";
 import { Offline } from "../Offline";
 import { Failure, useSave } from "../settings/use-save";
 import { setQuery, useQuery } from "../use-query";
-import { projectsFor, roleName } from "./roles";
+import { abilities, projectsFor, roleName } from "./roles";
 
 /** An account that a person could be logged in with by mistake. */
 const OTHER = "jonas.weber@mail.example";
@@ -147,36 +148,6 @@ function OwnAccount() {
     </ButtonLink>
   );
 }
-
-const Facts = ({ rows }: { rows: readonly (readonly [string, string])[] }) => (
-  <dl className="facts">
-    {rows.map(([term, value]) => (
-      <div key={term}>
-        <dt>{term}</dt>
-        <dd>{value}</dd>
-      </div>
-    ))}
-  </dl>
-);
-
-/** What a role allows, and what it doesn't. */
-const abilities = (role: Role, { t }: Text): readonly [string, string] =>
-  ({
-    owner: [t("Do everything"), ""] as const,
-    admin: [
-      t("Invite people, buy credits and create keys"),
-      t("Transfer or close the organization"),
-    ] as const,
-    billing: [
-      t("Buy credits, set caps and see invoices"),
-      t("Create keys or invite people"),
-    ] as const,
-    developer: [
-      t("Create keys, see usage and requests"),
-      t("Buy credits or invite people"),
-    ] as const,
-    viewer: [t("See usage and requests"), t("Change anything")] as const,
-  })[role];
 
 function Opened({
   state,

@@ -40,8 +40,12 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/console/billing` | Add simulated credits, set up autobilling, and see receipts. One sample card is declined. Add `?example=failed` to see a failed payment, and pick other examples there |
 | `/console/overview` | The people and projects of an organization. Needs a second person |
 | `/console/members` | Invite people, change roles and projects, remove someone or leave. Add `?example=ended` for an invitation nobody answered, or `?example=error` |
+| `/console/approvals` | Ask for credits or a role, and answer as someone who can. **Use this demo as** in the account menu switches between them |
+| `/console/organization` | Rename, transfer, leave, close and reopen the organization. Add `?example=error` for the page when it can't load |
 | `/console/keys?review` | Decide about the keys of someone who left. Opens after you remove a person with working keys |
 | `/organization/join?invitation=noor` | An invitation, once the example organization is loaded. Add `&example=` with `new`, `wrong-account`, `ended` or `withdrawn` to see the other answers |
+| `/console/limits` | See what the tier allows, set caps, and ask for higher limits. Add `?example=near` to see a limit that is close, and pick other examples there |
+| `/console/performance` | See how long requests take, and why. Add `?example=queue` when requests wait because of your limit, or `?example=incident` when Runway is slow |
 | `/playground` | Start from an example, a blank draft or your own files. **Demo outcome** picks how a run ends: finished, queued, blocked, not released, failed, or stopped by a limit |
 | `/playground/{model}` | The playground with `gen4_image`, `gen4.5` or `aleph2` chosen |
 | `/playground/compare` | Run one prompt on two to four video models. Aleph 2.0 needs a sample input video. **Demo outcome** makes one fail |

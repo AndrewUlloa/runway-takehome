@@ -1,8 +1,10 @@
+import { ROUTES } from "@repo/shared/content/links";
 import { useText } from "@repo/shared/content/text";
 import {
   changeOrganization,
   creatorOf,
   firstName,
+  leave as leavePeople,
   may,
   organizationOf,
   type Person,
@@ -16,7 +18,7 @@ import { keysOf, projectsOf } from "@repo/shared/sim/projects";
 import type { DemoState } from "@repo/shared/sim/store";
 import { updateDemo } from "@repo/shared/sim/use-demo";
 import { Alert } from "@repo/shared/ui/alert";
-import { Button } from "@repo/shared/ui/button";
+import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Checkbox } from "@repo/shared/ui/checkbox";
 import { Choices } from "@repo/shared/ui/choices";
 import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
@@ -24,7 +26,7 @@ import { Hint } from "@repo/shared/ui/field";
 import { useState } from "react";
 import { useOnline } from "../../playground/hooks";
 import { Failure, useSave } from "../settings/use-save";
-import { ROLES, roleName } from "./roles";
+import { ROLES, roleHint, roleName } from "./roles";
 
 export type MemberStep = "change" | "only-owner" | "remove" | "leave";
 export type MemberDone =
@@ -50,7 +52,7 @@ export function MemberDialog({
   returnTo: () => HTMLElement | null;
 }) {
   const text = useText();
-  const { t, count, list, ago } = text;
+  const { t, to, count, list, ago } = text;
   const online = useOnline();
   const { busy, failed, failure, save } = useSave();
   const [role, setRole] = useState<Role>(person.role);
@@ -61,7 +63,7 @@ export function MemberDialog({
   );
   const [noProject, setNoProject] = useState(false);
 
-  const { name: organization, keepers } = organizationOf(state);
+  const { name: organization } = organizationOf(state);
   const mine = viewerOf(state).email === person.email;
   const first = firstName(person.name);
   const keys = workingKeysOf(state, person.name);
@@ -136,20 +138,7 @@ export function MemberDialog({
     });
   const leave = () =>
     save(() => {
-      updateDemo((current) => {
-        const after = remove(current, person);
-        return {
-          ...after,
-          organization: {
-            ...organizationOf(after),
-            // The owner manages their keys from now on.
-            keepers: {
-              ...keepers,
-              ...Object.fromEntries(keys.map(({ id }) => [id, ownerName])),
-            },
-          },
-        };
-      });
+      updateDemo((current) => leavePeople(current, person, ownerName));
       onDone({ what: "left" });
     });
 
@@ -188,19 +177,6 @@ export function MemberDialog({
       </Failure>
     );
 
-  const roleHints: Record<Role, string> = {
-    owner: "",
-    admin: t(
-      "Runs everything except transferring or closing the organization. Can invite, remove and change roles.",
-    ),
-    billing: t(
-      "Buys credits, sets caps and sees invoices. Can look at keys and usage, but not change them.",
-    ),
-    developer: t(
-      "Creates and disables keys, and sees usage and requests. Can't buy credits or invite people.",
-    ),
-    viewer: t("Sees masked keys, usage and requests. Can't change anything."),
-  };
   const locked = mine && !may({ role }, "people");
 
   const steps: Record<MemberStep, () => DialogStep> = {
@@ -230,7 +206,7 @@ export function MemberDialog({
           )}
           <Choices
             disabled={busy}
-            hint={roleHints[role]}
+            hint={roleHint(role, text)}
             label={t("Role")}
             onChange={setRole}
             options={ROLES.map((value) => ({
@@ -355,9 +331,18 @@ export function MemberDialog({
       description: `${t("{organization} always needs an owner.", { organization })} ${t("Someone else has to become the owner before you can change your role or leave.")}`,
       size: "small",
       actions: (
-        <Button data-autofocus onClick={close} size="lg" variant="secondary">
-          {t("Close")}
-        </Button>
+        <>
+          <Button data-autofocus onClick={close} size="lg" variant="secondary">
+            {t("Cancel")}
+          </Button>
+          <ButtonLink
+            href={`${to(ROUTES.organization)}?transfer`}
+            size="lg"
+            variant="primary"
+          >
+            {t("Choose a new owner")}
+          </ButtonLink>
+        </>
       ),
     }),
     remove: () => ({

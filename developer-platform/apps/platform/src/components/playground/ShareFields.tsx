@@ -63,6 +63,30 @@ export function sharedParts(share: Omit<Choices, "title" | "alt">, text: Text) {
 export const capital = (words: string) =>
   words.charAt(0).toUpperCase() + words.slice(1);
 
+/** A new link, which can still be copied by hand if the button can't. */
+export function LinkField({
+  id,
+  link,
+  failed,
+}: {
+  id: string;
+  link: string;
+  failed: boolean;
+}) {
+  const { t } = useText();
+  const error = failed
+    ? t("We couldn't copy the link. Select it above and copy it yourself.")
+    : undefined;
+  return (
+    <>
+      <Input error={error} id={id} label={t("Link")} readOnly value={link} />
+      <p className="visually-hidden" role="alert">
+        {error}
+      </p>
+    </>
+  );
+}
+
 export function Facts({ rows }: { rows: readonly (readonly string[])[] }) {
   return (
     <dl className="amounts">
@@ -111,7 +135,7 @@ export function ShareFields({
       />
       <Textarea
         id="share-alt"
-        label={t("Description for screen readers")}
+        label={t("Description for screen readers (optional)")}
         onChange={(event) => onChange({ alt: event.target.value })}
         rows={2}
         value={alt}

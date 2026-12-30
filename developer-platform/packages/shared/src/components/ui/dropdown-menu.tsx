@@ -70,6 +70,8 @@ interface RadioGroupProps<Value extends string> {
   options: readonly { value: Value; label: string; lang?: string }[];
   value: Value;
   onChange: (value: Value) => void;
+  /** Closes the menu after a choice. */
+  closes?: boolean;
 }
 
 /** A named set of choices, with a tick on the current one. */
@@ -78,6 +80,7 @@ export const DropdownMenuRadioGroup = <Value extends string>({
   options,
   value,
   onChange,
+  closes = false,
 }: RadioGroupProps<Value>) => (
   <Menu.Group>
     <Menu.GroupLabel className="px-2 py-1 text-secondary text-text-secondary">
@@ -87,6 +90,7 @@ export const DropdownMenuRadioGroup = <Value extends string>({
       {options.map((option) => (
         <Menu.RadioItem
           className={itemVariants()}
+          closeOnClick={closes}
           data-slot="dropdown-menu-item"
           key={option.value}
           lang={option.lang}

@@ -32,6 +32,8 @@ export interface SampleKey {
   mix: { video: number; edit: number };
   /** Exact totals by model for the last 30 days, then the 30 before. */
   exact?: readonly { video: number; edit: number; total: number }[];
+  /** The most credits it can use in a month. */
+  cap?: number;
   tags: readonly (readonly [tag: string, share: number])[];
 }
 
@@ -112,6 +114,7 @@ export const SAMPLE_KEYS: readonly SampleKey[] = [
     daily: [...none(27), 180, 320, 0],
     growth: Number.POSITIVE_INFINITY,
     mix: { video: 0.96, edit: 0 },
+    cap: 1000,
     tags: [],
   },
   {

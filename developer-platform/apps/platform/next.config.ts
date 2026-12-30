@@ -16,6 +16,7 @@ const PAGES = [
   "console",
   "console/keys",
   "console/usage",
+  "console/performance",
   "console/requests",
   "console/billing",
   "console/routers",
@@ -24,10 +25,14 @@ const PAGES = [
   "console/contract",
   "console/members",
   "console/overview",
+  "console/approvals",
+  "console/organization",
   "organization/:page",
+  "console/limits",
   "console/status",
   "console/retiring",
   "console/policy",
+  "console/webhooks",
   "console/help",
 ];
 
