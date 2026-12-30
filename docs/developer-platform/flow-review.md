@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: 27 flows reviewed, 20 pass and 7 fail.** ACC-1, ACC-2, ACC-9, PRJ-1, PRJ-3, KEY-1, KEY-4, USE-1, USE-3, BIL-1, BIL-4, POL-1, ENT-3, DOC-2, DOC-3, DOC-6, DOC-7 and PLY-2 to PLY-4 pass. PRJ-2, ENT-5, DOC-1, DOC-4, DOC-5, PLY-1 and PLY-5 fail. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
+**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: 30 flows reviewed, 24 pass and 6 fail.** ACC-1, ACC-2, ACC-9, PRJ-1 to PRJ-4, KEY-1, KEY-4, USE-1, USE-3, BIL-1, BIL-4, POL-1, ENT-3 to ENT-5, DOC-2, DOC-3, DOC-6, DOC-7 and PLY-2 to PLY-4 pass. ENT-2, DOC-1, DOC-4, DOC-5, PLY-1 and PLY-5 fail. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -180,10 +180,13 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 | USE-1 | Pass | |
 | USE-3 | Pass | T42, T43 |
 | POL-1 | Pass | |
-| PRJ-2 (R2) | Fail | T44, T45, T46, T47 |
-| PRJ-3 (R2) | Pass | T47 |
-| ENT-3 (R4) | Pass | T49, T50, T51 |
-| ENT-5 (R4) | Fail | T48, T49 |
+| PRJ-2 (R2) | Pass | T44 to T47 fixed |
+| PRJ-3 (R2) | Pass | T47 fixed |
+| PRJ-4 (R2) | Pass | T52, T53, T54 |
+| ENT-2 (R4) | Fail | T55, T56, T57 |
+| ENT-3 (R4) | Pass | T49 open. T50 and T51 fixed |
+| ENT-4 (R4) | Pass | T56, T58 |
+| ENT-5 (R4) | Pass | T49 open. T48 fixed |
 
 Delivery decided T18: in R1, hide Rotate, Change cap and autobilling. They appear in R2 with KEY-3, KEY-7 and BIL-2. A leaked key in R1 offers a replacement key, then Disable. BIL-4 with autobilling on (T14) moves to R2, and a leak reported by a teammate (T16) moves to R3. T18 closes when the screens no longer show those links.
 
@@ -206,6 +209,8 @@ T6 is withdrawn. The concept label is no longer required: [legal's plan](legal.m
 **Round 7, December 30, 2026: USE-3 and POL-1 still pass.** T38, T40 and T41 are fixed, and T39 is fixed in the console. New minor findings are T42 and T43. I read the changed states and the four new ones in dark at 390, and compared three of the new ones in light at 390 and all four in dark at 1440 as thumbnails. I didn't open 768.
 
 **First review of PRJ-2, PRJ-3, ENT-3 and ENT-5, December 30, 2026: PRJ-3 and ENT-3 pass, PRJ-2 and ENT-5 fail.** Correct: the key counts, the 80% and reached cap numbers against emails LIM-1g and LIM-1h, and the archive list. In the contract screens I recomputed every total from 5,900 credits a day. The run-out date, the shares by project, the extra use and its three invoices all add up. The dates for notice, 30 days overdue and 11 days' notice follow the flow map. I read every numbered dark state at 390, and compared a sample at 1440 and in light at 390 as thumbnails. I didn't open 768, 320, the drafts or the scroll views.
+
+**Recheck, and first review of PRJ-4, ENT-2 and ENT-4, December 30, 2026: PRJ-2, PRJ-4, ENT-4 and ENT-5 pass, ENT-2 fails.** T44 to T48, T50 and T51 are fixed. Correct in PRJ-4: the ID rule, allowed and blocked models, the credit limits, fallback, the free test and the code sample, all against Runway's docs and SDK 4.32.0. Correct in ENT-2 and ENT-4: connecting locks nobody out, keys that break a rule are listed with a date before anything changes, API keys work when the provider is down, and the request for access lasts 7 days, as in email ACC-8i. I read most dark states at 390 and a few at 1440 and in light. I didn't open PRJ-2-23 to 25, ENT-2-03, 05 and 21, five PRJ-4 states, 768, 320, the drafts or the scroll views.
 
 T36 closed in the emails at `4bf9457`. BIL-4a now has 15,300 credits and BIL-4b 2,100, at 2,180 a day, in all five languages. I read the source changes and didn't rebuild the emails.
 
@@ -247,14 +252,21 @@ T1 to T5, T7 to T9 and T11 are fixed. T10 is fixed in the console spec at `d9191
 | T41 | Minor | USE-3 | Three states aren't drawn | Runway tasks can be `CANCELLED`, and neither the status menu nor the list has it. Pause updates has no paused version. "See failed requests" on BIL-4 leads to requests that failed with a 402, and that detail page isn't drawn | **Fixed in round 7.** Drawn as USE-3-16 to USE-3-18, with USE-3-19 for new requests waiting. The status menu has Cancelled |
 | T42 | Minor | USE-3 | Cancelling is given a price rule Runway doesn't publish | `USE-3-16-cancelled` says "The model had already started, so it used 60 credits". Runway's [API context page](https://docs.dev.runwayml.com/ai-context.md) says a task can be cancelled, and says nothing about credits. I found no official page that does | Say only what happened: "It used 60 credits". Mark the charge as unconfirmed in the plan, as with T39 |
 | T43 | Minor | USE-3 | Three requests vanish from the list | `USE-3-01` and `USE-3-18` show requests sent at 2:09:41, 2:09:20 and 2:09:02. `USE-3-19`, about 11 minutes later, goes from 2:21:13 straight to 2:06:55 | Keep those three in the list as finished |
-| T44 | Major | PRJ-2 | A project without a cap can't get one | Every cap screen starts from 60,000. Catalog tests has no cap, and `PRJ-2-15-restored` shows no Monthly cap section at all. Nothing shows how to remove a cap either | Draw the section with no cap set, and a way to remove one |
-| T45 | Major | PRJ-2 | An archived project can't be found again | `PRJ-2-13-archived` is only shown while the project is open. The switcher, `PRJ-1-01` to `PRJ-1-04`, has no archived projects. After switching away, only the email leads back to Restore | Add archived projects to the R2 switcher, and draw it |
-| T46 | Major | PRJ-2 | The time to restore differs | The screens say 30 days, and `PRJ-2-13` says February 21, 2027. The email says "at any time". The screens don't say what happens after 30 days. The email counts 2 keys, and the console's sample data has 3 | **Decided by product at `957aaae`, marked Proposed:** no time limit. The email's sentence is right and only its key count, a minor point, changes. The screens still have to drop the 30 days and the February 21 date |
-| T47 | Minor | PRJ-2, PRJ-3 | A few answers aren't drawn | Rename project: empty, already used, saved, failed. Restore, add, rename and remove environment: saving and failed. A cap of 0. After a restore the environments say "No keys yet", though the old keys are still listed as off | Draw or describe them, and say "No working keys" |
-| T48 | Major | ENT-5 | A part dispute hides what is still owed | `ENT-5-06-dispute` agrees to $3,200 and says it can be paid now. `ENT-5-07-disputed` has no way to pay it, marks the whole $4,000 "In review", and says requests still work. The flow map allows suspension for an undisputed fee, so the $3,200 can still stop access | Say "$3,200 is still 12 days overdue", with Pay $3,200 |
+| T44 | Major | PRJ-2 | A project without a cap can't get one | Every cap screen starts from 60,000. Catalog tests has no cap, and `PRJ-2-15-restored` shows no Monthly cap section at all. Nothing shows how to remove a cap either | Draw the section with no cap set, and a way to remove one. **Fixed December 30** |
+| T45 | Major | PRJ-2 | An archived project can't be found again | `PRJ-2-13-archived` is only shown while the project is open. The switcher, `PRJ-1-01` to `PRJ-1-04`, has no archived projects. After switching away, only the email leads back to Restore | Add archived projects to the R2 switcher, and draw it. **Fixed December 30** |
+| T46 | Major | PRJ-2 | The time to restore differs | The screens say 30 days, and `PRJ-2-13` says February 21, 2027. The email says "at any time". The screens don't say what happens after 30 days. The email counts 2 keys, and the console's sample data has 3 | **Decided by product at `957aaae`, marked Proposed:** no time limit. The email's sentence is right and only its key count, a minor point, changes. The screens still have to drop the 30 days and the February 21 date. **Fixed December 30** |
+| T47 | Minor | PRJ-2, PRJ-3 | A few answers aren't drawn | Rename project: empty, already used, saved, failed. Restore, add, rename and remove environment: saving and failed. A cap of 0. After a restore the environments say "No keys yet", though the old keys are still listed as off | Draw or describe them, and say "No working keys". **Fixed December 30** |
+| T48 | Major | ENT-5 | A part dispute hides what is still owed | `ENT-5-06-dispute` agrees to $3,200 and says it can be paid now. `ENT-5-07-disputed` has no way to pay it, marks the whole $4,000 "In review", and says requests still work. The flow map allows suspension for an undisputed fee, so the $3,200 can still stop access | Say "$3,200 is still 12 days overdue", with Pay $3,200. **Fixed December 30** |
 | T49 | Minor | ENT-3, ENT-5 | The emails and screens describe different contracts | Emails: INV-2041 is $12,400, due January 15, and the contract ends June 30. Screens: $4,000, due December 17, and May 16. The console sample data says $48,000 | Use the screens' set. Its 2,000,000 credits at $0.008 is $16,000 in four invoices, and every total follows from it |
-| T50 | Minor | ENT-3 | The hard cap can't be removed on any screen | `ENT-3-06` says "raises the cap or removes it". Only setting one is drawn. A number below what is already used isn't drawn either | Draw Change hard cap with Remove, and the low number warning |
-| T51 | Minor | ENT-3 | Offline still offers changes | In `ENT-3-17-offline`, Set a hard cap, Change and Review look active. `PRJ-2-18-offline` turns them off | Turn them off and say why |
+| T50 | Minor | ENT-3 | The hard cap can't be removed on any screen | `ENT-3-06` says "raises the cap or removes it". Only setting one is drawn. A number below what is already used isn't drawn either | Draw Change hard cap with Remove, and the low number warning. **Fixed December 30** |
+| T51 | Minor | ENT-3 | Offline still offers changes | In `ENT-3-17-offline`, Set a hard cap, Change and Review look active. `PRJ-2-18-offline` turns them off | Turn them off and say why. **Fixed December 30** |
+| T52 | Minor | PRJ-4 | The help text names the wrong field | The list and the router page say to use the ID "in place of a model name". Runway takes it as `configId` on `/v1/generate/video`, `image` or `audio`, and that call has no `model` field. The code sample beside it is right | "Send it as `configId`" |
+| T53 | Minor | PRJ-4 | The Thumbnails router contradicts itself | The list says all models except 2, and 86 requests in 7 days. `PRJ-4-23` says all models, and no requests in 30 days | Use one set |
+| T54 | Minor | PRJ-4 | A few answers aren't drawn | Saving, not saved, test failed, and empty name. It isn't clear if Test uses changes that aren't saved yet. Runway's optional description isn't offered | Draw or describe them |
+| T55 | Major | ENT-2 | A recovery code alone logs someone in as an owner | `ENT-2-23` asks for one eight-character code and nothing else. It doesn't say which account or organization, and `ENT-2-24` has no limit on wrong codes. A guest needs a password and a second step, so the most powerful account has the weakest login | Show the owner's email, add a second check such as a code sent to it, and draw too many tries. Record the use in the audit log and tell the other owners |
+| T56 | Major | ENT-2, ENT-4 | Nobody chooses what a new person gets | `ENT-4-05` and email ENT-4 give a first login the Developer role, and `ENT-4-05` adds two projects. No step or setting in ENT-2 sets the role or the projects | Add "New people join as" with a role and projects to Security, or to step 3. Suggest Viewer as the default |
+| T57 | Minor | ENT-2 | Smaller gaps | Not drawn: a metadata link that can't be read, Edit provider, turning the requirement off, Replace codes, and Move the date. `ENT-2-25` suggests passwords, but has no button for it. `ENT-2-06` promises an email that isn't in the email list. The audit log never shows Okta being connected, and `ENT-2-16` drops the December 29 login changes. `ENT-2-14` shows no expiry on Production web, Mobile app and Load test, but the key list shows 90, 183 and 45 days left | Draw or describe them, and use one set of key dates |
+| T58 | Minor | ENT-4 | The way in isn't drawn | `ACC-2-01` rightly hides single sign-on until R4. No R4 version of the login page leads to `ENT-4-01` | Draw the R4 login page with the link |
 
 To confirm: the support form shows `INTERNAL.BAD_OUTPUT.CODE01`. My reading tool reports the common code as `INTERNAL.BAD_OUTPUT.01`. Check it on the task failures page.
 
