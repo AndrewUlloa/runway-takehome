@@ -91,7 +91,7 @@ A confirmed leak has no rotation overlap.
 | --- | --- | --- | --- | --- | --- | --- |
 | USE-1 | See cost | Usage → filter by key, model, tag or environment → download CSV | No data yet, hourly delay, refunds, disabled key | None | Live | R1 |
 | USE-2 | Explain slowness | Performance → key → queue time or generation time → cause → fix | Too little data, provider incident, live view paused | Alert, opt-in | Proposed | R2 |
-| USE-3 | Investigate a request | Request → input, status, failure code, key, cost → docs for that code | Details no longer kept, sensitive input hidden | None | Partial | R2 |
+| USE-3 | Investigate a request | Request → input, status, failure code, key, cost → docs for that code | Details no longer kept, sensitive input hidden (R3), arriving from Performance (R2) | None | Partial | R1 |
 | USE-4 | Compare projects | Organization overview → what changed → project | One project, projects this person cannot see | Weekly summary, opt-in | Proposed | R3 |
 | USE-5 | Large or scheduled export | Range → format → prepare → download, or use the API | Too large, preparing, no rows, schedule failed | Export ready | Partial | R3 |
 | LIM-1 | Daily or spend limit | 80% notice → reached → when it frees up → options | Rolling window, one model limited and others fine, project cap versus tier cap | 80%, reached | Partial | R2 |
@@ -142,7 +142,7 @@ Gaps in Runway's public docs, plus places where two parts of the brief conflict.
 | 1 | The autobilling and error pages we read don't say what a call returns when credits run out | Give it a distinct error, a docs page and a console alert. Until confirmed, mark the response as an assumption | BIL-4 |
 | 2 | `429` covers both too many requests and a reached limit, but the fixes differ | The console and docs name which limit was reached and when it frees up. Key caps, project caps and an empty balance use a status that SDKs do not retry, such as `402` (Proposed) | LIM-1 |
 | 3 | The docs mention suspension but no warning | Add the steps in POL-2 | POL-2 |
-| 4 | Refused requests can be charged, and Runway's own pages differ on when a refusal is refunded | Confirm one rule. Until then say blocked requests can use credits, promise no refund, and show the actual charge on every refusal | PLY-3, POL-1 |
+| 4 | Refused requests can be charged, and Runway's own pages differ on when a refusal is refunded | Confirm one rule. Until then say blocked requests can use credits, promise no refund, and show the actual charge on every refusal. Example screens keep the charge for a refused input and return the credits for a refused output (unconfirmed) | PLY-3, POL-1 |
 | 5 | Removing a person leaves their keys working | Review keys as part of removal | KEY-6 |
 | 6 | A billing admin can raise their own role, and invitations default to Admin | Change both. See the permission matrix | ACC-3 |
 | 7 | A disabled key stops at once, with no documented rotation | Allow an overlap where both keys work | KEY-3 |

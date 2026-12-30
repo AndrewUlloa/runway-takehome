@@ -174,6 +174,8 @@ One ladder applies in the console, emails and API errors: **notice, warning, mod
 
 Steps apply to the organization, not to a key or project. The organization accepted the terms, and anyone blocked by key could simply create another. The key and tag that caused the refusals are always named, so the team can disable that key and stop the problem. A serious case can go straight to suspension.
 
+**What a refusal costs (unconfirmed).** Runway's pages conflict. The [task failures page](https://docs.dev.runwayml.com/errors/task-failures/) says credits are not refunded for refused inputs, "unlike other failures". The [moderation page](https://docs.dev.runwayml.com/api-details/moderation/) says moderated generations cost the same as successful ones. Example screens follow the task failures page, which is specific to each failure code: a refused input keeps its full charge, and a refused output shows its credits returned. Screens state what happened to that request, never a general refund rule.
+
 ## Model retirement
 
 One event has to appear in six places with the same date and the same replacement: the model page, changelog, release post, playground, console alert and email. INT-2 covers it. The email goes only to organizations that called the model in the last 90 days, and lists the projects and keys that still use it.
@@ -195,7 +197,7 @@ This uses the releases in the delivery plan.
 | Release | Product scope |
 | --- | --- |
 | R0 | This plan, the information architecture and the flow map |
-| R1 First call | One path from docs page to working code, including adding credits, terms, one key, the trial allowance and an empty balance |
+| R1 First call | One path from docs page to working code, including adding credits, terms, one key, the trial allowance, an empty balance and the details of a failed request |
 | R2 Production | Environments, expiry, rotation, caps, performance, limits, billing failure, policy warnings, webhooks, model retirement |
 | R3 Teams and growth | Roles, project comparison, offboarding, sharing, imports, gifts, languages |
 | R4 Enterprise | Contract setup, single sign-on, key rules, audit log, renewal |
