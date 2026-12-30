@@ -20,7 +20,7 @@
           "dest": "/index.md"
         },
         {
-          "src": "^/((?!components|blog/rebuilding-the-docs)[^.]+?)/?$",
+          "src": "^/((?!components|blog/rebuilding-the-docs|(?:(?:ja|ko|fr|pt-br)/)?(?:share/|gift/|playground/(?!compare)[^/]))[^.]+?)/?$",
           "has": [
             {
               "type": "header",
