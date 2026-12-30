@@ -169,7 +169,7 @@ These repeat across pages, so one decision settles each.
 | Status on phone lists (INT-1, INT-2, INT-3) | At the right of the row | On its own line below |
 | Phone list rows (KEY list, PRJ-4) | Row menu, no line above the first row | Arrow, with a line above |
 | Total and label text (BIL-2, BIL-3, BIL-5, ENT-3) | White | Gray |
-| Page action buttons on policy pages at 1440 (POL-2, POL-3) | 28 px | 32 px |
+| Page action buttons on policy pages at 1440 (POL-2, POL-3) | 28 px | 40 px |
 | Contract setting buttons at 390 (ENT-3, ENT-5) | Full width under the text | Beside the text |
 | Current page in the sidebar (ENT-1) | Billing | Overview |
 | Docs header at 768 | Current tab only | All four tabs |
@@ -235,6 +235,27 @@ Numbers in brackets are the defects above. "Earlier build" means it was compared
 | DOC-9 | Empty state matches. The other states were compared in an earlier build |
 | PLY-1 to PLY-11 | Start, Compare, History, Gifts, Shared and the first step of Bring in from Runway were seen again, and match. Sharing, gifts, reports, decisions and the ID check were compared in earlier builds (22, 33) |
 | Light, 390 and 1440 | 49 states. Notices, badges, charts, dialogs and focus rings match. Only 31, the logo and the docs sidebar differ from the drawings in light alone |
+
+## Translated docs share images, 30 December 2026
+
+728 images: 182 pages in Japanese, Korean, French and Brazilian Portuguese. They are not on the site yet. I measured all of them against the live English images, looked at 10 pages in full in each language, and at every title that takes two lines.
+
+**Result: ready after four line breaks are fixed.** Every image is 1200 by 630, the logo, title and label line up, no title comes near the right edge, and the art has the same color as the English one.
+
+**Fix.** A small word is left at the end of the first line:
+
+| Image | Now | Better |
+| --- | --- | --- |
+| `guides-audio-og-fr` | Créer de la parole, de / la musique et des sons | Créer de la parole, / de la musique et des sons |
+| `releases-api-key-last-used-og-pt-br` | Veja quando cada chave de / API foi usada pela última vez | Veja quando cada chave / de API foi usada pela última vez |
+| `usage-workspace-reporting-og-fr` | Rapports de / l’espace de travail | Rapports / de l’espace de travail |
+| `characters-tools-reference-og-pt-br` | Referência de / ferramentas | Referência / de ferramentas |
+
+**Optional, same rule.** French `errors-task-failures` (une), `guides-upscale-hdr` (et), `guides-usage-and-performance` (et) and `releases-seedance-2-6` (des). Portuguese `errors-task-failures` (uma) and `guides-upscale-hdr` (e).
+
+**Check the words.** The English titles differ from the translations on two pages. The home image says "API documentation", and the translations say "Build with Runway", like the page. The audio image says "Generate audio", and the translations name speech, music and sounds. The home image is also labeled "Concept" in every language.
+
+**Grain and gradients.** The smaller files are good enough. At full size the grain is a little softer and there is no banding. Faint blocks show in the darkest corners only when zoomed in.
 
 ## Results
 
