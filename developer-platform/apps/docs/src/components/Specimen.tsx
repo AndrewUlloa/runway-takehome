@@ -71,7 +71,7 @@ export function Specimen() {
       <Alert title="Blocked requests can use credits." tone="info" />
       <Alert title="Key created." tone="success" />
       <Alert title="11 trial credits left." tone="warning" />
-      <Alert title="This request wasn't allowed." tone="danger" />
+      <Alert title="This request wasn’t allowed." tone="danger" />
       <CodeSamples request={PRESETS[0].draft.request} />
       <Dialog
         actions={

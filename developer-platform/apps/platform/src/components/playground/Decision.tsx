@@ -338,7 +338,7 @@ function DecisionPage({
 
   return (
     <ListPage about={view.about} title={view.title}>
-      <div className="grid max-w-[560px] gap-6">
+      <div className="grid max-w-140 gap-6">
         {!answerable && !sent && (
           <RoleNote
             id="answer-role"

@@ -4,7 +4,7 @@ An independent concept by Andrew Ulloa for Runway's developer platform. Not affi
 
 ## Run locally
 
-Requires Node 24 and pnpm 12.9.1. This is a separate project from Cutroom, with its own lockfile.
+Requires Node 24 and pnpm 12.10.1. This is a separate project from Cutroom, with its own lockfile.
 
 ```sh
 cd developer-platform
@@ -12,7 +12,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [localhost:4321](http://localhost:4321). It shows both apps at one address. Run `pnpm verify` for lint, types, tests and a production build, then `pnpm preview` to open that build the way Vercel serves it. The code sample tests also need `bash` and `python3`.
+Open [localhost:4321](http://localhost:4321). It shows both apps at one address. Run `pnpm verify` for lint ([its rules](config/README.md)), types, tests and a production build, then `pnpm preview` to open that build the way Vercel serves it. The code sample tests also need `bash` and `python3`.
 
 ## Two apps, one address
 

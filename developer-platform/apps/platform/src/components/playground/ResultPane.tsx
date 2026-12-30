@@ -104,7 +104,7 @@ function Message({
   actions?: ReactNode;
 }) {
   return (
-    <div className="my-auto grid max-w-[480px] gap-2 py-8">
+    <div className="my-auto grid max-w-120 gap-2 py-8">
       <h2
         className="font-medium text-heading-5 tracking-heading outline-none"
         ref={titleRef}

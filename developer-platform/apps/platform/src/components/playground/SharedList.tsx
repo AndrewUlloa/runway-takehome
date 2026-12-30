@@ -2,6 +2,7 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
+import { cn } from "@repo/shared/lib/utils";
 import { may, organizationOf, viewerOf } from "@repo/shared/sim/organization";
 import {
   FORMER_MEMBER,
@@ -530,12 +531,12 @@ function Row({
           )}
         </h3>
         <p className="md:hidden">{words[0]}</p>
-        <p className={`${quiet} lg:hidden`}>
+        <p className={cn(quiet, "lg:hidden")}>
           {leftBy
             ? t("{name}, {date}", { name: leftBy, date: monthDay(createdAt) })
             : date}
         </p>
-        <p className={`${quiet} max-lg:hidden`}>
+        <p className={cn(quiet, "max-lg:hidden")}>
           {leftBy
             ? `${t("Shared by {name}.", { name: leftBy })} ${shows}`
             : shows}

@@ -293,7 +293,7 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
           <p className="text-text-secondary">
             {t("From {name}", { name: GIFT.from })}
           </p>
-          <h1 className={`${heading} text-balance`}>
+          <h1 className={cn(heading, "text-balance")}>
             {t("{credits} to make something", { credits: amount })}
           </h1>
           <p className="text-text-secondary">
@@ -328,7 +328,7 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
         />
       </div>
       <div className="flex min-h-0 lg:overflow-y-auto">
-        <div className="w-full max-w-[560px] md:my-auto md:max-lg:max-w-none xl:ps-12 px-(--space-gutter) py-(--space-page-block) max-lg:px-(--space-panel-padding) max-lg:pt-2">
+        <div className="w-full max-w-140 md:my-auto md:max-lg:max-w-none xl:ps-12 px-(--space-gutter) py-(--space-page-block) max-lg:px-(--space-panel-padding) max-lg:pt-2">
           {body()}
         </div>
       </div>

@@ -8,7 +8,7 @@ This is Andrew Ulloa's independent take-home for Runway's Prototype Researcher r
 - Read `src/app/sequence.ts` for the current in-memory timeline. Keep demo fixtures deterministic and make simulated output visible in the experience.
 - Start in an open demo workspace with local media. The prototype runs locally with no authentication, hosted backend, or service credentials.
 - Prioritize Tailwind's `lg` breakpoint (1024 CSS px) and the 14-inch MacBook Pro reference viewport (1512 × 982 CSS px). Also verify the stacked layout at 390 CSS px and check 1023 and 1024 CSS px at the layout boundary.
-- Use `pnpm verify` before handoff. Check the affected interaction in a browser. Keep commits small and reviewable. There is no merge queue or CI gate.
+- Use `pnpm verify` before handoff. Check the affected interaction in a browser. Keep commits small and reviewable. GitHub runs `pnpm verify` for both projects on every pull request. There is no commit hook or merge queue.
 
 ## Orchestration
 

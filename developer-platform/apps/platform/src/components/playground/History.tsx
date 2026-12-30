@@ -2,6 +2,7 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
+import { cn } from "@repo/shared/lib/utils";
 import { currentProject } from "@repo/shared/sim/projects";
 import { MODELS } from "@repo/shared/sim/request";
 import type { DemoState } from "@repo/shared/sim/store";
@@ -292,10 +293,10 @@ function Row({
         <p className="md:hidden">
           {t("{state}, {credits}", { state: label, credits })}
         </p>
-        <p className={`${quiet} lg:hidden`}>
+        <p className={cn(quiet, "lg:hidden")}>
           {t("{model}, {time}", { model, time })}
         </p>
-        <p className={`${quiet} max-lg:hidden`}>
+        <p className={cn(quiet, "max-lg:hidden")}>
           {isImage(run)
             ? t("Image, 720p")
             : t("Video, {count} seconds", { count: String(seconds) })}
@@ -305,7 +306,7 @@ function Row({
       <p className="w-24 flex-none tabular-nums max-lg:hidden">{time}</p>
       <div className="w-36 flex-none max-md:hidden">
         <p>{label}</p>
-        <p className={`${quiet} tabular-nums`}>{credits}</p>
+        <p className={cn(quiet, "tabular-nums")}>{credits}</p>
       </div>
       <RowMenu label={t("More for: {title}", { title })}>
         <DropdownMenuItem render={<a href={href} />}>

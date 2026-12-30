@@ -45,7 +45,7 @@ export function SamplePassword({
         aria-pressed={shown}
         className={cn(
           buttonVariants({ size: "icon" }),
-          "absolute! end-1 top-8 text-text-secondary! max-lg:top-[34px]",
+          "absolute! end-1 top-8 text-text-secondary! max-lg:top-8.5",
         )}
         data-slot="button"
         onClick={() => setShown(!shown)}

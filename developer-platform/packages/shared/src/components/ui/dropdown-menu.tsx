@@ -80,7 +80,7 @@ export function DropdownMenuContent({
               aria-label={closeLabel}
               className={cn(
                 buttonVariants({ size: "icon" }),
-                "absolute! top-3 right-2",
+                "absolute! top-3 inset-e-2",
               )}
               data-slot="button"
             >

@@ -8,7 +8,7 @@ Open the workspace profile to choose System, Light, or Dark. The preview updates
 
 ## Run locally
 
-Requires Node 24 and pnpm 12.9.1.
+Requires Node 24 and pnpm 12.10.1.
 
 ```sh
 pnpm install --frozen-lockfile
