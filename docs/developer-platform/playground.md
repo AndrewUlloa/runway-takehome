@@ -37,10 +37,12 @@ The competitor research has the full comparison. This table covers only what sha
 
 The playground uses the docs site's shell: the same header, sidebar and rounded page surface, so moving between a model page and the playground keeps everything in place.
 
+**Links follow live pages.** A link appears once the page it leads to is live, and not before. Every page here is meant to go live. Until compare, history, sharing or import does, the sidebar, the start page and the finished result leave out their links and buttons, and the rest of the layout closes up. Both versions are drawn.
+
 | Part | What it holds |
 | --- | --- |
 | Header | Docs navigation, search, help, language, and Playground marked as current. Signed out: Log in and Get an API key. Signed in: Console, project switcher, balance and account |
-| Sidebar | **Playground:** Create, Compare, History, Shared. **Start from:** the six starting points. **Project name:** recent runs in the current project, only when signed in |
+| Sidebar | **Playground:** Create, Compare, History, Shared. **Start from:** the six starting points. **Project name:** recent runs in the current project and All runs, only when signed in |
 | Surface, left | The input: model, settings, prompt, cost and Run |
 | Surface, right | The result above, and its code below |
 
@@ -79,12 +81,13 @@ Run is the only primary button on the page. The designs use the shared sample cu
 The amounts, the 30-day purchase rule and the spending order are in the [product plan](product-plan.md). This file does not repeat the table. How the playground applies it:
 
 - Trial and daily credits cover any playground model, image or video, if enough remains for the whole run. They don't work with the API.
-- The header always shows the **balance** the API can spend, so it reads 0 credits until someone buys credits or claims a gift. Trial credits and today's **free allowance** work only in the playground. They are shown beside Run and in the credits panel, with the trial end date or the daily reset time in local time.
+- The header shows the **balance** the API can spend. An account that has only trial credits shows those instead, named as such: "95 trial credits", or "95 trial" on phones. A new account shows 0 credits until its owner accepts the terms.
+- Trial credits and today's **free allowance** work only in the playground. They are shown beside Run and in the credits panel, with the trial end date or the daily reset time in local time.
 - Text above Run states the cost in credits and dollars, which credits pay, and what is left afterward.
 - If the free allowance can't cover the whole run, the person chooses to spend their balance. The two are never mixed silently.
 - Free credits can't be called by an API key, gifted, transferred or refunded.
 - Paid playground runs count toward the project's normal concurrency, daily and monthly limits.
-- Refused requests can use credits. We say "Blocked requests can use credits" before the run, promise no refund, and show the actual charge after each refusal.
+- Refused requests can use credits. We say "Blocked requests can use credits" before the run, promise no refund, and show the actual charge after each refusal. Runway's [task failure page](https://docs.dev.runwayml.com/errors/task-failures/) says credits are not refunded for refused inputs, unlike other failures. The designs follow it: a refused input keeps its charge, and a refused result gives the credits back. Other Runway pages are less clear, so the second half is **unconfirmed**.
 
 **Why this can't replace buying credits.** The allowance is small, belongs to the organization, never accumulates and needs a purchase in the last 30 days. More projects, keys or members don't add to it. Rate limits by account, device and payment method back it up.
 
@@ -95,16 +98,20 @@ The IDs match the flow map.
 ### PLY-1 First try
 
 1. A visitor opens the playground without an account and sees starting points, prices and code. The first one is an image: Gen-4 Image at 5 credits ($0.05), so a new person gets a result quickly and cheaply. Video starting points show their price.
-2. They choose Run. A sign-up dialog opens, says the prompt is saved, and offers Log in for existing accounts. Sign-up links to the terms but doesn't ask anyone to accept them.
-3. They verify their email. The draft is saved to the account, so the same prompt, settings and inputs come back.
+2. They choose Run. A sign-up dialog opens, says the prompt is saved, and offers Log in for existing accounts. It is the console's sign-up: Google, Apple, or an email and a password of at least 12 characters. Sign-up links to the terms but doesn't ask anyone to accept them.
+3. With an email, they enter the 8-digit code we send. It works for 10 minutes and can be pasted whole. The draft is saved to the account, so the same prompt, settings and inputs come back.
 4. The terms open (PLY-2). Accepting them adds 100 trial credits.
 5. The run starts. The finished result offers a second step: edit a sample video with Aleph 2.0, with its price shown.
 
 | State | What happens |
 | --- | --- |
 | Sign-up abandoned | The draft stays in this browser. Coming back restores it |
-| Verified on another device | The new device opens the saved draft. The first device says "Email verified. Continue here" and doesn't start a second run |
-| Link expired, wrong address | The email link works once, for 15 minutes. Send a new link or change the address. The draft stays |
+| Email already has an account | Log in instead, or use another email |
+| Password too short | How many characters it needs, and how many it has |
+| Wrong code | Check the email and try again. The digits stay |
+| Code expired | Send a new code, or use a different email. Earlier codes stop working |
+| Confirmed on another device | The first device says "Your email is confirmed", with the draft's model and cost. Nothing runs until they choose Run |
+| Account not created | Try again. The email, password and draft stay |
 | Trial already used | Log in to the account that has it, or add credits. The page says why there is no second trial |
 | Video costs more than the trial has left | Show the amount missing, then Add credits or a cheaper starting point |
 
@@ -112,7 +119,7 @@ The IDs match the flow map.
 
 The modal opens **once per person and version, before the first playground run, first key, first purchase or gift claim, whichever comes first.** Someone who already accepted never sees it here. The wording is in `legal.md`.
 
-1. **Platform terms.** A short summary, including "Blocked requests can use credits", links to the full documents, and one unticked box. Agree and continue, or Not now.
+1. **Platform terms.** A short summary, including "Blocked requests can use credits", links to the full documents, and one unticked box. Agree and continue, or Not now. Until the box is ticked, "Check the box to continue" explains why the button is off.
 2. **Model rules,** once per organization, only for models that have them.
 3. **ID or age check,** only if a rule for the model or location requires it. It is off by default.
 4. The run they asked for starts.
@@ -122,7 +129,8 @@ We record the person, organization, version and time. An owner or admin also acc
 | State | What happens |
 | --- | --- |
 | Not now | Back to the draft. Browsing, prices and code still work |
-| Terms changed | The modal opens again with what changed first. See [Account-level states](#account-level-states) for what pauses |
+| Terms changed | The modal opens again with what changed first. It links to the changes and the earlier version, and says how to reject a change to the arbitration section by mail. See [Account-level states](#account-level-states) for what pauses |
+| Terms not accepted in time | Four versions: organization, individual, prices changed, and autobilling changed. Each says what is paused, that existing keys keep working, and that files can be downloaded. Where the terms say so, it adds that using keys after the date counts as accepting |
 | Only an admin can accept | Ask an admin. The request shows as sent, approved, declined or expired, and the admin gets an email and a console item |
 | Check needed | Why, what is needed and who runs it, before any personal detail is asked for |
 | Choose location, then a method | Country, then region if a rule depends on it. At least one method without a driver's license, where the law allows |
@@ -137,14 +145,16 @@ Choose a model or starting point, add the prompt and inputs, check the cost, run
 
 | State | What the person sees |
 | --- | --- |
-| Queued | Waiting for a free slot. It is not an error. The API calls this `THROTTLED` or `PENDING` |
-| Running | Elapsed time, progress in words and a bar, the original beside it, Cancel run, and "You can close this page" |
+| Queued | Waiting for a free slot, how many runs the organization can have at once, the reserved credits, and Cancel run. It is not an error. The API calls this `THROTTLED` or `PENDING` |
+| Running | Elapsed time, progress in words and a bar, the original beside it, Cancel run, and "You can leave this page while it runs" |
 | Finished | Result, time, credits charged, code, and suggestions that fill in the prompt without running |
+| Finished, shown as a still | The image without a player, labeled "Sample result, shown as a still." The working demo uses this where it has no video. The video player stays the main design |
 | Cancelled | The actual charge, and Run again |
-| Prompt or input blocked | What to change, the actual charge, and the usage rules |
-| Result blocked | The same, without showing the result |
-| Failed and refunded | The credits returned, the task ID, and Run again |
-| Failed and not refunded | The charge, the task ID, and Contact support |
+| Prompt or input blocked | The rule it appears to break, the charge, Edit request and Read the policy |
+| Result blocked | The result is not shown, and the credits come back. This refund is unconfirmed, see [Credits](#credits) |
+| Failed | The credits returned, a likely cause, Edit request and Copy task ID |
+| Failed, credits not back yet | That they should have come back, the task ID, and Contact support. Then the case number, and a message when the credits return |
+| Model unavailable | No charge, and a suggested model that works with the same prompt |
 | Missing, invalid or oversized input | The problem beside each field, before anything runs. Focus moves to the first one |
 | Offline | The task keeps running. The page reconnects and says so |
 | Result link expired | API links last 24 to 48 hours. The saved copy still plays in History, and the API needs a new run |
@@ -155,7 +165,7 @@ Aleph 2.0 clips are 2 to 30 seconds, and a charge covers at least 56 credits. Re
 
 1. Code is visible before the first run and updates with every setting. Tabs: CLI, Python, TypeScript, JavaScript, cURL, Go, and More for Java, C# and Ruby, which are labeled HTTP examples. The choice is remembered and matches the docs.
 2. Choose Create API key, then a project and environment.
-3. The key is shown once, with Copy key and an environment variable. Copy code never includes the key.
+3. The whole key is shown once, on as many lines as it needs, with Copy key. Copy code never includes the key.
 4. The note says API calls use purchased, gifted or reward credits, not trial or daily free credits.
 
 | State | What happens |
@@ -165,15 +175,27 @@ Aleph 2.0 clips are 2 to 30 seconds, and a charge covers at least 56 credits. Re
 | No SDK for the language | Plain HTTP, labeled as such |
 | Copied | The button changes to a check and "Copied" for 1.4 seconds, and screen readers hear "Copied" |
 | Couldn't copy | The button says "Couldn't copy" for 3 seconds, and screen readers hear "Couldn't copy. Select the text instead." |
+| Couldn't copy the key | "We couldn't copy the key. Select it above and copy it yourself." The key stays on screen |
+| No purchased credits | Add credits before calling the API, or copy the code anyway |
 | Key dialog closed before copying | Ask first: "Close without copying?" The key can't be shown again |
 
-Every copy button in the playground works this way.
+Every copy button in the playground changes this way.
 
 ### PLY-5 Free allowance ends
 
 The allowance and reset time are always visible. When it runs out, the prompt and settings stay in place while the person adds credits, and the run continues afterward.
 
-States: some left, not enough for this run, used up, resets soon, trial expired, balance too low, daily or monthly limit reached, adding credits, payment failed, and credits added. A member who can't buy sends a request to a billing admin, which shows as sent, approved, declined or expired. Enterprise shows the contract allowance and never a checkout.
+States: some left, not enough for this run, used up, resets soon, trial expired, balance too low, a limit reached, adding credits, payment failed, and credits added. A member who can't buy sends a request to a billing admin, which shows as sent, approved, declined or expired. Enterprise shows the contract allowance and never a checkout.
+
+The limits are different things, so each has its own message. The amounts by tier are in the product plan.
+
+| Limit | What the person sees |
+| --- | --- |
+| Purchase over the 30-day limit | What the tier allows, how much they can buy now, when the full amount is back, and the purchase that moves them to the next tier. The new limit applies at once |
+| 30-day purchase limit reached | When they can buy again, and Request a higher limit. Credits they have still work |
+| Daily limit for one model | How many generations it made in the last 24 hours, when the next can run, and Choose another model. Free runs count too. The 24 hours are rolling, not a calendar day |
+| Too many at once | Nothing to fix. The run is queued |
+| Project or key monthly cap | The cap, when it resets, and who can raise it: an Owner, Admin or Billing admin |
 
 ### PLY-6 Import a creation
 
@@ -190,24 +212,25 @@ States: accounts not connected, empty library, rights not confirmed, **Enterpris
 ### PLY-7 Share
 
 1. Choose Share on a finished result.
-2. Choose who can open it: anyone with the link, or only the organization. Listing it publicly is a separate choice.
-3. Choose whether to include the prompt and settings. Reference inputs are off by default, because they may show real people or private work.
+2. Give it a title and a description for screen readers. The dialog says that anyone with the link can see it, with the name of the person sharing, and that search engines won't list it. To show work only to the organization, add it to a project instead.
+3. Choose whether to show the prompt and the input video. Both are off by default, because inputs may show real people or private work. Confirm the rights to share.
 4. Copy the link. We save a copy of the result, because API links expire within 48 hours, and say so.
 
-Viewers need no account. The page shows "Made with AI", the model name and Report. **Remix** copies the visible settings into the viewer's own draft, and uses their own credits.
+Viewers need no account. The page shows "Made with AI", the model name and Report. Visitors see the same sidebar with nothing selected, because Shared is the signed-in person's own list. A creation without a video shows the still, without a player. **Remix** copies the visible settings into the viewer's own draft, and uses their own credits.
 
-States: link created, organization only, prompt hidden, sharing turned off by the organization, sharing stopped, reported, and creator's account closed.
+States: link created, prompt hidden, sharing turned off by the organization, sharing stopped, under review, and creator's account closed.
 
 **Taken down.** Visitors see a neutral page with no image, name or reason. The creator sees more:
 
 | State | What the creator sees |
 | --- | --- |
-| Taken down | Which creation, the rule it broke, whether the decision was automated, and Appeal |
+| Under review | That someone reported it, that it is hidden during the check, and that the decision and how to appeal come by email |
+| Taken down | Which creation, the rule it broke, whether a person or an automated system decided, and Appeal. The result stays in History |
 | Appeal received (POL-3) | A reference, and that the page stays down during the review. No promised date |
 | Restored | The link works again, with the same address |
 | Stays removed | The reason, and any further options |
 | Taken down after a copyright claim | What was claimed, who claimed it, and Send a counter-notice. There is no appeal, because the claim isn't Runway's decision |
-| Counter-notice form | Contact details, the statements the law requires, and a typed signature. Before sending, it says that the person who made the claim gets a copy with these contact details |
+| Counter-notice form | Contact details, the two statements the law requires, and a typed signature. The court statement has two versions: one for a US address, and one for an address elsewhere. Before sending, it says that the person who made the claim gets a copy with these contact details |
 | Counter-notice sent | "Under US law, we restore the page 10 to 14 business days after we get your counter-notice, unless the person who made the claim tells us they've gone to court." |
 | Counter-notice result | "Update on your counter-notice": restored, or still removed because "The person who made the claim told us they've gone to court. You may want to get legal advice." |
 
@@ -216,11 +239,11 @@ The legal thread supplies the statements and signature wording. The form isn't f
 ### PLY-8 Gift credits
 
 1. The sender chooses an amount from their **purchased** credits, checks it and creates a link. They share the link themselves. The credits are held.
-2. The recipient opens `/gift/{code}`. The page says who sent it, the amount, the claim date, and that the sender may earn credits.
+2. The recipient opens `/gift/{code}`. The page says who sent it, the amount, the claim date, and that the sender may earn credits, with links to the terms. In the designs Sam Rivera is the sender and Maya Chen claims.
 3. They sign up or log in.
 4. They accept the terms, unless they already have.
 5. They claim. The credits join their balance and work with the API.
-6. The sender sees the reward as pending. It is released after the recipient's first purchase clears.
+6. The sender sees that the gift was claimed and the reward is pending. It is released after the recipient's first purchase clears. The sender is never told who claimed it or what they bought.
 
 | Rule | Example in the designs (illustrative) |
 | --- | --- |
@@ -236,7 +259,16 @@ States: ready to send, held, sent, claimed, cancelled before a claim, unclaimed 
 
 ### PLY-9 Report a shared creation
 
-Report works without an account and asks for a reason: intimate image, copyright, or another violation. The reporter gets a reference. Urgent cases are hidden before review. The result is kept or removed, both sides are told, and the creator can appeal (PLY-7).
+Report works without an account and starts with a reason. The person who shared the page never sees the reporter's name, except on a copyright claim, which says so first.
+
+| Reason | What it asks for | What happens to the page |
+| --- | --- | --- |
+| An intimate image of me or someone else | Name, email or phone, a statement of good faith and a typed signature | Hidden as soon as it is sent, even if something is missing. The form then asks for what is missing |
+| A child's safety | What they saw, and an optional email. It says not to save or send images, and to contact emergency services if a child is in danger | Hidden as soon as it is sent |
+| It uses my copyrighted work | The work, where to see it, contact details, two statements and a typed signature | Taken down once the claim is complete |
+| Something else | What they saw, and an optional email | Stays up until a decision |
+
+The reporter gets a reference. The result is kept or removed, both sides are told, and the creator can appeal (PLY-7).
 
 | State | What the reporter sees |
 | --- | --- |
@@ -258,9 +290,34 @@ States: mixed progress, one model failed, models with different inputs, not enou
 
 ### PLY-11 Manage what I have shared
 
-`/playground/shared` lists every shared creation with who can open it and when it was shared. The person can open it, change what is visible, or stop sharing one or all.
+`/playground/shared` lists every link the person has made: its title, what it shows, when it was shared and whether it is on. They can filter by On, Off and Under review, search, open one, change what it shows, or turn it off. Turning a link back on keeps its address.
 
-States: none shared, under review, taken down, and shared by a former member.
+**Turn all off** asks first. It names each link that is on, says the pages stop working for everyone right away, and the button gives the count: "Turn off 2 links".
+
+| Row | What it says |
+| --- | --- |
+| On | Anyone with the link |
+| Off | Link doesn't work |
+| Under review | Hidden while we check it |
+| Taken down | See why, or appeal |
+
+States: none shared, loading, couldn't load, signed out, and shared by a former member.
+
+### History
+
+`/playground/history` lists the person's playground runs in the current project, grouped by day. Each row has the result, title, model, time, state and credits. A row opens the run with its prompt, settings and code. This page has no flow ID of its own, because PLY-3 and PLY-4 both lead to it.
+
+- Filters: All, Images, Videos and Didn't finish. Search covers titles and prompts.
+- Runs that gave credits back say so: "Not released, 84 credits back".
+- The list scrolls inside the rounded surface.
+
+| State | What the person sees |
+| --- | --- |
+| Empty | What gets saved here, and Create something |
+| Loading | Placeholder rows in the shape of the list |
+| Couldn't load | That the runs are safe and anything running keeps going, with API status and Try again |
+| Nothing matches | The search or filter, and a way to clear it |
+| Signed out | Log in or Sign up. The starting points still open without an account |
 
 ## Account-level states
 
@@ -268,12 +325,12 @@ These come from the organization, not from one run. The playground uses the cons
 
 | State | What the person sees | What still works | Where the link goes |
 | --- | --- | --- | --- |
-| Organization suspended | A full page instead of the workspace: what happened, the rule, the date, and whether the decision was automated | Viewing past results and prices. No runs, sharing or gifts | Appeal, in the console. Developers see who can appeal |
+| Organization suspended | A full page instead of the workspace: what happened, the rule, the date, and whether a person or an automated system decided. If we can't share the reason, it says only that activity may break the Usage Policy | Viewing past results and prices. No runs, sharing or gifts | Appeal, in the console. Developers see who can appeal |
 | API outage | Banner with the affected models and the last update. Run is off only for those models | Everything else, including editing the draft. Running tasks keep going and update when service returns | The status page |
 | Model restricted | Banner naming the model. It stays in the model picker, marked Restricted, and can't be chosen | Every other model | The restricted model appeal, in the console |
 | Project spend cap reached | Banner, and beside Run: "This project has reached its spend cap for the month", with the reset date | Runs paid from free credits, code, history, and other projects | Limits, in the console. Someone who can't change it sees who can |
 | Model retired | Before the date: a banner with the date and the suggested replacement. After it: the model leaves the picker | Old results open and play. Run again offers the replacement and shows its price. Nothing is swapped silently | The migration guide in the docs |
-| Terms changed | Banner before the date. After it: the terms open when someone presses Run | Existing keys, and autobilling unless the change affects prices or autobilling. Then autobilling pauses until an Owner or Admin accepts, and the banner says calls stop when the balance runs out. Runs, new keys, purchases and gift claims pause for that person, or for everyone if nobody has accepted for the organization | The terms modal (PLY-2). Enterprise never sees this |
+| Terms changed | Banner before the date. After it: the terms open when someone presses Run | Existing keys, and autobilling unless the change affects prices or autobilling. Then autobilling pauses until an Owner or Admin accepts, and the banner says calls stop when the balance runs out. The modal says that, under the terms, using keys after the date counts as accepting. Runs, new keys, purchases and gift claims pause for that person, or for everyone if nobody has accepted for the organization | The terms modal (PLY-2). Enterprise never sees this |
 
 - **Suspension** is announced to screen readers at once. The others are announced politely.
 - **Spend cap:** runs paid from trial or daily credits don't count toward it, because a cap protects the balance the API can spend. Purchased, gifted and reward credits all count. Free runs still count toward the daily generation limit, so that limit can stop them. This is our proposal.
@@ -297,11 +354,12 @@ The stills in the designs are frames from Runway's own Aleph 2.0 demo, used as p
 ## Accessibility and motion
 
 - No action depends on hover. On touch layouts, controls that desktop reveals on hover are always visible, pressed states replace hover, and targets are at least 44 px.
-- With reduced motion, results don't autoplay, the spinner is replaced by text and a still bar, drawers and dialogs appear without sliding, and copy buttons change at once.
+- With reduced motion, results don't autoplay, the spinner stops, the progress bar grows in steps of 25%, drawers and dialogs appear without sliding, and copy buttons change at once.
 - Otherwise, a copy button's old label shrinks and fades as the new one takes its place (`popLayout`, a 0.22 second spring).
 - State is given in words as well as color.
-- Focus moves only because of something the person just did. Pressing Run with a problem moves it to the first invalid field. A run that finishes or fails later is announced and never moves focus.
-- Dialogs trap focus and return it to the button that opened them. Escape closes them, except while a payment is processing.
+- Focus moves only because of something the person just did. Pressing Run with a problem moves it to the first invalid field. A run that is queued, starts, finishes or fails later is announced and never moves focus. Queued says "Queued. Waiting for a free slot. 84 credits reserved."
+- Every result, image or video, has a text description that starts as its prompt. On a shared page it is the description written in the share dialog, so a hidden prompt never shows up there.
+- Dialogs trap focus and return it to the button that opened them. A form starts on its first field, Save your key starts on Copy key, and any other dialog starts on its title. Escape closes them, except while a payment is processing.
 - Compared results share one play control, and each has its own mute.
 - At 320 px wide, the balance moves into the menu and nothing scrolls sideways.
 
@@ -318,10 +376,10 @@ Launch languages follow the platform: English, Japanese, Korean, French and Braz
 | Description | Model and output type. The prompt only if the owner shared it | Claim date and what credits do |
 | Image | 1200 × 630. Still, title, model and "Made with AI", with 64 px kept clear at the edges | The amount. Never the recipient's name |
 | Video | Muted preview of up to 6 seconds, with the image as a fallback | None |
-| Indexing | `noindex` for link-only pages. Listed pages use `VideoObject` or `ImageObject` | Always `noindex` |
+| Indexing | `noindex` for link-only pages. Nothing is listed yet. If public listing is added, those pages use `VideoObject` or `ImageObject` | Always `noindex` |
 | Removed or expired | General Runway Dev image. The page returns 410. Previews cached by other services may remain | The same |
 
-Preview images for shared creations come from `createShareHandler` in the card art system, at `/og/share/{id}`. Anything private, off, removed or under review gets a neutral image. It never shows the prompt, and shows the creator's name only if they chose to.
+Preview images for shared creations come from `createShareHandler` in the card art system, at `/og/share/{id}`. Anything private, off, removed or under review gets a neutral image. It never shows the prompt or the creator's name. The page itself does show the name, and the share dialog says so.
 
 ## Measurement
 
@@ -330,5 +388,5 @@ Track the share of new accounts that reach a first result, the time it takes, co
 ## Open questions
 
 - **Legal:** whether gifts count as stored value, the reward terms, and which models need a check.
-- **Runway:** when a refused request is refunded, since its own pages differ, and how the signed-in playground behaves today.
+- **Runway:** whether a refused result gives its credits back, since its own pages differ, and how the signed-in playground behaves today.
 - **Product:** the allowance, gift and reward amounts are illustrative and need testing.
