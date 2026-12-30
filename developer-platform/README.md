@@ -37,6 +37,12 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/console/keys` | Create, copy, check and disable sample keys |
 | `/console/billing` | Add simulated credits, with one sample card that is declined |
 | `/playground` | Run an image or a video edit. **Demo outcome** picks a finished, queued, blocked or failed run |
+| `/playground/{model}` | The playground with `gen4_image`, `gen4.5` or `aleph2` chosen |
+| `/playground/compare` | Run one prompt on two to four video models. **Demo outcome** makes one fail |
+| `/playground/shared` | Turn the links you shared on and off |
+| `/playground/import` | Copy sample files from the Runway app |
+| `/share/k7p2m` | A sample shared result. Links you make open only in your browser |
+| `/gift/k3f9a` | A sample gift of 500 credits |
 | `/components` | Shared components, for review |
 | `/blog/rebuilding-the-docs` | A draft post about the redesign. Nothing links to it, and `llms.txt` and the sitemap leave it out |
 

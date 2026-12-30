@@ -1,4 +1,3 @@
-import aquarium from "@repo/shared/assets/aquarium.webp";
 import { CopyButton } from "@repo/shared/CopyButton";
 import { ROUTES } from "@repo/shared/content/links";
 import { useText } from "@repo/shared/content/text";
@@ -9,16 +8,9 @@ import type { Run, Task } from "@repo/shared/sim/task";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { CircleAlert, CircleCheck, Download, LoaderCircle } from "lucide-react";
 import { type ReactNode, type Ref, useState } from "react";
-import hay from "../../assets/hay.webp";
-import moss from "../../assets/moss.webp";
 import { LINKS } from "../terms";
-
-const sampleFor = ({ model, promptText }: GenerationRequest) =>
-  model === "aleph2" && promptText === AQUARIUM_PROMPT
-    ? { ...aquarium, alt: "A white truck carrying a glass aquarium of coral." }
-    : { ...hay, alt: "A small white truck stacked high with hay bales." };
-
-const ORIGINAL = { ...moss, alt: "The same lot, with a truck lost in vines." };
+import { clipOf, STILLS, sampleFor } from "./clips";
+import { ShareButton } from "./ShareDialog";
 
 /** The sample file stands in for the result. No model runs. */
 export function DownloadLink({
@@ -157,6 +149,7 @@ export function ResultPane(props: Props) {
     }
     const portrait = isPortrait(run.draft.request);
     const edit = run.draft.request.model === "aleph2";
+    const original = clipOf(run.draft.request)?.still ?? STILLS.moss;
     const again = props.again ? (
       <Button
         className={BESIDE_RUN}
@@ -265,11 +258,15 @@ export function ResultPane(props: Props) {
     }
     if (task.status !== "SUCCEEDED") {
       const percent = Math.round(task.progress * 100);
-      const label = edit ? t("Editing your video") : t("Creating your image");
+      const label = edit
+        ? t("Editing your video")
+        : run.draft.request.model === "gen4_image"
+          ? t("Creating your image")
+          : t("Creating your video");
       return (
         <div className="grid gap-3">
           {edit ? (
-            <Still badge={t("Original")} image={ORIGINAL} />
+            <Still badge={t("Original")} image={original} />
           ) : (
             <div
               className={cn(frame(portrait), "rounded-xl bg-bg-secondary")}
@@ -307,7 +304,7 @@ export function ResultPane(props: Props) {
       <div className="grid items-start gap-(--space-gutter) lg:grid-cols-[minmax(0,1fr)_150px]">
         <div className="grid gap-3">
           <Still
-            image={edit && side === "original" ? ORIGINAL : image}
+            image={edit && side === "original" ? original : image}
             portrait={portrait}
           />
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -330,17 +327,17 @@ export function ResultPane(props: Props) {
                 ))}
               </fieldset>
             )}
-            <DownloadLink
-              className="max-md:hidden lg:hidden"
-              request={run.draft.request}
-            />
+            <div className="flex flex-wrap gap-2 max-md:hidden lg:hidden">
+              <DownloadLink request={run.draft.request} />
+              <ShareButton run={run} />
+            </div>
           </div>
         </div>
         {edit ? (
           <Next
             cost={credits(creditCost(run.draft))}
             heading={t("Try next")}
-            image={aquarium}
+            image={STILLS.aquarium}
             onClick={() => props.onSuggest(AQUARIUM_PROMPT)}
             title={t("Carry an aquarium")}
           />
@@ -349,7 +346,7 @@ export function ResultPane(props: Props) {
             cost={credits(creditCost(PRESETS[1].draft))}
             heading={t("Now edit a video")}
             href={`${to(ROUTES.playground)}?start=${PRESETS[1].id}`}
-            image={moss}
+            image={STILLS.moss}
             title={t("Aleph 2.0 on a sample clip")}
           />
         )}
@@ -396,10 +393,13 @@ export function ResultPane(props: Props) {
         </p>
         <div className="flex flex-none gap-2">
           {run && task?.status === "SUCCEEDED" && (
-            <DownloadLink
-              className="max-lg:hidden"
-              request={run.draft.request}
-            />
+            <>
+              <DownloadLink
+                className="max-lg:hidden"
+                request={run.draft.request}
+              />
+              <ShareButton className="max-lg:hidden" run={run} />
+            </>
           )}
           {viewCode}
         </div>

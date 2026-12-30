@@ -31,11 +31,14 @@ import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
 import { useEffect, useRef, useState } from "react";
 import { termsStep } from "../terms";
 import { CodePane } from "./CodePane";
+import { clipOf } from "./clips";
 import { useNow, useOnline } from "./hooks";
 import { DownloadLink, ResultPane } from "./ResultPane";
 import { Settings } from "./Settings";
+import { ShareButton } from "./ShareDialog";
 import { type SignUpStep, signUpSteps } from "./sign-up-steps";
 import { trialEnds } from "./trial";
+import { PANE_BAR as bar, ViewTabs } from "./ViewTabs";
 
 const VIEWS = [
   { id: "input", label: "Input" },
@@ -45,8 +48,8 @@ const VIEWS = [
 type View = (typeof VIEWS)[number]["id"];
 
 /** Changes the address without a new page, and tells the side navigation. */
-const show = (search: string) => {
-  history.replaceState(null, "", `${location.pathname}?${search}`);
+const show = (path: string, search: string) => {
+  history.replaceState(null, "", `${path}?${search}`);
   dispatchEvent(new PopStateEvent("popstate"));
 };
 
@@ -56,19 +59,37 @@ const runButton = () =>
     button.checkVisibility(),
   ) ?? null;
 
-export const Playground = localized(function Playground() {
+export const Playground = localized(function Playground({
+  start,
+}: {
+  /** The preset to open, on a model's own address. */
+  start?: string;
+}) {
   const state = useDemo();
   // The address and the saved draft are known only in the browser.
   return state ? (
-    <Workspace key="ready" search={location.search} state={state} />
+    <Workspace
+      key="ready"
+      search={location.search}
+      start={start}
+      state={state}
+    />
   ) : (
-    <Workspace search="" state={emptyState()} />
+    <Workspace search="" start={start} state={emptyState()} />
   );
 });
 
 type Step = SignUpStep | "terms" | "code";
 
-function Workspace({ state, search }: { state: DemoState; search: string }) {
+function Workspace({
+  state,
+  search,
+  start: startId,
+}: {
+  state: DemoState;
+  search: string;
+  start?: string;
+}) {
   const text = useText();
   const { t, to, credits, dollars, monthDay, trialCredits } = text;
   const [initial] = useState(() => {
@@ -78,7 +99,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
       PRESETS.find(({ id, draft }) =>
         run
           ? draft.request.model === run.draft.request.model
-          : id === params.get("start"),
+          : id === (params.get("start") ?? startId),
       ) ?? PRESETS[0];
     return {
       runId: run?.id,
@@ -109,7 +130,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
   const active = task !== null && !isFinished(task);
   if (open !== active) setOpen(active);
 
-  const draft = { request, clipSeconds: preset.draft.clipSeconds };
+  const draft = { request, clipSeconds: clipOf(request)?.seconds ?? null };
   const cost = creditCost(draft);
   const errors = validateDraft(draft, t);
   const funds = balance(state, now);
@@ -134,7 +155,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
     setRequest(state.drafts[id] ?? next.draft.request);
     setRunId(undefined);
     setChecked(false);
-    show(`start=${id}`);
+    show(to(ROUTES.playground), `start=${id}`);
   };
 
   const start = () => {
@@ -146,7 +167,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
     setOpen(true);
     setAsking(false);
     setView("result");
-    show(`run=${next.id}`);
+    show(to(ROUTES.playground), `run=${next.id}`);
   };
 
   const submit = () => {
@@ -324,26 +345,9 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
     }),
   };
 
-  const bar =
-    "sticky bottom-0 z-9 grid gap-3 [@media(height<480px)]:max-md:static border-t border-border-default bg-bg-primary p-(--space-panel-padding)";
-
   return (
     <div className="flex h-full flex-col max-md:min-h-[calc(100dvh-var(--header))] md:grid md:grid-cols-[minmax(270px,342px)_minmax(0,1fr)] xl:grid-rows-[minmax(0,1fr)_minmax(0,300px)]">
-      <fieldset className="sticky top-(--header) z-9 flex border-b border-border-default bg-bg-primary md:hidden">
-        <legend className="visually-hidden">{t("View")}</legend>
-        {VIEWS.map(({ id, label }) => (
-          <button
-            aria-pressed={view === id}
-            className="min-h-12 flex-1 cursor-pointer border-b-2 border-transparent text-text-secondary focus-visible:-outline-offset-2 aria-pressed:border-text-primary aria-pressed:font-medium aria-pressed:text-text-primary"
-            data-view={id}
-            key={id}
-            onClick={() => setView(id)}
-            type="button"
-          >
-            {t(label)}
-          </button>
-        ))}
-      </fieldset>
+      <ViewTabs onChange={setView} view={view} views={VIEWS} />
       <h1 className="visually-hidden">{t("Playground")}</h1>
       <p className="visually-hidden" role="status">
         {announcement()}
@@ -444,7 +448,12 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
                 >
                   {t("Use in your app")}
                 </Button>
-                {run && <DownloadLink request={run.draft.request} />}
+                {run && (
+                  <div className="grid grid-cols-2 gap-2">
+                    <DownloadLink request={run.draft.request} />
+                    <ShareButton run={run} />
+                  </div>
+                )}
               </>
             ) : (
               runControl

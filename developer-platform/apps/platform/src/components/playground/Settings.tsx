@@ -1,3 +1,4 @@
+import { ROUTES } from "@repo/shared/content/links";
 import { useText } from "@repo/shared/content/text";
 import { OptionSelect } from "@repo/shared/OptionSelect";
 import { PRESETS } from "@repo/shared/sim/presets";
@@ -8,9 +9,10 @@ import {
   type RequestErrors,
 } from "@repo/shared/sim/request";
 import type { Scenario } from "@repo/shared/sim/task";
+import { ButtonLink } from "@repo/shared/ui/button";
 import { Field, Input, Textarea } from "@repo/shared/ui/field";
 import { useId } from "react";
-import moss from "../../assets/moss.webp";
+import { clipOf } from "./clips";
 import { DetailSelect } from "./DetailSelect";
 
 const SIZES: {
@@ -21,6 +23,9 @@ const SIZES: {
   { value: "1280:720", label: "16:9, 720p", detail: "1280 × 720" },
   { value: "720:1280", label: "9:16, 720p", detail: "720 × 1280" },
 ];
+
+/** Gen-4.5 takes 2 to 10 seconds. */
+const LENGTHS = [2, 3, 4, 5, 6, 8, 10];
 
 const OUTCOMES: { value: Scenario; label: string }[] = [
   { value: "success", label: "Finishes" },
@@ -53,21 +58,23 @@ export function Settings({
   onScenario,
 }: Props) {
   const id = useId();
-  const { t } = useText();
+  const { t, to } = useText();
+  const clip = clipOf(request);
   const models = PRESETS.map(({ id, draft: { request } }) => ({
     value: id,
     label: MODELS[request.model].name,
-    ...(request.model === "aleph2"
+    ...(request.model === "gen4_image"
       ? {
-          detail: t("Edit video"),
-          itemDetail: t("{count} credits a second", {
-            count: String(MODELS.aleph2.creditsPerSecond),
-          }),
-        }
-      : {
           detail: t("Create image"),
           itemDetail: t("{count} credits an image", {
             count: String(MODELS.gen4_image.credits),
+          }),
+        }
+      : {
+          detail:
+            request.model === "aleph2" ? t("Edit video") : t("Create video"),
+          itemDetail: t("{count} credits a second", {
+            count: String(MODELS[request.model].creditsPerSecond),
           }),
         }),
   }));
@@ -85,7 +92,7 @@ export function Settings({
           value={preset}
         />
       </Field>
-      {request.model === "gen4_image" && (
+      {"ratio" in request && (
         <Field id={`${id}-size`} label={t("Size")}>
           <DetailSelect
             disabled={locked}
@@ -96,24 +103,52 @@ export function Settings({
           />
         </Field>
       )}
-      {request.model === "aleph2" && (
+      {"duration" in request && (
+        <Field id={`${id}-length`} label={t("Length")}>
+          <OptionSelect
+            disabled={locked}
+            id={`${id}-length`}
+            onChange={(length) =>
+              onChange({ ...request, duration: Number(length) })
+            }
+            options={LENGTHS.map((count) => ({
+              value: String(count),
+              label: t("{count} seconds", { count: String(count) }),
+            }))}
+            value={String(request.duration)}
+            variant="field"
+          />
+        </Field>
+      )}
+      {clip && (
         <div className="grid gap-1.5">
           <p className="font-medium">{t("Input video")}</p>
           <div className="flex items-center gap-3 rounded-xl bg-bg-secondary p-2">
             <img
               alt=""
               className="aspect-video w-24 flex-none rounded-md object-cover"
-              height={moss.height}
-              src={moss.src}
-              width={moss.width}
+              height={clip.still.height}
+              src={clip.still.src}
+              width={clip.still.width}
             />
             <div className="min-w-0">
-              <p className="wrap-anywhere">lot-take-2.mp4</p>
+              <p className="wrap-anywhere">{clip.file}</p>
               <p className="text-secondary text-text-secondary">
-                {t("Sample clip, 3 seconds")}
+                {t("Sample clip, {count} seconds", {
+                  count: String(clip.seconds),
+                })}
               </p>
             </div>
           </div>
+          {!locked && (
+            <ButtonLink
+              className="justify-self-start"
+              href={to(ROUTES.import)}
+              variant="secondary"
+            >
+              {t("Bring in from Runway")}
+            </ButtonLink>
+          )}
         </div>
       )}
       <Textarea

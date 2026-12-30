@@ -11,6 +11,7 @@ import {
   History,
   Image,
   Images,
+  type LucideIcon,
   Megaphone,
   Share2,
   Type,
@@ -18,15 +19,22 @@ import {
 } from "lucide-react";
 import { useSyncExternalStore } from "react";
 
-// Items without a preset belong to the full playground, so they are plain text.
-const GROUPS = [
+/** An item without an address or a preset belongs to the full playground, so it is plain text. */
+interface Item {
+  label: string;
+  Icon: LucideIcon;
+  href?: string;
+  start?: string;
+}
+
+const GROUPS: { label: string; items: Item[] }[] = [
   {
     label: "Playground",
     items: [
-      { label: "Create", Icon: WandSparkles },
-      { label: "Compare", Icon: Grid2x2 },
+      { label: "Create", Icon: WandSparkles, href: ROUTES.playground },
+      { label: "Compare", Icon: Grid2x2, href: ROUTES.compare },
       { label: "History", Icon: History },
-      { label: "Shared", Icon: Share2 },
+      { label: "Shared", Icon: Share2, href: ROUTES.shared },
     ],
   },
   {
@@ -35,12 +43,20 @@ const GROUPS = [
       { label: PRESETS[0].title, Icon: Image, start: PRESETS[0].id },
       { label: PRESETS[1].title, Icon: Clapperboard, start: PRESETS[1].id },
       { label: "Change over time", Icon: Clock },
-      { label: "Turn text into a shot", Icon: Type },
+      { label: PRESETS[2].title, Icon: Type, start: PRESETS[2].id },
       { label: "Animate a still", Icon: Images },
       { label: "Localize an ad", Icon: Megaphone },
     ],
   },
 ];
+
+/** Pages with their own item. The import page belongs to Create. */
+export type Section = "compare" | "shared" | "import";
+const SECTION_ROUTES: Record<Section, string> = {
+  compare: ROUTES.compare,
+  shared: ROUTES.shared,
+  import: ROUTES.playground,
+};
 
 const RECENT = 5;
 const icon = { "aria-hidden": true, size: 16, strokeWidth: 1.5 } as const;
@@ -50,17 +66,43 @@ const subscribe = (listener: () => void) => {
   return () => window.removeEventListener("popstate", listener);
 };
 
-export const PlaygroundNav = localized(function PlaygroundNav() {
+export const PlaygroundNav = localized(function PlaygroundNav({
+  section,
+}: {
+  section?: Section;
+}) {
   const { t, to } = useText();
-  const search = useSyncExternalStore(
+  const address = useSyncExternalStore(
     subscribe,
-    () => location.search,
+    () => location.pathname + location.search,
     () => "",
   );
+  const [pathname, search] = address.split("?");
   const params = new URLSearchParams(search);
   const run = params.get("run");
-  const start = params.get("start") ?? PRESETS[0].id;
+  const home = to(ROUTES.playground);
+  const model = pathname.startsWith(`${home}/`)
+    ? pathname.slice(home.length + 1)
+    : null;
+  // The first preset is what the bare address opens. Shared pages and gifts
+  // are nobody's starting point.
+  const start =
+    section || (pathname && pathname !== home && !model)
+      ? null
+      : (params.get("start") ??
+        PRESETS.find(({ draft }) => draft.request.model === model)?.id ??
+        PRESETS[0].id);
   const state = useDemo();
+  // The runs of a comparison have a page of their own.
+  const compared = new Set(Object.values(state?.comparison?.runs ?? {}));
+  const runs =
+    state?.runs.filter(
+      ({ id, draft }) =>
+        !compared.has(id) &&
+        PRESETS.some(
+          (item) => item.draft.request.model === draft.request.model,
+        ),
+    ) ?? [];
 
   return (
     <>
@@ -77,13 +119,25 @@ export const PlaygroundNav = localized(function PlaygroundNav() {
               );
               return (
                 <li key={label}>
-                  {"start" in item ? (
+                  {item.start ? (
                     <a
                       aria-current={
                         !run && item.start === start ? "page" : undefined
                       }
                       className="nav-item"
                       href={`${to(ROUTES.playground)}?start=${item.start}`}
+                    >
+                      {content}
+                    </a>
+                  ) : item.href ? (
+                    <a
+                      aria-current={
+                        section && SECTION_ROUTES[section] === item.href
+                          ? "page"
+                          : undefined
+                      }
+                      className="nav-item"
+                      href={to(item.href)}
                     >
                       {content}
                     </a>
@@ -96,11 +150,11 @@ export const PlaygroundNav = localized(function PlaygroundNav() {
           </ul>
         </div>
       ))}
-      {state?.account && state.runs.length > 0 && (
+      {state?.account && runs.length > 0 && (
         <div className="nav-group md:max-lg:[.sidebar_&]:hidden">
           <p className="nav-heading">{state.account.project}</p>
           <ul>
-            {state.runs.slice(0, RECENT).map(({ id, draft }) => (
+            {runs.slice(0, RECENT).map(({ id, draft }) => (
               <li key={id}>
                 <a
                   aria-current={id === run ? "page" : undefined}

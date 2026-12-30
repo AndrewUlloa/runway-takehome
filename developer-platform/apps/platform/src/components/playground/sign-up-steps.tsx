@@ -15,6 +15,8 @@ interface Options {
   text: Text;
   go: (step: SignUpStep) => void;
   onDone: () => void;
+  /** Replaces the words about a run, for the other pages. */
+  copy?: { title: string; description: string };
 }
 
 /** A short sign-up that keeps the draft on screen behind it. */
@@ -22,6 +24,7 @@ export function signUpSteps({
   text: { t },
   go,
   onDone,
+  copy,
 }: Options): Record<SignUpStep, () => DialogStep> {
   const finish = () => {
     updateDemo((state) => ({ ...state, account: { project: SAMPLE_PROJECT } }));
@@ -29,11 +32,13 @@ export function signUpSteps({
   };
   return {
     "sign-up": () => ({
-      title: t("Sign up to run this"),
-      description: t(
-        "Your prompt and settings are saved. New accounts get {count} trial credits, with no card needed.",
-        { count: String(TRIAL_CREDITS) },
-      ),
+      title: copy?.title ?? t("Sign up to run this"),
+      description:
+        copy?.description ??
+        t(
+          "Your prompt and settings are saved. New accounts get {count} trial credits, with no card needed.",
+          { count: String(TRIAL_CREDITS) },
+        ),
       actions: (
         <>
           <Button onClick={finish} size="lg" variant="secondary">
