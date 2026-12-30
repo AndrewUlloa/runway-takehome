@@ -301,18 +301,6 @@
     font-weight: var(--font-weight-medium);
   }
 
-  .post-todo {
-    color: var(--color-text-warning);
-  }
-
-  p.post-todo {
-    padding: var(--space-12) var(--space-16);
-    border-radius: var(--radius-xl);
-    background: var(--color-bg-warning-subtle);
-    font-size: var(--text-primary);
-    line-height: var(--text-primary--line-height);
-  }
-
   /* A picture fits between the header and the bottom of the window, along with
      its label and caption. In a very short window only the picture has to fit.
      Phones hide their toolbars while you scroll, and svh doesn't change when
@@ -406,8 +394,24 @@
     justify-content: space-between;
   }
 
+  /* A comparison fits with its labels, caption and notes, so nobody scrolls
+     between a number and its note. --notes is the room the notes need, and
+     --rest is everything else that isn't a picture. */
   .post-compare {
+    --notes: 260px;
+    --rest: 100px;
+    --least: 280px;
+    --fit: max(
+      calc(var(--free) - var(--rest) - var(--notes)),
+      min(var(--least), calc(var(--free) - var(--space-24)))
+    );
     --shot: calc(var(--fit) * 1961 / 1140);
+  }
+
+  @media (width >= 640px) {
+    .post-compare {
+      --notes: 114px;
+    }
   }
 
   .post-compare[data-device="tablet"] {
@@ -642,6 +646,39 @@
 
   .post-compare:not([data-device="phone"]) .post-sides {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* These two are stacked, so each gets half the room. A phone is too narrow to
+     shrink them further, and there the notes follow below. */
+  @media (width >= 640px) and (height >= 700px) {
+    .post-compare:not([data-device="phone"]) {
+      --rest: 164px;
+      --least: 360px;
+      --fit: calc(
+        max(var(--free) - var(--rest) - var(--notes), var(--least)) /
+        2
+      );
+    }
+  }
+
+  /* Beside the pictures, the notes leave them more height. */
+  @media (width >= 1024px) and (height >= 700px) {
+    .post-compare:not([data-device="phone"]) {
+      --notes: 0px;
+      grid-template-columns: min(var(--shot), 100% - 244px) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      column-gap: var(--space-24);
+    }
+
+    .post-compare:not([data-device="phone"]) .post-notes {
+      grid-area: 1 / 2 / span 2;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      margin-block-start: calc(
+        var(--text-primary--line-height) +
+        var(--space-8)
+      );
+    }
   }
 
   @media (width < 640px), (height < 500px) {
