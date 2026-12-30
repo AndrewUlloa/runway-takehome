@@ -1,12 +1,12 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 02:48 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 02:58 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
 ## How to read this
 
-- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `1274d3b`, live by 02:45 UTC. It has every docs page, the playground with sending gifts and sharing comparisons, and the whole console except key expiry, rotation and caps, changed terms, email settings, exports, the newest team overview, the Enterprise setup checklist and the ID check. All of those are merged and go out in the next publish. The demo thread checked 710 pages of `1274d3b` locally at four widths. "Test the live demo site" is testing it now. The last full live test was on `f6038e2`: 538 addresses with no dead links or failed files, and 546 of 547 pages fit at five widths. Not tested: Safari, Firefox, phones, tablets, screen readers and translation quality. The full list is in `review/live-site.md` in the project files.
+- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `1274d3b`, live by 02:45 UTC. It has every docs page, the playground with sending gifts and sharing comparisons, and the whole console except key expiry, rotation and caps, changed terms, email settings, exports, the newest team overview, the Enterprise setup checklist and the ID check. All of those are merged and go out in the next publish. The demo thread checked 710 pages of `1274d3b` locally at four widths. "Test the live demo site" opened all 731 addresses there with no dead links, and all 741 pages fit at five widths. Still open: nothing links to `/playground/gifts` until the next publish adds it to the account menu (PR 66), "Choose an example" on company login and the tab title of the invitation page are in English in the other languages, and Billing's tab title says "Add credits". Not tested: Safari, Firefox, phones, tablets, screen readers and translation quality. The full list is in `review/live-site.md` in the project files.
 - **Visual**, **Flow** and **Access.** are the three design reviews. A design is final when all three pass the same version. "Open" means a review is unfinished or waiting on a small fix. "Fail" means a finding has to be fixed first.
 - **Not drawn** means no screen has been submitted for review.
 
