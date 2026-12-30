@@ -101,14 +101,15 @@ The header, side nav, footer and the 12 px around the surface stay fixed, and so
 
 ## Navigation
 
-- **Header:** Docs, Models, API reference and Releases, then search, Playground, Get an API key and Ask AI. Signed-in people see Console instead of Get an API key. Log in is in the console, Help Center and the language menu are in the footer, and the old Help menu is on page 99.
-- **Header at 768:** translated tabs sit 12 px apart below 800, and Ask AI shows its icon only. In English it keeps its label.
+- **Header:** Docs, Models, API reference and Releases, then search, Playground, Get an API key, Ask AI and a globe button for the language. Signed-in people see Console instead of Get an API key. On phones and tablets the globe sits just before the menu button. Docs analytics is in English only, so its header has no globe and no Ask AI. Log in is in the console, Help Center is in the footer, and the old Help menu is on page 99.
+- **Header at 768:** from 768 to 839, translated headers show only the current tab, and Ask AI shows its icon only. The menu button opens the full list. In English all four tabs and the Ask AI label fit.
+- **Language menu:** the globe is 32 × 32 with an 18 px icon, and it is filled while the menu is open. The menu opens below it, with its right edge on the globe's right edge. It lists English, 日本語, 한국어, Français and Português (Brasil), with a check after the current one. Rows are 36 high, or 44 on touch.
 - **Breadcrumb on phones:** one line with 14 px arrows. A long last name ends in "…".
 - **Side nav:** six groups. Get started, Generate and Build start open on the pages drawn here. Nothing goes deeper than group, page, subpage.
 - **Edges of a scrolling list:** the side nav and long menus fade over up to 32 px where more of the list lies past the edge. Code panels do the same at their right edge, at every width. Other page content never fades. Forced colors turn the fade off. An item that takes focus scrolls clear of the fade: `scroll-padding-block: 40px` on the list.
 - **Group titles**, such as Run in production, are buttons that open and close the group.
 - **Rows with an arrow inside a group**, such as Model Routers: the whole row is one link to that section's first page. The arrow is a decoration, and the subpages show once you are in that section. It is never a second button.
-- **Footer:** one row, 60 high, with links at the start and language and theme at the end. On phones the links take one or two rows, depending on the language.
+- **Footer:** one row, 60 high, with links at the start and the theme switch at the end. The switch is a 102 × 38 pill with sun, moon and device buttons, 11 px from the window edge. The built footer is 70 high, 10 more than the drawing. On phones the switch is in the menu instead, and the links take one or two rows, depending on the language.
 
 ### Phone and tablet menu
 
@@ -167,7 +168,7 @@ The video on the Quickstart and in guides never plays by itself. It has eight st
 
 ## Ask AI
 
-The button is last in the header, 8 px after Get an API key. On phones, and in translated headers at 768, it shows its icon only, before the menu button.
+The button comes 8 px after Get an API key, and the globe follows it. On phones, and in translated headers at 768, it shows its icon only, before the globe and the menu button.
 
 | Window | How it opens | Size |
 | --- | --- | --- |
@@ -231,7 +232,7 @@ English, Japanese (`/ja`), Korean (`/ko`), French (`/fr`) and Brazilian Portugue
 - A currency sign and its number stay on one line.
 - A page without a translation shows English with a notice. A translation older than the English page shows a notice with a link to the English page.
 
-**First release:** the language menu arrives with translated pages in release R3. Until then, a production build leaves it out of the header, the phone menu and the footer. The drawings show the finished site, and so does the demo, which already has the translations.
+**First release:** the language menu arrives with translated pages in release R3. Until then, a production build leaves the globe out of the header. The drawings show the finished site, and so does the demo, which already has the translations.
 
 ## Text
 
