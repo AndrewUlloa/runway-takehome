@@ -326,7 +326,7 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | ID | Subject | Sent when | Sent to | Matching screen | Type | Status | Release |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | USE-2 | Production web is slower than usual | A performance alert someone set up is crossed | Members who turned the alert on | Performance, this key and hour | Optional | Proposed | R2 |
-| USE-4 | Northlight last week: 9,420 credits used | Mondays, if the organization had traffic | Members who turned it on | Usage, last 7 days | Optional | Proposed | R3 |
+| USE-4 | Northlight last week: 15,260 credits used | Mondays, if the organization had traffic | Members who turned it on | Usage, last 7 days | Optional | Proposed | R3 |
 | USE-5 | Your usage export is ready | A large export finishes | The person who asked for it | Exports, login required | Required | Proposed | R3 |
 | INT-1 | We paused a failing webhook | Deliveries fail for 24 hours and the endpoint is paused | Owner, Admins, and the webhook’s creator | Webhook, paused | Required | Proposed | R2 |
 | INT-2a | A model you use retires on March 31 | A model used in the last 90 days gets a retirement date. Repeats at 30 days | Owner, Admins, and creators of keys that use it | Migration guide | Required | Partial | R2 |
