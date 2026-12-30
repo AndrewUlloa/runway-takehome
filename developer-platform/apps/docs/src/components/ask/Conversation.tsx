@@ -89,7 +89,6 @@ function Suggestions({
         <li key={question}>
           <Button
             blocked={busy}
-            className="font-medium"
             onClick={() => ask(question)}
             size="wrap"
             variant="attached"
