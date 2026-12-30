@@ -71,6 +71,16 @@ const entry = (path: string) => {
   return `- ${link(page.title, `${path}.md`)}: ${page.summary}`;
 };
 
+const NAMED: readonly string[] = Object.values(ROUTES);
+const more = () => {
+  const pages = PAGES.filter(
+    ({ lang, path }) => lang === "en" && !NAMED.includes(path),
+  );
+  return pages.length === 0
+    ? ""
+    : `## More pages\n\n${pages.map(({ path }) => entry(path)).join("\n")}\n\n`;
+};
+
 export const llms = () => `# Runway Dev concept
 
 > How to make a first call to the Runway API. ${SOURCE} The accounts, keys, credits and results on this site are simulated.
@@ -95,7 +105,7 @@ ${entry(ROUTES.signUp)}
 ${entry(ROUTES.credits)}
 ${entry(ROUTES.keys)}
 
-## Reference
+${more()}## Reference
 
 - ${link("OpenAPI", "/openapi.json")}: the two operations the quickstart uses
 - ${link("Agent skill", "/.well-known/agent-skills/make-a-first-video/SKILL.md")}: steps for a coding agent to make a first video

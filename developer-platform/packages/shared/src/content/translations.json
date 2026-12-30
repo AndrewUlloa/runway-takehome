@@ -1365,6 +1365,12 @@
       "ko": "키에 대한 책임은 본인에게 있습니다.",
       "fr": "Vous êtes responsable de vos clés.",
       "pt-br": "Você é responsável pelas suas chaves."
+    },
+    "Try again": {
+      "ja": "もう一度試す",
+      "ko": "다시 시도",
+      "fr": "Réessayer",
+      "pt-br": "Tentar de novo"
     }
   },
   "nav": {
@@ -2256,12 +2262,6 @@
       "fr": "Pour éviter toute interruption, passez d’abord votre application à une nouvelle clé.",
       "pt-br": "Para evitar interrupções, mude antes seu app para uma chave nova."
     },
-    "Try again": {
-      "ja": "もう一度試す",
-      "ko": "다시 시도",
-      "fr": "Réessayer",
-      "pt-br": "Tentar de novo"
-    },
     "Unused": {
       "ja": "未使用",
       "ko": "미사용",
@@ -2965,6 +2965,236 @@
       "ko": "이번 실행 후 남는 크레딧: {credits}",
       "fr": "Il restera {credits} après cette génération.",
       "pt-br": "Depois desta execução, seu saldo será de {credits}."
+    }
+  },
+  "ask": {
+    "Ask AI": {
+      "ja": "AIに質問",
+      "ko": "AI에게 질문",
+      "fr": "Demander à l’IA",
+      "pt-br": "Perguntar à IA"
+    },
+    "Ask about this page": {
+      "ja": "このページについて質問",
+      "ko": "이 페이지에 대해 질문하기",
+      "fr": "Poser une question sur cette page",
+      "pt-br": "Perguntar sobre esta página"
+    },
+    "New conversation": {
+      "ja": "新しい会話",
+      "ko": "새 대화",
+      "fr": "Nouvelle conversation",
+      "pt-br": "Nova conversa"
+    },
+    "Make narrower": {
+      "ja": "幅を狭くする",
+      "ko": "좁게 보기",
+      "fr": "Réduire la largeur",
+      "pt-br": "Estreitar"
+    },
+    "Make wider": {
+      "ja": "幅を広げる",
+      "ko": "넓게 보기",
+      "fr": "Élargir",
+      "pt-br": "Alargar"
+    },
+    "Stop": {
+      "ja": "停止",
+      "ko": "중지",
+      "fr": "Arrêter",
+      "pt-br": "Parar"
+    },
+    "Send": {
+      "ja": "送信",
+      "ko": "보내기",
+      "fr": "Envoyer",
+      "pt-br": "Enviar"
+    },
+    "Your question": {
+      "ja": "質問",
+      "ko": "질문",
+      "fr": "Votre question",
+      "pt-br": "Sua pergunta"
+    },
+    "Ask about the Quickstart": {
+      "ja": "クイックスタートについて質問",
+      "ko": "빠른 시작에 대해 질문하기",
+      "fr": "Une question sur le guide de démarrage ?",
+      "pt-br": "Pergunte sobre o guia rápido"
+    },
+    "Enter to send, Shift+Enter for a new line": {
+      "ja": "Enterで送信、Shift+Enterで改行",
+      "ko": "Enter로 보내기, Shift+Enter로 줄 바꿈",
+      "fr": "Entrée pour envoyer, Maj+Entrée pour aller à la ligne",
+      "pt-br": "Enter para enviar, Shift+Enter para nova linha"
+    },
+    "Looking in the Quickstart": {
+      "ja": "クイックスタートを確認しています",
+      "ko": "빠른 시작에서 찾는 중",
+      "fr": "Recherche dans le guide de démarrage",
+      "pt-br": "Procurando no guia rápido"
+    },
+    "The answer didn't load. Check your connection, then try again.": {
+      "ja": "回答を読み込めませんでした。接続を確認してから、もう一度お試しください。",
+      "ko": "답변을 불러오지 못했습니다. 연결을 확인한 후 다시 시도하세요.",
+      "fr": "La réponse ne s’est pas chargée. Vérifiez votre connexion, puis réessayez.",
+      "pt-br": "A resposta não carregou. Verifique sua conexão e tente de novo."
+    },
+    "I don't have an answer for that. I can only answer from the Quickstart, so try different words or one of these.": {
+      "ja": "その質問への回答はありません。答えられるのはクイックスタートの内容だけです。別の言葉で試すか、次の質問から選んでください。",
+      "ko": "그 질문에 대한 답변이 없습니다. 빠른 시작에 있는 내용만 답할 수 있으니, 다른 표현을 쓰거나 아래 질문 중에서 골라 보세요.",
+      "fr": "Je n’ai pas de réponse à cette question. Je ne réponds qu’à partir du guide de démarrage : essayez d’autres mots ou l’une de ces questions.",
+      "pt-br": "Não tenho resposta para isso. Só respondo com base no guia rápido, então tente outras palavras ou uma destas perguntas."
+    },
+    "Questions with an answer": {
+      "ja": "回答できる質問",
+      "ko": "답변이 있는 질문",
+      "fr": "Questions avec une réponse",
+      "pt-br": "Perguntas com resposta"
+    },
+    "You stopped this answer.": {
+      "ja": "この回答を停止しました。",
+      "ko": "이 답변을 중지했습니다.",
+      "fr": "Vous avez arrêté cette réponse.",
+      "pt-br": "Você parou esta resposta."
+    },
+    "From the Quickstart": {
+      "ja": "クイックスタートの該当箇所",
+      "ko": "빠른 시작의 관련 섹션",
+      "fr": "Dans le guide de démarrage",
+      "pt-br": "No guia rápido"
+    },
+    "Copy answer": {
+      "ja": "回答をコピー",
+      "ko": "답변 복사",
+      "fr": "Copier la réponse",
+      "pt-br": "Copiar resposta"
+    },
+    "Conversation": {
+      "ja": "会話",
+      "ko": "대화",
+      "fr": "Conversation",
+      "pt-br": "Conversa"
+    },
+    "It has prepared answers about setup, keys, cost, sending a prompt and errors, each with a link to its section.": {
+      "ja": "準備、キー、料金、プロンプトの送信、エラーについて、あらかじめ用意した回答があります。どの回答にも該当箇所へのリンクが付いています。",
+      "ko": "설정, 키, 비용, 프롬프트 보내기, 오류에 대해 미리 준비한 답변이 있으며, 답변마다 해당 섹션 링크가 있습니다.",
+      "fr": "Des réponses préparées couvrent la configuration, les clés, le coût, l’envoi d’un prompt et les erreurs, chacune avec un lien vers sa section.",
+      "pt-br": "Há respostas prontas sobre configuração, chaves, custo, envio de prompts e erros, cada uma com um link para a seção."
+    },
+    "Questions to start with": {
+      "ja": "最初の質問の例",
+      "ko": "먼저 해볼 만한 질문",
+      "fr": "Questions pour commencer",
+      "pt-br": "Perguntas para começar"
+    },
+    "You asked:": {
+      "ja": "あなたの質問：",
+      "ko": "내 질문:",
+      "fr": "Vous avez demandé :",
+      "pt-br": "Você perguntou:"
+    },
+    "Jump to latest": {
+      "ja": "最新へ移動",
+      "ko": "최신 내용으로 이동",
+      "fr": "Aller au plus récent",
+      "pt-br": "Ir para o mais recente"
+    },
+    "Copy terminal code": {
+      "ja": "ターミナルのコードをコピー",
+      "ko": "터미널 코드 복사",
+      "fr": "Copier le code du terminal",
+      "pt-br": "Copiar código do terminal"
+    },
+    "What do I need before I start?": {
+      "ja": "始める前に何が必要ですか？",
+      "ko": "시작하기 전에 무엇이 필요한가요?",
+      "fr": "De quoi ai-je besoin avant de commencer ?",
+      "pt-br": "Do que preciso antes de começar?"
+    },
+    "How much does one clip cost?": {
+      "ja": "クリップ1本の料金はいくらですか？",
+      "ko": "클립 하나의 비용은 얼마인가요?",
+      "fr": "Combien coûte un clip ?",
+      "pt-br": "Quanto custa um clipe?"
+    },
+    "How do I send a prompt?": {
+      "ja": "プロンプトはどうやって送りますか？",
+      "ko": "프롬프트는 어떻게 보내나요?",
+      "fr": "Comment envoyer un prompt ?",
+      "pt-br": "Como envio um prompt?"
+    },
+    "Why do I get a 401 error?": {
+      "ja": "401エラーが出るのはなぜですか？",
+      "ko": "왜 401 오류가 발생하나요?",
+      "fr": "Pourquoi est-ce que j’obtiens une erreur 401 ?",
+      "pt-br": "Por que recebo um erro 401?"
+    },
+    "How do I get an API key?": {
+      "ja": "APIキーはどうやって取得しますか？",
+      "ko": "API 키는 어떻게 받나요?",
+      "fr": "Comment obtenir une clé API ?",
+      "pt-br": "Como consigo uma chave de API?"
+    },
+    "Where should I keep my key?": {
+      "ja": "キーはどこに保存すればよいですか？",
+      "ko": "키는 어디에 보관해야 하나요?",
+      "fr": "Où dois-je conserver ma clé ?",
+      "pt-br": "Onde devo guardar minha chave?"
+    },
+    "How do I install the SDK?": {
+      "ja": "SDKはどうやってインストールしますか？",
+      "ko": "SDK는 어떻게 설치하나요?",
+      "fr": "Comment installer le SDK ?",
+      "pt-br": "Como instalo o SDK?"
+    },
+    "What lengths and sizes can I use?": {
+      "ja": "どの長さとサイズを使えますか？",
+      "ko": "어떤 길이와 크기를 사용할 수 있나요?",
+      "fr": "Quelles durées et quels formats puis-je utiliser ?",
+      "pt-br": "Quais durações e tamanhos posso usar?"
+    },
+    "How do I know when my clip is ready?": {
+      "ja": "クリップの完成はどうすればわかりますか？",
+      "ko": "클립이 준비되었는지 어떻게 알 수 있나요?",
+      "fr": "Comment savoir quand mon clip est prêt ?",
+      "pt-br": "Como sei quando meu clipe está pronto?"
+    },
+    "How do I download the clip?": {
+      "ja": "クリップはどうやってダウンロードしますか？",
+      "ko": "클립은 어떻게 다운로드하나요?",
+      "fr": "Comment télécharger le clip ?",
+      "pt-br": "Como baixo o clipe?"
+    },
+    "What if I don't have enough credits?": {
+      "ja": "クレジットが足りないときはどうすればよいですか？",
+      "ko": "크레딧이 부족하면 어떻게 하나요?",
+      "fr": "Que faire si je n’ai pas assez de crédits ?",
+      "pt-br": "E se eu não tiver créditos suficientes?"
+    },
+    "Why is my task throttled?": {
+      "ja": "タスクが待機しているのはなぜですか？",
+      "ko": "왜 작업이 대기 중인가요?",
+      "fr": "Pourquoi ma tâche est-elle en attente ?",
+      "pt-br": "Por que minha tarefa está em espera?"
+    },
+    "Why did my task fail?": {
+      "ja": "タスクが失敗したのはなぜですか？",
+      "ko": "왜 작업이 실패했나요?",
+      "fr": "Pourquoi ma tâche a-t-elle échoué ?",
+      "pt-br": "Por que minha tarefa falhou?"
+    },
+    "Can I try it without a key?": {
+      "ja": "キーなしで試せますか？",
+      "ko": "키 없이 사용해 볼 수 있나요?",
+      "fr": "Puis-je essayer sans clé ?",
+      "pt-br": "Posso testar sem uma chave?"
+    },
+    "Which endpoint and API version should I use?": {
+      "ja": "どのエンドポイントとAPIバージョンを使えばよいですか？",
+      "ko": "어떤 엔드포인트와 API 버전을 사용해야 하나요?",
+      "fr": "Quel point de terminaison et quelle version de l’API utiliser ?",
+      "pt-br": "Qual endpoint e versão da API devo usar?"
     }
   }
 }

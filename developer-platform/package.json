@@ -17,9 +17,6 @@
     "sync:tokens": "node scripts/sync-tokens.mjs",
     "verify": "pnpm lint && pnpm check-types && pnpm test && pnpm build"
   },
-  "dependencies": {
-    "@vercel/functions": "4.0.8"
-  },
   "devDependencies": {
     "@biomejs/biome": "2.5.15",
     "@types/node": "catalog:",

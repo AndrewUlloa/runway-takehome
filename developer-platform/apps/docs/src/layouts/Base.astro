@@ -5,6 +5,7 @@ import { type Lang, LOCALES } from "@repo/shared/content/locales";
 import { THEME_SCRIPT } from "@repo/shared/content/theme-script";
 import { translator } from "@repo/shared/content/translate";
 import { Head } from "@repo/shared/Head";
+import { ANDROID_VIEWPORT } from "@repo/shared/lib/keyboard";
 import { findPage } from "../content/pages";
 
 interface Props {
@@ -22,11 +23,17 @@ const { title, description, lang = "en" } = Astro.props;
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script is:inline set:html={ANDROID_VIEWPORT} />
     <Head page={findPage(Astro.url.pathname)} title={title} description={description} />
     <script is:inline set:html={THEME_SCRIPT} />
   </head>
   <body>
     <a class="skip-link" href="#main">{translator(lang)("Skip to content")}</a>
     <slot />
+    <script>
+      import { watchKeyboard } from "@repo/shared/lib/keyboard";
+
+      watchKeyboard();
+    </script>
   </body>
 </html>

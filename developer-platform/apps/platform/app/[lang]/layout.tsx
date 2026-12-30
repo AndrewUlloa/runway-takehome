@@ -3,6 +3,8 @@ import "../globals.css";
 import { LANGS, LOCALES } from "@repo/shared/content/locales";
 import { THEME_SCRIPT } from "@repo/shared/content/theme-script";
 import { translator } from "@repo/shared/content/translate";
+import { ANDROID_VIEWPORT } from "@repo/shared/lib/keyboard";
+import { KeyboardBehavior } from "../../src/components/KeyboardBehavior";
 import { langOf } from "../../src/lang";
 
 /** English has no language in its address. next.config.ts sends it here. */
@@ -25,7 +27,7 @@ export default async function RootLayout({
       <head>
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed text of our own
-          dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }}
+          dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + ANDROID_VIEWPORT }}
         />
       </head>
       <body>
@@ -33,6 +35,7 @@ export default async function RootLayout({
           {translator(lang)("Skip to content")}
         </a>
         {children}
+        <KeyboardBehavior />
       </body>
     </html>
   );

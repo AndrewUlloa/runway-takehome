@@ -1,0 +1,83 @@
+---
+// The page around a blog post. It has the docs header, without the sidebar and
+// the rounded panel.
+
+import { ROUTES } from "@repo/shared/content/links";
+import { HIDDEN } from "@repo/shared/content/site";
+import { Lockup } from "@repo/shared/Lockup";
+import { cn } from "@repo/shared/lib/utils";
+import { MenuLinks } from "@repo/shared/MenuLinks";
+import { ThemeSelect } from "@repo/shared/ThemeSelect";
+import { ThemeSwitch } from "@repo/shared/ThemeSwitch";
+import { buttonVariants } from "@repo/shared/ui/button-variants";
+import { ArrowUpRight } from "lucide-react";
+import Base from "./Base.astro";
+import "../styles/blog.css";
+
+interface Props {
+  title: string;
+  description: string;
+  /** Keeps the post out of search engines, even once the docs are public. */
+  draft?: boolean;
+}
+
+const { title, description, draft } = Astro.props;
+const SITE_NAV = ["Models", "API reference", "Releases"];
+---
+
+<Base title={title} description={description}>
+  <Fragment slot="head">
+    {draft && !HIDDEN && <meta name="robots" content="noindex, nofollow">}
+  </Fragment>
+  <div class="shell post-shell" data-plain>
+    <header class="site-header">
+      <a class="brand" href={ROUTES.quickstart} aria-label="Runway Dev docs">
+        <Lockup />
+      </a>
+      <nav class="site-nav" aria-label="Site">
+        <a href={ROUTES.quickstart}>Docs</a>
+        {SITE_NAV.map((label) => <span>{label}</span>)}
+      </nav>
+      <div class="site-actions">
+        <a class={buttonVariants()} data-slot="button" href={ROUTES.playground}>
+          Playground
+          <ArrowUpRight aria-hidden size={16} strokeWidth={1.5} />
+        </a>
+        <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={ROUTES.keys}>Get an API key</a>
+      </div>
+      <button
+        class={cn(buttonVariants({ size: "icon" }), "menu-button lg:hidden")}
+        data-slot="button"
+        type="button"
+        popovertarget="menu"
+        aria-label="Open the menu"
+        data-open="Open the menu"
+        data-close="Close the menu"
+        aria-expanded="false"
+        aria-controls="menu"
+      >
+        <span class="menu-glyph" aria-hidden="true"><span></span><span></span></span>
+      </button>
+    </header>
+
+    <main id="main" tabindex="-1"><slot /></main>
+
+    <footer class="site-footer">
+      <span class="footer-theme"><ThemeSelect client:load /></span>
+    </footer>
+
+    <div class="menu-panel" id="menu" popover="auto" role="dialog" aria-label="Menu" tabindex="-1">
+      <nav class="menu-list" aria-label="Site"><MenuLinks lang="en" /></nav>
+      <div class="menu-foot">
+        <ThemeSwitch client:load />
+        <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={ROUTES.keys}>Get an API key</a>
+      </div>
+    </div>
+  </div>
+</Base>
+
+<script>
+  import { startShell } from "@repo/shared/lib/shell-behavior";
+
+  startShell();
+</script>
