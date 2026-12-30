@@ -25,12 +25,14 @@ function BlockView({ block, language }: { block: Block; language: Language }) {
     const name = LANGUAGES.find(({ id }) => id === language)?.label;
     const varies = typeof block.code !== "string";
     return (
-      <CodeBlock
-        code={inLanguage(block.code, language)}
-        copyLabel={`Copy ${varies ? name : "terminal"} code`}
-        language={varies ? language : "cli"}
-        title={varies ? name : block.title}
-      />
+      <div ref={(box) => watchFade(box?.querySelector("section") ?? null, "x")}>
+        <CodeBlock
+          code={inLanguage(block.code, language)}
+          copyLabel={`Copy ${varies ? name : "terminal"} code`}
+          language={varies ? language : "cli"}
+          title={varies ? name : block.title}
+        />
+      </div>
     );
   }
   return (
