@@ -10,7 +10,7 @@ import conceptArt from "../../assets/blog/quickstart.jpg";
 import { resolve } from "../../content/pages";
 import Docs from "../../layouts/Docs.astro";
 import { artOf } from "../../releases/art";
-import { POSTS, postPath } from "../../releases/posts";
+import { namesOf, POSTS, postPath } from "../../releases/posts";
 import Browse from "./Browse.astro";
 import Empty from "./Empty.astro";
 import { Subscribe } from "./Subscribe";
@@ -41,7 +41,7 @@ const showConcept = lang === "en";
           </div>
         </li>
       )}
-      {POSTS.map(({ slug, title, summary, date, category }, index) => (
+      {POSTS.map((post) => ({ ...post, ...namesOf(post, lang) })).map(({ slug, title, summary, date, category }, index) => (
         <li class="release-card" data-category={category}>
           <Image
             src={artOf(slug)}
@@ -52,8 +52,8 @@ const showConcept = lang === "en";
           />
           <div>
             <p class="release-meta">{t(category)} · <time datetime={date}>{longDate(date, lang)}</time></p>
-            <h2><a href={resolve(postPath(slug), lang)}>{keepHyphens(t(title))}</a></h2>
-            <p>{t(summary)}</p>
+            <h2><a href={resolve(postPath(slug), lang)}>{keepHyphens(title)}</a></h2>
+            <p class="lead">{summary}</p>
           </div>
         </li>
       ))}

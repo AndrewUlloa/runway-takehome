@@ -268,6 +268,44 @@
   display: none;
 }
 
+/* Runway's own text. */
+.day-changes li {
+  scroll-margin-block-start: var(--space-24);
+}
+
+.day .entry {
+  margin-block-start: var(--space-4);
+  font-size: var(--text-primary);
+  line-height: var(--text-primary--line-height);
+}
+
+.entry p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.entry p + p {
+  margin-block-start: var(--space-12);
+}
+
+.release-post > .entry {
+  margin-block-start: var(--space-32);
+}
+
+.article .text-source {
+  margin-block-start: var(--space-16);
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+}
+
+.release-card .lead {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
 .unbroken {
   white-space: nowrap;
 }

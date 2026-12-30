@@ -7,8 +7,9 @@ import type { Page } from "@repo/shared/content/page";
 import { longDate, navLabel, translator } from "@repo/shared/content/translate";
 import { textIn } from "../api/text";
 import { PAGES } from "../content/pages";
-import { CHANGES } from "../releases/changes";
+import { CHANGES, wordsOfChange } from "../releases/changes";
 import { POSTS, postPath } from "../releases/posts";
+import { plain as wordsIn } from "../releases/runway";
 import { type Entry, type Group, wordsOf } from "./match";
 
 const groupOf = ({ path, type }: Page): Group => {
@@ -85,16 +86,17 @@ export function entriesFor(lang: Lang): Entry[] {
     const item = flatNav().find(({ path }) => path === versions[0].path);
     return item ? navLabel(item.label, lang) : title;
   };
-  const changes = CHANGES.filter(({ post }) => !post).map(
-    ({ date, title, text, model }): Entry => ({
-      path: `${localPath(ROUTES.changelog, lang)}#${date}`,
-      title: t(title),
-      text: longDate(date, lang),
+  const changes = CHANGES.filter(({ post }) => !post).map((change): Entry => {
+    const { title, text } = wordsOfChange(change, lang);
+    return {
+      path: `${localPath(ROUTES.changelog, lang)}#${change.runway.id}`,
+      title,
+      text: longDate(change.date, lang),
       group: "Releases",
-      names: model ?? "",
-      words: unique(wordsOf(t(text))),
-    }),
-  );
+      names: change.model ?? "",
+      words: unique(wordsOf(wordsIn(text))),
+    };
+  });
   // A code can be on several pages. The first one keeps it.
   const codes = new Map<string, Entry>();
   for (const code of pages.flatMap(codesOf))

@@ -13,10 +13,13 @@ import { artOf } from "../../releases/art";
 import {
   CHANGELOG_LINK,
   minutesToRead,
+  namesOf,
   type Post,
   postPath,
-  SECTIONS,
+  runwayOf,
+  sectionsOf,
 } from "../../releases/posts";
+import { htmlOf, RUNWAY_CHANGELOG } from "../../releases/runway";
 import { CopyPage } from "../docs/CopyPage";
 import PageFoot from "../docs/PageFoot.astro";
 import Rich from "../docs/Rich.astro";
@@ -45,7 +48,10 @@ const minutes = t("{count} minute read", {
 const date = longDate(post.date, lang);
 const icon = { size: 16, strokeWidth: 1.5, "aria-hidden": true } as const;
 const TodoIcon = post.todo.tone === "success" ? CircleCheck : Info;
-const sections = SECTIONS.map(({ id, label }) => ({ id, label: t(label) }));
+const sections = sectionsOf(post, lang);
+const { title, summary } = namesOf(post, lang);
+/** English shows what Runway wrote. */
+const runway = lang === "en" ? runwayOf(post) : undefined;
 const [changed, limits, affects, todo] = sections;
 const COPY = {
   Request: "Copy request",
@@ -65,8 +71,8 @@ const COPY = {
           </li>
         </ol>
       </nav>
-      <h1>{keepHyphens(t(post.title))}</h1>
-      <p class="summary">{keepHyphens(t(post.summary))}</p>
+      <h1>{keepHyphens(title)}</h1>
+      {!runway && <p class="summary">{keepHyphens(summary)}</p>}
       <div class="inline-actions">
         <CopyPage client:load href={href} markdown={markdown} words={words} />
         <p class="updated"><time datetime={post.date}>{date}</time> · {minutes}</p>
@@ -93,6 +99,20 @@ const COPY = {
         fetchpriority="high"
       />
 
+      {runway && <>
+        <div class="entry" set:html={htmlOf(runway.body)} />
+        {(post.examples ?? []).map(({ id, title, text, source, sample }) => (
+          <section>
+            <h2 id={id}>{title}</h2>
+            <div class="entry" set:html={htmlOf(text)} />
+            <CodeBlock client:load code={sample.code} copyLabel={COPY[sample.title]} language={sample.language} title={sample.title} />
+            <p class="text-source">Example from <a href={source}>Runway’s docs</a>.</p>
+          </section>
+        ))}
+        <p class="text-source">Text from <a href={`${RUNWAY_CHANGELOG}#${runway.id}`}>Runway’s changelog</a>.</p>
+      </>}
+
+      {!runway && <>
       <section>
         <h2 id={changed.id}>{changed.label}</h2>
         {post.changed.map((text) => <p><Rich text={t(text)} /></p>)}
@@ -133,11 +153,13 @@ const COPY = {
         </div>
       </section>
 
+      </>}
+
       <PageFoot
         lang={lang}
         related={[CHANGELOG_LINK, ...post.related].map(({ label, path, text }) => ({ label: t(label), path, reason: t(text) }))}
-        previous={older && { label: keepHyphens(t(older.title)), path: postPath(older.slug) }}
-        next={newer && { label: keepHyphens(t(newer.title)), path: postPath(newer.slug) }}
+        previous={older && { label: keepHyphens(namesOf(older, lang).title), path: postPath(older.slug) }}
+        next={newer && { label: keepHyphens(namesOf(newer, lang).title), path: postPath(newer.slug) }}
       />
     </article>
     <Aside lang={lang} headings={sections} href={href} markdown={markdown}>
