@@ -1,48 +1,128 @@
 ---
-outdated: true
-title: 도구 모범 사례
-summary: 캐릭터가 항상 이해할 수 있는 이름, 설명, 값을 쓰세요.
+title: 모범 사례
+summary: 안정적인 도구 호출을 위한 효과적인 설명 작성법, 매개변수 스키마, 프롬프트 팁.
 type: guide
 updated: 2026-12-30
 related:
-  - /characters/tools/reference: 모든 한도
-  - /characters/tools: 도구 종류 고르기
+  - /characters/tools/client-tools: UI를 구동하는, 결과를 기다리지 않는 도구 — 모달, 탐색, 페이지 액션.
+  - /characters/tools/server-tools: 서버에서 실행되고 결과가 대화에 다시 반영되는 도구.
 ---
 
-## 언제 쓰는지 적기 {#say-when-to-use-it}
+안정적인 도구 정의를 작성하고, 한도를 지키고, 문제가 생겼을 때 디버깅하는 팁.
 
-캐릭터는 설명에 적힌 것만 압니다. 동작뿐 아니라 쓰는 순간도 적으세요.
+## 효과적인 설명 작성하기 {#writing-effective-descriptions}
 
-| 이렇게 쓰지 말고 | 이렇게 쓰세요 |
-| --- | --- |
-| 주문 정보를 가져옴 | 배송이나 추적에 관해 물으면 주문을 조회합니다. 상태와 도착일을 반환합니다. |
-| ID | 상대가 말하는 주문 ID. 예: ORD-12345 |
+모델은 도구와 매개변수의 `description` 필드를 보고 도구를 **언제** 호출하고 **어떤 인수**를 전달할지 결정합니다. 설명이 모호하면 호출이 누락되거나 잘못될 수 있습니다.
 
-## 성격도 활용하기 {#use-the-personality-too}
+```ts 도구를 사용할 때를 구체적으로 지정하기:
+// ✅ Good — the model knows exactly when to call this
+{
+  name: 'check_order_status',
+  description: 'Look up a customer order by ID when the user asks about delivery, tracking, or order updates. Returns the current status and estimated arrival date.',
+}
 
-도구가 여러 개라면 함께 쓰는 방법을 캐릭터에게 알려 주세요. 예를 들어 답하기 전에 주문을 조회하고, 먼저 주문 ID를 다시 읽어 확인하라고 적습니다.
+// ❌ Bad — too vague for reliable invocation
+{
+  name: 'check_order_status',
+  description: 'Checks orders',
+}
+```
 
-## 각 값 설명하기 {#describe-each-value}
+```ts 매개변수 형식을 구체적으로 지정하기:
+// ✅ Good — tells the model what to extract from conversation
+{
+  type: 'string',
+  name: 'order_id',
+  description: 'The order ID mentioned by the user, typically in the format ORD-12345',
+}
 
-| | |
-| --- | --- |
-| `string` | `"ORD-12345"` 같은 글. 정해진 값만 허용하려면 `enum`을 추가하세요. |
-| `integer` | `42` 같은 정수 |
-| `number` | `3.14` 같은 모든 숫자 |
-| `boolean` | `true` 또는 `false` |
-| `array` | 목록. 어떤 항목이 들어가는지 적으세요. |
-| `object` | 이름이 있는 값의 묶음. 각 값을 같은 방식으로 설명합니다 |
+// ❌ Bad — leaves the model guessing
+{
+  type: 'string',
+  name: 'id',
+  description: 'The ID',
+}
+```
 
-각 값에는 `type`, `name`, `description`이 필요합니다. `required`를 `false`로 설정하지 않으면 필수입니다.
+### 성격으로 호출 유도하기 {#use-personality-to-guide-invocation}
 
-이 세션은 모든 유형을 쓰며, 성격에 각 도구를 언제 쓰는지 적어 두었습니다.
+캐릭터의 `personality` 필드에 도구를 언제 어떻게 사용할지에 대한 지침을 포함할 수 있습니다. 캐릭터에 여러 도구가 있고 예측 가능한 동작을 원할 때 특히 유용합니다.
+
+```ts TypeScript
+await client.realtimeSessions.create({
+  model: 'gwm1_avatars',
+  avatar: { type: 'custom', avatarId },
+  personality: `You are a helpful shopping assistant.
+
+When the user asks about an order, use check_order_status to look up the details before answering.
+When the user asks about products, use search_catalog to find relevant items.
+Always confirm the order ID before looking it up.`,
+  tools: [/* ... */],
+});
+```
+
+## 매개변수 스키마 레퍼런스 {#parameter-schema-reference}
+
+도구는 `parameters` 배열을 받으며 각 항목이 하나의 인수를 설명합니다. 여섯 가지 유형이 지원됩니다.
+
+### 기본 유형 {#basic-types}
+
+| 유형 | 설명 | 예시 값 |
+| - | - | - |
+| `string` | 텍스트 값 | `"ORD-12345"` |
+| `integer` | 정수 | `42` |
+| `number` | 소수 | `3.14` |
+| `boolean` | 참/거짓 | `true` |
+
+각 매개변수에는 `type`, `name`, `description`이 필요합니다. 매개변수를 선택 사항으로 만들려면 `required: false`로 설정하세요(기본값 `true`). 전체 스키마는 [API 레퍼런스](/api)를 참고하세요.
+
+### enum이 있는 문자열 {#string-with-enum}
+
+문자열 매개변수에 `enum`을 포함하여 값을 제한할 수 있습니다.
+
+```ts TypeScript
+{
+  type: 'string',
+  name: 'priority',
+  description: 'Urgency level for the support ticket',
+  enum: ['low', 'medium', 'high', 'critical'],
+}
+```
+
+### 배열 {#array}
+
+배열 매개변수는 각 요소의 유형을 지정합니다.
+
+```ts TypeScript
+{
+  type: 'array',
+  name: 'tags',
+  description: 'Keywords to tag the support ticket with',
+  items: { type: 'string' },
+}
+```
+
+배열 항목은 `string`, `integer`, `number`, `boolean`일 수 있습니다.
+
+### 객체 {#object}
+
+객체 매개변수는 중첩 속성을 정의하며, 각 속성은 최상위 매개변수와 동일한 스키마를 따릅니다.
+
+```ts TypeScript
+{
+  type: 'object',
+  name: 'address',
+  description: 'Shipping address for the order',
+  properties: [
+    { type: 'string', name: 'street', description: 'Street address' },
+    { type: 'string', name: 'city', description: 'City name' },
+    { type: 'string', name: 'zip', description: 'ZIP or postal code' },
+  ],
+}
+```
+
+### 전체 예제 {#complete-example}
+
+다양한 매개변수 유형을 조합한 도구입니다.
 
 ::sample session-with-ticket-tool
-
-## 말하면서 테스트하기 {#test-it-by-talking}
-
-1. 세 가지 방식으로 물어보고 매번 도구가 실행되는지 확인하세요.
-2. 비슷하지만 다른 것을 물어보고 도구가 실행되지 않는지 확인하세요.
-3. 값 하나를 빼고 말해 캐릭터가 되묻는지 확인하세요.
-
-그런 다음 [통화 내용을 읽고](/characters/tools/reference#read-past-calls) 캐릭터가 보낸 것을 확인하세요.

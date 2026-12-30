@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Versions de l’API
-summary: Chaque requête désigne une version par sa date. La vôtre reste la même tant que vous n’en changez pas.
+title: Politique de gestion des versions de l’API
+summary: Découvrez la gestion des versions de l’API sur Runway Dev : compatibilité des versions, calendrier d’abandon et gestion des mises à jour de l’API dans vos applications.
 type: reference
 updated: 2026-12-30
 related:
@@ -9,28 +8,26 @@ related:
   - /api-details/sdks: Les SDK envoient la version pour vous
 ---
 
-## Indiquer la version {#name-the-version}
+L’API utilise l’en-tête de requête HTTP `X-Runway-Version` pour indiquer la version à utiliser. Il s’agit d’une date, comme `2024-11-06`. Lorsque vous créez une intégration, définir cet en-tête modifie le comportement par défaut de notre API.
 
-Envoyez `X-Runway-Version: 2024-11-06` avec chaque requête. Les SDK le font pour vous.
+## Quand un nouveau numéro de version est-il créé ? {#when-is-a-new-version-number-created}
 
-Le `/v1/` présent dans chaque adresse n’est pas la version. Il reste le même quand une nouvelle version sort.
+Nous ajoutons les nouvelles fonctionnalités à la dernière version existante de l’API tant que cela peut se faire de façon rétrocompatible. Vous en profitez automatiquement, sans modifier votre intégration.
 
-## Quand une nouvelle version sort {#when-a-new-version-comes-out}
+Une nouvelle version n’est créée que lorsque nous apportons à l’API des changements non rétrocompatibles. Voici quelques exemples de changements pouvant entraîner une nouvelle version :
 
-Les nouveaux modèles, points de terminaison et champs facultatifs rejoignent la version actuelle. Vous en profitez sans rien changer.
+* **Le type d’un paramètre d’entrée change.** Par exemple, un paramètre qui était une chaîne représentant une URL devient un objet contenant plus d’informations sur la ressource référencée par cette URL.
+* **Le nom d’un paramètre d’entrée change.** Par exemple, nous pouvons restructurer une API pour mieux refléter de nouvelles techniques ou les contraintes des modèles. Une entrée qui était un booléen activant une fonctionnalité peut devenir un objet permettant une configuration plus poussée.
+* **Une fonctionnalité est supprimée.** Si nous abandonnons une fonctionnalité, nous créons une nouvelle version de l’API qui la supprime.
 
-Une nouvelle date n’apparaît que si un changement peut casser votre code, par exemple :
+## Prise en charge des versions {#version-support}
 
-- un champ change de nom
-- un champ prend un autre type de valeur
-- une fonction est supprimée
+Nous prenons en charge les anciennes versions de l’API pendant quatre mois après la création d’une nouvelle version. Passé ce délai, les requêtes utilisant une ancienne version peuvent être rejetées.
 
-## Durée de vie d’une version {#how-long-a-version-lasts}
+### Gérer les versions {#managing-versions}
 
-Une ancienne version fonctionne encore quatre mois après la sortie de la suivante. Ensuite, les requêtes qui la désignent peuvent être refusées.
+Nous vous recommandons vivement d’utiliser l’un des [SDK Runway Dev](/api-details/sdks) officiels. Nous publions une nouvelle version majeure de chaque SDK à la sortie d’une nouvelle version de l’API. Avec [TypeScript](https://www.typescriptlang.org/) ou un vérificateur de types Python comme [MyPy](https://www.mypy-lang.org/), vous repérez facilement les parties de votre intégration à mettre à jour.
 
-## Passer à une nouvelle version {#move-to-a-new-version}
+## URL `/v1` {#v1-urls}
 
-1. Lisez ce qui a changé.
-2. Installez la nouvelle version majeure du SDK. Ses types signalent les lignes à modifier.
-3. Testez la nouvelle version en préproduction, puis déployez.
+Nos URL contiennent `/v1/`, mais cela ne sert pas à gérer les versions de l’API. Nous l’incluons pour pouvoir proposer à l’avenir de nouvelles fonctionnalités en parallèle de nos points de terminaison `/v1/`.

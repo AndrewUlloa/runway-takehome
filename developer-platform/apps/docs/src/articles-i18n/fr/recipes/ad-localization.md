@@ -1,13 +1,11 @@
 ---
-outdated: true
 title: Ad Localization
-summary: Traduisez le texte d’une publicité en image tout en gardant son design.
+summary: La recette Ad Localization adapte une image publicitaire existante à une langue cible : elle conserve la création visuelle et la mise en page tout en adaptant le message affiché.
 type: recipe
 updated: 2026-12-30
 related:
-  - /recipes/reference-media: Préparer votre publicité
-  - /recipes/marketing-stock-image: Créer une nouvelle image
-  - /guides/image: Modifier une image avec un prompt
+  - /recipes/marketing-stock-image: des images de stock fidèles à la marque
+  - /recipes/product-campaign-image: des visuels de campagne à partir d’une photo de produit
 ---
 
 ```facts
@@ -19,32 +17,35 @@ Version: `2026-06`
 
 ::playground
 
-## Ce que vous obtenez {#what-you-get}
+La recette **Ad Localization** adapte une image publicitaire existante à une langue cible. Fournissez une publicité de référence et un code `targetLanguage` : la recette renvoie une version localisée qui conserve la création visuelle et la mise en page tout en adaptant le texte affiché.
 
-La même publicité, avec ses mots dans la nouvelle langue. L’image et la mise en page ne changent pas.
+## Comment ça marche {#how-it-works}
 
-> [!WARNING] Vérifiez le texte
-> Demandez à une personne qui lit la langue de vérifier le texte avant de publier, surtout les prix et les mentions légales.
+Fournissez la `referenceImage` de la publicité à localiser et un code `targetLanguage` de type ISO (par exemple `ja` pour le japonais ou `es` pour l’espagnol). La recette renvoie une tâche à attendre pour obtenir l’image localisée.
 
-## Choisir vos entrées {#choose-your-inputs}
+## Entrées {#inputs}
 
-```fields
-referenceImage | object | required | La publicité à traduire.
-targetLanguage | string | required | Un code de langue, comme `ja`, `es`, `fr`, `de`, `ko`, `pt`, `ar`, `zh` ou `zh-Hant`. Écrivez `ja`, et non « Japanese ».
-version | string | required | `2026-06` ou `unsafe-latest`.
-```
+| Entrée | Obligatoire | Description |
+| - | - | - |
+| `version` | Oui | Version du workflow. Utilisez une version datée comme `2026-06` pour figer le comportement, ou `unsafe-latest` pour suivre la dernière version stable. |
+| `referenceImage` | Oui | Image publicitaire de référence à localiser, sous la forme `{ uri }`. |
+| `targetLanguage` | Oui | Code de la langue cible, par exemple `ja`, `es`, `zh`, `zh-Hant`, `fr`, `de`, `ko`, `pt`, `ar` et d’autres pris en charge par la recette. |
 
-## Lancer la recette {#run-it}
+`uri` accepte une URL HTTPS, une URI de téléversement Runway ou une [URI de données](/assets/inputs#images).
+
+## Exemple {#example}
 
 ::sample ad-localization
 
-Pour plusieurs langues, envoyez une requête par langue. Elles peuvent [s’exécuter en même temps](/guides/limits).
+Les exemples SDK attendent le résultat final. Avec cURL, interrogez `GET /v1/tasks/{id}` pour obtenir l’état et l’URL de l’image : consultez [Utiliser l’API](/guides/using-the-api).
 
-## Obtenir un meilleur résultat {#get-a-better-result}
+## Conseils pour de meilleurs résultats {#tips-for-best-results}
 
-- Utilisez la plus grande version de la publicité, avec un texte facile à lire.
-- Des caractères simples et bien contrastés fonctionnent mieux qu’un lettrage décoratif.
+* Utilisez une publicité source en haute résolution, avec un texte lisible.
+* Choisissez la `targetLanguage` correspondant au marché visé. Les codes sont de type ISO (par exemple `ja`, et non `Japanese`).
+* Les publicités à la typographie nette et bien contrastée se localisent mieux que les mises en page très stylisées.
+* Consultez les [consignes pour les médias de référence](/recipes/reference-media) pour préparer vos images.
 
-## Ce que cela coûte {#what-it-costs}
+## Référence {#reference}
 
-Chaque langue donne une image, à 21 crédits, soit 0,21 $.
+- [Référence de l’API Ad Localization](/api/ad-localization) : consultez les schémas complets de requête et de réponse dans l’explorateur interactif.

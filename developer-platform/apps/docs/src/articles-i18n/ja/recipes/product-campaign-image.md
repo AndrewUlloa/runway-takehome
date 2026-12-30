@@ -1,13 +1,11 @@
 ---
-outdated: true
 title: Product Campaign Image
-summary: 1枚の商品写真と短いブリーフから、4枚のキャンペーン画像を作ります。
+summary: Product Campaign Imageレシピは、商品画像とスタイルの概要から、ファッションキャンペーン画像を4枚生成します。広告枠にすぐ使えるメインビジュアルです。
 type: recipe
 updated: 2026-12-30
 related:
-  - /recipes/reference-media: 写真を用意する
-  - /recipes/product-ad: 商品の動画を作る
-  - /recipes/marketing-stock-image: 商品を使わない画像を作る
+  - /recipes/product-ad: 動画版のレシピ
+  - /recipes/marketing-stock-image: ブランドのストック画像
 ---
 
 ```facts
@@ -19,27 +17,35 @@ related:
 
 ::playground
 
-## できあがるもの {#what-you-get}
+**Product Campaign Image**レシピは、1枚の商品画像とスタイルの概要から、ファッションキャンペーン画像を4枚生成します。どの画像でも商品をそのまま保ちながら、洗練されたメインビジュアル風の画像を作成し、ランディングページ、広告、SNSで使えます。
 
-説明したスタイルの1080p画像が4枚できます。どの画像でも商品は同じなので、最もよいものを選べます。
+## 仕組み {#how-it-works}
 
-## 入力を選ぶ {#choose-your-inputs}
+キャンペーン全体で保つ商品画像と、クリエイティブの方向性を説明する`prompt`を指定します。レシピはブランドに合ったキャンペーン画像を4枚生成し、出力を待つためのタスクを返します。
 
-```fields
-image | object | required | すべての画像に入れる商品の写真。
-prompt | string | required | 見た目、スタイリング、雰囲気。3,500文字まで。
-version | string | required | `2026-06`または`unsafe-latest`。
-```
+## 入力 {#inputs}
 
-## 実行する {#run-it}
+| 入力 | 必須 | 説明 |
+| - | - | - |
+| `version` | はい | ワークフローのバージョン。動作を固定するには`2026-06`のような日付のバージョン、最新の安定版に追従するには`unsafe-latest`を使います。 |
+| `image` | はい | 生成するキャンペーン全体で保つ商品画像（`{ uri }`形式）。 |
+| `prompt` | はい | キャンペーンのスタイルとクリエイティブの概要。例：「High-key fashion editorial, gorpcore-meets-blokecore-meets-Y2K」（最大3500文字）。 |
+
+`uri`には、HTTPSのURL、RunwayのアップロードURI、[データURI](/assets/inputs#images)を指定できます。
+
+## 例 {#example}
 
 ::sample product-campaign-image
 
-## よりよい結果にする {#get-a-better-result}
+SDKの例では、出力の完成を待ちます。cURLでは、`GET /v1/tasks/{id}`をポーリングして、ステータスと出力画像のURLを取得します。[APIを使う](/guides/using-the-api)をご覧ください。
 
-- 背景がシンプルな、鮮明な写真を使います。
-- スタイル、服や小物、雰囲気を具体的に書きます。「おしゃれで現代的」だけでは、手がかりがほとんどありません。
+## 最良の結果を得るためのヒント {#tips-for-best-results}
 
-## 料金 {#what-it-costs}
+* 商品が背景からきれいに分離された、高解像度の商品写真を使ってください。
+* 概要は具体的に書いてください。キャンペーンで伝えたい美的テーマ、スタイリング、雰囲気を挙げます。
+* 一式を生成してから選んでください。レシピは4つのバリエーションを返します。
+* 詳しくは[参照素材のガイドライン](/recipes/reference-media)をご覧ください。
 
-画像1枚は36クレジットで、1回の呼び出しで必ず4枚作ります。合計144クレジット（$1.44）です。
+## リファレンス {#reference}
+
+- [Product Campaign ImageのAPIリファレンス](/api/product-campaign-image)：インタラクティブなエクスプローラーで、リクエストとレスポンスの完全なスキーマをご覧ください。

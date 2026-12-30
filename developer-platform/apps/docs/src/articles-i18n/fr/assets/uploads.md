@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Importer un fichier
-summary: Envoyez des fichiers jusqu’à 200 Mo. Vous obtenez une adresse temporaire, utilisable dans toute requête pendant 24 heures.
+title: Téléversements éphémères
+summary: Téléverser des fichiers volumineux vers Runway Dev pour les traiter
 type: guide
 updated: 2026-12-30
 related:
@@ -9,44 +8,73 @@ related:
   - /errors/troubleshooting: Corriger un fichier refusé
 ---
 
-## Quand importer un fichier {#when-to-upload}
+Lorsque vous fournissez des fichiers en [entrée](/assets/inputs), les ressources transmises par URL ou data URI sont soumises à des limites de taille. Les URL doivent être téléchargées et les data URI traitées avec le corps de la requête, ce qui consomme des ressources au lancement de la génération. Pour éviter ces limites, vous pouvez téléverser des fichiers éphémères vers Runway Dev avec l’API de téléversement.
 
-Importez un fichier quand il dépasse la limite d’un lien ou d’un URI de données, ou quand vous voulez l’utiliser plusieurs fois.
+## Téléverser des fichiers {#uploading-files}
 
-| | |
-| --- | --- |
-| Lien HTTPS | Jusqu’à 16 Mo pour les images, 32 Mo pour la vidéo et le son |
-| URI de données | Jusqu’à 5 Mo une fois encodé, soit environ 3,3 Mo sur le disque. |
-| Import | De 512 octets à 200 Mo |
+Vous pouvez téléverser un fichier vers Runway avec nos [SDK](/api-details/sdks).
 
-## Importer avec un SDK {#upload-with-an-sdk}
+**Node**
+
+Vous pouvez passer à `createEphemeral` des flux `fs` de Node, des `File` ou des [objets semblables à `File`](https://github.com/runwayml/sdk-node/blob/main/src/internal/to-file.ts#L37-L52).
 
 ::sample upload
 
-La réponse contient une adresse `runway://`. Utilisez-la partout où une requête accepte un lien, comme dans `promptImage`.
+Les autres fichiers peuvent être téléversés en les passant à la fonction auxiliaire `toFile` de `@runwayml/sdk`. Types pris en charge :
 
-Si le fichier est en mémoire, donnez-lui un nom avec la bonne extension, car l’API en déduit le type.
+* `Blob` et [objets semblables à `Blob`](https://github.com/runwayml/sdk-node/blob/main/src/internal/to-file.ts#L11-L32)
+* `Buffer`
+* `ArrayBuffer`
+* Tableaux typés (par exemple `Uint8Array`)
+* `DataView`
+* `Response` et [objets semblables à `Response`](https://github.com/runwayml/sdk-node/blob/main/src/internal/to-file.ts#L57-L66)
+* Tout objet [itérateur asynchrone](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AsyncIterator) qui produit des `string`, `Buffer`, `ArrayBuffer`, `ArrayBufferView`, objets semblables à `Blob` ou `DataView`.
 
 ::sample upload-from-memory
 
-En Python, vous pouvez passer un chemin, ou une paire nom et contenu. En Node, un flux de fichier ou un `File`. Enveloppez un `Buffer`, un `Blob` ou une `Response` dans `toFile`.
+**Python**
 
-## Importer avec HTTP {#upload-over-http}
+Vous pouvez passer les types suivants à `create_ephemeral` :
 
-Demandez d’abord un emplacement avec `POST /v1/uploads`.
+* Un objet `pathlib.Path` ou un objet qui implémente `os.PathLike`
+* Un objet `IOBase` (par exemple `BytesIO`) doté d’une propriété `name` contenant le nom du fichier
+
+Si vous n’avez ni `Path` ni `IOBase` nommé, vous pouvez passer un couple `(filename, content)`, où `filename` est le nom du fichier et `content` l’un des éléments suivants :
+
+* Un objet semblable à un fichier (par exemple le résultat de `open()`)
+* `bytes`
+
+L’URI `runway://` obtenue peut être utilisée partout où l’API accepte une URL ou une data URI.
+
+### À savoir {#considerations}
+
+* Les URI `runway://` ne sont valables que 24 heures.
+* La taille maximale d’un fichier est de 200 Mo, la taille minimale de 512 octets.
+* Vous devez avoir acheté des crédits pour utiliser cette fonctionnalité.
+* Le téléversement de fichiers éphémères est soumis à une limite de débit.
+
+Un téléversement éphémère peut servir plusieurs fois, ce qui économise de la bande passante. Si vous comptez réutiliser un fichier, pensez-y. L’URI expire toutefois 24 heures après sa création, et le fichier doit alors être téléversé à nouveau.
+
+## Utiliser les téléversements éphémères sans SDK {#using-ephemeral-uploads-without-an-sdk}
+
+> [!NOTE] Astuce
+> Consultez la [référence de l’API](/api) pour tous les détails sur le point de terminaison `/v1/uploads`.
+
+Si vous utilisez directement notre API REST, les téléversements éphémères restent disponibles. Appelez `POST /v1/uploads` avec le corps JSON suivant pour en démarrer un :
 
 ::sample upload-request
 
-La réponse indique où envoyer le fichier.
+* `filename` : une chaîne contenant le nom du fichier à téléverser. L’extension doit correspondre au contenu du fichier.
+* `type` : doit valoir `"ephemeral"`.
+
+Le serveur répond avec les informations suivantes :
 
 ::sample upload-slot
 
-Envoyez ensuite un formulaire à `uploadUrl` avec tous les éléments de `fields`, et le fichier en dernier, dans un champ nommé `file`. En cas de succès, utilisez `runwayUri` dans vos requêtes.
+La valeur `runwayUri` est celle à utiliser lorsque vous créez une génération sur Runway Dev.
 
-Si l’import échoue, demandez un nouvel emplacement au lieu de renvoyer le fichier vers l’ancien.
+Pour téléverser le fichier vers les serveurs de Runway, envoyez une requête `POST` à l’URL `uploadUrl`. Transmettez les champs du dictionnaire `fields` dans un corps POST de type multipart, et le contenu du fichier dans le champ `file`.
 
-## Limites à connaître {#limits-to-know}
+Une fois le téléversement terminé, l’URI `runway://` est prête à l’emploi.
 
-- L’adresse fonctionne pendant 24 heures. Ensuite, importez de nouveau le fichier.
-- Il vous faut des crédits achetés avant de pouvoir importer un fichier.
-- La fréquence des imports est limitée : réutilisez une adresse tant qu’elle fonctionne.
+Si le téléversement échoue, ne réessayez pas. Envoyez une nouvelle requête à `/v1/uploads` et recommencez. Suivez nos recommandations pour la [gestion des erreurs](/errors/errors) afin que votre intégration gère solidement les différents types d’échec.

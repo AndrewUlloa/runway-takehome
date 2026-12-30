@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Atribuição
-summary: Se pessoas usam seu app, mostre "Powered by Runway" com um link para runway.com.
+title: Requisitos de atribuição da API
+summary: Siga as diretrizes de atribuição do Runway Dev. Saiba como dar o crédito correto a conteúdo gerado por IA ao usar os modelos da Runway nas suas aplicações.
 type: policy
 updated: 2026-12-30
 related:
@@ -9,23 +8,18 @@ related:
   - /guides/enterprise: Termos para um contrato
 ---
 
-## A regra {#the-rule}
+Ao dar crédito à Runway, use "Powered by Runway" e inclua um link para Runwayml.com na interface do usuário.
 
-Os Termos de Uso da Runway pedem que apps para usuários finais mostrem as palavras "Powered by Runway" onde as pessoas possam vê-las, com um link para `runway.com`. Um contrato Enterprise pode dizer algo diferente.
+## Materiais da marca {#branding-assets}
 
-## Onde colocar {#where-to-put-it}
+Você pode usar os materiais abaixo para a atribuição:
 
-Coloque perto do que a Runway criou, ou no rodapé da tela em que as pessoas criam. Uma linha nos seus termos não basta, porque ninguém a vê ali.
+![Logotipo da Runway escuro](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-black.svg)
 
-```html Link de atribuição
-<a href="https://runway.com">Powered by Runway</a>
-```
+- [Baixar logotipo escuro (PNG)](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-black.png)
+- [Baixar logotipo escuro (SVG)](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-black.svg)
 
-## Arquivos do logotipo {#logo-files}
+![Logotipo da Runway claro](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-white.png)
 
-Use os arquivos como estão. Não mude a cor nem a forma.
-
-| Fundo | Arquivos |
-| --- | --- |
-| Fundo claro | [SVG](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-black.svg), [PNG](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-black.png) |
-| Fundo escuro | [SVG](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-white.svg), [PNG](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-white.png) |
+- [Baixar logotipo claro (PNG)](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-white.png)
+- [Baixar logotipo claro (SVG)](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-white.svg)

@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: MCP 연결
-summary: 코딩 에이전트가 편집기에서 작업을 조회하고, 라우터를 관리하고, 문서를 읽을 수 있게 하세요.
+title: Runway Dev 연결하기
+summary: Cursor, Claude Desktop, Claude Code 또는 Codex를 MCP로 Runway Dev 계정에 연결하세요. OAuth만 사용합니다. 클라이언트 구성에 API 키가 필요하지 않습니다.
 type: guide
 updated: 2026-12-30
 related:
@@ -9,57 +8,84 @@ related:
   - /guides/setup: 먼저 계정 만들기
 ---
 
-## 시작하기 전에 {#before-you-start}
+Runway Dev를 사용하면 코딩 에이전트가 편집기에서 [개발자 포털](/console/keys) 계정으로 작업할 수 있습니다. API 키를 `mcp.json`에 복사하지 않고도 작업을 조회하고, Model Router를 관리하고, 문서를 읽을 수 있습니다.
 
-[Runway Dev 계정](/guides/setup)이 필요합니다. Codex, Cursor, Grok Bot, Claude Code를 사용한다면 대신 [플러그인을 설치하세요](/guides/plugin). 이 연결이 포함되어 있습니다.
+> [!NOTE] 가능하면 플러그인을 설치하세요
+> [Runway Dev 플러그인](/guides/plugin)에는 Runway Dev MCP와 API로 개발하는 방법을 에이전트에게 알려 주는 스킬이 이미 포함되어 있습니다. Codex, Cursor, Grok Bot 또는 Claude Code에서는 플러그인을 설치하고 이 페이지의 단계를 건너뛰세요.
 
-이 MCP는 개발자 계정에서 작동합니다. 채팅에서 이미지와 동영상을 만드는 mcp.runwayml.com의 MCP와는 별개입니다.
+이것은 채팅에서 미디어를 만드는 생성용 MCP([mcp.runwayml.com](https://mcp.runwayml.com))와는 별개입니다.
 
-## 서버 주소 {#server-address}
+> [!NOTE] 팁
+> 연결하기 전에 Runway Dev 계정이 필요합니다. 아직 없다면 [계정을 만드세요](/guides/setup).
 
-Claude를 제외한 모든 클라이언트에서 이 주소를 사용하세요.
+서버 URL은 Claude를 제외한 모든 클라이언트에서 동일합니다.
 
 ::sample connect-the-mcp-server--server-address
 
-Claude에서는 `https://dev.runwayml.com/mcp/claude`를 사용합니다. 이 버전에서는 새 Character를 만들 수 없으므로 계정에서 만드세요.
+Claude Desktop과 Claude Code는 `https://dev.runwayml.com/mcp/claude`에 연결하며, 여기에서는 새 캐릭터를 만들 수 없습니다. Runway Dev 계정에서 만드세요.
 
-> [!INFO] 로그인은 직접 하세요
-> 클라이언트마다 브라우저가 열리며 거기에서 접근을 승인합니다. 이 단계를 에이전트에게 맡기지 말고, 설정에 API 키를 추가하지 마세요.
+앱에서는 서버가 **Runway Dev**로 표시됩니다. CLI 서버 식별자에는 공백을 사용할 수 없으므로 아래 명령에서는 `runway-dev-mcp`를 사용합니다.
+
+> [!WARNING] 주의
+> OAuth는 평소 사용하는 브라우저에서 직접 완료하세요. 에이전트에게 로그인이나 승인 단계를 자동화해 달라고 요청하지 마세요.
 
 ## Cursor {#cursor}
 
-이 내용을 `~/.cursor/mcp.json`에 추가하거나, 한 프로젝트에서만 쓰려면 `.cursor/mcp.json`에 추가하세요. Cursor를 다시 시작하고 MCP 설정을 열어 Runway Dev를 연결하세요.
+다음을 `~/.cursor/mcp.json`(또는 프로젝트의 `.cursor/mcp.json`)에 붙여 넣고 Cursor를 다시 시작하세요.
 
 ::sample connect-the-mcp-server--cursor
 
-이전 항목에 `CLIENT_ID`가 들어 있는 `auth` 블록이 있으면 그 블록을 지우고 다시 연결하세요.
+그런 다음 **Settings → MCP**를 열고 **Runway Dev**를 찾아 연결하세요. 메시지가 표시되면 브라우저에서 접근을 승인하세요.
+
+> [!NOTE] 참고
+> 기존 Runway Dev 항목에 `auth.CLIENT_ID`가 있으면 `auth` 블록을 제거하고 Cursor를 다시 시작한 후 다시 연결하세요. 로그인은 평소 사용하는 브라우저에서 직접 완료하세요.
+
+## Claude Desktop {#claude-desktop}
+
+Claude Desktop은 Claude.ai와 같은 맞춤 커넥터를 사용합니다. 한 번 클릭하면 이름과 URL이 채워진 **Add custom connector**가 열립니다.
+
+[Claude에 Runway Dev 추가하기](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=Runway%20Dev&connectorUrl=https%3A%2F%2Fdev.runwayml.com%2Fmcp%2Fclaude)
 
 ## Claude Code {#claude-code}
 
-서버를 추가한 다음 로그인하세요.
+Claude Code는 Claude Desktop 커넥터를 사용하지 않습니다. 터미널에서 서버를 추가하세요.
 
 ::sample connect-the-mcp-server--claude-code
 
-두 번째 명령에는 버전 2.1.186 이상이 필요합니다. 그 이전 버전에서는 세션에서 `/mcp`를 실행하고 `runway-dev-mcp`를 선택하세요.
+세션에서 `/mcp`를 실행하고 **runway-dev-mcp**를 선택한 후 인증하세요.
 
-브라우저가 없는 컴퓨터에서는 버전 2.1.191 이상에서 로그인 주소를 출력할 수 있습니다.
+Claude Code에 **Needs authentication**이 표시되면:
+
+1. `/mcp`를 실행하세요.
+2. **runway-dev-mcp**를 선택하세요.
+3. 평소 사용하는 브라우저에서 인증을 완료하세요.
+4. 같은 Claude Code 세션에서 MCP 도구를 다시 시도하세요.
+5. 인증된 도구를 계속 사용할 수 없는 경우에만 새 세션을 요청하세요.
+
+Claude Code 2.1.186 이상에서는 터미널에서 인증을 시작할 수도 있습니다.
+
+```sh 터미널
+claude mcp login runway-dev-mcp
+```
+
+Claude Code 2.1.191 이상은 `--no-browser`를 지원합니다. 이 옵션은 로컬 브라우저를 여는 대신 인증 URL을 출력합니다.
 
 ::sample connect-the-mcp-server--claude-code-without-a-browser
 
-**Needs authentication**이 표시되면 `/mcp`를 실행하고 서버를 선택해 로그인하세요. 그런 다음 같은 세션에서 도구를 다시 사용해 보세요.
-
-## Claude 데스크톱 앱 {#claude-desktop-app}
-
-커넥터 설정을 열고 `https://dev.runwayml.com/mcp/claude` 주소로 Runway Dev라는 맞춤 커넥터를 추가하세요. 이 커넥터는 Claude Code와 공유되지 않습니다.
-
 ## Codex {#codex}
+
+Codex CLI에서 서버를 추가하고 인증하세요.
 
 ::sample connect-the-mcp-server--codex
 
-또는 `~/.codex/config.toml`에 주소를 추가한 다음 로그인 명령을 실행하세요.
+또는 같은 URL을 `~/.codex/config.toml`에 추가하세요.
 
 ::sample connect-the-mcp-server--codex-config-toml
 
-## 연결 확인하기 {#check-the-connection}
+그런 다음 `codex mcp login runway-dev-mcp`를 실행하여 브라우저 로그인을 완료하세요.
 
-에이전트에게 `whoami`를 호출해 달라고 하세요. 계정의 이메일 주소가 나와야 합니다. 그렇지 않으면 위 단계대로 다시 로그인하세요.
+## 연결한 후 {#after-you-connect}
+
+에이전트에게 `whoami`를 호출하도록 요청하세요. 개발자 포털 이메일이 표시되어야 합니다. 실패하면 위의 클라이언트 단계로 인증한 후 같은 세션에서 다시 시도하세요.
+
+MCP 구성에 API 키를 넣지 마세요. 키는 개발자 포털에 보관되며 그곳에서 교체할 수 있습니다.

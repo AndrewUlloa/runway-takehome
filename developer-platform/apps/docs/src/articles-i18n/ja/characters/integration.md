@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: アプリに組み込む
-summary: 自分のアプリにキャラクターを組み込みます。サーバーが通話を始め、ブラウザが参加します。
+title: 統合を構築する
+summary: サーバー側のセッション管理とReactコンポーネントを使って、Runwayのアバターをアプリケーションに組み込む方法を説明します。
 type: guide
 updated: 2026-12-30
 related:
@@ -10,79 +9,130 @@ related:
   - /characters/troubleshooting: うまく動かない通話を直す
 ---
 
-## 全体の仕組み {#how-the-parts-fit}
+このガイドでは、Next.js App Routerを使って完全なアバター統合を構築する手順を説明します。ほかのReactフレームワークでも同じパターンを使えます。
 
-```states
-# ブラウザ
-依頼: ユーザーが通話を始める
-# あなたのサーバー
-作成: キーを使ってセッションを作る
-待機: 準備ができるまで確認する
-接続: 通話の情報を一度だけ取得する
-# 通話
-参加: ブラウザが接続し、会話が始まる
+> [!NOTE] APIキーを安全に保管する
+> `RUNWAYML_API_SECRET`は、決してクライアントに公開しないでください。セッションは必ずサーバー側で作成します。キーが漏えいした場合は、すぐに[開発者ポータル](/console/keys)でローテーションしてください。
+
+## アーキテクチャの概要 {#architecture-overview}
+
+APIキーを安全に保つため、アバターセッションにはサーバーコンポーネントが必要です。Runway APIシークレットがクライアントに渡ることはありません。
+
+```text アーキテクチャ
+┌─────────────────┐         ┌─────────────────┐         ┌─────────────────┐
+│     Client      │         │   Your Server   │         │   Runway API    │
+│  (React App)    │         │   (Next.js)     │         │                 │
+└────────┬────────┘         └────────┬────────┘         └────────┬────────┘
+         │                           │                           │
+         │  1. Request Session       │                           │
+         │  POST /api/avatar/session │                           │
+         │ ─────────────────────────►│                           │
+         │                           │                           │
+         │                           │  2. Create Session        │
+         │                           │  POST /v1/realtime_sessions
+         │                           │ ─────────────────────────►│
+         │                           │                           │
+         │                           │  3. Poll until ready      │
+         │                           │  GET /v1/realtime_sessions/:id
+         │                           │ ─────────────────────────►│
+         │                           │                           │
+         │                           │  4. Consume credentials   │
+         │                           │  POST /v1/realtime_sessions/:id/consume
+         │                           │ ─────────────────────────►│
+         │                           │                           │
+         │  5. Return credentials    │◄───────────────────────── │
+         │◄───────────────────────── │                           │
+         │                           │                           │
+         │  6. WebRTC connection     │                           │
+         │ ─────────────────────────────────────────────────────►│
+         │                           │                           │
 ```
 
-キーはサーバーに置いたままです。ブラウザが受け取るのは、1回の通話だけに使える情報です。
+## インストール {#installation}
 
-> [!WARNING] キーはサーバーに置いてください
-> キーがブラウザや公開リポジトリに出てしまったら、すぐに[交換](/guides/api-keys)してください。
-
-## パッケージをインストールする {#install-the-packages}
+RunwayのサーバーSDKとReactクライアントをインストールします。
 
 ::sample install-the-characters-packages--react
 
-サーバーで、`RUNWAYML_API_SECRET`に[APIキー](/console/keys)を設定します。
+`@runwayml/avatars-react`には、フレームワークに依存しないコア（`@runwayml/avatars`）が自動的に含まれます。
 
-## サーバーのルートを追加する {#add-the-server-route}
+## サーバーのセットアップ {#server-setup}
 
-このルートは、セッションを作成し、準備ができるまで待ち、ブラウザに必要な情報を返します。Next.js用ですが、同じ手順はどのサーバーでも使えます。
+セッションの作成を処理するAPIルートを作成します。このエンドポイントは、クライアントからアバターIDを受け取り、Runwayでセッションを作成し、準備が整うまでポーリングして、認証情報を取得し、クライアントに返します。
+
+クライアントは、省略可能な`personality`と`startScript`を渡して、このセッションの[アバターの既定値を上書きする](/characters/concepts#per-call-overrides)こともできます。通話相手の名前など、ユーザー固有のコンテキストを加える場合に便利です。
 
 ::sample add-a-character-to-a-next-js-app--app-api-avatar-session-route-ts
 
-公開する前に、誰からのリクエストかを確認する処理を入れてください。確認がないと、ルートを見つけた人なら誰でも、あなたの負担で通話を始められます。
+> [!NOTE] セッションIDを保存する
+> `client.realtimeSessions.create()`が返す`sessionId`は、その通話の`conversationId`にもなります。後で`GET /v1/avatars/{id}/conversations/{conversationId}`から`transcript`や`recordingUrl`を取得する場合は、独自の通話記録と一緒に保存してください。
 
-セッションのIDを自分の記録に保存します。あとで[通話の内容を読む](/characters/concepts#read-a-call-afterwards)ときに必要です。
+APIキーを環境変数に設定します。
 
-## 通話を表示する {#show-the-call}
+```bash .env.local
+# .env.local
+RUNWAYML_API_SECRET=your_api_key_here
+```
 
-`AvatarCall`が、接続と通話画面の表示をすべて行います。
+## クライアントの統合 {#client-integration}
+
+### シンプル：AvatarCall {#simple-avatarcall}
+
+アバターを追加する最も簡単な方法は、`AvatarCall`コンポーネントを使うことです。WebRTC接続を処理し、標準のUIを表示します。
 
 ::sample add-a-character-to-a-next-js-app--app-page-tsx
 
-`customer-service`を、[自分のキャラクター](/characters/create-your-own)のIDに置き換えます。
+開発者ポータルで作成したカスタムアバターを使うには、`"customer-service"`をアバターIDに置き換えます。
 
-### 画面を共有できるようにする {#let-people-share-their-screen}
+### Webカメラと画面共有 {#webcam-and-screen-sharing}
+
+通話中、アバターは**Webカメラ**や**画面**を視覚的なコンテキストとして利用できます。操作の説明、スライド、カメラに映したものの紹介などに使えます。[`@runwayml/avatars-react`](https://github.com/runwayml/avatars-sdk-react/blob/main/README.md)で有効にします。Webカメラと画面共有は、音声と**同じリアルタイムセッション**（通常のWebRTC通話）に含まれます。
+
+> [!NOTE] カスタムの声
+> **カスタムの声**を使うカスタムアバターは、Webカメラと画面共有に対応していません。
+
+標準のコントロールバーを使い、画面共有を有効にした最小限の例です。
 
 ::sample add-a-character-to-a-next-js-app--app-screen-share-page-tsx
 
-ほかの方法は[カメラと画面](/characters/screens)にあります。
+### 完全カスタム：フック {#fully-custom-hooks}
 
-### 自分でデザインする {#design-it-yourself}
-
-ボタンやレイアウトを自分で作りたい場合は`AvatarSession`を使います。`useAvatarSession`で通話の状態がわかり、`useLocalMedia`でマイクとカメラをオン・オフできます。
+UIを完全に制御するには、`AvatarSession`とフックを使います。この例では、セッションの状態に`useAvatarSession`、マイクとWebカメラの操作に`useLocalMedia`を使って、カスタムのインターフェースを構築します。
 
 ::sample add-a-character-to-a-next-js-app--components-customavatarui-tsx
 
-## Reactを使わない場合 {#without-react}
+**Webcam & Screen Sharing**の節を含む、その他のコンポーネント、フック、サンプルは[React SDKのREADME](https://github.com/runwayml/avatars-sdk-react/blob/main/README.md)をご覧ください。**クライアントツール**（UIのツール呼び出し）と**サーバーツール**（戻り値のあるサーバー側のツール）については、[ツール呼び出し](/characters/tools)をご覧ください。
 
-代わりにコアパッケージをインストールします。Svelte、Vue、通常のページで使えます。
+## 対応ブラウザ {#browser-support}
+
+Avatars SDKは、リアルタイム通信にWebRTCを使います。
+
+| ブラウザ | 最小バージョン |
+| - | - |
+| Chrome | 74+ |
+| Firefox | 78+ |
+| Safari | 14.1+ |
+| Edge | 79+ |
+
+ユーザーは、確認画面でマイクの使用を許可する必要があります。ユーザーの映像を有効にする場合は、Webカメラへのアクセスも必要です。
+
+### Reactを使っていない場合 {#not-using-react}
+
+ほとんどのチームは（上記の）`@runwayml/avatars-react`を使っています。Svelte、Vue、またはプレーンなHTMLの場合は、`@runwayml/avatars`を使ってください。セッションの流れはこのガイドと同じで（[サーバーのセットアップ](#server-setup)）、Reactは不要です。
 
 ::sample install-the-characters-packages--without-react
 
-サーバーのルートは同じです。ブラウザでは、`streamTo`が通話に参加し、video要素にキャラクターを表示します。
+#### クイックスタート {#quick-start}
+
+サーバールートは同じです。ブラウザでは、`streamTo`が認証情報の取得を呼び出し、LiveKitのルームに参加して、アバターの映像を要素に接続します。
 
 ::sample add-a-character-without-react--main-ts
 
-先に接続し、あとでvideo要素を選ぶには、認証情報を渡して`connect`を呼び出し、次にセッションの`streamTo`を呼び出します。
+先にUIのないセッションが必要な場合は`connect({ credentials })`を使い、映像の表示先が決まったら`session.streamTo(element)`を呼び出します。
 
-## ブラウザ {#browsers}
+#### 例 {#examples}
 
-| | |
-| --- | --- |
-| Chrome | 74以降 |
-| Edge | 79以降 |
-| Firefox | 78以降 |
-| Safari | 14.1以降 |
+* [vanilla-js](https://github.com/runwayml/avatars-sdk-react/tree/main/examples/vanilla-js) — 単一のHTMLページとExpress
+* [sveltekit](https://github.com/runwayml/avatars-sdk-react/tree/main/examples/sveltekit) — Svelteコンポーネントでの`streamTo`
 
-マイクの許可が必要です。カメラの許可が必要なのは、カメラを使う場合だけです。
+APIの詳細：[`@runwayml/avatars`のREADME](https://github.com/runwayml/avatars-sdk-react/tree/main/packages/core)。

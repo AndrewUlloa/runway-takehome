@@ -1,40 +1,47 @@
 ---
-outdated: true
 title: Recipes
-summary: 호출 한 번으로 완성된 광고, 제품 이미지, 여러 장면의 동영상을 만드세요. 중간 단계는 Runway가 이미 해 두었습니다.
+summary: 레시피는 Runway의 프롬프트와 워크플로 전문성을 담아 Runway가 만든 엔드포인트입니다. 워크플로를 직접 구축하거나 유지 관리하지 않고도 제품 광고나 제품 교체 같은 완성도 높은 결과를 대규모로 얻을 수 있습니다.
 type: concept
 updated: 2026-12-30
 related:
   - /recipes/reference-media: 잘 작동하는 사진과 동영상 준비하기
-  - /guides/pricing#recipes: 레시피별 비용
+  - /guides/pricing#recipe-pricing: 레시피별 비용
   - /workflows: 대신 나만의 단계 만들기
 ---
 
-## 레시피 고르기 {#choose-a-recipe}
+레시피는 Runway의 프롬프트와 워크플로 전문성을 담아 Runway가 만든 엔드포인트입니다. 워크플로를 직접 구축하거나 유지 관리하지 않고도 완성도 높은 결과를 얻을 수 있습니다.
 
-```cards
-[Product Ad](/recipes/product-ad): 제품 사진을 짧은 동영상 광고로 만듭니다.
-[Product Swap](/recipes/product-swap): 이미 있는 동영상에 새 제품을 넣습니다.
-[Product UGC](/recipes/product-ugc): 소셜 게시물처럼 사람이 제품을 소개합니다.
-[Product Campaign Image](/recipes/product-campaign-image): 제품 사진 한 장을 캠페인 이미지 네 장으로 만듭니다.
-[Multi-Shot Video](/recipes/multi-shot-video): 이야기 하나를 여러 장면으로 나눕니다.
-[Marketing Stock Image](/recipes/marketing-stock-image): 브리프를 캠페인 이미지로 만듭니다.
-[Ad Localization](/recipes/ad-localization): 같은 광고의 글을 다른 언어로 바꿉니다.
-```
+이미지 한 장으로 제품 광고를 만들고, 기존 동영상에 제품을 바꿔 넣고, 브랜드에 맞는 캠페인 이미지를 생성하는 등 다양하게 활용하세요. 참조 입력 몇 개를 보내면 레시피가 바로 사용할 수 있는 완성된 에셋을 대규모로 반환합니다.
 
-## 레시피 작동 방식 {#how-a-recipe-works}
+## 레시피를 사용할 때 {#when-to-use-a-recipe}
 
-사진이나 프롬프트를 보내면 Runway가 모델을 고르고, 프롬프트를 쓰고, 결과를 합칩니다. 다른 생성과 마찬가지로 [작업 하나](/guides/task-lifecycle)를 받고, 같은 방법으로 출력을 가져옵니다.
+알려진 사용 사례에 대해 완성도 높은 결과를 원하고 워크플로를 직접 구축하고 유지 관리하기보다 한 번의 호출을 선호한다면 **레시피**를 사용하세요. 레시피는 모델 선택, 프롬프트 엔지니어링, 후처리 등 Runway의 프롬프트와 워크플로 전문성을 하나의 엔드포인트에 담아 일관된 에셋을 대규모로 생성할 수 있게 해 줍니다.
 
-## 레시피가 알맞을까? {#is-a-recipe-the-right-choice}
+각 생성 호출을 완전히 제어해야 하거나 사용 사례에 맞는 레시피가 없다면 **기본 모델**([모델](/guides/models) 참고)을 사용하세요.
 
-| 원하는 것 | 사용할 것 |
+Runway 앱에서 여러 단계의 파이프라인을 직접 만들고 하나의 엔드포인트로 호출하고 싶다면 [**워크플로**](/workflows)를 사용하세요.
+
+## 만들 수 있는 것 {#what-you-can-build}
+
+| | |
 | --- | --- |
-| 이 레시피 중 하나가 만드는 결과 | 레시피 |
-| 모델과 모든 설정을 직접 정하기 | [모델](/guides/models) |
-| 나만의 단계를 호출 한 번으로 실행하기 | [워크플로](/workflows) |
-| 모델을 알아서 골라 주는 생성 한 번 | [Model Router](/model-routers) |
+| 제품 광고 | 제품 사진 한 장을 유료 및 오가닉 채널에 바로 사용할 수 있는 완성도 높은 제품 숏 동영상과 광고 스타일 캠페인 이미지로 바꾸세요. |
+| 브랜드 일관성 있는 이미지 | 스타일 참조 사진 몇 장으로 브랜드에 맞는 스톡 이미지와 캠페인 비주얼을 생성하세요. 스튜디오 촬영이 필요 없습니다. |
+| 소셜 및 UGC 콘텐츠 | 인플루언서 참조와 제품이 등장하는 UGC 스타일 홍보 동영상을 소셜 채널이 요구하는 규모와 속도로 제작하세요. |
+| 멀티샷 스토리텔링 | 장면을 전환하는 멀티샷 동영상을 생성하여 더 풍부한 제품 스토리와 브랜드 영상을 만드세요. |
 
-## 버전 고르기 {#pick-a-version}
+## 사용 가능한 레시피 {#available-recipes}
 
-모든 요청에는 `version`을 적습니다. `2026-06` 같은 날짜를 쓰면 직접 바꿀 때까지 레시피가 그대로 유지됩니다. `unsafe-latest`는 새 버전으로 자동으로 넘어가므로 예고 없이 결과가 달라질 수 있습니다. 실제 서비스에서는 날짜를 쓰세요.
+- [Product Ad](/recipes/product-ad): 참조 이미지로 제품 숏 동영상을 생성합니다.
+- [Product Swap](/recipes/product-swap): 참조 동영상의 제품을 참조 이미지의 제품으로 바꿉니다.
+- [Product UGC](/recipes/product-ugc): 인플루언서 참조와 제품 참조로 UGC 스타일 홍보 동영상을 생성합니다.
+- [Multi-Shot Video](/recipes/multi-shot-video): 장면을 전환하는 멀티샷 동영상을 생성합니다.
+- [Ad Localization](/recipes/ad-localization): 비주얼 크리에이티브를 유지하면서 광고 이미지를 대상 언어로 현지화합니다.
+- [Marketing Stock Image](/recipes/marketing-stock-image): 스타일 참조 사진으로 브랜드에 맞는 스톡 이미지를 생성합니다.
+- [Product Campaign Image](/recipes/product-campaign-image): 제품 광고 스타일의 캠페인 이미지를 생성합니다.
+
+## 시작하기 {#get-started}
+
+- [API 사용하기](/guides/using-the-api): API 전반에서 작업이 작동하는 방식 — 요청 제출, 상태 폴링, 출력 가져오기. 레시피도 같은 흐름을 따릅니다.
+- [참조 미디어 지침](/recipes/reference-media): 최상의 결과를 내는 참조 이미지와 동영상을 준비하세요.
+- [API 레퍼런스](/api): 대화형 API 탐색기에서 모든 레시피 엔드포인트를 살펴보세요.

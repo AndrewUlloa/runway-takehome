@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: SDKs
-summary: Les SDK officiels pour Python et Node.js envoient les en-têtes, relancent les erreurs et attendent les résultats.
+title: Kits de développement logiciel (SDK)
+summary: Téléchargez les SDK Runway Dev pour Node.js et Python. Utilisez les bibliothèques officielles pour intégrer la génération de vidéos par IA à votre flux de développement.
 type: reference
 updated: 2026-12-30
 related:
@@ -10,110 +9,205 @@ related:
   - /guides/task-lifecycle: Ce que signifie chaque statut de tâche
 ---
 
-## Installer {#install}
+## SDK disponibles {#available-sdks}
 
-| | |
-| --- | --- |
-| Python | 3.9 ou version ultérieure. Avec les annotations de type. |
-| Node.js | Types TypeScript inclus. Fonctionne avec npm, yarn et pnpm. |
-| Ligne de commande | Pour les tests et les scripts, sur macOS, Windows et Linux |
+Nos SDK facilitent les échanges avec notre API. Ils appliquent les bonnes pratiques et offrent la sûreté du typage, ce qui aide à éviter les erreurs et simplifie l’écriture du code.
 
-::sample install--python
+### Node.js {#node-js}
 
-::sample install--typescript-and-javascript
+https://www.npmjs.com/package/@runwayml/sdk
 
-::sample install--command-line-homebrew
+Le SDK Node.js inclut les liaisons TypeScript. Il est compatible avec Node 18 et versions ultérieures, et s’installe avec `npm`, `yarn` ou `pnpm`.
 
-::sample install--command-line-npm
+### Python {#python}
 
-Il n’existe pas de SDK officiel pour Go, Java, PHP, Ruby ou d’autres langages. Les exemples de cette documentation montrent alors la requête HTTP. Pour du HTTP simple en Python, installez `httpx`.
+https://pypi.org/project/runwayml/
 
-::sample install--python-httpx
+Le SDK Python inclut des annotations de type compatibles avec MyPy. Il est compatible avec Python 3.9 et versions ultérieures.
 
-## Enregistrer votre clé {#save-your-key}
+## Générer du contenu {#generating-content}
 
-Ces commandes demandent votre clé sans l’afficher et l’enregistrent dans un fichier `.env` que Git ignore.
+Vous pouvez créer du contenu avec notre API grâce aux méthodes documentées dans la [référence de l’API](/api). Par exemple, `POST /v1/text_to_image` accepte une entrée et produit une image en sortie.
 
-::sample save-your-api-key--macos-and-linux
+Chaque point de terminaison qui lance une génération est disponible comme membre des SDK. Voici la correspondance entre certains points de terminaison et les méthodes des SDK :
 
-::sample save-your-api-key--windows
+**Node**
 
-L’outil en ligne de commande peut vous connecter, puis afficher votre compte et vos crédits.
+| Opération | Point de terminaison | Méthode du SDK Node.js |
+| - | - | - |
+| Générer une image | `POST /v1/text_to_image` | `client.textToImage.create` |
+| Générer une vidéo | `POST /v1/image_to_video` | `client.imageToVideo.create` |
+| Générer une vidéo à partir de texte | `POST /v1/text_to_video` | `client.textToVideo.create` |
+| Performance de personnage | `POST /v1/character_performance` | `client.characterPerformance.create` |
 
-::sample save-your-api-key--command-line
+**Python**
 
-::sample check-your-sign-in-and-credits--command-line
+| Opération | Point de terminaison | Méthode du SDK Python |
+| - | - | - |
+| Générer une image | `POST /v1/text_to_image` | `client.text_to_image.create` |
+| Générer une vidéo | `POST /v1/image_to_video` | `client.image_to_video.create` |
+| Générer une vidéo à partir de texte | `POST /v1/text_to_video` | `client.text_to_video.create` |
+| Performance de personnage | `POST /v1/character_performance` | `client.character_performance.create` |
 
-## Lancer un exemple {#run-a-sample}
+L’appel de ces méthodes crée une tâche. Une tâche est l’enregistrement de l’opération de génération. La réponse de la méthode ressemble à ceci :
 
-Enregistrez un exemple de n’importe quelle page sous le nom `image`, avec l’extension de votre langage, dans le même dossier que `.env`. Lancez-le ensuite.
+::sample created-task
 
-::sample run-a-sample--python
-
-::sample run-a-sample--typescript
-
-::sample run-a-sample--javascript
-
-::sample run-a-sample--go
-
-::sample run-a-sample--java
-
-::sample run-a-sample--php
-
-::sample run-a-sample--ruby
-
-::sample run-a-sample--curl
-
-## Trouver une méthode {#find-a-method}
-
-Chaque point de terminaison a une méthode du même nom. Python utilise `snake_case` et Node `camelCase`.
-
-| Point de terminaison | Python | Node.js |
-| --- | --- | --- |
-| `POST /v1/text_to_image` | `client.text_to_image.create` | `client.textToImage.create` |
-| `POST /v1/image_to_video` | `client.image_to_video.create` | `client.imageToVideo.create` |
-| `POST /v1/text_to_video` | `client.text_to_video.create` | `client.textToVideo.create` |
-| `POST /v1/character_performance` | `client.character_performance.create` | `client.characterPerformance.create` |
-
-Un nouveau modèle peut fonctionner dans l’API avant que le SDK connaisse son nom. Python permet d’envoyer un champ manquant dans `extra_body`.
-
-## Attendre un résultat {#wait-for-a-result}
-
-Créer une tâche renvoie aussitôt son ID. Ajoutez la méthode d’attente pour obtenir plutôt la tâche terminée.
-
-::sample wait-for-output
-
-Si la tâche échoue, la méthode lève `TaskFailedError`, avec la tâche dans `task_details` ou `taskDetails`.
-
-## Fixer une durée limite {#set-a-time-limit}
-
-La méthode attend jusqu’à 30 minutes. Une limite plus courte convient mieux à une requête web.
-
-::sample limit-the-wait
-
-Une fois le temps écoulé, Python lève `TaskTimeoutError` et Node `TaskTimedOutError`. Avec `None` ou `null`, l’attente est sans fin, ce qui peut bloquer votre serveur quand Runway est très sollicité.
-
-> [!WARNING] La tâche continue
-> Une durée limite ou une connexion fermée arrête l’attente, pas la tâche. [Annulez la tâche](/guides/task-lifecycle#stop-a-task) si vous n’en avez plus besoin.
-
-## Attendre dans une autre requête {#wait-in-another-request}
-
-Enregistrez l’ID à la création de la tâche. Vous pourrez l’attendre plus tard, ou depuis un autre serveur.
-
-::sample store-the-id
-
-::sample wait-from-id
-
-Pour vérifier une seule fois sans attendre, interrogez la tâche.
+Le champ `id` est l’identifiant unique de la tâche. Il vous permet de récupérer l’état et la sortie de la tâche avec le [point de terminaison `GET /v1/tasks/{id}`](/api/get-task), disponible dans les SDK avec la méthode `tasks.retrieve`.
 
 ::sample read-task
 
-## Attendre dans un serveur web {#wait-inside-a-web-server}
+La réponse de la méthode ressemble à ceci :
 
-Cessez d’attendre quand le visiteur s’en va. Ces exemples passent un `AbortSignal` à la méthode d’attente.
+::sample pending-task
+
+La [référence de l’API](/api/get-task) décrit les états possibles d’une tâche, ainsi que les champs disponibles pour chacun.
+
+Les tâches sont traitées de façon asynchrone. La méthode `tasks.retrieve` renvoie l’état actuel de la tâche, que vous pouvez interroger jusqu’à la fin du traitement. La tâche finit par passer à l’état `SUCCEEDED`, `CANCELLED` ou `FAILED`.
+
+Nous recommandons un intervalle d’au moins 5 secondes entre deux interrogations. Ajoutez aussi une gigue et gérez les réponses autres que 200 avec un backoff exponentiel. Évitez les intervalles fixes (comme avec `setInterval` en JavaScript), car la latence de l’API peut rendre les interrogations trop fréquentes.
+
+### Interrogation intégrée des tâches {#built-in-task-polling}
+
+Pour plus de commodité, toutes les méthodes des SDK qui renvoient une tâche incluent une méthode auxiliaire qui interroge l’API jusqu’à obtenir la sortie. Vous écrivez ainsi moins de code pour attendre la fin d’une tâche.
+
+**Node**
+
+La méthode `waitForTaskOutput` est disponible sur la réponse non attendue (sans `await`) des méthodes `create` de `textToImage`, `imageToVideo` et des autres points de terminaison qui lancent des générations.
+
+::sample wait-for-output
+
+::sample store-the-id
+
+```ts TypeScript
+// ❌ If you await the response from `create`, the result not have access to
+// `waitForTaskOutput`.
+const awaitedImageTask = await client.textToImage.create({
+  model: 'gen4_image',
+  promptText: 'A beautiful sunset over a calm ocean',
+  ratio: '1360:768',
+});
+const taskOutput = await awaitedImageTask.waitForTaskOutput();
+```
+
+Si la tâche échoue (c’est-à-dire si son état devient `FAILED`), une erreur `TaskFailedError` est levée. Vous devez la gérer de façon appropriée.
+
+```ts Gérer les erreurs
+import { TaskFailedError } from '@runwayml/sdk';
+try {
+  const imageTask = await client.textToImage
+    .create({
+      model: 'gen4_image',
+      promptText: 'A beautiful sunset over a calm ocean',
+      ratio: '1360:768',
+    })
+    .waitForTaskOutput();
+} catch (error) {
+  if (error instanceof TaskFailedError) {
+    // `taskDetails` contains the output of the tasks.retrieve call.
+    console.error('Task failed:', error.taskDetails);
+  } else {
+    throw error;
+  }
+}
+```
+
+La méthode `waitForTaskOutput` accepte un paramètre facultatif `options`, qui permet de définir un délai d’expiration et un `AbortSignal`.
+
+::sample limit-the-wait
+
+Par défaut, `waitForTaskOutput` attend 30 minutes avant d’expirer. À l’expiration, une erreur `TaskTimedOutError` est levée. Passez `null` à `timeout` pour attendre indéfiniment. Désactiver le délai n’est pas recommandé : votre serveur pourrait rencontrer des problèmes si votre projet atteint sa limite de simultanéité ou si Runway Dev subit une panne.
+
+Il est recommandé d’utiliser un `AbortSignal` pour annuler l’interrogation si vous appelez `waitForTaskOutput` dans le gestionnaire d’une requête entrante, par exemple sur un serveur web. Voici comment l’intégrer correctement à votre application :
 
 ::sample wait-in-a-web-server--server-express-ts
 
 ::sample wait-in-a-web-server--server-koa-ts
 
 ::sample wait-in-a-web-server--server-socketio-ts
+
+> [!CAUTION] Danger
+> Déclencher l’`abortSignal` passé à `waitForTaskOutput` ou atteindre le `timeout` indiqué n’annule pas la tâche. Pour l’annuler, appelez le [point de terminaison d’annulation](/api/delete-task).
+
+Outre les méthodes qui créent des tâches, la méthode `tasks.retrieve` renvoie aussi une promesse dotée d’une méthode `waitForTaskOutput`. Celle-ci équivaut à la méthode `waitForTaskOutput` de la réponse non attendue des méthodes `create`.
+
+::sample wait-from-id
+
+C’est utile pour créer une tâche dans une requête et attendre sa sortie dans une autre, ou pour gérer le cas où le client se déconnecte avant la fin de la tâche.
+
+Notez que vous devez tout de même gérer les erreurs `TaskFailedError` et `TaskTimedOutError` avec cette méthode.
+
+**Python**
+
+La méthode `wait_for_task_output` est disponible sur la réponse non attendue des méthodes `create` de `text_to_image`, `image_to_video` et des autres méthodes qui lancent des générations.
+
+```python Python
+from runwayml import RunwayML
+client = RunwayML()
+
+image_task = client.text_to_image.create(
+  model='gen4_image',
+  prompt_text='A beautiful sunset over a calm ocean',
+  ratio='1360:768',
+)
+task_output = image_task.wait_for_task_output()
+print(task_output.output[0])
+```
+
+Si la tâche échoue (c’est-à-dire si son état devient `FAILED`), une exception `TaskFailedError` est levée. Vous devez la gérer de façon appropriée.
+
+```python Gérer les erreurs
+from runwayml import RunwayML, TaskFailedError
+client = RunwayML()
+
+# 🚨 When performing a generation, be sure to add appropriate rate limiting
+# and other safeguards to prevent abuse.
+try:
+  image_task = client.text_to_image.create(
+    model='gen4_image',
+    prompt_text='A beautiful sunset over a calm ocean',
+    ratio='1360:768',
+  )
+  task_output = image_task.wait_for_task_output()
+except TaskFailedError as e:
+  print('Task failed:', e.task_details)
+```
+
+La méthode `wait_for_task_output` accepte un paramètre facultatif `timeout`, qui définit en secondes la durée maximale d’attente de la fin de la tâche. S’il n’est pas défini, le délai par défaut est de 30 minutes. Passez `None` à `timeout` pour attendre indéfiniment. Désactiver le délai n’est pas recommandé : votre serveur pourrait rencontrer des problèmes si votre projet atteint sa limite de simultanéité ou si Runway Dev subit une panne.
+
+```python Python
+from runwayml import RunwayML
+client = RunwayML()
+
+image_task = client.text_to_image.create(
+  model='gen4_image',
+  prompt_text='A beautiful sunset over a calm ocean',
+  ratio='1360:768',
+).wait_for_task_output(
+  # Wait up to 5 minutes for the task to complete
+  timeout=5 * 60,
+)
+```
+
+Lorsque le délai est atteint, une exception `TaskTimeoutError` est levée.
+
+> [!WARNING] Attention
+> Atteindre le délai n’annule pas la tâche. Pour l’annuler, appelez le [point de terminaison d’annulation](/api/delete-task).
+
+Outre les méthodes qui créent des tâches, la méthode `tasks.retrieve` renvoie aussi une promesse dotée d’une méthode `wait_for_task_output`. Celle-ci équivaut à la méthode `wait_for_task_output` de la réponse non attendue des méthodes `create`.
+
+```python Python
+task_output = await client.tasks.retrieve(image_task.id).wait_for_task_output()
+print(task_output.output[0])
+```
+
+C’est utile pour créer une tâche dans une requête et attendre sa sortie dans une autre, ou pour gérer le cas où le client se déconnecte avant la fin de la tâche.
+
+Notez que vous devez tout de même gérer les erreurs `TaskFailedError` et `TaskTimeoutError` avec cette méthode.
+
+## Skills de code et outil pour agents {#code-skills-agent-tool}
+
+Le [dépôt Runway Skills](https://github.com/runwayml/skills) rassemble des outils, des exemples et des skills d’agents pour travailler avec Runway Dev. Il comprend :
+
+* **Skills Claude Code** - Des skills prêts à l’emploi pour que les agents IA interagissent avec Runway Dev
+* **Exemples de code et de prompts** - Des exemples d’implémentation et des modèles d’intégration

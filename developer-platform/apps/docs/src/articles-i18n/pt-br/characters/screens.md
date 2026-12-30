@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Câmera e tela
-summary: Deixe um personagem ver a câmera ou a tela da pessoa e falar sobre o que está lá.
+title: Compartilhamento de tela e câmera
+summary: Compartilhe a sua webcam ou tela com um personagem da Runway para que ele veja o que está na câmera e responda em tempo real.
 type: guide
 updated: 2026-12-30
 related:
@@ -9,34 +8,62 @@ related:
   - /characters/troubleshooting: Quando o navegador não pergunta
 ---
 
-## Para que serve {#what-you-can-use-it-for}
+O Runway Characters pode receber do seu app uma **webcam** ou um **compartilhamento de tela** ao vivo. O personagem vê essa imagem pela sessão, entende o que está visível e responde em tempo real pelo Runway Dev — útil para demonstrações, aulas, jogos e feedback de design.
 
-Um personagem pode ajudar com um app, comentar um design, ver slides com alguém ou jogar com cartas sobre a mesa.
+A visão geral abaixo mostra como o Runway Characters funciona em tempo real, inclusive vendo a webcam e a tela compartilhada do usuário.
 
-> [!NOTE] Confira a voz primeiro
-> Isto funciona com vozes prontas. Um personagem com [voz personalizada](/characters/custom-voice) não vê câmera nem tela.
+::video xr0dtsaqxik Runway Characters — demonstração de webcam e compartilhamento de tela
 
-## Escolha o que a chamada mostra {#choose-what-the-call-shows}
+Se você usa o SDK React (`@runwayml/avatars-react`), webcam e compartilhamento de tela já vêm em `AvatarCall`, `ControlBar` e componentes relacionados. Veja a lista completa de props, hooks (como `useLocalMedia`) e casos especiais em [**Webcam & screen sharing** no README do SDK React](https://github.com/runwayml/avatars-sdk-react#webcam--screen-sharing).
 
-A câmera fica ligada quando a chamada começa, assim que a pessoa permite. Defina `video` como `false` para deixá-la desligada. Adicione `showScreenShare` para dar às pessoas um botão de compartilhar a tela.
+## Webcam e compartilhamento de tela {#webcam-and-screen-sharing}
 
-::sample choose-what-the-call-shows--components-calls-tsx
+Compartilhar vídeo abre espaço para fluxos visuais: identificar objetos em uma mesa, fazer quizzes com cartas físicas ([exemplo](https://x.com/technofantasyy/status/2031124673552097412)), receber orientação enquanto joga ([exemplo](https://x.com/iamneubert/status/2031160102452081046)), percorrer slides ou pedir opiniões sobre um layout na sua ferramenta de design.
 
-| | |
-| --- | --- |
-| `AvatarVideo` | O personagem |
-| `UserVideo` | A câmera da própria pessoa |
-| `ScreenShareVideo` | A tela compartilhada |
-| `ControlBar` | Os botões, com um jeito rápido de parar de compartilhar |
+> [!NOTE] Compatibilidade
+> Webcam e compartilhamento de tela funcionam com personagens **predefinidos** e com personagens **personalizados** que usam uma **voz predefinida**. Personagens personalizados com **voz personalizada** não têm suporte a webcam nem compartilhamento de tela.
 
-## Peça a tela antes da chamada {#ask-for-the-screen-before-the-call}
+## Webcam {#webcam}
 
-Os navegadores perguntam antes de compartilhar uma tela. Para fazer isso primeiro, obtenha a tela você mesmo e passe-a como `initialScreenStream`.
+A webcam fica ligada por padrão na UI padrão. A prop `video` controla se a câmera inicia quando a sessão se conecta; `<UserVideo>` renderiza a prévia local.
+
+```tsx Webcam ativada (layout padrão)
+<AvatarCall avatarId="music-superstar" connectUrl="/api/avatar/connect">
+  <AvatarVideo />
+  <UserVideo />
+  <ControlBar />
+</AvatarCall>
+```
+
+Para entrar sem enviar vídeo da câmera, defina `video={false}`:
+
+```tsx Desativar a webcam ao conectar
+<AvatarCall avatarId="music-superstar" connectUrl="/api/avatar/connect" video={false} />
+```
+
+## Compartilhamento de tela {#screen-sharing}
+
+Passe `showScreenShare` para `ControlBar` para que os usuários iniciem o compartilhamento pelos controles integrados e adicione `<ScreenShareVideo>` para mostrar o conteúdo compartilhado no layout.
+
+```tsx Controle e prévia do compartilhamento de tela
+<AvatarCall avatarId="music-superstar" connectUrl="/api/avatar/connect">
+  <AvatarVideo />
+  <ScreenShareVideo />
+  <ControlBar showScreenShare />
+</AvatarCall>
+```
+
+Durante o compartilhamento, a `ControlBar` padrão mostra um aviso com uma ação rápida **Stop**.
+
+### Comece a compartilhar antes de a sessão se conectar {#start-sharing-before-the-session-connects}
+
+Se quiser que o navegador peça a permissão de compartilhamento **antes** de a chamada se conectar, capture primeiro um `MediaStream` e passe-o como `initialScreenStream`:
 
 ::sample choose-what-the-call-shows--components-screensharecall-tsx
 
-Se a pessoa disser não, o navegador gera um erro. Capture-o e ofereça a chamada sem a tela.
+Para ligar e desligar câmera, microfone e compartilhamento de tela por código em uma sessão, use o hook `useLocalMedia`, documentado na [mesma seção do README](https://github.com/runwayml/avatars-sdk-react#webcam--screen-sharing).
 
-## Adicione seus próprios botões {#add-your-own-buttons}
+## Próximos passos {#next-steps}
 
-`useLocalMedia` liga e desliga o microfone, a câmera e a tela pelos seus próprios botões. [Crie uma integração](/characters/integration#design-it-yourself) tem um exemplo.
+- [Como criar a sua integração](/characters/integration): criação de sessões, rotas de servidor e uso do AvatarCall em um app real.
+- [SDK React no GitHub](https://github.com/runwayml/avatars-sdk-react): exemplos, referência de hooks e registro de alterações de @runwayml/avatars-react.

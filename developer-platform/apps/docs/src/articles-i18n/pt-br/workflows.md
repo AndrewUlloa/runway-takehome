@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Workflows
-summary: Monte várias etapas no app da Runway, publique-as e rode todas com uma requisição.
+summary: Crie um pipeline de geração em várias etapas como um grafo de nós no app da Runway, publique-o como endpoint privado e execute todas as etapas com uma única solicitação à API. Cada publicação cria um endpoint versionado, chamado pelo ID.
 type: concept
 updated: 2026-12-30
 related:
@@ -10,42 +9,40 @@ related:
   - /usage/request-tags: Veja quanto custou cada execução
 ---
 
-## O que é um workflow {#what-a-workflow-is}
+Um **Workflow** é um pipeline de geração que você cria como um grafo de nós no app da Runway e publica como endpoint privado no Runway Dev. Uma única solicitação executa todas as etapas (um modelo de linguagem que escreve prompts, modelos de imagem e vídeo, edições como juntar clipes ou adicionar áudio) e retorna as saídas que você escolheu expor.
 
-Um workflow é um grafo de etapas, chamadas de nós. Você o monta no app da Runway e conecta o resultado de um nó ao próximo.
+## O que é {#what-it-is}
 
-| | |
-| --- | --- |
-| Entrada | O texto, a imagem, o vídeo ou o som de partida |
-| Modelo | Cria uma imagem, um vídeo ou um som |
-| LLM | Escreve texto, muitas vezes um prompt para um nó seguinte |
-| Utilitário | Faz tarefas pequenas, como juntar clipes ou tirar um quadro de um vídeo |
+Um Workflow é um grafo de nós, e cada nó faz uma coisa:
 
-## Do app ao seu código {#from-the-app-to-your-code}
+* **Nós de entrada** guardam o texto, as imagens, o vídeo ou o áudio de que o pipeline parte.
+* **Nós de modelo** executam, cada um, um modelo de imagem, vídeo ou áudio.
+* **Nós de LLM** executam um modelo de linguagem que escreve ou reescreve texto, em geral prompts para nós seguintes.
+* **Nós utilitários** cuidam das etapas intermediárias, como extrair um quadro, juntar clipes, adicionar áudio ou separar um JSON em valores individuais.
 
-```states
-# No app da Runway
-Montar: Conecte os nós e teste-os
-Publicar: Escolha as entradas e saídas que as pessoas veem
+Você conecta a saída de um nó a uma entrada do mesmo tipo (texto, imagem, vídeo ou áudio) no nó seguinte. Ao publicar o Workflow como endpoint, escolhe quais entradas e saídas ele expõe.
 
-# No seu código
-Rodar: Envie o ID da versão e suas entradas
-Buscar: Leia as saídas quando a execução terminar
-```
+## Como funciona {#how-it-works}
 
-Cada vez que você publica, recebe uma nova versão com um ID próprio. Edições posteriores no app não a mudam, então seu código continua funcionando até você trocar para o novo ID.
+Cada publicação cria uma **versão** com ID próprio. Chamar `POST /v1/workflows/{id}` com esse ID inicia uma **execução** (invocation) do grafo, que você consulta até terminar.
+
+Uma versão publicada mantém o grafo com que foi publicada. Editar o Workflow no app da Runway não a altera; publicar de novo cria outra versão com um novo ID, então a integração só muda quando você troca o ID que ela chama.
 
 ## Quando usar um {#when-to-use-one}
 
-- Suas etapas são específicas do seu produto, e nenhuma [receita](/recipes) as cobre.
-- Pessoas que não escrevem código querem mudar as etapas.
-- Você quer uma requisição no lugar de muitas.
+Use um **Workflow** quando o pipeline tiver várias etapas específicas do seu produto ou quando pessoas que não escrevem código precisarem ajustá-lo. Use uma [receita](/recipes) quando a Runway já oferecer o material de que você precisa como endpoint pronto, um [Model Router](/model-routers) quando fizer chamadas de geração avulsas e quiser que o modelo seja escolhido a cada solicitação, e um [modelo base](/guides/models) quando uma etapa em um modelo for suficiente.
 
-Um workflow roda sempre as mesmas etapas. Ele não pode pular nem repetir uma conforme o resultado. Se precisar disso, faça as chamadas pelo seu próprio código.
+Um Workflow executa as mesmas etapas em toda solicitação; um grafo não tem condições nem laços. Se a execução de uma etapa depender de um resultado anterior, chame as etapas, ou vários Workflows, no seu próprio código.
+
+| | |
+| --- | --- |
+| Uma solicitação por pipeline | Envie as entradas uma vez e leia as saídas de uma única execução, em vez de encadear e aguardar cada geração no código. |
+| Criado e testado visualmente | Execute os nós um a um no app da Runway até a saída ficar certa e depois publique. Não é preciso código para mudar o pipeline. |
+| Endpoints versionados | Cada publicação recebe um ID próprio, então você decide quando a integração passa para uma nova versão. |
+| Erros por nó | Se uma etapa falhar, a execução informa qual nó falhou e por quê, junto com as saídas que terminaram. |
 
 ## Primeiros passos {#get-started}
 
-```cards
-[Publique um workflow](/workflows/publishing): Vincule seu workspace e receba um ID.
-[Rode um workflow](/workflows/running): Envie entradas e depois leia as saídas.
-```
+- [Publique um Workflow](/workflows/publishing): vincule um workspace do app da Runway ao projeto, publique um Workflow como endpoint e encontre o ID dele no portal do desenvolvedor.
+- [Execute um Workflow](/workflows/running): defina as entradas pelo ID do nó, aguarde a execução e leia as saídas, os erros dos nós e o custo.
+- [Referência da API](/api): veja os endpoints de Workflows no explorador interativo da API.

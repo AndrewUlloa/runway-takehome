@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Générer avec un routeur
-summary: Envoyez l’ID de votre routeur et ce que vous voulez. La réponse indique le modèle utilisé et son coût.
+title: Générer avec un Model Router
+summary: Appelez les points de terminaison Model Router de Runway avec un ID de configuration pour diriger la génération de vidéo, d’image ou d’audio vers le bon modèle. Lisez les métadonnées de la réponse, validez le routage par un essai à blanc HTTP et gérez les erreurs « aucun modèle éligible ».
 type: guide
 updated: 2026-12-30
 related:
@@ -10,61 +9,96 @@ related:
   - /errors/troubleshooting: Corriger une requête qui échoue
 ---
 
-## Avant de commencer {#before-you-start}
+Une fois la [configuration créée](/model-routers/configuration), routez une génération en appelant le point de terminaison de votre modalité, avec l’ID de configuration dans le champ `configId` et un contenu `input` indépendant du modèle :
 
-Il vous faut un [routeur](/model-routers/configuration). Ces exemples utilisent l’ID de configuration `preview-fast`, remplacez-le par le vôtre.
+| Modalité | Point de terminaison |
+| - | - |
+| Vidéo | `POST /v1/generate/video` |
+| Image | `POST /v1/generate/image` |
+| Audio | `POST /v1/generate/audio` |
 
-Envoyez le format avec `aspectRatio`, par exemple `16:9`. Les tailles que les modèles utilisent dans `ratio`, comme `1280:720`, ne fonctionnent pas ici.
+Le routeur retient les modèles éligibles pour cette modalité, en choisit un selon votre préférence d’optimisation, génère le résultat et le renvoie avec des métadonnées sur le modèle choisi.
 
-## Créer une vidéo {#make-a-video}
+## Générer une vidéo {#generate-video}
 
-Réglez `role` sur `first` pour commencer la vidéo avec votre image.
+Transmettez l’ID de configuration dans le champ `configId` et placez les options de génération dans `input`. Vous n’indiquez pas de `model` : le routeur le choisit.
 
 ::sample router-video
 
-## Créer une image {#make-an-image}
+**cURL**
 
-Vous pouvez demander jusqu’à dix images avec `outputCount`, et ajouter jusqu’à 16 images de référence.
+Si vous n’êtes pas encore prêt à écrire du code, vous pouvez tester l’API avec cURL.
+
+```sh cURL
+# Replace the config ID and example URL below with your own
+curl -X POST https://api.dev.runwayml.com/v1/generate/video \
+  -d '{
+    "configId": "preview-fast",
+    "input": {
+      "referenceImages": [
+        {
+          "uri": "https://upload.wikimedia.org/wikipedia/commons/8/85/Tour_Eiffel_Wikimedia_Commons_(cropped).jpg",
+          "role": "first"
+        }
+      ],
+      "promptText": "A timelapse on a sunny day with clouds flying by",
+      "aspectRatio": "16:9",
+      "duration": 5
+    }
+  }' \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+## Générer une image {#generate-image}
+
+Même principe que pour la vidéo : `configId` et un objet `input`. Pour une image, les champs d’`input` comprennent `promptText`, `referenceImages` (facultatif), `aspectRatio`, `resolution` et `outputCount`. Consultez la [référence de l’API](/api/routed-image) pour le schéma complet.
 
 ::sample router-image
 
-## Créer de l’audio {#make-audio}
+## Générer de l’audio {#generate-audio}
+
+Pour l’audio, utilisez `POST /v1/generate/audio`. Définissez `input.type` sur `speech` (lit `promptText` comme un script), `audio` (traite `promptText` comme la description du son voulu) ou `music` (traite `promptText` comme la description d’une chanson ou d’un morceau instrumental). Les champs facultatifs dépendent du type : `voice` choisit la voix, `referenceAudios` et `loop` ne s’appliquent qu’à `audio`, et `duration` accepte de 0,5 à 30 secondes pour `audio`, ou un nombre entier de 3 à 600 secondes pour `music`. Consultez la [référence de l’API](/api/routed-audio).
 
 ::sample router-audio
 
-`type` indique ce que `promptText` signifie :
+## Comprendre la réponse {#understand-the-response}
 
-| | |
-| --- | --- |
-| `speech` | Un texte à lire à voix haute. `voice` choisit qui le lit. |
-| `audio` | Un son à créer, de 0,5 à 30 secondes. Vous pouvez ajouter `referenceAudios`, ou le mettre en boucle avec `loop`. |
-| `music` | Une chanson ou un instrumental, de 3 à 600 secondes |
+Chaque réponse réussie contient des métadonnées décrivant la décision de routage, pour vous aider à déboguer et à comprendre le choix du modèle :
 
-## Voir ce qu’il a choisi {#see-what-it-picked}
+* Le **modèle** réellement utilisé.
+* L’**ID de configuration** appliqué.
+* La **préférence d’optimisation** en vigueur.
+* Le **coût réel** de la génération, en crédits.
 
-La réponse indique le modèle, le routeur, son objectif et le coût en crédits. Vous payez le [prix normal](/guides/pricing) de ce modèle.
+Vous êtes facturé pour le modèle choisi par le routeur, à son tarif standard. Consultez les [tarifs](/guides/pricing) de chaque modèle.
 
-## Tester gratuitement {#test-it-for-free}
+## Valider par un essai à blanc {#validate-with-a-dry-run}
 
-Ajoutez `dryRun` : rien n’est créé ni facturé. Vous recevez le modèle qu’il choisirait et une estimation du coût. Si la vraie requête devait échouer, celle-ci échoue de la même façon.
+Vous pouvez aujourd’hui effectuer un essai à blanc depuis l’API ou le portail développeur ; la prise en charge par les SDK arrive bientôt. Ces requêtes testent une décision de routage sans générer ni débiter de crédits. Appelez pour cela le point de terminaison de génération avec `dryRun: true` (avec curl ou tout client HTTP) :
 
 ::sample router-dry-run
 
-Les SDK n’ont pas encore de réglage pour cela, les exemples ajoutent donc le champ eux-mêmes. Un essai à blanc compte aussi dans vos [limites](/guides/limits).
+Un essai à blanc renvoie des métadonnées de même forme qu’une vraie génération : le modèle qui serait utilisé, l’ID de configuration et la préférence appliqués, et un coût **estimé** aux tarifs en vigueur. Aucune ressource n’est générée, stockée ni renvoyée, et rien n’est facturé comme génération. Si la requête et la configuration devaient produire une [erreur « aucun modèle éligible »](#no-eligible-model), l’essai renvoie cette même erreur : vous voyez exactement ce que ferait un appel réel.
 
-## Laisser un agent choisir {#let-an-agent-choose}
+> [!NOTE] Astuce
+> Les essais à blanc restent soumis aux limites de débit standard de l’API.
 
-Un script ou un agent peut ajuster un routeur tout seul :
+## Composer une boucle d’outils {#compose-a-tool-loop}
 
-1. Créez ou modifiez un routeur avec `/v1/routers`.
-2. Faites un essai à blanc avec l’entrée exacte que vous comptez envoyer.
-3. Lisez `model`, `estimatedCost` et `resolvedSettings` sous `routing`.
-4. Modifiez les réglages et recommencez, ou envoyez la vraie requête.
+Un schéma fiable pour les agents et l’automatisation :
+
+1. Créez ou mettez à jour une configuration avec `POST /v1/routers` (ou modifiez les réglages d’un ID existant).
+2. Si vous le souhaitez, faites un essai à blanc HTTP avec `dryRun: true` sur le point de terminaison que vous utiliserez (`/v1/generate/video`, `/v1/generate/image` ou `/v1/generate/audio`), avec le même `input`.
+3. Lisez `routing.model`, `routing.estimatedCost` et `routing.resolvedSettings`, puis ajustez la configuration ou l’entrée si le choix ou le coût ne convient pas.
+4. Appelez le vrai point de terminaison de génération (`generate.video.create`, `generate.image.create` ou `generate.audio.create` dans le SDK, ou HTTP sans `dryRun`), puis attendez la tâche (`waitForTaskOutput` / `wait_for_task_output`, ou interrogez `GET /v1/tasks/:id`).
+5. En cas d’erreur [aucun modèle éligible](#no-eligible-model), élargissez la liste d’autorisation, relevez le plafond de crédits de la modalité ou assouplissez le format ou la durée, puis refaites un essai.
+
+Gardez des contenus identiques entre l’essai et l’appel réel, à l’exception de `dryRun`, pour que la décision vérifiée corresponde à ce qui vous est facturé.
 
 ## Aucun modèle éligible {#no-eligible-model}
 
-Aucun modèle ne convient à la fois au routeur et à la requête. L’erreur nomme la règle qui a tout écarté. Vous pouvez :
+Une requête peut échouer si aucun modèle ne satisfait à la fois les contraintes de la configuration et la requête. L’erreur indique la ou les contraintes qui ont éliminé tous les modèles, par exemple un nombre maximal de crédits par génération incompatible avec la durée demandée.
 
-- Autorisez plus de modèles.
-- Augmenter la limite de prix pour ce type de résultat.
-- Demander moins, par exemple une vidéo plus courte ou un format plus courant.
+Pour y remédier, ajustez les contraintes de la configuration dans le portail développeur, généralement en activant d’autres modèles ou en augmentant le nombre maximal de crédits par génération pour cette modalité. Consultez [Configurer un Model Router](/model-routers/configuration) pour les réglages disponibles.

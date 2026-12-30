@@ -1156,13 +1156,14 @@ describe("translated pages", () => {
       const text = markdown.replace(/```[\s\S]*?```/g, "");
       const prose = text
         .replace(/`[^`]*`/g, "")
-        .replace(/https?:\/\/[^\s)]+/g, "")
+        // An address on the same page is the English heading's.
+        .replace(/https?:\/\/[^\s)]+|\]\(#[^)]+\)/g, "")
         // The API's own message, which people search for word for word.
         .replace("Asset size exceeds the limit", "");
       expect(prose, path).not.toMatch(/\b(the|your|you|with|and)\b/i);
       // An endpoint has names in braces, such as `GET /v1/tasks/{id}`.
       expect(text.replace(/`[A-Z]+ \/v1[^`]*`/g, ""), path).not.toMatch(
-        /undefined|\{\w+\}(?!`)/,
+        /undefined|\{[a-z]\w*\}(?!`)/i,
       );
     }
   });

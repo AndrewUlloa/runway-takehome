@@ -1,13 +1,11 @@
 ---
-outdated: true
 title: Product Ad
-summary: Transformez des photos d’un produit en publicité vidéo de 4 à 15 secondes.
+summary: La recette Product Ad génère des vidéos publicitaires cinématographiques à partir d’images de votre produit, de références de style facultatives et d’une direction créative.
 type: recipe
 updated: 2026-12-30
 related:
-  - /recipes/reference-media: Préparer vos photos
-  - /recipes/product-campaign-image: Des images fixes du même produit
-  - /recipes/product-ugc: Une personne présente le produit
+  - /recipes/product-campaign-image: des visuels de campagne fixes plutôt que de la vidéo
+  - /recipes/product-ugc: des vidéos promotionnelles de type influenceur
 ---
 
 ```facts
@@ -19,37 +17,41 @@ Version: `2026-07`
 
 ::playground
 
-## Ce que vous obtenez {#what-you-get}
+La recette **Product Ad** transforme des images de votre produit en une vidéo publicitaire soignée et cinématographique. Fournissez une ou plusieurs photos, des références de style facultatives et une direction créative : elle renvoie une vidéo prête à diffuser sur vos canaux payants et organiques.
 
-Une courte vidéo dont votre produit est le sujet. La recette étudie les photos, prévoit les plans et les filme.
+## Comment ça marche {#how-it-works}
 
-::result Image provisoire, non créée avec cette recette
+Envoyez une ou plusieurs images du produit, puis orientez le résultat avec des références de style facultatives, `productInfo` et un `userConcept` décrivant la direction créative. La recette analyse le produit, crée un storyboard et produit une courte vidéo. Elle renvoie une tâche à attendre pour obtenir le résultat final.
 
-## Choisir vos entrées {#choose-your-inputs}
+## Entrées {#inputs}
 
-```fields
-productImages | array | required | De une à dix photos du produit. La première est la plus importante.
-version | string | required | `2026-07`, `2026-06` ou `unsafe-latest`.
-styleImages | array | optional | Jusqu’à quatre images qui montrent la lumière, les couleurs et l’ambiance voulues.
-productInfo | string | optional | Ce qu’est le produit, en 2 500 caractères au plus.
-userConcept | string | optional | La scène, la caméra et l’histoire, en 3 500 caractères au plus.
-ratio | string | optional | 720p : `1280:720`, `720:1280`, `960:960` ou `834:1112`. 1080p : `1920:1080`, `1080:1920`, `1440:1440` ou `1248:1664`.
-duration | integer | optional | De 4 à 15 secondes. La valeur est 10 si vous l’omettez.
-audio | boolean | optional | Ajoute le son. Il est désactivé si vous l’omettez.
-```
+| Entrée | Obligatoire | Description |
+| - | - | - |
+| `version` | Oui | Version du workflow. Figez-la sur `2026-07` (version publique actuelle) ou `2026-06`. Utilisez `unsafe-latest` pour suivre la dernière version stable. |
+| `productImages` | Oui | D’une à dix images de référence du produit, sous forme d’objets `{ uri }`, idéalement sous plusieurs angles. La première sert de référence principale. |
+| `styleImages` | Non | Jusqu’à quatre images de référence de style (`{ uri }`) définissant l’éclairage, la palette et l’ambiance. Si vous en fournissez plusieurs, elles forment une planche d’ambiance. |
+| `productInfo` | Non | Description et caractéristiques du produit pour guider la direction créative (2500 caractères maximum). |
+| `userConcept` | Non | Direction créative : ton de la marque, détails de la scène, éclairage, mouvements de caméra et récit (3500 caractères maximum). |
+| `ratio` | Non | Format de sortie : `1280:720`, `720:1280`, `960:960`, `834:1112`, `1920:1080`, `1080:1920`, `1440:1440` ou `1248:1664`. |
+| `duration` | Non | Durée de la sortie en secondes (de 4 à 15). 10 par défaut. |
+| `audio` | Non | Indique s’il faut générer de l’audio. `false` par défaut. |
 
-## Lancer la recette {#run-it}
+`uri` accepte une URL HTTPS, une URI de téléversement Runway ou une [URI de données](/assets/inputs#images).
+
+## Exemple {#example}
 
 ::sample product-ad
 
-## Obtenir un meilleur résultat {#get-a-better-result}
+Les exemples SDK attendent le résultat final. Avec cURL, interrogez `GET /v1/tasks/{id}` pour obtenir l’état et l’URL de la vidéo : consultez [Utiliser l’API](/guides/using-the-api).
 
-- Envoyez des photos de face, de dos et de profil, pour que le produit soit fidèle sous tous les angles.
-- Laissez les photos montrer le produit. Utilisez `userConcept` pour la scène qui l’entoure.
+## Conseils pour de meilleurs résultats {#tips-for-best-results}
 
-## Ce que cela coûte {#what-it-costs}
+* **Montrez le produit sous plusieurs angles.** Fournissez des images de référence du produit sous plusieurs angles (face, dos et côtés) pour que le modèle le représente fidèlement et de façon cohérente dans toute la vidéo.
+* Utilisez des photos en haute résolution où le produit se détache nettement du fond.
+* Gardez le produit centré et dégagé ; évitez les fonds chargés dans l’image de référence.
+* Utilisez `userConcept` pour décrire la scène et la direction ; laissez les images définir l’apparence du produit.
+* Pour en savoir plus, consultez les [consignes pour les médias de référence](/recipes/reference-media).
 
-| Taille | 4 premières secondes | Par seconde ensuite | 10 secondes |
-| --- | --- | --- | --- |
-| 720p | 200 crédits | 36 crédits | 416 crédits, soit 4,16 $ |
-| 1080p | 216 crédits | 40 crédits | 456 crédits, soit 4,56 $ |
+## Référence {#reference}
+
+- [Référence de l’API Product Ad](/api/product-ad) : consultez les schémas complets de requête et de réponse dans l’explorateur interactif.

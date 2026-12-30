@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Créer votre compte
-summary: Obtenez un projet, une clé et des crédits. Vous pourrez ensuite appeler l’API.
+title: Installation et configuration de l’API
+summary: Configurez Runway Dev pour votre application. Suivez notre guide pour l’authentification, les environnements et la configuration initiale de l’intégration.
 type: guide
 updated: 2026-12-30
 related:
@@ -10,35 +9,34 @@ related:
   - /usage/organizations-and-roles: Décidez qui peut faire quoi
 ---
 
-## Créer un projet {#create-a-project}
+Runway propose les modèles de génération de vidéos les plus avancés. Quelques étapes rapides suffisent pour les utiliser dans votre application.
 
-[Inscrivez-vous](/sign-up) avec une adresse e-mail, Google ou Apple. Nommez ensuite votre premier projet. Un projet correspond à une intégration, avec ses propres clés et son utilisation. Vos crédits et vos membres appartiennent à votre [organisation](/guides/projects-and-environments).
+## Configurer un projet {#set-up-a-project}
 
-## Créer une clé {#create-a-key}
+Commencez par créer un compte dans [le portail développeur](/console/keys). Vous pourrez ensuite créer un projet. Un projet correspond à votre intégration et contient des ressources comme les clés API et la configuration.
 
-1. Ouvrez [Clés API](/console/keys) et créez une clé.
-2. Donnez-lui un nom qui dit qui l’utilise, comme « Serveur de préproduction ». Vous pourrez ainsi désactiver la bonne plus tard.
-3. Copiez-la dans un gestionnaire de mots de passe. La clé complète ne s’affiche qu’une fois.
+### Créer une clé {#create-a-key}
 
-Il faut le rôle Administrateur ou Développeur pour créer ou désactiver une clé.
+Une fois le projet créé, ouvrez l’onglet API Keys. Créez une clé et donnez-lui un nom explicite, comme « Tests de Matt », pour pouvoir la révoquer plus tard si nécessaire. La création et la désactivation de clés exigent le rôle Admin ou Developer : consultez [Projets et rôles](/usage/organizations-and-roles).
 
-> [!WARNING] Une clé appartient au projet
-> Elle continue de fonctionner après le départ de la personne qui l’a créée. Désactivez aussi la clé pour mettre fin à son accès.
+La clé ne s’affiche qu’une seule fois : copiez-la immédiatement en lieu sûr, par exemple dans un gestionnaire de mots de passe. Nous ne la redonnerons jamais en clair ; si vous la perdez, vous devrez la désactiver et en créer une autre.
 
-## Ajouter des crédits {#add-credits}
+Retirer un utilisateur de votre projet ne révoque pas son accès par clé API. Les clés étant liées au projet (et non à l’utilisateur), vous devez les désactiver séparément pour couper complètement l’accès.
 
-Les crédits paient les appels à l’API. Un crédit coûte 0,01 $ et l’achat minimum est de 10 $. [Ajoutez des crédits](/console/billing) avant votre première requête, car une clé sans crédits ne peut rien générer. Il faut le rôle Administrateur ou Administrateur de facturation.
+### Ajouter des crédits {#add-credits}
 
-## Définir la clé sur votre ordinateur {#set-the-key-on-your-computer}
+Avant d’utiliser l’API, vous devez ajouter des crédits à votre projet. Ils servent à payer les ressources de calcul utilisées par vos modèles. Rendez-vous dans l’onglet Billing du portail développeur pour en ajouter. Un paiement minimal de 10 $ (à 0,01 $ par crédit) est requis pour commencer. L’ajout de crédits exige le rôle Admin ou Billing admin.
 
-Les SDK et l’outil en ligne de commande lisent la clé dans `RUNWAYML_API_SECRET`.
+## Commencer votre intégration {#start-your-integration}
+
+Vous avez maintenant un projet et une clé : vous pouvez commencer à créer avec Runway Dev.
+
+### Utiliser votre clé API {#using-your-api-key}
+
+Vos requêtes à l’API doivent inclure votre clé API dans les en-têtes. Nos SDK l’ajoutent automatiquement si elle est définie dans la variable d’environnement `RUNWAYML_API_SECRET`. Pour vos tests, vous pouvez l’exporter dans votre shell :
 
 ::sample set-the-key-as-a-variable--macos-and-linux
 
 ::sample set-the-key-as-a-variable--windows
 
-Vous pouvez aussi la garder dans un fichier `.env`. Ajoutez ce fichier à `.gitignore` pour qu’il n’arrive jamais dans votre dépôt.
-
-::sample set-the-key-as-a-variable--env
-
-Sur un serveur, chargez la clé depuis un gestionnaire de secrets. Ne l’écrivez jamais dans votre code.
+En production, n’inscrivez pas votre clé en dur de cette façon. Chargez-la plutôt de façon sécurisée dans des variables d’environnement, avec un gestionnaire de secrets ou un outil similaire.

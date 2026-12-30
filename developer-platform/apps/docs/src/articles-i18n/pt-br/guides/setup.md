@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Criar sua conta
-summary: Tenha um projeto, uma chave e alguns créditos. Depois disso, você pode chamar a API.
+title: Configuração da API
+summary: Configure o Runway Dev para a sua aplicação. Siga o nosso guia de autenticação, ambientes e configuração inicial da integração.
 type: guide
 updated: 2026-12-30
 related:
@@ -10,35 +9,34 @@ related:
   - /usage/organizations-and-roles: Decida quem pode fazer o quê
 ---
 
-## Crie um projeto {#create-a-project}
+A Runway oferece os modelos de vídeo generativo mais avançados. Você pode começar a usá-los na sua aplicação em poucos passos.
 
-[Cadastre-se](/sign-up) com um endereço de e-mail, Google ou Apple. Depois, dê um nome ao seu primeiro projeto. Um projeto é a casa de uma integração e tem suas próprias chaves e uso. Seus créditos e membros pertencem à sua [organização](/guides/projects-and-environments).
+## Configure um projeto {#set-up-a-project}
 
-## Crie uma chave {#create-a-key}
+Primeiro, crie uma conta no [portal do desenvolvedor](/console/keys). Depois do cadastro, aparecerá a opção de criar um projeto. Um projeto corresponde à sua integração e contém recursos como chaves de API e configurações.
 
-1. Abra [Chaves de API](/console/keys) e crie uma chave.
-2. Dê um nome que diga quem a usa, como “Servidor de homologação”. Assim, você consegue desativar a chave certa depois.
-3. Copie-a para um gerenciador de senhas. A chave completa aparece só uma vez.
+### Crie uma chave {#create-a-key}
 
-Você precisa da função de Administrador ou Desenvolvedor para criar ou desativar uma chave.
+Depois de criar o projeto, abra a aba API Keys. Crie uma chave e dê a ela um nome descritivo, como "Testes do Matt", para poder revogá-la depois, se necessário. Criar e desativar chaves exige a função Admin ou Developer: veja [Projetos e funções](/usage/organizations-and-roles).
 
-> [!WARNING] Uma chave pertence ao projeto
-> Ela continua funcionando depois que você remove a pessoa que a criou. Desative também a chave para encerrar o acesso.
+A chave será mostrada uma única vez: copie-a imediatamente para um local seguro, como um gerenciador de senhas. Nunca mais mostraremos a chave em texto simples; se perdê-la, você precisará desativá-la e criar outra.
 
-## Adicionar créditos {#add-credits}
+Remover um usuário do projeto não revoga o acesso dele por chave de API. Como as chaves pertencem ao projeto (não ao usuário), é preciso desativá-las separadamente para cortar o acesso por completo.
 
-Os créditos pagam as chamadas à API. Um crédito custa US$ 0,01 e a compra mínima é de US$ 10. [Adicione créditos](/console/billing) antes da primeira requisição, porque uma chave sem créditos não gera nada. Você precisa da função de Administrador ou Administrador de cobrança.
+### Adicionar créditos {#add-credits}
 
-## Configure a chave no seu computador {#set-the-key-on-your-computer}
+Antes de usar a API, é preciso adicionar créditos ao projeto. Eles pagam os recursos de computação usados pelos modelos. Acesse a aba Billing no portal do desenvolvedor para adicionar créditos. É necessário um pagamento mínimo de US$ 10 (a US$ 0,01 por crédito) para começar. Adicionar créditos exige a função Admin ou Billing admin.
 
-Os SDKs e a ferramenta de linha de comando leem a chave de `RUNWAYML_API_SECRET`.
+## Comece a sua integração {#start-your-integration}
+
+Agora que você tem um projeto e uma chave, pode começar a criar no Runway Dev.
+
+### Como usar a sua chave de API {#using-your-api-key}
+
+Ao fazer solicitações à API, você precisa incluir a chave nos cabeçalhos. Os nossos SDKs a adicionam automaticamente se ela estiver na variável de ambiente `RUNWAYML_API_SECRET`. Para testes, você pode exportá-la no shell assim:
 
 ::sample set-the-key-as-a-variable--macos-and-linux
 
 ::sample set-the-key-as-a-variable--windows
 
-Você também pode guardá-la em um arquivo `.env`. Adicione esse arquivo ao `.gitignore` para que ele nunca chegue ao seu repositório.
-
-::sample set-the-key-as-a-variable--env
-
-Em um servidor, carregue a chave de um gerenciador de segredos. Nunca a escreva no código.
+Em um ambiente de produção, não escreva a chave diretamente assim. Carregue-a com segurança em variáveis de ambiente usando um gerenciador de segredos ou ferramenta semelhante.

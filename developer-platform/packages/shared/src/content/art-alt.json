@@ -1,9 +1,9 @@
 {
   "guides-setup": {
-    "ja": "アカウントを作成. ガイド. Runway Dev",
-    "ko": "계정 만들기. 가이드. Runway Dev",
-    "fr": "Créer votre compte. Guide. Runway Dev",
-    "pt-br": "Criar sua conta. Guia. Runway Dev"
+    "ja": "APIのセットアップと設定. ガイド. Runway Dev",
+    "ko": "API 설정 및 구성. 가이드. Runway Dev",
+    "fr": "Installation et configuration de l’API. Guide. Runway Dev",
+    "pt-br": "Configuração da API. Guia. Runway Dev"
   },
   "guides-api-keys": {
     "ja": "APIキー. ガイド. Runway Dev",
@@ -12,64 +12,64 @@
     "pt-br": "Chaves de API. Guia. Runway Dev"
   },
   "api-details-moderation": {
-    "ja": "コンテンツの審査. コンセプト. Runway Dev",
-    "ko": "콘텐츠 검토. 개념. Runway Dev",
-    "fr": "Modération du contenu. Concept. Runway Dev",
-    "pt-br": "Moderação de conteúdo. Conceito. Runway Dev"
+    "ja": "コンテンツモデレーションシステム. コンセプト. Runway Dev",
+    "ko": "콘텐츠 검수 시스템. 개념. Runway Dev",
+    "fr": "Système de modération des contenus. Concept. Runway Dev",
+    "pt-br": "Sistema de moderação de conteúdo. Conceito. Runway Dev"
   },
   "api-details-sdks": {
-    "ja": "SDKs. リファレンス. Runway Dev",
-    "ko": "SDKs. 레퍼런스. Runway Dev",
-    "fr": "SDKs. Référence. Runway Dev",
-    "pt-br": "SDKs. Referência. Runway Dev"
+    "ja": "ソフトウェア開発キット（SDK）. リファレンス. Runway Dev",
+    "ko": "소프트웨어 개발 키트(SDK). 레퍼런스. Runway Dev",
+    "fr": "Kits de développement logiciel (SDK). Référence. Runway Dev",
+    "pt-br": "Kits de desenvolvimento de software (SDKs). Referência. Runway Dev"
   },
   "api-details-versioning": {
-    "ja": "APIのバージョン. コンセプト. Runway Dev",
-    "ko": "API 버전. 개념. Runway Dev",
-    "fr": "Versions de l’API. Concept. Runway Dev",
-    "pt-br": "Versões da API. Conceito. Runway Dev"
+    "ja": "APIのバージョン管理ポリシー. コンセプト. Runway Dev",
+    "ko": "API 버전 관리 정책. 개념. Runway Dev",
+    "fr": "Politique de gestion des versions de l’API. Concept. Runway Dev",
+    "pt-br": "Política de versionamento da API. Conceito. Runway Dev"
   },
   "api-details-versions-2024-11-06": {
-    "ja": "バージョン2024-11-06. リファレンス. Runway Dev",
-    "ko": "버전 2024-11-06. 레퍼런스. Runway Dev",
-    "fr": "Version 2024-11-06. Référence. Runway Dev",
-    "pt-br": "Versão 2024-11-06. Referência. Runway Dev"
+    "ja": "APIバージョン2024-11-06. リファレンス. Runway Dev",
+    "ko": "API 버전 2024-11-06. 레퍼런스. Runway Dev",
+    "fr": "Version 2024-11-06 de l’API. Référence. Runway Dev",
+    "pt-br": "Versão 2024-11-06 da API. Referência. Runway Dev"
   },
   "assets-inputs": {
-    "ja": "入力. リファレンス. Runway Dev",
-    "ko": "입력. 레퍼런스. Runway Dev",
-    "fr": "Entrées. Référence. Runway Dev",
-    "pt-br": "Entradas. Referência. Runway Dev"
+    "ja": "APIの入力パラメータ. リファレンス. Runway Dev",
+    "ko": "API 입력 매개변수. 레퍼런스. Runway Dev",
+    "fr": "Paramètres d’entrée de l’API. Référence. Runway Dev",
+    "pt-br": "Parâmetros de entrada da API. Referência. Runway Dev"
   },
   "assets-outputs": {
-    "ja": "出力を保存する. リファレンス. Runway Dev",
-    "ko": "출력 저장하기. 레퍼런스. Runway Dev",
-    "fr": "Enregistrer vos résultats. Référence. Runway Dev",
-    "pt-br": "Salve suas saídas. Referência. Runway Dev"
+    "ja": "APIの出力形式. リファレンス. Runway Dev",
+    "ko": "API 출력 형식. 레퍼런스. Runway Dev",
+    "fr": "Formats de sortie de l’API. Référence. Runway Dev",
+    "pt-br": "Formatos de saída da API. Referência. Runway Dev"
   },
   "assets-uploads": {
-    "ja": "ファイルをアップロード. リファレンス. Runway Dev",
-    "ko": "파일 업로드. 레퍼런스. Runway Dev",
-    "fr": "Importer un fichier. Référence. Runway Dev",
-    "pt-br": "Enviar um arquivo. Referência. Runway Dev"
+    "ja": "一時アップロード. リファレンス. Runway Dev",
+    "ko": "임시 업로드. 레퍼런스. Runway Dev",
+    "fr": "Téléversements éphémères. Référence. Runway Dev",
+    "pt-br": "Uploads temporários. Referência. Runway Dev"
   },
   "characters": {
-    "ja": "Characters. コンセプト. Runway Dev",
-    "ko": "Characters. 개념. Runway Dev",
-    "fr": "Characters. Concept. Runway Dev",
-    "pt-br": "Characters. Conceito. Runway Dev"
+    "ja": "Runway Characters. コンセプト. Runway Dev",
+    "ko": "Runway Characters. 개념. Runway Dev",
+    "fr": "Runway Characters. Concept. Runway Dev",
+    "pt-br": "Runway Characters. Conceito. Runway Dev"
   },
   "characters-concepts": {
-    "ja": "基本の考え方. コンセプト. Runway Dev",
+    "ja": "基本概念. コンセプト. Runway Dev",
     "ko": "핵심 개념. 개념. Runway Dev",
-    "fr": "Notions de base. Concept. Runway Dev",
-    "pt-br": "Conceitos básicos. Conceito. Runway Dev"
+    "fr": "Concepts clés. Concept. Runway Dev",
+    "pt-br": "Conceitos principais. Conceito. Runway Dev"
   },
   "characters-create-your-own": {
-    "ja": "カスタムアバター. ガイド. Runway Dev",
-    "ko": "맞춤 아바타. 가이드. Runway Dev",
-    "fr": "Avatars personnalisés. Guide. Runway Dev",
-    "pt-br": "Avatares personalizados. Guia. Runway Dev"
+    "ja": "独自のキャラクターを作る. ガイド. Runway Dev",
+    "ko": "나만의 캐릭터 만들기. 가이드. Runway Dev",
+    "fr": "Créer vos propres personnages. Guide. Runway Dev",
+    "pt-br": "Crie os seus próprios personagens. Guia. Runway Dev"
   },
   "characters-custom-voice": {
     "ja": "カスタムの声. ガイド. Runway Dev",
@@ -90,10 +90,10 @@
     "pt-br": "ElevenLabs Agents. Guia. Runway Dev"
   },
   "characters-integration": {
-    "ja": "アプリに組み込む. ガイド. Runway Dev",
-    "ko": "앱에 통합하기. 가이드. Runway Dev",
-    "fr": "Créer une intégration. Guide. Runway Dev",
-    "pt-br": "Crie uma integração. Guia. Runway Dev"
+    "ja": "統合を構築する. ガイド. Runway Dev",
+    "ko": "통합 구축하기. 가이드. Runway Dev",
+    "fr": "Créer votre intégration. Guide. Runway Dev",
+    "pt-br": "Como criar a sua integração. Guia. Runway Dev"
   },
   "characters-livekit": {
     "ja": "LiveKit Agents. ガイド. Runway Dev",
@@ -102,28 +102,28 @@
     "pt-br": "LiveKit Agents. Guia. Runway Dev"
   },
   "characters-quickstart": {
-    "ja": "Charactersクイックスタート. クイックスタート. Runway Dev",
-    "ko": "Characters 빠른 시작. 빠른 시작. Runway Dev",
-    "fr": "Guide de démarrage Characters. Guide de démarrage. Runway Dev",
-    "pt-br": "Guia rápido do Characters. Guia rápido. Runway Dev"
+    "ja": "クイックスタート. クイックスタート. Runway Dev",
+    "ko": "빠른 시작. 빠른 시작. Runway Dev",
+    "fr": "Démarrage rapide. Guide de démarrage. Runway Dev",
+    "pt-br": "Início rápido. Guia rápido. Runway Dev"
   },
   "characters-screens": {
-    "ja": "カメラと画面. ガイド. Runway Dev",
-    "ko": "카메라와 화면. 가이드. Runway Dev",
-    "fr": "Caméra et écran. Guide. Runway Dev",
-    "pt-br": "Câmera e tela. Guia. Runway Dev"
+    "ja": "画面共有とカメラ映像. ガイド. Runway Dev",
+    "ko": "화면 공유 및 카메라 영상. 가이드. Runway Dev",
+    "fr": "Partage d’écran et flux de la caméra. Guide. Runway Dev",
+    "pt-br": "Compartilhamento de tela e câmera. Guia. Runway Dev"
   },
   "characters-tools": {
-    "ja": "ツールの呼び出し. コンセプト. Runway Dev",
-    "ko": "도구 호출. 개념. Runway Dev",
-    "fr": "Appel d’outils. Concept. Runway Dev",
-    "pt-br": "Chamada de ferramentas. Conceito. Runway Dev"
+    "ja": "ツール呼び出しの概要. コンセプト. Runway Dev",
+    "ko": "도구 호출 개요. 개념. Runway Dev",
+    "fr": "Présentation de l’appel d’outils. Concept. Runway Dev",
+    "pt-br": "Visão geral da chamada de ferramentas. Conceito. Runway Dev"
   },
   "characters-tools-best-practices": {
-    "ja": "ツールの上手な書き方. ガイド. Runway Dev",
-    "ko": "도구 모범 사례. 가이드. Runway Dev",
-    "fr": "Bonnes pratiques pour les outils. Guide. Runway Dev",
-    "pt-br": "Boas práticas para ferramentas. Guia. Runway Dev"
+    "ja": "ベストプラクティス. ガイド. Runway Dev",
+    "ko": "모범 사례. 가이드. Runway Dev",
+    "fr": "Bonnes pratiques. Guide. Runway Dev",
+    "pt-br": "Boas práticas. Guia. Runway Dev"
   },
   "characters-tools-client-tools": {
     "ja": "クライアントツール. ガイド. Runway Dev",
@@ -132,10 +132,10 @@
     "pt-br": "Ferramentas de cliente. Guia. Runway Dev"
   },
   "characters-tools-reference": {
-    "ja": "ツールのリファレンス. リファレンス. Runway Dev",
-    "ko": "도구 레퍼런스. 레퍼런스. Runway Dev",
-    "fr": "Référence des outils. Référence. Runway Dev",
-    "pt-br": "Referência de ferramentas. Referência. Runway Dev"
+    "ja": "リファレンス. リファレンス. Runway Dev",
+    "ko": "레퍼런스. 레퍼런스. Runway Dev",
+    "fr": "Référence. Référence. Runway Dev",
+    "pt-br": "Referência. Referência. Runway Dev"
   },
   "characters-tools-server-tools": {
     "ja": "サーバーツール. ガイド. Runway Dev",
@@ -144,40 +144,40 @@
     "pt-br": "Ferramentas de servidor. Guia. Runway Dev"
   },
   "characters-troubleshooting": {
-    "ja": "Charactersの問題を解決する. ガイド. Runway Dev",
-    "ko": "Characters 문제 해결하기. 가이드. Runway Dev",
-    "fr": "Résoudre les problèmes de Characters. Guide. Runway Dev",
-    "pt-br": "Resolva problemas do Characters. Guia. Runway Dev"
-  },
-  "characters-video-meeting": {
-    "ja": "ビデオ会議. ガイド. Runway Dev",
-    "ko": "화상 회의. 가이드. Runway Dev",
-    "fr": "Réunion vidéo. Guide. Runway Dev",
-    "pt-br": "Reunião por vídeo. Guia. Runway Dev"
-  },
-  "characters-widget": {
-    "ja": "埋め込みウィジェット. ガイド. Runway Dev",
-    "ko": "삽입 위젯. 가이드. Runway Dev",
-    "fr": "Widget intégré. Guide. Runway Dev",
-    "pt-br": "Widget incorporado. Guia. Runway Dev"
-  },
-  "errors-errors": {
-    "ja": "HTTPエラー. リファレンス. Runway Dev",
-    "ko": "HTTP 오류. 레퍼런스. Runway Dev",
-    "fr": "Erreurs HTTP. Référence. Runway Dev",
-    "pt-br": "Erros HTTP. Referência. Runway Dev"
-  },
-  "errors-task-failures": {
-    "ja": "失敗したタスクを直す. リファレンス. Runway Dev",
-    "ko": "실패한 작업 해결하기. 레퍼런스. Runway Dev",
-    "fr": "Corriger une tâche en échec. Référence. Runway Dev",
-    "pt-br": "Corrija uma tarefa que falhou. Referência. Runway Dev"
-  },
-  "errors-troubleshooting": {
     "ja": "トラブルシューティング. ガイド. Runway Dev",
     "ko": "문제 해결. 가이드. Runway Dev",
     "fr": "Dépannage. Guide. Runway Dev",
     "pt-br": "Solução de problemas. Guia. Runway Dev"
+  },
+  "characters-video-meeting": {
+    "ja": "Runwayのキャラクターを会議に招待する方法. ガイド. Runway Dev",
+    "ko": "회의에 Runway 캐릭터를 초대하는 방법. 가이드. Runway Dev",
+    "fr": "Inviter un personnage Runway à une réunion. Guide. Runway Dev",
+    "pt-br": "Como convidar um personagem da Runway para uma reunião. Guia. Runway Dev"
+  },
+  "characters-widget": {
+    "ja": "埋め込みウィジェット. ガイド. Runway Dev",
+    "ko": "임베드 위젯. 가이드. Runway Dev",
+    "fr": "Widget intégré. Guide. Runway Dev",
+    "pt-br": "Widget incorporado. Guia. Runway Dev"
+  },
+  "errors-errors": {
+    "ja": "HTTPエラーコード. リファレンス. Runway Dev",
+    "ko": "HTTP 오류 코드. 레퍼런스. Runway Dev",
+    "fr": "Codes d’erreur HTTP. Référence. Runway Dev",
+    "pt-br": "Códigos de erro HTTP. Referência. Runway Dev"
+  },
+  "errors-task-failures": {
+    "ja": "タスクの失敗に対処する. リファレンス. Runway Dev",
+    "ko": "작업 실패 처리하기. 레퍼런스. Runway Dev",
+    "fr": "Gérer les échecs de tâches. Référence. Runway Dev",
+    "pt-br": "Como tratar falhas de tarefas. Referência. Runway Dev"
+  },
+  "errors-troubleshooting": {
+    "ja": "APIトラブルシューティングガイド. ガイド. Runway Dev",
+    "ko": "API 문제 해결 가이드. 가이드. Runway Dev",
+    "fr": "Guide de dépannage de l’API. Guide. Runway Dev",
+    "pt-br": "Guia de solução de problemas da API. Guia. Runway Dev"
   },
   "guides-3d": {
     "ja": "3Dオブジェクトを作る. ガイド. Runway Dev",
@@ -216,10 +216,10 @@
     "pt-br": "Enterprise. Conceito. Runway Dev"
   },
   "guides-go-live": {
-    "ja": "本番に進む. ガイド. Runway Dev",
-    "ko": "출시하기. 가이드. Runway Dev",
-    "fr": "Passer en production. Guide. Runway Dev",
-    "pt-br": "Entrar em produção. Guia. Runway Dev"
+    "ja": "本番リリースのチェックリスト. ガイド. Runway Dev",
+    "ko": "프로덕션 출시 체크리스트. 가이드. Runway Dev",
+    "fr": "Liste de contrôle avant la mise en production. Guide. Runway Dev",
+    "pt-br": "Checklist de lançamento em produção. Guia. Runway Dev"
   },
   "guides-image": {
     "ja": "画像を作る. ガイド. Runway Dev",
@@ -234,10 +234,10 @@
     "pt-br": "Lidar com limites. Guia. Runway Dev"
   },
   "guides-mcp": {
-    "ja": "MCPに接続. ガイド. Runway Dev",
-    "ko": "MCP 연결. 가이드. Runway Dev",
-    "fr": "Connecter le MCP. Guide. Runway Dev",
-    "pt-br": "Conectar o MCP. Guia. Runway Dev"
+    "ja": "Runway Devに接続する. ガイド. Runway Dev",
+    "ko": "Runway Dev 연결하기. 가이드. Runway Dev",
+    "fr": "Connecter Runway Dev. Guide. Runway Dev",
+    "pt-br": "Conectar o Runway Dev. Guia. Runway Dev"
   },
   "guides-model-availability": {
     "ja": "モデルの提供状況. コンセプト. Runway Dev",
@@ -246,22 +246,22 @@
     "pt-br": "Disponibilidade dos modelos. Conceito. Runway Dev"
   },
   "guides-models": {
-    "ja": "モデル. リファレンス. Runway Dev",
-    "ko": "모델. 레퍼런스. Runway Dev",
-    "fr": "Modèles. Référence. Runway Dev",
-    "pt-br": "Modelos. Referência. Runway Dev"
+    "ja": "利用できるAIモデル. リファレンス. Runway Dev",
+    "ko": "사용 가능한 AI 모델. 레퍼런스. Runway Dev",
+    "fr": "Modèles d’IA disponibles. Référence. Runway Dev",
+    "pt-br": "Modelos de IA disponíveis. Referência. Runway Dev"
   },
   "guides-plugin": {
-    "ja": "プラグインをインストール. ガイド. Runway Dev",
-    "ko": "플러그인 설치. 가이드. Runway Dev",
-    "fr": "Installer le plugin. Guide. Runway Dev",
-    "pt-br": "Instalar o plugin. Guia. Runway Dev"
+    "ja": "Runway Devプラグインをインストールする. ガイド. Runway Dev",
+    "ko": "Runway Dev 플러그인 설치하기. 가이드. Runway Dev",
+    "fr": "Installer le plugin Runway Dev. Guide. Runway Dev",
+    "pt-br": "Instalar o plugin do Runway Dev. Guia. Runway Dev"
   },
   "guides-pricing": {
-    "ja": "料金. リファレンス. Runway Dev",
-    "ko": "요금. 레퍼런스. Runway Dev",
-    "fr": "Tarifs. Référence. Runway Dev",
-    "pt-br": "Preços. Referência. Runway Dev"
+    "ja": "APIの料金と費用. リファレンス. Runway Dev",
+    "ko": "API 요금 및 비용. 레퍼런스. Runway Dev",
+    "fr": "Tarifs et coûts de l’API. Référence. Runway Dev",
+    "pt-br": "Preços e custos da API. Referência. Runway Dev"
   },
   "guides-professional-outputs": {
     "ja": "プロ向けの出力. ガイド. Runway Dev",
@@ -294,10 +294,10 @@
     "pt-br": "Uso e desempenho. Guia. Runway Dev"
   },
   "guides-using-the-api": {
-    "ja": "APIの使い方. ガイド. Runway Dev",
-    "ko": "API 사용하기. 가이드. Runway Dev",
-    "fr": "Utiliser l’API. Guide. Runway Dev",
-    "pt-br": "Usar a API. Guia. Runway Dev"
+    "ja": "APIスタートガイド. ガイド. Runway Dev",
+    "ko": "API 시작 가이드. 가이드. Runway Dev",
+    "fr": "Guide de prise en main de l’API. Guide. Runway Dev",
+    "pt-br": "Guia de primeiros passos da API. Guia. Runway Dev"
   },
   "guides-video": {
     "ja": "画像を動かす. ガイド. Runway Dev",
@@ -324,16 +324,16 @@
     "pt-br": "Model Routers. Conceito. Runway Dev"
   },
   "model-routers-configuration": {
-    "ja": "ルーターを設定する. リファレンス. Runway Dev",
-    "ko": "라우터 설정하기. 레퍼런스. Runway Dev",
-    "fr": "Configurer un routeur. Référence. Runway Dev",
-    "pt-br": "Configure um router. Referência. Runway Dev"
+    "ja": "Model Routerの設定. リファレンス. Runway Dev",
+    "ko": "Model Router 구성하기. 레퍼런스. Runway Dev",
+    "fr": "Configurer un Model Router. Référence. Runway Dev",
+    "pt-br": "Como configurar um Model Router. Referência. Runway Dev"
   },
   "model-routers-generating": {
-    "ja": "ルーターで生成する. ガイド. Runway Dev",
-    "ko": "라우터로 생성하기. 가이드. Runway Dev",
-    "fr": "Générer avec un routeur. Guide. Runway Dev",
-    "pt-br": "Gere com um router. Guia. Runway Dev"
+    "ja": "Model Router経由の生成. ガイド. Runway Dev",
+    "ko": "Model Router로 생성하기. 가이드. Runway Dev",
+    "fr": "Générer avec un Model Router. Guide. Runway Dev",
+    "pt-br": "Como gerar com um Model Router. Guia. Runway Dev"
   },
   "models-ace_music_v1": {
     "ja": "ACE Music v1. モデル. Runway Dev",
@@ -960,10 +960,10 @@
     "pt-br": "Product UGC. Recipe. Runway Dev"
   },
   "recipes-reference-media": {
-    "ja": "参照メディア. リファレンス. Runway Dev",
-    "ko": "참조 미디어. 레퍼런스. Runway Dev",
-    "fr": "Médias de référence. Référence. Runway Dev",
-    "pt-br": "Mídia de referência. Referência. Runway Dev"
+    "ja": "参照素材のガイドライン. リファレンス. Runway Dev",
+    "ko": "참조 미디어 지침. 레퍼런스. Runway Dev",
+    "fr": "Consignes pour les médias de référence. Référence. Runway Dev",
+    "pt-br": "Diretrizes para mídia de referência. Referência. Runway Dev"
   },
   "sample-apps": {
     "ja": "サンプルアプリ. Recipe. Runway Dev",
@@ -972,16 +972,16 @@
     "pt-br": "Apps de exemplo. Recipe. Runway Dev"
   },
   "usage-attribution": {
-    "ja": "帰属表示. ポリシー. Runway Dev",
-    "ko": "출처 표시. 정책. Runway Dev",
-    "fr": "Attribution. Règles. Runway Dev",
-    "pt-br": "Atribuição. Política. Runway Dev"
+    "ja": "APIのクレジット表記の要件. ポリシー. Runway Dev",
+    "ko": "API 저작자 표시 요구 사항. 정책. Runway Dev",
+    "fr": "Exigences d’attribution de l’API. Règles. Runway Dev",
+    "pt-br": "Requisitos de atribuição da API. Política. Runway Dev"
   },
   "usage-autobilling": {
-    "ja": "自動チャージ. ガイド. Runway Dev",
-    "ko": "자동 충전. 가이드. Runway Dev",
-    "fr": "Rechargement automatique. Guide. Runway Dev",
-    "pt-br": "Recarga automática. Guia. Runway Dev"
+    "ja": "自動請求の設定. ガイド. Runway Dev",
+    "ko": "자동 청구 설정. 가이드. Runway Dev",
+    "fr": "Configurer la facturation automatique. Guide. Runway Dev",
+    "pt-br": "Configuração da cobrança automática. Guia. Runway Dev"
   },
   "usage-aws-marketplace": {
     "ja": "AWS Marketplace. ガイド. Runway Dev",
@@ -990,10 +990,10 @@
     "pt-br": "AWS Marketplace. Guia. Runway Dev"
   },
   "usage-organizations-and-roles": {
-    "ja": "プロジェクトとロール. リファレンス. Runway Dev",
-    "ko": "프로젝트 및 역할. 레퍼런스. Runway Dev",
-    "fr": "Projets et rôles. Référence. Runway Dev",
-    "pt-br": "Projetos e funções. Referência. Runway Dev"
+    "ja": "チームと権限を管理する. リファレンス. Runway Dev",
+    "ko": "팀 및 권한 관리하기. 레퍼런스. Runway Dev",
+    "fr": "Gérer les équipes et les autorisations. Référence. Runway Dev",
+    "pt-br": "Gerencie equipes e permissões. Referência. Runway Dev"
   },
   "usage-request-tags": {
     "ja": "リクエストのタグ. ガイド. Runway Dev",
@@ -1002,16 +1002,16 @@
     "pt-br": "Tags de requisição. Guia. Runway Dev"
   },
   "usage-tiers": {
-    "ja": "利用ティア. リファレンス. Runway Dev",
-    "ko": "사용 티어. 레퍼런스. Runway Dev",
-    "fr": "Paliers d’utilisation. Référence. Runway Dev",
-    "pt-br": "Níveis de uso. Referência. Runway Dev"
+    "ja": "APIの利用ティアと上限. リファレンス. Runway Dev",
+    "ko": "API 사용 등급 및 제한. 레퍼런스. Runway Dev",
+    "fr": "Niveaux d’utilisation et limites de l’API. Référence. Runway Dev",
+    "pt-br": "Níveis de uso e limites da API. Referência. Runway Dev"
   },
   "usage-workspace-reporting": {
-    "ja": "ワークスペースのレポート. ガイド. Runway Dev",
-    "ko": "워크스페이스 보고서. 가이드. Runway Dev",
-    "fr": "Rapports de l’espace de travail. Guide. Runway Dev",
-    "pt-br": "Relatórios do workspace. Guia. Runway Dev"
+    "ja": "ワークスペースの使用量、メンバー、監査ログをエクスポートする. ガイド. Runway Dev",
+    "ko": "워크스페이스 사용량, 멤버, 감사 로그 내보내기. 가이드. Runway Dev",
+    "fr": "Exporter l’utilisation, les membres et les journaux d’audit de l’espace de travail. Guide. Runway Dev",
+    "pt-br": "Exporte o uso, os membros e os logs de auditoria do workspace. Guia. Runway Dev"
   },
   "workflows": {
     "ja": "Workflows. コンセプト. Runway Dev",
@@ -1022,14 +1022,14 @@
   "workflows-publishing": {
     "ja": "ワークフローを公開する. ガイド. Runway Dev",
     "ko": "워크플로 게시하기. 가이드. Runway Dev",
-    "fr": "Publier un workflow. Guide. Runway Dev",
-    "pt-br": "Publique um workflow. Guia. Runway Dev"
+    "fr": "Publier un Workflow. Guide. Runway Dev",
+    "pt-br": "Como publicar um Workflow. Guia. Runway Dev"
   },
   "workflows-running": {
     "ja": "ワークフローを実行する. ガイド. Runway Dev",
     "ko": "워크플로 실행하기. 가이드. Runway Dev",
-    "fr": "Lancer un workflow. Guide. Runway Dev",
-    "pt-br": "Rode um workflow. Guia. Runway Dev"
+    "fr": "Exécuter un Workflow. Guide. Runway Dev",
+    "pt-br": "Como executar um Workflow. Guia. Runway Dev"
   },
   "api": {
     "ja": "APIリファレンス. リファレンス. Runway Dev",

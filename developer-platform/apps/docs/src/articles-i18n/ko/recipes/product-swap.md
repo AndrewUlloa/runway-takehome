@@ -1,13 +1,11 @@
 ---
-outdated: true
 title: Product Swap
-summary: 카메라 움직임, 빛, 장면은 그대로 두고 동영상 속 제품을 바꾸세요.
+summary: Product Swap 레시피는 참조 동영상과 참조 이미지를 받아 동영상 속 제품을 새 제품으로 바꿉니다. 성과가 좋은 광고를 새 제품으로 재사용하세요.
 type: recipe
 updated: 2026-12-30
 related:
-  - /recipes/reference-media: 바꾸기 좋은 동영상 고르기
-  - /recipes/product-ad: 동영상 대신 사진으로 시작하기
-  - /assets/inputs: 파일 형식과 크기
+  - /recipes/product-ad: 제품 동영상을 처음부터 생성하기
+  - /recipes/multi-shot-video: Multi-Shot Video
 ---
 
 ```facts
@@ -19,35 +17,41 @@ related:
 
 ::playground
 
-## 받게 되는 결과 {#what-you-get}
+**Product Swap** 레시피는 참조 동영상에 등장하는 제품을 새 제품으로 바꾸면서 원래의 카메라 움직임, 조명, 장면 구도를 유지합니다. 검증된 광고나 템플릿을 제품 카탈로그 전반에 재사용하는 가장 빠른 방법입니다.
 
-내 제품이 들어간 같은 동영상입니다. 좋은 광고 하나로 카탈로그 전체를 다룰 수 있습니다.
+## 작동 방식 {#how-it-works}
 
-## 입력 선택하기 {#choose-your-inputs}
+제품이 사용되는 모습이 이미 담긴 참조 동영상, 교체될 원래 제품의 이미지, 새 제품의 참조 이미지를 제공하세요. 레시피는 원래의 움직임, 프레이밍, 장면을 유지하면서 제품을 바꿉니다. 완성된 출력을 기다릴 수 있는 작업을 반환합니다.
 
-```fields
-referenceVideo | object | required | 바꿀 동영상. 길이는 1.8~15초.
-originalProductImage | object | required | 지금 동영상에 나오는 제품의 사진.
-newProductImages | array | required | 새 제품 사진 1~10장. 각각의 `view`를 `front`, `side`, `back`으로 표시하세요. 모든 각도가 한 장에 있는 이미지라면 `view`를 비워 두세요.
-version | string | required | `2026-06` 또는 `unsafe-latest`.
-duration | integer | optional | 4~15초. 비워 두면 10초입니다.
-resolution | string | optional | `720p` 또는 `1080p`. 비워 두면 `720p`입니다.
-audio | boolean | optional | 소리를 추가합니다. 비워 두면 켜집니다.
-```
+## 입력 {#inputs}
 
-## 실행하기 {#run-it}
+| 입력 | 필수 | 설명 |
+| - | - | - |
+| `version` | 예 | 워크플로 버전. 동작을 고정하려면 `2026-06`처럼 날짜가 지정된 버전을, 최신 안정 버전을 따라가려면 `unsafe-latest`를 사용하세요. |
+| `referenceVideo` | 예 | 바꿀 제품이 담긴 참조 동영상(`{ uri }` 형식). 길이는 1.8~15초여야 합니다. |
+| `originalProductImage` | 예 | 교체될 원래 제품의 이미지(`{ uri }` 형식). |
+| `newProductImages` | 예 | 새 제품의 참조 이미지 1~10개. 각각 `{ uri }`이며 선택적으로 `view`에 `front`, `side` 또는 `back`을 지정할 수 있습니다. 미리 구성한 단일 참조 시트도 지원됩니다(`view` 생략). |
+| `duration` | 아니요 | 출력 길이(초, 4~15). 기본값은 10입니다. |
+| `resolution` | 아니요 | 출력 해상도: `720p` 또는 `1080p`. 기본값은 `720p`입니다. |
+| `audio` | 아니요 | 오디오 생성 여부. 기본값은 `true`입니다. |
+
+`uri`는 HTTPS URL, Runway 업로드 URI 또는 [데이터 URI](/assets/inputs#images)를 받습니다.
+
+## 예시 {#example}
 
 ::sample product-swap
 
-## 더 나은 결과 얻기 {#get-a-better-result}
+SDK 예제는 완성된 출력을 기다립니다. cURL에서는 `GET /v1/tasks/{id}`를 폴링하여 상태와 출력 동영상 URL을 확인하세요. [API 사용하기](/guides/using-the-api)를 참고하세요.
 
-- 비슷한 것끼리 바꾸세요. 물병은 다른 물병으로 바꿀 수 있지만, 누군가 마시고 있는 병을 머리빗으로 바꿀 수는 없습니다.
-- 동영상에 나오는 면은 새 제품 사진도 모두 보내세요.
-- 제품이 계속 잘 보이는 동영상을 고르세요.
+## 최상의 결과를 위한 팁 {#tips-for-best-results}
 
-## 비용 {#what-it-costs}
+* **비슷한 제품끼리의 교체에 가장 적합합니다.** Product Swap은 새 제품이 원래 제품과 같은 맥락에 맞을 때 가장 잘 작동합니다. 예를 들어 같은 동영상에서 물병을 다른 스타일의 물병으로 바꾸는 경우입니다. 누군가 마시고 있는 물병을 헤어브러시로 바꾸는 것처럼, 참조 동영상에 새 제품으로는 하지 않을 동작이 나오면 잘 작동하지 않습니다.
+* **새 제품의 참조 각도를 동영상에 맞추세요.** 참조 동영상에서 제품이 여러 시점으로 보인다면, 여러 개의 `newProductImages`를 제공하고 각각에 `view`(`front`, `side` 또는 `back`)를 지정하여 모델이 제품을 처음부터 끝까지 정확히 묘사하도록 하세요.
+* 제품이 뚜렷하게 보이고 프레이밍이 일관된 참조 동영상을 선택하세요.
+* 가장 자연스럽게 교체하려면 새 제품의 범주와 대략적인 형태를 동영상 속 제품과 맞추세요.
+* 제품이 배경과 분리되고 조명이 좋은 깔끔한 제품 이미지를 사용하세요.
+* 자세한 내용은 [참조 미디어 지침](/recipes/reference-media)을 참고하세요.
 
-| 크기 | 처음 4초 | 이후 1초당 | 10초 |
-| --- | --- | --- | --- |
-| 720p | 212크레딧 | 36크레딧 | 428크레딧($4.28) |
-| 1080p | 228크레딧 | 40크레딧 | 468크레딧($4.68) |
+## 레퍼런스 {#reference}
+
+- [Product Swap API 레퍼런스](/api/product-swap): 대화형 탐색기에서 전체 요청 및 응답 스키마를 확인하세요.

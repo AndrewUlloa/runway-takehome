@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Rechargement automatique
-summary: Achetez des crédits automatiquement quand votre solde baisse, pour que votre application ne s’arrête pas.
+title: Configurer la facturation automatique
+summary: Configurez la facturation automatique pour Runway Dev : paiements, achats de crédits et seuils, pour générer des vidéos par IA sans interruption.
 type: guide
 updated: 2026-12-30
 related:
@@ -9,37 +8,33 @@ related:
   - /usage/organizations-and-roles: Qui peut l’activer
 ---
 
-## L’activer {#turn-it-on}
+Pour éviter que votre projet ne manque de crédits, la facturation automatique peut les recharger pour vous. [Créez un compte](/sign-up) pour commencer.
 
-Il vous faut le rôle Administrateur ou Administrateur de facturation. Il reste désactivé tant que vous ne l’activez pas vous-même.
+## Mettre en place la facturation automatique {#setting-up-autobilling}
 
-1. Ouvrez [Facturation](/console/billing) et configurez le rechargement automatique.
-2. Réglez **Recharger en dessous de**, le solde qui déclenche un achat.
-3. Réglez **Montant du rechargement**, les crédits à acheter. Le minimum est de 1 000 crédits, soit 10 $.
-4. Vérifiez le **Plafond mensuel**, le maximum qu’il peut dépenser en 30 jours. Vous pouvez le fixer plus bas que ne le permet votre palier.
-5. Ajoutez un moyen de paiement, puis activez le rechargement automatique.
+Dans l’onglet de facturation de votre projet, choisissez l’option de facturation automatique. Le rôle Admin ou Billing admin est nécessaire pour la configurer ou la modifier : consultez [Projets et rôles](/usage/organizations-and-roles).
 
-## Choisir les valeurs {#choose-the-numbers}
+Commencez par choisir les seuils de la facturation automatique :
 
-Runway vérifie votre solde une fois par heure. Fixez la première valeur au-dessus de ce que vous dépensez pendant l’heure la plus chargée, sinon vous pourriez être à court entre deux vérifications.
+1. La valeur « recharge below » est le seuil sous lequel vos crédits doivent être rechargés.
+2. La valeur « recharge amount » est le nombre de crédits achetés. Elle doit être d’au moins 1000 crédits (soit 10 $).
 
-Par exemple, 50 vidéos Gen-4.5 de cinq secondes prennent 3 000 crédits. Si vous pouvez en créer autant en une heure, rechargez en dessous de 3 000 au moins.
+Indiquez ensuite un moyen de paiement. Vous pouvez en ajouter un via Stripe.
 
-## Le maximum qu’il peut dépenser {#the-most-it-can-spend}
+## Déroulement de la facturation automatique {#autobilling-process}
 
-Il ne dépasse jamais votre plafond mensuel ni la limite de votre [palier](/usage/tiers) sur 30 jours. S’il reste moins que le montant du rechargement, il achète ce qui reste. S’il reste moins de 10 $, l’achat échoue.
+Toutes les heures, nous vérifions si votre solde est passé sous le seuil « recharge below ». Si c’est le cas, nous tentons de débiter le moyen de paiement enregistré du nombre de crédits indiqué par « recharge amount ». Une taxe de vente peut s’ajouter selon votre lieu de résidence.
 
-> [!NOTE] Proposition
-> Un plafond personnalisé est notre proposition. Aujourd’hui, seule existe la limite de votre palier.
+Si le paiement échoue, nous vous prévenons par e-mail et réessayons après 24 heures. En cas de nouvel échec, nous vous prévenons encore et faisons une dernière tentative 24 heures plus tard. Si les trois tentatives échouent, nous n’en faisons plus d’autre.
 
-## Le désactiver {#turn-it-off}
+### Rétablir la facturation automatique {#fixing-autobilling}
 
-Ouvrez [Facturation](/console/billing) et désactivez le rechargement automatique. Il s’arrête aussitôt, et vous gardez les crédits achetés. Vos appels échouent ensuite quand le solde atteint zéro : surveillez-le ou ajoutez des crédits vous-même.
+Selon la cause de l’échec, un nouveau moyen de paiement peut être nécessaire ou non. Un refus pour provision insuffisante n’en exige pas forcément, alors qu’un refus dû à une carte expirée en exige un.
 
-## Si un paiement échoue {#if-a-payment-fails}
+Une fois les nouvelles informations de paiement fournies, vous pouvez déclencher la facturation automatique à la main dans le portail. Si ce paiement réussit, la facturation automatique interrompue après trois échecs successifs est réactivée.
 
-Runway vous envoie un e-mail et réessaie après 24 heures, puis encore une fois 24 heures plus tard. Après trois échecs, il s’arrête.
+## Incidence des niveaux {#tier-considerations}
 
-1. Cherchez pourquoi. Une carte expirée doit être remplacée, mais pas forcément une carte sans provision.
-2. Corrigez le problème dans [Facturation](/console/billing), puis lancez le paiement à la main.
-3. Quand il réussit, le rechargement automatique reprend.
+Chaque niveau d’utilisation fixe une dépense mensuelle maximale : le nombre maximal de crédits que vous pouvez acheter sur une période de 30 jours. Si la dépense mensuelle restante de votre projet est inférieure à « recharge amount », la recharge est limitée à ce montant restant.
+
+Si la dépense mensuelle restante de votre projet est inférieure à 10 $, la facturation automatique échoue.

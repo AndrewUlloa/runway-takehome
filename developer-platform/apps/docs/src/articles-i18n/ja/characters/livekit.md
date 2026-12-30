@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: LiveKit Agents
-summary: LiveKitのエージェントをそのまま使えます。Runwayが、その言葉を話す顔を加えます。
+summary: Runway Charactersを、独自のLiveKit Agentのビジュアルレイヤーとして使えます。会話のパイプライン（STT、LLM、TTS）は自分で管理し、Runwayがリップシンクしたアバターの映像を提供します。
 type: guide
 updated: 2026-12-30
 related:
@@ -9,59 +8,78 @@ related:
   - /characters/integration: 会話をRunwayに任せる
 ---
 
-## それぞれの役割 {#who-does-what}
-
-```states
-# あなたのエージェント
-聞く: 話し声を文字にする
-考える: 話す内容を決める
-話す: 音声を作る
-# Runway
-見せる: 音声に合わせてキャラクターを描画する
-```
-
-言葉と声はエージェントが決めるので、Runwayのキャラクターに設定した性格と声は使われません。
+Runway Charactersと[LiveKit Agents](https://docs.livekit.io/agents/)を組み合わせると、パイプライン全体を自分で制御しながら、完全にカスタムの会話体験を構築できます。音声認識、言語モデル、テキスト読み上げはエージェントが担当します。Runwayはビジュアルレイヤーとして、音声を受け取り、アバターの映像を出力します。
 
 ## 始める前に {#before-you-start}
 
-[RunwayのAPIキー](/console/keys)、[LiveKit](https://cloud.livekit.io)のプロジェクトまたはサーバー、エージェントが使うモデルのキーが必要です。サンプルではGoogle Geminiを使います。
+必要なもの：
 
-## プラグインをインストール {#install-the-plugin}
+* [Runway APIキー](/console/keys)
+* [LiveKit Cloud](https://cloud.livekit.io)のプロジェクト（またはセルフホストのLiveKitサーバー）
+* [Google Gemini APIキー](https://ai.google.dev/gemini-api/docs/api-key)（または別のLLM/TTSプロバイダー）
+* プリセットID（`cat-character`など）、または[開発者ポータル](/console/keys)のカスタムアバターID
 
-Pythonの場合：
+## ガイド {#guide}
+
+### 1. プラグインをインストールする {#1-install-the-plugin}
 
 ::sample install-the-characters-packages--livekit-python
 
-Node.jsの場合：
-
 ::sample install-the-characters-packages--livekit-node-js
 
-次に、`.env`ファイルに以下を書きます。
+`.env`ファイルに次を設定します。
 
 ::sample settings-for-the-characters-integrations--livekit-env
 
-## キャラクターを追加する {#add-the-character}
-
-Pythonの場合：
+### 2. エージェントにAvatarSessionを追加する {#2-add-avatarsession-to-your-agent}
 
 ::sample use-a-character-in-a-livekit-agent--agent-worker-py
 
-Node.jsの場合：
-
 ::sample use-a-character-in-a-livekit-agent--agent-worker-ts
 
-自分のキャラクターを使うには、プリセットの代わりに、Pythonでは`avatar_id`、Node.jsでは`avatarId`を送ります。
+[開発者ポータル](/console/keys)のカスタムキャラクターを使うには、`preset_id` / `presetId`の代わりに`avatar_id` / `avatarId`を使います。
 
-LiveKitの[Agents Playground](https://docs.livekit.io/agents/start/playground/)で試してみましょう。エージェントの音声の横に、キャラクターの動画が表示されます。
+> [!NOTE] 注記
+> アバターの発話はエージェントのTTSが決めるため、Runwayのキャラクターに設定した声や性格は使われません。Runwayは合成済みの音声を受け取り、キャラクターの口の動きを合わせます。
 
-## 始められないときに知らせる {#tell-people-when-it-cant-start}
+`AvatarSession`のすべてのパラメータは、[LiveKitのRunwayプラグインガイド](https://docs.livekit.io/agents/models/avatar/plugins/runway/)をご覧ください。
 
-クレジットが足りないときなど、キャラクターが参加できないことがあります。どちらのサンプルもこのエラーを処理します。同時にページにもメッセージを送り、表示されない動画を待たせないようにしましょう。
+### 3. テストする {#3-test-it}
 
-## セッションを終了する {#end-the-session}
+[LiveKit Agents Playground](https://docs.livekit.io/agents/start/playground/)を開くと、フロントエンドを構築せずにエージェントをプレビューできます。会話を始め、エージェントの音声とともにアバターの映像トラックが表示されることを確認してください。
 
-キャラクターがルームにいる間は料金がかかります。エージェントが正常に終了すると、プラグインがキャラクターを止めます。相手が離れたら、必ず正常に終了するようにしてください。
+## セッションは速やかに終了する {#end-sessions-promptly}
 
-Pythonでは`max_duration`、Node.jsでは`maxDuration`も設定します。エージェントが突然止まっても、この時間でセッションが終わります。
+Runwayのリアルタイムのキャラクターセッションは、Runwayのアバターワーカーが動作している間、課金されます。プラグインは、LiveKitジョブの通常の終了時にRunwayのリアルタイムセッションをキャンセルします。そのため、ユーザーの退出時、エージェントの切断時、アプリによる会話の終了時に、エージェントの終了処理が必ず実行されるようにしてください。
 
-すべての設定は、LiveKitの[プラグインのガイド](https://docs.livekit.io/agents/models/avatar/plugins/runway/)にあります。
+セッションの長さを制限するには、`AvatarSession`のコンストラクターで`max_duration` / `maxDuration`（秒）を設定します。後処理の前にジョブが強制終了された場合、Runwayのセッションはこの上限まで続くことがあります。
+
+## 起動エラーを処理する {#handle-startup-errors}
+
+Runwayプロジェクトのクレジットが不足している場合やセッションのリクエストが無効な場合などは、キャラクターがLiveKitのルームに参加する前に`AvatarSession.start()`が失敗することがあります。ユーザーがアバターの映像トラックをいつまでも待つことがないよう、エージェントで起動エラーを捕捉し、アプリケーションレベルのメッセージをフロントエンドに送ってください。
+
+```python Python
+try:
+    await avatar.start(session, room=ctx.room)
+except Exception as exc:
+    print(f"failed to start Runway avatar: {exc}")
+    raise
+```
+
+```ts Node
+try {
+  await avatar.start(session, ctx.room);
+} catch (error) {
+  console.error('failed to start Runway avatar', error);
+  throw error;
+}
+```
+
+## 詳しく見る {#learn-more}
+
+- [LiveKitのRunwayプラグインガイド](https://docs.livekit.io/agents/models/avatar/plugins/runway/)：Runway Charactersプラグインの、LiveKitによる統合ガイド。
+- [LiveKit Agentsのドキュメント](https://docs.livekit.io/agents/)：LiveKit Agentsフレームワークの完全なリファレンス。モデル、プラグイン、ルーム管理、デプロイを扱います。
+- [Agents Playground](https://docs.livekit.io/agents/start/playground/)：フロントエンドを構築せずに、ブラウザでエージェントをテストできます。
+- [Pythonプラグインのソース](https://github.com/livekit/agents/tree/main/livekit-plugins/livekit-plugins-runway)：livekit/agentsモノレポのlivekit-plugins-runway。
+- [Nodeプラグインのソース](https://github.com/livekit/agents-js/tree/main/plugins/runway)：livekit/agents-jsモノレポの@livekit/agents-plugin-runway。
+- [ElevenLabs Agents](/characters/elevenlabs)：LiveKitエージェントの代わりに、独自のElevenLabsエージェントを利用します。

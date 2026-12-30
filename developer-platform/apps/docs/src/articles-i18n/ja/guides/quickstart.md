@@ -16,7 +16,7 @@ related:
 
 コーディングエージェントに、このクイックスタート全体を案内するよう頼みます。
 
-```text Prompt
+```text プロンプト
 Read https://docs.dev.runwayml.com/guides/quickstart.md and walk me through the quickstart steps.
 ```
 
@@ -92,7 +92,7 @@ PowerShellで次のコマンドを実行し、キーを貼り付けてEnterキ�
 
 モデルを指定して`generate`コマンドを使います。CLIは画像の生成が終わるまで待ち、現在のフォルダに`penguin.png`として保存します。同じ名前のファイルは置き換えられます。
 
-```sh Terminal
+```sh ターミナル
 runway generate --model seedream5_flash --prompt-text "An emperor penguin standing on snowy ice in bright polar daylight, wildlife documentary photography" --ratio 1024:1024 -o penguin.png
 ```
 
@@ -118,7 +118,7 @@ console.log(task.output[0]);
 
 実行します。`--env-file`は`.env`からキーを読み込みます（Node 20.6以降）。
 
-```sh Terminal
+```sh ターミナル
 node --env-file=.env image.mjs
 ```
 
@@ -144,7 +144,7 @@ print(task.output[0])
 
 実行します。
 
-```sh Terminal
+```sh ターミナル
 python image.py
 ```
 
@@ -152,7 +152,7 @@ python image.py
 
 `.env`からシェルにキーを読み込み、タスクを開始します。
 
-```sh Terminal
+```sh ターミナル
 source .env
 
 curl -X POST https://api.dev.runwayml.com/v1/text_to_image \
@@ -168,7 +168,7 @@ curl -X POST https://api.dev.runwayml.com/v1/text_to_image \
 
 次に、応答の`id`でタスクを確認します。
 
-```sh Terminal
+```sh ターミナル
 curl https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
@@ -182,7 +182,7 @@ curl https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID \
 
 ステップ3の`penguin.png`ファイルを渡すと、CLIがアップロードします。この動画モデルは複数のエンドポイントに対応しているため、`image-to-video`を指定します。
 
-```sh Terminal
+```sh ターミナル
 runway generate image-to-video --model seedance2_5_flash --prompt-image penguin.png --prompt-text "The penguin waddles to the edge of the ice and dives into the ocean with a splash" --ratio 960:960 --duration 5 -o penguin.mp4
 ```
 
@@ -212,7 +212,7 @@ console.log(task.output[0]);
 
 実行します。`IMAGE_URL`をステップ3で表示されたリンクに置き換え、引用符はそのまま残します。
 
-```sh Terminal
+```sh ターミナル
 node --env-file=.env video.mjs "IMAGE_URL"
 ```
 
@@ -242,7 +242,7 @@ print(task.output[0])
 
 実行します。`IMAGE_URL`をステップ3で表示されたリンクに置き換え、引用符はそのまま残します。
 
-```sh Terminal
+```sh ターミナル
 python video.py "IMAGE_URL"
 ```
 
@@ -250,7 +250,7 @@ python video.py "IMAGE_URL"
 
 `IMAGE_URL`を、ステップ3で完了したタスクの画像リンクに置き換え、引用符はそのまま残します。
 
-```sh Terminal
+```sh ターミナル
 curl -X POST https://api.dev.runwayml.com/v1/image_to_video \
   -d '{
     "model": "seedance2_5_flash",

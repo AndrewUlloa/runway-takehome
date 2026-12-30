@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Guia rápido do Characters
-summary: Rode um app de exemplo no seu computador e inicie uma chamada de vídeo com um personagem.
+title: Início rápido
+summary: Crie em 5 minutos um app React que faz chamadas de vídeo com um personagem da Runway.
 type: guide
 updated: 2026-12-30
 related:
@@ -9,37 +8,84 @@ related:
   - /characters/integration: Adicione uma chamada a um app que você já tem
 ---
 
-## Antes de começar {#before-you-start}
+Neste tutorial, vamos criar um app web em React que faz chamadas de vídeo com um personagem da Runway, em menos de 5 minutos.
 
-Você precisa do [Node.js](https://nodejs.org) 18 ou mais recente, um navegador com microfone e estas duas coisas:
+::video IRxGEaap4Wc Tutorial de início rápido
 
-1. [Uma chave de API](/console/keys). Copie-a ao criar, porque não dá para vê-la de novo.
-2. [Créditos](/console/billing). Uma chamada custa US$ 0,02 para começar e depois US$ 0,02 a cada 6 segundos.
+**Links úteis:**
 
-## Rode o app de exemplo {#run-the-sample-app}
+* [Conta do Runway Dev](/sign-up)
+* [Modelo do SDK de avatares da Runway](https://github.com/runwayml/avatars-sdk-react/tree/main/examples/nextjs-simple)
+
+## 1. Crie uma conta no Runway Dev {#1-create-a-runway-dev-account}
+
+Crie uma conta em [dev.runway.com](/sign-up).
+
+![Página de login do Runway Dev](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/quickstart/1.png)
+
+Ao fazer login, você verá a aba "Characters" na barra superior, com alguns personagens predefinidos. Vamos fazer uma chamada de vídeo com a personagem "Mina".
+
+![Aba Characters mostrando a personagem Mina](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/quickstart/2.png)
+
+## 2. Crie uma nova chave de API {#2-create-a-new-api-key}
+
+Acesse a aba **Manage** na barra superior e clique no botão **New API key** no canto superior direito.
+
+![Aba Manage com o botão New API key](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/quickstart/3.png)
+
+Dê um nome à chave e copie-a para um local seguro. Depois de fechar o pop-up, o valor não ficará mais disponível. Se precisar, você pode criar uma nova chave.
+
+![Campo de nome da chave de API](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/quickstart/4.png)
+
+![Janela para copiar a chave de API](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/quickstart/5.png)
+
+## 3. Adicione créditos {#3-add-credits}
+
+Na aba **Manage**, clique em **Billing** na barra lateral esquerda e adicione créditos à conta.
+
+![Página Billing](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/quickstart/6.png)
+
+![Adição de créditos](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/quickstart/7.png)
+
+## 4. Baixe o modelo de app React {#4-download-the-react-app-template}
+
+No terminal, execute este comando para copiar o [modelo](https://github.com/runwayml/avatars-sdk-react/tree/main/examples/nextjs-simple) para o seu diretório local:
 
 ::sample start-from-a-characters-template--next-js
 
-Antes da última linha, copie `.env.example` para `.env` e cole sua chave nele. Não coloque esse arquivo no Git.
+## 5. Instale os pacotes {#5-install-packages}
 
-Não usa React? Comece por este:
+Confirme que você está usando **Node.js 18+** e instale as dependências:
 
-::sample start-from-a-characters-template--without-react
+```bash Terminal
+npm install
+```
 
-## Inicie uma chamada {#start-a-call}
+## 6. Defina a sua chave de API {#6-set-your-api-key}
 
-1. Abra `http://localhost:3000`.
-2. Escolha **Mina**.
-3. Permita o microfone no navegador e diga olá.
+Copie o arquivo `.env.example` como `.env` e cole a sua chave de API:
 
-Mina responde em voz alta, em vídeo. Encerre a chamada ao terminar, porque ela é cobrada enquanto estiver aberta.
+::sample set-the-key-as-a-variable--env
 
-## Se a chamada não começar {#if-the-call-doesnt-start}
+## 7. Execute o app {#7-run-the-app}
 
-| | |
-| --- | --- |
-| A chave é recusada | Copie a chave inteira de novo e veja se ela ainda está ativa em [Chaves de API](/console/keys). |
-| Não há créditos | Adicione em [Cobrança](/console/billing) e tente de novo. |
-| Não há som | Veja se o navegador pode usar seu microfone. |
+```bash Terminal
+npm run dev
+```
 
-Há mais respostas em [Resolva problemas do Characters](/characters/troubleshooting).
+O servidor inicia em [http://localhost:3000](http://localhost:3000/). Clique na personagem Mina para começar uma conversa.
+
+![Tela de seleção de personagem](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/quickstart/8.png)
+
+![Chamada de vídeo ativa](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/quickstart/9.png)
+
+## Solução de problemas {#troubleshooting}
+
+* **Erros de chave de API:**
+  * Confirme que copiou a chave de API inteira. Ela começa com `key_`, seguido de 128 caracteres hexadecimais.
+  * Confirme que a chave está ativa. Chaves desativadas são rejeitadas.
+* **Sem créditos:** confirme que a sua conta do Runway Dev tem créditos antes de iniciar uma chamada.
+
+## Próximos passos {#next-steps}
+
+- [Crie os seus próprios personagens](/characters/create-your-own): crie o seu próprio personagem a partir de uma única imagem, sem treinamento.

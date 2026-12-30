@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Outils serveur
-summary: Laissez un personnage chercher une information sur votre serveur, puis en parler.
+summary: Des appels d’outils côté serveur dont les valeurs de retour alimentent la conversation, pour que le personnage s’appuie sur des données réelles.
 type: guide
 updated: 2026-12-30
 related:
@@ -9,41 +8,114 @@ related:
   - /characters/tools/reference: Limites et solutions
 ---
 
-## Envoyer l’outil avec la session {#send-the-tool-with-the-session}
+Connectez votre personnage à des données et systèmes externes. Les outils serveur lui permettent de récupérer des données en direct, d’appeler des API et d’interroger des bases de données ; les résultats alimentent la conversation pour qu’il s’appuie sur des informations réelles.
+
+Contrairement aux [outils client](/characters/tools/client-tools), les outils serveur renvoient leurs résultats au LLM. Utilisez-les pour une authentification côté serveur, des recherches en base de données ou toute donnée qui influence ce que dit ensuite le personnage.
+
+## Guide {#guide}
+
+### 1. Déclarer les outils à la création de la session {#1-declare-tools-at-session-creation}
+
+Sur votre serveur, déclarez les outils `backend_rpc` lors de la création de la session :
 
 ::sample session-with-tools
 
-## Répondre depuis votre serveur {#answer-on-your-server}
+### 2. Configurer le gestionnaire RPC {#2-set-up-the-rpc-handler}
 
-Installez `@runwayml/avatars-node-rpc`. Il rejoint l’appel et exécute votre fonction chaque fois que le personnage utilise l’outil.
-
-```sh Terminal
-npm install @runwayml/avatars-node-rpc
-```
+Connectez le gestionnaire RPC avec [`@runwayml/avatars-node-rpc`](https://github.com/runwayml/avatars-node-rpc). Transmettez votre clé API et l’ID de session : le package appelle `/connect_backend` et rejoint le salon automatiquement :
 
 ::sample answer-a-character-s-server-tools--server-tools-ts
 
-Lancez-le quand la session est `READY` ou `RUNNING`. Démarrez ensuite un appel et demandez où est une commande. Le personnage dit ce que votre fonction a renvoyé.
+Si vous avez déjà appelé `/connect_backend` vous-même, transmettez plutôt les identifiants obtenus :
 
-> [!WARNING] Vérifiez ce qui est demandé
-> Les valeurs viennent d’une conversation, traitez-les donc comme toute donnée extérieure. Vérifiez que la personne peut voir la commande avant de la renvoyer.
+```ts TypeScript
+const handler = await createRpcHandler({
+  credentials: {
+    url: 'wss://livekit.example.com',
+    token: '<jwt>',
+    roomName: '<room-name>',
+  },
+  tools: {
+    check_order_status: async (args) => {
+      const order = await db.orders.find(String(args.order_id));
+      return { status: order.status, eta: order.eta };
+    },
+  },
+});
+```
 
-## Fixer le délai {#set-the-time-limit}
+### 3. Tester {#3-test-it}
 
-Le personnage attend une réponse pendant 4 secondes. Vous pouvez régler `timeoutSeconds` de 1 à 8.
+Lancez une conversation et demandez par exemple « Où en est ma commande 12345 ? ». Votre gestionnaire se déclenche et le personnage répond avec les données renvoyées : « Votre commande a été expédiée ! Elle devrait arriver d’ici le 7 mai. »
+
+Consultez le [README de `@runwayml/avatars-node-rpc`](https://github.com/runwayml/avatars-node-rpc#api) pour la liste complète des options.
+
+## Délai d’expiration {#timeout}
+
+Les outils serveur acceptent un champ `timeoutSeconds`, qui définit la durée pendant laquelle le personnage attend la réponse de votre gestionnaire.
+
+| Réglage | Valeur |
+| - | - |
+| Par défaut | **4 secondes** |
+| Minimum | 1 seconde |
+| Maximum | 8 secondes |
+
+Si votre gestionnaire ne répond pas à temps, l’appel est considéré comme échoué et le personnage poursuit la conversation sans le résultat.
+
+Choisissez un délai qui couvre la latence prévue de votre gestionnaire, avec une petite marge. Si votre backend appelle des API externes, envisagez de dépasser la valeur par défaut :
 
 ::sample session-with-weather-tool
 
-Si votre fonction met plus de temps, l’appel continue sans la réponse. Pour les recherches lentes, récupérez les données avant l’appel ou gardez-en une copie.
+## Gestion des erreurs {#error-handling}
 
-## En cas de problème {#when-something-goes-wrong}
+Si un gestionnaire d’outil **lève une erreur**, le message est renvoyé au worker : le modèle peut ainsi signaler l’échec au lieu d’attendre l’expiration du délai.
 
-| | |
-| --- | --- |
-| Votre fonction renvoie une erreur | Le personnage entend le message, écrivez-en donc un qu’il puisse répéter à quelqu’un |
-| Votre serveur quitte l’appel | Les outils ne répondent plus et dépassent le délai. `onDisconnected` vous prévient. |
-| Un second serveur tente de rejoindre l’appel | Il est refusé. Chaque session n’en accepte qu’un. |
+```ts TypeScript
+tools: {
+  check_order_status: async (args) => {
+    const order = await db.orders.find(String(args.order_id));
+    if (!order) {
+      throw new Error('Order not found');
+    }
+    return { status: order.status, eta: order.eta };
+  },
+},
+```
 
-## Utiliser aussi des outils client {#use-client-tools-too}
+Autres points à connaître :
 
-Placez les deux types dans la même liste `tools`. Écoutez les outils client dans le navigateur et répondez ici aux outils serveur. La dernière version de [ce fichier](/characters/tools/client-tools#send-them-with-the-session) montre comment faire.
+* **Un gestionnaire par session** — l’API impose une seule connexion RPC backend par session. Un second appel à `/connect_backend` est refusé.
+* **Gestion des déconnexions** — si le gestionnaire se déconnecte en cours de session, les appels RPC en attente expirent. Utilisez le callback `onDisconnected` pour le détecter.
+
+## Combiner avec les événements client {#combining-with-client-events}
+
+Vous pouvez utiliser des outils serveur et des [outils client](/characters/tools/client-tools) dans la même session. Déclarez les deux types dans le tableau `tools` :
+
+```ts TypeScript
+import { openModalTool } from '@/lib/tools';
+
+await client.realtimeSessions.create({
+  model: 'gwm1_avatars',
+  avatar: { type: 'custom', avatarId },
+  tools: [
+    openModalTool,
+    {
+      type: 'backend_rpc',
+      name: 'check_order_status',
+      description: 'Look up a customer order',
+      parameters: [
+        { type: 'string', name: 'order_id', description: 'The order ID' },
+      ],
+    },
+  ],
+});
+```
+
+Côté client, abonnez-vous aux événements client comme d’habitude. Côté serveur, connectez le gestionnaire RPC pour les outils backend.
+
+## Étapes suivantes {#next-steps}
+
+- [Outils client](/characters/tools/client-tools) : outils sans retour qui pilotent votre interface — fenêtres modales, navigation et actions de page.
+- [Bonnes pratiques](/characters/tools/best-practices) : schémas de paramètres, limites et conseils de prompt pour des appels d’outils fiables.
+- [Exemple : météo en RPC](https://github.com/runwayml/avatars-sdk-react/tree/main/examples/nextjs-rpc-weather) : un assistant météo utilisant des outils RPC backend.
+- [Référence du SDK](https://github.com/runwayml/avatars-node-rpc) : documentation complète du gestionnaire RPC pour Node.

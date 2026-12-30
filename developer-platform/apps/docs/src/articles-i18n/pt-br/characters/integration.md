@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Crie uma integração
-summary: Coloque um personagem no seu app. Seu servidor inicia a chamada e o navegador entra nela.
+title: Como criar a sua integração
+summary: Saiba como integrar os avatares da Runway à sua aplicação com gerenciamento de sessões no servidor e componentes React.
 type: guide
 updated: 2026-12-30
 related:
@@ -10,79 +9,130 @@ related:
   - /characters/troubleshooting: Resolva uma chamada que não funciona
 ---
 
-## Como as partes se encaixam {#how-the-parts-fit}
+Este guia mostra como criar uma integração completa de avatar com o App Router do Next.js. Os mesmos padrões valem para outros frameworks React.
 
-```states
-# O navegador
-Pedir: A pessoa inicia uma chamada
-# Seu servidor
-Criar: Fazer uma sessão com sua chave
-Esperar: Verificar até ela ficar pronta
-Conectar: Obter os dados da chamada uma vez
-# A chamada
-Entrar: O navegador conecta e eles conversam
+> [!NOTE] Mantenha a sua chave de API segura
+> O seu `RUNWAYML_API_SECRET` nunca deve ser exposto ao cliente. Sempre crie as sessões no servidor. Se a chave for comprometida, troque-a imediatamente no [portal do desenvolvedor](/console/keys).
+
+## Visão geral da arquitetura {#architecture-overview}
+
+As sessões de avatar exigem um componente de servidor para manter a sua chave de API segura. O cliente nunca vê o segredo da API da Runway.
+
+```text Arquitetura
+┌─────────────────┐         ┌─────────────────┐         ┌─────────────────┐
+│     Client      │         │   Your Server   │         │   Runway API    │
+│  (React App)    │         │   (Next.js)     │         │                 │
+└────────┬────────┘         └────────┬────────┘         └────────┬────────┘
+         │                           │                           │
+         │  1. Request Session       │                           │
+         │  POST /api/avatar/session │                           │
+         │ ─────────────────────────►│                           │
+         │                           │                           │
+         │                           │  2. Create Session        │
+         │                           │  POST /v1/realtime_sessions
+         │                           │ ─────────────────────────►│
+         │                           │                           │
+         │                           │  3. Poll until ready      │
+         │                           │  GET /v1/realtime_sessions/:id
+         │                           │ ─────────────────────────►│
+         │                           │                           │
+         │                           │  4. Consume credentials   │
+         │                           │  POST /v1/realtime_sessions/:id/consume
+         │                           │ ─────────────────────────►│
+         │                           │                           │
+         │  5. Return credentials    │◄───────────────────────── │
+         │◄───────────────────────── │                           │
+         │                           │                           │
+         │  6. WebRTC connection     │                           │
+         │ ─────────────────────────────────────────────────────►│
+         │                           │                           │
 ```
 
-Sua chave fica no servidor. O navegador só recebe dados que valem para uma chamada.
+## Instalação {#installation}
 
-> [!WARNING] Guarde a chave no servidor
-> Se uma chave chegar a um navegador ou repositório público, [troque-a](/guides/api-keys) na hora.
-
-## Instale os pacotes {#install-the-packages}
+Instale o SDK de servidor da Runway e o cliente React:
 
 ::sample install-the-characters-packages--react
 
-No servidor, defina `RUNWAYML_API_SECRET` com sua [chave de API](/console/keys).
+`@runwayml/avatars-react` já inclui automaticamente o núcleo independente de framework (`@runwayml/avatars`).
 
-## Adicione a rota do servidor {#add-the-server-route}
+## Configuração do servidor {#server-setup}
 
-Esta rota cria uma sessão, espera por ela e retorna o que o navegador precisa. Ela é para Next.js, mas os mesmos passos funcionam em qualquer servidor.
+Crie uma rota de API que cuide da criação das sessões. Esse endpoint recebe do cliente um ID de avatar, cria uma sessão na Runway, consulta até ficar pronta, obtém as credenciais e as devolve ao cliente.
+
+O cliente também pode passar os campos opcionais `personality` e `startScript` para [substituir os padrões do avatar](/characters/concepts#per-call-overrides) nesta sessão, o que é útil para incluir contexto específico do usuário, como o nome.
 
 ::sample add-a-character-to-a-next-js-app--app-api-avatar-session-route-ts
 
-Antes de publicar, verifique quem está pedindo. Sem isso, quem achar a rota pode iniciar chamadas que você paga.
+> [!NOTE] Salve o ID da sessão
+> O `sessionId` retornado por `client.realtimeSessions.create()` também é o `conversationId` dessa chamada. Guarde-o com o seu registro da chamada se quiser obter depois `transcript` ou `recordingUrl` em `GET /v1/avatars/{id}/conversations/{conversationId}`.
 
-Salve o ID da sessão nos seus registros. Você precisa dele depois para [ler a chamada](/characters/concepts#read-a-call-afterwards).
+Defina a sua chave de API como variável de ambiente:
 
-## Mostre a chamada {#show-the-call}
+```bash .env.local
+# .env.local
+RUNWAYML_API_SECRET=your_api_key_here
+```
 
-`AvatarCall` conecta e desenha a chamada inteira para você.
+## Integração no cliente {#client-integration}
+
+### Simples: AvatarCall {#simple-avatarcall}
+
+A forma mais simples de adicionar um avatar é com o componente `AvatarCall`. Ele cuida da conexão WebRTC e renderiza uma UI padrão.
 
 ::sample add-a-character-to-a-next-js-app--app-page-tsx
 
-Troque `customer-service` pelo ID do [seu próprio personagem](/characters/create-your-own).
+Para usar um avatar personalizado criado no portal do desenvolvedor, troque `"customer-service"` pelo ID do seu avatar.
 
-### Deixe as pessoas compartilharem a tela {#let-people-share-their-screen}
+### Webcam e compartilhamento de tela {#webcam-and-screen-sharing}
+
+Durante uma chamada, o avatar pode usar a **sua webcam** e/ou a **sua tela** como contexto visual, por exemplo, em demonstrações, slides ou para mostrar algo na câmera. Ative isso com [`@runwayml/avatars-react`](https://github.com/runwayml/avatars-sdk-react/blob/main/README.md); webcam e compartilhamento de tela fazem parte da **mesma sessão em tempo real** do áudio (a chamada WebRTC normal).
+
+> [!NOTE] Voz personalizada
+> Avatares personalizados que usam uma **voz personalizada** não têm suporte a webcam nem compartilhamento de tela.
+
+Exemplo mínimo com a barra de controle padrão e o compartilhamento de tela ativado:
 
 ::sample add-a-character-to-a-next-js-app--app-screen-share-page-tsx
 
-[Câmera e tela](/characters/screens) mostra outras formas de fazer isso.
+### Totalmente personalizado: hooks {#fully-custom-hooks}
 
-### Crie seu próprio design {#design-it-yourself}
-
-Use `AvatarSession` quando quiser seus próprios botões e layout. `useAvatarSession` informa o estado da chamada, e `useLocalMedia` liga e desliga o microfone e a câmera.
+Para ter controle total da UI, use `AvatarSession` com hooks. Este exemplo mostra como criar uma interface personalizada com `useAvatarSession` para o estado da sessão e `useLocalMedia` para os controles de microfone e webcam:
 
 ::sample add-a-character-to-a-next-js-app--components-customavatarui-tsx
 
-## Sem React {#without-react}
+Veja mais componentes, hooks e exemplos, incluindo a seção completa **Webcam & Screen Sharing**, no [README do SDK React](https://github.com/runwayml/avatars-sdk-react/blob/main/README.md). Sobre **ferramentas de cliente** (chamadas de ferramentas de UI) e **ferramentas de servidor** (com valores de retorno), veja [Chamada de ferramentas](/characters/tools).
 
-Instale o pacote básico. Ele funciona com Svelte, Vue ou uma página comum.
+## Navegadores compatíveis {#browser-support}
+
+O SDK Avatars usa WebRTC para comunicação em tempo real:
+
+| Navegador | Versão mínima |
+| - | - |
+| Chrome | 74+ |
+| Firefox | 78+ |
+| Safari | 14.1+ |
+| Edge | 79+ |
+
+Os usuários precisam permitir o acesso ao microfone quando solicitado. O acesso à webcam é necessário se o vídeo do usuário estiver ativado.
+
+### Não usa React? {#not-using-react}
+
+A maioria das equipes usa **`@runwayml/avatars-react`** (acima). Se você usa Svelte, Vue ou HTML puro, use **`@runwayml/avatars`**: o mesmo fluxo de sessão deste guia ([configuração do servidor](#server-setup)), sem React.
 
 ::sample install-the-characters-packages--without-react
 
-Mantenha a mesma rota do servidor. No navegador, `streamTo` entra na chamada e mostra o personagem em um elemento de vídeo.
+#### Início rápido {#quick-start}
+
+A rota do servidor continua a mesma. No navegador, `streamTo` executa a chamada de consumo, entra na sala do LiveKit e anexa o vídeo do avatar a um elemento:
 
 ::sample add-a-character-without-react--main-ts
 
-Para conectar primeiro e escolher o elemento de vídeo depois, chame `connect` com as credenciais e então `streamTo` na sessão.
+Use **`connect({ credentials })`** quando quiser primeiro uma sessão sem interface e depois **`session.streamTo(element)`** quando tiver um destino para o vídeo.
 
-## Navegadores {#browsers}
+#### Exemplos {#examples}
 
-| | |
-| --- | --- |
-| Chrome | 74 ou mais recente |
-| Edge | 79 ou mais recente |
-| Firefox | 78 ou mais recente |
-| Safari | 14.1 ou mais recente |
+* [vanilla-js](https://github.com/runwayml/avatars-sdk-react/tree/main/examples/vanilla-js) — uma única página HTML + Express
+* [sveltekit](https://github.com/runwayml/avatars-sdk-react/tree/main/examples/sveltekit) — `streamTo` em um componente Svelte
 
-As pessoas precisam permitir o microfone. A câmera só precisa de permissão se você a usar.
+Todos os detalhes da API: [README de `@runwayml/avatars`](https://github.com/runwayml/avatars-sdk-react/tree/main/packages/core).

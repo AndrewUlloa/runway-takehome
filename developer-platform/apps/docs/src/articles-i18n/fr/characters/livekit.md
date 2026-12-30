@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: LiveKit Agents
-summary: Gardez votre agent LiveKit. Runway ajoute un visage qui prononce ses mots.
+summary: Utilisez Runway Characters comme couche visuelle de votre propre agent LiveKit. Vous gérez la chaîne conversationnelle (STT, LLM, TTS) et Runway fournit la vidéo de l’avatar avec synchronisation labiale.
 type: guide
 updated: 2026-12-30
 related:
@@ -9,59 +8,78 @@ related:
   - /characters/integration: Laisser Runway mener la conversation
 ---
 
-## Qui fait quoi {#who-does-what}
-
-```states
-# Votre agent
-Écoute: Transforme la parole en texte
-Réfléchit: Décide quoi dire
-Parle: Produit le son
-# Runway
-Montre: Dessine le personnage, au rythme du son
-```
-
-Votre agent choisit les mots et la voix : la personnalité et la voix réglées sur le personnage Runway ne servent donc pas.
+Associez Runway Characters à [LiveKit Agents](https://docs.livekit.io/agents/) pour créer des expériences conversationnelles entièrement sur mesure, en maîtrisant toute la chaîne. Votre agent gère la reconnaissance vocale, le modèle de langage et la synthèse vocale. Runway fournit la couche visuelle : de l’audio en entrée, la vidéo de l’avatar en sortie.
 
 ## Avant de commencer {#before-you-start}
 
-Il vous faut une [clé API Runway](/console/keys), un projet ou un serveur [LiveKit](https://cloud.livekit.io), et une clé pour le modèle qu’utilise votre agent. L’exemple utilise Google Gemini.
+Il vous faut :
 
-## Installer le plugin {#install-the-plugin}
+* Une [clé API Runway](/console/keys)
+* Un projet [LiveKit Cloud](https://cloud.livekit.io) (ou un serveur LiveKit auto-hébergé)
+* Une [clé API Google Gemini](https://ai.google.dev/gemini-api/docs/api-key) (ou un autre fournisseur de LLM/TTS)
+* Un ID d’avatar prédéfini (par exemple `cat-character`) ou l’ID d’un avatar personnalisé du [portail développeur](/console/keys)
 
-Pour Python :
+## Guide {#guide}
+
+### 1. Installer le plugin {#1-install-the-plugin}
 
 ::sample install-the-characters-packages--livekit-python
 
-Pour Node.js :
-
 ::sample install-the-characters-packages--livekit-node-js
 
-Placez ensuite ceci dans votre fichier `.env` :
+Définissez les valeurs suivantes dans votre fichier `.env` :
 
 ::sample settings-for-the-characters-integrations--livekit-env
 
-## Ajouter le personnage {#add-the-character}
-
-En Python :
+### 2. Ajouter AvatarSession à votre agent {#2-add-avatarsession-to-your-agent}
 
 ::sample use-a-character-in-a-livekit-agent--agent-worker-py
 
-En Node.js :
-
 ::sample use-a-character-in-a-livekit-agent--agent-worker-ts
 
-Pour utiliser votre propre personnage, envoyez `avatar_id` en Python ou `avatarId` en Node.js à la place du préréglage.
+Utilisez `avatar_id` / `avatarId` au lieu de `preset_id` / `presetId` pour un personnage sur mesure du [portail développeur](/console/keys).
 
-Essayez-le dans l’[Agents Playground](https://docs.livekit.io/agents/start/playground/) de LiveKit. La vidéo du personnage doit apparaître à côté du son de votre agent.
+> [!NOTE] Remarque
+> La TTS de l’agent détermine ce que dit l’avatar : la voix et la personnalité configurées sur le personnage Runway sont donc ignorées. Runway reçoit l’audio déjà synthétisé et y synchronise les lèvres du personnage.
 
-## Prévenir quand il ne peut pas démarrer {#tell-people-when-it-cant-start}
+Consultez le [guide du plugin Runway de LiveKit](https://docs.livekit.io/agents/models/avatar/plugins/runway/) pour la liste complète des paramètres d’`AvatarSession`.
 
-Le personnage peut ne pas rejoindre l’appel, par exemple si vous n’avez plus de crédits. Les deux exemples interceptent cette erreur. Envoyez aussi un message à votre page à ce moment-là, pour que personne n’attende une vidéo qui ne viendra pas.
+### 3. Tester {#3-test-it}
 
-## Terminer la session {#end-the-session}
+Ouvrez le [LiveKit Agents Playground](https://docs.livekit.io/agents/start/playground/) pour prévisualiser votre agent sans créer de frontend. Lancez une conversation et vérifiez que la piste vidéo de l’avatar apparaît avec l’audio de votre agent.
 
-Vous payez tant que le personnage est dans la salle. Le plugin l’arrête quand votre agent se ferme normalement, veillez donc à ce que cela arrive quand une personne part.
+## Terminer rapidement les sessions {#end-sessions-promptly}
 
-Réglez aussi `max_duration` en Python ou `maxDuration` en Node.js. Si votre agent s’arrête brusquement, la session se termine à cette limite.
+Runway facture les sessions de personnage en temps réel tant que le worker d’avatar de Runway est actif. Le plugin annule la session en temps réel lors de l’arrêt normal du job LiveKit : veillez donc à ce que l’arrêt de votre agent s’exécute quand l’utilisateur part, quand l’agent se déconnecte ou quand votre application met fin à la conversation.
 
-Le [guide du plugin](https://docs.livekit.io/agents/models/avatar/plugins/runway/) de LiveKit présente tous les réglages.
+Définissez `max_duration` / `maxDuration` (en secondes) dans le constructeur d’`AvatarSession` pour limiter la durée de la session. Si le job est tué avant le nettoyage, la session Runway peut continuer jusqu’à cette limite.
+
+## Gérer les erreurs de démarrage {#handle-startup-errors}
+
+`AvatarSession.start()` peut échouer avant que le personnage ne rejoigne le salon LiveKit, par exemple si le projet Runway manque de crédits ou si la requête de session n’est pas valide. Interceptez ces erreurs dans votre agent et envoyez un message applicatif à votre frontend, pour que l’utilisateur n’attende pas indéfiniment la piste vidéo de l’avatar.
+
+```python Python
+try:
+    await avatar.start(session, room=ctx.room)
+except Exception as exc:
+    print(f"failed to start Runway avatar: {exc}")
+    raise
+```
+
+```ts Node
+try {
+  await avatar.start(session, ctx.room);
+} catch (error) {
+  console.error('failed to start Runway avatar', error);
+  throw error;
+}
+```
+
+## En savoir plus {#learn-more}
+
+- [Guide du plugin Runway de LiveKit](https://docs.livekit.io/agents/models/avatar/plugins/runway/) : le guide d’intégration de LiveKit pour le plugin Runway Characters.
+- [Documentation de LiveKit Agents](https://docs.livekit.io/agents/) : référence complète du framework LiveKit Agents (modèles, plugins, gestion des salons et déploiement).
+- [Agents Playground](https://docs.livekit.io/agents/start/playground/) : testez votre agent dans le navigateur sans créer de frontend.
+- [Source du plugin Python](https://github.com/livekit/agents/tree/main/livekit-plugins/livekit-plugins-runway) : livekit-plugins-runway dans le monorepo livekit/agents.
+- [Source du plugin Node](https://github.com/livekit/agents-js/tree/main/plugins/runway) : @livekit/agents-plugin-runway dans le monorepo livekit/agents-js.
+- [ElevenLabs Agents](/characters/elevenlabs) : utilisez votre propre agent ElevenLabs au lieu d’un agent LiveKit.

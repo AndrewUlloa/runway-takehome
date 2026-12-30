@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Recarga automática
-summary: Compre créditos automaticamente quando o saldo ficar baixo, para que seu app não pare.
+title: Configuração da cobrança automática
+summary: Configure a cobrança automática no Runway Dev: pagamentos automáticos, compras de créditos e limites de cobrança para gerar vídeos com IA sem interrupção.
 type: guide
 updated: 2026-12-30
 related:
@@ -9,37 +8,33 @@ related:
   - /usage/organizations-and-roles: Quem pode ativar
 ---
 
-## Ative {#turn-it-on}
+Para evitar que o projeto fique sem créditos, use a cobrança automática para recarregá-los automaticamente. [Crie uma conta](/sign-up) para começar.
 
-Você precisa da função Administrador ou Administrador de cobrança. Ela fica desativada até você mesmo ativá-la.
+## Como configurar a cobrança automática {#setting-up-autobilling}
 
-1. Abra [Cobrança](/console/billing) e configure a recarga automática.
-2. Defina **Recarregar abaixo de**, o saldo que inicia uma compra.
-3. Defina **Valor da recarga**, os créditos a comprar. O mínimo é 1.000 créditos, ou US$ 10.
-4. Confira o **Limite mensal**, o máximo que ela pode gastar em 30 dias. Você pode defini-lo abaixo do que seu nível permite.
-5. Adicione uma forma de pagamento e ative a recarga automática.
+Na aba de cobrança do projeto, escolha a opção de configurar a cobrança automática. Para configurá-la ou alterá-la, é preciso ter a função Admin ou Billing admin: veja [Projetos e funções](/usage/organizations-and-roles).
 
-## Escolha os valores {#choose-the-numbers}
+Primeiro, escolha os limites da cobrança automática:
 
-A Runway verifica seu saldo uma vez por hora. Defina o primeiro valor acima do que você gasta na hora mais movimentada, ou os créditos podem acabar entre as verificações.
+1. O valor "recharge below" é o limite abaixo do qual os créditos devem ser recarregados.
+2. O valor "recharge amount" é o número de créditos a comprar. Deve ser de pelo menos 1000 créditos (ou US$ 10).
 
-Por exemplo, 50 vídeos de cinco segundos no Gen-4.5 usam 3.000 créditos. Se você pode criar tantos em uma hora, recarregue abaixo de pelo menos 3.000.
+Em seguida, informe uma forma de pagamento. Você pode adicioná-la pelo Stripe.
 
-## O máximo que ela pode gastar {#the-most-it-can-spend}
+## Como funciona a cobrança automática {#autobilling-process}
 
-Ela nunca passa do seu limite mensal nem do limite do seu [nível](/usage/tiers) em 30 dias. Se restar menos que o valor da recarga, ela compra o que resta. Se restar menos de US$ 10, a compra falha.
+A cada hora, verificamos se o saldo de créditos ficou abaixo do limite "recharge below". Se ficou, tentamos cobrar na forma de pagamento cadastrada o número de créditos definido em "recharge amount". Dependendo da sua localização, pode haver imposto sobre vendas.
 
-> [!NOTE] Proposta
-> Um limite próprio é uma proposta nossa. Hoje, só existe o limite do seu nível.
+Se o pagamento falhar, avisaremos por e-mail e tentaremos de novo após 24 horas. Se falhar outra vez, avisaremos por e-mail e faremos uma última tentativa 24 horas depois. Se as três tentativas falharem, a cobrança automática não será tentada novamente.
 
-## Desative {#turn-it-off}
+### Como corrigir a cobrança automática {#fixing-autobilling}
 
-Abra [Cobrança](/console/billing) e desative a recarga automática. Ela para na hora, e você mantém os créditos que comprou. Depois disso, suas chamadas falham quando o saldo chega a zero, então acompanhe-o ou adicione créditos por conta própria.
+Dependendo do motivo da falha, pode ou não ser preciso informar uma nova forma de pagamento. Uma recusa por saldo insuficiente, por exemplo, pode não exigir outra, mas uma recusa por cartão vencido exige.
 
-## Se um pagamento falhar {#if-a-payment-fails}
+Depois de informar os novos dados de pagamento, você poderá acionar a cobrança automática manualmente no portal. Se esse pagamento for aprovado, a cobrança automática interrompida por três falhas seguidas será reativada.
 
-A Runway envia um e-mail e tenta de novo após 24 horas, e mais uma vez 24 horas depois. Após três falhas, ela para.
+## Considerações sobre níveis {#tier-considerations}
 
-1. Descubra o motivo. Um cartão vencido precisa ser trocado, mas um cartão sem saldo talvez não.
-2. Corrija em [Cobrança](/console/billing) e faça o pagamento manualmente.
-3. Quando der certo, a recarga automática volta a funcionar.
+Cada nível de uso define um gasto mensal máximo: o número máximo de créditos que podem ser comprados em qualquer período de 30 dias. Se o gasto mensal restante do projeto no nível atual for menor que o "recharge amount", a recarga será limitada a esse valor restante.
+
+Se o gasto mensal restante do projeto estiver abaixo de US$ 10, a cobrança automática falhará.

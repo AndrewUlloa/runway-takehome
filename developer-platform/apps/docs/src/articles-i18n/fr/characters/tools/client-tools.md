@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Outils client
-summary: Laissez un personnage ouvrir une fenêtre, aller à une page ou montrer quelque chose dans le navigateur.
+summary: Des appels d’outils sans retour qui pilotent votre interface : fenêtres modales, superpositions, navigation et actions de page prêtes à l’emploi.
 type: guide
 updated: 2026-12-30
 related:
@@ -9,43 +8,101 @@ related:
   - /characters/tools/best-practices: Écrire une bonne description
 ---
 
-## Décrire vos outils {#describe-your-tools}
+Permettez à votre personnage de déclencher des actions et de piloter l’interface de votre application : ouvrir des fenêtres modales, modifier l’état, naviguer entre les pages, etc. Idéal pour des panneaux d’information, des quiz, des mises en évidence, l’état d’un jeu ou tout effet local qui ne nécessite pas d’aller-retour serveur.
 
-Donnez à chaque outil un nom, une description et les valeurs dont il a besoin. La description indique au personnage quand s’en servir.
+Contrairement aux [outils serveur](/characters/tools/server-tools), les outils client s’exécutent entièrement dans le navigateur et ne renvoient pas de résultat à la conversation. Si le personnage doit s’appuyer sur des données de votre serveur, utilisez plutôt les [outils serveur](/characters/tools/server-tools).
+
+## Guide {#guide}
+
+### 1. Définir vos outils {#1-define-your-tools}
+
+Utilisez `clientTool` de `@runwayml/avatars-react/api` pour définir des outils. Chacun a besoin d’un nom, d’une description et d’un [Standard Schema](https://standardschema.dev/) (comme Zod) pour ses arguments.
 
 ::sample let-a-character-act-on-the-page--lib-tools-ts
 
-Avec un schéma comme celui-ci, un appel aux valeurs incorrectes est ignoré et ne peut pas casser votre page.
+Avec un schéma, `useClientEvent` valide les arguments reçus à l’exécution : les événements mal formés sont ignorés au lieu de faire planter votre interface.
 
-## Les envoyer avec la session {#send-them-with-the-session}
+### 2. Transmettre les outils à la création de la session {#2-pass-tools-at-session-creation}
 
-::sample let-a-character-act-on-the-page--lib-create-session-ts
+Sur votre serveur, transmettez le tableau d’outils lors de la création de la session :
 
-Ce fichier existe en quatre versions. Prenez celle qui convient : vos propres outils, les actions de page de Runway, les deux, ou un outil client avec un outil serveur.
+```ts app/api/avatar/session/route.ts
+// app/api/avatar/session/route.ts
+import RunwayML from '@runwayml/sdk';
+import { tools } from '@/lib/tools';
 
-## Réagir dans la page {#react-in-the-page}
+const client = new RunwayML();
 
-Placez ceci dans `AvatarCall`, `AvatarProvider` ou `AvatarSession`. `useClientEvent` écoute un seul outil, et `useClientEvents` les écoute tous.
+export async function POST(request: Request) {
+  const { avatarId } = await request.json();
+
+  const { id: sessionId } = await client.realtimeSessions.create({
+    model: 'gwm1_avatars',
+    avatar: { type: 'custom', avatarId },
+    tools,
+  });
+
+  // Poll and return credentials (see Building your integration)
+  // ...
+}
+```
+
+### 3. Gérer les événements côté client {#3-handle-events-on-the-client}
+
+Dans un `AvatarCall`, un `AvatarProvider` ou une `AvatarSession`, utilisez des hooks pour traiter les appels d’outils.
+
+**Un seul outil** — `useClientEvent` prend la définition d’un outil et un callback :
+
+**Tous les outils** — `useClientEvents` exécute un callback à chaque appel d’outil :
 
 ::sample let-a-character-act-on-the-page--components-toolhandlers-tsx
 
-Lancez un appel et posez une question liée à l’outil. La fenêtre s’ouvre pendant que le personnage continue de parler.
+### 4. Tester {#4-test-it}
 
-## Utiliser les actions de page prêtes à l’emploi {#use-the-ready-made-page-actions}
+Lancez une conversation et dites par exemple « Parle-moi de l’offre premium ». Une fenêtre avec les détails de l’offre doit apparaître pendant que le personnage continue de parler.
 
-Inutile d’écrire des outils pour les actions les plus courantes. Envoyez `pageActionTools` avec la session, puis ajoutez `PageActions` à l’appel.
+## Actions de page {#page-actions}
+
+Le SDK inclut des outils prêts à l’emploi qui permettent au personnage d’interagir avec votre page : cliquer sur des boutons, faire défiler vers une section, mettre des éléments en évidence. Aucune définition d’outil n’est nécessaire.
+
+### Configuration du serveur {#server-setup}
+
+Importez `pageActionTools` et transmettez-les à la création de la session :
+
+::sample let-a-character-act-on-the-page--lib-create-session-ts
+
+Combinez-les avec vos propres outils en réunissant les deux tableaux :
+
+```ts TypeScript
+import { pageActionTools } from '@runwayml/avatars-react/api';
+import { tools as clientEventTools } from '@/lib/tools';
+
+tools: [...pageActionTools, ...clientEventTools],
+```
+
+### Configuration du client {#client-setup}
+
+Ajoutez le composant `PageActions` dans votre `AvatarCall` :
 
 ::sample let-a-character-act-on-the-page--components-pageactionscall-tsx
 
-| | |
-| --- | --- |
-| `click` | Clique sur la partie de la page |
-| `scroll_to` | Fait défiler jusqu’à elle |
-| `highlight` | L’entoure d’un contour pendant un instant |
-
-Le personnage trouve chaque partie grâce à son `id` ou à son `data-avatar-target` :
+Le personnage peut désormais désigner des éléments par leur `id` ou par un attribut `data-avatar-target` :
 
 ::sample let-a-character-act-on-the-page--page-targets-html
 
-> [!WARNING] Choisissez ce qu’il peut cliquer
-> Un personnage peut mal entendre. Ne rendez pas accessible un bouton qui paie, supprime ou envoie quelque chose, sauf si la page demande une confirmation.
+### Actions disponibles {#available-actions}
+
+| Action | Ce qu’il fait |
+| - | - |
+| `click` | Appelle `.click()` sur l’élément cible |
+| `scroll_to` | Fait défiler la page en douceur jusqu’à la cible |
+| `highlight` | Fait clignoter un contour autour de la cible, puis le retire |
+
+Pour le style, la configuration et les usages avancés, consultez la [documentation de `PageActions`](https://github.com/runwayml/avatars-sdk-react#pageactions) dans le dépôt du SDK.
+
+## Étapes suivantes {#next-steps}
+
+- [Outils serveur](/characters/tools/server-tools) : outils exécutés sur votre serveur, dont les résultats alimentent la conversation.
+- [Bonnes pratiques](/characters/tools/best-practices) : schémas de paramètres, limites et conseils de prompt pour des appels d’outils fiables.
+- [Exemple : événements client](https://github.com/runwayml/avatars-sdk-react/tree/main/examples/nextjs-client-events) : créez un jeu de quiz avec des outils d’événements client.
+- [Référence du SDK](https://github.com/runwayml/avatars-sdk-react) : documentation complète du SDK sur les événements d’outils et les hooks.

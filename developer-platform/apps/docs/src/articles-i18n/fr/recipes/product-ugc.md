@@ -1,13 +1,11 @@
 ---
-outdated: true
 title: Product UGC
-summary: Créez une vidéo verticale d’une personne qui montre votre produit, dans le style d’une publication sur les réseaux sociaux.
+summary: La recette Product UGC génère des vidéos promotionnelles de style UGC à partir d’une image de référence d’un créateur et d’une autre du produit qu’il présente.
 type: recipe
 updated: 2026-12-30
 related:
-  - /recipes/reference-media: Préparer des photos d’une personne
-  - /policies/usage-rules: Les règles pour utiliser le visage d’une personne
-  - /recipes/product-ad: Une vidéo sans présentateur
+  - /recipes/product-ad: des vidéos de produits sans créateur
+  - /recipes/multi-shot-video: Multi-Shot Video
 ---
 
 ```facts
@@ -19,38 +17,41 @@ Version: `2026-06`
 
 ::playground
 
-## Ce que vous obtenez {#what-you-get}
+La recette **Product UGC** génère des vidéos promotionnelles verticales dans le style des contenus d’utilisateurs. Fournissez une image de référence du créateur à l’écran et une autre du produit : vous obtenez un clip authentique, prêt pour les réseaux sociaux, où le créateur présente le produit.
 
-Un clip comme filmé à la main, où la personne de votre photo parle du produit. UGC signifie « contenu créé par les utilisateurs ».
+## Comment ça marche {#how-it-works}
 
-> [!WARNING] Demandez d’abord l’accord
-> N’utilisez que la photo d’une personne qui accepte d’apparaître dans votre publicité.
+Envoyez une image du personnage (la personne qui présente) et une image du produit, avec éventuellement `productInfo` et `userConcept` pour orienter le script et le ton. La recette génère une vidéo de style UGC, à l’esthétique décontractée et caméra à la main, efficace sur les réseaux sociaux. Elle renvoie une tâche à attendre pour obtenir le résultat final.
 
-## Choisir vos entrées {#choose-your-inputs}
+## Entrées {#inputs}
 
-```fields
-characterImage | object | required | Une photo de la personne. Sa largeur divisée par sa hauteur doit être comprise entre 0,4 et 4.
-productImage | object | required | Une photo du produit, avec les mêmes limites.
-version | string | required | `2026-06` ou `unsafe-latest`.
-productInfo | string | optional | Ce que fait le produit et ce qu’il faut mentionner, en 2 500 caractères au plus.
-userConcept | string | optional | Le ton, ou le script complet, en 3 500 caractères au plus.
-duration | integer | optional | De 4 à 15 secondes. La valeur est 15 si vous l’omettez.
-ratio | string | optional | `720:1280` ou `1080:1920`.
-audio | boolean | optional | Ajoute le son. Il est activé si vous l’omettez.
-```
+| Entrée | Obligatoire | Description |
+| - | - | - |
+| `version` | Oui | Version du workflow. Utilisez une version datée comme `2026-06` pour figer le comportement, ou `unsafe-latest` pour suivre la dernière version stable. |
+| `characterImage` | Oui | Image du créateur à l’écran, sous la forme `{ uri }`. Le format (largeur / hauteur) doit être compris entre 0,4 et 4. |
+| `productImage` | Oui | Image du produit présenté, sous la forme `{ uri }`. Le format (largeur / hauteur) doit être compris entre 0,4 et 4. |
+| `productInfo` | Non | Détails du produit et brief créatif : ce qu’est le produit, ses principaux atouts et tout ce que le script doit mentionner (2500 caractères maximum). |
+| `userConcept` | Non | Direction créative : ton, registre de voix, message précis ou script de dialogue complet (3500 caractères maximum). |
+| `duration` | Non | Durée de la sortie en secondes (de 4 à 15). 15 par défaut. |
+| `ratio` | Non | Format de sortie : `720:1280` ou `1080:1920`. |
+| `audio` | Non | Indique s’il faut générer de l’audio. `true` par défaut. |
 
-## Lancer la recette {#run-it}
+`uri` accepte une URL HTTPS, une URI de téléversement Runway ou une [URI de données](/assets/inputs#images).
+
+## Exemple {#example}
 
 ::sample product-ugc
 
-## Obtenir un meilleur résultat {#get-a-better-result}
+Les exemples SDK attendent le résultat final. Avec cURL, interrogez `GET /v1/tasks/{id}` pour obtenir l’état et l’URL de la vidéo : consultez [Utiliser l’API](/guides/using-the-api).
 
-- Utilisez une photo bien éclairée où l’on voit tout le visage.
-- Quand les mots comptent, écrivez le script complet dans `userConcept`.
+## Conseils pour de meilleurs résultats {#tips-for-best-results}
 
-## Ce que cela coûte {#what-it-costs}
+* Utilisez une image nette et bien éclairée du créateur, le visage visible et dégagé.
+* Fournissez une image nette du produit pour qu’il soit bien reconnaissable lorsque le créateur le présente.
+* Utilisez `userConcept` pour définir le ton, ou fournissez un script complet si vous avez un message précis.
+* Assurez-vous d’avoir les droits et le consentement nécessaires pour utiliser l’image d’une personne comme référence.
+* Pour en savoir plus, consultez les [consignes pour les médias de référence](/recipes/reference-media).
 
-| Taille | 4 premières secondes | Par seconde ensuite | 15 secondes |
-| --- | --- | --- | --- |
-| 720p | 192 crédits | 36 crédits | 588 crédits, soit 5,88 $ |
-| 1080p | 208 crédits | 40 crédits | 648 crédits, soit 6,48 $ |
+## Référence {#reference}
+
+- [Référence de l’API Product UGC](/api/product-ugc) : consultez les schémas complets de requête et de réponse dans l’explorateur interactif.

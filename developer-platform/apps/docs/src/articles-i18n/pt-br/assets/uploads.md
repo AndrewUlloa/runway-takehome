@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Enviar um arquivo
-summary: Envie arquivos de até 200 MB. Você recebe um endereço temporário que funciona em qualquer requisição por 24 horas.
+title: Uploads temporários
+summary: Enviar arquivos grandes ao Runway Dev para processamento
 type: guide
 updated: 2026-12-30
 related:
@@ -9,44 +8,73 @@ related:
   - /errors/troubleshooting: Corrija um arquivo recusado
 ---
 
-## Quando fazer upload {#when-to-upload}
+Ao fornecer arquivos como [entradas](/assets/inputs), há limites de tamanho para recursos enviados por URL ou data URI. As URLs precisam ser baixadas e as data URIs precisam ser processadas com o corpo da solicitação: as duas coisas consomem recursos no início da geração. Para evitar esses limites, você pode enviar arquivos temporários ao Runway Dev com a API de uploads.
 
-Faça upload de um arquivo quando ele passar do limite de um link ou URI de dados, ou quando quiser usá-lo mais de uma vez.
+## Como enviar arquivos {#uploading-files}
 
-| | |
-| --- | --- |
-| Link HTTPS | Até 16 MB para imagens, 32 MB para vídeo e som |
-| URI de dados | Até 5 MB depois de codificado. São cerca de 3,3 MB no disco. |
-| Upload | De 512 bytes a 200 MB |
+Você pode enviar um arquivo à Runway com os nossos [SDKs](/api-details/sdks).
 
-## Faça upload com um SDK {#upload-with-an-sdk}
+**Node**
+
+Você pode passar streams `fs` do Node, `File`s ou [objetos semelhantes a `File`](https://github.com/runwayml/sdk-node/blob/main/src/internal/to-file.ts#L37-L52) para `createEphemeral`.
 
 ::sample upload
 
-A resposta traz um endereço `runway://`. Use-o em qualquer lugar em que uma requisição aceite um link, como em `promptImage`.
+Outros arquivos podem ser enviados passando-os ao auxiliar `toFile` de `@runwayml/sdk`. Os tipos aceitos incluem:
 
-Se o arquivo está na memória, dê a ele um nome com a extensão certa, porque a API lê o tipo por ela.
+* `Blob` e [objetos semelhantes a `Blob`](https://github.com/runwayml/sdk-node/blob/main/src/internal/to-file.ts#L11-L32)
+* `Buffer`
+* `ArrayBuffer`
+* Arrays tipados (por exemplo, `Uint8Array`)
+* `DataView`
+* `Response` e [objetos semelhantes a `Response`](https://github.com/runwayml/sdk-node/blob/main/src/internal/to-file.ts#L57-L66)
+* Qualquer objeto [iterador assíncrono](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AsyncIterator) que produza `string`s, `Buffer`s, `ArrayBuffer`s, `ArrayBufferView`s, objetos semelhantes a `Blob` ou `DataView`s.
 
 ::sample upload-from-memory
 
-No Python, você pode passar um caminho, ou um par de nome e conteúdo. No Node, pode passar um stream de arquivo ou um `File`. Envolva um `Buffer`, um `Blob` ou uma `Response` em `toFile`.
+**Python**
 
-## Faça upload por HTTP {#upload-over-http}
+Você pode passar os seguintes tipos para `create_ephemeral`:
 
-Primeiro, peça um espaço com `POST /v1/uploads`.
+* Um objeto `pathlib.Path` ou um objeto que implemente `os.PathLike`
+* Um objeto `IOBase` (por exemplo, `BytesIO`) com uma propriedade `name` contendo o nome do arquivo
+
+Se você não tiver um `Path` ou um `IOBase` com nome, pode passar uma tupla de dois elementos no formato `(filename, content)`, em que `filename` é o nome do arquivo e `content` é um destes:
+
+* Um objeto semelhante a arquivo (por exemplo, a saída de `open()`)
+* `bytes`
+
+A URI `runway://` resultante pode ser usada em qualquer lugar da API que aceite uma URL ou data URI.
+
+### Considerações {#considerations}
+
+* As URIs `runway://` são válidas por apenas 24 horas.
+* O arquivo pode ter no máximo 200 MB e no mínimo 512 bytes.
+* É preciso ter comprado créditos para usar este recurso.
+* Há um limite de taxa para o upload de arquivos temporários.
+
+Uploads temporários podem ser usados várias vezes, o que economiza banda. Se você pretende usar um arquivo mais de uma vez, considere essa opção. Lembre-se, porém, de que a URI expira 24 horas após a criação e o arquivo precisa ser enviado de novo.
+
+## Como usar uploads temporários sem um SDK {#using-ephemeral-uploads-without-an-sdk}
+
+> [!NOTE] Dica
+> Veja todos os detalhes sobre o endpoint `/v1/uploads` na [referência da API](/api).
+
+Se você usa a nossa API REST diretamente, também pode usar uploads temporários. Chame `POST /v1/uploads` com o seguinte corpo JSON para iniciar um upload:
 
 ::sample upload-request
 
-A resposta diz para onde enviar o arquivo.
+* `filename`: uma string com o nome do arquivo que você está enviando. A extensão deve corresponder ao conteúdo do arquivo.
+* `type`: deve ser definido como `"ephemeral"`.
+
+O servidor responderá com os seguintes dados:
 
 ::sample upload-slot
 
-Depois, envie um formulário para `uploadUrl` com todos os itens de `fields`, e o arquivo por último, em um campo chamado `file`. Quando der certo, use `runwayUri` nas suas requisições.
+O valor de `runwayUri` é o que pode ser usado ao criar uma nova geração no Runway Dev.
 
-Se o upload falhar, peça um novo espaço em vez de reenviar o arquivo para o antigo.
+Para enviar o arquivo aos servidores da Runway, crie uma solicitação `POST` para a URL em `uploadUrl`. Passe os campos do dicionário `fields` como corpo POST codificado em multipart form e o conteúdo do arquivo no campo `file`.
 
-## Limites para conhecer {#limits-to-know}
+Quando o upload terminar com sucesso, a URI `runway://` estará pronta para uso.
 
-- O endereço funciona por 24 horas. Depois disso, faça o upload de novo.
-- Você precisa de créditos comprados antes de fazer upload.
-- Há um limite para a frequência de uploads, então reutilize um endereço enquanto ele funcionar.
+Se o upload falhar, não tente novamente. Em vez disso, faça uma nova solicitação a `/v1/uploads` e recomece. Siga as nossas diretrizes de [tratamento de erros](/errors/errors) para que a sua integração lide bem com os diferentes tipos de falha.

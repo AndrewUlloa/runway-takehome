@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Versões da API
-summary: Toda requisição indica uma versão pela data. A sua continua a mesma até você mudá-la.
+title: Política de versionamento da API
+summary: Entenda o versionamento da API no Runway Dev. Saiba mais sobre compatibilidade de versões, prazos de descontinuação e como gerenciar atualizações da API nos seus apps.
 type: reference
 updated: 2026-12-30
 related:
@@ -9,28 +8,26 @@ related:
   - /api-details/sdks: Os SDKs enviam a versão por você
 ---
 
-## Indique a versão {#name-the-version}
+A API usa o cabeçalho de solicitação HTTP `X-Runway-Version` para indicar qual versão da API usar. O valor é uma data, como `2024-11-06`. Ao criar uma integração, definir esse cabeçalho altera o comportamento padrão da nossa API.
 
-Envie `X-Runway-Version: 2024-11-06` em cada requisição. Os SDKs fazem isso por você.
+## Quando um novo número de versão é criado? {#when-is-a-new-version-number-created}
 
-O `/v1/` em cada endereço não é a versão. Ele continua igual quando sai uma nova versão.
+Adicionamos novos recursos e funcionalidades à versão mais recente da API sempre que isso puder ser feito de forma retrocompatível. Você aproveita esses recursos automaticamente, sem alterar a sua integração.
 
-## Quando sai uma nova versão {#when-a-new-version-comes-out}
+Uma nova versão só é criada quando fazemos alterações na API que não são retrocompatíveis. Veja alguns exemplos do que pode resultar em uma nova versão da API:
 
-Novos modelos, endpoints e campos opcionais entram na versão atual. Você os recebe sem mudar nada.
+* **O tipo de um parâmetro de entrada muda.** Por exemplo, um parâmetro que antes era uma string com uma URL passa a ser um objeto com mais informações sobre o recurso referenciado pela URL.
+* **O nome de um parâmetro de entrada muda.** Por exemplo, podemos reestruturar uma API para refletir melhor novas técnicas ou restrições dos modelos. Uma entrada que antes era um booleano para ativar um recurso pode virar um objeto que permita configurações adicionais.
+* **Uma funcionalidade é removida.** Se descontinuarmos um recurso, criaremos uma nova versão da API sem ele.
 
-Uma nova data só aparece quando uma mudança pode quebrar seu código, como:
+## Suporte a versões {#version-support}
 
-- um campo ganha outro nome
-- um campo passa a receber outro tipo de valor
-- um recurso é removido
+Oferecemos suporte às versões antigas da API por quatro meses após a criação de uma nova versão. Depois disso, solicitações com uma versão antiga podem ser rejeitadas.
 
-## Quanto tempo dura uma versão {#how-long-a-version-lasts}
+### Como gerenciar versões {#managing-versions}
 
-Uma versão antiga funciona por quatro meses depois que a próxima sai. Depois disso, requisições que a indicam podem ser recusadas.
+Recomendamos fortemente usar um dos [SDKs do Runway Dev](/api-details/sdks) oficiais. Publicamos novas versões principais de cada SDK quando uma nova versão da API é lançada. Com [TypeScript](https://www.typescriptlang.org/) ou um verificador de tipos para Python, como o [MyPy](https://www.mypy-lang.org/), você identifica facilmente os pontos da integração que precisam ser atualizados.
 
-## Passe para uma nova versão {#move-to-a-new-version}
+## URLs `/v1` {#v1-urls}
 
-1. Leia o que mudou.
-2. Instale a nova versão principal do SDK. Os tipos dela apontam as linhas que você precisa mudar.
-3. Teste a nova versão em homologação e depois publique.
+Embora as nossas URLs incluam `/v1/`, isso não é usado para versionar a API. Incluímos esse trecho para poder oferecer, no futuro, novas funcionalidades em paralelo aos endpoints `/v1/`.
