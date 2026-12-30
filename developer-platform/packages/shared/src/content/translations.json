@@ -10097,6 +10097,72 @@
       "ko": "{page} · Runway Dev 콘셉트",
       "fr": "{page} · Concept Runway Dev",
       "pt-br": "{page} · Conceito Runway Dev"
+    },
+    "Credits last month": {
+      "ja": "先月のクレジット",
+      "ko": "지난달 크레딧",
+      "fr": "Crédits du mois dernier",
+      "pt-br": "Créditos no mês passado"
+    },
+    "Credits this month": {
+      "ja": "今月のクレジット",
+      "ko": "이번 달 크레딧",
+      "fr": "Crédits ce mois-ci",
+      "pt-br": "Créditos neste mês"
+    },
+    "Credits today": {
+      "ja": "今日のクレジット",
+      "ko": "오늘 사용한 크레딧",
+      "fr": "Crédits aujourd’hui",
+      "pt-br": "Créditos hoje"
+    },
+    "Credits, last 7 days": {
+      "ja": "クレジット、過去7日間",
+      "ko": "크레딧, 최근 7일",
+      "fr": "Crédits, 7 derniers jours",
+      "pt-br": "Créditos, últimos 7 dias"
+    },
+    "Credits, {from} to {to}": {
+      "ja": "クレジット、{from}～{to}",
+      "ko": "크레딧, {from}~{to}",
+      "fr": "Crédits, du {from} au {to}",
+      "pt-br": "Créditos, {from} a {to}"
+    },
+    "Last month": {
+      "ja": "先月",
+      "ko": "지난달",
+      "fr": "Le mois dernier",
+      "pt-br": "Mês passado"
+    },
+    "This month": {
+      "ja": "今月",
+      "ko": "이번 달",
+      "fr": "Ce mois-ci",
+      "pt-br": "Este mês"
+    },
+    "last 7 days": {
+      "ja": "過去7日間",
+      "ko": "최근 7일",
+      "fr": "7 derniers jours",
+      "pt-br": "últimos 7 dias"
+    },
+    "last month": {
+      "ja": "先月",
+      "ko": "지난달",
+      "fr": "le mois dernier",
+      "pt-br": "mês passado"
+    },
+    "this month": {
+      "ja": "今月",
+      "ko": "이번 달",
+      "fr": "ce mois-ci",
+      "pt-br": "este mês"
+    },
+    "today": {
+      "ja": "今日",
+      "ko": "오늘",
+      "fr": "aujourd’hui",
+      "pt-br": "hoje"
     }
   },
   "home": {
@@ -10431,72 +10497,6 @@
       "ko": "{format} 형식으로 입력하거나 아래에서 날짜를 선택하세요.",
       "fr": "Saisissez {format} ou choisissez les jours ci-dessous.",
       "pt-br": "Digite {format} ou escolha os dias abaixo."
-    },
-    "Credits, {from} to {to}": {
-      "ja": "クレジット、{from}～{to}",
-      "ko": "크레딧, {from}~{to}",
-      "fr": "Crédits, du {from} au {to}",
-      "pt-br": "Créditos, {from} a {to}"
-    },
-    "Credits today": {
-      "ja": "今日のクレジット",
-      "ko": "오늘 사용한 크레딧",
-      "fr": "Crédits aujourd’hui",
-      "pt-br": "Créditos hoje"
-    },
-    "today": {
-      "ja": "今日",
-      "ko": "오늘",
-      "fr": "aujourd’hui",
-      "pt-br": "hoje"
-    },
-    "Credits, last 7 days": {
-      "ja": "クレジット、過去7日間",
-      "ko": "크레딧, 최근 7일",
-      "fr": "Crédits, 7 derniers jours",
-      "pt-br": "Créditos, últimos 7 dias"
-    },
-    "last 7 days": {
-      "ja": "過去7日間",
-      "ko": "최근 7일",
-      "fr": "7 derniers jours",
-      "pt-br": "últimos 7 dias"
-    },
-    "This month": {
-      "ja": "今月",
-      "ko": "이번 달",
-      "fr": "Ce mois-ci",
-      "pt-br": "Este mês"
-    },
-    "Credits this month": {
-      "ja": "今月のクレジット",
-      "ko": "이번 달 크레딧",
-      "fr": "Crédits ce mois-ci",
-      "pt-br": "Créditos neste mês"
-    },
-    "this month": {
-      "ja": "今月",
-      "ko": "이번 달",
-      "fr": "ce mois-ci",
-      "pt-br": "este mês"
-    },
-    "Last month": {
-      "ja": "先月",
-      "ko": "지난달",
-      "fr": "Le mois dernier",
-      "pt-br": "Mês passado"
-    },
-    "Credits last month": {
-      "ja": "先月のクレジット",
-      "ko": "지난달 크레딧",
-      "fr": "Crédits du mois dernier",
-      "pt-br": "Créditos no mês passado"
-    },
-    "last month": {
-      "ja": "先月",
-      "ko": "지난달",
-      "fr": "le mois dernier",
-      "pt-br": "mês passado"
     },
     "Loading usage": {
       "ja": "使用状況を読み込んでいます",
@@ -30364,18 +30364,6 @@
       "fr": "{count} lignes",
       "pt-br": "{count} linhas"
     },
-    "This month": {
-      "ja": "今月",
-      "ko": "이번 달",
-      "fr": "Ce mois-ci",
-      "pt-br": "Este mês"
-    },
-    "Last month": {
-      "ja": "先月",
-      "ko": "지난달",
-      "fr": "Le mois dernier",
-      "pt-br": "Mês passado"
-    },
     "Last 3 months": {
       "ja": "過去3か月",
       "ko": "지난 3개월",
@@ -32395,6 +32383,1328 @@
       "ko": "의견을 보내 주셔서 감사합니다.",
       "fr": "Merci pour votre avis.",
       "pt-br": "Agradecemos sua opinião."
+    }
+  },
+  "changelog": {
+    "Muse Video 2 takes videos and audio": {
+      "ja": "Muse Video 2が動画と音声の入力に対応",
+      "ko": "Muse Video 2가 동영상과 오디오를 입력으로 받음",
+      "fr": "Muse Video 2 accepte les vidéos et l’audio",
+      "pt-br": "Muse Video 2 aceita vídeos e áudio"
+    },
+    "Text to video accepts up to five of each as references, at no extra cost.": {
+      "ja": "テキストから動画で、参照素材としてそれぞれ5つまで送れます。追加料金はかかりません。",
+      "ko": "글로 동영상을 만들 때 각각 최대 5개까지 추가 비용 없이 참조로 보낼 수 있습니다.",
+      "fr": "Texte en vidéo accepte jusqu’à cinq de chaque comme références, sans supplément.",
+      "pt-br": "Texto em vídeo aceita até cinco de cada como referências, sem custo extra."
+    },
+    "Tripo H3.5 added": {
+      "ja": "Tripo H3.5を追加",
+      "ko": "Tripo H3.5 추가",
+      "fr": "Tripo H3.5 disponible",
+      "pt-br": "Tripo H3.5 disponível"
+    },
+    "Makes a 3D mesh from text or up to four views. From $0.30 each.": {
+      "ja": "テキスト、または最大4方向の画像から3Dメッシュを作ります。1つ$0.30から。",
+      "ko": "글이나 최대 네 방향의 이미지로 3D 메시를 만듭니다. 개당 $0.30부터입니다.",
+      "fr": "Crée un maillage 3D à partir d’un texte ou de quatre vues maximum. À partir de 0,30 $ l’unité.",
+      "pt-br": "Cria uma malha 3D a partir de texto ou de até quatro vistas. A partir de US$ 0,30 cada."
+    },
+    "Seedance 2.6 added": {
+      "ja": "Seedance 2.6を追加",
+      "ko": "Seedance 2.6 추가",
+      "fr": "Seedance 2.6 disponible",
+      "pt-br": "Seedance 2.6 disponível"
+    },
+    "Video up to 30 seconds at 720p, 1080p and 4K, with sound. From $0.32 per second.": {
+      "ja": "最長30秒、720p、1080p、4Kの音声付き動画。1秒あたり$0.32から。",
+      "ko": "720p, 1080p, 4K로 최대 30초의 소리 있는 동영상입니다. 초당 $0.32부터입니다.",
+      "fr": "Des vidéos de 30 secondes maximum en 720p, 1080p et 4K, avec le son. À partir de 0,32 $ par seconde.",
+      "pt-br": "Vídeo de até 30 segundos em 720p, 1080p e 4K, com som. A partir de US$ 0,32 por segundo."
+    },
+    "HappyWan Prime makes 4K": {
+      "ja": "HappyWan Primeが4Kに対応",
+      "ko": "HappyWan Prime, 4K 지원",
+      "fr": "HappyWan Prime passe à la 4K",
+      "pt-br": "HappyWan Prime faz 4K"
+    },
+    "Choose standard color or HDR. Both come as 10-bit files.": {
+      "ja": "標準カラーかHDRを選べます。どちらも10ビットのファイルです。",
+      "ko": "표준 색상이나 HDR을 고를 수 있습니다. 둘 다 10비트 파일입니다.",
+      "fr": "Choisissez les couleurs standard ou le HDR. Les deux donnent des fichiers 10 bits.",
+      "pt-br": "Escolha cor padrão ou HDR. Os dois vêm como arquivos de 10 bits."
+    },
+    "Krea Image 3 added": {
+      "ja": "Krea Image 3を追加",
+      "ko": "Krea Image 3 추가",
+      "fr": "Krea Image 3 disponible",
+      "pt-br": "Krea Image 3 disponível"
+    },
+    "Makes and edits 2K images from up to 7 references. $0.06 each.": {
+      "ja": "最大7枚の参照画像から2K画像を作成・編集します。1枚$0.06。",
+      "ko": "참조 이미지 최대 7장으로 2K 이미지를 만들고 편집합니다. 장당 $0.06입니다.",
+      "fr": "Crée et retouche des images 2K à partir de 7 références maximum. 0,06 $ l’unité.",
+      "pt-br": "Cria e edita imagens em 2K a partir de até 7 referências. US$ 0,06 cada."
+    },
+    "Fish Audio S2.1 Pro added": {
+      "ja": "Fish Audio S2.1 Proを追加",
+      "ko": "Fish Audio S2.1 Pro 추가",
+      "fr": "Fish Audio S2.1 Pro disponible",
+      "pt-br": "Fish Audio S2.1 Pro disponível"
+    },
+    "Turns scripts of up to 5,000 characters into speech, with cues for tone.": {
+      "ja": "最大5,000文字の台本を音声にします。口調の指示も書けます。",
+      "ko": "최대 5,000자의 대본을 음성으로 바꾸며, 말투도 지시할 수 있습니다.",
+      "fr": "Transforme en parole des scripts de 5 000 caractères maximum, avec des indications de ton.",
+      "pt-br": "Transforma roteiros de até 5.000 caracteres em fala, com indicações de tom."
+    },
+    "Fish Audio Drama 3 added": {
+      "ja": "Fish Audio Drama 3を追加",
+      "ko": "Fish Audio Drama 3 추가",
+      "fr": "Fish Audio Drama 3 disponible",
+      "pt-br": "Fish Audio Drama 3 disponível"
+    },
+    "Speech you can direct line by line, whispers included.": {
+      "ja": "1行ずつ演出できる音声。ささやき声にも対応します。",
+      "ko": "한 줄씩 연출할 수 있는 음성이며, 속삭임도 됩니다.",
+      "fr": "Une parole que vous dirigez ligne par ligne, chuchotements compris.",
+      "pt-br": "Fala que você dirige linha por linha, inclusive sussurros."
+    },
+    "Muse Image 2 added": {
+      "ja": "Muse Image 2を追加",
+      "ko": "Muse Image 2 추가",
+      "fr": "Muse Image 2 disponible",
+      "pt-br": "Muse Image 2 disponível"
+    },
+    "Images from text, or edits that combine up to 10 references. $0.01 each.": {
+      "ja": "テキストから画像を作るか、最大10枚の参照画像を組み合わせて編集します。1枚$0.01。",
+      "ko": "글로 이미지를 만들거나 참조 이미지 최대 10장을 합쳐 편집합니다. 장당 $0.01입니다.",
+      "fr": "Des images à partir d’un texte, ou des retouches qui combinent jusqu’à 10 références. 0,01 $ l’unité.",
+      "pt-br": "Imagens a partir de texto, ou edições que combinam até 10 referências. US$ 0,01 cada."
+    },
+    "Muse Video 2 added": {
+      "ja": "Muse Video 2を追加",
+      "ko": "Muse Video 2 추가",
+      "fr": "Muse Video 2 disponible",
+      "pt-br": "Muse Video 2 disponível"
+    },
+    "Video of 4 to 30 seconds at 720p, with sound. $0.08 per second.": {
+      "ja": "4～30秒、720pの音声付き動画。1秒あたり$0.08。",
+      "ko": "720p로 4~30초의 소리 있는 동영상입니다. 초당 $0.08입니다.",
+      "fr": "Des vidéos de 4 à 30 secondes en 720p, avec le son. 0,08 $ par seconde.",
+      "pt-br": "Vídeo de 4 a 30 segundos em 720p, com som. US$ 0,08 por segundo."
+    },
+    "ACE Music v1 added": {
+      "ja": "ACE Music v1を追加",
+      "ko": "ACE Music v1 추가",
+      "fr": "ACE Music v1 disponible",
+      "pt-br": "ACE Music v1 disponível"
+    },
+    "Whole songs up to 6 minutes, with your lyrics or its own. $0.12 each.": {
+      "ja": "最長6分の曲を丸ごと作ります。歌詞は自分で書くことも、任せることもできます。1曲$0.12。",
+      "ko": "최대 6분의 곡 전체를 만듭니다. 가사는 직접 써도 되고 맡겨도 됩니다. 곡당 $0.12입니다.",
+      "fr": "Des chansons entières de 6 minutes maximum, avec vos paroles ou les siennes. 0,12 $ l’unité.",
+      "pt-br": "Músicas inteiras de até 6 minutos, com a sua letra ou a do modelo. US$ 0,12 cada."
+    },
+    "Mirelo SFX 2.1 added": {
+      "ja": "Mirelo SFX 2.1を追加",
+      "ko": "Mirelo SFX 2.1 추가",
+      "fr": "Mirelo SFX 2.1 disponible",
+      "pt-br": "Mirelo SFX 2.1 disponível"
+    },
+    "Stereo sound effects from text, or matched to a video of up to 10 minutes.": {
+      "ja": "テキストから、または最長10分の動画に合わせて、ステレオの効果音を作ります。",
+      "ko": "글로 만들거나 최대 10분의 동영상에 맞춘 스테레오 효과음입니다.",
+      "fr": "Des effets sonores stéréo créés à partir d’un texte, ou calés sur une vidéo de 10 minutes maximum.",
+      "pt-br": "Efeitos sonoros em estéreo a partir de texto, ou ajustados a um vídeo de até 10 minutos."
+    },
+    "PixVerse V7 added": {
+      "ja": "PixVerse V7を追加",
+      "ko": "PixVerse V7 추가",
+      "fr": "PixVerse V7 disponible",
+      "pt-br": "PixVerse V7 disponível"
+    },
+    "Video of 3 to 60 seconds, from 480p to 2K. Sound costs nothing extra.": {
+      "ja": "3～60秒、480pから2Kまでの動画。音声に追加料金はかかりません。",
+      "ko": "480p부터 2K까지, 3~60초의 동영상입니다. 소리에는 추가 비용이 없습니다.",
+      "fr": "Des vidéos de 3 à 60 secondes, de 480p à 2K. Le son est sans supplément.",
+      "pt-br": "Vídeo de 3 a 60 segundos, de 480p a 2K. O som não custa nada a mais."
+    },
+    "Kling 4.5 added": {
+      "ja": "Kling 4.5を追加",
+      "ko": "Kling 4.5 추가",
+      "fr": "Kling 4.5 disponible",
+      "pt-br": "Kling 4.5 disponível"
+    },
+    "Video from 3 to 45 seconds with sound. From $0.066 per second.": {
+      "ja": "3～45秒の音声付き動画。1秒あたり$0.066から。",
+      "ko": "3~45초의 소리 있는 동영상입니다. 초당 $0.066부터입니다.",
+      "fr": "Des vidéos de 3 à 45 secondes avec le son. À partir de 0,066 $ par seconde.",
+      "pt-br": "Vídeo de 3 a 45 segundos com som. A partir de US$ 0,066 por segundo."
+    },
+    "Nano Banana 3 edits part of an image": {
+      "ja": "Nano Banana 3が画像の一部の編集に対応",
+      "ko": "Nano Banana 3, 이미지 일부 편집 지원",
+      "fr": "Nano Banana 3 retouche une partie d’une image",
+      "pt-br": "Nano Banana 3 edita parte de uma imagem"
+    },
+    "Send a mask, ask for a transparent background, or get an editable SVG.": {
+      "ja": "マスクを送る、透明な背景を指定する、編集できるSVGを受け取る、といったことができます。",
+      "ko": "마스크를 보내거나, 투명 배경을 요청하거나, 편집할 수 있는 SVG를 받을 수 있습니다.",
+      "fr": "Envoyez un masque, demandez un fond transparent ou obtenez un SVG modifiable.",
+      "pt-br": "Envie uma máscara, peça um fundo transparente ou receba um SVG editável."
+    },
+    "Nano Banana 3 Layers added": {
+      "ja": "Nano Banana 3 Layersを追加",
+      "ko": "Nano Banana 3 Layers 추가",
+      "fr": "Nano Banana 3 Layers disponible",
+      "pt-br": "Nano Banana 3 Layers disponível"
+    },
+    "Splits one image into transparent layers. $0.24 each time, for any number.": {
+      "ja": "1枚の画像を透明なレイヤーに分けます。枚数にかかわらず1回$0.24。",
+      "ko": "이미지 한 장을 투명한 레이어로 나눕니다. 개수와 상관없이 한 번에 $0.24입니다.",
+      "fr": "Sépare une image en calques transparents. 0,24 $ à chaque fois, quel que soit leur nombre.",
+      "pt-br": "Separa uma imagem em camadas transparentes. US$ 0,24 por vez, para qualquer quantidade."
+    },
+    "Nano Banana 3 Upscale added": {
+      "ja": "Nano Banana 3 Upscaleを追加",
+      "ko": "Nano Banana 3 Upscale 추가",
+      "fr": "Nano Banana 3 Upscale disponible",
+      "pt-br": "Nano Banana 3 Upscale disponível"
+    },
+    "Enlarges an image to 2K, 4K or 8K and keeps its shape. From $0.06.": {
+      "ja": "画像を縦横比を保ったまま2K、4K、8Kに拡大します。$0.06から。",
+      "ko": "이미지를 비율 그대로 2K, 4K, 8K로 키웁니다. $0.06부터입니다.",
+      "fr": "Agrandit une image en 2K, 4K ou 8K et garde son format. À partir de 0,06 $.",
+      "pt-br": "Amplia uma imagem para 2K, 4K ou 8K e mantém o formato. A partir de US$ 0,06."
+    },
+    "Nano Banana 3 added": {
+      "ja": "Nano Banana 3を追加",
+      "ko": "Nano Banana 3 추가",
+      "fr": "Nano Banana 3 disponible",
+      "pt-br": "Nano Banana 3 disponível"
+    },
+    "Makes and edits images from 1K to 8K, with up to 14 references. From $0.04.": {
+      "ja": "最大14枚の参照画像を使って、1Kから8Kの画像を作成・編集します。$0.04から。",
+      "ko": "참조 이미지 최대 14장으로 1K부터 8K까지 이미지를 만들고 편집합니다. $0.04부터입니다.",
+      "fr": "Crée et retouche des images de 1K à 8K, avec 14 références maximum. À partir de 0,04 $.",
+      "pt-br": "Cria e edita imagens de 1K a 8K, com até 14 referências. A partir de US$ 0,04."
+    },
+    "HappyWan added": {
+      "ja": "HappyWanを追加",
+      "ko": "HappyWan 추가",
+      "fr": "HappyWan disponible",
+      "pt-br": "HappyWan disponível"
+    },
+    "Follows WAN 3.0, with video of 2 to 45 seconds and sound. From $0.05 per second.": {
+      "ja": "WAN 3.0の後継で、2～45秒の音声付き動画を作ります。1秒あたり$0.05から。",
+      "ko": "WAN 3.0의 다음 모델로, 2~45초의 소리 있는 동영상을 만듭니다. 초당 $0.05부터입니다.",
+      "fr": "Succède à WAN 3.0, avec des vidéos de 2 à 45 secondes et le son. À partir de 0,05 $ par seconde.",
+      "pt-br": "Sucede o WAN 3.0, com vídeo de 2 a 45 segundos e som. A partir de US$ 0,05 por segundo."
+    },
+    "HappyWan Prime added": {
+      "ja": "HappyWan Primeを追加",
+      "ko": "HappyWan Prime 추가",
+      "fr": "HappyWan Prime disponible",
+      "pt-br": "HappyWan Prime disponível"
+    },
+    "The same inputs as HappyWan, with a shorter wait and a higher price.": {
+      "ja": "入力はHappyWanと同じで、待ち時間が短く、料金は高めです。",
+      "ko": "입력은 HappyWan과 같고, 대기 시간이 짧은 대신 가격이 더 높습니다.",
+      "fr": "Les mêmes entrées que HappyWan, avec moins d’attente et un prix plus élevé.",
+      "pt-br": "As mesmas entradas do HappyWan, com menos espera e preço maior."
+    },
+    "Last used date on API keys": {
+      "ja": "APIキーの最終使用日",
+      "ko": "API 키의 마지막 사용일",
+      "fr": "Date de dernière utilisation des clés API",
+      "pt-br": "Data do último uso nas chaves de API"
+    },
+    "The console shows when each key last made a request, for the past 30 days.": {
+      "ja": "過去30日間に各キーが最後にリクエストを送った日時が、コンソールに表示されます。",
+      "ko": "지난 30일 동안 각 키가 마지막으로 요청을 보낸 때를 콘솔에서 볼 수 있습니다.",
+      "fr": "La console indique quand chaque clé a envoyé sa dernière requête, sur les 30 derniers jours.",
+      "pt-br": "O console mostra quando cada chave fez a última requisição, nos últimos 30 dias."
+    },
+    "Kling 4.0 makes 4K and HDR": {
+      "ja": "Kling 4.0が4KとHDRに対応",
+      "ko": "Kling 4.0, 4K와 HDR 지원",
+      "fr": "Kling 4.0 passe à la 4K et au HDR",
+      "pt-br": "Kling 4.0 faz 4K e HDR"
+    },
+    "4K comes straight from the model. HDR works at 1080p and 4K.": {
+      "ja": "4Kはモデルが直接出力します。HDRは1080pと4Kで使えます。",
+      "ko": "4K는 모델이 직접 만듭니다. HDR은 1080p와 4K에서 쓸 수 있습니다.",
+      "fr": "La 4K sort directement du modèle. Le HDR fonctionne en 1080p et en 4K.",
+      "pt-br": "O 4K sai direto do modelo. O HDR funciona em 1080p e 4K."
+    },
+    "Credit balance in the top bar": {
+      "ja": "トップバーにクレジット残高",
+      "ko": "상단 바의 크레딧 잔액",
+      "fr": "Le solde de crédits dans la barre du haut",
+      "pt-br": "Saldo de créditos na barra superior"
+    },
+    "Your balance stays in view on every console page.": {
+      "ja": "コンソールのどのページでも残高が見えます。",
+      "ko": "콘솔의 모든 페이지에서 잔액이 보입니다.",
+      "fr": "Votre solde reste visible sur toutes les pages de la console.",
+      "pt-br": "Seu saldo fica visível em todas as páginas do console."
+    },
+    "The console has a side navigation": {
+      "ja": "コンソールにサイドナビゲーション",
+      "ko": "콘솔에 측면 메뉴 추가",
+      "fr": "La console a une navigation latérale",
+      "pt-br": "O console tem navegação lateral"
+    },
+    "It takes the place of the top bar. Page addresses stay the same.": {
+      "ja": "トップバーに代わるものです。ページのアドレスは変わりません。",
+      "ko": "상단 바를 대신합니다. 페이지 주소는 그대로입니다.",
+      "fr": "Elle remplace la barre du haut. Les adresses des pages ne changent pas.",
+      "pt-br": "Ela substitui a barra superior. Os endereços das páginas continuam iguais."
+    },
+    "Hunyuan 3D 3.1 Pro added": {
+      "ja": "Hunyuan 3D 3.1 Proを追加",
+      "ko": "Hunyuan 3D 3.1 Pro 추가",
+      "fr": "Hunyuan 3D 3.1 Pro disponible",
+      "pt-br": "Hunyuan 3D 3.1 Pro disponível"
+    },
+    "Makes a 3D mesh from text or up to eight views. From $0.38 each.": {
+      "ja": "テキスト、または最大8方向の画像から3Dメッシュを作ります。1つ$0.38から。",
+      "ko": "글이나 최대 여덟 방향의 이미지로 3D 메시를 만듭니다. 개당 $0.38부터입니다.",
+      "fr": "Crée un maillage 3D à partir d’un texte ou de huit vues maximum. À partir de 0,38 $ l’unité.",
+      "pt-br": "Cria uma malha 3D a partir de texto ou de até oito vistas. A partir de US$ 0,38 cada."
+    },
+    "Trellis 2 added": {
+      "ja": "Trellis 2を追加",
+      "ko": "Trellis 2 추가",
+      "fr": "Trellis 2 disponible",
+      "pt-br": "Trellis 2 disponível"
+    },
+    "Makes a 3D mesh from a single image. From $0.25 each.": {
+      "ja": "1枚の画像から3Dメッシュを作ります。1つ$0.25から。",
+      "ko": "이미지 한 장으로 3D 메시를 만듭니다. 개당 $0.25부터입니다.",
+      "fr": "Crée un maillage 3D à partir d’une seule image. À partir de 0,25 $ l’unité.",
+      "pt-br": "Cria uma malha 3D a partir de uma única imagem. A partir de US$ 0,25 cada."
+    },
+    "Tripo H3.1 added": {
+      "ja": "Tripo H3.1を追加",
+      "ko": "Tripo H3.1 추가",
+      "fr": "Tripo H3.1 disponible",
+      "pt-br": "Tripo H3.1 disponível"
+    },
+    "Makes a 3D mesh from text or up to four views. From $0.10 each.": {
+      "ja": "テキスト、または最大4方向の画像から3Dメッシュを作ります。1つ$0.10から。",
+      "ko": "글이나 최대 네 방향의 이미지로 3D 메시를 만듭니다. 개당 $0.10부터입니다.",
+      "fr": "Crée un maillage 3D à partir d’un texte ou de quatre vues maximum. À partir de 0,10 $ l’unité.",
+      "pt-br": "Cria uma malha 3D a partir de texto ou de até quatro vistas. A partir de US$ 0,10 cada."
+    },
+    "MiniMax H3 Image added": {
+      "ja": "MiniMax H3 Imageを追加",
+      "ko": "MiniMax H3 Image 추가",
+      "fr": "MiniMax H3 Image disponible",
+      "pt-br": "MiniMax H3 Image disponível"
+    },
+    "Images up to 4K from as many as 16 references. From $0.03 each.": {
+      "ja": "最大16枚の参照画像から、最大4Kの画像を作ります。1枚$0.03から。",
+      "ko": "참조 이미지 최대 16장으로 최대 4K 이미지를 만듭니다. 장당 $0.03부터입니다.",
+      "fr": "Des images jusqu’en 4K à partir de 16 références maximum. À partir de 0,03 $ l’unité.",
+      "pt-br": "Imagens de até 4K a partir de até 16 referências. A partir de US$ 0,03 cada."
+    },
+    "List the people in your workspaces": {
+      "ja": "ワークスペースのメンバーを一覧にする",
+      "ko": "워크스페이스 멤버 나열하기",
+      "fr": "Lister les membres de vos espaces de travail",
+      "pt-br": "Listar as pessoas dos seus workspaces"
+    },
+    "A new endpoint returns members, open invites and people who were removed.": {
+      "ja": "新しいエンドポイントで、メンバー、未承諾の招待、削除された人を取得できます。",
+      "ko": "새 엔드포인트가 멤버, 아직 수락하지 않은 초대, 삭제된 사람을 반환합니다.",
+      "fr": "Un nouveau point de terminaison renvoie les membres, les invitations en attente et les personnes retirées.",
+      "pt-br": "Um novo endpoint retorna membros, convites em aberto e pessoas removidas."
+    },
+    "Tags on requests": {
+      "ja": "リクエストのタグ",
+      "ko": "요청 태그",
+      "fr": "Étiquettes sur les requêtes",
+      "pt-br": "Tags nas requisições"
+    },
+    "Label a request, then filter and split credit use by that label.": {
+      "ja": "リクエストにラベルを付けると、そのラベルでクレジットの使用状況を絞り込み、分けて見られます。",
+      "ko": "요청에 라벨을 붙이면 그 라벨로 크레딧 사용량을 필터링하고 나눠 볼 수 있습니다.",
+      "fr": "Étiquetez une requête, puis filtrez et répartissez l’utilisation des crédits selon cette étiquette.",
+      "pt-br": "Marque uma requisição e depois filtre e separe o uso de créditos por essa tag."
+    },
+    "Seedance 2.5 Flash added": {
+      "ja": "Seedance 2.5 Flashを追加",
+      "ko": "Seedance 2.5 Flash 추가",
+      "fr": "Seedance 2.5 Flash disponible",
+      "pt-br": "Seedance 2.5 Flash disponível"
+    },
+    "A cheaper, quicker Seedance 2.5 at 480p and 720p. From $0.13 per second.": {
+      "ja": "480pと720pに対応した、より安く速いSeedance 2.5です。1秒あたり$0.13から。",
+      "ko": "480p와 720p를 지원하는, 더 저렴하고 빠른 Seedance 2.5입니다. 초당 $0.13부터입니다.",
+      "fr": "Un Seedance 2.5 moins cher et plus rapide, en 480p et 720p. À partir de 0,13 $ par seconde.",
+      "pt-br": "Um Seedance 2.5 mais barato e mais rápido, em 480p e 720p. A partir de US$ 0,13 por segundo."
+    },
+    "Seedream 5.5 and its Layers model added": {
+      "ja": "Seedream 5.5とそのLayersモデルを追加",
+      "ko": "Seedream 5.5와 Layers 모델 추가",
+      "fr": "Seedream 5.5 et son modèle Layers disponibles",
+      "pt-br": "Seedream 5.5 e seu modelo Layers disponíveis"
+    },
+    "One makes and edits images up to 2K. The other splits an image into layers.": {
+      "ja": "1つは最大2Kの画像を作成・編集します。もう1つは画像をレイヤーに分けます。",
+      "ko": "하나는 최대 2K 이미지를 만들고 편집합니다. 다른 하나는 이미지를 레이어로 나눕니다.",
+      "fr": "L’un crée et retouche des images jusqu’en 2K. L’autre sépare une image en calques.",
+      "pt-br": "Um cria e edita imagens de até 2K. O outro separa uma imagem em camadas."
+    },
+    "Your own voices in text to speech": {
+      "ja": "テキスト読み上げで自分の声を使う",
+      "ko": "텍스트를 음성으로 바꿀 때 나만의 목소리 사용",
+      "fr": "Vos propres voix dans la synthèse vocale",
+      "pt-br": "Suas próprias vozes no texto para fala"
+    },
+    "Design or clone a voice, then use it with three ElevenLabs models.": {
+      "ja": "声をデザインまたはクローンして、ElevenLabsの3つのモデルで使えます。",
+      "ko": "목소리를 디자인하거나 복제해 ElevenLabs 모델 세 개에서 쓸 수 있습니다.",
+      "fr": "Concevez ou clonez une voix, puis utilisez-la avec trois modèles ElevenLabs.",
+      "pt-br": "Desenhe ou clone uma voz e use-a com três modelos da ElevenLabs."
+    },
+    "Seedance 2.5 makes 4K": {
+      "ja": "Seedance 2.5が4Kに対応",
+      "ko": "Seedance 2.5, 4K 지원",
+      "fr": "Seedance 2.5 passe à la 4K",
+      "pt-br": "Seedance 2.5 faz 4K"
+    },
+    "$1.10 per second of video, plus $0.57 per second of video you send.": {
+      "ja": "動画1秒あたり$1.10に、送った動画1秒あたり$0.57が加わります。",
+      "ko": "동영상 초당 $1.10이며, 보낸 동영상에는 초당 $0.57가 더해집니다.",
+      "fr": "1,10 $ par seconde de vidéo, plus 0,57 $ par seconde de vidéo envoyée.",
+      "pt-br": "US$ 1,10 por segundo de vídeo, mais US$ 0,57 por segundo de vídeo que você envia."
+    },
+    "Seedream 5 Pro Layers has a new price": {
+      "ja": "Seedream 5 Pro Layersの料金を変更",
+      "ko": "Seedream 5 Pro Layers 가격 변경",
+      "fr": "Seedream 5 Pro Layers change de prix",
+      "pt-br": "Seedream 5 Pro Layers tem um novo preço"
+    },
+    "You pay $0.03 or $0.05 for each image returned, not $0.18 for the whole set.": {
+      "ja": "料金は一式$0.18ではなく、返された画像1枚につき$0.03または$0.05になります。",
+      "ko": "세트 전체에 $0.18가 아니라, 받은 이미지 한 장에 $0.03 또는 $0.05를 냅니다.",
+      "fr": "Vous payez 0,03 $ ou 0,05 $ par image renvoyée, et non plus 0,18 $ pour l’ensemble.",
+      "pt-br": "Você paga US$ 0,03 ou US$ 0,05 por imagem devolvida, e não US$ 0,18 pelo conjunto."
+    },
+    "Eleven v4 Turbo added": {
+      "ja": "Eleven v4 Turboを追加",
+      "ko": "Eleven v4 Turbo 추가",
+      "fr": "Eleven v4 Turbo disponible",
+      "pt-br": "Eleven v4 Turbo disponível"
+    },
+    "Expressive speech with less wait. $0.03 per 1,000 characters.": {
+      "ja": "表現豊かな音声を、より短い待ち時間で。1,000文字あたり$0.03。",
+      "ko": "표현력 있는 음성을 더 빨리 받습니다. 1,000자당 $0.03입니다.",
+      "fr": "Une parole expressive avec moins d’attente. 0,03 $ pour 1 000 caractères.",
+      "pt-br": "Fala expressiva com menos espera. US$ 0,03 por 1.000 caracteres."
+    },
+    "Seedream 5 Pro Layers added": {
+      "ja": "Seedream 5 Pro Layersを追加",
+      "ko": "Seedream 5 Pro Layers 추가",
+      "fr": "Seedream 5 Pro Layers disponible",
+      "pt-br": "Seedream 5 Pro Layers disponível"
+    },
+    "Splits an image into a base and transparent layers you can edit.": {
+      "ja": "画像を、編集できるベースと透明なレイヤーに分けます。",
+      "ko": "이미지를 편집할 수 있는 바탕과 투명한 레이어로 나눕니다.",
+      "fr": "Sépare une image en une base et des calques transparents modifiables.",
+      "pt-br": "Separa uma imagem em uma base e camadas transparentes que você pode editar."
+    },
+    "Kling 4.0 Flash added": {
+      "ja": "Kling 4.0 Flashを追加",
+      "ko": "Kling 4.0 Flash 추가",
+      "fr": "Kling 4.0 Flash disponible",
+      "pt-br": "Kling 4.0 Flash disponível"
+    },
+    "Video of 3 to 20 seconds at 720p, with sound. From $0.094 per second.": {
+      "ja": "3～20秒、720pの音声付き動画。1秒あたり$0.094から。",
+      "ko": "720p로 3~20초의 소리 있는 동영상입니다. 초당 $0.094부터입니다.",
+      "fr": "Des vidéos de 3 à 20 secondes en 720p, avec le son. À partir de 0,094 $ par seconde.",
+      "pt-br": "Vídeo de 3 a 20 segundos em 720p, com som. A partir de US$ 0,094 por segundo."
+    },
+    "GPT Image 2.6 Flare added": {
+      "ja": "GPT Image 2.6 Flareを追加",
+      "ko": "GPT Image 2.6 Flare 추가",
+      "fr": "GPT Image 2.6 Flare disponible",
+      "pt-br": "GPT Image 2.6 Flare disponível"
+    },
+    "PNG images up to 4K, with transparent backgrounds. From $0.01 each.": {
+      "ja": "背景を透明にできる、最大4KのPNG画像。1枚$0.01から。",
+      "ko": "투명 배경을 지원하는 최대 4K PNG 이미지입니다. 장당 $0.01부터입니다.",
+      "fr": "Des images PNG jusqu’en 4K, avec fond transparent. À partir de 0,01 $ l’unité.",
+      "pt-br": "Imagens PNG de até 4K, com fundo transparente. A partir de US$ 0,01 cada."
+    },
+    "GPT Image 2.6 Sunburst added": {
+      "ja": "GPT Image 2.6 Sunburstを追加",
+      "ko": "GPT Image 2.6 Sunburst 추가",
+      "fr": "GPT Image 2.6 Sunburst disponible",
+      "pt-br": "GPT Image 2.6 Sunburst disponível"
+    },
+    "Takes the same inputs as Flare, at the same prices.": {
+      "ja": "入力も料金もFlareと同じです。",
+      "ko": "입력과 가격이 Flare와 같습니다.",
+      "fr": "Accepte les mêmes entrées que Flare, aux mêmes prix.",
+      "pt-br": "Aceita as mesmas entradas do Flare, pelos mesmos preços."
+    },
+    "Gemini Omni 1.2 Flash added": {
+      "ja": "Gemini Omni 1.2 Flashを追加",
+      "ko": "Gemini Omni 1.2 Flash 추가",
+      "fr": "Gemini Omni 1.2 Flash disponible",
+      "pt-br": "Gemini Omni 1.2 Flash disponível"
+    },
+    "Video of 3 to 15 seconds, from 360p to 4K. From $0.02 per second.": {
+      "ja": "3～15秒、360pから4Kまでの動画。1秒あたり$0.02から。",
+      "ko": "360p부터 4K까지, 3~15초의 동영상입니다. 초당 $0.02부터입니다.",
+      "fr": "Des vidéos de 3 à 15 secondes, de 360p à 4K. À partir de 0,02 $ par seconde.",
+      "pt-br": "Vídeo de 3 a 15 segundos, de 360p a 4K. A partir de US$ 0,02 por segundo."
+    },
+    "A plugin for coding agents": {
+      "ja": "コーディングエージェント用プラグイン",
+      "ko": "코딩 에이전트용 플러그인",
+      "fr": "Un plugin pour les agents de code",
+      "pt-br": "Um plugin para agentes de programação"
+    },
+    "Works in Codex, Cursor, Grok Bot and Claude Code. It helps you build, and makes no media itself.": {
+      "ja": "Codex、Cursor、Grok Bot、Claude Codeで動きます。開発を助けるもので、それ自体がメディアを作ることはありません。",
+      "ko": "Codex, Cursor, Grok Bot, Claude Code에서 작동합니다. 개발을 도울 뿐, 직접 미디어를 만들지는 않습니다.",
+      "fr": "Fonctionne dans Codex, Cursor, Grok Bot et Claude Code. Il vous aide à développer, et ne crée aucun média lui-même.",
+      "pt-br": "Funciona no Codex, Cursor, Grok Bot e Claude Code. Ele ajuda você a programar e não cria mídia por conta própria."
+    },
+    "Ideogram Vector added": {
+      "ja": "Ideogram Vectorを追加",
+      "ko": "Ideogram Vector 추가",
+      "fr": "Ideogram Vector disponible",
+      "pt-br": "Ideogram Vector disponível"
+    },
+    "Draws an SVG from text, or turns an image into one. From $0.11 each.": {
+      "ja": "テキストからSVGを描くか、画像をSVGに変換します。1つ$0.11から。",
+      "ko": "글로 SVG를 그리거나 이미지를 SVG로 바꿉니다. 개당 $0.11부터입니다.",
+      "fr": "Dessine un SVG à partir d’un texte, ou convertit une image en SVG. À partir de 0,11 $ l’unité.",
+      "pt-br": "Desenha um SVG a partir de texto, ou transforma uma imagem em SVG. A partir de US$ 0,11 cada."
+    },
+    "Higher bitrate for Seedance 2.0": {
+      "ja": "Seedance 2.0に高ビットレートを追加",
+      "ko": "Seedance 2.0의 더 높은 비트레이트",
+      "fr": "Un débit plus élevé pour Seedance 2.0",
+      "pt-br": "Taxa de bits maior no Seedance 2.0"
+    },
+    "Keeps more detail in a larger file, for the same price. Fast and Mini have it too.": {
+      "ja": "同じ料金で、ファイルは大きくなりますが細部がより残ります。FastとMiniでも使えます。",
+      "ko": "같은 가격에 파일은 커지지만 세부가 더 살아납니다. Fast와 Mini에서도 됩니다.",
+      "fr": "Garde plus de détails dans un fichier plus lourd, au même prix. Fast et Mini l’ont aussi.",
+      "pt-br": "Mantém mais detalhes em um arquivo maior, pelo mesmo preço. Fast e Mini também têm."
+    },
+    "Eleven Music v2.5 added": {
+      "ja": "Eleven Music v2.5を追加",
+      "ko": "Eleven Music v2.5 추가",
+      "fr": "Eleven Music v2.5 disponible",
+      "pt-br": "Eleven Music v2.5 disponível"
+    },
+    "Songs and instrumentals up to 10 minutes. Prompts can't name artists or songs.": {
+      "ja": "最長10分の歌とインスト曲。プロンプトにアーティスト名や曲名は書けません。",
+      "ko": "최대 10분의 노래와 연주곡입니다. 프롬프트에 아티스트나 곡 이름은 쓸 수 없습니다.",
+      "fr": "Des chansons et des instrumentaux de 10 minutes maximum. Les prompts ne peuvent pas citer d’artistes ni de titres.",
+      "pt-br": "Músicas e instrumentais de até 10 minutos. Os prompts não podem citar artistas nem músicas."
+    },
+    "Guides for Workflows": {
+      "ja": "Workflowsのガイド",
+      "ko": "Workflows 가이드",
+      "fr": "Des guides pour Workflows",
+      "pt-br": "Guias de Workflows"
+    },
+    "Join several steps in the Runway app, then run them all with one request.": {
+      "ja": "Runwayアプリで複数のステップをつなぎ、1回のリクエストでまとめて実行できます。",
+      "ko": "Runway 앱에서 여러 단계를 이어 두고 요청 한 번으로 모두 실행하세요.",
+      "fr": "Reliez plusieurs étapes dans l’app Runway, puis exécutez-les toutes en une seule requête.",
+      "pt-br": "Junte várias etapas no app da Runway e execute todas com uma só requisição."
+    },
+    "Mirelo SFX 2.0 and video to audio added": {
+      "ja": "Mirelo SFX 2.0と動画から音声を追加",
+      "ko": "Mirelo SFX 2.0과 동영상을 오디오로 추가",
+      "fr": "Mirelo SFX 2.0 et Vidéo vers audio disponibles",
+      "pt-br": "Mirelo SFX 2.0 e vídeo para áudio disponíveis"
+    },
+    "Makes sound effects from text, or a sound track that follows a video.": {
+      "ja": "テキストから効果音を、または動画に合わせたサウンドトラックを作ります。",
+      "ko": "글로 효과음을 만들거나 동영상에 맞는 사운드트랙을 만듭니다.",
+      "fr": "Crée des effets sonores à partir d’un texte, ou une bande-son qui suit une vidéo.",
+      "pt-br": "Cria efeitos sonoros a partir de texto, ou uma trilha que acompanha um vídeo."
+    },
+    "Kling 4.0 added": {
+      "ja": "Kling 4.0を追加",
+      "ko": "Kling 4.0 추가",
+      "fr": "Kling 4.0 disponible",
+      "pt-br": "Kling 4.0 disponível"
+    },
+    "Video of 3 to 30 seconds at 720p or 1080p, with sound. Also edits a clip.": {
+      "ja": "3～30秒、720pまたは1080pの音声付き動画。クリップの編集もできます。",
+      "ko": "720p나 1080p로 3~30초의 소리 있는 동영상입니다. 클립도 편집합니다.",
+      "fr": "Des vidéos de 3 à 30 secondes en 720p ou 1080p, avec le son. Retouche aussi un clip.",
+      "pt-br": "Vídeo de 3 a 30 segundos em 720p ou 1080p, com som. Também edita um clipe."
+    },
+    "Nano Banana 2 Lite added": {
+      "ja": "Nano Banana 2 Liteを追加",
+      "ko": "Nano Banana 2 Lite 추가",
+      "fr": "Nano Banana 2 Lite disponible",
+      "pt-br": "Nano Banana 2 Lite disponível"
+    },
+    "Makes and edits 1K images with up to 14 references. $0.04 each.": {
+      "ja": "最大14枚の参照画像を使って、1K画像を作成・編集します。1枚$0.04。",
+      "ko": "참조 이미지 최대 14장으로 1K 이미지를 만들고 편집합니다. 장당 $0.04입니다.",
+      "fr": "Crée et retouche des images 1K avec 14 références maximum. 0,04 $ l’unité.",
+      "pt-br": "Cria e edita imagens em 1K com até 14 referências. US$ 0,04 cada."
+    },
+    "Seedance 2.5 can return MOV": {
+      "ja": "Seedance 2.5がMOV出力に対応",
+      "ko": "Seedance 2.5, MOV 출력 지원",
+      "fr": "Seedance 2.5 peut renvoyer du MOV",
+      "pt-br": "Seedance 2.5 pode devolver MOV"
+    },
+    "Holds more color for grading. The price is the same as MP4.": {
+      "ja": "カラーグレーディング用に、より多くの色を保ちます。料金はMP4と同じです。",
+      "ko": "색 보정을 위해 더 많은 색을 담습니다. 가격은 MP4와 같습니다.",
+      "fr": "Conserve plus de couleurs pour l’étalonnage. Le prix est le même qu’en MP4.",
+      "pt-br": "Guarda mais cor para a gradação. O preço é o mesmo do MP4."
+    },
+    "Seedream 5.0 Flash added": {
+      "ja": "Seedream 5.0 Flashを追加",
+      "ko": "Seedream 5.0 Flash 추가",
+      "fr": "Seedream 5.0 Flash disponible",
+      "pt-br": "Seedream 5.0 Flash disponível"
+    },
+    "Makes and edits images at 1K or 2K. $0.02 each.": {
+      "ja": "1Kまたは2Kの画像を作成・編集します。1枚$0.02。",
+      "ko": "1K나 2K 이미지를 만들고 편집합니다. 장당 $0.02입니다.",
+      "fr": "Crée et retouche des images en 1K ou 2K. 0,02 $ l’unité.",
+      "pt-br": "Cria e edita imagens em 1K ou 2K. US$ 0,02 cada."
+    },
+    "The first Kling models added": {
+      "ja": "最初のKlingモデルを追加",
+      "ko": "첫 Kling 모델 추가",
+      "fr": "Les premiers modèles Kling disponibles",
+      "pt-br": "Os primeiros modelos Kling disponíveis"
+    },
+    "Kling 2.5 Turbo Pro, and three versions each of Kling 3.0 and Kling O3.": {
+      "ja": "Kling 2.5 Turbo Proと、Kling 3.0およびKling O3の各3バージョンです。",
+      "ko": "Kling 2.5 Turbo Pro, 그리고 Kling 3.0과 Kling O3의 버전 세 개씩입니다.",
+      "fr": "Kling 2.5 Turbo Pro, et trois versions de Kling 3.0 et de Kling O3.",
+      "pt-br": "Kling 2.5 Turbo Pro, e três versões do Kling 3.0 e do Kling O3."
+    },
+    "Ideogram 4.5 added": {
+      "ja": "Ideogram 4.5を追加",
+      "ko": "Ideogram 4.5 추가",
+      "fr": "Ideogram 4.5 disponible",
+      "pt-br": "Ideogram 4.5 disponível"
+    },
+    "Images with readable text and layout, plus exact edits. From $0.01 each.": {
+      "ja": "読みやすい文字とレイアウトの画像に加え、正確な編集もできます。1枚$0.01から。",
+      "ko": "글자와 레이아웃이 또렷한 이미지이며, 정확한 편집도 됩니다. 장당 $0.01부터입니다.",
+      "fr": "Des images au texte et à la mise en page lisibles, et des retouches précises. À partir de 0,01 $ l’unité.",
+      "pt-br": "Imagens com texto e layout legíveis, além de edições exatas. A partir de US$ 0,01 cada."
+    },
+    "Ideogram 4.0 added": {
+      "ja": "Ideogram 4.0を追加",
+      "ko": "Ideogram 4.0 추가",
+      "fr": "Ideogram 4.0 disponible",
+      "pt-br": "Ideogram 4.0 disponível"
+    },
+    "2K images with readable text, from a prompt or one image. From $0.04 each.": {
+      "ja": "プロンプトまたは1枚の画像から、文字が読みやすい2K画像を作ります。1枚$0.04から。",
+      "ko": "프롬프트나 이미지 한 장으로 글자가 또렷한 2K 이미지를 만듭니다. 장당 $0.04부터입니다.",
+      "fr": "Des images 2K au texte lisible, à partir d’un prompt ou d’une image. À partir de 0,04 $ l’unité.",
+      "pt-br": "Imagens em 2K com texto legível, a partir de um prompt ou de uma imagem. A partir de US$ 0,04 cada."
+    },
+    "FIBO 1.5 and FIBO Edit 1.5 added": {
+      "ja": "FIBO 1.5とFIBO Edit 1.5を追加",
+      "ko": "FIBO 1.5와 FIBO Edit 1.5 추가",
+      "fr": "FIBO 1.5 et FIBO Edit 1.5 disponibles",
+      "pt-br": "FIBO 1.5 e FIBO Edit 1.5 disponíveis"
+    },
+    "Bria's image models, trained on licensed data only. From $0.05 each.": {
+      "ja": "ライセンス済みデータだけで学習した、Briaの画像モデルです。1枚$0.05から。",
+      "ko": "라이선스를 받은 데이터로만 학습한 Bria의 이미지 모델입니다. 장당 $0.05부터입니다.",
+      "fr": "Les modèles d’image de Bria, entraînés uniquement sur des données sous licence. À partir de 0,05 $ l’unité.",
+      "pt-br": "Os modelos de imagem da Bria, treinados só com dados licenciados. A partir de US$ 0,05 cada."
+    },
+    "Nano Banana 2.1 added": {
+      "ja": "Nano Banana 2.1を追加",
+      "ko": "Nano Banana 2.1 추가",
+      "fr": "Nano Banana 2.1 disponible",
+      "pt-br": "Nano Banana 2.1 disponível"
+    },
+    "Images up to 4K in 14 shapes, with up to 14 references. From $0.04 each.": {
+      "ja": "14種類の縦横比で最大4Kの画像。参照画像は最大14枚です。1枚$0.04から。",
+      "ko": "14가지 비율로 최대 4K 이미지를 만들며, 참조 이미지는 최대 14장입니다. 장당 $0.04부터입니다.",
+      "fr": "Des images jusqu’en 4K dans 14 formats, avec 14 références maximum. À partir de 0,04 $ l’unité.",
+      "pt-br": "Imagens de até 4K em 14 formatos, com até 14 referências. A partir de US$ 0,04 cada."
+    },
+    "Grok Imagine Video 1.5 Lite added": {
+      "ja": "Grok Imagine Video 1.5 Liteを追加",
+      "ko": "Grok Imagine Video 1.5 Lite 추가",
+      "fr": "Grok Imagine Video 1.5 Lite disponible",
+      "pt-br": "Grok Imagine Video 1.5 Lite disponível"
+    },
+    "Quicker and cheaper, from text or a first frame. From $0.02 per second.": {
+      "ja": "テキストまたは最初のフレームから、より速く安く作ります。1秒あたり$0.02から。",
+      "ko": "글이나 첫 프레임으로 더 빠르고 저렴하게 만듭니다. 초당 $0.02부터입니다.",
+      "fr": "Plus rapide et moins cher, à partir d’un texte ou d’une première image. À partir de 0,02 $ par seconde.",
+      "pt-br": "Mais rápido e mais barato, a partir de texto ou de um primeiro quadro. A partir de US$ 0,02 por segundo."
+    },
+    "Eleven v4 added": {
+      "ja": "Eleven v4を追加",
+      "ko": "Eleven v4 추가",
+      "fr": "Eleven v4 disponible",
+      "pt-br": "Eleven v4 disponível"
+    },
+    "Speech that can laugh, whisper and pause where the script says so.": {
+      "ja": "台本の指示どおりに笑い、ささやき、間を取る音声。",
+      "ko": "대본에 적은 대로 웃고, 속삭이고, 멈추는 음성입니다.",
+      "fr": "Une parole qui rit, chuchote et marque des pauses là où le script le dit.",
+      "pt-br": "Fala que ri, sussurra e faz pausas onde o roteiro pede."
+    },
+    "Draft mode for Seedance 2.5": {
+      "ja": "Seedance 2.5のドラフトモード",
+      "ko": "Seedance 2.5 초안 모드",
+      "fr": "Le mode brouillon de Seedance 2.5",
+      "pt-br": "Modo rascunho no Seedance 2.5"
+    },
+    "Preview at 480p, then finish the one you like at 1080p within 7 days.": {
+      "ja": "480pでプレビューし、気に入ったものを7日以内に1080pで仕上げられます。",
+      "ko": "480p로 미리 보고, 마음에 드는 것을 7일 안에 1080p로 완성하세요.",
+      "fr": "Prévisualisez en 480p, puis finalisez celui qui vous plaît en 1080p sous 7 jours.",
+      "pt-br": "Veja uma prévia em 480p e finalize a que você gostar em 1080p em até 7 dias."
+    },
+    "Enhance Frame Rate added": {
+      "ja": "Enhance Frame Rateを追加",
+      "ko": "Enhance Frame Rate 추가",
+      "fr": "Enhance Frame Rate disponible",
+      "pt-br": "Enhance Frame Rate disponível"
+    },
+    "Converts a video to between 23.98 and 120 frames per second. $0.01 per 2 seconds.": {
+      "ja": "動画を毎秒23.98～120フレームに変換します。2秒あたり$0.01。",
+      "ko": "동영상을 초당 23.98~120프레임으로 바꿉니다. 2초당 $0.01입니다.",
+      "fr": "Convertit une vidéo entre 23,98 et 120 images par seconde. 0,01 $ pour 2 secondes.",
+      "pt-br": "Converte um vídeo para entre 23,98 e 120 quadros por segundo. US$ 0,01 a cada 2 segundos."
+    },
+    "Ruby's ACEScg frames match the source": {
+      "ja": "RubyのACEScgフレームが元の動画と一致",
+      "ko": "Ruby의 ACEScg 프레임이 원본과 일치",
+      "fr": "Les images ACEScg de Ruby correspondent à la source",
+      "pt-br": "Os quadros ACEScg do Ruby correspondem ao original"
+    },
+    "In a standard view they now look like the video you sent, without lifted midtones.": {
+      "ja": "標準の表示で、中間調が明るくならず、送った動画と同じ見た目になりました。",
+      "ko": "이제 표준 보기에서 중간 톤이 뜨지 않고 보낸 동영상과 똑같이 보입니다.",
+      "fr": "Dans une vue standard, elles ressemblent désormais à la vidéo envoyée, sans tons moyens éclaircis.",
+      "pt-br": "Em uma visualização padrão, agora eles ficam iguais ao vídeo que você enviou, sem meios-tons clareados."
+    },
+    "Ruby keeps transparency": {
+      "ja": "Rubyが透明部分を保持",
+      "ko": "Ruby, 투명도 유지",
+      "fr": "Ruby conserve la transparence",
+      "pt-br": "Ruby mantém a transparência"
+    },
+    "A video with an alpha channel keeps it in EXR and ProRes files.": {
+      "ja": "アルファチャンネル付きの動画は、EXRとProResのファイルでもそれを保ちます。",
+      "ko": "알파 채널이 있는 동영상은 EXR과 ProRes 파일에서도 그대로 유지됩니다.",
+      "fr": "Une vidéo avec un canal alpha le garde dans les fichiers EXR et ProRes.",
+      "pt-br": "Um vídeo com canal alfa o mantém nos arquivos EXR e ProRes."
+    },
+    "GPT Image 2.5 Flare and Sunburst added": {
+      "ja": "GPT Image 2.5 FlareとSunburstを追加",
+      "ko": "GPT Image 2.5 Flare와 Sunburst 추가",
+      "fr": "GPT Image 2.5 Flare et Sunburst disponibles",
+      "pt-br": "GPT Image 2.5 Flare e Sunburst disponíveis"
+    },
+    "Five quality levels up to 4K. Only Sunburst makes transparent backgrounds.": {
+      "ja": "最大4Kで5段階の品質。背景を透明にできるのはSunburstだけです。",
+      "ko": "최대 4K까지 다섯 가지 품질입니다. 투명 배경은 Sunburst만 만듭니다.",
+      "fr": "Cinq niveaux de qualité jusqu’en 4K. Seul Sunburst crée des fonds transparents.",
+      "pt-br": "Cinco níveis de qualidade até 4K. Só o Sunburst faz fundos transparentes."
+    },
+    "MiniMax H3 Max added": {
+      "ja": "MiniMax H3 Maxを追加",
+      "ko": "MiniMax H3 Max 추가",
+      "fr": "MiniMax H3 Max disponible",
+      "pt-br": "MiniMax H3 Max disponível"
+    },
+    "Video of 5 to 15 seconds from text or a first frame. From $0.05 per second.": {
+      "ja": "テキストまたは最初のフレームから5～15秒の動画を作ります。1秒あたり$0.05から。",
+      "ko": "글이나 첫 프레임으로 5~15초의 동영상을 만듭니다. 초당 $0.05부터입니다.",
+      "fr": "Des vidéos de 5 à 15 secondes à partir d’un texte ou d’une première image. À partir de 0,05 $ par seconde.",
+      "pt-br": "Vídeo de 5 a 15 segundos a partir de texto ou de um primeiro quadro. A partir de US$ 0,05 por segundo."
+    },
+    "Edit mode changes the clip you send and keeps its shape.": {
+      "ja": "編集モードは、送ったクリップを縦横比を保ったまま変更します。",
+      "ko": "편집 모드는 보낸 클립을 비율 그대로 바꿉니다.",
+      "fr": "Le mode retouche modifie le clip envoyé et garde son format.",
+      "pt-br": "O modo de edição altera o clipe que você envia e mantém o formato."
+    },
+    "HDR as ACEScg frames": {
+      "ja": "ACEScgフレームのHDR",
+      "ko": "ACEScg 프레임으로 받는 HDR",
+      "fr": "Le HDR en images ACEScg",
+      "pt-br": "HDR em quadros ACEScg"
+    },
+    "Get EXR sequences for ACES 1.3 or 2.0, from Ruby and Gen-4.5.": {
+      "ja": "RubyとGen-4.5から、ACES 1.3または2.0用のEXR連番ファイルを受け取れます。",
+      "ko": "Ruby와 Gen-4.5에서 ACES 1.3 또는 2.0용 EXR 시퀀스를 받으세요.",
+      "fr": "Obtenez des séquences EXR pour ACES 1.3 ou 2.0, avec Ruby et Gen-4.5.",
+      "pt-br": "Receba sequências EXR para ACES 1.3 ou 2.0, do Ruby e do Gen-4.5."
+    },
+    "WAN 3.0 added": {
+      "ja": "WAN 3.0を追加",
+      "ko": "WAN 3.0 추가",
+      "fr": "WAN 3.0 disponible",
+      "pt-br": "WAN 3.0 disponível"
+    },
+    "Video up to 30 seconds with sound, guided by images, clips or audio.": {
+      "ja": "画像、クリップ、音声を参考にした、最長30秒の音声付き動画。",
+      "ko": "이미지, 클립, 오디오를 참고해 최대 30초의 소리 있는 동영상을 만듭니다.",
+      "fr": "Des vidéos de 30 secondes maximum avec le son, guidées par des images, des clips ou de l’audio.",
+      "pt-br": "Vídeo de até 30 segundos com som, guiado por imagens, clipes ou áudio."
+    },
+    "Muse Image added": {
+      "ja": "Muse Imageを追加",
+      "ko": "Muse Image 추가",
+      "fr": "Muse Image disponible",
+      "pt-br": "Muse Image disponível"
+    },
+    "Makes images, or combines up to 10 references. $0.01 each.": {
+      "ja": "画像を作るか、最大10枚の参照画像を組み合わせます。1枚$0.01。",
+      "ko": "이미지를 만들거나 참조 이미지 최대 10장을 합칩니다. 장당 $0.01입니다.",
+      "fr": "Crée des images, ou combine jusqu’à 10 références. 0,01 $ l’unité.",
+      "pt-br": "Cria imagens ou combina até 10 referências. US$ 0,01 cada."
+    },
+    "Ruby turns standard video into HDR": {
+      "ja": "Rubyが標準の動画をHDRに変換",
+      "ko": "Ruby, 일반 동영상을 HDR로 변환",
+      "fr": "Ruby convertit la vidéo standard en HDR",
+      "pt-br": "Ruby transforma vídeo padrão em HDR"
+    },
+    "Works on clips up to 30 seconds. It extends the brightness and leaves the sound alone.": {
+      "ja": "最長30秒のクリップに使えます。明るさの幅を広げ、音声はそのまま残します。",
+      "ko": "최대 30초의 클립에 쓸 수 있습니다. 밝기 범위를 넓히고 소리는 그대로 둡니다.",
+      "fr": "Fonctionne sur des clips de 30 secondes maximum. Il étend la luminosité et ne touche pas au son.",
+      "pt-br": "Funciona em clipes de até 30 segundos. Ele amplia o brilho e não mexe no som."
+    },
+    "HDR and editing formats from Gen-4.5": {
+      "ja": "Gen-4.5のHDRと編集用形式",
+      "ko": "Gen-4.5의 HDR과 편집용 형식",
+      "fr": "HDR et formats de montage avec Gen-4.5",
+      "pt-br": "HDR e formatos de edição no Gen-4.5"
+    },
+    "Choose HDR10, HLG, ProRes, PNG or EXR. Aleph 2.0 adds a 10-bit format.": {
+      "ja": "HDR10、HLG、ProRes、PNG、EXRから選べます。Aleph 2.0には10ビット形式が加わりました。",
+      "ko": "HDR10, HLG, ProRes, PNG, EXR 중에서 고르세요. Aleph 2.0에는 10비트 형식이 추가됩니다.",
+      "fr": "Choisissez HDR10, HLG, ProRes, PNG ou EXR. Aleph 2.0 gagne un format 10 bits.",
+      "pt-br": "Escolha HDR10, HLG, ProRes, PNG ou EXR. O Aleph 2.0 ganha um formato de 10 bits."
+    },
+    "Seedance 2.5 makes 1080p": {
+      "ja": "Seedance 2.5が1080pに対応",
+      "ko": "Seedance 2.5, 1080p 지원",
+      "fr": "Seedance 2.5 passe au 1080p",
+      "pt-br": "Seedance 2.5 faz 1080p"
+    },
+    "$0.68 per second of video, plus $0.34 per second of video you send.": {
+      "ja": "動画1秒あたり$0.68に、送った動画1秒あたり$0.34が加わります。",
+      "ko": "동영상 초당 $0.68이며, 보낸 동영상에는 초당 $0.34가 더해집니다.",
+      "fr": "0,68 $ par seconde de vidéo, plus 0,34 $ par seconde de vidéo envoyée.",
+      "pt-br": "US$ 0,68 por segundo de vídeo, mais US$ 0,34 por segundo de vídeo que você envia."
+    },
+    "Grok Imagine Image 2 added": {
+      "ja": "Grok Imagine Image 2を追加",
+      "ko": "Grok Imagine Image 2 추가",
+      "fr": "Grok Imagine Image 2 disponible",
+      "pt-br": "Grok Imagine Image 2 disponível"
+    },
+    "Makes and edits images at 1K or 2K, with up to 3 references. From $0.04.": {
+      "ja": "最大3枚の参照画像を使って、1Kまたは2Kの画像を作成・編集します。$0.04から。",
+      "ko": "참조 이미지 최대 3장으로 1K나 2K 이미지를 만들고 편집합니다. $0.04부터입니다.",
+      "fr": "Crée et retouche des images en 1K ou 2K, avec 3 références maximum. À partir de 0,04 $.",
+      "pt-br": "Cria e edita imagens em 1K ou 2K, com até 3 referências. A partir de US$ 0,04."
+    },
+    "Grok Imagine Video 1.5 added": {
+      "ja": "Grok Imagine Video 1.5を追加",
+      "ko": "Grok Imagine Video 1.5 추가",
+      "fr": "Grok Imagine Video 1.5 disponible",
+      "pt-br": "Grok Imagine Video 1.5 disponível"
+    },
+    "Video of 1 to 15 seconds, with image and audio references.": {
+      "ja": "画像と音声の参照を使える、1～15秒の動画。",
+      "ko": "이미지와 오디오를 참조하는 1~15초의 동영상입니다.",
+      "fr": "Des vidéos de 1 à 15 secondes, avec des références d’image et d’audio.",
+      "pt-br": "Vídeo de 1 a 15 segundos, com referências de imagem e áudio."
+    },
+    "Seedance 2.5 added": {
+      "ja": "Seedance 2.5を追加",
+      "ko": "Seedance 2.5 추가",
+      "fr": "Seedance 2.5 disponible",
+      "pt-br": "Seedance 2.5 disponível"
+    },
+    "Video of 4 to 30 seconds from text, images or video. From $0.20 per second.": {
+      "ja": "テキスト、画像、動画から4～30秒の動画を作ります。1秒あたり$0.20から。",
+      "ko": "글, 이미지, 동영상으로 4~30초의 동영상을 만듭니다. 초당 $0.20부터입니다.",
+      "fr": "Des vidéos de 4 à 30 secondes à partir d’un texte, d’images ou d’une vidéo. À partir de 0,20 $ par seconde.",
+      "pt-br": "Vídeo de 4 a 30 segundos a partir de texto, imagens ou vídeo. A partir de US$ 0,20 por segundo."
+    },
+    "Hailuo 3.0 added": {
+      "ja": "Hailuo 3.0を追加",
+      "ko": "Hailuo 3.0 추가",
+      "fr": "Hailuo 3.0 disponible",
+      "pt-br": "Hailuo 3.0 disponível"
+    },
+    "Video of 5 to 15 seconds at 768p or 2K. From $0.10 per second.": {
+      "ja": "5～15秒、768pまたは2Kの動画。1秒あたり$0.10から。",
+      "ko": "768p나 2K로 5~15초의 동영상입니다. 초당 $0.10부터입니다.",
+      "fr": "Des vidéos de 5 à 15 secondes en 768p ou 2K. À partir de 0,10 $ par seconde.",
+      "pt-br": "Vídeo de 5 a 15 segundos em 768p ou 2K. A partir de US$ 0,10 por segundo."
+    },
+    "Gen-3 Alpha Turbo and Gen-4 Aleph turned off": {
+      "ja": "Gen-3 Alpha TurboとGen-4 Alephの提供を終了",
+      "ko": "Gen-3 Alpha Turbo와 Gen-4 Aleph 종료",
+      "fr": "Gen-3 Alpha Turbo et Gen-4 Aleph retirés",
+      "pt-br": "Gen-3 Alpha Turbo e Gen-4 Aleph encerrados"
+    },
+    "Requests to them now fail. Move to Gen-4.5 or Gen-4 Turbo, and to Aleph 2.0.": {
+      "ja": "これらへのリクエストは失敗します。Gen-4.5かGen-4 Turbo、またはAleph 2.0に移行してください。",
+      "ko": "이 모델로 보내는 요청은 이제 실패합니다. Gen-4.5나 Gen-4 Turbo로, Aleph는 Aleph 2.0으로 옮기세요.",
+      "fr": "Les requêtes vers ces modèles échouent désormais. Passez à Gen-4.5 ou Gen-4 Turbo, et à Aleph 2.0.",
+      "pt-br": "As requisições para eles agora falham. Mude para o Gen-4.5 ou o Gen-4 Turbo, e para o Aleph 2.0."
+    },
+    "Eleven v3 added": {
+      "ja": "Eleven v3を追加",
+      "ko": "Eleven v3 추가",
+      "fr": "Eleven v3 disponible",
+      "pt-br": "Eleven v3 disponível"
+    },
+    "Speech with laughs and whispers written into the script. $0.01 per 50 characters.": {
+      "ja": "台本に書いた笑いやささやきを表現する音声。50文字あたり$0.01。",
+      "ko": "대본에 적은 웃음과 속삭임을 표현하는 음성입니다. 50자당 $0.01입니다.",
+      "fr": "Une parole avec des rires et des chuchotements écrits dans le script. 0,01 $ pour 50 caractères.",
+      "pt-br": "Fala com risos e sussurros escritos no roteiro. US$ 0,01 a cada 50 caracteres."
+    },
+    "Reports on your organization's workspaces": {
+      "ja": "組織のワークスペースのレポート",
+      "ko": "조직 워크스페이스 보고서",
+      "fr": "Des rapports sur les espaces de travail de votre organisation",
+      "pt-br": "Relatórios sobre os workspaces da sua organização"
+    },
+    "Enterprise plans can export credit use and audit logs through the API.": {
+      "ja": "Enterpriseプランでは、クレジットの使用状況と監査ログをAPIで書き出せます。",
+      "ko": "Enterprise 요금제에서는 크레딧 사용량과 감사 로그를 API로 내보낼 수 있습니다.",
+      "fr": "Les offres Enterprise peuvent exporter l’utilisation des crédits et les journaux d’audit via l’API.",
+      "pt-br": "Os planos Enterprise podem exportar o uso de créditos e os logs de auditoria pela API."
+    },
+    "Model Router": {
+      "ja": "Model Router",
+      "ko": "Model Router",
+      "fr": "Model Router",
+      "pt-br": "Model Router"
+    },
+    "Say whether cost, speed or quality matters most, and it picks the model.": {
+      "ja": "料金、速さ、品質のどれを優先するかを伝えると、モデルを選びます。",
+      "ko": "비용, 속도, 품질 중 무엇이 가장 중요한지 알려 주면 모델을 골라 줍니다.",
+      "fr": "Dites ce qui compte le plus entre le coût, la vitesse et la qualité, et il choisit le modèle.",
+      "pt-br": "Diga se o que mais importa é custo, velocidade ou qualidade, e ele escolhe o modelo."
+    },
+    "Tell Veo what to leave out": {
+      "ja": "Veoに含めたくないものを伝える",
+      "ko": "Veo에 뺄 것을 알려 주기",
+      "fr": "Dites à Veo ce qu’il faut éviter",
+      "pt-br": "Diga ao Veo o que deixar de fora"
+    },
+    "Veo 3 and 3.1 accept a negative prompt of up to 1,000 characters.": {
+      "ja": "Veo 3と3.1で、最大1,000文字のネガティブプロンプトを使えます。",
+      "ko": "Veo 3과 3.1에서 최대 1,000자의 네거티브 프롬프트를 쓸 수 있습니다.",
+      "fr": "Veo 3 et 3.1 acceptent un prompt négatif de 1 000 caractères maximum.",
+      "pt-br": "O Veo 3 e o 3.1 aceitam um prompt negativo de até 1.000 caracteres."
+    },
+    "Seedream 5.0 Lite added": {
+      "ja": "Seedream 5.0 Liteを追加",
+      "ko": "Seedream 5.0 Lite 추가",
+      "fr": "Seedream 5.0 Lite disponible",
+      "pt-br": "Seedream 5.0 Lite disponível"
+    },
+    "Makes and edits images at 2K or 3K. $0.04 each.": {
+      "ja": "2Kまたは3Kの画像を作成・編集します。1枚$0.04。",
+      "ko": "2K나 3K 이미지를 만들고 편집합니다. 장당 $0.04입니다.",
+      "fr": "Crée et retouche des images en 2K ou 3K. 0,04 $ l’unité.",
+      "pt-br": "Cria e edita imagens em 2K ou 3K. US$ 0,04 cada."
+    },
+    "Seedream 5.0 Pro added": {
+      "ja": "Seedream 5.0 Proを追加",
+      "ko": "Seedream 5.0 Pro 추가",
+      "fr": "Seedream 5.0 Pro disponible",
+      "pt-br": "Seedream 5.0 Pro disponível"
+    },
+    "Makes and edits images with up to 10 references. From $0.05 each.": {
+      "ja": "最大10枚の参照画像を使って画像を作成・編集します。1枚$0.05から。",
+      "ko": "참조 이미지 최대 10장으로 이미지를 만들고 편집합니다. 장당 $0.05부터입니다.",
+      "fr": "Crée et retouche des images avec 10 références maximum. À partir de 0,05 $ l’unité.",
+      "pt-br": "Cria e edita imagens com até 10 referências. A partir de US$ 0,05 cada."
+    },
+    "Gemini Omni Flash added": {
+      "ja": "Gemini Omni Flashを追加",
+      "ko": "Gemini Omni Flash 추가",
+      "fr": "Gemini Omni Flash disponible",
+      "pt-br": "Gemini Omni Flash disponível"
+    },
+    "Makes or edits 720p video of up to 10 seconds. From $0.10 per second.": {
+      "ja": "最長10秒の720p動画を作成または編集します。1秒あたり$0.10から。",
+      "ko": "최대 10초의 720p 동영상을 만들거나 편집합니다. 초당 $0.10부터입니다.",
+      "fr": "Crée ou retouche des vidéos 720p de 10 secondes maximum. À partir de 0,10 $ par seconde.",
+      "pt-br": "Cria ou edita vídeo em 720p de até 10 segundos. A partir de US$ 0,10 por segundo."
+    },
+    "Seed Audio 1.0 added": {
+      "ja": "Seed Audio 1.0を追加",
+      "ko": "Seed Audio 1.0 추가",
+      "fr": "Seed Audio 1.0 disponible",
+      "pt-br": "Seed Audio 1.0 disponível"
+    },
+    "Speech and sound effects up to 2 minutes. From $0.05 each.": {
+      "ja": "最長2分の話し声と効果音。1つ$0.05から。",
+      "ko": "최대 2분의 음성과 효과음입니다. 개당 $0.05부터입니다.",
+      "fr": "De la parole et des effets sonores de 2 minutes maximum. À partir de 0,05 $ l’unité.",
+      "pt-br": "Fala e efeitos sonoros de até 2 minutos. A partir de US$ 0,05 cada."
+    },
+    "Seedance 2.0 Mini added": {
+      "ja": "Seedance 2.0 Miniを追加",
+      "ko": "Seedance 2.0 Mini 추가",
+      "fr": "Seedance 2.0 Mini disponible",
+      "pt-br": "Seedance 2.0 Mini disponível"
+    },
+    "Video of 4 to 15 seconds at 480p or 720p. $0.16 per second.": {
+      "ja": "4～15秒、480pまたは720pの動画。1秒あたり$0.16。",
+      "ko": "480p나 720p로 4~15초의 동영상입니다. 초당 $0.16입니다.",
+      "fr": "Des vidéos de 4 à 15 secondes en 480p ou 720p. 0,16 $ par seconde.",
+      "pt-br": "Vídeo de 4 a 15 segundos em 480p ou 720p. US$ 0,16 por segundo."
+    },
+    "A recipe that translates ads": {
+      "ja": "広告を翻訳するレシピ",
+      "ko": "광고를 번역하는 레시피",
+      "fr": "Une recette qui traduit les publicités",
+      "pt-br": "Uma receita que traduz anúncios"
+    },
+    "Changes the language of an ad image and keeps its design. $0.21 each.": {
+      "ja": "画像広告の言語を、デザインを保ったまま変えます。1枚$0.21。",
+      "ko": "이미지 광고의 디자인은 그대로 두고 언어를 바꿉니다. 장당 $0.21입니다.",
+      "fr": "Change la langue d’une publicité en image et garde son design. 0,21 $ l’unité.",
+      "pt-br": "Muda o idioma de um anúncio em imagem e mantém o design. US$ 0,21 cada."
+    },
+    "Seedance 2.0 makes 4K": {
+      "ja": "Seedance 2.0が4Kに対応",
+      "ko": "Seedance 2.0, 4K 지원",
+      "fr": "Seedance 2.0 passe à la 4K",
+      "pt-br": "Seedance 2.0 faz 4K"
+    },
+    "Six new sizes, at $1.50 per second.": {
+      "ja": "6つの新しいサイズを、1秒あたり$1.50で使えます。",
+      "ko": "새 크기 여섯 가지를 초당 $1.50에 쓸 수 있습니다.",
+      "fr": "Six nouvelles tailles, à 1,50 $ par seconde.",
+      "pt-br": "Seis tamanhos novos, a US$ 1,50 por segundo."
+    },
+    "Magnific Video Upscaler added": {
+      "ja": "Magnific Video Upscalerを追加",
+      "ko": "Magnific Video Upscaler 추가",
+      "fr": "Magnific Video Upscaler disponible",
+      "pt-br": "Magnific Video Upscaler disponível"
+    },
+    "Enlarges clips of up to 30 seconds, as far as 4K. Priced by the frame.": {
+      "ja": "最長30秒のクリップを最大4Kに拡大します。料金はフレーム単位です。",
+      "ko": "최대 30초의 클립을 최대 4K까지 키웁니다. 가격은 프레임 단위입니다.",
+      "fr": "Agrandit des clips de 30 secondes maximum, jusqu’en 4K. Facturé à l’image.",
+      "pt-br": "Amplia clipes de até 30 segundos, até 4K. Cobrado por quadro."
+    },
+    "Seedance 2.0 Fast added": {
+      "ja": "Seedance 2.0 Fastを追加",
+      "ko": "Seedance 2.0 Fast 추가",
+      "fr": "Seedance 2.0 Fast disponible",
+      "pt-br": "Seedance 2.0 Fast disponível"
+    },
+    "The same inputs as Seedance 2.0 with less wait, at 480p or 720p.": {
+      "ja": "入力はSeedance 2.0と同じで、待ち時間が短くなります。480pまたは720pです。",
+      "ko": "입력은 Seedance 2.0과 같고 대기 시간이 짧으며, 480p나 720p입니다.",
+      "fr": "Les mêmes entrées que Seedance 2.0 avec moins d’attente, en 480p ou 720p.",
+      "pt-br": "As mesmas entradas do Seedance 2.0 com menos espera, em 480p ou 720p."
+    },
+    "Aleph 2.0 added": {
+      "ja": "Aleph 2.0を追加",
+      "ko": "Aleph 2.0 추가",
+      "fr": "Aleph 2.0 disponible",
+      "pt-br": "Aleph 2.0 disponível"
+    },
+    "Edits a video of 2 to 30 seconds from a prompt and up to 5 still frames.": {
+      "ja": "プロンプトと最大5枚の静止フレームから、2～30秒の動画を編集します。",
+      "ko": "프롬프트와 최대 5개의 정지 프레임으로 2~30초의 동영상을 편집합니다.",
+      "fr": "Retouche une vidéo de 2 à 30 secondes à partir d’un prompt et de 5 images fixes maximum.",
+      "pt-br": "Edita um vídeo de 2 a 30 segundos a partir de um prompt e até 5 quadros estáticos."
+    },
+    "HappyHorse 1.0 added": {
+      "ja": "HappyHorse 1.0を追加",
+      "ko": "HappyHorse 1.0 추가",
+      "fr": "HappyHorse 1.0 disponible",
+      "pt-br": "HappyHorse 1.0 disponível"
+    },
+    "Video of 3 to 15 seconds from text or a first frame, at 720p or 1080p.": {
+      "ja": "テキストまたは最初のフレームから、720pまたは1080pで3～15秒の動画を作ります。",
+      "ko": "글이나 첫 프레임으로 720p나 1080p의 3~15초 동영상을 만듭니다.",
+      "fr": "Des vidéos de 3 à 15 secondes à partir d’un texte ou d’une première image, en 720p ou 1080p.",
+      "pt-br": "Vídeo de 3 a 15 segundos a partir de texto ou de um primeiro quadro, em 720p ou 1080p."
+    },
+    "Seedance 2.0 added": {
+      "ja": "Seedance 2.0を追加",
+      "ko": "Seedance 2.0 추가",
+      "fr": "Seedance 2.0 disponible",
+      "pt-br": "Seedance 2.0 disponível"
+    },
+    "Video of 4 to 15 seconds from text, images or video, with sound.": {
+      "ja": "テキスト、画像、動画から、4～15秒の音声付き動画を作ります。",
+      "ko": "글, 이미지, 동영상으로 4~15초의 소리 있는 동영상을 만듭니다.",
+      "fr": "Des vidéos de 4 à 15 secondes à partir d’un texte, d’images ou d’une vidéo, avec le son.",
+      "pt-br": "Vídeo de 4 a 15 segundos a partir de texto, imagens ou vídeo, com som."
+    },
+    "Nano Banana Pro added": {
+      "ja": "Nano Banana Proを追加",
+      "ko": "Nano Banana Pro 추가",
+      "fr": "Nano Banana Pro disponible",
+      "pt-br": "Nano Banana Pro disponível"
+    },
+    "Images up to 4K in 10 shapes, with up to 14 references.": {
+      "ja": "10種類の縦横比で最大4Kの画像。参照画像は最大14枚です。",
+      "ko": "10가지 비율로 최대 4K 이미지를 만들며, 참조 이미지는 최대 14장입니다.",
+      "fr": "Des images jusqu’en 4K dans 10 formats, avec 14 références maximum.",
+      "pt-br": "Imagens de até 4K em 10 formatos, com até 14 referências."
+    },
+    "GPT Image 2 added": {
+      "ja": "GPT Image 2を追加",
+      "ko": "GPT Image 2 추가",
+      "fr": "GPT Image 2 disponible",
+      "pt-br": "GPT Image 2 disponível"
+    },
+    "Images up to 4K with up to 16 references, but no transparent backgrounds.": {
+      "ja": "最大16枚の参照画像を使える、最大4Kの画像。背景は透明にできません。",
+      "ko": "참조 이미지 최대 16장으로 최대 4K 이미지를 만들지만, 투명 배경은 안 됩니다.",
+      "fr": "Des images jusqu’en 4K avec 16 références maximum, mais sans fond transparent.",
+      "pt-br": "Imagens de até 4K com até 16 referências, mas sem fundo transparente."
+    },
+    "Gen-4.5 added": {
+      "ja": "Gen-4.5を追加",
+      "ko": "Gen-4.5 추가",
+      "fr": "Gen-4.5 disponible",
+      "pt-br": "Gen-4.5 disponível"
+    },
+    "Runway's video model for text and images, from 2 to 10 seconds.": {
+      "ja": "テキストと画像から2～10秒の動画を作る、Runwayの動画モデルです。",
+      "ko": "글과 이미지로 2~10초의 동영상을 만드는 Runway의 동영상 모델입니다.",
+      "fr": "Le modèle vidéo de Runway pour le texte et les images, de 2 à 10 secondes.",
+      "pt-br": "O modelo de vídeo da Runway para texto e imagens, de 2 a 10 segundos."
+    },
+    "Clean up speech": {
+      "ja": "話し声をきれいにする",
+      "ko": "음성을 깨끗하게",
+      "fr": "Nettoyer la parole",
+      "pt-br": "Limpe a fala"
+    },
+    "ElevenLabs Voice Isolation takes the background noise out of a recording.": {
+      "ja": "ElevenLabs Voice Isolationが、録音から背景の雑音を取り除きます。",
+      "ko": "ElevenLabs Voice Isolation이 녹음에서 배경 소음을 없앱니다.",
+      "fr": "ElevenLabs Voice Isolation retire le bruit de fond d’un enregistrement.",
+      "pt-br": "O ElevenLabs Voice Isolation tira o ruído de fundo de uma gravação."
+    },
+    "Dub speech into other languages": {
+      "ja": "話し声をほかの言語に吹き替える",
+      "ko": "음성을 다른 언어로 더빙",
+      "fr": "Doubler la parole dans d’autres langues",
+      "pt-br": "Duble a fala em outros idiomas"
+    },
+    "ElevenLabs Dubbing covers 29 languages and keeps the speaker's voice.": {
+      "ja": "ElevenLabs Dubbingは29の言語に対応し、話し手の声を保ちます。",
+      "ko": "ElevenLabs Dubbing은 29개 언어를 지원하며 말하는 사람의 목소리를 유지합니다.",
+      "fr": "ElevenLabs Dubbing couvre 29 langues et garde la voix de la personne.",
+      "pt-br": "O ElevenLabs Dubbing cobre 29 idiomas e mantém a voz de quem fala."
+    },
+    "Veo 3.1 added": {
+      "ja": "Veo 3.1を追加",
+      "ko": "Veo 3.1 추가",
+      "fr": "Veo 3.1 disponible",
+      "pt-br": "Veo 3.1 disponível"
+    },
+    "Video up to 1080p, with first and last frames and reference images.": {
+      "ja": "最初と最後のフレームや参照画像を使える、最大1080pの動画。",
+      "ko": "첫 프레임과 마지막 프레임, 참조 이미지를 쓰는 최대 1080p 동영상입니다.",
+      "fr": "Des vidéos jusqu’en 1080p, avec première et dernière images et images de référence.",
+      "pt-br": "Vídeo de até 1080p, com primeiro e último quadros e imagens de referência."
+    },
+    "Sound effects from text": {
+      "ja": "テキストから効果音",
+      "ko": "글로 효과음 만들기",
+      "fr": "Des effets sonores à partir d’un texte",
+      "pt-br": "Efeitos sonoros a partir de texto"
+    },
+    "Makes a sound effect with ElevenLabs.": {
+      "ja": "ElevenLabsで効果音を作ります。",
+      "ko": "ElevenLabs로 효과음을 만듭니다.",
+      "fr": "Crée un effet sonore avec ElevenLabs.",
+      "pt-br": "Cria um efeito sonoro com a ElevenLabs."
+    },
+    "Pick any length with Gen-4 Turbo": {
+      "ja": "Gen-4 Turboで好きな長さを選べます",
+      "ko": "Gen-4 Turbo에서 길이를 자유롭게 선택",
+      "fr": "Choisissez la durée avec Gen-4 Turbo",
+      "pt-br": "Escolha qualquer duração com o Gen-4 Turbo"
+    },
+    "Choose from 2 to 10 seconds, and pay for just that.": {
+      "ja": "2～10秒から選び、その分だけ支払います。",
+      "ko": "2~10초 중에서 고르고 그만큼만 내세요.",
+      "fr": "Choisissez de 2 à 10 secondes, et ne payez que cette durée.",
+      "pt-br": "Escolha de 2 a 10 segundos e pague só por isso."
+    },
+    "ElevenLabs Multilingual v2 reads a script aloud in 29 languages.": {
+      "ja": "ElevenLabs Multilingual v2が、台本を29の言語で読み上げます。",
+      "ko": "ElevenLabs Multilingual v2가 대본을 29개 언어로 읽어 줍니다.",
+      "fr": "ElevenLabs Multilingual v2 lit un script à voix haute dans 29 langues.",
+      "pt-br": "O ElevenLabs Multilingual v2 lê um roteiro em voz alta em 29 idiomas."
+    },
+    "The playground opened": {
+      "ja": "プレイグラウンドを公開",
+      "ko": "플레이그라운드 공개",
+      "fr": "Ouverture du playground",
+      "pt-br": "O playground abriu"
+    },
+    "Try each model in the browser before you write any code.": {
+      "ja": "コードを書く前に、ブラウザで各モデルを試せます。",
+      "ko": "코드를 쓰기 전에 브라우저에서 모델을 하나씩 써 보세요.",
+      "fr": "Essayez chaque modèle dans le navigateur avant d’écrire du code.",
+      "pt-br": "Teste cada modelo no navegador antes de escrever qualquer código."
+    },
+    "Models from other companies": {
+      "ja": "他社のモデル",
+      "ko": "다른 회사의 모델",
+      "fr": "Des modèles d’autres entreprises",
+      "pt-br": "Modelos de outras empresas"
+    },
+    "Google's Veo 3 and Nano Banana came first.": {
+      "ja": "最初に加わったのは、GoogleのVeo 3とNano Bananaです。",
+      "ko": "Google의 Veo 3과 Nano Banana가 먼저 들어왔습니다.",
+      "fr": "Veo 3 et Nano Banana, de Google, sont arrivés en premier.",
+      "pt-br": "O Veo 3 e o Nano Banana, do Google, vieram primeiro."
+    },
+    "Gen-4 Image Turbo added": {
+      "ja": "Gen-4 Image Turboを追加",
+      "ko": "Gen-4 Image Turbo 추가",
+      "fr": "Gen-4 Image Turbo disponible",
+      "pt-br": "Gen-4 Image Turbo disponível"
+    },
+    "Images from references in about 10 seconds, for less than Gen-4 Image.": {
+      "ja": "参照画像から約10秒で画像を作ります。Gen-4 Imageより安く使えます。",
+      "ko": "참조로 약 10초 만에 이미지를 만들며, Gen-4 Image보다 저렴합니다.",
+      "fr": "Des images à partir de références en 10 secondes environ, pour moins cher que Gen-4 Image.",
+      "pt-br": "Imagens a partir de referências em cerca de 10 segundos, por menos que o Gen-4 Image."
+    },
+    "Aleph added": {
+      "ja": "Alephを追加",
+      "ko": "Aleph 추가",
+      "fr": "Aleph disponible",
+      "pt-br": "Aleph disponível"
+    },
+    "Edits and changes a video you already have.": {
+      "ja": "手持ちの動画を編集し、変更します。",
+      "ko": "이미 있는 동영상을 편집하고 바꿉니다.",
+      "fr": "Retouche et modifie une vidéo que vous avez déjà.",
+      "pt-br": "Edita e altera um vídeo que você já tem."
+    },
+    "Act-Two added": {
+      "ja": "Act-Twoを追加",
+      "ko": "Act-Two 추가",
+      "fr": "Act-Two disponible",
+      "pt-br": "Act-Two disponível"
+    },
+    "Moves a character with the performance in your video.": {
+      "ja": "動画の中の演技でキャラクターを動かします。",
+      "ko": "동영상 속 연기로 캐릭터를 움직입니다.",
+      "fr": "Anime un personnage avec le jeu de votre vidéo.",
+      "pt-br": "Move um personagem com a atuação do seu vídeo."
+    },
+    "An MCP server on GitHub": {
+      "ja": "GitHubのMCPサーバー",
+      "ko": "GitHub의 MCP 서버",
+      "fr": "Un serveur MCP sur GitHub",
+      "pt-br": "Um servidor MCP no GitHub"
+    },
+    "Lets Claude and other assistants make images and video with Runway.": {
+      "ja": "ClaudeなどのアシスタントがRunwayで画像や動画を作れるようになります。",
+      "ko": "Claude 같은 어시스턴트가 Runway로 이미지와 동영상을 만들 수 있게 합니다.",
+      "fr": "Permet à Claude et à d’autres assistants de créer des images et des vidéos avec Runway.",
+      "pt-br": "Permite que o Claude e outros assistentes criem imagens e vídeos com a Runway."
+    },
+    "Gen-4 Image added": {
+      "ja": "Gen-4 Imageを追加",
+      "ko": "Gen-4 Image 추가",
+      "fr": "Gen-4 Image disponible",
+      "pt-br": "Gen-4 Image disponível"
+    },
+    "Runway's image model came to the API.": {
+      "ja": "Runwayの画像モデルがAPIで使えるようになりました。",
+      "ko": "Runway의 이미지 모델이 API에 들어왔습니다.",
+      "fr": "Le modèle d’image de Runway arrive dans l’API.",
+      "pt-br": "O modelo de imagem da Runway chegou à API."
+    },
+    "Every change to the API, newest first.": {
+      "ja": "APIのすべての変更を新しい順に並べています。",
+      "ko": "API의 모든 변경을 최신순으로 보여 줍니다.",
+      "fr": "Toutes les modifications de l’API, de la plus récente à la plus ancienne.",
+      "pt-br": "Todas as alterações da API, da mais nova para a mais antiga."
+    },
+    "Show older changes": {
+      "ja": "過去の変更を表示",
+      "ko": "이전 변경 보기",
+      "fr": "Afficher les modifications plus anciennes",
+      "pt-br": "Mostrar alterações mais antigas"
+    },
+    "Show all changes": {
+      "ja": "すべての変更を表示",
+      "ko": "모든 변경 보기",
+      "fr": "Afficher toutes les modifications",
+      "pt-br": "Mostrar todas as alterações"
+    },
+    "No model changes yet": {
+      "ja": "モデルの変更はまだありません",
+      "ko": "아직 모델 변경이 없습니다",
+      "fr": "Aucune modification des modèles pour l’instant",
+      "pt-br": "Nenhuma alteração de modelo ainda"
+    },
+    "No feature changes yet": {
+      "ja": "機能の変更はまだありません",
+      "ko": "아직 기능 변경이 없습니다",
+      "fr": "Aucune modification des fonctionnalités pour l’instant",
+      "pt-br": "Nenhuma alteração de recurso ainda"
+    },
+    "No SDK changes yet": {
+      "ja": "SDKの変更はまだありません",
+      "ko": "아직 SDK 변경이 없습니다",
+      "fr": "Aucune modification des SDK pour l’instant",
+      "pt-br": "Nenhuma alteração de SDK ainda"
+    },
+    "No deprecation changes yet": {
+      "ja": "提供終了の変更はまだありません",
+      "ko": "아직 지원 종료 변경이 없습니다",
+      "fr": "Aucun retrait pour l’instant",
+      "pt-br": "Nenhum encerramento ainda"
+    },
+    "No policy changes yet": {
+      "ja": "ポリシーの変更はまだありません",
+      "ko": "아직 정책 변경이 없습니다",
+      "fr": "Aucune modification des règles pour l’instant",
+      "pt-br": "Nenhuma alteração de política ainda"
     }
   }
 }

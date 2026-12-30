@@ -78,7 +78,7 @@ const COPY = {
             <p><strong>{t("There is a newer update")}</strong></p>
             <p>{t("Some details here have changed since this was published.")}</p>
           </div>
-          <a class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" href={post.newer}>
+          <a class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" href={resolve(post.newer, lang)}>
             {t("Read the latest update")}
           </a>
         </div>

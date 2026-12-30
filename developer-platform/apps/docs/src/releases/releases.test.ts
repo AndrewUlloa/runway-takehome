@@ -1,8 +1,10 @@
 import { readdirSync } from "node:fs";
+import { LANGS, LOCALES } from "@repo/shared/content/locales";
 import { describe, expect, it } from "vitest";
 import { findPage } from "../content/pages";
 import { CATEGORIES, CHANGES, DAYS_OF_CHANGES } from "./changes";
 import { feed } from "./feed";
+import { changelogFeed, releasesFeed } from "./feeds";
 import { RELEASE_PAGES } from "./pages";
 import { POSTS, postPath } from "./posts";
 
@@ -54,5 +56,15 @@ describe("release posts and the changelog", () => {
     ]);
     expect(text).toContain("<title>A &amp; B &lt;b&gt;&quot;</title>");
     expect(text).toContain("<pubDate>Fri, 02 Jan 2026 00:00:00 GMT</pubDate>");
+  });
+
+  it("has both feeds in every language", async () => {
+    for (const lang of LANGS)
+      for (const make of [releasesFeed, changelogFeed]) {
+        const text = await make(lang).text();
+        expect(text).toContain(`<language>${LOCALES[lang].html}</language>`);
+        for (const [, path] of text.matchAll(/<link>https:\/\/[^/]+([^<#]+)/g))
+          expect(findPage(path)?.lang, path).toBe(lang);
+      }
   });
 });

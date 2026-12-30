@@ -24,7 +24,7 @@ THROTTLED: 上限を超えています
 # 処理中
 RUNNING: 出力を生成しています
 # 終了
-SUCCEEDED: ダウンロードできます
+SUCCEEDED: ダウンロード可能
 FAILED: 失敗コードを確認
 CANCELLED: 自分で止めました
 ```

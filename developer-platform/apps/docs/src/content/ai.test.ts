@@ -358,7 +358,6 @@ describe("translated pages", () => {
       "apps/platform/src/components/console/usage/dates.ts": [
         "shared",
         "console",
-        "usage",
       ],
       "apps/platform/src/components/console/usage/series.ts": [
         "shared",
