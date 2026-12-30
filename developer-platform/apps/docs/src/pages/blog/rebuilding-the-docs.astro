@@ -1,7 +1,6 @@
 ---
 // The English Releases page has a card for this post. It isn't in src/content/pages.ts,
 // so llms.txt, the sitemap and the menus leave it out. The same text is in the Paper file "Runway Dev · Blog post".
-import { Image } from "astro:assets";
 import { CodeBlock } from "@repo/shared/CodeBlock";
 import { ROUTES } from "@repo/shared/content/links";
 import { ChevronDown } from "lucide-react";
@@ -37,6 +36,7 @@ import Figure from "../../components/blog/Figure.astro";
 import Film from "../../components/blog/Film.astro";
 import Languages from "../../components/blog/Languages.astro";
 import Plain from "../../components/blog/Plain.astro";
+import Photo from "../../components/docs/Photo.astro";
 import Blog from "../../layouts/Blog.astro";
 
 const title = "Rebuilding the Runway Dev docs";
@@ -440,7 +440,7 @@ const MORE = [
         {MORE.map(({ image, type, title, href }) => (
           <li>
             <a href={href}>
-              <Image src={image} alt="" widths={[480, 960]} sizes="(width < 768px) 100vw, 380px" />
+              <Photo src={image} alt="" widths={[480, 960]} sizes="(width < 768px) 100vw, 380px" />
               <span>{type}</span>
               <strong>{title}</strong>
             </a>

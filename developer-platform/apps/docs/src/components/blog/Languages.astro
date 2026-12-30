@@ -1,9 +1,9 @@
 ---
 // One page and its share picture in five languages, each as a stack. A page has its
 // title at the top and a share picture at the bottom, so that's the edge that shows.
-import { Image } from "astro:assets";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
 import type { ImageMetadata } from "astro";
+import Photo from "../docs/Photo.astro";
 
 interface Props {
   /** In the order of the buttons. */
@@ -44,8 +44,8 @@ const depth = (index: number) =>
     <div class="post-stack" data-peek="top">
       {pages.map(({ lang, language, title, dark, light }, index) => (
         <div data-card={lang} style={`--depth:${depth(index)}`}>
-          <Image src={dark} alt={`The Quickstart in ${language}. Its title is “${title}”.`} class="on-dark" {...size} />
-          <Image src={light} alt={`The Quickstart in ${language}. Its title is “${title}”.`} class="on-light" {...size} />
+          <Photo src={dark} alt={`The Quickstart in ${language}. Its title is “${title}”.`} class="on-dark" {...size} />
+          <Photo src={light} alt={`The Quickstart in ${language}. Its title is “${title}”.`} class="on-light" {...size} />
         </div>
       ))}
     </div>
