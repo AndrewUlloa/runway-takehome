@@ -19,6 +19,7 @@ export const ROUTES = {
   shared: "/playground/shared",
   import: "/playground/import",
   gifts: "/playground/gifts",
+  idCheck: "/playground/id-check",
   releases: "/releases",
   changelog: "/changelog",
   console: "/console",
