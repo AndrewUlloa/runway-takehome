@@ -14,7 +14,6 @@ related:
 | --- | --- |
 | [Plugin](/guides/plugin) | The quickest start. It connects your account and teaches the agent how to use the API. |
 | [MCP](/guides/mcp) | For an agent without plugin support. It connects your account only. |
-| [llms.txt](/llms.txt) | For an assistant that can only read. It lists every page here as plain text. |
 
 ## Give an assistant one page
 

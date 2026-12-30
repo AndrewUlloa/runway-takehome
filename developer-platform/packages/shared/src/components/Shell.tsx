@@ -127,13 +127,6 @@ export function Shell({
           >
             {t("Start the demo over")}
           </button>
-          <a
-            className={cn(buttonVariants(), "font-normal max-md:hidden")}
-            data-slot="button"
-            href="/llms.txt"
-          >
-            llms.txt
-          </a>
           <span className="footer-theme">{themeSwitch}</span>
         </footer>
       )}

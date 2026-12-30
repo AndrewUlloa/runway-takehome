@@ -21,7 +21,6 @@ updated: 2026-12-30
 ```cards
 [Install the plugin](/guides/plugin): Give your coding agent Runway's skills.
 [Connect the MCP](/guides/mcp): Let your agent look up tasks, prices and limits.
-[Read llms.txt](/llms.txt): Every page here as plain text, for any assistant.
 ```
 
 ## Latest changes

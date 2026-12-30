@@ -21,7 +21,6 @@ updated: 2026-12-30
 ```cards
 [Installer le plugin](/guides/plugin): Donnez les compétences de Runway à votre agent de code.
 [Connecter le MCP](/guides/mcp): Laissez votre agent consulter les tâches, les prix et les limites.
-[Lire llms.txt](/llms.txt): Toutes les pages en texte brut, pour n’importe quel assistant.
 ```
 
 ## Derniers changements {#latest-changes}

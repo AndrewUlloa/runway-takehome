@@ -14,7 +14,6 @@ related:
 | --- | --- |
 | [Plugin](/guides/plugin) | O começo mais rápido. Conecta sua conta e ensina o agente a usar a API. |
 | [MCP](/guides/mcp) | Para um agente sem suporte a plugins. Conecta apenas a sua conta. |
-| [llms.txt](/llms.txt) | Para um assistente que só consegue ler. Lista todas as páginas em texto simples. |
 
 ## Dê uma página a um assistente {#give-an-assistant-one-page}
 

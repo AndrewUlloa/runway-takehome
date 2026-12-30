@@ -273,6 +273,11 @@ describe("discovery files", () => {
     }
   });
 
+  it("doesn't show readers the files made for crawlers", () => {
+    for (const { path, markdown } of PAGES)
+      expect(markdown, path).not.toMatch(/\]\([^)]*\/llms(-full)?\.txt/);
+  });
+
   it("keeps the blog draft away from assistants and search", () => {
     for (const file of [llms(), llmsFull(), sitemap()])
       expect(file).not.toMatch(/\/blog|rebuilding/i);

@@ -21,7 +21,6 @@ updated: 2026-12-30
 ```cards
 [플러그인 설치](/guides/plugin): 코딩 에이전트에 Runway 스킬을 추가하세요.
 [MCP 연결](/guides/mcp): 에이전트가 작업, 가격, 한도를 조회할 수 있게 하세요.
-[llms.txt 읽기](/llms.txt): 모든 페이지를 일반 텍스트로 제공해 어떤 어시스턴트든 읽을 수 있습니다.
 ```
 
 ## 최근 변경 사항 {#latest-changes}

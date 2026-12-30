@@ -14,7 +14,6 @@ related:
 | --- | --- |
 | [Plugin](/guides/plugin) | Le démarrage le plus rapide. Il connecte votre compte et apprend à l’agent à utiliser l’API. |
 | [MCP](/guides/mcp) | Pour un agent qui n’accepte pas les plugins. Il connecte seulement votre compte. |
-| [llms.txt](/llms.txt) | Pour un assistant qui ne peut que lire. Il liste toutes les pages en texte brut. |
 
 ## Donner une seule page à un assistant {#give-an-assistant-one-page}
 

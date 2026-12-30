@@ -9,11 +9,10 @@ html:has(.shell) {
   --gutter: var(--space-12);
   --header: var(--size-docs-header);
   --side-width: var(--container-sidenav);
+  /* Where the panel starts. The header's links start there too. */
+  --panel-edge: calc(var(--container-sidenav) + var(--gutter));
   display: grid;
-  grid-template-columns: calc(var(--container-sidenav) + var(--gutter)) minmax(
-      0,
-      1fr
-    );
+  grid-template-columns: var(--panel-edge) minmax(0, 1fr);
   grid-template-rows: auto 1fr auto;
   min-height: 100dvh;
   background: var(--color-bg-base);
@@ -29,6 +28,7 @@ html:has(.shell) {
 
 .site-header {
   --header-gap: var(--space-24);
+  --header-inset: var(--space-24);
   position: sticky;
   z-index: 20;
   inset-block-start: 0;
@@ -40,14 +40,17 @@ html:has(.shell) {
   /* The tap area of the last button is wider than its icon. The part past the
    * edge of the screen would make the page wider. */
   overflow-x: clip;
-  padding-inline: var(--space-24);
+  padding-inline: var(--header-inset);
   background: var(--color-bg-base);
   white-space: nowrap;
 }
 
+/* The first link after the logo lines up with the panel's left edge. A panel
+   closer than the logo's end leaves the logo at its own width. */
 .brand {
   display: flex;
   align-items: center;
+  min-width: calc(var(--panel-edge) - var(--header-inset) - var(--header-gap));
   gap: var(--space-8);
   /* The logo is black in light, darker than the text. */
   color: light-dark(#000000, var(--color-text-primary));
@@ -74,8 +77,18 @@ html:has(.shell) {
   }
 }
 
+@media (1024px <= width < 1100px) {
+  .site-header {
+    --header-gap: var(--space-16);
+  }
+
+  .site-nav {
+    gap: var(--space-16);
+  }
+}
+
 /* Translated tabs are longer. */
-@media (1024px <= width < 1280px) {
+@media (1100px <= width < 1280px) {
   :root:not([lang="en"]) .site-header {
     --header-gap: var(--space-16);
   }
@@ -501,11 +514,12 @@ html:has(.menu-panel:popover-open) {
     --gutter: 0px;
     --header: var(--size-docs-header-mobile);
     --side-width: 0px;
+    --panel-edge: 0px;
     grid-template-columns: minmax(0, 1fr);
   }
 
   .site-header {
-    padding-inline: var(--space-16);
+    --header-inset: var(--space-16);
   }
 
   .site-nav,

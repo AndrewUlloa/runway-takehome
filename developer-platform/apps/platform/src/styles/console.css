@@ -239,12 +239,7 @@ main:has(.auth) {
 @media (width >= 1024px) {
   .shell[data-console] {
     --side-width: 264px;
-    grid-template-columns: var(--side-width) minmax(0, 1fr);
-  }
-
-  /* The project name lines up with the page below it. */
-  .shell[data-console] .brand {
-    width: 241px;
+    --panel-edge: var(--side-width);
   }
 
   .console-actions > :last-child {
@@ -499,11 +494,18 @@ main:has(.auth) {
   margin-block: calc(var(--radius-3xl) * -1);
 }
 
+/* Translated tabs and the credits fit side by side. */
+@media (1024px <= width < 1060px) {
+  :root:not([lang="en"]) .shell[data-workspace] .site-nav {
+    gap: var(--space-8);
+  }
+}
+
 /* Tablets get a rail of icons, and the menu button opens the labels. */
 @media (768px <= width < 1024px) {
   .shell[data-rail] {
     --side-width: 52px;
-    grid-template-columns: 64px minmax(0, 1fr);
+    --panel-edge: 64px;
   }
 
   .shell[data-rail] .menu-button {
