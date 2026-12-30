@@ -9,7 +9,6 @@ import { CircleCheck } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 
 const REQUEST_MS = 900;
-const MAX_MESSAGE_LENGTH = 2000;
 
 export type Topic =
   | "request"
@@ -28,7 +27,8 @@ interface Props {
   back: ReactNode;
 }
 
-/** The message stays on the page. Nothing is sent or saved. */
+/** The message is a fixed sample, so nobody can enter a real key or personal
+ * details. Nothing is sent or saved. */
 export function SupportForm({
   signedOut,
   topic: from = undefined,
@@ -37,7 +37,6 @@ export function SupportForm({
 }: Props) {
   const { t, to, clock } = useText();
   const [topic, setTopic] = useState<Topic | "">(from ?? "");
-  const [message, setMessage] = useState("");
   const [tried, setTried] = useState(false);
   const [status, setStatus] = useState<"idle" | "busy" | "failed">("idle");
   const [sentAt, setSentAt] = useState<number | null>(null);
@@ -61,17 +60,13 @@ export function SupportForm({
   ];
   const topicError =
     tried && !topic ? t("Choose a topic so it reaches the right team.") : "";
-  const messageError =
-    tried && !message.trim() ? t("Tell us what happened.") : "";
   const busy = status === "busy";
 
   const send = () => {
     if (busy) return;
     setTried(true);
-    if (!(topic && message.trim())) {
-      document
-        .getElementById(topic ? "support-message" : "support-topic")
-        ?.focus();
+    if (!topic) {
+      document.getElementById("support-topic")?.focus();
       return;
     }
     setStatus("busy");
@@ -158,17 +153,16 @@ export function SupportForm({
         />
       </Field>
       <Textarea
-        error={messageError}
         hint={t(
-          "Don't paste an API key or a password. This demo doesn't send or save your message.",
+          "A sample message. You can't type your own in this demo, and nothing is sent or saved.",
         )}
         id="support-message"
         label={t("What happened?")}
-        maxLength={MAX_MESSAGE_LENGTH}
-        onChange={(event) => setMessage(event.target.value)}
-        readOnly={busy}
+        readOnly
         rows={4}
-        value={message}
+        value={t(
+          "This isn't working the way I expected. Can you help me find out why?",
+        )}
       />
       {details && (
         <section aria-labelledby="support-details" className="grid gap-1.5">
