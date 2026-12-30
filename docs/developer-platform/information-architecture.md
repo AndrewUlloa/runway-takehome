@@ -111,7 +111,7 @@ The current sidebar (Live since 25 November 2026) has API keys and Usage at the 
 | --- | --- | --- |
 | Project | Home | Setup steps, then balance, spend, errors and alerts |
 | Project | API keys | Keys by environment, last used, expiry, rotation |
-| Project | Usage | Credits and requests by key, model, tag and environment |
+| Project | Usage | Credits and requests by key, model, tag and environment. Its Export menu opens Exports (USE-5, R3), which is not in the main menu |
 | Project | Performance | Latency, queue time, failures and throttling by key and model |
 | Project | Requests | Request history with task detail |
 | Project | Webhooks | Endpoints and delivery log (Proposed) |
@@ -125,7 +125,7 @@ The current sidebar (Live since 25 November 2026) has API keys and Usage at the 
 | Organization | Policy | Accepted terms, warnings, restrictions, appeals |
 | Organization | Connections | Link to a Runway app workspace |
 | Organization | Security | Single sign-on, key rules, audit log. Enterprise only |
-| Account | Profile, Notifications, Language, Appearance | Personal settings |
+| Account | Profile, Email settings, Language, Appearance | Personal settings |
 
 Each design release shows only the items whose flows it covers, so Model Routers appears in R2. Today's portal also has Characters and Workflows beside Model Routers under Build. We don't redesign those two. A real launch would keep every existing page reachable until its new version ships.
 
