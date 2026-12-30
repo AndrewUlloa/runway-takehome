@@ -5854,6 +5854,12 @@
       "fr": "Faire un recours",
       "pt-br": "Recorrer"
     },
+    "Your answer": {
+      "ja": "回答",
+      "ko": "답변",
+      "fr": "Votre réponse",
+      "pt-br": "Sua resposta"
+    },
     "Send appeal": {
       "ja": "異議申し立てを送信",
       "ko": "이의 제기 보내기",
@@ -5865,12 +5871,6 @@
       "ko": "이 결정에 이의 제기",
       "fr": "Contester cette décision",
       "pt-br": "Recorrer desta decisão"
-    },
-    "Your answer": {
-      "ja": "回答",
-      "ko": "답변",
-      "fr": "Votre réponse",
-      "pt-br": "Sua resposta"
     }
   },
   "nav": {
@@ -10007,12 +10007,6 @@
       "ko": "공개 링크 {count}개",
       "fr": "{count} liens publics",
       "pt-br": "{count} links públicos"
-    },
-    "Open Requests": {
-      "ja": "リクエストを開く",
-      "ko": "요청 열기",
-      "fr": "Ouvrir Requêtes",
-      "pt-br": "Abrir Requisições"
     }
   },
   "home": {
@@ -23015,12 +23009,6 @@
       "fr": "Nous vous préviendrons aussi",
       "pt-br": "Também avisaremos você"
     },
-    "{people} got your request. It ends on {date}.": {
-      "ja": "{people}に依頼が届きました。期限は{date}です。",
-      "ko": "{people} 님이 요청을 받았습니다. {date}에 만료됩니다.",
-      "fr": "Votre demande est arrivée à {people}. Elle expire le {date}.",
-      "pt-br": "Seu pedido chegou a {people}. Ele expira em {date}."
-    },
     "No email is sent in this demo, so answer it as one of them.": {
       "ja": "このデモではメールは送信されないので、受け取った人として回答してみてください。",
       "ko": "이 데모에서는 이메일을 보내지 않으니 받은 사람 중 한 명으로 답변해 보세요.",
@@ -27192,7 +27180,19 @@
       "ko": "지난 1시간",
       "fr": "Dernière heure",
       "pt-br": "Última hora"
-    }
+    },
+    "10 minutes ago": {},
+    "5 minutes ago": {},
+    "A live chart needs at least 5 requests.": {},
+    "Longest": {},
+    "Longest wait": {},
+    "No request left the queue in this time.": {},
+    "Queue wait, last 10 minutes": {},
+    "The newest request waited {time}.": {},
+    "Typical": {},
+    "Typical wait": {},
+    "{count} request is waiting now.": {},
+    "{count} requests are waiting now.": {}
   },
   "models": {
     "Makes": {
@@ -28477,12 +28477,6 @@
       "fr": "Depuis le {date}",
       "pt-br": "Desde {date}"
     },
-    "Now": {
-      "ja": "現在",
-      "ko": "지금",
-      "fr": "Maintenant",
-      "pt-br": "Agora"
-    },
     "From {date}": {
       "ja": "{date}から",
       "ko": "{date}부터",
@@ -29295,12 +29289,6 @@
       "fr": "Modifier l’e-mail",
       "pt-br": "Mudar e-mail"
     },
-    "Send again": {
-      "ja": "もう一度送る",
-      "ko": "다시 보내기",
-      "fr": "Renvoyer",
-      "pt-br": "Enviar de novo"
-    },
     "Send a test": {
       "ja": "テストを送信",
       "ko": "테스트 보내기",
@@ -29831,12 +29819,6 @@
       "fr": "En préparation",
       "pt-br": "Preparando"
     },
-    "Ready": {
-      "ja": "準備完了",
-      "ko": "준비됨",
-      "fr": "Prêt",
-      "pt-br": "Pronto"
-    },
     "Didn't finish": {
       "ja": "未完了",
       "ko": "미완료",
@@ -30071,12 +30053,6 @@
       "fr": "Configurer les exports mensuels",
       "pt-br": "Configurar exportações mensais"
     },
-    "Set up": {
-      "ja": "設定",
-      "ko": "설정하기",
-      "fr": "Configurer",
-      "pt-br": "Configurar"
-    },
     "{count} row": {
       "ja": "{count}行",
       "ko": "{count}행",
@@ -30220,12 +30196,6 @@
       "ko": "{count}행.",
       "fr": "{count} lignes.",
       "pt-br": "{count} linhas."
-    },
-    "Turning off…": {
-      "ja": "オフにしています…",
-      "ko": "끄는 중…",
-      "fr": "Désactivation…",
-      "pt-br": "Desativando…"
     },
     "Monthly exports weren't turned off": {
       "ja": "毎月のエクスポートをオフにできませんでした",
@@ -30627,6 +30597,7 @@
     "We received your appeal": {},
     "The page stays down while someone who wasn't part of the first decision reviews it. We'll email you the result.": {},
     "We removed your shared page": {},
+    "“{title}” broke the Usage Policy on real people without consent. A person made this decision. Your result is still in History.": {},
     "Your page is back": {},
     "We looked again and the page follows the policy. The link works, with the same address.": {},
     "Your page stays removed": {},
@@ -30655,6 +30626,8 @@
     "Your appeal: page is back": {},
     "Your appeal: page stays removed": {},
     "Your page: copyright claim": {},
+    "Your counter-notice: page is back": {},
+    "Your counter-notice: page stays removed": {},
     "Your report: page removed": {},
     "Your report: page stays up": {},
     "Second review: page removed": {},

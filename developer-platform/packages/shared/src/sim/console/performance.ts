@@ -156,6 +156,60 @@ export function slicesOf(
   });
 }
 
+/** How far back the live queue goes. */
+export const QUEUE_MS = 10 * MINUTE;
+/** A line of single requests needs this many. */
+export const FEWEST_FOR_QUEUE = 5;
+
+export interface QueueExit {
+  /** When the request left the queue and started. */
+  at: number;
+  waited: number;
+}
+
+/** One model's requests that left the queue lately, oldest first, and how many
+ * are still in it. */
+export function queueOf(requests: readonly ApiRequest[], now: number) {
+  const all = requests
+    .filter((one) => started(one) && one.sentAt <= now)
+    .map((one) => {
+      const waited = waitOf(one);
+      return { at: one.sentAt + waited, waited };
+    });
+  const left: QueueExit[] = all
+    .filter(({ at }) => at > now - QUEUE_MS && at <= now)
+    .sort((a, b) => a.at - b.at);
+  return { left, waiting: all.filter(({ at }) => at > now).length };
+}
+
+export interface QueueMinute {
+  from: number;
+  to: number;
+  requests: number;
+  typical: number | null;
+  longest: number | null;
+}
+
+/** The live queue in minutes, newest first, for a table. */
+export const queueMinutes = (
+  left: readonly QueueExit[],
+  now: number,
+): QueueMinute[] =>
+  Array.from({ length: QUEUE_MS / MINUTE }, (_, index) => {
+    const to = now - index * MINUTE;
+    const from = to - MINUTE;
+    const waits = left
+      .filter(({ at }) => at > from && at <= to)
+      .map(({ waited }) => waited);
+    return {
+      from,
+      to,
+      requests: waits.length,
+      typical: middle(waits),
+      longest: waits.length > 0 ? Math.max(...waits) : null,
+    };
+  });
+
 /** Slices without requests that follow each other become one. */
 export const joinEmpty = (slices: readonly Slice[]) =>
   slices.reduce<Slice[]>((list, slice) => {

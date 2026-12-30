@@ -2563,6 +2563,13 @@ button.project > svg {
   overflow: visible;
 }
 
+/* The chart around it reads the pointer. */
+.live-line {
+  position: absolute;
+  inset-inline-start: 0;
+  pointer-events: none;
+}
+
 .chart-area path {
   fill: none;
   stroke-width: 2;
