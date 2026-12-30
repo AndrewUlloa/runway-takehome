@@ -26,22 +26,25 @@ export interface Page {
   markdown: string;
 }
 
-const versionsOf = (path: string) =>
-  LANGS.map((lang) => ({ lang, path: localPath(path, lang) }));
+const versionsOf = (path: string, langs: readonly Lang[] = LANGS) =>
+  langs.map((lang) => ({ lang, path: localPath(path, lang) }));
 
 interface Entry extends Pick<Page, "path" | "title" | "summary" | "art"> {
   /** For search results and link previews. Translated pages also use it in
    * place of the summary. */
   description: string;
   related: readonly string[];
+  /** Left out when the page is in every language. A page whose translations
+   * aren't approved yet is ["en"]. */
+  langs?: readonly Lang[];
   /** Each {link} in a text goes to the next address after it. */
   body: (t: Translate, linked: Linked, colon: string) => string;
 }
 type Linked = (text: string, ...paths: string[]) => string;
 
-/** One page in every language. */
-const page = ({ path, related, body, ...entry }: Entry): Page[] => {
-  const versions = versionsOf(path);
+/** One page in each of its languages. */
+const page = ({ path, related, langs, body, ...entry }: Entry): Page[] => {
+  const versions = versionsOf(path, langs);
   return versions.map((version): Page => {
     const { lang } = version;
     const t = translator(lang);
@@ -232,4 +235,10 @@ ${linked("Next: [make the same call from code].", ROUTES.quickstart)}
 export const findPage = (path: string) => {
   const clean = path.replace(/\/$/, "");
   return PAGES.find((entry) => entry.path === clean);
+};
+
+/** The page in this language, or in English when it isn't translated yet. */
+export const pathIn = (path: string, lang: Lang) => {
+  const local = localPath(path, lang);
+  return findPage(local) ? local : path;
 };

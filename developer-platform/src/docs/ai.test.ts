@@ -177,9 +177,11 @@ describe("translated pages", () => {
   const translated = PAGES.filter(({ lang }) => lang !== "en");
 
   it("covers the four languages, and links every version to the others", () => {
-    expect(translated).toHaveLength(
-      (TRANSLATED.length * PAGES.length) / LANGS.length,
-    );
+    // A page is in every language, or in English only until it's approved.
+    for (const { versions } of PAGES)
+      expect([["en"], LANGS]).toContainEqual(
+        versions.map((version) => version.lang),
+      );
     for (const { path, versions } of translated) {
       expect(versions.map((version) => version.lang)).toEqual(LANGS);
       expect(versions.some((version) => version.path === path)).toBe(true);
