@@ -12,7 +12,7 @@ import {
   skill,
   skillIndex,
 } from "./discovery";
-import { LANGS, LOCALES, localPath, TRANSLATED } from "./locales";
+import { LANGS, LOCALES, localPath } from "./locales";
 import { findPage, PAGES } from "./pages";
 import { structuredData } from "./schema";
 import { HIDDEN, SITE, SOURCE } from "./site";
