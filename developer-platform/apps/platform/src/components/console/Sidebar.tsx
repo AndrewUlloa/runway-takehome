@@ -2,11 +2,8 @@ import { ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
 import { navLabel, translator } from "@repo/shared/content/translate";
 import {
-<<<<<<< HEAD
-  Building2,
-=======
   Activity,
->>>>>>> origin/claude/project-thread-ro4ij7
+  Building2,
   ChartColumn,
   CircleCheck,
   CircleQuestionMark,
