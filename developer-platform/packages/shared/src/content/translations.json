@@ -10097,6 +10097,12 @@
       "ko": "“{query}”와 일치하는 프로젝트가 없습니다. 철자를 확인하세요.",
       "fr": "Aucun projet ne correspond à « {query} ». Vérifiez l’orthographe.",
       "pt-br": "Nenhum projeto corresponde a “{query}”. Confira a grafia."
+    },
+    "{page} · Runway Dev concept": {
+      "ja": "{page} · Runway Devのコンセプト",
+      "ko": "{page} · Runway Dev 콘셉트",
+      "fr": "{page} · Concept Runway Dev",
+      "pt-br": "{page} · Conceito Runway Dev"
     }
   },
   "home": {
@@ -28431,12 +28437,6 @@
       "ko": "{date}, {name} 님과 {other} 님",
       "fr": "{date}, par {name} et {other}",
       "pt-br": "{date}, por {name} e {other}"
-    },
-    "Send the contract to {name} again": {
-      "ja": "契約書を{name}さんにもう一度送る",
-      "ko": "{name} 님에게 계약서 다시 보내기",
-      "fr": "Renvoyer le contrat à {name}",
-      "pt-br": "Enviar de novo o contrato para {name}"
     },
     "Send it again": {
       "ja": "もう一度送る",
