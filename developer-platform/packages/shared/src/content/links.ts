@@ -53,11 +53,19 @@ export const ROUTES = {
 export const HELP_CENTER = "https://help.runwayml.com/";
 
 export interface NavItem {
+  /** Its name anywhere on the site, such as in search or "Next". */
   label: string;
   path: string;
-  /** Subpages. Nothing goes deeper than group, page and subpage. */
+  /** Runway's name for it in the sidebar, when that only makes sense there. */
+  inSidebar?: string;
+  /** Not a docs page, so it has no place in the reading order. */
+  isShortcut?: boolean;
+  /** Makes this a section that opens in place, with its own page first.
+   * Nothing goes deeper than group, section and page. */
   items?: readonly NavItem[];
 }
+
+export const isExternal = (path: string) => path.startsWith("https://");
 
 export interface NavGroup {
   label: string;
@@ -74,8 +82,13 @@ export const SIDEBAR: readonly NavGroup[] = [
       { label: "Authentication", path: "/guides/authentication" },
       { label: "Choose a model", path: "/guides/choose-a-model" },
       { label: "Build with AI tools", path: "/guides/ai-tools" },
-      { label: "Install the plugin", path: "/guides/plugin" },
-      { label: "Connect the MCP", path: "/guides/mcp" },
+      {
+        label: "Install the plugin",
+        path: "/guides/plugin",
+        inSidebar: "Install the plugin (recommended)",
+      },
+      { label: "Connect the MCP only", path: "/guides/mcp" },
+      { label: "Playground", path: ROUTES.playground, isShortcut: true },
     ],
   },
   {
@@ -90,7 +103,7 @@ export const SIDEBAR: readonly NavGroup[] = [
       { label: "Upscale and HDR", path: "/guides/upscale-hdr" },
       { label: "Professional outputs", path: "/guides/professional-outputs" },
       { label: "Inputs", path: "/assets/inputs" },
-      { label: "Upload a file", path: "/assets/uploads" },
+      { label: "Uploads", path: "/assets/uploads" },
       { label: "Outputs", path: "/assets/outputs" },
     ],
   },
@@ -101,10 +114,15 @@ export const SIDEBAR: readonly NavGroup[] = [
         label: "Model Routers",
         path: "/model-routers",
         items: [
-          { label: "Configure a router", path: "/model-routers/configuration" },
           {
-            label: "Generate with a router",
+            label: "Configuring a Model Router",
+            path: "/model-routers/configuration",
+            inSidebar: "Configuration",
+          },
+          {
+            label: "Generating through a Model Router",
             path: "/model-routers/generating",
+            inSidebar: "Generating",
           },
         ],
       },
@@ -112,8 +130,16 @@ export const SIDEBAR: readonly NavGroup[] = [
         label: "Workflows",
         path: "/workflows",
         items: [
-          { label: "Publish a workflow", path: "/workflows/publishing" },
-          { label: "Run a workflow", path: "/workflows/running" },
+          {
+            label: "Publishing a Workflow",
+            path: "/workflows/publishing",
+            inSidebar: "Publishing",
+          },
+          {
+            label: "Running a Workflow",
+            path: "/workflows/running",
+            inSidebar: "Running",
+          },
         ],
       },
       {
@@ -123,30 +149,40 @@ export const SIDEBAR: readonly NavGroup[] = [
           { label: "Product Ad", path: "/recipes/product-ad" },
           { label: "Product Swap", path: "/recipes/product-swap" },
           { label: "Product UGC", path: "/recipes/product-ugc" },
-          {
-            label: "Product Campaign Image",
-            path: "/recipes/product-campaign-image",
-          },
           { label: "Multi-Shot Video", path: "/recipes/multi-shot-video" },
+          { label: "Ad Localization", path: "/recipes/ad-localization" },
           {
             label: "Marketing Stock Image",
             path: "/recipes/marketing-stock-image",
           },
-          { label: "Ad Localization", path: "/recipes/ad-localization" },
-          { label: "Reference media", path: "/recipes/reference-media" },
+          {
+            label: "Product Campaign Image",
+            path: "/recipes/product-campaign-image",
+          },
+          {
+            label: "Reference media guidelines",
+            path: "/recipes/reference-media",
+          },
         ],
       },
       {
         label: "Characters",
         path: "/characters",
         items: [
-          { label: "Characters quickstart", path: "/characters/quickstart" },
-          { label: "Core concepts", path: "/characters/concepts" },
-          { label: "Custom avatars", path: "/characters/create-your-own" },
-          { label: "Custom voices", path: "/characters/custom-voice" },
-          { label: "Knowledge base", path: "/characters/documents" },
-          { label: "Build an integration", path: "/characters/integration" },
-          { label: "Embedded widget", path: "/characters/widget" },
+          {
+            label: "Characters quickstart",
+            path: "/characters/quickstart",
+            inSidebar: "Quickstart",
+          },
+          { label: "Custom Avatars", path: "/characters/create-your-own" },
+          { label: "Core Concepts", path: "/characters/concepts" },
+          {
+            label: "Building Your Integration",
+            path: "/characters/integration",
+          },
+          { label: "Embedded Widget", path: "/characters/widget" },
+          { label: "Knowledge Base", path: "/characters/documents" },
+          { label: "Custom Voices", path: "/characters/custom-voice" },
           { label: "Tool calling", path: "/characters/tools" },
           { label: "Client tools", path: "/characters/tools/client-tools" },
           { label: "Server tools", path: "/characters/tools/server-tools" },
@@ -155,17 +191,48 @@ export const SIDEBAR: readonly NavGroup[] = [
             path: "/characters/tools/best-practices",
           },
           { label: "Tool reference", path: "/characters/tools/reference" },
-          { label: "Camera and screen", path: "/characters/screens" },
-          { label: "Video meeting", path: "/characters/video-meeting" },
+          { label: "Video Meeting", path: "/characters/video-meeting" },
+          { label: "Camera and Screen Sharing", path: "/characters/screens" },
           { label: "LiveKit Agents", path: "/characters/livekit" },
           { label: "ElevenLabs Agents", path: "/characters/elevenlabs" },
           {
-            label: "Fix Characters problems",
+            label: "Characters troubleshooting",
             path: "/characters/troubleshooting",
+            inSidebar: "Troubleshooting",
+          },
+          {
+            label: "SDK on GitHub",
+            path: "https://github.com/runwayml/avatars-sdk-react",
+            isShortcut: true,
           },
         ],
       },
-      { label: "Sample apps", path: "/sample-apps" },
+      {
+        label: "Sample Apps",
+        path: "/sample-apps",
+        items: [
+          {
+            label: "Web app: Hair makeover",
+            path: "https://github.com/runwayml/hair-makeover-api-demo",
+            isShortcut: true,
+          },
+          {
+            label: "Chrome extension: Generate video from any image",
+            path: "https://github.com/runwayml/chrome-extension-tutorial",
+            isShortcut: true,
+          },
+          {
+            label: "Chrome extension: Virtual try on",
+            path: "https://github.com/runwayml/try-on-chrome-extension",
+            isShortcut: true,
+          },
+          {
+            label: "Figma plugin: Image and Video Generator",
+            path: "https://github.com/runwayml/figma-plugin",
+            isShortcut: true,
+          },
+        ],
+      },
     ],
   },
   {
@@ -174,7 +241,7 @@ export const SIDEBAR: readonly NavGroup[] = [
       { label: "Go-live checklist", path: "/guides/go-live" },
       { label: "Task lifecycle", path: "/guides/task-lifecycle" },
       { label: "Task failures", path: "/errors/task-failures" },
-      { label: "HTTP errors", path: "/errors/errors" },
+      { label: "HTTP Errors", path: "/errors/errors" },
       { label: "Handling limits", path: "/guides/limits" },
       { label: "Webhooks", path: "/guides/webhooks" },
       { label: "Troubleshooting", path: "/errors/troubleshooting" },
@@ -188,6 +255,7 @@ export const SIDEBAR: readonly NavGroup[] = [
             label: "Version 2024-11-06",
             path: "/api-details/versions/2024-11-06",
           },
+          { label: "Changelog", path: ROUTES.changelog, isShortcut: true },
         ],
       },
     ],
@@ -222,14 +290,16 @@ export const SIDEBAR: readonly NavGroup[] = [
   },
 ];
 
-/** Every sidebar page in reading order, with the names above it. */
+/** Every docs page of the sidebar in reading order, with the names above it. */
 export const flatNav = (groups: readonly NavGroup[] = SIDEBAR) =>
-  groups.flatMap((group) =>
-    group.items.flatMap((item) => [
-      { ...item, trail: [group.label] },
-      ...(item.items ?? []).map((sub) => ({
-        ...sub,
-        trail: [group.label, item.label],
-      })),
-    ]),
-  );
+  groups
+    .flatMap((group) =>
+      group.items.flatMap((item) => [
+        { ...item, trail: [group.label] },
+        ...(item.items ?? []).map((sub) => ({
+          ...sub,
+          trail: [group.label, item.label],
+        })),
+      ]),
+    )
+    .filter(({ isShortcut }) => !isShortcut);

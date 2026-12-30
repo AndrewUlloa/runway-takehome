@@ -204,11 +204,11 @@
       "fr": "Comparez le prix, la durée et les entrées.",
       "pt-br": "Compare preço, duração e entradas."
     },
-    "Connect the MCP": {
-      "ja": "MCPに接続",
-      "ko": "MCP 연결",
-      "fr": "Connecter le MCP",
-      "pt-br": "Conectar o MCP"
+    "Connect the MCP only": {
+      "ja": "MCPだけに接続",
+      "ko": "MCP만 연결",
+      "fr": "Connecter uniquement le MCP",
+      "pt-br": "Conectar só o MCP"
     },
     "Content moderation": {
       "ja": "コンテンツの審査",
@@ -348,7 +348,7 @@
       "fr": "Liste de mise en production",
       "pt-br": "Checklist de lançamento"
     },
-    "HTTP errors": {
+    "HTTP Errors": {
       "ja": "HTTPエラー",
       "ko": "HTTP 오류",
       "fr": "Erreurs HTTP",
@@ -708,7 +708,7 @@
       "fr": "SDK",
       "pt-br": "SDKs"
     },
-    "Sample apps": {
+    "Sample Apps": {
       "ja": "サンプルアプリ",
       "ko": "샘플 앱",
       "fr": "Exemples d’applications",
@@ -888,11 +888,11 @@
       "fr": "Mis à jour le {date}",
       "pt-br": "Atualizado em {date}"
     },
-    "Upload a file": {
-      "ja": "ファイルをアップロード",
-      "ko": "파일 업로드",
-      "fr": "Importer un fichier",
-      "pt-br": "Enviar um arquivo"
+    "Uploads": {
+      "ja": "アップロード",
+      "ko": "업로드",
+      "fr": "Importations",
+      "pt-br": "Envios"
     },
     "Upscale and HDR": {
       "ja": "アップスケールとHDR",
@@ -3162,35 +3162,35 @@
       "fr": "Tout est simulé ici. Les fichiers sont créés dans votre navigateur à partir d’une utilisation d’exemple, et aucun e-mail n’est envoyé.",
       "pt-br": "Tudo aqui é simulado. Os arquivos são criados no seu navegador com uso de exemplo, e nenhum e-mail é enviado."
     },
-    "Configure a router": {
-      "ja": "ルーターを設定する",
-      "ko": "라우터 설정하기",
-      "fr": "Configurer un routeur",
-      "pt-br": "Configure um router"
+    "Configuring a Model Router": {
+      "ja": "Model Routerの設定",
+      "ko": "Model Router 구성하기",
+      "fr": "Configurer un Model Router",
+      "pt-br": "Como configurar um Model Router"
     },
-    "Generate with a router": {
-      "ja": "ルーターで生成する",
-      "ko": "라우터로 생성하기",
-      "fr": "Générer avec un routeur",
-      "pt-br": "Gere com um router"
+    "Generating through a Model Router": {
+      "ja": "Model Router経由の生成",
+      "ko": "Model Router로 생성하기",
+      "fr": "Générer avec un Model Router",
+      "pt-br": "Como gerar com um Model Router"
     },
-    "Publish a workflow": {
+    "Publishing a Workflow": {
       "ja": "ワークフローを公開する",
       "ko": "워크플로 게시하기",
-      "fr": "Publier un workflow",
-      "pt-br": "Publique um workflow"
+      "fr": "Publier un Workflow",
+      "pt-br": "Como publicar um Workflow"
     },
-    "Run a workflow": {
+    "Running a Workflow": {
       "ja": "ワークフローを実行する",
       "ko": "워크플로 실행하기",
-      "fr": "Lancer un workflow",
-      "pt-br": "Rode um workflow"
+      "fr": "Exécuter un Workflow",
+      "pt-br": "Como executar um Workflow"
     },
-    "Reference media": {
-      "ja": "参照メディア",
-      "ko": "참조 미디어",
-      "fr": "Médias de référence",
-      "pt-br": "Mídia de referência"
+    "Reference media guidelines": {
+      "ja": "参照素材のガイドライン",
+      "ko": "참조 미디어 지침",
+      "fr": "Consignes pour les médias de référence",
+      "pt-br": "Diretrizes para mídia de referência"
     },
     "Characters quickstart": {
       "ja": "Charactersクイックスタート",
@@ -3198,31 +3198,31 @@
       "fr": "Guide de démarrage Characters",
       "pt-br": "Guia rápido do Characters"
     },
-    "Core concepts": {
+    "Core Concepts": {
       "ja": "基本の考え方",
       "ko": "핵심 개념",
       "fr": "Notions de base",
       "pt-br": "Conceitos básicos"
     },
-    "Custom avatars": {
+    "Custom Avatars": {
       "ja": "カスタムアバター",
       "ko": "맞춤 아바타",
       "fr": "Avatars personnalisés",
       "pt-br": "Avatares personalizados"
     },
-    "Knowledge base": {
+    "Knowledge Base": {
       "ja": "ナレッジベース",
       "ko": "지식 베이스",
       "fr": "Base de connaissances",
       "pt-br": "Base de conhecimento"
     },
-    "Build an integration": {
+    "Building Your Integration": {
       "ja": "アプリに組み込む",
       "ko": "앱에 통합하기",
       "fr": "Créer une intégration",
       "pt-br": "Crie uma integração"
     },
-    "Embedded widget": {
+    "Embedded Widget": {
       "ja": "埋め込みウィジェット",
       "ko": "삽입 위젯",
       "fr": "Widget intégré",
@@ -3258,13 +3258,13 @@
       "fr": "Référence des outils",
       "pt-br": "Referência de ferramentas"
     },
-    "Camera and screen": {
-      "ja": "カメラと画面",
-      "ko": "카메라와 화면",
-      "fr": "Caméra et écran",
-      "pt-br": "Câmera e tela"
+    "Camera and Screen Sharing": {
+      "ja": "カメラと画面共有",
+      "ko": "카메라와 화면 공유",
+      "fr": "Caméra et partage d’écran",
+      "pt-br": "Câmera e compartilhamento de tela"
     },
-    "Video meeting": {
+    "Video Meeting": {
       "ja": "ビデオ会議",
       "ko": "화상 회의",
       "fr": "Réunion vidéo",
@@ -3282,11 +3282,11 @@
       "fr": "ElevenLabs Agents",
       "pt-br": "ElevenLabs Agents"
     },
-    "Fix Characters problems": {
-      "ja": "Charactersの問題を解決する",
-      "ko": "Characters 문제 해결하기",
-      "fr": "Résoudre les problèmes de Characters",
-      "pt-br": "Resolva problemas do Characters"
+    "Characters troubleshooting": {
+      "ja": "Charactersのトラブルシューティング",
+      "ko": "Characters 문제 해결",
+      "fr": "Dépannage de Characters",
+      "pt-br": "Solução de problemas do Characters"
     },
     "A run with one failed node": {
       "ja": "1つのノードが失敗した実行",
@@ -4265,6 +4265,42 @@
       "ko": "CLI는 동영상 생성이 끝날 때까지 기다린 뒤 저장합니다.",
       "fr": "La CLI attend la fin de la génération de la vidéo et l’enregistre.",
       "pt-br": "A CLI espera a geração do vídeo terminar e salva o arquivo."
+    },
+    "SDK on GitHub": {
+      "ja": "GitHubのSDK",
+      "ko": "GitHub의 SDK",
+      "fr": "SDK sur GitHub",
+      "pt-br": "SDK no GitHub"
+    },
+    "Web app: Hair makeover": {
+      "ja": "Webアプリ：ヘアスタイルの変身",
+      "ko": "웹 앱: 헤어스타일 바꾸기",
+      "fr": "Application web : changement de coiffure",
+      "pt-br": "App web: transformação de cabelo"
+    },
+    "Chrome extension: Generate video from any image": {
+      "ja": "Chrome拡張機能：どの画像からでも動画を生成",
+      "ko": "Chrome 확장 프로그램: 어떤 이미지로든 동영상 생성",
+      "fr": "Extension Chrome : générer une vidéo à partir de n’importe quelle image",
+      "pt-br": "Extensão do Chrome: gere vídeo de qualquer imagem"
+    },
+    "Chrome extension: Virtual try on": {
+      "ja": "Chrome拡張機能：バーチャル試着",
+      "ko": "Chrome 확장 프로그램: 가상 피팅",
+      "fr": "Extension Chrome : essayage virtuel",
+      "pt-br": "Extensão do Chrome: provador virtual"
+    },
+    "Figma plugin: Image and Video Generator": {
+      "ja": "Figmaプラグイン：画像と動画の生成",
+      "ko": "Figma 플러그인: 이미지와 동영상 생성기",
+      "fr": "Plugin Figma : générateur d’images et de vidéos",
+      "pt-br": "Plugin do Figma: gerador de imagens e vídeos"
+    },
+    "Upload a file": {
+      "ja": "ファイルをアップロード",
+      "ko": "파일 업로드",
+      "fr": "Importer un fichier",
+      "pt-br": "Enviar um arquivo"
     }
   },
   "controls": {
@@ -6240,7 +6276,7 @@
       "fr": "Version 2024-11-06",
       "pt-br": "Versão 2024-11-06"
     },
-    "Custom voices": {
+    "Custom Voices": {
       "ja": "カスタムの声",
       "ko": "맞춤 목소리",
       "fr": "Voix personnalisées",
@@ -32955,6 +32991,56 @@
       "ko": "아직 정책 변경이 없습니다",
       "fr": "Aucune modification des règles pour l’instant",
       "pt-br": "Nenhuma alteração de política ainda"
+    }
+  },
+  "sidebar": {
+    "Overview": {
+      "ja": "概要",
+      "ko": "개요",
+      "fr": "Vue d’ensemble",
+      "pt-br": "Visão geral"
+    },
+    "Install the plugin (recommended)": {
+      "ja": "プラグインをインストール（推奨）",
+      "ko": "플러그인 설치(권장)",
+      "fr": "Installer le plugin (recommandé)",
+      "pt-br": "Instalar o plugin (recomendado)"
+    },
+    "Configuration": {
+      "ja": "設定",
+      "ko": "구성",
+      "fr": "Configuration",
+      "pt-br": "Configuração"
+    },
+    "Generating": {
+      "ja": "生成",
+      "ko": "생성",
+      "fr": "Génération",
+      "pt-br": "Geração"
+    },
+    "Publishing": {
+      "ja": "公開",
+      "ko": "게시",
+      "fr": "Publication",
+      "pt-br": "Publicação"
+    },
+    "Running": {
+      "ja": "実行",
+      "ko": "실행",
+      "fr": "Exécution",
+      "pt-br": "Execução"
+    },
+    "Quickstart": {
+      "ja": "クイックスタート",
+      "ko": "빠른 시작",
+      "fr": "Guide de démarrage",
+      "pt-br": "Guia rápido"
+    },
+    "Troubleshooting": {
+      "ja": "トラブルシューティング",
+      "ko": "문제 해결",
+      "fr": "Dépannage",
+      "pt-br": "Solução de problemas"
     }
   }
 }

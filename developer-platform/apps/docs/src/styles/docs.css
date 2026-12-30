@@ -6,7 +6,8 @@
   --container-page: 1064px;
 }
 
-.sidebar a.nav-item:not([aria-current]) {
+.sidebar a.nav-item:not([aria-current]),
+.sidebar .nav-section > summary {
   color: var(--color-text-secondary);
 }
 

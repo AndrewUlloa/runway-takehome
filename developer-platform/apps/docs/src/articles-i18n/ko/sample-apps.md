@@ -31,6 +31,15 @@ related:
 | [sveltekit](https://github.com/runwayml/avatars-sdk-react/tree/main/examples/sveltekit) | Svelte 앱의 통화 | SvelteKit |
 | [runway-characters-meet](https://github.com/runwayml/runway-characters-meet) | [회의에 참여하는](/characters/video-meeting) 캐릭터 | 별도의 저장소 |
 
+## 다른 앱 {#other-apps}
+
+이미지와 동영상을 만드는 앱입니다.
+
+- [웹 앱: 헤어스타일 바꾸기](https://github.com/runwayml/hair-makeover-api-demo)
+- [Chrome 확장 프로그램: 어떤 이미지로든 동영상 생성](https://github.com/runwayml/chrome-extension-tutorial)
+- [Chrome 확장 프로그램: 가상 피팅](https://github.com/runwayml/try-on-chrome-extension)
+- [Figma 플러그인: 이미지와 동영상 생성기](https://github.com/runwayml/figma-plugin)
+
 ## 실행하기 전에 {#before-you-run-one}
 
 1. [API 키](/console/keys)를 앱의 `.env` 파일에 저장하고, 그 파일은 Git에 올리지 마세요.

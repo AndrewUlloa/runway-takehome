@@ -184,7 +184,8 @@
   transition: rotate var(--duration-base) var(--ease-standard);
 }
 
-.nav-group[open] summary svg {
+.nav-group[open] > summary svg,
+.nav-section[open] > summary svg {
   rotate: 90deg;
 }
 
