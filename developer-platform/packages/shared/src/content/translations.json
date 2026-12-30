@@ -978,6 +978,12 @@
       "fr": "Essayez un prompt, voyez son prix et copiez la requête sous forme de code. Les générations sont simulées.",
       "pt-br": "Teste um prompt, veja o preço e copie a requisição como código. As execuções são simuladas."
     },
+    "This status is [proposed].": {
+      "ja": "このステータスは[提案中]です。",
+      "ko": "이 상태 코드는 [제안 단계]입니다.",
+      "fr": "Ce statut est [proposé].",
+      "pt-br": "Este status é [uma proposta]."
+    },
     "Updated {date}": {
       "ja": "{date}更新",
       "ko": "{date} 업데이트",

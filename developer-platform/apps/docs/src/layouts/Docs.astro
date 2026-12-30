@@ -24,9 +24,11 @@ interface Props {
   section?: (typeof SITE_NAV)[number]["id"];
   /** The sidebar of a section with pages of its own. */
   groups?: readonly NavGroup[];
+  /** The link to mark in the sidebar, for a page that has none of its own. */
+  current?: string;
 }
 
-const { lang = "en", section = "docs", groups } = Astro.props;
+const { lang = "en", section = "docs", groups, current } = Astro.props;
 const t = translator(lang);
 const words = wordsFor(lang);
 const versions = findPage(Astro.url.pathname)?.versions ?? [];
@@ -68,9 +70,9 @@ const SITE_NAV = [
     </div>
   </Fragment>
   {hasSidebar && <div class="ask-trigger" slot="header-end"><AskButton client:load words={askWords} /></div>}
-  {hasSidebar && <Sidebar lang={lang} groups={groups} slot="sidebar" />}
+  {hasSidebar && <Sidebar lang={lang} groups={groups} current={current} slot="sidebar" />}
   <slot />
-  {hasSidebar && <Sidebar lang={lang} groups={groups} panel slot="menu" />}
+  {hasSidebar && <Sidebar lang={lang} groups={groups} current={current} panel slot="menu" />}
   <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={localPath(ROUTES.keys, lang)} slot="menu-action">
     {t("Get an API key")}
   </a>

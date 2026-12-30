@@ -694,5 +694,13 @@
   "models/seed_audio": {
     "title": "Seed Audio 1.0",
     "type": "model"
+  },
+  "models/muse_image_2": {
+    "title": "Muse Image 2",
+    "type": "model"
+  },
+  "models/muse_video_2": {
+    "title": "Muse Video 2",
+    "type": "model"
   }
 }
