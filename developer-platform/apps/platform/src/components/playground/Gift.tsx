@@ -133,7 +133,9 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
           <h1 className={`${heading} text-balance`}>
             {t("{credits} to make something", { credits: amount })}
           </h1>
-          <p className="text-text-secondary">“{t(GIFT.note)}”</p>
+          <p className="text-text-secondary">
+            <q>{t(GIFT.note)}</q>
+          </p>
         </div>
         <Button
           className="justify-self-start max-md:w-full"
