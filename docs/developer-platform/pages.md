@@ -1,14 +1,14 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 05:33 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 06:22 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
 ## How to read this
 
-- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `2c9047a`, live by 05:18 UTC on December 30. Every planned page is in it, in all five languages, with translated share images, a page not found screen in each language, and the fixes from the comparison with the drawings. "Test the live demo site" passed this version with no new problems: 1,466 addresses and 192,053 links have none broken, 1,515 addresses fit at five widths, and problems 32 to 34 are fixed. Not tested: Safari, Firefox, phones, tablets, screen readers and translation quality. The full list is in `review/live-site.md` in the project files.
+- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `2ad8d3c`, live by 05:46 UTC on December 30. Every planned page is in it, in all five languages, with translated share images, a page not found screen in each language, and the fixes from the comparison with the drawings. "Test the live demo site" passed the version before, `2c9047a`, with no new problems: 1,466 addresses and 192,053 links have none broken, 1,515 addresses fit at five widths, and problems 32 to 34 are fixed. Not tested: Safari, Firefox, phones, tablets, screen readers and translation quality. The full list is in `review/live-site.md` in the project files.
 - **Built site against the drawings:** the visual review found 33 small defects at `ffdb0ea`, in dark and light, and confirmed all of them fixed at `0d0483e`. Where the site and a drawing differed by choice, the site now follows the drawing, except where that broke accessibility, touch size or a translated layout. The drawings follow the site in those cases.
-- **Next publish:** Ask AI on the release pages (PR 121), dismissing a false alarm about a key and the full key row menu (PR 125), the name of the close organization button (BLD-AW, PR 123), and one blocking accessibility fix, BLD-AX, where cancelling "Rotate key" from the key list loses the keyboard focus. After that come share videos for the translated pages.
+- **Next publish:** share videos for the translated pages, which are being made, and a message after copying a key's ID (BLD-AY, a note). `2ad8d3c` added Ask AI on the release pages, dismissing a false alarm about a key, the full key row menu, and the last two blocking accessibility fixes, BLD-AW and BLD-AX. No blocking finding is open.
 - **Visual**, **Flow** and **Access.** are the three design reviews. A design is final when all three pass the same version. "Open" means a review is unfinished or waiting on a small fix. "Fail" means a finding has to be fixed first.
 - **Not drawn** means no screen has been submitted for review.
 
