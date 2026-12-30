@@ -468,6 +468,8 @@ Only one global banner shows at a time, in this order: suspended, outage, balanc
 | Charts | One at a time, tap to read a value | One column | Chart beside breakdown |
 | Tables | Two-line rows, no sideways scrolling | Priority columns | All columns |
 
+On phones a row in the API keys list keeps its menu button, so Rotate and Disable are one tap away. The key's name opens its page.
+
 Phones 320 px wide are supported. A sheet that doesn't fit keeps its title and buttons in place while the middle scrolls.
 
 The header and sidebar stay still. Only the inside of the rounded surface scrolls, so its corners stay round. Console pages have no footer. Signed-out pages have one row with Status, Help Center, Terms, Privacy and the theme.
