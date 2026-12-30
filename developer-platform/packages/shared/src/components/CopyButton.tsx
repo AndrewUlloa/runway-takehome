@@ -6,13 +6,7 @@ import {
   useReducedMotion,
 } from "motion/react";
 import * as m from "motion/react-m";
-import {
-  type ReactNode,
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-} from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useText, type Words } from "../content/text";
 import { cn } from "../lib/utils";
 import { buttonVariants } from "./ui/button-variants";
@@ -25,8 +19,7 @@ interface Props {
   children?: string;
   /** Shows icons without a visible label, for tight spots. */
   iconOnly?: boolean;
-  /** Leaves out the icon until the text is copied, and never gets narrower, so
-   * text beside it stays still. */
+  /** Leaves out the icon until the text is copied. */
   plain?: boolean;
   variant?: "primary" | "secondary" | "outline" | "attached";
   size?: "md" | "lg" | "page" | "split-start" | "attached";
@@ -103,26 +96,9 @@ export function CopyButton({
 }: Props) {
   const { t } = useText(words);
   const [state, setState] = useState<CopyStatus>("idle");
-  const [width, setWidth] = useState<number | "auto">("auto");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  const reduceMotion = useReducedMotion();
 
   useEffect(() => () => clearTimeout(timer.current), []);
-
-  const measure = useCallback(
-    (node: HTMLSpanElement | null) => {
-      if (!node) return;
-      const observer = new ResizeObserver(([entry]) => {
-        const next = Math.ceil(entry.contentRect.width);
-        setWidth((before) =>
-          plain && before !== "auto" ? Math.max(before, next) : next,
-        );
-      });
-      observer.observe(node);
-      return () => observer.disconnect();
-    },
-    [plain],
-  );
 
   const show = (next: "copied" | "failed", duration: number) => {
     clearTimeout(timer.current);
@@ -147,10 +123,13 @@ export function CopyButton({
     copied: t("Copied"),
     failed: t("Couldn't copy"),
   };
-  const transition = reduceMotion ? COPY_MOTION.reduced : COPY_MOTION.spring;
+  /** What the button keeps room for. A failure is rare and its words are long,
+   * so only then the button grows. */
+  const kept: readonly CopyStatus[] =
+    state === "failed" ? ["idle", "copied", "failed"] : ["idle", "copied"];
 
   return (
-    <LazyMotion features={domAnimation} strict>
+    <>
       <button
         aria-label={state === "idle" || iconOnly ? label : visible[state]}
         className={cn(
@@ -168,23 +147,26 @@ export function CopyButton({
         onClick={copy}
         type="button"
       >
-        <m.span
-          animate={{ width }}
-          className={cn("copy-clip", plain && "justify-center")}
-          initial={false}
-          transition={transition}
-        >
-          <span className="copy-measure" ref={measure}>
-            <CopyState plain={plain} state={state}>
-              {!iconOnly && <span>{visible[state]}</span>}
-            </CopyState>
-          </span>
-        </m.span>
+        <span className="copy-clip">
+          {!iconOnly &&
+            kept.map((status) => (
+              <span
+                aria-hidden
+                className="copy-size"
+                data-icon={!(plain && status === "idle") || undefined}
+                data-label={visible[status]}
+                key={status}
+              />
+            ))}
+          <CopyState plain={plain} state={state}>
+            {!iconOnly && <span>{visible[state]}</span>}
+          </CopyState>
+        </span>
       </button>
       <span className="visually-hidden" role="status">
         {state === "copied" && t("Copied")}
         {state === "failed" && t("Couldn't copy. Select the text instead.")}
       </span>
-    </LazyMotion>
+    </>
   );
 }
