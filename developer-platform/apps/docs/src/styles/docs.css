@@ -326,6 +326,12 @@
   cursor: pointer;
 }
 
+@media (pointer: coarse) {
+  .feedback-again {
+    min-height: var(--size-touch-target);
+  }
+}
+
 .article .next {
   display: grid;
   justify-items: end;
