@@ -372,7 +372,9 @@ The page is called Email settings, as in the emails, and opens from the menu abo
 
 An optional email's unsubscribe link opens a page that asks first, because some mail scanners open every link. No login is needed. The one-click button in a mail app works at once.
 
-States: saved, not saved, slow request rule and a number that is too low, change the address, the same address, an address another account uses, enter the code, wrong code, changed, address not working, test sent, loading, didn't load and offline. In R3, organizations get a weekly summary, and Developers can opt in to credit and limit emails. Enterprise organizations also get contract and invoice emails, which are always on.
+Changing the address always goes to Enter the code. The page never says whether another account uses the address, because that would tell anyone who has an account. The email to that address says so instead of giving a code.
+
+States: saved, not saved, slow request rule and a number that is too low, change the address, the same address, enter the code, wrong code, changed, address not working, test sent, loading, didn't load and offline. In R3, organizations get a weekly summary, and Developers can opt in to credit and limit emails. Enterprise organizations also get contract and invoice emails, which are always on.
 
 ### USE-4. Compare projects (R3)
 
@@ -382,9 +384,9 @@ A person who can't see every project gets totals for the ones they can see, and 
 
 ### USE-5. Large and monthly exports (R3)
 
-Download CSV on Usage becomes Export, with the quick download and a link to Exports. An export has one row for each day, hour or request, in CSV or JSON Lines. The form shows about how many rows there will be. One file holds 100,000 rows (**Proposed**), and a larger one points to the API.
+Download CSV on Usage becomes Export, with the quick download and a link to Exports. An export has one row for each day, hour or request, in CSV or JSON Lines. The form shows about how many rows there will be. A day or an hour has a row for each key and model. One file holds 100,000 rows (**Proposed**), and a larger export can be split into a file for each month. It doesn't point to the API, which gives credits by model and day only, up to 90 days at a time.
 
-We prepare the file, email the person who asked, and delete it after 7 days. Only that person can download it. Monthly exports run on the 1st for the month before. If one fails 3 times, the page says so and offers to make it now.
+We prepare the file, email the person who asked when it's ready, when it fails or when it has no rows, and delete it after 7 days. Only that person can download it. Monthly exports run on the 1st for the month before. If one fails 3 times, the page says so and offers to make it now.
 
 ### Leaving, closing and asking (R3)
 
