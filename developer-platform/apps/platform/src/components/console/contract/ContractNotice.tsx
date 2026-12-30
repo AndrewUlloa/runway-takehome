@@ -86,6 +86,21 @@ export function ContractNotice({
     </Notice>
   );
 
+  // Other roles don't see invoices, only what happens to the API.
+  if (invoice === "open" && !allowed)
+    return id === "suspended"
+      ? notice(
+          "danger",
+          t("API access is off"),
+          t("Your keys, settings and files are still here."),
+        )
+      : id === "final"
+        ? notice(
+            "danger",
+            t("API access stops on {date}", { date: monthDay(ACCESS_STOPS) }),
+            t("Requests still work."),
+          )
+        : null;
   if (invoice === "open") {
     const late = daysLate(contract);
     const suspended = id === "suspended";
@@ -221,7 +236,9 @@ export function ContractNotice({
     return notice(
       "danger",
       t("Your contract ended on {date}", { date: monthDay(YEAR_ENDS) }),
-      `${t("API requests and the playground are off.")} ${t("You can still see usage, download invoices and disable keys.")}`,
+      allowed
+        ? `${t("API requests and the playground are off.")} ${t("You can still see usage, download invoices and disable keys.")}`
+        : t("API requests and the playground are off."),
       talk(t("Talk to Priya")),
     );
   if (id === "ending")
@@ -256,7 +273,7 @@ export function ContractNotice({
     return notice(
       "success",
       t("API access is back on"),
-      `${t("We received {amount} for invoice {id}.", { amount: dollars(INVOICE_AMOUNT), id: INVOICE })} ${t("Requests sent while access was off didn't run, so send them again if you need them.")}`,
+      `${allowed ? `${t("We received {amount} for invoice {id}.", { amount: dollars(INVOICE_AMOUNT), id: INVOICE })} ` : ""}${t("Requests sent while access was off didn't run, so send them again if you need them.")}`,
     );
   const limit = cap === null && button("cap", t("Set a hard cap"), true);
   if (id === "over")
