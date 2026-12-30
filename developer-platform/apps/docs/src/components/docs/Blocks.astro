@@ -7,8 +7,11 @@ import { translator, wordsFor } from "@repo/shared/content/translate";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
 import { Info, Play, TriangleAlert } from "lucide-react";
 import { type Block, CODE, latest, sections } from "../../content/blocks";
+import { MAKES, models } from "../../content/models";
+import { resolve } from "../../content/pages";
 import { getSample } from "../../content/sample-data";
 import Cards from "./Cards.astro";
+import { ModelList } from "./ModelList";
 import Result from "./Result.astro";
 import { SamplePanel } from "./SamplePanel";
 import States from "./States.astro";
@@ -143,7 +146,14 @@ function sampleOf(id: string) {
             </dl>
           );
         case "models":
-          return null;
+          return (
+            <ModelList
+              client:load
+              kinds={Object.values(MAKES).map((name) => t(name))}
+              rows={models(lang).map(({ path, makes, ...model }) => ({ ...model, makes: t(MAKES[makes]), href: resolve(path, lang) ?? path }))}
+              words={words}
+            />
+          );
       }
     })}
   </section>
