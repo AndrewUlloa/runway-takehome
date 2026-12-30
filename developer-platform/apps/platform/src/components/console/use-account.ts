@@ -26,6 +26,16 @@ export function useAccount(): DemoState | null {
   );
 }
 
+/** Where to go after logging in. Only a page on this site can be next. */
+export function nextPage(fallback: string): string {
+  const next = new URLSearchParams(location.search).get("next");
+  if (!next?.startsWith("/")) return fallback;
+  const url = new URL(next, location.origin);
+  return url.origin === location.origin
+    ? `${url.pathname}${url.search}${url.hash}`
+    : fallback;
+}
+
 /** Reads a flag such as ?add once, then drops it, so a reload doesn't repeat
  * the action. */
 export function takeFlag(name: string): boolean {

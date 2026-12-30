@@ -5,7 +5,7 @@ import {
   type LucideIcon,
   TriangleAlert,
 } from "lucide-react";
-import type { ReactNode } from "react";
+import type { ReactNode, Ref } from "react";
 
 const ICONS: Record<Tone, LucideIcon> = {
   success: CircleCheck,
@@ -21,12 +21,15 @@ export function Notice({
   children,
   action,
   className,
+  ref,
 }: {
   tone: Tone;
   title: string;
   children: ReactNode;
   action?: ReactNode;
   className?: string;
+  /** For a message that takes focus, which reads it out. */
+  ref?: Ref<HTMLElement>;
 }) {
   const Icon = ICONS[tone];
   return (
@@ -34,9 +37,11 @@ export function Notice({
       aria-label={title}
       className={cn("notice", className)}
       data-tone={tone}
+      ref={ref}
+      tabIndex={ref ? -1 : undefined}
     >
       <Icon aria-hidden size={16} strokeWidth={1.5} />
-      <div role={tone === "danger" ? "alert" : "status"}>
+      <div role={ref ? undefined : tone === "danger" ? "alert" : "status"}>
         <p className="font-medium">{title}</p>
         <p className="text-secondary">{children}</p>
       </div>

@@ -4,11 +4,15 @@ import type { NextConfig } from "next";
 const PAGES = [
   "playground",
   "sign-up",
+  "log-in",
+  "reset-password",
+  "support",
   "console",
   "console/keys",
   "console/usage",
   "console/requests",
   "console/billing",
+  "console/help",
 ];
 
 /** The workspace, which has its own lockfile inside Cutroom's repository. */

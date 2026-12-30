@@ -4,12 +4,16 @@
 export const ROUTES = {
   quickstart: "/guides/quickstart",
   signUp: "/sign-up",
+  logIn: "/log-in",
+  resetPassword: "/reset-password",
+  support: "/support",
   credits: "/console/billing",
   keys: "/console/keys",
   playground: "/playground",
   home: "/console",
   usage: "/console/usage",
   requests: "/console/requests",
+  help: "/console/help",
 } as const;
 
 interface Item {

@@ -113,6 +113,12 @@ export const SignUp = localized(function SignUp() {
             )}
           />
         </p>
+        <p className="switch">
+          {t("Already have an account?")}{" "}
+          <a className="text-link" href={to(ROUTES.logIn)}>
+            {t("Log in")}
+          </a>
+        </p>
       </form>
     );
   }
