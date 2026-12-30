@@ -451,7 +451,7 @@ The member and admin-request states are in R3, so they don't count against R1. S
 | D8 | Minor | Bring in from Runway | It says you can disconnect at any time, but there is no way to | No button or link disconnects | Add Disconnect **Fixed December 30, `88280a1`** |
 | D9 | Minor | Compare, History | Small points | Two models say "for all 2" and "Run all 2". Kling's result is the aquarium in Compare and the hay in History | Say "both", and use the same still **Fixed December 30, `88280a1`** |
 
-**Rechecked December 30, 2026, at `88280a1`:** D3 and D6 to D9 are fixed. I built it and used it at 390 in dark. D2 and D4 are still open. The Disconnect button is built but not drawn.
+**Rechecked December 30, 2026, at `88280a1`:** D3 and D6 to D9 are fixed. I built it and used it at 390 in dark. D2 and D4 are still open. The Disconnect button is now drawn too (`19f722b`).
 
 **New playground drawings, December 30, 2026, at `07c7321`:** the Gifts page and sharing a comparison are complete, so PLY-7 and PLY-8 still pass. I read them at 390 in dark, and the hidden prompt and the loading error at 1440.
 
