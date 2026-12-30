@@ -7,7 +7,10 @@ import {
   SHELL_MOVE_STYLE,
 } from "@repo/shared/content/shell-move-script";
 import type { Card } from "@repo/shared/content/social";
-import { THEME_SCRIPT } from "@repo/shared/content/theme-script";
+import {
+  KEYBOARD_SCRIPT,
+  THEME_SCRIPT,
+} from "@repo/shared/content/theme-script";
 import { translator } from "@repo/shared/content/translate";
 import { FontLinks } from "@repo/shared/FontLinks";
 import { Head } from "@repo/shared/Head";
@@ -35,6 +38,7 @@ const { title, description, lang = "en", card } = Astro.props;
     <FontLinks />
     <Head page={findPage(Astro.url.pathname)} title={title} description={description} card={card} />
     <script is:inline set:html={THEME_SCRIPT} />
+    <script is:inline set:html={KEYBOARD_SCRIPT} />
     <style is:inline set:html={SHELL_MOVE_STYLE}></style>
     <script is:inline set:html={SHELL_MOVE_SCRIPT} />
     {/* The first paint waits for the panel, so the last page's can move to it. */}

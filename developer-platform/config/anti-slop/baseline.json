@@ -49,7 +49,6 @@
     {"file":"apps/docs/src/components/ask/Markdown.tsx","rule":"require-safety-comment-for-type-assertion","hash":"e8c2082bdd50e1d27eed4f723957e2872cf7b38e9f3788b2fbb81aa1f0ceb34a","count":1},
     {"file":"apps/docs/src/components/ask/Markdown.tsx","rule":"require-safety-comment-for-type-assertion","hash":"f57483bf708e9041553036b1df8c6564f39bbf5138d06e814e194b0cd123d465","count":1},
     {"file":"apps/docs/src/components/ask/Markdown.tsx","rule":"require-safety-comment-for-type-assertion","hash":"fc10af56841f714d49d48bd17e868331270e5ee4993fd0e2857900e49ec2ff8a","count":1},
-    {"file":"apps/docs/src/components/search/Search.tsx","rule":"no-runtime-typeof","hash":"059e984e3609a1c0b59ac68eff9d607d5083d35a89901180ca3bd4be6fc14f96","count":1},
     {"file":"apps/docs/src/components/search/Search.tsx","rule":"no-runtime-typeof","hash":"a512affc784e8c4a75ae4160d0b1b50b90bcb3b849b3e232d62eacd71b07577b","count":1},
     {"file":"apps/docs/src/components/search/Search.tsx","rule":"no-runtime-typeof","hash":"d5cba25045a8f679f27f4bfc4cb66c24e6015653325f299e062357634ecc1be3","count":1},
     {"file":"apps/docs/src/content/ai.test.ts","rule":"require-safety-comment-for-type-assertion","hash":"2b63ec0cc99e2ea5b92c78d325f9c6048fa1b642a6585485e637c4606fa00b46","count":1},
