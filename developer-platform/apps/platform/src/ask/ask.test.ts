@@ -145,6 +145,21 @@ describe("finding sections", () => {
     expect(found[0]?.path).toBe("/webhooks");
   });
 
+  it("puts a guide before a console page that says the same", () => {
+    const text = "One credit costs one cent.";
+    const both = indexOf([
+      ...SECTIONS,
+      section("/console/usage", "One credit", text),
+      section("/billing", "One credit", `${text} Buy more at any time.`),
+    ]);
+    const first = (path: string) =>
+      retrieve(both, { text: "one credit", path, limit: 5 })
+        .map((found) => found.path)
+        .filter((found) => found !== "/pricing")[0];
+    expect(first("/keys")).toBe("/billing");
+    expect(first("/console/usage")).toBe("/console/usage");
+  });
+
   it("leaves out sections that the model already has", () => {
     const [had] = retrieve(index, { text: "webhooks", limit: 1 });
     const more = retrieve(index, {

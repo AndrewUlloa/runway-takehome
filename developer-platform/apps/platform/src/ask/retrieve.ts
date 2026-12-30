@@ -17,10 +17,13 @@ const IN_HEADING = 4;
 const THIS_PAGE = 1.5;
 /** Release posts repeat what the guides say, and get old. */
 const OLD_NEWS = 0.6;
+/** Pages of the console ask a visitor to sign up first, so a guide that says
+ * the same goes before them. */
+const BEHIND_SIGN_UP = 0.7;
 
 /** Words that are in most questions, without accents. */
 const COMMON = new Set(
-  `a an and any are as at be by can could did do does for from get have how i if in into is it its me my of on or our should so that the their them then there these this to use using was we what when where which who why will with would you your
+  `a an and any one much are as at be by can could did do does for from get have how i if in into is it its me my of on or our should so that the their them then there these this to use using was we what when where which who why will with would you your
   au aux avec ce ces cette comment dans de des du elle en est et faire faut il j je la le les leur ma mes mon ne nous on ou par pas peut peux pour puis quand que quel quelle quelles quels qui quoi sa se ses son sont sur un une vos votre vous y
   ao aos as com como da das de do dos e ela ele em essa esse esta este eu faco isso isto mais meu meus minha na nas no nos o os ou para pela pelo por posso qual quais quando que se sem ser seu seus sua um uma voce`.split(
     /\s+/,
@@ -186,12 +189,11 @@ export function retrieve(
   const ranked = [...scores]
     .map(([at, score]) => {
       const section = index.sections[at];
-      const boost = section.path === path ? THIS_PAGE : 1;
-      const old = /\/(releases|changelog)(\/|$)/.test(section.path);
-      return {
-        section,
-        score: score * boost * (old && section.path !== path ? OLD_NEWS : 1),
-      };
+      if (section.path === path) return { section, score: score * THIS_PAGE };
+      const [, area] =
+        /\/(releases|changelog|console)(\/|$)/.exec(section.path) ?? [];
+      const held = area === "console" ? BEHIND_SIGN_UP : area ? OLD_NEWS : 1;
+      return { section, score: score * held };
     })
     .sort((one, other) => other.score - one.score);
 
