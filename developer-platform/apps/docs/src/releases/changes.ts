@@ -38,7 +38,7 @@ const model = (id: string) => ({ model: id });
 const feature = { category: "Features" } as const;
 
 /** One row for each entry of a day, in the order of runway-changelog.md. */
-const DAYS: Record<string, readonly Row[]> = {
+const DAYS = {
   "2026-12-21": [
     { post: "muse-video-2-clips-and-sound" },
     model("tripo3d_h3_5"),
@@ -138,7 +138,7 @@ const DAYS: Record<string, readonly Row[]> = {
   "2025-07-21": [model("act_two")],
   "2025-06-13": [feature],
   "2025-05-16": [model("gen4_image")],
-};
+} satisfies Record<string, readonly Row[]>;
 
 export const CHANGES: readonly Change[] = Object.entries(DAYS)
   .flatMap(([date, rows]) => rows.map((row) => ({ date, row })))
