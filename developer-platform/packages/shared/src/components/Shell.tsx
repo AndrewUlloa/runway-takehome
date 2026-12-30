@@ -28,6 +28,8 @@ interface Props {
   /** The last thing in the header. */
   headerEnd?: ReactNode;
   sidebar?: ReactNode;
+  /** Leaves the sidebar out. Astro fills a slot even when nothing is in it. */
+  plain?: boolean;
   /** The sidebar's items, in the phone menu. */
   menu?: ReactNode;
   /** One link or menu in the foot of the phone menu. */
@@ -51,7 +53,8 @@ export function Shell({
   workspace,
   header,
   headerEnd,
-  sidebar,
+  sidebar: navigation,
+  plain,
   menu,
   menuAction,
   themeSwitch,
@@ -61,6 +64,8 @@ export function Shell({
   children,
 }: Props) {
   const t = translator(lang);
+  const sidebar = plain ? undefined : navigation;
+  const hasMenu = Boolean(sidebar || menu);
   return (
     <div
       className="shell"
@@ -75,7 +80,7 @@ export function Shell({
         </a>
         {header}
         {headerEnd}
-        {sidebar && (
+        {hasMenu && (
           <button
             aria-controls="menu"
             aria-expanded="false"
@@ -131,7 +136,7 @@ export function Shell({
         </footer>
       )}
       {panel}
-      {sidebar && (
+      {hasMenu && (
         <div
           aria-label={t("Menu")}
           className="menu-panel"

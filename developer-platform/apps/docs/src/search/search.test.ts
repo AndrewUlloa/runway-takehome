@@ -1,0 +1,76 @@
+import { describe, expect, it } from "vitest";
+import { PAGES } from "../content/pages";
+import { entriesFor } from ".";
+import { distance, find, mark, prepare } from "./match";
+
+const pages = prepare(entriesFor("en"));
+const first = (query: string) => find(pages, query).groups[0]?.entries[0];
+
+describe("search", () => {
+  it("finds every page by its title", () => {
+    for (const { path, title } of PAGES.filter(({ lang }) => lang === "en")) {
+      const found = find(pages, title).groups.flatMap(({ entries }) => entries);
+      expect(
+        found.map((entry) => entry.path),
+        title,
+      ).toContain(path);
+    }
+  });
+
+  it("finds names however they are typed", () => {
+    for (const query of ["seedance2_6", "seedance 2.6", "Seedance 2"])
+      expect(first(query)?.path).toBe("/releases/seedance-2-6");
+    expect(first("quick")?.path).toBe("/guides/quickstart");
+  });
+
+  it("finds an endpoint by its address, not by the language of its sample", () => {
+    expect(first("/v1/image_to_video")?.path).toBe("/api/image-to-video");
+    expect(first("image_to_video")?.path).toBe("/api/image-to-video");
+    const php = entriesFor("en").filter(({ words }) =>
+      words.split(" ").includes("curl_init"),
+    );
+    expect(php.map(({ path }) => path)).not.toContain("/api/image-to-video");
+  });
+
+  it("ignores small words, but not when there is nothing else", () => {
+    expect(first("how do I make my first video")?.path).toBe(
+      "/guides/quickstart",
+    );
+    expect(find(pages, "the").count).toBeGreaterThan(0);
+  });
+
+  it("corrects a spelling mistake unless told not to", () => {
+    const fixed = find(pages, "seedanse");
+    expect(fixed.corrected).toBe("seedance");
+    expect(fixed.count).toBeGreaterThan(0);
+    expect(find(pages, "seedanse", { exact: true }).count).toBe(0);
+    expect(find(pages, "seedance").corrected).toBeUndefined();
+    expect(distance("chagnelog", "changelog", 2)).toBe(1);
+  });
+
+  it("gives nothing for nonsense, spaces or signs", () => {
+    for (const query of ["xqzvwkj", "   ", "()*[", "?"])
+      expect(find(pages, query).count).toBe(0);
+  });
+
+  it("looks in the reader's language, with English as the fallback", () => {
+    const french = entriesFor("fr").map(({ path }) => path);
+    expect(french).toContain("/fr/guides/quickstart");
+    expect(french).not.toContain("/guides/quickstart");
+    expect(french).toContain("/releases");
+    expect(find(prepare(entriesFor("ja")), "動画").count).toBeGreaterThan(0);
+  });
+
+  it("marks what matched and keeps the text whole", () => {
+    const parts = mark("Seedance 2.6 makes clips", ["seed"]);
+    expect(parts.filter(({ match }) => match).map(({ text }) => text)).toEqual([
+      "Seed",
+    ]);
+    for (const line of ["Créez votre vidéo", "動画を作る", "a  b — c"])
+      expect(
+        mark(line, ["vid", "動画", "b"])
+          .map(({ text }) => text)
+          .join(""),
+      ).toBe(line);
+  });
+});

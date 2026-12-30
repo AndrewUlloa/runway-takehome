@@ -1,7 +1,8 @@
 // Everything one page shows, from the facts, our texts and the samples.
 
 import type { NavGroup } from "@repo/shared/content/links";
-import { getSample, type SampleCode } from "../content/samples";
+import { getSample } from "../content/sample-data";
+import type { SampleCode } from "../content/samples";
 import {
   type Group,
   type Row,

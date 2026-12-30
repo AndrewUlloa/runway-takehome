@@ -6,8 +6,8 @@ import { type Lang, localPath } from "@repo/shared/content/locales";
 import { translator, wordsFor } from "@repo/shared/content/translate";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
 import { Info, Play, TriangleAlert } from "lucide-react";
-import { type Block, sections } from "../../content/blocks";
-import { getSample, isSampleLanguage } from "../../content/samples";
+import { type Block, CODE, sections } from "../../content/blocks";
+import { getSample } from "../../content/sample-data";
 import Cards from "./Cards.astro";
 import Result from "./Result.astro";
 import { SamplePanel } from "./SamplePanel";
@@ -29,15 +29,17 @@ for (const block of blocks) {
   groups.at(-1)?.push(block);
 }
 
-/** A sample with one form, such as a JSON answer, has nothing to choose. */
+/** A sample with one form, such as a JSON answer, has no language to choose. */
 function sampleOf(id: string) {
   const { code, title, file } = getSample(id);
-  const [language, text] = Object.entries(code)[0];
+  const forms = Object.entries(code);
+  const [language, text] = forms[0];
   return {
     code,
-    only: isSampleLanguage(language)
-      ? undefined
-      : { language, text, title: file ?? title },
+    only:
+      forms.length > 1
+        ? undefined
+        : { language: CODE[language], text, title: file ?? title },
   };
 }
 ---
@@ -62,7 +64,7 @@ function sampleOf(id: string) {
           );
         case "table":
           return (
-            <div class="table" role="region" aria-label={t("Table")} tabindex="0">
+            <div class="data-table" role="region" aria-label={t("Table")} tabindex="0">
               <table>
                 <thead><tr>{block.header.map((cell) => <th scope="col" set:html={cell} />)}</tr></thead>
                 <tbody>
@@ -87,7 +89,7 @@ function sampleOf(id: string) {
         case "sample": {
           const { code, only } = sampleOf(block.id);
           return only
-            ? <CodeBlock client:load code={only.text} language={only.language as never} title={only.title} copyLabel={t("Copy {language} code", { language: only.title })} words={words} />
+            ? <CodeBlock client:load code={only.text} language={only.language} title={only.title} copyLabel={t("Copy {language} code", { language: only.title })} words={words} />
             : <SamplePanel client:load code={code} words={words} />;
         }
         case "result":

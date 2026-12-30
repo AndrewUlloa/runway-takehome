@@ -33,6 +33,8 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | Address | What it does |
 | --- | --- |
 | `/guides/quickstart` | The first docs page, also served as Markdown at `/guides/quickstart.md` |
+| `/releases` | Release posts, with one page each at `/releases/<name>` and a feed at `/releases/rss.xml` |
+| `/changelog` | Every API change by date, with a feed at `/changelog/rss.xml` |
 | `/sign-up` | A sample account, email code and project |
 | `/console/keys` | Create, copy, check and disable sample keys |
 | `/console/billing` | Add simulated credits, with one sample card that is declined |
@@ -40,6 +42,10 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/components` | Shared components, for review |
 | `/api` and `/api/image-to-video` | The API reference: a front page and one page for each of the 74 operations, in English |
 | `/blog/rebuilding-the-docs` | A draft post about the redesign. Nothing links to it, and `llms.txt` and the sitemap leave it out |
+
+**Search** opens from the header of every English docs page, or with ⌘K or Ctrl+K. It runs in the browser over `/search.json`, which the build makes from the page list, so a new page is found without more work. Nothing typed leaves the page.
+
+To add a release, put its line in `apps/docs/src/releases/changes.ts`. A longer post goes in `posts.ts`, with a card in `apps/docs/src/assets/releases/` and a link image in `apps/docs/public/og/`. Only list what Runway has announced, in our own words. **Get updates** uses the same sample address as sign-up and sends nothing.
 
 **Start the demo over** in the footer clears everything saved in the browser.
 

@@ -10,6 +10,8 @@ export const ROUTES = {
   credits: "/console/billing",
   keys: "/console/keys",
   playground: "/playground",
+  releases: "/releases",
+  changelog: "/changelog",
 } as const;
 
 export interface NavItem {

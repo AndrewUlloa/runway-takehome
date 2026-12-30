@@ -11,6 +11,7 @@ import { describe, expect, it } from "vitest";
 import { route } from "../../../../scripts/routes";
 import { OPERATIONS } from "../api/operations";
 import spec from "../api/spec.json";
+import { RELEASE_PAGES } from "../releases/pages";
 import { CONTENT } from "./content";
 import {
   AI_CRAWLERS,
@@ -131,7 +132,13 @@ describe("Markdown", () => {
 
 describe("discovery files", () => {
   // The component sheet is for design review, and a blog draft isn't finished.
-  const unlisted = ["components.astro", "blog/rebuilding-the-docs.astro"];
+  const unlisted = [
+    "404.astro",
+    "components.astro",
+    "blog/rebuilding-the-docs.astro",
+    // This one draws the Markdown pages, which are counted on their own.
+    "[...page].astro",
+  ];
 
   it("lists every page, and only pages that exist", () => {
     const files = (folder: string) =>
@@ -143,8 +150,7 @@ describe("discovery files", () => {
         .filter(
           (file) =>
             file.endsWith(".astro") &&
-            !file.startsWith("[") &&
-            !file.startsWith("api/") &&
+            !/^(\[|api|releases|changelog)/.test(file) &&
             !unlisted.includes(file),
         )
         .map((file) => `/${file.replace(".astro", "")}`),
@@ -159,7 +165,12 @@ describe("discovery files", () => {
     ].map((id) => (id === "/api" ? id : `/api/${id}`));
     const written = CONTENT.map(({ path, lang }) => localPath(path, lang));
     expect(PAGES.map(({ path }) => path).sort()).toEqual(
-      [...built, ...written, ...reference].sort(),
+      [
+        ...built,
+        ...written,
+        ...reference,
+        ...RELEASE_PAGES.map(({ path }) => path),
+      ].sort(),
     );
     for (const { path } of PAGES) {
       expect(llms()).toContain(`(${SITE}${markdownPath(path)})`);
@@ -208,7 +219,7 @@ describe("structured data", () => {
 describe("translated pages", () => {
   const translated = PAGES.filter(({ lang }) => lang !== "en");
 
-  it("covers the four languages, and links every version to the others", () => {
+  it("links every version of a page to the others", () => {
     // A page is in every language, or in English only until it's approved.
     for (const { versions } of PAGES)
       expect([["en"], LANGS]).toContainEqual(

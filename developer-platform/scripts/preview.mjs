@@ -47,7 +47,8 @@ async function docs(path, response) {
       // Not a file, so the next one is tried.
     }
   }
-  response.writeHead(404).end("Not found");
+  response.setHeader("Content-Type", TYPES[".html"]);
+  response.writeHead(404).end(await readFile(join(dist, "404.html")));
 }
 
 createServer((incoming, response) => {

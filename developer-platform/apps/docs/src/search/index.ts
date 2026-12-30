@@ -1,0 +1,100 @@
+// The search entries, made from the page list when the site builds. A page in
+// content/pages.ts is found without any more work.
+
+import { ROUTES } from "@repo/shared/content/links";
+import type { Lang } from "@repo/shared/content/locales";
+import type { Page } from "@repo/shared/content/page";
+import { longDate } from "@repo/shared/content/translate";
+import { PAGES } from "../content/pages";
+import { CHANGES } from "../releases/changes";
+import { POSTS, postPath } from "../releases/posts";
+import { type Entry, type Group, wordsOf } from "./match";
+
+const groupOf = ({ path, type }: Page): Group => {
+  if (type === "release") return "Releases";
+  if (type === "model") return "Models";
+  return /^(\/[a-z-]{2,5})?\/api(\/|$)/.test(path) ? "API reference" : "Guides";
+};
+
+const unique = (words: readonly string[]) => [...new Set(words)].join(" ");
+/** Markdown without its first block, links' addresses and marks. */
+const plain = (markdown: string) =>
+  markdown
+    .replace(/^---[\s\S]*?\n---/, "")
+    .replace(/\]\([^)]*\)/g, "]")
+    .replace(/https?:\/\/\S+/g, "");
+/** A reference page repeats its request in every language, and its example
+ * responses. Its fields say what it's about, so search reads only those. */
+const textOf = ({ markdown, type }: Page) =>
+  type === "reference"
+    ? markdown
+        .replace(/\n### \d{3} response[\s\S]*?(?=\n## )/, "")
+        .replace(/\n## Samples\n[\s\S]*/, "")
+    : markdown;
+const headingsOf = (markdown: string) =>
+  [...plain(markdown).matchAll(/^#{2,3} (.+)$/gm)].map(([, text]) => text);
+
+/** Failure codes are the first thing in a table row or a heading, such as
+ * `INTERNAL.BAD_OUTPUT`. */
+const CODE_ROW =
+  /^\|\s*`([A-Z][A-Z_]+(?:\.[A-Z0-9_]+)+)`\s*\|\s*([^|]+?)\s*\|/gm;
+const codesOf = ({ markdown, path }: Page): Entry[] =>
+  [...plain(markdown).matchAll(CODE_ROW)].map(([, code, text]) => ({
+    path,
+    title: code,
+    text: text.replace(/[`*[\]]/g, ""),
+    group: "Failure code",
+    names: "",
+    words: "",
+  }));
+
+const dates = new Map(
+  POSTS.map(({ slug, date }) => [postPath(slug), longDate(date, "en")]),
+);
+
+/** The pages in one language. One that isn't translated is there in English. */
+export function entriesFor(lang: Lang): Entry[] {
+  const pages = PAGES.filter(
+    (page) =>
+      page.lang === lang ||
+      (page.lang === "en" &&
+        !page.versions.some((version) => version.lang === lang)),
+  );
+  const changes = CHANGES.filter(({ post }) => !post).map(
+    ({ date, title, text, model }): Entry => ({
+      path: `${ROUTES.changelog}#${date}`,
+      title,
+      text: longDate(date, "en"),
+      group: "Releases",
+      names: model ?? "",
+      words: unique(wordsOf(text)),
+    }),
+  );
+  // A code can be on several pages. The first one keeps it.
+  const codes = new Map<string, Entry>();
+  for (const code of pages.flatMap(codesOf))
+    if (!codes.has(code.title)) codes.set(code.title, code);
+  return [
+    ...pages.map((page): Entry => {
+      const { path, title, description, summary } = page;
+      const markdown = textOf(page);
+      const isLog = path === ROUTES.changelog;
+      return {
+        path,
+        title,
+        text: dates.get(path) ?? (lang === "en" ? summary : description),
+        group: groupOf(page),
+        // Each change has an entry of its own.
+        names: isLog
+          ? ""
+          : unique([
+              ...wordsOf(path.split("/").at(-1) ?? ""),
+              ...headingsOf(markdown).flatMap(wordsOf),
+            ]),
+        words: isLog ? "" : unique(wordsOf(plain(markdown))),
+      };
+    }),
+    ...codes.values(),
+    ...changes,
+  ];
+}

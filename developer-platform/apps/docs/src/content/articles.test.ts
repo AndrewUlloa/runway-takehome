@@ -4,9 +4,9 @@ import { linksIn, samplesIn } from "./blocks";
 import { CONTENT, findContent } from "./content";
 import { resolve } from "./pages";
 
-/** Sections that other people are still writing. A link to one shows as plain
- * text until its page exists. */
-const PENDING = /^\/(api|releases|changelog)(\/|$|#)/;
+/** Sections that are still being written. A link to one shows as plain text until
+ * its page exists. */
+const PENDING = /^\/(api|changelog|models|releases)(\/|$|#)/;
 const planned = new Set(flatNav().map(({ path }) => path));
 
 const english = CONTENT.filter(({ lang }) => lang === "en");

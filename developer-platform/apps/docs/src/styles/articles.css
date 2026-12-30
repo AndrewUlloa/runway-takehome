@@ -38,6 +38,11 @@
   font-size: var(--text-primary);
 }
 
+/* A failure code is one long word. */
+.article section > :is(h2, h3) {
+  overflow-wrap: anywhere;
+}
+
 .article section > h3 {
   margin: var(--space-12) 0 0;
   font-size: var(--text-heading-5);
@@ -45,7 +50,7 @@
   scroll-margin-block-start: calc(var(--header) + var(--space-24));
 }
 
-.article section:first-of-type {
+.article section:first-of-type:not(.code-panel) {
   margin-block-start: var(--space-section-gap);
 }
 
@@ -125,18 +130,19 @@
 
 /* Tables */
 
-.table {
+.data-table {
   overflow-x: auto;
   font-size: var(--text-primary);
   line-height: var(--text-primary--line-height);
 }
 
-.table table {
+/* Tailwind has a .table of its own, so this has another name. */
+.data-table table {
   width: 100%;
   border-collapse: collapse;
 }
 
-.table :is(td, th) {
+.data-table :is(td, th) {
   padding: var(--space-12) var(--space-20) var(--space-12) 0;
   border-block-end: 1px solid var(--color-border-default);
   font-weight: inherit;
@@ -144,20 +150,21 @@
   vertical-align: top;
 }
 
-.table :is(td, th):last-child {
+.data-table :is(td, th):last-child {
   padding-inline-end: 0;
 }
 
-.table thead th {
+.data-table thead th {
   color: var(--color-text-tertiary);
   white-space: nowrap;
 }
 
-.table tbody th {
+.data-table tbody th {
+  min-width: 88px;
   color: var(--color-text-primary);
 }
 
-.article .table code {
+.article .data-table code {
   overflow-wrap: normal;
 }
 
@@ -307,6 +314,11 @@
 }
 
 @media (width < 768px) {
+  /* Words keep a readable column, and the table scrolls. */
+  .data-table td:last-child:not(:nth-child(n + 5)) {
+    min-width: 160px;
+  }
+
   .states {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--space-20);
