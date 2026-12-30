@@ -6,7 +6,7 @@ import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useOnline } from "../../playground/hooks";
 import { Facts } from "../Facts";
 import { Meter } from "../Meter";
-import { Notice } from "../Notice";
+import { Notice, NoticeActions } from "../Notice";
 import { Offline } from "../Offline";
 import { Failure, useSave } from "../settings/use-save";
 import {
@@ -96,13 +96,13 @@ export function Pilot({ example }: { example: PilotExample }) {
     return (
       <Notice
         action={
-          <div className="notice-actions">
+          <NoticeActions>
             {goBack(t("Use purchased credits"), "ghost")}
             {talk(
               ended ? t("Talk to Priya") : t("Ask Priya for more"),
               "secondary",
             )}
-          </div>
+          </NoticeActions>
         }
         quiet
         title={

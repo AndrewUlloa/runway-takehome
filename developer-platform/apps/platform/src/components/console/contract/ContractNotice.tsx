@@ -17,7 +17,7 @@ import {
 } from "@repo/shared/sim/contract";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import type { ReactNode, Ref } from "react";
-import { Notice } from "../Notice";
+import { Notice, NoticeActions } from "../Notice";
 import type { Changes, ContractStep } from "./ContractDialog";
 
 /** The one message that matters most on this day. */
@@ -74,9 +74,7 @@ export function ContractNotice({
     ...actions: ReactNode[]
   ) => (
     <Notice
-      action={
-        actions.some(Boolean) && <div className="notice-actions">{actions}</div>
-      }
+      action={actions.some(Boolean) && <NoticeActions>{actions}</NoticeActions>}
       key={title}
       ref={ref}
       title={title}

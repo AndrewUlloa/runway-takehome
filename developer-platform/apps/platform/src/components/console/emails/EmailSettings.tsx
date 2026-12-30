@@ -19,7 +19,7 @@ import { useEffect, useRef, useState } from "react";
 import { useOnline } from "../../playground/hooks";
 import { ExampleChooser } from "../ExampleChooser";
 import { Loading } from "../Message";
-import { Notice } from "../Notice";
+import { Notice, NoticeActions } from "../Notice";
 import { Offline } from "../Offline";
 import { useWholeAccount } from "../use-account";
 import { setQuery, useQuery } from "../use-query";
@@ -367,7 +367,7 @@ function Settings({
       {bouncing !== "no" && (
         <Notice
           action={
-            <div className="notice-actions">
+            <NoticeActions>
               <Button
                 blocked={!online}
                 onClick={() => {
@@ -387,7 +387,7 @@ function Settings({
               >
                 {t("Change email")}
               </Button>
-            </div>
+            </NoticeActions>
           }
           quiet
           ref={message}

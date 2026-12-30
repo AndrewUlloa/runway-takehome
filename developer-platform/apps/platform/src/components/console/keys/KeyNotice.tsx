@@ -13,7 +13,7 @@ import type { Ref } from "react";
 import type { Update } from "../billing/words";
 import type { CapNews } from "../limits/CapDialog";
 import { NEAR } from "../limits/words";
-import { Notice } from "../Notice";
+import { Notice, NoticeActions } from "../Notice";
 import { Leaked } from "./Leaked";
 import { MayBeLeaked } from "./MayBeLeaked";
 import { Unanswered } from "./Unanswered";
@@ -314,10 +314,10 @@ export function KeyNotice({
         </Notice>
       );
     const actions = onRotate && (
-      <div className="notice-actions">
+      <NoticeActions>
         {button(t("Change expiry"), onExpiry, "ghost")}
         {button(t("Rotate key"), onRotate)}
-      </div>
+      </NoticeActions>
     );
     if (days <= 1)
       return (
