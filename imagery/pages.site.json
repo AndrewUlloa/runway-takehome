@@ -2193,5 +2193,16 @@
       "fr": "Journal des modifications",
       "pt-br": "Registro de alterações"
     }
+  },
+  {
+    "slug": "blog/rebuilding-the-docs",
+    "type": "release",
+    "group": "releases",
+    "kind": {
+      "en": "Blog"
+    },
+    "title": {
+      "en": "Rebuilding the Runway Dev docs"
+    }
   }
 ]

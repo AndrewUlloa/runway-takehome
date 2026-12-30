@@ -98,7 +98,7 @@ A page without a translated title uses the English image.
 
 ### The demo site
 
-`imagery/pages.site.json` lists the 182 docs images of the demo site, with each page's own title in five languages. To draw the four translations:
+`imagery/pages.site.json` lists the 182 docs images of the demo site, with each page's own title in five languages. It also has the blog post, in English only. A new blog post needs its own entry there, with the label "Blog", and the site won't build until its image exists. To draw the four translations:
 
 ```sh
 node imagery/render.mjs out --pages pages.site.json --langs ja,ko,fr,pt-br --small
