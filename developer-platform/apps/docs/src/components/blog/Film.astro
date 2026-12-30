@@ -19,8 +19,9 @@ const button = buttonVariants({ variant: "secondary" });
 
 <figure class="post-figure post-film">
   <div class="post-screen" role="img" aria-label={alt}>
+    {/* The still is a background, because a poster loads for the hidden theme too. */}
     {themes.map(({ theme, shown }) => (
-      <video class={shown} src={`/blog/${name}-${theme}.mp4`} poster={`/blog/${name}-${theme}.jpg`} width="1920" height="1080" preload="none" loop muted playsinline></video>
+      <video class={shown} src={`/blog/${name}-${theme}.mp4`} style={`background-image:url("/blog/${name}-${theme}.jpg")`} width="1920" height="1080" preload="none" loop muted playsinline></video>
     ))}
   </div>
   <div class="post-film-bar">
