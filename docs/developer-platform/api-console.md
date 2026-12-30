@@ -295,9 +295,11 @@ If someone needs an admin to pay, they can ask from the same dialog (R3).
 
 Autobilling adds a chosen amount when the balance drops below a chosen number. It has its own limit for each calendar month, before tax. At that limit it stops until the 1st, and the page says how long the credits last.
 
-Turning it on needs its own action. On every screen that turns it on or restarts it, the amount, threshold, monthly limit and how to stop it are visible with the button. On a phone they sit in the fixed footer, right above it.
+Turning it on needs its own action. On every screen that turns it on, changes it or restarts it, the amount, threshold, monthly limit and how to stop it are visible with the button. On a phone they sit in the fixed footer, right above it.
 
-States: set up, pay with, less than asked, amount too small, on, change, turn off, off, monthly limit reached, loading, didn't load, and offline.
+If a new threshold is above the balance, saving charges the card, so the form shows the total and the button says Save and pay.
+
+States: set up, pay with, less than asked, amount too small, on, change, change and pay, turn off, off, monthly limit reached, loading, didn't load, and offline.
 
 ### BIL-3 and BIL-4. Payment fails, and credits run out
 
