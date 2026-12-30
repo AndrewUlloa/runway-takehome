@@ -462,23 +462,11 @@
       "fr": "Installer le plugin",
       "pt-br": "Instalar o plugin"
     },
-    "It has two starting points:": {
-      "ja": "始め方は2つあります。",
-      "ko": "시작하는 방법은 두 가지입니다.",
-      "fr": "Il propose deux points de départ :",
-      "pt-br": "Há dois pontos de partida:"
-    },
     "It works until you disable it.": {
       "ja": "無効にするまで使えます。",
       "ko": "비활성화할 때까지 작동합니다.",
       "fr": "Elle fonctionne jusqu’à ce que vous la désactiviez.",
       "pt-br": "Ela funciona até você desativá-la."
-    },
-    "Length": {
-      "ja": "長さ",
-      "ko": "길이",
-      "fr": "Durée",
-      "pt-br": "Duração"
     },
     "Links stop working after 24 to 48 hours. Save the file to your own storage.": {
       "ja": "リンクは24～48時間で使えなくなります。ファイルは自分のストレージに保存してください。",
@@ -527,12 +515,6 @@
       "ko": "Model Routers",
       "fr": "Model Routers",
       "pt-br": "Model Routers"
-    },
-    "Models": {
-      "ja": "モデル",
-      "ko": "모델",
-      "fr": "Modèles",
-      "pt-br": "Modelos"
     },
     "Multi-Shot Video": {
       "ja": "Multi-Shot Video",
@@ -617,12 +599,6 @@
       "ko": "메뉴 열기",
       "fr": "Ouvrir le menu",
       "pt-br": "Abrir menu"
-    },
-    "Open the playground": {
-      "ja": "プレイグラウンドを開く",
-      "ko": "플레이그라운드 열기",
-      "fr": "Ouvrir le playground",
-      "pt-br": "Abrir o playground"
     },
     "Output links expire": {
       "ja": "出力リンクには期限があります",
@@ -1110,12 +1086,6 @@
       "fr": "{page} · Concept Runway Dev",
       "pt-br": "{page} · Conceito Runway Dev"
     },
-    "Table": {
-      "ja": "表",
-      "ko": "표",
-      "fr": "Tableau",
-      "pt-br": "Tabela"
-    },
     "Required": {
       "ja": "必須",
       "ko": "필수",
@@ -1163,6 +1133,84 @@
       "ko": "Windows용 키 명령 복사",
       "fr": "Copier la commande de la clé pour Windows",
       "pt-br": "Copiar comando da chave para Windows"
+    },
+    "Claim credits for the API and the playground.": {
+      "ja": "APIとプレイグラウンドで使えるクレジットを受け取れます。",
+      "ko": "API와 플레이그라운드에서 쓸 크레딧을 받으세요.",
+      "fr": "Récupérez des crédits pour l’API et le playground.",
+      "pt-br": "Receba créditos para a API e o playground."
+    },
+    "A gift for you": {
+      "ja": "あなたへのギフト",
+      "ko": "선물이 도착했습니다",
+      "fr": "Un cadeau pour vous",
+      "pt-br": "Um presente para você"
+    },
+    "A result someone made in the playground.": {
+      "ja": "プレイグラウンドで作成された結果です。",
+      "ko": "누군가 플레이그라운드에서 만든 결과입니다.",
+      "fr": "Un résultat créé par quelqu’un dans le playground.",
+      "pt-br": "Um resultado que alguém criou no playground."
+    },
+    "Shared creation": {
+      "ja": "共有された作品",
+      "ko": "공유된 작품",
+      "fr": "Création partagée",
+      "pt-br": "Criação compartilhada"
+    },
+    "Every result you shared, and who can open it.": {
+      "ja": "共有したすべての結果と、それを開ける人を確認できます。",
+      "ko": "공유한 모든 결과와 열어볼 수 있는 사람을 확인하세요.",
+      "fr": "Tous les résultats que vous avez partagés et qui peut les ouvrir.",
+      "pt-br": "Todos os resultados que você compartilhou e quem pode abri-los."
+    },
+    "Copy a creation from the Runway app into a project.": {
+      "ja": "Runwayアプリの作品をプロジェクトにコピーします。",
+      "ko": "Runway 앱의 작품을 프로젝트로 복사합니다.",
+      "fr": "Copiez une création de l’application Runway dans un projet.",
+      "pt-br": "Copie uma criação do app da Runway para um projeto."
+    },
+    "Write one prompt and choose two to four models. The total price shows before you run. Then keep one result to get its code.": {
+      "ja": "プロンプトを1つ書き、モデルを2～4つ選びます。実行前に合計料金が表示されます。結果を1つ採用すると、そのコードを取得できます。",
+      "ko": "프롬프트를 하나 쓰고 모델을 2~4개 선택하세요. 실행하기 전에 총비용이 표시됩니다. 그런 다음 결과 하나를 선택하면 해당 코드를 받을 수 있습니다.",
+      "fr": "Écrivez un prompt et choisissez de deux à quatre modèles. Le prix total s’affiche avant le lancement. Gardez ensuite un résultat pour obtenir son code.",
+      "pt-br": "Escreva um prompt e escolha de dois a quatro modelos. O preço total aparece antes de executar. Depois, fique com um resultado para obter o código."
+    },
+    "A model that fails costs nothing, and the other results are safe.": {
+      "ja": "モデルが失敗しても料金はかからず、ほかの結果には影響しません。",
+      "ko": "실패한 모델에는 비용이 들지 않으며 다른 결과는 그대로 유지됩니다.",
+      "fr": "Un modèle qui échoue ne coûte rien, et les autres résultats sont conservés.",
+      "pt-br": "Um modelo que falha não custa nada, e os outros resultados ficam a salvo."
+    },
+    "Run one prompt on up to four video models. Runs are simulated.": {
+      "ja": "1つのプロンプトを最大4つの動画モデルで実行できます。実行はシミュレーションです。",
+      "ko": "프롬프트 하나를 최대 4개의 동영상 모델로 실행하세요. 실행은 시뮬레이션입니다.",
+      "fr": "Lancez un prompt sur quatre modèles vidéo au maximum. Les générations sont simulées.",
+      "pt-br": "Execute um prompt em até quatro modelos de vídeo. As execuções são simuladas."
+    },
+    "Every playground run in your project, with its prompt, settings and code.": {
+      "ja": "プロジェクトのプレイグラウンドでの実行を、プロンプト、設定、コードとともに一覧できます。",
+      "ko": "프로젝트의 모든 플레이그라운드 실행을 프롬프트, 설정, 코드와 함께 볼 수 있습니다.",
+      "fr": "Toutes les exécutions du Playground dans votre projet, avec leur prompt, leurs réglages et leur code.",
+      "pt-br": "Todas as execuções do Playground no seu projeto, com prompt, configurações e código."
+    },
+    "It has four starting points:": {
+      "ja": "始め方は4つあります。",
+      "ko": "시작하는 방법은 네 가지입니다.",
+      "fr": "Il propose quatre points de départ :",
+      "pt-br": "Há quatro pontos de partida:"
+    },
+    "**Change over time** edits a clip with Aleph 2.0, for {count} credits a second.": {
+      "ja": "**時間の経過で変化させる**では、Aleph 2.0でクリップを編集します。1秒あたり{count}クレジットです。",
+      "ko": "**시간에 따라 변화시키기**는 Aleph 2.0으로 클립을 편집합니다. 초당 {count} 크레딧이 듭니다.",
+      "fr": "**Changer au fil du temps** modifie un clip avec Aleph 2.0, pour {count} crédits par seconde.",
+      "pt-br": "**Mudar ao longo do tempo** edita um clipe com o Aleph 2.0, por {count} créditos por segundo."
+    },
+    "**Turn text into a shot** makes a video with Gen-4.5, for {count} credits a second.": {
+      "ja": "**テキストからカットを作る**では、Gen-4.5で動画を生成します。1秒あたり{count}クレジットです。",
+      "ko": "**텍스트로 장면 만들기**는 Gen-4.5로 동영상을 생성합니다. 초당 {count} 크레딧이 듭니다.",
+      "fr": "**Transformer un texte en plan** génère une vidéo avec Gen-4.5, pour {count} crédits par seconde.",
+      "pt-br": "**Transformar texto em tomada** gera um vídeo com o Gen-4.5, por {count} créditos por segundo."
     }
   },
   "controls": {
@@ -1879,6 +1927,94 @@
       "ko": "프로젝트 설정",
       "fr": "Réglages du projet",
       "pt-br": "Configurações do projeto"
+    },
+    "Done": {
+      "ja": "完了",
+      "ko": "완료",
+      "fr": "Terminé",
+      "pt-br": "Concluir"
+    },
+    "Enter a name for this project.": {
+      "ja": "プロジェクトの名前を入力してください。",
+      "ko": "프로젝트 이름을 입력하세요.",
+      "fr": "Saisissez un nom pour ce projet.",
+      "pt-br": "Digite um nome para este projeto."
+    },
+    "Today": {},
+    "All": {
+      "ja": "All",
+      "ko": "All",
+      "fr": "All",
+      "pt-br": "All"
+    },
+    "Failed": {},
+    "Run again": {},
+    "{count} seconds, 720p": {
+      "ja": "{count}秒、720p",
+      "ko": "{count}초, 720p",
+      "fr": "{count} secondes, 720p",
+      "pt-br": "{count} segundos, 720p"
+    },
+    "Create account": {
+      "ja": "アカウントを作成する",
+      "ko": "계정 만들기",
+      "fr": "Créer le compte",
+      "pt-br": "Criar conta"
+    },
+    "Check the box to continue.": {},
+    "Clear search and filter": {},
+    "Check the spelling, or clear the search and filter.": {},
+    "More for: {title}": {},
+    "Sample result, shown as a still. No model ran.": {},
+    "Already have an account?": {},
+    "Use a different email": {},
+    "Table": {
+      "ja": "表",
+      "ko": "표",
+      "fr": "Tableau",
+      "pt-br": "Tabela"
+    },
+    "Sign up": {
+      "ja": "登録",
+      "ko": "가입하기",
+      "fr": "S’inscrire",
+      "pt-br": "Cadastrar-se"
+    },
+    "{count} seconds": {
+      "ja": "{count}秒",
+      "ko": "{count}초",
+      "fr": "{count} secondes",
+      "pt-br": "{count} segundos"
+    },
+    "Read the policy": {
+      "ja": "ポリシーを読む",
+      "ko": "정책 읽기",
+      "fr": "Lire la politique",
+      "pt-br": "Ler a política"
+    },
+    "New project": {
+      "ja": "新しいプロジェクト",
+      "ko": "새 프로젝트",
+      "fr": "Nouveau projet",
+      "pt-br": "Novo projeto"
+    },
+    "Share": {
+      "ja": "共有する",
+      "ko": "공유하기",
+      "fr": "Partager",
+      "pt-br": "Compartilhar"
+    },
+    "Something else": {
+      "ja": "その他",
+      "ko": "기타",
+      "fr": "Autre chose",
+      "pt-br": "Outra coisa"
+    },
+    "Canceled": {
+      "ja": "キャンセル済み",
+      "ko": "취소됨",
+      "fr": "Annulé",
+      "pt-br": "Cancelado"
     }
   },
   "nav": {
@@ -1935,7 +2071,26 @@
       "ko": "텍스트로 장면 만들기",
       "fr": "Transformer un texte en plan",
       "pt-br": "Transformar texto em tomada"
-    }
+    },
+    "Playground": {
+      "ja": "プレイグラウンド",
+      "ko": "플레이그라운드",
+      "fr": "Playground",
+      "pt-br": "Playground"
+    },
+    "Create a still": {
+      "ja": "静止画を作る",
+      "ko": "정지 이미지 만들기",
+      "fr": "Créer une image fixe",
+      "pt-br": "Criar uma imagem"
+    },
+    "Swap an object": {
+      "ja": "物を入れ替える",
+      "ko": "물체 바꾸기",
+      "fr": "Remplacer un objet",
+      "pt-br": "Trocar um objeto"
+    },
+    "All runs": {}
   },
   "sign-up": {
     "A project holds its own API keys, usage and settings.": {
@@ -1950,23 +2105,11 @@
       "fr": "Utilisez les modèles de Runway dans votre propre application.",
       "pt-br": "Use os modelos da Runway no seu próprio app."
     },
-    "Create account": {
-      "ja": "アカウントを作成する",
-      "ko": "계정 만들기",
-      "fr": "Créer le compte",
-      "pt-br": "Criar conta"
-    },
     "Create your account": {
       "ja": "アカウントを作成",
       "ko": "계정 만들기",
       "fr": "Créer votre compte",
       "pt-br": "Criar sua conta"
-    },
-    "Enter a name for this project.": {
-      "ja": "プロジェクトの名前を入力してください。",
-      "ko": "프로젝트 이름을 입력하세요.",
-      "fr": "Saisissez un nom pour ce projet.",
-      "pt-br": "Digite um nome para este projeto."
     },
     "Name your first project": {
       "ja": "最初のプロジェクトに名前を付ける",
@@ -1991,8 +2134,7 @@
       "ko": "첫 실행, 키 생성 또는 구매 전에 API 약관을 확인하게 됩니다. [이용 약관], [사용 정책], [개인정보 처리방침]을 지금 읽어보세요.",
       "fr": "Vous consulterez les conditions de l’API avant votre premier essai, votre première clé ou votre premier achat. Lisez dès maintenant les [Conditions d’utilisation], la [Politique d’utilisation] et la [Politique de confidentialité].",
       "pt-br": "Você vai revisar os termos da API antes da primeira execução, chave ou compra. Leia agora os [Termos de Uso], a [Política de Uso] e a [Política de Privacidade]."
-    },
-    "Already have an account?": {}
+    }
   },
   "billing": {
     "${amount} is more than your limit allows": {
@@ -2368,12 +2510,6 @@
       "ko": "나중에 하기",
       "fr": "Plus tard",
       "pt-br": "Fazer depois"
-    },
-    "Done": {
-      "ja": "完了",
-      "ko": "완료",
-      "fr": "Terminé",
-      "pt-br": "Concluir"
     },
     "Each key works in one environment. You see the full key once, when you create it.": {
       "ja": "キーは1つの環境で使えます。キー全体が表示されるのは、作成時の一度だけです。",
@@ -2757,12 +2893,6 @@
       "fr": "Copier l’ID de la tâche",
       "pt-br": "Copiar ID da tarefa"
     },
-    "Create a still": {
-      "ja": "静止画を作る",
-      "ko": "정지 이미지 만들기",
-      "fr": "Créer une image fixe",
-      "pt-br": "Criar uma imagem"
-    },
     "Creating your image": {
       "ja": "画像を作成しています",
       "ko": "이미지를 만드는 중",
@@ -3057,12 +3187,6 @@
       "fr": "Arrêté après {time}, coût : {credits}",
       "pt-br": "Interrompido após {time}, uso de {credits}"
     },
-    "Swap an object": {
-      "ja": "物を入れ替える",
-      "ko": "물체 바꾸기",
-      "fr": "Remplacer un objet",
-      "pt-br": "Trocar um objeto"
-    },
     "The run keeps going on Runway. The result shows here when you reconnect.": {
       "ja": "実行はRunwayで続いています。接続が戻ると、結果がここに表示されます。",
       "ko": "실행은 Runway에서 계속됩니다. 다시 연결하면 결과가 여기에 표시됩니다.",
@@ -3212,7 +3336,246 @@
       "ko": "이 프로젝트의 월간 한도에 남은 크레딧이 부족합니다.",
       "fr": "Le plafond mensuel de ce projet ne laisse pas assez de crédits.",
       "pt-br": "O limite mensal deste projeto não deixa créditos suficientes."
-    }
+    },
+    "Open the playground": {
+      "ja": "プレイグラウンドを開く",
+      "ko": "플레이그라운드 열기",
+      "fr": "Ouvrir le playground",
+      "pt-br": "Abrir o playground"
+    },
+    "Length": {
+      "ja": "長さ",
+      "ko": "길이",
+      "fr": "Durée",
+      "pt-br": "Duração"
+    },
+    "We couldn't finish this result. You weren't charged.": {
+      "ja": "結果を完成できませんでした。請求は発生していません。",
+      "ko": "결과를 완성하지 못했습니다. 청구되지 않았습니다.",
+      "fr": "Nous n’avons pas pu terminer ce résultat. Vous n’avez pas été débité.",
+      "pt-br": "Não conseguimos concluir este resultado. Nada foi cobrado."
+    },
+    "{credits} left after this run, until {date}": {
+      "ja": "この実行のあとの残り：{credits}（{date}まで）",
+      "ko": "이번 실행 후 남는 크레딧: {credits}, {date}까지",
+      "fr": "{credits} après cette génération, jusqu’au {date}",
+      "pt-br": "Depois desta execução: {credits}, até {date}"
+    },
+    "{credits} left, until {date}": {
+      "ja": "残り{credits}（{date}まで）",
+      "ko": "남은 크레딧: {credits}, {date}까지",
+      "fr": "Il vous reste {credits}, jusqu’au {date}",
+      "pt-br": "Saldo: {credits}, até {date}"
+    },
+    "You have {trial} left. The smallest purchase is {amount}.": {
+      "ja": "残りは{trial}です。最低購入額は{amount}です。",
+      "ko": "남은 크레딧: {trial}. 최소 구매 금액은 {amount}입니다.",
+      "fr": "Il vous reste {trial}. L’achat minimum est de {amount}.",
+      "pt-br": "Você ainda tem {trial}. A compra mínima é de {amount}."
+    },
+    "This run needs {credits} ({price})": {
+      "ja": "この実行には{credits}（{price}）が必要です",
+      "ko": "이번 실행에는 {credits}({price})이 필요합니다",
+      "fr": "Cette génération demande {credits} ({price})",
+      "pt-br": "Esta execução precisa de {credits} ({price})"
+    },
+    "API result link": {
+      "ja": "API結果のリンク",
+      "ko": "API 결과 링크",
+      "fr": "Lien du résultat de l’API",
+      "pt-br": "Link do resultado da API"
+    },
+    "24 to 48 hours": {
+      "ja": "24～48時間",
+      "ko": "24~48시간",
+      "fr": "24 à 48 heures",
+      "pt-br": "24 a 48 horas"
+    },
+    "You need an API key. API calls can't use free credits.": {
+      "ja": "APIキーが必要です。APIの呼び出しに無料クレジットは使えません。",
+      "ko": "API 키가 필요합니다. API 호출에는 무료 크레딧을 사용할 수 없습니다.",
+      "fr": "Il vous faut une clé API. Les appels à l’API ne peuvent pas utiliser les crédits gratuits.",
+      "pt-br": "Você precisa de uma chave de API. As chamadas à API não podem usar créditos grátis."
+    },
+    "You need an API key. API calls can't use trial credits.": {
+      "ja": "APIキーが必要です。APIの呼び出しにお試しクレジットは使えません。",
+      "ko": "API 키가 필요합니다. API 호출에는 체험 크레딧을 사용할 수 없습니다.",
+      "fr": "Il vous faut une clé API. Les appels à l’API ne peuvent pas utiliser les crédits d’essai.",
+      "pt-br": "Você precisa de uma chave de API. As chamadas à API não podem usar créditos de teste."
+    },
+    "Open: {title}": {
+      "ja": "開く：{title}",
+      "ko": "열기: {title}",
+      "fr": "Ouvrir : {title}",
+      "pt-br": "Abrir: {title}"
+    },
+    "Open": {
+      "ja": "開く",
+      "ko": "열기",
+      "fr": "Ouvrir",
+      "pt-br": "Abrir"
+    },
+    "Bring in from Runway": {
+      "ja": "Runwayから取り込む",
+      "ko": "Runway에서 가져오기",
+      "fr": "Importer depuis Runway",
+      "pt-br": "Trazer da Runway"
+    },
+    "Create image": {
+      "ja": "画像を作成",
+      "ko": "이미지 만들기",
+      "fr": "Créer une image",
+      "pt-br": "Criar imagem"
+    },
+    "{count} credits an image": {
+      "ja": "画像1枚あたり{count}クレジット",
+      "ko": "이미지당 {count} 크레딧",
+      "fr": "{count} crédits par image",
+      "pt-br": "{count} créditos por imagem"
+    },
+    "Edit video": {
+      "ja": "動画を編集",
+      "ko": "동영상 편집",
+      "fr": "Modifier une vidéo",
+      "pt-br": "Editar vídeo"
+    },
+    "Create video": {
+      "ja": "動画を作成",
+      "ko": "동영상 만들기",
+      "fr": "Créer une vidéo",
+      "pt-br": "Criar vídeo"
+    },
+    "{count} credits a second": {
+      "ja": "1秒あたり{count}クレジット",
+      "ko": "초당 {count} 크레딧",
+      "fr": "{count} crédits par seconde",
+      "pt-br": "{count} créditos por segundo"
+    },
+    "Sample clip, {count} seconds": {
+      "ja": "サンプルのクリップ、{count}秒",
+      "ko": "샘플 클립, {count}초",
+      "fr": "Clip d’exemple, {count} secondes",
+      "pt-br": "Clipe de exemplo, {count} segundos"
+    },
+    "Reuse a number to get similar results.": {
+      "ja": "同じ数値を使うと、似た結果になります。",
+      "ko": "같은 숫자를 사용하면 비슷한 결과를 얻습니다.",
+      "fr": "Réutilisez un nombre pour obtenir des résultats similaires.",
+      "pt-br": "Reutilize um número para ter resultados parecidos."
+    },
+    "Finished in {time}": {
+      "ja": "{time}で完了",
+      "ko": "{time} 만에 완료",
+      "fr": "Terminé en {time}",
+      "pt-br": "Pronto em {time}"
+    },
+    "Stopped after {time}": {
+      "ja": "{time}で停止",
+      "ko": "{time} 후 중지",
+      "fr": "Arrêté après {time}",
+      "pt-br": "Interrompido após {time}"
+    },
+    "It appears to break the Usage Policy. It used {credits}. Retrying the same request won't help.": {
+      "ja": "利用ポリシーに違反している可能性があります。{credits}を使いました。同じリクエストを再試行しても結果は変わりません。",
+      "ko": "사용 정책을 위반한 것으로 보입니다. {credits}이 사용되었습니다. 같은 요청을 다시 시도해도 소용없습니다.",
+      "fr": "Elle semble enfreindre la Politique d’utilisation. Elle a utilisé {credits}. Renvoyer la même requête ne changera rien.",
+      "pt-br": "Ela parece violar a Política de Uso. Uso: {credits}. Repetir a mesma requisição não vai ajudar."
+    },
+    "We couldn't finish this result": {
+      "ja": "結果を完成できませんでした",
+      "ko": "결과를 완성하지 못했습니다",
+      "fr": "Nous n’avons pas pu terminer ce résultat",
+      "pt-br": "Não conseguimos concluir este resultado"
+    },
+    "Your {credits} are back.": {
+      "ja": "{credits}は手元に戻りました。",
+      "ko": "{credits}을 돌려드렸습니다.",
+      "fr": "Vos {credits} vous ont été rendus.",
+      "pt-br": "Seus {credits} foram devolvidos."
+    },
+    "Creating your video": {
+      "ja": "動画を作成しています",
+      "ko": "동영상을 만드는 중",
+      "fr": "Création de votre vidéo",
+      "pt-br": "Criando seu vídeo"
+    },
+    "Try next": {
+      "ja": "次に試す",
+      "ko": "다음으로 해보기",
+      "fr": "À essayer ensuite",
+      "pt-br": "Teste a seguir"
+    },
+    "Aleph 2.0 on a sample clip": {
+      "ja": "サンプルのクリップをAleph 2.0で編集",
+      "ko": "샘플 클립에 Aleph 2.0 사용",
+      "fr": "Aleph 2.0 sur un clip d’exemple",
+      "pt-br": "Aleph 2.0 em um clipe de exemplo"
+    },
+    "{credits} used": {
+      "ja": "{credits}を使用",
+      "ko": "{credits} 사용",
+      "fr": "Coût : {credits}",
+      "pt-br": "Uso de {credits}"
+    },
+    "Hay bales, take 4": {
+      "ja": "干し草の束、テイク4",
+      "ko": "건초 더미, 테이크 4",
+      "fr": "Bottes de foin, prise 4",
+      "pt-br": "Fardos de feno, tomada 4"
+    },
+    "Aquarium, take 2": {
+      "ja": "水槽、テイク2",
+      "ko": "수족관, 테이크 2",
+      "fr": "Aquarium, prise 2",
+      "pt-br": "Aquário, tomada 2"
+    },
+    "Overgrown lot": {
+      "ja": "草木に覆われた空き地",
+      "ko": "풀이 우거진 공터",
+      "fr": "Terrain envahi par la végétation",
+      "pt-br": "Terreno tomado pelo mato"
+    },
+    "The result wasn't allowed. You weren't charged.": {},
+    "You have {trial}, until {date}. The smallest purchase is {amount}.": {},
+    "You can leave this page while it runs.": {},
+    "You've reached the daily limit for {model}": {},
+    "Your organization made as many generations with {model} in the last 24 hours as Tier {tier} allows. Trial and free credits count too. Other models still work, and your draft is saved.": {},
+    "Choose another model": {},
+    "Next run": {},
+    "Today at {time}": {},
+    "{project} reached its monthly cap": {},
+    "This project can spend {amount} a month, and it has. The cap resets on {date}. An owner, admin or billing admin can raise it sooner.": {},
+    "Create an account to run this": {},
+    "Your prompt and settings are saved. New accounts get {count} promotional trial credits for {days} days, with no card needed.": {},
+    "Before your first run, we'll ask you to agree to the [Terms of Use] and [Usage Policy]. The [Privacy Policy] explains how we use your details.": {},
+    "At least 12 characters.": {},
+    "Returned": {},
+    "Replace the input video": {},
+    "Replace": {},
+    "Isn't released": {},
+    "Reaches the model's daily limit": {},
+    "Reaches the project's monthly cap": {},
+    "Blocked": {},
+    "Not released": {},
+    "Your organization can run 1 video at a time. This one starts when the current run finishes. Waiting is free.": {},
+    "The result wasn't allowed": {},
+    "Runway checked the finished result and didn't release it. Your {credits} are back. A different prompt may work.": {},
+    "Your {credits} are back. Try an input without a logo, watermark or text.": {},
+    "Your prompt is saved": {},
+    "{credits} reserved": {},
+    "Swap the truck": {},
+    "Overgrow the truck": {},
+    "Aquarium still": {},
+    "{model}, edit video": {},
+    "{credits} for {count} seconds": {},
+    "Create a still from a description": {},
+    "Swap one object for another": {},
+    "Change what time has done": {},
+    "Start from an example that already works": {},
+    "Open any example to see its inputs, price and code. You need an account only to run it.": {},
+    "Blank draft": {},
+    "{model}, video": {},
+    "New draft": {}
   },
   "ask": {
     "Ask AI": {
@@ -3493,7 +3856,6 @@
     "Credits by day, {dates}.": {},
     "{credits} in total.": {},
     "The busiest day was {day}, with {credits}.": {},
-    "New project": {},
     "No projects match “{query}”. Check the spelling, or create it.": {},
     "Projects": {},
     "Search projects": {},
@@ -3588,7 +3950,6 @@
     "Type {format}, or pick days below.": {},
     "{from} to {to}": {},
     "Credits, {from} to {to}": {},
-    "Today": {},
     "Credits today": {},
     "today": {},
     "Last 7 days": {},
@@ -3620,7 +3981,6 @@
     "Nothing was charged that fits these filters.": {},
     "Choose other dates or another key.": {},
     "Chart": {},
-    "Table": {},
     "View chart": {},
     "View as table": {},
     "Compare with all models": {},
@@ -3632,7 +3992,6 @@
     "Credits, {dates}": {},
     "Type": {},
     "Cost": {},
-    "Share": {},
     "Change": {},
     "Column": {},
     "Credits by day, {dates}": {},
@@ -3675,7 +4034,6 @@
     "We keep them for 30 days.": {},
     "The cost, status and timing stay in your history.": {},
     "Edit in playground": {},
-    "Read the policy": {},
     "The prompt appears to break the Usage Policy.": {},
     "It used {credits}.": {},
     "Sending the same prompt again won't help.": {},
@@ -3687,7 +4045,6 @@
     "This request didn't start and cost nothing.": {},
     "You have credits again, so you can send it now.": {},
     "Add credits, then send it again.": {},
-    "Run again": {},
     "Read about this error": {},
     "We couldn't make this image": {},
     "We couldn't make this video": {},
@@ -3705,7 +4062,6 @@
     "This request worked": {},
     "It used {credits} and took {time}.": {},
     "{count} second": {},
-    "{count} seconds": {},
     "Loading requests": {},
     "No requests yet": {},
     "Requests show up here right away, with their status, cost and anything that went wrong.": {},
@@ -3733,9 +4089,7 @@
     "Show {count} new request": {},
     "Show {count} new requests": {},
     "Succeeded": {},
-    "Failed": {},
     "Refused": {},
-    "Canceled": {},
     "Tier {tier} can run {count} {model} task at once.": {},
     "Tier {tier} can run {count} {model} tasks at once.": {},
     "Think this is a mistake? [Contact support].": {},
@@ -3754,7 +4108,6 @@
     "Enter your email and we'll send you a link to choose a new one.": {},
     "Send reset link": {},
     "If {email} has an account, you'll get a link to choose a new password. It works for 1 hour.": {},
-    "Use a different email": {},
     "No email was sent, because this is a demo.": {},
     "Open the sample link": {},
     "Choose a new password": {},
@@ -3771,7 +4124,6 @@
     "Forgot your password?": {},
     "Logging in…": {},
     "New to Runway Dev?": {},
-    "Sign up": {},
     "When": {},
     "{day}, {time}": {},
     "Device": {},
@@ -3797,7 +4149,6 @@
     "Billing and credits": {},
     "Limits": {},
     "Logging in": {},
-    "Something else": {},
     "Choose a topic so it reaches the right team.": {},
     "Sent today at {time}": {},
     "We got your message": {},
@@ -3966,5 +4317,995 @@
     "{name} was removed": {},
     "{count} keys still work, and 1 was used today.": {},
     "{count} keys still work, and {used} were used today.": {}
+  },
+  "compare": {
+    "Models": {
+      "ja": "モデル",
+      "ko": "모델",
+      "fr": "Modèles",
+      "pt-br": "Modelos"
+    },
+    "Add a model": {
+      "ja": "モデルを追加",
+      "ko": "모델 추가",
+      "fr": "Ajouter un modèle",
+      "pt-br": "Adicionar um modelo"
+    },
+    "You can close this page. The runs keep going.": {
+      "ja": "このページを閉じても、実行は続きます。",
+      "ko": "이 페이지를 닫아도 실행은 계속됩니다.",
+      "fr": "Vous pouvez fermer cette page. Les générations continuent.",
+      "pt-br": "Você pode fechar esta página. As execuções continuam."
+    },
+    "New accounts get {count} trial credits. This needs more.": {
+      "ja": "新しいアカウントにはお試しクレジットが{count}付きます。この実行にはそれ以上必要です。",
+      "ko": "새 계정에는 체험 크레딧 {count}이 제공됩니다. 이번 실행에는 더 필요합니다.",
+      "fr": "Les nouveaux comptes reçoivent {count} crédits d’essai. Il en faut davantage ici.",
+      "pt-br": "Contas novas recebem {count} créditos de teste. Aqui é preciso mais."
+    },
+    "Cancel all": {
+      "ja": "すべてキャンセル",
+      "ko": "모두 취소",
+      "fr": "Tout annuler",
+      "pt-br": "Cancelar todas"
+    },
+    "Run all {count} again": {
+      "ja": "{count}件すべてをもう一度実行",
+      "ko": "{count}개 모두 다시 실행",
+      "fr": "Relancer les {count}",
+      "pt-br": "Executar os {count} de novo"
+    },
+    "Run all {count}": {
+      "ja": "{count}件すべてを実行",
+      "ko": "{count}개 모두 실행",
+      "fr": "Lancer les {count}",
+      "pt-br": "Executar os {count}"
+    },
+    "Sample results. Yours will look different.": {
+      "ja": "結果の例です。実際の結果とは異なります。",
+      "ko": "결과 예시입니다. 실제 결과는 다르게 보입니다.",
+      "fr": "Exemples de résultats. Les vôtres seront différents.",
+      "pt-br": "Exemplos de resultados. Os seus serão diferentes."
+    },
+    "You're offline. The runs keep going.": {
+      "ja": "オフラインです。実行は続いています。",
+      "ko": "오프라인 상태입니다. 실행은 계속됩니다.",
+      "fr": "Vous êtes hors ligne. Les générations continuent.",
+      "pt-br": "Você está offline. As execuções continuam."
+    },
+    "{count} of {total} finished": {
+      "ja": "{total}件中{count}件が完了",
+      "ko": "{total}개 중 {count}개 완료",
+      "fr": "Terminées : {count} sur {total}",
+      "pt-br": "Concluídas: {count} de {total}"
+    },
+    "Compare models": {
+      "ja": "モデルを比較",
+      "ko": "모델 비교",
+      "fr": "Comparer des modèles",
+      "pt-br": "Comparar modelos"
+    },
+    "{count} of {total}": {
+      "ja": "{count}／{total}",
+      "ko": "{count}/{total}",
+      "fr": "{count} sur {total}",
+      "pt-br": "{count} de {total}"
+    },
+    "Remove {model}": {
+      "ja": "{model}を外す",
+      "ko": "제거: {model}",
+      "fr": "Retirer {model}",
+      "pt-br": "Remover {model}"
+    },
+    "All finish": {
+      "ja": "すべて完了する",
+      "ko": "모두 완료됨",
+      "fr": "Toutes se terminent",
+      "pt-br": "Todas terminam"
+    },
+    "One model fails": {
+      "ja": "1つのモデルが失敗する",
+      "ko": "모델 하나가 실패",
+      "fr": "Un modèle échoue",
+      "pt-br": "Um modelo falha"
+    },
+    "{credits} for all {count} ({price})": {
+      "ja": "{count}件の合計{credits}（{price}）",
+      "ko": "{count}개 합계 {credits}({price})",
+      "fr": "{credits} pour les {count} ({price})",
+      "pt-br": "{credits} pelos {count} ({price})"
+    },
+    "Results": {
+      "ja": "結果",
+      "ko": "결과",
+      "fr": "Résultats",
+      "pt-br": "Resultados"
+    },
+    "Sample results. No model ran.": {
+      "ja": "結果の例です。モデルは実行していません。",
+      "ko": "결과 예시입니다. 모델은 실행되지 않았습니다.",
+      "fr": "Exemples de résultats. Aucun modèle n’a été lancé.",
+      "pt-br": "Exemplos de resultados. Nenhum modelo foi executado."
+    },
+    "Code for {model}": {
+      "ja": "{model}のコード",
+      "ko": "{model} 코드",
+      "fr": "Code pour {model}",
+      "pt-br": "Código para {model}"
+    },
+    "This follows the result you keep.": {
+      "ja": "採用した結果に合わせて変わります。",
+      "ko": "선택한 결과에 따라 바뀝니다.",
+      "fr": "Ce code suit le résultat que vous gardez.",
+      "pt-br": "Este código acompanha o resultado que você escolher."
+    },
+    "{model} didn't respond": {
+      "ja": "{model}が応答しませんでした",
+      "ko": "{model} 응답 없음",
+      "fr": "{model} n’a pas répondu",
+      "pt-br": "{model} não respondeu"
+    },
+    "{model} was canceled": {
+      "ja": "{model}をキャンセルしました",
+      "ko": "{model} 취소됨",
+      "fr": "{model} : génération annulée",
+      "pt-br": "{model}: execução cancelada"
+    },
+    "You weren't charged for it. The other results are safe.": {
+      "ja": "この分の請求は発生していません。ほかの結果には影響しません。",
+      "ko": "이 실행은 청구되지 않았습니다. 다른 결과는 그대로 있습니다.",
+      "fr": "Elle ne vous a pas été débitée. Les autres résultats sont conservés.",
+      "pt-br": "Ela não foi cobrada. Os outros resultados estão a salvo."
+    },
+    "Try again for {credits}": {
+      "ja": "{credits}でもう一度試す",
+      "ko": "{credits}으로 다시 시도",
+      "fr": "Réessayer pour {credits}",
+      "pt-br": "Tentar de novo por {credits}"
+    },
+    "{credits}, finished in {time}": {
+      "ja": "{credits}、{time}で完了",
+      "ko": "{credits}, {time} 만에 완료",
+      "fr": "{credits}, terminé en {time}",
+      "pt-br": "{credits}, pronto em {time}"
+    },
+    "Running, {percent}": {
+      "ja": "実行中、{percent}",
+      "ko": "실행 중, {percent}",
+      "fr": "En cours, {percent}",
+      "pt-br": "Em execução, {percent}"
+    },
+    "{model} progress": {
+      "ja": "{model}の進み具合",
+      "ko": "{model} 진행률",
+      "fr": "Progression de {model}",
+      "pt-br": "Progresso de {model}"
+    },
+    "Kept: {model}": {
+      "ja": "採用済み：{model}",
+      "ko": "선택됨: {model}",
+      "fr": "Gardé : {model}",
+      "pt-br": "Escolhido: {model}"
+    },
+    "Keep this one: {model}": {
+      "ja": "これを採用：{model}",
+      "ko": "이 결과 선택: {model}",
+      "fr": "Garder celui-ci : {model}",
+      "pt-br": "Ficar com este: {model}"
+    },
+    "Kept": {
+      "ja": "採用済み",
+      "ko": "선택됨",
+      "fr": "Gardé",
+      "pt-br": "Escolhido"
+    },
+    "Keep this one": {
+      "ja": "これを採用",
+      "ko": "이 결과 선택",
+      "fr": "Garder celui-ci",
+      "pt-br": "Ficar com este"
+    },
+    "one": {
+      "ja": "one",
+      "ko": "one",
+      "fr": "one",
+      "pt-br": "one"
+    },
+    "You can leave this page while they run.": {},
+    "Sample results, shown as stills. No model ran.": {},
+    "Room for one more": {},
+    "Compare up to {count} models on the same prompt.": {},
+    "This follows the result you keep. Keep another one to change it.": {}
+  },
+  "sharing": {
+    "Link turned on.": {
+      "ja": "リンクをオンにしました。",
+      "ko": "링크를 켰습니다.",
+      "fr": "Lien activé.",
+      "pt-br": "Link ativado."
+    },
+    "Link turned off.": {
+      "ja": "リンクをオフにしました。",
+      "ko": "링크를 껐습니다.",
+      "fr": "Lien désactivé.",
+      "pt-br": "Link desativado."
+    },
+    "All links turned off.": {
+      "ja": "すべてのリンクをオフにしました。",
+      "ko": "모든 링크를 껐습니다.",
+      "fr": "Tous les liens sont désactivés.",
+      "pt-br": "Todos os links foram desativados."
+    },
+    "Your shared links": {
+      "ja": "共有中のリンク",
+      "ko": "공유한 링크",
+      "fr": "Vos liens partagés",
+      "pt-br": "Seus links compartilhados"
+    },
+    "Anyone with a link can see that result. No one needs an account.": {
+      "ja": "リンクを知っている人は誰でもその結果を見られます。アカウントは不要です。",
+      "ko": "링크가 있는 사람은 누구나 해당 결과를 볼 수 있습니다. 계정은 필요 없습니다.",
+      "fr": "Toute personne disposant d’un lien peut voir le résultat correspondant, sans compte.",
+      "pt-br": "Qualquer pessoa com um link pode ver aquele resultado. Ninguém precisa de conta."
+    },
+    "Turn all off": {
+      "ja": "すべてオフにする",
+      "ko": "모두 끄기",
+      "fr": "Tout désactiver",
+      "pt-br": "Desativar todos"
+    },
+    "Nothing shared yet": {
+      "ja": "共有したものはまだありません",
+      "ko": "아직 공유한 항목이 없습니다",
+      "fr": "Rien de partagé pour l’instant",
+      "pt-br": "Nada compartilhado ainda"
+    },
+    "Finish a run, then choose Share on its result.": {
+      "ja": "実行が完了したら、結果の「共有する」を選んでください。",
+      "ko": "실행을 마친 다음 결과에서 ‘공유하기’를 선택하세요.",
+      "fr": "Terminez une génération, puis choisissez Partager sur son résultat.",
+      "pt-br": "Conclua uma execução e escolha Compartilhar no resultado."
+    },
+    "Under review": {
+      "ja": "確認中",
+      "ko": "검토 중",
+      "fr": "En cours d’examen",
+      "pt-br": "Em análise"
+    },
+    "On": {
+      "ja": "オン",
+      "ko": "켜짐",
+      "fr": "Activé",
+      "pt-br": "Ativado"
+    },
+    "Off": {
+      "ja": "オフ",
+      "ko": "꺼짐",
+      "fr": "Désactivé",
+      "pt-br": "Desativado"
+    },
+    "Someone reported this page. It's hidden while we check it.": {
+      "ja": "このページは報告を受けました。確認が終わるまで非表示になります。",
+      "ko": "이 페이지가 신고되었습니다. 확인하는 동안 숨겨집니다.",
+      "fr": "Cette page a été signalée. Elle est masquée pendant que nous la vérifions.",
+      "pt-br": "Alguém denunciou esta página. Ela fica oculta enquanto a verificamos."
+    },
+    "Copy link: {title}": {
+      "ja": "リンクをコピー：{title}",
+      "ko": "링크 복사: {title}",
+      "fr": "Copier le lien : {title}",
+      "pt-br": "Copiar link: {title}"
+    },
+    "Copy link": {
+      "ja": "リンクをコピー",
+      "ko": "링크 복사",
+      "fr": "Copier le lien",
+      "pt-br": "Copiar link"
+    },
+    "Turn off: {title}": {
+      "ja": "オフにする：{title}",
+      "ko": "끄기: {title}",
+      "fr": "Désactiver : {title}",
+      "pt-br": "Desativar: {title}"
+    },
+    "Turn on: {title}": {
+      "ja": "オンにする：{title}",
+      "ko": "켜기: {title}",
+      "fr": "Activer : {title}",
+      "pt-br": "Ativar: {title}"
+    },
+    "Turn off": {
+      "ja": "オフにする",
+      "ko": "끄기",
+      "fr": "Désactiver",
+      "pt-br": "Desativar"
+    },
+    "Turn on": {
+      "ja": "オンにする",
+      "ko": "켜기",
+      "fr": "Activer",
+      "pt-br": "Ativar"
+    },
+    "This page isn't available": {
+      "ja": "このページは表示できません",
+      "ko": "이 페이지를 볼 수 없습니다",
+      "fr": "Cette page n’est pas disponible",
+      "pt-br": "Esta página não está disponível"
+    },
+    "The link may be turned off or removed.": {
+      "ja": "リンクがオフになっているか、削除された可能性があります。",
+      "ko": "링크가 꺼졌거나 삭제되었을 수 있습니다.",
+      "fr": "Le lien a peut-être été désactivé ou supprimé.",
+      "pt-br": "O link pode ter sido desativado ou removido."
+    },
+    "Made with AI": {
+      "ja": "AIで生成",
+      "ko": "AI로 제작",
+      "fr": "Créé avec l’IA",
+      "pt-br": "Feito com IA"
+    },
+    "Cost to run": {
+      "ja": "実行の料金",
+      "ko": "실행 비용",
+      "fr": "Coût de la génération",
+      "pt-br": "Custo da execução"
+    },
+    "Shared by {name}": {
+      "ja": "{name}さんが共有",
+      "ko": "{name} 님이 공유함",
+      "fr": "Partagé par {name}",
+      "pt-br": "Compartilhado por {name}"
+    },
+    "Opens a copy with the same model, settings and prompt.": {
+      "ja": "同じモデル、設定、プロンプトのコピーを開きます。",
+      "ko": "같은 모델, 설정, 프롬프트로 된 사본을 엽니다.",
+      "fr": "Ouvre une copie avec le même modèle, les mêmes réglages et le même prompt.",
+      "pt-br": "Abre uma cópia com o mesmo modelo, as mesmas configurações e o mesmo prompt."
+    },
+    "Opens the model and settings. You add your own prompt.": {
+      "ja": "モデルと設定を開きます。プロンプトは自分で入力します。",
+      "ko": "모델과 설정을 엽니다. 프롬프트는 직접 입력하세요.",
+      "fr": "Ouvre le modèle et les réglages. Vous ajoutez votre propre prompt.",
+      "pt-br": "Abre o modelo e as configurações. Você adiciona seu próprio prompt."
+    },
+    "Try these settings": {
+      "ja": "この設定を試す",
+      "ko": "이 설정 사용해 보기",
+      "fr": "Essayer ces réglages",
+      "pt-br": "Testar estas configurações"
+    },
+    "Report": {
+      "ja": "報告する",
+      "ko": "신고하기",
+      "fr": "Signaler",
+      "pt-br": "Denunciar"
+    },
+    "This video shows my face and I didn't agree to it.": {
+      "ja": "この動画には私の顔が映っていますが、同意していません。",
+      "ko": "이 동영상에 제 얼굴이 나오지만 저는 동의하지 않았습니다.",
+      "fr": "Cette vidéo montre mon visage et je n’ai pas donné mon accord.",
+      "pt-br": "Este vídeo mostra meu rosto e eu não concordei com isso."
+    },
+    "This copies a video that I made and own.": {
+      "ja": "これは、私が制作し権利を持つ動画のコピーです。",
+      "ko": "제가 만들고 소유한 동영상을 복제한 것입니다.",
+      "fr": "Ceci copie une vidéo que j’ai réalisée et qui m’appartient.",
+      "pt-br": "Isto copia um vídeo que eu fiz e que me pertence."
+    },
+    "This page breaks the Usage Policy.": {
+      "ja": "このページは利用ポリシーに違反しています。",
+      "ko": "이 페이지는 사용 정책을 위반합니다.",
+      "fr": "Cette page enfreint la Politique d’utilisation.",
+      "pt-br": "Esta página viola a Política de Uso."
+    },
+    "What's wrong with this page?": {
+      "ja": "このページの問題は何ですか？",
+      "ko": "이 페이지에 어떤 문제가 있나요?",
+      "fr": "Quel est le problème avec cette page ?",
+      "pt-br": "O que há de errado com esta página?"
+    },
+    "Continue": {
+      "ja": "続ける",
+      "ko": "계속",
+      "fr": "Continuer",
+      "pt-br": "Continuar"
+    },
+    "An intimate image of me or someone else": {
+      "ja": "自分または他の人の性的な画像",
+      "ko": "본인 또는 다른 사람의 사적인 신체 이미지",
+      "fr": "Une image intime de moi ou d’une autre personne",
+      "pt-br": "Uma imagem íntima minha ou de outra pessoa"
+    },
+    "We hide the page before we review it": {
+      "ja": "確認の前にページを非表示にします",
+      "ko": "검토하기 전에 페이지를 숨깁니다",
+      "fr": "Nous masquons la page avant de l’examiner",
+      "pt-br": "Ocultamos a página antes de analisá-la"
+    },
+    "It uses my copyrighted work": {
+      "ja": "自分の著作物が使われている",
+      "ko": "내 저작물이 사용됨",
+      "fr": "Elle utilise une œuvre dont j’ai les droits",
+      "pt-br": "Ela usa uma obra minha protegida por direitos autorais"
+    },
+    "You say what was copied": {
+      "ja": "何がコピーされたかを伝えます",
+      "ko": "무엇이 복제되었는지 알려 주세요",
+      "fr": "Vous indiquez ce qui a été copié",
+      "pt-br": "Você diz o que foi copiado"
+    },
+    "Violence, hate, a child's safety or spam": {
+      "ja": "暴力、ヘイト、子どもの安全、スパム",
+      "ko": "폭력, 혐오, 아동 안전 또는 스팸",
+      "fr": "Violence, haine, sécurité d’un enfant ou spam",
+      "pt-br": "Violência, ódio, segurança de uma criança ou spam"
+    },
+    "Tell us what you saw": {
+      "ja": "見た内容を教えてください",
+      "ko": "무엇을 보았는지 알려 주세요",
+      "fr": "Dites-nous ce que vous avez vu",
+      "pt-br": "Conte o que você viu"
+    },
+    "The person who shared this won't see your name or email.": {
+      "ja": "共有した人に、あなたの名前やメールアドレスは表示されません。",
+      "ko": "공유한 사람에게는 이름이나 이메일이 표시되지 않습니다.",
+      "fr": "La personne qui a partagé ceci ne verra ni votre nom ni votre e-mail.",
+      "pt-br": "Quem compartilhou isto não verá seu nome nem seu e-mail."
+    },
+    "Send report": {
+      "ja": "報告を送信",
+      "ko": "신고 보내기",
+      "fr": "Envoyer le signalement",
+      "pt-br": "Enviar denúncia"
+    },
+    "A sample report, filled in for you. Nothing is sent.": {
+      "ja": "サンプルの報告が入力されています。何も送信されません。",
+      "ko": "샘플 신고 내용이 입력되어 있습니다. 아무것도 전송되지 않습니다.",
+      "fr": "Un exemple de signalement est déjà saisi. Rien n’est envoyé.",
+      "pt-br": "Uma denúncia de exemplo, já preenchida. Nada é enviado."
+    },
+    "What should we know?": {
+      "ja": "詳しい内容",
+      "ko": "어떤 내용인가요?",
+      "fr": "Que devons-nous savoir ?",
+      "pt-br": "O que devemos saber?"
+    },
+    "We received your report": {
+      "ja": "報告を受け付けました",
+      "ko": "신고가 접수되었습니다",
+      "fr": "Nous avons reçu votre signalement",
+      "pt-br": "Recebemos sua denúncia"
+    },
+    "Your reference number is {number}. The page is hidden while we review it.": {
+      "ja": "受付番号は{number}です。確認が終わるまで、ページは非表示になります。",
+      "ko": "접수 번호는 {number}입니다. 검토하는 동안 페이지가 숨겨집니다.",
+      "fr": "Votre numéro de référence est {number}. La page est masquée pendant notre examen.",
+      "pt-br": "Seu número de referência é {number}. A página fica oculta durante a análise."
+    },
+    "Your reference number is {number}. The page stays up while we review it.": {
+      "ja": "受付番号は{number}です。確認中もページは表示されたままです。",
+      "ko": "접수 번호는 {number}입니다. 검토하는 동안에도 페이지는 계속 표시됩니다.",
+      "fr": "Votre numéro de référence est {number}. La page reste en ligne pendant notre examen.",
+      "pt-br": "Seu número de referência é {number}. A página continua no ar durante a análise."
+    },
+    "Copy number": {
+      "ja": "番号をコピー",
+      "ko": "번호 복사",
+      "fr": "Copier le numéro",
+      "pt-br": "Copiar número"
+    },
+    "If you're in danger, contact your local emergency services.": {
+      "ja": "危険を感じている場合は、お住まいの地域の緊急通報先に連絡してください。",
+      "ko": "위험한 상황이라면 현지 긴급 구조 기관에 연락하세요.",
+      "fr": "Si vous êtes en danger, contactez les services d’urgence de votre région.",
+      "pt-br": "Se você estiver em perigo, ligue para o serviço de emergência da sua região."
+    },
+    "Share this result": {
+      "ja": "この結果を共有",
+      "ko": "이 결과 공유하기",
+      "fr": "Partager ce résultat",
+      "pt-br": "Compartilhar este resultado"
+    },
+    "Anyone with the link can see it. Search engines won't list it.": {
+      "ja": "リンクを知っている人は誰でも見られます。検索エンジンには表示されません。",
+      "ko": "링크가 있는 사람은 누구나 볼 수 있습니다. 검색 엔진에는 표시되지 않습니다.",
+      "fr": "Toute personne disposant du lien peut le voir. Les moteurs de recherche ne l’afficheront pas.",
+      "pt-br": "Qualquer pessoa com o link pode ver. Os buscadores não vão listar a página."
+    },
+    "Create link": {
+      "ja": "リンクを作成",
+      "ko": "링크 만들기",
+      "fr": "Créer un lien",
+      "pt-br": "Criar link"
+    },
+    "Enter a title.": {
+      "ja": "タイトルを入力してください。",
+      "ko": "제목을 입력하세요.",
+      "fr": "Saisissez un titre.",
+      "pt-br": "Digite um título."
+    },
+    "Title": {
+      "ja": "タイトル",
+      "ko": "제목",
+      "fr": "Titre",
+      "pt-br": "Título"
+    },
+    "Description for screen readers": {
+      "ja": "スクリーンリーダー用の説明",
+      "ko": "화면 낭독기용 설명",
+      "fr": "Description pour les lecteurs d’écran",
+      "pt-br": "Descrição para leitores de tela"
+    },
+    "Show my prompt": {
+      "ja": "プロンプトを表示する",
+      "ko": "내 프롬프트 표시",
+      "fr": "Afficher mon prompt",
+      "pt-br": "Mostrar meu prompt"
+    },
+    "I have the rights to share this.": {
+      "ja": "これを共有する権利を持っています。",
+      "ko": "이 결과를 공유할 권리가 있습니다.",
+      "fr": "J’ai le droit de partager ce contenu.",
+      "pt-br": "Tenho os direitos para compartilhar isto."
+    },
+    "Confirm your rights to create the link.": {
+      "ja": "リンクを作成するには、権利があることを確認してください。",
+      "ko": "링크를 만들려면 권리가 있음을 확인하세요.",
+      "fr": "Confirmez vos droits pour créer le lien.",
+      "pt-br": "Confirme seus direitos para criar o link."
+    },
+    "Your link is ready": {
+      "ja": "リンクができました",
+      "ko": "링크가 준비되었습니다",
+      "fr": "Votre lien est prêt",
+      "pt-br": "Seu link está pronto"
+    },
+    "You can turn it off at any time. That doesn't remove copies other people saved.": {
+      "ja": "いつでもオフにできます。ほかの人が保存したコピーは削除されません。",
+      "ko": "언제든지 끌 수 있습니다. 다른 사람이 저장한 사본은 삭제되지 않습니다.",
+      "fr": "Vous pouvez le désactiver à tout moment. Les copies enregistrées par d’autres personnes ne seront pas supprimées.",
+      "pt-br": "Você pode desativá-lo quando quiser. Isso não remove cópias que outras pessoas salvaram."
+    },
+    "Open page": {
+      "ja": "ページを開く",
+      "ko": "페이지 열기",
+      "fr": "Ouvrir la page",
+      "pt-br": "Abrir página"
+    },
+    "Link": {
+      "ja": "リンク",
+      "ko": "링크",
+      "fr": "Lien",
+      "pt-br": "Link"
+    },
+    "In this demo, the page opens only in this browser.": {
+      "ja": "このデモでは、ページはこのブラウザでのみ開きます。",
+      "ko": "이 데모에서는 이 브라우저에서만 페이지가 열립니다.",
+      "fr": "Dans cette démo, la page ne s’ouvre que dans ce navigateur.",
+      "pt-br": "Nesta demonstração, a página abre só neste navegador."
+    },
+    "Visible": {
+      "ja": "表示する内容",
+      "ko": "표시 항목",
+      "fr": "Visible",
+      "pt-br": "Visível"
+    },
+    "Result, title, model and prompt": {
+      "ja": "結果、タイトル、モデル、プロンプト",
+      "ko": "결과, 제목, 모델, 프롬프트",
+      "fr": "Résultat, titre, modèle et prompt",
+      "pt-br": "Resultado, título, modelo e prompt"
+    },
+    "Result, title and model": {
+      "ja": "結果、タイトル、モデル",
+      "ko": "결과, 제목, 모델",
+      "fr": "Résultat, titre et modèle",
+      "pt-br": "Resultado, título e modelo"
+    },
+    "all": {
+      "ja": "all",
+      "ko": "all",
+      "fr": "all",
+      "pt-br": "all"
+    },
+    "on": {
+      "ja": "on",
+      "ko": "on",
+      "fr": "on",
+      "pt-br": "on"
+    },
+    "off": {
+      "ja": "off",
+      "ko": "off",
+      "fr": "off",
+      "pt-br": "off"
+    },
+    "Sign up to share your results": {},
+    "We save them to your account. Anyone can open a shared page.": {},
+    "Links you've made to your results. Turning one off doesn't remove copies other people saved.": {},
+    "Loading your links": {},
+    "We couldn't load your links": {},
+    "Links that are on still work for other people.": {},
+    "Open History": {},
+    "You haven't shared anything": {},
+    "Choose Share on a finished result to make a link. You decide what people see.": {},
+    "Turn off 1 link": {},
+    "Turn off {count} links": {},
+    "These pages stop working for everyone right away. You can turn each one back on later, with the same address.": {},
+    "Turn off your links?": {},
+    "No links match “{query}”": {},
+    "No links": {},
+    "No links are on": {},
+    "No links are off": {},
+    "No links are under review": {},
+    "Search links": {},
+    "Show all links": {},
+    "Your other links are under All.": {},
+    "The page changes for everyone right away.": {},
+    "Change what it shows": {},
+    "Show my input video": {},
+    "It's hidden while we check it, usually within 2 days. You don't need to do anything. We'll email you the decision and how to appeal.": {},
+    "Someone reported this page": {},
+    "Anyone with the link": {},
+    "Link doesn't work": {},
+    "Hidden while we check it": {},
+    "Shared {date}": {},
+    "Shows {parts}": {},
+    "What happens now": {},
+    "review": {},
+    "Opens the model and settings. You add your own video and prompt.": {},
+    "My face is in the whole video.": {},
+    "The video shows a child being hurt.": {},
+    "This page is an ad for a scam.": {},
+    "Ask us to remove it": {},
+    "Send a copyright claim": {},
+    "We hide the page as soon as you send this, even if something is missing. The person who shared it won't see your name or contact details.": {},
+    "We hide the page as soon as you send this. Don't save or send us any images. If a child is in danger, contact your local emergency services.": {},
+    "If the claim is complete, we take the page down and send the person who shared it a copy, with your name and contact details.": {},
+    "A child's safety": {},
+    "Opens the copyright form": {},
+    "Violence, hate, spam or another reason": {},
+    "Send request": {},
+    "Send claim": {},
+    "Page": {},
+    "Page address": {},
+    "Your full name": {},
+    "Which work is yours, and where can we see it?": {},
+    "Email or phone": {},
+    "Email for updates (optional)": {},
+    "Type your full name to sign": {},
+    "I believe in good faith that this was shared without consent. I'm the person shown, or I'm allowed to act for them.": {},
+    "I believe in good faith that this use isn't allowed. What I've said is accurate, and I own the work or act for its owner.": {},
+    "We received your claim": {},
+    "We'll check that it's complete. If it is, we take the page down and tell the person who shared it.": {},
+    "The page is hidden while we review it.": {},
+    "We'll review it, usually within 2 days. The page stays up until we decide.": {},
+    "Reference": {},
+    "intimate": {},
+    "child": {},
+    "copyright": {},
+    "other": {},
+    "prompt": {},
+    "input video": {},
+    "image": {},
+    "video": {},
+    "title": {},
+    "model": {},
+    "Anyone with the link can see it, and that {name} shared it. Search engines won't list it. Confirm your rights below to create the link.": {},
+    "I have the rights to share this, and permission from everyone shown or heard.": {},
+    "Preview page": {},
+    "We keep a copy for this page, so it won't expire with your API result. In this demo, the page opens only in this browser.": {},
+    "{parts}, your name": {},
+    "Hidden": {},
+    "You can turn the link off at any time. That doesn't remove copies other people saved, and Runway may keep content that was public.": {},
+    "Log in to see your links": {}
+  },
+  "import": {
+    "Connect your Runway app account": {
+      "ja": "Runwayアプリのアカウントを接続",
+      "ko": "Runway 앱 계정 연결",
+      "fr": "Connectez votre compte de l’application Runway",
+      "pt-br": "Conecte sua conta do app da Runway"
+    },
+    "You choose what to copy, and you can disconnect at any time. This demo connects to sample files.": {
+      "ja": "コピーするものは自分で選べ、いつでも接続を解除できます。このデモではサンプルファイルに接続します。",
+      "ko": "복사할 항목을 직접 고르고 언제든지 연결을 해제할 수 있습니다. 이 데모는 샘플 파일에 연결됩니다.",
+      "fr": "Vous choisissez ce que vous copiez et pouvez vous déconnecter à tout moment. Cette démo se connecte à des fichiers d’exemple.",
+      "pt-br": "Você escolhe o que copiar e pode desconectar quando quiser. Esta demonstração se conecta a arquivos de exemplo."
+    },
+    "Sign up to bring in files": {
+      "ja": "ファイルを取り込むには登録してください",
+      "ko": "파일을 가져오려면 가입하세요",
+      "fr": "Inscrivez-vous pour importer des fichiers",
+      "pt-br": "Cadastre-se para trazer arquivos"
+    },
+    "Your files need a project to go into.": {
+      "ja": "ファイルの保存先となるプロジェクトが必要です。",
+      "ko": "파일을 넣을 프로젝트가 필요합니다.",
+      "fr": "Vos fichiers ont besoin d’un projet où aller.",
+      "pt-br": "Seus arquivos precisam de um projeto de destino."
+    },
+    "Connect": {
+      "ja": "接続",
+      "ko": "연결",
+      "fr": "Connecter",
+      "pt-br": "Conectar"
+    },
+    "We copy your choice into this account. The original stays in the Runway app. Copying is free.": {
+      "ja": "選んだものをこのアカウントにコピーします。元のファイルはRunwayアプリに残ります。コピーは無料です。",
+      "ko": "선택한 항목을 이 계정으로 복사합니다. 원본은 Runway 앱에 그대로 남습니다. 복사는 무료입니다.",
+      "fr": "Nous copions votre sélection dans ce compte. L’original reste dans l’application Runway. La copie est gratuite.",
+      "pt-br": "Copiamos o que você escolher para esta conta. O original continua no app da Runway. Copiar é grátis."
+    },
+    "Video, {count} seconds, uploaded": {
+      "ja": "動画、{count}秒、アップロード済み",
+      "ko": "동영상, {count}초, 업로드됨",
+      "fr": "Vidéo, {count} secondes, importée",
+      "pt-br": "Vídeo, {count} segundos, enviado"
+    },
+    "Video, {count} seconds, {model}": {
+      "ja": "動画、{count}秒、{model}",
+      "ko": "동영상, {count}초, {model}",
+      "fr": "Vidéo, {count} secondes, {model}",
+      "pt-br": "Vídeo, {count} segundos, {model}"
+    },
+    "In {project}": {
+      "ja": "保存先：{project}",
+      "ko": "위치: {project}",
+      "fr": "Dans {project}",
+      "pt-br": "Em {project}"
+    },
+    "Where should these go?": {
+      "ja": "どこに保存しますか？",
+      "ko": "어디에 넣을까요?",
+      "fr": "Où les placer ?",
+      "pt-br": "Para onde eles vão?"
+    },
+    "Your current project": {
+      "ja": "現在のプロジェクト",
+      "ko": "현재 프로젝트",
+      "fr": "Votre projet actuel",
+      "pt-br": "Seu projeto atual"
+    },
+    "You name it here": {
+      "ja": "ここで名前を付けます",
+      "ko": "여기에서 이름을 정하세요",
+      "fr": "Vous le nommez ici",
+      "pt-br": "Você dá o nome aqui"
+    },
+    "I have the rights to use these files.": {
+      "ja": "これらのファイルを使う権利を持っています。",
+      "ko": "이 파일을 사용할 권리가 있습니다.",
+      "fr": "J’ai le droit d’utiliser ces fichiers.",
+      "pt-br": "Tenho os direitos para usar estes arquivos."
+    },
+    "Choose at least one file.": {
+      "ja": "ファイルを1つ以上選んでください。",
+      "ko": "파일을 하나 이상 선택하세요.",
+      "fr": "Choisissez au moins un fichier.",
+      "pt-br": "Escolha pelo menos um arquivo."
+    },
+    "New runs use this account's credits, not credits from the Runway app.": {
+      "ja": "新しい実行には、Runwayアプリのクレジットではなく、このアカウントのクレジットを使います。",
+      "ko": "새 실행에는 Runway 앱의 크레딧이 아니라 이 계정의 크레딧이 사용됩니다.",
+      "fr": "Les nouvelles générations utilisent les crédits de ce compte, pas ceux de l’application Runway.",
+      "pt-br": "Novas execuções usam os créditos desta conta, não os do app da Runway."
+    },
+    "Tick the box to continue.": {
+      "ja": "続けるにはチェックを入れてください。",
+      "ko": "계속하려면 확인란을 선택하세요.",
+      "fr": "Cochez la case pour continuer.",
+      "pt-br": "Marque a caixa para continuar."
+    },
+    "Bring in files": {
+      "ja": "ファイルを取り込む",
+      "ko": "파일 가져오기",
+      "fr": "Importer des fichiers",
+      "pt-br": "Trazer arquivos"
+    },
+    "Bring in 1 file": {
+      "ja": "1件のファイルを取り込む",
+      "ko": "파일 1개 가져오기",
+      "fr": "Importer 1 fichier",
+      "pt-br": "Trazer 1 arquivo"
+    },
+    "Bring in {count} files": {
+      "ja": "{count}件のファイルを取り込む",
+      "ko": "파일 {count}개 가져오기",
+      "fr": "Importer {count} fichiers",
+      "pt-br": "Trazer {count} arquivos"
+    },
+    "Open one to edit it. Nothing runs yet.": {
+      "ja": "編集するには開いてください。まだ実行はされません。",
+      "ko": "편집하려면 하나를 여세요. 아직 실행되지 않습니다.",
+      "fr": "Ouvrez-en un pour le modifier. Rien n’est encore lancé.",
+      "pt-br": "Abra um para editar. Nada é executado ainda."
+    },
+    "1 file is in {project}": {
+      "ja": "1件のファイルを{project}に取り込みました",
+      "ko": "파일 1개를 가져왔습니다: {project}",
+      "fr": "1 fichier est dans {project}",
+      "pt-br": "1 arquivo está em {project}"
+    },
+    "{count} files are in {project}": {
+      "ja": "{count}件のファイルを{project}に取り込みました",
+      "ko": "파일 {count}개를 가져왔습니다: {project}",
+      "fr": "{count} fichiers sont dans {project}",
+      "pt-br": "{count} arquivos estão em {project}"
+    },
+    "new": {
+      "ja": "new",
+      "ko": "new",
+      "fr": "new",
+      "pt-br": "new"
+    },
+    "current": {}
+  },
+  "gift": {
+    "Sign up to claim {credits}": {
+      "ja": "登録して{credits}を受け取る",
+      "ko": "가입하고 {credits} 받기",
+      "fr": "Inscrivez-vous pour recevoir {credits}",
+      "pt-br": "Cadastre-se para receber {credits}"
+    },
+    "They go into your new account's balance.": {
+      "ja": "新しいアカウントの残高に追加されます。",
+      "ko": "새 계정의 잔액에 추가됩니다.",
+      "fr": "Ils s’ajoutent au solde de votre nouveau compte.",
+      "pt-br": "Eles vão para o saldo da sua nova conta."
+    },
+    "Before you claim": {
+      "ja": "受け取る前に",
+      "ko": "받기 전에",
+      "fr": "Avant de les recevoir",
+      "pt-br": "Antes de receber"
+    },
+    "Claim by {date}": {
+      "ja": "{date}までに受け取ってください",
+      "ko": "{date}까지 받으세요",
+      "fr": "À récupérer avant le {date} inclus",
+      "pt-br": "Receba até {date}"
+    },
+    "Claim within {count} days": {
+      "ja": "{count}日以内に受け取ってください",
+      "ko": "{count}일 이내에 받으세요",
+      "fr": "À récupérer sous {count} jours",
+      "pt-br": "Receba em até {count} dias"
+    },
+    "You'll agree to the Terms of Use first. After you claim them, these credits never expire.": {
+      "ja": "先に利用規約への同意が必要です。受け取ったクレジットに有効期限はありません。",
+      "ko": "먼저 이용 약관에 동의해야 합니다. 받은 크레딧은 만료되지 않습니다.",
+      "fr": "Vous devrez d’abord accepter les Conditions d’utilisation. Une fois récupérés, ces crédits n’expirent jamais.",
+      "pt-br": "Primeiro você aceita os Termos de Uso. Depois de recebidos, estes créditos nunca expiram."
+    },
+    "Use them anywhere": {
+      "ja": "どこでも使えます",
+      "ko": "어디서나 사용할 수 있습니다",
+      "fr": "Utilisez-les partout",
+      "pt-br": "Use onde quiser"
+    },
+    "They work in the playground and the API, on any model. They can't be exchanged for cash, except where the law requires it.": {
+      "ja": "プレイグラウンドでもAPIでも、すべてのモデルで使えます。法律で定められている場合を除き、現金には交換できません。",
+      "ko": "플레이그라운드와 API의 모든 모델에서 사용할 수 있습니다. 법에서 요구하는 경우를 제외하고 현금으로 바꿀 수 없습니다.",
+      "fr": "Ils fonctionnent dans le playground et avec l’API, sur tous les modèles. Ils ne sont pas échangeables contre de l’argent, sauf si la loi l’exige.",
+      "pt-br": "Eles funcionam no playground e na API, em qualquer modelo. Não podem ser trocados por dinheiro, exceto quando a lei exigir."
+    },
+    "{name} may earn credits too": {
+      "ja": "{name}さんもクレジットを受け取れる場合があります",
+      "ko": "{name} 님도 크레딧을 받을 수 있습니다",
+      "fr": "{name} peut aussi gagner des crédits",
+      "pt-br": "{name} também pode ganhar créditos"
+    },
+    "They get {credits} if you sign up and later buy credits.": {
+      "ja": "あなたが登録し、その後クレジットを購入すると、相手に{credits}が付きます。",
+      "ko": "가입한 뒤 나중에 크레딧을 구매하면 상대방이 {credits}을 받습니다.",
+      "fr": "Cette personne reçoit {credits} si vous vous inscrivez, puis achetez des crédits.",
+      "pt-br": "Essa pessoa recebe {credits} se você se cadastrar e depois comprar créditos."
+    },
+    "{credits} added": {
+      "ja": "{credits}を追加しました",
+      "ko": "{credits} 추가됨",
+      "fr": "{credits} ajoutés",
+      "pt-br": "{credits} adicionados"
+    },
+    "The gift is in your balance for the API and the playground.": {
+      "ja": "ギフトは残高に追加され、APIとプレイグラウンドで使えます。",
+      "ko": "선물이 잔액에 추가되어 API와 플레이그라운드에서 사용할 수 있습니다.",
+      "fr": "Le cadeau est dans votre solde, pour l’API et le playground.",
+      "pt-br": "O presente está no seu saldo, para a API e o playground."
+    },
+    "{name} doesn't get a reward, because you already had an account.": {
+      "ja": "すでにアカウントをお持ちだったため、{name}さんに特典は付きません。",
+      "ko": "이미 계정이 있었으므로 {name} 님은 보상을 받지 않습니다.",
+      "fr": "{name} ne reçoit pas de récompense, car vous aviez déjà un compte.",
+      "pt-br": "{name} não recebe recompensa, porque você já tinha uma conta."
+    },
+    "See your balance": {
+      "ja": "残高を見る",
+      "ko": "잔액 보기",
+      "fr": "Voir votre solde",
+      "pt-br": "Ver seu saldo"
+    },
+    "This gift isn't available": {
+      "ja": "このギフトは利用できません",
+      "ko": "이 선물을 사용할 수 없습니다",
+      "fr": "Ce cadeau n’est pas disponible",
+      "pt-br": "Este presente não está disponível"
+    },
+    "It may be claimed already or past its date. New accounts still get {count} trial credits.": {
+      "ja": "すでに受け取り済みか、期限が切れている可能性があります。新しいアカウントには、お試しクレジットが{count}付きます。",
+      "ko": "이미 받았거나 기한이 지났을 수 있습니다. 새 계정에는 여전히 체험 크레딧 {count}이 제공됩니다.",
+      "fr": "Il a peut-être déjà été récupéré ou sa date est dépassée. Les nouveaux comptes reçoivent quand même {count} crédits d’essai.",
+      "pt-br": "Ele pode já ter sido recebido ou ter passado da data. Contas novas ainda recebem {count} créditos de teste."
+    },
+    "From {name}": {
+      "ja": "{name}さんから",
+      "ko": "{name} 님이 보냄",
+      "fr": "De la part de {name}",
+      "pt-br": "De {name}"
+    },
+    "{credits} to make something": {
+      "ja": "何かを作るための{credits}",
+      "ko": "무언가를 만들 수 있는 {credits}",
+      "fr": "{credits} pour créer quelque chose",
+      "pt-br": "{credits} para criar algo"
+    },
+    "Claim {credits}": {
+      "ja": "{credits}を受け取る",
+      "ko": "{credits} 받기",
+      "fr": "Récupérer {credits}",
+      "pt-br": "Receber {credits}"
+    },
+    "Sign up and claim": {
+      "ja": "登録して受け取る",
+      "ko": "가입하고 받기",
+      "fr": "S’inscrire et récupérer",
+      "pt-br": "Cadastrar-se e receber"
+    },
+    "Try it on your bike shop footage.": {
+      "ja": "自転車店の映像で試してみて。",
+      "ko": "자전거 가게 영상에 한번 써 봐.",
+      "fr": "Essaie-le sur tes images du magasin de vélos.",
+      "pt-br": "Teste nas suas imagens da loja de bicicletas."
+    },
+    "You'll agree to the [Terms of Use] first. After you claim them, these credits never expire.": {},
+    "They get {count} promotional credits if you sign up and later buy credits.": {},
+    "Log in and claim": {}
+  },
+  "lists": {
+    "Sign up to save your runs": {},
+    "We save them to your account. You can try the starting points without one.": {},
+    "Your playground runs in {project}, with their prompt, settings and code.": {},
+    "Your playground runs, with their prompt, settings and code.": {},
+    "Loading your history": {},
+    "We couldn't load your history": {},
+    "Your runs are safe, and anything running keeps going.": {},
+    "Create something": {},
+    "Nothing here yet": {},
+    "Each playground run is saved here. You can open it again, copy its code or run it with changes.": {},
+    "Yesterday": {},
+    "No runs": {},
+    "No image runs yet": {},
+    "No video runs yet": {},
+    "Every run finished": {},
+    "No runs match “{query}”": {},
+    "No image runs match “{query}”": {},
+    "No video runs match “{query}”": {},
+    "No unfinished runs match “{query}”": {},
+    "Images": {},
+    "Videos": {},
+    "Didn't finish": {},
+    "Search runs": {},
+    "Show all runs": {},
+    "Your other runs are under All.": {},
+    "{state}, {credits}": {},
+    "{model}, {time}": {},
+    "Image, 720p": {},
+    "Video, {count} seconds": {},
+    "Copy prompt": {},
+    "Finished": {},
+    "{credits} back": {},
+    "New accounts get {count} trial credits, with no card needed.": {},
+    "Log in to see your runs": {}
   }
 }

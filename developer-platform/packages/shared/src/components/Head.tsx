@@ -6,7 +6,7 @@ import { LOCALES } from "../content/locales";
 import { markdownPath, type Page } from "../content/page";
 import { structuredData } from "../content/schema";
 import { absolute, HIDDEN } from "../content/site";
-import { socialTags } from "../content/social";
+import { type Card, socialTags } from "../content/social";
 import { translator } from "../content/translate";
 
 interface Props {
@@ -14,9 +14,11 @@ interface Props {
   /** Only for a page that isn't in the list, or to replace its own. */
   title?: string;
   description?: string;
+  /** The link preview of a page that isn't in the list. */
+  card?: Card & { title: string };
 }
 
-export function Head({ page, ...props }: Props) {
+export function Head({ page, card, ...props }: Props) {
   const title =
     props.title ??
     translator(page?.lang ?? "en")("{page} · Runway Dev concept", {
@@ -28,6 +30,14 @@ export function Head({ page, ...props }: Props) {
       {HIDDEN && <meta content="noindex, nofollow" name="robots" />}
       <title>{title}</title>
       <meta content={description} name="description" />
+      {card &&
+        socialTags(card, {
+          title: card.title,
+          description,
+          // These pages are made on request, where the docs' files are out of
+          // reach. A test checks the images instead, and they have no videos.
+          exists: (path) => path.endsWith(".jpg"),
+        }).map((tag) => <meta key={Object.values(tag).join()} {...tag} />)}
       {page && (
         <>
           <link href={absolute(page.path)} rel="canonical" />

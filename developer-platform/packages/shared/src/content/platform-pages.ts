@@ -123,12 +123,36 @@ ${linked("Next: [make your first video].", ROUTES.quickstart)}
     body: (t, linked) => `
 ${t("The playground runs a prompt without a key or code. It shows the price before you run, then gives you the same request for the command line, Python, TypeScript, JavaScript, Go and cURL.")}
 
-${t("It has two starting points:")}
+${t("It has four starting points:")}
 
 - ${t("**Create a still** makes an image with Gen-4 Image, for {count} credits.", { count: `${MODELS.gen4_image.credits}` })}
 - ${t("**Swap an object** edits a clip with Aleph 2.0, for {count} credits a second.", { count: `${MODELS.aleph2.creditsPerSecond}` })}
+- ${t("**Change over time** edits a clip with Aleph 2.0, for {count} credits a second.", { count: `${MODELS.aleph2.creditsPerSecond}` })}
+- ${t("**Turn text into a shot** makes a video with Gen-4.5, for {count} credits a second.", { count: `${MODELS["gen4.5"].creditsPerSecond}` })}
 
 ${t("A new account gets {count} trial credits. That amount is a proposal in this concept, not a Runway offer. Trial credits work only here, not with the API.", { count: `${TRIAL_CREDITS}` })}
+
+${t("Runs in this demo are simulated and return sample results.")}
+
+${linked("Next: [make the same call from code].", ROUTES.quickstart)}
+`,
+  }),
+  ...page({
+    path: ROUTES.compare,
+    title: "Compare models",
+    summary:
+      "Run one prompt on two to four video models, see the total price first and keep the result you prefer.",
+    description:
+      "Run one prompt on up to four video models. Runs are simulated.",
+    art: {
+      file: "playground",
+      alt: { en: "Try every model in one place. Playground. Runway Dev" },
+    },
+    related: [ROUTES.playground, ROUTES.credits],
+    body: (t, linked) => `
+${t("Write one prompt and choose two to four models. The total price shows before you run. Then keep one result to get its code.")}
+
+${t("A model that fails costs nothing, and the other results are safe.")}
 
 ${t("Runs in this demo are simulated and return sample results.")}
 
@@ -312,6 +336,18 @@ ${t("This demo doesn't send or save your message.")}
 ${linked("Find a failed request in [requests].", ROUTES.requests)}
 `,
   }),
+];
+
+/** Pages that no search engine, assistant or sitemap should list. They hold one
+ * person's files, or open only from a link. A model's workspace is the
+ * playground with that model chosen, so it names the playground as its source. */
+export const UNLISTED = [
+  ROUTES.history,
+  ROUTES.shared,
+  ROUTES.import,
+  "/playground/[model]",
+  "/share/[id]",
+  "/gift/[code]",
 ];
 
 /** One of these pages, in one language, or in English until it's translated. */

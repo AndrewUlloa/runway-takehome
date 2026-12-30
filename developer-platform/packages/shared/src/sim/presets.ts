@@ -1,6 +1,6 @@
 // Starting points for the playground. The first one opens by default.
 
-import type { Draft } from "./request";
+import type { Draft, GenerationRequest } from "./request";
 
 export interface Preset {
   id: string;
@@ -35,9 +35,74 @@ export const PRESETS: readonly Preset[] = [
       },
     },
   },
+  {
+    id: "change-over-time",
+    title: "Change over time",
+    draft: {
+      clipSeconds: 3,
+      request: {
+        model: "aleph2",
+        videoUri: "https://example.com/clean-truck.mp4",
+        promptText:
+          "Make the truck look abandoned for fifty years, covered in moss and climbing vines. Keep the camera move and the overcast light.",
+      },
+    },
+  },
+  {
+    id: "turn-text-into-a-shot",
+    title: "Turn text into a shot",
+    draft: {
+      clipSeconds: null,
+      request: {
+        model: "gen4.5",
+        promptText:
+          "A small white truck carrying something unexpected drives through a rain-soaked lot below misty mountains.",
+        ratio: "1280:720",
+        duration: 5,
+      },
+    },
+  },
 ];
 
-/** A second prompt to try on the sample clip. */
+/** An empty request, for people who don't want an example. */
+export const BLANK: Preset = {
+  id: "blank",
+  title: "New draft",
+  draft: {
+    clipSeconds: null,
+    request: { model: "gen4_image", promptText: "", ratio: "1280:720" },
+  },
+};
+
+export const presetById = (id: string | null | undefined) =>
+  [...PRESETS, BLANK].find((preset) => preset.id === id);
+
+/** The starting point closest to a request. A model can have more than one, so
+ * the sample clip decides between them. */
+export const presetFor = (request: GenerationRequest): Preset => {
+  const same = PRESETS.filter(
+    ({ draft }) => draft.request.model === request.model,
+  );
+  // The other video models are only for comparing, and take the same request.
+  if (same.length === 0 && "duration" in request)
+    return PRESETS.find(({ draft }) => "duration" in draft.request) as Preset;
+  return (
+    same.find(
+      ({ draft }) =>
+        "videoUri" in request &&
+        "videoUri" in draft.request &&
+        draft.request.videoUri === request.videoUri,
+    ) ??
+    same[0] ??
+    PRESETS[0]
+  );
+};
+
+/** A second image to try. */
+export const AQUARIUM_STILL_PROMPT =
+  "A small white truck carrying a glass aquarium full of coral and fish, parked in an empty, rain-soaked lot below misty mountains. Overcast light.";
+
+/** A prompt that comes with one of the sample files. */
 export const AQUARIUM_PROMPT =
   "Replace the overgrown truck with a clean white one carrying a glass aquarium full of coral and fish. Keep the camera move and the overcast light.";
 

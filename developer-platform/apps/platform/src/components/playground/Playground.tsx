@@ -4,37 +4,47 @@ import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { cn } from "@repo/shared/lib/utils";
 import { capUse } from "@repo/shared/sim/console/ledger";
-import { PRESETS } from "@repo/shared/sim/presets";
+import { PRESETS, presetById, presetFor } from "@repo/shared/sim/presets";
+import { currentProject } from "@repo/shared/sim/projects";
 import {
   creditCost,
   type GenerationRequest,
+  MODELS,
   validateDraft,
 } from "@repo/shared/sim/request";
 import {
   balance,
   type DemoState,
   emptyState,
+  MINIMUM_PURCHASE_CREDITS,
   needsTerms,
+  purchaseLimit,
   TRIAL_CREDITS,
 } from "@repo/shared/sim/store";
 import {
   cancelRun,
   isFinished,
   readTask,
-  type Scenario,
   startRun,
 } from "@repo/shared/sim/task";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { Alert } from "@repo/shared/ui/alert";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { termsStep } from "../terms";
 import { CodePane } from "./CodePane";
+import { clipOf } from "./clips";
 import { useNow, useOnline } from "./hooks";
+import { useLogIn } from "./log-in";
 import { DownloadLink, ResultPane } from "./ResultPane";
-import { Settings } from "./Settings";
+import { isWithheld } from "./runs";
+import { type Outcome, Settings } from "./Settings";
+import { ShareButton } from "./ShareDialog";
+import { Start } from "./Start";
 import { type SignUpStep, signUpSteps } from "./sign-up-steps";
+import { trialEnds } from "./trial";
+import { PANE_BAR as bar, ViewTabs } from "./ViewTabs";
 
 const VIEWS = [
   { id: "input", label: "Input" },
@@ -44,9 +54,25 @@ const VIEWS = [
 type View = (typeof VIEWS)[number]["id"];
 
 /** Changes the address without a new page, and tells the side navigation. */
-const show = (search: string) => {
-  history.replaceState(null, "", `${location.pathname}?${search}`);
+const show = (path: string, search: string) => {
+  history.replaceState(null, "", `${path}?${search}`);
   dispatchEvent(new PopStateEvent("popstate"));
+};
+
+const FIRST_PRESET = PRESETS[0];
+
+/** Generations are counted over 24 rolling hours, so one frees up during the
+ * day. The time is made up. */
+const limitEnds = (now: number) => {
+  const end = new Date(now);
+  end.setHours(end.getHours() + 1, 10);
+  return new Date(now).getDate() === end.getDate()
+    ? end.getTime()
+    : new Date(now).setHours(23, 59);
+};
+const nextMonth = (now: number) => {
+  const date = new Date(now);
+  return new Date(date.getFullYear(), date.getMonth() + 1, 1).getTime();
 };
 
 /** The visible Run or Cancel button. Phones have one in each view. */
@@ -55,30 +81,52 @@ const runButton = () =>
     button.checkVisibility(),
   ) ?? null;
 
-export const Playground = localized(function Playground() {
+export const Playground = localized(function Playground({
+  start,
+}: {
+  /** The preset to open, on a model's own address. */
+  start?: string;
+}) {
   const state = useDemo();
-  // The address and the saved draft are known only in the browser.
+  useLayoutEffect(() => {
+    if (state) delete document.documentElement.dataset.opening;
+  }, [state]);
+  // The address and the saved draft are known only in the browser. Without a
+  // starting point or a run, this is the start page.
+  const asked = new URLSearchParams(state ? location.search : "");
+  if (!start && !presetById(asked.get("start")) && !asked.has("run"))
+    return <Start />;
   return state ? (
-    <Workspace key="ready" search={location.search} state={state} />
+    <Workspace
+      key="ready"
+      search={location.search}
+      start={start}
+      state={state}
+    />
   ) : (
-    <Workspace search="" state={emptyState()} />
+    <Workspace search="" start={start} state={emptyState()} />
   );
 });
 
-type Step = SignUpStep | "terms" | "code";
+type Step = SignUpStep | "terms" | "daily-limit" | "project-cap";
 
-function Workspace({ state, search }: { state: DemoState; search: string }) {
+function Workspace({
+  state,
+  search,
+  start: startId,
+}: {
+  state: DemoState;
+  search: string;
+  start?: string;
+}) {
   const text = useText();
-  const { t, to, credits, dollars, trialCredits } = text;
+  const logIn = useLogIn();
+  const { t, to, clock, credits, dollars, monthDay, trialCredits } = text;
   const [initial] = useState(() => {
     const params = new URLSearchParams(search);
     const run = state.runs.find(({ id }) => id === params.get("run"));
-    const preset =
-      PRESETS.find(({ id, draft }) =>
-        run
-          ? draft.request.model === run.draft.request.model
-          : id === params.get("start"),
-      ) ?? PRESETS[0];
+    const asked = presetById(params.get("start") ?? startId);
+    const preset = (run ? presetFor(run.draft.request) : asked) ?? FIRST_PRESET;
     return {
       runId: run?.id,
       preset,
@@ -89,10 +137,12 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
   const [preset, setPreset] = useState(initial.preset);
   const [request, setRequest] = useState<GenerationRequest>(initial.request);
   const [runId, setRunId] = useState(initial.runId);
-  const [scenario, setScenario] = useState<Scenario>("success");
+  const [outcome, setOutcome] = useState<Outcome>("success");
   const [view, setView] = useState<View>(initial.runId ? "result" : "input");
   const [step, setStep] = useState<Step>("sign-up");
   const [asking, setAsking] = useState(false);
+  /** Leaving the daily limit for the model picker, not for Run. */
+  const [choosing, setChoosing] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [checked, setChecked] = useState(false);
   const [notSent, setNotSent] = useState(false);
@@ -108,7 +158,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
   const active = task !== null && !isFinished(task);
   if (open !== active) setOpen(active);
 
-  const draft = { request, clipSeconds: preset.draft.clipSeconds };
+  const draft = { request, clipSeconds: clipOf(request)?.seconds ?? null };
   const cost = creditCost(draft);
   const errors = validateDraft(draft, t);
   const funds = balance(state, now);
@@ -126,6 +176,8 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
         ? "paid"
         : null;
 
+  const short = ready && !source && !active;
+
   const change = (next: GenerationRequest) => {
     setRequest(next);
     setNotSent(false);
@@ -135,25 +187,38 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
     }));
   };
 
-  const choosePreset = (id: string) => {
-    const next = PRESETS.find((item) => item.id === id) ?? PRESETS[0];
+  const choosePreset = (id: string, promptText?: string) => {
+    const next = presetById(id) ?? FIRST_PRESET;
+    const saved = state.drafts[id] ?? next.draft.request;
     setPreset(next);
-    setRequest(state.drafts[id] ?? next.draft.request);
+    setRequest(promptText ? { ...next.draft.request, promptText } : saved);
+    if (promptText)
+      updateDemo((current) => ({
+        ...current,
+        drafts: {
+          ...current.drafts,
+          [id]: { ...next.draft.request, promptText },
+        },
+      }));
     setRunId(undefined);
     setChecked(false);
-    show(`start=${id}`);
+    show(to(ROUTES.playground), `start=${id}`);
   };
 
   const start = () => {
+    const scenario =
+      outcome === "daily-limit" || outcome === "project-cap"
+        ? "success"
+        : outcome;
     const next = startRun({ draft, scenario, source: source ?? "trial" });
     updateDemo((current) => ({ ...current, runs: [next, ...current.runs] }));
     setRunId(next.id);
     // A demo outcome applies once, so running again shows the recovery.
-    setScenario("success");
+    setOutcome("success");
     setOpen(true);
     setAsking(false);
     setView("result");
-    show(`run=${next.id}`);
+    show(to(ROUTES.playground), `run=${next.id}`);
   };
 
   const submit = () => {
@@ -174,7 +239,10 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
     setAgreed(false);
     if (!state.account) ask("sign-up");
     else if (needsTerms(state)) ask("terms");
-    else if (source) start();
+    else if (outcome === "daily-limit" || outcome === "project-cap") {
+      ask(outcome);
+      setOutcome("success");
+    } else if (source) start();
     else
       location.assign(
         capped ? to(ROUTES.settings) : `${to(ROUTES.credits)}?add`,
@@ -182,6 +250,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
   };
 
   const ask = (next: Step) => {
+    setChoosing(false);
     setStep(next);
     setAsking(true);
   };
@@ -200,6 +269,8 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
   // moves focus from anything still on screen.
   const cancelled = task?.status === "CANCELLED";
   const stopped = cancelled || task?.status === "FAILED";
+  const blocked =
+    task?.status === "FAILED" && (task.credits > 0 || isWithheld(task));
   const place = `${view} ${active} ${stopped}`;
   const lastPlace = useRef(place);
   useEffect(() => {
@@ -229,15 +300,28 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
           ? t("This request wasn't allowed. It used {credits}.", {
               credits: credits(task.credits),
             })
-          : t("Something went wrong on our side. You weren't charged."),
+          : isWithheld(task)
+            ? t("The result wasn't allowed. You weren't charged.")
+            : t("We couldn't finish this result. You weren't charged."),
       CANCELLED: t("Run canceled."),
     }[task.status];
   };
 
   const creditNote = () => {
-    if (active && task)
-      return t("{credits} reserved for this run.", {
-        credits: credits(task.credits),
+    const end = trialEnds(state, now);
+    const date = end === null ? "" : monthDay(end);
+    // Credits held by the open run are already taken off.
+    if (active && run?.source === "trial" && date)
+      return t("{credits} left after this run, until {date}", {
+        credits: trialCredits(funds.trial),
+        date,
+      });
+    if (active && run)
+      return t("{credits} will be left after this run.", {
+        credits:
+          run.source === "trial"
+            ? trialCredits(funds.trial)
+            : credits(funds.paid),
       });
     if (!state.account) {
       return t("Sign up first to get {count} trial credits.", {
@@ -248,6 +332,11 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
       return t("Accept the terms to get {count} trial credits.", {
         count: String(TRIAL_CREDITS),
       });
+    if (source === "trial" && date)
+      return t("{credits} left, until {date}", {
+        credits: trialCredits(funds.trial),
+        date,
+      });
     if (source === "trial") {
       return t("{credits} will be left after this run.", {
         credits: trialCredits(funds.trial - cost),
@@ -256,15 +345,21 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
     if (capped)
       return t("This project's monthly cap doesn't leave enough credits.");
     const trial = trialCredits(funds.trial);
+    const smallest = dollars(MINIMUM_PURCHASE_CREDITS / 100, 0);
     return source === "paid"
       ? t(
           "You have {trial} left, so this run uses your balance. {credits} will be left.",
           { trial, credits: credits(funds.paid - cost) },
         )
-      : t("You have {trial} left. This run needs {cost}.", {
-          trial,
-          cost: String(cost),
-        });
+      : date
+        ? t(
+            "You have {trial}, until {date}. The smallest purchase is {amount}.",
+            { trial, date, amount: smallest },
+          )
+        : t("You have {trial} left. The smallest purchase is {amount}.", {
+            trial,
+            amount: smallest,
+          });
   };
 
   const runControl = active ? (
@@ -277,7 +372,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
     >
       {t("Cancel run")}
     </Button>
-  ) : ready && !source ? (
+  ) : short ? (
     <ButtonLink
       data-run
       href={capped ? to(ROUTES.settings) : `${to(ROUTES.credits)}?add`}
@@ -289,13 +384,49 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
     </ButtonLink>
   ) : (
     <Button data-run key="run" onClick={submit} size="lg" variant="primary">
-      {ready && source === "paid" ? t("Run with my balance") : t("Run")}
+      {stopped
+        ? t("Run again")
+        : ready && source === "paid"
+          ? t("Run with my balance")
+          : t("Run")}
     </Button>
+  );
+
+  const foot = (
+    <>
+      <div>
+        <p className="font-medium">
+          {short
+            ? t("This run needs {credits} ({price})", {
+                credits: credits(cost),
+                price: dollars(cost / 100),
+              })
+            : `${credits(cost)} (${dollars(cost / 100)})`}
+        </p>
+        <p className="text-secondary text-text-secondary">{creditNote()}</p>
+      </div>
+      {runControl}
+      <p className="text-center text-secondary text-text-secondary">
+        {active
+          ? t("You can leave this page while it runs.")
+          : t("Blocked requests can use credits.")}
+      </p>
+    </>
+  );
+
+  const code = (
+    <CodePane
+      cost={run ? creditCost(run.draft) : cost}
+      paid={state.purchasedCredits > 0}
+      request={request}
+      task={task}
+    />
   );
 
   const steps: Record<Step, () => DialogStep> = {
     ...signUpSteps({
       text,
+      logIn,
       go: setStep,
       onDone: () => (needsTerms(state) ? setStep("terms") : start()),
     }),
@@ -308,38 +439,74 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
         onAgree: start,
         onDecline: () => setAsking(false),
       }),
-    code: () => ({
-      title: t("Code for this run"),
-      size: "drawer",
-      actions: null,
+    "daily-limit": () => ({
+      title: t("You've reached the daily limit for {model}", {
+        model: MODELS[request.model].name,
+      }),
+      description: t(
+        "Your organization made as many generations with {model} in the last 24 hours as Tier {tier} allows. Trial and free credits count too. Other models still work, and your draft is saved.",
+        {
+          model: MODELS[request.model].name,
+          tier: String(purchaseLimit(state).tier),
+        },
+      ),
+      actions: (
+        <>
+          <ButtonLink href={to(ROUTES.usage)} size="lg" variant="secondary">
+            {t("See usage")}
+          </ButtonLink>
+          <Button
+            data-autofocus
+            onClick={() => {
+              setAsking(false);
+              setView("input");
+              setChoosing(true);
+            }}
+            size="lg"
+            variant="primary"
+          >
+            {t("Choose another model")}
+          </Button>
+        </>
+      ),
       children: (
-        <div className="-mx-1 min-h-0">
-          <CodePane request={request} task={task} />
-        </div>
+        <dl className="amounts">
+          <div>
+            <dt>{t("Next run")}</dt>
+            <dd>{t("Today at {time}", { time: clock(limitEnds(now)) })}</dd>
+          </div>
+        </dl>
+      ),
+    }),
+    "project-cap": () => ({
+      title: t("{project} reached its monthly cap", {
+        project: currentProject(state).name,
+      }),
+      description: t(
+        "This project can spend {amount} a month, and it has. The cap resets on {date}. An owner, admin or billing admin can raise it sooner.",
+        { amount: dollars(20, 0), date: monthDay(nextMonth(now)) },
+      ),
+      actions: (
+        <>
+          <ButtonLink href={to(ROUTES.usage)} size="lg" variant="secondary">
+            {t("See usage")}
+          </ButtonLink>
+          <Button
+            data-autofocus
+            onClick={() => setAsking(false)}
+            size="lg"
+            variant="primary"
+          >
+            {t("Done")}
+          </Button>
+        </>
       ),
     }),
   };
 
-  const bar =
-    "sticky bottom-0 z-9 grid gap-3 [@media(height<480px)]:max-md:static border-t border-border-default bg-bg-primary p-(--space-panel-padding)";
-
   return (
     <div className="flex h-full flex-col max-md:min-h-[calc(100dvh-var(--header))] md:grid md:grid-cols-[minmax(270px,342px)_minmax(0,1fr)] xl:grid-rows-[minmax(0,1fr)_minmax(0,300px)]">
-      <fieldset className="sticky top-(--header) z-9 flex border-b border-border-default bg-bg-primary md:hidden">
-        <legend className="visually-hidden">{t("View")}</legend>
-        {VIEWS.map(({ id, label }) => (
-          <button
-            aria-pressed={view === id}
-            className="min-h-12 flex-1 cursor-pointer border-b-2 border-transparent text-text-secondary focus-visible:-outline-offset-2 aria-pressed:border-text-primary aria-pressed:font-medium aria-pressed:text-text-primary"
-            data-view={id}
-            key={id}
-            onClick={() => setView(id)}
-            type="button"
-          >
-            {t(label)}
-          </button>
-        ))}
-      </fieldset>
+      <ViewTabs onChange={setView} view={view} views={VIEWS} />
       <h1 className="visually-hidden">{t("Playground")}</h1>
       <p className="visually-hidden" role="status">
         {announcement()}
@@ -357,11 +524,10 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
             errors={checked ? errors : {}}
             locked={active}
             onChange={change}
+            onOutcome={setOutcome}
             onPreset={choosePreset}
-            onScenario={setScenario}
-            preset={preset.id}
+            outcome={outcome}
             request={request}
-            scenario={scenario}
             title={t(preset.title)}
           />
         </div>
@@ -371,94 +537,86 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
               {t("Nothing was sent or charged. Reconnect, then run it again.")}
             </Alert>
           )}
-          <div>
-            <p className="font-medium">
-              {credits(cost)} ({dollars(cost / 100)})
-            </p>
-            <p className="text-secondary text-text-secondary">{creditNote()}</p>
-          </div>
-          {runControl}
-          <p className="text-secondary text-text-secondary">
-            {t("Blocked requests can use credits.")}
-          </p>
+          {foot}
         </div>
       </section>
 
-      <section
-        aria-label={t("Result")}
-        className={cn(
-          "flex min-h-0 flex-col max-md:flex-1",
-          view !== "result" && "max-md:hidden",
-        )}
-      >
-        <div className="min-h-0 flex-1 md:overflow-y-auto">
-          <ResultPane
-            online={online}
-            onEdit={() => {
-              setView("input");
-              requestAnimationFrame(() =>
-                document.getElementById("prompt")?.focus(),
-              );
-            }}
-            again={ready && !source ? null : { cost, onClick: submit }}
-            onSuggest={(promptText) => {
-              change({ ...request, promptText });
-              setView("input");
-              requestAnimationFrame(() =>
-                document.getElementById("prompt")?.focus(),
-              );
-            }}
-            request={request}
-            run={run}
-            task={task}
-            titleRef={title}
-            viewCode={
-              <Button
-                className="max-md:hidden xl:hidden"
-                onClick={() => ask("code")}
-                size="lg"
-                variant="secondary"
-              >
-                {t("View code")}
-              </Button>
-            }
-          />
-        </div>
-        {!stopped && (
-          <div className={cn(bar, "md:hidden")}>
-            {task?.status === "SUCCEEDED" ? (
-              <>
-                <Button
-                  onClick={() => setView("code")}
-                  size="lg"
-                  variant="primary"
-                >
-                  {t("Use in your app")}
-                </Button>
-                {run && <DownloadLink request={run.draft.request} />}
-              </>
-            ) : (
-              runControl
-            )}
+      {/* Tablets scroll the result and its code together, in one column. */}
+      <div className="contents md:max-xl:block md:max-xl:min-h-0 md:max-xl:overflow-y-auto">
+        <section
+          aria-label={t("Result")}
+          className={cn(
+            "flex min-h-0 flex-col max-md:flex-1",
+            view !== "result" && "max-md:hidden",
+          )}
+        >
+          <div className="min-h-0 flex-1 xl:overflow-y-auto">
+            <ResultPane
+              online={online}
+              onEdit={() => {
+                setView("input");
+                requestAnimationFrame(() =>
+                  document.getElementById("prompt")?.focus(),
+                );
+              }}
+              onSuggest={(id, promptText) => {
+                choosePreset(id, promptText);
+                setView("input");
+                requestAnimationFrame(() =>
+                  document.getElementById("prompt")?.focus(),
+                );
+              }}
+              request={request}
+              run={run}
+              task={task}
+              titleRef={title}
+            />
           </div>
-        )}
-      </section>
+          {!blocked && (
+            <div className={cn(bar, "md:hidden")}>
+              {task?.status === "SUCCEEDED" ? (
+                <>
+                  <Button
+                    onClick={() => setView("code")}
+                    size="lg"
+                    variant="primary"
+                  >
+                    {t("Use in your app")}
+                  </Button>
+                  {run && (
+                    <div className="grid grid-cols-2 gap-2">
+                      <DownloadLink request={run.draft.request} />
+                      <ShareButton run={run} />
+                    </div>
+                  )}
+                </>
+              ) : (
+                foot
+              )}
+            </div>
+          )}
+        </section>
 
-      <section
-        aria-label={t("Code")}
-        className={cn(
-          "min-h-0 border-border-default max-md:flex-1 md:max-xl:hidden xl:border-t",
-          view !== "code" && "max-md:hidden",
-        )}
-      >
-        <CodePane request={request} task={task} />
-      </section>
+        <section
+          aria-label={t("Code")}
+          className={cn(
+            "min-h-0 border-border-default max-md:flex-1 md:border-t",
+            view !== "code" && "max-md:hidden",
+          )}
+        >
+          {code}
+        </section>
+      </div>
 
       <Dialog
         {...steps[step]()}
         onClose={() => setAsking(false)}
         open={asking}
-        returnTo={step === "code" ? undefined : runButton}
+        returnTo={
+          choosing
+            ? () => document.querySelector("[data-model] button")
+            : runButton
+        }
       />
     </div>
   );

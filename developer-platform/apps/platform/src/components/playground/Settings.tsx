@@ -1,3 +1,4 @@
+import { ROUTES } from "@repo/shared/content/links";
 import { useText } from "@repo/shared/content/text";
 import { OptionSelect } from "@repo/shared/OptionSelect";
 import { PRESETS } from "@repo/shared/sim/presets";
@@ -8,96 +9,161 @@ import {
   type RequestErrors,
 } from "@repo/shared/sim/request";
 import type { Scenario } from "@repo/shared/sim/task";
+import { ButtonLink } from "@repo/shared/ui/button";
 import { Field, Input, Textarea } from "@repo/shared/ui/field";
 import { useId } from "react";
-import moss from "../../assets/moss.webp";
+import { clipOf } from "./clips";
+import { DetailSelect } from "./DetailSelect";
 
-const MODEL_OPTIONS = PRESETS.map(({ id, draft }) => ({
-  value: id,
-  label: MODELS[draft.request.model].name,
-}));
-
-const SIZES: { value: ImageRequest["ratio"]; label: string }[] = [
-  { value: "1280:720", label: "16:9, 1280 × 720" },
-  { value: "720:1280", label: "9:16, 720 × 1280" },
+const SIZES: {
+  value: ImageRequest["ratio"];
+  label: string;
+  detail: string;
+}[] = [
+  { value: "1280:720", label: "16:9, 720p", detail: "1280 × 720" },
+  { value: "720:1280", label: "9:16, 720p", detail: "720 × 1280" },
 ];
 
-const OUTCOMES: { value: Scenario; label: string }[] = [
+/** Gen-4.5 takes 2 to 10 seconds. */
+const LENGTHS = [2, 3, 4, 5, 6, 8, 10];
+
+/** How the next run ends. A limit stops it before it starts. */
+export type Outcome = Scenario | "daily-limit" | "project-cap";
+
+const OUTCOMES: { value: Outcome; label: string }[] = [
   { value: "success", label: "Finishes" },
   { value: "throttled", label: "Waits in the queue" },
   { value: "moderated", label: "Gets blocked" },
+  { value: "withheld", label: "Isn't released" },
   { value: "internal", label: "Fails on Runway's side" },
+  { value: "daily-limit", label: "Reaches the model's daily limit" },
+  { value: "project-cap", label: "Reaches the project's monthly cap" },
 ];
 
 interface Props {
   title: string;
-  preset: string;
   request: GenerationRequest;
-  scenario: Scenario;
+  outcome: Outcome;
   errors: RequestErrors;
   locked: boolean;
   onPreset: (id: string) => void;
   onChange: (request: GenerationRequest) => void;
-  onScenario: (scenario: Scenario) => void;
+  onOutcome: (outcome: Outcome) => void;
 }
 
 export function Settings({
   title,
-  preset,
   request,
-  scenario,
+  outcome,
   errors,
   locked,
   onPreset,
   onChange,
-  onScenario,
+  onOutcome,
 }: Props) {
   const id = useId();
-  const { t } = useText();
+  const { t, to } = useText();
+  const clip = clipOf(request);
+  // A model can have more than one starting point. A run from a comparison can
+  // use a model that has none.
+  const offered = new Set([
+    ...PRESETS.map(({ draft }) => draft.request.model),
+    request.model,
+  ]);
+  const models = [...offered].map((model) => ({
+    value: model,
+    label: MODELS[model].name,
+    ...(model === "gen4_image"
+      ? {
+          detail: t("Create image"),
+          itemDetail: t("{count} credits an image", {
+            count: String(MODELS.gen4_image.credits),
+          }),
+        }
+      : {
+          detail: model === "aleph2" ? t("Edit video") : t("Create video"),
+          itemDetail: t("{count} credits a second", {
+            count: String(MODELS[model].creditsPerSecond),
+          }),
+        }),
+  }));
   return (
     <div className="grid content-start gap-5 p-(--space-panel-padding)">
       <h2 className="flex min-h-10 items-center font-medium text-title">
         {title}
       </h2>
-      <Field id={`${id}-model`} label={t("Model")}>
-        <OptionSelect
-          disabled={locked}
-          id={`${id}-model`}
-          onChange={onPreset}
-          options={MODEL_OPTIONS}
-          value={preset}
-          variant="field"
-        />
-      </Field>
-      {request.model === "gen4_image" && (
+      <div data-model>
+        <Field id={`${id}-model`} label={t("Model")}>
+          <DetailSelect
+            disabled={locked}
+            id={`${id}-model`}
+            onChange={(model) => {
+              const next = PRESETS.find(
+                ({ draft }) => draft.request.model === model,
+              );
+              if (next && model !== request.model) onPreset(next.id);
+            }}
+            options={models}
+            value={request.model}
+          />
+        </Field>
+      </div>
+      {"ratio" in request && (
         <Field id={`${id}-size`} label={t("Size")}>
-          <OptionSelect
+          <DetailSelect
             disabled={locked}
             id={`${id}-size`}
             onChange={(ratio) => onChange({ ...request, ratio })}
             options={SIZES}
             value={request.ratio}
+          />
+        </Field>
+      )}
+      {"duration" in request && (
+        <Field id={`${id}-length`} label={t("Length")}>
+          <OptionSelect
+            disabled={locked}
+            id={`${id}-length`}
+            onChange={(length) =>
+              onChange({ ...request, duration: Number(length) })
+            }
+            options={LENGTHS.map((count) => ({
+              value: String(count),
+              label: t("{count} seconds", { count: String(count) }),
+            }))}
+            value={String(request.duration)}
             variant="field"
           />
         </Field>
       )}
-      {request.model === "aleph2" && (
+      {clip && (
         <div className="grid gap-1.5">
           <p className="font-medium">{t("Input video")}</p>
-          <div className="flex items-center gap-3 rounded-xl bg-bg-secondary p-2">
+          <div className="flex items-center gap-2 rounded-xl bg-bg-secondary p-2">
             <img
               alt=""
-              className="aspect-video w-24 flex-none rounded-md object-cover"
-              height={moss.height}
-              src={moss.src}
-              width={moss.width}
+              className="aspect-video w-16 flex-none rounded-md object-cover"
+              height={clip.still.height}
+              src={clip.still.src}
+              width={clip.still.width}
             />
-            <div className="min-w-0">
-              <p className="wrap-anywhere">lot-take-2.mp4</p>
+            <div className="min-w-0 flex-1">
+              <p className="wrap-anywhere">{clip.file}</p>
               <p className="text-secondary text-text-secondary">
-                {t("Sample clip, 3 seconds")}
+                {t("{count} seconds, 720p", {
+                  count: String(clip.seconds),
+                })}
               </p>
             </div>
+            {!locked && (
+              <ButtonLink
+                aria-label={t("Replace the input video")}
+                className="flex-none"
+                href={to(ROUTES.import)}
+              >
+                {t("Replace")}
+              </ButtonLink>
+            )}
           </div>
         </div>
       )}
@@ -114,7 +180,7 @@ export function Settings({
       />
       <Input
         error={errors.seed}
-        hint={t("Use the same number to get similar results.")}
+        hint={t("Reuse a number to get similar results.")}
         id="seed"
         inputMode="numeric"
         label={t("Seed")}
@@ -135,12 +201,12 @@ export function Settings({
           aria-describedby="outcome-hint"
           disabled={locked}
           id="outcome"
-          onChange={onScenario}
+          onChange={onOutcome}
           options={OUTCOMES.map(({ value, label }) => ({
             value,
             label: t(label),
           }))}
-          value={scenario}
+          value={outcome}
           variant="field"
         />
       </Field>
