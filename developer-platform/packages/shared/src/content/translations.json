@@ -14696,7 +14696,6 @@
     "{model} stays off for {organization}.": {},
     "Your other models and your keys keep working.": {},
     "If the suspension stays": {},
-    "Your plan is canceled, fees already paid aren't refunded, and you lose access to the account and its assets.": {},
     "Your appeal wasn't sent": {},
     "What you wrote is still here, so you can try again.": {},
     "Why is this a mistake, or what have you changed?": {},
@@ -14711,7 +14710,9 @@
     "Anything it flags waits for a person on our team.": {},
     "Send answer": {},
     "Changes to our Terms of Use": {},
-    "An example of how we'd ask you to agree.": {}
+    "An example of how we'd ask you to agree.": {},
+    "Your plan is canceled, fees already paid aren't refunded, and you can't use your remaining credits.": {},
+    "You also lose access to the account and its assets.": {}
   },
   "team": {
     "Enter a team name.": {},
