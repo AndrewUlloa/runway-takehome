@@ -33,6 +33,7 @@ import {
   useDemoState,
 } from "./List";
 import { useLogIn } from "./log-in";
+import { RoleNote, useRoleStop } from "./Role";
 import { Facts, sharedParts } from "./ShareFields";
 import { sharePath, shownResults } from "./shares";
 import { useGate } from "./use-gate";
@@ -55,6 +56,7 @@ export const SharedList = localized(function SharedList() {
   const state = useDemo();
   const logIn = useLogIn();
   const demo = useDemoState();
+  const stop = useRoleStop("share");
   const [said, setSaid] = useState("");
   const [asking, setAsking] = useState(false);
   const { gate, gateDialog } = useGate(() =>
@@ -129,6 +131,7 @@ export const SharedList = localized(function SharedList() {
           </Button>
         )
       }
+      note={state && stop && <RoleNote id="share-role" reason={stop} />}
       title={title}
     >
       <p className="visually-hidden" role="status">
@@ -194,9 +197,13 @@ export const SharedList = localized(function SharedList() {
             </Button>
           </>
         }
-        description={t(
-          "These pages stop working for everyone right away. You can turn each one back on later, with the same address.",
-        )}
+        description={
+          stop
+            ? t("These pages stop working for everyone right away.")
+            : t(
+                "These pages stop working for everyone right away. You can turn each one back on later, with the same address.",
+              )
+        }
         onClose={() => setAsking(false)}
         open={asking}
         returnTo={() =>
@@ -232,6 +239,7 @@ function Links({
   onSaid: (words: string) => void;
 }) {
   const { t, count } = useText();
+  const stop = useRoleStop("share");
   const [filter, setFilter] = useState<Filter>("all");
   const [search, setSearch] = useState("");
   const field = useRef<HTMLInputElement>(null);
@@ -327,6 +335,7 @@ function Links({
                     setOpen({ id: share.id, action });
                   }}
                   onReview={() => setReviewing(true)}
+                  stopped={stop !== null}
                   share={share}
                   status={statusOf(state, share)}
                 />
@@ -366,6 +375,7 @@ function Links({
                     },
                   }}
                   onReview={() => setReviewing(true)}
+                  stopped={stop !== null}
                   share={share}
                   status={statusOf(state, share)}
                 />
@@ -446,6 +456,7 @@ function Row({
   left,
   onAction,
   onReview,
+  stopped = false,
 }: {
   share: Share;
   status: Status;
@@ -455,6 +466,8 @@ function Row({
   left?: { returns: boolean; onAction: (action: LeftAction) => void };
   onAction?: (action: LinkAction) => void;
   onReview?: () => void;
+  /** The person's role can't share. The page says why. Turning off still works. */
+  stopped?: boolean;
 }) {
   const text = useText();
   const { t, to, monthDay } = text;
@@ -472,6 +485,10 @@ function Row({
   }[status];
   const quiet = "text-secondary text-text-secondary";
   const date = t("Shared {date}", { date: monthDay(createdAt) });
+  const off = stopped && {
+    "aria-describedby": "share-role",
+    disabled: true,
+  };
   const shows = t("Shows {parts}", { parts: sharedParts(share, text).shown });
   return (
     <li className={ROW} id={`share-${id}`}>
@@ -534,7 +551,7 @@ function Row({
               </>
             )}
             {onAction && (
-              <DropdownMenuItem onClick={() => onAction("edit")}>
+              <DropdownMenuItem {...off} onClick={() => onAction("edit")}>
                 <Pencil aria-hidden size={16} strokeWidth={1.5} />
                 {t("Change what it shows")}
               </DropdownMenuItem>
@@ -546,6 +563,7 @@ function Row({
               </DropdownMenuItem>
             ) : (
               <DropdownMenuItem
+                {...(status !== "on" && off)}
                 onClick={() =>
                   (left?.onAction ?? onAction)?.(status === "on" ? "off" : "on")
                 }

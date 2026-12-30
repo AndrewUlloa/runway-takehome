@@ -996,6 +996,11 @@ describe("translated pages", () => {
         "nav",
         "playground",
       ],
+      "apps/platform/src/components/playground/Role.tsx": [
+        "shared",
+        "nav",
+        "playground",
+      ],
       "apps/platform/src/components/playground/Settings.tsx": [
         "shared",
         "nav",

@@ -283,6 +283,10 @@ const ALLOWED = {
   people: ["owner", "admin"],
   credits: ["owner", "admin", "billing"],
   keys: ["owner", "admin", "developer"],
+  /** Use the playground's models. */
+  run: ["owner", "admin", "billing", "developer"],
+  /** Make a result public. */
+  share: ["owner", "admin", "developer"],
   /** Transfer or close the organization. */
   organization: ["owner"],
 } as const satisfies Record<string, readonly Role[]>;

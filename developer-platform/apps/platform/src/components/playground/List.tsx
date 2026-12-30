@@ -35,11 +35,14 @@ const HEADING =
 export function ListPage({
   title,
   about,
+  note,
   action,
   children,
 }: {
   title: string;
   about?: string;
+  /** Why some of it is turned off. */
+  note?: ReactNode;
   action?: ReactNode;
   children: ReactNode;
 }) {
@@ -51,6 +54,7 @@ export function ListPage({
             {title}
           </h1>
           {about && <p className="text-text-secondary">{about}</p>}
+          {note}
         </div>
         {action}
       </div>
