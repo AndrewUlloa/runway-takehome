@@ -120,6 +120,51 @@ describe("the API reference", () => {
       }
   });
 
+  it("shows what the request beside it costs", () => {
+    const costs = (id: string) =>
+      REFERENCE.find((page) => page.id === id)?.costs ?? {};
+    // The Quickstart, billing and console give the first one the same price.
+    expect(costs("text-to-video")["gen4.5"]).toEqual({ credits: 60 });
+    expect(costs("text-to-video").pixverse_v7).toEqual({ credits: 36 });
+    expect(costs("text-to-video").kling_4_flash).toEqual({ credits: 47 });
+    expect(costs("text-to-image").gen4_image).toEqual({ credits: 5 });
+    expect(costs("video-to-video").kling_4_flash.credits).toBe(63);
+
+    const unlisted = REFERENCE.flatMap(({ id, costs = {} }) =>
+      Object.entries(costs).flatMap(([tag, { credits }]) =>
+        credits ? [] : [`${id} ${tag}`.trim()],
+      ),
+    );
+    // Runway's price list leaves these out. Any other model needs its price.
+    expect(unlisted.sort()).toEqual(
+      [
+        "audio-to-audio",
+        "image-to-mesh seed3d_3_0",
+        ...["image-to-video", "text-to-video", "video-to-video"].flatMap(
+          (id) => [`${id} hailuo3_highspeed`, `${id} hailuo3_lite`],
+        ),
+        "text-to-image recraft_v4_1_flash",
+        "text-to-image recraft_v4_1_vector",
+        "text-to-speech gemini_3.8_flash_lite_tts",
+        "text-to-speech gemini_3.8_flash_tts",
+        "text-to-speech seed_audio_1_5",
+        "video-to-audio seed_audio_1_5",
+      ].sort(),
+    );
+
+    for (const { examples, costs, picker } of REFERENCE)
+      if (costs)
+        expect(Object(examples[0].body).estimatedCost?.credits).toBe(
+          costs[picker?.first ?? ""].credits,
+        );
+    const task = REFERENCE.find(({ id }) => id === "get-task")?.examples ?? [];
+    for (const { body } of task) {
+      const { estimatedCost, cost, status } = Object(body);
+      if (estimatedCost ?? status === "SUCCEEDED")
+        expect((estimatedCost ?? cost).credits).toBe(60);
+    }
+  });
+
   it("explains every field", () => {
     for (const page of REFERENCE)
       for (const { name, texts, meanings } of allRows(page))

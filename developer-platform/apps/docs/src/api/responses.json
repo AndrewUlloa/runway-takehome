@@ -295,7 +295,7 @@
           "createdAt": "2026-12-01T09:30:00.000Z",
           "status": "PENDING",
           "estimatedCost": {
-            "credits": 25
+            "credits": 60
           }
         }
       },
@@ -307,7 +307,7 @@
           "createdAt": "2026-12-01T09:30:00.000Z",
           "status": "THROTTLED",
           "estimatedCost": {
-            "credits": 25
+            "credits": 60
           }
         }
       },
@@ -320,7 +320,7 @@
           "status": "RUNNING",
           "progress": 0.2,
           "estimatedCost": {
-            "credits": 25
+            "credits": 60
           }
         }
       },
@@ -333,7 +333,7 @@
           "status": "SUCCEEDED",
           "output": ["https://example.com/output.mp4"],
           "cost": {
-            "credits": 25
+            "credits": 60
           }
         }
       },
@@ -555,7 +555,7 @@
               "provider": "runway",
               "reason": "The cheapest model that fits the request",
               "reasonCode": "lowest_cost",
-              "estimatedCredits": 25,
+              "estimatedCredits": 60,
               "taskId": "17f20503-6c24-4c16-946b-35dbbce2af2f",
               "createdAt": "2026-12-01T09:30:00.000Z",
               "pipeline": [
@@ -583,7 +583,7 @@
           "routing": {
             "model": "gen4.5",
             "provider": "runway",
-            "configId": "preview-fast",
+            "configId": "production-video",
             "resolvedSettings": {
               "optimizeFor": "cost",
               "priceCeiling": 100
@@ -594,7 +594,7 @@
               "resolution": "720p"
             },
             "estimatedCost": {
-              "credits": 25
+              "credits": 60
             }
           }
         }
@@ -607,7 +607,7 @@
           "routing": {
             "model": "gen4.5",
             "provider": "runway",
-            "configId": "preview-fast",
+            "configId": "production-video",
             "resolvedSettings": {
               "optimizeFor": "cost",
               "priceCeiling": 100
@@ -618,7 +618,7 @@
               "resolution": "720p"
             },
             "estimatedCost": {
-              "credits": 25
+              "credits": 60
             }
           }
         }
@@ -634,7 +634,7 @@
           "routing": {
             "model": "gen4_image",
             "provider": "runway",
-            "configId": "preview-fast",
+            "configId": "production-image",
             "resolvedSettings": {
               "optimizeFor": "cost",
               "priceCeiling": 100
@@ -658,7 +658,7 @@
           "routing": {
             "model": "gen4_image",
             "provider": "runway",
-            "configId": "preview-fast",
+            "configId": "production-image",
             "resolvedSettings": {
               "optimizeFor": "cost",
               "priceCeiling": 100
@@ -683,19 +683,19 @@
           "dryRun": false,
           "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
           "routing": {
-            "model": "eleven_v3",
+            "model": "eleven_music_v2_5",
             "provider": "elevenlabs",
-            "configId": "preview-fast",
+            "configId": "production-audio",
             "resolvedSettings": {
               "optimizeFor": "cost",
               "priceCeiling": 100
             },
             "resolvedInput": {
-              "type": "speech",
-              "voice": "preset"
+              "type": "music",
+              "voice": "none"
             },
             "estimatedCost": {
-              "credits": 2
+              "credits": 10
             }
           }
         }
@@ -706,19 +706,19 @@
         "body": {
           "dryRun": true,
           "routing": {
-            "model": "eleven_v3",
+            "model": "eleven_music_v2_5",
             "provider": "elevenlabs",
-            "configId": "preview-fast",
+            "configId": "production-audio",
             "resolvedSettings": {
               "optimizeFor": "cost",
               "priceCeiling": 100
             },
             "resolvedInput": {
-              "type": "speech",
-              "voice": "preset"
+              "type": "music",
+              "voice": "none"
             },
             "estimatedCost": {
-              "credits": 2
+              "credits": 10
             }
           }
         }
@@ -732,9 +732,9 @@
           "dryRun": false,
           "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
           "routing": {
-            "model": "trellis_2",
-            "provider": "microsoft",
-            "configId": "preview-fast",
+            "model": "tripo3d_h3_1",
+            "provider": "tripo",
+            "configId": "production-mesh",
             "resolvedSettings": {
               "optimizeFor": "cost",
               "priceCeiling": 100
@@ -743,7 +743,7 @@
               "outputFormat": "glb"
             },
             "estimatedCost": {
-              "credits": 30
+              "credits": 20
             }
           }
         }
@@ -754,9 +754,9 @@
         "body": {
           "dryRun": true,
           "routing": {
-            "model": "trellis_2",
-            "provider": "microsoft",
-            "configId": "preview-fast",
+            "model": "tripo3d_h3_1",
+            "provider": "tripo",
+            "configId": "production-mesh",
             "resolvedSettings": {
               "optimizeFor": "cost",
               "priceCeiling": 100
@@ -765,7 +765,7 @@
               "outputFormat": "glb"
             },
             "estimatedCost": {
-              "credits": 30
+              "credits": 20
             }
           }
         }
@@ -1565,7 +1565,7 @@
               "usedCredits": [
                 {
                   "model": "gen4.5",
-                  "amount": 125
+                  "amount": 120
                 }
               ]
             }
@@ -1578,7 +1578,7 @@
               "usedCredits": [
                 {
                   "apiKeyId": "0b5e7c1a-94d2-4f3b-8a6e-3d2c1b0a9f8e",
-                  "amount": 125
+                  "amount": 120
                 }
               ]
             }
@@ -1589,11 +1589,11 @@
               "usedCredits": [
                 {
                   "tag": "team:growth",
-                  "amount": 100
+                  "amount": 60
                 },
                 {
                   "tag": null,
-                  "amount": 25
+                  "amount": 60
                 }
               ]
             }
