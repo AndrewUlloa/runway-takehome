@@ -8,7 +8,7 @@ import { Button } from "@repo/shared/ui/button";
 import { useId } from "react";
 
 /** What a role decides in the playground. */
-type Ability = "run" | "share" | "gift" | "appeal";
+type Ability = "run" | "share" | "gift";
 
 /** Why the person's role stops them and who can help, or null if it doesn't. */
 export function useRoleStop(ability: Ability): string | null {
@@ -19,7 +19,6 @@ export function useRoleStop(ability: Ability): string | null {
     run: "run",
     share: "share",
     gift: "credits",
-    appeal: "people",
   }[ability] as Parameters<typeof may>[1];
   if (may(viewerOf(state), rule)) return null;
   const names = (who: Parameters<typeof may>[1]) => ({
@@ -41,8 +40,6 @@ export function useRoleStop(ability: Ability): string | null {
         "Your role can't send gifts or take them back. {people} can.",
         names("credits"),
       ),
-    appeal: () =>
-      t("Your role can't send appeals. {people} can.", names("people")),
   }[ability]();
 }
 

@@ -189,17 +189,20 @@ function Closed({
   const close = () => {
     if (!busy) setOpen(false);
   };
+  const heading = team
+    ? t("{organization} is closed", { organization })
+    : t("Your account is closed");
   return (
     <>
+      {/* The page it stands in for takes its own title away. */}
+      <title>{t("{page} · Runway Dev concept", { page: heading })}</title>
       <Offline>
         {t("You can't change anything until you're connected again.")}
       </Offline>
       <div className="console-head">
         <div>
           <h1 className="outline-none" ref={title} tabIndex={-1}>
-            {team
-              ? t("{organization} is closed", { organization })
-              : t("Your account is closed")}
+            {heading}
           </h1>
           <p>
             {closed.by === viewer.name

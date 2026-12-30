@@ -46,7 +46,6 @@ export function Pilot({ example }: { example: PilotExample }) {
   );
   const goBack = (label: string, variant: "secondary" | "ghost") => (
     <Button
-      aria-label={t("Use purchased credits")}
       blocked={busy || !online}
       busy={busy}
       onClick={() => save(() => setBack(true))}
