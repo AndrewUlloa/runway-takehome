@@ -4704,12 +4704,6 @@
       "fr": "Cette vidéo montre mon visage et je n’ai pas donné mon accord.",
       "pt-br": "Este vídeo mostra meu rosto e eu não concordei com isso."
     },
-    "This copies a video that I made and own.": {
-      "ja": "これは、私が制作し権利を持つ動画のコピーです。",
-      "ko": "제가 만들고 소유한 동영상을 복제한 것입니다.",
-      "fr": "Ceci copie une vidéo que j’ai réalisée et qui m’appartient.",
-      "pt-br": "Isto copia um vídeo que eu fiz e que me pertence."
-    },
     "This page breaks the Usage Policy.": {
       "ja": "このページは利用ポリシーに違反しています。",
       "ko": "이 페이지는 사용 정책을 위반합니다.",
@@ -4976,10 +4970,8 @@
     "The video shows a child being hurt.": {},
     "This page is an ad for a scam.": {},
     "Ask us to remove it": {},
-    "Send a copyright claim": {},
     "We hide the page as soon as you send this, even if something is missing. The person who shared it won't see your name or contact details.": {},
     "We hide the page as soon as you send this. Don't save or send us any images. If a child is in danger, contact your local emergency services.": {},
-    "If the claim is complete, we take the page down and send the person who shared it a copy, with your name and contact details.": {},
     "A child's safety": {},
     "Opens the copyright form": {},
     "Violence, hate, spam or another reason": {},
@@ -4988,12 +4980,10 @@
     "Page": {},
     "Page address": {},
     "Your full name": {},
-    "Which work is yours, and where can we see it?": {},
     "Email or phone": {},
     "Email for updates (optional)": {},
     "Type your full name to sign": {},
     "I believe in good faith that this was shared without consent. I'm the person shown, or I'm allowed to act for them.": {},
-    "I believe in good faith that this use isn't allowed. What I've said is accurate, and I own the work or act for its owner.": {},
     "We received your claim": {},
     "We'll check that it's complete. If it is, we take the page down and tell the person who shared it.": {},
     "The page is hidden while we review it.": {},
@@ -5016,7 +5006,18 @@
     "{parts}, your name": {},
     "Hidden": {},
     "You can turn the link off at any time. That doesn't remove copies other people saved, and Runway may keep content that was public.": {},
-    "Log in to see your links": {}
+    "Log in to see your links": {},
+    "Report your copyrighted work": {},
+    "We share this claim, including your contact details, with the person who shared the page.": {},
+    "A sample claim, filled in for you. Nothing is sent.": {},
+    "Your work": {},
+    "Where we can see it": {},
+    "Full name": {},
+    "Address": {},
+    "Phone": {},
+    "I believe in good faith that this use isn't allowed by the copyright owner, their agent or the law.": {},
+    "This information is accurate. Under penalty of perjury, I own the copyright or can act for the owner.": {},
+    "Check both boxes to continue.": {}
   },
   "import": {
     "Connect your Runway app account": {
