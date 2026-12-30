@@ -28,8 +28,8 @@ export function PlaygroundShell({ lang, route, section, children }: Props) {
         <>
           <nav aria-label={t("Site")} className="site-nav">
             <a href={localPath(ROUTES.home, lang)}>{t("Docs")}</a>
-            <span>{t("Models")}</span>
-            <a href="/api">{t("API reference")}</a>
+            <a href={localPath(ROUTES.models, lang)}>{t("Models")}</a>
+            <a href={localPath("/api", lang)}>{t("API reference")}</a>
             <a href={localPath(ROUTES.releases, lang)}>{t("Releases")}</a>
           </nav>
           <div className="site-nav ms-auto">

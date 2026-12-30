@@ -1,3 +1,4 @@
+import { ROUTES } from "@repo/shared/content/links";
 import { LANGS, localPath } from "@repo/shared/content/locales";
 import { wordsFor } from "@repo/shared/content/translate";
 import { LanguageMenu } from "@repo/shared/LanguageMenu";
@@ -22,6 +23,7 @@ export function PlatformShell({ route, ...props }: Props) {
   return (
     <>
       <Shell
+        home={localPath(ROUTES.home, lang)}
         {...props}
         languageMenu={
           route && (
