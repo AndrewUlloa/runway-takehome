@@ -1,6 +1,6 @@
 ---
 title: Warnings and appeals
-summary: Runway can suspend an account at once. You can ask for a review of any step.
+summary: Runway can suspend an account at once. Find the cause, then ask for a review by email.
 type: policy
 updated: 2026-12-30
 related:
@@ -36,7 +36,7 @@ A suspended account also makes every key return a `401`.
 
 ## Ask for a review
 
-You can ask about a warning or a restricted model too, not only a suspension.
+With the proposed steps, you could ask about a warning or a restricted model too, not only a suspension.
 
 1. Find the requests that were blocked, with their task IDs and times.
 2. Work out where they came from, and stop the cause.
