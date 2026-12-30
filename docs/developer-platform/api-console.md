@@ -334,7 +334,7 @@ Runway says it will suspend an account that makes too many moderated requests, t
 2. **Notice, then warning.** The organization sees which key and tag the requests came from, with the option to disable that key. The key is evidence and is not what gets punished.
 3. **Model restricted.** The organization loses one model. Every other model keeps working.
 4. **Organization suspended.** API calls return 401. Usage, invoices, key disabling and the appeal stay available.
-5. **Appeal.** The form says what a denial means before anything is sent. The result reads "Your account is restored" or "The suspension stays in place".
+5. **Appeal.** The form says what a denial means before anything is sent. The result reads "Your account is restored" or "The suspension stays in place". For an organization with a contract, the appeal form says "Your contract sets what happens to fees, credits and access" instead of the standard consequences.
 
 POL-2 also covers a restriction that is lifted and a serious case. POL-3 also covers more information needed and a decision that was already appealed.
 
@@ -512,10 +512,10 @@ Every screen is planned at 1440, 768 and 390 px in dark and light. The state of 
 | ACC-1 Sign up | Listed under ACC-1 above | R1 | Passed |
 | ACC-2 Log in | Listed under ACC-2 above | R1 | Passed |
 | ACC-3 Accept an invitation | Join, wrong account, expired, revoked, already a member | R3 | In review |
-| ACC-4 Accept changed terms | Listed under ACC-4 above. Organizations are R3 | R2 | In review |
+| ACC-4 Accept changed terms | Listed under ACC-4 above. Organizations are R3 | R2 | Passed |
 | ACC-5 Become a team | First invitation, Team view appears, invitation not accepted, back to one person | R3 | In review |
 | ACC-6 Leave or close | Leave, transfer, transfer declined, last admin, balance left, gifts not claimed, active keys, close, reopen | R3 | In review |
-| ACC-7 Choose emails | Listed under ACC-7 above | R2 | In review |
+| ACC-7 Choose emails | Listed under ACC-7 above | R2 | Passed |
 | ACC-8 Ask someone who can act | Ask, waiting, answered, inbox, nobody available, already asked, expired | R3 | In review |
 | ACC-9 Contact support | Listed under ACC-9 above. Enterprise contact is R3 | R1 | Passed |
 | PRJ-1 Create and switch | Listed under PRJ-1 above | R1 | Passed |
@@ -532,8 +532,8 @@ Every screen is planned at 1440, 768 and 390 px in dark and light. The state of 
 | USE-1 See cost | Listed under USE-1 above | R1 | Passed |
 | USE-2 Explain slowness | Listed under USE-2 above | R2 | Passed |
 | USE-3 Investigate a request | Listed under USE-3 above. Arriving from Performance is R2 | R1 | Passed |
-| USE-4 Compare projects | Listed under USE-4 above | R3 | In review |
-| USE-5 Large export | Listed under USE-5 above | R3 | In review |
+| USE-4 Compare projects | Listed under USE-4 above | R3 | Passed |
+| USE-5 Large export | Listed under USE-5 above | R3 | Passed |
 | LIM-1 Daily or spend limit | Limits, model menu, daily near and reached, project cap near and reached, key cap reached, change cap, buying limit, loading, didn't load, offline | R2 | Passed |
 | LIM-2 Concurrency | Requests waiting, Runway is busy | R2 | Passed |
 | LIM-3 Raise limits | Listed under LIM-3 above | R2 | Passed, except withdraw, which is new |
