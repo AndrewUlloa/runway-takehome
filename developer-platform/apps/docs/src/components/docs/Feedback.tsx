@@ -32,7 +32,9 @@ function saveSent() {
   }
 }
 
-type View = "question" | "form" | "helped" | "sent" | "earlier";
+/** "thanked" is after "No" without a note. */
+type View = "question" | "form" | "helped" | "thanked" | "sent" | "earlier";
+const isDone = (view: View) => view !== "question" && view !== "form";
 type Reason = "hard" | "old" | "missing" | "code" | "";
 
 /** "Was this page helpful?", and a short form after "No". Nothing leaves the
@@ -54,7 +56,7 @@ export const Feedback = localized(function Feedback() {
 
   // The button that was pressed is gone, so focus goes to what replaced it.
   useEffect(() => {
-    if (view === "helped" || view === "sent") done.current?.focus();
+    if (isDone(view) && view !== "earlier") done.current?.focus();
   }, [view]);
 
   const finish = (next: View) => {
@@ -70,16 +72,17 @@ export const Feedback = localized(function Feedback() {
     setTimeout(() => {
       if (navigator.onLine) {
         setStatus("idle");
-        finish("sent");
+        finish(note.trim() ? "sent" : "thanked");
       } else setStatus("failed");
     }, REQUEST_MS);
   };
 
-  if (view === "helped" || view === "sent" || view === "earlier")
+  if (isDone(view))
     return (
       <div className="feedback" data-done>
         <Done refTo={done}>
           {view === "helped" && t("Thanks. Glad it helped.")}
+          {view === "thanked" && t("Thanks for your feedback.")}
           {view === "sent" && t("Thanks. Your note was sent.")}
           {view === "earlier" && t("You sent feedback on this page today.")}
         </Done>

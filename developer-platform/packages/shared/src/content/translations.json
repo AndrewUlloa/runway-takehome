@@ -30855,6 +30855,12 @@
       "ko": "의견 추가하기",
       "fr": "Ajouter un message",
       "pt-br": "Adicionar outra mensagem"
+    },
+    "Thanks for your feedback.": {
+      "ja": "フィードバックをありがとうございます。",
+      "ko": "의견을 보내 주셔서 감사합니다.",
+      "fr": "Merci pour votre avis.",
+      "pt-br": "Agradecemos sua opinião."
     }
   }
 }
