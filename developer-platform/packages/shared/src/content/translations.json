@@ -5221,8 +5221,8 @@
     "Change card": {
       "ja": "カードを変更",
       "ko": "카드 변경",
-      "fr": "Changer de carte",
-      "pt-br": "Trocar cartão"
+      "fr": "Modifier la carte",
+      "pt-br": "Mudar cartão"
     },
     "Change limit": {
       "ja": "上限を変更",
@@ -6111,6 +6111,12 @@
       "ko": "결제를 볼 수는 있지만 바꿀 수는 없습니다. {people} 님이 크레딧을 추가할 수 있습니다.",
       "fr": "Vous pouvez voir la facturation, pas la modifier. Pour ajouter des crédits, voyez avec {people}.",
       "pt-br": "Você pode ver a cobrança, mas não mudá-la. Para adicionar créditos, fale com {people}."
+    },
+    "Change": {
+      "ja": "変更",
+      "ko": "변경",
+      "fr": "Modifier",
+      "pt-br": "Mudar"
     }
   },
   "keys": {
@@ -8119,7 +8125,7 @@
       "pt-br": "Suas mudanças não foram salvas"
     },
     "{used} of {cap}": {
-      "ja": "{cap}中{used}",
+      "ja": "{used} / {cap}",
       "ko": "{cap} 중 {used}",
       "fr": "{used} sur {cap}",
       "pt-br": "{used} de {cap}"
@@ -19907,7 +19913,7 @@
       "pt-br": "Ver as chaves da pessoa"
     },
     "Leave {organization}": {
-      "ja": "{organization}から退出",
+      "ja": "{organization}から退出する",
       "ko": "{organization}에서 나가기",
       "fr": "Quitter {organization}",
       "pt-br": "Sair de {organization}"
@@ -21354,9 +21360,9 @@
     },
     "Rename {organization}": {
       "ja": "{organization}の名前を変更",
-      "ko": "{organization} 이름 바꾸기",
+      "ko": "{organization} 이름 변경",
       "fr": "Renommer {organization}",
-      "pt-br": "Mudar o nome de {organization}"
+      "pt-br": "Renomear {organization}"
     },
     "People see the name on invitations and invoices.": {
       "ja": "名前は招待と請求書に表示されます。",
