@@ -24,6 +24,11 @@
   overflow-x: clip;
 }
 
+/* The releases have no sidebar, so the page takes its column too. */
+.shell[data-plain]:has(.ask-column) .surface {
+  grid-column: 1 / 3;
+}
+
 [data-ask-open] .ask-column {
   width: calc(var(--ask-width) + var(--gutter));
 }
@@ -86,6 +91,10 @@
   }
 
   .shell:has(.ask-column) > .site-footer {
+    grid-column: 1 / -1;
+  }
+
+  .shell[data-plain]:has(.ask-column) .surface {
     grid-column: 1 / -1;
   }
 

@@ -41,7 +41,7 @@ export const buttonVariants = cva(
         round: "size-8 flex-none rounded-full p-0",
         pill: "text-secondary min-h-8 rounded-full ps-2.5 pe-3",
         /** For a whole question, which can take two lines. */
-        wrap: "text-primary min-h-8 justify-start rounded-xl px-3 py-1.5 text-start font-normal",
+        wrap: "text-primary min-h-8 justify-start rounded-xl px-3 py-1.5 text-start",
         /** An icon alone on phones, where the header has no room for a label. */
         header:
           "text-primary min-h-10 rounded-xl px-4 max-md:size-8 max-md:min-h-8 max-md:rounded-md max-md:px-0",
