@@ -25,7 +25,15 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@repo/shared/ui/dropdown-menu";
-import { ChartColumn, ChevronsUpDown, LogOut, RotateCcw } from "lucide-react";
+import {
+  ChartColumn,
+  ChevronsUpDown,
+  Gift,
+  LogOut,
+  Mail,
+  RotateCcw,
+} from "lucide-react";
+import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useState } from "react";
 
@@ -71,6 +79,19 @@ export const AccountMenu = localized(function AccountMenu({ phone }: Props) {
         container={phone ? panel : undefined}
         side="top"
       >
+        {state?.account && (
+          <>
+            <DropdownMenuItem render={<Link href={to(ROUTES.emails)} />}>
+              <Mail aria-hidden size={16} strokeWidth={1.5} />
+              {t("Email settings")}
+            </DropdownMenuItem>
+            <DropdownMenuItem render={<Link href={to(ROUTES.gifts)} />}>
+              <Gift aria-hidden size={16} strokeWidth={1.5} />
+              {t("Gifts")}
+            </DropdownMenuItem>
+            <DropdownMenuSeparator />
+          </>
+        )}
         {/* Lets a visitor see what each role sees. */}
         {state && isTeam(state) && (
           <>

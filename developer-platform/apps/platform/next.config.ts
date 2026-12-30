@@ -33,6 +33,9 @@ const PAGES = [
   "console/retiring",
   "console/policy",
   "console/webhooks",
+  "console/terms",
+  "console/emails",
+  "console/exports",
   "console/help",
 ];
 
