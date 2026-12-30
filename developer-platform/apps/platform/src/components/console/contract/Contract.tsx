@@ -345,7 +345,7 @@ function Page({ id, state }: { id: ExampleId; state: DemoState }) {
             })}
           </p>
         </div>
-        <ul className="console-rows">
+        <ul className="console-rows" data-beside="roomy">
           {row(
             "extra-use",
             t("Extra use"),

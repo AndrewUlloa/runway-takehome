@@ -133,7 +133,7 @@ export function DisableDialog({
                         "{count}, and it will finish",
                         "{count}, and they will finish",
                       )
-                    : t("None"),
+                    : t("None running"),
                 ],
               ]}
             />
