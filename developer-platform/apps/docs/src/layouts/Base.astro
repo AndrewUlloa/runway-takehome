@@ -2,6 +2,7 @@
 import "@repo/shared/styles/fonts.css";
 import "../styles/app.css";
 import { type Lang, LOCALES } from "@repo/shared/content/locales";
+import type { Card } from "@repo/shared/content/social";
 import { THEME_SCRIPT } from "@repo/shared/content/theme-script";
 import { translator } from "@repo/shared/content/translate";
 import { Head } from "@repo/shared/Head";
@@ -13,9 +14,11 @@ interface Props {
   title?: string;
   description?: string;
   lang?: Lang;
+  /** The link preview of a page that content/pages.ts leaves out. */
+  card?: Card & { title: string; built?: boolean };
 }
 
-const { title, description, lang = "en" } = Astro.props;
+const { title, description, lang = "en", card } = Astro.props;
 ---
 
 <!doctype html>
@@ -24,7 +27,7 @@ const { title, description, lang = "en" } = Astro.props;
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script is:inline set:html={ANDROID_VIEWPORT} />
-    <Head page={findPage(Astro.url.pathname)} title={title} description={description} />
+    <Head page={findPage(Astro.url.pathname)} title={title} description={description} card={card} />
     <script is:inline set:html={THEME_SCRIPT} />
   </head>
   <body>
