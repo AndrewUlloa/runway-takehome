@@ -38,6 +38,15 @@ describe("search", () => {
     expect(names).toEqual([...new Set(names)]);
   });
 
+  it("finds an endpoint by its address, not by the language of its sample", () => {
+    expect(first("/v1/image_to_video")?.path).toBe("/api/image-to-video");
+    expect(first("image_to_video")?.path).toBe("/api/image-to-video");
+    const php = entriesFor("en").filter(({ words }) =>
+      words.split(" ").includes("curl_init"),
+    );
+    expect(php.map(({ path }) => path)).not.toContain("/api/image-to-video");
+  });
+
   it("ignores small words, but not when there is nothing else", () => {
     expect(first("how do I make my first video")?.path).toBe(
       "/guides/quickstart",

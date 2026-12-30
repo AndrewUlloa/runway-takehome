@@ -1,5 +1,10 @@
 /* The frame around every page: header, side navigation, footer and phone menu. */
 
+/* Keeps a section link, or focus moving backward, clear of the fixed header. */
+html:has(.shell) {
+  scroll-padding-block-start: calc(var(--size-docs-header) + var(--space-24));
+}
+
 .shell {
   --gutter: var(--space-12);
   --header: var(--size-docs-header);
@@ -50,6 +55,18 @@
   align-items: center;
   gap: var(--space-24);
   color: var(--color-text-tertiary);
+}
+
+/* With wide text spacing the links scroll, so the header still fits. The
+   padding leaves room for the focus ring. */
+@media (768px <= width < 1280px) {
+  .site-nav {
+    min-width: 0;
+    margin: -4px;
+    padding: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
 }
 
 .site-nav a {
@@ -239,6 +256,11 @@ a.nav-item {
   background: var(--color-bg-base);
 }
 
+/* Quiet text, in the links and in the menus' buttons. */
+.site-footer {
+  --color-text-primary: var(--color-text-secondary);
+}
+
 /* The footer hides the list's own fade, so it brings one along. */
 .shell:has(.sidebar) .site-footer::before {
   content: "";
@@ -403,6 +425,14 @@ html:has(.menu-panel:popover-open) {
   text-transform: uppercase;
 }
 
+/* High contrast colors remove the backgrounds that draw these lines. */
+@media (forced-colors: active) {
+  .site-nav [aria-current]::after,
+  .nav-item[aria-current]::before {
+    background: Highlight;
+  }
+}
+
 .menu-list .nav-item[aria-current] {
   background: var(--color-bg-selected);
 }
@@ -424,6 +454,13 @@ html:has(.menu-panel:popover-open) {
 }
 
 @media (width < 768px) {
+  html:has(.shell) {
+    scroll-padding-block-start: calc(
+      var(--size-docs-header-mobile) +
+      var(--space-24)
+    );
+  }
+
   .shell {
     --gutter: 0px;
     --header: var(--size-docs-header-mobile);
@@ -459,8 +496,14 @@ html:has(.menu-panel:popover-open) {
     margin-inline-start: 0;
   }
 
+  /* One row. The phone menu has the theme too, where a page has that menu. */
   .site-footer {
+    gap: 0;
     padding: var(--space-12) 3px;
+  }
+
+  .shell:has(.menu-panel) .footer-theme {
+    display: none;
   }
 }
 

@@ -30,3 +30,11 @@ export const itemVariants = cva(
 
 /** Keeps a list off the screen edges. */
 export const COLLISION_PADDING = 12;
+
+/** On phones a popup becomes a sheet at the bottom of the screen. The library
+ * places the popup with inline styles, so these have to win. */
+export const sheetLayer =
+  "max-sm:fixed! max-sm:inset-x-0! max-sm:top-auto! max-sm:bottom-0! max-sm:w-full! max-sm:transform-none!";
+export const sheetPopup =
+  "max-sm:max-h-[calc(100dvh-48px)]! max-sm:w-full! max-sm:max-w-none! max-sm:rounded-b-none! max-sm:border-x-0! max-sm:border-b-0! max-sm:pb-[max(16px,env(safe-area-inset-bottom))]!";
+export const sheetBackdrop = "fixed inset-0 z-50 bg-bg-scrim sm:hidden";

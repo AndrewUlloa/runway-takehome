@@ -7,14 +7,10 @@ import { useDemo } from "@repo/shared/sim/use-demo";
 import { ButtonLink } from "@repo/shared/ui/button";
 import { Plus } from "lucide-react";
 
-export function ProjectName() {
-  return <span className="project">{useDemo()?.account?.project}</span>;
-}
-
 /** The playground works without an account until the first run. */
 export const PlaygroundAccount = localized(function PlaygroundAccount() {
   const { t, to } = useText();
-  if (useDemo()?.account) return <CreditsLink />;
+  if (useDemo()?.account) return <CreditsLink trial />;
   return (
     <ButtonLink
       className="max-md:hidden"
@@ -27,16 +23,20 @@ export const PlaygroundAccount = localized(function PlaygroundAccount() {
   );
 });
 
-function CreditsLink() {
-  const { t, to, credits } = useText();
+/** In the playground, someone who has bought nothing sees their trial credits. */
+function CreditsLink({ trial = false }: { trial?: boolean }) {
+  const { t, to, credits, trialCredits } = useText();
   const state = useDemo();
+  const funds = state ? balance(state) : { trial: 0, paid: 0 };
   return (
     <ButtonLink
-      className="max-[359px]:px-1.5 lg:min-h-10 lg:rounded-xl lg:border-control-border-accessible lg:bg-action-secondary lg:px-4"
+      className="min-w-0 whitespace-normal text-balance text-end max-[359px]:px-1.5 lg:min-h-10 lg:rounded-xl lg:border-border-strong lg:bg-action-secondary lg:px-4"
       href={to(ROUTES.credits)}
     >
       <Plus aria-hidden className="max-lg:hidden" size={16} strokeWidth={1.5} />
-      {credits(state ? balance(state).paid : 0)}
+      {trial && funds.paid === 0
+        ? trialCredits(funds.trial)
+        : credits(funds.paid)}
       <span className="visually-hidden">{t(", open billing")}</span>
     </ButtonLink>
   );

@@ -1,0 +1,141 @@
+// The Markdown copy of a reference page. Models share most fields, so each
+// field is listed once with the models that have it.
+
+import { fence, markdownPage } from "@repo/shared/content/markdown";
+import { UPDATED } from "@repo/shared/content/page";
+import { API_VERSION } from "@repo/shared/sim/request";
+import {
+  FENCES,
+  SAMPLE_LANGUAGES,
+  type SampleLanguage,
+} from "../content/samples";
+import type { Group, Row } from "./fields";
+import { HOME, type Picker, type Reference, relatedTo } from "./reference";
+import { sampleIn } from "./sample-code";
+import { t } from "./text";
+
+const field = (row: Row, depth = 0, note = ""): string => {
+  const pad = "  ".repeat(depth);
+  const flags = [
+    row.type,
+    ...(row.required ? [t("required")] : []),
+    ...(row.deprecated ? [t("deprecated")] : []),
+  ].join(", ");
+  const values = row.values.length
+    ? ` ${t("Values: {values}.", { values: row.values.map((value) => `\`${value}\``).join(", ") })}`
+    : "";
+  const texts = [...row.texts, ...(note ? [note] : [])].join(" ");
+  return [
+    `${pad}- \`${row.name}\` (${flags})${texts ? `: ${texts}` : ""}${values}`,
+    ...row.meanings.map(({ value, text }) => `${pad}  - \`${value}\`: ${text}`),
+    ...row.groups.map((group) => fieldGroup(group, depth + 1)),
+  ].join("\n");
+};
+
+const fieldGroup = ({ title, text, rows }: Group, depth = 0): string =>
+  [
+    `${"  ".repeat(depth)}- ${title}${text ? `. ${text}` : ""}`,
+    ...rows.map((row) => field(row, depth + 1)),
+  ].join("\n");
+
+const fields = (rows: readonly Row[], groups: readonly Group[] = []) =>
+  [
+    ...rows.map((row) => field(row)),
+    ...groups.map((group) => fieldGroup(group)),
+  ].join("\n");
+
+function byVariant({ on, variants }: Picker) {
+  const seen = new Map<string, { row: Row; tags: string[] }>();
+  for (const { tag, rows } of variants)
+    for (const row of rows) {
+      if (row.name === on) continue;
+      const key = JSON.stringify(row);
+      const found = seen.get(key);
+      if (found) found.tags.push(tag);
+      else seen.set(key, { row, tags: [tag] });
+    }
+  const all = variants.length;
+  const code = (tags: readonly string[]) =>
+    tags.map((tag) => `\`${tag}\``).join(", ");
+  return [
+    `- \`${on}\` (string, required): ${t("One of these, and the other fields depend on it: {values}.", { values: code(variants.map(({ tag }) => tag)) })}`,
+    ...[...seen.values()]
+      .sort((a, b) => a.row.name.localeCompare(b.row.name))
+      .map(({ row, tags }) =>
+        field(
+          row,
+          0,
+          tags.length === all ? "" : t("For {values}.", { values: code(tags) }),
+        ),
+      ),
+  ].join("\n");
+}
+
+const json = (value: unknown) => fence("json", JSON.stringify(value, null, 2));
+
+export const samplesMarkdown = (code: Reference["code"]) =>
+  SAMPLE_LANGUAGES.map(({ id, label }) => {
+    const sample = sampleIn(code, id as SampleLanguage);
+    return `### ${label} (${t(sample.tag)})\n\n${fence(FENCES[sample.language], sample.code)}`;
+  }).join("\n\n");
+
+export function operationMarkdown(page: Reference) {
+  const { sections, picker, response, errors, examples, notes = [] } = page;
+  const requests = Object.entries(page.variants ?? {}).flatMap(([tag, code]) =>
+    "json" in code && typeof code.json === "string"
+      ? [`- \`${tag}\`: \`${JSON.stringify(JSON.parse(code.json))}\``]
+      : [],
+  );
+  const body = [
+    page.summary,
+    fence(
+      "http",
+      `${page.method} https://api.dev.runwayml.com${page.address}\nX-Runway-Version: ${API_VERSION}`,
+    ),
+    ...notes,
+    ...(sections.length
+      ? [
+          `## ${t("Parameters")}`,
+          ...sections.map(
+            ({ title, rows, groups }) =>
+              `### ${title}\n\n${picker && !rows.length && !groups.length ? byVariant(picker) : fields(rows, groups)}`,
+          ),
+        ]
+      : []),
+    `## ${t("Response")}`,
+    response.rows.length || response.groups.length
+      ? `${t("Status `{status}`.", { status: response.status })}\n\n${fields(response.rows, response.groups)}`
+      : t("Status `{status}`, with no body.", { status: response.status }),
+    ...examples
+      .filter(({ body }) => body !== undefined)
+      .map(
+        ({ status, title, body }) =>
+          `### ${t("{status} response", { status: String(status) })}${title ? `: ${title}` : ""}\n\n${json(body)}`,
+      ),
+    `## ${t("Errors")}`,
+    errors
+      .map(({ status, text, rows, groups }) =>
+        [
+          `- \`${status}\`: ${text}`,
+          ...rows.map((row) => field(row, 1)),
+          ...groups.map((group) => fieldGroup(group, 1)),
+        ].join("\n"),
+      )
+      .join("\n"),
+    `## ${t("Samples")}`,
+    samplesMarkdown(page.code),
+    ...(requests.length
+      ? [`## ${t("Request body for each choice")}`, requests.join("\n")]
+      : []),
+  ].join("\n\n");
+  return markdownPage({
+    title: page.title,
+    description: page.summary,
+    path: page.path,
+    updated: UPDATED,
+    related: relatedTo(page)
+      .map(({ path }) => path)
+      .filter((path) => path.startsWith(HOME)),
+    body,
+  });
+}

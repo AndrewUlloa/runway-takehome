@@ -128,7 +128,11 @@ export function Shell({
           >
             {t("Start the demo over")}
           </button>
-          <a className={buttonVariants()} data-slot="button" href="/llms.txt">
+          <a
+            className={cn(buttonVariants(), "max-md:hidden")}
+            data-slot="button"
+            href="/llms.txt"
+          >
             llms.txt
           </a>
           {languageMenu}

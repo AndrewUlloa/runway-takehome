@@ -4,7 +4,7 @@ import { roundUp } from "../components/analytics/Chart";
 import { linkCounts } from "../components/analytics/views";
 import { findPage } from "../content/pages";
 import {
-  clicksOf,
+  clicksByLink,
   daysOf,
   FEW_VISITS,
   figuresFor,
@@ -119,19 +119,14 @@ describe("sample figures", () => {
     for (const range of [7, 28, 90] as const) {
       const all = figuresFor(real.pages, range);
       const searches = searchFigures(real.searches, range);
+      const clicks = clicksByLink(real.links, all);
       const after = new Map<string, number>();
       for (const one of all) {
         for (const { name, value } of searchesAfter(one, all, searches))
           after.set(name, (after.get(name) ?? 0) + value);
         const arrived = real.links
           .filter(({ to }) => to === one.page.path)
-          .map((link) =>
-            clicksOf(
-              link,
-              all.find(({ page }) => page.path === link.from),
-              one,
-            ),
-          )
+          .map((link) => clicks.get(link) ?? 0)
           .reduce((sum, clicks) => sum + clicks, 0);
         expect(arrived, one.page.path).toBeLessThanOrEqual(one.people);
       }
@@ -139,6 +134,22 @@ describe("sample figures", () => {
       for (const { query, times } of searches)
         expect(after.get(query) ?? 0).toBeLessThanOrEqual(times);
     }
+  });
+
+  it("shares a page's visits between any number of links", () => {
+    const small = page("/policies/a", "policy");
+    const many = Array.from({ length: 300 }, (_, index) =>
+      page(`/guides/${index}`, "guide"),
+    );
+    const all = figuresFor([small, ...many], 28);
+    const links = many.map(({ path }) => ({
+      from: path,
+      to: small.path,
+      place: "text" as const,
+    }));
+    const sum = [...clicksByLink(links, all).values()].reduce((a, b) => a + b);
+    expect(sum).toBeGreaterThan(0);
+    expect(sum).toBeLessThanOrEqual(all[0].people);
   });
 
   it("starts a release on its day", () => {

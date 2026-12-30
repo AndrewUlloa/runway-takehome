@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { LANGS, LOCALES, localPath } from "@repo/shared/content/locales";
-import { markdownPath } from "@repo/shared/content/page";
+import { markdownPath, versionsOf } from "@repo/shared/content/page";
 import { PLATFORM_PAGES } from "@repo/shared/content/platform-pages";
 import { structuredData } from "@repo/shared/content/schema";
 import { HIDDEN, SITE, SOURCE } from "@repo/shared/content/site";
@@ -9,6 +9,8 @@ import { socialTags } from "@repo/shared/content/social";
 import { type Group, wordsFor } from "@repo/shared/content/translate";
 import { describe, expect, it } from "vitest";
 import { route } from "../../../../scripts/routes";
+import { OPERATIONS } from "../api/operations";
+import spec from "../api/spec.json";
 import { RELEASE_PAGES } from "../releases/pages";
 import { CONTENT } from "./content";
 import {
@@ -141,14 +143,17 @@ describe("discovery files", () => {
   it("lists every page, and only pages that exist", () => {
     const files = (folder: string) =>
       readdirSync(repo(folder), { recursive: true }).map(String);
+    // A page that isn't translated yet is listed in English only.
     const everyLanguage = (path: string) =>
-      LANGS.map((lang) => localPath(path, lang));
+      (findPage(path)?.versions ?? versionsOf(path)).map(
+        (version) => version.path,
+      );
     const built = [
       ...files("apps/docs/src/pages")
         .filter(
           (file) =>
             file.endsWith(".astro") &&
-            !/^(\[|releases|changelog|docs-analytics)/.test(file) &&
+            !/^(\[|api|releases|changelog|docs-analytics)/.test(file) &&
             !unlisted.includes(file),
         )
         .map((file) => `/${file.replace(".astro", "")}`),
@@ -156,9 +161,19 @@ describe("discovery files", () => {
         .filter((file) => file.endsWith("page.tsx"))
         .map((file) => `/${file.replace("/page.tsx", "")}`),
     ].flatMap(everyLanguage);
+    // One file makes a page for each operation in Runway's API. In English only.
+    const reference = [
+      "/api",
+      ...spec.map(({ at }) => OPERATIONS.find((entry) => entry.at === at)?.id),
+    ].map((id) => (id === "/api" ? id : `/api/${id}`));
     const written = CONTENT.map(({ path, lang }) => localPath(path, lang));
     expect(PAGES.map(({ path }) => path).sort()).toEqual(
-      [...built, ...written, ...RELEASE_PAGES.map(({ path }) => path)].sort(),
+      [
+        ...built,
+        ...written,
+        ...reference,
+        ...RELEASE_PAGES.map(({ path }) => path),
+      ].sort(),
     );
     for (const { path } of PAGES) {
       expect(llms()).toContain(`(${SITE}${markdownPath(path)})`);
@@ -238,12 +253,78 @@ describe("translated pages", () => {
       "apps/docs/src/components/ask/AskPanel.tsx": ["shared", "ask"],
       "apps/docs/src/components/ask/Composer.tsx": ["ask"],
       "apps/docs/src/components/ask/Conversation.tsx": ["shared", "ask"],
-      "apps/platform/src/components/console/AccountMenu.tsx": ["shared"],
+      "apps/platform/src/components/console/AccountMenu.tsx": [
+        "shared",
+        "console",
+      ],
       "apps/platform/src/components/console/HeaderState.tsx": [],
       "apps/platform/src/components/console/Offline.tsx": ["shared"],
       "apps/platform/src/components/terms.tsx": ["shared"],
       "packages/shared/src/components/ui/dialog.tsx": ["shared"],
       "packages/shared/src/components/ui/calendar.tsx": ["shared", "keys"],
+      "apps/platform/src/components/console/CreditsNotice.tsx": [
+        "shared",
+        "console",
+      ],
+      "apps/platform/src/components/console/Filter.tsx": ["shared", "console"],
+      "apps/platform/src/components/console/SampleButton.tsx": [
+        "shared",
+        "console",
+      ],
+      "apps/platform/src/components/console/UsageChart.tsx": [
+        "shared",
+        "console",
+      ],
+      "apps/platform/src/components/console/projects/ProjectSwitcher.tsx": [
+        "shared",
+        "console",
+      ],
+      "apps/platform/src/components/console/home/Home.tsx": [
+        "shared",
+        "console",
+        "home",
+      ],
+      "apps/platform/src/components/console/usage/Usage.tsx": [
+        "shared",
+        "console",
+        "usage",
+      ],
+      "apps/platform/src/components/console/usage/CustomDates.tsx": [
+        "shared",
+        "console",
+        "usage",
+      ],
+      "apps/platform/src/components/console/requests/Requests.tsx": [
+        "shared",
+        "console",
+        "requests",
+      ],
+      "apps/platform/src/components/console/requests/RequestDetail.tsx": [
+        "shared",
+        "console",
+        "requests",
+      ],
+      "apps/platform/src/components/console/use-console.ts": [
+        "shared",
+        "console",
+      ],
+      "apps/platform/src/components/console/usage/dates.ts": [
+        "shared",
+        "console",
+        "usage",
+      ],
+      "apps/platform/src/components/console/usage/series.ts": [
+        "shared",
+        "console",
+      ],
+      "apps/platform/src/components/console/requests/status.ts": [
+        "shared",
+        "console",
+        "requests",
+      ],
+      "packages/shared/src/sim/projects.ts": ["shared", "console"],
+      "packages/shared/src/components/ui/combobox.tsx": ["shared", "console"],
+      "packages/shared/src/components/ui/popover.tsx": ["shared"],
       "apps/platform/src/components/console/Billing.tsx": ["shared", "billing"],
       "apps/platform/src/components/console/Keys.tsx": ["shared", "keys"],
       "apps/platform/src/components/console/SignUp.tsx": ["shared", "sign-up"],

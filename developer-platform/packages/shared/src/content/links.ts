@@ -12,6 +12,9 @@ export const ROUTES = {
   playground: "/playground",
   releases: "/releases",
   changelog: "/changelog",
+  console: "/console",
+  usage: "/console/usage",
+  requests: "/console/requests",
 } as const;
 
 export interface NavItem {

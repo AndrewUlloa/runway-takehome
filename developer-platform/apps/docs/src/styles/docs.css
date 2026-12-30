@@ -62,7 +62,6 @@
   font-size: var(--text-heading-4);
   line-height: var(--text-heading-4--line-height);
   letter-spacing: var(--tracking-heading);
-  scroll-margin-block-start: calc(var(--header) + var(--space-24));
 }
 
 .article p {
@@ -456,13 +455,13 @@
     display: block;
   }
 
-  .article h2 {
+  /* The "On this page" bar stays under the header, so a section link, or focus
+     moving backward, has to clear both. The page clears the header itself. */
+  .article :is(h2, h3, a, button, [tabindex]) {
     scroll-margin-block-start: calc(
-      var(--header) +
       var(--size-touch-target) +
       2 *
-      var(--space-gutter) +
-      var(--space-16)
+      var(--space-gutter)
     );
   }
 }

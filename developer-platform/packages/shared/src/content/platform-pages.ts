@@ -14,6 +14,17 @@ const MODEL_ROWS = [
   { model: MODELS.aleph2, id: "aleph2", price: "28 a second, 56 at least" },
 ];
 
+const CONSOLE_ART = {
+  file: "console",
+  alt: {
+    en: "Keys, usage and billing. Console. Runway Dev",
+    ja: "APIキー、使用量、お支払い. コンソール. Runway Dev",
+    ko: "API 키, 사용량 및 결제. 콘솔. Runway Dev",
+    fr: "Clés, consommation et facturation. Console. Runway Dev",
+    "pt-br": "Chaves, uso e cobrança. Console. Runway Dev",
+  },
+};
+
 export const PLATFORM_PAGES = [
   ...page({
     path: ROUTES.signUp,
@@ -46,16 +57,7 @@ ${linked("Next: [add credits], then [create an API key].", ROUTES.credits, ROUTE
     summary:
       "Credits pay for API calls. One credit costs $0.01 and the smallest purchase is $10.",
     description: "Add simulated credits with a sample card.",
-    art: {
-      file: "console",
-      alt: {
-        en: "Keys, usage and billing. Console. Runway Dev",
-        ja: "APIキー、使用量、お支払い. コンソール. Runway Dev",
-        ko: "API 키, 사용량 및 결제. 콘솔. Runway Dev",
-        fr: "Clés, consommation et facturation. Console. Runway Dev",
-        "pt-br": "Chaves, uso e cobrança. Console. Runway Dev",
-      },
-    },
+    art: CONSOLE_ART,
     related: [ROUTES.keys, ROUTES.quickstart],
     body: (t, linked) => `
 ${t("One credit costs $0.01. The smallest purchase is $10, which buys 1,000 credits. An API call fails until the account has paid credits, even with a valid key.")}
@@ -133,12 +135,90 @@ ${t("Runs in this demo are simulated and return sample results.")}
 ${linked("Next: [make the same call from code].", ROUTES.quickstart)}
 `,
   }),
+  ...page({
+    path: ROUTES.console,
+    title: "Project home",
+    summary:
+      "What a project needs next, what it used in the last 30 days, and how well its requests are doing.",
+    description: "A project's setup steps, credits and request health.",
+    art: CONSOLE_ART,
+    related: [ROUTES.keys, ROUTES.usage, ROUTES.requests],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("A new project lists the steps before its first API request: create a project, create an API key, add credits, then send a request.")}
+
+${t("After the first request, the page shows:")}
+
+- ${t("Keys that expire within 14 days, and keys that expired in the last 30.")}
+- ${t("Credits for the last 30 days, by key.")}
+- ${t("The share of requests that worked in the last 24 hours, the typical time to a result, and what is running now.")}
+
+${t("A notice appears when credits will last a week or less at your current pace.")}
+
+${t("Choose Show sample activity in the account menu to fill this demo with an example account.")}
+
+${linked("See [usage] and [requests].", ROUTES.usage, ROUTES.requests)}
+`,
+  }),
+  ...page({
+    path: ROUTES.usage,
+    title: "Usage",
+    summary:
+      "Credits by day, API key, model and tag, as a chart, a table or a CSV file.",
+    description: "See which keys, models and tags used your credits.",
+    art: CONSOLE_ART,
+    related: [ROUTES.requests, ROUTES.credits, ROUTES.keys],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("Credits update hourly. Refunded tasks are left out. One credit costs $0.01.")}
+
+${t("Filter by dates, environment, key, model or tag. The address keeps the filters, so you can share the same view.")}
+
+- ${t("The chart stacks each day's credits by key. View as table shows the same numbers.")}
+- ${t("Choose a key to see its credits by model.")}
+- ${t("Download CSV gives one row for each day, key, model and tag. It adds up to the total on the page.")}
+
+${t("A disabled key keeps its past usage. The usage in this demo is made up.")}
+
+${linked("To see single calls, open [requests].", ROUTES.requests)}
+`,
+  }),
+  ...page({
+    path: ROUTES.requests,
+    title: "Requests",
+    summary:
+      "Every request from the last 30 days, with its status, time, cost and what to do when it fails.",
+    description: "Find a request, and see why it failed and what it cost.",
+    art: CONSOLE_ART,
+    related: [ROUTES.usage, ROUTES.playground],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("New requests appear as they arrive. Search by request ID, or filter by status, key or model.")}
+
+| ${[t("Status"), t("What it means"), t("Credits")].join(" | ")} |
+| --- | --- | --- |
+| ${t("Running")} | ${t("The model is working on it.")} | ${t("Shows what it costs if it finishes.")} |
+| ${t("Queued")} | ${t("Your account is at its limit for this model. It starts by itself.")} | ${t("Shows what it costs if it finishes.")} |
+| ${t("Succeeded")} | ${t("The result is ready.")} | ${t("Charged.")} |
+| ${t("Failed")} | ${t("The model had a problem, or the account was out of credits.")} | ${t("Returned, or never charged.")} |
+| ${t("Refused")} | ${t("The input or the output appears to break the Usage Policy.")} | ${t("Charged for a refused input. Returned for a refused output.")} |
+| ${t("Cancelled")} | ${t("Someone cancelled it.")} | ${t("Charged if the model had started.")} |
+
+${t("What you sent stays hidden until you choose Show, because it can include personal details. Inputs and outputs are kept for 30 days.")}
+
+${t("The requests in this demo are made up.")}
+
+${linked("See [usage] for totals.", ROUTES.usage)}
+`,
+  }),
 ];
 
-/** One of these pages, in one language. */
+/** One of these pages, in one language, or in English until it's translated. */
 export function platformPage(route: string, lang: Lang) {
   const path = localPath(route, lang);
-  const found = PLATFORM_PAGES.find((entry) => entry.path === path);
+  const found =
+    PLATFORM_PAGES.find((entry) => entry.path === path) ??
+    PLATFORM_PAGES.find((entry) => entry.path === route);
   if (!found) throw new Error(`Add ${path} to platform-pages.ts.`);
   return found;
 }

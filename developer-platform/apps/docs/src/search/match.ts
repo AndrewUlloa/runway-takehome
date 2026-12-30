@@ -93,14 +93,14 @@ function scoreWord({ fields }: Prepared, word: string) {
     else if (word.length > 1 && words.some((item) => item.startsWith(word)))
       best = Math.max(best, weight * 0.7);
   }
-  if (best) return best;
   const parts = partsOf(word);
-  if (parts.length < 2) return 0;
+  if (parts.length < 2) return best;
   // Every part has to be in the same field.
   const found = fields.find(({ words }) =>
     parts.every((part) => words.includes(part)),
   );
-  return (found?.weight ?? 0) * 0.6;
+  // A title that spells a name another way beats a page that mentions it.
+  return Math.max(best, (found?.weight ?? 0) * 0.6);
 }
 
 function search(pages: readonly Prepared[], words: readonly string[]) {

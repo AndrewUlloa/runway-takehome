@@ -194,17 +194,33 @@ export const total = (
   key: "people" | "agents" | "copies" | "succeeded" | "votes" | "helpful",
 ) => add(figures.map((item) => item[key] ?? 0));
 
-/** How often people followed a link. The quieter page sets the limit, so a page
- * doesn't get more people from links than it has. */
-export const clicksOf = (
-  link: GraphLink,
-  from?: PageFigures,
-  to?: PageFigures,
-) =>
-  Math.round(
-    Math.min(from?.people ?? 0, to?.people ?? 0) *
-      (0.01 + 0.09 * chance(`${link.from}>${link.to}${link.place}`)),
+/** At most this share of a page's visits comes from links in the docs. The rest
+ * comes from search, assistants and other sites. */
+const FROM_LINKS = 0.7;
+
+/** How often people followed each link. The links into a page share its visits,
+ * so they never add up to more than it has, however many there are. */
+export function clicksByLink(
+  links: readonly GraphLink[],
+  figures: readonly PageFigures[],
+) {
+  const people = new Map(figures.map((one) => [one.page.path, one.people]));
+  const tries = links.map(({ from, to, place }) => ({
+    to,
+    clicks:
+      (people.get(from) ?? 0) * (0.01 + 0.09 * chance(`${from}>${to}${place}`)),
+  }));
+  const into = new Map<string, number>();
+  for (const { to, clicks } of tries)
+    into.set(to, (into.get(to) ?? 0) + clicks);
+  return new Map(
+    links.map((link, index) => {
+      const { to, clicks } = tries[index];
+      const room = ((people.get(to) ?? 0) * FROM_LINKS) / (into.get(to) || 1);
+      return [link, Math.floor(clicks * Math.min(1, room))];
+    }),
   );
+}
 
 /** Why people said a page did not help. */
 export function reasonsFor({ page, votes, helpful }: PageFigures) {
