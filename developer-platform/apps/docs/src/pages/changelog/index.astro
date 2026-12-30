@@ -38,7 +38,7 @@ const linkOf = ({ post, model }: Change) =>
       {DAYS_OF_CHANGES.map(({ date, changes }) => (
         <section class="day" data-day={date}>
           <h2 id={date} tabindex="-1"><time datetime={date}>{longDate(date, "en")}</time></h2>
-          <ul>
+          <ul class="day-changes">
             {changes.map((change) => (
               <li data-category={change.category}>
                 <p class="release-meta">{change.category}</p>
