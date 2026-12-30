@@ -129,20 +129,20 @@ const NEXT = [
         <h2 id="save-your-key">{t("Save your key")}</h2>
         <p><ByLanguage client:load texts={byLanguage("reader", t)} /></p>
         <p>{t("On macOS and Linux:")}</p>
-        <CodeBlock client:load code={SAVE_KEY} copyLabel={t("Copy key command")} title={t("Terminal")} words={words} />
+        <CodeBlock client:load code={SAVE_KEY} name={`${t("Save your key")}, macOS, Linux`} copyLabel={t("Copy key command")} title={t("Terminal")} words={words} />
         <p>{t("On Windows, run this and then open a new terminal:")}</p>
-        <CodeBlock client:load code={SAVE_KEY_WINDOWS} copyLabel={t("Copy key command for Windows")} title={t("Terminal")} words={words} />
+        <CodeBlock client:load code={SAVE_KEY_WINDOWS} name={`${t("Save your key")}, Windows`} copyLabel={t("Copy key command for Windows")} title={t("Terminal")} words={words} />
       </section>
 
       <section>
         <h2 id="install"><ByLanguage client:load texts={install} /></h2>
-        <Install client:load words={words} />
+        <Install client:load name={t("Install the SDK")} words={words} />
       </section>
 
       <section>
         <h2 id="send-a-prompt">{t("Send a prompt")}</h2>
         <p><ByLanguage client:load texts={byLanguage("send", t)} /></p>
-        <CodeSamples client:load request={QUICKSTART.request} words={words} />
+        <CodeSamples client:load request={QUICKSTART.request} name={t("Send a prompt")} words={words} />
       </section>
 
       <section>

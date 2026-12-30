@@ -18,11 +18,20 @@ interface Props {
   card?: Card & { title: string };
 }
 
+/** Some of these pages share a title with a guide, so theirs say what they are. */
+const kindOf = ({ path, type }: Page) => {
+  if (path.startsWith("/api/")) return "API reference";
+  return type === "model" ? "Model" : undefined;
+};
+
 export function Head({ page, card, ...props }: Props) {
+  const t = translator(page?.lang ?? "en");
+  const kind = page && kindOf(page);
+  const name = page?.title ?? "";
   const title =
     props.title ??
-    translator(page?.lang ?? "en")("{page} · Runway Dev concept", {
-      page: page?.title ?? "",
+    t("{page} · Runway Dev concept", {
+      page: kind ? `${name} · ${t(kind)}` : name,
     });
   const description = props.description ?? page?.description ?? "";
   return (
