@@ -83,7 +83,6 @@ function HomePage({ state, project, keys }: Console) {
     <>
       <ButtonLink
         blocked={!online}
-        className="max-md:flex-1"
         href={to(ROUTES.playground)}
         size="page"
         variant="secondary"
@@ -93,7 +92,6 @@ function HomePage({ state, project, keys }: Console) {
       {makesKeys && (
         <ButtonLink
           blocked={!online}
-          className="max-md:flex-1"
           href={`${to(ROUTES.keys)}?create`}
           size="page"
           variant="secondary"

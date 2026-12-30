@@ -153,7 +153,7 @@ export function BillingNotice({
                   },
                 )
               : t("Your case number is {number}.", { number: CASE })
-          } ${t("We'll reply to {email}.", { email: SAMPLE_EMAIL })}`,
+          } ${t("We'll reply to {email}.", { email: question.email ?? SAMPLE_EMAIL })}`,
           button("case", t("View case")),
         );
       break;

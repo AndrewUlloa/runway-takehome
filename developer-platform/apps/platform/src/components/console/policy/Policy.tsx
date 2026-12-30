@@ -157,6 +157,7 @@ function PolicyPage({
         </div>
         <div className="status-content">
           <AppealForm
+            email={viewerOf(state).email}
             example={example}
             onCancel={leave}
             onSent={() => {

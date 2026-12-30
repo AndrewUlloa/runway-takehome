@@ -19,6 +19,8 @@ export type Topic =
   | "other";
 
 interface Props {
+  /** Who gets the reply. */
+  email?: string;
   signedOut?: boolean;
   topic?: Topic;
   /** What goes with the message, such as the request it is about. */
@@ -31,6 +33,7 @@ interface Props {
  * details. Nothing is sent or saved. */
 export function SupportForm({
   signedOut,
+  email = SAMPLE_EMAIL,
   topic: from = undefined,
   details,
   back,
@@ -88,7 +91,7 @@ export function SupportForm({
             {t("We got your message")}
           </h2>
           <p className="text-text-secondary">
-            {t("We'll reply to {email}.", { email: SAMPLE_EMAIL })}{" "}
+            {t("We'll reply to {email}.", { email })}{" "}
             {t("Your case number is {number}.", {
               number: signedOut ? "20419" : "20418",
             })}{" "}
@@ -132,7 +135,7 @@ export function SupportForm({
           label={t("Your email")}
           readOnly
           type="email"
-          value={SAMPLE_EMAIL}
+          value={email}
         />
       )}
       <Field
@@ -188,9 +191,7 @@ export function SupportForm({
               ? t("Try again")
               : t("Send message")}
         </Button>
-        {!signedOut && (
-          <Hint>{t("We'll reply to {email}.", { email: SAMPLE_EMAIL })}</Hint>
-        )}
+        {!signedOut && <Hint>{t("We'll reply to {email}.", { email })}</Hint>}
         <p className="visually-hidden" role="status">
           {busy ? t("Sending…") : ""}
         </p>
