@@ -570,6 +570,8 @@ DR30 to DR34 are fixed. Four smaller points on the new work:
 | DR39 | Should fix | Comparison link ready | The public page shows what each result cost and how long it took, but "Visible" doesn't list them. Add "prices and run times" (S2). |
 | DR40 | Should fix | Change what a comparison shows | The rights box returns for a newly shown prompt or input video. Do the same when a result is added to the page. |
 
+DR37 to DR40 are fixed in `19f722b`. DR37 and DR39 were checked on the gift and sharing boards exported at 01:47 UTC, and DR38 on the gift page at 390, dark. DR40 was checked in the spec text only.
+
 These pass: the 100 to 10,000 credit range as an assumption, taking back an unclaimed gift, the claim winning a tie, and the shared comparison, which has "Made with AI", both models, Report and the rights box. A limit for each gift doesn't limit the total someone can send, so whether a daily or monthly total is needed is one more point for the lawyer, with C3 and C7.
 
 ### Gift terms, draft points
@@ -581,7 +583,7 @@ The designs link to "Gift terms", which Runway doesn't have. This is what the pa
 3. The sender can take a gift back until someone claims it. After 30 days, an unclaimed gift returns in full.
 4. The person who claims it accepts the Terms of Use and Usage Policy first. Claimed credits never expire, carry no fees, and work in the playground and the API.
 5. Credits can't be exchanged for cash, except where the law requires it.
-6. If the payment behind a gift is refunded or disputed, an unclaimed gift is canceled. If it was claimed, the claimer keeps it, and Runway takes the same number of purchased credits from the sender. If there aren't enough, Runway takes what is there, doesn't charge the sender's card, and support contacts them.
+6. If the payment behind a gift is refunded or disputed, an unclaimed gift is canceled. If it was claimed, the claimer keeps it, and Runway takes the same number of purchased credits from the sender. It never takes gifted, trial, daily or promotional credits. If there aren't enough, Runway takes the purchased credits that are left, doesn't charge the sender's card, and support contacts them.
 7. The sender may earn 250 promotional credits if someone new claims the gift and later buys credits, up to 1,000 a month. They expire after 12 months. The sender isn't told who claimed the gift or what they bought.
 8. If the sender's organization closes, the gift can still be claimed until its date, and no reward is paid.
 
