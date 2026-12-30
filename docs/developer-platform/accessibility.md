@@ -376,6 +376,8 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | PLY-4 | `create-key`, `save-key*`, `copied`, `copy-failed`, `close-without-copying`, `menu-languages`, files dated 30 December 2026 00:45 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | PLY-10, and the page for a shared comparison (PLY-7) | `compare-*`, `shared-comparison-*`, files dated 30 December 2026 01:30 to 01:47 UTC, notes at commit 19f722b | Pass | Pass | Pass | Design only. The share dialog is in the next row. Keyboard, screen reader and zoom not checked |
 | PLY-7, share menu and share dialog | `menu-share-*`, `share-form-*`, `share-ready-*`, `states-sharing`, files dated 30 December 2026 02:00 to 02:01 UTC, notes at commit bfb00c9 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| PLY-8, gifts | `gift-*`, `gifts-*`, `states-gifts`, files as of 30 December 2026 02:01 UTC, notes at commit bfb00c9 | Fail | Fail | Fail | PLY-8-A, PLY-8-B and PLY-8-C at every size |
+| PLY-9, reports, and appeals (PLY-7) | `states-sharing`, `states-reports-and-appeals`, files as of 30 December 2026 02:01 UTC, notes at commit bfb00c9 | In review | In review | In review | PLY-9-A to PLY-9-D at every size |
 | All emails | 134 emails, 5 languages, built from commit c0fbb88. Phone is 390 px, desktop is 640 px, tablet does not apply | Pass | Not applicable | Pass | EM-A to EM-G are fixed. Email clients and screen readers not checked |
 
 Design tokens passed on 29 December 2026, after the requested changes were rechecked. See "Design system tokens".
@@ -509,6 +511,20 @@ I reviewed the share menu, every `share-form` and `share-ready` image, and the s
 | PLY-7-B | All | Fixed. The link-ready step has Done and Close, and the gift link step has Done |
 | PLY-7-C | All | Fixed. The notes and drawings cover creating, a failed link, 30 seconds with no answer and a failed copy. Create link shows its reason beside it |
 | PLY-7-D | All | Fixed. The description is optional, and each video is named by its place and model, such as "Video 1 of 2, Gen-4.5" |
+
+#### Gift and report findings (PLY-8, PLY-9)
+
+I viewed every `gift` and `gifts` image and the three boards, which are dark only. Text and field contrast is fine.
+
+| ID | Size | Needed before a pass |
+| --- | --- | --- |
+| PLY-8-A | All | **Open, blocking.** On the Gifts page the chosen filter is marked only by slightly heavier text and a fill of 1.12:1 in light and 1.27:1 in dark. The state needs 3:1 (WCAG 1.4.11). Use a border, an underline or a check mark. History and Shared use the same filter |
+| PLY-8-B | All | **Open.** The notes must cover creating a gift link, taking a gift back and claiming a gift: what is off while it works, a failure, and 30 seconds with no answer. Credits move in all three, so each message says where the credits are |
+| PLY-8-C | All | **Open.** The notes must name the row menu with its gift, say where focus goes after a gift is taken back and its menu is gone, and say what is announced when a filter changes. Draw the Gift credits form at 390 and 320 px |
+| PLY-9-A | Phone, tablet | **Open.** No form is drawn at these sizes or in light. Draw the copyright form, which is the longest, at 390 px in light and at 320 px, with its fixed parts |
+| PLY-9-B | All | **Open.** The notes must cover sending, a failed send and 30 seconds with no answer. For the two reasons that hide the page at once, the message must say whether the page is hidden |
+| PLY-9-C | All | **Open.** The notes must cover the other field errors, such as no reason chosen, a missing or wrong email, and an empty description, with focus on the first one. No reason is chosen when the form opens. Contact fields can be filled by the browser |
+| PLY-9-D | All | **Open.** In the counter-notice form, changing the country changes the court statement. Clear that box when the statement changes, and announce the change politely |
 
 #### Compare findings (PLY-10)
 
