@@ -18,6 +18,30 @@ interface Props {
   words?: Words;
 }
 
+/** Only drawn while the menu is open, so it can read the address. What follows
+ * the "?", such as a filter, goes along to the other language. */
+function Versions({ lang, versions }: Pick<Props, "lang" | "versions">) {
+  const { search } = window.location;
+  return versions.map((version) => (
+    <DropdownMenuItem
+      key={version.lang}
+      render={
+        <a
+          aria-current={version.lang === lang ? "true" : undefined}
+          href={`${version.path}${search}`}
+          hrefLang={LOCALES[version.lang].html}
+          lang={LOCALES[version.lang].html}
+        />
+      }
+    >
+      {LOCALES[version.lang].name}
+      {version.lang === lang && (
+        <Check aria-hidden size={16} strokeWidth={1.5} />
+      )}
+    </DropdownMenuItem>
+  ));
+}
+
 /** The globe in the header. It links to the same page in the other languages. */
 export function LanguageMenu({ lang, versions, words }: Props) {
   const { t } = useText(words);
@@ -32,25 +56,7 @@ export function LanguageMenu({ lang, versions, words }: Props) {
         <Globe aria-hidden size={18} strokeWidth={1.5} />
       </DropdownMenuTrigger>
       <DropdownMenuContent>
-        {versions.map((version) => (
-          <DropdownMenuItem
-            key={version.lang}
-            render={
-              // biome-ignore lint/a11y/useAnchorContent: the item fills it in
-              <a
-                aria-current={version.lang === lang ? "true" : undefined}
-                href={version.path}
-                hrefLang={LOCALES[version.lang].html}
-                lang={LOCALES[version.lang].html}
-              />
-            }
-          >
-            {LOCALES[version.lang].name}
-            {version.lang === lang && (
-              <Check aria-hidden size={16} strokeWidth={1.5} />
-            )}
-          </DropdownMenuItem>
-        ))}
+        <Versions lang={lang} versions={versions} />
       </DropdownMenuContent>
     </DropdownMenu>
   );
