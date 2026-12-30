@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { activityOf } from "../key-activity";
 import { QUICKSTART } from "../presets";
 import { FIRST_PROJECT, projectsOf } from "../projects";
 import {
@@ -124,6 +125,21 @@ describe("the sample account", () => {
         const ids = requestsOf(at, FIRST_PROJECT, now).map(({ id }) => id);
         expect(new Set(ids).size).toBe(ids.length);
       }
+  });
+
+  it("shows a used key's requests in its last hours, even at night", () => {
+    for (let hour = 0; hour < 24; hour++) {
+      const now = new Date(2026, 11, 30, hour, 26).getTime();
+      const at = loadSample(account, now);
+      for (const name of ["Production web", "Render worker", "Mobile app"]) {
+        const key = at.keys.find((one) => one.name === name);
+        if (!key) throw new Error(`No key called ${name}`);
+        const { hours, day } = activityOf(at, key, now);
+        const made = sum(hours.map((one) => one.made));
+        expect(made, `${name} at ${hour}:26`).toBeGreaterThan(0);
+        expect(made).toBeLessThanOrEqual(day);
+      }
+    }
   });
 
   it("takes new requests off the balance", () => {

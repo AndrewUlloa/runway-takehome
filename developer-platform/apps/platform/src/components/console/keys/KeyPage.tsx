@@ -339,7 +339,7 @@ export function KeyPage({
             >
               <Ellipsis {...icon} />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
+            <DropdownMenuContent align="end" wide>
               <DropdownMenuItem onClick={() => location.assign(usageLink)}>
                 <ChartColumn {...icon} />
                 {t("See usage")}

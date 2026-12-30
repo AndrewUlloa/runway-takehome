@@ -29,6 +29,7 @@ export function DropdownMenuContent({
   container,
   sheet,
   closeLabel,
+  wide,
   children,
 }: Pick<Menu.Positioner.Props, "align" | "anchor" | "side" | "children"> & {
   /** Where to put the menu, when that can't be the page itself. */
@@ -37,6 +38,8 @@ export function DropdownMenuContent({
   sheet?: string;
   /** Names the sheet's close button. */
   closeLabel?: string;
+  /** Gives the actions of a small button room beside their icons. */
+  wide?: boolean;
 }) {
   const { textLang } = useText();
   const phone = useMedia("(width < 640px)");
@@ -52,7 +55,11 @@ export function DropdownMenuContent({
         sideOffset={6}
       >
         <Menu.Popup
-          className={cn(...popup, sheet && ["max-sm:px-2!", sheetPopup])}
+          className={cn(
+            ...popup,
+            wide && "min-w-60",
+            sheet && ["max-sm:px-2!", sheetPopup],
+          )}
           data-slot="dropdown-menu"
           lang={textLang}
         >

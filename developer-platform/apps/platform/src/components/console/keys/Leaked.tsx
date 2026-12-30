@@ -139,7 +139,7 @@ export function Leaked({
               "Remove the key from the repository and its history. Then check Requests for anything you don't recognize.",
             )}{" "}
             <a
-              className="font-medium underline underline-offset-2"
+              className="font-medium text-text-primary underline underline-offset-2"
               href={`${to(ROUTES.requests)}?key=${encodeURIComponent(item.id)}`}
             >
               {t("See requests")}

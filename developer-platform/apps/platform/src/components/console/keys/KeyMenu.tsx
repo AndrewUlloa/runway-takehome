@@ -58,7 +58,7 @@ export function KeyMenu({
       >
         <Ellipsis {...icon} />
       </DropdownMenuTrigger>
-      <DropdownMenuContent>
+      <DropdownMenuContent wide>
         <DropdownMenuItem onClick={() => setQuery({ key: item.id }, true)}>
           <Eye {...icon} />
           {t("See details")}

@@ -204,7 +204,7 @@ export function RouterList({
                     >
                       <Ellipsis {...icon} />
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent>
+                    <DropdownMenuContent wide>
                       <CopyItem onSay={setCopied} text={id}>
                         {t("Copy ID")}
                       </CopyItem>
