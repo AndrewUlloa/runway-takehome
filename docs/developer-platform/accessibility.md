@@ -214,19 +214,20 @@ Built pages are reviewed separately from the designs. A pass here covers what th
 
 ### Current results
 
-Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version was 0d50d9f when the docs were checked. Later commits may not be live. The newest checks are 3a5c948 (pull request 66), bdc51a3 (pull request 77), 2f32514 (the shared platform branch, `claude/project-thread-n8hslj`), e4b35f8 (pull request 80), 4a7d757 (pull request 89) and c2b4f18 (pull request 90).
+Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version was 0d50d9f when the docs were checked. Later commits may not be live. The newest checks are 3a5c948 (pull request 66), bdc51a3 (pull request 77), 2f32514 (the shared platform branch, `claude/project-thread-n8hslj`), e4b35f8 (pull request 80), 4a7d757 (pull request 89), c2b4f18 (pull request 90) and 5db9ace (the shared branch again).
 
 | Page | Flows | Commit | Phone | Tablet | Desktop | Open findings |
 | --- | --- | --- | --- | --- | --- | --- |
 | All 229 docs pages and the 404 page | DOC-1 and the other docs flows | 0d50d9f | Pass | Pass | Pass | BLD-G, BLD-H, BLD-I, notes only |
+| API reference, 75 pages in all five languages | DOC-1 | 5db9ace | Pass | Pass | Pass | |
 | Sign-up | ACC-1 | 66239cd | Pass | Pass | Pass | |
 | API keys, creating and disabling a key | KEY-1, KEY-list | 66239cd, disabling at 2f32514 | Pass | Pass | Pass | |
 | Key details, with expiry, rotation, caps and all 11 examples | KEY-2 to KEY-5, KEY-7 | 2f32514 | Pass | Pass | Pass | |
-| Billing, with receipts, autobilling, cards and questions about a charge | BIL-1 to BIL-5 | 2f32514 | Pass | Pass | Pass | |
+| Billing, with receipts, autobilling, cards and questions about a charge | BIL-1 to BIL-5 | 2f32514, roles at 5db9ace | Pass | Pass | Pass | |
 | Billing, choosing "Your account" in the example picker | BIL-1 to BIL-5 | 4a7d757 | Pass | Pass | Pass | |
-| Limits, with caps and asking for more | LIM-1 to LIM-3 | 2f32514 | Pass | Pass | Pass | |
+| Limits, with caps and asking for more | LIM-1 to LIM-3 | 2f32514, roles at 5db9ace | Pass | Pass | Pass | |
 | Limits, choosing "Your account" in the example picker | LIM-1 to LIM-3 | 4a7d757 | Pass | Pass | Pass | |
-| Members, inviting, roles, removing a person and reviewing their keys | ACC-5, KEY-6 | 2f32514 | Pass | Pass | Pass | |
+| Members, inviting, roles, removing a person and reviewing their keys | ACC-5, KEY-6 | 2f32514, roles at 5db9ace | Pass | Pass | Pass | |
 | Invitation page, all 5 examples, and "You left" | ACC-3, ACC-6 | 2f32514 | Pass | Pass | Pass | |
 | Approvals, asking and answering | ACC-8 | 2f32514 | Pass | Pass | Pass | |
 | Organization settings, renaming, transferring, leaving and closing | ACC-6 | 2f32514 | Pass | Pass | Pass | |
@@ -247,10 +248,10 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | Project settings | PRJ-2, PRJ-3 | f1040dc, languages at a2985ce, roles at c2b4f18 | Pass | Pass | Pass | |
 | Model Routers | PRJ-4 | f1040dc, fixes at a2985ce and f9f33ec, roles at c2b4f18 | Pass | Pass | Pass | |
 | Security, audit log | ENT-2 | a2985ce, fixes at f9f33ec, roles at c2b4f18 | Pass | Pass | Pass | |
-| Billing by contract, all 15 examples | ENT-3, ENT-5 | a2985ce, roles at c2b4f18 | Pass | Pass | Pass | |
+| Billing by contract, all 15 examples | ENT-3, ENT-5 | a2985ce, roles at 5db9ace | Pass | Pass | Pass | |
 | Company login and recovery codes, all 9 examples | ENT-4 | e4ffcf5 | Pass | Pass | Pass | |
 | API status, all 6 examples and both incidents | INT-3 | e4ffcf5 | Pass | Pass | Pass | |
-| Retiring model, all 9 examples | INT-2 | f9f33ec | Pass | Pass | Pass | |
+| Retiring model, all 9 examples | INT-2 | f9f33ec, roles at 5db9ace | Pass | Pass | Pass | |
 | Policy and appeals, all 19 examples | POL-1 to POL-3 | 537b6d5, changes at 3a5c948, roles at c2b4f18 | Pass | Pass | Pass | BLD-AB, BLD-AO, notes only |
 | Webhooks, all 7 examples | INT-1 | 537b6d5, fix at bcfa8ea, roles at c2b4f18 | Pass | Pass | Pass | BLD-AB, note only |
 | Changed terms, all 14 examples, and the notice on Home | ACC-4 | bcfa8ea | Pass | Pass | Pass | |
@@ -260,9 +261,9 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | Gifts list, sending and taking back a gift | PLY-8 | f279af1, roles at c2b4f18 | Pass | Pass | Pass | |
 | Gift page, claiming a gift | PLY-8 | f279af1, translations at 828a4f0, roles at c2b4f18 | Pass | Pass | Pass | |
 | Sharing a result and turning a link off | PLY-7 | f279af1 | Pass | Pass | Pass | |
-| Shared list, with pages taken down and links from people who left | PLY-7 | 828a4f0, translations at bdc51a3, roles at c2b4f18 | Pass | Pass | Pass | |
+| Shared list, with pages taken down and links from people who left | PLY-7 | 828a4f0, translations at bdc51a3, roles at c2b4f18, removed pages of people who left at 5db9ace | Pass | Pass | Pass | |
 | Playground menu, not in English, on every playground page | Every PLY flow | 2f32514 | Pass | Pass | Pass | |
-| Decisions about a shared page, all 10 examples, with the appeal and counter-notice | PLY-7, PLY-9 | 828a4f0, picker at bdc51a3, translations at 2f32514 | Pass | Pass | Pass | |
+| Decisions about a shared page, all 10 examples, with the appeal and counter-notice | PLY-7, PLY-9 | 828a4f0, picker at bdc51a3, translations at 2f32514, roles at 5db9ace | Pass | Pass | Pass | |
 | Shared page and reports | PLY-7, PLY-9 | f279af1, fixes at 828a4f0 | Pass | Pass | Pass | |
 | Terms as a member, asking an admin | ACC-4 | f279af1 | Pass | Pass | Pass | |
 
@@ -322,6 +323,7 @@ What was checked:
 - **The live queue wait chart, 2f32514:** it holds still for people who ask for less motion. Otherwise it moves, Pause stops it, and the arrow keys read each point, which holds the chart in place. New points are not announced, so it doesn't interrupt. "View as table" shows the same numbers.
 - **Rechecks, 4a7d757 and c2b4f18:** the example picker and "Try again" by keyboard on the three pages, at 1440 and 390 px in English and at 1440 px in Japanese. The title on five console pages and four playground pages in five languages, before closing, while closed and, in English, after reopening. The two Enterprise examples in five languages at 1440 px, with both buttons pressed in English. The automated rules found nothing on the screens where they ran.
 - **What each role can do, c2b4f18:** 23 console and playground views as Sam Ortiz (viewer), Mei Tanaka (billing admin), Jonas Weber (developer) and Dana Wells (admin), with the automated rules at 1440 and 320 px and the width at 768, 390 and 320 px. Controls that are turned off stay in the tab order, do nothing when pressed, and give the reason and who can help as their description. In the Share menu, the reason is part of the item. Compare, Shared, Gifts, a gift's page, routers, webhooks, the project cap, the project switcher and the email change were used by keyboard. 16 views as the viewer in four languages at 1440, 390 and 320 px, and in light. The Share menu was also opened at 390 and 320 px in English and French. "Try again" on one failed model in Compare was not checked.
+- **The newest merge, 5db9ace:** all 75 API reference pages in five languages, with the automated rules at 1440 px, the width at 768, 390 and 320 px, and a search for English text left in the translations. The rules named one thing, the Search button in the header, which was already on the published pages. One page was used by keyboard in English, Japanese and French. Billing, Limits, Keys, Members, the retiring model and all 15 contract examples as the viewer. The removed pages as the viewer, an admin and the owner, with an appeal sent for a person who left. The same views in four languages, down to 320 px. The page feedback form is the same as at e4b35f8.
 - **Page feedback form and Ask AI, e4b35f8:** Yes, No, sending with and without a note, sending again, a dropped connection and a pasted API key by keyboard, with focus and what is announced. The automated rules in each state, in dark and light. Five languages at 1440, 768, 390 and 320 px. Touch sizes, text spacing and high contrast colors. In Ask AI, a pasted key, an answer, and a question without an answer at 1440 and 390 px. The dimmed look of pills and text fields while disabled was looked at in dark, and stays readable.
 - **High contrast colors:** the Shared list, counter-notice form, ID check, gifts list and report dialog, Usage, the playground, Model Routers, the contract page, company login, API status, the retiring model page, policy, webhooks, changed terms, email settings and exports, by eye. Lists and menus were measured at a2985ce.
 
