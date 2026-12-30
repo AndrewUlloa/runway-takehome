@@ -8,6 +8,7 @@ import {
   day,
   dollars,
   duration,
+  list,
   month,
   monthDay,
   number,
@@ -73,6 +74,7 @@ export function textFor(words?: Words) {
     shortDay: (time: number, weekday?: boolean) =>
       shortDay(time, format, weekday),
     duration: (ms: number) => duration(ms, format),
+    list: (items: readonly string[]) => list(items, format),
     timeZone: () => timeZone(format),
     seconds: (ms: number) => seconds(ms, format),
     /** The same page in this language. */

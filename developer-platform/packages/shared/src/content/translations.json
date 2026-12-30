@@ -972,12 +972,6 @@
       "fr": "Avertissements et recours",
       "pt-br": "Avisos e recursos"
     },
-    "Webhooks": {
-      "ja": "Webhook",
-      "ko": "웹훅",
-      "fr": "Webhooks",
-      "pt-br": "Webhooks"
-    },
     "What to do when a request is throttled": {
       "ja": "リクエストが待機になったときの対処",
       "ko": "요청이 대기 상태가 되었을 때 할 일",
@@ -2703,6 +2697,113 @@
       "ko": "풀이 우거진 공터",
       "fr": "Terrain envahi par la végétation",
       "pt-br": "Terreno tomado pelo mato"
+    },
+    "Organization": {
+      "ja": "組織",
+      "ko": "조직",
+      "fr": "Organisation",
+      "pt-br": "Organização"
+    },
+    "Security": {
+      "ja": "セキュリティ",
+      "ko": "보안",
+      "fr": "Sécurité",
+      "pt-br": "Segurança"
+    },
+    "From": {
+      "ja": "開始日",
+      "ko": "시작일",
+      "fr": "Du",
+      "pt-br": "De"
+    },
+    "Download CSV": {
+      "ja": "CSVをダウンロード",
+      "ko": "CSV 다운로드",
+      "fr": "Télécharger le CSV",
+      "pt-br": "Baixar CSV"
+    },
+    "Dates": {
+      "ja": "期間",
+      "ko": "날짜",
+      "fr": "Dates",
+      "pt-br": "Datas"
+    },
+    "Change": {
+      "ja": "増減",
+      "ko": "변화",
+      "fr": "Évolution",
+      "pt-br": "Variação"
+    },
+    "When": {
+      "ja": "日時",
+      "ko": "시간",
+      "fr": "Quand",
+      "pt-br": "Quando"
+    },
+    "Your keys still work.": {
+      "ja": "キーは引き続き使えます。",
+      "ko": "키는 계속 작동합니다.",
+      "fr": "Vos clés fonctionnent toujours.",
+      "pt-br": "Suas chaves ainda funcionam."
+    },
+    "You can't change these settings until you're connected again.": {
+      "ja": "接続が戻るまで、この設定は変更できません。",
+      "ko": "다시 연결될 때까지 이 설정을 변경할 수 없습니다.",
+      "fr": "Vous ne pouvez pas modifier ces réglages tant que vous êtes hors ligne.",
+      "pt-br": "Você não pode alterar estas configurações até se reconectar."
+    },
+    "No limit": {},
+    "{count} chosen": {},
+    "Test again": {},
+    "Edit": {},
+    "On": {
+      "ja": "オン",
+      "ko": "켜짐",
+      "fr": "Activé",
+      "pt-br": "Ativado"
+    },
+    "Off": {
+      "ja": "オフ",
+      "ko": "꺼짐",
+      "fr": "Désactivé",
+      "pt-br": "Desativado"
+    },
+    "Replace": {},
+    "Continue": {
+      "ja": "続ける",
+      "ko": "계속",
+      "fr": "Continuer",
+      "pt-br": "Continuar"
+    },
+    "Connect": {
+      "ja": "接続",
+      "ko": "연결",
+      "fr": "Connecter",
+      "pt-br": "Conectar"
+    },
+    "Webhooks": {
+      "ja": "Webhook",
+      "ko": "웹훅",
+      "fr": "Webhooks",
+      "pt-br": "Webhooks"
+    },
+    "{count} days": {
+      "ja": "{count}日",
+      "ko": "{count}일",
+      "fr": "{count} jours",
+      "pt-br": "{count} dias"
+    },
+    "Checking…": {
+      "ja": "確認しています…",
+      "ko": "확인 중…",
+      "fr": "Vérification…",
+      "pt-br": "Verificando…"
+    },
+    "Check again": {
+      "ja": "もう一度確認",
+      "ko": "다시 확인",
+      "fr": "Vérifier à nouveau",
+      "pt-br": "Verificar de novo"
     }
   },
   "nav": {
@@ -3108,23 +3209,11 @@
       "fr": "Avant votre première clé",
       "pt-br": "Antes da sua primeira chave"
     },
-    "Check again": {
-      "ja": "もう一度確認",
-      "ko": "다시 확인",
-      "fr": "Vérifier à nouveau",
-      "pt-br": "Verificar de novo"
-    },
     "Check that it works": {
       "ja": "動作を確認",
       "ko": "작동 확인",
       "fr": "Vérifier qu’elle fonctionne",
       "pt-br": "Conferir se funciona"
-    },
-    "Checking…": {
-      "ja": "確認しています…",
-      "ko": "확인 중…",
-      "fr": "Vérification…",
-      "pt-br": "Verificando…"
     },
     "Close anyway": {
       "ja": "このまま閉じる",
@@ -3467,12 +3556,6 @@
       "ko": "직접 비활성화함",
       "fr": "par vous",
       "pt-br": "por você"
-    },
-    "{count} days": {
-      "ja": "{count}日",
-      "ko": "{count}일",
-      "fr": "{count} jours",
-      "pt-br": "{count} dias"
     },
     "{name} is ready. This is the only time you'll see the full key.": {
       "ja": "{name}を作成しました。キー全体が表示されるのは今回だけです。",
@@ -4303,12 +4386,6 @@
       "ko": "입력 동영상 바꾸기",
       "fr": "Remplacer la vidéo d’entrée",
       "pt-br": "Substituir o vídeo de entrada"
-    },
-    "Replace": {
-      "ja": "差し替える",
-      "ko": "바꾸기",
-      "fr": "Remplacer",
-      "pt-br": "Substituir"
     },
     "Isn't released": {
       "ja": "公開されない",
@@ -5362,12 +5439,6 @@
       "fr": "Dates personnalisées",
       "pt-br": "Datas personalizadas"
     },
-    "From": {
-      "ja": "開始日",
-      "ko": "시작일",
-      "fr": "Du",
-      "pt-br": "De"
-    },
     "To": {
       "ja": "終了日",
       "ko": "종료일",
@@ -5518,18 +5589,6 @@
       "fr": "Les tâches remboursées ne sont pas comptées.",
       "pt-br": "Tarefas reembolsadas não entram na conta."
     },
-    "Download CSV": {
-      "ja": "CSVをダウンロード",
-      "ko": "CSV 다운로드",
-      "fr": "Télécharger le CSV",
-      "pt-br": "Baixar CSV"
-    },
-    "Dates": {
-      "ja": "期間",
-      "ko": "날짜",
-      "fr": "Dates",
-      "pt-br": "Datas"
-    },
     "All tags": {
       "ja": "すべてのタグ",
       "ko": "모든 태그",
@@ -5643,12 +5702,6 @@
       "ko": "비용",
       "fr": "Coût",
       "pt-br": "Custo"
-    },
-    "Change": {
-      "ja": "増減",
-      "ko": "변화",
-      "fr": "Évolution",
-      "pt-br": "Variação"
     },
     "Column": {
       "ja": "列",
@@ -6386,12 +6439,6 @@
       "fr": "Vous découvrez Runway Dev ?",
       "pt-br": "É novo no Runway Dev?"
     },
-    "When": {
-      "ja": "日時",
-      "ko": "시간",
-      "fr": "Quand",
-      "pt-br": "Quando"
-    },
     "{day}, {time}": {
       "ja": "{day} {time}",
       "ko": "{day} {time}",
@@ -6812,12 +6859,6 @@
       "fr": "Le projet n’a pas été archivé",
       "pt-br": "O projeto não foi arquivado"
     },
-    "Your keys still work.": {
-      "ja": "キーは引き続き使えます。",
-      "ko": "키는 계속 작동합니다.",
-      "fr": "Vos clés fonctionnent toujours.",
-      "pt-br": "Suas chaves ainda funcionam."
-    },
     "Tasks already running will finish.": {
       "ja": "実行中のタスクは最後まで完了します。",
       "ko": "이미 실행 중인 작업은 끝까지 완료됩니다.",
@@ -6937,12 +6978,6 @@
       "ko": "이 속도라면 {date}쯤 중지됩니다.",
       "fr": "À ce rythme, il s’arrêtera vers le {date}.",
       "pt-br": "Nesse ritmo, ele para por volta de {date}."
-    },
-    "You can't change these settings until you're connected again.": {
-      "ja": "接続が戻るまで、この設定は変更できません。",
-      "ko": "다시 연결될 때까지 이 설정을 변경할 수 없습니다.",
-      "fr": "Vous ne pouvez pas modifier ces réglages tant que vous êtes hors ligne.",
-      "pt-br": "Você não pode alterar estas configurações até se reconectar."
     },
     "These apply to {project} only.": {
       "ja": "この設定は{project}だけに適用されます。",
@@ -7818,18 +7853,6 @@
       "fr": "En cours d’examen",
       "pt-br": "Em análise"
     },
-    "On": {
-      "ja": "オン",
-      "ko": "켜짐",
-      "fr": "Activé",
-      "pt-br": "Ativado"
-    },
-    "Off": {
-      "ja": "オフ",
-      "ko": "꺼짐",
-      "fr": "Désactivé",
-      "pt-br": "Desativado"
-    },
     "Someone reported this page. It's hidden while we check it.": {
       "ja": "このページは報告を受けました。確認が終わるまで非表示になります。",
       "ko": "이 페이지가 신고되었습니다. 확인하는 동안 숨겨집니다.",
@@ -7932,12 +7955,6 @@
       "fr": "Cette vidéo montre mon visage et je n’ai pas donné mon accord.",
       "pt-br": "Este vídeo mostra meu rosto e eu não concordei com isso."
     },
-    "This copies a video that I made and own.": {
-      "ja": "これは、私が制作し権利を持つ動画のコピーです。",
-      "ko": "제가 만들고 소유한 동영상을 복제한 것입니다.",
-      "fr": "Ceci copie une vidéo que j’ai réalisée et qui m’appartient.",
-      "pt-br": "Isto copia um vídeo que eu fiz e que me pertence."
-    },
     "This page breaks the Usage Policy.": {
       "ja": "このページは利用ポリシーに違反しています。",
       "ko": "이 페이지는 사용 정책을 위반합니다.",
@@ -7949,12 +7966,6 @@
       "ko": "이 페이지에 어떤 문제가 있나요?",
       "fr": "Quel est le problème avec cette page ?",
       "pt-br": "O que há de errado com esta página?"
-    },
-    "Continue": {
-      "ja": "続ける",
-      "ko": "계속",
-      "fr": "Continuer",
-      "pt-br": "Continuar"
     },
     "An intimate image of me or someone else": {
       "ja": "自分または他の人の性的な画像",
@@ -8388,12 +8399,6 @@
       "fr": "Demandez-nous de la supprimer",
       "pt-br": "Peça a remoção"
     },
-    "Send a copyright claim": {
-      "ja": "著作権の申し立てを送る",
-      "ko": "저작권 신고 보내기",
-      "fr": "Envoyer une réclamation pour droit d’auteur",
-      "pt-br": "Enviar uma reclamação de direitos autorais"
-    },
     "We hide the page as soon as you send this, even if something is missing. The person who shared it won't see your name or contact details.": {
       "ja": "不足があっても、送信するとすぐにページを非表示にします。共有した人に、あなたの名前や連絡先は表示されません。",
       "ko": "빠진 내용이 있어도 보내는 즉시 페이지를 숨깁니다. 공유한 사람에게는 이름이나 연락처가 보이지 않습니다.",
@@ -8405,12 +8410,6 @@
       "ko": "보내는 즉시 페이지를 숨깁니다. 이미지를 저장하거나 보내지 마세요. 아이가 위험에 처해 있다면 해당 지역의 긴급 구조 기관에 연락하세요.",
       "fr": "Nous masquons la page dès l’envoi. N’enregistrez et ne nous envoyez aucune image. Si un enfant est en danger, contactez les services d’urgence locaux.",
       "pt-br": "Ocultamos a página assim que você enviar. Não salve nem nos envie imagens. Se uma criança estiver em perigo, procure os serviços de emergência locais."
-    },
-    "If the claim is complete, we take the page down and send the person who shared it a copy, with your name and contact details.": {
-      "ja": "申し立てに不備がなければページを取り下げ、共有した人に写しを送ります。写しには、あなたの名前と連絡先が含まれます。",
-      "ko": "신고 내용이 완전하면 페이지를 내리고, 이름과 연락처가 포함된 사본을 공유한 사람에게 보냅니다.",
-      "fr": "Si la réclamation est complète, nous retirons la page et en envoyons une copie à la personne qui l’a partagée, avec votre nom et vos coordonnées.",
-      "pt-br": "Se a reclamação estiver completa, tiramos a página do ar e enviamos uma cópia a quem a compartilhou, com seu nome e contato."
     },
     "A child's safety": {
       "ja": "子どもの安全",
@@ -8460,12 +8459,6 @@
       "fr": "Votre nom complet",
       "pt-br": "Seu nome completo"
     },
-    "Which work is yours, and where can we see it?": {
-      "ja": "どの作品があなたのもので、どこで確認できますか？",
-      "ko": "어떤 작품이 본인의 것이며 어디에서 볼 수 있나요?",
-      "fr": "Quelle œuvre est la vôtre, et où pouvons-nous la voir ?",
-      "pt-br": "Qual obra é sua e onde podemos vê-la?"
-    },
     "Email or phone": {
       "ja": "メールアドレスまたは電話番号",
       "ko": "이메일 또는 전화번호",
@@ -8489,12 +8482,6 @@
       "ko": "이것이 동의 없이 공유되었다고 선의로 믿습니다. 저는 해당 인물이거나 그 사람을 대신할 권한이 있습니다.",
       "fr": "Je crois de bonne foi que ceci a été partagé sans consentement. Je suis la personne représentée, ou je suis autorisé à agir en son nom.",
       "pt-br": "Acredito de boa-fé que isto foi compartilhado sem consentimento. Sou a pessoa mostrada ou tenho autorização para agir em nome dela."
-    },
-    "I believe in good faith that this use isn't allowed. What I've said is accurate, and I own the work or act for its owner.": {
-      "ja": "この使用は許可されていないと誠実に信じています。申し立ての内容は正確で、私は作品の権利者か、その代理人です。",
-      "ko": "이 사용이 허용되지 않았다고 선의로 믿습니다. 제가 말한 내용은 정확하며, 저는 작품의 소유자이거나 소유자를 대리합니다.",
-      "fr": "Je crois de bonne foi que cette utilisation n’est pas autorisée. Mes déclarations sont exactes, et je suis titulaire des droits sur l’œuvre ou j’agis pour leur titulaire.",
-      "pt-br": "Acredito de boa-fé que este uso não é permitido. O que informei é verdadeiro, e sou titular da obra ou ajo em nome do titular."
     },
     "We received your claim": {
       "ja": "申し立てを受け取りました",
@@ -8609,7 +8596,18 @@
       "ko": "링크를 보려면 로그인하세요",
       "fr": "Connectez-vous pour voir vos liens",
       "pt-br": "Entre para ver seus links"
-    }
+    },
+    "Report your copyrighted work": {},
+    "We share this claim, including your contact details, with the person who shared the page.": {},
+    "A sample claim, filled in for you. Nothing is sent.": {},
+    "Your work": {},
+    "Where we can see it": {},
+    "Full name": {},
+    "Address": {},
+    "Phone": {},
+    "I believe in good faith that this use isn't allowed by the copyright owner, their agent or the law.": {},
+    "This information is accurate. Under penalty of perjury, I own the copyright or can act for the owner.": {},
+    "Check both boxes to continue.": {}
   },
   "import": {
     "Connect your Runway app account": {
@@ -8635,12 +8633,6 @@
       "ko": "파일을 넣을 프로젝트가 필요합니다.",
       "fr": "Vos fichiers ont besoin d’un projet où aller.",
       "pt-br": "Seus arquivos precisam de um projeto de destino."
-    },
-    "Connect": {
-      "ja": "接続",
-      "ko": "연결",
-      "fr": "Connecter",
-      "pt-br": "Conectar"
     },
     "We copy your choice into this account. The original stays in the Runway app. Copying is free.": {
       "ja": "選んだものをこのアカウントにコピーします。元のファイルはRunwayアプリに残ります。コピーは無料です。",
@@ -9428,12 +9420,6 @@
       "fr": "Qualité",
       "pt-br": "Qualidade"
     },
-    "No limit": {
-      "ja": "上限なし",
-      "ko": "제한 없음",
-      "fr": "Aucune limite",
-      "pt-br": "Sem limite"
-    },
     "credits": {
       "ja": "クレジット",
       "ko": "크레딧",
@@ -9463,12 +9449,6 @@
       "ko": "끄면 동시에 실행할 수 있는 최대치에 도달했을 때 요청이 차례를 기다립니다.",
       "fr": "Sinon, les requêtes attendent leur tour quand vous atteignez le nombre maximal de générations simultanées.",
       "pt-br": "Caso contrário, as requisições esperam a vez quando você atinge o máximo de execuções simultâneas."
-    },
-    "{count} chosen": {
-      "ja": "{count}個を選択中",
-      "ko": "{count}개 선택됨",
-      "fr": "Sélection : {count}",
-      "pt-br": "Seleção: {count}"
     },
     "Loading routers": {
       "ja": "ルーターを読み込んでいます",
@@ -9740,12 +9720,6 @@
       "fr": "Test en cours…",
       "pt-br": "Testando…"
     },
-    "Test again": {
-      "ja": "もう一度テスト",
-      "ko": "다시 테스트",
-      "fr": "Tester à nouveau",
-      "pt-br": "Testar de novo"
-    },
     "Test router": {
       "ja": "ルーターをテスト",
       "ko": "라우터 테스트",
@@ -9836,12 +9810,6 @@
       "fr": "{prefers}, {models}.",
       "pt-br": "{prefers}, {models}."
     },
-    "Edit": {
-      "ja": "編集",
-      "ko": "편집",
-      "fr": "Modifier",
-      "pt-br": "Editar"
-    },
     "Delete": {
       "ja": "削除",
       "ko": "삭제",
@@ -9872,5 +9840,234 @@
       "fr": "Un autre routeur de ce projet utilise cet ID. Essayez {id}.",
       "pt-br": "Outro router deste projeto usa este ID. Tente {id}."
     }
+  },
+  "security": {
+    "Loading security settings": {},
+    "This page is for organizations": {},
+    "Load the example organization to try single sign-on, key rules and the audit log.": {},
+    "Scheduled": {},
+    "Single sign-on works": {},
+    "People can use it now, and passwords still work too.": {},
+    "Require it when everyone has tried it.": {},
+    "Single sign-on is required": {},
+    "Everyone at {domain} logs in with {provider} from now on.": {},
+    "API keys are not affected.": {},
+    "Single sign-on isn't required now": {},
+    "{provider} stays connected.": {},
+    "People can also use a password, Google or Apple.": {},
+    "Move the date": {},
+    "A new key rule starts on {date}": {},
+    "Every key already follows it.": {},
+    "Create a new key": {},
+    "They lasted longer than the key rule allows.": {},
+    "How people log in to {organization}, and what keys are allowed to do.": {},
+    "Single sign-on": {},
+    "People log in with your company's provider, such as Okta or Microsoft Entra ID.": {},
+    "{domain}, connected {date}": {},
+    "Connected": {},
+    "Edit {provider}": {},
+    "Require single sign-on": {},
+    "Passwords still work": {},
+    "Require it": {},
+    "Change whether single sign-on is required": {},
+    "Require it, single sign-on": {},
+    "New people join as": {},
+    "{role}, in {projects}": {},
+    "{role}, in every project": {},
+    "Change how new people join": {},
+    "Recovery codes": {},
+    "6 left, for owners only": {},
+    "Replace the recovery codes": {},
+    "Login provider": {},
+    "Everyone logs in with a password, Google or Apple": {},
+    "Not finished": {},
+    "Not connected": {},
+    "Continue connecting {provider}": {},
+    "Connect a login provider": {},
+    "Key rules": {},
+    "They apply to every project.": {},
+    "Longest time a key can last": {},
+    "{rule}, starts {date}.": {},
+    "{rule} until then.": {},
+    "Change the longest time a key can last": {},
+    "Who can create production keys": {},
+    "Change who can create production keys": {},
+    "Audit log": {},
+    "Times are in {zone}.": {},
+    "See all of the audit log": {},
+    "See all": {},
+    "See the key": {},
+    "See the {count} keys": {},
+    "{count} key doesn't follow it yet.": {},
+    "{count} keys don't follow it yet.": {},
+    "It keeps working until then.": {},
+    "They keep working until then.": {},
+    "{count} key stopped working on {date}": {},
+    "{count} keys stopped working on {date}": {},
+    "{count} person uses it.": {},
+    "{count} people use it.": {},
+    "{count} guest logs in with a password and a second step.": {},
+    "{count} guests log in with a password and a second step.": {},
+    "Owner": {},
+    "Admin": {},
+    "Developer": {},
+    "Billing admin": {},
+    "Viewer": {},
+    "Login and people": {},
+    "Keys": {},
+    "Money and limits": {},
+    "1 year": {},
+    "Admins only": {},
+    "Admins and Developers": {},
+    "Connected {provider}": {},
+    "Required single sign-on with {provider}": {},
+    "Stopped requiring single sign-on": {},
+    "Removed {name}": {},
+    "New people join as {role}": {},
+    "Replaced the recovery codes": {},
+    "Scheduled a key rule for {date}": {},
+    "Moved the key rule to {date}": {},
+    "Changed the key rules": {},
+    "Key rule started": {},
+    "Invited {name} as {role}": {},
+    "Changed {name} from {from} to {to}": {},
+    "Downloaded invoice {number}": {},
+    "Removed the cap for {project}": {},
+    "Set the cap for {project} to {credits}": {},
+    "Created key {name} {last4}": {},
+    "Key {name} {last4} expired": {},
+    "Disabled key {name} {last4}": {},
+    "{count} key stopped": {},
+    "{count} keys stopped": {},
+    "Everyone": {},
+    "All changes": {},
+    "Last {count} days": {},
+    "You can filter the log when you're connected again.": {},
+    "Who changed what in {organization}.": {},
+    "Person": {},
+    "Kind": {},
+    "No changes match": {},
+    "Choose more dates or another kind of change.": {},
+    "{count} change matches": {},
+    "{count} changes match": {},
+    "The rule wasn't saved": {},
+    "Expires {date}": {},
+    "The rule starts on": {},
+    "For every project in {organization}.": {},
+    "We'll show you which keys are affected before anything changes.": {},
+    "Check my keys": {},
+    "A new key can work forever.": {},
+    "Every new key needs an expiry date within {time}.": {},
+    "Owners and admins.": {},
+    "Developers can still create development and staging keys.": {},
+    "Owners, admins and developers.": {},
+    "No keys are affected": {},
+    "Every key already follows this rule, so it starts right away.": {},
+    "Start rule": {},
+    "In this demo, nobody is emailed.": {},
+    "Schedule rule": {},
+    "Keys that still last too long stop working that day.": {},
+    "You can move the date at any time.": {},
+    "Create a new key with an expiry date, then change it in your app.": {},
+    "Move the start date": {},
+    "Move date": {},
+    "{count} key doesn't follow this rule": {},
+    "{count} keys don't follow this rule": {},
+    "It lasts longer than {time}.": {},
+    "They last longer than {time}.": {},
+    "It keeps working until {date}.": {},
+    "They keep working until {date}.": {},
+    "{count} key still doesn't follow the rule.": {},
+    "{count} keys still don't follow the rule.": {},
+    "It keeps working until the rule starts.": {},
+    "They keep working until the rule starts.": {},
+    "Automatic": {},
+    "Who": {},
+    "What changed": {},
+    "Sign-on address": {},
+    "Copy sign-on address": {},
+    "Audience": {},
+    "Copy audience": {},
+    "Metadata link from {provider}": {},
+    "Copy codes": {},
+    "Download codes": {},
+    "Copy or download the codes to continue.": {},
+    "They aren't shown again.": {},
+    "These are samples and open nothing.": {},
+    "Viewers can see usage and requests. They can't change anything.": {},
+    "Developers can create keys and see usage and requests. They can't buy credits.": {},
+    "Billing admins can buy credits and set caps. They can't create keys.": {},
+    "Step {step} of {total}": {},
+    "Connect your login provider": {},
+    "Copy these into a new app in your provider, then use its link here.": {},
+    "The provider wasn't connected": {},
+    "Nothing has changed for anyone.": {},
+    "This is a sample link, and you can't type your own here.": {},
+    "Show that you own {domain}": {},
+    "Add this TXT record where you manage the domain.": {},
+    "Leave it there after we've found it.": {},
+    "We can't see the record yet": {},
+    "Finish later": {},
+    "Check record": {},
+    "We couldn't check the record": {},
+    "Copy record name": {},
+    "Value": {},
+    "Copy record value": {},
+    "New records can take up to 48 hours to show.": {},
+    "In this demo, the next check finds it.": {},
+    "Only people with an address at this domain will use single sign-on.": {},
+    "Try it with your own account": {},
+    "Nobody else is affected, and you stay logged in here.": {},
+    "In this demo, {provider} doesn't open.": {},
+    "{provider} didn't send your email address": {},
+    "Test login": {},
+    "The test didn't finish": {},
+    "Copy details for IT": {},
+    "In {provider}, open the Runway app and map email to user.email. Then test again.": {},
+    "{provider} accepts the request from Runway": {},
+    "Your email address comes back": {},
+    "It matches {email}": {},
+    "A new link is tested with your own account before it replaces this one, so nobody is locked out.": {},
+    "{provider} renews its certificate through this link.": {},
+    "To disconnect {provider}, turn off the requirement first.": {},
+    "Their email addresses are outside {domain}.": {},
+    "Choose what happens when single sign-on is required.": {},
+    "Keep as a guest": {},
+    "Remove access": {},
+    "Guests log in with a password and a second step.": {},
+    "Removing someone doesn't stop the keys they created.": {},
+    "Save your recovery codes": {},
+    "If {provider} is down or set up wrong, an owner can use one of these to get in.": {},
+    "Each works once.": {},
+    "Single sign-on isn't required yet": {},
+    "Passwords still work.": {},
+    "Let people log in without {provider}?": {},
+    "Keep it required": {},
+    "Stop requiring it": {},
+    "Single sign-on is still required": {},
+    "People you remove from {provider} could still log in, so remove them here too.": {},
+    "Replace the recovery codes?": {},
+    "You get 6 new codes.": {},
+    "The old ones keep working until you've saved the new ones.": {},
+    "Keep them": {},
+    "Replace codes": {},
+    "Copy or download the new codes when you see them.": {},
+    "Save your new recovery codes": {},
+    "Close without saving the codes?": {},
+    "The new codes are dropped, and the old ones still work.": {},
+    "Go back": {},
+    "Close without saving": {},
+    "For everyone who logs in with {provider} for the first time.": {},
+    "People already here keep their role.": {},
+    "Save": {},
+    "The change wasn't saved": {},
+    "Your choices are still here.": {},
+    "Role": {},
+    "No projects match “{query}”.": {},
+    "Choose projects": {},
+    "{count} person can't use {provider}": {},
+    "{count} people can't use {provider}": {},
+    "Saved": {},
+    "Choose at least one project.": {}
   }
 }
