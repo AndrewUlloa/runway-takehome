@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: all 63 flows reviewed, 61 pass and 2 fail.** ACC-1 to ACC-9, PRJ-1 to PRJ-4, KEY-1 to KEY-7, USE-1 to USE-4, LIM-1 to LIM-3, BIL-1 to BIL-5, POL-1 to POL-3, INT-1 to INT-3, ENT-1 to ENT-5, DOC-1 to DOC-4, DOC-6 to DOC-8, and PLY-1 to PLY-11 pass. DOC-5 and USE-5 fail. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
+**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: all 63 flows reviewed, 62 pass and 1 fails.** ACC-1 to ACC-9, PRJ-1 to PRJ-4, KEY-1 to KEY-7, USE-1 to USE-5, LIM-1 to LIM-3, BIL-1 to BIL-5, POL-1 to POL-3, INT-1 to INT-3, ENT-1 to ENT-5, DOC-1 to DOC-4, DOC-6 to DOC-8, and PLY-1 to PLY-11 pass. DOC-5 fails. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -198,7 +198,7 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 | POL-2 (R2) | Pass | T71 fixed |
 | POL-3 (R2) | Pass | T72 fixed |
 | ACC-4 (R2) | Pass | T82, T83, T84 fixed |
-| ACC-7 (R2) | Pass | T85 fixed. T86 |
+| ACC-7 (R2) | Pass | T85 and T86 fixed |
 | BIL-2 (R2) | Pass | T65, T80 fixed |
 | BIL-3 (R2) | Pass | T66 fixed |
 | BIL-5 (R2) | Pass | T69 |
@@ -216,7 +216,7 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 | ACC-8 (R3) | Pass | T75 fixed |
 | ACC-3 (R3) | Pass | T63 fixed |
 | USE-4 (R3) | Pass | |
-| USE-5 (R3) | Fail | T87, T88, T89 |
+| USE-5 (R3) | Pass | T87 to T89 fixed. The email for a failed or empty export isn't written yet |
 | ENT-1 (R4) | Pass | T61, T62 fixed |
 | ENT-2 (R4) | Pass | T60 open. T55 to T57 fixed |
 | ENT-3 (R4) | Pass | T49 to T51 fixed |
@@ -232,6 +232,8 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 **Round 11, December 30, 2026: ACC-4 now passes.** The autobilling terms and the $217.75 charge are above the button, and each version says before the date what pauses and what counts as accepting. Three new states cover an organization after the date. I read the changed states at 390 in dark.
 
 **Round 12, December 30, 2026: USE-4 passes and USE-5 fails, both on their first review.** Every flow now has screens. In USE-4 the totals, changes and success rates add up across the three projects, and also for someone who sees only two. USE-5 covers every state in the flow map, but sends people with a large export to an API that can't do it (T87). I read the states at 390 in dark, except the loading states, and a few at 768 and 1440.
+
+**Round 13, December 30, 2026: USE-5 passes, so only DOC-5 fails.** A large export can now be split into 12 files, and the row counts fit the number of requests. I read the changed pages at 390 in dark, and the console plan at `f74393f`.
 
 Delivery decided T18: in R1, hide Rotate, Change cap and autobilling. They appear in R2 with KEY-3, KEY-7 and BIL-2. A leaked key in R1 offers a replacement key, then Disable. BIL-4 with autobilling on (T14) moves to R2, and a leak reported by a teammate (T16) moves to R3. T18 closes when the screens no longer show those links.
 
@@ -343,10 +345,10 @@ T1 to T5, T7 to T9 and T11 are fixed. T10 is fixed in the console spec at `d9191
 | T83 | Major | ACC-4 | Before the date, the page doesn't say what happens without an answer | `ACC-4-01` says only "Nothing changes before then". What pauses is on Home and in the email, not beside Not now. No screen before the date says that using existing keys afterwards counts as accepting, which legal requires (DR14). `ACC-4-02` doesn't say that autobilling pauses too. The letter to reject the arbitration change has no link to instructions (DR2) | Add "If you don't agree by March 1" with the same three lines as `ACC-4-09` to `11`, for each kind of change. Link to how to reject **Fixed December 30, round 11** |
 | T84 | Minor | ACC-4 | Small gaps | The titles in `ACC-4-home-02` and `ACC-4-09` leave out the playground, which also pauses. There is no state after the date for a member who has agreed while the organization has not. `R3-ACC-4-03` can remind only Maya, but Dana is an admin too | Name the playground, draw that state, and let the member choose who to remind **Fixed December 30, round 11** |
 | T85 | Minor | ACC-7 | The lists don't match the emails | Always on leaves out paused webhooks (INT-1) and models that are retiring (INT-2), for owners and developers. A developer can't choose the email that autobilling is off (BIL-3c). INT-3 goes to people who follow the status page, but the switch here is on the account. Emails call this page Email settings, and the page says Notifications. A new address that already has an account has no state | Add the missing lines, and settle one name and one audience with the emails thread **Fixed December 30, round 11** |
-| T86 | Minor | ACC-7 | Changing an address shows who has an account | `ACC-7-16` says "Another account uses this address". The console plan says log in never tells anyone whether an email has an account, and this lets a signed-in person check any address. The state came from T85 | Always go to Enter the code. Email the address that it already has an account, instead of a code |
-| T87 | Major | USE-5 | The API can't replace a large export | `R3-USE-5-04` asks for 12 months, one row for each request, and says "get usage with the API". Runway's usage endpoint gives credits by model and day, for up to 90 days at a time (SDK 4.32.0, `organization.d.ts`). It has no rows for each request | Offer to split the export into files, such as one for each month. If the link stays, say what the API gives: daily credits by model, up to 90 days at a time |
-| T88 | Minor | USE-5 | Nobody is told when an export fails | `R3-USE-5-08` says "We'll email you when it's ready. You can leave this page". If the export or a monthly export fails, or has no rows, no email goes out, so the person keeps waiting | Add an email for a failed export, or say on the page that only finished exports send one |
-| T89 | Minor | USE-5 | Sample numbers and one name | An export with one row for each hour shows about 45,000 rows for December. There are 696 hours in 29 days, and about 10,000 requests in a month. The email has 48,210 rows. `R3-USE-5-02` says Download CSV, but the menu says Download this view, CSV | Say what else splits the rows, such as key and model, or use smaller numbers in the console and the email. Use the menu's name |
+| T86 | Minor | ACC-7 | Changing an address shows who has an account | `ACC-7-16` says "Another account uses this address". The console plan says log in never tells anyone whether an email has an account, and this lets a signed-in person check any address. The state came from T85 | Always go to Enter the code. Email the address that it already has an account, instead of a code **Fixed in console round 13, `f74393f`: `ACC-7-16` is gone and the email says it** |
+| T87 | Major | USE-5 | The API can't replace a large export | `R3-USE-5-04` asks for 12 months, one row for each request, and says "get usage with the API". Runway's usage endpoint gives credits by model and day, for up to 90 days at a time (SDK 4.32.0, `organization.d.ts`). It has no rows for each request | Offer to split the export into files, such as one for each month. If the link stays, say what the API gives: daily credits by model, up to 90 days at a time **Fixed in console round 13: `R3-USE-5-04` offers a file for each month, and `R3-USE-5-19` shows that choice** |
+| T88 | Minor | USE-5 | Nobody is told when an export fails | `R3-USE-5-08` says "We'll email you when it's ready. You can leave this page". If the export or a monthly export fails, or has no rows, no email goes out, so the person keeps waiting | Add an email for a failed export, or say on the page that only finished exports send one **Fixed on the pages in console round 13. The emails thread has been asked for the email** |
+| T89 | Minor | USE-5 | Sample numbers and one name | An export with one row for each hour shows about 45,000 rows for December. There are 696 hours in 29 days, and about 10,000 requests in a month. The email has 48,210 rows. `R3-USE-5-02` says Download CSV, but the menu says Download this view, CSV | Say what else splits the rows, such as key and model, or use smaller numbers in the console and the email. Use the menu's name **Fixed in console round 13** |
 
 **Round 8, December 30, 2026: 14 flows are new, 9 pass and 5 fail.** BIL-5, LIM-1, LIM-2, INT-2, INT-3, POL-2, POL-3, ACC-5 and ACC-8 pass. BIL-2, BIL-3, LIM-3, USE-2 and ACC-6 fail with one major finding each. I read their dark states at 390, except `INT-2-13` and `INT-2-14`, and two billing states at 1440. I didn't open light, or the other sizes. ACC-5, ACC-6 and ACC-8 changed during the review, so I read their changed team screens again, but not every state. Three choices in ACC-6 and ACC-8 are sound: old keys stay off after reopening, Approvals has two views, and an organization with a contract goes to its account manager. The credits by type add up to 12,480.
 
@@ -459,6 +461,17 @@ The member and admin-request states are in R3, so they don't count against R1. S
 | D9 | Minor | Compare, History | Small points | Two models say "for all 2" and "Run all 2". Kling's result is the aquarium in Compare and the hay in History | Say "both", and use the same still **Fixed December 30, `88280a1`** |
 
 **Rechecked December 30, 2026, at `88280a1`:** D3 and D6 to D9 are fixed. I built it and used it at 390 in dark. D2 and D4 are still open. The Disconnect button is now drawn too (`19f722b`).
+
+**Gifts and sharing in the built playground, December 30, 2026, at `4534ff5` (PR 56):** I built it and used it at 390 in dark.
+
+- **Sending a gift works.** I tried the wrong amounts, a gift nobody claimed, one that was claimed, and one claimed just before I took it back. The balance was right each time, and the old link stops working.
+- **Sharing a comparison works.** It needs two results or more, leaves out a model that failed, and stays off until the rights box is checked. The prompt shows only if you choose it, and Compare these models brings it along only then.
+- **Changing one link works.** The rights box comes back when something new is shown, and not when something is hidden. Turning a link off asks first, closes the page, and turning it on brings back the same address.
+- **P23 is fixed in the build too.** The gift sender is Nina Rivera.
+
+| # | Severity | Where | Finding | Evidence | Fix |
+| --- | --- | --- | --- | --- | --- |
+| D10 | Major | Gifts page | Nothing links to it | `/playground/gifts` works, but no page or menu in the build has a link to it. The playground plan opens it from the account menu and from Billing. Someone who closes the gift dialog can't get back to copy the link or take the gift back | Add Gifts to the account menu and to Billing, or a link in the gift dialog until those exist |
 
 **New playground drawings, December 30, 2026, at `07c7321`:** the Gifts page and sharing a comparison are complete, so PLY-7 and PLY-8 still pass. I read them at 390 in dark, and the hidden prompt and the loading error at 1440.
 
