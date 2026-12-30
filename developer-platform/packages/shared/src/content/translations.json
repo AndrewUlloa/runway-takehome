@@ -2664,7 +2664,7 @@
     },
     "{name} is ready": {
       "ja": "{name}の準備ができました",
-      "ko": "{name} 환경이 준비되었습니다",
+      "ko": "{name} 준비가 완료되었습니다",
       "fr": "{name} est prêt",
       "pt-br": "{name} está pronto"
     },
