@@ -124,11 +124,10 @@ One main state per flow, in dark at 390, 768 and 1440, plus states that changed 
 
 The "Leaked" and "Unusual use" examples match their drawings: the key list for both, and the key page for unusual use.
 
-The "Choose one" rows now follow the drawings, and the blue matched words in search stay on purpose. A switch that is off is about 8 percent darker than drawn, also on purpose, so its knob is easier to see. The current page for ENT-1 is settled, because the drawing now shows Billing too. Three rows are not finished:
+The "Choose one" rows now follow the drawings, and the blue matched words in search stay on purpose. A switch that is off is about 8 percent darker than drawn, also on purpose, so its knob is easier to see. The current page for ENT-1 is settled, because the drawing now shows Billing too. The phone key list keeps its row menu on purpose, where an arrow is drawn, so Disable and Rotate are one tap away. Two rows are not finished:
 
 1. **Ask AI suggestions.** Still regular weight (400). They are drawn medium.
-2. **Phone key list.** Rows still have the row menu. They are drawn with an arrow. The line above the first row is there, and Model Routers is done.
-3. **Contract page (ENT-3, ENT-5).** The project percentages and "Contract, 3 of 4" are still white. They are drawn gray. The invoice number is regular, and it is drawn medium.
+2. **Contract page (ENT-3, ENT-5).** The project percentages and "Contract, 3 of 4" are still white. They are drawn gray. The invoice number is regular, and it is drawn medium.
 
 Small differences seen on the way. None blocks publishing:
 
