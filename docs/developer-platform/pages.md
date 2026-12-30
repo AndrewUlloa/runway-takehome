@@ -105,6 +105,8 @@ All five languages: only the Quickstart is translated. Every other docs page sti
 | Public creation, with report | `/share/{id}` | PLY-7, PLY-9 | Fail | Not reviewed | Not reviewed | No |
 | Gift | `/gift/{code}` | PLY-8 | Fail | Not reviewed | Not reviewed | No |
 
+All of these but Past runs are built in English on `claude/project-thread-kow7rr` (`4480e54`). They wait for four translations and for their designs to pass. Past runs is being drawn.
+
 Three differences from the drawings to settle: the demo's gift comes from Sam Rivera, because everyone is signed in as Maya Chen. Results are labeled stills with no video player, because the demo has no sample videos. "Log in and claim" waits for the log in page.
 
 The visual failures are five findings for the playground as a whole, not one for each page. Some screens also have no tablet picture.
