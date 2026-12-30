@@ -1,6 +1,7 @@
 /* The list of models: a table, or a list of cards in a narrow window. */
 
 .models {
+  container: models / inline-size;
   font-size: var(--text-primary);
   line-height: var(--text-primary--line-height);
 }
@@ -98,7 +99,6 @@
 
 .models tbody th code {
   display: block;
-  margin-block-start: var(--space-4);
   padding: 0;
   background: none;
   color: var(--color-text-tertiary);
@@ -111,6 +111,14 @@
 
 .models > [data-slot="button"] {
   margin-block-start: var(--space-20);
+}
+
+.model-off {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  margin-block-start: var(--space-4);
+  color: var(--color-text-primary);
 }
 
 .model-empty {
@@ -131,7 +139,6 @@
 
 @media (width < 1024px), (pointer: coarse) {
   .model-search {
-    max-width: none;
     min-height: var(--size-touch-target);
     /* Smaller text makes an iPhone zoom in. */
     font-size: var(--text-title);
@@ -139,6 +146,12 @@
 }
 
 @media (width < 768px) {
+  .model-search {
+    max-width: none;
+  }
+}
+
+@container models (width < 640px) {
   .models thead {
     position: absolute;
     overflow: hidden;
@@ -151,10 +164,15 @@
     display: block;
   }
 
+  .models tbody {
+    margin-block-start: var(--space-8);
+    border-block-start: 1px solid var(--color-border-default);
+  }
+
   .models tbody tr {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-4) var(--space-6);
+    gap: var(--space-4);
     padding-block: var(--space-12);
     border-block-end: 1px solid var(--color-border-default);
   }

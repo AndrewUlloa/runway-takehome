@@ -41,7 +41,7 @@ const headings = [
     {statuses.map((status) => {
       const shown = examples.filter((example) => example.status === status && example.body !== undefined);
       return shown.length > 0
-        ? <ResponseExample client:load status={status} examples={shown.map(({ title, body }) => ({ title, body }))} />
+        ? <ResponseExample client:load status={status} examples={shown.map(({ title, body }) => ({ title, body }))} costs={String(status) === response.status ? page.costs : undefined} first={picker?.first} />
         : <p class="code reference-empty">{t("{status} response, with no body", { status: String(status) })}</p>;
     })}
   </Fragment>

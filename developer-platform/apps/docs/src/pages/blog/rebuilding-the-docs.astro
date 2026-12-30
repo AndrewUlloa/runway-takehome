@@ -150,7 +150,7 @@ const MORE = [
         <p>The console and the playground are a different kind of thing. You sign in, change settings, run a model and come back to the result. That side is a Next.js app on the App Router. The two share one set of components, colors, text and translations, so moving from a guide to the playground shouldn’t feel like changing sites.</p>
         <p>They also share one address. A single deployment holds both apps, and a list of rules decides which one answers. That broke something. We had been using middleware to send Markdown to coding agents that ask for it, and middleware doesn’t run in this setup. The same rules do that job now.</p>
         <p>We also kept the addresses. People link to our docs from blog posts, support replies and code comments, and a redesign is a poor reason to break those links. There is one exception. We had been publishing the same changelog at two addresses, so one now redirects to the other.</p>
-        <p>We moved in steps. The Quickstart, sign-up, credits, API keys and the playground came first. The docs home followed, with 19 more pages, seven release posts and a changelog of 107 entries. Every other page stays where it is until its new version is ready.</p>
+        <p>We moved in steps. The Quickstart, sign-up, credits, API keys and the playground came first. The rest followed a group at a time. Every old page outside Build now has a new version. There’s also a page for each model, a reference page for each API operation, seven release posts and a changelog of 107 entries. The 33 pages in Build stay where they are until their new versions are ready.</p>
 
         <h2 id="groups">{HEADINGS.groups}</h2>
         <p>Before we drew a menu, we pulled the text of all 63 pages, about 146,000 words, and read it as one document. The old sidebar held the Quickstart and ten groups. Ten pages weren’t linked from the text of any other page. Unless you spotted one in the sidebar or searched for it, you wouldn’t know it existed.</p>
@@ -180,7 +180,7 @@ const MORE = [
         <p>We mapped 63 things a developer might come to do, step by step, and had them reviewed by a reader who hadn’t drawn them. The review came back with 23 problems.</p>
         <p>The worst one was ours. Our new path went from sign-up to an API key to the first call, and it never mentioned credits. A new account needs them before it can generate anything, so every new developer would have done exactly what we said and got an error. The old Quickstart had this step. Our draft had lost it.</p>
         <p>The new Quickstart asks you to add credits before you write any code, and says that the smallest purchase is $10.</p>
-        <p>While fixing it, we noticed that no page says what the API returns when the balance is empty. The new errors page admits that, and tells you to treat it as an error you shouldn’t retry.</p>
+        <p>While fixing it, we noticed that no page says what the API returns when the balance is empty. The new errors page proposes a <code>402</code>, says that it’s only a proposal, and tells you not to retry.</p>
         <Todo>The error an empty balance returns, and a link to its page.</Todo>
 
         <h2 id="details">{HEADINGS.details}</h2>
@@ -197,7 +197,7 @@ const MORE = [
         <p><strong>The phone’s keyboard got in the way.</strong> An on-screen keyboard can cover the field you’re typing in. On Android, one setting makes the page shrink to fit. Safari ignored that setting until version 27.3, so everywhere else we measure the keyboard and keep the form above it. We’ve tested this with a simulated keyboard, and not yet on a real phone.</p>
 
         <h2 id="assistant">{HEADINGS.assistant}</h2>
-        <p>The docs have an Ask AI panel. We should be plain about what it is today: 16 answers we wrote from the Quickstart, and some code that matches your question to one of them. No model runs, and your question never leaves the browser.</p>
+        <p>The docs have an Ask AI panel. We should be plain about what it is today: 17 answers we wrote, nearly all from the Quickstart, and some code that matches your question to one of them. No model runs, and your question never leaves the browser.</p>
         <p>The matching was easy. Knowing when not to answer took more care. Ask what an image costs, and a simple matcher sees “cost” and gives you the price of a video. So there’s a list of subjects the Quickstart doesn’t cover, and it’s checked before anything else is guessed. There’s one for each language. Here is part of it:</p>
         <Plain code={MATCH} title="ask-match.ts" />
         <p>If your question touches one of those, the panel says it can’t answer.</p>
@@ -217,10 +217,10 @@ const MORE = [
 
         <h2 id="open">{HEADINGS.open}</h2>
         <ul>
-          <li>Most of the 63 pages still have to move.</li>
+          <li>The 33 pages in Build still have to move.</li>
           <li>The samples are checked against our stand-in, not the live API.</li>
           <li>Prices, limits and ordinary sentences are still checked by people. Nothing fails if one of them is wrong.</li>
-          <li>Ask AI knows one page.</li>
+          <li>Ask AI knows the Quickstart and little else.</li>
           <li>Most of the new pages, search, the release posts and the changelog are in English only.</li>
         </ul>
         <Todo>What we’ve learned since launch, once there’s something to report.</Todo>
