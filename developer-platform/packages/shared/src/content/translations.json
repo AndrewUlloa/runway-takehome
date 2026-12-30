@@ -10163,6 +10163,12 @@
       "ko": "오늘",
       "fr": "aujourd’hui",
       "pt-br": "hoje"
+    },
+    "No keys": {
+      "ja": "なし",
+      "ko": "없음",
+      "fr": "Aucune",
+      "pt-br": "Nenhuma"
     }
   },
   "home": {
@@ -12485,6 +12491,12 @@
       "ko": "{count}개, 끝까지 실행됩니다",
       "fr": "{count}, et elles iront au bout",
       "pt-br": "{count}, e elas vão terminar"
+    },
+    "None running": {
+      "ja": "なし",
+      "ko": "없음",
+      "fr": "Aucune",
+      "pt-br": "Nenhuma"
     }
   },
   "settings": {
