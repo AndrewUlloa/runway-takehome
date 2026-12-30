@@ -300,14 +300,11 @@
 }
 
 .release-card .lead {
+  overflow-wrap: anywhere;
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 3;
-}
-
-.unbroken {
-  white-space: nowrap;
 }
 
 .changelog .day:nth-last-child(1 of .day:not([hidden])) {

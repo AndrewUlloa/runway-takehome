@@ -1,5 +1,10 @@
 import { readdirSync } from "node:fs";
-import { LANGS, LOCALES } from "@repo/shared/content/locales";
+import {
+  LANGS,
+  LOCALES,
+  localPath,
+  TRANSLATED,
+} from "@repo/shared/content/locales";
 import { PRESETS } from "@repo/shared/sim/presets";
 import { describe, expect, it } from "vitest";
 import { findPage } from "../content/pages";
@@ -8,6 +13,7 @@ import { feed } from "./feed";
 import { changelogFeed, releasesFeed } from "./feeds";
 import { RELEASE_PAGES } from "./pages";
 import { POSTS, postPath, runwayOf } from "./posts";
+import { entryIn } from "./runway";
 import source from "./runway-changelog.md?raw";
 
 const newestFirst = (dates: readonly string[]) =>
@@ -19,7 +25,7 @@ describe("release posts and the changelog", () => {
     newestFirst(CHANGES.map(({ date }) => date));
     newestFirst(POSTS.map(({ date }) => date));
     expect(DAYS_OF_CHANGES.flatMap(({ changes }) => changes)).toEqual(CHANGES);
-    const names = CHANGES.map(({ date, title }) => `${date} ${title}`);
+    const names = CHANGES.map(({ date, runway }) => `${date} ${runway.title}`);
     expect(new Set(names).size).toBe(names.length);
     for (const { category } of [...CHANGES, ...POSTS])
       expect(CATEGORIES).toContain(category);
@@ -67,6 +73,32 @@ describe("release posts and the changelog", () => {
     }
     const ids = CHANGES.map(({ runway }) => runway.id);
     expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("translates every entry with the same code, links and paragraphs", () => {
+    const code = (text: string) => (text.match(/`[^`]+`/g) ?? []).sort();
+    const links = (text: string) =>
+      [...text.matchAll(/\]\(([^)]+)\)/g)].map(([, to]) => to).sort();
+    for (const lang of TRANSLATED)
+      for (const { runway } of CHANGES) {
+        const { title, body, date, lead } = entryIn(runway, lang);
+        const name = `${lang} ${runway.id}`;
+        expect(title && lead, name).toBeTruthy();
+        expect(date, name).toBe(runway.date);
+        expect(body, name).not.toBe(runway.body);
+        expect(new Set(code(body)), name).toEqual(new Set(code(runway.body)));
+        expect(body.split("\n\n"), name).toHaveLength(
+          runway.body.split("\n\n").length,
+        );
+        expect(links(body), name).toEqual(
+          links(runway.body)
+            .map((to) => (to.startsWith("/") ? localPath(to, lang) : to))
+            .sort(),
+        );
+        for (const [, to] of body.matchAll(/\]\((\/[^)#]*)/g))
+          if (!to.includes("/playground/"))
+            expect(findPage(to), `${name}: ${to}`).toBeDefined();
+      }
   });
 
   it("sends a post with a newer update to a later change of the same model", () => {

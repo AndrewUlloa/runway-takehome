@@ -6,12 +6,13 @@ import { ROUTES } from "@repo/shared/content/links";
 import type { Lang } from "@repo/shared/content/locales";
 import { longDate, translator, wordsFor } from "@repo/shared/content/translate";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
-import { ChevronRight, CircleCheck, Info } from "lucide-react";
+import { ChevronRight, Info } from "lucide-react";
 import { findPage, resolve } from "../../content/pages";
 import Docs from "../../layouts/Docs.astro";
 import { artOf } from "../../releases/art";
 import {
   CHANGELOG_LINK,
+  examplesOf,
   minutesToRead,
   namesOf,
   type Post,
@@ -19,11 +20,11 @@ import {
   runwayOf,
   sectionsOf,
 } from "../../releases/posts";
-import { htmlOf, RUNWAY_CHANGELOG } from "../../releases/runway";
+import { entryIn, htmlOf, RUNWAY_CHANGELOG } from "../../releases/runway";
 import { CopyPage } from "../docs/CopyPage";
 import PageFoot from "../docs/PageFoot.astro";
-import Rich from "../docs/Rich.astro";
 import Aside from "./Aside.astro";
+import Credit from "./Credit.astro";
 
 interface Props {
   lang?: Lang;
@@ -47,12 +48,9 @@ const minutes = t("{count} minute read", {
 });
 const date = longDate(post.date, lang);
 const icon = { size: 16, strokeWidth: 1.5, "aria-hidden": true } as const;
-const TodoIcon = post.todo.tone === "success" ? CircleCheck : Info;
 const sections = sectionsOf(post, lang);
-const { title, summary } = namesOf(post, lang);
-/** English shows what Runway wrote. */
-const runway = lang === "en" ? runwayOf(post) : undefined;
-const [changed, limits, affects, todo] = sections;
+const { title } = namesOf(post, lang);
+const runway = entryIn(runwayOf(post), lang);
 const COPY = {
   Request: "Copy request",
   "Request body": "Copy request body",
@@ -72,7 +70,6 @@ const COPY = {
         </ol>
       </nav>
       <h1>{keepHyphens(title)}</h1>
-      {!runway && <p class="summary">{keepHyphens(summary)}</p>}
       <div class="inline-actions">
         <CopyPage client:load href={href} markdown={markdown} words={words} />
         <p class="updated"><time datetime={post.date}>{date}</time> · {minutes}</p>
@@ -99,61 +96,23 @@ const COPY = {
         fetchpriority="high"
       />
 
-      {runway && <>
-        <div class="entry" set:html={htmlOf(runway.body)} />
-        {(post.examples ?? []).map(({ id, title, text, source, sample }) => (
-          <section>
-            <h2 id={id}>{title}</h2>
-            <div class="entry" set:html={htmlOf(text)} />
-            <CodeBlock client:load code={sample.code} copyLabel={COPY[sample.title]} language={sample.language} title={sample.title} />
-            <p class="text-source">Example from <a href={source}>Runway’s docs</a>.</p>
-          </section>
-        ))}
-        <p class="text-source">Text from <a href={`${RUNWAY_CHANGELOG}#${runway.id}`}>Runway’s changelog</a>.</p>
-      </>}
-
-      {!runway && <>
-      <section>
-        <h2 id={changed.id}>{changed.label}</h2>
-        {post.changed.map((text) => <p><Rich text={t(text)} /></p>)}
-        {post.sample && (
+      <div class="entry" set:html={htmlOf(runway.body)} />
+      {examplesOf(post, lang).map(({ id, title, text, source, sample }) => (
+        <section>
+          <h2 id={id}>{title}</h2>
+          <div class="entry" set:html={htmlOf(text)} />
           <CodeBlock
             client:load
-            code={post.sample.code}
-            copyLabel={t(COPY[post.sample.title])}
-            language={post.sample.language}
-            title={t(post.sample.title)}
+            code={sample.code}
+            copyLabel={t(COPY[sample.title])}
+            language={sample.language}
+            title={t(sample.title)}
             words={words}
           />
-        )}
-      </section>
-
-      <section>
-        <h2 id={limits.id}>{limits.label}</h2>
-        <dl class="rows">
-          {post.limits.map(({ label, value }) => (
-            <div><dt>{t(label)}</dt><dd><Rich text={t(value)} /></dd></div>
-          ))}
-        </dl>
-      </section>
-
-      <section>
-        <h2 id={affects.id}>{affects.label}</h2>
-        <p>{t(post.affects)}</p>
-      </section>
-
-      <section>
-        <h2 id={todo.id}>{todo.label}</h2>
-        <div class="callout" data-tone={post.todo.tone}>
-          <TodoIcon {...icon} />
-          <div>
-            <p><strong>{t(post.todo.title)}</strong></p>
-            <p>{t(post.todo.text)}</p>
-          </div>
-        </div>
-      </section>
-
-      </>}
+          <Credit lang={lang} kind="example" href={source} />
+        </section>
+      ))}
+      <Credit lang={lang} kind="text" href={`${RUNWAY_CHANGELOG}#${runway.id}`} />
 
       <PageFoot
         lang={lang}
