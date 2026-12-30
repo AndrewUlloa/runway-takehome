@@ -96,14 +96,14 @@
 }
 
 /* Small tablets show the tab they are on, and the rest is in the menu.
-   Translated tabs are longer. */
+   Translated tabs are longer. A post has no search, so its tabs fit. */
 @media (768px <= width < 808px) {
-  .shell .site-nav > :not([aria-current]) {
+  .shell:not(.post-shell) .site-nav > :not([aria-current]) {
     display: none;
   }
 }
 
-@media (768px <= width < 840px) {
+@media (768px <= width < 848px) {
   :root:not([lang="en"]) .shell .site-nav > :not([aria-current]) {
     display: none;
   }
