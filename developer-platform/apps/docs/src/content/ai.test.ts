@@ -67,7 +67,7 @@ describe("link previews", () => {
       // An image shows its own page's title, so a new title needs a new image.
       const english = versions.find((version) => version.lang === "en")?.path;
       const own = `/${art.file}` === english?.replaceAll(/(?<!^)\//g, "-");
-      if (own && lang !== "en" && !SHARED_ART.has(art.file))
+      if (own && !SHARED_ART.has(art.file))
         expect(art.alt[lang], path).toContain(`${title}. `);
     }
   });

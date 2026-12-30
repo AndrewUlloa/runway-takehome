@@ -312,10 +312,10 @@
     "pt-br": "Webhooks. Guia. Runway Dev"
   },
   "index": {
-    "ja": "Runwayで開発する. コンセプト. Runway Dev",
-    "ko": "Runway로 개발하기. 개념. Runway Dev",
-    "fr": "Créez avec Runway. Concept. Runway Dev",
-    "pt-br": "Crie com a Runway. Conceito. Runway Dev"
+    "ja": "Runwayで開発する. ドキュメント. Runway Dev",
+    "ko": "Runway로 개발하기. 문서. Runway Dev",
+    "fr": "Créez avec Runway. Documentation. Runway Dev",
+    "pt-br": "Crie com a Runway. Documentação. Runway Dev"
   },
   "model-routers": {
     "ja": "Model Routers. コンセプト. Runway Dev",
