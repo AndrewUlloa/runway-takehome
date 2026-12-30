@@ -83,7 +83,6 @@ function HomePage({ state, project, keys }: Console) {
     <>
       <ButtonLink
         blocked={!online}
-        className="max-md:flex-1"
         href={to(ROUTES.playground)}
         size="page"
         variant="secondary"
@@ -93,7 +92,6 @@ function HomePage({ state, project, keys }: Console) {
       {makesKeys && (
         <ButtonLink
           blocked={!online}
-          className="max-md:flex-1"
           href={`${to(ROUTES.keys)}?create`}
           size="page"
           variant="secondary"
@@ -220,7 +218,7 @@ function Rows({ label, rows }: { label: string; rows: readonly Row[] }) {
   return (
     <section aria-label={label} className="console-section">
       <h2>{label}</h2>
-      <ul className="console-rows">
+      <ul className="console-rows" data-list>
         {rows.map(({ id, Icon, tone, title, body, done, action }) => (
           <li key={id}>
             <Icon aria-hidden data-tone={tone} size={16} strokeWidth={1.5} />

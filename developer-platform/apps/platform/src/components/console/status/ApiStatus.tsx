@@ -2,7 +2,8 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
-import { type DemoState, SAMPLE_EMAIL } from "@repo/shared/sim/store";
+import { viewerOf } from "@repo/shared/sim/organization";
+import type { DemoState } from "@repo/shared/sim/store";
 import { useDemo } from "@repo/shared/sim/use-demo";
 import { Badge } from "@repo/shared/ui/badge";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
@@ -69,6 +70,7 @@ export const ApiStatus = localized(function ApiStatus() {
 
 /** `?example=` is the day, and `?incident=` opens one incident. */
 function StatusPage({ state }: { state: DemoState }) {
+  const { email } = viewerOf(state);
   const text = useText();
   const { t, to, clock, monthDay, count } = text;
   const query = useQuery();
@@ -181,7 +183,7 @@ function StatusPage({ state }: { state: DemoState }) {
               })}
             </p>
           </div>
-          <ul className="console-rows">
+          <ul className="console-rows" data-list>
             <li>
               <div>
                 {slow ? (
@@ -219,7 +221,7 @@ function StatusPage({ state }: { state: DemoState }) {
         </section>
         <section aria-labelledby="past" className="console-section">
           <h2 id="past">{t("Past 30 days")}</h2>
-          <ul className="console-rows">
+          <ul className="console-rows" data-list>
             {example === "resolved" && (
               <li>
                 <div>
@@ -387,7 +389,7 @@ function StatusPage({ state }: { state: DemoState }) {
                   {t("Sending them again only makes the wait longer.")}
                 </p>
               </div>
-              <ul className="console-rows">
+              <ul className="console-rows" data-list>
                 {waiting.map((one) => (
                   <li key={one.key}>
                     <div>
@@ -422,7 +424,7 @@ function StatusPage({ state }: { state: DemoState }) {
             <h2 id="updates">{t("Updates")}</h2>
             <p className="row-body">{t("Times are in Eastern Time.")}</p>
           </div>
-          <ol className="console-rows">
+          <ol className="console-rows" data-list>
             {updates.map((one) => (
               <li key={one.at}>
                 <div>
@@ -534,7 +536,7 @@ function StatusPage({ state }: { state: DemoState }) {
           title={t("You'll get status updates")}
           tone="success"
         >
-          {`${t("We'd email {email}.", { email: SAMPLE_EMAIL })} ${t("This demo sends no email.")}`}
+          {`${t("We'd email {email}.", { email })} ${t("This demo sends no email.")}`}
         </Notice>
       )}
       {news === "canceled" && (
@@ -563,6 +565,7 @@ function StatusPage({ state }: { state: DemoState }) {
             ? consolePage()
             : listPage()}
       <UpdatesDialog
+        email={email}
         key={`updates-${visit}`}
         onClose={() => setDialog(null)}
         onSave={(next) => {

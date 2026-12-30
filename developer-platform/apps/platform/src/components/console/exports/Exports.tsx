@@ -490,6 +490,7 @@ function ExportsPage({
   const make = (size: "page" | "lg") => (
     <Button
       blocked={!online}
+      className={size === "page" ? "max-md:w-full" : undefined}
       onClick={() => show("new")}
       size={size}
       variant="primary"
@@ -623,7 +624,7 @@ function ExportsPage({
         <h2 id="monthly">{t("Every month")}</h2>
         <div className="emails-address">
           <div>
-            <p className="flex items-center gap-2 font-medium">
+            <p className="row-title font-medium">
               {t("Monthly export")}
               <Badge plain tone={monthly ? "success" : "neutral"}>
                 {monthly ? t("On") : t("Off")}

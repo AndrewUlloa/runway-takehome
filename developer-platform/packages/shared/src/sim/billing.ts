@@ -23,6 +23,8 @@ export interface Try {
 }
 
 export interface Question {
+  /** Who asked, and gets the answer. */
+  email?: string;
   at: number;
   /** A request's ID, or when a payment was made. */
   request: string | null;
@@ -192,12 +194,24 @@ export const isBillingExample = (id: string | null): id is BillingExample =>
 const USUAL: Autobilling = { below: 15_000, add: 200, monthly: 1000 };
 
 /** The example account on a day when something is wrong. A visitor sees it
- * without changing their own account. */
+ * without changing their own account. What they bought, spent, gave or asked
+ * for is left out, so each example always shows its own day. */
 export function billingExample(
-  state: DemoState,
+  account: DemoState,
   id: BillingExample,
   now: number,
 ): DemoState {
+  const state: DemoState = {
+    ...account,
+    purchasedCredits: 0,
+    lastPurchaseAt: null,
+    payments: [],
+    billing: emptyBilling(),
+    runs: [],
+    gifts: {},
+    sentGifts: [],
+    limitRequest: null,
+  };
   const failing = (number: number, credits: number): DemoState => ({
     ...changeBilling(state, {
       autobilling: USUAL,

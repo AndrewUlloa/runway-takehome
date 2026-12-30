@@ -253,7 +253,7 @@ function RetiringPage({ example }: { example: Example }) {
                   {t("Your other projects don't use it.")}
                 </p>
               </div>
-              <ul className="console-rows">
+              <ul className="console-rows" data-list>
                 {rows.map(({ name, note, status }) => (
                   <li key={name}>
                     <div>
@@ -350,7 +350,7 @@ function Instead() {
           {t("Each one covers part of what {model} did.", { model: OLD })}
         </p>
       </div>
-      <ul className="console-rows">
+      <ul className="console-rows" data-list>
         {[
           [NEW, t("Video from text or an image. Doesn't support 1:1")],
           [THIRD, t("Supports 1:1. Video from an image only")],

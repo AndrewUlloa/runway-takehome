@@ -16,6 +16,7 @@ import {
   YEAR_STARTS,
 } from "@repo/shared/sim/contract";
 import { may, ORGANIZATION, viewerOf } from "@repo/shared/sim/organization";
+import { FIRST_PROJECT } from "@repo/shared/sim/projects";
 import type { DemoState } from "@repo/shared/sim/store";
 import { Badge } from "@repo/shared/ui/badge";
 import { Button } from "@repo/shared/ui/button";
@@ -27,6 +28,7 @@ import { Loading } from "../Message";
 import { Offline } from "../Offline";
 import { RoleNote } from "../RoleNote";
 import { Stat } from "../Stat";
+import { seenProjects } from "../team/roles";
 import { useWholeAccount } from "../use-account";
 import { useQuery } from "../use-query";
 import {
@@ -102,7 +104,15 @@ function Page({ id, state }: { id: ExampleId; state: DemoState }) {
     percent,
   } = text;
   const online = useOnline();
-  const allowed = may(viewerOf(state), "credits");
+  const viewer = viewerOf(state);
+  const allowed = may(viewer, "credits");
+  /** Someone with a few projects sees only those here, as on Overview. */
+  const seen = new Set<string>(
+    seenProjects(state).map(({ id, name }) =>
+      id === FIRST_PROJECT ? CONTRACT_PROJECTS[0] : name,
+    ),
+  );
+  const all = viewer.projects === null;
   const contract = contractOf(id);
   const { total, extra, used, runsOut, expected, invoice } = contract;
   const [changes, setChanges] = useState<Changes>({
@@ -335,7 +345,7 @@ function Page({ id, state }: { id: ExampleId; state: DemoState }) {
             })}
           </p>
         </div>
-        <ul className="console-rows">
+        <ul className="console-rows" data-beside="roomy">
           {row(
             "extra-use",
             t("Extra use"),
@@ -404,20 +414,23 @@ function Page({ id, state }: { id: ExampleId; state: DemoState }) {
             </tr>
           </thead>
           <tbody>
-            {CONTRACT_PROJECTS.map((name, index) => (
-              <tr key={name}>
-                <th scope="row">{name}</th>
-                <td aria-hidden>
-                  <span className="share-bar">
-                    <span
-                      style={{ width: `${(used[index] / total) * 100}%` }}
-                    />
-                  </span>
-                </td>
-                <td data-number>{number(used[index])}</td>
-                <td data-number>{percent(used[index] / total)}</td>
-              </tr>
-            ))}
+            {CONTRACT_PROJECTS.map(
+              (name, index) =>
+                (all || seen.has(name)) && (
+                  <tr key={name}>
+                    <th scope="row">{name}</th>
+                    <td aria-hidden>
+                      <span className="share-bar">
+                        <span
+                          style={{ width: `${(used[index] / total) * 100}%` }}
+                        />
+                      </span>
+                    </td>
+                    <td data-number>{number(used[index])}</td>
+                    <td data-number>{percent(used[index] / total)}</td>
+                  </tr>
+                ),
+            )}
           </tbody>
         </table>
       </section>

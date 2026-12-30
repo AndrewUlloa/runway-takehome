@@ -94,7 +94,7 @@ export function LimitsNotice({
     show(
       "info",
       t("We're reviewing your request"),
-      `${askedFor(request, text)} ${t("We'll email {email} with an answer.", { email: SAMPLE_EMAIL })}`,
+      `${askedFor(request, text)} ${t("We'll email {email} with an answer.", { email: request.email ?? SAMPLE_EMAIL })}`,
       button({ kind: "request" }, t("View request")),
       quiet,
     );

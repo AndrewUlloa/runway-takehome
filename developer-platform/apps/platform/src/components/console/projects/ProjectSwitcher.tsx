@@ -2,7 +2,12 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
-import { may, viewerOf } from "@repo/shared/sim/organization";
+import {
+  isTeam,
+  may,
+  organizationOf,
+  viewerOf,
+} from "@repo/shared/sim/organization";
 import {
   currentProject,
   keysOf,
@@ -77,6 +82,12 @@ export const ProjectSwitcher = localized(function ProjectSwitcher() {
 
   return (
     <>
+      {isTeam(state) && (
+        <span className="project-organization">
+          <span className="truncate">{organizationOf(state).name}</span>
+          <span aria-hidden>/</span>
+        </span>
+      )}
       <Combobox
         action={
           allowed

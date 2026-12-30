@@ -1,6 +1,7 @@
 "use client";
 
 import { localized, useText } from "@repo/shared/content/text";
+import { cn } from "@repo/shared/lib/utils";
 import type { Environment } from "@repo/shared/sim/keys";
 import { may, viewerOf } from "@repo/shared/sim/organization";
 import type { DemoState } from "@repo/shared/sim/store";
@@ -16,6 +17,7 @@ import {
 import {
   Ban,
   ChevronLeft,
+  ChevronRight,
   Ellipsis,
   Pencil,
   Plus,
@@ -595,24 +597,33 @@ function Pages({ example, state }: { example: Example; state: DemoState }) {
                     <small className="md:hidden">
                       {environmentOf(one.environment)}. {when}
                     </small>
+                    <span className="row-status">
+                      <Badge plain tone={tone}>
+                        {label}
+                      </Badge>
+                    </span>
                   </th>
                   <td className="max-md:hidden">
                     {environmentOf(one.environment)}
                   </td>
-                  <td>
+                  <td className="max-md:hidden">
                     <Badge plain tone={tone}>
                       {label}
                     </Badge>
                   </td>
                   <td className="max-lg:hidden">{when}</td>
                   <td>
+                    <ChevronRight className="md:hidden" {...icon} />
                     {allowed && (
                       <DropdownMenu>
                         <DropdownMenuTrigger
                           aria-label={t("More actions for {name}", {
                             name: one.host,
                           })}
-                          className={buttonVariants({ size: "icon" })}
+                          className={cn(
+                            buttonVariants({ size: "icon" }),
+                            "max-md:hidden",
+                          )}
                           data-slot="button"
                           id={`more-${one.id}`}
                         >

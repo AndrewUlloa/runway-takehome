@@ -60,25 +60,27 @@ export const LogIn = localized(function LogIn() {
         </ButtonLink>
       </div>
       <p className="divider">{t("or use your email")}</p>
-      <Input
-        id="email"
-        label={t("Email")}
-        readOnly
-        type="email"
-        value={SAMPLE_EMAIL}
-      />
-      <SamplePassword
-        hint={t(
-          "Sample details, filled in for you. You can't type your own in this demo.",
-        )}
-        label={t("Password")}
-      />
-      <a
-        className="text-link inline-flex min-h-6 items-center self-start justify-self-start pointer-coarse:min-h-11"
-        href={to(ROUTES.resetPassword)}
-      >
-        {t("Forgot your password?")}
-      </a>
+      <div className="form">
+        <Input
+          id="email"
+          label={t("Email")}
+          readOnly
+          type="email"
+          value={SAMPLE_EMAIL}
+        />
+        <SamplePassword
+          hint={t(
+            "Sample details, filled in for you. You can't type your own in this demo.",
+          )}
+          label={t("Password")}
+        />
+        <a
+          className="text-link relative justify-self-start pointer-coarse:after:absolute pointer-coarse:after:-inset-y-3 pointer-coarse:after:inset-x-0"
+          href={to(ROUTES.resetPassword)}
+        >
+          {t("Forgot your password?")}
+        </a>
+      </div>
       <Button busy={busy} size="lg" type="submit" variant="primary">
         {busy ? t("Logging in…") : t("Log in")}
       </Button>

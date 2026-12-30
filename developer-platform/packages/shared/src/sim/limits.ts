@@ -26,6 +26,8 @@ export interface LimitRequest {
   model: ConsoleModel;
   amount: number;
   at: number;
+  /** Who asked, and gets the answer. */
+  email?: string;
 }
 
 /** One model over the last 24 hours, in all projects. */

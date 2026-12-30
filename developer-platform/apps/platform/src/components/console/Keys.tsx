@@ -9,6 +9,7 @@ import {
 } from "@repo/shared/content/format";
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, type Text, useText } from "@repo/shared/content/text";
+import { activityOf } from "@repo/shared/sim/key-activity";
 import {
   type ApiKey,
   createKey,
@@ -804,7 +805,7 @@ function KeysPage({ state }: { state: DemoState }) {
         <DisableDialog
           item={stopping.item}
           key={stopping.item.id}
-          lastUsedAt={stopping.item.lastUsedAt ?? 0}
+          activity={activityOf(state, stopping.item, Date.now())}
           now={Date.now()}
           onClose={() => setStopping({ ...stopping, open: false })}
           onDone={() => {

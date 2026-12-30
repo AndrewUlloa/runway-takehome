@@ -119,7 +119,7 @@ export function AuditLog({
       <Offline>
         {t("You can filter the log when you're connected again.")}
       </Offline>
-      <div>
+      <div className="grid gap-1">
         <button
           className="back"
           onClick={() =>
@@ -130,44 +130,44 @@ export function AuditLog({
           <ChevronLeft aria-hidden size={16} strokeWidth={1.5} />
           {t("Security")}
         </button>
-      </div>
-      <div className="console-head">
-        <div>
-          <h1 className="outline-none" ref={title} tabIndex={-1}>
-            {t("Audit log")}
-          </h1>
-          <p>
-            {t("Who changed what in {organization}.", {
-              organization,
-            })}{" "}
-            {t("Times are in {zone}.", { zone: timeZone() })}
-          </p>
+        <div className="console-head">
+          <div>
+            <h1 className="outline-none" ref={title} tabIndex={-1}>
+              {t("Audit log")}
+            </h1>
+            <p>
+              {t("Who changed what in {organization}.", {
+                organization,
+              })}{" "}
+              {t("Times are in {zone}.", { zone: timeZone() })}
+            </p>
+          </div>
+          <Button
+            blocked={!online || shown.length === 0}
+            className="max-md:w-full"
+            onClick={() =>
+              download(
+                "runway-audit-log.csv",
+                [
+                  ["time", "who", "change", "from"],
+                  ...shown.map((event) => [
+                    new Date(event.at).toISOString(),
+                    event.who ?? "Runway",
+                    changeText(event, text),
+                    addressOf(event) ?? "",
+                  ]),
+                ]
+                  .map((row) => row.map(cell).join(","))
+                  .join("\n"),
+              )
+            }
+            size="page"
+            variant="secondary"
+          >
+            <Download aria-hidden size={16} strokeWidth={1.5} />
+            {t("Download CSV")}
+          </Button>
         </div>
-        <Button
-          blocked={!online || shown.length === 0}
-          className="max-md:w-full"
-          onClick={() =>
-            download(
-              "runway-audit-log.csv",
-              [
-                ["time", "who", "change", "from"],
-                ...shown.map((event) => [
-                  new Date(event.at).toISOString(),
-                  event.who ?? "Runway",
-                  changeText(event, text),
-                  addressOf(event) ?? "",
-                ]),
-              ]
-                .map((row) => row.map(cell).join(","))
-                .join("\n"),
-            )
-          }
-          size="page"
-          variant="secondary"
-        >
-          <Download aria-hidden size={16} strokeWidth={1.5} />
-          {t("Download CSV")}
-        </Button>
       </div>
       <div className="console-stack">
         <fieldset className="audit-filters">
