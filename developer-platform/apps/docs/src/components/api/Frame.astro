@@ -7,6 +7,7 @@ import { wordsFor } from "@repo/shared/content/translate";
 import { API_VERSION } from "@repo/shared/sim/request";
 import { navIn } from "../../api/reference";
 import { textIn } from "../../api/text";
+import type { Crumb } from "../../content/crumbs";
 import { findPage } from "../../content/pages";
 import Docs from "../../layouts/Docs.astro";
 import Breadcrumbs from "../docs/Breadcrumbs.astro";
@@ -20,7 +21,7 @@ interface Props {
   path: string;
   title: string;
   summary: string;
-  crumbs: readonly { label: string; href?: string }[];
+  crumbs: readonly Crumb[];
   headings: readonly { id: string; label: string }[];
 }
 

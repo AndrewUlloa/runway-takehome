@@ -1,13 +1,8 @@
 ---
 // One page for each operation, all from this template.
-import { localPath } from "@repo/shared/content/locales";
-import {
-  HOME,
-  neighbors,
-  type Reference,
-  relatedTo,
-} from "../../api/reference";
+import { neighbors, type Reference, relatedTo } from "../../api/reference";
 import { textIn, wordsWith } from "../../api/text";
+import { operationCrumbs } from "../../content/crumbs";
 import PageFoot from "../docs/PageFoot.astro";
 import Rich from "../docs/Rich.astro";
 import Fields from "./Fields.astro";
@@ -37,7 +32,7 @@ const headings = [
   path={path}
   title={title}
   summary={page.summary}
-  crumbs={[{ label: t("API reference"), href: localPath(HOME, lang) }, { label: page.groupTitle }, { label: title }]}
+  crumbs={operationCrumbs(page, t("API reference"), lang)}
   headings={headings}
 >
   <p class="address" slot="address"><strong>{page.method}</strong> <code>{page.address}</code></p>

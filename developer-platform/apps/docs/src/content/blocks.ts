@@ -28,6 +28,7 @@ import { absolute } from "@repo/shared/content/site";
 import { longDate, navLabel, translator } from "@repo/shared/content/translate";
 import { Marked, type Token, type Tokens } from "marked";
 import { POSTS, postPath } from "../releases/posts";
+import { anchorOf } from "./anchors";
 import {
   type ContentPage,
   type Heading,
@@ -340,6 +341,7 @@ const POPULAR = new Set([
 /** The docs home's list of sections, with four pages from each. */
 export const sections = (lang: Lang) =>
   SIDEBAR.map(({ label, items }) => ({
+    id: anchorOf(label),
     title: navLabel(label, lang),
     pages: items
       .filter(({ path }) => POPULAR.has(path))
