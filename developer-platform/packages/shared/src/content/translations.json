@@ -14656,9 +14656,24 @@
       "fr": "Votre compte est fermé",
       "pt-br": "Sua conta está encerrada"
     },
-    "It can't be reopened anymore. Claim this gift with another account.": {},
-    "Reopen it to claim this gift by {date}.": {},
-    "{name} can reopen it. Then you can claim this gift until {date}.": {},
+    "It can't be reopened anymore. Claim this gift with another account.": {
+      "ja": "もう再開できません。別のアカウントでこのギフトを受け取ってください。",
+      "ko": "더 이상 다시 열 수 없습니다. 다른 계정으로 이 선물을 받으세요.",
+      "fr": "Il n’est plus possible de rouvrir. Récupérez ce cadeau avec un autre compte.",
+      "pt-br": "Não é mais possível reabrir. Resgate este presente com outra conta."
+    },
+    "Reopen it to claim this gift by {date}.": {
+      "ja": "このギフトを受け取るには、{date}までに再開してください。",
+      "ko": "이 선물을 받으려면 {date}까지 다시 여세요.",
+      "fr": "Pour récupérer ce cadeau, rouvrez d’ici au {date}.",
+      "pt-br": "Reabra para resgatar este presente até {date}."
+    },
+    "{name} can reopen it. Then you can claim this gift until {date}.": {
+      "ja": "{name}さんが再開できます。再開後、{date}までこのギフトを受け取れます。",
+      "ko": "{name} 님이 다시 열 수 있습니다. 그러면 {date}까지 이 선물을 받을 수 있습니다.",
+      "fr": "{name} peut rouvrir. Vous pourrez alors récupérer ce cadeau jusqu’au {date}.",
+      "pt-br": "{name} pode reabrir. Depois, você pode resgatar este presente até {date}."
+    },
     "Reopen {organization}": {
       "ja": "{organization}を再開",
       "ko": "{organization} 다시 열기",
@@ -29809,8 +29824,18 @@
       "fr": "{count} lignes.",
       "pt-br": "{count} linhas."
     },
-    "Turning off…": {},
-    "Monthly exports weren't turned off": {}
+    "Turning off…": {
+      "ja": "オフにしています…",
+      "ko": "끄는 중…",
+      "fr": "Désactivation…",
+      "pt-br": "Desativando…"
+    },
+    "Monthly exports weren't turned off": {
+      "ja": "毎月のエクスポートをオフにできませんでした",
+      "ko": "월간 내보내기를 끄지 못했습니다",
+      "fr": "Les exports mensuels n’ont pas été désactivés",
+      "pt-br": "As exportações mensais não foram desativadas"
+    }
   },
   "id-check": {
     "The model needs a check": {
@@ -30158,7 +30183,7 @@
     "What you would see if a model had a rule about ID.": {
       "ja": "モデルに本人確認のルールがある場合に表示される画面の例です。",
       "ko": "모델에 신분증 확인 규칙이 있을 때 표시되는 화면의 예시입니다.",
-      "fr": "Ce que vous verriez si un modèle exigeait une vérification d'identité.",
+      "fr": "Ce que vous verriez si un modèle exigeait une vérification d’identité.",
       "pt-br": "O que você veria se um modelo exigisse verificação de identidade."
     },
     "The model isn't offered here": {
