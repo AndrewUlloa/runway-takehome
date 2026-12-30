@@ -1,12 +1,12 @@
 ---
 // The one still that this demo may show, as the result of a call.
-import { Image } from "astro:assets";
 import aquarium from "@repo/shared/assets/aquarium.webp";
 import { ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
 import { translator } from "@repo/shared/content/translate";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
 import { ArrowUpRight } from "lucide-react";
+import Photo from "./Photo.astro";
 
 interface Props {
   lang: Lang;
@@ -19,7 +19,7 @@ const t = translator(lang);
 
 <figure class="result">
   <figcaption>{t("Sample result")}</figcaption>
-  <Image
+  <Photo
     src={aquarium}
     alt={t("A small white truck in a wet, empty lot, carrying a large lit aquarium full of coral and fish.")}
     widths={[720, 1440]}

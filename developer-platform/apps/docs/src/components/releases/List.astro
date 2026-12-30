@@ -1,6 +1,5 @@
 ---
 // The list of posts, in one language.
-import { Image } from "astro:assets";
 import { keepHyphens } from "@repo/shared/content/format";
 import { ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
@@ -11,6 +10,7 @@ import { resolve } from "../../content/pages";
 import Docs from "../../layouts/Docs.astro";
 import { artOf } from "../../releases/art";
 import { namesOf, POSTS, postPath } from "../../releases/posts";
+import Photo from "../docs/Photo.astro";
 import Browse from "./Browse.astro";
 import Empty from "./Empty.astro";
 import { Subscribe } from "./Subscribe";
@@ -33,7 +33,7 @@ const showConcept = lang === "en";
     <ul class="release-cards">
       {showConcept && (
         <li class="release-card" data-category="Engineering">
-          <Image src={conceptArt} alt="" widths={[360, 720, 1080]} sizes="(width < 640px) 100vw, (width < 1024px) 50vw, 344px" loading="eager" />
+          <Photo src={conceptArt} alt="" widths={[360, 720, 1080]} sizes="(width < 640px) 100vw, (width < 1024px) 50vw, 344px" loading="eager" />
           <div>
             <p class="release-meta">Engineering · Concept</p>
             <h2><a href="/blog/rebuilding-the-docs">Rebuilding the Runway Dev docs</a></h2>
@@ -43,7 +43,7 @@ const showConcept = lang === "en";
       )}
       {POSTS.map((post) => ({ ...post, ...namesOf(post, lang) })).map(({ slug, title, summary, date, category }, index) => (
         <li class="release-card" data-category={category}>
-          <Image
+          <Photo
             src={artOf(slug)}
             alt=""
             widths={[360, 720, 1080]}

@@ -1,5 +1,4 @@
 ---
-import { Image } from "astro:assets";
 import { CodeBlock } from "@repo/shared/CodeBlock";
 import { keepHyphens } from "@repo/shared/content/format";
 import { ROUTES } from "@repo/shared/content/links";
@@ -23,6 +22,7 @@ import {
 import { entryIn, htmlOf, RUNWAY_CHANGELOG } from "../../releases/runway";
 import { CopyPage } from "../docs/CopyPage";
 import PageFoot from "../docs/PageFoot.astro";
+import Photo from "../docs/Photo.astro";
 import Aside from "./Aside.astro";
 import Credit from "./Credit.astro";
 
@@ -86,7 +86,7 @@ const COPY = {
           </a>
         </div>
       )}
-      <Image
+      <Photo
         class="release-hero"
         src={artOf(post.slug)}
         alt=""
