@@ -22,7 +22,7 @@ Rules for going live:
 | Group | Builder | Blocked by | Next |
 | --- | --- | --- | --- |
 | 1. Console, first release | Build remaining console pages | Nothing. All designs pass all three reviews | Every page is live and translated, with Log out |
-| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | Nothing. The docs drawings are finished and out for a second visual and accessibility review | Every page is live, and 79 guides and other docs pages are in all five languages. The 91 model pages and the API reference are in English only |
+| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | Nothing. The docs drawings are finished. DOC-1 to DOC-8 pass accessibility at every size. DOC-9, Ask AI, fails because its notes leave out focus, button names and announcements, and the docs design thread has the list. The second visual review is open | Every page is live, and 79 guides and other docs pages are in all five languages. The 91 model pages and the API reference are in English only |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
 | 4. Playground, other pages | Build the working playground | Two accessibility findings: English text that isn't marked on the translated gift and shared pages (BLD-AD), and a Copy link label that is cut off with wider text spacing (BLD-AE) | Every page is live. The ID check, and what gifts and reports say while they are sent (PR 68), go out in the next publish |
 | 5. Console, later pages | Build billing, limits and key pages; Build team and organization pages; Build remaining console pages | Nothing. Changed terms, email settings, exports and the team overview (ACC-4, ACC-7, USE-5, USE-4) wait for the visual review | Everything is built. Most of it is live in all five languages. Key expiry, rotation and caps (PR 69), changed terms, email settings and exports (PR 66) and the new team overview (PR 73) go out in the next publish |
@@ -32,7 +32,7 @@ Rules for going live:
 
 | Page | Address | Flow | Visual | Flow review | Access. | Access. on the built page |
 | --- | --- | --- | --- | --- | --- | --- |
-| Quickstart | `/guides/quickstart` | DOC-1 | Open | Pass, at PR 31 | Open, one screen missing | Passes |
+| Quickstart | `/guides/quickstart` | DOC-1 | Open | Pass, at PR 31 | Pass | Passes |
 | Sign up | `/sign-up` | ACC-1 | Pass | Pass | Pass | Passes |
 | API keys | `/console/keys` | KEY-1, KEY-4 | Pass | Pass | Pass | Creating a key and key details pass |
 | Add credits | `/console/billing` | BIL-1 | Pass | Pass | Pass | Passes |
@@ -110,7 +110,7 @@ All the pages, from product's page map:
 | Models | One page for each of 91 models, live |
 | API reference | `/api` and one page for each of 74 endpoints, live |
 
-Docs analytics (DOC-8) is an internal page. It passes flow. Visual and accessibility haven't reviewed it. It is live: `/docs-analytics`, `/docs-analytics/links` and `/docs-analytics/searches`. It is left out of the menu, `llms.txt` and the page list on purpose.
+Docs analytics (DOC-8) is an internal page. It passes flow and accessibility as a design. The visual review is open. It is live: `/docs-analytics`, `/docs-analytics/links` and `/docs-analytics/searches`. It is left out of the menu, `llms.txt` and the page list on purpose.
 
 All five languages: the Quickstart is live in all five, and so are 42 more docs pages. The rest still need Japanese, Korean, French and Brazilian Portuguese. Make docs ready for AI search translates the new pages.
 
