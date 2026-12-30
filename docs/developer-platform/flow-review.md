@@ -493,9 +493,9 @@ The member and admin-request states are in R3, so they don't count against R1. S
 
 | # | Severity | Where | Finding | Evidence | Fix |
 | --- | --- | --- | --- | --- | --- |
-| D11 | Minor | Run, terms | It forgets that you asked | After Alex asks, pressing Run says "Ask an admin" again. The link then opens Approvals, where the request is Waiting | If a request is open, say who has it and offer See your request |
-| D12 | Minor | Report | Back stays while it sends | Back is there but off. The playground plan has Close take its place, and the text says "If you leave now" | Show Close until there is an answer |
-| D13 | Minor | ID check | Aleph 2.0 can't run a prompt alone | "Your prompt also works with Aleph 2.0". Aleph 2.0 edits a clip, so it needs a video too | Name a model that takes only a prompt, such as Gen-4.5 |
+| D11 | Minor | Run, terms | It forgets that you asked | After Alex asks, pressing Run says "Ask an admin" again. The link then opens Approvals, where the request is Waiting | If a request is open, say who has it and offer See your request **Fixed December 30, `a99c812` (PR 68)** |
+| D12 | Minor | Report | Back stays while it sends | Back is there but off. The playground plan has Close take its place, and the text says "If you leave now" | Show Close until there is an answer **Fixed December 30, `a99c812` (PR 68)** |
+| D13 | Minor | ID check | Aleph 2.0 can't run a prompt alone | "Your prompt also works with Aleph 2.0". Aleph 2.0 edits a clip, so it needs a video too | Name a model that takes only a prompt, such as Gen-4.5 **Fixed December 30, `a99c812` (PR 68)** |
 
 **New playground drawings, December 30, 2026, at `07c7321`:** the Gifts page and sharing a comparison are complete, so PLY-7 and PLY-8 still pass. I read them at 390 in dark, and the hidden prompt and the loading error at 1440.
 
