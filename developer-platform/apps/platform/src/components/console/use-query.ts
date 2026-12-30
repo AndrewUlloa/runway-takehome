@@ -1,5 +1,5 @@
 import { ENVIRONMENTS, type Environment } from "@repo/shared/sim/keys";
-import { useMemo, useSyncExternalStore } from "react";
+import { type MouseEvent, useMemo, useSyncExternalStore } from "react";
 
 // Filters live in the address, so a reload, the back button or a copied link
 // shows the same view. The header and the page read them from here.
@@ -37,6 +37,19 @@ export function setQuery(changes: Record<string, string | null>, push = false) {
   if (push) history.pushState(null, "", url);
   else history.replaceState(null, "", url);
   window.dispatchEvent(new Event(CHANGED));
+}
+
+/** Opens a row's page in place. A press that asks for a new tab still gets one. */
+export function openInPlace(
+  event: MouseEvent,
+  changes: Record<string, string | null>,
+) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0)
+    return;
+  event.preventDefault();
+  setQuery(changes, true);
+  document.getElementById("main")?.scrollTo(0, 0);
+  window.scrollTo(0, 0);
 }
 
 /** Undefined means all environments. */

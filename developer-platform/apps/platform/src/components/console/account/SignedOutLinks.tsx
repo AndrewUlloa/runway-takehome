@@ -26,7 +26,7 @@ export function SignedOutLinks({
             : (support || lang !== "en") && "max-[359px]:hidden",
         )}
         data-slot="button"
-        href={localPath(ROUTES.quickstart, lang)}
+        href={ROUTES.home}
       >
         {t("Docs")}
       </a>

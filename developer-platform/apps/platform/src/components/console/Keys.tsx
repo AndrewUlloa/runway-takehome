@@ -41,7 +41,8 @@ import { useEffect, useRef, useState } from "react";
 import { useOnline } from "../playground/hooks";
 import { termsStep } from "../terms";
 import { Offline } from "./Offline";
-import { takeFlag, useAccount } from "./use-account";
+import { takeFlag, takeParam, useAccount } from "./use-account";
+import { openInPlace } from "./use-query";
 
 const REQUEST_MS = 900;
 const EXPIRING_DAYS = 14;
@@ -166,7 +167,8 @@ function KeysPage({ state }: { state: DemoState }) {
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: only on arrival
   useEffect(() => {
-    if (takeFlag("create")) open();
+    const replaced = takeParam("replace");
+    if (takeFlag("create")) open(keys.find(({ id }) => id === replaced));
   }, []);
 
   const finish = () => {
@@ -738,7 +740,16 @@ function KeysPage({ state }: { state: DemoState }) {
                 return (
                   <tr key={item.id}>
                     <th scope="row">
-                      <span className="key-name">{item.name}</span>
+                      <a
+                        className="key-name"
+                        href={`${to(ROUTES.keys)}?key=${encodeURIComponent(item.id)}`}
+                        id={`key-${item.id}`}
+                        onClick={(event) =>
+                          openInPlace(event, { key: item.id })
+                        }
+                      >
+                        {item.name}
+                      </a>
                       <span className="key-id">
                         <span>{where}</span> <code>key_…{item.last4}</code>
                       </span>

@@ -36,12 +36,16 @@ export function nextPage(fallback: string): string {
     : fallback;
 }
 
-/** Reads a flag such as ?add once, then drops it, so a reload doesn't repeat
- * the action. */
-export function takeFlag(name: string): boolean {
+/** Reads a value from the address once, then drops it, so a reload doesn't
+ * repeat the action. */
+export function takeParam(name: string): string | null {
   const url = new URL(location.href);
-  if (!url.searchParams.has(name)) return false;
+  const value = url.searchParams.get(name);
+  if (value === null) return null;
   url.searchParams.delete(name);
   history.replaceState(null, "", url);
-  return true;
+  return value;
 }
+
+/** The same, for a flag such as ?add. */
+export const takeFlag = (name: string) => takeParam(name) !== null;

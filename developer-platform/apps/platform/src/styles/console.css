@@ -342,8 +342,16 @@ main:has(.auth) {
 }
 
 .key-name {
+  color: inherit;
   font-weight: var(--font-weight-medium);
+  text-decoration: none;
   overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .key-name:hover {
+    text-decoration: underline;
+  }
 }
 
 .keys code {
@@ -545,6 +553,24 @@ main:has(.auth) {
     align-items: center;
     padding-block: 14px;
     border-block-end: 1px solid var(--color-border-default);
+    position: relative;
+  }
+
+  /* The whole row opens the key. Its menu stays on top. */
+  .key-name::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .key-name:focus-visible {
+    outline: none;
+  }
+
+  .key-name:focus-visible::after {
+    border-radius: var(--radius-md);
+    outline: 2px solid var(--color-focus-solid);
+    outline-offset: -2px;
   }
 
   .keys tbody :is(th, td) {
@@ -594,6 +620,8 @@ main:has(.auth) {
 
   /* Lines up the dots with the page edge. A disabled key keeps the space. */
   .keys [data-cell="more"] {
+    position: relative;
+    z-index: 1;
     grid-area: more;
     width: 32px;
     margin-inline-end: calc(var(--space-8) * -1);
