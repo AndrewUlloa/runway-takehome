@@ -328,6 +328,7 @@ T1 to T5, T7 to T9 and T11 are fixed. T10 is fixed in the console spec at `d9191
 | T78 | Major | KEY-6, Members | It isn't clear when the person loses access | `R3-Members-12` asks "Remove Jonas Weber?" and its only button is Review 2 keys. The README says the review comes first. The review then says Jonas already left, and `KEY-6-06` never says that Jonas was removed. After Cancel, an admin can't tell if Jonas still has access | Remove the person first and say so, then review the keys. Or make the last button remove them **Fixed December 30. `R3-Members-12` now says Remove and review keys, and the removal happens first** |
 | T79 | Minor | KEY-2, KEY-3, KEY-6, USE-2 | Small points | Closing without copying says to rotate again, but not which key then counts as the old one. The key an app is using must keep working. `R3-KEY-2-01` says an owner can change the rule, but admins can too. Jonas joined on December 2, but the keys are from October 9 and 140 days ago. `USE-2-12` leaves out Render worker's 1:20 PM request | State the rule, name both roles, and fix the samples **Fixed December 30, round 9, except the date Jonas joined** |
 | T80 | Major | BIL-2, BIL-3 | How to stop autobilling isn't beside the button on a phone | In `BIL-2-02` at 390, it is below the fold while Turn on and pay stays in view. `BIL-3-07` restarts autobilling and doesn't say it at all. Legal's C11 and DR35 now ask for it at every size. This is our design rule, not a confirmed legal duty | Put legal's line right above the button, wherever a button turns autobilling on or restarts it **Fixed December 30, round 9** |
+| T81 | Minor | BIL-2, PLY-8 | Billing has no way to gifts | The site map and the playground spec put gifts and rewards in Billing. `BIL-2-01` and `BIL-2-05` have no such section, so Gifts opens only from the account menu and Share | Add a third release Billing state with gifts and rewards, linked to `/playground/gifts` |
 
 **Round 8, December 30, 2026: 14 flows are new, 9 pass and 5 fail.** BIL-5, LIM-1, LIM-2, INT-2, INT-3, POL-2, POL-3, ACC-5 and ACC-8 pass. BIL-2, BIL-3, LIM-3, USE-2 and ACC-6 fail with one major finding each. I read their dark states at 390, except `INT-2-13` and `INT-2-14`, and two billing states at 1440. I didn't open light, or the other sizes. ACC-5, ACC-6 and ACC-8 changed during the review, so I read their changed team screens again, but not every state. Three choices in ACC-6 and ACC-8 are sound: old keys stay off after reopening, Approvals has two views, and an organization with a contract goes to its account manager. The credits by type add up to 12,480.
 
@@ -373,10 +374,10 @@ Correct: terms appear once, before the first key or purchase, with an unticked b
 | PLY-5 | Pass | P15 fixed. P21 |
 | PLY-6 | Pass | P21 |
 | PLY-7 | Pass | P21 |
-| PLY-8 | Pass | P18 fixed. P23 |
+| PLY-8 | Pass | P18 fixed. P23 fixed |
 | PLY-9 | Pass | P21 |
 | PLY-10 | Pass | P19 fixed |
-| PLY-11 | Pass | P20 fixed. P23 |
+| PLY-11 | Pass | P20 fixed. P23 fixed |
 
 P1 to P5 and P7 to P13 are fixed. P6 is withdrawn, because Andrew removed the concept label. The new prices in the model menu match Runway's [pricing page](https://docs.dev.runwayml.com/guides/pricing/) for 720p: 15.7 credits a second for Kling 4.0 and 32 for Seedance 2.6. The credit sums still work. I read the state boards for sign-up, terms, ID check, runs, keys and credits, and the 390 screens for PLY-1 to PLY-5 in the one theme most are exported in. I compared seven screens at 1440 and one at 768 as thumbnails. PLY-6 onward and the sharing, gift, import and appeal boards aren't reviewed yet.
 
@@ -408,7 +409,7 @@ Correct: the header shows only the balance the API can spend (R28), the command 
 | P20 | Major | PLY-11 | One shared link can't be managed on any screen | The flow is open, change what is visible, or stop sharing one or all. Only Turn all off is drawn. The menu on a row and changing what a link shows aren't. The flow map also requires a link shared by a former member | Draw the row menu, changing what it shows, turning one off, and the former member's row **Fixed December 30, `04c8c50`** |
 | P21 | Minor | PLY-5, PLY-6, PLY-7, PLY-9 | Small points | Daily credits reset at 00:00 UTC, which is 7:00 PM in the Eastern Time the console and emails use. The board says 4:00 PM. Reports and appeals use R-48213, A-20931 and C-1186, where emails say Case and five digits. A request for credits names only Maya, but Dana Wells and Mei Tanaka can buy too. "Usually within 2 days" for reviews has no source. "Aquarium, take 2" is listed as Aleph 2.0, then said to use a model the API doesn't have. Importing without permission, and the finished import, aren't drawn | Match the console and emails, drop the promise, and draw or describe the two import states **Fixed December 30, `04c8c50`** |
 | P22 | Minor | `history-signed-out` | The same screen has two wordings | 390 dark, 768 light and 1440 light say "open the starting points". 390 light, 768 dark and 1440 dark say "try". Running one needs an account | Use "open" everywhere **Fixed December 30, `04c8c50`** |
-| P23 | Minor | `shared-links-end`, `states-shared-links`, `states-gifts` | Sam Ortiz has three roles | Sam left Northlight in the shared links and sends the gift to a new customer. In the console Sam is a Viewer there now, and Viewers can't share or gift | Use other names for the person who left and the person who sends the gift |
+| P23 | Minor | `shared-links-end`, `states-shared-links`, `states-gifts` | Sam Ortiz has three roles | Sam left Northlight in the shared links and sends the gift to a new customer. In the console Sam is a Viewer there now, and Viewers can't share or gift | Use other names for the person who left and the person who sends the gift **Fixed December 30 in the drawings, `07c7321`. The build still says Sam Rivera** |
 
 The member and admin-request states are in R3, so they don't count against R1. Still to come: the light set, running at 768 and 390, and the state sheets at 768 and 390.
 
@@ -426,7 +427,7 @@ The member and admin-request states are in R3, so they don't count against R1. S
 | --- | --- | --- | --- | --- | --- |
 | D1 | Minor | Playground menu | Eight items do nothing | Create, Compare, History, Shared and four starting points are gray text with no reason. The playground spec shows a link only when its page is live | Hide them until their pages exist |
 | D2 | Minor | Account menu | Nobody can log out | The menu has languages and Start the demo over. There is a Log in page, but no way to reach it again without clearing everything | Add Log out |
-| D3 | Minor | Playground, Code | It asks for a key you already have | With two keys and 1,000 credits, it still says "You need an API key" and offers Create API key | When there is a working key, say so and link to it |
+| D3 | Minor | Playground, Code | It asks for a key you already have | With two keys and 1,000 credits, it still says "You need an API key" and offers Create API key | When there is a working key, say so and link to it **Fixed December 30, `88280a1`** |
 | D4 | Minor | Console, Usage | Usage says "No usage yet" after five playground runs | Requests lists all five, with 99 trial credits charged | Count them, or say that playground runs are in Requests |
 
 **The rest of the playground, December 30, 2026, at `9fe4dec`: it works, with one major point.** It isn't published yet. I built it and used it at 390, and used compare at 1440, both in dark. I claimed a gift as a new account and as an existing one, compared models with a failure and a retry, ran all seven demo outcomes, shared a result, turned the link off, sent three kinds of report, and brought in files. The credits add up each time, and refused and failed runs charge what they should. There were no page errors and no requests to other sites. D1 is fixed here, because every menu item now opens a page.
@@ -434,10 +435,14 @@ The member and admin-request states are in R3, so they don't count against R1. S
 | ID | Level | Where | Finding | Evidence | Fix |
 | --- | --- | --- | --- | --- | --- |
 | D5 | Major | Shared page, Report, copyright | The claim form leaves out what legal requires | Legal's DR27 asks for contact details and a statement under penalty of perjury. The drawing has an address, a phone number and that statement. The built form has only "Email or phone" and "What I've said is accurate" | Build the form as drawn **Fixed December 30, `d069c71`** |
-| D6 | Minor | Report, History | Old wording | References are R-48213 and C-1186, not "Case" and five digits. A report says "usually within 2 days", which the drawings removed. Signed-out History says "try", not "open" | Use the current drawings |
-| D7 | Minor | Bring in from Runway | The file goes to one project and the run to another | Files brought into a new project, Bike shop, open in Storyboard app, and that is where the run would be saved | Switch to the file's project when it opens |
-| D8 | Minor | Bring in from Runway | It says you can disconnect at any time, but there is no way to | No button or link disconnects | Add Disconnect |
-| D9 | Minor | Compare, History | Small points | Two models say "for all 2" and "Run all 2". Kling's result is the aquarium in Compare and the hay in History | Say "both", and use the same still |
+| D6 | Minor | Report, History | Old wording | References are R-48213 and C-1186, not "Case" and five digits. A report says "usually within 2 days", which the drawings removed. Signed-out History says "try", not "open" | Use the current drawings **Fixed December 30, `88280a1`** |
+| D7 | Minor | Bring in from Runway | The file goes to one project and the run to another | Files brought into a new project, Bike shop, open in Storyboard app, and that is where the run would be saved | Switch to the file's project when it opens **Fixed December 30, `88280a1`** |
+| D8 | Minor | Bring in from Runway | It says you can disconnect at any time, but there is no way to | No button or link disconnects | Add Disconnect **Fixed December 30, `88280a1`** |
+| D9 | Minor | Compare, History | Small points | Two models say "for all 2" and "Run all 2". Kling's result is the aquarium in Compare and the hay in History | Say "both", and use the same still **Fixed December 30, `88280a1`** |
+
+**Rechecked December 30, 2026, at `88280a1`:** D3 and D6 to D9 are fixed. I built it and used it at 390 in dark. D2 and D4 are still open. The Disconnect button is built but not drawn.
+
+**New playground drawings, December 30, 2026, at `07c7321`:** the Gifts page and sharing a comparison are complete, so PLY-7 and PLY-8 still pass. I read them at 390 in dark, and the hidden prompt and the loading error at 1440.
 
 ### Emails
 
