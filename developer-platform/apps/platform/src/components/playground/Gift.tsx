@@ -12,6 +12,8 @@ import { PolicyText } from "../terms";
 import { STILLS } from "./clips";
 import { GiftDialog } from "./GiftDialog";
 import { GIFT, giftPath } from "./gifts";
+import { useRequest } from "./hooks";
+import { Outcome } from "./ShareFields";
 import { useGate } from "./use-gate";
 import { PANE_BAR } from "./ViewTabs";
 
@@ -25,6 +27,9 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
   const { gate, gateDialog } = useGate();
   const [claimedHere, setClaimedHere] = useState<"new" | "existing">();
   const [takingBack, setTakingBack] = useState(false);
+  const { send, working, failed } = useRequest(true);
+  /** Signed up on this page, even if the first try to claim failed. */
+  const signedUp = useRef(false);
   const title = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -39,7 +44,8 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
   );
 
   const claim = () => {
-    const existing = Boolean(state?.account);
+    if (working) return;
+    if (!state?.account) signedUp.current = true;
     gate(
       {
         signUp: {
@@ -49,11 +55,13 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
         terms: t("Before you claim"),
       },
       () => {
-        updateDemo((current) => ({
-          ...current,
-          gifts: { ...current.gifts, [code]: GIFT.credits },
-        }));
-        setClaimedHere(existing ? "existing" : "new");
+        send(() => {
+          updateDemo((current) => ({
+            ...current,
+            gifts: { ...current.gifts, [code]: GIFT.credits },
+          }));
+          setClaimedHere(signedUp.current ? "new" : "existing");
+        });
       },
     );
   };
@@ -97,10 +105,31 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
   const done = claimedHere || (taken && code === GIFT.code);
   const claims = (
     <>
-      <Button onClick={claim} size="lg" variant="primary">
-        {state?.account
-          ? t("Claim {credits}", { credits: amount })
-          : t("Sign up and claim")}
+      {working && (
+        <p className="w-full text-secondary text-text-secondary">
+          {t(
+            "If you leave this page, we'll keep going. Your balance shows the result.",
+          )}
+        </p>
+      )}
+      <Outcome
+        failed={
+          failed &&
+          t(
+            "We couldn't claim the gift. The {credits} are still waiting for you.",
+            { credits: amount },
+          )
+        }
+        working={working && t("Claiming gift")}
+      />
+      <Button blocked={working} onClick={claim} size="lg" variant="primary">
+        {working
+          ? t("Claiming gift")
+          : failed
+            ? t("Try again")
+            : state?.account
+              ? t("Claim {credits}", { credits: amount })
+              : t("Sign up and claim")}
       </Button>
       {!state?.account && (
         <ButtonLink

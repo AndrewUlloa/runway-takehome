@@ -50,6 +50,9 @@ export interface DialogStep extends VariantProps<typeof dialogVariants> {
   /** What a person agrees to by pressing the main button. It stays right above
    * the buttons. Point the button at `DIALOG_TERMS`. */
   terms?: string;
+  /** Says right above the buttons what they need, or what went wrong. It stays
+   * in view while a pinned form scrolls. */
+  note?: ReactNode;
   /** Keeps the dialog open while a payment goes through. */
   locked?: boolean;
 }
@@ -85,6 +88,7 @@ export function Dialog({
   actions,
   children,
   terms,
+  note,
   locked = false,
   status = "",
   offline = false,
@@ -229,14 +233,23 @@ export function Dialog({
           )}
           <div
             className={cn(
-              "flex flex-wrap justify-end gap-2",
-              pinned && !terms
-                ? "max-sm:-mx-4 max-sm:border-border-default max-sm:border-t max-sm:px-4 max-sm:pt-4 max-sm:*:flex-1"
-                : "max-sm:flex-col-reverse max-sm:flex-nowrap",
+              pinned &&
+                !terms &&
+                "max-sm:-mx-4 max-sm:border-border-default max-sm:border-t max-sm:px-4 max-sm:pt-4",
             )}
-            key={`${title} actions`}
           >
-            {actions}
+            {note && <div className="*:not-empty:mb-3">{note}</div>}
+            <div
+              className={cn(
+                "flex flex-wrap justify-end gap-2",
+                pinned && !terms
+                  ? "max-sm:*:flex-1"
+                  : "max-sm:flex-col-reverse max-sm:flex-nowrap",
+              )}
+              key={`${title} actions`}
+            >
+              {actions}
+            </div>
           </div>
           {/* Out of the flow, so it adds no gap. */}
           <p className="visually-hidden" role="status">

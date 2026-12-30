@@ -5,10 +5,12 @@ import { useText } from "@repo/shared/content/text";
 import { updateDemo } from "@repo/shared/sim/use-demo";
 import { Button } from "@repo/shared/ui/button";
 import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
-import { Input, Textarea } from "@repo/shared/ui/field";
+import { Hint, Input, Textarea } from "@repo/shared/ui/field";
 import { RadioCards } from "@repo/shared/ui/radio-cards";
 import { useState } from "react";
 import { CheckRow } from "./CheckRow";
+import { useRequest } from "./hooks";
+import { Outcome } from "./ShareFields";
 import { sharePath } from "./shares";
 
 const REPORT = "60417";
@@ -39,56 +41,117 @@ interface Props {
 export function ReportDialog({ id, title, open, onClose }: Props) {
   const { t, to } = useText();
   const [step, setStep] = useState<Step>("reason");
-  const [reason, setReason] = useState<Reason>("intimate");
+  const [chosen, setChosen] = useState<Reason | null>(null);
+  const [unchosen, setUnchosen] = useState(false);
+  const { send, leave, working, failed } = useRequest(true);
+  /** The page is hidden, but the request lacks something. */
+  const [partial, setPartial] = useState(false);
   const [faith, setFaith] = useState(false);
   const [accurate, setAccurate] = useState(false);
 
   const close = () => {
+    leave();
     onClose();
     setStep("reason");
-    setReason("intimate");
+    setChosen(null);
+    setUnchosen(false);
+    setPartial(false);
     setFaith(false);
     setAccurate(false);
   };
 
+  // The later steps only open with a reason.
+  const reason = chosen ?? "other";
   const reference = reason === "copyright" ? CLAIM : REPORT;
   const claim = reason === "copyright";
   const formal = reason === "intimate" || claim;
-  const unsigned = formal && !(faith && (accurate || !claim));
+  // A request to remove an intimate image goes out even without the box.
+  const unsigned = (claim || partial) && !(faith && (accurate || !claim));
   const SAMPLES: Record<Exclude<Reason, "copyright">, string> = {
     intimate: t("My face is in the whole video."),
     child: t("The video shows a child being hurt."),
     other: t("This page is an ad for a scam."),
   };
-  const heading = {
-    intimate: t("Ask us to remove it"),
-    child: t("Tell us what you saw"),
-    copyright: t("Report your copyrighted work"),
-    other: t("Tell us what you saw"),
-  }[reason];
-  const about = {
-    intimate: t(
-      "We hide the page as soon as you send this, even if something is missing. The person who shared it won't see your name or contact details.",
-    ),
-    child: t(
-      "We hide the page as soon as you send this. Don't save or send us any images. If a child is in danger, contact your local emergency services.",
-    ),
-    copyright: t(
-      "We share this claim, including your contact details, with the person who shared the page.",
-    ),
-    other: t("The person who shared this won't see your name or email."),
-  }[reason];
+  const heading = partial
+    ? t("The page is hidden")
+    : {
+        intimate: t("Ask us to remove it"),
+        child: t("Tell us what you saw"),
+        copyright: t("Report your copyrighted work"),
+        other: t("Tell us what you saw"),
+      }[reason];
+  const about = partial
+    ? t(
+        "We need one more thing to finish your request. Check the box below, then send it again.",
+      )
+    : {
+        intimate: t(
+          "We hide the page as soon as you send this, even if something is missing. The person who shared it won't see your name or contact details.",
+        ),
+        child: t(
+          "We hide the page as soon as you send this. Don't save or send us any images. If a child is in danger, contact your local emergency services.",
+        ),
+        copyright: t(
+          "We share this claim, including your contact details, with the person who shared the page.",
+        ),
+        other: t("The person who shared this won't see your name or email."),
+      }[reason];
+  const hides = HIDES.includes(reason);
+  const words = {
+    report: {
+      send: t("Send report"),
+      sending: t("Sending report"),
+      failed: hides
+        ? t("We couldn't send your report, so the page isn't hidden yet.")
+        : t("We couldn't send your report. The page is still up."),
+      leaving: hides
+        ? t("If you leave now, we may still get your report and hide the page.")
+        : t("If you leave now, we may still get your report."),
+    },
+    request: {
+      send: t("Send request"),
+      sending: t("Sending request"),
+      failed: partial
+        ? t("We couldn't send your request. The page is still hidden.")
+        : t("We couldn't send your request, so the page isn't hidden yet."),
+      leaving: partial
+        ? t("If you leave now, we may still get your request.")
+        : t(
+            "If you leave now, we may still get your request and hide the page.",
+          ),
+    },
+    claim: {
+      send: t("Send claim"),
+      sending: t("Sending claim"),
+      failed: t("We couldn't send your claim. The page is still up."),
+      leaving: t("If you leave now, we may still get your claim."),
+    },
+  }[claim ? "claim" : reason === "intimate" ? "request" : "report"];
 
   const steps: Record<Step, () => DialogStep> = {
     reason: () => ({
       title: t("What's wrong with this page?"),
+      note: unchosen && (
+        <Hint id="report-unchosen" tone="danger">
+          {t("Choose a reason.")}
+        </Hint>
+      ),
       actions: (
         <>
           <Button onClick={close} size="lg" variant="secondary">
             {t("Cancel")}
           </Button>
           <Button
-            onClick={() => setStep("details")}
+            onClick={() => {
+              if (chosen) {
+                setStep("details");
+                return;
+              }
+              setUnchosen(true);
+              document
+                .querySelector<HTMLElement>("[data-slot=dialog] [role=radio]")
+                ?.focus();
+            }}
             size="lg"
             variant="primary"
           >
@@ -102,8 +165,12 @@ export function ReportDialog({ id, title, open, onClose }: Props) {
             {t("What's wrong with this page?")}
           </p>
           <RadioCards
+            describedBy={unchosen ? "report-unchosen" : undefined}
             labelledBy="report-reason"
-            onChange={setReason}
+            onChange={(next) => {
+              setChosen(next);
+              setUnchosen(false);
+            }}
             options={[
               {
                 value: "intimate",
@@ -126,173 +193,201 @@ export function ReportDialog({ id, title, open, onClose }: Props) {
                 hint: t("Violence, hate, spam or another reason"),
               },
             ]}
-            value={reason}
+            value={chosen}
           />
         </>
       ),
     }),
     details: () => ({
       title: heading,
-      description: about,
+      note: (
+        <>
+          {unsigned && (
+            <p className="text-secondary text-text-secondary" id="report-faith">
+              {claim
+                ? t("Check both boxes to continue.")
+                : t("Check the box to continue.")}
+            </p>
+          )}
+          <Outcome
+            failed={failed && words.failed}
+            working={working && words.sending}
+          />
+        </>
+      ),
+      description: working ? (
+        <>
+          {words.leaving}{" "}
+          {reason === "child" &&
+            t(
+              "If a child is in danger, contact your local emergency services.",
+            )}
+        </>
+      ) : (
+        about
+      ),
       pinned: true,
       actions: (
         <>
-          <Button
-            onClick={() => setStep("reason")}
-            size="lg"
-            variant="secondary"
-          >
-            {t("Back")}
-          </Button>
+          {!partial && (
+            <Button
+              blocked={working}
+              onClick={() => {
+                leave();
+                setStep("reason");
+              }}
+              size="lg"
+              variant="secondary"
+            >
+              {t("Back")}
+            </Button>
+          )}
           <Button
             aria-describedby={unsigned ? "report-faith" : undefined}
-            blocked={unsigned}
-            onClick={() => {
-              if (HIDES.includes(reason))
-                updateDemo((state) => ({
-                  ...state,
-                  reported: [...state.reported, id],
-                }));
-              setStep("received");
-            }}
+            blocked={unsigned || working}
+            onClick={() =>
+              send(() => {
+                if (hides && !partial)
+                  updateDemo((state) => ({
+                    ...state,
+                    reported: [...state.reported, id],
+                  }));
+                if (reason === "intimate" && !faith) setPartial(true);
+                else setStep("received");
+              })
+            }
             size="lg"
             variant="primary"
           >
-            {reason === "intimate"
-              ? t("Send request")
-              : reason === "copyright"
-                ? t("Send claim")
-                : t("Send report")}
+            {working ? words.sending : failed ? t("Try again") : words.send}
           </Button>
         </>
       ),
       children: (
         <>
-          {formal && (
-            <dl className="amounts">
-              {!claim && (
+          <div className="grid gap-4" inert={working}>
+            {formal && (
+              <dl className="amounts">
+                {!claim && (
+                  <div>
+                    <dt>{t("Page")}</dt>
+                    <dd>{title}</dd>
+                  </div>
+                )}
                 <div>
-                  <dt>{t("Page")}</dt>
-                  <dd>{title}</dd>
+                  <dt>{t("Page address")}</dt>
+                  <dd className="wrap-anywhere">{to(sharePath(id))}</dd>
                 </div>
-              )}
-              <div>
-                <dt>{t("Page address")}</dt>
-                <dd className="wrap-anywhere">{to(sharePath(id))}</dd>
-              </div>
-            </dl>
-          )}
-          {reason === "copyright" ? (
-            <>
-              <Input
-                hint={t("A sample claim, filled in for you. Nothing is sent.")}
-                id="report-work"
-                label={t("Your work")}
-                readOnly
-                value={CLAIMANT.work}
-              />
-              <Input
-                id="report-place"
-                label={t("Where we can see it")}
-                readOnly
-                value={CLAIMANT.place}
-              />
-              <Input
-                id="report-name"
-                label={t("Full name")}
-                readOnly
-                value={CLAIMANT.name}
-              />
-              <Textarea
-                id="report-address"
-                label={t("Address")}
-                readOnly
-                rows={2}
-                value={CLAIMANT.address}
-              />
-              <Input
-                id="report-phone"
-                label={t("Phone")}
-                readOnly
-                value={CLAIMANT.phone}
-              />
-              <Input
-                id="report-email"
-                label={t("Email")}
-                readOnly
-                value={CLAIMANT.email}
-              />
-            </>
-          ) : (
-            <>
-              {formal && (
+              </dl>
+            )}
+            {reason === "copyright" ? (
+              <>
+                <Input
+                  hint={t(
+                    "A sample claim, filled in for you. Nothing is sent.",
+                  )}
+                  id="report-work"
+                  label={t("Your work")}
+                  readOnly
+                  value={CLAIMANT.work}
+                />
+                <Input
+                  id="report-place"
+                  label={t("Where we can see it")}
+                  readOnly
+                  value={CLAIMANT.place}
+                />
                 <Input
                   id="report-name"
-                  label={t("Your full name")}
+                  label={t("Full name")}
                   readOnly
-                  value={REPORTER.name}
+                  value={CLAIMANT.name}
                 />
-              )}
-              <Textarea
-                hint={t("A sample report, filled in for you. Nothing is sent.")}
-                id="report-details"
-                label={t("What should we know?")}
-                readOnly
-                rows={3}
-                value={SAMPLES[reason]}
-              />
-              <Input
-                id="report-email"
-                label={
-                  formal
-                    ? t("Email or phone")
-                    : t("Email for updates (optional)")
-                }
-                readOnly
-                value={REPORTER.email}
-              />
-            </>
-          )}
-          {formal && (
-            <>
-              <Input
-                id="report-signature"
-                label={t("Type your full name to sign")}
-                readOnly
-                value={claim ? CLAIMANT.name : REPORTER.name}
-              />
-              <CheckRow
-                checked={faith}
-                label={
-                  reason === "intimate"
-                    ? t(
-                        "I believe in good faith that this was shared without consent. I'm the person shown, or I'm allowed to act for them.",
-                      )
-                    : t(
-                        "I believe in good faith that this use isn't allowed by the copyright owner, their agent or the law.",
-                      )
-                }
-                onChange={setFaith}
-              />
-              {claim && (
-                <CheckRow
-                  checked={accurate}
-                  label={t(
-                    "This information is accurate. Under penalty of perjury, I own the copyright or can act for the owner.",
+                <Textarea
+                  id="report-address"
+                  label={t("Address")}
+                  readOnly
+                  rows={2}
+                  value={CLAIMANT.address}
+                />
+                <Input
+                  id="report-phone"
+                  label={t("Phone")}
+                  readOnly
+                  value={CLAIMANT.phone}
+                />
+                <Input
+                  id="report-email"
+                  label={t("Email")}
+                  readOnly
+                  value={CLAIMANT.email}
+                />
+              </>
+            ) : (
+              <>
+                {formal && (
+                  <Input
+                    id="report-name"
+                    label={t("Your full name")}
+                    readOnly
+                    value={REPORTER.name}
+                  />
+                )}
+                <Textarea
+                  hint={t(
+                    "A sample report, filled in for you. Nothing is sent.",
                   )}
-                  onChange={setAccurate}
+                  id="report-details"
+                  label={t("What should we know?")}
+                  readOnly
+                  rows={3}
+                  value={SAMPLES[reason]}
                 />
-              )}
-              <p
-                className="text-secondary text-text-secondary"
-                id="report-faith"
-              >
-                {claim
-                  ? t("Check both boxes to continue.")
-                  : t("Check the box to continue.")}
-              </p>
-            </>
-          )}
+                <Input
+                  id="report-email"
+                  label={
+                    formal
+                      ? t("Email or phone")
+                      : t("Email for updates (optional)")
+                  }
+                  readOnly
+                  value={REPORTER.email}
+                />
+              </>
+            )}
+            {formal && (
+              <>
+                <Input
+                  id="report-signature"
+                  label={t("Type your full name to sign")}
+                  readOnly
+                  value={claim ? CLAIMANT.name : REPORTER.name}
+                />
+                <CheckRow
+                  checked={faith}
+                  label={
+                    reason === "intimate"
+                      ? t(
+                          "I believe in good faith that this was shared without consent. I'm the person shown, or I'm allowed to act for them.",
+                        )
+                      : t(
+                          "I believe in good faith that this use isn't allowed by the copyright owner, their agent or the law.",
+                        )
+                  }
+                  onChange={setFaith}
+                />
+                {claim && (
+                  <CheckRow
+                    checked={accurate}
+                    label={t(
+                      "This information is accurate. Under penalty of perjury, I own the copyright or can act for the owner.",
+                    )}
+                    onChange={setAccurate}
+                  />
+                )}
+              </>
+            )}
+          </div>
         </>
       ),
     }),
@@ -306,7 +401,7 @@ export function ReportDialog({ id, title, open, onClose }: Props) {
           ? t(
               "We'll check that it's complete. If it is, we take the page down and tell the person who shared it.",
             )
-          : HIDES.includes(reason)
+          : hides
             ? t("The page is hidden while we review it.")
             : t("We'll review it. The page stays up until we decide."),
       actions: (
@@ -320,7 +415,7 @@ export function ReportDialog({ id, title, open, onClose }: Props) {
               {t("Copy number")}
             </CopyButton>
           </span>
-          <Button data-autofocus onClick={close} size="lg" variant="primary">
+          <Button onClick={close} size="lg" variant="primary">
             {t("Done")}
           </Button>
         </>
@@ -333,7 +428,7 @@ export function ReportDialog({ id, title, open, onClose }: Props) {
               <dd>{reference}</dd>
             </div>
           </dl>
-          {HIDES.includes(reason) && (
+          {hides && (
             <p className="text-secondary text-text-secondary">
               {t("If you're in danger, contact your local emergency services.")}
             </p>
