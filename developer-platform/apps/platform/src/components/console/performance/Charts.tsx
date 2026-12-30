@@ -134,13 +134,14 @@ export function Charts({
   );
 }
 
-const Section = ({
+/** A titled part of the page. */
+export const Section = ({
   title,
   note,
   children,
 }: {
   title: string;
-  note: ReactNode;
+  note?: ReactNode;
   children: ReactNode;
 }) => (
   <section aria-label={title} className="console-section">

@@ -25741,7 +25741,19 @@
       "ko": "지난 1시간",
       "fr": "Dernière heure",
       "pt-br": "Última hora"
-    }
+    },
+    "10 minutes ago": {},
+    "5 minutes ago": {},
+    "A live chart needs at least 5 requests.": {},
+    "Longest": {},
+    "Longest wait": {},
+    "No request left the queue in this time.": {},
+    "Queue wait, last 10 minutes": {},
+    "The newest request waited {time}.": {},
+    "Typical": {},
+    "Typical wait": {},
+    "{count} request is waiting now.": {},
+    "{count} requests are waiting now.": {}
   },
   "models": {
     "Makes": {

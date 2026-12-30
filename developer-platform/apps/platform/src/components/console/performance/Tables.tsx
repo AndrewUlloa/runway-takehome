@@ -34,7 +34,7 @@ export const successOf = (
       : percent(succeeded / finished, 1);
 
 /** Phones have room for one short word above each column. */
-const Heads = ({
+export const Heads = ({
   heads,
 }: {
   heads: readonly (readonly [long: string, short: string])[];
