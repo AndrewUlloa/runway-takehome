@@ -2319,7 +2319,7 @@ export const groups = [
         ],
         rows: [
           ["Role", "Developer"],
-          ["Joined", "December 2, 09:50 UTC"],
+          ["Joined", "August 3, 09:50 UTC"],
         ],
         action: "View members",
         reason: "You’re getting this because you sent the invitation.",
