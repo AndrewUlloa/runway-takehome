@@ -24,6 +24,7 @@ Open [localhost:4321](http://localhost:4321). Run `pnpm verify` for lint, types,
 | `/console/billing` | Add simulated credits, with one sample card that is declined |
 | `/playground` | Run an image or a video edit. **Demo outcome** picks a finished, queued, blocked or failed run |
 | `/components` | Shared components, for review |
+| `/blog/rebuilding-the-docs` | A draft post about the redesign. Nothing links to it, and `llms.txt` and the sitemap leave it out |
 
 **Start the demo over** in the footer clears everything saved in the browser.
 
@@ -99,7 +100,7 @@ Compared on 29 December 2026 with [Cloudflare's checks](https://blog.cloudflare.
 - Use `src/layouts/Shell.astro`, or `Docs.astro` and `Console.astro` on top of it. They add `noindex`, skip link, header and phone menu.
 - Inside any bar, panel or sheet, the space above and below matches the sides, measured from what people see.
 - Never use the device's own menus, date picker or checkbox. Use the components in `src/components/ui/`.
-- Add every new page to `src/docs/pages.ts`, which feeds its link preview, Markdown and `llms.txt`.
+- Add every new page to `src/docs/pages.ts`, which feeds its link preview, Markdown and `llms.txt`. A blog draft goes in the test's `unlisted` list until it's finished.
 - Never add a field that accepts a real key, payment, ID or account details.
 - Short text: `text-wrap: pretty` when it aligns to the start, which is the default, and centered with `text-wrap: balance` for a note under a button. Links to a named document don't wrap.
 - Don't publish the demo to another address without Andrew's approval, or use a domain containing "runway".

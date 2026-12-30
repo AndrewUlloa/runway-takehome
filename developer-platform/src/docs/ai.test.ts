@@ -5,6 +5,7 @@ import middleware, { config } from "../../middleware";
 import {
   AI_CRAWLERS,
   llms,
+  llmsFull,
   openapi,
   robots,
   sitemap,
@@ -121,10 +122,13 @@ describe("Markdown", () => {
 });
 
 describe("discovery files", () => {
+  // The component sheet is for design review, and a blog draft isn't finished.
+  const unlisted = ["components.astro", "blog/rebuilding-the-docs.astro"];
+
   it("lists every page, and only pages that exist", () => {
     const built = readdirSync("src/pages", { recursive: true })
       .map(String)
-      .filter((file) => file.endsWith(".astro") && file !== "components.astro")
+      .filter((file) => file.endsWith(".astro") && !unlisted.includes(file))
       .flatMap((file) => {
         const path = `/${file.replace(".astro", "")}`;
         return path.startsWith("/[lang]")
@@ -138,6 +142,11 @@ describe("discovery files", () => {
       expect(llms()).toContain(`(${SITE}${path}.md)`);
       expect(sitemap()).toContain(`<loc>${SITE}${path}</loc>`);
     }
+  });
+
+  it("keeps the blog draft away from assistants and search", () => {
+    for (const file of [llms(), llmsFull(), sitemap()])
+      expect(file).not.toMatch(/\/blog|rebuilding/i);
   });
 
   it("says where the machine-read files come from", () => {
