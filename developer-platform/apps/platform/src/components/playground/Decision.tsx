@@ -62,7 +62,7 @@ export const Decision = localized(function Decision() {
       page={own}
     />
   ) : (
-    <DecisionPage example={example} key={example} />
+    <DecisionPage example={example} key="example" />
   );
 });
 
@@ -78,9 +78,14 @@ function DecisionPage({
 }) {
   const { t, to } = useText();
   const [open, setOpen] = useState<Open>(null);
-  /** In an example, this lasts until the page is left. */
+  /** In an example, this lasts until another one is chosen. A `key` would build
+   * the picker again, and focus would leave it. */
   const [sent, setSent] = useState(answered);
-  const again = useRequest(true);
+  const [last, setLast] = useState(example);
+  if (last !== example) {
+    setLast(example);
+    setSent(false);
+  }
   const opener = useRef<HTMLElement | null>(null);
   const claimed = example.startsWith("claim");
   const { id, title } =
@@ -266,23 +271,12 @@ function DecisionPage({
             more: options,
             facts: caseOf(REPORT),
             actions: (
-              <Button
-                blocked={again.working}
-                onClick={() =>
-                  again.send(() => {
-                    setSent(true);
-                    heading()?.focus();
-                  })
-                }
-                size="lg"
-                variant="secondary"
-              >
-                {again.working
-                  ? t("Sending request")
-                  : again.failed
-                    ? t("Try again")
-                    : t("Ask for another review")}
-              </Button>
+              <AskAgain
+                onSent={() => {
+                  setSent(true);
+                  heading()?.focus();
+                }}
+              />
             ),
           },
     "second-removed": () => ({
@@ -321,15 +315,6 @@ function DecisionPage({
       <div className="grid max-w-[560px] gap-6">
         {view.more && <p className="text-text-secondary">{view.more}</p>}
         {view.facts && <Facts rows={view.facts} />}
-        {example === "report-stays" && (
-          <Outcome
-            failed={
-              again.failed &&
-              t("We couldn't send your request. The page is still up.")
-            }
-            working={again.working && t("Sending request")}
-          />
-        )}
         {view.actions && (
           <div className="flex flex-wrap gap-2 *:whitespace-nowrap max-md:*:flex-1">
             {view.actions}
@@ -415,5 +400,34 @@ function DecisionPage({
         />
       </Dialog>
     </ListPage>
+  );
+}
+
+/** Asks for a second review of a report. */
+function AskAgain({ onSent }: { onSent: () => void }) {
+  const { t } = useText();
+  const { send, working, failed } = useRequest();
+  return (
+    <div className="grid gap-3">
+      <Outcome
+        failed={
+          failed && t("We couldn't send your request. The page is still up.")
+        }
+        working={working && t("Sending request")}
+      />
+      <Button
+        blocked={working}
+        className="md:justify-self-start"
+        onClick={() => send(onSent)}
+        size="lg"
+        variant="secondary"
+      >
+        {working
+          ? t("Sending request")
+          : failed
+            ? t("Try again")
+            : t("Ask for another review")}
+      </Button>
+    </div>
   );
 }
