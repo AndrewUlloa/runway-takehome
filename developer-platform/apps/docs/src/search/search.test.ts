@@ -73,7 +73,8 @@ describe("search", () => {
     const french = entriesFor("fr").map(({ path }) => path);
     expect(french).toContain("/fr/guides/quickstart");
     expect(french).not.toContain("/guides/quickstart");
-    expect(french).toContain("/releases");
+    expect(french).toContain("/fr/releases");
+    expect(french).toContain("/changelog");
     expect(find(prepare(entriesFor("ja")), "動画").count).toBeGreaterThan(0);
   });
 

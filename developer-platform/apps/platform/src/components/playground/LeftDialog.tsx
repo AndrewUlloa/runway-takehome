@@ -39,7 +39,7 @@ export function LeftDialog({
     organization: organizationOf(state).name,
   };
   const page = [t("Page"), share.title];
-  const shared = [t("Shared"), day(share.createdAt, true)];
+  const shared = [t("Shared on"), day(share.createdAt, true)];
 
   const save = (on: boolean) => {
     updateDemo((current) => ({

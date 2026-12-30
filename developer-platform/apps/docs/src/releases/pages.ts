@@ -8,9 +8,8 @@ import { longDate, translator } from "@repo/shared/content/translate";
 import { CHANGES, DAYS_OF_CHANGES } from "./changes";
 import { POSTS, type Post, postPath, SECTIONS } from "./posts";
 
-/** The languages of the posts and their list. Add one once its texts are
- * approved. The changelog stays in English. */
-export const RELEASE_LANGS: readonly Lang[] = ["en"];
+/** The languages of the posts and their list. The changelog stays in English. */
+export const RELEASE_LANGS: readonly Lang[] = ["en", "ja", "ko", "fr", "pt-br"];
 
 export const TRANSLATED_RELEASES = RELEASE_LANGS.filter(
   (lang) => lang !== "en",

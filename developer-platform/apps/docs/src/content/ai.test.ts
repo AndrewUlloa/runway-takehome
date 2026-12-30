@@ -1035,8 +1035,6 @@ describe("translated pages", () => {
     for (const { markdown } of translated) {
       const prose = markdown
         .replace(/```[\s\S]*?```/g, "")
-        // Release posts are in English, so the docs home links to English titles.
-        .replace(/\[[^\]]+\]\(\S+\/releases\/[^)]+\)/g, "")
         .replace(/https?:\/\/[^\s)]+/g, "")
         // The API's own message, which people search for word for word.
         .replace("Asset size exceeds the limit", "");

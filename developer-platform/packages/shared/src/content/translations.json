@@ -703,9 +703,9 @@
       "pt-br": "Documentação do Runway Dev"
     },
     "SDKs": {
-      "ja": "SDKs",
-      "ko": "SDKs",
-      "fr": "SDKs",
+      "ja": "SDK",
+      "ko": "SDK",
+      "fr": "SDK",
       "pt-br": "SDKs"
     },
     "Sample apps": {
@@ -14585,6 +14585,12 @@
       "ko": "내 링크를 껐습니다.",
       "fr": "Vos liens sont désactivés.",
       "pt-br": "Seus links foram desativados."
+    },
+    "Shared on": {
+      "ja": "共有日",
+      "ko": "공유한 날짜",
+      "fr": "Partagé le",
+      "pt-br": "Compartilhado em"
     }
   },
   "import": {
@@ -31371,6 +31377,830 @@
       "ko": "“{title}”은(는) 동의 없는 실제 인물에 관한 사용 정책을 위반했습니다. 이 결정은 사람이 내렸습니다.",
       "fr": "« {title} » a enfreint la Politique d’utilisation sur les personnes réelles sans leur accord. Cette décision a été prise par une personne.",
       "pt-br": "“{title}” violou a Política de Uso sobre pessoas reais sem consentimento. Uma pessoa tomou esta decisão."
+    }
+  },
+  "releases": {
+    "1 to 4": {
+      "ja": "1～4枚",
+      "ko": "1~4장",
+      "fr": "1 à 4",
+      "pt-br": "1 a 4"
+    },
+    "1080p": {
+      "ja": "1080p",
+      "ko": "1080p",
+      "fr": "1080p",
+      "pt-br": "1080p"
+    },
+    "128 credits": {
+      "ja": "128クレジット",
+      "ko": "128크레딧",
+      "fr": "128 crédits",
+      "pt-br": "128 créditos"
+    },
+    "14 days after the draft": {
+      "ja": "ドラフトから14日間",
+      "ko": "초안을 만든 후 14일",
+      "fr": "14 jours après le brouillon",
+      "pt-br": "14 dias após o rascunho"
+    },
+    "16, 36 or 61 credits per second more, by output size": {
+      "ja": "出力サイズに応じて、1秒ごとに16、36、61クレジットのいずれかを追加",
+      "ko": "출력 크기에 따라 초당 16, 36 또는 61크레딧 추가",
+      "fr": "16, 36 ou 61 crédits de plus par seconde, selon la taille de sortie",
+      "pt-br": "Mais 16, 36 ou 61 créditos por segundo, conforme o tamanho de saída"
+    },
+    "24.6 credits per second, enhanced or direct": {
+      "ja": "1秒24.6クレジット（ドラフトからの仕上げでも、直接作る場合でも）",
+      "ko": "초당 24.6크레딧, 초안을 완성하든 바로 만들든 같음",
+      "fr": "24,6 crédits par seconde, à partir d’un brouillon ou directement",
+      "pt-br": "24,6 créditos por segundo, a partir de um rascunho ou direto"
+    },
+    "3 to 45 seconds at 480p or 1080p, with sound": {
+      "ja": "3～45秒、480pまたは1080p、音声付き",
+      "ko": "3~45초, 480p 또는 1080p, 소리 포함",
+      "fr": "De 3 à 45 secondes en 480p ou en 1080p, avec du son",
+      "pt-br": "De 3 a 45 segundos em 480p ou 1080p, com som"
+    },
+    "30 days": {
+      "ja": "30日間",
+      "ko": "30일",
+      "fr": "30 jours",
+      "pt-br": "30 dias"
+    },
+    "32 credits per second at 720p, 72 at 1080p and 117 at 4K": {
+      "ja": "1秒あたり、720pは32クレジット、1080pは72クレジット、4Kは117クレジット",
+      "ko": "초당 720p는 32크레딧, 1080p는 72크레딧, 4K는 117크레딧",
+      "fr": "32 crédits par seconde en 720p, 72 en 1080p et 117 en 4K",
+      "pt-br": "32 créditos por segundo em 720p, 72 em 1080p e 117 em 4K"
+    },
+    "4 credits at 1K, 6 at 2K, 12 at 4K and 35 at 8K": {
+      "ja": "1Kは4クレジット、2Kは6クレジット、4Kは12クレジット、8Kは35クレジット",
+      "ko": "1K는 4크레딧, 2K는 6크레딧, 4K는 12크레딧, 8K는 35크레딧",
+      "fr": "4 crédits en 1K, 6 en 2K, 12 en 4K et 35 en 8K",
+      "pt-br": "4 créditos em 1K, 6 em 2K, 12 em 4K e 35 em 8K"
+    },
+    "4 to 30 seconds at 720p, with sound": {
+      "ja": "4～30秒、720p、音声付き",
+      "ko": "4~30초, 720p, 소리 포함",
+      "fr": "De 4 à 30 secondes en 720p, avec du son",
+      "pt-br": "De 4 a 30 segundos em 720p, com som"
+    },
+    "4 to 30 seconds in 22 sizes": {
+      "ja": "4～30秒、22種類のサイズ",
+      "ko": "4~30초, 22가지 크기",
+      "fr": "De 4 à 30 secondes, en 22 tailles",
+      "pt-br": "De 4 a 30 segundos, em 22 tamanhos"
+    },
+    "6.6 credits per second": {
+      "ja": "1秒6.6クレジット",
+      "ko": "초당 6.6크레딧",
+      "fr": "6,6 crédits par seconde",
+      "pt-br": "6,6 créditos por segundo"
+    },
+    "64 characters each, 1,024 in all": {
+      "ja": "1つ64文字、合計1,024文字まで",
+      "ko": "각각 64자, 모두 합쳐 1,024자",
+      "fr": "64 caractères chacune, 1 024 au total",
+      "pt-br": "64 caracteres cada, 1.024 no total"
+    },
+    "8 credits per second. References are free.": {
+      "ja": "1秒8クレジット。参照素材は無料です。",
+      "ko": "초당 8크레딧. 참조 자료는 무료입니다.",
+      "fr": "8 crédits par seconde. Les références sont gratuites.",
+      "pt-br": "8 créditos por segundo. As referências são grátis."
+    },
+    "A key you no longer need is a risk if it leaks. This column helps you tell which keys are safe to turn off.": {
+      "ja": "使わなくなったキーは、漏えいするとリスクになります。この列を見れば、オフにしても問題のないキーがわかります。",
+      "ko": "더 이상 필요 없는 키는 유출되면 위험합니다. 이 열을 보면 꺼도 되는 키를 알 수 있습니다.",
+      "fr": "Une clé dont vous n’avez plus besoin est un risque si elle fuite. Cette colonne vous aide à voir quelles clés vous pouvez désactiver sans danger.",
+      "pt-br": "Uma chave de que você não precisa mais é um risco se vazar. Esta coluna ajuda a ver quais chaves é seguro desativar."
+    },
+    "A link works for 24 hours. We can send a new one to {email}.": {
+      "ja": "リンクの有効期間は24時間です。{email}に新しいリンクを送れます。",
+      "ko": "링크는 24시간 동안 작동합니다. {email}(으)로 새 링크를 보내 드릴 수 있습니다.",
+      "fr": "Un lien fonctionne pendant 24 heures. Nous pouvons en envoyer un nouveau à {email}.",
+      "pt-br": "Um link funciona por 24 horas. Podemos enviar um novo para {email}."
+    },
+    "A row has the person's role and status, the dates they joined and left, and the last day they were active. Use it for access reviews, or to find seats nobody uses.": {
+      "ja": "各行には、その人のロールと状態、参加日と退出日、最後に利用した日が入ります。アクセス権の確認や、使われていない席を探すときに使えます。",
+      "ko": "각 행에는 그 사람의 역할과 상태, 참여한 날짜와 나간 날짜, 마지막으로 활동한 날이 들어 있습니다. 접근 권한을 검토하거나 아무도 쓰지 않는 자리를 찾을 때 사용하세요.",
+      "fr": "Chaque ligne donne le rôle et le statut de la personne, ses dates d’arrivée et de départ, et son dernier jour d’activité. Servez-vous-en pour revoir les accès ou trouver les places que personne n’utilise.",
+      "pt-br": "Cada linha traz a função e o status da pessoa, as datas de entrada e saída e o último dia em que ela esteve ativa. Use para revisar acessos ou encontrar vagas que ninguém usa."
+    },
+    "Add up to five videos and five audio files, then name them in your prompt.": {
+      "ja": "動画と音声をそれぞれ5つまで加え、プロンプトで名前を指定できます。",
+      "ko": "동영상과 오디오 파일을 각각 최대 5개 추가하고 프롬프트에서 이름으로 부르세요.",
+      "fr": "Ajoutez jusqu’à cinq vidéos et cinq fichiers audio, puis nommez-les dans votre prompt.",
+      "pt-br": "Adicione até cinco vídeos e cinco arquivos de áudio e cite-os no prompt."
+    },
+    "Add your own labels and sort usage by them.": {
+      "ja": "独自のラベルを付けて、使用状況を分類できます。",
+      "ko": "나만의 라벨을 붙이고 그에 따라 사용량을 나눠 보세요.",
+      "fr": "Ajoutez vos propres libellés et classez l’utilisation selon eux.",
+      "pt-br": "Adicione seus próprios rótulos e organize o uso por eles."
+    },
+    "Admins whose workspaces are linked to an API project. The endpoint reads the list and can't invite or remove anyone.": {
+      "ja": "ワークスペースをAPIプロジェクトに連携している管理者。このエンドポイントは一覧を読み取るだけで、招待や削除はできません。",
+      "ko": "워크스페이스가 API 프로젝트에 연결된 관리자. 이 엔드포인트는 목록을 읽기만 하며 누구도 초대하거나 삭제할 수 없습니다.",
+      "fr": "Les administrateurs dont les espaces de travail sont liés à un projet API. Le point de terminaison lit la liste et ne peut inviter ni retirer personne.",
+      "pt-br": "Administradores com workspaces vinculados a um projeto da API. O endpoint lê a lista e não pode convidar nem remover ninguém."
+    },
+    "Anyone who looks after API keys. Your keys work as before.": {
+      "ja": "APIキーを管理している人。キーはこれまでどおり使えます。",
+      "ko": "API 키를 관리하는 모든 사람. 키는 전과 같이 작동합니다.",
+      "fr": "Toute personne qui gère des clés API. Vos clés fonctionnent comme avant.",
+      "pt-br": "Quem cuida de chaves de API. Suas chaves funcionam como antes."
+    },
+    "Anyone who makes images with the API. If you move from Nano Banana 2.1, check your sizes, because a few pixels differ.": {
+      "ja": "APIで画像を作っている人。Nano Banana 2.1から移る場合は、数ピクセルの違いがあるため、サイズを確認してください。",
+      "ko": "API로 이미지를 만드는 모든 사람. Nano Banana 2.1에서 옮긴다면 몇 픽셀 차이가 있으니 크기를 확인하세요.",
+      "fr": "Toute personne qui crée des images avec l’API. Si vous venez de Nano Banana 2.1, vérifiez vos tailles, car elles diffèrent de quelques pixels.",
+      "pt-br": "Quem cria imagens com a API. Se você vem do Nano Banana 2.1, confira os tamanhos, porque alguns pixels mudam."
+    },
+    "Anyone who makes several versions of a clip to find a good one. Other Kling models have not changed.": {
+      "ja": "クリップを何通りか作って良いものを選ぶ人。ほかのKlingモデルに変更はありません。",
+      "ko": "클립을 여러 버전으로 만들어 좋은 것을 고르는 모든 사람. 다른 Kling 모델은 바뀌지 않았습니다.",
+      "fr": "Toute personne qui crée plusieurs versions d’un clip pour en trouver une bonne. Les autres modèles Kling n’ont pas changé.",
+      "pt-br": "Quem cria várias versões de um clipe até achar uma boa. Os outros modelos Kling não mudaram."
+    },
+    "Anyone who uses Muse Video 2 for text to video. Other models have not changed.": {
+      "ja": "Muse Video 2でテキストから動画を作っている人。ほかのモデルに変更はありません。",
+      "ko": "Muse Video 2로 텍스트에서 동영상을 만드는 모든 사람. 다른 모델은 바뀌지 않았습니다.",
+      "fr": "Toute personne qui utilise Muse Video 2 de texte vers vidéo. Les autres modèles n’ont pas changé.",
+      "pt-br": "Quem usa o Muse Video 2 de texto para vídeo. Os outros modelos não mudaram."
+    },
+    "Anyone who wants longer or larger clips. Seedance 2.5 stays available, and it still has the 480p size and draft mode that 2.6 leaves out.": {
+      "ja": "より長いクリップや大きいクリップが必要な人。Seedance 2.5は引き続き使えます。2.6にはない480pとドラフトモードも残っています。",
+      "ko": "더 길거나 큰 클립을 원하는 모든 사람. Seedance 2.5는 계속 사용할 수 있으며, 2.6에 없는 480p 크기와 초안 모드도 그대로 있습니다.",
+      "fr": "Toute personne qui veut des clips plus longs ou plus grands. Seedance 2.5 reste disponible, et garde la taille 480p et le mode brouillon que 2.6 n’a pas.",
+      "pt-br": "Quem quer clipes mais longos ou maiores. O Seedance 2.5 continua disponível e ainda tem o tamanho 480p e o modo rascunho, que o 2.6 não tem."
+    },
+    "Ask your team before you disable a key. A disabled key can't be turned on again.": {
+      "ja": "キーを無効にする前に、チームに確認してください。無効にしたキーは、もう一度オンにすることはできません。",
+      "ko": "키를 비활성화하기 전에 팀에 물어보세요. 비활성화한 키는 다시 켤 수 없습니다.",
+      "fr": "Demandez à votre équipe avant de désactiver une clé. Une clé désactivée ne peut pas être réactivée.",
+      "pt-br": "Pergunte à sua equipe antes de desativar uma chave. Uma chave desativada não pode ser reativada."
+    },
+    "ByteDance's `seedance2_6` works with text to video, image to video and video to video. It makes clips of up to 30 seconds at 720p, 1080p or 4K, and sound is optional.": {
+      "ja": "ByteDanceの`seedance2_6`は、テキスト、画像、動画から動画を作れます。720p、1080p、4Kで最長30秒のクリップを作り、音声を付けるかどうかは選べます。",
+      "ko": "ByteDance의 `seedance2_6`은 텍스트, 이미지, 동영상으로 동영상을 만듭니다. 720p, 1080p 또는 4K로 최대 30초 클립을 만들며, 소리는 선택 사항입니다.",
+      "fr": "`seedance2_6` de ByteDance fonctionne de texte vers vidéo, d’image vers vidéo et de vidéo vers vidéo. Il crée des clips de 30 secondes au maximum en 720p, 1080p ou 4K, avec du son si vous le souhaitez.",
+      "pt-br": "O `seedance2_6`, da ByteDance, funciona de texto para vídeo, de imagem para vídeo e de vídeo para vídeo. Ele cria clipes de até 30 segundos em 720p, 1080p ou 4K, e o som é opcional."
+    },
+    "Category": {
+      "ja": "カテゴリー",
+      "ko": "카테고리",
+      "fr": "Catégorie",
+      "pt-br": "Categoria"
+    },
+    "Changelog": {
+      "ja": "変更履歴",
+      "ko": "변경 내역",
+      "fr": "Journal des modifications",
+      "pt-br": "Registro de alterações"
+    },
+    "Changes to terms and usage rules will appear here.": {
+      "ja": "規約と利用ルールの変更は、ここに表示されます。",
+      "ko": "약관과 사용 규칙의 변경 내용이 여기에 표시됩니다.",
+      "fr": "Les changements des conditions et des règles d’utilisation apparaîtront ici.",
+      "pt-br": "Mudanças nos termos e nas regras de uso aparecerão aqui."
+    },
+    "Check your list of keys": {
+      "ja": "キーの一覧を確認する",
+      "ko": "키 목록 확인하기",
+      "fr": "Vérifiez votre liste de clés",
+      "pt-br": "Confira sua lista de chaves"
+    },
+    "Choose the exact size in pixels with `ratio`, from 1K up to 8K. Raise `thinkingLevel` for a prompt with many parts.": {
+      "ja": "`ratio`で、1Kから8Kまでの正確なサイズをピクセル単位で選べます。要素の多いプロンプトでは`thinkingLevel`を上げてください。",
+      "ko": "`ratio`로 1K부터 8K까지 정확한 크기를 픽셀 단위로 고르세요. 요소가 많은 프롬프트에는 `thinkingLevel`을 높이세요.",
+      "fr": "Choisissez la taille exacte en pixels avec `ratio`, de la 1K à la 8K. Augmentez `thinkingLevel` pour un prompt complexe.",
+      "pt-br": "Escolha o tamanho exato em pixels com `ratio`, de 1K a 8K. Aumente `thinkingLevel` para um prompt com muitas partes."
+    },
+    "Compare price, length and inputs": {
+      "ja": "料金、長さ、入力を比べる",
+      "ko": "가격, 길이, 입력 비교하기",
+      "fr": "Comparer les prix, les durées et les entrées",
+      "pt-br": "Compare preço, duração e entradas"
+    },
+    "Copy request body": {
+      "ja": "リクエスト本文をコピー",
+      "ko": "요청 본문 복사",
+      "fr": "Copier le corps de la requête",
+      "pt-br": "Copiar corpo da requisição"
+    },
+    "Copy request": {
+      "ja": "リクエストをコピー",
+      "ko": "요청 복사",
+      "fr": "Copier la requête",
+      "pt-br": "Copiar requisição"
+    },
+    "Create, check and disable keys": {
+      "ja": "キーの作成、確認、無効化",
+      "ko": "키 만들기, 확인, 비활성화",
+      "fr": "Créer, vérifier et désactiver des clés",
+      "pt-br": "Crie, confira e desative chaves"
+    },
+    "Deprecations": {
+      "ja": "提供終了",
+      "ko": "지원 종료",
+      "fr": "Retraits",
+      "pt-br": "Encerramentos"
+    },
+    "Direct Muse Video 2 with clips and sound": {
+      "ja": "Muse Video 2をクリップと音声で演出する",
+      "ko": "클립과 소리로 Muse Video 2 연출하기",
+      "fr": "Dirigez Muse Video 2 avec des clips et du son",
+      "pt-br": "Dirija o Muse Video 2 com clipes e som"
+    },
+    "Draft with Kling 4.5 before you pay for 1080p": {
+      "ja": "1080pの料金を払う前に、Kling 4.5でドラフトを作る",
+      "ko": "1080p 요금을 내기 전에 Kling 4.5로 초안 만들기",
+      "fr": "Faites un brouillon avec Kling 4.5 avant de payer la 1080p",
+      "pt-br": "Faça um rascunho com o Kling 4.5 antes de pagar por 1080p"
+    },
+    "Draft": {
+      "ja": "ドラフト",
+      "ko": "초안",
+      "fr": "Brouillon",
+      "pt-br": "Rascunho"
+    },
+    "Every change, newest first": {
+      "ja": "すべての変更（新しい順）",
+      "ko": "모든 변경 내용, 최신순",
+      "fr": "Toutes les modifications, de la plus récente à la plus ancienne",
+      "pt-br": "Todas as mudanças, das mais novas às mais antigas"
+    },
+    "Existing requests keep working and cost the same.": {
+      "ja": "既存のリクエストはそのまま動き、料金も変わりません。",
+      "ko": "기존 요청은 계속 작동하며 가격도 같습니다.",
+      "fr": "Les requêtes existantes continuent de fonctionner, au même prix.",
+      "pt-br": "As requisições existentes continuam funcionando e custam o mesmo."
+    },
+    "Export credit use and audit logs": {
+      "ja": "クレジットの使用状況と監査ログを書き出す",
+      "ko": "크레딧 사용량과 감사 로그 내보내기",
+      "fr": "Exporter l’utilisation des crédits et les journaux d’audit",
+      "pt-br": "Exporte o uso de créditos e os logs de auditoria"
+    },
+    "Features": {
+      "ja": "機能",
+      "ko": "기능",
+      "fr": "Fonctionnalités",
+      "pt-br": "Recursos"
+    },
+    "Filter": {
+      "ja": "絞り込み",
+      "ko": "필터",
+      "fr": "Filtre",
+      "pt-br": "Filtro"
+    },
+    "Find keys nobody uses, then disable them.": {
+      "ja": "使われていないキーを見つけて、無効にできます。",
+      "ko": "아무도 쓰지 않는 키를 찾아 비활성화하세요.",
+      "fr": "Trouvez les clés que personne n’utilise, puis désactivez-les.",
+      "pt-br": "Encontre chaves que ninguém usa e desative-as."
+    },
+    "Free": {
+      "ja": "無料",
+      "ko": "무료",
+      "fr": "Gratuit",
+      "pt-br": "Grátis"
+    },
+    "Get members, open invites and past members from the API.": {
+      "ja": "メンバー、返答待ちの招待、過去のメンバーをAPIで取得できます。",
+      "ko": "멤버, 대기 중인 초대, 이전 멤버를 API로 가져오세요.",
+      "fr": "Obtenez les membres, les invitations en attente et les anciens membres depuis l’API.",
+      "pt-br": "Obtenha membros, convites em aberto e ex-membros pela API."
+    },
+    "Google's `nano_banana_3` makes an image from a prompt, or edits and combines the images you send. Give a reference a `tag` and you can name it in the prompt.": {
+      "ja": "Googleの`nano_banana_3`は、プロンプトから画像を作り、送った画像を編集したり組み合わせたりします。参照画像に`tag`を付けると、プロンプトでその名前を使えます。",
+      "ko": "Google의 `nano_banana_3`은 프롬프트로 이미지를 만들거나, 보낸 이미지를 편집하고 합칩니다. 참조 이미지에 `tag`를 붙이면 프롬프트에서 그 이름으로 부를 수 있습니다.",
+      "fr": "`nano_banana_3` de Google crée une image à partir d’un prompt, ou retouche et combine les images que vous envoyez. Donnez un `tag` à une référence pour pouvoir la nommer dans le prompt.",
+      "pt-br": "O `nano_banana_3`, do Google, cria uma imagem a partir de um prompt ou edita e combina as imagens que você envia. Dê um `tag` a uma referência e você poderá citá-la no prompt."
+    },
+    "Images per request": {
+      "ja": "1回のリクエストで作れる枚数",
+      "ko": "요청당 이미지 수",
+      "fr": "Images par requête",
+      "pt-br": "Imagens por requisição"
+    },
+    "It has expired": {
+      "ja": "期限が切れている",
+      "ko": "만료됨",
+      "fr": "Il a expiré",
+      "pt-br": "Ele expirou"
+    },
+    "It works": {
+      "ja": "使える",
+      "ko": "작동함",
+      "fr": "Il fonctionne",
+      "pt-br": "Ele funciona"
+    },
+    "Keep personal details out of tags": {
+      "ja": "タグに個人情報を入れない",
+      "ko": "태그에 개인 정보 넣지 않기",
+      "fr": "Ne mettez pas d’informations personnelles dans les étiquettes",
+      "pt-br": "Não coloque dados pessoais nas tags"
+    },
+    "Kling 4.5": {
+      "ja": "Kling 4.5",
+      "ko": "Kling 4.5",
+      "fr": "Kling 4.5",
+      "pt-br": "Kling 4.5"
+    },
+    "Least per request": {
+      "ja": "1回のリクエストの最低料金",
+      "ko": "요청당 최소 요금",
+      "fr": "Minimum par requête",
+      "pt-br": "Mínimo por requisição"
+    },
+    "Letters, numbers and `_` `-` `.` `/` `:`": {
+      "ja": "英数字と`_` `-` `.` `/` `:`",
+      "ko": "영문자, 숫자, `_` `-` `.` `/` `:`",
+      "fr": "Lettres, chiffres et `_` `-` `.` `/` `:`",
+      "pt-br": "Letras, números e `_` `-` `.` `/` `:`"
+    },
+    "Limits and price": {
+      "ja": "上限と料金",
+      "ko": "한도와 가격",
+      "fr": "Limites et prix",
+      "pt-br": "Limites e preço"
+    },
+    "List everyone in your workspaces": {
+      "ja": "ワークスペースの全員を一覧にする",
+      "ko": "워크스페이스의 모든 사람 목록 보기",
+      "fr": "Listez toutes les personnes de vos espaces de travail",
+      "pt-br": "Liste todas as pessoas dos seus workspaces"
+    },
+    "Longer clips with sound, from text, images, video or audio.": {
+      "ja": "テキスト、画像、動画、音声から、より長い音声付きのクリップを作れます。",
+      "ko": "텍스트, 이미지, 동영상, 오디오로 소리가 있는 더 긴 클립을 만드세요.",
+      "fr": "Des clips plus longs avec du son, à partir de texte, d’images, de vidéo ou d’audio.",
+      "pt-br": "Clipes mais longos com som, a partir de texto, imagens, vídeo ou áudio."
+    },
+    "Looks back": {
+      "ja": "さかのぼる期間",
+      "ko": "조회 기간",
+      "fr": "Période couverte",
+      "pt-br": "Período coberto"
+    },
+    "Make and edit images from 1K to 8K.": {
+      "ja": "1Kから8Kまでの画像を作成、編集できます。",
+      "ko": "1K부터 8K까지 이미지를 만들고 편집하세요.",
+      "fr": "Créez et retouchez des images de la 1K à la 8K.",
+      "pt-br": "Crie e edite imagens de 1K a 8K."
+    },
+    "Models and features about to be turned off will appear here.": {
+      "ja": "まもなく終了するモデルと機能は、ここに表示されます。",
+      "ko": "곧 종료될 모델과 기능이 여기에 표시됩니다.",
+      "fr": "Les modèles et les fonctionnalités bientôt retirés apparaîtront ici.",
+      "pt-br": "Modelos e recursos prestes a serem encerrados aparecerão aqui."
+    },
+    "Muse Video 2": {
+      "ja": "Muse Video 2",
+      "ko": "Muse Video 2",
+      "fr": "Muse Video 2",
+      "pt-br": "Muse Video 2"
+    },
+    "Nano Banana 3 is on Runway Dev": {
+      "ja": "Runway DevでNano Banana 3が使えるようになりました",
+      "ko": "이제 Runway Dev에서 Nano Banana 3을 쓸 수 있습니다",
+      "fr": "Nano Banana 3 est sur Runway Dev",
+      "pt-br": "O Nano Banana 3 está no Runway Dev"
+    },
+    "Nano Banana 3": {
+      "ja": "Nano Banana 3",
+      "ko": "Nano Banana 3",
+      "fr": "Nano Banana 3",
+      "pt-br": "Nano Banana 3"
+    },
+    "No SDK posts yet": {
+      "ja": "SDKの投稿はまだありません",
+      "ko": "아직 SDK 소식이 없습니다",
+      "fr": "Aucun article sur les SDK pour l’instant",
+      "pt-br": "Ainda não há posts sobre SDKs"
+    },
+    "No deprecation posts yet": {
+      "ja": "提供終了の投稿はまだありません",
+      "ko": "아직 지원 종료 소식이 없습니다",
+      "fr": "Aucun article sur les retraits pour l’instant",
+      "pt-br": "Ainda não há posts sobre encerramentos"
+    },
+    "No policy posts yet": {
+      "ja": "ポリシーの投稿はまだありません",
+      "ko": "아직 정책 소식이 없습니다",
+      "fr": "Aucun article sur les règles pour l’instant",
+      "pt-br": "Ainda não há posts sobre política"
+    },
+    "Nothing, unless you want to use it": {
+      "ja": "使わない場合は、何もする必要はありません",
+      "ko": "사용하지 않는다면 할 일은 없습니다",
+      "fr": "Rien, sauf si vous voulez l’utiliser",
+      "pt-br": "Nada, a menos que você queira usar"
+    },
+    "One email a month about what shipped.": {
+      "ja": "新しくなったことを、月に1回メールでお届けします。",
+      "ko": "새로 나온 내용을 한 달에 한 번 이메일로 보내 드립니다.",
+      "fr": "Un e-mail par mois sur les nouveautés.",
+      "pt-br": "Um e-mail por mês sobre o que foi lançado."
+    },
+    "Open the link we sent to {email} to start getting updates. It works for 24 hours.": {
+      "ja": "{email}に送ったリンクを開くと、お知らせが届くようになります。リンクの有効期間は24時間です。",
+      "ko": "{email}(으)로 보낸 링크를 열면 소식을 받기 시작합니다. 링크는 24시간 동안 작동합니다.",
+      "fr": "Ouvrez le lien envoyé à {email} pour recevoir les nouvelles. Il fonctionne pendant 24 heures.",
+      "pt-br": "Abra o link que enviamos para {email} para começar a receber atualizações. Ele funciona por 24 horas."
+    },
+    "Output": {
+      "ja": "出力",
+      "ko": "출력",
+      "fr": "Sortie",
+      "pt-br": "Saída"
+    },
+    "Preview a clip at 480p, then enhance the one you like.": {
+      "ja": "480pでクリップを試し、気に入ったものを高画質に仕上げられます。",
+      "ko": "480p로 클립을 미리 본 다음 마음에 드는 것을 고화질로 완성하세요.",
+      "fr": "Prévisualisez un clip en 480p, puis améliorez celui qui vous plaît.",
+      "pt-br": "Veja uma prévia do clipe em 480p e depois melhore o que você gostar."
+    },
+    "Price per image": {
+      "ja": "1枚あたりの料金",
+      "ko": "이미지당 가격",
+      "fr": "Prix par image",
+      "pt-br": "Preço por imagem"
+    },
+    "Price, sizes and usage rules": {
+      "ja": "料金、サイズ、利用ルール",
+      "ko": "가격, 크기, 사용 규칙",
+      "fr": "Prix, tailles et règles d’utilisation",
+      "pt-br": "Preço, tamanhos e regras de uso"
+    },
+    "Read the latest update": {
+      "ja": "最新のお知らせを読む",
+      "ko": "최신 소식 읽기",
+      "fr": "Lire la dernière mise à jour",
+      "pt-br": "Ler a atualização mais recente"
+    },
+    "References": {
+      "ja": "参照素材",
+      "ko": "참조 자료",
+      "fr": "Références",
+      "pt-br": "Referências"
+    },
+    "Releases and changelog": {
+      "ja": "リリースと変更履歴",
+      "ko": "릴리스 및 변경 내역",
+      "fr": "Nouveautés et journal des modifications",
+      "pt-br": "Novidades e registro de alterações"
+    },
+    "Rows per page": {
+      "ja": "1ページの行数",
+      "ko": "페이지당 행 수",
+      "fr": "Lignes par page",
+      "pt-br": "Linhas por página"
+    },
+    "See when each API key was last used": {
+      "ja": "各APIキーが最後に使われた日時を確認する",
+      "ko": "각 API 키가 마지막으로 사용된 시점 확인하기",
+      "fr": "Voyez quand chaque clé API a servi pour la dernière fois",
+      "pt-br": "Veja quando cada chave de API foi usada pela última vez"
+    },
+    "Seedance 2.6 makes 30-second video in 4K": {
+      "ja": "Seedance 2.6で30秒の4K動画を作れます",
+      "ko": "Seedance 2.6으로 30초 4K 동영상을 만드세요",
+      "fr": "Seedance 2.6 crée des vidéos de 30 secondes en 4K",
+      "pt-br": "O Seedance 2.6 cria vídeos de 30 segundos em 4K"
+    },
+    "Seedance 2.6": {
+      "ja": "Seedance 2.6",
+      "ko": "Seedance 2.6",
+      "fr": "Seedance 2.6",
+      "pt-br": "Seedance 2.6"
+    },
+    "Send an `X-Runway-Tags` header to label the credits a request spends. A tag is a word, such as `campaign-q4`, or a pair, such as `team:growth`.": {
+      "ja": "`X-Runway-Tags`ヘッダーを送ると、リクエストで使うクレジットにラベルを付けられます。タグは`campaign-q4`のような単語か、`team:growth`のような組み合わせです。",
+      "ko": "`X-Runway-Tags` 헤더를 보내면 요청이 쓰는 크레딧에 라벨을 붙일 수 있습니다. 태그는 `campaign-q4` 같은 단어이거나 `team:growth` 같은 쌍입니다.",
+      "fr": "Envoyez un en-tête `X-Runway-Tags` pour étiqueter les crédits qu’une requête dépense. Une étiquette est un mot, comme `campaign-q4`, ou une paire, comme `team:growth`.",
+      "pt-br": "Envie um cabeçalho `X-Runway-Tags` para rotular os créditos que uma requisição gasta. Uma tag é uma palavra, como `campaign-q4`, ou um par, como `team:growth`."
+    },
+    "Send images, video and audio with a request": {
+      "ja": "リクエストと一緒に画像、動画、音声を送る",
+      "ko": "요청과 함께 이미지, 동영상, 오디오 보내기",
+      "fr": "Envoyer des images, des vidéos et de l’audio avec une requête",
+      "pt-br": "Envie imagens, vídeo e áudio com uma requisição"
+    },
+    "Show all posts": {
+      "ja": "すべての投稿を表示",
+      "ko": "모든 소식 보기",
+      "fr": "Afficher tous les articles",
+      "pt-br": "Mostrar todos os posts"
+    },
+    "Some details here have changed since this was published.": {
+      "ja": "公開後に、この内容の一部が変わりました。",
+      "ko": "게시된 후 일부 내용이 바뀌었습니다.",
+      "fr": "Certains détails ont changé depuis la publication.",
+      "pt-br": "Alguns detalhes mudaram desde a publicação."
+    },
+    "Subscribe again": {
+      "ja": "もう一度登録する",
+      "ko": "다시 구독",
+      "fr": "Se réabonner",
+      "pt-br": "Assinar de novo"
+    },
+    "Subscribe": {
+      "ja": "登録する",
+      "ko": "구독",
+      "fr": "S’abonner",
+      "pt-br": "Assinar"
+    },
+    "Tag requests to track them": {
+      "ja": "リクエストにタグを付けて追跡する",
+      "ko": "요청에 태그를 붙여 추적하기",
+      "fr": "Étiquetez les requêtes pour les suivre",
+      "pt-br": "Use tags para acompanhar requisições"
+    },
+    "Tags per request": {
+      "ja": "1回のリクエストのタグ数",
+      "ko": "요청당 태그 수",
+      "fr": "Étiquettes par requête",
+      "pt-br": "Tags por requisição"
+    },
+    "Tags show up in usage reports, so don't use names or email addresses.": {
+      "ja": "タグは使用状況レポートに表示されるため、名前やメールアドレスは使わないでください。",
+      "ko": "태그는 사용량 보고서에 표시되므로 이름이나 이메일 주소를 쓰지 마세요.",
+      "fr": "Les étiquettes apparaissent dans les rapports d’utilisation : n’y mettez ni noms ni adresses e-mail.",
+      "pt-br": "As tags aparecem nos relatórios de uso, então não use nomes nem endereços de e-mail."
+    },
+    "Teams that split costs by customer, campaign or team. Requests without tags work as before.": {
+      "ja": "顧客、キャンペーン、チームごとに費用を分けているチーム。タグのないリクエストはこれまでどおり動きます。",
+      "ko": "고객, 캠페인, 팀별로 비용을 나누는 팀. 태그가 없는 요청은 전과 같이 작동합니다.",
+      "fr": "Les équipes qui répartissent les coûts par client, campagne ou équipe. Les requêtes sans étiquette fonctionnent comme avant.",
+      "pt-br": "Equipes que dividem custos por cliente, campanha ou time. Requisições sem tags funcionam como antes."
+    },
+    "Text to video with `muse_video_2` now takes `referenceVideos` and `referenceAudio` beside the images it already accepted. Write `@Video1` or `@Audio1` in the prompt to say how to use each file.": {
+      "ja": "`muse_video_2`のテキストから動画への生成で、これまでの画像に加えて`referenceVideos`と`referenceAudio`も使えるようになりました。プロンプトに`@Video1`や`@Audio1`と書いて、各ファイルの使い方を指定します。",
+      "ko": "`muse_video_2`로 텍스트에서 동영상을 만들 때, 기존의 이미지에 더해 이제 `referenceVideos`와 `referenceAudio`도 쓸 수 있습니다. 프롬프트에 `@Video1`이나 `@Audio1`이라고 써서 각 파일을 어떻게 쓸지 알려 주세요.",
+      "fr": "De texte vers vidéo, `muse_video_2` accepte maintenant `referenceVideos` et `referenceAudio` en plus des images. Écrivez `@Video1` ou `@Audio1` dans le prompt pour dire comment utiliser chaque fichier.",
+      "pt-br": "De texto para vídeo, o `muse_video_2` agora aceita `referenceVideos` e `referenceAudio`, além das imagens que já aceitava. Escreva `@Video1` ou `@Audio1` no prompt para dizer como usar cada arquivo."
+    },
+    "The API keys page in the console": {
+      "ja": "コンソールのAPIキーのページ",
+      "ko": "콘솔의 API 키 페이지",
+      "fr": "La page Clés API de la console",
+      "pt-br": "A página Chaves de API do console"
+    },
+    "The changelog lists every smaller change.": {
+      "ja": "小さな変更はすべて変更履歴にあります。",
+      "ko": "작은 변경 내용은 모두 변경 내역에 있습니다.",
+      "fr": "Le journal des modifications contient tous les petits changements.",
+      "pt-br": "O registro de alterações traz todas as mudanças menores."
+    },
+    "The list of API keys has a new Last used column. It shows when each key last made a request.": {
+      "ja": "APIキーの一覧に、「最終使用」列が加わりました。各キーが最後にリクエストを送った日時がわかります。",
+      "ko": "API 키 목록에 마지막 사용 열이 새로 생겼습니다. 각 키가 마지막으로 요청을 보낸 시점을 보여 줍니다.",
+      "fr": "La liste des clés API a une nouvelle colonne, Dernière utilisation. Elle montre quand chaque clé a envoyé sa dernière requête.",
+      "pt-br": "A lista de chaves de API tem uma nova coluna, Último uso. Ela mostra quando cada chave fez a última requisição."
+    },
+    "The rules for tags, with samples": {
+      "ja": "タグのルールとサンプル",
+      "ko": "태그 규칙과 샘플",
+      "fr": "Les règles des étiquettes, avec des exemples",
+      "pt-br": "As regras das tags, com exemplos"
+    },
+    "The usage page can then filter and split your spending by tag, and so can `POST /v1/organization/usage`. A Workflow passes its tags on to everything it makes.": {
+      "ja": "使用状況ページで、支出をタグごとに絞り込んだり分けたりできます。`POST /v1/organization/usage`でも同じことができます。Workflowは、作るものすべてに自分のタグを引き継ぎます。",
+      "ko": "그러면 사용량 페이지에서 지출을 태그별로 거르고 나눌 수 있습니다. `POST /v1/organization/usage`로도 할 수 있습니다. Workflow는 만드는 모든 결과에 자신의 태그를 전달합니다.",
+      "fr": "La page Utilisation peut alors filtrer et répartir vos dépenses par étiquette, tout comme `POST /v1/organization/usage`. Un Workflow transmet ses étiquettes à tout ce qu’il crée.",
+      "pt-br": "A página Uso pode então filtrar e dividir seus gastos por tag, assim como `POST /v1/organization/usage`. Um Workflow passa as tags dele para tudo o que cria."
+    },
+    "There is a newer update": {
+      "ja": "新しいお知らせがあります",
+      "ko": "더 새로운 소식이 있습니다",
+      "fr": "Il existe une mise à jour plus récente",
+      "pt-br": "Há uma atualização mais recente"
+    },
+    "This demo sends no email. Choose what the link does:": {
+      "ja": "このデモではメールを送信しません。リンクの結果を選んでください。",
+      "ko": "이 데모는 이메일을 보내지 않습니다. 링크가 어떻게 되는지 고르세요.",
+      "fr": "Cette démo n’envoie aucun e-mail. Choisissez ce que fait le lien :",
+      "pt-br": "Esta demonstração não envia e-mails. Escolha o que acontece com o link:"
+    },
+    "Time to enhance": {
+      "ja": "仕上げられる期間",
+      "ko": "완성할 수 있는 기간",
+      "fr": "Délai pour l’améliorer",
+      "pt-br": "Prazo para melhorar"
+    },
+    "Unsubscribe": {
+      "ja": "登録を解除する",
+      "ko": "구독 취소",
+      "fr": "Se désabonner",
+      "pt-br": "Cancelar assinatura"
+    },
+    "Up to 10": {
+      "ja": "10個まで",
+      "ko": "최대 10개",
+      "fr": "Jusqu’à 10",
+      "pt-br": "Até 10"
+    },
+    "Up to 100. The default is 50.": {
+      "ja": "最大100行。指定しなければ50行です。",
+      "ko": "최대 100개. 기본값은 50개입니다.",
+      "fr": "Jusqu’à 100. Par défaut, 50.",
+      "pt-br": "Até 100. O padrão é 50."
+    },
+    "Up to 14 images": {
+      "ja": "画像14枚まで",
+      "ko": "이미지 최대 14장",
+      "fr": "Jusqu’à 14 images",
+      "pt-br": "Até 14 imagens"
+    },
+    "Up to 30 images, 10 videos and 10 audio files": {
+      "ja": "画像30枚、動画10本、音声ファイル10個まで",
+      "ko": "이미지 최대 30장, 동영상 10개, 오디오 파일 10개",
+      "fr": "Jusqu’à 30 images, 10 vidéos et 10 fichiers audio",
+      "pt-br": "Até 30 imagens, 10 vídeos e 10 arquivos de áudio"
+    },
+    "Up to 45,000 characters": {
+      "ja": "最大45,000文字",
+      "ko": "최대 45,000자",
+      "fr": "Jusqu’à 45 000 caractères",
+      "pt-br": "Até 45.000 caracteres"
+    },
+    "Up to 5 MP3 or WAV files": {
+      "ja": "MP3またはWAVファイル5個まで",
+      "ko": "MP3 또는 WAV 파일 최대 5개",
+      "fr": "Jusqu’à 5 fichiers MP3 ou WAV",
+      "pt-br": "Até 5 arquivos MP3 ou WAV"
+    },
+    "Up to 5. Each at least 4 seconds, 30 seconds in total.": {
+      "ja": "5本まで。1本4秒以上、合計30秒までです。",
+      "ko": "최대 5개. 각각 4초 이상, 모두 합쳐 30초까지입니다.",
+      "fr": "Jusqu’à 5. Chacune dure au moins 4 secondes, et 30 secondes au total.",
+      "pt-br": "Até 5. Cada um com pelo menos 4 segundos, 30 segundos no total."
+    },
+    "Up to 50 workspace IDs": {
+      "ja": "ワークスペースID 50個まで",
+      "ko": "워크스페이스 ID 최대 50개",
+      "fr": "Jusqu’à 50 ID d’espaces de travail",
+      "pt-br": "Até 50 IDs de workspace"
+    },
+    "Updates to the Python and Node.js SDKs will appear here.": {
+      "ja": "PythonとNode.jsのSDKの更新は、ここに表示されます。",
+      "ko": "Python 및 Node.js SDK의 업데이트가 여기에 표시됩니다.",
+      "fr": "Les mises à jour des SDK Python et Node.js apparaîtront ici.",
+      "pt-br": "Atualizações dos SDKs de Python e Node.js aparecerão aqui."
+    },
+    "Use the RSS feed instead": {
+      "ja": "代わりにRSSフィードを使う",
+      "ko": "대신 RSS 피드 사용하기",
+      "fr": "Utiliser plutôt le flux RSS",
+      "pt-br": "Usar o feed RSS"
+    },
+    "Video you send": {
+      "ja": "送る動画",
+      "ko": "보내는 동영상",
+      "fr": "Vidéo que vous envoyez",
+      "pt-br": "Vídeo que você envia"
+    },
+    "What is new and what to do about it.": {
+      "ja": "新しくなったことと、必要な対応。",
+      "ko": "새로운 내용과 해야 할 일.",
+      "fr": "Ce qui est nouveau, et ce qu’il faut faire.",
+      "pt-br": "O que há de novo e o que fazer a respeito."
+    },
+    "When a preview looks right, send its task ID as `draftTaskId` to text to video. The 1080p clip uses the same prompt, frames and settings.": {
+      "ja": "プレビューに問題がなければ、そのタスクIDを`draftTaskId`として、テキストから動画へのエンドポイントに送ります。1080pのクリップには、同じプロンプト、フレーム、設定が使われます。",
+      "ko": "미리보기가 마음에 들면 그 작업 ID를 `draftTaskId`로 넣어 텍스트에서 동영상 만들기 엔드포인트에 보내세요. 1080p 클립은 같은 프롬프트, 프레임, 설정을 씁니다.",
+      "fr": "Quand un aperçu vous convient, envoyez l’ID de sa tâche comme `draftTaskId` au point de terminaison texte vers vidéo. Le clip 1080p reprend le même prompt, les mêmes images et les mêmes réglages.",
+      "pt-br": "Quando a prévia estiver boa, envie o ID da tarefa como `draftTaskId` para o endpoint de texto para vídeo. O clipe em 1080p usa o mesmo prompt, os mesmos quadros e as mesmas configurações."
+    },
+    "Where": {
+      "ja": "場所",
+      "ko": "위치",
+      "fr": "Emplacement",
+      "pt-br": "Onde"
+    },
+    "Who it affects": {
+      "ja": "影響を受ける人",
+      "ko": "영향을 받는 사람",
+      "fr": "Qui est concerné",
+      "pt-br": "Quem é afetado"
+    },
+    "With a video to start from, choose whether to use it as a reference, make it longer or edit it. Set `outputFormat` to `mov` if you need a MOV file.": {
+      "ja": "動画から始める場合は、参照に使う、長くする、編集するのいずれかを選べます。MOVファイルが必要なときは、`outputFormat`を`mov`にします。",
+      "ko": "동영상으로 시작할 때는 참조로 쓸지, 길게 늘릴지, 편집할지 고르세요. MOV 파일이 필요하면 `outputFormat`을 `mov`로 설정하세요.",
+      "fr": "Si vous partez d’une vidéo, choisissez de l’utiliser comme référence, de l’allonger ou de la modifier. Réglez `outputFormat` sur `mov` s’il vous faut un fichier MOV.",
+      "pt-br": "Se você parte de um vídeo, escolha entre usá-lo como referência, alongá-lo ou editá-lo. Defina `outputFormat` como `mov` se precisar de um arquivo MOV."
+    },
+    "You are subscribed": {
+      "ja": "登録しました",
+      "ko": "구독했습니다",
+      "fr": "Vous êtes abonné",
+      "pt-br": "Assinatura confirmada"
+    },
+    "You are unsubscribed": {
+      "ja": "登録を解除しました",
+      "ko": "구독을 취소했습니다",
+      "fr": "Vous êtes désabonné",
+      "pt-br": "Assinatura cancelada"
+    },
+    "`GET /v1/organization/webapp/members` lists the people in each Runway workspace that you manage and that is linked to your API project. You get one row for each person in each workspace.": {
+      "ja": "`GET /v1/organization/webapp/members`は、あなたが管理し、APIプロジェクトに連携しているRunwayワークスペースごとに、メンバーを一覧にします。ワークスペースごとに、1人につき1行が返ります。",
+      "ko": "`GET /v1/organization/webapp/members`는 여러분이 관리하고 API 프로젝트에 연결된 각 Runway 워크스페이스의 사람들을 나열합니다. 워크스페이스마다 한 사람당 한 행을 받습니다.",
+      "fr": "`GET /v1/organization/webapp/members` liste les personnes de chaque espace de travail Runway que vous gérez et qui est lié à votre projet API. Vous recevez une ligne par personne et par espace de travail.",
+      "pt-br": "`GET /v1/organization/webapp/members` lista as pessoas de cada workspace da Runway que você gerencia e que está vinculado ao seu projeto da API. Você recebe uma linha por pessoa em cada workspace."
+    },
+    "`active`, `invited` or `deactivated`": {
+      "ja": "`active`、`invited`、`deactivated`",
+      "ko": "`active`, `invited` 또는 `deactivated`",
+      "fr": "`active`, `invited` ou `deactivated`",
+      "pt-br": "`active`, `invited` ou `deactivated`"
+    },
+    "`kling_4_5` makes video of 3 to 45 seconds with sound, from text or from first and last frames. Add `draft: true` to get a 480p preview for about a quarter of the 1080p price.": {
+      "ja": "`kling_4_5`は、テキスト、または最初と最後のフレームから、3～45秒の音声付き動画を作ります。`draft: true`を加えると、1080pの約4分の1の料金で480pのプレビューを作れます。",
+      "ko": "`kling_4_5`는 텍스트나 첫 프레임과 마지막 프레임으로 소리가 있는 3~45초 동영상을 만듭니다. `draft: true`를 추가하면 1080p 가격의 약 4분의 1로 480p 미리보기를 받습니다.",
+      "fr": "`kling_4_5` crée des vidéos de 3 à 45 secondes avec du son, à partir d’un texte ou d’une première et d’une dernière image. Ajoutez `draft: true` pour obtenir un aperçu 480p à environ un quart du prix de la 1080p.",
+      "pt-br": "O `kling_4_5` cria vídeos de 3 a 45 segundos com som, a partir de texto ou do primeiro e do último quadro. Adicione `draft: true` para ter uma prévia em 480p por cerca de um quarto do preço de 1080p."
+    },
+    "{count} minute read": {
+      "ja": "読了時間 約{count}分",
+      "ko": "읽는 시간 {count}분",
+      "fr": "{count} min de lecture",
+      "pt-br": "{count} min de leitura"
+    },
+    "{count} result": {
+      "ja": "{count}件の結果",
+      "ko": "결과 {count}개",
+      "fr": "{count} résultat",
+      "pt-br": "{count} resultado"
+    },
+    "{count} results": {
+      "ja": "{count}件の結果",
+      "ko": "결과 {count}개",
+      "fr": "{count} résultats",
+      "pt-br": "{count} resultados"
+    },
+    "{email} will get one email a month about what shipped.": {
+      "ja": "{email}に、新しくなったことを月に1回お届けします。",
+      "ko": "{email}(으)로 새로 나온 내용을 한 달에 한 번 보내 드립니다.",
+      "fr": "{email} recevra un e-mail par mois sur les nouveautés.",
+      "pt-br": "{email} receberá um e-mail por mês sobre o que foi lançado."
+    },
+    "{email} will not get any more updates.": {
+      "ja": "{email}には、今後お知らせは届きません。",
+      "ko": "{email}(으)로 더 이상 소식을 보내지 않습니다.",
+      "fr": "{email} ne recevra plus de nouvelles.",
+      "pt-br": "{email} não receberá mais atualizações."
+    },
+    "Get updates": {
+      "ja": "お知らせを受け取る",
+      "ko": "소식 받기",
+      "fr": "Recevoir les nouvelles",
+      "pt-br": "Receber atualizações"
+    },
+    "Sample details, filled in for you. You can't type your own in this demo.": {
+      "ja": "サンプルの情報が入力されています。このデモでは自分の情報は入力できません。",
+      "ko": "샘플 정보가 입력되어 있습니다. 이 데모에서는 본인 정보를 입력할 수 없습니다.",
+      "fr": "Des informations d’exemple sont déjà saisies. Vous ne pouvez pas saisir les vôtres dans cette démo.",
+      "pt-br": "Dados de exemplo, já preenchidos. Você não pode digitar os seus nesta demonstração."
+    },
+    "Email": {
+      "ja": "メールアドレス",
+      "ko": "이메일",
+      "fr": "E-mail",
+      "pt-br": "E-mail"
+    },
+    "Check your email": {
+      "ja": "メールを確認してください",
+      "ko": "이메일을 확인하세요",
+      "fr": "Consultez vos e-mails",
+      "pt-br": "Confira seu e-mail"
+    },
+    "Send it again": {
+      "ja": "もう一度送る",
+      "ko": "다시 보내기",
+      "fr": "Renvoyer",
+      "pt-br": "Enviar de novo"
+    },
+    "This link has expired": {
+      "ja": "このリンクは期限切れです",
+      "ko": "이 링크는 만료되었습니다",
+      "fr": "Ce lien a expiré",
+      "pt-br": "Este link expirou"
+    },
+    "Send a new link": {
+      "ja": "新しいリンクを送信",
+      "ko": "새 링크 보내기",
+      "fr": "Envoyer un nouveau lien",
+      "pt-br": "Enviar um novo link"
+    },
+    "Sent again.": {
+      "ja": "もう一度送信しました。",
+      "ko": "다시 보냈습니다.",
+      "fr": "E-mail renvoyé.",
+      "pt-br": "Enviado de novo."
     }
   }
 }
