@@ -142,6 +142,7 @@ ${entry(ROUTES.settings)}
 ${entry(ROUTES.security)}
 ${entry(ROUTES.contract)}
 ${entry(ROUTES.status)}
+${entry(ROUTES.retiring)}
 ${entry(ROUTES.logIn)}
 ${entry(ROUTES.companyLogIn)}
 ${entry(ROUTES.resetPassword)}

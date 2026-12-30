@@ -374,6 +374,29 @@ ${linked("If your own requests fail, look in [requests].", ROUTES.requests)}
 `,
   }),
   ...page({
+    path: ROUTES.retiring,
+    title: "When a model retires",
+    summary:
+      "Which keys and routers still use a retiring model, and how to switch.",
+    description: "See a sample notice for a model that retires.",
+    art: CONSOLE_ART,
+    related: [ROUTES.help, ROUTES.routers, ROUTES.keys],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("A model can retire. After its last day, requests to it fail.")} ${t("This page lists the keys and routers that still use it.")}
+
+1. ${t("See what still uses the model.")}
+2. ${t("Try your latest request on the new model.")}
+3. ${t("Change the model name in your code, and check the differences in price, length and shape.")}
+
+${linked("[Model Routers] skip a retired model, so you don't need to change code that uses one.", ROUTES.routers)}
+
+${t("Choose an example to see another day, such as when a model has retired and an app still calls it.")}
+
+${t("This page is a proposal. Its models, prices and numbers are made up, and trying a request charges nothing.")}
+`,
+  }),
+  ...page({
     path: ROUTES.logIn,
     title: "Log in",
     summary: "Log in with Google, Apple or your email address and password.",

@@ -3880,6 +3880,31 @@
       "fr": "Accueil",
       "pt-br": "Início"
     },
+    "Remove": {
+      "ja": "削除",
+      "ko": "삭제",
+      "fr": "Supprimer",
+      "pt-br": "Remover"
+    },
+    "Add": {
+      "ja": "追加",
+      "ko": "추가",
+      "fr": "Ajouter",
+      "pt-br": "Adicionar"
+    },
+    "The test didn't finish": {
+      "ja": "テストは完了しませんでした",
+      "ko": "테스트가 완료되지 않았습니다",
+      "fr": "Le test ne s’est pas terminé",
+      "pt-br": "O teste não terminou"
+    },
+    "There's nothing you need to do.": {},
+    "Prompt": {
+      "ja": "プロンプト",
+      "ko": "프롬프트",
+      "fr": "Prompt",
+      "pt-br": "Prompt"
+    },
     "Created": {
       "ja": "作成",
       "ko": "생성",
@@ -4909,12 +4934,6 @@
       "ko": "원본",
       "fr": "Original",
       "pt-br": "Original"
-    },
-    "Prompt": {
-      "ja": "プロンプト",
-      "ko": "프롬프트",
-      "fr": "Prompt",
-      "pt-br": "Prompt"
     },
     "Random": {
       "ja": "ランダム",
@@ -7791,6 +7810,18 @@
       "ko": "문제가 있는지, 어떻게 대응하고 있는지 확인하세요.",
       "fr": "Les problèmes en cours et ce que nous faisons pour les régler.",
       "pt-br": "Se há algum problema e o que estamos fazendo a respeito."
+    },
+    "When a model retires": {
+      "ja": "モデルの提供が終了するとき",
+      "ko": "모델 지원이 종료될 때",
+      "fr": "Quand un modèle est retiré",
+      "pt-br": "Quando um modelo é desativado"
+    },
+    "See an example of the notice, and how to switch.": {
+      "ja": "お知らせの例と切り替え方法を確認できます。",
+      "ko": "알림 예시와 전환 방법을 확인하세요.",
+      "fr": "Un exemple d’avis, et comment changer de modèle.",
+      "pt-br": "Veja um exemplo do aviso e como trocar de modelo."
     }
   },
   "key": {
@@ -8456,12 +8487,6 @@
       "fr": "Suppression…",
       "pt-br": "Removendo…"
     },
-    "Remove": {
-      "ja": "削除",
-      "ko": "삭제",
-      "fr": "Supprimer",
-      "pt-br": "Remover"
-    },
     "{name} wasn't removed": {
       "ja": "{name}を削除できませんでした",
       "ko": "{name} 환경이 삭제되지 않았습니다",
@@ -8509,12 +8534,6 @@
       "ko": "각 키는 만들어진 환경에 그대로 남습니다.",
       "fr": "Chaque clé reste dans l’environnement où elle a été créée.",
       "pt-br": "Cada chave fica no ambiente em que foi criada."
-    },
-    "Add": {
-      "ja": "追加",
-      "ko": "추가",
-      "fr": "Ajouter",
-      "pt-br": "Adicionar"
     },
     "environment": {
       "ja": "環境",
@@ -11956,12 +11975,6 @@
       "fr": "Tester la connexion",
       "pt-br": "Testar login"
     },
-    "The test didn't finish": {
-      "ja": "テストは完了しませんでした",
-      "ko": "테스트가 완료되지 않았습니다",
-      "fr": "Le test ne s’est pas terminé",
-      "pt-br": "O teste não terminou"
-    },
     "Copy details for IT": {
       "ja": "IT担当者向けの詳細をコピー",
       "ko": "IT 담당자용 세부 정보 복사",
@@ -14054,7 +14067,6 @@
     "Investigating": {},
     "Some uploads fail before they finish. We're looking into it.": {},
     "Gen-4.5 tasks have been starting at their usual speed since {time}.": {},
-    "There's nothing you need to do.": {},
     "Cause found": {},
     "We know why Gen-4.5 tasks are slow to start, and we're working on a fix.": {},
     "There's still nothing to change in your code.": {},
@@ -14102,6 +14114,97 @@
     "This page may have changed since you lost your connection.": {},
     "{count} task canceled": {},
     "{count} tasks canceled": {}
+  },
+  "retiring": {
+    "Try it on a real request": {},
+    "We send your latest request to {model}.": {},
+    "It costs {count} credits, and your app isn't affected.": {},
+    "In this demo, nothing is charged.": {},
+    "From {key}, {time}": {},
+    "Asks for": {},
+    "A 5-second video, {shape}": {},
+    "{model} can't make this": {},
+    "It doesn't support 1:1.": {},
+    "Choose another shape to try. Your app's request stays the same.": {},
+    "Shape for this test": {},
+    "Running…": {},
+    "{model} can do this": {},
+    "It would use {count} credits and take {seconds} seconds.": {},
+    "The old model took {seconds}.": {},
+    "Something went wrong on our side, so you weren't charged.": {},
+    "Try again in a few minutes.": {},
+    "Run again for {count} credits": {},
+    "Run for {count} credits": {},
+    "Loading what uses this model": {},
+    "The first notice": {},
+    "30 days left": {},
+    "7 days left": {},
+    "Retired, and still in use": {},
+    "Your app has switched": {},
+    "Retired, and not in use": {},
+    "No direct replacement": {},
+    "A shape isn't supported": {},
+    "The test fails": {},
+    "The models, prices and numbers are made up.": {},
+    "The numbers may be old, but the date hasn't changed.": {},
+    "In use": {},
+    "{model} retires on {date}": {},
+    "After that, requests to it fail.": {},
+    "Switch to {model} before then.": {},
+    "{model} retires in 7 days": {},
+    "After {date}, requests to it fail.": {},
+    "No single model does everything it did, so choose by what you need.": {},
+    "{model} has retired": {},
+    "It stopped working on {date}.": {},
+    "{key} is still calling it, and those requests are failing.": {},
+    "Nothing in {project} has called it in the last 7 days, so you're ready for {date}.": {},
+    "Nothing in {project} calls it anymore.": {},
+    "{count} failed since {date}.": {},
+    "The last one was 2 minutes ago": {},
+    "Failing": {},
+    "{count} requests in the last 7 days": {},
+    "{count} requests in the last 30 days": {},
+    "Stopped using it on {date}": {},
+    "Switched": {},
+    "{count} requests.": {},
+    "Used 2 minutes ago": {},
+    "Used yesterday": {},
+    "{name}, a router": {},
+    "It skips this model now.": {},
+    "Its other models still work": {},
+    "It will skip this model after {date}.": {},
+    "Nothing to change in your code": {},
+    "Ready": {},
+    "Retired": {},
+    "Not in use": {},
+    "Retiring": {},
+    "See how to switch": {},
+    "Retires": {},
+    "Last request": {},
+    "{date}, from {key}": {},
+    "Now using": {},
+    "What still uses it": {},
+    "Keys in {project}.": {},
+    "Requests in the last 90 days.": {},
+    "Your other projects don't use it.": {},
+    "Switch to {model}": {},
+    "Change the model name, then check these differences.": {},
+    "In your code": {},
+    "Copy new name": {},
+    "5 seconds of video": {},
+    "{count} credits, was {before}": {},
+    "Longest video": {},
+    "10 seconds, same as before": {},
+    "Shapes": {},
+    "16:9 and 9:16. 1:1 isn't supported": {},
+    "Up to {count} characters, same as before": {},
+    "What you can use instead": {},
+    "Each one covers part of what {model} did.": {},
+    "Video from text or an image. Doesn't support 1:1": {},
+    "Supports 1:1. Video from an image only": {},
+    "Nothing fits?": {},
+    "Tell us what your app needs. We read every message, but the date won't change.": {},
+    "Check its results before you switch.": {}
   },
   "gifts": {
     "Gifts": {
