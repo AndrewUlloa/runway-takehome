@@ -1,0 +1,56 @@
+---
+// The list of posts, in one language.
+import { Image } from "astro:assets";
+import { keepHyphens } from "@repo/shared/content/format";
+import { ROUTES } from "@repo/shared/content/links";
+import type { Lang } from "@repo/shared/content/locales";
+import { longDate, translator, wordsFor } from "@repo/shared/content/translate";
+import { resolve } from "../../content/pages";
+import Docs from "../../layouts/Docs.astro";
+import { artOf } from "../../releases/art";
+import { POSTS, postPath } from "../../releases/posts";
+import Browse from "./Browse.astro";
+import Empty from "./Empty.astro";
+import { Subscribe } from "./Subscribe";
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = "en" } = Astro.props;
+const t = translator(lang);
+---
+
+<Docs lang={lang} section="releases">
+  <div class="releases">
+    <h1>{t("Releases")}</h1>
+    <p class="summary">{t("What is new and what to do about it.")}</p>
+    <Browse lang={lang} current="Releases" />
+    <ul class="release-cards">
+      {POSTS.map(({ slug, title, summary, date, category }, index) => (
+        <li class="release-card" data-category={category}>
+          <Image
+            src={artOf(slug)}
+            alt=""
+            widths={[360, 720, 1080]}
+            sizes="(width < 640px) 100vw, (width < 1024px) 50vw, 344px"
+            loading={index < 3 ? "eager" : "lazy"}
+          />
+          <div>
+            <p class="release-meta">{t(category)} · <time datetime={date}>{longDate(date, lang)}</time></p>
+            <h2><a href={resolve(postPath(slug), lang)}>{keepHyphens(t(title))}</a></h2>
+            <p>{t(summary)}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <Empty lang={lang} noun="posts" used={POSTS.map(({ category }) => category)} />
+    <Subscribe client:load feed={`${ROUTES.releases}/rss.xml`} words={wordsFor(lang)} />
+  </div>
+</Docs>
+
+<script>
+  import { watchFilters } from "../../lib/filters";
+
+  watchFilters();
+</script>

@@ -23,9 +23,8 @@ export default async function PlaygroundPage({
         <>
           <nav aria-label={t("Site")} className="site-nav">
             <a href={ROUTES.home}>{t("Docs")}</a>
-            {["Models", "API reference"].map((label) => (
-              <span key={label}>{t(label)}</span>
-            ))}
+            <span>{t("Models")}</span>
+            <a href="/api">{t("API reference")}</a>
             <a href={ROUTES.releases}>{t("Releases")}</a>
           </nav>
           <div className="site-nav ms-auto">

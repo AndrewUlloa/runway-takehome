@@ -20,7 +20,7 @@
           "dest": "/index.md"
         },
         {
-          "src": "^/((?!components|blog/rebuilding-the-docs|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)/?$",
+          "src": "^/((?!components|docs-analytics|blog/rebuilding-the-docs|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)/?$",
           "has": [
             {
               "type": "header",
@@ -29,6 +29,14 @@
             }
           ],
           "dest": "/$1.md"
+        },
+        {
+          "handle": "filesystem"
+        },
+        {
+          "src": "/.*",
+          "dest": "/404.html",
+          "status": 404
         }
       ]
     },
@@ -54,7 +62,7 @@
       }
     },
     {
-      "source": "/((?!components|blog/rebuilding-the-docs|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)",
+      "source": "/((?!components|docs-analytics|blog/rebuilding-the-docs|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)",
       "has": [
         {
           "type": "header",
@@ -146,7 +154,7 @@
       ]
     },
     {
-      "source": "/((?!components|blog/rebuilding-the-docs|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)",
+      "source": "/((?!components|docs-analytics|blog/rebuilding-the-docs|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)",
       "missing": [
         {
           "type": "header",
@@ -190,7 +198,7 @@
       ]
     },
     {
-      "source": "/((?!components|blog/rebuilding-the-docs|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)",
+      "source": "/((?!components|docs-analytics|blog/rebuilding-the-docs|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)",
       "has": [
         {
           "type": "header",

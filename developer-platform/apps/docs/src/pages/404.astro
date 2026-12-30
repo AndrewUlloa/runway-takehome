@@ -15,39 +15,3 @@ import Docs from "../layouts/Docs.astro";
     </div>
   </div>
 </Docs>
-
-<style>
-  .not-found {
-    display: grid;
-    align-content: center;
-    justify-items: center;
-    gap: 1rem;
-    min-height: 70svh;
-    padding: var(--space-gutter);
-    text-align: center;
-    text-wrap: balance;
-  }
-
-  .not-found h1 {
-    margin: 0;
-    color: var(--color-text-primary);
-    font-size: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
-    font-weight: var(--font-weight-normal);
-    line-height: 1.2;
-    letter-spacing: -0.025em;
-  }
-
-  .not-found p {
-    max-width: 44ch;
-    margin: 0;
-    color: var(--color-text-secondary);
-  }
-
-  .not-found-links {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 0.75rem;
-    margin-top: 0.5rem;
-  }
-</style>

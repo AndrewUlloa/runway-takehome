@@ -1,0 +1,63 @@
+---
+// The rows of a request or a response. A choice between shapes gets a heading
+// for each one, with its own rows under it.
+import type { Group, Row } from "../../api/fields";
+import { t } from "../../api/text";
+import Rich from "../docs/Rich.astro";
+
+interface Props {
+  rows: readonly Row[];
+  groups?: readonly Group[];
+}
+
+const { rows, groups = [] } = Astro.props;
+/** A longer list of values starts closed. */
+const MANY = 24;
+---
+
+{rows.length > 0 && (
+  <dl class="fields">
+    {rows.map((row) => (
+      <div>
+        <dt>
+          <code>{row.name}</code>
+          <span>{row.type}</span>
+          {row.required && <em>{t("Required")}</em>}
+          {row.deprecated && <em>{t("Deprecated")}</em>}
+        </dt>
+        {row.texts.length > 0 && <dd><Rich text={row.texts.join(" ")} /></dd>}
+        {row.values.length > 0 && (
+          <dd>
+            {row.values.length > MANY ? (
+              <details class="field-more">
+                <summary>{t("Show all {count} values", { count: String(row.values.length) })}</summary>
+                <ul class="field-values">{row.values.map((value) => <li><code>{value}</code></li>)}</ul>
+              </details>
+            ) : (
+              <ul class="field-values">{row.values.map((value) => <li><code>{value}</code></li>)}</ul>
+            )}
+          </dd>
+        )}
+        {row.meanings.length > 0 && (
+          <dd>
+            <ul class="field-meanings">
+              {row.meanings.map(({ value, text }) => <li><code>{value}</code> <Rich text={text} /></li>)}
+            </ul>
+          </dd>
+        )}
+        {row.groups.length > 0 && (
+          <dd class="field-groups">
+            <Astro.self rows={[]} groups={row.groups} />
+          </dd>
+        )}
+      </div>
+    ))}
+  </dl>
+)}
+{groups.map(({ title, text, rows }) => (
+  <div class="field-group">
+    <p class="field-when"><Rich text={title} /></p>
+    {text && <p><Rich text={text} /></p>}
+    <Astro.self rows={rows} />
+  </div>
+))}

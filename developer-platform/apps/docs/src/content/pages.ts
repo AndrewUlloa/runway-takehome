@@ -11,6 +11,7 @@ import {
   versionsOf,
 } from "@repo/shared/content/page";
 import { PLATFORM_PAGES } from "@repo/shared/content/platform-pages";
+import { API_PAGES } from "../api/pages";
 import { RELEASE_PAGES } from "../releases/pages";
 import art from "./art.json";
 import { markdownBody } from "./blocks";
@@ -87,6 +88,7 @@ export const PAGES: readonly Page[] = [
   ...QUICKSTARTS,
   ...PLATFORM_PAGES,
   ...CONTENT.map(contentPage),
+  ...API_PAGES,
   ...RELEASE_PAGES,
 ];
 

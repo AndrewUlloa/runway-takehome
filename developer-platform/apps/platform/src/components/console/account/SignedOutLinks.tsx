@@ -15,15 +15,13 @@ export function SignedOutLinks({
   const t = translator(lang);
   return (
     <>
-      {/* The logo also opens the docs, so the smallest phones can leave this
+      {/* The logo also opens the docs, so phones can leave this
           link out. */}
       <a
         className={cn(
           buttonVariants(),
           "docs-link",
-          support && lang !== "en"
-            ? "max-md:hidden"
-            : (support || lang !== "en") && "max-[359px]:hidden",
+          support ? "max-md:hidden" : lang !== "en" && "max-[359px]:hidden",
         )}
         data-slot="button"
         href={ROUTES.home}

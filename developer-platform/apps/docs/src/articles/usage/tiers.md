@@ -11,7 +11,10 @@ related:
 
 ## How tiers work
 
-Each project has one tier. It goes up by itself, with no wait, as soon as you have bought enough credits. The limits count for each model on its own. On Tier 3, a project can run five Gen-4.5 videos and five Veo 3.1 videos at the same time.
+Your organization has one tier, and its projects share the limits. The tier goes up by itself, with no wait, as soon as you have bought enough credits. The limits count for each model on its own. On Tier 3, you can run five Gen-4.5 videos and five Veo 3.1 videos at the same time.
+
+> [!NOTE] Proposed
+> Today each project has its own tier, credits and limits.
 
 | Tier | Total credits bought | Most you can spend in 30 days |
 | --- | --- | --- |
@@ -57,4 +60,4 @@ There is no limit on requests per minute.
 
 ## Ask for more
 
-Send an exception request from your project's usage page. An [enterprise plan](/guides/enterprise) can also guarantee how many tasks run at once.
+Send an exception request from your usage page. An [enterprise plan](/guides/enterprise) can also guarantee how many tasks run at once.

@@ -1,12 +1,12 @@
 // The release blog. Each post covers one entry in changes.ts, in our own words.
-// Newest first. The draft about the redesign has its own page and isn't here.
+// Pass each text to `t` where it is shown. Newest first. The draft about the redesign has its own page and isn't here.
 
 import { ROUTES } from "@repo/shared/content/links";
 import type { Language } from "@repo/shared/sim/code";
 import type { Category } from "./changes";
 
 interface Sample {
-  title: string;
+  title: "Request" | "Request body";
   /** What the highlighter reads it as. JSON has only strings to color. */
   language: Language;
   /** The name of the language in Markdown. */
@@ -357,3 +357,10 @@ export const minutesToRead = (markdown: string) =>
       markdown.replace(/^---[\s\S]*?---/, "").split(/\s+/).length / 200,
     ),
   );
+
+/** Each post with the ones before and after it, by date. */
+export const withNeighbors = POSTS.map((post, index) => ({
+  post,
+  older: POSTS[index + 1] as Post | undefined,
+  newer: POSTS[index - 1] as Post | undefined,
+}));

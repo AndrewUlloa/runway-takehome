@@ -20,9 +20,12 @@ interface Props {
   updated: string;
   headings: readonly { id: string; label: string }[];
   install?: Record<Language, string>;
+  /** Shown in the bar in place of the date. */
+  note?: string;
 }
 
-const { place, lang, path, markdown, updated, headings, install } = Astro.props;
+const { place, lang, path, markdown, updated, headings, install, note } =
+  Astro.props;
 const t = translator(lang);
 const words = wordsFor(lang);
 const [beforeDate, afterDate] = t("Updated {date}").split("{date}");
@@ -34,7 +37,7 @@ const hasToc = headings.length > 0;
   <Fragment>
     <div class="inline-actions">
       <CopyPage client:load href={href} markdown={markdown} words={words} />
-      <p class="updated">{beforeDate}<time datetime={updated}>{longDate(updated, lang)}</time>{afterDate}</p>
+      <p class="updated">{note ?? <Fragment>{beforeDate}<time datetime={updated}>{longDate(updated, lang)}</time>{afterDate}</Fragment>}</p>
     </div>
     {hasToc && (
       <div class="toc-bar" data-label={t("On this page")}>

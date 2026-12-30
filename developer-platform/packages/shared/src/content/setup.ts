@@ -50,7 +50,7 @@ export const BY_LANGUAGE: Record<Language, LanguageText> = {
     install: "brew install runwayml/tap/runway",
     send: "Generation takes a while. The command waits for the result, then saves the clip in the folder you are in.",
     clip: "Open `output.mp4` in that folder.",
-    fail: "The task's status is `FAILED`. The command stops with exit code 1. Look it up in [Task failures]. Blocked requests can use credits.",
+    fail: "The task's status is `FAILED`. The command stops and prints the code after `Code:`. Look it up in [Task failures]. Blocked requests can use credits.",
   },
   python: {
     ...SDK,

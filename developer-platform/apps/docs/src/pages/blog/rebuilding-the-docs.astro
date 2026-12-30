@@ -28,7 +28,7 @@ const summary =
 const HEADINGS = {
   kept: "What we kept",
   groups: "Six groups for 63 pages",
-  samples: "One list, 590 code samples",
+  samples: "3,220 code samples from three lists",
   credits: "The first call that would have failed",
   details: "Details we got wrong first",
   assistant: "An assistant that can say no",
@@ -50,10 +50,10 @@ const OPERATION = `op("text-to-video", "Text to video", "task",
   "POST /v1/text_to_video", "text_to_video.create", {
     type: "TextToVideoCreateParams",
     body: {
-      model: "gen4.5",
-      promptText: "A slow dolly through a greenhouse at dawn, mist on the glass",
+      model: "veo3.1",
+      promptText: "A cute bunny hopping in a meadow",
       ratio: "1280:720",
-      duration: 5,
+      duration: 8,
     },
   });`;
 
@@ -63,17 +63,17 @@ client = RunwayML()
 
 try:
     result = client.text_to_video.create(
-        model="gen4.5",
-        prompt_text="A slow dolly through a greenhouse at dawn, mist on the glass",
+        model="veo3.1",
+        prompt_text="A cute bunny hopping in a meadow",
         ratio="1280:720",
-        duration=5,
+        duration=8,
     ).wait_for_task_output()
 except TaskFailedError as error:
     raise SystemExit(f"Task failed: {error.task_details}")
 
 print(result)`;
 
-const VERIFY = `return fails ? ["hid a failed task"] : problems(id, requests, lang);`;
+const VERIFY = `return fails ? ["hid a failed task"] : problems(id, requests, lang, stdout);`;
 
 const EDGE = `.surface-edge {
   position: sticky;
@@ -84,8 +84,9 @@ const EDGE = `.surface-edge {
 
 const GUTTER = "--space-gutter: clamp(1rem, 0.75rem + 1.0417vw, 1.5rem);";
 
-const MATCH = String.raw`const NOT_COVERED =
-  /\b(3d|audio|avatar|character|commercial|image|lip.?sync|refund|voice|…)/;`;
+const MATCH = String.raw`const NOT_COVERED = {
+  en: /\b(3d|act.?two|aleph|audio|avatar|cancel|character|…)/,
+  ja: /画像|音声|音楽|声|写真|返金|…/,`;
 
 const MORE = [
   {
@@ -146,10 +147,10 @@ const MORE = [
 
         <h2 id="kept">{HEADINGS.kept}</h2>
         <p>We kept Astro. Docs are pages to read, and Astro sends them as plain HTML, with JavaScript only for the parts that need it, such as the code tabs and the menus.</p>
-        <p>The console and the playground are a different kind of thing. You sign in, change settings, run a model and come back to the result. We designed that side as a Next.js app on the App Router. The two share one set of components, colors and spacing, so moving from a guide to the playground shouldn’t feel like changing sites.</p>
-        <Todo>Confirm before publishing: the Next.js app is live and both share one address.</Todo>
+        <p>The console and the playground are a different kind of thing. You sign in, change settings, run a model and come back to the result. That side is a Next.js app on the App Router. The two share one set of components, colors, text and translations, so moving from a guide to the playground shouldn’t feel like changing sites.</p>
+        <p>They also share one address. A single deployment holds both apps, and a list of rules decides which one answers. That broke something. We had been using middleware to send Markdown to coding agents that ask for it, and middleware doesn’t run in this setup. The same rules do that job now.</p>
         <p>We also kept the addresses. People link to our docs from blog posts, support replies and code comments, and a redesign is a poor reason to break those links. There is one exception. We had been publishing the same changelog at two addresses, so one now redirects to the other.</p>
-        <p>The first release covers one path: the Quickstart, sign-up, credits, API keys and the playground. Every other page stays where it is until its new version is ready.</p>
+        <p>We moved in steps. The Quickstart, sign-up, credits, API keys and the playground came first. The docs home followed, with 19 more pages, seven release posts and a changelog of 107 entries. Every other page stays where it is until its new version is ready.</p>
 
         <h2 id="groups">{HEADINGS.groups}</h2>
         <p>Before we drew a menu, we pulled the text of all 63 pages, about 146,000 words, and read it as one document. The old sidebar held the Quickstart and ten groups. Ten pages weren’t linked from the text of any other page. Unless you spotted one in the sidebar or searched for it, you wouldn’t know it existed.</p>
@@ -159,16 +160,19 @@ const MORE = [
         </dl>
         <p>We set one rule to keep it that way. A seventh group can only be added if two of the existing ones merge.</p>
         <p>It isn’t a tidy split. Thirty-three of the 63 pages land in Build, and Characters is big enough to keep a menu of its own inside it.</p>
+        <p>If the menu fails you, there’s search. It runs in the browser over a file the build makes from the list of pages, so a new page is found without anyone remembering to add it, and nothing you type leaves the page.</p>
 
         <h2 id="samples">{HEADINGS.samples}</h2>
-        <p>The API has 74 operations. We wanted each one in Python, TypeScript, Go, Java, PHP, Ruby and cURL, plus JavaScript and our command line tool where they apply. That came to 590 samples, and nobody keeps 590 samples correct by hand.</p>
-        <p>So nobody writes them. Each operation is one entry in a list:</p>
+        <p>The API has 74 operations. We wanted each one in Python, TypeScript, JavaScript, Go, Java, PHP, Ruby and cURL, plus our command line tool where it applies. That came to 590 samples. Every one passed our checks, and we still had to correct 407 of them.</p>
+        <p>The checks asked whether a sample sent the request we had written down. They couldn’t tell us that we’d written down a different request from the one in our docs. So we went through all 1,254 snippets on the old site and matched each one. Five have no match, because they’re diagrams or prompts.</p>
+        <p>It was uncomfortable reading. Two of the old Node samples were missing a comma. One printed a variable that didn’t exist. A Python sample opened a video as text. Our reference showed how to delete things with <code>fetch()</code>, then read a reply that is always empty, which throws an error.</p>
+        <p>We now have 3,220 samples in 11 formats, and scripts write nearly all of them. They work from three lists: one for the API’s operations, one for the requests in our guides, and one for every model. This is an entry from the first:</p>
         <CodeBlock client:visible code={OPERATION} copyLabel="Copy operations.mjs code" language="javascript" title="operations.mjs" />
-        <p>A script turns that entry into every language. This is the Python it writes:</p>
+        <p>A script turns that entry into every format. This is the Python it writes:</p>
         <CodeBlock client:visible code={PYTHON} copyLabel="Copy Python code" language="python" title="Python" />
-        <p>A second script runs all 590 against a stand-in for the API on our own machine and checks the request each one sends. Then it does something we’d recommend to anyone who writes samples: it makes the task fail. A sample that waits for a result has to stop and say why. If it exits as though nothing happened, the check reports it:</p>
+        <p>A second script runs all 3,220 against a stand-in for the API on our own machine and checks the request each one sends. Then it does something we’d recommend to anyone who writes samples: it makes the task fail. A sample that waits for a result has to stop and say why. If it exits as though nothing happened, the check reports it:</p>
         <CodeBlock client:visible code={VERIFY} copyLabel="Copy verify.mjs code" language="javascript" title="verify.mjs" />
-        <p>All 590 pass, and so do the 120 runs where the task fails. That shows the samples send the request we meant them to send. It doesn’t show that the live API accepts it, because the stand-in is ours too.</p>
+        <p>All 3,220 pass, though the ones for each model share a template and skip the failing run. That shows the samples send the request we meant them to send. It doesn’t show that the live API accepts it, because the stand-in is ours too.</p>
         <Todo>Result of running the samples against the live API.</Todo>
         <p>Writing the list also turned up a gap. Our Python and Node SDKs cover 73 of the 74 operations, and <code>POST /v1/audio_to_audio</code> is in neither. Its page says so. Go, Java, PHP and Ruby have no official SDK, so their samples are labeled as plain HTTP.</p>
 
@@ -176,7 +180,7 @@ const MORE = [
         <p>We mapped 63 things a developer might come to do, step by step, and had them reviewed by a reader who hadn’t drawn them. The review came back with 23 problems.</p>
         <p>The worst one was ours. Our new path went from sign-up to an API key to the first call, and it never mentioned credits. A new account needs them before it can generate anything, so every new developer would have done exactly what we said and got an error. The old Quickstart had this step. Our draft had lost it.</p>
         <p>The new Quickstart asks you to add credits before you write any code, and says that the smallest purchase is $10.</p>
-        <p>While fixing it, we noticed that no page says what the API returns when the balance is empty.</p>
+        <p>While fixing it, we noticed that no page says what the API returns when the balance is empty. The new errors page admits that, and tells you to treat it as an error you shouldn’t retry.</p>
         <Todo>The error an empty balance returns, and a link to its page.</Todo>
 
         <h2 id="details">{HEADINGS.details}</h2>
@@ -190,17 +194,18 @@ const MORE = [
         <Plain code={GUTTER} title="CSS" />
         <p><strong>The sidebar was cut off mid-line.</strong> A long list stopped at a hard edge, with no sign that it carried on. It now fades over its last 32 pixels, only at an end that has more to show. A CSS mask tied to the scroll position does the work, and it turns off in forced-colors mode.</p>
         <p><strong>“Copied” bumped into its neighbor.</strong> When you copy code, the button’s label changes from Copy to Copied. The longer word touched the label beside it. There are now always 8 pixels between them, and the two words blend for a fraction of a second instead of swapping.</p>
+        <p><strong>The phone’s keyboard got in the way.</strong> An on-screen keyboard can cover the field you’re typing in. On Android, one setting makes the page shrink to fit. Safari ignored that setting until version 27.3, so everywhere else we measure the keyboard and keep the form above it. We’ve tested this with a simulated keyboard, and not yet on a real phone.</p>
 
         <h2 id="assistant">{HEADINGS.assistant}</h2>
-        <p>The Quickstart has an Ask AI panel. We should be plain about what it is today: 15 answers we wrote from that page, and some code that matches your question to one of them. No model runs, and your question never leaves the browser.</p>
-        <p>The matching was easy. Knowing when not to answer took more care. Ask what an image costs, and a simple matcher sees “cost” and gives you the price of a video. So there’s a list of subjects the page doesn’t cover, and it’s checked before anything else is guessed. Here is part of it:</p>
+        <p>The docs have an Ask AI panel. We should be plain about what it is today: 16 answers we wrote from the Quickstart, and some code that matches your question to one of them. No model runs, and your question never leaves the browser.</p>
+        <p>The matching was easy. Knowing when not to answer took more care. Ask what an image costs, and a simple matcher sees “cost” and gives you the price of a video. So there’s a list of subjects the Quickstart doesn’t cover, and it’s checked before anything else is guessed. There’s one for each language. Here is part of it:</p>
         <Plain code={MATCH} title="ask-match.ts" />
         <p>If your question touches one of those, the panel says it can’t answer.</p>
         <Figure dark={askDark} light={askLight} alt="The Ask AI panel open beside the Quickstart, with four suggested questions" caption="Ask AI opens beside the page on a wide screen, so you can keep reading." />
         <Todo>Whether a version that reads all the docs is planned, and when.</Todo>
 
         <h2 id="languages">{HEADINGS.languages}</h2>
-        <p>Our docs have been in English only. The path from the Quickstart to the first call now also comes in Japanese, Korean, French and Brazilian Portuguese.</p>
+        <p>Our docs have been in English only. The path from the Quickstart to the first call now also comes in Japanese, Korean, French and Brazilian Portuguese, and so does Ask AI. The pages we’ve added since are in English only for now.</p>
         <p>Translated docs usually go stale quietly. Someone adds a sentence in English and the other languages fall behind. Ours can’t ship that way, because the build stops at the first piece of text without a translation. It has already stopped over a single word:</p>
         <Plain code={'No ja translation for "Help"'} title="Build log" />
         <p>That’s annoying for whoever added the word, and we’d still rather hear it from the build than from a reader in Tokyo.</p>
@@ -215,7 +220,8 @@ const MORE = [
           <li>Most of the 63 pages still have to move.</li>
           <li>The samples are checked against our stand-in, not the live API.</li>
           <li>Prices, limits and ordinary sentences are still checked by people. Nothing fails if one of them is wrong.</li>
-          <li>Ask AI knows one page, in English.</li>
+          <li>Ask AI knows one page.</li>
+          <li>Most of the new pages, search, the release posts and the changelog are in English only.</li>
         </ul>
         <Todo>What we’ve learned since launch, once there’s something to report.</Todo>
         <p>The new docs are available <Todo inline>on this date</Todo> at <Todo inline>address</Todo>. If you find something wrong, <Todo inline>how to tell us</Todo>.</p>

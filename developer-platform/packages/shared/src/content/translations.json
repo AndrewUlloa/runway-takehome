@@ -930,11 +930,11 @@
       "fr": "Le statut de la tâche est `FAILED`. Lisez `failureCode` dans la réponse, puis cherchez-le dans [Échecs de tâches]. Une requête bloquée peut consommer des crédits.",
       "pt-br": "O status da tarefa é `FAILED`. Leia `failureCode` na resposta e procure-o em [Falhas de tarefas]. Requisições bloqueadas podem usar créditos."
     },
-    "The task's status is `FAILED`. The command stops with exit code 1. Look it up in [Task failures]. Blocked requests can use credits.": {
-      "ja": "タスクの状態は`FAILED`です。コマンドは終了コード1で止まります。[タスクの失敗]で調べてください。ブロックされたリクエストでもクレジットを使う場合があります。",
-      "ko": "작업 상태는 `FAILED`입니다. 명령이 종료 코드 1로 중단됩니다. [작업 실패]에서 찾아보세요. 차단된 요청도 크레딧을 사용할 수 있습니다.",
-      "fr": "Le statut de la tâche est `FAILED`. La commande s’arrête avec le code de sortie 1. Consultez [Échecs de tâches]. Une requête bloquée peut consommer des crédits.",
-      "pt-br": "O status da tarefa é `FAILED`. O comando para com o código de saída 1. Consulte [Falhas de tarefas]. Requisições bloqueadas podem usar créditos."
+    "The task's status is `FAILED`. The command stops and prints the code after `Code:`. Look it up in [Task failures]. Blocked requests can use credits.": {
+      "ja": "タスクの状態は`FAILED`です。コマンドは停止し、`Code:`の後にコードを表示します。[タスクの失敗]で調べてください。ブロックされたリクエストでもクレジットを使う場合があります。",
+      "ko": "작업 상태는 `FAILED`입니다. 명령이 중단되고 `Code:` 뒤에 코드가 표시됩니다. [작업 실패]에서 찾아보세요. 차단된 요청도 크레딧을 사용할 수 있습니다.",
+      "fr": "Le statut de la tâche est `FAILED`. La commande s’arrête et affiche le code après `Code:`. Consultez [Échecs de tâches]. Une requête bloquée peut consommer des crédits.",
+      "pt-br": "O status da tarefa é `FAILED`. O comando para e mostra o código depois de `Code:`. Consulte [Falhas de tarefas]. Requisições bloqueadas podem usar créditos."
     },
     "The task's status is `FAILED`. The script prints a failure code. Look it up in [Task failures]. Blocked requests can use credits.": {
       "ja": "タスクの状態は`FAILED`です。スクリプトが失敗コードを表示します。[タスクの失敗]で調べてください。ブロックされたリクエストでもクレジットを使う場合があります。",
