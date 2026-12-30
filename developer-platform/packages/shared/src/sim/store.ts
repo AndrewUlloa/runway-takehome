@@ -1,7 +1,10 @@
 // Demo state that follows a person from the docs to the console to the
 // playground. It stays in this browser. Secrets are never written here.
 
+import { arrivedCredits } from "./console/ledger";
+import { SAMPLE_TIER } from "./console/sample";
 import type { ApiKey } from "./keys";
+import { FIRST_PROJECT, type Project } from "./projects";
 import type { GenerationRequest, VideoModel } from "./request";
 import { type CreditSource, type Run, readTask } from "./task";
 
@@ -42,15 +45,28 @@ export interface Share {
   on: boolean;
 }
 
+export interface Payment {
+  at: number;
+  credits: number;
+}
+
 export interface DemoState {
   /** The sample account, once the sign-up steps are done. */
   account: { project: string } | null;
+  /** The projects after the first one, which sign-up names. */
+  projects: Project[];
+  /** The project in the header. */
+  projectId: string;
+  /** The Northlight example, once a visitor asks to see sample activity. Its
+   * requests are worked out from when it was loaded, so none are saved. */
+  sample: { at: number; balance: number } | null;
   keys: ApiKey[];
   runs: Run[];
   /** Unfinished playground requests, by preset. */
   drafts: Partial<Record<string, GenerationRequest>>;
   purchasedCredits: number;
   lastPurchaseAt: number | null;
+  payments: Payment[];
   termsAccepted: { version: string; at: number } | null;
   comparison: Comparison | null;
   shares: Share[];
@@ -65,11 +81,15 @@ export interface DemoState {
 
 export const emptyState = (): DemoState => ({
   account: null,
+  projects: [],
+  projectId: FIRST_PROJECT,
+  sample: null,
   keys: [],
   runs: [],
   drafts: {},
   purchasedCredits: 0,
   lastPurchaseAt: null,
+  payments: [],
   termsAccepted: null,
   comparison: null,
   shares: [],
@@ -123,11 +143,15 @@ const LIMIT_DAYS = 30;
 
 /** Buying $50 in total moves an account from Tier 1 to Tier 2. */
 export function purchaseLimit(
-  { purchasedCredits, lastPurchaseAt }: DemoState,
+  { purchasedCredits, lastPurchaseAt, sample }: DemoState,
   now = Date.now(),
 ): Limit {
   const spent = purchasedCredits / 100;
-  const [tier, cap] = spent >= 50 ? [2, 500] : [1, 100];
+  const [tier, cap] = sample
+    ? [SAMPLE_TIER, 2000]
+    : spent >= 50
+      ? [2, 500]
+      : [1, 100];
   const resetsAt = (lastPurchaseAt ?? now) + LIMIT_DAYS * 24 * 60 * 60 * 1000;
   const recent = resetsAt > now ? spent : 0;
   return { tier, cap, left: Math.max(0, cap - recent), resetsAt };
@@ -145,6 +169,37 @@ export function balance(state: DemoState, now = Date.now()) {
   );
   return {
     trial: TRIAL_CREDITS - used("trial"),
-    paid: state.purchasedCredits + gifted - used("paid"),
+    paid: Math.max(
+      0,
+      (state.sample?.balance ?? 0) -
+        arrivedCredits(state, now) +
+        state.purchasedCredits +
+        gifted -
+        used("paid"),
+    ),
+  };
+}
+
+/** Records what a change means for the console: the project that a new key or
+ * run belongs to, and when credits were bought. */
+export function settle(
+  before: DemoState,
+  after: DemoState,
+  now = Date.now(),
+): DemoState {
+  const { projectId, purchasedCredits } = after;
+  const own = <Item extends { projectId?: string }>(items: Item[]) =>
+    items.some((item) => !item.projectId)
+      ? items.map((item) => (item.projectId ? item : { ...item, projectId }))
+      : items;
+  const bought = purchasedCredits - before.purchasedCredits;
+  return {
+    ...after,
+    keys: own(after.keys),
+    runs: own(after.runs),
+    payments:
+      bought > 0
+        ? [...after.payments, { at: now, credits: bought }]
+        : after.payments,
   };
 }

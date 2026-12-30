@@ -85,10 +85,20 @@ export function Dialog({
     );
   }, []);
 
-  // A new step replaces the control that had focus.
+  // A new step replaces the control that had focus. The dialog itself isn't
+  // announced again, so the new button is described by the step's words.
   useLayoutEffect(() => {
     if (open && shown.current && shown.current !== title) {
       const target = start();
+      if (target instanceof HTMLButtonElement) {
+        const words = popup.current?.querySelectorAll(
+          "h2, [data-slot=dialog-description]",
+        );
+        target.setAttribute(
+          "aria-describedby",
+          Array.from(words ?? [], ({ id }) => id).join(" "),
+        );
+      }
       if (target !== true) target.focus();
     }
     shown.current = open ? title : undefined;
@@ -141,7 +151,10 @@ export function Dialog({
               <X aria-hidden size={16} strokeWidth={1.5} />
             </Base.Close>
             {description && (
-              <Base.Description className="col-span-full text-text-secondary">
+              <Base.Description
+                className="col-span-full text-text-secondary"
+                data-slot="dialog-description"
+              >
                 {description}
               </Base.Description>
             )}

@@ -1,0 +1,137 @@
+---
+import { Image } from "astro:assets";
+import { CodeBlock } from "@repo/shared/CodeBlock";
+import { keepHyphens } from "@repo/shared/content/format";
+import { ROUTES } from "@repo/shared/content/links";
+import { longDate } from "@repo/shared/content/translate";
+import { buttonVariants } from "@repo/shared/ui/button-variants";
+import { ChevronRight, CircleCheck, Info } from "lucide-react";
+import { findPage } from "../../content/pages";
+import Docs from "../../layouts/Docs.astro";
+import { artOf } from "../../releases/art";
+import {
+  CHANGELOG_LINK,
+  minutesToRead,
+  type Post,
+  postPath,
+  SECTIONS,
+} from "../../releases/posts";
+import { CopyPage } from "../docs/CopyPage";
+import PageFoot from "../docs/PageFoot.astro";
+import Rich from "../docs/Rich.astro";
+import Aside from "./Aside.astro";
+
+interface Props {
+  post: Post;
+  /** The posts before and after this one, by date. */
+  older?: Post;
+  newer?: Post;
+}
+
+const { post, older, newer } = Astro.props;
+const path = postPath(post.slug);
+const markdown = findPage(path)?.markdown ?? "";
+const href = `${path}.md`;
+const minutes = minutesToRead(markdown);
+const icon = { size: 16, strokeWidth: 1.5, "aria-hidden": true } as const;
+const TodoIcon = post.todo.tone === "success" ? CircleCheck : Info;
+const [changed, limits, affects, todo] = SECTIONS;
+---
+
+<Docs section="releases">
+  <div class="page">
+    <article class="article release-post">
+      <nav class="breadcrumbs" aria-label="Breadcrumbs">
+        <ol>
+          <li><a href={ROUTES.releases}>Releases</a></li>
+          <li>
+            <ChevronRight {...icon} />
+            <a href={`${ROUTES.releases}?type=${post.category.toLowerCase()}`}>{post.category}</a>
+          </li>
+        </ol>
+      </nav>
+      <h1>{keepHyphens(post.title)}</h1>
+      <p class="summary">{keepHyphens(post.summary)}</p>
+      <div class="inline-actions">
+        <CopyPage client:load href={href} markdown={markdown} />
+        <p class="updated"><time datetime={post.date}>{longDate(post.date, "en")}</time> · {minutes} minute read</p>
+      </div>
+      {post.newer && (
+        <div class="callout" data-tone="info">
+          <Info {...icon} />
+          <div>
+            <p><strong>There is a newer update</strong></p>
+            <p>Some details here have changed since this was published.</p>
+          </div>
+          <a class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" href={post.newer}>
+            Read the latest update
+          </a>
+        </div>
+      )}
+      <Image
+        class="release-hero"
+        src={artOf(post.slug)}
+        alt=""
+        widths={[720, 1280]}
+        sizes="(width < 768px) 100vw, 720px"
+        loading="eager"
+        fetchpriority="high"
+      />
+
+      <section>
+        <h2 id={changed.id}>{changed.label}</h2>
+        {post.changed.map((text) => <p><Rich text={text} /></p>)}
+        {post.sample && (
+          <CodeBlock
+            client:load
+            code={post.sample.code}
+            copyLabel={`Copy ${post.sample.title.toLowerCase()}`}
+            language={post.sample.language}
+            title={post.sample.title}
+          />
+        )}
+      </section>
+
+      <section>
+        <h2 id={limits.id}>{limits.label}</h2>
+        <dl class="rows">
+          {post.limits.map(({ label, value }) => (
+            <div><dt>{label}</dt><dd><Rich text={value} /></dd></div>
+          ))}
+        </dl>
+      </section>
+
+      <section>
+        <h2 id={affects.id}>{affects.label}</h2>
+        <p>{post.affects}</p>
+      </section>
+
+      <section>
+        <h2 id={todo.id}>{todo.label}</h2>
+        <div class="callout" data-tone={post.todo.tone}>
+          <TodoIcon {...icon} />
+          <div>
+            <p><strong>{post.todo.title}</strong></p>
+            <p>{post.todo.text}</p>
+          </div>
+        </div>
+      </section>
+
+      <PageFoot
+        lang="en"
+        related={[CHANGELOG_LINK, ...post.related].map(({ label, path, text }) => ({ label, path, reason: text }))}
+        previous={older && { label: keepHyphens(older.title), path: postPath(older.slug) }}
+        next={newer && { label: keepHyphens(newer.title), path: postPath(newer.slug) }}
+      />
+    </article>
+    <Aside headings={SECTIONS} href={href} markdown={markdown}>
+      <time datetime={post.date}>{longDate(post.date, "en")}</time> · {minutes} minute read
+    </Aside>
+  </div>
+</Docs>
+
+<script>
+  import { watchOutline } from "../../lib/outline";
+
+  watchOutline();
+</script>

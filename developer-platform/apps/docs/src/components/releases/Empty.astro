@@ -1,0 +1,41 @@
+---
+// What each empty category says. The script shows the one that applies.
+import { buttonVariants } from "@repo/shared/ui/button-variants";
+import { CATEGORIES, type Category } from "../../releases/changes";
+
+interface Props {
+  /** The categories that have something in them. */
+  used: readonly Category[];
+  /** Such as "posts". */
+  noun: "posts" | "changes";
+}
+
+const { used, noun } = Astro.props;
+const WHAT: Record<Category, string> = {
+  Models: "New models and changes to them",
+  Features: "New features",
+  SDKs: "Updates to the Python and Node.js SDKs",
+  Deprecations: "Models and features about to be turned off",
+  Policy: "Changes to terms and usage rules",
+};
+const NAME: Record<Category, string> = {
+  Models: "model",
+  Features: "feature",
+  SDKs: "SDK",
+  Deprecations: "deprecation",
+  Policy: "policy",
+};
+---
+
+{CATEGORIES.filter((category) => !used.includes(category)).map((category) => (
+  <div class="empty" data-empty={category} hidden>
+    <h2>No {NAME[category]} {noun} yet</h2>
+    <p>
+      {WHAT[category]} will appear here.
+      {noun === "posts" && " The changelog lists every smaller change."}
+    </p>
+    <button type="button" class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" data-show-all>
+      Show all {noun}
+    </button>
+  </div>
+))}

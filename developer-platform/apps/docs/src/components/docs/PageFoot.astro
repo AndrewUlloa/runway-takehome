@@ -1,0 +1,49 @@
+---
+// Related pages, feedback, and the pages before and after this one.
+import type { Lang } from "@repo/shared/content/locales";
+import { translator, wordsFor } from "@repo/shared/content/translate";
+import { resolve } from "../../content/pages";
+import { Feedback } from "./Feedback";
+
+interface PageLink {
+  label: string;
+  path: string;
+}
+
+interface Props {
+  lang: Lang;
+  /** A page that doesn't exist yet is shown without a link. */
+  related?: readonly (PageLink & { reason: string })[];
+  previous?: PageLink;
+  next?: PageLink;
+}
+
+const { lang, related = [], previous, next } = Astro.props;
+const t = translator(lang);
+---
+
+{related.length > 0 && (
+  <section class="related">
+    <h2>{t("Related")}</h2>
+    <dl class="rows">
+      {related.map(({ label, path, reason }) => {
+        const href = resolve(path, lang);
+        return (
+          <div>
+            <dt>{href ? <a href={href}>{label}</a> : label}</dt>
+            <dd>{reason}</dd>
+          </div>
+        );
+      })}
+    </dl>
+  </section>
+)}
+
+<Feedback client:load words={wordsFor(lang)} />
+
+{(previous || next) && (
+  <nav class="pager" aria-label={t("Previous and next pages")}>
+    {previous && <p class="previous"><span>{t("Previous")}</span><a href={resolve(previous.path, lang)}>{previous.label}</a></p>}
+    {next && <p class="next"><span>{t("Next")}</span><a href={resolve(next.path, lang)}>{next.label}</a></p>}
+  </nav>
+)}

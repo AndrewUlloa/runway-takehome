@@ -4,19 +4,24 @@
 import { type ComponentType, createContext, useContext } from "react";
 import {
   ago,
+  clock,
   day,
   dollars,
+  duration,
   monthDay,
   number,
   percent,
   seconds,
+  shortDay,
   sinceDay,
+  timeZone,
 } from "./format";
 import { fill, type Lang, localPath } from "./locales";
 
 export interface Words {
   lang: Lang;
-  strings: Record<string, string>;
+  /** A text without a translation shows in English. */
+  strings: Record<string, string | undefined>;
 }
 
 /** Text and formats in one language. Pass English to `t`. */
@@ -25,9 +30,15 @@ export function textFor(words?: Words) {
   const t = (text: string, values?: Record<string, string>) =>
     fill(words?.strings[text] ?? text, values);
   /** French and Portuguese also use the singular for some counts. */
-  const count = (amount: number, one: string, many: string) =>
+  const count = (
+    amount: number,
+    one: string,
+    many: string,
+    values?: Record<string, string>,
+  ) =>
     t(new Intl.PluralRules(lang).select(amount) === "one" ? one : many, {
       count: number(amount, lang),
+      ...values,
     });
   return {
     lang,
@@ -46,7 +57,15 @@ export function textFor(words?: Words) {
     /** Such as "today" or "2 days ago". */
     sinceDay: (time: number) => sinceDay(time, lang),
     monthDay: (time: number) => monthDay(time, lang),
-    percent: (part: number) => percent(part, lang),
+    percent: (part: number, digits?: number, signed?: boolean) =>
+      percent(part, lang, digits, signed),
+    count,
+    clock: (time: number, withSeconds?: boolean) =>
+      clock(time, lang, withSeconds),
+    shortDay: (time: number, weekday?: boolean) =>
+      shortDay(time, lang, weekday),
+    duration: (ms: number) => duration(ms, lang),
+    timeZone: () => timeZone(lang),
     seconds: (ms: number) => seconds(ms, lang),
     /** The same page in this language. */
     to: (path: string) => localPath(path, lang),

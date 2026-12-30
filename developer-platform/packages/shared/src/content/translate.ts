@@ -7,7 +7,8 @@ import translations from "./translations.json";
 /** Which part of the site a text is in. A text used in two parts is in the
  * smallest group that both load. */
 export type Group = keyof typeof translations;
-type Row = Record<Exclude<Lang, "en">, string>;
+/** A language is missing until its translation is approved. */
+type Row = Partial<Record<Exclude<Lang, "en">, string>>;
 const groups: Record<Group, Record<string, Row>> = translations;
 const strings: Record<string, Row | undefined> = Object.assign(
   {},
@@ -24,9 +25,9 @@ export const translator =
   (lang: Lang): Translate =>
   (text, values) => {
     if (lang === "en") return fill(text, values);
-    const found = strings[text];
+    const found = strings[text]?.[lang];
     if (!found) throw new Error(`No ${lang} translation for "${text}"`);
-    return fill(found[lang], values);
+    return fill(found, values);
   };
 
 export const longDate = (iso: string, lang: Lang) =>
@@ -50,3 +51,8 @@ export const wordsFor = (lang: Lang, ...needed: Group[]): Words | undefined =>
           ),
         ),
       };
+
+/** A page's name in a list. A page that isn't translated yet keeps its English
+ * name, because the link leads to the English page. */
+export const navLabel = (text: string, lang: Lang) =>
+  lang === "en" ? text : (strings[text]?.[lang] ?? text);

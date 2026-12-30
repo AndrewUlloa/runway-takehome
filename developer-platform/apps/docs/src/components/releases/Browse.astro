@@ -1,0 +1,31 @@
+---
+// The two tabs and the category buttons on top of both lists.
+import { ROUTES } from "@repo/shared/content/links";
+import { Check } from "lucide-react";
+import { CATEGORIES } from "../../releases/changes";
+
+interface Props {
+  current: "Releases" | "Changelog";
+}
+
+const { current } = Astro.props;
+const TABS = [
+  { label: "Releases", href: ROUTES.releases },
+  { label: "Changelog", href: ROUTES.changelog },
+];
+---
+
+<nav class="release-tabs" aria-label="Releases and changelog">
+  {TABS.map(({ label, href }) => (
+    <a href={href} aria-current={label === current ? "page" : undefined}>{label}</a>
+  ))}
+</nav>
+<div class="filters" role="group" aria-label="Category">
+  {["All", ...CATEGORIES].map((label) => (
+    <button type="button" class="filter" data-filter={label} aria-pressed={label === "All" ? "true" : "false"}>
+      <Check aria-hidden size={16} strokeWidth={1.5} />
+      {label}
+    </button>
+  ))}
+</div>
+<p class="visually-hidden" role="status" data-filter-status></p>

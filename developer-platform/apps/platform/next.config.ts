@@ -6,7 +6,10 @@ const PAGES = [
   "share/:id",
   "gift/:code",
   "sign-up",
+  "console",
   "console/keys",
+  "console/usage",
+  "console/requests",
   "console/billing",
 ];
 

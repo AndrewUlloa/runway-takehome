@@ -18,7 +18,7 @@ export const LANGS = Object.keys(LOCALES) as Lang[];
 export const TRANSLATED = LANGS.filter((lang) => lang !== "en");
 
 export const localPath = (path: string, lang: Lang) =>
-  lang === "en" ? path : `/${lang}${path}`;
+  lang === "en" ? path : `/${lang}${path === "/" ? "" : path}`;
 
 export const fill = (text: string, values: Record<string, string> = {}) =>
   Object.entries(values).reduce(

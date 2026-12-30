@@ -23,7 +23,7 @@ export function PolicyLink({
   const { t } = useText();
   return (
     <a
-      className="text-link whitespace-nowrap"
+      className="text-text-primary whitespace-nowrap"
       href={LINKS[to]}
       rel="noreferrer"
       target="_blank"

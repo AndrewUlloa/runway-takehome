@@ -5,8 +5,10 @@ import { LANGS, LOCALES, localPath } from "@repo/shared/content/locales";
 import { localized, useText } from "@repo/shared/content/text";
 import { setTheme, THEMES, useTheme } from "@repo/shared/content/theme";
 import { cn } from "@repo/shared/lib/utils";
+import { loadSample } from "@repo/shared/sim/console/load-sample";
 import { startOver } from "@repo/shared/sim/start-over";
 import { SAMPLE_PERSON } from "@repo/shared/sim/store";
+import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
 import {
   DropdownMenu,
@@ -16,7 +18,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@repo/shared/ui/dropdown-menu";
-import { ChevronsUpDown, RotateCcw } from "lucide-react";
+import { ChartColumn, ChevronsUpDown, RotateCcw } from "lucide-react";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useState } from "react";
 
@@ -30,6 +32,7 @@ export const AccountMenu = localized(function AccountMenu({ phone }: Props) {
   const { lang, t, to } = useText();
   const page = useSelectedLayoutSegment();
   const theme = useTheme();
+  const state = useDemo();
   const [panel, setPanel] = useState<HTMLElement | null>(null);
   return (
     <DropdownMenu
@@ -77,7 +80,9 @@ export const AccountMenu = localized(function AccountMenu({ phone }: Props) {
         <DropdownMenuRadioGroup
           label={t("Language")}
           onChange={(next) =>
-            location.assign(localPath(`/console/${page}`, next))
+            location.assign(
+              localPath(page ? `/console/${page}` : ROUTES.console, next),
+            )
           }
           options={LANGS.map((value) => ({
             value,
@@ -87,6 +92,14 @@ export const AccountMenu = localized(function AccountMenu({ phone }: Props) {
           value={lang}
         />
         <DropdownMenuSeparator />
+        {state?.account && !state.sample && (
+          <DropdownMenuItem
+            onClick={() => updateDemo((current) => loadSample(current))}
+          >
+            <ChartColumn aria-hidden size={16} strokeWidth={1.5} />
+            {t("Show sample activity")}
+          </DropdownMenuItem>
+        )}
         <DropdownMenuItem onClick={() => startOver(to(ROUTES.quickstart))}>
           <RotateCcw aria-hidden size={16} strokeWidth={1.5} />
           {t("Start the demo over")}

@@ -1,10 +1,12 @@
 import { useSyncExternalStore } from "react";
+import { refreshSample } from "./console/load-sample";
 import {
   type DemoState,
   emptyState,
   loadState,
   STORAGE_KEY,
   saveState,
+  settle,
 } from "./store";
 
 let state: DemoState | undefined;
@@ -22,7 +24,7 @@ const storage = () => {
 const read = () => {
   if (!state) {
     const store = storage();
-    state = store ? loadState(store) : emptyState();
+    state = refreshSample(store ? loadState(store) : emptyState());
   }
   return state;
 };
@@ -54,7 +56,8 @@ export const useDemo = () =>
 /** Returns false when the browser refuses to save. The change then lasts only
  * until the next page. */
 export function updateDemo(change: (state: DemoState) => DemoState): boolean {
-  state = change(read());
+  const before = read();
+  state = settle(before, change(before));
   const store = storage();
   const saved = store !== null && saveState(store, state);
   notify();

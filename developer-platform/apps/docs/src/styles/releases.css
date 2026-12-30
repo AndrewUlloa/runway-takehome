@@ -1,0 +1,417 @@
+/* The release blog and the changelog. */
+
+.releases {
+  max-width: calc(1064px + 2 * var(--space-gutter));
+  margin-inline: auto;
+  padding: var(--space-page-block) var(--space-gutter);
+}
+
+:is(.releases, .changelog) h1 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--text-page-title);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-page-title--line-height);
+  letter-spacing: var(--tracking-heading);
+}
+
+.releases .summary {
+  margin: var(--space-8) 0 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-heading-5);
+  line-height: var(--text-heading-5--line-height);
+}
+
+/* Tabs and category buttons */
+
+.release-tabs {
+  display: flex;
+  gap: var(--space-24);
+  margin-block-start: var(--space-section-gap);
+  border-block-end: 1px solid var(--color-border-default);
+  font-size: var(--text-primary);
+}
+
+.release-tabs a,
+.article .release-tabs a:not([data-slot="button"]) {
+  position: relative;
+  color: var(--color-text-secondary);
+  line-height: var(--size-touch-target);
+  text-decoration: none;
+}
+
+.release-tabs a[aria-current],
+.article .release-tabs a[aria-current]:not([data-slot="button"]) {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.release-tabs [aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: currentcolor;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-block: var(--space-16) var(--space-32);
+}
+
+.filter {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  min-height: var(--size-control-m);
+  padding-inline: var(--space-12);
+  border: 1px solid var(--color-control-border-accessible);
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--text-secondary);
+  cursor: pointer;
+}
+
+.filter svg {
+  display: none;
+}
+
+.filter[aria-pressed="true"] {
+  border-color: var(--color-text-primary);
+  background: var(--color-bg-selected);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.filter[aria-pressed="true"] svg {
+  display: block;
+}
+
+@media (hover: hover) {
+  .filter:not([aria-pressed="true"]):hover {
+    background: var(--color-bg-hover);
+  }
+
+  .release-tabs a:not([aria-current]):hover,
+  .article .release-tabs a:not([aria-current], [data-slot="button"]):hover {
+    color: var(--color-text-primary);
+  }
+}
+
+@media (width < 1024px), (pointer: coarse) {
+  .filter {
+    min-height: var(--size-touch-target);
+    border-radius: var(--radius-lg);
+  }
+}
+
+/* Cards */
+
+.release-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.release-card {
+  position: relative;
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-3xl);
+  background: var(--color-bg-secondary);
+}
+
+.release-card[hidden] {
+  display: none;
+}
+
+.release-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-xl);
+  object-fit: cover;
+}
+
+.release-card > div {
+  padding: var(--space-12);
+}
+
+.release-card p {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.release-card h2 {
+  margin: var(--space-4) 0;
+  font-size: var(--text-title);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-title--line-height);
+  text-wrap: balance;
+}
+
+.release-card a {
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+/* The whole card is the link. */
+.release-card a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-3xl);
+}
+
+.release-card a:focus-visible {
+  outline: none;
+}
+
+.release-card a:focus-visible::after {
+  outline: 2px solid var(--color-focus-solid);
+  outline-offset: 2px;
+}
+
+@media (hover: hover) {
+  .release-card:hover {
+    border-color: var(--color-border-strong);
+    background: var(--color-bg-elevated);
+  }
+}
+
+.release-meta,
+.release-card .release-meta,
+.article .release-meta {
+  color: var(--color-text-tertiary);
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+}
+
+.empty {
+  padding-block: var(--space-24) var(--space-32);
+}
+
+.empty h2,
+.article .empty h2 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: var(--text-title);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-title--line-height);
+  letter-spacing: normal;
+}
+
+.empty p,
+.article .empty p {
+  margin: var(--space-4) 0 var(--space-16);
+  color: var(--color-text-secondary);
+  font-size: var(--text-primary);
+  line-height: var(--text-primary--line-height);
+}
+
+/* The changelog. Each day keeps its date beside its changes. */
+
+.article .day {
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: var(--space-24);
+  padding-block: var(--space-24);
+  border-block-start: 1px solid var(--color-border-default);
+}
+
+.article .day[hidden] {
+  display: none;
+}
+
+/* The date lines up with the first title, below its category. */
+.article .day h2 {
+  align-self: start;
+  margin: var(--space-20) 0 0;
+  font-size: var(--text-primary);
+  line-height: var(--text-title--line-height);
+  letter-spacing: normal;
+  outline: none;
+}
+
+.day-changes {
+  display: grid;
+  gap: var(--space-24);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.article .day h3 {
+  margin: 0;
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+}
+
+.day li > p:last-child {
+  margin-block-start: var(--space-4);
+  font-size: var(--text-primary);
+  line-height: var(--text-primary--line-height);
+}
+
+.changelog [data-older] {
+  margin-block-start: var(--space-24);
+}
+
+.changelog [data-older][hidden] {
+  display: none;
+}
+
+.changelog .day:nth-last-child(1 of .day:not([hidden])) {
+  border-block-end: 1px solid var(--color-border-default);
+}
+
+@container page (width < 720px) {
+  .article .day {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-16);
+  }
+
+  .article .day h2 {
+    margin: 0;
+  }
+}
+
+/* Posts */
+
+.breadcrumbs li:last-child a {
+  color: var(--color-text-secondary);
+}
+
+.release-post > .callout,
+.release-hero {
+  margin-block-start: var(--space-32);
+}
+
+.release-hero {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-3xl);
+}
+
+.callout[data-tone="success"] {
+  background: var(--color-bg-success-subtle);
+}
+
+.callout[data-tone="success"] > svg {
+  color: var(--color-text-success);
+}
+
+/* Get updates */
+
+.subscribe {
+  margin-block-start: var(--space-section-gap);
+  padding: var(--space-24);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-3xl);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+  font-size: var(--text-primary);
+  line-height: var(--text-primary--line-height);
+}
+
+/* The article's own section is a grid with a gap. */
+.article .subscribe {
+  display: block;
+}
+
+.subscribe h2,
+.article .subscribe h2 {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-primary);
+  font-size: var(--text-heading-5);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-heading-5--line-height);
+  letter-spacing: var(--tracking-heading);
+  outline: none;
+}
+
+.subscribe p {
+  margin: 0;
+}
+
+.subscribe b {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+}
+
+.subscribe-step {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-20);
+  margin-block: var(--space-16);
+}
+
+/* The button sits beside the field, above the hint. */
+.subscribe-form {
+  display: grid;
+  grid-template-columns: minmax(0, 320px) auto;
+  justify-content: start;
+  gap: var(--space-8);
+  width: 100%;
+  color: var(--color-text-primary);
+}
+
+.subscribe-form > [data-slot="button"] {
+  align-self: start;
+  margin-block-start: calc(var(--text-primary--line-height) + var(--space-6));
+}
+
+.subscribe-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.subscribe-demo {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.subscribe-feed {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.subscribe-feed svg {
+  flex: none;
+}
+
+.subscribe-feed a {
+  color: var(--color-text-primary);
+}
+
+@media (width < 768px) {
+  .releases .summary {
+    font-size: var(--text-title);
+    line-height: var(--text-prose--line-height);
+  }
+
+  .subscribe {
+    padding: var(--space-16);
+  }
+
+  .subscribe-form {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-12);
+  }
+
+  .subscribe-form > [data-slot="button"] {
+    margin: 0;
+  }
+}
