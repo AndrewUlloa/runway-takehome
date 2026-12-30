@@ -154,6 +154,7 @@ Buttons and links say Log in and Sign up. Sign-up links to the terms. Accepting 
 - While Log in, Send reset link or Save password is working, the button says so, the fields keep their text and a second press does nothing. If it fails, a notice above the form says what happened and focus moves to it, as in ACC-1.
 - After too many wrong passwords, the form says when to try again and offers a reset. It never says whether the email has an account.
 - "No, change my password" on a login the person doesn't recognize logs out every device. After the new password is saved, the page leads to Review your API keys, because a stranger may have made or copied one.
+- Log in also offers Log in with your company, which leads to ENT-4. Sign up doesn't, because a company sets that up after it has an account.
 - Every signed-out page links to support.
 
 ### ACC-9. Contact support
