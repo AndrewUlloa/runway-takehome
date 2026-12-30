@@ -4,6 +4,7 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { type Page, UPDATED, versionsOf } from "@repo/shared/content/page";
 import { PLATFORM_PAGES } from "@repo/shared/content/platform-pages";
+import { RELEASE_PAGES } from "../releases/pages";
 import { quickstart } from "./quickstart";
 
 const versions = versionsOf(ROUTES.quickstart);
@@ -32,7 +33,11 @@ const QUICKSTARTS = versions.map(({ lang, path }): Page => {
   };
 });
 
-export const PAGES: readonly Page[] = [...QUICKSTARTS, ...PLATFORM_PAGES];
+export const PAGES: readonly Page[] = [
+  ...QUICKSTARTS,
+  ...PLATFORM_PAGES,
+  ...RELEASE_PAGES,
+];
 
 export const findPage = (path: string) => {
   const clean = path.replace(/\/$/, "");

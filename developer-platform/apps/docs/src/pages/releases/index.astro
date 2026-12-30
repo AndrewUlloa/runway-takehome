@@ -1,0 +1,46 @@
+---
+import { Image } from "astro:assets";
+import { keepHyphens } from "@repo/shared/content/format";
+import { ROUTES } from "@repo/shared/content/links";
+import { longDate } from "@repo/shared/content/translate";
+import Browse from "../../components/releases/Browse.astro";
+import Empty from "../../components/releases/Empty.astro";
+import { Subscribe } from "../../components/releases/Subscribe";
+import Docs from "../../layouts/Docs.astro";
+import { artOf } from "../../releases/art";
+import { POSTS, postPath } from "../../releases/posts";
+---
+
+<Docs section="releases">
+  <div class="releases">
+    <h1>Releases</h1>
+    <p class="summary">What is new and what to do about it.</p>
+    <Browse current="Releases" />
+    <ul class="release-cards">
+      {POSTS.map(({ slug, title, summary, date, category }, index) => (
+        <li class="release-card" data-category={category}>
+          <Image
+            src={artOf(slug)}
+            alt=""
+            widths={[360, 720, 1080]}
+            sizes="(width < 640px) 100vw, (width < 1024px) 50vw, 344px"
+            loading={index < 3 ? "eager" : "lazy"}
+          />
+          <div>
+            <p class="release-meta">{category} · <time datetime={date}>{longDate(date, "en")}</time></p>
+            <h2><a href={postPath(slug)}>{keepHyphens(title)}</a></h2>
+            <p>{summary}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+    <Empty noun="posts" used={POSTS.map(({ category }) => category)} />
+    <Subscribe client:load feed={`${ROUTES.releases}/rss.xml`} />
+  </div>
+</Docs>
+
+<script>
+  import { watchFilters } from "../../lib/filters";
+
+  watchFilters();
+</script>

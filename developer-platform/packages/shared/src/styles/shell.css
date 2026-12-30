@@ -54,10 +54,20 @@
 
 .site-nav a {
   position: relative;
-  color: var(--color-text-primary);
-  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
   line-height: var(--size-control-l);
   text-decoration: none;
+}
+
+.site-nav [aria-current] {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (hover: hover) {
+  .site-nav a:hover {
+    color: var(--color-text-primary);
+  }
 }
 
 .site-nav [aria-current]::after {

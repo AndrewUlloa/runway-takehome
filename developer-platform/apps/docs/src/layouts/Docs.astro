@@ -19,24 +19,36 @@ interface Props {
   title?: string;
   description?: string;
   lang?: Lang;
+  /** The part of the site this page is in, which the header marks. Releases
+   * have no side navigation. */
+  section?: "docs" | "models" | "api" | "releases";
 }
 
-const { lang = "en" } = Astro.props;
+const { lang = "en", section = "docs" } = Astro.props;
 const t = translator(lang);
 const words = wordsFor(lang);
 const versions = findPage(Astro.url.pathname)?.versions ?? [];
 
-// The answers are in English only so far.
-const hasAsk = lang === "en";
-const SITE_NAV = ["Models", "API reference", "Releases"];
+const hasSidebar = section !== "releases";
+// The answers are in English only so far, and only about the docs.
+const hasAsk = lang === "en" && hasSidebar;
+/** A part without an address isn't built yet, so it shows as plain text. */
+const SITE_NAV = [
+  { id: "docs", label: "Docs", href: localPath(ROUTES.quickstart, lang) },
+  { id: "models", label: "Models" },
+  { id: "api", label: "API reference" },
+  { id: "releases", label: "Releases", href: ROUTES.releases },
+];
 ---
 
 <Base {...Astro.props}>
-<Shell lang={lang} navLabel={t("Docs")}>
+<Shell lang={lang} navLabel={t("Docs")} plain={!hasSidebar}>
   <Fragment slot="header">
     <nav class="site-nav" aria-label={t("Site")}>
-      <a href={localPath(ROUTES.quickstart, lang)} aria-current="true">{t("Docs")}</a>
-      {SITE_NAV.map((label) => <span>{t(label)}</span>)}
+      {SITE_NAV.map(({ id, label, href }) =>
+        href ? <a href={href} aria-current={id === section ? "true" : undefined}>{t(label)}</a>
+        : <span>{t(label)}</span>
+      )}
     </nav>
     <div class="site-actions">
       <a class={buttonVariants()} data-slot="button" href={localPath(ROUTES.playground, lang)}>
@@ -49,7 +61,7 @@ const SITE_NAV = ["Models", "API reference", "Releases"];
     </div>
   </Fragment>
   {hasAsk && <div class="ask-trigger" slot="header-end"><AskButton client:load /></div>}
-  <Sidebar lang={lang} slot="sidebar" />
+  {hasSidebar && <Sidebar lang={lang} slot="sidebar" />}
   <slot />
   <Sidebar lang={lang} panel slot="menu" />
   <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={localPath(ROUTES.keys, lang)} slot="menu-action">

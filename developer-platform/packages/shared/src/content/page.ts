@@ -20,6 +20,8 @@ export interface Page {
   summary: string;
   updated: string;
   schema: "TechArticle" | "WebPage";
+  /** The part of the site an article is in. The docs, when left out. */
+  section?: { name: string; path: string };
   /** The link image, named in imagery/pages.json, and what its alt text says. */
   art: { file: string; alt: Partial<Record<Lang, string>> & { en: string } };
   markdown: string;
