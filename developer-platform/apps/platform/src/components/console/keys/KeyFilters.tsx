@@ -43,7 +43,7 @@ export function KeyFilters({
     (value) => !RARE.includes(value) || status === value || has(value),
   );
   return (
-    <div className="key-filters">
+    <div className="key-filters" data-team={isTeam(state) || undefined}>
       <fieldset className="filters">
         <legend className="visually-hidden">{t("Filters")}</legend>
         <SearchFilter

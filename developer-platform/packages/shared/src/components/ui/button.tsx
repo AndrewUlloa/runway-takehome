@@ -18,18 +18,19 @@ export function Button({
   size,
   className,
   busy,
-  blocked = busy,
+  blocked,
   onClick,
   children,
   ...props
 }: Props) {
+  const off = blocked || busy;
   return (
     <button
-      aria-disabled={blocked || undefined}
+      aria-disabled={off || undefined}
       className={cn(buttonVariants({ variant, size }), className)}
       data-slot="button"
       onClick={(event) => {
-        if (blocked) event.preventDefault();
+        if (off) event.preventDefault();
         else onClick?.(event);
       }}
       type="button"

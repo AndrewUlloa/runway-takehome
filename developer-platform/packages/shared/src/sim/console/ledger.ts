@@ -472,9 +472,16 @@ const HOURS = [
   2, 1, 1, 1, 1, 2, 3, 5, 8, 10, 11, 11, 9, 10, 11, 11, 10, 9, 7, 6, 5, 4, 3, 2,
 ];
 
+/** The weight of each hour that the last day runs on after midnight. */
+const NIGHT = 5;
+
 function timeIn(day: number, end: number, random: () => number) {
   const hours = Math.max(1, Math.ceil((end - day) / HOUR));
-  const open = HOURS.slice(0, hours);
+  // Past midnight every hour gets a fair share, so a page opened then doesn't
+  // look as if a busy key had stopped.
+  const open = Array.from({ length: hours }, (_, hour) =>
+    hour < 24 ? HOURS[hour] : NIGHT,
+  );
   const all = open.reduce((sum, weight) => sum + weight, 0);
   const hour = land(open, random() * all);
   return Math.min(day + (Math.max(0, hour) + random()) * HOUR, end - SECOND);
@@ -483,7 +490,10 @@ function timeIn(day: number, end: number, random: () => number) {
 /** One key's requests on one day. `ago` counts back from the last day. */
 function requestsOn(key: SampleKey, at: number, ago: number, own: Entry[]) {
   const day = addDays(lastDay(at), -ago);
-  const end = Math.min(addDays(day, 1), lastUpdate(at));
+  // Early in the morning the last day runs on until now, so the hours since
+  // midnight have requests too.
+  const end =
+    ago === 0 ? lastUpdate(at) : Math.min(addDays(day, 1), lastUpdate(at));
   const block = Math.floor(ago / 30);
   const split = blockOf(key, block)[29 - (ago % 30)];
   const made = own.filter(

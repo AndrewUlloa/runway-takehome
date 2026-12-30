@@ -85,7 +85,7 @@ export function KeyTable({
   read,
   spent,
   example,
-  onCopied,
+  onSay,
   onRename,
   onDisable,
 }: {
@@ -96,8 +96,7 @@ export function KeyTable({
   spent: ReadonlyMap<string, number>;
   /** Set when these aren't the visitor's own keys. */
   example?: ListExampleId;
-  /** Null when the browser didn't allow it. */
-  onCopied: (message: string | null) => void;
+  onSay: (message: string) => void;
   /** These are left out for people who can't change keys. */
   onRename?: (key: ApiKey) => void;
   onDisable?: (key: ApiKey) => void;
@@ -184,7 +183,7 @@ export function KeyTable({
               <td data-cell="more">
                 <KeyMenu
                   item={item}
-                  onCopied={onCopied}
+                  onSay={onSay}
                   onDisable={onDisable}
                   onRename={onRename}
                 />

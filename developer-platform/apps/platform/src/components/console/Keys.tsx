@@ -882,7 +882,7 @@ export function KeysPage({
                 <KeyTable
                   example={example?.id}
                   keys={listed}
-                  onCopied={(message) => setSaid(message ?? "")}
+                  onSay={setSaid}
                   onRename={allowed ? rename : undefined}
                   onDisable={
                     allowed

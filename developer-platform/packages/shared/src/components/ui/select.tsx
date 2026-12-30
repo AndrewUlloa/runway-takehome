@@ -3,6 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { Check, ChevronDown } from "lucide-react";
 import { useText } from "../../content/text";
 import { watchFade } from "../../lib/scroll-fade";
+import { cn } from "../../lib/utils";
 import {
   COLLISION_PADDING,
   itemVariants,
@@ -72,8 +73,12 @@ export function SelectTrigger({
 /** Opens next to the trigger, and flips or shifts to stay on screen. */
 export function SelectContent({
   align = "start",
+  wide,
   children,
-}: Pick<Base.Positioner.Props, "align" | "children">) {
+}: Pick<Base.Positioner.Props, "align" | "children"> & {
+  /** Keeps short choices from making a narrow list. */
+  wide?: boolean;
+}) {
   const { textLang } = useText();
   return (
     <Base.Portal>
@@ -85,7 +90,10 @@ export function SelectContent({
         sideOffset={6}
       >
         <Base.Popup
-          className={popup.join(" ")}
+          className={cn(
+            ...popup,
+            wide && "min-w-[max(var(--anchor-width),200px)]",
+          )}
           data-slot="select-content"
           lang={textLang}
         >

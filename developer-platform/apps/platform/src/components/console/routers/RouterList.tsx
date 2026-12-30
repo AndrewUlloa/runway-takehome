@@ -21,6 +21,7 @@ import {
 } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { useOnline } from "../../playground/hooks";
+import { CopyItem } from "../CopyItem";
 import { Message } from "../Message";
 import { Notice } from "../Notice";
 import { openInPlace, setQuery } from "../use-query";
@@ -55,16 +56,6 @@ export function RouterList({
   const add = () => setQuery({ new: "" }, true);
   const linkTo = (id: string) =>
     `${to(ROUTES.routers)}?router=${encodeURIComponent(id)}`;
-
-  const copy = async (id: string) => {
-    setCopied("");
-    try {
-      await navigator.clipboard.writeText(id);
-      setCopied(t("ID copied"));
-    } catch {
-      setCopied(t("Couldn't copy. Select the text instead."));
-    }
-  };
 
   if (routers.length === 0)
     return (
@@ -213,11 +204,10 @@ export function RouterList({
                     >
                       <Ellipsis {...icon} />
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent>
-                      <DropdownMenuItem onClick={() => copy(id)}>
-                        <Copy {...icon} />
+                    <DropdownMenuContent wide>
+                      <CopyItem onSay={setCopied} text={id}>
                         {t("Copy ID")}
-                      </DropdownMenuItem>
+                      </CopyItem>
                       {allowed && (
                         <>
                           <DropdownMenuItem

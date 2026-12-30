@@ -12,13 +12,13 @@ import {
 import {
   Ban,
   ChartColumn,
-  Copy,
   Ellipsis,
   Eye,
   Pencil,
   RefreshCw,
 } from "lucide-react";
 import { useOnline } from "../../playground/hooks";
+import { CopyItem } from "../CopyItem";
 import { setQuery } from "../use-query";
 import { hasExpired } from "./words";
 
@@ -35,13 +35,12 @@ export const canRotate = (item: ApiKey) => {
  * only read. */
 export function KeyMenu({
   item,
-  onCopied,
+  onSay,
   onRename,
   onDisable,
 }: {
   item: ApiKey;
-  /** Null when the browser didn't allow it. */
-  onCopied: (message: string | null) => void;
+  onSay: (message: string) => void;
   /** These are left out for people who can't change keys. */
   onRename?: (key: ApiKey) => void;
   onDisable?: (key: ApiKey) => void;
@@ -49,14 +48,6 @@ export function KeyMenu({
   const { t, to } = useText();
   const online = useOnline();
   const works = item.disabledAt === null;
-  const copyId = async () => {
-    try {
-      await navigator.clipboard.writeText(item.id);
-      onCopied(t("Key ID copied"));
-    } catch {
-      onCopied(null);
-    }
-  };
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
@@ -67,7 +58,7 @@ export function KeyMenu({
       >
         <Ellipsis {...icon} />
       </DropdownMenuTrigger>
-      <DropdownMenuContent>
+      <DropdownMenuContent wide>
         <DropdownMenuItem onClick={() => setQuery({ key: item.id }, true)}>
           <Eye {...icon} />
           {t("See details")}
@@ -82,10 +73,9 @@ export function KeyMenu({
           <ChartColumn {...icon} />
           {t("See usage")}
         </DropdownMenuItem>
-        <DropdownMenuItem onClick={copyId}>
-          <Copy {...icon} />
+        <CopyItem onSay={onSay} text={item.id}>
           {t("Copy key ID")}
-        </DropdownMenuItem>
+        </CopyItem>
         {works && onRename && (
           <DropdownMenuItem disabled={!online} onClick={() => onRename(item)}>
             <Pencil {...icon} />

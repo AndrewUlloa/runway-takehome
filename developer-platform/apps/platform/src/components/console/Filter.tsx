@@ -58,7 +58,7 @@ export function Filter<Value extends string>({
       >
         <SelectValue />
       </SelectTrigger>
-      <SelectContent>
+      <SelectContent wide>
         {options.map((option) => (
           <SelectItem key={option.value} value={option.value}>
             {option.label}

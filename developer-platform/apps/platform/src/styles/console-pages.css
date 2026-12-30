@@ -2375,6 +2375,14 @@ button.project > svg {
   line-height: var(--text-secondary--line-height);
 }
 
+/* A team has one more filter, which leaves no room for the count beside them. */
+@media (768px <= width < 1024px) {
+  .key-filters[data-team] {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 .auth[data-invitation] {
   width: min(100% - 2 * var(--space-gutter), 400px);
 }
