@@ -178,7 +178,10 @@ export function KeyPage({
   const show = (kind: Kind) => {
     const from = document.activeElement;
     opener.current =
-      from instanceof HTMLElement && from.closest("[role=menu]") === null
+      from instanceof HTMLElement &&
+      // Nothing has the focus when the dialog opens on arrival.
+      from !== document.body &&
+      from.closest("[role=menu]") === null
         ? from
         : null;
     setNews(null);
