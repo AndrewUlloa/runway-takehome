@@ -1044,46 +1044,46 @@
     "pt-br": "Novidades. Lançamento. Runway Dev"
   },
   "releases-muse-video-2-clips-and-sound": {
-    "ja": "Muse Video 2をクリップと音声で演出する. リリース. Runway Dev",
-    "ko": "클립과 소리로 Muse Video 2 연출하기. 릴리스. Runway Dev",
-    "fr": "Dirigez Muse Video 2 avec des clips et du son. Nouveauté. Runway Dev",
-    "pt-br": "Dirija o Muse Video 2 com clipes e som. Lançamento. Runway Dev"
+    "ja": "Muse Video 2の参照動画と参照音声. リリース. Runway Dev",
+    "ko": "Muse Video 2의 참조 동영상과 참조 오디오. 릴리스. Runway Dev",
+    "fr": "Vidéos et audio de référence avec Muse Video 2. Nouveauté. Runway Dev",
+    "pt-br": "Vídeos e áudio de referência no Muse Video 2. Lançamento. Runway Dev"
   },
   "releases-seedance-2-6": {
-    "ja": "Seedance 2.6で30秒の4K動画を作れます. リリース. Runway Dev",
-    "ko": "Seedance 2.6으로 30초 4K 동영상을 만드세요. 릴리스. Runway Dev",
-    "fr": "Seedance 2.6 crée des vidéos de 30 secondes en 4K. Nouveauté. Runway Dev",
-    "pt-br": "O Seedance 2.6 cria vídeos de 30 segundos em 4K. Lançamento. Runway Dev"
+    "ja": "Runway DevでSeedance 2.6が使用可能に. リリース. Runway Dev",
+    "ko": "Runway Dev에 Seedance 2.6 추가. 릴리스. Runway Dev",
+    "fr": "Seedance 2.6 sur Runway Dev. Nouveauté. Runway Dev",
+    "pt-br": "Seedance 2.6 no Runway Dev. Lançamento. Runway Dev"
   },
   "releases-kling-4-5": {
-    "ja": "1080pの料金を払う前に、Kling 4.5でドラフトを作る. リリース. Runway Dev",
-    "ko": "1080p 요금을 내기 전에 Kling 4.5로 초안 만들기. 릴리스. Runway Dev",
-    "fr": "Faites un brouillon avec Kling 4.5 avant de payer la 1080p. Nouveauté. Runway Dev",
-    "pt-br": "Faça um rascunho com o Kling 4.5 antes de pagar por 1080p. Lançamento. Runway Dev"
+    "ja": "Runway DevでKling 4.5が使用可能に. リリース. Runway Dev",
+    "ko": "Runway Dev에 Kling 4.5 추가. 릴리스. Runway Dev",
+    "fr": "Kling 4.5 sur Runway Dev. Nouveauté. Runway Dev",
+    "pt-br": "Kling 4.5 no Runway Dev. Lançamento. Runway Dev"
   },
   "releases-nano-banana-3": {
-    "ja": "Runway DevでNano Banana 3が使えるようになりました. リリース. Runway Dev",
-    "ko": "이제 Runway Dev에서 Nano Banana 3을 쓸 수 있습니다. 릴리스. Runway Dev",
-    "fr": "Nano Banana 3 est sur Runway Dev. Nouveauté. Runway Dev",
-    "pt-br": "O Nano Banana 3 está no Runway Dev. Lançamento. Runway Dev"
+    "ja": "Runway DevでNano Banana 3が使用可能に. リリース. Runway Dev",
+    "ko": "Runway Dev에 Nano Banana 3 추가. 릴리스. Runway Dev",
+    "fr": "Nano Banana 3 sur Runway Dev. Nouveauté. Runway Dev",
+    "pt-br": "Nano Banana 3 no Runway Dev. Lançamento. Runway Dev"
   },
   "releases-api-key-last-used": {
-    "ja": "各APIキーが最後に使われた日時を確認する. リリース. Runway Dev",
-    "ko": "각 API 키가 마지막으로 사용된 시점 확인하기. 릴리스. Runway Dev",
-    "fr": "Voyez quand chaque clé API a servi pour la dernière fois. Nouveauté. Runway Dev",
-    "pt-br": "Veja quando cada chave de API foi usada pela última vez. Lançamento. Runway Dev"
+    "ja": "APIキーの最終使用. リリース. Runway Dev",
+    "ko": "API 키의 마지막 사용. 릴리스. Runway Dev",
+    "fr": "Dernière utilisation des clés API. Nouveauté. Runway Dev",
+    "pt-br": "Último uso das chaves de API. Lançamento. Runway Dev"
   },
   "releases-workspace-members": {
-    "ja": "ワークスペースの全員を一覧にする. リリース. Runway Dev",
-    "ko": "워크스페이스의 모든 사람 목록 보기. 릴리스. Runway Dev",
-    "fr": "Listez toutes les personnes de vos espaces de travail. Nouveauté. Runway Dev",
-    "pt-br": "Liste todas as pessoas dos seus workspaces. Lançamento. Runway Dev"
+    "ja": "ワークスペースのメンバー. リリース. Runway Dev",
+    "ko": "워크스페이스 멤버. 릴리스. Runway Dev",
+    "fr": "Membres de l’espace de travail. Nouveauté. Runway Dev",
+    "pt-br": "Membros do workspace. Lançamento. Runway Dev"
   },
   "releases-request-tags": {
-    "ja": "リクエストにタグを付けて追跡する. リリース. Runway Dev",
-    "ko": "요청에 태그를 붙여 추적하기. 릴리스. Runway Dev",
-    "fr": "Étiquetez les requêtes pour les suivre. Nouveauté. Runway Dev",
-    "pt-br": "Use tags para acompanhar requisições. Lançamento. Runway Dev"
+    "ja": "リクエストのタグ. リリース. Runway Dev",
+    "ko": "요청 태그. 릴리스. Runway Dev",
+    "fr": "Étiquettes de requête. Nouveauté. Runway Dev",
+    "pt-br": "Tags de requisição. Lançamento. Runway Dev"
   },
   "changelog": {
     "ja": "変更履歴. リリース. Runway Dev",
