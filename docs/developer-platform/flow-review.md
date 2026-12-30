@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: all 63 flows pass. Emails: 40 of the 41 flows that send one pass, and ENT-1 needs a pilot notice. Designs: 47 flows reviewed, 37 pass and 10 fail.** ACC-1 to ACC-3, ACC-5, ACC-8, ACC-9, PRJ-1 to PRJ-4, KEY-1, KEY-4, USE-1, USE-3, LIM-1, LIM-2, BIL-1, BIL-4, BIL-5, POL-1 to POL-3, INT-1 to INT-3, ENT-2 to ENT-5, DOC-2 to DOC-4, DOC-6, DOC-7 and PLY-2 to PLY-4 pass. ACC-6, USE-2, LIM-3, BIL-2, BIL-3, ENT-1, DOC-1, DOC-5, PLY-1 and PLY-5 fail. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
+**Specs: all 63 flows pass. Emails: 40 of the 41 flows that send one pass, and ENT-1 needs a pilot notice. Designs: 54 flows reviewed, 44 pass and 10 fail.** ACC-1 to ACC-3, ACC-5, ACC-6, ACC-8, ACC-9, PRJ-1 to PRJ-4, KEY-1, KEY-4, USE-1, USE-3, LIM-1, LIM-2, BIL-1, BIL-4, BIL-5, POL-1 to POL-3, INT-1 to INT-3, ENT-2 to ENT-5, DOC-2 to DOC-4, DOC-6 to DOC-8, PLY-1 to PLY-7 and PLY-9 pass. USE-2, LIM-3, BIL-2, BIL-3, ENT-1, DOC-1, DOC-5, PLY-8, PLY-10 and PLY-11 fail. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -143,6 +143,7 @@ How closely I looked: every page type and nearly every state at 390 in one theme
 | DOC-5 | Fail | S22, S23 |
 | DOC-6 | Pass | |
 | DOC-7 | Pass | |
+| DOC-8 | Pass | S26 |
 
 | ID | Level | Where | Finding | Evidence | Suggested fix |
 | --- | --- | --- | --- | --- | --- |
@@ -163,8 +164,11 @@ How closely I looked: every page type and nearly every state at 390 in one theme
 | S23 | Minor | Every R1 header, menu and footer | The language menu appears before its release | DOC-5 is R3 | Delivery decided: the drawings keep the menu, and the R1 build leaves it out. Closes when the docs handoff document says so |
 | S24 | Major | PR 31: Projects and environments, Projects and roles, Usage tiers, Pricing, `402` | The docs and the console disagree on who owns credits, limits and roles | The docs say a project has its own credits, limits and tier, and "Nothing is shared between projects". They tell people to give staging its own small balance. In the console, balance, tier and limits belong to the organization, and a project only gets a cap. The docs let Billing admins invite people and list three roles. The console allows only owners and admins, and has a Viewer. The docs describe Runway today, and the console is our proposal | Pick one for the whole concept. I recommend the console's model, marked Proposed, with one line on how Runway works today |
 | S25 | Minor | PR 31 | Small points | Autobilling doesn't mention a monthly cap or how to turn it off, which legal asks for. In the Markdown copy of Choose a model, a callout reads "Would you rather not choose?." | Add both to Autobilling. Don't add a period after a question mark |
+| S26 | Minor | DOC-8, PR 34 | Sample searches don't add up, and access isn't said | "webhook retry" was searched 30 times in all, but 110 times after the quickstart alone. "batch discount" is 138 in all. The view is for the docs team, and nothing says who can open it on a real site | Keep each page's count below the total. Say in the notes that a real site needs a login here |
 
 Facts that match Runway's docs or the official SDK 4.32.0: `gen4.5` price, length, ratios and input limits, output format surcharges, the Product Ad price, versions and limits, Muse Video 2 references, Gen-4 Aleph's retirement on 30 July, and the exit code. Runway's inputs page also lists `672:1584` for `gen4.5` image to video. The SDK doesn't, so I left the screens' six ratios alone.
+
+**Analytics, December 30, 2026: DOC-8 passes.** I built PR 34 at `2237e78` and opened the overview, one page, links, searches, and an unknown page at 390 in dark. There were no page errors, and nothing was sent to another site. The words on the nine release and changelog pages are the same as in PR 27.
 
 ### Console, first release
 
@@ -186,10 +190,10 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 | PRJ-3 (R2) | Pass | T47 fixed |
 | PRJ-4 (R2) | Pass | T52 to T54 fixed |
 | INT-1 (R2) | Pass | T59 fixed |
-| INT-2 (R2) | Pass | T72 |
-| INT-3 (R2) | Pass | T70 |
+| INT-2 (R2) | Pass | T72 fixed |
+| INT-3 (R2) | Pass | T70 fixed |
 | POL-2 (R2) | Pass | T71 |
-| POL-3 (R2) | Pass | T72 |
+| POL-3 (R2) | Pass | T72 fixed |
 | BIL-2 (R2) | Fail | T65, T69 |
 | BIL-3 (R2) | Fail | T66, T69 |
 | BIL-5 (R2) | Pass | T69 |
@@ -197,9 +201,9 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 | LIM-2 (R2) | Pass | |
 | LIM-3 (R2) | Fail | T67, T69 |
 | USE-2 (R2) | Fail | T68, T69 |
-| ACC-5 (R3), with Members | Pass | T73 fixed. T75 |
-| ACC-6 (R3) | Fail | T74, T75 |
-| ACC-8 (R3) | Pass | T75 |
+| ACC-5 (R3), with Members | Pass | T73, T75 fixed |
+| ACC-6 (R3) | Pass | T74 fixed |
+| ACC-8 (R3) | Pass | T75 fixed |
 | ACC-3 (R3) | Pass | T63 fixed |
 | ENT-1 (R4) | Fail | T61. T62 fixed |
 | ENT-2 (R4) | Pass | T60 open. T55 to T57 fixed |
@@ -301,16 +305,18 @@ T1 to T5, T7 to T9 and T11 are fixed. T10 is fixed in the console spec at `d9191
 | T67 | Major | LIM-3 | People are sent to a form that can't take their request | "Ask for more" on `BIL-3-03` and `LIM-1-10` is about the buying limit. The form asks only for a model and requests a day | Let the form ask for a buying limit and tasks at once too |
 | T68 | Major | USE-2 | The rule for small numbers isn't followed | `USE-2-12` says a chart needs 20 requests. `USE-2-06` charts 6, and By key gives a time from 1 | Below 20, show the single results everywhere |
 | T69 | Minor | BIL-2, BIL-3, BIL-5, LIM-1, LIM-3, USE-2, USE-3 | Small points | The card in `BIL-3-02` expired in 11/26 but paid on December 8 and 18. `BIL-3-05` drops the failed tries. `BIL-5-05` returns 60 credits and the balance doesn't change. LIM-3 asks for 3,000 a day where Tier 4 gives at least 5,000. "Slowest" has two meanings. Not drawn: autobilling with under $10 left, a second failed try, a key at 80% of its cap, a request that isn't sent, View request, View case, and turning on the slow alert. "Cancelled" and "canceled" are both used | Fix the samples, draw or describe the missing states, and pick one spelling |
-| T70 | Minor | INT-3 | Small points | `INT-3-17` says "All 3 are still waiting. Some may have started since then". `INT-3-09` lists Gen-4 Turbo, which Storyboard app doesn't use. Signed-out pages link to Status, but the page is drawn only inside the console | One sentence that agrees with itself, a model the project uses, and a signed-out version |
-| T71 | Minor | POL-2 | The timeline doesn't hold together | The warning covers January 12 to 15 and the model was turned off on January 15 at 6:30 AM, but the key was disabled at 9:12 AM under a warning. `POL-2-08` leaves out the key and tag that email POL-2c gives | Put the steps in order, and add the key and tag |
-| T72 | Minor | INT-2, POL-3 | Small points | `INT-2-08` asks for another shape and has no way to change it. `POL-3-10` says "Policy" twice. `R4-POL-3-01` shows a prepaid balance, which Enterprise doesn't have. The severe Enterprise suspension in email POL-3m and the severe appeal form aren't drawn | Fix the three, and draw or describe the last two |
+| T70 | Minor | INT-3 | Small points | `INT-3-17` says "All 3 are still waiting. Some may have started since then". `INT-3-09` lists Gen-4 Turbo, which Storyboard app doesn't use. Signed-out pages link to Status, but the page is drawn only inside the console | One sentence that agrees with itself, a model the project uses, and a signed-out version **Fixed December 30** |
+| T71 | Minor | POL-2 | The timeline doesn't hold together | The warning covers January 12 to 15 and the model was turned off on January 15 at 6:30 AM, but the key was disabled at 9:12 AM under a warning. `POL-2-08` leaves out the key and tag that email POL-2c gives | Put the steps in order, and add the key and tag **Fixed December 30** on the screens. The README doesn't yet say that `POL-2-07` and `POL-2-08` are two different endings |
+| T72 | Minor | INT-2, POL-3 | Small points | `INT-2-08` asks for another shape and has no way to change it. `POL-3-10` says "Policy" twice. `R4-POL-3-01` shows a prepaid balance, which Enterprise doesn't have. The severe Enterprise suspension in email POL-3m and the severe appeal form aren't drawn | Fix the three, and draw or describe the last two **Fixed December 30** |
 | T73 | Major | ACC-5, `R3-Members` | The Members page is drawn twice, and the two disagree | `ACC-5-13` has 5 people and no Admin, a button called Invite someone, no menu for the owner, and invitations below. `R3-Members-01` has 6 people with Dana Wells as Admin, a button called Invite people, a menu for the owner, projects in each row, and no invitations. `ACC-6-07` repeats "5, and none of the others is an Admin". Leave Northlight is also drawn in both | Keep one page, and match ACC-5, ACC-6 and ACC-8 to its people. **Fixed December 30:** the three flows now use the six people and wording in `R3-Members` |
-| T74 | Major | ACC-6 | Someone working alone can't close their account | Close is in Organization settings, which appears only when a second person joins. `ACC-5-01`, the settings one person sees, has no Close. I found no other place for it in the plans | Add Close to the settings one person sees, with the same steps |
-| T75 | Minor | ACC-5, ACC-6, ACC-8 | Small points | `ACC-5-09` says Jonas was invited on December 22, but he joined on December 2. `R3-Members-01` leaves out the invitations that `ACC-5-13` shows on the same page. What members see while the organization is closed isn't drawn. `ACC-8-19` says "$50.00 before tax" and the button says "Pay $50.00". `ACC-8-08` doesn't show what follows Tell me too. Samples in emails ACC-6b and ACC-6c have 3 keys, and the screens have 11 | Fix the samples, show the total with tax, and draw or describe the two states |
+| T74 | Major | ACC-6 | Someone working alone can't close their account | Close is in Organization settings, which appears only when a second person joins. `ACC-5-01`, the settings one person sees, has no Close. I found no other place for it in the plans | Add Close to the settings one person sees, with the same steps **Fixed December 30** |
+| T75 | Minor | ACC-5, ACC-6, ACC-8 | Small points | `ACC-5-09` says Jonas was invited on December 22, but he joined on December 2. `R3-Members-01` leaves out the invitations that `ACC-5-13` shows on the same page. What members see while the organization is closed isn't drawn. `ACC-8-19` says "$50.00 before tax" and the button says "Pay $50.00". `ACC-8-08` doesn't show what follows Tell me too. Samples in emails ACC-6b and ACC-6c have 3 keys, and the screens have 11 | Fix the samples, show the total with tax, and draw or describe the two states **Fixed December 30** on the screens. The two emails are still to change |
 
 **Round 8, December 30, 2026: 14 flows are new, 9 pass and 5 fail.** BIL-5, LIM-1, LIM-2, INT-2, INT-3, POL-2, POL-3, ACC-5 and ACC-8 pass. BIL-2, BIL-3, LIM-3, USE-2 and ACC-6 fail with one major finding each. I read their dark states at 390, except `INT-2-13` and `INT-2-14`, and two billing states at 1440. I didn't open light, or the other sizes. ACC-5, ACC-6 and ACC-8 changed during the review, so I read their changed team screens again, but not every state. Three choices in ACC-6 and ACC-8 are sound: old keys stay off after reopening, Approvals has two views, and an organization with a contract goes to its account manager. The credits by type add up to 12,480.
 
 **Docs build, December 30, 2026: DOC-1 still fails, on S24.** I built PR 31 at `fd6ddd9`, which makes 59 pages. Every link between docs pages works. Links to the playground, sign-up, billing and keys lead to the demo app, so I couldn't follow them here. I read about 20 pages as text, and looked at the home page, its menu and Autobilling at 390 in dark. Prices on the Pricing page weren't checked against Runway again.
+
+**Round 9, December 30, 2026: ACC-6 now passes.** T74 is fixed: someone working alone can close their account from Project settings. T70, T72 and T73 are fixed, and T71 and T75 are fixed on the screens. I read the changed states in dark at 390.
 
 To confirm: the support form shows `INTERNAL.BAD_OUTPUT.CODE01`. My reading tool reports the common code as `INTERNAL.BAD_OUTPUT.01`. Check it on the task failures page.
 
@@ -342,10 +348,16 @@ Correct: terms appear once, before the first key or purchase, with an unticked b
 
 | Flow | Design | Open findings |
 | --- | --- | --- |
-| PLY-1 | Fail | P14 |
+| PLY-1 | Pass | P14 fixed |
 | PLY-2, PLY-4 | Pass | |
-| PLY-3 | Pass | P16 |
-| PLY-5 | Fail | P15 |
+| PLY-3, with History | Pass | P16 fixed |
+| PLY-5 | Pass | P15 fixed. P21 |
+| PLY-6 | Pass | P21 |
+| PLY-7 | Pass | P21 |
+| PLY-8 | Fail | P18 |
+| PLY-9 | Pass | P21 |
+| PLY-10 | Fail | P19 |
+| PLY-11 | Fail | P20 |
 
 P1 to P5 and P7 to P13 are fixed. P6 is withdrawn, because Andrew removed the concept label. The new prices in the model menu match Runway's [pricing page](https://docs.dev.runwayml.com/guides/pricing/) for 720p: 15.7 credits a second for Kling 4.0 and 32 for Seedance 2.6. The credit sums still work. I read the state boards for sign-up, terms, ID check, runs, keys and credits, and the 390 screens for PLY-1 to PLY-5 in the one theme most are exported in. I compared seven screens at 1440 and one at 768 as thumbnails. PLY-6 onward and the sharing, gift, import and appeal boards aren't reviewed yet.
 
@@ -368,12 +380,18 @@ Correct: the header shows only the balance the API can spend (R28), the command 
 | P11 | Minor | PLY-4 | The key dialog leaves out expiry, and one word differs | KEY-1 includes expiry, with none by default. "Turn this one off" is "Disable" in the console | Say "No expiry. You can change this in the console", and use "disable" |
 | P12 | Minor | PLY-4 | Code copied has no confirmation | It is a listed state and no file shows it | Draw it |
 | P13 | Minor | PLY-1 | Single sign-on leads nowhere until R4 | The button is on an R1 dialog. Same as T9 | Same decision as T9 |
-| P14 | Blocker | PLY-1 | The playground signs people up in a different way | The playground emails a link that works for 15 minutes, in `check-email-*` and `states-sign-up`. The console and email ACC-1a use an 8-digit code that works for 10 minutes, and no email has the link. The playground also offers no password or Apple, while the console's log in asks for a password | Use the console's ACC-1 steps in the dialog: the same three methods, then the 8-digit code. Replace "link expired" with "code expired" |
-| P15 | Major | PLY-5 | The limit states are wrong or missing | `states-credits` says Northlight can spend $100 a month until January 1, and an admin can raise it. $100 is Runway's Tier 1 limit, which counts 30 days (T4) and isn't raised by an admin. The plan gives a monthly cap to projects and keys, not the organization. The spec also lists a daily limit reached, which isn't drawn | Show the date when earlier purchases leave the 30-day window, with how to reach the next tier. Draw the daily limit |
-| P16 | Minor | PLY-3 | Support has a second kind of number | `states-run-failed` shows "Reference S-55310". The console and emails say "Case 20418" | "Case" and a five-digit number |
-| P17 | Minor | All | First release screens lead to later releases | Compare is R2 (PLY-10). Shared, Share, gift credits and Bring in from Runway are R3, and so are the language menu and Northlight team | Decided by delivery: the R1 build hides these, except the language menu, which stays because the demo has translated pages. Closes when the playground handoff lists each hidden item with its release, and the start and run complete screens are drawn without them at all three sizes |
+| P14 | Blocker | PLY-1 | The playground signs people up in a different way | The playground emails a link that works for 15 minutes, in `check-email-*` and `states-sign-up`. The console and email ACC-1a use an 8-digit code that works for 10 minutes, and no email has the link. The playground also offers no password or Apple, while the console's log in asks for a password | Use the console's ACC-1 steps in the dialog: the same three methods, then the 8-digit code. Replace "link expired" with "code expired" **Fixed December 30** |
+| P15 | Major | PLY-5 | The limit states are wrong or missing | `states-credits` says Northlight can spend $100 a month until January 1, and an admin can raise it. $100 is Runway's Tier 1 limit, which counts 30 days (T4) and isn't raised by an admin. The plan gives a monthly cap to projects and keys, not the organization. The spec also lists a daily limit reached, which isn't drawn | Show the date when earlier purchases leave the 30-day window, with how to reach the next tier. Draw the daily limit **Fixed December 30** |
+| P16 | Minor | PLY-3 | Support has a second kind of number | `states-run-failed` shows "Reference S-55310". The console and emails say "Case 20418" | "Case" and a five-digit number **Fixed December 30** |
+| P17 | Minor | All | First release screens lead to later releases | Compare is R2 (PLY-10). Shared, Share, gift credits and Bring in from Runway are R3, and so are the language menu and Northlight team | Decided by delivery: the R1 build hides these, except the language menu, which stays because the demo has translated pages. Closes when the playground handoff lists each hidden item with its release, and the start and run complete screens are drawn without them at all three sizes **Fixed December 30** |
+| P18 | Major | PLY-8 | Required gift states aren't drawn | The flow map requires a refund after gifting, and a gift that can still be claimed after the sender's organization closes. Neither is in `states-gifts`. Also missing: the result for a new customer who claims, the monthly reward cap, and gifts turned off by an admin | Draw the first three. Draw or describe the last two |
+| P19 | Major | PLY-10 | Only the finished comparison is drawn | The flow starts with choosing models and seeing the total. The flow map also requires models with different inputs, and not enough credits for all. The spec adds mixed progress | Draw choosing, running, different inputs, and not enough credits |
+| P20 | Major | PLY-11 | One shared link can't be managed on any screen | The flow is open, change what is visible, or stop sharing one or all. Only Turn all off is drawn. The menu on a row and changing what a link shows aren't. The flow map also requires a link shared by a former member | Draw the row menu, changing what it shows, turning one off, and the former member's row |
+| P21 | Minor | PLY-5, PLY-6, PLY-7, PLY-9 | Small points | Daily credits reset at 00:00 UTC, which is 7:00 PM in the Eastern Time the console and emails use. The board says 4:00 PM. Reports and appeals use R-48213, A-20931 and C-1186, where emails say Case and five digits. A request for credits names only Maya, but Dana Wells and Mei Tanaka can buy too. "Usually within 2 days" for reviews has no source. "Aquarium, take 2" is listed as Aleph 2.0, then said to use a model the API doesn't have. Importing without permission, and the finished import, aren't drawn | Match the console and emails, drop the promise, and draw or describe the two import states |
 
 The member and admin-request states are in R3, so they don't count against R1. Still to come: the light set, running at 768 and 390, and the state sheets at 768 and 390.
+
+**Playground, December 30, 2026: PLY-1 and PLY-5 now pass, and so do PLY-6, PLY-7 and PLY-9. PLY-8, PLY-10 and PLY-11 fail.** Checked against the spec at `6768b99`. I read the state boards for sign-up, credits, failed runs, runs, keys, import, sharing, gifts, reports and appeals, and the main screens at 390, with some at 1440. I didn't open 768, or compare both themes. History has no flow of its own, so I check it with PLY-3.
 
 ### Emails
 
