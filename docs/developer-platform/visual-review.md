@@ -249,11 +249,16 @@ The new Compare states pass: ready, adding Aleph 2.0, choosing a video, running,
 2. At 390, the footer has only the cancel button. It is drawn with "1 of 3 finished" beside it.
 3. The gift's sender is still Sam Rivera. It is Nina Rivera in the drawings and the link images.
 
-**Commit 4534ff5 (PR 56).** Those three points are fixed. The Share menu, share and gift dialogs, Gifts, Shared, the shared comparison and the dialogs that change a link pass in dark at 390, 768 and 1440, and most in light at 390 and 1440. The shared comparison has no play or sound controls on purpose, because results are stills. Not seen: a claimed or returned gift, a failed save, Turn all off, and a comparison with a model that didn't finish. Three small points are open:
+**Commit 4534ff5 (PR 56).** Those three points are fixed. The Share menu, share and gift dialogs, Gifts, Shared, the shared comparison and the dialogs that change a link pass in dark at 390, 768 and 1440, and most in light at 390 and 1440. The shared comparison has no play or sound controls on purpose, because results are stills. Not seen: a claimed or returned gift, a failed save, Turn all off, and a comparison with a model that didn't finish. Three small points were found:
 
 1. The row menus in Gifts and Shared have no icons, and the drawings do.
 2. The gift box in each Gifts row is 96 × 54 px. It is drawn as a 54 px square.
 3. At 768, the shared comparison centers its pictures above the title. They are drawn at the top.
+
+**Commit dc1b9ed (PR 64).** Those three points are fixed. The share dialog's creating, failed, ready, copy failed and one-result states pass, and so do claimed and returned gifts, Turn all off, and a comparison with a model that didn't finish. The share dialogs and row menus were viewed at 390, 768 and 1440 in both themes. Claimed gifts, Turn all off and the unfinished model were viewed in dark at 390 and 1440. Two points are open:
+
+1. On phones, the line under the choices in the share dialog scrolls with the form. With three models at 390 × 844, the footer cuts the reason or the error in half. At 320 × 568, the error after a failed try is out of view. The drawings keep that line in the fixed footer, above the buttons.
+2. In the Gifts, Shared and History row menus, the text of the Copy items starts 2 px left of the others, because the gap after the icon is 6 px and not 8 px.
 
 Ask AI passes at commit d46006c (PR 23). It was first checked at 390 to 1920 in both themes. Two findings are fixed: long code lines now fade at the edge, and links in answers match the page. The no answer, error, stopped, long conversation and wide panel states pass too.
 
