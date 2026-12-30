@@ -1,6 +1,7 @@
 import { cva } from "class-variance-authority";
 import { CircleAlert } from "lucide-react";
 import type { ComponentProps, ReactNode } from "react";
+import { cn } from "../../lib/utils";
 
 // iOS zooms the page when a focused field is smaller than 16 px.
 const inputVariants = cva(
@@ -85,18 +86,44 @@ export function Input({
   label,
   hint,
   error,
+  suffix,
+  mono,
   ...props
-}: FieldProps & Omit<ComponentProps<"input">, "id" | "className">) {
+}: FieldProps & {
+  /** A unit inside the end of the field. Say it in the label or hint too. */
+  suffix?: string;
+  /** For IDs and code. */
+  mono?: boolean;
+} & Omit<ComponentProps<"input">, "id" | "className">) {
+  const input = (
+    <input
+      aria-describedby={error || hint ? `${id}-hint` : undefined}
+      aria-invalid={error ? true : undefined}
+      autoComplete="off"
+      className={cn(
+        inputVariants({ invalid: Boolean(error) }),
+        suffix && "pe-17",
+        mono && "font-mono",
+      )}
+      id={id}
+      {...props}
+    />
+  );
   return (
     <Field error={error} hint={hint} id={id} label={label}>
-      <input
-        aria-describedby={error || hint ? `${id}-hint` : undefined}
-        aria-invalid={error ? true : undefined}
-        autoComplete="off"
-        className={inputVariants({ invalid: Boolean(error) })}
-        id={id}
-        {...props}
-      />
+      {suffix ? (
+        <div className="relative">
+          {input}
+          <span
+            aria-hidden
+            className="pointer-events-none absolute inset-y-0 end-3 flex items-center text-secondary text-text-secondary"
+          >
+            {suffix}
+          </span>
+        </div>
+      ) : (
+        input
+      )}
     </Field>
   );
 }

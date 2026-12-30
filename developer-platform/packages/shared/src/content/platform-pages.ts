@@ -167,7 +167,6 @@ ${linked("Next: [make the same call from code].", ROUTES.quickstart)}
     description: "A project's setup steps, credits and request health.",
     art: CONSOLE_ART,
     related: [ROUTES.keys, ROUTES.usage, ROUTES.requests],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("A new project lists the steps before its first API request: create a project, create an API key, add credits, then send a request.")}
 
@@ -192,7 +191,6 @@ ${linked("See [usage] and [requests].", ROUTES.usage, ROUTES.requests)}
     description: "See which keys, models and tags used your credits.",
     art: CONSOLE_ART,
     related: [ROUTES.requests, ROUTES.credits, ROUTES.keys],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("Credits update hourly. Refunded tasks are left out. One credit costs $0.01.")}
 
@@ -215,7 +213,6 @@ ${linked("To see single calls, open [requests].", ROUTES.requests)}
     description: "Find a request, and see why it failed and what it cost.",
     art: CONSOLE_ART,
     related: [ROUTES.usage, ROUTES.playground],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("New requests appear as they arrive. Search by request ID, or filter by status, key or model.")}
 
@@ -236,13 +233,46 @@ ${linked("See [usage] for totals.", ROUTES.usage)}
 `,
   }),
   ...page({
+    path: ROUTES.routers,
+    title: "Model Routers",
+    summary:
+      "Set rules once, and let a router pick the model for each request.",
+    description: "A sample project's Model Routers and their rules.",
+    art: CONSOLE_ART,
+    related: [ROUTES.models, ROUTES.requests, ROUTES.settings],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("A router picks the model for each request, using rules you set.")} ${t("Send its ID as configId.")} ${t("You don't name a model.")}
+
+## ${t("Rules")}
+
+- **${t("Allowed models")}.** ${t("All models, only the ones you choose, or all except the ones you choose.")}
+- **${t("Prefer")}.** ${t("Lower cost, speed or quality.")}
+- **${t("Most credits for one result")}.** ${t("Models that would cost more than this are skipped.")}
+- **${t("Try the next model when one is busy")}.** ${t("Otherwise requests wait their turn when you reach the most you can run at once.")}
+
+${t("Changes apply to new requests only.")}
+
+## ${t("Test it")}
+
+${t("Shows which model your saved rules would pick.")} ${t("Nothing is made and it's free.")}
+
+## ${t("Delete router")}
+
+${t("Requests that send its ID fail right away.")} ${t("This can't be undone.")}
+
+${t("Everything here is simulated. The order for speed and quality is made up.")}
+
+${linked("See what your requests did in [Requests].", ROUTES.requests)}
+`,
+  }),
+  ...page({
     path: ROUTES.settings,
     title: "Project settings",
     summary: "Set a monthly cap, manage environments, rename or archive.",
     description: "A sample project's cap, environments and name.",
     art: CONSOLE_ART,
     related: [ROUTES.keys, ROUTES.usage, ROUTES.credits],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("Each project has its own settings. Credits are shared.")}
 
@@ -270,7 +300,6 @@ ${linked("Create a key in [API keys].", ROUTES.keys)}
     description: "Log in to the sample account for this demo.",
     art: CONSOLE_ART,
     related: [ROUTES.resetPassword, ROUTES.signUp, ROUTES.support],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("Log in the same way you signed up: with Google, Apple, or an email address and password.")}
 
@@ -288,7 +317,6 @@ ${linked("Forgot your password? [Reset it]. New here? [Create your account].", R
     description: "Go through a sample password reset. No email is sent.",
     art: CONSOLE_ART,
     related: [ROUTES.logIn, ROUTES.support],
-    langs: ["en"],
     body: (t, linked) => `
 1. ${t("Enter your email address. If it has an account, you get a link.")}
 2. ${t("Open the link. It works once, for 1 hour.")}
@@ -308,7 +336,6 @@ ${linked("If the email doesn't arrive, [contact support].", ROUTES.support)}
     description: "A sample support form for people who can't log in.",
     art: CONSOLE_ART,
     related: [ROUTES.logIn, ROUTES.resetPassword],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("Choose a topic. You don't need to log in.")}
 
@@ -325,7 +352,6 @@ ${linked("With an account, use [Help] in the console, which can add the details 
     description: "Write to support, or look up an error.",
     art: CONSOLE_ART,
     related: [ROUTES.requests, ROUTES.support],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("Choose a topic and say what happened.")}
 

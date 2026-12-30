@@ -26,6 +26,7 @@ export function Notice({
   action,
   className,
   ref,
+  quiet,
 }: {
   tone: Tone;
   title: string;
@@ -34,6 +35,8 @@ export function Notice({
   className?: string;
   /** For a message that takes focus, which reads it out. */
   ref?: Ref<HTMLElement>;
+  /** For a message that comes with its page, and is read as part of it. */
+  quiet?: boolean;
 }) {
   const Icon = ICONS[tone];
   return (
@@ -48,7 +51,9 @@ export function Notice({
       <div>
         <p
           className="font-medium"
-          role={ref ? undefined : tone === "danger" ? "alert" : "status"}
+          role={
+            ref || quiet ? undefined : tone === "danger" ? "alert" : "status"
+          }
         >
           {title}
         </p>

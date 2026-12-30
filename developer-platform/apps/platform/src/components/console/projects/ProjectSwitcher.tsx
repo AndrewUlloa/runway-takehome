@@ -153,6 +153,7 @@ export const ProjectSwitcher = localized(function ProjectSwitcher() {
         }
         description={`${t("Each project has its own keys, usage and settings.")} ${t("Credits are shared.")}`}
         keepOpenOutside={busy}
+        offline={!online}
         onClose={close}
         open={open}
         returnTo={() =>

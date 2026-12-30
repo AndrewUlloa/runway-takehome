@@ -29,12 +29,14 @@ export const day = (time: number, lang: Lang = "en", long = false) =>
     long ? { dateStyle: "long" } : SHORT_DATE,
   );
 
-/** A day in the next year, such as January 28. */
-export const monthDay = (time: number, lang: Lang = "en") =>
-  new Date(time).toLocaleDateString(LOCALES[lang].number, {
+/** A day in the next year, such as January 28. French writes the 1st as 1er. */
+export const monthDay = (time: number, lang: Lang = "en") => {
+  const text = new Date(time).toLocaleDateString(LOCALES[lang].number, {
     month: "long",
     day: "numeric",
   });
+  return lang === "fr" ? text.replace(/^1 /, "1er ") : text;
+};
 
 export const month = (time: number, lang: Lang = "en") =>
   new Date(time).toLocaleDateString(LOCALES[lang].number, { month: "long" });

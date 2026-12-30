@@ -9,6 +9,7 @@ import {
   KeyRound,
   List,
   Settings,
+  Waypoints,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { NavLink } from "./NavLink";
@@ -22,6 +23,7 @@ const GROUPS = [
       { label: "API keys", Icon: KeyRound, href: ROUTES.keys },
       { label: "Usage", Icon: ChartColumn, href: ROUTES.usage },
       { label: "Requests", Icon: List, href: ROUTES.requests },
+      { label: "Model Routers", Icon: Waypoints, href: ROUTES.routers },
       { label: "Project settings", Icon: Settings, href: ROUTES.settings },
     ],
   },
