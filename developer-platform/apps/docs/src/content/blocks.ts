@@ -434,20 +434,20 @@ export function markdownBody({ tokens, lang }: ContentPage) {
           .join("\n");
       if (name === "models")
         return [
-          "| Model | Makes | What it does | Price |",
+          `| ${[t("Model"), t("Makes"), t("What it does"), t("Price")].join(" | ")} |`,
           "| --- | --- | --- | --- |",
           ...models(lang).map(
             ({ id, path, name, makes, text, price }) =>
-              `| ${link(name, resolve(path, lang) ?? path)} \`${id}\` | ${MAKES[makes]} | ${text} | ${price} |`,
+              `| ${link(name, resolve(path, lang) ?? path)} \`${id}\` | ${t(MAKES[makes])} | ${text} | ${price} |`,
           ),
         ].join("\n");
       if (name === "restricted")
         return [
-          "| Model | Makes | What it does |",
+          `| ${[t("Model"), t("Makes"), t("What it does")].join(" | ")} |`,
           "| --- | --- | --- |",
           ...RESTRICTED.map(
             (row) =>
-              `| ${row.name} \`${row.id}\` | ${row.makes} | [What it does]${row.off ? " (turned off by your admin)" : ""} |`,
+              `| ${t(row.name)} \`${row.id}\` | ${t(row.makes)} | [${t("What it does")}]${row.off ? ` (${t("Turned off by your admin")})` : ""} |`,
           ),
         ].join("\n");
       if (name) return "";

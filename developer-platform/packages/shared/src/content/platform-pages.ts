@@ -223,7 +223,6 @@ ${linked("To see single calls, open [requests].", ROUTES.requests)}
   }),
   ...page({
     path: ROUTES.performance,
-    langs: ["en"],
     title: "Performance",
     summary:
       "How long each model's requests take, how long they wait, and how many run at once.",
@@ -392,7 +391,6 @@ ${linked("For credits you buy ahead, see [Billing].", ROUTES.credits)}
   }),
   ...page({
     path: ROUTES.limits,
-    langs: ["en"],
     title: "Limits",
     summary:
       "What the account can use at once, in a day and in a month, and the caps you set.",
@@ -425,7 +423,6 @@ ${linked("To move to a higher tier, add credits in [Billing].", ROUTES.credits)}
     description: "See a sample status page and a sample incident.",
     art: CONSOLE_ART,
     related: [ROUTES.help, ROUTES.requests, ROUTES.support],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("See if a model, uploads, the console or billing has a problem.")} ${t("Each incident lists its updates, newest first, and says if you need to change anything.")}
 
@@ -448,7 +445,6 @@ ${linked("If your own requests fail, look in [requests].", ROUTES.requests)}
     description: "See a sample notice for a model that retires.",
     art: CONSOLE_ART,
     related: [ROUTES.help, ROUTES.routers, ROUTES.keys],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("A model can retire. After its last day, requests to it fail.")} ${t("This page lists the keys and routers that still use it.")}
 
@@ -471,7 +467,6 @@ ${t("This page is a proposal. Its models, prices and numbers are made up, and tr
     description: "Try a proposal for webhooks in the console.",
     art: CONSOLE_ART,
     related: ["/guides/webhooks", ROUTES.requests, ROUTES.keys],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("The Runway API doesn't send webhooks yet. This page shows how they could work in the console.")}
 
@@ -494,7 +489,6 @@ ${t("Everything here is simulated. The address is a fixed example, the secret si
     description: "See how a policy decision and an appeal could work.",
     art: CONSOLE_ART,
     related: [ROUTES.requests, ROUTES.keys, ROUTES.help],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("This page shows decisions about your account: a notice, a warning, a model that is turned off, or a suspension.")} ${t("Each one says what happened, what to do next, and whether you can appeal.")}
 
@@ -515,7 +509,6 @@ ${t("This page is a proposal. Its decisions are made up, and the appeal is a fix
     description: "A sample organization's people and projects.",
     art: CONSOLE_ART,
     related: [ROUTES.members, ROUTES.keys, ROUTES.usage],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("This page appears once a second person joins.")} ${t("It lists your projects, with their keys and credits for the last 30 days.")}
 
@@ -534,7 +527,6 @@ ${linked("Choose roles in [Members].", ROUTES.members)}
     description: "Try asking for credits or a role in a sample organization.",
     art: CONSOLE_ART,
     related: [ROUTES.members, ROUTES.credits, ROUTES.organization],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("A Developer or Viewer can ask for credits or for another role. A request ends after 7 days without an answer.")}
 
@@ -553,7 +545,6 @@ ${linked("See what each role can do in [Members].", ROUTES.members)}
     description: "Try transferring or closing a sample organization.",
     art: CONSOLE_ART,
     related: [ROUTES.members, ROUTES.approvals, ROUTES.security],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("Only the owner can rename, transfer or close the organization. Anyone else can leave it.")}
 
@@ -578,7 +569,6 @@ ${linked("See who is in the organization in [Members].", ROUTES.members)}
     description: "Try roles and invitations in a sample organization.",
     art: CONSOLE_ART,
     related: [ROUTES.overview, ROUTES.keys, ROUTES.security],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("Each person logs in with their own account. A role decides what they can do.")}
 

@@ -178,7 +178,7 @@ function sampleOf(id: string) {
               client:load
               kinds={Object.values(MAKES).map((name) => t(name))}
               rows={models(lang).map(({ path, makes, ...model }) => ({ ...model, makes: t(MAKES[makes]), href: resolve(path, lang) ?? path }))}
-              words={words}
+              words={wordsFor(lang, "shared", "models")}
             />
           );
         case "restricted":
