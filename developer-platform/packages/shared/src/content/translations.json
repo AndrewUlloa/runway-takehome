@@ -468,12 +468,6 @@
       "fr": "Clé",
       "pt-br": "Chave"
     },
-    "Length": {
-      "ja": "長さ",
-      "ko": "길이",
-      "fr": "Durée",
-      "pt-br": "Duração"
-    },
     "Links stop working after 24 to 48 hours. Save the file to your own storage.": {
       "ja": "リンクは24～48時間で使えなくなります。ファイルは自分のストレージに保存してください。",
       "ko": "링크는 24~48시간 후 작동하지 않습니다. 파일을 자체 저장소에 저장하세요.",
@@ -515,12 +509,6 @@
       "ko": "Model Routers",
       "fr": "Model Routers",
       "pt-br": "Model Routers"
-    },
-    "Models": {
-      "ja": "モデル",
-      "ko": "모델",
-      "fr": "Modèles",
-      "pt-br": "Modelos"
     },
     "Name your first project. You can rename it later.": {
       "ja": "最初のプロジェクトに名前を付けます。後から変更できます。",
@@ -605,12 +593,6 @@
       "ko": "메뉴 열기",
       "fr": "Ouvrir le menu",
       "pt-br": "Abrir menu"
-    },
-    "Open the playground": {
-      "ja": "プレイグラウンドを開く",
-      "ko": "플레이그라운드 열기",
-      "fr": "Ouvrir le playground",
-      "pt-br": "Abrir o playground"
     },
     "Output links expire": {
       "ja": "出力リンクには期限があります",
@@ -1300,12 +1282,6 @@
       "fr": "Avec cette offre, les entrées et les sorties peuvent servir à entraîner et à améliorer les modèles de Runway.",
       "pt-br": "Neste plano, entradas e saídas podem ser usadas para treinar e melhorar os modelos da Runway."
     },
-    "Playground": {
-      "ja": "プレイグラウンド",
-      "ko": "플레이그라운드",
-      "fr": "Playground",
-      "pt-br": "Playground"
-    },
     "Runway may use your content.": {
       "ja": "Runwayがコンテンツを使用する場合があります。",
       "ko": "Runway가 콘텐츠를 사용할 수 있습니다.",
@@ -1371,6 +1347,24 @@
       "ko": "다시 시도",
       "fr": "Réessayer",
       "pt-br": "Tentar de novo"
+    },
+    "Done": {
+      "ja": "完了",
+      "ko": "완료",
+      "fr": "Terminé",
+      "pt-br": "Concluir"
+    },
+    "Project name": {
+      "ja": "プロジェクト名",
+      "ko": "프로젝트 이름",
+      "fr": "Nom du projet",
+      "pt-br": "Nome do projeto"
+    },
+    "Enter a name for this project.": {
+      "ja": "プロジェクトの名前を入力してください。",
+      "ko": "프로젝트 이름을 입력하세요.",
+      "fr": "Saisissez un nom pour ce projet.",
+      "pt-br": "Digite um nome para este projeto."
     }
   },
   "nav": {
@@ -1427,6 +1421,24 @@
       "ko": "텍스트로 장면 만들기",
       "fr": "Transformer un texte en plan",
       "pt-br": "Transformar texto em tomada"
+    },
+    "Playground": {
+      "ja": "プレイグラウンド",
+      "ko": "플레이그라운드",
+      "fr": "Playground",
+      "pt-br": "Playground"
+    },
+    "Create a still": {
+      "ja": "静止画を作る",
+      "ko": "정지 이미지 만들기",
+      "fr": "Créer une image fixe",
+      "pt-br": "Criar uma imagem"
+    },
+    "Swap an object": {
+      "ja": "物を入れ替える",
+      "ko": "물체 바꾸기",
+      "fr": "Remplacer un objet",
+      "pt-br": "Trocar um objeto"
     }
   },
   "sign-up": {
@@ -1466,12 +1478,6 @@
       "fr": "Créer votre compte",
       "pt-br": "Criar sua conta"
     },
-    "Enter a name for this project.": {
-      "ja": "プロジェクトの名前を入力してください。",
-      "ko": "프로젝트 이름을 입력하세요.",
-      "fr": "Saisissez un nom pour ce projet.",
-      "pt-br": "Digite um nome para este projeto."
-    },
     "Name your first project": {
       "ja": "最初のプロジェクトに名前を付ける",
       "ko": "첫 번째 프로젝트 이름 정하기",
@@ -1489,12 +1495,6 @@
       "ko": "비밀번호",
       "fr": "Mot de passe",
       "pt-br": "Senha"
-    },
-    "Project name": {
-      "ja": "プロジェクト名",
-      "ko": "프로젝트 이름",
-      "fr": "Nom du projet",
-      "pt-br": "Nome do projeto"
     },
     "Sample details, filled in for you. You can't type your own in this demo.": {
       "ja": "サンプルの情報が入力されています。このデモでは自分の情報は入力できません。",
@@ -1967,12 +1967,6 @@
       "ko": "나중에 하기",
       "fr": "Plus tard",
       "pt-br": "Fazer depois"
-    },
-    "Done": {
-      "ja": "完了",
-      "ko": "완료",
-      "fr": "Terminé",
-      "pt-br": "Concluir"
     },
     "Each key works in one environment. You see the full key once, when you create it.": {
       "ja": "キーは1つの環境で使えます。キー全体が表示されるのは、作成時の一度だけです。",
@@ -2480,12 +2474,6 @@
       "fr": "Copier l’ID de la tâche",
       "pt-br": "Copiar ID da tarefa"
     },
-    "Create a still": {
-      "ja": "静止画を作る",
-      "ko": "정지 이미지 만들기",
-      "fr": "Créer une image fixe",
-      "pt-br": "Criar uma imagem"
-    },
     "Creating your image": {
       "ja": "画像を作成しています",
       "ko": "이미지를 만드는 중",
@@ -2810,12 +2798,6 @@
       "fr": "Arrêté après {time}, coût : {credits}",
       "pt-br": "Interrompido após {time}, uso de {credits}"
     },
-    "Swap an object": {
-      "ja": "物を入れ替える",
-      "ko": "물체 바꾸기",
-      "fr": "Remplacer un objet",
-      "pt-br": "Trocar um objeto"
-    },
     "The run keeps going on Runway. The result shows here when you reconnect.": {
       "ja": "実行はRunwayで続いています。接続が戻ると、結果がここに表示されます。",
       "ko": "실행은 Runway에서 계속됩니다. 다시 연결하면 결과가 여기에 표시됩니다.",
@@ -2965,8 +2947,31 @@
       "ko": "이번 실행 후 남는 크레딧: {credits}",
       "fr": "Il restera {credits} après cette génération.",
       "pt-br": "Depois desta execução, seu saldo será de {credits}."
+    },
+    "Open the playground": {
+      "ja": "プレイグラウンドを開く",
+      "ko": "플레이그라운드 열기",
+      "fr": "Ouvrir le playground",
+      "pt-br": "Abrir o playground"
+    },
+    "Length": {
+      "ja": "長さ",
+      "ko": "길이",
+      "fr": "Durée",
+      "pt-br": "Duração"
     }
   },
+  "compare": {
+    "Models": {
+      "ja": "モデル",
+      "ko": "모델",
+      "fr": "Modèles",
+      "pt-br": "Modelos"
+    }
+  },
+  "sharing": {},
+  "import": {},
+  "gift": {},
   "ask": {
     "Ask AI": {
       "ja": "AIに質問",
