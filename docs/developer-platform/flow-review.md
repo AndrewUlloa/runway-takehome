@@ -192,7 +192,7 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 | INT-1 (R2) | Pass | T59 fixed |
 | INT-2 (R2) | Pass | T72 fixed |
 | INT-3 (R2) | Pass | T70 fixed |
-| POL-2 (R2) | Pass | T71 |
+| POL-2 (R2) | Pass | T71 fixed |
 | POL-3 (R2) | Pass | T72 fixed |
 | BIL-2 (R2) | Fail | T65, T69 |
 | BIL-3 (R2) | Fail | T66, T69 |
@@ -306,7 +306,7 @@ T1 to T5, T7 to T9 and T11 are fixed. T10 is fixed in the console spec at `d9191
 | T68 | Major | USE-2 | The rule for small numbers isn't followed | `USE-2-12` says a chart needs 20 requests. `USE-2-06` charts 6, and By key gives a time from 1 | Below 20, show the single results everywhere |
 | T69 | Minor | BIL-2, BIL-3, BIL-5, LIM-1, LIM-3, USE-2, USE-3 | Small points | The card in `BIL-3-02` expired in 11/26 but paid on December 8 and 18. `BIL-3-05` drops the failed tries. `BIL-5-05` returns 60 credits and the balance doesn't change. LIM-3 asks for 3,000 a day where Tier 4 gives at least 5,000. "Slowest" has two meanings. Not drawn: autobilling with under $10 left, a second failed try, a key at 80% of its cap, a request that isn't sent, View request, View case, and turning on the slow alert. "Cancelled" and "canceled" are both used | Fix the samples, draw or describe the missing states, and pick one spelling |
 | T70 | Minor | INT-3 | Small points | `INT-3-17` says "All 3 are still waiting. Some may have started since then". `INT-3-09` lists Gen-4 Turbo, which Storyboard app doesn't use. Signed-out pages link to Status, but the page is drawn only inside the console | One sentence that agrees with itself, a model the project uses, and a signed-out version **Fixed December 30** |
-| T71 | Minor | POL-2 | The timeline doesn't hold together | The warning covers January 12 to 15 and the model was turned off on January 15 at 6:30 AM, but the key was disabled at 9:12 AM under a warning. `POL-2-08` leaves out the key and tag that email POL-2c gives | Put the steps in order, and add the key and tag **Fixed December 30** on the screens. The README doesn't yet say that `POL-2-07` and `POL-2-08` are two different endings |
+| T71 | Minor | POL-2 | The timeline doesn't hold together | The warning covers January 12 to 15 and the model was turned off on January 15 at 6:30 AM, but the key was disabled at 9:12 AM under a warning. `POL-2-08` leaves out the key and tag that email POL-2c gives | Put the steps in order, and add the key and tag **Fixed December 30** |
 | T72 | Minor | INT-2, POL-3 | Small points | `INT-2-08` asks for another shape and has no way to change it. `POL-3-10` says "Policy" twice. `R4-POL-3-01` shows a prepaid balance, which Enterprise doesn't have. The severe Enterprise suspension in email POL-3m and the severe appeal form aren't drawn | Fix the three, and draw or describe the last two **Fixed December 30** |
 | T73 | Major | ACC-5, `R3-Members` | The Members page is drawn twice, and the two disagree | `ACC-5-13` has 5 people and no Admin, a button called Invite someone, no menu for the owner, and invitations below. `R3-Members-01` has 6 people with Dana Wells as Admin, a button called Invite people, a menu for the owner, projects in each row, and no invitations. `ACC-6-07` repeats "5, and none of the others is an Admin". Leave Northlight is also drawn in both | Keep one page, and match ACC-5, ACC-6 and ACC-8 to its people. **Fixed December 30:** the three flows now use the six people and wording in `R3-Members` |
 | T74 | Major | ACC-6 | Someone working alone can't close their account | Close is in Organization settings, which appears only when a second person joins. `ACC-5-01`, the settings one person sees, has no Close. I found no other place for it in the plans | Add Close to the settings one person sees, with the same steps **Fixed December 30** |
@@ -316,7 +316,7 @@ T1 to T5, T7 to T9 and T11 are fixed. T10 is fixed in the console spec at `d9191
 
 **Docs build, December 30, 2026: DOC-1 still fails, on S24.** I built PR 31 at `fd6ddd9`, which makes 59 pages. Every link between docs pages works. Links to the playground, sign-up, billing and keys lead to the demo app, so I couldn't follow them here. I read about 20 pages as text, and looked at the home page, its menu and Autobilling at 390 in dark. Prices on the Pricing page weren't checked against Runway again.
 
-**Round 9, December 30, 2026: ACC-6 now passes.** T74 is fixed: someone working alone can close their account from Project settings. T70, T72 and T73 are fixed, and T71 and T75 are fixed on the screens. I read the changed states in dark at 390.
+**Round 9, December 30, 2026: ACC-6 now passes.** T74 is fixed: someone working alone can close their account from Project settings. T70 to T73 are fixed, and T75 is fixed on the screens. I read the changed states in dark at 390.
 
 To confirm: the support form shows `INTERNAL.BAD_OUTPUT.CODE01`. My reading tool reports the common code as `INTERNAL.BAD_OUTPUT.01`. Check it on the task failures page.
 
