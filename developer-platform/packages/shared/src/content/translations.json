@@ -12339,8 +12339,8 @@
     "The first change gets no answer": {
       "ja": "最初の変更に応答がない",
       "ko": "첫 번째 변경에 응답이 없음",
-      "fr": "La première modification reste sans réponse",
-      "pt-br": "A primeira mudança fica sem resposta"
+      "fr": "Première modification sans réponse",
+      "pt-br": "Primeira mudança sem resposta"
     },
     "The key itself didn't change.": {
       "ja": "キー自体は変わっていません。",
@@ -12804,29 +12804,144 @@
       "fr": "{name} était publique",
       "pt-br": "{name} estava pública"
     },
-    "Disabling a key fails": {},
-    "Disabling a key gets no answer": {},
-    "It may still work.": {},
-    "May be leaked": {},
-    "May be public": {},
-    "Not confirmed": {},
-    "Status at {time}": {},
-    "The key still works. Rotate it to stay online, or disable it to stop all use now.": {},
-    "Trying again is safe. If the key is already disabled, nothing else changes.": {},
-    "Undo marking this as expected": {},
-    "Up to {count} requests an hour is expected.": {},
-    "Usage and Requests don't show the example.": {},
-    "We don't know if the key was disabled": {},
-    "We don't know if {name} is disabled": {},
-    "We waited 30 seconds and got no answer.": {},
-    "We'll keep checking and show the answer here.": {},
-    "You have a replacement key. Switch your app to it, then disable this one.": {},
-    "{file} in {repository}, a public GitHub repository": {},
-    "{name} may have leaked": {},
-    "{name} may still work.": {},
-    "{name} still works.": {},
-    "{people} can disable this key, or mark its use as expected.": {},
-    "{person} reported it at {time}.": {}
+    "Disabling a key fails": {
+      "ja": "キーの無効化に失敗する",
+      "ko": "키 비활성화 실패",
+      "fr": "Échec de la désactivation d’une clé",
+      "pt-br": "Falha ao desativar uma chave"
+    },
+    "Disabling a key gets no answer": {
+      "ja": "キーの無効化に応答がない",
+      "ko": "키 비활성화에 응답이 없음",
+      "fr": "Désactivation sans réponse",
+      "pt-br": "Desativação de chave sem resposta"
+    },
+    "It may still work.": {
+      "ja": "まだ使える可能性があります。",
+      "ko": "아직 작동할 수 있습니다.",
+      "fr": "Elle fonctionne peut-être encore.",
+      "pt-br": "Ela talvez ainda funcione."
+    },
+    "May be leaked": {
+      "ja": "漏洩の可能性",
+      "ko": "유출 가능성",
+      "fr": "Fuite possible",
+      "pt-br": "Possível vazamento"
+    },
+    "May be public": {
+      "ja": "公開の可能性",
+      "ko": "공개되었을 수 있음",
+      "fr": "Peut-être publique",
+      "pt-br": "Talvez pública"
+    },
+    "Not confirmed": {
+      "ja": "未確認",
+      "ko": "확인되지 않음",
+      "fr": "Non confirmé",
+      "pt-br": "Não confirmado"
+    },
+    "Status at {time}": {
+      "ja": "{time}時点のステータス",
+      "ko": "{time} 기준 상태",
+      "fr": "État à {time}",
+      "pt-br": "Status às {time}"
+    },
+    "The key still works. Rotate it to stay online, or disable it to stop all use now.": {
+      "ja": "キーはまだ使えます。サービスを止めたくない場合はローテーションし、すべての使用を今すぐ止めたい場合は無効にしてください。",
+      "ko": "키는 아직 작동합니다. 중단 없이 쓰려면 교체하고, 모든 사용을 지금 멈추려면 비활성화하세요.",
+      "fr": "La clé fonctionne toujours. Renouvelez-la pour éviter toute interruption, ou désactivez-la pour arrêter tout usage maintenant.",
+      "pt-br": "A chave ainda funciona. Rotacione-a para evitar interrupções ou desative-a para parar todo uso agora."
+    },
+    "Trying again is safe. If the key is already disabled, nothing else changes.": {
+      "ja": "もう一度試しても問題ありません。キーがすでに無効になっている場合、ほかには何も変わりません。",
+      "ko": "다시 시도해도 안전합니다. 키가 이미 비활성화되었다면 달라지는 것은 없습니다.",
+      "fr": "Vous pouvez réessayer sans risque. Si la clé est déjà désactivée, rien d’autre ne change.",
+      "pt-br": "É seguro tentar de novo. Se a chave já estiver desativada, nada mais muda."
+    },
+    "Undo marking this as expected": {
+      "ja": "想定内の設定を元に戻す",
+      "ko": "예상된 사용 표시 취소",
+      "fr": "Ne plus marquer comme prévu",
+      "pt-br": "Desfazer a marcação como esperado"
+    },
+    "Up to {count} requests an hour is expected.": {
+      "ja": "1時間あたり{count}件までのリクエストは想定内です。",
+      "ko": "시간당 요청 {count}건까지는 예상된 사용입니다.",
+      "fr": "Jusqu’à {count} requêtes par heure sont prévues.",
+      "pt-br": "Até {count} requisições por hora são esperadas."
+    },
+    "Usage and Requests don't show the example.": {
+      "ja": "「使用状況」と「リクエスト」には、この例は表示されません。",
+      "ko": "사용량과 요청에는 이 예시가 표시되지 않습니다.",
+      "fr": "L’exemple n’apparaît pas dans Utilisation ni dans Requêtes.",
+      "pt-br": "O exemplo não aparece em Uso nem em Requisições."
+    },
+    "We don't know if the key was disabled": {
+      "ja": "キーが無効になったか確認できません",
+      "ko": "키가 비활성화되었는지 알 수 없습니다",
+      "fr": "Nous ne savons pas si la clé a été désactivée",
+      "pt-br": "Não sabemos se a chave foi desativada"
+    },
+    "We don't know if {name} is disabled": {
+      "ja": "{name}が無効になったか確認できません",
+      "ko": "{name} 키가 비활성화되었는지 알 수 없습니다",
+      "fr": "Nous ne savons pas si {name} est désactivée",
+      "pt-br": "Não sabemos se {name} está desativada"
+    },
+    "We waited 30 seconds and got no answer.": {
+      "ja": "30秒待ちましたが、応答がありませんでした。",
+      "ko": "30초를 기다렸지만 응답이 없었습니다.",
+      "fr": "Nous avons attendu 30 secondes sans réponse.",
+      "pt-br": "Esperamos 30 segundos e não houve resposta."
+    },
+    "We'll keep checking and show the answer here.": {
+      "ja": "引き続き確認し、結果をここに表示します。",
+      "ko": "계속 확인해 결과를 여기에 표시하겠습니다.",
+      "fr": "Nous continuons de vérifier et afficherons la réponse ici.",
+      "pt-br": "Vamos continuar verificando e mostrar a resposta aqui."
+    },
+    "You have a replacement key. Switch your app to it, then disable this one.": {
+      "ja": "代わりのキーがあります。アプリをそのキーに切り替えてから、このキーを無効にしてください。",
+      "ko": "대체 키가 있습니다. 앱을 그 키로 바꾼 뒤 이 키를 비활성화하세요.",
+      "fr": "Vous avez une clé de remplacement. Utilisez-la dans votre application, puis désactivez celle-ci.",
+      "pt-br": "Você tem uma chave substituta. Mude seu app para ela e depois desative esta."
+    },
+    "{file} in {repository}, a public GitHub repository": {
+      "ja": "{repository}の{file}、公開GitHubリポジトリ",
+      "ko": "{repository}의 {file}, 공개 GitHub 저장소",
+      "fr": "{file} dans {repository}, un dépôt GitHub public",
+      "pt-br": "{file} em {repository}, um repositório público do GitHub"
+    },
+    "{name} may have leaked": {
+      "ja": "{name}が漏洩した可能性があります",
+      "ko": "{name} 키가 유출되었을 수 있습니다",
+      "fr": "{name} a peut-être fuité",
+      "pt-br": "{name} pode ter vazado"
+    },
+    "{name} may still work.": {
+      "ja": "{name}はまだ使える可能性があります。",
+      "ko": "{name} 키는 아직 작동할 수 있습니다.",
+      "fr": "{name} fonctionne peut-être encore.",
+      "pt-br": "{name} talvez ainda funcione."
+    },
+    "{name} still works.": {
+      "ja": "{name}は引き続き使えます。",
+      "ko": "{name} 키는 계속 작동합니다.",
+      "fr": "{name} fonctionne toujours.",
+      "pt-br": "{name} ainda funciona."
+    },
+    "{people} can disable this key, or mark its use as expected.": {
+      "ja": "このキーを無効にしたり、使用を想定内にしたりできるのは、{people}さんです。",
+      "ko": "{people} 님이 이 키를 비활성화하거나 예상된 사용으로 표시할 수 있습니다.",
+      "fr": "Pour désactiver cette clé ou marquer son usage comme prévu, voyez avec {people}.",
+      "pt-br": "Para desativar esta chave ou marcar o uso como esperado, fale com {people}."
+    },
+    "{person} reported it at {time}.": {
+      "ja": "{person}さんが{time}に報告しました。",
+      "ko": "{person} 님이 {time}에 신고했습니다.",
+      "fr": "Signalement de {person} à {time}.",
+      "pt-br": "Aviso de {person} às {time}."
+    }
   },
   "settings": {
     "Loading settings": {
@@ -30241,8 +30356,18 @@
       "fr": "Modifier",
       "pt-br": "Mudar"
     },
-    "Before a key expires, and if one is leaked, has unusual use or reaches its cap.": {},
-    "Before one of your keys expires, and if one is leaked, stops or has unusual use.": {}
+    "Before a key expires, and if one is leaked, has unusual use or reaches its cap.": {
+      "ja": "キーの期限が切れる前と、キーの漏洩、通常と異なる使用、上限到達があったとき。",
+      "ko": "키가 만료되기 전과 키가 유출되거나 비정상적으로 사용되거나 한도에 도달했을 때.",
+      "fr": "Avant l’expiration d’une clé, et si une clé fuite, a un usage inhabituel ou atteint son plafond.",
+      "pt-br": "Antes de uma chave expirar e se alguma vazar, tiver uso incomum ou atingir o limite."
+    },
+    "Before one of your keys expires, and if one is leaked, stops or has unusual use.": {
+      "ja": "自分のキーの期限が切れる前と、キーの漏洩、停止、通常と異なる使用があったとき。",
+      "ko": "내 키가 만료되기 전과 키가 유출되거나 멈추거나 비정상적으로 사용될 때.",
+      "fr": "Avant l’expiration d’une de vos clés, et si une clé fuite, s’arrête ou a un usage inhabituel.",
+      "pt-br": "Antes de uma das suas chaves expirar e se alguma vazar, parar ou tiver uso incomum."
+    }
   },
   "exports": {
     "Turn on": {
