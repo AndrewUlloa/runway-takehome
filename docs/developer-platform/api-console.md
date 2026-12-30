@@ -212,14 +212,16 @@ Filters cover dates, keys, models and tags. The same numbers are available as a 
 
 States: by key, one key, table, all days, small account, empty, no match, running late, loading, didn't load, offline, a disabled key's past usage, and each filter open. Custom dates can be typed as MM/DD/YYYY or picked from a calendar. If To comes before From, the error names the earliest date that works. On a phone with the keyboard open, the title and buttons stay in view.
 
-The console keeps one search box, on the key list, which matches a name or the last four characters.
+The console has two search boxes in the first release. The key list matches a name or the last four characters. Requests matches a request ID.
 
 ### USE-2 and USE-3. Investigate a slow or failing key
 
 1. Performance separates queue time from generation time for one key and one model.
 2. The page says which one changed and what to do. A Runway incident is named as Runway's.
 3. Failures open Requests, filtered to that key and period.
-4. A request shows its status, failure code, model, timing, tags and actual charge. The prompt is hidden until someone chooses to show it.
+4. A request shows its status, failure code, model, timing, tags and actual charge. What was sent is hidden until someone chooses Show, and is hidden again when they leave the page.
+
+The first release has step 4 with the list around it. States: list, status menu, key menu, model menu, search, no match, empty, loading, didn't load, offline, waiting, failed, shown, no longer kept after 30 days, and not found. New rows wait behind a button while someone is working in the list, and Pause updates stops them.
 
 ### LIM-1 to LIM-3. Approach and reach a limit
 
@@ -241,6 +243,8 @@ Tasks already running always finish. Limits and caps warn at 80% and 100%. An En
 
 Reaching concurrency is normal for a batch workload, so it uses neutral styling and "12 waiting". It is not an error.
 
+When Runway itself is under heavy load (LIM-2, R2), tasks can wait below the account's own limit. The message names Runway as the cause, links to Status, and does not suggest a higher tier.
+
 | Tier | Concurrency | Generations per day | Monthly spend cap | Reached by buying |
 | --- | --- | --- | --- | --- |
 | 1 | 1 to 2 | 50 to 200 | $100 | Start |
@@ -260,6 +264,8 @@ If someone needs an admin to pay, they can ask from the same dialog (R3).
 ### BIL-3 and BIL-4. Payment fails, and credits run out
 
 API credits are prepaid. A failed card does not stop the API, but running out of credits does. The banner therefore leads with the time left at the current pace.
+
+With autobilling on (BIL-4, R2), the 7-day and 1-day banners don't appear, because the balance refills. They return as soon as a payment fails, autobilling is turned off, or the monthly cap leaves less than $10.
 
 | Moment | Console | API |
 | --- | --- | --- |
@@ -320,7 +326,7 @@ States: empty, no model fits and the rule that caused it, saving, not saved, and
 | ACC-6 | Last admin, balance left, gifts not claimed, active keys, transfer declined, closed but can be reopened. Closing deletes stored files and ends promotional credits. Purchased and claimed gift credits stay on record, and sent gifts can be claimed until their date. The dialog shows each amount by type first. An organization can be reopened for 30 days |
 | ACC-7 (R2) | Address bouncing, required notices that can't be turned off |
 | ACC-8 | Nobody available, already asked, expired after 7 days, solved another way |
-| KEY-6 | No other admin |
+| KEY-6 | No other admin. A production key that is still in use shows when it was last used, starts on Keep, and moves to an admin so that someone receives its warnings |
 | USE-4 | One project, projects this person can't see |
 | USE-5 | Too large, preparing, no rows, schedule failed |
 
@@ -459,7 +465,7 @@ Every screen is planned at 1440, 768 and 390 px in dark and light. The state of 
 | KEY-7 Cap a key | Cap reached, change cap | R2 | Drawn |
 | USE-1 See cost | Listed under USE-1 above | R1 | Passed |
 | USE-2 Explain slowness | Live, paused, reduced motion, queue, incident, too little data, table | R2 | Drawn |
-| USE-3 Investigate a request | List, refused, failed, queued, details gone, no match | R2 | Drawn |
+| USE-3 Investigate a request | Listed under USE-3 above. Arriving from Performance is R2 | R1 | Laid out |
 | USE-4 Compare projects | Overview, one project, projects this person can't see | R3 | To draw |
 | USE-5 Large export | Choose, preparing, ready, too large, no rows, schedule failed | R3 | To draw |
 | LIM-1 Daily or spend limit | Healthy, near, reached, spend | R2 | Drawn |
@@ -470,11 +476,11 @@ Every screen is planned at 1440, 768 and 390 px in dark and light. The state of 
 | BIL-3 Payment fails | Not enough money, card expired, monthly cap nearly used, stopped, restored | R2 | Drawn |
 | BIL-4 Balance runs out | 7 days, 1 day, empty, working again. Asking someone who can pay is R3 | R1 | Passed |
 | BIL-5 Receipts and refunds | Receipt, tax details, question a charge, refund | R2 | Drawn |
-| POL-1 A request is refused | Prompt refused, output refused | R1 | Passed for content. Being moved into the current shell |
+| POL-1 A request is refused | Prompt refused, output refused | R1 | Laid out in the current shell, waiting for its last review |
 | POL-2 Repeated refusals | Notice, warning, model restricted, restriction lifted, serious case, suspended | R2 | To draw, except the Home banner |
 | POL-3 Appeal | Form, received, more information needed, already appealed, restored, stays in place | R2 | To draw |
-| ENT-1 Get set up | Checklist, pilot, moving a project | R4 | To draw |
-| ENT-2 Control access | Single sign-on, key rules, audit log, locked-out admin, people outside the domain | R4 | To draw |
+| ENT-1 Get set up | Checklist, pilot, moving a project, and an invoice contact who doesn't need a console account | R4 | To draw |
+| ENT-2 Control access | Single sign-on, key rules, existing keys that break a new rule (listed before it is saved, with a date to fix them, and never disabled at once), audit log, locked-out admin, people outside the domain | R4 | To draw |
 | ENT-3 Track the contract | Commitment, over commitment, unused commitment, notice date, notice given or missed, expired | R4 | Drawn |
 | ENT-4 Sign in with single sign-on | Company sign-in, first sign-in, not assigned, provider down, access removed | R4 | To draw |
 | ENT-5 Invoice overdue | Overdue with suspension date, disputed, wrong contact, payment on its way | R4 | Drawn |
