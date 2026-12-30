@@ -1,0 +1,16 @@
+---
+// Code or output in one color, for text the small highlighter doesn't know.
+interface Props {
+  title: string;
+  code: string;
+}
+
+const { title, code } = Astro.props;
+---
+
+<div class="code">
+  <div class="code-bar post-code-bar"><span class="code-title">{title}</span></div>
+  <section class="code-panel" aria-label={title} tabindex="0">
+    <pre dir="ltr" translate="no"><code>{code}</code></pre>
+  </section>
+</div>
