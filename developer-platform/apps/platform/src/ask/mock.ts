@@ -50,6 +50,12 @@ async function* parts(options: Options): AsyncGenerator<Part> {
   yield { type: "stream-start", warnings: [] };
   await wait(400);
   if (question.includes("test search")) {
+    if (question.includes("test search late")) {
+      yield { type: "text-start", id: "before" };
+      yield { type: "text-delta", id: "before", delta: "Let me look further." };
+      yield { type: "text-end", id: "before" };
+      await wait(400);
+    }
     yield {
       type: "tool-call",
       toolCallId: "search-1",

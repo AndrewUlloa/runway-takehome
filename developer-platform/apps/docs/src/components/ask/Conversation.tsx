@@ -485,7 +485,10 @@ export function Conversation({
       {/* The conversation is busy while an answer arrives, so a screen reader
           may keep its status to itself. */}
       <p className="visually-hidden" role="status">
-        {latest?.state === "looking" && <Looking search={latest.search} />}
+        {(latest?.state === "looking" ||
+          (latest?.state === "showing" && latest.search)) && (
+          <Looking search={latest.search} />
+        )}
       </p>
       <div className="ask-jump" data-shown={atEnd ? undefined : ""}>
         <Button onClick={jump} size="pill" variant="secondary">

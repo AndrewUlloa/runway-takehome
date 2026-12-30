@@ -107,7 +107,7 @@ The button in the docs header opens a panel that answers questions about these d
 
 **Privacy.** The route stores no questions and only logs the kind of an error. It asks the gateway for providers that keep nothing and don't train on what they get. A question with an API key in it is never sent or saved. `packages/shared/src/lib/secrets.ts` finds and hides the key, and `key-guard.ts` beside it does so as soon as the key is in a field. The page feedback form uses it too. Use it for any other field where people can write freely.
 
-**On your computer.** Without a sign-in to the gateway, the panel uses the prepared answers. `ASK_AI=mock pnpm preview` uses a stand-in for the model, which repeats the sections it gets. Ask it "test error", "test off", "test search" or "test long" to see those states.
+**On your computer.** Without a sign-in to the gateway, the panel uses the prepared answers. `ASK_AI=mock pnpm preview` uses a stand-in for the model, which repeats the sections it gets. Ask it "test error", "test off", "test search", "test search late" or "test long" to see those states.
 
 From 1200 px the panel sits beside the page and pushes it. From 768 px it is a card over the page, and below that it fills the screen. It works in all five languages.
 
