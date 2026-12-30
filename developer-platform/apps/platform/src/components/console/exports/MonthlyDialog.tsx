@@ -30,6 +30,13 @@ export function MonthlyDialog({
   const { t } = useText();
   const online = useOnline();
   const { busy, failed, failure, save } = useSave();
+  /** The last thing pressed was "Turn off", not the main button. */
+  const [stopping, setStopping] = useState(false);
+  const send = (next: Monthly | null) => {
+    setStopping(next === null);
+    save(() => onSave(next));
+  };
+  const progress = stopping ? t("Turning off…") : t("Saving…");
   const [draft, setDraft] = useState<Monthly>(
     monthly ?? { project: "all", grain: "day", format: "csv" },
   );
@@ -39,23 +46,28 @@ export function MonthlyDialog({
         <>
           <Button
             blocked={busy || (monthly !== null && !online)}
-            onClick={() => (monthly ? save(() => onSave(null)) : onClose())}
+            busy={busy && stopping}
+            onClick={() => (monthly ? send(null) : onClose())}
             size="lg"
             variant="secondary"
           >
-            {monthly ? t("Turn off") : t("Cancel")}
+            {busy && stopping
+              ? progress
+              : monthly
+                ? t("Turn off")
+                : t("Cancel")}
           </Button>
           <Button
             blocked={busy || !online}
-            busy={busy}
+            busy={busy && !stopping}
             form="monthly-export"
             size="lg"
             type="submit"
             variant="primary"
           >
-            {busy
-              ? t("Saving…")
-              : failed
+            {busy && !stopping
+              ? progress
+              : failed && !stopping
                 ? t("Try again")
                 : monthly
                   ? t("Save")
@@ -71,7 +83,7 @@ export function MonthlyDialog({
       }}
       open={open}
       returnTo={returnTo}
-      status={busy ? t("Saving…") : ""}
+      status={busy ? progress : ""}
       title={monthly ? t("Change monthly exports") : t("Export every month")}
     >
       <form
@@ -79,11 +91,18 @@ export function MonthlyDialog({
         id="monthly-export"
         onSubmit={(event) => {
           event.preventDefault();
-          if (online) save(() => onSave(draft));
+          if (online && !busy) send(draft);
         }}
       >
         {failed && (
-          <Failure ref={failure} title={t("Your changes weren't saved")}>
+          <Failure
+            ref={failure}
+            title={
+              stopping
+                ? t("Monthly exports weren't turned off")
+                : t("Your changes weren't saved")
+            }
+          >
             {`${t("The connection dropped.")} ${t("Nothing has changed.")}`}
           </Failure>
         )}
