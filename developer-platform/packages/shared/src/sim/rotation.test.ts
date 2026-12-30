@@ -7,13 +7,14 @@ import {
   keyExample,
   spentByKey,
 } from "./key-activity";
-import { type ApiKey, DAY_MS, isReported, isUnusual } from "./keys";
+import { type ApiKey, DAY_MS, isReplaced, isReported, isUnusual } from "./keys";
 import { changeOrganization } from "./organization";
 import { FIRST_PROJECT } from "./projects";
 import {
   changeKey,
   daysUntil,
   disableOld,
+  dismissReport,
   HOUR_MS,
   keepLonger,
   latestExpiry,
@@ -162,14 +163,28 @@ it("disables a leaked key, and leaves one with unusual use on", () => {
   expect(unusual.activity.hours[0].made).toBe(busy.unusual?.sent);
 });
 
-it("settles a possible leak by rotating or disabling the key", () => {
-  const { state: shown, keyId } = keyExample(account, "maybe-leaked", NOW);
+it("warns about a possible leak until the reported key stops", () => {
+  const example = keyExample(account, "maybe-leaked", NOW);
+  const { state: shown, keyId, activity } = example;
   const worker = keyOf(shown, keyId);
-  expect(isReported(worker)).toBe(true);
-  expect(
-    isReported(rotateKey(worker, { overlap: 24, expiresAt: null }, NOW).key),
-  ).toBe(false);
-  expect(isReported({ ...worker, disabledAt: NOW })).toBe(false);
+  expect(isReported(worker, NOW)).toBe(true);
+  expect(isReplaced(worker)).toBe(false);
+  const { key } = rotateKey(worker, { overlap: DAY_MS, expiresAt: null }, NOW);
+  expect(isReplaced(key)).toBe(true);
+  expect(isReported(key, NOW + 23 * HOUR_MS)).toBe(true);
+  expect(isReported(key, NOW + 24 * HOUR_MS)).toBe(false);
+  expect(isReported(disableOld(key, NOW), NOW)).toBe(false);
+  expect(isReported({ ...worker, disabledAt: NOW }, NOW)).toBe(false);
+  // The page shows the old key's own requests after a rotation.
+  expect(activity.old.hour).toBe(activity.hours[0].made);
+});
+
+it("sets a false alarm aside, and brings it back", () => {
+  const { state: shown, keyId } = keyExample(account, "maybe-leaked", NOW);
+  const aside = dismissReport(shown, keyId, true);
+  expect(isReported(keyOf(aside, keyId), NOW)).toBe(false);
+  const again = dismissReport(aside, keyId, false);
+  expect(isReported(keyOf(again, keyId), NOW)).toBe(true);
 });
 
 it("shows the same credits for a key in the list and on its page", () => {

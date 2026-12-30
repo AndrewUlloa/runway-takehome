@@ -27,7 +27,11 @@ import {
   viewerOf,
 } from "@repo/shared/sim/organization";
 import { API_BASE_URL, API_VERSION } from "@repo/shared/sim/request";
-import { changeKey, latestExpiry } from "@repo/shared/sim/rotation";
+import {
+  changeKey,
+  dismissReport,
+  latestExpiry,
+} from "@repo/shared/sim/rotation";
 import {
   environmentName,
   environmentsOf,
@@ -51,7 +55,7 @@ import { ExpiryFields, useExpiry } from "./keys/Expiry";
 import { KeyFilters, matches } from "./keys/KeyFilters";
 import { canRotate, describe, KeyTable } from "./keys/KeyTable";
 import { Leaked } from "./keys/Leaked";
-import { MayBeLeaked } from "./keys/MayBeLeaked";
+import { FalseAlarm, MayBeLeaked } from "./keys/MayBeLeaked";
 import { Secret } from "./keys/Secret";
 import { Unanswered } from "./keys/Unanswered";
 import { UnusualNotice } from "./keys/UnusualUse";
@@ -138,6 +142,9 @@ export function KeysPage({
     visit: number;
   }>();
   const notice = useRef<HTMLElement>(null);
+  /** A possible leak that someone just called a false alarm. */
+  const [dismissed, setDismissed] = useState<ApiKey | null>(null);
+  const report = useRef<HTMLElement>(null);
 
   const { keys } = state;
   const only = useEnvironment();
@@ -184,7 +191,7 @@ export function KeysPage({
   if (example) spent.set(example.keyId, example.activity.spent);
   const leaked = keys.find(({ leak }) => leak && !leak.settled);
   const unusual = keys.find(isUnusual);
-  const reported = keys.find(isReported);
+  const reported = keys.find((item) => isReported(item, now));
   const unanswered = keys.find((item) => item.unanswered !== undefined);
   const waited = useRef<string>(undefined);
   /** Read out when an answer comes by itself. */
@@ -637,6 +644,14 @@ export function KeysPage({
         <MayBeLeaked
           disableId="disable-reported"
           item={reported}
+          noticeRef={report}
+          now={now}
+          onDismiss={() => {
+            update((current) => dismissReport(current, reported.id, true));
+            setDismissed(reported);
+            // The button goes away with its message.
+            requestAnimationFrame(() => report.current?.focus());
+          }}
           onDisable={
             allowed ? () => stop(reported, "disable-reported") : undefined
           }
@@ -647,6 +662,28 @@ export function KeysPage({
           }
           online={online}
           report={reported.report}
+          review={
+            <Button
+              onClick={() => setQuery({ key: reported.id }, true)}
+              size="page"
+              variant="secondary"
+            >
+              {t("Review")}
+            </Button>
+          }
+          state={state}
+        />
+      )}
+      {dismissed && !reported && !disabled && !unanswered && (
+        <FalseAlarm
+          name={dismissed.name}
+          noticeRef={report}
+          online={online}
+          onUndo={() => {
+            update((current) => dismissReport(current, dismissed.id, false));
+            setDismissed(null);
+            requestAnimationFrame(() => report.current?.focus());
+          }}
         />
       )}
       {unanswered && (

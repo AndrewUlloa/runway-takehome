@@ -7,13 +7,14 @@ import {
   type KeyExample,
   type ListExampleId,
 } from "@repo/shared/sim/key-activity";
-import { type ApiKey, isUnusual } from "@repo/shared/sim/keys";
+import { type ApiKey, isReported, isUnusual } from "@repo/shared/sim/keys";
 import type { Capped } from "@repo/shared/sim/limits";
 import { isTeam, keeperOf, may, viewerOf } from "@repo/shared/sim/organization";
 import { FIRST_PROJECT } from "@repo/shared/sim/projects";
 import {
   changeKey,
   daysUntil,
+  dismissReport,
   keepLonger,
   longerUntil,
   rotationOf,
@@ -101,6 +102,7 @@ export function KeyPage({
   const longer = useAnswer();
   const more = useRef<HTMLButtonElement>(null);
   const notice = useRef<HTMLElement>(null);
+  const report = useRef<HTMLElement>(null);
   const switching = useRef<HTMLHeadingElement>(null);
   const traffic = useRef<HTMLHeadingElement>(null);
   /** The button that opened the dialog. */
@@ -128,6 +130,7 @@ export function KeyPage({
     item.rotation?.at ?? 0,
     item.rotation?.copiedAt ?? 0,
     item.caps?.at(-1)?.at ?? 0,
+    news?.kind === "old-disabled" ? (item.rotation?.until ?? 0) : 0,
   );
   const projectId = item.projectId ?? FIRST_PROJECT;
   const activity = example?.activity ?? activityOf(state, item, now);
@@ -228,16 +231,24 @@ export function KeyPage({
         unusual: key.unusual && { ...key.unusual, expected },
       })),
     );
+  const setDismissed = (dismissed: boolean) =>
+    update((current) => dismissReport(current, item.id, dismissed));
   const undo = () => {
-    setExpected(false);
+    const alarm = news?.kind === "false-alarm";
+    if (alarm) setDismissed(false);
+    else setExpected(false);
     setNews(null);
     // The button goes away with its message.
-    requestAnimationFrame(() => traffic.current?.focus());
+    requestAnimationFrame(() => (alarm ? report : traffic).current?.focus());
   };
 
   // A dialog moves focus to its message by itself. This one has no dialog.
   useEffect(() => {
-    if (news?.kind === "longer" || news?.kind === "expected")
+    if (
+      news?.kind === "longer" ||
+      news?.kind === "expected" ||
+      news?.kind === "false-alarm"
+    )
       notice.current?.focus();
   }, [news]);
 
@@ -298,8 +309,14 @@ export function KeyPage({
           requestAnimationFrame(() => notice.current?.focus());
         }}
         onDisable={act("disable", changes)}
+        onDismiss={() => {
+          setDismissed(true);
+          setNews({ kind: "false-alarm" });
+        }}
         onReplace={replace}
         onUndo={undo}
+        reportRef={report}
+        state={state}
         update={update}
         online={online}
         onRotate={act("rotate", canRotate)}
@@ -395,6 +412,7 @@ export function KeyPage({
           onRotate={act("rotate", changes && rotation.copiedAt === null)}
           problem={longer.problem !== null}
           problemRef={longer.failure}
+          reported={isReported(item, now)}
           rotation={rotation}
           titleRef={switching}
         />

@@ -8009,7 +8009,12 @@
       "ko": "키 {total}개 중 {count}개 일치",
       "fr": "{count} clé sur {total} correspond",
       "pt-br": "{count} de {total} chaves corresponde"
-    }
+    },
+    "Marked as a false alarm": {},
+    "Switch your app to the new key, then disable the old one.": {},
+    "The key still works. {people} can rotate or disable it.": {},
+    "The old key of {name} may have leaked": {},
+    "{name} still works, and nothing else changed.": {}
   },
   "playground": {
     "A sample address, filled in for you. You can't type your own in this demo.": {

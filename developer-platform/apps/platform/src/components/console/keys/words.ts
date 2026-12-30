@@ -98,7 +98,7 @@ function readStatus(
   if (key.disabledAt !== null) return "disabled";
   if (key.unanswered !== undefined) return "unanswered";
   if (hasExpired(key, now)) return "expired";
-  if (isReported(key)) return "reported";
+  if (isReported(key, now)) return "reported";
   if (capped) return "capped";
   if (isUnusual(key)) return "unusual";
   if (rotating) return "rotating";

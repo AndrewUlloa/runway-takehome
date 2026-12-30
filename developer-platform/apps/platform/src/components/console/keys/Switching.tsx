@@ -15,6 +15,7 @@ export function Switching({
   busy,
   problem,
   problemRef,
+  reported,
   blocked,
   onLonger,
   onDisable,
@@ -29,6 +30,8 @@ export function Switching({
   busy: boolean;
   problem: boolean;
   problemRef: RefObject<HTMLDivElement | null>;
+  /** The old key may have leaked, so stopping it comes first. */
+  reported: boolean;
   blocked: boolean;
   /** These are left out when the person or the key can't have them. */
   onLonger?: () => void;
@@ -50,6 +53,29 @@ export function Switching({
       ...old,
     },
   ];
+  const longer = onLonger && (
+    <Button
+      key="longer"
+      blocked={blocked}
+      busy={busy}
+      onClick={onLonger}
+      size="lg"
+      variant={onRotate || reported ? "secondary" : "primary"}
+    >
+      {busy ? t("Saving…") : t("Keep the old key 24 hours longer")}
+    </Button>
+  );
+  const disable = onDisable && (
+    <Button
+      key="disable"
+      blocked={blocked || busy}
+      onClick={onDisable}
+      size="lg"
+      variant={(onLonger && !reported) || onRotate ? "secondary" : "primary"}
+    >
+      {t("Disable old key")}
+    </Button>
+  );
   return (
     <section aria-labelledby="key-switch" className="key-section">
       <div>
@@ -110,27 +136,7 @@ export function Switching({
               {t("Rotate again")}
             </Button>
           )}
-          {onLonger && (
-            <Button
-              blocked={blocked}
-              busy={busy}
-              onClick={onLonger}
-              size="lg"
-              variant={onRotate ? "secondary" : "primary"}
-            >
-              {busy ? t("Saving…") : t("Keep the old key 24 hours longer")}
-            </Button>
-          )}
-          {onDisable && (
-            <Button
-              blocked={blocked || busy}
-              onClick={onDisable}
-              size="lg"
-              variant={onLonger || onRotate ? "secondary" : "primary"}
-            >
-              {t("Disable old key")}
-            </Button>
-          )}
+          {reported ? [disable, longer] : [longer, disable]}
         </div>
       )}
     </section>
