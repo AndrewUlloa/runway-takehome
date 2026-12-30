@@ -185,9 +185,9 @@ const MORE = [
         <Todo>The error an empty balance returns, and a link to its page.</Todo>
 
         <h2 id="console">{HEADINGS.console}</h2>
-        <p>Credits shaped the rest of the platform too. In the playground you can now run one prompt on two to four video models and compare the results. The total is on the page before anything runs. If your balance won’t cover it, the button leads to adding credits instead.</p>
-        <p>Runs you’ve made are kept in History, and results you’ve shared are listed in one place, where you can turn a link off. The console has gained project settings with a monthly cap, a Security section for organizations, and Model Routers, which pick a model for each request using rules you set.</p>
-        <p>We got parts of this wrong first. If the connection dropped while you were creating a key, the button turned off and nothing said why. The dialog now tells you. Pages that weren’t fully translated mixed two languages, so now a part that isn’t ready stays in English.</p>
+        <p>Credits shaped the rest of the platform too. In the playground you can now run one prompt on two to four video models and compare the results. The total is on the page before anything runs. If your balance won’t cover it, you can add credits, or run the comparison without the model that doesn’t fit.</p>
+        <p>Runs you’ve made are kept in History, and results you’ve shared are listed in one place, where you can turn a link off. The console has gained project settings with a monthly cap, automatic top-ups, members and invitations, a Security section for organizations, and Model Routers, which pick a model for each request using rules you set.</p>
+        <p>We got parts of this wrong first. If the connection dropped while you were creating a key, the button turned off and nothing said why. The dialog now tells you. Pages that weren’t fully translated mixed two languages, so now a part that isn’t ready stays in English. Our form for reporting a shared result said we’d usually review it within two days. It no longer promises a time.</p>
         <p>For now, all of it runs on sample data. Results are still images, no request reaches the API and no card is charged. You can test a router before you use it, but the order it follows for speed and quality is a placeholder, because our docs don’t give one.</p>
 
         <h2 id="details">{HEADINGS.details}</h2>
@@ -212,12 +212,12 @@ const MORE = [
         <Todo>Whether a version that reads all the docs is planned, and when.</Todo>
 
         <h2 id="languages">{HEADINGS.languages}</h2>
-        <p>Our docs have been in English only. The Quickstart and 42 more pages now also come in Japanese, Korean, French and Brazilian Portuguese, and so do Ask AI and most of the console. Build, the API reference, the model pages and the release posts are in English only for now.</p>
+        <p>Our docs have been in English only. The Quickstart and 78 more pages now also come in Japanese, Korean, French and Brazilian Portuguese, and so do Ask AI and most of the console. The API reference, the model pages and the release posts are in English only for now.</p>
         <p>Translated docs usually go stale quietly. Someone adds a sentence in English and the other languages fall behind. For the Quickstart and the text around every page, the build stops at the first piece of text without a translation. It has already stopped over a single word:</p>
         <Plain code={'No ja translation for "Help"'} title="Build log" />
         <p>That’s annoying for whoever added the word, and we’d still rather hear it from the build than from a reader in Tokyo.</p>
         <p>The other translated pages have a test that checks for the same headings, links and code samples as the English. The playground and console are looser, because they grow faster than their translations.</p>
-        <p>None of this tells us whether a translation reads well. No native speaker has read the 42 pages yet.</p>
+        <p>None of this tells us whether a translation reads well. No native speaker has read the 78 pages yet.</p>
         <Todo>Who reviewed each translation.</Todo>
 
         <h2 id="contrast">{HEADINGS.contrast}</h2>
@@ -230,7 +230,7 @@ const MORE = [
           <li>The samples are checked against our stand-in, not the live API.</li>
           <li>Prices, limits and ordinary sentences are still checked by people. Nothing fails if one of them is wrong.</li>
           <li>Ask AI knows the Quickstart and little else.</li>
-          <li>Build, the API reference, the model pages, the release posts and the changelog are in English only.</li>
+          <li>The API reference, the model pages, the release posts and the changelog are in English only.</li>
         </ul>
         <Todo>What we’ve learned since launch, once there’s something to report.</Todo>
         <p>The new docs are available <Todo inline>on this date</Todo> at <Todo inline>address</Todo>. If you find something wrong, <Todo inline>how to tell us</Todo>.</p>
