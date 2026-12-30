@@ -17,6 +17,7 @@ import {
   keyNameError,
   MAX_KEY_NAME_LENGTH,
 } from "@repo/shared/sim/keys";
+import { cappedOf } from "@repo/shared/sim/limits";
 import {
   isTeam,
   keeperOf,
@@ -25,6 +26,7 @@ import {
   whoMay,
 } from "@repo/shared/sim/organization";
 import { API_BASE_URL, API_VERSION } from "@repo/shared/sim/request";
+import { daysUntil, latestExpiry, rotationOf } from "@repo/shared/sim/rotation";
 import {
   environmentName,
   environmentsOf,
@@ -46,81 +48,65 @@ import {
   DropdownMenuTrigger,
 } from "@repo/shared/ui/dropdown-menu";
 import { Input } from "@repo/shared/ui/field";
-import { Ban, CircleCheck, Ellipsis, Plus } from "lucide-react";
+import { Ban, CircleCheck, Ellipsis, Plus, RefreshCw } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useOnline } from "../playground/hooks";
 import { termsStep } from "../terms";
 import { EnvironmentFilter } from "./Filter";
+import { DisableDialog } from "./keys/DisableDialog";
+import { ExpiryFields, useExpiry } from "./keys/Expiry";
+import { Secret } from "./keys/Secret";
+import { hasExpired, statusOf } from "./keys/words";
 import { Message } from "./Message";
 import { Offline } from "./Offline";
 import { takeFlag, takeParam, useAccount } from "./use-account";
 import { openInPlace, setQuery, useEnvironment, useQuery } from "./use-query";
 
 const REQUEST_MS = 900;
-const EXPIRING_DAYS = 14;
 const DEFAULT_NAME = "Local development";
-
-const EXPIRY = ["never", "30", "60", "90", "date"] as const;
-type Expiry = (typeof EXPIRY)[number];
 
 const CHECK_REQUEST = `curl ${API_BASE_URL}/v1/organization \\
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \\
   -H "X-Runway-Version: ${API_VERSION}"`;
 
-const tomorrow = () => {
-  const date = new Date();
-  return new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1);
-};
-
-function dateError(text: string, { lang, t, day }: Text) {
-  const date = parseDate(text, lang);
-  if (!date)
-    return t("Enter a date as {format}.", { format: dateFormat(lang) });
-  return date < tomorrow()
-    ? t("That date has passed. Enter {date} or later.", {
-        date: day(tomorrow().getTime(), true),
-      })
-    : "";
-}
-
 /** The badge, and the two lines under "Expires". `phone` is the one line that
  * phones have room for. */
-function describe(key: ApiKey, { t, day, daysLeft, sinceDay }: Text) {
+function describe(key: ApiKey, capped: boolean, text: Text) {
+  const { t, day, daysLeft, sinceDay } = text;
   const { createdAt, disabledAt, expiresAt, lastUsedAt } = key;
+  const now = Date.now();
+  const shown = statusOf(
+    key,
+    {
+      now,
+      used: lastUsedAt !== null,
+      capped,
+      rotating: rotationOf(key, now) !== null,
+    },
+    text,
+  );
+  const badge = { tone: shown.tone, status: shown.label };
   const created = t("Created {time}", { time: sinceDay(createdAt) });
   if (disabledAt !== null) {
     const title = t("Disabled {time}", { time: sinceDay(disabledAt) });
     return {
-      tone: "neutral",
-      status: t("Disabled"),
+      ...badge,
       expiry: title,
       detail: t("by you"),
       phone: title,
-    } as const;
+    };
   }
-  const active =
-    lastUsedAt === null
-      ? ({ tone: "neutral", status: t("Unused") } as const)
-      : ({ tone: "success", status: t("Active") } as const);
   if (expiresAt === null) {
     const expiry = t("No expiry");
-    return { ...active, expiry, detail: created, phone: expiry };
+    return { ...badge, expiry, detail: created, phone: expiry };
   }
-  const left = Math.ceil((expiresAt - Date.now()) / DAY_MS);
-  const detail = left > 0 ? daysLeft(left) : capitalize(sinceDay(expiresAt));
-  const lines = { expiry: day(expiresAt), detail, phone: detail };
-  if (left <= 0)
-    return { ...lines, tone: "danger", status: t("Expired") } as const;
-  if (left <= EXPIRING_DAYS)
-    return { ...lines, tone: "warning", status: t("Expiring") } as const;
-  return { ...lines, ...active };
+  const detail = hasExpired(key, now)
+    ? capitalize(sinceDay(expiresAt))
+    : daysLeft(Math.max(1, daysUntil(expiresAt, now)));
+  return { ...badge, expiry: day(expiresAt), detail, phone: detail };
 }
 
-/** Brings the calendar into view when it opens below the fold. */
-const showDate = (dates: HTMLElement | null) =>
-  dates?.scrollIntoView({ block: "nearest" });
-
-type Step = "terms" | "form" | "copy" | "leave" | "check" | "disable";
+type Step = "terms" | "form" | "copy" | "leave" | "check";
 
 export const Keys = localized(function Keys() {
   const state = useAccount();
@@ -135,14 +121,12 @@ function KeysPage({ state }: { state: DemoState }) {
   const [agreed, setAgreed] = useState(false);
   const [name, setName] = useState(DEFAULT_NAME);
   const [environment, setEnvironment] = useState<Environment>("development");
-  const [expiry, setExpiry] = useState<Expiry>("never");
-  const [date, setDate] = useState("");
+  const expiry = useExpiry("never", latestExpiry(state, Date.now()));
   const [submitted, setSubmitted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const [copied, setCopied] = useState(false);
-  const [copyFailed, setCopyFailed] = useState(false);
-  /** The key that was just made, or the one about to be disabled. */
+  /** The key that was just made. */
   const [key, setKey] = useState<ApiKey | null>(null);
   /** Kept in memory while the modal is open, and never saved. */
   const [secret, setSecret] = useState("");
@@ -150,10 +134,11 @@ function KeysPage({ state }: { state: DemoState }) {
   const next = useRef<string>(undefined);
   /** The id of the button that opened the modal. */
   const opener = useRef("create-key");
-  const secretPanel = useRef<HTMLDivElement>(null);
 
   /** Says which key was just disabled, and takes focus from the modal. */
   const [disabled, setDisabled] = useState<ApiKey | null>(null);
+  /** The key in the dialog that disables it. */
+  const [stopping, setStopping] = useState<{ item: ApiKey; open: boolean }>();
   const notice = useRef<HTMLElement>(null);
 
   const { keys } = state;
@@ -165,6 +150,11 @@ function KeysPage({ state }: { state: DemoState }) {
     (item) =>
       (!only || item.environment === only) &&
       (!person || keeperOf(state, item) === person),
+  );
+  const stopped = new Set(
+    cappedOf(state, Date.now())
+      .filter(({ use }) => use.stoppedAt !== null)
+      .map(({ id }) => id),
   );
   const usable = keys.some(({ disabledAt }) => disabledAt === null);
   const paid = balance(state).paid;
@@ -183,13 +173,11 @@ function KeysPage({ state }: { state: DemoState }) {
     opener.current = "create-key";
     setName(keyNameError(suggested, where, keys) ? "" : suggested);
     setEnvironment(where);
-    setExpiry("never");
-    setDate("");
+    expiry.reset("never");
     setAgreed(false);
     setSubmitted(false);
     setFailed(false);
     setCopied(false);
-    setCopyFailed(false);
     setStep(needsTerms(state) ? "terms" : "form");
   };
 
@@ -223,12 +211,11 @@ function KeysPage({ state }: { state: DemoState }) {
 
   const nameError =
     keyNameError(name, environment, keys, t, nameOf(environment)) ?? "";
-  const expiryError = expiry === "date" ? dateError(date, text) : "";
 
   const create = () => {
     setSubmitted(true);
     setFailed(false);
-    if (nameError || expiryError) {
+    if (nameError || expiry.value === undefined) {
       document.getElementById(nameError ? "key-name" : "key-date")?.focus();
       return;
     }
@@ -239,12 +226,7 @@ function KeysPage({ state }: { state: DemoState }) {
         setFailed(true);
         return;
       }
-      const expiresAt =
-        expiry === "never"
-          ? null
-          : expiry === "date"
-            ? (parseDate(date, lang) as Date).setHours(23, 59, 59)
-            : Date.now() + Number(expiry) * DAY_MS;
+      const expiresAt = expiry.value ?? null;
       const made = createKey({ name, environment, expiresAt }, keys);
       updateDemo((current) => ({
         ...current,
@@ -276,28 +258,6 @@ function KeysPage({ state }: { state: DemoState }) {
     }, REQUEST_MS);
   };
 
-  const onCopied = () => {
-    setCopied(true);
-    setCopyFailed(false);
-  };
-
-  const onCopyFailed = () => {
-    setCopyFailed(true);
-    const code = secretPanel.current?.querySelector("code");
-    if (code) getSelection()?.selectAllChildren(code);
-  };
-
-  const disable = () => {
-    setDisabled(key);
-    updateDemo((current) => ({
-      ...current,
-      keys: current.keys.map((item) =>
-        item.id === key?.id ? { ...item, disabledAt: Date.now() } : item,
-      ),
-    }));
-    setStep(null);
-  };
-
   const later = (
     <Button
       size="lg"
@@ -319,6 +279,17 @@ function KeysPage({ state }: { state: DemoState }) {
     />
   );
 
+  /** Not while it already has two keys that someone may use. */
+  const canRotate = (item: ApiKey) => {
+    const now = Date.now();
+    const rotation = rotationOf(item, now);
+    return !hasExpired(item, now) && (!rotation || rotation.copiedAt === null);
+  };
+  const returnTo = () =>
+    notice.current ??
+    document.getElementById(opener.current) ??
+    document.getElementById("create-key");
+
   const steps: Record<Step, () => DialogStep> = {
     terms: () =>
       termsStep({
@@ -331,7 +302,7 @@ function KeysPage({ state }: { state: DemoState }) {
       }),
     form: () => ({
       title: t("Create API key"),
-      pinned: expiry === "date",
+      pinned: expiry.choice === "date",
       actions: (
         <>
           <Button size="lg" blocked={busy} onClick={close} variant="secondary">
@@ -395,58 +366,17 @@ function KeysPage({ state }: { state: DemoState }) {
             }))}
             value={environment}
           />
-          <Choices
-            disabled={busy}
+          <ExpiryFields
+            busy={busy}
+            expiry={expiry}
             hint={
-              expiry === "never"
-                ? t("It works until you disable it.")
-                : expiry === "date"
-                  ? undefined
-                  : t("It stops working on {date}.", {
-                      date: day(Date.now() + Number(expiry) * DAY_MS),
-                    })
+              expiry.value
+                ? t("It stops working on {date}.", { date: day(expiry.value) })
+                : t("It works until you disable it.")
             }
             label={t("Expires")}
-            onChange={setExpiry}
-            options={EXPIRY.map((value) => ({
-              value,
-              label:
-                value === "never"
-                  ? t("Never")
-                  : value === "date"
-                    ? t("Pick a date")
-                    : t("{count} days", { count: value }),
-            }))}
-            value={expiry}
+            tried={submitted}
           />
-          {expiry === "date" && (
-            <div
-              className="grid items-start gap-4 sm:grid-cols-[minmax(0,1fr)_auto] sm:gap-6"
-              ref={showDate}
-            >
-              <Input
-                error={submitted ? expiryError : ""}
-                hint={t(
-                  "The key stops working at the end of this day, in your time zone.",
-                )}
-                id="key-date"
-                inputMode="numeric"
-                label={t("Expiry date ({format})", {
-                  format: dateFormat(lang),
-                })}
-                onChange={(event) => setDate(event.target.value)}
-                placeholder={typedDate(tomorrow(), lang)}
-                readOnly={busy}
-                value={date}
-              />
-              <Calendar
-                disabled={busy || { before: tomorrow() }}
-                onSelect={(picked) => setDate(typedDate(picked, lang))}
-                selected={parseDate(date, lang)}
-                startMonth={tomorrow()}
-              />
-            </div>
-          )}
         </form>
       ),
     }),
@@ -473,49 +403,17 @@ function KeysPage({ state }: { state: DemoState }) {
       ),
       children: (
         <>
-          {copyFailed && (
-            <Alert
-              live
-              title={t("Your browser blocked the copy")}
-              tone="warning"
-            >
-              {matchMedia("(pointer: coarse)").matches
-                ? t(
-                    "The full key is selected below. Touch and hold it, then choose Copy.",
-                  )
-                : t("The full key is selected below. Copy it from there.")}
-            </Alert>
-          )}
-          {/* Copying the selected text by hand counts too. */}
-          <div onCopy={onCopied} ref={secretPanel}>
-            <CodeBlock
-              autofocusCopy
-              code={secret}
-              copyLabel={t("Copy key")}
-              copyText={t("Copy key")}
-              onCopied={onCopied}
-              onFailed={onCopyFailed}
-              title={t("Sample API key")}
-              wrap
-            />
-          </div>
-          <CodeBlock
-            code={`RUNWAYML_API_SECRET=${secret.slice(0, 13)}…${secret.slice(-4)}`}
-            copyLabel={t("Copy line")}
-            copyText={t("Copy line")}
-            copyValue={`RUNWAYML_API_SECRET=${secret}`}
-            onCopied={onCopied}
-            onFailed={onCopyFailed}
-            title={t("For your .env file")}
-            wrap
-          />
-          {!copyFailed && (
+          <Secret
+            onCopied={() => setCopied(true)}
+            secret={secret}
+            title={t("Sample API key")}
+          >
             <Alert title={t("Keep it on your server")} tone="warning">
               {t(
                 "Anyone with a real key can spend your credits. Don't put it in a browser, a mobile app or a public repository.",
               )}
             </Alert>
-          )}
+          </Secret>
         </>
       ),
     }),
@@ -611,42 +509,6 @@ function KeysPage({ state }: { state: DemoState }) {
               </>
             ),
           },
-    disable: () => ({
-      title: t("Disable {name}?", { name: key?.name ?? "" }),
-      description: `${
-        key?.lastUsedAt
-          ? t("Your app used this key {time}.", { time: ago(key.lastUsedAt) })
-          : t("Nothing has used this key yet.")
-      } ${t("Requests that use it will fail right away with a 401 error. You can't turn it back on.")}`,
-      size: "small",
-      actions: (
-        <>
-          <Button
-            size="lg"
-            data-autofocus
-            onClick={() => setStep(null)}
-            variant="secondary"
-          >
-            {t("Cancel")}
-          </Button>
-          <Button size="lg" onClick={disable} variant="danger">
-            {t("Disable key")}
-          </Button>
-        </>
-      ),
-      children: key?.lastUsedAt && (
-        <p>
-          {t("To avoid downtime, switch your app to a new key first.")}{" "}
-          <button
-            className="cursor-pointer font-medium underline underline-offset-2"
-            onClick={() => open(key)}
-            type="button"
-          >
-            {t("Create a replacement key")}
-          </button>
-        </p>
-      ),
-    }),
   };
 
   const createButton = (
@@ -832,7 +694,7 @@ function KeysPage({ state }: { state: DemoState }) {
               </thead>
               <tbody>
                 {listed.map((item) => {
-                  const shown = describe(item, text);
+                  const shown = describe(item, stopped.has(item.id), text);
                   const where = nameOf(item.environment);
                   const used = item.lastUsedAt && ago(item.lastUsedAt);
                   return (
@@ -899,12 +761,27 @@ function KeysPage({ state }: { state: DemoState }) {
                               />
                             </DropdownMenuTrigger>
                             <DropdownMenuContent>
+                              {canRotate(item) && (
+                                <DropdownMenuItem
+                                  disabled={!online}
+                                  onClick={() =>
+                                    setQuery({ key: item.id, rotate: "" }, true)
+                                  }
+                                >
+                                  <RefreshCw
+                                    aria-hidden
+                                    size={16}
+                                    strokeWidth={1.5}
+                                  />
+                                  {t("Rotate")}
+                                </DropdownMenuItem>
+                              )}
                               <DropdownMenuItem
+                                disabled={!online}
                                 onClick={() => {
                                   opener.current = `more-${item.id}`;
                                   setDisabled(null);
-                                  setKey(item);
-                                  setStep("disable");
+                                  setStopping({ item, open: true });
                                 }}
                                 variant="destructive"
                               >
@@ -928,15 +805,32 @@ function KeysPage({ state }: { state: DemoState }) {
         keepOpenOutside={busy || step === "copy" || step === "check"}
         onClose={close}
         open={step !== null}
-        returnTo={() =>
-          notice.current ??
-          document.getElementById(opener.current) ??
-          document.getElementById("create-key")
-        }
+        returnTo={returnTo}
         status={
           busy ? (step === "form" ? t("Creating key…") : t("Checking…")) : ""
         }
       />
+      {stopping && (
+        <DisableDialog
+          item={stopping.item}
+          key={stopping.item.id}
+          lastUsedAt={stopping.item.lastUsedAt ?? 0}
+          now={Date.now()}
+          onClose={() => setStopping({ ...stopping, open: false })}
+          onDone={() => {
+            setDisabled(stopping.item);
+            setStopping({ ...stopping, open: false });
+          }}
+          onRotate={
+            canRotate(stopping.item)
+              ? () => setQuery({ key: stopping.item.id, rotate: "" }, true)
+              : undefined
+          }
+          open={stopping.open}
+          returnTo={returnTo}
+          update={updateDemo}
+        />
+      )}
     </>
   );
 }

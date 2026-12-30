@@ -15,7 +15,7 @@ import { type Console, keyName } from "../use-console";
 
 /** Quotes a cell. A name that starts like a formula gets a quote mark first, so
  * a spreadsheet doesn't run it. */
-const cell = (value: string | number) => {
+export const cell = (value: string | number) => {
   const text = String(value);
   const safe =
     typeof value === "string" && /^[=+\-@\t]/.test(text) ? `'${text}` : text;

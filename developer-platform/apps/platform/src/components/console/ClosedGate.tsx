@@ -6,6 +6,7 @@ import { taxOn } from "@repo/shared/sim/billing";
 import { claimBy, creditsOnRecord } from "@repo/shared/sim/gifts";
 import {
   isTeam,
+  liveLinks,
   may,
   organizationOf,
   ownerOf,
@@ -45,11 +46,14 @@ const ALWAYS = ["help", "status", "retiring", "contract"];
 /** What fits on one page. */
 const RECEIPT_LINES = 24;
 
-/** While an account is closed, its pages say so and offer to open it again. */
+/** While an account is closed, its console and playground say so and offer to
+ * open it again. */
 export const ClosedGate = localized(function ClosedGate({
   children,
+  playground,
 }: {
   children: ReactNode;
+  playground?: boolean;
 }) {
   const { t, to } = useText();
   const state = useDemo();
@@ -65,13 +69,37 @@ export const ClosedGate = localized(function ClosedGate({
     if (!ready) return;
     // The page changed in place, so focus goes to what it says now.
     if (was.current !== undefined && was.current !== closed)
-      (closed ? title : notice).current?.focus();
+      (
+        (closed ? title : notice).current ?? document.getElementById("main")
+      )?.focus();
     was.current = closed;
   }, [closed, ready]);
 
-  if (state && closed && !ALWAYS.includes(page ?? ""))
-    return (
+  if (state && closed && !ALWAYS.includes(page ?? "")) {
+    const instead = (
       <Closed onReopen={() => setReopened(page)} state={state} title={title} />
+    );
+    return playground ? (
+      <div className="console-page h-full overflow-y-auto">{instead}</div>
+    ) : (
+      instead
+    );
+  }
+  // The playground fills the window, so it has no room for a notice.
+  if (playground)
+    return (
+      <>
+        <p className="visually-hidden" role="status">
+          {state &&
+            reopened !== false &&
+            (isTeam(state)
+              ? t("{organization} is open again", {
+                  organization: organizationOf(state).name,
+                })
+              : t("Your account is open again"))}
+        </p>
+        {children}
+      </>
     );
   return (
     <>
@@ -125,6 +153,8 @@ function Closed({
   const { closed, closedKeys, name: organization } = organizationOf(state);
   if (!closed) return null;
 
+  /** The ones that come back. */
+  const links = liveLinks(reopen(state)).length;
   const team = isTeam(state);
   const viewer = viewerOf(state);
   const owner = ownerOf(state);
@@ -342,6 +372,14 @@ function Closed({
         <Facts
           rows={[
             [t("API keys"), t("Stay off. Create new ones for your apps")],
+            ...(links > 0
+              ? [
+                  [
+                    count(links, "{count} public link", "{count} public links"),
+                    t("Come back with the same address"),
+                  ] as const,
+                ]
+              : []),
             ...(closed.autobilled
               ? [
                   [

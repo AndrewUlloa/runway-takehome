@@ -911,6 +911,11 @@ function PolicyPage({
           <Rows
             rows={[
               {
+                title: t("Changes to our Terms of Use"),
+                note: t("An example of how we'd ask you to agree."),
+                href: to(ROUTES.terms),
+              },
+              {
                 title: t("Usage Policy"),
                 note: t("What Runway allows, and what it doesn't."),
                 href: LINKS.usage,

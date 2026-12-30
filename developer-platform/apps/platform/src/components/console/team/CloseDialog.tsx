@@ -4,11 +4,13 @@ import { DAY_MS } from "@repo/shared/sim/keys";
 import {
   close as closeAccount,
   isTeam,
+  liveLinks,
   organizationOf,
   REOPEN_DAYS,
   viewerOf,
 } from "@repo/shared/sim/organization";
 import type { DemoState } from "@repo/shared/sim/store";
+import { paymentsOf } from "@repo/shared/sim/tiers";
 import { updateDemo } from "@repo/shared/sim/use-demo";
 import { Button } from "@repo/shared/ui/button";
 import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
@@ -44,6 +46,7 @@ export const CloseDialog = localized(function CloseDialog({
       disabledAt === null && (expiresAt === null || expiresAt > now),
   ).length;
   const { purchased, gifted, trial, sent } = creditsOnRecord(state, now);
+  const links = liveLinks(state).length;
   const until = monthDay(now + REOPEN_DAYS * DAY_MS);
   const matches = typed.trim() === name;
   const safe = team ? t("Keep {organization}", { organization }) : t("Keep it");
@@ -135,6 +138,18 @@ export const CloseDialog = localized(function CloseDialog({
                     ] as const,
                   ]
                 : []),
+              ...(links > 0
+                ? [
+                    [
+                      count(
+                        links,
+                        "{count} public link",
+                        "{count} public links",
+                      ),
+                      t("Turn off now, and come back if you reopen"),
+                    ] as const,
+                  ]
+                : []),
               [t("Stored files"), t("Deleted on {date}", { date: until })],
               ...(state.billing.autobilling
                 ? [[t("Autobilling"), t("Stops at once")] as const]
@@ -147,7 +162,11 @@ export const CloseDialog = localized(function CloseDialog({
                   organization,
                   date: until,
                 })
-              : t("You can reopen your account until {date}.", { date: until })}
+              : t("You can reopen your account until {date}.", {
+                  date: until,
+                })}{" "}
+            {paymentsOf(state).length > 0 &&
+              t("You can still download receipts.")}
           </p>
         </>
       ),
