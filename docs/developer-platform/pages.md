@@ -25,7 +25,7 @@ Rules for going live:
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility hasn't reviewed the new export | 210 pages are live, including the API reference and 91 model pages. The last 38 docs pages (PR 42) and the first 42 pages in four more languages (PR 44) are in the next publish |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
 | 4. Playground, other pages | Build the working playground | Nothing for publishing. The missing gift, compare and shared link screens (P18 to P20) are drawn and pass flow at `04c8c50`, so all 11 playground flows pass flow | All seven pages are built (PR 29, `67dccc5`), with Past runs. They go live in the publish after the next one. Sending gifts and sharing comparisons can now be built |
-| 5. Console, later pages | Build remaining console pages | Design, for the rest. Project settings, environments and Model Routers pass all three reviews. Webhooks, API status, retired models, policy and Members wait only for visual. Nine flows have no screens yet, and Design API key console owns all of them | Project settings is built (PR 40). Model Routers is next, then Enterprise, then the pages that wait for visual |
+| 5. Console, later pages | Build remaining console pages | Design, for the rest. Project settings, environments and Model Routers pass all three reviews. Webhooks, API status, retired models, policy and Members wait only for visual. Four flows have no screens yet, and Design API key console owns all of them | Project settings is built (PR 40). Model Routers is next, then Enterprise, then the pages that wait for visual |
 | 6. Enterprise | Build remaining console pages | Four of the five flows pass all three reviews. The setup checklist waits only for a last visual check | Built after Model Routers |
 
 ## Live now
@@ -145,14 +145,14 @@ The visual failures are five findings for the playground as a whole, not one for
 
 ## 5. Console, later pages
 
-The flow review has read 24 of these flows as designs: 20 pass and 4 fail. The rest have no screens yet: ACC-4, ACC-7, KEY-2, KEY-3, KEY-5 and KEY-7 in the second release, and KEY-6, USE-4 and USE-5 in the third. KEY-6 matters most, because the Members page sends people there. Design API key console is drawing the key flows now and the others after them.
+The flow review has read 29 of these flows as designs: 27 pass, and KEY-6 and KEY-7 fail with one point each. Four have no screens yet: ACC-4 and ACC-7 in the second release, and USE-4 and USE-5 in the third. Design API key console draws them.
 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
-| Performance | USE-2, INT-3 | R2 | INT-3 passes flow and accessibility, visual open. USE-2 fails flow (T68, charts below the 20 request minimum) and accessibility (paused lines are too faint) |
-| Limits | LIM-1, LIM-2, LIM-3 | R2 | LIM-1 and LIM-2 pass flow. LIM-3 fails: the form can't take a request for a higher buying limit (T67) |
-| Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | BIL-5 passes flow. BIL-2 fails: no monthly cap, way to stop, or total with tax (T65). BIL-3 fails: fixing the card and paying again isn't drawn (T66) |
-| Key expiry, rotation and caps | KEY-2, KEY-3, KEY-5, KEY-7 | R2 | Drawn |
+| Performance | USE-2, INT-3 | R2 | Passes flow. INT-3 passes accessibility. USE-2 waits for a recheck of its paused lines. Visual open |
+| Limits | LIM-1, LIM-2, LIM-3 | R2 | Passes flow. Accessibility and visual wait for a recheck |
+| Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | Passes flow and accessibility, visual open. Legal is checking if how to stop autobilling must show beside the button on phones |
+| Key expiry, rotation and caps | KEY-2, KEY-3, KEY-5, KEY-7 | R2 | KEY-2, KEY-3 and KEY-5 pass flow. KEY-7 fails: the cap doesn't say that running tasks finish, and follows a different rule from a project cap (T77) |
 | Project settings and environments, `/console/settings` | PRJ-2, PRJ-3 | R2 | Passes all three. In the next publish, PR 40 |
 | Model Routers | PRJ-4 | R2 | Passes all three |
 | Webhooks | INT-1 | R2 | Passes flow and accessibility, visual open |
@@ -163,7 +163,7 @@ The flow review has read 24 of these flows as designs: 20 pass and 4 fail. The r
 | Member requests | ACC-8 | R3 | Passes flow and accessibility, last visual check open |
 | Overview | USE-4 | R3 | Not drawn |
 | Large and scheduled exports | USE-5 | R3 | Not drawn |
-| A leaver's keys | KEY-6 | R3 | Drawn |
+| A leaver's keys | KEY-6 | R3 | Fails flow: it isn't clear when a removed person loses access (T78). The console and Members threads have to agree on one order |
 | Connections | PLY-6 | R3 | Not in the console plan |
 
 ## 6. Enterprise
