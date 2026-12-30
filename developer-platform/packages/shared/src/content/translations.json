@@ -4172,12 +4172,6 @@
       "fr": "Runway CLI",
       "pt-br": "Runway CLI"
     },
-    "Thanks. This demo doesn't send your answer.": {
-      "ja": "ありがとうございます。このデモでは回答は送信されません。",
-      "ko": "감사합니다. 이 데모에서는 답변이 전송되지 않습니다.",
-      "fr": "Merci. Cette démo n’envoie pas votre réponse.",
-      "pt-br": "Agradecemos. Esta demonstração não envia sua resposta."
-    },
     "Theme": {
       "ja": "テーマ",
       "ko": "테마",
@@ -32297,6 +32291,98 @@
       "ko": "다시 보냈습니다.",
       "fr": "E-mail renvoyé.",
       "pt-br": "Enviado de novo."
+    }
+  },
+  "feedback": {
+    "Thanks. Glad it helped.": {
+      "ja": "ありがとうございます。お役に立てて何よりです。",
+      "ko": "감사합니다. 도움이 되어 기쁩니다.",
+      "fr": "Merci. Ravis d’avoir pu vous aider.",
+      "pt-br": "Agradecemos. Que bom que ajudou."
+    },
+    "What went wrong?": {
+      "ja": "何が問題でしたか？",
+      "ko": "어떤 점이 문제였나요?",
+      "fr": "Qu’est-ce qui n’allait pas ?",
+      "pt-br": "O que deu errado?"
+    },
+    "Hard to follow": {
+      "ja": "わかりにくい",
+      "ko": "이해하기 어려움",
+      "fr": "Difficile à suivre",
+      "pt-br": "Difícil de entender"
+    },
+    "Out of date": {
+      "ja": "情報が古い",
+      "ko": "오래된 내용",
+      "fr": "Pas à jour",
+      "pt-br": "Desatualizada"
+    },
+    "Something is missing": {
+      "ja": "情報が足りない",
+      "ko": "빠진 내용이 있음",
+      "fr": "Il manque quelque chose",
+      "pt-br": "Falta alguma coisa"
+    },
+    "Code did not work": {
+      "ja": "コードが動かない",
+      "ko": "코드가 작동하지 않음",
+      "fr": "Le code n’a pas fonctionné",
+      "pt-br": "O código não funcionou"
+    },
+    "Tell us more (optional)": {
+      "ja": "詳しく教えてください（任意）",
+      "ko": "자세히 알려주세요(선택 사항)",
+      "fr": "Dites-nous en plus (facultatif)",
+      "pt-br": "Conte mais (opcional)"
+    },
+    "Do not include API keys or personal details.": {
+      "ja": "APIキーや個人情報は書かないでください。",
+      "ko": "API 키나 개인정보는 포함하지 마세요.",
+      "fr": "N’indiquez ni clé API ni données personnelles.",
+      "pt-br": "Não inclua chaves de API nem dados pessoais."
+    },
+    "Send feedback": {
+      "ja": "フィードバックを送信",
+      "ko": "의견 보내기",
+      "fr": "Envoyer",
+      "pt-br": "Enviar opinião"
+    },
+    "This looks like an API key. Remove it before you send your note.": {
+      "ja": "APIキーのようです。削除してから送信してください。",
+      "ko": "API 키로 보입니다. 삭제한 뒤 의견을 보내세요.",
+      "fr": "Ceci ressemble à une clé API. Supprimez-la avant d’envoyer votre message.",
+      "pt-br": "Isto parece uma chave de API. Remova-a antes de enviar sua mensagem."
+    },
+    "Your note was not sent. We kept it here. Check your connection, then try again.": {
+      "ja": "送信できませんでした。内容はここに残っています。接続を確認して、もう一度試してください。",
+      "ko": "의견을 보내지 못했습니다. 내용은 여기에 남아 있습니다. 연결을 확인한 뒤 다시 시도하세요.",
+      "fr": "Votre message n’a pas été envoyé. Nous l’avons conservé ici. Vérifiez votre connexion, puis réessayez.",
+      "pt-br": "Sua mensagem não foi enviada. Ela continua aqui. Verifique sua conexão e tente de novo."
+    },
+    "Thanks. Your note was sent.": {
+      "ja": "ありがとうございます。送信しました。",
+      "ko": "감사합니다. 의견을 보냈습니다.",
+      "fr": "Merci. Votre message a été envoyé.",
+      "pt-br": "Agradecemos. Sua mensagem foi enviada."
+    },
+    "You sent feedback on this page today.": {
+      "ja": "このページには今日すでにフィードバックを送信しています。",
+      "ko": "오늘 이 페이지에 의견을 보냈습니다.",
+      "fr": "Vous avez déjà donné votre avis sur cette page aujourd’hui.",
+      "pt-br": "Você já enviou uma opinião sobre esta página hoje."
+    },
+    "Add another note": {
+      "ja": "もう一度送る",
+      "ko": "의견 추가하기",
+      "fr": "Ajouter un message",
+      "pt-br": "Adicionar outra mensagem"
+    },
+    "Thanks for your feedback.": {
+      "ja": "フィードバックをありがとうございます。",
+      "ko": "의견을 보내 주셔서 감사합니다.",
+      "fr": "Merci pour votre avis.",
+      "pt-br": "Agradecemos sua opinião."
     }
   }
 }
