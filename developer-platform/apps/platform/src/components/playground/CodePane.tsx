@@ -39,10 +39,12 @@ interface Props {
   cost: number;
   /** The account has bought credits, so trial credits aren't its only ones. */
   paid: boolean;
+  /** The project has a key that works. */
+  hasKey: boolean;
 }
 
 /** The request as code, and what it takes to run it outside the playground. */
-export function CodePane({ request, task, cost, paid }: Props) {
+export function CodePane({ request, task, cost, paid, hasKey }: Props) {
   const { t, to } = useText();
   return (
     <div className="flex h-full min-h-0 flex-col max-[1439px]:[&_.code-select]:block max-[1439px]:[&_.code-tabs]:hidden xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,260px)]">
@@ -54,18 +56,26 @@ export function CodePane({ request, task, cost, paid }: Props) {
             {t("Run this from your own code")}
           </h2>
           <p className="text-secondary text-text-secondary">
-            {paid
-              ? t("You need an API key. API calls can't use free credits.")
-              : t("You need an API key. API calls can't use trial credits.")}
+            {hasKey
+              ? paid
+                ? t(
+                    "Use this project's API key. API calls can't use free credits.",
+                  )
+                : t(
+                    "Use this project's API key. API calls can't use trial credits.",
+                  )
+              : paid
+                ? t("You need an API key. API calls can't use free credits.")
+                : t("You need an API key. API calls can't use trial credits.")}
           </p>
         </div>
         <ButtonLink
           className="justify-self-start"
-          href={`${to(ROUTES.keys)}?create`}
+          href={hasKey ? to(ROUTES.keys) : `${to(ROUTES.keys)}?create`}
           size="lg"
           variant="secondary"
         >
-          {t("Create API key")}
+          {hasKey ? t("See API keys") : t("Create API key")}
         </ButtonLink>
       </div>
     </div>

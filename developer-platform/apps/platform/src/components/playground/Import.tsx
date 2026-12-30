@@ -4,7 +4,11 @@ import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { cn } from "@repo/shared/lib/utils";
 import { presetFor } from "@repo/shared/sim/presets";
-import { currentProject } from "@repo/shared/sim/projects";
+import {
+  currentProject,
+  projectNameError,
+  projectsOf,
+} from "@repo/shared/sim/projects";
 import { MODELS } from "@repo/shared/sim/request";
 import { SAMPLE_PROJECT } from "@repo/shared/sim/store";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
@@ -38,7 +42,9 @@ export const Import = localized(function Import() {
   );
 
   const project = state?.account ? currentProject(state).name : SAMPLE_PROJECT;
-  const unnamed = target === "new" && name.trim() === "";
+  const projects = state?.account ? projectsOf(state) : [];
+  const nameError =
+    target === "new" ? (projectNameError(name, projects, t) ?? "") : "";
   const many = (count: number, one: string, more: string) =>
     count === 1 ? one : more.replace("{count}", String(count));
 
@@ -53,26 +59,34 @@ export const Import = localized(function Import() {
     const { id: start } = presetFor(request);
     updateDemo((current) => ({
       ...current,
+      // The run belongs to the project that the file went into.
+      projectId: current.imports?.[id] ?? current.projectId,
       drafts: { ...current.drafts, [start]: request },
     }));
     location.assign(`${to(ROUTES.playground)}?start=${start}`);
   };
 
   const bringIn = () => {
+    if (!state) return;
     setChecked(true);
-    if (unnamed) {
+    if (nameError) {
       document.getElementById("import-project")?.focus();
       return;
     }
-    const goal = target === "new" ? name.trim() : project;
+    const added =
+      target === "new" ? { id: crypto.randomUUID(), name: name.trim() } : null;
+    const goal = added?.id ?? currentProject(state).id;
     updateDemo((current) => ({
       ...current,
+      projects: added ? [...current.projects, added] : current.projects,
       imports: {
         ...current.imports,
         ...Object.fromEntries(chosen.map((id) => [id, goal])),
       },
     }));
-    setDone({ project: goal, ids: chosen });
+    setDone({ project: added?.name ?? project, ids: chosen });
+    setTarget("current");
+    setName("");
     setChosen([]);
     setRights(false);
     setChecked(false);
@@ -125,25 +139,40 @@ export const Import = localized(function Import() {
   return (
     <div className="flex h-full flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,336px)]">
       <div className="grid min-h-0 content-start gap-6 px-(--space-gutter) py-(--space-page-block) max-md:px-(--space-panel-padding) md:max-lg:flex-1 md:overflow-y-auto">
-        <div className="grid gap-1">
-          <h1
-            className="font-medium text-heading-4 tracking-heading outline-none md:text-heading-2"
-            id="import-title"
-            tabIndex={-1}
+        <div className="flex flex-wrap items-start justify-between gap-4">
+          <div className="grid flex-1 basis-60 gap-1">
+            <h1
+              className="font-medium text-heading-4 tracking-heading outline-none md:text-heading-2"
+              id="import-title"
+              tabIndex={-1}
+            >
+              {t("Bring in from Runway")}
+            </h1>
+            <p className="text-text-secondary">
+              {t(
+                "We copy your choice into this account. The original stays in the Runway app. Copying is free.",
+              )}
+            </p>
+          </div>
+          <Button
+            onClick={() => {
+              updateDemo((current) => ({ ...current, imports: null }));
+              setChosen([]);
+              requestAnimationFrame(() =>
+                document.getElementById("import-connect")?.focus(),
+              );
+            }}
+            size="lg"
+            variant="secondary"
           >
-            {t("Bring in from Runway")}
-          </h1>
-          <p className="text-text-secondary">
-            {t(
-              "We copy your choice into this account. The original stays in the Runway app. Copying is free.",
-            )}
-          </p>
+            {t("Disconnect")}
+          </Button>
         </div>
         <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {LIBRARY.map((clip) => {
             const { id, title, still, seconds, uploaded } = clip;
             const picked = chosen.includes(id);
-            const place = imports[id];
+            const place = projects.find((one) => one.id === imports[id])?.name;
             return (
               <li
                 className={cn(
@@ -226,11 +255,7 @@ export const Import = localized(function Import() {
           />
           {target === "new" && (
             <Input
-              error={
-                checked && unnamed
-                  ? t("Enter a name for this project.")
-                  : undefined
-              }
+              error={checked && nameError ? nameError : undefined}
               id="import-project"
               label={t("Project name")}
               maxLength={64}

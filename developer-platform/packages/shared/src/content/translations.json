@@ -2612,6 +2612,18 @@
       "ko": "풀이 우거진 공터",
       "fr": "Terrain envahi par la végétation",
       "pt-br": "Terreno tomado pelo mato"
+    },
+    "Enter a project name.": {
+      "ja": "プロジェクト名を入力してください。",
+      "ko": "프로젝트 이름을 입력하세요.",
+      "fr": "Saisissez un nom de projet.",
+      "pt-br": "Digite um nome de projeto."
+    },
+    "You already have a project with this name. Try another.": {
+      "ja": "この名前のプロジェクトはすでにあります。別の名前にしてください。",
+      "ko": "같은 이름의 프로젝트가 이미 있습니다. 다른 이름을 사용하세요.",
+      "fr": "Vous avez déjà un projet portant ce nom. Essayez-en un autre.",
+      "pt-br": "Você já tem um projeto com este nome. Tente outro."
     }
   },
   "nav": {
@@ -4158,7 +4170,11 @@
     "Open any example to see its inputs, price and code. You need an account only to run it.": {},
     "Blank draft": {},
     "{model}, video": {},
-    "New draft": {}
+    "New draft": {},
+    "Use this project's API key. API calls can't use free credits.": {},
+    "Use this project's API key. API calls can't use trial credits.": {},
+    "See API keys": {},
+    "Disconnect": {}
   },
   "ask": {
     "Ask AI": {
@@ -4624,18 +4640,6 @@
       "ko": "검색 지우기",
       "fr": "Effacer la recherche",
       "pt-br": "Limpar busca"
-    },
-    "Enter a project name.": {
-      "ja": "プロジェクト名を入力してください。",
-      "ko": "프로젝트 이름을 입력하세요.",
-      "fr": "Saisissez un nom de projet.",
-      "pt-br": "Digite um nome de projeto."
-    },
-    "You already have a project with this name. Try another.": {
-      "ja": "この名前のプロジェクトはすでにあります。別の名前にしてください。",
-      "ko": "같은 이름의 프로젝트가 이미 있습니다. 다른 이름을 사용하세요.",
-      "fr": "Vous avez déjà un projet portant ce nom. Essayez-en un autre.",
-      "pt-br": "Você já tem um projeto com este nome. Tente outro."
     },
     "Open the quickstart": {
       "ja": "クイックスタートを開く",
@@ -7316,7 +7320,10 @@
     "{credits}, {time} so far": {},
     "Making your video, {percent}": {},
     "It starts by itself when there's room.": {},
-    "Waiting to start": {}
+    "Waiting to start": {},
+    "Run both": {},
+    "Run both again": {},
+    "{credits} for both ({price})": {}
   },
   "sharing": {
     "Link turned on.": {
@@ -7739,7 +7746,6 @@
     "The page changes for everyone right away.": {},
     "Change what it shows": {},
     "Show my input video": {},
-    "It's hidden while we check it, usually within 2 days. You don't need to do anything. We'll email you the decision and how to appeal.": {},
     "Someone reported this page": {},
     "Anyone with the link": {},
     "Link doesn't work": {},
@@ -7770,7 +7776,6 @@
     "We received your claim": {},
     "We'll check that it's complete. If it is, we take the page down and tell the person who shared it.": {},
     "The page is hidden while we review it.": {},
-    "We'll review it, usually within 2 days. The page stays up until we decide.": {},
     "Reference": {},
     "intimate": {},
     "child": {},
@@ -7800,7 +7805,10 @@
     "Phone": {},
     "I believe in good faith that this use isn't allowed by the copyright owner, their agent or the law.": {},
     "This information is accurate. Under penalty of perjury, I own the copyright or can act for the owner.": {},
-    "Check both boxes to continue.": {}
+    "Check both boxes to continue.": {},
+    "Case": {},
+    "We'll review it. The page stays up until we decide.": {},
+    "It's hidden while we check it. You don't need to do anything. We'll email you the decision and how to appeal.": {}
   },
   "import": {
     "Connect your Runway app account": {
@@ -8076,7 +8084,6 @@
   },
   "lists": {
     "Sign up to save your runs": {},
-    "We save them to your account. You can try the starting points without one.": {},
     "Your playground runs in {project}, with their prompt, settings and code.": {},
     "Your playground runs, with their prompt, settings and code.": {},
     "Loading your history": {},
@@ -8108,7 +8115,8 @@
     "Finished": {},
     "{credits} back": {},
     "New accounts get {count} trial credits, with no card needed.": {},
-    "Log in to see your runs": {}
+    "Log in to see your runs": {},
+    "We save them to your account. You can open the starting points without one.": {}
   },
   "routers": {
     "Use it in your code": {},
