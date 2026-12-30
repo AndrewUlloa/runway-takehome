@@ -40,6 +40,35 @@ button.project > svg {
   color: var(--color-text-secondary);
 }
 
+/* The organization, 8 px before the project. Phones only have room for one. */
+.project-organization {
+  display: flex;
+  gap: var(--space-8);
+  min-width: 0;
+  max-width: 120px;
+  margin-inline-end: calc(var(--space-16) * -1);
+  color: var(--color-text-secondary);
+}
+
+@media (width < 768px) {
+  .project-organization {
+    display: none;
+  }
+}
+
+@media (width >= 1440px) {
+  .project-organization {
+    max-width: 200px;
+  }
+}
+
+/* The environment filter takes its place until both fit in every language. */
+@media (width < 1152px) {
+  .project-organization:has(~ .header-environment) {
+    display: none;
+  }
+}
+
 /* 12 px after the project, half of the header's own gap. */
 .header-environment {
   flex: none;
@@ -1515,6 +1544,23 @@ button.project > svg {
   gap: var(--space-8);
 }
 
+/* Two buttons leave too little room for the text on a tablet, so they go under
+   it, with the main one first. */
+@media (768px <= width < 1024px) {
+  .notice:has(> .notice-actions > :nth-child(2)) {
+    flex-wrap: wrap;
+    padding-block-end: var(--space-16);
+  }
+
+  .notice > .notice-actions:has(> :nth-child(2)) {
+    flex: 1 0 100%;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    margin-block-start: var(--space-4);
+    padding-inline-start: var(--space-24);
+  }
+}
+
 .row-title {
   display: flex;
   flex-wrap: wrap;
@@ -2302,6 +2348,17 @@ button.project > svg {
   }
 }
 
+/* Too narrow for long labels beside the text. */
+@media (width < 360px) {
+  .console-rows[data-beside="roomy"] > li {
+    flex-wrap: wrap;
+  }
+
+  .console-rows[data-beside="roomy"] > li > [data-slot="button"] {
+    flex: 1 0 100%;
+  }
+}
+
 /* Limits */
 
 .limits-now {
@@ -2953,19 +3010,5 @@ button.project > svg {
 @media (width < 768px) {
   .key-section .key-actions > [data-slot="button"] {
     flex: 1 0 100%;
-  }
-}
-
-/* Tablets put the buttons under the text, with the main one first. */
-@media (768px <= width < 1024px) {
-  .notice:has(> .notice-actions[data-under]) {
-    flex-wrap: wrap;
-  }
-
-  .notice > .notice-actions[data-under] {
-    flex: 1 0 100%;
-    flex-direction: row-reverse;
-    justify-content: flex-end;
-    padding-inline-start: var(--space-24);
   }
 }
