@@ -49,6 +49,8 @@ const card = {
         {SITE_NAV.map(({ label, path }) => <a href={path}>{label}</a>)}
       </nav>
       <div class="site-actions">
+        {/* Narrower windows have it in the menu. */}
+        <span class="hidden items-center lg:flex"><ThemeSwitch client:load /></span>
         <a class={buttonVariants()} data-slot="button" href={ROUTES.playground}>
           Playground
           <ArrowUpRight aria-hidden size={16} strokeWidth={1.5} />
@@ -71,10 +73,6 @@ const card = {
     </header>
 
     <main id="main" tabindex="-1"><slot /></main>
-
-    <footer class="site-footer">
-      <span class="footer-theme"><ThemeSwitch client:load /></span>
-    </footer>
 
     <div class="menu-panel" id="menu" popover="auto" role="dialog" aria-label="Menu" tabindex="-1">
       <nav class="menu-list" aria-label="Site"><MenuLinks lang="en" /></nav>

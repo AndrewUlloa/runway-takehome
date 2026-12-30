@@ -251,8 +251,10 @@ const MORE = [
         <p>What the site couldn’t do was tell us when it was wrong. While planning this move, we read the SDK page next to the SDKs themselves. The page asked for Python 3.8, and the package needs 3.9. It said a waiting call gives up after ten minutes, and the default is 30. It spelled one task status <code>CANCELED</code>. The SDKs check for <code>CANCELLED</code>, so code that copied our spelling would never have matched.</p>
         <p>Docs go stale this way all the time. The SDK changes, the page doesn’t, and nothing connects the two.</p>
         <p>So we asked the same question of everything we moved: if this is wrong, what will tell us? For code samples and translations, a build or a script now does. For other things it’s still a person reading carefully, and we’ll say which.</p>
-        <Figure dark={before} alt="The old Quickstart page, with ten sidebar groups and a list of the page’s sections" caption="Before. The Quickstart on the old docs site, in its dark theme." />
-        <Figure dark={afterDark} light={afterLight} alt="The new Quickstart page, titled Make your first video, inside a panel with rounded corners" caption="After. The same page in the new shell, with credits listed before the first step." />
+        <div class="post-pair">
+          <Figure dark={before} alt="The old Quickstart page, with ten sidebar groups and a list of the page’s sections" caption="Before. The Quickstart on the old docs site, in its dark theme." />
+          <Figure dark={afterDark} light={afterLight} alt="The new Quickstart page, titled Make your first video, inside a panel with rounded corners" caption="After. The same page in the new shell, with credits listed before the first step." />
+        </div>
 
         <h2 id="compare">{HEADINGS.compare}</h2>
         <p>At full width the two sites don’t look far apart. The differences showed up when we made the window smaller, copied some code, or sent someone a link. So here they are with numbers on, and the reason for each change.</p>
@@ -452,6 +454,19 @@ const MORE = [
   )) {
     watchFade(panel, "x");
   }
+
+  // Publishing a new version removes the old one's pictures. So once the page is
+  // ready it loads the rest of them, and a page left open doesn't lose any. The
+  // other theme's pictures aren't laid out, and still wait.
+  const loadPictures = () => {
+    for (const image of document.querySelectorAll<HTMLImageElement>(
+      ".post img[loading=lazy]",
+    )) {
+      if (image.getClientRects().length > 0) image.loading = "eager";
+    }
+  };
+  if (document.readyState === "complete") loadPictures();
+  else addEventListener("load", loadPictures, { once: true });
 
   const headings = [...document.querySelectorAll<HTMLElement>(".post h2[id]")];
   const links = document.querySelectorAll<HTMLAnchorElement>(".post-contents a");

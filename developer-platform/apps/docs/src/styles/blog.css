@@ -2,14 +2,10 @@
 @layer components {
   /* A post has no panel, so the whole page scrolls under the header. */
   .shell.post-shell {
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto 1fr;
     height: auto;
     min-height: 100dvh;
     overflow: visible;
-  }
-
-  .post-shell > .site-footer {
-    padding-block: var(--space-12);
   }
 
   html:has(.post-shell) {
@@ -132,6 +128,7 @@
     display: block;
     width: 100%;
     height: auto;
+    max-height: calc(100svh - var(--header) - var(--space-48));
     aspect-ratio: 16 / 9;
     border-radius: var(--radius-xl);
     object-fit: cover;
@@ -326,10 +323,28 @@
     line-height: var(--text-primary--line-height);
   }
 
+  /* A picture fits between the header and the bottom of the window, along with
+     its label and caption. In a very short window only the picture has to fit.
+     Phones hide their toolbars while you scroll, and svh doesn't change when
+     they do, so pictures keep their size. */
   .post-figure {
+    --free: calc(100svh - var(--header));
+    --fit: max(
+      calc(var(--free) - 112px),
+      min(280px, calc(var(--free) - var(--space-24)))
+    );
     display: grid;
+    align-content: start;
     gap: var(--space-12);
+    min-width: 0;
     margin-block: var(--space-8);
+  }
+
+  /* The old page and the new one, as two figures. */
+  .post-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-24);
   }
 
   .post-figure figcaption {
@@ -363,14 +378,25 @@
     justify-content: space-between;
   }
 
+  .post-compare {
+    --shot: calc(var(--fit) * 1961 / 1140);
+  }
+
+  .post-compare[data-device="tablet"] {
+    --shot: calc(var(--fit) * 1896 / 1050);
+  }
+
+  .post-compare[data-device="phone"] {
+    --shot: min(320px, calc(var(--fit) * 1332 / 2748));
+  }
+
   .post-shot {
     position: relative;
+    width: min(100%, var(--shot));
   }
 
   [data-device="phone"] .post-shot {
     justify-self: center;
-    width: 100%;
-    max-width: 320px;
   }
 
   /* The same blue in both themes, because the pictures don't change either. */
@@ -421,6 +447,9 @@
     container-type: inline-size;
     position: relative;
     overflow: hidden;
+  }
+  .post-figure > .device {
+    width: min(100%, calc(var(--fit) * 1961 / 1529));
   }
 
   .device[data-kind="display"] {
@@ -587,7 +616,7 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  @media (width < 640px) {
+  @media (width < 640px), (height < 500px) {
     .post-shot .post-pin {
       width: 18px;
       height: 18px;
@@ -609,6 +638,14 @@
   .post-stacks {
     display: grid;
     gap: var(--space-32);
+  }
+
+  .post-stack {
+    width: min(100%, calc(var(--fit) / 1.665));
+  }
+
+  .post-stack[data-peek="top"] {
+    width: min(100%, calc(var(--fit) / 1.369));
   }
 
   /* Every card is as wide as the stack. --edge is the part of a covered card that
@@ -653,10 +690,47 @@
     object-fit: cover;
   }
 
-  @media (width >= 768px) {
+  /* The first stack is the taller one, at 1.369 times its share of the width. */
+  @media (width >= 768px), (width >= 640px) and (height < 700px) {
     .post-stacks {
       grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
       align-items: start;
+      max-width: calc(var(--fit) / 1.369 * 2.3 / 1.3 + var(--space-32));
+    }
+
+    .post-stacks > .post-stack[data-peek] {
+      width: 100%;
+    }
+  }
+
+  /* A wide, short window, such as an open foldable or a phone on its side. */
+  @media (width >= 640px) and (height < 700px) {
+    .post-pair,
+    .post-compare:not([data-device="phone"]) .post-sides {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-16);
+    }
+
+    .post-compare:not([data-device="phone"]) .post-side {
+      gap: var(--space-8);
+    }
+
+    /* Two phones leave room beside them for the notes. */
+    .post-compare[data-device="phone"] {
+      grid-template-columns:
+        min(60%, calc(2 * var(--shot) + var(--space-16)))
+        minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      column-gap: var(--space-24);
+    }
+
+    .post-compare[data-device="phone"] .post-notes {
+      grid-area: 1 / 2 / span 2;
+      align-content: start;
+      margin-block-start: calc(
+        var(--text-primary--line-height) +
+        var(--space-8)
+      );
     }
   }
 
