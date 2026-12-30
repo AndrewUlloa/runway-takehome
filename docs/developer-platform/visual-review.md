@@ -118,7 +118,7 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 
 | Flow or surface | Files checked | 390 | 768 | 1440 | Open findings |
 | --- | --- | --- | --- | --- | --- |
-| DOC-1 to DOC-9 | Round 2, 426 files, dark and light, 30 December 2026 | Pass | Pass | Pass | Second review points 1 to 6, all small |
+| DOC-1 to DOC-9 | Round 2, 432 files, dark and light, 30 December 2026 | Pass | Pass | Pass | Second review point 6, date order, small |
 | KEY-1 | Round 4, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
 | ACC-1, ACC-2, ACC-9, PRJ-1, Home | Round 5, dark and light, 30 December 2026 | Pass | Pass | Pass | None |
 | BIL-1 | Round 4, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
@@ -260,13 +260,15 @@ The new Compare states pass: ready, adding Aleph 2.0, choosing a video, running,
 1. On phones, the line under the choices in the share dialog scrolls with the form. With three models at 390 × 844, the footer cuts the reason or the error in half. At 320 × 568, the error after a failed try is out of view. The drawings keep that line in the fixed footer, above the buttons.
 2. In the Gifts, Shared and History row menus, the text of the Copy items starts 2 px left of the others, because the gap after the icon is 6 px and not 8 px.
 
-**Commit f279af1 (PR 68).** Both points are fixed. The gift screens match `states-gifts.jpg` in the states the demo has. The ID check and the report screens follow their drawings, in dark and light at 390, 768 and 1440, and the share and report dialogs at 320. No sideways overflow at 390 or wider. Not counted as findings: "Continue the example", the face data policy and gift terms without links, the reason line above Continue, and the extra demo texts. Five small points are open:
+**Commit f279af1 (PR 68).** Both points are fixed. The gift screens match `states-gifts.jpg` in the states the demo has. The ID check and the report screens follow their drawings, in dark and light at 390, 768 and 1440, and the share and report dialogs at 320. No sideways overflow at 390 or wider. Not counted as findings: "Continue the example", the face data policy and gift terms without links, the reason line above Continue, and the extra demo texts. Five small points were found:
 
 1. **ID check, State and Country lists.** 51 states open in the plain menu. It covers the dialog, and the header at 390, and has no search. Expected: the demo's own list with search, which is a sheet on phones.
 2. **Copyright report at 768 and 1440.** The form scrolls, but nothing marks its edges, so content is cut hard. At 1440 × 900 "Type your full name to sign" shows with its field hidden, and the second box is cut in half. Expected: a line or fade where content continues.
 3. **Reports on phones.** "Ask us to remove it", "The page is hidden" and the copyright report show two lines, 16 px apart, under the header. Expected: one.
 4. **Report buttons.** While a report is being sent, Back and Send are both off. The drawing keeps a Close button on. "The page is hidden" has no "Finish later" button, and the drawing does.
 5. **Sample person.** The reporter is Sam Ortiz, who is a member of Northlight in the console. The drawing uses Ana Torres.
+
+**Commit a99c812 (PR 68).** All five points are fixed, checked at 390, 768 and 1440, and at 320 for the report dialogs. State and Country have a search field, a "No states match" line, and a sheet on phones. Long forms fade at the top and bottom. One new small point: at 320, a report that failed to send has three buttons in a row, and "Try again" breaks onto two lines. Expected: one line, for example with "Try again" on a row of its own.
 
 Ask AI passes at commit d46006c (PR 23). It was first checked at 390 to 1920 in both themes. Two findings are fixed: long code lines now fade at the edge, and links in answers match the page. The no answer, error, stopped, long conversation and wide panel states pass too.
 
@@ -335,7 +337,7 @@ The docs shell, measured: 16 px corners and a 1 px border. At 1440 and 768 it st
 
 426 files, exported at 02:30 to 02:33, plus the cover and the 11 page overviews. All page types, menus, states, languages, analytics pages and Ask AI screens were viewed, most in one theme at reading size. The other theme was viewed smaller or checked by size only. Every dark and light pair has the same size.
 
-The three findings from 29 December are fixed. Six small points are open:
+The three findings from 29 December are fixed. Six small points were found. **Points 1 to 5 are fixed**, re-checked the same day in the new exports. Point 6 is open in the drawings: the rule is now month first, and the day-first dates are on almost every screen.
 
 | # | Check | Finding | Expected |
 | --- | --- | --- | --- |
@@ -347,6 +349,8 @@ The three findings from 29 December are fixed. Six small points are open:
 | 6 | V13 | English dates put the day first in the docs ("21 December 2026") and the month first in the emails and playground documents ("December 21") | One order on every surface. Month first matches the American spelling used elsewhere |
 
 Passes: the rounded shell while scrolling, the fades on the side navigation, the one-row footer from 768 up, the signed-in menus, the expired email link, the video result states and the analytics totals. The page overviews match the artboard list, with one row for each group and no overlaps.
+
+**Later exports, 432 files.** Six new screens for an API key pasted into Ask AI, the two new buttons on the "no answer" screens, and the new Agents line color in light analytics all pass. Every other file is unchanged from the reviewed set, apart from the fixes above.
 
 Notes that do not block:
 
