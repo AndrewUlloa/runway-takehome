@@ -11,8 +11,6 @@ const NEAR_END = 48;
 /** The time in which the list covers about two thirds of the way that is left,
  * in milliseconds. New lines join the same movement. */
 const GLIDE = 90;
-/** After a pause, such as a hidden tab, the list doesn't leap. */
-const LONGEST_FRAME = 50;
 
 const isStill = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -30,6 +28,15 @@ export function useFollow(count: number, isAsking: boolean) {
   const rest = useCallback(() => {
     cancelAnimationFrame(frame.current);
     frame.current = 0;
+  }, []);
+
+  /** Someone on a link or button of an answer, by keyboard, keeps it in view. */
+  const isHeld = useCallback(() => {
+    const focused = document.activeElement;
+    return (
+      focused?.matches(":focus-visible") &&
+      (content.current?.contains(focused) ?? false)
+    );
   }, []);
 
   const snap = useCallback(() => {
@@ -53,9 +60,10 @@ export function useFollow(count: number, isAsking: boolean) {
     const step = (now: number) => {
       frame.current = 0;
       const box = list.current;
-      if (!(box && following.current)) return;
+      if (!(box && following.current) || isHeld()) return;
       const end = box.scrollHeight - box.clientHeight;
-      const passed = Math.min(Math.max(now - before, 0), LONGEST_FRAME);
+      // A slow device takes larger steps, and arrives in the same time.
+      const passed = Math.max(now - before, 0);
       before = now;
       at += (end - at) * (1 - Math.exp(-passed / GLIDE));
       if (end - at < 0.5) {
@@ -67,7 +75,7 @@ export function useFollow(count: number, isAsking: boolean) {
       frame.current = requestAnimationFrame(step);
     };
     frame.current = requestAnimationFrame(step);
-  }, [snap]);
+  }, [isHeld, snap]);
 
   const toEnd = useCallback((how: () => void) => {
     following.current = true;
@@ -85,6 +93,7 @@ export function useFollow(count: number, isAsking: boolean) {
     if (!(box && content.current)) return;
     const left = () => box.scrollHeight - box.clientHeight - box.scrollTop;
     const observer = new ResizeObserver((entries) => {
+      if (isHeld()) following.current = false;
       if (!following.current) setAtEnd(left() < NEAR_END);
       // The panel itself changed size, for example for a keyboard.
       else if (entries.some(({ target }) => target === box)) snap();
@@ -108,7 +117,7 @@ export function useFollow(count: number, isAsking: boolean) {
       observer.disconnect();
       box.removeEventListener("scroll", onScroll);
     };
-  }, [glide, rest, snap]);
+  }, [glide, isHeld, rest, snap]);
 
   return { list, content, atEnd, glideToEnd: () => toEnd(glide) };
 }
