@@ -6,11 +6,15 @@ const PAGES = [
   "share/:id",
   "gift/:code",
   "sign-up",
+  "log-in",
+  "reset-password",
+  "support",
   "console",
   "console/keys",
   "console/usage",
   "console/requests",
   "console/billing",
+  "console/help",
 ];
 
 /** The workspace, which has its own lockfile inside Cutroom's repository. */
@@ -20,6 +24,8 @@ const nextConfig: NextConfig = {
   agentRules: false,
   allowedDevOrigins: ["127.0.0.1"],
   devIndicators: false,
+  // The root layout needs a language, which an unknown address may not have.
+  experimental: { globalNotFound: true },
   outputFileTracingRoot: root,
   poweredByHeader: false,
   transpilePackages: ["@repo/shared"],

@@ -1,0 +1,258 @@
+/* The API reference. Fields sit on the left, with code beside them. */
+
+.reference {
+  grid-template-columns: minmax(0, 552fr) minmax(0, 472fr);
+  grid-template-rows: auto 1fr;
+  max-width: 1160px;
+  margin-inline: auto;
+  gap: 0 var(--space-40);
+  padding-inline: var(--space-48);
+}
+
+.reference-head,
+.reference-body {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.reference-side {
+  position: sticky;
+  inset-block-start: calc(var(--header) + var(--space-24));
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+  max-height: calc(100dvh - var(--header) - var(--space-48));
+  overflow-y: auto;
+  overscroll-behavior: auto;
+  scrollbar-width: thin;
+}
+
+.reference-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-16);
+}
+
+.reference-side .code-bar {
+  min-height: calc(var(--size-control-m) + 2 * var(--space-8) + 1px);
+}
+
+.reference-side [data-slot="select-trigger"] {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.reference-side .code-tag {
+  margin-inline-start: var(--space-4);
+}
+
+/* A page gives its first section room above. A code panel needs none. */
+.article .reference-side .code-panel {
+  margin-block-start: 0;
+}
+
+.reference-side .code-panel[hidden] {
+  display: none;
+}
+
+.reference-sample[aria-busy="true"] .code-panel {
+  opacity: 0.5;
+}
+
+.article .reference-notice {
+  padding: var(--space-8) var(--space-16) 0;
+  color: var(--color-text-danger);
+  font-size: var(--text-secondary);
+}
+
+.article .reference-empty {
+  padding: var(--space-12) var(--space-16);
+  color: var(--color-text-secondary);
+}
+
+.article .reference-caption {
+  margin-block-end: calc(var(--space-8) * -1);
+  color: var(--color-text-primary);
+  font-size: var(--text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.response-title {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.article .address {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-12);
+  margin-block-start: var(--space-40);
+  padding: var(--space-8) var(--space-12);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-secondary);
+  font-family: var(--font-mono);
+  font-size: var(--text-secondary);
+  line-height: var(--text-primary--line-height);
+}
+
+.address strong {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.article .address code {
+  color: inherit;
+  font-size: inherit;
+}
+
+.article .address code:only-child {
+  color: var(--color-text-primary);
+}
+
+.reference-notes {
+  display: grid;
+  gap: var(--space-8);
+  margin-block-start: var(--space-24);
+}
+
+.reference-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+.reference-section + .reference-section {
+  margin-block-start: var(--space-16);
+}
+
+.reference-section h3 {
+  margin: 0;
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+}
+
+.variant-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-8) var(--space-12);
+  font-size: var(--text-primary);
+}
+
+.variant-value {
+  display: flex;
+  gap: var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+.fields dt > code {
+  font-size: var(--text-secondary);
+}
+
+.field-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-16);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.field-values code,
+.field-meanings code {
+  font-size: var(--text-secondary);
+}
+
+.field-meanings {
+  display: grid;
+  gap: var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.field-more summary {
+  width: fit-content;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.field-more[open] > summary {
+  margin-block-end: var(--space-8);
+}
+
+.fields .field-groups {
+  display: grid;
+  gap: var(--space-16);
+  margin-block-start: var(--space-12);
+}
+
+.field-group {
+  min-width: 0;
+  padding-inline-start: var(--space-16);
+  border-inline-start: 1px solid var(--color-border-default);
+}
+
+.reference-body section > .field-group {
+  margin-block-start: var(--space-24);
+}
+
+.field-group .fields {
+  margin-block-start: var(--space-8);
+}
+
+.field-group .fields > div:last-child {
+  padding-block-end: 0;
+}
+
+.article .field-when {
+  color: var(--color-text-primary);
+  font-size: var(--text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.field-when + p {
+  font-size: var(--text-primary);
+}
+
+.operations code {
+  font-size: var(--text-secondary);
+}
+
+@container page (width < 934px) {
+  .reference {
+    grid-template-columns: minmax(0, var(--container-prose));
+    grid-template-rows: none;
+    padding-inline: var(--space-gutter);
+  }
+
+  .reference-side {
+    position: static;
+    grid-column: 1;
+    grid-row: auto;
+    max-height: none;
+    overflow: visible;
+    margin-block-start: var(--space-16);
+  }
+
+  .reference-tools {
+    display: none;
+  }
+
+  .article .address {
+    margin-block-start: var(--space-16);
+  }
+}
+
+@media (width < 768px), (pointer: coarse) {
+  .field-more summary {
+    min-height: var(--size-touch-target);
+    align-content: center;
+  }
+}

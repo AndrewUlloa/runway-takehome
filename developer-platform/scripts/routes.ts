@@ -15,9 +15,16 @@ interface Rule {
 }
 interface Config {
   /** The docs app's own routes pick the Markdown file. A `path` in a rewrite's
-   * destination can't: Vercel answers 404 when it names a static file. */
+   * destination can't: Vercel answers 404 when it names a static file. The ones
+   * after "handle" are for addresses with no file, which show the 404 page. */
   services: {
-    docs: { routes: { src: string; has: Condition[]; dest: string }[] };
+    docs: {
+      routes: (
+        | { src: string; has: Condition[]; dest: string }
+        | { handle: "filesystem" }
+        | { src: string; dest: string; status: number }
+      )[];
+    };
   };
   headers: (Rule & { headers: { key: string; value: string }[] })[];
   rewrites: (Rule & {
@@ -50,7 +57,10 @@ export function route(path: string, accept = "") {
   const app = config.rewrites.find(match)?.destination.service;
   if (!app) throw new Error(`No app answers ${path}.`);
   if (app === "docs")
-    for (const { src, has, dest } of config.services.docs.routes) {
+    for (const item of config.services.docs.routes) {
+      // The preview looks for the file, and answers 404 without one.
+      if (!("has" in item)) break;
+      const { src, has, dest } = item;
       const found = has.every(holds) && path.match(new RegExp(src));
       if (found) return { service: app, path: fill(dest, found), headers };
     }

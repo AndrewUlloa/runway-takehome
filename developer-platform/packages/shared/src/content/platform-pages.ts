@@ -233,6 +233,79 @@ ${t("The requests in this demo are made up.")}
 ${linked("See [usage] for totals.", ROUTES.usage)}
 `,
   }),
+  ...page({
+    path: ROUTES.logIn,
+    title: "Log in",
+    summary: "Log in with Google, Apple or your email address and password.",
+    description: "Log in to the sample account for this demo.",
+    art: CONSOLE_ART,
+    related: [ROUTES.resetPassword, ROUTES.signUp, ROUTES.support],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("Log in the same way you signed up: with Google, Apple, or an email address and password.")}
+
+${t("After an email about a login from a new device, you can confirm that it was you or change your password.")}
+
+${t("This demo fills in sample details and never accepts real ones.")}
+
+${linked("Forgot your password? [Reset it]. New here? [Create your account].", ROUTES.resetPassword, ROUTES.signUp)}
+`,
+  }),
+  ...page({
+    path: ROUTES.resetPassword,
+    title: "Reset your password",
+    summary: "Get a link by email, then choose a new password.",
+    description: "Go through a sample password reset. No email is sent.",
+    art: CONSOLE_ART,
+    related: [ROUTES.logIn, ROUTES.support],
+    langs: ["en"],
+    body: (t, linked) => `
+1. ${t("Enter your email address. If it has an account, you get a link.")}
+2. ${t("Open the link. It works once, for 1 hour.")}
+3. ${t("Choose a password with at least 12 characters.")}
+
+${t("Saving it logs you out on every other device. Your API keys still work.")}
+
+${t("This demo sends no email and never accepts a real password.")}
+
+${linked("If the email doesn't arrive, [contact support].", ROUTES.support)}
+`,
+  }),
+  ...page({
+    path: ROUTES.support,
+    title: "Contact support",
+    summary: "Write to support without logging in.",
+    description: "A sample support form for people who can't log in.",
+    art: CONSOLE_ART,
+    related: [ROUTES.logIn, ROUTES.resetPassword],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("Choose a topic. You don't need to log in.")}
+
+${t("The email address and the message are samples. You can't type your own in this demo, and nothing is sent or saved.")}
+
+${linked("With an account, use [Help] in the console, which can add the details of a request.", ROUTES.help)}
+`,
+  }),
+  ...page({
+    path: ROUTES.help,
+    title: "Help",
+    summary:
+      "Send support a message from the console, with the details of a failed request.",
+    description: "Write to support, or look up an error.",
+    art: CONSOLE_ART,
+    related: [ROUTES.requests, ROUTES.support],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("Choose a topic and say what happened.")}
+
+${t("When you open Help from a failed request, its ID, failure code, key name and time are added. Your full key and your prompt never are.")}
+
+${t("This demo doesn't send or save your message.")}
+
+${linked("Find a failed request in [requests].", ROUTES.requests)}
+`,
+  }),
 ];
 
 /** Pages that no search engine, assistant or sitemap should list. They hold one

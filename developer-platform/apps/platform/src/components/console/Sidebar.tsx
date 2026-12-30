@@ -67,10 +67,10 @@ export function Sidebar({
         </div>
       ))}
       <div className="nav-foot">
-        <span className="nav-item">
+        <NavLink href={localPath(ROUTES.help, lang)}>
           <CircleQuestionMark {...icon} />
           <span className="nav-label">{t("Help")}</span>
-        </span>
+        </NavLink>
         {children}
       </div>
     </>

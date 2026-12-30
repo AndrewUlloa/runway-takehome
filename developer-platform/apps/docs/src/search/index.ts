@@ -23,6 +23,14 @@ const plain = (markdown: string) =>
     .replace(/^---[\s\S]*?\n---/, "")
     .replace(/\]\([^)]*\)/g, "]")
     .replace(/https?:\/\/\S+/g, "");
+/** A reference page repeats its request in every language, and its example
+ * responses. Its fields say what it's about, so search reads only those. */
+const textOf = ({ markdown, type }: Page) =>
+  type === "reference"
+    ? markdown
+        .replace(/\n### \d{3} response[\s\S]*?(?=\n## )/, "")
+        .replace(/\n## Samples\n[\s\S]*/, "")
+    : markdown;
 const headingsOf = (markdown: string) =>
   [...plain(markdown).matchAll(/^#{2,3} (.+)$/gm)].map(([, text]) => text);
 
@@ -68,7 +76,8 @@ export function entriesFor(lang: Lang): Entry[] {
     if (!codes.has(code.title)) codes.set(code.title, code);
   return [
     ...pages.map((page): Entry => {
-      const { path, title, description, summary, markdown } = page;
+      const { path, title, description, summary } = page;
+      const markdown = textOf(page);
       const isLog = path === ROUTES.changelog;
       return {
         path,

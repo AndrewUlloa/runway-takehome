@@ -6,6 +6,7 @@ import { useDemo } from "@repo/shared/sim/use-demo";
 import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
 import { useRef, useState } from "react";
 import { termsStep } from "../terms";
+import { useLogIn } from "./log-in";
 import { type SignUpStep, signUpSteps } from "./sign-up-steps";
 
 interface Copy {
@@ -19,6 +20,7 @@ interface Copy {
 export function useGate(returnTo?: () => HTMLElement | null) {
   const text = useText();
   const state = useDemo();
+  const logIn = useLogIn();
   const [step, setStep] = useState<SignUpStep | "terms">("sign-up");
   const [open, setOpen] = useState(false);
   const [agreed, setAgreed] = useState(false);
@@ -49,6 +51,7 @@ export function useGate(returnTo?: () => HTMLElement | null) {
   const steps: Record<SignUpStep | "terms", () => DialogStep> = {
     ...signUpSteps({
       text,
+      logIn,
       go: setStep,
       copy: copy.signUp,
       onDone: () => (termsDue ? setStep("terms") : finish()),

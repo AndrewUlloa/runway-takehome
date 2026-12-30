@@ -24,7 +24,7 @@ import { Loading, Message } from "../Message";
 import { Notice } from "../Notice";
 import { SampleButton } from "../SampleButton";
 import { type Console, keyName, useClock, useConsole } from "../use-console";
-import { setQuery, useEnvironment, useQuery } from "../use-query";
+import { openInPlace, setQuery, useEnvironment, useQuery } from "../use-query";
 import { RequestDetail } from "./RequestDetail";
 import { chargeOf, STATUSES, sentAt, statusName, TONES } from "./status";
 
@@ -49,16 +49,6 @@ const linkTo = (id: string) => {
   const url = new URL(location.href);
   url.searchParams.set("request", id);
   return `${url.pathname}${url.search}`;
-};
-
-/** Opens a request in place. A press that asks for a new tab still gets one. */
-const openRequest = (event: MouseEvent, id: string) => {
-  if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0)
-    return;
-  event.preventDefault();
-  setQuery({ request: id }, true);
-  document.getElementById("main")?.scrollTo(0, 0);
-  window.scrollTo(0, 0);
 };
 
 function RequestList({
@@ -465,7 +455,9 @@ function RequestTable({
                   className="row-link"
                   data-id={request.id}
                   href={linkTo(request.id)}
-                  onClick={(event) => openRequest(event, request.id)}
+                  onClick={(event) =>
+                    openInPlace(event, { request: request.id })
+                  }
                 >
                   {sent}
                 </a>
@@ -492,7 +484,7 @@ function RequestTable({
             <a
               data-id={request.id}
               href={linkTo(request.id)}
-              onClick={(event) => openRequest(event, request.id)}
+              onClick={(event) => openInPlace(event, { request: request.id })}
             >
               <span className="request-card">
                 <span className="font-medium">{model}</span>

@@ -35,6 +35,7 @@ import { termsStep } from "../terms";
 import { CodePane } from "./CodePane";
 import { clipOf } from "./clips";
 import { useNow, useOnline } from "./hooks";
+import { useLogIn } from "./log-in";
 import { DownloadLink, ResultPane } from "./ResultPane";
 import { isWithheld } from "./runs";
 import { type Outcome, Settings } from "./Settings";
@@ -118,6 +119,7 @@ function Workspace({
   start?: string;
 }) {
   const text = useText();
+  const logIn = useLogIn();
   const { t, to, clock, credits, dollars, monthDay, trialCredits } = text;
   const [initial] = useState(() => {
     const params = new URLSearchParams(search);
@@ -408,6 +410,7 @@ function Workspace({
   const steps: Record<Step, () => DialogStep> = {
     ...signUpSteps({
       text,
+      logIn,
       go: setStep,
       onDone: () => (needsTerms(state) ? setStep("terms") : start()),
     }),

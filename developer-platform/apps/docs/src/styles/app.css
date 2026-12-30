@@ -2,5 +2,7 @@
 @import "./docs.css" layer(components);
 @import "./articles.css" layer(components);
 @import "./ask.css" layer(components);
+@import "./api.css" layer(components);
 @import "./releases.css" layer(components);
 @import "./search.css" layer(components);
+@import "./analytics.css" layer(components);

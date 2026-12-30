@@ -33,4 +33,4 @@ The SDKs retry a `429` a few times on their own. If it keeps coming back, hold t
 
 ## Get more room
 
-Your [tier](/usage/tiers) goes up by itself as you buy credits. If you need more than the highest tier, or a promised number of tasks at once, ask for an exception on your project's usage page.
+Your [tier](/usage/tiers) goes up by itself as you buy credits. If you need more than the highest tier, or a promised number of tasks at once, ask for an exception on your usage page.

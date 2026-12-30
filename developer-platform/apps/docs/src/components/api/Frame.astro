@@ -1,0 +1,57 @@
+---
+// The frame of a reference page: the title, the code beside it, and the fields
+// below. On a phone the code comes before the fields.
+import { UPDATED } from "@repo/shared/content/page";
+import { API_VERSION } from "@repo/shared/sim/request";
+import { REFERENCE_NAV } from "../../api/reference";
+import { t } from "../../api/text";
+import { findPage } from "../../content/pages";
+import Docs from "../../layouts/Docs.astro";
+import Breadcrumbs from "../docs/Breadcrumbs.astro";
+import { CopyPage } from "../docs/CopyPage";
+import PageTools from "../docs/PageTools.astro";
+import Rich from "../docs/Rich.astro";
+
+interface Props {
+  path: string;
+  title: string;
+  summary: string;
+  crumbs: readonly { label: string; href?: string }[];
+  headings: readonly { id: string; label: string }[];
+}
+
+const { path, title, summary, crumbs, headings } = Astro.props;
+const markdown = findPage(path)?.markdown ?? "";
+const version = t("API version {version}", { version: API_VERSION });
+---
+
+<Docs lang="en" section="api" groups={REFERENCE_NAV}>
+  <div class="page reference article">
+    <div class="reference-head">
+      {crumbs.length > 1 && <Breadcrumbs lang="en" items={crumbs} />}
+      <h1>{title}</h1>
+      <p class="summary"><Rich text={summary} /></p>
+      <PageTools place="bar" lang="en" path={path} markdown={markdown} updated={UPDATED} headings={headings} note={version} />
+      <slot name="address" />
+    </div>
+    <div class="reference-side">
+      <div class="reference-tools">
+        <CopyPage client:load href={`${path}.md`} markdown={markdown} />
+        <p class="updated">{version}</p>
+      </div>
+      <slot name="code" />
+    </div>
+    <div class="reference-body"><slot /></div>
+  </div>
+</Docs>
+
+<script>
+  // A long group can put the current page out of sight.
+  const list = document.querySelector<HTMLElement>(".sidebar");
+  const item = list?.querySelector<HTMLElement>('[aria-current="page"]');
+  if (list && item) {
+    const below =
+      item.getBoundingClientRect().bottom - list.getBoundingClientRect().bottom;
+    if (below > 0) list.scrollTop += below + list.clientHeight / 2;
+  }
+</script>

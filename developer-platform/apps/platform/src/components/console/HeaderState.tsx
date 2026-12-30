@@ -3,9 +3,11 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { balance } from "@repo/shared/sim/store";
+import { isFinished, readTask } from "@repo/shared/sim/task";
 import { useDemo } from "@repo/shared/sim/use-demo";
 import { ButtonLink } from "@repo/shared/ui/button";
 import { Plus } from "lucide-react";
+import { useNow } from "../playground/hooks";
 
 /** The playground works without an account until the first run. */
 export const PlaygroundAccount = localized(function PlaygroundAccount() {
@@ -27,6 +29,8 @@ export const PlaygroundAccount = localized(function PlaygroundAccount() {
 function CreditsLink({ trial = false }: { trial?: boolean }) {
   const { t, to, credits, trialCredits } = useText();
   const state = useDemo();
+  // An open run holds its credits, and gives them back if it fails.
+  useNow(state?.runs.some((run) => !isFinished(readTask(run))) ?? false);
   const funds = state ? balance(state) : { trial: 0, paid: 0 };
   return (
     <ButtonLink

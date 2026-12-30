@@ -24,6 +24,7 @@ import {
   Thumb,
   useDemoState,
 } from "./List";
+import { useLogIn } from "./log-in";
 import { isImage, isOver, outcomeOf, playgroundRuns } from "./runs";
 import { useGate } from "./use-gate";
 
@@ -33,6 +34,7 @@ type Filter = "all" | "images" | "videos" | "unfinished";
 export const History = localized(function History() {
   const { t, to } = useText();
   const state = useDemo();
+  const logIn = useLogIn();
   const demo = useDemoState();
   const { gate, gateDialog } = useGate(() =>
     document.getElementById("list-title"),
@@ -44,28 +46,33 @@ export const History = localized(function History() {
       <ListPage title={title}>
         <ListMessage
           actions={
-            <Button
-              onClick={() =>
-                gate(
-                  {
-                    signUp: {
-                      title: t("Sign up to save your runs"),
-                      description: t(
-                        "New accounts get {count} trial credits, with no card needed.",
-                        { count: "100" },
-                      ),
+            <>
+              <ButtonLink href={logIn} size="lg">
+                {t("Log in")}
+              </ButtonLink>
+              <Button
+                onClick={() =>
+                  gate(
+                    {
+                      signUp: {
+                        title: t("Sign up to save your runs"),
+                        description: t(
+                          "New accounts get {count} trial credits, with no card needed.",
+                          { count: "100" },
+                        ),
+                      },
                     },
-                  },
-                  () => {},
-                )
-              }
-              size="lg"
-              variant="primary"
-            >
-              {t("Sign up")}
-            </Button>
+                    () => {},
+                  )
+                }
+                size="lg"
+                variant="primary"
+              >
+                {t("Sign up")}
+              </Button>
+            </>
           }
-          title={t("Sign up to see your runs")}
+          title={t("Log in to see your runs")}
         >
           {t(
             "We save them to your account. You can try the starting points without one.",

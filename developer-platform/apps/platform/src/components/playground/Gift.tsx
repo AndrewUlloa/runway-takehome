@@ -147,16 +147,21 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
             <q>{t(GIFT.note)}</q>
           </p>
         </div>
-        <Button
-          className="justify-self-start max-md:w-full"
-          onClick={claim}
-          size="lg"
-          variant="primary"
-        >
-          {state?.account
-            ? t("Claim {credits}", { credits: amount })
-            : t("Sign up and claim")}
-        </Button>
+        <div className="flex flex-wrap gap-2 max-md:grid">
+          <Button onClick={claim} size="lg" variant="primary">
+            {state?.account
+              ? t("Claim {credits}", { credits: amount })
+              : t("Sign up and claim")}
+          </Button>
+          {!state?.account && (
+            <ButtonLink
+              href={`${to(ROUTES.logIn)}?next=${encodeURIComponent(to(`/gift/${code}`))}`}
+              size="lg"
+            >
+              {t("Log in and claim")}
+            </ButtonLink>
+          )}
+        </div>
         <dl className="grid gap-4">
           {facts.map(({ title, text }) => (
             <div key={title}>

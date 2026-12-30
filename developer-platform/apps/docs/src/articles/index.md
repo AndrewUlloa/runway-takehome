@@ -16,6 +16,12 @@ updated: 2026-12-30
 
 ::browse
 
+## Latest changes
+
+::latest
+
+[See every change](/changelog)
+
 ## Build with an AI tool
 
 ```cards

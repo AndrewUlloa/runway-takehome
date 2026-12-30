@@ -9,6 +9,8 @@ import { socialTags } from "@repo/shared/content/social";
 import { type Group, wordsFor } from "@repo/shared/content/translate";
 import { describe, expect, it } from "vitest";
 import { route } from "../../../../scripts/routes";
+import { OPERATIONS } from "../api/operations";
+import spec from "../api/spec.json";
 import { RELEASE_PAGES } from "../releases/pages";
 import { CONTENT } from "./content";
 import {
@@ -166,7 +168,7 @@ describe("discovery files", () => {
         .filter(
           (file) =>
             file.endsWith(".astro") &&
-            !/^(\[|releases|changelog)/.test(file) &&
+            !/^(\[|api|releases|changelog|docs-analytics)/.test(file) &&
             !unlisted.includes(file),
         )
         .map((file) => `/${file.replace(".astro", "")}`),
@@ -175,9 +177,19 @@ describe("discovery files", () => {
         .map((file) => `/${file.replace("/page.tsx", "")}`)
         .filter((path) => !UNLISTED.includes(path)),
     ].flatMap(everyLanguage);
+    // One file makes a page for each operation in Runway's API. In English only.
+    const reference = [
+      "/api",
+      ...spec.map(({ at }) => OPERATIONS.find((entry) => entry.at === at)?.id),
+    ].map((id) => (id === "/api" ? id : `/api/${id}`));
     const written = CONTENT.map(({ path, lang }) => localPath(path, lang));
     expect(PAGES.map(({ path }) => path).sort()).toEqual(
-      [...built, ...written, ...RELEASE_PAGES.map(({ path }) => path)].sort(),
+      [
+        ...built,
+        ...written,
+        ...reference,
+        ...RELEASE_PAGES.map(({ path }) => path),
+      ].sort(),
     );
     for (const { path } of PAGES) {
       expect(llms()).toContain(`(${SITE}${markdownPath(path)})`);
@@ -331,6 +343,37 @@ describe("translated pages", () => {
       "packages/shared/src/components/ui/popover.tsx": ["shared"],
       "apps/platform/src/components/console/Billing.tsx": ["shared", "billing"],
       "apps/platform/src/components/console/Keys.tsx": ["shared", "keys"],
+      "apps/platform/src/components/console/account/LogIn.tsx": [
+        "shared",
+        "log-in",
+      ],
+      "apps/platform/src/components/console/account/ResetPassword.tsx": [
+        "shared",
+        "log-in",
+      ],
+      "apps/platform/src/components/console/account/sample.tsx": [
+        "shared",
+        "log-in",
+      ],
+      "apps/platform/src/components/console/help/Help.tsx": [
+        "shared",
+        "console",
+        "help",
+      ],
+      "apps/platform/src/components/console/help/Support.tsx": [
+        "shared",
+        "help",
+      ],
+      "apps/platform/src/components/console/help/SupportForm.tsx": [
+        "shared",
+        "help",
+      ],
+      "apps/platform/src/components/console/keys/KeyDetail.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
       "apps/platform/src/components/console/SignUp.tsx": ["shared", "sign-up"],
       "apps/platform/src/components/playground/PlaygroundNav.tsx": ["nav"],
       "apps/platform/src/components/playground/Compare.tsx": [

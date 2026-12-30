@@ -26,12 +26,26 @@ export function useAccount(): DemoState | null {
   );
 }
 
-/** Reads a flag such as ?add once, then drops it, so a reload doesn't repeat
- * the action. */
-export function takeFlag(name: string): boolean {
+/** Where to go after logging in. Only a page on this site can be next. */
+export function nextPage(fallback: string): string {
+  const next = new URLSearchParams(location.search).get("next");
+  if (!next?.startsWith("/")) return fallback;
+  const url = new URL(next, location.origin);
+  return url.origin === location.origin
+    ? `${url.pathname}${url.search}${url.hash}`
+    : fallback;
+}
+
+/** Reads a value from the address once, then drops it, so a reload doesn't
+ * repeat the action. */
+export function takeParam(name: string): string | null {
   const url = new URL(location.href);
-  if (!url.searchParams.has(name)) return false;
+  const value = url.searchParams.get(name);
+  if (value === null) return null;
   url.searchParams.delete(name);
   history.replaceState(null, "", url);
-  return true;
+  return value;
 }
+
+/** The same, for a flag such as ?add. */
+export const takeFlag = (name: string) => takeParam(name) !== null;

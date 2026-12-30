@@ -17,6 +17,8 @@ export type SignUpStep = "sign-up" | "code-sent";
 
 interface Options {
   text: Text;
+  /** The log in page, which comes back to this one. */
+  logIn: string;
   go: (step: SignUpStep) => void;
   onDone: () => void;
   /** Replaces the words about a run, for the other pages. */
@@ -26,6 +28,7 @@ interface Options {
 /** A short sign-up that keeps the draft on screen behind it. */
 export function signUpSteps({
   text: { t },
+  logIn,
   go,
   onDone,
   copy,
@@ -60,6 +63,12 @@ export function signUpSteps({
                 "Before your first run, we'll ask you to agree to the [Terms of Use] and [Usage Policy]. The [Privacy Policy] explains how we use your details.",
               )}
             />
+          </p>
+          <p className="text-center text-text-secondary">
+            {t("Already have an account?")}{" "}
+            <a className="text-link" href={logIn}>
+              {t("Log in")}
+            </a>
           </p>
         </div>
       ),

@@ -345,6 +345,7 @@
       "cli": "runway tasks get YOUR_ID",
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nresult = client.tasks.retrieve(\"YOUR_ID\")\n\nprint(result)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.tasks.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.tasks.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/tasks/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/tasks/YOUR_ID\", { headers });\nif (!response.ok) throw new Error(await response.text());\n\nconsole.log(await response.json());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.get(\n    \"https://api.dev.runwayml.com/v1/tasks/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()\n\nprint(response.json())",
@@ -361,6 +362,7 @@
       "cli": "runway tasks cancel YOUR_ID",
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nclient.tasks.delete(\"YOUR_ID\")",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nawait client.tasks.delete(\"YOUR_ID\");",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nawait client.tasks.delete(\"YOUR_ID\");",
       "curl": "curl --fail-with-body -X DELETE \"https://api.dev.runwayml.com/v1/tasks/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/tasks/YOUR_ID\", { method: \"DELETE\", headers });\nif (!response.ok) throw new Error(await response.text());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.delete(\n    \"https://api.dev.runwayml.com/v1/tasks/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()",
@@ -410,6 +412,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nfor item in client.routers.list():\n    print(item)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.routers.list()) {\n  console.log(item);\n}",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.routers.list()) {\n  console.log(item);\n}",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/routers\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst url = new URL(\"https://api.dev.runwayml.com/v1/routers\");\n\nwhile (true) {\n  const response = await fetch(url, { headers });\n  if (!response.ok) throw new Error(await response.text());\n  const page = await response.json();\n  for (const item of page.data) console.log(item);\n  if (!page.hasMore) break;\n  url.searchParams.set(\"cursor\", page.nextCursor);\n}",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nparams = {}\n\nwhile True:\n    response = httpx.get(\n        \"https://api.dev.runwayml.com/v1/routers\",\n        headers=headers,\n        params=params,\n    )\n    response.raise_for_status()\n    page = response.json()\n    for item in page[\"data\"]:\n        print(item)\n    if not page[\"hasMore\"]:\n        break\n    params[\"cursor\"] = page[\"nextCursor\"]",
@@ -425,6 +428,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nresult = client.routers.retrieve(\"YOUR_ID\")\n\nprint(result)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.routers.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.routers.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/routers/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/routers/YOUR_ID\", { headers });\nif (!response.ok) throw new Error(await response.text());\n\nconsole.log(await response.json());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.get(\n    \"https://api.dev.runwayml.com/v1/routers/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()\n\nprint(response.json())",
@@ -457,6 +461,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nclient.routers.delete(\"YOUR_ID\")",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nawait client.routers.delete(\"YOUR_ID\");",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nawait client.routers.delete(\"YOUR_ID\");",
       "curl": "curl --fail-with-body -X DELETE \"https://api.dev.runwayml.com/v1/routers/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/routers/YOUR_ID\", { method: \"DELETE\", headers });\nif (!response.ok) throw new Error(await response.text());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.delete(\n    \"https://api.dev.runwayml.com/v1/routers/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()",
@@ -472,6 +477,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nfor item in client.routers.list_requests(\"YOUR_ID\"):\n    print(item)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.routers.listRequests(\"YOUR_ID\")) {\n  console.log(item);\n}",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.routers.listRequests(\"YOUR_ID\")) {\n  console.log(item);\n}",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/routers/YOUR_ID/requests\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst url = new URL(\"https://api.dev.runwayml.com/v1/routers/YOUR_ID/requests\");\n\nwhile (true) {\n  const response = await fetch(url, { headers });\n  if (!response.ok) throw new Error(await response.text());\n  const page = await response.json();\n  for (const item of page.data) console.log(item);\n  if (!page.hasMore) break;\n  url.searchParams.set(\"cursor\", page.nextCursor);\n}",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nparams = {}\n\nwhile True:\n    response = httpx.get(\n        \"https://api.dev.runwayml.com/v1/routers/YOUR_ID/requests\",\n        headers=headers,\n        params=params,\n    )\n    response.raise_for_status()\n    page = response.json()\n    for item in page[\"data\"]:\n        print(item)\n    if not page[\"hasMore\"]:\n        break\n    params[\"cursor\"] = page[\"nextCursor\"]",
@@ -723,6 +729,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nresult = client.workflows.list()\n\nprint(result)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.workflows.list();\n\nconsole.log(result);",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.workflows.list();\n\nconsole.log(result);",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/workflows\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/workflows\", { headers });\nif (!response.ok) throw new Error(await response.text());\n\nconsole.log(await response.json());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.get(\n    \"https://api.dev.runwayml.com/v1/workflows\",\n    headers=headers,\n)\nresponse.raise_for_status()\n\nprint(response.json())",
@@ -738,6 +745,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nresult = client.workflows.retrieve(\"YOUR_ID\")\n\nprint(result)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.workflows.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.workflows.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/workflows/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/workflows/YOUR_ID\", { headers });\nif (!response.ok) throw new Error(await response.text());\n\nconsole.log(await response.json());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.get(\n    \"https://api.dev.runwayml.com/v1/workflows/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()\n\nprint(response.json())",
@@ -770,6 +778,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nresult = client.workflow_invocations.retrieve(\"YOUR_ID\")\n\nprint(result)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.workflowInvocations.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.workflowInvocations.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/workflow_invocations/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/workflow_invocations/YOUR_ID\", { headers });\nif (!response.ok) throw new Error(await response.text());\n\nconsole.log(await response.json());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.get(\n    \"https://api.dev.runwayml.com/v1/workflow_invocations/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()\n\nprint(response.json())",
@@ -802,6 +811,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nfor item in client.avatars.list():\n    print(item)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.avatars.list()) {\n  console.log(item);\n}",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.avatars.list()) {\n  console.log(item);\n}",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/avatars\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst url = new URL(\"https://api.dev.runwayml.com/v1/avatars\");\n\nwhile (true) {\n  const response = await fetch(url, { headers });\n  if (!response.ok) throw new Error(await response.text());\n  const page = await response.json();\n  for (const item of page.data) console.log(item);\n  if (!page.hasMore) break;\n  url.searchParams.set(\"cursor\", page.nextCursor);\n}",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nparams = {}\n\nwhile True:\n    response = httpx.get(\n        \"https://api.dev.runwayml.com/v1/avatars\",\n        headers=headers,\n        params=params,\n    )\n    response.raise_for_status()\n    page = response.json()\n    for item in page[\"data\"]:\n        print(item)\n    if not page[\"hasMore\"]:\n        break\n    params[\"cursor\"] = page[\"nextCursor\"]",
@@ -817,6 +827,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nresult = client.avatars.retrieve(\"YOUR_ID\")\n\nprint(result)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.avatars.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.avatars.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/avatars/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/avatars/YOUR_ID\", { headers });\nif (!response.ok) throw new Error(await response.text());\n\nconsole.log(await response.json());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.get(\n    \"https://api.dev.runwayml.com/v1/avatars/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()\n\nprint(response.json())",
@@ -849,6 +860,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nclient.avatars.delete(\"YOUR_ID\")",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nawait client.avatars.delete(\"YOUR_ID\");",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nawait client.avatars.delete(\"YOUR_ID\");",
       "curl": "curl --fail-with-body -X DELETE \"https://api.dev.runwayml.com/v1/avatars/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/avatars/YOUR_ID\", { method: \"DELETE\", headers });\nif (!response.ok) throw new Error(await response.text());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.delete(\n    \"https://api.dev.runwayml.com/v1/avatars/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()",
@@ -898,6 +910,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nresult = client.realtime_sessions.retrieve(\"YOUR_ID\")\n\nprint(result)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.realtimeSessions.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.realtimeSessions.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/realtime_sessions/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/realtime_sessions/YOUR_ID\", { headers });\nif (!response.ok) throw new Error(await response.text());\n\nconsole.log(await response.json());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.get(\n    \"https://api.dev.runwayml.com/v1/realtime_sessions/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()\n\nprint(response.json())",
@@ -913,6 +926,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nclient.realtime_sessions.delete(\"YOUR_ID\")",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nawait client.realtimeSessions.delete(\"YOUR_ID\");",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nawait client.realtimeSessions.delete(\"YOUR_ID\");",
       "curl": "curl --fail-with-body -X DELETE \"https://api.dev.runwayml.com/v1/realtime_sessions/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/realtime_sessions/YOUR_ID\", { method: \"DELETE\", headers });\nif (!response.ok) throw new Error(await response.text());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.delete(\n    \"https://api.dev.runwayml.com/v1/realtime_sessions/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()",
@@ -928,6 +942,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nfor item in client.avatar_conversations.list():\n    print(item)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.avatarConversations.list()) {\n  console.log(item);\n}",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.avatarConversations.list()) {\n  console.log(item);\n}",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/avatar_conversations\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst url = new URL(\"https://api.dev.runwayml.com/v1/avatar_conversations\");\n\nwhile (true) {\n  const response = await fetch(url, { headers });\n  if (!response.ok) throw new Error(await response.text());\n  const page = await response.json();\n  for (const item of page.data) console.log(item);\n  if (!page.hasMore) break;\n  url.searchParams.set(\"cursor\", page.nextCursor);\n}",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nparams = {}\n\nwhile True:\n    response = httpx.get(\n        \"https://api.dev.runwayml.com/v1/avatar_conversations\",\n        headers=headers,\n        params=params,\n    )\n    response.raise_for_status()\n    page = response.json()\n    for item in page[\"data\"]:\n        print(item)\n    if not page[\"hasMore\"]:\n        break\n    params[\"cursor\"] = page[\"nextCursor\"]",
@@ -943,6 +958,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nresult = client.avatar_conversations.retrieve(\"YOUR_ID\")\n\nprint(result)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.avatarConversations.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.avatarConversations.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/avatar_conversations/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/avatar_conversations/YOUR_ID\", { headers });\nif (!response.ok) throw new Error(await response.text());\n\nconsole.log(await response.json());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.get(\n    \"https://api.dev.runwayml.com/v1/avatar_conversations/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()\n\nprint(response.json())",
@@ -958,6 +974,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nclient.avatar_conversations.delete(\"YOUR_ID\")",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nawait client.avatarConversations.delete(\"YOUR_ID\");",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nawait client.avatarConversations.delete(\"YOUR_ID\");",
       "curl": "curl --fail-with-body -X DELETE \"https://api.dev.runwayml.com/v1/avatar_conversations/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/avatar_conversations/YOUR_ID\", { method: \"DELETE\", headers });\nif (!response.ok) throw new Error(await response.text());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.delete(\n    \"https://api.dev.runwayml.com/v1/avatar_conversations/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()",
@@ -1006,6 +1023,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nfor item in client.documents.list():\n    print(item)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.documents.list()) {\n  console.log(item);\n}",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.documents.list()) {\n  console.log(item);\n}",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/documents\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst url = new URL(\"https://api.dev.runwayml.com/v1/documents\");\n\nwhile (true) {\n  const response = await fetch(url, { headers });\n  if (!response.ok) throw new Error(await response.text());\n  const page = await response.json();\n  for (const item of page.data) console.log(item);\n  if (!page.hasMore) break;\n  url.searchParams.set(\"cursor\", page.nextCursor);\n}",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nparams = {}\n\nwhile True:\n    response = httpx.get(\n        \"https://api.dev.runwayml.com/v1/documents\",\n        headers=headers,\n        params=params,\n    )\n    response.raise_for_status()\n    page = response.json()\n    for item in page[\"data\"]:\n        print(item)\n    if not page[\"hasMore\"]:\n        break\n    params[\"cursor\"] = page[\"nextCursor\"]",
@@ -1021,6 +1039,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nresult = client.documents.retrieve(\"YOUR_ID\")\n\nprint(result)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.documents.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.documents.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/documents/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/documents/YOUR_ID\", { headers });\nif (!response.ok) throw new Error(await response.text());\n\nconsole.log(await response.json());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.get(\n    \"https://api.dev.runwayml.com/v1/documents/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()\n\nprint(response.json())",
@@ -1053,6 +1072,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nclient.documents.delete(\"YOUR_ID\")",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nawait client.documents.delete(\"YOUR_ID\");",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nawait client.documents.delete(\"YOUR_ID\");",
       "curl": "curl --fail-with-body -X DELETE \"https://api.dev.runwayml.com/v1/documents/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/documents/YOUR_ID\", { method: \"DELETE\", headers });\nif (!response.ok) throw new Error(await response.text());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.delete(\n    \"https://api.dev.runwayml.com/v1/documents/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()",
@@ -1102,6 +1122,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nfor item in client.voices.list():\n    print(item)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.voices.list()) {\n  console.log(item);\n}",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.voices.list()) {\n  console.log(item);\n}",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/voices\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst url = new URL(\"https://api.dev.runwayml.com/v1/voices\");\n\nwhile (true) {\n  const response = await fetch(url, { headers });\n  if (!response.ok) throw new Error(await response.text());\n  const page = await response.json();\n  for (const item of page.data) console.log(item);\n  if (!page.hasMore) break;\n  url.searchParams.set(\"cursor\", page.nextCursor);\n}",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nparams = {}\n\nwhile True:\n    response = httpx.get(\n        \"https://api.dev.runwayml.com/v1/voices\",\n        headers=headers,\n        params=params,\n    )\n    response.raise_for_status()\n    page = response.json()\n    for item in page[\"data\"]:\n        print(item)\n    if not page[\"hasMore\"]:\n        break\n    params[\"cursor\"] = page[\"nextCursor\"]",
@@ -1117,6 +1138,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nresult = client.voices.retrieve(\"YOUR_ID\")\n\nprint(result)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.voices.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.voices.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/voices/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/voices/YOUR_ID\", { headers });\nif (!response.ok) throw new Error(await response.text());\n\nconsole.log(await response.json());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.get(\n    \"https://api.dev.runwayml.com/v1/voices/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()\n\nprint(response.json())",
@@ -1149,6 +1171,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nclient.voices.delete(\"YOUR_ID\")",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nawait client.voices.delete(\"YOUR_ID\");",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nawait client.voices.delete(\"YOUR_ID\");",
       "curl": "curl --fail-with-body -X DELETE \"https://api.dev.runwayml.com/v1/voices/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/voices/YOUR_ID\", { method: \"DELETE\", headers });\nif (!response.ok) throw new Error(await response.text());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.delete(\n    \"https://api.dev.runwayml.com/v1/voices/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()",
@@ -1164,6 +1187,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nresult = client.organization.retrieve()\n\nprint(result)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.organization.retrieve();\n\nconsole.log(result);",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.organization.retrieve();\n\nconsole.log(result);",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/organization\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/organization\", { headers });\nif (!response.ok) throw new Error(await response.text());\n\nconsole.log(await response.json());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.get(\n    \"https://api.dev.runwayml.com/v1/organization\",\n    headers=headers,\n)\nresponse.raise_for_status()\n\nprint(response.json())",
@@ -1196,6 +1220,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nfor item in client.organization.webapp.list_members():\n    print(item)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.organization.webapp.listMembers()) {\n  console.log(item);\n}",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.organization.webapp.listMembers()) {\n  console.log(item);\n}",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/organization/webapp/members\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst url = new URL(\"https://api.dev.runwayml.com/v1/organization/webapp/members\");\n\nwhile (true) {\n  const response = await fetch(url, { headers });\n  if (!response.ok) throw new Error(await response.text());\n  const page = await response.json();\n  for (const item of page.data) console.log(item);\n  if (!page.hasMore) break;\n  url.searchParams.set(\"cursor\", page.nextCursor);\n}",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nparams = {}\n\nwhile True:\n    response = httpx.get(\n        \"https://api.dev.runwayml.com/v1/organization/webapp/members\",\n        headers=headers,\n        params=params,\n    )\n    response.raise_for_status()\n    page = response.json()\n    for item in page[\"data\"]:\n        print(item)\n    if not page[\"hasMore\"]:\n        break\n    params[\"cursor\"] = page[\"nextCursor\"]",
@@ -1227,6 +1252,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nfor item in client.organization.webapp.audit_logs.list():\n    print(item)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.organization.webapp.auditLogs.list()) {\n  console.log(item);\n}",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.organization.webapp.auditLogs.list()) {\n  console.log(item);\n}",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/organization/webapp/audit_logs\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst url = new URL(\"https://api.dev.runwayml.com/v1/organization/webapp/audit_logs\");\n\nwhile (true) {\n  const response = await fetch(url, { headers });\n  if (!response.ok) throw new Error(await response.text());\n  const page = await response.json();\n  for (const item of page.data) console.log(item);\n  if (!page.hasMore) break;\n  url.searchParams.set(\"cursor\", page.nextCursor);\n}",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nparams = {}\n\nwhile True:\n    response = httpx.get(\n        \"https://api.dev.runwayml.com/v1/organization/webapp/audit_logs\",\n        headers=headers,\n        params=params,\n    )\n    response.raise_for_status()\n    page = response.json()\n    for item in page[\"data\"]:\n        print(item)\n    if not page[\"hasMore\"]:\n        break\n    params[\"cursor\"] = page[\"nextCursor\"]",
@@ -1242,6 +1268,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nresult = client.organization.webapp.audit_logs.retrieve(\"YOUR_ID\")\n\nprint(result)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.organization.webapp.auditLogs.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.organization.webapp.auditLogs.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/organization/webapp/audit_logs/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/organization/webapp/audit_logs/YOUR_ID\", { headers });\nif (!response.ok) throw new Error(await response.text());\n\nconsole.log(await response.json());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.get(\n    \"https://api.dev.runwayml.com/v1/organization/webapp/audit_logs/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()\n\nprint(response.json())",
@@ -1535,6 +1562,7 @@
       "cli": "runway tasks wait YOUR_ID -o ./output/",
       "python": "from runwayml import RunwayML, TaskFailedError\n\nclient = RunwayML()\n\ntry:\n    result = client.tasks.retrieve(\"YOUR_ID\").wait_for_task_output()\nexcept TaskFailedError as error:\n    raise SystemExit(f\"Task failed: {error.task_details}\")\n\nprint(result)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.tasks.retrieve(\"YOUR_ID\").waitForTaskOutput();\n\nconsole.log(result);",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.tasks.retrieve(\"YOUR_ID\").waitForTaskOutput();\n\nconsole.log(result);",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/tasks/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst id = \"YOUR_ID\";\n\nwhile (true) {\n  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });\n  if (!check.ok) throw new Error(await check.text());\n  const result = await check.json();\n  if (result.status === \"SUCCEEDED\") {\n    console.log(result);\n    break;\n  }\n  if ([\"FAILED\", \"CANCELLED\"].includes(result.status)) {\n    throw new Error(JSON.stringify(result));\n  }\n  await new Promise((done) => setTimeout(done, 5000));\n}",
       "httpx": "import os\nimport time\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresult_id = \"YOUR_ID\"\n\nwhile True:\n    response = httpx.get(\n        f\"https://api.dev.runwayml.com/v1/tasks/{result_id}\",\n        headers=headers,\n    )\n    response.raise_for_status()\n    result = response.json()\n    if result[\"status\"] == \"SUCCEEDED\":\n        print(result)\n        break\n    if result[\"status\"] in (\"FAILED\", \"CANCELLED\"):\n        raise SystemExit(f\"Failed: {result}\")\n    time.sleep(5)",
@@ -1557,6 +1585,7 @@
       "cli": "runway tasks get YOUR_ID",
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nresult = client.tasks.retrieve(\"YOUR_ID\")\n\nprint(result)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.tasks.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.tasks.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/tasks/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/tasks/YOUR_ID\", { headers });\nif (!response.ok) throw new Error(await response.text());\n\nconsole.log(await response.json());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.get(\n    \"https://api.dev.runwayml.com/v1/tasks/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()\n\nprint(response.json())",
@@ -1578,6 +1607,7 @@
     "code": {
       "python": "from runwayml import RunwayML, WorkflowInvocationFailedError\n\nclient = RunwayML()\n\ntry:\n    result = client.workflow_invocations.retrieve(\"YOUR_ID\").wait_for_task_output()\nexcept WorkflowInvocationFailedError as error:\n    raise SystemExit(f\"Workflow failed: {error.invocation_details}\")\n\nprint(result)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.workflowInvocations.retrieve(\"YOUR_ID\").waitForTaskOutput();\n\nconsole.log(result);",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.workflowInvocations.retrieve(\"YOUR_ID\").waitForTaskOutput();\n\nconsole.log(result);",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/workflow_invocations/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst id = \"YOUR_ID\";\n\nwhile (true) {\n  const check = await fetch(`https://api.dev.runwayml.com/v1/workflow_invocations/${id}`, { headers });\n  if (!check.ok) throw new Error(await check.text());\n  const result = await check.json();\n  if (result.status === \"SUCCEEDED\") {\n    console.log(result);\n    break;\n  }\n  if ([\"FAILED\", \"CANCELLED\"].includes(result.status)) {\n    throw new Error(JSON.stringify(result));\n  }\n  await new Promise((done) => setTimeout(done, 5000));\n}",
       "httpx": "import os\nimport time\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresult_id = \"YOUR_ID\"\n\nwhile True:\n    response = httpx.get(\n        f\"https://api.dev.runwayml.com/v1/workflow_invocations/{result_id}\",\n        headers=headers,\n    )\n    response.raise_for_status()\n    result = response.json()\n    if result[\"status\"] == \"SUCCEEDED\":\n        print(result)\n        break\n    if result[\"status\"] in (\"FAILED\", \"CANCELLED\"):\n        raise SystemExit(f\"Failed: {result}\")\n    time.sleep(5)",
@@ -2404,6 +2434,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nresult = client.avatar_conversations.retrieve(\"YOUR_SESSION_ID\")\n\nprint(result)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.avatarConversations.retrieve(\"YOUR_SESSION_ID\");\n\nconsole.log(result);",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.avatarConversations.retrieve(\"YOUR_SESSION_ID\");\n\nconsole.log(result);",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/avatar_conversations/YOUR_SESSION_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/avatar_conversations/YOUR_SESSION_ID\", { headers });\nif (!response.ok) throw new Error(await response.text());\n\nconsole.log(await response.json());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.get(\n    \"https://api.dev.runwayml.com/v1/avatar_conversations/YOUR_SESSION_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()\n\nprint(response.json())",
@@ -2427,6 +2458,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nfor item in client.avatar_conversations.list():\n    print(item)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.avatarConversations.list()) {\n  console.log(item);\n}",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.avatarConversations.list()) {\n  console.log(item);\n}",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/avatar_conversations\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst url = new URL(\"https://api.dev.runwayml.com/v1/avatar_conversations\");\n\nwhile (true) {\n  const response = await fetch(url, { headers });\n  if (!response.ok) throw new Error(await response.text());\n  const page = await response.json();\n  for (const item of page.data) console.log(item);\n  if (!page.hasMore) break;\n  url.searchParams.set(\"cursor\", page.nextCursor);\n}",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nparams = {}\n\nwhile True:\n    response = httpx.get(\n        \"https://api.dev.runwayml.com/v1/avatar_conversations\",\n        headers=headers,\n        params=params,\n    )\n    response.raise_for_status()\n    page = response.json()\n    for item in page[\"data\"]:\n        print(item)\n    if not page[\"hasMore\"]:\n        break\n    params[\"cursor\"] = page[\"nextCursor\"]",
@@ -2493,6 +2525,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nresult = client.voices.retrieve(\"YOUR_VOICE_ID\")\n\nprint(result)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.voices.retrieve(\"YOUR_VOICE_ID\");\n\nconsole.log(result);",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.voices.retrieve(\"YOUR_VOICE_ID\");\n\nconsole.log(result);",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/voices/YOUR_VOICE_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/voices/YOUR_VOICE_ID\", { headers });\nif (!response.ok) throw new Error(await response.text());\n\nconsole.log(await response.json());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.get(\n    \"https://api.dev.runwayml.com/v1/voices/YOUR_VOICE_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()\n\nprint(response.json())",
@@ -2514,6 +2547,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nfor item in client.voices.list():\n    print(item)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.voices.list()) {\n  console.log(item);\n}",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nfor await (const item of client.voices.list()) {\n  console.log(item);\n}",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/voices\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst url = new URL(\"https://api.dev.runwayml.com/v1/voices\");\n\nwhile (true) {\n  const response = await fetch(url, { headers });\n  if (!response.ok) throw new Error(await response.text());\n  const page = await response.json();\n  for (const item of page.data) console.log(item);\n  if (!page.hasMore) break;\n  url.searchParams.set(\"cursor\", page.nextCursor);\n}",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nparams = {}\n\nwhile True:\n    response = httpx.get(\n        \"https://api.dev.runwayml.com/v1/voices\",\n        headers=headers,\n        params=params,\n    )\n    response.raise_for_status()\n    page = response.json()\n    for item in page[\"data\"]:\n        print(item)\n    if not page[\"hasMore\"]:\n        break\n    params[\"cursor\"] = page[\"nextCursor\"]",
@@ -2829,6 +2863,7 @@
     "code": {
       "python": "from runwayml import RunwayML\n\nclient = RunwayML()\n\nresult = client.organization.webapp.audit_logs.retrieve(\"YOUR_ID\")\n\nprint(result)",
       "typescript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.organization.webapp.auditLogs.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
+      "javascript": "import RunwayML from \"@runwayml/sdk\";\n\nconst client = new RunwayML();\n\nconst result = await client.organization.webapp.auditLogs.retrieve(\"YOUR_ID\");\n\nconsole.log(result);",
       "curl": "curl --fail-with-body \"https://api.dev.runwayml.com/v1/organization/webapp/audit_logs/YOUR_ID\" \\\n  -H \"Authorization: Bearer $RUNWAYML_API_SECRET\" \\\n  -H \"X-Runway-Version: 2024-11-06\"",
       "fetch": "const headers = {\n  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,\n  \"X-Runway-Version\": \"2024-11-06\",\n};\n\nconst response = await fetch(\"https://api.dev.runwayml.com/v1/organization/webapp/audit_logs/YOUR_ID\", { headers });\nif (!response.ok) throw new Error(await response.text());\n\nconsole.log(await response.json());",
       "httpx": "import os\n\nimport httpx\n\nheaders = {\n    \"Authorization\": f\"Bearer {os.environ['RUNWAYML_API_SECRET']}\",\n    \"X-Runway-Version\": \"2024-11-06\",\n}\n\nresponse = httpx.get(\n    \"https://api.dev.runwayml.com/v1/organization/webapp/audit_logs/YOUR_ID\",\n    headers=headers,\n)\nresponse.raise_for_status()\n\nprint(response.json())",

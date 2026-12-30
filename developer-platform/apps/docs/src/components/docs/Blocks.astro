@@ -6,7 +6,7 @@ import { type Lang, localPath } from "@repo/shared/content/locales";
 import { translator, wordsFor } from "@repo/shared/content/translate";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
 import { Info, Play, TriangleAlert } from "lucide-react";
-import { type Block, CODE, sections } from "../../content/blocks";
+import { type Block, CODE, latest, sections } from "../../content/blocks";
 import { getSample } from "../../content/sample-data";
 import Cards from "./Cards.astro";
 import Result from "./Result.astro";
@@ -133,6 +133,14 @@ function sampleOf(id: string) {
                 </div>
               ))}
             </div>
+          );
+        case "latest":
+          return (
+            <dl class="rows">
+              {latest(lang).map(({ title, href, date, label }) => (
+                <div><dt><time datetime={date}>{label}</time></dt><dd><a href={href}>{title}</a></dd></div>
+              ))}
+            </dl>
           );
         case "models":
           return null;

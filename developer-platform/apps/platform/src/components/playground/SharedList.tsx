@@ -26,6 +26,7 @@ import {
   Thumb,
   useDemoState,
 } from "./List";
+import { useLogIn } from "./log-in";
 import { sharedParts } from "./ShareDialog";
 import { sharePath } from "./shares";
 import { useGate } from "./use-gate";
@@ -40,6 +41,7 @@ const statusOf = (state: DemoState, { id, on }: Share): Status =>
 export const SharedList = localized(function SharedList() {
   const { t, to } = useText();
   const state = useDemo();
+  const logIn = useLogIn();
   const demo = useDemoState();
   const [said, setSaid] = useState("");
   const [asking, setAsking] = useState(false);
@@ -54,28 +56,33 @@ export const SharedList = localized(function SharedList() {
       <ListPage title={title}>
         <ListMessage
           actions={
-            <Button
-              onClick={() =>
-                gate(
-                  {
-                    signUp: {
-                      title: t("Sign up to share your results"),
-                      description: t(
-                        "New accounts get {count} trial credits, with no card needed.",
-                        { count: "100" },
-                      ),
+            <>
+              <ButtonLink href={logIn} size="lg">
+                {t("Log in")}
+              </ButtonLink>
+              <Button
+                onClick={() =>
+                  gate(
+                    {
+                      signUp: {
+                        title: t("Sign up to share your results"),
+                        description: t(
+                          "New accounts get {count} trial credits, with no card needed.",
+                          { count: "100" },
+                        ),
+                      },
                     },
-                  },
-                  () => {},
-                )
-              }
-              size="lg"
-              variant="primary"
-            >
-              {t("Sign up")}
-            </Button>
+                    () => {},
+                  )
+                }
+                size="lg"
+                variant="primary"
+              >
+                {t("Sign up")}
+              </Button>
+            </>
           }
-          title={t("Sign up to see your links")}
+          title={t("Log in to see your links")}
         >
           {t("We save them to your account. Anyone can open a shared page.")}
         </ListMessage>
