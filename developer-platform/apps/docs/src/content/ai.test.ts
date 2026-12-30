@@ -292,6 +292,7 @@ describe("translated pages", () => {
       "apps/docs/src/components/ask/AskPanel.tsx": ["shared", "ask"],
       "apps/docs/src/components/ask/Composer.tsx": ["ask"],
       "apps/docs/src/components/ask/Conversation.tsx": ["shared", "ask"],
+      "apps/docs/src/components/search/Search.tsx": ["shared", "search"],
       "apps/platform/src/components/console/AccountMenu.tsx": [
         "shared",
         "console",

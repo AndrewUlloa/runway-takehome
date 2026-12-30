@@ -463,26 +463,46 @@
   pointer-events: auto;
 }
 
-/* 6 px inside a 1 px border, on every side of the round button. */
+.ask-more {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
 .ask-composer {
+  display: grid;
+  flex: none;
+  gap: var(--space-8);
+  margin: var(--space-4) var(--space-12) var(--space-12);
+}
+
+/* 6 px inside a 1 px border, on every side of the round button. */
+.ask-field {
   position: relative;
   display: flex;
-  flex: none;
   align-items: end;
   gap: var(--space-6);
-  margin: var(--space-4) var(--space-12) var(--space-12);
   padding: var(--space-6) var(--space-6) var(--space-6) var(--space-16);
   border: 1px solid var(--color-control-border-accessible);
   border-radius: 23px;
   background: var(--color-control-bg);
 }
 
-.ask-composer:has(textarea:focus-visible) {
+.ask-field[data-invalid] {
+  border-color: var(--color-text-danger);
+}
+
+.ask-composer > [role="alert"] {
+  margin: 0;
+  padding-inline: var(--space-4);
+}
+
+.ask-field:has(textarea:focus-visible) {
   outline: 2px solid var(--color-focus-solid);
   outline-offset: 2px;
 }
 
-.ask-composer textarea {
+.ask-field textarea {
   flex: 1;
   min-width: 0;
   min-height: 32px;
@@ -498,14 +518,14 @@
   field-sizing: content;
 }
 
-.ask-composer textarea::placeholder {
+.ask-field textarea::placeholder {
   color: var(--color-text-placeholder);
   opacity: 1;
 }
 
 /* Safari zooms in on a field with smaller text. */
 @media (width < 768px), (pointer: coarse) {
-  .ask-composer textarea {
+  .ask-field textarea {
     font-size: 16px;
   }
 }

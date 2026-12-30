@@ -135,6 +135,40 @@ function search(pages: readonly Prepared[], words: readonly string[]) {
     .sort((a, b) => b.score - a.score);
 }
 
+/** The closest pages to a whole question, which rarely has all its words on one
+ * page. A word that few pages have counts for more, so small words fall away in
+ * every language. */
+function closest(pages: readonly Prepared[], question: string) {
+  const words = [...new Set(wordsOf(question).flatMap(pieces))]
+    .map((word) => {
+      const points = pages.map((page) => scoreWord(page, word));
+      const found = points.filter(Boolean).length;
+      return { word, points, rare: found && Math.log(pages.length / found) };
+    })
+    .filter(({ rare }) => rare > 1);
+  const found = pages
+    .map(({ entry }, index) => ({
+      entry,
+      score: words.reduce(
+        (sum, { points, rare }) => sum + points[index] * rare,
+        0,
+      ),
+    }))
+    .filter(({ score }) => score)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, CLOSEST);
+  return { found, words: words.map(({ word }) => word) };
+}
+const CLOSEST = 6;
+
+/** Japanese has no spaces, and Korean joins small words to longer ones. */
+const pieces = (word: string) =>
+  LATIN.test(word) || !("Segmenter" in Intl)
+    ? [word]
+    : [...new Intl.Segmenter(undefined, { granularity: "word" }).segment(word)]
+        .filter(({ segment }) => segment.length > 1)
+        .map(({ segment }) => segment);
+
 /** The number of letters to add, drop, change or swap between two words. Stops
  * counting past the limit. */
 export function distance(a: string, b: string, limit: number) {
@@ -194,13 +228,15 @@ export interface Results {
 export function find(
   pages: readonly Prepared[],
   query: string,
-  { exact = false } = {},
+  /** `loose` is for a whole question. */
+  { exact = false, loose = false } = {},
 ): Results {
   let words = wordsOf(query);
   if (!words.length) return { groups: [], count: 0, marked: [] };
   let found = search(pages, words);
+  if (loose) ({ found, words } = closest(pages, query));
   let corrected: string | undefined;
-  if (!found.length && !exact) {
+  if (!(found.length || exact || loose)) {
     const fixed = words.map((word) => correct(pages, word));
     if (fixed.join() !== words.join()) {
       found = search(pages, fixed);

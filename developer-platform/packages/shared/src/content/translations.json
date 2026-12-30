@@ -5415,6 +5415,12 @@
       "ko": "결과",
       "fr": "Résultat",
       "pt-br": "Resultado"
+    },
+    "Search the docs": {
+      "ja": "ドキュメントを検索",
+      "ko": "문서 검색",
+      "fr": "Rechercher dans la documentation",
+      "pt-br": "Buscar na documentação"
     }
   },
   "nav": {
@@ -8541,6 +8547,24 @@
       "ko": "어떤 Python 또는 Node 버전이 필요한가요?",
       "fr": "Quelle version de Python ou de Node faut-il ?",
       "pt-br": "Qual versão do Python ou do Node é necessária?"
+    },
+    "This looks like an API key. Remove it before you ask.": {
+      "ja": "APIキーのようです。削除してから質問してください。",
+      "ko": "API 키로 보입니다. 삭제한 뒤 질문하세요.",
+      "fr": "Ceci ressemble à une clé API. Supprimez-la avant de poser votre question.",
+      "pt-br": "Isto parece uma chave de API. Remova-a antes de perguntar."
+    },
+    "You can also search every page, or ask our support team.": {
+      "ja": "すべてのページを検索するか、サポートチームに質問することもできます。",
+      "ko": "모든 페이지를 검색하거나 지원팀에 문의할 수도 있습니다.",
+      "fr": "Vous pouvez aussi rechercher dans toutes les pages ou contacter notre support.",
+      "pt-br": "Você também pode buscar em todas as páginas ou falar com nosso suporte."
+    },
+    "Get help": {
+      "ja": "ヘルプを見る",
+      "ko": "도움받기",
+      "fr": "Obtenir de l’aide",
+      "pt-br": "Obter ajuda"
     }
   },
   "console": {
@@ -25459,6 +25483,158 @@
       "ko": "모델 검색",
       "fr": "Rechercher un modèle",
       "pt-br": "Buscar modelos"
+    }
+  },
+  "search": {
+    "Search": {
+      "ja": "検索",
+      "ko": "검색",
+      "fr": "Rechercher",
+      "pt-br": "Buscar"
+    },
+    "Clear": {
+      "ja": "クリア",
+      "ko": "지우기",
+      "fr": "Effacer",
+      "pt-br": "Limpar"
+    },
+    "Recent": {
+      "ja": "最近の検索",
+      "ko": "최근 항목",
+      "fr": "Récents",
+      "pt-br": "Recentes"
+    },
+    "Loading search": {
+      "ja": "検索を読み込んでいます",
+      "ko": "검색 불러오는 중",
+      "fr": "Chargement de la recherche",
+      "pt-br": "Carregando a busca"
+    },
+    "You can start typing now.": {
+      "ja": "入力を始められます。",
+      "ko": "지금 입력을 시작해도 됩니다.",
+      "fr": "Vous pouvez déjà commencer à écrire.",
+      "pt-br": "Você já pode começar a digitar."
+    },
+    "Search did not load": {
+      "ja": "検索を読み込めませんでした",
+      "ko": "검색을 불러오지 못했습니다",
+      "fr": "La recherche ne s’est pas chargée",
+      "pt-br": "A busca não carregou"
+    },
+    "Check your connection, then try again. The page list still works.": {
+      "ja": "接続を確認して、もう一度試してください。ページ一覧は引き続き使えます。",
+      "ko": "연결을 확인한 뒤 다시 시도하세요. 페이지 목록은 계속 사용할 수 있습니다.",
+      "fr": "Vérifiez votre connexion, puis réessayez. La liste des pages fonctionne toujours.",
+      "pt-br": "Verifique sua conexão e tente de novo. A lista de páginas continua funcionando."
+    },
+    "No results for “{query}”": {
+      "ja": "「{query}」の検索結果はありません",
+      "ko": "“{query}” 검색 결과가 없습니다",
+      "fr": "Aucun résultat pour « {query} »",
+      "pt-br": "Nenhum resultado para “{query}”"
+    },
+    "Check the spelling, or try fewer words. You can also paste an error code.": {
+      "ja": "つづりを確認するか、単語を減らしてください。エラーコードを貼り付けて検索することもできます。",
+      "ko": "철자를 확인하거나 단어 수를 줄여 보세요. 오류 코드를 붙여넣을 수도 있습니다.",
+      "fr": "Vérifiez l’orthographe ou essayez avec moins de mots. Vous pouvez aussi coller un code d’erreur.",
+      "pt-br": "Verifique a ortografia ou use menos palavras. Você também pode colar um código de erro."
+    },
+    "Browse the docs": {
+      "ja": "ドキュメントを見る",
+      "ko": "문서 둘러보기",
+      "fr": "Parcourir la documentation",
+      "pt-br": "Explorar a documentação"
+    },
+    "Showing results for {query}": {
+      "ja": "「{query}」の検索結果を表示しています",
+      "ko": "“{query}” 검색 결과를 표시합니다",
+      "fr": "Résultats pour « {query} »",
+      "pt-br": "Mostrando resultados para “{query}”"
+    },
+    "Search for “{query}” instead": {
+      "ja": "代わりに「{query}」を検索",
+      "ko": "대신 “{query}” 검색",
+      "fr": "Rechercher plutôt « {query} »",
+      "pt-br": "Buscar “{query}”"
+    },
+    "{count} results": {
+      "ja": "{count}件の結果",
+      "ko": "결과 {count}개",
+      "fr": "{count} résultats",
+      "pt-br": "{count} resultados"
+    },
+    "Move": {
+      "ja": "移動",
+      "ko": "이동",
+      "fr": "Se déplacer",
+      "pt-br": "Mover"
+    },
+    "Docs, models, API reference and releases": {
+      "ja": "ドキュメント、モデル、APIリファレンス、リリース",
+      "ko": "문서, 모델, API 레퍼런스, 릴리스",
+      "fr": "Documentation, modèles, référence API et nouveautés",
+      "pt-br": "Documentação, modelos, referência da API e novidades"
+    },
+    "Guides": {
+      "ja": "ガイド",
+      "ko": "가이드",
+      "fr": "Guides",
+      "pt-br": "Guias"
+    },
+    "API reference": {
+      "ja": "APIリファレンス",
+      "ko": "API 레퍼런스",
+      "fr": "Référence API",
+      "pt-br": "Referência da API"
+    },
+    "Close search": {
+      "ja": "検索を閉じる",
+      "ko": "검색 닫기",
+      "fr": "Fermer la recherche",
+      "pt-br": "Fechar busca"
+    },
+    "Open": {
+      "ja": "開く",
+      "ko": "열기",
+      "fr": "Ouvrir",
+      "pt-br": "Abrir"
+    },
+    "Releases": {
+      "ja": "リリース",
+      "ko": "릴리스",
+      "fr": "Nouveautés",
+      "pt-br": "Novidades"
+    },
+    "Start here": {
+      "ja": "まずはここから",
+      "ko": "여기서 시작하세요",
+      "fr": "Commencez ici",
+      "pt-br": "Comece por aqui"
+    },
+    "Clear search": {
+      "ja": "検索をクリア",
+      "ko": "검색 지우기",
+      "fr": "Effacer la recherche",
+      "pt-br": "Limpar busca"
+    },
+    "{count} result": {
+      "ja": "{count}件の結果",
+      "ko": "결과 {count}개",
+      "fr": "{count} résultat",
+      "pt-br": "{count} resultado"
+    },
+    "Enter": {
+      "ja": "Enter",
+      "ko": "Enter",
+      "fr": "Entrée",
+      "pt-br": "Enter"
+    },
+    "Platform": {
+      "ja": "プラットフォーム",
+      "ko": "플랫폼",
+      "fr": "Plateforme",
+      "pt-br": "Plataforma"
     }
   }
 }
