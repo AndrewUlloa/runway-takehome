@@ -6,7 +6,7 @@ import { SAMPLE_TIER } from "./console/sample";
 import type { ApiKey } from "./keys";
 import type { Organization } from "./organization";
 import { FIRST_PROJECT, type Project } from "./projects";
-import type { GenerationRequest, VideoModel } from "./request";
+import type { CompareModel, GenerationRequest } from "./request";
 import { type Router, withSampleRouters } from "./routers";
 import type { ProjectSettings } from "./settings";
 import { type CreditSource, type Run, readTask } from "./task";
@@ -28,10 +28,12 @@ export const MINIMUM_PURCHASE_CREDITS = 1000;
 /** One prompt, run on several models. */
 export interface Comparison {
   prompt: string;
-  models: VideoModel[];
+  models: CompareModel[];
+  /** The video that Aleph 2.0 edits. The others use only the prompt. */
+  videoUri?: string;
   /** The latest run of each model. */
-  runs: Partial<Record<VideoModel, string>>;
-  kept: VideoModel | null;
+  runs: Partial<Record<CompareModel, string>>;
+  kept: CompareModel | null;
 }
 
 /** A result with a public page. The page opens only in this browser. */

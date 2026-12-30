@@ -376,6 +376,10 @@ function BillingPage({ state }: { state: DemoState }) {
           {t("Add credits")}
         </Button>
       </section>
+      <p className="text-text-secondary">
+        {t("Some organizations pay by contract.")}{" "}
+        <a href={to(ROUTES.contract)}>{t("See an example")}</a>
+      </p>
       <Dialog
         {...steps[step ?? "form"]()}
         onClose={close}

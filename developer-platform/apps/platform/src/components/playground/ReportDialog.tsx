@@ -11,8 +11,8 @@ import { useState } from "react";
 import { CheckRow } from "./CheckRow";
 import { sharePath } from "./shares";
 
-const REPORT = "R-48213";
-const CLAIM = "C-1186";
+const REPORT = "60417";
+const CLAIM = "61302";
 /** Sample details. Nobody can type their own. */
 const REPORTER = { name: "Sam Ortiz", email: "sam@example.com" };
 const CLAIMANT = {
@@ -308,9 +308,7 @@ export function ReportDialog({ id, title, open, onClose }: Props) {
             )
           : HIDES.includes(reason)
             ? t("The page is hidden while we review it.")
-            : t(
-                "We'll review it, usually within 2 days. The page stays up until we decide.",
-              ),
+            : t("We'll review it. The page stays up until we decide."),
       actions: (
         <>
           <span className="flex *:min-h-10 *:flex-1 *:rounded-xl *:px-4">
@@ -331,7 +329,7 @@ export function ReportDialog({ id, title, open, onClose }: Props) {
         <>
           <dl className="amounts">
             <div>
-              <dt>{t("Reference")}</dt>
+              <dt>{t("Case")}</dt>
               <dd>{reference}</dd>
             </div>
           </dl>

@@ -16,7 +16,7 @@ export const popupList =
 
 /** The pointer gets a fill. The arrow keys get a ring as well. */
 export const itemVariants = cva(
-  "flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-2 text-primary no-underline outline-none select-none data-disabled:cursor-not-allowed data-disabled:text-text-tertiary data-highlighted:bg-bg-hover data-selected:font-medium focus-visible:[box-shadow:inset_0_0_0_2px_var(--color-focus-solid)] pointer-coarse:min-h-11 pointer-coarse:text-title forced-colors:data-highlighted:outline-2",
+  "flex min-h-9 cursor-pointer items-center gap-2 rounded-md px-2 text-primary no-underline outline-none select-none data-disabled:cursor-not-allowed data-disabled:text-text-tertiary data-highlighted:bg-bg-hover data-selected:font-medium focus-visible:[box-shadow:inset_0_0_0_2px_var(--color-focus-solid)] pointer-coarse:min-h-11 pointer-coarse:text-title forced-colors:data-highlighted:outline-2 forced-colors:data-highlighted:outline-solid",
   {
     variants: {
       variant: {

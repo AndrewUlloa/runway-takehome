@@ -5,7 +5,7 @@ import { localized, useText } from "@repo/shared/content/text";
 import { cn } from "@repo/shared/lib/utils";
 import { capUse } from "@repo/shared/sim/console/ledger";
 import { PRESETS, presetById, presetFor } from "@repo/shared/sim/presets";
-import { currentProject } from "@repo/shared/sim/projects";
+import { currentProject, keysOf } from "@repo/shared/sim/projects";
 import {
   creditCost,
   type GenerationRequest,
@@ -285,7 +285,12 @@ function Workspace({
       title.current ??
       document.querySelector<HTMLElement>(`[data-view="${view}"]`);
     target?.focus({ preventScroll: true });
-  }, [cancelled, place, view]);
+    // At high zoom the screen has room for one of them, so show the progress.
+    if (active && innerHeight < 480)
+      document
+        .querySelector("[role=progressbar]")
+        ?.scrollIntoView({ block: "center" });
+  }, [active, cancelled, place, view]);
 
   const announcement = () => {
     if (!task) return "";
@@ -417,6 +422,10 @@ function Workspace({
   const code = (
     <CodePane
       cost={run ? creditCost(run.draft) : cost}
+      hasKey={keysOf(state, currentProject(state).id).some(
+        ({ disabledAt, expiresAt }) =>
+          disabledAt === null && (expiresAt === null || expiresAt > Date.now()),
+      )}
       paid={state.purchasedCredits > 0}
       request={request}
       task={task}

@@ -25,6 +25,7 @@ export const ROUTES = {
   routers: "/console/routers",
   settings: "/console/settings",
   security: "/console/security",
+  contract: "/console/contract",
   help: "/console/help",
 } as const;
 

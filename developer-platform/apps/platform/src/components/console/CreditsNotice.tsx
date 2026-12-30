@@ -23,7 +23,8 @@ export const CreditsNotice = localized(function CreditsNotice() {
   const state = useDemo();
   const online = useOnline();
   const page = useSelectedLayoutSegment();
-  if (!state?.account || !online || page === "billing") return null;
+  if (!state?.account || !online || page === "billing" || page === "contract")
+    return null;
   return <State home={page === null} state={state} />;
 });
 

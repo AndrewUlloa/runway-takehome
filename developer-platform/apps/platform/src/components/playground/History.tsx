@@ -75,7 +75,7 @@ export const History = localized(function History() {
           title={t("Log in to see your runs")}
         >
           {t(
-            "We save them to your account. You can try the starting points without one.",
+            "We save them to your account. You can open the starting points without one.",
           )}
         </ListMessage>
         {gateDialog}
