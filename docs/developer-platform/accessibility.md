@@ -214,7 +214,7 @@ Built pages are reviewed separately from the designs. A pass here covers what th
 
 ### Current results
 
-Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version was 0d50d9f when the docs were checked. Later commits may not be live. The newest checks are 3a5c948 (pull request 66) and 828a4f0 (pull request 77).
+Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version was 0d50d9f when the docs were checked. Later commits may not be live. The newest checks are 3a5c948 (pull request 66) and bdc51a3 (pull request 77).
 
 | Page | Flows | Commit | Phone | Tablet | Desktop | Open findings |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -245,8 +245,9 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | Gifts list, sending and taking back a gift | PLY-8 | f279af1 | Pass | Pass | Pass | |
 | Gift page, claiming a gift | PLY-8 | f279af1, translations at 828a4f0 | Pass | Pass | Pass | |
 | Sharing a result and turning a link off | PLY-7 | f279af1 | Pass | Pass | Pass | |
-| Shared list, with pages taken down and links from people who left | PLY-7 | 828a4f0 | Fail | Fail | Fail | BLD-AI |
-| Decisions about a shared page, all 10 examples, with the appeal and counter-notice | PLY-7, PLY-9 | 828a4f0 | Fail | Fail | Fail | BLD-AJ |
+| Shared list, with pages taken down and links from people who left | PLY-7 | 828a4f0, translations at bdc51a3 | Pass | Pass | Pass | |
+| Playground menu, not in English, on every playground page | Every PLY flow | bdc51a3 | Fail | Fail | Fail | BLD-AI |
+| Decisions about a shared page, all 10 examples, with the appeal and counter-notice | PLY-7, PLY-9 | 828a4f0, picker at bdc51a3 | Pass | Pass | Pass | |
 | Shared page and reports | PLY-7, PLY-9 | f279af1, fixes at 828a4f0 | Pass | Pass | Pass | |
 | Terms as a member, asking an admin | ACC-4 | f279af1 | Pass | Pass | Pass | |
 
@@ -280,8 +281,8 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | BLD-AF | Every page with the menu button, high contrast colors | Fixed at e46a991. The two lines, and the cross when the menu is open, show in high contrast colors. Was: an empty box |
 | BLD-AG | Report reasons, high contrast colors | Note. The dot in the chosen circle disappears. The thicker outline around the chosen card still shows the choice |
 | BLD-AH | Copyright form while it sends | Note. For about one second the fields can't be reached by keyboard, so the form can't be scrolled with the keys. The buttons still work |
-| BLD-AI | Shared list and the playground menu, not in English | **Open, blocking.** Some new texts are English on a translated page and aren't marked as English (WCAG 3.1.2): "Shared" in the menu and title, "Taken down", "See the copyright claim", "From people who left Northlight" and "Shared by Leo Park." in front of a translated sentence. Translate them, or mark each one `lang="en"`. The decision page marks its English text correctly |
-| BLD-AJ | Decisions about a shared page, Choose an example | **Open, blocking.** Choosing an example with the keyboard drops focus to the top of the page, so the next Tab lands on "Skip to content" (WCAG 2.4.3). The whole page is rebuilt for each example, including the picker. Keep the picker in place, as the ID check example does |
+| BLD-AI | Playground menu, not in English | **Open, blocking.** The "Shared" item is still English on every playground page in French, Japanese, Korean and Portuguese, and isn't marked as English (WCAG 3.1.2). The translation exists, but in the "shared" group, and `PlaygroundShell.tsx` gives the menu only the "nav" group. The other menu items are translated. Fixed at bdc51a3: the page title, the texts in the Shared list, its menus and its dialogs |
+| BLD-AJ | Decisions about a shared page, Choose an example | Fixed at bdc51a3. Focus stays on the picker after each choice at 1440 and 390 px, and the next Tab goes to the next control. Was: blocking. Focus dropped to the top of the page (WCAG 2.4.3) |
 
 What was checked:
 
@@ -295,6 +296,7 @@ What was checked:
 - **Policy and monthly exports, 3a5c948:** the automated rules on all 19 policy examples at 1440 and 390 px and three appeal forms at 390 px. Width at 1440, 768, 390 and 320 px, and one appeal in four languages at 320 px. Turning monthly exports off and saving them by keyboard, with and without a dropped connection.
 - **ID check, gifts, sharing and reports, f279af1:** the automated rules on every ID check example, the gift, report and share steps, and the Shared and History lists in dark, and on the main views in light. Creating, copying, taking back and claiming a gift, four kinds of report, making a link and turning one off by keyboard, with errors, busy states, focus and what is announced. A dropped connection when creating, taking back and claiming a gift, sending a report and creating a link. Tab at 1440, 768, 720, 390 and 320 px. Four languages at 320 px, and WCAG text spacing.
 - **Decisions and the Shared list, e46a991 and 828a4f0:** only translations and page data changed between the two. The automated rules on all 10 examples at 1440 and 390 px, every dialog in dark, and two examples and the list in light. The appeal, counter-notice, second review, claim and case dialogs, and turning a former member's link off and on, by keyboard, with errors, busy states, a dropped connection, focus and what is announced. Width at 1440, 768, 390 and 320 px, and in four languages at 320 px. WCAG text spacing at 1440 and 390 px.
+- **The two fixes at bdc51a3:** the example picker by keyboard at 1440 and 390 px, also after sending an appeal. The Shared list in four languages at 1440 and 320 px, with two menus, two dialogs and the automated rules. The menu labels on three playground pages in four languages. The new performance page work in this commit was not checked.
 - **High contrast colors:** the Shared list, counter-notice form, ID check, gifts list and report dialog, Usage, the playground, Model Routers, the contract page, company login, API status, the retiring model page, policy, webhooks, changed terms, email settings and exports, by eye. Lists and menus were measured at a2985ce.
 
 Not checked: VoiceOver, NVDA or any other screen reader, Safari, Firefox and real phones. What a screen reader would hear is read from the browser's accessibility tree. The rows at 66239cd were not tested again at 31746d4.
