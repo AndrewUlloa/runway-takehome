@@ -15755,8 +15755,6 @@
     "Start here": {},
     "Tasks already running will finish, and other keys still work.": {},
     "Tasks already running will finish, and other projects still work.": {},
-    "Tell us about your app and when you need this.": {},
-    "Tell us what it's for, so we can review it.": {},
     "The cap for {name} is now {credits}": {},
     "The cap for {name} is removed": {},
     "The cap starts over on {date}.": {},
@@ -15841,7 +15839,13 @@
     "{used} used": {},
     "{waiting} waiting for Runway": {},
     "{waiting} waiting, about {count} minute": {},
-    "{waiting} waiting, about {count} minutes": {}
+    "{waiting} waiting, about {count} minutes": {},
+    "We're adding video to our app in March, so we expect more requests.": {
+      "ja": "3月にアプリへ動画機能を追加するため、リクエストが増える見込みです。",
+      "ko": "3월에 앱에 동영상 기능을 추가할 예정이라 요청이 늘어날 것으로 예상합니다.",
+      "fr": "Nous ajoutons la vidéo à notre application en mars et prévoyons donc plus de requêtes.",
+      "pt-br": "Vamos adicionar vídeo ao nosso app em março, por isso esperamos mais requisições."
+    }
   },
   "performance": {
     "A chart needs at least 20 requests, so here is each one.": {},
@@ -15925,14 +15929,11 @@
     "See what happens next": {},
     "We couldn't send your message": {},
     "Everything you wrote is still here. Try again in a moment.": {},
-    "Enter the name of your company.": {},
     "Company": {},
     "You used {count} in the last {days} days.": {},
     "Credits you expect to use each month": {},
     "Under {count}": {},
     "Not sure": {},
-    "Tell us what you need, so the right person can reply.": {},
-    "Don't paste an API key or a password.": {},
     "What do you need?": {},
     "Send message": {
       "ja": "メッセージを送信",

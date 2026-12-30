@@ -28,13 +28,13 @@ const usedBy = (state: DemoState, now: number) => {
     .reduce((sum, { charged }) => sum + charged, 0);
 };
 
-/** Asks Runway about a contract. Nothing leaves the browser. */
+/** Asks Runway about a contract. Its details are fixed, because a demo
+ * shouldn't collect real ones. Nothing leaves the browser. */
 export function AskForm({ state }: { state: DemoState }) {
   const { t, to, number } = useText();
   const online = useOnline();
   const { busy, failed, failure, save } = useSave();
   const [used] = useState(() => usedBy(state, Date.now()));
-  const [company, setCompany] = useState(organizationOf(state).name);
   const [amount, setAmount] = useState<Amount>(
     used === 0
       ? "unsure"
@@ -44,10 +44,6 @@ export function AskForm({ state }: { state: DemoState }) {
           ? "middle"
           : "high",
   );
-  const [need, setNeed] = useState(() =>
-    t("We want to pay by invoice, and our IT team needs single sign-on."),
-  );
-  const [tried, setTried] = useState(false);
   const [sent, setSent] = useState(false);
   const received = useRef<HTMLHeadingElement>(null);
   useEffect(() => {
@@ -55,17 +51,9 @@ export function AskForm({ state }: { state: DemoState }) {
   }, [sent]);
 
   const { email } = viewerOf(state);
-  const noCompany = !company.trim();
-  const noNeed = !need.trim();
+  const { name } = organizationOf(state);
   const send = () => {
     if (busy || !online) return;
-    setTried(true);
-    if (noCompany || noNeed) {
-      document
-        .getElementById(noCompany ? "enterprise-company" : "enterprise-need")
-        ?.focus();
-      return;
-    }
     save(() => setSent(true));
   };
 
@@ -134,15 +122,11 @@ export function AskForm({ state }: { state: DemoState }) {
             </Failure>
           )}
           <Input
-            error={
-              tried && noCompany ? t("Enter the name of your company.") : ""
-            }
+            hint={t("This is a fixed example, so you can't edit it.")}
             id="enterprise-company"
             label={t("Company")}
-            maxLength={60}
-            onChange={(event) => setCompany(event.target.value)}
-            readOnly={busy}
-            value={company}
+            readOnly
+            value={name}
           />
           <Choices
             disabled={busy}
@@ -174,19 +158,16 @@ export function AskForm({ state }: { state: DemoState }) {
             value={amount}
           />
           <Textarea
-            error={
-              tried && noNeed
-                ? t("Tell us what you need, so the right person can reply.")
-                : ""
-            }
-            hint={t("Don't paste an API key or a password.")}
+            hint={t(
+              "A sample message. You can't type your own in this demo, and nothing is sent or saved.",
+            )}
             id="enterprise-need"
             label={t("What do you need?")}
-            maxLength={1000}
-            onChange={(event) => setNeed(event.target.value)}
-            readOnly={busy}
+            readOnly
             rows={3}
-            value={need}
+            value={t(
+              "We want to pay by invoice, and our IT team needs single sign-on.",
+            )}
           />
           <div className="support-send">
             <Button
@@ -222,7 +203,7 @@ export function AskForm({ state }: { state: DemoState }) {
             </Row>
             <Row title={t("You set it up here")}>
               {t("Your projects and keys stay in {organization}", {
-                organization: organizationOf(state).name,
+                organization: name,
               })}
             </Row>
           </ol>
