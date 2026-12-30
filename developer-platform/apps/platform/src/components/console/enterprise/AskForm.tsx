@@ -169,7 +169,7 @@ export function AskForm({ state }: { state: DemoState }) {
               "We want to pay by invoice, and our IT team needs single sign-on.",
             )}
           />
-          <div className="support-send">
+          <div className="support-send" data-start>
             <Button
               blocked={busy || !online}
               busy={busy}
