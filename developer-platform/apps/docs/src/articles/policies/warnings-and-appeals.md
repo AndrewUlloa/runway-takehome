@@ -20,7 +20,7 @@ Too many blocked requests lead to a suspension. Runway's terms let it act at onc
 | | |
 | --- | --- |
 | Notice | A few requests were blocked. You see which ones, and nothing changes. |
-| Warning | It keeps happening. You see what to fix, and by when. |
+| Warning | It keeps happening. You see what to fix. |
 | Model restricted | You can't use one model. The others still work. |
 | Suspended | Every key stops working |
 
@@ -44,4 +44,4 @@ With the proposed steps, you could ask about a warning or a restricted model too
 4. Say what happened, what you changed and how you will prevent it.
 
 > [!WARNING] Know what a refusal means
-> If the review is refused, Runway cancels the plan without a refund, and you lose the account and its files. Keep copies of your outputs in your own storage.
+> If the review is refused, Runway cancels the plan without a refund. You can't use your remaining credits, and you lose the account and its files. Keep copies of your outputs in your own storage.

@@ -176,6 +176,7 @@ function sampleOf(id: string) {
           return (
             <ModelList
               client:load
+              label={t("Models")}
               kinds={Object.values(MAKES).map((name) => t(name))}
               rows={models(lang).map(({ path, makes, ...model }) => ({ ...model, makes: t(MAKES[makes]), href: resolve(path, lang) ?? path }))}
               words={wordsFor(lang, "shared", "models")}

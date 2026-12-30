@@ -18,6 +18,8 @@ interface Props {
   rows: readonly ModelRow[];
   /** What the models make, in the order of the buttons. */
   kinds: readonly string[];
+  /** What the table is called. */
+  label: string;
   words?: Words;
 }
 
@@ -49,7 +51,7 @@ function closest(rows: readonly ModelRow[], query: string) {
   return best?.row;
 }
 
-export function ModelList({ rows, kinds, words }: Props) {
+export function ModelList({ rows, kinds, label, words }: Props) {
   const { t, number } = useText(words);
   const [query, setQuery] = useState("");
   const [kind, setKind] = useState<string>();
@@ -136,7 +138,7 @@ export function ModelList({ rows, kinds, words }: Props) {
         {count}
       </p>
       {shown.length > 0 ? (
-        <table>
+        <table aria-label={label}>
           <thead>
             <tr>
               <th scope="col">{t("Model")}</th>
