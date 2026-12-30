@@ -6,7 +6,7 @@ import { type ReactNode, useId } from "react";
 import { Hint } from "./field";
 
 const choiceVariants = cva(
-  "relative inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-control-border-accessible bg-control-bg px-3 data-checked:border-focus-solid data-checked:bg-bg-info-subtle data-checked:font-medium data-disabled:cursor-not-allowed pointer-coarse:after:absolute pointer-coarse:after:-inset-y-0.5 pointer-coarse:after:inset-x-0 forced-colors:data-checked:outline-2",
+  "relative inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-control-border-accessible bg-control-bg px-3 data-checked:border-focus-solid data-checked:bg-bg-info-subtle data-checked:font-medium data-disabled:cursor-not-allowed data-disabled:border-border-strong data-disabled:text-text-tertiary pointer-coarse:after:absolute pointer-coarse:after:-inset-y-0.5 pointer-coarse:after:inset-x-0 forced-colors:data-checked:outline-2",
 );
 
 interface Props<Value extends string> {

@@ -39,7 +39,7 @@ const t = translator(lang);
   </section>
 )}
 
-<Feedback client:load words={wordsFor(lang)} />
+<Feedback client:load words={wordsFor(lang, "shared", "feedback")} />
 
 {(previous || next) && (
   <nav class="pager" aria-label={t("Previous and next pages")}>

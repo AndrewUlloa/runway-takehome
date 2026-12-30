@@ -101,7 +101,7 @@ The button in the docs header opens a panel that answers questions about the Qui
 
 From 1200 px the panel sits beside the page and pushes it. From 768 px it is a card over the page, and below that it fills the screen. It works in all five languages. On a translated page it looks for that language's words first, then the English ones.
 
-A question with an API key in it is never sent or saved. `packages/shared/src/lib/secrets.ts` hides the key as soon as it's in the field. Use it for any other field where people can write freely. When no answer fits, the panel offers docs search, with the question filled in, and Runway's Help Center.
+A question with an API key in it is never sent or saved. `packages/shared/src/lib/secrets.ts` finds and hides the key, and `key-guard.ts` beside it does so as soon as the key is in a field. The page feedback form uses it too. Use it for any other field where people can write freely. When no answer fits, the panel offers docs search, with the question filled in, and Runway's Help Center.
 
 ## On-screen keyboard
 

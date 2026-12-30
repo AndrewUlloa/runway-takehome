@@ -288,7 +288,7 @@ describe("translated pages", () => {
       "packages/shared/src/components/ThemeSwitch.tsx": [],
       "apps/docs/src/components/docs/ByLanguage.tsx": [],
       "apps/docs/src/components/docs/CopyPage.tsx": [],
-      "apps/docs/src/components/docs/Feedback.tsx": [],
+      "apps/docs/src/components/docs/Feedback.tsx": ["shared", "feedback"],
       "apps/docs/src/components/docs/SamplePanel.tsx": [],
       "apps/docs/src/components/ask/AskButton.tsx": ["ask"],
       "apps/docs/src/components/ask/AskPanel.tsx": ["shared", "ask"],
