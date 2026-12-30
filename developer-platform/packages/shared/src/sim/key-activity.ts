@@ -1,7 +1,12 @@
 // What a key's own page shows about its requests, and the examples of the days
 // when a key needs attention.
 
-import { isOpen, lastUpdate, requestsOf } from "./console/ledger";
+import {
+  type ApiRequest,
+  isOpen,
+  lastUpdate,
+  requestsOf,
+} from "./console/ledger";
 import { loadSample } from "./console/load-sample";
 import { type ApiKey, DAY_MS } from "./keys";
 import { changeOrganization } from "./organization";
@@ -24,7 +29,7 @@ export interface KeyActivity {
   lastUsedAt: number;
   /** Requests in the last 24 hours. */
   day: number;
-  /** Credits in the last 24 hours. */
+  /** Credits in the 24 hours before the last hourly update. */
   spent: number;
   /** Tasks that haven't finished. */
   running: number;
@@ -38,6 +43,30 @@ const hoursBefore = (now: number, countIn: (start: number) => number) =>
     const start = lastUpdate(now) - (index + 1) * HOUR_MS;
     return { start, made: countIn(start) };
   });
+
+const spentIn = (requests: readonly ApiRequest[], now: number) => {
+  const updated = lastUpdate(now);
+  return requests
+    .filter(
+      ({ trial, sentAt }) =>
+        !trial && sentAt >= updated - DAY_MS && sentAt < updated,
+    )
+    .reduce((sum, { charged }) => sum + charged, 0);
+};
+
+/** Credits that each key of a project used in the last 24 hours. */
+export function spentByKey(state: DemoState, projectId: string, now: number) {
+  const requests = requestsOf(state, projectId, now, 2);
+  return new Map(
+    state.keys.map(({ id }) => [
+      id,
+      spentIn(
+        requests.filter(({ keyId }) => keyId === id),
+        now,
+      ),
+    ]),
+  );
+}
 
 export function activityOf(
   state: DemoState,
@@ -65,9 +94,7 @@ export function activityOf(
     ),
     lastUsedAt: Math.max(key.lastUsedAt ?? 0, requests[0]?.sentAt ?? 0),
     day: today.length,
-    spent: today
-      .filter(({ trial }) => !trial)
-      .reduce((sum, { charged }) => sum + charged, 0),
+    spent: spentIn(requests, now),
     running: requests.filter(isOpen).length,
     old: used(requests.filter((one) => usedOldKey(key, one))),
     fresh: used(requests.filter((one) => !usedOldKey(key, one))),

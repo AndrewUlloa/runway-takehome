@@ -528,7 +528,7 @@ function PerformancePage({
         </div>
       </div>
       {!example && (
-        <p className="text-text-secondary">
+        <p className="demo-note">
           {t("Requests can also be slow.")}{" "}
           <a
             href="?example=queue"
