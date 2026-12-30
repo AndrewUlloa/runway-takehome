@@ -34,7 +34,7 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | --- | --- |
 | `/guides/quickstart` | The first docs page, also served as Markdown at `/guides/quickstart.md` |
 | `/releases` | Release posts, with one page each at `/releases/<name>` and a feed at `/releases/rss.xml` |
-| `/changelog` | Every API change by date, with a feed at `/changelog/rss.xml` |
+| `/changelog` | Every API change by date, with a feed at `/changelog/rss.xml`. Both feeds are in every language, such as `/ja/changelog/rss.xml` |
 | `/sign-up` | A sample account, email code and project |
 | `/console/keys` | Create, copy, check and disable sample keys |
 | `/console/keys?key=` | One key: its requests, expiry, rotation and monthly cap. `?example=` shows a key that needs something |

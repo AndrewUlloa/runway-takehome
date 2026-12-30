@@ -8,7 +8,7 @@ import { longDate, translator } from "@repo/shared/content/translate";
 import { CHANGES, DAYS_OF_CHANGES } from "./changes";
 import { POSTS, type Post, postPath, SECTIONS } from "./posts";
 
-/** The languages of the posts and their list. The changelog stays in English. */
+/** The languages of the posts, their list and the changelog. */
 export const RELEASE_LANGS: readonly Lang[] = ["en", "ja", "ko", "fr", "pt-br"];
 
 export const TRANSLATED_RELEASES = RELEASE_LANGS.filter(
@@ -44,7 +44,7 @@ ${t(post.affects)}
 **${t(post.todo.title)}**
 
 ${t(post.todo.text)}
-${post.newer ? `\n${t("Some details here have changed since this was published.")} ${link(t("Read the latest update"), post.newer)}\n` : ""}`;
+${post.newer ? `\n${t("Some details here have changed since this was published.")} ${link(t("Read the latest update"), localPath(post.newer, lang))}\n` : ""}`;
 }
 
 const postPage = (post: Post): Page[] => {
@@ -75,7 +75,7 @@ const postPage = (post: Post): Page[] => {
         description: summary,
         path,
         updated: date,
-        related: [ROUTES.changelog, releases],
+        related: [localPath(ROUTES.changelog, lang), releases],
         body: postBody(post, lang),
       }),
     };
@@ -107,47 +107,50 @@ const indexPages = indexVersions.map(({ lang, path }): Page => {
       description,
       path,
       updated: LATEST,
-      related: [ROUTES.changelog],
+      related: [localPath(ROUTES.changelog, lang)],
       body: `${description}\n\n${posts.join("\n")}`,
     }),
   };
 });
 
-const changelog = {
-  title: "Changelog",
-  description: "Every change to the API, newest first.",
-};
-
-export const RELEASE_PAGES: readonly Page[] = [
-  ...indexPages,
-  ...POSTS.flatMap(postPage),
-  {
-    path: ROUTES.changelog,
-    lang: "en",
-    versions: versionsOf(ROUTES.changelog, ["en"]),
-    ...changelog,
-    summary: changelog.description,
+const changelogVersions = versionsOf(ROUTES.changelog, RELEASE_LANGS);
+const changelogPages = changelogVersions.map(({ lang, path }): Page => {
+  const t = translator(lang);
+  const title = t("Changelog");
+  const description = t("Every change to the API, newest first.");
+  const days = DAYS_OF_CHANGES.map(({ date, changes }) => {
+    const lines = changes.map(({ category, title, text, post }) => {
+      const name = post
+        ? link(t(title), `${localPath(postPath(post), lang)}.md`)
+        : t(title);
+      return `- ${t(category)}${colonIn(lang)} ${name}. ${t(text)}`;
+    });
+    return `## ${longDate(date, lang)}\n\n${lines.join("\n")}`;
+  });
+  return {
+    path,
+    lang,
+    versions: changelogVersions,
+    title,
+    description,
+    summary: description,
     updated: LATEST,
     type: "release",
     schema: "WebPage",
     art: { file: "changelog", alt: { en: "Changelog. Runway Dev" } },
     markdown: markdownPage({
-      ...changelog,
-      path: ROUTES.changelog,
+      title,
+      description,
+      path,
       updated: LATEST,
-      related: [ROUTES.releases],
-      body: `${changelog.description}
-
-${DAYS_OF_CHANGES.map(
-  ({ date, changes }) => `## ${longDate(date, "en")}
-
-${changes
-  .map(
-    ({ category, title, text, post }) =>
-      `- ${category}: ${post ? link(title, `${postPath(post)}.md`) : title}. ${text}`,
-  )
-  .join("\n")}`,
-).join("\n\n")}`,
+      related: [localPath(ROUTES.releases, lang)],
+      body: `${description}\n\n${days.join("\n\n")}`,
     }),
-  },
+  };
+});
+
+export const RELEASE_PAGES: readonly Page[] = [
+  ...indexPages,
+  ...POSTS.flatMap(postPage),
+  ...changelogPages,
 ];
