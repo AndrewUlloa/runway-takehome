@@ -119,7 +119,7 @@ async function mount(kind, entry, lang) {
           "h1",
           "",
           {
-            textContent: window.art.breaks(title),
+            textContent: window.art.breaks(title, lang),
             lang: script ? lang : "en",
           },
           text,

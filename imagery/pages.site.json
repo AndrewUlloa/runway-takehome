@@ -88,7 +88,7 @@
     "type": "reference",
     "group": "generate",
     "title": {
-      "en": "Outputs",
+      "en": "Save your outputs",
       "ja": "出力を保存する",
       "ko": "출력 저장하기",
       "fr": "Enregistrer vos résultats",
@@ -100,7 +100,7 @@
     "type": "reference",
     "group": "generate",
     "title": {
-      "en": "Uploads",
+      "en": "Upload a file",
       "ja": "ファイルをアップロード",
       "ko": "파일 업로드",
       "fr": "Importer un fichier",
@@ -184,7 +184,7 @@
     "type": "guide",
     "group": "build",
     "title": {
-      "en": "Building your integration",
+      "en": "Build an integration",
       "ja": "アプリに組み込む",
       "ko": "앱에 통합하기",
       "fr": "Créer une intégration",
@@ -220,7 +220,7 @@
     "type": "guide",
     "group": "build",
     "title": {
-      "en": "Camera and screen sharing",
+      "en": "Camera and screen",
       "ja": "カメラと画面",
       "ko": "카메라와 화면",
       "fr": "Caméra et écran",
@@ -244,7 +244,7 @@
     "type": "guide",
     "group": "build",
     "title": {
-      "en": "Tool calling best practices",
+      "en": "Tool best practices",
       "ja": "ツールの上手な書き方",
       "ko": "도구 모범 사례",
       "fr": "Bonnes pratiques pour les outils",
@@ -268,7 +268,7 @@
     "type": "reference",
     "group": "build",
     "title": {
-      "en": "Tool calling reference",
+      "en": "Tool reference",
       "ja": "ツールのリファレンス",
       "ko": "도구 레퍼런스",
       "fr": "Référence des outils",
@@ -292,7 +292,7 @@
     "type": "guide",
     "group": "build",
     "title": {
-      "en": "Troubleshoot Characters",
+      "en": "Fix Characters problems",
       "ja": "Charactersの問題を解決する",
       "ko": "Characters 문제 해결하기",
       "fr": "Résoudre les problèmes de Characters",
@@ -340,7 +340,7 @@
     "type": "reference",
     "group": "production",
     "title": {
-      "en": "Task failures",
+      "en": "Fix a failed task",
       "ja": "失敗したタスクを直す",
       "ko": "실패한 작업 해결하기",
       "fr": "Corriger une tâche en échec",
@@ -364,7 +364,7 @@
     "type": "guide",
     "group": "generate",
     "title": {
-      "en": "Generate 3D",
+      "en": "Make a 3D object",
       "ja": "3Dオブジェクトを作る",
       "ko": "3D 오브젝트 만들기",
       "fr": "Créer un objet 3D",
@@ -388,7 +388,7 @@
     "type": "guide",
     "group": "generate",
     "title": {
-      "en": "Generate audio",
+      "en": "Make speech, music and sound",
       "ja": "読み上げ、音楽、効果音を作る",
       "ko": "음성, 음악, 소리 만들기",
       "fr": "Créer de la parole, de la musique et des sons",
@@ -436,7 +436,7 @@
     "type": "guide",
     "group": "production",
     "title": {
-      "en": "Go-live checklist",
+      "en": "Go live",
       "ja": "本番に進む",
       "ko": "출시하기",
       "fr": "Passer en production",
@@ -448,7 +448,7 @@
     "type": "guide",
     "group": "generate",
     "title": {
-      "en": "Generate images",
+      "en": "Make an image",
       "ja": "画像を作る",
       "ko": "이미지 만들기",
       "fr": "Créer une image",
@@ -460,7 +460,7 @@
     "type": "guide",
     "group": "production",
     "title": {
-      "en": "Handling limits and an empty balance",
+      "en": "Handling limits",
       "ja": "上限への対応",
       "ko": "한도 대응하기",
       "fr": "Gérer les limites",
@@ -568,7 +568,7 @@
     "type": "guide",
     "group": "generate",
     "title": {
-      "en": "Upscale and HDR",
+      "en": "Upscale and add HDR",
       "ja": "アップスケールしてHDRを加える",
       "ko": "업스케일하고 HDR 추가하기",
       "fr": "Agrandir et ajouter du HDR",
@@ -592,7 +592,7 @@
     "type": "guide",
     "group": "get-started",
     "title": {
-      "en": "Using the API",
+      "en": "Use the API",
       "ja": "APIの使い方",
       "ko": "API 사용하기",
       "fr": "Utiliser l’API",
@@ -604,7 +604,7 @@
     "type": "guide",
     "group": "generate",
     "title": {
-      "en": "Generate video",
+      "en": "Animate an image",
       "ja": "画像を動かす",
       "ko": "이미지에 움직임 더하기",
       "fr": "Animer une image",
@@ -628,11 +628,18 @@
     "type": "concept",
     "group": "get-started",
     "title": {
-      "en": "API documentation",
+      "en": "Build with Runway",
       "ja": "Runwayで開発する",
       "ko": "Runway로 개발하기",
       "fr": "Créez avec Runway",
       "pt-br": "Crie com a Runway"
+    },
+    "kind": {
+      "en": "Docs",
+      "ja": "ドキュメント",
+      "ko": "문서",
+      "fr": "Documentation",
+      "pt-br": "Documentação"
     }
   },
   {
@@ -654,7 +661,7 @@
     "type": "reference",
     "group": "build",
     "title": {
-      "en": "Configure a Model Router",
+      "en": "Configure a router",
       "ja": "ルーターを設定する",
       "ko": "라우터 설정하기",
       "fr": "Configurer un routeur",
@@ -666,7 +673,7 @@
     "type": "guide",
     "group": "build",
     "title": {
-      "en": "Generate with a Model Router",
+      "en": "Generate with a router",
       "ja": "ルーターで生成する",
       "ko": "라우터로 생성하기",
       "fr": "Générer avec un routeur",
@@ -1928,7 +1935,7 @@
     "type": "reference",
     "group": "build",
     "title": {
-      "en": "Reference media guidelines",
+      "en": "Reference media",
       "ja": "参照メディア",
       "ko": "참조 미디어",
       "fr": "Médias de référence",

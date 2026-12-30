@@ -104,7 +104,7 @@ A page without a translated title uses the English image.
 node imagery/render.mjs out --pages pages.site.json --langs ja,ko,fr,pt-br --small
 ```
 
-`--small` makes files of about 55 KB, a third of the usual size, with no visible loss. A model's name and version never split across two lines, and neither does a Japanese word after an English name.
+`--small` makes files of about 55 KB, a third of the usual size, with no visible loss. A model's name and version never split across two lines, and neither does a Japanese word after an English name. French and Portuguese lines never end on a short word such as "de".
 
 ## Shared creations and gifts
 

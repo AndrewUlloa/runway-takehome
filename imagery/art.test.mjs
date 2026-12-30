@@ -49,4 +49,13 @@ test("titles break around names, not inside them", () => {
     "Characters\u200bクイックスタート",
   );
   assert.equal(breaks("各APIキー"), "各APIキー");
+  assert.equal(
+    breaks("Créer de la parole", "fr"),
+    "Créer de\u00a0la\u00a0parole",
+  );
+  assert.equal(
+    breaks("Referência de ferramentas", "pt-br"),
+    "Referência de\u00a0ferramentas",
+  );
+  assert.equal(breaks("Modèle de base", "en"), "Modèle de base");
 });
