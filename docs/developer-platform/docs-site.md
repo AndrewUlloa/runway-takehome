@@ -103,7 +103,9 @@ The header, side nav, footer and the 12 px around the surface stay fixed, and so
 
 - **Header:** Docs, Models, API reference and Releases, then Playground, search, language, Log in, Get an API key and Ask AI. Signed-in people see Console instead of Log in and Get an API key.
 - **Side nav:** six groups. Nothing goes deeper than group, page, subpage.
-- **Edges of a scrolling list:** the side nav and long menus fade over up to 32 px where more of the list lies past the edge. Page content never fades. Forced colors turn the fade off.
+- **Edges of a scrolling list:** the side nav and long menus fade over up to 32 px where more of the list lies past the edge. Page content never fades. Forced colors turn the fade off. An item that takes focus scrolls clear of the fade: `scroll-padding-block: 40px` on the list.
+- **Group titles**, such as Run in production, are buttons that open and close the group.
+- **Rows with an arrow inside a group**, such as Model Routers: the whole row is one link to that section's first page. The arrow is a decoration, and the subpages show once you are in that section. It is never a second button.
 - **Footer:** one row, 60 high, with links at the start and language and theme at the end. On phones the links take one or two rows, depending on the language.
 
 ### Phone and tablet menu
@@ -125,16 +127,18 @@ Never use the browser's own `<select>`. Use the shared shadcn components on Base
 
 - A menu opens 6 px from its button and stays at least 12 px from the window's edges. It flips when there is no room, and scrolls inside.
 - Touch rows are 44 high with 16 px text. On phones, a list of more than seven opens as a sheet from the bottom.
-- The picked item has a check and medium weight. The arrow keys move the highlight, Enter picks and Escape closes.
+- The picked item has a check and medium weight. The arrow keys move the highlight, Enter picks and Escape closes. The highlight from the keyboard also has the focus ring, drawn in "DOC-1 Code language · open · 1440 · dark".
 
 ### Search
+
+The shortcut reads "⌘K" on a Mac and "Ctrl K" on Windows and Linux. The drawings show the Mac. Touch screens show no shortcut.
 
 Search opens a dialog with recent pages before you type. Results are grouped by page type, and the matching words are marked. It is drawn in these states: empty, results, a code term, a misspelled word, no results, loading and failed. On phones it fills the screen.
 
 ## Code examples
 
 - **One choice for the whole site.** Picking Python on one page keeps it on the next. The Quickstart also changes its install step and text.
-- **Six choices:** Runway CLI, Python, TypeScript, JavaScript, cURL and Go. Only Python and Node have official SDKs, so the label beside the picker says "Official SDK", "Runway CLI" or "HTTP example".
+- **Eleven choices.** Runway CLI, Python, TypeScript, JavaScript, cURL and Go come first, and the Quickstart has only these six. Other pages add Java, PHP, Ruby, JavaScript (fetch) and Python (httpx) under "More". Only Python and Node have official SDKs, so the label beside the picker says "Official SDK", "Runway CLI" or "HTTP example".
 - **Every sample is complete** and matches the picked language. Steps that set the key show macOS and Linux first, then Windows.
 - **The label stays put.** It sits 12 px after the picker, so only the copy button changes width.
 - **Long lines scroll sideways.** The scroll area can take focus and has a name.
@@ -157,7 +161,7 @@ All copy buttons use the same motion. The old label leaves and the new one arriv
 
 ### Sample result
 
-The video on the Quickstart and in guides never plays by itself. It has eight states: sample, waiting, throttled, running, ready, playing, failed and canceled. On desktop the box keeps its size in every state, so nothing below it moves. Progress shows as text as well as a bar, and there is always a button to pause.
+The video on the Quickstart and in guides never plays by itself. It has eight states: sample, waiting, throttled, running, ready, playing, failed and canceled. On desktop the box keeps its size in every state, so nothing below it moves. Progress shows as text as well as a bar, and there is always a button to pause. A screen reader hears each change: waiting, running, ready, failed and canceled. It hears progress at 25%, 50% and 75% only.
 
 ## Ask AI
 
@@ -177,6 +181,42 @@ States: empty with four questions, looking, answered, no answer, stopped, failed
 **No answer:** say so, offer the prepared questions, then "Search the docs" and "Get help". Search opens with the question filled in. Get help opens the Help Center in a new tab.
 
 **API key in a question:** check the text in the browser before anything is sent. If part of it looks like a key, don't send it. Keep the text in the field, hide the middle of the key, and show "This looks like an API key. Remove it before you ask." below it. The message clears once the key is gone. Never store or log the text. Page feedback does the same. The demo doesn't have this state yet.
+
+### Keyboard and focus
+
+| When | Focus goes to |
+| --- | --- |
+| It opens on desktop or with a keyboard | The question field |
+| It opens on a touch screen | The title, so the on-screen keyboard stays closed |
+| It was already open when a page loads | Focus doesn't move |
+| It closes | The Ask AI button |
+| New conversation | The question field, or the title on a touch screen |
+| Send, a prepared question, Stop or Try again | The question field, or the conversation on a touch screen |
+| Jump to latest | The conversation |
+| A link in an answer | The section it names. The card and the full screen close first. The panel stays open |
+
+- Tab stays inside the card and the full screen, and the page behind them is off. The panel beside the page lets Tab move on to the page.
+- ⌘J opens and closes Ask AI on a Mac, and Ctrl+. on Windows and Linux.
+- Escape closes all three. In the panel, it works while focus is inside.
+- The conversation is a named scroll area that can take focus, so the arrow keys scroll it.
+- Enter sends the question. While an answer is on its way, Send becomes Stop in the same place.
+
+### Names
+
+- **Icon-only buttons:** New conversation, Make wider, Make narrower, Close, Send, Stop, Copy answer. On phones the header button is named Ask AI. Each has the same words as a tooltip on hover and focus.
+- **Field:** Your question. **Conversation:** Conversation. The panel, the card and the full screen take their name from the title, Ask AI.
+
+### Announcements
+
+| When | A screen reader hears |
+| --- | --- |
+| Question sent | "Looking in the Quickstart" |
+| Answer finished | The whole answer, once, and not while it appears |
+| No answer | The message, once |
+| Stopped | "You stopped this answer." |
+| Failed | The error at once, as an alert |
+| API key in the question | The message at once. It also describes the field, which is marked invalid |
+| Copied | "Copied", as on every copy button |
 
 Ask AI is planned for release R3.
 
