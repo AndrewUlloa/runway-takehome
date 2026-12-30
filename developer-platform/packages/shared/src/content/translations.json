@@ -3195,6 +3195,12 @@
       "ko": "어떤 엔드포인트와 API 버전을 사용해야 하나요?",
       "fr": "Quel point de terminaison et quelle version de l’API utiliser ?",
       "pt-br": "Qual endpoint e versão da API devo usar?"
+    },
+    "Which Python or Node version do I need?": {
+      "ja": "PythonやNodeはどのバージョンが必要ですか？",
+      "ko": "어떤 Python 또는 Node 버전이 필요한가요?",
+      "fr": "Quelle version de Python ou de Node faut-il ?",
+      "pt-br": "Qual versão do Python ou do Node é necessária?"
     }
   }
 }
