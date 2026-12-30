@@ -1,5 +1,6 @@
 // The entries of the release pages for content/pages.ts, with their Markdown.
 
+import { artOf } from "@repo/shared/content/art";
 import { ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
 import { fence, link, markdownPage } from "@repo/shared/content/markdown";
@@ -66,10 +67,7 @@ const postPage = (post: Post): Page[] => {
       type: "release",
       schema: "TechArticle",
       section: { name: t("Releases"), path: releases },
-      art: {
-        file: `releases-${slug}`,
-        alt: { en: `${post.title}. Release. Runway Dev` },
-      },
+      art: artOf(`releases-${slug}`, `${post.title}. Release. Runway Dev`),
       markdown: markdownPage({
         title,
         description: summary,
@@ -101,7 +99,7 @@ const indexPages = indexVersions.map(({ lang, path }): Page => {
     updated: LATEST,
     type: "release",
     schema: "WebPage",
-    art: { file: "releases", alt: { en: "Releases. Runway Dev" } },
+    art: artOf("releases", "Releases. Runway Dev"),
     markdown: markdownPage({
       title,
       description,
@@ -137,7 +135,7 @@ const changelogPages = changelogVersions.map(({ lang, path }): Page => {
     updated: LATEST,
     type: "release",
     schema: "WebPage",
-    art: { file: "changelog", alt: { en: "Changelog. Runway Dev" } },
+    art: artOf("changelog", "Changelog. Runway Dev"),
     markdown: markdownPage({
       title,
       description,

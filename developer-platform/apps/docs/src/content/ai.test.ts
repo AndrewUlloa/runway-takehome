@@ -41,6 +41,9 @@ const tags = (page: (typeof PAGES)[number], video = true) =>
       exists: (path) => video || path.endsWith(".jpg"),
     }).map((tag) => ["property" in tag ? tag.property : tag.name, tag.content]),
   );
+/** Images with their own words, used by several pages. */
+const SHARED_ART = new Set(["console", "playground"]);
+
 describe("link previews", () => {
   it("has an image and a matching video in every language", () => {
     for (const page of PAGES) {
@@ -53,6 +56,19 @@ describe("link previews", () => {
       expect(found["og:video"]).toBe(found["og:image"].replace(".jpg", ".mp4"));
       expect(found["og:locale"]).toBe(LOCALES[lang].og);
       expect(found["og:image:alt"]).toBe(page.art.alt[art]);
+    }
+  });
+
+  it("has a translated image for every page", () => {
+    const files = readdirSync(repo("apps/docs/public/og"));
+    for (const { path, lang, title, versions, art } of PAGES) {
+      expect(files, path).toContain(`${art.file}-og-${lang}.jpg`);
+      expect(art.alt[lang], path).toBeDefined();
+      // An image shows its own page's title, so a new title needs a new image.
+      const english = versions.find((version) => version.lang === "en")?.path;
+      const own = `/${art.file}` === english?.replaceAll(/(?<!^)\//g, "-");
+      if (own && lang !== "en" && !SHARED_ART.has(art.file))
+        expect(art.alt[lang], path).toContain(`${title}. `);
     }
   });
 

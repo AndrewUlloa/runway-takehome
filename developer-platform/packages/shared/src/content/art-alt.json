@@ -1,0 +1,1094 @@
+{
+  "guides-setup": {
+    "ja": "アカウントを作成. ガイド. Runway Dev",
+    "ko": "계정 만들기. 가이드. Runway Dev",
+    "fr": "Créer votre compte. Guide. Runway Dev",
+    "pt-br": "Criar sua conta. Guia. Runway Dev"
+  },
+  "guides-api-keys": {
+    "ja": "APIキー. ガイド. Runway Dev",
+    "ko": "API 키. 가이드. Runway Dev",
+    "fr": "Clés API. Guide. Runway Dev",
+    "pt-br": "Chaves de API. Guia. Runway Dev"
+  },
+  "api-details-moderation": {
+    "ja": "コンテンツの審査. コンセプト. Runway Dev",
+    "ko": "콘텐츠 검토. 개념. Runway Dev",
+    "fr": "Modération du contenu. Concept. Runway Dev",
+    "pt-br": "Moderação de conteúdo. Conceito. Runway Dev"
+  },
+  "api-details-sdks": {
+    "ja": "SDKs. リファレンス. Runway Dev",
+    "ko": "SDKs. 레퍼런스. Runway Dev",
+    "fr": "SDKs. Référence. Runway Dev",
+    "pt-br": "SDKs. Referência. Runway Dev"
+  },
+  "api-details-versioning": {
+    "ja": "APIのバージョン. コンセプト. Runway Dev",
+    "ko": "API 버전. 개념. Runway Dev",
+    "fr": "Versions de l’API. Concept. Runway Dev",
+    "pt-br": "Versões da API. Conceito. Runway Dev"
+  },
+  "api-details-versions-2024-11-06": {
+    "ja": "バージョン2024-11-06. リファレンス. Runway Dev",
+    "ko": "버전 2024-11-06. 레퍼런스. Runway Dev",
+    "fr": "Version 2024-11-06. Référence. Runway Dev",
+    "pt-br": "Versão 2024-11-06. Referência. Runway Dev"
+  },
+  "assets-inputs": {
+    "ja": "入力. リファレンス. Runway Dev",
+    "ko": "입력. 레퍼런스. Runway Dev",
+    "fr": "Entrées. Référence. Runway Dev",
+    "pt-br": "Entradas. Referência. Runway Dev"
+  },
+  "assets-outputs": {
+    "ja": "出力を保存する. リファレンス. Runway Dev",
+    "ko": "출력 저장하기. 레퍼런스. Runway Dev",
+    "fr": "Enregistrer vos résultats. Référence. Runway Dev",
+    "pt-br": "Salve suas saídas. Referência. Runway Dev"
+  },
+  "assets-uploads": {
+    "ja": "ファイルをアップロード. リファレンス. Runway Dev",
+    "ko": "파일 업로드. 레퍼런스. Runway Dev",
+    "fr": "Importer un fichier. Référence. Runway Dev",
+    "pt-br": "Enviar um arquivo. Referência. Runway Dev"
+  },
+  "characters": {
+    "ja": "Characters. コンセプト. Runway Dev",
+    "ko": "Characters. 개념. Runway Dev",
+    "fr": "Characters. Concept. Runway Dev",
+    "pt-br": "Characters. Conceito. Runway Dev"
+  },
+  "characters-concepts": {
+    "ja": "基本の考え方. コンセプト. Runway Dev",
+    "ko": "핵심 개념. 개념. Runway Dev",
+    "fr": "Notions de base. Concept. Runway Dev",
+    "pt-br": "Conceitos básicos. Conceito. Runway Dev"
+  },
+  "characters-create-your-own": {
+    "ja": "カスタムアバター. ガイド. Runway Dev",
+    "ko": "맞춤 아바타. 가이드. Runway Dev",
+    "fr": "Avatars personnalisés. Guide. Runway Dev",
+    "pt-br": "Avatares personalizados. Guia. Runway Dev"
+  },
+  "characters-custom-voice": {
+    "ja": "カスタムの声. ガイド. Runway Dev",
+    "ko": "맞춤 목소리. 가이드. Runway Dev",
+    "fr": "Voix personnalisées. Guide. Runway Dev",
+    "pt-br": "Vozes personalizadas. Guia. Runway Dev"
+  },
+  "characters-documents": {
+    "ja": "ナレッジベース. ガイド. Runway Dev",
+    "ko": "지식 베이스. 가이드. Runway Dev",
+    "fr": "Base de connaissances. Guide. Runway Dev",
+    "pt-br": "Base de conhecimento. Guia. Runway Dev"
+  },
+  "characters-elevenlabs": {
+    "ja": "ElevenLabs Agents. ガイド. Runway Dev",
+    "ko": "ElevenLabs Agents. 가이드. Runway Dev",
+    "fr": "ElevenLabs Agents. Guide. Runway Dev",
+    "pt-br": "ElevenLabs Agents. Guia. Runway Dev"
+  },
+  "characters-integration": {
+    "ja": "アプリに組み込む. ガイド. Runway Dev",
+    "ko": "앱에 통합하기. 가이드. Runway Dev",
+    "fr": "Créer une intégration. Guide. Runway Dev",
+    "pt-br": "Crie uma integração. Guia. Runway Dev"
+  },
+  "characters-livekit": {
+    "ja": "LiveKit Agents. ガイド. Runway Dev",
+    "ko": "LiveKit Agents. 가이드. Runway Dev",
+    "fr": "LiveKit Agents. Guide. Runway Dev",
+    "pt-br": "LiveKit Agents. Guia. Runway Dev"
+  },
+  "characters-quickstart": {
+    "ja": "Charactersクイックスタート. クイックスタート. Runway Dev",
+    "ko": "Characters 빠른 시작. 빠른 시작. Runway Dev",
+    "fr": "Guide de démarrage Characters. Guide de démarrage. Runway Dev",
+    "pt-br": "Guia rápido do Characters. Guia rápido. Runway Dev"
+  },
+  "characters-screens": {
+    "ja": "カメラと画面. ガイド. Runway Dev",
+    "ko": "카메라와 화면. 가이드. Runway Dev",
+    "fr": "Caméra et écran. Guide. Runway Dev",
+    "pt-br": "Câmera e tela. Guia. Runway Dev"
+  },
+  "characters-tools": {
+    "ja": "ツールの呼び出し. コンセプト. Runway Dev",
+    "ko": "도구 호출. 개념. Runway Dev",
+    "fr": "Appel d’outils. Concept. Runway Dev",
+    "pt-br": "Chamada de ferramentas. Conceito. Runway Dev"
+  },
+  "characters-tools-best-practices": {
+    "ja": "ツールの上手な書き方. ガイド. Runway Dev",
+    "ko": "도구 모범 사례. 가이드. Runway Dev",
+    "fr": "Bonnes pratiques pour les outils. Guide. Runway Dev",
+    "pt-br": "Boas práticas para ferramentas. Guia. Runway Dev"
+  },
+  "characters-tools-client-tools": {
+    "ja": "クライアントツール. ガイド. Runway Dev",
+    "ko": "클라이언트 도구. 가이드. Runway Dev",
+    "fr": "Outils client. Guide. Runway Dev",
+    "pt-br": "Ferramentas de cliente. Guia. Runway Dev"
+  },
+  "characters-tools-reference": {
+    "ja": "ツールのリファレンス. リファレンス. Runway Dev",
+    "ko": "도구 레퍼런스. 레퍼런스. Runway Dev",
+    "fr": "Référence des outils. Référence. Runway Dev",
+    "pt-br": "Referência de ferramentas. Referência. Runway Dev"
+  },
+  "characters-tools-server-tools": {
+    "ja": "サーバーツール. ガイド. Runway Dev",
+    "ko": "서버 도구. 가이드. Runway Dev",
+    "fr": "Outils serveur. Guide. Runway Dev",
+    "pt-br": "Ferramentas de servidor. Guia. Runway Dev"
+  },
+  "characters-troubleshooting": {
+    "ja": "Charactersの問題を解決する. ガイド. Runway Dev",
+    "ko": "Characters 문제 해결하기. 가이드. Runway Dev",
+    "fr": "Résoudre les problèmes de Characters. Guide. Runway Dev",
+    "pt-br": "Resolva problemas do Characters. Guia. Runway Dev"
+  },
+  "characters-video-meeting": {
+    "ja": "ビデオ会議. ガイド. Runway Dev",
+    "ko": "화상 회의. 가이드. Runway Dev",
+    "fr": "Réunion vidéo. Guide. Runway Dev",
+    "pt-br": "Reunião por vídeo. Guia. Runway Dev"
+  },
+  "characters-widget": {
+    "ja": "埋め込みウィジェット. ガイド. Runway Dev",
+    "ko": "삽입 위젯. 가이드. Runway Dev",
+    "fr": "Widget intégré. Guide. Runway Dev",
+    "pt-br": "Widget incorporado. Guia. Runway Dev"
+  },
+  "errors-errors": {
+    "ja": "HTTPエラー. リファレンス. Runway Dev",
+    "ko": "HTTP 오류. 레퍼런스. Runway Dev",
+    "fr": "Erreurs HTTP. Référence. Runway Dev",
+    "pt-br": "Erros HTTP. Referência. Runway Dev"
+  },
+  "errors-task-failures": {
+    "ja": "失敗したタスクを直す. リファレンス. Runway Dev",
+    "ko": "실패한 작업 해결하기. 레퍼런스. Runway Dev",
+    "fr": "Corriger une tâche en échec. Référence. Runway Dev",
+    "pt-br": "Corrija uma tarefa que falhou. Referência. Runway Dev"
+  },
+  "errors-troubleshooting": {
+    "ja": "トラブルシューティング. ガイド. Runway Dev",
+    "ko": "문제 해결. 가이드. Runway Dev",
+    "fr": "Dépannage. Guide. Runway Dev",
+    "pt-br": "Solução de problemas. Guia. Runway Dev"
+  },
+  "guides-3d": {
+    "ja": "3Dオブジェクトを作る. ガイド. Runway Dev",
+    "ko": "3D 오브젝트 만들기. 가이드. Runway Dev",
+    "fr": "Créer un objet 3D. Guide. Runway Dev",
+    "pt-br": "Crie um objeto 3D. Guia. Runway Dev"
+  },
+  "guides-ai-tools": {
+    "ja": "AIツールで開発する. ガイド. Runway Dev",
+    "ko": "AI 도구로 개발하기. 가이드. Runway Dev",
+    "fr": "Développer avec des outils d’IA. Guide. Runway Dev",
+    "pt-br": "Criar com ferramentas de IA. Guia. Runway Dev"
+  },
+  "guides-audio": {
+    "ja": "読み上げ、音楽、効果音を作る. ガイド. Runway Dev",
+    "ko": "음성, 음악, 소리 만들기. 가이드. Runway Dev",
+    "fr": "Créer de la parole, de la musique et des sons. Guide. Runway Dev",
+    "pt-br": "Crie fala, música e som. Guia. Runway Dev"
+  },
+  "guides-authentication": {
+    "ja": "認証. ガイド. Runway Dev",
+    "ko": "인증. 가이드. Runway Dev",
+    "fr": "Authentification. Guide. Runway Dev",
+    "pt-br": "Autenticação. Guia. Runway Dev"
+  },
+  "guides-choose-a-model": {
+    "ja": "モデルを選ぶ. コンセプト. Runway Dev",
+    "ko": "모델 선택하기. 개념. Runway Dev",
+    "fr": "Choisir un modèle. Concept. Runway Dev",
+    "pt-br": "Escolher um modelo. Conceito. Runway Dev"
+  },
+  "guides-enterprise": {
+    "ja": "Enterprise. コンセプト. Runway Dev",
+    "ko": "Enterprise. 개념. Runway Dev",
+    "fr": "Enterprise. Concept. Runway Dev",
+    "pt-br": "Enterprise. Conceito. Runway Dev"
+  },
+  "guides-go-live": {
+    "ja": "本番に進む. ガイド. Runway Dev",
+    "ko": "출시하기. 가이드. Runway Dev",
+    "fr": "Passer en production. Guide. Runway Dev",
+    "pt-br": "Entrar em produção. Guia. Runway Dev"
+  },
+  "guides-image": {
+    "ja": "画像を作る. ガイド. Runway Dev",
+    "ko": "이미지 만들기. 가이드. Runway Dev",
+    "fr": "Créer une image. Guide. Runway Dev",
+    "pt-br": "Crie uma imagem. Guia. Runway Dev"
+  },
+  "guides-limits": {
+    "ja": "上限への対応. ガイド. Runway Dev",
+    "ko": "한도 대응하기. 가이드. Runway Dev",
+    "fr": "Gérer les limites. Guide. Runway Dev",
+    "pt-br": "Lidar com limites. Guia. Runway Dev"
+  },
+  "guides-mcp": {
+    "ja": "MCPに接続. ガイド. Runway Dev",
+    "ko": "MCP 연결. 가이드. Runway Dev",
+    "fr": "Connecter le MCP. Guide. Runway Dev",
+    "pt-br": "Conectar o MCP. Guia. Runway Dev"
+  },
+  "guides-model-availability": {
+    "ja": "モデルの提供状況. コンセプト. Runway Dev",
+    "ko": "모델 제공 상태. 개념. Runway Dev",
+    "fr": "Disponibilité des modèles. Concept. Runway Dev",
+    "pt-br": "Disponibilidade dos modelos. Conceito. Runway Dev"
+  },
+  "guides-models": {
+    "ja": "モデル. リファレンス. Runway Dev",
+    "ko": "모델. 레퍼런스. Runway Dev",
+    "fr": "Modèles. Référence. Runway Dev",
+    "pt-br": "Modelos. Referência. Runway Dev"
+  },
+  "guides-plugin": {
+    "ja": "プラグインをインストール. ガイド. Runway Dev",
+    "ko": "플러그인 설치. 가이드. Runway Dev",
+    "fr": "Installer le plugin. Guide. Runway Dev",
+    "pt-br": "Instalar o plugin. Guia. Runway Dev"
+  },
+  "guides-pricing": {
+    "ja": "料金. リファレンス. Runway Dev",
+    "ko": "요금. 레퍼런스. Runway Dev",
+    "fr": "Tarifs. Référence. Runway Dev",
+    "pt-br": "Preços. Referência. Runway Dev"
+  },
+  "guides-professional-outputs": {
+    "ja": "プロ向けの出力. ガイド. Runway Dev",
+    "ko": "전문가용 출력. 가이드. Runway Dev",
+    "fr": "Sorties professionnelles. Guide. Runway Dev",
+    "pt-br": "Saídas profissionais. Guia. Runway Dev"
+  },
+  "guides-projects-and-environments": {
+    "ja": "プロジェクトと環境. コンセプト. Runway Dev",
+    "ko": "프로젝트 및 환경. 개념. Runway Dev",
+    "fr": "Projets et environnements. Concept. Runway Dev",
+    "pt-br": "Projetos e ambientes. Conceito. Runway Dev"
+  },
+  "guides-task-lifecycle": {
+    "ja": "タスクの流れ. コンセプト. Runway Dev",
+    "ko": "작업의 진행 과정. 개념. Runway Dev",
+    "fr": "Cycle de vie d’une tâche. Concept. Runway Dev",
+    "pt-br": "Ciclo de vida da tarefa. Conceito. Runway Dev"
+  },
+  "guides-upscale-hdr": {
+    "ja": "アップスケールしてHDRを加える. ガイド. Runway Dev",
+    "ko": "업스케일하고 HDR 추가하기. 가이드. Runway Dev",
+    "fr": "Agrandir et ajouter du HDR. Guide. Runway Dev",
+    "pt-br": "Faça upscale e adicione HDR. Guia. Runway Dev"
+  },
+  "guides-usage-and-performance": {
+    "ja": "使用状況とパフォーマンス. ガイド. Runway Dev",
+    "ko": "사용량 및 성능. 가이드. Runway Dev",
+    "fr": "Utilisation et performances. Guide. Runway Dev",
+    "pt-br": "Uso e desempenho. Guia. Runway Dev"
+  },
+  "guides-using-the-api": {
+    "ja": "APIの使い方. ガイド. Runway Dev",
+    "ko": "API 사용하기. 가이드. Runway Dev",
+    "fr": "Utiliser l’API. Guide. Runway Dev",
+    "pt-br": "Usar a API. Guia. Runway Dev"
+  },
+  "guides-video": {
+    "ja": "画像を動かす. ガイド. Runway Dev",
+    "ko": "이미지에 움직임 더하기. 가이드. Runway Dev",
+    "fr": "Animer une image. Guide. Runway Dev",
+    "pt-br": "Animar uma imagem. Guia. Runway Dev"
+  },
+  "guides-webhooks": {
+    "ja": "Webhook. ガイド. Runway Dev",
+    "ko": "웹훅. 가이드. Runway Dev",
+    "fr": "Webhooks. Guide. Runway Dev",
+    "pt-br": "Webhooks. Guia. Runway Dev"
+  },
+  "index": {
+    "ja": "Runwayで開発する. コンセプト. Runway Dev",
+    "ko": "Runway로 개발하기. 개념. Runway Dev",
+    "fr": "Créez avec Runway. Concept. Runway Dev",
+    "pt-br": "Crie com a Runway. Conceito. Runway Dev"
+  },
+  "model-routers": {
+    "ja": "Model Routers. コンセプト. Runway Dev",
+    "ko": "Model Routers. 개념. Runway Dev",
+    "fr": "Model Routers. Concept. Runway Dev",
+    "pt-br": "Model Routers. Conceito. Runway Dev"
+  },
+  "model-routers-configuration": {
+    "ja": "ルーターを設定する. リファレンス. Runway Dev",
+    "ko": "라우터 설정하기. 레퍼런스. Runway Dev",
+    "fr": "Configurer un routeur. Référence. Runway Dev",
+    "pt-br": "Configure um router. Referência. Runway Dev"
+  },
+  "model-routers-generating": {
+    "ja": "ルーターで生成する. ガイド. Runway Dev",
+    "ko": "라우터로 생성하기. 가이드. Runway Dev",
+    "fr": "Générer avec un routeur. Guide. Runway Dev",
+    "pt-br": "Gere com um router. Guia. Runway Dev"
+  },
+  "models-ace_music_v1": {
+    "ja": "ACE Music v1. モデル. Runway Dev",
+    "ko": "ACE Music v1. 모델. Runway Dev",
+    "fr": "ACE Music v1. Modèle. Runway Dev",
+    "pt-br": "ACE Music v1. Modelo. Runway Dev"
+  },
+  "models-act_two": {
+    "ja": "Act-Two. モデル. Runway Dev",
+    "ko": "Act-Two. 모델. Runway Dev",
+    "fr": "Act-Two. Modèle. Runway Dev",
+    "pt-br": "Act-Two. Modelo. Runway Dev"
+  },
+  "models-aleph2": {
+    "ja": "Aleph 2.0. モデル. Runway Dev",
+    "ko": "Aleph 2.0. 모델. Runway Dev",
+    "fr": "Aleph 2.0. Modèle. Runway Dev",
+    "pt-br": "Aleph 2.0. Modelo. Runway Dev"
+  },
+  "models-bria_fibo_1_5": {
+    "ja": "FIBO 1.5. モデル. Runway Dev",
+    "ko": "FIBO 1.5. 모델. Runway Dev",
+    "fr": "FIBO 1.5. Modèle. Runway Dev",
+    "pt-br": "FIBO 1.5. Modelo. Runway Dev"
+  },
+  "models-bria_fibo_edit_1_5": {
+    "ja": "FIBO Edit 1.5. モデル. Runway Dev",
+    "ko": "FIBO Edit 1.5. 모델. Runway Dev",
+    "fr": "FIBO Edit 1.5. Modèle. Runway Dev",
+    "pt-br": "FIBO Edit 1.5. Modelo. Runway Dev"
+  },
+  "models-eleven_multilingual_sts_v2": {
+    "ja": "Multilingual Speech to Speech. モデル. Runway Dev",
+    "ko": "Multilingual Speech to Speech. 모델. Runway Dev",
+    "fr": "Multilingual Speech to Speech. Modèle. Runway Dev",
+    "pt-br": "Multilingual Speech to Speech. Modelo. Runway Dev"
+  },
+  "models-eleven_multilingual_v2": {
+    "ja": "Multilingual v2. モデル. Runway Dev",
+    "ko": "Multilingual v2. 모델. Runway Dev",
+    "fr": "Multilingual v2. Modèle. Runway Dev",
+    "pt-br": "Multilingual v2. Modelo. Runway Dev"
+  },
+  "models-eleven_music_v2_5": {
+    "ja": "Eleven Music v2.5. モデル. Runway Dev",
+    "ko": "Eleven Music v2.5. 모델. Runway Dev",
+    "fr": "Eleven Music v2.5. Modèle. Runway Dev",
+    "pt-br": "Eleven Music v2.5. Modelo. Runway Dev"
+  },
+  "models-eleven_text_to_sound_v2": {
+    "ja": "ElevenLabs Sound Effects. モデル. Runway Dev",
+    "ko": "ElevenLabs Sound Effects. 모델. Runway Dev",
+    "fr": "ElevenLabs Sound Effects. Modèle. Runway Dev",
+    "pt-br": "ElevenLabs Sound Effects. Modelo. Runway Dev"
+  },
+  "models-eleven_v3": {
+    "ja": "Eleven v3. モデル. Runway Dev",
+    "ko": "Eleven v3. 모델. Runway Dev",
+    "fr": "Eleven v3. Modèle. Runway Dev",
+    "pt-br": "Eleven v3. Modelo. Runway Dev"
+  },
+  "models-eleven_v4": {
+    "ja": "Eleven v4. モデル. Runway Dev",
+    "ko": "Eleven v4. 모델. Runway Dev",
+    "fr": "Eleven v4. Modèle. Runway Dev",
+    "pt-br": "Eleven v4. Modelo. Runway Dev"
+  },
+  "models-eleven_v4_turbo": {
+    "ja": "Eleven v4 Turbo. モデル. Runway Dev",
+    "ko": "Eleven v4 Turbo. 모델. Runway Dev",
+    "fr": "Eleven v4 Turbo. Modèle. Runway Dev",
+    "pt-br": "Eleven v4 Turbo. Modelo. Runway Dev"
+  },
+  "models-eleven_voice_dubbing": {
+    "ja": "ElevenLabs Voice Dubbing. モデル. Runway Dev",
+    "ko": "ElevenLabs Voice Dubbing. 모델. Runway Dev",
+    "fr": "ElevenLabs Voice Dubbing. Modèle. Runway Dev",
+    "pt-br": "ElevenLabs Voice Dubbing. Modelo. Runway Dev"
+  },
+  "models-eleven_voice_isolation": {
+    "ja": "ElevenLabs Voice Isolation. モデル. Runway Dev",
+    "ko": "ElevenLabs Voice Isolation. 모델. Runway Dev",
+    "fr": "ElevenLabs Voice Isolation. Modèle. Runway Dev",
+    "pt-br": "ElevenLabs Voice Isolation. Modelo. Runway Dev"
+  },
+  "models-enhance_frame_rate": {
+    "ja": "Enhance Frame Rate. モデル. Runway Dev",
+    "ko": "Enhance Frame Rate. 모델. Runway Dev",
+    "fr": "Enhance Frame Rate. Modèle. Runway Dev",
+    "pt-br": "Enhance Frame Rate. Modelo. Runway Dev"
+  },
+  "models-fish_drama_3": {
+    "ja": "Fish Audio Drama 3. モデル. Runway Dev",
+    "ko": "Fish Audio Drama 3. 모델. Runway Dev",
+    "fr": "Fish Audio Drama 3. Modèle. Runway Dev",
+    "pt-br": "Fish Audio Drama 3. Modelo. Runway Dev"
+  },
+  "models-fish_s2_1_pro": {
+    "ja": "Fish Audio S2.1 Pro. モデル. Runway Dev",
+    "ko": "Fish Audio S2.1 Pro. 모델. Runway Dev",
+    "fr": "Fish Audio S2.1 Pro. Modèle. Runway Dev",
+    "pt-br": "Fish Audio S2.1 Pro. Modelo. Runway Dev"
+  },
+  "models-gemini_2.5_flash": {
+    "ja": "Nano Banana. モデル. Runway Dev",
+    "ko": "Nano Banana. 모델. Runway Dev",
+    "fr": "Nano Banana. Modèle. Runway Dev",
+    "pt-br": "Nano Banana. Modelo. Runway Dev"
+  },
+  "models-gemini_image3.1_flash": {
+    "ja": "Nano Banana 2. モデル. Runway Dev",
+    "ko": "Nano Banana 2. 모델. Runway Dev",
+    "fr": "Nano Banana 2. Modèle. Runway Dev",
+    "pt-br": "Nano Banana 2. Modelo. Runway Dev"
+  },
+  "models-gemini_image3.1_flash_lite": {
+    "ja": "Nano Banana 2 Lite. モデル. Runway Dev",
+    "ko": "Nano Banana 2 Lite. 모델. Runway Dev",
+    "fr": "Nano Banana 2 Lite. Modèle. Runway Dev",
+    "pt-br": "Nano Banana 2 Lite. Modelo. Runway Dev"
+  },
+  "models-gemini_image3_pro": {
+    "ja": "Nano Banana Pro. モデル. Runway Dev",
+    "ko": "Nano Banana Pro. 모델. Runway Dev",
+    "fr": "Nano Banana Pro. Modèle. Runway Dev",
+    "pt-br": "Nano Banana Pro. Modelo. Runway Dev"
+  },
+  "models-gemini_omni_flash": {
+    "ja": "Gemini Omni Flash. モデル. Runway Dev",
+    "ko": "Gemini Omni Flash. 모델. Runway Dev",
+    "fr": "Gemini Omni Flash. Modèle. Runway Dev",
+    "pt-br": "Gemini Omni Flash. Modelo. Runway Dev"
+  },
+  "models-gemini_omni_flash_1.1": {
+    "ja": "Gemini Omni Flash 1.1. モデル. Runway Dev",
+    "ko": "Gemini Omni Flash 1.1. 모델. Runway Dev",
+    "fr": "Gemini Omni Flash 1.1. Modèle. Runway Dev",
+    "pt-br": "Gemini Omni Flash 1.1. Modelo. Runway Dev"
+  },
+  "models-gemini_omni_flash_1.2": {
+    "ja": "Gemini Omni 1.2 Flash. モデル. Runway Dev",
+    "ko": "Gemini Omni 1.2 Flash. 모델. Runway Dev",
+    "fr": "Gemini Omni 1.2 Flash. Modèle. Runway Dev",
+    "pt-br": "Gemini Omni 1.2 Flash. Modelo. Runway Dev"
+  },
+  "models-gen3a_turbo": {
+    "ja": "Gen-3 Alpha Turbo. モデル. Runway Dev",
+    "ko": "Gen-3 Alpha Turbo. 모델. Runway Dev",
+    "fr": "Gen-3 Alpha Turbo. Modèle. Runway Dev",
+    "pt-br": "Gen-3 Alpha Turbo. Modelo. Runway Dev"
+  },
+  "models-gen4.5": {
+    "ja": "Gen-4.5. モデル. Runway Dev",
+    "ko": "Gen-4.5. 모델. Runway Dev",
+    "fr": "Gen-4.5. Modèle. Runway Dev",
+    "pt-br": "Gen-4.5. Modelo. Runway Dev"
+  },
+  "models-gen4_aleph": {
+    "ja": "Gen-4 Aleph. モデル. Runway Dev",
+    "ko": "Gen-4 Aleph. 모델. Runway Dev",
+    "fr": "Gen-4 Aleph. Modèle. Runway Dev",
+    "pt-br": "Gen-4 Aleph. Modelo. Runway Dev"
+  },
+  "models-gen4_image": {
+    "ja": "Gen-4 Image. モデル. Runway Dev",
+    "ko": "Gen-4 Image. 모델. Runway Dev",
+    "fr": "Gen-4 Image. Modèle. Runway Dev",
+    "pt-br": "Gen-4 Image. Modelo. Runway Dev"
+  },
+  "models-gen4_image_turbo": {
+    "ja": "Gen-4 Image Turbo. モデル. Runway Dev",
+    "ko": "Gen-4 Image Turbo. 모델. Runway Dev",
+    "fr": "Gen-4 Image Turbo. Modèle. Runway Dev",
+    "pt-br": "Gen-4 Image Turbo. Modelo. Runway Dev"
+  },
+  "models-gen4_turbo": {
+    "ja": "Gen-4 Turbo. モデル. Runway Dev",
+    "ko": "Gen-4 Turbo. 모델. Runway Dev",
+    "fr": "Gen-4 Turbo. Modèle. Runway Dev",
+    "pt-br": "Gen-4 Turbo. Modelo. Runway Dev"
+  },
+  "models-gpt_image_2": {
+    "ja": "GPT Image 2. モデル. Runway Dev",
+    "ko": "GPT Image 2. 모델. Runway Dev",
+    "fr": "GPT Image 2. Modèle. Runway Dev",
+    "pt-br": "GPT Image 2. Modelo. Runway Dev"
+  },
+  "models-gpt_image_2_5_flare": {
+    "ja": "GPT Image 2.5 Flare. モデル. Runway Dev",
+    "ko": "GPT Image 2.5 Flare. 모델. Runway Dev",
+    "fr": "GPT Image 2.5 Flare. Modèle. Runway Dev",
+    "pt-br": "GPT Image 2.5 Flare. Modelo. Runway Dev"
+  },
+  "models-gpt_image_2_5_sunburst": {
+    "ja": "GPT Image 2.5 Sunburst. モデル. Runway Dev",
+    "ko": "GPT Image 2.5 Sunburst. 모델. Runway Dev",
+    "fr": "GPT Image 2.5 Sunburst. Modèle. Runway Dev",
+    "pt-br": "GPT Image 2.5 Sunburst. Modelo. Runway Dev"
+  },
+  "models-gpt_image_2_6_flare": {
+    "ja": "GPT Image 2.6 Flare. モデル. Runway Dev",
+    "ko": "GPT Image 2.6 Flare. 모델. Runway Dev",
+    "fr": "GPT Image 2.6 Flare. Modèle. Runway Dev",
+    "pt-br": "GPT Image 2.6 Flare. Modelo. Runway Dev"
+  },
+  "models-gpt_image_2_6_sunburst": {
+    "ja": "GPT Image 2.6 Sunburst. モデル. Runway Dev",
+    "ko": "GPT Image 2.6 Sunburst. 모델. Runway Dev",
+    "fr": "GPT Image 2.6 Sunburst. Modèle. Runway Dev",
+    "pt-br": "GPT Image 2.6 Sunburst. Modelo. Runway Dev"
+  },
+  "models-grok_imagine_1_5": {
+    "ja": "Grok Imagine Video 1.5. モデル. Runway Dev",
+    "ko": "Grok Imagine Video 1.5. 모델. Runway Dev",
+    "fr": "Grok Imagine Video 1.5. Modèle. Runway Dev",
+    "pt-br": "Grok Imagine Video 1.5. Modelo. Runway Dev"
+  },
+  "models-grok_imagine_1_5_lite": {
+    "ja": "Grok Imagine Video 1.5 Lite. モデル. Runway Dev",
+    "ko": "Grok Imagine Video 1.5 Lite. 모델. Runway Dev",
+    "fr": "Grok Imagine Video 1.5 Lite. Modèle. Runway Dev",
+    "pt-br": "Grok Imagine Video 1.5 Lite. Modelo. Runway Dev"
+  },
+  "models-grok_imagine_image_2": {
+    "ja": "Grok Imagine Image 2. モデル. Runway Dev",
+    "ko": "Grok Imagine Image 2. 모델. Runway Dev",
+    "fr": "Grok Imagine Image 2. Modèle. Runway Dev",
+    "pt-br": "Grok Imagine Image 2. Modelo. Runway Dev"
+  },
+  "models-gwm1_avatars": {
+    "ja": "Characters. モデル. Runway Dev",
+    "ko": "Characters. 모델. Runway Dev",
+    "fr": "Characters. Modèle. Runway Dev",
+    "pt-br": "Characters. Modelo. Runway Dev"
+  },
+  "models-h3_max": {
+    "ja": "MiniMax H3 Max. モデル. Runway Dev",
+    "ko": "MiniMax H3 Max. 모델. Runway Dev",
+    "fr": "MiniMax H3 Max. Modèle. Runway Dev",
+    "pt-br": "MiniMax H3 Max. Modelo. Runway Dev"
+  },
+  "models-hailuo3": {
+    "ja": "MiniMax H3. モデル. Runway Dev",
+    "ko": "MiniMax H3. 모델. Runway Dev",
+    "fr": "MiniMax H3. Modèle. Runway Dev",
+    "pt-br": "MiniMax H3. Modelo. Runway Dev"
+  },
+  "models-happyhorse_1_0": {
+    "ja": "HappyHorse 1.0. モデル. Runway Dev",
+    "ko": "HappyHorse 1.0. 모델. Runway Dev",
+    "fr": "HappyHorse 1.0. Modèle. Runway Dev",
+    "pt-br": "HappyHorse 1.0. Modelo. Runway Dev"
+  },
+  "models-happywan": {
+    "ja": "HappyWan. モデル. Runway Dev",
+    "ko": "HappyWan. 모델. Runway Dev",
+    "fr": "HappyWan. Modèle. Runway Dev",
+    "pt-br": "HappyWan. Modelo. Runway Dev"
+  },
+  "models-happywan_prime": {
+    "ja": "HappyWan Prime. モデル. Runway Dev",
+    "ko": "HappyWan Prime. 모델. Runway Dev",
+    "fr": "HappyWan Prime. Modèle. Runway Dev",
+    "pt-br": "HappyWan Prime. Modelo. Runway Dev"
+  },
+  "models-hunyuan_3d_3_1_pro": {
+    "ja": "Hunyuan 3D 3.1 Pro. モデル. Runway Dev",
+    "ko": "Hunyuan 3D 3.1 Pro. 모델. Runway Dev",
+    "fr": "Hunyuan 3D 3.1 Pro. Modèle. Runway Dev",
+    "pt-br": "Hunyuan 3D 3.1 Pro. Modelo. Runway Dev"
+  },
+  "models-ideogram_4_0": {
+    "ja": "Ideogram 4.0. モデル. Runway Dev",
+    "ko": "Ideogram 4.0. 모델. Runway Dev",
+    "fr": "Ideogram 4.0. Modèle. Runway Dev",
+    "pt-br": "Ideogram 4.0. Modelo. Runway Dev"
+  },
+  "models-ideogram_4_5": {
+    "ja": "Ideogram 4.5. モデル. Runway Dev",
+    "ko": "Ideogram 4.5. 모델. Runway Dev",
+    "fr": "Ideogram 4.5. Modèle. Runway Dev",
+    "pt-br": "Ideogram 4.5. Modelo. Runway Dev"
+  },
+  "models-ideogram_vector": {
+    "ja": "Ideogram Vector. モデル. Runway Dev",
+    "ko": "Ideogram Vector. 모델. Runway Dev",
+    "fr": "Ideogram Vector. Modèle. Runway Dev",
+    "pt-br": "Ideogram Vector. Modelo. Runway Dev"
+  },
+  "models-kling2.5_turbo_pro": {
+    "ja": "Kling 2.5 Turbo Pro. モデル. Runway Dev",
+    "ko": "Kling 2.5 Turbo Pro. 모델. Runway Dev",
+    "fr": "Kling 2.5 Turbo Pro. Modèle. Runway Dev",
+    "pt-br": "Kling 2.5 Turbo Pro. Modelo. Runway Dev"
+  },
+  "models-kling3.0_4k": {
+    "ja": "Kling 3.0 4K. モデル. Runway Dev",
+    "ko": "Kling 3.0 4K. 모델. Runway Dev",
+    "fr": "Kling 3.0 4K. Modèle. Runway Dev",
+    "pt-br": "Kling 3.0 4K. Modelo. Runway Dev"
+  },
+  "models-kling3.0_pro": {
+    "ja": "Kling 3.0 Pro. モデル. Runway Dev",
+    "ko": "Kling 3.0 Pro. 모델. Runway Dev",
+    "fr": "Kling 3.0 Pro. Modèle. Runway Dev",
+    "pt-br": "Kling 3.0 Pro. Modelo. Runway Dev"
+  },
+  "models-kling3.0_standard": {
+    "ja": "Kling 3.0 Standard. モデル. Runway Dev",
+    "ko": "Kling 3.0 Standard. 모델. Runway Dev",
+    "fr": "Kling 3.0 Standard. Modèle. Runway Dev",
+    "pt-br": "Kling 3.0 Standard. Modelo. Runway Dev"
+  },
+  "models-klingO3_4k": {
+    "ja": "Kling O3 4K. モデル. Runway Dev",
+    "ko": "Kling O3 4K. 모델. Runway Dev",
+    "fr": "Kling O3 4K. Modèle. Runway Dev",
+    "pt-br": "Kling O3 4K. Modelo. Runway Dev"
+  },
+  "models-klingO3_pro": {
+    "ja": "Kling O3 Pro. モデル. Runway Dev",
+    "ko": "Kling O3 Pro. 모델. Runway Dev",
+    "fr": "Kling O3 Pro. Modèle. Runway Dev",
+    "pt-br": "Kling O3 Pro. Modelo. Runway Dev"
+  },
+  "models-klingO3_standard": {
+    "ja": "Kling O3 Standard. モデル. Runway Dev",
+    "ko": "Kling O3 Standard. 모델. Runway Dev",
+    "fr": "Kling O3 Standard. Modèle. Runway Dev",
+    "pt-br": "Kling O3 Standard. Modelo. Runway Dev"
+  },
+  "models-kling_4": {
+    "ja": "Kling 4.0. モデル. Runway Dev",
+    "ko": "Kling 4.0. 모델. Runway Dev",
+    "fr": "Kling 4.0. Modèle. Runway Dev",
+    "pt-br": "Kling 4.0. Modelo. Runway Dev"
+  },
+  "models-kling_4_5": {
+    "ja": "Kling 4.5. モデル. Runway Dev",
+    "ko": "Kling 4.5. 모델. Runway Dev",
+    "fr": "Kling 4.5. Modèle. Runway Dev",
+    "pt-br": "Kling 4.5. Modelo. Runway Dev"
+  },
+  "models-kling_4_flash": {
+    "ja": "Kling 4.0 Flash. モデル. Runway Dev",
+    "ko": "Kling 4.0 Flash. 모델. Runway Dev",
+    "fr": "Kling 4.0 Flash. Modèle. Runway Dev",
+    "pt-br": "Kling 4.0 Flash. Modelo. Runway Dev"
+  },
+  "models-krea_image_3": {
+    "ja": "Krea Image 3. モデル. Runway Dev",
+    "ko": "Krea Image 3. 모델. Runway Dev",
+    "fr": "Krea Image 3. Modèle. Runway Dev",
+    "pt-br": "Krea Image 3. Modelo. Runway Dev"
+  },
+  "models-magnific_precision_upscaler_v2": {
+    "ja": "Magnific Precision Upscaler. モデル. Runway Dev",
+    "ko": "Magnific Precision Upscaler. 모델. Runway Dev",
+    "fr": "Magnific Precision Upscaler. Modèle. Runway Dev",
+    "pt-br": "Magnific Precision Upscaler. Modelo. Runway Dev"
+  },
+  "models-magnific_video_upscaler_creative": {
+    "ja": "Magnific Video Upscaler. モデル. Runway Dev",
+    "ko": "Magnific Video Upscaler. 모델. Runway Dev",
+    "fr": "Magnific Video Upscaler. Modèle. Runway Dev",
+    "pt-br": "Magnific Video Upscaler. Modelo. Runway Dev"
+  },
+  "models-minimax_h3_image": {
+    "ja": "MiniMax H3 Image. モデル. Runway Dev",
+    "ko": "MiniMax H3 Image. 모델. Runway Dev",
+    "fr": "MiniMax H3 Image. Modèle. Runway Dev",
+    "pt-br": "MiniMax H3 Image. Modelo. Runway Dev"
+  },
+  "models-mirelo_sfx_2_0": {
+    "ja": "Mirelo SFX 2.0. モデル. Runway Dev",
+    "ko": "Mirelo SFX 2.0. 모델. Runway Dev",
+    "fr": "Mirelo SFX 2.0. Modèle. Runway Dev",
+    "pt-br": "Mirelo SFX 2.0. Modelo. Runway Dev"
+  },
+  "models-mirelo_sfx_2_1": {
+    "ja": "Mirelo SFX 2.1. モデル. Runway Dev",
+    "ko": "Mirelo SFX 2.1. 모델. Runway Dev",
+    "fr": "Mirelo SFX 2.1. Modèle. Runway Dev",
+    "pt-br": "Mirelo SFX 2.1. Modelo. Runway Dev"
+  },
+  "models-muse_image": {
+    "ja": "Muse Image. モデル. Runway Dev",
+    "ko": "Muse Image. 모델. Runway Dev",
+    "fr": "Muse Image. Modèle. Runway Dev",
+    "pt-br": "Muse Image. Modelo. Runway Dev"
+  },
+  "models-muse_image_2": {
+    "ja": "Muse Image 2. モデル. Runway Dev",
+    "ko": "Muse Image 2. 모델. Runway Dev",
+    "fr": "Muse Image 2. Modèle. Runway Dev",
+    "pt-br": "Muse Image 2. Modelo. Runway Dev"
+  },
+  "models-muse_video_2": {
+    "ja": "Muse Video 2. モデル. Runway Dev",
+    "ko": "Muse Video 2. 모델. Runway Dev",
+    "fr": "Muse Video 2. Modèle. Runway Dev",
+    "pt-br": "Muse Video 2. Modelo. Runway Dev"
+  },
+  "models-nano_banana_2.1": {
+    "ja": "Nano Banana 2.1. モデル. Runway Dev",
+    "ko": "Nano Banana 2.1. 모델. Runway Dev",
+    "fr": "Nano Banana 2.1. Modèle. Runway Dev",
+    "pt-br": "Nano Banana 2.1. Modelo. Runway Dev"
+  },
+  "models-nano_banana_3": {
+    "ja": "Nano Banana 3. モデル. Runway Dev",
+    "ko": "Nano Banana 3. 모델. Runway Dev",
+    "fr": "Nano Banana 3. Modèle. Runway Dev",
+    "pt-br": "Nano Banana 3. Modelo. Runway Dev"
+  },
+  "models-nano_banana_3_layers": {
+    "ja": "Nano Banana 3 Layers. モデル. Runway Dev",
+    "ko": "Nano Banana 3 Layers. 모델. Runway Dev",
+    "fr": "Nano Banana 3 Layers. Modèle. Runway Dev",
+    "pt-br": "Nano Banana 3 Layers. Modelo. Runway Dev"
+  },
+  "models-nano_banana_3_upscale": {
+    "ja": "Nano Banana 3 Upscale. モデル. Runway Dev",
+    "ko": "Nano Banana 3 Upscale. 모델. Runway Dev",
+    "fr": "Nano Banana 3 Upscale. Modèle. Runway Dev",
+    "pt-br": "Nano Banana 3 Upscale. Modelo. Runway Dev"
+  },
+  "models-pixverse_v7": {
+    "ja": "PixVerse V7. モデル. Runway Dev",
+    "ko": "PixVerse V7. 모델. Runway Dev",
+    "fr": "PixVerse V7. Modèle. Runway Dev",
+    "pt-br": "PixVerse V7. Modelo. Runway Dev"
+  },
+  "models-ruby": {
+    "ja": "Ruby. モデル. Runway Dev",
+    "ko": "Ruby. 모델. Runway Dev",
+    "fr": "Ruby. Modèle. Runway Dev",
+    "pt-br": "Ruby. Modelo. Runway Dev"
+  },
+  "models-seed_audio": {
+    "ja": "Seed Audio 1.0. モデル. Runway Dev",
+    "ko": "Seed Audio 1.0. 모델. Runway Dev",
+    "fr": "Seed Audio 1.0. Modèle. Runway Dev",
+    "pt-br": "Seed Audio 1.0. Modelo. Runway Dev"
+  },
+  "models-seedance2": {
+    "ja": "Seedance 2.0. モデル. Runway Dev",
+    "ko": "Seedance 2.0. 모델. Runway Dev",
+    "fr": "Seedance 2.0. Modèle. Runway Dev",
+    "pt-br": "Seedance 2.0. Modelo. Runway Dev"
+  },
+  "models-seedance2_5": {
+    "ja": "Seedance 2.5. モデル. Runway Dev",
+    "ko": "Seedance 2.5. 모델. Runway Dev",
+    "fr": "Seedance 2.5. Modèle. Runway Dev",
+    "pt-br": "Seedance 2.5. Modelo. Runway Dev"
+  },
+  "models-seedance2_5_flash": {
+    "ja": "Seedance 2.5 Flash. モデル. Runway Dev",
+    "ko": "Seedance 2.5 Flash. 모델. Runway Dev",
+    "fr": "Seedance 2.5 Flash. Modèle. Runway Dev",
+    "pt-br": "Seedance 2.5 Flash. Modelo. Runway Dev"
+  },
+  "models-seedance2_6": {
+    "ja": "Seedance 2.6. モデル. Runway Dev",
+    "ko": "Seedance 2.6. 모델. Runway Dev",
+    "fr": "Seedance 2.6. Modèle. Runway Dev",
+    "pt-br": "Seedance 2.6. Modelo. Runway Dev"
+  },
+  "models-seedance2_fast": {
+    "ja": "Seedance 2.0 Fast. モデル. Runway Dev",
+    "ko": "Seedance 2.0 Fast. 모델. Runway Dev",
+    "fr": "Seedance 2.0 Fast. Modèle. Runway Dev",
+    "pt-br": "Seedance 2.0 Fast. Modelo. Runway Dev"
+  },
+  "models-seedance2_mini": {
+    "ja": "Seedance 2.0 Mini. モデル. Runway Dev",
+    "ko": "Seedance 2.0 Mini. 모델. Runway Dev",
+    "fr": "Seedance 2.0 Mini. Modèle. Runway Dev",
+    "pt-br": "Seedance 2.0 Mini. Modelo. Runway Dev"
+  },
+  "models-seedream5.5": {
+    "ja": "Seedream 5.5. モデル. Runway Dev",
+    "ko": "Seedream 5.5. 모델. Runway Dev",
+    "fr": "Seedream 5.5. Modèle. Runway Dev",
+    "pt-br": "Seedream 5.5. Modelo. Runway Dev"
+  },
+  "models-seedream5.5_layers": {
+    "ja": "Seedream 5.5 Layers. モデル. Runway Dev",
+    "ko": "Seedream 5.5 Layers. 모델. Runway Dev",
+    "fr": "Seedream 5.5 Layers. Modèle. Runway Dev",
+    "pt-br": "Seedream 5.5 Layers. Modelo. Runway Dev"
+  },
+  "models-seedream5_flash": {
+    "ja": "Seedream 5.0 Flash. モデル. Runway Dev",
+    "ko": "Seedream 5.0 Flash. 모델. Runway Dev",
+    "fr": "Seedream 5.0 Flash. Modèle. Runway Dev",
+    "pt-br": "Seedream 5.0 Flash. Modelo. Runway Dev"
+  },
+  "models-seedream5_lite": {
+    "ja": "Seedream 5.0 Lite. モデル. Runway Dev",
+    "ko": "Seedream 5.0 Lite. 모델. Runway Dev",
+    "fr": "Seedream 5.0 Lite. Modèle. Runway Dev",
+    "pt-br": "Seedream 5.0 Lite. Modelo. Runway Dev"
+  },
+  "models-seedream5_pro": {
+    "ja": "Seedream 5.0 Pro. モデル. Runway Dev",
+    "ko": "Seedream 5.0 Pro. 모델. Runway Dev",
+    "fr": "Seedream 5.0 Pro. Modèle. Runway Dev",
+    "pt-br": "Seedream 5.0 Pro. Modelo. Runway Dev"
+  },
+  "models-seedream5_pro_layers": {
+    "ja": "Seedream 5 Pro Layers. モデル. Runway Dev",
+    "ko": "Seedream 5 Pro Layers. 모델. Runway Dev",
+    "fr": "Seedream 5 Pro Layers. Modèle. Runway Dev",
+    "pt-br": "Seedream 5 Pro Layers. Modelo. Runway Dev"
+  },
+  "models-trellis_2": {
+    "ja": "Trellis 2. モデル. Runway Dev",
+    "ko": "Trellis 2. 모델. Runway Dev",
+    "fr": "Trellis 2. Modèle. Runway Dev",
+    "pt-br": "Trellis 2. Modelo. Runway Dev"
+  },
+  "models-tripo3d_h3_1": {
+    "ja": "Tripo H3.1. モデル. Runway Dev",
+    "ko": "Tripo H3.1. 모델. Runway Dev",
+    "fr": "Tripo H3.1. Modèle. Runway Dev",
+    "pt-br": "Tripo H3.1. Modelo. Runway Dev"
+  },
+  "models-tripo3d_h3_5": {
+    "ja": "Tripo H3.5. モデル. Runway Dev",
+    "ko": "Tripo H3.5. 모델. Runway Dev",
+    "fr": "Tripo H3.5. Modèle. Runway Dev",
+    "pt-br": "Tripo H3.5. Modelo. Runway Dev"
+  },
+  "models-veo3.1": {
+    "ja": "Veo 3.1. モデル. Runway Dev",
+    "ko": "Veo 3.1. 모델. Runway Dev",
+    "fr": "Veo 3.1. Modèle. Runway Dev",
+    "pt-br": "Veo 3.1. Modelo. Runway Dev"
+  },
+  "models-veo3.1_fast": {
+    "ja": "Veo 3.1 Fast. モデル. Runway Dev",
+    "ko": "Veo 3.1 Fast. 모델. Runway Dev",
+    "fr": "Veo 3.1 Fast. Modèle. Runway Dev",
+    "pt-br": "Veo 3.1 Fast. Modelo. Runway Dev"
+  },
+  "models-wan3": {
+    "ja": "WAN 3.0. モデル. Runway Dev",
+    "ko": "WAN 3.0. 모델. Runway Dev",
+    "fr": "WAN 3.0. Modèle. Runway Dev",
+    "pt-br": "WAN 3.0. Modelo. Runway Dev"
+  },
+  "models-wan3_prime": {
+    "ja": "WAN 3.0 Prime. モデル. Runway Dev",
+    "ko": "WAN 3.0 Prime. 모델. Runway Dev",
+    "fr": "WAN 3.0 Prime. Modèle. Runway Dev",
+    "pt-br": "WAN 3.0 Prime. Modelo. Runway Dev"
+  },
+  "policies-data-and-retention": {
+    "ja": "データと保存期間. ポリシー. Runway Dev",
+    "ko": "데이터 및 보관 기간. 정책. Runway Dev",
+    "fr": "Données et conservation. Règles. Runway Dev",
+    "pt-br": "Dados e retenção. Política. Runway Dev"
+  },
+  "policies-usage-rules": {
+    "ja": "モデル別の利用ルール. ポリシー. Runway Dev",
+    "ko": "모델별 사용 규칙. 정책. Runway Dev",
+    "fr": "Règles d’utilisation par modèle. Règles. Runway Dev",
+    "pt-br": "Regras de uso por modelo. Política. Runway Dev"
+  },
+  "policies-warnings-and-appeals": {
+    "ja": "警告と異議申し立て. ポリシー. Runway Dev",
+    "ko": "경고 및 이의 제기. 정책. Runway Dev",
+    "fr": "Avertissements et recours. Règles. Runway Dev",
+    "pt-br": "Avisos e recursos. Política. Runway Dev"
+  },
+  "recipes": {
+    "ja": "Recipes. Recipe. Runway Dev",
+    "ko": "Recipes. Recipe. Runway Dev",
+    "fr": "Recipes. Recipe. Runway Dev",
+    "pt-br": "Recipes. Recipe. Runway Dev"
+  },
+  "recipes-ad-localization": {
+    "ja": "Ad Localization. Recipe. Runway Dev",
+    "ko": "Ad Localization. Recipe. Runway Dev",
+    "fr": "Ad Localization. Recipe. Runway Dev",
+    "pt-br": "Ad Localization. Recipe. Runway Dev"
+  },
+  "recipes-marketing-stock-image": {
+    "ja": "Marketing Stock Image. Recipe. Runway Dev",
+    "ko": "Marketing Stock Image. Recipe. Runway Dev",
+    "fr": "Marketing Stock Image. Recipe. Runway Dev",
+    "pt-br": "Marketing Stock Image. Recipe. Runway Dev"
+  },
+  "recipes-multi-shot-video": {
+    "ja": "Multi-Shot Video. Recipe. Runway Dev",
+    "ko": "Multi-Shot Video. Recipe. Runway Dev",
+    "fr": "Multi-Shot Video. Recipe. Runway Dev",
+    "pt-br": "Multi-Shot Video. Recipe. Runway Dev"
+  },
+  "recipes-product-ad": {
+    "ja": "Product Ad. Recipe. Runway Dev",
+    "ko": "Product Ad. Recipe. Runway Dev",
+    "fr": "Product Ad. Recipe. Runway Dev",
+    "pt-br": "Product Ad. Recipe. Runway Dev"
+  },
+  "recipes-product-campaign-image": {
+    "ja": "Product Campaign Image. Recipe. Runway Dev",
+    "ko": "Product Campaign Image. Recipe. Runway Dev",
+    "fr": "Product Campaign Image. Recipe. Runway Dev",
+    "pt-br": "Product Campaign Image. Recipe. Runway Dev"
+  },
+  "recipes-product-swap": {
+    "ja": "Product Swap. Recipe. Runway Dev",
+    "ko": "Product Swap. Recipe. Runway Dev",
+    "fr": "Product Swap. Recipe. Runway Dev",
+    "pt-br": "Product Swap. Recipe. Runway Dev"
+  },
+  "recipes-product-ugc": {
+    "ja": "Product UGC. Recipe. Runway Dev",
+    "ko": "Product UGC. Recipe. Runway Dev",
+    "fr": "Product UGC. Recipe. Runway Dev",
+    "pt-br": "Product UGC. Recipe. Runway Dev"
+  },
+  "recipes-reference-media": {
+    "ja": "参照メディア. リファレンス. Runway Dev",
+    "ko": "참조 미디어. 레퍼런스. Runway Dev",
+    "fr": "Médias de référence. Référence. Runway Dev",
+    "pt-br": "Mídia de referência. Referência. Runway Dev"
+  },
+  "sample-apps": {
+    "ja": "サンプルアプリ. Recipe. Runway Dev",
+    "ko": "샘플 앱. Recipe. Runway Dev",
+    "fr": "Exemples d’applications. Recipe. Runway Dev",
+    "pt-br": "Apps de exemplo. Recipe. Runway Dev"
+  },
+  "usage-attribution": {
+    "ja": "帰属表示. ポリシー. Runway Dev",
+    "ko": "출처 표시. 정책. Runway Dev",
+    "fr": "Attribution. Règles. Runway Dev",
+    "pt-br": "Atribuição. Política. Runway Dev"
+  },
+  "usage-autobilling": {
+    "ja": "自動チャージ. ガイド. Runway Dev",
+    "ko": "자동 충전. 가이드. Runway Dev",
+    "fr": "Rechargement automatique. Guide. Runway Dev",
+    "pt-br": "Recarga automática. Guia. Runway Dev"
+  },
+  "usage-aws-marketplace": {
+    "ja": "AWS Marketplace. ガイド. Runway Dev",
+    "ko": "AWS Marketplace. 가이드. Runway Dev",
+    "fr": "AWS Marketplace. Guide. Runway Dev",
+    "pt-br": "AWS Marketplace. Guia. Runway Dev"
+  },
+  "usage-organizations-and-roles": {
+    "ja": "プロジェクトとロール. リファレンス. Runway Dev",
+    "ko": "프로젝트 및 역할. 레퍼런스. Runway Dev",
+    "fr": "Projets et rôles. Référence. Runway Dev",
+    "pt-br": "Projetos e funções. Referência. Runway Dev"
+  },
+  "usage-request-tags": {
+    "ja": "リクエストのタグ. ガイド. Runway Dev",
+    "ko": "요청 태그. 가이드. Runway Dev",
+    "fr": "Étiquettes de requête. Guide. Runway Dev",
+    "pt-br": "Tags de requisição. Guia. Runway Dev"
+  },
+  "usage-tiers": {
+    "ja": "利用ティア. リファレンス. Runway Dev",
+    "ko": "사용 티어. 레퍼런스. Runway Dev",
+    "fr": "Paliers d’utilisation. Référence. Runway Dev",
+    "pt-br": "Níveis de uso. Referência. Runway Dev"
+  },
+  "usage-workspace-reporting": {
+    "ja": "ワークスペースのレポート. ガイド. Runway Dev",
+    "ko": "워크스페이스 보고서. 가이드. Runway Dev",
+    "fr": "Rapports de l’espace de travail. Guide. Runway Dev",
+    "pt-br": "Relatórios do workspace. Guia. Runway Dev"
+  },
+  "workflows": {
+    "ja": "Workflows. コンセプト. Runway Dev",
+    "ko": "Workflows. 개념. Runway Dev",
+    "fr": "Workflows. Concept. Runway Dev",
+    "pt-br": "Workflows. Conceito. Runway Dev"
+  },
+  "workflows-publishing": {
+    "ja": "ワークフローを公開する. ガイド. Runway Dev",
+    "ko": "워크플로 게시하기. 가이드. Runway Dev",
+    "fr": "Publier un workflow. Guide. Runway Dev",
+    "pt-br": "Publique um workflow. Guia. Runway Dev"
+  },
+  "workflows-running": {
+    "ja": "ワークフローを実行する. ガイド. Runway Dev",
+    "ko": "워크플로 실행하기. 가이드. Runway Dev",
+    "fr": "Lancer un workflow. Guide. Runway Dev",
+    "pt-br": "Rode um workflow. Guia. Runway Dev"
+  },
+  "api": {
+    "ja": "APIリファレンス. リファレンス. Runway Dev",
+    "ko": "API 레퍼런스. 레퍼런스. Runway Dev",
+    "fr": "Référence API. Référence. Runway Dev",
+    "pt-br": "Referência da API. Referência. Runway Dev"
+  },
+  "releases": {
+    "ja": "リリース. リリース. Runway Dev",
+    "ko": "릴리스. 릴리스. Runway Dev",
+    "fr": "Nouveautés. Nouveauté. Runway Dev",
+    "pt-br": "Novidades. Lançamento. Runway Dev"
+  },
+  "releases-muse-video-2-clips-and-sound": {
+    "ja": "Muse Video 2をクリップと音声で演出する. リリース. Runway Dev",
+    "ko": "클립과 소리로 Muse Video 2 연출하기. 릴리스. Runway Dev",
+    "fr": "Dirigez Muse Video 2 avec des clips et du son. Nouveauté. Runway Dev",
+    "pt-br": "Dirija o Muse Video 2 com clipes e som. Lançamento. Runway Dev"
+  },
+  "releases-seedance-2-6": {
+    "ja": "Seedance 2.6で30秒の4K動画を作れます. リリース. Runway Dev",
+    "ko": "Seedance 2.6으로 30초 4K 동영상을 만드세요. 릴리스. Runway Dev",
+    "fr": "Seedance 2.6 crée des vidéos de 30 secondes en 4K. Nouveauté. Runway Dev",
+    "pt-br": "O Seedance 2.6 cria vídeos de 30 segundos em 4K. Lançamento. Runway Dev"
+  },
+  "releases-kling-4-5": {
+    "ja": "1080pの料金を払う前に、Kling 4.5でドラフトを作る. リリース. Runway Dev",
+    "ko": "1080p 요금을 내기 전에 Kling 4.5로 초안 만들기. 릴리스. Runway Dev",
+    "fr": "Faites un brouillon avec Kling 4.5 avant de payer la 1080p. Nouveauté. Runway Dev",
+    "pt-br": "Faça um rascunho com o Kling 4.5 antes de pagar por 1080p. Lançamento. Runway Dev"
+  },
+  "releases-nano-banana-3": {
+    "ja": "Runway DevでNano Banana 3が使えるようになりました. リリース. Runway Dev",
+    "ko": "이제 Runway Dev에서 Nano Banana 3을 쓸 수 있습니다. 릴리스. Runway Dev",
+    "fr": "Nano Banana 3 est sur Runway Dev. Nouveauté. Runway Dev",
+    "pt-br": "O Nano Banana 3 está no Runway Dev. Lançamento. Runway Dev"
+  },
+  "releases-api-key-last-used": {
+    "ja": "各APIキーが最後に使われた日時を確認する. リリース. Runway Dev",
+    "ko": "각 API 키가 마지막으로 사용된 시점 확인하기. 릴리스. Runway Dev",
+    "fr": "Voyez quand chaque clé API a servi pour la dernière fois. Nouveauté. Runway Dev",
+    "pt-br": "Veja quando cada chave de API foi usada pela última vez. Lançamento. Runway Dev"
+  },
+  "releases-workspace-members": {
+    "ja": "ワークスペースの全員を一覧にする. リリース. Runway Dev",
+    "ko": "워크스페이스의 모든 사람 목록 보기. 릴리스. Runway Dev",
+    "fr": "Listez toutes les personnes de vos espaces de travail. Nouveauté. Runway Dev",
+    "pt-br": "Liste todas as pessoas dos seus workspaces. Lançamento. Runway Dev"
+  },
+  "releases-request-tags": {
+    "ja": "リクエストにタグを付けて追跡する. リリース. Runway Dev",
+    "ko": "요청에 태그를 붙여 추적하기. 릴리스. Runway Dev",
+    "fr": "Étiquetez les requêtes pour les suivre. Nouveauté. Runway Dev",
+    "pt-br": "Use tags para acompanhar requisições. Lançamento. Runway Dev"
+  },
+  "changelog": {
+    "ja": "変更履歴. リリース. Runway Dev",
+    "ko": "변경 내역. 릴리스. Runway Dev",
+    "fr": "Journal des modifications. Nouveauté. Runway Dev",
+    "pt-br": "Registro de alterações. Lançamento. Runway Dev"
+  }
+}
