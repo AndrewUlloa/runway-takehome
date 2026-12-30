@@ -1,7 +1,7 @@
 ---
-import { Image } from "astro:assets";
 // A picture on a display, with a caption. Give it a light version, and it follows the theme.
 import type { ImageMetadata } from "astro";
+import Photo from "../docs/Photo.astro";
 import Device from "./Device.astro";
 
 interface Props {
@@ -20,8 +20,8 @@ const size = {
 
 <figure class="post-figure">
   <Device kind="display">
-    <Image src={dark} alt={alt} class={light && "on-dark"} {...size} />
-    {light && <Image src={light} alt={alt} class="on-light" {...size} />}
+    <Photo src={dark} alt={alt} class={light && "on-dark"} {...size} />
+    {light && <Photo src={light} alt={alt} class="on-light" {...size} />}
   </Device>
   <figcaption>{caption}</figcaption>
 </figure>

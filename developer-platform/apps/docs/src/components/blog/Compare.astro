@@ -1,8 +1,8 @@
 ---
 // Before and now, with numbers on the pictures that match the notes below them.
-import { Image } from "astro:assets";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
 import type { ImageMetadata } from "astro";
+import Photo from "../docs/Photo.astro";
 import Device from "./Device.astro";
 import Messages, { type SharedLink } from "./Messages.astro";
 
@@ -43,7 +43,7 @@ const sides = [
             <Messages links={side.links} label={side.alt} />
           ) : (
             <Device kind={device} crop bar={side.bar}>
-              <Image src={side.image} alt={side.alt} widths={[400, 860, 1200]} sizes={device === "phone" ? "(width < 768px) 50vw, 320px" : "(width < 1024px) 100vw, 860px"} />
+              <Photo src={side.image} alt={side.alt} widths={[400, 860, 1200]} sizes={device === "phone" ? "(width < 768px) 50vw, 320px" : "(width < 1024px) 100vw, 860px"} />
             </Device>
           )}
           {side.pins.map(([x, y], index) => (
