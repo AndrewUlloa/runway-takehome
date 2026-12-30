@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, Languages } from "lucide-react";
+import { Check, Globe } from "lucide-react";
 import { type Lang, LOCALES } from "../content/locales";
 import { useText, type Words } from "../content/text";
 import { buttonVariants } from "./ui/button-variants";
@@ -18,7 +18,7 @@ interface Props {
   words?: Words;
 }
 
-/** Links to the same page in the other languages. */
+/** The globe in the header. It links to the same page in the other languages. */
 export function LanguageMenu({ lang, versions, words }: Props) {
   const { t } = useText(words);
   const { name } = LOCALES[lang];
@@ -26,11 +26,10 @@ export function LanguageMenu({ lang, versions, words }: Props) {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label={`${t("Language")}: ${name}`}
-        className={buttonVariants()}
+        className={buttonVariants({ size: "icon" })}
         data-slot="button"
       >
-        <Languages aria-hidden size={16} strokeWidth={1.5} />
-        {name}
+        <Globe aria-hidden size={18} strokeWidth={1.5} />
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         {versions.map((version) => (

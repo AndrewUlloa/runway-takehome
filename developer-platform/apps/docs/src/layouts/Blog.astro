@@ -7,7 +7,6 @@ import { HIDDEN } from "@repo/shared/content/site";
 import { Lockup } from "@repo/shared/Lockup";
 import { cn } from "@repo/shared/lib/utils";
 import { MenuLinks } from "@repo/shared/MenuLinks";
-import { ThemeSelect } from "@repo/shared/ThemeSelect";
 import { ThemeSwitch } from "@repo/shared/ThemeSwitch";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
 import { ArrowUpRight } from "lucide-react";
@@ -63,7 +62,7 @@ const SITE_NAV = ["Models", "API reference", "Releases"];
     <main id="main" tabindex="-1"><slot /></main>
 
     <footer class="site-footer">
-      <span class="footer-theme"><ThemeSelect client:load /></span>
+      <span class="footer-theme"><ThemeSwitch client:load /></span>
     </footer>
 
     <div class="menu-panel" id="menu" popover="auto" role="dialog" aria-label="Menu" tabindex="-1">

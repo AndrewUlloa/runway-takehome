@@ -34,11 +34,10 @@ interface Props {
   menu?: ReactNode;
   /** One link or menu in the foot of the phone menu. */
   menuAction?: ReactNode;
-  /** The phone menu's theme control. */
+  /** The theme control, in the footer and in the phone menu. */
   themeSwitch?: ReactNode;
-  /** The footer's language and theme menus. */
+  /** The globe, in the header. */
   languageMenu?: ReactNode;
-  themeSelect?: ReactNode;
   /** A column beside the page. */
   panel?: ReactNode;
   children?: ReactNode;
@@ -59,7 +58,6 @@ export function Shell({
   menuAction,
   themeSwitch,
   languageMenu,
-  themeSelect,
   panel,
   children,
 }: Props) {
@@ -80,6 +78,7 @@ export function Shell({
         </a>
         {header}
         {headerEnd}
+        {languageMenu}
         {hasMenu && (
           <button
             aria-controls="menu"
@@ -135,8 +134,7 @@ export function Shell({
           >
             llms.txt
           </a>
-          {languageMenu}
-          <span className="footer-theme">{themeSelect}</span>
+          <span className="footer-theme">{themeSwitch}</span>
         </footer>
       )}
       {panel}

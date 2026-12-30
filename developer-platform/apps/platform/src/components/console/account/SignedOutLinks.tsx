@@ -17,10 +17,12 @@ export function SignedOutLinks({
           out where the words are longer. */}
       <a
         className={
-          lang === "en"
-            ? undefined
-            : support
-              ? "max-[389px]:hidden"
+          support
+            ? lang === "en"
+              ? "max-[359px]:hidden"
+              : "max-[429px]:hidden"
+            : lang === "en"
+              ? undefined
               : "max-[359px]:hidden"
         }
         href={localPath(ROUTES.home, lang)}

@@ -335,7 +335,6 @@ describe("translated pages", () => {
       "packages/shared/src/components/CodeSamples.tsx": [],
       "packages/shared/src/components/CopyButton.tsx": [],
       "packages/shared/src/components/LanguageMenu.tsx": [],
-      "packages/shared/src/components/ThemeSelect.tsx": [],
       "packages/shared/src/components/ThemeSwitch.tsx": [],
       "apps/docs/src/components/docs/ByLanguage.tsx": [],
       "apps/docs/src/components/docs/CopyPage.tsx": [],

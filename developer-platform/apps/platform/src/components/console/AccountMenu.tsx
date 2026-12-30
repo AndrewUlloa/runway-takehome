@@ -1,9 +1,7 @@
 "use client";
 
 import { ROUTES } from "@repo/shared/content/links";
-import { LANGS, LOCALES, localPath } from "@repo/shared/content/locales";
 import { localized, useText } from "@repo/shared/content/text";
-import { setTheme, THEMES, useTheme } from "@repo/shared/content/theme";
 import { cn } from "@repo/shared/lib/utils";
 import { loadSample } from "@repo/shared/sim/console/load-sample";
 import { logOut } from "@repo/shared/sim/log-out";
@@ -16,6 +14,7 @@ import {
 import { startOver } from "@repo/shared/sim/start-over";
 import { SAMPLE_PERSON } from "@repo/shared/sim/store";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
+import { ThemeMenuSwitch } from "@repo/shared/ThemeMenuSwitch";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
 import {
   DropdownMenu,
@@ -34,7 +33,6 @@ import {
   RotateCcw,
 } from "lucide-react";
 import Link from "next/link";
-import { useSelectedLayoutSegment } from "next/navigation";
 import { useState } from "react";
 
 interface Props {
@@ -44,9 +42,7 @@ interface Props {
 
 /** The person at the foot of the side navigation. */
 export const AccountMenu = localized(function AccountMenu({ phone }: Props) {
-  const { lang, t, to } = useText();
-  const page = useSelectedLayoutSegment();
-  const theme = useTheme();
+  const { t, to } = useText();
   const state = useDemo();
   const person = state ? viewerOf(state).name : SAMPLE_PERSON;
   const [panel, setPanel] = useState<HTMLElement | null>(null);
@@ -114,33 +110,10 @@ export const AccountMenu = localized(function AccountMenu({ phone }: Props) {
         )}
         {!phone && (
           <>
-            <DropdownMenuRadioGroup
-              label={t("Theme")}
-              onChange={setTheme}
-              options={THEMES.map(({ value, label }) => ({
-                value,
-                label: t(label),
-              }))}
-              value={theme}
-            />
+            <ThemeMenuSwitch />
             <DropdownMenuSeparator />
           </>
         )}
-        <DropdownMenuRadioGroup
-          label={t("Language")}
-          onChange={(next) =>
-            location.assign(
-              localPath(page ? `/console/${page}` : ROUTES.console, next),
-            )
-          }
-          options={LANGS.map((value) => ({
-            value,
-            label: LOCALES[value].name,
-            lang: LOCALES[value].html,
-          }))}
-          value={lang}
-        />
-        <DropdownMenuSeparator />
         {state?.account && !state.sample && (
           <DropdownMenuItem
             onClick={() => updateDemo((current) => loadSample(current))}

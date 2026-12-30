@@ -4,7 +4,6 @@
 // sitemap or the files for assistants.
 import { ROUTES } from "@repo/shared/content/links";
 import { Shell } from "@repo/shared/Shell";
-import { ThemeSelect } from "@repo/shared/ThemeSelect";
 import { ThemeSwitch } from "@repo/shared/ThemeSwitch";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
 import { ArrowUpRight } from "lucide-react";
@@ -41,7 +40,6 @@ const { title, summary } = VIEWS[view];
     <AnalyticsNav slot="sidebar" view={view} />
     <AnalyticsNav slot="menu" view={view} />
     <Analytics client:load view={view} />
-    <ThemeSelect client:load slot="theme-select" />
     <ThemeSwitch client:load slot="theme-switch" />
   </Shell>
 </Base>

@@ -28,13 +28,14 @@ html:has(.shell) {
 }
 
 .site-header {
+  --header-gap: var(--space-24);
   position: sticky;
   z-index: 20;
   inset-block-start: 0;
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
-  gap: var(--space-24);
+  gap: var(--header-gap);
   height: var(--header);
   padding-inline: var(--space-24);
   background: var(--color-bg-base);
@@ -67,6 +68,17 @@ html:has(.shell) {
     padding: 4px;
     overflow-x: auto;
     scrollbar-width: none;
+  }
+}
+
+/* Translated tabs are longer. */
+@media (1024px <= width < 1280px) {
+  :root:not([lang="en"]) .site-header {
+    --header-gap: var(--space-16);
+  }
+
+  :root:not([lang="en"]) .site-nav {
+    gap: var(--space-16);
   }
 }
 
@@ -109,6 +121,17 @@ html:has(.shell) {
 
 .menu-button {
   margin-inline-start: auto;
+}
+
+/* The globe keeps 8 px from its neighbors, whatever the header's own gap is. */
+.language-trigger {
+  display: flex;
+  flex: none;
+}
+
+.language-trigger,
+.site-header .language-trigger + .menu-button {
+  margin-inline-start: calc(var(--space-8) - var(--header-gap));
 }
 
 .sidebar {
