@@ -105,7 +105,9 @@ describe("Markdown", () => {
       expect(markdown).toContain(`url: ${SITE}${path}\n`);
       expect(markdown).toMatch(/last_updated: \d{4}-\d{2}-\d{2}\n/);
       expect(markdown).not.toMatch(/independent concept/i);
-      expect(markdown).not.toMatch(/undefined|\]\(\//);
+      // TypeScript samples use the word undefined, so only the text counts.
+      const prose = markdown.replace(/```[\s\S]*?```/g, "");
+      expect(prose).not.toMatch(/undefined|\]\(\//);
     }
   });
 

@@ -1163,6 +1163,18 @@
       "ko": "Windows용 키 명령 복사",
       "fr": "Copier la commande de la clé pour Windows",
       "pt-br": "Copiar comando da chave para Windows"
+    },
+    "Authentication": {
+      "ja": "認証",
+      "ko": "인증",
+      "fr": "Authentification",
+      "pt-br": "Autenticação"
+    },
+    "Model availability": {
+      "ja": "モデルの提供状況",
+      "ko": "모델 제공 상태",
+      "fr": "Disponibilité des modèles",
+      "pt-br": "Disponibilidade dos modelos"
     }
   },
   "controls": {
