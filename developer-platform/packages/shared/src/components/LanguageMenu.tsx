@@ -53,7 +53,7 @@ export function LanguageMenu({ lang, versions, words }: Props) {
         className={buttonVariants({ size: "icon" })}
         data-slot="button"
       >
-        <Globe aria-hidden size={18} strokeWidth={1.5} />
+        <Globe aria-hidden size={16} strokeWidth={1.5} />
       </DropdownMenuTrigger>
       <DropdownMenuContent>
         <Versions lang={lang} versions={versions} />

@@ -11,7 +11,7 @@ export const Checkbox = (
     {...props}
   >
     <Base.Indicator className="flex">
-      <Check aria-hidden size={14} strokeWidth={2} />
+      <Check absoluteStrokeWidth aria-hidden size={14} strokeWidth={1} />
     </Base.Indicator>
   </Base.Root>
 );

@@ -59,7 +59,7 @@ export function Badge({
       )}
       data-slot="badge"
     >
-      <Icon aria-hidden size={14} strokeWidth={1.5} />
+      <Icon absoluteStrokeWidth aria-hidden size={14} strokeWidth={1} />
       {children}
     </span>
   );

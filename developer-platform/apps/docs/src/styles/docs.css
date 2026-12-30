@@ -77,7 +77,6 @@
 
   .breadcrumbs li > svg {
     flex: none;
-    width: 14px;
   }
 
   .breadcrumbs li > :is(a, span) {

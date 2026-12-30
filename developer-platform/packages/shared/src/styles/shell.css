@@ -334,8 +334,9 @@ a.nav-item {
 .menu-glyph > span {
   position: absolute;
   inset-inline: 0;
-  inset-block-start: calc(50% - 0.75px);
-  height: 1.5px;
+  /* As thick as a 16 px icon's lines. */
+  inset-block-start: calc(50% - 0.5px);
+  height: 1px;
   border-radius: 0.5px;
   background: currentcolor;
   transition:
