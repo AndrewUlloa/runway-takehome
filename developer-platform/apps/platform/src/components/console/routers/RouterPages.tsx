@@ -3,6 +3,7 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { addDays, requestsOf } from "@repo/shared/sim/console/ledger";
+import { may, viewerOf } from "@repo/shared/sim/organization";
 import { deleteRouter, type Router, routersOf } from "@repo/shared/sim/routers";
 import { updateDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
@@ -12,6 +13,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { useOnline } from "../../playground/hooks";
 import { Loading } from "../Message";
 import { Notice } from "../Notice";
+import { RoleNote } from "../RoleNote";
 import { Failure, useSave } from "../settings/use-save";
 import { type Console, useClock, useConsole } from "../use-console";
 import { setQuery, useQuery } from "../use-query";
@@ -47,7 +49,9 @@ function Pages({ state, project, keys }: Console) {
   const from = useRef<string>(undefined);
 
   const id = query.get("router");
-  const making = query.has("new");
+  const allowed = may(viewerOf(state), "connections");
+  const making = allowed && query.has("new");
+  const note = <RoleNote ability="connections" state={state} />;
   const routers = routersOf(state, project.id);
   const router = routers.find((one) => one.id === id);
   const requests = useMemo(
@@ -117,9 +121,11 @@ function Pages({ state, project, keys }: Console) {
         />
       ) : router ? (
         <RouterDetail
+          allowed={allowed}
           back={back}
           fresh={created === router.id}
           key={router.id}
+          note={note}
           onDelete={() => askToDelete(router)}
           project={project}
           router={router}
@@ -148,6 +154,8 @@ function Pages({ state, project, keys }: Console) {
         </div>
       ) : (
         <RouterList
+          allowed={allowed}
+          note={note}
           notice={
             deleted && (
               <Notice

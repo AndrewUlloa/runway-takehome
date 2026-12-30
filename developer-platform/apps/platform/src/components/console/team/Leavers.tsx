@@ -216,7 +216,13 @@ function ReviewDialog({
           {
             ...before,
             keys: before.keys.map((key) =>
-              stopping.includes(key.id) ? { ...key, disabledAt: at } : key,
+              stopping.includes(key.id)
+                ? {
+                    ...key,
+                    disabledAt: at,
+                    disabledBy: viewerOf(before).name,
+                  }
+                : key,
             ),
           },
           {

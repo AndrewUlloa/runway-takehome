@@ -431,6 +431,25 @@ function BillingPage({
             more: t("Change receipts and tax"),
             open: { kind: "receipts", step: { kind: "tax" } },
           })}
+          {allowed && (
+            <li>
+              <div>
+                <p className="font-medium">{t("Gifts and rewards")}</p>
+                <p className="row-body">
+                  {t("Give credits to someone new, or see what you've earned")}
+                </p>
+              </div>
+              <ButtonLink
+                aria-label={t("Open gifts and rewards")}
+                blocked={!online}
+                href={to(ROUTES.gifts)}
+                size="page"
+                variant="secondary"
+              >
+                {t("Open")}
+              </ButtonLink>
+            </li>
+          )}
         </ul>
       </div>
       <History

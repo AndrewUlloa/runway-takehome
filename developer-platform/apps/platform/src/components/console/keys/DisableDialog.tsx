@@ -1,5 +1,6 @@
 import { useText } from "@repo/shared/content/text";
 import type { ApiKey } from "@repo/shared/sim/keys";
+import { viewerOf } from "@repo/shared/sim/organization";
 import { changeKey, disableOld, rotationOf } from "@repo/shared/sim/rotation";
 import { Button } from "@repo/shared/ui/button";
 import { Dialog } from "@repo/shared/ui/dialog";
@@ -43,7 +44,13 @@ export function DisableDialog({
     send(() => {
       update((state) =>
         changeKey(state, id, (key) =>
-          old ? disableOld(key) : { ...key, disabledAt: Date.now() },
+          old
+            ? disableOld(key)
+            : {
+                ...key,
+                disabledAt: Date.now(),
+                disabledBy: viewerOf(state).name,
+              },
         ),
       );
       onDone();

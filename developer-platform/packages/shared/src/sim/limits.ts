@@ -10,6 +10,7 @@ import {
 import { loadSample } from "./console/load-sample";
 import { SAMPLE_BALANCE, SAMPLE_CAP } from "./console/sample";
 import { type ApiKey, type Cap, DAY_MS } from "./keys";
+import { viewerOf } from "./organization";
 import { FIRST_PROJECT, projectsOf } from "./projects";
 import { changeSettings, settingsOf } from "./settings";
 import { type DemoState, emptyState } from "./store";
@@ -158,7 +159,7 @@ export function setCap(
   credits: number | null,
   now = Date.now(),
 ): DemoState {
-  const cap: Cap = { at: now, credits };
+  const cap: Cap = { at: now, credits, by: viewerOf(state).name };
   if (keyId === undefined)
     return changeSettings(state, projectId, {
       caps: [...settingsOf(state, projectId).caps, cap],
