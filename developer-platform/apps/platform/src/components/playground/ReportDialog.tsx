@@ -13,11 +13,11 @@ import { useRequest } from "./hooks";
 import { Outcome } from "./ShareFields";
 import { sharePath } from "./shares";
 
-const REPORT = "60417";
-const CLAIM = "61302";
+export const REPORT = "60417";
+export const CLAIM = "61302";
 /** Sample details. Nobody can type their own. */
 const REPORTER = { name: "Ana Torres", email: "ana@example.com" };
-const CLAIMANT = {
+export const CLAIMANT = {
   work: "Tank Truck, 2025",
   place: "harborfilms.example/tank-truck",
   name: "Alex Rivera",

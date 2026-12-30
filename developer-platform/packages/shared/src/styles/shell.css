@@ -436,6 +436,10 @@ html:has(.menu-panel:popover-open) {
   .nav-item[aria-current]::before {
     background: Highlight;
   }
+
+  .menu-glyph > span {
+    background: ButtonText;
+  }
 }
 
 .menu-list .nav-item[aria-current] {

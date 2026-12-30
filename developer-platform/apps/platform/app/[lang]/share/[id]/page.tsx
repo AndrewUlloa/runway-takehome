@@ -7,7 +7,6 @@ import { PlaygroundShell } from "../../../../src/components/playground/Playgroun
 import { SharePage } from "../../../../src/components/playground/SharePage";
 import {
   COMPARISON_ART,
-  isSample,
   SAMPLE_COMPARISON,
   SAMPLE_SHARE,
 } from "../../../../src/components/playground/shares";
@@ -30,7 +29,7 @@ export default async function SharedCreationPage({
       {/* A visitor's title is only in their browser, so the tab doesn't name it. */}
       <Head
         card={
-          isSample(id)
+          compared || id === SAMPLE_SHARE.id
             ? {
                 title: compared ? SAMPLE_COMPARISON.title : SAMPLE_SHARE.title,
                 lang,
