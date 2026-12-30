@@ -644,6 +644,8 @@ Read in the page code, English only: `/console/policy` as merged in PR 59 (`548c
 | DR59 | Should fix | Enterprise, pilot running and ending | "What was left ended with the pilot" appears only afterwards. Say it before, as the email does: "Pilot credits you haven't used end on June 16." |
 | DR60 | Should fix | Enterprise, waiting for a signature | "Terms agreed" on May 8 can read as a binding deal before anyone signs. Use "Details agreed". |
 
+DR49 to DR51 are fixed in `20e1587` on PR 66, checked in the code. The rest are open.
+
 **These pass.** Policy: notices describe requests and not people (E6), nothing counts strikes or shows a prompt (E1, E3, E5), the serious case stays neutral with no reason line (E2, E15), usage, receipts and key disabling stay open (E7), a restored account keeps autobilling off (E14), and contract denials point to the contract. Closing: every amount is shown first, purchased and gifted credits stay on record, and nothing says they are lost. A contract organization is sent to its account manager. Enterprise: the form promises no reply time and no change until something is signed, the sample contract says it is a sample, and purchased credits stay after the move.
 
 **For a lawyer:** which terms cover a pilot, and what the customer's content is protected by during it (question 11). The contract page's renewal date and notice weren't part of this review.
