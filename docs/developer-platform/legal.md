@@ -557,6 +557,34 @@ Files: `playground.md` at `04c8c50`, and the shared link, sharing, gift, and rep
 
 These pass: turning one link off or on, the new claimed gift text, the closed sender, the reward limit, gifts turned off, and the case numbers. Removing the 2-day estimate is fine, because intimate image and child safety reports still hide the page at once. Taking credits back from the sender, not from the person who claimed them, matches C7.
 
+### Playground, round 5 (December 30, 2026)
+
+Files: `playground.md` at `07c7321`, and the exports of 01:33 UTC. Viewed: the shared link, sharing and gift boards, the shared comparison at 390, its preview image, and the gift page at 1440. English only.
+
+DR30 to DR34 are fixed. Four smaller points on the new work:
+
+| ID | Level | Screen | Change |
+| --- | --- | --- | --- |
+| DR37 | Should fix | Balance lower than the gift, and every take from the balance | Take only purchased credits. Credits the sender received as a gift never expire and carry no fees (C2), so don't use them to cover another payment. Say "We took the 320 purchased credits you had left". |
+| DR38 | Should fix | Gift page | The sender can now take a gift back, so the claim date is no longer a firm promise. Add "Nina can take it back until you claim it." |
+| DR39 | Should fix | Comparison link ready | The public page shows what each result cost and how long it took, but "Visible" doesn't list them. Add "prices and run times" (S2). |
+| DR40 | Should fix | Change what a comparison shows | The rights box returns for a newly shown prompt or input video. Do the same when a result is added to the page. |
+
+These pass: the 100 to 10,000 credit range as an assumption, taking back an unclaimed gift, the claim winning a tie, and the shared comparison, which has "Made with AI", both models, Report and the rights box. A limit for each gift doesn't limit the total someone can send, so whether a daily or monthly total is needed is one more point for the lawyer, with C3 and C7.
+
+### Gift terms, draft points
+
+The designs link to "Gift terms", which Runway doesn't have. This is what the page needs to say. It is a draft for a lawyer, not final wording.
+
+1. Only purchased credits can be gifted, from 100 to 10,000 credits in one gift. Trial, free and promotional credits can't.
+2. The credits leave the sender's balance when the link is created. Anyone with the link can claim them once.
+3. The sender can take a gift back until someone claims it. After 30 days, an unclaimed gift returns in full.
+4. The person who claims it accepts the Terms of Use and Usage Policy first. Claimed credits never expire, carry no fees, and work in the playground and the API.
+5. Credits can't be exchanged for cash, except where the law requires it.
+6. If the payment behind a gift is refunded or disputed, an unclaimed gift is canceled. If it was claimed, the claimer keeps it, and Runway takes the same number of purchased credits from the sender. If there aren't enough, Runway takes what is there, doesn't charge the sender's card, and support contacts them.
+7. The sender may earn 250 promotional credits if someone new claims the gift and later buys credits, up to 1,000 a month. They expire after 12 months. The sender isn't told who claimed the gift or what they bought.
+8. If the sender's organization closes, the gift can still be claimed until its date, and no reward is paid.
+
 ### Console, autobilling setup (December 30, 2026)
 
 Files: BIL-2-02 at 390 and 1440, dark, exported at 01:00 to 01:01 UTC. The desktop version passes. The rest of the console has not been reviewed.
