@@ -2,7 +2,7 @@
 // agrees. Rates come from Runway's price list, in credits, for the size and
 // options that the sample asks for or gets by default.
 
-import { t } from "./text";
+import type { Text } from "./text";
 
 /** Samples link to a clip or recording without saying how long it is. */
 const INPUT_SECONDS = 5;
@@ -212,7 +212,7 @@ export interface Cost {
 }
 
 /** The price of a sample's request body. */
-export function costOf(id: string, tag: string, json = "{}"): Cost {
+export function costOf(t: Text, id: string, tag: string, json = "{}"): Cost {
   const found = PRICES[id];
   const price = typeof found === "object" ? found[tag] : found;
   if (price === undefined)
@@ -228,7 +228,7 @@ export function costOf(id: string, tag: string, json = "{}"): Cost {
     ? {
         credits,
         note: t("The cost is for an input that is {seconds} seconds long.", {
-          seconds: String(INPUT_SECONDS),
+          seconds: t.number(INPUT_SECONDS),
         }),
       }
     : { credits };

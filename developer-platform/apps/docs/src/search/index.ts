@@ -5,6 +5,7 @@ import { ROUTES } from "@repo/shared/content/links";
 import type { Lang } from "@repo/shared/content/locales";
 import type { Page } from "@repo/shared/content/page";
 import { longDate } from "@repo/shared/content/translate";
+import { textIn } from "../api/text";
 import { PAGES } from "../content/pages";
 import { CHANGES } from "../releases/changes";
 import { POSTS, postPath } from "../releases/posts";
@@ -32,12 +33,14 @@ const plain = (markdown: string) =>
     .replace(/https?:\/\/\S+/g, "");
 /** A reference page repeats its request in every language, and its example
  * responses. Its fields say what it's about, so search reads only those. */
-const textOf = ({ markdown, type }: Page) =>
-  type === "reference"
-    ? markdown
-        .replace(/\n### \d{3} response[\s\S]*?(?=\n## )/, "")
-        .replace(/\n## Samples\n[\s\S]*/, "")
-    : markdown;
+const textOf = ({ markdown, type, lang }: Page) => {
+  if (type !== "reference") return markdown;
+  const t = textIn(lang);
+  const response = t("{status} response", { status: "\\d{3}" });
+  return markdown
+    .replace(new RegExp(`\\n### ${response}[\\s\\S]*?(?=\\n## )`), "")
+    .replace(new RegExp(`\\n## ${t("Samples")}\\n[\\s\\S]*`), "");
+};
 const headingsOf = (markdown: string) =>
   [...plain(markdown).matchAll(/^#{2,3} (.+)$/gm)].map(([, text]) => text);
 

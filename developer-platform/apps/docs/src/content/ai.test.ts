@@ -202,11 +202,11 @@ describe("discovery files", () => {
         .map((file) => `/${file.replace("/page.tsx", "")}`)
         .filter((path) => !UNLISTED.includes(path)),
     ].flatMap(everyLanguage);
-    // One file makes a page for each operation in Runway's API. In English only.
+    // One file makes a page for each operation in Runway's API.
     const reference = [
       "/api",
       ...spec.map(({ at }) => OPERATIONS.find((entry) => entry.at === at)?.id),
-    ].map((id) => (id === "/api" ? id : `/api/${id}`));
+    ].flatMap((id) => everyLanguage(id === "/api" ? id : `/api/${id}`));
     const written = CONTENT.map(({ path, lang }) => localPath(path, lang));
     expect(PAGES.map(({ path }) => path).sort()).toEqual(
       [
@@ -1032,14 +1032,18 @@ describe("translated pages", () => {
   });
 
   it("has no English sentences left in the Markdown", () => {
-    for (const { markdown } of translated) {
-      const prose = markdown
-        .replace(/```[\s\S]*?```/g, "")
+    for (const { markdown, path } of translated) {
+      const text = markdown.replace(/```[\s\S]*?```/g, "");
+      const prose = text
+        .replace(/`[^`]*`/g, "")
         .replace(/https?:\/\/[^\s)]+/g, "")
         // The API's own message, which people search for word for word.
         .replace("Asset size exceeds the limit", "");
-      expect(prose).not.toMatch(/\b(the|your|you|with|and)\b/i);
-      expect(prose).not.toMatch(/undefined|\{\w+\}(?!`)/);
+      expect(prose, path).not.toMatch(/\b(the|your|you|with|and)\b/i);
+      // An endpoint has names in braces, such as `GET /v1/tasks/{id}`.
+      expect(text.replace(/`[A-Z]+ \/v1[^`]*`/g, ""), path).not.toMatch(
+        /undefined|\{\w+\}(?!`)/,
+      );
     }
   });
 });

@@ -1,105 +1,13 @@
 ---
 import type { GetStaticPaths } from "astro";
-import { HOME, neighbors, REFERENCE, relatedTo } from "../../api/reference";
-import { t } from "../../api/text";
-import Fields from "../../components/api/Fields.astro";
-import Frame from "../../components/api/Frame.astro";
-import { ReferenceCode } from "../../components/api/ReferenceCode";
-import { ResponseExample } from "../../components/api/ResponseExample";
-import { VariantPicker } from "../../components/api/VariantPicker";
-import PageFoot from "../../components/docs/PageFoot.astro";
-import Rich from "../../components/docs/Rich.astro";
+import { REFERENCE } from "../../api/reference";
+import Operation from "../../components/api/Operation.astro";
 
-/** One page for each operation, all from this template. */
 export const getStaticPaths = (() =>
   REFERENCE.map((page) => ({
     params: { id: page.id },
     props: { page },
   }))) satisfies GetStaticPaths;
-
-const { page } = Astro.props;
-const { id, path, title, picker, sections, response, errors, examples } = page;
-const statuses = [...new Set(examples.map(({ status }) => status))];
-const headings = [
-  ...(sections.length ? [{ id: "parameters", label: t("Parameters") }] : []),
-  { id: "response", label: t("Response") },
-  { id: "errors", label: t("Errors") },
-];
 ---
 
-<Frame
-  path={path}
-  title={title}
-  summary={page.summary}
-  crumbs={[{ label: t("API reference"), href: HOME }, { label: page.group }, { label: title }]}
-  headings={headings}
->
-  <p class="address" slot="address"><strong>{page.method}</strong> <code>{page.address}</code></p>
-
-  <Fragment slot="code">
-    <ReferenceCode client:load code={page.code} first={picker?.first} more={picker && `${path}.json`} />
-    {statuses.map((status) => {
-      const shown = examples.filter((example) => example.status === status && example.body !== undefined);
-      return shown.length > 0
-        ? <ResponseExample client:load status={status} examples={shown.map(({ title, body }) => ({ title, body }))} costs={String(status) === response.status ? page.costs : undefined} first={picker?.first} />
-        : <p class="code reference-empty">{t("{status} response, with no body", { status: String(status) })}</p>;
-    })}
-  </Fragment>
-
-  {page.notes && (
-    <div class="reference-notes">
-      {page.notes.map((note) => <p><Rich text={note} /></p>)}
-    </div>
-  )}
-
-  {sections.length > 0 && (
-    <section>
-      <h2 id="parameters">{t("Parameters")}</h2>
-      {sections.map((section, index) => (
-        <div class="reference-section">
-          {(index > 0 || sections.length > 2) && <h3>{section.title}</h3>}
-          {picker && section.title === t("Body") ? (
-            <Fragment>
-              <div class="variant-bar">
-                <div><VariantPicker client:load on={picker.on} first={picker.first} tags={picker.variants.map(({ tag }) => tag)} /></div>
-                <p>{picker.on === "mode" ? t("Fields depend on the mode.") : t("Fields depend on the model.")}</p>
-              </div>
-              {picker.variants.map(({ tag, rows }) => (
-                <div data-variant={tag} hidden={tag !== picker.first}><Fields rows={rows} /></div>
-              ))}
-            </Fragment>
-          ) : <Fields rows={section.rows} groups={section.groups} />}
-        </div>
-      ))}
-    </section>
-  )}
-
-  <section>
-    <h2 id="response">{t("Response")}</h2>
-    {response.rows.length + response.groups.length > 0
-      ? <Fields rows={response.rows} groups={response.groups} />
-      : <p><Rich text={t("Status `{status}`, with no body.", { status: response.status })} /></p>}
-  </section>
-
-  <section>
-    <h2 id="errors">{t("Errors")}</h2>
-    <dl class="rows">
-      {errors.map((error) => (
-        <div>
-          <dt>{error.status}</dt>
-          <dd>
-            <Rich text={error.text} />
-            {error.rows.length + error.groups.length > 0 && (
-              <details class="field-more">
-                <summary>{t("Fields in this response")}</summary>
-                <Fields rows={error.rows} groups={error.groups} />
-              </details>
-            )}
-          </dd>
-        </div>
-      ))}
-    </dl>
-  </section>
-
-  <PageFoot lang="en" related={relatedTo(page)} {...neighbors(id)} />
-</Frame>
+<Operation {...Astro.props} />

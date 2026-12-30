@@ -1,7 +1,7 @@
 // Turns the facts in spec.json into the rows a page shows. The web page and its
 // Markdown copy both use these rows, so they can't disagree.
 
-import { t } from "./text";
+import { type Text, textIn } from "./text";
 
 export interface Field {
   name: string;
@@ -61,16 +61,20 @@ export interface Group {
   rows: readonly Row[];
 }
 
-const number = (value: number) => value.toLocaleString("en-US");
+const english = textIn("en");
 
-const range = (min: number | undefined, max: number | undefined) => {
+const range = (
+  min: number | undefined,
+  max: number | undefined,
+  { number }: Text,
+) => {
   const from = min === undefined ? "" : number(min);
   const to = max === undefined ? "" : number(max);
   return { from, to };
 };
 
 /** A limit that our text already mentions isn't said twice. */
-function limitTexts({ limits = {}, text = "", values }: Field) {
+function limitTexts({ limits = {}, text = "", values }: Field, t: Text) {
   if (values?.every((value) => typeof value === "number")) return [];
   const found: string[] = [];
   const say = (
@@ -80,8 +84,8 @@ function limitTexts({ limits = {}, text = "", values }: Field) {
     atLeast: string,
     atMost: string,
   ) => {
-    const { from, to } = range(min, max);
-    const said = [from, to].every(
+    const { from, to } = range(min, max, t);
+    const said = Object.values(range(min, max, english)).every(
       (value) =>
         !value || new RegExp(`(?<![\\d,.])${value}(?![\\d,]*\\d)`).test(text),
     );
@@ -94,7 +98,7 @@ function limitTexts({ limits = {}, text = "", values }: Field) {
   const { minimum, maximum, exclusiveMinimum, minLength, maxLength } = limits;
   if (exclusiveMinimum !== undefined && maximum !== undefined)
     found.push(
-      t("More than {from}, up to {to}.", range(exclusiveMinimum, maximum)),
+      t("More than {from}, up to {to}.", range(exclusiveMinimum, maximum, t)),
     );
   else if (minimum !== undefined || maximum !== undefined)
     say(
@@ -105,7 +109,7 @@ function limitTexts({ limits = {}, text = "", values }: Field) {
       "Up to {to}.",
     );
   if (minLength === maxLength && maxLength !== undefined)
-    found.push(t("Exactly {to} characters.", range(minLength, maxLength)));
+    found.push(t("Exactly {to} characters.", range(minLength, maxLength, t)));
   else if ((minLength ?? 0) > 1 || maxLength !== undefined)
     say(
       (minLength ?? 0) > 1 ? minLength : undefined,
@@ -116,7 +120,7 @@ function limitTexts({ limits = {}, text = "", values }: Field) {
     );
   const { minItems, maxItems } = limits;
   if (minItems !== undefined && minItems === maxItems)
-    found.push(t("Exactly {to} items.", range(minItems, maxItems)));
+    found.push(t("Exactly {to} items.", range(minItems, maxItems, t)));
   else if ((minItems ?? 0) > 1 || maxItems !== undefined)
     say(
       (minItems ?? 0) > 1 ? minItems : undefined,
@@ -203,12 +207,15 @@ const isDefaultSaid = ({ text = "" }: Field) => /default/i.test(text);
 
 export function row(
   field: Field & { meanings?: Row["meanings"]; only?: string },
+  t: Text,
   prefix = "",
 ): Row[] {
   const name = `${prefix}${field.name}`;
   const isList = field.type.startsWith("array");
   const inside = `${name}${isList ? "[]" : ""}.`;
-  const children = (field.fields ?? []).flatMap((child) => row(child, inside));
+  const children = (field.fields ?? []).flatMap((child) =>
+    row(child, t, inside),
+  );
   // The parent of plain fields says nothing the fields don't.
   if (
     children.length &&
@@ -244,7 +251,7 @@ export function row(
   const texts = [
     ...(text ? [t(text)] : []),
     ...(only ? [t("Always `{value}`.", { value: values[0] })] : []),
-    ...limitTexts(field),
+    ...limitTexts(field, t),
     ...(format && FORMATS[format] && !text?.includes("20")
       ? [t(FORMATS[format])]
       : []),
@@ -275,7 +282,7 @@ export function row(
       texts,
       values: field.meanings?.length || only ? [] : values,
       meanings: field.meanings ?? [],
-      groups: groupsOf(field.variants, inside),
+      groups: groupsOf(field.variants, t, inside),
     },
     ...children,
   ];
@@ -285,6 +292,7 @@ const title = (
   { on, tag, fields }: Variant,
   prefix: string,
   siblings: readonly Variant[],
+  t: Text,
 ) => {
   if (on)
     return t("When `{name}` is `{value}`", {
@@ -315,7 +323,11 @@ const title = (
 };
 
 /** The fields that every shape has are listed once, ahead of the others. */
-function groupsOf(variants: readonly Variant[] = [], prefix = ""): Group[] {
+function groupsOf(
+  variants: readonly Variant[] = [],
+  t: Text,
+  prefix = "",
+): Group[] {
   const same = (field: Field) => JSON.stringify(field);
   const [first, ...others] = variants;
   const shared = new Set(
@@ -328,7 +340,7 @@ function groupsOf(variants: readonly Variant[] = [], prefix = ""): Group[] {
       : [],
   );
   const rows = (fields: readonly Field[]) =>
-    fields.flatMap((field) => row(field, prefix));
+    fields.flatMap((field) => row(field, t, prefix));
   return [
     ...(shared.size
       ? [
@@ -339,7 +351,7 @@ function groupsOf(variants: readonly Variant[] = [], prefix = ""): Group[] {
         ]
       : []),
     ...variants.map((variant) => ({
-      title: title(variant, prefix, variants),
+      title: title(variant, prefix, variants, t),
       text: variant.text && t(variant.text),
       rows: rows(
         variant.fields
@@ -355,7 +367,7 @@ function groupsOf(variants: readonly Variant[] = [], prefix = ""): Group[] {
 
 /** Shapes that differ by status share most fields. One list is easier to read
  * than six, so a field that some lack says when it's there. */
-function merge(on: string, variants: readonly Variant[]) {
+function merge(on: string, variants: readonly Variant[], t: Text) {
   const seen = new Map<string, { field: Field; tags: string[] }>();
   for (const { tag, fields } of variants)
     for (const field of fields) {
@@ -373,39 +385,45 @@ function merge(on: string, variants: readonly Variant[]) {
     const codes = tags.map((tag) => `\`${tag}\``);
     const last = codes.pop() ?? "";
     return codes.length
-      ? t("{first} or {last}", { first: codes.join(", "), last })
+      ? t("{first} or {last}", { first: t.list(codes), last })
       : last;
   };
   return [
-    ...row({
-      ...(variants[0].fields.find(({ name }) => name === on) as Field),
-      values: variants.map(({ tag }) => tag),
-      ...(variants.every(({ text }) => text) && {
-        meanings: variants.map(({ tag, text = "" }) => ({
-          value: tag,
-          text: t(text),
-        })),
-      }),
-    }),
-    ...[...seen.values()].flatMap(({ field, tags }) =>
-      row({
-        ...field,
-        ...(tags.length < variants.length && {
-          only: t("Only when `{name}` is {values}.", {
-            name: on,
-            values: list(tags),
-          }),
+    ...row(
+      {
+        ...(variants[0].fields.find(({ name }) => name === on) as Field),
+        values: variants.map(({ tag }) => tag),
+        ...(variants.every(({ text }) => text) && {
+          meanings: variants.map(({ tag, text = "" }) => ({
+            value: tag,
+            text: t(text),
+          })),
         }),
-      }),
+      },
+      t,
+    ),
+    ...[...seen.values()].flatMap(({ field, tags }) =>
+      row(
+        {
+          ...field,
+          ...(tags.length < variants.length && {
+            only: t("Only when `{name}` is {values}.", {
+              name: on,
+              values: list(tags),
+            }),
+          }),
+        },
+        t,
+      ),
     ),
   ];
 }
 
 /** The rows of a response, or of a request body. */
-export function rowsOf({ fields, variants = [] }: Shape) {
+export function rowsOf({ fields, variants = [] }: Shape, t: Text) {
   if (fields)
-    return { rows: fields.flatMap((field) => row(field)), groups: [] };
+    return { rows: fields.flatMap((field) => row(field, t)), groups: [] };
   const on = variants[0]?.on;
-  if (on === "status") return { rows: merge(on, variants), groups: [] };
-  return { rows: [], groups: groupsOf(variants) };
+  if (on === "status") return { rows: merge(on, variants, t), groups: [] };
+  return { rows: [], groups: groupsOf(variants, t) };
 }
