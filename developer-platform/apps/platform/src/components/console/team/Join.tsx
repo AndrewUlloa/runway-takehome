@@ -19,6 +19,7 @@ import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Textarea } from "@repo/shared/ui/field";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useOnline } from "../../playground/hooks";
+import { ExampleChooser } from "../ExampleChooser";
 import { Offline } from "../Offline";
 import { Failure, useSave } from "../settings/use-save";
 import { setQuery, useQuery } from "../use-query";
@@ -28,8 +29,17 @@ import { projectsFor, roleName } from "./roles";
 const OTHER = "jonas.weber@mail.example";
 const MAX_MESSAGE = 500;
 
+const EXAMPLES = [
+  "open",
+  "new",
+  "wrong-account",
+  "ended",
+  "withdrawn",
+] as const;
+type Example = (typeof EXAMPLES)[number];
+
 /** An invitation, at `?invitation=`. `?example=` shows what a visitor can't
- * reach alone: new, wrong-account, ended or withdrawn. */
+ * reach alone. */
 export const Join = localized(function Join() {
   const { t } = useText();
   const state = useDemo();
@@ -37,6 +47,20 @@ export const Join = localized(function Join() {
   // The server doesn't know the address, so it waits as well.
   const [ready, setReady] = useState(false);
   useEffect(() => setReady(true), []);
+  const example =
+    EXAMPLES.find((one) => one === query.get("example")) ?? "open";
+  /** The page is new after each example. Focus goes to its title after a
+   * button on the page, and back to the list after a choice there. */
+  const before = useRef(example);
+  const pressed = useRef(false);
+  useEffect(() => {
+    if (before.current === example) return;
+    before.current = example;
+    const target = pressed.current ? "invitation-title" : "example";
+    pressed.current = false;
+    const timer = setTimeout(() => document.getElementById(target)?.focus());
+    return () => clearTimeout(timer);
+  }, [example]);
   if (!(ready && state))
     return (
       <Screen
@@ -48,10 +72,30 @@ export const Join = localized(function Join() {
   const invitation = state.account
     ? invitationsOf(state).find((one) => one.id === id)
     : undefined;
+  const names: Record<Example, string> = {
+    open: t("Logged in with the right address"),
+    new: t("No account yet"),
+    "wrong-account": t("Logged in with another address"),
+    ended: t("The invitation has ended"),
+    withdrawn: t("The invitation was withdrawn"),
+  };
   return invitation ? (
     <Opened
-      example={query.get("example")}
+      chooser={
+        <ExampleChooser
+          hint={t("In this demo, you can see what each person would see.")}
+          options={EXAMPLES.map((value) => ({ value, label: names[value] }))}
+          value={example}
+        />
+      }
+      example={example}
       invitation={invitation}
+      key={example}
+      proceed={() => {
+        // In the example, the person moves on to the right account.
+        pressed.current = true;
+        setQuery({ example: null });
+      }}
       state={state}
     />
   ) : (
@@ -85,7 +129,7 @@ function Screen({
   return (
     <div className="auth" data-invitation>
       <div className="auth-head">
-        <h1 ref={heading} tabIndex={-1}>
+        <h1 id="invitation-title" ref={heading} tabIndex={-1}>
           {title}
         </h1>
         <p className="wrap-anywhere">{text}</p>
@@ -138,10 +182,14 @@ function Opened({
   state,
   invitation,
   example,
+  chooser,
+  proceed,
 }: {
+  proceed: () => void;
+  chooser: ReactNode;
   state: DemoState;
   invitation: Invitation;
-  example: string | null;
+  example: Example;
 }) {
   const text = useText();
   const { t, to, list, monthDay } = text;
@@ -173,8 +221,6 @@ function Opened({
   const ends = t("The invitation ends on {date}.", {
     date: monthDay(endOf(invitation)),
   });
-  /** In the example, the person moves on to the right account. */
-  const proceed = () => setQuery({ example: null });
 
   if (asked)
     return (
@@ -198,6 +244,7 @@ function Opened({
         title={t("This invitation was withdrawn")}
       >
         <OwnAccount />
+        {invitation.state === "open" && chooser}
       </Screen>
     );
   if (invitation.state === "joined" && !gone)
@@ -262,6 +309,7 @@ function Opened({
             {busy ? t("Sending…") : t("Ask for a new invitation")}
           </Button>
         </form>
+        {chooser}
       </Screen>
     );
   if (example === "wrong-account")
@@ -297,6 +345,7 @@ function Opened({
             {t("Ask for an invitation to this address")}
           </Button>
         </div>
+        {chooser}
       </Screen>
     );
   if (example === "new")
@@ -324,6 +373,7 @@ function Opened({
             { name: by, organization },
           )}
         </p>
+        {chooser}
       </Screen>
     );
   return (
@@ -378,6 +428,7 @@ function Opened({
       <p className="visually-hidden" role="status">
         {busy ? t("Joining…") : ""}
       </p>
+      {chooser}
     </Screen>
   );
 }

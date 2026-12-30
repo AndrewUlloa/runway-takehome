@@ -76,7 +76,16 @@ describe("link previews", () => {
 });
 
 describe("staying hidden", () => {
-  it("blocks every crawler in robots.txt and in the headers", () => {
+  it("lets only link previews past robots.txt", () => {
+    const allowed = robots(true)
+      .split("\n\n")
+      .filter((group) => group.includes("\nAllow: /"));
+    expect(allowed).toEqual([
+      "User-agent: LinkedInBot\nUser-agent: Twitterbot\nAllow: /",
+    ]);
+  });
+
+  it("blocks every other crawler in robots.txt and in the headers", () => {
     const { headers } = JSON.parse(readFileSync(repo("vercel.json"), "utf8"));
     const header = headers[0].headers.find(
       ({ key }: { key: string }) => key === "X-Robots-Tag",
@@ -103,7 +112,9 @@ describe("Markdown", () => {
       expect(markdown).toContain(`url: ${SITE}${path}\n`);
       expect(markdown).toMatch(/last_updated: \d{4}-\d{2}-\d{2}\n/);
       expect(markdown).not.toMatch(/independent concept/i);
-      expect(markdown).not.toMatch(/undefined|\]\(\//);
+      // TypeScript samples use the word undefined, so only the text counts.
+      const prose = markdown.replace(/```[\s\S]*?```/g, "");
+      expect(prose).not.toMatch(/undefined|\]\(\//);
     }
   });
 
@@ -449,6 +460,36 @@ describe("translated pages", () => {
           ["shared", "console", "team"] as Group[],
         ]),
       ),
+      "apps/platform/src/components/console/account/CompanyLogIn.tsx": [
+        "shared",
+        "log-in",
+        "company",
+      ],
+      "apps/platform/src/components/console/status/ApiStatus.tsx": [
+        "shared",
+        "console",
+        "status",
+      ],
+      "apps/platform/src/components/console/status/UpdatesDialog.tsx": [
+        "shared",
+        "console",
+        "status",
+      ],
+      "apps/platform/src/components/console/status/CancelDialog.tsx": [
+        "shared",
+        "console",
+        "status",
+      ],
+      "apps/platform/src/components/console/retiring/Retiring.tsx": [
+        "shared",
+        "console",
+        "retiring",
+      ],
+      "apps/platform/src/components/console/retiring/TryIt.tsx": [
+        "shared",
+        "console",
+        "retiring",
+      ],
       "packages/shared/src/sim/settings.ts": ["shared", "console"],
       "apps/platform/src/components/console/routers/RouterPages.tsx": [
         "shared",
@@ -647,7 +688,13 @@ describe("translated pages", () => {
 
   it("has no English sentences left in the Markdown", () => {
     for (const { markdown } of translated) {
-      const prose = markdown.replace(/```[\s\S]*?```/g, "");
+      const prose = markdown
+        .replace(/```[\s\S]*?```/g, "")
+        // Release posts are in English, so the docs home links to English titles.
+        .replace(/\[[^\]]+\]\(\S+\/releases\/[^)]+\)/g, "")
+        .replace(/https?:\/\/[^\s)]+/g, "")
+        // The API's own message, which people search for word for word.
+        .replace("Asset size exceeds the limit", "");
       expect(prose).not.toMatch(/\b(the|your|you|with|and)\b/i);
       expect(prose).not.toMatch(/undefined|\{\w+\}(?!`)/);
     }

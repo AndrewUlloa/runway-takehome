@@ -117,6 +117,7 @@ export type Change =
   | { what: "keys-given"; name: string; keys: number }
   | { what: "join-as"; role: Role }
   | { what: "codes-replaced" }
+  | { what: "code-used" }
   | { what: "rule-scheduled" | "rule-moved"; startsAt: number }
   | { what: "rule-changed" }
   | { what: "rule-started"; keys: number }

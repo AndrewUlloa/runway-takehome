@@ -6,6 +6,7 @@ import { localized, useText } from "@repo/shared/content/text";
 import { setTheme, THEMES, useTheme } from "@repo/shared/content/theme";
 import { cn } from "@repo/shared/lib/utils";
 import { loadSample } from "@repo/shared/sim/console/load-sample";
+import { logOut } from "@repo/shared/sim/log-out";
 import {
   isTeam,
   organizationOf,
@@ -24,7 +25,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@repo/shared/ui/dropdown-menu";
-import { ChartColumn, ChevronsUpDown, RotateCcw } from "lucide-react";
+import { ChartColumn, ChevronsUpDown, LogOut, RotateCcw } from "lucide-react";
 import { useSelectedLayoutSegment } from "next/navigation";
 import { useState } from "react";
 
@@ -131,6 +132,12 @@ export const AccountMenu = localized(function AccountMenu({ phone }: Props) {
           <RotateCcw aria-hidden size={16} strokeWidth={1.5} />
           {t("Start the demo over")}
         </DropdownMenuItem>
+        {state?.account && (
+          <DropdownMenuItem onClick={() => logOut(to(ROUTES.logIn))}>
+            <LogOut aria-hidden size={16} strokeWidth={1.5} />
+            {t("Log out")}
+          </DropdownMenuItem>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

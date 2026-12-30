@@ -326,7 +326,7 @@ function Settings({ state, now }: Console & { now: number }) {
                     primary: !sso.required,
                     more: sso.required
                       ? t("Change whether single sign-on is required")
-                      : t("Require it, single sign-on"),
+                      : t("Require it for single sign-on"),
                   },
                 )}
                 {row(

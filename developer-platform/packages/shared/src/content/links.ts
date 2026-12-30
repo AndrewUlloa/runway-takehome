@@ -8,6 +8,7 @@ export const ROUTES = {
   models: "/guides/models",
   signUp: "/sign-up",
   logIn: "/log-in",
+  companyLogIn: "/log-in/company",
   resetPassword: "/reset-password",
   support: "/support",
   credits: "/console/billing",
@@ -30,6 +31,8 @@ export const ROUTES = {
   overview: "/console/overview",
   join: "/organization/join",
   left: "/organization/left",
+  status: "/console/status",
+  retiring: "/console/retiring",
   help: "/console/help",
 } as const;
 
@@ -52,6 +55,7 @@ export const SIDEBAR: readonly NavGroup[] = [
       { label: "Quickstart", path: "/guides/quickstart" },
       { label: "Create your account", path: "/guides/setup" },
       { label: "Using the API", path: "/guides/using-the-api" },
+      { label: "Authentication", path: "/guides/authentication" },
       { label: "Choose a model", path: "/guides/choose-a-model" },
       { label: "Build with AI tools", path: "/guides/ai-tools" },
       { label: "Install the plugin", path: "/guides/plugin" },
@@ -62,6 +66,7 @@ export const SIDEBAR: readonly NavGroup[] = [
     label: "Generate",
     items: [
       { label: "Models", path: "/guides/models" },
+      { label: "Model availability", path: "/guides/model-availability" },
       { label: "Video", path: "/guides/video" },
       { label: "Image", path: "/guides/image" },
       { label: "Audio", path: "/guides/audio" },

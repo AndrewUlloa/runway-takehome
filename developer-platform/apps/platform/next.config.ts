@@ -7,6 +7,7 @@ const PAGES = [
   "gift/:code",
   "sign-up",
   "log-in",
+  "log-in/company",
   "reset-password",
   "support",
   "console",
@@ -21,6 +22,8 @@ const PAGES = [
   "console/members",
   "console/overview",
   "organization/:page",
+  "console/status",
+  "console/retiring",
   "console/help",
 ];
 

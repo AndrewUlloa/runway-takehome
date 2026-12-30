@@ -121,6 +121,8 @@ export function SignOnDialog({
     if (busy) return;
     // The new codes are lost if they aren't saved, so this asks first.
     if (step === "newCodes" && !saved) go("leaveCodes");
+    // Escape twice must not lose them.
+    else if (step === "leaveCodes") go("newCodes");
     else onClose();
   };
 
@@ -713,6 +715,7 @@ export function SignOnDialog({
               empty={(query) => t("No projects match “{query}”.", { query })}
               heading={t("Projects")}
               id="join-projects"
+              name={t("Projects")}
               label={
                 projects
                   .filter(({ id }) => chosen.includes(id))
