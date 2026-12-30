@@ -292,6 +292,35 @@ a.nav-item {
   margin-inline-start: auto;
 }
 
+/* With a sidebar, the footer is the foot of that column. It stays in view while
+   the links above it scroll, and the page gets the whole height. */
+@media (width >= 1024px) {
+  .shell:has(> .sidebar + .site-footer) {
+    --foot: var(--gutter);
+    grid-template-rows: var(--header) minmax(0, 1fr) auto;
+  }
+
+  .sidebar:has(+ .site-footer) {
+    grid-area: 2 / 1;
+  }
+
+  .sidebar + .site-footer {
+    grid-area: 3 / 1;
+    flex-direction: column;
+    align-items: start;
+    padding-block: var(--space-8) var(--space-12);
+  }
+
+  .sidebar + .site-footer .footer-theme {
+    margin-inline-start: 13px;
+  }
+
+  .sidebar + .site-footer + .surface {
+    grid-area: 2 / 2 / 4;
+    margin-block-end: var(--gutter);
+  }
+}
+
 /* The phone menu follows the Fair Case design site: two bars that turn into a
    cross in the same place, and a panel that drops in under the header. */
 
@@ -502,19 +531,19 @@ a.nav-item {
   .site-footer {
     padding-inline: 3px;
   }
-
-  /* The phone menu has what the footer has, where a page has that menu. */
-  .shell:has(.menu-panel) {
-    --foot: var(--gutter);
-  }
-
-  .shell:has(.menu-panel) > .site-footer {
-    display: none;
-  }
 }
 
 /* Tablets keep only the tab they are on. The rest is in the menu. */
 @media (width < 1024px) {
+  /* The menu has what the footer has, where a page has that menu. */
+  .shell:has(> .menu-panel) {
+    --foot: var(--gutter);
+  }
+
+  .shell:has(> .menu-panel) > .site-footer {
+    display: none;
+  }
+
   .site-actions {
     display: none;
   }

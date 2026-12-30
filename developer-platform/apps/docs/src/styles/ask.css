@@ -1,7 +1,7 @@
 /* Ask AI. How it opens, moves and scrolls follows the assistant in Andrew's
    Tavi take-home. Its look comes from this design system. */
 
-/* The side panel pushes the page from 1200 px. The column spans the footer's
+/* The side panel pushes the page from 1200 px. The column spans the last
    row too, so the panel stays in place at the end of the page. */
 .shell:has(.ask-column) {
   grid-template-columns:
@@ -9,7 +9,7 @@
     auto;
 }
 
-.shell:has(.ask-column) > .site-footer {
+.shell[data-plain]:has(.ask-column) > .site-footer {
   grid-column: 1 / 3;
 }
 
@@ -87,7 +87,7 @@
     grid-template-columns: var(--panel-edge) minmax(0, 1fr);
   }
 
-  .shell:has(.ask-column) > .site-footer {
+  .shell[data-plain]:has(.ask-column) > .site-footer {
     grid-column: 1 / -1;
   }
 

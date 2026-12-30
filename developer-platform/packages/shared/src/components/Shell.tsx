@@ -64,7 +64,8 @@ export function Shell({
   const t = translator(lang);
   const sidebar = plain ? undefined : navigation;
   const hasMenu = Boolean(sidebar || menu);
-  /** In the footer, and in the phone menu, which takes the footer's place. */
+  /** In the footer, and in the menu, which takes the footer's place below
+   * 1024 px. */
   const startOver = (className: string, slot?: string) => (
     <button
       className={className}
@@ -74,6 +75,13 @@ export function Shell({
     >
       {t("Start the demo over")}
     </button>
+  );
+  /** Below the sidebar's links, or below the page where there is no sidebar. */
+  const footer = !console && (
+    <footer className="site-footer">
+      {startOver(cn(buttonVariants(), "font-normal"), "button")}
+      <span className="footer-theme">{themeSwitch}</span>
+    </footer>
   );
   return (
     <div
@@ -118,6 +126,7 @@ export function Shell({
           {sidebar}
         </nav>
       )}
+      {sidebar && footer}
 
       <div className="surface">
         <main id="main" tabIndex={-1}>
@@ -125,12 +134,7 @@ export function Shell({
         </main>
       </div>
 
-      {!console && (
-        <footer className="site-footer">
-          {startOver(cn(buttonVariants(), "font-normal"), "button")}
-          <span className="footer-theme">{themeSwitch}</span>
-        </footer>
-      )}
+      {!sidebar && footer}
       {panel}
       {hasMenu && (
         <div
@@ -144,7 +148,7 @@ export function Shell({
           <nav aria-label={navLabel} className="menu-list">
             <MenuLinks lang={lang} />
             {menu}
-            {!console && startOver("nav-item md:hidden")}
+            {!console && startOver("nav-item")}
           </nav>
           <div className="menu-foot">
             {themeSwitch}
