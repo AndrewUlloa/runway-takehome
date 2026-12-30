@@ -33,8 +33,11 @@ export const SHELL_MOVE_SCRIPT = `{
       from = sessionStorage.getItem("${STORAGE_KEY}");
     } catch {}
     const to = edge();
-    if (!from || to === undefined || Math.abs(from - to) < ${LEAST})
+    if (!from || to === undefined || Math.abs(from - to) < ${LEAST}) {
+      // Skipping rejects this, which would be an error in the console.
+      viewTransition.ready.catch(() => {});
       viewTransition.skipTransition();
+    }
   });
 
   // The playground's own links are too far away for the line to go there.
