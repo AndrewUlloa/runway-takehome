@@ -214,25 +214,28 @@ Built pages are reviewed separately from the designs. A pass here covers what th
 
 ### Current results
 
-Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version was 0d50d9f when the docs were checked. Later commits may not be live. The newest check is a2985ce (pull request 50).
+Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version was 0d50d9f when the docs were checked. Later commits may not be live. The newest check is f9f33ec (pull request 55).
 
 | Page | Flows | Commit | Phone | Tablet | Desktop | Open findings |
 | --- | --- | --- | --- | --- | --- | --- |
 | All 229 docs pages and the 404 page | DOC-1 and the other docs flows | 0d50d9f | Pass | Pass | Pass | BLD-G, BLD-H, BLD-I, notes only |
 | Sign-up | ACC-1 | 66239cd | Pass | Pass | Pass | |
-| API keys, creating a key | KEY-1, KEY-list | 66239cd | Pass | Pass | Pass | BLD-S, BLD-V |
+| API keys, creating a key | KEY-1, KEY-list | 66239cd | Pass | Pass | Pass | BLD-V |
 | Key details | KEY-4 | 31746d4 | Pass | Pass | Pass | |
 | Billing | BIL-1 | 66239cd | Pass | Pass | Pass | |
 | Playground | PLY-1, PLY-3 | 66239cd | Pass | Pass | Pass | BLD-F, note only |
-| Home, new project | ACC-Home, PRJ-1 | 31746d4, languages at a2985ce | Pass | Pass | Pass | BLD-S |
-| Usage | USE-1 | 31746d4, languages at a2985ce | Pass | Pass | Pass | BLD-S |
-| Requests | USE-3 | 31746d4, languages at a2985ce | Pass | Pass | Pass | BLD-S |
+| Home, new project | ACC-Home, PRJ-1 | 31746d4, languages at a2985ce | Pass | Pass | Pass | |
+| Usage | USE-1 | 31746d4, languages at a2985ce | Pass | Pass | Pass | |
+| Requests | USE-3 | 31746d4, languages at a2985ce | Pass | Pass | Pass | |
 | Log in, reset password | ACC-2 | 31746d4 | Pass | Pass | Pass | |
 | Support, help | ACC-9 | 66239cd | Pass | Pass | Pass | |
-| Project settings | PRJ-2, PRJ-3 | f1040dc, languages at a2985ce | Pass | Pass | Pass | BLD-S |
-| Model Routers | PRJ-4 | f1040dc, fixes at a2985ce | Fail | Fail | Fail | BLD-S, model picker only |
-| Security, audit log | ENT-2 | a2985ce | Fail | Fail | Fail | BLD-X, BLD-Y, BLD-Z |
+| Project settings | PRJ-2, PRJ-3 | f1040dc, languages at a2985ce | Pass | Pass | Pass | |
+| Model Routers | PRJ-4 | f1040dc, fixes at a2985ce and f9f33ec | Pass | Pass | Pass | |
+| Security, audit log | ENT-2 | a2985ce, fixes at f9f33ec | Pass | Pass | Pass | |
 | Billing by contract, all 15 examples | ENT-3, ENT-5 | a2985ce | Pass | Pass | Pass | |
+| Company login and recovery codes, all 9 examples | ENT-4 | e4ffcf5 | Pass | Pass | Pass | |
+| API status, all 6 examples and both incidents | INT-3 | e4ffcf5 | Pass | Pass | Pass | |
+| Retiring model, all 9 examples | INT-2 | f9f33ec | Pass | Pass | Pass | |
 
 | ID | Where | Finding |
 | --- | --- | --- |
@@ -248,14 +251,14 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | BLD-P | Log in, reset password | Fixed in 31746d4 for "Forgot your password?", now 24 px. Was: 22 px tall |
 | BLD-Q | Log in, reset password | Closed. The 5 px of sideways scroll with WCAG text spacing at 390 px came from a header link that the builder reports is gone. Not measured again |
 | BLD-R | Project settings | Fixed in f1040dc (pull request 46). Add, Rename, Remove for an environment with keys, Archive, Restore, New project and Delete router now show and announce the reason in the dialog. Was: blocking. If the connection dropped with a dialog open, the main button turned off without a reason |
-| BLD-S | Every menu and list in the console and playground | **Open for lists with a search field.** In a2985ce, the item someone is on has a 2 px outline in high contrast colors in the model picker, project list, menus and selects. Was: no mark, which failed WCAG 2.4.7. In normal colors, lists with a search field still mark that item only with a 1.2:1 fill, below the 3:1 of WCAG 1.4.11. Keep the ring on the field, and add a 2 px bar of at least 3:1 at the left of the item |
+| BLD-S | Every menu and list in the console and playground | Fixed in a2985ce and f9f33ec. In high contrast colors, the current item has a 2 px outline. In lists with a search field, it also has a 2 by 20 px bar in the main text color, in dark and light, and the ring stays on the field. Measured in the project list and the project picker. The model picker uses the same part as the project picker. Was: no mark in high contrast colors (WCAG 2.4.7), and only a 1.2:1 fill in normal colors (WCAG 1.4.11) |
 | BLD-T | Home, Usage, Requests, Project settings, Model Routers | Fixed in a2985ce. Home, Usage, Requests and Project settings are translated. The routers, Security and contract pages stay in English and are marked `lang="en"`, with their menus and dialogs. Was: English text marked as French (WCAG 3.1.1) |
 | BLD-U | Model Routers list | Fixed in a2985ce. Cancelling a second delete returns to that row's menu button. Was: focus went to the old "was deleted" message |
 | BLD-V | API keys list | **Open.** While offline, Disable key says that the key is disabled. It should turn off with the reason, as the other dialogs do |
 | BLD-W | Model Routers, phone | Fixed in a2985ce. The crosses now have a 44 px tap area on touch |
-| BLD-X | Security, "New people join as" | **Open, blocking.** The project picker is named only with what is chosen, such as "Storyboard app, Catalog tests". Its visible label "Projects" is not in the name (WCAG 2.5.3). Name it "Projects, Storyboard app, Catalog tests" |
-| BLD-Y | Security, replacing codes | **Open.** On "Close without saving the codes?", Escape closes everything and drops the new codes. Pressing Escape twice loses them. Escape should do the same as Go back. The old codes still work, so nobody is locked out |
-| BLD-Z | Security | Note. Dialog names read "Step 1 of 3 . Connect your login provider", with a stray period. "Require it, single sign-on" would read better as "Require it for single sign-on" |
+| BLD-X | Security, "New people join as" | Fixed in f9f33ec. The picker is named "Projects, " and then what is chosen. Was: blocking. The visible label "Projects" was not in its name (WCAG 2.5.3) |
+| BLD-Y | Security, replacing codes | Fixed in f9f33ec. Escape goes back to the codes, however often it is pressed. Was: pressing Escape twice dropped the new codes |
+| BLD-Z | Security | Fixed in f9f33ec. The stray period in dialog names is gone, and the button is "Require it for single sign-on" |
 
 What was checked:
 
@@ -263,9 +266,8 @@ What was checked:
 - **Console, 66239cd and 31746d4:** the automated rules on 32 states and on project settings. Tab and Shift+Tab in both directions at up to four sizes. Creating, renaming, disabling, archiving, restoring, saving, filters, dates, search, errors and focus return by keyboard. Zoom to 400% and all five languages.
 - **Model Routers and dialogs, f1040dc:** the automated rules on the list, a new router, a saved router, a missing router and open dialogs. Creating, choosing models, errors, testing, saving, undoing, deleting and dropped connections by keyboard. Tab in both directions at 1440, 720, 390 and 320 px, with no hidden stop. Five languages at 320 px, and WCAG text spacing at 390 px.
 - **Security and the contract page, a2985ce:** the automated rules on Security, the audit log, all 15 contract examples and the open dialogs, in dark, and on six page views in light. Connecting a provider, requiring it, replacing codes, key rules, the hard cap, paying, disputing, ending, changing the contact and the log filters by keyboard. Saving with a dropped connection was checked in the hard cap and "stop requiring" dialogs only. Tab in both directions on four views at 1440, 720, 390 and 320 px, with no hidden stop. Five languages at 320 px, and WCAG text spacing at 390 px.
-- **High contrast colors:** Usage, the playground, Model Routers and the contract page, by eye. Lists and menus were measured at a2985ce.
-
-What is left of BLD-S affects the project list on every console page, the model picker and the project picker. Pages that passed before it was found keep their result.
+- **Company login and API status, e4ffcf5, and the retiring model page, f9f33ec:** the automated rules on every example in dark, and on eight views in light. Every step by keyboard, with errors, busy states, focus after each step and what is announced. A dropped connection in the cancel dialog only. Tab in both directions at 1440, 720, 390 and 320 px, with no hidden stop. Five languages at 320 px, where these pages stay in English and are marked `lang="en"`. WCAG text spacing at 390 px.
+- **High contrast colors:** Usage, the playground, Model Routers, the contract page, company login, API status and the retiring model page, by eye. Lists and menus were measured at a2985ce.
 
 Not checked: VoiceOver, NVDA or any other screen reader, Safari, Firefox and real phones. What a screen reader would hear is read from the browser's accessibility tree. The rows at 66239cd were not tested again at 31746d4.
 
@@ -361,15 +363,15 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | INT-1, INT-2, INT-3 | `INT-1-*` to `INT-3-*`, connections screens, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | ENT-1 to ENT-5 | `ENT-1-*` to `ENT-5-*`, enterprise screens, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | ACC-3, ACC-5, ACC-6, ACC-8 | `ACC-3-*`, `ACC-5-*`, `ACC-6-*`, `ACC-8-*`, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
-| ACC-4 | `ACC-4-*` and `R3-ACC-4-*`, files dated 30 December 2026 01:37 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
-| ACC-7 | `ACC-7-*` and `R3-ACC-7-*`, files dated 30 December 2026 01:37 UTC | In review | In review | Fail | ACC-7-A on desktop, ACC-7-B at every size |
+| ACC-4 | `ACC-4-*` and `R3-ACC-4-*`, files dated 30 December 2026 01:46 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| ACC-7 | `ACC-7-*` and `R3-ACC-7-*`, now called Email settings, files dated 30 December 2026 01:46 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | POL-2, POL-3 | `POL-2-*`, `POL-3-*`, `R3-POL-3-*`, `R4-POL-3-*`, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | Members | `R3-Members-*`, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | PLY-1 | `start`, `preset-open`, `sign-up`, `check-email`, `first-result`, files dated 30 December 2026 00:45 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | PLY-2 | `terms-*`, files dated 30 December 2026 00:45 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | PLY-3 | `ready`, `running`, `run-*`, `playing`, `original-shown`, `field-errors`, `outage`, files dated 30 December 2026 00:45 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | PLY-4 | `create-key`, `save-key*`, `copied`, `copy-failed`, `close-without-copying`, `menu-languages`, files dated 30 December 2026 00:45 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
-| PLY-10, and the page for a shared comparison (PLY-7) | `compare-*`, `shared-comparison-*`, files dated 30 December 2026 01:30 to 01:33 UTC, notes at commit 07c7321 | In review | In review | In review | PLY-10-A to PLY-10-C |
+| PLY-10, and the page for a shared comparison (PLY-7) | `compare-*`, `shared-comparison-*`, files dated 30 December 2026 01:30 to 01:47 UTC, notes at commit 19f722b | Pass | Pass | Pass | Design only. The share dialog is not reviewed. Keyboard, screen reader and zoom not checked |
 | All emails | 134 emails, 5 languages, built from commit c0fbb88. Phone is 390 px, desktop is 640 px, tablet does not apply | Pass | Not applicable | Pass | EM-A to EM-G are fixed. Email clients and screen readers not checked |
 
 Design tokens passed on 29 December 2026, after the requested changes were rechecked. See "Design system tokens".
@@ -449,12 +451,12 @@ Later releases, 30 December. For the console flows exported at 01:00 UTC, I view
 | KEY-6-A | KEY-6 | Fixed. The notes cover saving, a failed save and 30 seconds with no answer |
 | BIL-3-A | BIL-3 | Fixed. Focus goes to Pay with and the message is read as an alert, as BIL-3-10 shows |
 | LIM-3-A | LIM-3 | Fixed. Withdraw request asks first in LIM-3-10, and LIM-3-11 shows the result |
-| ACC-7-A | Account menu, desktop | **Open, blocking.** The chosen theme is marked only by a slightly heavier word and a fill of about 1.1:1 against its group, in both themes. The state needs 3:1 (WCAG 1.4.11). Use the ring that the phone and tablet theme control already has, or a check mark |
-| ACC-7-B | Notifications, all sizes | **Open.** The notes must add: names for the two Change buttons, such as "Change email" and "Change slow requests". Where focus goes after Turn on. What is announced after Send a test, Send again and Send a new code. What happens in the two dialogs when saving fails or gets no answer in 30 seconds. A 44 px tap area for each switch on touch |
+| ACC-7-A | Account menu, desktop | Fixed. The chosen theme has an outline of about 3:1 or more against its group, in both themes |
+| ACC-7-B | Notifications, all sizes | Fixed. The notes now cover the names, focus, announcements, failed saves, the 30-second rule and the 44 px tap areas |
 
 Notes on BIL-2 that do not block: when the screen is short, the fixed footer with the autobilling terms should scroll with the form, because it takes about 40% of the sheet at 320 by 568. Show the same terms in the tablet dialog, where they are missing.
 
-Notes on ACC-4 that do not block: while offline, "Agree and continue" should point to the offline message as its reason. After the date, the two buttons that are off on Home should point to the red notice. For ACC-4 and ACC-7 I viewed light phone, dark tablet and light desktop images, plus both 320 px images, not every image in both themes.
+Both notes on ACC-4 are in: buttons that are off point to the offline message or the red notice. One small thing is left. Some images still say "Tick the box to continue" and others "Check the box to continue". Use one. For ACC-4 and ACC-7 I viewed light phone, dark tablet and light desktop images, plus both 320 px images, not every image in both themes.
 
 #### Playground findings (PLY-1 to PLY-4)
 
@@ -493,9 +495,9 @@ I viewed every Compare screen at phone size in light and tablet size in dark, th
 
 | ID | Size | Status |
 | --- | --- | --- |
-| PLY-10-A | All | **Open.** The notes must give repeated buttons a name with the model: "Keep this one, Kling 4.0", "Sound, Kling 4.0" and "Remove Kling 4.0". Each result needs the model in its text description too, because two shared results can both be "AI-generated video" |
-| PLY-10-B | All | **Open.** The notes must say what happens after Keep, removing a model and Try again: where focus goes and what is announced. Say what "Kept" does when pressed, and announce that the code now uses the kept model. With several runs at once, announce each model by name when it finishes or fails, not every 25% |
-| PLY-10-C | Phone | **Open.** Draw finished results at 320 px in French or Portuguese, and one Japanese or Korean draft. The sound and Keep buttons share a row with the model name, so longer words may not fit |
+| PLY-10-A | All | Fixed. The notes name each repeated button and each result with its model |
+| PLY-10-B | All | Fixed. The notes have a table of where focus goes and what is announced |
+| PLY-10-C | Phone | Fixed. Finished results are drawn in French at 320 px, and choosing models in Japanese at 390 px. Longer words fit |
 
 Contrast passes in the images sampled: small text is 6.26:1 or higher, and the sound icon is 13.83:1 or higher.
 
