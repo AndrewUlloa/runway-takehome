@@ -22,7 +22,7 @@ ID da tarefa: Consulte a cada cinco segundos
 output: Links que duram de 24 a 48 horas
 ```
 
-Três coisas acompanham toda requisição HTTP. Os SDKs as adicionam por você. A página [Autenticação](/guides/authentication) explica a chave.
+Três coisas vão em toda requisição HTTP. Os SDKs as adicionam para você. [Autenticação](/guides/authentication) explica a chave.
 
 | | |
 | --- | --- |

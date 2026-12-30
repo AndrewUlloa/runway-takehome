@@ -2555,6 +2555,798 @@
       "ko": "보낸 모든 선물과 수령 여부입니다.",
       "fr": "Tous les cadeaux que vous avez envoyés, et s’ils ont été récupérés.",
       "pt-br": "Todos os presentes que você enviou e se foram resgatados."
+    },
+    "Configure a router": {
+      "ja": "ルーターを設定する",
+      "ko": "라우터 설정하기",
+      "fr": "Configurer un routeur",
+      "pt-br": "Configure um router"
+    },
+    "Generate with a router": {
+      "ja": "ルーターで生成する",
+      "ko": "라우터로 생성하기",
+      "fr": "Générer avec un routeur",
+      "pt-br": "Gere com um router"
+    },
+    "Publish a workflow": {
+      "ja": "ワークフローを公開する",
+      "ko": "워크플로 게시하기",
+      "fr": "Publier un workflow",
+      "pt-br": "Publique um workflow"
+    },
+    "Run a workflow": {
+      "ja": "ワークフローを実行する",
+      "ko": "워크플로 실행하기",
+      "fr": "Lancer un workflow",
+      "pt-br": "Rode um workflow"
+    },
+    "Reference media": {
+      "ja": "参照メディア",
+      "ko": "참조 미디어",
+      "fr": "Médias de référence",
+      "pt-br": "Mídia de referência"
+    },
+    "Characters quickstart": {
+      "ja": "Charactersクイックスタート",
+      "ko": "Characters 빠른 시작",
+      "fr": "Guide de démarrage Characters",
+      "pt-br": "Guia rápido do Characters"
+    },
+    "Core concepts": {
+      "ja": "基本の考え方",
+      "ko": "핵심 개념",
+      "fr": "Notions de base",
+      "pt-br": "Conceitos básicos"
+    },
+    "Custom avatars": {
+      "ja": "カスタムアバター",
+      "ko": "맞춤 아바타",
+      "fr": "Avatars personnalisés",
+      "pt-br": "Avatares personalizados"
+    },
+    "Knowledge base": {
+      "ja": "ナレッジベース",
+      "ko": "지식 베이스",
+      "fr": "Base de connaissances",
+      "pt-br": "Base de conhecimento"
+    },
+    "Build an integration": {
+      "ja": "アプリに組み込む",
+      "ko": "앱에 통합하기",
+      "fr": "Créer une intégration",
+      "pt-br": "Crie uma integração"
+    },
+    "Embedded widget": {
+      "ja": "埋め込みウィジェット",
+      "ko": "삽입 위젯",
+      "fr": "Widget intégré",
+      "pt-br": "Widget incorporado"
+    },
+    "Tool calling": {
+      "ja": "ツールの呼び出し",
+      "ko": "도구 호출",
+      "fr": "Appel d’outils",
+      "pt-br": "Chamada de ferramentas"
+    },
+    "Client tools": {
+      "ja": "クライアントツール",
+      "ko": "클라이언트 도구",
+      "fr": "Outils client",
+      "pt-br": "Ferramentas de cliente"
+    },
+    "Server tools": {
+      "ja": "サーバーツール",
+      "ko": "서버 도구",
+      "fr": "Outils serveur",
+      "pt-br": "Ferramentas de servidor"
+    },
+    "Tool best practices": {
+      "ja": "ツールの上手な書き方",
+      "ko": "도구 모범 사례",
+      "fr": "Bonnes pratiques pour les outils",
+      "pt-br": "Boas práticas para ferramentas"
+    },
+    "Tool reference": {
+      "ja": "ツールのリファレンス",
+      "ko": "도구 레퍼런스",
+      "fr": "Référence des outils",
+      "pt-br": "Referência de ferramentas"
+    },
+    "Camera and screen": {
+      "ja": "カメラと画面",
+      "ko": "카메라와 화면",
+      "fr": "Caméra et écran",
+      "pt-br": "Câmera e tela"
+    },
+    "Video meeting": {
+      "ja": "ビデオ会議",
+      "ko": "화상 회의",
+      "fr": "Réunion vidéo",
+      "pt-br": "Reunião por vídeo"
+    },
+    "LiveKit Agents": {
+      "ja": "LiveKit Agents",
+      "ko": "LiveKit Agents",
+      "fr": "LiveKit Agents",
+      "pt-br": "LiveKit Agents"
+    },
+    "ElevenLabs Agents": {
+      "ja": "ElevenLabs Agents",
+      "ko": "ElevenLabs Agents",
+      "fr": "ElevenLabs Agents",
+      "pt-br": "ElevenLabs Agents"
+    },
+    "Fix Characters problems": {
+      "ja": "Charactersの問題を解決する",
+      "ko": "Characters 문제 해결하기",
+      "fr": "Résoudre les problèmes de Characters",
+      "pt-br": "Resolva problemas do Characters"
+    },
+    "A run with one failed node": {
+      "ja": "1つのノードが失敗した実行",
+      "ko": "노드 하나가 실패한 실행",
+      "fr": "Une exécution avec un nœud en échec",
+      "pt-br": "Uma execução com um nó que falhou"
+    },
+    "A tool call": {
+      "ja": "ツールの呼び出し",
+      "ko": "도구 호출",
+      "fr": "Un appel d’outil",
+      "pt-br": "Uma chamada de ferramenta"
+    },
+    "A tool call in a transcript": {
+      "ja": "文字起こしの中のツールの呼び出し",
+      "ko": "대화 기록의 도구 호출",
+      "fr": "Un appel d’outil dans une transcription",
+      "pt-br": "Uma chamada de ferramenta em uma transcrição"
+    },
+    "Ad localization": {
+      "ja": "Ad Localization",
+      "ko": "Ad Localization",
+      "fr": "Ad Localization",
+      "pt-br": "Ad Localization"
+    },
+    "Add a character to a Next.js app": {
+      "ja": "Next.jsアプリにキャラクターを追加する",
+      "ko": "Next.js 앱에 캐릭터 추가하기",
+      "fr": "Ajouter un personnage à une application Next.js",
+      "pt-br": "Adicione um personagem a um app Next.js"
+    },
+    "Add a character without React": {
+      "ja": "Reactを使わずにキャラクターを追加する",
+      "ko": "React 없이 캐릭터 추가하기",
+      "fr": "Ajouter un personnage sans React",
+      "pt-br": "Adicione um personagem sem React"
+    },
+    "Add the widget to a site": {
+      "ja": "サイトにウィジェットを追加する",
+      "ko": "사이트에 위젯 추가하기",
+      "fr": "Ajouter le widget à un site",
+      "pt-br": "Adicione o widget a um site"
+    },
+    "An input node in a workflow graph": {
+      "ja": "ワークフローの図にある入力ノード",
+      "ko": "워크플로 그래프의 입력 노드",
+      "fr": "Un nœud d’entrée dans le graphe d’un workflow",
+      "pt-br": "Um nó de entrada no grafo de um workflow"
+    },
+    "Animate an image in 4K with HappyWan Prime": {
+      "ja": "HappyWan Primeで画像を4K動画にする",
+      "ko": "HappyWan Prime으로 이미지를 4K 동영상으로 만들기",
+      "fr": "Animer une image en 4K avec HappyWan Prime",
+      "pt-br": "Anime uma imagem em 4K com o HappyWan Prime"
+    },
+    "Answer a character's server tools": {
+      "ja": "キャラクターのサーバーツールに答える",
+      "ko": "캐릭터의 서버 도구에 응답하기",
+      "fr": "Répondre aux outils serveur d’un personnage",
+      "pt-br": "Responda às ferramentas de servidor de um personagem"
+    },
+    "Cancel a realtime session": {
+      "ja": "リアルタイムセッションを取り消す",
+      "ko": "실시간 세션 취소하기",
+      "fr": "Annuler une session en temps réel",
+      "pt-br": "Cancele uma sessão em tempo real"
+    },
+    "Change a tool's time limit": {
+      "ja": "ツールの制限時間を変更する",
+      "ko": "도구의 시간 제한 바꾸기",
+      "fr": "Modifier le délai d’un outil",
+      "pt-br": "Mude o limite de tempo de uma ferramenta"
+    },
+    "Change the personality for one session": {
+      "ja": "1つのセッションだけ性格を変える",
+      "ko": "세션 하나의 성격 바꾸기",
+      "fr": "Changer la personnalité pour une session",
+      "pt-br": "Mude a personalidade em uma só sessão"
+    },
+    "Check a routed request without running it": {
+      "ja": "実行せずにルーターのリクエストを確認する",
+      "ko": "실행하지 않고 라우터 요청 확인하기",
+      "fr": "Vérifier une requête de routeur sans l’exécuter",
+      "pt-br": "Confira uma requisição com router sem executá-la"
+    },
+    "Check if a voice is ready": {
+      "ja": "声の準備ができたか確認する",
+      "ko": "목소리가 준비되었는지 확인하기",
+      "fr": "Vérifier si une voix est prête",
+      "pt-br": "Veja se uma voz está pronta"
+    },
+    "Check the promptImage type": {
+      "ja": "promptImageの型を確認する",
+      "ko": "promptImage 유형 확인하기",
+      "fr": "Vérifier le type de promptImage",
+      "pt-br": "Confira o tipo de promptImage"
+    },
+    "Choose what the call shows": {
+      "ja": "通話に表示するものを選ぶ",
+      "ko": "통화에 표시할 것 고르기",
+      "fr": "Choisir ce que l’appel affiche",
+      "pt-br": "Escolha o que a chamada mostra"
+    },
+    "Clone a voice from a recording": {
+      "ja": "録音から声をコピーする",
+      "ko": "녹음에서 목소리 복제하기",
+      "fr": "Cloner une voix à partir d’un enregistrement",
+      "pt-br": "Clone uma voz a partir de uma gravação"
+    },
+    "Create a Model Router": {
+      "ja": "Model Routerを作成する",
+      "ko": "Model Router 만들기",
+      "fr": "Créer un Model Router",
+      "pt-br": "Crie um Model Router"
+    },
+    "Create a character with your own voice": {
+      "ja": "自分の声でキャラクターを作成する",
+      "ko": "내 목소리로 캐릭터 만들기",
+      "fr": "Créer un personnage avec votre propre voix",
+      "pt-br": "Crie um personagem com sua própria voz"
+    },
+    "Create a knowledge document": {
+      "ja": "ナレッジドキュメントを作成する",
+      "ko": "지식 문서 만들기",
+      "fr": "Créer un document de connaissances",
+      "pt-br": "Crie um documento de conhecimento"
+    },
+    "Create a realtime session": {
+      "ja": "リアルタイムセッションを作成する",
+      "ko": "실시간 세션 만들기",
+      "fr": "Créer une session en temps réel",
+      "pt-br": "Crie uma sessão em tempo real"
+    },
+    "Create a support character": {
+      "ja": "サポート担当のキャラクターを作成する",
+      "ko": "고객 지원 캐릭터 만들기",
+      "fr": "Créer un personnage pour l’assistance",
+      "pt-br": "Crie um personagem de suporte"
+    },
+    "Create a voice": {
+      "ja": "声を作成する",
+      "ko": "목소리 만들기",
+      "fr": "Créer une voix",
+      "pt-br": "Crie uma voz"
+    },
+    "Create an avatar": {
+      "ja": "アバターを作成する",
+      "ko": "아바타 만들기",
+      "fr": "Créer un avatar",
+      "pt-br": "Crie um avatar"
+    },
+    "Delete a Model Router": {
+      "ja": "Model Routerを削除する",
+      "ko": "Model Router 삭제하기",
+      "fr": "Supprimer un Model Router",
+      "pt-br": "Exclua um Model Router"
+    },
+    "Delete a conversation": {
+      "ja": "会話を削除する",
+      "ko": "대화 삭제하기",
+      "fr": "Supprimer une conversation",
+      "pt-br": "Exclua uma conversa"
+    },
+    "Delete a knowledge document": {
+      "ja": "ナレッジドキュメントを削除する",
+      "ko": "지식 문서 삭제하기",
+      "fr": "Supprimer un document de connaissances",
+      "pt-br": "Exclua um documento de conhecimento"
+    },
+    "Delete a voice": {
+      "ja": "声を削除する",
+      "ko": "목소리 삭제하기",
+      "fr": "Supprimer une voix",
+      "pt-br": "Exclua uma voz"
+    },
+    "Delete an avatar": {
+      "ja": "アバターを削除する",
+      "ko": "아바타 삭제하기",
+      "fr": "Supprimer un avatar",
+      "pt-br": "Exclua um avatar"
+    },
+    "Design a voice from a description": {
+      "ja": "説明から声を作る",
+      "ko": "설명으로 목소리 디자인하기",
+      "fr": "Concevoir une voix à partir d’une description",
+      "pt-br": "Crie uma voz a partir de uma descrição"
+    },
+    "Edit a video in 4K HDR with HappyWan Prime": {
+      "ja": "HappyWan Primeで動画を4K HDRで編集する",
+      "ko": "HappyWan Prime으로 동영상을 4K HDR로 편집하기",
+      "fr": "Modifier une vidéo en 4K HDR avec HappyWan Prime",
+      "pt-br": "Edite um vídeo em 4K HDR com o HappyWan Prime"
+    },
+    "Finish a Kling 4.5 draft": {
+      "ja": "Kling 4.5のドラフトを仕上げる",
+      "ko": "Kling 4.5 초안 완성하기",
+      "fr": "Finaliser un brouillon Kling 4.5",
+      "pt-br": "Finalize um rascunho do Kling 4.5"
+    },
+    "Generate an avatar video": {
+      "ja": "アバターの動画を生成する",
+      "ko": "아바타 동영상 생성하기",
+      "fr": "Générer une vidéo d’avatar",
+      "pt-br": "Gere um vídeo de avatar"
+    },
+    "Get a Model Router": {
+      "ja": "Model Routerを取得する",
+      "ko": "Model Router 가져오기",
+      "fr": "Récupérer un Model Router",
+      "pt-br": "Obtenha um Model Router"
+    },
+    "Get a conversation": {
+      "ja": "会話を取得する",
+      "ko": "대화 가져오기",
+      "fr": "Récupérer une conversation",
+      "pt-br": "Obtenha uma conversa"
+    },
+    "Get a knowledge document": {
+      "ja": "ナレッジドキュメントを取得する",
+      "ko": "지식 문서 가져오기",
+      "fr": "Récupérer un document de connaissances",
+      "pt-br": "Obtenha um documento de conhecimento"
+    },
+    "Get a realtime session": {
+      "ja": "リアルタイムセッションを取得する",
+      "ko": "실시간 세션 가져오기",
+      "fr": "Récupérer une session en temps réel",
+      "pt-br": "Obtenha uma sessão em tempo real"
+    },
+    "Get a voice": {
+      "ja": "声を取得する",
+      "ko": "목소리 가져오기",
+      "fr": "Récupérer une voix",
+      "pt-br": "Obtenha uma voz"
+    },
+    "Get a workflow": {
+      "ja": "ワークフローを取得する",
+      "ko": "워크플로 가져오기",
+      "fr": "Récupérer un workflow",
+      "pt-br": "Obtenha um workflow"
+    },
+    "Get a workflow invocation": {
+      "ja": "ワークフローの実行を取得する",
+      "ko": "워크플로 실행 가져오기",
+      "fr": "Récupérer une exécution de workflow",
+      "pt-br": "Obtenha uma execução de workflow"
+    },
+    "Get an audit log entry": {
+      "ja": "監査ログの項目を取得する",
+      "ko": "감사 로그 항목 가져오기",
+      "fr": "Récupérer une entrée du journal d’audit",
+      "pt-br": "Obtenha uma entrada do log de auditoria"
+    },
+    "Get an avatar": {
+      "ja": "アバターを取得する",
+      "ko": "아바타 가져오기",
+      "fr": "Récupérer un avatar",
+      "pt-br": "Obtenha um avatar"
+    },
+    "Get avatar usage": {
+      "ja": "アバターの使用状況を取得する",
+      "ko": "아바타 사용량 가져오기",
+      "fr": "Récupérer l’utilisation des avatars",
+      "pt-br": "Obtenha o uso de avatares"
+    },
+    "Give a character a server tool": {
+      "ja": "キャラクターにサーバーツールを渡す",
+      "ko": "캐릭터에게 서버 도구 주기",
+      "fr": "Donner un outil serveur à un personnage",
+      "pt-br": "Dê uma ferramenta de servidor a um personagem"
+    },
+    "Give a character your own voice": {
+      "ja": "キャラクターに自分の声を付ける",
+      "ko": "캐릭터에게 내 목소리 주기",
+      "fr": "Donner votre propre voix à un personnage",
+      "pt-br": "Dê sua própria voz a um personagem"
+    },
+    "Install the Characters packages: ElevenLabs": {
+      "ja": "Charactersのパッケージをインストールする：ElevenLabs",
+      "ko": "Characters 패키지 설치하기: ElevenLabs",
+      "fr": "Installer les paquets Characters : ElevenLabs",
+      "pt-br": "Instale os pacotes do Characters: ElevenLabs"
+    },
+    "Install the Characters packages: LiveKit, Node.js": {
+      "ja": "Charactersのパッケージをインストールする：LiveKit、Node.js",
+      "ko": "Characters 패키지 설치하기: LiveKit, Node.js",
+      "fr": "Installer les paquets Characters : LiveKit, Node.js",
+      "pt-br": "Instale os pacotes do Characters: LiveKit, Node.js"
+    },
+    "Install the Characters packages: LiveKit, Python": {
+      "ja": "Charactersのパッケージをインストールする：LiveKit、Python",
+      "ko": "Characters 패키지 설치하기: LiveKit, Python",
+      "fr": "Installer les paquets Characters : LiveKit, Python",
+      "pt-br": "Instale os pacotes do Characters: LiveKit, Python"
+    },
+    "Install the Characters packages: React": {
+      "ja": "Charactersのパッケージをインストールする：React",
+      "ko": "Characters 패키지 설치하기: React",
+      "fr": "Installer les paquets Characters : React",
+      "pt-br": "Instale os pacotes do Characters: React"
+    },
+    "Install the Characters packages: Without React": {
+      "ja": "Charactersのパッケージをインストールする：Reactなし",
+      "ko": "Characters 패키지 설치하기: React 없이",
+      "fr": "Installer les paquets Characters : sans React",
+      "pt-br": "Instale os pacotes do Characters: sem React"
+    },
+    "Let a character act on the page": {
+      "ja": "キャラクターがページを操作できるようにする",
+      "ko": "캐릭터가 페이지에서 동작하게 하기",
+      "fr": "Laisser un personnage agir sur la page",
+      "pt-br": "Deixe um personagem agir na página"
+    },
+    "Link documents to a character": {
+      "ja": "ドキュメントをキャラクターに関連付ける",
+      "ko": "문서를 캐릭터에 연결하기",
+      "fr": "Associer des documents à un personnage",
+      "pt-br": "Vincule documentos a um personagem"
+    },
+    "List Model Routers": {
+      "ja": "Model Routerの一覧を取得する",
+      "ko": "Model Router 목록 보기",
+      "fr": "Lister les Model Routers",
+      "pt-br": "Liste os Model Routers"
+    },
+    "List a character's conversations": {
+      "ja": "キャラクターの会話の一覧を取得する",
+      "ko": "캐릭터의 대화 목록 보기",
+      "fr": "Lister les conversations d’un personnage",
+      "pt-br": "Liste as conversas de um personagem"
+    },
+    "List available models": {
+      "ja": "使えるモデルの一覧を取得する",
+      "ko": "사용할 수 있는 모델 목록 보기",
+      "fr": "Lister les modèles disponibles",
+      "pt-br": "Liste os modelos disponíveis"
+    },
+    "List avatars": {
+      "ja": "アバターの一覧を取得する",
+      "ko": "아바타 목록 보기",
+      "fr": "Lister les avatars",
+      "pt-br": "Liste os avatares"
+    },
+    "List conversations": {
+      "ja": "会話の一覧を取得する",
+      "ko": "대화 목록 보기",
+      "fr": "Lister les conversations",
+      "pt-br": "Liste as conversas"
+    },
+    "List knowledge documents": {
+      "ja": "ナレッジドキュメントの一覧を取得する",
+      "ko": "지식 문서 목록 보기",
+      "fr": "Lister les documents de connaissances",
+      "pt-br": "Liste os documentos de conhecimento"
+    },
+    "List linked workspace audit logs": {
+      "ja": "連携したワークスペースの監査ログの一覧を取得する",
+      "ko": "연결된 워크스페이스의 감사 로그 목록 보기",
+      "fr": "Lister les journaux d’audit de l’espace de travail associé",
+      "pt-br": "Liste os logs de auditoria do workspace vinculado"
+    },
+    "List linked workspace members": {
+      "ja": "連携したワークスペースのメンバーの一覧を取得する",
+      "ko": "연결된 워크스페이스의 멤버 목록 보기",
+      "fr": "Lister les membres de l’espace de travail associé",
+      "pt-br": "Liste os membros do workspace vinculado"
+    },
+    "List linked workspace usage": {
+      "ja": "連携したワークスペースの使用状況の一覧を取得する",
+      "ko": "연결된 워크스페이스의 사용량 목록 보기",
+      "fr": "Lister l’utilisation de l’espace de travail associé",
+      "pt-br": "Liste o uso do workspace vinculado"
+    },
+    "List published workflows": {
+      "ja": "公開したワークフローの一覧を取得する",
+      "ko": "게시한 워크플로 목록 보기",
+      "fr": "Lister les workflows publiés",
+      "pt-br": "Liste os workflows publicados"
+    },
+    "List requests made through a Model Router": {
+      "ja": "Model Routerを使ったリクエストの一覧を取得する",
+      "ko": "Model Router로 보낸 요청 목록 보기",
+      "fr": "Lister les requêtes passées par un Model Router",
+      "pt-br": "Liste as requisições feitas por um Model Router"
+    },
+    "List voices": {
+      "ja": "声の一覧を取得する",
+      "ko": "목소리 목록 보기",
+      "fr": "Lister les voix",
+      "pt-br": "Liste as vozes"
+    },
+    "List your voices": {
+      "ja": "自分の声の一覧を取得する",
+      "ko": "내 목소리 목록 보기",
+      "fr": "Lister vos voix",
+      "pt-br": "Liste suas vozes"
+    },
+    "Make a 4K video with Seedance 2.5": {
+      "ja": "Seedance 2.5で4K動画を作る",
+      "ko": "Seedance 2.5로 4K 동영상 만들기",
+      "fr": "Créer une vidéo en 4K avec Seedance 2.5",
+      "pt-br": "Crie um vídeo em 4K com o Seedance 2.5"
+    },
+    "Make a cheaper draft with Kling 4.5": {
+      "ja": "Kling 4.5で安くドラフトを作る",
+      "ko": "Kling 4.5로 더 저렴한 초안 만들기",
+      "fr": "Créer un brouillon moins cher avec Kling 4.5",
+      "pt-br": "Crie um rascunho mais barato com o Kling 4.5"
+    },
+    "Make one marketing image at medium quality": {
+      "ja": "マーケティング画像を中品質で1枚作る",
+      "ko": "마케팅 이미지 한 장을 중간 품질로 만들기",
+      "fr": "Créer une image marketing en qualité moyenne",
+      "pt-br": "Crie uma imagem de marketing em qualidade média"
+    },
+    "Make speech with your own voice": {
+      "ja": "自分の声で読み上げを作る",
+      "ko": "내 목소리로 음성 만들기",
+      "fr": "Créer de la parole avec votre propre voix",
+      "pt-br": "Crie fala com sua própria voz"
+    },
+    "Marketing stock image": {
+      "ja": "Marketing Stock Image",
+      "ko": "Marketing Stock Image",
+      "fr": "Marketing Stock Image",
+      "pt-br": "Marketing Stock Image"
+    },
+    "Multi-shot video": {
+      "ja": "Multi-Shot Video",
+      "ko": "Multi-Shot Video",
+      "fr": "Multi-Shot Video",
+      "pt-br": "Multi-Shot Video"
+    },
+    "Plan each shot of a multi-shot video": {
+      "ja": "複数ショットの動画の各ショットを決める",
+      "ko": "여러 장면 동영상의 각 장면 계획하기",
+      "fr": "Prévoir chaque plan d’une vidéo à plusieurs plans",
+      "pt-br": "Planeje cada tomada de um vídeo com várias tomadas"
+    },
+    "Preview a voice": {
+      "ja": "声を試聴する",
+      "ko": "목소리 미리 듣기",
+      "fr": "Écouter un aperçu d’une voix",
+      "pt-br": "Ouça uma prévia de uma voz"
+    },
+    "Product ad": {
+      "ja": "Product Ad",
+      "ko": "Product Ad",
+      "fr": "Product Ad",
+      "pt-br": "Product Ad"
+    },
+    "Product campaign image": {
+      "ja": "Product Campaign Image",
+      "ko": "Product Campaign Image",
+      "fr": "Product Campaign Image",
+      "pt-br": "Product Campaign Image"
+    },
+    "Product swap": {
+      "ja": "Product Swap",
+      "ko": "Product Swap",
+      "fr": "Product Swap",
+      "pt-br": "Product Swap"
+    },
+    "Read the transcript and recording": {
+      "ja": "文字起こしと録画を読み取る",
+      "ko": "대화 기록과 녹화 가져오기",
+      "fr": "Lire la transcription et l’enregistrement",
+      "pt-br": "Leia a transcrição e a gravação"
+    },
+    "Replace a document's text": {
+      "ja": "ドキュメントの本文を置き換える",
+      "ko": "문서 내용 바꾸기",
+      "fr": "Remplacer le texte d’un document",
+      "pt-br": "Substitua o texto de um documento"
+    },
+    "Route a video": {
+      "ja": "ルーターで動画を作る",
+      "ko": "라우터로 동영상 만들기",
+      "fr": "Créer une vidéo avec un routeur",
+      "pt-br": "Crie um vídeo com um router"
+    },
+    "Route an image": {
+      "ja": "ルーターで画像を作る",
+      "ko": "라우터로 이미지 만들기",
+      "fr": "Créer une image avec un routeur",
+      "pt-br": "Crie uma imagem com um router"
+    },
+    "Route audio": {
+      "ja": "ルーターで音声を作る",
+      "ko": "라우터로 오디오 만들기",
+      "fr": "Créer de l’audio avec un routeur",
+      "pt-br": "Crie áudio com um router"
+    },
+    "Routed 3D mesh generation": {
+      "ja": "ルーターでの3Dメッシュ生成",
+      "ko": "라우터 3D 메시 생성",
+      "fr": "Génération de maillage 3D avec un routeur",
+      "pt-br": "Geração de malha 3D com router"
+    },
+    "Routed audio generation": {
+      "ja": "ルーターでの音声生成",
+      "ko": "라우터 오디오 생성",
+      "fr": "Génération audio avec un routeur",
+      "pt-br": "Geração de áudio com router"
+    },
+    "Routed image generation": {
+      "ja": "ルーターでの画像生成",
+      "ko": "라우터 이미지 생성",
+      "fr": "Génération d’image avec un routeur",
+      "pt-br": "Geração de imagem com router"
+    },
+    "Routed video generation": {
+      "ja": "ルーターでの動画生成",
+      "ko": "라우터 동영상 생성",
+      "fr": "Génération de vidéo avec un routeur",
+      "pt-br": "Geração de vídeo com router"
+    },
+    "Run a published workflow": {
+      "ja": "公開したワークフローを実行する",
+      "ko": "게시한 워크플로 실행하기",
+      "fr": "Lancer un workflow publié",
+      "pt-br": "Rode um workflow publicado"
+    },
+    "Run a workflow with your own inputs": {
+      "ja": "自分の入力でワークフローを実行する",
+      "ko": "내 입력으로 워크플로 실행하기",
+      "fr": "Lancer un workflow avec vos propres entrées",
+      "pt-br": "Rode um workflow com suas próprias entradas"
+    },
+    "Settings for the Characters integrations: ElevenLabs .env": {
+      "ja": "Characters連携の設定：ElevenLabs .env",
+      "ko": "Characters 연동 설정: ElevenLabs .env",
+      "fr": "Réglages des intégrations Characters : ElevenLabs .env",
+      "pt-br": "Configurações das integrações do Characters: ElevenLabs .env"
+    },
+    "Settings for the Characters integrations: LiveKit .env": {
+      "ja": "Characters連携の設定：LiveKit .env",
+      "ko": "Characters 연동 설정: LiveKit .env",
+      "fr": "Réglages des intégrations Characters : LiveKit .env",
+      "pt-br": "Configurações das integrações do Characters: LiveKit .env"
+    },
+    "Start a character session": {
+      "ja": "キャラクターのセッションを始める",
+      "ko": "캐릭터 세션 시작하기",
+      "fr": "Lancer une session avec un personnage",
+      "pt-br": "Inicie uma sessão com um personagem"
+    },
+    "Start a session": {
+      "ja": "セッションを始める",
+      "ko": "세션 시작하기",
+      "fr": "Lancer une session",
+      "pt-br": "Inicie uma sessão"
+    },
+    "Start from a Characters template: Next.js": {
+      "ja": "Charactersのテンプレートから始める：Next.js",
+      "ko": "Characters 템플릿으로 시작하기: Next.js",
+      "fr": "Partir d’un modèle de projet Characters : Next.js",
+      "pt-br": "Comece com um template do Characters: Next.js"
+    },
+    "Start from a Characters template: Without React": {
+      "ja": "Charactersのテンプレートから始める：Reactなし",
+      "ko": "Characters 템플릿으로 시작하기: React 없이",
+      "fr": "Partir d’un modèle de projet Characters : sans React",
+      "pt-br": "Comece com um template do Characters: sem React"
+    },
+    "Text to video": {
+      "ja": "テキストから動画",
+      "ko": "글로 동영상 만들기",
+      "fr": "Texte en vidéo",
+      "pt-br": "Texto em vídeo"
+    },
+    "Update a Model Router": {
+      "ja": "Model Routerを更新する",
+      "ko": "Model Router 업데이트하기",
+      "fr": "Mettre à jour un Model Router",
+      "pt-br": "Atualize um Model Router"
+    },
+    "Update a knowledge document": {
+      "ja": "ナレッジドキュメントを更新する",
+      "ko": "지식 문서 업데이트하기",
+      "fr": "Mettre à jour un document de connaissances",
+      "pt-br": "Atualize um documento de conhecimento"
+    },
+    "Update a voice": {
+      "ja": "声を更新する",
+      "ko": "목소리 업데이트하기",
+      "fr": "Mettre à jour une voix",
+      "pt-br": "Atualize uma voz"
+    },
+    "Update an avatar": {
+      "ja": "アバターを更新する",
+      "ko": "아바타 업데이트하기",
+      "fr": "Mettre à jour un avatar",
+      "pt-br": "Atualize um avatar"
+    },
+    "Use a character in a LiveKit agent": {
+      "ja": "LiveKitのエージェントでキャラクターを使う",
+      "ko": "LiveKit 에이전트에서 캐릭터 사용하기",
+      "fr": "Utiliser un personnage dans un agent LiveKit",
+      "pt-br": "Use um personagem em um agente do LiveKit"
+    },
+    "Use an ElevenLabs agent as the voice": {
+      "ja": "ElevenLabsのエージェントを声として使う",
+      "ko": "ElevenLabs 에이전트를 목소리로 사용하기",
+      "fr": "Utiliser un agent ElevenLabs comme voix",
+      "pt-br": "Use um agente da ElevenLabs como voz"
+    },
+    "Use every kind of tool parameter": {
+      "ja": "すべての種類のツールの値を使う",
+      "ko": "모든 종류의 도구 매개변수 사용하기",
+      "fr": "Utiliser tous les types de paramètres d’outil",
+      "pt-br": "Use todos os tipos de parâmetro de ferramenta"
+    },
+    "Wait for a task": {
+      "ja": "タスクが終わるのを待つ",
+      "ko": "작업 기다리기",
+      "fr": "Attendre une tâche",
+      "pt-br": "Espere uma tarefa"
+    },
+    "Wait for a workflow run you stored": {
+      "ja": "保存しておいたワークフローの実行を待つ",
+      "ko": "저장해 둔 워크플로 실행 기다리기",
+      "fr": "Attendre une exécution de workflow que vous avez enregistrée",
+      "pt-br": "Espere uma execução de workflow que você salvou"
+    },
+    "Wait in a web server": {
+      "ja": "Webサーバーで待つ",
+      "ko": "웹 서버에서 기다리기",
+      "fr": "Attendre dans un serveur web",
+      "pt-br": "Espere em um servidor web"
+    },
+    "Real-time": {
+      "ja": "リアルタイム",
+      "ko": "실시간",
+      "fr": "Temps réel",
+      "pt-br": "Tempo real"
+    },
+    "Sample model A": {
+      "ja": "サンプルモデルA",
+      "ko": "샘플 모델 A",
+      "fr": "Modèle d’exemple A",
+      "pt-br": "Modelo de exemplo A"
+    },
+    "Sample model B": {
+      "ja": "サンプルモデルB",
+      "ko": "샘플 모델 B",
+      "fr": "Modèle d’exemple B",
+      "pt-br": "Modelo de exemplo B"
+    },
+    "Sample model C": {
+      "ja": "サンプルモデルC",
+      "ko": "샘플 모델 C",
+      "fr": "Modèle d’exemple C",
+      "pt-br": "Modelo de exemplo C"
+    },
+    "Turned off by your admin": {
+      "ja": "管理者がオフにしました",
+      "ko": "관리자가 껐음",
+      "fr": "Désactivé par votre administrateur",
+      "pt-br": "Desativado pelo seu administrador"
+    },
+    "Added {date}": {
+      "ja": "{date}追加",
+      "ko": "{date} 추가",
+      "fr": "Ajouté le {date}",
+      "pt-br": "Adicionado em {date}"
     }
   },
   "controls": {
@@ -2644,9 +3436,9 @@
     },
     "More code languages": {
       "ja": "その他のコード言語",
-      "ko": "다른 코드 언어",
-      "fr": "Autres langages de code",
-      "pt-br": "Outras linguagens de código"
+      "ko": "코드 언어 더 보기",
+      "fr": "Plus de langages de code",
+      "pt-br": "Mais linguagens de código"
     },
     "More ways to use this page": {
       "ja": "このページのその他の使い方",
@@ -15043,5 +15835,79 @@
     "They claimed it before you took it back, so the credits are in their balance now.": {},
     "Pending": {},
     "If the payment behind a gift is refunded or disputed, we cancel the gift. If someone has claimed it, we take the credits from your purchased credits.": {}
+  },
+  "models": {
+    "Makes": {
+      "ja": "作れるもの",
+      "ko": "결과물",
+      "fr": "Résultat",
+      "pt-br": "Cria"
+    },
+    "What it does": {
+      "ja": "できること",
+      "ko": "하는 일",
+      "fr": "Ce qu’il fait",
+      "pt-br": "O que faz"
+    },
+    "What it makes": {
+      "ja": "作れるもの",
+      "ko": "만드는 것",
+      "fr": "Ce qu’il crée",
+      "pt-br": "O que ele cria"
+    },
+    "Show more models": {
+      "ja": "モデルをもっと見る",
+      "ko": "모델 더 보기",
+      "fr": "Afficher plus de modèles",
+      "pt-br": "Mostrar mais modelos"
+    },
+    "Did you mean": {
+      "ja": "お探しのモデル：",
+      "ko": "혹시 찾는 모델:",
+      "fr": "Vouliez-vous dire",
+      "pt-br": "Você quis dizer"
+    },
+    "No models match “{query}”": {
+      "ja": "「{query}」に一致するモデルはありません",
+      "ko": "“{query}”와 일치하는 모델이 없습니다",
+      "fr": "Aucun modèle ne correspond à « {query} »",
+      "pt-br": "Nenhum modelo corresponde a “{query}”"
+    },
+    "No models match “{query}” in {kind}": {
+      "ja": "{kind}に「{query}」と一致するモデルはありません",
+      "ko": "{kind}에 “{query}”와 일치하는 모델이 없습니다",
+      "fr": "Aucun modèle ne correspond à « {query} » dans {kind}",
+      "pt-br": "Nenhum modelo corresponde a “{query}” em {kind}"
+    },
+    "You can search by model ID, maker or what it makes.": {
+      "ja": "モデルID、開発元、作れるもので検索できます。",
+      "ko": "모델 ID, 만든 곳, 결과물로 검색할 수 있습니다.",
+      "fr": "Vous pouvez chercher par ID de modèle, par éditeur ou par type de résultat.",
+      "pt-br": "Você pode buscar por ID do modelo, por quem o criou ou pelo que ele cria."
+    },
+    "{shown} of {total} models": {
+      "ja": "{total}モデル中{shown}件",
+      "ko": "모델 {total}개 중 {shown}개",
+      "fr": "{shown} modèles sur {total}",
+      "pt-br": "{shown} de {total} modelos"
+    },
+    "Price": {
+      "ja": "料金",
+      "ko": "가격",
+      "fr": "Prix",
+      "pt-br": "Preço"
+    },
+    "Clear search": {
+      "ja": "検索をクリア",
+      "ko": "검색 지우기",
+      "fr": "Effacer la recherche",
+      "pt-br": "Limpar busca"
+    },
+    "Search models": {
+      "ja": "モデルを検索",
+      "ko": "모델 검색",
+      "fr": "Rechercher un modèle",
+      "pt-br": "Buscar modelos"
+    }
   }
 }
