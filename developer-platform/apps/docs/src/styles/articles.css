@@ -50,11 +50,6 @@
   overflow-wrap: anywhere;
 }
 
-/* A bare web address is one long word, wider than a phone. */
-.article :is(p, li) > a {
-  overflow-wrap: anywhere;
-}
-
 .article section > h3 {
   margin: var(--space-12) 0 0;
   font-size: var(--text-heading-5);
