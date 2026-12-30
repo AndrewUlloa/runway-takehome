@@ -249,6 +249,12 @@ The new Compare states pass: ready, adding Aleph 2.0, choosing a video, running,
 2. At 390, the footer has only the cancel button. It is drawn with "1 of 3 finished" beside it.
 3. The gift's sender is still Sam Rivera. It is Nina Rivera in the drawings and the link images.
 
+**Commit 4534ff5 (PR 56).** Those three points are fixed. The Share menu, share and gift dialogs, Gifts, Shared, the shared comparison and the dialogs that change a link pass in dark at 390, 768 and 1440, and most in light at 390 and 1440. The shared comparison has no play or sound controls on purpose, because results are stills. Not seen: a claimed or returned gift, a failed save, Turn all off, and a comparison with a model that didn't finish. Three small points are open:
+
+1. The row menus in Gifts and Shared have no icons, and the drawings do.
+2. The gift box in each Gifts row is 96 × 54 px. It is drawn as a 54 px square.
+3. At 768, the shared comparison centers its pictures above the title. They are drawn at the top.
+
 Ask AI passes at commit d46006c (PR 23). It was first checked at 390 to 1920 in both themes. Two findings are fixed: long code lines now fade at the edge, and links in answers match the page. The no answer, error, stopped, long conversation and wide panel states pass too.
 
 ### Blog post, 30 December 2026
@@ -634,6 +640,6 @@ Dark pictures were viewed at 390, 768 and 1440. The light column says how much o
 | BIL-1 page, BIL-2, BIL-3, BIL-5, LIM, USE-2 | Pass, one small point | 390, 768 and 1440 for the round 9 changes. 390, and an earlier set at 1440, for the rest | Round 9 stacks the buttons in LIM-3-08. BIL-2-02, 03, 04, 06, 12 and the new 14 show the full autobilling terms above the buttons at every size. At 320, BIL-2-change and BIL-2-change-and-pay stack their buttons, where the other 320 sheets put them side by side |
 | KEY-2, KEY-3, KEY-5, KEY-6, KEY-7, R2 key pages | Pass | 390. KEY-6 and the changed KEY-3 and KEY-7 screens at 768 too | None. The 320 pictures were viewed too |
 | ACC-4, ACC-7, R3-ACC-4, R3-ACC-7, R3-BIL-2-02 | Pass | Dark at 390, 768 and 1440, light at 390 and 1440, and the 320 pictures. R3-BIL-2-02 not at 1440 light | None. The first round's four points are fixed, and the pages were viewed again after their text changed |
-| R3-USE-1-01, R3-USE-4, R3-USE-5 | Pass, three small points | Dark at 390, 768 and 1440, light at 390, and the 320 pictures. Light at 768 and 1440 as small overviews | R3-USE-5-05 leaves the row and format choices active while the export starts. R3-USE-5-02 names a Download CSV button that is now Export. The list in R3-USE-5-09 leaves out November |
+| R3-USE-1-01, R3-USE-4, R3-USE-5 | Pass | Dark at 390, 768 and 1440, light at 390, and the 320 pictures. Light at 768 and 1440 as small overviews. The later R3-USE-5-19 at every size, except 390 in light | None. The first round's three points are fixed |
 | Request details: USE-3-11 to 17, POL-1-01 and R3-USE-3-01 | Pass | 390, and some at 768 | None. Labels and values share a line, measured at 390. Sentences say "canceled", and the status label keeps "Cancelled" to match the API |
 
