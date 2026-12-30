@@ -267,6 +267,7 @@ describe("purchase limit", () => {
   it("frees the whole cap 30 days after the last purchase", () => {
     expect(purchaseLimit(bought(10, 0), 1)).toEqual({
       tier: 1,
+      total: 10,
       cap: 100,
       left: 90,
       resetsAt: 30 * DAY,

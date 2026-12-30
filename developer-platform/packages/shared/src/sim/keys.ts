@@ -30,6 +30,16 @@ export interface ApiKey {
   lastUsedAt: number | null;
   /** Disabling is final. */
   disabledAt: number | null;
+  /** Every monthly cap the key has had, oldest first. */
+  caps?: Cap[];
+}
+
+/** The most credits that a key or a project can use in a calendar month. */
+export interface Cap {
+  /** When it was saved. Requests before then were under the cap before it. */
+  at: number;
+  /** Null for no cap. */
+  credits: number | null;
 }
 
 export interface NewKey {

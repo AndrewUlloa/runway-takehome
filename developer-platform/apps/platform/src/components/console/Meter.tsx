@@ -1,7 +1,7 @@
-import type { ReactNode } from "react";
+import { type ReactNode, useId } from "react";
 
 /** How much of something is used, as a bar with its figures in words. */
-export const Meter = ({
+export function Meter({
   label,
   text,
   value,
@@ -15,26 +15,32 @@ export const Meter = ({
   value: number;
   max: number;
   tone?: "warning" | "danger";
-  children: ReactNode;
-}) => (
-  <div className="meter" data-tone={tone}>
-    <p>
-      <span>{label}</span>
-      <span>{text}</span>
-    </p>
-    {/* biome-ignore lint/a11y/useSemanticElements: browsers draw their own meter, each in its own way */}
-    <div
-      aria-label={label}
-      aria-valuemax={max}
-      aria-valuemin={0}
-      aria-valuenow={Math.min(value, max)}
-      aria-valuetext={text}
-      role="meter"
-    >
-      <span
-        style={{ width: `${max > 0 ? Math.min(1, value / max) * 100 : 0}%` }}
-      />
+  children?: ReactNode;
+}) {
+  const id = useId();
+  return (
+    <div className="meter" data-tone={tone}>
+      <p>
+        <span>{label}</span>
+        <span>{text}</span>
+      </p>
+      {/* biome-ignore lint/a11y/useSemanticElements: browsers draw their own meter, each in its own way */}
+      <div
+        aria-describedby={children ? id : undefined}
+        aria-label={label}
+        aria-valuemax={max}
+        aria-valuemin={0}
+        aria-valuenow={Math.min(value, max)}
+        aria-valuetext={text}
+        role="meter"
+      >
+        <span
+          style={{
+            width: `${max > 0 ? Math.min(1, value / max) * 100 : 100}%`,
+          }}
+        />
+      </div>
+      {children && <p id={id}>{children}</p>}
     </div>
-    <p>{children}</p>
-  </div>
-);
+  );
+}
