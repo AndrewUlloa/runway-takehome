@@ -248,10 +248,10 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | BIL-4 | `BIL-4-*` and `R3-BIL-4-*`, console round 7, 29 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | POL-1 | 2 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
 | USE-1 | `USE-1-*`, console round 7, 29 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
-| PLY-1 | `PLY-1-*`, 11 dark files dated 29 December 2026 21:49 to 21:52 UTC. Tablet has preset and sign-up only | In review | In review | In review | Playground findings below |
-| PLY-2 | `PLY-2-*`, 5 dark files, same date. State sheets at desktop only | In review | In review | In review | Playground findings below |
-| PLY-3 | `PLY-3-*`, 6 dark files, same date. Running and state sheet at desktop only | In review | In review | In review | Playground findings below |
-| PLY-4 | `PLY-4-*`, 4 dark files, same date. Key steps at desktop only | In review | In review | In review | Playground findings below |
+| PLY-1 | `start`, `preset-open`, `sign-up`, `check-email`, `first-result`, `states-sign-up`, playground round 2, files dated 29 December 2026 23:55 UTC | In review | In review | In review | PLY-E, PLY-J |
+| PLY-2 | `terms-*`, `states-terms`, `states-id-check`, playground round 2, same files | Pass | In review | Pass | PLY-J on tablet. Design only. Keyboard, screen reader and zoom not checked |
+| PLY-3 | `ready`, `running`, `run-complete`, `playing`, `original-shown`, `field-errors`, `outage`, `states-run`, `states-run-failed`, playground round 2, same files | In review | In review | In review | PLY-E, PLY-F, PLY-J, PLY-K |
+| PLY-4 | `create-key`, `copied`, `copy-failed`, `close-without-copying`, `menu-languages`, `states-keys`, playground round 2, same files | Fail | In review | Fail | PLY-4-A, PLY-J |
 | All emails | 123 emails, 132 versions, 5 languages, built from commit a0b607b. Phone is 390 px, desktop is 640 px, tablet does not apply | Pass | Not applicable | Fail | EM-G. EM-A to EM-F are fixed. Email clients and screen readers not checked |
 
 Design tokens passed on 29 December 2026, after the requested changes were rechecked. See "Design system tokens".
@@ -322,26 +322,35 @@ Round 7 notes that do not block: the footer button that shows "Device" should be
 
 #### Playground findings (PLY-1 to PLY-4)
 
-I viewed all 26 dark files. Text sampled in six of them measures 5.34:1 or higher, field borders 6.50:1 and the unchecked box 4.96:1. Cost and remaining credits are shown as text before each run, the terms box starts unchecked with a "Not now" choice, failures say what was charged, selfie checks have an alternative, and nothing drawn depends on hover. `playground.md` already covers reduced motion.
+Round 2 covers the finished screens. I viewed 135 of the 171 images: every phone and desktop screen in at least one theme, every tablet screen in one theme, both 320 px screens, the three focus and motion boards, and the state boards for sign-up, terms, ID checks, runs, failed runs, keys and credits. I did not open the boards for sharing, gifts, imports and reports. They belong to later flows, as do the compare, shared, gift and import screens, so those have no result yet.
 
-Phone buttons drawn 40 px tall are fine with a 44 px touch area. WCAG AA needs 24 px, and 44 px is our house rule. Touch areas must not overlap, so stacked buttons need at least 4 px between them. The start screen has 8 px.
+**Contrast passes in light and dark.** I sampled pixels in 21 screens. Text measures 5.12:1 or higher, and the lowest is the label on the dark blue Run button. Field borders are 3.63:1 or higher, the chosen side of "Original / Result" 3.66:1, the video track 3.68:1, focus rings 5.61:1, and error text 9.61:1. Disabled buttons also stay above 5:1.
 
-| ID | Size | Needed before a pass |
+| ID | Size | Status |
 | --- | --- | --- |
-| PLY-A | All | Light versions. Dialog, run and code states at phone and tablet, not only as desktop cards. Start, running and create key at every size |
-| PLY-B | Tablet | The icon strip needs a tap-to-expand state with visible labels, and a name for each icon. Names on focus do not help touch |
-| PLY-C | All | The chosen side of "Original / Result", and the chosen language on phones, are marked mainly by a fill of about 1.3:1. Add an underline, or a border of at least 3:1 |
-| PLY-D | All | Names for play, the seek bar, close, search, help, language and account. Repeated "Open" buttons include the item name, and "Replace" says "Replace input video". "More" is a menu button beside the language tabs, not a tab |
-| PLY-E | All | Playing state with a pause control, and a mute control if clips can have sound. Generated media uses the prompt as its starting description |
-| PLY-F | All | Annotate focus and announcements. Queued, running, finished and failed are announced once each, without the ticking time. A run that ends later never moves focus, even when it fails. Only errors caused by pressing a button do. `playground.md` now says all errors move focus |
-| PLY-G | Phone | Show what happens after Run: which tab opens and where focus goes. Show the fixed Run bar with the keyboard open and at 320 px. It must not cover the focused field |
-| PLY-H | All | Heading levels, reading order, and focus on a button, tab and menu item. Only text field focus is drawn |
-| PLY-I | Phone | One French or Portuguese and one Japanese or Korean layout test, with draft text |
-| PLY-1-A | All | Check your email, wrong email, expired link and trial already used, or a link to the matching ACC-1 screens |
-| PLY-3-A | All | Errors beside the field for an empty prompt, a bad seed and an oversized file. The upload button before a file is chosen |
-| PLY-4-A | All | Copied and copy failed states. The new key can be selected by hand, and "Done", Escape and close ask first if it was not copied, as in KEY-1 |
+| PLY-A | All | Fixed for light versions. What is left is in PLY-J and PLY-K |
+| PLY-B | Tablet | Fixed. The icon strip opens to show its labels |
+| PLY-C | All | Fixed. The chosen side has a border, and the chosen language has an underline |
+| PLY-D | All | Fixed. Names are on the focus board |
+| PLY-E | All | **Open.** Pause and mute are drawn. Still needed: one line that says a result's text description starts as its prompt, for images and video |
+| PLY-F | All | **Open.** Focus and announcements are clear. Still needed: what is announced when a run is queued |
+| PLY-G | Phone | Fixed. Run opens the Result tab, focus stays on the button, and the bar does not cover the field with the keyboard open |
+| PLY-H | All | Fixed. Focus is drawn on fields, the upload button and a menu item. Tabs and buttons use the same ring |
+| PLY-I | Phone | Fixed. The French and Japanese drafts fit at 390 px |
+| PLY-J | Tablet | **Open.** At 768 px, draw one dialog, a run in progress and the field errors. One dialog is enough if the others share its layout |
+| PLY-K | Phone | **Open.** At 390 px, draw one queued run and one failed run. They exist only as desktop cards |
+| PLY-1-A | All | Fixed on the sign-up state board |
+| PLY-3-A | All | Fixed. Focus lands on the first field with a problem |
+| PLY-4-A | All | **Blocking.** The new key is cut to "key_7f3a…", so a person whose copy fails can't select it by hand, and the key is never shown again. Show the full key, wrapped, and draw "Save your key now" and its failed copy at 390 px. Code copying and "Close without copying?" are fixed |
 
-Notes that do not block: show "Tick the box to continue", or a matching reason, wherever the main button is disabled, and keep that button focusable. The empty part of the run progress bar is 1.28:1, which is acceptable only because "35%" is written beside it. "Copy code" must copy the full prompt where the screen shows "…".
+Notes that do not block:
+
+- The focus board sends focus to a dialog's title, but sign-up and create key are drawn with focus in the first field. Either works. Pick one and write it down.
+- `playground.md` says the progress bar stays still with reduced motion, and the motion board says it grows in steps. Steps are better, because they show progress.
+- On phones and tablets "More" is off the edge of the language tabs. Add a fade or a cut-off label so people know the row scrolls. "More" is a menu button with its own Tab stop, not one of the tabs.
+- On phones, Create has no visible page title. Keep the level 1 heading for screen readers.
+- Some state cards have a disabled Continue or Agree button with no reason. Add "Check the box to continue", as the full terms screen does, and keep the button focusable.
+- `playground.md` gives each compared result its own mute, but no mute is drawn on the compare screens. This will matter when PLY-10 is reviewed.
 
 #### Email findings
 
