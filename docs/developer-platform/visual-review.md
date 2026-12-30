@@ -124,9 +124,8 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 | BIL-1 | Round 4, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
 | KEY-4 and key list | 106 files a theme, round 4, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
 | USE-1 | Round 5, dark and light, 30 December 2026 | Pass | Pass | Pass | None |
-| BIL-4 | Round 5, dark and light, 30 December 2026 | **Fail** | **Fail** | **Fail** | Banner did not say its average covers every project. Reworded, waiting on new pictures |
-| POL-1 | Old version | Not reviewed | Not reviewed | Not reviewed | Waiting on the redraw |
-| Playground, all pages | 171 files, 30 December 2026 | **Fail** | **Fail** | **Fail** | New playground findings 1 to 4. Some screens have no 768 picture yet |
+| BIL-4, POL-1, USE-3 | Round 6, dark and light, 30 December 2026 | Pass | Pass | Pass | None that block |
+| Playground, all pages | 171 files, 30 December 2026 | **Fail** | **Fail** | **Fail** | New playground findings 1 to 5. Some screens have no 768 picture yet |
 
 Emails have two sizes, 390 and 640, and their results are under Emails below. Rows are added as other flows and the demo are submitted.
 
@@ -198,8 +197,11 @@ Every dark picture was viewed at 390, 768 and 1440, and every light picture at 3
 
 - **Usage**: the three findings are fixed. The chart numbers sit within 1 px of their lines at all three sizes, Dec 14 is under its bar, and the calendar range has no dark notches.
 - **Create a key, key pages and Add credits**: unchanged from round 4, except for a darker current row label in the light menu. Their pass stands.
-- **Low credits (BIL-4)**: the banner gave a 7-day average of 2,180 credits a day above a chart that averages about 1,800. The chart shows one project and the balance pays for all of them, so the banner now says so. It passes once the new pictures are checked.
-- **POL-1** is still the old version and was not reviewed.
+- **Low credits (BIL-4)**: the banner gave a 7-day average of 2,180 credits a day above a chart that averages about 1,800. The chart shows one project and the balance pays for all of them, so the banner now says so. Round 6 confirmed it.
+
+#### Round 6, 30 December 2026
+
+Low credits, refused requests (POL-1) and the Requests page (USE-3) pass at 390, 768 and 1440. The new project, support and Home pictures pass too. A comparison with round 5 showed no other changes beyond small text edits. One wording fix does not block: "1 m 12 s" should read "1 min 12 s", as in the playground.
 
 ### Demo against the drawings, 30 December 2026
 
@@ -213,7 +215,13 @@ Commit d6cc8b0, sign up to credits at 390, 768, 1024 and 1440. The start of each
 6. The empty Billing page has almost twice the gap that API keys has.
 7. Three playground sidebar labels stay in English in the other languages.
 
-The playground waits for its final drawings, and Ask AI has not been reviewed yet.
+The playground waits for its final drawings.
+
+Ask AI was checked at 390 to 1920 in both themes: empty, typed, looking and answered. Two small findings: a long code line is cut with no fade in the 360 panel, and the link under an answer is blue while the page's links are not. The other states have not been seen.
+
+### Blog post previews, 30 December 2026
+
+Five partial previews were checked. Two findings: code colors in the build log and the pattern, and a gray Copy label. The post has no rounded shell because it follows Runway's own post layout. The full boards still need a review.
 
 ### Site menu in the design system, 29 December 2026
 
@@ -398,12 +406,13 @@ Notes that do not block:
 
 ### New playground, 30 December 2026
 
-171 pictures viewed. Start, run complete, shared, gift and compare came at rest, scrolled and at the end in every size and theme. Other screens came in one to three sizes, so most have no 768 picture yet. Layout, padding, the rounded shell and the menus pass. Four findings:
+171 pictures viewed. Start, run complete, shared, gift and compare came at rest, scrolled and at the end in every size and theme. Other screens came in one to three sizes, so most have no 768 picture yet. Layout, padding, the rounded shell and the menus pass. Five findings:
 
 1. **Sign up email check.** The playground sends a link that works for 15 minutes. The console and email ACC-1a send an 8-digit code that works for 10 minutes.
 2. **Language tabs.** The row scrolls at 768 and 390 with no fade, so "More" is cut to "M" or not hinted at.
 3. **Suspension date.** The playground says December 28, and the console says December 29.
 4. **Support reference.** S-55310 does not match the plain case numbers used elsewhere, such as 20418.
+5. **Withheld results.** The playground says a refused video still uses its credits. The console and Runway's docs say they are returned.
 
 Asked, not blocking: the top bar says "0 credits" while the panel says "95 trial credits left".
 
