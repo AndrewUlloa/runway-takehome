@@ -16,7 +16,7 @@ import {
   type Usage as UsageData,
   usageOf,
 } from "@repo/shared/sim/console/usage";
-import { ENVIRONMENT_NAMES } from "@repo/shared/sim/keys";
+import { environmentName } from "@repo/shared/sim/settings";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { ChartColumn, ChevronLeft, Download, Table2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
@@ -197,7 +197,7 @@ function UsagePage(view: Console) {
           </h1>
           <p>
             {key &&
-              `${t("{environment} key.", { environment: t(ENVIRONMENT_NAMES[key.environment]) })} `}
+              `${t("{environment} key.", { environment: environmentName(state, project.id, key.environment, t) })} `}
             {updated} {!keyId && t("Refunded tasks are left out.")}
           </p>
         </div>
@@ -375,6 +375,7 @@ function UsagePage(view: Console) {
                   usage={usage}
                 />
                 <TotalsTable
+                  place={(id) => environmentName(state, project.id, id, t)}
                   colors={colors}
                   dates={names.label}
                   keys={keys}
@@ -415,9 +416,12 @@ function TotalsTable({
   colors,
   dates,
   now,
+  place,
 }: {
   usage: UsageData;
   keys: Console["keys"];
+  /** An environment's name. */
+  place: (id: string) => string;
   one: boolean;
   colors: Map<string, string>;
   dates: string;
@@ -431,7 +435,7 @@ function TotalsTable({
       return { total, name, detail: t(kind) };
     }
     const key = keys.find(({ id }) => id === total.id);
-    const where = key ? t(ENVIRONMENT_NAMES[key.environment]) : "";
+    const where = key ? place(key.environment) : "";
     return {
       total,
       name: keyName(total.id, keys, text),

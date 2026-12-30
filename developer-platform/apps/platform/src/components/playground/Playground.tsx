@@ -3,6 +3,7 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { cn } from "@repo/shared/lib/utils";
+import { capUse } from "@repo/shared/sim/console/ledger";
 import { PRESETS, presetById, presetFor } from "@repo/shared/sim/presets";
 import { currentProject } from "@repo/shared/sim/projects";
 import {
@@ -162,8 +163,18 @@ function Workspace({
   const errors = validateDraft(draft, t);
   const funds = balance(state, now);
   const ready = state.account !== null && !needsTerms(state);
+  // Trial runs don't count toward a project's cap.
+  const { cap, used, stoppedAt } = capUse(state, state.projectId, now);
+  const capped =
+    funds.trial < cost &&
+    funds.paid >= cost &&
+    (stoppedAt !== null || (cap !== null && used + cost > cap));
   const source =
-    funds.trial >= cost ? "trial" : funds.paid >= cost ? "paid" : null;
+    funds.trial >= cost
+      ? "trial"
+      : funds.paid >= cost && !capped
+        ? "paid"
+        : null;
 
   const short = ready && !source && !active;
 
@@ -232,7 +243,10 @@ function Workspace({
       ask(outcome);
       setOutcome("success");
     } else if (source) start();
-    else location.assign(`${to(ROUTES.credits)}?add`);
+    else
+      location.assign(
+        capped ? to(ROUTES.settings) : `${to(ROUTES.credits)}?add`,
+      );
   };
 
   const ask = (next: Step) => {
@@ -328,6 +342,8 @@ function Workspace({
         credits: trialCredits(funds.trial - cost),
       });
     }
+    if (capped)
+      return t("This project's monthly cap doesn't leave enough credits.");
     const trial = trialCredits(funds.trial);
     const smallest = dollars(MINIMUM_PURCHASE_CREDITS / 100, 0);
     return source === "paid"
@@ -359,12 +375,12 @@ function Workspace({
   ) : short ? (
     <ButtonLink
       data-run
-      href={`${to(ROUTES.credits)}?add`}
+      href={capped ? to(ROUTES.settings) : `${to(ROUTES.credits)}?add`}
       key="credits"
       size="lg"
       variant="primary"
     >
-      {t("Add credits")}
+      {capped ? t("Project settings") : t("Add credits")}
     </ButtonLink>
   ) : (
     <Button data-run key="run" onClick={submit} size="lg" variant="primary">

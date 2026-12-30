@@ -28,6 +28,9 @@ export interface ContentPage {
   description: string;
   type: PageType;
   updated: string;
+  /** For a model: when Runway added it, and what it makes. */
+  added?: string;
+  makes?: string;
   related: readonly Related[];
   tokens: readonly Token[];
   /** The h2 headings, for "On this page". */
@@ -95,6 +98,8 @@ export function parsePage(
     description: values.description || values.summary,
     type: values.type as PageType,
     updated: values.updated,
+    added: values.added,
+    makes: values.makes,
     related,
     tokens,
     headings: tokens

@@ -6,6 +6,7 @@ import { PLATFORM_PAGES, UNLISTED } from "@repo/shared/content/platform-pages";
 import { structuredData } from "@repo/shared/content/schema";
 import { HIDDEN, SITE, SOURCE } from "@repo/shared/content/site";
 import { socialTags } from "@repo/shared/content/social";
+import { textFor } from "@repo/shared/content/text";
 import { type Group, wordsFor } from "@repo/shared/content/translate";
 import { describe, expect, it } from "vitest";
 import { route } from "../../../../scripts/routes";
@@ -27,6 +28,10 @@ import { findPage, PAGES } from "./pages";
 
 /** A path in the workspace. */
 const repo = (path: string) => new URL(`../../../../${path}`, import.meta.url);
+
+const translations: Record<Group, Record<string, { fr?: string }>> = JSON.parse(
+  readFileSync(repo("packages/shared/src/content/translations.json"), "utf8"),
+);
 
 const text = { title: "Title", description: "Description" };
 const tags = (page: (typeof PAGES)[number], video = true) =>
@@ -342,7 +347,32 @@ describe("translated pages", () => {
       "packages/shared/src/components/ui/combobox.tsx": ["shared", "console"],
       "packages/shared/src/components/ui/popover.tsx": ["shared"],
       "apps/platform/src/components/console/Billing.tsx": ["shared", "billing"],
-      "apps/platform/src/components/console/Keys.tsx": ["shared", "keys"],
+      "apps/platform/src/components/console/Keys.tsx": [
+        "shared",
+        "console",
+        "keys",
+      ],
+      "apps/platform/src/components/console/settings/ProjectSettings.tsx": [
+        "shared",
+        "console",
+        "settings",
+      ],
+      "apps/platform/src/components/console/settings/CapSection.tsx": [
+        "shared",
+        "console",
+        "settings",
+      ],
+      "apps/platform/src/components/console/settings/EnvironmentsSection.tsx": [
+        "shared",
+        "console",
+        "settings",
+      ],
+      "apps/platform/src/components/console/settings/NameSection.tsx": [
+        "shared",
+        "console",
+        "settings",
+      ],
+      "packages/shared/src/sim/settings.ts": ["shared", "console"],
       "apps/platform/src/components/console/account/LogIn.tsx": [
         "shared",
         "log-in",
@@ -475,10 +505,26 @@ describe("translated pages", () => {
     };
     for (const [file, groups] of Object.entries(parts)) {
       const source = readFileSync(repo(file), "utf8");
-      const sent = wordsFor("fr", ...groups)?.strings ?? {};
+      // A part that isn't translated yet is sent nothing, so look at the source.
+      const sent = Object.assign(
+        {},
+        ...["controls" as const, ...groups].map((group) => translations[group]),
+      );
       for (const [, text] of source.matchAll(/\bt\(\s*"([^"]+)"/g))
         expect(sent, `${file}: ${text}`).toHaveProperty([text]);
     }
+  });
+
+  it("keeps a part in one language until it is translated", () => {
+    for (const group of Object.keys(translations) as Group[]) {
+      const rows = Object.values(translations[group]);
+      const words = wordsFor("fr", "shared", group);
+      if (rows.some(({ fr }) => fr)) continue;
+      expect(words, group).toEqual({ lang: "fr", formats: "en", strings: {} });
+    }
+    const { credits, to } = textFor({ lang: "fr", formats: "en", strings: {} });
+    expect(credits(12_480)).toBe("12,480 credits");
+    expect(to("/console")).toBe("/fr/console");
   });
 
   it("has no English sentences left in the Markdown", () => {

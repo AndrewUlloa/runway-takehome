@@ -6,6 +6,7 @@ import { SAMPLE_TIER } from "./console/sample";
 import type { ApiKey } from "./keys";
 import { FIRST_PROJECT, type Project } from "./projects";
 import type { GenerationRequest, VideoModel } from "./request";
+import type { ProjectSettings } from "./settings";
 import { type CreditSource, type Run, readTask } from "./task";
 
 export const STORAGE_KEY = "runway-dev-concept";
@@ -59,6 +60,8 @@ export interface DemoState {
   projects: Project[];
   /** The project in the header. */
   projectId: string;
+  /** What each project changed, by project. */
+  settings: Record<string, ProjectSettings>;
   /** The Northlight example, once a visitor asks to see sample activity. Its
    * requests are worked out from when it was loaded, so none are saved. */
   sample: { at: number; balance: number } | null;
@@ -85,6 +88,7 @@ export const emptyState = (): DemoState => ({
   account: null,
   projects: [],
   projectId: FIRST_PROJECT,
+  settings: {},
   sample: null,
   keys: [],
   runs: [],

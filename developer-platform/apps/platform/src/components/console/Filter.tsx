@@ -1,10 +1,9 @@
 import { useText } from "@repo/shared/content/text";
 import { PLAYGROUND } from "@repo/shared/sim/console/ledger";
-import {
-  type ApiKey,
-  ENVIRONMENT_NAMES,
-  ENVIRONMENTS,
-} from "@repo/shared/sim/keys";
+import type { ApiKey } from "@repo/shared/sim/keys";
+import { currentProject } from "@repo/shared/sim/projects";
+import { environmentsOf } from "@repo/shared/sim/settings";
+import { useDemo } from "@repo/shared/sim/use-demo";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
 import { Combobox } from "@repo/shared/ui/combobox";
 import {
@@ -128,6 +127,8 @@ export function EnvironmentFilter({
 }: Pick<Props<string>, "disabled" | "variant">) {
   const { t } = useText();
   const environment = useEnvironment();
+  const state = useDemo();
+  if (!state) return null;
   return (
     <Filter
       disabled={disabled}
@@ -135,9 +136,9 @@ export function EnvironmentFilter({
       onChange={(next) => setQuery({ environment: next === ALL ? null : next })}
       options={[
         { value: ALL, label: t("All environments") },
-        ...[...ENVIRONMENTS]
+        ...environmentsOf(state, currentProject(state).id, t)
           .reverse()
-          .map((value) => ({ value, label: t(ENVIRONMENT_NAMES[value]) })),
+          .map(({ id, name }) => ({ value: id, label: name })),
       ]}
       value={environment ?? ALL}
       variant={variant}

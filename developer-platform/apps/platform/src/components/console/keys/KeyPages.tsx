@@ -1,14 +1,24 @@
 "use client";
 
-import { localized } from "@repo/shared/content/text";
+import { ROUTES } from "@repo/shared/content/links";
+import { localized, useText, type Words } from "@repo/shared/content/text";
+import { currentProject } from "@repo/shared/sim/projects";
+import { isArchived } from "@repo/shared/sim/settings";
+import { ButtonLink } from "@repo/shared/ui/button";
 import { useEffect, useRef } from "react";
 import { Keys } from "../Keys";
+import { Notice } from "../Notice";
 import { useAccount } from "../use-account";
 import { useQuery } from "../use-query";
 import { KeyDetail } from "./KeyDetail";
 
 /** The list, or one key at `?key=`. */
-export const KeyPages = localized(function KeyPages() {
+export const KeyPages = localized(function KeyPages({
+  detailWords,
+}: {
+  detailWords?: Words;
+}) {
+  const { t, to } = useText();
   const id = useQuery().get("key");
   const state = useAccount();
   const from = useRef<string>(undefined);
@@ -28,6 +38,33 @@ export const KeyPages = localized(function KeyPages() {
     }
   }, [id]);
 
-  if (!id) return <Keys />;
-  return state && <KeyDetail id={id} key={id} state={state} />;
+  if (!id)
+    return (
+      <>
+        {state && isArchived(state, state.projectId) && (
+          <Notice
+            action={
+              <ButtonLink
+                href={to(ROUTES.settings)}
+                size="page"
+                variant="secondary"
+              >
+                {t("Project settings")}
+              </ButtonLink>
+            }
+            title={t("{project} is archived", {
+              project: currentProject(state).name,
+            })}
+            tone="neutral"
+          >
+            {t("Its keys are off for good.")}{" "}
+            {t("Restore the project to create new keys.")}
+          </Notice>
+        )}
+        <Keys />
+      </>
+    );
+  return (
+    state && <KeyDetail id={id} key={id} state={state} words={detailWords} />
+  );
 });

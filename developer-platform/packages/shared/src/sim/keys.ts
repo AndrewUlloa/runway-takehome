@@ -3,7 +3,10 @@
 import { fill } from "../content/locales";
 
 export const ENVIRONMENTS = ["development", "staging", "production"] as const;
-export type Environment = (typeof ENVIRONMENTS)[number];
+/** One of the three above, or the ID of one that a project added. */
+export type Environment = string;
+/** The names every project starts with. A project can change them, so pages use
+ * `environmentName`. */
 export const ENVIRONMENT_NAMES: Record<Environment, string> = {
   development: "Development",
   staging: "Staging",
@@ -39,6 +42,7 @@ export function keyNameError(
   environment: Environment,
   existing: readonly ApiKey[],
   t = fill,
+  environmentName = t(ENVIRONMENT_NAMES[environment] ?? environment),
 ): string | null {
   const trimmed = name.trim();
   if (trimmed === "")
@@ -56,7 +60,7 @@ export function keyNameError(
   );
   return taken
     ? t("A {environment} key already uses this name. Choose another.", {
-        environment: t(ENVIRONMENT_NAMES[environment]).toLowerCase(),
+        environment: environmentName.toLowerCase(),
       })
     : null;
 }

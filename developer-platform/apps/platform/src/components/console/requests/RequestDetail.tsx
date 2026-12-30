@@ -7,7 +7,9 @@ import { type Text, useText } from "@repo/shared/content/text";
 import {
   type ApiRequest,
   addDays,
+  CAP_REACHED,
   CONSOLE_MODELS,
+  capUse,
   isOpen,
   requestsOf,
 } from "@repo/shared/sim/console/ledger";
@@ -279,7 +281,7 @@ function explain(
   /** A sentence with a [link] to Help. */
   help?: string;
 } {
-  const { t, to, credits, count, duration, number } = text;
+  const { t, to, credits, count, duration, monthDay, number } = text;
   const { status, code, model, cost, tookMs } = request;
   const { name, kind } = CONSOLE_MODELS[model];
   const amount = request.trial ? text.trialCredits(cost) : credits(cost);
@@ -332,6 +334,40 @@ function explain(
           };
     }
     case "failed":
+      if (code === CAP_REACHED) {
+        const { stoppedAt, resetsAt } = capUse(state, request.projectId, now);
+        return {
+          title: t("This project had reached its cap"),
+          body: `${t("This request didn't start and cost nothing.")} ${
+            stoppedAt === null
+              ? t(
+                  "The project can send requests again, so you can send it now.",
+                )
+              : t("Raise the cap, or wait for it to reset on {date}.", {
+                  date: monthDay(resetsAt),
+                })
+          }`,
+          actions: (
+            <>
+              {stoppedAt === null ? (
+                playground(t("Run again"))
+              ) : (
+                <ButtonLink
+                  href={to(ROUTES.settings)}
+                  size="lg"
+                  variant="primary"
+                >
+                  {t("Project settings")}
+                </ButtonLink>
+              )}
+              {read(
+                t("Read about this error"),
+                "https://docs.dev.runwayml.com/errors/errors/",
+              )}
+            </>
+          ),
+        };
+      }
       if (code?.startsWith("402")) {
         const { paid } = balance(state, now);
         return {

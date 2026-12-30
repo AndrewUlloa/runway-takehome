@@ -13,13 +13,16 @@ import {
   type ApiKey,
   createKey,
   DAY_MS,
-  ENVIRONMENT_NAMES,
-  ENVIRONMENTS,
   type Environment,
   keyNameError,
   MAX_KEY_NAME_LENGTH,
 } from "@repo/shared/sim/keys";
 import { API_BASE_URL, API_VERSION } from "@repo/shared/sim/request";
+import {
+  environmentName,
+  environmentsOf,
+  isArchived,
+} from "@repo/shared/sim/settings";
 import { balance, type DemoState, needsTerms } from "@repo/shared/sim/store";
 import { updateDemo } from "@repo/shared/sim/use-demo";
 import { Alert } from "@repo/shared/ui/alert";
@@ -40,9 +43,11 @@ import { Ban, CircleCheck, Ellipsis, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useOnline } from "../playground/hooks";
 import { termsStep } from "../terms";
+import { EnvironmentFilter } from "./Filter";
+import { Message } from "./Message";
 import { Offline } from "./Offline";
 import { takeFlag, takeParam, useAccount } from "./use-account";
-import { openInPlace } from "./use-query";
+import { openInPlace, setQuery, useEnvironment } from "./use-query";
 
 const REQUEST_MS = 900;
 const EXPIRING_DAYS = 14;
@@ -145,13 +150,22 @@ function KeysPage({ state }: { state: DemoState }) {
   const notice = useRef<HTMLElement>(null);
 
   const { keys } = state;
+  const only = useEnvironment();
+  const listed = only ? keys.filter((item) => item.environment === only) : keys;
   const usable = keys.some(({ disabledAt }) => disabledAt === null);
   const paid = balance(state).paid;
+
+  const nameOf = (id: string) => environmentName(state, state.projectId, id, t);
+  const environments = environmentsOf(state, state.projectId, t);
 
   /** A replacement starts from the old key's settings. */
   const open = (from?: ApiKey) => {
     const suggested = from?.name ?? DEFAULT_NAME;
-    const where = from?.environment ?? "development";
+    // The usual first choice, unless this project removed it.
+    const wanted = from?.environment ?? "development";
+    const where = environments.some(({ id }) => id === wanted)
+      ? wanted
+      : "production";
     opener.current = "create-key";
     setName(keyNameError(suggested, where, keys) ? "" : suggested);
     setEnvironment(where);
@@ -168,7 +182,8 @@ function KeysPage({ state }: { state: DemoState }) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: only on arrival
   useEffect(() => {
     const replaced = takeParam("replace");
-    if (takeFlag("create")) open(keys.find(({ id }) => id === replaced));
+    if (takeFlag("create") && !isArchived(state, state.projectId))
+      open(keys.find(({ id }) => id === replaced));
   }, []);
 
   const finish = () => {
@@ -192,7 +207,8 @@ function KeysPage({ state }: { state: DemoState }) {
     else setStep(null);
   };
 
-  const nameError = keyNameError(name, environment, keys, t) ?? "";
+  const nameError =
+    keyNameError(name, environment, keys, t, nameOf(environment)) ?? "";
   const expiryError = expiry === "date" ? dateError(date, text) : "";
 
   const create = () => {
@@ -220,6 +236,8 @@ function KeysPage({ state }: { state: DemoState }) {
         ...current,
         keys: [made.key, ...current.keys],
       }));
+      // The list shows the new key when the modal closes.
+      if (only && only !== environment) setQuery({ environment: null });
       setDisabled(null);
       setKey(made.key);
       setSecret(made.secret);
@@ -357,9 +375,9 @@ function KeysPage({ state }: { state: DemoState }) {
             hint={t("A key can't move to another environment later.")}
             label={t("Environment")}
             onChange={setEnvironment}
-            options={ENVIRONMENTS.map((value) => ({
-              value,
-              label: t(ENVIRONMENT_NAMES[value]),
+            options={environments.map(({ id, name: label }) => ({
+              value: id,
+              label,
             }))}
             value={environment}
           />
@@ -620,6 +638,7 @@ function KeysPage({ state }: { state: DemoState }) {
   const createButton = (
     <Button
       size="lg"
+      blocked={isArchived(state, state.projectId)}
       id="create-key"
       onClick={() => open()}
       variant={disabled ? "secondary" : "primary"}
@@ -716,100 +735,130 @@ function KeysPage({ state }: { state: DemoState }) {
                   )}
             </Alert>
           )}
-          <table className="keys">
-            <caption className="visually-hidden">{t("API keys")}</caption>
-            <thead>
-              <tr>
-                <th scope="col">{t("Name")}</th>
-                <th data-wide scope="col">
-                  {t("Environment")}
-                </th>
-                <th scope="col">{t("Status")}</th>
-                <th scope="col">{t("Expires")}</th>
-                <th scope="col">{t("Last used")}</th>
-                <th scope="col">
-                  <span className="visually-hidden">{t("Actions")}</span>
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {keys.map((item) => {
-                const shown = describe(item, text);
-                const where = t(ENVIRONMENT_NAMES[item.environment]);
-                const used = item.lastUsedAt && ago(item.lastUsedAt);
-                return (
-                  <tr key={item.id}>
-                    <th scope="row">
-                      <a
-                        className="key-name"
-                        href={`${to(ROUTES.keys)}?key=${encodeURIComponent(item.id)}`}
-                        id={`key-${item.id}`}
-                        onClick={(event) =>
-                          openInPlace(event, { key: item.id })
-                        }
-                      >
-                        {item.name}
-                      </a>
-                      <span className="key-id">
-                        <span>{where}</span> <code>key_…{item.last4}</code>
-                      </span>
-                    </th>
-                    <td data-cell="where">{where}</td>
-                    <td data-cell="status">
-                      <Badge plainOnPhones tone={shown.tone}>
-                        {shown.status}
-                      </Badge>
-                    </td>
-                    <td data-cell="expires" data-tone={shown.tone}>
-                      <span className="max-md:hidden">{shown.expiry}</span>
-                      <small className="max-md:hidden">{shown.detail}</small>
-                      <small className="md:hidden">{shown.phone}</small>
-                    </td>
-                    <td data-cell="used">
-                      <span className="max-md:hidden">
-                        {used ? capitalize(used) : t("Never")}
-                      </span>
-                      <small className="md:hidden">
-                        {used
-                          ? t("Used {time}", { time: used })
-                          : t("Never used")}
-                      </small>
-                    </td>
-                    <td data-cell="more">
-                      {item.disabledAt === null && (
-                        <DropdownMenu>
-                          <DropdownMenuTrigger
-                            aria-label={t("More actions for {name}", {
-                              name: item.name,
-                            })}
-                            className={buttonVariants({ size: "icon" })}
-                            data-slot="button"
-                            id={`more-${item.id}`}
-                          >
-                            <Ellipsis aria-hidden size={16} strokeWidth={1.5} />
-                          </DropdownMenuTrigger>
-                          <DropdownMenuContent>
-                            <DropdownMenuItem
-                              onClick={() => {
-                                opener.current = `more-${item.id}`;
-                                setDisabled(null);
-                                setKey(item);
-                                setStep("disable");
-                              }}
-                              variant="destructive"
-                            >
-                              <Ban aria-hidden size={16} strokeWidth={1.5} />
-                              {t("Disable")}
-                            </DropdownMenuItem>
-                          </DropdownMenuContent>
-                        </DropdownMenu>
-                      )}
-                    </td>
-                  </tr>
-                );
+          <div className="filters md:hidden">
+            <EnvironmentFilter />
+          </div>
+          {listed.length === 0 ? (
+            <Message
+              actions={
+                <Button
+                  onClick={() => {
+                    setQuery({ environment: null });
+                    // This button goes away with the filter.
+                    document.getElementById("create-key")?.focus();
+                  }}
+                  size="lg"
+                  variant="secondary"
+                >
+                  {t("Clear filters")}
+                </Button>
+              }
+              title={t("No keys match these filters")}
+            >
+              {t("No keys use {environment}.", {
+                environment: nameOf(only ?? ""),
               })}
-            </tbody>
-          </table>
+            </Message>
+          ) : (
+            <table className="keys">
+              <caption className="visually-hidden">{t("API keys")}</caption>
+              <thead>
+                <tr>
+                  <th scope="col">{t("Name")}</th>
+                  <th data-wide scope="col">
+                    {t("Environment")}
+                  </th>
+                  <th scope="col">{t("Status")}</th>
+                  <th scope="col">{t("Expires")}</th>
+                  <th scope="col">{t("Last used")}</th>
+                  <th scope="col">
+                    <span className="visually-hidden">{t("Actions")}</span>
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {listed.map((item) => {
+                  const shown = describe(item, text);
+                  const where = nameOf(item.environment);
+                  const used = item.lastUsedAt && ago(item.lastUsedAt);
+                  return (
+                    <tr key={item.id}>
+                      <th scope="row">
+                        <a
+                          className="key-name"
+                          href={`${to(ROUTES.keys)}?key=${encodeURIComponent(item.id)}`}
+                          id={`key-${item.id}`}
+                          onClick={(event) =>
+                            openInPlace(event, { key: item.id })
+                          }
+                        >
+                          {item.name}
+                        </a>
+                        <span className="key-id">
+                          <span>{where}</span> <code>key_…{item.last4}</code>
+                        </span>
+                      </th>
+                      <td data-cell="where">{where}</td>
+                      <td data-cell="status">
+                        <Badge plainOnPhones tone={shown.tone}>
+                          {shown.status}
+                        </Badge>
+                      </td>
+                      <td data-cell="expires" data-tone={shown.tone}>
+                        <span className="max-md:hidden">{shown.expiry}</span>
+                        <small className="max-md:hidden">{shown.detail}</small>
+                        <small className="md:hidden">{shown.phone}</small>
+                      </td>
+                      <td data-cell="used">
+                        <span className="max-md:hidden">
+                          {used ? capitalize(used) : t("Never")}
+                        </span>
+                        <small className="md:hidden">
+                          {used
+                            ? t("Used {time}", { time: used })
+                            : t("Never used")}
+                        </small>
+                      </td>
+                      <td data-cell="more">
+                        {item.disabledAt === null && (
+                          <DropdownMenu>
+                            <DropdownMenuTrigger
+                              aria-label={t("More actions for {name}", {
+                                name: item.name,
+                              })}
+                              className={buttonVariants({ size: "icon" })}
+                              data-slot="button"
+                              id={`more-${item.id}`}
+                            >
+                              <Ellipsis
+                                aria-hidden
+                                size={16}
+                                strokeWidth={1.5}
+                              />
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent>
+                              <DropdownMenuItem
+                                onClick={() => {
+                                  opener.current = `more-${item.id}`;
+                                  setDisabled(null);
+                                  setKey(item);
+                                  setStep("disable");
+                                }}
+                                variant="destructive"
+                              >
+                                <Ban aria-hidden size={16} strokeWidth={1.5} />
+                                {t("Disable")}
+                              </DropdownMenuItem>
+                            </DropdownMenuContent>
+                          </DropdownMenu>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          )}
         </>
       )}
       <Dialog

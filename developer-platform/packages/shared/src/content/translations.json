@@ -342,12 +342,6 @@
       "fr": "La génération prend un moment, donc l’API renvoie d’abord une tâche. `wait_for_task_output()` la suit pour vous et répond quand le clip est prêt.",
       "pt-br": "A geração leva um tempo, então a API devolve uma tarefa primeiro. `wait_for_task_output()` acompanha a tarefa e responde quando o clipe estiver pronto."
     },
-    "Generation takes a while, so the program prints a task ID first. Request `/v1/tasks/{id}` every five seconds until `status` is `SUCCEEDED`.": {
-      "ja": "生成には時間がかかるため、プログラムはまずタスクIDを表示します。`status`が`SUCCEEDED`になるまで、5秒ごとに`/v1/tasks/{id}`へリクエストを送信します。",
-      "ko": "생성에는 시간이 걸리므로 프로그램은 먼저 작업 ID를 출력합니다. `status`가 `SUCCEEDED`가 될 때까지 5초마다 `/v1/tasks/{id}`를 요청하세요.",
-      "fr": "La génération prend un moment, donc le programme affiche d’abord un ID de tâche. Appelez `/v1/tasks/{id}` toutes les cinq secondes jusqu’à ce que `status` soit `SUCCEEDED`.",
-      "pt-br": "A geração leva um tempo, então o programa mostra um ID de tarefa primeiro. Consulte `/v1/tasks/{id}` a cada cinco segundos até `status` ser `SUCCEEDED`."
-    },
     "Generation takes a while. The command waits for the result, then saves the clip in the folder you are in.": {
       "ja": "生成には時間がかかります。コマンドは結果を待ち、クリップを現在のフォルダに保存します。",
       "ko": "생성에는 시간이 걸립니다. 명령이 결과를 기다린 뒤 현재 폴더에 클립을 저장합니다.",
@@ -431,12 +425,6 @@
       "ko": "Go를 설치하세요.",
       "fr": "Installez Go.",
       "pt-br": "Instale o Go."
-    },
-    "Install Homebrew.": {
-      "ja": "Homebrewをインストールします。",
-      "ko": "Homebrew를 설치하세요.",
-      "fr": "Installez Homebrew.",
-      "pt-br": "Instale o Homebrew."
     },
     "Install Node 20 or later.": {
       "ja": "Node 20以降をインストールします。",
@@ -942,6 +930,12 @@
       "fr": "Essayez un prompt, voyez son prix et copiez la requête sous forme de code. Les générations sont simulées.",
       "pt-br": "Teste um prompt, veja o preço e copie a requisição como código. As execuções são simuladas."
     },
+    "This status is [proposed].": {
+      "ja": "このステータスは[提案中]です。",
+      "ko": "이 상태 코드는 [제안 단계]입니다.",
+      "fr": "Ce statut est [proposé].",
+      "pt-br": "Este status é [uma proposta]."
+    },
     "Updated {date}": {
       "ja": "{date}更新",
       "ko": "{date} 업데이트",
@@ -1097,6 +1091,48 @@
       "ko": "필수",
       "fr": "Obligatoire",
       "pt-br": "Obrigatório"
+    },
+    "Install Node 20 or later. If you use Homebrew, you can run `brew install runwayml/tap/runway` instead of the install command below.": {
+      "ja": "Node 20以降をインストールします。Homebrewを使っている場合は、下のインストールコマンドの代わりに`brew install runwayml/tap/runway`を実行できます。",
+      "ko": "Node 20 이상을 설치하세요. Homebrew를 사용한다면 아래 설치 명령 대신 `brew install runwayml/tap/runway`를 실행해도 됩니다.",
+      "fr": "Installez Node 20 ou une version ultérieure. Si vous utilisez Homebrew, vous pouvez exécuter `brew install runwayml/tap/runway` à la place de la commande d’installation ci-dessous.",
+      "pt-br": "Instale o Node 20 ou mais recente. Se você usa o Homebrew, pode executar `brew install runwayml/tap/runway` em vez do comando de instalação abaixo."
+    },
+    "Generation takes a while, so the API returns a task first. The program checks it every five seconds and stops when the clip is ready.": {
+      "ja": "生成には時間がかかるため、APIはまずタスクを返します。プログラムは5秒ごとに状態を確認し、クリップができたら終了します。",
+      "ko": "생성에는 시간이 걸리므로 API는 먼저 작업을 반환합니다. 프로그램이 5초마다 상태를 확인하고 클립이 준비되면 종료합니다.",
+      "fr": "La génération prend un moment, donc l’API renvoie d’abord une tâche. Le programme la vérifie toutes les cinq secondes et s’arrête quand le clip est prêt.",
+      "pt-br": "A geração leva um tempo, então a API devolve uma tarefa primeiro. O programa consulta a tarefa a cada cinco segundos e para quando o clipe estiver pronto."
+    },
+    "The program prints a link to the finished video.": {
+      "ja": "プログラムが、完成した動画のリンクを表示します。",
+      "ko": "프로그램이 완성된 동영상의 링크를 출력합니다.",
+      "fr": "Le programme affiche un lien vers la vidéo terminée.",
+      "pt-br": "O programa mostra um link para o vídeo pronto."
+    },
+    "The task's status is `FAILED`. The program prints a failure code. Look it up in [Task failures]. Blocked requests can use credits.": {
+      "ja": "タスクの状態は`FAILED`です。プログラムが失敗コードを表示します。[タスクの失敗]で調べてください。ブロックされたリクエストでもクレジットを使う場合があります。",
+      "ko": "작업 상태는 `FAILED`입니다. 프로그램이 실패 코드를 출력합니다. [작업 실패]에서 찾아보세요. 차단된 요청도 크레딧을 사용할 수 있습니다.",
+      "fr": "Le statut de la tâche est `FAILED`. Le programme affiche un code d’échec. Cherchez-le dans [Échecs de tâches]. Une requête bloquée peut consommer des crédits.",
+      "pt-br": "O status da tarefa é `FAILED`. O programa mostra um código de falha. Procure-o em [Falhas de tarefas]. Requisições bloqueadas podem usar créditos."
+    },
+    "On macOS and Linux:": {
+      "ja": "macOSとLinuxの場合:",
+      "ko": "macOS 및 Linux:",
+      "fr": "Sous macOS et Linux :",
+      "pt-br": "No macOS e no Linux:"
+    },
+    "On Windows, run this and then open a new terminal:": {
+      "ja": "Windowsの場合は、これを実行してから新しいターミナルを開きます:",
+      "ko": "Windows에서는 다음을 실행한 뒤 새 터미널을 여세요:",
+      "fr": "Sous Windows, exécutez ceci, puis ouvrez un nouveau terminal :",
+      "pt-br": "No Windows, execute isto e depois abra um novo terminal:"
+    },
+    "Copy key command for Windows": {
+      "ja": "Windows用のキーのコマンドをコピー",
+      "ko": "Windows용 키 명령 복사",
+      "fr": "Copier la commande de la clé pour Windows",
+      "pt-br": "Copiar comando da chave para Windows"
     },
     "Claim credits for the API and the playground.": {
       "ja": "APIとプレイグラウンドで使えるクレジットを受け取れます。",
@@ -1870,6 +1906,28 @@
     "Sending…": {},
     "Saving…": {},
     "Go to console": {},
+    "None": {},
+    "Used {time}": {
+      "ja": "使用：{time}",
+      "ko": "{time} 사용",
+      "fr": "Utilisée {time}",
+      "pt-br": "Usada {time}"
+    },
+    "Never used": {
+      "ja": "使用履歴なし",
+      "ko": "사용한 적 없음",
+      "fr": "Jamais utilisée",
+      "pt-br": "Nunca usada"
+    },
+    "Name saved": {},
+    "Save name": {},
+    "Rename": {},
+    "Project settings": {
+      "ja": "プロジェクト設定",
+      "ko": "프로젝트 설정",
+      "fr": "Réglages du projet",
+      "pt-br": "Configurações do projeto"
+    },
     "Done": {
       "ja": "完了",
       "ko": "완료",
@@ -2531,12 +2589,6 @@
       "fr": "Donnez-lui le nom de l’application ou de la machine qui l’utilisera.",
       "pt-br": "Use o nome do app ou da máquina que vai usá-la."
     },
-    "Never used": {
-      "ja": "使用履歴なし",
-      "ko": "사용한 적 없음",
-      "fr": "Jamais utilisée",
-      "pt-br": "Nunca usada"
-    },
     "Next month": {
       "ja": "翌月",
       "ko": "다음 달",
@@ -2651,12 +2703,6 @@
       "fr": "Cette vérification était gratuite. Vous avez {credits}, vous pouvez donc générer dès maintenant.",
       "pt-br": "Esta verificação foi grátis. Você tem {credits}, então já pode gerar algo."
     },
-    "Used {time}": {
-      "ja": "使用：{time}",
-      "ko": "{time} 사용",
-      "fr": "Utilisée {time}",
-      "pt-br": "Usada {time}"
-    },
     "We couldn't check your key": {
       "ja": "キーを確認できませんでした",
       "ko": "키를 확인하지 못했습니다",
@@ -2746,7 +2792,9 @@
       "ko": "{name} 키가 준비되었습니다. 전체 키는 지금만 볼 수 있습니다.",
       "fr": "{name} est prête. C’est la seule fois où vous verrez la clé complète.",
       "pt-br": "{name} está pronta. Esta é a única vez que você verá a chave completa."
-    }
+    },
+    "No keys match these filters": {},
+    "No keys use {environment}.": {}
   },
   "playground": {
     "A sample address, filled in for you. You can't type your own in this demo.": {
@@ -3282,6 +3330,12 @@
       "ko": "이번 실행 후 남는 크레딧: {credits}",
       "fr": "Il restera {credits} après cette génération.",
       "pt-br": "Depois desta execução, seu saldo será de {credits}."
+    },
+    "This project's monthly cap doesn't leave enough credits.": {
+      "ja": "このプロジェクトの月間上限では、残りのクレジットが足りません。",
+      "ko": "이 프로젝트의 월간 한도에 남은 크레딧이 부족합니다.",
+      "fr": "Le plafond mensuel de ce projet ne laisse pas assez de crédits.",
+      "pt-br": "O limite mensal deste projeto não deixa créditos suficientes."
     },
     "Open the playground": {
       "ja": "プレイグラウンドを開く",
@@ -3824,7 +3878,13 @@
     "Tag": {},
     "Clear filters": {},
     "{count} key": {},
-    "{count} keys": {}
+    "{count} keys": {},
+    "Archived": {},
+    "Enter a name.": {},
+    "This project already has an environment with this name.": {},
+    "Raise the cap, or wait for it to reset on {date}.": {},
+    "{project} is archived": {},
+    "Its keys are off for good.": {}
   },
   "home": {
     "Loading your project": {},
@@ -3952,7 +4012,6 @@
     "We can't find this request": {},
     "You're in {project}.": {},
     "Search requests": {},
-    "None": {},
     "Time": {},
     "{time} so far": {},
     "Didn't start": {},
@@ -4034,7 +4093,9 @@
     "Tier {tier} can run {count} {model} task at once.": {},
     "Tier {tier} can run {count} {model} tasks at once.": {},
     "Think this is a mistake? [Contact support].": {},
-    "Still failing? [Contact support].": {}
+    "Still failing? [Contact support].": {},
+    "This project had reached its cap": {},
+    "The project can send requests again, so you can send it now.": {}
   },
   "log-in": {
     "Support": {
@@ -4125,7 +4186,6 @@
     "Created": {},
     "Credits, last 24 hours": {},
     "Rename key": {},
-    "Save name": {},
     "The name wasn't changed": {},
     "The connection dropped. Your key still works.": {},
     "Only the name changes. The key keeps working.": {},
@@ -4136,12 +4196,127 @@
     "It stops working on {date}. Switch your app to a replacement key before then.": {},
     "You can't change this key until you're connected.": {},
     "Copy key ID": {},
-    "Rename": {},
     "Key ID copied": {},
-    "Name saved": {},
     "Requests by hour": {},
     "Hours start at the time shown, {zone}.": {},
-    "Hour": {}
+    "Hour": {},
+    "Restore the project to create new keys.": {}
+  },
+  "settings": {
+    "Loading settings": {},
+    "Archive {project}?": {},
+    "It has no working keys, so nothing stops working.": {},
+    "Archiving turns off every key for good, so apps that use them stop getting results.": {},
+    "Archiving…": {},
+    "Archive project": {},
+    "The project wasn't archived": {},
+    "Your keys still work.": {},
+    "Tasks already running will finish.": {},
+    "You can restore the project at any time, but you'll need to create new keys.": {},
+    "Usage and saved creations are kept.": {},
+    "Type {project} to confirm": {},
+    "Restore {project}?": {},
+    "The project, its settings and its history come back.": {},
+    "Its old keys stay off, so you'll need to create new ones.": {},
+    "Restoring…": {},
+    "Restore project": {},
+    "The project wasn't restored": {},
+    "It's still archived, and nothing was lost.": {},
+    "Its usage and saved creations are still here.": {},
+    "You can restore the project at any time, then create new keys.": {},
+    "{project} is restored": {},
+    "Its old keys stay off for good, so create a new key before you use it.": {},
+    "{project} has stopped because it reached its cap": {},
+    "New requests with every key in this project are failing.": {},
+    "Tasks already running will finish, and your other projects still work.": {},
+    "{project} has used {percent} of its monthly cap": {},
+    "At this pace it stops around {date}.": {},
+    "You can't change these settings until you're connected again.": {},
+    "These apply to {project} only.": {},
+    "Turns off every key for good.": {},
+    "You can restore the project at any time.": {},
+    "{count} key still works.": {},
+    "{count} keys still work.": {},
+    "{count} key still works, and it was used today.": {},
+    "Restore the project to rename it.": {},
+    "Keys, usage and your code stay the same.": {},
+    "The name wasn't saved": {},
+    "The connection dropped. It's still called {name}.": {},
+    "Undo": {},
+    "Enter a whole number of credits, such as {example}.": {},
+    "{project} will have no cap": {},
+    "It can use any of your credits, and we won't email you about this project's use.": {},
+    "A cap of 0 stops every request": {},
+    "New requests with every key in this project will fail.": {},
+    "For no cap, leave the field empty.": {},
+    "This is less than you've already used": {},
+    "{project} has used {credits} in {month}.": {},
+    "If you save {cap}, new requests fail right away, until {date}.": {},
+    "Used in {month}": {},
+    "{used} of {cap}": {},
+    "Monthly cap": {},
+    "Stops this project from using more than its share of credits.": {},
+    "Cap saved": {},
+    "{project} can now use up to {credits} a month.": {},
+    "Cap removed": {},
+    "{project} can now use any of your credits.": {},
+    "Your account limits still apply.": {},
+    "The cap wasn't saved": {},
+    "The connection dropped, so there is still no cap.": {},
+    "The connection dropped, so the cap is still {credits}.": {},
+    "Cap": {},
+    "Reached on {date}.": {},
+    "At this pace, the cap is reached around {date}.": {},
+    "{credits} left.": {},
+    "The cap resets on {date}.": {},
+    "Leave this empty for no cap.": {},
+    "With a cap, we email you at 80% and when it's reached.": {},
+    "New requests then fail with a 402 error.": {},
+    "We'll email you at 80% and when the cap is reached.": {},
+    "Playground runs paid with trial or daily credits still work.": {},
+    "Cap in credits": {},
+    "No cap": {},
+    "Save and stop requests": {},
+    "Remove cap": {},
+    "Save cap": {},
+    "No working keys": {},
+    "No keys yet": {},
+    "Can't be renamed or removed": {},
+    "{one}. {two}": {},
+    "Add an environment": {},
+    "Use environments to keep keys, usage and tests apart.": {},
+    "Credits and limits are still shared.": {},
+    "Add environment": {},
+    "Adding…": {},
+    "Up to {count} characters.": {},
+    "You can change it later.": {},
+    "The environment wasn't added": {},
+    "Rename {name}": {},
+    "Keys and usage stay with it.": {},
+    "Nothing changes in your code.": {},
+    "Remove {name}?": {},
+    "Its past usage stays in your totals.": {},
+    "Removing…": {},
+    "Remove": {},
+    "{name} wasn't removed": {},
+    "It's still in your list.": {},
+    "{name} still has keys": {},
+    "Disable its keys first, or keep the environment.": {},
+    "Keys can't move to another environment.": {},
+    "See these keys": {},
+    "{name}, ending {last4}": {},
+    "Environments": {},
+    "Each key stays in the environment it was created in.": {},
+    "Add": {},
+    "environment": {},
+    "{name} is ready": {},
+    "Choose it when you create a key.": {},
+    "{from} is now {name}": {},
+    "Its keys and usage stayed with it.": {},
+    "See keys": {},
+    "{name} was removed": {},
+    "{count} keys still work, and 1 was used today.": {},
+    "{count} keys still work, and {used} were used today.": {}
   },
   "compare": {
     "Models": {

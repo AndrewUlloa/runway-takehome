@@ -2,6 +2,8 @@ import { LANGUAGES, type Language } from "../sim/code";
 import type { Translate } from "./translate";
 
 export const SAVE_KEY = 'export RUNWAYML_API_SECRET="your-api-key"';
+/** It takes effect in the next terminal, not in this one. */
+export const SAVE_KEY_WINDOWS = 'setx RUNWAYML_API_SECRET "your-api-key"';
 
 const SDK = {
   tag: "Official SDK" as const,
@@ -43,11 +45,11 @@ export interface LanguageText {
 export const BY_LANGUAGE: Record<Language, LanguageText> = {
   cli: {
     tag: "Runway CLI",
-    need: "Install Homebrew.",
+    need: "Install Node 20 or later. If you use Homebrew, you can run `brew install runwayml/tap/runway` instead of the install command below.",
     reader:
       "The command line tool reads your key from `RUNWAYML_API_SECRET`. Keep it on your server and out of your code.",
     heading: "Install the command line tool",
-    install: "brew install runwayml/tap/runway",
+    install: "npm install --global @runwayml/cli",
     send: "Generation takes a while. The command waits for the result, then saves the clip in the folder you are in.",
     clip: "Open `output.mp4` in that folder.",
     fail: "The task's status is `FAILED`. The command stops and prints the code after `Code:`. Look it up in [Task failures]. Blocked requests can use credits.",
@@ -65,7 +67,9 @@ export const BY_LANGUAGE: Record<Language, LanguageText> = {
     need: "Install Go.",
     heading: "Check that Go is installed",
     install: "go version",
-    send: "Generation takes a while, so the program prints a task ID first. Request `/v1/tasks/{id}` every five seconds until `status` is `SUCCEEDED`.",
+    send: "Generation takes a while, so the API returns a task first. The program checks it every five seconds and stops when the clip is ready.",
+    clip: "The program prints a link to the finished video.",
+    fail: "The task's status is `FAILED`. The program prints a failure code. Look it up in [Task failures]. Blocked requests can use credits.",
   },
   curl: {
     ...HTTP,
