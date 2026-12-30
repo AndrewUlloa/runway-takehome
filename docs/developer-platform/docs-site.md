@@ -174,6 +174,10 @@ The panel beside the page moves in 180 ms, the card and the full screen in 400 m
 
 States: empty with four questions, looking, answered, no answer, stopped, failed, and a long conversation with "Jump to latest". Every answer links to the section it came from. "New conversation" shows once there is a question.
 
+**API key in a question:** check the text in the browser before anything is sent. If part of it looks like a key, don't send it. Keep the text in the field, hide the middle of the key, and show "This looks like an API key. Remove it before you ask." below it. The message clears once the key is gone. Never store or log the text. Page feedback does the same. This state isn't drawn yet, and the demo doesn't have it.
+
+Ask AI is planned for release R3.
+
 ## Languages
 
 English, Japanese (`/ja`), Korean (`/ko`), French (`/fr`) and Brazilian Portuguese (`/pt-br`). Andrew approved the translations. A native speaker should read each language before a public launch.
