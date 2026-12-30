@@ -65,7 +65,7 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/docs-analytics` | Which pages work, the links in and out of each page, and searches. For the docs team, so the menu and page lists leave it out. Visits, copies, votes and searches are made up, and nothing tracks a reader. The pages and links are real. Anyone with the address can open it, so a real site would need a sign-in |
 | `/blog/rebuilding-the-docs` | A draft post about the redesign. Nothing links to it, and `llms.txt` and the sitemap leave it out |
 
-**Search** opens from the header of every English docs page, or with ⌘K or Ctrl+K. It runs in the browser over `/search.json`, which the build makes from the page list, so a new page is found without more work. Nothing typed leaves the page.
+**Search** opens from the header of every docs page, in the page's language, or with ⌘K or Ctrl+K. It runs in the browser over `/search.json`, which the build makes from the page list, so a new page is found without more work. Nothing typed leaves the page.
 
 To add a release, put its line in `apps/docs/src/releases/changes.ts`. A longer post goes in `posts.ts`, with a card in `apps/docs/src/assets/releases/` and a link image in `apps/docs/public/og/`. Only list what Runway has announced, in our own words. **Get updates** uses the same sample address as sign-up and sends nothing.
 
@@ -101,6 +101,8 @@ The button in the docs header opens a panel that answers questions about the Qui
 | `apps/docs/src/components/ask/` | The button, the panel and the conversation, which lasts until the tab closes |
 
 From 1200 px the panel sits beside the page and pushes it. From 768 px it is a card over the page, and below that it fills the screen. It works in all five languages. On a translated page it looks for that language's words first, then the English ones.
+
+A question with an API key in it is never sent or saved. `packages/shared/src/lib/secrets.ts` hides the key as soon as it's in the field. Use it for any other field where people can write freely. When no answer fits, the panel offers docs search, with the question filled in, and Runway's Help Center.
 
 ## On-screen keyboard
 

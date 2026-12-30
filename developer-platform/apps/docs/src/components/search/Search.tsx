@@ -36,6 +36,7 @@ import {
   type Prepared,
   prepare,
 } from "../../search/match";
+import { onOpenSearch } from "./open";
 import { readRecent, saveRecent } from "./recent";
 
 const icon = { "aria-hidden": true, size: 16, strokeWidth: 1.5 } as const;
@@ -88,6 +89,8 @@ export function Search({ words }: { words?: Words }) {
   const [query, setQuery] = useState("");
   /** Set when someone turns down a spelling correction. */
   const [exact, setExact] = useState(false);
+  /** A whole question that Ask AI had no answer to. */
+  const [question, setQuestion] = useState("");
   /** The row that Enter opens. -1 for none. */
   const [active, setActive] = useState(-1);
   const [recent, setRecent] = useState<readonly Entry[]>([]);
@@ -116,6 +119,17 @@ export function Search({ words }: { words?: Words }) {
     if (!ready) load();
   }, [load, ready]);
 
+  useEffect(
+    () =>
+      onOpenSearch((asked) => {
+        setQuestion(asked);
+        setQuery(asked);
+        setActive(0);
+        show();
+      }),
+    [show],
+  );
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (!matchesShortcut(event) || event.defaultPrevented) return;
@@ -129,8 +143,11 @@ export function Search({ words }: { words?: Words }) {
 
   const asked = query.trim();
   const results = useMemo(
-    () => (typeof index === "object" ? find(index, query, { exact }) : null),
-    [exact, index, query],
+    () =>
+      typeof index === "object"
+        ? find(index, query, { exact, loose: query === question })
+        : null,
+    [exact, index, query, question],
   );
 
   const sections = useMemo((): Section[] => {
@@ -199,16 +216,16 @@ export function Search({ words }: { words?: Words }) {
 
   const count =
     asked && results
-      ? results.count === 1 && text.lang === "en"
-        ? "1 result"
-        : t("{count} results", { count: text.number(results.count) })
+      ? text.count(results.count, "{count} result", "{count} results")
       : "";
 
   return (
     <Dialog.Root
       onOpenChange={(next) => (next ? show() : setOpen(false))}
       onOpenChangeComplete={(next) => {
-        if (!next) change("");
+        if (next) return;
+        change("");
+        setQuestion("");
       }}
       open={open}
     >
@@ -351,7 +368,7 @@ export function Search({ words }: { words?: Words }) {
 
           <div className="search-foot">
             <p className="search-keys">
-              <kbd>↑↓</kbd> {t("Move")} <kbd>Enter</kbd> {t("Open")}{" "}
+              <kbd>↑↓</kbd> {t("Move")} <kbd>{t("Enter")}</kbd> {t("Open")}{" "}
               <kbd>Esc</kbd> {t("Close")}
             </p>
             <p className="search-scope">

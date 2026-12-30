@@ -38,6 +38,17 @@
   }
 }
 
+/* Translated headers are longer, so small laptops leave out the shortcut. */
+@media (1280px <= width < 1360px) {
+  :root:not([lang="en"]) .search-button {
+    width: auto;
+  }
+
+  :root:not([lang="en"]) .search-button kbd {
+    display: none;
+  }
+}
+
 @media (width < 1280px) {
   .search-button {
     justify-content: center;
@@ -75,6 +86,13 @@
   .search-trigger ~ .menu-button,
   .search-trigger ~ .ask-trigger {
     margin-inline-start: calc(var(--space-8) - var(--space-24));
+  }
+}
+
+/* The menu button stays on the smallest phones' screens. */
+@media (width < 340px) {
+  .search-trigger {
+    margin-inline-start: calc(var(--space-12) - var(--space-24));
   }
 }
 

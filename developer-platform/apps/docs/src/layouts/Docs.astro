@@ -36,8 +36,6 @@ const versions = findPage(Astro.url.pathname)?.versions ?? [];
 
 const hasSidebar = section !== "releases";
 const askWords = wordsFor(lang, "shared", "ask");
-// Its words aren't translated yet. The index already is.
-const hasSearch = lang === "en";
 /** Until the docs home exists, the Quickstart stands in for it. */
 const home = resolve(ROUTES.home, lang) ?? localPath(ROUTES.quickstart, lang);
 ---
@@ -53,7 +51,7 @@ const home = resolve(ROUTES.home, lang) ?? localPath(ROUTES.quickstart, lang);
           : <span>{t(label)}</span>;
       })}
     </nav>
-    {hasSearch && <div class="search-trigger"><Search client:load /></div>}
+    <div class="search-trigger"><Search client:load words={wordsFor(lang, "shared", "search")} /></div>
     <div class="site-actions">
       <a class={buttonVariants()} data-slot="button" href={localPath(ROUTES.playground, lang)}>
         {t("Playground")}

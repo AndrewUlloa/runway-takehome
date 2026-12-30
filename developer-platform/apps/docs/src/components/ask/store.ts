@@ -3,6 +3,7 @@
 // browser tab closes, and nothing in it is sent anywhere.
 
 import { LANGS, LOCALES, localPath } from "@repo/shared/content/locales";
+import { hasKey, hideKeys } from "@repo/shared/lib/secrets";
 import { useSyncExternalStore } from "react";
 import { type Answer, findAnswer } from "../../content/ask-match";
 
@@ -195,6 +196,11 @@ export function ask(text: string) {
   const question = text.trim();
   const { turns } = read();
   if (!question || isBusy({ turns })) return;
+  // A key never joins the conversation, which the browser saves.
+  if (hasKey(question)) {
+    setDraft(hideKeys(text));
+    return;
+  }
   const id = (turns.at(-1)?.id ?? 0) + 1;
   set({
     draft: "",

@@ -90,4 +90,22 @@ describe("search", () => {
           .join(""),
       ).toBe(line);
   });
+
+  it("finds the closest pages to a whole question, in every language", () => {
+    const questions = {
+      en: "How much does an image cost?",
+      ja: "画像の料金はいくらですか？",
+      ko: "이미지 비용은 얼마인가요?",
+      fr: "Combien coûte une image ?",
+      "pt-br": "Quanto custa uma imagem?",
+    };
+    for (const [lang, question] of Object.entries(questions)) {
+      const all = prepare(entriesFor(lang as keyof typeof questions));
+      const { count } = find(all, question, { loose: true });
+      expect(count, lang).toBeGreaterThan(0);
+    }
+    const { groups } = find(pages, "Can I upload a file?", { loose: true });
+    expect(groups[0].entries[0].path).toBe("/assets/uploads");
+    expect(find(pages, "xqzw blorp", { loose: true }).count).toBe(0);
+  });
 });

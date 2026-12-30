@@ -49,6 +49,9 @@ export const ROUTES = {
   help: "/console/help",
 } as const;
 
+/** Runway's own, on another site. */
+export const HELP_CENTER = "https://help.runwayml.com/";
+
 export interface NavItem {
   label: string;
   path: string;
