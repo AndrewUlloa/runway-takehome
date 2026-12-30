@@ -57,6 +57,18 @@ html:has(.shell) {
   color: var(--color-text-tertiary);
 }
 
+/* With wide text spacing the links scroll, so the header still fits. The
+   padding leaves room for the focus ring. */
+@media (768px <= width < 1280px) {
+  .site-nav {
+    min-width: 0;
+    margin: -4px;
+    padding: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
 .site-nav a {
   position: relative;
   color: var(--color-text-secondary);
