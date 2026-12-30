@@ -489,7 +489,6 @@ ${t("Everything here is simulated. The address is a fixed example, the secret si
     description: "See an example of how new terms could be announced.",
     art: CONSOLE_ART,
     related: [ROUTES.policy, ROUTES.console, ROUTES.credits],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("Runway's terms aren't really changing. This page shows how the console could tell you when they do.")}
 
@@ -511,7 +510,6 @@ ${t("Everything here is made up. Your answer isn't saved and binds you to nothin
     description: "Try a proposal for email settings in the console.",
     art: CONSOLE_ART,
     related: [ROUTES.status, ROUTES.usage, ROUTES.console],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("Choose which emails you get. A few are always on, because you need them to keep your app running.")}
 
@@ -531,7 +529,6 @@ ${t("Everything here is simulated. The addresses and the code are samples, no em
     description: "Export the demo account's usage by day, hour or request.",
     art: CONSOLE_ART,
     related: [ROUTES.usage, ROUTES.requests, ROUTES.emails],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("Export usage for one project or all of them.")} ${t("The totals match the Usage page.")}
 
