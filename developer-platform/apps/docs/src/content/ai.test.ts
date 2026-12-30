@@ -549,6 +549,20 @@ describe("translated pages", () => {
       ],
       ...Object.fromEntries(
         [
+          "AskForm.tsx",
+          "Enterprise.tsx",
+          "Pilot.tsx",
+          "rows.tsx",
+          "Setup.tsx",
+          "SetupDialog.tsx",
+          "Signing.tsx",
+        ].map((file) => [
+          `apps/platform/src/components/console/enterprise/${file}`,
+          ["shared", "console", "contract", "enterprise"] as Group[],
+        ]),
+      ),
+      ...Object.fromEntries(
+        [
           "AnswerDialog.tsx",
           "Approvals.tsx",
           "AskDialog.tsx",

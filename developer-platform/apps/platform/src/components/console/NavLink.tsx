@@ -17,6 +17,7 @@ export const FILTERED: readonly (string | null)[] = [
 /** Pages with no link of their own, and the one they open from. */
 const PARENTS: Record<string, string> = {
   contract: "billing",
+  enterprise: "billing",
   status: "help",
   retiring: "help",
   terms: "policy",

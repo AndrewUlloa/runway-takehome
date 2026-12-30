@@ -15,6 +15,7 @@ import {
   keeperOf,
   kindOf,
   leavers,
+  liveLinks,
   nextGuest,
   organizationOf,
   ownerOf,
@@ -32,7 +33,8 @@ import {
   whoMay,
   workingKeysOf,
 } from "./organization";
-import { emptyState, settle } from "./store";
+import { PRESETS } from "./presets";
+import { type DemoState, emptyState, type Share, settle } from "./store";
 
 const now = new Date(2026, 11, 29, 14).getTime();
 const sample = loadSample(
@@ -259,6 +261,28 @@ describe("a new owner", () => {
     expect(leavers(after)).toEqual([]);
     expect(workingKeysOf(after, "Mei Tanaka", now).length).toBeGreaterThan(0);
   });
+});
+
+test("closing turns off public links, and reopening brings back the same ones", () => {
+  const link = (id: string, on: boolean): Share => ({
+    ...PRESETS[1].draft,
+    id,
+    title: id,
+    alt: "",
+    showPrompt: false,
+    createdAt: now,
+    on,
+  });
+  const state = {
+    ...sample,
+    shares: [link("on", true), link("off", false), link("reported", true)],
+    reported: ["reported"],
+  };
+  const names = (state: DemoState) => liveLinks(state).map(({ id }) => id);
+  expect(names(state)).toEqual(["on"]);
+  const shut = close(state, now);
+  expect(names(shut)).toEqual([]);
+  expect(names(reopen(shut, now))).toEqual(["on"]);
 });
 
 test("closing stops every key, and reopening leaves them off", () => {

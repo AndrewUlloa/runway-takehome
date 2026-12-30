@@ -23,6 +23,7 @@ const PAGES = [
   "console/settings",
   "console/security",
   "console/contract",
+  "console/enterprise",
   "console/members",
   "console/overview",
   "console/approvals",

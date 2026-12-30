@@ -42,7 +42,8 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/console/overview` | The people and projects of an organization. Needs a second person |
 | `/console/members` | Invite people, change roles and projects, remove someone or leave. Add `?example=ended` for an invitation nobody answered, or `?example=error` |
 | `/console/approvals` | Ask for credits or a role, and answer as someone who can. **Use this demo as** in the account menu switches between them |
-| `/console/organization` | Rename, transfer, leave, close and reopen the organization. Add `?example=error` for the page when it can't load |
+| `/console/organization` | Rename, transfer, leave, close and reopen the organization. Add `?example=error` for the page when it can't load, or `?example=contract` for an organization that pays by contract |
+| `/console/enterprise` | Ask about a contract. **Choose an example** goes on to a pilot, the signatures and the setup list, such as `?example=active` |
 | `/console/keys?review` | Decide about the keys of someone who left. Opens after you remove a person with working keys |
 | `/organization/join?invitation=noor` | An invitation, once the example organization is loaded. Add `&example=` with `new`, `wrong-account`, `ended` or `withdrawn` to see the other answers |
 | `/console/limits` | See what the tier allows, set caps, and ask for higher limits. Add `?example=near` to see a limit that is close, and pick other examples there |

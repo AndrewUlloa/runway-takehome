@@ -142,6 +142,7 @@ ${entry(ROUTES.routers)}
 ${entry(ROUTES.settings)}
 ${entry(ROUTES.security)}
 ${entry(ROUTES.contract)}
+${entry(ROUTES.enterprise)}
 ${entry(ROUTES.overview)}
 ${entry(ROUTES.members)}
 ${entry(ROUTES.approvals)}
