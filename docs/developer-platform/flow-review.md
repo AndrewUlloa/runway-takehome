@@ -414,7 +414,7 @@ The member and admin-request states are in R3, so they don't count against R1. S
 | D1 | Minor | Playground menu | Eight items do nothing | Create, Compare, History, Shared and four starting points are gray text with no reason. The playground spec shows a link only when its page is live | Hide them until their pages exist |
 | D2 | Minor | Account menu | Nobody can log out | The menu has languages and Start the demo over. There is a Log in page, but no way to reach it again without clearing everything | Add Log out |
 | D3 | Minor | Playground, Code | It asks for a key you already have | With two keys and 1,000 credits, it still says "You need an API key" and offers Create API key | When there is a working key, say so and link to it |
-| D4 | Minor | Console, Usage | Usage says "No usage yet" after five playground runs | Requests lists all five, with 104 trial credits charged | Count them, or say that playground runs are in Requests |
+| D4 | Minor | Console, Usage | Usage says "No usage yet" after five playground runs | Requests lists all five, with 99 trial credits charged | Count them, or say that playground runs are in Requests |
 
 ### Emails
 
