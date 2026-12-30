@@ -22,7 +22,7 @@ Rules for going live:
 | Group | Builder | Blocked by | Next |
 | --- | --- | --- | --- |
 | 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Every page is live, including log in, reset password, support and key detail. Fixes from the accessibility check (PR 45) and the mixed languages are on their way. Keyboard, screen reader and zoom checks need the built pages |
-| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility hasn't reviewed the new export | 210 pages are live, including the API reference and 91 model pages. The last 38 docs pages (PR 42) and the first 42 pages in four more languages (PR 44) are in the next publish |
+| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility needs the light tablet screen for DOC-1 | 210 pages are live, including the API reference and 91 model pages. The last 38 docs pages (PR 42) and the first 42 pages in four more languages (PR 44) are in the next publish |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
 | 4. Playground, other pages | Build the working playground | Nothing for publishing. The missing gift, compare and shared link screens (P18 to P20) are drawn and pass flow at `04c8c50`, so all 11 playground flows pass flow | All seven pages are built (PR 29, `67dccc5`), with Past runs. They go live in the publish after the next one. Sending gifts and sharing comparisons can now be built |
 | 5. Console, later pages | Build remaining console pages | Design, for the rest. Project settings, environments and Model Routers pass all three reviews. Webhooks, API status, retired models, policy and Members wait only for visual. Four flows have no screens yet, and Design API key console owns all of them | Project settings is built (PR 40). Model Routers is next, then Enterprise, then the pages that wait for visual |
@@ -32,14 +32,14 @@ Rules for going live:
 
 | Page | Address | Flow | Visual | Flow review | Access. | Access. on the built page |
 | --- | --- | --- | --- | --- | --- | --- |
-| Quickstart | `/guides/quickstart` | DOC-1 | Open | Pass, at PR 31 | Open | Fails at all sizes |
-| Sign up | `/sign-up` | ACC-1 | Pass | Pass | Pass | Passes on phone and desktop, fails on tablet |
-| API keys | `/console/keys` | KEY-1, KEY-4 | Pass | Pass | Pass | Fails at all sizes |
+| Quickstart | `/guides/quickstart` | DOC-1 | Open | Pass, at PR 31 | Open, one screen missing | Passes |
+| Sign up | `/sign-up` | ACC-1 | Pass | Pass | Pass | Passes |
+| API keys | `/console/keys` | KEY-1, KEY-4 | Pass | Pass | Pass | Creating a key and key details pass |
 | Add credits | `/console/billing` | BIL-1 | Pass | Pass | Pass | Passes |
-| Playground | `/playground` | PLY-1 to PLY-5 | Fail | Pass, on the corrected drawings | Open, PLY-4 fails | Passes on desktop, fails on phone and tablet |
+| Playground | `/playground` | PLY-1 to PLY-5 | Fail | Pass, on the corrected drawings | Pass, PLY-1 to PLY-4 | Passes |
 | Component reference | `/components` | None | Not applicable | Not applicable | Not applicable | Not reviewed |
 
-The built pages were checked in a local build at `5b1e388`. Two findings block them: moving back with Shift+Tab hides the focused control behind a fixed bar (BLD-A), and a screen reader likely doesn't read the "Copy your key now" step (BLD-B). The Next.js and demo threads have both, with fixes. No real screen reader, Safari, Firefox or phone has been used yet.
+The built pages were checked again in local builds, up to `31746d4`, and both blocking findings (BLD-A and BLD-B) are fixed. All docs pages pass at `0d50d9f`. In the console, everything built passes in English except Project settings: if the connection drops with a dialog open, the main button turns off without saying why. The live version doesn't have the last fixes to Home, Requests and key details yet (PR 45). No real screen reader, Safari, Firefox or phone has been used yet.
 
 All but the component reference also exist in Japanese, Korean, French and Brazilian Portuguese. `llms.txt`, `llms-full.txt`, `openapi.json`, the Markdown versions and the agent skill are live too.
 
@@ -58,7 +58,7 @@ All but the component reference also exist in Japanese, Korean, French and Brazi
 
 ## 2. Docs
 
-The templates are reviewed, not each page. All docs templates share these results: visual open (three small findings), accessibility open.
+The templates are reviewed, not each page. All docs templates share these results: visual open (three small findings), accessibility open (one missing screen in DOC-1). The built docs pages pass accessibility.
 
 | Template | Flow | Flow review |
 | --- | --- | --- |
@@ -118,18 +118,18 @@ All five languages: the Quickstart is live in all five, and 42 more docs pages a
 
 | Page | Address | Flow | Visual | Flow review | Access. | Live |
 | --- | --- | --- | --- | --- | --- | --- |
-| Release list | `/releases` | DOC-4 | Open | Pass, in the build | Open | Yes, in English |
-| Release post | `/releases/{slug}` | DOC-4 | Open | Pass, in the build | Open | Yes, in English |
+| Release list | `/releases` | DOC-4 | Open | Pass, in the build | Pass, in the build | Yes, in English |
+| Release post | `/releases/{slug}` | DOC-4 | Open | Pass, in the build | Pass, in the build | Yes, in English |
 | Redesign blog post | `/blog/rebuilding-the-docs`, owned by Write the redesign blog post | DOC-4 | In review | Not reviewed | Not reviewed | Yes, as an unlisted draft in English |
-| Changelog | `/changelog` | DOC-4 | Open | Pass, in the build | Open | Yes, in English |
+| Changelog | `/changelog` | DOC-4 | Open | Pass, in the build | Pass, in the build | Yes, in English |
 | Feeds | `/releases/rss.xml`, `/changelog/rss.xml` | DOC-4 | Not applicable | Not applicable | Not applicable | Yes |
-| Docs search | Opens over any docs page | DOC-6 | Open | Pass | Open | Yes |
+| Docs search | Opens over any docs page | DOC-6 | Open | Pass | Pass, in the build | Yes |
 
 ## 4. Playground, other pages
 
 | Page | Address | Flow | Visual | Flow review | Access. | Live |
 | --- | --- | --- | --- | --- | --- | --- |
-| Model workspace | `/playground/{model}` | PLY-3 | Fail | Pass | Open | No |
+| Model workspace | `/playground/{model}` | PLY-3 | Fail | Pass | Pass | No |
 | Compare models | `/playground/compare` | PLY-10 | Fail | Pass | Not reviewed | No |
 | Past runs | `/playground/history` | PLY-3 | Not reviewed | Pass | Not reviewed | No |
 | Import from Runway | Opens over the playground | PLY-6 | Fail | Pass | Not reviewed | No |
@@ -149,10 +149,10 @@ The flow review has read 29 of these flows as designs: 27 pass, and KEY-6 and KE
 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
-| Performance | USE-2, INT-3 | R2 | Passes flow. INT-3 passes accessibility. USE-2 waits for a recheck of its paused lines. Visual open |
-| Limits | LIM-1, LIM-2, LIM-3 | R2 | Passes flow. Accessibility and visual wait for a recheck |
-| Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | Passes flow and accessibility, visual open. Legal is checking if how to stop autobilling must show beside the button on phones |
-| Key expiry, rotation and caps | KEY-2, KEY-3, KEY-5, KEY-7 | R2 | KEY-2, KEY-3 and KEY-5 pass flow. KEY-7 fails: the cap doesn't say that running tasks finish, and follows a different rule from a project cap (T77) |
+| Performance | USE-2, INT-3 | R2 | Passes flow and accessibility, visual open |
+| Limits | LIM-1, LIM-2, LIM-3 | R2 | Passes flow. LIM-1 and LIM-2 pass accessibility, and LIM-3 has a small gap. Visual open |
+| Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | Passes flow. BIL-2 and BIL-5 pass accessibility, and BIL-3 has a small gap. Visual open. Legal is checking if how to stop autobilling must show beside the button on phones |
+| Key expiry, rotation and caps | KEY-2, KEY-3, KEY-5, KEY-7 | R2 | KEY-2, KEY-3 and KEY-5 pass flow and accessibility, visual open. KEY-7 passes accessibility. It fails flow: the cap doesn't say that running tasks finish, and follows a different rule from a project cap (T77) |
 | Project settings and environments, `/console/settings` | PRJ-2, PRJ-3 | R2 | Passes all three. In the next publish, PR 40 |
 | Model Routers | PRJ-4 | R2 | Passes all three |
 | Webhooks | INT-1 | R2 | Passes flow and accessibility, visual open |
