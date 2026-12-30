@@ -5871,6 +5871,18 @@
       "ko": "이 결정에 이의 제기",
       "fr": "Contester cette décision",
       "pt-br": "Recorrer desta decisão"
+    },
+    "Examples": {
+      "ja": "例",
+      "ko": "예시",
+      "fr": "Exemples",
+      "pt-br": "Exemplos"
+    },
+    "Choose an example": {
+      "ja": "例を選ぶ",
+      "ko": "예시 선택",
+      "fr": "Choisir un exemple",
+      "pt-br": "Escolher um exemplo"
     }
   },
   "nav": {
@@ -9371,18 +9383,6 @@
       "ko": "{cap} 중 {used}",
       "fr": "{used} sur {cap}",
       "pt-br": "{used} de {cap}"
-    },
-    "Examples": {
-      "ja": "例",
-      "ko": "예시",
-      "fr": "Exemples",
-      "pt-br": "Exemplos"
-    },
-    "Choose an example": {
-      "ja": "例を選ぶ",
-      "ko": "예시 선택",
-      "fr": "Choisir un exemple",
-      "pt-br": "Escolher um exemplo"
     },
     "Use this demo as": {
       "ja": "このデモを使う人",
@@ -24441,6 +24441,18 @@
       "ko": "그 이전 {count}일보다 {amount} 늘었습니다.",
       "fr": "{amount} de plus que les {count} jours précédents.",
       "pt-br": "{amount} a mais que nos {count} dias anteriores."
+    },
+    "Your invitation": {
+      "ja": "招待",
+      "ko": "초대",
+      "fr": "Votre invitation",
+      "pt-br": "Seu convite"
+    },
+    "You left": {
+      "ja": "退出しました",
+      "ko": "나왔습니다",
+      "fr": "Vous avez quitté l’organisation",
+      "pt-br": "Você saiu"
     }
   },
   "webhooks": {

@@ -412,7 +412,7 @@ describe("translated pages", () => {
         "console",
         "billing",
       ],
-      "apps/platform/src/components/console/ExampleChooser.tsx": ["console"],
+      "apps/platform/src/components/console/ExampleChooser.tsx": ["shared"],
       "apps/platform/src/components/console/Keys.tsx": [
         "shared",
         "console",
