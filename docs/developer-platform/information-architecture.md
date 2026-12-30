@@ -32,6 +32,7 @@ Today (Live) a project holds its own members, credits, keys and billing. There i
 - An individual gets an organization too, but the console never uses the word until they invite someone or add a second project.
 - On migration, each existing project becomes one organization containing one project, with every existing key in Production. No key, balance or limit changes. Merging organizations is optional.
 - Balance, tier and limits belong to the organization. A project can be given a monthly spend cap. Otherwise extra projects would multiply limits.
+- Archiving a project disables its keys for good and keeps its usage history and saved creations. It can be restored at any time, but needs new keys. There is no deadline, because one would add a state without protecting anything (Proposed).
 
 ## Docs
 
