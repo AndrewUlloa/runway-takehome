@@ -1,4 +1,8 @@
-import { COPY_MOTION } from "@repo/shared/CopyButton";
+import {
+  COPY_MOTION,
+  CopyState,
+  type CopyStatus,
+} from "@repo/shared/CopyButton";
 import { useText } from "@repo/shared/content/text";
 import { cn } from "@repo/shared/lib/utils";
 import { Button } from "@repo/shared/ui/button";
@@ -164,7 +168,10 @@ export function Thumb({
   second?: Picture;
   icon?: "clock" | "alert" | "gift";
 }) {
-  const box = "aspect-video w-24 flex-none rounded-lg";
+  const box = cn(
+    "flex-none rounded-lg",
+    icon === "gift" ? "size-13.5" : "aspect-video w-24",
+  );
   if (still && second)
     return (
       <span className={cn(box, "flex gap-0.5 overflow-hidden")}>
@@ -236,7 +243,7 @@ export function CopyItem({
   children: string;
 }) {
   const { t } = useText();
-  const [state, setState] = useState<"idle" | "copied" | "failed">("idle");
+  const [state, setState] = useState<CopyStatus>("idle");
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   const copy = async () => {
@@ -256,11 +263,13 @@ export function CopyItem({
   return (
     <DropdownMenuItem closeOnClick={false} onClick={copy}>
       <span aria-live="polite">
-        {
-          { idle: children, copied: t("Copied"), failed: t("Couldn't copy") }[
-            state
-          ]
-        }
+        <CopyState state={state}>
+          {
+            { idle: children, copied: t("Copied"), failed: t("Couldn't copy") }[
+              state
+            ]
+          }
+        </CopyState>
       </span>
     </DropdownMenuItem>
   );

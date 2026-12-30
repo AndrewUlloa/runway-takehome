@@ -222,6 +222,30 @@ ${linked("To see single calls, open [requests].", ROUTES.requests)}
 `,
   }),
   ...page({
+    path: ROUTES.performance,
+    langs: ["en"],
+    title: "Performance",
+    summary:
+      "How long each model's requests take, how long they wait, and how many run at once.",
+    description: "See how long requests take in a sample account, and why.",
+    art: CONSOLE_ART,
+    related: [ROUTES.requests, ROUTES.limits, ROUTES.usage],
+    body: (t, linked) => `
+${t("Choose a time, a model and a key. Models are never mixed, because each one takes a different time.")}
+
+- **${t("Typical time to result")}.** ${t("Half of the requests were faster and half were slower. It needs at least five requests.")}
+- **${t("Waiting in the queue")}.** ${t("When this grows, more requests are sent than the account's limit can run at once. They still finish.")}
+- **${t("Making the video")}.** ${t("When this grows, Runway is slower than usual.")}
+- **${t("Successful")}.** ${t("Prompts that were refused aren't counted.")}
+
+${t("With fewer than 20 requests, the page lists each one. View as table shows the numbers in the charts.")}
+
+${t("The times in this demo are made up.")}
+
+${linked("To raise what can run at once, see [Limits].", ROUTES.limits)}
+`,
+  }),
+  ...page({
     path: ROUTES.requests,
     title: "Requests",
     summary:
@@ -543,6 +567,50 @@ ${t("Owners and admins see what is new for a team. Everyone else sees what their
 ${t("Everything here is simulated.")}
 
 ${linked("Choose roles in [Members].", ROUTES.members)}
+`,
+  }),
+  ...page({
+    path: ROUTES.approvals,
+    title: "Approvals",
+    summary:
+      "Ask for what your role can't do, such as buying credits, and answer what others ask for.",
+    description: "Try asking for credits or a role in a sample organization.",
+    art: CONSOLE_ART,
+    related: [ROUTES.members, ROUTES.credits, ROUTES.organization],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("A Developer or Viewer can ask for credits or for another role. A request ends after 7 days without an answer.")}
+
+${t("Owners and admins see every request. Billing admins see requests for credits. Saying yes does it at once.")}
+
+${t("Everything here is simulated. No email is sent, and nothing is charged.")}
+
+${linked("See what each role can do in [Members].", ROUTES.members)}
+`,
+  }),
+  ...page({
+    path: ROUTES.organization,
+    title: "Organization settings",
+    summary:
+      "Rename an organization, make someone else the owner, leave it, or close it.",
+    description: "Try transferring or closing a sample organization.",
+    art: CONSOLE_ART,
+    related: [ROUTES.members, ROUTES.approvals, ROUTES.security],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("Only the owner can rename, transfer or close the organization. Anyone else can leave it.")}
+
+## ${t("Transfer")}
+
+${t("The new owner has 7 days to accept. Until then, nothing changes.")}
+
+## ${t("Close")}
+
+${t("Every key stops at once. The owner can reopen the organization for 30 days, but the old keys stay off.")}
+
+${t("Everything here is simulated.")}
+
+${linked("See who is in the organization in [Members].", ROUTES.members)}
 `,
   }),
   ...page({

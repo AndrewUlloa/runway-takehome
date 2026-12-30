@@ -6,15 +6,22 @@ export const Stat = ({
   value,
   note,
   large,
+  tone,
 }: {
   label: string;
   value: ReactNode;
   note?: ReactNode;
   large?: boolean;
+  /** Marks the detail as something to look into. */
+  tone?: "warning";
 }) => (
   <div className="stat" data-large={large || undefined}>
     <p className="stat-label">{label}</p>
     <p className="stat-value">{value}</p>
-    {note && <p className="stat-note">{note}</p>}
+    {note && (
+      <p className="stat-note" data-tone={tone}>
+        {note}
+      </p>
+    )}
   </div>
 );

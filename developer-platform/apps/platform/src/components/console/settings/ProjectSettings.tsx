@@ -392,6 +392,7 @@ function SettingsPage({
             </div>
           </section>
         )}
+        {people.account}
       </div>
       <Dialog
         {...steps[step]()}

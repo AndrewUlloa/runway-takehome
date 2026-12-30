@@ -56,6 +56,19 @@ export const giftable = (state: DemoState, now = Date.now()) =>
       ),
   );
 
+/** What an account that closes leaves behind, by where the credits came from. */
+export function creditsOnRecord(state: DemoState, now = Date.now()) {
+  const { paid, trial } = balance(state, now);
+  const purchased = giftable(state, now);
+  return {
+    purchased,
+    gifted: paid - purchased,
+    trial,
+    /** Gifts that nobody has claimed yet. They still can. */
+    sent: state.sentGifts.filter((gift) => giftStatus(gift, now) === "waiting"),
+  };
+}
+
 /** Reads what someone typed, such as "1,500". */
 export const readCredits = (typed: string) => {
   const digits = typed.replace(/[\s,.'’]/g, "");

@@ -17,47 +17,22 @@ import { isArchived } from "@repo/shared/sim/settings";
 import { updateDemo } from "@repo/shared/sim/use-demo";
 import { ButtonLink } from "@repo/shared/ui/button";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { Loading, Message } from "../Message";
+import { Loading } from "../Message";
 import { Notice } from "../Notice";
-import { SampleButton } from "../SampleButton";
 import { takeFlag } from "../use-account";
 import { type Console, useClock, useConsole } from "../use-console";
+import { NoTeam } from "./NoTeam";
 import { projectsFor, roleName } from "./roles";
 
 const DAYS = 30;
 
 /** What an organization has, and what this person can do in it. */
 export const Overview = localized(function Overview() {
-  const { t, to } = useText();
+  const { t } = useText();
   const view = useConsole();
   if (!view) return <Loading label={t("Loading overview")} />;
   if (isTeam(view.state)) return <Team {...view} />;
-  return (
-    <>
-      <div className="console-head">
-        <div>
-          <h1>{t("Overview")}</h1>
-        </div>
-      </div>
-      <Message
-        actions={
-          <>
-            <ButtonLink
-              href={`${to(ROUTES.settings)}#people`}
-              size="lg"
-              variant="primary"
-            >
-              {t("Invite people")}
-            </ButtonLink>
-            <SampleButton state={view.state} />
-          </>
-        }
-        title={t("You're the only person here")}
-      >
-        {t("This page appears once someone joins your team.")}
-      </Message>
-    </>
-  );
+  return <NoTeam state={view.state} title={t("Overview")} />;
 });
 
 interface Row {
@@ -149,6 +124,11 @@ function Team({ state }: Console) {
       body: t("{name} can change your role and your projects", {
         name: helper?.name ?? "",
       }),
+      action: (
+        <ButtonLink href={to(ROUTES.approvals)} size="page" variant="secondary">
+          {t("Ask")}
+        </ButtonLink>
+      ),
     },
   ];
   const team: Row[] = [

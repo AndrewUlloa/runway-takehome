@@ -4070,6 +4070,26 @@
       "ko": "요청 보내기",
       "fr": "Envoyer la demande",
       "pt-br": "Enviar pedido"
+    },
+    "We couldn't copy the link. Select it above and copy it yourself.": {},
+    "Turn on autobilling": {},
+    "Link": {
+      "ja": "リンク",
+      "ko": "링크",
+      "fr": "Lien",
+      "pt-br": "Link"
+    },
+    "See usage and requests": {},
+    "Choose at least one.": {},
+    "Failing": {},
+    "Open Requests": {},
+    "This is a fixed example, so you can't edit it.": {},
+    "Send again": {},
+    "Result": {
+      "ja": "結果",
+      "ko": "결과",
+      "fr": "Résultat",
+      "pt-br": "Resultado"
     }
   },
   "nav": {
@@ -4536,7 +4556,6 @@
     "Turn off autobilling?": {},
     "Turn on again": {},
     "Turn on and pay {total}": {},
-    "Turn on autobilling": {},
     "United States": {},
     "Update": {},
     "Update card": {},
@@ -5002,7 +5021,8 @@
     "Keys that belong to {name}": {},
     "Show every key": {},
     "No keys here belong to {name}.": {},
-    "Belongs to": {}
+    "Belongs to": {},
+    "Ask for another role": {}
   },
   "playground": {
     "A sample address, filled in for you. You can't type your own in this demo.": {
@@ -5244,12 +5264,6 @@
       "ko": "예약됨",
       "fr": "Réservé",
       "pt-br": "Reservado"
-    },
-    "Result": {
-      "ja": "結果",
-      "ko": "결과",
-      "fr": "Résultat",
-      "pt-br": "Resultado"
     },
     "Run": {
       "ja": "実行",
@@ -6682,6 +6696,127 @@
       "ko": "언어",
       "fr": "Langue",
       "pt-br": "Idioma"
+    },
+    "{organization} is open again": {},
+    "Your account is open again": {},
+    "Your projects and credits are back. Create new keys for your apps, because the old ones stay off.": {},
+    "Download receipts": {},
+    "You can't change anything until you're connected again.": {
+      "ja": "接続が戻るまで、変更はできません。",
+      "ko": "다시 연결될 때까지 아무것도 변경할 수 없습니다.",
+      "fr": "Vous ne pouvez rien modifier tant que vous êtes hors ligne.",
+      "pt-br": "Você não pode mudar nada até se reconectar."
+    },
+    "{organization} is closed": {},
+    "Your account is closed": {},
+    "You closed it on {date}.": {},
+    "{name} closed it on {date}.": {},
+    "You can't use {organization} right now": {},
+    "Its keys have stopped working, so apps that use them get a 401 error.": {},
+    "{name} can reopen it until {date}.": {},
+    "It can't be reopened anymore": {},
+    "The 30 days ended on {date}, and its stored files were deleted. Contact support about purchased credits.": {},
+    "Reopen {organization}": {},
+    "Reopen account": {},
+    "You can reopen it until {date}": {},
+    "After that, stored files are deleted and trial credits end. Contact support about purchased credits.": {},
+    "What stays on record": {},
+    "Purchased credits": {},
+    "Credits from gifts": {},
+    "Trial credits": {},
+    "{credits}, until {date}": {},
+    "Keys": {
+      "ja": "キー",
+      "ko": "키",
+      "fr": "Clés",
+      "pt-br": "Chaves"
+    },
+    "Deleted": {},
+    "Reopening…": {},
+    "Reopen": {},
+    "Projects, credits and files come back as they were.": {},
+    "Reopen {organization}?": {},
+    "Reopen your account?": {},
+    "It's still closed": {},
+    "Nothing was lost.": {},
+    "Stay off. Create new ones for your apps": {},
+    "Stays off until you turn it on": {},
+    "Members": {},
+    "{count} gift you sent": {},
+    "{count} gifts you sent": {},
+    "{count}, turned off": {},
+    "{count}, all off": {},
+    "{count} person can use it again": {},
+    "{count} people can use it again": {},
+    "Continue as {name}": {},
+    "Ask for credits": {},
+    "Approvals": {},
+    "Organization settings": {},
+    "At once": {},
+    "If it happens again, check the status page or contact support with request {id}.": {},
+    "Last 30 days": {
+      "ja": "過去30日間",
+      "ko": "최근 30일",
+      "fr": "30 derniers jours",
+      "pt-br": "Últimos 30 dias"
+    },
+    "Last 7 days": {
+      "ja": "過去7日間",
+      "ko": "최근 7일",
+      "fr": "7 derniers jours",
+      "pt-br": "Últimos 7 dias"
+    },
+    "No requests yet": {
+      "ja": "リクエストはまだありません",
+      "ko": "아직 요청이 없습니다",
+      "fr": "Aucune requête pour l’instant",
+      "pt-br": "Nenhuma requisição ainda"
+    },
+    "Open Requests": {},
+    "Requests are waiting": {},
+    "See options": {},
+    "Send a request with one of your keys.": {
+      "ja": "いずれかのキーでリクエストを送ってください。",
+      "ko": "키 중 하나로 요청을 보내세요.",
+      "fr": "Envoyez une requête avec l’une de vos clés.",
+      "pt-br": "Envie uma requisição com uma das suas chaves."
+    },
+    "The numbers are made up.": {},
+    "Time": {
+      "ja": "所要時間",
+      "ko": "소요 시간",
+      "fr": "Durée",
+      "pt-br": "Duração"
+    },
+    "Total": {
+      "ja": "合計",
+      "ko": "합계",
+      "fr": "Total",
+      "pt-br": "Total"
+    },
+    "Typical time to result": {
+      "ja": "結果までの標準的な時間",
+      "ko": "결과까지 걸리는 일반적인 시간",
+      "fr": "Délai habituel jusqu’au résultat",
+      "pt-br": "Tempo típico até o resultado"
+    },
+    "Updates paused": {
+      "ja": "更新を一時停止しています",
+      "ko": "업데이트가 일시 중지됨",
+      "fr": "Mises à jour suspendues",
+      "pt-br": "Atualizações pausadas"
+    },
+    "View as table": {
+      "ja": "表で見る",
+      "ko": "표로 보기",
+      "fr": "Voir sous forme de tableau",
+      "pt-br": "Ver como tabela"
+    },
+    "{environment} key.": {
+      "ja": "{environment}のキー。",
+      "ko": "{environment} 키.",
+      "fr": "Clé {environment}.",
+      "pt-br": "Chave de {environment}."
     }
   },
   "home": {
@@ -6889,12 +7024,6 @@
       "fr": "{failed} échecs sur {count}, dont {unpaid} avec une erreur 402",
       "pt-br": "{failed} de {count} falharam, {unpaid} com erro 402"
     },
-    "Typical time to result": {
-      "ja": "結果までの標準的な時間",
-      "ko": "결과까지 걸리는 일반적인 시간",
-      "fr": "Délai habituel jusqu’au résultat",
-      "pt-br": "Tempo típico até o resultado"
-    },
     "No results yet": {
       "ja": "結果はまだありません",
       "ko": "아직 결과가 없습니다",
@@ -7041,12 +7170,6 @@
       "fr": "aujourd’hui",
       "pt-br": "hoje"
     },
-    "Last 7 days": {
-      "ja": "過去7日間",
-      "ko": "최근 7일",
-      "fr": "7 derniers jours",
-      "pt-br": "Últimos 7 dias"
-    },
     "Credits, last 7 days": {
       "ja": "クレジット、過去7日間",
       "ko": "크레딧, 최근 7일",
@@ -7058,12 +7181,6 @@
       "ko": "최근 7일",
       "fr": "7 derniers jours",
       "pt-br": "últimos 7 dias"
-    },
-    "Last 30 days": {
-      "ja": "過去30日間",
-      "ko": "최근 30일",
-      "fr": "30 derniers jours",
-      "pt-br": "Últimos 30 dias"
     },
     "This month": {
       "ja": "今月",
@@ -7113,12 +7230,6 @@
       "fr": "Aucune utilisation pour l’instant",
       "pt-br": "Nenhum uso ainda"
     },
-    "Send a request with one of your keys.": {
-      "ja": "いずれかのキーでリクエストを送ってください。",
-      "ko": "키 중 하나로 요청을 보내세요.",
-      "fr": "Envoyez une requête avec l’une de vos clés.",
-      "pt-br": "Envie uma requisição com uma das suas chaves."
-    },
     "It shows up here within an hour, and in Requests right away.": {
       "ja": "ここには1時間以内に、「リクエスト」にはすぐに表示されます。",
       "ko": "여기에는 1시간 안에, 요청 페이지에는 바로 표시됩니다.",
@@ -7142,12 +7253,6 @@
       "ko": "다시 연결될 때까지 필터와 다운로드를 사용할 수 없습니다.",
       "fr": "Les filtres et les téléchargements sont indisponibles jusqu’à votre reconnexion.",
       "pt-br": "Filtros e downloads ficam indisponíveis até você se reconectar."
-    },
-    "{environment} key.": {
-      "ja": "{environment}のキー。",
-      "ko": "{environment} 키.",
-      "fr": "Clé {environment}.",
-      "pt-br": "Chave de {environment}."
     },
     "Refunded tasks are left out.": {
       "ja": "返却されたタスクは含まれません。",
@@ -7214,12 +7319,6 @@
       "ko": "차트 보기",
       "fr": "Voir le graphique",
       "pt-br": "Ver gráfico"
-    },
-    "View as table": {
-      "ja": "表で見る",
-      "ko": "표로 보기",
-      "fr": "Voir sous forme de tableau",
-      "pt-br": "Ver como tabela"
     },
     "Compare with all models": {
       "ja": "すべてのモデルと比べる",
@@ -7292,12 +7391,6 @@
       "ko": "날짜",
       "fr": "Jour",
       "pt-br": "Dia"
-    },
-    "Total": {
-      "ja": "合計",
-      "ko": "합계",
-      "fr": "Total",
-      "pt-br": "Total"
     },
     "Show all {count} days": {
       "ja": "{count}日分をすべて表示",
@@ -7396,12 +7489,6 @@
       "ko": "요청 검색",
       "fr": "Rechercher une requête",
       "pt-br": "Buscar requisições"
-    },
-    "Time": {
-      "ja": "所要時間",
-      "ko": "소요 시간",
-      "fr": "Durée",
-      "pt-br": "Duração"
     },
     "{time} so far": {
       "ja": "{time}経過",
@@ -7691,12 +7778,6 @@
       "fr": "Chargement des requêtes",
       "pt-br": "Carregando requisições"
     },
-    "No requests yet": {
-      "ja": "リクエストはまだありません",
-      "ko": "아직 요청이 없습니다",
-      "fr": "Aucune requête pour l’instant",
-      "pt-br": "Nenhuma requisição ainda"
-    },
     "Requests show up here right away, with their status, cost and anything that went wrong.": {
       "ja": "リクエストはすぐにここに表示され、状態、料金、問題の内容を確認できます。",
       "ko": "요청은 상태, 비용, 문제 내용과 함께 여기에 바로 표시됩니다.",
@@ -7738,12 +7819,6 @@
       "ko": "업데이트 일시 중지",
       "fr": "Suspendre les mises à jour",
       "pt-br": "Pausar atualizações"
-    },
-    "Updates paused": {
-      "ja": "更新を一時停止しています",
-      "ko": "업데이트가 일시 중지됨",
-      "fr": "Mises à jour suspendues",
-      "pt-br": "Atualizações pausadas"
     },
     "Search by request ID": {
       "ja": "リクエストIDで検索",
@@ -9452,23 +9527,11 @@
       "fr": "Titre",
       "pt-br": "Título"
     },
-    "Description for screen readers": {
-      "ja": "スクリーンリーダー用の説明",
-      "ko": "화면 낭독기용 설명",
-      "fr": "Description pour les lecteurs d’écran",
-      "pt-br": "Descrição para leitores de tela"
-    },
     "Show my prompt": {
       "ja": "プロンプトを表示する",
       "ko": "내 프롬프트 표시",
       "fr": "Afficher mon prompt",
       "pt-br": "Mostrar meu prompt"
-    },
-    "Confirm your rights to create the link.": {
-      "ja": "リンクを作成するには、権利があることを確認してください。",
-      "ko": "링크를 만들려면 권리가 있음을 확인하세요.",
-      "fr": "Confirmez vos droits pour créer le lien.",
-      "pt-br": "Confirme seus direitos para criar o link."
     },
     "Your link is ready": {
       "ja": "リンクができました",
@@ -9481,12 +9544,6 @@
       "ko": "페이지 열기",
       "fr": "Ouvrir la page",
       "pt-br": "Abrir página"
-    },
-    "Link": {
-      "ja": "リンク",
-      "ko": "링크",
-      "fr": "Lien",
-      "pt-br": "Link"
     },
     "In this demo, the page opens only in this browser.": {
       "ja": "このデモでは、ページはこのブラウザでのみ開きます。",
@@ -9854,12 +9911,6 @@
       "fr": "modèle",
       "pt-br": "modelo"
     },
-    "Anyone with the link can see it, and that {name} shared it. Search engines won't list it. Confirm your rights below to create the link.": {
-      "ja": "リンクを知っている人は誰でも、内容と{name}さんが共有したことを確認できます。検索エンジンには表示されません。リンクを作成するには、下で権利を確認してください。",
-      "ko": "링크가 있는 사람은 누구나 내용과 {name} 님이 공유했다는 사실을 볼 수 있습니다. 검색 엔진에는 표시되지 않습니다. 링크를 만들려면 아래에서 권리를 확인하세요.",
-      "fr": "Toute personne disposant du lien peut voir la page et savoir que {name} l’a partagée. Les moteurs de recherche ne la référenceront pas. Confirmez vos droits ci-dessous pour créer le lien.",
-      "pt-br": "Qualquer pessoa com o link pode ver a página e que {name} a compartilhou. Os buscadores não vão listá-la. Confirme seus direitos abaixo para criar o link."
-    },
     "I have the rights to share this, and permission from everyone shown or heard.": {
       "ja": "共有する権利があり、映っている人や声が入っている人全員の許可を得ています。",
       "ko": "공유할 권리가 있으며, 나오거나 들리는 모든 사람의 허락을 받았습니다.",
@@ -9992,9 +10043,7 @@
     "Anyone with the link can see it, and that {name} shared it. Search engines won't list it.": {},
     "{model} isn't included because it didn't finish.": {},
     "{models} aren't included because they didn't finish.": {},
-    "A comparison needs two or more results. Choose another, or share {model} by itself.": {},
     "A comparison needs two or more results.": {},
-    "Share only {model}": {},
     "{models}, didn't finish": {},
     "Not included": {},
     "Some of this wasn't on this page before. Confirm your rights to save.": {},
@@ -10028,7 +10077,17 @@
     "{name}'s pick": {},
     "Rainy truck, two models": {},
     "The same white truck in the rain, twice. One carries hay bales, and one carries a lit aquarium.": {},
-    "prices and run times": {}
+    "prices and run times": {},
+    "Description for screen readers (optional)": {},
+    "Check the rights box to create the link.": {},
+    "Creating link": {},
+    "If you cancel now, we don't make the page public.": {},
+    "We couldn't create the link. Nothing is public.": {},
+    "A comparison needs two or more results. Choose another, or [share {model} by itself].": {},
+    "AI-generated videos": {},
+    "AI-generated video": {},
+    "AI-generated image": {},
+    "Video {number} of {total}, {model}": {}
   },
   "import": {
     "Connect your Runway app account": {
@@ -12532,7 +12591,16 @@
     "Changed the projects {name} can use": {},
     "Withdrew the invitation for {name}": {},
     "Gave {name} {count} key": {},
-    "Gave {name} {count} keys": {}
+    "Gave {name} {count} keys": {},
+    "Renamed the organization to {name}": {},
+    "Asked {name} to become the owner": {},
+    "Took back the request to {name}": {},
+    "Declined to become the owner": {},
+    "{name} became the owner": {},
+    "Closed the organization": {},
+    "Reopened the organization": {},
+    "Declined a request from {name}": {},
+    "Added {credits} that {name} asked for": {}
   },
   "contract": {
     "Your payment for {id} is on its way": {
@@ -14272,7 +14340,6 @@
     "We couldn't turn on updates": {},
     "This is a sample. This demo sends no email.": {},
     "Tell me about": {},
-    "Choose at least one.": {},
     "Checking every service": {},
     "Everything works": {},
     "A model is slow": {},
@@ -14391,7 +14458,6 @@
     "Nothing in {project} calls it anymore.": {},
     "{count} failed since {date}.": {},
     "The last one was 2 minutes ago": {},
-    "Failing": {},
     "{count} requests in the last 7 days": {},
     "{count} requests in the last 30 days": {},
     "Stopped using it on {date}": {},
@@ -14549,11 +14615,9 @@
     "{model} is back on": {},
     "We lifted the restriction from {date}, so {organization} can use {model} again.": {},
     "Keep checking what your app sends, because new blocks can lead to another restriction.": {},
-    "Open Requests": {},
     "Restricted": {},
     "We suspended {organization} on {date} for breaking the Usage Policy on content that may violate the rights of others.": {},
     "API requests and the playground are off until further notice.": {},
-    "See usage and requests": {},
     "All projects, keys and the playground": {},
     "Found by": {},
     "Automated checks": {},
@@ -14579,7 +14643,6 @@
     "{organization} is restored": {},
     "We reviewed your appeal and lifted the suspension from {date}.": {},
     "API requests and the playground are back on.": {},
-    "Turn on autobilling": {},
     "Review API keys": {},
     "Check these": {},
     "Autobilling is still off": {},
@@ -14619,7 +14682,6 @@
     "2 minutes ago": {},
     "Running tasks": {},
     "{amount}, and they will finish": {},
-    "This is a fixed example, so you can't edit it.": {},
     "In this demo, nothing is sent.": {},
     "Creation removed": {},
     "{model} turned off": {},
@@ -14722,7 +14784,6 @@
       "pt-br": "Criar chaves, ver o uso e as requisições"
     },
     "Buy credits or invite people": {},
-    "See usage and requests": {},
     "Change anything": {},
     "Your role": {
       "ja": "あなたの役割",
@@ -14996,12 +15057,305 @@
     "Ended {date}": {},
     "Ends {date}": {},
     "Send again to {email}": {},
-    "Send again": {},
     "Remove the invitation for {email}": {},
     "Withdraw the invitation for {email}": {},
     "The invitation was withdrawn.": {},
     "{count} invitation ended": {},
-    "{count} invitations ended": {}
+    "{count} invitations ended": {},
+    "The request is still open.": {},
+    "Add {credits}?": {},
+    "{name} asked for them for {organization}.": {},
+    "Paying…": {},
+    "Pay {total}": {
+      "ja": "{total}を支払う",
+      "ko": "{total} 결제하기",
+      "fr": "Payer {total}",
+      "pt-br": "Pagar {total}"
+    },
+    "Your card was declined": {
+      "ja": "カードが拒否されました",
+      "ko": "카드 승인이 거절되었습니다",
+      "fr": "Votre carte a été refusée",
+      "pt-br": "Seu cartão foi recusado"
+    },
+    "You weren't charged, and the request is still open. Choose another card, or ask your bank.": {},
+    "Your payment didn't go through": {},
+    "${amount} is more than your limit allows": {
+      "ja": "${amount}は購入の上限を超えています",
+      "ko": "${amount}는 구매 한도를 초과합니다",
+      "fr": "{amount} $ dépassent votre limite",
+      "pt-br": "US$ {amount} está acima do seu limite"
+    },
+    "Tier {tier} can spend ${cap} in any 30 days, and you've used ${used}.": {
+      "ja": "ティア{tier}で購入できるのは30日間に${cap}までです。すでに${used}を使っています。",
+      "ko": "티어 {tier}에서는 30일 동안 ${cap}까지 구매할 수 있으며, 이미 ${used}를 사용했습니다.",
+      "fr": "Le palier {tier} permet {cap} $ d’achats sur 30 jours, et vous avez déjà utilisé {used} $.",
+      "pt-br": "O Nível {tier} permite US$ {cap} a cada 30 dias, e você já usou US$ {used}."
+    },
+    "You can add ${cap} from {date}.": {
+      "ja": "{date}以降は${cap}まで追加できます。",
+      "ko": "{date}부터 ${cap}까지 추가할 수 있습니다.",
+      "fr": "Vous pourrez ajouter {cap} $ à partir du {date}.",
+      "pt-br": "Você poderá adicionar US$ {cap} a partir de {date}."
+    },
+    "Price": {
+      "ja": "料金",
+      "ko": "가격",
+      "fr": "Prix",
+      "pt-br": "Preço"
+    },
+    "Sales tax (8.875%)": {
+      "ja": "売上税（8.875%）",
+      "ko": "판매세(8.875%)",
+      "fr": "Taxe de vente (8,875 %)",
+      "pt-br": "Imposto sobre vendas (8,875%)"
+    },
+    "Total today": {
+      "ja": "本日のお支払い合計",
+      "ko": "오늘 결제할 총액",
+      "fr": "Total aujourd’hui",
+      "pt-br": "Total hoje"
+    },
+    "Credits after": {},
+    "Decline this request?": {},
+    "{name} sees your message with the answer.": {},
+    "Declining…": {},
+    "Decline request": {},
+    "Your answer wasn't sent": {},
+    "Say what they can do instead.": {},
+    "Accept the terms for {organization}": {},
+    "Before your first purchase": {
+      "ja": "初めて購入する前に",
+      "ko": "첫 구매 전에",
+      "fr": "Avant votre premier achat",
+      "pt-br": "Antes da sua primeira compra"
+    },
+    "Change {name}'s role to {role}?": {},
+    "Their role is {role} now.": {},
+    "Change role": {},
+    "They can then": {},
+    "They still can't": {},
+    "Loading requests": {
+      "ja": "リクエストを読み込んでいます",
+      "ko": "요청을 불러오는 중",
+      "fr": "Chargement des requêtes",
+      "pt-br": "Carregando requisições"
+    },
+    "We couldn't load the requests": {},
+    "Nobody's request was lost or answered.": {},
+    "{role} role": {},
+    "Runway's terms": {},
+    "Approved": {},
+    "Declined": {},
+    "Not needed anymore": {},
+    "“{message}”": {},
+    "Nobody answered by {date}": {},
+    "Closed {time}, because it was done in another way": {},
+    "You answered {time}": {},
+    "{name} answered {time}": {},
+    "Review terms": {},
+    "{name} asks for {credits}": {},
+    "{name} asks for the {role} role": {},
+    "{name} asks someone to accept the terms": {},
+    "{price} before tax.": {},
+    "{people} asked too.": {},
+    "Sent {time}, ends {date}": {},
+    "{action} for {name}": {},
+    "Decline {name}'s request: {wish}": {},
+    "Decline": {},
+    "Sent {time} to {people}": {},
+    "{name} sent it {time}. You asked too": {},
+    "Withdraw your request: {wish}": {},
+    "Stop telling me": {},
+    "{name} sees your answer in Approvals.": {},
+    "Someone answered first": {},
+    "Nothing changed, and you weren't charged.": {},
+    "You declined the request": {},
+    "You added {credits}": {},
+    "You accepted the terms": {},
+    "{organization} has {credits}.": {},
+    "We won't tell you about it": {},
+    "Your request was withdrawn": {},
+    "You can ask again at any time.": {},
+    "We'll tell you too": {},
+    "{people} got your request. It ends on {date}.": {},
+    "No email is sent in this demo, so answer it as one of them.": {},
+    "Nobody answered in 7 days": {},
+    "Your request ended: {wish}.": {},
+    "{name} declined your request": {},
+    "They didn't leave a message.": {},
+    "{name} added {credits}": {},
+    "{organization} has more credits": {},
+    "If any requests failed, you can run them again.": {},
+    "Someone added them, so we closed your request.": {},
+    "Your role is now {role}": {},
+    "The terms are accepted": {},
+    "Requests can run now.": {},
+    "Another role": {},
+    "Accepting the terms": {},
+    "You can't answer until you're connected again.": {},
+    "You can't ask until you're connected again.": {},
+    "What you asked for, and the answers.": {},
+    "What people in {organization} are asking for.": {},
+    "You see requests for credits. Owners and admins see the rest.": {},
+    "Waiting for an answer": {},
+    "Nothing is waiting for you": {},
+    "When someone needs credits, a role or the terms accepted, they can ask here.": {},
+    "When someone needs credits, they can ask here.": {},
+    "Answered": {},
+    "{name}, {wish}": {},
+    "From the last 90 days.": {},
+    "Ask for something": {},
+    "Your role is {role}": {},
+    "{people} can add them": {},
+    "{people} can accept them": {},
+    "Ask: {wish}": {},
+    "Ask": {},
+    "Your requests": {},
+    "{count} person can answer": {},
+    "{count} people can answer": {},
+    "Ask for at least {credits}, the smallest amount to buy.": {},
+    "Ask for {credits} or fewer.": {},
+    "Credits are sold in hundreds, such as {count}.": {},
+    "Your request wasn't sent": {},
+    "Everything you wrote is still here.": {},
+    "Message (optional)": {},
+    "Your role is {role}, so someone else needs to buy them.": {},
+    "{people} can add credits, so they get your request.": {},
+    "{name} already asked": {},
+    "They asked for {credits} {time}, and nobody has answered yet.": {},
+    "Ask for a different amount": {},
+    "Tell me too": {},
+    "The answer comes to you as well.": {},
+    "Tell me too sends you the answer, and shows that you need the credits as well.": {},
+    "Ask for another role": {},
+    "You're a member with the {role} role. An owner or admin can change it.": {},
+    "Role you need": {},
+    "{people} get your request. It ends after 7 days.": {},
+    "Someone needs to accept the terms": {},
+    "Nobody has accepted Runway's Terms of Use yet, so requests don't run. Only an owner or admin can.": {},
+    "Withdraw your request?": {},
+    "Nobody can answer it anymore. You can ask again at any time.": {},
+    "Your request wasn't withdrawn": {},
+    "They can still answer it.": {},
+    "About {count} day at your usual pace.": {},
+    "About {count} days at your usual pace.": {},
+    "Keep {organization}": {},
+    "Stay on record. Contact support about them": {},
+    "Step {step} of {total}": {
+      "ja": "ステップ{step}／{total}",
+      "ko": "{total}단계 중 {step}단계",
+      "fr": "Étape {step} sur {total}",
+      "pt-br": "Etapa {step} de {total}"
+    },
+    "Close {organization}?": {},
+    "Close your account?": {},
+    "Here is what happens to your credits, files and keys.": {},
+    "Stop working at once": {},
+    "{credits} purchased credits": {},
+    "{credits} credits from gifts": {},
+    "{credits} trial credits": {},
+    "End on {date}": {},
+    "Can be claimed until {date}": {},
+    "Stored files": {},
+    "Deleted on {date}": {},
+    "Stops at once": {},
+    "You can reopen {organization} until {date}.": {},
+    "You can reopen your account until {date}.": {},
+    "Close {organization} now?": {},
+    "Close your account now?": {},
+    "It has no working keys, so nothing stops working.": {
+      "ja": "有効なキーがないため、影響を受けるものはありません。",
+      "ko": "작동 중인 키가 없으므로 중단되는 것은 없습니다.",
+      "fr": "Il n’a aucune clé active, rien ne cessera donc de fonctionner.",
+      "pt-br": "Ele não tem chaves ativas, então nada para de funcionar."
+    },
+    "Closing…": {},
+    "The name matches.": {},
+    "Close {organization}": {},
+    "Close account": {},
+    "We couldn't close {organization}": {},
+    "We couldn't close your account": {},
+    "Nothing changed, and your keys still work.": {},
+    "The button works once the name matches.": {},
+    "Type {name} to confirm": {},
+    "{count} active key": {},
+    "{count} active keys": {},
+    "{count} key stops working at once, so apps that use it stop too.": {},
+    "{count} keys stop working at once, so apps that use them stop too.": {},
+    "Choose a new owner": {},
+    "Choose who takes over.": {},
+    "Rename {organization}": {},
+    "People see the name on invitations and invoices.": {},
+    "The name wasn't saved": {
+      "ja": "名前を保存できませんでした",
+      "ko": "이름이 저장되지 않았습니다",
+      "fr": "Le nom n’a pas été enregistré",
+      "pt-br": "O nome não foi salvo"
+    },
+    "It's still called {name}.": {},
+    "{organization} needs an owner": {},
+    "You're the only one, so you can't leave yet. Make someone else the owner first, or close {organization}.": {},
+    "{count}, with {name} as Admin": {},
+    "Active keys": {},
+    "They become responsible for billing, terms and people. Nothing changes until they accept.": {},
+    "Nothing changed.": {},
+    "New owner": {},
+    "Choose a person": {},
+    "Admins can do everything except transfer or close {organization}.": {},
+    "Developers can create keys and see usage and requests.": {},
+    "You lose access once they accept. They manage your keys from then on.": {},
+    "Your role afterwards": {},
+    "If they don't answer by {date}, the request ends.": {},
+    "Cancel this request?": {},
+    "{name} can no longer accept it. You stay the owner.": {},
+    "Canceling…": {},
+    "Cancel request": {},
+    "The request wasn't canceled": {},
+    "They can still accept it.": {},
+    "Become the owner of {organization}": {},
+    "{name} asked you to take over. You'd be responsible for its billing, terms and people.": {},
+    "Become the owner": {},
+    "Your answer wasn't saved": {},
+    "Leaves {organization}": {},
+    "{name} becomes": {},
+    "The request ends on {date}. Nothing changes until you accept.": {},
+    "{keys}, in {count} project": {},
+    "{keys}, in {count} projects": {},
+    "Loading organization settings": {},
+    "We couldn't load these settings": {},
+    "Nothing changed in {organization}.": {},
+    "You're the owner of {organization}": {},
+    "Check the card that pays for credits, and who can buy them.": {},
+    "You declined to take over {organization}": {},
+    "Nothing changed. {name} sees your answer here.": {},
+    "It's called {name} now. Your keys and code stay the same.": {},
+    "The request was canceled": {},
+    "You're still the owner.": {},
+    "See the request": {},
+    "{name} asks you to become the owner": {},
+    "Nothing changes until you accept. The request ends on {date}.": {},
+    "Waiting for {name}": {},
+    "You stay the owner until they accept. The request ends on {date}.": {},
+    "No email is sent in this demo, so answer it as {name}.": {},
+    "Choose someone else": {},
+    "{name} declined": {},
+    "You are still the owner. Choose someone else, or talk to them first.": {},
+    "Ask again": {},
+    "{name} didn't answer": {},
+    "The request ended after 7 days. You are still the owner.": {},
+    "General": {},
+    "{name}. People see it on invitations and invoices": {},
+    "{name} (you). You asked {person} to take over": {},
+    "Transfer": {},
+    "Transfer {organization}": {},
+    "Leave or close": {},
+    "Someone else needs to be the owner first": {},
+    "The keys you manage keep working": {},
+    "Every key stops. You can reopen it for 30 days": {},
+    "Only the owner, {name}, can do this": {},
+    "Close your account": {},
+    "Every key stops. You can reopen it for 30 days.": {}
   },
   "webhooks": {
     "A task succeeds": {},
@@ -15016,12 +15370,10 @@
       "pt-br": "Suas escolhas continuam aqui, então você pode tentar de novo."
     },
     "We send a POST request to this address each time.": {},
-    "This is a fixed example, so you can't edit it.": {},
     "Endpoint URL": {},
     "It hears about tasks from keys in this environment only.": {},
     "You can't change this later.": {},
     "Send a delivery when": {},
-    "Choose at least one.": {},
     "Create webhook": {},
     "Loading webhooks": {},
     "Everything is accepted": {},
@@ -15033,7 +15385,6 @@
     "Tests get no answer": {},
     "Runway's API doesn't send webhooks yet, so this is a proposal.": {},
     "Changes last until you leave this page.": {},
-    "Failing": {},
     "Paused": {},
     "Your generations aren't affected.": {},
     "This page is from {time}.": {
@@ -15256,8 +15607,6 @@
     "Task canceled": {},
     "Test": {},
     "Try now": {},
-    "Send again": {},
-    "Open Requests": {},
     "What we sent": {},
     "Use the task ID to get the result from the API.": {},
     "Copy body": {},
@@ -15343,7 +15692,8 @@
     "Someone just claimed this gift": {},
     "They claimed it before you took it back, so the credits are in their balance now.": {},
     "Pending": {},
-    "If the payment behind a gift is refunded or disputed, we cancel the gift. If someone has claimed it, we take the credits from your purchased credits.": {}
+    "If the payment behind a gift is refunded or disputed, we cancel the gift. If someone has claimed it, we take the credits from your purchased credits.": {},
+    "See gifts you've sent": {}
   },
   "limits": {
     "A cap is the most credits this key can use in a calendar month.": {},
@@ -15359,7 +15709,6 @@
     "All your projects share these limits.": {},
     "Ask for higher limits": {},
     "Ask us if you need more than this": {},
-    "At once": {},
     "At this rate you reach {count} around {time}.": {},
     "Buy in 30 days": {},
     "Buy up to {amount} in 30 days": {},
@@ -15381,7 +15730,6 @@
     "Each request stops counting after 24 hours": {},
     "Enter a whole number, such as {example}.": {},
     "Extra requests wait. They don't fail": {},
-    "If it happens again, check the status page or contact support with request {id}.": {},
     "If you change your mind, you need to send a new one.": {},
     "In review": {},
     "It started today at {time}.": {},
@@ -15404,7 +15752,6 @@
     "Raised today at your request": {},
     "Requests a day": {},
     "Requests a day depend on the model.": {},
-    "Requests are waiting": {},
     "Requests in this project work again.": {},
     "Requests with this key work again.": {},
     "Requests, last 24 hours": {},
@@ -15413,7 +15760,6 @@
     "Runway is busy": {},
     "Runway is busy, so {count} {model} request is waiting": {},
     "Runway is busy, so {count} {model} requests are waiting": {},
-    "See options": {},
     "Sent on {date}.": {},
     "Set a cap for {name}": {},
     "Set cap": {},
@@ -15428,7 +15774,6 @@
     "The cap for {name} is removed": {},
     "The cap starts over on {date}.": {},
     "The limit is {amount} in any 30 days.": {},
-    "The numbers are made up.": {},
     "The rest start by themselves, in about {count} minute.": {},
     "The rest start by themselves, in about {count} minutes.": {},
     "The rest start by themselves.": {},
@@ -15764,5 +16109,71 @@
     "Typical time is over, in seconds": {},
     "For at least": {},
     "1 hour": {}
+  },
+  "performance": {
+    "A chart needs at least 20 requests, so here is each one.": {},
+    "A gap is a time with no requests.": {},
+    "A key needs 5 requests for a typical time.": {},
+    "By key": {},
+    "Choose a longer time, another model or another key.": {},
+    "Dashed line: your Tier {tier} limit, {count} at once": {},
+    "Each request": {},
+    "How long its requests take, and why.": {},
+    "How long requests take, and why.": {},
+    "It's Runway, not your app": {},
+    "Its time shows up here when it finishes.": {},
+    "Last 24 hours": {},
+    "Last hour": {},
+    "Live": {},
+    "Loading performance": {},
+    "Making": {},
+    "Making the image": {},
+    "Making the video": {},
+    "Most at once": {},
+    "Most requests running at once": {},
+    "No finished requests": {},
+    "No requests": {},
+    "No {model} request finished in this time.": {},
+    "Open a key to see more about it.": {},
+    "Pause": {},
+    "Paused at {time}": {},
+    "Performance": {},
+    "Performance doesn't load": {},
+    "Queue": {},
+    "Refused prompts aren't counted": {},
+    "Requests are waiting because you're running {limit} at once": {},
+    "Requests can also be slow.": {},
+    "Resume": {},
+    "Runway is slow": {},
+    "Same as last week": {},
+    "Same as the 30 days before": {},
+    "Seconds per request": {},
+    "Show the last 24 hours": {},
+    "Show the last 30 days": {},
+    "Show the last 7 days": {},
+    "Slowest": {},
+    "Stopped at {time}": {},
+    "Successful": {},
+    "These times stopped at {time}.": {},
+    "They catch up when you're connected again.": {},
+    "Time to result": {},
+    "Too few": {},
+    "Updates once a minute": {},
+    "Use the arrow keys to read each time.": {},
+    "Usually {time}": {},
+    "View charts": {},
+    "Waiting in the queue": {},
+    "We couldn't load performance": {},
+    "Worked": {},
+    "Yesterday, {time}": {},
+    "Your limit counts all your keys together.": {},
+    "Your limit counts each model on its own.": {},
+    "Your requests are not affected.": {},
+    "{count} request in the last hour": {},
+    "{count} requests in the last hour": {},
+    "{key} sends {model} requests faster than {limit} can run. They will all finish. Spread them out, or raise your limit.": {},
+    "{model} has taken about twice as long since {time}. We're working on it. {others} are normal.": {},
+    "{model} requests": {},
+    "Half of the requests were faster, half slower.": {}
   }
 }

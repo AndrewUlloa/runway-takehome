@@ -171,23 +171,42 @@ function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
 
   return (
     <div className="flex h-full flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,336px)]">
-      <div className="grid min-h-0 content-center gap-3 p-(--space-panel-padding) md:max-lg:flex-1 md:overflow-y-auto">
+      <div
+        className={cn(
+          "grid min-h-0 content-center gap-3 p-(--space-panel-padding) md:overflow-y-auto",
+          // Small pictures side by side would float above the title.
+          results ? "md:max-lg:content-start" : "md:max-lg:flex-1",
+        )}
+      >
         {results ? (
           <>
-            {alt && <p className="visually-hidden">{own(alt)}</p>}
-            <ul className="grid gap-4 md:grid-cols-2">
-              {results.map((result) => (
+            {/* One description covers them all, and each has its own name. */}
+            <fieldset
+              aria-label={own(alt) || t("AI-generated videos")}
+              className="grid min-w-0 gap-4 md:grid-cols-2"
+            >
+              {results.map((result, index) => (
                 <Result
                   key={result.request.model}
+                  name={t("Video {number} of {total}, {model}", {
+                    number: String(index + 1),
+                    total: String(results.length),
+                    model: MODELS[result.request.model].name,
+                  })}
                   picked={showPick === true && pick === result.request.model}
                   result={result}
                 />
               ))}
-            </ul>
+            </fieldset>
           </>
         ) : (
           <img
-            alt={own(alt)}
+            alt={
+              own(alt) ||
+              (request.model === "gen4_image"
+                ? t("AI-generated image")
+                : t("AI-generated video"))
+            }
             className={cn(
               "rounded-xl object-cover object-[62%_50%]",
               portrait
@@ -205,7 +224,14 @@ function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
             : t("Sample result, shown as a still. No model ran.")}
         </p>
       </div>
-      <div className="flex min-h-0 flex-col border-border-default max-lg:flex-none max-md:flex-1 lg:border-s">
+      <div
+        className={cn(
+          "flex min-h-0 flex-col border-border-default max-md:flex-1 lg:border-s",
+          results
+            ? "md:max-lg:min-h-80 md:max-lg:flex-1"
+            : "md:max-lg:flex-none",
+        )}
+      >
         <div className="grid min-h-0 flex-1 content-start gap-5 overflow-y-auto p-(--space-panel-padding) max-md:pt-0">
           <div className="grid gap-1">
             <h1 className="wrap-anywhere text-balance font-medium text-heading-4 tracking-heading md:text-heading-3">
@@ -302,19 +328,18 @@ function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
 function Result({
   result: { request, clipSeconds, elapsedMs },
   picked,
+  name,
 }: {
   result: SharedResult;
   picked: boolean;
+  name: string;
 }) {
   const { t, credits, duration } = useText();
-  const { src, alt, width, height } = sampleFor(request);
+  const { src, width, height } = sampleFor(request);
   return (
-    <li className="grid content-start gap-3">
+    <div className="grid content-start gap-3">
       <img
-        alt={t("{model}: {text}", {
-          model: MODELS[request.model].name,
-          text: t(alt),
-        })}
+        alt={name}
         className="aspect-video w-full rounded-xl object-cover object-[62%_50%]"
         height={height}
         src={src}
@@ -336,6 +361,6 @@ function Result({
           </p>
         )}
       </div>
-    </li>
+    </div>
   );
 }

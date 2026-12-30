@@ -22,7 +22,7 @@ import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
 import { Field, Input } from "@repo/shared/ui/field";
 import { useState } from "react";
 import { giftPath } from "./gifts";
-import { Facts } from "./ShareFields";
+import { Facts, LinkField } from "./ShareFields";
 
 const MAX_NOTE = 120;
 type Step = "form" | "ready" | "ask" | "back" | "claimed";
@@ -46,6 +46,7 @@ export function GiftDialog({ code, onClose, returnTo }: Props) {
   const [note, setNote] = useState("");
   const [outcome, setOutcome] = useState<GiftOutcome>("waits");
   const [checked, setChecked] = useState(false);
+  const [uncopied, setUncopied] = useState(false);
   if (!state) return null;
 
   const most = giftable(state);
@@ -64,6 +65,7 @@ export function GiftDialog({ code, onClose, returnTo }: Props) {
   const error = checked ? problem : undefined;
   const gift = state.sentGifts.find((item) => item.code === made);
   const size = credits(gift?.credits ?? 0);
+  const link = `${location.origin}${to(giftPath(made ?? ""))}`;
 
   const create = () => {
     setChecked(true);
@@ -114,12 +116,20 @@ export function GiftDialog({ code, onClose, returnTo }: Props) {
     </Button>
   );
 
+  /** The way back to a gift, to copy its link again or take it back. */
+  const sent = state.sentGifts.length > 0 && (
+    <p className="text-secondary">
+      <a href={to(ROUTES.gifts)}>{t("See gifts you've sent")}</a>
+    </p>
+  );
+
   const buy: DialogStep = {
     title: t("Buy credits to send a gift"),
     description: t(
       "Gifts come from credits you've bought, so trial and gifted credits don't count. The smallest purchase is {amount}.",
       { amount: dollars(MINIMUM_PURCHASE_CREDITS / 100, 0) },
     ),
+    children: sent,
     actions: (
       <>
         <Button onClick={onClose} size="lg" variant="secondary">
@@ -218,6 +228,7 @@ export function GiftDialog({ code, onClose, returnTo }: Props) {
               )}
             </p>
           </div>
+          {sent}
         </>
       ),
     }),
@@ -228,14 +239,24 @@ export function GiftDialog({ code, onClose, returnTo }: Props) {
       ),
       actions: (
         <>
-          <Button onClick={() => setStep("ask")} size="lg" variant="secondary">
-            {t("Take back gift")}
-          </Button>
+          <div className="flex gap-2 max-sm:*:flex-1">
+            <Button
+              onClick={() => setStep("ask")}
+              size="lg"
+              variant="secondary"
+            >
+              {t("Take back gift")}
+            </Button>
+            <Button onClick={onClose} size="lg" variant="secondary">
+              {t("Done")}
+            </Button>
+          </div>
           <CopyButton
-            autofocus
             label={t("Copy link")}
+            onCopied={() => setUncopied(false)}
+            onFailed={() => setUncopied(true)}
             size="lg"
-            text={`${location.origin}${to(giftPath(made ?? ""))}`}
+            text={link}
             variant="primary"
           >
             {t("Copy link")}
@@ -244,6 +265,7 @@ export function GiftDialog({ code, onClose, returnTo }: Props) {
       ),
       children: gift && (
         <>
+          <LinkField failed={uncopied} id="gift-link" link={link} />
           <Facts
             rows={[
               [t("Created"), day(gift.createdAt, true)],
@@ -259,6 +281,7 @@ export function GiftDialog({ code, onClose, returnTo }: Props) {
               },
             )}
           </p>
+          {sent}
         </>
       ),
     }),

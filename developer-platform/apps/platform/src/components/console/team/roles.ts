@@ -20,3 +20,37 @@ export const projectsFor = (
   { projects }: Pick<Person, "projects">,
   all: readonly Project[],
 ) => all.filter(({ id }) => projects === null || projects.includes(id));
+
+/** What a role allows, and what it doesn't. */
+export const abilities = (role: Role, { t }: Text): readonly [string, string] =>
+  ({
+    owner: [t("Do everything"), ""] as const,
+    admin: [
+      t("Invite people, buy credits and create keys"),
+      t("Transfer or close the organization"),
+    ] as const,
+    billing: [
+      t("Buy credits, set caps and see invoices"),
+      t("Create keys or invite people"),
+    ] as const,
+    developer: [
+      t("Create keys, see usage and requests"),
+      t("Buy credits or invite people"),
+    ] as const,
+    viewer: [t("See usage and requests"), t("Change anything")] as const,
+  })[role];
+
+export const roleHint = (role: Role, { t }: Text) =>
+  ({
+    owner: "",
+    admin: t(
+      "Runs everything except transferring or closing the organization. Can invite, remove and change roles.",
+    ),
+    billing: t(
+      "Buys credits, sets caps and sees invoices. Can look at keys and usage, but not change them.",
+    ),
+    developer: t(
+      "Creates and disables keys, and sees usage and requests. Can't buy credits or invite people.",
+    ),
+    viewer: t("Sees masked keys, usage and requests. Can't change anything."),
+  })[role];
