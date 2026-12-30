@@ -6,25 +6,29 @@ Set `RUNWAYML_API_SECRET` first. Replace every `example.com` link and `YOUR_ID` 
 
 **Blocked requests can use credits.** Moderation can fail a generation after the request succeeds. When that happens, read the [failure code](https://docs.dev.runwayml.com/errors/task-failures/) before trying again.
 
+The HTTP samples stop at the first error. To keep checking through a brief outage, use the longer loop in [Wait for a task](core.md#wait-for-a-task).
+
 ## Text to speech
 
 <!-- operation: text-to-speech -->
 
 `POST /v1/text_to_speech`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
 
 #### Command line (official CLI)
 
 ```sh
-runway generate text-to-speech --model eleven_v4 \
+runway generate text-to-speech --model eleven_v3 \
   -o ./output/ --input - <<'JSON'
 {
-  "promptText": "Welcome back. Your render is ready.",
+  "promptText": "[laughs] The quick brown fox jumps over the lazy dog",
   "voice": {
     "type": "runway-preset",
-    "presetId": "Maya"
-  }
+    "presetId": "Leslie"
+  },
+  "stability": 0.5,
+  "languageCode": "en"
 }
 JSON
 ```
@@ -38,12 +42,14 @@ client = RunwayML()
 
 try:
     result = client.text_to_speech.create(
-        model="eleven_v4",
-        prompt_text="Welcome back. Your render is ready.",
+        model="eleven_v3",
+        prompt_text="[laughs] The quick brown fox jumps over the lazy dog",
         voice={
             "type": "runway-preset",
-            "preset_id": "Maya",
+            "preset_id": "Leslie",
         },
+        stability=0.5,
+        language_code="en",
     ).wait_for_task_output()
 except TaskFailedError as error:
     raise SystemExit(f"Task failed: {error.task_details}")
@@ -59,12 +65,14 @@ import RunwayML from "@runwayml/sdk";
 const client = new RunwayML();
 
 const params: RunwayML.TextToSpeechCreateParams = {
-  model: "eleven_v4",
-  promptText: "Welcome back. Your render is ready.",
+  model: "eleven_v3",
+  promptText: "[laughs] The quick brown fox jumps over the lazy dog",
   voice: {
     type: "runway-preset",
-    presetId: "Maya",
+    presetId: "Leslie",
   },
+  stability: 0.5,
+  languageCode: "en",
 };
 
 const result = await client.textToSpeech.create(params).waitForTaskOutput();
@@ -80,12 +88,14 @@ import RunwayML from "@runwayml/sdk";
 const client = new RunwayML();
 
 const result = await client.textToSpeech.create({
-  model: "eleven_v4",
-  promptText: "Welcome back. Your render is ready.",
+  model: "eleven_v3",
+  promptText: "[laughs] The quick brown fox jumps over the lazy dog",
   voice: {
     type: "runway-preset",
-    presetId: "Maya",
+    presetId: "Leslie",
   },
+  stability: 0.5,
+  languageCode: "en",
 }).waitForTaskOutput();
 
 console.log(result);
@@ -99,13 +109,106 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/text_to_speech" \
   -H "X-Runway-Version: 2024-11-06" \
   -H "Content-Type: application/json" \
   -d '{
-  "model": "eleven_v4",
-  "promptText": "Welcome back. Your render is ready.",
+  "model": "eleven_v3",
+  "promptText": "[laughs] The quick brown fox jumps over the lazy dog",
   "voice": {
     "type": "runway-preset",
-    "presetId": "Maya"
-  }
+    "presetId": "Leslie"
+  },
+  "stability": 0.5,
+  "languageCode": "en"
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/text_to_speech", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "eleven_v3",
+    promptText: "[laughs] The quick brown fox jumps over the lazy dog",
+    voice: {
+      type: "runway-preset",
+      presetId: "Leslie",
+    },
+    stability: 0.5,
+    languageCode: "en",
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/text_to_speech",
+    headers=headers,
+    json={
+        "model": "eleven_v3",
+        "promptText": "[laughs] The quick brown fox jumps over the lazy dog",
+        "voice": {
+            "type": "runway-preset",
+            "presetId": "Leslie",
+        },
+        "stability": 0.5,
+        "languageCode": "en",
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -114,23 +217,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/text_to_speech" \
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "model": "eleven_v4",
-  "promptText": "Welcome back. Your render is ready.",
-  "voice": {
-    "type": "runway-preset",
-    "presetId": "Maya"
-  }
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/text_to_speech", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -151,7 +248,42 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/text_to_speech", `{
+  "model": "eleven_v3",
+  "promptText": "[laughs] The quick brown fox jumps over the lazy dog",
+  "voice": {
+    "type": "runway-preset",
+    "presetId": "Leslie"
+  },
+  "stability": 0.5,
+  "languageCode": "en"
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -162,33 +294,59 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "model": "eleven_v4",
-          "promptText": "Welcome back. Your render is ready.",
-          "voice": {
-            "type": "runway-preset",
-            "presetId": "Maya"
-          }
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/text_to_speech"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/text_to_speech", """
+        {
+          "model": "eleven_v3",
+          "promptText": "[laughs] The quick brown fox jumps over the lazy dog",
+          "voice": {
+            "type": "runway-preset",
+            "presetId": "Leslie"
+          },
+          "stability": 0.5,
+          "languageCode": "en"
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -198,66 +356,104 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/text_to_speech");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "model": "eleven_v4",
-          "promptText": "Welcome back. Your render is ready.",
-          "voice": {
-            "type": "runway-preset",
-            "presetId": "Maya"
-          }
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
-}
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/text_to_speech", <<<'JSON'
+    {
+      "model": "eleven_v3",
+      "promptText": "[laughs] The quick brown fox jumps over the lazy dog",
+      "voice": {
+        "type": "runway-preset",
+        "presetId": "Leslie"
+      },
+      "stability": 0.5,
+      "languageCode": "en"
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/text_to_speech")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/text_to_speech", <<~'JSON')
   {
-    "model": "eleven_v4",
-    "promptText": "Welcome back. Your render is ready.",
+    "model": "eleven_v3",
+    "promptText": "[laughs] The quick brown fox jumps over the lazy dog",
     "voice": {
       "type": "runway-preset",
-      "presetId": "Maya"
-    }
+      "presetId": "Leslie"
+    },
+    "stability": 0.5,
+    "languageCode": "en"
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Sound effect
@@ -266,14 +462,15 @@ puts response.body
 
 `POST /v1/sound_effect`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
 
 #### Command line (official CLI)
 
 ```sh
 runway generate sound-effect --model eleven_text_to_sound_v2 \
-  --prompt-text "Rain on a tin roof with distant thunder" \
-  --duration 5 \
+  --prompt-text 'A thunderstorm with heavy rain' \
+  --duration 10 \
+  --loop \
   -o ./output/
 ```
 
@@ -287,8 +484,9 @@ client = RunwayML()
 try:
     result = client.sound_effect.create(
         model="eleven_text_to_sound_v2",
-        prompt_text="Rain on a tin roof with distant thunder",
-        duration=5,
+        prompt_text="A thunderstorm with heavy rain",
+        duration=10,
+        loop=True,
     ).wait_for_task_output()
 except TaskFailedError as error:
     raise SystemExit(f"Task failed: {error.task_details}")
@@ -305,8 +503,9 @@ const client = new RunwayML();
 
 const params: RunwayML.SoundEffectCreateParams = {
   model: "eleven_text_to_sound_v2",
-  promptText: "Rain on a tin roof with distant thunder",
-  duration: 5,
+  promptText: "A thunderstorm with heavy rain",
+  duration: 10,
+  loop: true,
 };
 
 const result = await client.soundEffect.create(params).waitForTaskOutput();
@@ -323,8 +522,9 @@ const client = new RunwayML();
 
 const result = await client.soundEffect.create({
   model: "eleven_text_to_sound_v2",
-  promptText: "Rain on a tin roof with distant thunder",
-  duration: 5,
+  promptText: "A thunderstorm with heavy rain",
+  duration: 10,
+  loop: true,
 }).waitForTaskOutput();
 
 console.log(result);
@@ -339,9 +539,93 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/sound_effect" \
   -H "Content-Type: application/json" \
   -d '{
   "model": "eleven_text_to_sound_v2",
-  "promptText": "Rain on a tin roof with distant thunder",
-  "duration": 5
+  "promptText": "A thunderstorm with heavy rain",
+  "duration": 10,
+  "loop": true
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/sound_effect", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "eleven_text_to_sound_v2",
+    promptText: "A thunderstorm with heavy rain",
+    duration: 10,
+    loop: true,
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/sound_effect",
+    headers=headers,
+    json={
+        "model": "eleven_text_to_sound_v2",
+        "promptText": "A thunderstorm with heavy rain",
+        "duration": 10,
+        "loop": True,
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -350,20 +634,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/sound_effect" \
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "model": "eleven_text_to_sound_v2",
-  "promptText": "Rain on a tin roof with distant thunder",
-  "duration": 5
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/sound_effect", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -384,7 +665,38 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/sound_effect", `{
+  "model": "eleven_text_to_sound_v2",
+  "promptText": "A thunderstorm with heavy rain",
+  "duration": 10,
+  "loop": true
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -395,30 +707,55 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "model": "eleven_text_to_sound_v2",
-          "promptText": "Rain on a tin roof with distant thunder",
-          "duration": 5
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/sound_effect"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/sound_effect", """
+        {
+          "model": "eleven_text_to_sound_v2",
+          "promptText": "A thunderstorm with heavy rain",
+          "duration": 10,
+          "loop": true
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -428,60 +765,96 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/sound_effect");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "model": "eleven_text_to_sound_v2",
-          "promptText": "Rain on a tin roof with distant thunder",
-          "duration": 5
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
-}
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/sound_effect", <<<'JSON'
+    {
+      "model": "eleven_text_to_sound_v2",
+      "promptText": "A thunderstorm with heavy rain",
+      "duration": 10,
+      "loop": true
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/sound_effect")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/sound_effect", <<~'JSON')
   {
     "model": "eleven_text_to_sound_v2",
-    "promptText": "Rain on a tin roof with distant thunder",
-    "duration": 5
+    "promptText": "A thunderstorm with heavy rain",
+    "duration": 10,
+    "loop": true
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Text to music
@@ -490,14 +863,14 @@ puts response.body
 
 `POST /v1/text_to_music`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
 
 #### Command line (official CLI)
 
 ```sh
 runway generate text-to-music --model eleven_music_v2_5 \
-  --prompt-text "Warm analog synths, slow tempo, hopeful" \
-  --duration 30 \
+  --prompt-text 'An upbeat synthwave track with driving drums and a soaring lead synth' \
+  --duration 60 \
   --instrumental \
   -o ./output/
 ```
@@ -512,8 +885,8 @@ client = RunwayML()
 try:
     result = client.text_to_music.create(
         model="eleven_music_v2_5",
-        prompt_text="Warm analog synths, slow tempo, hopeful",
-        duration=30,
+        prompt_text="An upbeat synthwave track with driving drums and a soaring lead synth",
+        duration=60,
         instrumental=True,
     ).wait_for_task_output()
 except TaskFailedError as error:
@@ -531,8 +904,8 @@ const client = new RunwayML();
 
 const params: RunwayML.TextToMusicCreateParams = {
   model: "eleven_music_v2_5",
-  promptText: "Warm analog synths, slow tempo, hopeful",
-  duration: 30,
+  promptText: "An upbeat synthwave track with driving drums and a soaring lead synth",
+  duration: 60,
   instrumental: true,
 };
 
@@ -550,8 +923,8 @@ const client = new RunwayML();
 
 const result = await client.textToMusic.create({
   model: "eleven_music_v2_5",
-  promptText: "Warm analog synths, slow tempo, hopeful",
-  duration: 30,
+  promptText: "An upbeat synthwave track with driving drums and a soaring lead synth",
+  duration: 60,
   instrumental: true,
 }).waitForTaskOutput();
 
@@ -567,10 +940,93 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/text_to_music" \
   -H "Content-Type: application/json" \
   -d '{
   "model": "eleven_music_v2_5",
-  "promptText": "Warm analog synths, slow tempo, hopeful",
-  "duration": 30,
+  "promptText": "An upbeat synthwave track with driving drums and a soaring lead synth",
+  "duration": 60,
   "instrumental": true
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/text_to_music", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "eleven_music_v2_5",
+    promptText: "An upbeat synthwave track with driving drums and a soaring lead synth",
+    duration: 60,
+    instrumental: true,
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/text_to_music",
+    headers=headers,
+    json={
+        "model": "eleven_music_v2_5",
+        "promptText": "An upbeat synthwave track with driving drums and a soaring lead synth",
+        "duration": 60,
+        "instrumental": True,
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -579,21 +1035,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/text_to_music" \
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "model": "eleven_music_v2_5",
-  "promptText": "Warm analog synths, slow tempo, hopeful",
-  "duration": 30,
-  "instrumental": true
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/text_to_music", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -614,7 +1066,38 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/text_to_music", `{
+  "model": "eleven_music_v2_5",
+  "promptText": "An upbeat synthwave track with driving drums and a soaring lead synth",
+  "duration": 60,
+  "instrumental": true
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -625,31 +1108,55 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "model": "eleven_music_v2_5",
-          "promptText": "Warm analog synths, slow tempo, hopeful",
-          "duration": 30,
-          "instrumental": true
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/text_to_music"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/text_to_music", """
+        {
+          "model": "eleven_music_v2_5",
+          "promptText": "An upbeat synthwave track with driving drums and a soaring lead synth",
+          "duration": 60,
+          "instrumental": true
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -659,62 +1166,96 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/text_to_music");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "model": "eleven_music_v2_5",
-          "promptText": "Warm analog synths, slow tempo, hopeful",
-          "duration": 30,
-          "instrumental": true
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
-}
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/text_to_music", <<<'JSON'
+    {
+      "model": "eleven_music_v2_5",
+      "promptText": "An upbeat synthwave track with driving drums and a soaring lead synth",
+      "duration": 60,
+      "instrumental": true
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/text_to_music")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/text_to_music", <<~'JSON')
   {
     "model": "eleven_music_v2_5",
-    "promptText": "Warm analog synths, slow tempo, hopeful",
-    "duration": 30,
+    "promptText": "An upbeat synthwave track with driving drums and a soaring lead synth",
+    "duration": 60,
     "instrumental": true
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Video to audio
@@ -723,14 +1264,15 @@ puts response.body
 
 `POST /v1/video_to_audio`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
 
 #### Command line (official CLI)
 
 ```sh
 runway generate video-to-audio --model mirelo_sfx_2_0 \
-  --video-uri https://example.com/clip.mp4 \
+  --video-uri https://example.com/video.mp4 \
   --duration 5 \
+  --no-preserve-speech \
   -o ./output/
 ```
 
@@ -744,8 +1286,9 @@ client = RunwayML()
 try:
     result = client.video_to_audio.create(
         model="mirelo_sfx_2_0",
-        video_uri="https://example.com/clip.mp4",
+        video_uri="https://example.com/video.mp4",
         duration=5,
+        preserve_speech=False,
     ).wait_for_task_output()
 except TaskFailedError as error:
     raise SystemExit(f"Task failed: {error.task_details}")
@@ -762,8 +1305,9 @@ const client = new RunwayML();
 
 const params: RunwayML.VideoToAudioCreateParams = {
   model: "mirelo_sfx_2_0",
-  videoUri: "https://example.com/clip.mp4",
+  videoUri: "https://example.com/video.mp4",
   duration: 5,
+  preserveSpeech: false,
 };
 
 const result = await client.videoToAudio.create(params).waitForTaskOutput();
@@ -780,8 +1324,9 @@ const client = new RunwayML();
 
 const result = await client.videoToAudio.create({
   model: "mirelo_sfx_2_0",
-  videoUri: "https://example.com/clip.mp4",
+  videoUri: "https://example.com/video.mp4",
   duration: 5,
+  preserveSpeech: false,
 }).waitForTaskOutput();
 
 console.log(result);
@@ -796,9 +1341,93 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/video_to_audio" \
   -H "Content-Type: application/json" \
   -d '{
   "model": "mirelo_sfx_2_0",
-  "videoUri": "https://example.com/clip.mp4",
-  "duration": 5
+  "videoUri": "https://example.com/video.mp4",
+  "duration": 5,
+  "preserveSpeech": false
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/video_to_audio", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "mirelo_sfx_2_0",
+    videoUri: "https://example.com/video.mp4",
+    duration: 5,
+    preserveSpeech: false,
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/video_to_audio",
+    headers=headers,
+    json={
+        "model": "mirelo_sfx_2_0",
+        "videoUri": "https://example.com/video.mp4",
+        "duration": 5,
+        "preserveSpeech": False,
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -807,20 +1436,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/video_to_audio" \
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "model": "mirelo_sfx_2_0",
-  "videoUri": "https://example.com/clip.mp4",
-  "duration": 5
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/video_to_audio", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -841,7 +1467,38 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/video_to_audio", `{
+  "model": "mirelo_sfx_2_0",
+  "videoUri": "https://example.com/video.mp4",
+  "duration": 5,
+  "preserveSpeech": false
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -852,30 +1509,55 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "model": "mirelo_sfx_2_0",
-          "videoUri": "https://example.com/clip.mp4",
-          "duration": 5
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/video_to_audio"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/video_to_audio", """
+        {
+          "model": "mirelo_sfx_2_0",
+          "videoUri": "https://example.com/video.mp4",
+          "duration": 5,
+          "preserveSpeech": false
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -885,60 +1567,96 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/video_to_audio");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "model": "mirelo_sfx_2_0",
-          "videoUri": "https://example.com/clip.mp4",
-          "duration": 5
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
-}
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/video_to_audio", <<<'JSON'
+    {
+      "model": "mirelo_sfx_2_0",
+      "videoUri": "https://example.com/video.mp4",
+      "duration": 5,
+      "preserveSpeech": false
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/video_to_audio")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/video_to_audio", <<~'JSON')
   {
     "model": "mirelo_sfx_2_0",
-    "videoUri": "https://example.com/clip.mp4",
-    "duration": 5
+    "videoUri": "https://example.com/video.mp4",
+    "duration": 5,
+    "preserveSpeech": false
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Speech to speech
@@ -947,7 +1665,7 @@ puts response.body
 
 `POST /v1/speech_to_speech`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
 
 #### Command line (official CLI)
 
@@ -957,11 +1675,11 @@ runway generate speech-to-speech --model eleven_multilingual_sts_v2 \
 {
   "media": {
     "type": "audio",
-    "uri": "https://example.com/voice.mp3"
+    "uri": "https://example.com/audio.mp3"
   },
   "voice": {
     "type": "runway-preset",
-    "presetId": "Bernard"
+    "presetId": "Maggie"
   }
 }
 JSON
@@ -979,11 +1697,11 @@ try:
         model="eleven_multilingual_sts_v2",
         media={
             "type": "audio",
-            "uri": "https://example.com/voice.mp3",
+            "uri": "https://example.com/audio.mp3",
         },
         voice={
             "type": "runway-preset",
-            "preset_id": "Bernard",
+            "preset_id": "Maggie",
         },
     ).wait_for_task_output()
 except TaskFailedError as error:
@@ -1003,11 +1721,11 @@ const params: RunwayML.SpeechToSpeechCreateParams = {
   model: "eleven_multilingual_sts_v2",
   media: {
     type: "audio",
-    uri: "https://example.com/voice.mp3",
+    uri: "https://example.com/audio.mp3",
   },
   voice: {
     type: "runway-preset",
-    presetId: "Bernard",
+    presetId: "Maggie",
   },
 };
 
@@ -1027,11 +1745,11 @@ const result = await client.speechToSpeech.create({
   model: "eleven_multilingual_sts_v2",
   media: {
     type: "audio",
-    uri: "https://example.com/voice.mp3",
+    uri: "https://example.com/audio.mp3",
   },
   voice: {
     type: "runway-preset",
-    presetId: "Bernard",
+    presetId: "Maggie",
   },
 }).waitForTaskOutput();
 
@@ -1049,13 +1767,106 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/speech_to_speech"
   "model": "eleven_multilingual_sts_v2",
   "media": {
     "type": "audio",
-    "uri": "https://example.com/voice.mp3"
+    "uri": "https://example.com/audio.mp3"
   },
   "voice": {
     "type": "runway-preset",
-    "presetId": "Bernard"
+    "presetId": "Maggie"
   }
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/speech_to_speech", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "eleven_multilingual_sts_v2",
+    media: {
+      type: "audio",
+      uri: "https://example.com/audio.mp3",
+    },
+    voice: {
+      type: "runway-preset",
+      presetId: "Maggie",
+    },
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/speech_to_speech",
+    headers=headers,
+    json={
+        "model": "eleven_multilingual_sts_v2",
+        "media": {
+            "type": "audio",
+            "uri": "https://example.com/audio.mp3",
+        },
+        "voice": {
+            "type": "runway-preset",
+            "presetId": "Maggie",
+        },
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -1064,26 +1875,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/speech_to_speech"
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "model": "eleven_multilingual_sts_v2",
-  "media": {
-    "type": "audio",
-    "uri": "https://example.com/voice.mp3"
-  },
-  "voice": {
-    "type": "runway-preset",
-    "presetId": "Bernard"
-  }
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/speech_to_speech", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -1104,7 +1906,43 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/speech_to_speech", `{
+  "model": "eleven_multilingual_sts_v2",
+  "media": {
+    "type": "audio",
+    "uri": "https://example.com/audio.mp3"
+  },
+  "voice": {
+    "type": "runway-preset",
+    "presetId": "Maggie"
+  }
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -1115,36 +1953,60 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
+
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
+        .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
+        .header("X-Runway-Version", "2024-11-06")
+        .header("Content-Type", "application/json")
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
+        .build();
+    HttpResponse<String> response =
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
+    if (response.statusCode() >= 400) {
+      throw new RuntimeException(response.statusCode() + ": " + response.body());
+    }
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
   public static void main(String[] args) throws Exception {
-    String body = """
+    String created = call("POST", "https://api.dev.runwayml.com/v1/speech_to_speech", """
         {
           "model": "eleven_multilingual_sts_v2",
           "media": {
             "type": "audio",
-            "uri": "https://example.com/voice.mp3"
+            "uri": "https://example.com/audio.mp3"
           },
           "voice": {
             "type": "runway-preset",
-            "presetId": "Bernard"
+            "presetId": "Maggie"
           }
         }
-        """;
+        """);
+    String id = field(created, "id");
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/speech_to_speech"))
-        .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
-        .header("X-Runway-Version", "2024-11-06")
-        .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
-        .build();
-
-    HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
-    if (response.statusCode() >= 400) {
-      throw new RuntimeException(response.statusCode() + ": " + response.body());
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
     }
-    System.out.println(response.body());
   }
 }
 ```
@@ -1154,72 +2016,106 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/speech_to_speech");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "model": "eleven_multilingual_sts_v2",
-          "media": {
-            "type": "audio",
-            "uri": "https://example.com/voice.mp3"
-          },
-          "voice": {
-            "type": "runway-preset",
-            "presetId": "Bernard"
-          }
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
-}
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/speech_to_speech", <<<'JSON'
+    {
+      "model": "eleven_multilingual_sts_v2",
+      "media": {
+        "type": "audio",
+        "uri": "https://example.com/audio.mp3"
+      },
+      "voice": {
+        "type": "runway-preset",
+        "presetId": "Maggie"
+      }
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/speech_to_speech")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/speech_to_speech", <<~'JSON')
   {
     "model": "eleven_multilingual_sts_v2",
     "media": {
       "type": "audio",
-      "uri": "https://example.com/voice.mp3"
+      "uri": "https://example.com/audio.mp3"
     },
     "voice": {
       "type": "runway-preset",
-      "presetId": "Bernard"
+      "presetId": "Maggie"
     }
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Voice dubbing
@@ -1228,14 +2124,14 @@ puts response.body
 
 `POST /v1/voice_dubbing`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
 
 #### Command line (official CLI)
 
 ```sh
 runway generate voice-dubbing --model eleven_voice_dubbing \
-  --audio-uri https://example.com/voice.mp3 \
-  --target-lang ja \
+  --audio-uri https://example.com/audio.mp3 \
+  --target-lang es \
   -o ./output/
 ```
 
@@ -1249,8 +2145,8 @@ client = RunwayML()
 try:
     result = client.voice_dubbing.create(
         model="eleven_voice_dubbing",
-        audio_uri="https://example.com/voice.mp3",
-        target_lang="ja",
+        audio_uri="https://example.com/audio.mp3",
+        target_lang="es",
     ).wait_for_task_output()
 except TaskFailedError as error:
     raise SystemExit(f"Task failed: {error.task_details}")
@@ -1267,8 +2163,8 @@ const client = new RunwayML();
 
 const params: RunwayML.VoiceDubbingCreateParams = {
   model: "eleven_voice_dubbing",
-  audioUri: "https://example.com/voice.mp3",
-  targetLang: "ja",
+  audioUri: "https://example.com/audio.mp3",
+  targetLang: "es",
 };
 
 const result = await client.voiceDubbing.create(params).waitForTaskOutput();
@@ -1285,8 +2181,8 @@ const client = new RunwayML();
 
 const result = await client.voiceDubbing.create({
   model: "eleven_voice_dubbing",
-  audioUri: "https://example.com/voice.mp3",
-  targetLang: "ja",
+  audioUri: "https://example.com/audio.mp3",
+  targetLang: "es",
 }).waitForTaskOutput();
 
 console.log(result);
@@ -1301,9 +2197,90 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/voice_dubbing" \
   -H "Content-Type: application/json" \
   -d '{
   "model": "eleven_voice_dubbing",
-  "audioUri": "https://example.com/voice.mp3",
-  "targetLang": "ja"
+  "audioUri": "https://example.com/audio.mp3",
+  "targetLang": "es"
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/voice_dubbing", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "eleven_voice_dubbing",
+    audioUri: "https://example.com/audio.mp3",
+    targetLang: "es",
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/voice_dubbing",
+    headers=headers,
+    json={
+        "model": "eleven_voice_dubbing",
+        "audioUri": "https://example.com/audio.mp3",
+        "targetLang": "es",
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -1312,20 +2289,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/voice_dubbing" \
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "model": "eleven_voice_dubbing",
-  "audioUri": "https://example.com/voice.mp3",
-  "targetLang": "ja"
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/voice_dubbing", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -1346,7 +2320,37 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/voice_dubbing", `{
+  "model": "eleven_voice_dubbing",
+  "audioUri": "https://example.com/audio.mp3",
+  "targetLang": "es"
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -1357,30 +2361,54 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "model": "eleven_voice_dubbing",
-          "audioUri": "https://example.com/voice.mp3",
-          "targetLang": "ja"
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/voice_dubbing"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/voice_dubbing", """
+        {
+          "model": "eleven_voice_dubbing",
+          "audioUri": "https://example.com/audio.mp3",
+          "targetLang": "es"
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -1390,60 +2418,94 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/voice_dubbing");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "model": "eleven_voice_dubbing",
-          "audioUri": "https://example.com/voice.mp3",
-          "targetLang": "ja"
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
-}
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/voice_dubbing", <<<'JSON'
+    {
+      "model": "eleven_voice_dubbing",
+      "audioUri": "https://example.com/audio.mp3",
+      "targetLang": "es"
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/voice_dubbing")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/voice_dubbing", <<~'JSON')
   {
     "model": "eleven_voice_dubbing",
-    "audioUri": "https://example.com/voice.mp3",
-    "targetLang": "ja"
+    "audioUri": "https://example.com/audio.mp3",
+    "targetLang": "es"
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Voice isolation
@@ -1452,13 +2514,13 @@ puts response.body
 
 `POST /v1/voice_isolation`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
 
 #### Command line (official CLI)
 
 ```sh
 runway generate voice-isolation --model eleven_voice_isolation \
-  --audio-uri https://example.com/voice.mp3 \
+  --audio-uri https://example.com/audio.mp3 \
   -o ./output/
 ```
 
@@ -1472,7 +2534,7 @@ client = RunwayML()
 try:
     result = client.voice_isolation.create(
         model="eleven_voice_isolation",
-        audio_uri="https://example.com/voice.mp3",
+        audio_uri="https://example.com/audio.mp3",
     ).wait_for_task_output()
 except TaskFailedError as error:
     raise SystemExit(f"Task failed: {error.task_details}")
@@ -1489,7 +2551,7 @@ const client = new RunwayML();
 
 const params: RunwayML.VoiceIsolationCreateParams = {
   model: "eleven_voice_isolation",
-  audioUri: "https://example.com/voice.mp3",
+  audioUri: "https://example.com/audio.mp3",
 };
 
 const result = await client.voiceIsolation.create(params).waitForTaskOutput();
@@ -1506,7 +2568,7 @@ const client = new RunwayML();
 
 const result = await client.voiceIsolation.create({
   model: "eleven_voice_isolation",
-  audioUri: "https://example.com/voice.mp3",
+  audioUri: "https://example.com/audio.mp3",
 }).waitForTaskOutput();
 
 console.log(result);
@@ -1521,8 +2583,87 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/voice_isolation" 
   -H "Content-Type: application/json" \
   -d '{
   "model": "eleven_voice_isolation",
-  "audioUri": "https://example.com/voice.mp3"
+  "audioUri": "https://example.com/audio.mp3"
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/voice_isolation", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "eleven_voice_isolation",
+    audioUri: "https://example.com/audio.mp3",
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/voice_isolation",
+    headers=headers,
+    json={
+        "model": "eleven_voice_isolation",
+        "audioUri": "https://example.com/audio.mp3",
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -1531,19 +2672,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/voice_isolation" 
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "model": "eleven_voice_isolation",
-  "audioUri": "https://example.com/voice.mp3"
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/voice_isolation", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -1564,7 +2703,36 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/voice_isolation", `{
+  "model": "eleven_voice_isolation",
+  "audioUri": "https://example.com/audio.mp3"
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -1575,29 +2743,53 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "model": "eleven_voice_isolation",
-          "audioUri": "https://example.com/voice.mp3"
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/voice_isolation"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/voice_isolation", """
+        {
+          "model": "eleven_voice_isolation",
+          "audioUri": "https://example.com/audio.mp3"
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -1607,58 +2799,92 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/voice_isolation");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "model": "eleven_voice_isolation",
-          "audioUri": "https://example.com/voice.mp3"
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
-}
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/voice_isolation", <<<'JSON'
+    {
+      "model": "eleven_voice_isolation",
+      "audioUri": "https://example.com/audio.mp3"
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/voice_isolation")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/voice_isolation", <<~'JSON')
   {
     "model": "eleven_voice_isolation",
-    "audioUri": "https://example.com/voice.mp3"
+    "audioUri": "https://example.com/audio.mp3"
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Transform audio
@@ -1667,7 +2893,7 @@ puts response.body
 
 `POST /v1/audio_to_audio`
 
-Returns a task ID. The command line sample waits and downloads the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
 
 Neither official SDK has this endpoint yet.
 
@@ -1675,8 +2901,8 @@ Neither official SDK has this endpoint yet.
 
 ```sh
 runway generate audio-to-audio --model seed_audio_1_5 \
-  --audio-uri https://example.com/voice.mp3 \
-  --prompt-text "Extract the lead vocal as its own track" \
+  --audio-uri https://example.com/audio.mp3 \
+  --prompt-text 'Extract the lead vocal as its own track' \
   -o ./output/
 ```
 
@@ -1689,9 +2915,90 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/audio_to_audio" \
   -H "Content-Type: application/json" \
   -d '{
   "model": "seed_audio_1_5",
-  "audioUri": "https://example.com/voice.mp3",
+  "audioUri": "https://example.com/audio.mp3",
   "promptText": "Extract the lead vocal as its own track"
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/audio_to_audio", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "seed_audio_1_5",
+    audioUri: "https://example.com/audio.mp3",
+    promptText: "Extract the lead vocal as its own track",
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/audio_to_audio",
+    headers=headers,
+    json={
+        "model": "seed_audio_1_5",
+        "audioUri": "https://example.com/audio.mp3",
+        "promptText": "Extract the lead vocal as its own track",
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -1700,20 +3007,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/audio_to_audio" \
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "model": "seed_audio_1_5",
-  "audioUri": "https://example.com/voice.mp3",
-  "promptText": "Extract the lead vocal as its own track"
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/audio_to_audio", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -1734,7 +3038,37 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/audio_to_audio", `{
+  "model": "seed_audio_1_5",
+  "audioUri": "https://example.com/audio.mp3",
+  "promptText": "Extract the lead vocal as its own track"
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -1745,30 +3079,54 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "model": "seed_audio_1_5",
-          "audioUri": "https://example.com/voice.mp3",
-          "promptText": "Extract the lead vocal as its own track"
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/audio_to_audio"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/audio_to_audio", """
+        {
+          "model": "seed_audio_1_5",
+          "audioUri": "https://example.com/audio.mp3",
+          "promptText": "Extract the lead vocal as its own track"
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -1778,58 +3136,92 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/audio_to_audio");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "model": "seed_audio_1_5",
-          "audioUri": "https://example.com/voice.mp3",
-          "promptText": "Extract the lead vocal as its own track"
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
-}
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/audio_to_audio", <<<'JSON'
+    {
+      "model": "seed_audio_1_5",
+      "audioUri": "https://example.com/audio.mp3",
+      "promptText": "Extract the lead vocal as its own track"
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/audio_to_audio")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/audio_to_audio", <<~'JSON')
   {
     "model": "seed_audio_1_5",
-    "audioUri": "https://example.com/voice.mp3",
+    "audioUri": "https://example.com/audio.mp3",
     "promptText": "Extract the lead vocal as its own track"
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```

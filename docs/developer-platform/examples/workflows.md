@@ -6,11 +6,15 @@ Set `RUNWAYML_API_SECRET` first. Replace every `example.com` link and `YOUR_ID` 
 
 **Blocked requests can use credits.** Moderation can fail a generation after the request succeeds. When that happens, read the [failure code](https://docs.dev.runwayml.com/errors/task-failures/) before trying again.
 
+The HTTP samples stop at the first error. To keep checking through a brief outage, use the longer loop in [Wait for a task](core.md#wait-for-a-task).
+
 ## List published workflows
 
 <!-- operation: list-workflows -->
 
 `GET /v1/workflows`
+
+The command line tool doesn't cover this endpoint.
 
 #### Python (official SDK)
 
@@ -39,9 +43,44 @@ console.log(result);
 #### cURL (HTTP)
 
 ```bash
-curl --fail-with-body -X GET "https://api.dev.runwayml.com/v1/workflows" \
+curl --fail-with-body "https://api.dev.runwayml.com/v1/workflows" \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/workflows", { headers });
+if (!response.ok) throw new Error(await response.text());
+
+console.log(await response.json());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.get(
+    "https://api.dev.runwayml.com/v1/workflows",
+    headers=headers,
+)
+response.raise_for_status()
+
+print(response.json())
 ```
 
 #### Go (HTTP, no official SDK)
@@ -158,6 +197,8 @@ puts response.body
 
 `GET /v1/workflows/{id}`
 
+The command line tool doesn't cover this endpoint.
+
 #### Python (official SDK)
 
 ```python
@@ -165,9 +206,7 @@ from runwayml import RunwayML
 
 client = RunwayML()
 
-result = client.workflows.retrieve(
-    "YOUR_ID",
-)
+result = client.workflows.retrieve("YOUR_ID")
 
 print(result)
 ```
@@ -187,9 +226,44 @@ console.log(result);
 #### cURL (HTTP)
 
 ```bash
-curl --fail-with-body -X GET "https://api.dev.runwayml.com/v1/workflows/YOUR_ID" \
+curl --fail-with-body "https://api.dev.runwayml.com/v1/workflows/YOUR_ID" \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/workflows/YOUR_ID", { headers });
+if (!response.ok) throw new Error(await response.text());
+
+console.log(await response.json());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.get(
+    "https://api.dev.runwayml.com/v1/workflows/YOUR_ID",
+    headers=headers,
+)
+response.raise_for_status()
+
+print(response.json())
 ```
 
 #### Go (HTTP, no official SDK)
@@ -306,7 +380,9 @@ puts response.body
 
 `POST /v1/workflows/{id}`
 
-Returns an invocation ID. Poll `GET /v1/workflow_invocations/{id}`, not `/v1/tasks/{id}`. The SDK samples wait with the helper on `workflow_invocations.retrieve`. A run can succeed even if some nodes failed, so check `nodeErrors` too.
+Returns a run ID. Read `/v1/workflow_invocations/{id}` with it, not `/v1/tasks/{id}`. A run can succeed even if some nodes failed, so check `nodeErrors` too.
+
+The command line tool doesn't cover this endpoint.
 
 #### Python (official SDK)
 
@@ -321,7 +397,11 @@ run = client.workflows.run(
         "YOUR_NODE_ID": {
             "prompt": {
                 "type": "primitive",
-                "value": "A lighthouse in fog",
+                "value": "A beautiful sunset",
+            },
+            "image": {
+                "type": "image",
+                "uri": "https://example.com/image.jpg",
             },
         },
     },
@@ -347,7 +427,11 @@ const params: RunwayML.WorkflowRunParams = {
     YOUR_NODE_ID: {
       prompt: {
         type: "primitive",
-        value: "A lighthouse in fog",
+        value: "A beautiful sunset",
+      },
+      image: {
+        type: "image",
+        uri: "https://example.com/image.jpg",
       },
     },
   },
@@ -374,7 +458,11 @@ const run = await client.workflows.run("YOUR_ID", {
     YOUR_NODE_ID: {
       prompt: {
         type: "primitive",
-        value: "A lighthouse in fog",
+        value: "A beautiful sunset",
+      },
+      image: {
+        type: "image",
+        uri: "https://example.com/image.jpg",
       },
     },
   },
@@ -399,11 +487,114 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/workflows/YOUR_ID
     "YOUR_NODE_ID": {
       "prompt": {
         "type": "primitive",
-        "value": "A lighthouse in fog"
+        "value": "A beautiful sunset"
+      },
+      "image": {
+        "type": "image",
+        "uri": "https://example.com/image.jpg"
       }
     }
   }
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the run ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/workflow_invocations/YOUR_RUN_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/workflows/YOUR_ID", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    nodeOutputs: {
+      YOUR_NODE_ID: {
+        prompt: {
+          type: "primitive",
+          value: "A beautiful sunset",
+        },
+        image: {
+          type: "image",
+          uri: "https://example.com/image.jpg",
+        },
+      },
+    },
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/workflow_invocations/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/workflows/YOUR_ID",
+    headers=headers,
+    json={
+        "nodeOutputs": {
+            "YOUR_NODE_ID": {
+                "prompt": {
+                    "type": "primitive",
+                    "value": "A beautiful sunset",
+                },
+                "image": {
+                    "type": "image",
+                    "uri": "https://example.com/image.jpg",
+                },
+            },
+        },
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/workflow_invocations/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -412,25 +603,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/workflows/YOUR_ID
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "nodeOutputs": {
-    "YOUR_NODE_ID": {
-      "prompt": {
-        "type": "primitive",
-        "value": "A lighthouse in fog"
-      }
-    }
-  }
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/workflows/YOUR_ID", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -451,7 +634,46 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/workflows/YOUR_ID", `{
+  "nodeOutputs": {
+    "YOUR_NODE_ID": {
+      "prompt": {
+        "type": "primitive",
+        "value": "A beautiful sunset"
+      },
+      "image": {
+        "type": "image",
+        "uri": "https://example.com/image.jpg"
+      }
+    }
+  }
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/workflow_invocations/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -462,35 +684,63 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
+
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
+        .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
+        .header("X-Runway-Version", "2024-11-06")
+        .header("Content-Type", "application/json")
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
+        .build();
+    HttpResponse<String> response =
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
+    if (response.statusCode() >= 400) {
+      throw new RuntimeException(response.statusCode() + ": " + response.body());
+    }
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
   public static void main(String[] args) throws Exception {
-    String body = """
+    String created = call("POST", "https://api.dev.runwayml.com/v1/workflows/YOUR_ID", """
         {
           "nodeOutputs": {
             "YOUR_NODE_ID": {
               "prompt": {
                 "type": "primitive",
-                "value": "A lighthouse in fog"
+                "value": "A beautiful sunset"
+              },
+              "image": {
+                "type": "image",
+                "uri": "https://example.com/image.jpg"
               }
             }
           }
         }
-        """;
+        """);
+    String id = field(created, "id");
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/workflows/YOUR_ID"))
-        .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
-        .header("X-Runway-Version", "2024-11-06")
-        .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
-        .build();
-
-    HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
-    if (response.statusCode() >= 400) {
-      throw new RuntimeException(response.statusCode() + ": " + response.body());
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/workflow_invocations/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
     }
-    System.out.println(response.body());
   }
 }
 ```
@@ -500,70 +750,112 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/workflows/YOUR_ID");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "nodeOutputs": {
-            "YOUR_NODE_ID": {
-              "prompt": {
-                "type": "primitive",
-                "value": "A lighthouse in fog"
-              }
-            }
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
+}
+
+$id = call("POST", "https://api.dev.runwayml.com/v1/workflows/YOUR_ID", <<<'JSON'
+    {
+      "nodeOutputs": {
+        "YOUR_NODE_ID": {
+          "prompt": {
+            "type": "primitive",
+            "value": "A beautiful sunset"
+          },
+          "image": {
+            "type": "image",
+            "uri": "https://example.com/image.jpg"
           }
         }
-        JSON,
-]);
+      }
+    }
+    JSON)["id"];
 
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/workflow_invocations/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
 }
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
-}
-
-echo $response;
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/workflows/YOUR_ID")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/workflows/YOUR_ID", <<~'JSON')
   {
     "nodeOutputs": {
       "YOUR_NODE_ID": {
         "prompt": {
           "type": "primitive",
-          "value": "A lighthouse in fog"
+          "value": "A beautiful sunset"
+        },
+        "image": {
+          "type": "image",
+          "uri": "https://example.com/image.jpg"
         }
       }
     }
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/workflow_invocations/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Get a workflow invocation
@@ -572,6 +864,8 @@ puts response.body
 
 `GET /v1/workflow_invocations/{id}`
 
+The command line tool doesn't cover this endpoint.
+
 #### Python (official SDK)
 
 ```python
@@ -579,9 +873,7 @@ from runwayml import RunwayML
 
 client = RunwayML()
 
-result = client.workflow_invocations.retrieve(
-    "YOUR_ID",
-)
+result = client.workflow_invocations.retrieve("YOUR_ID")
 
 print(result)
 ```
@@ -601,9 +893,44 @@ console.log(result);
 #### cURL (HTTP)
 
 ```bash
-curl --fail-with-body -X GET "https://api.dev.runwayml.com/v1/workflow_invocations/YOUR_ID" \
+curl --fail-with-body "https://api.dev.runwayml.com/v1/workflow_invocations/YOUR_ID" \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/workflow_invocations/YOUR_ID", { headers });
+if (!response.ok) throw new Error(await response.text());
+
+console.log(await response.json());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.get(
+    "https://api.dev.runwayml.com/v1/workflow_invocations/YOUR_ID",
+    headers=headers,
+)
+response.raise_for_status()
+
+print(response.json())
 ```
 
 #### Go (HTTP, no official SDK)

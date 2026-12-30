@@ -5,7 +5,7 @@ Checked 29 December 2026. **Live** means Runway's public site or packages show i
 ## Decisions
 
 1. **Launch in five languages:** English, Japanese, Korean, French and Brazilian Portuguese. runway.com is already published in these. The app, Help Center and developer docs are English only.
-2. **Every API operation gets samples in eight languages, with two exceptions.** Transform audio is not in either SDK yet, and file upload has no Java sample. Generation and task operations also get Runway's official command line tool. Python, TypeScript and JavaScript use the official SDKs. cURL, Go, Java, PHP and Ruby are plain HTTP and say so, because Runway has no official SDK for them.
+2. **Every API operation gets samples in ten formats, with one exception.** Transform audio is not in either SDK yet, so it has no SDK samples. Generation and task operations also get Runway's official command line tool. Python, TypeScript and JavaScript use the official SDKs. cURL, JavaScript `fetch()`, Python `httpx`, Go, Java, PHP and Ruby are plain HTTP and say so. Runway has no official SDK for the last four.
 3. **Samples are generated and tested, never pasted.** One list of operations produces every sample.
 4. **Start from Runway's real text.** All 63 current pages are extracted word for word and mapped to the new groups. See [Current content](#current-content).
 5. **Beat the current AI support rather than rebuild it.** Runway already has llms.txt, Markdown pages and a copy button. The gaps are freshness dates, related links, page-address Markdown and measurement.
@@ -73,9 +73,30 @@ Every current address keeps working. Ten pages have no link from any other page'
 
 ## Code samples
 
-[operations.mjs](examples/operations.mjs) is the source. [generate.mjs](examples/generate.mjs) writes the pages. [verify.mjs](examples/verify.mjs) runs each sample against a local stand-in for the API and compares the method, address, headers and body with the source. It also type-checks the Python and TypeScript samples against the official SDKs.
+Every snippet on Runway's docs site has a matching sample here, in every language that applies. Where Runway shows a request in one or two languages, the others are ours and are tested the same way.
 
-All 590 samples pass. The 120 that wait for a result also run against a task that fails, and they exit with an error and the reason. Every request body was also checked against Runway's OpenAPI file. The only differences are the `YOUR_ID` placeholders, where the API expects a real ID. **The samples have not been run against the live API**, which needs a key and spends credits. That is the check to do before publishing.
+| File | Holds |
+| --- | --- |
+| [operations.mjs](examples/operations.mjs) | The request for each API operation, with the parameters that Runway's reference shows |
+| [guides.mjs](examples/guides.mjs) | 69 requests, almost all from Runway's guides. Each names the Runway snippets it covers |
+| [models.mjs](examples/models.mjs) | A request for each of the 155 endpoint and model pairs |
+| [render.mjs](examples/render.mjs) | `samplesFor(operation)`, which writes a request in every language. It also runs in a browser |
+| [core.md](examples/core.md) | Written by hand: wait, upload, start a character session, total usage, errors |
+| [apps.md](examples/apps.md) | Web servers and Characters apps, which exist in one or two languages only |
+| [setup.md](examples/setup.md) | Install, key, MCP server and plugin commands |
+| [responses.mjs](examples/responses.mjs) | An example response for every operation |
+| [export.mjs](examples/export.mjs) | Writes all of it to one JSON file for a site to load |
+
+[generate.mjs](examples/generate.mjs) writes the other Markdown pages. [verify.mjs](examples/verify.mjs) runs each sample against a local stand-in for the API and compares the method, address, headers and body with the source. It also type-checks the Python and TypeScript samples against the official SDKs. [verify-apps.mjs](examples/verify-apps.mjs) type-checks the app files, and [verify-responses.mjs](examples/verify-responses.mjs) checks the responses against Runway's API file.
+
+All 3,185 samples pass. Those that wait for a result also run against a task that fails, and they exit with an error and the reason. The model requests share one template, so they skip that second run. Every request body was also checked against Runway's OpenAPI file. The only differences are the `YOUR_ID` placeholders, where the API expects a real ID.
+
+What has not been tested:
+
+- **No sample has run against the live API**, which needs a key and spends credits. That is the check to do before publishing.
+- The 25 app files are type-checked, but not run.
+- The Windows commands are Runway's own and have not run. The other setup commands are checked for syntax only.
+- Sixteen models and three 4K requests are newer than the SDK types. The SDKs send them, but the type checks skip them in Python and need a cast in TypeScript.
 
 Rules for the site:
 

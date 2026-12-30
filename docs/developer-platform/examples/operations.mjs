@@ -1,14 +1,12 @@
 // One entry per public API operation. Every language sample is generated from this list.
-// Request bodies use the API's own field names. Each body is checked against the official SDK types.
+// Bodies follow the examples in Runway's API reference, with its mistakes corrected.
+// Where Runway shows only placeholder values, the values are ours.
 
-const IMAGE = "https://example.com/product.jpg";
-const PORTRAIT = "https://example.com/portrait.jpg";
-const VIDEO = "https://example.com/clip.mp4";
-const AUDIO = "https://example.com/voice.mp3";
 const ID = "YOUR_ID";
 
-// kind: task (poll /v1/tasks), workflow (poll /v1/workflow_invocations), json, list (paginated), empty
-const op = (id, title, kind, http, sdk, extra = {}) => {
+// kind: task (poll /v1/tasks), workflow (poll /v1/workflow_invocations), wait (poll from a stored ID),
+// json, list (paginated), empty
+export const op = (id, title, kind, http, sdk, extra = {}) => {
   const [method, path] = http.split(" ");
   return { id, title, kind, method, path, sdk, ...extra };
 };
@@ -27,11 +25,10 @@ export const groups = [
         {
           type: "TextToVideoCreateParams",
           body: {
-            model: "gen4.5",
-            promptText:
-              "A slow dolly through a greenhouse at dawn, mist on the glass",
+            model: "veo3.1",
+            promptText: "A cute bunny hopping in a meadow",
             ratio: "1280:720",
-            duration: 5,
+            duration: 8,
           },
         },
       ),
@@ -44,12 +41,11 @@ export const groups = [
         {
           type: "ImageToVideoCreateParams",
           body: {
-            model: "gen4.5",
-            promptImage: IMAGE,
-            promptText:
-              "The camera circles the bottle as light moves across it",
+            model: "gen4_turbo",
+            promptImage: "https://example.com/bunny.jpg",
+            promptText: "A cute bunny hopping in a meadow",
             ratio: "1280:720",
-            duration: 5,
+            duration: 10,
           },
         },
       ),
@@ -63,8 +59,9 @@ export const groups = [
           type: "VideoToVideoCreateParams",
           body: {
             model: "aleph2",
-            videoUri: VIDEO,
+            videoUri: "https://example.com/bunny.mp4",
             promptText: "Change the season to winter and add falling snow",
+            keyframes: [{ uri: "https://example.com/easter-scene.jpg", at: 0 }],
           },
         },
       ),
@@ -78,8 +75,14 @@ export const groups = [
           type: "CharacterPerformanceCreateParams",
           body: {
             model: "act_two",
-            character: { type: "image", uri: PORTRAIT },
-            reference: { type: "video", uri: VIDEO },
+            character: {
+              type: "video",
+              uri: "https://example.com/posedCharacter.mp4",
+            },
+            reference: {
+              type: "video",
+              uri: "https://example.com/actorPerformance.mp4",
+            },
             ratio: "1280:720",
           },
         },
@@ -92,7 +95,11 @@ export const groups = [
         "video_upscale.create",
         {
           type: "VideoUpscaleCreateParams",
-          body: { model: "magnific_video_upscaler_creative", videoUri: VIDEO },
+          body: {
+            model: "magnific_video_upscaler_creative",
+            videoUri: "https://example.com/bunny.mp4",
+            resolution: "2k",
+          },
         },
       ),
       op(
@@ -103,7 +110,11 @@ export const groups = [
         "video_to_hdr.create",
         {
           type: "VideoToHdrCreateParams",
-          body: { model: "ruby", videoUri: VIDEO },
+          body: {
+            model: "ruby",
+            videoUri: "https://example.com/bunny.mp4",
+            outputFormat: "hdr10",
+          },
         },
       ),
     ],
@@ -121,10 +132,10 @@ export const groups = [
         {
           type: "TextToImageCreateParams",
           body: {
-            model: "gen4_image",
-            promptText: "@bottle on wet black stone, soft side light",
-            ratio: "1920:1080",
-            referenceImages: [{ uri: IMAGE, tag: "bottle" }],
+            model: "gpt_image_2_6_sunburst",
+            promptText: "A serene landscape with mountains",
+            ratio: "1920:1088",
+            reasoningEffort: "high",
           },
         },
       ),
@@ -138,7 +149,7 @@ export const groups = [
           type: "ImageUpscaleCreateParams",
           body: {
             model: "magnific_precision_upscaler_v2",
-            imageUri: IMAGE,
+            imageUri: "https://example.com/photo.jpg",
             scaleFactor: 2,
           },
         },
@@ -151,7 +162,11 @@ export const groups = [
         "image_to_vector.create",
         {
           type: "ImageToVectorCreateParams",
-          body: { model: "ideogram_vector", imageUri: IMAGE },
+          body: {
+            model: "ideogram_vector",
+            imageUri: "https://example.com/illustration.png",
+            vectorizationMode: "default",
+          },
         },
       ),
     ],
@@ -169,9 +184,11 @@ export const groups = [
         {
           type: "TextToSpeechCreateParams",
           body: {
-            model: "eleven_v4",
-            promptText: "Welcome back. Your render is ready.",
-            voice: { type: "runway-preset", presetId: "Maya" },
+            model: "eleven_v3",
+            promptText: "[laughs] The quick brown fox jumps over the lazy dog",
+            voice: { type: "runway-preset", presetId: "Leslie" },
+            stability: 0.5,
+            languageCode: "en",
           },
         },
       ),
@@ -185,8 +202,9 @@ export const groups = [
           type: "SoundEffectCreateParams",
           body: {
             model: "eleven_text_to_sound_v2",
-            promptText: "Rain on a tin roof with distant thunder",
-            duration: 5,
+            promptText: "A thunderstorm with heavy rain",
+            duration: 10,
+            loop: true,
           },
         },
       ),
@@ -200,8 +218,9 @@ export const groups = [
           type: "TextToMusicCreateParams",
           body: {
             model: "eleven_music_v2_5",
-            promptText: "Warm analog synths, slow tempo, hopeful",
-            duration: 30,
+            promptText:
+              "An upbeat synthwave track with driving drums and a soaring lead synth",
+            duration: 60,
             instrumental: true,
           },
         },
@@ -214,7 +233,12 @@ export const groups = [
         "video_to_audio.create",
         {
           type: "VideoToAudioCreateParams",
-          body: { model: "mirelo_sfx_2_0", videoUri: VIDEO, duration: 5 },
+          body: {
+            model: "mirelo_sfx_2_0",
+            videoUri: "https://example.com/video.mp4",
+            duration: 5,
+            preserveSpeech: false,
+          },
         },
       ),
       op(
@@ -227,8 +251,8 @@ export const groups = [
           type: "SpeechToSpeechCreateParams",
           body: {
             model: "eleven_multilingual_sts_v2",
-            media: { type: "audio", uri: AUDIO },
-            voice: { type: "runway-preset", presetId: "Bernard" },
+            media: { type: "audio", uri: "https://example.com/audio.mp3" },
+            voice: { type: "runway-preset", presetId: "Maggie" },
           },
         },
       ),
@@ -242,8 +266,8 @@ export const groups = [
           type: "VoiceDubbingCreateParams",
           body: {
             model: "eleven_voice_dubbing",
-            audioUri: AUDIO,
-            targetLang: "ja",
+            audioUri: "https://example.com/audio.mp3",
+            targetLang: "es",
           },
         },
       ),
@@ -255,7 +279,10 @@ export const groups = [
         "voice_isolation.create",
         {
           type: "VoiceIsolationCreateParams",
-          body: { model: "eleven_voice_isolation", audioUri: AUDIO },
+          body: {
+            model: "eleven_voice_isolation",
+            audioUri: "https://example.com/audio.mp3",
+          },
         },
       ),
       // In neither SDK as of Python 5.32.0 and Node 4.32.0, so it gets HTTP and command line samples only.
@@ -268,7 +295,7 @@ export const groups = [
         {
           body: {
             model: "seed_audio_1_5",
-            audioUri: AUDIO,
+            audioUri: "https://example.com/audio.mp3",
             promptText: "Extract the lead vocal as its own track",
           },
         },
@@ -301,7 +328,10 @@ export const groups = [
         "image_to_mesh.create",
         {
           type: "ImageToMeshCreateParams",
-          body: { model: "trellis_2", imageUri: IMAGE },
+          body: {
+            model: "trellis_2",
+            imageUri: "https://example.com/object.png",
+          },
         },
       ),
     ],
@@ -352,11 +382,9 @@ export const groups = [
         {
           type: "RouterCreateParams",
           body: {
-            slug: "production-video",
-            settings: {
-              optimizeFor: "quality",
-              maxCreditsPerGeneration: { video: 100 },
-            },
+            slug: "preview-fast",
+            name: "Preview (fast)",
+            settings: { optimizeFor: "cost" },
           },
         },
       ),
@@ -485,9 +513,13 @@ export const groups = [
           type: "RecipeProductAdParams",
           body: {
             version: "2026-07",
-            productImages: [{ uri: IMAGE }],
-            productInfo: "A refillable glass water bottle",
-            ratio: "1280:720",
+            productImages: [
+              { uri: "https://example.com/product-front.jpg" },
+              { uri: "https://example.com/product-side.jpg" },
+            ],
+            productInfo: "Organic cold-pressed juice, 12oz glass bottle",
+            userConcept:
+              "Bright, refreshing summer campaign with slow dolly moves",
             duration: 10,
           },
         },
@@ -502,9 +534,18 @@ export const groups = [
           type: "RecipeProductSwapParams",
           body: {
             version: "2026-06",
-            referenceVideo: { uri: VIDEO },
-            originalProductImage: { uri: "https://example.com/original.jpg" },
-            newProductImages: [{ uri: IMAGE, view: "front" }],
+            referenceVideo: { uri: "https://example.com/reference-ad.mp4" },
+            originalProductImage: {
+              uri: "https://example.com/original-product.jpg",
+            },
+            newProductImages: [
+              {
+                uri: "https://example.com/new-product-front.jpg",
+                view: "front",
+              },
+              { uri: "https://example.com/new-product-side.jpg", view: "side" },
+            ],
+            duration: 10,
           },
         },
       ),
@@ -518,9 +559,13 @@ export const groups = [
           type: "RecipeProductUgcParams",
           body: {
             version: "2026-06",
-            characterImage: { uri: PORTRAIT },
-            productImage: { uri: IMAGE },
-            productInfo: "A refillable glass water bottle",
+            characterImage: { uri: "https://example.com/creator.jpg" },
+            productImage: { uri: "https://example.com/product.jpg" },
+            productInfo:
+              "Wireless game controller with haptic feedback triggers",
+            userConcept:
+              "Enthusiastic creator tone, demonstrate the product in hand",
+            duration: 15,
           },
         },
       ),
@@ -536,8 +581,9 @@ export const groups = [
             version: "2026-06",
             mode: "auto",
             prompt:
-              "A baker opens the shop before sunrise and sells the first loaf",
+              "A lone astronaut discovers a glowing forest on a distant planet",
             duration: 10,
+            ratio: "1280:720",
           },
         },
       ),
@@ -551,7 +597,7 @@ export const groups = [
           type: "RecipeAdLocalizationParams",
           body: {
             version: "2026-06",
-            referenceImage: { uri: "https://example.com/ad.jpg" },
+            referenceImage: { uri: "https://example.com/source-ad.jpg" },
             targetLanguage: "ja",
           },
         },
@@ -566,8 +612,9 @@ export const groups = [
           type: "RecipeMarketingStockImageParams",
           body: {
             version: "2026-06",
-            prompt: "Two colleagues reviewing a storyboard in a bright studio",
-            outputCount: 1,
+            prompt:
+              "Premium lifestyle photo for a sustainable travel backpack campaign, urban morning commute, natural copy space on the left",
+            referenceImage: { uri: "https://example.com/brand-logo.png" },
           },
         },
       ),
@@ -581,8 +628,9 @@ export const groups = [
           type: "RecipeProductCampaignImageParams",
           body: {
             version: "2026-06",
-            image: { uri: IMAGE },
-            prompt: "High-key editorial with hard shadows and a coral backdrop",
+            image: { uri: "https://example.com/product.jpg" },
+            prompt:
+              "High-key fashion editorial, gorpcore-meets-blokecore-meets-Y2K",
           },
         },
       ),
@@ -619,7 +667,8 @@ export const groups = [
           body: {
             nodeOutputs: {
               YOUR_NODE_ID: {
-                prompt: { type: "primitive", value: "A lighthouse in fog" },
+                prompt: { type: "primitive", value: "A beautiful sunset" },
+                image: { type: "image", uri: "https://example.com/image.jpg" },
               },
             },
           },
@@ -648,11 +697,11 @@ export const groups = [
         {
           type: "AvatarCreateParams",
           body: {
-            name: "Museum guide",
+            name: "Customer Support Agent",
+            referenceImage: "https://example.com/reference.jpg",
             personality:
-              "You are a friendly museum guide. Keep answers under three sentences.",
-            referenceImage: PORTRAIT,
-            voice: { type: "runway-live-preset", presetId: "clara" },
+              "You are a helpful customer support agent. Be friendly and concise.",
+            voice: { type: "runway-live-preset", presetId: "adrian" },
           },
         },
       ),
@@ -680,7 +729,7 @@ export const groups = [
         {
           type: "AvatarUpdateParams",
           pathId: ID,
-          body: { startScript: "Hello, which gallery would you like to see?" },
+          body: { name: "Updated Avatar Name" },
         },
       ),
       op(
@@ -702,7 +751,11 @@ export const groups = [
           body: {
             model: "gwm1_avatars",
             avatar: { type: "runway-preset", presetId: "influencer" },
-            speech: { type: "text", text: "Here is what shipped this week." },
+            speech: {
+              type: "text",
+              text: "Welcome to Runway! I can help you create amazing videos.",
+              voice: { type: "preset", presetId: "clara" },
+            },
           },
         },
       ),
@@ -716,8 +769,7 @@ export const groups = [
           type: "RealtimeSessionCreateParams",
           body: {
             model: "gwm1_avatars",
-            avatar: { type: "custom", avatarId: ID },
-            maxDuration: 300,
+            avatar: { type: "custom", avatarId: "YOUR_ID" },
           },
         },
       ),
@@ -783,9 +835,8 @@ export const groups = [
         {
           type: "DocumentCreateParams",
           body: {
-            name: "Opening hours",
-            content:
-              "The museum is open from 10:00 to 18:00, Tuesday to Sunday.",
+            name: "Product FAQ",
+            content: "# Product FAQ\n\n## What is your return policy?\n...",
           },
         },
       ),
@@ -813,7 +864,7 @@ export const groups = [
         {
           type: "DocumentUpdateParams",
           pathId: ID,
-          body: { name: "Holiday opening hours" },
+          body: { name: "Updated Product FAQ" },
         },
       ),
       op(
@@ -839,12 +890,11 @@ export const groups = [
         {
           type: "VoiceCreateParams",
           body: {
-            name: "Narrator",
+            name: "My Custom Voice",
             from: {
               type: "text",
+              prompt: "A warm, friendly voice with a slight British accent",
               model: "eleven_ttv_v3",
-              prompt:
-                "A calm, low voice with a slight rasp and an unhurried pace",
             },
           },
         },
@@ -858,9 +908,8 @@ export const groups = [
         {
           type: "VoicePreviewParams",
           body: {
+            prompt: "A warm, friendly voice with a slight British accent",
             model: "eleven_ttv_v3",
-            prompt:
-              "A calm, low voice with a slight rasp and an unhurried pace",
           },
         },
       ),
@@ -882,7 +931,7 @@ export const groups = [
         {
           type: "VoiceUpdateParams",
           pathId: ID,
-          body: { name: "Documentary narrator" },
+          body: { name: "My Updated Voice" },
         },
       ),
       op(

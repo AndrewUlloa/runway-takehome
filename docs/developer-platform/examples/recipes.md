@@ -6,13 +6,17 @@ Set `RUNWAYML_API_SECRET` first. Replace every `example.com` link and `YOUR_ID` 
 
 **Blocked requests can use credits.** Moderation can fail a generation after the request succeeds. When that happens, read the [failure code](https://docs.dev.runwayml.com/errors/task-failures/) before trying again.
 
+The HTTP samples stop at the first error. To keep checking through a brief outage, use the longer loop in [Wait for a task](core.md#wait-for-a-task).
+
 ## Product ad
 
 <!-- operation: product-ad -->
 
 `POST /v1/recipes/product_ad`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
+
+The command line tool doesn't cover this endpoint.
 
 #### Python (official SDK)
 
@@ -26,11 +30,14 @@ try:
         version="2026-07",
         product_images=[
             {
-                "uri": "https://example.com/product.jpg",
+                "uri": "https://example.com/product-front.jpg",
+            },
+            {
+                "uri": "https://example.com/product-side.jpg",
             },
         ],
-        product_info="A refillable glass water bottle",
-        ratio="1280:720",
+        product_info="Organic cold-pressed juice, 12oz glass bottle",
+        user_concept="Bright, refreshing summer campaign with slow dolly moves",
         duration=10,
     ).wait_for_task_output()
 except TaskFailedError as error:
@@ -50,11 +57,14 @@ const params: RunwayML.RecipeProductAdParams = {
   version: "2026-07",
   productImages: [
     {
-      uri: "https://example.com/product.jpg",
+      uri: "https://example.com/product-front.jpg",
+    },
+    {
+      uri: "https://example.com/product-side.jpg",
     },
   ],
-  productInfo: "A refillable glass water bottle",
-  ratio: "1280:720",
+  productInfo: "Organic cold-pressed juice, 12oz glass bottle",
+  userConcept: "Bright, refreshing summer campaign with slow dolly moves",
   duration: 10,
 };
 
@@ -74,11 +84,14 @@ const result = await client.recipes.productAd({
   version: "2026-07",
   productImages: [
     {
-      uri: "https://example.com/product.jpg",
+      uri: "https://example.com/product-front.jpg",
+    },
+    {
+      uri: "https://example.com/product-side.jpg",
     },
   ],
-  productInfo: "A refillable glass water bottle",
-  ratio: "1280:720",
+  productInfo: "Organic cold-pressed juice, 12oz glass bottle",
+  userConcept: "Bright, refreshing summer campaign with slow dolly moves",
   duration: 10,
 }).waitForTaskOutput();
 
@@ -96,13 +109,115 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/recipes/product_a
   "version": "2026-07",
   "productImages": [
     {
-      "uri": "https://example.com/product.jpg"
+      "uri": "https://example.com/product-front.jpg"
+    },
+    {
+      "uri": "https://example.com/product-side.jpg"
     }
   ],
-  "productInfo": "A refillable glass water bottle",
-  "ratio": "1280:720",
+  "productInfo": "Organic cold-pressed juice, 12oz glass bottle",
+  "userConcept": "Bright, refreshing summer campaign with slow dolly moves",
   "duration": 10
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/recipes/product_ad", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    version: "2026-07",
+    productImages: [
+      {
+        uri: "https://example.com/product-front.jpg",
+      },
+      {
+        uri: "https://example.com/product-side.jpg",
+      },
+    ],
+    productInfo: "Organic cold-pressed juice, 12oz glass bottle",
+    userConcept: "Bright, refreshing summer campaign with slow dolly moves",
+    duration: 10,
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/recipes/product_ad",
+    headers=headers,
+    json={
+        "version": "2026-07",
+        "productImages": [
+            {
+                "uri": "https://example.com/product-front.jpg",
+            },
+            {
+                "uri": "https://example.com/product-side.jpg",
+            },
+        ],
+        "productInfo": "Organic cold-pressed juice, 12oz glass bottle",
+        "userConcept": "Bright, refreshing summer campaign with slow dolly moves",
+        "duration": 10,
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -111,26 +226,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/recipes/product_a
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "version": "2026-07",
-  "productImages": [
-    {
-      "uri": "https://example.com/product.jpg"
-    }
-  ],
-  "productInfo": "A refillable glass water bottle",
-  "ratio": "1280:720",
-  "duration": 10
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/recipes/product_ad", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -151,7 +257,46 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/recipes/product_ad", `{
+  "version": "2026-07",
+  "productImages": [
+    {
+      "uri": "https://example.com/product-front.jpg"
+    },
+    {
+      "uri": "https://example.com/product-side.jpg"
+    }
+  ],
+  "productInfo": "Organic cold-pressed juice, 12oz glass bottle",
+  "userConcept": "Bright, refreshing summer campaign with slow dolly moves",
+  "duration": 10
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -162,36 +307,63 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
+
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
+        .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
+        .header("X-Runway-Version", "2024-11-06")
+        .header("Content-Type", "application/json")
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
+        .build();
+    HttpResponse<String> response =
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
+    if (response.statusCode() >= 400) {
+      throw new RuntimeException(response.statusCode() + ": " + response.body());
+    }
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
   public static void main(String[] args) throws Exception {
-    String body = """
+    String created = call("POST", "https://api.dev.runwayml.com/v1/recipes/product_ad", """
         {
           "version": "2026-07",
           "productImages": [
             {
-              "uri": "https://example.com/product.jpg"
+              "uri": "https://example.com/product-front.jpg"
+            },
+            {
+              "uri": "https://example.com/product-side.jpg"
             }
           ],
-          "productInfo": "A refillable glass water bottle",
-          "ratio": "1280:720",
+          "productInfo": "Organic cold-pressed juice, 12oz glass bottle",
+          "userConcept": "Bright, refreshing summer campaign with slow dolly moves",
           "duration": 10
         }
-        """;
+        """);
+    String id = field(created, "id");
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/recipes/product_ad"))
-        .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
-        .header("X-Runway-Version", "2024-11-06")
-        .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
-        .build();
-
-    HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
-    if (response.statusCode() >= 400) {
-      throw new RuntimeException(response.statusCode() + ": " + response.body());
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
     }
-    System.out.println(response.body());
   }
 }
 ```
@@ -201,72 +373,112 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/recipes/product_ad");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
+}
+
+$id = call("POST", "https://api.dev.runwayml.com/v1/recipes/product_ad", <<<'JSON'
+    {
+      "version": "2026-07",
+      "productImages": [
         {
-          "version": "2026-07",
-          "productImages": [
-            {
-              "uri": "https://example.com/product.jpg"
-            }
-          ],
-          "productInfo": "A refillable glass water bottle",
-          "ratio": "1280:720",
-          "duration": 10
+          "uri": "https://example.com/product-front.jpg"
+        },
+        {
+          "uri": "https://example.com/product-side.jpg"
         }
-        JSON,
-]);
+      ],
+      "productInfo": "Organic cold-pressed juice, 12oz glass bottle",
+      "userConcept": "Bright, refreshing summer campaign with slow dolly moves",
+      "duration": 10
+    }
+    JSON)["id"];
 
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
 }
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
-}
-
-echo $response;
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/recipes/product_ad")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/recipes/product_ad", <<~'JSON')
   {
     "version": "2026-07",
     "productImages": [
       {
-        "uri": "https://example.com/product.jpg"
+        "uri": "https://example.com/product-front.jpg"
+      },
+      {
+        "uri": "https://example.com/product-side.jpg"
       }
     ],
-    "productInfo": "A refillable glass water bottle",
-    "ratio": "1280:720",
+    "productInfo": "Organic cold-pressed juice, 12oz glass bottle",
+    "userConcept": "Bright, refreshing summer campaign with slow dolly moves",
     "duration": 10
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Product swap
@@ -275,7 +487,9 @@ puts response.body
 
 `POST /v1/recipes/product_swap`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
+
+The command line tool doesn't cover this endpoint.
 
 #### Python (official SDK)
 
@@ -288,17 +502,22 @@ try:
     result = client.recipes.product_swap(
         version="2026-06",
         reference_video={
-            "uri": "https://example.com/clip.mp4",
+            "uri": "https://example.com/reference-ad.mp4",
         },
         original_product_image={
-            "uri": "https://example.com/original.jpg",
+            "uri": "https://example.com/original-product.jpg",
         },
         new_product_images=[
             {
-                "uri": "https://example.com/product.jpg",
+                "uri": "https://example.com/new-product-front.jpg",
                 "view": "front",
             },
+            {
+                "uri": "https://example.com/new-product-side.jpg",
+                "view": "side",
+            },
         ],
+        duration=10,
     ).wait_for_task_output()
 except TaskFailedError as error:
     raise SystemExit(f"Task failed: {error.task_details}")
@@ -316,17 +535,22 @@ const client = new RunwayML();
 const params: RunwayML.RecipeProductSwapParams = {
   version: "2026-06",
   referenceVideo: {
-    uri: "https://example.com/clip.mp4",
+    uri: "https://example.com/reference-ad.mp4",
   },
   originalProductImage: {
-    uri: "https://example.com/original.jpg",
+    uri: "https://example.com/original-product.jpg",
   },
   newProductImages: [
     {
-      uri: "https://example.com/product.jpg",
+      uri: "https://example.com/new-product-front.jpg",
       view: "front",
     },
+    {
+      uri: "https://example.com/new-product-side.jpg",
+      view: "side",
+    },
   ],
+  duration: 10,
 };
 
 const result = await client.recipes.productSwap(params).waitForTaskOutput();
@@ -344,17 +568,22 @@ const client = new RunwayML();
 const result = await client.recipes.productSwap({
   version: "2026-06",
   referenceVideo: {
-    uri: "https://example.com/clip.mp4",
+    uri: "https://example.com/reference-ad.mp4",
   },
   originalProductImage: {
-    uri: "https://example.com/original.jpg",
+    uri: "https://example.com/original-product.jpg",
   },
   newProductImages: [
     {
-      uri: "https://example.com/product.jpg",
+      uri: "https://example.com/new-product-front.jpg",
       view: "front",
     },
+    {
+      uri: "https://example.com/new-product-side.jpg",
+      view: "side",
+    },
   ],
+  duration: 10,
 }).waitForTaskOutput();
 
 console.log(result);
@@ -370,18 +599,134 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/recipes/product_s
   -d '{
   "version": "2026-06",
   "referenceVideo": {
-    "uri": "https://example.com/clip.mp4"
+    "uri": "https://example.com/reference-ad.mp4"
   },
   "originalProductImage": {
-    "uri": "https://example.com/original.jpg"
+    "uri": "https://example.com/original-product.jpg"
   },
   "newProductImages": [
     {
-      "uri": "https://example.com/product.jpg",
+      "uri": "https://example.com/new-product-front.jpg",
       "view": "front"
+    },
+    {
+      "uri": "https://example.com/new-product-side.jpg",
+      "view": "side"
     }
-  ]
+  ],
+  "duration": 10
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/recipes/product_swap", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    version: "2026-06",
+    referenceVideo: {
+      uri: "https://example.com/reference-ad.mp4",
+    },
+    originalProductImage: {
+      uri: "https://example.com/original-product.jpg",
+    },
+    newProductImages: [
+      {
+        uri: "https://example.com/new-product-front.jpg",
+        view: "front",
+      },
+      {
+        uri: "https://example.com/new-product-side.jpg",
+        view: "side",
+      },
+    ],
+    duration: 10,
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/recipes/product_swap",
+    headers=headers,
+    json={
+        "version": "2026-06",
+        "referenceVideo": {
+            "uri": "https://example.com/reference-ad.mp4",
+        },
+        "originalProductImage": {
+            "uri": "https://example.com/original-product.jpg",
+        },
+        "newProductImages": [
+            {
+                "uri": "https://example.com/new-product-front.jpg",
+                "view": "front",
+            },
+            {
+                "uri": "https://example.com/new-product-side.jpg",
+                "view": "side",
+            },
+        ],
+        "duration": 10,
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -390,30 +735,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/recipes/product_s
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "version": "2026-06",
-  "referenceVideo": {
-    "uri": "https://example.com/clip.mp4"
-  },
-  "originalProductImage": {
-    "uri": "https://example.com/original.jpg"
-  },
-  "newProductImages": [
-    {
-      "uri": "https://example.com/product.jpg",
-      "view": "front"
-    }
-  ]
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/recipes/product_swap", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -434,7 +766,52 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/recipes/product_swap", `{
+  "version": "2026-06",
+  "referenceVideo": {
+    "uri": "https://example.com/reference-ad.mp4"
+  },
+  "originalProductImage": {
+    "uri": "https://example.com/original-product.jpg"
+  },
+  "newProductImages": [
+    {
+      "uri": "https://example.com/new-product-front.jpg",
+      "view": "front"
+    },
+    {
+      "uri": "https://example.com/new-product-side.jpg",
+      "view": "side"
+    }
+  ],
+  "duration": 10
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -445,40 +822,69 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "version": "2026-06",
-          "referenceVideo": {
-            "uri": "https://example.com/clip.mp4"
-          },
-          "originalProductImage": {
-            "uri": "https://example.com/original.jpg"
-          },
-          "newProductImages": [
-            {
-              "uri": "https://example.com/product.jpg",
-              "view": "front"
-            }
-          ]
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/recipes/product_swap"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/recipes/product_swap", """
+        {
+          "version": "2026-06",
+          "referenceVideo": {
+            "uri": "https://example.com/reference-ad.mp4"
+          },
+          "originalProductImage": {
+            "uri": "https://example.com/original-product.jpg"
+          },
+          "newProductImages": [
+            {
+              "uri": "https://example.com/new-product-front.jpg",
+              "view": "front"
+            },
+            {
+              "uri": "https://example.com/new-product-side.jpg",
+              "view": "side"
+            }
+          ],
+          "duration": 10
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -488,80 +894,124 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/recipes/product_swap");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
+}
+
+$id = call("POST", "https://api.dev.runwayml.com/v1/recipes/product_swap", <<<'JSON'
+    {
+      "version": "2026-06",
+      "referenceVideo": {
+        "uri": "https://example.com/reference-ad.mp4"
+      },
+      "originalProductImage": {
+        "uri": "https://example.com/original-product.jpg"
+      },
+      "newProductImages": [
         {
-          "version": "2026-06",
-          "referenceVideo": {
-            "uri": "https://example.com/clip.mp4"
-          },
-          "originalProductImage": {
-            "uri": "https://example.com/original.jpg"
-          },
-          "newProductImages": [
-            {
-              "uri": "https://example.com/product.jpg",
-              "view": "front"
-            }
-          ]
+          "uri": "https://example.com/new-product-front.jpg",
+          "view": "front"
+        },
+        {
+          "uri": "https://example.com/new-product-side.jpg",
+          "view": "side"
         }
-        JSON,
-]);
+      ],
+      "duration": 10
+    }
+    JSON)["id"];
 
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
 }
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
-}
-
-echo $response;
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/recipes/product_swap")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/recipes/product_swap", <<~'JSON')
   {
     "version": "2026-06",
     "referenceVideo": {
-      "uri": "https://example.com/clip.mp4"
+      "uri": "https://example.com/reference-ad.mp4"
     },
     "originalProductImage": {
-      "uri": "https://example.com/original.jpg"
+      "uri": "https://example.com/original-product.jpg"
     },
     "newProductImages": [
       {
-        "uri": "https://example.com/product.jpg",
+        "uri": "https://example.com/new-product-front.jpg",
         "view": "front"
+      },
+      {
+        "uri": "https://example.com/new-product-side.jpg",
+        "view": "side"
       }
-    ]
+    ],
+    "duration": 10
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Product UGC
@@ -570,7 +1020,9 @@ puts response.body
 
 `POST /v1/recipes/product_ugc`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
+
+The command line tool doesn't cover this endpoint.
 
 #### Python (official SDK)
 
@@ -583,12 +1035,14 @@ try:
     result = client.recipes.product_ugc(
         version="2026-06",
         character_image={
-            "uri": "https://example.com/portrait.jpg",
+            "uri": "https://example.com/creator.jpg",
         },
         product_image={
             "uri": "https://example.com/product.jpg",
         },
-        product_info="A refillable glass water bottle",
+        product_info="Wireless game controller with haptic feedback triggers",
+        user_concept="Enthusiastic creator tone, demonstrate the product in hand",
+        duration=15,
     ).wait_for_task_output()
 except TaskFailedError as error:
     raise SystemExit(f"Task failed: {error.task_details}")
@@ -606,12 +1060,14 @@ const client = new RunwayML();
 const params: RunwayML.RecipeProductUgcParams = {
   version: "2026-06",
   characterImage: {
-    uri: "https://example.com/portrait.jpg",
+    uri: "https://example.com/creator.jpg",
   },
   productImage: {
     uri: "https://example.com/product.jpg",
   },
-  productInfo: "A refillable glass water bottle",
+  productInfo: "Wireless game controller with haptic feedback triggers",
+  userConcept: "Enthusiastic creator tone, demonstrate the product in hand",
+  duration: 15,
 };
 
 const result = await client.recipes.productUgc(params).waitForTaskOutput();
@@ -629,12 +1085,14 @@ const client = new RunwayML();
 const result = await client.recipes.productUgc({
   version: "2026-06",
   characterImage: {
-    uri: "https://example.com/portrait.jpg",
+    uri: "https://example.com/creator.jpg",
   },
   productImage: {
     uri: "https://example.com/product.jpg",
   },
-  productInfo: "A refillable glass water bottle",
+  productInfo: "Wireless game controller with haptic feedback triggers",
+  userConcept: "Enthusiastic creator tone, demonstrate the product in hand",
+  duration: 15,
 }).waitForTaskOutput();
 
 console.log(result);
@@ -650,13 +1108,110 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/recipes/product_u
   -d '{
   "version": "2026-06",
   "characterImage": {
-    "uri": "https://example.com/portrait.jpg"
+    "uri": "https://example.com/creator.jpg"
   },
   "productImage": {
     "uri": "https://example.com/product.jpg"
   },
-  "productInfo": "A refillable glass water bottle"
+  "productInfo": "Wireless game controller with haptic feedback triggers",
+  "userConcept": "Enthusiastic creator tone, demonstrate the product in hand",
+  "duration": 15
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/recipes/product_ugc", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    version: "2026-06",
+    characterImage: {
+      uri: "https://example.com/creator.jpg",
+    },
+    productImage: {
+      uri: "https://example.com/product.jpg",
+    },
+    productInfo: "Wireless game controller with haptic feedback triggers",
+    userConcept: "Enthusiastic creator tone, demonstrate the product in hand",
+    duration: 15,
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/recipes/product_ugc",
+    headers=headers,
+    json={
+        "version": "2026-06",
+        "characterImage": {
+            "uri": "https://example.com/creator.jpg",
+        },
+        "productImage": {
+            "uri": "https://example.com/product.jpg",
+        },
+        "productInfo": "Wireless game controller with haptic feedback triggers",
+        "userConcept": "Enthusiastic creator tone, demonstrate the product in hand",
+        "duration": 15,
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -665,25 +1220,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/recipes/product_u
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "version": "2026-06",
-  "characterImage": {
-    "uri": "https://example.com/portrait.jpg"
-  },
-  "productImage": {
-    "uri": "https://example.com/product.jpg"
-  },
-  "productInfo": "A refillable glass water bottle"
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/recipes/product_ugc", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -704,7 +1251,44 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/recipes/product_ugc", `{
+  "version": "2026-06",
+  "characterImage": {
+    "uri": "https://example.com/creator.jpg"
+  },
+  "productImage": {
+    "uri": "https://example.com/product.jpg"
+  },
+  "productInfo": "Wireless game controller with haptic feedback triggers",
+  "userConcept": "Enthusiastic creator tone, demonstrate the product in hand",
+  "duration": 15
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -715,35 +1299,61 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
+
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
+        .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
+        .header("X-Runway-Version", "2024-11-06")
+        .header("Content-Type", "application/json")
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
+        .build();
+    HttpResponse<String> response =
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
+    if (response.statusCode() >= 400) {
+      throw new RuntimeException(response.statusCode() + ": " + response.body());
+    }
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
   public static void main(String[] args) throws Exception {
-    String body = """
+    String created = call("POST", "https://api.dev.runwayml.com/v1/recipes/product_ugc", """
         {
           "version": "2026-06",
           "characterImage": {
-            "uri": "https://example.com/portrait.jpg"
+            "uri": "https://example.com/creator.jpg"
           },
           "productImage": {
             "uri": "https://example.com/product.jpg"
           },
-          "productInfo": "A refillable glass water bottle"
+          "productInfo": "Wireless game controller with haptic feedback triggers",
+          "userConcept": "Enthusiastic creator tone, demonstrate the product in hand",
+          "duration": 15
         }
-        """;
+        """);
+    String id = field(created, "id");
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/recipes/product_ugc"))
-        .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
-        .header("X-Runway-Version", "2024-11-06")
-        .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
-        .build();
-
-    HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
-    if (response.statusCode() >= 400) {
-      throw new RuntimeException(response.statusCode() + ": " + response.body());
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
     }
-    System.out.println(response.body());
   }
 }
 ```
@@ -753,70 +1363,108 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/recipes/product_ugc");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "version": "2026-06",
-          "characterImage": {
-            "uri": "https://example.com/portrait.jpg"
-          },
-          "productImage": {
-            "uri": "https://example.com/product.jpg"
-          },
-          "productInfo": "A refillable glass water bottle"
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
-}
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/recipes/product_ugc", <<<'JSON'
+    {
+      "version": "2026-06",
+      "characterImage": {
+        "uri": "https://example.com/creator.jpg"
+      },
+      "productImage": {
+        "uri": "https://example.com/product.jpg"
+      },
+      "productInfo": "Wireless game controller with haptic feedback triggers",
+      "userConcept": "Enthusiastic creator tone, demonstrate the product in hand",
+      "duration": 15
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/recipes/product_ugc")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/recipes/product_ugc", <<~'JSON')
   {
     "version": "2026-06",
     "characterImage": {
-      "uri": "https://example.com/portrait.jpg"
+      "uri": "https://example.com/creator.jpg"
     },
     "productImage": {
       "uri": "https://example.com/product.jpg"
     },
-    "productInfo": "A refillable glass water bottle"
+    "productInfo": "Wireless game controller with haptic feedback triggers",
+    "userConcept": "Enthusiastic creator tone, demonstrate the product in hand",
+    "duration": 15
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Multi-shot video
@@ -825,7 +1473,9 @@ puts response.body
 
 `POST /v1/recipes/multi_shot_video`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
+
+The command line tool doesn't cover this endpoint.
 
 #### Python (official SDK)
 
@@ -838,8 +1488,9 @@ try:
     result = client.recipes.multi_shot_video(
         version="2026-06",
         mode="auto",
-        prompt="A baker opens the shop before sunrise and sells the first loaf",
+        prompt="A lone astronaut discovers a glowing forest on a distant planet",
         duration=10,
+        ratio="1280:720",
     ).wait_for_task_output()
 except TaskFailedError as error:
     raise SystemExit(f"Task failed: {error.task_details}")
@@ -857,8 +1508,9 @@ const client = new RunwayML();
 const params: RunwayML.RecipeMultiShotVideoParams = {
   version: "2026-06",
   mode: "auto",
-  prompt: "A baker opens the shop before sunrise and sells the first loaf",
+  prompt: "A lone astronaut discovers a glowing forest on a distant planet",
   duration: 10,
+  ratio: "1280:720",
 };
 
 const result = await client.recipes.multiShotVideo(params).waitForTaskOutput();
@@ -876,8 +1528,9 @@ const client = new RunwayML();
 const result = await client.recipes.multiShotVideo({
   version: "2026-06",
   mode: "auto",
-  prompt: "A baker opens the shop before sunrise and sells the first loaf",
+  prompt: "A lone astronaut discovers a glowing forest on a distant planet",
   duration: 10,
+  ratio: "1280:720",
 }).waitForTaskOutput();
 
 console.log(result);
@@ -893,9 +1546,95 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/recipes/multi_sho
   -d '{
   "version": "2026-06",
   "mode": "auto",
-  "prompt": "A baker opens the shop before sunrise and sells the first loaf",
-  "duration": 10
+  "prompt": "A lone astronaut discovers a glowing forest on a distant planet",
+  "duration": 10,
+  "ratio": "1280:720"
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/recipes/multi_shot_video", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    version: "2026-06",
+    mode: "auto",
+    prompt: "A lone astronaut discovers a glowing forest on a distant planet",
+    duration: 10,
+    ratio: "1280:720",
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/recipes/multi_shot_video",
+    headers=headers,
+    json={
+        "version": "2026-06",
+        "mode": "auto",
+        "prompt": "A lone astronaut discovers a glowing forest on a distant planet",
+        "duration": 10,
+        "ratio": "1280:720",
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -904,21 +1643,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/recipes/multi_sho
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "version": "2026-06",
-  "mode": "auto",
-  "prompt": "A baker opens the shop before sunrise and sells the first loaf",
-  "duration": 10
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/recipes/multi_shot_video", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -939,7 +1674,39 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/recipes/multi_shot_video", `{
+  "version": "2026-06",
+  "mode": "auto",
+  "prompt": "A lone astronaut discovers a glowing forest on a distant planet",
+  "duration": 10,
+  "ratio": "1280:720"
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -950,31 +1717,56 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "version": "2026-06",
-          "mode": "auto",
-          "prompt": "A baker opens the shop before sunrise and sells the first loaf",
-          "duration": 10
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/recipes/multi_shot_video"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/recipes/multi_shot_video", """
+        {
+          "version": "2026-06",
+          "mode": "auto",
+          "prompt": "A lone astronaut discovers a glowing forest on a distant planet",
+          "duration": 10,
+          "ratio": "1280:720"
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -984,62 +1776,98 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/recipes/multi_shot_video");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "version": "2026-06",
-          "mode": "auto",
-          "prompt": "A baker opens the shop before sunrise and sells the first loaf",
-          "duration": 10
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
-}
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/recipes/multi_shot_video", <<<'JSON'
+    {
+      "version": "2026-06",
+      "mode": "auto",
+      "prompt": "A lone astronaut discovers a glowing forest on a distant planet",
+      "duration": 10,
+      "ratio": "1280:720"
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/recipes/multi_shot_video")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/recipes/multi_shot_video", <<~'JSON')
   {
     "version": "2026-06",
     "mode": "auto",
-    "prompt": "A baker opens the shop before sunrise and sells the first loaf",
-    "duration": 10
+    "prompt": "A lone astronaut discovers a glowing forest on a distant planet",
+    "duration": 10,
+    "ratio": "1280:720"
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Ad localization
@@ -1048,7 +1876,9 @@ puts response.body
 
 `POST /v1/recipes/ad_localization`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
+
+The command line tool doesn't cover this endpoint.
 
 #### Python (official SDK)
 
@@ -1061,7 +1891,7 @@ try:
     result = client.recipes.ad_localization(
         version="2026-06",
         reference_image={
-            "uri": "https://example.com/ad.jpg",
+            "uri": "https://example.com/source-ad.jpg",
         },
         target_language="ja",
     ).wait_for_task_output()
@@ -1081,7 +1911,7 @@ const client = new RunwayML();
 const params: RunwayML.RecipeAdLocalizationParams = {
   version: "2026-06",
   referenceImage: {
-    uri: "https://example.com/ad.jpg",
+    uri: "https://example.com/source-ad.jpg",
   },
   targetLanguage: "ja",
 };
@@ -1101,7 +1931,7 @@ const client = new RunwayML();
 const result = await client.recipes.adLocalization({
   version: "2026-06",
   referenceImage: {
-    uri: "https://example.com/ad.jpg",
+    uri: "https://example.com/source-ad.jpg",
   },
   targetLanguage: "ja",
 }).waitForTaskOutput();
@@ -1119,10 +1949,95 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/recipes/ad_locali
   -d '{
   "version": "2026-06",
   "referenceImage": {
-    "uri": "https://example.com/ad.jpg"
+    "uri": "https://example.com/source-ad.jpg"
   },
   "targetLanguage": "ja"
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/recipes/ad_localization", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    version: "2026-06",
+    referenceImage: {
+      uri: "https://example.com/source-ad.jpg",
+    },
+    targetLanguage: "ja",
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/recipes/ad_localization",
+    headers=headers,
+    json={
+        "version": "2026-06",
+        "referenceImage": {
+            "uri": "https://example.com/source-ad.jpg",
+        },
+        "targetLanguage": "ja",
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -1131,22 +2046,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/recipes/ad_locali
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "version": "2026-06",
-  "referenceImage": {
-    "uri": "https://example.com/ad.jpg"
-  },
-  "targetLanguage": "ja"
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/recipes/ad_localization", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -1167,7 +2077,39 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/recipes/ad_localization", `{
+  "version": "2026-06",
+  "referenceImage": {
+    "uri": "https://example.com/source-ad.jpg"
+  },
+  "targetLanguage": "ja"
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -1178,32 +2120,56 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "version": "2026-06",
-          "referenceImage": {
-            "uri": "https://example.com/ad.jpg"
-          },
-          "targetLanguage": "ja"
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/recipes/ad_localization"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/recipes/ad_localization", """
+        {
+          "version": "2026-06",
+          "referenceImage": {
+            "uri": "https://example.com/source-ad.jpg"
+          },
+          "targetLanguage": "ja"
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -1213,64 +2179,98 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/recipes/ad_localization");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "version": "2026-06",
-          "referenceImage": {
-            "uri": "https://example.com/ad.jpg"
-          },
-          "targetLanguage": "ja"
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
-}
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/recipes/ad_localization", <<<'JSON'
+    {
+      "version": "2026-06",
+      "referenceImage": {
+        "uri": "https://example.com/source-ad.jpg"
+      },
+      "targetLanguage": "ja"
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/recipes/ad_localization")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/recipes/ad_localization", <<~'JSON')
   {
     "version": "2026-06",
     "referenceImage": {
-      "uri": "https://example.com/ad.jpg"
+      "uri": "https://example.com/source-ad.jpg"
     },
     "targetLanguage": "ja"
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Marketing stock image
@@ -1279,7 +2279,9 @@ puts response.body
 
 `POST /v1/recipes/marketing_stock_image`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
+
+The command line tool doesn't cover this endpoint.
 
 #### Python (official SDK)
 
@@ -1291,8 +2293,10 @@ client = RunwayML()
 try:
     result = client.recipes.marketing_stock_image(
         version="2026-06",
-        prompt="Two colleagues reviewing a storyboard in a bright studio",
-        output_count=1,
+        prompt="Premium lifestyle photo for a sustainable travel backpack campaign, urban morning commute, natural copy space on the left",
+        reference_image={
+            "uri": "https://example.com/brand-logo.png",
+        },
     ).wait_for_task_output()
 except TaskFailedError as error:
     raise SystemExit(f"Task failed: {error.task_details}")
@@ -1309,8 +2313,10 @@ const client = new RunwayML();
 
 const params: RunwayML.RecipeMarketingStockImageParams = {
   version: "2026-06",
-  prompt: "Two colleagues reviewing a storyboard in a bright studio",
-  outputCount: 1,
+  prompt: "Premium lifestyle photo for a sustainable travel backpack campaign, urban morning commute, natural copy space on the left",
+  referenceImage: {
+    uri: "https://example.com/brand-logo.png",
+  },
 };
 
 const result = await client.recipes.marketingStockImage(params).waitForTaskOutput();
@@ -1327,8 +2333,10 @@ const client = new RunwayML();
 
 const result = await client.recipes.marketingStockImage({
   version: "2026-06",
-  prompt: "Two colleagues reviewing a storyboard in a bright studio",
-  outputCount: 1,
+  prompt: "Premium lifestyle photo for a sustainable travel backpack campaign, urban morning commute, natural copy space on the left",
+  referenceImage: {
+    uri: "https://example.com/brand-logo.png",
+  },
 }).waitForTaskOutput();
 
 console.log(result);
@@ -1343,9 +2351,96 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/recipes/marketing
   -H "Content-Type: application/json" \
   -d '{
   "version": "2026-06",
-  "prompt": "Two colleagues reviewing a storyboard in a bright studio",
-  "outputCount": 1
+  "prompt": "Premium lifestyle photo for a sustainable travel backpack campaign, urban morning commute, natural copy space on the left",
+  "referenceImage": {
+    "uri": "https://example.com/brand-logo.png"
+  }
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/recipes/marketing_stock_image", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    version: "2026-06",
+    prompt: "Premium lifestyle photo for a sustainable travel backpack campaign, urban morning commute, natural copy space on the left",
+    referenceImage: {
+      uri: "https://example.com/brand-logo.png",
+    },
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/recipes/marketing_stock_image",
+    headers=headers,
+    json={
+        "version": "2026-06",
+        "prompt": "Premium lifestyle photo for a sustainable travel backpack campaign, urban morning commute, natural copy space on the left",
+        "referenceImage": {
+            "uri": "https://example.com/brand-logo.png",
+        },
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -1354,20 +2449,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/recipes/marketing
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "version": "2026-06",
-  "prompt": "Two colleagues reviewing a storyboard in a bright studio",
-  "outputCount": 1
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/recipes/marketing_stock_image", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -1388,7 +2480,39 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/recipes/marketing_stock_image", `{
+  "version": "2026-06",
+  "prompt": "Premium lifestyle photo for a sustainable travel backpack campaign, urban morning commute, natural copy space on the left",
+  "referenceImage": {
+    "uri": "https://example.com/brand-logo.png"
+  }
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -1399,30 +2523,56 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "version": "2026-06",
-          "prompt": "Two colleagues reviewing a storyboard in a bright studio",
-          "outputCount": 1
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/recipes/marketing_stock_image"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/recipes/marketing_stock_image", """
+        {
+          "version": "2026-06",
+          "prompt": "Premium lifestyle photo for a sustainable travel backpack campaign, urban morning commute, natural copy space on the left",
+          "referenceImage": {
+            "uri": "https://example.com/brand-logo.png"
+          }
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -1432,60 +2582,98 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/recipes/marketing_stock_image");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "version": "2026-06",
-          "prompt": "Two colleagues reviewing a storyboard in a bright studio",
-          "outputCount": 1
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
-}
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/recipes/marketing_stock_image", <<<'JSON'
+    {
+      "version": "2026-06",
+      "prompt": "Premium lifestyle photo for a sustainable travel backpack campaign, urban morning commute, natural copy space on the left",
+      "referenceImage": {
+        "uri": "https://example.com/brand-logo.png"
+      }
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/recipes/marketing_stock_image")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/recipes/marketing_stock_image", <<~'JSON')
   {
     "version": "2026-06",
-    "prompt": "Two colleagues reviewing a storyboard in a bright studio",
-    "outputCount": 1
+    "prompt": "Premium lifestyle photo for a sustainable travel backpack campaign, urban morning commute, natural copy space on the left",
+    "referenceImage": {
+      "uri": "https://example.com/brand-logo.png"
+    }
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Product campaign image
@@ -1494,7 +2682,9 @@ puts response.body
 
 `POST /v1/recipes/product_campaign_image`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
+
+The command line tool doesn't cover this endpoint.
 
 #### Python (official SDK)
 
@@ -1509,7 +2699,7 @@ try:
         image={
             "uri": "https://example.com/product.jpg",
         },
-        prompt="High-key editorial with hard shadows and a coral backdrop",
+        prompt="High-key fashion editorial, gorpcore-meets-blokecore-meets-Y2K",
     ).wait_for_task_output()
 except TaskFailedError as error:
     raise SystemExit(f"Task failed: {error.task_details}")
@@ -1529,7 +2719,7 @@ const params: RunwayML.RecipeProductCampaignImageParams = {
   image: {
     uri: "https://example.com/product.jpg",
   },
-  prompt: "High-key editorial with hard shadows and a coral backdrop",
+  prompt: "High-key fashion editorial, gorpcore-meets-blokecore-meets-Y2K",
 };
 
 const result = await client.recipes.productCampaignImage(params).waitForTaskOutput();
@@ -1549,7 +2739,7 @@ const result = await client.recipes.productCampaignImage({
   image: {
     uri: "https://example.com/product.jpg",
   },
-  prompt: "High-key editorial with hard shadows and a coral backdrop",
+  prompt: "High-key fashion editorial, gorpcore-meets-blokecore-meets-Y2K",
 }).waitForTaskOutput();
 
 console.log(result);
@@ -1567,8 +2757,93 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/recipes/product_c
   "image": {
     "uri": "https://example.com/product.jpg"
   },
-  "prompt": "High-key editorial with hard shadows and a coral backdrop"
+  "prompt": "High-key fashion editorial, gorpcore-meets-blokecore-meets-Y2K"
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/recipes/product_campaign_image", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    version: "2026-06",
+    image: {
+      uri: "https://example.com/product.jpg",
+    },
+    prompt: "High-key fashion editorial, gorpcore-meets-blokecore-meets-Y2K",
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/recipes/product_campaign_image",
+    headers=headers,
+    json={
+        "version": "2026-06",
+        "image": {
+            "uri": "https://example.com/product.jpg",
+        },
+        "prompt": "High-key fashion editorial, gorpcore-meets-blokecore-meets-Y2K",
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -1577,22 +2852,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/recipes/product_c
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "version": "2026-06",
-  "image": {
-    "uri": "https://example.com/product.jpg"
-  },
-  "prompt": "High-key editorial with hard shadows and a coral backdrop"
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/recipes/product_campaign_image", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -1613,7 +2883,39 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/recipes/product_campaign_image", `{
+  "version": "2026-06",
+  "image": {
+    "uri": "https://example.com/product.jpg"
+  },
+  "prompt": "High-key fashion editorial, gorpcore-meets-blokecore-meets-Y2K"
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -1624,32 +2926,56 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
+
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
+        .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
+        .header("X-Runway-Version", "2024-11-06")
+        .header("Content-Type", "application/json")
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
+        .build();
+    HttpResponse<String> response =
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
+    if (response.statusCode() >= 400) {
+      throw new RuntimeException(response.statusCode() + ": " + response.body());
+    }
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
   public static void main(String[] args) throws Exception {
-    String body = """
+    String created = call("POST", "https://api.dev.runwayml.com/v1/recipes/product_campaign_image", """
         {
           "version": "2026-06",
           "image": {
             "uri": "https://example.com/product.jpg"
           },
-          "prompt": "High-key editorial with hard shadows and a coral backdrop"
+          "prompt": "High-key fashion editorial, gorpcore-meets-blokecore-meets-Y2K"
         }
-        """;
+        """);
+    String id = field(created, "id");
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/recipes/product_campaign_image"))
-        .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
-        .header("X-Runway-Version", "2024-11-06")
-        .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
-        .build();
-
-    HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
-    if (response.statusCode() >= 400) {
-      throw new RuntimeException(response.statusCode() + ": " + response.body());
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
     }
-    System.out.println(response.body());
   }
 }
 ```
@@ -1659,62 +2985,96 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/recipes/product_campaign_image");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "version": "2026-06",
-          "image": {
-            "uri": "https://example.com/product.jpg"
-          },
-          "prompt": "High-key editorial with hard shadows and a coral backdrop"
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
-}
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/recipes/product_campaign_image", <<<'JSON'
+    {
+      "version": "2026-06",
+      "image": {
+        "uri": "https://example.com/product.jpg"
+      },
+      "prompt": "High-key fashion editorial, gorpcore-meets-blokecore-meets-Y2K"
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/recipes/product_campaign_image")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/recipes/product_campaign_image", <<~'JSON')
   {
     "version": "2026-06",
     "image": {
       "uri": "https://example.com/product.jpg"
     },
-    "prompt": "High-key editorial with hard shadows and a coral backdrop"
+    "prompt": "High-key fashion editorial, gorpcore-meets-blokecore-meets-Y2K"
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```

@@ -6,11 +6,15 @@ Set `RUNWAYML_API_SECRET` first. Replace every `example.com` link and `YOUR_ID` 
 
 **Blocked requests can use credits.** Moderation can fail a generation after the request succeeds. When that happens, read the [failure code](https://docs.dev.runwayml.com/errors/task-failures/) before trying again.
 
+The HTTP samples stop at the first error. To keep checking through a brief outage, use the longer loop in [Wait for a task](core.md#wait-for-a-task).
+
 ## Create an avatar
 
 <!-- operation: create-avatar -->
 
 `POST /v1/avatars`
+
+The command line tool doesn't cover this endpoint.
 
 #### Python (official SDK)
 
@@ -20,12 +24,12 @@ from runwayml import RunwayML
 client = RunwayML()
 
 result = client.avatars.create(
-    name="Museum guide",
-    personality="You are a friendly museum guide. Keep answers under three sentences.",
-    reference_image="https://example.com/portrait.jpg",
+    name="Customer Support Agent",
+    reference_image="https://example.com/reference.jpg",
+    personality="You are a helpful customer support agent. Be friendly and concise.",
     voice={
         "type": "runway-live-preset",
-        "preset_id": "clara",
+        "preset_id": "adrian",
     },
 )
 
@@ -40,12 +44,12 @@ import RunwayML from "@runwayml/sdk";
 const client = new RunwayML();
 
 const params: RunwayML.AvatarCreateParams = {
-  name: "Museum guide",
-  personality: "You are a friendly museum guide. Keep answers under three sentences.",
-  referenceImage: "https://example.com/portrait.jpg",
+  name: "Customer Support Agent",
+  referenceImage: "https://example.com/reference.jpg",
+  personality: "You are a helpful customer support agent. Be friendly and concise.",
   voice: {
     type: "runway-live-preset",
-    presetId: "clara",
+    presetId: "adrian",
   },
 };
 
@@ -62,12 +66,12 @@ import RunwayML from "@runwayml/sdk";
 const client = new RunwayML();
 
 const result = await client.avatars.create({
-  name: "Museum guide",
-  personality: "You are a friendly museum guide. Keep answers under three sentences.",
-  referenceImage: "https://example.com/portrait.jpg",
+  name: "Customer Support Agent",
+  referenceImage: "https://example.com/reference.jpg",
+  personality: "You are a helpful customer support agent. Be friendly and concise.",
   voice: {
     type: "runway-live-preset",
-    presetId: "clara",
+    presetId: "adrian",
   },
 });
 
@@ -82,14 +86,71 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/avatars" \
   -H "X-Runway-Version: 2024-11-06" \
   -H "Content-Type: application/json" \
   -d '{
-  "name": "Museum guide",
-  "personality": "You are a friendly museum guide. Keep answers under three sentences.",
-  "referenceImage": "https://example.com/portrait.jpg",
+  "name": "Customer Support Agent",
+  "referenceImage": "https://example.com/reference.jpg",
+  "personality": "You are a helpful customer support agent. Be friendly and concise.",
   "voice": {
     "type": "runway-live-preset",
-    "presetId": "clara"
+    "presetId": "adrian"
   }
 }'
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/avatars", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    name: "Customer Support Agent",
+    referenceImage: "https://example.com/reference.jpg",
+    personality: "You are a helpful customer support agent. Be friendly and concise.",
+    voice: {
+      type: "runway-live-preset",
+      presetId: "adrian",
+    },
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+
+console.log(await response.json());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/avatars",
+    headers=headers,
+    json={
+        "name": "Customer Support Agent",
+        "referenceImage": "https://example.com/reference.jpg",
+        "personality": "You are a helpful customer support agent. Be friendly and concise.",
+        "voice": {
+            "type": "runway-live-preset",
+            "presetId": "adrian",
+        },
+    },
+)
+response.raise_for_status()
+
+print(response.json())
 ```
 
 #### Go (HTTP, no official SDK)
@@ -107,12 +168,12 @@ import (
 
 func main() {
 	body := strings.NewReader(`{
-  "name": "Museum guide",
-  "personality": "You are a friendly museum guide. Keep answers under three sentences.",
-  "referenceImage": "https://example.com/portrait.jpg",
+  "name": "Customer Support Agent",
+  "referenceImage": "https://example.com/reference.jpg",
+  "personality": "You are a helpful customer support agent. Be friendly and concise.",
   "voice": {
     "type": "runway-live-preset",
-    "presetId": "clara"
+    "presetId": "adrian"
   }
 }`)
 	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/avatars", body)
@@ -152,12 +213,12 @@ public class Main {
   public static void main(String[] args) throws Exception {
     String body = """
         {
-          "name": "Museum guide",
-          "personality": "You are a friendly museum guide. Keep answers under three sentences.",
-          "referenceImage": "https://example.com/portrait.jpg",
+          "name": "Customer Support Agent",
+          "referenceImage": "https://example.com/reference.jpg",
+          "personality": "You are a helpful customer support agent. Be friendly and concise.",
           "voice": {
             "type": "runway-live-preset",
-            "presetId": "clara"
+            "presetId": "adrian"
           }
         }
         """;
@@ -195,12 +256,12 @@ curl_setopt_array($request, [
     ],
     CURLOPT_POSTFIELDS => <<<'JSON'
         {
-          "name": "Museum guide",
-          "personality": "You are a friendly museum guide. Keep answers under three sentences.",
-          "referenceImage": "https://example.com/portrait.jpg",
+          "name": "Customer Support Agent",
+          "referenceImage": "https://example.com/reference.jpg",
+          "personality": "You are a helpful customer support agent. Be friendly and concise.",
           "voice": {
             "type": "runway-live-preset",
-            "presetId": "clara"
+            "presetId": "adrian"
           }
         }
         JSON,
@@ -228,14 +289,14 @@ request = Net::HTTP::Post.new(uri)
 request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
 request["X-Runway-Version"] = "2024-11-06"
 request["Content-Type"] = "application/json"
-request.body = <<~JSON
+request.body = <<~'JSON'
   {
-    "name": "Museum guide",
-    "personality": "You are a friendly museum guide. Keep answers under three sentences.",
-    "referenceImage": "https://example.com/portrait.jpg",
+    "name": "Customer Support Agent",
+    "referenceImage": "https://example.com/reference.jpg",
+    "personality": "You are a helpful customer support agent. Be friendly and concise.",
     "voice": {
       "type": "runway-live-preset",
-      "presetId": "clara"
+      "presetId": "adrian"
     }
   }
 JSON
@@ -254,7 +315,9 @@ puts response.body
 
 `GET /v1/avatars`
 
-Returns one page. The SDK samples fetch every page. With HTTP, pass `nextCursor` back as `cursor`.
+The samples read every page. With cURL, pass `nextCursor` back as `cursor`.
+
+The command line tool doesn't cover this endpoint.
 
 #### Python (official SDK)
 
@@ -282,9 +345,58 @@ for await (const item of client.avatars.list()) {
 #### cURL (HTTP)
 
 ```bash
-curl --fail-with-body -X GET "https://api.dev.runwayml.com/v1/avatars" \
+curl --fail-with-body "https://api.dev.runwayml.com/v1/avatars" \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+};
+
+const url = new URL("https://api.dev.runwayml.com/v1/avatars");
+
+while (true) {
+  const response = await fetch(url, { headers });
+  if (!response.ok) throw new Error(await response.text());
+  const page = await response.json();
+  for (const item of page.data) console.log(item);
+  if (!page.hasMore) break;
+  url.searchParams.set("cursor", page.nextCursor);
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+params = {}
+
+while True:
+    response = httpx.get(
+        "https://api.dev.runwayml.com/v1/avatars",
+        headers=headers,
+        params=params,
+    )
+    response.raise_for_status()
+    page = response.json()
+    for item in page["data"]:
+        print(item)
+    if not page["hasMore"]:
+        break
+    params["cursor"] = page["nextCursor"]
 ```
 
 #### Go (HTTP, no official SDK)
@@ -293,14 +405,17 @@ curl --fail-with-body -X GET "https://api.dev.runwayml.com/v1/avatars" \
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
+	"strings"
 )
 
-func main() {
-	req, err := http.NewRequest("GET", "https://api.dev.runwayml.com/v1/avatars", nil)
+func call(method, address, body string) []byte {
+	req, err := http.NewRequest(method, address, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -320,7 +435,32 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	cursor := ""
+	for {
+		var page struct {
+			Data       []json.RawMessage
+			HasMore    bool
+			NextCursor string
+		}
+		parse(call("GET", "https://api.dev.runwayml.com/v1/avatars"+cursor, ""), &page)
+		for _, item := range page.Data {
+			fmt.Println(string(item))
+		}
+		if !page.HasMore {
+			return
+		}
+		cursor = "?cursor=" + url.QueryEscape(page.NextCursor)
+	}
 }
 ```
 
@@ -328,24 +468,45 @@ func main() {
 
 ```java
 import java.net.URI;
+import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/avatars"))
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
+
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
-        .method("GET", HttpRequest.BodyPublishers.noBody())
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String cursor = "";
+    do {
+      String page = call("GET", "https://api.dev.runwayml.com/v1/avatars" + cursor, "");
+      System.out.println(page);
+      String next = field(page, "nextCursor");
+      cursor = next.isEmpty() ? "" : "?cursor=" + URLEncoder.encode(next, StandardCharsets.UTF_8);
+    } while (!cursor.isEmpty());
   }
 }
 ```
@@ -355,44 +516,69 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/avatars");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "GET",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-    ],
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
-}
 
-echo $response;
+$query = [];
+
+do {
+    $page = call("GET", "https://api.dev.runwayml.com/v1/avatars?" . http_build_query($query));
+    print_r($page["data"]);
+    $query["cursor"] = $page["nextCursor"];
+} while ($page["hasMore"]);
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/avatars")
-request = Net::HTTP::Get.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+  JSON.parse(response.body)
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
 
-puts response.body
+query = {}
+
+loop do
+  page = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/avatars?#{URI.encode_www_form(query)}")
+  puts page["data"]
+  break unless page["hasMore"]
+
+  query["cursor"] = page["nextCursor"]
+end
 ```
 
 ## Get an avatar
@@ -401,6 +587,8 @@ puts response.body
 
 `GET /v1/avatars/{id}`
 
+The command line tool doesn't cover this endpoint.
+
 #### Python (official SDK)
 
 ```python
@@ -408,9 +596,7 @@ from runwayml import RunwayML
 
 client = RunwayML()
 
-result = client.avatars.retrieve(
-    "YOUR_ID",
-)
+result = client.avatars.retrieve("YOUR_ID")
 
 print(result)
 ```
@@ -430,9 +616,44 @@ console.log(result);
 #### cURL (HTTP)
 
 ```bash
-curl --fail-with-body -X GET "https://api.dev.runwayml.com/v1/avatars/YOUR_ID" \
+curl --fail-with-body "https://api.dev.runwayml.com/v1/avatars/YOUR_ID" \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/avatars/YOUR_ID", { headers });
+if (!response.ok) throw new Error(await response.text());
+
+console.log(await response.json());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.get(
+    "https://api.dev.runwayml.com/v1/avatars/YOUR_ID",
+    headers=headers,
+)
+response.raise_for_status()
+
+print(response.json())
 ```
 
 #### Go (HTTP, no official SDK)
@@ -549,6 +770,8 @@ puts response.body
 
 `PATCH /v1/avatars/{id}`
 
+The command line tool doesn't cover this endpoint.
+
 #### Python (official SDK)
 
 ```python
@@ -558,7 +781,7 @@ client = RunwayML()
 
 result = client.avatars.update(
     "YOUR_ID",
-    start_script="Hello, which gallery would you like to see?",
+    name="Updated Avatar Name",
 )
 
 print(result)
@@ -572,7 +795,7 @@ import RunwayML from "@runwayml/sdk";
 const client = new RunwayML();
 
 const params: RunwayML.AvatarUpdateParams = {
-  startScript: "Hello, which gallery would you like to see?",
+  name: "Updated Avatar Name",
 };
 
 const result = await client.avatars.update("YOUR_ID", params);
@@ -588,7 +811,7 @@ import RunwayML from "@runwayml/sdk";
 const client = new RunwayML();
 
 const result = await client.avatars.update("YOUR_ID", {
-  startScript: "Hello, which gallery would you like to see?",
+  name: "Updated Avatar Name",
 });
 
 console.log(result);
@@ -602,8 +825,53 @@ curl --fail-with-body -X PATCH "https://api.dev.runwayml.com/v1/avatars/YOUR_ID"
   -H "X-Runway-Version: 2024-11-06" \
   -H "Content-Type: application/json" \
   -d '{
-  "startScript": "Hello, which gallery would you like to see?"
+  "name": "Updated Avatar Name"
 }'
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/avatars/YOUR_ID", {
+  method: "PATCH",
+  headers,
+  body: JSON.stringify({
+    name: "Updated Avatar Name",
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+
+console.log(await response.json());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.patch(
+    "https://api.dev.runwayml.com/v1/avatars/YOUR_ID",
+    headers=headers,
+    json={
+        "name": "Updated Avatar Name",
+    },
+)
+response.raise_for_status()
+
+print(response.json())
 ```
 
 #### Go (HTTP, no official SDK)
@@ -621,7 +889,7 @@ import (
 
 func main() {
 	body := strings.NewReader(`{
-  "startScript": "Hello, which gallery would you like to see?"
+  "name": "Updated Avatar Name"
 }`)
 	req, err := http.NewRequest("PATCH", "https://api.dev.runwayml.com/v1/avatars/YOUR_ID", body)
 	if err != nil {
@@ -660,7 +928,7 @@ public class Main {
   public static void main(String[] args) throws Exception {
     String body = """
         {
-          "startScript": "Hello, which gallery would you like to see?"
+          "name": "Updated Avatar Name"
         }
         """;
 
@@ -697,7 +965,7 @@ curl_setopt_array($request, [
     ],
     CURLOPT_POSTFIELDS => <<<'JSON'
         {
-          "startScript": "Hello, which gallery would you like to see?"
+          "name": "Updated Avatar Name"
         }
         JSON,
 ]);
@@ -724,9 +992,9 @@ request = Net::HTTP::Patch.new(uri)
 request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
 request["X-Runway-Version"] = "2024-11-06"
 request["Content-Type"] = "application/json"
-request.body = <<~JSON
+request.body = <<~'JSON'
   {
-    "startScript": "Hello, which gallery would you like to see?"
+    "name": "Updated Avatar Name"
   }
 JSON
 
@@ -744,6 +1012,8 @@ puts response.body
 
 `DELETE /v1/avatars/{id}`
 
+The command line tool doesn't cover this endpoint.
+
 #### Python (official SDK)
 
 ```python
@@ -751,9 +1021,7 @@ from runwayml import RunwayML
 
 client = RunwayML()
 
-client.avatars.delete(
-    "YOUR_ID",
-)
+client.avatars.delete("YOUR_ID")
 ```
 
 #### TypeScript and JavaScript (official SDK)
@@ -772,6 +1040,37 @@ await client.avatars.delete("YOUR_ID");
 curl --fail-with-body -X DELETE "https://api.dev.runwayml.com/v1/avatars/YOUR_ID" \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/avatars/YOUR_ID", { method: "DELETE", headers });
+if (!response.ok) throw new Error(await response.text());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.delete(
+    "https://api.dev.runwayml.com/v1/avatars/YOUR_ID",
+    headers=headers,
+)
+response.raise_for_status()
 ```
 
 #### Go (HTTP, no official SDK)
@@ -888,7 +1187,9 @@ puts response.body
 
 `POST /v1/avatar_videos`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
+
+The command line tool doesn't cover this endpoint.
 
 #### Python (official SDK)
 
@@ -906,7 +1207,11 @@ try:
         },
         speech={
             "type": "text",
-            "text": "Here is what shipped this week.",
+            "text": "Welcome to Runway! I can help you create amazing videos.",
+            "voice": {
+                "type": "preset",
+                "preset_id": "clara",
+            },
         },
     ).wait_for_task_output()
 except TaskFailedError as error:
@@ -930,7 +1235,11 @@ const params: RunwayML.AvatarVideoCreateParams = {
   },
   speech: {
     type: "text",
-    text: "Here is what shipped this week.",
+    text: "Welcome to Runway! I can help you create amazing videos.",
+    voice: {
+      type: "preset",
+      presetId: "clara",
+    },
   },
 };
 
@@ -954,7 +1263,11 @@ const result = await client.avatarVideos.create({
   },
   speech: {
     type: "text",
-    text: "Here is what shipped this week.",
+    text: "Welcome to Runway! I can help you create amazing videos.",
+    voice: {
+      type: "preset",
+      presetId: "clara",
+    },
   },
 }).waitForTaskOutput();
 
@@ -976,9 +1289,114 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/avatar_videos" \
   },
   "speech": {
     "type": "text",
-    "text": "Here is what shipped this week."
+    "text": "Welcome to Runway! I can help you create amazing videos.",
+    "voice": {
+      "type": "preset",
+      "presetId": "clara"
+    }
   }
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/avatar_videos", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "gwm1_avatars",
+    avatar: {
+      type: "runway-preset",
+      presetId: "influencer",
+    },
+    speech: {
+      type: "text",
+      text: "Welcome to Runway! I can help you create amazing videos.",
+      voice: {
+        type: "preset",
+        presetId: "clara",
+      },
+    },
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/avatar_videos",
+    headers=headers,
+    json={
+        "model": "gwm1_avatars",
+        "avatar": {
+            "type": "runway-preset",
+            "presetId": "influencer",
+        },
+        "speech": {
+            "type": "text",
+            "text": "Welcome to Runway! I can help you create amazing videos.",
+            "voice": {
+                "type": "preset",
+                "presetId": "clara",
+            },
+        },
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -987,26 +1405,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/avatar_videos" \
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "model": "gwm1_avatars",
-  "avatar": {
-    "type": "runway-preset",
-    "presetId": "influencer"
-  },
-  "speech": {
-    "type": "text",
-    "text": "Here is what shipped this week."
-  }
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/avatar_videos", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -1027,7 +1436,47 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/avatar_videos", `{
+  "model": "gwm1_avatars",
+  "avatar": {
+    "type": "runway-preset",
+    "presetId": "influencer"
+  },
+  "speech": {
+    "type": "text",
+    "text": "Welcome to Runway! I can help you create amazing videos.",
+    "voice": {
+      "type": "preset",
+      "presetId": "clara"
+    }
+  }
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -1038,10 +1487,35 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
+
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
+        .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
+        .header("X-Runway-Version", "2024-11-06")
+        .header("Content-Type", "application/json")
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
+        .build();
+    HttpResponse<String> response =
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
+    if (response.statusCode() >= 400) {
+      throw new RuntimeException(response.statusCode() + ": " + response.body());
+    }
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
   public static void main(String[] args) throws Exception {
-    String body = """
+    String created = call("POST", "https://api.dev.runwayml.com/v1/avatar_videos", """
         {
           "model": "gwm1_avatars",
           "avatar": {
@@ -1050,24 +1524,27 @@ public class Main {
           },
           "speech": {
             "type": "text",
-            "text": "Here is what shipped this week."
+            "text": "Welcome to Runway! I can help you create amazing videos.",
+            "voice": {
+              "type": "preset",
+              "presetId": "clara"
+            }
           }
         }
-        """;
+        """);
+    String id = field(created, "id");
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/avatar_videos"))
-        .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
-        .header("X-Runway-Version", "2024-11-06")
-        .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
-        .build();
-
-    HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
-    if (response.statusCode() >= 400) {
-      throw new RuntimeException(response.statusCode() + ": " + response.body());
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
     }
-    System.out.println(response.body());
   }
 }
 ```
@@ -1077,53 +1554,85 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/avatar_videos");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "model": "gwm1_avatars",
-          "avatar": {
-            "type": "runway-preset",
-            "presetId": "influencer"
-          },
-          "speech": {
-            "type": "text",
-            "text": "Here is what shipped this week."
-          }
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
+}
+
+$id = call("POST", "https://api.dev.runwayml.com/v1/avatar_videos", <<<'JSON'
+    {
+      "model": "gwm1_avatars",
+      "avatar": {
+        "type": "runway-preset",
+        "presetId": "influencer"
+      },
+      "speech": {
+        "type": "text",
+        "text": "Welcome to Runway! I can help you create amazing videos.",
+        "voice": {
+          "type": "preset",
+          "presetId": "clara"
         }
-        JSON,
-]);
+      }
+    }
+    JSON)["id"];
 
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
 }
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
-}
-
-echo $response;
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/avatar_videos")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/avatar_videos", <<~'JSON')
   {
     "model": "gwm1_avatars",
     "avatar": {
@@ -1132,17 +1641,27 @@ request.body = <<~JSON
     },
     "speech": {
       "type": "text",
-      "text": "Here is what shipped this week."
+      "text": "Welcome to Runway! I can help you create amazing videos.",
+      "voice": {
+        "type": "preset",
+        "presetId": "clara"
+      }
     }
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Create a realtime session
@@ -1150,6 +1669,8 @@ puts response.body
 <!-- operation: create-realtime-session -->
 
 `POST /v1/realtime_sessions`
+
+The command line tool doesn't cover this endpoint.
 
 #### Python (official SDK)
 
@@ -1164,7 +1685,6 @@ result = client.realtime_sessions.create(
         "type": "custom",
         "avatar_id": "YOUR_ID",
     },
-    max_duration=300,
 )
 
 print(result)
@@ -1183,7 +1703,6 @@ const params: RunwayML.RealtimeSessionCreateParams = {
     type: "custom",
     avatarId: "YOUR_ID",
   },
-  maxDuration: 300,
 };
 
 const result = await client.realtimeSessions.create(params);
@@ -1204,7 +1723,6 @@ const result = await client.realtimeSessions.create({
     type: "custom",
     avatarId: "YOUR_ID",
   },
-  maxDuration: 300,
 });
 
 console.log(result);
@@ -1222,9 +1740,61 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/realtime_sessions
   "avatar": {
     "type": "custom",
     "avatarId": "YOUR_ID"
-  },
-  "maxDuration": 300
+  }
 }'
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/realtime_sessions", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "gwm1_avatars",
+    avatar: {
+      type: "custom",
+      avatarId: "YOUR_ID",
+    },
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+
+console.log(await response.json());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/realtime_sessions",
+    headers=headers,
+    json={
+        "model": "gwm1_avatars",
+        "avatar": {
+            "type": "custom",
+            "avatarId": "YOUR_ID",
+        },
+    },
+)
+response.raise_for_status()
+
+print(response.json())
 ```
 
 #### Go (HTTP, no official SDK)
@@ -1246,8 +1816,7 @@ func main() {
   "avatar": {
     "type": "custom",
     "avatarId": "YOUR_ID"
-  },
-  "maxDuration": 300
+  }
 }`)
 	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/realtime_sessions", body)
 	if err != nil {
@@ -1290,8 +1859,7 @@ public class Main {
           "avatar": {
             "type": "custom",
             "avatarId": "YOUR_ID"
-          },
-          "maxDuration": 300
+          }
         }
         """;
 
@@ -1332,8 +1900,7 @@ curl_setopt_array($request, [
           "avatar": {
             "type": "custom",
             "avatarId": "YOUR_ID"
-          },
-          "maxDuration": 300
+          }
         }
         JSON,
 ]);
@@ -1360,14 +1927,13 @@ request = Net::HTTP::Post.new(uri)
 request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
 request["X-Runway-Version"] = "2024-11-06"
 request["Content-Type"] = "application/json"
-request.body = <<~JSON
+request.body = <<~'JSON'
   {
     "model": "gwm1_avatars",
     "avatar": {
       "type": "custom",
       "avatarId": "YOUR_ID"
-    },
-    "maxDuration": 300
+    }
   }
 JSON
 
@@ -1385,6 +1951,8 @@ puts response.body
 
 `GET /v1/realtime_sessions/{id}`
 
+The command line tool doesn't cover this endpoint.
+
 #### Python (official SDK)
 
 ```python
@@ -1392,9 +1960,7 @@ from runwayml import RunwayML
 
 client = RunwayML()
 
-result = client.realtime_sessions.retrieve(
-    "YOUR_ID",
-)
+result = client.realtime_sessions.retrieve("YOUR_ID")
 
 print(result)
 ```
@@ -1414,9 +1980,44 @@ console.log(result);
 #### cURL (HTTP)
 
 ```bash
-curl --fail-with-body -X GET "https://api.dev.runwayml.com/v1/realtime_sessions/YOUR_ID" \
+curl --fail-with-body "https://api.dev.runwayml.com/v1/realtime_sessions/YOUR_ID" \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/realtime_sessions/YOUR_ID", { headers });
+if (!response.ok) throw new Error(await response.text());
+
+console.log(await response.json());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.get(
+    "https://api.dev.runwayml.com/v1/realtime_sessions/YOUR_ID",
+    headers=headers,
+)
+response.raise_for_status()
+
+print(response.json())
 ```
 
 #### Go (HTTP, no official SDK)
@@ -1533,6 +2134,8 @@ puts response.body
 
 `DELETE /v1/realtime_sessions/{id}`
 
+The command line tool doesn't cover this endpoint.
+
 #### Python (official SDK)
 
 ```python
@@ -1540,9 +2143,7 @@ from runwayml import RunwayML
 
 client = RunwayML()
 
-client.realtime_sessions.delete(
-    "YOUR_ID",
-)
+client.realtime_sessions.delete("YOUR_ID")
 ```
 
 #### TypeScript and JavaScript (official SDK)
@@ -1561,6 +2162,37 @@ await client.realtimeSessions.delete("YOUR_ID");
 curl --fail-with-body -X DELETE "https://api.dev.runwayml.com/v1/realtime_sessions/YOUR_ID" \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/realtime_sessions/YOUR_ID", { method: "DELETE", headers });
+if (!response.ok) throw new Error(await response.text());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.delete(
+    "https://api.dev.runwayml.com/v1/realtime_sessions/YOUR_ID",
+    headers=headers,
+)
+response.raise_for_status()
 ```
 
 #### Go (HTTP, no official SDK)
@@ -1677,7 +2309,9 @@ puts response.body
 
 `GET /v1/avatar_conversations`
 
-Returns one page. The SDK samples fetch every page. With HTTP, pass `nextCursor` back as `cursor`.
+The samples read every page. With cURL, pass `nextCursor` back as `cursor`.
+
+The command line tool doesn't cover this endpoint.
 
 #### Python (official SDK)
 
@@ -1705,9 +2339,58 @@ for await (const item of client.avatarConversations.list()) {
 #### cURL (HTTP)
 
 ```bash
-curl --fail-with-body -X GET "https://api.dev.runwayml.com/v1/avatar_conversations" \
+curl --fail-with-body "https://api.dev.runwayml.com/v1/avatar_conversations" \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+};
+
+const url = new URL("https://api.dev.runwayml.com/v1/avatar_conversations");
+
+while (true) {
+  const response = await fetch(url, { headers });
+  if (!response.ok) throw new Error(await response.text());
+  const page = await response.json();
+  for (const item of page.data) console.log(item);
+  if (!page.hasMore) break;
+  url.searchParams.set("cursor", page.nextCursor);
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+params = {}
+
+while True:
+    response = httpx.get(
+        "https://api.dev.runwayml.com/v1/avatar_conversations",
+        headers=headers,
+        params=params,
+    )
+    response.raise_for_status()
+    page = response.json()
+    for item in page["data"]:
+        print(item)
+    if not page["hasMore"]:
+        break
+    params["cursor"] = page["nextCursor"]
 ```
 
 #### Go (HTTP, no official SDK)
@@ -1716,14 +2399,17 @@ curl --fail-with-body -X GET "https://api.dev.runwayml.com/v1/avatar_conversatio
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
+	"strings"
 )
 
-func main() {
-	req, err := http.NewRequest("GET", "https://api.dev.runwayml.com/v1/avatar_conversations", nil)
+func call(method, address, body string) []byte {
+	req, err := http.NewRequest(method, address, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -1743,7 +2429,32 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	cursor := ""
+	for {
+		var page struct {
+			Data       []json.RawMessage
+			HasMore    bool
+			NextCursor string
+		}
+		parse(call("GET", "https://api.dev.runwayml.com/v1/avatar_conversations"+cursor, ""), &page)
+		for _, item := range page.Data {
+			fmt.Println(string(item))
+		}
+		if !page.HasMore {
+			return
+		}
+		cursor = "?cursor=" + url.QueryEscape(page.NextCursor)
+	}
 }
 ```
 
@@ -1751,24 +2462,45 @@ func main() {
 
 ```java
 import java.net.URI;
+import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/avatar_conversations"))
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
+
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
-        .method("GET", HttpRequest.BodyPublishers.noBody())
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String cursor = "";
+    do {
+      String page = call("GET", "https://api.dev.runwayml.com/v1/avatar_conversations" + cursor, "");
+      System.out.println(page);
+      String next = field(page, "nextCursor");
+      cursor = next.isEmpty() ? "" : "?cursor=" + URLEncoder.encode(next, StandardCharsets.UTF_8);
+    } while (!cursor.isEmpty());
   }
 }
 ```
@@ -1778,44 +2510,69 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/avatar_conversations");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "GET",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-    ],
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
-}
 
-echo $response;
+$query = [];
+
+do {
+    $page = call("GET", "https://api.dev.runwayml.com/v1/avatar_conversations?" . http_build_query($query));
+    print_r($page["data"]);
+    $query["cursor"] = $page["nextCursor"];
+} while ($page["hasMore"]);
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/avatar_conversations")
-request = Net::HTTP::Get.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+  JSON.parse(response.body)
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
 
-puts response.body
+query = {}
+
+loop do
+  page = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/avatar_conversations?#{URI.encode_www_form(query)}")
+  puts page["data"]
+  break unless page["hasMore"]
+
+  query["cursor"] = page["nextCursor"]
+end
 ```
 
 ## Get a conversation
@@ -1824,6 +2581,8 @@ puts response.body
 
 `GET /v1/avatar_conversations/{id}`
 
+The command line tool doesn't cover this endpoint.
+
 #### Python (official SDK)
 
 ```python
@@ -1831,9 +2590,7 @@ from runwayml import RunwayML
 
 client = RunwayML()
 
-result = client.avatar_conversations.retrieve(
-    "YOUR_ID",
-)
+result = client.avatar_conversations.retrieve("YOUR_ID")
 
 print(result)
 ```
@@ -1853,9 +2610,44 @@ console.log(result);
 #### cURL (HTTP)
 
 ```bash
-curl --fail-with-body -X GET "https://api.dev.runwayml.com/v1/avatar_conversations/YOUR_ID" \
+curl --fail-with-body "https://api.dev.runwayml.com/v1/avatar_conversations/YOUR_ID" \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/avatar_conversations/YOUR_ID", { headers });
+if (!response.ok) throw new Error(await response.text());
+
+console.log(await response.json());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.get(
+    "https://api.dev.runwayml.com/v1/avatar_conversations/YOUR_ID",
+    headers=headers,
+)
+response.raise_for_status()
+
+print(response.json())
 ```
 
 #### Go (HTTP, no official SDK)
@@ -1972,6 +2764,8 @@ puts response.body
 
 `DELETE /v1/avatar_conversations/{id}`
 
+The command line tool doesn't cover this endpoint.
+
 #### Python (official SDK)
 
 ```python
@@ -1979,9 +2773,7 @@ from runwayml import RunwayML
 
 client = RunwayML()
 
-client.avatar_conversations.delete(
-    "YOUR_ID",
-)
+client.avatar_conversations.delete("YOUR_ID")
 ```
 
 #### TypeScript and JavaScript (official SDK)
@@ -2000,6 +2792,37 @@ await client.avatarConversations.delete("YOUR_ID");
 curl --fail-with-body -X DELETE "https://api.dev.runwayml.com/v1/avatar_conversations/YOUR_ID" \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/avatar_conversations/YOUR_ID", { method: "DELETE", headers });
+if (!response.ok) throw new Error(await response.text());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.delete(
+    "https://api.dev.runwayml.com/v1/avatar_conversations/YOUR_ID",
+    headers=headers,
+)
+response.raise_for_status()
 ```
 
 #### Go (HTTP, no official SDK)
@@ -2116,6 +2939,8 @@ puts response.body
 
 `GET /v1/avatar_usage`
 
+The command line tool doesn't cover this endpoint.
+
 #### Python (official SDK)
 
 ```python
@@ -2166,9 +2991,48 @@ console.log(result);
 #### cURL (HTTP)
 
 ```bash
-curl --fail-with-body -X GET "https://api.dev.runwayml.com/v1/avatar_usage?startDate=2026-12-01T00%3A00%3A00Z&endDate=2027-01-01T00%3A00%3A00Z" \
+curl --fail-with-body "https://api.dev.runwayml.com/v1/avatar_usage?startDate=2026-12-01T00%3A00%3A00Z&endDate=2027-01-01T00%3A00%3A00Z" \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/avatar_usage?startDate=2026-12-01T00%3A00%3A00Z&endDate=2027-01-01T00%3A00%3A00Z", { headers });
+if (!response.ok) throw new Error(await response.text());
+
+console.log(await response.json());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.get(
+    "https://api.dev.runwayml.com/v1/avatar_usage",
+    headers=headers,
+    params={
+        "startDate": "2026-12-01T00:00:00Z",
+        "endDate": "2027-01-01T00:00:00Z",
+    },
+)
+response.raise_for_status()
+
+print(response.json())
 ```
 
 #### Go (HTTP, no official SDK)
@@ -2285,6 +3149,8 @@ puts response.body
 
 `POST /v1/documents`
 
+The command line tool doesn't cover this endpoint.
+
 #### Python (official SDK)
 
 ```python
@@ -2293,8 +3159,8 @@ from runwayml import RunwayML
 client = RunwayML()
 
 result = client.documents.create(
-    name="Opening hours",
-    content="The museum is open from 10:00 to 18:00, Tuesday to Sunday.",
+    name="Product FAQ",
+    content="# Product FAQ\n\n## What is your return policy?\n...",
 )
 
 print(result)
@@ -2308,8 +3174,8 @@ import RunwayML from "@runwayml/sdk";
 const client = new RunwayML();
 
 const params: RunwayML.DocumentCreateParams = {
-  name: "Opening hours",
-  content: "The museum is open from 10:00 to 18:00, Tuesday to Sunday.",
+  name: "Product FAQ",
+  content: "# Product FAQ\n\n## What is your return policy?\n...",
 };
 
 const result = await client.documents.create(params);
@@ -2325,8 +3191,8 @@ import RunwayML from "@runwayml/sdk";
 const client = new RunwayML();
 
 const result = await client.documents.create({
-  name: "Opening hours",
-  content: "The museum is open from 10:00 to 18:00, Tuesday to Sunday.",
+  name: "Product FAQ",
+  content: "# Product FAQ\n\n## What is your return policy?\n...",
 });
 
 console.log(result);
@@ -2340,9 +3206,56 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/documents" \
   -H "X-Runway-Version: 2024-11-06" \
   -H "Content-Type: application/json" \
   -d '{
-  "name": "Opening hours",
-  "content": "The museum is open from 10:00 to 18:00, Tuesday to Sunday."
+  "name": "Product FAQ",
+  "content": "# Product FAQ\n\n## What is your return policy?\n..."
 }'
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/documents", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    name: "Product FAQ",
+    content: "# Product FAQ\n\n## What is your return policy?\n...",
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+
+console.log(await response.json());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/documents",
+    headers=headers,
+    json={
+        "name": "Product FAQ",
+        "content": "# Product FAQ\n\n## What is your return policy?\n...",
+    },
+)
+response.raise_for_status()
+
+print(response.json())
 ```
 
 #### Go (HTTP, no official SDK)
@@ -2360,8 +3273,8 @@ import (
 
 func main() {
 	body := strings.NewReader(`{
-  "name": "Opening hours",
-  "content": "The museum is open from 10:00 to 18:00, Tuesday to Sunday."
+  "name": "Product FAQ",
+  "content": "# Product FAQ\n\n## What is your return policy?\n..."
 }`)
 	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/documents", body)
 	if err != nil {
@@ -2400,8 +3313,8 @@ public class Main {
   public static void main(String[] args) throws Exception {
     String body = """
         {
-          "name": "Opening hours",
-          "content": "The museum is open from 10:00 to 18:00, Tuesday to Sunday."
+          "name": "Product FAQ",
+          "content": "# Product FAQ\\n\\n## What is your return policy?\\n..."
         }
         """;
 
@@ -2438,8 +3351,8 @@ curl_setopt_array($request, [
     ],
     CURLOPT_POSTFIELDS => <<<'JSON'
         {
-          "name": "Opening hours",
-          "content": "The museum is open from 10:00 to 18:00, Tuesday to Sunday."
+          "name": "Product FAQ",
+          "content": "# Product FAQ\n\n## What is your return policy?\n..."
         }
         JSON,
 ]);
@@ -2466,10 +3379,10 @@ request = Net::HTTP::Post.new(uri)
 request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
 request["X-Runway-Version"] = "2024-11-06"
 request["Content-Type"] = "application/json"
-request.body = <<~JSON
+request.body = <<~'JSON'
   {
-    "name": "Opening hours",
-    "content": "The museum is open from 10:00 to 18:00, Tuesday to Sunday."
+    "name": "Product FAQ",
+    "content": "# Product FAQ\n\n## What is your return policy?\n..."
   }
 JSON
 
@@ -2487,7 +3400,9 @@ puts response.body
 
 `GET /v1/documents`
 
-Returns one page. The SDK samples fetch every page. With HTTP, pass `nextCursor` back as `cursor`.
+The samples read every page. With cURL, pass `nextCursor` back as `cursor`.
+
+The command line tool doesn't cover this endpoint.
 
 #### Python (official SDK)
 
@@ -2515,9 +3430,58 @@ for await (const item of client.documents.list()) {
 #### cURL (HTTP)
 
 ```bash
-curl --fail-with-body -X GET "https://api.dev.runwayml.com/v1/documents" \
+curl --fail-with-body "https://api.dev.runwayml.com/v1/documents" \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+};
+
+const url = new URL("https://api.dev.runwayml.com/v1/documents");
+
+while (true) {
+  const response = await fetch(url, { headers });
+  if (!response.ok) throw new Error(await response.text());
+  const page = await response.json();
+  for (const item of page.data) console.log(item);
+  if (!page.hasMore) break;
+  url.searchParams.set("cursor", page.nextCursor);
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+params = {}
+
+while True:
+    response = httpx.get(
+        "https://api.dev.runwayml.com/v1/documents",
+        headers=headers,
+        params=params,
+    )
+    response.raise_for_status()
+    page = response.json()
+    for item in page["data"]:
+        print(item)
+    if not page["hasMore"]:
+        break
+    params["cursor"] = page["nextCursor"]
 ```
 
 #### Go (HTTP, no official SDK)
@@ -2526,14 +3490,17 @@ curl --fail-with-body -X GET "https://api.dev.runwayml.com/v1/documents" \
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
+	"net/url"
 	"os"
+	"strings"
 )
 
-func main() {
-	req, err := http.NewRequest("GET", "https://api.dev.runwayml.com/v1/documents", nil)
+func call(method, address, body string) []byte {
+	req, err := http.NewRequest(method, address, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -2553,7 +3520,32 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	cursor := ""
+	for {
+		var page struct {
+			Data       []json.RawMessage
+			HasMore    bool
+			NextCursor string
+		}
+		parse(call("GET", "https://api.dev.runwayml.com/v1/documents"+cursor, ""), &page)
+		for _, item := range page.Data {
+			fmt.Println(string(item))
+		}
+		if !page.HasMore {
+			return
+		}
+		cursor = "?cursor=" + url.QueryEscape(page.NextCursor)
+	}
 }
 ```
 
@@ -2561,24 +3553,45 @@ func main() {
 
 ```java
 import java.net.URI;
+import java.net.URLEncoder;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/documents"))
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
+
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
-        .method("GET", HttpRequest.BodyPublishers.noBody())
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String cursor = "";
+    do {
+      String page = call("GET", "https://api.dev.runwayml.com/v1/documents" + cursor, "");
+      System.out.println(page);
+      String next = field(page, "nextCursor");
+      cursor = next.isEmpty() ? "" : "?cursor=" + URLEncoder.encode(next, StandardCharsets.UTF_8);
+    } while (!cursor.isEmpty());
   }
 }
 ```
@@ -2588,44 +3601,69 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/documents");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "GET",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-    ],
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
-}
 
-echo $response;
+$query = [];
+
+do {
+    $page = call("GET", "https://api.dev.runwayml.com/v1/documents?" . http_build_query($query));
+    print_r($page["data"]);
+    $query["cursor"] = $page["nextCursor"];
+} while ($page["hasMore"]);
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/documents")
-request = Net::HTTP::Get.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+  JSON.parse(response.body)
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
 
-puts response.body
+query = {}
+
+loop do
+  page = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/documents?#{URI.encode_www_form(query)}")
+  puts page["data"]
+  break unless page["hasMore"]
+
+  query["cursor"] = page["nextCursor"]
+end
 ```
 
 ## Get a knowledge document
@@ -2634,6 +3672,8 @@ puts response.body
 
 `GET /v1/documents/{id}`
 
+The command line tool doesn't cover this endpoint.
+
 #### Python (official SDK)
 
 ```python
@@ -2641,9 +3681,7 @@ from runwayml import RunwayML
 
 client = RunwayML()
 
-result = client.documents.retrieve(
-    "YOUR_ID",
-)
+result = client.documents.retrieve("YOUR_ID")
 
 print(result)
 ```
@@ -2663,9 +3701,44 @@ console.log(result);
 #### cURL (HTTP)
 
 ```bash
-curl --fail-with-body -X GET "https://api.dev.runwayml.com/v1/documents/YOUR_ID" \
+curl --fail-with-body "https://api.dev.runwayml.com/v1/documents/YOUR_ID" \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/documents/YOUR_ID", { headers });
+if (!response.ok) throw new Error(await response.text());
+
+console.log(await response.json());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.get(
+    "https://api.dev.runwayml.com/v1/documents/YOUR_ID",
+    headers=headers,
+)
+response.raise_for_status()
+
+print(response.json())
 ```
 
 #### Go (HTTP, no official SDK)
@@ -2782,6 +3855,8 @@ puts response.body
 
 `PATCH /v1/documents/{id}`
 
+The command line tool doesn't cover this endpoint.
+
 #### Python (official SDK)
 
 ```python
@@ -2791,7 +3866,7 @@ client = RunwayML()
 
 result = client.documents.update(
     "YOUR_ID",
-    name="Holiday opening hours",
+    name="Updated Product FAQ",
 )
 
 print(result)
@@ -2805,7 +3880,7 @@ import RunwayML from "@runwayml/sdk";
 const client = new RunwayML();
 
 const params: RunwayML.DocumentUpdateParams = {
-  name: "Holiday opening hours",
+  name: "Updated Product FAQ",
 };
 
 const result = await client.documents.update("YOUR_ID", params);
@@ -2821,7 +3896,7 @@ import RunwayML from "@runwayml/sdk";
 const client = new RunwayML();
 
 const result = await client.documents.update("YOUR_ID", {
-  name: "Holiday opening hours",
+  name: "Updated Product FAQ",
 });
 
 console.log(result);
@@ -2835,8 +3910,53 @@ curl --fail-with-body -X PATCH "https://api.dev.runwayml.com/v1/documents/YOUR_I
   -H "X-Runway-Version: 2024-11-06" \
   -H "Content-Type: application/json" \
   -d '{
-  "name": "Holiday opening hours"
+  "name": "Updated Product FAQ"
 }'
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/documents/YOUR_ID", {
+  method: "PATCH",
+  headers,
+  body: JSON.stringify({
+    name: "Updated Product FAQ",
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+
+console.log(await response.json());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.patch(
+    "https://api.dev.runwayml.com/v1/documents/YOUR_ID",
+    headers=headers,
+    json={
+        "name": "Updated Product FAQ",
+    },
+)
+response.raise_for_status()
+
+print(response.json())
 ```
 
 #### Go (HTTP, no official SDK)
@@ -2854,7 +3974,7 @@ import (
 
 func main() {
 	body := strings.NewReader(`{
-  "name": "Holiday opening hours"
+  "name": "Updated Product FAQ"
 }`)
 	req, err := http.NewRequest("PATCH", "https://api.dev.runwayml.com/v1/documents/YOUR_ID", body)
 	if err != nil {
@@ -2893,7 +4013,7 @@ public class Main {
   public static void main(String[] args) throws Exception {
     String body = """
         {
-          "name": "Holiday opening hours"
+          "name": "Updated Product FAQ"
         }
         """;
 
@@ -2930,7 +4050,7 @@ curl_setopt_array($request, [
     ],
     CURLOPT_POSTFIELDS => <<<'JSON'
         {
-          "name": "Holiday opening hours"
+          "name": "Updated Product FAQ"
         }
         JSON,
 ]);
@@ -2957,9 +4077,9 @@ request = Net::HTTP::Patch.new(uri)
 request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
 request["X-Runway-Version"] = "2024-11-06"
 request["Content-Type"] = "application/json"
-request.body = <<~JSON
+request.body = <<~'JSON'
   {
-    "name": "Holiday opening hours"
+    "name": "Updated Product FAQ"
   }
 JSON
 
@@ -2977,6 +4097,8 @@ puts response.body
 
 `DELETE /v1/documents/{id}`
 
+The command line tool doesn't cover this endpoint.
+
 #### Python (official SDK)
 
 ```python
@@ -2984,9 +4106,7 @@ from runwayml import RunwayML
 
 client = RunwayML()
 
-client.documents.delete(
-    "YOUR_ID",
-)
+client.documents.delete("YOUR_ID")
 ```
 
 #### TypeScript and JavaScript (official SDK)
@@ -3005,6 +4125,37 @@ await client.documents.delete("YOUR_ID");
 curl --fail-with-body -X DELETE "https://api.dev.runwayml.com/v1/documents/YOUR_ID" \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/documents/YOUR_ID", { method: "DELETE", headers });
+if (!response.ok) throw new Error(await response.text());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.delete(
+    "https://api.dev.runwayml.com/v1/documents/YOUR_ID",
+    headers=headers,
+)
+response.raise_for_status()
 ```
 
 #### Go (HTTP, no official SDK)

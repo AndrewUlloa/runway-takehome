@@ -6,30 +6,24 @@ Set `RUNWAYML_API_SECRET` first. Replace every `example.com` link and `YOUR_ID` 
 
 **Blocked requests can use credits.** Moderation can fail a generation after the request succeeds. When that happens, read the [failure code](https://docs.dev.runwayml.com/errors/task-failures/) before trying again.
 
+The HTTP samples stop at the first error. To keep checking through a brief outage, use the longer loop in [Wait for a task](core.md#wait-for-a-task).
+
 ## Text or image to image
 
 <!-- operation: text-to-image -->
 
 `POST /v1/text_to_image`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
 
 #### Command line (official CLI)
 
 ```sh
-runway generate text-to-image --model gen4_image \
-  -o ./output/ --input - <<'JSON'
-{
-  "promptText": "@bottle on wet black stone, soft side light",
-  "ratio": "1920:1080",
-  "referenceImages": [
-    {
-      "uri": "https://example.com/product.jpg",
-      "tag": "bottle"
-    }
-  ]
-}
-JSON
+runway generate text-to-image --model gpt_image_2_6_sunburst \
+  --prompt-text 'A serene landscape with mountains' \
+  --ratio 1920:1088 \
+  --reasoning-effort high \
+  -o ./output/
 ```
 
 #### Python (official SDK)
@@ -41,15 +35,10 @@ client = RunwayML()
 
 try:
     result = client.text_to_image.create(
-        model="gen4_image",
-        prompt_text="@bottle on wet black stone, soft side light",
-        ratio="1920:1080",
-        reference_images=[
-            {
-                "uri": "https://example.com/product.jpg",
-                "tag": "bottle",
-            },
-        ],
+        model="gpt_image_2_6_sunburst",
+        prompt_text="A serene landscape with mountains",
+        ratio="1920:1088",
+        reasoning_effort="high",
     ).wait_for_task_output()
 except TaskFailedError as error:
     raise SystemExit(f"Task failed: {error.task_details}")
@@ -65,15 +54,10 @@ import RunwayML from "@runwayml/sdk";
 const client = new RunwayML();
 
 const params: RunwayML.TextToImageCreateParams = {
-  model: "gen4_image",
-  promptText: "@bottle on wet black stone, soft side light",
-  ratio: "1920:1080",
-  referenceImages: [
-    {
-      uri: "https://example.com/product.jpg",
-      tag: "bottle",
-    },
-  ],
+  model: "gpt_image_2_6_sunburst",
+  promptText: "A serene landscape with mountains",
+  ratio: "1920:1088",
+  reasoningEffort: "high",
 };
 
 const result = await client.textToImage.create(params).waitForTaskOutput();
@@ -89,15 +73,10 @@ import RunwayML from "@runwayml/sdk";
 const client = new RunwayML();
 
 const result = await client.textToImage.create({
-  model: "gen4_image",
-  promptText: "@bottle on wet black stone, soft side light",
-  ratio: "1920:1080",
-  referenceImages: [
-    {
-      uri: "https://example.com/product.jpg",
-      tag: "bottle",
-    },
-  ],
+  model: "gpt_image_2_6_sunburst",
+  promptText: "A serene landscape with mountains",
+  ratio: "1920:1088",
+  reasoningEffort: "high",
 }).waitForTaskOutput();
 
 console.log(result);
@@ -111,16 +90,94 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/text_to_image" \
   -H "X-Runway-Version: 2024-11-06" \
   -H "Content-Type: application/json" \
   -d '{
-  "model": "gen4_image",
-  "promptText": "@bottle on wet black stone, soft side light",
-  "ratio": "1920:1080",
-  "referenceImages": [
-    {
-      "uri": "https://example.com/product.jpg",
-      "tag": "bottle"
-    }
-  ]
+  "model": "gpt_image_2_6_sunburst",
+  "promptText": "A serene landscape with mountains",
+  "ratio": "1920:1088",
+  "reasoningEffort": "high"
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/text_to_image", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "gpt_image_2_6_sunburst",
+    promptText: "A serene landscape with mountains",
+    ratio: "1920:1088",
+    reasoningEffort: "high",
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/text_to_image",
+    headers=headers,
+    json={
+        "model": "gpt_image_2_6_sunburst",
+        "promptText": "A serene landscape with mountains",
+        "ratio": "1920:1088",
+        "reasoningEffort": "high",
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -129,26 +186,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/text_to_image" \
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "model": "gen4_image",
-  "promptText": "@bottle on wet black stone, soft side light",
-  "ratio": "1920:1080",
-  "referenceImages": [
-    {
-      "uri": "https://example.com/product.jpg",
-      "tag": "bottle"
-    }
-  ]
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/text_to_image", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -169,7 +217,38 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/text_to_image", `{
+  "model": "gpt_image_2_6_sunburst",
+  "promptText": "A serene landscape with mountains",
+  "ratio": "1920:1088",
+  "reasoningEffort": "high"
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -180,36 +259,55 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "model": "gen4_image",
-          "promptText": "@bottle on wet black stone, soft side light",
-          "ratio": "1920:1080",
-          "referenceImages": [
-            {
-              "uri": "https://example.com/product.jpg",
-              "tag": "bottle"
-            }
-          ]
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/text_to_image"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/text_to_image", """
+        {
+          "model": "gpt_image_2_6_sunburst",
+          "promptText": "A serene landscape with mountains",
+          "ratio": "1920:1088",
+          "reasoningEffort": "high"
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -219,72 +317,96 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/text_to_image");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "model": "gen4_image",
-          "promptText": "@bottle on wet black stone, soft side light",
-          "ratio": "1920:1080",
-          "referenceImages": [
-            {
-              "uri": "https://example.com/product.jpg",
-              "tag": "bottle"
-            }
-          ]
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
-}
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/text_to_image", <<<'JSON'
+    {
+      "model": "gpt_image_2_6_sunburst",
+      "promptText": "A serene landscape with mountains",
+      "ratio": "1920:1088",
+      "reasoningEffort": "high"
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/text_to_image")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/text_to_image", <<~'JSON')
   {
-    "model": "gen4_image",
-    "promptText": "@bottle on wet black stone, soft side light",
-    "ratio": "1920:1080",
-    "referenceImages": [
-      {
-        "uri": "https://example.com/product.jpg",
-        "tag": "bottle"
-      }
-    ]
+    "model": "gpt_image_2_6_sunburst",
+    "promptText": "A serene landscape with mountains",
+    "ratio": "1920:1088",
+    "reasoningEffort": "high"
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Image upscale
@@ -293,13 +415,13 @@ puts response.body
 
 `POST /v1/image_upscale`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
 
 #### Command line (official CLI)
 
 ```sh
 runway generate image-upscale --model magnific_precision_upscaler_v2 \
-  --image-uri https://example.com/product.jpg \
+  --image-uri https://example.com/photo.jpg \
   --scale-factor 2 \
   -o ./output/
 ```
@@ -314,7 +436,7 @@ client = RunwayML()
 try:
     result = client.image_upscale.create(
         model="magnific_precision_upscaler_v2",
-        image_uri="https://example.com/product.jpg",
+        image_uri="https://example.com/photo.jpg",
         scale_factor=2,
     ).wait_for_task_output()
 except TaskFailedError as error:
@@ -332,7 +454,7 @@ const client = new RunwayML();
 
 const params: RunwayML.ImageUpscaleCreateParams = {
   model: "magnific_precision_upscaler_v2",
-  imageUri: "https://example.com/product.jpg",
+  imageUri: "https://example.com/photo.jpg",
   scaleFactor: 2,
 };
 
@@ -350,7 +472,7 @@ const client = new RunwayML();
 
 const result = await client.imageUpscale.create({
   model: "magnific_precision_upscaler_v2",
-  imageUri: "https://example.com/product.jpg",
+  imageUri: "https://example.com/photo.jpg",
   scaleFactor: 2,
 }).waitForTaskOutput();
 
@@ -366,9 +488,90 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/image_upscale" \
   -H "Content-Type: application/json" \
   -d '{
   "model": "magnific_precision_upscaler_v2",
-  "imageUri": "https://example.com/product.jpg",
+  "imageUri": "https://example.com/photo.jpg",
   "scaleFactor": 2
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/image_upscale", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "magnific_precision_upscaler_v2",
+    imageUri: "https://example.com/photo.jpg",
+    scaleFactor: 2,
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/image_upscale",
+    headers=headers,
+    json={
+        "model": "magnific_precision_upscaler_v2",
+        "imageUri": "https://example.com/photo.jpg",
+        "scaleFactor": 2,
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -377,20 +580,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/image_upscale" \
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "model": "magnific_precision_upscaler_v2",
-  "imageUri": "https://example.com/product.jpg",
-  "scaleFactor": 2
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/image_upscale", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -411,7 +611,37 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/image_upscale", `{
+  "model": "magnific_precision_upscaler_v2",
+  "imageUri": "https://example.com/photo.jpg",
+  "scaleFactor": 2
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -422,30 +652,54 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "model": "magnific_precision_upscaler_v2",
-          "imageUri": "https://example.com/product.jpg",
-          "scaleFactor": 2
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/image_upscale"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/image_upscale", """
+        {
+          "model": "magnific_precision_upscaler_v2",
+          "imageUri": "https://example.com/photo.jpg",
+          "scaleFactor": 2
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -455,60 +709,94 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/image_upscale");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "model": "magnific_precision_upscaler_v2",
-          "imageUri": "https://example.com/product.jpg",
-          "scaleFactor": 2
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
-}
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/image_upscale", <<<'JSON'
+    {
+      "model": "magnific_precision_upscaler_v2",
+      "imageUri": "https://example.com/photo.jpg",
+      "scaleFactor": 2
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/image_upscale")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/image_upscale", <<~'JSON')
   {
     "model": "magnific_precision_upscaler_v2",
-    "imageUri": "https://example.com/product.jpg",
+    "imageUri": "https://example.com/photo.jpg",
     "scaleFactor": 2
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Image to vector
@@ -517,13 +805,14 @@ puts response.body
 
 `POST /v1/image_to_vector`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
 
 #### Command line (official CLI)
 
 ```sh
 runway generate image-to-vector --model ideogram_vector \
-  --image-uri https://example.com/product.jpg \
+  --image-uri https://example.com/illustration.png \
+  --vectorization-mode default \
   -o ./output/
 ```
 
@@ -537,7 +826,8 @@ client = RunwayML()
 try:
     result = client.image_to_vector.create(
         model="ideogram_vector",
-        image_uri="https://example.com/product.jpg",
+        image_uri="https://example.com/illustration.png",
+        vectorization_mode="default",
     ).wait_for_task_output()
 except TaskFailedError as error:
     raise SystemExit(f"Task failed: {error.task_details}")
@@ -554,7 +844,8 @@ const client = new RunwayML();
 
 const params: RunwayML.ImageToVectorCreateParams = {
   model: "ideogram_vector",
-  imageUri: "https://example.com/product.jpg",
+  imageUri: "https://example.com/illustration.png",
+  vectorizationMode: "default",
 };
 
 const result = await client.imageToVector.create(params).waitForTaskOutput();
@@ -571,7 +862,8 @@ const client = new RunwayML();
 
 const result = await client.imageToVector.create({
   model: "ideogram_vector",
-  imageUri: "https://example.com/product.jpg",
+  imageUri: "https://example.com/illustration.png",
+  vectorizationMode: "default",
 }).waitForTaskOutput();
 
 console.log(result);
@@ -586,8 +878,90 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/image_to_vector" 
   -H "Content-Type: application/json" \
   -d '{
   "model": "ideogram_vector",
-  "imageUri": "https://example.com/product.jpg"
+  "imageUri": "https://example.com/illustration.png",
+  "vectorizationMode": "default"
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/image_to_vector", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "ideogram_vector",
+    imageUri: "https://example.com/illustration.png",
+    vectorizationMode: "default",
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/image_to_vector",
+    headers=headers,
+    json={
+        "model": "ideogram_vector",
+        "imageUri": "https://example.com/illustration.png",
+        "vectorizationMode": "default",
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -596,19 +970,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/image_to_vector" 
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "model": "ideogram_vector",
-  "imageUri": "https://example.com/product.jpg"
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/image_to_vector", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -629,7 +1001,37 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/image_to_vector", `{
+  "model": "ideogram_vector",
+  "imageUri": "https://example.com/illustration.png",
+  "vectorizationMode": "default"
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -640,29 +1042,54 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "model": "ideogram_vector",
-          "imageUri": "https://example.com/product.jpg"
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/image_to_vector"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/image_to_vector", """
+        {
+          "model": "ideogram_vector",
+          "imageUri": "https://example.com/illustration.png",
+          "vectorizationMode": "default"
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -672,56 +1099,92 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/image_to_vector");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "model": "ideogram_vector",
-          "imageUri": "https://example.com/product.jpg"
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
-}
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/image_to_vector", <<<'JSON'
+    {
+      "model": "ideogram_vector",
+      "imageUri": "https://example.com/illustration.png",
+      "vectorizationMode": "default"
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/image_to_vector")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/image_to_vector", <<~'JSON')
   {
     "model": "ideogram_vector",
-    "imageUri": "https://example.com/product.jpg"
+    "imageUri": "https://example.com/illustration.png",
+    "vectorizationMode": "default"
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```

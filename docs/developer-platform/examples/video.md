@@ -6,21 +6,23 @@ Set `RUNWAYML_API_SECRET` first. Replace every `example.com` link and `YOUR_ID` 
 
 **Blocked requests can use credits.** Moderation can fail a generation after the request succeeds. When that happens, read the [failure code](https://docs.dev.runwayml.com/errors/task-failures/) before trying again.
 
+The HTTP samples stop at the first error. To keep checking through a brief outage, use the longer loop in [Wait for a task](core.md#wait-for-a-task).
+
 ## Text to video
 
 <!-- operation: text-to-video -->
 
 `POST /v1/text_to_video`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
 
 #### Command line (official CLI)
 
 ```sh
-runway generate text-to-video --model gen4.5 \
-  --prompt-text "A slow dolly through a greenhouse at dawn, mist on the glass" \
+runway generate text-to-video --model veo3.1 \
+  --prompt-text 'A cute bunny hopping in a meadow' \
   --ratio 1280:720 \
-  --duration 5 \
+  --duration 8 \
   -o ./output/
 ```
 
@@ -33,10 +35,10 @@ client = RunwayML()
 
 try:
     result = client.text_to_video.create(
-        model="gen4.5",
-        prompt_text="A slow dolly through a greenhouse at dawn, mist on the glass",
+        model="veo3.1",
+        prompt_text="A cute bunny hopping in a meadow",
         ratio="1280:720",
-        duration=5,
+        duration=8,
     ).wait_for_task_output()
 except TaskFailedError as error:
     raise SystemExit(f"Task failed: {error.task_details}")
@@ -52,10 +54,10 @@ import RunwayML from "@runwayml/sdk";
 const client = new RunwayML();
 
 const params: RunwayML.TextToVideoCreateParams = {
-  model: "gen4.5",
-  promptText: "A slow dolly through a greenhouse at dawn, mist on the glass",
+  model: "veo3.1",
+  promptText: "A cute bunny hopping in a meadow",
   ratio: "1280:720",
-  duration: 5,
+  duration: 8,
 };
 
 const result = await client.textToVideo.create(params).waitForTaskOutput();
@@ -71,10 +73,10 @@ import RunwayML from "@runwayml/sdk";
 const client = new RunwayML();
 
 const result = await client.textToVideo.create({
-  model: "gen4.5",
-  promptText: "A slow dolly through a greenhouse at dawn, mist on the glass",
+  model: "veo3.1",
+  promptText: "A cute bunny hopping in a meadow",
   ratio: "1280:720",
-  duration: 5,
+  duration: 8,
 }).waitForTaskOutput();
 
 console.log(result);
@@ -88,11 +90,94 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/text_to_video" \
   -H "X-Runway-Version: 2024-11-06" \
   -H "Content-Type: application/json" \
   -d '{
-  "model": "gen4.5",
-  "promptText": "A slow dolly through a greenhouse at dawn, mist on the glass",
+  "model": "veo3.1",
+  "promptText": "A cute bunny hopping in a meadow",
   "ratio": "1280:720",
-  "duration": 5
+  "duration": 8
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/text_to_video", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "veo3.1",
+    promptText: "A cute bunny hopping in a meadow",
+    ratio: "1280:720",
+    duration: 8,
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/text_to_video",
+    headers=headers,
+    json={
+        "model": "veo3.1",
+        "promptText": "A cute bunny hopping in a meadow",
+        "ratio": "1280:720",
+        "duration": 8,
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -101,21 +186,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/text_to_video" \
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "model": "gen4.5",
-  "promptText": "A slow dolly through a greenhouse at dawn, mist on the glass",
-  "ratio": "1280:720",
-  "duration": 5
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/text_to_video", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -136,7 +217,38 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/text_to_video", `{
+  "model": "veo3.1",
+  "promptText": "A cute bunny hopping in a meadow",
+  "ratio": "1280:720",
+  "duration": 8
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -147,31 +259,55 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "model": "gen4.5",
-          "promptText": "A slow dolly through a greenhouse at dawn, mist on the glass",
-          "ratio": "1280:720",
-          "duration": 5
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/text_to_video"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/text_to_video", """
+        {
+          "model": "veo3.1",
+          "promptText": "A cute bunny hopping in a meadow",
+          "ratio": "1280:720",
+          "duration": 8
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -181,62 +317,96 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/text_to_video");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "model": "gen4.5",
-          "promptText": "A slow dolly through a greenhouse at dawn, mist on the glass",
-          "ratio": "1280:720",
-          "duration": 5
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
-}
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/text_to_video", <<<'JSON'
+    {
+      "model": "veo3.1",
+      "promptText": "A cute bunny hopping in a meadow",
+      "ratio": "1280:720",
+      "duration": 8
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/text_to_video")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/text_to_video", <<~'JSON')
   {
-    "model": "gen4.5",
-    "promptText": "A slow dolly through a greenhouse at dawn, mist on the glass",
+    "model": "veo3.1",
+    "promptText": "A cute bunny hopping in a meadow",
     "ratio": "1280:720",
-    "duration": 5
+    "duration": 8
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Image to video
@@ -245,16 +415,16 @@ puts response.body
 
 `POST /v1/image_to_video`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
 
 #### Command line (official CLI)
 
 ```sh
-runway generate image-to-video --model gen4.5 \
-  --prompt-image https://example.com/product.jpg \
-  --prompt-text "The camera circles the bottle as light moves across it" \
+runway generate image-to-video --model gen4_turbo \
+  --prompt-image https://example.com/bunny.jpg \
+  --prompt-text 'A cute bunny hopping in a meadow' \
   --ratio 1280:720 \
-  --duration 5 \
+  --duration 10 \
   -o ./output/
 ```
 
@@ -267,11 +437,11 @@ client = RunwayML()
 
 try:
     result = client.image_to_video.create(
-        model="gen4.5",
-        prompt_image="https://example.com/product.jpg",
-        prompt_text="The camera circles the bottle as light moves across it",
+        model="gen4_turbo",
+        prompt_image="https://example.com/bunny.jpg",
+        prompt_text="A cute bunny hopping in a meadow",
         ratio="1280:720",
-        duration=5,
+        duration=10,
     ).wait_for_task_output()
 except TaskFailedError as error:
     raise SystemExit(f"Task failed: {error.task_details}")
@@ -287,11 +457,11 @@ import RunwayML from "@runwayml/sdk";
 const client = new RunwayML();
 
 const params: RunwayML.ImageToVideoCreateParams = {
-  model: "gen4.5",
-  promptImage: "https://example.com/product.jpg",
-  promptText: "The camera circles the bottle as light moves across it",
+  model: "gen4_turbo",
+  promptImage: "https://example.com/bunny.jpg",
+  promptText: "A cute bunny hopping in a meadow",
   ratio: "1280:720",
-  duration: 5,
+  duration: 10,
 };
 
 const result = await client.imageToVideo.create(params).waitForTaskOutput();
@@ -307,11 +477,11 @@ import RunwayML from "@runwayml/sdk";
 const client = new RunwayML();
 
 const result = await client.imageToVideo.create({
-  model: "gen4.5",
-  promptImage: "https://example.com/product.jpg",
-  promptText: "The camera circles the bottle as light moves across it",
+  model: "gen4_turbo",
+  promptImage: "https://example.com/bunny.jpg",
+  promptText: "A cute bunny hopping in a meadow",
   ratio: "1280:720",
-  duration: 5,
+  duration: 10,
 }).waitForTaskOutput();
 
 console.log(result);
@@ -325,12 +495,97 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/image_to_video" \
   -H "X-Runway-Version: 2024-11-06" \
   -H "Content-Type: application/json" \
   -d '{
-  "model": "gen4.5",
-  "promptImage": "https://example.com/product.jpg",
-  "promptText": "The camera circles the bottle as light moves across it",
+  "model": "gen4_turbo",
+  "promptImage": "https://example.com/bunny.jpg",
+  "promptText": "A cute bunny hopping in a meadow",
   "ratio": "1280:720",
-  "duration": 5
+  "duration": 10
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/image_to_video", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "gen4_turbo",
+    promptImage: "https://example.com/bunny.jpg",
+    promptText: "A cute bunny hopping in a meadow",
+    ratio: "1280:720",
+    duration: 10,
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/image_to_video",
+    headers=headers,
+    json={
+        "model": "gen4_turbo",
+        "promptImage": "https://example.com/bunny.jpg",
+        "promptText": "A cute bunny hopping in a meadow",
+        "ratio": "1280:720",
+        "duration": 10,
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -339,22 +594,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/image_to_video" \
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "model": "gen4.5",
-  "promptImage": "https://example.com/product.jpg",
-  "promptText": "The camera circles the bottle as light moves across it",
-  "ratio": "1280:720",
-  "duration": 5
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/image_to_video", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -375,7 +625,39 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/image_to_video", `{
+  "model": "gen4_turbo",
+  "promptImage": "https://example.com/bunny.jpg",
+  "promptText": "A cute bunny hopping in a meadow",
+  "ratio": "1280:720",
+  "duration": 10
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -386,32 +668,56 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "model": "gen4.5",
-          "promptImage": "https://example.com/product.jpg",
-          "promptText": "The camera circles the bottle as light moves across it",
-          "ratio": "1280:720",
-          "duration": 5
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/image_to_video"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/image_to_video", """
+        {
+          "model": "gen4_turbo",
+          "promptImage": "https://example.com/bunny.jpg",
+          "promptText": "A cute bunny hopping in a meadow",
+          "ratio": "1280:720",
+          "duration": 10
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -421,64 +727,98 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/image_to_video");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "model": "gen4.5",
-          "promptImage": "https://example.com/product.jpg",
-          "promptText": "The camera circles the bottle as light moves across it",
-          "ratio": "1280:720",
-          "duration": 5
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
-}
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/image_to_video", <<<'JSON'
+    {
+      "model": "gen4_turbo",
+      "promptImage": "https://example.com/bunny.jpg",
+      "promptText": "A cute bunny hopping in a meadow",
+      "ratio": "1280:720",
+      "duration": 10
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/image_to_video")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/image_to_video", <<~'JSON')
   {
-    "model": "gen4.5",
-    "promptImage": "https://example.com/product.jpg",
-    "promptText": "The camera circles the bottle as light moves across it",
+    "model": "gen4_turbo",
+    "promptImage": "https://example.com/bunny.jpg",
+    "promptText": "A cute bunny hopping in a meadow",
     "ratio": "1280:720",
-    "duration": 5
+    "duration": 10
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Video to video
@@ -487,15 +827,24 @@ puts response.body
 
 `POST /v1/video_to_video`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
 
 #### Command line (official CLI)
 
 ```sh
 runway generate video-to-video --model aleph2 \
-  --video-uri https://example.com/clip.mp4 \
-  --prompt-text "Change the season to winter and add falling snow" \
-  -o ./output/
+  -o ./output/ --input - <<'JSON'
+{
+  "videoUri": "https://example.com/bunny.mp4",
+  "promptText": "Change the season to winter and add falling snow",
+  "keyframes": [
+    {
+      "uri": "https://example.com/easter-scene.jpg",
+      "at": 0
+    }
+  ]
+}
+JSON
 ```
 
 #### Python (official SDK)
@@ -508,8 +857,14 @@ client = RunwayML()
 try:
     result = client.video_to_video.create(
         model="aleph2",
-        video_uri="https://example.com/clip.mp4",
+        video_uri="https://example.com/bunny.mp4",
         prompt_text="Change the season to winter and add falling snow",
+        keyframes=[
+            {
+                "uri": "https://example.com/easter-scene.jpg",
+                "at": 0,
+            },
+        ],
     ).wait_for_task_output()
 except TaskFailedError as error:
     raise SystemExit(f"Task failed: {error.task_details}")
@@ -526,8 +881,14 @@ const client = new RunwayML();
 
 const params: RunwayML.VideoToVideoCreateParams = {
   model: "aleph2",
-  videoUri: "https://example.com/clip.mp4",
+  videoUri: "https://example.com/bunny.mp4",
   promptText: "Change the season to winter and add falling snow",
+  keyframes: [
+    {
+      uri: "https://example.com/easter-scene.jpg",
+      at: 0,
+    },
+  ],
 };
 
 const result = await client.videoToVideo.create(params).waitForTaskOutput();
@@ -544,8 +905,14 @@ const client = new RunwayML();
 
 const result = await client.videoToVideo.create({
   model: "aleph2",
-  videoUri: "https://example.com/clip.mp4",
+  videoUri: "https://example.com/bunny.mp4",
   promptText: "Change the season to winter and add falling snow",
+  keyframes: [
+    {
+      uri: "https://example.com/easter-scene.jpg",
+      at: 0,
+    },
+  ],
 }).waitForTaskOutput();
 
 console.log(result);
@@ -560,9 +927,108 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/video_to_video" \
   -H "Content-Type: application/json" \
   -d '{
   "model": "aleph2",
-  "videoUri": "https://example.com/clip.mp4",
-  "promptText": "Change the season to winter and add falling snow"
+  "videoUri": "https://example.com/bunny.mp4",
+  "promptText": "Change the season to winter and add falling snow",
+  "keyframes": [
+    {
+      "uri": "https://example.com/easter-scene.jpg",
+      "at": 0
+    }
+  ]
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/video_to_video", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "aleph2",
+    videoUri: "https://example.com/bunny.mp4",
+    promptText: "Change the season to winter and add falling snow",
+    keyframes: [
+      {
+        uri: "https://example.com/easter-scene.jpg",
+        at: 0,
+      },
+    ],
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/video_to_video",
+    headers=headers,
+    json={
+        "model": "aleph2",
+        "videoUri": "https://example.com/bunny.mp4",
+        "promptText": "Change the season to winter and add falling snow",
+        "keyframes": [
+            {
+                "uri": "https://example.com/easter-scene.jpg",
+                "at": 0,
+            },
+        ],
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -571,20 +1037,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/video_to_video" \
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "model": "aleph2",
-  "videoUri": "https://example.com/clip.mp4",
-  "promptText": "Change the season to winter and add falling snow"
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/video_to_video", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -605,7 +1068,43 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/video_to_video", `{
+  "model": "aleph2",
+  "videoUri": "https://example.com/bunny.mp4",
+  "promptText": "Change the season to winter and add falling snow",
+  "keyframes": [
+    {
+      "uri": "https://example.com/easter-scene.jpg",
+      "at": 0
+    }
+  ]
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -616,30 +1115,60 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "model": "aleph2",
-          "videoUri": "https://example.com/clip.mp4",
-          "promptText": "Change the season to winter and add falling snow"
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/video_to_video"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/video_to_video", """
+        {
+          "model": "aleph2",
+          "videoUri": "https://example.com/bunny.mp4",
+          "promptText": "Change the season to winter and add falling snow",
+          "keyframes": [
+            {
+              "uri": "https://example.com/easter-scene.jpg",
+              "at": 0
+            }
+          ]
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -649,60 +1178,106 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/video_to_video");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
+}
+
+$id = call("POST", "https://api.dev.runwayml.com/v1/video_to_video", <<<'JSON'
+    {
+      "model": "aleph2",
+      "videoUri": "https://example.com/bunny.mp4",
+      "promptText": "Change the season to winter and add falling snow",
+      "keyframes": [
         {
-          "model": "aleph2",
-          "videoUri": "https://example.com/clip.mp4",
-          "promptText": "Change the season to winter and add falling snow"
+          "uri": "https://example.com/easter-scene.jpg",
+          "at": 0
         }
-        JSON,
-]);
+      ]
+    }
+    JSON)["id"];
 
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
 }
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
-}
-
-echo $response;
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/video_to_video")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/video_to_video", <<~'JSON')
   {
     "model": "aleph2",
-    "videoUri": "https://example.com/clip.mp4",
-    "promptText": "Change the season to winter and add falling snow"
+    "videoUri": "https://example.com/bunny.mp4",
+    "promptText": "Change the season to winter and add falling snow",
+    "keyframes": [
+      {
+        "uri": "https://example.com/easter-scene.jpg",
+        "at": 0
+      }
+    ]
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Character performance
@@ -711,7 +1286,7 @@ puts response.body
 
 `POST /v1/character_performance`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
 
 #### Command line (official CLI)
 
@@ -720,12 +1295,12 @@ runway generate character-performance --model act_two \
   -o ./output/ --input - <<'JSON'
 {
   "character": {
-    "type": "image",
-    "uri": "https://example.com/portrait.jpg"
+    "type": "video",
+    "uri": "https://example.com/posedCharacter.mp4"
   },
   "reference": {
     "type": "video",
-    "uri": "https://example.com/clip.mp4"
+    "uri": "https://example.com/actorPerformance.mp4"
   },
   "ratio": "1280:720"
 }
@@ -743,12 +1318,12 @@ try:
     result = client.character_performance.create(
         model="act_two",
         character={
-            "type": "image",
-            "uri": "https://example.com/portrait.jpg",
+            "type": "video",
+            "uri": "https://example.com/posedCharacter.mp4",
         },
         reference={
             "type": "video",
-            "uri": "https://example.com/clip.mp4",
+            "uri": "https://example.com/actorPerformance.mp4",
         },
         ratio="1280:720",
     ).wait_for_task_output()
@@ -768,12 +1343,12 @@ const client = new RunwayML();
 const params: RunwayML.CharacterPerformanceCreateParams = {
   model: "act_two",
   character: {
-    type: "image",
-    uri: "https://example.com/portrait.jpg",
+    type: "video",
+    uri: "https://example.com/posedCharacter.mp4",
   },
   reference: {
     type: "video",
-    uri: "https://example.com/clip.mp4",
+    uri: "https://example.com/actorPerformance.mp4",
   },
   ratio: "1280:720",
 };
@@ -793,12 +1368,12 @@ const client = new RunwayML();
 const result = await client.characterPerformance.create({
   model: "act_two",
   character: {
-    type: "image",
-    uri: "https://example.com/portrait.jpg",
+    type: "video",
+    uri: "https://example.com/posedCharacter.mp4",
   },
   reference: {
     type: "video",
-    uri: "https://example.com/clip.mp4",
+    uri: "https://example.com/actorPerformance.mp4",
   },
   ratio: "1280:720",
 }).waitForTaskOutput();
@@ -816,15 +1391,110 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/character_perform
   -d '{
   "model": "act_two",
   "character": {
-    "type": "image",
-    "uri": "https://example.com/portrait.jpg"
+    "type": "video",
+    "uri": "https://example.com/posedCharacter.mp4"
   },
   "reference": {
     "type": "video",
-    "uri": "https://example.com/clip.mp4"
+    "uri": "https://example.com/actorPerformance.mp4"
   },
   "ratio": "1280:720"
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/character_performance", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "act_two",
+    character: {
+      type: "video",
+      uri: "https://example.com/posedCharacter.mp4",
+    },
+    reference: {
+      type: "video",
+      uri: "https://example.com/actorPerformance.mp4",
+    },
+    ratio: "1280:720",
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/character_performance",
+    headers=headers,
+    json={
+        "model": "act_two",
+        "character": {
+            "type": "video",
+            "uri": "https://example.com/posedCharacter.mp4",
+        },
+        "reference": {
+            "type": "video",
+            "uri": "https://example.com/actorPerformance.mp4",
+        },
+        "ratio": "1280:720",
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -833,27 +1503,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/character_perform
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "model": "act_two",
-  "character": {
-    "type": "image",
-    "uri": "https://example.com/portrait.jpg"
-  },
-  "reference": {
-    "type": "video",
-    "uri": "https://example.com/clip.mp4"
-  },
-  "ratio": "1280:720"
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/character_performance", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -874,7 +1534,44 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/character_performance", `{
+  "model": "act_two",
+  "character": {
+    "type": "video",
+    "uri": "https://example.com/posedCharacter.mp4"
+  },
+  "reference": {
+    "type": "video",
+    "uri": "https://example.com/actorPerformance.mp4"
+  },
+  "ratio": "1280:720"
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -885,37 +1582,61 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "model": "act_two",
-          "character": {
-            "type": "image",
-            "uri": "https://example.com/portrait.jpg"
-          },
-          "reference": {
-            "type": "video",
-            "uri": "https://example.com/clip.mp4"
-          },
-          "ratio": "1280:720"
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/character_performance"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/character_performance", """
+        {
+          "model": "act_two",
+          "character": {
+            "type": "video",
+            "uri": "https://example.com/posedCharacter.mp4"
+          },
+          "reference": {
+            "type": "video",
+            "uri": "https://example.com/actorPerformance.mp4"
+          },
+          "ratio": "1280:720"
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -925,74 +1646,108 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/character_performance");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "model": "act_two",
-          "character": {
-            "type": "image",
-            "uri": "https://example.com/portrait.jpg"
-          },
-          "reference": {
-            "type": "video",
-            "uri": "https://example.com/clip.mp4"
-          },
-          "ratio": "1280:720"
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
-}
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/character_performance", <<<'JSON'
+    {
+      "model": "act_two",
+      "character": {
+        "type": "video",
+        "uri": "https://example.com/posedCharacter.mp4"
+      },
+      "reference": {
+        "type": "video",
+        "uri": "https://example.com/actorPerformance.mp4"
+      },
+      "ratio": "1280:720"
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/character_performance")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/character_performance", <<~'JSON')
   {
     "model": "act_two",
     "character": {
-      "type": "image",
-      "uri": "https://example.com/portrait.jpg"
+      "type": "video",
+      "uri": "https://example.com/posedCharacter.mp4"
     },
     "reference": {
       "type": "video",
-      "uri": "https://example.com/clip.mp4"
+      "uri": "https://example.com/actorPerformance.mp4"
     },
     "ratio": "1280:720"
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Video upscale
@@ -1001,13 +1756,14 @@ puts response.body
 
 `POST /v1/video_upscale`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
 
 #### Command line (official CLI)
 
 ```sh
 runway generate video-upscale --model magnific_video_upscaler_creative \
-  --video-uri https://example.com/clip.mp4 \
+  --video-uri https://example.com/bunny.mp4 \
+  --resolution 2k \
   -o ./output/
 ```
 
@@ -1021,7 +1777,8 @@ client = RunwayML()
 try:
     result = client.video_upscale.create(
         model="magnific_video_upscaler_creative",
-        video_uri="https://example.com/clip.mp4",
+        video_uri="https://example.com/bunny.mp4",
+        resolution="2k",
     ).wait_for_task_output()
 except TaskFailedError as error:
     raise SystemExit(f"Task failed: {error.task_details}")
@@ -1038,7 +1795,8 @@ const client = new RunwayML();
 
 const params: RunwayML.VideoUpscaleCreateParams = {
   model: "magnific_video_upscaler_creative",
-  videoUri: "https://example.com/clip.mp4",
+  videoUri: "https://example.com/bunny.mp4",
+  resolution: "2k",
 };
 
 const result = await client.videoUpscale.create(params).waitForTaskOutput();
@@ -1055,7 +1813,8 @@ const client = new RunwayML();
 
 const result = await client.videoUpscale.create({
   model: "magnific_video_upscaler_creative",
-  videoUri: "https://example.com/clip.mp4",
+  videoUri: "https://example.com/bunny.mp4",
+  resolution: "2k",
 }).waitForTaskOutput();
 
 console.log(result);
@@ -1070,8 +1829,90 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/video_upscale" \
   -H "Content-Type: application/json" \
   -d '{
   "model": "magnific_video_upscaler_creative",
-  "videoUri": "https://example.com/clip.mp4"
+  "videoUri": "https://example.com/bunny.mp4",
+  "resolution": "2k"
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/video_upscale", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "magnific_video_upscaler_creative",
+    videoUri: "https://example.com/bunny.mp4",
+    resolution: "2k",
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/video_upscale",
+    headers=headers,
+    json={
+        "model": "magnific_video_upscaler_creative",
+        "videoUri": "https://example.com/bunny.mp4",
+        "resolution": "2k",
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -1080,19 +1921,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/video_upscale" \
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "model": "magnific_video_upscaler_creative",
-  "videoUri": "https://example.com/clip.mp4"
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/video_upscale", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -1113,7 +1952,37 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/video_upscale", `{
+  "model": "magnific_video_upscaler_creative",
+  "videoUri": "https://example.com/bunny.mp4",
+  "resolution": "2k"
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -1124,29 +1993,54 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "model": "magnific_video_upscaler_creative",
-          "videoUri": "https://example.com/clip.mp4"
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/video_upscale"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/video_upscale", """
+        {
+          "model": "magnific_video_upscaler_creative",
+          "videoUri": "https://example.com/bunny.mp4",
+          "resolution": "2k"
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -1156,58 +2050,94 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/video_upscale");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "model": "magnific_video_upscaler_creative",
-          "videoUri": "https://example.com/clip.mp4"
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
-}
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/video_upscale", <<<'JSON'
+    {
+      "model": "magnific_video_upscaler_creative",
+      "videoUri": "https://example.com/bunny.mp4",
+      "resolution": "2k"
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/video_upscale")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/video_upscale", <<~'JSON')
   {
     "model": "magnific_video_upscaler_creative",
-    "videoUri": "https://example.com/clip.mp4"
+    "videoUri": "https://example.com/bunny.mp4",
+    "resolution": "2k"
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```
 
 ## Video to HDR
@@ -1216,13 +2146,14 @@ puts response.body
 
 `POST /v1/video_to_hdr`
 
-Returns a task ID. The SDK samples wait for the result. The HTTP samples print the ID, which you then [poll](core.md#wait-for-a-task).
+Returns a task ID. Every sample then waits for the result, except cURL, which shows the two requests to send.
 
 #### Command line (official CLI)
 
 ```sh
 runway generate video-to-hdr --model ruby \
-  --video-uri https://example.com/clip.mp4 \
+  --video-uri https://example.com/bunny.mp4 \
+  --output-format hdr10 \
   -o ./output/
 ```
 
@@ -1236,7 +2167,8 @@ client = RunwayML()
 try:
     result = client.video_to_hdr.create(
         model="ruby",
-        video_uri="https://example.com/clip.mp4",
+        video_uri="https://example.com/bunny.mp4",
+        output_format="hdr10",
     ).wait_for_task_output()
 except TaskFailedError as error:
     raise SystemExit(f"Task failed: {error.task_details}")
@@ -1253,7 +2185,8 @@ const client = new RunwayML();
 
 const params: RunwayML.VideoToHdrCreateParams = {
   model: "ruby",
-  videoUri: "https://example.com/clip.mp4",
+  videoUri: "https://example.com/bunny.mp4",
+  outputFormat: "hdr10",
 };
 
 const result = await client.videoToHdr.create(params).waitForTaskOutput();
@@ -1270,7 +2203,8 @@ const client = new RunwayML();
 
 const result = await client.videoToHdr.create({
   model: "ruby",
-  videoUri: "https://example.com/clip.mp4",
+  videoUri: "https://example.com/bunny.mp4",
+  outputFormat: "hdr10",
 }).waitForTaskOutput();
 
 console.log(result);
@@ -1285,8 +2219,90 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/video_to_hdr" \
   -H "Content-Type: application/json" \
   -d '{
   "model": "ruby",
-  "videoUri": "https://example.com/clip.mp4"
+  "videoUri": "https://example.com/bunny.mp4",
+  "outputFormat": "hdr10"
 }'
+
+# Put the ID from the response here. Repeat every 5 seconds until the task ends.
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+  "Content-Type": "application/json",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/video_to_hdr", {
+  method: "POST",
+  headers,
+  body: JSON.stringify({
+    model: "ruby",
+    videoUri: "https://example.com/bunny.mp4",
+    outputFormat: "hdr10",
+  }),
+});
+if (!response.ok) throw new Error(await response.text());
+const { id } = await response.json();
+
+while (true) {
+  const check = await fetch(`https://api.dev.runwayml.com/v1/tasks/${id}`, { headers });
+  if (!check.ok) throw new Error(await check.text());
+  const result = await check.json();
+  if (result.status === "SUCCEEDED") {
+    console.log(result);
+    break;
+  }
+  if (["FAILED", "CANCELLED"].includes(result.status)) {
+    throw new Error(JSON.stringify(result));
+  }
+  await new Promise((done) => setTimeout(done, 5000));
+}
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+import time
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.post(
+    "https://api.dev.runwayml.com/v1/video_to_hdr",
+    headers=headers,
+    json={
+        "model": "ruby",
+        "videoUri": "https://example.com/bunny.mp4",
+        "outputFormat": "hdr10",
+    },
+)
+response.raise_for_status()
+result_id = response.json()["id"]
+
+while True:
+    response = httpx.get(
+        f"https://api.dev.runwayml.com/v1/tasks/{result_id}",
+        headers=headers,
+    )
+    response.raise_for_status()
+    result = response.json()
+    if result["status"] == "SUCCEEDED":
+        print(result)
+        break
+    if result["status"] in ("FAILED", "CANCELLED"):
+        raise SystemExit(f"Failed: {result}")
+    time.sleep(5)
 ```
 
 #### Go (HTTP, no official SDK)
@@ -1295,19 +2311,17 @@ curl --fail-with-body -X POST "https://api.dev.runwayml.com/v1/video_to_hdr" \
 package main
 
 import (
+	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
 	"strings"
+	"time"
 )
 
-func main() {
-	body := strings.NewReader(`{
-  "model": "ruby",
-  "videoUri": "https://example.com/clip.mp4"
-}`)
-	req, err := http.NewRequest("POST", "https://api.dev.runwayml.com/v1/video_to_hdr", body)
+func call(method, url, body string) []byte {
+	req, err := http.NewRequest(method, url, strings.NewReader(body))
 	if err != nil {
 		panic(err)
 	}
@@ -1328,7 +2342,37 @@ func main() {
 	if res.StatusCode >= 400 {
 		panic(fmt.Sprintf("%s: %s", res.Status, data))
 	}
-	fmt.Println(string(data))
+	return data
+}
+
+func parse(data []byte, into any) {
+	if err := json.Unmarshal(data, into); err != nil {
+		panic(err)
+	}
+}
+
+func main() {
+	var created struct{ ID string }
+	parse(call("POST", "https://api.dev.runwayml.com/v1/video_to_hdr", `{
+  "model": "ruby",
+  "videoUri": "https://example.com/bunny.mp4",
+  "outputFormat": "hdr10"
+}`), &created)
+	id := created.ID
+
+	for {
+		data := call("GET", "https://api.dev.runwayml.com/v1/tasks/"+id, "")
+		var result struct{ Status string }
+		parse(data, &result)
+		switch result.Status {
+		case "SUCCEEDED":
+			fmt.Println(string(data))
+			return
+		case "FAILED", "CANCELLED":
+			panic(string(data))
+		}
+		time.Sleep(5 * time.Second)
+	}
 }
 ```
 
@@ -1339,29 +2383,54 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 
 public class Main {
-  public static void main(String[] args) throws Exception {
-    String body = """
-        {
-          "model": "ruby",
-          "videoUri": "https://example.com/clip.mp4"
-        }
-        """;
+  private static final HttpClient CLIENT = HttpClient.newHttpClient();
 
-    HttpRequest request = HttpRequest.newBuilder(URI.create("https://api.dev.runwayml.com/v1/video_to_hdr"))
+  static String call(String method, String url, String body) throws Exception {
+    HttpRequest request = HttpRequest.newBuilder(URI.create(url))
         .header("Authorization", "Bearer " + System.getenv("RUNWAYML_API_SECRET"))
         .header("X-Runway-Version", "2024-11-06")
         .header("Content-Type", "application/json")
-        .method("POST", HttpRequest.BodyPublishers.ofString(body))
+        .method(method, HttpRequest.BodyPublishers.ofString(body))
         .build();
-
     HttpResponse<String> response =
-        HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString());
+        CLIENT.send(request, HttpResponse.BodyHandlers.ofString());
     if (response.statusCode() >= 400) {
       throw new RuntimeException(response.statusCode() + ": " + response.body());
     }
-    System.out.println(response.body());
+    return response.body();
+  }
+
+  // Use your JSON library here. The pattern keeps this sample free of dependencies.
+  static String field(String json, String name) {
+    Matcher matcher = Pattern.compile("\"" + name + "\"\\s*:\\s*\"([^\"]+)\"").matcher(json);
+    return matcher.find() ? matcher.group(1) : "";
+  }
+
+  public static void main(String[] args) throws Exception {
+    String created = call("POST", "https://api.dev.runwayml.com/v1/video_to_hdr", """
+        {
+          "model": "ruby",
+          "videoUri": "https://example.com/bunny.mp4",
+          "outputFormat": "hdr10"
+        }
+        """);
+    String id = field(created, "id");
+
+    while (true) {
+      String result = call("GET", "https://api.dev.runwayml.com/v1/tasks/" + id, "");
+      switch (field(result, "status")) {
+        case "SUCCEEDED" -> {
+          System.out.println(result);
+          return;
+        }
+        case "FAILED", "CANCELLED" -> throw new RuntimeException(result);
+        default -> Thread.sleep(5000);
+      }
+    }
   }
 }
 ```
@@ -1371,56 +2440,92 @@ public class Main {
 ```php
 <?php
 
-$request = curl_init("https://api.dev.runwayml.com/v1/video_to_hdr");
-curl_setopt_array($request, [
-    CURLOPT_CUSTOMREQUEST => "POST",
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER => [
-        "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
-        "X-Runway-Version: 2024-11-06",
-        "Content-Type: application/json",
-    ],
-    CURLOPT_POSTFIELDS => <<<'JSON'
-        {
-          "model": "ruby",
-          "videoUri": "https://example.com/clip.mp4"
-        }
-        JSON,
-]);
-
-$response = curl_exec($request);
-if ($response === false) {
-    throw new RuntimeException(curl_error($request));
+function call(string $method, string $url, string $body = ""): array
+{
+    $request = curl_init($url);
+    curl_setopt_array($request, [
+        CURLOPT_CUSTOMREQUEST => $method,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER => [
+            "Authorization: Bearer " . getenv("RUNWAYML_API_SECRET"),
+            "X-Runway-Version: 2024-11-06",
+            "Content-Type: application/json",
+        ],
+    ]);
+    if ($body !== "") {
+        curl_setopt($request, CURLOPT_POSTFIELDS, $body);
+    }
+    $response = curl_exec($request);
+    if ($response === false) {
+        throw new RuntimeException(curl_error($request));
+    }
+    $status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
+    if ($status >= 400) {
+        throw new RuntimeException("$status: $response");
+    }
+    return json_decode($response, true, flags: JSON_THROW_ON_ERROR);
 }
-$status = curl_getinfo($request, CURLINFO_RESPONSE_CODE);
-if ($status >= 400) {
-    throw new RuntimeException("$status: $response");
-}
 
-echo $response;
+$id = call("POST", "https://api.dev.runwayml.com/v1/video_to_hdr", <<<'JSON'
+    {
+      "model": "ruby",
+      "videoUri": "https://example.com/bunny.mp4",
+      "outputFormat": "hdr10"
+    }
+    JSON)["id"];
+
+while (true) {
+    $result = call("GET", "https://api.dev.runwayml.com/v1/tasks/$id");
+    if ($result["status"] === "SUCCEEDED") {
+        print_r($result);
+        break;
+    }
+    if (in_array($result["status"], ["FAILED", "CANCELLED"], true)) {
+        throw new RuntimeException(json_encode($result));
+    }
+    sleep(5);
+}
 ```
 
 #### Ruby (HTTP, no official SDK)
 
 ```ruby
+require "json"
 require "net/http"
 
-uri = URI("https://api.dev.runwayml.com/v1/video_to_hdr")
-request = Net::HTTP::Post.new(uri)
-request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
-request["X-Runway-Version"] = "2024-11-06"
-request["Content-Type"] = "application/json"
-request.body = <<~JSON
+def call(type, url, body = nil)
+  uri = URI(url)
+  request = type.new(uri)
+  request["Authorization"] = "Bearer #{ENV.fetch("RUNWAYML_API_SECRET")}"
+  request["X-Runway-Version"] = "2024-11-06"
+  request["Content-Type"] = "application/json"
+  request.body = body
+  response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
+    http.request(request)
+  end
+  raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
+
+  JSON.parse(response.body)
+end
+
+created = call(Net::HTTP::Post, "https://api.dev.runwayml.com/v1/video_to_hdr", <<~'JSON')
   {
     "model": "ruby",
-    "videoUri": "https://example.com/clip.mp4"
+    "videoUri": "https://example.com/bunny.mp4",
+    "outputFormat": "hdr10"
   }
 JSON
+id = created["id"]
 
-response = Net::HTTP.start(uri.host, uri.port, use_ssl: uri.scheme == "https") do |http|
-  http.request(request)
+loop do
+  result = call(Net::HTTP::Get, "https://api.dev.runwayml.com/v1/tasks/#{id}")
+  case result["status"]
+  when "SUCCEEDED"
+    puts JSON.pretty_generate(result)
+    break
+  when "FAILED", "CANCELLED"
+    raise result.to_json
+  end
+  sleep 5
 end
-raise "#{response.code}: #{response.body}" unless response.is_a?(Net::HTTPSuccess)
-
-puts response.body
 ```

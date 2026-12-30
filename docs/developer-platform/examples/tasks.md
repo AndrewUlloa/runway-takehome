@@ -23,9 +23,7 @@ from runwayml import RunwayML
 
 client = RunwayML()
 
-result = client.tasks.retrieve(
-    "YOUR_ID",
-)
+result = client.tasks.retrieve("YOUR_ID")
 
 print(result)
 ```
@@ -45,9 +43,44 @@ console.log(result);
 #### cURL (HTTP)
 
 ```bash
-curl --fail-with-body -X GET "https://api.dev.runwayml.com/v1/tasks/YOUR_ID" \
+curl --fail-with-body "https://api.dev.runwayml.com/v1/tasks/YOUR_ID" \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/tasks/YOUR_ID", { headers });
+if (!response.ok) throw new Error(await response.text());
+
+console.log(await response.json());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.get(
+    "https://api.dev.runwayml.com/v1/tasks/YOUR_ID",
+    headers=headers,
+)
+response.raise_for_status()
+
+print(response.json())
 ```
 
 #### Go (HTTP, no official SDK)
@@ -177,9 +210,7 @@ from runwayml import RunwayML
 
 client = RunwayML()
 
-client.tasks.delete(
-    "YOUR_ID",
-)
+client.tasks.delete("YOUR_ID")
 ```
 
 #### TypeScript and JavaScript (official SDK)
@@ -198,6 +229,37 @@ await client.tasks.delete("YOUR_ID");
 curl --fail-with-body -X DELETE "https://api.dev.runwayml.com/v1/tasks/YOUR_ID" \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/tasks/YOUR_ID", { method: "DELETE", headers });
+if (!response.ok) throw new Error(await response.text());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.delete(
+    "https://api.dev.runwayml.com/v1/tasks/YOUR_ID",
+    headers=headers,
+)
+response.raise_for_status()
 ```
 
 #### Go (HTTP, no official SDK)
@@ -370,9 +432,48 @@ console.log(result);
 #### cURL (HTTP)
 
 ```bash
-curl --fail-with-body -X GET "https://api.dev.runwayml.com/v1/model_catalog?endpoint=%2Fv1%2Ftext_to_video&includePrice=true" \
+curl --fail-with-body "https://api.dev.runwayml.com/v1/model_catalog?endpoint=%2Fv1%2Ftext_to_video&includePrice=true" \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
+```
+
+#### JavaScript with fetch (HTTP)
+
+```mjs
+const headers = {
+  Authorization: `Bearer ${process.env.RUNWAYML_API_SECRET}`,
+  "X-Runway-Version": "2024-11-06",
+};
+
+const response = await fetch("https://api.dev.runwayml.com/v1/model_catalog?endpoint=%2Fv1%2Ftext_to_video&includePrice=true", { headers });
+if (!response.ok) throw new Error(await response.text());
+
+console.log(await response.json());
+```
+
+#### Python with httpx (HTTP)
+
+```py
+import os
+
+import httpx
+
+headers = {
+    "Authorization": f"Bearer {os.environ['RUNWAYML_API_SECRET']}",
+    "X-Runway-Version": "2024-11-06",
+}
+
+response = httpx.get(
+    "https://api.dev.runwayml.com/v1/model_catalog",
+    headers=headers,
+    params={
+        "endpoint": "/v1/text_to_video",
+        "includePrice": "true",
+    },
+)
+response.raise_for_status()
+
+print(response.json())
 ```
 
 #### Go (HTTP, no official SDK)
