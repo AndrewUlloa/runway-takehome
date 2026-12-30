@@ -1,12 +1,12 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 01:06 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 01:12 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
 ## How to read this
 
-- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `1af6023`: 139 pages in English. "Test the live demo site" has checked all of them, and they open, have no dead links and fit five widths. One problem comes first: if a docs page is open while a new version is published, Ask AI can stop working in that browser, so the fix goes out with the next publish. Wrong addresses still show a plain page, and the French console Home is half in English. Buttons and forms were tried mostly in English, and in Chromium only. The table is in `review/live-site.md` in the project files.
+- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `0d50d9f`: 235 pages in English. "Test the live demo site" has checked the first 139, and they open, have no dead links and fit five widths. The fix that keeps Ask AI working through a publish is live and confirmed, and so is our own page for wrong addresses. Buttons and forms were tried mostly in English, and in Chromium only. The table is in `review/live-site.md` in the project files.
 - **Visual**, **Flow** and **Access.** are the three design reviews. A design is final when all three pass the same version. "Open" means a review is unfinished or waiting on a small fix. "Fail" means a finding has to be fixed first.
 - **Not drawn** means no screen has been submitted for review.
 
@@ -21,10 +21,10 @@ Rules for going live:
 
 | Group | Builder | Blocked by | Next |
 | --- | --- | --- | --- |
-| 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Home, usage, Requests, projects and low balance are live. Log in, reset password, support and key detail are in the next publish (PR 39). Translations have to be finished and checked, starting with French Home, which PR 40 corrects. Keyboard, screen reader and zoom checks need the built pages |
-| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility hasn't reviewed the new export | 118 pages are live, including the API reference. 91 model pages and the models list (PR 38) are in the next publish. The last docs pages (PR 42) are built too. Translations are left |
+| 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Every page is live, including log in, reset password, support and key detail. Fixes from the accessibility check (PR 45) and the mixed languages are on their way. Keyboard, screen reader and zoom checks need the built pages |
+| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility hasn't reviewed the new export | 210 pages are live, including the API reference and 91 model pages. The last 38 docs pages (PR 42) and the first 42 pages in four more languages (PR 44) are in the next publish |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
-| 4. Playground, other pages | Build the working playground | Visual and accessibility reviews of the corrected drawings. In flow, gifts, compare and shared links fail (P18 to P20) | Six pages are built (PR 29). Compare them with the corrected drawings, build Past runs, then publish |
+| 4. Playground, other pages | Build the working playground | Nothing for publishing. The missing gift, compare and shared link screens (P18 to P20) were drawn at 01:08 UTC and are in review | All seven pages are built (PR 29, `67dccc5`), with Past runs. They go live in the publish after the next one. Sending gifts and sharing comparisons are added once their screens pass |
 | 5. Console, later pages | Build remaining console pages | Design, for the rest. Project settings, environments and Model Routers pass all three reviews. Webhooks, API status, retired models, policy and Members wait only for visual. Nine flows have no screens yet, and Design API key console owns all of them | Project settings is built (PR 40). Model Routers is next, then Enterprise, then the pages that wait for visual |
 | 6. Enterprise | Build remaining console pages | Four of the five flows pass all three reviews. The setup checklist waits only for a last visual check | Built after Model Routers |
 
@@ -49,12 +49,12 @@ All but the component reference also exist in Japanese, Korean, French and Brazi
 | --- | --- | --- | --- | --- | --- |
 | Home | ACC-Home | Pass | Pass, reviewed with BIL-4 | Pass | Live |
 | Usage | USE-1 | Pass | Pass | Pass | Live |
-| Log in and reset password | ACC-2 | Pass | Pass | Pass | Next publish, PR 39 |
-| Contact support | ACC-9 | Pass | Pass | Pass | Next publish, PR 39 |
+| Log in and reset password | ACC-2 | Pass | Pass | Pass | Live |
+| Contact support | ACC-9 | Pass | Pass | Pass | Live |
 | Create and switch projects | PRJ-1 | Pass | Pass | Pass | Live |
 | Requests and request detail | USE-3, POL-1 | Pass | Pass | Pass | Live |
 | Low and empty balance | BIL-4 | Pass | Pass | Pass | Live |
-| Key detail | KEY-4 | Pass | Pass | Pass | Next publish, PR 39 |
+| Key detail | KEY-4 | Pass | Pass | Pass | Live |
 
 ## 2. Docs
 
@@ -83,9 +83,9 @@ These 22 pages from PR 31 are live too, and pass flow:
 - `/policies/`: `usage-rules`, `data-and-retention`, `warnings-and-appeals`
 - `/api-details/moderation`
 
-The models group is built in PR 38 (`159a824`): `/guides/models` and 91 pages at `/models/{id}`, one for each model with a published price (36 video, 30 image, 15 audio, 4 3D, 5 upscale and HDR, 1 real-time). 
+The models group is live: `/guides/models` and 91 pages at `/models/{id}`, one for each model with a published price (36 video, 30 image, 15 audio, 4 3D, 5 upscale and HDR, 1 real-time). 
 
-The last docs pages are built in PR 42 (`b0107d4`): Recipes with the reference media guidelines, Model Routers and Workflows (15 pages), Characters (18), Sample apps, Authentication, `/guides/model-availability`, and pages for the retired Gen-4 Aleph and Gen-3 Alpha Turbo. With them, every docs page in the plan is built in English. One drawn state isn't: the model list with a locked model (DOC-3)
+The last 38 docs pages are in the next publish, from PR 42 (`b0107d4`): Recipes with the reference media guidelines, Model Routers and Workflows (15 pages), Characters (18), Sample apps, Authentication, `/guides/model-availability`, and pages for the retired Gen-4 Aleph and Gen-3 Alpha Turbo. With them, every docs page in the plan is built in English. One drawn state isn't: the model list with a locked model (DOC-3)
 
 All the pages, from product's page map:
 
@@ -98,12 +98,12 @@ All the pages, from product's page map:
 | Run in production | Go-live checklist, SDKs, HTTP errors, Task failures, Troubleshooting, Content moderation, Usage tiers, API versions, Task lifecycle, Webhooks, Handling limits and empty balance |
 | Manage | Projects and roles, Request tags, Workspace reporting, Pricing, Autobilling, AWS Marketplace, Projects and environments, API keys, Usage and performance, Enterprise |
 | Policies | Attribution, Usage rules by model, Data and retention, Warnings and appeals |
-| Models | One page for each of 91 models, built in PR 38, not live yet |
+| Models | One page for each of 91 models, live |
 | API reference | `/api` and one page for each of 74 endpoints, live |
 
 Docs analytics (DOC-8) is an internal page. It passes flow. Visual and accessibility haven't reviewed it. It is live, and a fix to its sample figures is in the next publish: `/docs-analytics`, `/docs-analytics/links` and `/docs-analytics/searches`. It is left out of the menu, `llms.txt` and the page list on purpose.
 
-All five languages: only the Quickstart is translated. Every other docs page still needs Japanese, Korean, French and Brazilian Portuguese. Make docs ready for AI search translates the new pages.
+All five languages: the Quickstart is live in all five, and 42 more docs pages are in the next publish (PR 44). The rest still need Japanese, Korean, French and Brazilian Portuguese. Make docs ready for AI search translates the new pages.
 
 ## 3. Releases, changelog and search
 
@@ -128,7 +128,7 @@ All five languages: only the Quickstart is translated. Every other docs page sti
 | Public creation, with report | `/share/{id}` | PLY-7, PLY-9 | Fail | Pass | Not reviewed | No |
 | Gift | `/gift/{code}` | PLY-8 | Fail | Fail (P18: refund after gifting and other states missing) | Not reviewed | No |
 
-All of these but Past runs are built in all five languages in PR 29, a draft. The corrected drawings landed at 00:43 UTC (`6768b99`). The build has to match them, and their designs have to pass. A Vercel preview has to check the Markdown response at `/share/k7p2m` before they are published. Past runs is drawn, and is built next.
+All of these are built in PR 29 (`67dccc5`). About 190 texts show in English until they are translated. A Vercel preview has to check the Markdown response at `/share/k7p2m` before they are published.
 
 Three differences from the drawings to settle: the demo's gift comes from Sam Rivera, because everyone is signed in as Maya Chen. Results are labeled stills with no video player, because the demo has no sample videos. "Log in and claim" can now open the log in page, built in PR 36.
 
@@ -144,7 +144,7 @@ The flow review has read 24 of these flows as designs: 20 pass and 4 fail. The r
 | Limits | LIM-1, LIM-2, LIM-3 | R2 | LIM-1 and LIM-2 pass flow. LIM-3 fails: the form can't take a request for a higher buying limit (T67) |
 | Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | BIL-5 passes flow. BIL-2 fails: no monthly cap, way to stop, or total with tax (T65). BIL-3 fails: fixing the card and paying again isn't drawn (T66) |
 | Key expiry, rotation and caps | KEY-2, KEY-3, KEY-5, KEY-7 | R2 | Drawn |
-| Project settings and environments, `/console/settings` | PRJ-2, PRJ-3 | R2 | Passes all three. Built, PR 40 |
+| Project settings and environments, `/console/settings` | PRJ-2, PRJ-3 | R2 | Passes all three. In the next publish, PR 40 |
 | Model Routers | PRJ-4 | R2 | Passes all three |
 | Webhooks | INT-1 | R2 | Passes flow and accessibility, visual open |
 | Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | POL-2 and POL-3 pass flow and accessibility, visual open. ACC-4 not drawn |

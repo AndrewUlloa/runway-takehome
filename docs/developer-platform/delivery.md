@@ -32,10 +32,10 @@ On December 30, 2026 Andrew asked for every page to go up and for all the work t
 
 | Done means | State on December 30, 2026 |
 | --- | --- |
-| Every page and flow in the plan is live at the demo link, with no dead links | 139 pages are live at `1af6023`, with no dead links. About 95 more are in the next publish. The last docs pages are built too (PR 42). Left to build: Past runs in the playground, and the later console and Enterprise pages |
+| Every page and flow in the plan is live at the demo link, with no dead links | 235 pages are live at `0d50d9f`. The next publish adds the last 38 docs pages and Project settings, and the one after it adds the rest of the playground. Left to build: the later console and Enterprise pages |
 | Every page matches Paper and passes the visual, flow and accessibility reviews | 18 console flows pass all three in design: all 11 in the first release, PRJ-2 to PRJ-4 and ENT-2 to ENT-5. In flow review, 46 of the 54 drawn flows pass, 8 fail, and 9 more aren't drawn yet |
 | Every Runway snippet is correct in every language tab | 1,254 samples match Runway's documentation or pass against a stand-in. None has run against the real API, which needs a key. Fixes to the Quickstart's Go sample and install steps are being published |
-| All five languages work on phone, tablet and desktop | The first-call path and Ask AI are complete. Console Home, Usage and Requests open in all five, but French Home is half in English. The docs, API reference and releases are in English only |
+| All five languages work on phone, tablet and desktop | The first-call path and Ask AI are complete. 42 docs pages are translated and in the next publish. The console is next, then the playground, the API reference and the releases |
 | The live site itself has been tested, not only local copies | Three passes are done, up to `d46ebf9`. Safari, iPhone, Android, screen readers and the other languages' forms aren't tested |
 | Paper and the blog post match what shipped | The blog post stays a living draft until the end. The docs file in Paper isn't responding |
 | Every request in the checklist is checked off | See the counts at the top of the checklist |
