@@ -29,7 +29,9 @@ const update = () => {
   }
 
   if (!(bar && label)) return;
-  const stuck = fromTop(bar) <= 0;
+  // The bar sticks lower while the page's title is above it.
+  const stuck =
+    fromTop(bar) <= Number.parseFloat(getComputedStyle(bar).top) + 0.5;
   bar.toggleAttribute("data-stuck", stuck);
   label.textContent =
     stuck && passed.length > 0
