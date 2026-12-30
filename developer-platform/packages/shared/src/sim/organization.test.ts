@@ -270,7 +270,11 @@ test("closing stops every key, and reopening leaves them off", () => {
     ),
   ).toBe(true);
   const { closed } = organizationOf(shut);
-  expect(closed).toEqual({ at: now, by: "Maya Chen" });
+  expect(closed).toEqual({
+    at: now,
+    by: "Maya Chen",
+    autobilled: false,
+  });
   expect(closed && reopenUntil(closed)).toBe(now + 30 * DAY_MS);
   const log = auditLog(shut, now);
   expect(log.filter(({ what }) => what === "closed")).toHaveLength(1);

@@ -305,7 +305,8 @@ export function OrganizationDialog({
               }}
               options={others.map((person) => ({
                 value: person.email,
-                label: `${person.name}, ${roleName(person.role, text)}`,
+                label: person.name,
+                detail: roleName(person.role, text),
               }))}
               placeholder={t("Choose a person")}
               value={to}

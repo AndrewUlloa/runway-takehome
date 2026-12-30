@@ -37,7 +37,7 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/changelog` | Every API change by date, with a feed at `/changelog/rss.xml` |
 | `/sign-up` | A sample account, email code and project |
 | `/console/keys` | Create, copy, check and disable sample keys |
-| `/console/billing` | Add simulated credits, with one sample card that is declined |
+| `/console/billing` | Add simulated credits, set up autobilling, and see receipts. One sample card is declined. Add `?example=failed` to see a failed payment, and pick other examples there |
 | `/console/overview` | The people and projects of an organization. Needs a second person |
 | `/console/members` | Invite people, change roles and projects, remove someone or leave. Add `?example=ended` for an invitation nobody answered, or `?example=error` |
 | `/console/approvals` | Ask for credits or a role, and answer as someone who can. **Use this demo as** in the account menu switches between them |
@@ -51,7 +51,9 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/playground/shared` | Manage the links you shared. Add `?demo=error` to see it fail |
 | `/playground/import` | Copy sample files from the Runway app |
 | `/share/k7p2m` | A sample shared result. Links you make open only in your browser |
+| `/share/r4d8w` | A sample shared comparison of two models |
 | `/gift/k3f9a` | A sample gift of 500 credits |
+| `/playground/gifts` | Gifts you've sent. Choose Gift credits to make one from bought credits |
 | `/components` | Shared components, for review |
 | `/api` and `/api/image-to-video` | The API reference: a front page and one page for each of the 74 operations, in English |
 | `/docs-analytics` | Which pages work, the links in and out of each page, and searches. For the docs team, so the menu and page lists leave it out. Visits, copies, votes and searches are made up, and nothing tracks a reader. The pages and links are real. Anyone with the address can open it, so a real site would need a sign-in |

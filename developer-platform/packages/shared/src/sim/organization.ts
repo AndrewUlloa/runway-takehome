@@ -194,7 +194,12 @@ export interface Organization {
   started: { at: number; keys: string[] } | null;
   transfer: Transfer | null;
   /** Set while it is closed. Its keys stopped becomes, and stay off. */
-  closed: { at: number; by: string } | null;
+  closed: {
+    at: number;
+    by: string;
+    /** Autobilling was on. It stays off afterwards. */
+    autobilled: boolean;
+  } | null;
   /** Keys that stopped because the organization closed. */
   closedKeys: string[];
   /** What people asked for. */
@@ -460,7 +465,7 @@ export const REOPEN_DAYS = 30;
 export const reopenUntil = ({ at }: { at: number }) =>
   at + REOPEN_DAYS * DAY_MS;
 
-/** Turns off every key. People, projects and credits stay on record. */
+/** Turns off every key and autobilling. People, projects and credits stay on record. */
 export function close(state: DemoState, now = Date.now()): DemoState {
   const { closedKeys } = organizationOf(state);
   // The ones that expired stay expired.
@@ -475,12 +480,17 @@ export function close(state: DemoState, now = Date.now()): DemoState {
   return changeOrganization(
     {
       ...state,
+      billing: { ...state.billing, autobilling: null },
       keys: state.keys.map((key) =>
         active.has(key.id) ? { ...key, disabledAt: now } : key,
       ),
     },
     {
-      closed: { at: now, by: viewerOf(state).name },
+      closed: {
+        at: now,
+        by: viewerOf(state).name,
+        autobilled: state.billing.autobilling !== null,
+      },
       closedKeys: [...closedKeys, ...active],
       transfer: null,
     },

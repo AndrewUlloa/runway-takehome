@@ -1,32 +1,31 @@
-"use client";
-
-import { keepHyphens } from "@repo/shared/content/format";
 import { ROUTES } from "@repo/shared/content/links";
-import { localized, type Text, useText } from "@repo/shared/content/text";
-import { OptionSelect } from "@repo/shared/OptionSelect";
-import { CARDS, withTax } from "@repo/shared/sim/purchase";
+import { type Text, useText } from "@repo/shared/content/text";
 import {
-  balance,
-  type DemoState,
-  MINIMUM_PURCHASE_CREDITS,
-  needsTerms,
-  purchaseLimit,
-  SAMPLE_EMAIL,
-} from "@repo/shared/sim/store";
-import { updateDemo } from "@repo/shared/sim/use-demo";
+  cardOf,
+  MINIMUM_DOLLARS as MINIMUM,
+  pay as payFor,
+  taxOn,
+} from "@repo/shared/sim/billing";
+import { balance, type DemoState, needsTerms } from "@repo/shared/sim/store";
+import { type CardId, purchaseLimit } from "@repo/shared/sim/tiers";
 import { Alert } from "@repo/shared/ui/alert";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Choices } from "@repo/shared/ui/choices";
 import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
-import { Field, Input } from "@repo/shared/ui/field";
-import { useEffect, useRef, useState } from "react";
-import { useOnline } from "../playground/hooks";
-import { termsStep } from "../terms";
-import { Offline } from "./Offline";
-import { takeFlag, useAccount } from "./use-account";
-
-const MINIMUM = MINIMUM_PURCHASE_CREDITS / 100;
-const PAYMENT_MS = 1400;
+import { Input } from "@repo/shared/ui/field";
+import { useRef, useState } from "react";
+import { useOnline } from "../../playground/hooks";
+import { termsStep } from "../../terms";
+import { Offline } from "../Offline";
+import { PayWith } from "./PayWith";
+import { Totals } from "./Totals";
+import {
+  declines,
+  PAYMENT_MS,
+  RECEIPTS_TO,
+  totals,
+  type Update,
+} from "./words";
 
 const AMOUNTS = ["10", "25", "50", "100", "other"] as const;
 type Amount = (typeof AMOUNTS)[number];
@@ -43,34 +42,25 @@ function amountError(amount: number, text: string, t: Text["t"]) {
   return Number.isInteger(amount) ? "" : t("Enter whole dollars, such as 15.");
 }
 
-function Rows({ rows }: { rows: [string, string][] }) {
-  return (
-    <dl className="amounts">
-      {rows.map(([label, value]) => (
-        <div key={label}>
-          <dt>{label}</dt>
-          <dd>{value}</dd>
-        </div>
-      ))}
-    </dl>
-  );
-}
-
-export const Billing = localized(function Billing() {
-  const state = useAccount();
-  return state && <BillingPage state={state} />;
-});
-
-function BillingPage({ state }: { state: DemoState }) {
+/** The dialog that adds credits. The payment carries on when it is closed, and
+ * `onLate` then says how it ended. */
+export function useAddCredits({
+  state,
+  update,
+  onLate,
+}: {
+  state: DemoState;
+  update: Update;
+  onLate: (credits: number) => void;
+}) {
   const text = useText();
   const { t, to, credits, dollars, monthDay, number } = text;
   const [step, setStep] = useState<"terms" | "form" | "paid" | null>(null);
   const [agreed, setAgreed] = useState(false);
   const [choice, setChoice] = useState<Amount>("10");
   const [other, setOther] = useState("");
-  const [card, setCard] = useState(CARDS[0].value);
-  /** Said on the page when a payment ends after the dialog was closed. */
-  const [news, setNews] = useState("");
+  const [chosen, setCard] = useState<CardId | null>(null);
+  const card = chosen ?? cardOf(state) ?? "4242";
   const hidden = useRef(false);
   const declined = useRef<HTMLDivElement>(null);
   const online = useOnline();
@@ -78,16 +68,10 @@ function BillingPage({ state }: { state: DemoState }) {
 
   const open = () => {
     hidden.current = false;
-    setNews("");
     setAgreed(false);
     if (!paying) setStatus("idle");
     setStep(needsTerms(state) ? "terms" : "form");
   };
-
-  // biome-ignore lint/correctness/useExhaustiveDependencies: only on arrival
-  useEffect(() => {
-    if (takeFlag("add")) open();
-  }, []);
 
   const paid = balance(state).paid;
   const limit = purchaseLimit(state);
@@ -96,33 +80,23 @@ function BillingPage({ state }: { state: DemoState }) {
     ? t("Enter whole dollars, such as 15.")
     : amountError(amount, choice === "other" ? other : choice, t);
   const overLimit = !error && amount > limit.left;
-  const { tax, total: withTaxes } = withTax(amount);
-  const total = dollars(withTaxes);
+  const total = dollars(amount + taxOn(amount));
   const paying = status === "paying";
   const blocked = error !== "" || overLimit;
 
   const pay = () => {
     setStatus("paying");
     setTimeout(() => {
-      if (card !== CARDS[0].value) {
+      if (declines(state, card)) {
         setStatus("declined");
         setStep("form");
         requestAnimationFrame(() => declined.current?.focus());
         return;
       }
-      updateDemo((current) => ({
-        ...current,
-        purchasedCredits: current.purchasedCredits + amount * 100,
-        lastPurchaseAt: Date.now(),
-      }));
+      update((current) => payFor(current, amount, { card, now: Date.now() }));
       setStatus("idle");
-      if (hidden.current) {
-        setNews(
-          t("Payment complete. You now have {credits}.", {
-            credits: credits(paid + amount * 100),
-          }),
-        );
-      } else setStep("paid");
+      if (hidden.current) onLate(paid + amount * 100);
+      else setStep("paid");
     }, PAYMENT_MS);
   };
 
@@ -270,43 +244,23 @@ function BillingPage({ state }: { state: DemoState }) {
               value={other}
             />
           )}
-          <Field
-            hint={t("Sample cards. Nothing is charged.")}
-            id="card"
-            label={t("Pay with")}
-          >
-            <OptionSelect
-              aria-describedby="card-hint"
-              disabled={paying}
-              id="card"
-              onChange={(next) => {
-                setCard(next);
-                setStatus("idle");
-              }}
-              options={CARDS.map(({ value, label }) => ({
-                value,
-                label: t(label),
-              }))}
-              value={card}
-              variant="field"
-            />
-          </Field>
-          {!error && (
-            <Rows
-              rows={[
-                [credits(amount * 100), dollars(amount)],
-                [t("Sales tax (8.875%)"), dollars(tax)],
-                [t("Total today"), total],
-              ]}
-            />
-          )}
+          <PayWith
+            disabled={paying}
+            onChange={(next) => {
+              setCard(next);
+              setStatus("idle");
+            }}
+            state={state}
+            value={card}
+          />
+          {!error && <Totals rows={totals(amount, t("Total today"), text)} />}
         </>
       ),
     }),
     paid: () => ({
       title: t("You have {credits}", { credits: credits(paid) }),
       description: t("In the real product, a receipt goes to {email}.", {
-        email: SAMPLE_EMAIL,
+        email: RECEIPTS_TO,
       }),
       size: "small",
       actions: state.keys.length ? (
@@ -328,52 +282,16 @@ function BillingPage({ state }: { state: DemoState }) {
         </ButtonLink>
       ),
       children: (
-        <Rows rows={USES.map(({ label, cost }) => [t(label), credits(cost)])} />
+        <Totals
+          rows={USES.map(({ label, cost }) => [t(label), credits(cost)])}
+        />
       ),
     }),
   };
 
-  return (
-    <>
-      <div className="console-head">
-        <div>
-          <h1>{t("Billing")}</h1>
-          <p>{t("Credits pay for everything you generate with the API.")}</p>
-        </div>
-      </div>
-      <div role="status">
-        {news && (
-          <Alert title={news} tone="success">
-            {t("The payment finished after you closed it.")}
-          </Alert>
-        )}
-      </div>
-      <section aria-labelledby="balance" className="empty">
-        <h2 id="balance">
-          {paid
-            ? t("You have {credits}", { credits: credits(paid) })
-            : t("You have no credits yet")}
-        </h2>
-        <p>
-          {keepHyphens(
-            paid
-              ? t(
-                  "That's worth {amount}. A 5-second video with Gen-4.5 uses 60 credits.",
-                  { amount: dollars(paid / 100) },
-                )
-              : t(
-                  "The smallest amount is $10, which buys 1,000 credits. A 5-second video with Gen-4.5 uses 60.",
-                ),
-          )}
-        </p>
-        <Button size="lg" id="add-credits" onClick={open} variant="primary">
-          {t("Add credits")}
-        </Button>
-      </section>
-      <p className="text-text-secondary">
-        {t("Some organizations pay by contract.")}{" "}
-        <a href={to(ROUTES.contract)}>{t("See an example")}</a>
-      </p>
+  return {
+    open,
+    dialog: (
       <Dialog
         {...steps[step ?? "form"]()}
         onClose={close}
@@ -381,6 +299,6 @@ function BillingPage({ state }: { state: DemoState }) {
         returnTo={() => document.getElementById("add-credits")}
         status={paying ? t("Taking your payment") : ""}
       />
-    </>
-  );
+    ),
+  };
 }

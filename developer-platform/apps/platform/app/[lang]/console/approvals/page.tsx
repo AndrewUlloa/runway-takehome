@@ -12,7 +12,9 @@ export default async function ApprovalsPage({
   return (
     <>
       <Head page={platformPage(ROUTES.approvals, lang)} />
-      <Approvals words={wordsFor(lang, "shared", "console", "team")} />
+      <Approvals
+        words={wordsFor(lang, "shared", "console", "billing", "team")}
+      />
     </>
   );
 }

@@ -1661,6 +1661,148 @@ button.project > svg {
   }
 }
 
+/* Billing */
+
+.billing-balance {
+  display: grid;
+  gap: var(--space-24);
+}
+
+/* The bar ends level with the rows beside it. */
+@media (width >= 1024px) {
+  .billing-balance {
+    align-self: stretch;
+    align-content: space-between;
+  }
+}
+
+.billing-settings > li {
+  padding-block: var(--space-16);
+}
+
+/* Each button stays at the end of its row on phones. */
+.billing-settings.console-rows > li {
+  flex-wrap: nowrap;
+}
+
+.billing-settings.console-rows > li > [data-slot="button"] {
+  flex: none;
+}
+
+.report-head:has(> h2) {
+  align-items: center;
+}
+
+.report-head > h2 {
+  margin: 0;
+  font-size: var(--text-title);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-title--line-height);
+}
+
+.figures[data-kind="payments"] td:first-child {
+  width: 120px;
+  white-space: nowrap;
+}
+
+.figures[data-kind="payments"] th[scope="row"] {
+  font-weight: var(--font-weight-medium);
+}
+
+.figures[data-kind="payments"] :is(td:nth-child(3), td:nth-child(4)) {
+  width: 112px;
+  white-space: nowrap;
+}
+
+.figures[data-kind="payments"] td:last-child {
+  width: 64px;
+  text-align: end;
+}
+
+.receipt-link {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+}
+
+.receipt-link::after {
+  content: "";
+  position: absolute;
+  inset: -12px 0 -12px -12px;
+}
+
+.payment-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.payment-list > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-4) var(--space-8);
+  padding-block: var(--space-12);
+  border-block-end: 1px solid var(--color-border-default);
+}
+
+.payment-list > li > :nth-child(even) {
+  justify-self: end;
+}
+
+.payment-date {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+}
+
+.form-pair {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.form-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  padding-block-start: var(--space-16);
+  border-block-start: 1px solid var(--color-border-default);
+}
+
+.written {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.written > p:first-child {
+  color: var(--color-text-secondary);
+}
+
+@media (width >= 640px) {
+  .form-pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (width < 640px) {
+  .form-end {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
 .status-content {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1770,6 +1912,40 @@ button.project > svg {
   .retiring:not([data-single]) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 440px);
     gap: var(--space-64);
+  }
+}
+
+.decision {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-8);
+}
+
+.decision h2 {
+  margin: 0;
+  outline: none;
+  font-size: var(--text-heading-5);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-heading-5--line-height);
+  letter-spacing: var(--tracking-heading);
+}
+
+.decision p {
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+.decision-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-block-start: var(--space-8);
+}
+
+@media (width < 768px) {
+  .decision-actions {
+    flex-direction: column;
+    justify-self: stretch;
   }
 }
 

@@ -1,5 +1,6 @@
 // What people in the example organization ask for, and the answers.
 
+import { cardOf, pay } from "./billing";
 import { DAY_MS } from "./keys";
 import {
   type Ability,
@@ -16,6 +17,7 @@ import {
   MINIMUM_PURCHASE_CREDITS,
   TERMS_VERSION,
 } from "./store";
+import type { CardId } from "./tiers";
 
 export type Wish =
   | { kind: "credits"; credits: number }
@@ -256,6 +258,7 @@ export function answer(
   approved: boolean,
   note = "",
   now = Date.now(),
+  card: CardId = cardOf(state) ?? "4242",
 ): DemoState {
   const found = asksOf(state, now).find((one) => one.id === id);
   if (!found || statusOf(state, found, now) !== "open") return state;
@@ -268,11 +271,7 @@ export function answer(
     return changeOrganization(after, {}, [{ what: "declined", name }], now);
   if (found.kind === "credits")
     return changeOrganization(
-      {
-        ...after,
-        purchasedCredits: after.purchasedCredits + found.credits,
-        lastPurchaseAt: now,
-      },
+      pay(after, found.credits / 100, { card, now }),
       {},
       [{ what: "credits-added", name, credits: found.credits }],
       now,

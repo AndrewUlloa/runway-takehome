@@ -10,6 +10,7 @@ import {
   type Wish,
 } from "@repo/shared/sim/approvals";
 import { paceOf } from "@repo/shared/sim/console/usage";
+import { readCredits } from "@repo/shared/sim/gifts";
 import { type Role, viewerOf } from "@repo/shared/sim/organization";
 import {
   balance,
@@ -75,8 +76,7 @@ export function AskDialog({
   );
   const same = sameWish(state, now);
 
-  // Every language groups digits in its own way.
-  const wanted = Number(amount.replace(/[\s.,]/g, "") || Number.NaN);
+  const wanted = readCredits(amount) ?? Number.NaN;
   const known = askError(wanted) === null;
   const { perDay } = paceOf(state, balance(state, now).paid, now);
   const days = Math.round(wanted / perDay);

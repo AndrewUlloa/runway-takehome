@@ -1,5 +1,4 @@
 import { useText } from "@repo/shared/content/text";
-import { OptionSelect } from "@repo/shared/OptionSelect";
 import {
   type Ask,
   answer,
@@ -7,6 +6,7 @@ import {
   changeAsk,
   statusOf,
 } from "@repo/shared/sim/approvals";
+import { cardOf, taxOn } from "@repo/shared/sim/billing";
 import {
   firstName,
   organizationOf,
@@ -14,21 +14,18 @@ import {
   viewerOf,
 } from "@repo/shared/sim/organization";
 import { projectsOf } from "@repo/shared/sim/projects";
-import { CARDS, withTax } from "@repo/shared/sim/purchase";
-import {
-  balance,
-  type DemoState,
-  needsTerms,
-  purchaseLimit,
-} from "@repo/shared/sim/store";
+import { balance, type DemoState, needsTerms } from "@repo/shared/sim/store";
+import { type CardId, purchaseLimit } from "@repo/shared/sim/tiers";
 import { updateDemo } from "@repo/shared/sim/use-demo";
 import { Alert } from "@repo/shared/ui/alert";
 import { Button } from "@repo/shared/ui/button";
 import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
-import { Field, Textarea } from "@repo/shared/ui/field";
+import { Textarea } from "@repo/shared/ui/field";
 import { useState } from "react";
 import { useOnline } from "../../playground/hooks";
 import { termsStep } from "../../terms";
+import { PayWith } from "../billing/PayWith";
+import { declines } from "../billing/words";
 import { Facts } from "../Facts";
 import { Failure, useSave } from "../settings/use-save";
 import { MAX_NOTE } from "./AskDialog";
@@ -60,7 +57,7 @@ export function AnswerDialog({
   const { busy, failed, failure, save, clear } = useSave();
   const [now] = useState(() => Date.now());
   const [note, setNote] = useState("");
-  const [card, setCard] = useState(CARDS[0].value);
+  const [card, setCard] = useState<CardId>(cardOf(state) ?? "4242");
   const [declined, setDeclined] = useState(false);
   const [agreed, setAgreed] = useState(false);
   /** Paying needs the terms first, as on Billing. */
@@ -79,7 +76,9 @@ export function AnswerDialog({
     updateDemo((current) => {
       const found = asksOf(current).find((one) => one.id === id);
       late = !found || statusOf(current, found) !== "open";
-      return late ? current : answer(current, id, approved, note);
+      return late
+        ? current
+        : answer(current, id, approved, note, Date.now(), card);
     });
     onDone({ id, what: late ? "late" : approved ? "approved" : "declined" });
   };
@@ -127,7 +126,8 @@ export function AnswerDialog({
 
   const pay = (amount: number): DialogStep => {
     const price = amount / 100;
-    const { tax, total } = withTax(price);
+    const tax = taxOn(price);
+    const total = price + tax;
     const { left, cap, tier, resetsAt } = purchaseLimit(state, now);
     const over = price > left;
     return {
@@ -144,7 +144,7 @@ export function AnswerDialog({
         () => {
           setDeclined(false);
           save(() => {
-            if (card === CARDS[0].value) finish(true);
+            if (!declines(state, card)) finish(true);
             else {
               setDeclined(true);
               requestAnimationFrame(() => failure.current?.focus());
@@ -194,27 +194,15 @@ export function AnswerDialog({
               [t("Credits after"), number(balance(state, now).paid + amount)],
             ]}
           />
-          <Field
-            hint={t("Sample cards. Nothing is charged.")}
-            id="answer-card"
-            label={t("Pay with")}
-          >
-            <OptionSelect
-              aria-describedby="answer-card-hint"
-              disabled={busy}
-              id="answer-card"
-              onChange={(next) => {
-                setCard(next);
-                setDeclined(false);
-              }}
-              options={CARDS.map(({ value, label }) => ({
-                value,
-                label: t(label),
-              }))}
-              value={card}
-              variant="field"
-            />
-          </Field>
+          <PayWith
+            disabled={busy}
+            onChange={(next) => {
+              setCard(next);
+              setDeclined(false);
+            }}
+            state={state}
+            value={card}
+          />
           {message(noteLabel)}
         </>
       ),

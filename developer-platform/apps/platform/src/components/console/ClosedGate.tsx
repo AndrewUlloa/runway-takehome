@@ -1,7 +1,9 @@
 "use client";
 
 import { ROUTES } from "@repo/shared/content/links";
-import { localized, useText } from "@repo/shared/content/text";
+import { localized, textFor, useText } from "@repo/shared/content/text";
+import { taxOn } from "@repo/shared/sim/billing";
+import { claimBy, creditsOnRecord } from "@repo/shared/sim/gifts";
 import {
   isTeam,
   may,
@@ -12,10 +14,12 @@ import {
   reopenUntil,
   viewerOf,
 } from "@repo/shared/sim/organization";
-import { creditsOnRecord, type DemoState } from "@repo/shared/sim/store";
+import type { DemoState } from "@repo/shared/sim/store";
+import { paymentsOf } from "@repo/shared/sim/tiers";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Dialog } from "@repo/shared/ui/dialog";
+import { Download } from "lucide-react";
 import { useSelectedLayoutSegment } from "next/navigation";
 import {
   type ReactNode,
@@ -25,6 +29,8 @@ import {
   useState,
 } from "react";
 import { useOnline } from "../playground/hooks";
+import { downloadReceipt } from "./billing/pdf";
+import { cardName } from "./billing/words";
 import { Facts } from "./Facts";
 import { Message } from "./Message";
 import { Notice } from "./Notice";
@@ -35,6 +41,9 @@ import { useClock } from "./use-console";
 
 /** These say nothing about the account. */
 const ALWAYS = ["help", "status", "retiring", "contract"];
+
+/** What fits on one page. */
+const RECEIPT_LINES = 24;
 
 /** While an account is closed, its pages say so and offer to open it again. */
 export const ClosedGate = localized(function ClosedGate({
@@ -123,7 +132,29 @@ function Closed({
   const until = reopenUntil(closed);
   const late = until <= now;
   const date = monthDay(until);
-  const { purchased, gifted, trial } = creditsOnRecord(state, closed.at);
+  const { purchased, gifted, trial, sent } = creditsOnRecord(state, now);
+
+  const payments = paymentsOf(state);
+  const receipts = payments.length > 0 && (
+    <Button
+      onClick={() => {
+        // The PDF only has Latin letters, so it stays in English.
+        const text = textFor();
+        downloadReceipt("sample-receipts.pdf", [
+          `Payments of ${organization}`,
+          ...payments.slice(0, RECEIPT_LINES).map(({ at, credits, card }) => {
+            const price = credits / 100;
+            return `${text.day(at, true)}: ${text.credits(credits)}, ${text.dollars(price + taxOn(price))} with tax, ${cardName(card ?? "4242", text)}`;
+          }),
+        ]);
+      }}
+      size="lg"
+      variant="secondary"
+    >
+      <Download aria-hidden size={16} strokeWidth={1.5} />
+      {t("Download receipts")}
+    </Button>
+  );
 
   const close = () => {
     if (!busy) setOpen(false);
@@ -164,9 +195,12 @@ function Closed({
       ) : late ? (
         <Message
           actions={
-            <ButtonLink href={to(ROUTES.support)} size="lg" variant="primary">
-              {t("Contact support")}
-            </ButtonLink>
+            <>
+              <ButtonLink href={to(ROUTES.support)} size="lg" variant="primary">
+                {t("Contact support")}
+              </ButtonLink>
+              {receipts}
+            </>
           }
           title={t("It can't be reopened anymore")}
         >
@@ -178,20 +212,23 @@ function Closed({
       ) : (
         <Message
           actions={
-            <Button
-              blocked={!online}
-              id="reopen"
-              onClick={() => {
-                clear();
-                setOpen(true);
-              }}
-              size="lg"
-              variant="primary"
-            >
-              {team
-                ? t("Reopen {organization}", { organization })
-                : t("Reopen account")}
-            </Button>
+            <>
+              <Button
+                blocked={!online}
+                id="reopen"
+                onClick={() => {
+                  clear();
+                  setOpen(true);
+                }}
+                size="lg"
+                variant="primary"
+              >
+                {team
+                  ? t("Reopen {organization}", { organization })
+                  : t("Reopen account")}
+              </Button>
+              {receipts}
+            </>
           }
           title={t("You can reopen it until {date}", { date })}
         >
@@ -219,6 +256,23 @@ function Closed({
                       t("{credits}, until {date}", {
                         credits: number(trial),
                         date,
+                      }),
+                    ] as const,
+                  ]
+                : []),
+              ...(sent.length > 0
+                ? [
+                    [
+                      count(
+                        sent.length,
+                        "{count} gift you sent",
+                        "{count} gifts you sent",
+                      ),
+                      t("{credits}, until {date}", {
+                        credits: number(
+                          sent.reduce((sum, { credits }) => sum + credits, 0),
+                        ),
+                        date: monthDay(Math.max(...sent.map(claimBy))),
                       }),
                     ] as const,
                   ]
@@ -288,6 +342,14 @@ function Closed({
         <Facts
           rows={[
             [t("API keys"), t("Stay off. Create new ones for your apps")],
+            ...(closed.autobilled
+              ? [
+                  [
+                    t("Autobilling"),
+                    t("Stays off until you turn it on"),
+                  ] as const,
+                ]
+              : []),
             ...(team
               ? [
                   [

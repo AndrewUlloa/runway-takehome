@@ -18,6 +18,7 @@ export const ROUTES = {
   history: "/playground/history",
   shared: "/playground/shared",
   import: "/playground/import",
+  gifts: "/playground/gifts",
   releases: "/releases",
   changelog: "/changelog",
   console: "/console",
@@ -35,6 +36,7 @@ export const ROUTES = {
   left: "/organization/left",
   status: "/console/status",
   retiring: "/console/retiring",
+  policy: "/console/policy",
   help: "/console/help",
 } as const;
 

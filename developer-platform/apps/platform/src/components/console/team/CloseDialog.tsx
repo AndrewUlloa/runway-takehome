@@ -1,4 +1,5 @@
 import { localized, useText } from "@repo/shared/content/text";
+import { claimBy, creditsOnRecord } from "@repo/shared/sim/gifts";
 import { DAY_MS } from "@repo/shared/sim/keys";
 import {
   close as closeAccount,
@@ -7,7 +8,7 @@ import {
   REOPEN_DAYS,
   viewerOf,
 } from "@repo/shared/sim/organization";
-import { creditsOnRecord, type DemoState } from "@repo/shared/sim/store";
+import type { DemoState } from "@repo/shared/sim/store";
 import { updateDemo } from "@repo/shared/sim/use-demo";
 import { Button } from "@repo/shared/ui/button";
 import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
@@ -42,7 +43,7 @@ export const CloseDialog = localized(function CloseDialog({
     ({ disabledAt, expiresAt }) =>
       disabledAt === null && (expiresAt === null || expiresAt > now),
   ).length;
-  const { purchased, gifted, trial } = creditsOnRecord(state, now);
+  const { purchased, gifted, trial, sent } = creditsOnRecord(state, now);
   const until = monthDay(now + REOPEN_DAYS * DAY_MS);
   const matches = typed.trim() === name;
   const safe = team ? t("Keep {organization}", { organization }) : t("Keep it");
@@ -120,7 +121,24 @@ export const CloseDialog = localized(function CloseDialog({
                     ] as const,
                   ]
                 : []),
+              ...(sent.length > 0
+                ? [
+                    [
+                      count(
+                        sent.length,
+                        "{count} gift you sent",
+                        "{count} gifts you sent",
+                      ),
+                      t("Can be claimed until {date}", {
+                        date: monthDay(Math.max(...sent.map(claimBy))),
+                      }),
+                    ] as const,
+                  ]
+                : []),
               [t("Stored files"), t("Deleted on {date}", { date: until })],
+              ...(state.billing.autobilling
+                ? [[t("Autobilling"), t("Stops at once")] as const]
+                : []),
             ]}
           />
           <p className="text-secondary text-text-secondary">

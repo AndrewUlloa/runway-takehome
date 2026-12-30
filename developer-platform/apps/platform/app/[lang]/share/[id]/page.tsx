@@ -5,7 +5,12 @@ import { Head } from "@repo/shared/Head";
 import { MODELS } from "@repo/shared/sim/request";
 import { PlaygroundShell } from "../../../../src/components/playground/PlaygroundShell";
 import { SharePage } from "../../../../src/components/playground/SharePage";
-import { SAMPLE_SHARE } from "../../../../src/components/playground/shares";
+import {
+  COMPARISON_ART,
+  isSample,
+  SAMPLE_COMPARISON,
+  SAMPLE_SHARE,
+} from "../../../../src/components/playground/shares";
 import { langOf } from "../../../../src/lang";
 
 /** Links are made in the browser, so the build can't list them. */
@@ -18,19 +23,22 @@ export default async function SharedCreationPage({
   const { id } = await params;
   const t = translator(lang);
   const route = `/share/${id}`;
+  const compared = id === SAMPLE_COMPARISON.id;
   const alt = `${SAMPLE_SHARE.title}. ${t("Made with AI")}. ${MODELS[SAMPLE_SHARE.request.model].name}. Runway Dev`;
   return (
     <PlaygroundShell lang={lang} route={route}>
       {/* A visitor's title is only in their browser, so the tab doesn't name it. */}
       <Head
         card={
-          id === SAMPLE_SHARE.id
+          isSample(id)
             ? {
-                title: SAMPLE_SHARE.title,
+                title: compared ? SAMPLE_COMPARISON.title : SAMPLE_SHARE.title,
                 lang,
                 path: localPath(route, lang),
                 versions: versionsOf(route),
-                art: { file: "share", alt: { en: alt, [lang]: alt } },
+                art: compared
+                  ? COMPARISON_ART
+                  : { file: "share", alt: { en: alt, [lang]: alt } },
               }
             : undefined
         }

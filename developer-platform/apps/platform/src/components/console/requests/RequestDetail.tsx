@@ -14,7 +14,8 @@ import {
   NO_ROUTER,
   requestsOf,
 } from "@repo/shared/sim/console/ledger";
-import { balance, purchaseLimit } from "@repo/shared/sim/store";
+import { balance } from "@repo/shared/sim/store";
+import { purchaseLimit } from "@repo/shared/sim/tiers";
 import { Badge } from "@repo/shared/ui/badge";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { ChevronLeft, Eye, EyeOff, Info } from "lucide-react";
