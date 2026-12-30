@@ -6,8 +6,16 @@ import { type Lang, localPath } from "@repo/shared/content/locales";
 import { fence, link, markdownPage } from "@repo/shared/content/markdown";
 import { type Page, versionsOf } from "@repo/shared/content/page";
 import { longDate, translator } from "@repo/shared/content/translate";
-import { CHANGES, DAYS_OF_CHANGES } from "./changes";
-import { POSTS, type Post, postPath, SECTIONS } from "./posts";
+import { CHANGES, DAYS_OF_CHANGES, wordsOfChange } from "./changes";
+import {
+  namesOf,
+  POSTS,
+  type Post,
+  postPath,
+  runwayOf,
+  SECTIONS,
+} from "./posts";
+import { RUNWAY_CHANGELOG, withFullLinks } from "./runway";
 
 /** The languages of the posts, their list and the changelog. */
 export const RELEASE_LANGS: readonly Lang[] = ["en", "ja", "ko", "fr", "pt-br"];
@@ -20,7 +28,23 @@ export const LATEST = CHANGES[0].date;
 
 const colonIn = (lang: Lang) => (lang === "fr" ? "\u00a0:" : ":");
 
+/** Runway's words, then the examples from its guides. */
+function runwayBody(post: Post) {
+  const examples = (post.examples ?? []).map(
+    ({ title, text, sample }) =>
+      `## ${title}\n\n${text}\n\n${fence(sample.fence, sample.code)}`,
+  );
+  const newer = post.newer
+    ? `Some details here have changed since this was published. [Read the latest update](${post.newer})`
+    : [];
+  const source = `Text: [Runway's changelog](${RUNWAY_CHANGELOG}#${runwayOf(post).id})`;
+  return withFullLinks(
+    [runwayOf(post).body, ...examples, newer, source].flat().join("\n\n"),
+  );
+}
+
 function postBody(post: Post, lang: Lang) {
+  if (lang === "en") return runwayBody(post);
   const t = translator(lang);
   const [changed, limits, affects, todo] = SECTIONS.map(({ label }) =>
     t(label),
@@ -53,8 +77,7 @@ const postPage = (post: Post): Page[] => {
   const versions = versionsOf(postPath(slug), RELEASE_LANGS);
   return versions.map(({ lang, path }): Page => {
     const t = translator(lang);
-    const title = t(post.title);
-    const summary = t(post.summary);
+    const { title, summary } = namesOf(post, lang);
     const releases = localPath(ROUTES.releases, lang);
     return {
       path,
@@ -67,7 +90,10 @@ const postPage = (post: Post): Page[] => {
       type: "release",
       schema: "TechArticle",
       section: { name: t("Releases"), path: releases },
-      art: artOf(`releases-${slug}`, `${post.title}. Release. Runway Dev`),
+      art: artOf(
+        `releases-${slug}`,
+        `${namesOf(post, "en").title}. Release. Runway Dev`,
+      ),
       markdown: markdownPage({
         title,
         description: summary,
@@ -85,9 +111,10 @@ const indexPages = indexVersions.map(({ lang, path }): Page => {
   const t = translator(lang);
   const title = t("Releases");
   const description = t("What is new and what to do about it.");
-  const posts = POSTS.map(({ slug, title, summary, date, category }) => {
-    const address = `${localPath(postPath(slug), lang)}.md`;
-    return `- ${link(t(title), address)} (${t(category)}, ${longDate(date, lang)})${colonIn(lang)} ${t(summary)}`;
+  const posts = POSTS.map((post) => {
+    const { title, summary } = namesOf(post, lang);
+    const address = `${localPath(postPath(post.slug), lang)}.md`;
+    return `- ${link(title, address)} (${t(post.category)}, ${longDate(post.date, lang)})${colonIn(lang)} ${summary}`;
   });
   return {
     path,
@@ -117,11 +144,20 @@ const changelogPages = changelogVersions.map(({ lang, path }): Page => {
   const title = t("Changelog");
   const description = t("Every change to the API, newest first.");
   const days = DAYS_OF_CHANGES.map(({ date, changes }) => {
-    const lines = changes.map(({ category, title, text, post }) => {
+    if (lang === "en") {
+      const entries = changes.map(
+        ({ category, runway }) =>
+          `### ${runway.title}\n\n${category}\n\n${withFullLinks(runway.body)}`,
+      );
+      return `## ${longDate(date, lang)}\n\n${entries.join("\n\n")}`;
+    }
+    const lines = changes.map((change) => {
+      const { category, post } = change;
+      const { title, text } = wordsOfChange(change, lang);
       const name = post
-        ? link(t(title), `${localPath(postPath(post), lang)}.md`)
-        : t(title);
-      return `- ${t(category)}${colonIn(lang)} ${name}. ${t(text)}`;
+        ? link(title, `${localPath(postPath(post), lang)}.md`)
+        : title;
+      return `- ${t(category)}${colonIn(lang)} ${name}. ${text}`;
     });
     return `## ${longDate(date, lang)}\n\n${lines.join("\n")}`;
   });

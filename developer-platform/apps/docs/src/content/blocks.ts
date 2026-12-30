@@ -27,7 +27,7 @@ import { fence, link } from "@repo/shared/content/markdown";
 import { absolute } from "@repo/shared/content/site";
 import { longDate, navLabel, translator } from "@repo/shared/content/translate";
 import { Marked, type Token, type Tokens } from "marked";
-import { POSTS, postPath } from "../releases/posts";
+import { namesOf, POSTS, postPath } from "../releases/posts";
 import { anchorOf } from "./anchors";
 import {
   type ContentPage,
@@ -360,11 +360,11 @@ export const RESTRICTED = [
 
 /** The newest release posts, for the docs home. */
 export const latest = (lang: Lang) =>
-  POSTS.slice(0, 4).map(({ slug, title, date }) => ({
-    title: translator(lang)(title),
-    href: resolve(postPath(slug), lang) ?? postPath(slug),
-    date,
-    label: longDate(date, lang),
+  POSTS.slice(0, 4).map((post) => ({
+    title: namesOf(post, lang).title,
+    href: resolve(postPath(post.slug), lang) ?? postPath(post.slug),
+    date: post.date,
+    label: longDate(post.date, lang),
   }));
 
 /** The page as plain Markdown, with complete addresses. */

@@ -10,7 +10,11 @@ import { marked } from "marked";
 import { groupsIn } from "../api/operations";
 import { textIn } from "../api/text";
 import { DAYS_OF_CHANGES } from "../releases/changes";
-import { SECTIONS } from "../releases/posts";
+import {
+  POSTS,
+  postPath,
+  sectionsOf as sectionsOfPost,
+} from "../releases/posts";
 import { findContent, type Heading, isHeading } from "./content";
 import { PAGES } from "./pages";
 import { quickstart } from "./quickstart";
@@ -20,13 +24,13 @@ import { quickstart } from "./quickstart";
 function headingsOf({ lang, type, versions: [{ path }] }: Page): Heading[] {
   if (type === "quickstart") return [...quickstart(lang).headings];
   if (path === "/changelog")
-    return DAYS_OF_CHANGES.map(({ date }) => ({
-      id: date,
-      label: longDate(date, lang),
-    }));
+    return DAYS_OF_CHANGES.flatMap(({ date, changes }) => [
+      { id: date, label: longDate(date, lang) },
+      ...changes.map(({ runway: { id, title } }) => ({ id, label: title })),
+    ]);
   if (type === "release") {
-    const t = translator(lang);
-    return SECTIONS.map(({ id, label }) => ({ id, label: t(label) }));
+    const post = POSTS.find(({ slug }) => postPath(slug) === path);
+    return post ? sectionsOfPost(post, lang) : [];
   }
   if (path === "/api") {
     const t = textIn(lang);

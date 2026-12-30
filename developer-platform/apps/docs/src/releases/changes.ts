@@ -1,5 +1,10 @@
-// Every change in the API's public changelog, newest first, in our own words.
-// Facts come from Runway's changelog. Never copy its sentences here.
+// Every change in the API's public changelog, newest first. In English the words
+// are Runway's own, from runway.ts. The texts here are what the other languages
+// translate, because Runway publishes its changelog only in English.
+
+import type { Lang } from "@repo/shared/content/locales";
+import { translator } from "@repo/shared/content/translate";
+import { ENTRIES, type Entry } from "./runway";
 
 export const CATEGORIES = [
   "Models",
@@ -16,10 +21,19 @@ export interface Change {
   category: Category;
   title: string;
   text: string;
+  /** What Runway wrote about it. */
+  runway: Entry;
   /** Its release post, by the last part of the address. */
   post?: string;
   /** Its model ID. The title links to the model's page once there is one. */
   model?: string;
+}
+
+/** The words to show: Markdown with links in English. */
+export function wordsOfChange({ title, text, runway }: Change, lang: Lang) {
+  if (lang === "en") return { title: runway.title, text: runway.body };
+  const t = translator(lang);
+  return { title: t(title), text: t(text) };
 }
 
 type Row = readonly [
@@ -707,18 +721,15 @@ const DAYS: Record<string, readonly Row[]> = {
   ],
 };
 
-export const CHANGES: readonly Change[] = Object.entries(DAYS).flatMap(
-  ([date, rows]) =>
-    rows.map(
-      ([title, text, more]): Change => ({
-        date,
-        category: "Models",
-        title,
-        text,
-        ...more,
-      }),
-    ),
-);
+export const CHANGES: readonly Change[] = Object.entries(DAYS)
+  .flatMap(([date, rows]) => rows.map((row) => ({ date, row })))
+  .map(({ date, row: [title, text, more] }, index): Change => {
+    // Both lists have the same order.
+    const runway = ENTRIES[index];
+    if (runway?.date !== date)
+      throw new Error(`"${title}" and Runway's changelog have different dates`);
+    return { date, category: "Models", title, text, runway, ...more };
+  });
 
 /** The changes of each day, newest day first. */
 export const DAYS_OF_CHANGES = Object.keys(DAYS).map((date) => ({

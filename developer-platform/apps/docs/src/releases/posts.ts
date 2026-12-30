@@ -1,9 +1,13 @@
-// The release blog. Each post covers one entry in changes.ts, in our own words.
+// The release blog. Each post covers one entry in changes.ts. In English it
+// shows what Runway wrote (runway.ts). The other languages show the texts here.
 // Pass each text to `t` where it is shown. Newest first. The draft about the redesign isn't here: List.astro has its card.
 
 import { ROUTES } from "@repo/shared/content/links";
+import type { Lang } from "@repo/shared/content/locales";
+import { translator } from "@repo/shared/content/translate";
 import type { Language } from "@repo/shared/sim/code";
-import type { Category } from "./changes";
+import { type Category, CHANGES } from "./changes";
+import type { Entry } from "./runway";
 
 interface Sample {
   title: "Request" | "Request body";
@@ -12,6 +16,16 @@ interface Sample {
   /** The name of the language in Markdown. */
   fence: string;
   code: string;
+}
+
+export interface Example {
+  id: string;
+  title: string;
+  /** Markdown above the code. */
+  text: string;
+  /** The page of Runway's that has it. */
+  source: string;
+  sample: Sample;
 }
 
 export interface Post {
@@ -30,6 +44,8 @@ export interface Post {
   todo: { title: string; text: string; tone: "success" | "info" };
   /** Shown as a link once the page exists, and as plain text until then. */
   related: readonly { label: string; path: string; text: string }[];
+  /** From Runway's own guides, in its words. English only. */
+  examples?: readonly Example[];
   /** Where to read about a later change to something this post says. */
   newer?: string;
 }
@@ -158,6 +174,34 @@ export const POSTS: readonly Post[] = [
       model: "kling_4_5",
       draftTaskId: "11111111-1111-4111-8111-111111111111",
     }),
+    examples: [
+      {
+        id: "render-a-preview",
+        title: "Render a preview",
+        text: "Render a faster 480p preview to check a prompt, then enhance the take you keep to 1080p. When `draft` is `true`, a 1080p `ratio` still renders a 480p preview at that aspect ratio.",
+        source:
+          "https://docs.dev.runwayml.com/guides/models/#kling-45-draft-mode",
+        sample: json({
+          model: "kling_4_5",
+          promptText:
+            "A wide tracking shot of a commuter train crossing a snowy iron bridge at dusk",
+          ratio: "1920:1080",
+          duration: 5,
+          draft: true,
+        }),
+      },
+      {
+        id: "enhance-a-preview-to-1080p",
+        title: "Enhance a preview to 1080p",
+        text: "Send enhancement requests to [text to video](/api/text-to-video), including for previews created on image to video. Include only `model` and `draftTaskId`. The API rejects requests that combine `draftTaskId` with `promptText`, `ratio`, `duration`, or `draft: true`.",
+        source:
+          "https://docs.dev.runwayml.com/guides/models/#kling-45-draft-mode",
+        sample: json({
+          model: "kling_4_5",
+          draftTaskId: "11111111-1111-4111-8111-111111111111",
+        }),
+      },
+    ],
     limits: [
       {
         label: "Output",
@@ -189,7 +233,7 @@ export const POSTS: readonly Post[] = [
     summary: "Make and edit images from 1K to 8K.",
     date: "2026-12-08",
     category: "Models",
-    newer: `${ROUTES.changelog}#2026-12-11`,
+    newer: `${ROUTES.changelog}#2026-12-11-nano-banana-3-mask-edits-backgrounds-and-svg-designs`,
     changed: [
       "Google's `nano_banana_3` makes an image from a prompt, or edits and combines the images you send. Give a reference a `tag` and you can name it in the prompt.",
       "Choose the exact size in pixels with `ratio`, from 1K up to 8K. Raise `thinkingLevel` for a prompt with many parts.",
@@ -272,6 +316,23 @@ export const POSTS: readonly Post[] = [
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \\
   -H "X-Runway-Version: 2024-11-06"`,
     },
+    examples: [
+      {
+        id: "take-a-snapshot-of-workspace-members",
+        title: "Take a snapshot of workspace members",
+        text: "`/v1/organization/webapp/members` returns one row per person per workspace: current members, pending invites, and members who were removed. It describes each workspace as it is when you call it, so there is no `from` or `to`.",
+        source: "https://docs.dev.runwayml.com/usage/workspace-reporting/",
+        sample: {
+          title: "Request",
+          language: "curl",
+          fence: "sh",
+          code: `curl -G https://api.dev.runwayml.com/v1/organization/webapp/members \\
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \\
+  -H "X-Runway-Version: 2024-11-06" \\
+  --data-urlencode "limit=100"`,
+        },
+      },
+    ],
     limits: [
       { label: "Rows per page", value: "Up to 100. The default is 50." },
       { label: "Status", value: "`active`, `invited` or `deactivated`" },
@@ -314,6 +375,31 @@ export const POSTS: readonly Post[] = [
     "duration": 5
   }'`,
     },
+    examples: [
+      {
+        id: "tag-a-request",
+        title: "Tag a request",
+        text: "The header is a comma-separated list of up to 10 tags. Each tag is a plain label (`campaign-q4`) or a `key:value` pair (`team:growth`). A pair splits on the first colon, so `region:us:west` is the key `region` and the value `us:west`.",
+        source: "https://docs.dev.runwayml.com/usage/request-tags/",
+        sample: {
+          title: "Request",
+          language: "curl",
+          fence: "sh",
+          code: `curl -X POST https://api.dev.runwayml.com/v1/image_to_video \\
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \\
+  -H "X-Runway-Version: 2024-11-06" \\
+  -H "X-Runway-Tags: team:growth,env:prod,campaign-q4" \\
+  -H "Content-Type: application/json" \\
+  -d '{
+    "model": "seedance2_5",
+    "promptImage": "https://upload.wikimedia.org/wikipedia/commons/8/85/Tour_Eiffel_Wikimedia_Commons_(cropped).jpg",
+    "promptText": "A timelapse on a sunny day with clouds flying by",
+    "ratio": "1280:720",
+    "duration": 5
+  }'`,
+        },
+      },
+    ],
     limits: [
       { label: "Tags per request", value: "Up to 10" },
       { label: "Length", value: "64 characters each, 1,024 in all" },
@@ -339,6 +425,31 @@ export const POSTS: readonly Post[] = [
     ],
   },
 ];
+
+/** What Runway wrote about it. */
+export function runwayOf({ slug }: Post): Entry {
+  const change = CHANGES.find(({ post }) => post === slug);
+  if (!change) throw new Error(`No change has the post "${slug}"`);
+  return change.runway;
+}
+
+/** The title and the line for lists and link previews. */
+export function namesOf(post: Post, lang: Lang) {
+  if (lang === "en") {
+    const { title, lead } = runwayOf(post);
+    return { title, summary: lead };
+  }
+  const t = translator(lang);
+  return { title: t(post.title), summary: t(post.summary) };
+}
+
+/** The headings of a post. */
+export function sectionsOf({ examples = [] }: Post, lang: Lang) {
+  if (lang === "en")
+    return examples.map(({ id, title }) => ({ id, label: title }));
+  const t = translator(lang);
+  return SECTIONS.map(({ id, label }) => ({ id, label: t(label) }));
+}
 
 export const postPath = (slug: string) => `${ROUTES.releases}/${slug}`;
 

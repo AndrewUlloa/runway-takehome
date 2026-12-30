@@ -105,7 +105,9 @@ describe("search", () => {
     const change = entriesFor("fr").find(({ title }) =>
       title.startsWith("Tripo H3.5 "),
     );
-    expect(change?.path).toBe("/fr/changelog#2026-12-21");
+    expect(change?.path).toBe(
+      "/fr/changelog#2026-12-21-tripo-h3-5-on-runway-dev",
+    );
     expect(find(prepare(entriesFor("ja")), "動画").count).toBeGreaterThan(0);
   });
 

@@ -2,11 +2,12 @@ import { readdirSync } from "node:fs";
 import { LANGS, LOCALES } from "@repo/shared/content/locales";
 import { describe, expect, it } from "vitest";
 import { findPage } from "../content/pages";
-import { CATEGORIES, CHANGES, DAYS_OF_CHANGES } from "./changes";
+import { CATEGORIES, CHANGES, DAYS_OF_CHANGES, wordsOfChange } from "./changes";
 import { feed } from "./feed";
 import { changelogFeed, releasesFeed } from "./feeds";
 import { RELEASE_PAGES } from "./pages";
-import { POSTS, postPath } from "./posts";
+import { POSTS, postPath, runwayOf } from "./posts";
+import source from "./runway-changelog.md?raw";
 
 const newestFirst = (dates: readonly string[]) =>
   expect(dates).toEqual([...dates].sort().reverse());
@@ -31,6 +32,31 @@ describe("release posts and the changelog", () => {
       expect(
         CHANGES.some((one) => one.post === slug && one.date === date),
       ).toBe(true);
+    }
+  });
+
+  it("shows Runway's own words in English, with links that work here", () => {
+    const unlinked = (text: string) => text.replaceAll(/\]\([^)]*\)/g, "]");
+    for (const change of CHANGES) {
+      const { body } = change.runway;
+      expect(unlinked(source)).toContain(unlinked(body));
+      expect(wordsOfChange(change, "en").text).toBe(body);
+      for (const [, to] of body.matchAll(/\]\((\/[^)#]*)/g))
+        expect(findPage(to), `${change.runway.id}: ${to}`).toBeDefined();
+    }
+    const ids = CHANGES.map(({ runway }) => runway.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it("sends a post with a newer update to a later change of the same model", () => {
+    for (const post of POSTS) {
+      if (!post.newer) continue;
+      const change = CHANGES.find(
+        ({ runway }) => post.newer === `/changelog#${runway.id}`,
+      );
+      expect(change && change.date > post.date, post.slug).toBe(true);
+      const model = /`([\w.]+)`/.exec(runwayOf(post).body)?.[1];
+      expect(change?.model).toBe(model);
     }
   });
 

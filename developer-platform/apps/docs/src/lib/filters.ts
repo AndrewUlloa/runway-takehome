@@ -77,14 +77,13 @@ export function watchFilters({ step = Infinity, onChange }: Options = {}) {
 
   /** A link to an older day shows every day up to it. */
   const reveal = () => {
-    const target = groups.find(
-      ({ dataset }) => `#${dataset.day}` === location.hash,
-    );
+    const place = document.getElementById(location.hash.slice(1));
+    const target = groups.find((group) => group.contains(place));
     if (!target?.hidden) return;
     if (!inCategory().includes(target)) category = "All";
     limit = Math.max(limit, inCategory().indexOf(target) + 1);
     show();
-    target.querySelector("h2")?.scrollIntoView();
+    place?.scrollIntoView();
   };
 
   for (const button of buttons)
