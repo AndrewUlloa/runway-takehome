@@ -8010,11 +8010,36 @@
       "fr": "{count} clé sur {total} correspond",
       "pt-br": "{count} de {total} chaves corresponde"
     },
-    "Marked as a false alarm": {},
-    "Switch your app to the new key, then disable the old one.": {},
-    "The key still works. {people} can rotate or disable it.": {},
-    "The old key of {name} may have leaked": {},
-    "{name} still works, and nothing else changed.": {}
+    "Marked as a false alarm": {
+      "ja": "誤報としてマークしました",
+      "ko": "잘못된 신고로 표시했습니다",
+      "fr": "Marquée comme fausse alerte",
+      "pt-br": "Marcada como alarme falso"
+    },
+    "Switch your app to the new key, then disable the old one.": {
+      "ja": "アプリを新しいキーに切り替えてから、古いキーを無効にしてください。",
+      "ko": "앱을 새 키로 바꾼 뒤 이전 키를 비활성화하세요.",
+      "fr": "Utilisez la nouvelle clé dans votre application, puis désactivez l’ancienne.",
+      "pt-br": "Mude seu app para a chave nova e depois desative a antiga."
+    },
+    "The key still works. {people} can rotate or disable it.": {
+      "ja": "キーはまだ使えます。ローテーションや無効化ができるのは、{people}さんです。",
+      "ko": "키는 아직 작동합니다. {people} 님이 교체하거나 비활성화할 수 있습니다.",
+      "fr": "La clé fonctionne toujours. Pour la renouveler ou la désactiver, voyez avec {people}.",
+      "pt-br": "A chave ainda funciona. Para rotacioná-la ou desativá-la, fale com {people}."
+    },
+    "The old key of {name} may have leaked": {
+      "ja": "{name}の古いキーが漏洩した可能性があります",
+      "ko": "{name}의 이전 키가 유출되었을 수 있습니다",
+      "fr": "L’ancienne clé de {name} a peut-être fuité",
+      "pt-br": "A chave antiga de {name} pode ter vazado"
+    },
+    "{name} still works, and nothing else changed.": {
+      "ja": "{name}は引き続き使えます。ほかに変わったことはありません。",
+      "ko": "{name} 키는 계속 작동하며, 달라진 것은 없습니다.",
+      "fr": "{name} fonctionne toujours, et rien d’autre n’a changé.",
+      "pt-br": "{name} ainda funciona, e nada mais mudou."
+    }
   },
   "playground": {
     "A sample address, filled in for you. You can't type your own in this demo.": {
@@ -10392,8 +10417,8 @@
       "pt-br": "Suas chaves"
     },
     "Dismiss": {
-      "ja": "閉じる",
-      "ko": "닫기",
+      "ja": "通知を消す",
+      "ko": "알림 지우기",
       "fr": "Ignorer",
       "pt-br": "Dispensar"
     }
