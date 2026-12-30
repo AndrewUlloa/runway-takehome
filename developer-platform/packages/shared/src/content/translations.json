@@ -11517,6 +11517,18 @@
       "ko": "프로젝트를 하나 이상 선택하세요.",
       "fr": "Choisissez au moins un projet.",
       "pt-br": "Escolha pelo menos um projeto."
+    },
+    "Change": {
+      "ja": "変更",
+      "ko": "변경",
+      "fr": "Modifier",
+      "pt-br": "Mudar"
+    },
+    "From": {
+      "ja": "アクセス元",
+      "ko": "접속 위치",
+      "fr": "Depuis",
+      "pt-br": "Origem"
     }
   },
   "contract": {
@@ -12374,9 +12386,9 @@
     },
     "For": {
       "ja": "内容",
-      "ko": "기준",
-      "fr": "Pour",
-      "pt-br": "Para"
+      "ko": "내용",
+      "fr": "Objet",
+      "pt-br": "Referente a"
     },
     "Download invoice {id}": {
       "ja": "請求書{id}をダウンロード",
@@ -12839,6 +12851,18 @@
       "ko": "보내기",
       "fr": "Envoyer",
       "pt-br": "Enviar"
+    },
+    "Change": {
+      "ja": "変更",
+      "ko": "변경",
+      "fr": "Modifier",
+      "pt-br": "Mudar"
+    },
+    "Reference": {
+      "ja": "参照番号",
+      "ko": "참조 번호",
+      "fr": "Référence",
+      "pt-br": "Referência"
     }
   }
 }
