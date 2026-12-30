@@ -361,6 +361,7 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | PLY-2 | `terms-*`, files dated 30 December 2026 00:45 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | PLY-3 | `ready`, `running`, `run-*`, `playing`, `original-shown`, `field-errors`, `outage`, files dated 30 December 2026 00:45 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | PLY-4 | `create-key`, `save-key*`, `copied`, `copy-failed`, `close-without-copying`, `menu-languages`, files dated 30 December 2026 00:45 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| PLY-10, and the page for a shared comparison (PLY-7) | `compare-*`, `shared-comparison-*`, files dated 30 December 2026 01:30 to 01:33 UTC, notes at commit 07c7321 | In review | In review | In review | PLY-10-A to PLY-10-C |
 | All emails | 134 emails, 5 languages, built from commit c0fbb88. Phone is 390 px, desktop is 640 px, tablet does not apply | Pass | Not applicable | Pass | EM-A to EM-G are fixed. Email clients and screen readers not checked |
 
 Design tokens passed on 29 December 2026, after the requested changes were rechecked. See "Design system tokens".
@@ -473,7 +474,20 @@ Notes that do not block:
 - On phones and tablets "More" is off the edge of the language tabs. Add a fade or a cut-off label so people know the row scrolls. "More" is a menu button with its own Tab stop, not one of the tabs.
 - On phones, Create has no visible page title. Keep the level 1 heading for screen readers.
 - Some state cards have a disabled Continue or Agree button with no reason. Add "Check the box to continue", as the full terms screen does, and keep the button focusable.
-- `playground.md` gives each compared result its own mute, but no mute is drawn on the compare screens. This will matter when PLY-10 is reviewed.
+
+#### Compare findings (PLY-10)
+
+I viewed every Compare screen at phone size in light and tablet size in dark, three of the seven at desktop size, and the shared comparison page at every size. The share dialog was not reviewed. Every finished result now has its own sound button, and all start muted.
+
+| ID | Size | Status |
+| --- | --- | --- |
+| PLY-10-A | All | **Open.** The notes must give repeated buttons a name with the model: "Keep this one, Kling 4.0", "Sound, Kling 4.0" and "Remove Kling 4.0". Each result needs the model in its text description too, because two shared results can both be "AI-generated video" |
+| PLY-10-B | All | **Open.** The notes must say what happens after Keep, removing a model and Try again: where focus goes and what is announced. Say what "Kept" does when pressed, and announce that the code now uses the kept model. With several runs at once, announce each model by name when it finishes or fails, not every 25% |
+| PLY-10-C | Phone | **Open.** Draw finished results at 320 px in French or Portuguese, and one Japanese or Korean draft. The sound and Keep buttons share a row with the model name, so longer words may not fit |
+
+Contrast passes in the images sampled: small text is 6.26:1 or higher, and the sound icon is 13.83:1 or higher.
+
+Notes that do not block: in dark, the played and unplayed parts of the Play in sync track are 2.75:1 against each other. The time beside it says the same, but a darker unplayed part would reach 3:1. The shared comparison has a fixed bar at the top and the bottom on phones. On a short screen or at 400% zoom, let them scroll with the page.
 
 #### Email findings
 
