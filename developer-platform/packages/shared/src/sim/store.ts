@@ -60,6 +60,9 @@ export interface Payment {
 export interface DemoState {
   /** The sample account, once the sign-up steps are done. */
   account: { project: string } | null;
+  /** Everything in the account that someone logged out of, for when they log in
+   * again. */
+  loggedOut: Omit<DemoState, "loggedOut"> | null;
   /** The projects after the first one, which sign-up names. */
   projects: Project[];
   /** The project in the header. */
@@ -94,6 +97,7 @@ export interface DemoState {
 
 export const emptyState = (): DemoState => ({
   account: null,
+  loggedOut: null,
   projects: [],
   projectId: FIRST_PROJECT,
   settings: {},
@@ -143,6 +147,29 @@ export function saveState(storage: Store, state: DemoState): boolean {
   } catch {
     return false;
   }
+}
+
+/** Only what a visitor without an account can see stays: shared pages, and the
+ * ones that were reported. */
+export function logOutOf(state: DemoState): DemoState {
+  const { loggedOut: _, ...account } = state;
+  const { shares, reported } = state;
+  return { ...emptyState(), shares, reported, loggedOut: account };
+}
+
+/** Opens the account in this browser again, or the sample one. What the visitor
+ * wrote while logged out stays. */
+export function logInTo(state: DemoState): DemoState {
+  if (state.account) return state;
+  const { loggedOut, reported, drafts } = state;
+  if (!loggedOut?.account)
+    return { ...state, account: { project: SAMPLE_PROJECT } };
+  return {
+    ...emptyState(),
+    ...loggedOut,
+    reported,
+    drafts: { ...loggedOut.drafts, ...drafts },
+  };
 }
 
 export const needsTerms = (state: DemoState) =>
@@ -211,7 +238,9 @@ export function settle(
     items.some((item) => !item.projectId)
       ? items.map((item) => (item.projectId ? item : { ...item, projectId }))
       : items;
-  const bought = purchasedCredits - before.purchasedCredits;
+  // Logging in brings back credits that were bought before.
+  const back = before.loggedOut !== null && after.loggedOut === null;
+  const bought = back ? 0 : purchasedCredits - before.purchasedCredits;
   return {
     ...after,
     keys: own(after.keys),

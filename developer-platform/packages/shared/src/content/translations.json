@@ -5544,6 +5544,12 @@
       "ko": "키는 영구적으로 비활성화되었습니다.",
       "fr": "Ses clés sont désactivées définitivement.",
       "pt-br": "As chaves dele foram desativadas de vez."
+    },
+    "Log out": {
+      "ja": "ログアウト",
+      "ko": "로그아웃",
+      "fr": "Se déconnecter",
+      "pt-br": "Sair"
     }
   },
   "home": {
@@ -6232,6 +6238,24 @@
       "ko": "비율",
       "fr": "Part",
       "pt-br": "Parcela"
+    },
+    "No paid usage yet": {
+      "ja": "有料の使用はまだありません",
+      "ko": "아직 유료 사용량이 없습니다",
+      "fr": "Aucune utilisation payante pour l’instant",
+      "pt-br": "Nenhum uso pago ainda"
+    },
+    "See requests": {
+      "ja": "リクエストを見る",
+      "ko": "요청 보기",
+      "fr": "Voir les requêtes",
+      "pt-br": "Ver requisições"
+    },
+    "Your playground runs used trial credits, so they don't count here. You can see them in Requests.": {
+      "ja": "プレイグラウンドでの実行にはお試しクレジットが使われたため、ここには含まれません。「リクエスト」で確認できます。",
+      "ko": "플레이그라운드 실행에는 체험 크레딧이 사용되어 여기에 포함되지 않습니다. 요청 페이지에서 볼 수 있습니다.",
+      "fr": "Vos exécutions dans le playground ont utilisé des crédits d’essai : elles ne sont donc pas comptées ici. Vous les retrouverez dans Requêtes.",
+      "pt-br": "Suas execuções no playground usaram créditos de teste, por isso não contam aqui. Você pode vê-las em Requisições."
     }
   },
   "requests": {
