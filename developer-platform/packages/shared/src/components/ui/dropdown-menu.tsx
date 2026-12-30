@@ -1,6 +1,7 @@
 import { Menu } from "@base-ui/react/menu";
 import type { VariantProps } from "class-variance-authority";
 import { Check, X } from "lucide-react";
+import type { ReactNode } from "react";
 import { useText } from "../../content/text";
 import { watchFade } from "../../lib/scroll-fade";
 import { useMedia } from "../../lib/use-media";
@@ -90,6 +91,51 @@ export function DropdownMenuContent({
         </Menu.Popup>
       </Menu.Positioner>
     </Menu.Portal>
+  );
+}
+
+/** An icon in a menu that opens a menu of its own. */
+export function DropdownSubmenu({
+  label,
+  trigger,
+  children,
+}: {
+  label: string;
+  trigger: ReactNode;
+  children: ReactNode;
+}) {
+  const { textLang } = useText();
+  return (
+    <Menu.SubmenuRoot>
+      <Menu.SubmenuTrigger
+        aria-label={label}
+        className={cn(
+          buttonVariants({ size: "icon" }),
+          "flex-none data-highlighted:bg-bg-selected",
+        )}
+        data-slot="button"
+        openOnHover={false}
+      >
+        {trigger}
+      </Menu.SubmenuTrigger>
+      <Menu.Portal>
+        <Menu.Positioner
+          className={layer}
+          collisionPadding={COLLISION_PADDING}
+          sideOffset={6}
+        >
+          <Menu.Popup
+            className={cn(...popup)}
+            data-slot="dropdown-menu"
+            lang={textLang}
+          >
+            <div className={popupList} ref={watchFade}>
+              {children}
+            </div>
+          </Menu.Popup>
+        </Menu.Positioner>
+      </Menu.Portal>
+    </Menu.SubmenuRoot>
   );
 }
 

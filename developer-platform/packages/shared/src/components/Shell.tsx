@@ -25,8 +25,8 @@ interface Props {
   /** Fills the window with panes, and has no page padding. */
   workspace?: boolean;
   header?: ReactNode;
-  /** The last thing in the header, after the globe. Only the menu button of
-   * smaller screens follows it. */
+  /** The last thing in the header. Only the menu button of smaller screens
+   * follows it. */
   headerEnd?: ReactNode;
   sidebar?: ReactNode;
   /** Leaves the sidebar out. Astro fills a slot even when nothing is in it. */
@@ -37,8 +37,11 @@ interface Props {
   menuAction?: ReactNode;
   /** The theme control, in the footer and in the phone menu. */
   themeSwitch?: ReactNode;
-  /** The globe, in the header. */
+  /** The globe, to the right of the theme control in the footer. */
   languageMenu?: ReactNode;
+  /** The same globe for the phone menu. It is apart, because Astro would give
+   * two copies of one part the same ids. */
+  phoneLanguageMenu?: ReactNode;
   /** A column beside the page. */
   panel?: ReactNode;
   children?: ReactNode;
@@ -59,6 +62,7 @@ export function Shell({
   menuAction,
   themeSwitch,
   languageMenu,
+  phoneLanguageMenu,
   panel,
   children,
 }: Props) {
@@ -81,7 +85,10 @@ export function Shell({
   const footer = !console && (
     <footer className="site-footer">
       {startOver(cn(buttonVariants(), "font-normal"), "button")}
-      <span className="footer-theme">{themeSwitch}</span>
+      <div className="preferences">
+        {themeSwitch}
+        {languageMenu}
+      </div>
     </footer>
   );
   return (
@@ -97,7 +104,6 @@ export function Shell({
           <Lockup />
         </a>
         {header}
-        {languageMenu}
         {headerEnd}
         {hasMenu && (
           <button
@@ -152,7 +158,10 @@ export function Shell({
             {!console && startOver("nav-item")}
           </nav>
           <div className="menu-foot">
-            {themeSwitch}
+            <div className="preferences">
+              {themeSwitch}
+              {phoneLanguageMenu}
+            </div>
             {menuAction}
           </div>
         </div>

@@ -93,7 +93,10 @@ const home = resolve(ROUTES.home, lang) ?? localPath(ROUTES.quickstart, lang);
     <AskPanel client:load page={page?.title} prepared={suggestions(lang)} suggestions={suggestionsFor(page, lang)} words={askWords} />
   </div>
   {versions.length > 1 && (
-    <div class="language-trigger" slot="language-menu"><LanguageMenu client:load lang={lang} versions={versions} words={words} /></div>
+    <LanguageMenu client:load lang={lang} slot="language-menu" versions={versions} words={words} />
+  )}
+  {versions.length > 1 && (
+    <LanguageMenu client:load lang={lang} slot="phone-language-menu" versions={versions} words={words} />
   )}
   <ThemeSwitch client:load slot="theme-switch" words={words} />
 </Shell>

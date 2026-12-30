@@ -1,6 +1,7 @@
 "use client";
 
 import { Check, Globe } from "lucide-react";
+import { useState } from "react";
 import { type Lang, LOCALES } from "../content/locales";
 import { useText, type Words } from "../content/text";
 import { buttonVariants } from "./ui/button-variants";
@@ -9,6 +10,7 @@ import {
   DropdownMenuContent,
   DropdownMenuItem,
   DropdownMenuTrigger,
+  DropdownSubmenu,
 } from "./ui/dropdown-menu";
 
 interface Props {
@@ -42,12 +44,18 @@ function Versions({ lang, versions }: Pick<Props, "lang" | "versions">) {
   ));
 }
 
-/** The globe in the header. It links to the same page in the other languages. */
+/** The globe beside the theme control. It links to the same page in the other
+ * languages. */
 export function LanguageMenu({ lang, versions, words }: Props) {
   const { t } = useText(words);
   const { name } = LOCALES[lang];
+  const [panel, setPanel] = useState<HTMLElement | null>(null);
   return (
-    <DropdownMenu>
+    <DropdownMenu
+      onOpenChange={(_, { trigger }) =>
+        setPanel(trigger?.closest<HTMLElement>(".menu-panel") ?? null)
+      }
+    >
       <DropdownMenuTrigger
         aria-label={`${t("Language")}: ${name}`}
         className={buttonVariants({ size: "icon" })}
@@ -55,9 +63,23 @@ export function LanguageMenu({ lang, versions, words }: Props) {
       >
         <Globe aria-hidden size={16} strokeWidth={1.5} />
       </DropdownMenuTrigger>
-      <DropdownMenuContent>
+      {/* The phone menu covers everything outside it, so this opens inside. */}
+      <DropdownMenuContent container={panel ?? undefined} side="top">
         <Versions lang={lang} versions={versions} />
       </DropdownMenuContent>
     </DropdownMenu>
+  );
+}
+
+/** The globe inside another menu, where the arrow keys reach it. */
+export function LanguageSubmenu({ lang, versions }: Omit<Props, "words">) {
+  const { t } = useText();
+  return (
+    <DropdownSubmenu
+      label={`${t("Language")}: ${LOCALES[lang].name}`}
+      trigger={<Globe aria-hidden size={16} strokeWidth={1.5} />}
+    >
+      <Versions lang={lang} versions={versions} />
+    </DropdownSubmenu>
   );
 }
