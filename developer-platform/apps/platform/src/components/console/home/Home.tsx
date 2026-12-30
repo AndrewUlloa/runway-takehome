@@ -18,7 +18,7 @@ import {
 import { type ApiKey, DAY_MS } from "@repo/shared/sim/keys";
 import { FIRST_PROJECT } from "@repo/shared/sim/projects";
 import { balance, purchaseLimit } from "@repo/shared/sim/store";
-import { Button, ButtonLink } from "@repo/shared/ui/button";
+import { ButtonLink } from "@repo/shared/ui/button";
 import {
   Ban,
   Circle,
@@ -37,7 +37,7 @@ import { UsageChart } from "../UsageChart";
 import { seriesOf } from "../usage/series";
 import { takeFlag } from "../use-account";
 import { type Console, useClock, useConsole } from "../use-console";
-import { useEnvironment } from "../use-query";
+import { useEnvironment, useQuery } from "../use-query";
 
 const DAYS = 30;
 const EXPIRING_DAYS = 14;
@@ -56,15 +56,16 @@ export const Home = localized(function Home() {
 
 function HomePage({ state, project, keys }: Console) {
   const text = useText();
-  const { t, to, ago, count } = text;
+  const { t, to, ago, clock, count } = text;
   const now = useClock(5000);
   const online = useOnline();
   const title = useRef<HTMLHeadingElement>(null);
 
   // A project that was just made is read out by its name.
+  const created = useQuery().has("new");
   useEffect(() => {
-    if (takeFlag("new")) title.current?.focus();
-  }, []);
+    if (created && takeFlag("new")) title.current?.focus();
+  }, [created]);
 
   const requests = requestsOf(state, project.id, now).filter(
     ({ trial }) => !trial,
@@ -104,6 +105,7 @@ function HomePage({ state, project, keys }: Console) {
     <>
       {!online && (
         <Notice title={t("You're offline")} tone="warning">
+          {t("This page is from {time}.", { time: clock(now) })}{" "}
           {t("It updates when you're connected again.")}
         </Notice>
       )}

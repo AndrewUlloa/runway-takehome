@@ -12,7 +12,7 @@ const dayVariants = cva("p-0 text-center", {
     state: {
       today: "[&>button]:underline [&>button]:underline-offset-4",
       selected:
-        "[&>button]:bg-action-primary [&>button]:font-medium [&>button]:text-text-on-accent",
+        "[&>button]:bg-action-primary! [&>button]:font-medium [&>button]:text-text-on-accent",
       disabled:
         "text-text-tertiary [&>button]:line-through [&>button]:cursor-not-allowed [&>button]:hover:bg-transparent",
       outside: "invisible",

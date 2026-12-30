@@ -22,6 +22,7 @@ export function SampleButton({
         document.getElementById("main")?.focus();
       }}
       size={size}
+      variant={size === "page" ? "secondary" : undefined}
     >
       {t("Show sample activity")}
     </Button>

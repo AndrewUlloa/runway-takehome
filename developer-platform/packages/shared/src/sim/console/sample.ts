@@ -46,11 +46,11 @@ export const SAMPLE_KEYS: readonly SampleKey[] = [
     created: 168,
     // biome-ignore format: one line a key is easier to compare
     daily: [932, 909, 1020, 916, 1021, 619, 587, 1052, 964, 1060, 993, 1008, 678, 741, 1049, 1083, 1188, 1276, 1201, 725, 820, 1108, 1319, 1191, 1166, 1170, 763, 851, 1220, 1210],
-    growth: 1.14,
+    growth: 2.3007,
     mix: { video: 0.716, edit: 0.217 },
     exact: [
       { video: 21_360, edit: 6468, total: 29_840 },
-      { video: 18_096, edit: 5936, total: 26_128 },
+      { video: 9288, edit: 2800, total: 12_970 },
     ],
     tags: [
       ["product-video", 0.3],
@@ -68,7 +68,7 @@ export const SAMPLE_KEYS: readonly SampleKey[] = [
     expires: 9,
     // biome-ignore format: one line a key is easier to compare
     daily: [482, 496, 466, 495, 434, 272, 288, 538, 508, 497, 543, 529, 317, 368, 585, 520, 577, 575, 638, 385, 344, 675, 537, 593, 657, 558, 386, 339, 666, 642],
-    growth: 1.1455,
+    growth: 2.27634,
     mix: { video: 0.82, edit: 0.1 },
     tags: [
       ["customer-1182", 0.24],
@@ -84,7 +84,7 @@ export const SAMPLE_KEYS: readonly SampleKey[] = [
     created: 120,
     // biome-ignore format: one line a key is easier to compare
     daily: [70, 66, 74, 61, 71, 43, 43, 67, 79, 83, 70, 76, 37, 49, 78, 90, 85, 70, 74, 52, 40, 78, 70, 69, 67, 92, 44, 47, 81, 84],
-    growth: 1.026,
+    growth: 2.42169,
     mix: { video: 0.72, edit: 0 },
     tags: [["social", 0.5]],
   },
@@ -97,7 +97,7 @@ export const SAMPLE_KEYS: readonly SampleKey[] = [
     created: 166,
     // biome-ignore format: one line a key is easier to compare
     daily: [52, 32, 41, 44, 52, 10, 10, 37, 40, 39, 52, 54, 7, 7, 36, 36, 42, 45, 36, 6, 8, 39, 44, 54, 47, 43, 9, 11, 31, 36],
-    growth: 0.94,
+    growth: 1.5873,
     mix: { video: 0.6, edit: 0 },
     tags: [],
   },

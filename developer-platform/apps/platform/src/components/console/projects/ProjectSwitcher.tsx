@@ -17,7 +17,7 @@ import { Dialog } from "@repo/shared/ui/dialog";
 import { Input } from "@repo/shared/ui/field";
 import { ChevronsUpDown, Plus } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useOnline } from "../../playground/hooks";
 import { setQuery } from "../use-query";
 
@@ -35,6 +35,7 @@ export const ProjectSwitcher = localized(function ProjectSwitcher() {
   const [submitted, setSubmitted] = useState(false);
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const created = useRef(false);
   if (!state?.account) return null;
 
   const projects = projectsOf(state);
@@ -65,6 +66,7 @@ export const ProjectSwitcher = localized(function ProjectSwitcher() {
         projects: [...before.projects, project],
         projectId: project.id,
       }));
+      created.current = true;
       setOpen(false);
       router.push(`${to(ROUTES.home)}?new`);
     }, REQUEST_MS);
@@ -80,6 +82,7 @@ export const ProjectSwitcher = localized(function ProjectSwitcher() {
             setName("");
             setSubmitted(false);
             setFailed(false);
+            created.current = false;
             setOpen(true);
           },
         }}
@@ -148,7 +151,11 @@ export const ProjectSwitcher = localized(function ProjectSwitcher() {
         keepOpenOutside={busy}
         onClose={close}
         open={open}
-        returnTo={() => document.getElementById(TRIGGER)}
+        returnTo={() =>
+          created.current
+            ? document.querySelector<HTMLElement>("main h1")
+            : document.getElementById(TRIGGER)
+        }
         title={t("New project")}
       >
         <form

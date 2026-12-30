@@ -58,7 +58,7 @@ export const Usage = localized(function Usage() {
 function UsagePage(view: Console) {
   const { state, project, keys } = view;
   const text = useText();
-  const { t, to, clock, credits, dollars, number, percent, count } = text;
+  const { t, to, clock, credits, dollars, number, count } = text;
   const online = useOnline();
   const now = useClock(30_000);
   const query = useQuery();
@@ -149,31 +149,26 @@ function UsagePage(view: Console) {
   const updated = t("Credits update hourly, last at {time}.", {
     time: clock(lastUpdate(now)),
   });
-  const rise = change(usage.credits, usage.previous);
   const days = daysIn(range);
+  const { previous } = usage;
+  const before = { cost: dollars(previous / 100) };
   // Today has only just begun, so comparing it with a whole day misleads.
   const compared =
-    rise === null || dates.preset === "today"
+    previous === 0 || dates.preset === "today"
       ? ""
-      : Math.round(rise * 100) === 0
+      : usage.credits >= previous
         ? count(
             days,
-            "the same as the day before",
-            "the same as the {count} days before",
+            "up from {cost} the day before",
+            "up from {cost} the {count} days before",
+            before,
           )
-        : rise > 0
-          ? count(
-              days,
-              "up {percent} on the day before",
-              "up {percent} on the {count} days before",
-              { percent: percent(rise) },
-            )
-          : count(
-              days,
-              "down {percent} on the day before",
-              "down {percent} on the {count} days before",
-              { percent: percent(-rise) },
-            );
+        : count(
+            days,
+            "down from {cost} the day before",
+            "down from {cost} the {count} days before",
+            before,
+          );
 
   return (
     <>
@@ -566,7 +561,7 @@ function DayTable({
   return (
     <div className="grid gap-3">
       {series.length > 1 && (
-        <div className="flex items-center justify-between gap-3 md:hidden">
+        <div className="compare flex items-center justify-between gap-3 md:hidden">
           <span className="text-secondary text-text-secondary">
             {compareLabel}
           </span>

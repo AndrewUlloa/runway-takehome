@@ -26,9 +26,7 @@ describe("the sample account", () => {
       "sample-staging": 1000,
       "sample-load-test": 500,
     });
-    expect(Math.round(100 * (change(month.credits, month.previous) ?? 0))).toBe(
-      14,
-    );
+    expect(month.previous).toBe(20_980);
   });
 
   it("gives every key the daily credits in the design", () => {
@@ -51,7 +49,7 @@ describe("the sample account", () => {
     ]);
     expect(
       models.map((m) => Math.round(100 * (change(m.credits, m.previous) ?? 0))),
-    ).toEqual([18, 9, -4]);
+    ).toEqual([130, 131, 128]);
   });
 
   it("agrees with the requests it lists", () => {

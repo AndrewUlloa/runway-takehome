@@ -41,7 +41,7 @@ button.project > svg {
 }
 
 .header-environment {
-  margin-inline-start: var(--space-12);
+  flex: none;
 }
 
 @media (width < 768px) {
@@ -59,6 +59,7 @@ button.project > svg {
 }
 
 .console-head > .console-buttons {
+  display: flex;
   flex: 0 1 auto;
 }
 
@@ -102,6 +103,10 @@ button.project > svg {
   margin: 0;
   padding: 0;
   border: 0;
+}
+
+:is(.filters, .console-buttons, .compare) [data-slot] {
+  white-space: nowrap;
 }
 
 /* Notices */
@@ -427,6 +432,14 @@ button.project > svg {
   vertical-align: middle;
 }
 
+/* The name has a second line here, and the swatch stays beside the first. */
+@media (width < 1024px) {
+  .figures[data-kind="totals"] tbody th > .swatch {
+    margin-block-start: 7px;
+    vertical-align: top;
+  }
+}
+
 @media (width >= 1024px) {
   .figures[data-kind="totals"] {
     table-layout: fixed;
@@ -743,6 +756,8 @@ button.project > svg {
 
   .request-copy [data-slot="button"] {
     width: 100%;
+    min-height: var(--size-control-l);
+    border-radius: var(--radius-xl);
   }
 
   .search-field {
@@ -758,9 +773,8 @@ button.project > svg {
     height: 58px;
   }
 
-  .figures[data-kind="totals"] tbody th > .swatch {
-    margin-block-start: 7px;
-    vertical-align: top;
+  .figures[data-kind="totals"] :is(th, td):nth-child(3) {
+    padding-inline-end: 0;
   }
 
   .figures[data-kind="days"] :is(tbody, tfoot) :is(th, td) {

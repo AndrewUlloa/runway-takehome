@@ -104,6 +104,9 @@ ${entry(ROUTES.playground)}
 ${entry(ROUTES.signUp)}
 ${entry(ROUTES.credits)}
 ${entry(ROUTES.keys)}
+${entry(ROUTES.home)}
+${entry(ROUTES.usage)}
+${entry(ROUTES.requests)}
 
 ${more()}## Reference
 

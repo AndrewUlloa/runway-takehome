@@ -3,6 +3,7 @@
 import { stopwatch } from "@repo/shared/content/format";
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
+import { cn } from "@repo/shared/lib/utils";
 import {
   type ApiRequest,
   CONSOLE_MODELS,
@@ -75,17 +76,12 @@ function RequestList({
   const [pausedAt, setPausedAt] = useState<number | null>(null);
   /** While someone works in the list, newer requests than this wait. */
   const [heldAt, setHeldAt] = useState<number | null>(null);
-  const [offlineAt, setOfflineAt] = useState<number | null>(null);
   const [length, setLength] = useState(PAGE);
   const [search, setSearch] = useState("");
   const [searching, setSearching] = useState(false);
   const list = useRef<HTMLDivElement>(null);
   const field = useRef<HTMLInputElement>(null);
   const opener = useRef<HTMLButtonElement>(null);
-
-  useEffect(() => {
-    setOfflineAt(online ? null : Date.now());
-  }, [online]);
 
   // Back from a request, focus returns to its row.
   useEffect(() => {
@@ -99,7 +95,7 @@ function RequestList({
         ?.focus();
   }, [from]);
 
-  const now = pausedAt ?? offlineAt ?? clockNow;
+  const now = pausedAt ?? clockNow;
   const all = requestsOf(state, project.id, now);
   const arrivals = pausedAt
     ? requestsOf(state, project.id, clockNow, 1).filter(
@@ -250,7 +246,7 @@ function RequestList({
               />
               <button
                 aria-label={search ? t("Clear search") : t("Close search")}
-                className={buttonVariants({ size: "icon" })}
+                className={cn(buttonVariants({ size: "icon" }), "absolute!")}
                 data-slot="button"
                 onClick={() => {
                   if (search) {
@@ -350,31 +346,6 @@ function RequestList({
           </Message>
         ) : (
           <>
-            {waiting.length > 0 && (
-              <Button
-                className="w-full"
-                onClick={() => {
-                  setHeldAt(Date.now());
-                  requestAnimationFrame(() =>
-                    [
-                      ...(list.current?.querySelectorAll<HTMLElement>(
-                        "[data-id]",
-                      ) ?? []),
-                    ]
-                      .find((link) => link.offsetParent)
-                      ?.focus(),
-                  );
-                }}
-                size="page"
-                variant="secondary"
-              >
-                {count(
-                  waiting.length,
-                  "Show {count} new request",
-                  "Show {count} new requests",
-                )}
-              </Button>
-            )}
             {/* biome-ignore lint/a11y/noStaticElementInteractions: it only notices that focus is inside */}
             <div
               onBlur={(event) => {
@@ -382,8 +353,34 @@ function RequestList({
                   setHeldAt(null);
               }}
               onFocus={() => setHeldAt((held) => held ?? Date.now())}
+              className="grid gap-3"
               ref={list}
             >
+              {waiting.length > 0 && (
+                <Button
+                  className="w-full"
+                  onClick={() => {
+                    setHeldAt(Date.now());
+                    requestAnimationFrame(() =>
+                      [
+                        ...(list.current?.querySelectorAll<HTMLElement>(
+                          "[data-id]",
+                        ) ?? []),
+                      ]
+                        .find((link) => link.offsetParent)
+                        ?.focus(),
+                    );
+                  }}
+                  size="page"
+                  variant="secondary"
+                >
+                  {count(
+                    waiting.length,
+                    "Show {count} new request",
+                    "Show {count} new requests",
+                  )}
+                </Button>
+              )}
               <RequestTable keys={keys} now={now} requests={shown} />
             </div>
             <div className="after-list">

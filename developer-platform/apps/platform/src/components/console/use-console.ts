@@ -3,15 +3,19 @@ import { PLAYGROUND } from "@repo/shared/sim/console/ledger";
 import type { ApiKey } from "@repo/shared/sim/keys";
 import { currentProject, keysOf } from "@repo/shared/sim/projects";
 import { useEffect, useState } from "react";
+import { useOnline } from "../playground/hooks";
 import { useWholeAccount } from "./use-account";
 
-/** The current time, updated often enough for what a page shows. */
+/** The current time, updated often enough for what a page shows. It stops while
+ * the visitor is offline, as real data would. */
 export function useClock(everyMs: number) {
   const [now, setNow] = useState(() => Date.now());
+  const online = useOnline();
   useEffect(() => {
+    if (!online) return;
     const timer = setInterval(() => setNow(Date.now()), everyMs);
     return () => clearInterval(timer);
-  }, [everyMs]);
+  }, [everyMs, online]);
   return now;
 }
 

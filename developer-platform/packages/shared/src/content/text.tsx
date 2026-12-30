@@ -20,7 +20,8 @@ import { fill, type Lang, localPath } from "./locales";
 
 export interface Words {
   lang: Lang;
-  strings: Record<string, string>;
+  /** A text without a translation shows in English. */
+  strings: Record<string, string | undefined>;
 }
 
 /** Text and formats in one language. Pass English to `t`. */
