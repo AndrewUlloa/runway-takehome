@@ -534,7 +534,7 @@ The import, credit, sign-up, restricted and shared pages pass. The Enterprise im
 
 Files: the exports dated 00:41 to 00:42 UTC, and `playground.md` at `6768b99`. Viewed: the terms, report, sharing, gift, credit and run state boards, and the gift, suspended and failed run pages, each at one size. English only. The ID check and import boards were not viewed again.
 
-DR11 to DR27 are fixed. Two points remain.
+DR11 to DR27 are fixed. The two points below came out of this round, and both are now in: DR28 in `playground.md` at `8ae8d04`, and DR29 in the terms board exported at 00:45 UTC. Nothing is open on the playground.
 
 | ID | Level | Screen | Change |
 | --- | --- | --- | --- |
