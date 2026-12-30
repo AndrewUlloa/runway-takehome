@@ -39,7 +39,7 @@ Rules for going live:
 | Playground | `/playground` | PLY-1 to PLY-5 | Fail | Pass, on the corrected drawings | Pass, PLY-1 to PLY-4 | Passes |
 | Component reference | `/components` | None | Not applicable | Not applicable | Not applicable | Not reviewed |
 
-The built pages were checked again in local builds, up to `31746d4`, and both blocking findings (BLD-A and BLD-B) are fixed. All docs pages pass at `0d50d9f`. In the console, everything built passes in English except Project settings: if the connection drops with a dialog open, the main button turns off without saying why. The live version doesn't have the last fixes to Home, Requests and key details yet (PR 45). No real screen reader, Safari, Firefox or phone has been used yet.
+The built pages were checked again in local builds, up to `f1040dc`. One blocking finding is open (BLD-S): in high contrast colors, menus and lists in the console and playground don't show which item someone is on. The style is shared, and the console build thread has it. All docs pages pass at `0d50d9f`. The other console pages pass in English, Project settings included. In the other languages they pass once their translations (PR 48) are live. Model Routers fails and isn't translated yet. The live version doesn't have the last fixes to Home, Requests and key details yet (PR 45). No real screen reader, Safari, Firefox or phone has been used yet.
 
 All but the component reference also exist in Japanese, Korean, French and Brazilian Portuguese. `llms.txt`, `llms-full.txt`, `openapi.json`, the Markdown versions and the agent skill are live too.
 
@@ -150,11 +150,11 @@ The flow review has read 29 of these flows as designs: 28 pass, and KEY-6 waits 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
 | Performance | USE-2, INT-3 | R2 | Passes flow and accessibility, visual open |
-| Limits | LIM-1, LIM-2, LIM-3 | R2 | Passes flow. LIM-1 and LIM-2 pass accessibility, and LIM-3 has a small gap. Visual open |
-| Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | Passes flow, with how to stop autobilling now beside the button at every size (DR35). BIL-2 and BIL-5 pass accessibility, and BIL-3 has a small gap. Visual open |
+| Limits | LIM-1, LIM-2, LIM-3 | R2 | Passes flow. Passes accessibility. Visual open |
+| Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | Passes flow, with how to stop autobilling now beside the button at every size (DR35). Passes accessibility. Visual open |
 | Key expiry, rotation and caps | KEY-2, KEY-3, KEY-5, KEY-7 | R2 | Passes flow and accessibility, visual open |
 | Project settings and environments, `/console/settings` | PRJ-2, PRJ-3 | R2 | Passes all three. In the next publish, PR 40 |
-| Model Routers, `/console/routers` | PRJ-4 | R2 | Passes all three. Built, PR 46. The notice about a retiring model waits for the retired models pages |
+| Model Routers, `/console/routers` | PRJ-4 | R2 | The design passes all three. Built, PR 46, but the built page fails accessibility: BLD-S, English text marked as another language, and where focus goes after a cancelled delete. The notice about a retiring model waits for the retired models pages |
 | Webhooks | INT-1 | R2 | Passes flow and accessibility, visual open |
 | Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | POL-2 and POL-3 pass flow and accessibility, visual open. ACC-4 not drawn |
 | Retired models | INT-2 | R2 | Passes flow and accessibility, visual open |
@@ -163,7 +163,7 @@ The flow review has read 29 of these flows as designs: 28 pass, and KEY-6 waits 
 | Member requests | ACC-8 | R3 | Passes flow and accessibility, last visual check open |
 | Overview | USE-4 | R3 | Not drawn |
 | Large and scheduled exports | USE-5 | R3 | Not drawn |
-| A leaver's keys | KEY-6 | R3 | Fails flow: it isn't clear when a removed person loses access (T78). The console and Members threads have to agree on one order |
+| A leaver's keys | KEY-6 | R3 | Passes accessibility. Fails flow until the Members thread fixes one dialog, R3-Members-12 (T78) |
 | Connections | PLY-6 | R3 | Not in the console plan |
 
 ## 6. Enterprise
