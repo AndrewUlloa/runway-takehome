@@ -2,16 +2,12 @@
 // Quickstart, so an answer can't say something that the page doesn't.
 
 import { ROUTES } from "@repo/shared/content/links";
-import {
-  ADD_CREDITS,
-  quickstart,
-  THROTTLED,
-} from "@repo/shared/content/quickstart";
 import { BY_LANGUAGE, byLanguage, SAVE_KEY } from "@repo/shared/content/setup";
 import { translator } from "@repo/shared/content/translate";
 import { codeFor, LANGUAGES, type Language } from "@repo/shared/sim/code";
 import { QUICKSTART } from "@repo/shared/sim/presets";
 import type { Answer, Block } from "./ask-match";
+import { ADD_CREDITS, quickstart, THROTTLED } from "./quickstart";
 
 const page = quickstart("en");
 const t = translator("en");

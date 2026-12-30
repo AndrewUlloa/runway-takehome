@@ -4,7 +4,7 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { LOCALES } from "./locales";
-import type { Page } from "./pages";
+import type { Page } from "./page";
 import { absolute, SITE_NAME } from "./site";
 
 export type Tag =

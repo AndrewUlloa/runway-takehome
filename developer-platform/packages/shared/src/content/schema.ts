@@ -1,5 +1,5 @@
 import { LOCALES } from "./locales";
-import type { Page } from "./pages";
+import type { Page } from "./page";
 import { AUTHOR, absolute, SITE_NAME } from "./site";
 import { translator } from "./translate";
 

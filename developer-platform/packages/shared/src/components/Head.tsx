@@ -3,21 +3,20 @@
 // the tags into the head.
 
 import { LOCALES } from "../content/locales";
-import { findPage } from "../content/pages";
+import type { Page } from "../content/page";
 import { structuredData } from "../content/schema";
 import { absolute, HIDDEN } from "../content/site";
 import { socialTags } from "../content/social";
 import { translator } from "../content/translate";
 
 interface Props {
-  path: string;
-  /** Left out when content/pages.ts has them. */
+  page?: Page;
+  /** Only for a page that isn't in the list, or to replace its own. */
   title?: string;
   description?: string;
 }
 
-export function Head({ path, ...props }: Props) {
-  const page = findPage(path);
+export function Head({ page, ...props }: Props) {
   const title =
     props.title ??
     translator(page?.lang ?? "en")("{page} · Runway Dev concept", {

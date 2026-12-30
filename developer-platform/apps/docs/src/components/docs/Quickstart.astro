@@ -7,12 +7,7 @@ import { CopyButton } from "@repo/shared/CopyButton";
 import { keepHyphens } from "@repo/shared/content/format";
 import { ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
-import {
-  ADD_CREDITS,
-  quickstart,
-  THROTTLED,
-  UPDATED,
-} from "@repo/shared/content/quickstart";
+import { UPDATED } from "@repo/shared/content/page";
 import { byLanguage, SAVE_KEY } from "@repo/shared/content/setup";
 import { translator, wordsFor } from "@repo/shared/content/translate";
 import { QUICKSTART } from "@repo/shared/sim/presets";
@@ -21,6 +16,7 @@ import { ArrowUpRight, ChevronDown, ChevronRight, Info } from "lucide-react";
 import models from "../../assets/art/choose-a-model.png";
 import live from "../../assets/art/go-live.png";
 import still from "../../assets/art/start-from-an-image.png";
+import { ADD_CREDITS, quickstart, THROTTLED } from "../../content/quickstart";
 import Docs from "../../layouts/Docs.astro";
 import { ByLanguage, Install } from "./ByLanguage";
 import { CopyPage } from "./CopyPage";

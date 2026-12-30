@@ -1,7 +1,7 @@
-import { quickstart } from "@repo/shared/content/quickstart";
 import { describe, expect, it } from "vitest";
 import { ANSWERS, SUGGESTIONS } from "./ask";
 import { findAnswer } from "./ask-match";
+import { quickstart } from "./quickstart";
 
 const find = (question: string) => findAnswer(ANSWERS, question)?.id ?? null;
 

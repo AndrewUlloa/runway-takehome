@@ -1,79 +1,12 @@
-// Every page a reader or an assistant should find. The /components page is for
-// design review, so it isn't listed.
+// The playground, console and sign-up, as search engines, link previews and
+// assistants read them. Both apps use this: the platform for each page's tags,
+// and the docs for the Markdown, llms.txt and sitemap.
 
 import { MODELS } from "../sim/request";
 import { TRIAL_CREDITS } from "../sim/store";
 import { ROUTES } from "./links";
-import { LANGS, type Lang, localPath } from "./locales";
-import { link, markdownPage } from "./markdown";
-import { quickstart, UPDATED } from "./quickstart";
-import { type Translate, translator } from "./translate";
-
-export interface Page {
-  path: string;
-  lang: Lang;
-  /** This page in each language, itself included. */
-  versions: readonly { lang: Lang; path: string }[];
-  title: string;
-  /** For search results and link previews. */
-  description: string;
-  /** One line for llms.txt. */
-  summary: string;
-  updated: string;
-  schema: "TechArticle" | "WebPage";
-  /** The link image, named in imagery/pages.json, and what its alt text says. */
-  art: { file: string; alt: Partial<Record<Lang, string>> & { en: string } };
-  markdown: string;
-}
-
-const versionsOf = (path: string) =>
-  LANGS.map((lang) => ({ lang, path: localPath(path, lang) }));
-
-interface Entry extends Pick<Page, "path" | "title" | "summary" | "art"> {
-  /** For search results and link previews. Translated pages also use it in
-   * place of the summary. */
-  description: string;
-  related: readonly string[];
-  /** Each {link} in a text goes to the next address after it. */
-  body: (t: Translate, linked: Linked, colon: string) => string;
-}
-type Linked = (text: string, ...paths: string[]) => string;
-
-/** One page in every language. */
-const page = ({ path, related, body, ...entry }: Entry): Page[] => {
-  const versions = versionsOf(path);
-  return versions.map((version): Page => {
-    const { lang } = version;
-    const t = translator(lang);
-    const title = t(entry.title);
-    const description = t(entry.description);
-    const summary = lang === "en" ? entry.summary : description;
-    const linked: Linked = (text, ...paths) => {
-      let next = 0;
-      return t(text).replace(/\[([^\]]+)\]/g, (_, label) =>
-        link(label, localPath(paths[next++], lang)),
-      );
-    };
-    return {
-      ...version,
-      versions,
-      title,
-      description,
-      summary,
-      art: entry.art,
-      updated: UPDATED,
-      schema: "WebPage",
-      markdown: markdownPage({
-        title,
-        description: summary,
-        path: version.path,
-        updated: UPDATED,
-        related: related.map((to) => localPath(to, lang)),
-        body: body(t, linked, lang === "fr" ? "\u00a0:" : ":"),
-      }),
-    };
-  });
-};
+import { type Lang, localPath } from "./locales";
+import { page } from "./page";
 
 const MODEL_ROWS = [
   { model: MODELS.gen4_image, id: "gen4_image", price: "5 an image at 720p" },
@@ -81,34 +14,7 @@ const MODEL_ROWS = [
   { model: MODELS.aleph2, id: "aleph2", price: "28 a second, 56 at least" },
 ];
 
-const versions = versionsOf(ROUTES.quickstart);
-const QUICKSTARTS = versions.map(({ lang, path }): Page => {
-  const { title, description, markdown } = quickstart(lang);
-  return {
-    path,
-    lang,
-    versions,
-    title,
-    description,
-    summary: description,
-    updated: UPDATED,
-    schema: "TechArticle",
-    art: {
-      file: "guides-quickstart",
-      alt: {
-        en: "Make your first video. Quickstart. Runway Dev",
-        ja: "最初の動画を作る. クイックスタート. Runway Dev",
-        ko: "첫 번째 동영상 만들기. 빠른 시작. Runway Dev",
-        fr: "Créez votre première vidéo. Guide de démarrage. Runway Dev",
-        "pt-br": "Crie seu primeiro vídeo. Guia rápido. Runway Dev",
-      },
-    },
-    markdown,
-  };
-});
-
-export const PAGES: readonly Page[] = [
-  ...QUICKSTARTS,
+export const PLATFORM_PAGES = [
   ...page({
     path: ROUTES.signUp,
     title: "Create your account",
@@ -229,7 +135,10 @@ ${linked("Next: [make the same call from code].", ROUTES.quickstart)}
   }),
 ];
 
-export const findPage = (path: string) => {
-  const clean = path.replace(/\/$/, "");
-  return PAGES.find((entry) => entry.path === clean);
-};
+/** One of these pages, in one language. */
+export function platformPage(route: string, lang: Lang) {
+  const path = localPath(route, lang);
+  const found = PLATFORM_PAGES.find((entry) => entry.path === path);
+  if (!found) throw new Error(`Add ${path} to platform-pages.ts.`);
+  return found;
+}

@@ -5,6 +5,7 @@ import { type Lang, LOCALES } from "@repo/shared/content/locales";
 import { THEME_SCRIPT } from "@repo/shared/content/theme-script";
 import { translator } from "@repo/shared/content/translate";
 import { Head } from "@repo/shared/Head";
+import { findPage } from "../content/pages";
 
 interface Props {
   /** Left out when content/pages.ts has them. */
@@ -21,7 +22,7 @@ const { title, description, lang = "en" } = Astro.props;
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <Head path={Astro.url.pathname} title={title} description={description} />
+    <Head page={findPage(Astro.url.pathname)} title={title} description={description} />
     <script is:inline set:html={THEME_SCRIPT} />
   </head>
   <body>

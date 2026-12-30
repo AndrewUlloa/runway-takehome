@@ -1,7 +1,7 @@
 // Vercel runs this before it looks for a file. It gives assistants Markdown
 // when they ask for it, and tells every reader where to find it.
 // The build reads the matcher as text, so the paths are written out here. A
-// test checks them against src/docs/pages.ts.
+// test checks them against apps/docs/src/content/pages.ts.
 
 import { next, rewrite } from "@vercel/functions";
 

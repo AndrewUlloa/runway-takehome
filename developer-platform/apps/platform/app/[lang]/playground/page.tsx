@@ -1,5 +1,6 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { localPath } from "@repo/shared/content/locales";
+import { platformPage } from "@repo/shared/content/platform-pages";
 import { translator, wordsFor } from "@repo/shared/content/translate";
 import { Head } from "@repo/shared/Head";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
@@ -58,7 +59,7 @@ export default async function PlaygroundPage({
       sidebar={nav}
       workspace
     >
-      <Head path={localPath(ROUTES.playground, lang)} />
+      <Head page={platformPage(ROUTES.playground, lang)} />
       <noscript>
         <p className="p-(--space-panel-padding)">
           {t("This demo needs JavaScript, because it runs in your browser.")}

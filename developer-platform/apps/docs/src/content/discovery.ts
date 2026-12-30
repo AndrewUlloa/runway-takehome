@@ -4,7 +4,6 @@ import { createHash } from "node:crypto";
 import { ROUTES } from "@repo/shared/content/links";
 import { LOCALES } from "@repo/shared/content/locales";
 import { fence, link } from "@repo/shared/content/markdown";
-import { PAGES } from "@repo/shared/content/pages";
 import { BY_LANGUAGE, SAVE_KEY } from "@repo/shared/content/setup";
 import {
   absolute,
@@ -21,6 +20,7 @@ import {
   MAX_SEED,
   MODELS,
 } from "@repo/shared/sim/request";
+import { PAGES } from "./pages";
 
 const model = MODELS["gen4.5"];
 

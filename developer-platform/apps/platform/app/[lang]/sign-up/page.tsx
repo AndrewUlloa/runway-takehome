@@ -1,5 +1,6 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { localPath } from "@repo/shared/content/locales";
+import { platformPage } from "@repo/shared/content/platform-pages";
 import { translator, wordsFor } from "@repo/shared/content/translate";
 import { Head } from "@repo/shared/Head";
 import { cn } from "@repo/shared/lib/utils";
@@ -32,7 +33,7 @@ export default async function SignUpPage({
       lang={lang}
       route={ROUTES.signUp}
     >
-      <Head path={localPath(ROUTES.signUp, lang)} />
+      <Head page={platformPage(ROUTES.signUp, lang)} />
       <SignUp words={wordsFor(lang, "shared", "sign-up")} />
     </PlatformShell>
   );

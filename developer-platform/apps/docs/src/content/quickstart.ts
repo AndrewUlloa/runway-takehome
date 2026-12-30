@@ -1,17 +1,18 @@
-import { codeFor } from "../sim/code";
-import { QUICKSTART } from "../sim/presets";
+import { credits, dollars } from "@repo/shared/content/format";
+import { ROUTES } from "@repo/shared/content/links";
+import { type Lang, localPath } from "@repo/shared/content/locales";
+import { fence, link, markdownPage } from "@repo/shared/content/markdown";
+import { UPDATED } from "@repo/shared/content/page";
+import { BY_LANGUAGE, SAVE_KEY } from "@repo/shared/content/setup";
+import { longDate, translator } from "@repo/shared/content/translate";
+import { codeFor } from "@repo/shared/sim/code";
+import { QUICKSTART } from "@repo/shared/sim/presets";
 import {
   API_VERSION,
   creditCost,
   MODELS,
   USD_PER_CREDIT,
-} from "../sim/request";
-import { credits, dollars } from "./format";
-import { ROUTES } from "./links";
-import { type Lang, localPath } from "./locales";
-import { fence, link, markdownPage } from "./markdown";
-import { BY_LANGUAGE, SAVE_KEY } from "./setup";
-import { longDate, translator } from "./translate";
+} from "@repo/shared/sim/request";
 
 const model = MODELS["gen4.5"];
 const price = creditCost(QUICKSTART);
@@ -21,7 +22,6 @@ const SUMMARY =
   "Send one prompt and download a five-second clip. Allow about ten minutes.";
 /** For search results and link previews, where the page around it is missing. */
 const DESCRIPTION = `Turn a text prompt into a five-second video with the Runway API and Gen-4.5. Samples for the command line, Python, Node.js, Go and cURL. Costs ${dollars(price * USD_PER_CREDIT)}.`;
-export const UPDATED = "2026-12-29";
 
 const HEADINGS = [
   { id: "before-you-start", label: "Before you start" },

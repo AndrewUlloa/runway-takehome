@@ -6,7 +6,6 @@ import {
   localPath,
   TRANSLATED,
 } from "@repo/shared/content/locales";
-import { findPage, PAGES } from "@repo/shared/content/pages";
 import { structuredData } from "@repo/shared/content/schema";
 import { HIDDEN, SITE, SOURCE } from "@repo/shared/content/site";
 import { socialTags } from "@repo/shared/content/social";
@@ -22,6 +21,7 @@ import {
   skill,
   skillIndex,
 } from "./discovery";
+import { findPage, PAGES } from "./pages";
 
 /** A path in the workspace. */
 const repo = (path: string) => new URL(`../../../../${path}`, import.meta.url);

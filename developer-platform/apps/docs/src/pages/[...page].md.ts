@@ -1,5 +1,5 @@
-import { PAGES } from "@repo/shared/content/pages";
 import type { APIRoute, GetStaticPaths } from "astro";
+import { PAGES } from "../content/pages";
 
 /** Each page as Markdown, at its own address plus ".md". */
 export const getStaticPaths = (() =>

@@ -1,5 +1,5 @@
 import { ROUTES } from "@repo/shared/content/links";
-import { localPath } from "@repo/shared/content/locales";
+import { platformPage } from "@repo/shared/content/platform-pages";
 import { wordsFor } from "@repo/shared/content/translate";
 import { Head } from "@repo/shared/Head";
 import { Billing } from "../../../../src/components/console/Billing";
@@ -11,7 +11,7 @@ export default async function BillingPage({
   const lang = await langOf(params);
   return (
     <>
-      <Head path={localPath(ROUTES.credits, lang)} />
+      <Head page={platformPage(ROUTES.credits, lang)} />
       <Billing words={wordsFor(lang, "shared", "billing")} />
     </>
   );
