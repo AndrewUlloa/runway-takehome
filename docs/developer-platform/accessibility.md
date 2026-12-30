@@ -375,7 +375,7 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | PLY-3 | `ready`, `running`, `run-*`, `playing`, `original-shown`, `field-errors`, `outage`, files dated 30 December 2026 00:45 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | PLY-4 | `create-key`, `save-key*`, `copied`, `copy-failed`, `close-without-copying`, `menu-languages`, files dated 30 December 2026 00:45 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | PLY-10, and the page for a shared comparison (PLY-7) | `compare-*`, `shared-comparison-*`, files dated 30 December 2026 01:30 to 01:47 UTC, notes at commit 19f722b | Pass | Pass | Pass | Design only. The share dialog is in the next row. Keyboard, screen reader and zoom not checked |
-| PLY-7, share menu and share dialog | `menu-share-*`, `states-sharing`, files dated 30 December 2026 01:55 UTC, notes at commit 19f722b | In review | In review | Fail | PLY-7-A on phone and tablet, PLY-7-B, PLY-7-C and PLY-7-D at every size |
+| PLY-7, share menu and share dialog | `menu-share-*`, `share-form-*`, `share-ready-*`, `states-sharing`, files dated 30 December 2026 02:00 to 02:01 UTC, notes at commit bfb00c9 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | All emails | 134 emails, 5 languages, built from commit c0fbb88. Phone is 390 px, desktop is 640 px, tablet does not apply | Pass | Not applicable | Pass | EM-A to EM-G are fixed. Email clients and screen readers not checked |
 
 Design tokens passed on 29 December 2026, after the requested changes were rechecked. See "Design system tokens".
@@ -501,14 +501,14 @@ Notes that do not block:
 
 #### Share dialog findings (PLY-7)
 
-I reviewed the share menu and the six share and link-ready drawings on the `states-sharing` board, which is dark only. The report and removal forms on that board were not part of this review. Contrast is fine: checkbox outlines measure 3.5:1, and "Create link" while off measures 6.5:1. The menu has no problems.
+I reviewed the share menu, every `share-form` and `share-ready` image, and the share and link-ready drawings on the `states-sharing` board, which is dark only. The report and removal forms on that board were not part of this review. Contrast is fine: checkbox outlines measure 3.5:1 in dark and 3.3:1 in light, and "Create link" while off measures 6.5:1. The menu has no problems.
 
 | ID | Size | Needed before a pass |
 | --- | --- | --- |
-| PLY-7-A | Phone, tablet | **Open.** The dialog is drawn at one size, in dark only. Draw the comparison version, which is the longest, at 390 and 768 px with one of them in light, and at 320 px. On a short screen the form scrolls and the buttons stay reachable |
-| PLY-7-B | All | **Open, blocking.** "Your link is ready" has only Preview page and Copy link, so there is no visible way to close it. Escape does not help on a phone. Add Done or a close button |
-| PLY-7-C | All | **Open.** The notes must cover "Creating link", a failed link, 30 seconds with no answer, and a failed copy of the link. Create link keeps focus while off and points to the reason: the rights box, or two results needed. The two results message is announced politely |
-| PLY-7-D | All | **Open.** A comparison has one description for two or more results. Say what each video is called on the public page, so that no two read the same. Mark the description as optional, because it can be left empty |
+| PLY-7-A | Phone, tablet | Fixed. The comparison form is drawn at 1440, 768 and 390 px in both themes, and at 320 px. The form scrolls, and the title, Close and the buttons stay in view |
+| PLY-7-B | All | Fixed. The link-ready step has Done and Close, and the gift link step has Done |
+| PLY-7-C | All | Fixed. The notes and drawings cover creating, a failed link, 30 seconds with no answer and a failed copy. Create link shows its reason beside it |
+| PLY-7-D | All | Fixed. The description is optional, and each video is named by its place and model, such as "Video 1 of 2, Gen-4.5" |
 
 #### Compare findings (PLY-10)
 
