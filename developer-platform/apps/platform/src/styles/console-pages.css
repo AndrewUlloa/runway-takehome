@@ -1038,7 +1038,7 @@ button.project > svg {
 
 @media (width >= 1024px) {
   .help {
-    grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 560px) minmax(240px, 1fr);
   }
 
   .key-body {
