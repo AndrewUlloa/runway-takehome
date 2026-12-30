@@ -1,6 +1,6 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 01:02 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 01:05 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
@@ -21,11 +21,11 @@ Rules for going live:
 
 | Group | Builder | Blocked by | Next |
 | --- | --- | --- | --- |
-| 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Home, usage, Requests, projects and low balance are live. Log in, reset password, support and key detail are in the next publish (PR 39). Translations have to be finished and checked, starting with French Home. Keyboard, screen reader and zoom checks need the built pages |
+| 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Home, usage, Requests, projects and low balance are live. Log in, reset password, support and key detail are in the next publish (PR 39). Translations have to be finished and checked, starting with French Home, which PR 40 corrects. Keyboard, screen reader and zoom checks need the built pages |
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility hasn't reviewed the new export | 118 pages are live, including the API reference. 91 model pages and the models list (PR 38) are in the next publish. Then recipes, Model Routers and Workflows |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
 | 4. Playground, other pages | Build the working playground | Visual and accessibility reviews of the corrected drawings. In flow, gifts, compare and shared links fail (P18 to P20) | Six pages are built (PR 29). Compare them with the corrected drawings, build Past runs, then publish |
-| 5. Console, later pages | Build remaining console pages | Design, for the rest. Project settings, environments and Model Routers pass all three reviews. Webhooks, API status, retired models, policy and Members wait only for visual. Nine flows have no screens yet, and Design API key console owns all of them | Project settings and Model Routers are built first, then the pages that wait for visual |
+| 5. Console, later pages | Build remaining console pages | Design, for the rest. Project settings, environments and Model Routers pass all three reviews. Webhooks, API status, retired models, policy and Members wait only for visual. Nine flows have no screens yet, and Design API key console owns all of them | Project settings is built (PR 40). Model Routers is next, then Enterprise, then the pages that wait for visual |
 | 6. Enterprise | Build remaining console pages | Four of the five flows pass all three reviews. The setup checklist waits only for a last visual check | Built after Model Routers |
 
 ## Live now
@@ -144,7 +144,7 @@ The flow review has read 24 of these flows as designs: 20 pass and 4 fail. The r
 | Limits | LIM-1, LIM-2, LIM-3 | R2 | LIM-1 and LIM-2 pass flow. LIM-3 fails: the form can't take a request for a higher buying limit (T67) |
 | Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | BIL-5 passes flow. BIL-2 fails: no monthly cap, way to stop, or total with tax (T65). BIL-3 fails: fixing the card and paying again isn't drawn (T66) |
 | Key expiry, rotation and caps | KEY-2, KEY-3, KEY-5, KEY-7 | R2 | Drawn |
-| Project settings and environments | PRJ-2, PRJ-3 | R2 | Passes all three |
+| Project settings and environments, `/console/settings` | PRJ-2, PRJ-3 | R2 | Passes all three. Built, PR 40 |
 | Model Routers | PRJ-4 | R2 | Passes all three |
 | Webhooks | INT-1 | R2 | Passes flow and accessibility, visual open |
 | Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | POL-2 and POL-3 pass flow and accessibility, visual open. ACC-4 not drawn |
