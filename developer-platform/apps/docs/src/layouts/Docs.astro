@@ -33,6 +33,8 @@ const versions = findPage(Astro.url.pathname)?.versions ?? [];
 // The answers are in English only so far.
 const hasAsk = lang === "en" && section !== "releases";
 const hasSidebar = section !== "releases";
+/** Until the docs home exists, the Quickstart stands in for it. */
+const home = resolve(ROUTES.home, lang) ?? localPath(ROUTES.quickstart, lang);
 const SITE_NAV = [
   { id: "docs", label: "Docs", path: ROUTES.home },
   { id: "models", label: "Models", path: ROUTES.models },
@@ -42,11 +44,11 @@ const SITE_NAV = [
 ---
 
 <Base {...Astro.props}>
-<Shell lang={lang} home={resolve(ROUTES.home, lang)} navLabel={t("Docs")}>
+<Shell lang={lang} home={home} navLabel={t("Docs")}>
   <Fragment slot="header">
     <nav class="site-nav" aria-label={t("Site")}>
       {SITE_NAV.map(({ id, label, path }) => {
-        const href = resolve(path, lang);
+        const href = id === "docs" ? home : resolve(path, lang);
         return href
           ? <a href={href} aria-current={id === section ? "true" : undefined}>{t(label)}</a>
           : <span>{t(label)}</span>;
