@@ -6,18 +6,18 @@ import {
   SelectValue,
 } from "@repo/shared/ui/select";
 import { useEffect } from "react";
-import { t } from "../../api/text";
 import { setVariant, useVariant } from "../../api/variant";
 
 interface Props {
   /** "model" or "mode", which is also its name in the address. */
   on: string;
+  label: string;
   first: string;
   tags: readonly string[];
 }
 
 /** Every model's fields are in the HTML, so this only picks what shows. */
-export function VariantPicker({ on, first, tags }: Props) {
+export function VariantPicker({ on, label, first, tags }: Props) {
   const current = useVariant(first);
 
   // A link can open the page at one model, such as ?model=veo3.1.
@@ -39,7 +39,6 @@ export function VariantPicker({ on, first, tags }: Props) {
     history.replaceState(history.state, "", url);
   };
 
-  const label = on === "mode" ? t("Mode") : t("Model");
   return (
     <Select onValueChange={choose} value={current}>
       <SelectTrigger aria-label={`${label}: ${current}`} variant="field">

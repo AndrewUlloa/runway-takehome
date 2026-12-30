@@ -1,0 +1,13 @@
+---
+import { TRANSLATED } from "@repo/shared/content/locales";
+import type { GetStaticPaths } from "astro";
+import Overview from "../../../components/api/Overview.astro";
+
+export const getStaticPaths = (() =>
+  TRANSLATED.map((lang) => ({
+    params: { lang },
+    props: { lang },
+  }))) satisfies GetStaticPaths;
+---
+
+<Overview {...Astro.props} />

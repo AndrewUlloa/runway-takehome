@@ -1,12 +1,15 @@
+import { TRANSLATED } from "@repo/shared/content/locales";
 import { describe, expect, it } from "vitest";
 import { llms, llmsFull } from "../content/discovery";
 import { findPage } from "../content/pages";
 import { SAMPLE_LANGUAGES, type SampleCode } from "../content/samples";
 import type { Group, Row } from "./fields";
 import { OPERATIONS } from "./operations";
-import { REFERENCE, REFERENCE_NAV } from "./reference";
+import { REFERENCE, REFERENCE_NAV, referenceIn } from "./reference";
 import { sampleIn } from "./sample-code";
 import spec from "./spec.json";
+import { textIn } from "./text";
+import translations from "./translations.json";
 
 /** A page's code: one sample, or one for each model or mode. */
 const samplesOf = ({ id, code, variants }: (typeof REFERENCE)[number]) =>
@@ -184,5 +187,35 @@ describe("the API reference", () => {
       );
       expect(["GET", "POST", "PATCH", "PUT", "DELETE"]).toContain(method);
     }
+  });
+
+  it("says the same in every language", () => {
+    const facts = (page: (typeof REFERENCE)[number]) =>
+      allRows(page).map(
+        ({ name, type, required, values, meanings, texts }) => ({
+          name,
+          type,
+          required,
+          values,
+          meanings: meanings.map(({ value }) => value),
+          texts: texts.length,
+        }),
+      );
+    for (const lang of TRANSLATED)
+      for (const [index, page] of referenceIn(lang).entries()) {
+        const english = REFERENCE[index];
+        expect(page.path).toBe(english.path);
+        expect(facts(page), `${page.id} in ${lang}`).toEqual(facts(english));
+      }
+  });
+
+  it("keeps the code and values of each text in its translations", () => {
+    const parts = (text: string) =>
+      [...new Set(text.match(/`[^`]*`|\{\w+\}|\]\([^)]*\)/g))].sort();
+    for (const [english, row] of Object.entries(translations))
+      for (const [lang, text] of Object.entries(row))
+        expect(parts(text), `${lang}: ${english}`).toEqual(parts(english));
+    expect(textIn("fr").number(1500)).toBe("1\u202f500");
+    expect(() => textIn("ja")("Not translated")).toThrow("No ja translation");
   });
 });

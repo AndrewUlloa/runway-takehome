@@ -1,9 +1,9 @@
 import { Code } from "@repo/shared/CodeBlock";
 import { CopyButton } from "@repo/shared/CopyButton";
+import { useText, type Words } from "@repo/shared/content/text";
 import { OptionSelect } from "@repo/shared/OptionSelect";
 import { useEffect, useState } from "react";
-import { sampleIn } from "../../api/sample-code";
-import { t } from "../../api/text";
+import { sampleIn, TAGS } from "../../api/sample-code";
 import { useVariant } from "../../api/variant";
 import { useSampleLanguage } from "../../content/sample-language";
 import {
@@ -18,7 +18,16 @@ interface Props {
   code: SampleCode;
   first?: string;
   more?: string;
+  words?: Words;
 }
+
+export const CODE_WORDS = [
+  "Code language",
+  "Copy {language} code",
+  "Couldn't load the code for {model}. This is {first}.",
+  "{language} code",
+  ...TAGS,
+];
 
 const OPTIONS = SAMPLE_LANGUAGES.map(({ id, label }) => ({ value: id, label }));
 /** Every language counts as there, because each one shows some code. */
@@ -28,7 +37,8 @@ const EVERY = Object.fromEntries(
 
 /** The request in the chosen language, for the chosen model. All languages are
  * in the HTML, so search and assistants can read the hidden ones. */
-export function ReferenceCode({ code, first = "", more }: Props) {
+export function ReferenceCode({ code, first = "", more, words }: Props) {
+  const { t } = useText(words);
   const { language, choose } = useSampleLanguage(EVERY);
   const variant = useVariant(first);
   const [loaded, setLoaded] = useState<Record<string, SampleCode>>();
@@ -70,6 +80,7 @@ export function ReferenceCode({ code, first = "", more }: Props) {
             key={`${language} ${variant}`}
             label={t("Copy {language} code", { language: label })}
             text={shown.code}
+            words={words}
           />
         </div>
       </div>

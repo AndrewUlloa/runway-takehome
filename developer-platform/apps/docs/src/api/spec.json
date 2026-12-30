@@ -5884,7 +5884,7 @@
               "name": "promptText",
               "type": "string",
               "required": true,
-              "text": "What should happen in the video. Detail helps.",
+              "text": "What to make, in words. Detail helps.",
               "limits": {
                 "minLength": 1,
                 "maxLength": 1000
@@ -6005,7 +6005,7 @@
             {
               "name": "promptText",
               "type": "string",
-              "text": "What should happen in the video. Detail helps.",
+              "text": "What to make, in words. Detail helps.",
               "limits": {
                 "minLength": 1,
                 "maxLength": 1000
@@ -6093,7 +6093,7 @@
             {
               "name": "promptText",
               "type": "string",
-              "text": "What should happen in the video. Detail helps.",
+              "text": "What to make, in words. Detail helps.",
               "limits": {
                 "minLength": 1,
                 "maxLength": 1000
@@ -6174,7 +6174,7 @@
             {
               "name": "promptText",
               "type": "string",
-              "text": "What should happen in the video. Detail helps.",
+              "text": "What to make, in words. Detail helps.",
               "limits": {
                 "minLength": 1,
                 "maxLength": 1000
@@ -9546,7 +9546,7 @@
               "name": "promptText",
               "type": "string",
               "required": true,
-              "text": "What should happen in the video. Detail helps.",
+              "text": "What to make, in words. Detail helps.",
               "limits": {
                 "minLength": 1,
                 "maxLength": 1000
@@ -9639,7 +9639,7 @@
               "name": "promptText",
               "type": "string",
               "required": true,
-              "text": "What should happen in the video. Detail helps.",
+              "text": "What to make, in words. Detail helps.",
               "limits": {
                 "minLength": 1,
                 "maxLength": 1000
@@ -9698,7 +9698,7 @@
               "name": "promptText",
               "type": "string",
               "required": true,
-              "text": "What should happen in the video. Detail helps.",
+              "text": "What to make, in words. Detail helps.",
               "limits": {
                 "minLength": 1,
                 "maxLength": 1000
@@ -11009,7 +11009,7 @@
             {
               "name": "references",
               "type": "array of objects",
-              "text": "Images for the model to follow. In the prompt, call them [Image 1], [Image 2] and so on.",
+              "text": "Images for the model to follow. In the prompt, call them `[Image 1]`, `[Image 2]` and so on.",
               "limits": {
                 "maxItems": 7
               },
@@ -15904,7 +15904,7 @@
               "name": "promptText",
               "type": "string",
               "required": true,
-              "text": "What should happen in the video. Detail helps.",
+              "text": "What to make, in words. Detail helps.",
               "limits": {
                 "minLength": 1,
                 "maxLength": 1000
@@ -16000,7 +16000,7 @@
               "name": "promptText",
               "type": "string",
               "required": true,
-              "text": "What should happen in the video. Detail helps.",
+              "text": "What to make, in words. Detail helps.",
               "limits": {
                 "minLength": 1,
                 "maxLength": 1000
@@ -21068,7 +21068,7 @@
               "name": "promptText",
               "type": "string",
               "required": true,
-              "text": "The words to say. Tags such as [laughs], [whispers] or [pause] direct the voice.",
+              "text": "The words to say. Tags such as `[laughs]`, `[whispers]` or `[pause]` direct the voice.",
               "limits": {
                 "minLength": 1
               }
@@ -21396,7 +21396,7 @@
               "name": "promptText",
               "type": "string",
               "required": true,
-              "text": "What should happen in the video. Detail helps.",
+              "text": "What to make, in words. Detail helps.",
               "limits": {
                 "minLength": 1,
                 "maxLength": 1000
@@ -21516,7 +21516,7 @@
               "name": "promptText",
               "type": "string",
               "required": true,
-              "text": "The words to say. Tags such as [laughs] or [whispers] direct the voice.",
+              "text": "The words to say. Tags such as `[laughs]` or `[whispers]` direct the voice.",
               "limits": {
                 "minLength": 1,
                 "maxLength": 5000
@@ -21701,7 +21701,7 @@
               "name": "promptText",
               "type": "string",
               "required": true,
-              "text": "The words to say. Tags such as [laughs], [whispers] or [pause] direct the voice.",
+              "text": "The words to say. Tags such as `[laughs]`, `[whispers]` or `[pause]` direct the voice.",
               "limits": {
                 "minLength": 1
               }
@@ -21988,7 +21988,7 @@
               "name": "promptText",
               "type": "string",
               "required": true,
-              "text": "The script. Direct a line with a cue in brackets, such as [out of breath], or put words inside `<whisper>...</whisper>`.",
+              "text": "The script. Direct a line with a cue in brackets, such as `[out of breath]`, or put words inside `<whisper>...</whisper>`.",
               "limits": {
                 "minLength": 1,
                 "maxLength": 5000
@@ -22045,7 +22045,7 @@
               "name": "promptText",
               "type": "string",
               "required": true,
-              "text": "The words to say. Cues in brackets, such as [curious] or [confident], direct the voice.",
+              "text": "The words to say. Cues in brackets, such as `[curious]` or `[confident]`, direct the voice.",
               "limits": {
                 "minLength": 1,
                 "maxLength": 5000

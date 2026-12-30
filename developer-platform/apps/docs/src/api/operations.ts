@@ -1,6 +1,8 @@
 // The operations, in reading order, and what each page says about them. The
 // fields come from spec.json.
 
+import type { Text } from "./text";
+
 export interface Operation {
   /** The page's address, /api/<id>. */
   id: string;
@@ -628,6 +630,21 @@ export const GROUPS: readonly OperationGroup[] = [
     ],
   },
 ];
+
+/** The groups in one language. A group's English title is its name in code. */
+export const groupsIn = (t: Text) =>
+  GROUPS.map((group) => ({
+    ...group,
+    id: group.title,
+    title: t(group.title),
+    text: t(group.text),
+    operations: group.operations.map((operation) => ({
+      ...operation,
+      title: t(operation.title),
+      summary: t(operation.summary),
+      notes: operation.notes?.map((note) => t(note)),
+    })),
+  }));
 
 export const OPERATIONS = GROUPS.flatMap(({ title: group, operations }) =>
   operations.map((operation) => ({ ...operation, group })),
