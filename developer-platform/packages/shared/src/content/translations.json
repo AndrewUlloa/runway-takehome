@@ -10319,6 +10319,18 @@
       "ko": "없음",
       "fr": "Aucune",
       "pt-br": "Nenhuma"
+    },
+    "Review": {
+      "ja": "確認",
+      "ko": "검토",
+      "fr": "Examiner",
+      "pt-br": "Revisar"
+    },
+    "Your keys": {
+      "ja": "自分のキー",
+      "ko": "내 키",
+      "fr": "Vos clés",
+      "pt-br": "Suas chaves"
     }
   },
   "home": {
@@ -12617,7 +12629,36 @@
       "ko": "없음",
       "fr": "Aucune",
       "pt-br": "Nenhuma"
-    }
+    },
+    "A key can also be made public by mistake.": {},
+    "About {count} is usual.": {},
+    "Create a replacement key and switch your app to it. Then disable this one.": {},
+    "Every request that uses it will fail right away with a 401 error, including your own app's. You can't turn it back on.": {},
+    "Found": {},
+    "Found in": {},
+    "If your app still uses this key, switch it to a new one first.": {},
+    "Is this traffic yours?": {},
+    "It sent {count} requests in the last hour. It usually sends about {usual}.": {},
+    "Made public, so disabled": {},
+    "Mark as expected": {},
+    "Marked as expected": {},
+    "Most of it came from {app}, which is new for this key.": {},
+    "No, or I'm not sure": {},
+    "Remove the key from the repository and its history. Then check Requests for anything you don't recognize.": {},
+    "See where": {},
+    "The key stays as it is, and we won't warn you about this much traffic again.": {},
+    "Unusual use": {},
+    "Unusual use of {name}": {},
+    "We disabled {name} because it was public": {},
+    "We found the full key in a public GitHub repository at {time}.": {},
+    "We found the full key, so we disabled it right away. It can't be turned back on.": {},
+    "We haven't disabled it, so it still works.": {},
+    "We won't warn you about this much traffic from {name} again. We will if it goes far above {count} requests an hour.": {},
+    "Yes, this is my traffic": {},
+    "by Runway": {},
+    "{day}, {time}, by Runway": {},
+    "{file}, a public GitHub repository": {},
+    "{name} was public": {}
   },
   "settings": {
     "Loading settings": {
@@ -18275,12 +18316,6 @@
       "ko": "변경하거나 종료하려면 {date}까지 통지",
       "fr": "Préavis à donner d’ici au {date} pour le modifier ou y mettre fin",
       "pt-br": "Avise até {date} para mudar ou encerrar"
-    },
-    "Review": {
-      "ja": "確認",
-      "ko": "검토",
-      "fr": "Examiner",
-      "pt-br": "Revisar"
     },
     "Review renewal": {
       "ja": "更新を確認",
@@ -29635,12 +29670,6 @@
       "ko": "로그인 코드, 계정 변경, 새 약관.",
       "fr": "Codes de connexion, modifications de votre compte et nouvelles conditions.",
       "pt-br": "Códigos de login, mudanças na sua conta e novos termos."
-    },
-    "Your keys": {
-      "ja": "自分のキー",
-      "ko": "내 키",
-      "fr": "Vos clés",
-      "pt-br": "Suas chaves"
     },
     "Before one of your keys expires, and if one is leaked or stops.": {
       "ja": "自分のキーの期限が切れる前、漏えいしたとき、停止したとき。",

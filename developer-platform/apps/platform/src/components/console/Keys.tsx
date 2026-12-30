@@ -4,11 +4,17 @@ import { CodeBlock } from "@repo/shared/CodeBlock";
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { lastUpdate } from "@repo/shared/sim/console/ledger";
-import { activityOf, spentByKey } from "@repo/shared/sim/key-activity";
+import {
+  activityOf,
+  type KeyExample,
+  type ListExampleId,
+  spentByKey,
+} from "@repo/shared/sim/key-activity";
 import {
   type ApiKey,
   createKey,
   type Environment,
+  isUnusual,
   keyNameError,
   MAX_KEY_NAME_LENGTH,
 } from "@repo/shared/sim/keys";
@@ -38,11 +44,14 @@ import { CircleCheck, Plus } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useOnline } from "../playground/hooks";
 import { termsStep } from "../terms";
+import type { Update } from "./billing/words";
 import { DisableDialog } from "./keys/DisableDialog";
 import { ExpiryFields, useExpiry } from "./keys/Expiry";
 import { KeyFilters, matches } from "./keys/KeyFilters";
 import { canRotate, describe, KeyTable } from "./keys/KeyTable";
+import { Leaked } from "./keys/Leaked";
 import { Secret } from "./keys/Secret";
+import { UnusualNotice } from "./keys/UnusualUse";
 import { KEY_STATUSES, NEEDS_ATTENTION } from "./keys/words";
 import { Message } from "./Message";
 import { Offline } from "./Offline";
@@ -53,7 +62,7 @@ import {
   useAccount,
   useWholeAccount,
 } from "./use-account";
-import { setQuery, useEnvironment, useQuery } from "./use-query";
+import { openInPlace, setQuery, useEnvironment, useQuery } from "./use-query";
 
 const REQUEST_MS = 900;
 const DEFAULT_NAME = "Local development";
@@ -74,18 +83,24 @@ export const Keys = localized(function Keys() {
         // The notice about them has the main button.
         left={may(viewerOf(whole), "keys") && leavers(whole).length > 0}
         state={state}
+        update={updateDemo}
       />
     )
   );
 });
 
-function KeysPage({
+export function KeysPage({
   state,
-  left,
+  update,
+  left = false,
+  example,
 }: {
   state: DemoState;
+  update: Update;
   /** Someone left, and their keys still work. */
-  left: boolean;
+  left?: boolean;
+  /** Set when these aren't the visitor's own keys. */
+  example?: KeyExample & { id: ListExampleId };
 }) {
   const text = useText();
   const { lang, t, to, ago, count, clock, credits, day, number, timeZone } =
@@ -108,6 +123,8 @@ function KeysPage({
   const next = useRef<string>(undefined);
   /** The id of the button that opened the modal. */
   const opener = useRef("create-key");
+  /** The key that the new one replaces. */
+  const replacing = useRef<string>(undefined);
 
   /** Says which key was just disabled, and takes focus from the modal. */
   const [disabled, setDisabled] = useState<ApiKey | null>(null);
@@ -138,8 +155,10 @@ function KeysPage({
       (!status || read(item).status === status) &&
       matches(item, search),
   );
-  const attention = keys.filter((item) =>
-    NEEDS_ATTENTION.includes(read(item).status),
+  const attention = keys.filter(
+    (item) =>
+      NEEDS_ATTENTION.includes(read(item).status) ||
+      (item.leak && !item.leak.replaced),
   ).length;
   const filtered = Boolean(only || person || status || search.trim());
   const found = !filtered
@@ -155,6 +174,9 @@ function KeysPage({
           { total: number(keys.length) },
         );
   const spent = spentByKey(state, state.projectId, now);
+  if (example) spent.set(example.keyId, example.activity.spent);
+  const leaked = keys.find(({ leak }) => leak && !leak.replaced);
+  const unusual = keys.find(isUnusual);
   const usable = keys.some(({ disabledAt }) => disabledAt === null);
   const paid = balance(state).paid;
 
@@ -177,14 +199,15 @@ function KeysPage({
 
   /** A replacement starts from the old key's settings. */
   const open = (from?: ApiKey) => {
-    const suggested = from?.name ?? DEFAULT_NAME;
     // The usual first choice, unless this project removed it.
     const wanted = from?.environment ?? "development";
     const where = environments.some(({ id }) => id === wanted)
       ? wanted
       : "production";
+    const names = from ? [from.name, `${from.name} 2`] : [DEFAULT_NAME];
     opener.current = "create-key";
-    setName(keyNameError(suggested, where, keys) ? "" : suggested);
+    replacing.current = from?.id;
+    setName(names.find((one) => !keyNameError(one, where, keys)) ?? "");
     setEnvironment(where);
     expiry.reset("never");
     setAgreed(false);
@@ -241,9 +264,16 @@ function KeysPage({
       }
       const expiresAt = expiry.value ?? null;
       const made = createKey({ name, environment, expiresAt }, keys);
-      updateDemo((current) => ({
+      update((current) => ({
         ...current,
-        keys: [made.key, ...current.keys],
+        keys: [
+          made.key,
+          ...current.keys.map((item) =>
+            item.leak && item.id === replacing.current
+              ? { ...item, leak: { ...item.leak, replaced: true } }
+              : item,
+          ),
+        ],
       }));
       // The list shows the new key when the modal closes.
       if (only && only !== environment) setQuery({ environment: null });
@@ -260,7 +290,7 @@ function KeysPage({
       setBusy(false);
       setFailed(!navigator.onLine);
       if (navigator.onLine) {
-        updateDemo((current) => ({
+        update((current) => ({
           ...current,
           keys: current.keys.map((item) =>
             item.id === key?.id ? { ...item, lastUsedAt: Date.now() } : item,
@@ -524,7 +554,7 @@ function KeysPage({
       blocked={isArchived(state, state.projectId)}
       id="create-key"
       onClick={() => open()}
-      variant={disabled || left ? "secondary" : "primary"}
+      variant={disabled || left || leaked || unusual ? "secondary" : "primary"}
     >
       <Plus aria-hidden size={16} strokeWidth={1.5} />
       {t("Create API key")}
@@ -533,6 +563,30 @@ function KeysPage({
 
   return (
     <>
+      {leaked?.leak && (
+        <Leaked
+          item={leaked}
+          leak={leaked.leak}
+          online={online}
+          onReplace={allowed ? () => open(leaked) : undefined}
+          spent={spent.get(leaked.id) ?? 0}
+        />
+      )}
+      {unusual?.unusual && (
+        <UnusualNotice
+          action={
+            <Button
+              onClick={() => setQuery({ key: unusual.id }, true)}
+              size="page"
+              variant="secondary"
+            >
+              {t("Review")}
+            </Button>
+          }
+          item={unusual}
+          unusual={unusual.unusual}
+        />
+      )}
       {disabled && (
         <section
           aria-labelledby="disabled-title"
@@ -680,6 +734,7 @@ function KeysPage({
             ) : (
               <>
                 <KeyTable
+                  example={example?.id}
                   keys={listed}
                   onDisable={
                     allowed
@@ -700,6 +755,25 @@ function KeysPage({
                     time: clock(lastUpdate(now)),
                   })}
                 </p>
+                {!example && (
+                  <p className="demo-note">
+                    {t("A key can also be made public by mistake.")}{" "}
+                    <a
+                      href="?example=leaked"
+                      onClick={(event) => {
+                        openInPlace(event, { example: "leaked" });
+                        // This link goes away.
+                        if (event.defaultPrevented)
+                          requestAnimationFrame(() =>
+                            document.getElementById("example")?.focus(),
+                          );
+                      }}
+                    >
+                      {t("See what happens then")}
+                    </a>
+                    .
+                  </p>
+                )}
               </>
             )}
           </div>
@@ -719,7 +793,11 @@ function KeysPage({
         <DisableDialog
           item={stopping.item}
           key={stopping.item.id}
-          activity={activityOf(state, stopping.item, Date.now())}
+          activity={
+            stopping.item.id === example?.keyId
+              ? example.activity
+              : activityOf(state, stopping.item, Date.now())
+          }
           now={Date.now()}
           onClose={() => setStopping({ ...stopping, open: false })}
           onDone={() => {
@@ -731,9 +809,13 @@ function KeysPage({
               ? () => setQuery({ key: stopping.item.id, rotate: "" }, true)
               : undefined
           }
+          onReplace={() => {
+            setStopping(undefined);
+            open(stopping.item);
+          }}
           open={stopping.open}
           returnTo={returnTo}
-          update={updateDemo}
+          update={update}
         />
       )}
     </>

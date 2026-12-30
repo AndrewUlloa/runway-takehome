@@ -29,10 +29,13 @@ export function ExampleChooser<Id extends string>({
   options,
   value,
   hint,
+  also,
 }: {
   options: readonly { value: Id; label: string }[];
   value: Id;
   hint: string;
+  /** What else changes in the address. */
+  also?: (next: Id) => Record<string, string> | undefined;
 }) {
   const { t } = useText();
   useEffect(() => {
@@ -49,7 +52,10 @@ export function ExampleChooser<Id extends string>({
           items={options}
           onValueChange={(next) => {
             if (next)
-              setQuery({ example: next === options[0].value ? null : next });
+              setQuery({
+                example: next === options[0].value ? null : next,
+                ...also?.(next),
+              });
           }}
           value={value}
         >

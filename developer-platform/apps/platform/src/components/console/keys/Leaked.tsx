@@ -1,0 +1,129 @@
+import { capitalize } from "@repo/shared/content/format";
+import { useText } from "@repo/shared/content/text";
+import type { ApiKey, Leak } from "@repo/shared/sim/keys";
+import { Button } from "@repo/shared/ui/button";
+import { Dialog } from "@repo/shared/ui/dialog";
+import { useRef, useState } from "react";
+import { Facts } from "../Facts";
+import { Notice } from "../Notice";
+
+/** Runway disabled a key because anyone could read it. */
+export function Leaked({
+  item,
+  leak,
+  spent,
+  online,
+  onReplace,
+}: {
+  item: ApiKey;
+  leak: Leak;
+  /** Credits in the last 24 hours. */
+  spent: number;
+  online: boolean;
+  /** Left out for people who can't make keys. */
+  onReplace?: () => void;
+}) {
+  const { t, clock, number, sinceDay } = useText();
+  /** Null until it opens, and when the next dialog takes over from it. */
+  const [open, setOpen] = useState<boolean | null>(null);
+  const where = useRef<HTMLButtonElement>(null);
+  const { name, disabledAt, lastUsedAt } = item;
+  const at = (time: number) => ({
+    day: capitalize(sinceDay(time)),
+    time: clock(time),
+  });
+  return (
+    <>
+      <Notice
+        action={
+          <div className="notice-actions">
+            <Button
+              onClick={() => setOpen(true)}
+              ref={where}
+              size="page"
+              variant="ghost"
+            >
+              {t("See where")}
+            </Button>
+            {onReplace && (
+              <Button
+                blocked={!online}
+                onClick={onReplace}
+                size="page"
+                variant="secondary"
+              >
+                {t("Create a replacement key")}
+              </Button>
+            )}
+          </div>
+        }
+        title={t("We disabled {name} because it was public", { name })}
+        tone="danger"
+      >
+        {t("We found the full key in a public GitHub repository at {time}.", {
+          time: clock(leak.at),
+        })}{" "}
+        {t("Requests that use it now fail with a 401 error.")}
+      </Notice>
+      {open !== null && (
+        <Dialog
+          actions={
+            <>
+              <Button
+                onClick={() => setOpen(false)}
+                size="lg"
+                variant="secondary"
+              >
+                {t("Close")}
+              </Button>
+              {onReplace && (
+                <Button
+                  blocked={!online}
+                  onClick={() => {
+                    setOpen(null);
+                    onReplace();
+                  }}
+                  size="lg"
+                  variant="primary"
+                >
+                  {t("Create a replacement key")}
+                </Button>
+              )}
+            </>
+          }
+          description={t(
+            "We found the full key, so we disabled it right away. It can't be turned back on.",
+          )}
+          onClose={() => setOpen(false)}
+          open={open}
+          returnTo={() => where.current}
+          title={t("{name} was public", { name })}
+        >
+          <Facts
+            rows={[
+              [
+                t("Found in"),
+                t("{file}, a public GitHub repository", { file: leak.file }),
+              ],
+              [t("Found"), t("{day}, {time}", at(leak.at))],
+              [
+                t("Disabled"),
+                t("{day}, {time}, by Runway", at(disabledAt ?? leak.at)),
+              ],
+              [
+                t("Last used"),
+                lastUsedAt ? t("{day}, {time}", at(lastUsedAt)) : t("Never"),
+              ],
+              [t("Credits, last 24 hours"), number(spent)],
+            ]}
+          />
+          <p>
+            {t(
+              "Remove the key from the repository and its history. Then check Requests for anything you don't recognize.",
+            )}
+          </p>
+        </Dialog>
+      )}
+    </>
+  );
+}

@@ -802,6 +802,24 @@ describe("translated pages", () => {
         "keys",
         "key",
       ],
+      "apps/platform/src/components/console/keys/KeysInExample.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/Leaked.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/UnusualUse.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
       "apps/platform/src/components/console/keys/KeyFilters.tsx": [
         "shared",
         "console",

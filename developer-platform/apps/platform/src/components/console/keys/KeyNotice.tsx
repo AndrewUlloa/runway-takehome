@@ -1,6 +1,6 @@
 import { useText } from "@repo/shared/content/text";
 import type { KeyActivity } from "@repo/shared/sim/key-activity";
-import { type ApiKey, DAY_MS } from "@repo/shared/sim/keys";
+import { type ApiKey, DAY_MS, isUnusual } from "@repo/shared/sim/keys";
 import type { Capped } from "@repo/shared/sim/limits";
 import { daysUntil, HOUR_MS, rotationOf } from "@repo/shared/sim/rotation";
 import { Button } from "@repo/shared/ui/button";
@@ -8,10 +8,12 @@ import type { Ref } from "react";
 import type { CapNews } from "../limits/CapDialog";
 import { NEAR } from "../limits/words";
 import { Notice } from "../Notice";
+import { Leaked } from "./Leaked";
+import { UnusualNotice } from "./UnusualUse";
 import { EXPIRING_DAYS, hasExpired, momentOf, remindersFor } from "./words";
 
 export type News =
-  | { kind: "disabled" | "old-disabled" | "expiry" | "longer" }
+  | { kind: "disabled" | "old-disabled" | "expiry" | "longer" | "expected" }
   | CapNews;
 
 /** What changed just now, or what this key needs. It shows one thing. */
@@ -27,6 +29,7 @@ export function KeyNotice({
   onExpiry,
   onCap,
   onReplace,
+  onUndo,
 }: {
   item: ApiKey;
   activity: KeyActivity;
@@ -41,6 +44,8 @@ export function KeyNotice({
   onExpiry?: () => void;
   onCap?: () => void;
   onReplace?: () => void;
+  /** Takes back "Mark as expected". */
+  onUndo: () => void;
 }) {
   const text = useText();
   const { t, count, day, credits, number, ago, monthDay, month } = text;
@@ -70,7 +75,31 @@ export function KeyNotice({
         {t("Requests that use it now fail with a 401 error.")}
       </Notice>
     );
+  if (item.leak && !item.leak.replaced)
+    return (
+      <Leaked
+        item={item}
+        leak={item.leak}
+        online={online}
+        onReplace={onReplace}
+        spent={activity.spent}
+      />
+    );
   if (disabledAt !== null) return null;
+  if (news?.kind === "expected" && item.unusual)
+    return (
+      <Notice
+        action={button(t("Undo"), onUndo)}
+        ref={noticeRef}
+        title={t("Marked as expected")}
+        tone="success"
+      >
+        {t(
+          "We won't warn you about this much traffic from {name} again. We will if it goes far above {count} requests an hour.",
+          { name, count: number(item.unusual.sent) },
+        )}
+      </Notice>
+    );
   if (news?.kind === "old-disabled")
     return (
       <Notice
@@ -168,6 +197,9 @@ export function KeyNotice({
         )}
       </Notice>
     );
+
+  if (item.unusual && isUnusual(item))
+    return <UnusualNotice item={item} unusual={item.unusual} />;
 
   const rotation = rotationOf(item, now);
   if (rotation) {

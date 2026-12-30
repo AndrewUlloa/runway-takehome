@@ -3118,6 +3118,40 @@ button.project > svg {
   outline: none;
 }
 
+.traffic-choices {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.traffic-choices > div {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: var(--space-4);
+  padding: var(--space-20);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-3xl);
+}
+
+.traffic-choices h3 {
+  margin: 0;
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+}
+
+.traffic-choices p {
+  color: var(--color-text-secondary);
+}
+
+.traffic-choices .key-actions {
+  margin-block-start: var(--space-12);
+}
+
+@media (width >= 768px) {
+  .traffic-choices {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 .key-section .key-actions {
   display: flex;
   flex-wrap: wrap;

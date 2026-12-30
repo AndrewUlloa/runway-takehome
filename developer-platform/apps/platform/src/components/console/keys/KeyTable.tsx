@@ -1,6 +1,7 @@
 import { capitalize } from "@repo/shared/content/format";
 import { ROUTES } from "@repo/shared/content/links";
 import { type Text, useText } from "@repo/shared/content/text";
+import type { ListExampleId } from "@repo/shared/sim/key-activity";
 import type { ApiKey } from "@repo/shared/sim/keys";
 import { isTeam, keeperOf } from "@repo/shared/sim/organization";
 import { daysUntil, rotationOf } from "@repo/shared/sim/rotation";
@@ -47,11 +48,12 @@ export function describe(key: ApiKey, capped: boolean, text: Text) {
       : t("Created {time}", { time: sinceDay(createdAt) });
   if (disabledAt !== null) {
     const title = t("Disabled {time}", { time: sinceDay(disabledAt) });
+    const byRunway = t("by Runway");
     return {
       ...badge,
       expiry: title,
-      detail: t("by you"),
-      phone: title,
+      detail: key.leak ? byRunway : t("by you"),
+      phone: key.leak ? byRunway : title,
     };
   }
   if (expiresAt === null) {
@@ -76,6 +78,7 @@ export function KeyTable({
   keys,
   read,
   spent,
+  example,
   onDisable,
 }: {
   state: DemoState;
@@ -83,6 +86,8 @@ export function KeyTable({
   read: (key: ApiKey) => ReturnType<typeof describe>;
   /** Credits in the last 24 hours, by key. */
   spent: ReadonlyMap<string, number>;
+  /** Set when these aren't the visitor's own keys. */
+  example?: ListExampleId;
   /** Left out for people who can't change keys. */
   onDisable?: (key: ApiKey) => void;
 }) {
@@ -129,7 +134,7 @@ export function KeyTable({
               <th scope="row">
                 <a
                   className="key-name"
-                  href={`${to(ROUTES.keys)}?key=${encodeURIComponent(item.id)}`}
+                  href={`${to(ROUTES.keys)}?${new URLSearchParams({ ...(example && { example }), key: item.id })}`}
                   id={`key-${item.id}`}
                   onClick={(event) => openInPlace(event, { key: item.id })}
                 >
@@ -145,7 +150,11 @@ export function KeyTable({
                   {shown.label}
                 </Badge>
               </td>
-              <td data-cell="expires" data-tone={shown.tone}>
+              <td
+                data-cell="expires"
+                // Unusual use says nothing about the expiry.
+                data-tone={shown.status === "unusual" ? undefined : shown.tone}
+              >
                 <span className="max-md:hidden">{shown.expiry}</span>
                 <small className="max-md:hidden">{shown.detail}</small>
                 <small className="md:hidden">{shown.phone}</small>

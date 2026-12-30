@@ -7,7 +7,7 @@ import {
   keyExample,
   spentByKey,
 } from "./key-activity";
-import { type ApiKey, DAY_MS } from "./keys";
+import { type ApiKey, DAY_MS, isUnusual } from "./keys";
 import { changeOrganization } from "./organization";
 import { FIRST_PROJECT } from "./projects";
 import {
@@ -148,6 +148,18 @@ it("has a key for every example", () => {
     expect(keyOf(shown, keyId)).toBeDefined();
     expect(activity.hours).toHaveLength(6);
   }
+});
+
+it("disables a leaked key, and leaves one with unusual use on", () => {
+  const leaked = keyExample(account, "leaked", NOW);
+  const worker = keyOf(leaked.state, leaked.keyId);
+  expect(worker.disabledBy).toBe("Runway");
+  expect(worker.leak?.at).toBe(worker.disabledAt);
+  const unusual = keyExample(account, "unusual", NOW);
+  const busy = keyOf(unusual.state, unusual.keyId);
+  expect(isUnusual(busy)).toBe(true);
+  expect(isUnusual({ ...busy, disabledAt: NOW })).toBe(false);
+  expect(unusual.activity.hours[0].made).toBe(busy.unusual?.sent);
 });
 
 it("shows the same credits for a key in the list and on its page", () => {

@@ -1,5 +1,5 @@
 import type { Text } from "@repo/shared/content/text";
-import type { ApiKey } from "@repo/shared/sim/keys";
+import { type ApiKey, isUnusual } from "@repo/shared/sim/keys";
 import { daysUntil, HOUR_MS } from "@repo/shared/sim/rotation";
 
 /** From here a key that expires comes with a warning. */
@@ -34,6 +34,7 @@ export const KEY_STATUSES = [
   "active",
   "expiring",
   "rotating",
+  "unusual",
   "unused",
   "capped",
   "expired",
@@ -45,6 +46,7 @@ const TONES = {
   active: "success",
   expiring: "warning",
   rotating: "info",
+  unusual: "warning",
   unused: "neutral",
   capped: "danger",
   expired: "danger",
@@ -54,6 +56,7 @@ const TONES = {
 /** Someone has to do something about these. */
 export const NEEDS_ATTENTION: readonly KeyStatus[] = [
   "expiring",
+  "unusual",
   "capped",
   "expired",
 ];
@@ -63,6 +66,7 @@ export const statusName = (status: KeyStatus, { t }: Text) =>
     active: t("Active"),
     expiring: t("Expiring"),
     rotating: t("Rotating"),
+    unusual: t("Unusual use"),
     unused: t("Unused"),
     capped: t("Cap reached"),
     expired: t("Expired"),
@@ -83,6 +87,7 @@ function readStatus(
   if (key.disabledAt !== null) return "disabled";
   if (hasExpired(key, now)) return "expired";
   if (capped) return "capped";
+  if (isUnusual(key)) return "unusual";
   if (rotating) return "rotating";
   if (key.expiresAt !== null && daysUntil(key.expiresAt, now) <= EXPIRING_DAYS)
     return "expiring";
@@ -92,5 +97,6 @@ function readStatus(
 /** The badge. */
 export function statusOf(key: ApiKey, at: Now, text: Text) {
   const status = readStatus(key, at);
-  return { status, tone: TONES[status], label: statusName(status, text) };
+  const tone = key.leak ? "danger" : TONES[status];
+  return { status, tone, label: statusName(status, text) };
 }
