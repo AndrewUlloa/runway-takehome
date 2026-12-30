@@ -4,6 +4,7 @@
 /* Page styles sit below Tailwind's utilities, so a component's own classes win. */
 @import "./components.css" layer(components);
 @import "./shell.css" layer(components);
+@import "./shell-move.css";
 @import "./keyboard.css";
 
 /* Each app adds its own page styles after these. */

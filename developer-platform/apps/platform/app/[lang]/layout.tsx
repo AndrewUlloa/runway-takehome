@@ -1,6 +1,7 @@
 import "@repo/shared/styles/fonts.css";
 import "../globals.css";
 import { LANGS, LOCALES } from "@repo/shared/content/locales";
+import { SHELL_MOVE_SCRIPT } from "@repo/shared/content/shell-move-script";
 import { THEME_SCRIPT } from "@repo/shared/content/theme-script";
 import { translator } from "@repo/shared/content/translate";
 import { ANDROID_VIEWPORT } from "@repo/shared/lib/keyboard";
@@ -27,7 +28,9 @@ export default async function RootLayout({
       <head>
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed text of our own
-          dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + ANDROID_VIEWPORT }}
+          dangerouslySetInnerHTML={{
+            __html: `${THEME_SCRIPT}${ANDROID_VIEWPORT}${SHELL_MOVE_SCRIPT}`,
+          }}
         />
       </head>
       <body>
