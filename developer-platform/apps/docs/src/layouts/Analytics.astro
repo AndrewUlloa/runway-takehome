@@ -6,9 +6,13 @@ import { ROUTES } from "@repo/shared/content/links";
 import { Shell } from "@repo/shared/Shell";
 import { ThemeSelect } from "@repo/shared/ThemeSelect";
 import { ThemeSwitch } from "@repo/shared/ThemeSwitch";
+import { buttonVariants } from "@repo/shared/ui/button-variants";
+import { ArrowUpRight } from "lucide-react";
 import { VIEWS, type View } from "../analytics/views";
 import { Analytics } from "../components/analytics/Analytics";
 import AnalyticsNav from "../components/analytics/AnalyticsNav.astro";
+import { Search } from "../components/search/Search";
+import { SITE_NAV } from "../content/site-nav";
 import Base from "./Base.astro";
 
 interface Props {
@@ -21,10 +25,19 @@ const { title, summary } = VIEWS[view];
 
 <Base title={title} description={summary}>
   <Shell lang="en" navLabel="Docs analytics">
-    <nav class="site-nav" aria-label="Site" slot="header">
-      <a href={ROUTES.quickstart}>Docs</a>
-      <a href={ROUTES.releases}>Releases</a>
-    </nav>
+    <Fragment slot="header">
+      <nav class="site-nav" aria-label="Site">
+        {SITE_NAV.map(({ label, path }) => <a href={path}>{label}</a>)}
+      </nav>
+      <div class="search-trigger"><Search client:load /></div>
+      <div class="site-actions">
+        <a class={buttonVariants()} data-slot="button" href={ROUTES.playground}>
+          Playground
+          <ArrowUpRight aria-hidden size={16} strokeWidth={1.5} />
+        </a>
+        <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={ROUTES.console}>Console</a>
+      </div>
+    </Fragment>
     <AnalyticsNav slot="sidebar" view={view} />
     <AnalyticsNav slot="menu" view={view} />
     <Analytics client:load view={view} />
