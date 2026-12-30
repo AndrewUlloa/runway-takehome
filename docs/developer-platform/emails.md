@@ -4,7 +4,7 @@ Every email the developer platform sends, what triggers it, who gets it and whic
 
 - **Paper file:** [Runway Dev · Emails](https://app.paper.design/file/01MB1TAD077V0A866Y0K2ZCYBH/Pa2)
 - **Source:** `emails/content.mjs` (copy), `emails/template.mjs` (layout), `emails/locales/` (translations)
-- **Size:** 134 emails in English, Japanese, Korean, French and Brazilian Portuguese, as HTML and plain text, light and dark. Nine have a second version for Developers who opted in, with a next step a Developer can take
+- **Size:** 138 emails in English, Japanese, Korean, French and Brazilian Portuguese, as HTML and plain text, light and dark. Nine have a second version for Developers who opted in, with a next step a Developer can take
 
 These are designs. Nothing here sends email. Names, amounts and dates are samples, and each sample stands alone. In the samples, **Northlight** is the organization and **Storyboard app** is one of its projects.
 
@@ -154,6 +154,21 @@ Someone who reported a creation can ask for a second review. PLY-9d and PLY-9e g
 
 ACC-8h and ACC-8i show a role request. A terms request uses the same layout with its own request row. Requests to accept the terms are not sent to Enterprise organizations.
 
+### Usage exports
+
+| What happened | Email |
+| --- | --- |
+| The file is ready | USE-5 |
+| The export didn't finish | USE-5b |
+| A monthly export failed 3 times | USE-5c |
+| There were no rows to export | USE-5d |
+
+Every export ends in one of these emails, because the Exports page says one is coming. A monthly export sends nothing after the first and second try.
+
+### Changing your email address
+
+The page always asks for a code, so it never shows whether another account uses the address. If the address is free, the email has the code (ACC-1a). If it already has an account, the email says so and has no code (ACC-7b). It doesn't name the account that asked. After a change, ACC-7 goes to the old address and the new one.
+
 ### Leaked keys
 
 If Runway confirms the full key is public, it disables the key at once and sends KEY-4a. If it is less certain, nothing is disabled and KEY-4c asks the person to rotate or disable it.
@@ -164,13 +179,13 @@ English (US) is the source. The other four are Japanese, Korean, French and Braz
 
 **Runway's app is English only today**, according to its Help Center, so there were no existing translations or approved terms to reuse. These four are this plan's choice. Claude wrote the translations.
 
-**Review status:** Andrew approved every translation on December 29, 2026, in three steps: the 824 texts in commit `74f1ae7`, the 133 newer ones up to `79bfae3`, and the last 151 up to `f717c20`. That covered all 1,070 texts at that commit. There are 1,162 now. He also approved later translation changes in advance, so a translation that changes after a review does not go back to him.
+**Review status:** Andrew approved every translation on December 29, 2026, in three steps: the 824 texts in commit `74f1ae7`, the 133 newer ones up to `79bfae3`, and the last 151 up to `f717c20`. That covered all 1,070 texts at that commit. There are 1,194 now. He also approved later translation changes in advance, so a translation that changes after a review does not go back to him.
 
 - Product names, model names, key names, code and URLs stay in English.
 - Each file sets its `lang`. Japanese titles break between phrases, not inside words.
 - The build fails if a string has no translation.
 
-## All 134 emails
+## All 138 emails
 
 This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` after changing it.
 
@@ -280,6 +295,7 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | ACC-2a | Reset your Runway password | Someone asks to reset a password | The account holder | Choose a new password | Required | Partial | R1 |
 | ACC-2b | New login to your Runway account | Login from a device we haven’t seen | The account holder | Account, security | Required | Proposed | R1 |
 | ACC-7 | Your Runway email address changed | The email address on an account changes | The old address and the new one | Account, notifications | Required | Proposed | R2 |
+| ACC-7b | You already have a Runway account | Someone changes their email to an address that already has an account. Sent instead of the code | The address they entered | Log in | Required | Proposed | R2 |
 | ACC-4a | Please review our updated Terms of Use | Terms change in a way that needs acceptance | Owner, Admins. Not sent to Enterprise organizations | Review changed terms | Required | Proposed | R2 |
 | ACC-4b | 7 days left to accept the updated Terms of Use | 7 days before new terms take effect, still not accepted | Owner, Admins. Not sent to Enterprise organizations | Review changed terms | Required | Proposed | R2 |
 | ACC-4c | Please review our updated Terms of Use | Terms change in a way that needs acceptance | Billing admins, Developers, Viewers. Not sent to Enterprise organizations | Review changed terms | Required | Proposed | R2 |
@@ -330,7 +346,10 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | USE-2 | Production web is slower than usual | A performance alert someone set up is crossed | Members who turned the alert on | Performance, this key and hour | Optional | Proposed | R2 |
 | USE-4 | Northlight last week: 15,260 credits used | Mondays, if the organization had traffic | Members who turned it on | Usage, last 7 days | Optional | Proposed | R3 |
-| USE-5 | Your usage export is ready | A large export finishes | The person who asked for it | Exports, login required | Required | Proposed | R3 |
+| USE-5 | Your usage export is ready | An export is ready, including a monthly one | The person who asked for it | Exports, login required | Required | Proposed | R3 |
+| USE-5b | We couldn’t finish your usage export | An export doesn’t finish | The person who asked for it | Exports, didn’t finish | Required | Proposed | R3 |
+| USE-5c | Your monthly usage export didn’t finish | A monthly export fails 3 times | The person who set it up | Exports, monthly export didn’t finish | Required | Proposed | R3 |
+| USE-5d | There was nothing to export | An export has no rows, including a monthly one | The person who asked for it | Exports, no rows | Required | Proposed | R3 |
 | INT-1 | We paused a failing webhook | Deliveries fail for 24 hours and the endpoint is paused | Owner, Admins, and the webhook’s creator | Webhook, paused | Required | Proposed | R2 |
 | INT-2a | A model you use retires on March 31 | A model used in the last 90 days gets a retirement date. Repeats at 30 days | Owner, Admins, and creators of keys that use it | Migration guide | Required | Partial | R2 |
 | INT-2b | 7 days until Example Model 1 stops working | 7 days before a model retires, still in use | Owner, Admins, and creators of keys that use it | Requests, filtered to the model | Required | Proposed | R2 |
@@ -378,11 +397,11 @@ To change a sentence, edit `content.mjs`, then update the same key in each file 
 
 ## Checked
 
-- All 134 emails in five languages at 390 and 640 px, plus the nine opted-in versions: no overflow, no title over two lines, no wrapped button. English was also checked in dark.
+- All 138 emails in five languages at 390 and 640 px, plus the nine opted-in versions: no overflow, no title over two lines, no wrapped button. English was also checked in dark.
 - The same files at 320 and 360 px, and with text at 200% at 320, 360, 375, 390, 412, 430 and 640 px: nothing is cut off or covered. Below 360 px, detail labels sit above their values.
 - Colors, type and spacing against the design tokens, in light and dark, with the exceptions above.
-- The contrast of every text, 26,112 in all, in light and dark: the lowest is 5.4:1.
-- All images off, on all 134 emails in English and the nine opted-in versions.
+- The contrast of every text, 26,760 in all, in light and dark: the lowest is 5.4:1.
+- All images off, on all 138 emails in English and the nine opted-in versions.
 
 Not checked: screen readers, and real email clients such as Gmail, Outlook and Apple Mail. The checks ran in Chromium only. Outlook on Windows ignores rounded corners, and some clients change dark colors themselves.
 
