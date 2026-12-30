@@ -45,7 +45,7 @@ const t = translator(lang);
       ))}
     </ul>
     <Empty lang={lang} noun="posts" used={POSTS.map(({ category }) => category)} />
-    <Subscribe client:load feed={`${ROUTES.releases}/rss.xml`} words={wordsFor(lang)} />
+    <Subscribe client:load feed={`${ROUTES.releases}/rss.xml`} words={wordsFor(lang, "releases")} />
   </div>
 </Docs>
 

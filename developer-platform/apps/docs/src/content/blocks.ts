@@ -343,7 +343,7 @@ export const RESTRICTED = [
 /** The newest release posts, for the docs home. */
 export const latest = (lang: Lang) =>
   POSTS.slice(0, 4).map(({ slug, title, date }) => ({
-    title,
+    title: translator(lang)(title),
     href: postPath(slug),
     date,
     label: longDate(date, lang),
