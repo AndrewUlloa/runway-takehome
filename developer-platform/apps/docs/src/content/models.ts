@@ -64,7 +64,8 @@ const rank = (page: ContentPage) => {
   return at < 0 ? FIRST.length : at;
 };
 const PAGES = CONTENT.filter(
-  ({ lang, type }) => lang === "en" && type === "model",
+  // A retired model keeps its page, but nobody can choose it.
+  ({ lang, type, retired }) => lang === "en" && type === "model" && !retired,
 ).sort(
   (a, b) =>
     rank(a) - rank(b) ||

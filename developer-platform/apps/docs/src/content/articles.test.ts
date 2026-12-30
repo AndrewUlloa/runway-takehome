@@ -1,5 +1,6 @@
 import { flatNav } from "@repo/shared/content/links";
 import { describe, expect, it } from "vitest";
+import SAMPLES from "../samples/samples.json";
 import { linksIn, samplesIn } from "./blocks";
 import { CONTENT, findContent } from "./content";
 import { resolve } from "./pages";
@@ -36,6 +37,14 @@ describe("the pages written in Markdown", () => {
         if (id && target)
           expect(target.anchors, `${page.path} links to ${link}`).toContain(id);
       }
+  });
+
+  it("show every sample made from a page of Runway's docs", () => {
+    const shown = new Set(english.flatMap(samplesIn));
+    const left = Object.entries(
+      SAMPLES as Record<string, { source?: string }>,
+    ).filter(([id, { source }]) => source && !shown.has(id));
+    expect(left.map(([id]) => id)).toEqual([]);
   });
 
   it("say the same as the English in every language", () => {

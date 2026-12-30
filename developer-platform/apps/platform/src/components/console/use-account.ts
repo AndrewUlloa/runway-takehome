@@ -5,15 +5,22 @@ import type { DemoState } from "@repo/shared/sim/store";
 import { useDemo } from "@repo/shared/sim/use-demo";
 import { useEffect, useMemo } from "react";
 
-/** The console needs an account, so a visitor without one goes to sign-up. */
+/** The console needs an account, so a visitor without one goes to sign-up,
+ * or to log in after logging out. */
 export function useWholeAccount(): DemoState | null {
   const { to } = useText();
   const signUp = to(ROUTES.signUp);
+  const logIn = to(ROUTES.logIn);
   const state = useDemo();
   const missing = state !== null && state.account === null;
+  const known = state !== null && state.loggedOut !== null;
   useEffect(() => {
-    if (missing) location.replace(signUp);
-  }, [missing, signUp]);
+    if (!missing) return;
+    const next = `${location.pathname}${location.search}`;
+    location.replace(
+      known ? `${logIn}?${new URLSearchParams({ next })}` : signUp,
+    );
+  }, [missing, known, logIn, signUp]);
   return missing ? null : state;
 }
 
