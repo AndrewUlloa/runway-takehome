@@ -270,11 +270,13 @@ The new Compare states pass: ready, adding Aleph 2.0, choosing a video, running,
 
 **Commit a99c812 (PR 68).** All five points are fixed, checked at 390, 768 and 1440, and at 320 for the report dialogs. State and Country have a search field, a "No states match" line, and a sheet on phones. Long forms fade at the top and bottom. One new small point: at 320, a report that failed to send has three buttons in a row, and "Try again" breaks onto two lines. Expected: one line, for example with "Try again" on a row of its own.
 
-**Commit e46a991 (PR 77).** "Try again" now stays on one line at 320. The ten decision pages, the appeal and counter-notice forms and the two Shared groups were viewed at 390 in dark, 1440 in light or dark, and partly at 320 and 768. The words, case numbers, buttons and link states match `states-reports-and-appeals.jpg` and `states-shared-links.jpg`, and the list matches `shared-links-*`. No sideways overflow. On purpose: decisions are pages and not cards, forms hold fixed samples, the signature is filled in, and dates count back from the day the example was loaded. Three small points are open:
+**Commit e46a991 (PR 77).** "Try again" now stays on one line at 320. The ten decision pages, the appeal and counter-notice forms and the two Shared groups were viewed at 390 in dark, 1440 in light or dark, and partly at 320 and 768. The words, case numbers, buttons and link states match `states-reports-and-appeals.jpg` and `states-shared-links.jpg`, and the list matches `shared-links-*`. No sideways overflow. On purpose: decisions are pages and not cards, forms hold fixed samples, the signature is filled in, and dates count back from the day the example was loaded. Three small points were found:
 
 1. **Example picker, 390 and 320.** "Your counter-notice: page stays removed" takes two lines, and the text almost touches the top and bottom of the field. Expected: the normal space above and below, or a shorter name.
 2. **"Someone claimed copyright" at 320.** "Send counter-notice" breaks after the hyphen into two lines. In the form it stays on one. Expected: one line, for example with the buttons on two rows.
 3. **Page address.** "Aquarium delivery" is `/share/a5k9d` in the examples, and `/share/q4n8t` in the Shared list and the drawing. Expected: one address.
+
+**Commit bdc51a3 (PR 77).** All three are fixed, checked at 320, 390, 768 and 1440. One-line select fields on the playground, usage and limits pages keep their 40 and 44 px heights. Nothing is open for these pages.
 
 Ask AI passes at commit d46006c (PR 23). It was first checked at 390 to 1920 in both themes. Two findings are fixed: long code lines now fade at the edge, and links in answers match the page. The no answer, error, stopped, long conversation and wide panel states pass too.
 
