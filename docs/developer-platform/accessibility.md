@@ -214,7 +214,7 @@ Built pages are reviewed separately from the designs. A pass here covers what th
 
 ### Current results
 
-Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version was 0d50d9f when the docs were checked. Later commits may not be live. The newest check is bcfa8ea (pull request 66).
+Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version was 0d50d9f when the docs were checked. Later commits may not be live. The newest checks are 3a5c948 (pull request 66) and f279af1 (pull request 68).
 
 | Page | Flows | Commit | Phone | Tablet | Desktop | Open findings |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -236,11 +236,17 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | Company login and recovery codes, all 9 examples | ENT-4 | e4ffcf5 | Pass | Pass | Pass | |
 | API status, all 6 examples and both incidents | INT-3 | e4ffcf5 | Pass | Pass | Pass | |
 | Retiring model, all 9 examples | INT-2 | f9f33ec | Pass | Pass | Pass | |
-| Policy and appeals, all 19 examples | POL-1 to POL-3 | 537b6d5 | Pass | Pass | Pass | BLD-AB, note only |
+| Policy and appeals, all 19 examples | POL-1 to POL-3 | 537b6d5, changes at 3a5c948 | Pass | Pass | Pass | BLD-AB, note only |
 | Webhooks, all 7 examples | INT-1 | 537b6d5, fix at bcfa8ea | Pass | Pass | Pass | BLD-AB, note only |
 | Changed terms, all 14 examples, and the notice on Home | ACC-4 | bcfa8ea | Pass | Pass | Pass | |
 | Email settings, all 7 examples | ACC-7 | bcfa8ea | Pass | Pass | Pass | |
-| Exports, all 7 examples, and the Export menu on Usage | USE-4, USE-5 | bcfa8ea | Fail | Fail | Fail | BLD-AC |
+| Exports, all 7 examples, and the Export menu on Usage | USE-4, USE-5 | bcfa8ea, fix at 3a5c948 | Pass | Pass | Pass | |
+| ID check example, all 7 examples | PLY-1, model rules | f279af1 | Pass | Pass | Pass | |
+| Gifts list, sending and taking back a gift | PLY-8 | f279af1 | Pass | Pass | Pass | |
+| Gift page, claiming a gift | PLY-8 | f279af1 | Fail | Fail | Fail | BLD-AD |
+| Sharing a result, the Shared list, turning a link off | PLY-7 | f279af1 | Pass | Pass | Pass | |
+| Shared page and reports | PLY-7, PLY-9 | f279af1 | Fail | Fail | Fail | BLD-AD, BLD-AE (desktop) |
+| Terms as a member, asking an admin | ACC-4 | f279af1 | Pass | Pass | Pass | |
 
 | ID | Where | Finding |
 | --- | --- | --- |
@@ -266,7 +272,12 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | BLD-Z | Security | Fixed in f9f33ec. The stray period in dialog names is gone, and the button is "Require it for single sign-on" |
 | BLD-AA | Webhooks, a paused webhook | Fixed in bd8d715. After all missed deliveries are sent, "Send another test" shows and announces its own result. Was: blocking. It showed the old "Sending missed deliveries" message and stayed off (WCAG 4.1.3) |
 | BLD-AB | Policy and webhooks, offline | Note. Buttons that are off while offline, such as Send appeal and Send a test, stay in the tab order but don't point to the offline message. Add a description, as the dialogs do |
-| BLD-AC | Exports, Change monthly exports | **Open, blocking.** If the connection drops while turning monthly exports off, the message says "Your changes weren't saved" and the main button changes to "Try again". Pressing it saves the settings and says "Monthly exports are on", the opposite of what the person asked for. Try again must repeat the step that failed, or only Turn off should change its name |
+| BLD-AC | Exports, Change monthly exports | Fixed in 3a5c948. After a dropped connection the message says "Monthly exports weren't turned off", and Turn off keeps its name and turns them off when pressed again. A failed save still offers "Try again" and saves. Was: blocking. "Try again" turned them on, the opposite of what the person asked for |
+| BLD-AD | Gift page and report dialog, in Japanese, Korean, French and Portuguese | **Open, blocking.** Some English text is mixed into a translated page and isn't marked as English, so a screen reader reads it with the wrong voice (WCAG 3.1.2). Seen in French and Japanese: "You'll agree to the Terms of Use first. Nina can take the gift back…", "We couldn't claim the gift…" and "We couldn't send your report, so the page isn't hidden yet." and the "Sending" and "If you leave now" messages. Translate them. Until then, mark each one `lang="en"` |
+| BLD-AE | Copy link button on a shared page, desktop, not in English | **Open, blocking.** With WCAG text spacing at 1440 px, the label needs 135 px in French and 134 px in Japanese, but its box stays 110 px wide and cuts off the end (WCAG 1.4.12). Let the button grow with its label |
+| BLD-AF | Every page with the menu button, phone and tablet, high contrast colors | Open, not blocking, but fix before release. The two lines of the menu icon disappear, so the button is an empty box. Its name is still read out. Draw the lines in `CanvasText` or `ButtonText` in `forced-colors` |
+| BLD-AG | Report reasons, high contrast colors | Note. The dot in the chosen circle disappears. The thicker outline around the chosen card still shows the choice |
+| BLD-AH | Copyright form while it sends | Note. For about one second the fields can't be reached by keyboard, so the form can't be scrolled with the keys. The buttons still work |
 
 What was checked:
 
@@ -277,7 +288,9 @@ What was checked:
 - **Company login and API status, e4ffcf5, and the retiring model page, f9f33ec:** the automated rules on every example in dark, and on eight views in light. Every step by keyboard, with errors, busy states, focus after each step and what is announced. A dropped connection in the cancel dialog only. Tab in both directions at 1440, 720, 390 and 320 px, with no hidden stop. Five languages at 320 px, where these pages stay in English and are marked `lang="en"`. WCAG text spacing at 390 px.
 - **Policy, appeals and webhooks, 537b6d5:** the automated rules on every example in dark, and on six views in light. Every form, dialog, filter, row menu and secret step by keyboard, with errors, busy states, focus after each step and what is announced. A dropped connection when sending an appeal or an answer, disabling a key, creating a webhook and turning one off. Tab in both directions on seven views at 1440, 768, 720, 390 and 320 px, with no hidden stop. Six views in four languages at 320 px, where these pages stay in English and are marked `lang="en"`. WCAG text spacing at 390 px.
 - **Changed terms, email settings and exports, bcfa8ea:** the automated rules on all 28 examples, the Home notices and the open dialogs in dark, and on eight views in light. Agreeing, reminding, switches, both email dialogs, new and monthly exports, splitting a large file, canceling and retrying by keyboard, with errors, busy states, focus and what is announced. A dropped connection when agreeing, changing the address, setting slow request emails, starting an export and turning monthly exports off. Tab in both directions on eight views and four dialogs at 1440, 768, 720, 390 and 320 px, with no hidden stop. Tap areas on an emulated phone. Four languages at 320 px, where these pages and dialogs stay in English and are marked `lang="en"`. WCAG text spacing at 390 px.
-- **High contrast colors:** Usage, the playground, Model Routers, the contract page, company login, API status, the retiring model page, policy, webhooks, changed terms, email settings and exports, by eye. Lists and menus were measured at a2985ce.
+- **Policy and monthly exports, 3a5c948:** the automated rules on all 19 policy examples at 1440 and 390 px and three appeal forms at 390 px. Width at 1440, 768, 390 and 320 px, and one appeal in four languages at 320 px. Turning monthly exports off and saving them by keyboard, with and without a dropped connection.
+- **ID check, gifts, sharing and reports, f279af1:** the automated rules on every ID check example, the gift, report and share steps, and the Shared and History lists in dark, and on the main views in light. Creating, copying, taking back and claiming a gift, four kinds of report, making a link and turning one off by keyboard, with errors, busy states, focus and what is announced. A dropped connection when creating, taking back and claiming a gift, sending a report and creating a link. Tab at 1440, 768, 720, 390 and 320 px. Four languages at 320 px, and WCAG text spacing.
+- **High contrast colors:** the ID check, gifts list and report dialog, Usage, the playground, Model Routers, the contract page, company login, API status, the retiring model page, policy, webhooks, changed terms, email settings and exports, by eye. Lists and menus were measured at a2985ce.
 
 Not checked: VoiceOver, NVDA or any other screen reader, Safari, Firefox and real phones. What a screen reader would hear is read from the browser's accessibility tree. The rows at 66239cd were not tested again at 31746d4.
 
