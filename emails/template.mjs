@@ -55,12 +55,22 @@ const wrapRule = (locale) =>
     ko: "word-break:keep-all;",
   })[locale] ?? "";
 
-/** Model, key, project and people's names, key endings and day ranges stay on one line. */
+/** A day and its month, in each language. */
+const DATE = [
+  "(?:January|February|March|April|May|June|July|August|September|October|November|December) \\d+",
+  "\\d+(?:er)? (?:janvier|février|mars|avril|mai|juin|juillet|août|septembre|octobre|novembre|décembre)(?!\\p{L})",
+  "\\d+º? de (?:janeiro|fevereiro|março|abril|maio|junho|julho|agosto|setembro|outubro|novembro|dezembro)",
+  "\\d+월 \\d+일",
+  "\\d+月\\d+日",
+].join("|");
+
+/** Dates, model, key, project and people's names, key endings and day ranges stay on one line. */
+const KEEP = new RegExp(
+  `(?:${DATE}|Gen-[\\d.]*\\d|Example Model \\d|(?:[Ee]nding|끝자리|final|par) (?:4f2a|a91c|8c1e|c3b8)|counter-notice|\\d+～\\d+営業日|Production web|Load test|Render worker|Catalog tests|Old test|Storyboard app|Internal tools|Priya Nair|Maya Chen|Dana Wells|Mei Tanaka|Sam Ortiz|Jonas Weber)[,.;:、。]?`,
+  "gu",
+);
 const keepNames = (text) =>
-  text.replace(
-    /(?:Gen-[\d.]*\d|Example Model \d|(?:[Ee]nding|끝자리|final|par) (?:4f2a|a91c|8c1e|c3b8)|counter-notice|\d+～\d+営業日|\d+月\d+日|Production web|Load test|Render worker|Catalog tests|Old test|Storyboard app|Internal tools|Priya Nair|Maya Chen|Dana Wells|Mei Tanaka|Sam Ortiz|Jonas Weber)[,.;:、。]?/gu,
-    '<span style="white-space:nowrap">$&</span>',
-  );
+  text.replace(KEEP, '<span style="white-space:nowrap">$&</span>');
 
 const darkRules = (prefix) =>
   [
