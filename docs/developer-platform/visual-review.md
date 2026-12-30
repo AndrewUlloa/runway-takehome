@@ -138,6 +138,25 @@ Small differences seen on the way. None blocks publishing:
 
 Not covered: 320 and 1024 except for defect 2, and the drawn KEY-4 dialogs that arrive with PR 114. I viewed about half of the light captures side by side, chosen to cover the changed rows.
 
+### Last check at 2ad8d3c, 30 December 2026
+
+This is the live version. The two unfinished rows and the four small differences above are fixed. Each was measured in the built page.
+
+The key pages were compared with their drawings at 1440, 768 and 390 in dark: KEY-4-04, KEY-4-detail-02, 05, 06 and 08 to 11, and KEY-list-03, 04, 05 and 10. Layout, notices, dialogs, icons and colors match, apart from the list below. "May be public" has no drawing. It was checked by eye on the list and the key page and has no visible faults.
+
+To fix:
+
+1. KEY-4-04, "See where" dialog, all sizes: the "See requests" link is blue, rgb(116, 151, 252) in dark. Console text links use the text color with an underline. The link is in `keys/Leaked.tsx`.
+2. Key page with sample activity, no example chosen: "Requests by hour" shows 0 for every hour on Production web, while the same page says "Last used Just now" and 1,207 credits in the last 24 hours. Mobile app shows the same mismatch with 84 credits. Seen again with freshly added sample activity.
+
+Small, for the builder to weigh:
+
+3. KEY-4-detail-02 and KEY-list-04, the key menus: the row menu is 130 px wide at 1440. The drawings show about 240 px. The status menu, KEY-list-03, is about 134 px and drawn at about 200 px.
+4. KEY-4-detail-09, disabling: the button stays red while it works. The drawing shows it with an outline and gray text.
+5. KEY-list-05 and 10 at 768: with search open, "Belongs to anyone" wraps to a second line and the count sits between the two lines. The drawings have no "Belongs to" filter, so there is no drawn answer.
+
+Not covered: 320 and 1024, and light theme, for these key states.
+
 ### Defects
 
 1. **BIL-3, "Autobilling stopped" and "It failed a second time".** If the visitor has bought credits in the demo in the last day or two, both examples show the first failure, with "Trying again tomorrow". `failuresOf` in `packages/shared/src/sim/billing.ts` drops tries older than the last payment, and `billingExample` keeps the visitor's own payments. Expected: each example shows its own state whatever the visitor did.
