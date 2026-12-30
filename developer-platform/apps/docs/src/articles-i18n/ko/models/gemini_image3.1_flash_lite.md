@@ -1,6 +1,6 @@
 ---
 title: Nano Banana 2 Lite
-summary: 1K 이미지를 한 가지 가격으로 만들고 편집합니다.
+summary: 1K 해상도의 이미지 생성과 참조 이미지 기반 편집입니다.
 type: model
 makes: image
 added: 2026-10-21
@@ -18,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
 
 ## 입력 한도 {#input-limits}
 

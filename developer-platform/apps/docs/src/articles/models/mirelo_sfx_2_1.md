@@ -1,6 +1,6 @@
 ---
 title: Mirelo SFX 2.1
-summary: Sound effects from text, or matched to a video.
+summary: Mirelo's newest sound effects model: fast, high-quality stereo sound from text or synchronized to a video, up to 10 minutes long. Outputs audio only.
 type: model
 makes: audio
 added: 2026-12-15
@@ -18,14 +18,6 @@ Made by: Mirelo
 ```
 
 ::playground
-
-## What it does
-
-- [Sound effects](/guides/audio) from a description.
-- Sound that matches a video you send.
-- Up to 4 versions at once, with `numVariants`.
-
-From a video, you get the sound alone. The video can be 10 minutes long, and `duration` can't be longer than it is.
 
 ## Input limits
 

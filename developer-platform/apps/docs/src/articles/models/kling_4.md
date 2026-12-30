@@ -1,6 +1,6 @@
 ---
 title: Kling 4.0
-summary: Video from 3 to 30 seconds, from text, images or clips.
+summary: 720p or 1080p video for 3–30 seconds, from text, frames, and image or video references, or an edit of a source video.
 type: model
 makes: video
 added: 2026-10-23
@@ -20,14 +20,19 @@ Made by: Kling
 
 ::playground
 
-## What it does
+- [Video to video](/api/video-to-video)
 
-- [Text to video](/guides/video) from a prompt.
-- [Image to video](/guides/video), with your image as the first or last frame.
-- Video to video, which changes a video or follows it.
-- [Several shots in one prompt](/guides/video#write-several-shots-in-one-prompt).
+## Kling 4.0 multi-shot prompts
 
-Sound is always on. The API lists 4K sizes too, but no price for them is published.
+To generate several shots in one Kling 4.0 video, describe the shot order, time ranges, and transitions in `promptText`. Set `duration` to the total clip length, with the shot ranges covering that duration.
+
+For example, this [text-to-video](/api/text-to-video) request asks for an 8-second video with cuts at 2 and 6 seconds:
+
+::sample multi-shot-prompt
+
+Shot timings are instructions to the model, not frame-exact edit points. Review the generated clip when precise pacing matters. See [Kling's prompting guide](https://kling.ai/quickstart/kling-4-model-user-guide) for more examples.
+
+To try this in the [Playground](/playground), choose Kling 4.0 text-to-video, paste the shot list into the prompt field, and set the duration to 8 seconds.
 
 ## Input limits
 
@@ -79,9 +84,3 @@ Sound is always on. The API lists 4K sizes too, but no price for them is publish
 ### From a video
 
 ::sample video-to-video--kling_4
-
-## Write several shots
-
-Give each shot a time. The cuts are close, but not exact to the frame.
-
-::sample multi-shot-prompt

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Référence des outils
 summary: Les limites des outils, comment relire les appels passés et que faire quand un outil ne s’exécute pas.
 type: reference

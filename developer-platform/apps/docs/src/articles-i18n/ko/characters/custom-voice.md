@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 맞춤 목소리
 summary: 목소리를 글로 설명하거나 녹음에서 복제해 음성이나 캐릭터에 사용하세요.
 type: guide

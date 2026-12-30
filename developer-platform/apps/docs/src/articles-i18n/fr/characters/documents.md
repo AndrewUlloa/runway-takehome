@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Base de connaissances
 summary: Donnez des documents à un personnage pour qu’il réponde à partir de vos informations.
 type: guide

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 帰属表示
 summary: アプリに利用者がいる場合は、「Powered by Runway」とrunway.comへのリンクを表示します。
 type: policy

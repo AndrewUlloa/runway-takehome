@@ -1,6 +1,6 @@
 ---
 title: ElevenLabs Voice Dubbing
-summary: Puts speech into one of 29 languages.
+summary: Translate audio into other languages.
 type: model
 makes: audio
 added: 2025-10-16
@@ -18,11 +18,6 @@ Made by: ElevenLabs
 ```
 
 ::playground
-
-## What it does
-
-- [Dubs a recording](/guides/audio).
-- Keeps each speaker's own voice, unless you set `disableVoiceCloning` to `true`.
 
 ## Input limits
 

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 요금
 summary: 요금은 크레딧당 0.01달러인 크레딧으로 냅니다. 동영상은 초당, 이미지는 장당 계산합니다.
 type: reference

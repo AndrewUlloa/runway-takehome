@@ -1,6 +1,6 @@
 ---
 title: Seedream 5.0 Flash
-summary: Low-cost images at 1K and 2K.
+summary: Image generation and reference editing at 1K and 2K.
 type: model
 makes: image
 added: 2026-10-15
@@ -18,10 +18,6 @@ Made by: ByteDance
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
 
 ## Input limits
 

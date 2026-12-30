@@ -1,6 +1,6 @@
 ---
 title: Gen-4 Turbo
-summary: Runway에서 이미지를 동영상으로 만드는 가장 빠른 방법입니다.
+summary: 이미지로 동영상을 만드는 Runway의 가장 빠른 모델입니다.
 type: model
 makes: video
 added: 2025-04-04
@@ -20,9 +20,7 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
-
-- [이미지로 동영상 만들기](/guides/video). 이미지를 첫 프레임으로 씁니다.
+- [가이드](https://help.runwayml.com/hc/en-us/articles/37327109429011-Creating-with-Gen-4)
 
 ## 입력 한도 {#input-limits}
 

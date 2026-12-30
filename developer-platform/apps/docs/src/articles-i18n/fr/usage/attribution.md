@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Attribution
 summary: Si des personnes utilisent votre application, affichez « Powered by Runway » avec un lien vers runway.com.
 type: policy

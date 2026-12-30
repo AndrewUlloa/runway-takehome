@@ -1,6 +1,6 @@
 ---
 title: Seedream 5.5 Layers
-summary: 画像を、背景と最大99枚のレイヤーに分けます。
+summary: 元の画像を、ベース画像と編集できる透明なレイヤーに分けます。
 type: model
 makes: image
 added: 2026-11-12
@@ -19,11 +19,15 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
+## Seedream 5.5 Layers {#seedream-5-5-layers}
 
-- 1枚の画像を[レイヤー](/guides/image)に分ける。
+Seedream 5.5 Layers（`seedream5.5_layers`）は、[Seedream 5 Pro Layers](/models/seedream5_pro_layers)と同じように、1枚の元画像をベース画像と編集できる透明なレイヤーに分けます。画像を1枚`POST /v1/text_to_image`に送ります。`promptText`は任意で、分けたい要素を説明できます。
 
-背景も1枚のレイヤーとして数えます。Runwayは`maxImages`の枚数分（変えなければ30枚）のクレジットを確保し、使わなかった分を戻します。
+`resolution`は`auto`（既定）、`1k`、`1.5k`、`2k`に対応します。`outputFormat`でベース画像の形式を`png`（既定）か`jpeg`に設定します。分けたレイヤーは常に透明なPNGです。`maxImages`は、ベース画像を含めてタスクが返す画像の上限を2～100（既定は30）で設定します。`optimizePromptMode`には対応していません。
+
+::sample seedream-layers
+
+完了したタスクには、Seedream 5 Pro Layersと同じ`output`と`layers`のフィールドがあります。返された画像ごとに課金されるため、`maxImages`を小さくすると、タスクの開始に必要なクレジットが減ります。[画像入力の要件](/assets/inputs#seedream-layers-inputs)と[料金](/guides/pricing#seedream-5-5-layers)をご覧ください。
 
 ## 入力の上限 {#input-limits}
 
@@ -44,7 +48,7 @@ related:
 
 | | |
 | --- | --- |
-| 1Kと1.5K | 1レイヤー2クレジット |
+| 1Kと1.5K | レイヤー1枚につき2クレジット |
 | 2Kと自動 | 1レイヤー4クレジット |
 | 送る画像 | 0.8クレジット |
 

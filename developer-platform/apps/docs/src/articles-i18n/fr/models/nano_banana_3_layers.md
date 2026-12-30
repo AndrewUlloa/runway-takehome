@@ -1,6 +1,6 @@
 ---
 title: Nano Banana 3 Layers
-summary: Sépare une image en calques transparents que vous pouvez modifier.
+summary: Sépare une image source en calques PNG transparents et modifiables.
 type: model
 makes: image
 updated: 2026-12-30
@@ -18,11 +18,13 @@ Créé par: Google
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
+## Nano Banana 3 Layers {#nano-banana-3-layers}
 
-- Sépare une image en [calques](/guides/image).
+Nano Banana 3 Layers (`nano_banana_3_layers`) sépare une image source en calques PNG transparents et modifiables. Envoyez une image à `POST /v1/text_to_image` ; `promptText` est facultatif et peut décrire les éléments à séparer. Sans lui, le modèle choisit les calques.
 
-Sans prompt, le modèle choisit les calques. Sur la tâche terminée, `layers` indique la place de chacun.
+::sample nano-banana-layers
+
+Quand la tâche réussit, `output` contient une URL par calque et `layers` décrit chaque calque, avec sa `boundingBox` sur l’image source en coordonnées absolues et normalisées. L’`uri` de chaque calque correspond à l’URL de sortie au même index. Consultez les [tarifs](/guides/pricing#image-generation-pricing).
 
 ## Limites d’entrée {#input-limits}
 

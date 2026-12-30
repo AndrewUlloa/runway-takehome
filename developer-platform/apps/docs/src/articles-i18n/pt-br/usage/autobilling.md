@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Recarga automática
 summary: Compre créditos automaticamente quando o saldo ficar baixo, para que seu app não pare.
 type: guide

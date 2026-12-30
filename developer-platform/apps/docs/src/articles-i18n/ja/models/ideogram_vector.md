@@ -1,6 +1,6 @@
 ---
 title: Ideogram Vector
-summary: テキストまたは画像から、SVGの絵を作ります。
+summary: テキストと最大5枚の参照画像から拡大縮小できるSVGイラストを作るか、元の画像をベクターに変換します。
 type: model
 makes: image
 added: 2026-10-28
@@ -18,13 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
-- 画像をSVGに変換します。
-
-1回のリクエストで作れるSVGは1つです。
 
 ## 入力の上限 {#input-limits}
 

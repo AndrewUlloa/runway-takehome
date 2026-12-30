@@ -1,6 +1,6 @@
 ---
 title: Multilingual v2
-summary: Une parole naturelle, à partir de scripts de 1 000 caractères au maximum.
+summary: Une voix aux intonations et aux émotions nuancées.
 type: model
 makes: audio
 added: 2025-09-25
@@ -18,10 +18,6 @@ Créé par: ElevenLabs
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [De la parole](/guides/audio) à partir d’un script.
 
 ## Limites d’entrée {#input-limits}
 

@@ -1,6 +1,6 @@
 ---
-title: Run a workflow
-summary: Send a version's ID with your inputs, wait for the run, then check every output.
+title: Running a Workflow
+summary: Run a published Runway Workflow with one API request. Set inputs by node ID, wait for the invocation, and read its outputs, per-node errors, and cost.
 type: guide
 updated: 2026-12-30
 related:
@@ -9,65 +9,78 @@ related:
   - /assets/outputs: Save the files
 ---
 
-## Find your input IDs
+Once you've [published a Workflow](/workflows/publishing), you run it by calling `POST /v1/workflows/{id}` with the version ID (the **Endpoint ID** in the Developer Portal). The request starts an invocation and returns its ID. Then poll `GET /v1/workflow_invocations/{id}`, or use the SDK's wait helper, until the invocation finishes. `GET /v1/tasks/{id}` doesn't return invocations.
 
-Your request names each input by the ID of its node. Copy them from the version's page in the developer portal, or read them with `GET /v1/workflows/{id}`. An input looks like this:
+## Find the input node IDs
+
+A request sets an input by its node ID and the output key on that node: `prompt` for text inputs, and `image`, `video`, or `audio` for media inputs.
+
+The version's page in the Developer Portal lists each exposed input's node ID. You can also read them from `GET /v1/workflows/{id}`, which returns the published graph. An input is exposed unless it's marked `exposedToApp: false`, and the key is the name under the node's `nodeOutputs`:
 
 ::sample workflow-input-node
 
-Here the node's ID is the `id`, and the key to send is `prompt`. Other nodes use `image`, `video` or `audio`.
+## Run a Workflow
 
-## Start a run
+Pass your values in `nodeOutputs`. Inputs you leave out run with the value saved in the graph.
+
+| Value | Shape | Use for |
+| - | - | - |
+| Primitive | `{ "type": "primitive", "value": … }` | Text inputs |
+| Media | `{ "type": "image" \| "video" \| "audio", "uri": … }` | Images, video, and audio. `uri` accepts an HTTPS URL, a Runway upload URI, or a base64 [data URI](/assets/inputs) of up to 5 MB. |
+
+The API doesn't reject a node ID or key that doesn't match an input; the run uses the saved value instead. Copy IDs from the version page.
 
 ::sample run-workflow-guide
 
-| Kind | What to send |
-| --- | --- |
-| Text | `type` is `primitive`, and the text goes in `value` |
-| Image, video or audio | `type` is `image`, `video` or `audio`, and the link goes in `uri` |
+The wait helpers give up after 10 minutes by default. A graph with several video steps can take longer, so pass a longer `timeout`: milliseconds in Node, seconds in Python. On timeout they throw `WorkflowInvocationTimedOutError` in Node and `WorkflowInvocationTimeoutError` in Python; the invocation keeps running, so you can keep polling.
 
-An input that you leave out uses the value saved in the workflow.
+## Invocation status
 
-> [!WARNING] A wrong ID gives no error
-> If an ID or key doesn't match an input, the run uses the saved value and carries on. Check your IDs if a result ignores what you sent.
+| Status | Meaning |
+| - | - |
+| `PENDING` | The invocation is queued. |
+| `THROTTLED` | The invocation is queued and hasn't started. Treat it like `PENDING`. |
+| `RUNNING` | The graph is running. `progress` rises from 0 to 1. |
+| `SUCCEEDED` | No more nodes can run. Individual nodes can still have failed or been skipped; see [Partial runs](#partial-runs). |
+| `FAILED` | The invocation stopped as a whole, usually because the graph couldn't start. Read `failure` and, when present, `failureCode`. |
 
-## Wait for it
+Poll no more often than once every five seconds. The SDK wait helpers return when the invocation succeeds and throw `WorkflowInvocationFailedError` when it fails.
 
-Ask for `/v1/workflow_invocations/{id}` every five seconds, with the ID you got back. `/v1/tasks/{id}` doesn't find runs.
+## Partial runs
 
-| Status | What it means |
-| --- | --- |
-| `PENDING` | Waiting to start |
-| `THROTTLED` | Waiting for a free place. There is nothing to do. |
-| `RUNNING` | At work. `progress` goes from 0 to 1. |
-| `SUCCEEDED` | Every node that could run has finished. Some may have failed. |
-| `FAILED` | The whole run stopped. Read `failure` and `failureCode`. |
-
-The SDKs stop waiting after ten minutes, while the run carries on. The sample waits longer, because several video steps can take more time than that.
-
-## Check every output
-
-A run can succeed when one of its nodes failed. The nodes that depend on it are then skipped.
+An invocation succeeds once no more nodes can run, so a node can fail, for example on a moderated prompt or a provider outage, while the invocation as a whole succeeds. Nodes downstream of a failed node don't run, and neither does a node missing a required input. Don't rely on `status` alone: check `nodeErrors`, and check that `output` has every node you expect.
 
 ::sample workflow-partial-run
 
-- `nodeErrors` lists the nodes that failed, but not the ones that were skipped.
-- `output` has the files, listed by node. Check that every node you expect is there.
+`nodeErrors` lists only the nodes that failed, not the nodes skipped after them. `failureCode` uses the same codes as [task failures](/errors/task-failures), and can be absent.
 
-The links work for 24 to 48 hours, so [save the files](/assets/outputs). Ask for the run again to get new links.
+## Read the outputs
 
-## What a run costs
+`output` maps node IDs to arrays of URLs for the outputs you exposed when you published. While the invocation is running, it includes exposed nodes that have already finished.
 
-You pay for each node that runs, at its normal price, from your developer credits. The workflow itself is free. When every node is finished, `cost.credits` has the total. Add [request tags](/usage/request-tags) to see the cost by customer or team.
+These URLs expire within 24–48 hours. Fetch the invocation again for fresh URLs, and download the files to your own storage rather than exposing the URLs in your product. See [Outputs](/assets/outputs).
 
-## Stop a run
+## Cost
 
-Send `DELETE /v1/tasks/{id}` with the run's ID. No new nodes start, but you still pay for the ones that already did. After that, asking for the run returns a `404`.
+A run uses your Runway Dev credits, not your Runway app workspace's. It's billed for each node that runs, at that node's own price, with no separate charge for the Workflow. When every node has finished, `cost.credits` reports the total on a `SUCCEEDED` or `FAILED` invocation. It's omitted until then, so fetch the invocation again if it's missing. See [Pricing](/guides/pricing) for model rates.
 
-## If a request fails
+## Request tags
 
-| You get | Why |
-| --- | --- |
-| `404` when you start a run | The version was deleted, or it belongs to another project |
-| `400` when you start a run | A file couldn't be read or is [too large](/assets/inputs), or a node uses a model that is gone. Change the node in the app and publish again. |
-| `404` when you ask for a run | It was stopped or deleted, or never existed |
+You can set custom tags via the `X-Runway-Tags` header on the run to attribute its credits to things like a team, environment, or project. Every generation the Workflow starts inherits those tags. See [Request tags](/usage/request-tags).
+
+## Cancel an invocation
+
+To stop a `RUNNING` invocation, call `DELETE /v1/tasks/{id}` with the invocation ID, or `client.tasks.delete()` in the SDKs. No new nodes start, but nodes that have already started or are queued still run and are billed.
+
+## Errors
+
+* `POST /v1/workflows/{id}` returns `404` if the version doesn't exist, was deleted, or was published to a different project than your API key's.
+* `POST /v1/workflows/{id}` returns `400` if a node in the published graph uses a model that is no longer available. Replace the node in the Runway app and publish a new version.
+* `POST /v1/workflows/{id}` returns `400` if a media input can't be fetched or is over the [input limits](/assets/inputs).
+* `GET /v1/workflow_invocations/{id}` returns `404` if the invocation doesn't exist or was cancelled or deleted. There is no `CANCELLED` status to poll for.
+
+See [HTTP errors](/errors/errors) for the codes every endpoint can return.
+
+## Reference
+
+- [Workflows API Reference](/api/run-workflow): See the full request and response schemas in the interactive explorer.

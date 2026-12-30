@@ -1,6 +1,6 @@
 ---
 title: Grok Imagine Video 1.5
-summary: 1～15秒の音声付き動画を作ります。
+summary: ネイティブ音声、プロンプトから指定できる参照画像、音声に合わせた演技に対応した高速な動画生成。
 type: model
 makes: video
 added: 2026-08-07
@@ -19,13 +19,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- [画像から動画へ](/guides/video)。画像を最初のフレームに使います。
-
-プロンプトでは画像を`[Image 1]`と呼びます。音声には画像が1枚以上必要で、画像を使うときの最大サイズは720pです。
 
 ## 入力の上限 {#input-limits}
 

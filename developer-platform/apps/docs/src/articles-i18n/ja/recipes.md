@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Recipes
 summary: 1回の呼び出しで、完成した広告、商品画像、複数ショットの動画を作れます。途中の手順はRunwayが用意しています。
 type: concept

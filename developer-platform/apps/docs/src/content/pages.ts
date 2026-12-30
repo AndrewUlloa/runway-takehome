@@ -2,49 +2,16 @@
 // design review, so it isn't listed.
 
 import { artOf } from "@repo/shared/content/art";
-import { flatNav, ROUTES } from "@repo/shared/content/links";
+import { flatNav } from "@repo/shared/content/links";
 import { LANGS, type Lang, localPath } from "@repo/shared/content/locales";
-import { markdownPage } from "@repo/shared/content/markdown";
-import {
-  PAGE_TYPES,
-  type Page,
-  UPDATED,
-  versionsOf,
-} from "@repo/shared/content/page";
+import { markdownPage, plainText } from "@repo/shared/content/markdown";
+import { PAGE_TYPES, type Page } from "@repo/shared/content/page";
 import { PLATFORM_PAGES } from "@repo/shared/content/platform-pages";
 import { API_PAGES } from "../api/pages";
 import { RELEASE_PAGES } from "../releases/pages";
 import art from "./art.json";
-import { markdownBody } from "./blocks";
+import { completeLinks, markdownBody } from "./blocks";
 import { CONTENT, type ContentPage, findContent } from "./content";
-import { quickstart } from "./quickstart";
-
-const versions = versionsOf(ROUTES.quickstart);
-const QUICKSTARTS = versions.map(({ lang, path }): Page => {
-  const { title, description, markdown } = quickstart(lang);
-  return {
-    path,
-    lang,
-    versions,
-    title,
-    description,
-    summary: description,
-    updated: UPDATED,
-    type: "quickstart",
-    schema: "TechArticle",
-    art: {
-      file: "guides-quickstart",
-      alt: {
-        en: "Make your first video. Quickstart. Runway Dev",
-        ja: "最初の動画を作る. クイックスタート. Runway Dev",
-        ko: "첫 번째 동영상 만들기. 빠른 시작. Runway Dev",
-        fr: "Créez votre première vidéo. Guide de démarrage. Runway Dev",
-        "pt-br": "Crie seu primeiro vídeo. Guia rápido. Runway Dev",
-      },
-    },
-    markdown,
-  };
-});
 
 /** The words on each link image, from imagery/pages.json. */
 const ART: Record<string, { title: string; type: string } | undefined> = art;
@@ -61,7 +28,7 @@ function contentPage(content: ContentPage): Page {
     ),
     title,
     description,
-    summary,
+    summary: plainText(summary),
     updated,
     type,
     schema: type === "home" ? "WebPage" : "TechArticle",
@@ -79,14 +46,13 @@ function contentPage(content: ContentPage): Page {
         related: content.related.flatMap(
           ({ path }) => resolve(path, lang) ?? [],
         ),
-        body: `${summary}\n\n${markdownBody(content)}`,
+        body: `${completeLinks(summary, lang)}\n\n${markdownBody(content)}`,
       });
     },
   };
 }
 
 export const PAGES: readonly Page[] = [
-  ...QUICKSTARTS,
   ...PLATFORM_PAGES,
   ...CONTENT.map(contentPage),
   ...API_PAGES,

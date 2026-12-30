@@ -1,6 +1,6 @@
 ---
 title: Kling 4.0
-summary: 텍스트, 이미지, 클립으로 3~30초 동영상을 만듭니다.
+summary: 텍스트, 프레임, 이미지나 동영상 참조로 만드는 3~30초의 720p 또는 1080p 동영상입니다. 원본 동영상 편집도 할 수 있습니다.
 type: model
 makes: video
 added: 2026-10-23
@@ -20,14 +20,19 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
+- [동영상에서 동영상으로](/api/video-to-video)
 
-- 프롬프트로 [텍스트에서 동영상 만들기](/guides/video).
-- [이미지로 동영상 만들기](/guides/video). 이미지를 첫 프레임이나 마지막 프레임으로 씁니다.
-- 동영상으로 동영상 만들기: 동영상을 바꾸거나 따라 합니다.
-- [프롬프트 하나에 여러 장면](/guides/video#write-several-shots-in-one-prompt).
+## Kling 4.0 멀티샷 프롬프트 {#kling-4-0-multi-shot-prompts}
 
-소리는 항상 들어갑니다. API에는 4K 크기도 있지만 가격은 공개되지 않았습니다.
+Kling 4.0 동영상 하나에 여러 샷을 넣으려면 `promptText`에 샷 순서, 시간 범위, 전환을 설명하세요. `duration`은 전체 클립 길이로 설정하고, 샷 범위가 그 길이를 모두 채우도록 하세요.
+
+예를 들어 다음 [텍스트에서 동영상으로](/api/text-to-video) 요청은 2초와 6초에 컷이 있는 8초 동영상을 요청합니다.
+
+::sample multi-shot-prompt
+
+샷 타이밍은 모델에 주는 지시이며 프레임 단위로 정확한 편집 지점이 아닙니다. 정확한 속도감이 중요하면 생성된 클립을 검토하세요. 더 많은 예시는 [Kling의 프롬프트 가이드](https://kling.ai/quickstart/kling-4-model-user-guide)에 있습니다.
+
+[플레이그라운드](/playground)에서 시도하려면 Kling 4.0 텍스트에서 동영상으로를 선택하고, 샷 목록을 프롬프트 필드에 붙여넣은 뒤 길이를 8초로 설정하세요.
 
 ## 입력 한도 {#input-limits}
 
@@ -79,9 +84,3 @@ related:
 ### 동영상에서 {#from-a-video}
 
 ::sample video-to-video--kling_4
-
-## 여러 장면 쓰기 {#write-several-shots}
-
-장면마다 시간을 정하세요. 전환은 거의 맞지만 프레임까지 정확하지는 않습니다.
-
-::sample multi-shot-prompt

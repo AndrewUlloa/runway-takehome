@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Recipes
 summary: Un seul appel pour une publicité finie, une image de produit ou une vidéo à plusieurs plans. Runway s’est déjà chargé des étapes intermédiaires.
 type: concept

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Model Routers
 summary: 규칙을 한 번 정하면 Runway가 요청마다 모델을 고릅니다.
 type: concept

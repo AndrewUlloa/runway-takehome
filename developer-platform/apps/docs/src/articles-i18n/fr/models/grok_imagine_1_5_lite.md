@@ -1,6 +1,6 @@
 ---
 title: Grok Imagine Video 1.5 Lite
-summary: Des vidéos rapides et à petit prix, de 1 à 15 secondes.
+summary: Vidéo plus rapide et moins chère à partir d’un texte ou d’une image de départ, en 480p, 720p et 1080p.
 type: model
 makes: video
 added: 2026-10-01
@@ -19,13 +19,6 @@ Créé par: xAI
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [Texte vers vidéo](/guides/video), à partir d’un prompt.
-- [Image vers vidéo](/guides/video), avec votre image comme première image.
-
-Le 1080p est créé en 720p, puis agrandi.
 
 ## Limites d’entrée {#input-limits}
 
@@ -51,7 +44,7 @@ Le 1080p est créé en 720p, puis agrandi.
 | 480p | 2 crédits par seconde, soit 0,02 $ |
 | 720p | 3 crédits par seconde, soit 0,03 $ |
 | 1080p | 14 crédits par seconde, soit 0,14 $ |
-| Première image | 1 crédit |
+| Première image | 1 crédit |
 
 ## Règles d’utilisation {#usage-rules}
 

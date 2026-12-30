@@ -1,6 +1,6 @@
 ---
 title: Seedance 2.0
-summary: 최대 4K, 4~15초 동영상을 만듭니다.
+summary: 길이, 비율, 오디오를 세밀하게 제어하는 영화 같은 동영상 생성입니다.
 type: model
 makes: video
 added: 2026-05-28
@@ -20,13 +20,7 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [텍스트에서 동영상 만들기](/guides/video).
-- [이미지로 동영상 만들기](/guides/video). 이미지를 첫 프레임이나 마지막 프레임으로 씁니다.
-- 동영상으로 동영상 만들기: 동영상을 바꾸거나 따라 합니다.
-
-`bitrate`를 `high`로 설정하면 파일은 커지지만 세부가 더 많이 남습니다. 가격은 같습니다.
+- [가이드](https://help.runwayml.com/hc/en-us/articles/50488490233363-Creating-with-Seedance-2-0)
 
 ## 입력 한도 {#input-limits}
 

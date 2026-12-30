@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: カスタムアバター
 summary: 1枚の画像からキャラクターを作り、サンプルアプリで通話します。
 type: guide

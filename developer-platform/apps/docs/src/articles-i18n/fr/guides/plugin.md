@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Installer le plugin
 summary: Apprenez à votre agent de code à utiliser Runway Dev. Une seule installation ajoute les compétences et connecte votre compte.
 type: guide

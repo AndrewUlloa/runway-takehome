@@ -1,6 +1,6 @@
 ---
 title: WAN 3.0 Prime
-summary: WAN 3.0をより速くしたモデルです。
+summary: ネイティブ音声付きの高速な動画生成。長さは2～30秒で、480p、720p、1080pで画像、動画、音声を参照できます。
 type: model
 makes: video
 added: 2026-08-28
@@ -19,13 +19,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- [画像から動画へ](/guides/video)。画像を最初か最後のフレームに使います。
-
-参照用のクリップは合計15秒未満です。最初や最後のフレームと、参照素材は一緒に使えません。
 
 ## 入力の上限 {#input-limits}
 

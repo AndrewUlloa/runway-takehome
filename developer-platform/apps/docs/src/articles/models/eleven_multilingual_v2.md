@@ -1,6 +1,6 @@
 ---
 title: Multilingual v2
-summary: Natural speech from scripts up to 1,000 characters.
+summary: Speech with nuanced intonation and emotion.
 type: model
 makes: audio
 added: 2025-09-25
@@ -18,10 +18,6 @@ Made by: ElevenLabs
 ```
 
 ::playground
-
-## What it does
-
-- [Speech](/guides/audio) from a script.
 
 ## Input limits
 

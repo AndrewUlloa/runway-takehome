@@ -1,6 +1,6 @@
 ---
 title: Nano Banana Pro
-summary: Images up to 4K, with up to 14 references.
+summary: Image generation with 4K resolution support.
 type: model
 makes: image
 added: 2026-04-30
@@ -19,9 +19,7 @@ Made by: Google
 
 ::playground
 
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
+- [Guide](https://help.runwayml.com/hc/en-us/articles/50317213804435-Creating-images-with-Nano-Banana)
 
 ## Input limits
 

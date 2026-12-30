@@ -1,6 +1,6 @@
 ---
-title: Create your account
-summary: Get a project, a key and some credits. After that you can call the API.
+title: API Setup & Configuration
+summary: Set up Runway Dev for your application. Follow our configuration guide for authentication, environments and initial integration setup.
 type: guide
 updated: 2026-12-30
 related:
@@ -9,35 +9,34 @@ related:
   - /usage/organizations-and-roles: Decide who can do what
 ---
 
-## Create a project
+Runway offers the most cutting-edge generative video models. You can start using our models in your application with only a few quick steps.
 
-[Sign up](/sign-up) with an email address, Google or Apple. Then name your first project. A project is the home of one integration, and it has its own keys and usage. Your credits and members belong to your [organization](/guides/projects-and-environments).
+## Set up a project
 
-## Create a key
+First, sign up for an account in [the developer portal](/console/keys). After signing up, you'll be presented with an option to create a new project. A project corresponds to your integration, and contains resources like API keys and configuration.
 
-1. Open [API keys](/console/keys) and create a key.
-2. Give it a name that says who uses it, such as "Staging server". You can then disable the right one later.
-3. Copy it into a password manager. You see the full key once.
+### Create a key
 
-You need the Admin or Developer role to create or disable a key.
+Once you've created a project, click to the API Keys tab. You'll create a new key, giving it a name. Call it something descriptive, like "Matt Testing" so you can revoke the key later if needed. Creating and disabling keys needs the Admin or Developer role — see [Projects and roles](/usage/organizations-and-roles).
 
-> [!WARNING] A key belongs to the project
-> It keeps working after you remove the person who created it. Disable the key as well to end their access.
+The key will be presented to you only once: immediately copy it someplace safe, like a password manager. We'll never return the key in plaintext again; if you lose the key, you'll need to disable it and create a new one.
 
-## Add credits
+Removing a user from your project does not revoke their API key access. Because keys are project-scoped (not user-scoped), you must disable keys separately to fully cut off access.
 
-Credits pay for API calls. One credit costs $0.01 and the smallest purchase is $10. [Add credits](/console/billing) before your first request, because a key without credits can't generate anything. You need the Admin or Billing admin role.
+### Add credits
 
-## Set the key on your computer
+Before you can start using the API, you'll need to add credits to your project. Credits are used to pay for the compute resources used by your models. Visit the billing tab in the developer portal to add credits to your project. A minimum payment of $10 (at $0.01 per credit) is required to get started. Adding credits needs the Admin or Billing admin role.
 
-The SDKs and the command line tool read the key from `RUNWAYML_API_SECRET`.
+## Start your integration
+
+Now that you have a project and a key, you can start building on Runway Dev.
+
+### Using your API key
+
+When you make requests to the API, you'll need to include your API key in the headers. Our SDKs will automatically add your key if it's specified in the `RUNWAYML_API_SECRET` environment variable. You can export this in your shell for test purposes like so:
 
 ::sample set-the-key-as-a-variable--macos-and-linux
 
 ::sample set-the-key-as-a-variable--windows
 
-You can also keep it in a `.env` file. Add that file to `.gitignore` so it never reaches your repository.
-
-::sample set-the-key-as-a-variable--env
-
-On a server, load the key from a secret manager. Never write it in your code.
+In a production environment, do not hard-code your key like this. Instead, securely load your key into environment variables using a secret manager or similar tool.

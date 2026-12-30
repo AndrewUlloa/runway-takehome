@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: トラブルシューティング
 summary: 表示されたメッセージを探し、キー、アドレス、またはファイルを直します。
 type: guide

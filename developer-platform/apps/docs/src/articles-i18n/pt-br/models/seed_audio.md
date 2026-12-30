@@ -1,6 +1,6 @@
 ---
 title: Seed Audio 1.0
-summary: Fala, efeitos sonoros e cenas inteiras a partir de texto.
+summary: Fala, efeitos sonoros e cenas de áudio a partir de texto, inclusive com vozes clonadas.
 type: model
 makes: audio
 added: 2026-06-30
@@ -19,11 +19,7 @@ Criado por: ByteDance
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Fala](/guides/audio) a partir de um roteiro.
-- [Efeitos sonoros](/guides/audio) a partir de uma descrição.
-- Fala com uma voz da sua própria gravação. [Peça permissão](/policies/usage-rules) antes.
+- [Efeito sonoro](/api/sound-effect)
 
 ## Limites de entrada {#input-limits}
 

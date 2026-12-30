@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 도구 레퍼런스
 summary: 도구의 한도, 지난 통화를 읽는 방법, 도구가 실행되지 않을 때 할 일.
 type: reference

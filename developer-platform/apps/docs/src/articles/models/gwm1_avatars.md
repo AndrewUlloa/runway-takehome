@@ -1,13 +1,13 @@
 ---
 title: Characters
-summary: A character that talks, live or in a video.
+summary: Generate a video of a character speaking from a text script or an audio file.
 type: model
 makes: realtime
 added: 2026-08-06
 updated: 2026-12-30
 related:
   - /characters/quickstart: Talk to a character in a few minutes
-  - /guides/pricing#characters: What a session costs
+  - /guides/pricing#real-time-pricing: What a session costs
 ---
 
 ```facts
@@ -18,12 +18,7 @@ Made by: Runway
 
 ::playground
 
-## What it does
-
-- [A live conversation](/characters) with a person on your site.
-- A video of the character reading your script or following your recording.
-
-A live session lasts 10 seconds to 30 minutes. The person can hear and see the character, and it answers.
+- [Guide](/characters)
 
 ## Input limits
 

@@ -1,6 +1,6 @@
 ---
 title: Nano Banana 3 Upscale
-summary: Enlarges an image to 2K, 4K or 8K.
+summary: Upscales one image.
 type: model
 makes: upscale
 updated: 2026-12-30
@@ -18,11 +18,15 @@ Made by: Google
 
 ::playground
 
-## What it does
+## Nano Banana 3 Upscale
 
-- [Enlarges an image](/guides/upscale-hdr).
+Nano Banana 3 Upscale (`nano_banana_3_upscale`) upscales one image on `POST /v1/image_upscale`. `resolution` sets the output size: `2k` (the default), `4k`, or `8k`. The output keeps the input's aspect ratio.
 
-The image must be smaller than the size you choose. It keeps its shape.
+The input must be smaller than the size you pick. An image counts as 2K, 4K, or 8K once its width times height reaches 2048 × 2048, 4096 × 4096, or 8192 × 8192 pixels, and a request for a size the image already meets returns a 400.
+
+::sample nano-banana-upscale
+
+See [pricing](/guides/pricing#image-upscale-pricing).
 
 ## Input limits
 

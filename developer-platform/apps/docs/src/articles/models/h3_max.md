@@ -1,6 +1,6 @@
 ---
 title: MiniMax H3 Max
-summary: Low-cost video with sound, 5 to 15 seconds.
+summary: Text-to-video and image-to-video with first and last frames, and native audio at 480p and 768p.
 type: model
 makes: video
 added: 2026-09-03
@@ -19,13 +19,6 @@ Made by: MiniMax
 ```
 
 ::playground
-
-## What it does
-
-- [Text to video](/guides/video) from a prompt.
-- [Image to video](/guides/video), with your image as the first or last frame.
-
-The video keeps the shape of your image. Images need at least 256 pixels on each side.
 
 ## Input limits
 

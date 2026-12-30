@@ -1,6 +1,6 @@
 ---
 title: ACE Music v1
-summary: 설명만으로 최대 6분 길이의 노래를 만듭니다.
+summary: 텍스트 설명으로 최대 6분 길이의 완성된 노래를 만듭니다. 가사는 직접 쓰거나 모델에 맡길 수 있습니다.
 type: model
 makes: audio
 added: 2026-12-16
@@ -18,11 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 설명으로 [음악](/guides/audio) 만들기.
-- 직접 쓴 가사 또는 모델이 쓴 가사.
 
 ## 입력 한도 {#input-limits}
 

@@ -1,6 +1,6 @@
 ---
 title: Eleven Music v2.5
-summary: Des chansons et des morceaux instrumentaux de 10 minutes au maximum.
+summary: Des chansons et des morceaux instrumentaux de 10 minutes maximum à partir d’une description.
 type: model
 makes: audio
 added: 2026-10-26
@@ -18,11 +18,6 @@ Créé par: ElevenLabs
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [De la musique](/guides/audio) à partir d’une description.
-- Un plan de 30 parties au maximum, chacune avec son texte et son style.
 
 ## Limites d’entrée {#input-limits}
 

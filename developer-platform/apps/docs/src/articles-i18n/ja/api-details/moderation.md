@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: コンテンツの審査
 summary: Runwayは、すべてのプロンプト、画像、動画を確認します。ブロックされるリクエストが多すぎると、アカウントが利用停止になることがあります。
 type: policy

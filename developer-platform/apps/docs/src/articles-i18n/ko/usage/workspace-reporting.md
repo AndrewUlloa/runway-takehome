@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 워크스페이스 보고서
 summary: 관리하는 모든 워크스페이스의 사용량, 멤버, 감사 로그를 Runway 앱에서 내보내세요.
 type: guide

@@ -1,6 +1,6 @@
 ---
 title: Seedream 5.0 Lite
-summary: Images from text or up to 14 references.
+summary: Image generation with multi-image fusion and reference editing.
 type: model
 makes: image
 added: 2026-07-10
@@ -18,10 +18,6 @@ Made by: ByteDance
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
 
 ## Input limits
 

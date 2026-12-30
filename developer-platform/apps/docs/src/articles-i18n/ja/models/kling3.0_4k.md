@@ -1,6 +1,6 @@
 ---
 title: Kling 3.0 4K
-summary: テキストまたは画像から、3～15秒の4K動画を作ります。
+summary: テキストと画像から作る3～15秒の4K動画。音声とマルチショットのプロンプトも使えます。
 type: model
 makes: video
 added: 2026-10-13
@@ -19,13 +19,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- [画像から動画へ](/guides/video)。画像を最初か最後のフレームに使います。
-
-料金は、音声があってもなくても同じです。
 
 ## 入力の上限 {#input-limits}
 

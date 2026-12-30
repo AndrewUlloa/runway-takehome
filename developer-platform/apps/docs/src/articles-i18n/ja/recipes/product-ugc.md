@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Product UGC
 summary: SNSの投稿のように、人が商品を見せる縦長の動画を作ります。
 type: recipe

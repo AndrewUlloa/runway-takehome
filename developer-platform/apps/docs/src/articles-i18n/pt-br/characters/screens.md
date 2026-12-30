@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Câmera e tela
 summary: Deixe um personagem ver a câmera ou a tela da pessoa e falar sobre o que está lá.
 type: guide

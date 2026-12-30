@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 워크플로 실행하기
 summary: 버전 ID와 입력을 보내고, 실행이 끝나기를 기다린 다음, 모든 출력을 확인하세요.
 type: guide

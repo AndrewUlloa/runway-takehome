@@ -1,13 +1,13 @@
 ---
 title: Characters
-summary: リアルタイムでも動画でも話せるキャラクターです。
+summary: 台本または音声ファイルから、キャラクターが話す動画を生成します。
 type: model
 makes: realtime
 added: 2026-08-06
 updated: 2026-12-30
 related:
   - /characters/quickstart: 数分でキャラクターと話せるようにする
-  - /guides/pricing#characters: セッションの料金
+  - /guides/pricing#real-time-pricing: セッションの料金
 ---
 
 ```facts
@@ -18,12 +18,7 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
-
-- サイトを訪れた人との[リアルタイムの会話](/characters)。
-- キャラクターが台本を読む動画や、録音に合わせて動く動画。
-
-リアルタイムのセッションは10秒～30分です。相手はキャラクターを見て声を聞くことができ、キャラクターが答えます。
+- [ガイド](/characters)
 
 ## 入力の上限 {#input-limits}
 

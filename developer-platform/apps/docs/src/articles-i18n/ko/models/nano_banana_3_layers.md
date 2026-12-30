@@ -1,6 +1,6 @@
 ---
 title: Nano Banana 3 Layers
-summary: 이미지를 편집할 수 있는 투명 레이어로 나눕니다.
+summary: 원본 이미지 한 장을 편집 가능한 투명 PNG 레이어로 나눕니다.
 type: model
 makes: image
 updated: 2026-12-30
@@ -18,11 +18,13 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
+## Nano Banana 3 Layers {#nano-banana-3-layers}
 
-- 이미지 한 장을 [레이어](/guides/image)로 나누기.
+Nano Banana 3 Layers(`nano_banana_3_layers`)는 원본 이미지 한 장을 편집 가능한 투명 PNG 레이어로 나눕니다. 이미지 한 장을 `POST /v1/text_to_image`로 보내세요. `promptText`는 선택 사항이며 분리할 요소를 설명할 수 있습니다. 생략하면 모델이 레이어를 고릅니다.
 
-프롬프트가 없으면 모델이 레이어를 정합니다. 완료된 작업의 `layers`에서 각 레이어의 위치를 알 수 있습니다.
+::sample nano-banana-layers
+
+작업이 성공하면 `output`에는 레이어마다 URL이 하나씩 들어 있고, `layers`에는 각 레이어의 설명과 원본 이미지에서의 `boundingBox`가 절대 좌표와 정규화 좌표로 들어 있습니다. 각 레이어의 `uri`는 같은 인덱스의 출력 URL과 일치합니다. [요금](/guides/pricing#image-generation-pricing)을 참고하세요.
 
 ## 입력 한도 {#input-limits}
 

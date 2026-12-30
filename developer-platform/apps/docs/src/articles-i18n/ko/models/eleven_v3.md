@@ -1,6 +1,6 @@
 ---
 title: Eleven v3
-summary: 최대 5,000자 대본을 표현력 있게 읽습니다.
+summary: 표현력이 풍부한 음성입니다. 대본에 [laughs], [whispers] 같은 오디오 태그를 넣을 수 있습니다.
 type: model
 makes: audio
 added: 2026-07-30
@@ -18,11 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 대본으로 [음성](/guides/audio) 만들기.
-- 대본에 넣는 `[laughs]`, `[whispers]` 같은 태그.
 
 ## 입력 한도 {#input-limits}
 

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Projets et rôles
 summary: Invitez des personnes dans votre organisation et donnez à chacune le rôle qui correspond à son travail.
 type: guide

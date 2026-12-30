@@ -1,6 +1,6 @@
 ---
 title: Seedance 2.6
-summary: Des vidéos jusqu’à 30 secondes et en 4K, avec du son.
+summary: Le dernier Seedance de ByteDance : vidéo de 30 secondes maximum en 720p, 1080p et 4K, avec audio natif et images, vidéos et audios de référence.
 type: model
 makes: video
 added: 2026-12-18
@@ -20,14 +20,7 @@ Créé par: ByteDance
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [Texte vers vidéo](/guides/video), à partir d’un prompt.
-- [Image vers vidéo](/guides/video), avec votre image comme première ou dernière image.
-- Vidéo vers vidéo, pour modifier une vidéo ou la suivre.
-- [Modifiez une vidéo ou prolongez-la](/guides/video#edit-a-video-you-have), avec `mode` réglé sur `edit` ou `extend`.
-
-`edit` et `extend` gardent le format de votre vidéo : n’envoyez pas `ratio`. Les vidéos d’entrée doivent être au moins en 480p.
+- [Guide](https://help.runwayml.com/hc/en-us/articles/50488490233363-Creating-with-Seedance-2-0)
 
 ## Limites d’entrée {#input-limits}
 

@@ -1,6 +1,6 @@
 ---
 title: Hunyuan 3D 3.1 Pro
-summary: 3D objects from text, or up to 8 views.
+summary: Generate a GLB mesh from text or up to eight views, with textured or geometry-only output and optional PBR materials.
 type: model
 makes: 3d
 updated: 2026-12-30
@@ -18,12 +18,7 @@ Made by: Tencent
 
 ::playground
 
-## What it does
-
-- [Text to 3D](/guides/3d).
-- [Images to 3D](/guides/3d).
-
-Light-ready materials are `enablePbr`. Include a front view. Images are 128 to 5,000 pixels on each side, and 8 MB at most.
+- [3D mesh generation](/guides/models#3d-mesh-generation)
 
 ## Input limits
 
@@ -66,7 +61,3 @@ Light-ready materials are `enablePbr`. Include a front view. Images are 128 to 5
 ### From images
 
 ::sample image-to-mesh--hunyuan_3d_3_1_pro
-
-## Send two views
-
-::sample mesh-from-two-views

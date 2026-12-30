@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 프로젝트 및 역할
 summary: 사람들을 조직에 초대하고 각자의 업무에 맞는 역할을 주세요.
 type: guide

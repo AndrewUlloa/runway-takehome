@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Passer en production
 summary: Vérifiez vos limites, vos erreurs, vos clés et votre stockage avant l’arrivée de vrais utilisateurs.
 type: guide

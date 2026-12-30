@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Importer un fichier
 summary: Envoyez des fichiers jusqu’à 200 Mo. Vous obtenez une adresse temporaire, utilisable dans toute requête pendant 24 heures.
 type: guide

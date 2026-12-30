@@ -1,6 +1,6 @@
 ---
 title: Veo 3.1 Fast
-summary: A quicker Veo 3.1, with sound and speech.
+summary: Faster video generation with audio and speech.
 type: model
 makes: video
 added: 2025-10-15
@@ -19,11 +19,6 @@ Made by: Google
 ```
 
 ::playground
-
-## What it does
-
-- [Text to video](/guides/video) from a prompt.
-- [Image to video](/guides/video), with your image as the first or last frame.
 
 ## Input limits
 

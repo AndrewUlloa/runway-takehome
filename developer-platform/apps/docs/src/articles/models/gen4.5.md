@@ -1,6 +1,6 @@
 ---
 title: Gen-4.5
-summary: Runway's own model for video from text or an image, 2 to 10 seconds.
+summary: Runway's state-of-the-art text to video and image to video model.
 type: model
 makes: video
 added: 2026-02-10
@@ -20,11 +20,8 @@ Made by: Runway
 
 ::playground
 
-## What it does
-
-- [Text to video](/guides/video) from a prompt.
-- [Image to video](/guides/video), with your image as the first frame.
-- [Files for editing](/guides/professional-outputs), including ProRes, PNG sequences and HDR.
+- [Output formats](/guides/professional-outputs#editorial-containers)
+- [Guide](https://runwayml.com/research/introducing-runway-gen-4.5)
 
 ## Input limits
 

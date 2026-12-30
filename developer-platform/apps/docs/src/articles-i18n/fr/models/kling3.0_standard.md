@@ -1,6 +1,6 @@
 ---
 title: Kling 3.0 Standard
-summary: Des vidéos 720p de 3 à 15 secondes, à partir d’un texte ou d’une image.
+summary: Vidéo 720p de 3 à 15 secondes à partir d’un texte ou d’une image, avec audio et prompts à plusieurs plans en option.
 type: model
 makes: video
 added: 2026-10-13
@@ -19,13 +19,6 @@ Créé par: Kling
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [Texte vers vidéo](/guides/video), à partir d’un prompt.
-- [Image vers vidéo](/guides/video), avec votre image comme première ou dernière image.
-
-Le son est activé, sauf si vous réglez `audio` sur `false`.
 
 ## Limites d’entrée {#input-limits}
 

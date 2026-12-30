@@ -1,6 +1,6 @@
 ---
 title: Nano Banana Pro
-summary: Imagens em até 4K, com até 14 referências.
+summary: Geração de imagens com suporte a resolução 4K.
 type: model
 makes: image
 added: 2026-04-30
@@ -19,9 +19,7 @@ Criado por: Google
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Imagens](/guides/image) a partir de um prompt, com ou sem referências.
+- [Guia](https://help.runwayml.com/hc/en-us/articles/50317213804435-Creating-images-with-Nano-Banana)
 
 ## Limites de entrada {#input-limits}
 
@@ -44,7 +42,7 @@ Criado por: Google
 
 | | |
 | --- | --- |
-| 1K e 2K | 20 créditos por imagem, ou US$ 0,20 |
+| 1K e 2K | 20 créditos por imagem, ou US$ 0,20 |
 | 4K | 40 créditos por imagem, ou US$ 0,40 |
 
 ## Regras de uso {#usage-rules}

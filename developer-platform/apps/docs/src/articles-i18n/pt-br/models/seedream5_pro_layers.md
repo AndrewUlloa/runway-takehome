@@ -1,6 +1,6 @@
 ---
 title: Seedream 5 Pro Layers
-summary: Separa uma imagem em um fundo e até 16 camadas.
+summary: Divida uma imagem de origem em uma imagem base e camadas transparentes editáveis.
 type: model
 makes: image
 added: 2026-11-10
@@ -19,11 +19,15 @@ Criado por: ByteDance
 
 ::playground
 
-## O que faz {#what-it-does}
+## Seedream 5 Pro Layers {#seedream-5-pro-layers}
 
-- Separa uma imagem em [camadas](/guides/image).
+O Seedream 5 Pro Layers (`seedream5_pro_layers`) separa uma imagem de origem em uma imagem base e camadas transparentes editáveis. Envie uma imagem para `POST /v1/text_to_image`; `promptText` é opcional e pode descrever como dividir a imagem. O prompt padrão pede ao modelo que divida a imagem automaticamente.
 
-O fundo conta como uma camada. A Runway reserva créditos para 17 camadas e devolve o que você não usar.
+`resolution` aceita `auto` (o padrão), `1k`, `1.5k` ou `2k`. `optimizePromptMode` aceita `standard` (o padrão) ou `fast`. `outputFormat` define o formato da imagem base como `png` (o padrão) ou `jpeg`; as camadas separadas são sempre PNG com transparência. A requisição retorna uma decomposição, seja qual for a resolução.
+
+::sample seedream-pro-layers
+
+Quando a tarefa é concluída, `output` contém as URLs das imagens e `layers` descreve as camadas separadas. O `uri` de cada camada corresponde à URL de saída no mesmo índice. Os detalhes podem incluir `name`, `zIndex` (ordem de empilhamento) e `boundingBox` em coordenadas absolutas e normalizadas. Consulte os [requisitos de imagem de entrada](/assets/inputs#seedream-layers-inputs) e os [preços](/guides/pricing#seedream-5-pro-layers).
 
 ## Limites de entrada {#input-limits}
 

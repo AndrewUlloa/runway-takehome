@@ -1,6 +1,6 @@
 ---
-title: HTTP errors
-summary: Retry 429, 502, 503 and 504 after a delay. Fix the request for everything else.
+title: HTTP Error Codes
+summary: Understand Runway Dev HTTP error codes and responses. Troubleshoot common errors, status codes and learn how to handle API exceptions properly.
 type: reference
 updated: 2026-12-30
 related:
@@ -9,28 +9,19 @@ related:
   - /guides/limits: What to do about a 429
 ---
 
-## Every code
+You may receive a variety of errors from our API. This matrix shows what you might expect, why, and whether it is safe to retry these requests.
 
-| Status | What it means | Try again? |
-| --- | --- | --- |
-| `400` | Something in the request is wrong. The `error` field says what. | No |
-| `401` | The key is missing, mistyped or disabled. | No |
-| `402` | Your organization has no credits left. [Add credits](/console/billing). Proposed. | No |
-| `404` | There is nothing at that address, or it was deleted. | No |
-| `405` | The address doesn't accept this method, such as `GET`. | No |
-| `429` | You sent too many requests, or reached your daily limit. | Yes |
-| `502` | Runway is turning requests away to protect the service. | Yes |
-| `503` | Runway is turning requests away to protect the service. | Yes |
-| `504` | Runway is too busy to answer in time. | Yes |
+| HTTP Status | Description | May retry? |
+| - | - | - |
+| 400 | There is a problem with one of the inputs for the request. Expect a JSON response with an `error` member with a human-readable explanation of the problem. | No |
+| 401 | The provided API key is not valid. | No |
+| 404 | Requests will return a 404 when the referenced resource is not available | No |
+| 405 | If an endpoint is called with a HTTP method that it does not support, this response code will be returned. | No |
+| 429 | If the client makes too many requests to the API within a period of time, this response code will be returned. This may be returned when an integration's limits have been reached. | Yes |
+| 502 | This error is returned when Runway is shedding load | Yes |
+| 503 | This error is returned when Runway is shedding load | Yes |
+| 504 | This error is returned when Runway is overloaded and not able to satisfy the request | Yes |
 
-## Retry the right way
+When retrying requests due to an error, implement [exponential backoff](https://en.wikipedia.org/wiki/Exponential_backoff) and jitter. To implement jitter, add a random delay of up to 50% to your retry timing: doing this prevents [thundering herds](https://en.wikipedia.org/wiki/Thundering_herd_problem).
 
-1. Wait one second before the first retry, then double the wait each time.
-2. Add a random extra delay of up to half the wait. Without it, all your servers retry at the same moment.
-3. Stop after a few tries and tell the person what happened.
-
-The [SDKs](/api-details/sdks) do this for you.
-
-## When credits run out
-
-We propose `402` for an empty balance, because Runway's docs don't name a status for it yet. Don't retry it. [Add credits](/console/billing), or turn on [autobilling](/usage/autobilling) so it doesn't happen again.
+Note: [Runway's SDKs](/api-details/sdks) will handle retries automatically.

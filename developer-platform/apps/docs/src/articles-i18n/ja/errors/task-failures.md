@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 失敗したタスクを直す
 summary: タスクのfailureCodeを確認します。リクエストを変えるべきか、もう一度送るべきかがわかります。
 type: guide

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 入力
 summary: 送れる画像、動画、音声の形式、サイズ、縦横比。
 type: reference

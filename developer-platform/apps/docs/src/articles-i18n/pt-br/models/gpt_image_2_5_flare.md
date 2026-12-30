@@ -1,6 +1,6 @@
 ---
 title: GPT Image 2.5 Flare
-summary: Um GPT Image 2.5 mais rápido, até 4K.
+summary: O modelo de geração de imagens mais rápido da OpenAI, em até 4K.
 type: model
 makes: image
 added: 2026-09-08
@@ -19,12 +19,6 @@ Criado por: OpenAI
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Imagens](/guides/image) a partir de um prompt, com ou sem referências.
-
-A qualidade é `high` se você não mudar. Imagens quadradas custam mais, e as largas, menos.
-
 ## Limites de entrada {#input-limits}
 
 | | |
@@ -41,7 +35,7 @@ A qualidade é `high` se você não mudar. Imagens quadradas custam mais, e as l
 | 2K | `2912:1248`, `2560:1440`, `2560:1712`, `2560:1920`, `2560:2048`, `2560:2560`, `2048:2560`, `1920:2560`, `1712:2560`, `1440:2560` |
 | 4K | `3840:1648`, `3840:2160`, `3504:2336`, `3264:2448`, `3200:2560`, `2880:2880`, `2560:3200`, `2448:3264`, `2336:3504`, `2160:3840` |
 | Escolhido para você | `auto` |
-| Imagens por requisição | 1 a 10 |
+| Imagens por requisição | De 1 a 10 |
 
 ## Preço {#price}
 

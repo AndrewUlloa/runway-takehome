@@ -1,6 +1,6 @@
 ---
 title: GPT Image 2.5 Sunburst
-summary: OpenAI's image model with five levels of quality.
+summary: OpenAI's highest-quality image generation and editing model, up to 4K.
 type: model
 makes: image
 added: 2026-09-08
@@ -18,13 +18,6 @@ Made by: OpenAI
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
-- A clear background, with `background` set to `transparent`.
-
-Quality is `high` unless you change it. Square images cost the most and wide ones the least.
 
 ## Input limits
 

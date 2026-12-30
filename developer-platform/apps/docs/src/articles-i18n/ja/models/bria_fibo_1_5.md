@@ -1,6 +1,6 @@
 ---
 title: FIBO 1.5
-summary: 使用許諾を得た作品だけで学習したモデルで、画像を作ります。
+summary: ライセンス済みデータだけで学習した画像生成モデル。9種類のアスペクト比で1MPまたは4MPに対応し、参照画像も使えます。
 type: model
 makes: image
 added: 2026-10-08
@@ -18,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
 
 ## 入力の上限 {#input-limits}
 

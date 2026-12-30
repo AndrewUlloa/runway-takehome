@@ -1,6 +1,6 @@
 ---
 title: Gen-4 Image
-summary: Le modèle d’image de Runway, avec 3 références au maximum.
+summary: Le modèle de génération d’images de Runway.
 type: model
 makes: image
 added: 2025-05-16
@@ -19,11 +19,7 @@ Créé par: Runway
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [Des images](/guides/image) à partir d’un prompt, avec ou sans références.
-
-Donnez à une image un `tag`, puis écrivez `@tag` dans le prompt.
+- [Guide](https://help.runwayml.com/hc/en-us/articles/40042718905875-Gen-4-Image-References-Guide)
 
 ## Limites d’entrée {#input-limits}
 
@@ -38,7 +34,7 @@ Donnez à une image un `tag`, puis écrivez `@tag` dans le prompt.
 | | |
 | --- | --- |
 | 1K | `1024:1024`, `1080:1080`, `1168:880`, `1360:768`, `1440:1080`, `1080:1440`, `1808:768`, `1280:720`, `720:1280`, `720:720`, `960:720`, `720:960`, `1680:720` |
-| 1,5K | `1920:1080`, `1080:1920`, `2112:912` |
+| 1.5K | `1920:1080`, `1080:1920`, `2112:912` |
 
 ## Prix {#price}
 

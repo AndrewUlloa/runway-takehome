@@ -1,6 +1,6 @@
 ---
 title: Nano Banana 2.1
-summary: 1K에서 4K까지의 이미지를 만들고 편집합니다.
+summary: 사고 수준을 조절할 수 있는 1K~4K 이미지 생성 및 편집입니다.
 type: model
 makes: image
 added: 2026-10-06
@@ -18,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
 
 ## 입력 한도 {#input-limits}
 

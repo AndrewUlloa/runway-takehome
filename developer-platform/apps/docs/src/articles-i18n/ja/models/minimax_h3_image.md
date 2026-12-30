@@ -1,6 +1,6 @@
 ---
 title: MiniMax H3 Image
-summary: 最大4Kの画像を、最大16点の参照画像を使って作ります。
+summary: 最大16枚の参照画像を使った1K、2K、4Kの画像生成と編集。より速いHighspeedモードもあります。
 type: model
 makes: image
 added: 2026-11-20
@@ -18,14 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
-
-料金は参照画像の数に応じて上がります。プロンプトでは、image 1、image 2のように呼びます。
-
-参照画像は各辺128ピクセル以上が必要です。`highspeed`を`true`にすると、結果が早く出ます。
 
 ## 入力の上限 {#input-limits}
 

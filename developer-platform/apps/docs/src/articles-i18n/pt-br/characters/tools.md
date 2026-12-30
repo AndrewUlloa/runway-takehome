@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Chamada de ferramentas
 summary: Deixe um personagem consultar algo ou mudar a página enquanto fala.
 type: concept

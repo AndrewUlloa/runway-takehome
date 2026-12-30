@@ -1,6 +1,6 @@
 ---
 title: Hunyuan 3D 3.1 Pro
-summary: Objetos 3D a partir de texto ou de até 8 vistas.
+summary: Gere uma malha GLB a partir de texto ou de até oito vistas, com texturas ou só geometria, e materiais PBR opcionais.
 type: model
 makes: 3d
 updated: 2026-12-30
@@ -18,12 +18,7 @@ Criado por: Tencent
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Texto para 3D](/guides/3d).
-- [Imagens para 3D](/guides/3d).
-
-Os materiais prontos para iluminação são ativados com `enablePbr`. Inclua uma vista frontal. As imagens têm de 128 a 5.000 pixels em cada lado e no máximo 8 MB.
+- [Geração de malhas 3D](/guides/models#3d-mesh-generation)
 
 ## Limites de entrada {#input-limits}
 
@@ -37,7 +32,7 @@ Os materiais prontos para iluminação são ativados com `enablePbr`. Inclua uma
 
 | | |
 | --- | --- |
-| Número de faces | 40.000 a 1.500.000 |
+| Faces | De 40.000 a 1.500.000 |
 | Arquivo | GLB |
 
 ## Preço {#price}
@@ -66,7 +61,3 @@ Os materiais prontos para iluminação são ativados com `enablePbr`. Inclua uma
 ### A partir de imagens {#from-images}
 
 ::sample image-to-mesh--hunyuan_3d_3_1_pro
-
-## Envie duas vistas {#send-two-views}
-
-::sample mesh-from-two-views

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Créer votre compte
 summary: Obtenez un projet, une clé et des crédits. Vous pourrez ensuite appeler l’API.
 type: guide

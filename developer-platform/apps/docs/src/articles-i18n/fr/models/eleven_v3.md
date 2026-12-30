@@ -1,6 +1,6 @@
 ---
 title: Eleven v3
-summary: Une parole expressive, à partir de scripts de 5 000 caractères au maximum.
+summary: Une voix expressive, avec des balises audio comme [laughs] et [whispers] dans le script.
 type: model
 makes: audio
 added: 2026-07-30
@@ -18,11 +18,6 @@ Créé par: ElevenLabs
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [De la parole](/guides/audio) à partir d’un script.
-- Des balises comme `[laughs]` et `[whispers]` dans le script.
 
 ## Limites d’entrée {#input-limits}
 

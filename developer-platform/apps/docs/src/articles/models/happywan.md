@@ -1,6 +1,6 @@
 ---
 title: HappyWan
-summary: Video with sound, 2 to 45 seconds, with up to 50 images.
+summary: Alibaba's successor to WAN 3.0: native audio, 2–45s duration, keyframes, image, video, and audio references, and video edit and extend at 480p, 720p, and 1080p.
 type: model
 makes: video
 added: 2026-12-07
@@ -19,17 +19,6 @@ Made by: Alibaba
 ```
 
 ::playground
-
-## What it does
-
-- [Text to video](/guides/video) from a prompt.
-- [Image to video](/guides/video), with your image as the first or last frame.
-- Video to video, which changes a video or follows it.
-- Edit a video or carry it on, with `mode` set to `edit` or `extend`.
-
-For `edit` and `extend`, use an automatic `ratio`. `edit` follows the length of your video, so leave out `duration`.
-
-Clips you refer to last 2 to 45 seconds each, and 45 together. Input and output together can't pass 90 seconds.
 
 ## Input limits
 

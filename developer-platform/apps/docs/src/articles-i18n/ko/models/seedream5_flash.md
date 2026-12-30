@@ -1,6 +1,6 @@
 ---
 title: Seedream 5.0 Flash
-summary: 1K와 2K 이미지를 저렴하게 만듭니다.
+summary: 1K와 2K의 이미지 생성 및 참조 편집입니다.
 type: model
 makes: image
 added: 2026-10-15
@@ -18,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
 
 ## 입력 한도 {#input-limits}
 

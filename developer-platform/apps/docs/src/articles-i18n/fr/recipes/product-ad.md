@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Product Ad
 summary: Transformez des photos d’un produit en publicité vidéo de 4 à 15 secondes.
 type: recipe

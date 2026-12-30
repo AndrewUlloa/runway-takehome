@@ -1,6 +1,6 @@
 ---
 title: FIBO Edit 1.5
-summary: 이미지를 최대 4장 편집합니다. 사용 허가를 받은 작품으로만 학습했습니다.
+summary: 라이선스가 있는 데이터로만 학습했으며, 지시에 따라 이미지 1~4장을 편집합니다.
 type: model
 makes: image
 added: 2026-10-08
@@ -18,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 지시에 따라 [이미지 편집하기](/guides/image).
 
 ## 입력 한도 {#input-limits}
 

@@ -1,6 +1,6 @@
 ---
 title: Nano Banana 3
-summary: 1Kから8Kまでの画像を作成、編集します。
+summary: 思考の深さを調整でき、最大14枚の参照画像を使える、1Kから8Kまでの画像生成と編集。
 type: model
 makes: image
 added: 2026-12-08
@@ -19,14 +19,19 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
+## Nano Banana 3のマスク編集、背景、SVGデザイン {#nano-banana-3-mask-edits-backgrounds-and-svg-designs}
 
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
-- マスクを使って[画像の一部を編集する](/guides/image)。
-- `background`を`transparent`にすると、背景を透明にできます。
-- `outputFormat`を`svg`にすると、ベクター編集ソフトで開けるデザインを作れます。
+Nano Banana 3（`nano_banana_3`）はPNG画像を返します。`POST /v1/text_to_image`では、次の項目も使えます。
 
-マスクを使うときは、参照画像1枚と同じサイズのマスクを送り、`ratio`は省きます。白い部分が変わり、黒い部分はそのまま残ります。
+- **`maskUri`**は、1枚の画像の一部を編集します。参照画像をちょうど1枚と、同じサイズのマスクを送ります。白い部分（透明なマスクでは塗った部分）が編集され、黒い部分は保たれます。マスクには両方が必要です。`ratio`は省略します。マスク編集は画像の形を保ち、1Kでレンダリングします。
+- **`background`**：`transparent`はアルファチャンネル付きのPNGを、`opaque`は単色の背景を返します。省略するとモデルが決めます。
+- **`outputFormat: "svg"`**は、編集できるデザインを作ります。文字と図形はSVG要素に、イラスト部分は埋め込み画像になるため、ベクターエディターで変更できます。1回のリクエストで1つのデザインを1Kか2Kの`ratio`で作り、背景は自動で選ばれ、`maskUri`とは組み合わせられません。
+
+::sample nano-banana-mask
+
+::sample nano-banana-svg
+
+[料金](/guides/pricing#image-generation-pricing)をご覧ください。
 
 ## 入力の上限 {#input-limits}
 
@@ -69,11 +74,3 @@ related:
 ## コードで試す {#try-it-in-code}
 
 ::sample text-to-image--nano_banana_3
-
-## マスクを使って編集する {#edit-with-a-mask}
-
-::sample nano-banana-mask
-
-## SVGデザインを作る {#make-an-svg-design}
-
-::sample nano-banana-svg

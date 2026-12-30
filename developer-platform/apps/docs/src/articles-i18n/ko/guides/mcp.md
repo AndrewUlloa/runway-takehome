@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: MCP 연결
 summary: 코딩 에이전트가 편집기에서 작업을 조회하고, 라우터를 관리하고, 문서를 읽을 수 있게 하세요.
 type: guide

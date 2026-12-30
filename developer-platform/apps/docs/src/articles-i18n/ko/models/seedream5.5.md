@@ -1,6 +1,6 @@
 ---
 title: Seedream 5.5
-summary: 이미지를 만들고 편집하며, 배경을 투명하게 할 수도 있습니다.
+summary: 1K, 1.5K, 2K의 이미지 생성 및 참조 편집입니다. 투명 배경을 지원합니다.
 type: model
 makes: image
 added: 2026-11-12
@@ -18,13 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
-- `background`를 `transparent`로 설정해 배경을 투명하게 만듭니다. PNG여야 합니다.
-
-프롬프트에서는 참조 이미지를 Figure 1, Figure 2처럼 부르세요. API에는 4K 크기도 있지만 가격은 공개되지 않았습니다.
 
 ## 입력 한도 {#input-limits}
 

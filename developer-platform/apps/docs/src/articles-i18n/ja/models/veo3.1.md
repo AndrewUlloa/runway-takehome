@@ -1,6 +1,6 @@
 ---
 title: Veo 3.1
-summary: 音やせりふが付いた、最長8秒の動画を作ります。
+summary: 音声とセリフ付きの高品質な動画生成。
 type: model
 makes: video
 added: 2025-10-15
@@ -19,11 +19,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- [画像から動画へ](/guides/video)。画像を最初か最後のフレームに使います。
 
 ## 入力の上限 {#input-limits}
 

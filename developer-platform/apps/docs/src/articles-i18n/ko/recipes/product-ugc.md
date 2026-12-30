@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Product UGC
 summary: 사람이 제품을 보여 주는 세로 동영상을 소셜 게시물 스타일로 만드세요.
 type: recipe

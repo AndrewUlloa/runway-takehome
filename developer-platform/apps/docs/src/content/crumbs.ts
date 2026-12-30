@@ -8,6 +8,7 @@ import { HOME } from "../api/reference";
 import { anchorOf } from "./anchors";
 import type { ContentPage } from "./content";
 import { isMakes, MAKES } from "./models";
+import { resolve } from "./pages";
 
 export interface Crumb {
   label: string;
@@ -41,7 +42,8 @@ export function crumbsTo(path: string, lang: Lang, title: string): Crumb[] {
 /** A model is under the list of models, then what it makes. */
 export function modelCrumbs({ lang, makes, title }: ContentPage): Crumb[] {
   const t = translator(lang);
-  const list = localPath(ROUTES.models, lang);
+  // In English until the list is translated.
+  const list = resolve(ROUTES.models, lang) ?? ROUTES.models;
   return [
     { label: t("Models"), href: list },
     ...(isMakes(makes)

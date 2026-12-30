@@ -1,6 +1,6 @@
 ---
 title: Veo 3.1
-summary: 소리와 말이 있는 최대 8초 동영상을 만듭니다.
+summary: 오디오와 음성을 포함한 고품질 동영상 생성입니다.
 type: model
 makes: video
 added: 2025-10-15
@@ -19,11 +19,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [텍스트에서 동영상 만들기](/guides/video).
-- [이미지로 동영상 만들기](/guides/video). 이미지를 첫 프레임이나 마지막 프레임으로 씁니다.
 
 ## 입력 한도 {#input-limits}
 

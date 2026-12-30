@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Erros HTTP
 summary: Tente de novo 429, 502, 503 e 504 depois de um intervalo. Para todo o resto, corrija a requisição.
 type: reference

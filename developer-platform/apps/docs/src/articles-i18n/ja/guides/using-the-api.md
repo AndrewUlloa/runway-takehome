@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: APIの使い方
 summary: どの生成も、同じ3つの手順で進みます。リクエストを送り、タスクを待ち、ファイルをダウンロードします。
 type: concept

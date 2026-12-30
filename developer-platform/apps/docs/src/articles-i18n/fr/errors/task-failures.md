@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Corriger une tâche en échec
 summary: Lisez failureCode sur la tâche. Il indique s’il faut modifier la requête ou la renvoyer.
 type: guide

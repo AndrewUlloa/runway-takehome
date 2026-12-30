@@ -1,6 +1,6 @@
 ---
 title: FIBO 1.5
-summary: Images from a model trained only on licensed work.
+summary: Image generation trained only on licensed data, at 1MP or 4MP across nine aspect ratios, with an optional reference image.
 type: model
 makes: image
 added: 2026-10-08
@@ -18,10 +18,6 @@ Made by: Bria
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
 
 ## Input limits
 

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: プロジェクトとロール
 summary: メンバーを組織に招待し、仕事に合ったロールを割り当てます。
 type: guide

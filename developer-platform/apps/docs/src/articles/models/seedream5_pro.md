@@ -1,6 +1,6 @@
 ---
 title: Seedream 5.0 Pro
-summary: Combines several images and follows long edits.
+summary: Reasoning image editing and multi-reference fusion.
 type: model
 makes: image
 added: 2026-07-08
@@ -18,10 +18,6 @@ Made by: ByteDance
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
 
 ## Input limits
 

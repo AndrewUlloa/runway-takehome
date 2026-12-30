@@ -1,6 +1,6 @@
 ---
 title: HappyWan Prime
-summary: Um HappyWan mais rápido, que também cria em 4K e HDR.
+summary: HappyWan acelerado para gerar mais rápido: áudio nativo, duração de 2 a 45 s, quadros-chave, referências de imagem, vídeo e áudio, e edição e extensão de vídeo. Saída em 480p, 720p, 1080p ou 4K nativo (SDR ou HDR).
 type: model
 makes: video
 added: 2026-12-07
@@ -20,17 +20,34 @@ Criado por: Alibaba
 
 ::playground
 
-## O que faz {#what-it-does}
+## Saída 4K do HappyWan Prime {#happywan-prime-4k-output}
 
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro ou último quadro.
-- Vídeo para vídeo, que muda um vídeo ou o segue.
-- Edite um vídeo ou continue-o, com `mode` definido como `edit` ou `extend`.
-- 4K em HDR, com `dynamicRange` definido como `hdr`.
+Para `happywan_prime`, escolha 4K com `ratio`, não com `resolution`. Defina `dynamicRange` como `"hdr"` para HDR ou omita para SDR (`"sdr"`). HDR exige 4K. Sem `ratio`, `auto_1080p` continua sendo o padrão. O `happywan` padrão não aceita 4K nem `dynamicRange`.
 
-Para `edit` e `extend`, use um `ratio` automático. `edit` segue a duração do seu vídeo, então deixe `duration` de fora.
+| Enquadramento | 4K `ratio` | Entradas aceitas |
+| - | - | - |
+| Automático | `auto_4k` | Todos os modos |
+| 16:9 (UHD) | `3840:2160` | Texto e referências |
+| 17:9 (DCI) | `4096:2160` | Texto e referências |
+| 4:3 | `3336:2502` | Texto, referências e quadros-chave |
+| 1:1 | `2880:2880` | Texto, referências e quadros-chave |
+| 3:4 | `2502:3336` | Texto, referências e quadros-chave |
+| 9:16 | `2160:3840` | Texto, referências e quadros-chave |
+| 21:9 | `4410:1890` | Texto, referências e quadros-chave |
 
-`3840:2160` e `4096:2160` funcionam com texto e referências, mas não com um primeiro ou último quadro. `auto_4k` funciona com tudo.
+Por exemplo, peça cinco segundos de HDR UHD em [texto para vídeo](/api/text-to-video):
+
+::sample happywan-hdr
+
+Em [imagem para vídeo](/api/image-to-video), uma única URI em `promptImage` ou um array com `position` igual a `first` ou `last` fornece os quadros-chave. Para guiar o estilo sem fixar um quadro, use um array de imagens **sem** `position`. Por exemplo, esta requisição usa uma imagem de referência em SDR 4K DCI:
+
+::sample happywan-image
+
+Em [vídeo para vídeo](/api/video-to-video), o modo `reference` aceita todas as proporções acima. Edições e extensões mantêm o enquadramento original, então use `auto_4k`. Uma extensão recebe `duration` para as novas imagens. Uma edição segue a duração original; omita `duration` por completo:
+
+::sample happywan-edit
+
+Consulte os [requisitos de entrada](/assets/inputs), os [formatos de saída](/assets/outputs#happywan-prime-4k-video) e os [preços](/guides/pricing#video-generation-pricing).
 
 ## Limites de entrada {#input-limits}
 
@@ -86,19 +103,3 @@ Para `edit` e `extend`, use um `ratio` automático. `edit` segue a duração do 
 ### A partir de um vídeo {#from-a-video}
 
 ::sample video-to-video--happywan_prime
-
-## Crie um vídeo HDR em 4K {#make-a-4k-hdr-video}
-
-O HDR só funciona em 4K.
-
-::sample happywan-hdr
-
-## Siga o estilo de uma imagem {#follow-the-style-of-an-image}
-
-Sem `position`, a imagem orienta o estilo em vez de fixar um quadro.
-
-::sample happywan-image
-
-## Edite um vídeo em 4K {#edit-a-video-in-4k}
-
-::sample happywan-edit

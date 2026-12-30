@@ -1,6 +1,6 @@
 ---
 title: Mirelo SFX 2.1
-summary: 텍스트로, 또는 동영상에 맞춰 효과음을 만듭니다.
+summary: Mirelo의 최신 효과음 모델입니다. 텍스트로 만들거나 동영상에 맞춰 최대 10분 길이의 고품질 스테레오 사운드를 빠르게 만듭니다. 오디오만 출력합니다.
 type: model
 makes: audio
 added: 2026-12-15
@@ -18,14 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 설명으로 [효과음](/guides/audio) 만들기.
-- 보낸 동영상에 맞는 소리.
-- `numVariants`로 한 번에 최대 4가지 버전을 만듭니다.
-
-동영상으로 만들면 소리만 받습니다. 동영상은 10분까지이며, `duration`은 동영상보다 길 수 없습니다.
 
 ## 입력 한도 {#input-limits}
 

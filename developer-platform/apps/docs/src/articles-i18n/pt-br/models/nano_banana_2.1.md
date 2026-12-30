@@ -1,6 +1,6 @@
 ---
 title: Nano Banana 2.1
-summary: Cria e edita imagens de 1K a 4K.
+summary: Geração e edição de imagens com raciocínio ajustável, de 1K a 4K.
 type: model
 makes: image
 added: 2026-10-06
@@ -19,10 +19,6 @@ Criado por: Google
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Imagens](/guides/image) a partir de um prompt, com ou sem referências.
-
 ## Limites de entrada {#input-limits}
 
 | | |
@@ -38,7 +34,7 @@ Criado por: Google
 | 1K | `1024:1024`, `848:1264`, `1264:848`, `896:1200`, `1200:896`, `928:1152`, `1152:928`, `768:1376`, `1376:768`, `1584:672`, `512:2064`, `2064:512`, `352:2928`, `2928:352` |
 | 2K | `2048:2048`, `1696:2528`, `2528:1696`, `1792:2400`, `2400:1792`, `1856:2304`, `2304:1856`, `1536:2752`, `2752:1536`, `3168:1344`, `1024:4128`, `4128:1024`, `704:5856`, `5856:704` |
 | 4K | `4096:4096`, `3392:5056`, `5056:3392`, `3584:4800`, `4800:3584`, `3712:4608`, `4608:3712`, `3072:5504`, `5504:3072`, `6336:2688`, `2048:8256`, `8256:2048`, `1408:11712`, `11712:1408` |
-| Imagens por requisição | 1 a 4 |
+| Imagens por requisição | De 1 a 4 |
 
 ## Preço {#price}
 

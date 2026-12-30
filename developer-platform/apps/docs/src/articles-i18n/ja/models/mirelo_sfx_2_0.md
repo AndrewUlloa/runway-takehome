@@ -1,6 +1,6 @@
 ---
 title: Mirelo SFX 2.0
-summary: Mireloの、1つ前の効果音モデルです。
+summary: テキストから作る、または動画に同期させる最長10分の効果音。出力は音声のみです。
 type: model
 makes: audio
 added: 2026-10-23
@@ -18,14 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- 説明文から[効果音](/guides/audio)を作る。
-- 送った動画に合う音を作ります。
-- `numVariants`を使うと、一度に最大4バージョンを作れます。
-
-動画から作る場合、受け取るのは音だけです。動画は10分までで、`duration`を動画より長くすることはできません。
 
 ## 入力の上限 {#input-limits}
 

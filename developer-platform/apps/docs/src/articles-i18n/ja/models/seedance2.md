@@ -1,6 +1,6 @@
 ---
 title: Seedance 2.0
-summary: 最大4K、4～15秒の動画を作ります。
+summary: 長さ、比率、音声を細かく制御できる、映画のような動画生成。
 type: model
 makes: video
 added: 2026-05-28
@@ -20,13 +20,7 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
-
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- [画像から動画へ](/guides/video)。画像を最初か最後のフレームに使います。
-- 動画から動画へ：動画を変える、または動画に沿って作る。
-
-`bitrate`を`high`にすると、ファイルは大きくなりますが細部がより残ります。料金は変わりません。
+- [ガイド](https://help.runwayml.com/hc/en-us/articles/50488490233363-Creating-with-Seedance-2-0)
 
 ## 入力の上限 {#input-limits}
 

@@ -1,6 +1,6 @@
 ---
 title: Muse Image
-summary: Low-cost images from text or references.
+summary: Image generation and editing from multiple references, across eight aspect ratios.
 type: model
 makes: image
 added: 2026-08-26
@@ -18,10 +18,6 @@ Made by: Meta
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
 
 ## Input limits
 

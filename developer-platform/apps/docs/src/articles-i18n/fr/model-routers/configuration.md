@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Configurer un routeur
 summary: Donnez un ID au routeur, choisissez ses modèles, fixez un objectif et le coût maximal d’une génération.
 type: guide

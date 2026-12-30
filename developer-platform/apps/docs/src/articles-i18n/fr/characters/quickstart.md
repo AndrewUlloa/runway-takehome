@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Guide de démarrage Characters
 summary: Lancez un exemple d’application sur votre ordinateur et démarrez un appel vidéo avec un personnage.
 type: guide

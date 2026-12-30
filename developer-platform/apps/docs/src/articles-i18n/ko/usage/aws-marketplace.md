@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: AWS Marketplace
 summary: API 요금을 AWS 청구서로 결제하세요. 키와 코드는 그대로입니다.
 type: guide

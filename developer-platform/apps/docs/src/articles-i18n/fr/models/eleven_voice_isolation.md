@@ -1,6 +1,6 @@
 ---
 title: ElevenLabs Voice Isolation
-summary: Supprime le bruit de fond autour d’une voix.
+summary: Supprimez le bruit de fond d’un audio.
 type: model
 makes: audio
 added: 2025-10-16
@@ -18,10 +18,6 @@ Créé par: ElevenLabs
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [Nettoie un enregistrement](/guides/audio).
 
 ## Limites d’entrée {#input-limits}
 

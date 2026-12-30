@@ -127,6 +127,10 @@ const translated = import.meta.glob<string>("../articles-i18n/**/*.md", {
 const pathOf = (file: string, folder: string) =>
   `/${file.replace(folder, "").replace(/\.md$/, "")}`.replace(/^\/index$/, "/");
 
+/** A translation of words that the English page no longer has. Until it's
+ * translated again, readers get the English page. */
+const OUTDATED = /^---\n(?:.+\n)*?outdated: true\n/;
+
 export const CONTENT: readonly ContentPage[] = [
   ...Object.entries(english).map(([file, source]) =>
     parsePage(source, pathOf(file, "../articles/")),
@@ -134,7 +138,9 @@ export const CONTENT: readonly ContentPage[] = [
   ...TRANSLATED.flatMap((lang) => {
     const folder = `../articles-i18n/${lang}/`;
     return Object.entries(translated)
-      .filter(([file]) => file.startsWith(folder))
+      .filter(
+        ([file, source]) => file.startsWith(folder) && !OUTDATED.test(source),
+      )
       .map(([file, source]) => parsePage(source, pathOf(file, folder), lang));
   }),
 ];

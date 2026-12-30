@@ -1,6 +1,6 @@
 ---
 title: Eleven v4 Turbo
-summary: 표현력 있는 음성이 더 빨리 시작됩니다.
+summary: [laughs], [whispers] 같은 오디오 태그를 쓸 수 있는 지연이 짧고 표현력이 풍부한 음성입니다. 대본은 2,500자까지입니다.
 type: model
 makes: audio
 added: 2026-11-10
@@ -18,13 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 대본으로 [음성](/guides/audio) 만들기.
-- 대본에 넣는 `[laughs]`, `[whispers]` 같은 태그.
-
-대본은 2,500자까지 쓸 수 있습니다.
 
 ## 입력 한도 {#input-limits}
 

@@ -127,9 +127,13 @@ Everything here is built and tested, but the preview stays hidden. `HIDDEN` in `
 | Markdown when an assistant asks for it | The rules in `vercel.json` with a `has` condition, which also run in `pnpm preview`, but not in `pnpm dev`. A page without Markdown needs its name in them, as `components` and `docs-analytics` have |
 | A page as Markdown | Its address plus `.md`. The copy button on the quickstart uses the same text |
 
-**The API reference** comes from `apps/docs/src/api/`. One template makes every page from `spec.json`, the samples and the example responses. When Runway's API changes, download its OpenAPI file and run `node apps/docs/scripts/api/build.mjs path/to/openapi.json`. The script stops when a field's description is new, because `scripts/api/texts.json` needs our own words for it. `src/api/translations.json` holds the four translations of every text, keyed by its English, and the build stops when one is missing. Types, code and example responses stay in English. Tests fail if an operation, a model or a language is missing.
+**The API reference** comes from `apps/docs/src/api/`. One template makes every page from `spec.json`, the samples and the example responses. When Runway's API changes, download its OpenAPI file and run `node apps/docs/scripts/api/build.mjs path/to/openapi.json`. The titles and descriptions are Runway's own. `src/api/translations.json` holds the four translations, keyed by the English. A description of Runway's without a translation stays in English, and the build stops when one of the site's own labels has none. Types, code and example responses stay in English. Tests fail if an operation, a model or a language is missing.
 
 **Link images and videos** go in `apps/docs/public/og/`, named like `guides-quickstart-og-en.jpg`. Rendered files come from `imagery/`. A page gets its `og:video` tags when the matching `.mp4` is there, and the build stops if its image is missing. The words on the translated images are in `packages/shared/src/content/art-alt.json`, which is also their alt text. When a title changes, a test asks for a new image.
+
+### Wording
+
+A page that Runway's docs also have uses Runway's own text. Don't rewrite it. Only its links, layout and samples are ours, plus a few facts that Runway's page has out of date. Pages that Runway doesn't have, such as Limits, and the post about this site are in our words. When the English of a page changes, add `outdated: true` to the top of its translations. Readers then get the English page until the translation is updated.
 
 ### Languages
 

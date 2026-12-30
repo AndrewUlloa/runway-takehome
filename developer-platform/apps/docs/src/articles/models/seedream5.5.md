@@ -1,6 +1,6 @@
 ---
 title: Seedream 5.5
-summary: Makes and edits images, with clear backgrounds.
+summary: Image generation and reference editing at 1K, 1.5K and 2K, with transparent backgrounds.
 type: model
 makes: image
 added: 2026-11-12
@@ -18,13 +18,6 @@ Made by: ByteDance
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
-- A clear background, with `background` set to `transparent`. It needs PNG.
-
-In the prompt, call references Figure 1, Figure 2 and so on. The API lists 4K sizes too, but no price for them is published.
 
 ## Input limits
 

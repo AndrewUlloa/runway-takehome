@@ -1,6 +1,6 @@
 ---
 title: ElevenLabs Sound Effects
-summary: Efeitos sonoros a partir de texto, de até 30 segundos.
+summary: Transforme texto em efeitos sonoros.
 type: model
 makes: audio
 added: 2025-10-09
@@ -18,13 +18,6 @@ Criado por: ElevenLabs
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Efeitos sonoros](/guides/audio) a partir de uma descrição.
-- Um som que se repete sem pausa, com `loop` definido como `true`.
-
-Sem `duration`, a Runway reserva 30 créditos e devolve o que você não usar.
 
 ## Limites de entrada {#input-limits}
 

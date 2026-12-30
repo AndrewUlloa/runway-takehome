@@ -1,6 +1,6 @@
 ---
 title: Nano Banana 2.1
-summary: 1Kから4Kまでの画像を作成、編集します。
+summary: 思考の深さを調整できる、1Kから4Kまでの画像生成と編集。
 type: model
 makes: image
 added: 2026-10-06
@@ -18,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
 
 ## 入力の上限 {#input-limits}
 

@@ -1,6 +1,6 @@
 ---
 title: GPT Image 2.5 Flare
-summary: A quicker GPT Image 2.5, up to 4K.
+summary: OpenAI's faster image generation model, up to 4K.
 type: model
 makes: image
 added: 2026-09-08
@@ -18,12 +18,6 @@ Made by: OpenAI
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
-
-Quality is `high` unless you change it. Square images cost the most and wide ones the least.
 
 ## Input limits
 

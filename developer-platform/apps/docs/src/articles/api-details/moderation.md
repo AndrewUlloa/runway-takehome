@@ -1,6 +1,6 @@
 ---
-title: Content moderation
-summary: Runway checks every prompt, image and video. Too many blocked requests can suspend your account.
+title: Content Moderation System
+summary: Learn about Runway's content moderation for API usage. Understand safety guidelines, moderation policies and best practices for responsible AI use.
 type: policy
 updated: 2026-12-30
 related:
@@ -9,29 +9,40 @@ related:
   - /policies/usage-rules: Rules that depend on the model
 ---
 
-## The rule
+Runway takes the safety of its platform seriously. This means we will moderate certain API requests.
 
-Everything in a request is checked, and so is the result. Runway lists [what it blocks](https://help.runwayml.com/hc/en-us/articles/21745792516371-Why-is-my-input-getting-content-moderated-and-what-types-of-content-are-blocked) in its help center.
+If your account makes too many requests that get moderated, we will suspend your account. If needed, you should add moderation before calling the API, to avoid suspension.
 
-## What happens
+## Approach to Trust & Safety
 
-- The task ends as `FAILED`, with a `failureCode` that starts with `SAFETY`.
-- A blocked prompt or file uses credits.
-- The same request will be blocked again, so don't retry it.
-- Many blocked requests can suspend your account.
+Refer to our [help center approach to trust & safety](https://help.runwayml.com/hc/en-us/articles/17944787368595-Runway-s-approach-to-trust-safety).
 
-## Protect your account
+### Moderated content categories
 
-If people write prompts in your app, they can get your account suspended. Check what they send before you pass it on.
+Refer to our [help center FAQ guide on content moderation](https://help.runwayml.com/hc/en-us/articles/21745792516371-Why-is-my-input-getting-content-moderated-and-what-types-of-content-are-blocked).
 
-1. Run each prompt and image through a moderation service of your choice.
-2. When Runway blocks a request, ask the person to change it.
-3. Count blocks for each of your users, and stop one who keeps trying.
+### Moderated content types
 
-## Allow public figures
+Runway moderation will evaluate all elements of your request. This means your requests may be moderated for either an image or text prompt violation.
 
-Image and video requests use automatic checks. To be less strict about recognizable public figures, set `publicFigureThreshold` in `contentModeration` to `low`. The other checks stay on.
+## Moderation implications
 
-## Ask for a review
+### Recommended moderation approach
 
-If your account is suspended, [ask for a review](/policies/warnings-and-appeals). Write from the email address you sign in with.
+We recommend reviewing [the categories we block](https://help.runwayml.com/hc/en-us/articles/21745792516371-Why-is-my-input-getting-content-moderated-and-what-types-of-content-are-blocked) to determine what type of, if any, moderation you need in place.
+
+Each call to the API defaults to `auto` moderation levels. If you wish to be less strict about preventing generations that include recognizable public figures, add the `contentModeration` object to your image or video generation API requests. See the [API reference](/api/image-to-video) for details.
+
+### Cost of moderated generations
+
+Moderated generations have the same credit cost as successful generations.
+
+### Account suspension
+
+If your account makes too many moderated requests we will suspend it. You can [appeal an account suspension here](https://help.runwayml.com/hc/en-us/articles/21667383978003-How-can-I-appeal-my-account-s-suspension). Be sure to email from an email account associated with your developer portal login.
+
+## Moderation API responses
+
+If a request was moderated, the task status response will return with `"status":"FAILED"`.
+
+Additional details describing the moderation appear in the `"failure"` and `"failureCode"` fields.

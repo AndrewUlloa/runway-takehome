@@ -1,6 +1,6 @@
 ---
 title: Ruby
-summary: 일반 동영상을 HDR로 바꿉니다.
+summary: SDR 동영상을 진짜 HDR로 변환해 HEVC, ProRes 또는 EXR 시퀀스로 제공합니다.
 type: model
 makes: upscale
 added: 2026-08-20
@@ -18,13 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- [동영상을 HDR로 변환하기](/guides/upscale-hdr).
-- HEVC, ProRes 또는 EXR 파일. [HDR](/guides/upscale-hdr)을 참고하세요.
-
-이미 HDR인 동영상은 쓸 수 없습니다.
 
 ## 입력 한도 {#input-limits}
 

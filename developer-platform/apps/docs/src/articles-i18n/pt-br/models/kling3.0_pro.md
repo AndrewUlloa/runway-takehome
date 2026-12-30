@@ -1,6 +1,6 @@
 ---
 title: Kling 3.0 Pro
-summary: Vídeo em 1080p de 3 a 15 segundos, a partir de texto ou imagem.
+summary: Vídeo 1080p de 3 a 15 segundos a partir de texto ou imagem, com áudio e prompts de várias tomadas opcionais.
 type: model
 makes: video
 added: 2026-10-13
@@ -19,13 +19,6 @@ Criado por: Kling
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro ou último quadro.
-
-O som fica ativado, a menos que você defina `audio` como `false`.
 
 ## Limites de entrada {#input-limits}
 

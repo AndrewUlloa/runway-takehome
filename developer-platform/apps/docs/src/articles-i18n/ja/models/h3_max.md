@@ -1,6 +1,6 @@
 ---
 title: MiniMax H3 Max
-summary: 5～15秒の音声付き動画を安く作ります。
+summary: 最初と最後のフレームを使える、テキストからの動画と画像からの動画。480pと768pでネイティブ音声に対応します。
 type: model
 makes: video
 added: 2026-09-03
@@ -19,13 +19,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- [画像から動画へ](/guides/video)。画像を最初か最後のフレームに使います。
-
-動画は画像の縦横比を引き継ぎます。画像は各辺256ピクセル以上が必要です。
 
 ## 入力の上限 {#input-limits}
 

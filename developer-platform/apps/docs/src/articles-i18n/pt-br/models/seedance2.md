@@ -1,6 +1,6 @@
 ---
 title: Seedance 2.0
-summary: Vídeo de 4 a 15 segundos, em até 4K.
+summary: Geração de vídeo cinematográfico com controle detalhado de duração, proporção e áudio.
 type: model
 makes: video
 added: 2026-05-28
@@ -20,13 +20,7 @@ Criado por: ByteDance
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro ou último quadro.
-- Vídeo para vídeo, que muda um vídeo ou o segue.
-
-Defina `bitrate` como `high` para manter mais detalhes em um arquivo maior. O preço é o mesmo.
+- [Guia](https://help.runwayml.com/hc/en-us/articles/50488490233363-Creating-with-Seedance-2-0)
 
 ## Limites de entrada {#input-limits}
 

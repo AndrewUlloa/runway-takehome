@@ -1,6 +1,6 @@
 ---
 title: Nano Banana 3 Layers
-summary: Splits an image into clear layers you can edit.
+summary: Splits one source image into editable transparent PNG layers.
 type: model
 makes: image
 updated: 2026-12-30
@@ -18,11 +18,13 @@ Made by: Google
 
 ::playground
 
-## What it does
+## Nano Banana 3 Layers
 
-- Splits one image into [layers](/guides/image).
+Nano Banana 3 Layers (`nano_banana_3_layers`) splits one source image into editable transparent PNG layers. Send one image to `POST /v1/text_to_image`; `promptText` is optional and can describe which elements to separate. Without it, the model chooses the layers.
 
-Without a prompt, the model chooses the layers. `layers` on the finished task says where each one goes.
+::sample nano-banana-layers
+
+When the task succeeds, `output` contains one URL per layer and `layers` describes each layer, with its `boundingBox` on the source image in absolute and normalized coordinates. Each layer's `uri` matches the output URL at the same index. See [pricing](/guides/pricing#image-generation-pricing).
 
 ## Input limits
 

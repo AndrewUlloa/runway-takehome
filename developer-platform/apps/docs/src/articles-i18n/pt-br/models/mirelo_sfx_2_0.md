@@ -1,6 +1,6 @@
 ---
 title: Mirelo SFX 2.0
-summary: O modelo anterior da Mirelo para efeitos sonoros.
+summary: Efeitos sonoros de até 10 minutos a partir de texto ou sincronizados com um vídeo. A saída é só áudio.
 type: model
 makes: audio
 added: 2026-10-23
@@ -19,20 +19,12 @@ Criado por: Mirelo
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Efeitos sonoros](/guides/audio) a partir de uma descrição.
-- Som que combina com um vídeo que você envia.
-- Até 4 versões de uma vez, com `numVariants`.
-
-A partir de um vídeo, você recebe só o som. O vídeo pode ter 10 minutos, e `duration` não pode ser maior que ele.
-
 ## Limites de entrada {#input-limits}
 
 | | |
 | --- | --- |
 | Prompt | Até 2.000 caracteres |
-| Vídeo | Só 1 |
+| Vídeo | US$ 0,25 |
 | Tamanho do vídeo | 32 MB por link, 200 MB por upload, 5 MB como data URI |
 
 ## Saída {#output}

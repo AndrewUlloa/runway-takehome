@@ -1,6 +1,6 @@
 ---
 title: Eleven v4
-summary: Expressive speech you direct with tags.
+summary: Expressive speech with audio tags like [laughs] and [whispers], in scripts up to 2,500 characters.
 type: model
 makes: audio
 added: 2026-09-30
@@ -18,13 +18,6 @@ Made by: ElevenLabs
 ```
 
 ::playground
-
-## What it does
-
-- [Speech](/guides/audio) from a script.
-- Tags such as `[laughs]` and `[whispers]` in the script.
-
-A script can have 2,500 characters.
 
 ## Input limits
 

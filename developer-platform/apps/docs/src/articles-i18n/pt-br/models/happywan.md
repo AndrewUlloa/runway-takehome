@@ -1,6 +1,6 @@
 ---
 title: HappyWan
-summary: Vídeo com som, de 2 a 45 segundos, com até 50 imagens.
+summary: O sucessor do WAN 3.0 da Alibaba: áudio nativo, duração de 2 a 45 s, quadros-chave, referências de imagem, vídeo e áudio, além de edição e extensão de vídeo em 480p, 720p e 1080p.
 type: model
 makes: video
 added: 2026-12-07
@@ -19,17 +19,6 @@ Criado por: Alibaba
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro ou último quadro.
-- Vídeo para vídeo, que muda um vídeo ou o segue.
-- Edite um vídeo ou continue-o, com `mode` definido como `edit` ou `extend`.
-
-Para `edit` e `extend`, use um `ratio` automático. `edit` segue a duração do seu vídeo, então deixe `duration` de fora.
-
-Cada clipe de referência dura de 2 a 45 segundos, e 45 no total. Entrada e saída juntas não podem passar de 90 segundos.
 
 ## Limites de entrada {#input-limits}
 

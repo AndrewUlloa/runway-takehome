@@ -1,6 +1,6 @@
 ---
 title: Eleven v4
-summary: Une parole expressive que vous dirigez avec des balises.
+summary: Une voix expressive avec des balises audio comme [laughs] et [whispers], pour des scripts de 2 500 caractères maximum.
 type: model
 makes: audio
 added: 2026-09-30
@@ -19,13 +19,6 @@ Créé par: ElevenLabs
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [De la parole](/guides/audio) à partir d’un script.
-- Des balises comme `[laughs]` et `[whispers]` dans le script.
-
-Un script peut compter 2 500 caractères.
-
 ## Limites d’entrée {#input-limits}
 
 | | |
@@ -37,7 +30,7 @@ Un script peut compter 2 500 caractères.
 | | |
 | --- | --- |
 | Parole | 5 crédits pour 1 000 caractères |
-| Minimum à payer | 1 crédit |
+| Minimum à payer | 1 crédit |
 
 ## Règles d’utilisation {#usage-rules}
 

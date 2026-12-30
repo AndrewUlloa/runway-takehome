@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 플러그인 설치
 summary: 코딩 에이전트에게 Runway Dev 사용법을 알려 주세요. 한 번 설치하면 스킬이 추가되고 계정이 연결됩니다.
 type: guide

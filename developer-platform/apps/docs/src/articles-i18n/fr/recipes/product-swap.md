@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Product Swap
 summary: Remplacez le produit d’une vidéo en gardant ses mouvements de caméra, sa lumière et sa scène.
 type: recipe

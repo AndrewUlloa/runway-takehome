@@ -1,6 +1,6 @@
 ---
 title: Nano Banana
-summary: Cria e edita imagens por um preço único.
+summary: Geração e edição de imagens com o mesmo preço em qualquer resolução.
 type: model
 makes: image
 added: 2025-09-23
@@ -18,10 +18,6 @@ Criado por: Google
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Imagens](/guides/image) a partir de um prompt, com ou sem referências.
 
 ## Limites de entrada {#input-limits}
 

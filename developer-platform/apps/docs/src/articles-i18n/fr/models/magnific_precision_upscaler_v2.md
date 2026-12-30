@@ -1,6 +1,6 @@
 ---
 title: Magnific Precision Upscaler
-summary: Agrandit une image jusqu’à 16 fois.
+summary: Agrandissement d’images jusqu’à 16 fois, avec réglage de la netteté et du grain.
 type: model
 makes: upscale
 added: 2026-05-19
@@ -18,10 +18,6 @@ Créé par: Magnific
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [Agrandit une image](/guides/upscale-hdr).
 
 ## Limites d’entrée {#input-limits}
 

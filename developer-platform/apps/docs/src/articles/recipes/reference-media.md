@@ -1,6 +1,6 @@
 ---
-title: Reference media
-summary: The photos and videos you send decide most of the result. Here is how to prepare them.
+title: Reference media guidelines
+summary: Recipes are only as good as the reference images and videos you feed them. Follow these guidelines to capture product, style, and talent references that produce the best results.
 type: guide
 updated: 2026-12-30
 related:
@@ -9,37 +9,51 @@ related:
   - /policies/usage-rules: What you may upload
 ---
 
-## For every file
+Every Recipe is driven by **reference media** — the images and videos that anchor the output to your product, brand, or talent. Strong references are the single biggest lever on output quality. This page covers how to prepare each type.
 
-- Send the sharpest version you have.
-- Show one subject, with nothing in front of it.
-- Use soft, even light. Hard shadows and tinted light can end up in the result.
+For accepted file formats, sizes, and limits, see [Inputs](/assets/inputs). For how to pass references as URLs or base64 data URIs, see [Using the API](/guides/using-the-api#uploading-base64-encoded-images-as-data-uris).
 
-## Product photos
+## General principles
 
-For [Product Ad](/recipes/product-ad), [Product Swap](/recipes/product-swap), [Product UGC](/recipes/product-ugc) and [Product Campaign Image](/recipes/product-campaign-image).
+* **Resolution** — use the highest-quality source you have. Low-resolution or heavily compressed references degrade the output.
+* **Isolation** — the subject of a reference should be clearly the focus, free of clutter and distractions.
+* **Lighting** — even, neutral lighting reproduces most faithfully. Harsh shadows and color casts can carry into the result.
+* **One subject per reference** — avoid references with multiple competing subjects unless the Recipe specifically calls for it.
 
-- Put the product in the middle, on a plain background.
-- Show the side that you want people to see. The recipe has to guess at what the photo doesn't show.
-- Avoid strong reflections, watermarks and text laid over the photo.
+## Product images
 
-## Style images
+Used by [Product Ad](/recipes/product-ad), [Product Swap](/recipes/product-swap), [Product Campaign Image](/recipes/product-campaign-image), and [Product UGC](/recipes/product-ugc).
 
-For [Product Ad](/recipes/product-ad).
+* Center the product and keep it unobstructed.
+* Prefer a clean or plain background so the product is easy to isolate.
+* Capture the angle you want featured; the Recipe works from what it can see.
+* Avoid heavy reflections, watermarks, or overlaid text on the product.
 
-- Send a few images that belong together, with similar light and colors.
-- Try two different styles in two requests, not in one.
+## Style reference images
 
-## Photos of people
+Used by [Marketing Stock Image](/recipes/marketing-stock-image) and [Product Campaign Image](/recipes/product-campaign-image).
 
-For [Product UGC](/recipes/product-ugc).
+* Choose references that share a consistent palette, lighting, and mood.
+* Provide a few complementary images rather than one — a small, cohesive set defines the style more reliably.
+* Don't mix conflicting aesthetics in a single request; generate separately and curate.
 
-- Show the whole face, in good light, with a calm expression.
-- Get the person's permission. You are responsible for it. See [usage rules](/policies/usage-rules).
+## Talent and influencer references
 
-## Videos
+Used by [Product UGC](/recipes/product-ugc).
 
-For [Product Swap](/recipes/product-swap).
+* Use a clear, well-lit reference with the face visible and unobstructed.
+* Choose a neutral expression and framing unless you want a specific look carried through.
+* **Rights and consent**: only use references of people you have permission to depict. You are responsible for the rights to any likeness you submit. See [Content moderation](/api-details/moderation) for usage policies.
 
-- Keep the subject in clear view from start to end.
-- Steady camera moves work better than shaky footage or fast cuts.
+## Reference videos
+
+Used by [Product Swap](/recipes/product-swap) and [Multi-Shot Video](/recipes/multi-shot-video).
+
+* Pick a source video where the subject is clearly visible and consistently framed.
+* Stable footage with steady motion produces cleaner results than shaky or rapidly cut clips.
+* For Product Swap, match the new product's category and rough shape to the one in the video for the most natural swap.
+
+## Next steps
+
+- [Inputs](/assets/inputs): Accepted file types, sizes, and upload limits.
+- [Browse all Recipes](/recipes): See the full set of Recipes and their specific inputs.

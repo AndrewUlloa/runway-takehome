@@ -1,6 +1,6 @@
 ---
 title: Gen-4 Image Turbo
-summary: O modelo de imagem mais rápido da Runway. Ele precisa de uma imagem de referência.
+summary: O modelo de imagem mais rápido e econômico da Runway.
 type: model
 makes: image
 added: 2025-08-19
@@ -19,11 +19,7 @@ Criado por: Runway
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Imagens](/guides/image) que seguem as referências que você envia.
-
-Dê a uma imagem um `tag` e escreva `@tag` no prompt.
+- [Guia](https://help.runwayml.com/hc/en-us/articles/40042718905875-Gen-4-Image-References-Guide)
 
 ## Limites de entrada {#input-limits}
 
@@ -38,7 +34,7 @@ Dê a uma imagem um `tag` e escreva `@tag` no prompt.
 | | |
 | --- | --- |
 | 1K | `1024:1024`, `1080:1080`, `1168:880`, `1360:768`, `1440:1080`, `1080:1440`, `1808:768`, `1280:720`, `720:1280`, `720:720`, `960:720`, `720:960`, `1680:720` |
-| 1,5K | `1920:1080`, `1080:1920`, `2112:912` |
+| 1.5K | `1920:1080`, `1080:1920`, `2112:912` |
 
 ## Preço {#price}
 

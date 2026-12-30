@@ -1,6 +1,6 @@
 ---
 title: Ideogram Vector
-summary: 텍스트나 이미지로 SVG 그림을 만듭니다.
+summary: 텍스트와 최대 5개의 참조로 확장 가능한 SVG 일러스트를 만들거나, 원본 이미지를 벡터 아트로 변환합니다.
 type: model
 makes: image
 added: 2026-10-28
@@ -18,13 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
-- 이미지를 SVG로 바꿉니다.
-
-요청마다 SVG를 하나 만듭니다.
 
 ## 입력 한도 {#input-limits}
 

@@ -1,6 +1,6 @@
 ---
 title: GPT Image 2
-summary: 最大4Kの画像を作成、編集します。
+summary: 最大4Kの画像生成と編集。
 type: model
 makes: image
 added: 2026-04-23
@@ -18,12 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
-
-品質は、変えなければ`high`です。`ratio`を`auto`にしたときの料金は4Kと同じです。
 
 ## 入力の上限 {#input-limits}
 

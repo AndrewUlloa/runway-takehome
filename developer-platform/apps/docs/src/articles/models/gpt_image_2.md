@@ -1,6 +1,6 @@
 ---
 title: GPT Image 2
-summary: Makes and edits images up to 4K.
+summary: Image generation and editing, up to 4K.
 type: model
 makes: image
 added: 2026-04-23
@@ -18,12 +18,6 @@ Made by: OpenAI
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
-
-Quality is `high` unless you change it. A `ratio` of `auto` costs the same as 4K.
 
 ## Input limits
 

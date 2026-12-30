@@ -1,6 +1,6 @@
 ---
-title: Publish a workflow
-summary: Link your Runway workspace to your project, then publish a workflow so your code can call it.
+title: Publishing a Workflow
+summary: Link a Runway app workspace to your Runway Dev project, publish a Workflow as an endpoint, and find its version ID and input node IDs in the Developer Portal.
 type: guide
 updated: 2026-12-30
 related:
@@ -8,36 +8,29 @@ related:
   - /usage/organizations-and-roles: Who can link a workspace
 ---
 
-## Link your workspace
+Workflows are built in the [Runway app](https://app.runwayml.com/workflows) and published to a Runway Dev project. Publishing requires a one-time link between a Runway app workspace and your project.
 
-You do this once. You need an admin of the developer project and an admin of the workspace. One person can be both.
+## Link a Runway app workspace
 
-1. In the developer portal, open **Manage**, then **Connections**. Choose **Get started** and copy the code. It works once, for six hours.
-2. In the [Runway app](https://app.runwayml.com/workflows), open **Workspace Settings**. Beside **Developer account**, choose **Link** and paste the code.
+A workspace can be linked to one Runway Dev project. Linking takes an admin on each side: an admin of the project creates the code, and an admin of the workspace uses it.
 
-On an Enterprise plan, the second step is in **Organization Settings**. A workspace can be linked to one project only.
+1. In the [Developer Portal](/console/keys), open **Manage**, then **Connections**. Under **Link Runway app account**, choose **Get started** (or **Link a new workspace** if one is already linked) and copy the one-time code. It expires after six hours.
+2. In the Runway app, open **Workspace Settings**, choose **Link** under **Developer account**, and paste the code. On Enterprise plans, link from **Organization Settings** instead; see [Linking Developer and Web App accounts](https://help.runwayml.com/hc/en-us/articles/50682640721555-Linking-Developer-and-Web-App-accounts).
 
-## Publish it
+Once the accounts are linked, workspace Editors and Admins can publish Workflows to the project. Run them with an API key from that project.
 
-You need to be an Editor or Admin of the workspace.
+## Publish an endpoint
 
-1. Test the workflow in the Runway app until you like the result.
-2. Choose **Publish**, then **Publish new endpoint**.
-3. Choose which inputs and outputs to show. Your code only receives the outputs you show.
+Build and test the Workflow in the Runway app; see [Introduction to Workflows](https://help.runwayml.com/hc/en-us/articles/45763528999699-Introduction-to-Workflows). Then choose **Publish**, then **Publish new endpoint**, and choose which inputs and outputs the endpoint exposes. Only exposed outputs appear in an invocation's `output`. If publishing fails because the Workflow uses assets from another workspace, clone the Workflow into your own workspace and publish the clone.
 
-If it says that some files belong to another workspace, clone the workflow into yours and publish the clone.
+Hiding an input only removes it from the Developer Portal's form. Its value can still be read from `GET /v1/workflows/{id}` and set in a request.
 
-> [!WARNING] A hidden input isn't a secret
-> Hiding an input only takes it off the form in the developer portal. Anyone with a key for the project can still read and change it, so don't keep private text in one.
+## Find it in the Developer Portal
 
-## Find the ID
+Open **Workflows** in the Developer Portal. Each Workflow lists its published versions by **Endpoint ID**. A version's page shows each exposed input's label and **node ID**, a form to run the version with test inputs, and **Get code** with cURL, Node.js, and Python samples. Requests address inputs by node ID; see [Running a Workflow](/workflows/running).
 
-Open **Workflows** in the developer portal. Each version has an **Endpoint ID**, which is the ID your code sends. The version's page also shows the ID of each input, a form to test it, and code to copy.
+## Versions
 
-## Move to a new version
+To update your integration, publish the Workflow again, test the new version, and then change the ID your integration calls. Keep the ID in configuration rather than in code so this doesn't require a release.
 
-1. Publish again. You get a new ID.
-2. Test the new version.
-3. Change the ID in your app's settings.
-
-Keep the ID in a setting rather than in your code, so you can go back without a release. Old versions stay available, and `GET /v1/workflows` lists them all.
+Earlier versions stay available: `GET /v1/workflows` lists every published Workflow with its versions, newest first.

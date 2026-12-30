@@ -1,6 +1,6 @@
 ---
 title: Trellis 2
-summary: Transforme une image en objet 3D texturé.
+summary: Transformez une image en maillage GLB texturé, avec réglage de la résolution géométrique, de la taille des textures et du remaillage.
 type: model
 makes: 3d
 updated: 2026-12-30
@@ -18,11 +18,7 @@ Créé par: Microsoft
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [Images vers 3D](/guides/3d).
-
-Le niveau de détail est `resolution`, qui vaut 1024 si vous ne le changez pas. L’image a 4 096 pixels au maximum de chaque côté.
+- [Génération de maillages 3D](/guides/models#3d-mesh-generation)
 
 ## Limites d’entrée {#input-limits}
 
@@ -37,7 +33,7 @@ Le niveau de détail est `resolution`, qui vaut 1024 si vous ne le changez pas.
 | --- | --- |
 | Résolution | `512`, `1024`, `1536` |
 | Taille des textures | `1024`, `2048`, `4096` |
-| Nombre de faces | 5 000 à 2 000 000 |
+| Faces | De 5 000 à 2 000 000 |
 | Fichier | GLB |
 
 ## Prix {#price}
@@ -59,7 +55,3 @@ Le niveau de détail est `resolution`, qui vaut 1024 si vous ne le changez pas.
 ## Essayer dans le code {#try-it-in-code}
 
 ::sample image-to-mesh--trellis_2
-
-## Choisir le niveau de détail {#choose-the-detail}
-
-::sample trellis-mesh

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: API 사용하기
 summary: 모든 생성은 같은 세 단계를 따릅니다. 요청을 보내고, 작업을 기다리고, 파일을 다운로드하세요.
 type: concept

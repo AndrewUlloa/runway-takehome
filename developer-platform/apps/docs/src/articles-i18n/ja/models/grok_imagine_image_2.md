@@ -1,6 +1,6 @@
 ---
 title: Grok Imagine Image 2
-summary: さまざまな縦横比の画像を作成、編集します。
+summary: 最大3枚の参照画像を使った画像生成と編集。幅広いアスペクト比に対応します。
 type: model
 makes: image
 added: 2026-08-11
@@ -18,12 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
-
-品質は、変えなければ`medium`です。
 
 ## 入力の上限 {#input-limits}
 

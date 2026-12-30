@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 문제 해결
 summary: 받은 메시지를 찾은 다음 키, 주소, 파일을 고치세요.
 type: guide

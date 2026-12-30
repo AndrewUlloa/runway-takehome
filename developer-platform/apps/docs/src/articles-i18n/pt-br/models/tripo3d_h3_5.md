@@ -1,6 +1,6 @@
 ---
 title: Tripo H3.5
-summary: Objetos 3D com texturas mais finas, a partir de texto ou de até 4 vistas.
+summary: Gere uma malha GLB a partir de texto ou de até quatro vistas, com qualidade extrema de textura e controles de alinhamento da textura e de orientação.
 type: model
 makes: 3d
 added: 2026-12-21
@@ -19,12 +19,7 @@ Criado por: Tripo
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Texto para 3D](/guides/3d).
-- [Imagens para 3D](/guides/3d).
-
-As texturas ficam ativadas, a menos que você defina `texture` e `pbr` como `false`. Com várias imagens, nomeie cada vista em `type`.
+- [Geração de malhas 3D](/guides/models#3d-mesh-generation)
 
 ## Limites de entrada {#input-limits}
 
@@ -38,7 +33,7 @@ As texturas ficam ativadas, a menos que você defina `texture` e `pbr` como `fal
 
 | | |
 | --- | --- |
-| Número de faces | 1.000 a 5.000.000 |
+| Faces | De 1.000 a 5.000.000 |
 | Arquivo | GLB |
 
 ## Preço {#price}

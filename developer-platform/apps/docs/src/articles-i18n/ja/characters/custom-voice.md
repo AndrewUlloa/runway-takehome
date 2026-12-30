@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: カスタムの声
 summary: 声を言葉で説明するか、録音からコピーして、読み上げやキャラクターに使います。
 type: guide

@@ -1,6 +1,6 @@
 ---
 title: Seedance 2.6
-summary: 最長30秒、最大4Kの音声付き動画を作ります。
+summary: ByteDanceの最新のSeedance。720p、1080p、4Kで最長30秒の動画を作り、ネイティブ音声と、画像、動画、音声の参照に対応します。
 type: model
 makes: video
 added: 2026-12-18
@@ -20,14 +20,7 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
-
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- [画像から動画へ](/guides/video)。画像を最初か最後のフレームに使います。
-- 動画から動画へ：動画を変える、または動画に沿って作る。
-- `mode`を`edit`または`extend`にすると、[動画を編集したり続きを作ったり](/guides/video#edit-a-video-you-have)できます。
-
-`edit`と`extend`は動画の縦横比を引き継ぐため、`ratio`は省きます。入力動画は480p以上が必要です。
+- [ガイド](https://help.runwayml.com/hc/en-us/articles/50488490233363-Creating-with-Seedance-2-0)
 
 ## 入力の上限 {#input-limits}
 

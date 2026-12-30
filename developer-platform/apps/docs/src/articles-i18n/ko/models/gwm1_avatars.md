@@ -1,13 +1,13 @@
 ---
 title: Characters
-summary: 실시간으로든 동영상에서든 말하는 캐릭터입니다.
+summary: 텍스트 대본이나 오디오 파일로 캐릭터가 말하는 동영상을 생성합니다.
 type: model
 makes: realtime
 added: 2026-08-06
 updated: 2026-12-30
 related:
   - /characters/quickstart: 몇 분 만에 캐릭터와 대화하기
-  - /guides/pricing#characters: 세션 비용
+  - /guides/pricing#real-time-pricing: 세션 비용
 ---
 
 ```facts
@@ -18,12 +18,7 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
-
-- 사이트 방문자와 나누는 [실시간 대화](/characters).
-- 캐릭터가 대본을 읽거나 녹음을 따라 하는 동영상.
-
-실시간 세션은 10초에서 30분까지입니다. 상대는 캐릭터를 보고 들을 수 있으며, 캐릭터가 대답합니다.
+- [가이드](/characters)
 
 ## 입력 한도 {#input-limits}
 

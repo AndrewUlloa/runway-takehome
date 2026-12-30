@@ -1,6 +1,6 @@
 ---
 title: ElevenLabs Voice Dubbing
-summary: Dubla a fala para um de 29 idiomas.
+summary: Traduza áudio para outros idiomas.
 type: model
 makes: audio
 added: 2025-10-16
@@ -18,11 +18,6 @@ Criado por: ElevenLabs
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Dubla uma gravação](/guides/audio).
-- Mantém a voz de cada pessoa, a menos que você defina `disableVoiceCloning` como `true`.
 
 ## Limites de entrada {#input-limits}
 

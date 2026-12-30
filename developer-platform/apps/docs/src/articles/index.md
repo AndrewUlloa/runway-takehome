@@ -1,27 +1,50 @@
 ---
-title: Build with Runway
-summary: Make video, images, audio and 3D from your own code.
-description: Guides, models and recipes for making video, images, audio and 3D with the Runway API.
+title: API Documentation
+summary: Runway Dev lets you bring video, image and audio models from Runway and other labs, including Kling, Seedance and GPT Image, directly into your apps, products, platforms and websites through one API. [Get started today](/sign-up).
+description: Access complete Runway Dev documentation. Find guides, references and resources to integrate AI video generation into your applications and products.
 type: home
 updated: 2026-12-30
 ---
 
 ```cards
-[Get a first result](/guides/quickstart): Send one prompt and download a five-second clip. {first-result}
-[Choose a model](/guides/choose-a-model): Compare price, length and inputs across 91 models. {choose-a-model-card}
-[See what changed](/releases): New models and features, and anything that is going away. {what-changed}
+[Quickstart](/guides/quickstart): Generate your first image and video in a few steps {first-result}
+[Models](/guides/models): View available models and details {choose-a-model-card}
+[API Changelog](/releases): New models and features on Runway Dev, with search, filters, and an RSS feed. {what-changed}
 ```
 
-## Browse the docs
+## Start Building
+
+```cards
+[Install the plugin](/guides/plugin): Set up Codex, Cursor, Claude Code or Grok Bot to build with Runway Dev
+[Using the API](/guides/using-the-api): Create your first generation on Runway Dev
+[API Reference](/api): Read about how to interact with the API
+[Go-live checklist](/guides/go-live): Prepare your integration for launch
+[Runway Agent Skills](https://github.com/runwayml/skills): Community tools, examples, and agent skills for Runway Dev
+```
 
 ::browse
 
-## Build with an AI tool
+## Quickstart
 
-```cards
-[Install the plugin](/guides/plugin): Give your coding agent Runway's skills.
-[Connect the MCP](/guides/mcp): Let your agent look up tasks, prices and limits.
-```
+Follow the [Quickstart](/guides/quickstart) or jump right into the example of using the Seedance 2.5 model below:
+
+::sample home-text-to-video
+
+## Enterprise Scale
+
+Runway Dev has been used by the world's largest consumer technology companies to reliably generate millions of videos for their users.
+
+To request higher usage than [the self-serve tiers](/usage/tiers#usage-tiers), you can submit an exception request on the usage page of your developer portal.
+
+### Enterprise Benefits
+
+In addition to higher rate limits, enterprise customers receive:
+
+- Faster support via Slack (or email) channels
+- Earliest access to new features
+- Direct access to provide product feedback and request features
+- Implementation and usage tips
+- Custom payment terms
 
 ## Latest changes
 

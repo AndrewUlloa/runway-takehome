@@ -1,6 +1,6 @@
 ---
 title: Seed Audio 1.0
-summary: テキストから、声、効果音、場面全体の音を作ります。
+summary: テキストから作る音声、効果音、オーディオシーン。クローンした声も使えます。
 type: model
 makes: audio
 added: 2026-06-30
@@ -19,11 +19,7 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
-
-- 台本を[読み上げる](/guides/audio)。
-- 説明文から[効果音](/guides/audio)を作る。
-- 自分で用意した録音の声で読み上げます。先に[許可を得て](/policies/usage-rules)ください。
+- [効果音](/api/sound-effect)
 
 ## 入力の上限 {#input-limits}
 

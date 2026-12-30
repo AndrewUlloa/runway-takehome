@@ -1,6 +1,6 @@
 ---
 title: Kling 4.0
-summary: Vídeo de 3 a 30 segundos, a partir de texto, imagens ou clipes.
+summary: Vídeo 720p ou 1080p de 3 a 30 segundos a partir de texto, quadros e referências de imagem ou vídeo, ou edição de um vídeo de origem.
 type: model
 makes: video
 added: 2026-10-23
@@ -20,14 +20,19 @@ Criado por: Kling
 
 ::playground
 
-## O que faz {#what-it-does}
+- [Vídeo para vídeo](/api/video-to-video)
 
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro ou último quadro.
-- Vídeo para vídeo, que muda um vídeo ou o segue.
-- [Várias tomadas em um só prompt](/guides/video#write-several-shots-in-one-prompt).
+## Prompts de várias tomadas do Kling 4.0 {#kling-4-0-multi-shot-prompts}
 
-O som está sempre ativado. A API também lista tamanhos em 4K, mas o preço deles não foi publicado.
+Para gerar várias tomadas em um só vídeo do Kling 4.0, descreva em `promptText` a ordem das tomadas, os intervalos de tempo e as transições. Defina `duration` com a duração total do clipe, coberta pelos intervalos das tomadas.
+
+Por exemplo, esta requisição de [texto para vídeo](/api/text-to-video) pede um vídeo de 8 segundos com cortes aos 2 e 6 segundos:
+
+::sample multi-shot-prompt
+
+Os tempos das tomadas são instruções para o modelo, não pontos de edição exatos por quadro. Revise o clipe gerado quando o ritmo preciso for importante. Veja mais exemplos no [guia de prompts do Kling](https://kling.ai/quickstart/kling-4-model-user-guide).
+
+Para testar no [playground](/playground), escolha Kling 4.0 em texto para vídeo, cole a lista de tomadas no campo do prompt e defina a duração como 8 segundos.
 
 ## Limites de entrada {#input-limits}
 
@@ -79,9 +84,3 @@ O som está sempre ativado. A API também lista tamanhos em 4K, mas o preço del
 ### A partir de um vídeo {#from-a-video}
 
 ::sample video-to-video--kling_4
-
-## Escreva várias tomadas {#write-several-shots}
-
-Dê um tempo a cada tomada. Os cortes ficam próximos, mas não exatos no quadro.
-
-::sample multi-shot-prompt

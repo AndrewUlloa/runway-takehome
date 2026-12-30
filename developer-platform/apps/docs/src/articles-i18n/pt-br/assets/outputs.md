@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Salve suas saídas
 summary: Os links para arquivos prontos param de funcionar após 24 a 48 horas. Baixe cada arquivo assim que a tarefa terminar com sucesso.
 type: concept

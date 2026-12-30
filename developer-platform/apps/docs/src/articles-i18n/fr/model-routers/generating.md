@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Générer avec un routeur
 summary: Envoyez l’ID de votre routeur et ce que vous voulez. La réponse indique le modèle utilisé et son coût.
 type: guide

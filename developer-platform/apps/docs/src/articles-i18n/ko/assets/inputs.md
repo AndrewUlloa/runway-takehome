@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 입력
 summary: 보낼 수 있는 이미지, 동영상, 소리의 형식, 크기, 비율.
 type: reference

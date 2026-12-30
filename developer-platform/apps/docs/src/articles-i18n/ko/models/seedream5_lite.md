@@ -1,6 +1,6 @@
 ---
 title: Seedream 5.0 Lite
-summary: 텍스트나 최대 14장의 참조 이미지로 이미지를 만듭니다.
+summary: 여러 이미지 융합과 참조 편집을 지원하는 이미지 생성입니다.
 type: model
 makes: image
 added: 2026-07-10
@@ -18,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
 
 ## 입력 한도 {#input-limits}
 

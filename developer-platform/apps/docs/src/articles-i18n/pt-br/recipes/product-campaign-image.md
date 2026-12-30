@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Product Campaign Image
 summary: Transforme uma foto de produto e um briefing curto em quatro imagens de campanha.
 type: recipe

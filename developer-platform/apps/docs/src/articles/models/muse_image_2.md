@@ -1,6 +1,6 @@
 ---
 title: Muse Image 2
-summary: Makes and edits images, with up to 10 references.
+summary: Image generation and editing with up to 10 reference images, 11 aspect ratios or automatic framing, and PNG, JPEG, or WebP output.
 type: model
 makes: image
 added: 2026-12-16
@@ -19,11 +19,27 @@ Made by: Meta
 
 ::playground
 
-## What it does
+## Muse Image 2
 
-- [Images](/guides/image) from a prompt, with or without references.
+Meta's Muse Image 2 (`muse_image_2`) generates images on [text to image](/api/text-to-image). `promptText` is required and accepts up to 32,000 characters. Include up to 10 `referenceImages` to edit or combine images, with optional unique `tag` values you can mention as `@tag` in the prompt.
 
-Give an image a `tag` of 3 to 16 letters, digits or underscores, then write `@tag` in the prompt. Each image has 5,000 pixels at most on each side.
+`ratio` is required. Set it to `auto` for framing chosen from the prompt, or one of these pixel sizes:
+
+| Aspect ratio | `ratio` |
+| - | - |
+| 21:9 | `2464:1056` |
+| 16:9 | `2048:1152` |
+| 3:2 | `1920:1280` |
+| 4:3 | `1792:1344` |
+| 5:4 | `1760:1408` |
+| 1:1 | `1600:1600` |
+| 4:5 | `1408:1760` |
+| 3:4 | `1344:1792` |
+| 2:3 | `1280:1920` |
+| 9:16 | `1152:2048` |
+| 9:21 | `1056:2464` |
+
+`outputCount` accepts 1 to 10 images and defaults to 1. `outputFormat` accepts `png`, the default, `jpeg`, or `webp`. See [image reference requirements](/assets/inputs#muse-image-2-inputs) and [pricing](/guides/pricing#image-generation-pricing).
 
 ## Input limits
 

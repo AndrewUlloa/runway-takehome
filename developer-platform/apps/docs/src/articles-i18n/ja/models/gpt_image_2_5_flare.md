@@ -1,6 +1,6 @@
 ---
 title: GPT Image 2.5 Flare
-summary: GPT Image 2.5をより速くしたモデルです。最大4Kです。
+summary: OpenAIの、より高速な画像生成モデル。最大4K。
 type: model
 makes: image
 added: 2026-09-08
@@ -18,12 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
-
-品質は、変えなければ`high`です。正方形の画像が最も高く、横長の画像が最も安くなります。
 
 ## 入力の上限 {#input-limits}
 

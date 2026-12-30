@@ -1,6 +1,6 @@
 ---
 title: GPT Image 2.6 Flare
-summary: Des images rapides jusqu’en 4K, et aussi des GIF et des SVG.
+summary: Génération et édition guidée par des références en PNG, JPEG et WebP jusqu’en 4K, avec réglage de l’effort de raisonnement et fonds transparents.
 type: model
 makes: image
 added: 2026-11-05
@@ -19,14 +19,6 @@ Créé par: OpenAI
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [Des images](/guides/image) à partir d’un prompt, avec ou sans références.
-- Un fond transparent, avec `background` réglé sur `transparent`.
-- Un GIF animé de 2 à 16 images, ou un SVG.
-
-Les images carrées coûtent le plus cher et les images larges le moins cher. Les GIF et les SVG n’acceptent pas d’images de référence. L’effort de réflexion du modèle ne change pas le prix.
-
 ## Limites d’entrée {#input-limits}
 
 | | |
@@ -43,7 +35,7 @@ Les images carrées coûtent le plus cher et les images larges le moins cher. Le
 | 2K | `2912:1248`, `2560:1440`, `2560:1712`, `2560:1920`, `2560:2048`, `2560:2560`, `2048:2560`, `1920:2560`, `1712:2560`, `1440:2560` |
 | 4K | `3840:1648`, `3840:2160`, `3504:2336`, `3264:2448`, `3200:2560`, `2880:2880`, `2560:3200`, `2448:3264`, `2336:3504`, `2160:3840` |
 | Choisie pour vous | `auto` |
-| Images par requête | 1 à 10 |
+| Images par requête | De 1 à 10 |
 | Fichiers | PNG, JPEG, WebP, GIF, SVG |
 
 ## Prix {#price}
@@ -53,7 +45,7 @@ Les images carrées coûtent le plus cher et les images larges le moins cher. Le
 | Qualité faible | 2 à 9 crédits par image |
 | Moyenne | 3 à 16 crédits par image |
 | Élevée | 4 à 19 crédits par image |
-| Chaque référence | 1 crédit |
+| Chaque référence | 1 crédit |
 | GIF | 2 à 12 crédits, selon la qualité et le nombre d’images |
 | SVG | 50 crédits de plus |
 

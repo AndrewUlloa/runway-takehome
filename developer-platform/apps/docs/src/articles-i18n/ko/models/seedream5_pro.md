@@ -1,6 +1,6 @@
 ---
 title: Seedream 5.0 Pro
-summary: 여러 이미지를 합치고 긴 편집 지시도 따릅니다.
+summary: 추론 기반 이미지 편집과 여러 참조의 융합입니다.
 type: model
 makes: image
 added: 2026-07-08
@@ -18,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
 
 ## 입력 한도 {#input-limits}
 

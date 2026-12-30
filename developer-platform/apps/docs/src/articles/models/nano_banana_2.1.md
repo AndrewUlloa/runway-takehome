@@ -1,6 +1,6 @@
 ---
 title: Nano Banana 2.1
-summary: Makes and edits images from 1K to 4K.
+summary: Image generation and editing with adjustable thinking, from 1K up to 4K.
 type: model
 makes: image
 added: 2026-10-06
@@ -18,10 +18,6 @@ Made by: Google
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
 
 ## Input limits
 

@@ -1,6 +1,6 @@
 ---
-title: Attribution
-summary: If people use your app, show "Powered by Runway" with a link to runway.com.
+title: API Attribution Requirements
+summary: Follow Runway Dev attribution guidelines. Learn how to properly credit AI-generated content when using Runway's models in your applications.
 type: policy
 updated: 2026-12-30
 related:
@@ -8,23 +8,18 @@ related:
   - /guides/enterprise: Terms for a contract
 ---
 
-## The rule
+When attributing to Runway, please use "Powered by Runway" and link to Runwayml.com from the user interface.
 
-Runway's Terms of Use ask apps for end users to show the words "Powered by Runway" where people can see them, with a link to `runway.com`. An enterprise contract can say something different.
+## Branding assets
 
-## Where to put it
+You can use the below assets to attribute:
 
-Place it near what Runway made, or in the footer of the screen where people make it. A line in your terms isn't enough, because people don't see it there.
+![Runway Logo Dark](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-black.svg)
 
-```html Attribution link
-<a href="https://runway.com">Powered by Runway</a>
-```
+- [Download Dark Logo (PNG)](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-black.png)
+- [Download Dark Logo (SVG)](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-black.svg)
 
-## Logo files
+![Runway Logo Light](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-white.png)
 
-Use the files as they are. Don't change their color or shape.
-
-| On a | Files |
-| --- | --- |
-| Light background | [SVG](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-black.svg), [PNG](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-black.png) |
-| Dark background | [SVG](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-white.svg), [PNG](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-white.png) |
+- [Download Light Logo (PNG)](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-white.png)
+- [Download Light Logo (SVG)](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-white.svg)

@@ -1,6 +1,6 @@
 ---
 title: ElevenLabs Voice Isolation
-summary: Removes background noise from speech.
+summary: Remove background noise from audio.
 type: model
 makes: audio
 added: 2025-10-16
@@ -18,10 +18,6 @@ Made by: ElevenLabs
 ```
 
 ::playground
-
-## What it does
-
-- [Cleans up a recording](/guides/audio).
 
 ## Input limits
 

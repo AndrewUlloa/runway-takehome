@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 계정 만들기
 summary: 프로젝트, 키, 크레딧을 준비하세요. 그다음부터 API를 호출할 수 있습니다.
 type: guide

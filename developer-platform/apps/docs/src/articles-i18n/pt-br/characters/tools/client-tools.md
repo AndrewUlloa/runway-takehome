@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ferramentas de cliente
 summary: Deixe um personagem abrir uma janela, ir a uma página ou apontar para algo no navegador.
 type: guide

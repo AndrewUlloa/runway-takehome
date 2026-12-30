@@ -1,6 +1,6 @@
 ---
 title: ElevenLabs Sound Effects
-summary: Sound effects from text, up to 30 seconds.
+summary: Turn text into sound effects.
 type: model
 makes: audio
 added: 2025-10-09
@@ -18,13 +18,6 @@ Made by: ElevenLabs
 ```
 
 ::playground
-
-## What it does
-
-- [Sound effects](/guides/audio) from a description.
-- A sound that repeats without a gap, with `loop` set to `true`.
-
-Without a `duration`, Runway holds 30 credits and gives back what you don't use.
 
 ## Input limits
 

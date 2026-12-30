@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 자동 충전
 summary: 잔액이 부족해지면 크레딧을 자동으로 구매해 앱이 멈추지 않게 하세요.
 type: guide

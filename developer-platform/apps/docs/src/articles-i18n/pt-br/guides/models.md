@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Modelos
 summary: 91 modelos para vídeo, imagem, áudio e 3D. Compare o que eles criam e quanto custam.
 type: reference

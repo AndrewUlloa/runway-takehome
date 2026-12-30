@@ -1,6 +1,6 @@
 ---
 title: Act-Two
-summary: Anime un personnage avec les mouvements d’une personne filmée dans votre vidéo.
+summary: Le modèle de capture de mouvement de Runway.
 type: model
 makes: video
 added: 2025-07-21
@@ -18,10 +18,6 @@ Créé par: Runway
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [Transpose un jeu d’acteur](/guides/video#move-a-character-with-your-own-acting) sur un personnage dans une image ou une vidéo.
 
 ## Limites d’entrée {#input-limits}
 

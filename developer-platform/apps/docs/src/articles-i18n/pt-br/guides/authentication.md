@@ -5,7 +5,7 @@ type: guide
 updated: 2026-12-30
 related:
   - /guides/api-keys: Crie, troque ou desative uma chave
-  - /errors/troubleshooting#401-unauthorized: Resolva uma chave recusada
+  - /errors/troubleshooting#youre-receiving-a-401-unauthorized-response: Resolva uma chave recusada
   - /guides/mcp: Entre pelo navegador
 ---
 
@@ -57,4 +57,4 @@ Uma chave pertence a um só projeto. Ela só vê as tarefas, os arquivos e os pe
 
 ## Se a chave for recusada {#if-the-key-is-refused}
 
-Você recebe `401`. Isso quer dizer que a chave está ausente, incompleta ou desativada. Verifique se a variável está definida onde seu código roda e siga [estes passos](/errors/troubleshooting#401-unauthorized).
+Você recebe `401`. Isso quer dizer que a chave está ausente, incompleta ou desativada. Verifique se a variável está definida onde seu código roda e siga [estes passos](/errors/troubleshooting#youre-receiving-a-401-unauthorized-response).

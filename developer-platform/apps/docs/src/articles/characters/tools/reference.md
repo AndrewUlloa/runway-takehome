@@ -1,6 +1,6 @@
 ---
-title: Tool reference
-summary: The limits for tools, how to read past calls, and what to do when a tool doesn't run.
+title: Reference
+summary: Limits, tool call history via the Conversations API, and troubleshooting.
 type: reference
 updated: 2026-12-30
 related:
@@ -10,39 +10,66 @@ related:
 
 ## Limits
 
-| | |
-| --- | --- |
-| Tools in a session | 20, each with a different name |
-| Values in a tool | 20 |
-| Name | 1 to 64 letters, numbers or underscores. It can't start with a number. |
-| Description | 1 to 1,024 characters |
-| Choices in an `enum` | 20, of up to 64 characters |
-| Values inside an `object` | 20 |
-| Time to answer | 1 to 8 seconds, and 4 unless you change it |
-| Servers in a session | 1 |
+| Resource | Limit |
+| - | - |
+| Tools per session | 20 |
+| Parameters per tool | 20 |
+| Tool name length | 1–64 characters |
+| Tool name pattern | `^[a-zA-Z_][a-zA-Z0-9_]*$` |
+| Tool names | Must be unique within a session |
+| Description length | 1–1024 characters |
+| Enum values per string parameter | 20 |
+| Enum value length | 64 characters |
+| Nested properties per object | 20 |
+| Backend RPC timeout | 1–8 seconds (default 4) |
+| Backend RPC handlers per session | 1 |
 
-## Read past calls
+## Reading tool call history
 
-After a call, the conversation keeps every tool that ran. In the list, `hasTools` shows which calls had any.
+After a session ends, you can read back tool call history from the [Conversations API](/api/list-conversations).
+
+The list endpoint includes a `hasTools` flag on each conversation:
 
 ::sample conversation-list
 
-Then [get one conversation](/characters/concepts#read-a-call-afterwards) to read it all. A turn where the character used a tool looks like this:
+The detail endpoint includes the full transcript with tool calls and results:
+
+```bash Terminal
+curl https://api.dev.runwayml.com/v1/avatar_conversations/conv_123 \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+The response includes:
+
+* **`tools`** — the tools that were configured for the session (type, name, description)
+* **`transcript`** — each entry can include:
+  * `toolCalls` — tool invocations on assistant turns: `{ id, name, arguments }`
+  * `toolResults` — results returned: `{ id, name, result, error, durationMs }`
+  * `content` — can be `null` for tool-only turns where the Character didn't speak
+
+Example transcript entry with a tool call:
 
 ::sample tool-call-history
 
-```fields
-toolCalls | array | optional | Each tool the character used, with the values it sent.
-toolResults | array | optional | What came back, any error, and how long it took.
-content | string or null | optional | What the character said. It's null when it only used a tool.
-```
+## Troubleshooting
 
-## When a tool doesn't work
+### Tool not being invoked
 
-| | |
-| --- | --- |
-| It never runs | Say in the description when to use it. Add a line to the personality too. |
-| It runs out of time | Raise `timeoutSeconds`, up to 8, or fetch the data before the call |
-| Your server can't join | Check `RUNWAYML_API_SECRET`. The session must be `READY` or `RUNNING`, with no other server in it. |
-| The page doesn't react | Put your listener inside `AvatarCall`, `AvatarProvider` or `AvatarSession` |
-| The values are wrong | Check them with a schema in the browser, and in your function on the server |
+Make descriptions specific about the trigger ("when the user asks about..."). You can also add guidance in the Character's `personality` field about when to use each tool.
+
+### Backend RPC timing out
+
+The default timeout is 4 seconds. Increase `timeoutSeconds` (max 8) if your handler makes external API calls. If it consistently takes longer, consider pre-fetching or caching.
+
+### Backend handler not connecting
+
+Verify `RUNWAYML_API_SECRET` is set correctly. The session must be in `READY` or `RUNNING` status before the handler can connect. Only one backend handler can connect per session.
+
+### Client tool events not arriving
+
+Make sure you're subscribing inside an `AvatarCall`, `AvatarProvider`, or `AvatarSession` component. Check the browser console for WebRTC data channel errors.
+
+### Unexpected arguments
+
+Use Standard Schema (Zod) validation with `clientTool` to catch malformed args at runtime. For backend RPC, validate `args` in your handler and throw descriptive errors.

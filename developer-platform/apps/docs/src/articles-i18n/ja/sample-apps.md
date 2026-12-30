@@ -15,6 +15,8 @@ related:
 
 ::sample start-from-a-characters-template--next-js
 
+::sample start-from-a-characters-template--without-react
+
 同じコレクションの別のアプリをコピーするには、`nextjs-simple`を下の名前に置き換えます。
 
 ## Characters {#characters}
@@ -34,6 +36,30 @@ related:
 1. [APIキー](/console/keys)をアプリの`.env`ファイルに保存し、このファイルはGitに入れないでください。
 2. [クレジット](/console/billing)を追加します。テスト中の通話にも、すべて料金がかかります。
 3. アプリを公開する前に、通話を始められる人を確認する処理を入れます。
+
+## サンプルを実行する {#run-a-sample}
+
+各ページのサンプルを、`.env`と同じフォルダに`image`という名前で、言語に合った拡張子を付けて保存します。それから実行します。
+
+::sample run-a-sample--python
+
+::sample run-a-sample--typescript
+
+::sample run-a-sample--javascript
+
+::sample run-a-sample--go
+
+::sample run-a-sample--java
+
+::sample run-a-sample--php
+
+::sample run-a-sample--ruby
+
+::sample run-a-sample--curl
+
+PythonでHTTPを直接使う場合は、`httpx`をインストールします。
+
+::sample install--python-httpx
 
 ## 自分で作る {#build-your-own}
 

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ツールの呼び出し
 summary: キャラクターが会話しながら、調べものをしたりページを変えたりできるようにします。
 type: concept

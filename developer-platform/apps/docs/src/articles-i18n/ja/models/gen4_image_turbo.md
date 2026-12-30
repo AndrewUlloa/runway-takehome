@@ -1,6 +1,6 @@
 ---
 title: Gen-4 Image Turbo
-summary: Runwayで最も速い画像モデルです。参照画像が必要です。
+summary: Runwayで最も高速かつコスト効率の高い画像モデル。
 type: model
 makes: image
 added: 2025-08-19
@@ -19,11 +19,7 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
-
-- 送った参照画像に沿った[画像](/guides/image)を作る。
-
-画像に`tag`を付け、プロンプトに`@tag`と書きます。
+- [ガイド](https://help.runwayml.com/hc/en-us/articles/40042718905875-Gen-4-Image-References-Guide)
 
 ## 入力の上限 {#input-limits}
 

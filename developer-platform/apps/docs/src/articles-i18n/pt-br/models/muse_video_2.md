@@ -1,6 +1,6 @@
 ---
 title: Muse Video 2
-summary: Vídeo em 720p com som, de 4 a 30 segundos.
+summary: Vídeo 720p de 4 a 30 segundos com áudio gerado e até 20 imagens, 5 vídeos e 5 áudios de referência.
 type: model
 makes: video
 added: 2026-12-16
@@ -20,14 +20,21 @@ Criado por: Meta
 
 ::playground
 
-## O que faz {#what-it-does}
+## Referências do Muse Video 2 {#muse-video-2-references}
 
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- Som em todos os vídeos. Não dá para desativar.
+O Muse Video 2 da Meta (`muse_video_2`) gera de 4 a 30 segundos de vídeo 720p com áudio em [texto para vídeo](/api/text-to-video). `duration` é um número inteiro, com padrão de 10 segundos. `promptText` é obrigatório e aceita até 32.000 caracteres. O áudio está sempre incluído.
 
-No prompt, chame as referências de `@Image1`, `@Video1` e `@Audio1`, na ordem em que você as envia. Você também pode dar um `tag` a uma imagem e usá-lo.
+Defina `ratio` como `1680:720`, `1280:720`, o padrão, `960:720`, `720:720`, `720:960` ou `720:1280`. Eles correspondem a 21:9, 16:9, 4:3, 1:1, 3:4 e 9:16. Não há parâmetro `resolution`.
 
-Cada vídeo de referência dura pelo menos 4 segundos, e juntos duram no máximo 30 segundos. As imagens têm de 32 a 5.000 pixels em cada lado.
+Você pode combinar estes campos de referência na mesma requisição:
+
+| Campo | Formato do objeto | Limites | Menção em `promptText` |
+| - | - | - | - |
+| `references` | `{ "uri": "...", "tag": "hero" }`, com `tag` opcional | Até 20 imagens | `@Image1`, `@Image2` ou `@hero` |
+| `referenceVideos` | `{ "type": "video", "uri": "..." }` | Até 5 vídeos, cada um com pelo menos 4 segundos e no máximo 30 segundos no total | `@Video1`, `@Video2` |
+| `referenceAudio` | `{ "type": "audio", "uri": "..." }` | Até 5 clipes MP3 ou WAV | `@Audio1`, `@Audio2` |
+
+Numere cada tipo de mídia separadamente, a partir de 1, na ordem do array. A API redimensiona e recorta os vídeos de referência para a proporção de saída. Consulte os [requisitos das referências](/assets/inputs#muse-video-2-reference-inputs) para dimensões e limites de arquivo, e os [preços](/guides/pricing#video-generation-pricing) para os custos.
 
 ## Limites de entrada {#input-limits}
 

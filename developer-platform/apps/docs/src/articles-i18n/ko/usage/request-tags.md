@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 요청 태그
 summary: 헤더로 요청에 라벨을 붙이고 팀, 환경, 캠페인별로 크레딧을 나누세요.
 type: guide

@@ -1,13 +1,13 @@
 ---
 title: Characters
-summary: Um personagem que fala, ao vivo ou em um vídeo.
+summary: Gere um vídeo de um personagem falando a partir de um roteiro ou de um arquivo de áudio.
 type: model
 makes: realtime
 added: 2026-08-06
 updated: 2026-12-30
 related:
   - /characters/quickstart: Converse com um personagem em poucos minutos
-  - /guides/pricing#characters: Quanto custa uma sessão
+  - /guides/pricing#real-time-pricing: Quanto custa uma sessão
 ---
 
 ```facts
@@ -18,12 +18,7 @@ Criado por: Runway
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Uma conversa ao vivo](/characters) com uma pessoa no seu site.
-- Um vídeo do personagem lendo seu roteiro ou seguindo sua gravação.
-
-Uma sessão ao vivo dura de 10 segundos a 30 minutos. A pessoa vê e ouve o personagem, e ele responde.
+- [Guia](/characters)
 
 ## Limites de entrada {#input-limits}
 

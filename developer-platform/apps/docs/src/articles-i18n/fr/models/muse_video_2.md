@@ -1,6 +1,6 @@
 ---
 title: Muse Video 2
-summary: Des vidéos 720p avec du son, de 4 à 30 secondes.
+summary: Vidéo 720p de 4 à 30 secondes avec audio généré, avec jusqu’à 20 images, 5 vidéos et 5 audios de référence.
 type: model
 makes: video
 added: 2026-12-16
@@ -20,14 +20,21 @@ Créé par: Meta
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
+## Références de Muse Video 2 {#muse-video-2-references}
 
-- [Texte vers vidéo](/guides/video), à partir d’un prompt.
-- Du son dans chaque vidéo. Vous ne pouvez pas le désactiver.
+Muse Video 2 de Meta (`muse_video_2`) génère de 4 à 30 secondes de vidéo 720p avec audio en [texte vers vidéo](/api/text-to-video). `duration` est un entier, 10 secondes par défaut. `promptText` est obligatoire et accepte jusqu’à 32 000 caractères. L’audio est toujours inclus.
 
-Dans le prompt, nommez les références `@Image1`, `@Video1` et `@Audio1`, dans l’ordre d’envoi. Vous pouvez aussi donner un `tag` à une image et l’utiliser.
+Réglez `ratio` sur `1680:720`, `1280:720`, la valeur par défaut, `960:720`, `720:720`, `720:960` ou `720:1280`. Ces valeurs correspondent à 21:9, 16:9, 4:3, 1:1, 3:4 et 9:16. Il n’y a pas de paramètre `resolution`.
 
-Chaque vidéo de référence dure au moins 4 secondes, et 30 secondes au maximum au total. Les images ont de 32 à 5 000 pixels de chaque côté.
+Vous pouvez combiner ces champs de référence dans une même requête :
+
+| Champ | Forme de l’objet | Limites | Mention dans `promptText` |
+| - | - | - | - |
+| `references` | `{ "uri": "...", "tag": "hero" }`, avec `tag` facultatif | Jusqu’à 20 images | `@Image1`, `@Image2` ou `@hero` |
+| `referenceVideos` | `{ "type": "video", "uri": "..." }` | Jusqu’à 5 vidéos, d’au moins 4 secondes chacune et de 30 secondes au total | `@Video1`, `@Video2` |
+| `referenceAudio` | `{ "type": "audio", "uri": "..." }` | Jusqu’à 5 clips MP3 ou WAV | `@Audio1`, `@Audio2` |
+
+Numérotez chaque type de média séparément, à partir de 1, dans l’ordre du tableau. L’API redimensionne et recadre les vidéos de référence au format de sortie. Consultez les [exigences des références](/assets/inputs#muse-video-2-reference-inputs) pour les dimensions et les limites de fichier, et les [tarifs](/guides/pricing#video-generation-pricing) pour les coûts.
 
 ## Limites d’entrée {#input-limits}
 

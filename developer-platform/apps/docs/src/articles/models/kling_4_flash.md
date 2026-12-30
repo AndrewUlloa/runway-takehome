@@ -1,6 +1,6 @@
 ---
 title: Kling 4.0 Flash
-summary: A quicker Kling 4.0 at 720p, 3 to 20 seconds.
+summary: 720p video for 3–20 seconds from text, a first frame, or image and video references, plus source-video editing.
 type: model
 makes: video
 added: 2026-11-05
@@ -20,13 +20,7 @@ Made by: Kling
 
 ::playground
 
-## What it does
-
-- [Text to video](/guides/video) from a prompt.
-- [Image to video](/guides/video), with your image as the first frame.
-- Video to video, which changes a video or follows it.
-
-Sound is always on. Input videos together count for 20 seconds at most.
+- [Video to video](/api/video-to-video)
 
 ## Input limits
 

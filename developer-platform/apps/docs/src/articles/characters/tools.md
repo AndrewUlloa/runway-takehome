@@ -1,6 +1,6 @@
 ---
-title: Tool calling
-summary: Let a character look something up or change the page while it talks.
+title: Tool calling overview
+summary: Let your Character invoke tools during a session — triggering client-side UI, fetching server-side data, or interacting with your page.
 type: concept
 updated: 2026-12-30
 related:
@@ -8,35 +8,38 @@ related:
   - /characters/tools/reference: Every limit in one place
 ---
 
-## What happens when a tool is called
+Tool calling lets the model decide when to invoke a named function during a realtime session. Your Character can trigger UI changes, look up live data, or click elements on the page — making it capable of taking actions, not just speaking.
 
-```states
-# The person
-Asks: Where is my order 12345?
-# The character
-Chooses: It picks the tool that fits
-# Your code
-Runs: It shows something or finds the answer
-# The character
-Replies: It says what it found
-```
+## How it works
 
-The character sends the tool's name and what it heard:
+### 1. User speaks
+
+"What's the status of my order 12345?"
+
+### 2. Model analyzes intent
+
+The LLM analyzes the request and determines it needs external information to respond accurately.
+
+### 3. Tool invocation
+
+The model selects the appropriate tool and generates a structured function call:
 
 ::sample tool-call
 
-## Choose the kind of tool
+### 4. Tool execution
 
-| | Client tool | Server tool |
-| --- | --- | --- |
-| Runs in | The person's browser | Your server |
-| Good for | Opening a window, going to a page, pointing at something | Orders, accounts, prices, anything private |
-| The character learns the result | No | Yes |
-| Type in the API | `client_event` | `backend_rpc` |
+The system executes the tool based on its type:
 
-One session can use both, with up to 20 tools together.
+* **Client tools:** your frontend handler runs (e.g. showing a UI overlay)
+* **Server tools:** an HTTP-style request hits your server, which returns a result
 
-```cards
-[Client tools](/characters/tools/client-tools): Let the character change the page.
-[Server tools](/characters/tools/server-tools): Let the character look up an answer.
-```
+### 5. Response integration
+
+The tool result is returned to the model, which incorporates it into a natural response.
+
+## Tool types
+
+Runway Characters support two types of tools, each designed for different use cases. You can combine both in the same session.
+
+- [Client tools](/characters/tools/client-tools): Tools executed in the browser to drive your UI — overlays, navigation, and page interactions.
+- [Server tools](/characters/tools/server-tools): Tools executed on your server whose results feed back into the conversation.

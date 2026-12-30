@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Product Ad
 summary: 商品の写真から、4〜15秒の動画広告を作ります。
 type: recipe

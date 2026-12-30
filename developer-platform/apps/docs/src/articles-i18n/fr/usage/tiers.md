@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Paliers d’utilisation
 summary: Votre palier fixe le nombre de tâches simultanées, de générations par jour et le montant que vous pouvez dépenser.
 type: reference

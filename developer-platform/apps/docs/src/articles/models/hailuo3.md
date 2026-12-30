@@ -1,6 +1,6 @@
 ---
 title: MiniMax H3
-summary: Video that follows images, clips and sound.
+summary: Multimodal video generation with text, image, video, and audio references.
 type: model
 makes: video
 added: 2026-08-05
@@ -19,16 +19,6 @@ Made by: MiniMax
 ```
 
 ::playground
-
-## What it does
-
-- [Text to video](/guides/video) from a prompt.
-- [Image to video](/guides/video), with your image as the first or last frame.
-- Video to video, which changes a video or follows it.
-
-You can't mix a first or last frame with other reference images. Reference audio needs reference images.
-
-`ratio` can be `adaptive` only when you send an image or a video.
 
 ## Input limits
 

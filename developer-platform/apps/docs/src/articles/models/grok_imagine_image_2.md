@@ -1,6 +1,6 @@
 ---
 title: Grok Imagine Image 2
-summary: Makes and edits images in many shapes.
+summary: Image generation and editing from up to three references, across a wide range of aspect ratios.
 type: model
 makes: image
 added: 2026-08-11
@@ -18,12 +18,6 @@ Made by: xAI
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
-
-Quality is `medium` unless you change it.
 
 ## Input limits
 

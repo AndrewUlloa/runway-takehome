@@ -17,12 +17,10 @@ import {
 } from "../releases/posts";
 import { findContent, type Heading, isHeading } from "./content";
 import { PAGES } from "./pages";
-import { quickstart } from "./quickstart";
 
 /** The headings with an address of their own on the pages that aren't written
  * as Markdown files. */
 function headingsOf({ lang, type, versions: [{ path }] }: Page): Heading[] {
-  if (type === "quickstart") return [...quickstart(lang).headings];
   if (path === "/changelog")
     return DAYS_OF_CHANGES.flatMap(({ date, changes }) => [
       { id: date, label: longDate(date, lang) },

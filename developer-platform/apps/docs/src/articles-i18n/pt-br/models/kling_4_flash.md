@@ -1,6 +1,6 @@
 ---
 title: Kling 4.0 Flash
-summary: Um Kling 4.0 mais rápido, em 720p, de 3 a 20 segundos.
+summary: Vídeo 720p de 3 a 20 segundos a partir de texto, um primeiro quadro ou referências de imagem e vídeo, além de edição de vídeo de origem.
 type: model
 makes: video
 added: 2026-11-05
@@ -20,13 +20,7 @@ Criado por: Kling
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro quadro.
-- Vídeo para vídeo, que muda um vídeo ou o segue.
-
-O som está sempre ativado. Os vídeos de entrada contam no máximo 20 segundos no total.
+- [Vídeo para vídeo](/api/video-to-video)
 
 ## Limites de entrada {#input-limits}
 

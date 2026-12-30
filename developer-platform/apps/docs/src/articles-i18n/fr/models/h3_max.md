@@ -1,6 +1,6 @@
 ---
 title: MiniMax H3 Max
-summary: Des vidéos à petit prix avec du son, de 5 à 15 secondes.
+summary: Texte vers vidéo et image vers vidéo avec première et dernière images, et audio natif en 480p et 768p.
 type: model
 makes: video
 added: 2026-09-03
@@ -19,13 +19,6 @@ Créé par: MiniMax
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [Texte vers vidéo](/guides/video), à partir d’un prompt.
-- [Image vers vidéo](/guides/video), avec votre image comme première ou dernière image.
-
-La vidéo garde le format de votre image. Les images doivent avoir au moins 256 pixels de chaque côté.
 
 ## Limites d’entrée {#input-limits}
 

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: アプリに組み込む
 summary: 自分のアプリにキャラクターを組み込みます。サーバーが通話を始め、ブラウザが参加します。
 type: guide

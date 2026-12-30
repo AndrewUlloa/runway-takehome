@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: AWS Marketplace
 summary: APIの料金をAWSの請求にまとめて支払います。キーとコードはそのままです。
 type: guide

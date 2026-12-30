@@ -3,7 +3,6 @@ import { CopyButton } from "@repo/shared/CopyButton";
 import type { Lang } from "@repo/shared/content/locales";
 import { markdownPath } from "@repo/shared/content/page";
 import { longDate, translator, wordsFor } from "@repo/shared/content/translate";
-import type { Language } from "@repo/shared/sim/code";
 // "On this page", copy and the date. They are drawn twice. In a narrow window,
 // "actions" goes under the title and "bar" above the first section. "aside" is
 // the column beside the article.
@@ -22,12 +21,11 @@ interface Props {
   /** A model shows when it was added instead. */
   added?: string;
   headings: readonly { id: string; label: string }[];
-  install?: Record<Language, string>;
   /** Shown under the title in place of the date. */
   note?: string;
 }
 
-const { place, lang, path, markdown, updated, added, headings, install, note } =
+const { place, lang, path, markdown, updated, added, headings, note } =
   Astro.props;
 const t = translator(lang);
 const words = wordsFor(lang);
@@ -49,7 +47,7 @@ const hasToc = headings.length > 0;
   <div class="toc-bar" data-label={t("On this page")}>
     <details>
       <summary><span>{t("On this page")}</span><ChevronDown aria-hidden size={16} strokeWidth={1.5} /></summary>
-      <nav aria-label={t("On this page")}><Toc headings={headings} install={install} /></nav>
+      <nav aria-label={t("On this page")}><Toc headings={headings} /></nav>
     </details>
     <div class="toc-copy">
       <CopyButton client:load iconOnly size="attached" variant="attached" label={t("Copy for LLMs")} text={markdown} words={words} />
@@ -61,7 +59,7 @@ const hasToc = headings.length > 0;
     {hasToc && (
       <nav aria-labelledby="toc-title">
         <h2 id="toc-title">{t("On this page")}</h2>
-        <Toc headings={headings} install={install} />
+        <Toc headings={headings} />
       </nav>
     )}
     <CopyPage client:load href={href} markdown={markdown} words={words} />

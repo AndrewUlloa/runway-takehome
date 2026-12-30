@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Resolva problemas do Characters
 summary: Descubra por que uma chamada não começa ou por que não há som ou imagem.
 type: guide

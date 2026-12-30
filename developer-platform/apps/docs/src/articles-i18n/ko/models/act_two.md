@@ -1,6 +1,6 @@
 ---
 title: Act-Two
-summary: 동영상 속 사람의 움직임대로 캐릭터를 움직입니다.
+summary: Runway의 모션 캡처 모델입니다.
 type: model
 makes: video
 added: 2025-07-21
@@ -18,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 이미지나 동영상 속 캐릭터에 [연기 옮기기](/guides/video#move-a-character-with-your-own-acting).
 
 ## 입력 한도 {#input-limits}
 

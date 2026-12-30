@@ -1,6 +1,6 @@
 ---
-title: Upload a file
-summary: Send files up to 200 MB. You get a temporary address that works in any request for 24 hours.
+title: Ephemeral uploads
+summary: Upload large files to Runway Dev for processing
 type: guide
 updated: 2026-12-30
 related:
@@ -8,44 +8,73 @@ related:
   - /errors/troubleshooting: Fix a file that was rejected
 ---
 
-## When to upload
+When providing files as [inputs](/assets/inputs), there are size limits for assets provided by URL or data URI. URLs need to be downloaded and data URIs must be processed as part of the request body: both consume resources at the time a generation is started. To avoid these limits, you can upload ephemeral files to Runway Dev using the uploads API.
 
-Upload a file when it is over the limit for a link or a data URI, or when you want to use it more than once.
+## Uploading files
 
-| | |
-| --- | --- |
-| HTTPS link | Up to 16 MB for images, 32 MB for video and sound |
-| Data URI | Up to 5 MB, once encoded. That is about 3.3 MB on disk. |
-| Upload | From 512 bytes to 200 MB |
+You can upload a file to Runway by using our [SDKs](/api-details/sdks).
 
-## Upload with an SDK
+**Node**
+
+You can pass Node `fs` streams or `File`s (or [`File`-like objects](https://github.com/runwayml/sdk-node/blob/main/src/internal/to-file.ts#L37-L52)) to `createEphemeral`.
 
 ::sample upload
 
-The answer holds a `runway://` address. Use it anywhere a request takes a link, such as `promptImage`.
+Other files can be uploaded by passing them to the `toFile` helper from `@runwayml/sdk`. Supported types include:
 
-If the file is in memory, give it a name with the right ending, because the API reads the type from it.
+* `Blob` and [`Blob`-like objects](https://github.com/runwayml/sdk-node/blob/main/src/internal/to-file.ts#L11-L32)
+* `Buffer`
+* `ArrayBuffer`
+* Typed arrays (e.g., `Uint8Array`)
+* `DataView`
+* `Response` and [`Response`-like objects](https://github.com/runwayml/sdk-node/blob/main/src/internal/to-file.ts#L57-L66)
+* Any [async iterator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/AsyncIterator) object that yields `string`s, `Buffer`s, `ArrayBuffer`s, `ArrayBufferView`s, `Blob`-like objects, or `DataView`s.
 
 ::sample upload-from-memory
 
-In Python you can pass a path, or a pair of name and content. In Node you can pass a file stream or a `File`. Wrap a `Buffer`, a `Blob` or a `Response` in `toFile`.
+**Python**
 
-## Upload over HTTP
+You can pass the following types to `create_ephemeral`:
 
-First ask for a slot with `POST /v1/uploads`.
+* `pathlib.Path` object or an object that implements `os.PathLike`
+* An `IOBase` object (e.g., `BytesIO`) with a `name` property containing the filename
+
+If you do not have a `Path` or `IOBase` with a name, you can pass a two-tuple in the form `(filename, content)` where `filename` is the name of the file and `content` is one of:
+
+* A file-like object (e.g., the output of `open()`)
+* `bytes`
+
+The resulting `runway://` URI can be used anywhere that a URL or data URI can be used in the API.
+
+### Considerations
+
+* `runway://` URIs are only valid for 24 hours.
+* The maximum uploadable file is 200MB. The minimum uploadable file is 512 bytes.
+* You must have purchased credits to use this feature.
+* There is a rate limit on the upload of ephemeral files.
+
+Ephemeral uploads may be used multiple times, which can conserve bandwidth. If you intend to use a file multiple times, consider using ephemeral uploads. Be aware, though, that the URI will expire 24 hours after creation and the file must be re-uploaded.
+
+## Using ephemeral uploads without an SDK
+
+> [!NOTE] Tip
+> See the [API Reference](/api) for full details on using the `/v1/uploads` endpoint.
+
+If you use our REST API directly, you can still use ephemeral uploads. By calling `POST /v1/uploads` with the following JSON body, you can start an upload:
 
 ::sample upload-request
 
-The answer says where to send the file.
+* `filename`: A string containing the filename of the file you are uploading. The file extension must be representative of the file's contents.
+* `type`: Must be set to `"ephemeral"`.
+
+The server will respond with the following details:
 
 ::sample upload-slot
 
-Then send a form to `uploadUrl` with every item in `fields`, and the file last, in a field named `file`. When that succeeds, use `runwayUri` in your requests.
+The `runwayUri` value is the value that may be used when creating a new generation on Runway Dev.
 
-If the upload fails, ask for a new slot instead of sending the file to the old one again.
+To upload the file to Runway's servers, create a `POST` request to the URL at `uploadUrl`. Pass the fields in the dictionary `fields` as the multipart form-encoded POST body, and the contents of the file as the `file` field.
 
-## Limits to know
+Once the upload completes successfully, the `runway://` URI is ready to use.
 
-- The address works for 24 hours. After that, upload the file again.
-- You need paid credits before you can upload.
-- There is a limit on how often you can upload, so reuse an address while it works.
+If the upload fails, do not retry. Instead, make a new request to `/v1/uploads` and start over. Be sure to follow our guidelines for [handling errors](/errors/errors) to ensure your integration robustly handles different kinds of failure modes.

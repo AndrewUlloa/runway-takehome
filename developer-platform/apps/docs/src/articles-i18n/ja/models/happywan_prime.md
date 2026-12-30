@@ -1,6 +1,6 @@
 ---
 title: HappyWan Prime
-summary: HappyWanをより速くし、4KとHDRにも対応したモデルです。
+summary: より速く生成できるHappyWan。ネイティブ音声、2～45秒の長さ、キーフレーム、画像・動画・音声の参照、動画の編集と延長に対応します。出力は480p、720p、1080p、またはネイティブ4K（SDRかHDR）です。
 type: model
 makes: video
 added: 2026-12-07
@@ -20,17 +20,34 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
+## HappyWan Primeの4K出力 {#happywan-prime-4k-output}
 
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- [画像から動画へ](/guides/video)。画像を最初か最後のフレームに使います。
-- 動画から動画へ：動画を変える、または動画に沿って作る。
-- `mode`を`edit`または`extend`にすると、動画を編集したり続きを作ったりできます。
-- `dynamicRange`を`hdr`にすると、4KのHDRで作れます。
+`happywan_prime`では、4Kを`resolution`ではなく`ratio`で選びます。HDRにするには`dynamicRange`を`"hdr"`に設定し、SDR（`"sdr"`）にするには省略します。HDRには4Kが必要です。`ratio`を省略すると、これまでどおり`auto_1080p`が選ばれます。標準の`happywan`は、4Kと`dynamicRange`に対応していません。
 
-`edit`と`extend`では、`ratio`を自動にします。`edit`は動画の長さに合わせるため、`duration`は省いてください。
+| フレーミング | 4K `ratio` | 対応する入力 |
+| - | - | - |
+| 自動 | `auto_4k` | すべてのモード |
+| 16:9（UHD） | `3840:2160` | テキストと参照素材 |
+| 17:9（DCI） | `4096:2160` | テキストと参照素材 |
+| 4:3 | `3336:2502` | テキスト、参照素材、キーフレーム |
+| 1:1 | `2880:2880` | テキスト、参照素材、キーフレーム |
+| 3:4 | `2502:3336` | テキスト、参照素材、キーフレーム |
+| 9:16 | `2160:3840` | テキスト、参照素材、キーフレーム |
+| 21:9 | `4410:1890` | テキスト、参照素材、キーフレーム |
 
-`3840:2160`と`4096:2160`は、テキストと参照素材で使えますが、最初や最後のフレームとは使えません。`auto_4k`はすべてで使えます。
+たとえば、[テキストから動画へ](/api/text-to-video)でUHD HDRを5秒リクエストするには、次のようにします。
+
+::sample happywan-hdr
+
+[画像から動画へ](/api/image-to-video)では、1つの`promptImage` URI、または`position`を`first`か`last`に設定した配列でキーフレームを指定します。フレームを固定せずにスタイルを導くには、`position`**なし**の画像の配列を使います。次の例は、参照画像を使ってDCI 4K SDRをリクエストします。
+
+::sample happywan-image
+
+[動画から動画へ](/api/video-to-video)では、`reference`モードは上のすべての比率に対応します。編集と延長では元の構図が保たれるため、`auto_4k`を使います。延長には、新しい映像の長さを`duration`で指定します。編集は元の長さに従うため、`duration`は完全に省略します。
+
+::sample happywan-edit
+
+[入力の要件](/assets/inputs)、[出力形式](/assets/outputs#happywan-prime-4k-video)、[料金](/guides/pricing#video-generation-pricing)をご覧ください。
 
 ## 入力の上限 {#input-limits}
 
@@ -86,19 +103,3 @@ related:
 ### 動画から {#from-a-video}
 
 ::sample video-to-video--happywan_prime
-
-## 4KのHDR動画を作る {#make-a-4k-hdr-video}
-
-HDRは4Kでだけ使えます。
-
-::sample happywan-hdr
-
-## 画像のスタイルに合わせる {#follow-the-style-of-an-image}
-
-`position`を省くと、画像はフレームを固定せず、スタイルの手本になります。
-
-::sample happywan-image
-
-## 4Kで動画を編集する {#edit-a-video-in-4k}
-
-::sample happywan-edit

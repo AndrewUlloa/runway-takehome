@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 삽입 위젯
 summary: 코드 한 줄로 어떤 웹 페이지에든 캐릭터를 추가하세요. 서버는 필요 없습니다.
 type: guide

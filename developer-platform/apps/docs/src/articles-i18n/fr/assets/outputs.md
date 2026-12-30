@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Enregistrer vos résultats
 summary: Les liens vers les fichiers terminés cessent de fonctionner après 24 à 48 heures. Téléchargez chaque fichier dès que la tâche réussit.
 type: concept

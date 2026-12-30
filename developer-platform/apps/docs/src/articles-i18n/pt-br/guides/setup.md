@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Criar sua conta
 summary: Tenha um projeto, uma chave e alguns créditos. Depois disso, você pode chamar a API.
 type: guide

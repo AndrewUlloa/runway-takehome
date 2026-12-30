@@ -1,6 +1,6 @@
 ---
 title: Magnific Precision Upscaler
-summary: 画像を最大16倍に拡大します。
+summary: シャープネスとグレインを調整できる、最大16倍の画像アップスケール。
 type: model
 makes: upscale
 added: 2026-05-19
@@ -18,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- [画像を拡大する](/guides/upscale-hdr)。
 
 ## 入力の上限 {#input-limits}
 

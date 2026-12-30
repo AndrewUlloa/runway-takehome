@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: アカウントを作成
 summary: プロジェクト、キー、クレジットを用意します。準備ができたらAPIを呼び出せます。
 type: guide

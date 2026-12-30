@@ -1,12 +1,11 @@
 ---
 title: Product Ad
-summary: Turn photos of a product into a video ad of 4 to 15 seconds.
+summary: The Product Ad Recipe generates cinematic product ad videos from reference images of your product, optional style references, and creative direction.
 type: recipe
 updated: 2026-12-30
 related:
-  - /recipes/reference-media: Prepare your photos
-  - /recipes/product-campaign-image: Still images of the same product
-  - /recipes/product-ugc: A person presents the product
+  - /recipes/product-campaign-image: still campaign images instead of video
+  - /recipes/product-ugc: influencer-style promo videos
 ---
 
 ```facts
@@ -18,37 +17,41 @@ Version: `2026-07`
 
 ::playground
 
-## What you get
+The **Product Ad** Recipe turns reference images of your product into a polished, cinematic product ad video. Provide one or more product photos, optional style references, and creative direction, and the Recipe returns ad-ready motion you can drop into paid and organic channels.
 
-A short video with your product as the subject. The recipe studies the photos, plans the shots and films them.
+## How it works
 
-::result Placeholder still, not made with this recipe
+Submit one or more product images, then guide the result with optional style references, `productInfo`, and a `userConcept` describing the creative direction. The Recipe analyzes the product, builds a storyboard, and renders a short video. It returns a task you wait on for the finished output.
 
-## Choose your inputs
+## Inputs
 
-```fields
-productImages | array | required | One to ten photos of the product. The first one matters most.
-version | string | required | `2026-07`, `2026-06` or `unsafe-latest`.
-styleImages | array | optional | Up to four images that show the light, colors and mood you want.
-productInfo | string | optional | What the product is, in up to 2,500 characters.
-userConcept | string | optional | The scene, camera and story, in up to 3,500 characters.
-ratio | string | optional | 720p: `1280:720`, `720:1280`, `960:960` or `834:1112`. 1080p: `1920:1080`, `1080:1920`, `1440:1440` or `1248:1664`.
-duration | integer | optional | 4 to 15 seconds. It is 10 if you leave it out.
-audio | boolean | optional | Adds sound. It is off if you leave it out.
-```
+| Input | Required | Description |
+| - | - | - |
+| `version` | Yes | Workflow version. Pin to `2026-07` (current public version) or `2026-06`. Use `unsafe-latest` to track the newest stable version. |
+| `productImages` | Yes | One to ten reference images of the product as `{ uri }` objects, ideally from multiple angles. The first image is used as the primary product reference. |
+| `styleImages` | No | Up to four style reference images (`{ uri }`) defining lighting, palette, and mood. Treated as a moodboard when multiple are provided. |
+| `productInfo` | No | Product description and specifications to inform creative direction (max 2500 characters). |
+| `userConcept` | No | Creative direction — brand voice, scene specifics, lighting, camera motion, and narrative (max 3500 characters). |
+| `ratio` | No | Output aspect ratio: `1280:720`, `720:1280`, `960:960`, `834:1112`, `1920:1080`, `1080:1920`, `1440:1440`, or `1248:1664`. |
+| `duration` | No | Output length in seconds (4–15). Defaults to 10. |
+| `audio` | No | Whether to generate audio. Defaults to `false`. |
 
-## Run it
+`uri` accepts an HTTPS URL, a Runway upload URI, or a [data URI](/assets/inputs#images).
+
+## Example
 
 ::sample product-ad
 
-## Get a better result
+The SDK examples wait for the finished output. With cURL, poll `GET /v1/tasks/{id}` for status and the output video URL — see [Using the API](/guides/using-the-api).
 
-- Send photos of the front, back and sides, so the product looks right from every angle.
-- Let the photos show the product. Use `userConcept` for the scene around it.
+## Tips for best results
 
-## What it costs
+* **Show the product from multiple angles.** Supply reference images of the product from multiple angles — front, back, and sides — so the model can depict it accurately and consistently throughout the video.
+* Use high-resolution product photos with the product clearly isolated from its background.
+* Keep the product centered and unobstructed; avoid busy backgrounds in the reference.
+* Use `userConcept` to describe the scene and direction — let the product images define what the product looks like.
+* See [Reference media guidelines](/recipes/reference-media) for more.
 
-| Size | First 4 seconds | Each second after | 10 seconds |
-| --- | --- | --- | --- |
-| 720p | 200 credits | 36 credits | 416 credits, or $4.16 |
-| 1080p | 216 credits | 40 credits | 456 credits, or $4.56 |
+## Reference
+
+- [Product Ad API Reference](/api/product-ad): See the full request and response schema in the interactive explorer.

@@ -1,6 +1,6 @@
 ---
-title: Fix a failed task
-summary: Read failureCode on the task. It tells you whether to change the request or send it again.
+title: Handle Task Failures
+summary: Troubleshoot task failures on Runway Dev. Learn about common generation errors, retry strategies and how to handle failed AI video requests.
 type: guide
 updated: 2026-12-30
 related:
@@ -9,55 +9,61 @@ related:
   - /assets/inputs: Limits for the files you send
 ---
 
-## Find the code
+When a task fails, the [Get Task endpoint](/api/get-task) endpoint returns a `failureCode` indicating the problem that occurred during processing.
 
-A failed task has the status `FAILED`, a message in `failure` and a code in `failureCode`. Use the code in your program. The message can change.
+## `SAFETY` failures
 
-## Which ones to retry
+Failure codes that start with `SAFETY.` indicate that the task was rejected because of content moderation. Content moderation is performed on both task inputs as well as outputs.
 
-In the terminal, the command prints the code after `Code:`.
+When a failure code is in the form `SAFETY.INPUT.*`, it indicates that one of the inputs contained content that was deemed unsupportable. When in the form `SAFETY.OUTPUT.*`, it indicates that content moderation rejected the output of the task.
 
-| Code starts with | What it means | Try again? |
-| --- | --- | --- |
-| `SAFETY` | The prompt, a file or the result was blocked | No. Change it first. |
-| `INPUT_PREPROCESSING.SAFETY.TEXT` | The prompt was blocked | No. Change it first. |
-| `INPUT_PREPROCESSING.INTERNAL` | The check itself failed | Yes, after a delay |
-| `INTERNAL.BAD_OUTPUT` | The result wasn't good enough | Yes, after you change the prompt |
-| `ASSET.INVALID` | A file doesn't suit the model | No. Fix the file. |
-| `THIRD_PARTY.UNAVAILABLE` | The model's provider is down | Yes, later |
-| `INTERNAL` | Something went wrong at Runway | Yes, after a delay |
+The end of the failure code indicates the likely source of rejection. `SAFETY.INPUT.TEXT`, for instance, indicates that prompt text was rejected. If multiple inputs would be rejected, you will receive a failure for the first one that was tested.
 
-## SAFETY
+While we make a best-effort attempt to ensure the accuracy of the third component of these failure codes, they may not correspond exactly to inputs. You may, for instance, receive a `SAFETY.INPUT.TEXT` failure on a task that provides no `promptText` argument. You should treat these as diagnostic messages only rather than exposing them to users.
 
-Runway's checks blocked the request or its result. `SAFETY.INPUT` means something you sent. `SAFETY.OUTPUT` means what the model made. The last part, such as `TEXT`, hints at the source. It can be wrong, so use it to investigate and don't show it to your users.
+> [!NOTE] Note
+> Unlike other failures, credits are not refunded for `SAFETY.INPUT.*` failures.
 
-> [!WARNING] A blocked input uses credits
-> Runway gives credits back for other failures, but not for `SAFETY.INPUT`. Too many blocked requests can also [suspend your account](/api-details/moderation).
+You should not retry these generations.
 
-## INPUT_PREPROCESSING.SAFETY.TEXT
+## `INTERNAL.BAD_OUTPUT` failures
 
-The prompt was blocked before the model ran. Change it before you send it again.
+Failure codes in the form `INTERNAL.BAD_OUTPUT.*` represent generations that were rejected by our internal systems for quality or system error reasons.
 
-## INPUT_PREPROCESSING.INTERNAL
+The most common failure of this category is `INTERNAL.BAD_OUTPUT.01`. Common causes for this error include:
 
-The check itself failed, not your prompt. Wait a moment and send the same request.
+* Logos, watermarks, or overlaid text in input media
+* Prompt including explicit text generation requests
+* Prompt requested that a media generation prompt be written rather than provided directly (e.g. "write a prompt for...")
 
-## INTERNAL.BAD_OUTPUT
+You may retry these generations, they may succeed if corrections were made to prompts based on the above common errors.
 
-The model made something that didn't pass Runway's quality check. The most common code is `INTERNAL.BAD_OUTPUT.01`. Look for these causes, then try again:
+## `INPUT_PREPROCESSING.SAFETY.TEXT`
 
-- The image or video you sent has a logo, a watermark or text over it.
-- The prompt asks for text in the picture.
-- The prompt asks the model to write a prompt, rather than describing the scene.
+This failure code indicates that input prompt text was rejected for content moderation reasons.
 
-## ASSET.INVALID
+You should not retry these generations.
 
-A file doesn't suit this model. Check its size, length and shape against the model's page. The same file will fail again.
+## `INPUT_PREPROCESSING.INTERNAL`
 
-## THIRD_PARTY.UNAVAILABLE
+This failure code indicates that there was a problem performing content moderation.
 
-The company that runs this model couldn't answer. Wait a few minutes. If you can't wait, use another model or a [Model Router](/model-routers).
+You may retry these generations, but you should add a delay.
 
-## INTERNAL
+## `ASSET.INVALID`
 
-Something went wrong at Runway. An empty code means the same. Wait, then send the request again.
+One of the inputs that you provided (an image, video, etc.) is not acceptable for the type of task that you ran. This often indicates a problem with the dimensions, duration, or other properties of the media you provided.
+
+You should not retry these errors, as they indicate a problem with your inputs.
+
+## `THIRD_PARTY.UNAVAILABLE`
+
+When invoking a generation with a model that's provided by a third party, it's possible for the third party to fail to provide an output due to unavailability (e.g., an outage, load shedding, etc.).
+
+You should not retry these errors immediately as they are unlikely to succeed. You may wait and retry the generations.
+
+## `INTERNAL` or a `null` value
+
+`INTERNAL` or an undefined or null value indicates that there was an internal problem processing the task.
+
+You may retry these generations, but you should add a delay.

@@ -81,4 +81,4 @@ Read `failureCode` on the task. `ASSET.INVALID` means that the image doesn't sui
 
 In the terminal, the command prints this after `Code:`.
 
-If no task starts and you get a `402`, your organization is out of credits. [Add credits](/console/billing), then send it again. This status is [proposed](/errors/errors#when-credits-run-out).
+If no task starts and you get a `402`, your organization is out of credits. [Add credits](/console/billing), then send it again. This status is proposed.

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Caméra et écran
 summary: Laissez un personnage voir la caméra ou l’écran de la personne, et parler de ce qui s’y trouve.
 type: guide

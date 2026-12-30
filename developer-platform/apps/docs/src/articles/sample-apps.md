@@ -15,6 +15,8 @@ This app puts a video call with a character on a web page.
 
 ::sample start-from-a-characters-template--next-js
 
+::sample start-from-a-characters-template--without-react
+
 To copy a different app from the same collection, change `nextjs-simple` to its name below.
 
 ## Characters
@@ -34,6 +36,30 @@ To copy a different app from the same collection, change `nextjs-simple` to its 
 1. Save your [API key](/console/keys) in the app's `.env` file, and keep that file out of Git.
 2. Add [credits](/console/billing). Every call you make while testing is charged.
 3. Before you put an app online, add a check for who can start a call.
+
+## Run a sample
+
+Save a sample from any page as `image` with the ending of your language, in the same folder as `.env`. Then run it.
+
+::sample run-a-sample--python
+
+::sample run-a-sample--typescript
+
+::sample run-a-sample--javascript
+
+::sample run-a-sample--go
+
+::sample run-a-sample--java
+
+::sample run-a-sample--php
+
+::sample run-a-sample--ruby
+
+::sample run-a-sample--curl
+
+For plain HTTP in Python, install `httpx`.
+
+::sample install--python-httpx
 
 ## Build your own
 

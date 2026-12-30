@@ -1,6 +1,6 @@
 ---
 title: Multilingual Speech to Speech
-summary: 감정은 그대로 두고 목소리를 바꿉니다.
+summary: 감정과 어조를 유지하면서 목소리를 바꿉니다.
 type: model
 makes: audio
 added: 2025-10-22
@@ -18,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 녹음이나 동영상의 [목소리 바꾸기](/guides/audio).
 
 ## 입력 한도 {#input-limits}
 

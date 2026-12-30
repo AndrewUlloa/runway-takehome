@@ -56,6 +56,29 @@
   line-height: var(--text-heading-5--line-height);
 }
 
+.article section > h4 {
+  margin: var(--space-8) 0 0;
+  font-size: var(--text-primary);
+  line-height: var(--text-primary--line-height);
+}
+
+/* Runway's own screenshots and videos */
+
+.article :is(p, li) > img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+}
+
+.video {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: var(--radius-lg);
+}
+
 .article section:first-of-type:not(.code-panel) {
   margin-block-start: var(--space-section-gap);
 }

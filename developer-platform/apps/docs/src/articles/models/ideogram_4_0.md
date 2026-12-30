@@ -1,6 +1,6 @@
 ---
 title: Ideogram 4.0
-summary: Images with clear lettering at 2K.
+summary: Image generation with legible typography at 2K across nine sizes, with a reference image to remix.
 type: model
 makes: image
 added: 2026-10-12
@@ -18,12 +18,6 @@ Made by: Ideogram
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
-
-Quality is `medium` unless you change it.
 
 ## Input limits
 

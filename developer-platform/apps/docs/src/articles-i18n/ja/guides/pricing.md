@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 料金
 summary: 料金は1クレジット0.01ドルのクレジットで支払います。動画は秒単位、画像は1枚単位です。
 type: reference

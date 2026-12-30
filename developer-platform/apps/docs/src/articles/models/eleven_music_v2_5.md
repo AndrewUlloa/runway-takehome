@@ -1,6 +1,6 @@
 ---
 title: Eleven Music v2.5
-summary: Songs and instrumentals up to 10 minutes.
+summary: Songs and instrumental tracks up to 10 minutes long from a text description.
 type: model
 makes: audio
 added: 2026-10-26
@@ -18,11 +18,6 @@ Made by: ElevenLabs
 ```
 
 ::playground
-
-## What it does
-
-- [Music](/guides/audio) from a description.
-- A plan of up to 30 parts, with its own text and style for each.
 
 ## Input limits
 

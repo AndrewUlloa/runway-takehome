@@ -1,6 +1,6 @@
 ---
 title: Gen-4 Image Turbo
-summary: Runway에서 가장 빠른 이미지 모델입니다. 참조 이미지가 필요합니다.
+summary: Runway에서 가장 빠르고 비용 효율이 높은 이미지 모델입니다.
 type: model
 makes: image
 added: 2025-08-19
@@ -19,11 +19,7 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
-
-- 보낸 참조 이미지를 따르는 [이미지](/guides/image) 만들기.
-
-이미지에 `tag`를 붙인 다음 프롬프트에 `@tag`라고 쓰세요.
+- [가이드](https://help.runwayml.com/hc/en-us/articles/40042718905875-Gen-4-Image-References-Guide)
 
 ## 입력 한도 {#input-limits}
 

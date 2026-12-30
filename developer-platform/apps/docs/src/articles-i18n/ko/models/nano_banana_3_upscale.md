@@ -1,6 +1,6 @@
 ---
 title: Nano Banana 3 Upscale
-summary: 이미지를 2K, 4K 또는 8K로 키웁니다.
+summary: 이미지 한 장을 업스케일합니다.
 type: model
 makes: upscale
 updated: 2026-12-30
@@ -18,11 +18,15 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
+## Nano Banana 3 Upscale {#nano-banana-3-upscale}
 
-- [이미지 키우기](/guides/upscale-hdr).
+Nano Banana 3 Upscale(`nano_banana_3_upscale`)은 `POST /v1/image_upscale`에서 이미지 한 장을 업스케일합니다. `resolution`으로 출력 크기를 `2k`(기본값), `4k`, `8k` 중에서 정합니다. 출력은 입력의 화면비를 유지합니다.
 
-이미지는 선택한 크기보다 작아야 합니다. 비율은 그대로 유지됩니다.
+입력은 선택한 크기보다 작아야 합니다. 이미지의 너비×높이가 2048×2048, 4096×4096, 8192×8192픽셀에 이르면 각각 2K, 4K, 8K로 간주하며, 이미지가 이미 충족하는 크기를 요청하면 400이 반환됩니다.
+
+::sample nano-banana-upscale
+
+[요금](/guides/pricing#image-upscale-pricing)을 참고하세요.
 
 ## 입력 한도 {#input-limits}
 

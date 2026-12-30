@@ -1,6 +1,6 @@
 ---
 title: GPT Image 2.5 Sunburst
-summary: OpenAIの画像モデルです。品質を5段階から選べます。
+summary: OpenAIの最高品質の画像生成と編集モデル。最大4K。
 type: model
 makes: image
 added: 2026-09-08
@@ -18,13 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
-- `background`を`transparent`にすると、背景を透明にできます。
-
-品質は、変えなければ`high`です。正方形の画像が最も高く、横長の画像が最も安くなります。
 
 ## 入力の上限 {#input-limits}
 

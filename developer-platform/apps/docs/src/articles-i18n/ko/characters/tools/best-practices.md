@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 도구 모범 사례
 summary: 캐릭터가 항상 이해할 수 있는 이름, 설명, 값을 쓰세요.
 type: guide

@@ -15,6 +15,8 @@ related:
 
 ::sample start-from-a-characters-template--next-js
 
+::sample start-from-a-characters-template--without-react
+
 같은 모음의 다른 앱을 복사하려면 `nextjs-simple`을 아래 이름으로 바꾸세요.
 
 ## Characters {#characters}
@@ -34,6 +36,30 @@ related:
 1. [API 키](/console/keys)를 앱의 `.env` 파일에 저장하고, 그 파일은 Git에 올리지 마세요.
 2. [크레딧](/console/billing)을 추가하세요. 테스트하면서 하는 통화도 모두 요금이 청구됩니다.
 3. 앱을 온라인에 올리기 전에 누가 통화를 시작할 수 있는지 확인하는 단계를 추가하세요.
+
+## 샘플 실행하기 {#run-a-sample}
+
+아무 페이지의 샘플이나 `.env`와 같은 폴더에 `image`라는 이름과 언어에 맞는 확장자로 저장하세요. 그런 다음 실행하세요.
+
+::sample run-a-sample--python
+
+::sample run-a-sample--typescript
+
+::sample run-a-sample--javascript
+
+::sample run-a-sample--go
+
+::sample run-a-sample--java
+
+::sample run-a-sample--php
+
+::sample run-a-sample--ruby
+
+::sample run-a-sample--curl
+
+Python에서 HTTP를 직접 쓰려면 `httpx`를 설치하세요.
+
+::sample install--python-httpx
 
 ## 직접 만들기 {#build-your-own}
 

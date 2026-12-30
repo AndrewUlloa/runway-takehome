@@ -5,6 +5,7 @@ import { textIn, wordsWith } from "../../api/text";
 import { operationCrumbs } from "../../content/crumbs";
 import PageFoot from "../docs/PageFoot.astro";
 import Rich from "../docs/Rich.astro";
+import Described from "./Described.astro";
 import Fields from "./Fields.astro";
 import Frame from "./Frame.astro";
 import { CODE_WORDS, ReferenceCode } from "./ReferenceCode";
@@ -89,7 +90,7 @@ const headings = [
         <div>
           <dt>{error.status}</dt>
           <dd>
-            <Rich text={error.text} />
+            <Described text={error.text} lang={page.lang} />
             {error.rows.length + error.groups.length > 0 && (
               <details class="field-more">
                 <summary>{t("Fields in this response")}</summary>

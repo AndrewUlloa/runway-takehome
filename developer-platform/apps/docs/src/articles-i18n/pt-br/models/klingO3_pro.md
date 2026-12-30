@@ -1,6 +1,6 @@
 ---
 title: Kling O3 Pro
-summary: Vídeo em 1080p que pode seguir imagens de referência.
+summary: Vídeo 1080p a partir de texto, imagem ou vídeo, com imagens de referência, áudio opcional e prompts de várias tomadas.
 type: model
 makes: video
 added: 2026-10-13
@@ -20,13 +20,7 @@ Criado por: Kling
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro ou último quadro.
-- Vídeo para vídeo, que muda um vídeo ou o segue.
-
-O som não custa nada a mais. Quando você muda um vídeo, paga por segundo do vídeo que envia.
+- [Vídeo para vídeo](/api/video-to-video)
 
 ## Limites de entrada {#input-limits}
 

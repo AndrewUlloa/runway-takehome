@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 워크플로 게시하기
 summary: Runway 워크스페이스를 프로젝트에 연결한 다음, 코드에서 호출할 수 있게 워크플로를 게시하세요.
 type: guide

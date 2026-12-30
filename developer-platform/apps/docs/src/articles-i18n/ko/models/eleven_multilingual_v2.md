@@ -1,6 +1,6 @@
 ---
 title: Multilingual v2
-summary: 최대 1,000자 대본을 자연스럽게 읽습니다.
+summary: 섬세한 억양과 감정을 담은 음성입니다.
 type: model
 makes: audio
 added: 2025-09-25
@@ -18,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 대본으로 [음성](/guides/audio) 만들기.
 
 ## 입력 한도 {#input-limits}
 

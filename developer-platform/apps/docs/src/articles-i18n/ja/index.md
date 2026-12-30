@@ -1,27 +1,50 @@
 ---
-title: Runwayで開発する
-summary: 動画、画像、音声、3Dを自分のコードから作れます。
-description: Runway APIで動画、画像、音声、3Dを作るためのガイド、モデル、レシピ。
+title: APIドキュメント
+summary: Runway Devを使うと、RunwayやKling、Seedance、GPT Imageなど他社の動画、画像、音声モデルを、1つのAPIでアプリ、製品、プラットフォーム、Webサイトに直接組み込めます。[今すぐ始める](/sign-up)。
+description: Runway Devのドキュメント一式です。AI動画生成をアプリや製品に組み込むためのガイド、リファレンス、資料を見つけられます。
 type: home
 updated: 2026-12-30
 ---
 
 ```cards
-[最初の結果を出す](/guides/quickstart): プロンプトを1つ送り、5秒のクリップをダウンロードします。 {first-result}
-[モデルを選ぶ](/guides/choose-a-model): 91個のモデルの料金、長さ、入力を比べます。 {choose-a-model-card}
-[変更点を見る](/releases): 新しいモデルと機能、そして終了予定のものを確認します。 {what-changed}
+[クイックスタート](/guides/quickstart): 数ステップで最初の画像と動画を生成します {first-result}
+[モデル](/guides/models): 利用できるモデルと詳細を見る {choose-a-model-card}
+[APIの変更履歴](/releases): Runway Devの新しいモデルと機能。検索、フィルター、RSSフィードがあります。 {what-changed}
 ```
 
-## ドキュメントを見る {#browse-the-docs}
+## 開発を始める {#start-building}
+
+```cards
+[プラグインをインストール](/guides/plugin): Codex、Cursor、Claude Code、Grok BotをRunway Devでの開発用に設定します
+[APIを使う](/guides/using-the-api): Runway Devで最初の生成を行います
+[APIリファレンス](/api): APIの使い方を読む
+[公開前のチェックリスト](/guides/go-live): 連携機能の公開を準備します
+[Runwayエージェントスキル](https://github.com/runwayml/skills): Runway Devのコミュニティツール、例、エージェントスキル
+```
 
 ::browse
 
-## AIツールで開発する {#build-with-an-ai-tool}
+## クイックスタート {#quickstart}
 
-```cards
-[プラグインをインストール](/guides/plugin): コーディングエージェントにRunwayのスキルを追加します。
-[MCPに接続](/guides/mcp): エージェントがタスク、料金、上限を調べられるようにします。
-```
+[クイックスタート](/guides/quickstart)に沿って進めるか、下のSeedance 2.5モデルの例からすぐに始めてください。
+
+::sample home-text-to-video
+
+## エンタープライズ規模 {#enterprise-scale}
+
+Runway Devは、世界最大級の消費者向けテクノロジー企業に使われ、そのユーザーのために何百万本もの動画を安定して生成してきました。
+
+[セルフサービスのティア](/usage/tiers#usage-tiers)を超える利用が必要な場合は、開発者ポータルの使用状況ページで例外申請を送信できます。
+
+### エンタープライズの特典 {#enterprise-benefits}
+
+より高いレート制限に加えて、エンタープライズのお客様には次の特典があります。
+
+- Slack（またはメール）でのより迅速なサポート
+- 新機能への最速アクセス
+- 製品へのフィードバックや機能の要望を直接伝えられる窓口
+- 実装と使い方のヒント
+- 個別の支払い条件
 
 ## 最近の変更 {#latest-changes}
 

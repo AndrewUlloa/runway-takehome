@@ -1,6 +1,6 @@
 ---
 title: Enhance Frame Rate
-summary: Changes how many frames a second a video has.
+summary: Convert a video to a new frame rate.
 type: model
 makes: upscale
 added: 2026-09-17
@@ -18,12 +18,6 @@ Made by: Runway
 ```
 
 ::playground
-
-## What it does
-
-- [Converts a video](/guides/upscale-hdr).
-
-The video can be 5 minutes long.
 
 ## Input limits
 

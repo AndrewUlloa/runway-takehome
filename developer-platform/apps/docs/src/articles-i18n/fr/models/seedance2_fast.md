@@ -1,6 +1,6 @@
 ---
 title: Seedance 2.0 Fast
-summary: Seedance 2.0 pour des vidéos plus rapides, en 480p et en 720p.
+summary: Vidéo cinématographique plus rapide en 480p et 720p, avec durée, format, références et audio facultatif.
 type: model
 makes: video
 added: 2026-06-05
@@ -20,13 +20,7 @@ Créé par: ByteDance
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [Texte vers vidéo](/guides/video), à partir d’un prompt.
-- [Image vers vidéo](/guides/video), avec votre image comme première ou dernière image.
-- Vidéo vers vidéo, pour modifier une vidéo ou la suivre.
-
-Réglez `bitrate` sur `high` pour garder plus de détails dans un fichier plus lourd. Le prix ne change pas.
+- [Guide](https://help.runwayml.com/hc/en-us/articles/50488490233363-Creating-with-Seedance-2-0)
 
 ## Limites d’entrée {#input-limits}
 

@@ -1,6 +1,6 @@
 ---
 title: Seedance 2.5
-summary: Vídeo de até 30 segundos e 4K, com muitas referências.
+summary: Vídeo cinematográfico de até 30 segundos em 480p, 720p, 1080p e 4K, com um limite amplo de referências de imagem, vídeo e áudio.
 type: model
 makes: video
 added: 2026-08-07
@@ -20,15 +20,62 @@ Criado por: ByteDance
 
 ::playground
 
-## O que faz {#what-it-does}
+- [Guia](https://help.runwayml.com/hc/en-us/articles/50488490233363-Creating-with-Seedance-2-0)
 
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro ou último quadro.
-- Vídeo para vídeo, que muda um vídeo ou o segue.
-- [Teste primeiro com um rascunho barato](/guides/video#try-it-cheaply-first) e depois finalize em 1080p.
-- [Edite um vídeo ou continue-o](/guides/video#edit-a-video-you-have), com `mode` definido como `edit` ou `extend`.
+## Saída 4K do Seedance 2.5 {#seedance-2-5-4k-output}
 
-`edit` e `extend` mantêm o formato do seu vídeo, então deixe `ratio` de fora. Para `edit`, defina `duration` como `auto`. Os vídeos de entrada precisam ter pelo menos 480p.
+Escolha a saída 4K com um `ratio` em pixels em [texto para vídeo](/api/text-to-video), [imagem para vídeo](/api/image-to-video) ou [vídeo para vídeo](/api/video-to-video) no modo `reference`. Use `ratio`, não um parâmetro `resolution` separado. Sem ele, o padrão continua sendo 720p (`1280:720`).
+
+| Proporção | 4K `ratio` |
+| - | - |
+| 21:9 | `3840:1646` |
+| 16:9 | `3840:2160` |
+| 4:3 | `3840:2880` |
+| 1:1 | `3840:3840` |
+| 3:4 | `2880:3840` |
+| 9:16 | `2160:3840` |
+
+Por exemplo, envie este corpo para `POST /v1/text_to_video`:
+
+::sample seedance-4k
+
+A duração continua sendo de 4 a 30 segundos, ou `auto`. Os modos `extend` e `edit` de vídeo para vídeo não aceitam proporção e não renderizam em 4K. As prévias continuam em 480p, e aprimorar um rascunho gera 1080p, não 4K. Consulte os [preços](/guides/pricing#video-generation-pricing), os [requisitos de entrada](/assets/inputs) e os [limites de uso](/usage/tiers).
+
+## Modo rascunho do Seedance 2.5 {#seedance-2-5-draft-mode}
+
+O Seedance 2.5 (`seedance2_5`) pode renderizar uma prévia em 480p, mais rápida, e depois aprimorá-la para 1080p. Use a prévia para conferir um prompt e pague o preço de 1080p só pela tomada que quiser manter. Consulte os dois [preços](/guides/pricing).
+
+### Renderize uma prévia {#render-a-preview}
+
+Defina `draft` como `true` em uma requisição normal de [texto para vídeo](/api/text-to-video), [imagem para vídeo](/api/image-to-video) ou [vídeo para vídeo](/api/video-to-video). Prompt, `ratio`, `duration` (inclusive `auto`), referências, `audio` e `seed` funcionam como em uma geração completa.
+
+A prévia é sempre um `.mp4` em 480p, cobrado pelo preço de 480p. `outputFormat: "mov"` é recusado com `draft: true`, e a tomada aprimorada em 1080p também é `.mp4`. `ratio` continua escolhendo a proporção: valores de 720p, 1080p ou 4K são aceitos, e a prévia usa o quadro de 480p correspondente (16:9 / 9:16 resultam em `854:480` / `480:854`).
+
+::sample seedance-draft
+
+Consulte a tarefa retornada até `status` ser `SUCCEEDED`. O ID da tarefa é o que você passa para aprimorá-la.
+
+### Aprimore uma prévia para 1080p {#enhance-a-preview-to-1080p}
+
+O aprimoramento é sempre uma requisição de [texto para vídeo](/api/text-to-video), mesmo quando a prévia veio de imagem para vídeo ou vídeo para vídeo. Envie só `model` e `draftTaskId`. O vídeo em 1080p reutiliza o prompt, as referências, a duração, o seed e a configuração de áudio da prévia. Quando a prévia usou `duration: "auto"`, o aprimoramento usa a duração medida. Uma requisição de aprimoramento que também inclua `promptText`, `ratio`, `duration`, `seed`, `audio`, referências ou `draft` é recusada.
+
+::sample seedance-finish-draft
+
+A tarefa da prévia precisa pertencer à mesma conta, ter sido concluída com sucesso e criada com `draft: true`. As prévias podem ser aprimoradas até 7 dias após a criação. O resultado sai em 1080p na proporção da prévia, cobrado pelo preço de 1080p pela duração da saída e por qualquer vídeo de entrada. A cobrança da prévia não muda.
+
+## Modos de vídeo para vídeo do Seedance 2.5 {#seedance-2-5-video-to-video-modes}
+
+Em [vídeo para vídeo](/api/video-to-video), `mode` define como o Seedance 2.5 usa `promptVideo`:
+
+| `mode` | O que faz | Requisitos |
+| - | - | - |
+| `reference` (padrão) | Gera um novo vídeo condicionado ao vídeo de entrada | Aceita `duration` e `ratio` |
+| `extend` | Continua o vídeo de entrada | Exige `promptText`; não aceita `ratio` |
+| `edit` | Altera o próprio vídeo de entrada | Exige `promptText` e `duration: "auto"`; não aceita `ratio` |
+
+`extend` e `edit` mantêm a proporção do vídeo de entrada. Eles renderizam em 1080p quando o vídeo de entrada é maior que 720p, e em 720p nos outros casos.
+
+::sample seedance-edit
 
 ## Limites de entrada {#input-limits}
 
@@ -83,17 +130,3 @@ Criado por: ByteDance
 ### A partir de um vídeo {#from-a-video}
 
 ::sample video-to-video--seedance2_5
-
-## Crie um vídeo em 4K {#make-a-4k-video}
-
-Escolha 4K com `ratio`.
-
-::sample seedance-4k
-
-## Faça um rascunho e depois finalize {#draft-then-finish}
-
-Um rascunho é sempre em 480p. Envie só o ID da tarefa em até 7 dias para finalizá-lo em 1080p. Você paga pelos dois.
-
-::sample seedance-draft
-
-::sample seedance-finish-draft

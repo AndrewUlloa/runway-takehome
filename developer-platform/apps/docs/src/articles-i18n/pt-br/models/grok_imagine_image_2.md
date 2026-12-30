@@ -1,6 +1,6 @@
 ---
 title: Grok Imagine Image 2
-summary: Cria e edita imagens em muitos formatos.
+summary: Geração e edição de imagens com até três referências, em várias proporções.
 type: model
 makes: image
 added: 2026-08-11
@@ -19,12 +19,6 @@ Criado por: xAI
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Imagens](/guides/image) a partir de um prompt, com ou sem referências.
-
-A qualidade é `medium` se você não mudar.
-
 ## Limites de entrada {#input-limits}
 
 | | |
@@ -40,7 +34,7 @@ A qualidade é `medium` se você não mudar.
 | 1K | `1024:1024`, `1280:720`, `720:1280`, `1152:864`, `864:1152`, `1248:832`, `832:1248`, `1248:576`, `576:1248`, `1280:576`, `576:1280`, `1408:704`, `704:1408` |
 | 2K | `2048:2048`, `2816:1584`, `1584:2816`, `2368:1776`, `1776:2368`, `2496:1664`, `1664:2496`, `2912:1344`, `1344:2912`, `3200:1440`, `1440:3200`, `2912:1456`, `1456:2912` |
 | Escolhido para você | `auto_1k`, `auto_2k` |
-| Imagens por requisição | 1 a 4 |
+| Imagens por requisição | De 1 a 4 |
 
 ## Preço {#price}
 

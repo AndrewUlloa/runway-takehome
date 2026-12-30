@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Workflows
 summary: Runwayアプリで複数の手順を組み立てて公開し、1つのリクエストでまとめて実行します。
 type: concept

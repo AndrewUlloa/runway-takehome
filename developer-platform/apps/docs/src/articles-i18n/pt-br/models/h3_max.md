@@ -1,6 +1,6 @@
 ---
 title: MiniMax H3 Max
-summary: Vídeo de baixo custo com som, de 5 a 15 segundos.
+summary: Texto para vídeo e imagem para vídeo com primeiro e último quadros, e áudio nativo em 480p e 768p.
 type: model
 makes: video
 added: 2026-09-03
@@ -19,13 +19,6 @@ Criado por: MiniMax
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro ou último quadro.
-
-O vídeo mantém o formato da sua imagem. As imagens precisam ter pelo menos 256 pixels em cada lado.
 
 ## Limites de entrada {#input-limits}
 

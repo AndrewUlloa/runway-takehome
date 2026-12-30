@@ -1,6 +1,6 @@
 ---
 title: Fish Audio S2.1 Pro
-summary: 최대 5,000자 대본을 읽습니다.
+summary: 5,000자 이하의 대본으로 만드는 표현력이 풍부한 음성입니다. [curious], [confident] 같은 대괄호 지시로 연출합니다.
 type: model
 makes: audio
 added: 2026-12-17
@@ -18,11 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 대본으로 [음성](/guides/audio) 만들기.
-- `[curious]`나 `[confident]` 같은 대괄호 지시.
 
 ## 입력 한도 {#input-limits}
 

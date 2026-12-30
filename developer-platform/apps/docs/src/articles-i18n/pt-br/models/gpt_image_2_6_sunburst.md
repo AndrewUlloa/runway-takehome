@@ -1,6 +1,6 @@
 ---
 title: GPT Image 2.6 Sunburst
-summary: Imagens em até 4K, e também GIF e SVG.
+summary: Geração e edição guiada por referências em PNG, JPEG e WebP de até 4K, com controle do esforço de raciocínio e fundos transparentes.
 type: model
 makes: image
 added: 2026-11-05
@@ -19,14 +19,6 @@ Criado por: OpenAI
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Imagens](/guides/image) a partir de um prompt, com ou sem referências.
-- Fundo transparente, com `background` definido como `transparent`.
-- Um GIF animado de 2 a 16 quadros, ou um SVG.
-
-Imagens quadradas custam mais, e as largas, menos. GIF e SVG não aceitam imagens de referência. O quanto o modelo pensa não muda o preço.
-
 ## Limites de entrada {#input-limits}
 
 | | |
@@ -43,7 +35,7 @@ Imagens quadradas custam mais, e as largas, menos. GIF e SVG não aceitam imagen
 | 2K | `2912:1248`, `2560:1440`, `2560:1712`, `2560:1920`, `2560:2048`, `2560:2560`, `2048:2560`, `1920:2560`, `1712:2560`, `1440:2560` |
 | 4K | `3840:1648`, `3840:2160`, `3504:2336`, `3264:2448`, `3200:2560`, `2880:2880`, `2560:3200`, `2448:3264`, `2336:3504`, `2160:3840` |
 | Escolhido para você | `auto` |
-| Imagens por requisição | 1 a 10 |
+| Imagens por requisição | De 1 a 10 |
 | Arquivos | PNG, JPEG, WebP, GIF, SVG |
 
 ## Preço {#price}

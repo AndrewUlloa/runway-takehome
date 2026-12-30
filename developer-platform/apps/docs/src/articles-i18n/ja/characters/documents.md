@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ナレッジベース
 summary: キャラクターにドキュメントを渡すと、その内容に基づいて答えます。
 type: guide

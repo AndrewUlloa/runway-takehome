@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Product UGC
 summary: Crie um vídeo vertical de uma pessoa mostrando seu produto, no estilo de um post de rede social.
 type: recipe

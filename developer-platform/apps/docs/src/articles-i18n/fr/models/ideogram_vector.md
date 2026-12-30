@@ -1,6 +1,6 @@
 ---
 title: Ideogram Vector
-summary: Des dessins SVG à partir d’un texte ou d’une image.
+summary: Illustrations SVG redimensionnables à partir d’un texte et de 5 références maximum, ou image source convertie en dessin vectoriel.
 type: model
 makes: image
 added: 2026-10-28
@@ -18,13 +18,6 @@ Créé par: Ideogram
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [Des images](/guides/image) à partir d’un prompt, avec ou sans références.
-- Transforme une image en SVG.
-
-Chaque requête crée un seul SVG.
 
 ## Limites d’entrée {#input-limits}
 
@@ -46,7 +39,7 @@ Chaque requête crée un seul SVG.
 | | |
 | --- | --- |
 | Qualité faible | 14 crédits |
-| Moyenne | 17 crédits |
+| Moyenne | 17 crédits |
 | Élevée | 22 crédits, ou 35 avec des références |
 | À partir d’une image | 11 crédits |
 

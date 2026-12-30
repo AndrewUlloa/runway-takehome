@@ -27,7 +27,7 @@ Certains modèles offrent plus de réglages, comme l’effort à consacrer à un
 
 ## Utiliser des images de référence {#use-reference-images}
 
-Ajoutez des photos d’une personne, d’un produit ou d’un style dans `referenceImages`. Donnez à chacune un `tag` et utilisez-le dans le prompt avec un `@`. Consultez [Créer une image à partir de références](/guides/using-the-api#make-an-image-from-references).
+Ajoutez des photos d’une personne, d’un produit ou d’un style dans `referenceImages`. Donnez à chacune un `tag` et utilisez-le dans le prompt avec un `@`. Consultez [Generating Image](/guides/using-the-api#talking-to-the-api).
 
 Tous les modèles ne lisent pas les tags. GPT Image 2.6, Seedream 5.5, Krea Image 3 et MiniMax H3 Image se fient plutôt à l’ordre des images.
 

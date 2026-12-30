@@ -1,6 +1,6 @@
 // Turns Runway's OpenAPI file into the facts a reference page shows: names,
-// types, limits and allowed values. It never copies Runway's descriptions. It
-// passes each one to `describe`, which looks up our own wording.
+// types, limits, allowed values and descriptions. It passes each description to
+// `describe`, which makes its links work on this site.
 
 const uniq = (items) => [...new Set(items)];
 

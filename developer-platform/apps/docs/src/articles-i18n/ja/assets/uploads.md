@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ファイルをアップロード
 summary: 最大200 MBのファイルを送れます。24時間、どのリクエストでも使える一時的なアドレスが返ります。
 type: guide

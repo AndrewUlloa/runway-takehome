@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Tarifs
 summary: Vous payez en crédits, à 0,01 $ l’unité. La vidéo se paie à la seconde, les images à l’unité.
 type: reference

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Characters
 summary: Donnez un visage et une voix à votre application. On lui parle en appel vidéo, et le personnage répond.
 type: concept

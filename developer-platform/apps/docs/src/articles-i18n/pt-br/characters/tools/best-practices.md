@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Boas práticas para ferramentas
 summary: Escreva nomes, descrições e valores que o personagem sempre entenda.
 type: guide

@@ -1,6 +1,6 @@
 ---
 title: Grok Imagine Video 1.5
-summary: 소리가 있는 1~15초 동영상을 만듭니다.
+summary: 네이티브 오디오, 프롬프트에서 지정하는 참조 이미지, 오디오 기반 연기를 지원하는 빠른 동영상 생성입니다.
 type: model
 makes: video
 added: 2026-08-07
@@ -19,13 +19,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [텍스트에서 동영상 만들기](/guides/video).
-- [이미지로 동영상 만들기](/guides/video). 이미지를 첫 프레임으로 씁니다.
-
-프롬프트에서 이미지를 `[Image 1]`처럼 부르세요. 소리에는 이미지가 하나 이상 함께 있어야 하며, 이미지를 쓰면 최대 크기는 720p입니다.
 
 ## 입력 한도 {#input-limits}
 

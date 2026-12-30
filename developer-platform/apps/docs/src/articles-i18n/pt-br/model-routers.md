@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Model Routers
 summary: Defina suas regras uma vez e deixe a Runway escolher o modelo de cada requisição.
 type: concept

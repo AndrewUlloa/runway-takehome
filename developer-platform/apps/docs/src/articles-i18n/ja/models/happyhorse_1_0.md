@@ -1,6 +1,6 @@
 ---
 title: HappyHorse 1.0
-summary: 3～15秒の音声付き動画を作ります。
+summary: ネイティブ音声、3～15秒の自由な長さ、10種類の出力比率に対応した動画生成。
 type: model
 makes: video
 added: 2026-05-29
@@ -19,13 +19,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- [画像から動画へ](/guides/video)。画像を最初のフレームに使います。
-
-画像から作る動画は、画像の縦横比を引き継ぎます。
 
 ## 入力の上限 {#input-limits}
 

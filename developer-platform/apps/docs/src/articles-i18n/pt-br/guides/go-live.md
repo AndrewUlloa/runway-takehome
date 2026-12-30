@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Entrar em produção
 summary: Confira limites, erros, chaves e armazenamento antes que pessoas reais usem seu app.
 type: guide

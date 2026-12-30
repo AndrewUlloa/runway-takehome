@@ -1,6 +1,6 @@
 ---
 title: Enhance Frame Rate
-summary: 動画の1秒あたりのフレーム数を変えます。
+summary: 動画を新しいフレームレートに変換します。
 type: model
 makes: upscale
 added: 2026-09-17
@@ -18,12 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- [動画を変換する](/guides/upscale-hdr)。
-
-動画は5分までです。
 
 ## 入力の上限 {#input-limits}
 

@@ -1,6 +1,6 @@
 ---
 title: Gen-4.5
-summary: Runway独自の動画モデルです。テキストまたは画像から2～10秒の動画を作ります。
+summary: Runwayの最先端の、テキストから動画、画像から動画を作るモデル。
 type: model
 makes: video
 added: 2026-02-10
@@ -20,11 +20,8 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
-
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- [画像から動画へ](/guides/video)。画像を最初のフレームに使います。
-- ProRes、連番PNG、HDRなどの[編集用ファイル](/guides/professional-outputs)。
+- [出力形式](/guides/professional-outputs#editorial-containers)
+- [ガイド](https://runwayml.com/research/introducing-runway-gen-4.5)
 
 ## 入力の上限 {#input-limits}
 

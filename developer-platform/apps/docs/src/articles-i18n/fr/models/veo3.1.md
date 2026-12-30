@@ -1,6 +1,6 @@
 ---
 title: Veo 3.1
-summary: Des vidéos avec du son et de la parole, jusqu’à 8 secondes.
+summary: Génération de vidéos de haute qualité avec audio et voix.
 type: model
 makes: video
 added: 2025-10-15
@@ -19,11 +19,6 @@ Créé par: Google
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [Texte vers vidéo](/guides/video), à partir d’un prompt.
-- [Image vers vidéo](/guides/video), avec votre image comme première ou dernière image.
 
 ## Limites d’entrée {#input-limits}
 

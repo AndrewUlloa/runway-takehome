@@ -1,6 +1,6 @@
 ---
 title: FIBO 1.5
-summary: Imagens de um modelo treinado só com obras licenciadas.
+summary: Geração de imagens treinada apenas com dados licenciados, em 1 MP ou 4 MP e nove proporções, com imagem de referência opcional.
 type: model
 makes: image
 added: 2026-10-08
@@ -19,16 +19,12 @@ Criado por: Bria
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Imagens](/guides/image) a partir de um prompt, com ou sem referências.
-
 ## Limites de entrada {#input-limits}
 
 | | |
 | --- | --- |
 | Prompt | Até 10.000 caracteres |
-| Imagens de referência | Só 1 |
+| Imagens de referência | US$ 0,25 |
 | Tamanho da imagem | 16 MB por link, 200 MB por upload, 5 MB como data URI |
 
 ## Tamanhos de saída {#output-sizes}
@@ -36,7 +32,7 @@ Criado por: Bria
 | | |
 | --- | --- |
 | 1K | `1024:1024`, `768:1152`, `1152:768`, `768:1024`, `1024:768`, `768:960`, `960:768`, `576:1024`, `1024:576` |
-| 1,5K | `1536:2048`, `2048:1536`, `1536:1920`, `1920:1536`, `1152:2048`, `2048:1152` |
+| 1.5K | `1536:2048`, `2048:1536`, `1536:1920`, `1920:1536`, `1152:2048`, `2048:1152` |
 | 2K | `2048:2048`, `1536:2304`, `2304:1536` |
 | Arquivos | PNG, JPEG |
 

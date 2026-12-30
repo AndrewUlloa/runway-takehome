@@ -1,6 +1,6 @@
 ---
 title: Kling O3 Standard
-summary: Des vidéos 720p qui peuvent suivre des images de référence.
+summary: Vidéo 720p à partir de texte, d’images ou de vidéos, avec images de référence, audio facultatif et prompts à plusieurs plans.
 type: model
 makes: video
 added: 2026-10-13
@@ -20,13 +20,7 @@ Créé par: Kling
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [Texte vers vidéo](/guides/video), à partir d’un prompt.
-- [Image vers vidéo](/guides/video), avec votre image comme première ou dernière image.
-- Vidéo vers vidéo, pour modifier une vidéo ou la suivre.
-
-Le son est sans supplément. Quand vous modifiez une vidéo, vous payez chaque seconde de celle que vous envoyez.
+- [Vidéo vers vidéo](/api/video-to-video)
 
 ## Limites d’entrée {#input-limits}
 

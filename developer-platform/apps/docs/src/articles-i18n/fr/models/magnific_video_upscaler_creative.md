@@ -1,6 +1,6 @@
 ---
 title: Magnific Video Upscaler
-summary: Agrandit une vidéo jusqu’en 4K et ajoute des détails.
+summary: Agrandissement de vidéos en 4K avec des détails créatifs.
 type: model
 makes: upscale
 added: 2026-06-11
@@ -18,12 +18,6 @@ Créé par: Magnific
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [Convertit une vidéo](/guides/upscale-hdr).
-
-La vidéo peut durer 30 secondes. Avec `fpsBoost`, le résultat peut avoir plus d’images, ce qui coûte plus cher.
 
 ## Limites d’entrée {#input-limits}
 

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 참조 미디어
 summary: 결과의 대부분은 보내는 사진과 동영상이 결정합니다. 준비하는 방법을 알려 드립니다.
 type: guide

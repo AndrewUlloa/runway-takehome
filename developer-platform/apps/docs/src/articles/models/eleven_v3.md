@@ -1,6 +1,6 @@
 ---
 title: Eleven v3
-summary: Expressive speech from scripts up to 5,000 characters.
+summary: Expressive speech, with audio tags like [laughs] and [whispers] in the script.
 type: model
 makes: audio
 added: 2026-07-30
@@ -18,11 +18,6 @@ Made by: ElevenLabs
 ```
 
 ::playground
-
-## What it does
-
-- [Speech](/guides/audio) from a script.
-- Tags such as `[laughs]` and `[whispers]` in the script.
 
 ## Input limits
 

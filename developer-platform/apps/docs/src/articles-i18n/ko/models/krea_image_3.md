@@ -1,6 +1,6 @@
 ---
 title: Krea Image 3
-summary: 참조 이미지를 최대 7장 써서 스타일을 살린 2K 이미지를 만듭니다.
+summary: 최대 7개의 참조로 아트 디렉션에 맞춰 만드는 2K 이미지 생성 및 편집입니다. 더 깊이 생각하는 모드를 선택할 수 있습니다.
 type: model
 makes: image
 added: 2026-12-17
@@ -18,12 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
-
-어려운 프롬프트에는 `thinkingMode`를 `high`로 설정하세요. 가격은 같습니다.
 
 ## 입력 한도 {#input-limits}
 

@@ -1,6 +1,6 @@
 ---
 title: Aleph 2.0
-summary: Changes a video you already have, from a prompt.
+summary: Runway's flagship in-context video editing model with keyframe-guided control.
 type: model
 makes: video
 added: 2026-06-02
@@ -20,12 +20,8 @@ Made by: Runway
 
 ::playground
 
-## What it does
-
-- [Changes a video](/guides/video#edit-a-video-you-have) from a prompt, or from up to 5 frames you edited yourself.
-- [Files for editing](/guides/professional-outputs), including ProRes, PNG sequences and HDR.
-
-The result keeps the length and size of your video, up to 1080p. Your video can be 2 to 30 seconds long, at 30 frames a second or fewer.
+- [Output formats](/guides/professional-outputs#editorial-containers)
+- [Guide](https://help.runwayml.com/hc/en-us/articles/51683104370451-Creating-with-Edit-Studio)
 
 ## Input limits
 

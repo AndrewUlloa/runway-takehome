@@ -1,6 +1,6 @@
 ---
 title: Muse Image 2
-summary: Cria e edita imagens, com até 10 referências.
+summary: Geração e edição de imagens com até 10 imagens de referência, 11 proporções ou enquadramento automático, e saída em PNG, JPEG ou WebP.
 type: model
 makes: image
 added: 2026-12-16
@@ -19,11 +19,27 @@ Criado por: Meta
 
 ::playground
 
-## O que faz {#what-it-does}
+## Muse Image 2 {#muse-image-2}
 
-- [Imagens](/guides/image) a partir de um prompt, com ou sem referências.
+O Muse Image 2 da Meta (`muse_image_2`) gera imagens em [texto para imagem](/api/text-to-image). `promptText` é obrigatório e aceita até 32.000 caracteres. Inclua até 10 `referenceImages` para editar ou combinar imagens, com valores `tag` únicos e opcionais que você pode citar como `@tag` no prompt.
 
-Dê a uma imagem um `tag` de 3 a 16 letras, dígitos ou sublinhados e escreva `@tag` no prompt. Cada imagem tem no máximo 5.000 pixels em cada lado.
+`ratio` é obrigatório. Use `auto` para um enquadramento escolhido a partir do prompt, ou um destes tamanhos em pixels:
+
+| Proporção | `ratio` |
+| - | - |
+| 21:9 | `2464:1056` |
+| 16:9 | `2048:1152` |
+| 3:2 | `1920:1280` |
+| 4:3 | `1792:1344` |
+| 5:4 | `1760:1408` |
+| 1:1 | `1600:1600` |
+| 4:5 | `1408:1760` |
+| 3:4 | `1344:1792` |
+| 2:3 | `1280:1920` |
+| 9:16 | `1152:2048` |
+| 9:21 | `1056:2464` |
+
+`outputCount` aceita de 1 a 10 imagens, com padrão 1. `outputFormat` aceita `png`, o padrão, `jpeg` ou `webp`. Consulte os [requisitos das imagens de referência](/assets/inputs#muse-image-2-inputs) e os [preços](/guides/pricing#image-generation-pricing).
 
 ## Limites de entrada {#input-limits}
 
@@ -39,7 +55,7 @@ Dê a uma imagem um `tag` de 3 a 16 letras, dígitos ou sublinhados e escreva `@
 | --- | --- |
 | Tamanhos | `2464:1056`, `2048:1152`, `1920:1280`, `1792:1344`, `1760:1408`, `1600:1600`, `1408:1760`, `1344:1792`, `1280:1920`, `1152:2048`, `1056:2464` |
 | Escolhido para você | `auto` |
-| Imagens por requisição | 1 a 10 |
+| Imagens por requisição | De 1 a 10 |
 | Arquivos | WebP, PNG, JPEG |
 
 ## Preço {#price}

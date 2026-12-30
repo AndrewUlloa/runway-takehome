@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Saídas profissionais
 summary: Receba ProRes, sequências de imagens, cor de 10 bits ou HDR, prontos para uma ferramenta de edição ou de color grading.
 type: reference

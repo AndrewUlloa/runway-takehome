@@ -1,6 +1,6 @@
 ---
 title: Multilingual v2
-summary: Fala natural a partir de roteiros de até 1.000 caracteres.
+summary: Fala com entonação e emoção cheias de nuances.
 type: model
 makes: audio
 added: 2025-09-25
@@ -18,10 +18,6 @@ Criado por: ElevenLabs
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Fala](/guides/audio) a partir de um roteiro.
 
 ## Limites de entrada {#input-limits}
 

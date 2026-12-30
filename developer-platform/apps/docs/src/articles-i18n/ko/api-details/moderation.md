@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 콘텐츠 검토
 summary: Runway는 모든 프롬프트, 이미지, 동영상을 확인합니다. 차단된 요청이 너무 많으면 계정이 정지될 수 있습니다.
 type: policy

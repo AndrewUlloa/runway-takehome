@@ -1,6 +1,6 @@
 ---
 title: Seedance 2.0 Mini
-summary: 最も安いSeedance 2.0です。480pと720pに対応しています。
+summary: Seedance 2.0で最もコスト効率の高いモデル。480pと720pの映画のような動画で、長さ、アスペクト比、参照素材を設定でき、音声も付けられます。
 type: model
 makes: video
 added: 2026-06-26
@@ -20,13 +20,7 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
-
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- [画像から動画へ](/guides/video)。画像を最初か最後のフレームに使います。
-- 動画から動画へ：動画を変える、または動画に沿って作る。
-
-`bitrate`を`high`にすると、ファイルは大きくなりますが細部がより残ります。料金は変わりません。
+- [ガイド](https://help.runwayml.com/hc/en-us/articles/50488490233363-Creating-with-Seedance-2-0)
 
 ## 入力の上限 {#input-limits}
 

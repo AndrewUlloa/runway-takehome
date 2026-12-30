@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Projetos e funções
 summary: Convide pessoas para sua organização e dê a cada uma a função certa para o trabalho dela.
 type: guide

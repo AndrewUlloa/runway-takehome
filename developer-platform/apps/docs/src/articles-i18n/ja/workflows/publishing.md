@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ワークフローを公開する
 summary: Runwayのワークスペースをプロジェクトに連携し、コードから呼び出せるようにワークフローを公開します。
 type: guide

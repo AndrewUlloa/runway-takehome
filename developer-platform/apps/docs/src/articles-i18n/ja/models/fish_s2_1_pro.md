@@ -1,6 +1,6 @@
 ---
 title: Fish Audio S2.1 Pro
-summary: 最大5,000文字の台本を読み上げます。
+summary: 5,000文字までの台本から作る表現豊かな音声。[curious]や[confident]のような角かっこの指示で演出します。
 type: model
 makes: audio
 added: 2026-12-17
@@ -18,11 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- 台本を[読み上げる](/guides/audio)。
-- `[curious]`や`[confident]`のような、角かっこの指示。
 
 ## 入力の上限 {#input-limits}
 

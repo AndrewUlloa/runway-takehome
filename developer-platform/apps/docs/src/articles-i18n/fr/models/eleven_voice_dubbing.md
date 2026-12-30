@@ -1,6 +1,6 @@
 ---
 title: ElevenLabs Voice Dubbing
-summary: Double une voix dans l’une des 29 langues proposées.
+summary: Traduisez de l’audio dans d’autres langues.
 type: model
 makes: audio
 added: 2025-10-16
@@ -18,11 +18,6 @@ Créé par: ElevenLabs
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [Double un enregistrement](/guides/audio).
-- Garde la voix de chaque personne, sauf si vous réglez `disableVoiceCloning` sur `true`.
 
 ## Limites d’entrée {#input-limits}
 

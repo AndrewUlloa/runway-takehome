@@ -1,6 +1,6 @@
 ---
 title: Krea Image 3
-summary: Styled 2K images, with up to 7 references.
+summary: Art-directed 2K image generation and editing from up to 7 references, with an optional deeper thinking mode.
 type: model
 makes: image
 added: 2026-12-17
@@ -18,12 +18,6 @@ Made by: Krea
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
-
-Set `thinkingMode` to `high` for harder prompts. It costs the same.
 
 ## Input limits
 

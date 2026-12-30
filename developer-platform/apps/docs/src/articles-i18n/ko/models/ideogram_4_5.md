@@ -1,6 +1,6 @@
 ---
 title: Ideogram 4.5
-summary: 글자가 또렷한 이미지를 만들고 세심하게 편집합니다.
+summary: 읽기 쉬운 글자와 레이아웃을 갖춘 이미지 생성입니다. 최대 5개의 참조를 사용할 수 있고 정밀 편집과 마스크 편집을 지원합니다.
 type: model
 makes: image
 added: 2026-10-12
@@ -18,13 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
-- 마스크로 이미지의 일부를, `preciseEdit`로 작은 부분을 바꿀 수 있습니다.
-
-품질은 참조 이미지를 보내면 `medium`, 보내지 않으면 `high`입니다. `very_low`에는 참조 이미지가 필요합니다.
 
 ## 입력 한도 {#input-limits}
 

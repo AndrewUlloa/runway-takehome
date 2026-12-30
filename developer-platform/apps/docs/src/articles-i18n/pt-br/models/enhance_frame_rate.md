@@ -1,6 +1,6 @@
 ---
 title: Enhance Frame Rate
-summary: Muda quantos quadros por segundo um vídeo tem.
+summary: Converta um vídeo para uma nova taxa de quadros.
 type: model
 makes: upscale
 added: 2026-09-17
@@ -19,17 +19,11 @@ Criado por: Runway
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Converte um vídeo](/guides/upscale-hdr).
-
-O vídeo pode ter 5 minutos.
-
 ## Limites de entrada {#input-limits}
 
 | | |
 | --- | --- |
-| Vídeo | Só 1 |
+| Vídeo | US$ 0,25 |
 | Tamanho do vídeo | 32 MB por link, 200 MB por upload, 5 MB como data URI |
 
 ## Saída {#output}

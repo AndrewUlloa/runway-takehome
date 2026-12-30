@@ -1,6 +1,6 @@
 ---
 title: Fish Audio Drama 3
-summary: Fala que você dirige linha por linha.
+summary: Fala expressiva que você dirige linha a linha com indicações entre colchetes, como [small laugh], ou palavras sussurradas, em roteiros de até 5.000 caracteres.
 type: model
 makes: audio
 added: 2026-12-17
@@ -18,11 +18,6 @@ Criado por: Fish Audio
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Fala](/guides/audio) a partir de um roteiro.
-- Indicações entre colchetes, como `[small laugh]`.
 
 ## Limites de entrada {#input-limits}
 

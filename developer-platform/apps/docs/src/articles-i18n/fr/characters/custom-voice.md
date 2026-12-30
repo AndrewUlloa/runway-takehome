@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Voix personnalisées
 summary: Décrivez une voix ou copiez-la depuis un enregistrement, puis utilisez-la pour la parole ou un personnage.
 type: guide

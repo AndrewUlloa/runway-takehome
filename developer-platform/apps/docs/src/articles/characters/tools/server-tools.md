@@ -1,6 +1,6 @@
 ---
 title: Server tools
-summary: Let a character look something up on your server, then talk about the answer.
+summary: Server-side tool calls whose return values feed back into the conversation, letting the Character speak from real data.
 type: guide
 updated: 2026-12-30
 related:
@@ -8,41 +8,114 @@ related:
   - /characters/tools/reference: Limits and fixes
 ---
 
-## Send the tool with the session
+Connect your Character to external data and systems. Server tools let the Character fetch live data, call APIs, and query databases — with results that feed back into the conversation so it can speak from real information.
+
+Unlike [client tools](/characters/tools/client-tools), server tools return results to the LLM. Use them when you need server-side auth, database lookups, or any data that shapes what the Character says next.
+
+## Guide
+
+### 1. Declare tools at session creation
+
+On your server, declare `backend_rpc` tools when creating the Session:
 
 ::sample session-with-tools
 
-## Answer on your server
+### 2. Set up the RPC handler
 
-Install `@runwayml/avatars-node-rpc`. It joins the call and runs your function each time the character uses the tool.
-
-```sh Terminal
-npm install @runwayml/avatars-node-rpc
-```
+Connect the RPC handler using [`@runwayml/avatars-node-rpc`](https://github.com/runwayml/avatars-node-rpc). Pass your API key and session ID — the package calls `/connect_backend` and joins the room automatically:
 
 ::sample answer-a-character-s-server-tools--server-tools-ts
 
-Start it when the session is `READY` or `RUNNING`. Then start a call and ask where an order is. The character says what your function returned.
+If you've already called `/connect_backend` yourself, pass pre-fetched credentials instead:
 
-> [!WARNING] Check what you're asked for
-> The values come from a conversation, so treat them like any input from outside. Check that this person may see the order before you return it.
+```ts TypeScript
+const handler = await createRpcHandler({
+  credentials: {
+    url: 'wss://livekit.example.com',
+    token: '<jwt>',
+    roomName: '<room-name>',
+  },
+  tools: {
+    check_order_status: async (args) => {
+      const order = await db.orders.find(String(args.order_id));
+      return { status: order.status, eta: order.eta };
+    },
+  },
+});
+```
 
-## Set the time limit
+### 3. Test it
 
-The character waits 4 seconds for an answer. You can set `timeoutSeconds` from 1 to 8.
+Start a conversation and ask something like "What's the status of my order 12345?" Your handler should fire, and the Character will respond with the returned data: "Your order has shipped! It should arrive by May 7th."
+
+For the full list of handler options, see the [`@runwayml/avatars-node-rpc` README](https://github.com/runwayml/avatars-node-rpc#api).
+
+## Timeout
+
+Server tools accept a `timeoutSeconds` field that controls how long the Character waits for your handler to respond.
+
+| Setting | Value |
+| - | - |
+| Default | **4 seconds** |
+| Minimum | 1 second |
+| Maximum | 8 seconds |
+
+If your handler doesn't respond within the timeout, the tool call is treated as failed and the Character continues the conversation without the result.
+
+Choose a timeout that covers your expected handler latency with a small buffer. If your backend needs to make external API calls, consider increasing from the default:
 
 ::sample session-with-weather-tool
 
-If your function takes longer, the call goes on without the answer. For slow lookups, fetch the data before the call or keep a copy.
+## Error handling
 
-## When something goes wrong
+If a tool handler **throws an error**, the error message is sent back to the worker so the model can acknowledge the failure instead of hanging until timeout:
 
-| | |
-| --- | --- |
-| Your function throws an error | The character hears the message, so write one it can repeat to a person |
-| Your server leaves the call | Tools stop answering and run out of time. `onDisconnected` tells you. |
-| A second server tries to join | It's refused. Each session takes one. |
+```ts TypeScript
+tools: {
+  check_order_status: async (args) => {
+    const order = await db.orders.find(String(args.order_id));
+    if (!order) {
+      throw new Error('Order not found');
+    }
+    return { status: order.status, eta: order.eta };
+  },
+},
+```
 
-## Use client tools too
+Other things to know:
 
-Put both kinds in the same `tools` list. Listen for the client tools in the browser and answer the server tools here. The last version in [this file](/characters/tools/client-tools#send-them-with-the-session) shows how.
+* **One handler per session** — the API enforces a single backend RPC connection per Session. Attempting a second `/connect_backend` call will be rejected.
+* **Disconnect handling** — if the handler disconnects mid-session, pending RPC calls will time out. Use the `onDisconnected` callback to detect this.
+
+## Combining with client events
+
+You can use both server tools and [client tools](/characters/tools/client-tools) in the same Session. Declare both tool types in the `tools` array:
+
+```ts TypeScript
+import { openModalTool } from '@/lib/tools';
+
+await client.realtimeSessions.create({
+  model: 'gwm1_avatars',
+  avatar: { type: 'custom', avatarId },
+  tools: [
+    openModalTool,
+    {
+      type: 'backend_rpc',
+      name: 'check_order_status',
+      description: 'Look up a customer order',
+      parameters: [
+        { type: 'string', name: 'order_id', description: 'The order ID' },
+      ],
+    },
+  ],
+});
+```
+
+On the client, subscribe to client events as usual. On the server, connect the RPC handler for the backend tools.
+
+## Next steps
+
+- [Client tools](/characters/tools/client-tools): Fire-and-forget tools that drive your UI — modals, navigation, and Page Actions.
+- [Best practices](/characters/tools/best-practices): Parameter schemas, limits, and prompting tips for reliable tool calls.
+- [Example: RPC weather](https://github.com/runwayml/avatars-sdk-react/tree/main/examples/nextjs-rpc-weather): Weather assistant using backend RPC tools.
+- [SDK reference](https://github.com/runwayml/avatars-node-rpc): Complete documentation for the Node RPC handler.

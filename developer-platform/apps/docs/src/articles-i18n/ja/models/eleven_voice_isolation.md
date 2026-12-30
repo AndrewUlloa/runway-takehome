@@ -1,6 +1,6 @@
 ---
 title: ElevenLabs Voice Isolation
-summary: 話し声から背景の雑音を取り除きます。
+summary: 音声から背景ノイズを取り除きます。
 type: model
 makes: audio
 added: 2025-10-16
@@ -18,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- [録音の雑音を取り除く](/guides/audio)。
 
 ## 入力の上限 {#input-limits}
 

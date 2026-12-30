@@ -1,6 +1,6 @@
 ---
 title: Multilingual Speech to Speech
-summary: 感情はそのままに、声を変えます。
+summary: 感情とトーンを保ったまま声を変えます。
 type: model
 makes: audio
 added: 2025-10-22
@@ -18,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- 録音や動画の[声を変える](/guides/audio)。
 
 ## 入力の上限 {#input-limits}
 

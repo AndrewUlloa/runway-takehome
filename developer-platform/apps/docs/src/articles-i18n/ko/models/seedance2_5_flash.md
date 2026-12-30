@@ -1,6 +1,6 @@
 ---
 title: Seedance 2.5 Flash
-summary: 480p와 720p에서 더 저렴하게 쓰는 Seedance 2.5입니다.
+summary: 더 빠르고 저렴한 Seedance 2.5입니다. 480p와 720p에서 최대 30초 동영상을 만들며 이미지, 동영상, 오디오를 참조할 수 있습니다.
 type: model
 makes: video
 added: 2026-11-16
@@ -20,14 +20,7 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [텍스트에서 동영상 만들기](/guides/video).
-- [이미지로 동영상 만들기](/guides/video). 이미지를 첫 프레임이나 마지막 프레임으로 씁니다.
-- 동영상으로 동영상 만들기: 동영상을 바꾸거나 따라 합니다.
-- `mode`를 `edit` 또는 `extend`로 설정해 [동영상을 편집하거나 이어 가기](/guides/video#edit-a-video-you-have).
-
-초안, 1080p, 4K는 없습니다. 필요하면 [Seedance 2.5](/models/seedance2_5)를 쓰세요.
+- [가이드](https://help.runwayml.com/hc/en-us/articles/50488490233363-Creating-with-Seedance-2-0)
 
 ## 입력 한도 {#input-limits}
 

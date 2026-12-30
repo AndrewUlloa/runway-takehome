@@ -2,6 +2,7 @@
 // Markdown copy that assistants read. Beyond plain Markdown, a page can hold:
 //
 //   ::sample image-to-video     A code sample, by its name in samples.json
+//   ::video abc123 A title    A YouTube video, by its ID
 //   ::result A caption          The sample still, as the result of a call
 //   ::playground                A button that opens the playground
 //   ::browse                    Every section of the docs, with its first pages
@@ -79,6 +80,7 @@ export type Block =
       action?: { label: string; href: string };
     }
   | { kind: "sample"; id: string }
+  | { kind: "video"; id: string; title: string }
   | { kind: "result"; caption: string }
   | { kind: "facts"; facts: { label: string; html: string }[] }
   | { kind: "fields"; fields: Field[] }
@@ -161,6 +163,9 @@ const isRows = (token: Tokens.Table) => token.header.every(({ text }) => !text);
 function renderer(lang: Lang) {
   const marked = new Marked({
     renderer: {
+      image({ href, text }) {
+        return `<img src="${href}" alt="${text.replaceAll('"', "&quot;")}" loading="lazy" decoding="async">`;
+      },
       link({ href, tokens }) {
         const words = this.parser.parseInline(tokens);
         const to = /^[/#]/.test(href)
@@ -278,6 +283,11 @@ export function blocksOf({ tokens, lang }: ContentPage): Block[] {
       case "sample":
         getSample(value);
         return { kind: "sample", id: value };
+      case "video": {
+        const [, id, title] = /^([\w-]+) (.+)$/.exec(value) ?? [];
+        if (!id) throw wrong(token.raw);
+        return { kind: "video", id, title };
+      }
       case "result":
         return { kind: "result", caption: value };
       case "playground":
@@ -367,13 +377,16 @@ export const latest = (lang: Lang) =>
     label: longDate(post.date, lang),
   }));
 
+/** Markdown with complete addresses in the links to this site. */
+export const completeLinks = (text: string, lang: Lang) =>
+  text.replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, (_, label, path) => {
+    const to = resolve(path, lang);
+    return to ? `[${label}](${absolute(to)})` : label;
+  });
+
 /** The page as plain Markdown, with complete addresses. */
 export function markdownBody({ tokens, lang }: ContentPage) {
-  const linked = (text: string) =>
-    text.replace(/\[([^\]]+)\]\((\/[^)\s]*)\)/g, (_, label, path) => {
-      const to = resolve(path, lang);
-      return to ? `[${label}](${absolute(to)})` : label;
-    });
+  const linked = (text: string) => completeLinks(text, lang);
 
   const t = translator(lang);
   const sample = (id: string) => {
@@ -439,6 +452,10 @@ export function markdownBody({ tokens, lang }: ContentPage) {
         return token.raw.trim().replace(/\s*\{#[\w.-]+\}$/, "");
       const [, name, value = ""] = directive(token) ?? [];
       if (name === "sample") return sample(value);
+      if (name === "video") {
+        const [id, ...title] = value.split(" ");
+        return link(title.join(" "), `https://www.youtube.com/watch?v=${id}`);
+      }
       if (name === "browse")
         return sections(lang)
           .map(

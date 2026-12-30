@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Guia rápido do Characters
 summary: Rode um app de exemplo no seu computador e inicie uma chamada de vídeo com um personagem.
 type: guide

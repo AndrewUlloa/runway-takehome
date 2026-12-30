@@ -1,6 +1,6 @@
 ---
 title: Workflows
-summary: Build several steps in the Runway app, publish them, and run them all with one request.
+summary: Build a multi-step generation pipeline as a node graph in the Runway app, publish it as a private endpoint, and run every step with one API request. Each publish creates a versioned endpoint you call by ID.
 type: concept
 updated: 2026-12-30
 related:
@@ -9,42 +9,40 @@ related:
   - /usage/request-tags: See what each run cost
 ---
 
-## What a workflow is
+A **Workflow** is a generation pipeline you build as a node graph in the Runway app and publish as a private endpoint on Runway Dev. One request runs every step — a language model writing prompts, image and video models, editing steps like stitching clips or adding audio — and returns the outputs you chose to expose.
 
-A workflow is a graph of steps, called nodes. You build it in the Runway app and connect the result of one node to the next.
+## What it is
 
-| | |
-| --- | --- |
-| Input | Text, an image, a video or a sound to start from |
-| Model | Makes an image, a video or a sound |
-| LLM | Writes text, often a prompt for a later node |
-| Utility | Does small jobs, such as joining clips or taking a frame from a video |
+A Workflow is a graph of nodes, and each node does one thing:
 
-## From the app to your code
+* **Input nodes** hold the text, images, video, or audio the pipeline starts from.
+* **Model nodes** each run one image, video, or audio model.
+* **LLM nodes** run a language model that writes or rewrites text, usually prompts for later nodes.
+* **Utility nodes** handle the steps in between, such as extracting a frame, stitching clips, adding audio, or parsing JSON into separate values.
 
-```states
-# In the Runway app
-Build: Connect the nodes and test them
-Publish: Choose the inputs and outputs that people can see
+You connect a node's output to an input of the same type (text, image, video, or audio) on the next node. When you publish the Workflow as an endpoint, you choose which inputs and outputs it exposes.
 
-# In your code
-Run: Send the version's ID and your inputs
-Collect: Read the outputs when the run ends
-```
+## How it works
 
-Each time you publish, you get a new version with an ID of its own. Later edits in the app don't change it, so your code keeps working until you switch to the new ID.
+Each publish creates a **version** with its own ID. Calling `POST /v1/workflows/{id}` with that ID starts an **invocation**, one run of the graph, which you poll until it finishes.
+
+A published version keeps the graph it was published with. Editing the Workflow in the Runway app doesn't change it; publishing again creates a new version with a new ID, so your integration moves only when you change the ID it calls.
 
 ## When to use one
 
-- Your steps are particular to your product, and no [recipe](/recipes) covers them.
-- People who don't write code want to change the steps.
-- You want one request in place of many.
+Use a **Workflow** when a pipeline has several steps that are specific to your product, or when people who don't write code need to tune it. Use a [Recipe](/recipes) when Runway already offers the asset you need as a prebuilt endpoint, a [Model Router](/model-routers) when you make single generation calls and want the model chosen per request, and a [base model](/guides/models) when one step on one model is enough.
 
-A workflow runs the same steps every time. It can't skip or repeat one depending on a result. If you need that, make the calls from your own code.
+A Workflow runs the same steps on every request; a graph has no conditions or loops. If whether a step runs depends on an earlier result, call the steps, or several Workflows, from your own code.
+
+| | |
+| --- | --- |
+| One request per pipeline | Send the inputs once and read the outputs from one invocation, instead of chaining and waiting on each generation in your code. |
+| Built and tested visually | Run nodes one at a time in the Runway app until the output is right, then publish. No code is needed to change the pipeline. |
+| Versioned endpoints | Each publish gets its own ID, so you decide when your integration moves to a new version. |
+| Per-node errors | If one step fails, the invocation reports which node failed and why, alongside the outputs that did finish. |
 
 ## Get started
 
-```cards
-[Publish a workflow](/workflows/publishing): Link your workspace and get an ID.
-[Run a workflow](/workflows/running): Send inputs, then read the outputs.
-```
+- [Publish a Workflow](/workflows/publishing): Link a Runway app workspace to your project, publish a Workflow as an endpoint, and find its ID in the Developer Portal.
+- [Run a Workflow](/workflows/running): Set inputs by node ID, wait for the invocation, and read outputs, node errors, and cost.
+- [API Reference](/api): Browse the Workflows endpoints in the interactive API explorer.

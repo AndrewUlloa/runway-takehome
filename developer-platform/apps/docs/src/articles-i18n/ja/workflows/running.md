@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ワークフローを実行する
 summary: バージョンのIDと入力を送り、実行が終わるのを待って、すべての出力を確認します。
 type: guide

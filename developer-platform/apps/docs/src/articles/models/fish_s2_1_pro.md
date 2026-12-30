@@ -1,6 +1,6 @@
 ---
 title: Fish Audio S2.1 Pro
-summary: Speech from scripts up to 5,000 characters.
+summary: Expressive speech from scripts up to 5,000 characters, directed with bracketed cues like [curious] or [confident].
 type: model
 makes: audio
 added: 2026-12-17
@@ -18,11 +18,6 @@ Made by: Fish Audio
 ```
 
 ::playground
-
-## What it does
-
-- [Speech](/guides/audio) from a script.
-- Cues in brackets, such as `[curious]` or `[confident]`.
 
 ## Input limits
 

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ルーターで生成する
 summary: ルーターのIDと作りたいものを送ります。実行されたモデルと料金が返されます。
 type: guide

@@ -1,6 +1,6 @@
 ---
 title: Seedance 2.5
-summary: Video up to 30 seconds and 4K, with many references.
+summary: Cinematic video up to 30 seconds at 480p, 720p, 1080p, and 4K, with a large reference budget for images, videos, and audio.
 type: model
 makes: video
 added: 2026-08-07
@@ -20,15 +20,62 @@ Made by: ByteDance
 
 ::playground
 
-## What it does
+- [Guide](https://help.runwayml.com/hc/en-us/articles/50488490233363-Creating-with-Seedance-2-0)
 
-- [Text to video](/guides/video) from a prompt.
-- [Image to video](/guides/video), with your image as the first or last frame.
-- Video to video, which changes a video or follows it.
-- [Try a cheap draft first](/guides/video#try-it-cheaply-first), then finish it in 1080p.
-- [Edit a video or carry it on](/guides/video#edit-a-video-you-have), with `mode` set to `edit` or `extend`.
+## Seedance 2.5 4K output
 
-`edit` and `extend` keep the shape of your video, so leave out `ratio`. For `edit`, set `duration` to `auto`. Input videos must be at least 480p.
+Choose 4K output with a pixel `ratio` on [text to video](/api/text-to-video), [image to video](/api/image-to-video), or [video to video](/api/video-to-video) in `reference` mode. Use `ratio`, not a separate `resolution` parameter. Omitting it still defaults to 720p (`1280:720`).
+
+| Aspect ratio | 4K `ratio` |
+| - | - |
+| 21:9 | `3840:1646` |
+| 16:9 | `3840:2160` |
+| 4:3 | `3840:2880` |
+| 1:1 | `3840:3840` |
+| 3:4 | `2880:3840` |
+| 9:16 | `2160:3840` |
+
+For example, send this body to `POST /v1/text_to_video`:
+
+::sample seedance-4k
+
+Durations remain 4–30 seconds, or `auto`. Video-to-video `extend` and `edit` modes do not accept a ratio and do not render at 4K. Draft previews remain 480p, and enhancing a draft produces 1080p, not 4K. See [pricing](/guides/pricing#video-generation-pricing), [input requirements](/assets/inputs), and [usage limits](/usage/tiers).
+
+## Seedance 2.5 draft mode
+
+Seedance 2.5 (`seedance2_5`) can render a faster 480p preview, then enhance that preview to 1080p. Use a preview to check a prompt, then pay the 1080p rate for the take you keep. See [pricing](/guides/pricing) for both rates.
+
+### Render a preview
+
+Set `draft` to `true` on a normal [text to video](/api/text-to-video), [image to video](/api/image-to-video), or [video to video](/api/video-to-video) request. Prompt, `ratio`, `duration` (including `auto`), references, `audio`, and `seed` work the same way as a full generation.
+
+The preview is always 480p `.mp4`, and it is billed at the 480p rate. `outputFormat: "mov"` is rejected with `draft: true`, and the enhanced 1080p take is `.mp4` too. `ratio` still chooses the aspect ratio: a 720p, 1080p, or 4K ratio is accepted, and the preview uses the 480p frame for that aspect (16:9 / 9:16 land on `854:480` / `480:854`).
+
+::sample seedance-draft
+
+Poll the returned task until `status` is `SUCCEEDED`. The task id is what you pass to enhance it.
+
+### Enhance a preview to 1080p
+
+Enhancement is always a [text to video](/api/text-to-video) request, including when the preview came from image to video or video to video. Send `model` and `draftTaskId` only. The 1080p video reuses the preview's prompt, references, duration, seed, and audio setting — when the preview used `duration: "auto"`, the enhancement uses the measured length. An enhance request that also includes `promptText`, `ratio`, `duration`, `seed`, `audio`, references, or `draft` is rejected.
+
+::sample seedance-finish-draft
+
+The preview task has to belong to the same account, have succeeded, and have been created with `draft: true`. Previews can be enhanced within 7 days of creation. The result is 1080p at the preview's aspect ratio, billed at the 1080p rate for that output duration and any input video. The preview's charge is unchanged.
+
+## Seedance 2.5 video to video modes
+
+On [video to video](/api/video-to-video), `mode` sets how Seedance 2.5 uses `promptVideo`:
+
+| `mode` | What it does | Requirements |
+| - | - | - |
+| `reference` (default) | Generates a new video conditioned on the input video | Accepts `duration` and `ratio` |
+| `extend` | Continues the input video | Requires `promptText`; does not accept `ratio` |
+| `edit` | Changes the input video in place | Requires `promptText` and `duration: "auto"`; does not accept `ratio` |
+
+`extend` and `edit` keep the input video's aspect ratio. They render at 1080p when the input video is larger than 720p, and at 720p otherwise.
+
+::sample seedance-edit
 
 ## Input limits
 
@@ -83,17 +130,3 @@ Made by: ByteDance
 ### From a video
 
 ::sample video-to-video--seedance2_5
-
-## Make a 4K video
-
-Choose 4K with `ratio`.
-
-::sample seedance-4k
-
-## Draft, then finish
-
-A draft is always 480p. Send its task ID alone within 7 days to finish it in 1080p. You pay for both.
-
-::sample seedance-draft
-
-::sample seedance-finish-draft

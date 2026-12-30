@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Bonnes pratiques pour les outils
 summary: Écrivez des noms, des descriptions et des valeurs que le personnage comprend à chaque fois.
 type: guide

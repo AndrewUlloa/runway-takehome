@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 맞춤 아바타
 summary: 사진 한 장으로 캐릭터를 만들고 샘플 앱에서 통화하세요.
 type: guide

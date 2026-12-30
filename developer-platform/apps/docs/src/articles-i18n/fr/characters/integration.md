@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Créer une intégration
 summary: Placez un personnage dans votre application. Votre serveur lance l’appel et le navigateur le rejoint.
 type: guide

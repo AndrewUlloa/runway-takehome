@@ -1,6 +1,6 @@
 ---
 title: Multilingual v2
-summary: 最大1,000文字の台本を、自然な声で読み上げます。
+summary: 繊細な抑揚と感情のある音声。
 type: model
 makes: audio
 added: 2025-09-25
@@ -18,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- 台本を[読み上げる](/guides/audio)。
 
 ## 入力の上限 {#input-limits}
 

@@ -1,6 +1,6 @@
 ---
 title: Aleph 2.0
-summary: Muda um vídeo que você já tem, a partir de um prompt.
+summary: O principal modelo da Runway para edição de vídeo em contexto, com controle guiado por quadros-chave.
 type: model
 makes: video
 added: 2026-06-02
@@ -20,12 +20,8 @@ Criado por: Runway
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Muda um vídeo](/guides/video#edit-a-video-you-have) a partir de um prompt ou de até 5 quadros que você mesmo editou.
-- [Arquivos para edição](/guides/professional-outputs), incluindo ProRes, sequências de PNG e HDR.
-
-O resultado mantém a duração e o tamanho do seu vídeo, até 1080p. Seu vídeo pode ter de 2 a 30 segundos, com 30 quadros por segundo ou menos.
+- [Formatos de saída](/guides/professional-outputs#editorial-containers)
+- [Guia](https://help.runwayml.com/hc/en-us/articles/51683104370451-Creating-with-Edit-Studio)
 
 ## Limites de entrada {#input-limits}
 
@@ -39,7 +35,7 @@ O resultado mantém a duração e o tamanho do seu vídeo, até 1080p. Seu víde
 | | |
 | --- | --- |
 | Tamanho | O tamanho do seu vídeo, até 1080p |
-| Formato | Mude com `targetAspectRatio` |
+| Proporção | Mude com `targetAspectRatio` |
 
 ## Preço {#price}
 

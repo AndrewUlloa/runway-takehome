@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 도구 호출
 summary: 캐릭터가 말하면서 정보를 찾거나 페이지를 바꾸게 하세요.
 type: concept

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Gere com um router
 summary: Envie o ID do seu router e o que você quer. A resposta diz qual modelo rodou e quanto custou.
 type: guide

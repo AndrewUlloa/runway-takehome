@@ -1,22 +1,26 @@
-// The prepared answers behind Ask AI. They are built from the same texts as the
-// Quickstart, so an answer can't say something that the page doesn't.
+// The prepared answers behind Ask AI. They are sentences from Runway's own docs,
+// and a test checks that the pages they link to still say them.
 
 import { ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
-import { BY_LANGUAGE, byLanguage, SAVE_KEY } from "@repo/shared/content/setup";
+import { BY_LANGUAGE, byLanguage } from "@repo/shared/content/setup";
 import { translator } from "@repo/shared/content/translate";
 import { codeFor, LANGUAGES, type Language } from "@repo/shared/sim/code";
 import { QUICKSTART } from "@repo/shared/sim/presets";
+import { API_VERSION, MODELS } from "@repo/shared/sim/request";
 import type { Answer, Block } from "./ask-match";
 import { MATCH } from "./ask-words";
 import { findContent } from "./content";
-import { ADD_CREDITS, quickstart, THROTTLED } from "./quickstart";
+import { getSample } from "./sample-data";
 
 const code = (value: string, title: string): Block => ({
   kind: "code",
   code: value,
   title,
 });
+
+const model = MODELS["gen4.5"];
+const SAVE_ENV = getSample("save-your-api-key--macos-and-linux").code.sh ?? "";
 
 /** Marks what comes between a label and its value, and ends the sentence. */
 const MARKS: Record<Lang, { colon: string; stop: string }> = {
@@ -29,62 +33,52 @@ const MARKS: Record<Lang, { colon: string; stop: string }> = {
 
 export function answers(lang: Lang): readonly Answer[] {
   const t = translator(lang);
-  const page = quickstart(lang);
   const words = MATCH[lang];
   const { colon, stop } = MARKS[lang];
   const at = (path: string) => localPath(path, lang);
 
-  const section = (id: string) => {
-    const label = page.headings.find((item) => item.id === id)?.label;
-    if (!label) throw new Error(`The Quickstart has no section "${id}"`);
-    return { label, href: `${at(ROUTES.quickstart)}#${id}` };
-  };
-  const detail = (label: string) => {
-    const found = page.details.find((item) => item.label === t(label));
-    if (!found) throw new Error(`The Quickstart has no detail "${label}"`);
-    return found;
-  };
   const text = (value: string, href?: string): Block => ({
     kind: "text",
     text: t(value),
     href: href && at(href),
   });
-  const labeled = (name: string): Block => {
-    const { label, value } = detail(name);
-    return { kind: "text", text: `${label}${colon}${value}${stop}` };
-  };
-  const each = (part: "clip" | "fail" | "need" | "reader" | "send"): Block => ({
+  const labeled = (label: string, value: string): Block => ({
+    kind: "text",
+    text: `${t(label)}${colon}${value}${stop}`,
+  });
+  const each = (part: "clip" | "save" | "send" | "tool"): Block => ({
     kind: "text",
     text: byLanguage(part, t),
   });
-
-  const NEED_ACCOUNT = text("[Create an account].", ROUTES.signUp);
-  const NEED_CREDITS = text(ADD_CREDITS, ROUTES.credits);
-  const NEED_KEY = text(
-    "[Create an API key]. You see it once, so save it in a password manager.",
-    ROUTES.keys,
-  );
-  const START = section("before-you-start");
-  const DETAILS = section("request-details");
-  const FAILS = section("if-it-fails");
-  /** A guide without a translation yet opens in English, under its own name. */
-  const guide = (path: string, id: string) => {
+  /** A page without a translation yet opens in English, under its own name. */
+  const page = (path: string, id?: string) => {
     const translated = findContent(path, lang);
     const found = translated ?? findContent(path);
-    const heading = findContent(path)?.headings.findIndex(
-      (item) => item.id === id,
-    );
-    const target = heading === undefined ? null : found?.headings[heading];
-    if (!(found && target)) throw new Error(`${path} has no section "${id}"`);
+    if (!found || (id && !found.anchors.includes(id)))
+      throw new Error(`${path} has no section "${id}"`);
     return {
       label: found.title,
-      href: `${translated ? at(path) : path}#${target.id}`,
+      href: `${translated ? at(path) : path}${id ? `#${id}` : ""}`,
     };
   };
-  const failure = (id: string) => ({
-    ...FAILS,
-    href: `${at(ROUTES.quickstart)}#error-${id}`,
-  });
+
+  const KEY = text(
+    "Create a key in the [Developer Portal]. The key is shown once, so make sure to copy it and save it in a vault or password manager.",
+    ROUTES.keys,
+  );
+  const CREDITS = text(
+    "Add credits in the [Billing] tab of the Developer Portal.",
+    ROUTES.credits,
+  );
+  const MINIMUM = text(
+    "A minimum payment of $10 (at $0.01 per credit) is required to get started.",
+  );
+  const SAVE = page(ROUTES.quickstart, "1-save-your-api-key");
+  const ADD = page(ROUTES.quickstart, "2-add-credits");
+  const TOOL = page(ROUTES.quickstart, "choose-your-tool");
+  const PAYMENT = page(ROUTES.setup, "add-credits");
+  const WAIT = page("/api-details/sdks", "generating-content");
+  const SIZES = page("/models/gen4.5", "output-sizes");
 
   // The first four are offered when the conversation is empty.
   const all: Answer[] = [
@@ -92,18 +86,15 @@ export function answers(lang: Lang): readonly Answer[] {
       id: "need",
       question: t("What do I need before I start?"),
       match: words.need,
-      blocks: [NEED_ACCOUNT, NEED_CREDITS, NEED_KEY, each("need")],
-      sources: [START],
+      blocks: [each("tool"), KEY, CREDITS, MINIMUM],
+      sources: [TOOL, PAYMENT],
     },
     {
       id: "price",
       question: t("How much does one clip cost?"),
       match: words.price,
-      blocks: [
-        { kind: "text", text: detail("Price").value },
-        text(ADD_CREDITS, ROUTES.credits),
-      ],
-      sources: [DETAILS, START],
+      blocks: [text("A five-second MP4 uses 60 credits, or $0.60."), MINIMUM],
+      sources: [page("/models/gen4.5", "price"), PAYMENT],
     },
     {
       id: "send",
@@ -119,7 +110,7 @@ export function answers(lang: Lang): readonly Answer[] {
           title: t("Send a prompt"),
         },
       ],
-      sources: [section("send-a-prompt")],
+      sources: [WAIT, page(ROUTES.quickstart, "3-generate-an-image")],
     },
     {
       id: "unauthorized",
@@ -127,31 +118,39 @@ export function answers(lang: Lang): readonly Answer[] {
       match: words.unauthorized,
       blocks: [
         text(
-          "The key is missing, mistyped or disabled, or the account is suspended. Check `RUNWAYML_API_SECRET`, then [your account].",
+          "If you're using our SDKs, you may not have set your API key. Check that you're providing your key with the `RUNWAYML_API_SECRET` environment variable, or as an argument to the RunwayML SDK client constructor.",
+        ),
+        text(
+          "Next, be sure your API key is well-formed. Keys start with `key_` and are followed by 128 hexidecimal characters.",
         ),
       ],
-      sources: [failure("401")],
+      sources: [
+        page(
+          "/errors/troubleshooting",
+          "youre-receiving-a-401-unauthorized-response",
+        ),
+      ],
     },
     {
       id: "key",
       question: t("How do I get an API key?"),
       match: words.key,
-      blocks: [NEED_KEY],
-      sources: [START],
+      blocks: [KEY],
+      sources: [SAVE],
     },
     {
       id: "save-key",
       question: t("Where should I keep my key?"),
       match: words["save-key"],
-      blocks: [each("reader"), code(SAVE_KEY, t("Terminal"))],
-      sources: [section("save-your-key")],
+      blocks: [each("save"), code(SAVE_ENV, t("Terminal"))],
+      sources: [SAVE],
     },
     {
       id: "install",
       question: t("How do I install the SDK?"),
       match: words.install,
       blocks: [
-        each("need"),
+        each("tool"),
         {
           kind: "code",
           code: Object.fromEntries(
@@ -160,21 +159,24 @@ export function answers(lang: Lang): readonly Answer[] {
           title: t("Terminal"),
         },
       ],
-      sources: [section("install")],
+      sources: [TOOL],
     },
     {
       id: "length",
       question: t("What lengths and sizes can I use?"),
       match: words.length,
-      blocks: [labeled("Length"), labeled("Size")],
-      sources: [DETAILS],
+      blocks: [
+        labeled("Length", t("2 to 10 seconds")),
+        labeled("Size", model.ratios.map((ratio) => `\`${ratio}\``).join(", ")),
+      ],
+      sources: [SIZES],
     },
     {
       id: "ready",
       question: t("How do I know when my clip is ready?"),
       match: words.ready,
       blocks: [each("send")],
-      sources: [section("send-a-prompt")],
+      sources: [WAIT],
     },
     {
       id: "download",
@@ -183,19 +185,17 @@ export function answers(lang: Lang): readonly Answer[] {
       blocks: [
         each("clip"),
         text(
-          "Links stop working after 24 to 48 hours. Save the file to your own storage.",
+          "It's important to note that these URLs are ephemeral: they will expire within 24-48 hours of accessing the API. We expect you to download the data at this endpoint and save it to your own storage.",
         ),
       ],
-      sources: [section("get-the-clip")],
+      sources: [page("/assets/outputs")],
     },
     {
       id: "credits",
       question: t("What if I don't have enough credits?"),
       match: words.credits,
-      blocks: [
-        text("[Add credits], then send the request again.", ROUTES.credits),
-      ],
-      sources: [failure("credits")],
+      blocks: [CREDITS],
+      sources: [ADD],
     },
     // A 429 turns the request away. A throttled task is kept and starts later.
     {
@@ -203,56 +203,76 @@ export function answers(lang: Lang): readonly Answer[] {
       question: t("What does a 429 error mean?"),
       match: words["too-many"],
       blocks: [
-        text("You sent too many requests, or reached your daily limit."),
         text(
-          "The SDKs retry a `429` a few times on their own. If it keeps coming back, hold the work and try again later.",
+          "This is the maximum number of generations you can create in a 24-hour rolling window. The limit resets continuously based on when each request was made, not at a fixed daily reset time.",
+        ),
+        text(
+          "If you exceed this limit, you'll receive a `429 Too Many Requests` response to the task creation request, indicating you've exceeded your quota.",
         ),
       ],
-      sources: [
-        guide("/guides/limits", "too-many-in-a-day"),
-        guide("/errors/errors", "every-code"),
-      ],
+      sources: [page("/usage/tiers", "maximum-daily-generations")],
     },
     {
       id: "throttled",
       question: t("Why is my task throttled?"),
       match: words.throttled,
-      blocks: [text(THROTTLED)],
-      sources: [failure("throttled")],
+      blocks: [
+        text(
+          'If you submit more tasks than this limit, your tasks will have a `status` of `"THROTTLED"`, indicating that the task is stored on our servers but has not been enqueued for processing. Throttled tasks will be enqueued in approximately the order that they were submitted in.',
+        ),
+      ],
+      sources: [page("/usage/tiers", "concurrency-limit")],
     },
     {
       id: "failed",
       question: t("Why did my task fail?"),
       match: words.failed,
-      blocks: [each("fail")],
-      sources: [failure("failed")],
+      blocks: [
+        text(
+          "Failure codes that start with `SAFETY.` indicate that the task was rejected because of content moderation. Content moderation is performed on both task inputs as well as outputs.",
+        ),
+      ],
+      sources: [page("/errors/task-failures", "safety-failures")],
     },
     {
       id: "try",
       question: t("Can I try it without a key?"),
       match: words.try,
       blocks: [
-        {
-          kind: "text",
-          text: `${t("The playground needs no key and no code. Its free credits do not work with the API.")}${lang === "ja" ? "" : " "}[${t("Open the playground")}]${stop}`,
-          href: at(ROUTES.playground),
-        },
+        text(
+          "You can use the [Playground] to test your code, or follow the examples below to get started.",
+          ROUTES.playground,
+        ),
       ],
-      sources: [START],
+      sources: [page("/guides/using-the-api", "talking-to-the-api")],
     },
     {
       id: "version",
       question: t("Which endpoint and API version should I use?"),
       match: words.version,
-      blocks: [labeled("Endpoint"), labeled("Model"), labeled("API version")],
-      sources: [DETAILS],
+      blocks: [
+        labeled("Endpoint", `\`POST /v1/${model.endpoint}\``),
+        labeled("Model", "`gen4.5`"),
+        labeled("API version", `\`${API_VERSION}\``),
+      ],
+      sources: [
+        page("/models/gen4.5", "try-it-in-code"),
+        page("/api-details/versioning"),
+      ],
     },
     {
       id: "runtime",
       question: t("Which Python or Node version do I need?"),
       match: words.runtime,
-      blocks: [text("Install Python 3.9 or later, or Node 20 or later.")],
-      sources: [START],
+      blocks: [
+        text(
+          "The Python SDK includes type annotations compatible with MyPy. It is compatible with Python 3.9 and up.",
+        ),
+        text(
+          "The Node.js SDK includes TypeScript bindings. It is compatible with Node 18 and up, and can be installed with `npm`, `yarn`, or `pnpm`.",
+        ),
+      ],
+      sources: [page("/api-details/sdks", "available-sdks")],
     },
   ];
   if (lang === "en") return all;

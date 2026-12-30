@@ -5,7 +5,7 @@ type: guide
 updated: 2026-12-30
 related:
   - /guides/api-keys: Créer, remplacer ou désactiver une clé
-  - /errors/troubleshooting#401-unauthorized: Corriger une clé refusée
+  - /errors/troubleshooting#youre-receiving-a-401-unauthorized-response: Corriger une clé refusée
   - /guides/mcp: Se connecter plutôt avec votre navigateur
 ---
 
@@ -57,4 +57,4 @@ Une clé appartient à un seul projet. Elle ne voit que les tâches, les fichier
 
 ## Si la clé est refusée {#if-the-key-is-refused}
 
-Vous recevez `401`. La clé est absente, incomplète ou désactivée. Vérifiez que la variable est définie là où votre code s’exécute, puis suivez [ces étapes](/errors/troubleshooting#401-unauthorized).
+Vous recevez `401`. La clé est absente, incomplète ou désactivée. Vérifiez que la variable est définie là où votre code s’exécute, puis suivez [ces étapes](/errors/troubleshooting#youre-receiving-a-401-unauthorized-response).

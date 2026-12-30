@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: HTTPエラー
 summary: 429、502、503、504は、少し待ってから再試行します。それ以外はリクエストを直してください。
 type: reference

@@ -1,6 +1,6 @@
 ---
 title: Veo 3.1
-summary: Video with sound and speech, up to 8 seconds.
+summary: High quality video generation with audio and speech.
 type: model
 makes: video
 added: 2025-10-15
@@ -19,11 +19,6 @@ Made by: Google
 ```
 
 ::playground
-
-## What it does
-
-- [Text to video](/guides/video) from a prompt.
-- [Image to video](/guides/video), with your image as the first or last frame.
 
 ## Input limits
 

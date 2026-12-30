@@ -1,6 +1,6 @@
 ---
-title: Characters quickstart
-summary: Run a sample app on your computer and start a video call with a character.
+title: Quickstart
+summary: Build a React app that video calls a Runway character in 5 minutes.
 type: guide
 updated: 2026-12-30
 related:
@@ -8,37 +8,84 @@ related:
   - /characters/integration: Add a call to an app you already have
 ---
 
-## Before you start
+In this tutorial, we will build a React web app that video calls a Runway character — in under 5 minutes.
 
-You need [Node.js](https://nodejs.org) 18 or later, a browser with a microphone, and these two things:
+::video IRxGEaap4Wc Quickstart tutorial
 
-1. [An API key](/console/keys). Copy it when you create it, because you can't see it again.
-2. [Credits](/console/billing). A call costs $0.02 to start, then $0.02 for every 6 seconds.
+**Helpful links:**
 
-## Run the sample app
+* [Runway Dev account](/sign-up)
+* [Runway avatar SDK template](https://github.com/runwayml/avatars-sdk-react/tree/main/examples/nextjs-simple)
+
+## 1. Create a Runway Dev account
+
+Create an account at [dev.runway.com](/sign-up).
+
+![Runway Dev login page](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/quickstart/1.png)
+
+Once you log in, you will see a "Characters" tab at the top bar, and there are a few preset characters. We are going to video call the character called "Mina".
+
+![Characters tab showing Mina character](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/quickstart/2.png)
+
+## 2. Create a new API key
+
+Go to the **Manage** tab in the top bar, then click the **New API key** button in the top-right corner.
+
+![Manage tab with New API key button](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/quickstart/3.png)
+
+Give your key a name and copy it to a safe location. Once you close the pop-up, the key value is not available again. You can always create a new key if needed.
+
+![API key name input](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/quickstart/4.png)
+
+![API key copy dialog](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/quickstart/5.png)
+
+## 3. Add credits
+
+Click on **Billing** in the left sidebar under the **Manage** tab, and add some credits to the account.
+
+![Billing page](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/quickstart/6.png)
+
+![Adding credits](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/quickstart/7.png)
+
+## 4. Download the React app template
+
+In your terminal, run this command to copy the [template](https://github.com/runwayml/avatars-sdk-react/tree/main/examples/nextjs-simple) into your local directory:
 
 ::sample start-from-a-characters-template--next-js
 
-Before the last line, copy `.env.example` to `.env` and paste your key into it. Keep that file out of Git.
+## 5. Install packages
 
-Not using React? Start from this one instead:
+Make sure you are using **Node.js 18+**, then install dependencies:
 
-::sample start-from-a-characters-template--without-react
+```bash Terminal
+npm install
+```
 
-## Start a call
+## 6. Set your API key
 
-1. Open `http://localhost:3000`.
-2. Choose **Mina**.
-3. Let the browser use your microphone, then say hello.
+Copy the `.env.example` file as `.env`, and paste your API key:
 
-Mina answers out loud, on video. End the call when you finish, because a call is charged for as long as it's open.
+::sample set-the-key-as-a-variable--env
 
-## If the call doesn't start
+## 7. Run the app
 
-| | |
-| --- | --- |
-| The key is refused | Copy the whole key again, and check that it's still active in [API keys](/console/keys). |
-| There are no credits | Add some in [Billing](/console/billing), then try again. |
-| There's no sound | Check that the browser can use your microphone. |
+```bash Terminal
+npm run dev
+```
 
-More answers are in [Fix Characters problems](/characters/troubleshooting).
+The server starts at [http://localhost:3000](http://localhost:3000/). Click on the Mina character to start a conversation.
+
+![Character selection screen](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/quickstart/8.png)
+
+![Active video call](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/quickstart/9.png)
+
+## Troubleshooting
+
+* **API key errors:**
+  * Make sure you copy the entire API key correctly. The key begins with `key_` followed by 128 hex characters.
+  * Make sure the key is currently active. Deactivated keys will be rejected.
+* **No credits:** Make sure your Runway Dev account has credits before starting a call.
+
+## Next steps
+
+- [Create Your Own Characters](/characters/create-your-own): Create your own character from a single image — no training required.

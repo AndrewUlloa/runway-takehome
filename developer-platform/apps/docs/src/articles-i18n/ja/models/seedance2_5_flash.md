@@ -1,6 +1,6 @@
 ---
 title: Seedance 2.5 Flash
-summary: Seedance 2.5を480pと720pで、より安く使えます。
+summary: より速く低コストなSeedance 2.5。480pと720pで最長30秒の動画を作り、画像、動画、音声を参照できます。
 type: model
 makes: video
 added: 2026-11-16
@@ -20,14 +20,7 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
-
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- [画像から動画へ](/guides/video)。画像を最初か最後のフレームに使います。
-- 動画から動画へ：動画を変える、または動画に沿って作る。
-- `mode`を`edit`または`extend`にすると、[動画を編集したり続きを作ったり](/guides/video#edit-a-video-you-have)できます。
-
-ドラフト、1080p、4Kには対応していません。必要なときは[Seedance 2.5](/models/seedance2_5)を使います。
+- [ガイド](https://help.runwayml.com/hc/en-us/articles/50488490233363-Creating-with-Seedance-2-0)
 
 ## 入力の上限 {#input-limits}
 

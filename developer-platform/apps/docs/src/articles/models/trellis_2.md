@@ -1,6 +1,6 @@
 ---
 title: Trellis 2
-summary: Turns one image into a textured 3D object.
+summary: Turn one image into a textured GLB mesh, with geometry resolution, texture size, and remeshing controls.
 type: model
 makes: 3d
 updated: 2026-12-30
@@ -18,11 +18,7 @@ Made by: Microsoft
 
 ::playground
 
-## What it does
-
-- [Images to 3D](/guides/3d).
-
-Detail is `resolution`, which is 1024 unless you change it. The image has 4,096 pixels at most on each side.
+- [3D mesh generation](/guides/models#3d-mesh-generation)
 
 ## Input limits
 
@@ -59,7 +55,3 @@ Detail is `resolution`, which is 1024 unless you change it. The image has 4,096 
 ## Try it in code
 
 ::sample image-to-mesh--trellis_2
-
-## Choose the detail
-
-::sample trellis-mesh

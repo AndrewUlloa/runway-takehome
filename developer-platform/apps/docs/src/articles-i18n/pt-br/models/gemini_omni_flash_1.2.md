@@ -1,6 +1,6 @@
 ---
 title: Gemini Omni 1.2 Flash
-summary: Cria, edita e continua vídeos, em até 4K.
+summary: Geração de vídeo de 360p a 4K a partir de texto, quadros-chave ou referências, além de edição e extensão de vídeo.
 type: model
 makes: video
 added: 2026-11-05
@@ -20,14 +20,7 @@ Criado por: Google
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro ou último quadro.
-- Vídeo para vídeo, que muda um vídeo ou o segue.
-- Edite um vídeo ou continue-o, com `mode` definido como `edit` ou `extend`.
-
-Com `duration` definido como `auto`, a Runway reserva créditos para 15 segundos e devolve o que você não usar.
+- [Vídeo para vídeo](/api/video-to-video)
 
 ## Limites de entrada {#input-limits}
 

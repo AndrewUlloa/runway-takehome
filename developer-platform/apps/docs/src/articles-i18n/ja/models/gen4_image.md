@@ -1,6 +1,6 @@
 ---
 title: Gen-4 Image
-summary: Runway独自の画像モデルです。参照画像を最大3点使えます。
+summary: Runwayの画像生成モデル。
 type: model
 makes: image
 added: 2025-05-16
@@ -19,11 +19,7 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
-
-画像に`tag`を付け、プロンプトに`@tag`と書きます。
+- [ガイド](https://help.runwayml.com/hc/en-us/articles/40042718905875-Gen-4-Image-References-Guide)
 
 ## 入力の上限 {#input-limits}
 

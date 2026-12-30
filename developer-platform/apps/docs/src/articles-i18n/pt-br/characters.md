@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Characters
 summary: Dê um rosto e uma voz ao seu app. As pessoas falam com ele em uma chamada de vídeo, e ele responde.
 type: concept

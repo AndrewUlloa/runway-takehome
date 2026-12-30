@@ -1,6 +1,6 @@
 ---
 title: Kling O3 4K
-summary: 4K video that can follow reference images.
+summary: 4K text, image, and video to video with image references, optional audio, and multishot prompts.
 type: model
 makes: video
 added: 2026-10-13
@@ -20,13 +20,7 @@ Made by: Kling
 
 ::playground
 
-## What it does
-
-- [Text to video](/guides/video) from a prompt.
-- [Image to video](/guides/video), with your image as the first or last frame.
-- Video to video, which changes a video or follows it.
-
-Sound costs nothing extra. When you change a video, you pay for each second of the one you send.
+- [Video to video](/api/video-to-video)
 
 ## Input limits
 

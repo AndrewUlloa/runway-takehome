@@ -1,12 +1,11 @@
 ---
 title: Product Swap
-summary: Replace the product in a video and keep its camera moves, light and scene.
+summary: The Product Swap Recipe takes a reference video and reference images and swaps the product in the video for a new one — reuse a winning ad with a new product.
 type: recipe
 updated: 2026-12-30
 related:
-  - /recipes/reference-media: Choose a video that swaps well
-  - /recipes/product-ad: Start from photos instead of a video
-  - /assets/inputs: File types and sizes
+  - /recipes/product-ad: generate a product video from scratch
+  - /recipes/multi-shot-video: Multi-Shot Video
 ---
 
 ```facts
@@ -18,35 +17,41 @@ Version: `2026-06`
 
 ::playground
 
-## What you get
+The **Product Swap** Recipe takes a reference video and replaces the product featured in it with a new product, preserving the original camera motion, lighting, and scene composition. It's the fastest way to reuse a proven ad or template across a catalog of products.
 
-The same video with your product in it. One good ad can then serve a whole catalog.
+## How it works
 
-## Choose your inputs
+Provide a reference video that already shows a product in action, an image of the original product being swapped out, and reference images of the new product. The Recipe swaps the product while preserving the original motion, framing, and scene. It returns a task you wait on for the finished output.
 
-```fields
-referenceVideo | object | required | The video to change, from 1.8 to 15 seconds long.
-originalProductImage | object | required | A photo of the product that is in the video now.
-newProductImages | array | required | One to ten photos of the new product. Mark each `view` as `front`, `side` or `back`. Leave `view` out for a single sheet with every angle.
-version | string | required | `2026-06` or `unsafe-latest`.
-duration | integer | optional | 4 to 15 seconds. It is 10 if you leave it out.
-resolution | string | optional | `720p` or `1080p`. It is `720p` if you leave it out.
-audio | boolean | optional | Adds sound. It is on if you leave it out.
-```
+## Inputs
 
-## Run it
+| Input | Required | Description |
+| - | - | - |
+| `version` | Yes | Workflow version. Use a dated version like `2026-06` to pin behavior, or `unsafe-latest` to track the newest stable version. |
+| `referenceVideo` | Yes | Reference video containing the product to swap, as `{ uri }`. Duration must be between 1.8 and 15 seconds. |
+| `originalProductImage` | Yes | Image of the original product being swapped out, as `{ uri }`. |
+| `newProductImages` | Yes | One to ten reference images of the new product. Each is `{ uri }` with an optional `view` of `front`, `side`, or `back`. A single pre-composed reference sheet is also supported (omit `view`). |
+| `duration` | No | Output length in seconds (4–15). Defaults to 10. |
+| `resolution` | No | Output resolution: `720p` or `1080p`. Defaults to `720p`. |
+| `audio` | No | Whether to generate audio. Defaults to `true`. |
+
+`uri` accepts an HTTPS URL, a Runway upload URI, or a [data URI](/assets/inputs#images).
+
+## Example
 
 ::sample product-swap
 
-## Get a better result
+The SDK examples wait for the finished output. With cURL, poll `GET /v1/tasks/{id}` for status and the output video URL — see [Using the API](/guides/using-the-api).
 
-- Swap like for like. One water bottle can replace another, but a hairbrush can't replace a bottle that someone drinks from.
-- Send every side of the new product that the video shows.
-- Choose a video where the product stays in clear view.
+## Tips for best results
 
-## What it costs
+* **Best for like-for-like swaps.** Product Swap works best when the new product fits the same context as the original — for example, swapping one style of water bottle for another in the same video. Swaps struggle when the reference video shows an action the new product wouldn't perform, like replacing a water bottle someone is drinking from with a hairbrush.
+* **Match the new product's reference angles to the video.** When the reference video shows the product from different views, supply multiple `newProductImages` and label each with its `view` (`front`, `side`, or `back`) so the model can depict the product accurately throughout.
+* Choose a reference video where the product is clearly visible and consistently framed.
+* Match the new product's category and rough shape to the one in the video for the most natural swap.
+* Use clean, well-lit product images with the product isolated from its background.
+* See [Reference media guidelines](/recipes/reference-media) for more.
 
-| Size | First 4 seconds | Each second after | 10 seconds |
-| --- | --- | --- | --- |
-| 720p | 212 credits | 36 credits | 428 credits, or $4.28 |
-| 1080p | 228 credits | 40 credits | 468 credits, or $4.68 |
+## Reference
+
+- [Product Swap API Reference](/api/product-swap): See the full request and response schema in the interactive explorer.

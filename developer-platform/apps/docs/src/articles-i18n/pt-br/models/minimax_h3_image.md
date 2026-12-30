@@ -1,6 +1,6 @@
 ---
 title: MiniMax H3 Image
-summary: Imagens em até 4K, com até 16 referências.
+summary: Geração e edição de imagens em 1K, 2K e 4K com até 16 referências e um modo Highspeed mais rápido.
 type: model
 makes: image
 added: 2026-11-20
@@ -19,14 +19,6 @@ Criado por: MiniMax
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Imagens](/guides/image) a partir de um prompt, com ou sem referências.
-
-O preço sobe com o número de referências. No prompt, chame-as de image 1, image 2 e assim por diante.
-
-Cada referência precisa ter pelo menos 128 pixels em cada lado. Defina `highspeed` como `true` para um resultado mais rápido.
-
 ## Limites de entrada {#input-limits}
 
 | | |
@@ -43,7 +35,7 @@ Cada referência precisa ter pelo menos 128 pixels em cada lado. Defina `highspe
 | 2K | `2048:2048`, `2304:1824`, `1824:2304`, `2368:1760`, `1760:2368`, `2496:1664`, `1664:2496`, `2720:1536`, `1536:2720`, `2912:1440`, `1440:2912`, `3136:1344`, `1344:3136`, `3552:1184`, `1184:3552` |
 | 4K | `4096:4096`, `4576:3648`, `3648:4576`, `4736:3552`, `3552:4736`, `5024:3360`, `3360:5024`, `5472:3072`, `3072:5472`, `5792:2912`, `2912:5792`, `6272:2688`, `2688:6272`, `7104:2368`, `2368:7104` |
 | Escolhido para você | `auto_1k`, `auto_2k`, `auto_4k` |
-| Imagens por requisição | 1 a 10 |
+| Imagens por requisição | De 1 a 10 |
 
 ## Preço {#price}
 

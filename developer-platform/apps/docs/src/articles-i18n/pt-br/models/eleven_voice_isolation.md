@@ -1,6 +1,6 @@
 ---
 title: ElevenLabs Voice Isolation
-summary: Remove o ruído de fundo da fala.
+summary: Remova o ruído de fundo do áudio.
 type: model
 makes: audio
 added: 2025-10-16
@@ -18,10 +18,6 @@ Criado por: ElevenLabs
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Limpa uma gravação](/guides/audio).
 
 ## Limites de entrada {#input-limits}
 

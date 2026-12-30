@@ -6,7 +6,7 @@ updated: 2026-12-30
 related:
   - /guides/setup: パソコンにキーを設定する
   - /guides/go-live: 公開前にキーを確認する
-  - /errors/troubleshooting#401-unauthorized: 使えないキーを直す
+  - /errors/troubleshooting#youre-receiving-a-401-unauthorized-response: 使えないキーを直す
 ---
 
 ## キーを作成する {#create-a-key}

@@ -1,6 +1,6 @@
 ---
 title: Gemini Omni Flash
-summary: 3~10초 길이의 720p 동영상을 만들고 편집합니다.
+summary: 텍스트, 이미지, 원본 동영상으로 동영상을 생성하고 편집합니다.
 type: model
 makes: video
 added: 2026-07-01
@@ -19,14 +19,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [텍스트에서 동영상 만들기](/guides/video).
-- [이미지로 동영상 만들기](/guides/video). 이미지를 첫 프레임으로 씁니다.
-- 동영상으로 동영상 만들기: 동영상을 바꾸거나 따라 합니다.
-
-입력 동영상은 최대 10초입니다. 가로 또는 세로 방향은 그대로 유지됩니다.
 
 ## 입력 한도 {#input-limits}
 

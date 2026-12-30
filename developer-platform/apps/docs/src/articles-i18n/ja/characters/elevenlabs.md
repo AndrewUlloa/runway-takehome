@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ElevenLabs Agents
 summary: ElevenLabsのエージェントをそのまま使えます。Runwayが、その言葉を話す顔を加えます。
 type: guide

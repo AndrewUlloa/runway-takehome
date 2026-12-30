@@ -1,6 +1,6 @@
 ---
 title: Ideogram 4.5
-summary: Images with clear lettering, and careful edits.
+summary: Image generation with legible typography and layout, guided by up to 5 references, with precise and masked editing.
 type: model
 makes: image
 added: 2026-10-12
@@ -18,13 +18,6 @@ Made by: Ideogram
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
-- Change one part of an image with a mask, or a small detail with `preciseEdit`.
-
-Quality is `medium` when you send references and `high` when you don't. `very_low` needs references.
 
 ## Input limits
 

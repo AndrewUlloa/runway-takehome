@@ -1,6 +1,6 @@
 ---
 title: Eleven v4 Turbo
-summary: 表情豊かな声が、より早く流れ始めます。
+summary: [laughs]や[whispers]などの音声タグが使える、低遅延で表現豊かな音声。台本は2,500文字までです。
 type: model
 makes: audio
 added: 2026-11-10
@@ -18,13 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- 台本を[読み上げる](/guides/audio)。
-- 台本に入れる`[laughs]`や`[whispers]`などのタグ。
-
-台本は2,500文字までです。
 
 ## 入力の上限 {#input-limits}
 

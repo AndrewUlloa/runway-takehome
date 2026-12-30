@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Vozes personalizadas
 summary: Descreva uma voz ou copie uma de uma gravação e use-a para fala ou em um personagem.
 type: guide

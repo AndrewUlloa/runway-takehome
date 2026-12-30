@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: LiveKit Agents
 summary: Gardez votre agent LiveKit. Runway ajoute un visage qui prononce ses mots.
 type: guide

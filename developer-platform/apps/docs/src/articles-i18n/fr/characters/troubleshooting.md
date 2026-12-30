@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Résoudre les problèmes de Characters
 summary: Découvrez pourquoi un appel ne démarre pas, ou pourquoi il n’y a ni son ni image.
 type: guide

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Versões da API
 summary: Toda requisição indica uma versão pela data. A sua continua a mesma até você mudá-la.
 type: reference

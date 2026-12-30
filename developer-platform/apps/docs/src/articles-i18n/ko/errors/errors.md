@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: HTTP 오류
 summary: 429, 502, 503, 504는 잠시 기다린 뒤 다시 시도하세요. 나머지는 요청을 고쳐야 합니다.
 type: reference

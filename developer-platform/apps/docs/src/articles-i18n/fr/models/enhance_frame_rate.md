@@ -1,6 +1,6 @@
 ---
 title: Enhance Frame Rate
-summary: Change le nombre d’images par seconde d’une vidéo.
+summary: Convertissez une vidéo vers une nouvelle fréquence d’images.
 type: model
 makes: upscale
 added: 2026-09-17
@@ -18,12 +18,6 @@ Créé par: Runway
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [Convertit une vidéo](/guides/upscale-hdr).
-
-La vidéo peut durer 5 minutes.
 
 ## Limites d’entrée {#input-limits}
 

@@ -1,6 +1,6 @@
 ---
 title: Nano Banana 3
-summary: Makes and edits images from 1K to 8K.
+summary: Image generation and editing with adjustable thinking and up to 14 references, from 1K up to 8K.
 type: model
 makes: image
 added: 2026-12-08
@@ -19,14 +19,19 @@ Made by: Google
 
 ::playground
 
-## What it does
+## Nano Banana 3 mask edits, backgrounds and SVG designs
 
-- [Images](/guides/image) from a prompt, with or without references.
-- [Edit one part of an image](/guides/image) with a mask.
-- A clear background, with `background` set to `transparent`.
-- A design you can open in a vector editor, with `outputFormat` set to `svg`.
+Nano Banana 3 (`nano_banana_3`) returns PNG images. On `POST /v1/text_to_image` it also takes:
 
-For a mask, send one reference image and a mask of the same size, and leave out `ratio`. White areas change and black areas stay.
+- **`maskUri`** to edit part of one image. Send exactly one reference image and a mask the same size as it: white areas (or painted areas, on a transparent mask) are edited and black areas are kept. The mask must contain both. Leave out `ratio`: a mask edit keeps the shape of the image and renders at 1K.
+- **`background`**: `transparent` returns a PNG with an alpha channel and `opaque` a solid background. Leave it out to let the model decide.
+- **`outputFormat: "svg"`** for an editable design. Text and shapes come back as SVG elements and illustrated parts are embedded images, so the design can be changed in a vector editor. It makes one design per request at a 1K or 2K `ratio`, picks its own background, and can't be combined with `maskUri`.
+
+::sample nano-banana-mask
+
+::sample nano-banana-svg
+
+See [pricing](/guides/pricing#image-generation-pricing).
 
 ## Input limits
 
@@ -69,11 +74,3 @@ For a mask, send one reference image and a mask of the same size, and leave out 
 ## Try it in code
 
 ::sample text-to-image--nano_banana_3
-
-## Edit with a mask
-
-::sample nano-banana-mask
-
-## Make an SVG design
-
-::sample nano-banana-svg

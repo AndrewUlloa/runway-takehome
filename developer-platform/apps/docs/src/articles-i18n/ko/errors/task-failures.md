@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 실패한 작업 해결하기
 summary: 작업의 failureCode를 확인하세요. 요청을 바꿔야 하는지, 다시 보내야 하는지 알 수 있습니다.
 type: guide

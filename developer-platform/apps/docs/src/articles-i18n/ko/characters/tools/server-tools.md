@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 서버 도구
 summary: 캐릭터가 내 서버에서 정보를 찾아 그 답을 말하게 하세요.
 type: guide

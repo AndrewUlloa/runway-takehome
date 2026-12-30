@@ -1,6 +1,6 @@
 ---
 title: ElevenLabs Voice Dubbing
-summary: 말을 29개 언어 중 하나로 더빙합니다.
+summary: 오디오를 다른 언어로 번역합니다.
 type: model
 makes: audio
 added: 2025-10-16
@@ -18,11 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- [녹음 더빙하기](/guides/audio).
-- `disableVoiceCloning`를 `true`로 설정하지 않는 한 말하는 사람 각자의 목소리를 유지합니다.
 
 ## 입력 한도 {#input-limits}
 

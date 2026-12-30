@@ -1,6 +1,6 @@
 ---
 title: MiniMax H3 Image
-summary: 참조 이미지를 최대 16장 써서 최대 4K 이미지를 만듭니다.
+summary: 최대 16개의 참조를 사용하는 1K, 2K, 4K 이미지 생성 및 편집입니다. 더 빠른 Highspeed 모드가 있습니다.
 type: model
 makes: image
 added: 2026-11-20
@@ -18,14 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
-
-가격은 참조 이미지 수에 따라 올라갑니다. 프롬프트에서는 image 1, image 2처럼 부르세요.
-
-참조 이미지는 각 변이 128픽셀 이상이어야 합니다. `highspeed`를 `true`로 설정하면 결과가 더 빨리 나옵니다.
 
 ## 입력 한도 {#input-limits}
 

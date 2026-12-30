@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 라우터로 생성하기
 summary: 라우터의 ID와 원하는 것을 보내세요. 실행된 모델과 비용이 응답에 나옵니다.
 type: guide

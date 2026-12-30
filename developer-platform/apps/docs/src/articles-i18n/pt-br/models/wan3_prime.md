@@ -1,6 +1,6 @@
 ---
 title: WAN 3.0 Prime
-summary: Um WAN 3.0 mais rápido.
+summary: Geração rápida de vídeo com áudio nativo, duração de 2 a 30 s e referências de imagem, vídeo e áudio em 480p, 720p e 1080p.
 type: model
 makes: video
 added: 2026-08-28
@@ -19,13 +19,6 @@ Criado por: Alibaba
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro ou último quadro.
-
-Os clipes de referência somam menos de 15 segundos. Você não pode combinar um primeiro ou último quadro com referências.
 
 ## Limites de entrada {#input-limits}
 

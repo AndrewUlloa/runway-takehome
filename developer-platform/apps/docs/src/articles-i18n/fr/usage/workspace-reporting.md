@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Rapports de l’espace de travail
 summary: Exportez l’utilisation, les membres et les journaux d’audit de l’application Runway pour chaque espace de travail que vous gérez.
 type: guide

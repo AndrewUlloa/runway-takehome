@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Tags de requisição
 summary: Marque requisições com um cabeçalho e depois divida seus créditos por equipe, ambiente ou campanha.
 type: guide

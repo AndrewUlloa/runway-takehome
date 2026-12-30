@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Publier un workflow
 summary: Associez votre espace de travail Runway à votre projet, puis publiez un workflow pour que votre code puisse l’appeler.
 type: guide

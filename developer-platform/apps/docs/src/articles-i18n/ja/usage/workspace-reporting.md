@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ワークスペースのレポート
 summary: 管理しているすべてのワークスペースについて、Runwayアプリの使用状況、メンバー、監査ログを書き出します。
 type: guide

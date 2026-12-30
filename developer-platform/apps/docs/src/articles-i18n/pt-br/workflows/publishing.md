@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Publique um workflow
 summary: Vincule seu workspace da Runway ao projeto e publique um workflow para que seu código possa chamá-lo.
 type: guide

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: AWS Marketplace
 summary: Pague a API na sua fatura da AWS. Suas chaves e seu código continuam iguais.
 type: guide

@@ -1,6 +1,6 @@
 ---
 title: PixVerse V7
-summary: Des vidéos jusqu’à 60 secondes, avec du son si vous le souhaitez.
+summary: Vidéo de 60 secondes maximum en 480p, 720p, 1080p et 2k, avec audio natif activable, animation à partir d’une première image et jusqu’à 30 images, 5 vidéos et 5 audios de référence.
 type: model
 makes: video
 added: 2026-12-15
@@ -20,17 +20,29 @@ Créé par: PixVerse
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
+- [Vidéo vers vidéo](/api/video-to-video)
 
-- [Texte vers vidéo](/guides/video), à partir d’un prompt.
-- [Image vers vidéo](/guides/video), avec votre image comme première image.
-- Vidéo vers vidéo, pour modifier une vidéo ou la suivre.
+## Références et points de terminaison de PixVerse V7 {#pixverse-v7-references-and-endpoints}
 
-Dans le prompt, nommez les références `@Image1`, `@Video1` et `@Audio1`, ou par leur `tag`. Le prompt peut faire 2 048 octets.
+PixVerse V7 (`pixverse_v7`) génère de 3 à 60 secondes de vidéo (5 par défaut) avec une `resolution` de `480p`, `720p` (par défaut), `1080p` ou `2k`, en [texte vers vidéo](/api/text-to-video), [image vers vidéo](/api/image-to-video) et [vidéo vers vidéo](/api/video-to-video). L’audio natif est activé par défaut (`audio: true`) et peut être désactivé (`audio: false`) sans changer le prix. `seed`, facultatif, accepte un entier de `0` à `2147483647`.
 
-À partir d’une image, la vidéo garde le format de l’image : n’envoyez pas `ratio`. L’audio de référence doit accompagner au moins une image ou une vidéo.
+| Point de terminaison | Mode | `promptText` | `ratio` | Références |
+| - | - | - | - | - |
+| `POST /v1/text_to_video` | Texte vers vidéo ou références vers vidéo | Obligatoire (2 048 octets UTF-8 maximum) | `16:9` (par défaut), `4:3`, `3:2`, `21:9`, `1:1`, `9:16`, `3:4`, `2:3` ; `auto` (par défaut) avec des références visuelles | Jusqu’à 30 images, 5 vidéos et 5 clips audio |
+| `POST /v1/image_to_video` | Première image vers vidéo (URI `promptImage` ou `[{ uri, position: "first" }]`) | Facultatif (2 048 octets UTF-8 maximum) | Non accepté (suit le format de l’image d’entrée) | Non pris en charge |
+| `POST /v1/video_to_video` | Vidéo vers vidéo ou références vers vidéo (`promptVideo` occupe l’un des 5 emplacements vidéo) | Obligatoire (2 048 octets UTF-8 maximum) | `auto` (par défaut) ou l’un des 8 formats ci-dessus | `promptVideo`, plus 4 `referenceVideos`, 30 images et 5 clips audio maximum |
 
-Chaque clip de référence dure de 3 à 30 secondes, et 30 au total pour chaque type.
+En texte vers vidéo sans image ni vidéo de référence, `ratio: "auto"` est refusé. L’image vers vidéo ne peut pas être associée à `references`, `referenceVideos` ou `referenceAudio`.
+
+### Limites des références et citation dans le prompt {#reference-limits-and-prompt-addressing}
+
+- **`references`** (images) : jusqu’à 30 objets `{ uri, tag? }` avec des tags uniques et facultatifs. Citez-les dans `promptText` avec `@Image1`, `@Image2` ou `@<tag>`. Les images de plus de 2048 px d’un côté sont redimensionnées automatiquement pour tenir dans 2048×2048.
+- **`referenceVideos`** (MP4 ou MOV) : 5 clips maximum en texte vers vidéo, ou 4 en vidéo vers vidéo car `promptVideo` occupe un emplacement. Chaque clip dure de 3 à 30 secondes (32 Mo maximum par URL HTTPS, ou 47 Mo par [import éphémère](/assets/uploads)) ; la durée totale des vidéos ne peut pas dépasser 30 secondes. Citez-les avec `@Video1`, `@Video2`, etc.
+- **`referenceAudio`** (MP3, M4A ou WAV) : 5 clips maximum, de 3 à 30 secondes et de 15 Mo maximum chacun ; la durée totale de l’audio ne peut pas dépasser 30 secondes. Il faut au moins une image ou une vidéo de référence. Citez-les avec `@Audio1`, `@Audio2`, etc.
+
+::sample reference-everything
+
+Consultez les [tarifs](/guides/pricing#video-generation-pricing) par résolution et la facturation des vidéos de référence.
 
 ## Limites d’entrée {#input-limits}
 

@@ -1,6 +1,6 @@
 ---
-title: Camera and screen
-summary: Let a character see the person's camera or screen, and talk about what's there.
+title: Screen Sharing and Camera Feed
+summary: Share your webcam or screen with a Runway Character so it can see and respond to what is on camera in real time.
 type: guide
 updated: 2026-12-30
 related:
@@ -8,34 +8,62 @@ related:
   - /characters/troubleshooting: When the browser doesn't ask
 ---
 
-## What you can use it for
+Runway Characters can take a live **webcam** or **screen share** from your app. The Character sees that feed over the Session, understands what is visible, and responds in real time through Runway Dev — useful for demos, tutoring, games, and design feedback.
 
-A character can help with an app, comment on a design, go through slides with someone, or play a game with cards on a table.
+The overview below shows how Runway Characters work in real time, including seeing the user’s webcam and shared screen.
 
-> [!NOTE] Check the voice first
-> This works with ready-made voices. A character with a [custom voice](/characters/custom-voice) can't see a camera or a screen.
+::video xr0dtsaqxik Runway Characters — webcam and screen sharing demo
 
-## Choose what the call shows
+If you build with the React SDK (`@runwayml/avatars-react`), webcam and screen sharing are built into `AvatarCall`, `ControlBar`, and related components. For the full list of props, hooks (such as `useLocalMedia`), and edge cases, see [**Webcam & screen sharing** in the React SDK README](https://github.com/runwayml/avatars-sdk-react#webcam--screen-sharing).
 
-The camera is on when a call starts, once the person allows it. Set `video` to `false` to leave it off. Add `showScreenShare` to give people a button to share their screen.
+## Webcam and screen sharing
 
-::sample choose-what-the-call-shows--components-calls-tsx
+Sharing video opens up visual workflows: identify objects on a desk, run trivia with physical cards ([example](https://x.com/technofantasyy/status/2031124673552097412)), get guidance while you play ([example](https://x.com/iamneubert/status/2031160102452081046)), walk through slides, or ask for reactions to a layout in your design tool.
 
-| | |
-| --- | --- |
-| `AvatarVideo` | The character |
-| `UserVideo` | The person's own camera |
-| `ScreenShareVideo` | The screen they share |
-| `ControlBar` | The buttons, with a quick way to stop sharing |
+> [!NOTE] Compatibility
+> Webcam and screen sharing work for **preset** Characters and **custom** Characters that use a **preset voice**. Custom Characters with a **custom voice** do not support webcam or screen sharing.
 
-## Ask for the screen before the call
+## Webcam
 
-Browsers ask before they share a screen. To do that first, get the screen yourself and pass it in as `initialScreenStream`.
+The webcam is on by default when you use the default UI. The `video` prop controls whether the camera starts when the Session connects; `<UserVideo>` renders the local preview.
+
+```tsx Webcam enabled (default layout)
+<AvatarCall avatarId="music-superstar" connectUrl="/api/avatar/connect">
+  <AvatarVideo />
+  <UserVideo />
+  <ControlBar />
+</AvatarCall>
+```
+
+To join without sending camera video, set `video={false}`:
+
+```tsx Disable webcam on connect
+<AvatarCall avatarId="music-superstar" connectUrl="/api/avatar/connect" video={false} />
+```
+
+## Screen sharing
+
+Pass `showScreenShare` to `ControlBar` so users can start sharing from the built-in controls, and add `<ScreenShareVideo>` to show the shared content in your layout.
+
+```tsx Screen share control and preview
+<AvatarCall avatarId="music-superstar" connectUrl="/api/avatar/connect">
+  <AvatarVideo />
+  <ScreenShareVideo />
+  <ControlBar showScreenShare />
+</AvatarCall>
+```
+
+While sharing, the default `ControlBar` shows a banner with a quick **Stop** action.
+
+### Start sharing before the Session connects
+
+If you want the browser’s screen-share permission prompt **before** the call connects, capture a `MediaStream` first and pass it as `initialScreenStream`:
 
 ::sample choose-what-the-call-shows--components-screensharecall-tsx
 
-If the person says no, the browser throws an error. Catch it, and offer the call without the screen.
+For programmatic toggles (camera, mic, screen share) inside a Session, use the `useLocalMedia` hook — documented in the [same README section](https://github.com/runwayml/avatars-sdk-react#webcam--screen-sharing).
 
-## Add your own buttons
+## Next steps
 
-`useLocalMedia` turns the microphone, camera and screen on and off from your own buttons. [Build an integration](/characters/integration#design-it-yourself) has an example.
+- [Building your integration](/characters/integration): Session creation, server routes, and wiring AvatarCall in a real app.
+- [React SDK on GitHub](https://github.com/runwayml/avatars-sdk-react): Examples, hooks reference, and changelog for @runwayml/avatars-react.

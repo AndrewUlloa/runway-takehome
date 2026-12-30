@@ -1,6 +1,6 @@
 ---
 title: Seedream 5 Pro Layers
-summary: Splits an image into a background and up to 16 layers.
+summary: Split a source image into a base image and editable transparent layers.
 type: model
 makes: image
 added: 2026-11-10
@@ -19,11 +19,15 @@ Made by: ByteDance
 
 ::playground
 
-## What it does
+## Seedream 5 Pro Layers
 
-- Splits one image into [layers](/guides/image).
+Seedream 5 Pro Layers (`seedream5_pro_layers`) separates one source image into a base image and editable transparent layers. Send one image to `POST /v1/text_to_image`; `promptText` is optional and can describe how to split the image. The default prompt asks the model to split the image automatically.
 
-The background counts as a layer. Runway holds credits for 17 layers and gives back what you don't use.
+`resolution` accepts `auto` (the default), `1k`, `1.5k`, or `2k`. `optimizePromptMode` accepts `standard` (the default) or `fast`. `outputFormat` sets the base image format to `png` (the default) or `jpeg`; separated layers are always PNG with transparency. The request returns one decomposition, regardless of resolution.
+
+::sample seedream-pro-layers
+
+When the task succeeds, `output` contains the image URLs and `layers` describes the separated layers. Each layer's `uri` matches the output URL at the same index. Layer details may include a `name`, `zIndex` (stacking order), and `boundingBox` in absolute and normalized coordinates. See [image input requirements](/assets/inputs#seedream-layers-inputs) and [pricing](/guides/pricing#seedream-5-pro-layers).
 
 ## Input limits
 
