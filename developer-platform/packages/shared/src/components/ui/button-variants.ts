@@ -29,6 +29,8 @@ export const buttonVariants = cva(
       size: {
         md: "min-h-8 rounded-md px-3",
         lg: "min-h-10 rounded-xl px-4",
+        /** For actions on a page. Larger on tablets and phones. */
+        page: "min-h-8 rounded-md px-3 max-lg:min-h-10 max-lg:rounded-xl max-lg:px-4",
         icon: "size-8 rounded-md p-0",
         round: "size-8 flex-none rounded-full p-0",
         pill: "min-h-8 rounded-full ps-2.5 pe-3",

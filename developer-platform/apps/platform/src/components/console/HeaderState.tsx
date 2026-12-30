@@ -7,10 +7,6 @@ import { useDemo } from "@repo/shared/sim/use-demo";
 import { ButtonLink } from "@repo/shared/ui/button";
 import { Plus } from "lucide-react";
 
-export function ProjectName() {
-  return <span className="project">{useDemo()?.account?.project}</span>;
-}
-
 /** The playground works without an account until the first run. */
 export const PlaygroundAccount = localized(function PlaygroundAccount() {
   const { t, to } = useText();

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { QUICKSTART } from "../presets";
 import { FIRST_PROJECT, projectsOf } from "../projects";
-import { balance, emptyState, settle } from "../store";
+import { balance, type DemoState, emptyState, settle } from "../store";
 import { startRun } from "../task";
 import { arrivedCredits, requestsOf } from "./ledger";
 import { loadSample, refreshSample } from "./load-sample";
@@ -126,9 +126,9 @@ describe("the sample account", () => {
   });
 
   it("fails new requests when credits run out, until more are added", () => {
-    const empty = { ...state, sample: { at: NOW, balance: 0 } };
+    const empty: DemoState = { ...state, sample: { at: NOW, balance: 0 } };
     const later = NOW + 10 * 60_000;
-    const arrivals = (from: typeof empty, now: number) =>
+    const arrivals = (from: DemoState, now: number) =>
       requestsOf(from, FIRST_PROJECT, now).filter(({ sentAt }) => sentAt > NOW);
     expect(
       arrivals(empty, later).every(({ code }) => code?.startsWith("402")),

@@ -7,7 +7,10 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { PlatformShell } from "../PlatformShell";
 import { AccountMenu } from "./AccountMenu";
-import { Credits, ProjectName } from "./HeaderState";
+import { CreditsNotice } from "./CreditsNotice";
+import { Credits } from "./HeaderState";
+import { HeaderEnvironment } from "./projects/HeaderEnvironment";
+import { ProjectSwitcher } from "./projects/ProjectSwitcher";
 import { Sidebar } from "./Sidebar";
 
 export function ConsoleShell({
@@ -18,7 +21,7 @@ export function ConsoleShell({
   children: ReactNode;
 }) {
   const t = translator(lang);
-  const words = wordsFor(lang, "shared");
+  const words = wordsFor(lang, "shared", "console");
   const button = {
     className: cn(buttonVariants(), "max-lg:hidden text-text-secondary!"),
     "data-slot": "button",
@@ -28,7 +31,8 @@ export function ConsoleShell({
       console
       header={
         <>
-          <ProjectName />
+          <ProjectSwitcher words={words} />
+          <HeaderEnvironment words={words} />
           <div className="console-actions">
             <a {...button} href={localPath(ROUTES.quickstart, lang)}>
               {t("Docs")}
@@ -55,6 +59,7 @@ export function ConsoleShell({
         <noscript>
           {t("This demo needs JavaScript, because it runs in your browser.")}
         </noscript>
+        <CreditsNotice words={words} />
         {children}
       </div>
     </PlatformShell>

@@ -25,10 +25,18 @@ interface Props {
   onSelect: (date: Date) => void;
   disabled?: ComponentProps<typeof DayPicker>["disabled"];
   startMonth?: Date;
+  /** Shades every day between two dates. */
+  range?: { from: Date; to: Date };
 }
 
 /** One month, for picking one day. It follows the date when that is typed. */
-export function Calendar({ selected, onSelect, disabled, startMonth }: Props) {
+export function Calendar({
+  selected,
+  onSelect,
+  disabled,
+  startMonth,
+  range,
+}: Props) {
   const { lang, t } = useText();
   const write = (options: Intl.DateTimeFormatOptions) => (date: Date) =>
     date.toLocaleDateString(LOCALES[lang].number, options);
@@ -85,6 +93,19 @@ export function Calendar({ selected, onSelect, disabled, startMonth }: Props) {
         labelWeekday: write({ weekday: "long" }),
       }}
       mode="single"
+      modifiers={
+        range && {
+          rangeStart: range.from,
+          rangeMiddle: { after: range.from, before: range.to },
+          rangeEnd: range.to,
+        }
+      }
+      modifiersClassNames={{
+        rangeStart: dayVariants({ state: "selected" }),
+        rangeMiddle:
+          "bg-bg-selected [&>button]:rounded-none [&>button]:bg-transparent!",
+        rangeEnd: dayVariants({ state: "selected" }),
+      }}
       month={month}
       onMonthChange={setMonth}
       onSelect={(date) => date && onSelect(date)}

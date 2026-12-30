@@ -1,0 +1,184 @@
+"use client";
+
+import { ROUTES } from "@repo/shared/content/links";
+import { localized, useText } from "@repo/shared/content/text";
+import {
+  currentProject,
+  keysOf,
+  MAX_PROJECT_NAME_LENGTH,
+  projectNameError,
+  projectsOf,
+} from "@repo/shared/sim/projects";
+import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
+import { Alert } from "@repo/shared/ui/alert";
+import { Button } from "@repo/shared/ui/button";
+import { Combobox } from "@repo/shared/ui/combobox";
+import { Dialog } from "@repo/shared/ui/dialog";
+import { Input } from "@repo/shared/ui/field";
+import { ChevronsUpDown, Plus } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { useOnline } from "../../playground/hooks";
+import { setQuery } from "../use-query";
+
+const REQUEST_MS = 900;
+const TRIGGER = "project-switcher";
+
+/** The project in the header, and every page below it. */
+export const ProjectSwitcher = localized(function ProjectSwitcher() {
+  const { t, to, count } = useText();
+  const state = useDemo();
+  const router = useRouter();
+  const online = useOnline();
+  const [open, setOpen] = useState(false);
+  const [name, setName] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  if (!state?.account) return null;
+
+  const projects = projectsOf(state);
+  const current = currentProject(state);
+  const error = projectNameError(name, projects, t) ?? "";
+
+  const close = () => {
+    if (!busy) setOpen(false);
+  };
+
+  const create = () => {
+    setSubmitted(true);
+    setFailed(false);
+    if (error) {
+      document.getElementById("project-name")?.focus();
+      return;
+    }
+    setBusy(true);
+    setTimeout(() => {
+      setBusy(false);
+      if (!navigator.onLine) {
+        setFailed(true);
+        return;
+      }
+      const project = { id: crypto.randomUUID(), name: name.trim() };
+      updateDemo((before) => ({
+        ...before,
+        projects: [...before.projects, project],
+        projectId: project.id,
+      }));
+      setOpen(false);
+      router.push(`${to(ROUTES.home)}?new`);
+    }, REQUEST_MS);
+  };
+
+  return (
+    <>
+      <Combobox
+        action={{
+          label: t("New project"),
+          icon: <Plus aria-hidden size={16} strokeWidth={1.5} />,
+          onClick: () => {
+            setName("");
+            setSubmitted(false);
+            setFailed(false);
+            setOpen(true);
+          },
+        }}
+        empty={(query) =>
+          t("No projects match “{query}”. Check the spelling, or create it.", {
+            query,
+          })
+        }
+        heading={t("Projects")}
+        onChange={(projectId) => {
+          updateDemo((before) => ({ ...before, projectId }));
+          // Keys, tags and requests belong to the project that was left.
+          setQuery({ key: null, tag: null, request: null });
+        }}
+        options={projects.map(({ id, name: label }) => ({
+          value: id,
+          label,
+          detail: count(
+            keysOf(state, id).length,
+            "{count} key",
+            "{count} keys",
+          ),
+        }))}
+        placeholder={t("Search projects")}
+        trigger={{
+          id: TRIGGER,
+          "aria-label": t("Project, {name}", { name: current.name }),
+          className: "project",
+          children: (
+            <>
+              <span className="truncate">{current.name}</span>
+              <ChevronsUpDown aria-hidden size={16} strokeWidth={1.5} />
+            </>
+          ),
+        }}
+        value={current.id}
+      />
+      <Dialog
+        actions={
+          <>
+            <Button
+              blocked={busy}
+              onClick={close}
+              size="lg"
+              variant="secondary"
+            >
+              {t("Cancel")}
+            </Button>
+            <Button
+              blocked={busy || !online}
+              busy={busy}
+              form="project-form"
+              size="lg"
+              type="submit"
+              variant="primary"
+            >
+              {busy
+                ? t("Creating…")
+                : failed
+                  ? t("Try again")
+                  : t("Create project")}
+            </Button>
+          </>
+        }
+        description={`${t("Each project has its own keys, usage and settings.")} ${t("Credits are shared.")}`}
+        keepOpenOutside={busy}
+        onClose={close}
+        open={open}
+        returnTo={() => document.getElementById(TRIGGER)}
+        title={t("New project")}
+      >
+        <form
+          className="form"
+          id="project-form"
+          noValidate
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (!busy && online) create();
+          }}
+        >
+          {failed && (
+            <Alert live title={t("The project wasn't created")} tone="danger">
+              {t("The connection dropped.")}{" "}
+              {t("The name is still here, so you can try again.")}
+            </Alert>
+          )}
+          <Input
+            data-autofocus
+            error={submitted ? error : ""}
+            hint={t("You can rename it later.")}
+            id="project-name"
+            label={t("Project name")}
+            maxLength={MAX_PROJECT_NAME_LENGTH}
+            onChange={(event) => setName(event.target.value)}
+            readOnly={busy}
+            value={name}
+          />
+        </form>
+      </Dialog>
+    </>
+  );
+});

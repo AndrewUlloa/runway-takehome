@@ -72,11 +72,40 @@ export function parseDate(text: string, lang: Lang) {
   return parsed.getMonth() === parts.month - 1 ? parsed : undefined;
 }
 
-export const percent = (part: number, lang: Lang = "en") =>
+/** Set `signed` for a change, such as +14%. */
+export const percent = (
+  part: number,
+  lang: Lang = "en",
+  digits = 0,
+  signed = false,
+) =>
   part.toLocaleString(LOCALES[lang].number, {
     style: "percent",
-    maximumFractionDigits: 0,
+    maximumFractionDigits: digits,
+    signDisplay: signed ? "exceptZero" : "auto",
   });
+
+/** A time of day, such as 2:09 PM. */
+export const clock = (time: number, lang: Lang = "en", withSeconds = false) =>
+  new Date(time).toLocaleTimeString(LOCALES[lang].number, {
+    hour: "numeric",
+    minute: "2-digit",
+    second: withSeconds ? "2-digit" : undefined,
+  });
+
+/** Such as Dec 14, or Mon, Dec 14 with the weekday. */
+export const shortDay = (time: number, lang: Lang = "en", weekday = false) =>
+  new Date(time).toLocaleDateString(LOCALES[lang].number, {
+    weekday: weekday ? "short" : undefined,
+    month: "short",
+    day: "numeric",
+  });
+
+/** Such as Eastern Time. */
+export const timeZone = (lang: Lang = "en") =>
+  new Intl.DateTimeFormat(LOCALES[lang].number, { timeZoneName: "longGeneric" })
+    .formatToParts(new Date())
+    .find(({ type }) => type === "timeZoneName")?.value ?? "";
 
 export const seconds = (ms: number, lang: Lang = "en") => {
   const amount = Math.round(ms / 1000);
@@ -87,6 +116,23 @@ export const seconds = (ms: number, lang: Lang = "en") => {
     unit: "second",
     unitDisplay: "short",
   });
+};
+
+/** Such as 41 s, or 1 min 12 s from a minute up. */
+export const duration = (ms: number, lang: Lang = "en") => {
+  const amount = Math.round(ms / 1000);
+  if (amount < 60) return seconds(ms, lang);
+  const minutes = Math.floor(amount / 60);
+  const left = amount % 60;
+  if (lang === "ja") return left ? `${minutes}分${left}秒` : `${minutes}分`;
+  if (lang === "ko") return left ? `${minutes}분 ${left}초` : `${minutes}분`;
+  return left ? `${minutes} min ${left} s` : `${minutes} min`;
+};
+
+/** A running clock, such as 0:14. */
+export const stopwatch = (ms: number) => {
+  const amount = Math.floor(ms / 1000);
+  return `${Math.floor(amount / 60)}:${String(amount % 60).padStart(2, "0")}`;
 };
 
 /** The site's Japanese has no space after a number, but the browser adds one. */

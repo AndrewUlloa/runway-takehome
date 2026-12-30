@@ -7,6 +7,9 @@ export const ROUTES = {
   credits: "/console/billing",
   keys: "/console/keys",
   playground: "/playground",
+  home: "/console",
+  usage: "/console/usage",
+  requests: "/console/requests",
 } as const;
 
 interface Item {
