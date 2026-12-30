@@ -1667,6 +1667,96 @@
       "ko": "요청 결과는 [요청]에서 확인하세요.",
       "fr": "Voyez le résultat de vos requêtes dans [Requêtes].",
       "pt-br": "Veja o que suas requisições fizeram em [Requisições]."
+    },
+    "See your keys in [API keys].": {
+      "ja": "キーは[APIキー]で確認できます。",
+      "ko": "키는 [API 키]에서 확인하세요.",
+      "fr": "Retrouvez vos clés dans [Clés API].",
+      "pt-br": "Veja suas chaves em [Chaves de API]."
+    },
+    "Show that you own your company's domain, with a TXT record.": {
+      "ja": "TXTレコードで、会社のドメインの所有者であることを確認します。",
+      "ko": "TXT 레코드로 회사 도메인을 소유하고 있음을 확인합니다.",
+      "fr": "Prouvez que le domaine de votre entreprise vous appartient, avec un enregistrement TXT.",
+      "pt-br": "Comprove que o domínio da sua empresa é seu, com um registro TXT."
+    },
+    "Connect a login provider, such as Okta or Microsoft Entra ID.": {
+      "ja": "OktaやMicrosoft Entra IDなどのログインプロバイダーを接続します。",
+      "ko": "Okta나 Microsoft Entra ID 같은 로그인 제공업체를 연결합니다.",
+      "fr": "Connectez un fournisseur d’identité, comme Okta ou Microsoft Entra ID.",
+      "pt-br": "Conecte um provedor de login, como Okta ou Microsoft Entra ID."
+    },
+    "Test it with your own account.": {
+      "ja": "自分のアカウントでテストします。",
+      "ko": "내 계정으로 테스트합니다.",
+      "fr": "Testez-le avec votre propre compte.",
+      "pt-br": "Teste com sua própria conta."
+    },
+    "Before that, you decide about people outside your domain and save recovery codes.": {
+      "ja": "その前に、ドメイン外の人の扱いを決め、リカバリーコードを保存します。",
+      "ko": "그 전에 도메인 밖의 사용자를 어떻게 할지 정하고 복구 코드를 저장합니다.",
+      "fr": "Avant cela, vous décidez du sort des personnes hors de votre domaine et enregistrez les codes de récupération.",
+      "pt-br": "Antes disso, você decide sobre quem está fora do seu domínio e salva os códigos de recuperação."
+    },
+    "Every project follows the same rules.": {
+      "ja": "すべてのプロジェクトに同じルールが適用されます。",
+      "ko": "모든 프로젝트에 같은 규칙이 적용됩니다.",
+      "fr": "Tous les projets suivent les mêmes règles.",
+      "pt-br": "Todos os projetos seguem as mesmas regras."
+    },
+    "Try single sign-on and key rules in a sample organization.": {
+      "ja": "サンプルの組織で、シングルサインオンとキーのルールを試せます。",
+      "ko": "예시 조직에서 싱글 사인온과 키 규칙을 사용해 보세요.",
+      "fr": "Essayez l’authentification unique et les règles de clés dans une organisation d’exemple.",
+      "pt-br": "Teste o login único e as regras de chaves em uma organização de exemplo."
+    },
+    "Passwords still work until you require single sign-on.": {
+      "ja": "シングルサインオンを必須にするまでは、パスワードも使えます。",
+      "ko": "싱글 사인온을 필수로 설정할 때까지는 비밀번호도 사용할 수 있습니다.",
+      "fr": "Les mots de passe fonctionnent tant que l’authentification unique n’est pas obligatoire.",
+      "pt-br": "As senhas funcionam até você exigir o login único."
+    },
+    "You see which keys don't follow the rule first, and it starts on a date you pick.": {
+      "ja": "先にルールに準拠していないキーを確認でき、ルールは選んだ日付に始まります。",
+      "ko": "규칙을 따르지 않는 키를 먼저 확인할 수 있으며, 규칙은 선택한 날짜에 시작됩니다.",
+      "fr": "Vous voyez d’abord les clés qui ne respectent pas la règle, et celle-ci s’applique à la date de votre choix.",
+      "pt-br": "Você vê antes quais chaves não seguem a regra, e ela começa na data que você escolher."
+    },
+    "Single sign-on, rules for API keys and an audit log, for an organization.": {
+      "ja": "組織向けのシングルサインオン、APIキーのルール、監査ログ。",
+      "ko": "조직을 위한 싱글 사인온, API 키 규칙, 감사 로그.",
+      "fr": "Authentification unique, règles pour les clés API et journal d’audit, pour une organisation.",
+      "pt-br": "Login único, regras para chaves de API e log de auditoria, para uma organização."
+    },
+    "Set the longest time a key can last, and who can create production keys.": {
+      "ja": "キーの最長有効期間と、本番キーを作成できる人を設定します。",
+      "ko": "키의 최대 유효 기간과 프로덕션 키를 만들 수 있는 사람을 설정합니다.",
+      "fr": "Définissez la durée maximale d’une clé et qui peut créer des clés de production.",
+      "pt-br": "Defina a duração máxima de uma chave e quem pode criar chaves de produção."
+    },
+    "Choose how people log in, and what keys are allowed to do.": {
+      "ja": "ログイン方法と、キーに許可することを選びます。",
+      "ko": "로그인 방법과 키에 허용되는 작업을 선택하세요.",
+      "fr": "Choisissez comment on se connecte et ce que les clés ont le droit de faire.",
+      "pt-br": "Escolha como as pessoas entram e o que as chaves podem fazer."
+    },
+    "Filter it, or download it as a CSV file.": {
+      "ja": "絞り込んだり、CSVファイルとしてダウンロードしたりできます。",
+      "ko": "필터링하거나 CSV 파일로 다운로드하세요.",
+      "fr": "Filtrez-le ou téléchargez-le au format CSV.",
+      "pt-br": "Filtre ou baixe como arquivo CSV."
+    },
+    "This page is a proposal, and everything here is simulated.": {
+      "ja": "このページは提案であり、ここにあるものはすべてシミュレーションです。",
+      "ko": "이 페이지는 제안이며, 여기의 모든 것은 시뮬레이션입니다.",
+      "fr": "Cette page est une proposition, et tout y est simulé.",
+      "pt-br": "Esta página é uma proposta, e tudo aqui é simulado."
+    },
+    "Who changed what, when and from where.": {
+      "ja": "誰が、いつ、どこから、何を変更したか。",
+      "ko": "누가, 언제, 어디에서, 무엇을 변경했는지.",
+      "fr": "Qui a modifié quoi, quand et d’où.",
+      "pt-br": "Quem mudou o quê, quando e de onde."
     }
   },
   "controls": {
@@ -2734,10 +2824,30 @@
       "fr": "Vous ne pouvez pas modifier ces réglages tant que vous êtes hors ligne.",
       "pt-br": "Você não pode alterar estas configurações até se reconectar."
     },
-    "No limit": {},
-    "{count} chosen": {},
-    "Test again": {},
-    "Edit": {},
+    "No limit": {
+      "ja": "上限なし",
+      "ko": "제한 없음",
+      "fr": "Aucune limite",
+      "pt-br": "Sem limite"
+    },
+    "{count} chosen": {
+      "ja": "{count}個を選択中",
+      "ko": "{count}개 선택됨",
+      "fr": "Sélection : {count}",
+      "pt-br": "Seleção: {count}"
+    },
+    "Test again": {
+      "ja": "もう一度テスト",
+      "ko": "다시 테스트",
+      "fr": "Tester à nouveau",
+      "pt-br": "Testar de novo"
+    },
+    "Edit": {
+      "ja": "編集",
+      "ko": "편집",
+      "fr": "Modifier",
+      "pt-br": "Editar"
+    },
     "On": {
       "ja": "オン",
       "ko": "켜짐",
@@ -2750,7 +2860,12 @@
       "fr": "Désactivé",
       "pt-br": "Desativado"
     },
-    "Replace": {},
+    "Replace": {
+      "ja": "差し替える",
+      "ko": "바꾸기",
+      "fr": "Remplacer",
+      "pt-br": "Substituir"
+    },
     "Continue": {
       "ja": "続ける",
       "ko": "계속",
@@ -4377,7 +4492,7 @@
     },
     "Before your first run, we'll ask you to agree to the [Terms of Use] and [Usage Policy]. The [Privacy Policy] explains how we use your details.": {
       "ja": "初めて実行する前に、[利用規約]と[利用ポリシー]への同意をお願いします。個人情報の扱いは[プライバシーポリシー]で説明しています。",
-      "ko": "첫 실행 전에 [이용약관]과 [사용 정책]에 동의해 달라고 요청합니다. [개인정보 처리방침]에서 정보 사용 방법을 설명합니다.",
+      "ko": "첫 실행 전에 [이용 약관]과 [사용 정책]에 동의해 달라고 요청합니다. [개인정보 처리방침]에서 정보 사용 방법을 설명합니다.",
       "fr": "Avant votre première génération, nous vous demanderons d’accepter les [Conditions d’utilisation] et la [Politique d’utilisation]. La [Politique de confidentialité] explique comment nous utilisons vos données.",
       "pt-br": "Antes da primeira execução, vamos pedir que você aceite os [Termos de Uso] e a [Política de Uso]. A [Política de Privacidade] explica como usamos seus dados."
     },
@@ -4543,10 +4658,30 @@
       "fr": "Nouveau brouillon",
       "pt-br": "Novo rascunho"
     },
-    "Use this project's API key. API calls can't use free credits.": {},
-    "Use this project's API key. API calls can't use trial credits.": {},
-    "See API keys": {},
-    "Disconnect": {}
+    "Use this project's API key. API calls can't use free credits.": {
+      "ja": "このプロジェクトのAPIキーを使ってください。API呼び出しに無料クレジットは使えません。",
+      "ko": "이 프로젝트의 API 키를 사용하세요. API 호출에는 무료 크레딧을 쓸 수 없습니다.",
+      "fr": "Utilisez la clé API de ce projet. Les appels API ne peuvent pas utiliser les crédits gratuits.",
+      "pt-br": "Use a chave de API deste projeto. Chamadas de API não podem usar créditos gratuitos."
+    },
+    "Use this project's API key. API calls can't use trial credits.": {
+      "ja": "このプロジェクトのAPIキーを使ってください。API呼び出しにお試しクレジットは使えません。",
+      "ko": "이 프로젝트의 API 키를 사용하세요. API 호출에는 체험 크레딧을 쓸 수 없습니다.",
+      "fr": "Utilisez la clé API de ce projet. Les appels API ne peuvent pas utiliser les crédits d’essai.",
+      "pt-br": "Use a chave de API deste projeto. Chamadas de API não podem usar créditos de teste."
+    },
+    "See API keys": {
+      "ja": "APIキーを見る",
+      "ko": "API 키 보기",
+      "fr": "Voir les clés API",
+      "pt-br": "Ver chaves de API"
+    },
+    "Disconnect": {
+      "ja": "接続を解除",
+      "ko": "연결 해제",
+      "fr": "Déconnecter",
+      "pt-br": "Desconectar"
+    }
   },
   "ask": {
     "Ask AI": {
@@ -7801,9 +7936,24 @@
       "fr": "En attente de démarrage",
       "pt-br": "Esperando para começar"
     },
-    "Run both": {},
-    "Run both again": {},
-    "{credits} for both ({price})": {}
+    "Run both": {
+      "ja": "両方を実行",
+      "ko": "둘 다 실행",
+      "fr": "Lancer les deux",
+      "pt-br": "Executar os dois"
+    },
+    "Run both again": {
+      "ja": "両方をもう一度実行",
+      "ko": "둘 다 다시 실행",
+      "fr": "Relancer les deux",
+      "pt-br": "Executar os dois de novo"
+    },
+    "{credits} for both ({price})": {
+      "ja": "2件の合計{credits}（{price}）",
+      "ko": "2개 합계 {credits}({price})",
+      "fr": "{credits} pour les deux ({price})",
+      "pt-br": "{credits} pelos dois ({price})"
+    }
   },
   "sharing": {
     "Link turned on.": {
@@ -8592,20 +8742,90 @@
       "fr": "Connectez-vous pour voir vos liens",
       "pt-br": "Entre para ver seus links"
     },
-    "Report your copyrighted work": {},
-    "We share this claim, including your contact details, with the person who shared the page.": {},
-    "A sample claim, filled in for you. Nothing is sent.": {},
-    "Your work": {},
-    "Where we can see it": {},
-    "Full name": {},
-    "Address": {},
-    "Phone": {},
-    "I believe in good faith that this use isn't allowed by the copyright owner, their agent or the law.": {},
-    "This information is accurate. Under penalty of perjury, I own the copyright or can act for the owner.": {},
-    "Check both boxes to continue.": {},
-    "Case": {},
-    "We'll review it. The page stays up until we decide.": {},
-    "It's hidden while we check it. You don't need to do anything. We'll email you the decision and how to appeal.": {}
+    "Report your copyrighted work": {
+      "ja": "自分の著作物の使用を報告",
+      "ko": "내 저작물 신고하기",
+      "fr": "Signaler votre œuvre protégée",
+      "pt-br": "Denuncie o uso da sua obra"
+    },
+    "We share this claim, including your contact details, with the person who shared the page.": {
+      "ja": "この申し立ては、連絡先を含めて、ページを共有した人に送られます。",
+      "ko": "이 신고는 연락처를 포함하여 페이지를 공유한 사람에게 전달됩니다.",
+      "fr": "Nous transmettons cette réclamation, avec vos coordonnées, à la personne qui a partagé la page.",
+      "pt-br": "Enviamos esta reclamação, com seu contato, à pessoa que compartilhou a página."
+    },
+    "A sample claim, filled in for you. Nothing is sent.": {
+      "ja": "入力済みの申し立ての例です。何も送信されません。",
+      "ko": "미리 작성된 신고 예시입니다. 아무것도 전송되지 않습니다.",
+      "fr": "Un exemple de réclamation, déjà rempli. Rien n’est envoyé.",
+      "pt-br": "Uma reclamação de exemplo, já preenchida. Nada é enviado."
+    },
+    "Your work": {
+      "ja": "あなたの作品",
+      "ko": "내 작품",
+      "fr": "Votre œuvre",
+      "pt-br": "Sua obra"
+    },
+    "Where we can see it": {
+      "ja": "確認できる場所",
+      "ko": "볼 수 있는 곳",
+      "fr": "Où nous pouvons la voir",
+      "pt-br": "Onde podemos vê-la"
+    },
+    "Full name": {
+      "ja": "氏名",
+      "ko": "성명",
+      "fr": "Nom complet",
+      "pt-br": "Nome completo"
+    },
+    "Address": {
+      "ja": "住所",
+      "ko": "주소",
+      "fr": "Adresse",
+      "pt-br": "Endereço"
+    },
+    "Phone": {
+      "ja": "電話番号",
+      "ko": "전화번호",
+      "fr": "Téléphone",
+      "pt-br": "Telefone"
+    },
+    "I believe in good faith that this use isn't allowed by the copyright owner, their agent or the law.": {
+      "ja": "この使用は、著作権者、その代理人、または法律によって許可されていないと、誠実に信じています。",
+      "ko": "이 사용이 저작권자, 그 대리인 또는 법률에 의해 허용되지 않았다고 선의로 믿습니다.",
+      "fr": "Je crois de bonne foi que cette utilisation n’est autorisée ni par le titulaire des droits d’auteur, ni par son représentant, ni par la loi.",
+      "pt-br": "Acredito de boa-fé que este uso não é autorizado pelo titular dos direitos autorais, por seu representante nem pela lei."
+    },
+    "This information is accurate. Under penalty of perjury, I own the copyright or can act for the owner.": {
+      "ja": "この情報は正確です。偽証した場合は罰せられることを理解したうえで、私が著作権者であるか、著作権者を代理する権限があることを宣誓します。",
+      "ko": "이 정보는 정확합니다. 위증 시 처벌받는다는 것을 알고, 본인이 저작권자이거나 저작권자를 대리할 권한이 있음을 선서합니다.",
+      "fr": "Ces informations sont exactes. Sous peine de parjure, je déclare être titulaire des droits d’auteur ou être autorisé à agir au nom de leur titulaire.",
+      "pt-br": "Estas informações são verdadeiras. Sob pena de perjúrio, declaro que sou titular dos direitos autorais ou que tenho autorização para agir em nome do titular."
+    },
+    "Check both boxes to continue.": {
+      "ja": "続けるには両方にチェックを入れてください。",
+      "ko": "계속하려면 두 확인란을 모두 선택하세요.",
+      "fr": "Cochez les deux cases pour continuer.",
+      "pt-br": "Marque as duas caixas para continuar."
+    },
+    "Case": {
+      "ja": "受付番号",
+      "ko": "접수 번호",
+      "fr": "Dossier",
+      "pt-br": "Protocolo"
+    },
+    "We'll review it. The page stays up until we decide.": {
+      "ja": "内容を確認します。決定するまで、ページは表示されたままです。",
+      "ko": "검토하겠습니다. 결정할 때까지 페이지는 그대로 유지됩니다.",
+      "fr": "Nous l’examinerons. La page reste en ligne jusqu’à notre décision.",
+      "pt-br": "Vamos analisá-la. A página continua no ar até decidirmos."
+    },
+    "It's hidden while we check it. You don't need to do anything. We'll email you the decision and how to appeal.": {
+      "ja": "確認が終わるまで非表示になります。何もする必要はありません。決定と再審査の申請方法をメールでお知らせします。",
+      "ko": "확인하는 동안 숨겨집니다. 따로 할 일은 없습니다. 결정과 재검토 요청 방법을 이메일로 알려드립니다.",
+      "fr": "Elle est masquée pendant notre vérification. Vous n’avez rien à faire. Nous vous enverrons la décision et la marche à suivre pour demander un réexamen.",
+      "pt-br": "Ela fica oculta enquanto verificamos. Você não precisa fazer nada. Enviaremos por e-mail a decisão e como pedir uma revisão."
+    }
   },
   "import": {
     "Connect your Runway app account": {
@@ -8876,9 +9096,9 @@
     },
     "You'll agree to the [Terms of Use] first. After you claim them, these credits never expire.": {
       "ja": "先に[利用規約]に同意します。受け取ったクレジットに有効期限はありません。",
-      "ko": "먼저 [이용약관]에 동의해야 합니다. 받은 크레딧은 만료되지 않습니다.",
+      "ko": "먼저 [이용 약관]에 동의해야 합니다. 받은 크레딧은 만료되지 않습니다.",
       "fr": "Vous devrez d’abord accepter les [Conditions d’utilisation]. Une fois récupérés, ces crédits n’expirent jamais.",
-      "pt-br": "Você aceita os [Termos de Uso] primeiro. Depois de resgatados, estes créditos nunca expiram."
+      "pt-br": "Você aceita os [Termos de Uso] primeiro. Depois de recebidos, estes créditos nunca expiram."
     },
     "They get {count} promotional credits if you sign up and later buy credits.": {
       "ja": "あなたが登録し、その後クレジットを購入すると、相手に特典クレジットが{count}付きます。",
@@ -8890,7 +9110,7 @@
       "ja": "ログインして受け取る",
       "ko": "로그인하고 받기",
       "fr": "Se connecter et récupérer",
-      "pt-br": "Entrar e resgatar"
+      "pt-br": "Entrar e receber"
     }
   },
   "lists": {
@@ -9092,7 +9312,12 @@
       "fr": "Connectez-vous pour voir vos générations",
       "pt-br": "Entre para ver suas execuções"
     },
-    "We save them to your account. You can open the starting points without one.": {}
+    "We save them to your account. You can open the starting points without one.": {
+      "ja": "実行はアカウントに保存されます。はじめの例は、アカウントがなくても開けます。",
+      "ko": "실행은 계정에 저장됩니다. 시작 예시는 계정 없이도 열 수 있습니다.",
+      "fr": "Nous les enregistrons dans votre compte. Vous pouvez ouvrir les points de départ sans compte.",
+      "pt-br": "Nós as salvamos na sua conta. Você pode abrir os pontos de partida sem ter uma."
+    }
   },
   "routers": {
     "Use it in your code": {
@@ -9835,232 +10060,1367 @@
     }
   },
   "security": {
-    "Loading security settings": {},
-    "This page is for organizations": {},
-    "Load the example organization to try single sign-on, key rules and the audit log.": {},
-    "Scheduled": {},
-    "Single sign-on works": {},
-    "People can use it now, and passwords still work too.": {},
-    "Require it when everyone has tried it.": {},
-    "Single sign-on is required": {},
-    "Everyone at {domain} logs in with {provider} from now on.": {},
-    "API keys are not affected.": {},
-    "Single sign-on isn't required now": {},
-    "{provider} stays connected.": {},
-    "People can also use a password, Google or Apple.": {},
-    "Move the date": {},
-    "A new key rule starts on {date}": {},
-    "Every key already follows it.": {},
-    "Create a new key": {},
-    "They lasted longer than the key rule allows.": {},
-    "How people log in to {organization}, and what keys are allowed to do.": {},
-    "Single sign-on": {},
-    "People log in with your company's provider, such as Okta or Microsoft Entra ID.": {},
-    "{domain}, connected {date}": {},
-    "Connected": {},
-    "Edit {provider}": {},
-    "Require single sign-on": {},
-    "Passwords still work": {},
-    "Require it": {},
-    "Change whether single sign-on is required": {},
-    "Require it, single sign-on": {},
-    "New people join as": {},
-    "{role}, in {projects}": {},
-    "{role}, in every project": {},
-    "Change how new people join": {},
-    "Recovery codes": {},
-    "6 left, for owners only": {},
-    "Replace the recovery codes": {},
-    "Login provider": {},
-    "Everyone logs in with a password, Google or Apple": {},
-    "Not finished": {},
-    "Not connected": {},
-    "Continue connecting {provider}": {},
-    "Connect a login provider": {},
-    "Key rules": {},
-    "They apply to every project.": {},
-    "Longest time a key can last": {},
-    "{rule}, starts {date}.": {},
-    "{rule} until then.": {},
-    "Change the longest time a key can last": {},
-    "Who can create production keys": {},
-    "Change who can create production keys": {},
-    "Audit log": {},
-    "Times are in {zone}.": {},
-    "See all of the audit log": {},
-    "See all": {},
-    "See the key": {},
-    "See the {count} keys": {},
-    "{count} key doesn't follow it yet.": {},
-    "{count} keys don't follow it yet.": {},
-    "It keeps working until then.": {},
-    "They keep working until then.": {},
-    "{count} key stopped working on {date}": {},
-    "{count} keys stopped working on {date}": {},
-    "{count} person uses it.": {},
-    "{count} people use it.": {},
-    "{count} guest logs in with a password and a second step.": {},
-    "{count} guests log in with a password and a second step.": {},
-    "Owner": {},
-    "Admin": {},
-    "Developer": {},
-    "Billing admin": {},
-    "Viewer": {},
-    "Login and people": {},
-    "Keys": {},
-    "Money and limits": {},
-    "1 year": {},
-    "Admins only": {},
-    "Admins and Developers": {},
-    "Connected {provider}": {},
-    "Required single sign-on with {provider}": {},
-    "Stopped requiring single sign-on": {},
-    "Removed {name}": {},
-    "New people join as {role}": {},
-    "Replaced the recovery codes": {},
-    "Scheduled a key rule for {date}": {},
-    "Moved the key rule to {date}": {},
-    "Changed the key rules": {},
-    "Key rule started": {},
-    "Invited {name} as {role}": {},
-    "Changed {name} from {from} to {to}": {},
-    "Downloaded invoice {number}": {},
-    "Removed the cap for {project}": {},
-    "Set the cap for {project} to {credits}": {},
-    "Created key {name} {last4}": {},
-    "Key {name} {last4} expired": {},
-    "Disabled key {name} {last4}": {},
-    "{count} key stopped": {},
-    "{count} keys stopped": {},
-    "Everyone": {},
-    "All changes": {},
-    "Last {count} days": {},
-    "You can filter the log when you're connected again.": {},
-    "Who changed what in {organization}.": {},
-    "Person": {},
-    "Kind": {},
-    "No changes match": {},
-    "Choose more dates or another kind of change.": {},
-    "{count} change matches": {},
-    "{count} changes match": {},
-    "The rule wasn't saved": {},
-    "Expires {date}": {},
-    "The rule starts on": {},
-    "For every project in {organization}.": {},
-    "We'll show you which keys are affected before anything changes.": {},
-    "Check my keys": {},
-    "A new key can work forever.": {},
-    "Every new key needs an expiry date within {time}.": {},
-    "Owners and admins.": {},
-    "Developers can still create development and staging keys.": {},
-    "Owners, admins and developers.": {},
-    "No keys are affected": {},
-    "Every key already follows this rule, so it starts right away.": {},
-    "Start rule": {},
-    "In this demo, nobody is emailed.": {},
-    "Schedule rule": {},
-    "Keys that still last too long stop working that day.": {},
-    "You can move the date at any time.": {},
-    "Create a new key with an expiry date, then change it in your app.": {},
-    "Move the start date": {},
-    "Move date": {},
-    "{count} key doesn't follow this rule": {},
-    "{count} keys don't follow this rule": {},
-    "It lasts longer than {time}.": {},
-    "They last longer than {time}.": {},
-    "It keeps working until {date}.": {},
-    "They keep working until {date}.": {},
-    "{count} key still doesn't follow the rule.": {},
-    "{count} keys still don't follow the rule.": {},
-    "It keeps working until the rule starts.": {},
-    "They keep working until the rule starts.": {},
-    "Automatic": {},
-    "Who": {},
-    "What changed": {},
-    "Sign-on address": {},
-    "Copy sign-on address": {},
-    "Audience": {},
-    "Copy audience": {},
-    "Metadata link from {provider}": {},
-    "Copy codes": {},
-    "Download codes": {},
-    "Copy or download the codes to continue.": {},
-    "They aren't shown again.": {},
-    "These are samples and open nothing.": {},
-    "Viewers can see usage and requests. They can't change anything.": {},
-    "Developers can create keys and see usage and requests. They can't buy credits.": {},
-    "Billing admins can buy credits and set caps. They can't create keys.": {},
-    "Step {step} of {total}": {},
-    "Connect your login provider": {},
-    "Copy these into a new app in your provider, then use its link here.": {},
-    "The provider wasn't connected": {},
-    "Nothing has changed for anyone.": {},
-    "This is a sample link, and you can't type your own here.": {},
-    "Show that you own {domain}": {},
-    "Add this TXT record where you manage the domain.": {},
-    "Leave it there after we've found it.": {},
-    "We can't see the record yet": {},
-    "Finish later": {},
-    "Check record": {},
-    "We couldn't check the record": {},
-    "Copy record name": {},
-    "Value": {},
-    "Copy record value": {},
-    "New records can take up to 48 hours to show.": {},
-    "In this demo, the next check finds it.": {},
-    "Only people with an address at this domain will use single sign-on.": {},
-    "Try it with your own account": {},
-    "Nobody else is affected, and you stay logged in here.": {},
-    "In this demo, {provider} doesn't open.": {},
-    "{provider} didn't send your email address": {},
-    "Test login": {},
-    "The test didn't finish": {},
-    "Copy details for IT": {},
-    "In {provider}, open the Runway app and map email to user.email. Then test again.": {},
-    "{provider} accepts the request from Runway": {},
-    "Your email address comes back": {},
-    "It matches {email}": {},
-    "A new link is tested with your own account before it replaces this one, so nobody is locked out.": {},
-    "{provider} renews its certificate through this link.": {},
-    "To disconnect {provider}, turn off the requirement first.": {},
-    "Their email addresses are outside {domain}.": {},
-    "Choose what happens when single sign-on is required.": {},
-    "Keep as a guest": {},
-    "Remove access": {},
-    "Guests log in with a password and a second step.": {},
-    "Removing someone doesn't stop the keys they created.": {},
-    "Save your recovery codes": {},
-    "If {provider} is down or set up wrong, an owner can use one of these to get in.": {},
-    "Each works once.": {},
-    "Single sign-on isn't required yet": {},
-    "Passwords still work.": {},
-    "Let people log in without {provider}?": {},
-    "Keep it required": {},
-    "Stop requiring it": {},
-    "Single sign-on is still required": {},
-    "People you remove from {provider} could still log in, so remove them here too.": {},
-    "Replace the recovery codes?": {},
-    "You get 6 new codes.": {},
-    "The old ones keep working until you've saved the new ones.": {},
-    "Keep them": {},
-    "Replace codes": {},
-    "Copy or download the new codes when you see them.": {},
-    "Save your new recovery codes": {},
-    "Close without saving the codes?": {},
-    "The new codes are dropped, and the old ones still work.": {},
-    "Go back": {},
-    "Close without saving": {},
-    "For everyone who logs in with {provider} for the first time.": {},
-    "People already here keep their role.": {},
-    "Save": {},
-    "The change wasn't saved": {},
-    "Your choices are still here.": {},
-    "Role": {},
-    "No projects match “{query}”.": {},
-    "Choose projects": {},
-    "{count} person can't use {provider}": {},
-    "{count} people can't use {provider}": {},
-    "Saved": {},
-    "Choose at least one project.": {}
+    "Loading security settings": {
+      "ja": "セキュリティ設定を読み込んでいます",
+      "ko": "보안 설정을 불러오는 중",
+      "fr": "Chargement des réglages de sécurité",
+      "pt-br": "Carregando configurações de segurança"
+    },
+    "This page is for organizations": {
+      "ja": "このページは組織向けです",
+      "ko": "이 페이지는 조직용입니다",
+      "fr": "Cette page est destinée aux organisations",
+      "pt-br": "Esta página é para organizações"
+    },
+    "Load the example organization to try single sign-on, key rules and the audit log.": {
+      "ja": "サンプルの組織を読み込むと、シングルサインオン、キーのルール、監査ログを試せます。",
+      "ko": "예시 조직을 불러오면 싱글 사인온, 키 규칙, 감사 로그를 사용해 볼 수 있습니다.",
+      "fr": "Chargez l’organisation d’exemple pour essayer l’authentification unique, les règles de clés et le journal d’audit.",
+      "pt-br": "Carregue a organização de exemplo para testar o login único, as regras de chaves e o log de auditoria."
+    },
+    "Scheduled": {
+      "ja": "予定済み",
+      "ko": "예약됨",
+      "fr": "Programmée",
+      "pt-br": "Agendada"
+    },
+    "Single sign-on works": {
+      "ja": "シングルサインオンが使えます",
+      "ko": "싱글 사인온이 작동합니다",
+      "fr": "L’authentification unique fonctionne",
+      "pt-br": "O login único funciona"
+    },
+    "People can use it now, and passwords still work too.": {
+      "ja": "今から使えます。パスワードでも引き続きログインできます。",
+      "ko": "지금부터 사용할 수 있으며 비밀번호도 계속 쓸 수 있습니다.",
+      "fr": "Tout le monde peut l’utiliser dès maintenant, et les mots de passe fonctionnent toujours.",
+      "pt-br": "Todos já podem usá-lo, e as senhas também continuam funcionando."
+    },
+    "Require it when everyone has tried it.": {
+      "ja": "全員が試したら、必須にしてください。",
+      "ko": "모두 사용해 본 뒤 필수로 설정하세요.",
+      "fr": "Rendez-la obligatoire quand tout le monde l’aura essayée.",
+      "pt-br": "Torne-o obrigatório quando todos tiverem testado."
+    },
+    "Single sign-on is required": {
+      "ja": "シングルサインオンは必須です",
+      "ko": "싱글 사인온이 필수입니다",
+      "fr": "L’authentification unique est obligatoire",
+      "pt-br": "O login único é obrigatório"
+    },
+    "Everyone at {domain} logs in with {provider} from now on.": {
+      "ja": "今後、{domain}の全員が{provider}でログインします。",
+      "ko": "이제부터 {domain}의 모든 사용자는 {provider} 계정으로 로그인합니다.",
+      "fr": "Désormais, toutes les personnes de {domain} se connectent avec {provider}.",
+      "pt-br": "A partir de agora, todos em {domain} entram com {provider}."
+    },
+    "API keys are not affected.": {
+      "ja": "APIキーに影響はありません。",
+      "ko": "API 키에는 영향이 없습니다.",
+      "fr": "Les clés API ne sont pas concernées.",
+      "pt-br": "As chaves de API não são afetadas."
+    },
+    "Single sign-on isn't required now": {
+      "ja": "シングルサインオンは必須ではなくなりました",
+      "ko": "이제 싱글 사인온이 필수가 아닙니다",
+      "fr": "L’authentification unique n’est plus obligatoire",
+      "pt-br": "O login único não é mais obrigatório"
+    },
+    "{provider} stays connected.": {
+      "ja": "{provider}の接続は維持されます。",
+      "ko": "{provider} 연결은 유지됩니다.",
+      "fr": "{provider} reste connecté.",
+      "pt-br": "{provider} continua conectado."
+    },
+    "People can also use a password, Google or Apple.": {
+      "ja": "パスワード、Google、Appleでもログインできます。",
+      "ko": "비밀번호, Google, Apple로도 로그인할 수 있습니다.",
+      "fr": "Il est aussi possible d’utiliser un mot de passe, Google ou Apple.",
+      "pt-br": "Também é possível usar senha, Google ou Apple."
+    },
+    "Move the date": {
+      "ja": "日付を変更",
+      "ko": "날짜 변경",
+      "fr": "Changer la date",
+      "pt-br": "Mudar a data"
+    },
+    "A new key rule starts on {date}": {
+      "ja": "新しいキーのルールが{date}に始まります",
+      "ko": "새 키 규칙이 {date}에 시작됩니다",
+      "fr": "Une nouvelle règle de clés s’applique à partir du {date}",
+      "pt-br": "Uma nova regra de chaves começa em {date}"
+    },
+    "Every key already follows it.": {
+      "ja": "すべてのキーがすでに準拠しています。",
+      "ko": "모든 키가 이미 이 규칙을 따릅니다.",
+      "fr": "Toutes les clés la respectent déjà.",
+      "pt-br": "Todas as chaves já a seguem."
+    },
+    "Create a new key": {
+      "ja": "新しいキーを作成",
+      "ko": "새 키 만들기",
+      "fr": "Créer une nouvelle clé",
+      "pt-br": "Criar uma nova chave"
+    },
+    "They lasted longer than the key rule allows.": {
+      "ja": "キーのルールで認められた期間を超えていました。",
+      "ko": "키 규칙이 허용하는 기간보다 길었습니다.",
+      "fr": "Leur durée dépassait celle que la règle autorise.",
+      "pt-br": "Elas duravam mais do que a regra de chaves permite."
+    },
+    "How people log in to {organization}, and what keys are allowed to do.": {
+      "ja": "{organization}へのログイン方法と、キーに許可すること。",
+      "ko": "{organization}에 로그인하는 방법과 키에 허용되는 작업.",
+      "fr": "Comment on se connecte à {organization}, et ce que les clés ont le droit de faire.",
+      "pt-br": "Como as pessoas entram em {organization} e o que as chaves podem fazer."
+    },
+    "Single sign-on": {
+      "ja": "シングルサインオン",
+      "ko": "싱글 사인온",
+      "fr": "Authentification unique",
+      "pt-br": "Login único"
+    },
+    "People log in with your company's provider, such as Okta or Microsoft Entra ID.": {
+      "ja": "OktaやMicrosoft Entra IDなど、会社のプロバイダーでログインします。",
+      "ko": "Okta나 Microsoft Entra ID 같은 회사의 로그인 제공업체로 로그인합니다.",
+      "fr": "On se connecte avec le fournisseur de votre entreprise, comme Okta ou Microsoft Entra ID.",
+      "pt-br": "As pessoas entram com o provedor da sua empresa, como Okta ou Microsoft Entra ID."
+    },
+    "{domain}, connected {date}": {
+      "ja": "{domain}、{date}に接続",
+      "ko": "{domain}, {date} 연결",
+      "fr": "{domain}, connecté le {date}",
+      "pt-br": "{domain}, conectado em {date}"
+    },
+    "Connected": {
+      "ja": "接続済み",
+      "ko": "연결됨",
+      "fr": "Connecté",
+      "pt-br": "Conectado"
+    },
+    "Edit {provider}": {
+      "ja": "{provider}を編集",
+      "ko": "{provider} 편집",
+      "fr": "Modifier {provider}",
+      "pt-br": "Editar {provider}"
+    },
+    "Require single sign-on": {
+      "ja": "シングルサインオンを必須にする",
+      "ko": "싱글 사인온 필수로 설정",
+      "fr": "Rendre l’authentification unique obligatoire",
+      "pt-br": "Exigir login único"
+    },
+    "Passwords still work": {
+      "ja": "パスワードも使えます",
+      "ko": "비밀번호도 사용 가능",
+      "fr": "Les mots de passe fonctionnent toujours",
+      "pt-br": "Senhas ainda funcionam"
+    },
+    "Require it": {
+      "ja": "必須にする",
+      "ko": "필수로 설정",
+      "fr": "La rendre obligatoire",
+      "pt-br": "Exigir"
+    },
+    "Change whether single sign-on is required": {
+      "ja": "シングルサインオンを必須にするかどうかを変更",
+      "ko": "싱글 사인온 필수 여부 변경",
+      "fr": "Modifier l’obligation d’authentification unique",
+      "pt-br": "Mudar se o login único é obrigatório"
+    },
+    "Require it, single sign-on": {
+      "ja": "必須にする、シングルサインオン",
+      "ko": "필수로 설정, 싱글 사인온",
+      "fr": "La rendre obligatoire, authentification unique",
+      "pt-br": "Exigir, login único"
+    },
+    "New people join as": {
+      "ja": "新しい人の役割",
+      "ko": "새 사용자의 역할",
+      "fr": "Rôle des nouvelles personnes",
+      "pt-br": "Função de quem entra"
+    },
+    "{role}, in {projects}": {
+      "ja": "{role}、{projects}",
+      "ko": "{role}, {projects}",
+      "fr": "{role}, dans {projects}",
+      "pt-br": "{role}, em {projects}"
+    },
+    "{role}, in every project": {
+      "ja": "{role}、すべてのプロジェクト",
+      "ko": "{role}, 모든 프로젝트",
+      "fr": "{role}, dans tous les projets",
+      "pt-br": "{role}, em todos os projetos"
+    },
+    "Change how new people join": {
+      "ja": "新しい人の参加方法を変更",
+      "ko": "새 사용자의 참여 방식 변경",
+      "fr": "Modifier l’arrivée des nouvelles personnes",
+      "pt-br": "Mudar como novas pessoas entram"
+    },
+    "Recovery codes": {
+      "ja": "リカバリーコード",
+      "ko": "복구 코드",
+      "fr": "Codes de récupération",
+      "pt-br": "Códigos de recuperação"
+    },
+    "6 left, for owners only": {
+      "ja": "残り6個、オーナー専用",
+      "ko": "6개 남음, 소유자 전용",
+      "fr": "6 restants, réservés aux propriétaires",
+      "pt-br": "6 restantes, só para proprietários"
+    },
+    "Replace the recovery codes": {
+      "ja": "リカバリーコードを交換",
+      "ko": "복구 코드 교체",
+      "fr": "Remplacer les codes de récupération",
+      "pt-br": "Substituir os códigos de recuperação"
+    },
+    "Login provider": {
+      "ja": "ログインプロバイダー",
+      "ko": "로그인 제공업체",
+      "fr": "Fournisseur d’identité",
+      "pt-br": "Provedor de login"
+    },
+    "Everyone logs in with a password, Google or Apple": {
+      "ja": "全員がパスワード、Google、Appleのいずれかでログインします",
+      "ko": "모두 비밀번호, Google 또는 Apple로 로그인합니다",
+      "fr": "Tout le monde se connecte avec un mot de passe, Google ou Apple",
+      "pt-br": "Todos entram com senha, Google ou Apple"
+    },
+    "Not finished": {
+      "ja": "未完了",
+      "ko": "미완료",
+      "fr": "Non terminé",
+      "pt-br": "Não concluído"
+    },
+    "Not connected": {
+      "ja": "未接続",
+      "ko": "연결되지 않음",
+      "fr": "Non connecté",
+      "pt-br": "Não conectado"
+    },
+    "Continue connecting {provider}": {
+      "ja": "{provider}の接続を続ける",
+      "ko": "{provider} 연결 계속하기",
+      "fr": "Continuer la connexion de {provider}",
+      "pt-br": "Continuar a conexão com {provider}"
+    },
+    "Connect a login provider": {
+      "ja": "ログインプロバイダーを接続",
+      "ko": "로그인 제공업체 연결",
+      "fr": "Connecter un fournisseur d’identité",
+      "pt-br": "Conectar um provedor de login"
+    },
+    "Key rules": {
+      "ja": "キーのルール",
+      "ko": "키 규칙",
+      "fr": "Règles de clés",
+      "pt-br": "Regras de chaves"
+    },
+    "They apply to every project.": {
+      "ja": "すべてのプロジェクトに適用されます。",
+      "ko": "모든 프로젝트에 적용됩니다.",
+      "fr": "Elles s’appliquent à tous les projets.",
+      "pt-br": "Valem para todos os projetos."
+    },
+    "Longest time a key can last": {
+      "ja": "キーの最長有効期間",
+      "ko": "키의 최대 유효 기간",
+      "fr": "Durée maximale d’une clé",
+      "pt-br": "Duração máxima de uma chave"
+    },
+    "{rule}, starts {date}.": {
+      "ja": "{rule}、{date}から。",
+      "ko": "{rule}, {date}부터.",
+      "fr": "{rule}, à partir du {date}.",
+      "pt-br": "{rule}, a partir de {date}."
+    },
+    "{rule} until then.": {
+      "ja": "それまでは{rule}。",
+      "ko": "그때까지 {rule}.",
+      "fr": "D’ici là : {rule}.",
+      "pt-br": "Até lá: {rule}."
+    },
+    "Change the longest time a key can last": {
+      "ja": "キーの最長有効期間を変更",
+      "ko": "키의 최대 유효 기간 변경",
+      "fr": "Modifier la durée maximale d’une clé",
+      "pt-br": "Mudar a duração máxima de uma chave"
+    },
+    "Who can create production keys": {
+      "ja": "本番キーを作成できる人",
+      "ko": "프로덕션 키를 만들 수 있는 사람",
+      "fr": "Qui peut créer des clés de production",
+      "pt-br": "Quem pode criar chaves de produção"
+    },
+    "Change who can create production keys": {
+      "ja": "本番キーを作成できる人を変更",
+      "ko": "프로덕션 키를 만들 수 있는 사람 변경",
+      "fr": "Modifier qui peut créer des clés de production",
+      "pt-br": "Mudar quem pode criar chaves de produção"
+    },
+    "Audit log": {
+      "ja": "監査ログ",
+      "ko": "감사 로그",
+      "fr": "Journal d’audit",
+      "pt-br": "Log de auditoria"
+    },
+    "Times are in {zone}.": {
+      "ja": "時刻は{zone}で表示しています。",
+      "ko": "시간은 {zone} 기준입니다.",
+      "fr": "Les heures sont en {zone}.",
+      "pt-br": "Os horários estão em {zone}."
+    },
+    "See all of the audit log": {
+      "ja": "監査ログをすべて見る",
+      "ko": "감사 로그 전체 보기",
+      "fr": "Voir tout le journal d’audit",
+      "pt-br": "Ver todo o log de auditoria"
+    },
+    "See all": {
+      "ja": "すべて見る",
+      "ko": "전체 보기",
+      "fr": "Tout voir",
+      "pt-br": "Ver tudo"
+    },
+    "See the key": {
+      "ja": "キーを見る",
+      "ko": "키 보기",
+      "fr": "Voir la clé",
+      "pt-br": "Ver a chave"
+    },
+    "See the {count} keys": {
+      "ja": "{count}個のキーを見る",
+      "ko": "키 {count}개 보기",
+      "fr": "Voir les {count} clés",
+      "pt-br": "Ver as {count} chaves"
+    },
+    "{count} key doesn't follow it yet.": {
+      "ja": "まだ準拠していないキーが{count}個あります。",
+      "ko": "아직 규칙을 따르지 않는 키가 {count}개 있습니다.",
+      "fr": "{count} clé ne la respecte pas encore.",
+      "pt-br": "{count} chave ainda não a segue."
+    },
+    "{count} keys don't follow it yet.": {
+      "ja": "まだ準拠していないキーが{count}個あります。",
+      "ko": "아직 규칙을 따르지 않는 키가 {count}개 있습니다.",
+      "fr": "{count} clés ne la respectent pas encore.",
+      "pt-br": "{count} chaves ainda não a seguem."
+    },
+    "It keeps working until then.": {
+      "ja": "それまでは引き続き使えます。",
+      "ko": "그때까지는 계속 작동합니다.",
+      "fr": "Elle fonctionne jusque-là.",
+      "pt-br": "Ela continua funcionando até lá."
+    },
+    "They keep working until then.": {
+      "ja": "それまでは引き続き使えます。",
+      "ko": "그때까지는 계속 작동합니다.",
+      "fr": "Elles fonctionnent jusque-là.",
+      "pt-br": "Elas continuam funcionando até lá."
+    },
+    "{count} key stopped working on {date}": {
+      "ja": "{date}に{count}個のキーが使えなくなりました",
+      "ko": "{date}에 키 {count}개의 작동이 중지되었습니다",
+      "fr": "{count} clé a cessé de fonctionner le {date}",
+      "pt-br": "{count} chave parou de funcionar em {date}"
+    },
+    "{count} keys stopped working on {date}": {
+      "ja": "{date}に{count}個のキーが使えなくなりました",
+      "ko": "{date}에 키 {count}개의 작동이 중지되었습니다",
+      "fr": "{count} clés ont cessé de fonctionner le {date}",
+      "pt-br": "{count} chaves pararam de funcionar em {date}"
+    },
+    "{count} person uses it.": {
+      "ja": "{count}人が使っています。",
+      "ko": "{count}명이 사용합니다.",
+      "fr": "{count} personne l’utilise.",
+      "pt-br": "{count} pessoa usa."
+    },
+    "{count} people use it.": {
+      "ja": "{count}人が使っています。",
+      "ko": "{count}명이 사용합니다.",
+      "fr": "{count} personnes l’utilisent.",
+      "pt-br": "{count} pessoas usam."
+    },
+    "{count} guest logs in with a password and a second step.": {
+      "ja": "{count}人のゲストは、パスワードと2段階認証でログインします。",
+      "ko": "게스트 {count}명은 비밀번호와 2단계 인증으로 로그인합니다.",
+      "fr": "{count} invité se connecte avec un mot de passe et une seconde étape.",
+      "pt-br": "{count} convidado entra com senha e uma segunda etapa."
+    },
+    "{count} guests log in with a password and a second step.": {
+      "ja": "{count}人のゲストは、パスワードと2段階認証でログインします。",
+      "ko": "게스트 {count}명은 비밀번호와 2단계 인증으로 로그인합니다.",
+      "fr": "{count} invités se connectent avec un mot de passe et une seconde étape.",
+      "pt-br": "{count} convidados entram com senha e uma segunda etapa."
+    },
+    "Owner": {
+      "ja": "オーナー",
+      "ko": "소유자",
+      "fr": "Propriétaire",
+      "pt-br": "Proprietário"
+    },
+    "Admin": {
+      "ja": "管理者",
+      "ko": "관리자",
+      "fr": "Administrateur",
+      "pt-br": "Administrador"
+    },
+    "Developer": {
+      "ja": "開発者",
+      "ko": "개발자",
+      "fr": "Développeur",
+      "pt-br": "Desenvolvedor"
+    },
+    "Billing admin": {
+      "ja": "請求管理者",
+      "ko": "결제 관리자",
+      "fr": "Administrateur de facturation",
+      "pt-br": "Administrador de cobrança"
+    },
+    "Viewer": {
+      "ja": "閲覧者",
+      "ko": "뷰어",
+      "fr": "Lecteur",
+      "pt-br": "Leitor"
+    },
+    "Login and people": {
+      "ja": "ログインとメンバー",
+      "ko": "로그인 및 멤버",
+      "fr": "Connexion et membres",
+      "pt-br": "Login e pessoas"
+    },
+    "Keys": {
+      "ja": "キー",
+      "ko": "키",
+      "fr": "Clés",
+      "pt-br": "Chaves"
+    },
+    "Money and limits": {
+      "ja": "支払いと上限",
+      "ko": "결제 및 한도",
+      "fr": "Argent et limites",
+      "pt-br": "Dinheiro e limites"
+    },
+    "1 year": {
+      "ja": "1年",
+      "ko": "1년",
+      "fr": "1 an",
+      "pt-br": "1 ano"
+    },
+    "Admins only": {
+      "ja": "管理者のみ",
+      "ko": "관리자만",
+      "fr": "Administrateurs uniquement",
+      "pt-br": "Só administradores"
+    },
+    "Admins and Developers": {
+      "ja": "管理者と開発者",
+      "ko": "관리자 및 개발자",
+      "fr": "Administrateurs et développeurs",
+      "pt-br": "Administradores e desenvolvedores"
+    },
+    "Connected {provider}": {
+      "ja": "{provider}を接続",
+      "ko": "{provider} 연결",
+      "fr": "Connexion de {provider}",
+      "pt-br": "Conectou {provider}"
+    },
+    "Required single sign-on with {provider}": {
+      "ja": "{provider}でのシングルサインオンを必須に設定",
+      "ko": "{provider} 싱글 사인온을 필수로 설정",
+      "fr": "Authentification unique avec {provider} rendue obligatoire",
+      "pt-br": "Exigiu login único com {provider}"
+    },
+    "Stopped requiring single sign-on": {
+      "ja": "シングルサインオンの必須設定を解除",
+      "ko": "싱글 사인온 필수 설정 해제",
+      "fr": "Authentification unique rendue facultative",
+      "pt-br": "Deixou de exigir login único"
+    },
+    "Removed {name}": {
+      "ja": "{name}を削除",
+      "ko": "{name} 삭제",
+      "fr": "Retrait de {name}",
+      "pt-br": "Removeu {name}"
+    },
+    "New people join as {role}": {
+      "ja": "新しい人の役割を{role}に設定",
+      "ko": "새 사용자의 역할을 {role}(으)로 설정",
+      "fr": "Rôle des nouvelles personnes : {role}",
+      "pt-br": "Função de quem entra: {role}"
+    },
+    "Replaced the recovery codes": {
+      "ja": "リカバリーコードを交換",
+      "ko": "복구 코드 교체",
+      "fr": "Codes de récupération remplacés",
+      "pt-br": "Substituiu os códigos de recuperação"
+    },
+    "Scheduled a key rule for {date}": {
+      "ja": "キーのルールを{date}に予定",
+      "ko": "키 규칙을 {date}로 예약",
+      "fr": "Règle de clés programmée pour le {date}",
+      "pt-br": "Agendou uma regra de chaves para {date}"
+    },
+    "Moved the key rule to {date}": {
+      "ja": "キーのルールの開始日を{date}に変更",
+      "ko": "키 규칙 시작일을 {date}로 변경",
+      "fr": "Règle de clés reportée au {date}",
+      "pt-br": "Mudou a regra de chaves para {date}"
+    },
+    "Changed the key rules": {
+      "ja": "キーのルールを変更",
+      "ko": "키 규칙 변경",
+      "fr": "Règles de clés modifiées",
+      "pt-br": "Mudou as regras de chaves"
+    },
+    "Key rule started": {
+      "ja": "キーのルールを開始",
+      "ko": "키 규칙 시작",
+      "fr": "Règle de clés entrée en vigueur",
+      "pt-br": "Regra de chaves iniciada"
+    },
+    "Invited {name} as {role}": {
+      "ja": "{name}を{role}として招待",
+      "ko": "{name} 님을 {role}(으)로 초대",
+      "fr": "Invitation de {name}, rôle : {role}",
+      "pt-br": "Convidou {name} como {role}"
+    },
+    "Changed {name} from {from} to {to}": {
+      "ja": "{name}の役割を{from}から{to}に変更",
+      "ko": "{name} 님의 역할을 {from}에서 {to}(으)로 변경",
+      "fr": "Rôle de {name} modifié de {from} à {to}",
+      "pt-br": "Mudou {name} de {from} para {to}"
+    },
+    "Downloaded invoice {number}": {
+      "ja": "請求書{number}をダウンロード",
+      "ko": "청구서 {number} 다운로드",
+      "fr": "Téléchargement de la facture {number}",
+      "pt-br": "Baixou a fatura {number}"
+    },
+    "Removed the cap for {project}": {
+      "ja": "{project}の上限を削除",
+      "ko": "{project} 프로젝트의 한도 삭제",
+      "fr": "Plafond de {project} supprimé",
+      "pt-br": "Removeu o limite de {project}"
+    },
+    "Set the cap for {project} to {credits}": {
+      "ja": "{project}の上限を{credits}に設定",
+      "ko": "{project} 프로젝트의 한도를 {credits}으로 설정",
+      "fr": "Plafond de {project} fixé à {credits}",
+      "pt-br": "Definiu o limite de {project} em {credits}"
+    },
+    "Created key {name} {last4}": {
+      "ja": "キー{name} {last4}を作成",
+      "ko": "키 {name} {last4} 생성",
+      "fr": "Création de la clé {name} {last4}",
+      "pt-br": "Criou a chave {name} {last4}"
+    },
+    "Key {name} {last4} expired": {
+      "ja": "キー{name} {last4}が期限切れ",
+      "ko": "키 {name} {last4} 만료",
+      "fr": "Clé {name} {last4} expirée",
+      "pt-br": "A chave {name} {last4} expirou"
+    },
+    "Disabled key {name} {last4}": {
+      "ja": "キー{name} {last4}を無効化",
+      "ko": "키 {name} {last4} 비활성화",
+      "fr": "Clé {name} {last4} désactivée",
+      "pt-br": "Desativou a chave {name} {last4}"
+    },
+    "{count} key stopped": {
+      "ja": "{count}個のキーが停止",
+      "ko": "키 {count}개 중지",
+      "fr": "{count} clé arrêtée",
+      "pt-br": "{count} chave parou"
+    },
+    "{count} keys stopped": {
+      "ja": "{count}個のキーが停止",
+      "ko": "키 {count}개 중지",
+      "fr": "{count} clés arrêtées",
+      "pt-br": "{count} chaves pararam"
+    },
+    "Everyone": {
+      "ja": "全員",
+      "ko": "모든 사용자",
+      "fr": "Tout le monde",
+      "pt-br": "Todos"
+    },
+    "All changes": {
+      "ja": "すべての変更",
+      "ko": "모든 변경 사항",
+      "fr": "Toutes les modifications",
+      "pt-br": "Todas as mudanças"
+    },
+    "Last {count} days": {
+      "ja": "過去{count}日間",
+      "ko": "최근 {count}일",
+      "fr": "{count} derniers jours",
+      "pt-br": "Últimos {count} dias"
+    },
+    "You can filter the log when you're connected again.": {
+      "ja": "接続が戻ると、ログを絞り込めます。",
+      "ko": "다시 연결되면 로그를 필터링할 수 있습니다.",
+      "fr": "Vous pourrez filtrer le journal une fois reconnecté.",
+      "pt-br": "Você pode filtrar o log quando se reconectar."
+    },
+    "Who changed what in {organization}.": {
+      "ja": "{organization}で誰が何を変更したかの記録。",
+      "ko": "{organization}에서 누가 무엇을 변경했는지 보여줍니다.",
+      "fr": "Qui a modifié quoi dans {organization}.",
+      "pt-br": "Quem mudou o quê em {organization}."
+    },
+    "Person": {
+      "ja": "人",
+      "ko": "사용자",
+      "fr": "Personne",
+      "pt-br": "Pessoa"
+    },
+    "Kind": {
+      "ja": "種類",
+      "ko": "종류",
+      "fr": "Type",
+      "pt-br": "Tipo"
+    },
+    "No changes match": {
+      "ja": "一致する変更はありません",
+      "ko": "일치하는 변경 사항이 없습니다",
+      "fr": "Aucune modification ne correspond",
+      "pt-br": "Nenhuma mudança corresponde"
+    },
+    "Choose more dates or another kind of change.": {
+      "ja": "期間を広げるか、別の種類の変更を選んでください。",
+      "ko": "기간을 늘리거나 다른 종류의 변경을 선택하세요.",
+      "fr": "Choisissez une période plus longue ou un autre type de modification.",
+      "pt-br": "Escolha mais datas ou outro tipo de mudança."
+    },
+    "{count} change matches": {
+      "ja": "{count}件の変更が一致",
+      "ko": "변경 사항 {count}건 일치",
+      "fr": "{count} modification correspond",
+      "pt-br": "{count} mudança corresponde"
+    },
+    "{count} changes match": {
+      "ja": "{count}件の変更が一致",
+      "ko": "변경 사항 {count}건 일치",
+      "fr": "{count} modifications correspondent",
+      "pt-br": "{count} mudanças correspondem"
+    },
+    "The rule wasn't saved": {
+      "ja": "ルールを保存できませんでした",
+      "ko": "규칙이 저장되지 않았습니다",
+      "fr": "La règle n’a pas été enregistrée",
+      "pt-br": "A regra não foi salva"
+    },
+    "Expires {date}": {
+      "ja": "有効期限：{date}",
+      "ko": "{date} 만료",
+      "fr": "Expire le {date}",
+      "pt-br": "Expira em {date}"
+    },
+    "The rule starts on": {
+      "ja": "ルールの開始日",
+      "ko": "규칙 시작일",
+      "fr": "La règle s’applique à partir du",
+      "pt-br": "A regra começa em"
+    },
+    "For every project in {organization}.": {
+      "ja": "{organization}のすべてのプロジェクトが対象です。",
+      "ko": "{organization}의 모든 프로젝트에 적용됩니다.",
+      "fr": "Pour tous les projets de {organization}.",
+      "pt-br": "Para todos os projetos de {organization}."
+    },
+    "We'll show you which keys are affected before anything changes.": {
+      "ja": "変更する前に、影響を受けるキーを表示します。",
+      "ko": "변경하기 전에 영향을 받는 키를 보여드립니다.",
+      "fr": "Nous vous montrerons les clés concernées avant toute modification.",
+      "pt-br": "Mostraremos quais chaves são afetadas antes de qualquer mudança."
+    },
+    "Check my keys": {
+      "ja": "キーを確認",
+      "ko": "내 키 확인",
+      "fr": "Vérifier mes clés",
+      "pt-br": "Verificar minhas chaves"
+    },
+    "A new key can work forever.": {
+      "ja": "新しいキーは無期限で使えます。",
+      "ko": "새 키는 기한 없이 작동할 수 있습니다.",
+      "fr": "Une nouvelle clé peut fonctionner sans limite de durée.",
+      "pt-br": "Uma chave nova pode funcionar para sempre."
+    },
+    "Every new key needs an expiry date within {time}.": {
+      "ja": "新しいキーには、{time}以内の有効期限が必要です。",
+      "ko": "새 키에는 {time} 이내의 만료일이 필요합니다.",
+      "fr": "Chaque nouvelle clé doit expirer dans un délai maximal de {time}.",
+      "pt-br": "Toda chave nova precisa de uma data de expiração em até {time}."
+    },
+    "Owners and admins.": {
+      "ja": "オーナーと管理者。",
+      "ko": "소유자와 관리자.",
+      "fr": "Propriétaires et administrateurs.",
+      "pt-br": "Proprietários e administradores."
+    },
+    "Developers can still create development and staging keys.": {
+      "ja": "開発者は、開発とステージングのキーを引き続き作成できます。",
+      "ko": "개발자는 개발 및 스테이징 키를 계속 만들 수 있습니다.",
+      "fr": "Les développeurs peuvent toujours créer des clés de développement et de préproduction.",
+      "pt-br": "Desenvolvedores ainda podem criar chaves de desenvolvimento e homologação."
+    },
+    "Owners, admins and developers.": {
+      "ja": "オーナー、管理者、開発者。",
+      "ko": "소유자, 관리자, 개발자.",
+      "fr": "Propriétaires, administrateurs et développeurs.",
+      "pt-br": "Proprietários, administradores e desenvolvedores."
+    },
+    "No keys are affected": {
+      "ja": "影響を受けるキーはありません",
+      "ko": "영향을 받는 키가 없습니다",
+      "fr": "Aucune clé n’est concernée",
+      "pt-br": "Nenhuma chave é afetada"
+    },
+    "Every key already follows this rule, so it starts right away.": {
+      "ja": "すべてのキーがすでに準拠しているため、ルールはすぐに始まります。",
+      "ko": "모든 키가 이미 이 규칙을 따르므로 바로 시작됩니다.",
+      "fr": "Toutes les clés respectent déjà cette règle, elle s’applique donc aussitôt.",
+      "pt-br": "Todas as chaves já seguem esta regra, então ela começa na hora."
+    },
+    "Start rule": {
+      "ja": "ルールを開始",
+      "ko": "규칙 시작",
+      "fr": "Appliquer la règle",
+      "pt-br": "Iniciar regra"
+    },
+    "In this demo, nobody is emailed.": {
+      "ja": "このデモでは、メールは誰にも送られません。",
+      "ko": "이 데모에서는 아무에게도 이메일이 전송되지 않습니다.",
+      "fr": "Dans cette démo, aucun e-mail n’est envoyé.",
+      "pt-br": "Nesta demonstração, ninguém recebe e-mail."
+    },
+    "Schedule rule": {
+      "ja": "ルールを予定する",
+      "ko": "규칙 예약",
+      "fr": "Programmer la règle",
+      "pt-br": "Agendar regra"
+    },
+    "Keys that still last too long stop working that day.": {
+      "ja": "その日になっても有効期間が長すぎるキーは、使えなくなります。",
+      "ko": "그날까지도 유효 기간이 너무 긴 키는 작동을 멈춥니다.",
+      "fr": "Les clés dont la durée est encore trop longue cessent de fonctionner ce jour-là.",
+      "pt-br": "Chaves que ainda durarem demais param de funcionar nesse dia."
+    },
+    "You can move the date at any time.": {
+      "ja": "日付はいつでも変更できます。",
+      "ko": "날짜는 언제든지 바꿀 수 있습니다.",
+      "fr": "Vous pouvez changer la date à tout moment.",
+      "pt-br": "Você pode mudar a data quando quiser."
+    },
+    "Create a new key with an expiry date, then change it in your app.": {
+      "ja": "有効期限付きの新しいキーを作成し、アプリのキーを差し替えてください。",
+      "ko": "만료일이 있는 새 키를 만든 다음 앱에서 바꾸세요.",
+      "fr": "Créez une nouvelle clé avec une date d’expiration, puis remplacez-la dans votre application.",
+      "pt-br": "Crie uma chave nova com data de expiração e troque-a no seu app."
+    },
+    "Move the start date": {
+      "ja": "開始日を変更",
+      "ko": "시작일 변경",
+      "fr": "Changer la date de début",
+      "pt-br": "Mudar a data de início"
+    },
+    "Move date": {
+      "ja": "日付を変更",
+      "ko": "날짜 변경",
+      "fr": "Changer la date",
+      "pt-br": "Mudar data"
+    },
+    "{count} key doesn't follow this rule": {
+      "ja": "このルールに準拠していないキーが{count}個あります",
+      "ko": "이 규칙을 따르지 않는 키가 {count}개 있습니다",
+      "fr": "{count} clé ne respecte pas cette règle",
+      "pt-br": "{count} chave não segue esta regra"
+    },
+    "{count} keys don't follow this rule": {
+      "ja": "このルールに準拠していないキーが{count}個あります",
+      "ko": "이 규칙을 따르지 않는 키가 {count}개 있습니다",
+      "fr": "{count} clés ne respectent pas cette règle",
+      "pt-br": "{count} chaves não seguem esta regra"
+    },
+    "It lasts longer than {time}.": {
+      "ja": "有効期間が{time}を超えています。",
+      "ko": "유효 기간이 {time}보다 깁니다.",
+      "fr": "Sa durée dépasse {time}.",
+      "pt-br": "Ela dura mais de {time}."
+    },
+    "They last longer than {time}.": {
+      "ja": "有効期間が{time}を超えています。",
+      "ko": "유효 기간이 {time}보다 깁니다.",
+      "fr": "Leur durée dépasse {time}.",
+      "pt-br": "Elas duram mais de {time}."
+    },
+    "It keeps working until {date}.": {
+      "ja": "{date}までは引き続き使えます。",
+      "ko": "{date}까지는 계속 작동합니다.",
+      "fr": "Elle fonctionne jusqu’au {date}.",
+      "pt-br": "Ela continua funcionando até {date}."
+    },
+    "They keep working until {date}.": {
+      "ja": "{date}までは引き続き使えます。",
+      "ko": "{date}까지는 계속 작동합니다.",
+      "fr": "Elles fonctionnent jusqu’au {date}.",
+      "pt-br": "Elas continuam funcionando até {date}."
+    },
+    "{count} key still doesn't follow the rule.": {
+      "ja": "{count}個のキーがまだルールに準拠していません。",
+      "ko": "아직 규칙을 따르지 않는 키가 {count}개 있습니다.",
+      "fr": "{count} clé ne respecte toujours pas la règle.",
+      "pt-br": "{count} chave ainda não segue a regra."
+    },
+    "{count} keys still don't follow the rule.": {
+      "ja": "{count}個のキーがまだルールに準拠していません。",
+      "ko": "아직 규칙을 따르지 않는 키가 {count}개 있습니다.",
+      "fr": "{count} clés ne respectent toujours pas la règle.",
+      "pt-br": "{count} chaves ainda não seguem a regra."
+    },
+    "It keeps working until the rule starts.": {
+      "ja": "ルールが始まるまでは引き続き使えます。",
+      "ko": "규칙이 시작될 때까지는 계속 작동합니다.",
+      "fr": "Elle fonctionne jusqu’à l’entrée en vigueur de la règle.",
+      "pt-br": "Ela continua funcionando até a regra começar."
+    },
+    "They keep working until the rule starts.": {
+      "ja": "ルールが始まるまでは引き続き使えます。",
+      "ko": "규칙이 시작될 때까지는 계속 작동합니다.",
+      "fr": "Elles fonctionnent jusqu’à l’entrée en vigueur de la règle.",
+      "pt-br": "Elas continuam funcionando até a regra começar."
+    },
+    "Automatic": {
+      "ja": "自動",
+      "ko": "자동",
+      "fr": "Automatique",
+      "pt-br": "Automático"
+    },
+    "Who": {
+      "ja": "実行者",
+      "ko": "사용자",
+      "fr": "Qui",
+      "pt-br": "Quem"
+    },
+    "What changed": {
+      "ja": "変更点",
+      "ko": "변경된 내용",
+      "fr": "Ce qui a changé",
+      "pt-br": "O que mudou"
+    },
+    "Sign-on address": {
+      "ja": "サインオンのアドレス",
+      "ko": "사인온 주소",
+      "fr": "Adresse d’authentification",
+      "pt-br": "Endereço de login"
+    },
+    "Copy sign-on address": {
+      "ja": "サインオンのアドレスをコピー",
+      "ko": "사인온 주소 복사",
+      "fr": "Copier l’adresse d’authentification",
+      "pt-br": "Copiar endereço de login"
+    },
+    "Audience": {
+      "ja": "オーディエンス",
+      "ko": "대상(Audience)",
+      "fr": "Audience",
+      "pt-br": "Audience"
+    },
+    "Copy audience": {
+      "ja": "オーディエンスをコピー",
+      "ko": "대상(Audience) 복사",
+      "fr": "Copier l’audience",
+      "pt-br": "Copiar audience"
+    },
+    "Metadata link from {provider}": {
+      "ja": "{provider}のメタデータリンク",
+      "ko": "{provider} 메타데이터 링크",
+      "fr": "Lien de métadonnées de {provider}",
+      "pt-br": "Link de metadados do {provider}"
+    },
+    "Copy codes": {
+      "ja": "コードをコピー",
+      "ko": "코드 복사",
+      "fr": "Copier les codes",
+      "pt-br": "Copiar códigos"
+    },
+    "Download codes": {
+      "ja": "コードをダウンロード",
+      "ko": "코드 다운로드",
+      "fr": "Télécharger les codes",
+      "pt-br": "Baixar códigos"
+    },
+    "Copy or download the codes to continue.": {
+      "ja": "続けるには、コードをコピーするかダウンロードしてください。",
+      "ko": "계속하려면 코드를 복사하거나 다운로드하세요.",
+      "fr": "Copiez ou téléchargez les codes pour continuer.",
+      "pt-br": "Copie ou baixe os códigos para continuar."
+    },
+    "They aren't shown again.": {
+      "ja": "コードは二度と表示されません。",
+      "ko": "다시 표시되지 않습니다.",
+      "fr": "Ils ne seront plus affichés.",
+      "pt-br": "Eles não serão mostrados de novo."
+    },
+    "These are samples and open nothing.": {
+      "ja": "これらはサンプルで、何も開けません。",
+      "ko": "샘플이므로 실제로는 사용할 수 없습니다.",
+      "fr": "Ce sont des exemples, ils ne donnent accès à rien.",
+      "pt-br": "São exemplos e não dão acesso a nada."
+    },
+    "Viewers can see usage and requests. They can't change anything.": {
+      "ja": "閲覧者は使用状況とリクエストを見られます。変更はできません。",
+      "ko": "뷰어는 사용량과 요청을 볼 수 있습니다. 변경은 할 수 없습니다.",
+      "fr": "Les lecteurs voient l’utilisation et les requêtes. Ils ne peuvent rien modifier.",
+      "pt-br": "Leitores veem o uso e as requisições. Não podem mudar nada."
+    },
+    "Developers can create keys and see usage and requests. They can't buy credits.": {
+      "ja": "開発者はキーを作成し、使用状況とリクエストを見られます。クレジットは購入できません。",
+      "ko": "개발자는 키를 만들고 사용량과 요청을 볼 수 있습니다. 크레딧은 구매할 수 없습니다.",
+      "fr": "Les développeurs peuvent créer des clés et voir l’utilisation et les requêtes. Ils ne peuvent pas acheter de crédits.",
+      "pt-br": "Desenvolvedores podem criar chaves e ver o uso e as requisições. Não podem comprar créditos."
+    },
+    "Billing admins can buy credits and set caps. They can't create keys.": {
+      "ja": "請求管理者はクレジットを購入し、上限を設定できます。キーは作成できません。",
+      "ko": "결제 관리자는 크레딧을 구매하고 한도를 설정할 수 있습니다. 키는 만들 수 없습니다.",
+      "fr": "Les administrateurs de facturation peuvent acheter des crédits et fixer des plafonds. Ils ne peuvent pas créer de clés.",
+      "pt-br": "Administradores de cobrança podem comprar créditos e definir limites. Não podem criar chaves."
+    },
+    "Step {step} of {total}": {
+      "ja": "ステップ{step}／{total}",
+      "ko": "{total}단계 중 {step}단계",
+      "fr": "Étape {step} sur {total}",
+      "pt-br": "Etapa {step} de {total}"
+    },
+    "Connect your login provider": {
+      "ja": "ログインプロバイダーを接続",
+      "ko": "로그인 제공업체 연결",
+      "fr": "Connectez votre fournisseur d’identité",
+      "pt-br": "Conecte seu provedor de login"
+    },
+    "Copy these into a new app in your provider, then use its link here.": {
+      "ja": "これらをプロバイダーの新しいアプリにコピーし、そのリンクをここで使います。",
+      "ko": "제공업체에서 새 앱을 만들어 이 값을 복사한 다음, 앱의 링크를 여기에서 사용하세요.",
+      "fr": "Copiez ces valeurs dans une nouvelle application chez votre fournisseur, puis utilisez son lien ici.",
+      "pt-br": "Copie estes dados para um novo app no seu provedor e use o link dele aqui."
+    },
+    "The provider wasn't connected": {
+      "ja": "プロバイダーを接続できませんでした",
+      "ko": "제공업체가 연결되지 않았습니다",
+      "fr": "Le fournisseur n’a pas été connecté",
+      "pt-br": "O provedor não foi conectado"
+    },
+    "Nothing has changed for anyone.": {
+      "ja": "誰にも影響はありません。",
+      "ko": "누구에게도 바뀐 것은 없습니다.",
+      "fr": "Rien n’a changé pour personne.",
+      "pt-br": "Nada mudou para ninguém."
+    },
+    "This is a sample link, and you can't type your own here.": {
+      "ja": "これはサンプルのリンクで、自分のリンクは入力できません。",
+      "ko": "샘플 링크이며 직접 입력할 수 없습니다.",
+      "fr": "Ce lien est un exemple, et vous ne pouvez pas saisir le vôtre ici.",
+      "pt-br": "Este é um link de exemplo, e você não pode digitar o seu aqui."
+    },
+    "Show that you own {domain}": {
+      "ja": "{domain}の所有者であることを確認",
+      "ko": "{domain} 소유 확인",
+      "fr": "Prouvez que {domain} vous appartient",
+      "pt-br": "Comprove que {domain} é seu"
+    },
+    "Add this TXT record where you manage the domain.": {
+      "ja": "ドメインの管理画面で、このTXTレコードを追加してください。",
+      "ko": "도메인을 관리하는 곳에 이 TXT 레코드를 추가하세요.",
+      "fr": "Ajoutez cet enregistrement TXT là où vous gérez le domaine.",
+      "pt-br": "Adicione este registro TXT onde você gerencia o domínio."
+    },
+    "Leave it there after we've found it.": {
+      "ja": "確認が終わったあとも、削除しないでください。",
+      "ko": "확인된 뒤에도 그대로 두세요.",
+      "fr": "Laissez-le en place une fois que nous l’avons trouvé.",
+      "pt-br": "Deixe-o lá depois que o encontrarmos."
+    },
+    "We can't see the record yet": {
+      "ja": "レコードはまだ見つかりません",
+      "ko": "아직 레코드가 보이지 않습니다",
+      "fr": "Nous ne voyons pas encore l’enregistrement",
+      "pt-br": "Ainda não vemos o registro"
+    },
+    "Finish later": {
+      "ja": "あとで完了する",
+      "ko": "나중에 완료",
+      "fr": "Terminer plus tard",
+      "pt-br": "Concluir depois"
+    },
+    "Check record": {
+      "ja": "レコードを確認",
+      "ko": "레코드 확인",
+      "fr": "Vérifier l’enregistrement",
+      "pt-br": "Verificar registro"
+    },
+    "We couldn't check the record": {
+      "ja": "レコードを確認できませんでした",
+      "ko": "레코드를 확인하지 못했습니다",
+      "fr": "Impossible de vérifier l’enregistrement",
+      "pt-br": "Não foi possível verificar o registro"
+    },
+    "Copy record name": {
+      "ja": "レコード名をコピー",
+      "ko": "레코드 이름 복사",
+      "fr": "Copier le nom de l’enregistrement",
+      "pt-br": "Copiar nome do registro"
+    },
+    "Value": {
+      "ja": "値",
+      "ko": "값",
+      "fr": "Valeur",
+      "pt-br": "Valor"
+    },
+    "Copy record value": {
+      "ja": "レコードの値をコピー",
+      "ko": "레코드 값 복사",
+      "fr": "Copier la valeur de l’enregistrement",
+      "pt-br": "Copiar valor do registro"
+    },
+    "New records can take up to 48 hours to show.": {
+      "ja": "新しいレコードが反映されるまで、最長48時間かかることがあります。",
+      "ko": "새 레코드가 표시되기까지 최대 48시간이 걸릴 수 있습니다.",
+      "fr": "Un nouvel enregistrement peut mettre jusqu’à 48 heures à apparaître.",
+      "pt-br": "Registros novos podem levar até 48 horas para aparecer."
+    },
+    "In this demo, the next check finds it.": {
+      "ja": "このデモでは、次の確認で見つかります。",
+      "ko": "이 데모에서는 다음 확인 때 찾습니다.",
+      "fr": "Dans cette démo, la prochaine vérification le trouve.",
+      "pt-br": "Nesta demonstração, a próxima verificação o encontra."
+    },
+    "Only people with an address at this domain will use single sign-on.": {
+      "ja": "このドメインのアドレスを持つ人だけが、シングルサインオンを使います。",
+      "ko": "이 도메인의 주소가 있는 사람만 싱글 사인온을 사용합니다.",
+      "fr": "Seules les personnes ayant une adresse sur ce domaine utiliseront l’authentification unique.",
+      "pt-br": "Só quem tem um endereço neste domínio usará o login único."
+    },
+    "Try it with your own account": {
+      "ja": "自分のアカウントで試す",
+      "ko": "내 계정으로 사용해 보기",
+      "fr": "Essayez avec votre propre compte",
+      "pt-br": "Teste com sua própria conta"
+    },
+    "Nobody else is affected, and you stay logged in here.": {
+      "ja": "他の人に影響はなく、ここではログインしたままです。",
+      "ko": "다른 사람에게는 영향이 없으며, 여기에서는 로그인 상태가 유지됩니다.",
+      "fr": "Personne d’autre n’est concerné, et vous restez connecté ici.",
+      "pt-br": "Ninguém mais é afetado, e você continua conectado aqui."
+    },
+    "In this demo, {provider} doesn't open.": {
+      "ja": "このデモでは、{provider}は開きません。",
+      "ko": "이 데모에서는 {provider} 화면이 열리지 않습니다.",
+      "fr": "Dans cette démo, {provider} ne s’ouvre pas.",
+      "pt-br": "Nesta demonstração, o {provider} não abre."
+    },
+    "{provider} didn't send your email address": {
+      "ja": "{provider}からメールアドレスが送られませんでした",
+      "ko": "{provider}에서 이메일 주소를 보내지 않았습니다",
+      "fr": "{provider} n’a pas envoyé votre adresse e-mail",
+      "pt-br": "O {provider} não enviou seu endereço de e-mail"
+    },
+    "Test login": {
+      "ja": "ログインをテスト",
+      "ko": "로그인 테스트",
+      "fr": "Tester la connexion",
+      "pt-br": "Testar login"
+    },
+    "The test didn't finish": {
+      "ja": "テストは完了しませんでした",
+      "ko": "테스트가 완료되지 않았습니다",
+      "fr": "Le test ne s’est pas terminé",
+      "pt-br": "O teste não terminou"
+    },
+    "Copy details for IT": {
+      "ja": "IT担当者向けの詳細をコピー",
+      "ko": "IT 담당자용 세부 정보 복사",
+      "fr": "Copier les détails pour l’informatique",
+      "pt-br": "Copiar detalhes para a TI"
+    },
+    "In {provider}, open the Runway app and map email to user.email. Then test again.": {
+      "ja": "{provider}でRunwayアプリを開き、emailをuser.emailに対応付けてください。そのあと、もう一度テストします。",
+      "ko": "{provider}에서 Runway 앱을 열고 email을 user.email에 매핑하세요. 그런 다음 다시 테스트하세요.",
+      "fr": "Dans {provider}, ouvrez l’application Runway et associez email à user.email. Testez ensuite à nouveau.",
+      "pt-br": "No {provider}, abra o app da Runway e associe email a user.email. Depois teste de novo."
+    },
+    "{provider} accepts the request from Runway": {
+      "ja": "{provider}がRunwayからのリクエストを受け付ける",
+      "ko": "{provider}에서 Runway의 요청을 수락함",
+      "fr": "{provider} accepte la requête de Runway",
+      "pt-br": "O {provider} aceita a requisição da Runway"
+    },
+    "Your email address comes back": {
+      "ja": "メールアドレスが返される",
+      "ko": "이메일 주소가 반환됨",
+      "fr": "Votre adresse e-mail est renvoyée",
+      "pt-br": "Seu endereço de e-mail é retornado"
+    },
+    "It matches {email}": {
+      "ja": "{email}と一致する",
+      "ko": "{email} 주소와 일치함",
+      "fr": "Elle correspond à {email}",
+      "pt-br": "Ele corresponde a {email}"
+    },
+    "A new link is tested with your own account before it replaces this one, so nobody is locked out.": {
+      "ja": "新しいリンクは、差し替える前に自分のアカウントでテストします。そのため、誰もログインできなくなることはありません。",
+      "ko": "새 링크는 바꾸기 전에 내 계정으로 먼저 테스트하므로 아무도 로그인이 막히지 않습니다.",
+      "fr": "Un nouveau lien est testé avec votre propre compte avant de remplacer celui-ci, pour que personne ne perde l’accès.",
+      "pt-br": "Um link novo é testado com sua própria conta antes de substituir este, para que ninguém fique sem acesso."
+    },
+    "{provider} renews its certificate through this link.": {
+      "ja": "{provider}は、このリンクを通じて証明書を更新します。",
+      "ko": "{provider} 인증서는 이 링크를 통해 갱신됩니다.",
+      "fr": "{provider} renouvelle son certificat par ce lien.",
+      "pt-br": "O {provider} renova seu certificado por este link."
+    },
+    "To disconnect {provider}, turn off the requirement first.": {
+      "ja": "{provider}の接続を解除するには、先に必須設定をオフにしてください。",
+      "ko": "{provider} 연결을 해제하려면 먼저 필수 설정을 끄세요.",
+      "fr": "Pour déconnecter {provider}, désactivez d’abord l’obligation.",
+      "pt-br": "Para desconectar o {provider}, desative primeiro a exigência."
+    },
+    "Their email addresses are outside {domain}.": {
+      "ja": "メールアドレスが{domain}のものではありません。",
+      "ko": "이메일 주소가 {domain} 도메인에 속하지 않습니다.",
+      "fr": "Leurs adresses e-mail ne sont pas sur {domain}.",
+      "pt-br": "Os endereços de e-mail delas não são de {domain}."
+    },
+    "Choose what happens when single sign-on is required.": {
+      "ja": "シングルサインオンを必須にしたときの扱いを選んでください。",
+      "ko": "싱글 사인온이 필수가 되면 어떻게 할지 선택하세요.",
+      "fr": "Choisissez ce qui se passe quand l’authentification unique est obligatoire.",
+      "pt-br": "Escolha o que acontece quando o login único for obrigatório."
+    },
+    "Keep as a guest": {
+      "ja": "ゲストとして残す",
+      "ko": "게스트로 유지",
+      "fr": "Garder en tant qu’invité",
+      "pt-br": "Manter como convidado"
+    },
+    "Remove access": {
+      "ja": "アクセス権を削除",
+      "ko": "액세스 권한 삭제",
+      "fr": "Retirer l’accès",
+      "pt-br": "Remover acesso"
+    },
+    "Guests log in with a password and a second step.": {
+      "ja": "ゲストは、パスワードと2段階認証でログインします。",
+      "ko": "게스트는 비밀번호와 2단계 인증으로 로그인합니다.",
+      "fr": "Les invités se connectent avec un mot de passe et une seconde étape.",
+      "pt-br": "Convidados entram com senha e uma segunda etapa."
+    },
+    "Removing someone doesn't stop the keys they created.": {
+      "ja": "メンバーを削除しても、その人が作成したキーは停止しません。",
+      "ko": "멤버를 삭제해도 그 사람이 만든 키는 중지되지 않습니다.",
+      "fr": "Retirer une personne n’arrête pas les clés qu’elle a créées.",
+      "pt-br": "Remover alguém não desativa as chaves que essa pessoa criou."
+    },
+    "Save your recovery codes": {
+      "ja": "リカバリーコードを保存",
+      "ko": "복구 코드 저장",
+      "fr": "Enregistrez vos codes de récupération",
+      "pt-br": "Salve seus códigos de recuperação"
+    },
+    "If {provider} is down or set up wrong, an owner can use one of these to get in.": {
+      "ja": "{provider}が停止しているときや設定が間違っているときは、オーナーがこのコードでログインできます。",
+      "ko": "{provider}에 장애가 있거나 설정이 잘못된 경우 소유자가 이 코드 중 하나로 로그인할 수 있습니다.",
+      "fr": "Si {provider} est en panne ou mal configuré, un propriétaire peut utiliser l’un de ces codes pour se connecter.",
+      "pt-br": "Se o {provider} estiver fora do ar ou mal configurado, um proprietário pode usar um destes códigos para entrar."
+    },
+    "Each works once.": {
+      "ja": "各コードは1回だけ使えます。",
+      "ko": "각 코드는 한 번만 사용할 수 있습니다.",
+      "fr": "Chacun fonctionne une seule fois.",
+      "pt-br": "Cada um funciona uma vez."
+    },
+    "Single sign-on isn't required yet": {
+      "ja": "シングルサインオンはまだ必須ではありません",
+      "ko": "아직 싱글 사인온이 필수가 아닙니다",
+      "fr": "L’authentification unique n’est pas encore obligatoire",
+      "pt-br": "O login único ainda não é obrigatório"
+    },
+    "Passwords still work.": {
+      "ja": "パスワードは引き続き使えます。",
+      "ko": "비밀번호는 계속 사용할 수 있습니다.",
+      "fr": "Les mots de passe fonctionnent toujours.",
+      "pt-br": "As senhas ainda funcionam."
+    },
+    "Let people log in without {provider}?": {
+      "ja": "{provider}なしのログインを許可しますか？",
+      "ko": "{provider} 없이 로그인하도록 허용할까요?",
+      "fr": "Autoriser la connexion sans {provider} ?",
+      "pt-br": "Permitir login sem o {provider}?"
+    },
+    "Keep it required": {
+      "ja": "必須のままにする",
+      "ko": "필수로 유지",
+      "fr": "Garder l’obligation",
+      "pt-br": "Manter obrigatório"
+    },
+    "Stop requiring it": {
+      "ja": "必須設定を解除",
+      "ko": "필수 설정 해제",
+      "fr": "Lever l’obligation",
+      "pt-br": "Deixar de exigir"
+    },
+    "Single sign-on is still required": {
+      "ja": "シングルサインオンは引き続き必須です",
+      "ko": "싱글 사인온이 여전히 필수입니다",
+      "fr": "L’authentification unique est toujours obligatoire",
+      "pt-br": "O login único ainda é obrigatório"
+    },
+    "People you remove from {provider} could still log in, so remove them here too.": {
+      "ja": "{provider}から削除した人が引き続きログインできる可能性があるため、ここでも削除してください。",
+      "ko": "{provider}에서 삭제한 사람도 계속 로그인할 수 있으니 여기에서도 삭제하세요.",
+      "fr": "Les personnes que vous retirez de {provider} pourraient encore se connecter, retirez-les donc ici aussi.",
+      "pt-br": "Quem você remover do {provider} ainda poderá entrar, então remova a pessoa aqui também."
+    },
+    "Replace the recovery codes?": {
+      "ja": "リカバリーコードを交換しますか？",
+      "ko": "복구 코드를 교체할까요?",
+      "fr": "Remplacer les codes de récupération ?",
+      "pt-br": "Substituir os códigos de recuperação?"
+    },
+    "You get 6 new codes.": {
+      "ja": "新しいコードが6個発行されます。",
+      "ko": "새 코드 6개를 받습니다.",
+      "fr": "Vous obtenez 6 nouveaux codes.",
+      "pt-br": "Você recebe 6 códigos novos."
+    },
+    "The old ones keep working until you've saved the new ones.": {
+      "ja": "新しいコードを保存するまでは、古いコードを使えます。",
+      "ko": "새 코드를 저장할 때까지 이전 코드는 계속 작동합니다.",
+      "fr": "Les anciens fonctionnent jusqu’à ce que vous ayez enregistré les nouveaux.",
+      "pt-br": "Os antigos continuam funcionando até você salvar os novos."
+    },
+    "Keep them": {
+      "ja": "今のコードを使い続ける",
+      "ko": "그대로 유지",
+      "fr": "Les garder",
+      "pt-br": "Manter os atuais"
+    },
+    "Replace codes": {
+      "ja": "コードを交換",
+      "ko": "코드 교체",
+      "fr": "Remplacer les codes",
+      "pt-br": "Substituir códigos"
+    },
+    "Copy or download the new codes when you see them.": {
+      "ja": "新しいコードが表示されたら、コピーするかダウンロードしてください。",
+      "ko": "새 코드가 표시되면 복사하거나 다운로드하세요.",
+      "fr": "Copiez ou téléchargez les nouveaux codes dès qu’ils s’affichent.",
+      "pt-br": "Copie ou baixe os códigos novos quando aparecerem."
+    },
+    "Save your new recovery codes": {
+      "ja": "新しいリカバリーコードを保存",
+      "ko": "새 복구 코드 저장",
+      "fr": "Enregistrez vos nouveaux codes de récupération",
+      "pt-br": "Salve seus novos códigos de recuperação"
+    },
+    "Close without saving the codes?": {
+      "ja": "コードを保存せずに閉じますか？",
+      "ko": "코드를 저장하지 않고 닫을까요?",
+      "fr": "Fermer sans enregistrer les codes ?",
+      "pt-br": "Fechar sem salvar os códigos?"
+    },
+    "The new codes are dropped, and the old ones still work.": {
+      "ja": "新しいコードは破棄され、古いコードが引き続き使えます。",
+      "ko": "새 코드는 폐기되고 이전 코드가 계속 작동합니다.",
+      "fr": "Les nouveaux codes sont abandonnés, et les anciens fonctionnent toujours.",
+      "pt-br": "Os códigos novos são descartados, e os antigos ainda funcionam."
+    },
+    "Go back": {
+      "ja": "戻る",
+      "ko": "돌아가기",
+      "fr": "Revenir",
+      "pt-br": "Voltar"
+    },
+    "Close without saving": {
+      "ja": "保存せずに閉じる",
+      "ko": "저장하지 않고 닫기",
+      "fr": "Fermer sans enregistrer",
+      "pt-br": "Fechar sem salvar"
+    },
+    "For everyone who logs in with {provider} for the first time.": {
+      "ja": "{provider}で初めてログインする人が対象です。",
+      "ko": "{provider} 계정으로 처음 로그인하는 모든 사람에게 적용됩니다.",
+      "fr": "Pour toute personne qui se connecte avec {provider} pour la première fois.",
+      "pt-br": "Para todos que entram com o {provider} pela primeira vez."
+    },
+    "People already here keep their role.": {
+      "ja": "すでにいる人の役割は変わりません。",
+      "ko": "기존 멤버의 역할은 그대로 유지됩니다.",
+      "fr": "Les personnes déjà présentes gardent leur rôle.",
+      "pt-br": "Quem já está aqui mantém a função."
+    },
+    "Save": {
+      "ja": "保存",
+      "ko": "저장",
+      "fr": "Enregistrer",
+      "pt-br": "Salvar"
+    },
+    "The change wasn't saved": {
+      "ja": "変更を保存できませんでした",
+      "ko": "변경 사항이 저장되지 않았습니다",
+      "fr": "La modification n’a pas été enregistrée",
+      "pt-br": "A mudança não foi salva"
+    },
+    "Your choices are still here.": {
+      "ja": "選択した内容は残っています。",
+      "ko": "선택한 내용은 그대로 있습니다.",
+      "fr": "Vos choix sont conservés.",
+      "pt-br": "Suas escolhas continuam aqui."
+    },
+    "Role": {
+      "ja": "役割",
+      "ko": "역할",
+      "fr": "Rôle",
+      "pt-br": "Função"
+    },
+    "No projects match “{query}”.": {
+      "ja": "「{query}」に一致するプロジェクトはありません。",
+      "ko": "“{query}”와 일치하는 프로젝트가 없습니다.",
+      "fr": "Aucun projet ne correspond à « {query} ».",
+      "pt-br": "Nenhum projeto corresponde a “{query}”."
+    },
+    "Choose projects": {
+      "ja": "プロジェクトを選ぶ",
+      "ko": "프로젝트 선택",
+      "fr": "Choisir des projets",
+      "pt-br": "Escolher projetos"
+    },
+    "{count} person can't use {provider}": {
+      "ja": "{count}人が{provider}を使えません",
+      "ko": "{count}명이 {provider}를 사용할 수 없습니다",
+      "fr": "{count} personne ne peut pas utiliser {provider}",
+      "pt-br": "{count} pessoa não pode usar o {provider}"
+    },
+    "{count} people can't use {provider}": {
+      "ja": "{count}人が{provider}を使えません",
+      "ko": "{count}명이 {provider}를 사용할 수 없습니다",
+      "fr": "{count} personnes ne peuvent pas utiliser {provider}",
+      "pt-br": "{count} pessoas não podem usar o {provider}"
+    },
+    "Saved": {
+      "ja": "保存しました",
+      "ko": "저장됨",
+      "fr": "Enregistré",
+      "pt-br": "Salvo"
+    },
+    "Choose at least one project.": {
+      "ja": "プロジェクトを1つ以上選んでください。",
+      "ko": "프로젝트를 하나 이상 선택하세요.",
+      "fr": "Choisissez au moins un projet.",
+      "pt-br": "Escolha pelo menos um projeto."
+    }
   }
 }

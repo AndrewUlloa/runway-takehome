@@ -300,7 +300,6 @@ ${linked("Create a key in [API keys].", ROUTES.keys)}
     description: "Try single sign-on and key rules in a sample organization.",
     art: CONSOLE_ART,
     related: [ROUTES.keys, ROUTES.settings, ROUTES.logIn],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("Choose how people log in, and what keys are allowed to do.")} ${t("Every project follows the same rules.")}
 
