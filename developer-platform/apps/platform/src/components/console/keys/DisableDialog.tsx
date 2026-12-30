@@ -3,14 +3,16 @@ import type { KeyActivity } from "@repo/shared/sim/key-activity";
 import { type ApiKey, isUnusual } from "@repo/shared/sim/keys";
 import { viewerOf } from "@repo/shared/sim/organization";
 import { changeKey, disableOld, rotationOf } from "@repo/shared/sim/rotation";
+import { Badge } from "@repo/shared/ui/badge";
 import { Button } from "@repo/shared/ui/button";
 import { Dialog } from "@repo/shared/ui/dialog";
-import type { ReactNode } from "react";
+import { type ReactNode, useState } from "react";
 import { useOnline } from "../../playground/hooks";
 import type { Update } from "../billing/words";
 import { Facts } from "../Facts";
+import type { Tone } from "../Notice";
 import { Failure } from "../settings/use-save";
-import { useAnswer } from "./use-answer";
+import { type Problem, useAnswer } from "./use-answer";
 
 /** Disables a key, or only the old one after a rotation. */
 export function DisableDialog({
@@ -23,6 +25,8 @@ export function DisableDialog({
   onDone,
   onRotate,
   onReplace,
+  first,
+  shown,
   returnTo,
   update,
 }: {
@@ -36,30 +40,41 @@ export function DisableDialog({
   /** Left out when the key can't be rotated. */
   onRotate?: () => void;
   onReplace?: () => void;
+  /** What happens to the first try, in an example. */
+  first?: Problem;
+  /** The key's badge, for when no answer comes. */
+  shown?: { tone: Tone; label: string };
   returnTo: () => HTMLElement | null;
   update: Update;
 }) {
-  const { t, ago, count, number } = useText();
+  const { t, ago, clock, count, number } = useText();
   const online = useOnline();
-  const { busy, problem, failure, send } = useAnswer();
+  const { busy, problem, failure, send } = useAnswer(first);
   const { id, name, last4 } = item;
   const { spent, running } = activity;
   const { lastUsedAt } = old ? activity.old : activity;
-  const disable = () =>
-    send(() => {
-      update((state) =>
-        changeKey(state, id, (key) =>
-          old
-            ? disableOld(key)
-            : {
-                ...key,
-                disabledAt: Date.now(),
-                disabledBy: viewerOf(state).name,
-              },
-        ),
-      );
-      onDone();
-    });
+  /** When it was tried without an answer. */
+  const [asked, setAsked] = useState<number | null>(null);
+  const disable = () => {
+    send(
+      () => {
+        update((state) =>
+          changeKey(state, id, (key) =>
+            old
+              ? disableOld(key)
+              : {
+                  ...key,
+                  unanswered: undefined,
+                  disabledAt: Date.now(),
+                  disabledBy: viewerOf(state).name,
+                },
+          ),
+        );
+        onDone();
+      },
+      () => setAsked(Date.now()),
+    );
+  };
   const used = lastUsedAt
     ? t("Something used it {time}.", { time: ago(lastUsedAt) })
     : t("Nothing has used this key yet.");
@@ -90,6 +105,71 @@ export function DisableDialog({
     </>
   ) : null;
   const action = old ? t("Disable old key") : t("Disable key");
+
+  const close = () => {
+    // The page keeps saying so after this closes.
+    if (asked)
+      update((state) =>
+        changeKey(state, id, (key) => ({ ...key, unanswered: asked })),
+      );
+    onClose();
+  };
+
+  const unsure = t("We don't know if the key was disabled");
+  if (asked)
+    return (
+      <Dialog
+        actions={
+          <>
+            <Button
+              blocked={busy}
+              onClick={close}
+              size="lg"
+              variant="secondary"
+            >
+              {t("Close")}
+            </Button>
+            <Button
+              blocked={!online}
+              busy={busy}
+              data-autofocus
+              onClick={disable}
+              size="lg"
+              variant="primary"
+            >
+              {busy ? t("Disabling key…") : t("Try again")}
+            </Button>
+          </>
+        }
+        description={`${t("We waited 30 seconds and got no answer.")} ${t("{name} may still work.", { name })}`}
+        keepOpenOutside={busy}
+        locked={busy}
+        offline={!online}
+        onClose={close}
+        open={open}
+        returnTo={returnTo}
+        size="small"
+        // The dialog changed while it was open, so this reads out its title.
+        status={busy ? t("Disabling key…") : unsure}
+        title={unsure}
+      >
+        {shown && (
+          <dl className="facts">
+            <div>
+              <dt>{t("Status at {time}", { time: clock(asked) })}</dt>
+              <dd>
+                <Badge tone={shown.tone}>{shown.label}</Badge>
+              </dd>
+            </div>
+          </dl>
+        )}
+        <p>
+          {t(
+            "Trying again is safe. If the key is already disabled, nothing else changes.",
+          )}
+        </p>
+      </Dialog>
+    );
 
   return (
     <Dialog
@@ -134,7 +214,9 @@ export function DisableDialog({
     >
       {problem ? (
         <Failure ref={failure} title={t("The key wasn't disabled")}>
-          {t("The connection dropped. {name} still works.", { name })}
+          {online
+            ? `${t("Something went wrong on our side.")} ${t("{name} still works.", { name })}`
+            : t("The connection dropped. {name} still works.", { name })}
         </Failure>
       ) : (
         <>

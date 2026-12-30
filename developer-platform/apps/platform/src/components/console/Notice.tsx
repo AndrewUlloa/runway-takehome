@@ -1,3 +1,4 @@
+import { useMedia } from "@repo/shared/lib/use-media";
 import { cn } from "@repo/shared/lib/utils";
 import {
   CircleAlert,
@@ -6,7 +7,7 @@ import {
   type LucideIcon,
   TriangleAlert,
 } from "lucide-react";
-import type { ReactNode, Ref } from "react";
+import { Children, type ReactNode, type Ref } from "react";
 
 const ICONS: Record<Tone, LucideIcon> = {
   success: CircleCheck,
@@ -15,7 +16,7 @@ const ICONS: Record<Tone, LucideIcon> = {
   neutral: Info,
   info: Info,
 };
-type Tone = "success" | "warning" | "danger" | "neutral" | "info";
+export type Tone = "success" | "warning" | "danger" | "neutral" | "info";
 
 /** A message across the top of a page. Only the title is read out when it
  * appears, because the text under it can hold figures that keep changing. A
@@ -62,5 +63,18 @@ export function Notice({
       </div>
       {action}
     </section>
+  );
+}
+
+/** Two or more buttons, with the main one last. Phones and tablets show the
+ * main one first, and the keyboard follows what is on the screen. */
+export function NoticeActions({ children }: { children: ReactNode }) {
+  const mainFirst = useMedia("(width < 1024px)");
+  // Each button keeps its key, so it stays the same one when the order turns.
+  const buttons = Children.toArray(children);
+  return (
+    <div className="notice-actions">
+      {mainFirst ? buttons.reverse() : buttons}
+    </div>
   );
 }

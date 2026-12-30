@@ -22,7 +22,7 @@ import { Clock } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { useOnline } from "../../playground/hooks";
 import { Loading, Message } from "../Message";
-import { Notice } from "../Notice";
+import { Notice, NoticeActions } from "../Notice";
 import { Offline } from "../Offline";
 import { RoleNote } from "../RoleNote";
 import { SampleButton } from "../SampleButton";
@@ -204,7 +204,7 @@ function Settings({ state, now }: Console & { now: number }) {
         <Notice
           action={
             allowed && (
-              <div className="notice-actions">
+              <NoticeActions>
                 <Button
                   blocked={!online}
                   id="move-rule"
@@ -223,7 +223,7 @@ function Settings({ state, now }: Console & { now: number }) {
                     {count(late.length, "See the key", "See the {count} keys")}
                   </Button>
                 )}
-              </div>
+              </NoticeActions>
             )
           }
           ref={notice}

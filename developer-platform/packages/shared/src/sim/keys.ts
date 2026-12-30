@@ -40,14 +40,19 @@ export interface ApiKey {
   leak?: Leak;
   /** Set when a key suddenly sends far more than usual. */
   unusual?: Unusual;
+  /** Set when someone said that it may be public. */
+  report?: { by: string; at: number };
+  /** When someone tried to disable it and no answer came. */
+  unanswered?: number;
 }
 
 export interface Leak {
-  /** The file it was found in. */
+  /** The file it was found in, and the repository. */
   file: string;
+  repository: string;
   at: number;
-  /** Someone made a new key instead. */
-  replaced: boolean;
+  /** Someone made a new key instead, or doesn't need one. */
+  settled: boolean;
 }
 
 export interface Unusual {
@@ -59,7 +64,15 @@ export interface Unusual {
   app: string;
   /** Someone said that it's theirs. */
   expected: boolean;
+  /** Someone made a new key, but hasn't disabled this one yet. */
+  replaced: boolean;
 }
+
+/** It may be public, and nobody has rotated or disabled it since. */
+export const isReported = ({ disabledAt, report, rotation }: ApiKey) =>
+  disabledAt === null &&
+  report !== undefined &&
+  (rotation === undefined || rotation.at < report.at);
 
 /** Nobody has said yet whose traffic it is. */
 export const isUnusual = ({ disabledAt, unusual }: ApiKey) =>
