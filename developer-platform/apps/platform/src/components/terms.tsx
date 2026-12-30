@@ -143,7 +143,7 @@ export const termsStep = ({
           <PolicyText
             links={["privacy"]}
             text={t(
-              "Tick the box to continue. Read our [Privacy Policy]. This is a demo, so your answer stays in this browser and binds you to nothing.",
+              "Check the box to continue. Read our [Privacy Policy]. This is a demo, so your answer stays in this browser and binds you to nothing.",
             )}
           />
         </Hint>

@@ -20,7 +20,10 @@ export const triggerVariants = cva(
           "relative min-h-8 rounded-md px-2 hover:bg-bg-hover data-popup-open:bg-bg-selected pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5",
         /** Matches a secondary button, for a page's filters. */
         filter:
-          "relative min-h-8 rounded-md border border-control-border-accessible bg-action-secondary px-3 font-medium hover:bg-control-bg-hover max-lg:min-h-10 max-lg:rounded-xl max-lg:px-4 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5",
+          "relative min-h-8 rounded-md border border-border-strong bg-action-secondary px-3 text-secondary font-medium hover:bg-control-bg-hover max-lg:text-primary max-lg:min-h-10 max-lg:rounded-xl max-lg:px-4 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5",
+        /** Sits in the page header, 40 high and 44 on tablets. */
+        header:
+          "relative min-h-10 rounded-lg border border-control-border-accessible bg-control-bg ps-3 pe-2.5 hover:bg-control-bg-hover max-lg:min-h-11",
         /** Matches Input. */
         field:
           "min-h-10 w-full rounded-lg border border-control-border-accessible bg-control-bg px-3 hover:bg-control-bg-hover aria-invalid:border-text-danger max-lg:min-h-11 max-lg:text-title pointer-coarse:min-h-11 pointer-coarse:text-title",
@@ -49,7 +52,13 @@ export function SelectTrigger({
       {...props}
     >
       {children}
-      <Base.Icon className="flex-none text-text-secondary">
+      <Base.Icon
+        className={
+          variant === "filter" || variant === "header"
+            ? "flex-none"
+            : "flex-none text-text-secondary"
+        }
+      >
         <ChevronDown aria-hidden size={16} strokeWidth={1.5} />
       </Base.Icon>
     </Base.Trigger>

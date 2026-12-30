@@ -40,8 +40,10 @@ button.project > svg {
   color: var(--color-text-secondary);
 }
 
+/* 12 px after the project, half of the header's own gap. */
 .header-environment {
   flex: none;
+  margin-inline-start: calc(var(--space-12) * -1);
 }
 
 @media (width < 768px) {
@@ -61,6 +63,7 @@ button.project > svg {
 .console-head > .console-buttons {
   display: flex;
   flex: 0 1 auto;
+  gap: var(--space-8);
 }
 
 .back {
