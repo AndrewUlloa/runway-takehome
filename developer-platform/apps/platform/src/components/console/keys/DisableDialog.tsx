@@ -103,7 +103,7 @@ export function DisableDialog({
       {t("If your app still uses this key, switch it to a new one first.")}{" "}
       {link(t("Create a replacement key"), onReplace)}
     </>
-  ) : onRotate && lastUsedAt ? (
+  ) : onRotate && recent ? (
     <>
       {t("To avoid downtime, switch your app to a new key first.")}{" "}
       {link(t("Rotate key"), onRotate)}
