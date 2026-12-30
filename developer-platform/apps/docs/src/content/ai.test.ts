@@ -489,6 +489,11 @@ describe("translated pages", () => {
         "console",
         "performance",
       ],
+      "apps/platform/src/components/console/performance/Queue.tsx": [
+        "shared",
+        "console",
+        "performance",
+      ],
       "apps/platform/src/components/console/performance/Tables.tsx": [
         "shared",
         "console",

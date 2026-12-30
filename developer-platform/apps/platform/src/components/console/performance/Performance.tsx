@@ -56,7 +56,8 @@ import {
   useStill,
 } from "../use-console";
 import { setQuery, useEnvironment, useQuery } from "../use-query";
-import { Charts } from "./Charts";
+import { Charts, Section } from "./Charts";
+import { Queue } from "./Queue";
 import { EachRequest, KeyTable, successOf, TimeTable } from "./Tables";
 import { moment, spanName } from "./words";
 
@@ -304,7 +305,7 @@ function PerformancePage({
           <div className="console-buttons">
             <Button
               blocked={!online}
-              onClick={() => setPausedAt(pausedAt ? null : now)}
+              onClick={() => setPausedAt(pausedAt ? null : Date.now())}
               size="page"
               variant="secondary"
             >
@@ -455,6 +456,16 @@ function PerformancePage({
               />
             </div>
           )}
+          {keyId && !few && (
+            <Queue
+              key={`${keyId} ${model}`}
+              now={now}
+              requests={requests}
+              still={still}
+              stoppedAt={pausedAt ?? (online ? null : now)}
+              table={table}
+            />
+          )}
           {finished === 0 ? (
             <Message
               actions={
@@ -496,7 +507,9 @@ function PerformancePage({
               />
             </EachRequest>
           ) : table ? (
-            <TimeTable model={model} now={now} slices={slices} span={span} />
+            <Section title={t("Seconds per request")}>
+              <TimeTable model={model} now={now} slices={slices} span={span} />
+            </Section>
           ) : (
             <>
               <Charts
