@@ -1,7 +1,7 @@
 {
   "index": {
-    "title": "API documentation",
-    "type": "concept"
+    "title": "Build with Runway",
+    "type": "Docs"
   },
   "guides/quickstart": {
     "title": "Make your first video",
@@ -12,7 +12,7 @@
     "type": "guide"
   },
   "guides/using-the-api": {
-    "title": "Using the API",
+    "title": "Use the API",
     "type": "guide"
   },
   "guides/plugin": {
@@ -36,23 +36,23 @@
     "type": "reference"
   },
   "guides/video": {
-    "title": "Generate video",
+    "title": "Animate an image",
     "type": "guide"
   },
   "guides/image": {
-    "title": "Generate images",
+    "title": "Make an image",
     "type": "guide"
   },
   "guides/audio": {
-    "title": "Generate audio",
+    "title": "Make speech, music and sound",
     "type": "guide"
   },
   "guides/3d": {
-    "title": "Generate 3D",
+    "title": "Make a 3D object",
     "type": "guide"
   },
   "guides/upscale-hdr": {
-    "title": "Upscale and HDR",
+    "title": "Upscale and add HDR",
     "type": "guide"
   },
   "guides/professional-outputs": {
@@ -64,11 +64,11 @@
     "type": "reference"
   },
   "assets/uploads": {
-    "title": "Uploads",
+    "title": "Upload a file",
     "type": "reference"
   },
   "assets/outputs": {
-    "title": "Outputs",
+    "title": "Save your outputs",
     "type": "reference"
   },
   "model-routers": {
@@ -88,11 +88,11 @@
     "type": "concept"
   },
   "model-routers/configuration": {
-    "title": "Configure a Model Router",
+    "title": "Configure a router",
     "type": "reference"
   },
   "model-routers/generating": {
-    "title": "Generate with a Model Router",
+    "title": "Generate with a router",
     "type": "guide"
   },
   "workflows/publishing": {
@@ -116,7 +116,7 @@
     "type": "concept"
   },
   "characters/integration": {
-    "title": "Building your integration",
+    "title": "Build an integration",
     "type": "guide"
   },
   "characters/widget": {
@@ -144,11 +144,11 @@
     "type": "guide"
   },
   "characters/tools/best-practices": {
-    "title": "Tool calling best practices",
+    "title": "Tool best practices",
     "type": "guide"
   },
   "characters/tools/reference": {
-    "title": "Tool calling reference",
+    "title": "Tool reference",
     "type": "reference"
   },
   "characters/video-meeting": {
@@ -156,7 +156,7 @@
     "type": "guide"
   },
   "characters/screens": {
-    "title": "Camera and screen sharing",
+    "title": "Camera and screen",
     "type": "guide"
   },
   "characters/livekit": {
@@ -168,7 +168,7 @@
     "type": "guide"
   },
   "characters/troubleshooting": {
-    "title": "Troubleshoot Characters",
+    "title": "Fix Characters problems",
     "type": "guide"
   },
   "recipes/product-ad": {
@@ -200,7 +200,7 @@
     "type": "recipe"
   },
   "recipes/reference-media": {
-    "title": "Reference media guidelines",
+    "title": "Reference media",
     "type": "reference"
   },
   "sample-apps": {
@@ -208,7 +208,7 @@
     "type": "recipe"
   },
   "guides/go-live": {
-    "title": "Go-live checklist",
+    "title": "Go live",
     "type": "guide"
   },
   "api-details/sdks": {
@@ -224,7 +224,7 @@
     "type": "guide"
   },
   "guides/limits": {
-    "title": "Handling limits and an empty balance",
+    "title": "Handling limits",
     "type": "guide"
   },
   "errors/errors": {
@@ -232,7 +232,7 @@
     "type": "reference"
   },
   "errors/task-failures": {
-    "title": "Task failures",
+    "title": "Fix a failed task",
     "type": "reference"
   },
   "errors/troubleshooting": {

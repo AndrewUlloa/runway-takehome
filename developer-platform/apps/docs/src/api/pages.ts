@@ -1,6 +1,7 @@
 // The reference's entries in the page list. They bring the Markdown copies, the
 // link previews, the sitemap and llms.txt.
 
+import { artOf } from "@repo/shared/content/art";
 import { LANGS, type Lang, localPath } from "@repo/shared/content/locales";
 import { type Page, UPDATED, versionsOf } from "@repo/shared/content/page";
 import { operationMarkdown } from "./markdown";
@@ -24,7 +25,7 @@ const entry = (
   type: "reference",
   schema: "TechArticle",
   // One image for every reference page, as in the design.
-  art: { file: "api", alt: { en: "API reference. Runway Dev" } },
+  art: artOf("api", "API reference. Runway Dev"),
   // Built when it's asked for, because some are long.
   get markdown() {
     return markdown();
