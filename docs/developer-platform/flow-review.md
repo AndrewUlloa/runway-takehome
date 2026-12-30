@@ -139,7 +139,7 @@ How closely I looked: every page type and nearly every state at 390 in one theme
 | DOC-1 | Pass | S5, S9 to S14, S24, S25 and S27 are fixed. The video result's playing, failed and cancelled states are still to come |
 | DOC-2 | Pass | |
 | DOC-3 | Pass | S15, S16 |
-| DOC-4 | Pass | S17 to S21 fixed in the built pages. The drawings still show the old version |
+| DOC-4 | Pass | S17 to S21 fixed in the built pages and the drawings |
 | DOC-5 | Pass | S22, S23 fixed |
 | DOC-6 | Pass | |
 | DOC-7 | Pass | |
@@ -234,7 +234,7 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 
 **Round 12, December 30, 2026: USE-4 passes and USE-5 fails, both on their first review.** Every flow now has screens. In USE-4 the totals, changes and success rates add up across the three projects, and also for someone who sees only two. USE-5 covers every state in the flow map, but sends people with a large export to an API that can't do it (T87). I read the states at 390 in dark, except the loading states, and a few at 768 and 1440.
 
-**Round 13, December 30, 2026: USE-5 passes, so only DOC-5 fails.** A large export can now be split into 12 files, and the row counts fit the number of requests. I read the changed pages at 390 in dark, and the console plan at `f74393f`.
+**Round 13, December 30, 2026: USE-5 passes. Only DOC-5 failed at this point.** A large export can now be split into 12 files, and the row counts fit the number of requests. I read the changed pages at 390 in dark, and the console plan at `f74393f`.
 
 **Docs, December 30, 2026: DOC-5 passes, so all 63 flows pass as designs.** I read the outdated and untranslated pages, the language menus, and the start of five translated pages: the model list, a model, releases, content moderation and an API reference page. Prices, limits, model names and code match the English. I didn't check the wording as a native speaker would. I also read Ask AI at 390 in dark. Its eight states are complete, and it says its answers are prepared (S28).
 
