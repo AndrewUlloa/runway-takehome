@@ -11,7 +11,7 @@ related:
   - /guides/model-availability: What it means when a model retires
 ---
 
-> [!CAUTION] Gen-3 Alpha Turbo retired on 30 July 2026
+> [!CAUTION] Gen-3 Alpha Turbo retired on July 30, 2026
 > Requests to it fail. This page stays here for reference. Use [Gen-4.5](/models/gen4.5) or [Gen-4 Turbo](/models/gen4_turbo) instead.
 
 ## What to do
@@ -26,7 +26,7 @@ related:
 | --- | --- |
 | Model ID | `gen3a_turbo` |
 | Replaced by | [Gen-4.5](/models/gen4.5) or [Gen-4 Turbo](/models/gen4_turbo) |
-| Retired | 30 July 2026 |
+| Retired | July 30, 2026 |
 
 ## Send the same kind of request
 
