@@ -6,7 +6,15 @@ import { type ReactNode, useId } from "react";
 import { Hint } from "./field";
 
 const choiceVariants = cva(
-  "relative inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-control-border-accessible bg-control-bg px-3 data-checked:border-focus-solid data-checked:bg-bg-info-subtle data-checked:font-medium data-disabled:cursor-not-allowed data-disabled:border-border-strong data-disabled:text-text-tertiary pointer-coarse:after:absolute pointer-coarse:after:-inset-y-0.5 pointer-coarse:after:inset-x-0 forced-colors:data-checked:outline-2",
+  "relative inline-flex min-h-10 cursor-pointer items-center gap-1.5 rounded-lg border border-control-border-accessible bg-control-bg px-3 data-checked:font-medium data-disabled:cursor-not-allowed data-disabled:border-border-strong data-disabled:text-text-tertiary pointer-coarse:after:absolute pointer-coarse:after:-inset-y-0.5 pointer-coarse:after:inset-x-0 forced-colors:data-checked:outline-2",
+  {
+    variants: {
+      plain: {
+        true: "data-checked:border-text-primary data-checked:bg-bg-selected",
+        false: "data-checked:border-focus-solid data-checked:bg-bg-info-subtle",
+      },
+    },
+  },
 );
 
 interface Props<Value extends string> {
@@ -18,6 +26,8 @@ interface Props<Value extends string> {
   /** Under the label. */
   note?: string;
   disabled?: boolean;
+  /** Marks the choice in gray, like the buttons on a docs page. */
+  plain?: boolean;
 }
 
 /** Radio buttons drawn as pills. The tick is a second cue beside the color. */
@@ -29,6 +39,7 @@ export function Choices<Value extends string>({
   hint,
   note,
   disabled,
+  plain = false,
 }: Props<Value>) {
   const id = useId();
   return (
@@ -49,7 +60,7 @@ export function Choices<Value extends string>({
       >
         {options.map((option) => (
           <Radio.Root
-            className={choiceVariants()}
+            className={choiceVariants({ plain })}
             key={option.value}
             value={option.value}
           >

@@ -79,7 +79,11 @@ export const Feedback = localized(function Feedback() {
 
   if (isDone(view))
     return (
-      <div className="feedback" data-done>
+      <div
+        className="feedback"
+        data-done
+        data-earlier={view === "earlier" || undefined}
+      >
         <Done refTo={done}>
           {view === "helped" && t("Thanks. Glad it helped.")}
           {view === "thanked" && t("Thanks for your feedback.")}
@@ -124,7 +128,7 @@ export const Feedback = localized(function Feedback() {
             blocked={busy}
             onClick={() => finish("helped")}
             size="lg"
-            variant="secondary"
+            variant="outline"
           >
             <ThumbsUp {...icon} />
             {t("Yes")}
@@ -136,7 +140,7 @@ export const Feedback = localized(function Feedback() {
             onClick={() => setView(view === "form" ? "question" : "form")}
             ref={no}
             size="lg"
-            variant="secondary"
+            variant="outline"
           >
             {view === "form" ? <Check {...icon} /> : <ThumbsDown {...icon} />}
             {t("No")}
@@ -152,6 +156,7 @@ export const Feedback = localized(function Feedback() {
           }}
         >
           <Choices<Reason>
+            plain
             disabled={busy}
             label={t("What went wrong?")}
             onChange={setReason}

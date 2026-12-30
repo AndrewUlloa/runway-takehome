@@ -30,7 +30,12 @@ related:
 
 ## クリップを受け取る {#get-the-clip}
 
-APIからタスクIDが返ります。[タスク](/guides/task-lifecycle)が成功すると、`output`に動画のリンクが入ります。リンクは24～48時間で使えなくなるため、[ファイルを保存](/assets/outputs)してください。
+APIからタスクIDが返ります。[タスク](/guides/task-lifecycle)が成功すると、`output`に動画のリンクが入ります。
+
+::result
+
+> [!INFO] 出力リンクには期限があります
+> リンクは24～48時間で使えなくなります。[ファイル](/assets/outputs)は自分のストレージに保存してください。
 
 ## 参照素材で動画を導く {#guide-the-video-with-references}
 

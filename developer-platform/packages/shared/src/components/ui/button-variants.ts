@@ -20,6 +20,8 @@ export const buttonVariants = cva(
           "border-transparent bg-action-primary text-text-on-accent hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-action-overlay-hover)]",
         secondary:
           "border-border-strong bg-action-secondary text-text-primary data-popup-open:bg-bg-selected aria-pressed:bg-bg-selected forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:forced-color-adjust-none hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-bg-hover)]",
+        outline:
+          "border-control-border-accessible text-text-primary data-popup-open:bg-bg-selected aria-pressed:bg-bg-selected aria-pressed:border-text-primary forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:forced-color-adjust-none hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-bg-hover)]",
         /** Sits against a bordered box, as part of it. */
         attached:
           "border-border-default bg-bg-secondary text-text-primary hover:not-aria-disabled:bg-bg-elevated",
@@ -42,13 +44,13 @@ export const buttonVariants = cva(
         wrap: "text-primary min-h-8 justify-start rounded-xl px-3 py-1.5 text-start font-normal",
         /** An icon alone on phones, where the header has no room for a label. */
         header:
-          "text-primary min-h-10 rounded-xl px-4 max-md:size-8 max-md:min-h-8 max-md:rounded-md max-md:border-transparent max-md:bg-transparent max-md:px-0",
+          "text-primary min-h-10 rounded-xl px-4 max-md:size-8 max-md:min-h-8 max-md:rounded-md max-md:px-0",
         // Ends the "On this page" bar.
         attached:
-          "-ms-px min-h-[calc(var(--size-touch-target)+2px)] w-11 rounded-e-lg",
+          "-ms-px min-h-[calc(var(--size-touch-target)+2px)] w-11 rounded-e-lg border-control-border-accessible bg-transparent",
         // The two halves of a split button.
-        "split-start": "text-primary min-h-10 rounded-s-md px-3",
-        "split-end": "text-primary -ms-px min-h-10 rounded-e-md px-3",
+        "split-start": "text-primary min-h-10 rounded-s-xl px-3",
+        "split-end": "text-primary -ms-px min-h-10 rounded-e-xl px-3",
       },
     },
     defaultVariants: { variant: "ghost", size: "md" },

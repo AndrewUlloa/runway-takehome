@@ -30,7 +30,12 @@ Describe what moves, not what the picture shows. This sample uses a small, fast 
 
 ## Get the clip
 
-The API answers with a task ID. When the [task](/guides/task-lifecycle) succeeds, its `output` holds a link to the video. The link works for 24 to 48 hours, so [save the file](/assets/outputs).
+The API answers with a task ID. When the [task](/guides/task-lifecycle) succeeds, its `output` holds a link to the video.
+
+::result
+
+> [!INFO] Output links expire
+> Links stop working after 24 to 48 hours. [Save the file](/assets/outputs) to your own storage.
 
 ## Guide the video with references
 

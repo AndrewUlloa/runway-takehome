@@ -1,11 +1,41 @@
 /* The Quickstart. The frame itself is in the shared shell.css. */
 
+/* The docs' side navigation is wider than the platform's, and quieter. */
+.shell {
+  --container-sidenav: 252px;
+}
+
+.sidebar a.nav-item:not([aria-current]) {
+  color: var(--color-text-secondary);
+}
+
+.sidebar .nav-item[aria-current] {
+  background: light-dark(var(--color-bg-selected), var(--color-bg-secondary));
+}
+
 .page {
   display: grid;
   grid-template-columns: minmax(0, var(--container-prose)) 240px;
   justify-content: center;
   gap: var(--space-column-gap);
-  padding: var(--space-page-block) var(--space-gutter);
+  padding: var(--page-start) var(--space-gutter) var(--space-page-block);
+}
+
+/* The rounded edge above the page already takes 16 px of its space. */
+:root {
+  --page-start: calc(var(--space-page-block) - var(--radius-3xl));
+}
+
+/* A page of one column, such as "page not found". */
+.page[data-single] {
+  grid-template-columns: minmax(0, var(--container-prose));
+}
+
+.missing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-block-start: var(--space-section-gap);
 }
 
 .breadcrumbs ol {
@@ -23,6 +53,36 @@
   display: flex;
   align-items: center;
   gap: var(--space-6);
+}
+
+/* One line on a phone. The title below has the page's whole name. */
+@media (width < 768px) {
+  .breadcrumbs ol {
+    flex-wrap: nowrap;
+  }
+
+  .breadcrumbs :is(ol, li) {
+    gap: var(--space-4);
+  }
+
+  .breadcrumbs li {
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .breadcrumbs li:not(:last-child) {
+    flex: none;
+  }
+
+  .breadcrumbs li > svg {
+    flex: none;
+    width: 14px;
+  }
+
+  .breadcrumbs li:last-child > :is(a, span) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
 }
 
 .breadcrumbs [aria-current] {
@@ -131,6 +191,7 @@
   padding: 14px var(--space-16);
   border-radius: var(--radius-lg);
   background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
   font-size: var(--text-primary);
   line-height: var(--text-primary--line-height);
 }
@@ -314,6 +375,20 @@
   margin-inline-start: var(--space-24);
 }
 
+/* In a wide window the link follows the sentence. */
+@media (width >= 768px) {
+  .feedback[data-earlier] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-12);
+  }
+
+  .feedback[data-earlier] > .feedback-again {
+    margin: 0;
+  }
+}
+
 .feedback-again {
   justify-self: start;
   padding: var(--space-4) 0;
@@ -341,6 +416,58 @@
 
 .next a:not([data-slot="button"]) {
   font-weight: var(--font-weight-medium);
+}
+
+/* What to do when an app did not open. */
+
+.notice {
+  position: fixed;
+  z-index: 50;
+  inset: auto var(--space-24) var(--space-24) auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-12);
+  width: min(var(--container-toast), calc(100vw - 2 * var(--space-24)));
+  padding: var(--space-12);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text-primary);
+  font-size: var(--text-primary);
+  line-height: var(--text-primary--line-height);
+}
+
+.notice > svg {
+  align-self: start;
+  margin-block-start: 3px;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice strong {
+  font-weight: var(--font-weight-medium);
+}
+
+.notice-actions {
+  display: flex;
+  gap: var(--space-8);
+}
+
+@media (width < 768px) {
+  .notice {
+    grid-template-columns: auto minmax(0, 1fr);
+    inset-inline: var(--space-16);
+    width: auto;
+  }
+
+  .notice-actions {
+    flex-direction: column-reverse;
+    grid-column: 1 / -1;
+  }
 }
 
 /* On this page */
@@ -414,6 +541,14 @@
   margin-block: var(--space-24) var(--space-8);
 }
 
+/* The Korean date then fits beside the button on a phone. */
+@media (width < 768px) {
+  .inline-actions:lang(ko) {
+    column-gap: var(--space-8);
+    letter-spacing: -0.02em;
+  }
+}
+
 .inline-actions,
 .toc-bar {
   display: none;
@@ -452,9 +587,8 @@
   .toc-bar details {
     flex: 1;
     min-width: 0;
-    border: 1px solid var(--color-border-default);
+    border: 1px solid var(--color-control-border-accessible);
     border-radius: var(--radius-lg);
-    background: var(--color-bg-secondary);
   }
 
   .toc-bar summary {

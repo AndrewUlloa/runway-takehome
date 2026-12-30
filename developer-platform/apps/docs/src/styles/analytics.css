@@ -4,7 +4,7 @@
   max-width: calc(1064px + 2 * var(--space-gutter));
   min-height: 60vh;
   margin-inline: auto;
-  padding: var(--space-page-block) var(--space-gutter);
+  padding: var(--page-start) var(--space-gutter) var(--space-page-block);
 }
 
 .analytics h1 {

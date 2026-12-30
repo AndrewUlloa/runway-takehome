@@ -17,7 +17,7 @@ const { lang, items } = Astro.props;
     {items.map(({ label, href }, index) => (
       <li aria-current={index === items.length - 1 ? "page" : undefined}>
         {index > 0 && <ChevronRight aria-hidden size={16} strokeWidth={1.5} />}
-        {href ? <a href={href}>{label}</a> : label}
+        {href ? <a href={href}>{label}</a> : <span>{label}</span>}
       </li>
     ))}
   </ol>

@@ -1,6 +1,7 @@
 import { Code } from "@repo/shared/CodeBlock";
 import { CopyButton } from "@repo/shared/CopyButton";
 import { useText, type Words } from "@repo/shared/content/text";
+import { watchCode } from "@repo/shared/lib/scroll-fade";
 import { OptionSelect } from "@repo/shared/OptionSelect";
 import { useState } from "react";
 import { type Cost, withCost } from "../../api/costs";
@@ -65,6 +66,7 @@ export function ResponseExample({
       <section
         aria-label={name}
         className="code-panel"
+        ref={watchCode}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region needs keyboard focus
         tabIndex={0}
       >

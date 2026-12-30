@@ -30,7 +30,12 @@ Descreva o que se move, não o que a imagem mostra. Este exemplo usa um modelo p
 
 ## Baixe o clipe {#get-the-clip}
 
-A API responde com o ID de uma tarefa. Quando a [tarefa](/guides/task-lifecycle) termina com sucesso, o `output` traz um link para o vídeo. O link funciona por 24 a 48 horas, então [salve o arquivo](/assets/outputs).
+A API responde com o ID de uma tarefa. Quando a [tarefa](/guides/task-lifecycle) termina com sucesso, o `output` traz um link para o vídeo.
+
+::result
+
+> [!INFO] Os links de saída expiram
+> Os links param de funcionar após 24 a 48 horas. [Salve o arquivo](/assets/outputs) no seu próprio armazenamento.
 
 ## Guie o vídeo com referências {#guide-the-video-with-references}
 

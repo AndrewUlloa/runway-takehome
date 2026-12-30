@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { type CodeLanguage, highlight } from "../content/highlight";
 import { useText, type Words } from "../content/text";
+import { watchCode } from "../lib/scroll-fade";
 import { CopyButton } from "./CopyButton";
 
 /** Lets a long address wrap before its path, not in the middle of a word. */
@@ -17,22 +18,28 @@ const BreakAfterHost = ({ text }: { text: string }) => {
   );
 };
 
+const Whole = ({ text }: { text: string }) => text;
+
 export function Code({
   code,
   language,
+  wrap,
 }: {
   code: string;
   language: CodeLanguage;
+  /** Elsewhere a long address scrolls, like any other line. */
+  wrap?: boolean;
 }) {
+  const Text = wrap ? BreakAfterHost : Whole;
   return (
     <pre dir="ltr" translate="no">
       <code>
         {highlight(code, language).map(({ kind, text, at }) =>
           kind === "plain" ? (
-            <BreakAfterHost key={at} text={text} />
+            <Text key={at} text={text} />
           ) : (
             <span data-token={kind} key={at}>
-              <BreakAfterHost text={text} />
+              <Text text={text} />
             </span>
           ),
         )}
@@ -99,10 +106,11 @@ export function CodeBlock({
         aria-label={name ?? (lang === "en" ? `${title} code` : String(title))}
         className="code-panel"
         data-wrap={wrap}
+        ref={watchCode}
         // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region needs keyboard focus
         tabIndex={0}
       >
-        <Code code={code} language={language} />
+        <Code code={code} language={language} wrap={wrap} />
       </section>
     </div>
   );

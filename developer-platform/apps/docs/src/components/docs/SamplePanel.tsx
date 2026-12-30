@@ -2,6 +2,7 @@ import { Tabs } from "@base-ui/react/tabs";
 import { Code } from "@repo/shared/CodeBlock";
 import { CopyButton } from "@repo/shared/CopyButton";
 import { useText, type Words } from "@repo/shared/content/text";
+import { watchCode } from "@repo/shared/lib/scroll-fade";
 import { OptionSelect } from "@repo/shared/OptionSelect";
 import {
   DropdownMenu,
@@ -97,7 +98,13 @@ export function SamplePanel({
         </div>
       </div>
       {languages.map(({ id }) => (
-        <Tabs.Panel className="code-panel" keepMounted key={id} value={id}>
+        <Tabs.Panel
+          className="code-panel"
+          keepMounted
+          key={id}
+          ref={watchCode}
+          value={id}
+        >
           <Code code={code[id] ?? ""} language={highlightAs(id)} />
         </Tabs.Panel>
       ))}

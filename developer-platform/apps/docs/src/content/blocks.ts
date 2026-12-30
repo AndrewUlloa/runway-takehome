@@ -16,6 +16,7 @@
 //   ```states                   A diagram: "# Column", then "NAME: what it is"
 //
 //   > [!NOTE] Title             A box. Also [!INFO], [!WARNING] and [!CAUTION].
+//                               A link alone in its last paragraph is a button.
 //
 // A table with an empty header is a list of names and what they mean.
 
@@ -69,7 +70,13 @@ export type Block =
   | { kind: "rows"; rows: { term: string; html: string }[] }
   | { kind: "table"; header: string[]; rows: string[][] }
   | { kind: "code"; title: string; language: CodeLanguage; code: string }
-  | { kind: "callout"; tone: Tone; title: string; html: string }
+  | {
+      kind: "callout";
+      tone: Tone;
+      title: string;
+      html: string;
+      action?: { label: string; href: string };
+    }
   | { kind: "sample"; id: string }
   | { kind: "result"; caption: string }
   | { kind: "facts"; facts: { label: string; html: string }[] }
@@ -241,7 +248,16 @@ export function blocksOf({ tokens, lang }: ContentPage): Block[] {
     if (token.type === "code") return code(token as Tokens.Code);
     if (token.type === "blockquote") {
       const { text, ...callout } = calloutParts(token as Tokens.Blockquote);
-      return { kind: "callout", ...callout, html: block(text) };
+      const [last, label, path] = /\n\n\[([^\]]+)\]\((\S+)\)$/.exec(text) ?? [];
+      if (!last) return { kind: "callout", ...callout, html: block(text) };
+      const href = resolve(path, lang);
+      if (!href) throw wrong(last.trim());
+      return {
+        kind: "callout",
+        ...callout,
+        html: block(text.slice(0, -last.length)),
+        action: { label, href },
+      };
     }
     if (token.type === "table") {
       const table = token as Tokens.Table;

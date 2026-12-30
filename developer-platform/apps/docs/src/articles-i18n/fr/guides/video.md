@@ -30,7 +30,12 @@ Décrivez ce qui bouge, pas ce que montre l’image. Cet exemple utilise un peti
 
 ## Récupérer le clip {#get-the-clip}
 
-L’API répond avec l’ID d’une tâche. Quand la [tâche](/guides/task-lifecycle) réussit, son `output` contient un lien vers la vidéo. Le lien fonctionne pendant 24 à 48 heures : [enregistrez donc le fichier](/assets/outputs).
+L’API répond avec l’ID d’une tâche. Quand la [tâche](/guides/task-lifecycle) réussit, son `output` contient un lien vers la vidéo.
+
+::result
+
+> [!INFO] Les liens de sortie expirent
+> Les liens cessent de fonctionner après 24 à 48 heures. [Enregistrez le fichier](/assets/outputs) dans votre propre stockage.
 
 ## Guider la vidéo avec des références {#guide-the-video-with-references}
 

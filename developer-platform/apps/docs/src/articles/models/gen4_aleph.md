@@ -11,7 +11,9 @@ related:
 ---
 
 > [!CAUTION] Gen-4 Aleph retired on July 30, 2026
-> Requests to it fail. This page stays here for reference. Use [Aleph 2.0](/models/aleph2) instead.
+> Requests to it fail. This page stays here for reference.
+>
+> [See Aleph 2.0](/models/aleph2)
 
 ## What to do
 
