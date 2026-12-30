@@ -9,18 +9,21 @@ updated: 2026-12-30
 ```cards
 [Quickstart](/guides/quickstart): Generate your first image and video in a few steps {first-result}
 [Models](/guides/models): View available models and details {choose-a-model-card}
-[API Changelog](/releases): New models and features on Runway Dev, with search, filters, and an RSS feed. {what-changed}
+[API Changelog](/releases): New models and features on Runway Dev {what-changed}
 ```
 
 ## Start Building
 
 ```cards
-[Install the plugin](/guides/plugin): Set up Codex, Cursor, Claude Code or Grok Bot to build with Runway Dev
+[Install the plugin](/guides/plugin): Set up Codex, Cursor, Claude Code or Grok Bot
+[Connect the MCP](/guides/mcp): Let your agent look up tasks, prices and limits
 [Using the API](/guides/using-the-api): Create your first generation on Runway Dev
 [API Reference](/api): Read about how to interact with the API
 [Go-live checklist](/guides/go-live): Prepare your integration for launch
-[Runway Agent Skills](https://github.com/runwayml/skills): Community tools, examples, and agent skills for Runway Dev
+[Runway Agent Skills](https://github.com/runwayml/skills): Community tools, examples, and agent skills
 ```
+
+## Browse the docs
 
 ::browse
 
