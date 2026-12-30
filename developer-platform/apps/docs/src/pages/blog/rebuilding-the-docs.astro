@@ -397,7 +397,7 @@ const MORE = [
         <Todo>How often its answers are right, once we’ve measured it.</Todo>
 
         <h2 id="languages">{HEADINGS.languages}</h2>
-        <p>Our docs have been in English only. The Quickstart, the API reference, the model pages, the release posts and the changelog now also come in Japanese, Korean, French and Brazilian Portuguese. So do Ask AI, search, the playground and the console.</p>
+        <p>Our docs have been in English only. The guides, the API reference, the model pages, the release posts and the changelog now also come in Japanese, Korean, French and Brazilian Portuguese. So do Ask AI, search, the playground and the console.</p>
         <Languages
           pages={LANGUAGES}
           front="ja"
@@ -406,7 +406,7 @@ const MORE = [
         <p>Translated docs usually go stale quietly. Someone adds a sentence in English and the other languages fall behind. For the text around every page, the build stops at the first piece of text without a translation. It has already stopped over a single word:</p>
         <Plain code={'No ja translation for "Help"'} title="Build log" />
         <p>That’s annoying for whoever added the word, and we’d still rather hear it from the build than from a reader in Tokyo.</p>
-        <p>The guides have a test that checks for the same headings, links and code samples as the English. When a page’s English changes, we mark its translations as out of date, and readers get the English until they’re redone. Putting the original text back did that to 58 guides, recipes and policies at once. We’re translating those again. The playground and console are looser, because they grow faster than their translations. A new screen can go out in English first, and its translation follows.</p>
+        <p>The guides have a test that checks for the same headings, links and code samples as the English. When a page’s English changes, we mark its translations as out of date, and readers get the English until they’re redone. Putting the original text back did that to 58 guides, recipes and policies at once. All of them have been translated again. The playground and console are looser, because they grow faster than their translations. A new screen can go out in English first, and its translation follows.</p>
         <p>None of this tells us whether a translation reads well. No native speaker has read them yet.</p>
         <Todo>Who reviewed each translation.</Todo>
 
@@ -425,7 +425,6 @@ const MORE = [
           <li>The samples are checked against our stand-in, not the live API.</li>
           <li>Prices, limits and ordinary sentences are still checked by people. Nothing fails if one of them is wrong.</li>
           <li>We haven’t measured how often Ask AI is right.</li>
-          <li>Fifty-eight guides, recipes and policies are waiting for new translations.</li>
           <li>No native speaker has read the translations.</li>
           <li>No lawyer has read the terms, and nobody who relies on a screen reader has tried the site.</li>
         </ul>
