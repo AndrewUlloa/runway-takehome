@@ -2,6 +2,7 @@
 import "@repo/shared/styles/fonts.css";
 import "../styles/app.css";
 import { type Lang, LOCALES } from "@repo/shared/content/locales";
+import { SHELL_MOVE_SCRIPT } from "@repo/shared/content/shell-move-script";
 import type { Card } from "@repo/shared/content/social";
 import { THEME_SCRIPT } from "@repo/shared/content/theme-script";
 import { translator } from "@repo/shared/content/translate";
@@ -29,6 +30,9 @@ const { title, description, lang = "en", card } = Astro.props;
     <script is:inline set:html={ANDROID_VIEWPORT} />
     <Head page={findPage(Astro.url.pathname)} title={title} description={description} card={card} />
     <script is:inline set:html={THEME_SCRIPT} />
+    <script is:inline set:html={SHELL_MOVE_SCRIPT} />
+    {/* The first paint waits for the panel, so the last page's can move to it. */}
+    <link rel="expect" href="#main" blocking="render">
   </head>
   <body>
     <a class="skip-link" href="#main">{translator(lang)("Skip to content")}</a>
