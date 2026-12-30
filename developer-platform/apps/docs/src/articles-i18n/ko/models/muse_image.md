@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Muse Image
-summary: 텍스트나 참조 이미지로 이미지를 저렴하게 만듭니다.
+summary: 여러 참조를 사용하는 이미지 생성 및 편집입니다. 8가지 화면비를 지원합니다.
 type: model
 makes: image
 added: 2026-08-26
@@ -19,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
 
 ## 입력 한도 {#input-limits}
 

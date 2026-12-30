@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Seedream 5.0 Pro
-summary: 複数の画像を組み合わせ、長い編集の指示にも従います。
+summary: 推論を使った画像編集と、複数の参照画像の融合。
 type: model
 makes: image
 added: 2026-07-08
@@ -19,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
 
 ## 入力の上限 {#input-limits}
 

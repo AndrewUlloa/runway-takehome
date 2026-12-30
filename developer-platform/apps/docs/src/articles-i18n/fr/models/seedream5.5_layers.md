@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Seedream 5.5 Layers
-summary: Sépare une image en un fond et 99 calques au maximum.
+summary: Séparez une image source en une image de base et des calques transparents modifiables.
 type: model
 makes: image
 added: 2026-11-12
@@ -20,11 +19,15 @@ Créé par: ByteDance
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
+## Seedream 5.5 Layers {#seedream-5-5-layers}
 
-- Sépare une image en [calques](/guides/image).
+Seedream 5.5 Layers (`seedream5.5_layers`) sépare une image source en une image de base et des calques transparents modifiables, comme [Seedream 5 Pro Layers](/models/seedream5_pro_layers). Envoyez une image à `POST /v1/text_to_image` ; `promptText` est facultatif et peut décrire les éléments à séparer.
 
-Le fond compte comme un calque. Runway réserve des crédits pour `maxImages` calques, soit 30 si vous ne changez rien, et vous rend ceux que vous n’utilisez pas.
+`resolution` accepte `auto` (par défaut), `1k`, `1.5k` ou `2k`. `outputFormat` fixe le format de l’image de base, `png` (par défaut) ou `jpeg` ; les calques séparés sont toujours des PNG transparents. `maxImages` fixe le nombre maximal d’images renvoyées, image de base comprise, de 2 à 100 (30 par défaut). `optimizePromptMode` n’est pas pris en charge.
+
+::sample seedream-layers
+
+La tâche terminée a les mêmes champs `output` et `layers` que Seedream 5 Pro Layers. Chaque image renvoyée est facturée : un `maxImages` plus bas réduit donc les crédits nécessaires pour lancer la tâche. Consultez les [exigences des images d’entrée](/assets/inputs#seedream-layers-inputs) et les [tarifs](/guides/pricing#seedream-5-5-layers).
 
 ## Limites d’entrée {#input-limits}
 
@@ -45,7 +48,7 @@ Le fond compte comme un calque. Runway réserve des crédits pour `maxImages` ca
 
 | | |
 | --- | --- |
-| 1K et 1,5K | 2 crédits par calque |
+| 1K et 1,5K | 2 crédits par calque |
 | 2K et automatique | 4 crédits par calque |
 | Votre image | 0,8 crédit |
 

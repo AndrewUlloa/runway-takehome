@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Eleven v3
-summary: Fala expressiva a partir de roteiros de até 5.000 caracteres.
+summary: Fala expressiva, com marcações de áudio como [laughs] e [whispers] no roteiro.
 type: model
 makes: audio
 added: 2026-07-30
@@ -19,11 +18,6 @@ Criado por: ElevenLabs
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Fala](/guides/audio) a partir de um roteiro.
-- Tags como `[laughs]` e `[whispers]` no roteiro.
 
 ## Limites de entrada {#input-limits}
 

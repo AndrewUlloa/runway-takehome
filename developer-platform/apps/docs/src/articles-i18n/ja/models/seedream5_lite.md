@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Seedream 5.0 Lite
-summary: テキスト、または最大14点の参照画像から画像を作ります。
+summary: 複数の画像の融合と参照画像による編集ができる画像生成。
 type: model
 makes: image
 added: 2026-07-10
@@ -19,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
 
 ## 入力の上限 {#input-limits}
 

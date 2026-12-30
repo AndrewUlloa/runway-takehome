@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Eleven v3
-summary: 最大5,000文字の台本を、表情豊かに読み上げます。
+summary: 表現豊かな音声。台本に[laughs]や[whispers]などの音声タグを入れられます。
 type: model
 makes: audio
 added: 2026-07-30
@@ -19,11 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- 台本を[読み上げる](/guides/audio)。
-- 台本に入れる`[laughs]`や`[whispers]`などのタグ。
 
 ## 入力の上限 {#input-limits}
 

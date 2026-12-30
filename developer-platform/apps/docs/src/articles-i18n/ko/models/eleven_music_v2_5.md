@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Eleven Music v2.5
-summary: 최대 10분 길이의 노래와 연주곡을 만듭니다.
+summary: 텍스트 설명으로 최대 10분 길이의 노래와 연주곡을 만듭니다.
 type: model
 makes: audio
 added: 2026-10-26
@@ -19,11 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 설명으로 [음악](/guides/audio) 만들기.
-- 최대 30개 파트로 된 구성. 파트마다 텍스트와 스타일을 따로 정할 수 있습니다.
 
 ## 입력 한도 {#input-limits}
 

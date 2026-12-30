@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Kling 3.0 Pro
-summary: 텍스트나 이미지로 3~15초 길이의 1080p 동영상을 만듭니다.
+summary: 텍스트와 이미지로 만드는 3~15초 1080p 동영상입니다. 오디오와 멀티샷 프롬프트를 선택할 수 있습니다.
 type: model
 makes: video
 added: 2026-10-13
@@ -20,13 +19,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [텍스트에서 동영상 만들기](/guides/video).
-- [이미지로 동영상 만들기](/guides/video). 이미지를 첫 프레임이나 마지막 프레임으로 씁니다.
-
-`audio`를 `false`로 설정하지 않는 한 소리가 들어갑니다.
 
 ## 입력 한도 {#input-limits}
 

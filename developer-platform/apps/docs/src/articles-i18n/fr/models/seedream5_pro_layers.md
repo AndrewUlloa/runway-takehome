@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Seedream 5 Pro Layers
-summary: Sépare une image en un fond et 16 calques au maximum.
+summary: Séparez une image source en une image de base et des calques transparents modifiables.
 type: model
 makes: image
 added: 2026-11-10
@@ -20,11 +19,15 @@ Créé par: ByteDance
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
+## Seedream 5 Pro Layers {#seedream-5-pro-layers}
 
-- Sépare une image en [calques](/guides/image).
+Seedream 5 Pro Layers (`seedream5_pro_layers`) sépare une image source en une image de base et des calques transparents modifiables. Envoyez une image à `POST /v1/text_to_image` ; `promptText` est facultatif et peut décrire comment découper l’image. Le prompt par défaut demande au modèle de la découper automatiquement.
 
-Le fond compte comme un calque. Runway réserve des crédits pour 17 calques et vous rend ceux que vous n’utilisez pas.
+`resolution` accepte `auto` (par défaut), `1k`, `1.5k` ou `2k`. `optimizePromptMode` accepte `standard` (par défaut) ou `fast`. `outputFormat` fixe le format de l’image de base, `png` (par défaut) ou `jpeg` ; les calques séparés sont toujours des PNG transparents. La requête renvoie une seule décomposition, quelle que soit la résolution.
+
+::sample seedream-pro-layers
+
+Quand la tâche réussit, `output` contient les URL des images et `layers` décrit les calques séparés. L’`uri` de chaque calque correspond à l’URL de sortie au même index. Les détails d’un calque peuvent inclure un `name`, un `zIndex` (ordre d’empilement) et une `boundingBox` en coordonnées absolues et normalisées. Consultez les [exigences des images d’entrée](/assets/inputs#seedream-layers-inputs) et les [tarifs](/guides/pricing#seedream-5-pro-layers).
 
 ## Limites d’entrée {#input-limits}
 
@@ -45,7 +48,7 @@ Le fond compte comme un calque. Runway réserve des crédits pour 17 calques et
 
 | | |
 | --- | --- |
-| 1K et 1,5K | 3 crédits par calque |
+| 1K et 1,5K | 3 crédits par calque |
 | 2K et automatique | 5 crédits par calque |
 
 ## Règles d’utilisation {#usage-rules}

@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Nano Banana Pro
-summary: 참조 이미지를 최대 14장 써서 최대 4K 이미지를 만듭니다.
+summary: 4K 해상도를 지원하는 이미지 생성입니다.
 type: model
 makes: image
 added: 2026-04-30
@@ -20,9 +19,7 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
+- [가이드](https://help.runwayml.com/hc/en-us/articles/50317213804435-Creating-images-with-Nano-Banana)
 
 ## 입력 한도 {#input-limits}
 
@@ -45,7 +42,7 @@ related:
 
 | | |
 | --- | --- |
-| 1K 및 2K | 장당 20크레딧($0.20) |
+| 1K 및 2K | 이미지당 20 크레딧($0.20) |
 | 4K | 장당 40크레딧($0.40) |
 
 ## 사용 규칙 {#usage-rules}

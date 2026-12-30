@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Ideogram 4.5
-summary: 文字がはっきり読める画像を作り、丁寧に編集します。
+summary: 読みやすい文字とレイアウトの画像生成。最大5枚の参照画像を使え、精密な編集やマスク編集ができます。
 type: model
 makes: image
 added: 2026-10-12
@@ -19,13 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
-- マスクで画像の一部を、`preciseEdit`で細かい部分を変えられます。
-
-品質は、参照画像を送ると`medium`、送らないと`high`になります。`very_low`には参照画像が必要です。
 
 ## 入力の上限 {#input-limits}
 

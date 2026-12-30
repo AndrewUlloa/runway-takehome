@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Gen-4 Turbo
-summary: Le moyen le plus rapide de Runway pour animer une image.
+summary: Le modèle image vers vidéo le plus rapide de Runway.
 type: model
 makes: video
 added: 2025-04-04
@@ -21,9 +20,7 @@ Créé par: Runway
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [Image vers vidéo](/guides/video), avec votre image comme première image.
+- [Guide](https://help.runwayml.com/hc/en-us/articles/37327109429011-Creating-with-Gen-4)
 
 ## Limites d’entrée {#input-limits}
 

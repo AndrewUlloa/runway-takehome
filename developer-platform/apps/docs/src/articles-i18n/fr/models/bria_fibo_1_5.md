@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: FIBO 1.5
-summary: Des images d’un modèle entraîné uniquement sur des œuvres sous licence.
+summary: Génération d’images entraînée uniquement sur des données sous licence, en 1 MP ou 4 MP, dans neuf formats, avec une image de référence facultative.
 type: model
 makes: image
 added: 2026-10-08
@@ -20,10 +19,6 @@ Créé par: Bria
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [Des images](/guides/image) à partir d’un prompt, avec ou sans références.
-
 ## Limites d’entrée {#input-limits}
 
 | | |
@@ -37,7 +32,7 @@ Créé par: Bria
 | | |
 | --- | --- |
 | 1K | `1024:1024`, `768:1152`, `1152:768`, `768:1024`, `1024:768`, `768:960`, `960:768`, `576:1024`, `1024:576` |
-| 1,5K | `1536:2048`, `2048:1536`, `1536:1920`, `1920:1536`, `1152:2048`, `2048:1152` |
+| 1.5K | `1536:2048`, `2048:1536`, `1536:1920`, `1920:1536`, `1152:2048`, `2048:1152` |
 | 2K | `2048:2048`, `1536:2304`, `2304:1536` |
 | Fichiers | PNG, JPEG |
 

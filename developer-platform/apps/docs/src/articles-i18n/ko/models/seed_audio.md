@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Seed Audio 1.0
-summary: 텍스트로 음성, 효과음, 장면 전체의 소리를 만듭니다.
+summary: 텍스트로 만드는 음성, 효과음, 오디오 장면입니다. 복제한 목소리도 사용할 수 있습니다.
 type: model
 makes: audio
 added: 2026-06-30
@@ -20,11 +19,7 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
-
-- 대본으로 [음성](/guides/audio) 만들기.
-- 설명으로 [효과음](/guides/audio) 만들기.
-- 직접 준비한 녹음의 목소리로 읽습니다. 먼저 [허락을 받으세요](/policies/usage-rules).
+- [효과음](/api/sound-effect)
 
 ## 입력 한도 {#input-limits}
 

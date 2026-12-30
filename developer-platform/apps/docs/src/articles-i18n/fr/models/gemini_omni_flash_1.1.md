@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Gemini Omni Flash 1.1
-summary: Des vidéos jusqu’en 4K, à partir de textes, d’images ou de clips.
+summary: Vidéo multimodale avec audio natif, ancrage dans le monde réel et contrôle cinématographique.
 type: model
 makes: video
 added: 2026-08-27
@@ -20,13 +19,6 @@ Créé par: Google
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [Texte vers vidéo](/guides/video), à partir d’un prompt.
-- [Image vers vidéo](/guides/video), avec votre image comme première ou dernière image.
-- Vidéo vers vidéo, pour modifier une vidéo ou la suivre.
-- Modifiez une vidéo ou prolongez-la, avec `mode` réglé sur `edit` ou `extend`.
 
 ## Limites d’entrée {#input-limits}
 
@@ -53,7 +45,7 @@ Créé par: Google
 | 720p | 10 crédits par seconde, soit 0,10 $ |
 | 1080p | 15 crédits par seconde, soit 0,15 $ |
 | 4K | 30 crédits par seconde, soit 0,30 $ |
-| Chaque image | 1 crédit |
+| Par image | 1 crédit |
 | Vidéo d’entrée | 1 crédit pour chacune de ses secondes |
 
 ## Règles d’utilisation {#usage-rules}

@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Seedream 5 Pro Layers
-summary: 이미지를 배경과 최대 16개의 레이어로 나눕니다.
+summary: 원본 이미지를 기본 이미지와 편집 가능한 투명 레이어로 나눕니다.
 type: model
 makes: image
 added: 2026-11-10
@@ -20,11 +19,15 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
+## Seedream 5 Pro Layers {#seedream-5-pro-layers}
 
-- 이미지 한 장을 [레이어](/guides/image)로 나누기.
+Seedream 5 Pro Layers(`seedream5_pro_layers`)는 원본 이미지 한 장을 기본 이미지와 편집 가능한 투명 레이어로 나눕니다. 이미지 한 장을 `POST /v1/text_to_image`로 보내세요. `promptText`는 선택 사항이며 이미지를 나누는 방법을 설명할 수 있습니다. 기본 프롬프트는 모델에 이미지를 자동으로 나누도록 요청합니다.
 
-배경도 레이어 하나로 셉니다. Runway는 레이어 17개의 크레딧을 잡아 두고 쓰지 않은 만큼 돌려줍니다.
+`resolution`은 `auto`(기본값), `1k`, `1.5k`, `2k`를 받습니다. `optimizePromptMode`는 `standard`(기본값) 또는 `fast`를 받습니다. `outputFormat`은 기본 이미지 형식을 `png`(기본값) 또는 `jpeg`로 정하며, 분리된 레이어는 항상 투명 PNG입니다. 해상도와 관계없이 요청 하나는 분해 결과 하나를 반환합니다.
+
+::sample seedream-pro-layers
+
+작업이 성공하면 `output`에는 이미지 URL이, `layers`에는 분리된 레이어의 설명이 들어 있습니다. 각 레이어의 `uri`는 같은 인덱스의 출력 URL과 일치합니다. 레이어 세부 정보에는 `name`, `zIndex`(쌓이는 순서), 절대 좌표와 정규화 좌표의 `boundingBox`가 포함될 수 있습니다. [이미지 입력 요구 사항](/assets/inputs#seedream-layers-inputs)과 [요금](/guides/pricing#seedream-5-pro-layers)을 참고하세요.
 
 ## 입력 한도 {#input-limits}
 
@@ -45,7 +48,7 @@ related:
 
 | | |
 | --- | --- |
-| 1K 및 1.5K | 레이어당 3크레딧 |
+| 1K 및 1.5K | 레이어당 3 크레딧 |
 | 2K 및 자동 | 레이어당 5크레딧 |
 
 ## 사용 규칙 {#usage-rules}

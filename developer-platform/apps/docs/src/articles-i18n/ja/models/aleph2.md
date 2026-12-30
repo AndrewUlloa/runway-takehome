@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Aleph 2.0
-summary: 手持ちの動画を、プロンプトで変えます。
+summary: キーフレームで制御できる、Runwayの主力インコンテキスト動画編集モデル。
 type: model
 makes: video
 added: 2026-06-02
@@ -21,12 +20,8 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
-
-- プロンプト、または自分で編集した最大5枚のフレームから[動画を変える](/guides/video#edit-a-video-you-have)。
-- ProRes、連番PNG、HDRなどの[編集用ファイル](/guides/professional-outputs)。
-
-結果は元の動画の長さとサイズを保ちます（最大1080p）。元の動画は2～30秒、1秒30フレーム以下です。
+- [出力形式](/guides/professional-outputs#editorial-containers)
+- [ガイド](https://help.runwayml.com/hc/en-us/articles/51683104370451-Creating-with-Edit-Studio)
 
 ## 入力の上限 {#input-limits}
 

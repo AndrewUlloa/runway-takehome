@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Hunyuan 3D 3.1 Pro
-summary: 텍스트나 최대 8개 각도의 이미지로 3D 오브젝트를 만듭니다.
+summary: 텍스트나 최대 8개 시점의 이미지로 GLB 메시를 생성합니다. 텍스처 포함 또는 형상만 출력할 수 있고 PBR 재질을 추가할 수 있습니다.
 type: model
 makes: 3d
 updated: 2026-12-30
@@ -19,12 +18,7 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
-
-- [텍스트로 3D 만들기](/guides/3d).
-- [이미지로 3D 만들기](/guides/3d).
-
-빛에 반응하는 재질은 `enablePbr`로 켭니다. 정면 이미지를 넣으세요. 이미지는 각 변이 128~5,000픽셀이고 최대 8 MB입니다.
+- [3D 메시 생성](/guides/models#3d-mesh-generation)
 
 ## 입력 한도 {#input-limits}
 
@@ -38,7 +32,7 @@ related:
 
 | | |
 | --- | --- |
-| 면 개수 | 40,000~1,500,000 |
+| 면 수 | 40,000~1,500,000 |
 | 파일 | GLB |
 
 ## 가격 {#price}
@@ -67,7 +61,3 @@ related:
 ### 이미지에서 {#from-images}
 
 ::sample image-to-mesh--hunyuan_3d_3_1_pro
-
-## 두 각도의 이미지 보내기 {#send-two-views}
-
-::sample mesh-from-two-views

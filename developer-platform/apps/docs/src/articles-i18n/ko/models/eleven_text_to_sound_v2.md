@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: ElevenLabs Sound Effects
-summary: 텍스트로 최대 30초 길이의 효과음을 만듭니다.
+summary: 텍스트를 효과음으로 바꿉니다.
 type: model
 makes: audio
 added: 2025-10-09
@@ -19,13 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 설명으로 [효과음](/guides/audio) 만들기.
-- `loop`를 `true`로 설정해 끊김 없이 반복되는 소리를 만듭니다.
-
-`duration`이 없으면 Runway가 30크레딧을 잡아 두고 쓰지 않은 만큼 돌려줍니다.
 
 ## 입력 한도 {#input-limits}
 

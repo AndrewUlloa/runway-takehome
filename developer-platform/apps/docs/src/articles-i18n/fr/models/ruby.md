@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Ruby
-summary: Convertit une vidéo ordinaire en HDR.
+summary: Convertissez une vidéo SDR en véritable HDR, livrée en HEVC, ProRes ou suite d’images EXR.
 type: model
 makes: upscale
 added: 2026-08-20
@@ -19,13 +18,6 @@ Créé par: Runway
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [Convertit une vidéo en HDR](/guides/upscale-hdr).
-- Des fichiers HEVC, ProRes ou EXR. Voir [HDR](/guides/upscale-hdr).
-
-La vidéo ne peut pas déjà être en HDR.
 
 ## Limites d’entrée {#input-limits}
 

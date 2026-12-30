@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Tripo H3.1
-summary: Des objets 3D à partir d’un texte ou de 4 vues au maximum.
+summary: Générez un maillage GLB à partir d’un texte ou de quatre vues maximum, avec textures, matériaux PBR et géométrie détaillée en option.
 type: model
 makes: 3d
 updated: 2026-12-30
@@ -19,12 +18,7 @@ Créé par: Tripo
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [Texte vers 3D](/guides/3d).
-- [Images vers 3D](/guides/3d).
-
-Les textures sont activées, sauf si vous réglez `texture` et `pbr` sur `false`. Avec plusieurs images, nommez chaque vue dans `type`.
+- [Génération de maillages 3D](/guides/models#3d-mesh-generation)
 
 ## Limites d’entrée {#input-limits}
 
@@ -38,7 +32,7 @@ Les textures sont activées, sauf si vous réglez `texture` et `pbr` sur `false`
 
 | | |
 | --- | --- |
-| Nombre de faces | 1 000 à 2 000 000 |
+| Faces | De 1 000 à 2 000 000 |
 | Fichier | GLB |
 
 ## Prix {#price}

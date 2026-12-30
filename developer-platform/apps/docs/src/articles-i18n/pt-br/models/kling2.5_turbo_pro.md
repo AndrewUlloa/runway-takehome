@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Kling 2.5 Turbo Pro
-summary: Vídeo de 5 ou 10 segundos, a partir de texto ou imagem.
+summary: Vídeo de 5 ou 10 segundos a partir de texto ou imagem, com último quadro opcional.
 type: model
 makes: video
 added: 2026-10-13
@@ -20,11 +19,6 @@ Criado por: Kling
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro ou último quadro.
 
 ## Limites de entrada {#input-limits}
 

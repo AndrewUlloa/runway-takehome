@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Nano Banana
-summary: 画像を均一料金で作成、編集します。
+summary: どの解像度でも同じ料金の画像生成と編集。
 type: model
 makes: image
 added: 2025-09-23
@@ -19,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
 
 ## 入力の上限 {#input-limits}
 

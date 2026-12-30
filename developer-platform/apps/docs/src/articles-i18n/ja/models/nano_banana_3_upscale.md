@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Nano Banana 3 Upscale
-summary: 画像を2K、4K、8Kのいずれかに拡大します。
+summary: 1枚の画像をアップスケールします。
 type: model
 makes: upscale
 updated: 2026-12-30
@@ -19,11 +18,15 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
+## Nano Banana 3 Upscale {#nano-banana-3-upscale}
 
-- [画像を拡大する](/guides/upscale-hdr)。
+Nano Banana 3 Upscale（`nano_banana_3_upscale`）は、`POST /v1/image_upscale`で1枚の画像をアップスケールします。`resolution`で出力サイズを`2k`（既定）、`4k`、`8k`から選びます。出力は入力のアスペクト比を保ちます。
 
-元の画像は、選ぶサイズより小さくなければなりません。縦横比は変わりません。
+入力は、選んだサイズより小さい必要があります。幅×高さが2048×2048、4096×4096、8192×8192ピクセルに達すると、その画像はそれぞれ2K、4K、8Kと見なされます。すでに満たしているサイズをリクエストすると400が返されます。
+
+::sample nano-banana-upscale
+
+[料金](/guides/pricing#image-upscale-pricing)をご覧ください。
 
 ## 入力の上限 {#input-limits}
 

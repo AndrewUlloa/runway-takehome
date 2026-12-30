@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Seedream 5.0 Lite
-summary: Des images à partir d’un texte ou de 14 références au maximum.
+summary: Génération d’images avec fusion de plusieurs images et édition par références.
 type: model
 makes: image
 added: 2026-07-10
@@ -20,10 +19,6 @@ Créé par: ByteDance
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [Des images](/guides/image) à partir d’un prompt, avec ou sans références.
-
 ## Limites d’entrée {#input-limits}
 
 | | |
@@ -38,7 +33,7 @@ Créé par: ByteDance
 | --- | --- |
 | 2K | `2048:2048`, `2304:1728`, `1728:2304`, `2848:1600`, `1600:2848`, `2496:1664`, `1664:2496`, `3136:1344` |
 | 4K | `3072:3072`, `3456:2592`, `2592:3456`, `4096:2304`, `2304:4096`, `3744:2496`, `2496:3744`, `4704:2016` |
-| Images par requête | 1 à 4 |
+| Images par requête | De 1 à 4 |
 | Fichiers | PNG, JPEG |
 
 ## Prix {#price}

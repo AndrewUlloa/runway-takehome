@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Ruby
-summary: 通常の動画をHDRに変換します。
+summary: SDRの動画を本物のHDRに変換し、HEVC、ProRes、またはEXRシーケンスで出力します。
 type: model
 makes: upscale
 added: 2026-08-20
@@ -19,13 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- [動画をHDRに変換する](/guides/upscale-hdr)。
-- HEVC、ProRes、EXRのファイル。[HDR](/guides/upscale-hdr)をご覧ください。
-
-すでにHDRの動画は使えません。
 
 ## 入力の上限 {#input-limits}
 

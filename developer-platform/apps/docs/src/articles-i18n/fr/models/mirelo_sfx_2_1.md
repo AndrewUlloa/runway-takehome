@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Mirelo SFX 2.1
-summary: Des effets sonores à partir d’un texte, ou adaptés à une vidéo.
+summary: Le dernier modèle d’effets sonores de Mirelo : un son stéréo rapide et de haute qualité, à partir d’un texte ou synchronisé avec une vidéo, de 10 minutes maximum. La sortie ne contient que l’audio.
 type: model
 makes: audio
 added: 2026-12-15
@@ -19,14 +18,6 @@ Créé par: Mirelo
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [Des effets sonores](/guides/audio) à partir d’une description.
-- Du son adapté à une vidéo que vous envoyez.
-- Jusqu’à 4 versions à la fois, avec `numVariants`.
-
-À partir d’une vidéo, vous recevez seulement le son. La vidéo peut durer 10 minutes, et `duration` ne peut pas la dépasser.
 
 ## Limites d’entrée {#input-limits}
 

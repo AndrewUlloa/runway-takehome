@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Tripo H3.1
-summary: 텍스트나 최대 4개 각도의 이미지로 3D 오브젝트를 만듭니다.
+summary: 텍스트나 최대 4개 시점의 이미지로 GLB 메시를 생성합니다. 텍스처, PBR 재질, 세밀한 형상을 선택할 수 있습니다.
 type: model
 makes: 3d
 updated: 2026-12-30
@@ -19,12 +18,7 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
-
-- [텍스트로 3D 만들기](/guides/3d).
-- [이미지로 3D 만들기](/guides/3d).
-
-`texture`와 `pbr`를 모두 `false`로 설정하지 않는 한 텍스처가 들어갑니다. 이미지가 여러 장이면 `type`에 각 각도를 적으세요.
+- [3D 메시 생성](/guides/models#3d-mesh-generation)
 
 ## 입력 한도 {#input-limits}
 
@@ -38,7 +32,7 @@ related:
 
 | | |
 | --- | --- |
-| 면 개수 | 1,000~2,000,000 |
+| 면 수 | 1,000~2,000,000 |
 | 파일 | GLB |
 
 ## 가격 {#price}

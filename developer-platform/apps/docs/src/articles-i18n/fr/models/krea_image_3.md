@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Krea Image 3
-summary: Des images 2K stylisées, avec 7 références au maximum.
+summary: Génération et édition d’images 2K avec direction artistique, 7 références maximum et un mode de réflexion approfondie en option.
 type: model
 makes: image
 added: 2026-12-17
@@ -19,12 +18,6 @@ Créé par: Krea
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [Des images](/guides/image) à partir d’un prompt, avec ou sans références.
-
-Réglez `thinkingMode` sur `high` pour les prompts plus difficiles. Le prix ne change pas.
 
 ## Limites d’entrée {#input-limits}
 

@@ -1,14 +1,13 @@
 ---
-outdated: true
 title: Characters
-summary: Un personnage qui parle, en direct ou dans une vidéo.
+summary: Générez une vidéo d’un personnage qui parle à partir d’un script ou d’un fichier audio.
 type: model
 makes: realtime
 added: 2026-08-06
 updated: 2026-12-30
 related:
   - /characters/quickstart: Parler à un personnage en quelques minutes
-  - /guides/pricing#characters: Ce que coûte une session
+  - /guides/pricing#real-time-pricing: Ce que coûte une session
 ---
 
 ```facts
@@ -19,12 +18,7 @@ Créé par: Runway
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [Une conversation en direct](/characters) avec une personne sur votre site.
-- Une vidéo du personnage qui lit votre script ou suit votre enregistrement.
-
-Une session en direct dure de 10 secondes à 30 minutes. La personne voit et entend le personnage, et il lui répond.
+- [Guide](/characters)
 
 ## Limites d’entrée {#input-limits}
 

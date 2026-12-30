@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Grok Imagine Video 1.5 Lite
-summary: 1~15초 동영상을 빠르고 저렴하게 만듭니다.
+summary: 텍스트나 시작 프레임으로 480p, 720p, 1080p 동영상을 더 빠르고 저렴하게 만듭니다.
 type: model
 makes: video
 added: 2026-10-01
@@ -20,13 +19,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [텍스트에서 동영상 만들기](/guides/video).
-- [이미지로 동영상 만들기](/guides/video). 이미지를 첫 프레임으로 씁니다.
-
-1080p는 720p로 만든 다음 확대합니다.
 
 ## 입력 한도 {#input-limits}
 

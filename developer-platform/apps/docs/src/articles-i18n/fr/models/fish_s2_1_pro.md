@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Fish Audio S2.1 Pro
-summary: De la parole, à partir de scripts de 5 000 caractères au maximum.
+summary: Une voix expressive à partir de scripts de 5 000 caractères maximum, dirigée avec des indications entre crochets comme [curious] ou [confident].
 type: model
 makes: audio
 added: 2026-12-17
@@ -20,11 +19,6 @@ Créé par: Fish Audio
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [De la parole](/guides/audio) à partir d’un script.
-- Des indications entre crochets, comme `[curious]` ou `[confident]`.
-
 ## Limites d’entrée {#input-limits}
 
 | | |
@@ -42,7 +36,7 @@ Créé par: Fish Audio
 | | |
 | --- | --- |
 | Parole | 4 crédits pour 1 000 caractères |
-| Minimum à payer | 1 crédit |
+| Minimum à payer | 1 crédit |
 
 ## Règles d’utilisation {#usage-rules}
 

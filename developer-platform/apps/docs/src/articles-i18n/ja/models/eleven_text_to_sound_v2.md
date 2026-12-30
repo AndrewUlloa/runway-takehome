@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: ElevenLabs Sound Effects
-summary: テキストから、最長30秒の効果音を作ります。
+summary: テキストを効果音に変えます。
 type: model
 makes: audio
 added: 2025-10-09
@@ -19,13 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- 説明文から[効果音](/guides/audio)を作る。
-- `loop`を`true`にすると、途切れずに繰り返せる音を作れます。
-
-`duration`を指定しないと、Runwayは30クレジットを確保し、使わなかった分を戻します。
 
 ## 入力の上限 {#input-limits}
 

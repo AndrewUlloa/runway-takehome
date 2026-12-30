@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Kling 4.0 Flash
-summary: 더 빠른 Kling 4.0입니다. 720p, 3~20초 동영상을 만듭니다.
+summary: 텍스트, 첫 프레임, 이미지 및 동영상 참조로 만드는 3~20초 720p 동영상입니다. 원본 동영상 편집도 지원합니다.
 type: model
 makes: video
 added: 2026-11-05
@@ -21,13 +20,7 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [텍스트에서 동영상 만들기](/guides/video).
-- [이미지로 동영상 만들기](/guides/video). 이미지를 첫 프레임으로 씁니다.
-- 동영상으로 동영상 만들기: 동영상을 바꾸거나 따라 합니다.
-
-소리는 항상 들어갑니다. 입력 동영상은 모두 합쳐 최대 20초까지만 계산합니다.
+- [동영상에서 동영상으로](/api/video-to-video)
 
 ## 입력 한도 {#input-limits}
 

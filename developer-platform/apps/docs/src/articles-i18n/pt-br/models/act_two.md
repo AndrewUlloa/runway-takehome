@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Act-Two
-summary: Move um personagem do jeito que uma pessoa se move no seu vídeo.
+summary: O modelo de captura de movimento da Runway.
 type: model
 makes: video
 added: 2025-07-21
@@ -19,10 +18,6 @@ Criado por: Runway
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Copia uma atuação](/guides/video#move-a-character-with-your-own-acting) para um personagem em uma imagem ou um vídeo.
 
 ## Limites de entrada {#input-limits}
 

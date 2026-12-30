@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Nano Banana 3
-summary: 1K에서 8K까지의 이미지를 만들고 편집합니다.
+summary: 사고 수준을 조절하고 참조를 최대 14개까지 사용할 수 있는 1K~8K 이미지 생성 및 편집입니다.
 type: model
 makes: image
 added: 2026-12-08
@@ -20,14 +19,19 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
+## Nano Banana 3 마스크 편집, 배경, SVG 디자인 {#nano-banana-3-mask-edits-backgrounds-and-svg-designs}
 
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
-- 마스크로 [이미지의 일부 편집하기](/guides/image).
-- `background`를 `transparent`로 설정해 배경을 투명하게 만듭니다.
-- `outputFormat`을 `svg`로 설정해 벡터 편집기에서 열 수 있는 디자인을 만듭니다.
+Nano Banana 3(`nano_banana_3`)는 PNG 이미지를 반환합니다. `POST /v1/text_to_image`에서 다음 항목도 사용할 수 있습니다.
 
-마스크를 쓰려면 참조 이미지 한 장과 크기가 같은 마스크를 보내고 `ratio`는 빼세요. 흰 부분은 바뀌고 검은 부분은 그대로 남습니다.
+- **`maskUri`**: 이미지 한 장의 일부를 편집합니다. 참조 이미지 정확히 한 장과 같은 크기의 마스크를 보내세요. 흰색 영역(투명 마스크에서는 칠한 영역)은 편집되고 검은색 영역은 유지됩니다. 마스크에는 둘 다 있어야 합니다. `ratio`는 생략하세요. 마스크 편집은 이미지의 모양을 유지하며 1K로 렌더링합니다.
+- **`background`**: `transparent`는 알파 채널이 있는 PNG를, `opaque`는 불투명한 배경을 반환합니다. 생략하면 모델이 결정합니다.
+- **`outputFormat: "svg"`**: 편집 가능한 디자인을 만듭니다. 글자와 도형은 SVG 요소로, 그림 부분은 포함된 이미지로 반환되므로 벡터 편집기에서 디자인을 바꿀 수 있습니다. 요청당 1K 또는 2K `ratio`로 디자인 하나를 만들고, 배경을 스스로 고르며, `maskUri`와 함께 사용할 수 없습니다.
+
+::sample nano-banana-mask
+
+::sample nano-banana-svg
+
+[요금](/guides/pricing#image-generation-pricing)을 참고하세요.
 
 ## 입력 한도 {#input-limits}
 
@@ -70,11 +74,3 @@ related:
 ## 코드로 사용해 보기 {#try-it-in-code}
 
 ::sample text-to-image--nano_banana_3
-
-## 마스크로 편집하기 {#edit-with-a-mask}
-
-::sample nano-banana-mask
-
-## SVG 디자인 만들기 {#make-an-svg-design}
-
-::sample nano-banana-svg

@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Eleven Music v2.5
-summary: Músicas cantadas e instrumentais de até 10 minutos.
+summary: Músicas e faixas instrumentais de até 10 minutos a partir de uma descrição em texto.
 type: model
 makes: audio
 added: 2026-10-26
@@ -19,11 +18,6 @@ Criado por: ElevenLabs
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Música](/guides/audio) a partir de uma descrição.
-- Um plano de até 30 partes, cada uma com seu próprio texto e estilo.
 
 ## Limites de entrada {#input-limits}
 

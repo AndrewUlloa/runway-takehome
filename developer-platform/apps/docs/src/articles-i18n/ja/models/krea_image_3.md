@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Krea Image 3
-summary: スタイルを決めた2K画像を、最大7点の参照画像を使って作ります。
+summary: 最大7枚の参照画像を使い、アートディレクションに沿って作る2Kの画像生成と編集。より深く考えるモードも選べます。
 type: model
 makes: image
 added: 2026-12-17
@@ -19,12 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
-
-難しいプロンプトでは`thinkingMode`を`high`にします。料金は変わりません。
 
 ## 入力の上限 {#input-limits}
 

@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Gen-4 Image
-summary: Runway가 직접 만든 이미지 모델입니다. 참조 이미지를 최대 3장 쓸 수 있습니다.
+summary: Runway의 이미지 생성 모델입니다.
 type: model
 makes: image
 added: 2025-05-16
@@ -20,11 +19,7 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
-
-이미지에 `tag`를 붙인 다음 프롬프트에 `@tag`라고 쓰세요.
+- [가이드](https://help.runwayml.com/hc/en-us/articles/40042718905875-Gen-4-Image-References-Guide)
 
 ## 입력 한도 {#input-limits}
 

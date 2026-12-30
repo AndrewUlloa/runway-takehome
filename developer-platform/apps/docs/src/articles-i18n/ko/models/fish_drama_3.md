@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Fish Audio Drama 3
-summary: 한 줄씩 연출하는 음성입니다.
+summary: [small laugh] 같은 대괄호 지시나 속삭임으로 한 줄씩 연출할 수 있는 표현력이 풍부한 음성입니다. 대본은 5,000자까지입니다.
 type: model
 makes: audio
 added: 2026-12-17
@@ -19,11 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 대본으로 [음성](/guides/audio) 만들기.
-- `[small laugh]` 같은 대괄호 지시.
 
 ## 입력 한도 {#input-limits}
 

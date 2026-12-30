@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Gen-4 Turbo
-summary: Runwayで最も速く、画像を動画にします。
+summary: Runwayで最も高速な、画像から動画を作るモデル。
 type: model
 makes: video
 added: 2025-04-04
@@ -21,9 +20,7 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
-
-- [画像から動画へ](/guides/video)。画像を最初のフレームに使います。
+- [ガイド](https://help.runwayml.com/hc/en-us/articles/37327109429011-Creating-with-Gen-4)
 
 ## 入力の上限 {#input-limits}
 

@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Aleph 2.0
-summary: 가지고 있는 동영상을 프롬프트로 바꿉니다.
+summary: 키프레임으로 제어하는 Runway의 대표 인컨텍스트 동영상 편집 모델입니다.
 type: model
 makes: video
 added: 2026-06-02
@@ -21,12 +20,8 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
-
-- 프롬프트나 직접 편집한 최대 5개의 프레임으로 [동영상 바꾸기](/guides/video#edit-a-video-you-have).
-- ProRes, PNG 시퀀스, HDR을 포함한 [편집용 파일](/guides/professional-outputs).
-
-결과는 원본 동영상의 길이와 크기를 1080p까지 유지합니다. 동영상은 2~30초, 초당 30프레임 이하여야 합니다.
+- [출력 형식](/guides/professional-outputs#editorial-containers)
+- [가이드](https://help.runwayml.com/hc/en-us/articles/51683104370451-Creating-with-Edit-Studio)
 
 ## 입력 한도 {#input-limits}
 

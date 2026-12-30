@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Muse Image
-summary: テキストや参照画像から、画像を安く作ります。
+summary: 複数の参照画像を使った画像生成と編集。8種類のアスペクト比に対応します。
 type: model
 makes: image
 added: 2026-08-26
@@ -19,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
 
 ## 入力の上限 {#input-limits}
 

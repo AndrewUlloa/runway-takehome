@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Seedance 2.6
-summary: 소리가 있는 최대 30초, 4K 동영상을 만듭니다.
+summary: ByteDance의 최신 Seedance입니다. 720p, 1080p, 4K에서 최대 30초 동영상을 만들며 네이티브 오디오와 이미지, 동영상, 오디오 참조를 지원합니다.
 type: model
 makes: video
 added: 2026-12-18
@@ -21,14 +20,7 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [텍스트에서 동영상 만들기](/guides/video).
-- [이미지로 동영상 만들기](/guides/video). 이미지를 첫 프레임이나 마지막 프레임으로 씁니다.
-- 동영상으로 동영상 만들기: 동영상을 바꾸거나 따라 합니다.
-- `mode`를 `edit` 또는 `extend`로 설정해 [동영상을 편집하거나 이어 가기](/guides/video#edit-a-video-you-have).
-
-`edit`와 `extend`는 동영상의 비율을 유지하므로 `ratio`는 빼세요. 입력 동영상은 480p 이상이어야 합니다.
+- [가이드](https://help.runwayml.com/hc/en-us/articles/50488490233363-Creating-with-Seedance-2-0)
 
 ## 입력 한도 {#input-limits}
 

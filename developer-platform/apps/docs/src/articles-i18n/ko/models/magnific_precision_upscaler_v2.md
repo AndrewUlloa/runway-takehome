@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Magnific Precision Upscaler
-summary: 이미지를 최대 16배까지 키웁니다.
+summary: 선명도와 그레인을 조절할 수 있는 최대 16배 이미지 업스케일입니다.
 type: model
 makes: upscale
 added: 2026-05-19
@@ -19,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- [이미지 키우기](/guides/upscale-hdr).
 
 ## 입력 한도 {#input-limits}
 

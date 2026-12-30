@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Kling 2.5 Turbo Pro
-summary: テキストまたは画像から、5秒か10秒の動画を作ります。
+summary: テキストと画像から作る5秒または10秒の動画。最後のフレームも指定できます。
 type: model
 makes: video
 added: 2026-10-13
@@ -20,11 +19,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- [画像から動画へ](/guides/video)。画像を最初か最後のフレームに使います。
 
 ## 入力の上限 {#input-limits}
 

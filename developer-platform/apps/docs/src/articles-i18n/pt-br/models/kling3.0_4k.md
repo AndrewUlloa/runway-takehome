@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Kling 3.0 4K
-summary: Vídeo em 4K de 3 a 15 segundos, a partir de texto ou imagem.
+summary: Vídeo 4K de 3 a 15 segundos a partir de texto ou imagem, com áudio e prompts de várias tomadas opcionais.
 type: model
 makes: video
 added: 2026-10-13
@@ -20,13 +19,6 @@ Criado por: Kling
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro ou último quadro.
-
-O preço é o mesmo com ou sem som.
 
 ## Limites de entrada {#input-limits}
 

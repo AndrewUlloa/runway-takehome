@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Grok Imagine Video 1.5 Lite
-summary: 1～15秒の動画を、速く安く作ります。
+summary: テキストまたは開始フレームから、より速く低コストで作る480p、720p、1080pの動画。
 type: model
 makes: video
 added: 2026-10-01
@@ -20,13 +19,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- [画像から動画へ](/guides/video)。画像を最初のフレームに使います。
-
-1080pの動画は、720pで作ってから拡大します。
 
 ## 入力の上限 {#input-limits}
 

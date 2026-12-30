@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Fish Audio Drama 3
-summary: 1行ずつ演出できる読み上げです。
+summary: [small laugh]のような角かっこの指示やささやき声で、1行ずつ演出できる表現豊かな音声。台本は5,000文字までです。
 type: model
 makes: audio
 added: 2026-12-17
@@ -19,11 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- 台本を[読み上げる](/guides/audio)。
-- `[small laugh]`のような、角かっこの指示。
 
 ## 入力の上限 {#input-limits}
 

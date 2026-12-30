@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Seedance 2.0 Mini
-summary: 가장 저렴한 Seedance 2.0입니다. 480p와 720p를 지원합니다.
+summary: Seedance 2.0 중 비용 효율이 가장 높은 등급입니다. 480p와 720p의 영화 같은 동영상을 만들며 길이, 화면비, 참조를 설정하고 오디오를 선택할 수 있습니다.
 type: model
 makes: video
 added: 2026-06-26
@@ -21,13 +20,7 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [텍스트에서 동영상 만들기](/guides/video).
-- [이미지로 동영상 만들기](/guides/video). 이미지를 첫 프레임이나 마지막 프레임으로 씁니다.
-- 동영상으로 동영상 만들기: 동영상을 바꾸거나 따라 합니다.
-
-`bitrate`를 `high`로 설정하면 파일은 커지지만 세부가 더 많이 남습니다. 가격은 같습니다.
+- [가이드](https://help.runwayml.com/hc/en-us/articles/50488490233363-Creating-with-Seedance-2-0)
 
 ## 입력 한도 {#input-limits}
 

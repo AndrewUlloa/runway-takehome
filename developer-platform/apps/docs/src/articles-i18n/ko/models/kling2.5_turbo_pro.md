@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Kling 2.5 Turbo Pro
-summary: 텍스트나 이미지로 5초 또는 10초 동영상을 만듭니다.
+summary: 텍스트와 이미지로 5초 또는 10초 동영상을 만들며, 마지막 프레임을 지정할 수 있습니다.
 type: model
 makes: video
 added: 2026-10-13
@@ -20,11 +19,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [텍스트에서 동영상 만들기](/guides/video).
-- [이미지로 동영상 만들기](/guides/video). 이미지를 첫 프레임이나 마지막 프레임으로 씁니다.
 
 ## 입력 한도 {#input-limits}
 

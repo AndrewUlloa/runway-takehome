@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Ideogram Vector
-summary: Desenhos em SVG a partir de texto ou de uma imagem.
+summary: Ilustrações SVG escaláveis a partir de texto e até 5 referências, ou uma imagem de origem convertida em arte vetorial.
 type: model
 makes: image
 added: 2026-10-28
@@ -20,20 +19,13 @@ Criado por: Ideogram
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Imagens](/guides/image) a partir de um prompt, com ou sem referências.
-- Transforma uma imagem em SVG.
-
-Cada requisição cria um SVG.
-
 ## Limites de entrada {#input-limits}
 
 | | |
 | --- | --- |
 | Prompt | Até 9.500 caracteres |
 | Imagens de referência | Até 5 |
-| Imagem | Só 1 |
+| Imagem | US$ 0,25 |
 | Tamanho da imagem | 16 MB por link, 200 MB por upload, 5 MB como data URI |
 
 ## Saída {#output}

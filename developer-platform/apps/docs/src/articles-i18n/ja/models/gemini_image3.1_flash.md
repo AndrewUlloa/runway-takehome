@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Nano Banana 2
-summary: 512ピクセルから4Kまでの画像をすばやく作ります。
+summary: 512pxから4Kまでの解像度を選べる高速な画像生成。
 type: model
 makes: image
 added: 2026-07-17
@@ -19,12 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
-
-APIには8Kのサイズもありますが、料金は公開されていません。
 
 ## 入力の上限 {#input-limits}
 

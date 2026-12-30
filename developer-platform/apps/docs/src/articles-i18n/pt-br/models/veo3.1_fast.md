@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Veo 3.1 Fast
-summary: Um Veo 3.1 mais rápido, com som e fala.
+summary: Geração de vídeo mais rápida com áudio e fala.
 type: model
 makes: video
 added: 2025-10-15
@@ -20,11 +19,6 @@ Criado por: Google
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro ou último quadro.
 
 ## Limites de entrada {#input-limits}
 

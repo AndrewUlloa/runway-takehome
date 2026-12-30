@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Gemini Omni 1.2 Flash
-summary: Crée, modifie et prolonge des vidéos, jusqu’en 4K.
+summary: Génération de vidéos de 360p à 4K à partir de texte, d’images clés ou de références, avec édition et prolongation de vidéos.
 type: model
 makes: video
 added: 2026-11-05
@@ -21,14 +20,7 @@ Créé par: Google
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [Texte vers vidéo](/guides/video), à partir d’un prompt.
-- [Image vers vidéo](/guides/video), avec votre image comme première ou dernière image.
-- Vidéo vers vidéo, pour modifier une vidéo ou la suivre.
-- Modifiez une vidéo ou prolongez-la, avec `mode` réglé sur `edit` ou `extend`.
-
-Avec `duration` réglé sur `auto`, Runway réserve des crédits pour 15 secondes et vous rend ceux que vous n’utilisez pas.
+- [Vidéo vers vidéo](/api/video-to-video)
 
 ## Limites d’entrée {#input-limits}
 
@@ -55,7 +47,7 @@ Avec `duration` réglé sur `auto`, Runway réserve des crédits pour 15 second
 | 720p | 7 crédits par seconde, soit 0,07 $ |
 | 1080p | 10 crédits par seconde, soit 0,10 $ |
 | 4K | 21 crédits par seconde, soit 0,21 $ |
-| Chaque image | 1 crédit |
+| Par image | 1 crédit |
 | Vidéo d’entrée | 1 crédit pour chacune de ses secondes |
 | Minimum à payer | 6 crédits, soit 0,06 $ |
 

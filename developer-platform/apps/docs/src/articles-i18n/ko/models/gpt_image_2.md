@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: GPT Image 2
-summary: 최대 4K 이미지를 만들고 편집합니다.
+summary: 최대 4K의 이미지 생성 및 편집입니다.
 type: model
 makes: image
 added: 2026-04-23
@@ -19,12 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
-
-품질은 바꾸지 않으면 `high`입니다. `ratio`가 `auto`이면 4K와 가격이 같습니다.
 
 ## 입력 한도 {#input-limits}
 

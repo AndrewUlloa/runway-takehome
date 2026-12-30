@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Nano Banana 2
-summary: 512픽셀부터 4K까지의 이미지를 빠르게 만듭니다.
+summary: 512px부터 4K까지 해상도를 고를 수 있는 빠른 이미지 생성입니다.
 type: model
 makes: image
 added: 2026-07-17
@@ -19,12 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
-
-API에는 8K 크기도 있지만 가격은 공개되지 않았습니다.
 
 ## 입력 한도 {#input-limits}
 

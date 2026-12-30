@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Eleven v4 Turbo
-summary: Fala expressiva que começa antes.
+summary: Fala expressiva de baixa latência com marcações de áudio como [laughs] e [whispers], em roteiros de até 2.500 caracteres.
 type: model
 makes: audio
 added: 2026-11-10
@@ -19,13 +18,6 @@ Criado por: ElevenLabs
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Fala](/guides/audio) a partir de um roteiro.
-- Tags como `[laughs]` e `[whispers]` no roteiro.
-
-Um roteiro pode ter 2.500 caracteres.
 
 ## Limites de entrada {#input-limits}
 

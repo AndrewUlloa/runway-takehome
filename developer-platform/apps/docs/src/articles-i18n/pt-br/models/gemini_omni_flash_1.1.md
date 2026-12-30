@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Gemini Omni Flash 1.1
-summary: Vídeo em até 4K, a partir de texto, imagens ou clipes.
+summary: Vídeo multimodal com áudio nativo, base no mundo real e controle cinematográfico.
 type: model
 makes: video
 added: 2026-08-27
@@ -20,13 +19,6 @@ Criado por: Google
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro ou último quadro.
-- Vídeo para vídeo, que muda um vídeo ou o segue.
-- Edite um vídeo ou continue-o, com `mode` definido como `edit` ou `extend`.
 
 ## Limites de entrada {#input-limits}
 

@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: GPT Image 2
-summary: Crée et retouche des images jusqu’en 4K.
+summary: Génération et édition d’images, jusqu’en 4K.
 type: model
 makes: image
 added: 2026-04-23
@@ -20,12 +19,6 @@ Créé par: OpenAI
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [Des images](/guides/image) à partir d’un prompt, avec ou sans références.
-
-La qualité est `high` si vous ne la changez pas. Avec `ratio` réglé sur `auto`, le prix est celui de la 4K.
-
 ## Limites d’entrée {#input-limits}
 
 | | |
@@ -42,7 +35,7 @@ La qualité est `high` si vous ne la changez pas. Avec `ratio` réglé sur `auto
 | 2K | `2912:1248`, `2560:1440`, `2560:1712`, `2560:1920`, `2560:2048`, `2560:2560`, `2048:2560`, `1920:2560`, `1712:2560`, `1440:2560` |
 | 4K | `3840:1648`, `3840:2160`, `3504:2336`, `3264:2448`, `3200:2560`, `2880:2880`, `2560:3200`, `2448:3264`, `2336:3504`, `2160:3840` |
 | Choisie pour vous | `auto` |
-| Images par requête | 1 à 10 |
+| Images par requête | De 1 à 10 |
 
 ## Prix {#price}
 

@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Enhance Frame Rate
-summary: 동영상의 초당 프레임 수를 바꿉니다.
+summary: 동영상을 새 프레임 속도로 변환합니다.
 type: model
 makes: upscale
 added: 2026-09-17
@@ -19,12 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- [동영상 변환하기](/guides/upscale-hdr).
-
-동영상은 5분까지입니다.
 
 ## 입력 한도 {#input-limits}
 

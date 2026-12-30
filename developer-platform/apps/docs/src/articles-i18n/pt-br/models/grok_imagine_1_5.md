@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Grok Imagine Video 1.5
-summary: Vídeo com som, de 1 a 15 segundos.
+summary: Geração rápida de vídeo com áudio nativo, imagens de referência citáveis no prompt e atuação guiada por áudio.
 type: model
 makes: video
 added: 2026-08-07
@@ -20,13 +19,6 @@ Criado por: xAI
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro quadro.
-
-No prompt, chame as imagens de `[Image 1]`. O som precisa de pelo menos uma imagem junto e, com imagens, o maior tamanho é 720p.
 
 ## Limites de entrada {#input-limits}
 

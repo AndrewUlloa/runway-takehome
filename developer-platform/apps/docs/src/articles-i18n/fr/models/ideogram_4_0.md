@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Ideogram 4.0
-summary: Des images au texte bien lisible, en 2K.
+summary: Génération d’images 2K avec une typographie lisible, dans neuf tailles, avec une image de référence à remixer.
 type: model
 makes: image
 added: 2026-10-12
@@ -20,12 +19,6 @@ Créé par: Ideogram
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [Des images](/guides/image) à partir d’un prompt, avec ou sans références.
-
-La qualité est `medium` si vous ne la changez pas.
-
 ## Limites d’entrée {#input-limits}
 
 | | |
@@ -39,7 +32,7 @@ La qualité est `medium` si vous ne la changez pas.
 | | |
 | --- | --- |
 | Tailles | `2048:2048`, `2560:1440`, `1440:2560`, `2304:1728`, `1728:2304`, `2496:1664`, `1664:2496`, `3072:1280`, `1280:3072` |
-| Images par requête | 1 à 4 |
+| Images par requête | De 1 à 4 |
 
 ## Prix {#price}
 

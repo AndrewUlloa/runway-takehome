@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Tripo H3.1
-summary: テキスト、または最大4方向の画像から、3Dオブジェクトを作ります。
+summary: テキストまたは最大4枚の視点画像からGLBメッシュを生成します。テクスチャ、PBRマテリアル、精細な形状を選べます。
 type: model
 makes: 3d
 updated: 2026-12-30
@@ -19,12 +18,7 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
-
-- [テキストから3Dへ](/guides/3d)。
-- [画像から3Dへ](/guides/3d)。
-
-`texture`と`pbr`の両方を`false`にしない限り、テクスチャが付きます。複数の画像を使うときは、それぞれの向きを`type`で指定します。
+- [3Dメッシュの生成](/guides/models#3d-mesh-generation)
 
 ## 入力の上限 {#input-limits}
 
@@ -38,7 +32,7 @@ related:
 
 | | |
 | --- | --- |
-| ポリゴン数 | 1,000～2,000,000 |
+| 面数 | 1,000～2,000,000 |
 | ファイル | GLB |
 
 ## 料金 {#price}

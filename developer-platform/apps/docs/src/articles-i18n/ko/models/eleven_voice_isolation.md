@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: ElevenLabs Voice Isolation
-summary: 말소리에서 배경 소음을 제거합니다.
+summary: 오디오에서 배경 소음을 제거합니다.
 type: model
 makes: audio
 added: 2025-10-16
@@ -19,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- [녹음 다듬기](/guides/audio).
 
 ## 입력 한도 {#input-limits}
 

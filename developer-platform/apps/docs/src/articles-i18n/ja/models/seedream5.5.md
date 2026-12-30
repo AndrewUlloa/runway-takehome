@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Seedream 5.5
-summary: 画像を作成、編集します。背景を透明にもできます。
+summary: 1K、1.5K、2Kの画像生成と参照画像による編集。透明な背景に対応します。
 type: model
 makes: image
 added: 2026-11-12
@@ -19,13 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
-- `background`を`transparent`にすると、背景を透明にできます。PNGで出力してください。
-
-プロンプトでは、参照画像をFigure 1、Figure 2のように呼びます。APIには4Kのサイズもありますが、料金は公開されていません。
 
 ## 入力の上限 {#input-limits}
 

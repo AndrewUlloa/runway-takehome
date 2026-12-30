@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Act-Two
-summary: 動画に映る人と同じ動きを、キャラクターにさせます。
+summary: Runwayのモーションキャプチャーモデル。
 type: model
 makes: video
 added: 2025-07-21
@@ -19,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- 画像や動画のキャラクターに[演技を写す](/guides/video#move-a-character-with-your-own-acting)。
 
 ## 入力の上限 {#input-limits}
 

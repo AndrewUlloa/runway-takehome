@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: HappyHorse 1.0
-summary: 소리가 있는 3~15초 동영상을 만듭니다.
+summary: 네이티브 오디오, 3~15초의 유연한 길이, 10가지 출력 비율을 지원하는 동영상 생성입니다.
 type: model
 makes: video
 added: 2026-05-29
@@ -20,13 +19,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [텍스트에서 동영상 만들기](/guides/video).
-- [이미지로 동영상 만들기](/guides/video). 이미지를 첫 프레임으로 씁니다.
-
-이미지로 만들면 동영상이 이미지의 비율을 유지합니다.
 
 ## 입력 한도 {#input-limits}
 

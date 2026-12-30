@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: GPT Image 2.6 Sunburst
-summary: 最大4Kの画像を作ります。GIFとSVGにも対応しています。
+summary: 最大4KのPNG、JPEG、WebPの生成と、参照画像にもとづく編集。推論の強さの調整と透明な背景に対応します。
 type: model
 makes: image
 added: 2026-11-05
@@ -19,14 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
-- `background`を`transparent`にすると、背景を透明にできます。
-- 2～16フレームの動くGIF、またはSVG。
-
-正方形の画像が最も高く、横長の画像が最も安くなります。GIFとSVGでは参照画像を使えません。モデルがどれだけ考えても、料金は変わりません。
 
 ## 入力の上限 {#input-limits}
 

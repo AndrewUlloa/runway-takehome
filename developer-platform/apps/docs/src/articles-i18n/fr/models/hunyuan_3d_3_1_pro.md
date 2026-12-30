@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Hunyuan 3D 3.1 Pro
-summary: Des objets 3D à partir d’un texte ou de 8 vues au maximum.
+summary: Générez un maillage GLB à partir d’un texte ou de huit vues maximum, avec textures ou géométrie seule, et matériaux PBR en option.
 type: model
 makes: 3d
 updated: 2026-12-30
@@ -19,12 +18,7 @@ Créé par: Tencent
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [Texte vers 3D](/guides/3d).
-- [Images vers 3D](/guides/3d).
-
-Les matériaux prêts pour l’éclairage s’activent avec `enablePbr`. Ajoutez une vue de face. Les images ont de 128 à 5 000 pixels de chaque côté, et 8 Mo au maximum.
+- [Génération de maillages 3D](/guides/models#3d-mesh-generation)
 
 ## Limites d’entrée {#input-limits}
 
@@ -38,7 +32,7 @@ Les matériaux prêts pour l’éclairage s’activent avec `enablePbr`. Ajoutez
 
 | | |
 | --- | --- |
-| Nombre de faces | 40 000 à 1 500 000 |
+| Faces | De 40 000 à 1 500 000 |
 | Fichier | GLB |
 
 ## Prix {#price}
@@ -67,7 +61,3 @@ Les matériaux prêts pour l’éclairage s’activent avec `enablePbr`. Ajoutez
 ### À partir d’images {#from-images}
 
 ::sample image-to-mesh--hunyuan_3d_3_1_pro
-
-## Envoyer deux vues {#send-two-views}
-
-::sample mesh-from-two-views

@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: FIBO Edit 1.5
-summary: Retouche jusqu’à 4 images. Entraîné uniquement sur des œuvres sous licence.
+summary: Édition de 1 à 4 images à partir d’instructions, entraînée uniquement sur des données sous licence.
 type: model
 makes: image
 added: 2026-10-08
@@ -19,10 +18,6 @@ Créé par: Bria
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [Retouche des images](/guides/image) à partir d’une consigne.
 
 ## Limites d’entrée {#input-limits}
 

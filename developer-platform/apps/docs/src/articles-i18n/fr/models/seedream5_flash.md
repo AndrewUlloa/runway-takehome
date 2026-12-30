@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Seedream 5.0 Flash
-summary: Des images à petit prix, en 1K et en 2K.
+summary: Génération d’images et édition par références en 1K et 2K.
 type: model
 makes: image
 added: 2026-10-15
@@ -20,10 +19,6 @@ Créé par: ByteDance
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [Des images](/guides/image) à partir d’un prompt, avec ou sans références.
-
 ## Limites d’entrée {#input-limits}
 
 | | |
@@ -39,7 +34,7 @@ Créé par: ByteDance
 | 1K | `1024:1024`, `1184:896`, `896:1184`, `1376:768`, `768:1376`, `1248:832`, `832:1248`, `1568:672` |
 | 2K | `2048:2048`, `2304:1728`, `1728:2304`, `2848:1600`, `1600:2848`, `2496:1664`, `1664:2496`, `3136:1344` |
 | Choisie pour vous | `auto_1k`, `auto_2k` |
-| Images par requête | 1 à 4 |
+| Images par requête | De 1 à 4 |
 | Fichiers | PNG, JPEG |
 
 ## Prix {#price}

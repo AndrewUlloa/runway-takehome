@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Magnific Video Upscaler
-summary: 動画を最大4Kまで拡大し、細部を加えます。
+summary: 創造的なディテールを加える、4Kへの動画アップスケール。
 type: model
 makes: upscale
 added: 2026-06-11
@@ -20,12 +19,6 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
-
-- [動画を変換する](/guides/upscale-hdr)。
-
-動画は30秒までです。`fpsBoost`を使うと結果のフレーム数が増えることがあり、その分料金も上がります。
-
 ## 入力の上限 {#input-limits}
 
 | | |
@@ -43,7 +36,7 @@ related:
 
 | | |
 | --- | --- |
-| 720pと1K | 1フレーム$0.007 |
+| 720pと1K | 1フレームあたり$0.007 |
 | 2K | 1フレーム$0.009 |
 | 4K | 1フレーム$0.012 |
 | 例 | 4K、1秒30フレームの10秒の動画で360クレジット（$3.60） |

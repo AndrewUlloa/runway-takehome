@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Nano Banana 3 Layers
-summary: 画像を、編集できる透過レイヤーに分けます。
+summary: 1枚の元画像を、編集できる透明なPNGレイヤーに分けます。
 type: model
 makes: image
 updated: 2026-12-30
@@ -19,11 +18,13 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
+## Nano Banana 3 Layers {#nano-banana-3-layers}
 
-- 1枚の画像を[レイヤー](/guides/image)に分ける。
+Nano Banana 3 Layers（`nano_banana_3_layers`）は、1枚の元画像を編集できる透明なPNGレイヤーに分けます。画像を1枚`POST /v1/text_to_image`に送ります。`promptText`は任意で、分けたい要素を説明できます。省略すると、モデルがレイヤーを選びます。
 
-プロンプトがなければ、モデルがレイヤーを決めます。それぞれの位置は、完了したタスクの`layers`でわかります。
+::sample nano-banana-layers
+
+タスクが成功すると、`output`にはレイヤーごとに1つのURLが、`layers`には各レイヤーの説明が入ります。説明には、元画像での`boundingBox`が絶対座標と正規化座標で含まれます。各レイヤーの`uri`は、同じインデックスの出力URLと一致します。[料金](/guides/pricing#image-generation-pricing)をご覧ください。
 
 ## 入力の上限 {#input-limits}
 

@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Hunyuan 3D 3.1 Pro
-summary: テキスト、または最大8方向の画像から、3Dオブジェクトを作ります。
+summary: テキストまたは最大8枚の視点画像からGLBメッシュを生成します。テクスチャ付きか形状のみを選べ、PBRマテリアルも追加できます。
 type: model
 makes: 3d
 updated: 2026-12-30
@@ -19,12 +18,7 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
-
-- [テキストから3Dへ](/guides/3d)。
-- [画像から3Dへ](/guides/3d)。
-
-光に反応するマテリアルは`enablePbr`で指定します。正面の画像を必ず入れてください。画像は各辺128～5,000ピクセル、最大8 MBです。
+- [3Dメッシュの生成](/guides/models#3d-mesh-generation)
 
 ## 入力の上限 {#input-limits}
 
@@ -38,7 +32,7 @@ related:
 
 | | |
 | --- | --- |
-| ポリゴン数 | 40,000～1,500,000 |
+| 面数 | 40,000～1,500,000 |
 | ファイル | GLB |
 
 ## 料金 {#price}
@@ -67,7 +61,3 @@ related:
 ### 画像から {#from-images}
 
 ::sample image-to-mesh--hunyuan_3d_3_1_pro
-
-## 2方向の画像を送る {#send-two-views}
-
-::sample mesh-from-two-views

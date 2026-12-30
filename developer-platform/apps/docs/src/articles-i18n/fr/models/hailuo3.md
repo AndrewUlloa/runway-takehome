@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: MiniMax H3
-summary: Des vidéos qui suivent des images, des clips et du son.
+summary: Génération de vidéos multimodale avec des références texte, image, vidéo et audio.
 type: model
 makes: video
 added: 2026-08-05
@@ -20,16 +19,6 @@ Créé par: MiniMax
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [Texte vers vidéo](/guides/video), à partir d’un prompt.
-- [Image vers vidéo](/guides/video), avec votre image comme première ou dernière image.
-- Vidéo vers vidéo, pour modifier une vidéo ou la suivre.
-
-Vous ne pouvez pas combiner une première ou une dernière image avec d’autres images de référence. L’audio de référence exige des images de référence.
-
-`ratio` peut valoir `adaptive` seulement quand vous envoyez une image ou une vidéo.
 
 ## Limites d’entrée {#input-limits}
 
@@ -57,7 +46,7 @@ Vous ne pouvez pas combiner une première ou une dernière image avec d’autres
 | --- | --- |
 | 768p | 10 crédits par seconde, soit 0,10 $ |
 | 2K | 15 crédits par seconde, soit 0,15 $ |
-| Chaque image | 2 crédits |
+| Par image | 2 crédits |
 | Vidéo d’entrée | Le même prix pour chacune de ses secondes, jusqu’à 15 secondes |
 
 ## Règles d’utilisation {#usage-rules}

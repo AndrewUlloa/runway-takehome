@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Eleven v4
-summary: Fala expressiva que você dirige com tags.
+summary: Fala expressiva com marcações de áudio como [laughs] e [whispers], em roteiros de até 2.500 caracteres.
 type: model
 makes: audio
 added: 2026-09-30
@@ -19,13 +18,6 @@ Criado por: ElevenLabs
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Fala](/guides/audio) a partir de um roteiro.
-- Tags como `[laughs]` e `[whispers]` no roteiro.
-
-Um roteiro pode ter 2.500 caracteres.
 
 ## Limites de entrada {#input-limits}
 

@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Gemini Omni Flash
-summary: Cria e edita vídeos em 720p, de 3 a 10 segundos.
+summary: Geração e edição de vídeo a partir de texto, imagem ou vídeo de origem.
 type: model
 makes: video
 added: 2026-07-01
@@ -20,14 +19,6 @@ Criado por: Google
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro quadro.
-- Vídeo para vídeo, que muda um vídeo ou o segue.
-
-Um vídeo de entrada pode ter no máximo 10 segundos. O resultado mantém a orientação, horizontal ou vertical.
 
 ## Limites de entrada {#input-limits}
 

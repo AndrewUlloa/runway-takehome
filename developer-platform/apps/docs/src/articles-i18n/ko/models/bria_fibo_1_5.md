@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: FIBO 1.5
-summary: 사용 허가를 받은 작품으로만 학습한 모델로 이미지를 만듭니다.
+summary: 라이선스가 있는 데이터로만 학습한 이미지 생성 모델입니다. 9가지 화면비에서 1MP 또는 4MP를 지원하며 참조 이미지를 추가할 수 있습니다.
 type: model
 makes: image
 added: 2026-10-08
@@ -19,10 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
 
 ## 입력 한도 {#input-limits}
 

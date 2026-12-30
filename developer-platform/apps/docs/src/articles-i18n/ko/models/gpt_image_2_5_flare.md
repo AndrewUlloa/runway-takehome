@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: GPT Image 2.5 Flare
-summary: 더 빠른 GPT Image 2.5입니다. 최대 4K까지 만듭니다.
+summary: 최대 4K를 지원하는 OpenAI의 더 빠른 이미지 생성 모델입니다.
 type: model
 makes: image
 added: 2026-09-08
@@ -19,12 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
-
-품질은 바꾸지 않으면 `high`입니다. 정사각형 이미지가 가장 비싸고 가로로 긴 이미지가 가장 저렴합니다.
 
 ## 입력 한도 {#input-limits}
 

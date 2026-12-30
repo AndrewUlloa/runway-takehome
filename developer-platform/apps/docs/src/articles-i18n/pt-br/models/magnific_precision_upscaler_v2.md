@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Magnific Precision Upscaler
-summary: Amplia uma imagem em até 16 vezes.
+summary: Upscale de imagens em até 16x, com controles de nitidez e granulação.
 type: model
 makes: upscale
 added: 2026-05-19
@@ -20,15 +19,11 @@ Criado por: Magnific
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Amplia uma imagem](/guides/upscale-hdr).
-
 ## Limites de entrada {#input-limits}
 
 | | |
 | --- | --- |
-| Imagem | Só 1 |
+| Imagem | US$ 0,25 |
 | Tamanho da imagem | 16 MB por link, 200 MB por upload, 5 MB como data URI |
 
 ## Saída {#output}

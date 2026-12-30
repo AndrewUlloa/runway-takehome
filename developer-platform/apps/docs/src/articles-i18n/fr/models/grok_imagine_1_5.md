@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Grok Imagine Video 1.5
-summary: Des vidéos avec du son, de 1 à 15 secondes.
+summary: Génération de vidéos rapide avec audio natif, images de référence à citer dans le prompt et jeu piloté par l’audio.
 type: model
 makes: video
 added: 2026-08-07
@@ -20,13 +19,6 @@ Créé par: xAI
 ```
 
 ::playground
-
-## Ce qu’il fait {#what-it-does}
-
-- [Texte vers vidéo](/guides/video), à partir d’un prompt.
-- [Image vers vidéo](/guides/video), avec votre image comme première image.
-
-Dans le prompt, nommez les images `[Image 1]`. Le son doit accompagner au moins une image et, avec des images, la taille maximale est 720p.
 
 ## Limites d’entrée {#input-limits}
 
@@ -53,7 +45,7 @@ Dans le prompt, nommez les images `[Image 1]`. Le son doit accompagner au moins 
 | 480p | 10 crédits par seconde, soit 0,10 $ |
 | 720p | 16 crédits par seconde, soit 0,16 $ |
 | 1080p | 29 crédits par seconde, soit 0,29 $ |
-| Chaque image ou son | 1 crédit |
+| Chaque image ou son | 1 crédit |
 
 ## Règles d’utilisation {#usage-rules}
 

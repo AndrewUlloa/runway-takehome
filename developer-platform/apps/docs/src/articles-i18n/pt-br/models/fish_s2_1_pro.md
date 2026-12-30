@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Fish Audio S2.1 Pro
-summary: Fala a partir de roteiros de até 5.000 caracteres.
+summary: Fala expressiva a partir de roteiros de até 5.000 caracteres, dirigida com indicações entre colchetes, como [curious] ou [confident].
 type: model
 makes: audio
 added: 2026-12-17
@@ -19,11 +18,6 @@ Criado por: Fish Audio
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Fala](/guides/audio) a partir de um roteiro.
-- Indicações entre colchetes, como `[curious]` ou `[confident]`.
 
 ## Limites de entrada {#input-limits}
 

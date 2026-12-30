@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Ideogram 4.0
-summary: 文字がはっきり読める画像を2Kで作ります。
+summary: 読みやすい文字を描ける2Kの画像生成。9種類のサイズに対応し、参照画像をリミックスできます。
 type: model
 makes: image
 added: 2026-10-12
@@ -19,12 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
-
-品質は、変えなければ`medium`です。
 
 ## 入力の上限 {#input-limits}
 

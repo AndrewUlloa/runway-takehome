@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: WAN 3.0
-summary: 소리가 있는 2~30초 동영상을 만듭니다.
+summary: 네이티브 오디오를 포함한 2~30초 동영상 생성입니다. 480p, 720p, 1080p에서 이미지, 동영상, 오디오를 참조할 수 있습니다.
 type: model
 makes: video
 added: 2026-08-26
@@ -20,13 +19,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [텍스트에서 동영상 만들기](/guides/video).
-- [이미지로 동영상 만들기](/guides/video). 이미지를 첫 프레임이나 마지막 프레임으로 씁니다.
-
-참조 클립은 모두 합쳐 15초 미만이어야 합니다. 첫 프레임이나 마지막 프레임은 참조 자료와 함께 쓸 수 없습니다.
 
 ## 입력 한도 {#input-limits}
 

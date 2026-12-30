@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Ideogram 4.0
-summary: 글자가 또렷한 이미지를 2K로 만듭니다.
+summary: 읽기 쉬운 글자를 그리는 2K 이미지 생성입니다. 9가지 크기를 지원하고 참조 이미지를 리믹스할 수 있습니다.
 type: model
 makes: image
 added: 2026-10-12
@@ -19,12 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
-
-품질은 바꾸지 않으면 `medium`입니다.
 
 ## 입력 한도 {#input-limits}
 

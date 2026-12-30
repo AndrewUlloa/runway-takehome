@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Seedream 5.5 Layers
-summary: 이미지를 배경과 최대 99개의 레이어로 나눕니다.
+summary: 원본 이미지를 기본 이미지와 편집 가능한 투명 레이어로 나눕니다.
 type: model
 makes: image
 added: 2026-11-12
@@ -20,11 +19,15 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
+## Seedream 5.5 Layers {#seedream-5-5-layers}
 
-- 이미지 한 장을 [레이어](/guides/image)로 나누기.
+Seedream 5.5 Layers(`seedream5.5_layers`)는 [Seedream 5 Pro Layers](/models/seedream5_pro_layers)와 같은 방식으로 원본 이미지 한 장을 기본 이미지와 편집 가능한 투명 레이어로 나눕니다. 이미지 한 장을 `POST /v1/text_to_image`로 보내세요. `promptText`는 선택 사항이며 분리할 요소를 설명할 수 있습니다.
 
-배경도 레이어 하나로 셉니다. Runway는 `maxImages`만큼, 바꾸지 않으면 30개의 크레딧을 잡아 두고 쓰지 않은 만큼 돌려줍니다.
+`resolution`은 `auto`(기본값), `1k`, `1.5k`, `2k`를 받습니다. `outputFormat`은 기본 이미지 형식을 `png`(기본값) 또는 `jpeg`로 정하며, 분리된 레이어는 항상 투명 PNG입니다. `maxImages`는 기본 이미지를 포함해 작업이 반환할 수 있는 최대 이미지 수를 2~100(기본값 30)으로 정합니다. `optimizePromptMode`는 지원하지 않습니다.
+
+::sample seedream-layers
+
+완료된 작업에는 Seedream 5 Pro Layers와 같은 `output`과 `layers` 필드가 있습니다. 반환된 이미지마다 청구되므로 `maxImages`를 낮추면 작업을 시작하는 데 필요한 크레딧이 줄어듭니다. [이미지 입력 요구 사항](/assets/inputs#seedream-layers-inputs)과 [요금](/guides/pricing#seedream-5-5-layers)을 참고하세요.
 
 ## 입력 한도 {#input-limits}
 
@@ -45,7 +48,7 @@ related:
 
 | | |
 | --- | --- |
-| 1K 및 1.5K | 레이어당 2크레딧 |
+| 1K 및 1.5K | 레이어당 2 크레딧 |
 | 2K 및 자동 | 레이어당 4크레딧 |
 | 보내는 이미지 | 0.8크레딧 |
 

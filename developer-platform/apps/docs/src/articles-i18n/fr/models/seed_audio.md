@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Seed Audio 1.0
-summary: De la parole, des effets sonores et des scènes entières à partir d’un texte.
+summary: Voix, effets sonores et scènes audio à partir de texte, y compris avec des voix clonées.
 type: model
 makes: audio
 added: 2026-06-30
@@ -20,11 +19,7 @@ Créé par: ByteDance
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [De la parole](/guides/audio) à partir d’un script.
-- [Des effets sonores](/guides/audio) à partir d’une description.
-- De la parole avec une voix tirée de votre enregistrement. [Demandez d’abord l’autorisation](/policies/usage-rules).
+- [Effet sonore](/api/sound-effect)
 
 ## Limites d’entrée {#input-limits}
 
@@ -46,7 +41,7 @@ Créé par: ByteDance
 | | |
 | --- | --- |
 | Audio | 0,25 crédit par seconde, soit 0,0025 $ |
-| Minimum à payer | 5 crédits |
+| Minimum à payer | 5 crédits |
 
 ## Règles d’utilisation {#usage-rules}
 

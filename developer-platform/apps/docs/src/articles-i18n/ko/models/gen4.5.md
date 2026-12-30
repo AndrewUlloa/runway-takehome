@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Gen-4.5
-summary: Runway가 직접 만든 모델입니다. 텍스트나 이미지로 2~10초 동영상을 만듭니다.
+summary: 텍스트와 이미지로 동영상을 만드는 Runway의 최첨단 모델입니다.
 type: model
 makes: video
 added: 2026-02-10
@@ -21,11 +20,8 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [텍스트에서 동영상 만들기](/guides/video).
-- [이미지로 동영상 만들기](/guides/video). 이미지를 첫 프레임으로 씁니다.
-- ProRes, PNG 시퀀스, HDR을 포함한 [편집용 파일](/guides/professional-outputs).
+- [출력 형식](/guides/professional-outputs#editorial-containers)
+- [가이드](https://runwayml.com/research/introducing-runway-gen-4.5)
 
 ## 입력 한도 {#input-limits}
 

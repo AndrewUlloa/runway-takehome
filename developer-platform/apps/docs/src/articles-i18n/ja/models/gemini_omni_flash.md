@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Gemini Omni Flash
-summary: 3～10秒の720p動画を作成、編集します。
+summary: テキスト、画像、元の動画からの動画生成と編集。
 type: model
 makes: video
 added: 2026-07-01
@@ -20,14 +19,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- [画像から動画へ](/guides/video)。画像を最初のフレームに使います。
-- 動画から動画へ：動画を変える、または動画に沿って作る。
-
-入力動画は最長10秒です。横長か縦長かは、そのまま引き継がれます。
 
 ## 入力の上限 {#input-limits}
 

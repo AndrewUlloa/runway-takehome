@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Nano Banana 3 Layers
-summary: Separa uma imagem em camadas transparentes que você pode editar.
+summary: Divide uma imagem de origem em camadas PNG transparentes e editáveis.
 type: model
 makes: image
 updated: 2026-12-30
@@ -19,11 +18,13 @@ Criado por: Google
 
 ::playground
 
-## O que faz {#what-it-does}
+## Nano Banana 3 Layers {#nano-banana-3-layers}
 
-- Separa uma imagem em [camadas](/guides/image).
+O Nano Banana 3 Layers (`nano_banana_3_layers`) divide uma imagem de origem em camadas PNG transparentes e editáveis. Envie uma imagem para `POST /v1/text_to_image`; `promptText` é opcional e pode descrever quais elementos separar. Sem ele, o modelo escolhe as camadas.
 
-Sem um prompt, o modelo escolhe as camadas. `layers` na tarefa concluída diz onde cada uma fica.
+::sample nano-banana-layers
+
+Quando a tarefa é concluída, `output` contém uma URL por camada e `layers` descreve cada camada, com sua `boundingBox` na imagem de origem em coordenadas absolutas e normalizadas. O `uri` de cada camada corresponde à URL de saída no mesmo índice. Consulte os [preços](/guides/pricing#image-generation-pricing).
 
 ## Limites de entrada {#input-limits}
 

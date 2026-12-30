@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Trellis 2
-summary: 1枚の画像から、テクスチャ付きの3Dオブジェクトを作ります。
+summary: 1枚の画像をテクスチャ付きのGLBメッシュにします。形状の解像度、テクスチャのサイズ、リメッシュを調整できます。
 type: model
 makes: 3d
 updated: 2026-12-30
@@ -19,11 +18,7 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
-
-- [画像から3Dへ](/guides/3d)。
-
-細かさは`resolution`で決まり、変えなければ1024です。画像は各辺4,096ピクセルまでです。
+- [3Dメッシュの生成](/guides/models#3d-mesh-generation)
 
 ## 入力の上限 {#input-limits}
 
@@ -38,7 +33,7 @@ related:
 | --- | --- |
 | 解像度 | `512`, `1024`, `1536` |
 | テクスチャのサイズ | `1024`, `2048`, `4096` |
-| ポリゴン数 | 5,000～2,000,000 |
+| 面数 | 5,000～2,000,000 |
 | ファイル | GLB |
 
 ## 料金 {#price}
@@ -60,7 +55,3 @@ related:
 ## コードで試す {#try-it-in-code}
 
 ::sample image-to-mesh--trellis_2
-
-## 細かさを選ぶ {#choose-the-detail}
-
-::sample trellis-mesh

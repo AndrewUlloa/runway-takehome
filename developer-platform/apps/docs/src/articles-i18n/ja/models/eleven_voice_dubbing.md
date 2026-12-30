@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: ElevenLabs Voice Dubbing
-summary: 話し声を、29言語のいずれかに吹き替えます。
+summary: 音声をほかの言語に翻訳します。
 type: model
 makes: audio
 added: 2025-10-16
@@ -19,11 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- [録音を吹き替える](/guides/audio)。
-- `disableVoiceCloning`を`true`にしない限り、話す人それぞれの声を保ちます。
 
 ## 入力の上限 {#input-limits}
 

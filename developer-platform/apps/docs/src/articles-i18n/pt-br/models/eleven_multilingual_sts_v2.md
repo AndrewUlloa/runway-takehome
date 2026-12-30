@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Multilingual Speech to Speech
-summary: Troca a voz e mantém a emoção.
+summary: Troque a voz mantendo a emoção e o tom.
 type: model
 makes: audio
 added: 2025-10-22
@@ -19,10 +18,6 @@ Criado por: ElevenLabs
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Troca a voz](/guides/audio) em uma gravação ou um vídeo.
 
 ## Limites de entrada {#input-limits}
 

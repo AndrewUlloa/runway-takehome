@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Gen-4.5
-summary: Le modèle de Runway pour créer des vidéos de 2 à 10 secondes, à partir d’un texte ou d’une image.
+summary: Le modèle de pointe de Runway pour créer des vidéos à partir de texte ou d’images.
 type: model
 makes: video
 added: 2026-02-10
@@ -21,11 +20,8 @@ Créé par: Runway
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
-
-- [Texte vers vidéo](/guides/video), à partir d’un prompt.
-- [Image vers vidéo](/guides/video), avec votre image comme première image.
-- [Des fichiers pour le montage](/guides/professional-outputs), dont ProRes, suites de PNG et HDR.
+- [Formats de sortie](/guides/professional-outputs#editorial-containers)
+- [Guide](https://runwayml.com/research/introducing-runway-gen-4.5)
 
 ## Limites d’entrée {#input-limits}
 

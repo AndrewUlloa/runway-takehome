@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Muse Image 2
-summary: 最大10点の参照画像を使って、画像を作成、編集します。
+summary: 最大10枚の参照画像、11種類のアスペクト比または自動フレーミング、PNG、JPEG、WebP出力に対応した画像生成と編集。
 type: model
 makes: image
 added: 2026-12-16
@@ -20,11 +19,27 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
+## Muse Image 2 {#muse-image-2}
 
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
+MetaのMuse Image 2（`muse_image_2`）は、[テキストから画像へ](/api/text-to-image)で画像を生成します。`promptText`は必須で、32,000文字まで入力できます。画像を編集または組み合わせるには、最大10個の`referenceImages`を含めます。一意の`tag`を付けると、プロンプトで`@tag`として指定できます。
 
-画像に、半角英数字とアンダースコア3～16文字の`tag`を付け、プロンプトに`@tag`と書きます。画像は各辺5,000ピクセルまでです。
+`ratio`は必須です。プロンプトから構図を選ばせるには`auto`、それ以外は次のピクセルサイズのいずれかを設定します。
+
+| アスペクト比 | `ratio` |
+| - | - |
+| 21:9 | `2464:1056` |
+| 16:9 | `2048:1152` |
+| 3:2 | `1920:1280` |
+| 4:3 | `1792:1344` |
+| 5:4 | `1760:1408` |
+| 1:1 | `1600:1600` |
+| 4:5 | `1408:1760` |
+| 3:4 | `1344:1792` |
+| 2:3 | `1280:1920` |
+| 9:16 | `1152:2048` |
+| 9:21 | `1056:2464` |
+
+`outputCount`は1～10枚で、既定は1です。`outputFormat`は`png`（既定）、`jpeg`、`webp`に対応します。[画像の参照の要件](/assets/inputs#muse-image-2-inputs)と[料金](/guides/pricing#image-generation-pricing)をご覧ください。
 
 ## 入力の上限 {#input-limits}
 

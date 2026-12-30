@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Kling 4.0
-summary: Des vidéos de 3 à 30 secondes, à partir de textes, d’images ou de clips.
+summary: Vidéo 720p ou 1080p de 3 à 30 secondes à partir de texte, d’images de début ou de fin, de références image ou vidéo, ou édition d’une vidéo source.
 type: model
 makes: video
 added: 2026-10-23
@@ -21,14 +20,19 @@ Créé par: Kling
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
+- [Vidéo vers vidéo](/api/video-to-video)
 
-- [Texte vers vidéo](/guides/video), à partir d’un prompt.
-- [Image vers vidéo](/guides/video), avec votre image comme première ou dernière image.
-- Vidéo vers vidéo, pour modifier une vidéo ou la suivre.
-- [Plusieurs plans dans un même prompt](/guides/video#write-several-shots-in-one-prompt).
+## Prompts à plusieurs plans de Kling 4.0 {#kling-4-0-multi-shot-prompts}
 
-Le son est toujours activé. L’API cite aussi des tailles 4K, mais leur prix n’est pas publié.
+Pour générer plusieurs plans dans une même vidéo Kling 4.0, décrivez dans `promptText` l’ordre des plans, leurs plages de temps et les transitions. Réglez `duration` sur la durée totale du clip, que les plages doivent couvrir.
+
+Par exemple, cette requête [texte vers vidéo](/api/text-to-video) demande une vidéo de 8 secondes avec des coupes à 2 et 6 secondes :
+
+::sample multi-shot-prompt
+
+Les durées des plans sont des instructions pour le modèle, pas des points de montage à l’image près. Vérifiez le clip généré quand le rythme doit être précis. Vous trouverez d’autres exemples dans le [guide de prompts de Kling](https://kling.ai/quickstart/kling-4-model-user-guide).
+
+Pour l’essayer dans le [playground](/playground), choisissez Kling 4.0 en texte vers vidéo, collez la liste des plans dans le champ du prompt et réglez la durée sur 8 secondes.
 
 ## Limites d’entrée {#input-limits}
 
@@ -80,9 +84,3 @@ Le son est toujours activé. L’API cite aussi des tailles 4K, mais leur prix n
 ### À partir d’une vidéo {#from-a-video}
 
 ::sample video-to-video--kling_4
-
-## Décrire plusieurs plans {#write-several-shots}
-
-Donnez une durée à chaque plan. Les coupes sont proches, mais pas exactes à l’image près.
-
-::sample multi-shot-prompt

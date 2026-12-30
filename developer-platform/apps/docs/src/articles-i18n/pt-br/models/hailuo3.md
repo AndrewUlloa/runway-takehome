@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: MiniMax H3
-summary: Vídeo que segue imagens, clipes e som.
+summary: Geração de vídeo multimodal com referências de texto, imagem, vídeo e áudio.
 type: model
 makes: video
 added: 2026-08-05
@@ -20,16 +19,6 @@ Criado por: MiniMax
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro ou último quadro.
-- Vídeo para vídeo, que muda um vídeo ou o segue.
-
-Você não pode combinar um primeiro ou último quadro com outras imagens de referência. O áudio de referência precisa de imagens de referência.
-
-`ratio` só pode ser `adaptive` quando você envia uma imagem ou um vídeo.
 
 ## Limites de entrada {#input-limits}
 

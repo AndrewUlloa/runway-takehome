@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Magnific Video Upscaler
-summary: Amplia um vídeo até 4K e acrescenta detalhes.
+summary: Upscale de vídeo para 4K com detalhes criativos.
 type: model
 makes: upscale
 added: 2026-06-11
@@ -20,17 +19,11 @@ Criado por: Magnific
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Converte um vídeo](/guides/upscale-hdr).
-
-O vídeo pode ter 30 segundos. Com `fpsBoost`, o resultado pode ter mais quadros, que custam mais.
-
 ## Limites de entrada {#input-limits}
 
 | | |
 | --- | --- |
-| Vídeo | Só 1 |
+| Vídeo | US$ 0,25 |
 | Tamanho do vídeo | 32 MB por link, 200 MB por upload, 5 MB como data URI |
 
 ## Tamanhos de saída {#output-sizes}
@@ -43,7 +36,7 @@ O vídeo pode ter 30 segundos. Com `fpsBoost`, o resultado pode ter mais quadros
 
 | | |
 | --- | --- |
-| 720p e 1K | US$ 0,007 por quadro |
+| 720p e 1K | US$ 0,007 por quadro |
 | 2K | US$ 0,009 por quadro |
 | 4K | US$ 0,012 por quadro |
 | Exemplo | Dez segundos a 30 quadros por segundo em 4K usam 360 créditos, ou US$ 3,60 |

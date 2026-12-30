@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Kling 4.0
-summary: テキスト、画像、動画から、3～30秒の動画を作ります。
+summary: テキスト、フレーム、画像や動画の参照から作る3～30秒の720pまたは1080p動画。元の動画の編集もできます。
 type: model
 makes: video
 added: 2026-10-23
@@ -21,14 +20,19 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
+- [動画から動画へ](/api/video-to-video)
 
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- [画像から動画へ](/guides/video)。画像を最初か最後のフレームに使います。
-- 動画から動画へ：動画を変える、または動画に沿って作る。
-- [1つのプロンプトに複数のショット](/guides/video#write-several-shots-in-one-prompt)。
+## Kling 4.0のマルチショットプロンプト {#kling-4-0-multi-shot-prompts}
 
-音声は必ず付きます。APIには4Kのサイズもありますが、料金は公開されていません。
+Kling 4.0で1本の動画に複数のショットを入れるには、ショットの順番、時間の範囲、トランジションを`promptText`に書きます。`duration`にはクリップ全体の長さを設定し、ショットの範囲がその長さを埋めるようにします。
+
+たとえば、次の[テキストから動画へ](/api/text-to-video)のリクエストは、2秒と6秒でカットが入る8秒の動画を求めます。
+
+::sample multi-shot-prompt
+
+ショットの時間はモデルへの指示であり、フレーム単位で正確な編集点ではありません。正確なテンポが重要な場合は、生成したクリップを確認してください。ほかの例は[Klingのプロンプトガイド](https://kling.ai/quickstart/kling-4-model-user-guide)にあります。
+
+[プレイグラウンド](/playground)で試すには、Kling 4.0のテキストから動画へを選び、ショットのリストをプロンプト欄に貼り付けて、長さを8秒に設定します。
 
 ## 入力の上限 {#input-limits}
 
@@ -80,9 +84,3 @@ related:
 ### 動画から {#from-a-video}
 
 ::sample video-to-video--kling_4
-
-## 複数のショットを書く {#write-several-shots}
-
-ショットごとに時間を指定します。切り替わりはほぼ合いますが、フレーム単位で正確ではありません。
-
-::sample multi-shot-prompt

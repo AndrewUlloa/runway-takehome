@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: MiniMax H3 Max
-summary: 소리가 있는 5~15초 동영상을 저렴하게 만듭니다.
+summary: 첫 프레임과 마지막 프레임을 지원하는 텍스트 및 이미지 기반 동영상입니다. 480p와 768p에서 네이티브 오디오를 지원합니다.
 type: model
 makes: video
 added: 2026-09-03
@@ -20,13 +19,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [텍스트에서 동영상 만들기](/guides/video).
-- [이미지로 동영상 만들기](/guides/video). 이미지를 첫 프레임이나 마지막 프레임으로 씁니다.
-
-동영상은 이미지의 비율을 유지합니다. 이미지는 각 변이 256픽셀 이상이어야 합니다.
 
 ## 입력 한도 {#input-limits}
 

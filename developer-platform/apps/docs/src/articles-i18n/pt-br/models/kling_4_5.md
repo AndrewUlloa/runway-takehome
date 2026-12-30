@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Kling 4.5
-summary: Vídeo com som, de 3 a 45 segundos, com rascunhos baratos.
+summary: Vídeo 1080p de 3 a 45 segundos com áudio nativo, a partir de texto ou do primeiro e último quadros, com prévias em 480p e aprimoramento para 1080p.
 type: model
 makes: video
 added: 2026-12-14
@@ -21,14 +20,40 @@ Criado por: Kling
 
 ::playground
 
-## O que faz {#what-it-does}
+## Modo rascunho do Kling 4.5 {#kling-4-5-draft-mode}
 
-- [Texto para vídeo](/guides/video), a partir de um prompt.
-- [Imagem para vídeo](/guides/video), com a sua imagem como primeiro ou último quadro.
-- Comece ou termine em uma imagem que você escolher, ou os dois.
-- Faça um rascunho em 480p e finalize em 1080p o que você gostar.
+O Kling 4.5 (`kling_4_5`) gera de 3 a 45 segundos de vídeo (padrão 5), ou `duration: "auto"` para o modelo reconhecer a duração no prompt (padrão de 30 segundos), com áudio nativo em [texto para vídeo](/api/text-to-video) e [imagem para vídeo](/api/image-to-video). Vídeo para vídeo não é compatível. O áudio nativo está sempre ativado.
 
-O som está sempre ativado. Fora do inglês, um prompt pode ter 22.000 caracteres.
+Os prompts aceitam até 52.000 caracteres em inglês ou 22.000 em outros idiomas. Prompts mistos dividem esse limite.
+
+Em texto para vídeo, `ratio` escolhe um de 12 tamanhos em pixels em 480p e 1080p (padrão `1920:1080`), ou `auto_480p` ou `auto_1080p` para o modelo reconhecer a proporção no prompt (padrão 16:9):
+
+| Proporção | `ratio` em 480p (rascunho) | 1080p `ratio` |
+| - | - | - |
+| 21:9 | `992:432` | `2206:946` |
+| 16:9 | `854:480` | `1920:1080` |
+| 4:3 | `752:560` | `1664:1248` |
+| 1:1 | `640:640` | `1440:1440` |
+| 3:4 | `560:752` | `1248:1664` |
+| 9:16 | `480:854` | `1080:1920` |
+
+Em imagem para vídeo, `promptImage` aceita uma URI de imagem (quadro inicial) ou um array de um ou dois objetos `{ uri, position }` com `"first"` e/ou `"last"`. Cada quadro funciona sozinho, e `promptText` é opcional. Defina `ratio` como `auto_1080p` (padrão) ou `auto_480p`; a saída mantém a proporção do quadro de entrada. Consulte os [requisitos de entrada](/assets/inputs) para os limites de tamanho e proporção.
+
+### Renderize uma prévia {#render-a-preview}
+
+Renderize uma prévia em 480p, mais rápida, para conferir um prompt e depois aprimore para 1080p a tomada que você quer manter. Defina `draft: true` ou passe um `ratio` de 480p (`auto_480p` em imagem para vídeo, ou qualquer tamanho 480p acima em texto para vídeo). Com `draft` igual a `true`, um `ratio` de 1080p ainda gera uma prévia em 480p nessa proporção.
+
+::sample kling-draft
+
+Consulte a tarefa até `status` ser `SUCCEEDED` e guarde o ID da tarefa para o aprimoramento.
+
+### Aprimore uma prévia para 1080p {#enhance-a-preview-to-1080p}
+
+Envie as requisições de aprimoramento para [texto para vídeo](/api/text-to-video), inclusive para prévias criadas em imagem para vídeo. Inclua só `model` e `draftTaskId`. A API recusa requisições que combinem `draftTaskId` com `promptText`, `ratio`, `duration` ou `draft: true`.
+
+::sample kling-finish-draft
+
+A tarefa da prévia precisa pertencer à mesma conta, ter sido concluída com sucesso e ter até 14 dias. O aprimoramento reutiliza o prompt, os quadros e as configurações da prévia para renderizar a saída em 1080p. Consulte os [preços](/guides/pricing#video-generation-pricing) de 480p e 1080p.
 
 ## Limites de entrada {#input-limits}
 
@@ -71,11 +96,3 @@ O som está sempre ativado. Fora do inglês, um prompt pode ter 22.000 caractere
 ### A partir de uma imagem {#from-an-image}
 
 ::sample image-to-video--kling_4_5
-
-## Faça um rascunho e depois finalize {#draft-then-finish}
-
-Gere um rascunho barato. Quando gostar, envie só o ID da tarefa. Você tem 14 dias.
-
-::sample kling-draft
-
-::sample kling-finish-draft

@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Nano Banana Pro
-summary: 最大4Kの画像を、最大14点の参照画像を使って作ります。
+summary: 4K解像度に対応した画像生成。
 type: model
 makes: image
 added: 2026-04-30
@@ -20,9 +19,7 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
-
-- プロンプトから[画像](/guides/image)を作る。参照画像はあってもなくてもかまいません。
+- [ガイド](https://help.runwayml.com/hc/en-us/articles/50317213804435-Creating-images-with-Nano-Banana)
 
 ## 入力の上限 {#input-limits}
 
@@ -45,7 +42,7 @@ related:
 
 | | |
 | --- | --- |
-| 1Kと2K | 1枚20クレジット（$0.20） |
+| 1Kと2K | 画像1枚につき20クレジット（$0.20） |
 | 4K | 1枚40クレジット（$0.40） |
 
 ## 利用ルール {#usage-rules}

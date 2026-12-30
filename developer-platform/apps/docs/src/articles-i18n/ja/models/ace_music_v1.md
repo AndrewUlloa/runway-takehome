@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: ACE Music v1
-summary: 説明文から、最長6分の曲を作ります。
+summary: テキストの説明から最長6分の楽曲を丸ごと生成します。歌詞は自分で用意することも、モデルに任せることもできます。
 type: model
 makes: audio
 added: 2026-12-16
@@ -19,11 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- 説明文から[音楽](/guides/audio)を作る。
-- 自分で書いた歌詞、またはモデルが書いた歌詞。
 
 ## 入力の上限 {#input-limits}
 

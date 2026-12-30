@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: GPT Image 2.6 Sunburst
-summary: 최대 4K 이미지와 GIF, SVG도 만듭니다.
+summary: 최대 4K의 PNG, JPEG, WebP 생성과 참조 이미지 기반 편집입니다. 추론 강도 조절과 투명 배경을 지원합니다.
 type: model
 makes: image
 added: 2026-11-05
@@ -19,14 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
-- `background`를 `transparent`로 설정해 배경을 투명하게 만듭니다.
-- 2~16프레임의 움직이는 GIF 또는 SVG.
-
-정사각형 이미지가 가장 비싸고 가로로 긴 이미지가 가장 저렴합니다. GIF와 SVG에는 참조 이미지를 쓸 수 없습니다. 모델이 얼마나 깊이 생각하든 가격은 같습니다.
 
 ## 입력 한도 {#input-limits}
 

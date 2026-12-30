@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Muse Video 2
-summary: 音声付きの720p動画を、4～30秒で作ります。
+summary: 音声付きの4～30秒の720p動画。最大20枚の画像、5本の動画、5つの音声を参照できます。
 type: model
 makes: video
 added: 2026-12-16
@@ -21,14 +20,21 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
+## Muse Video 2の参照素材 {#muse-video-2-references}
 
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- どの動画にも音声が付きます。オフにはできません。
+MetaのMuse Video 2（`muse_video_2`）は、[テキストから動画へ](/api/text-to-video)で、音声付きの4～30秒の720p動画を生成します。`duration`は整数で、既定は10秒です。`promptText`は必須で、32,000文字まで入力できます。音声は常に含まれます。
 
-プロンプトでは、送る順に参照素材を`@Image1`、`@Video1`、`@Audio1`と呼びます。画像に`tag`を付けて、それを使うこともできます。
+`ratio`は`1680:720`、`1280:720`（既定）、`960:720`、`720:720`、`720:960`、`720:1280`のいずれかに設定します。それぞれ21:9、16:9、4:3、1:1、3:4、9:16に対応します。`resolution`パラメーターはありません。
 
-参照動画は1本4秒以上、合計30秒までです。画像は各辺32～5,000ピクセルです。
+次の参照フィールドは、同じリクエストで組み合わせられます。
+
+| フィールド | オブジェクトの形 | 上限 | `promptText`での指定方法 |
+| - | - | - | - |
+| `references` | `{ "uri": "...", "tag": "hero" }`、`tag`は任意 | 画像20枚まで | `@Image1`、`@Image2`、または`@hero` |
+| `referenceVideos` | `{ "type": "video", "uri": "..." }` | 動画5本まで。それぞれ4秒以上、合計30秒以内 | `@Video1`, `@Video2` |
+| `referenceAudio` | `{ "type": "audio", "uri": "..." }` | MP3またはWAVのクリップ5つまで | `@Audio1`, `@Audio2` |
+
+番号はメディアの種類ごとに、配列の順に1から付けます。参照動画は、APIが出力の比率に合わせてサイズ変更と切り抜きを行います。画像のサイズとファイルの制限は[参照入力の要件](/assets/inputs#muse-video-2-reference-inputs)、費用は[料金](/guides/pricing#video-generation-pricing)をご覧ください。
 
 ## 入力の上限 {#input-limits}
 

@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Kling O3 Standard
-summary: 参照画像に沿った720p動画も作れます。
+summary: テキスト、画像、動画から作る720p動画。画像の参照、音声（任意）、マルチショットのプロンプトに対応します。
 type: model
 makes: video
 added: 2026-10-13
@@ -21,13 +20,7 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
-
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- [画像から動画へ](/guides/video)。画像を最初か最後のフレームに使います。
-- 動画から動画へ：動画を変える、または動画に沿って作る。
-
-音声に追加料金はかかりません。動画を変えるときは、送る動画の1秒ごとに料金がかかります。
+- [動画から動画へ](/api/video-to-video)
 
 ## 入力の上限 {#input-limits}
 

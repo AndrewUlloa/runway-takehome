@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Trellis 2
-summary: 이미지 한 장으로 텍스처가 있는 3D 오브젝트를 만듭니다.
+summary: 이미지 한 장을 텍스처가 있는 GLB 메시로 바꿉니다. 형상 해상도, 텍스처 크기, 리메싱을 조절할 수 있습니다.
 type: model
 makes: 3d
 updated: 2026-12-30
@@ -19,11 +18,7 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
-
-- [이미지로 3D 만들기](/guides/3d).
-
-세밀함은 `resolution`으로 정하며, 바꾸지 않으면 1024입니다. 이미지는 각 변이 최대 4,096픽셀입니다.
+- [3D 메시 생성](/guides/models#3d-mesh-generation)
 
 ## 입력 한도 {#input-limits}
 
@@ -38,7 +33,7 @@ related:
 | --- | --- |
 | 해상도 | `512`, `1024`, `1536` |
 | 텍스처 크기 | `1024`, `2048`, `4096` |
-| 면 개수 | 5,000~2,000,000 |
+| 면 수 | 5,000~2,000,000 |
 | 파일 | GLB |
 
 ## 가격 {#price}
@@ -60,7 +55,3 @@ related:
 ## 코드로 사용해 보기 {#try-it-in-code}
 
 ::sample image-to-mesh--trellis_2
-
-## 세밀함 선택하기 {#choose-the-detail}
-
-::sample trellis-mesh

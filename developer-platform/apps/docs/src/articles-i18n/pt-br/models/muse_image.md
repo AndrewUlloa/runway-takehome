@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Muse Image
-summary: Imagens de baixo custo, a partir de texto ou referências.
+summary: Geração e edição de imagens a partir de várias referências, em oito proporções.
 type: model
 makes: image
 added: 2026-08-26
@@ -20,10 +19,6 @@ Criado por: Meta
 
 ::playground
 
-## O que faz {#what-it-does}
-
-- [Imagens](/guides/image) a partir de um prompt, com ou sem referências.
-
 ## Limites de entrada {#input-limits}
 
 | | |
@@ -38,7 +33,7 @@ Criado por: Meta
 | --- | --- |
 | Tamanhos | `2352:1008`, `2016:1152`, `1920:1280`, `1792:1344`, `1600:1600`, `1344:1792`, `1280:1920`, `1152:2016` |
 | Escolhido para você | `auto` |
-| Imagens por requisição | 1 a 10 |
+| Imagens por requisição | De 1 a 10 |
 | Arquivos | WebP, PNG, JPEG |
 
 ## Preço {#price}

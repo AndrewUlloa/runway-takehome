@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: ACE Music v1
-summary: Músicas de até 6 minutos a partir de uma descrição.
+summary: Músicas completas de até 6 minutos a partir de uma descrição em texto, com a sua letra ou a do modelo.
 type: model
 makes: audio
 added: 2026-12-16
@@ -19,11 +18,6 @@ Criado por: ACE Music
 ```
 
 ::playground
-
-## O que faz {#what-it-does}
-
-- [Música](/guides/audio) a partir de uma descrição.
-- Sua própria letra, ou a do modelo.
 
 ## Limites de entrada {#input-limits}
 

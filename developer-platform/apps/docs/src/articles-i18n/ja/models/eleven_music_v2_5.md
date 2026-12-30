@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Eleven Music v2.5
-summary: 最長10分の歌や、歌のない曲を作ります。
+summary: テキストの説明から最長10分の歌やインストゥルメンタルを作ります。
 type: model
 makes: audio
 added: 2026-10-26
@@ -19,11 +18,6 @@ related:
 ```
 
 ::playground
-
-## できること {#what-it-does}
-
-- 説明文から[音楽](/guides/audio)を作る。
-- 最大30パートの構成。パートごとに歌詞とスタイルを決められます。
 
 ## 入力の上限 {#input-limits}
 

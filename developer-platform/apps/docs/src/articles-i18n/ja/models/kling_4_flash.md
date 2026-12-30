@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Kling 4.0 Flash
-summary: Kling 4.0をより速くしたモデルです。720pで3～20秒の動画を作ります。
+summary: テキスト、最初のフレーム、画像や動画の参照から作る3～20秒の720p動画。元の動画の編集もできます。
 type: model
 makes: video
 added: 2026-11-05
@@ -21,13 +20,7 @@ related:
 
 ::playground
 
-## できること {#what-it-does}
-
-- プロンプトを使う[テキストから動画へ](/guides/video)の生成。
-- [画像から動画へ](/guides/video)。画像を最初のフレームに使います。
-- 動画から動画へ：動画を変える、または動画に沿って作る。
-
-音声は必ず付きます。入力動画として数えるのは、合計で最長20秒です。
+- [動画から動画へ](/api/video-to-video)
 
 ## 入力の上限 {#input-limits}
 

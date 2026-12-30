@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Muse Image 2
-summary: Crée et retouche des images, avec 10 références au maximum.
+summary: Génération et édition d’images avec 10 images de référence maximum, 11 formats ou un cadrage automatique, et une sortie PNG, JPEG ou WebP.
 type: model
 makes: image
 added: 2026-12-16
@@ -20,11 +19,27 @@ Créé par: Meta
 
 ::playground
 
-## Ce qu’il fait {#what-it-does}
+## Muse Image 2 {#muse-image-2}
 
-- [Des images](/guides/image) à partir d’un prompt, avec ou sans références.
+Muse Image 2 de Meta (`muse_image_2`) génère des images avec [texte vers image](/api/text-to-image). `promptText` est obligatoire et accepte jusqu’à 32 000 caractères. Ajoutez jusqu’à 10 `referenceImages` pour éditer ou combiner des images, avec des valeurs `tag` uniques et facultatives à citer sous la forme `@tag` dans le prompt.
 
-Donnez à une image un `tag` de 3 à 16 lettres, chiffres ou tirets bas, puis écrivez `@tag` dans le prompt. Chaque image a 5 000 pixels au maximum de chaque côté.
+`ratio` est obligatoire. Réglez-le sur `auto` pour un cadrage choisi d’après le prompt, ou sur l’une de ces tailles en pixels :
+
+| Format d’image | `ratio` |
+| - | - |
+| 21:9 | `2464:1056` |
+| 16:9 | `2048:1152` |
+| 3:2 | `1920:1280` |
+| 4:3 | `1792:1344` |
+| 5:4 | `1760:1408` |
+| 1:1 | `1600:1600` |
+| 4:5 | `1408:1760` |
+| 3:4 | `1344:1792` |
+| 2:3 | `1280:1920` |
+| 9:16 | `1152:2048` |
+| 9:21 | `1056:2464` |
+
+`outputCount` accepte de 1 à 10 images, 1 par défaut. `outputFormat` accepte `png`, la valeur par défaut, `jpeg` ou `webp`. Consultez les [exigences des images de référence](/assets/inputs#muse-image-2-inputs) et les [tarifs](/guides/pricing#image-generation-pricing).
 
 ## Limites d’entrée {#input-limits}
 
@@ -40,7 +55,7 @@ Donnez à une image un `tag` de 3 à 16 lettres, chiffres ou tirets bas, puis 
 | --- | --- |
 | Tailles | `2464:1056`, `2048:1152`, `1920:1280`, `1792:1344`, `1760:1408`, `1600:1600`, `1408:1760`, `1344:1792`, `1280:1920`, `1152:2048`, `1056:2464` |
 | Choisie pour vous | `auto` |
-| Images par requête | 1 à 10 |
+| Images par requête | De 1 à 10 |
 | Fichiers | WebP, PNG, JPEG |
 
 ## Prix {#price}

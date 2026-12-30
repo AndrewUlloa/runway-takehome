@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Magnific Video Upscaler
-summary: 동영상을 최대 4K까지 키우고 세부를 더합니다.
+summary: 창의적인 디테일을 더하는 4K 동영상 업스케일입니다.
 type: model
 makes: upscale
 added: 2026-06-11
@@ -19,12 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- [동영상 변환하기](/guides/upscale-hdr).
-
-동영상은 30초까지입니다. `fpsBoost`를 쓰면 결과의 프레임이 늘어날 수 있고, 그만큼 비용이 더 듭니다.
 
 ## 입력 한도 {#input-limits}
 

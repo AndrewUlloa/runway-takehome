@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: GPT Image 2.5 Sunburst
-summary: 품질을 다섯 단계로 고를 수 있는 OpenAI의 이미지 모델입니다.
+summary: 최대 4K를 지원하는 OpenAI의 최고 품질 이미지 생성 및 편집 모델입니다.
 type: model
 makes: image
 added: 2026-09-08
@@ -19,13 +18,6 @@ related:
 ```
 
 ::playground
-
-## 하는 일 {#what-it-does}
-
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
-- `background`를 `transparent`로 설정해 배경을 투명하게 만듭니다.
-
-품질은 바꾸지 않으면 `high`입니다. 정사각형 이미지가 가장 비싸고 가로로 긴 이미지가 가장 저렴합니다.
 
 ## 입력 한도 {#input-limits}
 

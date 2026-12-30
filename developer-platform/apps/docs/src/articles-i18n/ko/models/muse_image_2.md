@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Muse Image 2
-summary: 참조 이미지를 최대 10장 써서 이미지를 만들고 편집합니다.
+summary: 참조 이미지 최대 10장, 11가지 화면비 또는 자동 프레이밍, PNG, JPEG, WebP 출력을 지원하는 이미지 생성 및 편집입니다.
 type: model
 makes: image
 added: 2026-12-16
@@ -20,11 +19,27 @@ related:
 
 ::playground
 
-## 하는 일 {#what-it-does}
+## Muse Image 2 {#muse-image-2}
 
-- 프롬프트로 [이미지](/guides/image) 만들기. 참조 이미지는 있어도 없어도 됩니다.
+Meta의 Muse Image 2(`muse_image_2`)는 [텍스트에서 이미지로](/api/text-to-image)에서 이미지를 생성합니다. `promptText`는 필수이며 최대 32,000자까지 입력할 수 있습니다. 이미지를 편집하거나 합치려면 `referenceImages`를 최대 10개 포함하세요. 고유한 `tag` 값을 지정하면 프롬프트에서 `@tag`로 언급할 수 있습니다.
 
-이미지에 영문자, 숫자, 밑줄 3~16자로 된 `tag`를 붙인 다음 프롬프트에 `@tag`라고 쓰세요. 이미지는 각 변이 최대 5,000픽셀입니다.
+`ratio`는 필수입니다. 프롬프트에 따라 구도를 정하려면 `auto`로, 그렇지 않으면 다음 픽셀 크기 중 하나로 설정하세요.
+
+| 화면비 | `ratio` |
+| - | - |
+| 21:9 | `2464:1056` |
+| 16:9 | `2048:1152` |
+| 3:2 | `1920:1280` |
+| 4:3 | `1792:1344` |
+| 5:4 | `1760:1408` |
+| 1:1 | `1600:1600` |
+| 4:5 | `1408:1760` |
+| 3:4 | `1344:1792` |
+| 2:3 | `1280:1920` |
+| 9:16 | `1152:2048` |
+| 9:21 | `1056:2464` |
+
+`outputCount`는 이미지 1~10장을 지정하며 기본값은 1입니다. `outputFormat`은 `png`(기본값), `jpeg`, `webp`를 지원합니다. [이미지 참조 요구 사항](/assets/inputs#muse-image-2-inputs)과 [요금](/guides/pricing#image-generation-pricing)을 참고하세요.
 
 ## 입력 한도 {#input-limits}
 
