@@ -27,9 +27,12 @@ import { ShareButton } from "./ShareDialog";
 export function DownloadLink({
   request,
   className,
+  plain,
 }: {
   request: GenerationRequest;
   className?: string;
+  /** Without a border or icon, for the row above a result. */
+  plain?: boolean;
 }) {
   const { t } = useText();
   return (
@@ -38,9 +41,9 @@ export function DownloadLink({
       download="sample-result.webp"
       href={sampleFor(request).src}
       size="lg"
-      variant="secondary"
+      variant={plain ? "ghost" : "secondary"}
     >
-      <Download aria-hidden size={16} strokeWidth={1.5} />
+      {!plain && <Download aria-hidden size={16} strokeWidth={1.5} />}
       {t("Download")}
     </ButtonLink>
   );
@@ -453,6 +456,7 @@ export function ResultPane(props: Props) {
             <>
               <DownloadLink
                 className="max-xl:hidden"
+                plain
                 request={run.draft.request}
               />
               <ShareButton className="max-xl:hidden" run={run} />

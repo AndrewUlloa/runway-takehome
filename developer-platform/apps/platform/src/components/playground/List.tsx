@@ -18,7 +18,8 @@ import {
   useSyncExternalStore,
 } from "react";
 
-const HEADING = "font-medium text-heading-4 tracking-heading outline-none";
+const HEADING =
+  "font-medium text-heading-4 tracking-heading outline-none md:text-heading-2";
 
 /** The frame that History and Shared have in common. */
 export function ListPage({

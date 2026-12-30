@@ -722,14 +722,14 @@ function Workspace({ state }: { state: DemoState }) {
                 />
               ))}
               {models.length === MOST - 1 && !active && (
-                <div className="grid content-start justify-items-start gap-1 rounded-xl border border-border-strong border-dashed p-4 max-xl:hidden">
+                <div className="flex flex-col items-start gap-1 rounded-xl border border-control-border-accessible border-dashed p-4 max-xl:hidden">
                   <h3 className="font-medium">{t("Room for one more")}</h3>
                   <p className="text-text-secondary">
                     {t("Compare up to {count} models on the same prompt.", {
                       count: String(MOST),
                     })}
                   </p>
-                  {add("mt-3")}
+                  {add("mt-auto")}
                 </div>
               )}
             </div>

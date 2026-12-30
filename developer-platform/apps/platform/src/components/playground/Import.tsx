@@ -127,7 +127,7 @@ export const Import = localized(function Import() {
       <div className="grid min-h-0 content-start gap-6 px-(--space-gutter) py-(--space-page-block) max-md:px-(--space-panel-padding) md:max-lg:flex-1 md:overflow-y-auto">
         <div className="grid gap-1">
           <h1
-            className="font-medium text-heading-4 tracking-heading outline-none"
+            className="font-medium text-heading-4 tracking-heading outline-none md:text-heading-2"
             id="import-title"
             tabIndex={-1}
           >
