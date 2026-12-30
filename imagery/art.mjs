@@ -252,6 +252,8 @@ const LINKS = {
   fr: /(?<![\p{L}])(à|a|au|aux|de|des|du|en|et|la|le|les|ou|par|pour|sur|un|une|vos|votre) /giu,
   "pt-br":
     /(?<![\p{L}])(a|as|com|da|das|de|do|dos|e|em|na|no|o|os|ou|para|por|seu|seus|sua|um|uma) /giu,
+  // "Reference", as in "reference videos".
+  ko: /(참조) /g,
 };
 
 /** Keeps a model's name and version on one line, and lets a long English name

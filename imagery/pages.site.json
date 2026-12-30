@@ -2104,10 +2104,10 @@
     "group": "releases",
     "title": {
       "en": "Muse Video 2 reference videos and audio",
-      "ja": "Muse Video 2をクリップと音声で演出する",
-      "ko": "클립과 소리로 Muse Video 2 연출하기",
-      "fr": "Dirigez Muse Video 2 avec des clips et du son",
-      "pt-br": "Dirija o Muse Video 2 com clipes e som"
+      "ja": "Muse Video 2の参照動画と参照音声",
+      "ko": "Muse Video 2의 참조 동영상과 참조 오디오",
+      "fr": "Vidéos et audio de référence avec Muse Video 2",
+      "pt-br": "Vídeos e áudio de referência no Muse Video 2"
     }
   },
   {
@@ -2116,10 +2116,10 @@
     "group": "generate",
     "title": {
       "en": "Seedance 2.6 on Runway Dev",
-      "ja": "Seedance 2.6で30秒の4K動画を作れます",
-      "ko": "Seedance 2.6으로 30초 4K 동영상을 만드세요",
-      "fr": "Seedance 2.6 crée des vidéos de 30 secondes en 4K",
-      "pt-br": "O Seedance 2.6 cria vídeos de 30 segundos em 4K"
+      "ja": "Runway DevでSeedance 2.6が使用可能に",
+      "ko": "Runway Dev에 Seedance 2.6 추가",
+      "fr": "Seedance 2.6 sur Runway Dev",
+      "pt-br": "Seedance 2.6 no Runway Dev"
     }
   },
   {
@@ -2128,10 +2128,10 @@
     "group": "generate",
     "title": {
       "en": "Kling 4.5 on Runway Dev",
-      "ja": "1080pの料金を払う前に、Kling 4.5でドラフトを作る",
-      "ko": "1080p 요금을 내기 전에 Kling 4.5로 초안 만들기",
-      "fr": "Faites un brouillon avec Kling 4.5 avant de payer la 1080p",
-      "pt-br": "Faça um rascunho com o Kling 4.5 antes de pagar por 1080p"
+      "ja": "Runway DevでKling 4.5が使用可能に",
+      "ko": "Runway Dev에 Kling 4.5 추가",
+      "fr": "Kling 4.5 sur Runway Dev",
+      "pt-br": "Kling 4.5 no Runway Dev"
     }
   },
   {
@@ -2140,10 +2140,10 @@
     "group": "generate",
     "title": {
       "en": "Nano Banana 3 on Runway Dev",
-      "ja": "Runway DevでNano Banana 3が使えるようになりました",
-      "ko": "이제 Runway Dev에서 Nano Banana 3을 쓸 수 있습니다",
-      "fr": "Nano Banana 3 est sur Runway Dev",
-      "pt-br": "O Nano Banana 3 está no Runway Dev"
+      "ja": "Runway DevでNano Banana 3が使用可能に",
+      "ko": "Runway Dev에 Nano Banana 3 추가",
+      "fr": "Nano Banana 3 sur Runway Dev",
+      "pt-br": "Nano Banana 3 no Runway Dev"
     }
   },
   {
@@ -2152,10 +2152,10 @@
     "group": "manage",
     "title": {
       "en": "API key last used",
-      "ja": "各APIキーが最後に使われた日時を確認する",
-      "ko": "각 API 키가 마지막으로 사용된 시점 확인하기",
-      "fr": "Voyez quand chaque clé API a servi pour la dernière fois",
-      "pt-br": "Veja quando cada chave de API foi usada pela última vez"
+      "ja": "APIキーの最終使用",
+      "ko": "API 키의 마지막 사용",
+      "fr": "Dernière utilisation des clés API",
+      "pt-br": "Último uso das chaves de API"
     }
   },
   {
@@ -2164,10 +2164,10 @@
     "group": "manage",
     "title": {
       "en": "Workspace members",
-      "ja": "ワークスペースの全員を一覧にする",
-      "ko": "워크스페이스의 모든 사람 목록 보기",
-      "fr": "Listez toutes les personnes de vos espaces de travail",
-      "pt-br": "Liste todas as pessoas dos seus workspaces"
+      "ja": "ワークスペースのメンバー",
+      "ko": "워크스페이스 멤버",
+      "fr": "Membres de l’espace de travail",
+      "pt-br": "Membros do workspace"
     }
   },
   {
@@ -2176,10 +2176,10 @@
     "group": "manage",
     "title": {
       "en": "Request tags",
-      "ja": "リクエストにタグを付けて追跡する",
-      "ko": "요청에 태그를 붙여 추적하기",
-      "fr": "Étiquetez les requêtes pour les suivre",
-      "pt-br": "Use tags para acompanhar requisições"
+      "ja": "リクエストのタグ",
+      "ko": "요청 태그",
+      "fr": "Étiquettes de requête",
+      "pt-br": "Tags de requisição"
     }
   },
   {

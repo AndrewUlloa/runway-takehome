@@ -62,5 +62,9 @@ test("titles break around names, not inside them", () => {
     breaks("Referência de ferramentas", "pt-br"),
     "Referência de\u00a0ferramentas",
   );
+  assert.equal(
+    breaks("참조 동영상과 참조 오디오", "ko"),
+    "참조\u00a0동영상과 참조\u00a0오디오",
+  );
   assert.equal(breaks("Modèle de base", "en"), "Modèle de base");
 });
