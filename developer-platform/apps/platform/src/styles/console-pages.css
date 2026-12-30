@@ -50,6 +50,28 @@ button.project > svg {
   color: var(--color-text-secondary);
 }
 
+.project-organization a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.project-organization a:active {
+  text-decoration: underline;
+}
+
+@media (hover: hover) {
+  .project-organization a:hover {
+    text-decoration: underline;
+  }
+}
+
+@media (pointer: coarse) {
+  .project-organization a {
+    margin-block: calc(-1 * var(--space-12));
+    padding-block: var(--space-12);
+  }
+}
+
 @media (width < 768px) {
   .project-organization {
     display: none;

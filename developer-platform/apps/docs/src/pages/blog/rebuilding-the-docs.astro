@@ -218,7 +218,12 @@ const MORE = [
   <div class="post-page">
     <header class="post-header">
       <div class="post-heading">
-        <p class="post-kicker">News <span aria-hidden="true">/</span> <strong>Engineering</strong></p>
+        <nav class="post-kicker" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href={ROUTES.releases}>News</a></li>
+            <li><span aria-hidden="true">/</span><a href={`${ROUTES.releases}?type=engineering`}><strong>Engineering</strong></a></li>
+          </ol>
+        </nav>
         <h1>{title}</h1>
         <p class="post-summary">{summary}</p>
         <div class="post-byline">
