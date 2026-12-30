@@ -77,18 +77,18 @@ function HomePage({ state, project, keys }: Console) {
   const actions = (
     <>
       <ButtonLink
-        aria-disabled={!online || undefined}
+        blocked={!online}
         className="max-md:flex-1"
-        href={online ? to(ROUTES.playground) : undefined}
+        href={to(ROUTES.playground)}
         size="page"
         variant="secondary"
       >
         {t("Open playground")}
       </ButtonLink>
       <ButtonLink
-        aria-disabled={!online || undefined}
+        blocked={!online}
         className="max-md:flex-1"
-        href={online ? `${to(ROUTES.keys)}?create` : undefined}
+        href={`${to(ROUTES.keys)}?create`}
         size="page"
         variant="secondary"
       >
@@ -219,9 +219,9 @@ function Rows({ label, rows }: { label: string; rows: readonly Row[] }) {
             </div>
             {action && (
               <ButtonLink
-                aria-disabled={!online || undefined}
                 aria-label={`${action.label}, ${title}`}
-                href={online ? action.href : undefined}
+                blocked={!online}
+                href={action.href}
                 size="page"
                 variant={action.primary ? "primary" : "secondary"}
               >
@@ -394,12 +394,8 @@ function Activity({ state, project, keys, now }: Console & { now: number }) {
               value={number(usage.credits)}
             />
             <ButtonLink
-              aria-disabled={!online || undefined}
-              href={
-                online
-                  ? `${to(ROUTES.usage)}${environment ? `?environment=${environment}` : ""}`
-                  : undefined
-              }
+              blocked={!online}
+              href={`${to(ROUTES.usage)}${environment ? `?environment=${environment}` : ""}`}
               size="page"
               variant="secondary"
             >

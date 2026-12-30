@@ -67,7 +67,7 @@ export const LogIn = localized(function LogIn() {
         label={t("Password")}
       />
       <a
-        className="text-link justify-self-start"
+        className="text-link inline-flex min-h-6 items-center self-start justify-self-start pointer-coarse:min-h-11"
         href={to(ROUTES.resetPassword)}
       >
         {t("Forgot your password?")}

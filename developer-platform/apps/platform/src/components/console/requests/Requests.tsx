@@ -108,6 +108,13 @@ function RequestList({
       request.id.startsWith(start) &&
       request.id.endsWith(end),
   );
+  // Read out when a filter changes, not each time a request arrives.
+  const filters = [environment, status, keyId, model, search].join(" ");
+  const [counted, setCounted] = useState<{
+    filters: string;
+    found: number | null;
+  }>({ filters, found: null });
+  if (counted.filters !== filters) setCounted({ filters, found: found.length });
   const waiting = heldAt
     ? found.filter((request) => request.sentAt > heldAt)
     : [];
@@ -308,11 +315,11 @@ function RequestList({
           />
         </fieldset>
         <p className="visually-hidden" role="status">
-          {search &&
-            (found.length === 0
+          {counted.found !== null &&
+            (counted.found === 0
               ? t("No requests match")
               : count(
-                  found.length,
+                  counted.found,
                   "{count} request matches",
                   "{count} requests match",
                 ))}

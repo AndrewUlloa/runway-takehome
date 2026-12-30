@@ -140,6 +140,7 @@ function SettingsPage({ state, project, keys }: Console) {
   const steps: Record<typeof step, () => DialogStep> = {
     archive: () => ({
       title: t("Archive {project}?", { project: name }),
+      status: busy ? t("Archiving…") : "",
       description:
         working.length === 0
           ? t("It has no working keys, so nothing stops working.")
@@ -223,6 +224,7 @@ function SettingsPage({ state, project, keys }: Console) {
     }),
     restore: () => ({
       title: t("Restore {project}?", { project: name }),
+      status: busy ? t("Restoring…") : "",
       description: `${t("The project, its settings and its history come back.")} ${t("Its old keys stay off, so you'll need to create new ones.")}`,
       size: "small",
       actions: (
