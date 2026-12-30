@@ -5494,7 +5494,54 @@
       "fr": "Personne n’a encore accepté les Conditions d’utilisation de Runway, donc les requêtes ne s’exécutent pas. Seul un propriétaire ou un administrateur peut le faire.",
       "pt-br": "Ninguém aceitou os Termos de Uso da Runway ainda, então as requisições não rodam. Só um proprietário ou administrador pode aceitar."
     },
-    "Ask an admin": {}
+    "Ask an admin": {},
+    "{people} got your request. It ends on {date}.": {
+      "ja": "{people}に依頼が届きました。期限は{date}です。",
+      "ko": "{people} 님이 요청을 받았습니다. {date}에 만료됩니다.",
+      "fr": "Votre demande est arrivée à {people}. Elle expire le {date}.",
+      "pt-br": "Seu pedido chegou a {people}. Ele expira em {date}."
+    },
+    "See your request": {},
+    "Set up": {
+      "ja": "設定",
+      "ko": "설정하기",
+      "fr": "Configurer",
+      "pt-br": "Configurar"
+    },
+    "Email settings": {},
+    "Export": {},
+    "1 hour": {},
+    "Something went wrong on our side.": {},
+    "Now": {
+      "ja": "現在",
+      "ko": "지금",
+      "fr": "Maintenant",
+      "pt-br": "Agora"
+    },
+    "Ready": {
+      "ja": "準備完了",
+      "ko": "준비됨",
+      "fr": "Prêt",
+      "pt-br": "Pronto"
+    },
+    "Turning off…": {
+      "ja": "オフにしています…",
+      "ko": "끄는 중…",
+      "fr": "Désactivation…",
+      "pt-br": "Desativando…"
+    },
+    "Organization: an owner": {},
+    "The page doesn't load": {},
+    "If it happens again, contact support.": {},
+    "We waited, and got no reply.": {},
+    "Nothing has changed, so you can try again.": {},
+    "Finish later": {
+      "ja": "あとで完了する",
+      "ko": "나중에 완료",
+      "fr": "Terminer plus tard",
+      "pt-br": "Concluir depois"
+    },
+    "Rotate key": {}
   },
   "nav": {
     "Animate a still": {
@@ -6430,12 +6477,6 @@
       "ko": "영수증 받을 곳",
       "fr": "Envoyer les reçus à",
       "pt-br": "Enviar recibos para"
-    },
-    "Set up": {
-      "ja": "設定",
-      "ko": "설정하기",
-      "fr": "Configurer",
-      "pt-br": "Configurar"
     },
     "Set up autobilling": {
       "ja": "自動チャージを設定",
@@ -9465,7 +9506,6 @@
       "fr": "Clé {environment}.",
       "pt-br": "Chave de {environment}."
     },
-    "Email settings": {},
     "Gifts": {
       "ja": "ギフト",
       "ko": "선물",
@@ -9618,7 +9658,13 @@
     },
     "Come back with the same address": {},
     "{count} public link": {},
-    "{count} public links": {}
+    "{count} public links": {},
+    "Open Requests": {
+      "ja": "リクエストを開く",
+      "ko": "요청 열기",
+      "fr": "Ouvrir Requêtes",
+      "pt-br": "Abrir Requisições"
+    }
   },
   "home": {
     "Loading your project": {
@@ -10265,7 +10311,6 @@
       "fr": "Vos exécutions dans le playground ont utilisé des crédits d’essai : elles ne sont donc pas comptées ici. Vous les retrouverez dans Requêtes.",
       "pt-br": "Suas execuções no playground usaram créditos de teste, por isso não contam aqui. Você pode vê-las em Requisições."
     },
-    "Export": {},
     "Download this view, CSV": {},
     "Open Exports": {}
   },
@@ -11206,7 +11251,6 @@
       "fr": "Restaurez le projet pour créer de nouvelles clés.",
       "pt-br": "Restaure o projeto para criar novas chaves."
     },
-    "1 hour": {},
     "24 hours": {},
     "3 days": {},
     "7 days": {},
@@ -11270,7 +11314,6 @@
     "Rotate again": {},
     "Rotate it to get a new key that lasts up to {days} days.": {},
     "Rotate it to switch without downtime.": {},
-    "Rotate key": {},
     "Rotate {name}": {},
     "Rotating": {},
     "Rotating, old key not used": {},
@@ -11282,7 +11325,6 @@
     "Something still uses it. Switch that app before then.": {},
     "Something still uses your old key": {},
     "Something used it {time}.": {},
-    "Something went wrong on our side.": {},
     "Starts again on {date}": {},
     "Switch to the new key": {},
     "Tasks already running will finish, and your other keys still work.": {},
@@ -15498,12 +15540,6 @@
       "fr": "Nous ne voyons pas encore l’enregistrement",
       "pt-br": "Ainda não vemos o registro"
     },
-    "Finish later": {
-      "ja": "あとで完了する",
-      "ko": "나중에 완료",
-      "fr": "Terminer plus tard",
-      "pt-br": "Concluir depois"
-    },
     "Check record": {
       "ja": "レコードを確認",
       "ko": "레코드 확인",
@@ -17838,12 +17874,6 @@
       "fr": "Tout fonctionne.",
       "pt-br": "Tudo está funcionando."
     },
-    "Now": {
-      "ja": "現在",
-      "ko": "지금",
-      "fr": "Maintenant",
-      "pt-br": "Agora"
-    },
     "Checked at {time}.": {
       "ja": "{time}に確認しました。",
       "ko": "{time}에 확인했습니다.",
@@ -18541,12 +18571,6 @@
       "ko": "코드에서 바꿀 것 없음",
       "fr": "Rien à changer dans votre code",
       "pt-br": "Nada para mudar no código"
-    },
-    "Ready": {
-      "ja": "準備完了",
-      "ko": "준비됨",
-      "fr": "Prêt",
-      "pt-br": "Pronto"
     },
     "Retired": {
       "ja": "終了",
@@ -22886,7 +22910,6 @@
     "{credits}, down from {before}.": {},
     "In {project}.": {},
     "Rotate it before {date} to avoid downtime.": {},
-    "Rotate key": {},
     "View key": {
       "ja": "キーを見る",
       "ko": "키 보기",
@@ -23556,12 +23579,6 @@
       "ko": "삭제하면 전송 기록도 함께 없어집니다.",
       "fr": "La suppression efface aussi le journal des livraisons.",
       "pt-br": "Excluir também remove o log de entregas."
-    },
-    "Turning off…": {
-      "ja": "オフにしています…",
-      "ko": "끄는 중…",
-      "fr": "Désactivation…",
-      "pt-br": "Desativando…"
     },
     "We'll stop telling your server about finished tasks.": {
       "ja": "完了したタスクをサーバーに通知しなくなります。",
@@ -25248,6 +25265,96 @@
       "ko": "3월에 앱에 동영상 기능을 추가할 예정이라 요청이 늘어날 것으로 예상합니다.",
       "fr": "Nous ajoutons la vidéo à notre application en mars et prévoyons donc plus de requêtes.",
       "pt-br": "Vamos adicionar vídeo ao nosso app em março, por isso esperamos mais requisições."
+    },
+    "A cap is the most credits this key can use in a calendar month.": {
+      "ja": "上限とは、このキーが暦月に使えるクレジットの最大数です。",
+      "ko": "한도는 이 키가 한 달(1일부터 말일까지)에 쓸 수 있는 최대 크레딧입니다.",
+      "fr": "Un plafond est le nombre maximal de crédits que cette clé peut utiliser par mois calendaire.",
+      "pt-br": "O limite é o máximo de créditos que esta chave pode usar em um mês do calendário."
+    },
+    "A cap is the most credits this project can use in a calendar month.": {
+      "ja": "上限とは、このプロジェクトが暦月に使えるクレジットの最大数です。",
+      "ko": "한도는 이 프로젝트가 한 달(1일부터 말일까지)에 쓸 수 있는 최대 크레딧입니다.",
+      "fr": "Un plafond est le nombre maximal de crédits que ce projet peut utiliser par mois calendaire.",
+      "pt-br": "O limite é o máximo de créditos que este projeto pode usar em um mês do calendário."
+    },
+    "Cap reached": {
+      "ja": "上限に到達",
+      "ko": "한도 도달",
+      "fr": "Plafond atteint",
+      "pt-br": "Limite atingido"
+    },
+    "Change cap": {
+      "ja": "上限を変更",
+      "ko": "한도 변경",
+      "fr": "Modifier le plafond",
+      "pt-br": "Mudar limite"
+    },
+    "Change the cap for {name}": {
+      "ja": "{name}の上限を変更",
+      "ko": "{name}의 한도 변경",
+      "fr": "Modifier le plafond de {name}",
+      "pt-br": "Mudar o limite de {name}"
+    },
+    "Credits a month": {
+      "ja": "1か月のクレジット",
+      "ko": "월 크레딧",
+      "fr": "Crédits par mois",
+      "pt-br": "Créditos por mês"
+    },
+    "It used {count} in {month}.": {
+      "ja": "{month}に{count}を使いました。",
+      "ko": "{month}에 {count}을 썼습니다.",
+      "fr": "Consommation en {month} : {count}.",
+      "pt-br": "Usou {count} em {month}."
+    },
+    "Set a cap for {name}": {
+      "ja": "{name}の上限を設定",
+      "ko": "{name}의 한도 설정",
+      "fr": "Fixer un plafond pour {name}",
+      "pt-br": "Definir um limite para {name}"
+    },
+    "Set cap": {
+      "ja": "上限を設定",
+      "ko": "한도 설정",
+      "fr": "Fixer un plafond",
+      "pt-br": "Definir limite"
+    },
+    "This key can now use any of your credits.": {
+      "ja": "このキーは、すべてのクレジットを使えるようになりました。",
+      "ko": "이제 이 키로 모든 크레딧을 쓸 수 있습니다.",
+      "fr": "Cette clé peut maintenant utiliser tous vos crédits.",
+      "pt-br": "Esta chave agora pode usar todos os seus créditos."
+    },
+    "With {cap}, requests work again right away.": {
+      "ja": "{cap}にすると、リクエストがすぐに再び使えます。",
+      "ko": "{cap}(으)로 정하면 요청이 바로 다시 작동합니다.",
+      "fr": "Avec {cap}, les requêtes fonctionnent à nouveau aussitôt.",
+      "pt-br": "Com {cap}, as requisições voltam a funcionar na hora."
+    },
+    "Without a cap, this key can use all your credits.": {
+      "ja": "上限がない場合、このキーはすべてのクレジットを使えます。",
+      "ko": "한도가 없으면 이 키로 모든 크레딧을 쓸 수 있습니다.",
+      "fr": "Sans plafond, cette clé peut utiliser tous vos crédits.",
+      "pt-br": "Sem um limite, esta chave pode usar todos os seus créditos."
+    },
+    "Without a cap, this project can use all your credits.": {
+      "ja": "上限がない場合、このプロジェクトはすべてのクレジットを使えます。",
+      "ko": "한도가 없으면 이 프로젝트에서 모든 크레딧을 쓸 수 있습니다.",
+      "fr": "Sans plafond, ce projet peut utiliser tous vos crédits.",
+      "pt-br": "Sem um limite, este projeto pode usar todos os seus créditos."
+    },
+    "{name} has used {share} of its cap": {
+      "ja": "{name}は上限の{share}を使いました",
+      "ko": "{name}이(가) 한도의 {share}를 썼습니다",
+      "fr": "{name} a utilisé {share} de son plafond",
+      "pt-br": "{name} usou {share} do limite"
+    },
+    "{name} reached its cap": {
+      "ja": "{name}が上限に達しました",
+      "ko": "{name}이(가) 한도에 도달했습니다",
+      "fr": "{name} a atteint son plafond",
+      "pt-br": "{name} atingiu o limite"
     }
   },
   "performance": {
@@ -25628,6 +25735,12 @@
       "ko": "요청의 절반은 이보다 빨랐고 절반은 느렸습니다.",
       "fr": "La moitié des requêtes ont été plus rapides, l’autre moitié plus lentes.",
       "pt-br": "Metade das requisições foi mais rápida, e metade, mais lenta."
+    },
+    "Last hour": {
+      "ja": "過去1時間",
+      "ko": "지난 1시간",
+      "fr": "Dernière heure",
+      "pt-br": "Última hora"
     }
   },
   "models": {
@@ -25795,12 +25908,6 @@
     "Go back to purchased credits": {},
     "You have {count}. Your usual limits apply again": {},
     "Set up single sign-on": {},
-    "Set up": {
-      "ja": "設定",
-      "ko": "설정하기",
-      "fr": "Configurer",
-      "pt-br": "Configurar"
-    },
     "Test single sign-on": {},
     "It works in a pilot too": {},
     "Check your usage": {},
@@ -25939,12 +26046,10 @@
     "After the date": {},
     "After the date: a price changed": {},
     "After the date: autobilling changed": {},
-    "Organization: an owner": {},
     "Organization: a member": {},
     "Organization: an owner, after the date": {},
     "Organization: a member, after the date": {},
     "Organization: waiting for an owner": {},
-    "The page doesn't load": {},
     "Runway's terms aren't really changing, and these changes are made up.": {},
     "Your answer isn't saved and binds you to nothing.": {},
     "Price of Gen-4.5 video": {},
@@ -25978,7 +26083,6 @@
     "Our Terms of Use have changed": {},
     "Our Terms of Use are changing": {},
     "Your keys aren't affected, and nothing was agreed to.": {},
-    "If it happens again, contact support.": {},
     "They took effect on {date}.": {},
     "The updated terms take effect on {date}.": {},
     "This is a summary, and the full document applies.": {},
@@ -25986,7 +26090,6 @@
     "Reminder sent": {},
     "Remind {people}": {},
     "We don't know if your answer was saved": {},
-    "We waited, and got no reply.": {},
     "Trying again is safe.": {},
     "Your answer wasn't saved": {
       "ja": "回答を保存できませんでした",
@@ -25994,8 +26097,6 @@
       "fr": "Votre réponse n’a pas été enregistrée",
       "pt-br": "Sua resposta não foi salva"
     },
-    "Something went wrong on our side.": {},
-    "Nothing has changed, so you can try again.": {},
     "The playground and new keys are still paused": {},
     "You agreed, but an owner or admin still needs to accept the terms for {organization}.": {},
     "Existing keys still work.": {},
@@ -26077,10 +26178,8 @@
     "One person's account": {},
     "A choice isn't saved": {},
     "Emails aren't reaching you": {},
-    "Organization: an owner": {},
     "Organization: a developer": {},
     "From a link in an email": {},
-    "The page doesn't load": {},
     "No email is sent.": {},
     "Changes last until you leave this page.": {
       "ja": "変更は、このページを離れるまで有効です。",
@@ -26130,7 +26229,6 @@
     "When a gift is claimed or returned, and when a shared page is removed.": {},
     "We couldn't load your email settings": {},
     "You still get the same emails as before.": {},
-    "If it happens again, contact support.": {},
     "Change email": {},
     "Send a test": {
       "ja": "テストを送信",
@@ -26149,7 +26247,6 @@
     "Login codes and notices go there from now on.": {},
     "We told your old address too.": {},
     "We'll email you when {model} typically takes over {over} for {duration}.": {},
-    "Email settings": {},
     "What we email you about.": {},
     "Changes save right away.": {},
     "Not reaching you": {},
@@ -26204,8 +26301,7 @@
     "{model} usually takes you {usual} seconds.": {},
     "You haven't used it enough to say how long it usually takes.": {},
     "Typical time is over, in seconds": {},
-    "For at least": {},
-    "1 hour": {}
+    "For at least": {}
   },
   "exports": {
     "Turn on": {
@@ -26247,7 +26343,6 @@
     "No reply when you start one": {},
     "An export doesn't finish": {},
     "A monthly export doesn't finish": {},
-    "The page doesn't load": {},
     "Files are made in your browser from the demo's usage, and no email is sent.": {},
     "Changes last until you leave this page.": {
       "ja": "変更は、このページを離れるまで有効です。",
@@ -26286,7 +26381,6 @@
     "Make it again": {},
     "We couldn't load your exports": {},
     "Files that are ready are still safe.": {},
-    "If it happens again, contact support.": {},
     "Monthly exports are on": {},
     "On {date} we'll prepare this month, and email you when it's ready, or if something goes wrong.": {},
     "The last monthly export didn't finish": {},
@@ -26297,7 +26391,6 @@
     "You can use the rest of this page while it runs.": {},
     "We'll email {email} when it's ready, or if something goes wrong.": {},
     "We couldn't finish your export": {},
-    "Something went wrong on our side.": {},
     "Try again, or contact support.": {},
     "There was nothing to export": {},
     "Nothing was charged in these dates.": {},
@@ -26314,7 +26407,6 @@
     "Export usage by day, hour or request.": {},
     "For what's on the Usage page now, Export there has a quicker download.": {},
     "Your files": {},
-    "Export": {},
     "File": {},
     ", monthly": {},
     "Every month": {},
@@ -26350,9 +26442,7 @@
     "We prepare the file and email you when it's ready, or if something goes wrong.": {},
     "We keep it for 7 days.": {},
     "The export didn't start": {},
-    "Nothing has changed, so you can try again.": {},
     "We don't know if the export started": {},
-    "We waited, and got no reply.": {},
     "Trying again is safe, and won't make two files.": {},
     "That's {rows} rows, and one file holds {max}.": {},
     "Choose fewer dates, or make a file for each month.": {},
@@ -26441,6 +26531,10 @@
       "fr": "Ce que vous verriez si un modèle exigeait une vérification d'identité.",
       "pt-br": "O que você veria se um modelo exigisse verificação de identidade."
     },
-    "The model isn't offered here": {}
+    "The model isn't offered here": {},
+    "No countries or regions match “{query}”": {},
+    "Search countries and regions": {},
+    "No states match “{query}”": {},
+    "Search states": {}
   }
 }

@@ -2,26 +2,31 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
-import { OptionSelect } from "@repo/shared/OptionSelect";
 import { MODELS } from "@repo/shared/sim/request";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
+import { Combobox } from "@repo/shared/ui/combobox";
 import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
 import { Field } from "@repo/shared/ui/field";
 import { RadioCards } from "@repo/shared/ui/radio-cards";
-import { useRef, useState } from "react";
+import { triggerVariants } from "@repo/shared/ui/select";
+import { ChevronDown } from "lucide-react";
+import { type ComponentProps, useRef, useState } from "react";
 import { ExampleChooser } from "../console/ExampleChooser";
 import { useQuery } from "../console/use-query";
 import { CheckRow } from "./CheckRow";
 import { ListPage } from "./List";
 import { COUNTRIES, STATES } from "./places";
 
+/** It needs only a prompt, so any draft works with it. */
+const OTHER = "gen4.5";
+
 // The model, its rule and the verification company are made up. The place, the
 // kind of ID and the consent live only in this component until it closes.
 const COMPANY = "Example ID";
 const DAYS = "30";
 const TRIES_LEFT = "2";
-const OTHER_MODEL = MODELS.aleph2.name;
-const OTHER_ROUTE = `${ROUTES.playground}/aleph2`;
+const OTHER_MODEL = MODELS[OTHER].name;
+const OTHER_ROUTE = `${ROUTES.playground}/${OTHER}`;
 
 const EXAMPLES = [
   "needed",
@@ -131,6 +136,41 @@ export const IdCheck = localized(function IdCheck() {
   );
 });
 
+/** A long list of places, with a search field. */
+function PlaceField({
+  id,
+  unset,
+  ...props
+}: Omit<ComponentProps<typeof Combobox>, "trigger"> & {
+  id: string;
+  /** Shows while nothing is chosen. */
+  unset?: string;
+}) {
+  const chosen = props.options.find(({ value }) => value === props.value);
+  return (
+    <Combobox
+      {...props}
+      trigger={{
+        id,
+        className: triggerVariants({ variant: "field" }),
+        children: (
+          <>
+            <span className={chosen ? "truncate" : "text-text-placeholder"}>
+              {chosen?.label ?? unset}
+            </span>
+            <ChevronDown
+              aria-hidden
+              className="flex-none text-text-secondary"
+              size={16}
+              strokeWidth={1.5}
+            />
+          </>
+        ),
+      }}
+    />
+  );
+}
+
 function Check({
   example,
   onClose,
@@ -215,26 +255,32 @@ function Check({
       children: (
         <>
           <Field id="check-country" label={t("Country or region")}>
-            <OptionSelect
+            <PlaceField
+              empty={(query) =>
+                t("No countries or regions match “{query}”", { query })
+              }
+              heading={t("Country or region")}
               id="check-country"
               onChange={(code) => {
                 setCountry(code);
                 setRegion("");
               }}
               options={countries}
+              placeholder={t("Search countries and regions")}
               value={country}
-              variant="field"
             />
           </Field>
           {regional && (
             <Field id="check-state" label={t("State")}>
-              <OptionSelect
+              <PlaceField
+                empty={(query) => t("No states match “{query}”", { query })}
+                heading={t("State")}
                 id="check-state"
                 onChange={setRegion}
                 options={STATES.map((name) => ({ value: name, label: name }))}
-                placeholder={t("Choose a state")}
+                placeholder={t("Search states")}
+                unset={t("Choose a state")}
                 value={region}
-                variant="field"
               />
             </Field>
           )}

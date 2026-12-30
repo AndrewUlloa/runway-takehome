@@ -3,6 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { X } from "lucide-react";
 import { type ReactNode, useCallback, useLayoutEffect, useRef } from "react";
 import { useText } from "../../content/text";
+import { watchFade } from "../../lib/scroll-fade";
 import { cn } from "../../lib/utils";
 import { Alert } from "./alert";
 import { buttonVariants } from "./button-variants";
@@ -211,10 +212,11 @@ export function Dialog({
             // The negative margin leaves room for focus rings.
             <div
               className={cn(
-                "-m-1 grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-4 overflow-y-auto p-1",
+                "scroll-fade -m-1 grid min-h-0 flex-1 grid-cols-[minmax(0,1fr)] content-start gap-4 overflow-y-auto p-1",
                 pinned && "max-sm:-mx-4 max-sm:my-0 max-sm:p-4",
               )}
               key={`${title} content`}
+              ref={watchFade}
             >
               {children}
             </div>

@@ -444,7 +444,7 @@ function Workspace({
     }),
     terms: () => {
       const onDecline = () => setAsking(false);
-      if (!mayAccept(state)) return askAdminStep({ text, onDecline });
+      if (!mayAccept(state)) return askAdminStep({ text, state, onDecline });
       return termsStep({
         text,
         title: t("Before your first run"),

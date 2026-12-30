@@ -215,9 +215,10 @@ describe("discovery files", () => {
         ...RELEASE_PAGES.map(({ path }) => path),
       ].sort(),
     );
+    const [list, map] = [llms(), sitemap()];
     for (const { path } of PAGES) {
-      expect(llms()).toContain(`(${SITE}${markdownPath(path)})`);
-      expect(sitemap()).toContain(`<loc>${SITE}${path}</loc>`);
+      expect(list).toContain(`(${SITE}${markdownPath(path)})`);
+      expect(map).toContain(`<loc>${SITE}${path}</loc>`);
     }
   });
 
