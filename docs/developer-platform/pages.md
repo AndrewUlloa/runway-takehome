@@ -25,8 +25,8 @@ Rules for going live:
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The new folder structure. The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | The templates are drawn, so page content can be prepared now |
 | 3. Releases, changelog, search | Build releases, changelog and search | DOC-4 fails flow (S17 to S19). Search passes flow | Search first, then the changelog and posts |
 | 4. Playground, other pages | Build the working playground | The move to Next.js, and playground findings in all three reviews. Past runs isn't drawn | Fix the shared findings, then compare |
-| 5. Console, later pages | Build remaining console pages | Design. No screen has been submitted for review, so this is the longest wait in the plan | Three threads now draw them: Design API key console (keys, usage, limits, billing), Design members, policy and connections, and Design Enterprise and organization pages |
-| 6. Enterprise | Build remaining console pages | Mostly not drawn. Design Enterprise and organization pages has started | Last |
+| 5. Console, later pages | Build remaining console pages | Design. Flow review has started: project environments pass and project settings fail. Everything else is still to be submitted, so this is the longest wait in the plan | Three threads now draw them: Design API key console (keys, usage, limits, billing), Design members, policy and connections, and Design Enterprise and organization pages |
+| 6. Enterprise | Build remaining console pages | Mostly not submitted. The contract page passes flow review, and the overdue invoice fails (T48). Design Enterprise and organization pages has started | Last |
 
 ## Live now
 
@@ -111,7 +111,7 @@ The visual failures are five findings for the playground as a whole, not one for
 
 ## 5. Console, later pages
 
-None of these has been submitted for review. "Drawn" means the console thread has the screen as a component but hasn't laid it out.
+Four flows have had a first flow review. None has had a visual or accessibility review yet. "Drawn" means the console thread has the screen as a component but hasn't laid it out.
 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
@@ -119,7 +119,7 @@ None of these has been submitted for review. "Drawn" means the console thread ha
 | Limits | LIM-1, LIM-2, LIM-3 | R2 | Drawn |
 | Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | Drawn |
 | Key expiry, rotation and caps | KEY-2, KEY-3, KEY-5, KEY-7 | R2 | Drawn |
-| Project settings and environments | PRJ-2, PRJ-3 | R2 | Drawn |
+| Project settings and environments | PRJ-2, PRJ-3 | R2 | PRJ-3 passes flow. PRJ-2 fails: no way to add a cap (T44) or find an archived project (T45), and screens and email disagree on how long it can be restored (T46) |
 | Model Routers | PRJ-4 | R2 | Not drawn |
 | Webhooks | INT-1 | R2 | Not drawn |
 | Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | Not drawn |
@@ -138,6 +138,6 @@ None of these has been submitted for review. "Drawn" means the console thread ha
 | --- | --- | --- | --- |
 | Setup checklist | ENT-1 | R4 | Not drawn |
 | Security: single sign-on, key rules, audit log | ENT-2 | R4 | Not drawn |
-| Contract and commitment | ENT-3 | R4 | Drawn |
+| Contract and commitment | ENT-3 | R4 | Passes flow |
 | Single sign-on log in | ENT-4 | R4 | Not drawn |
-| Overdue invoice | ENT-5 | R4 | Drawn |
+| Overdue invoice | ENT-5 | R4 | Fails flow: disputing part of an invoice hides the part still owed (T48) |
