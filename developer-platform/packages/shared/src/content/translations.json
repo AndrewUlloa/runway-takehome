@@ -10332,7 +10332,14 @@
     "You sent this gift": {},
     "You can't claim your own gift. Send the link to someone else, or take the credits back.": {},
     "It may be claimed already, canceled or past its date. New accounts still get {count} trial credits.": {},
-    "You'll agree to the [Terms of Use] first. {name} can take the gift back until you claim it. After that, these credits never expire.": {}
+    "You'll agree to the [Terms of Use] first. {name} can take the gift back until you claim it. After that, these credits never expire.": {},
+    "{organization} is closed": {},
+    "Your account is closed": {},
+    "It can't be reopened anymore. Claim this gift with another account.": {},
+    "Reopen it to claim this gift by {date}.": {},
+    "{name} can reopen it. Then you can claim this gift until {date}.": {},
+    "Reopen {organization}": {},
+    "Reopen account": {}
   },
   "lists": {
     "Sign up to save your runs": {
