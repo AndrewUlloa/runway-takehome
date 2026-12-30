@@ -473,7 +473,9 @@ The member and admin-request states are in R3, so they don't count against R1. S
 
 | # | Severity | Where | Finding | Evidence | Fix |
 | --- | --- | --- | --- | --- | --- |
-| D10 | Major | Gifts page | Nothing links to it | `/playground/gifts` works, but no page or menu in the build has a link to it. The playground plan opens it from the account menu and from Billing. Someone who closes the gift dialog can't get back to copy the link or take the gift back | Add Gifts to the account menu and to Billing, or a link in the gift dialog until those exist |
+| D10 | Major | Gifts page | Nothing links to it | `/playground/gifts` works, but no page or menu in the build has a link to it. The playground plan opens it from the account menu and from Billing. Someone who closes the gift dialog can't get back to copy the link or take the gift back | Add Gifts to the account menu and to Billing, or a link in the gift dialog until those exist **Fixed December 30, `dc1b9ed` (PR 64), with a link in the gift dialog. The account menu and Billing links are still to come** |
+
+**Rechecked December 30, 2026, at `dc1b9ed` (PR 64):** the gift dialog links to the Gifts page before and after making a gift. Creating a share link offline says nothing is public, keeps what you typed and offers Try again. Cancelling while it works makes no page. I used it at 390 in dark.
 
 **New playground drawings, December 30, 2026, at `07c7321`:** the Gifts page and sharing a comparison are complete, so PLY-7 and PLY-8 still pass. I read them at 390 in dark, and the hidden prompt and the loading error at 1440.
 
