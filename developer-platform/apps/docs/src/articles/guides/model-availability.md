@@ -46,7 +46,11 @@ An organization can choose which models its projects use. This control is propos
 > [!INFO] Sample: your admin turned this model off
 > You can read about it, but requests from your organization fail. Ask an admin if you need it.
 
-[Projects and roles](/usage/organizations-and-roles) explains who your admins are.
+The list of models would mark it too. These models are made up:
+
+::restricted
+
+[See who can change this](/usage/organizations-and-roles).
 
 ## Avoid surprises
 

@@ -5,8 +5,14 @@ import { ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
 import { translator, wordsFor } from "@repo/shared/content/translate";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
-import { Info, Play, TriangleAlert } from "lucide-react";
-import { type Block, CODE, latest, sections } from "../../content/blocks";
+import { Info, LockKeyhole, Play, TriangleAlert } from "lucide-react";
+import {
+  type Block,
+  CODE,
+  latest,
+  RESTRICTED,
+  sections,
+} from "../../content/blocks";
 import { MAKES, models } from "../../content/models";
 import { resolve } from "../../content/pages";
 import { getSample } from "../../content/sample-data";
@@ -153,6 +159,24 @@ function sampleOf(id: string) {
               rows={models(lang).map(({ path, makes, ...model }) => ({ ...model, makes: t(MAKES[makes]), href: resolve(path, lang) ?? path }))}
               words={words}
             />
+          );
+        case "restricted":
+          return (
+            <div class="models">
+              <table>
+                <thead><tr>{["Model", "Makes", "What it does", "Price"].map((name) => <th scope="col">{t(name)}</th>)}</tr></thead>
+                <tbody>
+                  {RESTRICTED.map(({ id, name, makes, off }) => (
+                    <tr>
+                      <th scope="row">{t(name)}<code translate="no">{id}</code></th>
+                      <td>{t(makes)}</td>
+                      <td>[{t("What it does")}]{off && <span class="model-off"><LockKeyhole {...icon} />{t("Turned off by your admin")}</span>}</td>
+                      <td>[{t("Price")}]</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           );
       }
     })}

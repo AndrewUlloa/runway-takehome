@@ -1,5 +1,12 @@
 /* What the pages written in Markdown add to docs.css. */
 
+/* The list of models is wider than an article. */
+@container page (width >= 934px) {
+  .page[data-list] {
+    grid-template-columns: minmax(0, 812px) 240px;
+  }
+}
+
 /* The docs home has no column beside it. */
 .page[data-wide] {
   grid-template-columns: minmax(0, 1064px);
@@ -213,6 +220,13 @@
 
 .states ul code {
   display: block;
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Where it ends. */
+.states > li:last-child ul li {
+  border-color: var(--color-control-border-accessible);
 }
 
 /* Docs home */
@@ -243,7 +257,23 @@
 }
 
 .browse li {
-  padding-block: var(--space-6);
+  padding-block: var(--space-8);
+}
+
+/* The whole card opens the page. */
+.card {
+  position: relative;
+}
+
+.article .card a {
+  text-decoration: none;
+}
+
+.card a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius-3xl);
 }
 
 /* Previous and next */
@@ -281,7 +311,7 @@
 }
 
 @media (hover: hover) {
-  .article :is(.pager, .breadcrumbs) a:hover {
+  .article :is(.pager, .breadcrumbs, .card) a:hover {
     text-decoration: underline;
   }
 }
@@ -312,34 +342,43 @@
   }
 }
 
-@media (width < 768px) {
-  /* Words keep a readable column, and the table scrolls. */
-  .data-table td:last-child:not(:nth-child(n + 5)) {
-    min-width: 160px;
-  }
-
-  .states {
-    grid-template-columns: minmax(0, 1fr);
-    gap: var(--space-20);
-  }
-
-  .states > li > svg {
-    display: none;
-  }
-
+@media (width < 1024px) {
   .browse {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .facts {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  /* Easy to touch. */
+  .browse li {
+    padding-block: 0;
+  }
+
+  .browse a {
+    display: inline-block;
+    padding-block: var(--space-12);
   }
 }
 
-/* On a phone the picture sits beside the text. Without one, the text needs the
-   whole card. */
 @media (width < 768px) {
-  .card:not(:has(img)) {
+  /* Words keep a readable column, and the table scrolls. */
+  .data-table td:last-child:not(:nth-child(n + 5)) {
+    min-width: 128px;
+  }
+
+  .states {
     grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-40);
+  }
+
+  .states > li > svg {
+    inset: -28px auto auto calc(50% - 8px);
+    rotate: 90deg;
+  }
+
+  .browse {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
