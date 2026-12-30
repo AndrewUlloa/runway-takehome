@@ -24,7 +24,7 @@ Rules for going live:
 | 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Every page is live, including log in, reset password, support and key detail. Fixes from the accessibility check (PR 45) and the mixed languages are on their way. Keyboard, screen reader and zoom checks need the built pages |
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility hasn't reviewed the new export | 210 pages are live, including the API reference and 91 model pages. The last 38 docs pages (PR 42) and the first 42 pages in four more languages (PR 44) are in the next publish |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
-| 4. Playground, other pages | Build the working playground | Nothing for publishing. The missing gift, compare and shared link screens (P18 to P20) were drawn at 01:08 UTC and are in review | All seven pages are built (PR 29, `67dccc5`), with Past runs. They go live in the publish after the next one. Sending gifts and sharing comparisons are added once their screens pass |
+| 4. Playground, other pages | Build the working playground | Nothing for publishing. The missing gift, compare and shared link screens (P18 to P20) are drawn and pass flow at `04c8c50`, so all 11 playground flows pass flow | All seven pages are built (PR 29, `67dccc5`), with Past runs. They go live in the publish after the next one. Sending gifts and sharing comparisons can now be built |
 | 5. Console, later pages | Build remaining console pages | Design, for the rest. Project settings, environments and Model Routers pass all three reviews. Webhooks, API status, retired models, policy and Members wait only for visual. Nine flows have no screens yet, and Design API key console owns all of them | Project settings is built (PR 40). Model Routers is next, then Enterprise, then the pages that wait for visual |
 | 6. Enterprise | Build remaining console pages | Four of the five flows pass all three reviews. The setup checklist waits only for a last visual check | Built after Model Routers |
 
@@ -130,12 +130,12 @@ All five languages: the Quickstart is live in all five, and 42 more docs pages a
 | Page | Address | Flow | Visual | Flow review | Access. | Live |
 | --- | --- | --- | --- | --- | --- | --- |
 | Model workspace | `/playground/{model}` | PLY-3 | Fail | Pass | Open | No |
-| Compare models | `/playground/compare` | PLY-10 | Fail | Fail (P19: only the finished comparison is drawn) | Not reviewed | No |
+| Compare models | `/playground/compare` | PLY-10 | Fail | Pass | Not reviewed | No |
 | Past runs | `/playground/history` | PLY-3 | Not reviewed | Pass | Not reviewed | No |
 | Import from Runway | Opens over the playground | PLY-6 | Fail | Pass | Not reviewed | No |
-| Shared by me | `/playground/shared` | PLY-11 | Fail | Fail (P20: one shared link can't be managed) | Not reviewed | No |
+| Shared by me | `/playground/shared` | PLY-11 | Fail | Pass | Not reviewed | No |
 | Public creation, with report | `/share/{id}` | PLY-7, PLY-9 | Fail | Pass | Not reviewed | No |
-| Gift | `/gift/{code}` | PLY-8 | Fail | Fail (P18: refund after gifting and other states missing) | Not reviewed | No |
+| Gift | `/gift/{code}` | PLY-8 | Fail | Pass | Not reviewed | No |
 
 All of these are built in PR 29 (`67dccc5`). About 190 texts show in English until they are translated. A Vercel preview has to check the Markdown response at `/share/k7p2m` before they are published.
 
