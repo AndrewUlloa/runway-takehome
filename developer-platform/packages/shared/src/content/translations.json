@@ -16316,6 +16316,8 @@
     "Make a file for each month": {},
     "Use one file": {},
     "{count} row.": {},
-    "{count} rows.": {}
+    "{count} rows.": {},
+    "Turning off…": {},
+    "Monthly exports weren't turned off": {}
   }
 }
