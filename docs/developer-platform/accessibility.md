@@ -361,6 +361,8 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | INT-1, INT-2, INT-3 | `INT-1-*` to `INT-3-*`, connections screens, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | ENT-1 to ENT-5 | `ENT-1-*` to `ENT-5-*`, enterprise screens, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | ACC-3, ACC-5, ACC-6, ACC-8 | `ACC-3-*`, `ACC-5-*`, `ACC-6-*`, `ACC-8-*`, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| ACC-4 | `ACC-4-*` and `R3-ACC-4-*`, files dated 30 December 2026 01:37 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| ACC-7 | `ACC-7-*` and `R3-ACC-7-*`, files dated 30 December 2026 01:37 UTC | In review | In review | Fail | ACC-7-A on desktop, ACC-7-B at every size |
 | POL-2, POL-3 | `POL-2-*`, `POL-3-*`, `R3-POL-3-*`, `R4-POL-3-*`, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | Members | `R3-Members-*`, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | PLY-1 | `start`, `preset-open`, `sign-up`, `check-email`, `first-result`, files dated 30 December 2026 00:45 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
@@ -447,8 +449,12 @@ Later releases, 30 December. For the console flows exported at 01:00 UTC, I view
 | KEY-6-A | KEY-6 | Fixed. The notes cover saving, a failed save and 30 seconds with no answer |
 | BIL-3-A | BIL-3 | Fixed. Focus goes to Pay with and the message is read as an alert, as BIL-3-10 shows |
 | LIM-3-A | LIM-3 | Fixed. Withdraw request asks first in LIM-3-10, and LIM-3-11 shows the result |
+| ACC-7-A | Account menu, desktop | **Open, blocking.** The chosen theme is marked only by a slightly heavier word and a fill of about 1.1:1 against its group, in both themes. The state needs 3:1 (WCAG 1.4.11). Use the ring that the phone and tablet theme control already has, or a check mark |
+| ACC-7-B | Notifications, all sizes | **Open.** The notes must add: names for the two Change buttons, such as "Change email" and "Change slow requests". Where focus goes after Turn on. What is announced after Send a test, Send again and Send a new code. What happens in the two dialogs when saving fails or gets no answer in 30 seconds. A 44 px tap area for each switch on touch |
 
 Notes on BIL-2 that do not block: when the screen is short, the fixed footer with the autobilling terms should scroll with the form, because it takes about 40% of the sheet at 320 by 568. Show the same terms in the tablet dialog, where they are missing.
+
+Notes on ACC-4 that do not block: while offline, "Agree and continue" should point to the offline message as its reason. After the date, the two buttons that are off on Home should point to the red notice. For ACC-4 and ACC-7 I viewed light phone, dark tablet and light desktop images, plus both 320 px images, not every image in both themes.
 
 #### Playground findings (PLY-1 to PLY-4)
 
