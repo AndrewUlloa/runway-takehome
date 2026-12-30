@@ -171,6 +171,17 @@ All five points above are fixed. Each was measured at 320, 390, 768, 1024 and 14
 
 Not covered: other languages, Safari and forced colors.
 
+### Model Routers, a model retires, pull request 128 at 321fc58, 30 December 2026
+
+Compared with PRJ-4-21 at 1440, 768 and 390 in dark, and at 1440 in light. The notice, its button, the warning icon on the model and the rest of the page match. Captured and measured at 320, 390, 768, 1024 and 1440 in dark and light, with no sideways scroll. The parts that aren't drawn were looked at in a sample of those sizes and fit the page: the example chooser, the notice after Example Model 2 is added, and the sentences for one other model and for none. The visitor's own router stays the same.
+
+Two small points, both in code older than this pull request:
+
+1. Router ID box, all sizes: "export" in "final-export" is purple, rgb(190, 175, 242) in dark, because the ID is colored as code. PRJ-4-21 draws the whole ID in the text color. Any ID with a code word in it does this.
+2. After Save changes, the chosen models change order. Gen-4.5, Aleph 2.0, Example Model 1 and Example Model 2 become Aleph 2.0, Example Model 1, Example Model 2, Gen-4.5. `draft.ts` sorts them by ID when it saves.
+
+Not covered: other languages, Safari, forced colors, and the offline states this pull request also changes.
+
 ### Defects
 
 1. **BIL-3, "Autobilling stopped" and "It failed a second time".** If the visitor has bought credits in the demo in the last day or two, both examples show the first failure, with "Trying again tomorrow". `failuresOf` in `packages/shared/src/sim/billing.ts` drops tries older than the last payment, and `billingExample` keeps the visitor's own payments. Expected: each example shows its own state whatever the visitor did.
