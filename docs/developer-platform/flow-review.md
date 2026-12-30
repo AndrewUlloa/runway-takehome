@@ -517,7 +517,11 @@ The member and admin-request states are in R3, so they don't count against R1. S
 
 - **Pasted key.** Runway keys, `sk-` and `sk_` keys and long hex strings are hidden at once, with or without text around them, split over two lines or typed by hand. Send is off, Enter does nothing, the message shows, and the key isn't saved in the browser or sent. `key_cap_reached` and a task ID pass. The message shows in all five languages.
 - **No answer.** Search the docs opens with the question filled in and the closest pages. Get help opens Runway's Help Center in a new tab. Both are translated.
-- **Still not built:** the page feedback form in DOC-7. The site has only Yes and No, so there is no field to paste a key into.
+- **Page feedback (DOC-7)** was built after that, at `6bb30d1` in the same pull request, and it passes too. No opens the four reasons and an optional note, as drawn. A pasted key is hidden and can't be sent. While it sends, the fields are off. Offline, the reason and note stay, and Try again sends them. After a reload it says feedback was sent today and offers another note. Only the day is kept in the browser. All five languages work.
+
+| ID | Severity | Where | Problem | Evidence | Fix |
+| --- | --- | --- | --- | --- | --- |
+| D17 | Minor | Page feedback | It thanks people for a note they didn't write | The reason and the note are both optional. Sending neither says "Thanks. Your note was sent." | Say "Thanks for your feedback." when the note is empty. The drawing has the same text |
 
 **New playground drawings, December 30, 2026, at `07c7321`:** the Gifts page and sharing a comparison are complete, so PLY-7 and PLY-8 still pass. I read them at 390 in dark, and the hidden prompt and the loading error at 1440.
 
