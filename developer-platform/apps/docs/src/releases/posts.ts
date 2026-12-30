@@ -1,5 +1,5 @@
 // The release blog. Each post covers one entry in changes.ts, in our own words.
-// Pass each text to `t` where it is shown. Newest first. The draft about the redesign has its own page and isn't here.
+// Pass each text to `t` where it is shown. Newest first. The draft about the redesign isn't here: List.astro has its card.
 
 import { ROUTES } from "@repo/shared/content/links";
 import type { Language } from "@repo/shared/sim/code";
