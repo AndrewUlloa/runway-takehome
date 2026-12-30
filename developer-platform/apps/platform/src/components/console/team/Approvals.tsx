@@ -46,8 +46,8 @@ const icon = { "aria-hidden": true, size: 16, strokeWidth: 1.5 } as const;
 /** How long the page says what the answer was. */
 const NEWS_DAYS = 1;
 
-/** Requests from people whose role can't do something. `?ask=credits` or
- * `?ask=role` opens the form, and `?example=error` shows the page when it can't
+/** Requests from people whose role can't do something. `?ask=credits`,
+ * `?ask=role` or `?ask=terms` opens the form, and `?example=error` shows the page when it can't
  * load. */
 export const Approvals = localized(function Approvals() {
   const { t } = useText();
@@ -143,8 +143,14 @@ function Requests({ state }: Console) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: only on arrival
   useEffect(() => {
     const wanted = takeParam("ask");
-    if (answers || (wanted !== "credits" && wanted !== "role")) return;
-    if (!pending(wanted)) askFor(wanted);
+    if (answers) return;
+    if (
+      (wanted === "credits" ||
+        wanted === "role" ||
+        (wanted === "terms" && needsTerms(state))) &&
+      !pending(wanted)
+    )
+      askFor(wanted);
   }, []);
 
   const wishText = (ask: Ask) =>

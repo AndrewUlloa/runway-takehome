@@ -8,7 +8,7 @@ interface Props<Value extends string> {
   labelledBy: string;
   /** Points to an error. */
   describedBy?: string;
-  options: readonly { value: Value; label: string; hint: string }[];
+  options: readonly { value: Value; label: string; hint?: string }[];
   /** Nothing is chosen while this is null. */
   value: Value | null;
   onChange: (value: Value) => void;
@@ -45,7 +45,9 @@ export function RadioCards<Value extends string>({
           </span>
           <span className="grid min-w-0">
             <span className="wrap-anywhere">{label}</span>
-            <span className="text-secondary text-text-secondary">{hint}</span>
+            {hint && (
+              <span className="text-secondary text-text-secondary">{hint}</span>
+            )}
           </span>
         </Radio.Root>
       ))}

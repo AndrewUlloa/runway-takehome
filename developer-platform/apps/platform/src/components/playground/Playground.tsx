@@ -32,7 +32,7 @@ import { Alert } from "@repo/shared/ui/alert";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { termsStep } from "../terms";
+import { askAdminStep, mayAccept, termsStep } from "../terms";
 import { CodePane } from "./CodePane";
 import { clipOf } from "./clips";
 import { useNow, useOnline } from "./hooks";
@@ -442,15 +442,18 @@ function Workspace({
       go: setStep,
       onDone: () => (needsTerms(state) ? setStep("terms") : start()),
     }),
-    terms: () =>
-      termsStep({
+    terms: () => {
+      const onDecline = () => setAsking(false);
+      if (!mayAccept(state)) return askAdminStep({ text, onDecline });
+      return termsStep({
         text,
         title: t("Before your first run"),
         agreed,
         setAgreed,
         onAgree: start,
-        onDecline: () => setAsking(false),
-      }),
+        onDecline,
+      });
+    },
     "daily-limit": () => ({
       title: t("You've reached the daily limit for {model}", {
         model: MODELS[request.model].name,
