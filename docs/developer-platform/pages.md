@@ -25,8 +25,8 @@ Rules for going live:
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The new folder structure. The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | The templates are drawn, so page content can be prepared now |
 | 3. Releases, changelog, search | Build releases, changelog and search | DOC-4 fails flow (S17 to S19). Search passes flow | Search first, then the changelog and posts |
 | 4. Playground, other pages | Build the working playground, asked on December 30 | The move to Next.js, and playground findings in all three reviews. Past runs isn't drawn | Fix the shared findings, then compare |
-| 5. Console, later pages | Build remaining console pages | Design. No screen has been submitted for review, and one thread is drawing all of them. This is the longest wait in the plan | The console design thread draws R2. Delivery asked for more design threads |
-| 6. Enterprise | Build remaining console pages | Mostly not drawn | Last |
+| 5. Console, later pages | Build remaining console pages | Design. No screen has been submitted for review, so this is the longest wait in the plan | Three threads now draw them: Design API key console (keys, usage, limits, billing), Design members, policy and connections, and Design Enterprise and organization pages |
+| 6. Enterprise | Build remaining console pages | Mostly not drawn. Design Enterprise and organization pages has started | Last |
 
 ## Live now
 
@@ -78,9 +78,9 @@ Only the Quickstart is live. The pages, from product's page map:
 | Models | One page for each model |
 | API reference | `/api`, generated from the OpenAPI file |
 
-Docs analytics (DOC-8) is an internal page. It is drawn but not reviewed, and has no builder.
+Docs analytics (DOC-8) is an internal page. It is drawn but not reviewed. Build releases, changelog and search builds it.
 
-All five languages: only the Quickstart is translated. Every other docs page still needs Japanese, Korean, French and Brazilian Portuguese.
+All five languages: only the Quickstart is translated. Every other docs page still needs Japanese, Korean, French and Brazilian Portuguese. Make docs ready for AI search translates the new pages.
 
 ## 3. Releases, changelog and search
 
