@@ -12630,35 +12630,180 @@
       "fr": "Aucune",
       "pt-br": "Nenhuma"
     },
-    "A key can also be made public by mistake.": {},
-    "About {count} is usual.": {},
-    "Create a replacement key and switch your app to it. Then disable this one.": {},
-    "Every request that uses it will fail right away with a 401 error, including your own app's. You can't turn it back on.": {},
-    "Found": {},
-    "Found in": {},
-    "If your app still uses this key, switch it to a new one first.": {},
-    "Is this traffic yours?": {},
-    "It sent {count} requests in the last hour. It usually sends about {usual}.": {},
-    "Made public, so disabled": {},
-    "Mark as expected": {},
-    "Marked as expected": {},
-    "Most of it came from {app}, which is new for this key.": {},
-    "No, or I'm not sure": {},
-    "Remove the key from the repository and its history. Then check Requests for anything you don't recognize.": {},
-    "See where": {},
-    "The key stays as it is, and we won't warn you about this much traffic again.": {},
-    "Unusual use": {},
-    "Unusual use of {name}": {},
-    "We disabled {name} because it was public": {},
-    "We found the full key in a public GitHub repository at {time}.": {},
-    "We found the full key, so we disabled it right away. It can't be turned back on.": {},
-    "We haven't disabled it, so it still works.": {},
-    "We won't warn you about this much traffic from {name} again. We will if it goes far above {count} requests an hour.": {},
-    "Yes, this is my traffic": {},
-    "by Runway": {},
-    "{day}, {time}, by Runway": {},
-    "{file}, a public GitHub repository": {},
-    "{name} was public": {}
+    "A key can also be made public by mistake.": {
+      "ja": "キーが誤って公開されることもあります。",
+      "ko": "키가 실수로 공개될 수도 있습니다.",
+      "fr": "Une clé peut aussi être rendue publique par erreur.",
+      "pt-br": "Uma chave também pode ficar pública por engano."
+    },
+    "About {count} is usual.": {
+      "ja": "通常は約{count}件です。",
+      "ko": "평소에는 약 {count}건입니다.",
+      "fr": "D’habitude, environ {count}.",
+      "pt-br": "O normal é cerca de {count}."
+    },
+    "Create a replacement key and switch your app to it. Then disable this one.": {
+      "ja": "代わりのキーを作成し、アプリを切り替えてください。その後、このキーを無効にします。",
+      "ko": "대체 키를 만들고 앱을 그 키로 바꾸세요. 그런 다음 이 키를 비활성화하세요.",
+      "fr": "Créez une clé de remplacement et utilisez-la dans votre application. Désactivez ensuite celle-ci.",
+      "pt-br": "Crie uma chave substituta e mude seu app para ela. Depois, desative esta."
+    },
+    "Every request that uses it will fail right away with a 401 error, including your own app's. You can't turn it back on.": {
+      "ja": "このキーを使うリクエストは、自分のアプリからのものも含めて、すぐに401エラーで失敗します。もう一度有効にすることはできません。",
+      "ko": "이 키를 쓰는 모든 요청은 내 앱의 요청을 포함해 바로 401 오류로 실패합니다. 다시 활성화할 수 없습니다.",
+      "fr": "Toutes les requêtes qui l’utilisent échoueront aussitôt avec une erreur 401, y compris celles de votre application. Vous ne pourrez pas la réactiver.",
+      "pt-br": "Toda requisição que a usa vai falhar na hora com um erro 401, inclusive as do seu app. Não é possível reativá-la."
+    },
+    "Found": {
+      "ja": "発見日時",
+      "ko": "발견 시각",
+      "fr": "Découverte",
+      "pt-br": "Encontrada"
+    },
+    "Found in": {
+      "ja": "発見場所",
+      "ko": "발견 위치",
+      "fr": "Trouvée dans",
+      "pt-br": "Encontrada em"
+    },
+    "If your app still uses this key, switch it to a new one first.": {
+      "ja": "アプリがまだこのキーを使っている場合は、先に新しいキーに切り替えてください。",
+      "ko": "앱에서 아직 이 키를 쓰고 있다면 먼저 새 키로 바꾸세요.",
+      "fr": "Si votre application utilise encore cette clé, passez d’abord à une nouvelle.",
+      "pt-br": "Se seu app ainda usa esta chave, mude primeiro para uma nova."
+    },
+    "Is this traffic yours?": {
+      "ja": "このトラフィックは自分のものですか？",
+      "ko": "내 트래픽인가요?",
+      "fr": "Ce trafic vient-il de vous ?",
+      "pt-br": "Este tráfego é seu?"
+    },
+    "It sent {count} requests in the last hour. It usually sends about {usual}.": {
+      "ja": "過去1時間に{count}件のリクエストを送信しました。通常は約{usual}件です。",
+      "ko": "지난 1시간 동안 요청 {count}건을 보냈습니다. 평소에는 약 {usual}건을 보냅니다.",
+      "fr": "Elle a envoyé {count} requêtes au cours de la dernière heure. D’habitude, elle en envoie environ {usual}.",
+      "pt-br": "Ela enviou {count} requisições na última hora. Normalmente envia cerca de {usual}."
+    },
+    "Made public, so disabled": {
+      "ja": "公開されたため無効",
+      "ko": "공개되어 비활성화됨",
+      "fr": "Rendue publique, donc désactivée",
+      "pt-br": "Ficou pública e foi desativada"
+    },
+    "Mark as expected": {
+      "ja": "想定内にする",
+      "ko": "예상된 사용으로 표시",
+      "fr": "Marquer comme prévu",
+      "pt-br": "Marcar como esperado"
+    },
+    "Marked as expected": {
+      "ja": "想定内にしました",
+      "ko": "예상된 사용으로 표시했습니다",
+      "fr": "Marqué comme prévu",
+      "pt-br": "Marcado como esperado"
+    },
+    "Most of it came from {app}, which is new for this key.": {
+      "ja": "大半は{app}からのもので、このキーでは初めてです。",
+      "ko": "대부분 {app}에서 왔으며, 이 키에서는 처음입니다.",
+      "fr": "La plus grande partie vient de {app}, une première pour cette clé.",
+      "pt-br": "A maior parte veio de {app}, algo novo para esta chave."
+    },
+    "No, or I'm not sure": {
+      "ja": "いいえ、またはわからない",
+      "ko": "아니요, 또는 잘 모르겠습니다",
+      "fr": "Non, ou je ne sais pas",
+      "pt-br": "Não, ou não sei"
+    },
+    "Remove the key from the repository and its history. Then check Requests for anything you don't recognize.": {
+      "ja": "リポジトリとその履歴からキーを削除してください。その後、「リクエスト」で見覚えのないものがないか確認してください。",
+      "ko": "저장소와 그 기록에서 키를 삭제하세요. 그런 다음 요청에서 모르는 항목이 있는지 확인하세요.",
+      "fr": "Supprimez la clé du dépôt et de son historique. Cherchez ensuite dans Requêtes ce que vous ne reconnaissez pas.",
+      "pt-br": "Remova a chave do repositório e do histórico dele. Depois, veja em Requisições se há algo que você não reconhece."
+    },
+    "See where": {
+      "ja": "場所を見る",
+      "ko": "위치 보기",
+      "fr": "Voir où",
+      "pt-br": "Ver onde"
+    },
+    "The key stays as it is, and we won't warn you about this much traffic again.": {
+      "ja": "キーはそのまま使えます。今後、この程度のトラフィックでは警告しません。",
+      "ko": "키는 그대로 유지되며, 이 정도 트래픽에는 다시 경고하지 않습니다.",
+      "fr": "La clé reste telle quelle, et nous ne vous alerterons plus pour un trafic de cette ampleur.",
+      "pt-br": "A chave continua como está, e não vamos mais avisar sobre esse volume de tráfego."
+    },
+    "Unusual use": {
+      "ja": "通常と異なる使用",
+      "ko": "비정상적 사용",
+      "fr": "Usage inhabituel",
+      "pt-br": "Uso incomum"
+    },
+    "Unusual use of {name}": {
+      "ja": "{name}の通常と異なる使用",
+      "ko": "{name} 키의 비정상적 사용",
+      "fr": "Usage inhabituel de {name}",
+      "pt-br": "Uso incomum de {name}"
+    },
+    "We disabled {name} because it was public": {
+      "ja": "{name}が公開されていたため、無効にしました",
+      "ko": "{name} 키가 공개되어 있어 비활성화했습니다",
+      "fr": "Nous avons désactivé {name}, car elle était publique",
+      "pt-br": "Desativamos {name} porque estava pública"
+    },
+    "We found the full key in a public GitHub repository at {time}.": {
+      "ja": "{time}に、公開GitHubリポジトリでキー全体を発見しました。",
+      "ko": "{time}에 공개 GitHub 저장소에서 전체 키를 발견했습니다.",
+      "fr": "Nous avons trouvé la clé complète dans un dépôt GitHub public à {time}.",
+      "pt-br": "Encontramos a chave completa em um repositório público do GitHub às {time}."
+    },
+    "We found the full key, so we disabled it right away. It can't be turned back on.": {
+      "ja": "キー全体を発見したため、すぐに無効にしました。もう一度有効にすることはできません。",
+      "ko": "전체 키를 발견해 바로 비활성화했습니다. 다시 활성화할 수 없습니다.",
+      "fr": "Nous avons trouvé la clé complète et l’avons aussitôt désactivée. Elle ne peut pas être réactivée.",
+      "pt-br": "Encontramos a chave completa e a desativamos na hora. Não é possível reativá-la."
+    },
+    "We haven't disabled it, so it still works.": {
+      "ja": "無効にはしていないため、まだ使えます。",
+      "ko": "비활성화하지 않았으므로 아직 작동합니다.",
+      "fr": "Nous ne l’avons pas désactivée, elle fonctionne donc toujours.",
+      "pt-br": "Não a desativamos, então ela ainda funciona."
+    },
+    "We won't warn you about this much traffic from {name} again. We will if it goes far above {count} requests an hour.": {
+      "ja": "今後、{name}のこの程度のトラフィックでは警告しません。1時間あたり{count}件を大きく超えた場合は警告します。",
+      "ko": "{name} 키의 이 정도 트래픽에는 다시 경고하지 않습니다. 시간당 요청 {count}건을 크게 넘으면 경고합니다.",
+      "fr": "Nous ne vous alerterons plus pour un tel trafic de {name}, sauf s’il dépasse largement {count} requêtes par heure.",
+      "pt-br": "Não vamos mais avisar sobre esse volume de tráfego de {name}. Avisaremos se passar muito de {count} requisições por hora."
+    },
+    "Yes, this is my traffic": {
+      "ja": "はい、自分のトラフィックです",
+      "ko": "예, 내 트래픽입니다",
+      "fr": "Oui, c’est mon trafic",
+      "pt-br": "Sim, este tráfego é meu"
+    },
+    "by Runway": {
+      "ja": "実行者：Runway",
+      "ko": "Runway가 비활성화함",
+      "fr": "par Runway",
+      "pt-br": "pela Runway"
+    },
+    "{day}, {time}, by Runway": {
+      "ja": "{day} {time}、実行者：Runway",
+      "ko": "{day} {time}, Runway",
+      "fr": "{day} à {time}, par Runway",
+      "pt-br": "{day} às {time}, pela Runway"
+    },
+    "{file}, a public GitHub repository": {
+      "ja": "{file}、公開GitHubリポジトリ",
+      "ko": "{file}, 공개 GitHub 저장소",
+      "fr": "{file}, un dépôt GitHub public",
+      "pt-br": "{file}, um repositório público do GitHub"
+    },
+    "{name} was public": {
+      "ja": "{name}が公開されていました",
+      "ko": "{name} 키가 공개되어 있었습니다",
+      "fr": "{name} était publique",
+      "pt-br": "{name} estava pública"
+    }
   },
   "settings": {
     "Loading settings": {
