@@ -24542,7 +24542,7 @@
         "name": "to",
         "type": "string",
         "required": true,
-        "text": "The moment to stop, as a date or an ISO 8601 time. That moment itself is left out, so `2026-08-01` includes all of 31 July. A `cursor` can't reach past it.",
+        "text": "The moment to stop, as a date or an ISO 8601 time. That moment itself is left out, so `2026-08-01` includes all of July 31. A `cursor` can't reach past it.",
         "format": "date-time"
       },
       {

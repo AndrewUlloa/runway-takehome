@@ -5,7 +5,7 @@ import { PAGE_TYPES, type PageType } from "@repo/shared/content/page";
 import { SITE } from "@repo/shared/content/site";
 import { PAGES } from "../content/pages";
 import { entriesFor } from "../search";
-import { find, prepare } from "../search/match";
+import { find, prepare, wordsOf } from "../search/match";
 import { SEARCHES } from "./searches";
 
 export interface GraphPage {
@@ -27,6 +27,8 @@ export interface GraphSearch {
   /** How many results search really finds, and the first one. */
   results: number;
   first?: string;
+  /** When nothing is found, a page with one of the words in its title. */
+  closest?: string;
 }
 export interface Graph {
   pages: GraphPage[];
@@ -72,10 +74,21 @@ export function graph(): Graph {
       .filter(({ to }) => known.has(to)),
     searches: SEARCHES.map(({ query }) => {
       const { count, groups } = find(index, query);
+      const closest = count
+        ? undefined
+        : query
+            .split(" ")
+            .map((word) =>
+              index.find(({ entry }) =>
+                wordsOf(entry.title).some((item) => item.startsWith(word)),
+              ),
+            )
+            .find((page) => page !== undefined)?.entry.title;
       return {
         query,
         results: count,
         first: groups[0]?.entries[0].title,
+        closest,
       };
     }),
   };

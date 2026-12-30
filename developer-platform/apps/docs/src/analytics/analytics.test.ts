@@ -72,6 +72,16 @@ related: [${site}/b, ${site}/a]
     expect(count).toMatchObject({ into: 0, out: 1, missing: [], toFix: true });
   });
 
+  it("names a closest page only when its title has one of the words", () => {
+    for (const { results, closest, query } of real.searches) {
+      if (results) expect(closest).toBeUndefined();
+      if (closest)
+        expect(
+          query.split(" ").some((word) => closest.toLowerCase().includes(word)),
+        ).toBe(true);
+    }
+  });
+
   it("isn't listed for readers", () => {
     for (const { path } of Object.values(VIEWS))
       expect(findPage(path)).toBeUndefined();

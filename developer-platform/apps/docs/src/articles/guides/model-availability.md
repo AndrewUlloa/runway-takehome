@@ -36,8 +36,8 @@ Requests fail as soon as a model retires. Its page stays, so that old links stil
 
 | | |
 | --- | --- |
-| [Gen-4 Aleph](/models/gen4_aleph) | Retired on 30 July 2026. Use Aleph 2.0. |
-| [Gen-3 Alpha Turbo](/models/gen3a_turbo) | Retired on 30 July 2026. Use Gen-4.5 or Gen-4 Turbo. |
+| [Gen-4 Aleph](/models/gen4_aleph) | Retired on July 30, 2026. Use Aleph 2.0. |
+| [Gen-3 Alpha Turbo](/models/gen3a_turbo) | Retired on July 30, 2026. Use Gen-4.5 or Gen-4 Turbo. |
 
 ## Turned off by your admin
 

@@ -1032,4 +1032,11 @@ describe("one address for two apps", () => {
     for (const path of ["/", "/llms.txt", "/ask.json", "/og/console-og-en.jpg"])
       expect(route(path).service).toBe("docs");
   });
+
+  it("writes the month first in every English date", () => {
+    const dayFirst =
+      /\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December)\b/;
+    for (const { lang, markdown, path } of PAGES)
+      if (lang === "en") expect(markdown, path).not.toMatch(dayFirst);
+  });
 });
