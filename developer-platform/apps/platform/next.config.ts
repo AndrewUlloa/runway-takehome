@@ -7,6 +7,7 @@ const PAGES = [
   "gift/:code",
   "sign-up",
   "log-in",
+  "log-in/company",
   "reset-password",
   "support",
   "console",

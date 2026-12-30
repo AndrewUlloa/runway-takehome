@@ -427,6 +427,11 @@ describe("translated pages", () => {
         "console",
         "contract",
       ],
+      "apps/platform/src/components/console/account/CompanyLogIn.tsx": [
+        "shared",
+        "log-in",
+        "company",
+      ],
       "packages/shared/src/sim/settings.ts": ["shared", "console"],
       "apps/platform/src/components/console/routers/RouterPages.tsx": [
         "shared",

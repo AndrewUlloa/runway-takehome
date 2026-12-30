@@ -368,6 +368,33 @@ ${linked("Forgot your password? [Reset it]. New here? [Create your account].", R
 `,
   }),
   ...page({
+    path: ROUTES.companyLogIn,
+    title: "Log in with your company",
+    summary:
+      "Log in through your company's login provider, or with a recovery code.",
+    description: "Try company login with sample details.",
+    art: CONSOLE_ART,
+    related: [ROUTES.logIn, ROUTES.security, ROUTES.support],
+    langs: ["en"],
+    body: (t, linked) => `
+1. ${t("Enter your work email.")}
+2. ${t("Log in on your company's page, such as Okta.")}
+3. ${t("You come back here. The first time, you see your role and projects.")}
+
+${t("If your company hasn't added you yet, you can ask for access.")}
+
+## ${t("Recovery codes")}
+
+${t("If the login provider doesn't answer, an owner can use a recovery code and a second code from their email. Each recovery code works once.")} ${t("After 5 wrong codes, they stop working for an hour.")} ${t("API keys keep working.")}
+
+${t("Choose an example at the bottom of the page to see what else can happen, such as a provider that is down.")}
+
+${t("This page is a proposal. It fills in sample details, never accepts real ones and sends no email.")}
+
+${linked("Set it up in [Security].", ROUTES.security)}
+`,
+  }),
+  ...page({
     path: ROUTES.resetPassword,
     title: "Reset your password",
     summary: "Get a link by email, then choose a new password.",
