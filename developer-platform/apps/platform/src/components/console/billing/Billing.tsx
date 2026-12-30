@@ -15,6 +15,7 @@ import { monthOf, requestsOf } from "@repo/shared/sim/console/ledger";
 import { loadSample } from "@repo/shared/sim/console/load-sample";
 import { paceOf } from "@repo/shared/sim/console/usage";
 import { DAY_MS } from "@repo/shared/sim/keys";
+import { may, viewerOf, whoMay } from "@repo/shared/sim/organization";
 import { projectsOf } from "@repo/shared/sim/projects";
 import { balance, type DemoState } from "@repo/shared/sim/store";
 import { paymentsOf, purchaseLimit } from "@repo/shared/sim/tiers";
@@ -171,7 +172,8 @@ function BillingPage({
   example?: BillingExample;
 }) {
   const text = useText();
-  const { t, to, number, monthDay, sinceDay } = text;
+  const { t, to, number, monthDay, sinceDay, list } = text;
+  const allowed = may(viewerOf(state), "credits");
   const online = useOnline();
   const clock = useClock(10_000);
   // A payment can be a moment newer than the last tick of the clock.
@@ -196,7 +198,7 @@ function BillingPage({
   };
   // biome-ignore lint/correctness/useExhaustiveDependencies: only on arrival
   useEffect(() => {
-    if (takeFlag("add")) add.open();
+    if (takeFlag("add") && allowed) add.open();
   }, []);
 
   const { paid } = balance(state, now);
@@ -265,7 +267,7 @@ function BillingPage({
         </div>
         <p className="row-body">{body}</p>
       </div>
-      {action && (
+      {action && allowed && (
         <Button
           aria-label={action.more}
           blocked={!online}
@@ -300,6 +302,7 @@ function BillingPage({
   return (
     <>
       <BillingNotice
+        allowed={allowed}
         expired={expired}
         news={news}
         now={now}
@@ -315,20 +318,36 @@ function BillingPage({
             {t("Billing")}
           </h1>
           <p>{t("All your projects share these credits.")}</p>
+          {!allowed && (
+            <p className="text-secondary">
+              {t(
+                "You can see billing, but not change it. {people} can add credits.",
+                {
+                  people: list(
+                    whoMay(state, "credits").map(({ name }) => name),
+                  ),
+                },
+              )}
+            </p>
+          )}
         </div>
-        <Button
-          blocked={!online}
-          className="max-md:w-full"
-          id="add-credits"
-          onClick={addCredits}
-          size="page"
-          variant={
-            needsAction(state, now) && !news && online ? "secondary" : "primary"
-          }
-        >
-          <Plus {...icon} />
-          {t("Add credits")}
-        </Button>
+        {allowed && (
+          <Button
+            blocked={!online}
+            className="max-md:w-full"
+            id="add-credits"
+            onClick={addCredits}
+            size="page"
+            variant={
+              needsAction(state, now) && !news && online
+                ? "secondary"
+                : "primary"
+            }
+          >
+            <Plus {...icon} />
+            {t("Add credits")}
+          </Button>
+        )}
       </div>
       <div className="contract-summary">
         <div className="billing-balance">
@@ -415,8 +434,14 @@ function BillingPage({
         </ul>
       </div>
       <History
-        onQuestion={() =>
-          show("question", { kind: "receipts", step: { kind: "question" } })
+        onQuestion={
+          allowed
+            ? () =>
+                show("question", {
+                  kind: "receipts",
+                  step: { kind: "question" },
+                })
+            : undefined
         }
         onReceipt={(payment, from) =>
           show(from, { kind: "receipts", step: { kind: "receipt", payment } })

@@ -34,9 +34,11 @@ export const ROUTES = {
   organization: "/console/organization",
   join: "/organization/join",
   left: "/organization/left",
+  limits: "/console/limits",
   status: "/console/status",
   retiring: "/console/retiring",
   policy: "/console/policy",
+  webhooks: "/console/webhooks",
   help: "/console/help",
 } as const;
 

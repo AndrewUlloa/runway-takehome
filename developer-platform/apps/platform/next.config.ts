@@ -27,9 +27,11 @@ const PAGES = [
   "console/approvals",
   "console/organization",
   "organization/:page",
+  "console/limits",
   "console/status",
   "console/retiring",
   "console/policy",
+  "console/webhooks",
   "console/help",
 ];
 

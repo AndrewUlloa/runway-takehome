@@ -1,3 +1,4 @@
+import { ROUTES } from "@repo/shared/content/links";
 import { useText } from "@repo/shared/content/text";
 import {
   autobillingStatus,
@@ -9,7 +10,7 @@ import { monthOf } from "@repo/shared/sim/console/ledger";
 import { DAY_MS } from "@repo/shared/sim/keys";
 import { type DemoState, SAMPLE_EMAIL } from "@repo/shared/sim/store";
 import { purchaseLimit } from "@repo/shared/sim/tiers";
-import { Button } from "@repo/shared/ui/button";
+import { Button, ButtonLink } from "@repo/shared/ui/button";
 import type { ReactNode } from "react";
 import { Notice } from "../Notice";
 import { shortId } from "../requests/status";
@@ -38,6 +39,7 @@ export function BillingNotice({
   news,
   expired,
   online,
+  allowed,
   paid,
   perDay,
   now,
@@ -47,6 +49,8 @@ export function BillingNotice({
   news: News | null;
   expired: boolean;
   online: boolean;
+  /** Whether the person's role can pay and change settings. */
+  allowed: boolean;
   paid: number;
   perDay: number;
   now: number;
@@ -55,16 +59,17 @@ export function BillingNotice({
   const text = useText();
   const { t, count, credits, clock, month, monthDay, number, sinceDay } = text;
   const { autobilling, question } = state.billing;
-  const button = (action: NoticeAction, label: string) => (
-    <Button
-      id={`notice-${action}`}
-      onClick={() => onAction(action)}
-      size="page"
-      variant="secondary"
-    >
-      {label}
-    </Button>
-  );
+  const button = (action: NoticeAction, label: string) =>
+    allowed && (
+      <Button
+        id={`notice-${action}`}
+        onClick={() => onAction(action)}
+        size="page"
+        variant="secondary"
+      >
+        {label}
+      </Button>
+    );
   const show = (
     tone: "success" | "warning" | "danger" | "info",
     title: string,
@@ -234,7 +239,15 @@ export function BillingNotice({
             })
           : ""
       }`,
-      undefined,
+      allowed && (
+        <ButtonLink
+          href={`${text.to(ROUTES.limits)}?ask`}
+          size="page"
+          variant="secondary"
+        >
+          {t("Ask for more")}
+        </ButtonLink>
+      ),
       true,
     );
   if (status === "month")

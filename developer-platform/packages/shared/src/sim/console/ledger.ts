@@ -3,11 +3,12 @@
 // Nothing here is saved. The sample's requests come from a seed, and the
 // visitor's come from their own simulated runs.
 
+import type { Cap } from "../keys";
 import { QUICKSTART } from "../presets";
-import { FIRST_PROJECT } from "../projects";
+import { FIRST_PROJECT, keysOf } from "../projects";
 import { creditCost, type Draft, type GenerationRequest } from "../request";
 import { routerExisted } from "../routers";
-import { type Cap, settingsOf } from "../settings";
+import { settingsOf } from "../settings";
 import type { DemoState } from "../store";
 import { type Run, readTask } from "../task";
 import { idFrom, randomFrom } from "./random";
@@ -600,6 +601,7 @@ function routed(state: DemoState) {
 export const NO_ROUTER = "404 router_config_not_found";
 export const OUT_OF_CREDITS = "402 out_of_credits";
 export const CAP_REACHED = "402 project_cap_reached";
+export const KEY_CAP_REACHED = "402 key_cap_reached";
 
 const unpaid = (entry: Entry, code: string): Entry => ({
   ...entry,
@@ -616,7 +618,8 @@ export const monthOf = (time: number, later = 0) => {
   return new Date(date.getFullYear(), date.getMonth() + later, 1).getTime();
 };
 
-/** Counts what a project uses in a month, and says when its cap stops it. */
+/** Counts what a project or a key uses in a month, and says when its cap stops
+ * it. */
 class Meter {
   used = 0;
   cap: number | null = null;
@@ -650,7 +653,7 @@ class Meter {
     this.roll(time);
   }
 
-  /** False when the cap stops the request. Once one doesn't fit, the project
+  /** False when the cap stops the request. Once one doesn't fit, everything
    * stays stopped until the cap changes or the next month starts. */
   allows({ sentAt, charged }: Entry) {
     this.advance(sentAt);
@@ -684,46 +687,92 @@ function cappedDays(at: number, caps: readonly Cap[]) {
   return Math.min(MAX_CAPPED_DAYS, Math.ceil((at - from) / (24 * HOUR)) + 1);
 }
 
-interface Before {
-  meter: Meter;
-  /** Requests that the cap stopped before the sample was loaded. */
-  stopped: Set<string>;
-}
-const meters = new WeakMap<DemoState, Map<string, Before>>();
+/** A project's meter, with one for each of its keys. */
+class Meters {
+  constructor(
+    readonly project: Meter,
+    readonly keys: Map<string, Meter>,
+  ) {}
 
-/** The meter as it stood when the sample was loaded. */
-function meterBefore(state: DemoState, projectId: string): Before {
-  const known = meters.get(state) ?? new Map<string, Before>();
-  meters.set(state, known);
-  const found = known.get(projectId);
+  copy() {
+    return new Meters(
+      this.project.copy(),
+      new Map([...this.keys].map(([id, meter]) => [id, meter.copy()])),
+    );
+  }
+
+  /** Why a cap stops the request, or null when none does. */
+  stops(entry: Entry) {
+    const key = this.keys.get(entry.keyId);
+    if (key && !key.allows(entry)) return KEY_CAP_REACHED;
+    return this.project.allows(entry) ? null : CAP_REACHED;
+  }
+
+  add({ keyId, sentAt, charged }: Entry) {
+    this.project.add(sentAt, charged);
+    this.keys.get(keyId)?.add(sentAt, charged);
+  }
+}
+
+interface Before {
+  meters: Meters;
+  /** Requests that a cap stopped before the sample was loaded, and why. */
+  stopped: Map<string, string>;
+}
+const known = new WeakMap<DemoState, Map<string, Before>>();
+
+/** The meters as they stood when the sample was loaded. */
+function metersBefore(state: DemoState, projectId: string): Before {
+  const projects = known.get(state) ?? new Map<string, Before>();
+  known.set(state, projects);
+  const found = projects.get(projectId);
   if (found) return found;
   const { sample } = state;
+  const own = state.runs
+    .filter((run) => (run.projectId ?? FIRST_PROJECT) === projectId)
+    .map((run) => fromRun(run, state))
+    .filter(({ trial }) => !trial);
+  const meterFor = (caps: readonly Cap[], runs: readonly Entry[]) =>
+    new Meter(
+      [
+        ...caps.map(({ at, credits }) => ({ at, cap: credits })),
+        ...runs.map(({ sentAt, charged }) => ({
+          at: sentAt,
+          credits: charged,
+        })),
+      ].sort((a, b) => a.at - b.at),
+    );
+  const keys = keysOf(state, projectId);
   const { caps } = settingsOf(state, projectId);
-  const meter = new Meter(
-    [
-      ...caps.map(({ at, credits }) => ({
-        at,
-        cap: credits,
-      })),
-      ...state.runs
-        .filter((run) => (run.projectId ?? FIRST_PROJECT) === projectId)
-        .map((run) => fromRun(run, state))
-        .filter(({ trial }) => !trial)
-        .map(({ sentAt, charged }) => ({ at: sentAt, credits: charged })),
-    ].sort((a, b) => a.at - b.at),
+  const meters = new Meters(
+    meterFor(caps, own),
+    new Map(
+      keys.map(({ id, caps = [] }) => [
+        id,
+        meterFor(
+          caps,
+          own.filter(({ keyId }) => keyId === id),
+        ),
+      ]),
+    ),
   );
-  const stopped = new Set<string>();
+  const all = [...caps, ...keys.flatMap(({ caps = [] }) => caps)].sort(
+    (a, b) => a.at - b.at,
+  );
+  const stopped = new Map<string, string>();
   const entries = sample
-    ? history(sample.at, projectId, cappedDays(sample.at, caps))
+    ? history(sample.at, projectId, cappedDays(sample.at, all))
         .filter(allowed(state))
         .map(routed(state))
         .sort((a, b) => a.sentAt - b.sentAt)
     : [];
-  for (const entry of entries)
-    if (meter.allows(entry)) meter.add(entry.sentAt, entry.charged);
-    else stopped.add(entry.id);
-  const before = { meter, stopped };
-  known.set(projectId, before);
+  for (const entry of entries) {
+    const why = meters.stops(entry);
+    if (why) stopped.set(entry.id, why);
+    else meters.add(entry);
+  }
+  const before = { meters, stopped };
+  projects.set(projectId, before);
   return before;
 }
 
@@ -737,37 +786,42 @@ export interface CapUse {
   resetsAt: number;
 }
 
-/** What a project has used this month, and whether its cap has stopped it. */
+/** What a project, or one of its keys, has used this month, and whether its cap
+ * has stopped it. */
 export function capUse(
   state: DemoState,
   projectId: string,
   now: number,
+  keyId?: string,
 ): CapUse {
-  const meter =
+  const { project, keys } =
     replay(state, now).live.get(projectId) ??
-    meterBefore(state, projectId).meter.copy();
+    metersBefore(state, projectId).meters.copy();
+  const meter = keyId === undefined ? project : keys.get(keyId);
+  if (!meter)
+    return { cap: null, used: 0, stoppedAt: null, resetsAt: monthOf(now, 1) };
   meter.advance(now);
   const { cap, used, stoppedAt } = meter;
   return { cap, used, stoppedAt, resetsAt: monthOf(now, 1) };
 }
 
 /** What arrived since the sample was loaded, in the order it came. A request
- * fails with a 402 when its project's cap is reached, or when the credits have
+ * fails with a 402 when a cap is reached, or when the credits have
  * run out by then. */
 export const arrived = (state: DemoState, now: number) =>
   replay(state, now).list;
 
 function replay(state: DemoState, now: number) {
   const { sample, payments } = state;
-  const live = new Map<string, Meter>();
+  const live = new Map<string, Meters>();
   const list: Entry[] = [];
   if (!sample) return { list, live };
-  const meterOf = (projectId: string) => {
-    const known = live.get(projectId);
-    if (known) return known;
-    const meter = meterBefore(state, projectId).meter.copy();
-    live.set(projectId, meter);
-    return meter;
+  const metersOf = (projectId: string) => {
+    const found = live.get(projectId);
+    if (found) return found;
+    const meters = metersBefore(state, projectId).meters.copy();
+    live.set(projectId, meters);
+    return meters;
   };
   let left = sample.balance;
   const paid = payments.filter(({ at }) => at > sample.at);
@@ -776,13 +830,14 @@ function replay(state: DemoState, now: number) {
     const entry = check(sent);
     if (entry.sentAt > now) break;
     while (paid[0]?.at <= entry.sentAt) left += paid.shift()?.credits ?? 0;
-    const meter = meterOf(entry.projectId);
+    const meters = metersOf(entry.projectId);
+    const why = entry.code === NO_ROUTER ? null : meters.stops(entry);
     if (entry.code === NO_ROUTER) list.push(entry);
-    else if (!meter.allows(entry)) list.push(unpaid(entry, CAP_REACHED));
+    else if (why) list.push(unpaid(entry, why));
     else if (entry.charged > left) list.push(unpaid(entry, OUT_OF_CREDITS));
     else {
       left -= entry.charged;
-      meter.add(entry.sentAt, entry.charged);
+      meters.add(entry);
       list.push(entry);
     }
   }
@@ -873,15 +928,16 @@ function history(at: number, projectId: string, days: number) {
   return list;
 }
 
-/** Leaves out what the keys couldn't have sent, and fails what the cap stopped. */
+/** Leaves out what the keys couldn't have sent, and fails what a cap stopped. */
 function before(state: DemoState, projectId: string, entries: Entry[]) {
-  const { stopped } = meterBefore(state, projectId);
+  const { stopped } = metersBefore(state, projectId);
   return entries
     .filter(allowed(state))
     .map(routed(state))
-    .map((entry) =>
-      stopped.has(entry.id) ? unpaid(entry, CAP_REACHED) : entry,
-    );
+    .map((entry) => {
+      const why = stopped.get(entry.id);
+      return why ? unpaid(entry, why) : entry;
+    });
 }
 
 /** A project's requests, newest first, as they stand now. */

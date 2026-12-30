@@ -11,6 +11,7 @@ import {
   CONSOLE_MODELS,
   capUse,
   isOpen,
+  KEY_CAP_REACHED,
   NO_ROUTER,
   requestsOf,
 } from "@repo/shared/sim/console/ledger";
@@ -340,15 +341,25 @@ function explain(
           };
     }
     case "failed":
-      if (code === CAP_REACHED) {
-        const { stoppedAt, resetsAt } = capUse(state, request.projectId, now);
+      if (code === CAP_REACHED || code === KEY_CAP_REACHED) {
+        const ofKey = code === KEY_CAP_REACHED;
+        const { stoppedAt, resetsAt } = capUse(
+          state,
+          request.projectId,
+          now,
+          ofKey ? request.keyId : undefined,
+        );
         return {
-          title: t("This project had reached its cap"),
+          title: ofKey
+            ? t("This key had reached its cap")
+            : t("This project had reached its cap"),
           body: `${t("This request didn't start and cost nothing.")} ${
             stoppedAt === null
-              ? t(
-                  "The project can send requests again, so you can send it now.",
-                )
+              ? ofKey
+                ? t("The key can send requests again, so you can send it now.")
+                : t(
+                    "The project can send requests again, so you can send it now.",
+                  )
               : t("Raise the cap, or wait for it to reset on {date}.", {
                   date: monthDay(resetsAt),
                 })
@@ -359,11 +370,11 @@ function explain(
                 playground(t("Run again"))
               ) : (
                 <ButtonLink
-                  href={to(ROUTES.settings)}
+                  href={to(ofKey ? ROUTES.limits : ROUTES.settings)}
                   size="lg"
                   variant="primary"
                 >
-                  {t("Project settings")}
+                  {ofKey ? t("Limits") : t("Project settings")}
                 </ButtonLink>
               )}
               {read(

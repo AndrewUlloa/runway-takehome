@@ -15,6 +15,7 @@ import { useEffect } from "react";
 import { useOnline } from "../playground/hooks";
 import { Notice } from "./Notice";
 import { useClock } from "./use-console";
+import { useQuery } from "./use-query";
 
 const LOW_DAYS = 7;
 /** How long the page says that requests work again. */
@@ -26,15 +27,11 @@ export const CreditsNotice = localized(function CreditsNotice() {
   const state = useDemo();
   const online = useOnline();
   const page = useSelectedLayoutSegment();
+  const example = useQuery().has("example");
   useAutobilling(state);
-  if (
-    !state?.account ||
-    !online ||
-    organizationOf(state).closed ||
-    page === "billing" ||
-    page === "contract"
-  )
-    return null;
+  if (!state?.account || !online || organizationOf(state).closed) return null;
+  if (page === "billing" || page === "contract") return null;
+  if (page === "limits" && example) return null;
   return <State home={page === null} state={state} />;
 });
 

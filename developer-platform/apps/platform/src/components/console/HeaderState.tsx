@@ -50,7 +50,7 @@ function CreditsLink({ trial = false }: { trial?: boolean }) {
 }
 
 /** An organization that pays by contract has no balance, a closed one can't use
- * it, and an example on Billing has its own. */
+ * it, and an example on Billing or Limits has its own. */
 export const Credits = localized(function Credits() {
   const state = useDemo();
   const page = useSelectedLayoutSegment();
@@ -58,7 +58,7 @@ export const Credits = localized(function Credits() {
   const closed = state && organizationOf(state).closed;
   return closed ||
     page === "contract" ||
-    (page === "billing" && example) ? null : (
+    ((page === "billing" || page === "limits") && example) ? null : (
     <CreditsLink />
   );
 });
