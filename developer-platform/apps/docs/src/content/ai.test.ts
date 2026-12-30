@@ -1,20 +1,17 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
-import {
-  LANGS,
-  LOCALES,
-  localPath,
-  TRANSLATED,
-} from "@repo/shared/content/locales";
+import { LANGS, LOCALES, localPath } from "@repo/shared/content/locales";
+import { PLATFORM_PAGES } from "@repo/shared/content/platform-pages";
 import { structuredData } from "@repo/shared/content/schema";
 import { HIDDEN, SITE, SOURCE } from "@repo/shared/content/site";
 import { socialTags } from "@repo/shared/content/social";
 import { type Group, wordsFor } from "@repo/shared/content/translate";
 import { describe, expect, it } from "vitest";
-import middleware, { config } from "../../../../middleware";
+import { route } from "../../../../scripts/routes";
 import {
   AI_CRAWLERS,
   llms,
+  llmsFull,
   openapi,
   robots,
   sitemap,
@@ -34,13 +31,6 @@ const tags = (page: (typeof PAGES)[number], video = true) =>
       exists: (path) => video || path.endsWith(".jpg"),
     }).map((tag) => ["property" in tag ? tag.property : tag.name, tag.content]),
   );
-const ask = (path: string, accept?: string) =>
-  middleware(
-    new Request(`${SITE}${path}`, { headers: accept ? { accept } : {} }),
-  );
-const target = (response: Response) =>
-  response.headers.get("x-middleware-rewrite");
-
 describe("link previews", () => {
   it("has an image and a matching video in every language", () => {
     for (const page of PAGES) {
@@ -102,33 +92,36 @@ describe("Markdown", () => {
 
   it("goes to an assistant that asks, and never to a browser", () => {
     const browser = "text/html,application/xhtml+xml,*/*;q=0.8";
-    for (const { path } of PAGES) {
-      const page = ask(path, browser);
-      expect(target(page)).toBeNull();
-      expect(page.headers.get("link")).toContain(`<${path}.md>`);
-      expect(page.headers.get("vary")).toBe("Accept");
+    const assistant = "text/markdown, text/html, */*";
+    for (const { path } of [{ path: "/" }, ...PAGES]) {
+      const file = path === "/" ? "/index.md" : `${path}.md`;
+      const page = route(path, browser);
+      expect(page.path).toBe(path);
+      expect(page.headers.Link).toContain(`<${file}>; rel="alternate"`);
+      expect(page.headers.Vary).toMatch(/^Accept,/);
 
-      const markdown = ask(path, "text/markdown, text/html, */*");
-      expect(target(markdown)).toBe(`${SITE}${path}.md`);
-      expect(markdown.headers.get("vary")).toBe("Accept");
+      const markdown = route(path, assistant);
+      expect(markdown).toMatchObject({ service: "docs", path: file });
+      expect(markdown.headers.Link).toContain(`<${path}>; rel="canonical"`);
+      expect(markdown.headers["Content-Type"]).toContain("text/markdown");
+      expect(markdown.headers.Vary).toMatch(/^Accept,/);
     }
-    expect(target(ask("/", "text/markdown"))).toBe(`${SITE}/index.md`);
-    expect(target(ask("/sign-up/", "text/markdown"))).toBe(
-      `${SITE}/sign-up.md`,
-    );
-    expect(target(ask("/sign-up"))).toBeNull();
-    expect(target(ask("/sign-up", "text/markdown;q=0"))).toBeNull();
-    expect(
-      target(ask("/sign-up", "text/html, text/markdown;q=0.5")),
-    ).toBeNull();
+    expect(route("/sign-up/", assistant).path).toBe("/sign-up.md");
+    expect(route("/sign-up").path).toBe("/sign-up");
+    for (const less of ["text/markdown;q=0", "text/html, text/markdown;q=0.5"])
+      expect(route("/sign-up", less).path).toBe("/sign-up");
   });
 
-  it("runs on every page", () => {
-    expect(config.matcher).toEqual(["/", ...PAGES.map(({ path }) => path)]);
+  it("leaves files and the component page alone", () => {
+    for (const path of ["/llms.txt", "/sign-up.md", "/components"])
+      expect(route(path, "text/markdown").path).toBe(path);
   });
 });
 
 describe("discovery files", () => {
+  // The component sheet is for design review, and a blog draft isn't finished.
+  const unlisted = ["components.astro", "blog/rebuilding-the-docs.astro"];
+
   it("lists every page, and only pages that exist", () => {
     const files = (folder: string) =>
       readdirSync(repo(folder), { recursive: true }).map(String);
@@ -136,7 +129,12 @@ describe("discovery files", () => {
       LANGS.map((lang) => localPath(path, lang));
     const built = [
       ...files("apps/docs/src/pages")
-        .filter((file) => /^(?!components|\[).*\.astro$/.test(file))
+        .filter(
+          (file) =>
+            file.endsWith(".astro") &&
+            !file.startsWith("[lang]") &&
+            !unlisted.includes(file),
+        )
         .map((file) => `/${file.replace(".astro", "")}`),
       ...files("apps/platform/app/[lang]")
         .filter((file) => file.endsWith("page.tsx"))
@@ -147,6 +145,11 @@ describe("discovery files", () => {
       expect(llms()).toContain(`(${SITE}${path}.md)`);
       expect(sitemap()).toContain(`<loc>${SITE}${path}</loc>`);
     }
+  });
+
+  it("keeps the blog draft away from assistants and search", () => {
+    for (const file of [llms(), llmsFull(), sitemap()])
+      expect(file).not.toMatch(/\/blog|rebuilding/i);
   });
 
   it("says where the machine-read files come from", () => {
@@ -186,9 +189,11 @@ describe("translated pages", () => {
   const translated = PAGES.filter(({ lang }) => lang !== "en");
 
   it("covers the four languages, and links every version to the others", () => {
-    expect(translated).toHaveLength(
-      (TRANSLATED.length * PAGES.length) / LANGS.length,
-    );
+    // A page is in every language, or in English only until it's approved.
+    for (const { versions } of PAGES)
+      expect([["en"], LANGS]).toContainEqual(
+        versions.map((version) => version.lang),
+      );
     for (const { path, versions } of translated) {
       expect(versions.map((version) => version.lang)).toEqual(LANGS);
       expect(versions.some((version) => version.path === path)).toBe(true);
@@ -209,6 +214,10 @@ describe("translated pages", () => {
       "apps/docs/src/components/docs/ByLanguage.tsx": [],
       "apps/docs/src/components/docs/CopyPage.tsx": [],
       "apps/docs/src/components/docs/Feedback.tsx": [],
+      "apps/docs/src/components/ask/AskButton.tsx": ["ask"],
+      "apps/docs/src/components/ask/AskPanel.tsx": ["shared", "ask"],
+      "apps/docs/src/components/ask/Composer.tsx": ["ask"],
+      "apps/docs/src/components/ask/Conversation.tsx": ["shared", "ask"],
       "apps/platform/src/components/console/AccountMenu.tsx": ["shared"],
       "apps/platform/src/components/console/HeaderState.tsx": [],
       "apps/platform/src/components/console/Offline.tsx": ["shared"],
@@ -263,21 +272,16 @@ describe("translated pages", () => {
 });
 
 describe("one address for two apps", () => {
-  const { rewrites } = JSON.parse(readFileSync(repo("vercel.json"), "utf8"));
-  const appFor = (path: string) =>
-    rewrites.find(({ source }: { source: string }) =>
-      new RegExp(`^${source}$`).test(path),
-    ).destination.service;
-
   it("sends each page to the app that has it", () => {
+    const platform = PLATFORM_PAGES.map(({ path }) => path);
     for (const { path } of PAGES) {
-      const app = path.includes("/guides/") ? "docs" : "platform";
-      expect(appFor(path), path).toBe(app);
-      expect(appFor(`${path}/`), path).toBe(app);
-      expect(appFor(`${path}.md`), path).toBe("docs");
+      const app = platform.includes(path) ? "platform" : "docs";
+      expect(route(path).service, path).toBe(app);
+      expect(route(`${path}/`).service, path).toBe(app);
+      expect(route(`${path}.md`).service, path).toBe("docs");
     }
-    expect(appFor("/_next/static/chunks/a.js")).toBe("platform");
+    expect(route("/_next/static/chunks/a.js").service).toBe("platform");
     for (const path of ["/", "/llms.txt", "/ask.json", "/og/console-og-en.jpg"])
-      expect(appFor(path)).toBe("docs");
+      expect(route(path).service).toBe("docs");
   });
 });

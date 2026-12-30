@@ -2,6 +2,7 @@
 // read it, so changing the window's size never loses it. It lasts until the
 // browser tab closes, and nothing in it is sent anywhere.
 
+import { LANGS, LOCALES, localPath } from "@repo/shared/content/locales";
 import { useSyncExternalStore } from "react";
 import { type Answer, findAnswer } from "../../content/ask-match";
 
@@ -139,10 +140,15 @@ export const toggleWide = () => {
 
 export const setDraft = (draft: string) => set({ draft });
 
+/** The page says which language it is in. */
+const pageLang = () =>
+  LANGS.find((lang) => LOCALES[lang].html === document.documentElement.lang) ??
+  "en";
+
 let answers: Promise<readonly Answer[]> | undefined;
 
 function load() {
-  answers ??= fetch("/ask.json").then((response) => {
+  answers ??= fetch(localPath("/ask.json", pageLang())).then((response) => {
     if (!response.ok) throw new Error(`ask.json: ${response.status}`);
     return response.json();
   });
@@ -168,7 +174,7 @@ async function answerLast(question: string) {
   let found: Answer | null;
   try {
     const [all] = await Promise.all([load(), wait(LOOK_FOR)]);
-    found = findAnswer(all, question);
+    found = findAnswer(all, question, pageLang());
   } catch {
     if (mine === run) updateLast({ state: "error" });
     return;

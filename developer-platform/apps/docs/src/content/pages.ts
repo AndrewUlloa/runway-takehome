@@ -2,6 +2,7 @@
 // design review, so it isn't listed.
 
 import { ROUTES } from "@repo/shared/content/links";
+import { type Lang, localPath } from "@repo/shared/content/locales";
 import { type Page, UPDATED, versionsOf } from "@repo/shared/content/page";
 import { PLATFORM_PAGES } from "@repo/shared/content/platform-pages";
 import { quickstart } from "./quickstart";
@@ -37,4 +38,10 @@ export const PAGES: readonly Page[] = [...QUICKSTARTS, ...PLATFORM_PAGES];
 export const findPage = (path: string) => {
   const clean = path.replace(/\/$/, "");
   return PAGES.find((entry) => entry.path === clean);
+};
+
+/** The page in this language, or in English when it isn't translated yet. */
+export const pathIn = (path: string, lang: Lang) => {
+  const local = localPath(path, lang);
+  return findPage(local) ? local : path;
 };
