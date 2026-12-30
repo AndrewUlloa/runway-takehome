@@ -1,12 +1,12 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 00:20 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 00:41 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
 ## How to read this
 
-- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `a336212`. "Test the live demo site" opened every live page there on December 30 except the component reference, and all of them passed. Buttons and forms were tried in English only, in Chromium only. The table is in `review/live-site.md` in the project files.
+- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `2b49178`: 36 pages. "Test the live demo site" checked the version before it (`a336212`), and every page it opened passed. It hasn't checked the pages added since, or the Next.js version of the console, playground and sign-up. Buttons and forms were tried in English only, in Chromium only. The table is in `review/live-site.md` in the project files.
 - **Visual**, **Flow** and **Access.** are the three design reviews. A design is final when all three pass the same version. "Open" means a review is unfinished or waiting on a small fix. "Fail" means a finding has to be fixed first.
 - **Not drawn** means no screen has been submitted for review.
 
@@ -21,10 +21,10 @@ Rules for going live:
 
 | Group | Builder | Blocked by | Next |
 | --- | --- | --- | --- |
-| 1. Console, first release | Build remaining console pages | The move to Next.js, which is nearly done. All designs pass all three reviews | Home, usage, Requests, projects and low balance are built in English (`510bda8`) and wait for translations. Log in, support and key detail are left. Keyboard, screen reader and zoom checks need the built pages |
-| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The new folder structure. The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | The demo thread checks and publishes 42 pages (PR 28 and PR 31) after the Next.js move |
-| 3. Releases, changelog, search | Build releases, changelog and search | Built in English in PR 27 (`9d7feaa`): both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | The demo thread checks and publishes PR 27 after the Next.js move |
-| 4. Playground, other pages | Build the working playground | The move to Next.js, and playground findings in all three reviews. Past runs isn't drawn | Fix the shared findings, then compare |
+| 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Home, usage, Requests, projects and low balance are built in English (`510bda8`) and wait for translations. Log in, support and key detail are left. Keyboard, screen reader and zoom checks need the built pages |
+| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | 20 pages are live. The demo thread publishes 22 more (PR 31) and the API reference's 75 pages (PR 30) next |
+| 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
+| 4. Playground, other pages | Build the working playground | Playground findings in all three reviews. Corrected drawings are on their way | Six pages are built (PR 29). Compare them with the corrected drawings, then publish |
 | 5. Console, later pages | Build remaining console pages | Design. Flow review has started: project settings, environments and Model Routers pass. Everything else is still to be submitted, so this is the longest wait in the plan | Three threads now draw them: Design API key console (keys, usage, limits, billing), Design members, policy and connections, and Design Enterprise and organization pages |
 | 6. Enterprise | Build remaining console pages | Mostly not submitted. Four of the five flows pass flow review. The setup checklist fails until pilots get warning emails (T61). Design Enterprise and organization pages has started | Last |
 
@@ -66,7 +66,7 @@ The templates are reviewed, not each page. All docs templates share these result
 | Model list and model page | DOC-3 | Pass |
 | Copy for LLMs, search, feedback | DOC-2, DOC-6, DOC-7 | Pass |
 
-Only the Quickstart is live. The first 20 pages are built in PR 28 (`c10492f`) and wait for the demo thread to publish them:
+The Quickstart and these 20 pages are live:
 
 - `/` (docs home)
 - `/guides/`: `setup`, `using-the-api`, `choose-a-model`, `ai-tools`, `plugin`, `mcp`, `go-live`, `task-lifecycle`, `limits`, `webhooks`
@@ -83,7 +83,7 @@ The next 22 pages are built in PR 31 (`fd6ddd9`). It also settles the flow revie
 - `/policies/`: `usage-rules`, `data-and-retention`, `warnings-and-appeals`
 - `/api-details/moderation`
 
-Still to build: models, recipes, sample apps, Characters, Model Routers, Workflows, reference media guidelines and authentication. Build the API reference has `/api`.
+Still to build: models, recipes, sample apps, Characters, Model Routers, Workflows, reference media guidelines and authentication.
 
 All the pages, from product's page map:
 
@@ -97,9 +97,9 @@ All the pages, from product's page map:
 | Manage | Projects and roles, Request tags, Workspace reporting, Pricing, Autobilling, AWS Marketplace, Projects and environments, API keys, Usage and performance, Enterprise |
 | Policies | Attribution, Usage rules by model, Data and retention, Warnings and appeals |
 | Models | One page for each model |
-| API reference | `/api`, generated from the OpenAPI file |
+| API reference | `/api` and one page for each of 74 endpoints, built in PR 30 (`7923033`), not live yet |
 
-Docs analytics (DOC-8) is an internal page. It is drawn but not reviewed. Build releases, changelog and search builds it.
+Docs analytics (DOC-8) is an internal page. It is drawn but not reviewed. It is built in PR 34 (`8b9aac6`), not live yet: `/docs-analytics`, `/docs-analytics/links` and `/docs-analytics/searches`. It is left out of the menu, `llms.txt` and the page list on purpose.
 
 All five languages: only the Quickstart is translated. Every other docs page still needs Japanese, Korean, French and Brazilian Portuguese. Make docs ready for AI search translates the new pages.
 
@@ -107,12 +107,12 @@ All five languages: only the Quickstart is translated. Every other docs page sti
 
 | Page | Address | Flow | Visual | Flow review | Access. | Live |
 | --- | --- | --- | --- | --- | --- | --- |
-| Release list | `/releases` | DOC-4 | Open | Pass, in the build | Open | No |
-| Release post | `/releases/{slug}` | DOC-4 | Open | Pass, in the build | Open | No |
+| Release list | `/releases` | DOC-4 | Open | Pass, in the build | Open | Yes, in English |
+| Release post | `/releases/{slug}` | DOC-4 | Open | Pass, in the build | Open | Yes, in English |
 | Redesign blog post | `/blog/rebuilding-the-docs`, owned by Write the redesign blog post | DOC-4 | In review | Not reviewed | Not reviewed | Yes, as an unlisted draft in English |
-| Changelog | `/changelog` | DOC-4 | Open | Pass, in the build | Open | No |
-| Feeds | `/releases/rss.xml`, `/changelog/rss.xml` | DOC-4 | Not applicable | Not applicable | Not applicable | No |
-| Docs search | Opens over any docs page | DOC-6 | Open | Pass | Open | No |
+| Changelog | `/changelog` | DOC-4 | Open | Pass, in the build | Open | Yes, in English |
+| Feeds | `/releases/rss.xml`, `/changelog/rss.xml` | DOC-4 | Not applicable | Not applicable | Not applicable | Yes |
+| Docs search | Opens over any docs page | DOC-6 | Open | Pass | Open | Yes |
 
 ## 4. Playground, other pages
 
