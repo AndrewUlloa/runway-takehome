@@ -29,6 +29,7 @@ export const ROUTES = {
   settings: "/console/settings",
   security: "/console/security",
   contract: "/console/contract",
+  enterprise: "/console/enterprise",
   members: "/console/members",
   overview: "/console/overview",
   approvals: "/console/approvals",
@@ -40,6 +41,9 @@ export const ROUTES = {
   retiring: "/console/retiring",
   policy: "/console/policy",
   webhooks: "/console/webhooks",
+  terms: "/console/terms",
+  emails: "/console/emails",
+  exports: "/console/exports",
   help: "/console/help",
 } as const;
 

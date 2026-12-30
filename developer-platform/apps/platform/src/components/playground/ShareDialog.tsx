@@ -16,16 +16,17 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@repo/shared/ui/dropdown-menu";
-import { Hint } from "@repo/shared/ui/field";
 import { Gift, Layers, Link } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { GiftDialog } from "./GiftDialog";
+import { useRequest } from "./hooks";
 import {
   type Choices,
   capital,
   Facts,
   FEWEST_RESULTS,
   LinkField,
+  Outcome,
   ShareFields,
   sharedParts,
 } from "./ShareFields";
@@ -82,9 +83,6 @@ export function ShareButton({
   );
 }
 
-/** How long the demo takes to make a link. */
-const CREATE_MS = 1000;
-
 interface Props {
   /** The result, or the first one of a comparison. */
   draft: Draft;
@@ -121,17 +119,13 @@ export function ShareDialog({
   });
   const [rights, setRights] = useState(false);
   const [checked, setChecked] = useState(false);
-  const [making, setMaking] = useState(false);
-  const [failed, setFailed] = useState(false);
+  // Closing the dialog throws the link away before it is made.
+  const { send, working: making, failed } = useRequest();
   const [uncopied, setUncopied] = useState(false);
   const [said, setSaid] = useState("");
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   const untitled = choices.title.trim() === "";
   const shown = shownResults(choices);
   const few = shown && shown.length < FEWEST_RESULTS;
-
-  // Closing the dialog throws the link away before it is made.
-  useEffect(() => () => clearTimeout(timer.current), []);
 
   const reason = few
     ? t("A comparison needs two or more results.")
@@ -151,16 +145,8 @@ export function ShareDialog({
       document.getElementById("share-title")?.focus();
       return;
     }
-    setFailed(false);
-    setMaking(true);
-    setSaid(t("Creating link"));
-    timer.current = setTimeout(() => {
-      setMaking(false);
-      setSaid("");
-      if (!navigator.onLine) {
-        setFailed(true);
-        return;
-      }
+    setSaid("");
+    send(() => {
       const next = newShareId();
       updateDemo((state) => ({
         ...state,
@@ -178,7 +164,7 @@ export function ShareDialog({
         ],
       }));
       setId(next);
-    }, CREATE_MS);
+    });
   };
 
   /** Leaves the comparison for its one chosen result. */
@@ -215,6 +201,48 @@ export function ShareDialog({
       </>
     ),
     pinned: true,
+    note: (
+      <>
+        {/* The words can include a button, so the plain reason is separate. */}
+        <p className="visually-hidden" id="share-reason">
+          {reason}
+        </p>
+        <p className="visually-hidden" role="status">
+          {!making && (said || (few && reason))}
+        </p>
+        {reason && (
+          <p className="text-secondary text-text-secondary">
+            {shown?.length === 1
+              ? richParts(
+                  t(
+                    "A comparison needs two or more results. Choose another, or [share {model} by itself].",
+                    { model: MODELS[shown[0].request.model].name },
+                  ),
+                ).map((part) =>
+                  part.kind === "link" ? (
+                    <button
+                      className="cursor-pointer text-text-primary underline underline-offset-2"
+                      key={part.key}
+                      onClick={() => alone(shown[0])}
+                      type="button"
+                    >
+                      {part.text}
+                    </button>
+                  ) : (
+                    part.text
+                  ),
+                )
+              : reason}
+          </p>
+        )}
+        <Outcome
+          failed={
+            failed && t("We couldn't create the link. Nothing is public.")
+          }
+          working={making && t("Creating link")}
+        />
+      </>
+    ),
     actions: (
       <>
         <Button onClick={onClose} size="lg" variant="secondary">
@@ -245,45 +273,6 @@ export function ShareDialog({
             untitled={checked && untitled}
             value={choices}
           />
-        </div>
-        {/* The words can include a button, so the plain reason is separate. */}
-        <p className="visually-hidden" id="share-reason">
-          {reason}
-        </p>
-        <p className="visually-hidden" role="status">
-          {said || (few && reason)}
-        </p>
-        {reason && (
-          <p className="text-secondary text-text-secondary">
-            {shown?.length === 1
-              ? richParts(
-                  t(
-                    "A comparison needs two or more results. Choose another, or [share {model} by itself].",
-                    { model: MODELS[shown[0].request.model].name },
-                  ),
-                ).map((part) =>
-                  part.kind === "link" ? (
-                    <button
-                      className="cursor-pointer text-text-primary underline underline-offset-2"
-                      key={part.key}
-                      onClick={() => alone(shown[0])}
-                      type="button"
-                    >
-                      {part.text}
-                    </button>
-                  ) : (
-                    part.text
-                  ),
-                )
-              : reason}
-          </p>
-        )}
-        <div role="alert">
-          {failed && (
-            <Hint tone="danger">
-              {t("We couldn't create the link. Nothing is public.")}
-            </Hint>
-          )}
         </div>
       </>
     ),

@@ -7,6 +7,7 @@ export function Meter({
   value,
   max,
   tone,
+  role = "meter",
   children,
 }: {
   label: string;
@@ -15,6 +16,8 @@ export function Meter({
   value: number;
   max: number;
   tone?: "warning" | "danger";
+  /** A progress bar is for steps that get done. */
+  role?: "meter" | "progressbar";
   children?: ReactNode;
 }) {
   const id = useId();
@@ -25,6 +28,7 @@ export function Meter({
         <span>{text}</span>
       </p>
       {/* biome-ignore lint/a11y/useSemanticElements: browsers draw their own meter, each in its own way */}
+      {/* biome-ignore lint/a11y/useAriaPropsSupportedByRole: both roles support them */}
       <div
         aria-describedby={children ? id : undefined}
         aria-label={label}
@@ -32,7 +36,7 @@ export function Meter({
         aria-valuemin={0}
         aria-valuenow={Math.min(value, max)}
         aria-valuetext={text}
-        role="meter"
+        role={role}
       >
         <span
           style={{

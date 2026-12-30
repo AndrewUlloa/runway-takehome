@@ -414,6 +414,7 @@ describe("translated pages", () => {
         "shared",
         "console",
         "keys",
+        "key",
       ],
       "apps/platform/src/components/console/settings/ProjectSettings.tsx": [
         "shared",
@@ -547,6 +548,20 @@ describe("translated pages", () => {
       ],
       ...Object.fromEntries(
         [
+          "AskForm.tsx",
+          "Enterprise.tsx",
+          "Pilot.tsx",
+          "rows.tsx",
+          "Setup.tsx",
+          "SetupDialog.tsx",
+          "Signing.tsx",
+        ].map((file) => [
+          `apps/platform/src/components/console/enterprise/${file}`,
+          ["shared", "console", "contract", "enterprise"] as Group[],
+        ]),
+      ),
+      ...Object.fromEntries(
+        [
           "AnswerDialog.tsx",
           "Approvals.tsx",
           "AskDialog.tsx",
@@ -634,6 +649,51 @@ describe("translated pages", () => {
         "console",
         "webhooks",
       ],
+      "apps/platform/src/components/console/terms/ChangedTerms.tsx": [
+        "shared",
+        "console",
+        "terms",
+      ],
+      "apps/platform/src/components/console/terms/TermsNotice.tsx": [
+        "shared",
+        "console",
+        "terms",
+      ],
+      "apps/platform/src/components/console/emails/AddressDialog.tsx": [
+        "shared",
+        "console",
+        "emails",
+      ],
+      "apps/platform/src/components/console/emails/EmailSettings.tsx": [
+        "shared",
+        "console",
+        "emails",
+      ],
+      "apps/platform/src/components/console/emails/SlowDialog.tsx": [
+        "shared",
+        "console",
+        "emails",
+      ],
+      "apps/platform/src/components/console/exports/Exports.tsx": [
+        "shared",
+        "console",
+        "exports",
+      ],
+      "apps/platform/src/components/console/exports/MonthlyDialog.tsx": [
+        "shared",
+        "console",
+        "exports",
+      ],
+      "apps/platform/src/components/console/exports/NewExport.tsx": [
+        "shared",
+        "console",
+        "exports",
+      ],
+      "apps/platform/src/components/console/exports/model.ts": [
+        "shared",
+        "console",
+        "exports",
+      ],
       "packages/shared/src/sim/settings.ts": ["shared", "console"],
       "apps/platform/src/components/console/routers/RouterPages.tsx": [
         "shared",
@@ -701,7 +761,79 @@ describe("translated pages", () => {
         "shared",
         "help",
       ],
+      "apps/platform/src/components/console/keys/DisableDialog.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/Expiry.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/ExpiryDialog.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
       "apps/platform/src/components/console/keys/KeyDetail.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/KeyHours.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/KeyNotice.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/KeyPage.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/KeySettings.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/NameDialog.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/RotateDialog.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/Secret.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/Switching.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/words.ts": [
         "shared",
         "console",
         "keys",

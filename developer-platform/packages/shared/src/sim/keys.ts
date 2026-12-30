@@ -32,6 +32,21 @@ export interface ApiKey {
   disabledAt: number | null;
   /** Every monthly cap the key has had, oldest first. */
   caps?: Cap[];
+  /** The last time it was rotated. */
+  rotation?: Rotation;
+}
+
+/** The old key after a rotation. The key itself holds the new one. */
+export interface Rotation {
+  /** When the new key was made. */
+  at: number;
+  last4: string;
+  /** When the old key stops. */
+  until: number;
+  /** When the old key would have expired by itself. */
+  latest: number | null;
+  /** Null until someone copies the new key. */
+  copiedAt: number | null;
 }
 
 /** The most credits that a key or a project can use in a calendar month. */
@@ -67,6 +82,8 @@ export function keyNameError(
   const taken = existing.some(
     (key) =>
       key.disabledAt === null &&
+      // The replacement for an expired key can have its name.
+      (key.expiresAt === null || key.expiresAt > Date.now()) &&
       key.environment === environment &&
       key.name.toLowerCase() === trimmed.toLowerCase(),
   );
@@ -75,6 +92,12 @@ export function keyNameError(
         environment: environmentName.toLowerCase(),
       })
     : null;
+}
+
+export function newSecret() {
+  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0"));
+  return `key_demo_${hex.join("")}`;
 }
 
 /**
@@ -90,10 +113,7 @@ export function createKey(
   const error = keyNameError(input.name, input.environment, existing);
   if (error) throw new Error(error);
 
-  const bytes = crypto.getRandomValues(new Uint8Array(16));
-  const hex = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0"));
-  const secret = `key_demo_${hex.join("")}`;
-
+  const secret = newSecret();
   return {
     secret,
     key: {

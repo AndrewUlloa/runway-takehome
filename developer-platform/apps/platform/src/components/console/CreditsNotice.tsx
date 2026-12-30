@@ -31,7 +31,7 @@ export const CreditsNotice = localized(function CreditsNotice() {
   useAutobilling(state);
   if (!state?.account || !online || organizationOf(state).closed) return null;
   if (page === "billing" || page === "contract") return null;
-  if (page === "limits" && example) return null;
+  if ((page === "limits" || page === "enterprise") && example) return null;
   return <State home={page === null} state={state} />;
 });
 

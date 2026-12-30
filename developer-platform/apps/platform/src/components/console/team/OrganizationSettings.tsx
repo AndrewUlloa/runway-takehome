@@ -2,6 +2,7 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
+import { YEAR_ENDS } from "@repo/shared/sim/contract";
 import {
   isTeam,
   may,
@@ -33,8 +34,9 @@ import {
 
 const icon = { "aria-hidden": true, size: 16, strokeWidth: 1.5 } as const;
 
-/** `?transfer` opens the form to choose a new owner, and `?example=error` shows
- * the page when it can't load. */
+/** `?transfer` opens the form to choose a new owner. `?example=error` shows the
+ * page when it can't load, and `?example=contract` with a contract, which only
+ * the account manager can end. */
 export const OrganizationSettings = localized(function OrganizationSettings() {
   const { t } = useText();
   const view = useConsole();
@@ -44,7 +46,13 @@ export const OrganizationSettings = localized(function OrganizationSettings() {
     return <NoTeam state={view.state} title={t("Organization settings")} />;
   // A new person sees the page without what the last one did.
   if (example !== "error")
-    return <Settings key={viewerOf(view.state).email} {...view} />;
+    return (
+      <Settings
+        contract={example === "contract"}
+        key={viewerOf(view.state).email}
+        {...view}
+      />
+    );
   return (
     <>
       <div className="console-head">
@@ -76,9 +84,9 @@ export const OrganizationSettings = localized(function OrganizationSettings() {
   );
 });
 
-function Settings({ state }: Console) {
+function Settings({ state, contract }: Console & { contract: boolean }) {
   const text = useText();
-  const { t, to, monthDay } = text;
+  const { t, to, day, monthDay } = text;
   const online = useOnline();
   const now = useClock(30_000);
   const [dialog, setDialog] = useState<"organization" | "leave" | "close">(
@@ -365,20 +373,43 @@ function Settings({ state }: Console) {
                     : show("leave", "leave"),
               },
             )}
-            {row(
-              "close",
-              t("Close {organization}", { organization }),
-              owns
-                ? t("Every key stops. You can reopen it for 30 days")
-                : t("Only the owner, {name}, can do this", {
-                    name: owner.name,
-                  }),
-              {
-                label: t("Close"),
-                more: t("Close {organization}", { organization }),
-                off: !owns,
-                run: () => show("close", "close"),
-              },
+            {owns && contract ? (
+              <li>
+                <div>
+                  <p className="font-medium">
+                    {t("Close {organization}", { organization })}
+                  </p>
+                  <p className="row-body">
+                    {t(
+                      "Your contract runs until {date}. Priya Nair can tell you what closing means for it",
+                      { date: day(YEAR_ENDS, true) },
+                    )}
+                  </p>
+                </div>
+                <ButtonLink
+                  href={to(ROUTES.help)}
+                  size="page"
+                  variant="secondary"
+                >
+                  {t("Talk to Priya")}
+                </ButtonLink>
+              </li>
+            ) : (
+              row(
+                "close",
+                t("Close {organization}", { organization }),
+                owns
+                  ? t("Every key stops. You can reopen it for 30 days")
+                  : t("Only the owner, {name}, can do this", {
+                      name: owner.name,
+                    }),
+                {
+                  label: t("Close"),
+                  more: t("Close {organization}", { organization }),
+                  off: !owns,
+                  run: () => show("close", "close"),
+                },
+              )
             )}
           </ul>
         </section>
