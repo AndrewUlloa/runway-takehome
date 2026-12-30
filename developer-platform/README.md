@@ -12,7 +12,21 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-Open [localhost:4321](http://localhost:4321). Run `pnpm verify` for lint, types, tests and a production build. The code sample tests also need `bash` and `python3`.
+Open [localhost:4321](http://localhost:4321). It shows both apps at one address. Run `pnpm verify` for lint, types, tests and a production build, then `pnpm preview` to open that build the way Vercel serves it. The code sample tests also need `bash` and `python3`.
+
+## Two apps, one address
+
+| Folder | What it holds |
+| --- | --- |
+| `apps/docs` | The docs, in Astro, because they are mostly text and load with little JavaScript |
+| `apps/platform` | The playground, console and sign-up, in Next.js with the App Router |
+| `packages/shared` | One copy of what both use: components, styles, texts, translations and the simulated account |
+
+`vercel.json` lists both apps as [Vercel Services](https://vercel.com/docs/services). One project and one deployment serve them, and its `rewrites` decide which app gets an address. Both apps share the browser's storage, so the theme, the account and the keys carry over.
+
+- Put a file in `packages/shared` only when both apps need it.
+- A link from one app to the other is a plain `<a>`, which loads the page. Use `next/link` only between pages of the platform.
+- A new docs page goes in `apps/docs/src/content/pages.ts`, and a new platform page in `packages/shared/src/content/platform-pages.ts`. Add either to `middleware.ts`. A platform page outside `/console/` also needs a line in `vercel.json`. Tests compare them.
 
 ## Pages
 
@@ -33,12 +47,12 @@ Everything. The demo never calls Runway, spends credits or asks for a real key.
 
 | File | What it does |
 | --- | --- |
-| `src/sim/request.ts` | Rules and prices for `gen4_image`, `gen4.5` and `aleph2`, from Runway's public docs and SDK types |
-| `src/sim/presets.ts` | The playground's starting points and the quickstart request. Swap a model, prompt or clip here |
-| `src/sim/keys.ts` | Sample keys starting with `key_demo_`. The secret is returned once and never saved |
-| `src/sim/task.ts` | Task states worked out from the clock: success, throttled, blocked prompt and internal error |
-| `src/sim/code.ts` | The same request for the Runway CLI, Node, Python, cURL and Go. Only Node and Python have official SDKs |
-| `src/sim/store.ts` | Keys, runs, terms and balance, kept in this browser |
+| `packages/shared/src/sim/request.ts` | Rules and prices for `gen4_image`, `gen4.5` and `aleph2`, from Runway's public docs and SDK types |
+| `packages/shared/src/sim/presets.ts` | The playground's starting points and the quickstart request. Swap a model, prompt or clip here |
+| `packages/shared/src/sim/keys.ts` | Sample keys starting with `key_demo_`. The secret is returned once and never saved |
+| `packages/shared/src/sim/task.ts` | Task states worked out from the clock: success, throttled, blocked prompt and internal error |
+| `packages/shared/src/sim/code.ts` | The same request for the Runway CLI, Node, Python, cURL and Go. Only Node and Python have official SDKs |
+| `packages/shared/src/sim/store.ts` | Keys, runs, terms and balance, kept in this browser |
 
 A blocked prompt uses credits, as Runway documents. An internal error returns them. The 100 trial credits are a proposal, not a Runway offer. The image costs 5 and the 3 second edit costs 84. Trial credits work only in the playground, so an API call needs a simulated purchase first, as it would on Runway.
 
@@ -48,38 +62,38 @@ The button in the docs header opens a panel that answers questions about the Qui
 
 | File | What it does |
 | --- | --- |
-| `src/docs/ask.ts` | The answers, built from the Quickstart's own texts, with the words that find each one. Published as `/ask.json` |
-| `src/docs/ask-match.ts` | Picks an answer in the browser, and lists the subjects it must turn down |
-| `src/components/ask/` | The button, the panel and the conversation, which lasts until the tab closes |
+| `apps/docs/src/content/ask.ts` | The answers, built from the Quickstart's own texts, with the words that find each one. Published as `/ask.json` |
+| `apps/docs/src/content/ask-match.ts` | Picks an answer in the browser, and lists the subjects it must turn down |
+| `apps/docs/src/components/ask/` | The button, the panel and the conversation, which lasts until the tab closes |
 
 From 1200 px the panel sits beside the page and pushes it. From 768 px it is a card over the page, and below that it fills the screen. It is on the English pages only, until its own words are translated.
 
 ## On-screen keyboard
 
-`src/lib/keyboard.ts` and `src/styles/keyboard.css` keep fields and buttons above a phone's keyboard. On Android the viewport tag makes the page shrink. Everywhere else the keyboard is measured, because Safari ignored the tag before 27.3 and still [slides the page](https://bugs.webkit.org/show_bug.cgi?id=332686) with it. Pinch zoom stays on.
+`packages/shared/src/lib/keyboard.ts` and `styles/keyboard.css` beside it keep fields and buttons above a phone's keyboard. On Android the viewport tag makes the page shrink. Everywhere else the keyboard is measured, because Safari ignored the tag before 27.3 and still [slides the page](https://bugs.webkit.org/show_bug.cgi?id=332686) with it. Pinch zoom stays on.
 
 ## Search, link previews and AI assistants
 
-Everything here is built and tested, but the preview stays hidden. `HIDDEN` in `src/docs/site.ts` keeps the `noindex` tag and the `Disallow` rule, and `vercel.json` sends the same rule as a header. A test fails if they disagree.
+Everything here is built and tested, but the preview stays hidden. `HIDDEN` in `packages/shared/src/content/site.ts` keeps the `noindex` tag and the `Disallow` rule, and `vercel.json` sends the same rule as a header. A test fails if they disagree.
 
 | What | Where |
 | --- | --- |
-| List of public pages, their link images and their Markdown | `src/docs/pages.ts`. A test fails if a page is missing |
-| Title, canonical address, link preview tags and structured data | `src/components/Head.astro` |
-| `llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, `openapi.json`, API catalog and agent skill | `src/docs/discovery.ts` |
-| Markdown when an assistant asks for it | `middleware.ts`, which runs on Vercel but not in `pnpm dev` |
+| List of public pages, their link images and their Markdown | `apps/docs/src/content/pages.ts`. A test fails if a page is missing |
+| Title, canonical address, link preview tags and structured data | `packages/shared/src/components/Head.tsx` |
+| `llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, `openapi.json`, API catalog and agent skill | `apps/docs/src/content/discovery.ts` |
+| Markdown when an assistant asks for it | `middleware.ts`, which runs on Vercel and in `pnpm preview`, but not in `pnpm dev` |
 | A page as Markdown | Its address plus `.md`. The copy button on the quickstart uses the same text |
 
-**Link images and videos** go in `public/og/`, named like `guides-quickstart-og-en.jpg`. Rendered files come from `imagery/`. A page gets its `og:video` tags when the matching `.mp4` is there, and the build stops if its image is missing.
+**Link images and videos** go in `apps/docs/public/og/`, named like `guides-quickstart-og-en.jpg`. Rendered files come from `imagery/`. A page gets its `og:video` tags when the matching `.mp4` is there, and the build stops if its image is missing.
 
 ### Languages
 
-Every page is in English, Japanese, Korean, French and Brazilian Portuguese, at addresses such as `/ja/guides/quickstart`. The files in `src/pages/` only pick the language. The page itself is one component, such as `src/components/console/BillingPage.astro`.
+Every page is in English, Japanese, Korean, French and Brazilian Portuguese, at addresses such as `/ja/guides/quickstart`. In the docs, the files in `src/pages/` only pick the language, and the page itself is one component. In the platform, every page is under `app/[lang]`, and `next.config.ts` serves English without `/en`.
 
-- `src/docs/translations.json` holds the approved translations, keyed by the English with straight apostrophes. The build stops if a page text has none, so change the English and its translations together.
-- An interactive part gets its text from `useText()` in `src/docs/text.tsx`. Its page passes the words in with `wordsFor(lang, "shared", "billing")`, so the browser loads one language and only the groups it needs. A test checks that each part gets every text it uses.
-- `src/docs/format.ts` writes numbers, prices and dates the way each language does.
-- To add a page, add it to `src/docs/pages.ts` and `middleware.ts`, and add its link images. A page without a translated image uses the English one.
+- `packages/shared/src/content/translations.json` holds the approved translations, keyed by the English with straight apostrophes. The build stops if a page text has none, so change the English and its translations together.
+- A part that runs in the browser gets its text from `useText()` in `packages/shared/src/content/text.tsx`. Its page passes the words in with `wordsFor(lang, "shared", "billing")`, so the browser loads one language and only the groups it needs. A test checks that each part gets every text it uses.
+- `packages/shared/src/content/format.ts` writes numbers, prices and dates the way each language does.
+- To add a page, follow the steps in [Two apps, one address](#two-apps-one-address), and add its link images. A page without a translated image uses the English one.
 - A native speaker should read each language before a public launch.
 
 ### Cloudflare agent readiness
@@ -96,21 +110,21 @@ Compared on 29 December 2026 with [Cloudflare's checks](https://blog.cloudflare.
 | MCP server card, WebMCP | Not built. The demo has no MCP server or tools |
 | Sign-in discovery, bot identity, commerce | Not needed for docs |
 
-**To launch:** set `HIDDEN` to `false`, remove `X-Robots-Tag` from `vercel.json`, and change `SITE` and `site` in `astro.config.mjs` to the final address. Then run the scanner. Allowing AI training is a choice for Runway's legal team.
+**To launch:** set `HIDDEN` to `false`, remove `X-Robots-Tag` from `vercel.json`, and change `SITE` and `site` in `apps/docs/astro.config.mjs` to the final address. Then run the scanner. Allowing AI training is a choice for Runway's legal team.
 
 ## Rules for every page
 
-- Use `src/layouts/Shell.astro`, or `Docs.astro` and `Console.astro` on top of it. They add `noindex`, skip link, header and phone menu.
+- Use the shared `Shell`: through `Docs.astro` in the docs, and `PlatformShell` or `ConsoleShell` in the platform. Render the shared `Head` on each page, which adds `noindex`.
 - Inside any bar, panel or sheet, the space above and below matches the sides, measured from what people see.
-- Never use the device's own menus, date picker or checkbox. Use the components in `src/components/ui/`.
-- Add every new page to `src/docs/pages.ts`, which feeds its link preview, Markdown and `llms.txt`.
+- Never use the device's own menus, date picker or checkbox. Use the components in `packages/shared/src/components/ui/`.
+- Add every new page to its page list, which feeds its link preview, Markdown and `llms.txt`.
 - Never add a field that accepts a real key, payment, ID or account details.
 - Short text: `text-wrap: pretty` when it aligns to the start, which is the default, and centered with `text-wrap: balance` for a note under a button. Links to a named document don't wrap.
 - Don't publish the demo to another address without Andrew's approval, or use a domain containing "runway".
 
 ## Components
 
-Shared components are in `src/components/ui/`, built on Base UI and Tailwind. Looks are `cva` variants. `cn` only joins class names, so add a variant instead of overriding a class.
+Shared components are in `packages/shared/src/components/ui/`, built on Base UI and Tailwind. Looks are `cva` variants. `cn` only joins class names, so add a variant instead of overriding a class.
 
 Use `CopyButton` for every copy action. Its pop layout animation matches the Install button in Side Glance's header:
 
@@ -126,7 +140,7 @@ Screen readers hear "Copied" or "Couldn't copy. Select the text instead."
 
 ## Tokens
 
-`src/styles/tokens.css` is a copy of `design-system/tokens.css`. After the design system changes, run `pnpm sync:tokens`.
+`packages/shared/src/styles/tokens.css` is a copy of `design-system/tokens.css`. After the design system changes, run `pnpm sync:tokens`.
 
 ## Who can open the site
 
