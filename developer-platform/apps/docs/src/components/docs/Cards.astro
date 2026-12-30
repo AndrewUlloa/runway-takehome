@@ -1,8 +1,8 @@
 ---
-import { Image } from "astro:assets";
 import { keepHyphens } from "@repo/shared/content/format";
 import type { ImageMetadata } from "astro";
 import type { Card } from "../../content/blocks";
+import Photo from "./Photo.astro";
 
 interface Props {
   cards: readonly Card[];
@@ -27,7 +27,7 @@ const { cards, heading: Heading = "h3" } = Astro.props;
 <ul class="cards">
   {cards.map(({ title, href, text, image }) => (
     <li class="card">
-      {image && <Image src={artOf(image)} alt="" width={680} data-audit-skip />}
+      {image && <Photo src={artOf(image)} alt="" width={680} data-audit-skip />}
       <div>
         <Heading>{href ? <a href={href}>{title}</a> : title}</Heading>
         <p>{keepHyphens(text)}</p>
