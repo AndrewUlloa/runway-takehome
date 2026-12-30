@@ -143,7 +143,9 @@ export function CopyButton({
             variant,
             size: iconOnly && size === "md" ? "icon" : size,
           }),
-          "copy-button data-[state=copied]:bg-bg-success-subtle data-[state=copied]:text-text-success data-[state=failed]:text-text-danger",
+          "copy-button data-[state=copied]:bg-bg-success-subtle data-[state=copied]:text-text-success",
+          // Red can't be read on the main button's blue.
+          variant !== "primary" && "data-[state=failed]:text-text-danger",
         )}
         data-autofocus={autofocus}
         data-slot="button"
