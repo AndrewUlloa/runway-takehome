@@ -29,14 +29,17 @@ export function useSave() {
 export const Failure = ({
   ref,
   title,
+  tone = "danger",
   children,
 }: {
   ref: RefObject<HTMLDivElement | null>;
   title: string;
+  /** A warning when it may have worked. */
+  tone?: "danger" | "warning";
   children: string;
 }) => (
   <div className="outline-none" ref={ref} tabIndex={-1}>
-    <Alert title={title} tone="danger">
+    <Alert title={title} tone={tone}>
       {children}
     </Alert>
   </div>

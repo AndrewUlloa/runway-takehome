@@ -282,12 +282,6 @@
       "fr": "Les environnements et les dates d’expiration sont des propositions de ce concept. Les clés présentées ici sont des exemples et ne permettent pas de se connecter à Runway.",
       "pt-br": "Ambientes e datas de expiração são propostas deste conceito. As chaves daqui são exemplos e não dão acesso à Runway."
     },
-    "Expiry": {
-      "ja": "有効期限",
-      "ko": "만료",
-      "fr": "Expiration",
-      "pt-br": "Expiração"
-    },
     "Free playground credits do not work with the API.": {
       "ja": "プレイグラウンドの無料クレジットは、APIでは使えません。",
       "ko": "플레이그라운드의 무료 크레딧은 API에서 사용할 수 없습니다.",
@@ -4090,6 +4084,12 @@
       "ko": "결과",
       "fr": "Résultat",
       "pt-br": "Resultado"
+    },
+    "Expiry": {
+      "ja": "有効期限",
+      "ko": "만료",
+      "fr": "Expiration",
+      "pt-br": "Expiração"
     }
   },
   "nav": {
@@ -6798,7 +6798,59 @@
       "ko": "{environment} 키.",
       "fr": "Clé {environment}.",
       "pt-br": "Chave de {environment}."
-    }
+    },
+    "A cap is the most credits this key can use in a calendar month.": {},
+    "A cap is the most credits this project can use in a calendar month.": {},
+    "Cap reached": {},
+    "Cap removed": {
+      "ja": "上限をなくしました",
+      "ko": "한도가 제거되었습니다",
+      "fr": "Plafond supprimé",
+      "pt-br": "Limite removido"
+    },
+    "Cap saved": {
+      "ja": "上限を保存しました",
+      "ko": "한도가 저장되었습니다",
+      "fr": "Plafond enregistré",
+      "pt-br": "Limite salvo"
+    },
+    "Change cap": {},
+    "Change the cap for {name}": {},
+    "Credits a month": {},
+    "It used {count} in {month}.": {},
+    "Its last request was {time}.": {
+      "ja": "最後のリクエストは{time}です。",
+      "ko": "마지막 요청은 {time}입니다.",
+      "fr": "Sa dernière requête a eu lieu {time}.",
+      "pt-br": "A última requisição dela foi {time}."
+    },
+    "Last hour": {},
+    "Monthly cap": {
+      "ja": "月間上限",
+      "ko": "월 한도",
+      "fr": "Plafond mensuel",
+      "pt-br": "Limite mensal"
+    },
+    "Set a cap for {name}": {},
+    "Set cap": {},
+    "Tasks already running will finish.": {
+      "ja": "実行中のタスクは最後まで完了します。",
+      "ko": "이미 실행 중인 작업은 끝까지 완료됩니다.",
+      "fr": "Les tâches déjà en cours se termineront.",
+      "pt-br": "Tarefas já em execução vão terminar."
+    },
+    "This key can now use any of your credits.": {},
+    "Used in {month}": {
+      "ja": "{month}の使用量",
+      "ko": "{month} 사용량",
+      "fr": "Utilisation en {month}",
+      "pt-br": "Uso em {month}"
+    },
+    "With {cap}, requests work again right away.": {},
+    "Without a cap, this key can use all your credits.": {},
+    "Without a cap, this project can use all your credits.": {},
+    "{name} has used {share} of its cap": {},
+    "{name} reached its cap": {}
   },
   "home": {
     "Loading your project": {
@@ -6956,12 +7008,6 @@
       "ko": "그 이후로는 사용되지 않았습니다.",
       "fr": "Elle n’a pas été utilisée depuis.",
       "pt-br": "Ela não foi usada desde então."
-    },
-    "Its last request was {time}.": {
-      "ja": "最後のリクエストは{time}です。",
-      "ko": "마지막 요청은 {time}입니다.",
-      "fr": "Sa dernière requête a eu lieu {time}.",
-      "pt-br": "A última requisição dela foi {time}."
     },
     "Replace it before {date} to avoid downtime.": {
       "ja": "停止を避けるには、{date}より前に新しいキーに替えてください。",
@@ -8325,12 +8371,6 @@
       "fr": "Seul le nom change. La clé continue de fonctionner.",
       "pt-br": "Só o nome muda. A chave continua funcionando."
     },
-    "Every request that uses it will fail right away with a 401 error, including your own app's. You can't turn it back on.": {
-      "ja": "このキーを使うリクエストは、自分のアプリのものも含めて、すぐに401エラーで失敗します。もう一度有効にすることはできません。",
-      "ko": "내 앱을 포함해 이 키를 사용하는 모든 요청이 즉시 401 오류로 실패합니다. 다시 활성화할 수 없습니다.",
-      "fr": "Toutes les requêtes qui l’utilisent, y compris celles de votre application, échoueront aussitôt avec une erreur 401. Vous ne pourrez pas la réactiver.",
-      "pt-br": "Todas as requisições que a usam, inclusive as do seu app, vão falhar na hora com um erro 401. Não é possível reativá-la."
-    },
     "Disabling key…": {
       "ja": "キーを無効にしています…",
       "ko": "키를 비활성화하는 중…",
@@ -8342,12 +8382,6 @@
       "ko": "연결이 끊어졌습니다. {name} 키는 계속 작동합니다.",
       "fr": "La connexion a été interrompue. {name} fonctionne toujours.",
       "pt-br": "A conexão caiu. {name} ainda funciona."
-    },
-    "It stops working on {date}. Switch your app to a replacement key before then.": {
-      "ja": "{date}に使えなくなります。それまでに、アプリを新しいキーに切り替えてください。",
-      "ko": "{date}에 작동이 중지됩니다. 그 전에 앱의 키를 새 키로 바꾸세요.",
-      "fr": "Elle cessera de fonctionner le {date}. D’ici là, passez votre application à une nouvelle clé.",
-      "pt-br": "Ela para de funcionar em {date}. Troque a chave do seu app antes disso."
     },
     "You can't change this key until you're connected.": {
       "ja": "接続が戻るまで、このキーは変更できません。",
@@ -8390,7 +8424,137 @@
       "ko": "새 키를 만들려면 프로젝트를 복원하세요.",
       "fr": "Restaurez le projet pour créer de nouvelles clés.",
       "pt-br": "Restaure o projeto para criar novas chaves."
-    }
+    },
+    "1 hour": {},
+    "24 hours": {},
+    "3 days": {},
+    "7 days": {},
+    "After you close this, the key's page shows which requests still use the old one.": {},
+    "All {count} requests on the old key came from the {app}, version {version}.": {},
+    "An owner or admin can change the rule in Security.": {},
+    "Both keys work until the old one stops.": {},
+    "Can't last longer": {},
+    "Change expiry": {},
+    "Change when {name} expires": {},
+    "Check this key": {},
+    "Close to its cap": {},
+    "Close without copying the new key?": {},
+    "Copy your new key now": {},
+    "Create a replacement key and switch that app to it.": {},
+    "Create new key": {},
+    "Creating new key…": {},
+    "Disable old key": {},
+    "Disable the old key?": {},
+    "Expired, but still used": {},
+    "Expires soon, and unused": {},
+    "Expires tomorrow": {},
+    "Failed requests": {},
+    "Failed requests by hour": {},
+    "If nothing else needs it, you can disable it now.": {},
+    "If you close now, rotate again to replace it with one you can copy.": {},
+    "If you still need it, change its expiry.": {},
+    "If {name} says Rotating, a new key exists, but we can't show it again. Rotate again to replace it with one you can copy.": {},
+    "It has used {count} in {month}.": {},
+    "It made {count} request in the last 24 hours, and requests like it will fail.": {},
+    "It made {count} request in the last hour.": {},
+    "It made {count} requests in the last 24 hours, and requests like those will fail.": {},
+    "It made {count} requests in the last hour.": {},
+    "It stops working on {date}, {time}.": {},
+    "It stops {time}.": {},
+    "Its cap is now {credits} a month.": {},
+    "Its new key and its old key both stop.": {},
+    "Keep the old key 24 hours longer": {},
+    "Keep the old key working for": {},
+    "Last tried": {},
+    "New API key": {},
+    "New expiry": {},
+    "New key, ending in {last4}": {},
+    "New requests with this key fail with a 402 error until {date}, or until you raise the cap.": {},
+    "New requests with this key stop at {credits}.": {},
+    "New …{last4}": {},
+    "Nobody copied the new key, and we can't show it again. Rotate again to replace it with one you can copy.": {},
+    "Nothing has tried to use it since. You don't need to do anything.": {},
+    "Nothing has used it since {date}, so you can let it expire.": {},
+    "Nothing has used it yet, so you can let it expire.": {},
+    "Nothing has used your old key for {count} hour": {},
+    "Nothing has used your old key for {count} hours": {},
+    "Old key, ending in {last4}": {},
+    "Old …{last4}": {},
+    "On {date}.": {},
+    "Raise cap": {},
+    "Replace it everywhere you use the old key": {},
+    "Requests that still use it then fail with a 401 error.": {},
+    "Requests, last hour": {},
+    "Rotate": {},
+    "Rotate again": {},
+    "Rotate it to get a new key that lasts up to {days} days.": {},
+    "Rotate it to switch without downtime.": {},
+    "Rotate key": {},
+    "Rotate {name}": {},
+    "Rotating": {},
+    "Rotating, old key not used": {},
+    "Rotating, old key still used": {},
+    "Save expiry": {},
+    "See how a key looks when it needs something. Your keys stay the same.": {},
+    "Set": {},
+    "Settings": {},
+    "Something still uses it. Switch that app before then.": {},
+    "Something still uses your old key": {},
+    "Something used it {time}.": {},
+    "Something went wrong on our side.": {},
+    "Starts again on {date}": {},
+    "Switch to the new key": {},
+    "Tasks already running will finish, and your other keys still work.": {},
+    "That is longer than your organization allows. Enter {date} or earlier.": {},
+    "The cap starts again on {date}.": {},
+    "The connection dropped. It still stops at the same time.": {},
+    "The date wasn't changed": {},
+    "The first change fails": {},
+    "The first change gets no answer": {},
+    "The key itself didn't change.": {},
+    "The key your app uses, ending in {last4}, keeps working.": {},
+    "The key your app uses, ending in {last4}, stops {time}.": {},
+    "The new key expires": {},
+    "The new key wasn't created": {},
+    "The new key, ending in {last4}, keeps working.": {},
+    "The old key has no extra time": {},
+    "This is the only time you'll see the full key.": {},
+    "This key": {},
+    "This key can't last longer": {},
+    "This replaces the key nobody copied": {},
+    "To stop the key today, disable it.": {},
+    "We don't know if the date was changed": {},
+    "We don't know if the new key was created": {},
+    "We waited 30 seconds and got no answer. The key still works, and trying again is safe.": {},
+    "We waited 30 seconds and got no answer. Your current key still works.": {},
+    "We'll email you 1 day before.": {},
+    "We'll email you 14 days, 3 days and 1 day before.": {},
+    "We'll email you 3 days and 1 day before.": {},
+    "We've emailed you a record.": {},
+    "You can change this later.": {},
+    "You get a new key with the same settings. The old one keeps working for a while, so you can switch without downtime.": {},
+    "Your old key is disabled": {},
+    "Your old key stops {time}.": {},
+    "Your old key works for longer": {},
+    "on {date} at {time}": {},
+    "today at {time}": {},
+    "tomorrow, {date}, at {time}": {},
+    "{count} request failed with a 401 error in the last 24 hours.": {},
+    "{count} requests failed with a 401 error in the last 24 hours.": {},
+    "{date}, by rotating": {},
+    "{name} expired on {date}": {},
+    "{name} expired, but something still uses it": {},
+    "{name} expires today": {},
+    "{name} expires tomorrow": {},
+    "{name} no longer expires": {},
+    "{name} now expires on {date}": {},
+    "{name} now has one key, ending in {last4}.": {},
+    "{name} still expires on {date}.": {},
+    "{name} still has no expiry.": {},
+    "{name} still works as before.": {},
+    "{name} works again": {},
+    "{organization} lets a key last {days} days at most. {name} reaches that on {date}.": {},
+    "Expired {date}, {time}": {}
   },
   "settings": {
     "Loading settings": {
@@ -8434,12 +8598,6 @@
       "ko": "프로젝트가 보관되지 않았습니다",
       "fr": "Le projet n’a pas été archivé",
       "pt-br": "O projeto não foi arquivado"
-    },
-    "Tasks already running will finish.": {
-      "ja": "実行中のタスクは最後まで完了します。",
-      "ko": "이미 실행 중인 작업은 끝까지 완료됩니다.",
-      "fr": "Les tâches déjà en cours se termineront.",
-      "pt-br": "Tarefas já em execução vão terminar."
     },
     "You can restore the project at any time, but you'll need to create new keys.": {
       "ja": "プロジェクトはいつでも復元できますが、キーは新しく作成する必要があります。",
@@ -8657,41 +8815,17 @@
       "fr": "{project} a utilisé {credits} en {month}.",
       "pt-br": "{project} usou {credits} em {month}."
     },
-    "Used in {month}": {
-      "ja": "{month}の使用量",
-      "ko": "{month} 사용량",
-      "fr": "Utilisation en {month}",
-      "pt-br": "Uso em {month}"
-    },
-    "Monthly cap": {
-      "ja": "月間上限",
-      "ko": "월 한도",
-      "fr": "Plafond mensuel",
-      "pt-br": "Limite mensal"
-    },
     "Stops this project from using more than its share of credits.": {
       "ja": "このプロジェクトがクレジットを使いすぎるのを防ぎます。",
       "ko": "이 프로젝트가 정해진 몫보다 많은 크레딧을 쓰지 않게 합니다.",
       "fr": "Empêche ce projet d’utiliser plus que sa part de crédits.",
       "pt-br": "Impede que este projeto use mais do que a parte dele dos créditos."
     },
-    "Cap saved": {
-      "ja": "上限を保存しました",
-      "ko": "한도가 저장되었습니다",
-      "fr": "Plafond enregistré",
-      "pt-br": "Limite salvo"
-    },
     "{project} can now use up to {credits} a month.": {
       "ja": "{project}は1か月に{credits}まで使えるようになりました。",
       "ko": "이제 {project} 프로젝트는 한 달에 최대 {credits}을 사용할 수 있습니다.",
       "fr": "{project} peut désormais utiliser jusqu’à {credits} par mois.",
       "pt-br": "{project} agora pode usar até {credits} por mês."
-    },
-    "Cap removed": {
-      "ja": "上限をなくしました",
-      "ko": "한도가 제거되었습니다",
-      "fr": "Plafond supprimé",
-      "pt-br": "Limite removido"
     },
     "{project} can now use any of your credits.": {
       "ja": "{project}はクレジットをすべて使えるようになりました。",
@@ -15675,8 +15809,6 @@
     "See gifts you've sent": {}
   },
   "limits": {
-    "A cap is the most credits this key can use in a calendar month.": {},
-    "A cap is the most credits this project can use in a calendar month.": {},
     "A daily limit is close": {},
     "A daily limit is reached": {},
     "A higher limit was approved": {},
@@ -15693,15 +15825,11 @@
     "Buy up to {amount} in 30 days": {},
     "Buy {amount} more and it applies right away": {},
     "Buying credits": {},
-    "Cap reached": {},
     "Caps start again on {date}.": {},
     "Caps you set": {},
-    "Change cap": {},
     "Change cap, {name}": {},
     "Change model": {},
     "Change model, {model}": {},
-    "Change the cap for {name}": {},
-    "Credits a month": {},
     "Credits used in {month}.": {},
     "Dollars in 30 days": {},
     "Each model has its own limits.": {},
@@ -15712,7 +15840,6 @@
     "If you change your mind, you need to send a new one.": {},
     "In review": {},
     "It started today at {time}.": {},
-    "It used {count} in {month}.": {},
     "It used {credits} in {month}.": {},
     "Its cap is now {credits}. New requests fail until {date}.": {},
     "Keep request": {},
@@ -15740,8 +15867,6 @@
     "Runway is busy, so {count} {model} request is waiting": {},
     "Runway is busy, so {count} {model} requests are waiting": {},
     "Sent on {date}.": {},
-    "Set a cap for {name}": {},
-    "Set cap": {},
     "Set cap, {name}": {},
     "Showing {model}": {},
     "Start here": {},
@@ -15757,7 +15882,6 @@
     "The rest start by themselves, in about {count} minutes.": {},
     "The rest start by themselves.": {},
     "These numbers are from {time}.": {},
-    "This key can now use any of your credits.": {},
     "This one replaces your request from {date}.": {},
     "This project can now use any of your credits.": {},
     "Tier": {},
@@ -15780,11 +15904,8 @@
     "What your account can use, and the caps you set.": {},
     "When it reaches the cap, new requests in this project fail with a 402 error.": {},
     "When it reaches the cap, new requests with this key fail with a 402 error.": {},
-    "With {cap}, requests work again right away.": {},
     "Withdraw request": {},
     "Withdraw your request?": {},
-    "Without a cap, this key can use all your credits.": {},
-    "Without a cap, this project can use all your credits.": {},
     "You already have a request in review": {},
     "You already have {count}. Enter a higher number.": {},
     "You asked for {count} {model} requests a day.": {},
@@ -15825,8 +15946,6 @@
     "{count} {model} requests are waiting": {},
     "{count}. You have {has} now": {},
     "{name} can't send new requests": {},
-    "{name} has used {share} of its cap": {},
-    "{name} reached its cap": {},
     "{share} used": {},
     "{used} of {cap} bought": {},
     "{used} of {cap} this month.": {},
@@ -15848,7 +15967,6 @@
     "It's Runway, not your app": {},
     "Its time shows up here when it finishes.": {},
     "Last 24 hours": {},
-    "Last hour": {},
     "Live": {},
     "Loading performance": {},
     "Making": {},
