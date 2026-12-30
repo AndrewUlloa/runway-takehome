@@ -47,7 +47,17 @@ The product thread's information architecture owns the structure. The header hol
 | Policy | Which terms apply, and is there a warning or appeal open? |
 | Security | Which key rules apply, and who changed what? Enterprise only |
 
-Environment is a filter in the header on Home, API keys, Usage, Performance and Requests. It defaults to Production once a production key has traffic, and to All before that. The filter is stored in the URL so a view can be shared.
+The navigation shows only pages that exist in the current release:
+
+| Release | Pages in the navigation |
+| --- | --- |
+| R1 | Home, API keys, Usage, Requests, Billing and Help. One owner, so there is no organization name and no Members page |
+| R2 | Adds Performance, Webhooks, Model Routers, Project settings, Limits and Policy |
+| R3 | Adds Overview, Members, the organization name and the language picker. Enterprise also gets Security |
+
+R1 screens never link to a page or an action that arrives later. Rotate, Change cap and autobilling appear from R2.
+
+Environment is a filter in the header on Home, API keys, Usage, Performance and Requests. It defaults to All environments. On phones it moves into the page's own filters. The filter is stored in the URL so a view can be shared.
 
 ## Customers and views
 
@@ -96,6 +106,7 @@ Removing a member does not disable the keys they created. The removal dialog lis
 | Expiry | Never, 30, 60 or 90 days, or a chosen date. Default is Never. An Enterprise rule can require an expiry |
 | Permissions | All models, or a chosen list. Read-only is a separate option for usage reporting |
 | Spend cap | Optional, in credits per calendar month. Shows the dollar value beside it |
+| Number of keys | **Proposed.** A project has a maximum. Runway's [setup page](https://docs.dev.runwayml.com/guides/setup/) doesn't give one |
 | Created by | Member and date. Hidden on Individual |
 | Last used | Relative time, with the exact time and model in the detail view |
 
@@ -127,6 +138,36 @@ Dates use the viewer's time zone. The detail view also prints UTC.
 
 ## Flows
 
+### ACC-1 and ACC-2. Sign up and log in
+
+Buttons and links say Log in and Sign up. Sign-up links to the terms. Accepting them happens before the first run, key or purchase, once per version.
+
+1. **Sign up** with Google, Apple, or an email and a password of at least 12 characters.
+2. **Check your email.** The 8-digit code is shown as two groups of four and can be pasted whole. It ends after 10 minutes. A new code replaces the old one.
+3. **First project.** One name field, already filled in and editable. An empty name is an error on that field.
+
+| Flow | States |
+| --- | --- |
+| ACC-1 | Email already used, invalid email, short password, creating, not created, check your email, wrong code, new code sent, code expired, confirmed on another device, first project, region not supported |
+| ACC-2 | Wrong email or password, reset, link sent, choose a new password, new password too short, password changed, reset link expired, new login to review, password changed after an unknown login, session ended |
+
+- While Log in, Send reset link or Save password is working, the button says so, the fields keep their text and a second press does nothing. If it fails, a notice above the form says what happened and focus moves to it, as in ACC-1.
+- After too many wrong passwords, the form says when to try again and offers a reset. It never says whether the email has an account.
+- "No, change my password" on a login the person doesn't recognize logs out every device. After the new password is saved, the page leads to Review your API keys, because a stranger may have made or copied one.
+- Every signed-out page links to support.
+
+### ACC-9. Contact support
+
+The form has a topic, a message and the details we already know, such as the request, failure code and key name. It never adds the full key or the prompt.
+
+States: from a failed request, topic menu open, sending, answers missing, not sent, received, signed out, signed out and received, suspended, outage, and Enterprise contact (R3). A suspended account can still write. During an outage, the page shows the incident first and says that a message isn't needed to report it. Enterprise customers see their account manager above the form.
+
+### PRJ-1. Create and switch projects
+
+States: switcher, long list, long list scrolled, no match, create, name already used, creating, not created, created, and no permission (R3).
+
+While a project is being created, Escape and close leave the dialog but don't cancel the work, and a message says when it finishes. If no answer comes in 30 seconds, the dialog says the project may exist and offers Check projects before another try.
+
 ### KEY-1. Create a key
 
 1. API keys, empty state. One action, Create API key.
@@ -136,11 +177,13 @@ Dates use the viewer's time zone. The detail view also prints UTC.
 5. Check that it works calls [`GET /v1/organization`](https://docs.dev.runwayml.com/api/), which creates nothing and uses no credits.
 6. If the balance is empty, the next step is Add credits (BIL-1). After paying, a test image costs 1 credit.
 
-Branches: name missing, key limit reached, no permission, and closing before the key is copied, which asks once.
+Branches: name missing, key limit reached (**Proposed**), expiry date in the past, creating, not created, no answer after 30 seconds, copied, copy failed, check failed, and closing before the key is copied, which asks once. Someone without permission sees who can help (R3).
+
+If no answer comes, the page says the key may exist and links to the key list, because a second try could create two.
 
 ### KEY-2 and KEY-5. Change expiry, and expire
 
-Expiry can change at any time before the key ends. Notices go out 14 days, 3 days and 1 day before. If an expired key is still being called, the page says how many requests failed and offers Rotate.
+Expiry can change at any time before the key ends. A date in the past is refused with a message on the field, and a rule set by the organization shows the latest date it allows. Notices go out 14 days, 3 days and 1 day before. If an expired key is still being called, the page says how many requests failed and offers Rotate.
 
 ### KEY-3. Rotate a key
 
@@ -151,7 +194,25 @@ Expiry can change at any time before the key ends. Notices go out 14 days, 3 day
 
 ### KEY-4. Disable a key
 
-The dialog shows when the key was last used, the credits it used in 24 hours and any running tasks. Running tasks finish. Disabling is final. Rotate instead sits beside it, and focus starts on Cancel. When a key is found in a public repository, a banner opens the same choice.
+The dialog shows when the key was last used, the credits it used in 24 hours and any running tasks. Running tasks finish. Disabling is final. From R2, Rotate instead sits beside it. Focus starts on Cancel.
+
+| State | What the console says |
+| --- | --- |
+| Disabling, not disabled, no answer after 30 seconds, still not confirmed | Whether the key still works, as far as we know. No answer never reads as success |
+| Leaked in public, confirmed | Runway has already disabled the key. The page shows where it was found, with the secret hidden, and offers a new key |
+| Possible leak (R3) | Nothing is disabled. The person can report it as a leak or dismiss it |
+| Unusual use | Nothing is disabled. It shows the last hour beside a normal hour, the client and the credits spent, with Disable key and This was me |
+| Marked as expected | The notice goes away, and the choice can be undone |
+
+Renaming a key covers an empty name, a name in use, not saved, and no answer.
+
+### USE-1. See the cost
+
+Filters cover dates, keys, models and tags. The same numbers are available as a chart and as a table, for 7 days or all 30. A failed request returns its credits and isn't counted as cost.
+
+States: by key, one key, table, all days, small account, empty, no match, running late, loading, didn't load, offline, a disabled key's past usage, and each filter open. Custom dates can be typed as MM/DD/YYYY or picked from a calendar. If To comes before From, the error names the earliest date that works. On a phone with the keyboard open, the title and buttons stay in view.
+
+The console keeps one search box, on the key list, which matches a name or the last four characters.
 
 ### USE-2 and USE-3. Investigate a slow or failing key
 
@@ -169,8 +230,12 @@ There are five separate limits. Each needs its own message because each has a di
 | Concurrency | Model and organization | Tasks wait as `THROTTLED`. Nothing fails | View queue, reach the next tier |
 | Daily generations | Model and organization, rolling 24 hours | 429 | Shows when capacity returns, reach the next tier |
 | Monthly spend cap | Organization tier | Purchases are blocked | Reach the next tier, request an exception |
-| Project cap | **Proposed.** Set by the customer | 402, `project_cap_reached` | Raise the cap |
+| Project cap | **Proposed.** Set by the customer | 402, `project_cap_reached`. The playground still works on trial and daily credits | Raise the cap |
 | Key cap | **Proposed.** Set by the customer | 402, `key_cap_reached` | Raise the cap |
+
+Purchased, gifted and reward credits count toward a project cap, including when the playground spends them. Playground runs paid with trial or daily credits don't count toward it, but they do count toward the daily generation limit. A cap message must not say that everything stops.
+
+The tier table below also explains a rare state: buying enough to reach a tier's monthly cap normally moves the account to the next tier at once. So reaching the cap mostly happens on tier 5, or with one large purchase.
 
 Tasks already running always finish. Limits and caps warn at 80% and 100%. An Enterprise commitment warns at 75%, 90% and 100%, and going over it does not stop calls.
 
@@ -184,6 +249,14 @@ Reaching concurrency is normal for a batch workload, so it uses neutral styling 
 | 4 | 10 | 5,000 to 10,000 | $20,000 | $1,000 |
 | 5 | 20 | 25,000 to 30,000 | $100,000 | $5,000 |
 
+### BIL-1. Add credits
+
+States: terms, amount, below $10, over the monthly cap, card declined, bank check, bank check failed, processing, paid, no card yet, add a card, card errors, and choosing a card, country or state. Tax follows the billing country.
+
+When a payment isn't confirmed yet, the page says so, asks people not to pay again, and later shows either Credits added or Payment didn't go through. It never guesses.
+
+If someone needs an admin to pay, they can ask from the same dialog (R3).
+
 ### BIL-3 and BIL-4. Payment fails, and credits run out
 
 API credits are prepaid. A failed card does not stop the API, but running out of credits does. The banner therefore leads with the time left at the current pace.
@@ -193,9 +266,9 @@ API credits are prepaid. A failed card does not stop the API, but running out of
 | First failed charge | Warning banner: "Autobilling couldn't charge Visa 4242. About 6 days of credits left at your usual rate." | Works |
 | Second attempt, 24 hours later | Same banner with an updated estimate and the time of the final attempt | Works |
 | Third failure, 24 hours after that | "Autobilling is off." Stays until a manual retry succeeds | Works while credits remain |
-| Balance low: 7 days left, then 1 day left at the recent rate | The banner shows the days left. It becomes critical on the last day | Works |
-| Balance at zero | "Generations are paused." Add credits is the only primary action | New tasks return 402 (**Proposed**). The public docs do not state the status code |
-| Payment succeeds | "Autobilling is back on. Generations resumed." Dismissible | Works |
+| Balance low: 7 days left, then 1 day left | The banner shows the days left at the average of the last 7 days across all projects, because they share one balance. It says so, because the chart below covers one project. It becomes critical on the last day | Works |
+| Balance at zero | "You're out of credits." Requests that failed with a 402 count as failed on Home. Add credits is the only primary action | New tasks return 402 (**Proposed**). The public docs do not state the status code |
+| Payment succeeds | "Credits added. Requests work again." It says failed requests need to be sent again and links to them | Works |
 
 The three attempts 24 hours apart, and the manual retry that turns autobilling back on, are [documented](https://docs.dev.runwayml.com/usage/autobilling/). Another documented failure is separate from the card: if less than $10 remains under the tier's monthly cap, autobilling fails. That message must name the cap and must not ask for a new card.
 
@@ -203,19 +276,57 @@ A Developer or Viewer sees the same banner with the names of people who can fix 
 
 ### POL-1 to POL-3. Policy
 
-Runway says it will suspend an account that makes too many moderated requests, that moderated generations [cost the same as successful ones](https://docs.dev.runwayml.com/api-details/moderation), and that a suspension can be appealed. The steps before suspension are **Proposed**.
+Runway says it will suspend an account that makes too many moderated requests, that moderated generations [cost the same as successful ones](https://docs.dev.runwayml.com/api-details/moderation/), and that a suspension can be appealed. The steps before suspension are **Proposed**.
 
-1. **Blocked request.** The request shows its `SAFETY` code, the actual charge and what to change. It says retrying won't help. There is no banner.
+1. **Blocked request.** The request shows its failure code, such as `SAFETY.INPUT.TEXT`, the actual charge and what to change. It says that sending the same input again won't help, and links to support for a likely mistake. There is no banner.
 2. **Notice, then warning.** The organization sees which key and tag the requests came from, with the option to disable that key. The key is evidence and is not what gets punished.
 3. **Model restricted.** The organization loses one model. Every other model keeps working.
 4. **Organization suspended.** API calls return 401. Usage, invoices, key disabling and the appeal stay available.
 5. **Appeal.** The form says what a denial means before anything is sent. The result reads "Your account is restored" or "The suspension stays in place".
 
+POL-2 also covers a restriction that is lifted and a serious case. POL-3 also covers more information needed and a decision that was already appealed.
+
 The console never shows a count or threshold, a promised response time, or a blocked prompt. The most serious categories go straight to suspension with a short, neutral notice.
+
+### PRJ-4. Manage Model Routers (R2)
+
+A [router](https://docs.dev.runwayml.com/model-routers/configuration.md) picks a model for each request. Owners, Admins and Developers can manage them. Billing admins and Viewers can only look.
+
+1. New router: a name, and an ID that can't change later.
+2. Allowed models: all, only these, or all except these. With all, or all except these, new models join automatically, and the form says so.
+3. Prefer lower cost, speed or quality.
+4. One credit ceiling each for a video, an image and audio.
+5. A dry run shows which model would be picked. It's free.
+6. Copy the ID into code. Edits apply to new requests.
+
+States: empty, no model fits and the rule that caused it, saving, not saved, and delete. Deleting is permanent and requests that use the router fail at once, so the dialog first lists recent requests and the keys that sent them (**Proposed**). A listed model that is being retired is also **Proposed**.
+
+### ACC-4. Accept changed terms (R2)
+
+| State | What happens |
+| --- | --- |
+| Notice period | A quiet banner says what changes and when |
+| Date passed, no price change | The playground, new keys and purchases wait until the terms are accepted. Existing keys keep working |
+| Date passed, prices go up | Calls keep the old prices until an Owner or Admin accepts. The alert says so. It must not say that using a key counts as accepting |
+| Autobilling affected | Autobilling pauses until an Owner or Admin accepts. The alert says that calls stop when the balance runs out |
+| No authority | Names the people who can accept |
+
+### Leaving, closing and asking (R3)
+
+| Flow | States beyond the main path |
+| --- | --- |
+| ACC-3 | Wrong account, expired, revoked, already a member |
+| ACC-5 | Invitation not accepted, back to one person |
+| ACC-6 | Last admin, balance left, gifts not claimed, active keys, transfer declined, closed but can be reopened. Closing deletes stored files and ends promotional credits. Purchased and claimed gift credits stay on record, and sent gifts can be claimed until their date. The dialog shows each amount by type first. An organization can be reopened for 30 days |
+| ACC-7 (R2) | Address bouncing, required notices that can't be turned off |
+| ACC-8 | Nobody available, already asked, expired after 7 days, solved another way |
+| KEY-6 | No other admin |
+| USE-4 | One project, projects this person can't see |
+| USE-5 | Too large, preparing, no rows, schedule failed |
 
 ### Work from the playground
 
-A playground creation can start a new project or join an existing one. The console records its source as Playground. Free playground credits never appear in the project balance and cannot be spent by an API key. The playground thread owns the daily allowance.
+A playground creation can start a new project or join an existing one. The console records its source as Playground. Trial and daily playground credits never appear in the project balance and cannot be spent by an API key. The playground thread owns the daily allowance.
 
 ## Metrics
 
@@ -255,8 +366,10 @@ Every page needs a design for each marked state. "Inherit" means the page keeps 
 | Loading | Skeleton | Skeleton | Skeleton | Skeleton | Live loading | Skeleton | Skeleton | Skeleton |
 | Empty, new project | Setup steps | Create first key | Not used yet | Sample request | Needs 20 tasks | Tier 1 values | Add credits | Just you |
 | Empty, filtered | Reset filters | Reset filters | n/a | Reset filters | Reset filters | n/a | n/a | n/a |
-| Load error | Per panel | Page retry | Page retry | Per panel | Per panel | Page retry | Page retry | Page retry |
+| Load error | Page retry | Page retry | Page retry | Page retry | Per panel | Page retry | Page retry | Page retry |
 | Stale data | Timestamp | n/a | Timestamp | Timestamp | Timestamp | Timestamp | n/a | n/a |
+| Offline | Banner, last numbers stay, actions off | Same | Same | Same | Same | Same | Same | Same |
+| Unusual use of a key | Attention item | Row | Banner | n/a | n/a | n/a | n/a | n/a |
 | Key expiring | Attention item | Row | Banner | n/a | n/a | n/a | n/a | n/a |
 | Key expired | Attention item | Row | Banner | n/a | n/a | n/a | n/a | n/a |
 | Limit near | Attention item | Row, if key cap | Banner, if key cap | Marker | n/a | Meter | n/a | n/a |
@@ -273,14 +386,25 @@ Only one global banner shows at a time, in this order: suspended, outage, balanc
 
 | | Mobile, 390 | Tablet, 768 | Desktop, 1440 |
 | --- | --- | --- | --- |
-| Navigation | Top bar with a drawer | 48 px icon rail that expands | 240 px sidebar |
+| Navigation | Header with a full-screen menu | 64 px icon rail and the same menu | 240 px sidebar |
 | Key list | Rows with name, environment, status and time left. Tap for detail | Table without Creator and Created | Full table |
 | Row actions | In detail, and in a sheet | Menu, always visible | Menu, always visible |
 | Create key | Bottom sheet | Dialog | Dialog |
+| Filters and menus | Short lists open under the button. Long or searchable lists open as a sheet | Under the button | Under the button |
 | Charts | One at a time, tap to read a value | One column | Chart beside breakdown |
 | Tables | Two-line rows, no sideways scrolling | Priority columns | All columns |
 
-The shell measurements come from the repository's [visual reference](../runway-reference.md). No action or value depends on hover at any size. Controls are 40 px high on touch, with a 44 px hit area. Status changes are announced politely; a suspension or a stop in service is announced assertively. Reduced motion removes the live chart's scrolling and skeleton shimmer.
+Phones 320 px wide are supported. A sheet that doesn't fit keeps its title and buttons in place while the middle scrolls.
+
+The header and sidebar stay still. Only the inside of the rounded surface scrolls, so its corners stay round. Console pages have no footer. Signed-out pages have one row with Status, Help Center, Terms, Privacy and the theme.
+
+Menus are our own components on every device: Select for a short list, Combobox for a long one with search, Dropdown menu for actions, and Popover for a small form. A list fades at its edge, by up to 32 px, only where there is more to scroll to. Spacing uses the shared tokens, which set the page gutter to 16, 20 or 24 px and scale between sizes.
+
+The shell measurements come from the repository's [visual reference](../runway-reference.md). No action or value depends on hover at any size. Controls are 40 px high on touch, with a 44 px hit area, and fields are 44 px high with 16 px text. Close buttons have a 44 by 44 px area. Status changes are announced politely; a suspension or a stop in service is announced assertively. Reduced motion removes the live chart's scrolling and skeleton shimmer.
+
+Every Copy button swaps its label and icon in place with a short pop, using `AnimatePresence mode="popLayout"` and a spring of 0.22 s. Copied stays for 1.4 seconds and Couldn't copy for 3. The change is announced. With reduced motion, the label changes at once.
+
+Long names are cut with an ellipsis and stay available in full to screen readers. French and Japanese drafts test the longest and densest layouts. They haven't been checked by a native speaker.
 
 Usage and cost update hourly, and every total prints the time of its last update. Only queue, running tasks and generation time are live. Cost is never shown as live.
 
@@ -306,59 +430,63 @@ The email thread owns the copy and design. Each message opens the state named he
 
 Every screen is planned at 1440, 768 and 390 px in dark and light. The state of each flow on December 29, 2026:
 
-- **Laid out:** dark artboards exist at all three sizes. None has passed review yet.
+- **Passed:** designed at all three sizes in dark and light, and passed the flow review.
+- **Laid out:** dark artboards exist at all three sizes, waiting for review.
 - **Drawn:** the screen and its states exist as a component, but are not laid out yet.
 - **To draw:** not started.
 
 | Flow | Screens and states | Release | State |
 | --- | --- | --- | --- |
-| ACC-1 Sign up | Sign up, email already used, verify, code expired, confirmed on another device, first project, region not supported | R1 | Laid out |
-| ACC-2 Sign in | Sign in, wrong password, reset, link sent, session ended | R1 | Laid out |
-| ACC-3 Accept an invitation | Join, wrong account, expired, already a member | R3 | To draw |
-| ACC-4 Accept changed terms | Notice, what changed, waiting for an admin | R2 | To draw |
-| ACC-5 Become a team | First invitation, Team view appears | R3 | To draw |
-| ACC-6 Leave or close | Leave, transfer, close | R3 | To draw |
-| ACC-7 Choose notifications | Topics, required notices locked | R2 | To draw |
-| ACC-8 Ask someone who can act | Ask, waiting, answered, inbox | R3 | To draw |
-| ACC-9 Contact support | Topic, details filled in, sent, signed out | R1 | To draw |
-| PRJ-1 Create and switch | Switcher, create, name taken, empty home | R1 | Drawn |
-| PRJ-2 Cap or archive | Settings, cap below current spend, archive | R2 | Drawn |
-| PRJ-3 Environments | List, environment still in use | R2 | Drawn |
-| KEY-1 Create | Empty, terms, form, name missing, copy once, closing early, checked, key limit | R1 | Laid out |
-| KEY-2 Change expiry | Change expiry | R2 | Drawn |
+| ACC-1 Sign up | Listed under ACC-1 above | R1 | Passed |
+| ACC-2 Log in | Listed under ACC-2 above | R1 | Passed |
+| ACC-3 Accept an invitation | Join, wrong account, expired, revoked, already a member | R3 | To draw |
+| ACC-4 Accept changed terms | Notice, what changed, date passed, old prices kept, autobilling paused, no authority | R2 | To draw |
+| ACC-5 Become a team | First invitation, Team view appears, invitation not accepted, back to one person | R3 | To draw |
+| ACC-6 Leave or close | Leave, transfer, transfer declined, last admin, balance left, gifts not claimed, active keys, close, reopen | R3 | To draw |
+| ACC-7 Choose notifications | Topics, required notices locked, address bouncing | R2 | To draw |
+| ACC-8 Ask someone who can act | Ask, waiting, answered, inbox, nobody available, already asked, expired | R3 | To draw |
+| ACC-9 Contact support | Listed under ACC-9 above. Enterprise contact is R3 | R1 | Passed |
+| PRJ-1 Create and switch | Listed under PRJ-1 above | R1 | Passed |
+| PRJ-2 Cap or archive | Settings, cap below current spend, archive, live keys still in use, restore | R2 | Drawn |
+| PRJ-3 Environments | List, environment still in use. Production can't be removed | R2 | Drawn |
+| PRJ-4 Model Routers | Listed under PRJ-4 above | R2 | To draw |
+| KEY-1 Create | Listed under KEY-1 above | R1 | Passed |
+| KEY-2 Change expiry | Change expiry, date in the past, rule set by the organization | R2 | Drawn |
 | KEY-3 Rotate | Choose overlap, copy once, track the switch | R2 | Drawn |
-| KEY-4 Disable | Confirm, disabled, leaked | R1 | Drawn |
+| KEY-4 Disable | Listed under KEY-4 above, with key detail and rename | R1 | Passed |
 | KEY-5 Expire | Expiring row, expired and still called | R2 | Drawn |
-| KEY-6 Review a leaver's keys | Choose for each key | R3 | Drawn |
+| KEY-6 Review a leaver's keys | Choose for each key, no other admin | R3 | Drawn |
 | KEY-7 Cap a key | Cap reached, change cap | R2 | Drawn |
-| USE-1 See cost | By key, one key, table, individual, empty, delayed, loading | R1 | Drawn |
+| USE-1 See cost | Listed under USE-1 above | R1 | Passed |
 | USE-2 Explain slowness | Live, paused, reduced motion, queue, incident, too little data, table | R2 | Drawn |
 | USE-3 Investigate a request | List, refused, failed, queued, details gone, no match | R2 | Drawn |
-| USE-4 Compare projects | Overview, one project | R3 | To draw |
-| USE-5 Large export | Choose, preparing, ready, too large | R3 | To draw |
+| USE-4 Compare projects | Overview, one project, projects this person can't see | R3 | To draw |
+| USE-5 Large export | Choose, preparing, ready, too large, no rows, schedule failed | R3 | To draw |
 | LIM-1 Daily or spend limit | Healthy, near, reached, spend | R2 | Drawn |
 | LIM-2 Concurrency | Queued | R2 | Drawn |
 | LIM-3 Raise limits | Request, pending, approved, declined | R2 | Drawn |
-| BIL-1 Add credits | Terms, amount, below minimum, over monthly limit, card declined, bank check, paid, waiting for an admin, admin asked | R1, with the admin states in R3 | Laid out |
-| BIL-2 Autobilling | On, reduced by the monthly cap | R2 | Drawn |
-| BIL-3 Payment fails | Failed, stopped, restored | R2 | Drawn |
-| BIL-4 Balance runs out | 7 days, 1 day, empty | R1 | Drawn |
-| BIL-5 Receipts and refunds | Question a charge, refund | R2 | Drawn |
-| POL-1 A request is refused | Request detail | R1 | Drawn |
-| POL-2 Repeated refusals | Notice, warning, model restricted, suspended | R2 | To draw, except the Home banner |
-| POL-3 Appeal | Form, received, restored, stays in place | R2 | To draw |
-| ENT-1 Get set up | Checklist | R4 | To draw |
-| ENT-2 Control access | Single sign-on, key rules, audit log | R4 | To draw |
-| ENT-3 Track the contract | Commitment, over commitment, notice date | R4 | Drawn |
-| ENT-4 Sign in with single sign-on | Company sign-in, not assigned | R4 | To draw |
-| ENT-5 Invoice overdue | Overdue with suspension date | R4 | Drawn |
-| INT-1 Webhooks | Add, test, delivery log, paused | R2 | To draw |
-| INT-2 Something is retired | Notice, affected keys, replacement | R2 | To draw |
-| INT-3 Outage | Home banner, performance during an incident | R2 | Drawn |
+| BIL-1 Add credits | Listed under BIL-1 above | R1, with the admin states in R3 | Passed |
+| BIL-2 Autobilling | Set up, on, reduced by the monthly cap, changed, turned off | R2 | Drawn |
+| BIL-3 Payment fails | Not enough money, card expired, monthly cap nearly used, stopped, restored | R2 | Drawn |
+| BIL-4 Balance runs out | 7 days, 1 day, empty, working again. Asking someone who can pay is R3 | R1 | Passed |
+| BIL-5 Receipts and refunds | Receipt, tax details, question a charge, refund | R2 | Drawn |
+| POL-1 A request is refused | Prompt refused, output refused | R1 | Passed for content. Being moved into the current shell |
+| POL-2 Repeated refusals | Notice, warning, model restricted, restriction lifted, serious case, suspended | R2 | To draw, except the Home banner |
+| POL-3 Appeal | Form, received, more information needed, already appealed, restored, stays in place | R2 | To draw |
+| ENT-1 Get set up | Checklist, pilot, moving a project | R4 | To draw |
+| ENT-2 Control access | Single sign-on, key rules, audit log, locked-out admin, people outside the domain | R4 | To draw |
+| ENT-3 Track the contract | Commitment, over commitment, unused commitment, notice date, notice given or missed, expired | R4 | Drawn |
+| ENT-4 Sign in with single sign-on | Company sign-in, first sign-in, not assigned, provider down, access removed | R4 | To draw |
+| ENT-5 Invoice overdue | Overdue with suspension date, disputed, wrong contact, payment on its way | R4 | Drawn |
+| INT-1 Webhooks | Add, test, delivery log, failing, retry, paused, secret rotated | R2 | To draw |
+| INT-2 Something is retired | Notice, affected keys, replacement, no direct replacement, still in use at the deadline | R2 | To draw |
+| INT-3 Outage | Home banner, performance during an incident, one model affected, console affected, stuck tasks | R2 | Drawn |
+
+Home isn't a flow of its own. In R1 it has setup, small account, working, loading, didn't load and offline, plus the BIL-4 states.
 
 ## Open questions
 
-1. **Charges on blocked requests.** Runway's [moderation page](https://docs.dev.runwayml.com/api-details/moderation) says moderated generations cost the same as successful ones. Its [task failure page](https://docs.dev.runwayml.com/errors/task-failures/) says `SAFETY.INPUT` failures are not refunded, and does not mention output failures. Until Runway confirms one rule, the console shows the actual charge and never promises a refund.
+1. **Charges on blocked requests.** Runway's [moderation page](https://docs.dev.runwayml.com/api-details/moderation/) says moderated generations cost the same as successful ones. Its [task failure page](https://docs.dev.runwayml.com/errors/task-failures/) says `SAFETY.INPUT` failures are not refunded, "unlike other failures", which implies refused outputs are. Until Runway confirms one rule, the console shows the actual charge and never promises a refund.
 2. **Out-of-credits response.** 402 is our proposal. Runway needs to confirm the real status before the docs quote it.
 3. **Tier limits by environment.** With limits shared across the organization, a staging load test could use production's daily allowance. This design warns about it and offers a cap per key. A reserved share for production would need backend support.
 4. **Suspension steps.** Runway publishes no warning steps. A lawyer and Runway's trust team would need to approve the ones here.
