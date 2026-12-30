@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PAGES } from "../content/pages";
-import { ALSO_CALLED, entriesFor } from ".";
+import { entriesFor } from ".";
 import { distance, find, mark, prepare } from "./match";
 
 const pages = prepare(entriesFor("en"));
@@ -28,8 +28,34 @@ describe("search", () => {
     const found = find(pages, "rate limit").groups.flatMap(({ entries }) =>
       entries.map(({ path }) => path),
     );
-    for (const path of Object.keys(ALSO_CALLED)) expect(found).toContain(path);
+    for (const path of ["/guides/limits", "/errors/errors"])
+      expect(found).toContain(path);
     expect(found[0]).toBe("/guides/limits");
+  });
+
+  it("finds a page by the console's own words, in every language", () => {
+    for (const query of [
+      "rotate",
+      "rotate key",
+      "rotate keys",
+      "rotating",
+      "revoke key",
+    ])
+      expect(first(query)?.path, query).toBe("/guides/api-keys");
+    expect(first("budget")?.path).toBe("/guides/projects-and-environments");
+    expect(first("receipt")?.path).toBe("/console/billing");
+    expect(first("auto top-up")?.path).toBe("/usage/autobilling");
+    const queries = {
+      ja: "キー ローテーション",
+      ko: "키 교체",
+      fr: "renouveler clé",
+      "pt-br": "rotacionar chave",
+    };
+    for (const [lang, query] of Object.entries(queries)) {
+      const all = prepare(entriesFor(lang as keyof typeof queries));
+      const { groups } = find(all, query);
+      expect(groups[0]?.entries[0].path, lang).toBe(`/${lang}/guides/api-keys`);
+    }
   });
 
   it("never shows two pages with one name in the same group", () => {

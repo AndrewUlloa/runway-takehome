@@ -5,7 +5,7 @@ import { cn } from "../../lib/utils";
 
 // iOS zooms the page when a focused field is smaller than 16 px.
 const inputVariants = cva(
-  "w-full rounded-lg border bg-control-bg px-3 text-text-primary placeholder:text-text-placeholder placeholder:opacity-100 disabled:text-text-tertiary max-lg:text-title pointer-coarse:text-title",
+  "w-full rounded-lg border bg-control-bg px-3 text-text-primary placeholder:text-text-placeholder placeholder:opacity-100 disabled:border-border-strong disabled:bg-action-disabled disabled:text-text-tertiary max-lg:text-title pointer-coarse:text-title",
   {
     variants: {
       invalid: {
@@ -133,14 +133,18 @@ export function Textarea({
   label,
   hint,
   error,
+  invalid = Boolean(error),
   ...props
-}: FieldProps & Omit<ComponentProps<"textarea">, "id" | "className">) {
+}: FieldProps & {
+  /** False when the error isn't about the text, such as a lost connection. */
+  invalid?: boolean;
+} & Omit<ComponentProps<"textarea">, "id" | "className">) {
   return (
     <Field error={error} hint={hint} id={id} label={label}>
       <textarea
         aria-describedby={error || hint ? `${id}-hint` : undefined}
-        aria-invalid={error ? true : undefined}
-        className={inputVariants({ invalid: Boolean(error), multiline: true })}
+        aria-invalid={invalid || undefined}
+        className={inputVariants({ invalid, multiline: true })}
         id={id}
         {...props}
       />

@@ -255,18 +255,27 @@ function Page({ id, state }: { id: ExampleId; state: DemoState }) {
             })}{" "}
             {t("Contract owner: {name}.", { name: "Dana Wells" })}
           </p>
-          <RoleNote ability="credits" state={state} />
+          <RoleNote ability="credits" state={state}>
+            {(people) =>
+              t(
+                "Your role can't change the contract or see invoices. {people} can.",
+                { people },
+              )
+            }
+          </RoleNote>
         </div>
-        <Button
-          blocked={!online}
-          className="max-md:w-full"
-          onClick={() => downloadContract(text)}
-          size="page"
-          variant="secondary"
-        >
-          <Download {...icon} />
-          {t("Download contract")}
-        </Button>
+        {allowed && (
+          <Button
+            blocked={!online}
+            className="max-md:w-full"
+            onClick={() => downloadContract(text)}
+            size="page"
+            variant="secondary"
+          >
+            <Download {...icon} />
+            {t("Download contract")}
+          </Button>
+        )}
       </div>
       <p className="visually-hidden" role="status">
         {saved ? t("Saved") : ""}
@@ -340,11 +349,12 @@ function Page({ id, state }: { id: ExampleId; state: DemoState }) {
                     more: t("Change the hard cap"),
                   },
           )}
-          {row("invoices-to", t("Invoices go to"), changes.contact, {
-            step: "contact",
-            label: t("Change"),
-            more: t("Change who gets invoices"),
-          })}
+          {allowed &&
+            row("invoices-to", t("Invoices go to"), changes.contact, {
+              step: "contact",
+              label: t("Change"),
+              more: t("Change who gets invoices"),
+            })}
           {row(
             "renewal",
             t("Renewal"),
@@ -395,67 +405,69 @@ function Page({ id, state }: { id: ExampleId; state: DemoState }) {
           </tbody>
         </table>
       </section>
-      <section aria-labelledby="invoices-title" className="console-section">
-        <h2 id="invoices-title">{t("Invoices")}</h2>
-        <table className="figures max-md:hidden" data-kind="invoices">
-          <caption className="visually-hidden">{t("Invoices")}</caption>
-          <thead className="visually-hidden">
-            <tr>
-              <th scope="col">{t("Date")}</th>
-              <th scope="col">{t("Invoice")}</th>
-              <th scope="col">{t("For")}</th>
-              <th scope="col">{t("Status")}</th>
-              <th scope="col">{t("Amount")}</th>
-              <th scope="col">{t("Download")}</th>
-            </tr>
-          </thead>
-          <tbody>
-            {invoices.map((one) => (
-              <tr key={one.id}>
-                <td>{day(one.date)}</td>
-                <th scope="row">{one.id}</th>
-                <td>{one.what}</td>
-                <td>{badge(one.status)}</td>
-                <td data-number>{dollars(one.amount)}</td>
-                <td>
-                  <Button
-                    aria-label={t("Download invoice {id}", { id: one.id })}
-                    blocked={!online}
-                    onClick={() => downloadInvoice(one, text)}
-                    size="page-icon"
-                  >
-                    <Download {...icon} />
-                  </Button>
-                </td>
+      {allowed && (
+        <section aria-labelledby="invoices-title" className="console-section">
+          <h2 id="invoices-title">{t("Invoices")}</h2>
+          <table className="figures max-md:hidden" data-kind="invoices">
+            <caption className="visually-hidden">{t("Invoices")}</caption>
+            <thead className="visually-hidden">
+              <tr>
+                <th scope="col">{t("Date")}</th>
+                <th scope="col">{t("Invoice")}</th>
+                <th scope="col">{t("For")}</th>
+                <th scope="col">{t("Status")}</th>
+                <th scope="col">{t("Amount")}</th>
+                <th scope="col">{t("Download")}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-        <ul className="request-cards md:hidden">
-          {invoices.map((one) => (
-            <li key={one.id}>
-              <button
-                aria-disabled={!online || undefined}
-                onClick={() => online && downloadInvoice(one, text)}
-                type="button"
-              >
-                <span className="request-card">
-                  <span className="font-medium">
-                    <span className="visually-hidden">
-                      {t("Download invoice")}{" "}
+            </thead>
+            <tbody>
+              {invoices.map((one) => (
+                <tr key={one.id}>
+                  <td>{day(one.date)}</td>
+                  <th scope="row">{one.id}</th>
+                  <td>{one.what}</td>
+                  <td>{badge(one.status)}</td>
+                  <td data-number>{dollars(one.amount)}</td>
+                  <td>
+                    <Button
+                      aria-label={t("Download invoice {id}", { id: one.id })}
+                      blocked={!online}
+                      onClick={() => downloadInvoice(one, text)}
+                      size="page-icon"
+                    >
+                      <Download {...icon} />
+                    </Button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <ul className="request-cards md:hidden">
+            {invoices.map((one) => (
+              <li key={one.id}>
+                <button
+                  aria-disabled={!online || undefined}
+                  onClick={() => online && downloadInvoice(one, text)}
+                  type="button"
+                >
+                  <span className="request-card">
+                    <span className="font-medium">
+                      <span className="visually-hidden">
+                        {t("Download invoice")}{" "}
+                      </span>
+                      {one.id}
                     </span>
-                    {one.id}
+                    <span>{dollars(one.amount)}</span>
+                    <small>{day(one.date)}</small>
+                    {badge(one.status)}
                   </span>
-                  <span>{dollars(one.amount)}</span>
-                  <small>{day(one.date)}</small>
-                  {badge(one.status)}
-                </span>
-                <Download {...icon} />
-              </button>
-            </li>
-          ))}
-        </ul>
-      </section>
+                  <Download {...icon} />
+                </button>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
       <ContractDialog
         changes={changes}
         contract={contract}
