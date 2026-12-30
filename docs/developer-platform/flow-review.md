@@ -176,6 +176,8 @@ Facts that match Runway's docs or the official SDK 4.32.0: `gen4.5` price, lengt
 
 **Analytics, December 30, 2026: DOC-8 passes.** I built PR 34 at `2237e78` and opened the overview, one page, links, searches, and an unknown page at 390 in dark. There were no page errors, and nothing was sent to another site. The words on the nine release and changelog pages are the same as in PR 27.
 
+**Analytics and changelog again, December 30, 2026, at `5a8569a` (PR 74): both still pass.** I built it and used it at 390 in dark. The period, language and page type filters change the numbers. First results are hidden for a small group, with the reason. New pages, an unknown page and the closest page for a failed search work. The changelog starts with six days and adds six at a time, with focus on the first new day. A link to an older day opens it. I didn't see the failed state in the build.
+
 ### Console, first release
 
 **Recheck, December 29, 2026: all 10 flows submitted for the first release pass, and so does USE-3.** KEY-4 passed at first, failed on T26, and passed again after the key list export. ACC-2, ACC-9 and BIL-4 passed in round 5. Covers the ten flows submitted in `/mnt/project-files/developer-platform/console/screens/`, which held 322 images in each theme at the first recheck. A flow with only minor findings passes.
