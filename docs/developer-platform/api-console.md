@@ -171,7 +171,7 @@ While a project is being created, Escape and close leave the dialog but don't ca
 ### KEY-1. Create a key
 
 1. API keys, empty state. One action, Create API key.
-2. If nobody has accepted the current terms, the terms dialog opens once. The box starts unticked, and closing the dialog counts as declining.
+2. If nobody has accepted the current terms, the terms dialog opens once. The box starts unchecked, and closing the dialog counts as declining.
 3. Form: name, environment, expiry. All three are visible, with Never selected for expiry.
 4. The key appears once with Copy, a ready-to-paste `RUNWAYML_API_SECRET` line, and a warning to keep it on a server.
 5. Check that it works calls [`GET /v1/organization`](https://docs.dev.runwayml.com/api/), which creates nothing and uses no credits.
@@ -357,11 +357,34 @@ States: empty, no model fits and the rule that caused it, saving, not saved, and
 
 | State | What happens |
 | --- | --- |
-| Notice period | A quiet banner says what changes and when |
+| Notice period | Home says when the terms change. The page shows what changes first, then asks. Beside the button it says what pauses if nobody agrees, and what counts as accepting |
 | Date passed, no price change | The playground, new keys and purchases wait until the terms are accepted. Existing keys keep working |
-| Date passed, prices go up | Calls keep the old prices until an Owner or Admin accepts. The alert says so. It must not say that using a key counts as accepting |
-| Autobilling affected | Autobilling pauses until an Owner or Admin accepts. The alert says that calls stop when the balance runs out |
-| No authority | Names the people who can accept |
+| Date passed, prices go up | Calls keep the old prices until an Owner or Admin accepts. Autobilling pauses. The alert says so. It must not say that using a key counts as accepting |
+| Autobilling affected | Autobilling pauses until an Owner or Admin accepts. The alert says that calls stop when the balance runs out. Agreeing starts autobilling again, so its amount, threshold, monthly limit and next charge are above the button |
+| No authority | Each member agrees for themselves. The page names the Owner and Admins, who accept for the organization, and can remind them |
+| Date passed, organization (R3) | Three versions: nobody accepted for the organization, this person hasn't agreed, and this person agreed but the organization hasn't |
+
+The box starts unchecked and covers only the documents that changed. An arbitration change shows the last date to reject it, with a link to how. Enterprise organizations never see these pages, because their contract sets the terms. A Developer can't buy credits, so their version says only that the playground and new keys pause. A Billing admin can buy credits but can't accept for the organization, so their version keeps "buying credits".
+
+### ACC-7. Choose emails (R2)
+
+The page is called Email settings, as in the emails, and opens from the menu above the person's name. A switch saves right away. Emails that keep an app running are listed as always on, with no switch. Slow requests asks for a model, a key, a time and how long it must last, and warns if the usual time would already trigger it.
+
+An optional email's unsubscribe link opens a page that asks first, because some mail scanners open every link. No login is needed. The one-click button in a mail app works at once.
+
+States: saved, not saved, slow request rule and a number that is too low, change the address, the same address, an address another account uses, enter the code, wrong code, changed, address not working, test sent, loading, didn't load and offline. In R3, organizations get a weekly summary, and Developers can opt in to credit and limit emails. Enterprise organizations also get contract and invoice emails, which are always on.
+
+### USE-4. Compare projects (R3)
+
+Overview compares every project over the last 7 days with the 7 days before: credits by day, then each project's credits, change, requests and success. What changed names the biggest rises and drops. Needs attention lists keys that expire or reached a cap, in any project.
+
+A person who can't see every project gets totals for the ones they can see, and isn't told how many are hidden. The menu hides Overview when there is one project. If usage is running late, changes wait until the totals are complete.
+
+### USE-5. Large and monthly exports (R3)
+
+Download CSV on Usage becomes Export, with the quick download and a link to Exports. An export has one row for each day, hour or request, in CSV or JSON Lines. The form shows about how many rows there will be. One file holds 100,000 rows (**Proposed**), and a larger one points to the API.
+
+We prepare the file, email the person who asked, and delete it after 7 days. Only that person can download it. Monthly exports run on the 1st for the month before. If one fails 3 times, the page says so and offers to make it now.
 
 ### Leaving, closing and asking (R3)
 
@@ -370,10 +393,7 @@ States: empty, no model fits and the rule that caused it, saving, not saved, and
 | ACC-3 | Wrong account, expired, revoked, already a member |
 | ACC-5 | Invitation not accepted, back to one person |
 | ACC-6 | Last admin, balance left, gifts not claimed, active keys, transfer declined, closed but can be reopened. Closing deletes stored files and ends promotional credits. Purchased and claimed gift credits stay on record, and sent gifts can be claimed until their date. The dialog shows each amount by type first. An organization can be reopened for 30 days |
-| ACC-7 (R2) | Address bouncing, required notices that can't be turned off |
 | ACC-8 | Nobody available, already asked, expired after 7 days, solved another way |
-| USE-4 | One project, projects this person can't see |
-| USE-5 | Too large, preparing, no rows, schedule failed |
 
 ### Work from the playground
 
@@ -490,10 +510,10 @@ Every screen is planned at 1440, 768 and 390 px in dark and light. The state of 
 | ACC-1 Sign up | Listed under ACC-1 above | R1 | Passed |
 | ACC-2 Log in | Listed under ACC-2 above | R1 | Passed |
 | ACC-3 Accept an invitation | Join, wrong account, expired, revoked, already a member | R3 | In review |
-| ACC-4 Accept changed terms | Notice, what changed, date passed, old prices kept, autobilling paused, no authority | R2 | To draw |
+| ACC-4 Accept changed terms | Listed under ACC-4 above. Organizations are R3 | R2 | In review |
 | ACC-5 Become a team | First invitation, Team view appears, invitation not accepted, back to one person | R3 | In review |
 | ACC-6 Leave or close | Leave, transfer, transfer declined, last admin, balance left, gifts not claimed, active keys, close, reopen | R3 | In review |
-| ACC-7 Choose notifications | Topics, required notices locked, address bouncing | R2 | To draw |
+| ACC-7 Choose emails | Listed under ACC-7 above | R2 | In review |
 | ACC-8 Ask someone who can act | Ask, waiting, answered, inbox, nobody available, already asked, expired | R3 | In review |
 | ACC-9 Contact support | Listed under ACC-9 above. Enterprise contact is R3 | R1 | Passed |
 | PRJ-1 Create and switch | Listed under PRJ-1 above | R1 | Passed |
@@ -505,13 +525,13 @@ Every screen is planned at 1440, 768 and 390 px in dark and light. The state of 
 | KEY-3 Rotate | Listed under KEY-3 above | R2 | Passed |
 | KEY-4 Disable | Listed under KEY-4 above, with key detail and rename | R1 | Passed |
 | KEY-5 Expire | Listed under KEY-2 above | R2 | Passed |
-| KEY-6 Review a leaver's keys | Listed under KEY-6 above | R3 | In review |
-| KEY-7 Cap a key | Listed under KEY-7 above | R2 | In review |
+| KEY-6 Review a leaver's keys | Listed under KEY-6 above | R3 | Passed |
+| KEY-7 Cap a key | Listed under KEY-7 above | R2 | Passed |
 | USE-1 See cost | Listed under USE-1 above | R1 | Passed |
 | USE-2 Explain slowness | Listed under USE-2 above | R2 | Passed |
 | USE-3 Investigate a request | Listed under USE-3 above. Arriving from Performance is R2 | R1 | Passed |
-| USE-4 Compare projects | Overview, one project, projects this person can't see | R3 | To draw |
-| USE-5 Large export | Choose, preparing, ready, too large, no rows, schedule failed | R3 | To draw |
+| USE-4 Compare projects | Listed under USE-4 above | R3 | In review |
+| USE-5 Large export | Listed under USE-5 above | R3 | In review |
 | LIM-1 Daily or spend limit | Limits, model menu, daily near and reached, project cap near and reached, key cap reached, change cap, buying limit, loading, didn't load, offline | R2 | Passed |
 | LIM-2 Concurrency | Requests waiting, Runway is busy | R2 | Passed |
 | LIM-3 Raise limits | Listed under LIM-3 above | R2 | Passed, except withdraw, which is new |
