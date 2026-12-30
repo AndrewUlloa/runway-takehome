@@ -1,5 +1,6 @@
 import { useSyncExternalStore } from "react";
 import { refreshSample } from "./console/load-sample";
+import { startKeyRules } from "./organization";
 import {
   type DemoState,
   emptyState,
@@ -24,7 +25,9 @@ const storage = () => {
 const read = () => {
   if (!state) {
     const store = storage();
-    state = refreshSample(store ? loadState(store) : emptyState());
+    state = startKeyRules(
+      refreshSample(store ? loadState(store) : emptyState()),
+    );
   }
   return state;
 };

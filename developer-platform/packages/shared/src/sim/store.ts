@@ -4,6 +4,7 @@
 import { arrivedCredits } from "./console/ledger";
 import { SAMPLE_TIER } from "./console/sample";
 import type { ApiKey } from "./keys";
+import type { Organization } from "./organization";
 import { FIRST_PROJECT, type Project } from "./projects";
 import type { GenerationRequest, VideoModel } from "./request";
 import { type Router, withSampleRouters } from "./routers";
@@ -65,6 +66,8 @@ export interface DemoState {
   settings: Record<string, ProjectSettings>;
   /** Model Routers, by project. Deleted ones stay in the list. */
   routers: Record<string, Router[]>;
+  /** What the visitor changed in the example organization. */
+  organization: Organization | null;
   /** The Northlight example, once a visitor asks to see sample activity. Its
    * requests are worked out from when it was loaded, so none are saved. */
   sample: { at: number; balance: number } | null;
@@ -93,6 +96,7 @@ export const emptyState = (): DemoState => ({
   projectId: FIRST_PROJECT,
   settings: {},
   routers: {},
+  organization: null,
   sample: null,
   keys: [],
   runs: [],

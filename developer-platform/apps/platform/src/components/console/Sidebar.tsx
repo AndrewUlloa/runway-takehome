@@ -8,14 +8,26 @@ import {
   House,
   KeyRound,
   List,
+  Lock,
+  type LucideIcon,
   Settings,
   Waypoints,
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { NavLink } from "./NavLink";
+import { TeamOnly } from "./TeamOnly";
 
 // Items without an href belong to the full console, so they are plain text.
-const GROUPS = [
+const GROUPS: readonly {
+  label: string;
+  team?: string;
+  items: readonly {
+    label: string;
+    Icon: LucideIcon;
+    href?: string;
+    team?: boolean;
+  }[];
+}[] = [
   {
     label: "Project",
     items: [
@@ -29,7 +41,12 @@ const GROUPS = [
   },
   {
     label: "Account",
-    items: [{ label: "Billing", Icon: CreditCard, href: ROUTES.credits }],
+    // One person on their own never sees the word organization.
+    team: "Organization",
+    items: [
+      { label: "Billing", Icon: CreditCard, href: ROUTES.credits },
+      { label: "Security", Icon: Lock, href: ROUTES.security, team: true },
+    ],
   },
 ];
 
@@ -46,18 +63,24 @@ export function Sidebar({
   const t = translator(lang);
   return (
     <>
-      {GROUPS.map(({ label, items }) => (
+      {GROUPS.map(({ label, team, items }) => (
         <div className="nav-group" key={label}>
-          <p className="nav-heading">{t(label)}</p>
+          <p className="nav-heading">
+            {team ? (
+              <TeamOnly otherwise={t(label)}>{t(team)}</TeamOnly>
+            ) : (
+              t(label)
+            )}
+          </p>
           <ul>
-            {items.map(({ label, Icon, href }) => {
+            {items.map(({ label, Icon, href, team }) => {
               const content = (
                 <>
                   <Icon {...icon} />
                   <span className="nav-label">{t(label)}</span>
                 </>
               );
-              return (
+              const item = (
                 <li key={label}>
                   {href ? (
                     <NavLink href={localPath(href, lang)}>{content}</NavLink>
@@ -66,6 +89,7 @@ export function Sidebar({
                   )}
                 </li>
               );
+              return team ? <TeamOnly key={label}>{item}</TeamOnly> : item;
             })}
           </ul>
         </div>

@@ -32,6 +32,8 @@ interface Props {
   empty: (query: string) => string;
   /** Says how many are chosen, such as "3 chosen". */
   chosen: string;
+  /** The label says what is chosen, and isn't a prompt. */
+  filled?: boolean;
   /** The ID of its error. */
   describedBy?: string;
   invalid?: boolean;
@@ -50,6 +52,7 @@ export function MultiCombobox({
   placeholder,
   empty,
   chosen,
+  filled,
   describedBy,
   invalid,
   disabled,
@@ -86,7 +89,9 @@ export function MultiCombobox({
         data-slot="select-trigger"
         id={id}
       >
-        <span className="text-text-placeholder">{label}</span>
+        <span className={filled ? "truncate" : "text-text-placeholder"}>
+          {label}
+        </span>
         <ChevronDown
           aria-hidden
           className="flex-none text-text-secondary"

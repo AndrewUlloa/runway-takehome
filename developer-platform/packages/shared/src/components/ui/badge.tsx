@@ -40,6 +40,7 @@ export function Badge({
   children,
   plainOnPhones,
   plain,
+  Icon = ICONS[tone],
 }: {
   tone?: Tone;
   children: string;
@@ -47,8 +48,8 @@ export function Badge({
   plainOnPhones?: boolean;
   /** Has no tint at any size, for a long table. */
   plain?: boolean;
+  Icon?: LucideIcon;
 }) {
-  const Icon = ICONS[tone];
   return (
     <span
       className={cn(
