@@ -2103,7 +2103,7 @@
     "type": "release",
     "group": "releases",
     "title": {
-      "en": "Direct Muse Video 2 with clips and sound",
+      "en": "Muse Video 2 reference videos and audio",
       "ja": "Muse Video 2をクリップと音声で演出する",
       "ko": "클립과 소리로 Muse Video 2 연출하기",
       "fr": "Dirigez Muse Video 2 avec des clips et du son",
@@ -2115,7 +2115,7 @@
     "type": "release",
     "group": "generate",
     "title": {
-      "en": "Seedance 2.6 makes 30-second video in 4K",
+      "en": "Seedance 2.6 on Runway Dev",
       "ja": "Seedance 2.6で30秒の4K動画を作れます",
       "ko": "Seedance 2.6으로 30초 4K 동영상을 만드세요",
       "fr": "Seedance 2.6 crée des vidéos de 30 secondes en 4K",
@@ -2127,7 +2127,7 @@
     "type": "release",
     "group": "generate",
     "title": {
-      "en": "Draft with Kling 4.5 before you pay for 1080p",
+      "en": "Kling 4.5 on Runway Dev",
       "ja": "1080pの料金を払う前に、Kling 4.5でドラフトを作る",
       "ko": "1080p 요금을 내기 전에 Kling 4.5로 초안 만들기",
       "fr": "Faites un brouillon avec Kling 4.5 avant de payer la 1080p",
@@ -2139,7 +2139,7 @@
     "type": "release",
     "group": "generate",
     "title": {
-      "en": "Nano Banana 3 is on Runway Dev",
+      "en": "Nano Banana 3 on Runway Dev",
       "ja": "Runway DevでNano Banana 3が使えるようになりました",
       "ko": "이제 Runway Dev에서 Nano Banana 3을 쓸 수 있습니다",
       "fr": "Nano Banana 3 est sur Runway Dev",
@@ -2151,7 +2151,7 @@
     "type": "release",
     "group": "manage",
     "title": {
-      "en": "See when each API key was last used",
+      "en": "API key last used",
       "ja": "各APIキーが最後に使われた日時を確認する",
       "ko": "각 API 키가 마지막으로 사용된 시점 확인하기",
       "fr": "Voyez quand chaque clé API a servi pour la dernière fois",
@@ -2163,7 +2163,7 @@
     "type": "release",
     "group": "manage",
     "title": {
-      "en": "List everyone in your workspaces",
+      "en": "Workspace members",
       "ja": "ワークスペースの全員を一覧にする",
       "ko": "워크스페이스의 모든 사람 목록 보기",
       "fr": "Listez toutes les personnes de vos espaces de travail",
@@ -2175,7 +2175,7 @@
     "type": "release",
     "group": "manage",
     "title": {
-      "en": "Tag requests to track them",
+      "en": "Request tags",
       "ja": "リクエストにタグを付けて追跡する",
       "ko": "요청에 태그를 붙여 추적하기",
       "fr": "Étiquetez les requêtes pour les suivre",
