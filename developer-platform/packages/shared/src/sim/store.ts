@@ -2,7 +2,7 @@
 // playground. It stays in this browser. Secrets are never written here.
 
 import type { ApiKey } from "./keys";
-import type { GenerationRequest } from "./request";
+import type { GenerationRequest, VideoModel } from "./request";
 import { type CreditSource, type Run, readTask } from "./task";
 
 export const STORAGE_KEY = "runway-dev-concept";
@@ -19,6 +19,29 @@ export const TRIAL_CREDITS = 100;
 /** Runway's documented $10 minimum purchase, at $0.01 a credit. */
 export const MINIMUM_PURCHASE_CREDITS = 1000;
 
+/** One prompt, run on several models. */
+export interface Comparison {
+  prompt: string;
+  models: VideoModel[];
+  /** The latest run of each model. */
+  runs: Partial<Record<VideoModel, string>>;
+  kept: VideoModel | null;
+}
+
+/** A result with a public page. The page opens only in this browser. */
+export interface Share {
+  id: string;
+  /** What it shows. Later changes to the draft don't reach it. */
+  request: GenerationRequest;
+  clipSeconds: number | null;
+  title: string;
+  /** For screen readers. */
+  alt: string;
+  showPrompt: boolean;
+  createdAt: number;
+  on: boolean;
+}
+
 export interface DemoState {
   /** The sample account, once the sign-up steps are done. */
   account: { project: string } | null;
@@ -29,6 +52,15 @@ export interface DemoState {
   purchasedCredits: number;
   lastPurchaseAt: number | null;
   termsAccepted: { version: string; at: number } | null;
+  comparison: Comparison | null;
+  shares: Share[];
+  /** Shared pages that someone reported. They stay hidden during the review. */
+  reported: string[];
+  /** Gifts that were claimed, by code, and what they added to the balance. */
+  gifts: Partial<Record<string, number>>;
+  /** Files copied from the Runway app, by id, with their project. It is null
+   * until the accounts are connected. */
+  imports: Partial<Record<string, string>> | null;
 }
 
 export const emptyState = (): DemoState => ({
@@ -39,6 +71,11 @@ export const emptyState = (): DemoState => ({
   purchasedCredits: 0,
   lastPurchaseAt: null,
   termsAccepted: null,
+  comparison: null,
+  shares: [],
+  reported: [],
+  gifts: {},
+  imports: null,
 });
 
 type Store = Pick<Storage, "getItem" | "setItem">;
@@ -102,8 +139,12 @@ export function balance(state: DemoState, now = Date.now()) {
     state.runs
       .filter((run) => run.source === source)
       .reduce((sum, run) => sum + readTask(run, now).credits, 0);
+  const gifted = Object.values(state.gifts).reduce<number>(
+    (sum, amount = 0) => sum + amount,
+    0,
+  );
   return {
     trial: TRIAL_CREDITS - used("trial"),
-    paid: state.purchasedCredits - used("paid"),
+    paid: state.purchasedCredits + gifted - used("paid"),
   };
 }

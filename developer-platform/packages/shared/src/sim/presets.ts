@@ -35,6 +35,20 @@ export const PRESETS: readonly Preset[] = [
       },
     },
   },
+  {
+    id: "turn-text-into-a-shot",
+    title: "Turn text into a shot",
+    draft: {
+      clipSeconds: null,
+      request: {
+        model: "gen4.5",
+        promptText:
+          "A small white truck carrying something unexpected drives through a rain-soaked lot below misty mountains.",
+        ratio: "1280:720",
+        duration: 5,
+      },
+    },
+  },
 ];
 
 /** A second prompt to try on the sample clip. */
