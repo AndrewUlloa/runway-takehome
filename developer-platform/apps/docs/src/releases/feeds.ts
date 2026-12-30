@@ -3,9 +3,10 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
 import { translator } from "@repo/shared/content/translate";
-import { CHANGES } from "./changes";
+import { CHANGES, wordsOfChange } from "./changes";
 import { feed, rss } from "./feed";
-import { POSTS, postPath } from "./posts";
+import { namesOf, POSTS, postPath } from "./posts";
+import { plain } from "./runway";
 
 export function releasesFeed(lang: Lang) {
   const t = translator(lang);
@@ -17,13 +18,16 @@ export function releasesFeed(lang: Lang) {
         path: localPath(ROUTES.releases, lang),
         lang,
       },
-      POSTS.map(({ slug, title, summary, category, date }) => ({
-        title: t(title),
-        text: t(summary),
-        category: t(category),
-        date,
-        path: localPath(postPath(slug), lang),
-      })),
+      POSTS.map((post) => {
+        const { title, summary } = namesOf(post, lang);
+        return {
+          title,
+          text: summary,
+          category: t(post.category),
+          date: post.date,
+          path: localPath(postPath(post.slug), lang),
+        };
+      }),
     ),
   );
 }
@@ -39,13 +43,16 @@ export function changelogFeed(lang: Lang) {
         path,
         lang,
       },
-      CHANGES.map(({ title, text, category, date }) => ({
-        title: t(title),
-        text: t(text),
-        category: t(category),
-        date,
-        path: `${path}#${date}`,
-      })),
+      CHANGES.map((change) => {
+        const { title, text } = wordsOfChange(change, lang);
+        return {
+          title,
+          text: plain(text),
+          category: t(change.category),
+          date: change.date,
+          path: `${path}#${change.runway.id}`,
+        };
+      }),
     ),
   );
 }

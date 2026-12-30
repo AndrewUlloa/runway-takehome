@@ -6,9 +6,15 @@ import { longDate, translator, wordsFor } from "@repo/shared/content/translate";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
 import { findPage, resolve } from "../../content/pages";
 import Docs from "../../layouts/Docs.astro";
-import { CHANGES, type Change, DAYS_OF_CHANGES } from "../../releases/changes";
+import {
+  CHANGES,
+  type Change,
+  DAYS_OF_CHANGES,
+  wordsOfChange,
+} from "../../releases/changes";
 import { LATEST } from "../../releases/pages";
 import { postPath } from "../../releases/posts";
+import { htmlOf, RUNWAY_CHANGELOG } from "../../releases/runway";
 import { CopyPage } from "../docs/CopyPage";
 import Aside from "./Aside.astro";
 import Browse from "./Browse.astro";
@@ -55,11 +61,11 @@ const linkOf = ({ post, model }: Change) =>
         <section class="day" data-day={date}>
           <h2 id={date} tabindex="-1"><time datetime={date}>{longDate(date, lang)}</time></h2>
           <ul class="day-changes">
-            {changes.map((change) => (
-              <li data-category={change.category}>
+            {changes.map((change) => ({ ...change, ...wordsOfChange(change, lang) })).map((change) => (
+              <li data-category={change.category} id={change.runway.id}>
                 <p class="release-meta">{t(change.category)}</p>
-                <h3>{linkOf(change) ? <a href={linkOf(change)}>{t(change.title)}</a> : t(change.title)}</h3>
-                <p>{unbroken(t(change.text)).map(({ part, joined }) => (joined ? <span class="unbroken">{part}</span> : part))}</p>
+                <h3>{linkOf(change) ? <a href={linkOf(change)}>{change.title}</a> : change.title}</h3>
+                {lang === "en" ? <div class="entry" set:html={htmlOf(change.text)} /> : <p>{unbroken(change.text).map(({ part, joined }) => (joined ? <span class="unbroken">{part}</span> : part))}</p>}
               </li>
             ))}
           </ul>
@@ -69,6 +75,7 @@ const linkOf = ({ post, model }: Change) =>
       <button type="button" class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" data-older hidden>
         {t("Show older changes")}
       </button>
+      {lang === "en" && <p class="text-source">Text from <a href={RUNWAY_CHANGELOG}>Runway’s changelog</a>.</p>}
       <Subscribe client:load feed={`${path}/rss.xml`} words={wordsFor(lang, "releases")} />
     </article>
     <Aside lang={lang} headings={headings} href={href} markdown={markdown}>

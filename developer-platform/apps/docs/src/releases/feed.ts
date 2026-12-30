@@ -31,12 +31,10 @@ export function feed(
 ) {
   const entries = items.map((item) => {
     const url = xml(absolute(item.path));
-    // Two changes on one day share an address, so the title tells them apart.
-    const id = `${url}${item.path.includes("#") ? `:${encodeURIComponent(item.title)}` : ""}`;
     return `    <item>
       <title>${xml(item.title)}</title>
       <link>${url}</link>
-      <guid isPermaLink="false">${id}</guid>
+      <guid isPermaLink="false">${url}</guid>
       <pubDate>${rfc822(item.date)}</pubDate>
       <category>${xml(item.category)}</category>
       <description>${xml(item.text)}</description>
