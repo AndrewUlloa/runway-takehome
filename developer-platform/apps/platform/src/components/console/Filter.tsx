@@ -101,6 +101,7 @@ export function KeyFilter({
       options={options}
       placeholder={t("Search keys")}
       trigger={{
+        "aria-disabled": disabled || undefined,
         "aria-label": `${t("Key")}, ${shown}`,
         className: `${buttonVariants({ size: "page", variant: "secondary" })} max-w-60`,
         children: (

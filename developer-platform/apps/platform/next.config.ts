@@ -16,6 +16,7 @@ const PAGES = [
   "console",
   "console/keys",
   "console/usage",
+  "console/performance",
   "console/requests",
   "console/billing",
   "console/routers",

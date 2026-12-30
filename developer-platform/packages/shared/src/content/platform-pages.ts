@@ -222,6 +222,30 @@ ${linked("To see single calls, open [requests].", ROUTES.requests)}
 `,
   }),
   ...page({
+    path: ROUTES.performance,
+    langs: ["en"],
+    title: "Performance",
+    summary:
+      "How long each model's requests take, how long they wait, and how many run at once.",
+    description: "See how long requests take in a sample account, and why.",
+    art: CONSOLE_ART,
+    related: [ROUTES.requests, ROUTES.limits, ROUTES.usage],
+    body: (t, linked) => `
+${t("Choose a time, a model and a key. Models are never mixed, because each one takes a different time.")}
+
+- **${t("Typical time to result")}.** ${t("Half of the requests were faster and half were slower. It needs at least five requests.")}
+- **${t("Waiting in the queue")}.** ${t("When this grows, more requests are sent than the account's limit can run at once. They still finish.")}
+- **${t("Making the video")}.** ${t("When this grows, Runway is slower than usual.")}
+- **${t("Successful")}.** ${t("Prompts that were refused aren't counted.")}
+
+${t("With fewer than 20 requests, the page lists each one. View as table shows the numbers in the charts.")}
+
+${t("The times in this demo are made up.")}
+
+${linked("To raise what can run at once, see [Limits].", ROUTES.limits)}
+`,
+  }),
+  ...page({
     path: ROUTES.requests,
     title: "Requests",
     summary:

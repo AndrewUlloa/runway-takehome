@@ -23,6 +23,7 @@ export const ROUTES = {
   changelog: "/changelog",
   console: "/console",
   usage: "/console/usage",
+  performance: "/console/performance",
   requests: "/console/requests",
   routers: "/console/routers",
   settings: "/console/settings",

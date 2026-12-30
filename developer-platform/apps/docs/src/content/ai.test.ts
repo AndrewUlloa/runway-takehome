@@ -470,6 +470,31 @@ describe("translated pages", () => {
         "console",
         "security",
       ],
+      "apps/platform/src/components/console/performance/Performance.tsx": [
+        "shared",
+        "console",
+        "performance",
+      ],
+      "apps/platform/src/components/console/performance/LineChart.tsx": [
+        "shared",
+        "console",
+        "performance",
+      ],
+      "apps/platform/src/components/console/performance/Charts.tsx": [
+        "shared",
+        "console",
+        "performance",
+      ],
+      "apps/platform/src/components/console/performance/Tables.tsx": [
+        "shared",
+        "console",
+        "performance",
+      ],
+      "apps/platform/src/components/console/performance/words.ts": [
+        "shared",
+        "console",
+        "performance",
+      ],
       "apps/platform/src/components/console/limits/Limits.tsx": [
         "shared",
         "console",
