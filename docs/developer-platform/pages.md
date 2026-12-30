@@ -39,7 +39,7 @@ Rules for going live:
 | Playground | `/playground` | PLY-1 to PLY-5 | Fail | Pass, on the corrected drawings | Pass, PLY-1 to PLY-4 | Passes |
 | Component reference | `/components` | None | Not applicable | Not applicable | Not applicable | Not reviewed |
 
-The built pages were checked again in local builds, up to `a2985ce`. Fixes for all but the last of these are built in PRs 54 and 55 and wait for a recheck: the model picker needs a visible mark on the current item (BLD-S), the project picker's name leaves out its label (BLD-X), Escape can drop new recovery codes (BLD-Y), and Disable key works while offline (BLD-V). All docs pages pass at `0d50d9f`. Home, Usage, Requests, Project settings and the contract page pass in every language. Security and Model Routers fail until those points are fixed. No real screen reader, Safari, Firefox or phone has been used yet.
+The built pages were checked again in local builds, up to `f9f33ec`. One finding is open: while offline, Disable key says the key is disabled (BLD-V). The billing, limits and key pages thread has it. All docs pages pass at `0d50d9f`. Home, Usage, Requests, Project settings and the contract page pass in every language. Security, Model Routers, company login, API status and the retiring model page pass too, once PRs 51, 54 and 55 are published. No real screen reader, Safari, Firefox or phone has been used yet.
 
 All but the component reference also exist in Japanese, Korean, French and Brazilian Portuguese. `llms.txt`, `llms-full.txt`, `openapi.json`, the Markdown versions and the agent skill are live too.
 
@@ -155,11 +155,11 @@ The flow review has read 29 of these flows as designs: all 29 pass. ACC-4 and AC
 | Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | Passes all three, with how to stop autobilling beside the button at every size (DR35) |
 | Key expiry, rotation and caps | KEY-2, KEY-3, KEY-5, KEY-7 | R2 | Passes all three |
 | Project settings and environments, `/console/settings` | PRJ-2, PRJ-3 | R2 | Passes all three. Live |
-| Model Routers, `/console/routers` | PRJ-4 | R2 | The design passes all three. Live, in English only, but the built page fails accessibility on one point (BLD-S). The notice about a retiring model waits for the retired models pages |
+| Model Routers, `/console/routers` | PRJ-4 | R2 | The design passes all three. Live, in English only. The accessibility fix (BLD-S) is in PR 55. The notice about a retiring model waits for the retired models pages |
 | Webhooks | INT-1 | R2 | Passes all three |
-| Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | POL-2 and POL-3 pass all three. ACC-4 is drawn and passes accessibility, visual and flow open |
+| Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | POL-2 and POL-3 pass all three. ACC-4 passes accessibility, visual and flow open |
 | Retired models, `/console/retiring` | INT-2 | R2 | Passes all three. Built, PR 55 (`f9f33ec`), open. Opens from Help, not from a notice on Home. Left out: finding the requests and comparing both results, because the demo has none that match |
-| Account and notifications | ACC-7 | R2 | Drawn. Fails accessibility on desktop: the chosen theme in the account menu is too faint. Visual and flow open |
+| Email settings | ACC-7 | R2 | Passes accessibility, visual and flow open |
 | Members and invitations | ACC-3, ACC-5, ACC-6 | R3 | Passes all three |
 | Member requests | ACC-8 | R3 | Passes all three |
 | Overview | USE-4 | R3 | Not drawn |
@@ -172,7 +172,7 @@ The flow review has read 29 of these flows as designs: all 29 pass. ACC-4 and AC
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
 | Setup checklist | ENT-1 | R4 | Passes all three |
-| Security: single sign-on, key rules, audit log, `/console/security` | ENT-2 | R4 | Passes all three. Live. The live page fails accessibility on two points (BLD-X and BLD-Y), fixed in PR 54 and to be rechecked. Left out because the demo can't reach them: no access, load errors, a bad or new metadata link, and 7 more days for a key. In English only for now |
+| Security: single sign-on, key rules, audit log, `/console/security` | ENT-2 | R4 | Passes all three. Live. The two accessibility fixes (BLD-X and BLD-Y) pass and are in PR 54. Left out because the demo can't reach them: no access, load errors, a bad or new metadata link, and 7 more days for a key. In English only for now |
 | Contract and commitment, `/console/contract` | ENT-3 | R4 | Passes all three. Built, PR 50 (`a2985ce`), and passes accessibility. In the next publish. Opens from Billing |
 | Single sign-on log in, `/log-in/company` | ENT-4 | R4 | Passes all three. Built with the recovery codes from ENT-2, PR 51 (`aac5aba`), waiting to be published. In English only for now |
 | Overdue invoice, `/console/contract` | ENT-5 | R4 | Passes all three. Built, PR 50, in the next publish |
