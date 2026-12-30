@@ -1,5 +1,5 @@
-// In a narrow window, scrolling up a little brings the page's title back above
-// the "On this page" bar, and scrolling down puts it away. It is the title
+// In a narrow window, scrolling up a little brings the page's title back, above
+// the "On this page" bar where there is one. Scrolling down puts it away. It is the title
 // itself, held at the top by `position: sticky`, so at the top of the page it
 // grows into its own place and there is never a second one.
 
@@ -11,18 +11,14 @@ const TURN = 8;
 const GROW = 96;
 
 const scroller = pageScroller();
-const root = document.querySelector<HTMLElement>(".page");
-const title = document.querySelector<HTMLElement>(".article > h1");
-const summary = document.querySelector<HTMLElement>(".article > h1 + .summary");
-const bar = document.querySelector<HTMLElement>(".toc-bar");
+const title = document.querySelector<HTMLElement>(
+  ":is(.article, .reference-head, .releases) > h1",
+);
+const root = title?.closest<HTMLElement>(".page, .releases");
+const next = title?.nextElementSibling;
 
-function watchTitle(
-  page: HTMLElement,
-  heading: HTMLElement,
-  below: HTMLElement,
-  tools: HTMLElement,
-) {
-  const details = tools.querySelector("details");
+function watchTitle(page: HTMLElement, heading: HTMLElement, below: Element) {
+  const details = page.querySelector<HTMLDetailsElement>(".toc-bar details");
   /** Where the current direction began. */
   let turn = scroller.scrollTop;
   /** A link moves the page by itself, so the title waits for the person. */
@@ -87,4 +83,4 @@ function watchTitle(
     );
 }
 
-if (root && title && summary && bar) watchTitle(root, title, summary, bar);
+if (root && title && next) watchTitle(root, title, next);

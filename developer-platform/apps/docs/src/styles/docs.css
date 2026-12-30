@@ -662,9 +662,9 @@
     );
   }
 
-  /* Scrolling up holds the page's title above the bar, at a smaller size. See
-     title-peek.ts, which sets the numbers. */
-  .page[data-title] {
+  /* Scrolling up holds the page's title at the top, above the bar if there is one.
+     title-peek.ts sets the numbers. */
+  [data-title] {
     --title-inset: var(--space-12);
     --title-small: calc(1.25 / 2);
     --title-scale: calc(1 - (1 - var(--title-small)) * var(--title-away));
@@ -675,7 +675,7 @@
     );
   }
 
-  .page[data-title] h1 {
+  [data-title] h1 {
     position: sticky;
     z-index: 10;
     inset-block-start: calc(-1 * (var(--title-inset) + var(--title-height)));
@@ -684,21 +684,21 @@
     transition: inset-block-start var(--duration-base) var(--ease-standard);
   }
 
-  .page[data-title] .toc-bar {
+  [data-title] .toc-bar {
     transition: inset-block-start var(--duration-base) var(--ease-standard);
   }
 
-  .page[data-title="shown"] h1 {
+  [data-title="shown"] h1 {
     inset-block-start: var(--title-inset);
   }
 
-  .page[data-title="shown"] .toc-bar {
+  [data-title="shown"] .toc-bar {
     inset-block-start: var(--title-room);
   }
 
   /* The page passes under the title. The sizes undo the title's own scale, and
      2 px more at the top keep a rounded pixel from showing through. */
-  .page[data-title-held] h1::before {
+  [data-title-held] h1::before {
     content: "";
     position: absolute;
     z-index: -1;
@@ -709,7 +709,7 @@
   }
 
   /* A soft lower edge, so that nothing is cut off right under the words. */
-  .page[data-title-held] h1::after {
+  [data-title-held] h1::after {
     content: "";
     position: absolute;
     inset-block-start: 100%;
@@ -720,8 +720,29 @@
     pointer-events: none;
   }
 
+  /* Without a bar, the title needs an edge of its own. It goes as the title
+     reaches its place. */
+  [data-title-held]:not(:has(.toc-bar)) h1::before {
+    inset-block-end: calc(
+      -1 *
+      var(--space-12) *
+      var(--title-away) /
+      var(--title-scale)
+    );
+    border-block-end: calc(1px / var(--title-scale)) solid
+      color-mix(
+        in srgb,
+        var(--color-border-default) calc(var(--title-away) * 100%),
+        transparent
+      );
+  }
+
+  [data-title-held]:not(:has(.toc-bar)) h1::after {
+    content: none;
+  }
+
   /* Focus moving backward scrolls up, so it has to clear the title too. */
-  .page[data-title] .article :is(a, button, [tabindex]) {
+  [data-title] :is(a, button, [tabindex]) {
     scroll-margin-block-start: calc(
       var(--size-touch-target) +
       2 *

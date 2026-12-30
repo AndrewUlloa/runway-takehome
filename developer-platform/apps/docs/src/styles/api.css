@@ -227,9 +227,14 @@
 
 @container page (width < 934px) {
   .reference {
-    grid-template-columns: minmax(0, var(--container-prose));
-    grid-template-rows: none;
+    display: block;
+    max-width: calc(var(--container-prose) + 2 * var(--space-gutter));
     padding-inline: var(--space-gutter);
+  }
+
+  /* The title and the bar can then stay at the top of the whole page. */
+  .reference-head {
+    display: contents;
   }
 
   .reference-side {
