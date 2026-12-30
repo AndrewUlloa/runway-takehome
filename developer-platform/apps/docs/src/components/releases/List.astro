@@ -5,6 +5,7 @@ import { keepHyphens } from "@repo/shared/content/format";
 import { ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
 import { longDate, translator, wordsFor } from "@repo/shared/content/translate";
+import cover from "../../assets/blog/cover.jpg";
 import { resolve } from "../../content/pages";
 import Docs from "../../layouts/Docs.astro";
 import { artOf } from "../../releases/art";
@@ -19,6 +20,8 @@ interface Props {
 
 const { lang = "en" } = Astro.props;
 const t = translator(lang);
+// The post about the redesign is a concept, in English only. Feeds, llms.txt and the sitemap leave it out.
+const showConcept = lang === "en";
 ---
 
 <Docs lang={lang} section="releases">
@@ -27,6 +30,16 @@ const t = translator(lang);
     <p class="summary">{t("What is new and what to do about it.")}</p>
     <Browse lang={lang} current="Releases" />
     <ul class="release-cards">
+      {showConcept && (
+        <li class="release-card" data-category="Engineering">
+          <Image src={cover} alt="" widths={[360, 720, 1080]} sizes="(width < 640px) 100vw, (width < 1024px) 50vw, 344px" loading="eager" />
+          <div>
+            <p class="release-meta">Engineering · Concept</p>
+            <h2><a href="/blog/rebuilding-the-docs">Rebuilding the Runway Dev docs</a></h2>
+            <p>What changed in the new docs, and what we got wrong on the way.</p>
+          </div>
+        </li>
+      )}
       {POSTS.map(({ slug, title, summary, date, category }, index) => (
         <li class="release-card" data-category={category}>
           <Image
