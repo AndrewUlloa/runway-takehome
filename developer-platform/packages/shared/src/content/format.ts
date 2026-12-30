@@ -98,6 +98,13 @@ export const clock = (time: number, lang: Lang = "en", withSeconds = false) =>
     second: withSeconds ? "2-digit" : undefined,
   });
 
+/** Such as 2 PM, or 2:10 PM when it isn't on the hour. It stays on one line. */
+export const shortClock = (time: number, lang: Lang = "en") =>
+  (lang === "en" && new Date(time).getMinutes() === 0
+    ? new Date(time).toLocaleTimeString(LOCALES.en.number, { hour: "numeric" })
+    : clock(time, lang)
+  ).replace(/\s/, "\u00a0");
+
 /** Such as Dec 14, or Mon, Dec 14 with the weekday. */
 export const shortDay = (time: number, lang: Lang = "en", weekday = false) =>
   new Date(time).toLocaleDateString(LOCALES[lang].number, {
@@ -126,6 +133,14 @@ export const seconds = (ms: number, lang: Lang = "en") => {
     unitDisplay: "short",
   });
 };
+
+/** Whole words for a screen reader, such as 34 seconds. */
+export const spokenSeconds = (ms: number, lang: Lang = "en") =>
+  Math.round(ms / 1000).toLocaleString(LOCALES[lang].html, {
+    style: "unit",
+    unit: "second",
+    unitDisplay: "long",
+  });
 
 /** Such as 41 s, or 1 min 12 s from a minute up. */
 export const duration = (ms: number, lang: Lang = "en") => {

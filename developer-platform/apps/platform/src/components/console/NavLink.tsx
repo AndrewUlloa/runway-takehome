@@ -10,6 +10,7 @@ export const FILTERED: readonly (string | null)[] = [
   null,
   "keys",
   "usage",
+  "performance",
   "requests",
 ];
 

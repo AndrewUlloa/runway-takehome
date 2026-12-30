@@ -470,6 +470,31 @@ describe("translated pages", () => {
         "console",
         "security",
       ],
+      "apps/platform/src/components/console/performance/Performance.tsx": [
+        "shared",
+        "console",
+        "performance",
+      ],
+      "apps/platform/src/components/console/performance/LineChart.tsx": [
+        "shared",
+        "console",
+        "performance",
+      ],
+      "apps/platform/src/components/console/performance/Charts.tsx": [
+        "shared",
+        "console",
+        "performance",
+      ],
+      "apps/platform/src/components/console/performance/Tables.tsx": [
+        "shared",
+        "console",
+        "performance",
+      ],
+      "apps/platform/src/components/console/performance/words.ts": [
+        "shared",
+        "console",
+        "performance",
+      ],
       "apps/platform/src/components/console/limits/Limits.tsx": [
         "shared",
         "console",
@@ -522,12 +547,19 @@ describe("translated pages", () => {
       ],
       ...Object.fromEntries(
         [
+          "AnswerDialog.tsx",
+          "Approvals.tsx",
+          "AskDialog.tsx",
+          "CloseDialog.tsx",
           "InviteDialog.tsx",
           "Join.tsx",
           "Leavers.tsx",
           "Left.tsx",
           "MemberDialog.tsx",
           "Members.tsx",
+          "NoTeam.tsx",
+          "OrganizationDialog.tsx",
+          "OrganizationSettings.tsx",
           "Overview.tsx",
           "People.tsx",
           "roles.ts",

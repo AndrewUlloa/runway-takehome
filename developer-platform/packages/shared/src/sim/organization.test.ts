@@ -5,6 +5,7 @@ import {
   auditLog,
   breaking,
   changeOrganization,
+  close,
   endOf,
   type Invitation,
   invitationsOf,
@@ -16,11 +17,17 @@ import {
   leavers,
   nextGuest,
   organizationOf,
+  ownerOf,
   peopleOf,
   remove,
+  reopen,
+  reopenUntil,
   saveInvitation,
   startDates,
   startKeyRules,
+  type Transfer,
+  takeOver,
+  transferOf,
   viewerOf,
   whoMay,
   workingKeysOf,
@@ -206,4 +213,74 @@ describe("people", () => {
       );
     }
   });
+});
+
+describe("a new owner", () => {
+  const asked = (becomes: Transfer["becomes"]) =>
+    changeOrganization(sample, {
+      transfer: { to: "mei@northlight.example", becomes, sentAt: now },
+    });
+
+  test("takes over only once they accept", () => {
+    const waiting = asked("developer");
+    expect(ownerOf(waiting).name).toBe("Maya Chen");
+    const after = takeOver(waiting, now);
+    expect(ownerOf(after).name).toBe("Mei Tanaka");
+    expect(peopleOf(after).filter(({ role }) => role === "owner")).toHaveLength(
+      1,
+    );
+    expect(peopleOf(after).find(({ name }) => name === "Maya Chen")?.role).toBe(
+      "developer",
+    );
+    expect(transferOf(after, now)).toBeNull();
+  });
+
+  test("can't accept after 7 days, or after saying no", () => {
+    const waiting = asked("admin");
+    const later = now + 7 * DAY_MS;
+    expect(transferOf(waiting, later)?.status).toBe("ended");
+    expect(takeOver(waiting, later)).toBe(waiting);
+    const declined = changeOrganization(waiting, {
+      transfer: {
+        to: "mei@northlight.example",
+        becomes: "admin",
+        sentAt: now,
+        declined: true,
+      },
+    });
+    expect(takeOver(declined, now)).toBe(declined);
+  });
+
+  test("manages the keys of an owner who leaves", () => {
+    const after = takeOver(asked("leave"), now);
+    expect(peopleOf(after).some(({ name }) => name === "Maya Chen")).toBe(
+      false,
+    );
+    expect(leavers(after)).toEqual([]);
+    expect(workingKeysOf(after, "Mei Tanaka", now).length).toBeGreaterThan(0);
+  });
+});
+
+test("closing stops every key, and reopening leaves them off", () => {
+  const shut = close(sample, now);
+  expect(
+    shut.keys.every(
+      ({ disabledAt, expiresAt }) =>
+        disabledAt !== null || (expiresAt !== null && expiresAt <= now),
+    ),
+  ).toBe(true);
+  const { closed } = organizationOf(shut);
+  expect(closed).toEqual({
+    at: now,
+    by: "Maya Chen",
+    autobilled: false,
+  });
+  expect(closed && reopenUntil(closed)).toBe(now + 30 * DAY_MS);
+  const log = auditLog(shut, now);
+  expect(log.filter(({ what }) => what === "closed")).toHaveLength(1);
+  expect(log.some(({ what }) => what === "key-disabled")).toBe(false);
+  const open = reopen(shut, now);
+  expect(organizationOf(open).closed).toBeNull();
+  expect(open.keys).toEqual(shut.keys);
+  expect(peopleOf(open)).toHaveLength(6);
 });
