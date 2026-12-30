@@ -25,8 +25,8 @@ Rules for going live:
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility needs the light tablet screen for DOC-1 | 210 pages are live, including the API reference and 91 model pages. The last 38 docs pages (PR 42) and the first 42 pages in four more languages (PR 44) are in the next publish |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
 | 4. Playground, other pages | Build the working playground | Nothing for publishing. The missing gift, compare and shared link screens (P18 to P20) are drawn and pass flow at `04c8c50`, so all 11 playground flows pass flow | All seven pages are built (PR 29, `67dccc5`), with Past runs. The copyright claim form that held them back is fixed (`d069c71`), so any version with that commit can go live. Sending gifts and sharing comparisons can now be built |
-| 5. Console, later pages | Build remaining console pages | Design, for the rest. Project settings, environments and Model Routers pass all three reviews. Webhooks, API status, retired models, policy and Members wait only for visual. Four flows have no screens yet, and Design API key console owns all of them | Project settings (PR 40) and Model Routers (PR 46) are built, and the console translations (PR 48) are merged for the next publish. Enterprise is underway, then the team pages, then the pages that wait for visual |
-| 6. Enterprise | Build remaining console pages | Four of the five flows pass all three reviews. The setup checklist waits only for a last visual check | Security is built (PR 49). Contracts and overdue invoices are next |
+| 5. Console, later pages | Build remaining console pages | Every drawn page passes all three reviews, so nothing drawn is waiting on design. Four flows have no screens yet, and Design API key console owns all of them | Project settings (PR 40) and Model Routers (PR 46) are built, and the console translations (PR 48) are merged for the next publish. Enterprise is underway, then the team pages and the rest |
+| 6. Enterprise | Build remaining console pages | Nothing. All five flows pass all three reviews | Security is built (PR 49). Contracts and overdue invoices are next |
 
 ## Live now
 
@@ -149,28 +149,28 @@ The flow review has read 29 of these flows as designs: all 29 pass. Four have no
 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
-| Performance | USE-2, INT-3 | R2 | Passes flow and accessibility, visual open |
-| Limits | LIM-1, LIM-2, LIM-3 | R2 | Passes flow. Passes accessibility. Visual open |
-| Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | Passes flow, with how to stop autobilling now beside the button at every size (DR35). Passes accessibility. Visual open |
-| Key expiry, rotation and caps | KEY-2, KEY-3, KEY-5, KEY-7 | R2 | Passes flow and accessibility, visual open |
+| Performance | USE-2, INT-3 | R2 | Passes all three |
+| Limits | LIM-1, LIM-2, LIM-3 | R2 | Passes all three |
+| Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | Passes all three, with how to stop autobilling beside the button at every size (DR35) |
+| Key expiry, rotation and caps | KEY-2, KEY-3, KEY-5, KEY-7 | R2 | Passes all three |
 | Project settings and environments, `/console/settings` | PRJ-2, PRJ-3 | R2 | Passes all three. In the next publish, PR 40 |
 | Model Routers, `/console/routers` | PRJ-4 | R2 | The design passes all three. Built, PR 46, but the built page fails accessibility: BLD-S, English text marked as another language, and where focus goes after a cancelled delete. The notice about a retiring model waits for the retired models pages |
-| Webhooks | INT-1 | R2 | Passes flow and accessibility, visual open |
-| Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | POL-2 and POL-3 pass flow and accessibility, visual open. ACC-4 not drawn |
-| Retired models | INT-2 | R2 | Passes flow and accessibility, visual open |
+| Webhooks | INT-1 | R2 | Passes all three |
+| Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | POL-2 and POL-3 pass all three. ACC-4 not drawn |
+| Retired models | INT-2 | R2 | Passes all three |
 | Account and notifications | ACC-7 | R2 | Not drawn |
-| Members and invitations | ACC-3, ACC-5, ACC-6 | R3 | Passes flow and accessibility, last visual check open |
-| Member requests | ACC-8 | R3 | Passes flow and accessibility, last visual check open |
+| Members and invitations | ACC-3, ACC-5, ACC-6 | R3 | Passes all three |
+| Member requests | ACC-8 | R3 | Passes all three |
 | Overview | USE-4 | R3 | Not drawn |
 | Large and scheduled exports | USE-5 | R3 | Not drawn |
-| A leaver's keys | KEY-6 | R3 | Passes flow and accessibility, visual open |
+| A leaver's keys | KEY-6 | R3 | Passes all three |
 | Connections | PLY-6 | R3 | Not in the console plan |
 
 ## 6. Enterprise
 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
-| Setup checklist | ENT-1 | R4 | Passes flow and accessibility, last visual check open |
+| Setup checklist | ENT-1 | R4 | Passes all three |
 | Security: single sign-on, key rules, audit log, `/console/security` | ENT-2 | R4 | Passes all three. Built, PR 49 (`5037450`), not live. Left out because the demo can't reach them: no access, load errors, a bad or new metadata link, and 7 more days for a key. Recovery code log in comes with ENT-4. In English only for now |
 | Contract and commitment | ENT-3 | R4 | Passes all three |
 | Single sign-on log in | ENT-4 | R4 | Passes all three |
