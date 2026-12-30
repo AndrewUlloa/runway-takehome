@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: all 63 flows pass. Emails: 40 of the 41 flows that send one pass, and ENT-1 needs a pilot notice. Designs: 54 flows reviewed, 44 pass and 10 fail.** ACC-1 to ACC-3, ACC-5, ACC-6, ACC-8, ACC-9, PRJ-1 to PRJ-4, KEY-1, KEY-4, USE-1, USE-3, LIM-1, LIM-2, BIL-1, BIL-4, BIL-5, POL-1 to POL-3, INT-1 to INT-3, ENT-2 to ENT-5, DOC-2 to DOC-4, DOC-6 to DOC-8, PLY-1 to PLY-7 and PLY-9 pass. USE-2, LIM-3, BIL-2, BIL-3, ENT-1, DOC-1, DOC-5, PLY-8, PLY-10 and PLY-11 fail. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
+**Specs: all 63 flows pass. Emails: 40 of the 41 flows that send one pass, and ENT-1 needs a pilot notice. Designs: 54 flows reviewed, 45 pass and 9 fail.** ACC-1 to ACC-3, ACC-5, ACC-6, ACC-8, ACC-9, PRJ-1 to PRJ-4, KEY-1, KEY-4, USE-1, USE-3, LIM-1, LIM-2, BIL-1, BIL-4, BIL-5, POL-1 to POL-3, INT-1 to INT-3, ENT-2 to ENT-5, DOC-1 to DOC-4, DOC-6 to DOC-8, PLY-1 to PLY-7 and PLY-9 pass. USE-2, LIM-3, BIL-2, BIL-3, ENT-1, DOC-5, PLY-8, PLY-10 and PLY-11 fail. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -121,12 +121,12 @@ Correct: the order of credits, key and first call, the $10 minimum, 60 credits f
 | S2 | Major | The advice for a failed task doesn't work with the sample shown | On failure the script stops with `TaskFailedError: Task failed` and prints no code. In Python the field is `failure_code`, on the error's `task_details` | Catch the error in the sample and print the code, or show those lines beside "Task failed", in the selected language |
 | S3 | Major | Choosing another language has no design | Install shows only `pip install runwayml`, and the text names a Python method. A CLI, TypeScript or cURL reader would follow the wrong install step | One language choice drives install, text and sample. Draw the CLI state, and one plain HTTP state with its label |
 | S4 | Major | There is no way to log in | The information architecture puts "Console or Log in" in the header. The 1440 header has only Get an API key, and the menus at 768 and 390 aren't drawn | Add Log in, a signed-in header with Console, and the open menu |
-| S5 | Minor | Terms are placed at account creation | Settled by product and legal: sign-up only links to the terms, and they are accepted before the first purchase. In this guide that is the credits step | Move accepting the terms from the account step to the start of the credits step |
+| S5 | Minor | Terms are placed at account creation | Settled by product and legal: sign-up only links to the terms, and they are accepted before the first purchase. In this guide that is the credits step | Move accepting the terms from the account step to the start of the credits step **Fixed December 30, PR 31 at `2e5a6be`** |
 | S6 | Minor | Next leads backward | After finishing, Next opens "Create your account", which was step 1 | Point to "Choose a model", or move account setup before the quickstart |
 | S7 | Minor | A rejected key can't be matched to the error | The row says "Unauthorized" with no `401`, and leaves out a suspended account | "401 Unauthorized", with suspension as a cause |
 | S8 | Minor | The cost of a blocked prompt isn't mentioned | Refused inputs aren't refunded | Add "Blocked requests can use credits" to the Task failed row |
 
-S1 to S4 and S6 to S8 are fixed in the second export. S5 is still open. See the next section.
+S1 to S4 and S6 to S8 are fixed in the second export. S5 is fixed in the built pages.
 
 ### Docs, DOC-1 to DOC-7
 
@@ -136,23 +136,23 @@ How closely I looked: every page type and nearly every state at 390 in one theme
 
 | Flow | Design | Open findings |
 | --- | --- | --- |
-| DOC-1 | Fail | S5, S10, S13, S14, S24, S25. S9, S11 and S12 are fixed in the built pages. The video result's playing, failed and cancelled states are still to come |
+| DOC-1 | Pass | S27. S5, S9 to S14, S24 and S25 are fixed. The video result's playing, failed and cancelled states are still to come |
 | DOC-2 | Pass | |
 | DOC-3 | Pass | S15, S16 |
 | DOC-4 | Pass | S17 to S21 fixed in the built pages. The drawings still show the old version |
 | DOC-5 | Fail | S22, S23 |
 | DOC-6 | Pass | |
 | DOC-7 | Pass | |
-| DOC-8 | Pass | S26 |
+| DOC-8 | Pass | S26 fixed |
 
 | ID | Level | Where | Finding | Evidence | Suggested fix |
 | --- | --- | --- | --- | --- | --- |
 | S9 | Major | `DOC-1-code-panel-states` | The CLI sample can't run | It shows `runway login` and `runway generate video --prompt`. The official CLI 0.1.1 uses `runway auth login` and `runway generate text-to-video --prompt-text`, as the command line quickstart already does | Use the quickstart's command **Fixed December 30, PR 31** |
-| S10 | Minor | `DOC-1-quickstart-command-line` | "Exit code 1. Look it up" points at the wrong value | Exit code 1 covers every general error. The CLI prints the failure code on its own `Code:` line | "The command prints a failure code after `Code:`. Look it up in Task failures" **Partly fixed December 30, PR 31:** Task failures and the video guide are right. The quickstart still says "exit code 1. Look it up" |
-| S11 | Major | `DOC-1-api-reference`, `DOC-1-guide` | Running out of credits isn't listed as an error | It is the likeliest first failure, and product specifies `402`, marked Proposed. The reference lists 400, 401, 429 and 502 to 504 | Add `402` with a link to add credits, marked Proposed. Add the row to the guide **Fixed December 30, PR 31.** The quickstart still says "Not enough credits" without the code |
+| S10 | Minor | `DOC-1-quickstart-command-line` | "Exit code 1. Look it up" points at the wrong value | Exit code 1 covers every general error. The CLI prints the failure code on its own `Code:` line | "The command prints a failure code after `Code:`. Look it up in Task failures" **Partly fixed December 30, PR 31:** Task failures and the video guide are right. The quickstart still says "exit code 1. Look it up" **Fixed December 30, PR 31 at `2e5a6be`** |
+| S11 | Major | `DOC-1-api-reference`, `DOC-1-guide` | Running out of credits isn't listed as an error | It is the likeliest first failure, and product specifies `402`, marked Proposed. The reference lists 400, 401, 429 and 502 to 504 | Add `402` with a link to add credits, marked Proposed. Add the row to the guide **Fixed December 30, PR 31.** The quickstart still says "Not enough credits" without the code **Fixed December 30, PR 31 at `2e5a6be`** |
 | S12 | Minor | `DOC-1-policy` | Enforcement jumps from a blocked request to suspension | The agreed steps are notice, warning, model restricted, suspended. Only a suspension can be reviewed on this page | Name the steps, and let someone ask for a review of a warning or restriction too **Fixed December 30, PR 31** |
-| S13 | Minor | `DOC-1-concept` | One page has two names and two places | Quickstart links to "Task lifecycle". The page is titled "How a task runs" and sits at "Using the API". The information architecture puts Task lifecycle under Run in production | Use one name and one place **Partly fixed December 30, PR 31:** one place now. The menu says Task lifecycle and the page says "How a task runs" |
-| S14 | Minor | `DOC-1-site-menu-open` | The signed-in menu isn't drawn below 1440 | The 390 and 768 menus show Log in and Get an API key. Console appears only in the 1440 no credits screen | Draw the signed-in menu footer |
+| S13 | Minor | `DOC-1-concept` | One page has two names and two places | Quickstart links to "Task lifecycle". The page is titled "How a task runs" and sits at "Using the API". The information architecture puts Task lifecycle under Run in production | Use one name and one place **Partly fixed December 30, PR 31:** one place now. The menu says Task lifecycle and the page says "How a task runs" **Fixed December 30, PR 31 at `2e5a6be`** |
+| S14 | Minor | `DOC-1-site-menu-open` | The signed-in menu isn't drawn below 1440 | The 390 and 768 menus show Log in and Get an API key. Console appears only in the 1440 no credits screen | Draw the signed-in menu footer **Fixed December 30.** The playground draws the shared menu signed in, at 390 and 768 |
 | S15 | Minor | `DOC-3-model-list`, docs home | The count of 89 models doesn't match the source | A stored copy of Runway's models page, read by a summarizing tool, gave 91 IDs, two of them without a listed price | Recount, and say what is counted |
 | S16 | Minor | `DOC-3-model-restricted`, `DOC-3-model-list-restricted` | An admin turns models off, but R1 has one owner and no other admin | Teams arrive in R3. The model page also drops limits, sizes and code, although it says "You can read about it" | Mark both as R3, and keep the full page under the notice |
 | S17 | Major | All DOC-4 Get updates boxes | The sign-up promise doesn't match the email | The page says "One email when something ships. No marketing" and "New posts go to". The email is a monthly digest, classed as promotional | "One email a month about what shipped", and drop "No marketing". **Fixed December 30, PR 27** |
@@ -162,11 +162,14 @@ How closely I looked: every page type and nearly every state at 390 in one theme
 | S21 | Minor | `DOC-4-changelog-default` | "Every change" leaves changes out | The list goes from 17 to 14 December, then to 3 December. Runway's changelog has entries on 16, 15, 11, 8 and 7 December | Add them, or label the list as a sample. **Fixed December 30, PR 27** |
 | S22 | Major | `DOC-5-guide-out-of-date` | The outdated translation is drawn in English | The notice says "The English page is newer" above an English page, so the state can't be judged | Draw it in French, with the translation's own date and a French notice |
 | S23 | Minor | Every R1 header, menu and footer | The language menu appears before its release | DOC-5 is R3 | Delivery decided: the drawings keep the menu, and the R1 build leaves it out. Closes when the docs handoff document says so |
-| S24 | Major | PR 31: Projects and environments, Projects and roles, Usage tiers, Pricing, `402` | The docs and the console disagree on who owns credits, limits and roles | The docs say a project has its own credits, limits and tier, and "Nothing is shared between projects". They tell people to give staging its own small balance. In the console, balance, tier and limits belong to the organization, and a project only gets a cap. The docs let Billing admins invite people and list three roles. The console allows only owners and admins, and has a Viewer. The docs describe Runway today, and the console is our proposal | Pick one for the whole concept. I recommend the console's model, marked Proposed, with one line on how Runway works today |
-| S25 | Minor | PR 31 | Small points | Autobilling doesn't mention a monthly cap or how to turn it off, which legal asks for. In the Markdown copy of Choose a model, a callout reads "Would you rather not choose?." | Add both to Autobilling. Don't add a period after a question mark |
-| S26 | Minor | DOC-8, PR 34 | Sample searches don't add up, and access isn't said | "webhook retry" was searched 30 times in all, but 110 times after the quickstart alone. "batch discount" is 138 in all. The view is for the docs team, and nothing says who can open it on a real site | Keep each page's count below the total. Say in the notes that a real site needs a login here |
+| S24 | Major | PR 31: Projects and environments, Projects and roles, Usage tiers, Pricing, `402` | The docs and the console disagree on who owns credits, limits and roles | The docs say a project has its own credits, limits and tier, and "Nothing is shared between projects". They tell people to give staging its own small balance. In the console, balance, tier and limits belong to the organization, and a project only gets a cap. The docs let Billing admins invite people and list three roles. The console allows only owners and admins, and has a Viewer. The docs describe Runway today, and the console is our proposal | Pick one for the whole concept. I recommend the console's model, marked Proposed, with one line on how Runway works today **Fixed December 30, PR 31 at `2e5a6be`** |
+| S25 | Minor | PR 31 | Small points | Autobilling doesn't mention a monthly cap or how to turn it off, which legal asks for. In the Markdown copy of Choose a model, a callout reads "Would you rather not choose?." | Add both to Autobilling. Don't add a period after a question mark **Fixed December 30, PR 31 at `2e5a6be`** |
+| S26 | Minor | DOC-8, PR 34 | Sample searches don't add up, and access isn't said | "webhook retry" was searched 30 times in all, but 110 times after the quickstart alone. "batch discount" is 138 in all. The view is for the docs team, and nothing says who can open it on a real site | Keep each page's count below the total. Say in the notes that a real site needs a login here **Fixed December 30, PR 34 at `0d9027e`** |
+| S27 | Minor | PR 31, quickstart | `402` isn't marked as proposed | The error pages say it is. The quickstart lists "402 Not enough credits" beside Runway's real `401` | Link it to the note on the Errors page |
 
 Facts that match Runway's docs or the official SDK 4.32.0: `gen4.5` price, length, ratios and input limits, output format surcharges, the Product Ad price, versions and limits, Muse Video 2 references, Gen-4 Aleph's retirement on 30 July, and the exit code. Runway's inputs page also lists `672:1584` for `gen4.5` image to video. The SDK doesn't, so I left the screens' six ratios alone.
+
+**Docs build again, December 30, 2026: DOC-1 now passes.** I built PR 31 at `2e5a6be`. Credits, tier, limits and members belong to the organization on every page, and the roles match the product plan. Links between docs pages work. I compared the Pricing page's rates with Runway's pricing page, through a tool that summarizes a stored copy from December 29, and found no difference.
 
 **Analytics, December 30, 2026: DOC-8 passes.** I built PR 34 at `2237e78` and opened the overview, one page, links, searches, and an unknown page at 390 in dark. There were no page errors, and nothing was sent to another site. The words on the nine release and changelog pages are the same as in PR 27.
 
@@ -350,7 +353,7 @@ Correct: terms appear once, before the first key or purchase, with an unticked b
 | --- | --- | --- |
 | PLY-1 | Pass | P14 fixed |
 | PLY-2, PLY-4 | Pass | |
-| PLY-3, with History | Pass | P16 fixed |
+| PLY-3, with History | Pass | P16 fixed. P22 |
 | PLY-5 | Pass | P15 fixed. P21 |
 | PLY-6 | Pass | P21 |
 | PLY-7 | Pass | P21 |
@@ -388,10 +391,13 @@ Correct: the header shows only the balance the API can spend (R28), the command 
 | P19 | Major | PLY-10 | Only the finished comparison is drawn | The flow starts with choosing models and seeing the total. The flow map also requires models with different inputs, and not enough credits for all. The spec adds mixed progress | Draw choosing, running, different inputs, and not enough credits |
 | P20 | Major | PLY-11 | One shared link can't be managed on any screen | The flow is open, change what is visible, or stop sharing one or all. Only Turn all off is drawn. The menu on a row and changing what a link shows aren't. The flow map also requires a link shared by a former member | Draw the row menu, changing what it shows, turning one off, and the former member's row |
 | P21 | Minor | PLY-5, PLY-6, PLY-7, PLY-9 | Small points | Daily credits reset at 00:00 UTC, which is 7:00 PM in the Eastern Time the console and emails use. The board says 4:00 PM. Reports and appeals use R-48213, A-20931 and C-1186, where emails say Case and five digits. A request for credits names only Maya, but Dana Wells and Mei Tanaka can buy too. "Usually within 2 days" for reviews has no source. "Aquarium, take 2" is listed as Aleph 2.0, then said to use a model the API doesn't have. Importing without permission, and the finished import, aren't drawn | Match the console and emails, drop the promise, and draw or describe the two import states |
+| P22 | Minor | `history-signed-out` | The same screen has two wordings | 390 dark, 768 light and 1440 light say "open the starting points". 390 light, 768 dark and 1440 dark say "try". Running one needs an account | Use "open" everywhere |
 
 The member and admin-request states are in R3, so they don't count against R1. Still to come: the light set, running at 768 and 390, and the state sheets at 768 and 390.
 
 **Playground, December 30, 2026: PLY-1 and PLY-5 now pass, and so do PLY-6, PLY-7 and PLY-9. PLY-8, PLY-10 and PLY-11 fail.** Checked against the spec at `6768b99`. I read the state boards for sign-up, credits, failed runs, runs, keys, import, sharing, gifts, reports and appeals, and the main screens at 390, with some at 1440. I didn't open 768, or compare both themes. History has no flow of its own, so I check it with PLY-3.
+
+**Tablet and both themes, December 30, 2026.** I opened the 768 screens for the playground flows that pass, and compared start, run complete, History and shared in both themes at 390, 768 and 1440. The words, prices and buttons match, apart from P22. The other states are drawn in one theme at each size, so I couldn't compare them.
 
 ### Emails
 
