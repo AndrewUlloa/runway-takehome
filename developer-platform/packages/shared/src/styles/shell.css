@@ -37,6 +37,9 @@ html:has(.shell) {
   align-items: center;
   gap: var(--header-gap);
   height: var(--header);
+  /* The tap area of the last button is wider than its icon. The part past the
+   * edge of the screen would make the page wider. */
+  overflow-x: clip;
   padding-inline: var(--space-24);
   background: var(--color-bg-base);
   white-space: nowrap;
