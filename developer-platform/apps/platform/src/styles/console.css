@@ -496,6 +496,10 @@ main:has(.auth) {
 
 /* Translated tabs and the credits fit side by side. */
 @media (1024px <= width < 1060px) {
+  :root:not([lang="en"]) .shell[data-workspace] .site-header {
+    --header-gap: var(--space-8);
+  }
+
   :root:not([lang="en"]) .shell[data-workspace] .site-nav {
     gap: var(--space-8);
   }
