@@ -14,9 +14,14 @@ interface Rule {
   missing?: Condition[];
 }
 interface Config {
+  /** The docs app's own routes pick the Markdown file. A `path` in a rewrite's
+   * destination can't: Vercel answers 404 when it names a static file. */
+  services: {
+    docs: { routes: { src: string; has: Condition[]; dest: string }[] };
+  };
   headers: (Rule & { headers: { key: string; value: string }[] })[];
   rewrites: (Rule & {
-    destination: { service: "docs" | "platform"; path?: string };
+    destination: { service: "docs" | "platform" };
   })[];
 }
 
@@ -42,12 +47,12 @@ export function route(path: string, accept = "") {
       for (const { key, value } of rule.headers)
         headers[key] = fill(value, found);
   }
-  for (const rule of config.rewrites) {
-    const found = match(rule);
-    if (found) {
-      const { service, path: target } = rule.destination;
-      return { service, path: target ? fill(target, found) : path, headers };
+  const app = config.rewrites.find(match)?.destination.service;
+  if (!app) throw new Error(`No app answers ${path}.`);
+  if (app === "docs")
+    for (const { src, has, dest } of config.services.docs.routes) {
+      const found = has.every(holds) && path.match(new RegExp(src));
+      if (found) return { service: app, path: fill(dest, found), headers };
     }
-  }
-  throw new Error(`No app answers ${path}.`);
+  return { service: app, path, headers };
 }

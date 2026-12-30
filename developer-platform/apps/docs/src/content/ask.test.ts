@@ -28,6 +28,10 @@ describe("Ask AI", () => {
     ["how long does it take", "ready"],
     ["can I make vertical clips", "length"],
     ["when do links expire", "download"],
+    ["which python version do i need", "runtime"],
+    ["does it work with node 18", "runtime"],
+    ["what version of the API do I use", "version"],
+    ["install the python sdk", "install"],
   ])("understands %j", (question, id) => {
     expect(find(question)).toBe(id);
   });
@@ -95,6 +99,8 @@ describe("Ask AI", () => {
     ["ja", "縦の動画は作れますか", "length"],
     ["ja", "ダウンロードの方法", "download"],
     ["ja", "無料で試せますか", "try"],
+    ["ja", "Pythonのバージョンは？", "runtime"],
+    ["ja", "APIのバージョンは？", "version"],
     ["ja", "画像の料金はいくら", null],
     ["ko", "5초 영상은 얼마예요", "price"],
     ["ko", "키를 어디에 저장하나요", "save-key"],
@@ -104,6 +110,7 @@ describe("Ask AI", () => {
     ["ko", "얼마나 걸리나요", "ready"],
     ["ko", "무료로 사용해 볼 수 있나요", "try"],
     ["ko", "세로 영상을 만들 수 있나요", "length"],
+    ["ko", "파이썬 버전은 뭐가 필요해요", "runtime"],
     ["ko", "이미지 비용은 얼마인가요", null],
     ["fr", "quel est le prix d’une vidéo de 5 secondes", "price"],
     ["fr", "où enregistrer ma clé ?", "save-key"],
@@ -114,6 +121,7 @@ describe("Ask AI", () => {
     ["fr", "comment envoyer une requête", "send"],
     ["fr", "est-ce que je peux essayer gratuitement", "try"],
     ["fr", "créer une vidéo verticale", "length"],
+    ["fr", "quelle version de Python faut-il", "runtime"],
     ["fr", "combien coûte une image", null],
     ["pt-br", "qual é o preço de um vídeo", "price"],
     ["pt-br", "onde salvo minha chave?", "save-key"],
@@ -124,6 +132,7 @@ describe("Ask AI", () => {
     ["pt-br", "como baixar o vídeo", "download"],
     ["pt-br", "é grátis?", "try"],
     ["pt-br", "como criar um vídeo vertical", "length"],
+    ["pt-br", "qual versão do node preciso", "runtime"],
     ["pt-br", "quanto custa uma imagem", null],
   ] as const)("understands %s %j", (lang, question, id) => {
     expect(findAnswer(answers(lang), question, lang)?.id ?? null).toBe(id);
