@@ -1,4 +1,5 @@
 import { localized, useText } from "@repo/shared/content/text";
+import { cn } from "@repo/shared/lib/utils";
 import { Button } from "@repo/shared/ui/button";
 import { Tooltip } from "@repo/shared/ui/tooltip";
 import { Sparkles } from "lucide-react";
@@ -6,9 +7,12 @@ import { useEffect } from "react";
 import { matchesShortcut, useShortcutLabel } from "./shortcut";
 import { toggle, useAsk } from "./store";
 
-/** Opens and closes the panel. On phones it shows its icon only. */
+/** Opens and closes the panel. It looks like the header's other
+ * buttons, with a label only where they have one. */
 export const AskButton = localized(function AskButton() {
-  const { t } = useText();
+  const { t, lang } = useText();
+  // Translated headers are longer, so small laptops show the icon only too.
+  const isLong = lang !== "en";
   const { column, sheet } = useAsk();
   const shortcut = useShortcutLabel();
 
@@ -27,14 +31,18 @@ export const AskButton = localized(function AskButton() {
       <Button
         aria-label={t("Ask AI")}
         aria-pressed={column || sheet}
-        className="border-control-border-accessible"
+        className={cn(
+          isLong &&
+            "max-[1199px]:size-8 max-[1199px]:min-h-8 max-[1199px]:px-0",
+        )}
         id="ask-button"
         onClick={toggle}
         size="header"
-        variant="secondary"
       >
         <Sparkles aria-hidden size={16} strokeWidth={1.5} />
-        <span className="max-md:hidden">{t("Ask AI")}</span>
+        <span className={cn("max-lg:hidden", isLong && "max-[1199px]:hidden")}>
+          {t("Ask AI")}
+        </span>
       </Button>
     </Tooltip>
   );

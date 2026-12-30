@@ -103,6 +103,7 @@
 /* The button keeps 8 px from its neighbors. */
 .ask-trigger {
   display: flex;
+  align-items: center;
   margin-inline-start: calc(var(--space-8) - var(--header-gap));
 }
 
@@ -113,14 +114,6 @@
 
   .ask-trigger {
     margin-inline-start: auto;
-  }
-}
-
-/* Translated headers are longer, so tablets and small laptops show the
-   icon only, like phones. */
-@media (768px <= width < 1200px) {
-  :root:not([lang="en"]) .ask-trigger span {
-    display: none;
   }
 }
 
