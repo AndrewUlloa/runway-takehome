@@ -241,6 +241,14 @@ The new Home, Usage and Requests pages were compared with ACC-Home-03, USE-1-01 
 
 Importing past the file list, reporting a page and claiming a gift were not checked.
 
+**Commit 88280a1 (PR 47).** The differences above are fixed, viewed in dark and light at 390, 768 and 1440. The check in point 8 was already green, which was a mistake in this review. Two things are on purpose: "Add a model" keeps its plus icon, and the gift's fixed footer scrolls with the page in windows under 480 px high.
+
+The new Compare states pass: ready, adding Aleph 2.0, choosing a video, running, finished, keeping a result and too few credits. A failed result, the project cap message and an offline run were not seen. Three small points are open:
+
+1. At 390, if Input is scrolled when a run starts, Results opens scrolled too, with the count off screen.
+2. At 390, the footer has only the cancel button. It is drawn with "1 of 3 finished" beside it.
+3. The gift's sender is still Sam Rivera. It is Nina Rivera in the drawings and the link images.
+
 Ask AI passes at commit d46006c (PR 23). It was first checked at 390 to 1920 in both themes. Two findings are fixed: long code lines now fade at the edge, and links in answers match the page. The no answer, error, stopped, long conversation and wide panel states pass too.
 
 ### Blog post, 30 December 2026
@@ -460,6 +468,10 @@ Asked, not blocking: the top bar says "0 credits" while the panel says "95 trial
 3. Shared links show Sam Ortiz as someone who left Northlight. In the console, Sam is a current Viewer.
 4. On the state boards, text in the newer cards starts 21 px from the edge, and 20 px in the older ones.
 
+**Round 4, 30 December 2026.** These four points are fixed. The new shared comparison, Gifts and account menu pictures pass. One small point is open: `preview-share-comparison` has its title across both pictures, where the finished link image keeps it inside the left one.
+
+The ten new link images in `playground/og/`, for a gift and a shared comparison in five languages, pass. The translations were not reviewed.
+
 ### Card and Open Graph samples, 29 December 2026
 
 Checked against `cards/imagery.md`. These results cover the samples only. Andrew has since approved the direction, and the full set will be checked separately when it lands, against the 64 px margin on all sides that the art thread is moving to.
@@ -621,5 +633,6 @@ Dark pictures were viewed at 390, 768 and 1440. The light column says how much o
 | Members, new states | Pass | 390 | None. Members 16 uses the ACC-6-03 dialog |
 | BIL-1 page, BIL-2, BIL-3, BIL-5, LIM, USE-2 | Pass, one small point | 390, 768 and 1440 for the round 9 changes. 390, and an earlier set at 1440, for the rest | Round 9 stacks the buttons in LIM-3-08. BIL-2-02, 03, 04, 06, 12 and the new 14 show the full autobilling terms above the buttons at every size. At 320, BIL-2-change and BIL-2-change-and-pay stack their buttons, where the other 320 sheets put them side by side |
 | KEY-2, KEY-3, KEY-5, KEY-6, KEY-7, R2 key pages | Pass | 390. KEY-6 and the changed KEY-3 and KEY-7 screens at 768 too | None. The 320 pictures were viewed too |
+| ACC-4, ACC-7, R3-ACC-4, R3-ACC-7, R3-BIL-2-02 | Pass, four small points | 390, and two pictures at 1440 | The light account menu shows Dark as selected. The code boxes differ from sign-up. ACC-4 says "Tick", where the demo says "Check". ACC-4-14 has no request number |
 | Request details: USE-3-11 to 17, POL-1-01 and R3-USE-3-01 | Pass | 390, and some at 768 | None. Labels and values share a line, measured at 390. Sentences say "canceled", and the status label keeps "Cancelled" to match the API |
 
