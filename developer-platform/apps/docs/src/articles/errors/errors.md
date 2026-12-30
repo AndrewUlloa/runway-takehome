@@ -15,6 +15,7 @@ related:
 | --- | --- | --- |
 | `400` | Something in the request is wrong. The `error` field says what. | No |
 | `401` | The key is missing, mistyped or disabled. | No |
+| `402` | Your organization has no credits left. [Add credits](/console/billing). Proposed. | No |
 | `404` | There is nothing at that address, or it was deleted. | No |
 | `405` | The address doesn't accept this method, such as `GET`. | No |
 | `429` | You sent too many requests, or reached your daily limit. | Yes |
@@ -32,4 +33,4 @@ The [SDKs](/api-details/sdks) do this for you.
 
 ## When credits run out
 
-Runway's docs don't say which status you get when the balance is empty. Handle it as an error you shouldn't retry, and turn on [autobilling](/usage/autobilling) to avoid it.
+We propose `402` for an empty balance, because Runway's docs don't name a status for it yet. Don't retry it. [Add credits](/console/billing), or turn on [autobilling](/usage/autobilling) so it doesn't happen again.
