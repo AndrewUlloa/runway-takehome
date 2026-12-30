@@ -8040,7 +8040,12 @@
       "fr": "{name} fonctionne toujours, et rien d’autre n’a changé.",
       "pt-br": "{name} ainda funciona, e nada mais mudou."
     },
-    "See details": {}
+    "See details": {
+      "ja": "詳細を見る",
+      "ko": "자세히 보기",
+      "fr": "Voir les détails",
+      "pt-br": "Ver detalhes"
+    }
   },
   "playground": {
     "A sample address, filled in for you. You can't type your own in this demo.": {
