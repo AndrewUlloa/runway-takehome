@@ -1,7 +1,7 @@
 "use client";
 
 import { ROUTES } from "@repo/shared/content/links";
-import { localized, useText } from "@repo/shared/content/text";
+import { localized, useText, type Words } from "@repo/shared/content/text";
 import {
   addDays,
   capUse,
@@ -21,6 +21,7 @@ import { useOnline } from "../../playground/hooks";
 import { Loading } from "../Message";
 import { Notice } from "../Notice";
 import { Offline } from "../Offline";
+import { usePeople } from "../team/People";
 import { type Console, useClock, useConsole } from "../use-console";
 import { CapSection } from "./CapSection";
 import { EnvironmentsSection } from "./EnvironmentsSection";
@@ -30,17 +31,26 @@ import { Failure, useSave } from "./use-save";
 const PACE_DAYS = 7;
 const NEAR = 0.8;
 
-export const ProjectSettings = localized(function ProjectSettings() {
+export const ProjectSettings = localized(function ProjectSettings({
+  teamWords,
+}: {
+  teamWords?: Words;
+}) {
   const { t } = useText();
   const view = useConsole();
   return view ? (
-    <SettingsPage key={view.project.id} {...view} />
+    <SettingsPage key={view.project.id} {...view} teamWords={teamWords} />
   ) : (
     <Loading label={t("Loading settings")} />
   );
 });
 
-function SettingsPage({ state, project, keys }: Console) {
+function SettingsPage({
+  state,
+  project,
+  keys,
+  teamWords,
+}: Console & { teamWords?: Words }) {
   const { t, to, count, ago, monthDay } = useText();
   const clock = useClock(10_000);
   const online = useOnline();
@@ -51,6 +61,7 @@ function SettingsPage({ state, project, keys }: Console) {
   const notice = useRef<HTMLElement>(null);
   const { busy, failed, failure, save, clear } = useSave();
   const { id, name } = project;
+  const people = usePeople(state, clock, teamWords);
 
   const { caps, archivedAt } = settingsOf(state, id);
   const archived = archivedAt !== null;
@@ -255,7 +266,9 @@ function SettingsPage({ state, project, keys }: Console) {
 
   return (
     <>
-      {archived ? (
+      {people.notice ? (
+        people.notice
+      ) : archived ? (
         <Notice
           action={
             <Button
@@ -356,6 +369,7 @@ function SettingsPage({ state, project, keys }: Console) {
           project={project}
           projects={projectsOf(state)}
         />
+        {people.section}
         {!archived && (
           <section aria-labelledby="archive-title" className="setting">
             <div>

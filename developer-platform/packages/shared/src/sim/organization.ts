@@ -1,8 +1,8 @@
 // The example organization: its people, how they log in, what keys are allowed
 // to do, and who changed what. It is there once the sample is loaded.
 
-import { DAY_MS } from "./keys";
-import { projectsOf } from "./projects";
+import { type ApiKey, DAY_MS } from "./keys";
+import { FIRST_PROJECT, projectsOf } from "./projects";
 import type { DemoState } from "./store";
 
 export const ORGANIZATION = "Northlight";
@@ -22,16 +22,76 @@ export interface Person {
   name: string;
   email: string;
   role: Role;
+  /** Null for every project, also ones that are made later. */
+  projects: string[] | null;
+  /** Days since they last used the console. */
+  seen: number;
 }
 
+const FOUNDER: Person = {
+  name: ME,
+  email: `maya@${DOMAIN}`,
+  role: "owner",
+  projects: null,
+  seen: 0,
+};
+
 const PEOPLE: readonly Person[] = [
-  { name: ME, email: `maya@${DOMAIN}`, role: "owner" },
-  { name: "Dana Wells", email: `dana@${DOMAIN}`, role: "admin" },
-  { name: "Jonas Weber", email: `jonas@${DOMAIN}`, role: "developer" },
-  { name: "Mei Tanaka", email: `mei@${DOMAIN}`, role: "billing" },
-  { name: "Alex Kim", email: "alex@studiokim.example", role: "developer" },
-  { name: "Sam Ortiz", email: "sam@ortiz.example", role: "viewer" },
+  FOUNDER,
+  {
+    name: "Dana Wells",
+    email: `dana@${DOMAIN}`,
+    role: "admin",
+    projects: null,
+    seen: 0,
+  },
+  {
+    name: "Jonas Weber",
+    email: `jonas@${DOMAIN}`,
+    role: "developer",
+    projects: null,
+    seen: 0,
+  },
+  {
+    name: "Mei Tanaka",
+    email: `mei@${DOMAIN}`,
+    role: "billing",
+    projects: null,
+    seen: 0,
+  },
+  {
+    name: "Alex Kim",
+    email: "alex@studiokim.example",
+    role: "developer",
+    projects: [FIRST_PROJECT],
+    seen: 1,
+  },
+  {
+    name: "Sam Ortiz",
+    email: "sam@ortiz.example",
+    role: "viewer",
+    projects: [FIRST_PROJECT],
+    seen: 11,
+  },
 ];
+
+export interface Invitation {
+  id: string;
+  email: string;
+  /** Known once they sign up. */
+  name: string;
+  role: Role;
+  projects: string[] | null;
+  /** Who sent it. */
+  by: string;
+  sentAt: number;
+  /** It was sent again, so an older link stopped working. */
+  again?: boolean;
+  /** Withdrawn and joined ones stay, so their links can say what happened. */
+  state: "open" | "withdrawn" | "joined";
+}
+
+export const INVITATION_DAYS = 7;
 
 export const PROVIDERS = {
   okta: "Okta",
@@ -50,7 +110,11 @@ export interface KeyRules {
 /** What someone changed. The page puts it into words. */
 export type Change =
   | { what: "sso-connected" | "sso-required" | "sso-optional"; name: string }
-  | { what: "removed"; name: string }
+  | {
+      what: "removed" | "left" | "joined" | "projects-changed" | "withdrew";
+      name: string;
+    }
+  | { what: "keys-given"; name: string; keys: number }
   | { what: "join-as"; role: Role }
   | { what: "codes-replaced" }
   | { what: "rule-scheduled" | "rule-moved"; startsAt: number }
@@ -73,6 +137,16 @@ export type AuditEvent = Change & {
 };
 
 export interface Organization {
+  name: string;
+  /** Whose account the console is open in, by email. */
+  viewer: string;
+  /** People who joined through an invitation. */
+  joined: Person[];
+  /** Roles and projects that changed, by email. */
+  access: Record<string, Pick<Person, "role" | "projects">>;
+  invitations: Invitation[];
+  /** Who a key belongs to now, by key. The rest belong to who made them. */
+  keepers: Record<string, string>;
   /** Emails of people who were removed. */
   removed: string[];
   sso: {
@@ -97,6 +171,12 @@ export interface Organization {
 }
 
 const DEFAULTS: Organization = {
+  name: ORGANIZATION,
+  viewer: FOUNDER.email,
+  joined: [],
+  access: {},
+  invitations: [],
+  keepers: {},
   removed: [],
   sso: null,
   joinAs: { role: "viewer", projects: null },
@@ -107,7 +187,7 @@ const DEFAULTS: Organization = {
 };
 
 export const organizationOf = ({ organization }: DemoState): Organization =>
-  organization ?? DEFAULTS;
+  organization ? { ...DEFAULTS, ...organization } : DEFAULTS;
 
 /** Saves a change, and adds it to the audit log. */
 export function changeOrganization(
@@ -123,7 +203,9 @@ export function changeOrganization(
       ...current,
       ...change,
       events: [
-        ...changes.map((one) => ({ ...one, at: now, who: ME })).reverse(),
+        ...changes
+          .map((one) => ({ ...one, at: now, who: viewerOf(state).name }))
+          .reverse(),
         ...current.events,
       ],
     },
@@ -131,8 +213,142 @@ export function changeOrganization(
 }
 
 export function peopleOf(state: DemoState): Person[] {
-  const { removed } = organizationOf(state);
-  return PEOPLE.filter(({ email }) => !removed.includes(email));
+  const { removed, joined, access } = organizationOf(state);
+  const back = new Set(joined.map(({ email }) => email));
+  return [
+    ...(state.sample ? PEOPLE : [FOUNDER]).filter(
+      ({ email }) => !back.has(email),
+    ),
+    ...joined,
+  ]
+    .filter(({ email }) => !removed.includes(email))
+    .map((person) => ({ ...person, ...access[person.email] }));
+}
+
+/** One person on their own never sees the word organization. */
+export const isTeam = (state: DemoState) => peopleOf(state).length > 1;
+
+/** The person who uses the console now. The account menu can switch, so a
+ * visitor sees what each role sees. */
+export function viewerOf(state: DemoState): Person {
+  const { viewer } = organizationOf(state);
+  const people = peopleOf(state);
+  return people.find(({ email }) => email === viewer) ?? people[0] ?? FOUNDER;
+}
+
+const ALLOWED = {
+  people: ["owner", "admin"],
+  credits: ["owner", "admin", "billing"],
+  keys: ["owner", "admin", "developer"],
+  /** Transfer or close the organization. */
+  organization: ["owner"],
+} as const satisfies Record<string, readonly Role[]>;
+export type Ability = keyof typeof ALLOWED;
+
+export const may = ({ role }: Pick<Person, "role">, ability: Ability) =>
+  (ALLOWED[ability] as readonly Role[]).includes(role);
+
+/** Everyone who can do something, the owner first. */
+export const whoMay = (state: DemoState, ability: Ability) =>
+  peopleOf(state)
+    .filter((person) => may(person, ability))
+    .sort((a, b) => Number(b.role === "owner") - Number(a.role === "owner"));
+
+export const firstName = (name: string) => name.split(" ")[0];
+
+/** An invitation that is part of the example, sent the day it was loaded. */
+const NOOR: Omit<Invitation, "sentAt"> = {
+  id: "noor",
+  email: `noor@${DOMAIN}`,
+  name: "Noor Haddad",
+  role: "viewer",
+  projects: [FIRST_PROJECT],
+  by: ME,
+  state: "open",
+};
+
+export function invitationsOf(state: DemoState): Invitation[] {
+  const { invitations } = organizationOf(state);
+  return state.sample && !invitations.some(({ id }) => id === NOOR.id)
+    ? [{ ...NOOR, sentAt: state.sample.at }, ...invitations]
+    : invitations;
+}
+
+export const endOf = ({ sentAt }: Invitation) =>
+  sentAt + INVITATION_DAYS * DAY_MS;
+
+/** Adds one, or saves a change to one. */
+export const saveInvitation = (
+  state: DemoState,
+  next: Invitation,
+): Pick<Organization, "invitations"> => {
+  const all = invitationsOf(state);
+  return {
+    invitations: all.some(({ id }) => id === next.id)
+      ? all.map((one) => (one.id === next.id ? next : one))
+      : [...all, next],
+  };
+};
+
+/** Nobody can type an address in this demo, so each invitation takes the next
+ * of these. */
+const GUESTS = [
+  "Jonas Weber",
+  "Noor Haddad",
+  "Leo Marin",
+  "Ines Duarte",
+  "Theo Brandt",
+  "Ada Lund",
+];
+export function nextGuest(state: DemoState): Pick<Person, "name" | "email"> {
+  const known = new Set([
+    ...peopleOf(state).map(({ email }) => email),
+    ...organizationOf(state).removed,
+    ...invitationsOf(state).map(({ email }) => email),
+  ]);
+  const address = (name: string) =>
+    `${firstName(name).toLowerCase()}@${DOMAIN}`;
+  const name = GUESTS.find((one) => !known.has(address(one)));
+  if (name) return { name, email: address(name) };
+  let number = 1;
+  while (known.has(`guest${number}@${DOMAIN}`)) number += 1;
+  return { name: `Guest ${number}`, email: `guest${number}@${DOMAIN}` };
+}
+
+/** They join, and the console opens in their account. */
+export function join(state: DemoState, invitation: Invitation): DemoState {
+  const { joined, removed } = organizationOf(state);
+  const { name, email, role, projects } = invitation;
+  const change = {
+    ...saveInvitation(state, { ...invitation, state: "joined" }),
+    joined: [
+      ...joined.filter((one) => one.email !== email),
+      { name, email, role, projects, seen: 0 },
+    ],
+    removed: removed.filter((one) => one !== email),
+    viewer: email,
+  };
+  // Their own name goes in the log, so they have to be here first.
+  return changeOrganization(changeOrganization(state, change), {}, [
+    { what: "joined", name },
+  ]);
+}
+
+/** Takes someone out. Their keys keep working. */
+export function remove(state: DemoState, person: Person): DemoState {
+  const { removed, joined, access } = organizationOf(state);
+  const mine = viewerOf(state).email === person.email;
+  return changeOrganization(
+    state,
+    {
+      removed: [...removed, person.email],
+      joined: joined.filter(({ email }) => email !== person.email),
+      access: Object.fromEntries(
+        Object.entries(access).filter(([email]) => email !== person.email),
+      ),
+    },
+    [{ what: mine ? "left" : "removed", name: person.name }],
+  );
 }
 
 /** Their address is outside the company, so its login provider can't know them. */
@@ -200,8 +416,34 @@ const JONAS_KEYS = [
   "sample-prototype",
   "sample-render-worker",
 ];
-export const creatorOf = (keyId: string) =>
-  JONAS_KEYS.includes(keyId) ? "Jonas Weber" : ME;
+export const creatorOf = ({ id, by }: Pick<ApiKey, "id" | "by">) =>
+  by ?? (JONAS_KEYS.includes(id) ? "Jonas Weber" : ME);
+
+/** Who manages a key. It changes when someone leaves. */
+export const keeperOf = (state: DemoState, key: Pick<ApiKey, "id" | "by">) =>
+  organizationOf(state).keepers[key.id] ?? creatorOf(key);
+
+/** Keys that still work, in every project. */
+export const workingKeysOf = (
+  state: DemoState,
+  name: string,
+  now = Date.now(),
+) =>
+  state.keys.filter(
+    (key) =>
+      key.disabledAt === null &&
+      (key.expiresAt === null || key.expiresAt > now) &&
+      keeperOf(state, key) === name,
+  );
+
+/** People who are gone while keys of theirs still work. */
+export function leavers(state: DemoState): string[] {
+  const here = new Set(peopleOf(state).map(({ name }) => name));
+  const all = new Set(state.keys.map((key) => keeperOf(state, key)));
+  return [...all].filter(
+    (name) => !here.has(name) && workingKeysOf(state, name).length > 0,
+  );
+}
 
 /** Everything that changed, newest first. Keys and caps come from the account,
  * so the log agrees with the other pages. */
@@ -209,8 +451,7 @@ export function auditLog(state: DemoState, now = Date.now()): AuditEvent[] {
   const { events, started } = organizationOf(state);
   const past = (days: number, hours: number, minutes: number) =>
     new Date(now - days * DAY_MS).setHours(hours, minutes, 0, 0);
-  const all: AuditEvent[] = [
-    ...events,
+  const sample: AuditEvent[] = [
     {
       what: "invoice",
       name: "INV-1876",
@@ -233,27 +474,22 @@ export function auditLog(state: DemoState, now = Date.now()): AuditEvent[] {
       who: ME,
     },
   ];
-  for (const {
-    id,
-    name,
-    last4,
-    createdAt,
-    expiresAt,
-    disabledAt,
-  } of state.keys) {
-    const key = { name, last4 };
+  const all = [...events, ...(state.sample ? sample : [])];
+  for (const key of state.keys) {
+    const { id, name, last4, createdAt, expiresAt, disabledAt } = key;
+    const named = { name, last4 };
     all.push({
       what: "key-created",
-      ...key,
+      ...named,
       at: createdAt,
-      who: creatorOf(id),
+      who: creatorOf(key),
     });
     if (disabledAt !== null) {
       // The rule has a line of its own.
       if (!started?.keys.includes(id))
-        all.push({ what: "key-disabled", ...key, at: disabledAt, who: ME });
+        all.push({ what: "key-disabled", ...named, at: disabledAt, who: ME });
     } else if (expiresAt !== null && expiresAt <= now)
-      all.push({ what: "key-expired", ...key, at: expiresAt, who: null });
+      all.push({ what: "key-expired", ...named, at: expiresAt, who: null });
   }
   for (const { id, name } of projectsOf(state))
     for (const { at, credits } of state.settings[id]?.caps ?? [])
@@ -285,7 +521,7 @@ export const KINDS = [
 export type Kind = (typeof KINDS)[number];
 
 export function kindOf({ what }: Change): Kind {
-  if (what.startsWith("key-") || what.startsWith("rule-")) return "keys";
+  if (/^(keys?|rule)-/.test(what)) return "keys";
   return what === "invoice" || what === "cap" ? "money" : "people";
 }
 

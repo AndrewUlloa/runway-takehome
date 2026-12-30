@@ -4,7 +4,6 @@ import {
   breaking,
   changeOrganization,
   type KeyRules,
-  ORGANIZATION,
   organizationOf,
   startDates,
 } from "@repo/shared/sim/organization";
@@ -164,7 +163,7 @@ export function KeyRulesDialog({
   const steps: Record<RulesStep, () => DialogStep> = {
     rules: () => ({
       title: t("Key rules"),
-      description: `${t("For every project in {organization}.", { organization: ORGANIZATION })} ${t("We'll show you which keys are affected before anything changes.")}`,
+      description: `${t("For every project in {organization}.", { organization: organizationOf(state).name })} ${t("We'll show you which keys are affected before anything changes.")}`,
       actions: (
         <>
           {cancel(t("Cancel"))}

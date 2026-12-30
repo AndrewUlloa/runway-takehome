@@ -142,7 +142,12 @@ describe("Markdown", () => {
   });
 
   it("answers with the page when it has no Markdown", () => {
-    for (const path of ["/playground/shared", "/share/k7p2m", "/fr/gift/k3f9a"])
+    for (const path of [
+      "/playground/shared",
+      "/share/k7p2m",
+      "/fr/gift/k3f9a",
+      "/organization/join",
+    ])
       expect(route(path, "text/markdown")).toMatchObject({
         service: "platform",
         path,
@@ -427,6 +432,23 @@ describe("translated pages", () => {
         "console",
         "contract",
       ],
+      ...Object.fromEntries(
+        [
+          "InviteDialog.tsx",
+          "Join.tsx",
+          "Leavers.tsx",
+          "Left.tsx",
+          "MemberDialog.tsx",
+          "Members.tsx",
+          "Overview.tsx",
+          "People.tsx",
+          "roles.ts",
+          "use-inviting.tsx",
+        ].map((file) => [
+          `apps/platform/src/components/console/team/${file}`,
+          ["shared", "console", "team"] as Group[],
+        ]),
+      ),
       "packages/shared/src/sim/settings.ts": ["shared", "console"],
       "apps/platform/src/components/console/routers/RouterPages.tsx": [
         "shared",

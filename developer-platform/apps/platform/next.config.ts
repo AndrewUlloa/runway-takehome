@@ -18,6 +18,9 @@ const PAGES = [
   "console/settings",
   "console/security",
   "console/contract",
+  "console/members",
+  "console/overview",
+  "organization/:page",
   "console/help",
 ];
 

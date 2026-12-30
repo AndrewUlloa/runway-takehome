@@ -1650,3 +1650,218 @@ button.project > svg {
     white-space: normal;
   }
 }
+
+/* Members */
+
+.avatar[data-size="lg"] {
+  width: 32px;
+  height: 32px;
+  margin: 0;
+  border: 1px solid var(--color-border-default);
+  background: var(--color-bg-inset);
+}
+
+.members {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+}
+
+.members :is(th, td) {
+  padding: var(--space-12) var(--space-16) var(--space-12) 0;
+  border-block-end: 1px solid var(--color-border-default);
+  font-weight: var(--font-weight-normal);
+  text-align: start;
+}
+
+.members thead :is(th, td) {
+  height: 40px;
+  padding-block: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+}
+
+.members tbody th {
+  overflow-wrap: anywhere;
+}
+
+.members tbody th > span {
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.members tbody th > .avatar {
+  display: inline-grid;
+  margin-inline-end: var(--space-12);
+}
+
+.members tbody th > span + span {
+  max-width: calc(100% - 44px);
+}
+
+.members small {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+}
+
+.members small.text-text-primary {
+  color: var(--color-text-primary);
+}
+
+.members [data-cell="role"] {
+  width: 128px;
+}
+
+.members [data-cell="projects"] {
+  width: 176px;
+}
+
+.members [data-cell="seen"] {
+  width: 136px;
+}
+
+.members [data-cell="more"] {
+  width: 32px;
+  padding-inline-end: 0;
+}
+
+.invitation {
+  gap: var(--space-16);
+}
+
+.row-actions {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.console-rows > li > .row-actions {
+  flex: none;
+}
+
+.pick-list {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-block-start: 1px solid var(--color-border-default);
+}
+
+.pick-list > label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding-block: var(--space-12);
+  border-block-end: 1px solid var(--color-border-default);
+  cursor: pointer;
+}
+
+.pick-list > label > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.pick-list > p {
+  margin-block-start: var(--space-8);
+}
+
+.keys-of {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8) var(--space-16);
+}
+
+.auth[data-invitation] {
+  width: min(100% - 2 * var(--space-gutter), 400px);
+}
+
+/* Who a key belongs to has its own column only where there is room. */
+@media (width >= 1360px) {
+  .keys small[data-keeper] {
+    display: none;
+  }
+}
+
+@media (width < 1360px) {
+  .keys :is(th, td)[data-keeper] {
+    display: none;
+  }
+}
+
+/* Under the name it makes a third line. */
+@media (768px <= width < 1360px) {
+  .keys tbody th:has(small[data-keeper]) {
+    padding-block: var(--space-12);
+  }
+}
+
+@media (width < 1024px) {
+  .members [data-cell="seen"] {
+    display: none;
+  }
+
+  .members [data-cell="more"] {
+    width: 40px;
+  }
+}
+
+@media (width < 768px) {
+  .members,
+  .members tbody {
+    display: block;
+  }
+
+  .members tbody {
+    border-block-start: 1px solid var(--color-border-default);
+  }
+
+  .members thead,
+  .members :is([data-cell="role"], [data-cell="projects"]) {
+    display: none;
+  }
+
+  .members tr {
+    display: flex;
+    align-items: center;
+    gap: var(--space-12);
+    border-block-end: 1px solid var(--color-border-default);
+  }
+
+  .members tbody :is(th, td) {
+    padding-inline-end: 0;
+    border: 0;
+  }
+
+  .members tbody th {
+    display: flex;
+    flex: 1;
+    gap: var(--space-12);
+    min-width: 0;
+  }
+
+  .members tbody th > .avatar {
+    margin: 0;
+  }
+
+  .members tbody th > span + span {
+    max-width: none;
+    min-width: 0;
+  }
+
+  .setting .console-rows > .invitation {
+    flex-wrap: wrap;
+    gap: var(--space-12);
+  }
+
+  .console-rows > .invitation > div {
+    flex: 1 0 100%;
+  }
+
+  .invitation > .row-actions > [data-slot="button"] {
+    flex: 1;
+  }
+}
