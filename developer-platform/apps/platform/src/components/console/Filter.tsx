@@ -28,6 +28,8 @@ interface Props<Value extends string> {
   onChange: (value: Value) => void;
   disabled?: boolean;
   id?: string;
+  /** Where it sits. */
+  variant?: "filter" | "header";
 }
 
 export function Filter<Value extends string>({
@@ -37,6 +39,7 @@ export function Filter<Value extends string>({
   onChange,
   disabled,
   id,
+  variant = "filter",
 }: Props<Value>) {
   const shown = options.find((option) => option.value === value)?.label ?? "";
   return (
@@ -48,7 +51,11 @@ export function Filter<Value extends string>({
       }}
       value={value}
     >
-      <SelectTrigger aria-label={`${label}, ${shown}`} id={id} variant="filter">
+      <SelectTrigger
+        aria-label={`${label}, ${shown}`}
+        id={id}
+        variant={variant}
+      >
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -101,7 +108,7 @@ export function KeyFilter({
             <span className="truncate">{shown}</span>
             <ChevronDown
               aria-hidden
-              className="flex-none text-text-secondary"
+              className="flex-none"
               size={16}
               strokeWidth={1.5}
             />
@@ -114,7 +121,10 @@ export function KeyFilter({
 }
 
 /** In the header from tablets up, and with the page's own filters on phones. */
-export function EnvironmentFilter({ disabled }: { disabled?: boolean }) {
+export function EnvironmentFilter({
+  disabled,
+  variant,
+}: Pick<Props<string>, "disabled" | "variant">) {
   const { t } = useText();
   const environment = useEnvironment();
   const state = useDemo();
@@ -131,6 +141,7 @@ export function EnvironmentFilter({ disabled }: { disabled?: boolean }) {
           .map(({ id, name }) => ({ value: id, label: name })),
       ]}
       value={environment ?? ALL}
+      variant={variant}
     />
   );
 }

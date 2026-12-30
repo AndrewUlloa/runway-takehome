@@ -353,7 +353,7 @@
       },
       {
         "status": 200,
-        "title": "Cancelled",
+        "title": "Canceled",
         "body": {
           "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
           "createdAt": "2026-12-01T09:30:00.000Z",
@@ -1221,7 +1221,7 @@
       },
       {
         "status": 200,
-        "title": "Cancelled",
+        "title": "Canceled",
         "body": {
           "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
           "createdAt": "2026-12-01T09:30:00.000Z",

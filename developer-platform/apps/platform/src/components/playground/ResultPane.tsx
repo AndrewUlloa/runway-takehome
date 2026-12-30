@@ -173,7 +173,7 @@ export function ResultPane(props: Props) {
     if (task.status === "CANCELLED") {
       return (
         <Ended
-          text={t("Cancelled, {credits} used", {
+          text={t("Canceled, {credits} used", {
             credits: credits(task.credits),
           })}
         />
@@ -232,7 +232,7 @@ export function ResultPane(props: Props) {
     }
     if (task.status === "CANCELLED") {
       return (
-        <Message actions={again} title={t("Run cancelled")} titleRef={titleRef}>
+        <Message actions={again} title={t("Run canceled")} titleRef={titleRef}>
           {t(
             "Your prompt and settings are still here. The charge for this run is 0 credits.",
           )}

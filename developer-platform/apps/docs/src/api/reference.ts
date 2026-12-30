@@ -97,10 +97,10 @@ const ERRORS: Record<string, Record<string, string>> = {
   "update-avatar": {
     409: "The avatar is still processing, so its picture can't change yet.",
   },
-  "get-task": { 404: "The task doesn't exist, or was cancelled or deleted." },
+  "get-task": { 404: "The task doesn't exist, or was canceled or deleted." },
   "delete-task": { 404: "The task is already gone. You can ignore this." },
   "get-workflow-invocation": {
-    404: "The run doesn't exist, or was cancelled or deleted.",
+    404: "The run doesn't exist, or was canceled or deleted.",
   },
   "get-workflow": { 404: "The workflow doesn't exist or was deleted." },
   "run-workflow": {

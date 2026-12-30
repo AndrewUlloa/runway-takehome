@@ -413,8 +413,8 @@ function explain(
       };
     case "cancelled":
       return {
-        title: t("This request was cancelled"),
-        body: `${t("It was cancelled after {time}.", { time: duration(tookMs) })} ${
+        title: t("This request was canceled"),
+        body: `${t("It was canceled after {time}.", { time: duration(tookMs) })} ${
           request.charged > 0
             ? t("The model had already started, so it used {credits}.", {
                 credits: amount,

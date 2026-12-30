@@ -15,7 +15,7 @@ export const HeaderEnvironment = localized(function HeaderEnvironment() {
   if (!FILTERED.includes(page) || request) return null;
   return (
     <div className="header-environment">
-      <EnvironmentFilter />
+      <EnvironmentFilter variant="header" />
     </div>
   );
 });

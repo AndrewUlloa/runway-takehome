@@ -230,7 +230,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
               credits: credits(task.credits),
             })
           : t("Something went wrong on our side. You weren't charged."),
-      CANCELLED: t("Run cancelled."),
+      CANCELLED: t("Run canceled."),
     }[task.status];
   };
 

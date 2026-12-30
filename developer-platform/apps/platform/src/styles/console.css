@@ -172,6 +172,17 @@ main:has(.auth) {
   }
 }
 
+/* Only the current page is bright. */
+.shell[data-console] .sidebar a.nav-item:not([aria-current]) {
+  color: var(--color-text-secondary);
+}
+
+@media (hover: hover) {
+  .shell[data-console] .sidebar a.nav-item:not([aria-current]):hover {
+    color: var(--color-text-primary);
+  }
+}
+
 .nav-foot {
   margin-block-start: auto;
 }
