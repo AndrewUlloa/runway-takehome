@@ -1,12 +1,12 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 03:28 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 03:30 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
 ## How to read this
 
-- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `75496fd`, live by 03:20 UTC. Every planned page is in it. Still to publish: the page feedback form (PR 80), the translated model pages and release posts (PR 84 and 85, merged), and the role fixes for D18. The demo thread checked 730 pages of `75496fd` locally at four widths, and 135 more signed in. "Test the live demo site" is testing it now. Its last full pass, on `1274d3b`, opened 731 addresses with no dead links, and all 741 pages fit at five widths. Not tested: Safari, Firefox, phones, tablets, screen readers and translation quality. The full list is in `review/live-site.md` in the project files.
+- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `75496fd`, live by 03:20 UTC. Every planned page is in it. Still to publish: the page feedback form (PR 80), the translated model pages and release posts (PR 84 and 85, merged), and the role fixes for D18. The demo thread checked 730 pages of `75496fd` locally at four widths, and 135 more signed in. "Test the live demo site" opened every address and link there with no dead links, and all 788 pages fit at five widths. Two small findings are open: Overview and Home disagree on how long credits last (D19), and searching the docs for "rotate key" finds nothing. Not tested: Safari, Firefox, phones, tablets, screen readers and translation quality. The full list is in `review/live-site.md` in the project files.
 - **Visual**, **Flow** and **Access.** are the three design reviews. A design is final when all three pass the same version. "Open" means a review is unfinished or waiting on a small fix. "Fail" means a finding has to be fixed first.
 - **Not drawn** means no screen has been submitted for review.
 

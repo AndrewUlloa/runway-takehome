@@ -32,11 +32,11 @@ On December 30, 2026 Andrew asked for every page to go up and for all the work t
 
 | Done means | State on December 30, 2026 |
 | --- | --- |
-| Every page and flow in the plan is live at the demo link, with no dead links | Every planned page is live at `75496fd`. The page feedback form (PR 80) is the one piece still to publish. The last full link check, on `1274d3b`, found no dead links, and `75496fd` is being checked |
+| Every page and flow in the plan is live at the demo link, with no dead links | Every planned page is live at `75496fd`. The page feedback form (PR 80) is the one piece still to publish. The live test found no dead links |
 | Every page matches Paper and passes the visual, flow and accessibility reviews | All 64 flows pass all three design reviews. In the build, one major finding is open: roles don't hold on several console pages, the playground's Run and Gifts (D18). The console pages and playground threads are fixing it. Accessibility still has the newest console pages to check |
 | Every Runway snippet is correct in every language tab | 1,254 samples match Runway's documentation or pass against a stand-in. None has run against the real API, which needs a key. Fixes to the Quickstart's Go sample and install steps are being published |
 | All five languages work on phone, tablet and desktop | The first-call path, 79 docs pages, docs search, the playground and the console are live in all five. The model pages and release posts are translated and go out in the next publish. The API reference is left |
-| The live site itself has been tested, not only local copies | `1274d3b` passes on all 731 addresses, and all 741 pages fit at five widths. `75496fd` is being tested. Safari, iPhone, Android, screen readers and the other languages' forms aren't tested |
+| The live site itself has been tested, not only local copies | `75496fd` passes on every address, and all 788 pages fit at five widths. Two small findings are open. Safari, iPhone, Android, screen readers and the other languages' forms aren't tested |
 | Paper and the blog post match what shipped | The blog post stays a living draft until the end. Two Paper files stopped responding, so the work moved to copies that open. The Enterprise and the projects, policy and webhooks screens are finished in their own files, and the docs drawings are finished in a working copy and pass their second review |
 | Every request in the checklist is checked off | See the counts at the top of the checklist |
 
