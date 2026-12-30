@@ -108,7 +108,7 @@ Removing a member ends their access right away, but does not disable their keys.
 | Spend cap | Optional, in credits per calendar month. Shows the dollar value beside it |
 | Number of keys | **Proposed.** A project has a maximum. Runway's [setup page](https://docs.dev.runwayml.com/guides/setup/) doesn't give one |
 | Created by | Member and date. Hidden on Individual |
-| Last used | Relative time, with the exact time and model in the detail view |
+| Last used | Relative time, with the exact time and model in the detail view. It covers the past 30 days, as Runway's column does. Older use says "Not in the past 30 days", and a key that nothing has used says "Never" |
 
 ### Status
 
