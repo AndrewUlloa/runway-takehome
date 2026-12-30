@@ -1,6 +1,6 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 00:41 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 00:47 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
@@ -24,8 +24,8 @@ Rules for going live:
 | 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Home, usage, Requests, projects and low balance are built in English (`510bda8`) and wait for translations. Log in, support and key detail are left. Keyboard, screen reader and zoom checks need the built pages |
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | 20 pages are live. The API reference's 75 pages (PR 30) are next. 22 more guides (PR 31) now have the correction to who owns credits and limits, and are ready to publish |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
-| 4. Playground, other pages | Build the working playground | The new reviews of the corrected drawings | Six pages are built (PR 29). Compare them with the corrected drawings, build Past runs, then publish |
-| 5. Console, later pages | Build remaining console pages | Design. Flow review has started: 14 of the 19 flows it has read pass. Visual and accessibility reviews haven't started, so this is the longest wait in the plan | Three threads now draw them: Design API key console (keys, usage, limits, billing), Design members, policy and connections, and Design Enterprise and organization pages |
+| 4. Playground, other pages | Build the working playground | Visual and accessibility reviews of the corrected drawings. In flow, gifts, compare and shared links fail (P18 to P20) | Six pages are built (PR 29). Compare them with the corrected drawings, build Past runs, then publish |
+| 5. Console, later pages | Build remaining console pages | Design. Flow review has started: 15 of the 19 flows it has read pass. Visual and accessibility reviews haven't started, so this is the longest wait in the plan | Three threads now draw them: Design API key console (keys, usage, limits, billing), Design members, policy and connections, and Design Enterprise and organization pages |
 | 6. Enterprise | Build remaining console pages | Mostly not submitted. Four of the five flows pass flow review. The setup checklist fails until pilots get warning emails (T61). Design Enterprise and organization pages has started | Last |
 
 ## Live now
@@ -36,7 +36,7 @@ Rules for going live:
 | Sign up | `/sign-up` | ACC-1 | Pass | Pass | Pass | Passes on phone and desktop, fails on tablet |
 | API keys | `/console/keys` | KEY-1, KEY-4 | Pass | Pass | Pass | Fails at all sizes |
 | Add credits | `/console/billing` | BIL-1 | Pass | Pass | Pass | Passes |
-| Playground | `/playground` | PLY-1 to PLY-5 | Fail | Fail (PLY-1, PLY-5) | Open, PLY-4 fails | Passes on desktop, fails on phone and tablet |
+| Playground | `/playground` | PLY-1 to PLY-5 | Fail | Pass, on the corrected drawings | Open, PLY-4 fails | Passes on desktop, fails on phone and tablet |
 | Component reference | `/components` | None | Not applicable | Not applicable | Not applicable | Not reviewed |
 
 The built pages were checked in a local build at `5b1e388`. Two findings block them: moving back with Shift+Tab hides the focused control behind a fixed bar (BLD-A), and a screen reader likely doesn't read the "Copy your key now" step (BLD-B). The Next.js and demo threads have both, with fixes. No real screen reader, Safari, Firefox or phone has been used yet.
@@ -99,7 +99,7 @@ All the pages, from product's page map:
 | Models | One page for each model |
 | API reference | `/api` and one page for each of 74 endpoints, built in PR 30 (`7923033`), not live yet |
 
-Docs analytics (DOC-8) is an internal page. It is drawn but not reviewed. It is built in PR 34 (`8b9aac6`), not live yet: `/docs-analytics`, `/docs-analytics/links` and `/docs-analytics/searches`. It is left out of the menu, `llms.txt` and the page list on purpose.
+Docs analytics (DOC-8) is an internal page. It passes flow, with one minor finding (S26, sample counts that don't add up). Visual and accessibility haven't reviewed it. It is built in PR 34 (`8b9aac6`), not live yet: `/docs-analytics`, `/docs-analytics/links` and `/docs-analytics/searches`. It is left out of the menu, `llms.txt` and the page list on purpose.
 
 All five languages: only the Quickstart is translated. Every other docs page still needs Japanese, Korean, French and Brazilian Portuguese. Make docs ready for AI search translates the new pages.
 
@@ -119,12 +119,12 @@ All five languages: only the Quickstart is translated. Every other docs page sti
 | Page | Address | Flow | Visual | Flow review | Access. | Live |
 | --- | --- | --- | --- | --- | --- | --- |
 | Model workspace | `/playground/{model}` | PLY-3 | Fail | Pass | Open | No |
-| Compare models | `/playground/compare` | PLY-10 | Fail | Not reviewed | Not reviewed | No |
-| Past runs | `/playground/history` | PLY-3 | Not reviewed | Not reviewed | Not reviewed | No |
-| Import from Runway | Opens over the playground | PLY-6 | Fail | Not reviewed | Not reviewed | No |
-| Shared by me | `/playground/shared` | PLY-11 | Fail | Not reviewed | Not reviewed | No |
-| Public creation, with report | `/share/{id}` | PLY-7, PLY-9 | Fail | Not reviewed | Not reviewed | No |
-| Gift | `/gift/{code}` | PLY-8 | Fail | Not reviewed | Not reviewed | No |
+| Compare models | `/playground/compare` | PLY-10 | Fail | Fail (P19: only the finished comparison is drawn) | Not reviewed | No |
+| Past runs | `/playground/history` | PLY-3 | Not reviewed | Pass | Not reviewed | No |
+| Import from Runway | Opens over the playground | PLY-6 | Fail | Pass | Not reviewed | No |
+| Shared by me | `/playground/shared` | PLY-11 | Fail | Fail (P20: one shared link can't be managed) | Not reviewed | No |
+| Public creation, with report | `/share/{id}` | PLY-7, PLY-9 | Fail | Pass | Not reviewed | No |
+| Gift | `/gift/{code}` | PLY-8 | Fail | Fail (P18: refund after gifting and other states missing) | Not reviewed | No |
 
 All of these but Past runs are built in all five languages in PR 29, a draft. The corrected drawings landed at 00:43 UTC (`6768b99`). The build has to match them, and their designs have to pass. A Vercel preview has to check the Markdown response at `/share/k7p2m` before they are published. Past runs is drawn, and is built next.
 
@@ -134,7 +134,7 @@ The visual failures are five findings for the playground as a whole, not one for
 
 ## 5. Console, later pages
 
-The flow review has read 24 of these flows as designs, mostly at 390 in dark: 18 pass and 6 fail. None has had a visual or accessibility review yet. "Drawn" means the console thread has the screen as a component but hasn't laid it out.
+The flow review has read 24 of these flows as designs, mostly at 390 in dark: 19 pass and 5 fail. None has had a visual or accessibility review yet. "Drawn" means the console thread has the screen as a component but hasn't laid it out.
 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
@@ -148,7 +148,7 @@ The flow review has read 24 of these flows as designs, mostly at 390 in dark: 18
 | Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | POL-2 and POL-3 pass flow. ACC-4 not submitted |
 | Retired models | INT-2 | R2 | Passes flow |
 | Account and notifications | ACC-7 | R2 | Not drawn |
-| Members and invitations | ACC-3, ACC-5, ACC-6 | R3 | ACC-3 and ACC-5 pass flow. ACC-6 fails: someone working alone can't close their account (T74) |
+| Members and invitations | ACC-3, ACC-5, ACC-6 | R3 | Passes flow |
 | Member requests | ACC-8 | R3 | Passes flow |
 | Overview | USE-4 | R3 | Not drawn |
 | Large and scheduled exports | USE-5 | R3 | Not drawn |
