@@ -81,7 +81,7 @@ export const SharePage = localized(function SharePage({ id }: { id: string }) {
 function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
   const { t, to, credits } = useText();
   const { id, title, alt, request, clipSeconds, showPrompt, showInput } = share;
-  const { pick, showPick } = share;
+  const { pick, showPick, by = SAMPLE_PERSON } = share;
   const own = (words: string) => (isSample(id) ? t(words) : words);
   const results = shownResults(share);
   const pair = results?.length === 2;
@@ -238,7 +238,7 @@ function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
               {own(title)}
             </h1>
             <p className="text-text-secondary">
-              {t("Shared by {name}", { name: SAMPLE_PERSON })}
+              {t("Shared by {name}", { name: by })}
             </p>
           </div>
           {results && asked}
@@ -300,7 +300,7 @@ function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
             >
               {results ? t("Compare these models") : t("Try these settings")}
             </Button>
-            <div className="grid grid-cols-2 gap-2 md:max-lg:contents">
+            <div className="flex flex-wrap gap-2 *:flex-1 md:max-lg:contents">
               <CopyButton
                 label={t("Copy link")}
                 text={

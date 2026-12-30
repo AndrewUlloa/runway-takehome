@@ -17,6 +17,7 @@ export const ROUTES = {
   compare: "/playground/compare",
   history: "/playground/history",
   shared: "/playground/shared",
+  decision: "/playground/shared/decision",
   import: "/playground/import",
   gifts: "/playground/gifts",
   idCheck: "/playground/id-check",

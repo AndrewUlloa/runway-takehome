@@ -5847,6 +5847,48 @@
       "ko": "문서 검색",
       "fr": "Rechercher dans la documentation",
       "pt-br": "Buscar na documentação"
+    },
+    "View case": {
+      "ja": "お問い合わせを見る",
+      "ko": "문의 보기",
+      "fr": "Voir le dossier",
+      "pt-br": "Ver caso"
+    },
+    "Appeal": {
+      "ja": "異議申し立て",
+      "ko": "이의 제기",
+      "fr": "Faire un recours",
+      "pt-br": "Recorrer"
+    },
+    "Your answer": {
+      "ja": "回答",
+      "ko": "답변",
+      "fr": "Votre réponse",
+      "pt-br": "Sua resposta"
+    },
+    "Send appeal": {
+      "ja": "異議申し立てを送信",
+      "ko": "이의 제기 보내기",
+      "fr": "Envoyer le recours",
+      "pt-br": "Enviar recurso"
+    },
+    "Appeal this decision": {
+      "ja": "この決定に異議を申し立てる",
+      "ko": "이 결정에 이의 제기",
+      "fr": "Contester cette décision",
+      "pt-br": "Recorrer desta decisão"
+    },
+    "Examples": {
+      "ja": "例",
+      "ko": "예시",
+      "fr": "Exemples",
+      "pt-br": "Exemplos"
+    },
+    "Choose an example": {
+      "ja": "例を選ぶ",
+      "ko": "예시 선택",
+      "fr": "Choisir un exemple",
+      "pt-br": "Escolher um exemplo"
     }
   },
   "nav": {
@@ -5927,6 +5969,18 @@
       "ko": "모든 실행",
       "fr": "Toutes les générations",
       "pt-br": "Todas as execuções"
+    },
+    "Playground": {
+      "ja": "プレイグラウンド",
+      "ko": "플레이그라운드",
+      "fr": "Playground",
+      "pt-br": "Playground"
+    },
+    "Shared": {
+      "ja": "共有",
+      "ko": "공유됨",
+      "fr": "Partagés",
+      "pt-br": "Compartilhados"
     }
   },
   "sign-up": {
@@ -6987,12 +7041,6 @@
       "ko": "이 카드 사용",
       "fr": "Utiliser cette carte",
       "pt-br": "Usar este cartão"
-    },
-    "View case": {
-      "ja": "お問い合わせを見る",
-      "ko": "문의 보기",
-      "fr": "Voir le dossier",
-      "pt-br": "Ver caso"
     },
     "Visa ending in {last4}": {
       "ja": "末尾{last4}のVisa",
@@ -9360,18 +9408,6 @@
       "fr": "{used} sur {cap}",
       "pt-br": "{used} de {cap}"
     },
-    "Examples": {
-      "ja": "例",
-      "ko": "예시",
-      "fr": "Exemples",
-      "pt-br": "Exemplos"
-    },
-    "Choose an example": {
-      "ja": "例を選ぶ",
-      "ko": "예시 선택",
-      "fr": "Choisir un exemple",
-      "pt-br": "Escolher um exemplo"
-    },
     "Use this demo as": {
       "ja": "このデモを使う人",
       "ko": "이 데모를 사용할 사람",
@@ -10007,12 +10043,6 @@
       "ko": "공개 링크 {count}개",
       "fr": "{count} liens publics",
       "pt-br": "{count} links públicos"
-    },
-    "Open Requests": {
-      "ja": "リクエストを開く",
-      "ko": "요청 열기",
-      "fr": "Ouvrir Requêtes",
-      "pt-br": "Abrir Requisições"
     }
   },
   "home": {
@@ -13326,12 +13356,6 @@
       "fr": "Lien activé.",
       "pt-br": "Link ativado."
     },
-    "All links turned off.": {
-      "ja": "すべてのリンクをオフにしました。",
-      "ko": "모든 링크를 껐습니다.",
-      "fr": "Tous les liens sont désactivés.",
-      "pt-br": "Todos os links foram desativados."
-    },
     "Turn all off": {
       "ja": "すべてオフにする",
       "ko": "모두 끄기",
@@ -14441,6 +14465,126 @@
       "ko": "지금 나가도 요청이 접수될 수 있습니다.",
       "fr": "Si vous quittez maintenant, votre demande peut quand même nous parvenir.",
       "pt-br": "Se você sair agora, ainda podemos receber seu pedido."
+    },
+    "Links from people who left {organization} stay on.": {
+      "ja": "{organization}を退出した人のリンクは、オンのままです。",
+      "ko": "{organization}에서 나간 사람의 링크는 켜진 상태로 유지됩니다.",
+      "fr": "Les liens des personnes qui ont quitté {organization} restent activés.",
+      "pt-br": "Os links de quem saiu de {organization} continuam ativados."
+    },
+    "Your links": {
+      "ja": "自分のリンク",
+      "ko": "내 링크",
+      "fr": "Vos liens",
+      "pt-br": "Seus links"
+    },
+    "Counter-notice sent": {
+      "ja": "反対通知を送信済み",
+      "ko": "반론 통지 보냄",
+      "fr": "Contre-notification envoyée",
+      "pt-br": "Contranotificação enviada"
+    },
+    "See the copyright claim": {
+      "ja": "著作権の申し立てを見る",
+      "ko": "저작권 침해 신고 보기",
+      "fr": "Voir la réclamation de droits d’auteur",
+      "pt-br": "Ver a reivindicação de direitos autorais"
+    },
+    "Appeal received": {
+      "ja": "異議申し立てを受領済み",
+      "ko": "이의 제기 접수됨",
+      "fr": "Recours reçu",
+      "pt-br": "Recurso recebido"
+    },
+    "See why, or appeal": {
+      "ja": "理由を見る、または異議を申し立てる",
+      "ko": "이유 보기 또는 이의 제기",
+      "fr": "Voir pourquoi, ou faire un recours",
+      "pt-br": "Ver o motivo ou recorrer"
+    },
+    "From people who left {organization}": {
+      "ja": "{organization}を退出した人のリンク",
+      "ko": "{organization}에서 나간 사람의 링크",
+      "fr": "Des personnes qui ont quitté {organization}",
+      "pt-br": "De quem saiu de {organization}"
+    },
+    "Taken down": {
+      "ja": "公開停止",
+      "ko": "게시 중단됨",
+      "fr": "Retirée",
+      "pt-br": "Retirada"
+    },
+    "{name}, {date}": {
+      "ja": "{name}さん、{date}",
+      "ko": "{name} 님, {date}",
+      "fr": "{name}, {date}",
+      "pt-br": "{name}, {date}"
+    },
+    "Shared by {name}.": {
+      "ja": "{name}さんが共有。",
+      "ko": "{name} 님이 공유함.",
+      "fr": "Partagé par {name}.",
+      "pt-br": "Compartilhado por {name}."
+    },
+    "Why it stays off": {
+      "ja": "オンにできない理由",
+      "ko": "꺼져 있는 이유",
+      "fr": "Pourquoi il reste désactivé",
+      "pt-br": "Por que continua desativado"
+    },
+    "Link turned off.": {
+      "ja": "リンクをオフにしました。",
+      "ko": "링크를 껐습니다.",
+      "fr": "Lien désactivé.",
+      "pt-br": "Link desativado."
+    },
+    "Turn off {person}'s link?": {
+      "ja": "{person}さんのリンクをオフにしますか？",
+      "ko": "{person} 님의 링크를 끌까요?",
+      "fr": "Désactiver le lien de {person} ?",
+      "pt-br": "Desativar o link de {person}?"
+    },
+    "{name} left {organization}, so owners and admins manage this link. You can turn it back on later, but you can't change what it shows.": {
+      "ja": "{name}さんは{organization}を退出したため、このリンクはオーナーと管理者が管理します。後でもう一度オンにできますが、表示内容は変えられません。",
+      "ko": "{name} 님이 {organization}에서 나갔으므로 소유자와 관리자가 이 링크를 관리합니다. 나중에 다시 켤 수 있지만 표시되는 내용은 바꿀 수 없습니다.",
+      "fr": "{name} a quitté {organization} : les propriétaires et les administrateurs gèrent donc ce lien. Vous pourrez le réactiver plus tard, mais pas changer ce qu’il affiche.",
+      "pt-br": "{name} saiu de {organization}, então proprietários e administradores gerenciam este link. Você pode reativá-lo depois, mas não pode mudar o que ele mostra."
+    },
+    "Turn {person}'s link back on?": {
+      "ja": "{person}さんのリンクをもう一度オンにしますか？",
+      "ko": "{person} 님의 링크를 다시 켤까요?",
+      "fr": "Réactiver le lien de {person} ?",
+      "pt-br": "Reativar o link de {person}?"
+    },
+    "It was on when {name} left {organization}. Anyone with the link can see the page again, at the same address.": {
+      "ja": "このリンクは、{name}さんが{organization}を退出した時点でオンでした。リンクを知っている人は誰でも、同じアドレスでもう一度ページを見られるようになります。",
+      "ko": "{name} 님이 {organization}에서 나갈 때 켜져 있던 링크입니다. 링크가 있는 사람은 누구나 같은 주소에서 페이지를 다시 볼 수 있습니다.",
+      "fr": "Il était activé quand {name} a quitté {organization}. Toute personne disposant du lien pourra revoir la page, à la même adresse.",
+      "pt-br": "Ele estava ativado quando {name} saiu de {organization}. Qualquer pessoa com o link poderá ver a página de novo, no mesmo endereço."
+    },
+    "{parts}, {name}'s name": {
+      "ja": "{parts}、{name}さんの名前",
+      "ko": "{parts}, {name} 님의 이름",
+      "fr": "{parts}, nom de {name}",
+      "pt-br": "{parts}, nome de {name}"
+    },
+    "{name} turned this link off": {
+      "ja": "{name}さんがこのリンクをオフにしました",
+      "ko": "{name} 님이 이 링크를 껐습니다",
+      "fr": "{name} a désactivé ce lien",
+      "pt-br": "{name} desativou este link"
+    },
+    "{name} did that before leaving {organization}, so it stays off. You can only turn on a link that was on when the person left.": {
+      "ja": "{name}さんが{organization}を退出する前にオフにしたため、オフのままです。オンにできるのは、本人が退出した時点でオンだったリンクだけです。",
+      "ko": "{name} 님이 {organization}에서 나가기 전에 껐으므로 꺼진 상태로 유지됩니다. 그 사람이 나갈 때 켜져 있던 링크만 켤 수 있습니다.",
+      "fr": "{name} l’a fait avant de quitter {organization} : il reste donc désactivé. Vous pouvez seulement réactiver un lien qui était activé au départ de la personne.",
+      "pt-br": "{name} fez isso antes de sair de {organization}, então ele continua desativado. Você só pode reativar um link que estava ativado quando a pessoa saiu."
+    },
+    "Your links are turned off.": {
+      "ja": "自分のリンクをオフにしました。",
+      "ko": "내 링크를 껐습니다.",
+      "fr": "Vos liens sont désactivés.",
+      "pt-br": "Seus links foram desativados."
     }
   },
   "import": {
@@ -20006,12 +20150,6 @@
       "fr": "Il y a peut-être plus récent que cette page.",
       "pt-br": "Pode haver algo mais novo que esta página."
     },
-    "Appeal this decision": {
-      "ja": "この決定に異議を申し立てる",
-      "ko": "이 결정에 이의 제기",
-      "fr": "Contester cette décision",
-      "pt-br": "Recorrer desta decisão"
-    },
     "Rule": {
       "ja": "ルール",
       "ko": "규칙",
@@ -20491,12 +20629,6 @@
       "ko": "잘못된 결정이라고 생각하면 이의를 제기할 수 있습니다.",
       "fr": "Si vous pensez qu’il s’agit d’une erreur, vous pouvez faire un recours.",
       "pt-br": "Se você acha que é um engano, pode recorrer."
-    },
-    "Appeal": {
-      "ja": "異議申し立て",
-      "ko": "이의 제기",
-      "fr": "Faire un recours",
-      "pt-br": "Recorrer"
     },
     "Key behind the blocks": {
       "ja": "ブロックの原因となったキー",
@@ -21043,12 +21175,6 @@
       "ko": "업로드를 껐으며 이제 API에 전달되기 전에 하나씩 확인합니다.",
       "fr": "Nous avons désactivé les imports et vérifions maintenant chaque logo avant qu’il n’atteigne l’API.",
       "pt-br": "Desativamos os uploads e agora verificamos cada um antes que chegue à API."
-    },
-    "Send appeal": {
-      "ja": "異議申し立てを送信",
-      "ko": "이의 제기 보내기",
-      "fr": "Envoyer le recours",
-      "pt-br": "Enviar recurso"
     },
     "We'll email {email} when there's a decision.": {
       "ja": "決定したら{email}にメールでお知らせします。",
@@ -23014,12 +23140,6 @@
       "fr": "Nous vous préviendrons aussi",
       "pt-br": "Também avisaremos você"
     },
-    "{people} got your request. It ends on {date}.": {
-      "ja": "{people}に依頼が届きました。期限は{date}です。",
-      "ko": "{people} 님이 요청을 받았습니다. {date}에 만료됩니다.",
-      "fr": "Votre demande est arrivée à {people}. Elle expire le {date}.",
-      "pt-br": "Seu pedido chegou a {people}. Ele expira em {date}."
-    },
     "No email is sent in this demo, so answer it as one of them.": {
       "ja": "このデモではメールは送信されないので、受け取った人として回答してみてください。",
       "ko": "이 데모에서는 이메일을 보내지 않으니 받은 사람 중 한 명으로 답변해 보세요.",
@@ -24345,6 +24465,18 @@
       "ko": "그 이전 {count}일보다 {amount} 늘었습니다.",
       "fr": "{amount} de plus que les {count} jours précédents.",
       "pt-br": "{amount} a mais que nos {count} dias anteriores."
+    },
+    "Your invitation": {
+      "ja": "招待",
+      "ko": "초대",
+      "fr": "Votre invitation",
+      "pt-br": "Seu convite"
+    },
+    "You left": {
+      "ja": "退出しました",
+      "ko": "나왔습니다",
+      "fr": "Vous avez quitté l’organisation",
+      "pt-br": "Você saiu"
     }
   },
   "webhooks": {
@@ -27191,6 +27323,78 @@
       "ko": "지난 1시간",
       "fr": "Dernière heure",
       "pt-br": "Última hora"
+    },
+    "10 minutes ago": {
+      "ja": "10分前",
+      "ko": "10분 전",
+      "fr": "Il y a 10 minutes",
+      "pt-br": "Há 10 minutos"
+    },
+    "5 minutes ago": {
+      "ja": "5分前",
+      "ko": "5분 전",
+      "fr": "Il y a 5 minutes",
+      "pt-br": "Há 5 minutos"
+    },
+    "A live chart needs at least 5 requests.": {
+      "ja": "ライブのグラフには5件以上のリクエストが必要です。",
+      "ko": "실시간 차트에는 요청이 5개 이상 필요합니다.",
+      "fr": "Un graphique en direct demande au moins 5 requêtes.",
+      "pt-br": "Um gráfico ao vivo precisa de pelo menos 5 requisições."
+    },
+    "Longest": {
+      "ja": "最長",
+      "ko": "최장",
+      "fr": "Maximum",
+      "pt-br": "Máximo"
+    },
+    "Longest wait": {
+      "ja": "最長の待ち時間",
+      "ko": "가장 긴 대기 시간",
+      "fr": "Attente la plus longue",
+      "pt-br": "Maior espera"
+    },
+    "No request left the queue in this time.": {
+      "ja": "この期間に待機列を出たリクエストはありません。",
+      "ko": "이 기간에 대기열을 떠난 요청이 없습니다.",
+      "fr": "Aucune requête n’a quitté la file pendant cette période.",
+      "pt-br": "Nenhuma requisição saiu da fila neste período."
+    },
+    "Queue wait, last 10 minutes": {
+      "ja": "待機列での待ち時間、過去10分間",
+      "ko": "대기열 대기 시간, 지난 10분",
+      "fr": "Attente dans la file, 10 dernières minutes",
+      "pt-br": "Espera na fila, últimos 10 minutos"
+    },
+    "The newest request waited {time}.": {
+      "ja": "最新のリクエストの待ち時間は{time}でした。",
+      "ko": "가장 최근 요청은 {time} 기다렸습니다.",
+      "fr": "La requête la plus récente a attendu {time}.",
+      "pt-br": "A requisição mais recente esperou {time}."
+    },
+    "Typical": {
+      "ja": "標準",
+      "ko": "보통",
+      "fr": "Habituel",
+      "pt-br": "Típico"
+    },
+    "Typical wait": {
+      "ja": "標準的な待ち時間",
+      "ko": "일반적인 대기 시간",
+      "fr": "Attente habituelle",
+      "pt-br": "Espera típica"
+    },
+    "{count} request is waiting now.": {
+      "ja": "現在{count}件のリクエストが待機しています。",
+      "ko": "지금 요청 {count}개가 기다리고 있습니다.",
+      "fr": "{count} requête est en attente.",
+      "pt-br": "{count} requisição está em espera agora."
+    },
+    "{count} requests are waiting now.": {
+      "ja": "現在{count}件のリクエストが待機しています。",
+      "ko": "지금 요청 {count}개가 기다리고 있습니다.",
+      "fr": "{count} requêtes sont en attente.",
+      "pt-br": "{count} requisições estão em espera agora."
     }
   },
   "models": {
@@ -28476,12 +28680,6 @@
       "fr": "Depuis le {date}",
       "pt-br": "Desde {date}"
     },
-    "Now": {
-      "ja": "現在",
-      "ko": "지금",
-      "fr": "Maintenant",
-      "pt-br": "Agora"
-    },
     "From {date}": {
       "ja": "{date}から",
       "ko": "{date}부터",
@@ -28883,12 +29081,6 @@
       "ko": "바뀌는 내용",
       "fr": "Ce qui change",
       "pt-br": "O que muda"
-    },
-    "Your answer": {
-      "ja": "回答",
-      "ko": "답변",
-      "fr": "Votre réponse",
-      "pt-br": "Sua resposta"
     },
     "Agreed": {
       "ja": "同意済み",
@@ -29299,12 +29491,6 @@
       "ko": "이메일 변경",
       "fr": "Modifier l’e-mail",
       "pt-br": "Mudar e-mail"
-    },
-    "Send again": {
-      "ja": "もう一度送る",
-      "ko": "다시 보내기",
-      "fr": "Renvoyer",
-      "pt-br": "Enviar de novo"
     },
     "Send a test": {
       "ja": "テストを送信",
@@ -29836,12 +30022,6 @@
       "fr": "En préparation",
       "pt-br": "Preparando"
     },
-    "Ready": {
-      "ja": "準備完了",
-      "ko": "준비됨",
-      "fr": "Prêt",
-      "pt-br": "Pronto"
-    },
     "Didn't finish": {
       "ja": "未完了",
       "ko": "미완료",
@@ -30076,12 +30256,6 @@
       "fr": "Configurer les exports mensuels",
       "pt-br": "Configurar exportações mensais"
     },
-    "Set up": {
-      "ja": "設定",
-      "ko": "설정하기",
-      "fr": "Configurer",
-      "pt-br": "Configurar"
-    },
     "{count} row": {
       "ja": "{count}行",
       "ko": "{count}행",
@@ -30225,12 +30399,6 @@
       "ko": "{count}행.",
       "fr": "{count} lignes.",
       "pt-br": "{count} linhas."
-    },
-    "Turning off…": {
-      "ja": "オフにしています…",
-      "ko": "끄는 중…",
-      "fr": "Désactivation…",
-      "pt-br": "Desativando…"
     },
     "Monthly exports weren't turned off": {
       "ja": "毎月のエクスポートをオフにできませんでした",
@@ -30775,6 +30943,434 @@
       "ko": "플랫폼",
       "fr": "Plateforme",
       "pt-br": "Plataforma"
+    }
+  },
+  "decision": {
+    "Example: If you're in the EU, you may be able to use an independent dispute body or go to court.": {
+      "ja": "例：EU域内の方は、独立した紛争解決機関を利用したり、裁判所に訴えたりできる場合があります。",
+      "ko": "예시: EU에 있다면 독립적인 분쟁 해결 기관을 이용하거나 법원에 갈 수 있습니다.",
+      "fr": "Exemple : si vous êtes dans l’UE, vous pouvez peut-être saisir un organisme de règlement des litiges indépendant ou un tribunal.",
+      "pt-br": "Exemplo: se você está na UE, talvez possa recorrer a um órgão independente de resolução de disputas ou à Justiça."
+    },
+    "Claimed by": {
+      "ja": "申し立てた人",
+      "ko": "신고한 사람",
+      "fr": "Réclamation de",
+      "pt-br": "Reivindicado por"
+    },
+    "Work": {
+      "ja": "著作物",
+      "ko": "저작물",
+      "fr": "Œuvre",
+      "pt-br": "Obra"
+    },
+    "We received your appeal": {
+      "ja": "異議申し立てを受け取りました",
+      "ko": "이의 제기를 받았습니다",
+      "fr": "Nous avons reçu votre recours",
+      "pt-br": "Recebemos seu recurso"
+    },
+    "The page stays down while someone who wasn't part of the first decision reviews it. We'll email you the result.": {
+      "ja": "最初の決定に関わっていない担当者が再審査します。その間、ページは公開停止のままです。結果はメールでお知らせします。",
+      "ko": "처음 결정에 참여하지 않은 사람이 재검토하는 동안 페이지는 내려간 상태로 유지됩니다. 결과는 이메일로 알려드립니다.",
+      "fr": "La page reste hors ligne pendant qu’une personne étrangère à la première décision la réexamine. Nous vous enverrons le résultat par e-mail.",
+      "pt-br": "A página continua fora do ar enquanto alguém que não participou da primeira decisão a analisa. Enviaremos o resultado por e-mail."
+    },
+    "We removed your shared page": {
+      "ja": "共有ページを削除しました",
+      "ko": "공유 페이지를 삭제했습니다",
+      "fr": "Nous avons retiré votre page partagée",
+      "pt-br": "Removemos sua página compartilhada"
+    },
+    "Your page is back": {
+      "ja": "ページが復元されました",
+      "ko": "페이지가 복원되었습니다",
+      "fr": "Votre page est rétablie",
+      "pt-br": "Sua página voltou"
+    },
+    "We looked again and the page follows the policy. The link works, with the same address.": {
+      "ja": "再審査の結果、ページはポリシーに沿っていました。リンクは同じアドレスで使えます。",
+      "ko": "다시 살펴본 결과 페이지가 정책을 지키고 있습니다. 링크는 같은 주소로 작동합니다.",
+      "fr": "Après réexamen, la page respecte la politique. Le lien fonctionne, à la même adresse.",
+      "pt-br": "Analisamos de novo e a página segue a política. O link funciona, no mesmo endereço."
+    },
+    "Your page stays removed": {
+      "ja": "ページは削除されたままです",
+      "ko": "페이지는 삭제된 상태로 유지됩니다",
+      "fr": "Votre page reste retirée",
+      "pt-br": "Sua página continua removida"
+    },
+    "We looked again and still think it breaks the Usage Policy on real people without consent.": {
+      "ja": "再審査の結果、同意のない実在の人物に関する利用ポリシーに違反しているという判断は変わりませんでした。",
+      "ko": "다시 살펴보았지만 여전히 동의 없는 실제 인물에 관한 사용 정책을 위반한다고 판단했습니다.",
+      "fr": "Après réexamen, nous pensons toujours qu’elle enfreint la Politique d’utilisation sur les personnes réelles sans leur accord.",
+      "pt-br": "Analisamos de novo e ainda achamos que ela viola a Política de Uso sobre pessoas reais sem consentimento."
+    },
+    "We sent your counter-notice": {
+      "ja": "反対通知を送りました",
+      "ko": "반론 통지를 보냈습니다",
+      "fr": "Nous avons envoyé votre contre-notification",
+      "pt-br": "Enviamos sua contranotificação"
+    },
+    "Under US law, we restore the page 10 to 14 business days after we get your counter-notice, unless the person who made the claim tells us they've gone to court.": {
+      "ja": "米国法に基づき、申し立てた人から裁判所に訴えたという連絡がない限り、反対通知の受領から10～14営業日後にページを復元します。",
+      "ko": "미국 법에 따라, 신고한 사람이 법원에 소송을 냈다고 알리지 않는 한 반론 통지를 받은 후 영업일 기준 10~14일 뒤에 페이지를 복원합니다.",
+      "fr": "Selon le droit américain, nous rétablissons la page 10 à 14 jours ouvrés après réception de votre contre-notification, sauf si l’auteur de la réclamation nous informe qu’il a saisi un tribunal.",
+      "pt-br": "Pela lei dos EUA, restauramos a página de 10 a 14 dias úteis depois de receber sua contranotificação, a menos que quem fez a reivindicação nos informe que entrou na Justiça."
+    },
+    "Someone claimed copyright": {
+      "ja": "著作権の申し立てがありました",
+      "ko": "저작권 침해 신고가 있습니다",
+      "fr": "Une personne revendique des droits d’auteur",
+      "pt-br": "Alguém reivindicou direitos autorais"
+    },
+    "We took “{title}” down because of a legal claim. If you think it's a mistake, you can send a counter-notice.": {
+      "ja": "法的な申し立てにより、「{title}」の公開を停止しました。誤りだと思われる場合は、反対通知を送れます。",
+      "ko": "법적 신고가 있어 “{title}”을(를) 내렸습니다. 잘못되었다고 생각하면 반론 통지를 보낼 수 있습니다.",
+      "fr": "Nous avons retiré « {title} » à la suite d’une réclamation légale. Si vous pensez qu’il s’agit d’une erreur, vous pouvez envoyer une contre-notification.",
+      "pt-br": "Retiramos “{title}” do ar por causa de uma reivindicação legal. Se você acha que é um engano, pode enviar uma contranotificação."
+    },
+    "View claim": {
+      "ja": "申し立てを見る",
+      "ko": "신고 보기",
+      "fr": "Voir la réclamation",
+      "pt-br": "Ver reivindicação"
+    },
+    "Send counter-notice": {
+      "ja": "反対通知を送信",
+      "ko": "반론 통지 보내기",
+      "fr": "Envoyer la contre-notification",
+      "pt-br": "Enviar contranotificação"
+    },
+    "Update on your counter-notice": {
+      "ja": "反対通知に関するお知らせ",
+      "ko": "반론 통지에 대한 소식",
+      "fr": "Du nouveau sur votre contre-notification",
+      "pt-br": "Atualização sobre sua contranotificação"
+    },
+    "The page is back at the same address. The person who made the claim didn't tell us they'd gone to court.": {
+      "ja": "ページは同じアドレスに復元されました。申し立てた人から、裁判所に訴えたという連絡はありませんでした。",
+      "ko": "페이지가 같은 주소로 복원되었습니다. 신고한 사람이 법원에 소송을 냈다고 알리지 않았습니다.",
+      "fr": "La page est rétablie à la même adresse. L’auteur de la réclamation ne nous a pas informés d’une action en justice.",
+      "pt-br": "A página voltou no mesmo endereço. Quem fez a reivindicação não nos informou que entrou na Justiça."
+    },
+    "The page stays removed. The person who made the claim told us they've gone to court.": {
+      "ja": "ページは削除されたままです。申し立てた人から、裁判所に訴えたという連絡がありました。",
+      "ko": "페이지는 삭제된 상태로 유지됩니다. 신고한 사람이 법원에 소송을 냈다고 알려 왔습니다.",
+      "fr": "La page reste retirée. L’auteur de la réclamation nous a informés qu’il a saisi un tribunal.",
+      "pt-br": "A página continua removida. Quem fez a reivindicação nos informou que entrou na Justiça."
+    },
+    "You may want to get legal advice.": {
+      "ja": "法律の専門家に相談することをおすすめします。",
+      "ko": "법률 상담을 받아 보는 것이 좋습니다.",
+      "fr": "Vous pouvez demander un avis juridique.",
+      "pt-br": "Talvez você queira buscar orientação jurídica."
+    },
+    "We removed the page": {
+      "ja": "ページを削除しました",
+      "ko": "페이지를 삭제했습니다",
+      "fr": "Nous avons retiré la page",
+      "pt-br": "Removemos a página"
+    },
+    "Thank you for telling us. The link no longer works.": {
+      "ja": "お知らせいただきありがとうございます。リンクは使えなくなりました。",
+      "ko": "알려 주셔서 감사합니다. 링크는 더 이상 작동하지 않습니다.",
+      "fr": "Merci de nous avoir prévenus. Le lien ne fonctionne plus.",
+      "pt-br": "Obrigado por nos avisar. O link não funciona mais."
+    },
+    "We're looking again": {
+      "ja": "もう一度審査しています",
+      "ko": "다시 검토하고 있습니다",
+      "fr": "Nous procédons à un nouvel examen",
+      "pt-br": "Estamos analisando de novo"
+    },
+    "A different person will review it. This is the last review. We'll email you the result.": {
+      "ja": "別の担当者が審査します。これが最後の審査です。結果はメールでお知らせします。",
+      "ko": "다른 사람이 검토합니다. 이번이 마지막 검토입니다. 결과는 이메일로 알려드립니다.",
+      "fr": "Une autre personne va l’examiner. C’est le dernier examen. Nous vous enverrons le résultat par e-mail.",
+      "pt-br": "Outra pessoa vai analisar. Esta é a última análise. Enviaremos o resultado por e-mail."
+    },
+    "We didn't remove the page": {
+      "ja": "ページは削除しませんでした",
+      "ko": "페이지를 삭제하지 않았습니다",
+      "fr": "Nous n’avons pas retiré la page",
+      "pt-br": "Não removemos a página"
+    },
+    "We reviewed it and it follows the Usage Policy. If you disagree, ask for another review.": {
+      "ja": "審査の結果、利用ポリシーに沿っていました。同意できない場合は、再審査を依頼してください。",
+      "ko": "검토한 결과 사용 정책을 지키고 있습니다. 동의하지 않으면 재검토를 요청하세요.",
+      "fr": "Après examen, elle respecte la Politique d’utilisation. Si vous n’êtes pas d’accord, demandez un nouvel examen.",
+      "pt-br": "Analisamos e ela segue a Política de Uso. Se você discorda, peça outra análise."
+    },
+    "Ask for another review": {
+      "ja": "再審査を依頼",
+      "ko": "재검토 요청",
+      "fr": "Demander un nouvel examen",
+      "pt-br": "Pedir outra análise"
+    },
+    "We reviewed your report again and removed the page. The link no longer works.": {
+      "ja": "報告を再審査し、ページを削除しました。リンクは使えなくなりました。",
+      "ko": "신고를 다시 검토하고 페이지를 삭제했습니다. 링크는 더 이상 작동하지 않습니다.",
+      "fr": "Nous avons réexaminé votre signalement et retiré la page. Le lien ne fonctionne plus.",
+      "pt-br": "Analisamos sua denúncia de novo e removemos a página. O link não funciona mais."
+    },
+    "The page stays up": {
+      "ja": "ページは公開されたままです",
+      "ko": "페이지는 그대로 공개됩니다",
+      "fr": "La page reste en ligne",
+      "pt-br": "A página continua no ar"
+    },
+    "We reviewed your report again. The page doesn't break the Usage Policy. Its public link still works.": {
+      "ja": "報告を再審査しました。ページは利用ポリシーに違反していません。公開リンクは引き続き使えます。",
+      "ko": "신고를 다시 검토했습니다. 페이지는 사용 정책을 위반하지 않습니다. 공개 링크는 계속 작동합니다.",
+      "fr": "Nous avons réexaminé votre signalement. La page n’enfreint pas la Politique d’utilisation. Son lien public fonctionne toujours.",
+      "pt-br": "Analisamos sua denúncia de novo. A página não viola a Política de Uso. O link público ainda funciona."
+    },
+    "Your page: removed": {
+      "ja": "自分のページ：削除",
+      "ko": "내 페이지: 삭제됨",
+      "fr": "Votre page : retirée",
+      "pt-br": "Sua página: removida"
+    },
+    "Your appeal: page is back": {
+      "ja": "自分の異議申し立て：ページを復元",
+      "ko": "내 이의 제기: 페이지 복원됨",
+      "fr": "Votre recours : page rétablie",
+      "pt-br": "Seu recurso: página restaurada"
+    },
+    "Your appeal: page stays removed": {
+      "ja": "自分の異議申し立て：ページは削除のまま",
+      "ko": "내 이의 제기: 페이지 삭제 유지",
+      "fr": "Votre recours : page toujours retirée",
+      "pt-br": "Seu recurso: página continua removida"
+    },
+    "Your page: copyright claim": {
+      "ja": "自分のページ：著作権の申し立て",
+      "ko": "내 페이지: 저작권 침해 신고",
+      "fr": "Votre page : réclamation de droits d’auteur",
+      "pt-br": "Sua página: reivindicação de direitos autorais"
+    },
+    "Your report: page removed": {
+      "ja": "自分の報告：ページを削除",
+      "ko": "내 신고: 페이지 삭제됨",
+      "fr": "Votre signalement : page retirée",
+      "pt-br": "Sua denúncia: página removida"
+    },
+    "Your report: page stays up": {
+      "ja": "自分の報告：ページは公開のまま",
+      "ko": "내 신고: 페이지 공개 유지",
+      "fr": "Votre signalement : page toujours en ligne",
+      "pt-br": "Sua denúncia: página continua no ar"
+    },
+    "Second review: page removed": {
+      "ja": "再審査：ページを削除",
+      "ko": "재검토: 페이지 삭제됨",
+      "fr": "Second examen : page retirée",
+      "pt-br": "Segunda análise: página removida"
+    },
+    "Second review: page stays up": {
+      "ja": "再審査：ページは公開のまま",
+      "ko": "재검토: 페이지 공개 유지",
+      "fr": "Second examen : page toujours en ligne",
+      "pt-br": "Segunda análise: página continua no ar"
+    },
+    "We couldn't send your request. The page is still up.": {
+      "ja": "依頼を送信できませんでした。ページは公開されたままです。",
+      "ko": "요청을 보내지 못했습니다. 페이지는 아직 공개되어 있습니다.",
+      "fr": "Impossible d’envoyer votre demande. La page est toujours en ligne.",
+      "pt-br": "Não foi possível enviar seu pedido. A página ainda está no ar."
+    },
+    "Back to Shared": {
+      "ja": "共有に戻る",
+      "ko": "공유됨으로 돌아가기",
+      "fr": "Retour aux partages",
+      "pt-br": "Voltar para Compartilhados"
+    },
+    "The pages, people and decisions are made up. Nothing is sent.": {
+      "ja": "ページ、人物、決定は架空のものです。何も送信されません。",
+      "ko": "페이지, 사람, 결정은 가상으로 만든 것입니다. 아무것도 전송되지 않습니다.",
+      "fr": "Les pages, les personnes et les décisions sont fictives. Rien n’est envoyé.",
+      "pt-br": "As páginas, as pessoas e as decisões são fictícias. Nada é enviado."
+    },
+    "This is what the person who made the claim sent us.": {
+      "ja": "申し立てた人から送られた内容です。",
+      "ko": "신고한 사람이 보낸 내용입니다.",
+      "fr": "Voici ce que l’auteur de la réclamation nous a envoyé.",
+      "pt-br": "Isto é o que recebemos de quem fez a reivindicação."
+    },
+    "Case {id}": {
+      "ja": "受付番号{id}",
+      "ko": "접수 번호 {id}",
+      "fr": "Dossier {id}",
+      "pt-br": "Protocolo {id}"
+    },
+    "Copyright claim": {
+      "ja": "著作権の申し立て",
+      "ko": "저작권 침해 신고",
+      "fr": "Réclamation de droits d’auteur",
+      "pt-br": "Reivindicação de direitos autorais"
+    },
+    "Page stays removed": {
+      "ja": "ページは削除のまま",
+      "ko": "페이지 삭제 유지",
+      "fr": "Page toujours retirée",
+      "pt-br": "Página continua removida"
+    },
+    "Page restored": {
+      "ja": "ページを復元",
+      "ko": "페이지 복원됨",
+      "fr": "Page rétablie",
+      "pt-br": "Página restaurada"
+    },
+    "Sending appeal": {
+      "ja": "異議申し立てを送信中",
+      "ko": "이의 제기 보내는 중",
+      "fr": "Envoi du recours",
+      "pt-br": "Enviando recurso"
+    },
+    "If you leave now, we may still get your appeal.": {
+      "ja": "今このページを離れても、異議申し立てが届く場合があります。",
+      "ko": "지금 나가도 이의 제기가 접수될 수 있습니다.",
+      "fr": "Si vous partez maintenant, nous recevrons peut-être quand même votre recours.",
+      "pt-br": "Se você sair agora, ainda podemos receber seu recurso."
+    },
+    "Tell us why “{title}” follows the policy. Someone who wasn't part of the first decision reviews it.": {
+      "ja": "「{title}」がポリシーに沿っている理由をお知らせください。最初の決定に関わっていない担当者が再審査します。",
+      "ko": "“{title}”이(가) 정책을 지킨다고 생각하는 이유를 알려 주세요. 처음 결정에 참여하지 않은 사람이 재검토합니다.",
+      "fr": "Expliquez-nous pourquoi « {title} » respecte la politique. Une personne étrangère à la première décision l’examinera.",
+      "pt-br": "Conte por que “{title}” segue a política. Alguém que não participou da primeira decisão vai analisar."
+    },
+    "We couldn't send your appeal. The page is still down.": {
+      "ja": "異議申し立てを送信できませんでした。ページは公開停止のままです。",
+      "ko": "이의 제기를 보내지 못했습니다. 페이지는 아직 내려가 있습니다.",
+      "fr": "Impossible d’envoyer votre recours. La page est toujours hors ligne.",
+      "pt-br": "Não foi possível enviar seu recurso. A página ainda está fora do ar."
+    },
+    "A sample appeal, filled in for you. Nothing is sent.": {
+      "ja": "入力済みのサンプルの異議申し立てです。何も送信されません。",
+      "ko": "미리 작성된 샘플 이의 제기입니다. 아무것도 전송되지 않습니다.",
+      "fr": "Un exemple de recours, déjà rempli. Rien n’est envoyé.",
+      "pt-br": "Um recurso de exemplo, já preenchido. Nada é enviado."
+    },
+    "Why is this a mistake?": {
+      "ja": "誤りだと思う理由",
+      "ko": "왜 잘못된 결정인가요?",
+      "fr": "Pourquoi est-ce une erreur ?",
+      "pt-br": "Por que isto é um engano?"
+    },
+    "Nobody in this video is real. I made it from a video of an empty lot.": {
+      "ja": "この動画に実在の人物は映っていません。空き地の動画から作りました。",
+      "ko": "이 동영상에는 실제 인물이 없습니다. 빈터를 찍은 동영상으로 만들었습니다.",
+      "fr": "Personne n’est réel dans cette vidéo. Je l’ai créée à partir d’une vidéo d’un terrain vide.",
+      "pt-br": "Ninguém neste vídeo é real. Eu o criei a partir de um vídeo de um terreno vazio."
+    },
+    "Sending counter-notice": {
+      "ja": "反対通知を送信中",
+      "ko": "반론 통지 보내는 중",
+      "fr": "Envoi de la contre-notification",
+      "pt-br": "Enviando contranotificação"
+    },
+    "If you leave now, we may still get your counter-notice.": {
+      "ja": "今このページを離れても、反対通知が届く場合があります。",
+      "ko": "지금 나가도 반론 통지가 접수될 수 있습니다.",
+      "fr": "Si vous partez maintenant, nous recevrons peut-être quand même votre contre-notification.",
+      "pt-br": "Se você sair agora, ainda podemos receber sua contranotificação."
+    },
+    "The person who made the claim gets a copy, including your contact details.": {
+      "ja": "申し立てた人に、あなたの連絡先を含む写しが届きます。",
+      "ko": "신고한 사람이 여러분의 연락처가 포함된 사본을 받습니다.",
+      "fr": "L’auteur de la réclamation en reçoit une copie, avec vos coordonnées.",
+      "pt-br": "Quem fez a reivindicação recebe uma cópia, com seus dados de contato."
+    },
+    "The court statement changed with your country. Read it and check the box again.": {
+      "ja": "国に合わせて裁判所に関する記述が変わりました。読んでから、もう一度チェックを入れてください。",
+      "ko": "국가에 따라 법원 관련 문구가 바뀌었습니다. 읽고 다시 체크하세요.",
+      "fr": "La déclaration sur le tribunal a changé avec votre pays. Lisez-la et cochez de nouveau la case.",
+      "pt-br": "A declaração sobre o tribunal mudou com o seu país. Leia e marque a caixa de novo."
+    },
+    "We couldn't send your counter-notice. The page is still down.": {
+      "ja": "反対通知を送信できませんでした。ページは公開停止のままです。",
+      "ko": "반론 통지를 보내지 못했습니다. 페이지는 아직 내려가 있습니다.",
+      "fr": "Impossible d’envoyer votre contre-notification. La page est toujours hors ligne.",
+      "pt-br": "Não foi possível enviar sua contranotificação. A página ainda está fora do ar."
+    },
+    "Send a counter-notice": {
+      "ja": "反対通知を送る",
+      "ko": "반론 통지 보내기",
+      "fr": "Envoyer une contre-notification",
+      "pt-br": "Enviar uma contranotificação"
+    },
+    "Removed page": {
+      "ja": "削除されたページ",
+      "ko": "삭제된 페이지",
+      "fr": "Page retirée",
+      "pt-br": "Página removida"
+    },
+    "A sample counter-notice, filled in for you. Nothing is sent.": {
+      "ja": "入力済みのサンプルの反対通知です。何も送信されません。",
+      "ko": "미리 작성된 샘플 반론 통지입니다. 아무것도 전송되지 않습니다.",
+      "fr": "Un exemple de contre-notification, déjà rempli. Rien n’est envoyé.",
+      "pt-br": "Uma contranotificação de exemplo, já preenchida. Nada é enviado."
+    },
+    "Country": {
+      "ja": "国",
+      "ko": "국가",
+      "fr": "Pays",
+      "pt-br": "País"
+    },
+    "Under penalty of perjury, I believe in good faith that this was removed by mistake or misidentification.": {
+      "ja": "偽証した場合は罰せられることを理解したうえで、これは誤りまたは誤認によって削除されたものだと誠実に信じていることを宣誓します。",
+      "ko": "위증 시 처벌받는다는 것을 알고, 이것이 실수나 오인으로 삭제되었다고 선의로 믿음을 선서합니다.",
+      "fr": "Sous peine de parjure, je déclare croire de bonne foi que ceci a été retiré par erreur ou à la suite d’une mauvaise identification.",
+      "pt-br": "Sob pena de perjúrio, declaro acreditar de boa-fé que isto foi removido por engano ou por erro de identificação."
+    },
+    "I consent to the jurisdiction of the US federal district court for the area of my address, and I'll accept legal papers from the person who made the claim or their agent.": {
+      "ja": "私の住所を管轄する米国連邦地方裁判所の裁判権に同意し、申し立てた人またはその代理人からの法的書類を受け取ります。",
+      "ko": "내 주소지를 관할하는 미국 연방 지방 법원의 관할권에 동의하며, 신고한 사람이나 그 대리인이 보내는 소송 서류를 수령하겠습니다.",
+      "fr": "J’accepte la compétence du tribunal fédéral de district des États-Unis dont dépend mon adresse, et je recevrai les actes de procédure de l’auteur de la réclamation ou de son représentant.",
+      "pt-br": "Aceito a jurisdição do tribunal distrital federal dos EUA da região do meu endereço e receberei as citações de quem fez a reivindicação ou de seu representante."
+    },
+    "I consent to the jurisdiction of any US federal district court where Runway can be found, and I'll accept legal papers from the person who made the claim or their agent.": {
+      "ja": "Runwayが所在する地域を管轄する、いずれかの米国連邦地方裁判所の裁判権に同意し、申し立てた人またはその代理人からの法的書類を受け取ります。",
+      "ko": "Runway가 소재한 지역을 관할하는 모든 미국 연방 지방 법원의 관할권에 동의하며, 신고한 사람이나 그 대리인이 보내는 소송 서류를 수령하겠습니다.",
+      "fr": "J’accepte la compétence de tout tribunal fédéral de district des États-Unis dans le ressort duquel Runway peut être trouvée, et je recevrai les actes de procédure de l’auteur de la réclamation ou de son représentant.",
+      "pt-br": "Aceito a jurisdição de qualquer tribunal distrital federal dos EUA onde a Runway possa ser encontrada e receberei as citações de quem fez a reivindicação ou de seu representante."
+    },
+    "Decision about a page": {
+      "ja": "ページに関する決定",
+      "ko": "페이지에 대한 결정",
+      "fr": "Décision concernant une page",
+      "pt-br": "Decisão sobre uma página"
+    },
+    "What we decided about a shared page, and how to answer.": {
+      "ja": "共有ページに関する決定と、その回答方法。",
+      "ko": "공유 페이지에 대한 결정과 답변 방법입니다.",
+      "fr": "Ce que nous avons décidé au sujet d’une page partagée, et comment répondre.",
+      "pt-br": "O que decidimos sobre uma página compartilhada e como responder."
+    },
+    "View case": {
+      "ja": "受付内容を見る",
+      "ko": "접수 내용 보기",
+      "fr": "Voir le dossier",
+      "pt-br": "Ver protocolo"
+    },
+    "Counter-notice: page is back": {
+      "ja": "反対通知：ページを復元",
+      "ko": "반론 통지: 페이지 복원됨",
+      "fr": "Contre-notification : page rétablie",
+      "pt-br": "Contranotificação: página restaurada"
+    },
+    "Counter-notice: stays removed": {
+      "ja": "反対通知：削除のまま",
+      "ko": "반론 통지: 삭제 유지",
+      "fr": "Contre-notification : toujours retirée",
+      "pt-br": "Contranotificação: continua removida"
+    },
+    "“{title}” broke the Usage Policy on real people without consent. A person made this decision.": {
+      "ja": "「{title}」は、同意のない実在の人物に関する利用ポリシーに違反していました。この決定は人が行いました。",
+      "ko": "“{title}”은(는) 동의 없는 실제 인물에 관한 사용 정책을 위반했습니다. 이 결정은 사람이 내렸습니다.",
+      "fr": "« {title} » a enfreint la Politique d’utilisation sur les personnes réelles sans leur accord. Cette décision a été prise par une personne.",
+      "pt-br": "“{title}” violou a Política de Uso sobre pessoas reais sem consentimento. Uma pessoa tomou esta decisão."
     }
   }
 }

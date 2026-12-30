@@ -245,7 +245,7 @@ export function Dialog({
               className={cn(
                 "flex flex-wrap justify-end gap-2",
                 pinned && !terms
-                  ? "max-sm:*:flex-1"
+                  ? "max-sm:*:flex-1 max-sm:*:whitespace-nowrap"
                   : "max-sm:flex-col-reverse max-sm:flex-nowrap",
               )}
               key={`${title} actions`}
