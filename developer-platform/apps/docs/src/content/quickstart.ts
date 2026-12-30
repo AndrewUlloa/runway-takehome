@@ -3,7 +3,11 @@ import { ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
 import { fence, link, markdownPage } from "@repo/shared/content/markdown";
 import { UPDATED } from "@repo/shared/content/page";
-import { BY_LANGUAGE, SAVE_KEY } from "@repo/shared/content/setup";
+import {
+  BY_LANGUAGE,
+  SAVE_KEY,
+  SAVE_KEY_WINDOWS,
+} from "@repo/shared/content/setup";
 import { longDate, translator } from "@repo/shared/content/translate";
 import { codeFor } from "@repo/shared/sim/code";
 import { QUICKSTART } from "@repo/shared/sim/presets";
@@ -128,7 +132,13 @@ ${t(SUMMARY)}
 
 ${t(BY_LANGUAGE.python.reader)}
 
+${t("On macOS and Linux:")}
+
 ${fence("sh", SAVE_KEY)}
+
+${t("On Windows, run this and then open a new terminal:")}
+
+${fence("powershell", SAVE_KEY_WINDOWS)}
 
 ## ${t("Install the SDK")}
 
