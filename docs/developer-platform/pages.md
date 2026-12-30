@@ -24,8 +24,8 @@ Rules for going live:
 | 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Every page is live and translated. A Log out item is still missing from the account menu |
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility needs the light tablet screen for DOC-1 | Every page is live, and 42 of them in all five languages. Small accessibility fixes (PR 53) are next, then the other translations |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
-| 4. Playground, other pages | Build the working playground | Nothing. All 11 flows pass flow. Eight small differences from the drawings are open in the visual review | All seven pages are live, with the corrected copyright claim form. The new Compare states (PR 47) are in the next publish. Sending gifts and sharing comparisons are built (PR 56) and wait to be published |
-| 5. Console, later pages | Build billing, limits and key pages; Build team and organization pages; Build remaining console pages (webhooks, then changed terms, email settings and exports) | Every drawn page passes all three reviews, so nothing drawn is waiting on design. Changed terms, email settings and the team overview (ACC-4, ACC-7, USE-4) pass flow and accessibility and wait for visual. Large exports (USE-5) is fixed and waits for a flow recheck and visual | Project settings, Model Routers and the console translations are live. The other pages are split over three threads and underway |
+| 4. Playground, other pages | Build the working playground | Nothing. All 11 flows pass flow. Eight small differences from the drawings are open in the visual review | All seven pages are live, with the corrected copyright claim form. The new Compare states (PR 47) are in the next publish. Sending gifts and sharing comparisons are built (PR 56) and wait to be published. The Gifts page also needs a link in the account menu and in Billing (D10). A missing link doesn't have to hold back the other pages in the same publish |
+| 5. Console, later pages | Build billing, limits and key pages; Build team and organization pages; Build remaining console pages (webhooks, then changed terms, email settings and exports) | Every drawn page passes all three reviews, so nothing drawn is waiting on design. Changed terms, email settings and the team overview (ACC-4, ACC-7, USE-4) pass flow and accessibility and wait for visual. Large exports (USE-5) does too | Project settings, Model Routers and the console translations are live. The other pages are split over three threads and underway |
 | 6. Enterprise | Build remaining console pages | Nothing. All five flows pass all three reviews | Security is live. Contracts and overdue invoices (PR 50) are in the next publish. Company login (PR 51) is built too, and the setup checklist is with the team pages |
 
 ## Live now
@@ -145,7 +145,7 @@ The visual failures are five findings for the playground as a whole, not one for
 
 ## 5. Console, later pages
 
-Every one of these flows is drawn and has a flow review: 32 pass, and USE-5 fails on one point (T87).
+Every one of these flows is drawn and has a flow review: all 33 pass.
 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
@@ -163,7 +163,7 @@ Every one of these flows is drawn and has a flow review: 32 pass, and USE-5 fail
 | Members and invitations, `/console/members` | ACC-3, ACC-5, ACC-6 | R3 | Passes all three. ACC-3 and ACC-5 are built, PR 58 (`2628e4d`). Waiting to be published, in English only for now. Organization settings (ACC-6) are being built |
 | Member requests | ACC-8 | R3 | Passes all three. Being built |
 | Team overview, `/console/overview` | USE-4 | R3 | Passes flow and accessibility, visual open. A first version is in PR 58 and has to be matched to the newest drawing |
-| Large and scheduled exports | USE-5 | R3 | Fails flow: it sends people with a large export to an API that only gives daily totals (T87). Fixed, waiting for a recheck. Passes accessibility, visual open |
+| Large and scheduled exports | USE-5 | R3 | Passes flow and accessibility, visual open. The email for an export that fails or has no rows is still to be written |
 | A leaver's keys | KEY-6 | R3 | Passes all three. Built, PR 58. Waiting to be published, in English only for now |
 | Connections | PLY-6 | R3 | Not in the console plan |
 
