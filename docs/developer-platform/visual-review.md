@@ -549,3 +549,14 @@ Three findings were fixed and re-checked the same day: the phone sheet's close i
 What passes: 40 px buttons have a 12 px radius and 40 px fields 10 px. The 32 and 28 px sizes have 8 px. The modal, confirmation, drawer and toast widths match. The shell surface has a 16 px radius.
 
 Both suggestions on the design system file were fixed and re-checked the same day: the type sample now shows all 12 sizes, and the standard allows its Start here page to link to every file.
+
+### Second release console flows, 30 December 2026
+
+Every dark picture was viewed at 390, 768 and 1440, and every light phone picture. For ENT-3 and ENT-5, eight light 1440 pictures were viewed too. The light 768 pictures were not viewed.
+
+| Flow | Result | Findings |
+| --- | --- | --- |
+| PRJ-2 cap, archive, restore | Fail | The restored project has no Monthly cap section |
+| PRJ-3 environments | Pass | None |
+| ENT-3 contract | Fail | "Did not load" and "offline" don't match the other console pages. "I've sent it" is the main button before the letter is downloaded |
+| ENT-5 overdue invoice | Pass in English | The French and Japanese drafts are partly in English |
