@@ -131,6 +131,7 @@ ${entry(ROUTES.keys)}
 ${entry(ROUTES.console)}
 ${entry(ROUTES.usage)}
 ${entry(ROUTES.requests)}
+${entry(ROUTES.routers)}
 ${entry(ROUTES.settings)}
 ${entry(ROUTES.logIn)}
 ${entry(ROUTES.resetPassword)}

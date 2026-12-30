@@ -15,11 +15,11 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         ghost:
-          "border-transparent text-text-primary aria-pressed:bg-bg-selected forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:forced-color-adjust-none hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-bg-hover)]",
+          "border-transparent text-text-primary data-popup-open:bg-bg-selected aria-pressed:bg-bg-selected forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:forced-color-adjust-none hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-bg-hover)]",
         primary:
           "border-transparent bg-action-primary text-text-on-accent hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-action-overlay-hover)]",
         secondary:
-          "border-border-strong bg-action-secondary text-text-primary aria-pressed:bg-bg-selected forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:forced-color-adjust-none hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-bg-hover)]",
+          "border-border-strong bg-action-secondary text-text-primary data-popup-open:bg-bg-selected aria-pressed:bg-bg-selected forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:forced-color-adjust-none hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-bg-hover)]",
         /** Sits against a bordered box, as part of it. */
         attached:
           "border-border-default bg-bg-secondary text-text-primary hover:not-aria-disabled:bg-bg-elevated",

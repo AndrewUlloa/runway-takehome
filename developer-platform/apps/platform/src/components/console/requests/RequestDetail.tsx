@@ -11,6 +11,7 @@ import {
   CONSOLE_MODELS,
   capUse,
   isOpen,
+  NO_ROUTER,
   requestsOf,
 } from "@repo/shared/sim/console/ledger";
 import { balance, purchaseLimit } from "@repo/shared/sim/store";
@@ -368,6 +369,16 @@ function explain(
           ),
         };
       }
+      if (code === NO_ROUTER)
+        return {
+          title: t("This request named a deleted router"),
+          body: `${t("This request didn't start and cost nothing.")} ${t("Take the router's ID out of your code, or send a different one.")}`,
+          actions: (
+            <ButtonLink href={to(ROUTES.routers)} size="lg" variant="primary">
+              {t("Model Routers")}
+            </ButtonLink>
+          ),
+        };
       if (code?.startsWith("402")) {
         const { paid } = balance(state, now);
         return {

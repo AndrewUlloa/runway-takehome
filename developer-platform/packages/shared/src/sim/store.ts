@@ -6,6 +6,7 @@ import { SAMPLE_TIER } from "./console/sample";
 import type { ApiKey } from "./keys";
 import { FIRST_PROJECT, type Project } from "./projects";
 import type { GenerationRequest } from "./request";
+import { type Router, withSampleRouters } from "./routers";
 import type { ProjectSettings } from "./settings";
 import { type CreditSource, type Run, readTask } from "./task";
 
@@ -37,6 +38,8 @@ export interface DemoState {
   projectId: string;
   /** What each project changed, by project. */
   settings: Record<string, ProjectSettings>;
+  /** Model Routers, by project. Deleted ones stay in the list. */
+  routers: Record<string, Router[]>;
   /** The Northlight example, once a visitor asks to see sample activity. Its
    * requests are worked out from when it was loaded, so none are saved. */
   sample: { at: number; balance: number } | null;
@@ -55,6 +58,7 @@ export const emptyState = (): DemoState => ({
   projects: [],
   projectId: FIRST_PROJECT,
   settings: {},
+  routers: {},
   sample: null,
   keys: [],
   runs: [],
@@ -71,13 +75,16 @@ type Store = Pick<Storage, "getItem" | "setItem">;
 export function loadState(storage: Store): DemoState {
   try {
     const saved = JSON.parse(storage.getItem(STORAGE_KEY) ?? "null");
-    return saved &&
+    const readable =
+      saved &&
       Array.isArray(saved.keys) &&
       Array.isArray(saved.runs) &&
       typeof saved.purchasedCredits === "number" &&
-      "termsAccepted" in saved
-      ? { ...emptyState(), ...saved }
-      : emptyState();
+      "termsAccepted" in saved;
+    if (!readable) return emptyState();
+    const state = { ...emptyState(), ...saved };
+    // The sample was loaded before it had routers.
+    return state.sample && !saved.routers ? withSampleRouters(state) : state;
   } catch {
     return emptyState();
   }

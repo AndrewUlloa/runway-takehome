@@ -12,6 +12,7 @@ const PAGES = [
   "console/usage",
   "console/requests",
   "console/billing",
+  "console/routers",
   "console/settings",
   "console/help",
 ];
