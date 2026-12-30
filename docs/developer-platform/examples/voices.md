@@ -567,9 +567,21 @@ for item in client.voices.list():
     print(item)
 ```
 
-#### TypeScript and JavaScript (official SDK)
+#### TypeScript (official SDK)
 
 ```ts
+import RunwayML from "@runwayml/sdk";
+
+const client = new RunwayML();
+
+for await (const item of client.voices.list()) {
+  console.log(item);
+}
+```
+
+#### JavaScript (official SDK)
+
+```js
 import RunwayML from "@runwayml/sdk";
 
 const client = new RunwayML();
@@ -838,9 +850,21 @@ result = client.voices.retrieve("YOUR_ID")
 print(result)
 ```
 
-#### TypeScript and JavaScript (official SDK)
+#### TypeScript (official SDK)
 
 ```ts
+import RunwayML from "@runwayml/sdk";
+
+const client = new RunwayML();
+
+const result = await client.voices.retrieve("YOUR_ID");
+
+console.log(result);
+```
+
+#### JavaScript (official SDK)
+
+```js
 import RunwayML from "@runwayml/sdk";
 
 const client = new RunwayML();
@@ -1261,9 +1285,19 @@ client = RunwayML()
 client.voices.delete("YOUR_ID")
 ```
 
-#### TypeScript and JavaScript (official SDK)
+#### TypeScript (official SDK)
 
 ```ts
+import RunwayML from "@runwayml/sdk";
+
+const client = new RunwayML();
+
+await client.voices.delete("YOUR_ID");
+```
+
+#### JavaScript (official SDK)
+
+```js
 import RunwayML from "@runwayml/sdk";
 
 const client = new RunwayML();

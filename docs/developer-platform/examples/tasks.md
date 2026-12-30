@@ -28,9 +28,21 @@ result = client.tasks.retrieve("YOUR_ID")
 print(result)
 ```
 
-#### TypeScript and JavaScript (official SDK)
+#### TypeScript (official SDK)
 
 ```ts
+import RunwayML from "@runwayml/sdk";
+
+const client = new RunwayML();
+
+const result = await client.tasks.retrieve("YOUR_ID");
+
+console.log(result);
+```
+
+#### JavaScript (official SDK)
+
+```js
 import RunwayML from "@runwayml/sdk";
 
 const client = new RunwayML();
@@ -213,9 +225,19 @@ client = RunwayML()
 client.tasks.delete("YOUR_ID")
 ```
 
-#### TypeScript and JavaScript (official SDK)
+#### TypeScript (official SDK)
 
 ```ts
+import RunwayML from "@runwayml/sdk";
+
+const client = new RunwayML();
+
+await client.tasks.delete("YOUR_ID");
+```
+
+#### JavaScript (official SDK)
+
+```js
 import RunwayML from "@runwayml/sdk";
 
 const client = new RunwayML();

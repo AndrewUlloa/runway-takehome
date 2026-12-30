@@ -851,18 +851,11 @@ function cliSample(op) {
 /** Every sample for one operation. `lang` is the code fence, and is different for each one. */
 export function samplesFor(op) {
   const sdk = Boolean(op.sdk);
-  const typed = params(op) !== undefined;
   return [
     ["Command line (official CLI)", "sh", cliSample(op)],
     ["Python (official SDK)", "python", sdk && pythonSample(op)],
-    [
-      typed
-        ? "TypeScript (official SDK)"
-        : "TypeScript and JavaScript (official SDK)",
-      "ts",
-      sdk && jsSample(op, true),
-    ],
-    ["JavaScript (official SDK)", "js", sdk && typed && jsSample(op, false)],
+    ["TypeScript (official SDK)", "ts", sdk && jsSample(op, true)],
+    ["JavaScript (official SDK)", "js", sdk && jsSample(op, false)],
     ["cURL (HTTP)", "bash", curlSample(op)],
     ["JavaScript with fetch (HTTP)", "mjs", fetchSample(op)],
     ["Python with httpx (HTTP)", "py", httpxSample(op)],

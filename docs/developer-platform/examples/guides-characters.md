@@ -2523,9 +2523,21 @@ result = client.avatar_conversations.retrieve("YOUR_SESSION_ID")
 print(result)
 ```
 
-#### TypeScript and JavaScript (official SDK)
+#### TypeScript (official SDK)
 
 ```ts
+import RunwayML from "@runwayml/sdk";
+
+const client = new RunwayML();
+
+const result = await client.avatarConversations.retrieve("YOUR_SESSION_ID");
+
+console.log(result);
+```
+
+#### JavaScript (official SDK)
+
+```js
 import RunwayML from "@runwayml/sdk";
 
 const client = new RunwayML();
@@ -2707,9 +2719,21 @@ for item in client.avatar_conversations.list():
     print(item)
 ```
 
-#### TypeScript and JavaScript (official SDK)
+#### TypeScript (official SDK)
 
 ```ts
+import RunwayML from "@runwayml/sdk";
+
+const client = new RunwayML();
+
+for await (const item of client.avatarConversations.list()) {
+  console.log(item);
+}
+```
+
+#### JavaScript (official SDK)
+
+```js
 import RunwayML from "@runwayml/sdk";
 
 const client = new RunwayML();
@@ -3550,9 +3574,21 @@ result = client.voices.retrieve("YOUR_VOICE_ID")
 print(result)
 ```
 
-#### TypeScript and JavaScript (official SDK)
+#### TypeScript (official SDK)
 
 ```ts
+import RunwayML from "@runwayml/sdk";
+
+const client = new RunwayML();
+
+const result = await client.voices.retrieve("YOUR_VOICE_ID");
+
+console.log(result);
+```
+
+#### JavaScript (official SDK)
+
+```js
 import RunwayML from "@runwayml/sdk";
 
 const client = new RunwayML();
@@ -3734,9 +3770,21 @@ for item in client.voices.list():
     print(item)
 ```
 
-#### TypeScript and JavaScript (official SDK)
+#### TypeScript (official SDK)
 
 ```ts
+import RunwayML from "@runwayml/sdk";
+
+const client = new RunwayML();
+
+for await (const item of client.voices.list()) {
+  console.log(item);
+}
+```
+
+#### JavaScript (official SDK)
+
+```js
 import RunwayML from "@runwayml/sdk";
 
 const client = new RunwayML();

@@ -28,9 +28,21 @@ result = client.workflows.list()
 print(result)
 ```
 
-#### TypeScript and JavaScript (official SDK)
+#### TypeScript (official SDK)
 
 ```ts
+import RunwayML from "@runwayml/sdk";
+
+const client = new RunwayML();
+
+const result = await client.workflows.list();
+
+console.log(result);
+```
+
+#### JavaScript (official SDK)
+
+```js
 import RunwayML from "@runwayml/sdk";
 
 const client = new RunwayML();
@@ -211,9 +223,21 @@ result = client.workflows.retrieve("YOUR_ID")
 print(result)
 ```
 
-#### TypeScript and JavaScript (official SDK)
+#### TypeScript (official SDK)
 
 ```ts
+import RunwayML from "@runwayml/sdk";
+
+const client = new RunwayML();
+
+const result = await client.workflows.retrieve("YOUR_ID");
+
+console.log(result);
+```
+
+#### JavaScript (official SDK)
+
+```js
 import RunwayML from "@runwayml/sdk";
 
 const client = new RunwayML();
@@ -878,9 +902,21 @@ result = client.workflow_invocations.retrieve("YOUR_ID")
 print(result)
 ```
 
-#### TypeScript and JavaScript (official SDK)
+#### TypeScript (official SDK)
 
 ```ts
+import RunwayML from "@runwayml/sdk";
+
+const client = new RunwayML();
+
+const result = await client.workflowInvocations.retrieve("YOUR_ID");
+
+console.log(result);
+```
+
+#### JavaScript (official SDK)
+
+```js
 import RunwayML from "@runwayml/sdk";
 
 const client = new RunwayML();

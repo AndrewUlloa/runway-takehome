@@ -1248,9 +1248,21 @@ except TaskFailedError as error:
 print(result)
 ```
 
-#### TypeScript and JavaScript (official SDK)
+#### TypeScript (official SDK)
 
 ```ts
+import RunwayML from "@runwayml/sdk";
+
+const client = new RunwayML();
+
+const result = await client.tasks.retrieve("YOUR_ID").waitForTaskOutput();
+
+console.log(result);
+```
+
+#### JavaScript (official SDK)
+
+```js
 import RunwayML from "@runwayml/sdk";
 
 const client = new RunwayML();
@@ -1542,9 +1554,21 @@ result = client.tasks.retrieve("YOUR_ID")
 print(result)
 ```
 
-#### TypeScript and JavaScript (official SDK)
+#### TypeScript (official SDK)
 
 ```ts
+import RunwayML from "@runwayml/sdk";
+
+const client = new RunwayML();
+
+const result = await client.tasks.retrieve("YOUR_ID");
+
+console.log(result);
+```
+
+#### JavaScript (official SDK)
+
+```js
 import RunwayML from "@runwayml/sdk";
 
 const client = new RunwayML();
@@ -1730,9 +1754,21 @@ except WorkflowInvocationFailedError as error:
 print(result)
 ```
 
-#### TypeScript and JavaScript (official SDK)
+#### TypeScript (official SDK)
 
 ```ts
+import RunwayML from "@runwayml/sdk";
+
+const client = new RunwayML();
+
+const result = await client.workflowInvocations.retrieve("YOUR_ID").waitForTaskOutput();
+
+console.log(result);
+```
+
+#### JavaScript (official SDK)
+
+```js
 import RunwayML from "@runwayml/sdk";
 
 const client = new RunwayML();

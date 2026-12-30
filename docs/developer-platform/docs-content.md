@@ -89,7 +89,7 @@ Every snippet on Runway's docs site has a matching sample here, in every languag
 
 [generate.mjs](examples/generate.mjs) writes the other Markdown pages. [verify.mjs](examples/verify.mjs) runs each sample against a local stand-in for the API and compares the method, address, headers and body with the source. It also type-checks the Python and TypeScript samples against the official SDKs. [verify-apps.mjs](examples/verify-apps.mjs) type-checks the app files, and [verify-responses.mjs](examples/verify-responses.mjs) checks the responses against Runway's API file.
 
-All 3,185 samples pass. Those that wait for a result also run against a task that fails, and they exit with an error and the reason. The model requests share one template, so they skip that second run. Every request body was also checked against Runway's OpenAPI file. The only differences are the `YOUR_ID` placeholders, where the API expects a real ID.
+All 3,220 samples pass. Those that wait for a result also run against a task that fails, and they exit with an error and the reason. The model requests share one template, so they skip that second run. Every request body was also checked against Runway's OpenAPI file. The only differences are the `YOUR_ID` placeholders, where the API expects a real ID.
 
 What has not been tested:
 
