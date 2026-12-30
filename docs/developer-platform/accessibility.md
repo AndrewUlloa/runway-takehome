@@ -253,7 +253,7 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | Company login and recovery codes, all 9 examples | ENT-4 | e4ffcf5 | Pass | Pass | Pass | |
 | API status, all 6 examples and both incidents | INT-3 | e4ffcf5 | Pass | Pass | Pass | |
 | Retiring model, all 9 examples | INT-2 | f9f33ec, roles at 5db9ace | Pass | Pass | Pass | |
-| Policy and appeals, all 19 examples | POL-1 to POL-3 | 537b6d5, changes at 3a5c948, roles at c2b4f18 | Pass | Pass | Pass | BLD-AB, BLD-AO, notes only |
+| Policy and appeals, all 19 examples | POL-1 to POL-3 | 537b6d5, changes at 3a5c948, roles at c2b4f18 and 116ce48 | Pass | Pass | Pass | BLD-AB, note only |
 | Webhooks, all 7 examples | INT-1 | 537b6d5, fix at bcfa8ea, roles at c2b4f18 | Pass | Pass | Pass | BLD-AB, note only |
 | Changed terms, all 14 examples, and the notice on Home | ACC-4 | bcfa8ea | Pass | Pass | Pass | |
 | Email settings, all 7 examples | ACC-7 | bcfa8ea, roles at c2b4f18 | Pass | Pass | Pass | |
@@ -304,7 +304,7 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | BLD-AL | The console and the playground while the organization is closed | Fixed at c2b4f18. The closed screen has its own title in all five languages, and each page's title comes back after reopening. Was: blocking. The page had no title (WCAG 2.4.2) |
 | BLD-AM | Enterprise setup, two buttons | Fixed at c2b4f18. "Use them" and "Send it again" are named by their visible text in all five languages. Was: blocking. The names didn't contain the labels (WCAG 2.5.3) |
 | BLD-AN | Docs, "Add another note", phone | Note. It is 36 px tall on touch. That is enough for WCAG 2.5.8, but the house rule is 44 px |
-| BLD-AO | Policy, "Appeal: we have a question" | Note. Someone whose role can't answer sees that an answer is needed, but not who can give it. The other appeal examples say so. This isn't a WCAG failure |
+| BLD-AO | Policy, "Appeal: we have a question" | Fixed at 116ce48 (pull request 100). It now says who can answer, in all five languages. Was: a note only. Someone whose role can't answer wasn't told who can |
 
 What was checked:
 
