@@ -365,10 +365,6 @@ a.nav-item {
 }
 
 @media (width >= 768px) {
-  .site-actions + .menu-button {
-    margin-inline-start: 0;
-  }
-
   .menu-panel {
     --menu-edge: var(--space-24);
   }
@@ -519,6 +515,10 @@ a.nav-item {
 
 /* Tablets keep only the tab they are on. The rest is in the menu. */
 @media (width < 1024px) {
+  .site-actions {
+    display: none;
+  }
+
   .site-nav > :not([aria-current]) {
     display: none;
   }

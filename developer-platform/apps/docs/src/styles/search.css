@@ -110,10 +110,6 @@
 }
 
 @media (width < 1024px) {
-  .search-trigger + .site-actions {
-    display: none;
-  }
-
   .search-trigger ~ .menu-button,
   .search-trigger ~ .ask-trigger {
     margin-inline-start: calc(var(--space-8) - var(--header-gap));
