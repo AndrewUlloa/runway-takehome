@@ -22,6 +22,7 @@ import {
   MAX_SEED,
   MODELS,
 } from "@repo/shared/sim/request";
+import { HOME, REFERENCE_NAV } from "../api/reference";
 import { PAGES } from "./pages";
 
 const model = MODELS["gen4.5"];
@@ -96,6 +97,10 @@ function docs() {
         flatNav([group]).map(({ path }) => path),
       ),
     ),
+    section("API reference", [
+      HOME,
+      ...flatNav(REFERENCE_NAV).map(({ path }) => path),
+    ]),
     section("More", [...left]),
   ].join("");
 }
@@ -140,12 +145,16 @@ ${PAGES.filter(({ lang }) => lang !== "en")
 
 ## Optional
 
-- ${link("All pages in one file", "/llms-full.txt")}
+- ${link("All pages in one file", "/llms-full.txt")}, without the endpoint pages
 `;
 
-/** English only, so the same page isn't in the file five times. */
+/** English only, so the same page isn't in the file five times. The reference
+ * has a front page here and one file for each endpoint, because all of them
+ * together are too long to read at once. */
 export const llmsFull = () =>
-  PAGES.filter(({ lang }) => lang === "en")
+  PAGES.filter(
+    ({ lang, path }) => lang === "en" && !path.startsWith(`${HOME}/`),
+  )
     .map(({ markdown }) => markdown)
     .join("\n");
 
