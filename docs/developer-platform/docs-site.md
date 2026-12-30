@@ -16,7 +16,7 @@ This file covers how the pages are put together and how they behave. These relat
 
 ## Where each screen is
 
-435 screens, at 1440, 768 and 390 in dark and light. Page 00 of the file links to the others.
+437 screens, at 1440, 768 and 390 in dark and light. Page 00 of the file links to the others.
 
 | Page in Paper | Flow | What it holds |
 | --- | --- | --- |
@@ -65,22 +65,26 @@ Order in the right column: outline, 24, Copy for LLMs, 8, date. It stays in view
 
 ### Rounded page surface
 
-The page sits in a surface with 16 px corners. The header, side nav, surface and footer never move. Only the content inside the surface scrolls, and it is cut off at the edges, so all four corners always show.
+The page sits in a surface with 16 px corners. The header, surface and footer links never move, and the side nav scrolls by itself. Only the content inside the surface scrolls, and it is cut off at the edges, so all four corners always show.
 
 | | From 768 | Below 768 |
 | --- | --- | --- |
 | Top | 72 | 56 |
 | Sides | 12 on the right | 8 on both sides. At 390 the surface is 374 wide and its content is 340 |
-| Bottom | The footer, 56 high | 8, with no footer |
+| Bottom | 12. On desktop pages with no side nav, the footer row, 56 high | 8 |
 | Border | 1 px on all sides | 1 px on all sides |
 
-Build it as a grid with `height: 100dvh` and three rows: header, middle and footer. `main` is the only part that scrolls.
+Build it as a grid with `height: 100dvh` and three rows: header, middle and foot. With a side nav, the surface spans the last two rows, and the footer links sit under the nav in the last one. `main` is the only part of the page that scrolls.
 
 ```css
 .shell {
   display: grid;
   grid-template-rows: auto minmax(0, 1fr) auto;
   height: 100dvh;
+}
+.shell.has-side-nav .surface {
+  grid-row: 2 / 4;
+  margin-bottom: 12px;
 }
 .surface {
   overflow: clip;
@@ -114,11 +118,11 @@ Page gaps grow with the window. Use the shared variables, which hold the `clamp(
 | Panel padding | 16 | 18 | 20 |
 | Page title | 32/40 | 34/42 | 36/44 |
 
-The header, side nav, footer and the gap around the surface (12 px, or 8 px below 768) stay fixed, and so does the padding inside buttons, fields and menus.
+The header, side nav, footer links and the gap around the surface (12 px, or 8 px below 768) stay fixed, and so does the padding inside buttons, fields and menus.
 
 ## Navigation
 
-- **Header:** Docs, Models, API reference and Releases, then search, Playground, Get an API key, Ask AI and a globe button for the language. Signed-in people see Console instead of Get an API key. On phones and tablets the globe sits just before the menu button. The first link starts where the rounded surface starts, 264 from the window's left edge. Ask AI has no border or fill, like Playground, and is filled only while its panel is open. Docs analytics is in English only, so its header has no globe and no Ask AI. Log in is in the console, Help Center is in the footer, and the old Help menu is on page 99.
+- **Header:** Docs, Models, API reference and Releases, then search, Playground, Get an API key, Ask AI and a globe button for the language. Signed-in people see Console instead of Get an API key. On phones and tablets the globe sits just before the menu button. The first link starts where the rounded surface starts, 264 from the window's left edge. Ask AI has no border or fill, like Playground, and is filled only while its panel is open. Docs analytics is in English only, so its header has no globe and no Ask AI. Log in is in the console, Help is with the footer links, and the old Help menu is on page 99.
 - **Header at 768:** only the current tab shows, in every language, and the menu button opens the full list. All four tabs show from 808 in English and from 840 in the other languages. Ask AI is an icon below 1024, the same size as the globe, and is filled the same way while open.
 - **Icon lines:** every icon draws a 1 px line at any size. At 16 px, Lucide's 24 box with a 1.5 stroke gives that. At any other size, such as the 18 px globe and the 14 px breadcrumb arrow, set `absoluteStrokeWidth` and `strokeWidth={1}`. The two bars of the menu button are 1 px, and so is the X they turn into.
 - **Language menu:** the globe is 32 × 32 with an 18 px icon, and it is filled while the menu is open. The menu opens below it, with its right edge on the globe's right edge. It lists English, 日本語, 한국어, Français and Português (Brasil), with a check after the current one. Rows are 36 high, or 44 on touch.
@@ -127,11 +131,15 @@ The header, side nav, footer and the gap around the surface (12 px, or 8 px belo
 - **Edges of a scrolling list:** the side nav and long menus fade over up to 32 px where more of the list lies past the edge. Code panels do the same at their right edge, at every width. Other page content never fades. Forced colors turn the fade off. An item that takes focus scrolls clear of the fade: `scroll-padding-block: 40px` on the list.
 - **Group titles**, such as Run in production, are buttons that open and close the group.
 - **Rows with an arrow inside a group**, such as Model Routers: the whole row is one link to that section's first page. The arrow is a decoration, and the subpages show once you are in that section. It is never a second button.
-- **Footer:** one row, 56 high and always in view from 768, with links at the start and the theme switch at the end. The links are 34 px apart. The switch is a 102 × 38 pill with sun, moon and device buttons, 11 px from the window edge. Phones have no footer, because the menu ends with the same links and has the switch. The drawings show the links for a real launch: Status, Help Center, Terms and Privacy. Translated pages translate them. `llms.txt` stays on the site for crawlers, but no page links to it.
+- **Footer links and theme:** where they go depends on the page.
+  - **Desktop, with a side nav:** at the foot of that column, below the scrolling list. The links are in one row, 36 high and 20 apart, with the theme switch 8 below. Longer translations wrap to a second row.
+  - **Desktop, without a side nav:** Releases, Changelog and release posts keep a row across the page, 56 high, with links at the start and the theme switch at the end.
+  - **Tablet and phone:** only in the menu. The surface runs down to the gap.
+  - **Links:** Status, Help, Terms and Privacy, as for a real launch. Translated pages translate them. `llms.txt` stays on the site for crawlers, but no page links to it.
 
 ### Phone and tablet menu
 
-The two bars in the header turn into a cross, and one panel opens below the header with the site links and then every page. On phones the list ends with the footer's links, under a line and in the secondary text color.
+The two bars in the header turn into a cross, and one panel opens below the header with the site links and then every page. On tablets and phones the list ends with the footer links, under a line and in the secondary text color.
 
 | | Value |
 | --- | --- |
@@ -190,7 +198,7 @@ The button comes 8 px after Get an API key, and the globe follows it. On phones,
 
 | Window | How it opens | Size |
 | --- | --- | --- |
-| From 1200 | A panel beside the page, as tall as the page surface and above the footer. The page gets narrower. "On this page" becomes the bar | 360 wide, 12 gutter, radius 16 |
+| From 1200 | A panel beside the page, as tall as the page surface. The page gets narrower. "On this page" becomes the bar | 360 wide, 12 gutter, radius 16 |
 | From 1440 | The same panel can get wider | Window minus 840, 720 at most |
 | 768 to 1199 | A card over the page, with a scrim | 360 wide, 12 from the edges |
 | Below 768 | Full screen | |
@@ -276,7 +284,7 @@ English, Japanese (`/ja`), Korean (`/ko`), French (`/fr`) and Brazilian Portugue
 
 ## Accessibility
 
-- **Reading order:** header, side nav, page title, copy and date, outline, article, feedback, previous and next, footer. The right column comes before the article in the code.
+- **Reading order:** header, side nav, footer links, page title, copy and date, outline, article, feedback, previous and next. Without a side nav, the footer comes last. The right column comes before the article in the code.
 - **Headings:** one `h1` for the title, `h2` for sections, `h3` inside them. "On this page" and side nav groups are not page headings.
 - **Touch:** targets are 44 px below 1024. Two controls that can gain a fill sit at least 8 px apart.
 - **Hover:** put every hover style inside `@media (hover: hover)`. Nothing appears on hover alone.
