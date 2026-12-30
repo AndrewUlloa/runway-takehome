@@ -284,7 +284,7 @@ At $0.01 a credit, the planned gifts of 500 and 1,000 credits are worth $5 and $
 | C8 | The reward waits for the recipient's first purchase to clear, and has a monthly cap. The gift page tells the recipient that the sender may earn credits. | Proposed |
 | C9 | The sender shares the link themselves. If Runway emails the recipient, treat it as marketing, with an opt-out and postal address. A reward for sending can bring [CAN-SPAM](https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business) duties. | Law |
 | C10 | Runway's privacy policy asks people not to share someone's contact details without permission. Ask for a recipient's email only if there is no other way. | Published |
-| C11 | Turning on autobilling needs its own action, showing the threshold, amount, monthly cap and how to stop. Never a pre-ticked box at checkout. California asks for [express consent](https://www.cooley.com/news/insight/2025/2025-06-04-california-automatic-renewal-law-amendments-take-effect-on-july-1-2025) to consumer renewals. Whether it reaches top-ups or business buyers is unclear. | Law, Lawyer |
+| C11 | Turning on autobilling needs its own action, showing the threshold, amount, monthly cap and how to stop. These stay visible next to the button at every size. Never a pre-ticked box at checkout. California asks for [express consent](https://www.cooley.com/news/insight/2025/2025-06-04-california-automatic-renewal-law-amendments-take-effect-on-july-1-2025) to consumer renewals. Whether it reaches top-ups or business buyers is unclear. | Law, Lawyer |
 | C12 | Reward credits may expire, because nobody paid for them. Show "Promotional" and the exact expiry date at the offer, on the balance and in the email. The 12 months in the product plan is an example. | Law, Proposed |
 
 **Fallback:** if a lawyer rejects purchased gifts, keep the same flow and have Runway fund the gift as promotional credit. Only the balance label and expiry line change.
@@ -556,6 +556,16 @@ Files: `playground.md` at `04c8c50`, and the shared link, sharing, gift, and rep
 | DR34 | Should fix | Refund after the gift was claimed | The rule covers disputed payments, but the text only says "we refunded". Add a disputed version. Say what happens when the balance is below the gift amount: take what is there, never charge the card automatically, and send the rest to support. State the whole rule in the gift terms, so the sender can read it before creating a gift. A lawyer should confirm it (C7). |
 
 These pass: turning one link off or on, the new claimed gift text, the closed sender, the reward limit, gifts turned off, and the case numbers. Removing the 2-day estimate is fine, because intimate image and child safety reports still hide the page at once. Taking credits back from the sender, not from the person who claimed them, matches C7.
+
+### Console, autobilling setup (December 30, 2026)
+
+Files: BIL-2-02 at 390 and 1440, dark, exported at 01:00 to 01:01 UTC. The desktop version passes. The rest of the console has not been reviewed.
+
+| ID | Level | Screen | Change |
+| --- | --- | --- | --- |
+| DR35 | Must fix | Set up autobilling, phone | How to stop is below the fold while "Turn on and pay $217.75" stays in view, so someone can agree without seeing it. Put the terms in the fixed footer, directly above the button: "Adds $200 plus tax when you're below 15,000 credits, up to $1,000 a month before tax, until you turn it off in Billing." The amounts follow the fields. Do the same wherever a fixed button turns autobilling on or restarts it. |
+
+**Why.** California requires renewal terms, including how to cancel, "in visual proximity" to the request for consent: [section 17602(a)(1)](https://california.public.law/codes/business_and_professions_code_section_17602) and [section 17601](https://california.public.law/codes/business_and_professions_code_section_17601), read through a page reader on a third-party copy. The law covers people buying for personal, family or household use. Whether it reaches top-ups or developers is unclear (C11), so this is our design rule, and a lawyer should confirm the legal need.
 
 ## Design review checklist
 
