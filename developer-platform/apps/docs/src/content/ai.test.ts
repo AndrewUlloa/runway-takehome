@@ -51,6 +51,11 @@ describe("link previews", () => {
     expect(tags(PAGES[0], false)["og:image"]).toBeDefined();
   });
 
+  it("has an image for the sample gift in every language", () => {
+    const files = readdirSync(repo("apps/docs/public/og"));
+    for (const lang of LANGS) expect(files).toContain(`gift-og-${lang}.jpg`);
+  });
+
   it("stops the build when an image is missing", () => {
     expect(() =>
       socialTags(PAGES[0], { ...text, exists: () => false }),

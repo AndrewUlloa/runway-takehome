@@ -6,18 +6,9 @@ import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { useEffect, useRef, useState } from "react";
 import { STILLS } from "./clips";
+import { GIFT } from "./gifts";
 import { useGate } from "./use-gate";
 
-/** The one gift that works. The demo account is Maya Chen, and nobody can claim
- * their own gift, so someone else sends it. The amounts are proposals. */
-const GIFT = {
-  code: "k3f9a",
-  from: "Sam Rivera",
-  firstName: "Sam",
-  credits: 500,
-  reward: 250,
-  note: "Try it on your bike shop footage.",
-};
 const CLAIM_DAYS = 30;
 const DAY = 24 * 60 * 60 * 1000;
 
