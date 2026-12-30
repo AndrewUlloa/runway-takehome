@@ -214,7 +214,7 @@ Built pages are reviewed separately from the designs. A pass here covers what th
 
 ### Current results
 
-Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version was 0d50d9f when the docs were checked. Later commits may not be live. The newest check is 537b6d5 (pull request 62).
+Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version was 0d50d9f when the docs were checked. Later commits may not be live. The newest check is bcfa8ea (pull request 66).
 
 | Page | Flows | Commit | Phone | Tablet | Desktop | Open findings |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -237,7 +237,10 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | API status, all 6 examples and both incidents | INT-3 | e4ffcf5 | Pass | Pass | Pass | |
 | Retiring model, all 9 examples | INT-2 | f9f33ec | Pass | Pass | Pass | |
 | Policy and appeals, all 19 examples | POL-1 to POL-3 | 537b6d5 | Pass | Pass | Pass | BLD-AB, note only |
-| Webhooks, all 7 examples | INT-1 | 537b6d5 | Fail | Fail | Fail | BLD-AA, BLD-AB |
+| Webhooks, all 7 examples | INT-1 | 537b6d5, fix at bcfa8ea | Pass | Pass | Pass | BLD-AB, note only |
+| Changed terms, all 14 examples, and the notice on Home | ACC-4 | bcfa8ea | Pass | Pass | Pass | |
+| Email settings, all 7 examples | ACC-7 | bcfa8ea | Pass | Pass | Pass | |
+| Exports, all 7 examples, and the Export menu on Usage | USE-4, USE-5 | bcfa8ea | Fail | Fail | Fail | BLD-AC |
 
 | ID | Where | Finding |
 | --- | --- | --- |
@@ -261,8 +264,9 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | BLD-X | Security, "New people join as" | Fixed in f9f33ec. The picker is named "Projects, " and then what is chosen. Was: blocking. The visible label "Projects" was not in its name (WCAG 2.5.3) |
 | BLD-Y | Security, replacing codes | Fixed in f9f33ec. Escape goes back to the codes, however often it is pressed. Was: pressing Escape twice dropped the new codes |
 | BLD-Z | Security | Fixed in f9f33ec. The stray period in dialog names is gone, and the button is "Require it for single sign-on" |
-| BLD-AA | Webhooks, a paused webhook | **Open, blocking.** After Send a test, Turn on and Send all 212 have finished, "Send another test" shows and announces the old "Sending missed deliveries" message. The test result is never shown or announced (WCAG 4.1.3), and the button stays off. In `Webhooks.tsx`, `sentAll` is never cleared, and `noticeFor` checks it first |
+| BLD-AA | Webhooks, a paused webhook | Fixed in bd8d715. After all missed deliveries are sent, "Send another test" shows and announces its own result. Was: blocking. It showed the old "Sending missed deliveries" message and stayed off (WCAG 4.1.3) |
 | BLD-AB | Policy and webhooks, offline | Note. Buttons that are off while offline, such as Send appeal and Send a test, stay in the tab order but don't point to the offline message. Add a description, as the dialogs do |
+| BLD-AC | Exports, Change monthly exports | **Open, blocking.** If the connection drops while turning monthly exports off, the message says "Your changes weren't saved" and the main button changes to "Try again". Pressing it saves the settings and says "Monthly exports are on", the opposite of what the person asked for. Try again must repeat the step that failed, or only Turn off should change its name |
 
 What was checked:
 
@@ -272,7 +276,8 @@ What was checked:
 - **Security and the contract page, a2985ce:** the automated rules on Security, the audit log, all 15 contract examples and the open dialogs, in dark, and on six page views in light. Connecting a provider, requiring it, replacing codes, key rules, the hard cap, paying, disputing, ending, changing the contact and the log filters by keyboard. Saving with a dropped connection was checked in the hard cap and "stop requiring" dialogs only. Tab in both directions on four views at 1440, 720, 390 and 320 px, with no hidden stop. Five languages at 320 px, and WCAG text spacing at 390 px.
 - **Company login and API status, e4ffcf5, and the retiring model page, f9f33ec:** the automated rules on every example in dark, and on eight views in light. Every step by keyboard, with errors, busy states, focus after each step and what is announced. A dropped connection in the cancel dialog only. Tab in both directions at 1440, 720, 390 and 320 px, with no hidden stop. Five languages at 320 px, where these pages stay in English and are marked `lang="en"`. WCAG text spacing at 390 px.
 - **Policy, appeals and webhooks, 537b6d5:** the automated rules on every example in dark, and on six views in light. Every form, dialog, filter, row menu and secret step by keyboard, with errors, busy states, focus after each step and what is announced. A dropped connection when sending an appeal or an answer, disabling a key, creating a webhook and turning one off. Tab in both directions on seven views at 1440, 768, 720, 390 and 320 px, with no hidden stop. Six views in four languages at 320 px, where these pages stay in English and are marked `lang="en"`. WCAG text spacing at 390 px.
-- **High contrast colors:** Usage, the playground, Model Routers, the contract page, company login, API status, the retiring model page, policy and webhooks, by eye. Lists and menus were measured at a2985ce.
+- **Changed terms, email settings and exports, bcfa8ea:** the automated rules on all 28 examples, the Home notices and the open dialogs in dark, and on eight views in light. Agreeing, reminding, switches, both email dialogs, new and monthly exports, splitting a large file, canceling and retrying by keyboard, with errors, busy states, focus and what is announced. A dropped connection when agreeing, changing the address, setting slow request emails, starting an export and turning monthly exports off. Tab in both directions on eight views and four dialogs at 1440, 768, 720, 390 and 320 px, with no hidden stop. Tap areas on an emulated phone. Four languages at 320 px, where these pages and dialogs stay in English and are marked `lang="en"`. WCAG text spacing at 390 px.
+- **High contrast colors:** Usage, the playground, Model Routers, the contract page, company login, API status, the retiring model page, policy, webhooks, changed terms, email settings and exports, by eye. Lists and menus were measured at a2985ce.
 
 Not checked: VoiceOver, NVDA or any other screen reader, Safari, Firefox and real phones. What a screen reader would hear is read from the browser's accessibility tree. The rows at 66239cd were not tested again at 31746d4.
 
