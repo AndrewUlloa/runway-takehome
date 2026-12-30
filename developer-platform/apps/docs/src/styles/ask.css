@@ -451,6 +451,19 @@
   }
 }
 
+/* Focus lands here too, and the mark already shows it. */
+[data-ask-target]:focus {
+  outline: none;
+}
+
+@media (forced-colors: active) {
+  [data-ask-target],
+  [data-ask-target]:focus {
+    outline: 2px solid Highlight;
+    outline-offset: var(--space-6);
+  }
+}
+
 /* The words stay at full contrast, and only the dot pulses. */
 .ask-looking {
   display: flex;
