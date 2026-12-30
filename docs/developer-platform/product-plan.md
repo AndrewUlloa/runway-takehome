@@ -105,7 +105,8 @@ Runway has Owner, Admin, Billing admin and Developer today, all at project level
 | Create or archive projects | Yes | Yes | No | No | No |
 | Invite or remove members | Yes | Yes | No | No | No |
 | Change roles | Yes | Yes | No | No | No |
-| Accept organization or model rules, submit an appeal | Yes | Yes | No | No | No |
+| Accept organization or model rules, appeal a model restriction or suspension | Yes | Yes | No | No | No |
+| Appeal the removal of a shared creation, or send a counter-notice | Yes | Yes | Only their own | Only their own | Only their own |
 | Security settings and audit log (Enterprise) | Yes | Yes | No | No | No |
 | Transfer ownership or close the organization | Yes | No | No | No | No |
 
@@ -114,6 +115,7 @@ Changes from today, each for a reason:
 - **Billing admins can no longer manage members or roles.** Runway's docs say they can change any role, including their own. That lets a finance contact make themselves an admin.
 - **Invitations default to Developer, not Admin.** Today the default is Admin.
 - **Building Model Routers no longer comes with the Billing admin role.** Routers affect production traffic.
+- **Whoever shared a creation can appeal its removal**, even if their role has changed since. An owner or admin can do it too, for example when that person has left. Appeals about the account stay with owners and admins.
 - **Ownership can be transferred.** Today the owner cannot leave or be replaced.
 
 A person without permission sees the control disabled, the reason, and who can help. Runway already does this, and it should be the rule everywhere.
