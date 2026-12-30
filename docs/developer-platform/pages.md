@@ -1,6 +1,6 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 01:55 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 02:00 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
@@ -25,7 +25,7 @@ Rules for going live:
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility needs the light tablet screen for DOC-1 | Every page is live, and 42 of them in all five languages. Small accessibility fixes (PR 53) are next, then the other translations |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
 | 4. Playground, other pages | Build the working playground | Nothing. All 11 flows pass flow. Eight small differences from the drawings are open in the visual review | All seven pages are live, with the corrected copyright claim form. The new Compare states (PR 47) are in the next publish. Sending gifts and sharing comparisons can now be built |
-| 5. Console, later pages | Build billing, limits and key pages; Build team and organization pages; Build remaining console pages (API status and retired models are built, then policy and webhooks) | Every drawn page passes all three reviews, so nothing drawn is waiting on design. Changed terms and account settings (ACC-4, ACC-7) are in review. Overview and large exports (USE-4, USE-5) have no screens yet, and Design API key console owns them | Project settings, Model Routers and the console translations are live. The other pages are split over three threads and underway |
+| 5. Console, later pages | Build billing, limits and key pages; Build team and organization pages; Build remaining console pages (API status and retired models are built, then policy and webhooks) | Every drawn page passes all three reviews, so nothing drawn is waiting on design. Changed terms, email settings and the team overview (ACC-4, ACC-7, USE-4) pass flow and wait for the other reviews. Large exports (USE-5) needs one fix from Design API key console | Project settings, Model Routers and the console translations are live. The other pages are split over three threads and underway |
 | 6. Enterprise | Build remaining console pages | Nothing. All five flows pass all three reviews | Security is live. Contracts and overdue invoices (PR 50) are in the next publish. Company login (PR 51) is built too, and the setup checklist is with the team pages |
 
 ## Live now
@@ -145,7 +145,7 @@ The visual failures are five findings for the playground as a whole, not one for
 
 ## 5. Console, later pages
 
-The flow review has read 29 of these flows as designs: all 29 pass. ACC-4 and ACC-7 are drawn and waiting for it. USE-4 and USE-5 in the third release have no screens yet, and Design API key console draws them.
+Every one of these flows is drawn and has a flow review: 32 pass, and USE-5 fails on one point (T87).
 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
@@ -157,13 +157,13 @@ The flow review has read 29 of these flows as designs: all 29 pass. ACC-4 and AC
 | Project settings and environments, `/console/settings` | PRJ-2, PRJ-3 | R2 | Passes all three. Live |
 | Model Routers, `/console/routers` | PRJ-4 | R2 | The design passes all three. Live, in English only. The accessibility fix (BLD-S) is in PR 55. The notice about a retiring model waits for the retired models pages |
 | Webhooks | INT-1 | R2 | Passes all three |
-| Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | POL-2 and POL-3 pass all three. ACC-4 passes accessibility, visual and flow open |
+| Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | POL-2 and POL-3 pass all three. ACC-4 passes flow and accessibility, visual open |
 | Retired models, `/console/retiring` | INT-2 | R2 | Passes all three. Built, PR 55 (`f9f33ec`), open. Opens from Help, not from a notice on Home. Left out: finding the requests and comparing both results, because the demo has none that match |
-| Email settings | ACC-7 | R2 | Passes accessibility, visual and flow open |
+| Email settings | ACC-7 | R2 | Passes flow and accessibility, visual open |
 | Members and invitations | ACC-3, ACC-5, ACC-6 | R3 | Passes all three |
 | Member requests | ACC-8 | R3 | Passes all three |
-| Overview | USE-4 | R3 | Not drawn |
-| Large and scheduled exports | USE-5 | R3 | Not drawn |
+| Team overview | USE-4 | R3 | Passes flow, visual and accessibility open |
+| Large and scheduled exports | USE-5 | R3 | Fails flow: it sends people with a large export to an API that only gives daily totals (T87) |
 | A leaver's keys | KEY-6 | R3 | Passes all three |
 | Connections | PLY-6 | R3 | Not in the console plan |
 
