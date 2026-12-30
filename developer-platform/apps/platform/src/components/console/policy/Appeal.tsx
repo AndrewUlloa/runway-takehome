@@ -39,6 +39,7 @@ export function AppealForm({
       ? [
           [t("Decision"), t("Creation removed")],
           [t("Shared"), monthDay(TIMES.shared)],
+          [t("Removed"), moment(TIMES.removed)],
           rule,
         ]
       : example === "model"
@@ -73,9 +74,7 @@ export function AppealForm({
           ]
         : [
             t("If the suspension stays"),
-            t(
-              "Your plan is canceled, fees already paid aren't refunded, and you lose access to the account and its assets.",
-            ),
+            `${t("Your plan is canceled, fees already paid aren't refunded, and you can't use your remaining credits.")} ${t("You also lose access to the account and its assets.")}`,
           ];
   return (
     <form

@@ -52,6 +52,7 @@ export const TIMES = {
   received: at(1, 19, 4, 40),
   answered: at(1, 20, 11, 26),
   decided: at(1, 21, 8, 15),
+  removed: at(1, 10, 9, 20),
   removedReceived: at(1, 11, 5, 20),
   removedDecided: at(1, 13, 6, 5),
   accessEnds: at(2, 20),
