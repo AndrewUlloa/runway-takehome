@@ -131,13 +131,14 @@ All five languages: the Quickstart is live in all five, and so are 42 more docs 
 | --- | --- | --- | --- | --- | --- | --- |
 | Model workspace | `/playground/{model}` | PLY-3 | Fail | Pass | Pass | Yes |
 | Compare models | `/playground/compare` | PLY-10 | Fail | Pass | Not reviewed | Yes |
+| ID or age check by location | Opens over the playground | PLY-2 | Open | Pass | Pass | No. Drawn in 12 states and confirmed by legal, but never built. Found on December 30 at 02:25 UTC and sent to Build the working playground |
 | Past runs | `/playground/history` | PLY-3 | Not reviewed | Pass | Not reviewed | Yes |
 | Import from Runway | Opens over the playground | PLY-6 | Fail | Pass | Not reviewed | Yes |
 | Shared by me | `/playground/shared` | PLY-11 | Fail | Pass | Not reviewed | Yes |
 | Public creation, with report | `/share/{id}` | PLY-7, PLY-9 | Fail | Pass | PLY-7 design passes. PLY-9 design passes. The built page is not reviewed | Yes |
 | Gift | `/gift/{code}` | PLY-8 | Fail | Pass | Design passes. The built page is not reviewed | Yes |
 
-All of these are live at `188cf6e`. The flow review used every page and they work, and the copyright claim form (D5) is fixed. Four minor points, D6 to D9, are open. The share dialog and share menu designs (PLY-7) pass accessibility on phone, tablet and desktop (`47be041`). PR 56 was built before that fix, so its share dialog still has to be compared with the final drawings. The gift screens (PLY-8) and the report and appeal forms (PLY-9) now pass accessibility as designs (`4b2ae40`). The chosen filter was made stronger for that, so the built Gifts, History and Shared pages have to match it. The built share pages have no accessibility review yet. The visual review listed eight small differences, which the playground build thread is fixing. Compare and the copyright claim form are in English only until they are translated. The Markdown responses are confirmed on the live site.
+All of these except the ID or age check are live at `188cf6e`. The flow review used every page and they work, and the copyright claim form (D5) is fixed. Four minor points, D6 to D9, are open. The share dialog and share menu designs (PLY-7) pass accessibility on phone, tablet and desktop (`47be041`). PR 56 was built before that fix, so its share dialog still has to be compared with the final drawings. The gift screens (PLY-8) and the report and appeal forms (PLY-9) now pass accessibility as designs (`4b2ae40`). The chosen filter was made stronger for that, so the built Gifts, History and Shared pages have to match it. The built share pages have no accessibility review yet. The visual review listed eight small differences, which the playground build thread is fixing. Compare and the copyright claim form are in English only until they are translated. The Markdown responses are confirmed on the live site.
 
 Three differences from the drawings to settle: the demo's gift comes from Sam Rivera, because everyone is signed in as Maya Chen. Results are labeled stills with no video player, because the demo has no sample videos. "Log in and claim" can now open the log in page, built in PR 36.
 
