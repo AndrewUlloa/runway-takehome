@@ -5,7 +5,7 @@ import { needsTerms } from "@repo/shared/sim/store";
 import { useDemo } from "@repo/shared/sim/use-demo";
 import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
 import { useRef, useState } from "react";
-import { termsStep } from "../terms";
+import { askAdminStep, mayAccept, termsStep } from "../terms";
 import { useLogIn } from "./log-in";
 import { type SignUpStep, signUpSteps } from "./sign-up-steps";
 
@@ -56,15 +56,19 @@ export function useGate(returnTo?: () => HTMLElement | null) {
       copy: copy.signUp,
       onDone: () => (termsDue ? setStep("terms") : finish()),
     }),
-    terms: () =>
-      termsStep({
+    terms: () => {
+      const onDecline = () => setOpen(false);
+      if (state && !mayAccept(state))
+        return askAdminStep({ text, state, onDecline });
+      return termsStep({
         text,
         title: copy.terms ?? "",
         agreed,
         setAgreed,
         onAgree: finish,
-        onDecline: () => setOpen(false),
-      }),
+        onDecline,
+      });
+    },
   };
 
   return {

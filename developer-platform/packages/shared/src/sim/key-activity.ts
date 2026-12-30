@@ -1,0 +1,242 @@
+// What a key's own page shows about its requests, and the examples of the days
+// when a key needs attention.
+
+import { lastUpdate, requestsOf } from "./console/ledger";
+import { loadSample } from "./console/load-sample";
+import { type ApiKey, DAY_MS } from "./keys";
+import { changeOrganization } from "./organization";
+import { FIRST_PROJECT } from "./projects";
+import { changeKey, HOUR_MS, usedOldKey } from "./rotation";
+import { type DemoState, emptyState } from "./store";
+
+const HOURS = 6;
+
+interface Used {
+  /** 0 when nothing has. */
+  lastUsedAt: number;
+  /** Requests in the last hour. */
+  hour: number;
+}
+
+export interface KeyActivity {
+  /** The last full hours, newest first. */
+  hours: { start: number; made: number }[];
+  lastUsedAt: number;
+  /** Requests in the last 24 hours. */
+  day: number;
+  /** Credits in the last 24 hours. */
+  spent: number;
+  /** The old key's own requests, and the new key's, after a rotation. */
+  old: Used;
+  fresh: Used;
+}
+
+const hoursBefore = (now: number, countIn: (start: number) => number) =>
+  Array.from({ length: HOURS }, (_, index) => {
+    const start = lastUpdate(now) - (index + 1) * HOUR_MS;
+    return { start, made: countIn(start) };
+  });
+
+export function activityOf(
+  state: DemoState,
+  key: ApiKey,
+  now: number,
+): KeyActivity {
+  const requests = requestsOf(
+    state,
+    key.projectId ?? FIRST_PROJECT,
+    now,
+    2,
+  ).filter(({ keyId }) => keyId === key.id);
+  const used = (list: typeof requests): Used => ({
+    lastUsedAt: list[0]?.sentAt ?? 0,
+    hour: list.filter(({ sentAt }) => sentAt > now - HOUR_MS).length,
+  });
+  const today = requests.filter(({ sentAt }) => sentAt >= now - DAY_MS);
+  return {
+    hours: hoursBefore(
+      now,
+      (start) =>
+        requests.filter(
+          ({ sentAt }) => sentAt >= start && sentAt < start + HOUR_MS,
+        ).length,
+    ),
+    lastUsedAt: Math.max(key.lastUsedAt ?? 0, requests[0]?.sentAt ?? 0),
+    day: today.length,
+    spent: today
+      .filter(({ trial }) => !trial)
+      .reduce((sum, { charged }) => sum + charged, 0),
+    old: used(requests.filter((one) => usedOldKey(key, one))),
+    fresh: used(requests.filter((one) => !usedOldKey(key, one))),
+  };
+}
+
+export const KEY_EXAMPLES = [
+  "tomorrow",
+  "failing",
+  "unused",
+  "switching",
+  "quiet",
+  "cap-near",
+  "cap-reached",
+  "rule",
+  "failed",
+  "no-answer",
+] as const;
+export type KeyExampleId = (typeof KEY_EXAMPLES)[number];
+
+export const isKeyExample = (id: string | null): id is KeyExampleId =>
+  KEY_EXAMPLES.includes(id as KeyExampleId);
+
+export interface KeyExample {
+  state: DemoState;
+  keyId: string;
+  activity: KeyActivity;
+  /** Credits this month, by key. */
+  used: Record<string, number>;
+  /** What happens to the first change. */
+  first?: "failed" | "unknown";
+  /** Where the old key's requests came from. */
+  from?: { app: string; version: string };
+}
+
+const endOfDay = (time: number) => new Date(time).setHours(23, 59, 59, 0);
+
+/** One key of the example account. A visitor sees it without changing their
+ * own account. */
+export function keyExample(
+  { account }: Pick<DemoState, "account">,
+  id: KeyExampleId,
+  now: number,
+): KeyExample {
+  const sample = loadSample({ ...emptyState(), account }, now);
+  const from = (
+    keyId: string,
+    made: number[],
+    change: Partial<ApiKey>,
+    activity: Partial<KeyActivity>,
+  ): KeyExample => {
+    const none = { lastUsedAt: 0, hour: 0 };
+    let index = 0;
+    return {
+      state: changeKey(sample, keyId, (key) => ({ ...key, ...change })),
+      keyId,
+      used: {},
+      activity: {
+        hours: hoursBefore(now, () => made[index++] ?? 0),
+        lastUsedAt: now,
+        day: 0,
+        spent: 0,
+        old: none,
+        fresh: none,
+        ...activity,
+      },
+    };
+  };
+  const web = "sample-production-web";
+  const worker = "sample-render-worker";
+  const load = "sample-load-test";
+  const busy = [51, 52, 47, 55, 49, 44];
+  const steady = [26, 27, 24, 29, 25, 23];
+  const minutes = (count: number) => now - count * 60 * 1000;
+
+  if (id === "tomorrow")
+    return from(
+      worker,
+      steady,
+      { expiresAt: endOfDay(now + DAY_MS) },
+      { day: 612, spent: 642 },
+    );
+  if (id === "failing")
+    return from(
+      "sample-hackathon",
+      [3, 2, 1, 2, 1, 2],
+      {},
+      { lastUsedAt: minutes(2), day: 38 },
+    );
+  if (id === "unused")
+    return from(
+      "sample-prototype",
+      [],
+      {
+        name: "Old test",
+        createdAt: now - 166 * DAY_MS,
+        expiresAt: endOfDay(now + 14 * DAY_MS),
+      },
+      { lastUsedAt: now - 92 * DAY_MS },
+    );
+  if (id === "switching" || id === "quiet") {
+    const quiet = id === "quiet";
+    return {
+      ...from(
+        web,
+        busy,
+        {
+          last4: "9c71",
+          createdAt: now - 2 * DAY_MS,
+          expiresAt: now + 88 * DAY_MS,
+          rotation: {
+            at: now - 2 * DAY_MS,
+            last4: "4f2a",
+            until: now + DAY_MS,
+            latest: null,
+            copiedAt: now - 2 * DAY_MS,
+          },
+        },
+        {
+          day: 1210,
+          spent: 1210,
+          old: {
+            lastUsedAt: minutes(quiet ? 6 * 60 : 1),
+            hour: quiet ? 0 : 46,
+          },
+          fresh: { lastUsedAt: now, hour: quiet ? 51 : 5 },
+        },
+      ),
+      from: quiet ? undefined : { app: "Node.js SDK", version: "3.2" },
+    };
+  }
+  if (id === "cap-near" || id === "cap-reached") {
+    const near = id === "cap-near";
+    return {
+      ...from(
+        load,
+        near ? [31] : [14, 22, 31],
+        {
+          caps: [{ at: 0, credits: 500 }],
+          createdAt: now - 45 * DAY_MS,
+          expiresAt: now + 45 * DAY_MS,
+        },
+        {
+          lastUsedAt: near ? now : minutes(2),
+          day: near ? 31 : 67,
+          spent: near ? 60 : 160,
+        },
+      ),
+      used: { [load]: near ? 400 : 500 },
+    };
+  }
+  if (id === "rule") {
+    const example = from(worker, steady, {}, { day: 612, spent: 642 });
+    return {
+      ...example,
+      state: changeOrganization(example.state, {
+        rules: { days: 90, creators: "developers" },
+      }),
+    };
+  }
+  return {
+    ...from(
+      web,
+      busy,
+      {},
+      {
+        lastUsedAt: minutes(2),
+        day: 1210,
+        spent: 1210,
+        old: { lastUsedAt: minutes(2), hour: 51 },
+      },
+    ),
+    first: id === "failed" ? "failed" : "unknown",
+  };
+}

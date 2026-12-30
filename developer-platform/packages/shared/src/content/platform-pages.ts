@@ -364,6 +364,28 @@ ${linked("See your keys in [API keys].", ROUTES.keys)}
 `,
   }),
   ...page({
+    path: ROUTES.enterprise,
+    title: "Enterprise setup",
+    summary:
+      "Ask about a contract, try a pilot, follow the signatures and set up your organization.",
+    description: "See how a sample organization moves to a contract.",
+    art: CONSOLE_ART,
+    related: [ROUTES.contract, ROUTES.security, ROUTES.members],
+    body: (t, linked) => `
+${t("Ask about contracts, invoices, single sign-on and higher limits. Your keys and credits stay as they are until you sign something.")}
+
+- **${t("Pilot")}.** ${t("It has its own credits and an end date. When either runs out, requests stop and nothing is charged.")}
+- **${t("Signing")}.** ${t("Both sides sign, and the contract starts on its date.")}
+- **${t("Setup")}.** ${t("Connect single sign-on, add an invoice contact, invite your team, move your project and create a key. Moving a project changes only what pays for it.")}
+
+${t("Choose an example to see the page on a later day.")}
+
+${t("This page is a proposal. The contract and prices are made up, and nothing is sent.")}
+
+${linked("See what a contract looks like later in [Billing with a contract].", ROUTES.contract)}
+`,
+  }),
+  ...page({
     path: ROUTES.contract,
     title: "Billing with a contract",
     summary:
@@ -482,6 +504,70 @@ ${t("Everything here is simulated. The address is a fixed example, the secret si
 `,
   }),
   ...page({
+    path: ROUTES.terms,
+    title: "Changed terms",
+    summary:
+      "How the console could tell you about new terms, and ask you to agree.",
+    description: "See an example of how new terms could be announced.",
+    art: CONSOLE_ART,
+    related: [ROUTES.policy, ROUTES.console, ROUTES.credits],
+    body: (t, linked) => `
+${t("Runway's terms aren't really changing. This page shows how the console could tell you when they do.")}
+
+1. ${t("Compare each change with how it works now.")}
+2. ${t("See what pauses if you don't agree, and what keeps working.")}
+3. ${t("Agree, or come back before the date.")}
+
+${t("Existing keys keep working either way. Price changes wait until you agree.")}
+
+${linked("Choose an example to see another day, or how it works in an organization. [Policy] lists other decisions about your account.", ROUTES.policy)}
+
+${t("Everything here is made up. Your answer isn't saved and binds you to nothing.")}
+`,
+  }),
+  ...page({
+    path: ROUTES.emails,
+    title: "Email settings",
+    summary: "Choose what the console emails you about.",
+    description: "Try a proposal for email settings in the console.",
+    art: CONSOLE_ART,
+    related: [ROUTES.status, ROUTES.usage, ROUTES.console],
+    body: (t, linked) => `
+${t("Choose which emails you get. A few are always on, because you need them to keep your app running.")}
+
+- ${t("Slow requests: choose a model, a key and how slow is too slow.")}
+- ${linked("Problems at Runway: these follow the [API status] page.", ROUTES.status)}
+- ${t("Tips and developer updates: off until you turn them on.")}
+
+${t("You can also change the address. A code goes to the new one, and the old one works until you enter it.")}
+
+${t("Everything here is simulated. The addresses and the code are samples, no email is sent, and your choices last until you leave the page.")}
+`,
+  }),
+  ...page({
+    path: ROUTES.exports,
+    title: "Exports",
+    summary: "Download larger usage files, or get one every month.",
+    description: "Export the demo account's usage by day, hour or request.",
+    art: CONSOLE_ART,
+    related: [ROUTES.usage, ROUTES.requests, ROUTES.emails],
+    body: (t, linked) => `
+${t("Export usage for one project or all of them.")} ${t("The totals match the Usage page.")}
+
+1. ${t("Choose the dates, and a row for each day, hour or request.")}
+2. ${t("Choose CSV or JSON Lines.")}
+3. ${t("Download the file when it's ready.")}
+
+${t("One file holds 25,000 rows. A longer export can be split into a file for each month.")}
+
+${t("A monthly export prepares the month before on the 1st.")}
+
+${linked("For a quick download of what you see now, use Export on [Usage].", ROUTES.usage)}
+
+${t("Everything here is simulated. Files are made in your browser from sample usage, and no email is sent.")}
+`,
+  }),
+  ...page({
     path: ROUTES.policy,
     title: "Policy",
     summary:
@@ -505,14 +591,14 @@ ${t("This page is a proposal. Its decisions are made up, and the appeal is a fix
     path: ROUTES.overview,
     title: "Overview",
     summary:
-      "The people and projects of an organization, and what your role lets you do.",
-    description: "A sample organization's people and projects.",
+      "Every project in an organization side by side, with what changed and what needs attention.",
+    description: "A sample organization's projects, side by side.",
     art: CONSOLE_ART,
     related: [ROUTES.members, ROUTES.keys, ROUTES.usage],
     body: (t, linked) => `
-${t("This page appears once a second person joins.")} ${t("It lists your projects, with their keys and credits for the last 30 days.")}
+${t("This page appears once an organization has a second person and a second project.")} ${t("It compares the credits, requests and success of the projects you can see.")}
 
-${t("Owners and admins see what is new for a team. Everyone else sees what their role lets them do.")}
+${t("Below them are the projects that changed most, keys that expire soon, and caps that were reached.")}
 
 ${t("Everything here is simulated.")}
 
@@ -700,6 +786,7 @@ export const UNLISTED = [
   ROUTES.shared,
   ROUTES.import,
   ROUTES.gifts,
+  ROUTES.idCheck,
   ROUTES.join,
   ROUTES.left,
   "/playground/[model]",

@@ -201,18 +201,17 @@ function Runs({ state }: { state: DemoState }) {
           { value: "videos", label: t("Videos") },
           { value: "unfinished", label: t("Didn't finish") },
         ]}
+        found={
+          found.length === 0
+            ? t("No runs")
+            : count(found.length, "{count} run", "{count} runs")
+        }
         onFilter={setFilter}
         onSearch={setSearch}
         placeholder={t("Search runs")}
         search={search}
         searchRef={field}
       />
-      <p className="visually-hidden" role="status">
-        {(query || filter !== "all") &&
-          (found.length === 0
-            ? none()
-            : count(found.length, "{count} run", "{count} runs"))}
-      </p>
       {found.length === 0 ? (
         <ListMessage
           actions={

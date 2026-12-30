@@ -465,6 +465,13 @@ export const REOPEN_DAYS = 30;
 export const reopenUntil = ({ at }: { at: number }) =>
   at + REOPEN_DAYS * DAY_MS;
 
+/** Shared pages that anyone can open. All of them are off while the organization
+ * is closed, and the same ones are back once it reopens. */
+export const liveLinks = (state: DemoState) =>
+  organizationOf(state).closed
+    ? []
+    : state.shares.filter(({ id, on }) => on && !state.reported.includes(id));
+
 /** Turns off every key and autobilling. People, projects and credits stay on record. */
 export function close(state: DemoState, now = Date.now()): DemoState {
   const { closedKeys } = organizationOf(state);

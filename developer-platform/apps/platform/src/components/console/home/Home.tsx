@@ -17,6 +17,7 @@ import {
 } from "@repo/shared/sim/console/usage";
 import { type ApiKey, DAY_MS } from "@repo/shared/sim/keys";
 import { FIRST_PROJECT } from "@repo/shared/sim/projects";
+import { daysUntil } from "@repo/shared/sim/rotation";
 import { balance } from "@repo/shared/sim/store";
 import { purchaseLimit } from "@repo/shared/sim/tiers";
 import { ButtonLink } from "@repo/shared/ui/button";
@@ -307,11 +308,14 @@ function attention(keys: readonly ApiKey[], now: number, text: Text): Row[] {
   return keys.flatMap((key): Row[] => {
     const { id, name, disabledAt, expiresAt, lastUsedAt } = key;
     if (disabledAt !== null || expiresAt === null) return [];
-    const days = Math.ceil((expiresAt - now) / DAY_MS);
+    const days = Math.max(
+      expiresAt > now ? 1 : -Infinity,
+      daysUntil(expiresAt, now),
+    );
     if (days > EXPIRING_DAYS || days < -DAYS) return [];
     const action = {
       label: t("View key"),
-      href: `${to(ROUTES.keys)}#more-${id}`,
+      href: `${to(ROUTES.keys)}?key=${encodeURIComponent(id)}`,
     };
     if (expiresAt <= now)
       return [

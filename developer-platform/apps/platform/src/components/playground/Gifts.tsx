@@ -35,7 +35,7 @@ type Filter = "all" | "waiting" | "claimed" | "returned";
 
 /** Every gift the person has sent. It never says who claimed one. */
 export const Gifts = localized(function Gifts() {
-  const { t } = useText();
+  const { t, count } = useText();
   const state = useDemo();
   const logIn = useLogIn();
   const demo = useDemoState();
@@ -146,6 +146,11 @@ export const Gifts = localized(function Gifts() {
               { value: "claimed", label: t("Claimed") },
               { value: "returned", label: t("Returned") },
             ]}
+            found={
+              found.length === 0
+                ? t("No gifts")
+                : count(found.length, "{count} gift", "{count} gifts")
+            }
             onFilter={setFilter}
           />
           {found.length === 0 ? (
@@ -192,8 +197,13 @@ export const Gifts = localized(function Gifts() {
           code={open === "new" ? undefined : open}
           onClose={() => setOpen(null)}
           returnTo={() =>
-            document.getElementById(`gift-${open}`)?.querySelector("button") ??
-            document.querySelector<HTMLElement>("[data-gift]")
+            // A gift that was taken back has no menu, and may not be listed.
+            document
+              .getElementById(`gift-${open}`)
+              ?.querySelector<HTMLElement>("button, h2[tabindex]") ??
+            document.querySelector<HTMLElement>(
+              open === "new" ? "[data-gift]" : "main [aria-pressed=true]",
+            )
           }
         />
       )}
@@ -226,7 +236,12 @@ function Row({
     <li className={ROW} id={`gift-${gift.code}`}>
       <Thumb icon="gift" />
       <div className="min-w-0 flex-1">
-        <h2 className="font-medium">{amount}</h2>
+        <h2
+          className="font-medium"
+          tabIndex={status === "waiting" ? undefined : -1}
+        >
+          {amount}
+        </h2>
         <p className={`${quiet} wrap-anywhere max-md:hidden`}>
           {gift.note || t("No note")}
         </p>
@@ -241,7 +256,12 @@ function Row({
         <p className={quiet}>{words[1]}</p>
       </div>
       {status === "waiting" ? (
-        <RowMenu label={t("More for: {title}", { title: amount })}>
+        <RowMenu
+          label={t("More actions for {credits} gift, {date}", {
+            credits: amount,
+            date: monthDay(gift.createdAt),
+          })}
+        >
           <CopyItem text={`${location.origin}${to(giftPath(gift.code))}`}>
             {t("Copy link")}
           </CopyItem>

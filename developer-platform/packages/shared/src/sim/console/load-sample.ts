@@ -89,9 +89,16 @@ export function refreshSample(state: DemoState, now = Date.now()): DemoState {
     ...next,
     keys: state.keys.map((key) => {
       const from = samples.get(key.id);
-      return from && key.disabledAt === null
-        ? { ...key, ...datesOf(from, lastUsed, now) }
-        : key;
+      if (!from || key.disabledAt !== null) return key;
+      const dates = datesOf(from, lastUsed, now);
+      // An expiry that the visitor changed stays.
+      const changed =
+        key.expiresAt !== datesOf(from, lastUsed, sample.at).expiresAt;
+      return {
+        ...key,
+        ...dates,
+        expiresAt: changed ? key.expiresAt : dates.expiresAt,
+      };
     }),
   };
 }
