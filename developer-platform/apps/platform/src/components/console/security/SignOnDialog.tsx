@@ -276,7 +276,7 @@ export function SignOnDialog({
         <CopyButton
           label={t("Copy codes")}
           onCopied={saveCodes}
-          size="page"
+          size="lg"
           text={codes.join("\n")}
           variant="secondary"
         >
@@ -287,7 +287,7 @@ export function SignOnDialog({
             download("runway-recovery-codes.txt", codes.join("\n"));
             saveCodes();
           }}
-          size="page"
+          size="lg"
           variant="secondary"
         >
           <Download aria-hidden size={16} strokeWidth={1.5} />
@@ -452,12 +452,15 @@ export function SignOnDialog({
               action={
                 <CopyButton
                   label={t("Copy details for IT")}
+                  plain
+                  size="page"
                   text="Runway Dev, single sign-on: map the email attribute to user.email."
                   variant="secondary"
                 >
                   {t("Copy details for IT")}
                 </CopyButton>
               }
+              beside
               title={t("{provider} didn't send your email address", {
                 provider: name,
               })}

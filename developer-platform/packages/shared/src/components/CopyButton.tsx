@@ -25,6 +25,9 @@ interface Props {
   children?: string;
   /** Shows icons without a visible label, for tight spots. */
   iconOnly?: boolean;
+  /** Leaves out the icon until the text is copied, and never gets narrower, so
+   * text beside it stays still. */
+  plain?: boolean;
   variant?: "primary" | "secondary" | "attached";
   size?: "md" | "lg" | "page" | "split-start" | "attached";
   /** Gets focus when its dialog opens. */
@@ -54,9 +57,12 @@ export type CopyStatus = keyof typeof COPY_ICONS;
  * copied. */
 export function CopyState({
   state,
+  plain = false,
   children,
 }: {
   state: CopyStatus;
+  /** Leaves out the icon until something is copied. */
+  plain?: boolean;
   children: ReactNode;
 }) {
   const reduceMotion = useReducedMotion();
@@ -72,7 +78,9 @@ export function CopyState({
           key={state}
           transition={reduceMotion ? COPY_MOTION.reduced : COPY_MOTION.spring}
         >
-          <Icon aria-hidden size={16} strokeWidth={1.5} />
+          {!(plain && state === "idle") && (
+            <Icon aria-hidden size={16} strokeWidth={1.5} />
+          )}
           {children}
         </m.span>
       </AnimatePresence>
@@ -86,6 +94,7 @@ export function CopyButton({
   words,
   children,
   iconOnly = false,
+  plain,
   variant,
   size = "md",
   autofocus,
@@ -100,14 +109,20 @@ export function CopyButton({
 
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const measure = useCallback((node: HTMLSpanElement | null) => {
-    if (!node) return;
-    const observer = new ResizeObserver(([entry]) =>
-      setWidth(Math.ceil(entry.contentRect.width)),
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
+  const measure = useCallback(
+    (node: HTMLSpanElement | null) => {
+      if (!node) return;
+      const observer = new ResizeObserver(([entry]) => {
+        const next = Math.ceil(entry.contentRect.width);
+        setWidth((before) =>
+          plain && before !== "auto" ? Math.max(before, next) : next,
+        );
+      });
+      observer.observe(node);
+      return () => observer.disconnect();
+    },
+    [plain],
+  );
 
   const show = (next: "copied" | "failed", duration: number) => {
     clearTimeout(timer.current);
@@ -155,12 +170,12 @@ export function CopyButton({
       >
         <m.span
           animate={{ width }}
-          className="copy-clip"
+          className={cn("copy-clip", plain && "justify-center")}
           initial={false}
           transition={transition}
         >
           <span className="copy-measure" ref={measure}>
-            <CopyState state={state}>
+            <CopyState plain={plain} state={state}>
               {!iconOnly && <span>{visible[state]}</span>}
             </CopyState>
           </span>
