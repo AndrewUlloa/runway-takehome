@@ -12,6 +12,7 @@ import {
   balance,
   type DemoState,
   emptyState,
+  MINIMUM_PURCHASE_CREDITS,
   needsTerms,
   TRIAL_CREDITS,
 } from "../../sim/store";
@@ -32,6 +33,7 @@ import { useNow, useOnline } from "./hooks";
 import { DownloadLink, ResultPane } from "./ResultPane";
 import { Settings } from "./Settings";
 import { type SignUpStep, signUpSteps } from "./sign-up-steps";
+import { trialEnds } from "./trial";
 
 const VIEWS = [
   { id: "input", label: "Input" },
@@ -66,7 +68,7 @@ type Step = SignUpStep | "terms" | "code";
 
 function Workspace({ state, search }: { state: DemoState; search: string }) {
   const text = useText();
-  const { t, to, credits, dollars, trialCredits } = text;
+  const { t, to, credits, dollars, monthDay, trialCredits } = text;
   const [initial] = useState(() => {
     const params = new URLSearchParams(search);
     const run = state.runs.find(({ id }) => id === params.get("run"));
@@ -112,6 +114,8 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
   const ready = state.account !== null && !needsTerms(state);
   const source =
     funds.trial >= cost ? "trial" : funds.paid >= cost ? "paid" : null;
+
+  const short = ready && !source && !active;
 
   const change = (next: GenerationRequest) => {
     setRequest(next);
@@ -213,15 +217,26 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
           ? t("This request wasn't allowed. It used {credits}.", {
               credits: credits(task.credits),
             })
-          : t("Something went wrong on our side. You weren't charged."),
+          : t("We couldn't finish this result. You weren't charged."),
       CANCELLED: t("Run cancelled."),
     }[task.status];
   };
 
   const creditNote = () => {
-    if (active && task)
-      return t("{credits} reserved for this run.", {
-        credits: credits(task.credits),
+    const end = trialEnds(state, now);
+    const date = end === null ? "" : monthDay(end);
+    // Credits held by the open run are already taken off.
+    if (active && run?.source === "trial" && date)
+      return t("{credits} left after this run, until {date}", {
+        credits: trialCredits(funds.trial),
+        date,
+      });
+    if (active && run)
+      return t("{credits} will be left after this run.", {
+        credits:
+          run.source === "trial"
+            ? trialCredits(funds.trial)
+            : credits(funds.paid),
       });
     if (!state.account) {
       return t("Sign up first to get {count} trial credits.", {
@@ -231,6 +246,11 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
     if (!ready)
       return t("Accept the terms to get {count} trial credits.", {
         count: String(TRIAL_CREDITS),
+      });
+    if (source === "trial" && date)
+      return t("{credits} left, until {date}", {
+        credits: trialCredits(funds.trial),
+        date,
       });
     if (source === "trial") {
       return t("{credits} will be left after this run.", {
@@ -243,9 +263,9 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
           "You have {trial} left, so this run uses your balance. {credits} will be left.",
           { trial, credits: credits(funds.paid - cost) },
         )
-      : t("You have {trial} left. This run needs {cost}.", {
+      : t("You have {trial} left. The smallest purchase is {amount}.", {
           trial,
-          cost: String(cost),
+          amount: dollars(MINIMUM_PURCHASE_CREDITS / 100, 0),
         });
   };
 
@@ -259,7 +279,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
     >
       {t("Cancel run")}
     </Button>
-  ) : ready && !source ? (
+  ) : short ? (
     <ButtonLink
       data-run
       href={`${to(ROUTES.credits)}?add`}
@@ -273,6 +293,10 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
     <Button data-run key="run" onClick={submit} size="lg" variant="primary">
       {ready && source === "paid" ? t("Run with my balance") : t("Run")}
     </Button>
+  );
+
+  const code = (
+    <CodePane paid={state.purchasedCredits > 0} request={request} task={task} />
   );
 
   const steps: Record<Step, () => DialogStep> = {
@@ -294,11 +318,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
       title: t("Code for this run"),
       size: "drawer",
       actions: null,
-      children: (
-        <div className="-mx-1 min-h-0">
-          <CodePane request={request} task={task} />
-        </div>
-      ),
+      children: <div className="-mx-1 min-h-0">{code}</div>,
     }),
   };
 
@@ -355,12 +375,17 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
           )}
           <div>
             <p className="font-medium">
-              {credits(cost)} ({dollars(cost / 100)})
+              {short
+                ? t("This run needs {credits} ({price})", {
+                    credits: credits(cost),
+                    price: dollars(cost / 100),
+                  })
+                : `${credits(cost)} (${dollars(cost / 100)})`}
             </p>
             <p className="text-secondary text-text-secondary">{creditNote()}</p>
           </div>
           {runControl}
-          <p className="text-secondary text-text-secondary">
+          <p className="text-center text-secondary text-text-secondary">
             {t("Blocked requests can use credits.")}
           </p>
         </div>
@@ -433,7 +458,7 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
           view !== "code" && "max-md:hidden",
         )}
       >
-        <CodePane request={request} task={task} />
+        {code}
       </section>
 
       <Dialog

@@ -11,15 +11,15 @@ import {
 import type { Scenario } from "../../sim/task";
 import { OptionSelect } from "../OptionSelect";
 import { Field, Input, Textarea } from "../ui/field";
+import { DetailSelect } from "./DetailSelect";
 
-const MODEL_OPTIONS = PRESETS.map(({ id, draft }) => ({
-  value: id,
-  label: MODELS[draft.request.model].name,
-}));
-
-const SIZES: { value: ImageRequest["ratio"]; label: string }[] = [
-  { value: "1280:720", label: "16:9, 1280 × 720" },
-  { value: "720:1280", label: "9:16, 720 × 1280" },
+const SIZES: {
+  value: ImageRequest["ratio"];
+  label: string;
+  detail: string;
+}[] = [
+  { value: "1280:720", label: "16:9, 720p", detail: "1280 × 720" },
+  { value: "720:1280", label: "9:16, 720p", detail: "720 × 1280" },
 ];
 
 const OUTCOMES: { value: Scenario; label: string }[] = [
@@ -54,30 +54,45 @@ export function Settings({
 }: Props) {
   const id = useId();
   const { t } = useText();
+  const models = PRESETS.map(({ id, draft: { request } }) => ({
+    value: id,
+    label: MODELS[request.model].name,
+    ...(request.model === "aleph2"
+      ? {
+          detail: t("Edit video"),
+          itemDetail: t("{count} credits a second", {
+            count: String(MODELS.aleph2.creditsPerSecond),
+          }),
+        }
+      : {
+          detail: t("Create image"),
+          itemDetail: t("{count} credits an image", {
+            count: String(MODELS.gen4_image.credits),
+          }),
+        }),
+  }));
   return (
     <div className="grid content-start gap-5 p-(--space-panel-padding)">
       <h2 className="flex min-h-10 items-center font-medium text-title">
         {title}
       </h2>
       <Field id={`${id}-model`} label={t("Model")}>
-        <OptionSelect
+        <DetailSelect
           disabled={locked}
           id={`${id}-model`}
           onChange={onPreset}
-          options={MODEL_OPTIONS}
+          options={models}
           value={preset}
-          variant="field"
         />
       </Field>
       {request.model === "gen4_image" && (
         <Field id={`${id}-size`} label={t("Size")}>
-          <OptionSelect
+          <DetailSelect
             disabled={locked}
             id={`${id}-size`}
             onChange={(ratio) => onChange({ ...request, ratio })}
             options={SIZES}
             value={request.ratio}
-            variant="field"
           />
         </Field>
       )}
@@ -114,7 +129,7 @@ export function Settings({
       />
       <Input
         error={errors.seed}
-        hint={t("Use the same number to get similar results.")}
+        hint={t("Reuse a number to get similar results.")}
         id="seed"
         inputMode="numeric"
         label={t("Seed")}

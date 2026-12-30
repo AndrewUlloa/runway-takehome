@@ -12,7 +12,10 @@ function Timing({ task }: { task: Task }) {
     [t("Queued"), seconds(task.queuedMs)],
     [t("Running"), seconds(task.elapsedMs - task.queuedMs)],
     [finished ? t("Charged") : t("Reserved"), credits(task.credits)],
-    [t("API status"), task.status],
+    // Runway keeps an API result for 24 to 48 hours.
+    task.status === "SUCCEEDED"
+      ? [t("API result link"), t("24 to 48 hours")]
+      : [t("API status"), task.status],
     ...(task.failureCode ? [[t("Failure code"), task.failureCode]] : []),
   ];
   return (
@@ -30,10 +33,12 @@ function Timing({ task }: { task: Task }) {
 interface Props {
   request: GenerationRequest;
   task: Task | null;
+  /** The account has bought credits, so trial credits aren't its only ones. */
+  paid: boolean;
 }
 
 /** The request as code, and what it takes to run it outside the playground. */
-export function CodePane({ request, task }: Props) {
+export function CodePane({ request, task, paid }: Props) {
   const { t, to } = useText();
   return (
     <div className="flex h-full min-h-0 flex-col max-[1439px]:[&_.code-select]:block max-[1439px]:[&_.code-tabs]:hidden xl:grid xl:grid-cols-[minmax(0,1fr)_minmax(0,260px)]">
@@ -41,11 +46,13 @@ export function CodePane({ request, task }: Props) {
       <div className="grid content-start gap-4 border-border-default p-(--space-panel-padding) max-xl:flex-none max-xl:border-t xl:overflow-y-auto xl:border-s">
         {task && <Timing task={task} />}
         <div className="grid gap-1">
-          <h2 className="font-medium">{t("Run this from your own code")}</h2>
+          <h2 className={task ? "visually-hidden" : "font-medium"}>
+            {t("Run this from your own code")}
+          </h2>
           <p className="text-secondary text-text-secondary">
-            {t(
-              "You need an API key. API calls use purchased credits, not trial credits.",
-            )}
+            {paid
+              ? t("You need an API key. API calls can't use free credits.")
+              : t("You need an API key. API calls can't use trial credits.")}
           </p>
         </div>
         <ButtonLink
