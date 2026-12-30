@@ -4,6 +4,7 @@
 import type { Ask } from "./approvals";
 import { type ApiKey, DAY_MS } from "./keys";
 import { FIRST_PROJECT, projectsOf } from "./projects";
+import { leftLinks } from "./sample-links";
 import type { DemoState } from "./store";
 
 export const ORGANIZATION = "Northlight";
@@ -470,7 +471,9 @@ export const reopenUntil = ({ at }: { at: number }) =>
 export const liveLinks = (state: DemoState) =>
   organizationOf(state).closed
     ? []
-    : state.shares.filter(({ id, on }) => on && !state.reported.includes(id));
+    : [...state.shares, ...leftLinks(state)].filter(
+        ({ id, on }) => on && !state.reported.includes(id),
+      );
 
 /** Turns off every key and autobilling. People, projects and credits stay on record. */
 export function close(state: DemoState, now = Date.now()): DemoState {

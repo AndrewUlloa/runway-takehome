@@ -3,7 +3,7 @@ import { type KeyboardEvent, type PointerEvent, useState } from "react";
 import { number } from "./parts";
 
 const shortDate = (iso: string) =>
-  new Date(iso).toLocaleDateString("en-GB", {
+  new Date(iso).toLocaleDateString("en-US", {
     day: "numeric",
     month: "short",
     timeZone: "UTC",

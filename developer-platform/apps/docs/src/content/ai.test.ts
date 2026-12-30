@@ -156,6 +156,7 @@ describe("Markdown", () => {
     for (const path of [
       "/playground/shared",
       "/playground/gifts",
+      "/playground/shared/decision",
       "/playground/id-check",
       "/share/k7p2m",
       "/share/r4d8w",
@@ -858,6 +859,31 @@ describe("translated pages", () => {
         "gifts",
         "gift",
       ],
+      "apps/platform/src/components/playground/Decision.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
+        "lists",
+        "console",
+        "decision",
+      ],
+      "apps/platform/src/components/playground/AnswerDialogs.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
+        "lists",
+        "console",
+        "decision",
+      ],
+      "apps/platform/src/components/playground/LeftDialog.tsx": [
+        "lists",
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
+      ],
       "apps/platform/src/components/playground/IdCheck.tsx": [
         "shared",
         "nav",
@@ -1026,5 +1052,12 @@ describe("one address for two apps", () => {
     expect(route("/_next/static/chunks/a.js").service).toBe("platform");
     for (const path of ["/", "/llms.txt", "/ask.json", "/og/console-og-en.jpg"])
       expect(route(path).service).toBe("docs");
+  });
+
+  it("writes the month first in every English date", () => {
+    const dayFirst =
+      /\b\d{1,2} (January|February|March|April|May|June|July|August|September|October|November|December)\b/;
+    for (const { lang, markdown, path } of PAGES)
+      if (lang === "en") expect(markdown, path).not.toMatch(dayFirst);
   });
 });

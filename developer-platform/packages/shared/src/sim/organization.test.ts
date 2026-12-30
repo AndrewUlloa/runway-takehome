@@ -34,6 +34,7 @@ import {
   workingKeysOf,
 } from "./organization";
 import { PRESETS } from "./presets";
+import { leftLinks, leftPage } from "./sample-links";
 import { type DemoState, emptyState, type Share, settle } from "./store";
 
 const now = new Date(2026, 11, 29, 14).getTime();
@@ -279,10 +280,11 @@ test("closing turns off public links, and reopening brings back the same ones", 
     reported: ["reported"],
   };
   const names = (state: DemoState) => liveLinks(state).map(({ id }) => id);
-  expect(names(state)).toEqual(["on"]);
+  const kept = leftLinks(state)[0].id;
+  expect(names(state)).toEqual(["on", kept]);
   const shut = close(state, now);
   expect(names(shut)).toEqual([]);
-  expect(names(reopen(shut, now))).toEqual(["on"]);
+  expect(names(reopen(shut, now))).toEqual(["on", kept]);
 });
 
 test("closing stops every key, and reopening leaves them off", () => {
@@ -307,4 +309,20 @@ test("closing stops every key, and reopening leaves them off", () => {
   expect(organizationOf(open).closed).toBeNull();
   expect(open.keys).toEqual(shut.keys);
   expect(peopleOf(open)).toHaveLength(6);
+});
+
+test("only a link that was on when its owner left can be turned on again", () => {
+  const [on, off] = leftLinks(sample);
+  expect([on.on, on.returns, off.on, off.returns]).toEqual([
+    true,
+    true,
+    false,
+    false,
+  ]);
+  const after = { ...sample, turnedOff: [on.id] };
+  expect(leftLinks(after)[0]).toMatchObject({ on: false, returns: true });
+  expect(leftPage(sample, on.id)?.by).toBe("Leo Park");
+  expect(leftPage(after, on.id)).toBeNull();
+  expect(leftPage(sample, off.id)).toBeNull();
+  expect(leftLinks({ ...sample, sample: null })).toEqual([]);
 });

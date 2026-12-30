@@ -1,12 +1,19 @@
 import type { Lang } from "@repo/shared/content/locales";
 import { longDate } from "@repo/shared/content/translate";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
-import { ArrowUpRight, CircleCheck } from "lucide-react";
+import {
+  ArrowUpRight,
+  CircleCheck,
+  Clock,
+  Code,
+  ThumbsDown,
+} from "lucide-react";
 import type { ReactNode } from "react";
 import {
   ASSISTANTS,
   clicksByLink,
   daysOf,
+  FEW_AGREED,
   FEW_VISITS,
   LAST_DAY,
   type PageFigures,
@@ -94,24 +101,36 @@ function Visits({ figures, range }: { figures: Figures; range: Range }) {
   );
 }
 
-const visitTiles = (figures: Figures, range: Range): Tile[] =>
+/** `since` is the day a page came out, when that is inside the range. */
+const visitTiles = (figures: Figures, range: Range, since?: string): Tile[] =>
   (["people", "agents"] as const).map((key) => ({
     label: `Visits from ${key}`,
     value: number(total(figures, key)),
-    note: change(
-      total(figures, key),
-      figures.reduce((sum, { before }) => sum + before[key], 0),
-      range,
-    ),
+    note: since
+      ? `Since ${longDate(since, "en")}`
+      : change(
+          total(figures, key),
+          figures.reduce((sum, { before }) => sum + before[key], 0),
+          range,
+        ),
   }));
 
 /** Something to check first on a page that needs work. */
-function lookAt({ page, votes, helpful }: PageFigures) {
-  if (helpful / votes < 0.8) return `${votes - helpful} unhelpful votes`;
+function LookAt({ item: { page, votes, helpful } }: { item: PageFigures }) {
   const age = Math.round(
     (Date.parse(LAST_DAY) - Date.parse(page.updated)) / 86_400_000,
   );
-  return age > 60 ? `Last updated ${age} days ago` : "Its first code sample";
+  const [Icon, words] =
+    helpful / votes < 0.8
+      ? [ThumbsDown, `${votes - helpful} unhelpful votes`]
+      : age > 60
+        ? [Clock, `Last updated ${age} days ago`]
+        : [Code, "Its first code sample"];
+  return (
+    <Status Icon={Icon} tone="warning">
+      {words}
+    </Status>
+  );
 }
 
 /** Give it every page, because a link can lead to any type. */
@@ -169,7 +188,8 @@ export function Overview({
   lang?: Lang;
 }) {
   const withCode = figures.filter(({ copies }) => copies !== undefined);
-  const people = total(figures, "people");
+  const agreed = total(figures, "agreed");
+  const hidden = agreed < FEW_AGREED;
   const work = figures
     .filter(({ needsWork }) => needsWork)
     .sort((a, b) => b.people - a.people);
@@ -181,6 +201,13 @@ export function Overview({
     .sort((a, b) => a.into - b.into);
   return (
     <>
+      {hidden && (
+        <Callout
+          text={`Fewer than ${FEW_AGREED} people agreed to link their docs visits to API calls. The other numbers are complete.`}
+          title="First results are hidden for this range"
+          tone="info"
+        />
+      )}
       <Tiles
         items={[
           ...visitTiles(figures, range),
@@ -193,8 +220,12 @@ export function Overview({
           },
           {
             label: "Reached a first result",
-            value: percent(total(figures, "succeeded"), people),
-            note: "Of people who agreed to tracking",
+            value: hidden
+              ? "Not shown"
+              : percent(total(figures, "succeeded"), agreed),
+            note: hidden
+              ? "Too few people to report"
+              : "Of people who agreed to tracking",
           },
         ]}
       />
@@ -220,9 +251,7 @@ export function Overview({
                 number(item.people),
                 percent(item.copies ?? 0, item.people),
                 percent(item.usualCopies ?? 0, 1),
-                <Status key="look" tone="warning">
-                  {lookAt(item)}
-                </Status>,
+                <LookAt item={item} key="look" />,
               ],
             }))}
           />
@@ -470,20 +499,21 @@ export function Searches({
             columns={[
               { label: "Search" },
               { label: "Times" },
+              { label: "Closest page", text: true },
               { label: "Suggested fix", text: true },
             ]}
             first={5}
             label="Searches that found nothing"
-            rows={missed.map(({ query, times }) => ({
+            rows={missed.map(({ query, times, closest }) => ({
               id: query,
               name: query,
-              cells: [number(times), fixes.get(query)],
+              cells: [number(times), closest ?? "None", fixes.get(query)],
             }))}
           />
         ) : (
           <Nothing
-            text="Every sample search finds a page."
-            title="Nothing missing"
+            text="New searches with no result will appear here."
+            title="Every search found something"
           />
         )}
       </Section>
@@ -492,15 +522,15 @@ export function Searches({
           columns={[
             { label: "Search" },
             { label: "Times" },
-            { label: "Opened a result" },
             { label: "First result", text: true },
+            { label: "Opened a result", text: true },
           ]}
           first={5}
           label="Searched most"
           rows={found.map(({ query, times, opened, first }) => ({
             id: query,
             name: query,
-            cells: [number(times), percent(opened, times), first],
+            cells: [number(times), first, percent(opened, times)],
           }))}
         />
       </Section>
@@ -543,7 +573,11 @@ export function OnePage({
       )}
       <Tiles
         items={[
-          ...visitTiles([one], range),
+          ...visitTiles(
+            [one],
+            range,
+            published && published >= daysOf(range)[0] ? published : undefined,
+          ),
           {
             label: "Copied code",
             value:
@@ -670,21 +704,25 @@ function Side({
           ]
         : [];
     });
-  const pages = `${rows.length} ${rows.length === 1 ? "page" : "pages"}`;
   const title = end === "from" ? "Links in" : "Links out";
+  const many = rows.length !== 1;
+  const count =
+    end === "from"
+      ? `${rows.length} ${many ? "pages link" : "page links"} here.`
+      : `Links to ${rows.length} ${many ? "pages" : "page"}.`;
   return (
     <div className="analytics-side">
       <h3>{title}</h3>
       <p className="analytics-hint">
-        {end === "from"
-          ? `${pages} ${rows.length === 1 ? "links" : "link"} here.`
-          : `Links to ${pages}.`}
+        {count}
+        {rows.length > 0 && " Times followed."}
       </p>
       {rows.length > 0 && (
         <Table
           columns={[{ label: "Page" }, { label: "Times followed" }]}
-          first={5}
+          first={4}
           label={title}
+          plain
           rows={rows}
         />
       )}
