@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: 23 flows reviewed, 18 pass and 5 fail.** ACC-1, ACC-2, ACC-9, PRJ-1, KEY-1, KEY-4, USE-1, USE-3, BIL-1, BIL-4, POL-1, DOC-2, DOC-3, DOC-6, DOC-7 and PLY-2 to PLY-4 pass. DOC-1, DOC-4, DOC-5, PLY-1 and PLY-5 fail. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
+**Specs: all 63 flows pass. Emails: 40 of the 41 flows that send one pass, and PRJ-2 fails. Designs: 27 flows reviewed, 20 pass and 7 fail.** ACC-1, ACC-2, ACC-9, PRJ-1, PRJ-3, KEY-1, KEY-4, USE-1, USE-3, BIL-1, BIL-4, POL-1, ENT-3, DOC-2, DOC-3, DOC-6, DOC-7 and PLY-2 to PLY-4 pass. PRJ-2, ENT-5, DOC-1, DOC-4, DOC-5, PLY-1 and PLY-5 fail. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -180,6 +180,10 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 | USE-1 | Pass | |
 | USE-3 | Pass | T42, T43 |
 | POL-1 | Pass | |
+| PRJ-2 (R2) | Fail | T44, T45, T46, T47 |
+| PRJ-3 (R2) | Pass | T47 |
+| ENT-3 (R4) | Pass | T49, T50, T51 |
+| ENT-5 (R4) | Fail | T48, T49 |
 
 Delivery decided T18: in R1, hide Rotate, Change cap and autobilling. They appear in R2 with KEY-3, KEY-7 and BIL-2. A leaked key in R1 offers a replacement key, then Disable. BIL-4 with autobilling on (T14) moves to R2, and a leak reported by a teammate (T16) moves to R3. T18 closes when the screens no longer show those links.
 
@@ -200,6 +204,8 @@ T6 is withdrawn. The concept label is no longer required: [legal's plan](legal.m
 **Round 6, December 30, 2026: BIL-4, POL-1 and USE-3 pass.** T21, T34 and T35 are fixed. The 402 failures now count on Home, and the sums are right: 41 of 329 failed, which leaves 87.5%. USE-3, the Requests page, is new and complete enough to pass, with minor findings T38, T40 and T41. The console plan now puts it in R1, because POL-1, ACC-9 and BIL-4 all lead there. The flow map (`6f597e4`) and delivery schedule now say R1 too. I read these dark states at 390, and compared light at 390 and dark at 1440 as thumbnails. I didn't open 768 or 320, the scroll views, or the input hidden state marked R3.
 
 **Round 7, December 30, 2026: USE-3 and POL-1 still pass.** T38, T40 and T41 are fixed, and T39 is fixed in the console. New minor findings are T42 and T43. I read the changed states and the four new ones in dark at 390, and compared three of the new ones in light at 390 and all four in dark at 1440 as thumbnails. I didn't open 768.
+
+**First review of PRJ-2, PRJ-3, ENT-3 and ENT-5, December 30, 2026: PRJ-3 and ENT-3 pass, PRJ-2 and ENT-5 fail.** Correct: the key counts, the 80% and reached cap numbers against emails LIM-1g and LIM-1h, and the archive list. In the contract screens I recomputed every total from 5,900 credits a day. The run-out date, the shares by project, the extra use and its three invoices all add up. The dates for notice, 30 days overdue and 11 days' notice follow the flow map. I read every numbered dark state at 390, and compared a sample at 1440 and in light at 390 as thumbnails. I didn't open 768, 320, the drafts or the scroll views.
 
 T36 closed in the emails at `4bf9457`. BIL-4a now has 15,300 credits and BIL-4b 2,100, at 2,180 a day, in all five languages. I read the source changes and didn't rebuild the emails.
 
@@ -234,13 +240,21 @@ T1 to T5, T7 to T9 and T11 are fixed. T10 is fixed in the console spec at `d9191
 | T34 | Minor | BIL-4 | Requests that failed for lack of credits aren't in the numbers | `BIL-4-03` and `BIL-4-04` say requests failed with a 402, and offer See failed requests. Home still shows the same "4 of 292 requests failed" as before the balance ran out | Count them, or say the number covers tasks that started |
 | T35 | Minor | Home | Setup still ties a first video to paying | `ACC-Home-01` says "Two steps left before your first video". A new account can make things in the playground with trial credits | "Two steps left before your first API request" |
 | T36 | Minor | BIL-4 | The credit banner and the emails use different sample numbers | The banner has 15,300 credits at 2,180 a day. Emails BIL-4a and BIL-4b have 1,750 and 240 credits at 250 a day, for the same organization | Use one set. The emails are translated already, so check with that thread first |
-| T37 | Minor | USE-4 (R3) | The weekly summary doesn't fit the other usage numbers | The email says Northlight used 9,420 credits last week, and names a project, Catalog tests, that isn't one of the three in the console's switcher, `PRJ-1-01-switcher`. At 2,180 a day a week is about 15,260, and Storyboard app alone used 12,627 in the last 7 days of `USE-1-03-table` | The emails now say 15,260, which fits, at `21b4b0f`. Still open: put Catalog tests in the console's project list, or use another project |
+| T37 | Minor | USE-4 (R3) | The weekly summary doesn't fit the other usage numbers | The email says Northlight used 9,420 credits last week, and names a project, Catalog tests, that isn't one of the three in the console's switcher, `PRJ-1-01-switcher`. The console's own sample data lists Storyboard app, Catalog tests with 3 keys, and Internal tools, so the switcher's "Ad variations", also 3 keys, looks like the wrong name. At 2,180 a day a week is about 15,260, and Storyboard app alone used 12,627 in the last 7 days of `USE-1-03-table` | The emails now say 15,260, which fits, at `21b4b0f`. Still open: put Catalog tests in the console's project list, or use another project |
 | T38 | Minor | USE-3 | A bad output is blamed only on Runway | `USE-3-12-failed` says "Your request was fine" and "Trying again usually works". Runway's [task failures page](https://docs.dev.runwayml.com/errors/task-failures.md) says logos, watermarks or text in the input, or a prompt asking for text, often cause `INTERNAL.BAD_OUTPUT.01`. The playground had the same problem and fixed it (P10) | **Fixed in round 7.** It names a logo, a watermark or a request for text, and leads to Edit in playground |
 | T39 | Minor | POL-1, PLY-3 | The same refusal costs different amounts | For `SAFETY.OUTPUT.VIDEO`, the console returns all 60 credits and the playground keeps 84. Runway's pages conflict: the task failures page says only `SAFETY.INPUT` isn't refunded, and the moderation page says moderated generations cost the same as successful ones | **Decided by product at `6f597e4`, marked unconfirmed:** a refused output shows its credits returned, and a refused input keeps its full charge. Fixed in the console, which says only what happened to that request. The playground still has to change its 84-credit screen |
 | T40 | Minor | USE-3 | The queue is out of order | `USE-3-01-list` shows a Gen-4.5 request sent at 2:08:41 already running, while one sent at 2:08:12 still waits. The waiting page says that one is next in line | **Fixed in round 7.** The waiting request now sits behind five older running ones on USE-3-11 and USE-3-19, and USE-3-01 has no waiting request |
 | T41 | Minor | USE-3 | Three states aren't drawn | Runway tasks can be `CANCELLED`, and neither the status menu nor the list has it. Pause updates has no paused version. "See failed requests" on BIL-4 leads to requests that failed with a 402, and that detail page isn't drawn | **Fixed in round 7.** Drawn as USE-3-16 to USE-3-18, with USE-3-19 for new requests waiting. The status menu has Cancelled |
 | T42 | Minor | USE-3 | Cancelling is given a price rule Runway doesn't publish | `USE-3-16-cancelled` says "The model had already started, so it used 60 credits". Runway's [API context page](https://docs.dev.runwayml.com/ai-context.md) says a task can be cancelled, and says nothing about credits. I found no official page that does | Say only what happened: "It used 60 credits". Mark the charge as unconfirmed in the plan, as with T39 |
 | T43 | Minor | USE-3 | Three requests vanish from the list | `USE-3-01` and `USE-3-18` show requests sent at 2:09:41, 2:09:20 and 2:09:02. `USE-3-19`, about 11 minutes later, goes from 2:21:13 straight to 2:06:55 | Keep those three in the list as finished |
+| T44 | Major | PRJ-2 | A project without a cap can't get one | Every cap screen starts from 60,000. Catalog tests has no cap, and `PRJ-2-15-restored` shows no Monthly cap section at all. Nothing shows how to remove a cap either | Draw the section with no cap set, and a way to remove one |
+| T45 | Major | PRJ-2 | An archived project can't be found again | `PRJ-2-13-archived` is only shown while the project is open. The switcher, `PRJ-1-01` to `PRJ-1-04`, has no archived projects. After switching away, only the email leads back to Restore | Add archived projects to the R2 switcher, and draw it |
+| T46 | Major | PRJ-2 | The time to restore differs | The screens say 30 days, and `PRJ-2-13` says February 21, 2027. The email says "at any time". The screens don't say what happens after 30 days. The email counts 2 keys, and the console's sample data has 3 | Product picks one. I suggest no time limit: the keys are off for good and the usage history has to stay. Then the email's sentence is right, and only its key count changes |
+| T47 | Minor | PRJ-2, PRJ-3 | A few answers aren't drawn | Rename project: empty, already used, saved, failed. Restore, add, rename and remove environment: saving and failed. A cap of 0. After a restore the environments say "No keys yet", though the old keys are still listed as off | Draw or describe them, and say "No working keys" |
+| T48 | Major | ENT-5 | A part dispute hides what is still owed | `ENT-5-06-dispute` agrees to $3,200 and says it can be paid now. `ENT-5-07-disputed` has no way to pay it, marks the whole $4,000 "In review", and says requests still work. The flow map allows suspension for an undisputed fee, so the $3,200 can still stop access | Say "$3,200 is still 12 days overdue", with Pay $3,200 |
+| T49 | Minor | ENT-3, ENT-5 | The emails and screens describe different contracts | Emails: INV-2041 is $12,400, due January 15, and the contract ends June 30. Screens: $4,000, due December 17, and May 16. The console sample data says $48,000 | Use the screens' set. Its 2,000,000 credits at $0.008 is $16,000 in four invoices, and every total follows from it |
+| T50 | Minor | ENT-3 | The hard cap can't be removed on any screen | `ENT-3-06` says "raises the cap or removes it". Only setting one is drawn. A number below what is already used isn't drawn either | Draw Change hard cap with Remove, and the low number warning |
+| T51 | Minor | ENT-3 | Offline still offers changes | In `ENT-3-17-offline`, Set a hard cap, Change and Review look active. `PRJ-2-18-offline` turns them off | Turn them off and say why |
 
 To confirm: the support form shows `INTERNAL.BAD_OUTPUT.CODE01`. My reading tool reports the common code as `INTERNAL.BAD_OUTPUT.01`. Check it on the task failures page.
 
@@ -307,7 +321,9 @@ The member and admin-request states are in R3, so they don't count against R1. S
 
 ### Emails
 
-**All 41 flows pass at `f717c20`, December 29, 2026.** That version adds DOC-4b, which confirms a subscription and closes the email half of S18. It also gives the retiring model emails made-up names. There are now 123 emails, and nine have a second version for Developers who opted in. I built them from source, read every change and new email in English, and compared the numbers and links in the other four languages, which match. Every HTML file carries the concept label.
+**PRJ-2 fails since December 30, 2026, because of T46. The other 40 flows pass.**
+
+**All 41 flows passed at `f717c20`, December 29, 2026.** That version adds DOC-4b, which confirms a subscription and closes the email half of S18. It also gives the retiring model emails made-up names. There are now 123 emails, and nine have a second version for Developers who opted in. I built them from source, read every change and new email in English, and compared the numbers and links in the other four languages, which match. Every HTML file carries the concept label.
 
 | Finding | Status at `f717c20` |
 | --- | --- |
