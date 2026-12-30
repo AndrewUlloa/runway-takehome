@@ -598,14 +598,17 @@ Dark pictures were viewed at 390, 768 and 1440. The light column says how much o
 | Flow | Result | Light | Open findings |
 | --- | --- | --- | --- |
 | PRJ-2, PRJ-3, PRJ-4 | Pass | 390 | None |
-| ENT-1, ENT-2, ENT-4 | Pass, two small points | 390 | ENT-1-21 has no "Loading …" label. The button in ENT-1-04 says "Send message" after a failure, where the other forms say "Try again" |
+| ENT-1 | Pass | 390, 768 and 1440 | None. The loading label and the button after a failure are fixed |
+| ENT-2, ENT-4 | Pass | 390 | None |
 | ENT-3, ENT-5 | Pass | 390, and samples at 1440 | None |
-| ACC-3 invitations | Pass | 390 | None |
-| ACC-5, ACC-6, ACC-8 | Pass | 390, and the five fixed screens at every size | None. The loading labels, ACC-8-09, the ACC-5-06 button and the focus ring in ACC-6-03 are fixed |
+| ACC-3 invitations | Pass | 390, 768 and 1440 | None |
+| ACC-5, ACC-6, ACC-8 | Pass | 390, 768 and 1440 | None. The loading labels, ACC-8-09, the ACC-5-06 button and the focus ring in ACC-6-03 are fixed |
 | INT-1 webhooks | Pass | 390 | None. The spelling is fixed |
 | INT-2, INT-3 | Pass | 390 | None. Dimmed checkboxes and the scroll set are fixed |
 | POL-2, POL-3 | Pass | 390 | None. The scroll position and the Details gap are fixed |
 | POL-1 | Pass | Not viewed | None. The restored pictures were viewed in dark |
 | Members, new states | Pass | 390 | None. Members 16 uses the ACC-6-03 dialog |
-| BIL-1 page, BIL-2, BIL-3, BIL-5, LIM, USE-2 | Fixes pending | 390 and 1440 | BIL-2 scrolled at 390 goes past the end. BIL-5-05 should show 12,540. USE-2-15 and LIM-1-13 leave a control on while offline. USE-2-12 and USE-2-06 disagree on the minimum number of requests. Open menus show two focus rings. USE-3-16 says "cancelled" |
+| BIL-1 page, BIL-2, BIL-3, BIL-5, LIM, USE-2 | Pass, one small point | 390, and an earlier set at 1440 | All five fixes are confirmed. LIM-3-08 at 390 has its two footer buttons side by side, where BIL-2-02 and BIL-2-12 stack them |
+| KEY-2, KEY-3, KEY-5, KEY-6, KEY-7, R2 key pages | Pass | 390 | None. The 320 pictures were viewed too |
+| Request details: USE-3-12, 13, 16, 17 and POL-1-01 | Two small points | 390, not POL-1-01 | At 390 the row labels sit 1 px above their values. Sentences in USE-3-16 say "cancelled". The status label keeps two Ls, because it matches the API |
 
