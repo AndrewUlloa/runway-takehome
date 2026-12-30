@@ -21,7 +21,7 @@ Rules for going live:
 
 | Group | Builder | Blocked by | Next |
 | --- | --- | --- | --- |
-| 1. Console, first release | Build remaining console pages | The move to Next.js, which is nearly done. All designs pass all three reviews | Build all of them. Keyboard, screen reader and zoom checks need the built pages |
+| 1. Console, first release | Build remaining console pages | The move to Next.js, which is nearly done. All designs pass all three reviews | Home, usage, Requests, projects and low balance are built in English (`510bda8`) and wait for translations. Log in, support and key detail are left. Keyboard, screen reader and zoom checks need the built pages |
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The new folder structure. The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | The demo thread checks and publishes 42 pages (PR 28 and PR 31) after the Next.js move |
 | 3. Releases, changelog, search | Build releases, changelog and search | Built in English in PR 27 (`9d7feaa`): both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | The demo thread checks and publishes PR 27 after the Next.js move |
 | 4. Playground, other pages | Build the working playground | The move to Next.js, and playground findings in all three reviews. Past runs isn't drawn | Fix the shared findings, then compare |
@@ -47,13 +47,13 @@ All but the component reference also exist in Japanese, Korean, French and Brazi
 
 | Page | Flow | Visual | Flow review | Access. | Live |
 | --- | --- | --- | --- | --- | --- |
-| Home | ACC-Home | Pass | Pass, reviewed with BIL-4 | Pass | No |
-| Usage | USE-1 | Pass | Pass | Pass | No |
+| Home | ACC-Home | Pass | Pass, reviewed with BIL-4 | Pass | Built, PR 32 |
+| Usage | USE-1 | Pass | Pass | Pass | Built, PR 32 |
 | Log in and reset password | ACC-2 | Pass | Pass | Pass | No |
 | Contact support | ACC-9 | Pass | Pass | Pass | No |
-| Create and switch projects | PRJ-1 | Pass | Pass | Pass | No |
-| Requests and request detail | USE-3, POL-1 | Pass | Pass | Pass | No |
-| Low and empty balance | BIL-4 | Pass | Pass | Pass | No |
+| Create and switch projects | PRJ-1 | Pass | Pass | Pass | Built, PR 32 |
+| Requests and request detail | USE-3, POL-1 | Pass | Pass | Pass | Built, PR 32 |
+| Low and empty balance | BIL-4 | Pass | Pass | Pass | Built, PR 32 |
 | Key detail | KEY-4 | Pass | Pass | Pass | No |
 
 ## 2. Docs
