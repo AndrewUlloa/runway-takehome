@@ -378,7 +378,6 @@ function BillingPage({ state }: { state: DemoState }) {
       </section>
       <Dialog
         {...steps[step ?? "form"]()}
-        offline={step === "form" && !online}
         onClose={close}
         open={step !== null}
         returnTo={() => document.getElementById("add-credits")}
