@@ -520,6 +520,18 @@ Layout, spacing, buttons and both themes pass. The three small points below are 
 | ENT-1c, ENT-1e, ENT-2c in Japanese at 390 | Row labels break inside a word: 購入済みクレジ/ット and リカバリーコー/ド | Break between words, or use a shorter label |
 | ENT-2e in Japanese at 390 | The dates 2月1日 and 3月1日 break in the body text | Each date stays on one line |
 
+### Four export and account emails, 30 December 2026
+
+Checked ACC-7b, USE-5b, USE-5c, USE-5d and the Size row in USE-5 at `2f699ea`. All 100 pictures were viewed: English at both sizes and themes, the other languages at 390 dark and 640 light in full, and at 390 light and 640 dark as small overviews. The rows in the Paper file were not viewed.
+
+Layout, spacing, colors, buttons and both themes pass. Dates, rows, size and request number match R3-USE-5-09, 10, 11 and 15 in the console. One small point is open:
+
+| Email | Finding | Expected |
+| --- | --- | --- |
+| USE-5c in French and Portuguese, USE-5 in Portuguese and USE-5d in French and Portuguese, at 390 | Dates break in the body text: "1er / février", "1º / de fevereiro", "21 de / janeiro", "7 / décembre", "7 de / dezembro" | Each date stays on one line, as in Japanese |
+
+In Portuguese at 390 the period in USE-5b and the label "Próxima exportação" in USE-5c take two lines. That is accepted.
+
 ### Emails re-check, 29 December 2026
 
 Checked all 105 emails and nine opted-in versions: 1,368 renders at 390 and 640 in five languages, and every English, Japanese and Korean 390 image.
