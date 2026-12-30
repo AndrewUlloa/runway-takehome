@@ -19,7 +19,7 @@ export const buttonVariants = cva(
         primary:
           "border-transparent bg-action-primary text-text-on-accent hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-action-overlay-hover)]",
         secondary:
-          "border-control-border-accessible bg-action-secondary text-text-primary aria-pressed:bg-bg-selected hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-bg-hover)]",
+          "border-border-strong bg-action-secondary text-text-primary aria-pressed:bg-bg-selected hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-bg-hover)]",
         /** Sits against a bordered box, as part of it. */
         attached:
           "border-border-default bg-bg-secondary text-text-primary hover:not-aria-disabled:bg-bg-elevated",

@@ -7,7 +7,7 @@ import { setTheme, useTheme } from "../content/theme";
 const CHOICES = [
   { value: "light", label: "Light", Icon: Sun },
   { value: "dark", label: "Dark", Icon: Moon },
-  { value: "system", label: "Follow the device", Icon: MonitorSmartphone },
+  { value: "system", label: "System", Icon: MonitorSmartphone },
 ] as const;
 
 /** The phone menu's theme control: three buttons in a pill. */

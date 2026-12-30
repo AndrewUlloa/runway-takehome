@@ -82,26 +82,28 @@ export const SignUp = localized(function SignUp() {
           </Button>
         </div>
         <p className="divider">{t("or use your email")}</p>
-        <Input
-          aria-describedby="password-hint"
-          id="email"
-          label={t("Email")}
-          readOnly
-          type="email"
-          value={SAMPLE.email}
-        />
-        <Input
-          data-1p-ignore
-          data-lpignore="true"
-          hint={t(
-            "Sample details, filled in for you. You can't type your own in this demo.",
-          )}
-          id="password"
-          label={t("Password")}
-          readOnly
-          type="password"
-          value={SAMPLE.password}
-        />
+        <div className="form">
+          <Input
+            aria-describedby="password-hint"
+            id="email"
+            label={t("Email")}
+            readOnly
+            type="email"
+            value={SAMPLE.email}
+          />
+          <Input
+            data-1p-ignore
+            data-lpignore="true"
+            hint={t(
+              "Sample details, filled in for you. You can't type your own in this demo.",
+            )}
+            id="password"
+            label={t("Password")}
+            readOnly
+            type="password"
+            value={SAMPLE.password}
+          />
+        </div>
         <Button size="lg" type="submit" variant="primary">
           {t("Create account")}
         </Button>

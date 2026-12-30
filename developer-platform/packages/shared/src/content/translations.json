@@ -768,12 +768,6 @@
       "fr": "Image tirée d’une démo Runway",
       "pt-br": "Imagem de uma demonstração da Runway"
     },
-    "System": {
-      "ja": "システム",
-      "ko": "시스템",
-      "fr": "Système",
-      "pt-br": "Sistema"
-    },
     "Task failed": {
       "ja": "タスクの失敗",
       "ko": "작업 실패",
@@ -1088,12 +1082,6 @@
       "fr": "Sombre",
       "pt-br": "Escuro"
     },
-    "Follow the device": {
-      "ja": "デバイスの設定に合わせる",
-      "ko": "기기 설정에 따름",
-      "fr": "Suivre l’appareil",
-      "pt-br": "Seguir o dispositivo"
-    },
     "Get an API key": {
       "ja": "APIキーを取得",
       "ko": "API 키 받기",
@@ -1195,6 +1183,12 @@
       "ko": "체험 크레딧 {count}",
       "fr": "{count} crédits d’essai",
       "pt-br": "{count} créditos de teste"
+    },
+    "System": {
+      "ja": "システム",
+      "ko": "시스템",
+      "fr": "Système",
+      "pt-br": "Sistema"
     }
   },
   "shared": {
@@ -2046,11 +2040,11 @@
       "fr": "Elle cessera de fonctionner le {date}.",
       "pt-br": "Ela para de funcionar em {date}."
     },
-    "It works until you disable it. You can add an expiry date at any time.": {
-      "ja": "無効にするまで使えます。有効期限はいつでも設定できます。",
-      "ko": "비활성화할 때까지 작동합니다. 만료일은 언제든지 추가할 수 있습니다.",
-      "fr": "Elle fonctionne jusqu’à ce que vous la désactiviez. Vous pouvez ajouter une date d’expiration à tout moment.",
-      "pt-br": "Ela funciona até você desativá-la. Você pode adicionar uma data de expiração quando quiser."
+    "It works until you disable it.": {
+      "ja": "無効にするまで使えます。",
+      "ko": "비활성화할 때까지 작동합니다.",
+      "fr": "Elle fonctionne jusqu’à ce que vous la désactiviez.",
+      "pt-br": "Ela funciona até você desativá-la."
     },
     "Keep it on your server": {
       "ja": "キーはサーバーに置いてください",

@@ -365,9 +365,7 @@ function KeysPage({ state }: { state: DemoState }) {
             disabled={busy}
             hint={
               expiry === "never"
-                ? t(
-                    "It works until you disable it. You can add an expiry date at any time.",
-                  )
+                ? t("It works until you disable it.")
                 : expiry === "date"
                   ? undefined
                   : t("It stops working on {date}.", {

@@ -2,6 +2,7 @@
    shell.css. */
 
 .docs-link {
+  --color-text-primary: var(--color-text-secondary);
   margin-inline-start: auto;
 }
 
@@ -204,6 +205,12 @@ main:has(.auth) {
   padding: var(--space-page-block) var(--space-gutter);
 }
 
+/* An empty announcement takes no gap. It stays in the page, so screen readers
+   notice when it fills. */
+.console-page > [role="status"]:empty {
+  position: absolute;
+}
+
 .console-head {
   display: flex;
   flex-wrap: wrap;
@@ -330,13 +337,13 @@ main:has(.auth) {
 }
 
 /* The environment has its own column only where there is room. */
-@media (width >= 1024px) {
+@media (width >= 1120px) {
   .key-id > span {
     display: none;
   }
 }
 
-@media (768px <= width < 1024px) {
+@media (768px <= width < 1120px) {
   .keys :is([data-wide], [data-cell="where"]) {
     display: none;
   }
@@ -470,6 +477,11 @@ main:has(.auth) {
 
   .empty-actions {
     flex-direction: column;
+  }
+
+  /* The page's own padding starts at the frame, not below its corners. */
+  main:has(.auth) {
+    margin-block-start: calc(var(--radius-3xl) * -1);
   }
 
   .auth {
