@@ -869,6 +869,12 @@ describe("translated pages", () => {
         "keys",
         "key",
       ],
+      "apps/platform/src/components/console/keys/KeyMenu.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
       "apps/platform/src/components/console/keys/KeyTable.tsx": [
         "shared",
         "console",

@@ -39,7 +39,7 @@ export const KeyPages = localized(function KeyPages({
       (
         document.getElementById(`key-${key}`) ??
         document.getElementById(`more-${key}`) ??
-        // A disabled key has no menu.
+        // A filter can hide the key.
         document.getElementById("create-key")
       )?.focus();
     }

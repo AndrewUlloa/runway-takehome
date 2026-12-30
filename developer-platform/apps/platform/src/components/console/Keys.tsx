@@ -53,9 +53,11 @@ import type { Update } from "./billing/words";
 import { DisableDialog } from "./keys/DisableDialog";
 import { ExpiryFields, useExpiry } from "./keys/Expiry";
 import { KeyFilters, matches } from "./keys/KeyFilters";
-import { canRotate, describe, KeyTable } from "./keys/KeyTable";
+import { canRotate } from "./keys/KeyMenu";
+import { describe, KeyTable } from "./keys/KeyTable";
 import { Leaked } from "./keys/Leaked";
 import { FalseAlarm, MayBeLeaked } from "./keys/MayBeLeaked";
+import { NameDialog } from "./keys/NameDialog";
 import { Secret } from "./keys/Secret";
 import { Unanswered } from "./keys/Unanswered";
 import { UnusualNotice } from "./keys/UnusualUse";
@@ -137,6 +139,12 @@ export function KeysPage({
   const [disabled, setDisabled] = useState<ApiKey | null>(null);
   /** The key in the dialog that disables it. */
   const [stopping, setStopping] = useState<{
+    item: ApiKey;
+    open: boolean;
+    visit: number;
+  }>();
+  /** The key in the dialog that renames it. */
+  const [naming, setNaming] = useState<{
     item: ApiKey;
     open: boolean;
     visit: number;
@@ -240,6 +248,11 @@ export function KeysPage({
       open: true,
       visit: (last?.visit ?? 0) + 1,
     }));
+  };
+
+  const rename = (item: ApiKey) => {
+    setSaid("");
+    setNaming((last) => ({ item, open: true, visit: (last?.visit ?? 0) + 1 }));
   };
 
   /** A replacement starts from the old key's settings. */
@@ -869,6 +882,8 @@ export function KeysPage({
                 <KeyTable
                   example={example?.id}
                   keys={listed}
+                  onCopied={(message) => setSaid(message ?? "")}
+                  onRename={allowed ? rename : undefined}
                   onDisable={
                     allowed
                       ? (item) => stop(item, `more-${item.id}`)
@@ -918,6 +933,22 @@ export function KeysPage({
           busy ? (step === "form" ? t("Creating key…") : t("Checking…")) : ""
         }
       />
+      {naming && (
+        <NameDialog
+          first={example?.first === "failed" ? "failed" : undefined}
+          item={naming.item}
+          key={naming.visit}
+          onClose={() => setNaming({ ...naming, open: false })}
+          onDone={() => {
+            setNaming({ ...naming, open: false });
+            setSaid(t("Name saved"));
+          }}
+          open={naming.open}
+          returnTo={() => document.getElementById(`more-${naming.item.id}`)}
+          state={state}
+          update={update}
+        />
+      )}
       {stopping && (
         <DisableDialog
           item={stopping.item}

@@ -8039,6 +8039,12 @@
       "ko": "{name} 키는 계속 작동하며, 달라진 것은 없습니다.",
       "fr": "{name} fonctionne toujours, et rien d’autre n’a changé.",
       "pt-br": "{name} ainda funciona, e nada mais mudou."
+    },
+    "See details": {
+      "ja": "詳細を見る",
+      "ko": "자세히 보기",
+      "fr": "Voir les détails",
+      "pt-br": "Ver detalhes"
     }
   },
   "playground": {
