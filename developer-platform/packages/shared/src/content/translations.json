@@ -13591,7 +13591,34 @@
     },
     "If you leave this page, we'll keep going. Your balance shows the result.": {},
     "We couldn't claim the gift. The {credits} are still waiting for you.": {},
-    "Claiming gift": {}
+    "Claiming gift": {},
+    "{organization} is closed": {
+      "ja": "{organization}は閉鎖されています",
+      "ko": "{organization}이(가) 닫혔습니다",
+      "fr": "{organization} est fermée",
+      "pt-br": "{organization} está encerrada"
+    },
+    "Your account is closed": {
+      "ja": "アカウントは閉鎖されています",
+      "ko": "계정이 닫혔습니다",
+      "fr": "Votre compte est fermé",
+      "pt-br": "Sua conta está encerrada"
+    },
+    "It can't be reopened anymore. Claim this gift with another account.": {},
+    "Reopen it to claim this gift by {date}.": {},
+    "{name} can reopen it. Then you can claim this gift until {date}.": {},
+    "Reopen {organization}": {
+      "ja": "{organization}を再開",
+      "ko": "{organization} 다시 열기",
+      "fr": "Rouvrir {organization}",
+      "pt-br": "Reabrir {organization}"
+    },
+    "Reopen account": {
+      "ja": "アカウントを再開",
+      "ko": "계정 다시 열기",
+      "fr": "Rouvrir le compte",
+      "pt-br": "Reabrir conta"
+    }
   },
   "lists": {
     "Sign up to save your runs": {
@@ -25660,7 +25687,12 @@
     "Go back to purchased credits": {},
     "You have {count}. Your usual limits apply again": {},
     "Set up single sign-on": {},
-    "Set up": {},
+    "Set up": {
+      "ja": "設定",
+      "ko": "설정하기",
+      "fr": "Configurer",
+      "pt-br": "Configurar"
+    },
     "Test single sign-on": {},
     "It works in a pilot too": {},
     "Check your usage": {},
@@ -25788,7 +25820,10 @@
     "Training": {},
     "New content isn't used for training. Earlier content came under the Terms of Use": {},
     "Details agreed": {},
-    "Not used for training under your contract": {}
+    "Not used for training under your contract": {},
+    "Enter the name of your company.": {},
+    "Tell us what you need, so the right person can reply.": {},
+    "Don't paste an API key or a password.": {}
   },
   "terms": {
     "Loading the changes": {},
