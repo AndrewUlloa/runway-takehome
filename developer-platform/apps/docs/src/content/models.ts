@@ -47,16 +47,21 @@ export const isMakes = (value?: string): value is Makes =>
 
 const idOf = ({ path }: ContentPage) => path.replace("/models/", "");
 
-/** A line of the box under the title, such as "Price: $0.12 a second". */
-function fact({ path, tokens }: ContentPage, label: string) {
+const facts = ({ path, tokens }: ContentPage) => {
   const box = tokens.find(
     (token) => token.type === "code" && (token as Tokens.Code).lang === "facts",
   ) as Tokens.Code | undefined;
-  const line = box?.text
-    .split("\n")
-    .find((row) => row.startsWith(`${label}: `));
-  if (!line) throw new Error(`${path} has no "${label}" in its facts`);
-  return line.slice(label.length + 2);
+  if (!box) throw new Error(`${path} has no facts`);
+  return box.text.split("\n");
+};
+
+/** A line of the box under the title, such as "Price: $0.12 a second". The
+    labels of a translated page are translated, so its line is found by place. */
+function fact(english: ContentPage, label: string, page = english) {
+  const at = facts(english).findIndex((row) => row.startsWith(`${label}: `));
+  const line = facts(page)[at];
+  if (!line) throw new Error(`${page.path} has no "${label}" in its facts`);
+  return line.slice(line.indexOf(": ") + 2);
 }
 
 const rank = (page: ContentPage) => {
@@ -83,10 +88,9 @@ export const models = (lang: Lang): Model[] =>
       path: english.path,
       name: english.title,
       makes: english.makes,
-      // The facts of a translated page have translated labels.
       maker: fact(english, "Made by"),
       text: page.summary.replace(/[.。]$/, ""),
-      price: fact(english, "Price"),
+      price: fact(english, "Price", page),
     };
   });
 

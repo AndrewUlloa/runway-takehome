@@ -19,14 +19,14 @@ related:
 2. Dê um nome que diga quem a usa, como “Servidor de homologação”. Assim, você consegue desativar a chave certa depois.
 3. Copie-a para um gerenciador de senhas. A chave completa aparece só uma vez.
 
-Você precisa do papel de Administrador ou Desenvolvedor para criar ou desativar uma chave.
+Você precisa da função de Administrador ou Desenvolvedor para criar ou desativar uma chave.
 
 > [!WARNING] Uma chave pertence ao projeto
 > Ela continua funcionando depois que você remove a pessoa que a criou. Desative também a chave para encerrar o acesso.
 
 ## Adicionar créditos {#add-credits}
 
-Os créditos pagam as chamadas à API. Um crédito custa US$ 0,01 e a compra mínima é de US$ 10. [Adicione créditos](/console/billing) antes da primeira requisição, porque uma chave sem créditos não gera nada. Você precisa do papel de Administrador ou Administrador de cobrança.
+Os créditos pagam as chamadas à API. Um crédito custa US$ 0,01 e a compra mínima é de US$ 10. [Adicione créditos](/console/billing) antes da primeira requisição, porque uma chave sem créditos não gera nada. Você precisa da função de Administrador ou Administrador de cobrança.
 
 ## Configure a chave no seu computador {#set-the-key-on-your-computer}
 

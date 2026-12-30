@@ -35,7 +35,7 @@ import {
 } from "./content";
 import { MAKES, models } from "./models";
 import { resolve } from "./pages";
-import { getSample } from "./sample-data";
+import { getSample, sampleName } from "./sample-data";
 import {
   FENCES,
   isSampleLanguage,
@@ -359,8 +359,8 @@ export function markdownBody({ tokens, lang }: ContentPage) {
 
   const t = translator(lang);
   const sample = (id: string) => {
-    const { code, file, title } = getSample(id);
-    const name = file ?? t(title);
+    const { code } = getSample(id);
+    const name = sampleName(id, t);
     const known = MARKDOWN_LANGUAGES.filter((language) => code[language]);
     if (!known.length)
       return Object.entries(code)
