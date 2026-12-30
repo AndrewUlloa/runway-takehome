@@ -217,11 +217,24 @@ The filters are the same at every size: All, Videos, Images, Workflows and Share
 ### PLY-7 Share
 
 1. Choose Share on a finished result.
-2. Give it a title and a description for screen readers. Both start empty, and neither is ever filled from the prompt while "Show my prompt" is off. The dialog says that anyone with the link can see it, with the name of the person sharing, and that search engines won't list it. To show work only to the organization, add it to a project instead.
+2. Give it a title and, if they want, a description for screen readers. The description is marked optional. Both start empty, and neither is ever filled from the prompt while "Show my prompt" is off. The dialog says that anyone with the link can see it, with the name of the person sharing, and that search engines won't list it. To show work only to the organization, add it to a project instead.
 3. Choose whether to show the prompt and the input video. Both are off by default, because inputs may show real people or private work. Confirm the rights to share.
-4. Copy the link. We save a copy of the result, because API links expire within 48 hours, and say so. The same step says: "You can turn the link off at any time. That doesn't remove copies other people saved, and Runway may keep content that was public."
+4. Choose Create link, then copy the link. We save a copy of the result, because API links expire within 48 hours, and say so. The same step says: "You can turn the link off at any time. That doesn't remove copies other people saved, and Runway may keep content that was public."
 
 Viewers need no account. The page shows "Made with AI", the model name and Report. Visitors see the same sidebar with nothing selected, because Shared is the signed-in person's own list. A creation without a video shows the still, without a player. **Remix** copies the visible settings into the viewer's own draft, and uses their own credits.
+
+**Creating the link.** The dialog never leaves anyone stuck, and it never leaves them unsure whether something is public:
+
+| Moment | What happens | Screen readers |
+| --- | --- | --- |
+| Create link is off | It stays in the tab order (`aria-disabled`) and points to the reason beside it (`aria-describedby`). The reason is "Check the rights box to create the link." or, for a comparison with one result, "A comparison needs two or more results." If both apply, the second one shows first | The two or more results message is announced politely when it appears. Pressing the button while it is off repeats the reason |
+| Creating link | The button says "Creating link", keeps focus and ignores more presses. The form can't be changed. Cancel, Close and Escape still work. If they are used, the server throws the link away, even if it was already made | "Creating link", politely |
+| Link ready | The step changes to "Your link is ready". It has Copy link, Preview page and Done, plus Close. Done and Close leave the link on | Focus moves to the new title, so it is read once |
+| Link not created | "We couldn't create the link. Nothing is public." Everything they entered stays, and the button says Try again | Announced at once. Focus stays on the button |
+| No answer after 30 seconds | "We don't know if the link was created. Try again, and you'll still get only one link." Every try sends the same request ID, so it can't make a second link. Cancel throws away any link that was made | Announced at once. Focus stays on the button |
+| Link couldn't be copied | "We couldn't copy the link. Select it above and copy it yourself." stays under the link until a copy works. The button itself follows the usual copy states | Announced at once. Focus stays on Copy link, and the link is a read-only field that can be reached and selected |
+
+At 768 px and wider the dialog is 640 px wide. If it is taller than the window, the form scrolls, and the title and buttons stay in view. On phones it fills the screen the same way. When the page is zoomed so far that the fixed parts would cover the form, everything scrolls together. The step after creating a gift link has the same Done button and shows the link too.
 
 States: link created, prompt hidden, sharing turned off by the organization, sharing stopped, under review, and creator's account closed.
 
@@ -231,6 +244,8 @@ States: link created, prompt hidden, sharing turned off by the organization, sha
 - They can mark one result as their pick. The page then shows "Maya's pick" beside it.
 - A model that failed or hasn't finished is never on the public page. Only the person sharing is told: "Seedance 2.6 isn't included because it didn't finish."
 - The prompt is off by default, and the rights box is required, as for one result.
+- One description covers the whole comparison, and it is optional. On the public page it describes the group of videos. If it was left empty, the group is called "AI-generated videos".
+- Each video also has its own name, from its place and its model: "Video 1 of 2, Gen-4.5" and "Video 2 of 2, Kling 4.0". The place comes first, so two videos never read the same, even from the same model. Their sound buttons follow the same rule: "Sound, video 1, Gen-4.5".
 - Prices and run times are always on the public page, so the link-ready step lists them with everything else that is visible: "2 videos, title, models, prices and run times, prompt, your pick, your name".
 
 The public page plays the results in sync. Each has its model, price, time and its own sound button. **Compare these models** takes the place of Remix. It opens Compare with the same models, and with the prompt if it is shown. If it isn't, the visitor writes their own. It uses the visitor's credits, and they see the price before they run it: 139 credits for the two models in the designs.
@@ -418,8 +433,8 @@ The stills in the designs are frames from Runway's own Aleph 2.0 demo, used as p
 - Otherwise, a copy button's old label shrinks and fades as the new one takes its place (`popLayout`, a 0.22 second spring).
 - State is given in words as well as color.
 - Focus moves only because of something the person just did. Pressing Run with a problem moves it to the first invalid field. A run that is queued, starts, finishes or fails later is announced and never moves focus. Queued says "Queued. Waiting for a free slot. 84 credits reserved."
-- Every result, image or video, has a text description that starts as its prompt. That is only for the person's own view. A shared page uses the description written in the share dialog, or "AI-generated video" or "AI-generated image" if it was left empty, so a hidden prompt never shows up there.
-- Dialogs trap focus and return it to the button that opened them. A form starts on its first field, Save your key starts on Copy key, and any other dialog starts on its title. Escape closes them, except while a payment is processing.
+- Every result, image or video, has a text description that starts as its prompt. That is only for the person's own view. A shared page uses the description written in the share dialog, or "AI-generated video" or "AI-generated image" if it was left empty. A shared comparison names each video by its place and model. So a hidden prompt never shows up there.
+- Dialogs trap focus and return it to the button that opened them. A form starts on its first field, Save your key starts on Copy key, and any other dialog starts on its title. Every dialog has a visible way to close it at every size. Escape closes them, except while a payment is processing.
 - Compared results share one play control, and each has its own mute.
 - In Compare, a button's accessible name starts with the words on screen and then names the model: "Keep this one, Kling 4.0", "Sound, Kling 4.0", "Remove Kling 4.0". Each result's text description names its model too, so two results never read the same.
 - The unplayed part of a video track is at least 3:1 against both the played part and the page, in dark and light (`--color-media-track`).
