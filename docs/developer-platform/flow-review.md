@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: 61 flows reviewed, 60 pass and 1 fails.** ACC-1 to ACC-9, PRJ-1 to PRJ-4, KEY-1 to KEY-7, USE-1 to USE-3, LIM-1 to LIM-3, BIL-1 to BIL-5, POL-1 to POL-3, INT-1 to INT-3, ENT-1 to ENT-5, DOC-1 to DOC-4, DOC-6 to DOC-8, and PLY-1 to PLY-11 pass. DOC-5 fails. USE-4 and USE-5 have no screens yet. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
+**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: all 63 flows reviewed, 61 pass and 2 fail.** ACC-1 to ACC-9, PRJ-1 to PRJ-4, KEY-1 to KEY-7, USE-1 to USE-4, LIM-1 to LIM-3, BIL-1 to BIL-5, POL-1 to POL-3, INT-1 to INT-3, ENT-1 to ENT-5, DOC-1 to DOC-4, DOC-6 to DOC-8, and PLY-1 to PLY-11 pass. DOC-5 and USE-5 fail. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -215,6 +215,8 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 | ACC-6 (R3) | Pass | T74 fixed |
 | ACC-8 (R3) | Pass | T75 fixed |
 | ACC-3 (R3) | Pass | T63 fixed |
+| USE-4 (R3) | Pass | |
+| USE-5 (R3) | Fail | T87, T88, T89 |
 | ENT-1 (R4) | Pass | T61, T62 fixed |
 | ENT-2 (R4) | Pass | T60 open. T55 to T57 fixed |
 | ENT-3 (R4) | Pass | T49 to T51 fixed |
@@ -228,6 +230,8 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 **Round 10, December 30, 2026: ACC-7 passes and ACC-4 fails, both on their first review.** The terms page shows each change before and after, keeps the right to reject arbitration changes, and never ticks the box. It fails on two legal points, T82 and T83. I read every state at 390 in dark, and a few at 768 and 1440.
 
 **Round 11, December 30, 2026: ACC-4 now passes.** The autobilling terms and the $217.75 charge are above the button, and each version says before the date what pauses and what counts as accepting. Three new states cover an organization after the date. I read the changed states at 390 in dark.
+
+**Round 12, December 30, 2026: USE-4 passes and USE-5 fails, both on their first review.** Every flow now has screens. In USE-4 the totals, changes and success rates add up across the three projects, and also for someone who sees only two. USE-5 covers every state in the flow map, but sends people with a large export to an API that can't do it (T87). I read the states at 390 in dark, except the loading states, and a few at 768 and 1440.
 
 Delivery decided T18: in R1, hide Rotate, Change cap and autobilling. They appear in R2 with KEY-3, KEY-7 and BIL-2. A leaked key in R1 offers a replacement key, then Disable. BIL-4 with autobilling on (T14) moves to R2, and a leak reported by a teammate (T16) moves to R3. T18 closes when the screens no longer show those links.
 
@@ -340,6 +344,9 @@ T1 to T5, T7 to T9 and T11 are fixed. T10 is fixed in the console spec at `d9191
 | T84 | Minor | ACC-4 | Small gaps | The titles in `ACC-4-home-02` and `ACC-4-09` leave out the playground, which also pauses. There is no state after the date for a member who has agreed while the organization has not. `R3-ACC-4-03` can remind only Maya, but Dana is an admin too | Name the playground, draw that state, and let the member choose who to remind **Fixed December 30, round 11** |
 | T85 | Minor | ACC-7 | The lists don't match the emails | Always on leaves out paused webhooks (INT-1) and models that are retiring (INT-2), for owners and developers. A developer can't choose the email that autobilling is off (BIL-3c). INT-3 goes to people who follow the status page, but the switch here is on the account. Emails call this page Email settings, and the page says Notifications. A new address that already has an account has no state | Add the missing lines, and settle one name and one audience with the emails thread **Fixed December 30, round 11** |
 | T86 | Minor | ACC-7 | Changing an address shows who has an account | `ACC-7-16` says "Another account uses this address". The console plan says log in never tells anyone whether an email has an account, and this lets a signed-in person check any address. The state came from T85 | Always go to Enter the code. Email the address that it already has an account, instead of a code |
+| T87 | Major | USE-5 | The API can't replace a large export | `R3-USE-5-04` asks for 12 months, one row for each request, and says "get usage with the API". Runway's usage endpoint gives credits by model and day, for up to 90 days at a time (SDK 4.32.0, `organization.d.ts`). It has no rows for each request | Offer to split the export into files, such as one for each month. If the link stays, say what the API gives: daily credits by model, up to 90 days at a time |
+| T88 | Minor | USE-5 | Nobody is told when an export fails | `R3-USE-5-08` says "We'll email you when it's ready. You can leave this page". If the export or a monthly export fails, or has no rows, no email goes out, so the person keeps waiting | Add an email for a failed export, or say on the page that only finished exports send one |
+| T89 | Minor | USE-5 | Sample numbers and one name | An export with one row for each hour shows about 45,000 rows for December. There are 696 hours in 29 days, and about 10,000 requests in a month. The email has 48,210 rows. `R3-USE-5-02` says Download CSV, but the menu says Download this view, CSV | Say what else splits the rows, such as key and model, or use smaller numbers in the console and the email. Use the menu's name |
 
 **Round 8, December 30, 2026: 14 flows are new, 9 pass and 5 fail.** BIL-5, LIM-1, LIM-2, INT-2, INT-3, POL-2, POL-3, ACC-5 and ACC-8 pass. BIL-2, BIL-3, LIM-3, USE-2 and ACC-6 fail with one major finding each. I read their dark states at 390, except `INT-2-13` and `INT-2-14`, and two billing states at 1440. I didn't open light, or the other sizes. ACC-5, ACC-6 and ACC-8 changed during the review, so I read their changed team screens again, but not every state. Three choices in ACC-6 and ACC-8 are sound: old keys stay off after reopening, Approvals has two views, and an organization with a contract goes to its account manager. The credits by type add up to 12,480.
 
