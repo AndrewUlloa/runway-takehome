@@ -552,11 +552,14 @@ Both suggestions on the design system file were fixed and re-checked the same da
 
 ### Second release console flows, 30 December 2026
 
-Every dark picture was viewed at 390, 768 and 1440, and every light phone picture. For ENT-3 and ENT-5, eight light 1440 pictures were viewed too. The light 768 pictures were not viewed.
+Dark pictures were viewed at 390, 768 and 1440, except the new PRJ-2 and PRJ-3 states, which were viewed at 390 and 1440. Light pictures were viewed at 390, except those new states. For ENT-3 and ENT-5, eight light 1440 pictures were viewed too.
 
-| Flow | Result | Findings |
+| Flow | Result | Open findings |
 | --- | --- | --- |
-| PRJ-2 cap, archive, restore | Fail | The restored project has no Monthly cap section |
-| PRJ-3 environments | Pass | None |
-| ENT-3 contract | Fail | "Did not load" and "offline" don't match the other console pages. "I've sent it" is the main button before the letter is downloaded |
-| ENT-5 overdue invoice | Pass in English | The French and Japanese drafts are partly in English |
+| PRJ-2 cap, archive, restore | Fail | Environment menus look on in an archived project. The restore dialog changes width when it fails |
+| PRJ-3 environments | Fail | The remove dialog changes width when it fails. Row menu buttons don't match API keys |
+| PRJ-4 Model Routers | Fail | The saved state shows the old choice. Test it moves when a test runs. Thumbnails has two different request counts. Choices look on while creating. Row menu buttons don't match API keys |
+| ENT-2 security | Fail | Key expiry dates don't match the API keys page. The audit log loses three entries. Require single sign-on has no button in its row |
+| ENT-3 contract | Pass | None. Three earlier findings are fixed |
+| ENT-4 company login | Pass | None |
+| ENT-5 overdue invoice | Pass | None |
