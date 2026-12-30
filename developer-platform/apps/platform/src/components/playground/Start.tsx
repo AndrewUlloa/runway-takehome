@@ -59,7 +59,7 @@ export function Start() {
             )}
           </p>
         </div>
-        <div className="flex flex-wrap gap-2 max-md:w-full max-md:*:flex-1">
+        <div className="flex flex-wrap gap-2 max-md:w-full max-md:*:flex-1 *:text-balance *:text-center">
           <ButtonLink href={to(ROUTES.import)} size="lg" variant="secondary">
             {t("Bring in from Runway")}
           </ButtonLink>
