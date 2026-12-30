@@ -7,20 +7,14 @@ updated: 2026-12-30
 ---
 
 ```cards
-[最初の結果を出す](/guides/quickstart): プロンプトを1つ送り、5秒のクリップをダウンロードします。 {start-from-an-image}
-[モデルを選ぶ](/guides/choose-a-model): 料金、長さ、入力を比べます。 {choose-a-model}
-[本番に進む](/guides/go-live): 公開前に上限、エラー、保存先を確認します。 {go-live}
+[最初の結果を出す](/guides/quickstart): プロンプトを1つ送り、5秒のクリップをダウンロードします。 {first-result}
+[モデルを選ぶ](/guides/choose-a-model): 91個のモデルの料金、長さ、入力を比べます。 {choose-a-model-card}
+[変更点を見る](/releases): 新しいモデルと機能、そして終了予定のものを確認します。 {what-changed}
 ```
 
 ## ドキュメントを見る {#browse-the-docs}
 
 ::browse
-
-## 最近の変更 {#latest-changes}
-
-::latest
-
-[すべての変更を見る](/changelog)
 
 ## AIツールで開発する {#build-with-an-ai-tool}
 
@@ -29,3 +23,9 @@ updated: 2026-12-30
 [MCPに接続](/guides/mcp): エージェントがタスク、料金、上限を調べられるようにします。
 [llms.txtを読む](/llms.txt): ここにある全ページをテキスト形式で、どのアシスタントでも読めます。
 ```
+
+## 最近の変更 {#latest-changes}
+
+::latest
+
+[すべての変更を見る](/changelog)

@@ -7,20 +7,14 @@ updated: 2026-12-30
 ---
 
 ```cards
-[첫 결과 만들기](/guides/quickstart): 프롬프트 하나를 보내고 5초짜리 클립을 다운로드하세요. {start-from-an-image}
-[모델 선택하기](/guides/choose-a-model): 가격, 길이, 입력을 비교하세요. {choose-a-model}
-[출시하기](/guides/go-live): 출시 전에 한도, 오류, 저장소를 확인하세요. {go-live}
+[첫 결과 만들기](/guides/quickstart): 프롬프트 하나를 보내고 5초짜리 클립을 다운로드하세요. {first-result}
+[모델 선택하기](/guides/choose-a-model): 모델 91개의 가격, 길이, 입력을 비교하세요. {choose-a-model-card}
+[바뀐 내용 보기](/releases): 새 모델과 기능, 곧 종료되는 항목을 확인하세요. {what-changed}
 ```
 
 ## 문서 둘러보기 {#browse-the-docs}
 
 ::browse
-
-## 최근 변경 사항 {#latest-changes}
-
-::latest
-
-[모든 변경 사항 보기](/changelog)
 
 ## AI 도구로 개발하기 {#build-with-an-ai-tool}
 
@@ -29,3 +23,9 @@ updated: 2026-12-30
 [MCP 연결](/guides/mcp): 에이전트가 작업, 가격, 한도를 조회할 수 있게 하세요.
 [llms.txt 읽기](/llms.txt): 모든 페이지를 일반 텍스트로 제공해 어떤 어시스턴트든 읽을 수 있습니다.
 ```
+
+## 최근 변경 사항 {#latest-changes}
+
+::latest
+
+[모든 변경 사항 보기](/changelog)

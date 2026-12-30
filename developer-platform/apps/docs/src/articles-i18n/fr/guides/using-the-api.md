@@ -22,7 +22,7 @@ ID de tâche: À interroger toutes les cinq secondes
 output: Des liens valables 24 à 48 heures
 ```
 
-Trois éléments accompagnent chaque requête HTTP. Les SDK les ajoutent pour vous.
+Trois éléments accompagnent chaque requête HTTP. Les SDK les ajoutent pour vous. La page [Authentification](/guides/authentication) explique la clé.
 
 | | |
 | --- | --- |
