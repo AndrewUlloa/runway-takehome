@@ -282,7 +282,8 @@ function Workspace({ state }: { state: DemoState }) {
           .find((place) => place.checkVisibility())
           ?.focus({ preventScroll: true });
       // Phones scroll the whole page, so Results would open part of the way down.
-      if (matchMedia("(width < 768px)").matches) scrollTo(0, 0);
+      if (matchMedia("(width < 768px)").matches)
+        document.getElementById("main")?.scrollTo(0, 0);
       // At high zoom the screen has room for one of them, so show the progress.
       if (innerHeight < 480)
         document
@@ -576,7 +577,7 @@ function Workspace({ state }: { state: DemoState }) {
   };
 
   return (
-    <div className="flex h-full flex-col max-md:min-h-[calc(100dvh-var(--header))] md:grid md:grid-cols-[minmax(270px,342px)_minmax(0,1fr)] xl:grid-rows-[minmax(0,1fr)_minmax(0,240px)]">
+    <div className="flex flex-col md:grid md:h-full md:grid-cols-[minmax(270px,342px)_minmax(0,1fr)] xl:grid-rows-[minmax(0,1fr)_minmax(0,240px)]">
       <p className="visually-hidden" role="status">
         {said}
       </p>
@@ -587,7 +588,7 @@ function Workspace({ state }: { state: DemoState }) {
       <section
         aria-label={t("Input")}
         className={cn(
-          "flex min-h-0 flex-col max-md:flex-1 md:border-border-default md:border-e xl:row-span-2",
+          "flex min-h-0 flex-col max-md:flex-[1_0_auto] md:border-border-default md:border-e xl:row-span-2",
           view !== "input" && "max-md:hidden",
         )}
       >
@@ -749,7 +750,7 @@ function Workspace({ state }: { state: DemoState }) {
         <section
           aria-label={t("Results")}
           className={cn(
-            "flex min-h-0 flex-col max-md:flex-1",
+            "flex min-h-0 flex-col max-md:flex-[1_0_auto]",
             view !== "result" && "max-md:hidden",
           )}
         >
@@ -880,7 +881,7 @@ function Workspace({ state }: { state: DemoState }) {
         <section
           aria-label={t("Code")}
           className={cn(
-            "min-h-0 border-border-default max-md:flex-1 md:border-t",
+            "min-h-0 border-border-default max-md:flex-[1_0_auto] md:border-t",
             view !== "code" && "max-md:hidden",
           )}
         >

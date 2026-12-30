@@ -179,7 +179,6 @@ function Pages({ example, state }: { example: Example; state: DemoState }) {
       push,
     );
     document.getElementById("main")?.scrollTo(0, 0);
-    window.scrollTo(0, 0);
   };
   const answer = answerIn(example);
   const wait = answer === null ? SILENT_MS : ANSWER_MS;

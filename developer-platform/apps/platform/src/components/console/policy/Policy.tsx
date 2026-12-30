@@ -130,7 +130,6 @@ function PolicyPage({
 
   const top = () => {
     document.getElementById("main")?.scrollTo(0, 0);
-    window.scrollTo(0, 0);
   };
   const appeal = () => {
     setQuery({ appeal: "" }, true);

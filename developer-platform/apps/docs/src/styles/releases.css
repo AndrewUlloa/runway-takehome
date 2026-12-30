@@ -3,7 +3,7 @@
 .releases {
   max-width: calc(1064px + 2 * var(--space-gutter));
   margin-inline: auto;
-  padding: var(--page-block) var(--space-gutter);
+  padding: var(--space-gutter);
 }
 
 :is(.releases, .changelog) h1 {

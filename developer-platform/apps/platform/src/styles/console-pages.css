@@ -2556,7 +2556,6 @@ button.project > svg {
 .limits-title > h2 {
   margin: 0;
   outline: none;
-  scroll-margin-block-start: 96px;
   font-size: var(--text-title);
   font-weight: var(--font-weight-medium);
   line-height: var(--text-title--line-height);

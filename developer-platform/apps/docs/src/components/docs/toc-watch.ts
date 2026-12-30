@@ -1,21 +1,26 @@
 // Marks the current section in "On this page", in the column and in the bar.
 
+import { pageScroller } from "@repo/shared/lib/page-scroll";
+
 const headings = [...document.querySelectorAll<HTMLElement>(".article h2[id]")];
 const links = document.querySelectorAll<HTMLAnchorElement>(".toc a");
 const bar = document.querySelector<HTMLElement>(".toc-bar");
 const details = bar?.querySelector("details");
 const label = bar?.querySelector("summary span");
+const page = pageScroller();
+const fromTop = (part: HTMLElement) =>
+  part.getBoundingClientRect().top - page.getBoundingClientRect().top;
 let queued = false;
 
 const update = () => {
   queued = false;
-  // A heading is current once it passes the top quarter of the window.
+  // A heading is current once it passes the top quarter of the page.
   const passed = headings.filter(
-    (heading) => heading.getBoundingClientRect().top < innerHeight / 4,
+    (heading) => fromTop(heading) < page.clientHeight / 4,
   );
   const atEnd =
-    scrollY > 0 &&
-    innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+    page.scrollTop > 0 &&
+    page.clientHeight + page.scrollTop >= page.scrollHeight - 2;
   const current = (atEnd ? headings : passed).at(-1) ?? headings[0];
   for (const link of links) {
     if (link.hash === `#${current.id}`)
@@ -24,9 +29,7 @@ const update = () => {
   }
 
   if (!(bar && label)) return;
-  const stuck =
-    bar.getBoundingClientRect().top <=
-    Number.parseFloat(getComputedStyle(bar).insetBlockStart);
+  const stuck = fromTop(bar) <= 0;
   bar.toggleAttribute("data-stuck", stuck);
   label.textContent =
     stuck && passed.length > 0
@@ -41,7 +44,7 @@ const queue = () => {
 };
 
 if (headings.length > 0) {
-  addEventListener("scroll", queue, { passive: true });
+  page.addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);
   update();
 }

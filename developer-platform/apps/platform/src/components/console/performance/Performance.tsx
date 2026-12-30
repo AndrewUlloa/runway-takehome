@@ -546,7 +546,6 @@ function PerformancePage({
                 true,
               );
               document.getElementById("main")?.scrollTo(0, 0);
-              window.scrollTo(0, 0);
             }}
           >
             {t("See what happens then")}

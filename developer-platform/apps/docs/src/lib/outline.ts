@@ -1,3 +1,5 @@
+import { pageScroller } from "@repo/shared/lib/page-scroll";
+
 /** Marks the heading being read in the "On this page" list. A hidden heading
  * doesn't count. Returns the update, for when the page itself changes. */
 export function watchOutline() {
@@ -5,18 +7,21 @@ export function watchOutline() {
     ...document.querySelectorAll<HTMLElement>(".article h2[id]"),
   ];
   const links = document.querySelectorAll<HTMLAnchorElement>(".toc a");
+  const page = pageScroller();
+  const fromTop = (heading: HTMLElement) =>
+    heading.getBoundingClientRect().top - page.getBoundingClientRect().top;
   let queued = false;
 
   const update = () => {
     queued = false;
     const shown = headings.filter((heading) => heading.checkVisibility());
-    // A heading is current once it passes the top quarter of the window.
+    // A heading is current once it passes the top quarter of the page.
     const passed = shown.filter(
-      (heading) => heading.getBoundingClientRect().top < innerHeight / 4,
+      (heading) => fromTop(heading) < page.clientHeight / 4,
     );
     const atEnd =
-      scrollY > 0 &&
-      innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
+      page.scrollTop > 0 &&
+      page.clientHeight + page.scrollTop >= page.scrollHeight - 2;
     const current = (atEnd ? shown : passed).at(-1) ?? shown[0];
     for (const link of links) {
       if (!current || link.hash !== `#${current.id}`) {
@@ -42,7 +47,7 @@ export function watchOutline() {
     queued = true;
     requestAnimationFrame(update);
   };
-  addEventListener("scroll", queue, { passive: true });
+  page.addEventListener("scroll", queue, { passive: true });
   addEventListener("resize", queue);
   update();
   return update;
