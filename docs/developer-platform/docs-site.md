@@ -16,7 +16,7 @@ This file covers how the pages are put together and how they behave. These relat
 
 ## Where each screen is
 
-433 screens, at 1440, 768 and 390 in dark and light. Page 00 of the file links to the others.
+435 screens, at 1440, 768 and 390 in dark and light. Page 00 of the file links to the others.
 
 | Page in Paper | Flow | What it holds |
 | --- | --- | --- |
@@ -65,24 +65,42 @@ Order in the right column: outline, 24, Copy for LLMs, 8, date. It stays in view
 
 ### Rounded page surface
 
-The page sits in a surface with 16 px corners, and that surface doesn't move. Content scrolls inside it and is cut off at its edges.
+The page sits in a surface with 16 px corners. The header, side nav, surface and footer never move. Only the content inside the surface scrolls, and it is cut off at the edges, so all four corners always show.
 
-- **From 768:** it starts 72 from the top and leaves 12 on the right and bottom, with a 1 px border.
-- **Below 768:** it starts 56 from the top and leaves 8 on the left and right, with a 1 px border. At 390 the surface is 374 wide and its content is 340. Only the top corners are round until the end of the page.
-- **At the end of a page:** the bottom edge moves up and the footer sits below it.
+| | From 768 | Below 768 |
+| --- | --- | --- |
+| Top | 72 | 56 |
+| Sides | 12 on the right | 8 on both sides. At 390 the surface is 374 wide and its content is 340 |
+| Bottom | The footer, 56 high | 8, with no footer |
+| Border | 1 px on all sides | 1 px on all sides |
 
-Build it with normal page scrolling, so browser bars, anchors and find in page keep working. Draw the edges in a sticky frame that ignores clicks:
+Build it as a grid with `height: 100dvh` and three rows: header, middle and footer. `main` is the only part that scrolls.
 
 ```css
-.frame {
-  position: sticky;
-  top: 72px; /* 56px below 768 */
-  height: calc(100dvh - 84px); /* 100dvh - 56px below 768 */
-  pointer-events: none;
+.shell {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+}
+.surface {
+  overflow: clip;
+  border-radius: 16px;
+}
+.surface > main {
+  height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: 24px;
 }
 ```
 
-Give every heading a `scroll-margin-top`, so a link to it doesn't land under the header or the "On this page" bar.
+- **Headings:** below 1024, a link to a heading must land under the "On this page" bar. Give headings a `scroll-margin-top` of 44 px plus twice the page padding.
+- **Scroll position:** a new page starts at the top. Back, forward and reload return to the old position.
+- **Keyboard:** the first press of a scroll key moves the content, even when nothing has focus.
+- **Print:** let the page grow to its full length, or only one screen prints.
+- **Phone browser bars:** they will probably stay open, because browsers shrink them only when the window scrolls. Check this on a real phone.
+
+"Default" screens show a page at its full length. "Scrolled" and "end" screens show what people see in the window.
 
 ### Spacing
 
@@ -109,11 +127,11 @@ The header, side nav, footer and the gap around the surface (12 px, or 8 px belo
 - **Edges of a scrolling list:** the side nav and long menus fade over up to 32 px where more of the list lies past the edge. Code panels do the same at their right edge, at every width. Other page content never fades. Forced colors turn the fade off. An item that takes focus scrolls clear of the fade: `scroll-padding-block: 40px` on the list.
 - **Group titles**, such as Run in production, are buttons that open and close the group.
 - **Rows with an arrow inside a group**, such as Model Routers: the whole row is one link to that section's first page. The arrow is a decoration, and the subpages show once you are in that section. It is never a second button.
-- **Footer:** one row, 70 high, with links at the start and the theme switch at the end, the same height as the built footer. The links are 34 px apart. The switch is a 102 × 38 pill with sun, moon and device buttons, 11 px from the window edge. On phones the switch is in the menu instead. There the footer is 56 high with one row of links, and 100 high when a longer language needs two. The drawings show the links for a real launch: Status, Help Center, Terms and Privacy. `llms.txt` stays on the site for crawlers, but no page links to it.
+- **Footer:** one row, 56 high and always in view from 768, with links at the start and the theme switch at the end. The links are 34 px apart. The switch is a 102 × 38 pill with sun, moon and device buttons, 11 px from the window edge. Phones have no footer, because the menu ends with the same links and has the switch. The drawings show the links for a real launch: Status, Help Center, Terms and Privacy. Translated pages translate them. `llms.txt` stays on the site for crawlers, but no page links to it.
 
 ### Phone and tablet menu
 
-The two bars in the header turn into a cross, and one panel opens below the header with the site links and then every page.
+The two bars in the header turn into a cross, and one panel opens below the header with the site links and then every page. On phones the list ends with the footer's links, under a line and in the secondary text color.
 
 | | Value |
 | --- | --- |
@@ -172,7 +190,7 @@ The button comes 8 px after Get an API key, and the globe follows it. On phones,
 
 | Window | How it opens | Size |
 | --- | --- | --- |
-| From 1200 | A panel beside the page, which gets narrower. "On this page" becomes the bar | 360 wide, 12 gutter, radius 16 |
+| From 1200 | A panel beside the page, as tall as the page surface and above the footer. The page gets narrower. "On this page" becomes the bar | 360 wide, 12 gutter, radius 16 |
 | From 1440 | The same panel can get wider | Window minus 840, 720 at most |
 | 768 to 1199 | A card over the page, with a scrim | 360 wide, 12 from the edges |
 | Below 768 | Full screen | |
