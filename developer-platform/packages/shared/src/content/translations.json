@@ -13326,12 +13326,6 @@
       "fr": "Lien activé.",
       "pt-br": "Link ativado."
     },
-    "All links turned off.": {
-      "ja": "すべてのリンクをオフにしました。",
-      "ko": "모든 링크를 껐습니다.",
-      "fr": "Tous les liens sont désactivés.",
-      "pt-br": "Todos os links foram desativados."
-    },
     "Turn all off": {
       "ja": "すべてオフにする",
       "ko": "모두 끄기",
@@ -14460,7 +14454,13 @@
     "It was on when {name} left {organization}. Anyone with the link can see the page again, at the same address.": {},
     "{parts}, {name}'s name": {},
     "{name} turned this link off": {},
-    "{name} did that before leaving {organization}, so it stays off. You can only turn on a link that was on when the person left.": {}
+    "{name} did that before leaving {organization}, so it stays off. You can only turn on a link that was on when the person left.": {},
+    "Your links are turned off.": {
+      "ja": "あなたのリンクをオフにしました。",
+      "ko": "내 링크를 껐습니다.",
+      "fr": "Vos liens sont désactivés.",
+      "pt-br": "Seus links foram desativados."
+    }
   },
   "import": {
     "Connect your Runway app account": {
@@ -30627,7 +30627,6 @@
     "We received your appeal": {},
     "The page stays down while someone who wasn't part of the first decision reviews it. We'll email you the result.": {},
     "We removed your shared page": {},
-    "“{title}” broke the Usage Policy on real people without consent. A person made this decision. Your result is still in History.": {},
     "Your page is back": {},
     "We looked again and the page follows the policy. The link works, with the same address.": {},
     "Your page stays removed": {},
@@ -30656,8 +30655,6 @@
     "Your appeal: page is back": {},
     "Your appeal: page stays removed": {},
     "Your page: copyright claim": {},
-    "Your counter-notice: page is back": {},
-    "Your counter-notice: page stays removed": {},
     "Your report: page removed": {},
     "Your report: page stays up": {},
     "Second review: page removed": {},
@@ -30700,6 +30697,9 @@
       "ko": "공유 페이지에 대한 결정과 답변 방법입니다.",
       "fr": "Ce que nous avons décidé au sujet d’une page partagée, et comment répondre.",
       "pt-br": "O que decidimos sobre uma página compartilhada e como responder."
-    }
+    },
+    "Counter-notice: page is back": {},
+    "Counter-notice: stays removed": {},
+    "“{title}” broke the Usage Policy on real people without consent. A person made this decision.": {}
   }
 }

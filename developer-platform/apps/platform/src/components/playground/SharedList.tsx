@@ -116,10 +116,11 @@ export const SharedList = localized(function SharedList() {
         "Links you've made to your results. Turning one off doesn't remove copies other people saved.",
       )}
       action={
-        ready && (
+        ready &&
+        on.length > 0 && (
           <Button
-            blocked={on.length === 0}
             className="max-md:w-full"
+            id="turn-all-off"
             onClick={() => setAsking(true)}
             size="lg"
             variant="secondary"
@@ -182,7 +183,7 @@ export const SharedList = localized(function SharedList() {
                   ),
                 }));
                 setAsking(false);
-                setSaid(t("All links turned off."));
+                setSaid(t("Your links are turned off."));
               }}
               size="lg"
               variant="danger"
@@ -198,6 +199,10 @@ export const SharedList = localized(function SharedList() {
         )}
         onClose={() => setAsking(false)}
         open={asking}
+        returnTo={() =>
+          document.getElementById("turn-all-off") ??
+          document.getElementById("list-title")
+        }
         title={t("Turn off your links?")}
       >
         <p className="text-text-secondary">

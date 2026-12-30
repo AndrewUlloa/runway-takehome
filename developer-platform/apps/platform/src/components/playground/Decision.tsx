@@ -3,7 +3,7 @@
 import { CopyButton } from "@repo/shared/CopyButton";
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
-import { removedLinks } from "@repo/shared/sim/sample-links";
+import { CLAIMED, removedLinks } from "@repo/shared/sim/sample-links";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Dialog } from "@repo/shared/ui/dialog";
@@ -83,8 +83,14 @@ function DecisionPage({
   const again = useRequest(true);
   const opener = useRef<HTMLElement | null>(null);
   const claimed = example.startsWith("claim");
-  const restored = claimed ? RESTORED_CLAIM : RESTORED;
-  const { id, title } = page ?? restored;
+  const { id, title } =
+    page ??
+    // A page that is back has to open, so it isn't the one in the Shared list.
+    (example === "claim-restored"
+      ? RESTORED_CLAIM
+      : claimed
+        ? CLAIMED
+        : RESTORED);
   const named = { title };
   const heading = () => document.getElementById("list-title");
 
@@ -159,7 +165,7 @@ function DecisionPage({
         : {
             title: t("We removed your shared page"),
             about: t(
-              "“{title}” broke the Usage Policy on real people without consent. A person made this decision. Your result is still in History.",
+              "“{title}” broke the Usage Policy on real people without consent. A person made this decision.",
               named,
             ),
             actions: (
@@ -302,8 +308,8 @@ function DecisionPage({
     restored: t("Your appeal: page is back"),
     stays: t("Your appeal: page stays removed"),
     claim: t("Your page: copyright claim"),
-    "claim-restored": t("Your counter-notice: page is back"),
-    "claim-stays": t("Your counter-notice: page stays removed"),
+    "claim-restored": t("Counter-notice: page is back"),
+    "claim-stays": t("Counter-notice: stays removed"),
     "report-removed": t("Your report: page removed"),
     "report-stays": t("Your report: page stays up"),
     "second-removed": t("Second review: page removed"),
@@ -325,7 +331,7 @@ function DecisionPage({
           />
         )}
         {view.actions && (
-          <div className="flex flex-wrap gap-2 max-md:*:flex-1">
+          <div className="flex flex-wrap gap-2 *:whitespace-nowrap max-md:*:flex-1">
             {view.actions}
           </div>
         )}

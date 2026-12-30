@@ -27,7 +27,7 @@ export const triggerVariants = cva(
           "relative min-h-10 rounded-lg border border-control-border-accessible bg-control-bg ps-3 pe-2.5 hover:bg-control-bg-hover max-lg:min-h-11",
         /** Matches Input. */
         field:
-          "min-h-10 w-full rounded-lg border border-control-border-accessible bg-control-bg px-3 hover:bg-control-bg-hover aria-invalid:border-text-danger max-lg:min-h-11 max-lg:text-title pointer-coarse:min-h-11 pointer-coarse:text-title",
+          "min-h-10 w-full rounded-lg border border-control-border-accessible bg-control-bg px-3 py-2 hover:bg-control-bg-hover aria-invalid:border-text-danger max-lg:min-h-11 max-lg:text-title pointer-coarse:min-h-11 pointer-coarse:text-title",
       },
     },
     defaultVariants: { variant: "ghost" },
