@@ -648,6 +648,51 @@ describe("translated pages", () => {
         "console",
         "webhooks",
       ],
+      "apps/platform/src/components/console/terms/ChangedTerms.tsx": [
+        "shared",
+        "console",
+        "terms",
+      ],
+      "apps/platform/src/components/console/terms/TermsNotice.tsx": [
+        "shared",
+        "console",
+        "terms",
+      ],
+      "apps/platform/src/components/console/emails/AddressDialog.tsx": [
+        "shared",
+        "console",
+        "emails",
+      ],
+      "apps/platform/src/components/console/emails/EmailSettings.tsx": [
+        "shared",
+        "console",
+        "emails",
+      ],
+      "apps/platform/src/components/console/emails/SlowDialog.tsx": [
+        "shared",
+        "console",
+        "emails",
+      ],
+      "apps/platform/src/components/console/exports/Exports.tsx": [
+        "shared",
+        "console",
+        "exports",
+      ],
+      "apps/platform/src/components/console/exports/MonthlyDialog.tsx": [
+        "shared",
+        "console",
+        "exports",
+      ],
+      "apps/platform/src/components/console/exports/NewExport.tsx": [
+        "shared",
+        "console",
+        "exports",
+      ],
+      "apps/platform/src/components/console/exports/model.ts": [
+        "shared",
+        "console",
+        "exports",
+      ],
       "packages/shared/src/sim/settings.ts": ["shared", "console"],
       "apps/platform/src/components/console/routers/RouterPages.tsx": [
         "shared",
