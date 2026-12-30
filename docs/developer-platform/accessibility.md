@@ -214,7 +214,7 @@ Built pages are reviewed separately from the designs. A pass here covers what th
 
 ### Current results
 
-Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version was 0d50d9f when the docs were checked. Later commits may not be live. The newest checks are 3a5c948 (pull request 66) and f279af1 (pull request 68).
+Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version was 0d50d9f when the docs were checked. Later commits may not be live. The newest checks are 3a5c948 (pull request 66) and 828a4f0 (pull request 77).
 
 | Page | Flows | Commit | Phone | Tablet | Desktop | Open findings |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -243,9 +243,11 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | Exports, all 7 examples, and the Export menu on Usage | USE-4, USE-5 | bcfa8ea, fix at 3a5c948 | Pass | Pass | Pass | |
 | ID check example, all 7 examples | PLY-1, model rules | f279af1 | Pass | Pass | Pass | |
 | Gifts list, sending and taking back a gift | PLY-8 | f279af1 | Pass | Pass | Pass | |
-| Gift page, claiming a gift | PLY-8 | f279af1 | Fail | Fail | Fail | BLD-AD |
-| Sharing a result, the Shared list, turning a link off | PLY-7 | f279af1 | Pass | Pass | Pass | |
-| Shared page and reports | PLY-7, PLY-9 | f279af1 | Fail | Fail | Fail | BLD-AD, BLD-AE (desktop) |
+| Gift page, claiming a gift | PLY-8 | f279af1, translations at 828a4f0 | Pass | Pass | Pass | |
+| Sharing a result and turning a link off | PLY-7 | f279af1 | Pass | Pass | Pass | |
+| Shared list, with pages taken down and links from people who left | PLY-7 | 828a4f0 | Fail | Fail | Fail | BLD-AI |
+| Decisions about a shared page, all 10 examples, with the appeal and counter-notice | PLY-7, PLY-9 | 828a4f0 | Fail | Fail | Fail | BLD-AJ |
+| Shared page and reports | PLY-7, PLY-9 | f279af1, fixes at 828a4f0 | Pass | Pass | Pass | |
 | Terms as a member, asking an admin | ACC-4 | f279af1 | Pass | Pass | Pass | |
 
 | ID | Where | Finding |
@@ -273,11 +275,13 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | BLD-AA | Webhooks, a paused webhook | Fixed in bd8d715. After all missed deliveries are sent, "Send another test" shows and announces its own result. Was: blocking. It showed the old "Sending missed deliveries" message and stayed off (WCAG 4.1.3) |
 | BLD-AB | Policy and webhooks, offline | Note. Buttons that are off while offline, such as Send appeal and Send a test, stay in the tab order but don't point to the offline message. Add a description, as the dialogs do |
 | BLD-AC | Exports, Change monthly exports | Fixed in 3a5c948. After a dropped connection the message says "Monthly exports weren't turned off", and Turn off keeps its name and turns them off when pressed again. A failed save still offers "Try again" and saves. Was: blocking. "Try again" turned them on, the opposite of what the person asked for |
-| BLD-AD | Gift page and report dialog, in Japanese, Korean, French and Portuguese | **Open, blocking.** Some English text is mixed into a translated page and isn't marked as English, so a screen reader reads it with the wrong voice (WCAG 3.1.2). Seen in French and Japanese: "You'll agree to the Terms of Use first. Nina can take the gift back…", "We couldn't claim the gift…" and "We couldn't send your report, so the page isn't hidden yet." and the "Sending" and "If you leave now" messages. Translate them. Until then, mark each one `lang="en"` |
-| BLD-AE | Copy link button on a shared page, desktop, not in English | **Open, blocking.** With WCAG text spacing at 1440 px, the label needs 135 px in French and 134 px in Japanese, but its box stays 110 px wide and cuts off the end (WCAG 1.4.12). Let the button grow with its label |
-| BLD-AF | Every page with the menu button, phone and tablet, high contrast colors | Open, not blocking, but fix before release. The two lines of the menu icon disappear, so the button is an empty box. Its name is still read out. Draw the lines in `CanvasText` or `ButtonText` in `forced-colors` |
+| BLD-AD | Gift page and report dialog, not in English | Fixed at 828a4f0. The texts are translated in all four languages, including sending and failing. The sample video titles stay in English. Was: blocking. English text was mixed into translated pages without being marked (WCAG 3.1.2) |
+| BLD-AE | Copy link button on a shared page | Fixed at e46a991. With WCAG text spacing the whole label shows in English, French and Japanese at 1440 and 390 px. Was: blocking. The end of the label was cut off on desktop (WCAG 1.4.12) |
+| BLD-AF | Every page with the menu button, high contrast colors | Fixed at e46a991. The two lines, and the cross when the menu is open, show in high contrast colors. Was: an empty box |
 | BLD-AG | Report reasons, high contrast colors | Note. The dot in the chosen circle disappears. The thicker outline around the chosen card still shows the choice |
 | BLD-AH | Copyright form while it sends | Note. For about one second the fields can't be reached by keyboard, so the form can't be scrolled with the keys. The buttons still work |
+| BLD-AI | Shared list and the playground menu, not in English | **Open, blocking.** Some new texts are English on a translated page and aren't marked as English (WCAG 3.1.2): "Shared" in the menu and title, "Taken down", "See the copyright claim", "From people who left Northlight" and "Shared by Leo Park." in front of a translated sentence. Translate them, or mark each one `lang="en"`. The decision page marks its English text correctly |
+| BLD-AJ | Decisions about a shared page, Choose an example | **Open, blocking.** Choosing an example with the keyboard drops focus to the top of the page, so the next Tab lands on "Skip to content" (WCAG 2.4.3). The whole page is rebuilt for each example, including the picker. Keep the picker in place, as the ID check example does |
 
 What was checked:
 
@@ -290,7 +294,8 @@ What was checked:
 - **Changed terms, email settings and exports, bcfa8ea:** the automated rules on all 28 examples, the Home notices and the open dialogs in dark, and on eight views in light. Agreeing, reminding, switches, both email dialogs, new and monthly exports, splitting a large file, canceling and retrying by keyboard, with errors, busy states, focus and what is announced. A dropped connection when agreeing, changing the address, setting slow request emails, starting an export and turning monthly exports off. Tab in both directions on eight views and four dialogs at 1440, 768, 720, 390 and 320 px, with no hidden stop. Tap areas on an emulated phone. Four languages at 320 px, where these pages and dialogs stay in English and are marked `lang="en"`. WCAG text spacing at 390 px.
 - **Policy and monthly exports, 3a5c948:** the automated rules on all 19 policy examples at 1440 and 390 px and three appeal forms at 390 px. Width at 1440, 768, 390 and 320 px, and one appeal in four languages at 320 px. Turning monthly exports off and saving them by keyboard, with and without a dropped connection.
 - **ID check, gifts, sharing and reports, f279af1:** the automated rules on every ID check example, the gift, report and share steps, and the Shared and History lists in dark, and on the main views in light. Creating, copying, taking back and claiming a gift, four kinds of report, making a link and turning one off by keyboard, with errors, busy states, focus and what is announced. A dropped connection when creating, taking back and claiming a gift, sending a report and creating a link. Tab at 1440, 768, 720, 390 and 320 px. Four languages at 320 px, and WCAG text spacing.
-- **High contrast colors:** the ID check, gifts list and report dialog, Usage, the playground, Model Routers, the contract page, company login, API status, the retiring model page, policy, webhooks, changed terms, email settings and exports, by eye. Lists and menus were measured at a2985ce.
+- **Decisions and the Shared list, e46a991 and 828a4f0:** only translations and page data changed between the two. The automated rules on all 10 examples at 1440 and 390 px, every dialog in dark, and two examples and the list in light. The appeal, counter-notice, second review, claim and case dialogs, and turning a former member's link off and on, by keyboard, with errors, busy states, a dropped connection, focus and what is announced. Width at 1440, 768, 390 and 320 px, and in four languages at 320 px. WCAG text spacing at 1440 and 390 px.
+- **High contrast colors:** the Shared list, counter-notice form, ID check, gifts list and report dialog, Usage, the playground, Model Routers, the contract page, company login, API status, the retiring model page, policy, webhooks, changed terms, email settings and exports, by eye. Lists and menus were measured at a2985ce.
 
 Not checked: VoiceOver, NVDA or any other screen reader, Safari, Firefox and real phones. What a screen reader would hear is read from the browser's accessibility tree. The rows at 66239cd were not tested again at 31746d4.
 
@@ -357,8 +362,8 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 
 | Flow | Artboards or files, version | Phone | Tablet | Desktop | Findings |
 | --- | --- | --- | --- | --- | --- |
-| DOC-1 to DOC-8, docs pages, menus, search, copy, releases, languages, feedback and analytics | `DOC-1-*` to `DOC-8-*`, files as of 30 December 2026 02:46 UTC, notes at commit 33cc475 | Pass | Pass | Pass | Design only, notes DOC-1-G and DOC-1-I to DOC-1-M. Keyboard, screen reader and zoom are in the built page review |
-| DOC-9, Ask AI | `DOC-9-*`, files as of 30 December 2026 02:46 UTC, notes at commit 33cc475 | Fail | Fail | Fail | DOC-9-A. The drawings are fine, but the notes are missing focus, names and announcements |
+| DOC-1 to DOC-8, docs pages, menus, search, copy, releases, languages, feedback and analytics | `DOC-1-*` to `DOC-8-*`, files as of 30 December 2026 02:46 UTC, notes at commit 51848e6 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom are in the built page review |
+| DOC-9, Ask AI | `DOC-9-*`, files as of 30 December 2026 02:46 UTC, notes at commit 51848e6 | Pass | Pass | Pass | Design only. The build hasn't been checked against the new notes |
 | KEY-1 | `KEY-1-*` and `R3-KEY-1-*`, console round 6, files dated 29 December 2026 23:36 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | BIL-1 | `BIL-1-*` and `R3-BIL-1-*`, console round 6, files dated 29 December 2026 23:36 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | ACC-1 | `ACC-1-*`, console round 8, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
@@ -416,19 +421,19 @@ No text is below 4.5:1, apart from text passing under a fade or behind an open d
 
 | ID | Size | Status |
 | --- | --- | --- |
-| DOC-9-A | All | **Open, blocking.** The notes don't say how Ask AI works without sight or a mouse. Add: where focus goes when it opens (the question field on desktop, the title or Close on phones so the keyboard doesn't cover the page), that Tab stays inside the card and the full screen but not the panel beside the page, that Escape closes it, and that focus returns to the Ask AI button. Name the icon-only buttons: New conversation, Make wider, Make narrower, Close, Send, Stop and Copy answer. Announce "Looking", then the finished answer once, and also stopped, failed and the API key message. Say where focus goes after New conversation, Stop, Try again and Jump to latest |
-| DOC-1-I | All | Note. The fade at the edge of a long list covers up to 32 px, so an item reached with Tab can sit half faded. Scroll the focused item clear of the fade, with a `scroll-padding` of at least 32 px |
-| DOC-1-J | All | Note. Announce the video result's changes: waiting, running, ready, failed and canceled. Announce progress at most every 25%, not every percent |
-| DOC-1-K | Desktop | Note. The open menus don't show which item the arrow keys are on. Search does. Use the same bar and fill, and draw it once |
-| DOC-1-L | All | Note. The code language menu shows ten languages, and the notes list six |
-| DOC-1-M | All | Note. The search shortcut should read "Ctrl K" on Windows and Linux |
+| DOC-9-A | All | Fixed at 51848e6. The notes cover focus on opening, closing and after each action, the names of the icon-only buttons, the field and the conversation, and what is announced. Was: blocking |
+| DOC-1-I | All | Fixed at 51848e6. A focused item scrolls 40 px clear of the fade |
+| DOC-1-J | All | Fixed at 51848e6. Each change is announced, and progress at 25%, 50% and 75% only |
+| DOC-1-K | Desktop | Fixed. `DOC-1-code-language-open-1440-dark`, exported 03:02 UTC, shows the keyboard highlight with a focus ring |
+| DOC-1-L | All | Fixed in the notes, which now list eleven choices. The menu drawings show ten names |
+| DOC-1-M | All | Fixed in the notes. "Ctrl K" shows on Windows and Linux |
 | DOC-1-A | Tablet | Fixed. The light tablet version is drawn |
 | DOC-1-B | All | Fixed. The clip has a caption that says what it shows, and Play and Pause are labeled buttons |
-| DOC-1-C | Desktop | No longer applies. One picker replaces the language tabs |
+| DOC-1-C | Desktop | Fixed. More is a menu button beside the language tabs, after a divider |
 | DOC-1-D | Phone, tablet | Fixed. The picker is named "Code language", and the code panel has a name, takes focus and shows a scroll bar |
 | DOC-1-E | All | Fixed. Each copy button is named by its content |
 | DOC-1-F | All | Fixed in the build. The drawing still has no column headers |
-| DOC-1-G | All | Note. Rows such as Model Routers are drawn with an arrow, but the notes don't say what it does. If the row opens a page and the arrow opens the list, make them separate targets with their own names. The build at 3a5c948 has the links only |
+| DOC-1-G | All | Fixed at 51848e6. The whole row is one link, and the arrow is a decoration |
 | DOC-1-H | All | Fixed. Focus, touch, search, copy failure and menu states are drawn, and the notes cover reading order, headings and reduced motion. French, Portuguese, Japanese and Korean are drawn at phone size |
 
 #### Console findings
