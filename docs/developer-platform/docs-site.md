@@ -1,6 +1,6 @@
 # Docs site and release blog
 
-The design handoff for the Runway Dev docs, changelog and release blog. The drawings are in Paper: [Runway Dev · Docs site (working copy)](https://app.paper.design/file/01MB2B2X7J40P1FKWY91Y2SM7D). The [first file](https://app.paper.design/file/01MB1TAJRKHQE8A7NCHFDKB1TJ) stopped answering on 29 December 2026. It stays as a backup, and its drawings are out of date.
+The design handoff for the Runway Dev docs, changelog and release blog. The drawings are in Paper: [Runway Dev · Docs site](https://app.paper.design/file/01MB2B2X7J40P1FKWY91Y2SM7D). The [first file](https://app.paper.design/file/01MB1TAJRKHQE8A7NCHFDKB1TJ) stopped answering on December 29, 2026. It is named "old version, kept for reference", and its drawings are out of date.
 
 This file covers how the pages are put together and how they behave. These related files hold the rest:
 
