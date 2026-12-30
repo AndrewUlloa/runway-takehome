@@ -7,6 +7,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import type { ReactNode } from "react";
+import { cn } from "../../lib/utils";
 
 const alertVariants = cva("flex gap-2 rounded-lg px-3 py-2.5", {
   variants: {
@@ -35,29 +36,39 @@ interface Props {
   title: string;
   children?: ReactNode;
   action?: ReactNode;
+  /** Puts the action beside the text. Phones have it below, at full width. */
+  beside?: boolean;
   /** Set when it appears after an action, so a screen reader reads it out. */
   live?: boolean;
 }
 
-export function Alert({ tone, title, children, action, live }: Props) {
+export function Alert({ tone, title, children, action, beside, live }: Props) {
   const Icon = ICONS[tone];
   return (
     <div
-      className={alertVariants({ tone })}
+      className={cn(
+        alertVariants({ tone }),
+        beside && "max-md:flex-wrap md:items-center",
+      )}
       data-slot="alert"
       role={live ? "alert" : undefined}
     >
       <Icon
         aria-hidden
-        className="mt-[3px] flex-none"
+        className="mt-[3px] flex-none self-start"
         size={16}
         strokeWidth={1.5}
       />
       <div className="grid flex-1 gap-1">
         <p className="font-medium">{title}</p>
         {children && <p className="text-secondary">{children}</p>}
-        {action && <div className="mt-2">{action}</div>}
+        {action && !beside && <div className="mt-2">{action}</div>}
       </div>
+      {action && beside && (
+        <div className="flex-none max-md:basis-full max-md:[&>[data-slot=button]]:w-full max-md:[&>[data-slot=button]]:px-2 md:ms-2">
+          {action}
+        </div>
+      )}
     </div>
   );
 }
