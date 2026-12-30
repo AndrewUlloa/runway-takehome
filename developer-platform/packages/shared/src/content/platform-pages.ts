@@ -354,6 +354,29 @@ ${linked("For credits you buy ahead, see [Billing].", ROUTES.credits)}
 `,
   }),
   ...page({
+    path: ROUTES.status,
+    title: "API status",
+    summary:
+      "Whether each part of the API works, and what is being done about a problem.",
+    description: "See a sample status page and a sample incident.",
+    art: CONSOLE_ART,
+    related: [ROUTES.help, ROUTES.requests, ROUTES.support],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("See if a model, uploads, the console or billing has a problem.")} ${t("Each incident lists its updates, newest first, and says if you need to change anything.")}
+
+## ${t("When tasks are slow to start")}
+
+${t("Tasks you've already sent stay in the queue and start by themselves, oldest first. Sending them again only makes the wait longer. You can cancel the ones that haven't started.")}
+
+${t("Choose an example to see what a problem looks like.")}
+
+${t("This page is a proposal. Its incidents are made up, and it doesn't show the real status of Runway's API.")}
+
+${linked("If your own requests fail, look in [requests].", ROUTES.requests)}
+`,
+  }),
+  ...page({
     path: ROUTES.logIn,
     title: "Log in",
     summary: "Log in with Google, Apple or your email address and password.",

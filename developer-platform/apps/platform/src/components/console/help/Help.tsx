@@ -87,6 +87,17 @@ function HelpPage({ state, project, keys }: Console) {
                 <ChevronRight aria-hidden size={16} strokeWidth={1.5} />
               </a>
             </li>
+            <li>
+              <a href={to(ROUTES.status)}>
+                <span>
+                  <span className="font-medium">{t("API status")}</span>
+                  <small>
+                    {t("If something is wrong, and what we're doing about it.")}
+                  </small>
+                </span>
+                <ChevronRight aria-hidden size={16} strokeWidth={1.5} />
+              </a>
+            </li>
           </ul>
         </section>
       </div>

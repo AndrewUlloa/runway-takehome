@@ -216,12 +216,6 @@
       "fr": "Connecter le MCP",
       "pt-br": "Conectar o MCP"
     },
-    "Console": {
-      "ja": "コンソール",
-      "ko": "콘솔",
-      "fr": "Console",
-      "pt-br": "Console"
-    },
     "Content moderation": {
       "ja": "コンテンツの審査",
       "ko": "콘텐츠 검토",
@@ -377,12 +371,6 @@
       "ko": "한도 대응하기",
       "fr": "Gérer les limites",
       "pt-br": "Lidar com limites"
-    },
-    "Home": {
-      "ja": "ホーム",
-      "ko": "홈",
-      "fr": "Accueil",
-      "pt-br": "Início"
     },
     "How a task moves from pending to done": {
       "ja": "タスクが待機から完了まで進む流れ",
@@ -2803,6 +2791,32 @@
       "ko": "나중에 하기",
       "fr": "Plus tard",
       "pt-br": "Fazer depois"
+    },
+    "{day}, {time}": {
+      "ja": "{day} {time}",
+      "ko": "{day} {time}",
+      "fr": "{day}, {time}",
+      "pt-br": "{day}, {time}"
+    },
+    "API status": {
+      "ja": "APIのステータス",
+      "ko": "API 상태",
+      "fr": "Statut de l’API",
+      "pt-br": "Status da API"
+    },
+    "Keep them": {},
+    "Nothing has changed.": {},
+    "Console": {
+      "ja": "コンソール",
+      "ko": "콘솔",
+      "fr": "Console",
+      "pt-br": "Console"
+    },
+    "Home": {
+      "ja": "ホーム",
+      "ko": "홈",
+      "fr": "Accueil",
+      "pt-br": "Início"
     }
   },
   "nav": {
@@ -3582,12 +3596,6 @@
       "ko": "산호가 든 유리 수족관을 싣고 가는 흰색 트럭.",
       "fr": "Un camion blanc qui transporte un aquarium en verre rempli de corail.",
       "pt-br": "Um caminhão branco levando um aquário de vidro com corais."
-    },
-    "API status": {
-      "ja": "APIのステータス",
-      "ko": "API 상태",
-      "fr": "Statut de l’API",
-      "pt-br": "Status da API"
     },
     "Accept the terms to get {count} trial credits.": {
       "ja": "規約に同意すると、お試しクレジットを{count}受け取れます。",
@@ -6179,12 +6187,6 @@
       "fr": "Vous découvrez Runway Dev ?",
       "pt-br": "É novo no Runway Dev?"
     },
-    "{day}, {time}": {
-      "ja": "{day} {time}",
-      "ko": "{day} {time}",
-      "fr": "{day}, {time}",
-      "pt-br": "{day}, {time}"
-    },
     "Device": {
       "ja": "端末",
       "ko": "기기",
@@ -6414,6 +6416,12 @@
       "ko": "예상한 대로 작동하지 않습니다. 원인을 찾도록 도와주시겠어요?",
       "fr": "Cela ne fonctionne pas comme prévu. Pouvez-vous m’aider à comprendre pourquoi ?",
       "pt-br": "Isso não está funcionando como eu esperava. Vocês podem me ajudar a descobrir o motivo?"
+    },
+    "If something is wrong, and what we're doing about it.": {
+      "ja": "問題が起きているか、どう対応しているかを確認できます。",
+      "ko": "문제가 있는지, 어떻게 대응하고 있는지 확인하세요.",
+      "fr": "Les problèmes en cours et ce que nous faisons pour les régler.",
+      "pt-br": "Se há algum problema e o que estamos fazendo a respeito."
     }
   },
   "key": {
@@ -8310,7 +8318,6 @@
     "Passwords still work": {},
     "Require it": {},
     "Change whether single sign-on is required": {},
-    "Require it, single sign-on": {},
     "New people join as": {},
     "{role}, in {projects}": {},
     "{role}, in every project": {},
@@ -8488,7 +8495,6 @@
     "Replace the recovery codes?": {},
     "You get 6 new codes.": {},
     "The old ones keep working until you've saved the new ones.": {},
-    "Keep them": {},
     "Replace codes": {},
     "Copy or download the new codes when you see them.": {},
     "Save your new recovery codes": {},
@@ -8505,7 +8511,8 @@
     "{count} person can't use {provider}": {},
     "{count} people can't use {provider}": {},
     "Choose at least one project.": {},
-    "Logged in with a recovery code": {}
+    "Logged in with a recovery code": {},
+    "Require it for single sign-on": {}
   },
   "contract": {
     "Your payment for {id} is on its way": {},
@@ -8691,7 +8698,6 @@
     "I've sent it": {},
     "Download notice letter": {},
     "We couldn't save that": {},
-    "Nothing has changed.": {},
     "Send it to": {},
     "The address in your contract": {},
     "It must arrive by": {},
@@ -8805,6 +8811,103 @@
     "Fix single sign-on": {},
     "Let people use passwords": {},
     "You have {count} try left.": {},
-    "You have {count} tries left.": {}
+    "You have {count} tries left.": {},
+    "See system status": {}
+  },
+  "status": {
+    "Canceling…": {},
+    "Cancel tasks": {},
+    "They were sent by {key} and haven't started.": {},
+    "Your app will see them as canceled.": {},
+    "They weren't canceled": {},
+    "The tasks will still run unless you cancel them.": {},
+    "Cancel {count} waiting task?": {},
+    "Cancel {count} waiting tasks?": {},
+    "Models I use": {},
+    "Every other model": {},
+    "Console and billing": {},
+    "Get updates": {},
+    "We'll email you when an incident starts, changes or ends.": {},
+    "Get status updates": {},
+    "We couldn't turn on updates": {},
+    "This is a sample. This demo sends no email.": {},
+    "Tell me about": {},
+    "Choose at least one.": {},
+    "Checking every service": {},
+    "Everything works": {},
+    "A model is slow": {},
+    "The cause is found": {},
+    "The problem is over": {},
+    "The status isn't known": {},
+    "The console has a problem": {},
+    "Change updates": {},
+    "Working": {},
+    "One model has a problem. Everything else is working.": {},
+    "Everything is working.": {},
+    "Now": {},
+    "Checked at {time}.": {},
+    "Tasks are slow to start": {},
+    "Slow": {},
+    "Other models": {},
+    "Uploads and results": {},
+    "Past 30 days": {},
+    "Gen-4.5 tasks were slow to start": {},
+    "{day}, {count} minutes": {},
+    "Resolved": {},
+    "Uploads failed for some files": {},
+    "Get told when this changes": {},
+    "Log in to get status updates by email, and to see your own waiting tasks.": {},
+    "Uploads have been working since {time}. Send any file that failed again.": {},
+    "Investigating": {},
+    "Some uploads fail before they finish. We're looking into it.": {},
+    "Gen-4.5 tasks have been starting at their usual speed since {time}.": {},
+    "There's nothing you need to do.": {},
+    "Cause found": {},
+    "We know why Gen-4.5 tasks are slow to start, and we're working on a fix.": {},
+    "There's still nothing to change in your code.": {},
+    "Gen-4.5 tasks are taking longer than usual to start. We're looking into it.": {},
+    "Tasks you've already sent stay in the queue.": {},
+    "Started": {},
+    "Ended": {},
+    "Affected": {},
+    "Affects": {},
+    "Not affected": {},
+    "Other models, the console and billing": {},
+    "Uploads are back to normal": {},
+    "Files that failed need to be sent again.": {},
+    "Gen-4.5 is back to normal": {},
+    "Gen-4.5 tasks are slow to start": {},
+    "This is on our side.": {},
+    "There's nothing to change in your code.": {},
+    "Your waiting tasks": {},
+    "These start by themselves, oldest first.": {},
+    "Sending them again only makes the wait longer.": {},
+    "{count} waiting. The oldest was sent at {time}": {},
+    "Cancel these, {key}": {},
+    "Cancel these": {},
+    "Updates": {},
+    "Times are in Eastern Time.": {},
+    "{status}, {time}": {},
+    "See your requests": {},
+    "We can't tell you the status right now": {},
+    "This page didn't get an answer from our checks.": {},
+    "That doesn't mean the API is down.": {},
+    "Your last request succeeded at {time}.": {},
+    "View status": {},
+    "We couldn't load your project": {},
+    "We're working on it.": {},
+    "You can still send requests, and nothing in your account has changed.": {},
+    "Made-up examples. This isn't the real status of Runway's API.": {},
+    "The console is having a problem. The API isn't": {},
+    "Your keys and requests work as usual.": {},
+    "Some pages here may not load, and new changes may not save.": {},
+    "You'll get status updates": {},
+    "We'd email {email}.": {},
+    "This demo sends no email.": {},
+    "They hadn't started.": {},
+    "Other keys still have tasks waiting.": {},
+    "This page may have changed since you lost your connection.": {},
+    "{count} task canceled": {},
+    "{count} tasks canceled": {}
   }
 }

@@ -394,7 +394,7 @@ function Steps({ example }: { example: Example }) {
         )}
         <div className="stack">
           {button(t("Try again"), openProvider, true)}
-          {link(t("Contact support"), ROUTES.support)}
+          {link(t("See system status"), ROUTES.status)}
         </div>
         {under(t("Owner? Use a recovery code"), startCode)}
       </>
