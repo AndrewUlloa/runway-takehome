@@ -22,7 +22,7 @@ Rules for going live:
 | Group | Builder | Blocked by | Next |
 | --- | --- | --- | --- |
 | 1. Console, first release | Build remaining console pages | The move to Next.js, which is nearly done. All designs pass all three reviews | Build all of them. Keyboard, screen reader and zoom checks need the built pages |
-| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The new folder structure. The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | The templates are drawn, so page content can be prepared now |
+| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The new folder structure. The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | The demo thread checks and publishes the first 20 pages (PR 28) after the Next.js move |
 | 3. Releases, changelog, search | Build releases, changelog and search | Built in English in PR 27 (`9d7feaa`): both lists, seven posts and search. DOC-4 fails flow (S17 to S21), and four translations are missing. Search passes flow | The demo thread checks and publishes PR 27 after the Next.js move |
 | 4. Playground, other pages | Build the working playground | The move to Next.js, and playground findings in all three reviews. Past runs isn't drawn | Fix the shared findings, then compare |
 | 5. Console, later pages | Build remaining console pages | Design. Flow review has started: project settings, environments and Model Routers pass. Everything else is still to be submitted, so this is the longest wait in the plan | Three threads now draw them: Design API key console (keys, usage, limits, billing), Design members, policy and connections, and Design Enterprise and organization pages |
@@ -64,7 +64,16 @@ The templates are reviewed, not each page. All docs templates share these result
 | Model list and model page | DOC-3 | Pass |
 | Copy for LLMs, search, feedback | DOC-2, DOC-6, DOC-7 | Pass |
 
-Only the Quickstart is live. The pages, from product's page map:
+Only the Quickstart is live. The first 20 pages are built in PR 28 (`c10492f`) and wait for the demo thread to publish them:
+
+- `/` (docs home)
+- `/guides/`: `setup`, `using-the-api`, `choose-a-model`, `ai-tools`, `plugin`, `mcp`, `go-live`, `task-lifecycle`, `limits`, `webhooks`
+- `/assets/`: `uploads`, `outputs`
+- `/errors/`: `errors`, `task-failures`, `troubleshooting`
+- `/api-details/`: `sdks`, `versioning`, `versions/2024-11-06`
+- `/usage/tiers`
+
+All the pages, from product's page map:
 
 | Group | Pages |
 | --- | --- |
