@@ -125,7 +125,7 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 | KEY-4 and key list | 106 files a theme, round 4, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
 | USE-1 | Round 5, dark and light, 30 December 2026 | Pass | Pass | Pass | None |
 | BIL-4, POL-1, USE-3 | Round 6, dark and light, 30 December 2026 | Pass | Pass | Pass | None that block |
-| Playground, all pages | 171 files, 30 December 2026 | **Fail** | **Fail** | **Fail** | New playground findings 1 to 5. Some screens have no 768 picture yet |
+| Playground, all pages | Round 2, 242 files, dark and light, 30 December 2026 | Pass | Pass, one finding | Pass | Playground round 2 findings 1 to 6, all small |
 
 Emails have two sizes, 390 and 640, and their results are under Emails below. Rows are added as other flows and the demo are submitted.
 
@@ -215,7 +215,11 @@ Commit d6cc8b0, sign up to credits at 390, 768, 1024 and 1440. The start of each
 6. The empty Billing page has almost twice the gap that API keys has.
 7. Three playground sidebar labels stay in English in the other languages.
 
-The playground waits for its final drawings.
+Findings 1 to 6 are fixed at commit d46ebf9, checked at 390, 768, 1024 and 1440 in dark. Finding 7 is with the playground build.
+
+The new Home, Usage and Requests pages were compared with ACC-Home-03, USE-1-01 and USE-3-01 at the same commit, in dark. The layout, charts and tables match. Seven points were sent to the Next.js move: filter borders, sidebar text color, the environment picker's height, 32 px button text size, the gap between Home's two buttons, "Tick" and "cancelled", and key endings.
+
+The playground's drawings are now checked. The demo's version is older than they are, so it is compared when PR 29 is ready.
 
 Ask AI passes at commit d46006c (PR 23). It was first checked at 390 to 1920 in both themes. Two findings are fixed: long code lines now fade at the edge, and links in answers match the page. The no answer, error, stopped, long conversation and wide panel states pass too.
 
@@ -420,6 +424,15 @@ Notes that do not block:
 
 Asked, not blocking: the top bar says "0 credits" while the panel says "95 trial credits left".
 
+**Round 2, 242 pictures, 30 December 2026.** Every size, theme and state board was viewed. Findings 1, 3, 4 and 5 are fixed, and so is finding 2 except on Compare. The top bar now shows trial credits. Six small points were sent to the design thread:
+
+1. Language tabs have no fade at 768 on Compare (at rest, scrolled and end) and behind the open navigation.
+2. The signed-out History text has two wordings, "open the starting points" and "try the starting points".
+3. The import filters differ by size. 768 has no Workflows and 390 has no Shared with me.
+4. The sidebar's Truck campaign group is in a different order on History and Shared.
+5. The language menu at 1440 has a focus ring on its first option, and the account and share menus don't.
+6. "Cancelled" should be "canceled" in sentences.
+
 ### Card and Open Graph samples, 29 December 2026
 
 Checked against `cards/imagery.md`. These results cover the samples only. Andrew has since approved the direction, and the full set will be checked separately when it lands, against the 64 px margin on all sides that the art thread is moving to.
@@ -552,14 +565,18 @@ Both suggestions on the design system file were fixed and re-checked the same da
 
 ### Second release console flows, 30 December 2026
 
-Dark pictures were viewed at 390, 768 and 1440, except the new PRJ-2 and PRJ-3 states, which were viewed at 390 and 1440. Light pictures were viewed at 390, except those new states. For ENT-3 and ENT-5, eight light 1440 pictures were viewed too.
+Dark pictures were viewed at 390, 768 and 1440. The light column says how much of the light set was viewed.
 
-| Flow | Result | Open findings |
-| --- | --- | --- |
-| PRJ-2 cap, archive, restore | Fail | Environment menus look on in an archived project. The restore dialog changes width when it fails |
-| PRJ-3 environments | Fail | The remove dialog changes width when it fails. Row menu buttons don't match API keys |
-| PRJ-4 Model Routers | Fail | The saved state shows the old choice. Test it moves when a test runs. Thumbnails has two different request counts. Choices look on while creating. Row menu buttons don't match API keys |
-| ENT-2 security | Fail | Key expiry dates don't match the API keys page. The audit log loses three entries. Require single sign-on has no button in its row |
-| ENT-3 contract | Pass | None. Three earlier findings are fixed |
-| ENT-4 company login | Pass | None |
-| ENT-5 overdue invoice | Pass | None |
+| Flow | Result | Light | Open findings |
+| --- | --- | --- | --- |
+| PRJ-2, PRJ-3, PRJ-4 | Pass | 390 | None |
+| ENT-1, ENT-2, ENT-4 | Pass | 390, not ENT-1 | None |
+| ENT-3, ENT-5 | Pass | 390, and samples at 1440 | None |
+| ACC-3 invitations | Pass | Not viewed | None |
+| ACC-5, ACC-6, ACC-8 | Pass, two small points | Not viewed | ACC-6-27 and ACC-8-29 have no "Loading …" label. ACC-8-09 names one person who can add credits, and the page behind it names three |
+| INT-1 webhooks | Pass | 390 | None. The spelling is fixed |
+| INT-2, INT-3 | Pass | 390 | None. Dimmed checkboxes and the scroll set are fixed |
+| POL-2, POL-3 | Pass | 390 | None. The scroll position and the Details gap are fixed |
+| Members, new states | Pass | Not viewed | None. Members 16 uses the ACC-6-03 dialog |
+| BIL-1 page, BIL-2, BIL-3, BIL-5, LIM, USE-2 | Fixes pending | 390 and 1440 | BIL-2 scrolled at 390 goes past the end. BIL-5-05 should show 12,540. USE-2-15 and LIM-1-13 leave a control on while offline. USE-2-12 and USE-2-06 disagree on the minimum number of requests. Open menus show two focus rings. USE-3-16 says "cancelled" |
+
