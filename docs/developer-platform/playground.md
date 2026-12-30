@@ -290,9 +290,21 @@ Wording: "Can't be exchanged for cash, except where the law requires it." Develo
 
 States: ready to send, too few credits, over the limit for one gift, more than they can gift, no purchased credits, held, sent, claimed, taken back before a claim, claimed just before it was taken back, unclaimed and returned, already claimed, own gift, new customer (gets the gift and the trial credits), existing customer (gets the gift, but no reward is earned), reward pending, released, sender's organization closed (the gift can still be claimed until its date, and no reward is paid), monthly cap reached, and gifts turned off by an admin.
 
-**Gifts page.** `/playground/gifts` lists the gifts a person has sent, with the note, the date, and whether each is not claimed, claimed, returned or taken back. It opens from Gifts in the account menu and from gifts and rewards in Billing. It isn't in the sidebar, so nothing there is selected. The filters are All, Not claimed, Claimed and Returned, and Returned includes gifts taken back. It never shows who claimed a gift. Only a gift nobody has claimed has a row menu: Copy link and Take back gift. States: empty, loading and couldn't load.
+**Gifts page.** `/playground/gifts` lists the gifts a person has sent, with the note, the date, and whether each is not claimed, claimed, returned or taken back. It opens from Gifts in the account menu and from gifts and rewards in Billing. It isn't in the sidebar, so nothing there is selected. The filters are All, Not claimed, Claimed and Returned, and Returned includes gifts taken back. It never shows who claimed a gift. Only a gift nobody has claimed has a row menu: Copy link and Take back gift. The menu button is named with its gift and date: "More actions for 500 credits gift, December 29". States: empty, loading and couldn't load.
 
 **Take back a gift.** This asks first. The link stops working right away and all the credits return. The link can't be turned back on, but the person can make a new gift. If someone claims it at the same moment, the claim wins and the sender sees "Someone just claimed this gift".
+
+**When credits move.** Creating, taking back and claiming follow the same rules as "Creating the link" in PLY-7. The button that was pressed says what is happening, keeps focus and ignores more presses, and the fields are locked. Every try sends the same request ID, so credits never move twice. "Creating link", "Taking back gift" and "Claiming gift" are announced politely, and a failure at once, with focus still on the button. Every message says where the credits are.
+
+| Step | While it works | It failed | No answer after 30 seconds |
+| --- | --- | --- | --- |
+| Create a gift | "If you cancel now, your 500 credits stay in your balance." Cancel, Close and Escape cancel the gift, even if it was already made | "We couldn't create the gift. Your 500 credits are still in your balance." Cancel or Try again | "We don't know if the gift was created. If it was, it holds your 500 credits. Try again, and you'll still make only one gift." Cancel returns any credits it holds |
+| Take back a gift | "You can close this. We'll keep going, and Gifts shows the result." Taking back can't be canceled, so the other button is Close | "We couldn't take the gift back. Its link still works, and the gift still holds the 500 credits." Keep gift or Try again | "We don't know if the gift was taken back. The 500 credits are in your balance or still held by the gift. Try again, or check Gifts." |
+| Claim a gift | "If you leave this page, we'll keep going. Your balance shows the result." | "We couldn't claim the gift. The 500 credits are still waiting for you." Try again | "We don't know if you claimed the gift. The 500 credits are in your balance or still waiting. Try again, and you'll get them only once." See balance or Try again |
+
+When a step works, focus moves to the new title, such as "Your 500 credits are back". Once a gift is taken back its menu is gone, so closing that dialog moves focus to the gift's name in the list. If the chosen filter no longer shows that gift, focus goes to the filter.
+
+**Pages, not dialogs.** These have the site header and no Done button: "You earned 250 credits", which opens from the email, and everything at `/gift/{code}`, which is "500 credits added", "You sent this gift", "This gift isn't available" and "You can still claim this gift". "Buy credits to send a gift" is a dialog, and Not now closes it.
 
 **Refunds and disputes.** If the purchase behind a gift is refunded or disputed:
 
@@ -326,6 +338,29 @@ The reporter gets a case number. The result is kept or removed, both sides are t
 | Result of that review | Removed, or stays up. This is the last step |
 
 Someone without an account opens these pages from the link in their email.
+
+**Filling in the forms.** These rules cover reports, claims, appeals and counter-notices.
+
+- No reason is chosen when the form opens. Continue is always on. Pressing it with nothing chosen shows "Choose a reason." and moves focus to the first reason.
+- Pressing Send with a problem shows a message under each field and moves focus to the first one: "Tell us what you saw." for an empty description, "Enter your email address." for a missing required email, and "Enter a full email address, like name@example.com." for a wrong one. An optional email can be empty, but not wrong. Other empty required fields say what to enter in the same way.
+- An intimate image request is the exception. It is always sent and the page is hidden, and then the form asks for what is missing.
+- The browser can fill in the name, email, phone, address and country (`autocomplete`). It never fills in the signature.
+- Send claim and Send counter-notice are off until the person signs and checks both boxes. They stay in the tab order and point to the reason, like Create link.
+- In a counter-notice, the court statement depends on the country. When a new country changes the statement, its box is cleared and this is shown and announced politely: "The court statement changed with your country. Read it and check the box again." If the statement stays the same, so does the box.
+- On phones a form fills the screen. The title, Close and the buttons stay in view and the form scrolls. When the page is zoomed so far that the fixed parts would cover the form, everything scrolls together.
+
+**Sending.** The button says "Sending report" (or claim, request, appeal or counter-notice), keeps focus and ignores more presses. The fields and Back are off, and Close still works. This is announced politely, and a failure at once. What they entered always stays, and every try sends the same request ID, so it counts once.
+
+| Form | It failed | No answer after 30 seconds |
+| --- | --- | --- |
+| Intimate image, or a child's safety | "We couldn't send your report, so the page isn't hidden yet." | "We don't know if we got your report, so the page may not be hidden yet. Try again, and we'll count it once." |
+| Something else | "We couldn't send your report. The page is still up." | "We don't know if we got your report. The page is still up. Try again, and we'll count it once." |
+| Copyright claim | "We couldn't send your claim. The page is still up." | "We don't know if we got your claim. Try again, and we'll count it once." |
+| Appeal or counter-notice | "We couldn't send your appeal. The page is still down." | "We don't know if we got your appeal. The page is still down. Try again, and we'll count it once." |
+
+The intimate image form says "request" instead of "report", and a counter-notice says "counter-notice" instead of "appeal". When it is sent, focus moves to the new title, such as "We received your report". The child's safety form keeps the line about emergency services in all of these states.
+
+**Pages, not dialogs.** "We removed your shared page", "Your page is back", "Someone claimed copyright", "Update on your counter-notice" and "This page isn't available" are pages, so they have the site header and no Done button.
 
 ### PLY-10 Compare models
 
@@ -432,6 +467,7 @@ The stills in the designs are frames from Runway's own Aleph 2.0 demo, used as p
 - With reduced motion, results don't autoplay, the spinner stops, the progress bar grows in steps of 25%, drawers and dialogs appear without sliding, and copy buttons change at once.
 - Otherwise, a copy button's old label shrinks and fades as the new one takes its place (`popLayout`, a 0.22 second spring).
 - State is given in words as well as color.
+- The chosen filter on History, Shared and Gifts has a border of at least 3:1 as well as its fill (3.66:1 in light, 6.42:1 in dark). It is also marked as pressed for screen readers. Choosing a filter keeps focus on it and announces the result politely, such as "Claimed, 2 gifts" or "No gifts".
 - Focus moves only because of something the person just did. Pressing Run with a problem moves it to the first invalid field. A run that is queued, starts, finishes or fails later is announced and never moves focus. Queued says "Queued. Waiting for a free slot. 84 credits reserved."
 - Every result, image or video, has a text description that starts as its prompt. That is only for the person's own view. A shared page uses the description written in the share dialog, or "AI-generated video" or "AI-generated image" if it was left empty. A shared comparison names each video by its place and model. So a hidden prompt never shows up there.
 - Dialogs trap focus and return it to the button that opened them. A form starts on its first field, Save your key starts on Copy key, and any other dialog starts on its title. Every dialog has a visible way to close it at every size. Escape closes them, except while a payment is processing.
