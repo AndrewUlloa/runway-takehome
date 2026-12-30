@@ -8,7 +8,7 @@ import {
   breaking,
   DOMAIN,
   isOutside,
-  ORGANIZATION,
+  isTeam,
   organizationOf,
   PROVIDERS,
   peopleOf,
@@ -23,13 +23,14 @@ import { Loading, Message } from "../Message";
 import { Notice } from "../Notice";
 import { Offline } from "../Offline";
 import { SampleButton } from "../SampleButton";
+import { roleName } from "../team/roles";
 import { type Console, useClock, useConsole } from "../use-console";
 import { openInPlace, useQuery } from "../use-query";
 import { AuditLog } from "./AuditLog";
 import { AuditTable } from "./AuditTable";
 import { KeyRulesDialog, type RulesStep } from "./KeyRulesDialog";
 import { SignOnDialog, type SignOnDone, type SignOnStep } from "./SignOnDialog";
-import { creatorsName, limitName, roleName } from "./words";
+import { creatorsName, limitName } from "./words";
 
 const LATEST = 5;
 /** How long the page says that keys stopped. */
@@ -47,7 +48,7 @@ export const Security = localized(function Security() {
     wasLog.current = log;
   }, [log]);
   if (!view) return <Loading label={t("Loading security settings")} />;
-  if (!view.state.sample)
+  if (!isTeam(view.state))
     return (
       <>
         <div className="console-head">
@@ -66,7 +67,11 @@ export const Security = localized(function Security() {
       </>
     );
   return log ? (
-    <AuditLog events={auditLog(view.state, now)} now={now} />
+    <AuditLog
+      events={auditLog(view.state, now)}
+      now={now}
+      organization={organizationOf(view.state).name}
+    />
   ) : (
     <Settings {...view} now={now} />
   );
@@ -91,7 +96,7 @@ function Settings({ state, now }: Console & { now: number }) {
   /** Set when a dialog changed the notice, which then takes focus. */
   const changed = useRef(false);
 
-  const { sso, joinAs, rules, next, started } = organizationOf(state);
+  const { name, sso, joinAs, rules, next, started } = organizationOf(state);
   const people = peopleOf(state);
   const guests = people.filter(isOutside);
   const provider = sso ? PROVIDERS[sso.provider] : "";
@@ -257,7 +262,7 @@ function Settings({ state, now }: Console & { now: number }) {
           <p>
             {t(
               "How people log in to {organization}, and what keys are allowed to do.",
-              { organization: ORGANIZATION },
+              { organization: name },
             )}
           </p>
         </div>

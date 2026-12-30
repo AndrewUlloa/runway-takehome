@@ -7,6 +7,12 @@ import { setTheme, THEMES, useTheme } from "@repo/shared/content/theme";
 import { cn } from "@repo/shared/lib/utils";
 import { loadSample } from "@repo/shared/sim/console/load-sample";
 import { logOut } from "@repo/shared/sim/log-out";
+import {
+  isTeam,
+  organizationOf,
+  peopleOf,
+  viewerOf,
+} from "@repo/shared/sim/organization";
 import { startOver } from "@repo/shared/sim/start-over";
 import { SAMPLE_PERSON } from "@repo/shared/sim/store";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
@@ -34,6 +40,7 @@ export const AccountMenu = localized(function AccountMenu({ phone }: Props) {
   const page = useSelectedLayoutSegment();
   const theme = useTheme();
   const state = useDemo();
+  const person = state ? viewerOf(state).name : SAMPLE_PERSON;
   const [panel, setPanel] = useState<HTMLElement | null>(null);
   return (
     <DropdownMenu
@@ -51,10 +58,10 @@ export const AccountMenu = localized(function AccountMenu({ phone }: Props) {
         data-slot="button"
       >
         <span aria-hidden className="avatar">
-          {SAMPLE_PERSON.split(" ").map(([initial]) => initial)}
+          {person.split(" ").map(([initial]) => initial)}
         </span>
         <span className={phone ? "flex-1 truncate text-start" : "nav-label"}>
-          {SAMPLE_PERSON}
+          {person}
         </span>
         {phone && <ChevronsUpDown aria-hidden size={16} strokeWidth={1.5} />}
       </DropdownMenuTrigger>
@@ -64,6 +71,26 @@ export const AccountMenu = localized(function AccountMenu({ phone }: Props) {
         container={phone ? panel : undefined}
         side="top"
       >
+        {/* Lets a visitor see what each role sees. */}
+        {state && isTeam(state) && (
+          <>
+            <DropdownMenuRadioGroup
+              label={t("Use this demo as")}
+              onChange={(viewer) =>
+                updateDemo((current) => ({
+                  ...current,
+                  organization: { ...organizationOf(current), viewer },
+                }))
+              }
+              options={peopleOf(state).map(({ name, email }) => ({
+                value: email,
+                label: name,
+              }))}
+              value={viewerOf(state).email}
+            />
+            <DropdownMenuSeparator />
+          </>
+        )}
         {!phone && (
           <>
             <DropdownMenuRadioGroup

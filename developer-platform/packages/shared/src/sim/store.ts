@@ -4,7 +4,7 @@
 import { autobill, type BillingState, emptyBilling } from "./billing";
 import { arrivedCredits } from "./console/ledger";
 import type { ApiKey } from "./keys";
-import type { Organization } from "./organization";
+import { type Organization, viewerOf } from "./organization";
 import { FIRST_PROJECT, type Project } from "./projects";
 import type { CompareModel, GenerationRequest } from "./request";
 import { type Router, withSampleRouters } from "./routers";
@@ -225,7 +225,14 @@ export function settle(
   return autobill(
     {
       ...after,
-      keys: own(after.keys),
+      // A key without a project is new.
+      keys: after.keys.some((key) => !key.projectId)
+        ? after.keys.map((key) =>
+            key.projectId
+              ? key
+              : { ...key, projectId, by: viewerOf(after).name },
+          )
+        : after.keys,
       runs: own(after.runs),
       payments:
         bought > 0 && !known

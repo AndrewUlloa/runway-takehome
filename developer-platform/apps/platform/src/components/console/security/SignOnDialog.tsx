@@ -33,9 +33,9 @@ import { Clock, Download } from "lucide-react";
 import { useState } from "react";
 import { useOnline } from "../../playground/hooks";
 import { Failure, useSave } from "../settings/use-save";
+import { roleName } from "../team/roles";
 import { download } from "../usage/csv";
 import { CopyLines } from "./CopyLines";
-import { roleName } from "./words";
 
 export type SignOnStep =
   | "connect"

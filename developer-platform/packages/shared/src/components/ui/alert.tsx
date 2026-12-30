@@ -15,6 +15,7 @@ const alertVariants = cva("flex gap-2 rounded-lg px-3 py-2.5", {
       success: "bg-bg-success-subtle [&>svg]:text-text-success",
       warning: "bg-bg-warning-subtle [&>svg]:text-text-warning",
       danger: "bg-bg-danger-subtle [&>svg]:text-text-danger",
+      neutral: "bg-bg-inset [&>svg]:text-text-secondary",
     },
   },
 });
@@ -26,6 +27,7 @@ const ICONS: Record<Tone, LucideIcon> = {
   success: CircleCheck,
   warning: TriangleAlert,
   danger: CircleAlert,
+  neutral: Info,
 };
 
 interface Props {
