@@ -456,6 +456,12 @@
       "fr": "Installer le plugin",
       "pt-br": "Instalar o plugin"
     },
+    "It works until you disable it.": {
+      "ja": "無効にするまで使えます。",
+      "ko": "비활성화할 때까지 작동합니다.",
+      "fr": "Elle fonctionne jusqu’à ce que vous la désactiviez.",
+      "pt-br": "Ela funciona até você desativá-la."
+    },
     "Links stop working after 24 to 48 hours. Save the file to your own storage.": {
       "ja": "リンクは24～48時間で使えなくなります。ファイルは自分のストレージに保存してください。",
       "ko": "링크는 24~48시간 후 작동하지 않습니다. 파일을 자체 저장소에 저장하세요.",
@@ -1074,6 +1080,126 @@
       "fr": "Obligatoire",
       "pt-br": "Obrigatório"
     },
+    "Install Node 20 or later. If you use Homebrew, you can run `brew install runwayml/tap/runway` instead of the install command below.": {
+      "ja": "Node 20以降をインストールします。Homebrewを使っている場合は、下のインストールコマンドの代わりに`brew install runwayml/tap/runway`を実行できます。",
+      "ko": "Node 20 이상을 설치하세요. Homebrew를 사용한다면 아래 설치 명령 대신 `brew install runwayml/tap/runway`를 실행해도 됩니다.",
+      "fr": "Installez Node 20 ou une version ultérieure. Si vous utilisez Homebrew, vous pouvez exécuter `brew install runwayml/tap/runway` à la place de la commande d’installation ci-dessous.",
+      "pt-br": "Instale o Node 20 ou mais recente. Se você usa o Homebrew, pode executar `brew install runwayml/tap/runway` em vez do comando de instalação abaixo."
+    },
+    "Generation takes a while, so the API returns a task first. The program checks it every five seconds and stops when the clip is ready.": {
+      "ja": "生成には時間がかかるため、APIはまずタスクを返します。プログラムは5秒ごとに状態を確認し、クリップができたら終了します。",
+      "ko": "생성에는 시간이 걸리므로 API는 먼저 작업을 반환합니다. 프로그램이 5초마다 상태를 확인하고 클립이 준비되면 종료합니다.",
+      "fr": "La génération prend un moment, donc l’API renvoie d’abord une tâche. Le programme la vérifie toutes les cinq secondes et s’arrête quand le clip est prêt.",
+      "pt-br": "A geração leva um tempo, então a API devolve uma tarefa primeiro. O programa consulta a tarefa a cada cinco segundos e para quando o clipe estiver pronto."
+    },
+    "The program prints a link to the finished video.": {
+      "ja": "プログラムが、完成した動画のリンクを表示します。",
+      "ko": "프로그램이 완성된 동영상의 링크를 출력합니다.",
+      "fr": "Le programme affiche un lien vers la vidéo terminée.",
+      "pt-br": "O programa mostra um link para o vídeo pronto."
+    },
+    "The task's status is `FAILED`. The program prints a failure code. Look it up in [Task failures]. Blocked requests can use credits.": {
+      "ja": "タスクの状態は`FAILED`です。プログラムが失敗コードを表示します。[タスクの失敗]で調べてください。ブロックされたリクエストでもクレジットを使う場合があります。",
+      "ko": "작업 상태는 `FAILED`입니다. 프로그램이 실패 코드를 출력합니다. [작업 실패]에서 찾아보세요. 차단된 요청도 크레딧을 사용할 수 있습니다.",
+      "fr": "Le statut de la tâche est `FAILED`. Le programme affiche un code d’échec. Cherchez-le dans [Échecs de tâches]. Une requête bloquée peut consommer des crédits.",
+      "pt-br": "O status da tarefa é `FAILED`. O programa mostra um código de falha. Procure-o em [Falhas de tarefas]. Requisições bloqueadas podem usar créditos."
+    },
+    "On macOS and Linux:": {
+      "ja": "macOSとLinuxの場合:",
+      "ko": "macOS 및 Linux:",
+      "fr": "Sous macOS et Linux :",
+      "pt-br": "No macOS e no Linux:"
+    },
+    "On Windows, run this and then open a new terminal:": {
+      "ja": "Windowsの場合は、これを実行してから新しいターミナルを開きます:",
+      "ko": "Windows에서는 다음을 실행한 뒤 새 터미널을 여세요:",
+      "fr": "Sous Windows, exécutez ceci, puis ouvrez un nouveau terminal :",
+      "pt-br": "No Windows, execute isto e depois abra um novo terminal:"
+    },
+    "Copy key command for Windows": {
+      "ja": "Windows用のキーのコマンドをコピー",
+      "ko": "Windows용 키 명령 복사",
+      "fr": "Copier la commande de la clé pour Windows",
+      "pt-br": "Copiar comando da chave para Windows"
+    },
+    "Claim credits for the API and the playground.": {
+      "ja": "APIとプレイグラウンドで使えるクレジットを受け取れます。",
+      "ko": "API와 플레이그라운드에서 쓸 크레딧을 받으세요.",
+      "fr": "Récupérez des crédits pour l’API et le playground.",
+      "pt-br": "Receba créditos para a API e o playground."
+    },
+    "A gift for you": {
+      "ja": "あなたへのギフト",
+      "ko": "선물이 도착했습니다",
+      "fr": "Un cadeau pour vous",
+      "pt-br": "Um presente para você"
+    },
+    "A result someone made in the playground.": {
+      "ja": "プレイグラウンドで作成された結果です。",
+      "ko": "누군가 플레이그라운드에서 만든 결과입니다.",
+      "fr": "Un résultat créé par quelqu’un dans le playground.",
+      "pt-br": "Um resultado que alguém criou no playground."
+    },
+    "Shared creation": {
+      "ja": "共有された作品",
+      "ko": "공유된 작품",
+      "fr": "Création partagée",
+      "pt-br": "Criação compartilhada"
+    },
+    "Every result you shared, and who can open it.": {
+      "ja": "共有したすべての結果と、それを開ける人を確認できます。",
+      "ko": "공유한 모든 결과와 열어볼 수 있는 사람을 확인하세요.",
+      "fr": "Tous les résultats que vous avez partagés et qui peut les ouvrir.",
+      "pt-br": "Todos os resultados que você compartilhou e quem pode abri-los."
+    },
+    "Copy a creation from the Runway app into a project.": {
+      "ja": "Runwayアプリの作品をプロジェクトにコピーします。",
+      "ko": "Runway 앱의 작품을 프로젝트로 복사합니다.",
+      "fr": "Copiez une création de l’application Runway dans un projet.",
+      "pt-br": "Copie uma criação do app da Runway para um projeto."
+    },
+    "Write one prompt and choose two to four models. The total price shows before you run. Then keep one result to get its code.": {
+      "ja": "プロンプトを1つ書き、モデルを2～4つ選びます。実行前に合計料金が表示されます。結果を1つ採用すると、そのコードを取得できます。",
+      "ko": "프롬프트를 하나 쓰고 모델을 2~4개 선택하세요. 실행하기 전에 총비용이 표시됩니다. 그런 다음 결과 하나를 선택하면 해당 코드를 받을 수 있습니다.",
+      "fr": "Écrivez un prompt et choisissez de deux à quatre modèles. Le prix total s’affiche avant le lancement. Gardez ensuite un résultat pour obtenir son code.",
+      "pt-br": "Escreva um prompt e escolha de dois a quatro modelos. O preço total aparece antes de executar. Depois, fique com um resultado para obter o código."
+    },
+    "A model that fails costs nothing, and the other results are safe.": {
+      "ja": "モデルが失敗しても料金はかからず、ほかの結果には影響しません。",
+      "ko": "실패한 모델에는 비용이 들지 않으며 다른 결과는 그대로 유지됩니다.",
+      "fr": "Un modèle qui échoue ne coûte rien, et les autres résultats sont conservés.",
+      "pt-br": "Um modelo que falha não custa nada, e os outros resultados ficam a salvo."
+    },
+    "Run one prompt on up to four video models. Runs are simulated.": {
+      "ja": "1つのプロンプトを最大4つの動画モデルで実行できます。実行はシミュレーションです。",
+      "ko": "프롬프트 하나를 최대 4개의 동영상 모델로 실행하세요. 실행은 시뮬레이션입니다.",
+      "fr": "Lancez un prompt sur quatre modèles vidéo au maximum. Les générations sont simulées.",
+      "pt-br": "Execute um prompt em até quatro modelos de vídeo. As execuções são simuladas."
+    },
+    "Every playground run in your project, with its prompt, settings and code.": {
+      "ja": "プロジェクトのプレイグラウンドでの実行を、プロンプト、設定、コードとともに一覧できます。",
+      "ko": "프로젝트의 모든 플레이그라운드 실행을 프롬프트, 설정, 코드와 함께 볼 수 있습니다.",
+      "fr": "Toutes les exécutions du Playground dans votre projet, avec leur prompt, leurs réglages et leur code.",
+      "pt-br": "Todas as execuções do Playground no seu projeto, com prompt, configurações e código."
+    },
+    "It has four starting points:": {
+      "ja": "始め方は4つあります。",
+      "ko": "시작하는 방법은 네 가지입니다.",
+      "fr": "Il propose quatre points de départ :",
+      "pt-br": "Há quatro pontos de partida:"
+    },
+    "**Change over time** edits a clip with Aleph 2.0, for {count} credits a second.": {
+      "ja": "**時間の経過で変化させる**では、Aleph 2.0でクリップを編集します。1秒あたり{count}クレジットです。",
+      "ko": "**시간에 따라 변화시키기**는 Aleph 2.0으로 클립을 편집합니다. 초당 {count} 크레딧이 듭니다.",
+      "fr": "**Changer au fil du temps** modifie un clip avec Aleph 2.0, pour {count} crédits par seconde.",
+      "pt-br": "**Mudar ao longo do tempo** edita um clipe com o Aleph 2.0, por {count} créditos por segundo."
+    },
+    "**Turn text into a shot** makes a video with Gen-4.5, for {count} credits a second.": {
+      "ja": "**テキストからカットを作る**では、Gen-4.5で動画を生成します。1秒あたり{count}クレジットです。",
+      "ko": "**텍스트로 장면 만들기**는 Gen-4.5로 동영상을 생성합니다. 초당 {count} 크레딧이 듭니다.",
+      "fr": "**Transformer un texte en plan** génère une vidéo avec Gen-4.5, pour {count} crédits par seconde.",
+      "pt-br": "**Transformar texto em tomada** gera um vídeo com o Gen-4.5, por {count} créditos por segundo."
+    },
     "A new project lists the steps before its first API request: create a project, create an API key, add credits, then send a request.": {
       "ja": "新しいプロジェクトには、最初のAPIリクエストまでの手順が表示されます。プロジェクトを作成し、APIキーを作成し、クレジットを追加してから、リクエストを送ります。",
       "ko": "새 프로젝트에는 첫 API 요청까지의 단계가 표시됩니다. 프로젝트 만들기, API 키 만들기, 크레딧 추가, 요청 보내기 순서입니다.",
@@ -1481,126 +1607,6 @@
       "ko": "지원팀에 문의하거나 오류를 찾아보세요.",
       "fr": "Écrivez au support ou recherchez une erreur.",
       "pt-br": "Escreva para o suporte ou consulte um erro."
-    },
-    "Install Node 20 or later. If you use Homebrew, you can run `brew install runwayml/tap/runway` instead of the install command below.": {
-      "ja": "Node 20以降をインストールします。Homebrewを使っている場合は、下のインストールコマンドの代わりに`brew install runwayml/tap/runway`を実行できます。",
-      "ko": "Node 20 이상을 설치하세요. Homebrew를 사용한다면 아래 설치 명령 대신 `brew install runwayml/tap/runway`를 실행해도 됩니다.",
-      "fr": "Installez Node 20 ou une version ultérieure. Si vous utilisez Homebrew, vous pouvez exécuter `brew install runwayml/tap/runway` à la place de la commande d’installation ci-dessous.",
-      "pt-br": "Instale o Node 20 ou mais recente. Se você usa o Homebrew, pode executar `brew install runwayml/tap/runway` em vez do comando de instalação abaixo."
-    },
-    "Generation takes a while, so the API returns a task first. The program checks it every five seconds and stops when the clip is ready.": {
-      "ja": "生成には時間がかかるため、APIはまずタスクを返します。プログラムは5秒ごとに状態を確認し、クリップができたら終了します。",
-      "ko": "생성에는 시간이 걸리므로 API는 먼저 작업을 반환합니다. 프로그램이 5초마다 상태를 확인하고 클립이 준비되면 종료합니다.",
-      "fr": "La génération prend un moment, donc l’API renvoie d’abord une tâche. Le programme la vérifie toutes les cinq secondes et s’arrête quand le clip est prêt.",
-      "pt-br": "A geração leva um tempo, então a API devolve uma tarefa primeiro. O programa consulta a tarefa a cada cinco segundos e para quando o clipe estiver pronto."
-    },
-    "The program prints a link to the finished video.": {
-      "ja": "プログラムが、完成した動画のリンクを表示します。",
-      "ko": "프로그램이 완성된 동영상의 링크를 출력합니다.",
-      "fr": "Le programme affiche un lien vers la vidéo terminée.",
-      "pt-br": "O programa mostra um link para o vídeo pronto."
-    },
-    "The task's status is `FAILED`. The program prints a failure code. Look it up in [Task failures]. Blocked requests can use credits.": {
-      "ja": "タスクの状態は`FAILED`です。プログラムが失敗コードを表示します。[タスクの失敗]で調べてください。ブロックされたリクエストでもクレジットを使う場合があります。",
-      "ko": "작업 상태는 `FAILED`입니다. 프로그램이 실패 코드를 출력합니다. [작업 실패]에서 찾아보세요. 차단된 요청도 크레딧을 사용할 수 있습니다.",
-      "fr": "Le statut de la tâche est `FAILED`. Le programme affiche un code d’échec. Cherchez-le dans [Échecs de tâches]. Une requête bloquée peut consommer des crédits.",
-      "pt-br": "O status da tarefa é `FAILED`. O programa mostra um código de falha. Procure-o em [Falhas de tarefas]. Requisições bloqueadas podem usar créditos."
-    },
-    "On macOS and Linux:": {
-      "ja": "macOSとLinuxの場合:",
-      "ko": "macOS 및 Linux:",
-      "fr": "Sous macOS et Linux :",
-      "pt-br": "No macOS e no Linux:"
-    },
-    "On Windows, run this and then open a new terminal:": {
-      "ja": "Windowsの場合は、これを実行してから新しいターミナルを開きます:",
-      "ko": "Windows에서는 다음을 실행한 뒤 새 터미널을 여세요:",
-      "fr": "Sous Windows, exécutez ceci, puis ouvrez un nouveau terminal :",
-      "pt-br": "No Windows, execute isto e depois abra um novo terminal:"
-    },
-    "Copy key command for Windows": {
-      "ja": "Windows用のキーのコマンドをコピー",
-      "ko": "Windows용 키 명령 복사",
-      "fr": "Copier la commande de la clé pour Windows",
-      "pt-br": "Copiar comando da chave para Windows"
-    },
-    "Claim credits for the API and the playground.": {
-      "ja": "APIとプレイグラウンドで使えるクレジットを受け取れます。",
-      "ko": "API와 플레이그라운드에서 쓸 크레딧을 받으세요.",
-      "fr": "Récupérez des crédits pour l’API et le playground.",
-      "pt-br": "Receba créditos para a API e o playground."
-    },
-    "A gift for you": {
-      "ja": "あなたへのギフト",
-      "ko": "선물이 도착했습니다",
-      "fr": "Un cadeau pour vous",
-      "pt-br": "Um presente para você"
-    },
-    "A result someone made in the playground.": {
-      "ja": "プレイグラウンドで作成された結果です。",
-      "ko": "누군가 플레이그라운드에서 만든 결과입니다.",
-      "fr": "Un résultat créé par quelqu’un dans le playground.",
-      "pt-br": "Um resultado que alguém criou no playground."
-    },
-    "Shared creation": {
-      "ja": "共有された作品",
-      "ko": "공유된 작품",
-      "fr": "Création partagée",
-      "pt-br": "Criação compartilhada"
-    },
-    "Every result you shared, and who can open it.": {
-      "ja": "共有したすべての結果と、それを開ける人を確認できます。",
-      "ko": "공유한 모든 결과와 열어볼 수 있는 사람을 확인하세요.",
-      "fr": "Tous les résultats que vous avez partagés et qui peut les ouvrir.",
-      "pt-br": "Todos os resultados que você compartilhou e quem pode abri-los."
-    },
-    "Copy a creation from the Runway app into a project.": {
-      "ja": "Runwayアプリの作品をプロジェクトにコピーします。",
-      "ko": "Runway 앱의 작품을 프로젝트로 복사합니다.",
-      "fr": "Copiez une création de l’application Runway dans un projet.",
-      "pt-br": "Copie uma criação do app da Runway para um projeto."
-    },
-    "Write one prompt and choose two to four models. The total price shows before you run. Then keep one result to get its code.": {
-      "ja": "プロンプトを1つ書き、モデルを2～4つ選びます。実行前に合計料金が表示されます。結果を1つ採用すると、そのコードを取得できます。",
-      "ko": "프롬프트를 하나 쓰고 모델을 2~4개 선택하세요. 실행하기 전에 총비용이 표시됩니다. 그런 다음 결과 하나를 선택하면 해당 코드를 받을 수 있습니다.",
-      "fr": "Écrivez un prompt et choisissez de deux à quatre modèles. Le prix total s’affiche avant le lancement. Gardez ensuite un résultat pour obtenir son code.",
-      "pt-br": "Escreva um prompt e escolha de dois a quatro modelos. O preço total aparece antes de executar. Depois, fique com um resultado para obter o código."
-    },
-    "A model that fails costs nothing, and the other results are safe.": {
-      "ja": "モデルが失敗しても料金はかからず、ほかの結果には影響しません。",
-      "ko": "실패한 모델에는 비용이 들지 않으며 다른 결과는 그대로 유지됩니다.",
-      "fr": "Un modèle qui échoue ne coûte rien, et les autres résultats sont conservés.",
-      "pt-br": "Um modelo que falha não custa nada, e os outros resultados ficam a salvo."
-    },
-    "Run one prompt on up to four video models. Runs are simulated.": {
-      "ja": "1つのプロンプトを最大4つの動画モデルで実行できます。実行はシミュレーションです。",
-      "ko": "프롬프트 하나를 최대 4개의 동영상 모델로 실행하세요. 실행은 시뮬레이션입니다.",
-      "fr": "Lancez un prompt sur quatre modèles vidéo au maximum. Les générations sont simulées.",
-      "pt-br": "Execute um prompt em até quatro modelos de vídeo. As execuções são simuladas."
-    },
-    "Every playground run in your project, with its prompt, settings and code.": {
-      "ja": "プロジェクトのプレイグラウンドでの実行を、プロンプト、設定、コードとともに一覧できます。",
-      "ko": "프로젝트의 모든 플레이그라운드 실행을 프롬프트, 설정, 코드와 함께 볼 수 있습니다.",
-      "fr": "Toutes les exécutions du Playground dans votre projet, avec leur prompt, leurs réglages et leur code.",
-      "pt-br": "Todas as execuções do Playground no seu projeto, com prompt, configurações e código."
-    },
-    "It has four starting points:": {
-      "ja": "始め方は4つあります。",
-      "ko": "시작하는 방법은 네 가지입니다.",
-      "fr": "Il propose quatre points de départ :",
-      "pt-br": "Há quatro pontos de partida:"
-    },
-    "**Change over time** edits a clip with Aleph 2.0, for {count} credits a second.": {
-      "ja": "**時間の経過で変化させる**では、Aleph 2.0でクリップを編集します。1秒あたり{count}クレジットです。",
-      "ko": "**시간에 따라 변화시키기**는 Aleph 2.0으로 클립을 편집합니다. 초당 {count} 크레딧이 듭니다.",
-      "fr": "**Changer au fil du temps** modifie un clip avec Aleph 2.0, pour {count} crédits par seconde.",
-      "pt-br": "**Mudar ao longo do tempo** edita um clipe com o Aleph 2.0, por {count} créditos por segundo."
-    },
-    "**Turn text into a shot** makes a video with Gen-4.5, for {count} credits a second.": {
-      "ja": "**テキストからカットを作る**では、Gen-4.5で動画を生成します。1秒あたり{count}クレジットです。",
-      "ko": "**텍스트로 장면 만들기**는 Gen-4.5로 동영상을 생성합니다. 초당 {count} 크레딧이 듭니다.",
-      "fr": "**Transformer un texte en plan** génère une vidéo avec Gen-4.5, pour {count} crédits par seconde.",
-      "pt-br": "**Transformar texto em tomada** gera um vídeo com o Gen-4.5, por {count} créditos por segundo."
     }
   },
   "controls": {
@@ -2417,10 +2423,10 @@
       "pt-br": "Hoje"
     },
     "All": {
-      "ja": "すべて",
-      "ko": "전체",
-      "fr": "Tout",
-      "pt-br": "Todos"
+      "ja": "All",
+      "ko": "All",
+      "fr": "All",
+      "pt-br": "All"
     },
     "Failed": {
       "ja": "失敗",
@@ -2477,9 +2483,9 @@
       "pt-br": "Exemplo de resultado, mostrado como imagem parada. Nenhum modelo foi executado."
     },
     "Already have an account?": {
-      "ja": "アカウントをお持ちですか？",
-      "ko": "이미 계정이 있으신가요?",
-      "fr": "Vous avez déjà un compte ?",
+      "ja": "すでにアカウントをお持ちですか？",
+      "ko": "이미 계정이 있나요?",
+      "fr": "Vous avez déjà un compte ?",
       "pt-br": "Já tem uma conta?"
     },
     "Use a different email": {
@@ -2495,10 +2501,10 @@
       "pt-br": "Tabela"
     },
     "Sign up": {
-      "ja": "登録",
+      "ja": "新規登録",
       "ko": "가입하기",
       "fr": "S’inscrire",
-      "pt-br": "Cadastrar-se"
+      "pt-br": "Criar conta"
     },
     "{count} seconds": {
       "ja": "{count}秒",
@@ -2528,13 +2534,13 @@
       "ja": "その他",
       "ko": "기타",
       "fr": "Autre chose",
-      "pt-br": "Outra coisa"
+      "pt-br": "Outro assunto"
     },
     "Canceled": {
       "ja": "キャンセル済み",
       "ko": "취소됨",
-      "fr": "Annulé",
-      "pt-br": "Cancelado"
+      "fr": "Annulée",
+      "pt-br": "Cancelada"
     },
     "You can do this when you're connected again.": {
       "ja": "接続が戻ると、この操作ができます。",
