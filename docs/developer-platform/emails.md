@@ -346,12 +346,12 @@ This section is generated from `emails/content.mjs`. Run `node emails/map.mjs` a
 | ENT-2 | A new key rule starts February 1 | An Admin schedules a new rule for keys | Owner, Admins, and creators of keys that break the rule | Keys, filtered to affected keys | Required | Proposed | R4 |
 | ENT-3a | Northlight has used 75% of its contract credits | 75% of a commitment is used. Repeats at 90% | Owner, Admins, Billing admins, and the contract’s billing contact | Contract usage | Required | Proposed | R4 |
 | ENT-3b | Northlight has used all of its contract credits | 100% of a commitment is used | Owner, Admins, Billing admins, and the contract’s billing contact | Contract usage, commitment used | Required | Proposed | R4 |
-| ENT-3c | Your Runway contract renews on July 1 | 90 days before a contract ends | Owner, Admins, Billing admins, and the contract’s billing contact | Contract, renewal | Required | Proposed | R4 |
+| ENT-3c | Your Runway contract renews on May 17 | 90 days before a contract ends | Owner, Admins, Billing admins, and the contract’s billing contact | Contract, renewal | Required | Proposed | R4 |
 | ENT-3d | 7 days left to change your Runway contract | 7 days before the last day to give notice | Owner, Admins, Billing admins, and the contract’s billing contact | Contract, renewal | Required | Proposed | R4 |
 | ENT-4 | You now have access to Northlight on Runway | First login through single sign-on | The person who logged in | Project home | Required | Partial | R4 |
 | ENT-5a | Invoice INV-2041 is ready | An Enterprise invoice is issued | Owner, Admins, Billing admins, and the contract’s billing contact | Billing, invoice due | Required | Proposed | R4 |
 | ENT-5b | Invoice INV-2041 is overdue | An invoice is unpaid 1 day after its due date | Owner, Admins, Billing admins, and the contract’s billing contact | Billing, invoice overdue | Required | Proposed | R4 |
-| ENT-5c | Pay invoice INV-2041 by February 26 to keep access | Undisputed and at least 30 days overdue. Sent at least 10 days before suspension | Owner, Admins, Billing admins, and the contract’s billing contact | Billing, suspension scheduled | Required | Proposed | R4 |
+| ENT-5c | Pay invoice INV-2041 by January 28 to keep access | Undisputed and at least 30 days overdue. Sent at least 10 days before suspension | Owner, Admins, Billing admins, and the contract’s billing contact | Billing, suspension scheduled | Required | Proposed | R4 |
 | ENT-5d | Payment received. Northlight is back on | A suspended contract is paid | Owner, Admins, Billing admins, and the contract’s billing contact | Billing, healthy | Required | Proposed | R4 |
 
 <!-- map:end -->
