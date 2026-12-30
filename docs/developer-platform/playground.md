@@ -54,13 +54,13 @@ Run is the only primary button on the page. The designs use the shared sample cu
 | 768 to 1023 px | The sidebar is a 48 px strip of icons with names for screen readers and on focus. Input beside the result, with code under the result |
 | Below 768 px | The sidebar opens from the header menu. Input, Result and Code are tabs, and Run stays fixed at the bottom. Dialogs fill the screen |
 
-**Scrolling.** From 768 px up, the rounded surface never moves. Content scrolls inside it and is clipped by its corners. On phones its top corners stay under the header, and its sides keep an 8 px gap and a border. The sidebar, site menu and long menus fade over 32 px at an edge when more of the list is past it. Page content never fades.
+**Scrolling.** The rounded surface never moves at any size, and its four corners always show. Content scrolls inside it and is clipped by its corners. The gap beside and below it is 12 px from 768 px up. On phones the gap is half the page padding, which is 8 px at 390 px wide. The sidebar, site menu and long menus fade over 32 px at an edge when more of the list is past it. Page content never fades.
 
 | Page | What scrolls |
 | --- | --- |
 | Create and compare | The inputs and the result scroll separately. The page heading, cost and Run stay in view |
-| Start, import, history, shared, gifts, shared creation and gift | The page. On phones, the surface closes with rounded bottom corners where the page ends, and any footer comes after it |
-| Phone tabs | The open tab. The tabs and the action bar stay in view. The surface stays open at the bottom, because the action bar runs along the edge of the screen |
+| Start, import, history, shared, gifts, shared creation and gift | The page, inside the surface |
+| Phone tabs | The open tab. The tabs and the action bar stay in view, inside the surface |
 
 **Spacing.** Panes, gutters and gaps between sections use the design system's spacing tokens, which grow with the window. A page has the same padding on all four sides: 24 px at 1440, 20 px at 768 and 16 px at 390. Workspace panes use the panel padding instead. Padding inside controls is fixed.
 
