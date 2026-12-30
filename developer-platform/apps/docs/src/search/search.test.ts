@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { PAGES } from "../content/pages";
-import { entriesFor } from ".";
+import { ALSO_CALLED, entriesFor } from ".";
 import { distance, find, mark, prepare } from "./match";
 
 const pages = prepare(entriesFor("en"));
@@ -21,6 +21,21 @@ describe("search", () => {
     for (const query of ["seedance2_6", "seedance 2.6", "Seedance 2"])
       expect(first(query)?.path).toBe("/releases/seedance-2-6");
     expect(first("quick")?.path).toBe("/guides/quickstart");
+  });
+
+  it("finds the limits by the words people use for them", () => {
+    const found = find(pages, "rate limit").groups.flatMap(({ entries }) =>
+      entries.map(({ path }) => path),
+    );
+    for (const path of Object.keys(ALSO_CALLED)) expect(found).toContain(path);
+    expect(found[0]).toBe("/guides/limits");
+  });
+
+  it("never shows two pages with one name in the same group", () => {
+    const names = pages
+      .filter(({ entry }) => !entry.path.includes("#"))
+      .map(({ entry }) => `${entry.group}: ${entry.title}`);
+    expect(names).toEqual([...new Set(names)]);
   });
 
   it("ignores small words, but not when there is nothing else", () => {
