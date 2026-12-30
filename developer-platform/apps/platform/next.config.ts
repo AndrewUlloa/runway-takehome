@@ -2,7 +2,10 @@ import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
 
 const PAGES = [
-  "playground/:path*",
+  // Listed apart: with an empty path, Vercel looks for the prefetch data of
+  // "/en/playground/" and answers 404.
+  "playground",
+  "playground/:path+",
   "share/:id",
   "gift/:code",
   "sign-up",
@@ -19,6 +22,9 @@ const PAGES = [
   "console/settings",
   "console/security",
   "console/contract",
+  "console/members",
+  "console/overview",
+  "organization/:page",
   "console/status",
   "console/retiring",
   "console/help",

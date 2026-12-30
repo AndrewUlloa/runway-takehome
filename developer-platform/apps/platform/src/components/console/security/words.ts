@@ -1,19 +1,6 @@
 import type { Text } from "@repo/shared/content/text";
-import type {
-  Change,
-  KeyRules,
-  Kind,
-  Role,
-} from "@repo/shared/sim/organization";
-
-export const roleName = (role: Role, { t }: Text) =>
-  ({
-    owner: t("Owner"),
-    admin: t("Admin"),
-    developer: t("Developer"),
-    billing: t("Billing admin"),
-    viewer: t("Viewer"),
-  })[role];
+import type { Change, KeyRules, Kind } from "@repo/shared/sim/organization";
+import { roleName } from "../team/roles";
 
 export const kindName = (kind: Kind, { t }: Text) =>
   ({
@@ -48,6 +35,21 @@ export function changeText(change: Change, text: Text): string {
       return t("Stopped requiring single sign-on");
     case "removed":
       return t("Removed {name}", { name: change.name });
+    case "left":
+      return t("{name} left", { name: change.name });
+    case "joined":
+      return t("{name} joined", { name: change.name });
+    case "projects-changed":
+      return t("Changed the projects {name} can use", { name: change.name });
+    case "withdrew":
+      return t("Withdrew the invitation for {name}", { name: change.name });
+    case "keys-given":
+      return count(
+        change.keys,
+        "Gave {name} {count} key",
+        "Gave {name} {count} keys",
+        { name: change.name },
+      );
     case "join-as":
       return t("New people join as {role}", {
         role: roleName(change.role, text),

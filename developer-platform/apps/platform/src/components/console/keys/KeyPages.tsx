@@ -8,6 +8,7 @@ import { ButtonLink } from "@repo/shared/ui/button";
 import { useEffect, useRef } from "react";
 import { Keys } from "../Keys";
 import { Notice } from "../Notice";
+import { Leavers } from "../team/Leavers";
 import { useAccount } from "../use-account";
 import { useQuery } from "../use-query";
 import { KeyDetail } from "./KeyDetail";
@@ -15,8 +16,10 @@ import { KeyDetail } from "./KeyDetail";
 /** The list, or one key at `?key=`. */
 export const KeyPages = localized(function KeyPages({
   detailWords,
+  teamWords,
 }: {
   detailWords?: Words;
+  teamWords?: Words;
 }) {
   const { t, to } = useText();
   const id = useQuery().get("key");
@@ -41,6 +44,7 @@ export const KeyPages = localized(function KeyPages({
   if (!id)
     return (
       <>
+        <Leavers words={teamWords} />
         {state && isArchived(state, state.projectId) && (
           <Notice
             action={
