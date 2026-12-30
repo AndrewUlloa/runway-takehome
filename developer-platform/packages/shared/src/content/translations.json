@@ -4084,7 +4084,8 @@
     "Failing": {},
     "Open Requests": {},
     "This is a fixed example, so you can't edit it.": {},
-    "Send again": {}
+    "Send again": {},
+    "Creating link": {}
   },
   "nav": {
     "Animate a still": {
@@ -9999,14 +10000,30 @@
     "prices and run times": {},
     "Description for screen readers (optional)": {},
     "Check the rights box to create the link.": {},
-    "Creating link": {},
     "If you cancel now, we don't make the page public.": {},
     "We couldn't create the link. Nothing is public.": {},
     "A comparison needs two or more results. Choose another, or [share {model} by itself].": {},
     "AI-generated videos": {},
     "AI-generated video": {},
     "AI-generated image": {},
-    "Video {number} of {total}, {model}": {}
+    "Video {number} of {total}, {model}": {},
+    "Sending report": {},
+    "We couldn't send your report, so the page isn't hidden yet.": {},
+    "We couldn't send your report. The page is still up.": {},
+    "If you leave now, we may still get your report and hide the page.": {},
+    "If you leave now, we may still get your report.": {},
+    "Sending request": {},
+    "We couldn't send your request, so the page isn't hidden yet.": {},
+    "If you leave now, we may still get your request and hide the page.": {},
+    "Sending claim": {},
+    "We couldn't send your claim. The page is still up.": {},
+    "If you leave now, we may still get your claim.": {},
+    "Choose a reason.": {},
+    "If a child is in danger, contact your local emergency services.": {},
+    "The page is hidden": {},
+    "We need one more thing to finish your request. Check the box below, then send it again.": {},
+    "We couldn't send your request. The page is still hidden.": {},
+    "If you leave now, we may still get your request.": {}
   },
   "import": {
     "Connect your Runway app account": {
@@ -10266,7 +10283,10 @@
     "You sent this gift": {},
     "You can't claim your own gift. Send the link to someone else, or take the credits back.": {},
     "It may be claimed already, canceled or past its date. New accounts still get {count} trial credits.": {},
-    "You'll agree to the [Terms of Use] first. {name} can take the gift back until you claim it. After that, these credits never expire.": {}
+    "You'll agree to the [Terms of Use] first. {name} can take the gift back until you claim it. After that, these credits never expire.": {},
+    "If you leave this page, we'll keep going. Your balance shows the result.": {},
+    "We couldn't claim the gift. The {credits} are still waiting for you.": {},
+    "Claiming gift": {}
   },
   "lists": {
     "Sign up to save your runs": {
@@ -10472,7 +10492,8 @@
       "ko": "실행은 계정에 저장됩니다. 시작 예시는 계정 없이도 열 수 있습니다.",
       "fr": "Nous les enregistrons dans votre compte. Vous pouvez ouvrir les points de départ sans compte.",
       "pt-br": "Nós as salvamos na sua conta. Você pode abrir os pontos de partida sem ter uma."
-    }
+    },
+    "{filter}, {found}": {}
   },
   "routers": {
     "Use it in your code": {
@@ -15307,7 +15328,15 @@
     "They claimed it before you took it back, so the credits are in their balance now.": {},
     "Pending": {},
     "If the payment behind a gift is refunded or disputed, we cancel the gift. If someone has claimed it, we take the credits from your purchased credits.": {},
-    "See gifts you've sent": {}
+    "See gifts you've sent": {},
+    "If you cancel now, your {credits} stay in your balance.": {},
+    "We couldn't create the gift. Your {credits} are still in your balance.": {},
+    "You can close this. We'll keep going, and Gifts shows the result.": {},
+    "Taking back gift": {},
+    "We couldn't take the gift back. Its link still works, and the gift still holds the {credits}.": {},
+    "More actions for {credits} gift, {date}": {},
+    "{count} gift": {},
+    "{count} gifts": {}
   },
   "limits": {
     "A cap is the most credits this key can use in a calendar month.": {},

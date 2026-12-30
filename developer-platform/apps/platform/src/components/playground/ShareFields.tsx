@@ -3,7 +3,7 @@
 import { type Text, useText } from "@repo/shared/content/text";
 import { MODELS } from "@repo/shared/sim/request";
 import type { Share } from "@repo/shared/sim/store";
-import { Input, Textarea } from "@repo/shared/ui/field";
+import { Hint, Input, Textarea } from "@repo/shared/ui/field";
 import { CheckRow } from "./CheckRow";
 import { inputOf, shownResults } from "./shares";
 
@@ -83,6 +83,27 @@ export function LinkField({
       <p className="visually-hidden" role="alert">
         {error}
       </p>
+    </>
+  );
+}
+
+/** What happened to a request, read out as it changes. */
+export function Outcome({
+  working,
+  failed,
+}: {
+  /** Says what is going on, such as "Creating link". */
+  working: string | false;
+  failed: string | false;
+}) {
+  return (
+    <>
+      <p className="visually-hidden" role="status">
+        {working}
+      </p>
+      <div className="empty:hidden" role="alert">
+        {failed && <Hint tone="danger">{failed}</Hint>}
+      </div>
     </>
   );
 }
