@@ -38,6 +38,7 @@ Buttons and links say **Log in** and **Sign up**, matching Runway's docs header.
 | DOC-6 | Search the docs | Open search → type → results by page type → page | No result, error code pasted, model name misspelled | None | Partial | R1 |
 | DOC-7 | Give page feedback | Was this useful → reason → optional comment → thanks | Key pasted into the comment, sent twice, offline | None | Proposed | R1 |
 | DOC-8 | Read docs analytics (internal) | Overview → page → visits, feedback, code copies, links in and out, AI referrals → fix | New page with little data, consent declined, failed searches | None | Proposed | R3 |
+| DOC-9 | Ask the docs a question (Ask AI) | Open Ask AI → ask or pick a suggestion → looking → answer with links to its pages → open a page or ask more | Empty, no answer with a way to search or get help, stopped, failed, long conversation, key pasted into the question | None | Proposed | R3 |
 
 ## Playground
 
