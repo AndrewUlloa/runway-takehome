@@ -30,6 +30,7 @@ import {
 } from "@repo/shared/ui/select";
 import { useEffect, useRef, useState } from "react";
 import { useOnline } from "../../playground/hooks";
+import { usedLine } from "../keys/words";
 import { Notice } from "../Notice";
 import { Failure, useSave } from "../settings/use-save";
 import { takeFlag, useWholeAccount } from "../use-account";
@@ -173,7 +174,8 @@ function ReviewDialog({
   onDone: (done: Done) => void;
   returnTo: () => HTMLElement | null;
 }) {
-  const { t, count, ago } = useText();
+  const text = useText();
+  const { t, count } = text;
   const online = useOnline();
   const { busy, failed, failure, save } = useSave();
   const [stopping, setStopping] = useState<readonly string[]>([]);
@@ -204,11 +206,7 @@ function ReviewDialog({
     const projectId = key.projectId ?? FIRST_PROJECT;
     const environment = environmentName(state, projectId, key.environment, t);
     const project = projects.find(({ id }) => id === projectId)?.name ?? "";
-    return `${projects.length > 1 ? `${project}, ` : ""}${environment}. ${
-      key.lastUsedAt
-        ? t("Used {time}", { time: ago(key.lastUsedAt) })
-        : t("Never used")
-    }`;
+    return `${projects.length > 1 ? `${project}, ` : ""}${environment}. ${usedLine(key.lastUsedAt, text)}`;
   };
   const apply = () =>
     save(() => {

@@ -13,6 +13,7 @@ import { Facts } from "../Facts";
 import type { Tone } from "../Notice";
 import { Failure } from "../settings/use-save";
 import { type Problem, useAnswer } from "./use-answer";
+import { usedLongAgo } from "./words";
 
 /** Disables a key, or only the old one after a rotation. */
 export function DisableDialog({
@@ -75,9 +76,13 @@ export function DisableDialog({
       () => setAsked(Date.now()),
     );
   };
-  const used = lastUsedAt
-    ? t("Something used it {time}.", { time: ago(lastUsedAt) })
+  const recent = lastUsedAt > 0 && !usedLongAgo(lastUsedAt);
+  const quiet = lastUsedAt
+    ? t("Nothing has used it in the past 30 days.")
     : t("Nothing has used this key yet.");
+  const used = recent
+    ? t("Something used it {time}.", { time: ago(lastUsedAt) })
+    : quiet;
   const link = (label: string, onClick: () => void) => (
     <button
       className="cursor-pointer font-medium underline underline-offset-2"

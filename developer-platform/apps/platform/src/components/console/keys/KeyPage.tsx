@@ -55,7 +55,7 @@ import { RotateDialog } from "./RotateDialog";
 import { Switching } from "./Switching";
 import { YourTraffic } from "./UnusualUse";
 import { type Problem, useAnswer } from "./use-answer";
-import { hasExpired, statusOf } from "./words";
+import { hasExpired, lastUsed, statusOf, usedLongAgo } from "./words";
 
 type Kind = "rename" | "rotate" | "expiry" | "cap" | "disable" | "disable-old";
 
@@ -262,11 +262,11 @@ export function KeyPage({
   facts.push(
     [
       failing ? t("Last tried") : t("Last used"),
-      !lastUsedAt
-        ? t("Never")
-        : daysUntil(lastUsedAt, now) < -1
-          ? day(lastUsedAt, true)
-          : capitalize(ago(lastUsedAt)),
+      lastUsedAt &&
+      !usedLongAgo(lastUsedAt, now) &&
+      daysUntil(lastUsedAt, now) < -1
+        ? day(lastUsedAt, true)
+        : lastUsed(lastUsedAt, text),
     ],
     [
       t("Created"),

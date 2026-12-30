@@ -7,6 +7,7 @@ import { Dialog } from "@repo/shared/ui/dialog";
 import { useRef, useState } from "react";
 import { Facts } from "../Facts";
 import { Notice, NoticeActions } from "../Notice";
+import { lastUsed, usedLongAgo } from "./words";
 
 /** Runway disabled a key because anyone could read it. */
 export function Leaked({
@@ -30,7 +31,8 @@ export function Leaked({
   /** For someone who doesn't need another key. */
   onDismiss?: () => void;
 }) {
-  const { t, to, clock, number, sinceDay } = useText();
+  const text = useText();
+  const { t, to, clock, number, sinceDay } = text;
   /** Null until it opens, and when the next dialog takes over from it. */
   const [open, setOpen] = useState<boolean | null>(null);
   const where = useRef<HTMLButtonElement>(null);
@@ -129,7 +131,9 @@ export function Leaked({
               ],
               [
                 t("Last used"),
-                lastUsedAt ? t("{day}, {time}", at(lastUsedAt)) : t("Never"),
+                lastUsedAt && !usedLongAgo(lastUsedAt)
+                  ? t("{day}, {time}", at(lastUsedAt))
+                  : lastUsed(lastUsedAt, text),
               ],
               [t("Credits, last 24 hours"), number(spent)],
             ]}

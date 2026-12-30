@@ -10,7 +10,13 @@ import type { DemoState } from "@repo/shared/sim/store";
 import { Badge } from "@repo/shared/ui/badge";
 import { openInPlace } from "../use-query";
 import { KeyMenu } from "./KeyMenu";
-import { EXPIRING_DAYS, hasExpired, statusOf } from "./words";
+import {
+  EXPIRING_DAYS,
+  hasExpired,
+  lastUsed,
+  statusOf,
+  usedLine,
+} from "./words";
 
 /** The badge, and the two lines under "Expires". `phone` is the one line that
  * phones have room for. */
@@ -101,7 +107,8 @@ export function KeyTable({
   onRename?: (key: ApiKey) => void;
   onDisable?: (key: ApiKey) => void;
 }) {
-  const { t, to, ago, number } = useText();
+  const text = useText();
+  const { t, to, number } = text;
   const team = isTeam(state);
   return (
     <table className="keys">
@@ -137,7 +144,6 @@ export function KeyTable({
             item.environment,
             t,
           );
-          const used = item.lastUsedAt && ago(item.lastUsedAt);
           return (
             <tr key={item.id}>
               <th scope="row">
@@ -166,10 +172,10 @@ export function KeyTable({
               </td>
               <td data-cell="used">
                 <span className="max-md:hidden">
-                  {used ? capitalize(used) : t("Never")}
+                  {lastUsed(item.lastUsedAt, text)}
                 </span>
                 <small className="md:hidden">
-                  {used ? t("Used {time}", { time: used }) : t("Never used")}
+                  {usedLine(item.lastUsedAt, text)}
                 </small>
               </td>
               <td data-cell="spent" data-spent>

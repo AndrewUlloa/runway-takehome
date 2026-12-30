@@ -23,6 +23,7 @@ import {
 } from "@repo/shared/ui/select";
 import { useState } from "react";
 import { useOnline } from "../../playground/hooks";
+import { usedLine } from "../keys/words";
 import { Failure, useSave } from "../settings/use-save";
 import { creatorsName, limitName } from "./words";
 
@@ -117,11 +118,7 @@ export function KeyRulesDialog({
           <KeyLine
             item={key}
             project={projects.get(key.projectId ?? FIRST_PROJECT) ?? ""}
-            used={
-              key.lastUsedAt === null
-                ? t("Never used")
-                : t("Used {time}", { time: ago(key.lastUsedAt) })
-            }
+            used={usedLine(key.lastUsedAt, text)}
             until={
               key.expiresAt === null
                 ? t("No expiry")

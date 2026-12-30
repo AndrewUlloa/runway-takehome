@@ -19,7 +19,13 @@ import { Leaked } from "./Leaked";
 import { FalseAlarm, MayBeLeaked } from "./MayBeLeaked";
 import { Unanswered } from "./Unanswered";
 import { UnusualNotice } from "./UnusualUse";
-import { EXPIRING_DAYS, hasExpired, momentOf, remindersFor } from "./words";
+import {
+  EXPIRING_DAYS,
+  hasExpired,
+  momentOf,
+  remindersFor,
+  usedLongAgo,
+} from "./words";
 
 export type News =
   | {
@@ -328,7 +334,14 @@ export function KeyNotice({
               "{name} expires in {count} days",
               { name },
             );
-    if (now - lastUsedAt > EXPIRING_DAYS * DAY_MS)
+    if (now - lastUsedAt > EXPIRING_DAYS * DAY_MS) {
+      const since = usedLongAgo(lastUsedAt, now)
+        ? t(
+            "Nothing has used it in the past 30 days, so you can let it expire.",
+          )
+        : t("Nothing has used it since {date}, so you can let it expire.", {
+            date: monthDay(lastUsedAt),
+          });
       return (
         <Notice
           action={button(t("Change expiry"), onExpiry)}
@@ -336,13 +349,12 @@ export function KeyNotice({
           tone="neutral"
         >
           {lastUsedAt
-            ? t("Nothing has used it since {date}, so you can let it expire.", {
-                date: monthDay(lastUsedAt),
-              })
+            ? since
             : t("Nothing has used it yet, so you can let it expire.")}{" "}
           {onExpiry && t("If you still need it, change its expiry.")}
         </Notice>
       );
+    }
     const actions = onRotate && (
       <NoticeActions>
         {button(t("Change expiry"), onExpiry, "ghost")}

@@ -1,5 +1,11 @@
+import { capitalize } from "@repo/shared/content/format";
 import type { Text } from "@repo/shared/content/text";
-import { type ApiKey, isReported, isUnusual } from "@repo/shared/sim/keys";
+import {
+  type ApiKey,
+  DAY_MS,
+  isReported,
+  isUnusual,
+} from "@repo/shared/sim/keys";
 import { daysUntil, HOUR_MS } from "@repo/shared/sim/rotation";
 
 /** From here a key that expires comes with a warning. */
@@ -18,6 +24,26 @@ export const momentOf = (
     ? t("tomorrow, {date}, at {time}", values)
     : t("on {date} at {time}", values);
 };
+
+/** The console looks back 30 days, so it gives no date before that. */
+export const usedLongAgo = (time: number, now = Date.now()) =>
+  now - time > 30 * DAY_MS;
+
+/** Under a "Last used" heading, such as "2 hours ago". */
+export function lastUsed(time: number | null | undefined, { t, ago }: Text) {
+  if (!time) return t("Never");
+  return usedLongAgo(time)
+    ? t("Not in the past 30 days")
+    : capitalize(ago(time));
+}
+
+/** On its own, such as "Used 2 hours ago". */
+export function usedLine(time: number | null | undefined, { t, ago }: Text) {
+  if (!time) return t("Never used");
+  return usedLongAgo(time)
+    ? t("Not used in the past 30 days")
+    : t("Used {time}", { time: ago(time) });
+}
 
 /** The reminders that still come before a key expires. */
 export const remindersFor = (time: number, now: number, { t }: Text) => {
