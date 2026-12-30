@@ -149,7 +149,7 @@ The [Components page](https://app.paper.design/file/01MB1TDEFF08Y0Z3KSX42XX553/P
 | Wordmark | `CaG` | `height`, `product` (none, dev) |
 | Sidebar | `CaH` | `tree`, `current`, `focused`, `hovered`, `touch`, `menu`, `width`, `view`, `scroll`. In `tree`, `#name` adds an icon |
 | SiteHeader | `CaI` | `size`, `current`, `signedIn`, `menu` (closed, opening, open), `ask` (auto, off, closed, open), `language`, `labels`, `shortcut`, `focused`, `actions` |
-| Shell | `CaJ` | `size`, `section`, `tree`, `current`, `layout` (page, screen, workspace), `scroll`, `sidebarScroll`, `end`, `height`, `sidebar`, `ask`, `actions`, `children`, `aside`, `bar`, `footer` |
+| Shell | `CaJ` | `size`, `section`, `tree`, `current`, `layout` (page, screen, workspace), `scroll`, `sidebarScroll`, `end`, `height`, `sidebar`, `ask`, `footerLinks`, `themeChoice`, `actions`, `children`, `aside`, `bar`, `footer` |
 | SiteMenu | `CaR` | `size`, `state` (opening, open), `signedIn`, `section`, `links`, `current`, `tree`, `footerLinks`, `scroll`, `language`, `themeChoice`, `action`, `actionVariant`, `focused`. See [Site menu](#site-menu) |
 | ShellExample | `CaK` | `size`, `layout` (screen, page), `scroll`, `end`, `currentHeading`. A sample page for checking `Shell`. Don't copy it |
 | SelectItem | `CaL` | `label`, `detail`, `selected`, `highlighted`, `focused`, `disabled`, `touch`. Also used for combobox rows |
@@ -168,12 +168,12 @@ Every product page uses `Shell`, with one of three layouts:
 
 ### Rounded shell
 
-The header, side navigation, rounded surface and footer never move. Only the content inside the surface scrolls, and the surface's edges cut it off, so all four corners are always visible.
+The header, side navigation and rounded surface never move. Only the content inside the surface scrolls, and the surface's edges cut it off, so all four corners are always visible.
 
 | | 768 and wider | Phones |
 | --- | --- | --- |
 | Top and sides | 72 from the top, with a 12 gap on the right | 56 from the top, with half the gutter on each side: 8 at 390 |
-| Bottom | the 56 high footer, or a 12 gap on pages without one | half the gutter. The footer is hidden on pages with a menu |
+| Bottom | a 12 gap, or the 56 high footer row on pages that have one | half the gutter, or the footer row |
 | Corners | 16 on all four | 16 on all four |
 | Border | 1 pixel on all sides | 1 pixel on all sides |
 
@@ -183,15 +183,20 @@ The header, side navigation, rounded surface and footer never move. Only the con
 - **"On this page" bar:** it sits inside the surface, at the top, and the corners cut it off too. It has `--space-gutter` on all four sides: 16 on phones and 20 on tablets.
 - **Console:** it uses the same shell with its own side navigation. Pass it as `tree`. It has no footer. Its account menu sits at the foot of the side navigation instead.
 - **Log in and sign up:** they use the shell with `sidebar={false}`.
-- **Footer:** one row, 56 high and always in view, with links at the start and the theme at the end. Its words line up with the header's side padding: 24, or 16 on phones. The gap between links is `clamp(8px, calc(20vw - 56px), 20px)`: 20 from 380 wide and up, and 8 at 320, so the theme control stays on screen. On phones, the menu holds the same links and the theme, so only pages without a menu show the footer.
-- **Blog post:** it has the header and footer but no surface, so the whole page scrolls.
+- **Footer links and theme:** where they go depends on the page.
+  - **From 1024 wide, with a side navigation:** they stay at its foot, below the scrolling links. Status, Terms and Privacy are on one row, 36 high, with the theme switch under it, 38 high and 8 below. Both start 24 from the edge of the screen. Help is already in the header.
+  - **Below 1024, with a menu button:** they are only in the menu, and the surface runs down to the gap.
+  - **Without a side navigation:** Releases, log in and sign up have a footer row, 56 high, with links at the start and the theme at the end. Releases has it only from 1024, because below that it has a menu. Its words line up with the header's side padding: 24, or 16 on phones. The gap between links is `clamp(8px, calc(20vw - 56px), 20px)`.
+- **Blog post:** it has the header but no surface or footer, so the whole page scrolls. From 1024, its theme switch is in the header.
 - **Exceptions:** emails and share images have no shell.
+
+In Paper, pass `footer` to `Shell` on any docs page. With a side navigation, `Shell` draws the foot itself from `footerLinks` and `themeChoice`, and leaves it out on tablets and phones. With `sidebar={false}`, it shows your `footer` as the row at every size, so leave it out on Releases boards below 1024.
 
 The Components page has scrolled and end of page boards at 1440, 768 and 390, in dark and light.
 
 To build it:
 
-- **`.shell`** is a grid with `height: 100dvh` and three rows: the header, the middle and the footer.
+- **`.shell`** is a grid with `height: 100dvh` and three rows: the header, the middle and the foot. With a side navigation, the surface spans the last two rows.
 - **`.surface`** is the frame, with the border, the corners and `overflow: clip`.
 - **`.surface > main`** is the only part of the page that scrolls, with `overflow-y: auto` and `overscroll-behavior: contain`. It has no fade.
 - **Sticky parts**, such as the right column and the "On this page" bar, measure from the top of `main`, not from the window.
@@ -235,7 +240,7 @@ Below 1024, the header's menu button opens one full-screen menu. Docs, console a
 - **Panel:** it fills the screen below the header, which stays in view. It starts 56 from the top on phones and 72 on tablets. There is no scrim, because nothing shows behind it.
 - **Top links:** phones list every site link. Tablets list only the ones the header leaves out.
 - **Page list:** every section is open, under an uppercase 11 pixel heading with 20 above and 6 below. Rows are 44 high with radius 10. Rows with subpages have a chevron. The current row looks the same as in the side navigation: the selected fill, medium weight, and a bar on the left, 2 by 20 in the primary text color. The fill alone is too faint to see.
-- **Footer links:** on phones, Status, Terms and Privacy come last, under a line and in secondary text, because docs pages hide the footer there. Help is already in the top links. The playground and console have none. Set `footerLinks` to change them.
+- **Footer links:** Status, Terms and Privacy come last, under a line and in secondary text, because pages with a menu button have no footer. Help is already in the top links. The playground and console have none. Set `footerLinks` to change them.
 - **Alignment:** row text, headings and chevrons line up with the logo and the foot, 16 from the edge on phones and 24 on tablets. Rows have 12 inside, so the list is inset 4 on phones and 12 on tablets.
 - **Foot:** it stays in view, with the theme, the language, Log in and the main button. It takes two rows on phones and one on tablets. The main button is Get an API key, or Console when signed in. Set `action` when a product needs another one. The chosen theme has the selected fill and a 1 pixel ring in the primary text color.
 - **Edges:** they fade when there is more to scroll to. See [Scrolling lists](#scrolling-lists).
@@ -257,7 +262,7 @@ The side navigation, the site menu, "On this page" and long menus fade at an edg
 
 - **Shape:** a straight line from transparent to solid. It grows with scrolling, so 16 pixels past the edge gives a 16 pixel fade, up to 32.
 - **Menus and selects:** only the list inside fades. The border and padding of the popup don't.
-- **Above the footer:** the side navigation ends where the footer starts, so its fade sits just above it.
+- **Above the foot:** the side navigation's list ends where its footer links start, so its fade sits just above them.
 - **Forced colors:** no fade.
 - **In code:** use a `mask-image` gradient on the scrolling element, driven by `animation-timeline: scroll(self)`. The mask works on any background. Browsers without scroll timelines show no fade.
 - **Keyboard:** set `scroll-padding-block: 32px`, so a focused row stops clear of the fade.
