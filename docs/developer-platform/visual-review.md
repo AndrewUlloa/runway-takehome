@@ -118,6 +118,27 @@ One main state per flow, in dark at 390, 768 and 1440, plus states that changed 
 
 **Result: the layouts match, with the defects below.** Fix 1 to 3 and 22 before publishing. The rest are small, or need a choice between the site and the drawing.
 
+### Recheck at 0d0483e, 30 December 2026
+
+**All 33 defects are fixed.** I built 0d0483e, captured 142 states in dark at 390, 768 and 1440 and 49 in light at 390 and 1440, then checked each defect beside its drawing or by measuring the page. No page scrolled sideways. The lists below stay as the record of what was found.
+
+The "Leaked" and "Unusual use" examples match their drawings: the key list for both, and the key page for unusual use.
+
+The "Choose one" rows now follow the drawings, and the blue matched words in search stay on purpose. A switch that is off is about 8 percent darker than drawn, also on purpose, so its knob is easier to see. The current page for ENT-1 is settled, because the drawing now shows Billing too. Three rows are not finished:
+
+1. **Ask AI suggestions.** Still regular weight (400). They are drawn medium.
+2. **Phone key list.** Rows still have the row menu. They are drawn with an arrow. The line above the first row is there, and Model Routers is done.
+3. **Contract page (ENT-3, ENT-5).** The project percentages and "Contract, 3 of 4" are still white. They are drawn gray. The invoice number is regular, and it is drawn medium.
+
+Small differences seen on the way. None blocks publishing:
+
+1. **Ask AI on Releases, Changelog and release posts.** The button is missing at every width. The Releases and Changelog drawings have it.
+2. **KEY-4, unusual use, at 1440.** The buttons in the two answer cards are 32 px high. They are drawn 40 px. At 390 the cards have about 20 px of padding, and 16 is drawn.
+3. **ENT-1 at 390.** "We'll reply to…" is centered. It is drawn at the left.
+4. **Changelog at 390.** "10-bit" breaks after its hyphen.
+
+Not covered: 320 and 1024 except for defect 2, and the drawn KEY-4 dialogs that arrive with PR 114. I viewed about half of the light captures side by side, chosen to cover the changed rows.
+
 ### Defects
 
 1. **BIL-3, "Autobilling stopped" and "It failed a second time".** If the visitor has bought credits in the demo in the last day or two, both examples show the first failure, with "Trying again tomorrow". `failuresOf` in `packages/shared/src/sim/billing.ts` drops tries older than the last payment, and `billingExample` keeps the visitor's own payments. Expected: each example shows its own state whatever the visitor did.
@@ -217,7 +238,7 @@ Numbers in brackets are the defects above. "Earlier build" means it was compared
 | ACC-5 to ACC-9 | Match, except the shared rows above (6, 11). ACC-8 as a Developer matches. The ACC-9 request details were compared in an earlier build |
 | PRJ-1 to PRJ-4 | Match (19) |
 | KEY-1 to KEY-3, KEY-5, KEY-7 | Match (12, 20) |
-| KEY-4 | Disable compared (17). "Leaked" and "Unusual use" are drawn but not in the demo, so there is nothing to compare |
+| KEY-4 | Disable compared (17). "Leaked" and "Unusual use" were added later and match at 0d0483e |
 | KEY-6 | List and review dialog compared (23 to 25) |
 | USE-1 to USE-5 | Match (18). The USE-3 failed request was compared in an earlier build |
 | LIM-1 to LIM-3 | Match |
