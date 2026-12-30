@@ -214,7 +214,7 @@ Built pages are reviewed separately from the designs. A pass here covers what th
 
 ### Current results
 
-Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version was 0d50d9f when the docs were checked. Later commits may not be live. The newest checks are 3a5c948 (pull request 66), bdc51a3 (pull request 77), 2f32514 (the shared platform branch, `claude/project-thread-n8hslj`) and e4b35f8 (pull request 80).
+Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version was 0d50d9f when the docs were checked. Later commits may not be live. The newest checks are 3a5c948 (pull request 66), bdc51a3 (pull request 77), 2f32514 (the shared platform branch, `claude/project-thread-n8hslj`), e4b35f8 (pull request 80), 4a7d757 (pull request 89) and c2b4f18 (pull request 90).
 
 | Page | Flows | Commit | Phone | Tablet | Desktop | Open findings |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -223,19 +223,19 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | API keys, creating and disabling a key | KEY-1, KEY-list | 66239cd, disabling at 2f32514 | Pass | Pass | Pass | |
 | Key details, with expiry, rotation, caps and all 11 examples | KEY-2 to KEY-5, KEY-7 | 2f32514 | Pass | Pass | Pass | |
 | Billing, with receipts, autobilling, cards and questions about a charge | BIL-1 to BIL-5 | 2f32514 | Pass | Pass | Pass | |
-| Billing, choosing "Your account" in the example picker | BIL-1 to BIL-5 | 2f32514 | Fail | Fail | Fail | BLD-AK |
+| Billing, choosing "Your account" in the example picker | BIL-1 to BIL-5 | 4a7d757 | Pass | Pass | Pass | |
 | Limits, with caps and asking for more | LIM-1 to LIM-3 | 2f32514 | Pass | Pass | Pass | |
-| Limits, choosing "Your account" in the example picker | LIM-1 to LIM-3 | 2f32514 | Fail | Fail | Fail | BLD-AK |
+| Limits, choosing "Your account" in the example picker | LIM-1 to LIM-3 | 4a7d757 | Pass | Pass | Pass | |
 | Members, inviting, roles, removing a person and reviewing their keys | ACC-5, KEY-6 | 2f32514 | Pass | Pass | Pass | |
 | Invitation page, all 5 examples, and "You left" | ACC-3, ACC-6 | 2f32514 | Pass | Pass | Pass | |
 | Approvals, asking and answering | ACC-8 | 2f32514 | Pass | Pass | Pass | |
 | Organization settings, renaming, transferring, leaving and closing | ACC-6 | 2f32514 | Pass | Pass | Pass | |
-| The console after an organization is closed | ACC-6 | 2f32514 | Fail | Fail | Fail | BLD-AL |
+| The console and the playground after an organization is closed | ACC-6 | c2b4f18 | Pass | Pass | Pass | |
 | Overview | USE-4 | 2f32514 | Pass | Pass | Pass | |
 | Performance, with the live queue wait chart | USE-2, LIM-2 | 2f32514 | Pass | Pass | Pass | |
-| Performance, choosing the first example in the picker | USE-2, LIM-2 | 2f32514 | Fail | Fail | Fail | BLD-AK |
+| Performance, choosing the first example in the picker | USE-2, LIM-2 | 4a7d757 | Pass | Pass | Pass | |
 | Enterprise setup, 10 of 12 examples | ENT-1 | 2f32514 | Pass | Pass | Pass | |
-| Enterprise setup, "The pilot has ended" and "Waiting for a signature" | ENT-1 | 2f32514 | Fail | Fail | Fail | BLD-AM |
+| Enterprise setup, "The pilot has ended" and "Waiting for a signature" | ENT-1 | c2b4f18 | Pass | Pass | Pass | |
 | Page feedback form at the end of every docs page | DOC-7 | e4b35f8 | Pass | Pass | Pass | BLD-AN, note only |
 | Ask AI, the API key message, Search the docs and Get help | DOC-9 | e4b35f8 | Pass | Pass | Pass | |
 | Playground | PLY-1, PLY-3 | 66239cd | Pass | Pass | Pass | BLD-F, note only |
@@ -298,9 +298,9 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | BLD-AH | Copyright form while it sends | Note. For about one second the fields can't be reached by keyboard, so the form can't be scrolled with the keys. The buttons still work |
 | BLD-AI | Shared list and the playground menu, not in English | Fixed at 2f32514. Every item in the playground menu is translated in French, Japanese, Korean and Portuguese. The Shared list, its menus and its dialogs were fixed at bdc51a3. Was: blocking. English text was mixed into translated pages without being marked (WCAG 3.1.2) |
 | BLD-AJ | Decisions about a shared page, Choose an example | Fixed at bdc51a3. Focus stays on the picker after each choice at 1440 and 390 px, and the next Tab goes to the next control. Was: blocking. Focus dropped to the top of the page (WCAG 2.4.3) |
-| BLD-AK | Billing, Limits and Performance, Choose an example | **Open, blocking.** Choosing the first option, "Your account", removes the picker, so focus drops to the top of the page and the next Tab lands on "Skip to content" (WCAG 2.4.3). Move focus to the page title when that option is chosen |
-| BLD-AL | Every console page while the organization is closed | **Open, blocking.** The page has no title (WCAG 2.4.2). `ClosedGate.tsx` replaces the whole page, and the page's own `Head` goes with it. Give the closed screen a title, such as "Northlight is closed". The title comes back after reopening |
-| BLD-AM | Enterprise setup, two buttons | **Open, blocking.** The name doesn't contain the visible label (WCAG 2.5.3), so voice control can't press them by what they say. "Use them" is named "Use purchased credits" (`Pilot.tsx`), and "Send it again" is named "Send the contract to Dana Wells again" (`Signing.tsx`). Start each name with the visible words |
+| BLD-AK | Billing, Limits and Performance, Choose an example | Fixed at 4a7d757. When the picker goes away, the page title takes the focus, and the next Tab lands on the page's first button. "Try again" on the "doesn't load" examples does the same. Was: blocking. Focus dropped to the top of the page (WCAG 2.4.3) |
+| BLD-AL | The console and the playground while the organization is closed | Fixed at c2b4f18. The closed screen has its own title in all five languages, and each page's title comes back after reopening. Was: blocking. The page had no title (WCAG 2.4.2) |
+| BLD-AM | Enterprise setup, two buttons | Fixed at c2b4f18. "Use them" and "Send it again" are named by their visible text in all five languages. Was: blocking. The names didn't contain the labels (WCAG 2.5.3) |
 | BLD-AN | Docs, "Add another note", phone | Note. It is 36 px tall on touch. That is enough for WCAG 2.5.8, but the house rule is 44 px |
 
 What was checked:
@@ -319,6 +319,7 @@ What was checked:
 - **The playground menu at 2f32514:** all eight items on seven playground pages in four languages at 1440 and 768 px, and in the phone menu on the Shared list at 390 px, with the automated rules on one page in each language. The example picker and the Shared list were checked again, because their translations changed in the same merge. The same merge translated the decision pages, so all 10 examples were checked in four languages at 1440 and 320 px, with the automated rules at 320 px and the appeal and claim dialogs open.
 - **Keys, Billing, Limits, Members, Approvals, Organization, Overview, Performance and Enterprise, 2f32514:** the automated rules on every page and example at 1440 and 320 px in dark, on 18 views and seven dialogs in light, and on the open dialogs. Every form and dialog used here by keyboard, with errors, busy states, declined payments, focus after each step and what is announced. Going offline with 14 dialogs open. The same pages as Sam Ortiz and Dana Wells, who see less. Tab in both directions on seven views at 1440, 720, 390 and 320 px, with no hidden stop. Width at 1440, 768, 390 and 320 px, and 18 views in four languages at 1440 and 320 px. WCAG text spacing at 1440 and 390 px. Six views in high contrast colors. The receipt PDF files were not checked.
 - **The live queue wait chart, 2f32514:** it holds still for people who ask for less motion. Otherwise it moves, Pause stops it, and the arrow keys read each point, which holds the chart in place. New points are not announced, so it doesn't interrupt. "View as table" shows the same numbers.
+- **Rechecks, 4a7d757 and c2b4f18:** the example picker and "Try again" by keyboard on the three pages, at 1440 and 390 px in English and at 1440 px in Japanese. The title on five console pages and four playground pages in five languages, before closing, while closed and, in English, after reopening. The two Enterprise examples in five languages at 1440 px, with both buttons pressed in English. The automated rules found nothing on the screens where they ran.
 - **Page feedback form and Ask AI, e4b35f8:** Yes, No, sending with and without a note, sending again, a dropped connection and a pasted API key by keyboard, with focus and what is announced. The automated rules in each state, in dark and light. Five languages at 1440, 768, 390 and 320 px. Touch sizes, text spacing and high contrast colors. In Ask AI, a pasted key, an answer, and a question without an answer at 1440 and 390 px. The dimmed look of pills and text fields while disabled was looked at in dark, and stays readable.
 - **High contrast colors:** the Shared list, counter-notice form, ID check, gifts list and report dialog, Usage, the playground, Model Routers, the contract page, company login, API status, the retiring model page, policy, webhooks, changed terms, email settings and exports, by eye. Lists and menus were measured at a2985ce.
 
