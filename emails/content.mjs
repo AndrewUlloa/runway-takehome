@@ -275,20 +275,20 @@ export const groups = [
         opens: "Billing, low balance",
         category: "Billing · Heads-up",
         subject: "Northlight has about 7 days of credits left",
-        preview: "1,750 credits at your recent pace.",
+        preview: "15,300 credits at your recent pace.",
         title: "About 7 days of credits left",
         body: [
-          "Northlight is using about 250 credits a day, so its 1,750 credits could run out around January 16. New requests stop when they do.",
+          "Northlight is using about 2,180 credits a day, so its 15,300 credits could run out around January 16. New requests stop when they do.",
           "Add credits before then to avoid a gap.",
         ],
         rows: [
-          ["Credits left", "1,750"],
-          ["7-day average", "250 a day"],
+          ["Credits left", "15,300"],
+          ["7-day average", "2,180 a day"],
         ],
         action: "Add credits",
         optIn: {
           body: [
-            "Northlight is using about 250 credits a day, so its 1,750 credits could run out around January 16. New requests stop when they do.",
+            "Northlight is using about 2,180 credits a day, so its 15,300 credits could run out around January 16. New requests stop when they do.",
             "An Owner, Admin or Billing admin can add credits. You can ask them from the console.",
           ],
           action: "Ask for credits",
@@ -308,20 +308,20 @@ export const groups = [
         opens: "Billing, low balance",
         category: "Billing · Action needed",
         subject: "Northlight could run out of credits tomorrow",
-        preview: "240 credits left. New requests stop when they run out.",
+        preview: "2,100 credits left. New requests stop when they run out.",
         title: "About 1 day of credits left",
         body: [
-          "Northlight is using about 250 credits a day and has 240 left. New API requests will fail when they run out.",
+          "Northlight is using about 2,180 credits a day and has 2,100 left. New API requests will fail when they run out.",
           "Add credits today to avoid a gap.",
         ],
         rows: [
-          ["Credits left", "240"],
-          ["7-day average", "250 a day"],
+          ["Credits left", "2,100"],
+          ["7-day average", "2,180 a day"],
         ],
         action: "Add credits",
         optIn: {
           body: [
-            "Northlight is using about 250 credits a day and has 240 left. New API requests will fail when they run out.",
+            "Northlight is using about 2,180 credits a day and has 2,100 left. New API requests will fail when they run out.",
             "An Owner, Admin or Billing admin can add credits. You can ask them from the console.",
           ],
           action: "Ask for credits",
