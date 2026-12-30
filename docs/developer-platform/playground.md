@@ -54,17 +54,17 @@ Run is the only primary button on the page. The designs use the shared sample cu
 | 768 to 1023 px | The sidebar is a 48 px strip of icons with names for screen readers and on focus. Input beside the result, with code under the result |
 | Below 768 px | The sidebar opens from the header menu. Input, Result and Code are tabs, and Run stays fixed at the bottom. Dialogs fill the screen |
 
-**Scrolling.** The rounded surface never moves. Content scrolls inside it and is clipped by its corners. The sidebar, site menu and long menus fade over 32 px at an edge when more of the list is past it. Page content never fades.
+**Scrolling.** From 768 px up, the rounded surface never moves. Content scrolls inside it and is clipped by its corners. On phones its top corners stay under the header, and its sides keep an 8 px gap and a border. The sidebar, site menu and long menus fade over 32 px at an edge when more of the list is past it. Page content never fades.
 
 | Page | What scrolls |
 | --- | --- |
 | Create and compare | The inputs and the result scroll separately. The page heading, cost and Run stay in view |
-| Start, shared creation and gift | The page. On phones, the bottom corners and the footer appear when the page ends |
-| Phone tabs | The open tab. The tabs and the action bar stay in view |
+| Start, import, history, shared, gifts, shared creation and gift | The page. On phones, the surface closes with rounded bottom corners where the page ends, and any footer comes after it |
+| Phone tabs | The open tab. The tabs and the action bar stay in view. The surface stays open at the bottom, because the action bar runs along the edge of the screen |
 
-**Spacing.** Panes, gutters and gaps between sections use the design system's spacing tokens, which grow with the window. Padding inside controls is fixed.
+**Spacing.** Panes, gutters and gaps between sections use the design system's spacing tokens, which grow with the window. A page has the same padding on all four sides: 24 px at 1440, 20 px at 768 and 16 px at 390. Workspace panes use the panel padding instead. Padding inside controls is fixed.
 
-**Menus.** No menu is the browser's own. The model picker is a searchable combobox, and a bottom sheet on phones. Size, length and code language are selects. Share and More actions are dropdown menus. All of them follow the Menus section of the design system.
+**Menus.** No menu is the browser's own. The model picker is a searchable combobox, and a bottom sheet on phones. Size, length and code language are selects. Share and More actions are dropdown menus. A menu opens 6 px from its button or field and lines up with one of its edges. All of them follow the Menus section of the design system.
 
 ## Addresses
 
@@ -212,7 +212,7 @@ States: accounts not connected, empty library, rights not confirmed, **Enterpris
 
 **Disconnect** sits beside the page title, and under it on phones. It goes back to "Connect your Runway app account". Files already copied stay in this account, and nothing changes in the Runway app. Connecting again is one step, so it doesn't ask first. Focus moves to Connect.
 
-The filters are the same at every size: All, Videos, Images, Workflows and Shared with me. On tablets and phones the row scrolls sideways, with a fade at the cut edge.
+The filters are the same at every size: All, Videos, Images, Workflows and Shared with me. On tablets and phones the row scrolls sideways, with a fade at the cut edge. The chosen filter has a fill and a border, as in History.
 
 ### PLY-7 Share
 
