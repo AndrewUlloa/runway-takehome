@@ -5528,7 +5528,13 @@
     "The page doesn't load": {},
     "If it happens again, contact support.": {},
     "We waited, and got no reply.": {},
-    "Nothing has changed, so you can try again.": {}
+    "Nothing has changed, so you can try again.": {},
+    "Finish later": {
+      "ja": "あとで完了する",
+      "ko": "나중에 완료",
+      "fr": "Terminer plus tard",
+      "pt-br": "Concluir depois"
+    }
   },
   "nav": {
     "Animate a still": {
@@ -15527,12 +15533,6 @@
       "ko": "아직 레코드가 보이지 않습니다",
       "fr": "Nous ne voyons pas encore l’enregistrement",
       "pt-br": "Ainda não vemos o registro"
-    },
-    "Finish later": {
-      "ja": "あとで完了する",
-      "ko": "나중에 완료",
-      "fr": "Terminer plus tard",
-      "pt-br": "Concluir depois"
     },
     "Check record": {
       "ja": "レコードを確認",
@@ -26400,6 +26400,10 @@
       "fr": "Ce que vous verriez si un modèle exigeait une vérification d'identité.",
       "pt-br": "O que você veria se um modelo exigisse verificação de identidade."
     },
-    "The model isn't offered here": {}
+    "The model isn't offered here": {},
+    "No countries or regions match “{query}”": {},
+    "Search countries and regions": {},
+    "No states match “{query}”": {},
+    "Search states": {}
   }
 }
