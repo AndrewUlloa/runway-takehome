@@ -618,6 +618,8 @@ Files: ACC-4 and R3-ACC-4, exported around 01:37 UTC. Viewed in dark: ACC-4-01 a
 | DR47 | Should fix | Price change | "The price before March 1" is hard to follow. Use "Until you agree, your keys use the old price." |
 | DR48 | Should fix | Deleting outputs, sample | "We delete outputs after 30 days" reads as a fact about Runway, and other screens say API results are kept for 24 to 48 hours. Use a sample that doesn't state a current Runway practice. |
 
+DR41 to DR48 are fixed. Checked in the dark 390 exports of round 11: ACC-4-01 to 03 and 09 to 11, and R3-ACC-4-01, 02 and 04 to 06. Leaving out "buying credits" for a Developer is right, because they can't buy them. A Billing admin can, so their version keeps it. The Enterprise note in the console spec was promised and not yet checked.
+
 "Not now" is right. It needn't say "Decline", because nothing is refused for good and the consequences are shown (T4). The box starts unticked, the button repeats its words, the earlier version is linked, and the page says that the full document applies. An owner or admin confirms that they may accept for the organization, and a member accepts only for themselves (T8). Enterprise organizations never see these pages (T10), and the console spec should say so.
 
 ## Design review checklist
