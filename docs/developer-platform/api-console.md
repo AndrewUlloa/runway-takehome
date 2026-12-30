@@ -480,6 +480,8 @@ Menus are our own components on every device: Select for a short list, Combobox 
 
 The shell measurements come from the repository's [visual reference](../runway-reference.md). No action or value depends on hover at any size. Controls are 40 px high on touch, with a 44 px hit area, and fields are 44 px high with 16 px text. Close buttons have a 44 by 44 px area. Status changes are announced politely; a suspension or a stop in service is announced assertively. Reduced motion removes the live chart's scrolling and skeleton shimmer.
 
+Every icon draws a 1 px line, including the menu button, the checkbox tick and the empty circles in the setup list. An icon shown at a size other than 16 needs `absoluteStrokeWidth` and `strokeWidth={1}`. Chart lines are data, so they keep their own widths.
+
 Every Copy button swaps its label and icon in place with a short pop, using `AnimatePresence mode="popLayout"` and a spring of 0.22 s. Copied stays for 1.4 seconds and Couldn't copy for 3. The change is announced. With reduced motion, the label changes at once.
 
 Long names are cut with an ellipsis and stay available in full to screen readers. French and Japanese drafts test the longest and densest layouts. They haven't been checked by a native speaker.
