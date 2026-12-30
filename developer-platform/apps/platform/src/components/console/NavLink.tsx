@@ -17,6 +17,7 @@ export const FILTERED: readonly (string | null)[] = [
 const PARENTS: Record<string, string> = {
   contract: "billing",
   status: "help",
+  retiring: "help",
 };
 
 /** A link between console pages, which keeps the frame around them in place.

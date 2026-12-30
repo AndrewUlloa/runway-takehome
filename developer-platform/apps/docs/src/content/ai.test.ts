@@ -458,6 +458,16 @@ describe("translated pages", () => {
         "console",
         "status",
       ],
+      "apps/platform/src/components/console/retiring/Retiring.tsx": [
+        "shared",
+        "console",
+        "retiring",
+      ],
+      "apps/platform/src/components/console/retiring/TryIt.tsx": [
+        "shared",
+        "console",
+        "retiring",
+      ],
       "packages/shared/src/sim/settings.ts": ["shared", "console"],
       "apps/platform/src/components/console/routers/RouterPages.tsx": [
         "shared",

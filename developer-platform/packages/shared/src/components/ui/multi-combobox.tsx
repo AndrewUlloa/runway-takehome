@@ -157,7 +157,7 @@ export function MultiCombobox({
             >
               {(option: ComboboxOption) => (
                 <Base.Item
-                  className={itemVariants()}
+                  className={itemVariants({ search: true })}
                   data-slot="combobox-item"
                   key={option.value}
                   value={option}
