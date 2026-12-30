@@ -408,6 +408,14 @@ html:has(.menu-panel:popover-open) {
   text-transform: uppercase;
 }
 
+/* High contrast colors remove the backgrounds that draw these lines. */
+@media (forced-colors: active) {
+  .site-nav [aria-current]::after,
+  .nav-item[aria-current]::before {
+    background: Highlight;
+  }
+}
+
 .menu-list .nav-item[aria-current] {
   background: var(--color-bg-selected);
 }

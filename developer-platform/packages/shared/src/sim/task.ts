@@ -48,6 +48,8 @@ export type CreditSource = "trial" | "paid";
 
 export interface Run {
   id: string;
+  /** Filled in when it is saved. */
+  projectId?: string;
   draft: Draft;
   scenario: Scenario;
   source: CreditSource;

@@ -685,7 +685,7 @@ function KeysPage({ state }: { state: DemoState }) {
         </section>
       ) : (
         <>
-          {usable && !disabled && (
+          {usable && !disabled && !state?.sample && (
             <Alert
               action={
                 <ButtonLink

@@ -1,11 +1,12 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { useText } from "@repo/shared/content/text";
+import { keysOf } from "@repo/shared/sim/projects";
 import type { DemoState } from "@repo/shared/sim/store";
 import { useDemo } from "@repo/shared/sim/use-demo";
-import { useEffect } from "react";
+import { useEffect, useMemo } from "react";
 
 /** The console needs an account, so a visitor without one goes to sign-up. */
-export function useAccount(): DemoState | null {
+export function useWholeAccount(): DemoState | null {
   const { to } = useText();
   const signUp = to(ROUTES.signUp);
   const state = useDemo();
@@ -14,6 +15,15 @@ export function useAccount(): DemoState | null {
     if (missing) location.replace(signUp);
   }, [missing, signUp]);
   return missing ? null : state;
+}
+
+/** The account, with only the keys of the project in the header. */
+export function useAccount(): DemoState | null {
+  const state = useWholeAccount();
+  return useMemo(
+    () => state && { ...state, keys: keysOf(state, state.projectId) },
+    [state],
+  );
 }
 
 /** Reads a flag such as ?add once, then drops it, so a reload doesn't repeat

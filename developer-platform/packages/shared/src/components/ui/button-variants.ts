@@ -15,11 +15,11 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         ghost:
-          "border-transparent text-text-primary aria-pressed:bg-bg-selected hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-bg-hover)]",
+          "border-transparent text-text-primary aria-pressed:bg-bg-selected forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:forced-color-adjust-none hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-bg-hover)]",
         primary:
           "border-transparent bg-action-primary text-text-on-accent hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-action-overlay-hover)]",
         secondary:
-          "border-border-strong bg-action-secondary text-text-primary aria-pressed:bg-bg-selected hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-bg-hover)]",
+          "border-border-strong bg-action-secondary text-text-primary aria-pressed:bg-bg-selected forced-colors:aria-pressed:bg-[Highlight] forced-colors:aria-pressed:text-[HighlightText] forced-colors:aria-pressed:forced-color-adjust-none hover:not-aria-disabled:shadow-[inset_0_0_0_100vmax_var(--color-bg-hover)]",
         /** Sits against a bordered box, as part of it. */
         attached:
           "border-border-default bg-bg-secondary text-text-primary hover:not-aria-disabled:bg-bg-elevated",
@@ -29,6 +29,8 @@ export const buttonVariants = cva(
       size: {
         md: "min-h-8 rounded-md px-3",
         lg: "min-h-10 rounded-xl px-4",
+        /** For actions on a page. Larger on tablets and phones. */
+        page: "min-h-8 rounded-md px-3 max-lg:min-h-10 max-lg:rounded-xl max-lg:px-4",
         icon: "size-8 rounded-md p-0",
         round: "size-8 flex-none rounded-full p-0",
         pill: "min-h-8 rounded-full ps-2.5 pe-3",

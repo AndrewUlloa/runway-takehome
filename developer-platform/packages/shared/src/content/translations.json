@@ -258,12 +258,6 @@
       "fr": "Créez un compte d’exemple pour cette démo.",
       "pt-br": "Crie uma conta de exemplo para esta demonstração."
     },
-    "Credits": {
-      "ja": "クレジット",
-      "ko": "크레딧",
-      "fr": "Crédits",
-      "pt-br": "Créditos"
-    },
     "Data and retention": {
       "ja": "データと保存期間",
       "ko": "데이터 및 보관 기간",
@@ -432,12 +426,6 @@
       "fr": "Si vous avez utilisé une adresse e-mail, saisissez le code à 8 chiffres. Il est valable 10 minutes.",
       "pt-br": "Se você usou um e-mail, digite o código de 8 dígitos. Ele vale por 10 minutos."
     },
-    "Image": {
-      "ja": "画像",
-      "ko": "이미지",
-      "fr": "Image",
-      "pt-br": "Imagem"
-    },
     "Inputs": {
       "ja": "入力",
       "ko": "입력",
@@ -509,12 +497,6 @@
       "ko": "비활성화할 때까지 작동합니다.",
       "fr": "Elle fonctionne jusqu’à ce que vous la désactiviez.",
       "pt-br": "Ela funciona até você desativá-la."
-    },
-    "Key": {
-      "ja": "キー",
-      "ko": "키",
-      "fr": "Clé",
-      "pt-br": "Chave"
     },
     "Length": {
       "ja": "長さ",
@@ -798,12 +780,6 @@
       "fr": "Étiquettes de requête",
       "pt-br": "Tags de requisição"
     },
-    "Requests": {
-      "ja": "リクエスト",
-      "ko": "요청",
-      "fr": "Requêtes",
-      "pt-br": "Requisições"
-    },
     "Run in production": {
       "ja": "本番運用",
       "ko": "운영",
@@ -1020,12 +996,6 @@
       "fr": "Agrandissement et HDR",
       "pt-br": "Upscale e HDR"
     },
-    "Usage": {
-      "ja": "使用状況",
-      "ko": "사용량",
-      "fr": "Utilisation",
-      "pt-br": "Uso"
-    },
     "Usage and performance": {
       "ja": "使用状況とパフォーマンス",
       "ko": "사용량 및 성능",
@@ -1049,12 +1019,6 @@
       "ko": "API 사용하기",
       "fr": "Utiliser l’API",
       "pt-br": "Usar a API"
-    },
-    "Video": {
-      "ja": "動画",
-      "ko": "동영상",
-      "fr": "Vidéo",
-      "pt-br": "Vídeo"
     },
     "Want to try it first?": {
       "ja": "先に試してみますか？",
@@ -1545,6 +1509,144 @@
       "ko": "다시 시도",
       "fr": "Réessayer",
       "pt-br": "Tentar de novo"
+    },
+    "Key": {
+      "ja": "キー",
+      "ko": "키",
+      "fr": "Clé",
+      "pt-br": "Chave"
+    },
+    "Environment": {
+      "ja": "環境",
+      "ko": "환경",
+      "fr": "Environnement",
+      "pt-br": "Ambiente"
+    },
+    "Development": {
+      "ja": "開発",
+      "ko": "개발",
+      "fr": "Développement",
+      "pt-br": "Desenvolvimento"
+    },
+    "Staging": {
+      "ja": "ステージング",
+      "ko": "스테이징",
+      "fr": "Préproduction",
+      "pt-br": "Homologação"
+    },
+    "Production": {
+      "ja": "本番",
+      "ko": "프로덕션",
+      "fr": "Production",
+      "pt-br": "Produção"
+    },
+    "Create project": {
+      "ja": "プロジェクトを作成",
+      "ko": "프로젝트 만들기",
+      "fr": "Créer le projet",
+      "pt-br": "Criar projeto"
+    },
+    "You can rename it later.": {
+      "ja": "名前はあとで変更できます。",
+      "ko": "나중에 이름을 바꿀 수 있습니다.",
+      "fr": "Vous pourrez le renommer plus tard.",
+      "pt-br": "Você pode renomeá-lo depois."
+    },
+    "Project name": {
+      "ja": "プロジェクト名",
+      "ko": "프로젝트 이름",
+      "fr": "Nom du projet",
+      "pt-br": "Nome do projeto"
+    },
+    "Use {count} characters or fewer.": {
+      "ja": "{count}文字以内で入力してください。",
+      "ko": "{count}자 이하로 입력하세요.",
+      "fr": "Utilisez {count} caractères maximum.",
+      "pt-br": "Use no máximo {count} caracteres."
+    },
+    "Create an API key": {
+      "ja": "APIキーを作成",
+      "ko": "API 키 만들기",
+      "fr": "Créer une clé API",
+      "pt-br": "Criar uma chave de API"
+    },
+    "Video": {
+      "ja": "動画",
+      "ko": "동영상",
+      "fr": "Vidéo",
+      "pt-br": "Vídeo"
+    },
+    "Image": {
+      "ja": "画像",
+      "ko": "이미지",
+      "fr": "Image",
+      "pt-br": "Imagem"
+    },
+    "Usage": {
+      "ja": "使用状況",
+      "ko": "사용량",
+      "fr": "Utilisation",
+      "pt-br": "Uso"
+    },
+    "Model": {
+      "ja": "モデル",
+      "ko": "모델",
+      "fr": "Modèle",
+      "pt-br": "Modelo"
+    },
+    "Credits": {
+      "ja": "クレジット",
+      "ko": "크레딧",
+      "fr": "Crédits",
+      "pt-br": "Créditos"
+    },
+    "Requests": {
+      "ja": "リクエスト",
+      "ko": "요청",
+      "fr": "Requêtes",
+      "pt-br": "Requisições"
+    },
+    "Failure code": {
+      "ja": "失敗コード",
+      "ko": "실패 코드",
+      "fr": "Code d’échec",
+      "pt-br": "Código de falha"
+    },
+    "Charged": {
+      "ja": "請求",
+      "ko": "청구",
+      "fr": "Débité",
+      "pt-br": "Cobrado"
+    },
+    "Show": {
+      "ja": "表示",
+      "ko": "표시",
+      "fr": "Afficher",
+      "pt-br": "Mostrar"
+    },
+    "This request wasn't allowed": {
+      "ja": "このリクエストは許可されませんでした",
+      "ko": "허용되지 않은 요청입니다",
+      "fr": "Cette requête n’est pas autorisée",
+      "pt-br": "Esta requisição não foi permitida"
+    },
+    "Status": {
+      "ja": "ステータス",
+      "ko": "상태",
+      "fr": "État",
+      "pt-br": "Status"
+    },
+    "Running": {
+      "ja": "実行",
+      "ko": "실행",
+      "fr": "Exécution",
+      "pt-br": "Execução"
+    },
+    "Queued": {
+      "ja": "待機",
+      "ko": "대기",
+      "fr": "Attente",
+      "pt-br": "Na fila"
     }
   },
   "nav": {
@@ -1628,12 +1730,6 @@
       "fr": "Créer le compte",
       "pt-br": "Criar conta"
     },
-    "Create project": {
-      "ja": "プロジェクトを作成",
-      "ko": "프로젝트 만들기",
-      "fr": "Créer le projet",
-      "pt-br": "Criar projeto"
-    },
     "Create your account": {
       "ja": "アカウントを作成",
       "ko": "계정 만들기",
@@ -1664,12 +1760,6 @@
       "fr": "Mot de passe",
       "pt-br": "Senha"
     },
-    "Project name": {
-      "ja": "プロジェクト名",
-      "ko": "프로젝트 이름",
-      "fr": "Nom du projet",
-      "pt-br": "Nome do projeto"
-    },
     "Sample details, filled in for you. You can't type your own in this demo.": {
       "ja": "サンプルの情報が入力されています。このデモでは自分の情報は入力できません。",
       "ko": "샘플 정보가 입력되어 있습니다. 이 데모에서는 본인 정보를 입력할 수 없습니다.",
@@ -1687,12 +1777,6 @@
       "ko": "이 데모는 진행 내용을 이 브라우저에 저장합니다. 이 페이지의 사이트 데이터를 허용한 뒤 다시 시도하세요.",
       "fr": "Cette démo conserve vos étapes dans ce navigateur. Autorisez les données de site pour cette page, puis réessayez.",
       "pt-br": "Esta demonstração guarda suas etapas neste navegador. Permita os dados do site nesta página e tente de novo."
-    },
-    "You can rename it later.": {
-      "ja": "名前はあとで変更できます。",
-      "ko": "나중에 이름을 바꿀 수 있습니다.",
-      "fr": "Vous pourrez le renommer plus tard.",
-      "pt-br": "Você pode renomeá-lo depois."
     },
     "You'll review the API terms before your first run, key or purchase. Read the [Terms of Use], [Usage Policy] and [Privacy Policy] now.": {
       "ja": "初めて実行、キーの作成、購入をする前に、APIの規約を確認していただきます。[利用規約]、[利用ポリシー]、[プライバシーポリシー]は今すぐ読めます。",
@@ -1773,12 +1857,6 @@
       "ko": "${amount}로 변경",
       "fr": "Passer à {amount} $",
       "pt-br": "Mudar para US$ {amount}"
-    },
-    "Create an API key": {
-      "ja": "APIキーを作成",
-      "ko": "API 키 만들기",
-      "fr": "Créer une clé API",
-      "pt-br": "Criar uma chave de API"
     },
     "Credits pay for everything you generate with the API.": {
       "ja": "APIでの生成はすべてクレジットで支払います。",
@@ -2100,12 +2178,6 @@
       "fr": "Création de la clé…",
       "pt-br": "Criando chave…"
     },
-    "Development": {
-      "ja": "開発",
-      "ko": "개발",
-      "fr": "Développement",
-      "pt-br": "Desenvolvimento"
-    },
     "Disable": {
       "ja": "無効にする",
       "ko": "비활성화",
@@ -2165,12 +2237,6 @@
       "ko": "나중에 구분할 수 있도록 이름을 입력하세요.",
       "fr": "Saisissez un nom pour reconnaître cette clé plus tard.",
       "pt-br": "Digite um nome para reconhecer esta chave depois."
-    },
-    "Environment": {
-      "ja": "環境",
-      "ko": "환경",
-      "fr": "Environnement",
-      "pt-br": "Ambiente"
     },
     "Expired": {
       "ja": "期限切れ",
@@ -2316,12 +2382,6 @@
       "fr": "Mois précédent",
       "pt-br": "Mês anterior"
     },
-    "Production": {
-      "ja": "本番",
-      "ko": "프로덕션",
-      "fr": "Production",
-      "pt-br": "Produção"
-    },
     "Read the quickstart": {
       "ja": "クイックスタートを読む",
       "ko": "빠른 시작 읽기",
@@ -2363,18 +2423,6 @@
       "ko": "프롬프트 보내기",
       "fr": "Envoyer un prompt",
       "pt-br": "Envie um prompt"
-    },
-    "Staging": {
-      "ja": "ステージング",
-      "ko": "스테이징",
-      "fr": "Préproduction",
-      "pt-br": "Homologação"
-    },
-    "Status": {
-      "ja": "ステータス",
-      "ko": "상태",
-      "fr": "État",
-      "pt-br": "Status"
     },
     "That date has passed. Enter {date} or later.": {
       "ja": "その日付は過ぎています。{date}以降を入力してください。",
@@ -2441,12 +2489,6 @@
       "ko": "미사용",
       "fr": "Inutilisée",
       "pt-br": "Sem uso"
-    },
-    "Use {count} characters or fewer.": {
-      "ja": "{count}文字以内で入力してください。",
-      "ko": "{count}자 이하로 입력하세요.",
-      "fr": "Utilisez {count} caractères maximum.",
-      "pt-br": "Use no máximo {count} caracteres."
     },
     "Used {time}": {
       "ja": "使用：{time}",
@@ -2612,12 +2654,6 @@
       "fr": "Transporter un aquarium",
       "pt-br": "Levar um aquário"
     },
-    "Charged": {
-      "ja": "請求",
-      "ko": "청구",
-      "fr": "Débité",
-      "pt-br": "Cobrado"
-    },
     "Choose a clip from {min} to {max} seconds long.": {
       "ja": "{min}～{max}秒のクリップを選んでください。",
       "ko": "{min}~{max}초 길이의 클립을 선택하세요.",
@@ -2714,12 +2750,6 @@
       "fr": "Échoue du côté de Runway",
       "pt-br": "Falha do lado da Runway"
     },
-    "Failure code": {
-      "ja": "失敗コード",
-      "ko": "실패 코드",
-      "fr": "Code d’échec",
-      "pt-br": "Código de falha"
-    },
     "Fills in the prompt. Nothing runs yet.": {
       "ja": "プロンプトが入力されます。まだ実行はされません。",
       "ko": "프롬프트를 채워 넣습니다. 아직 실행되지 않습니다.",
@@ -2774,12 +2804,6 @@
       "fr": "Elle semble enfreindre la [Politique d’utilisation]. Elle a utilisé {credits}. Renvoyer la même requête ne changera rien.",
       "pt-br": "Ela parece violar a [Política de Uso]. Uso: {credits}. Repetir a mesma requisição não vai ajudar."
     },
-    "Model": {
-      "ja": "モデル",
-      "ko": "모델",
-      "fr": "Modèle",
-      "pt-br": "Modelo"
-    },
     "Nothing was sent or charged. Reconnect, then run it again.": {
       "ja": "何も送信されず、請求も発生していません。接続し直してから、もう一度実行してください。",
       "ko": "전송되거나 청구된 내용이 없습니다. 다시 연결한 뒤 실행하세요.",
@@ -2815,12 +2839,6 @@
       "ko": "프롬프트",
       "fr": "Prompt",
       "pt-br": "Prompt"
-    },
-    "Queued": {
-      "ja": "待機",
-      "ko": "대기",
-      "fr": "Attente",
-      "pt-br": "Na fila"
     },
     "Random": {
       "ja": "ランダム",
@@ -2888,12 +2906,6 @@
       "fr": "Lancer avec mon solde",
       "pt-br": "Executar com meu saldo"
     },
-    "Running": {
-      "ja": "実行",
-      "ko": "실행",
-      "fr": "Exécution",
-      "pt-br": "Execução"
-    },
     "Running for {time}": {
       "ja": "実行中、{time}経過",
       "ko": "실행 중, {time} 경과",
@@ -2935,12 +2947,6 @@
       "ko": "프롬프트를 {max}자 이내로 줄이세요. 현재 {count}자입니다.",
       "fr": "Raccourcissez le prompt à {max} caractères. Il en compte {count}.",
       "pt-br": "Reduza o prompt para {max} caracteres. Ele tem {count}."
-    },
-    "Show": {
-      "ja": "表示",
-      "ko": "표시",
-      "fr": "Afficher",
-      "pt-br": "Mostrar"
     },
     "Sign up first to get {count} trial credits.": {
       "ja": "登録すると、お試しクレジットを{count}受け取れます。",
@@ -3007,12 +3013,6 @@
       "ko": "자리가 나면 시작됩니다. 기다리는 동안은 무료이며 취소할 수도 있습니다.",
       "fr": "Elle démarre dès qu’une place se libère. L’attente est gratuite et vous pouvez encore annuler.",
       "pt-br": "Esta começa quando abrir uma vaga. Esperar é grátis, e você ainda pode cancelar."
-    },
-    "This request wasn't allowed": {
-      "ja": "このリクエストは許可されませんでした",
-      "ko": "허용되지 않은 요청입니다",
-      "fr": "Cette requête n’est pas autorisée",
-      "pt-br": "Esta requisição não foi permitida"
     },
     "This request wasn't allowed. It used {credits}.": {
       "ja": "このリクエストは許可されませんでした。{credits}を使いました。",
@@ -3376,5 +3376,278 @@
       "fr": "Quelle version de Python ou de Node faut-il ?",
       "pt-br": "Qual versão do Python ou do Node é necessária?"
     }
+  },
+  "console": {
+    "You're out of credits": {},
+    "New requests fail with a 402 error.": {},
+    "Requests work again as soon as you add credits.": {},
+    "See failed requests": {},
+    "Credits added. Requests work again": {},
+    "You have {credits}.": {},
+    "Any request that failed with a 402 error needs to be sent again.": {},
+    "Less than a day of credits left": {},
+    "Together, your projects use about {count} a day.": {},
+    "Requests will fail when they run out.": {},
+    "{count} running task will finish.": {},
+    "{count} running tasks will finish.": {},
+    "You have {credits}, about {count} day for all your projects.": {},
+    "You have {credits}, about {count} days for all your projects.": {},
+    "About {count} day of credits left": {},
+    "About {count} days of credits left": {},
+    "All keys": {},
+    "No keys match “{query}”.": {},
+    "Search keys": {},
+    "All environments": {},
+    "Show sample activity": {},
+    "Credits by day, {dates}.": {},
+    "{credits} in total.": {},
+    "The busiest day was {day}, with {credits}.": {},
+    "New project": {},
+    "No projects match “{query}”. Check the spelling, or create it.": {},
+    "Projects": {},
+    "Search projects": {},
+    "Project, {name}": {},
+    "Creating…": {},
+    "Each project has its own keys, usage and settings.": {},
+    "Credits are shared.": {},
+    "The project wasn't created": {},
+    "The connection dropped.": {},
+    "The name is still here, so you can try again.": {},
+    "Clear search": {},
+    "Enter a project name.": {},
+    "You already have a project with this name. Try another.": {},
+    "Open the quickstart": {},
+    "Credits, last 30 days": {},
+    "last 30 days": {},
+    "Other keys": {},
+    "Filters": {},
+    "All models": {},
+    "Tag": {},
+    "Clear filters": {},
+    "{count} key": {},
+    "{count} keys": {}
+  },
+  "home": {
+    "Loading your project": {},
+    "Open playground": {},
+    "It updates when you're connected again.": {},
+    "Your new project is ready. It has no keys yet.": {},
+    "Last request {time}.": {},
+    "No requests yet.": {},
+    "Get set up": {},
+    "Create a key for this project": {},
+    "Keys from other projects count against those projects.": {},
+    "A new key keeps this app's usage apart.": {},
+    "Send your first request": {},
+    "Its usage and speed show up here.": {},
+    "One step left before your first API request.": {},
+    "Two steps left before your first API request.": {},
+    "Three steps left before your first API request.": {},
+    ", done": {},
+    "Create a project": {},
+    "{name} is ready.": {},
+    "Your app sends it with every request. Creating one is free.": {},
+    "{name} works. We checked it at {time}.": {},
+    "You need at least $10 in credits before you can use the API.": {},
+    "Copy a request from the quickstart, or build one in the playground.": {},
+    "Open quickstart": {},
+    "View key": {},
+    "{name} expired {time}": {},
+    "Requests that use it fail.": {},
+    "Nothing has used it since.": {},
+    "Its last request was {time}.": {},
+    "Replace it before {date} to avoid downtime.": {},
+    "Nothing has used it yet.": {},
+    "Needs attention": {},
+    "Updated at {time}": {},
+    "See usage": {},
+    "Successful, last 24 hours": {},
+    "No requests finished": {},
+    "{failed} of {count} failed, {unpaid} with a 402": {},
+    "Typical time to result": {},
+    "No results yet": {},
+    "Running now": {},
+    "Up to {count} at once for each model": {},
+    "Credits left": {},
+    "{count} key.": {},
+    "{count} keys.": {},
+    "{name} expires in {count} day": {},
+    "{name} expires in {count} days": {},
+    "{count} of {all} requests failed": {},
+    "The only request worked": {},
+    "All {count} requests worked": {},
+    "Enough for about {count} day": {},
+    "Enough for about {count} days": {},
+    "{count} second long": {},
+    "{count} seconds long": {},
+    "This page is from {time}.": {}
+  },
+  "usage": {
+    "Enter a date.": {},
+    "Enter a date like {date}.": {},
+    "Enter {date} or earlier.": {},
+    "Enter {date} or later, or change From.": {},
+    "Show usage": {},
+    "Custom dates": {},
+    "From": {},
+    "To": {},
+    "Type {format}, or pick days below.": {},
+    "{from} to {to}": {},
+    "Credits, {from} to {to}": {},
+    "Today": {},
+    "Credits today": {},
+    "today": {},
+    "Last 7 days": {},
+    "Credits, last 7 days": {},
+    "last 7 days": {},
+    "Last 30 days": {},
+    "This month": {},
+    "Credits this month": {},
+    "this month": {},
+    "Last month": {},
+    "Credits last month": {},
+    "last month": {},
+    "Loading usage": {},
+    "No usage yet": {},
+    "Send a request with one of your keys.": {},
+    "It shows up here within an hour, and in Requests right away.": {},
+    "Credits update hourly, last at {time}.": {},
+    "These totals are from {time}.": {},
+    "Filters and downloads are off until you're connected again.": {},
+    "{environment} key.": {},
+    "Refunded tasks are left out.": {},
+    "Download CSV": {},
+    "Dates": {},
+    "All tags": {},
+    "{credits}, {dates}": {},
+    "No usage matches": {},
+    "{name} has no usage in these dates": {},
+    "This key hasn't been used yet.": {},
+    "Nothing was charged that fits these filters.": {},
+    "Choose other dates or another key.": {},
+    "Chart": {},
+    "Table": {},
+    "View chart": {},
+    "View as table": {},
+    "Compare with all models": {},
+    "Compare with all keys": {},
+    "A disabled key keeps its past usage.": {},
+    "Tasks that were already running still finish and count.": {},
+    "New": {},
+    "{environment}, disabled {time}": {},
+    "Credits, {dates}": {},
+    "Type": {},
+    "Cost": {},
+    "Share": {},
+    "Change": {},
+    "Column": {},
+    "Credits by day, {dates}": {},
+    "Day": {},
+    "Total": {},
+    "Show all {count} days": {},
+    "Showing all {count} days.": {},
+    "Showing {shown} of {count} days.": {},
+    "Today isn't finished.": {},
+    "Show {count} day": {},
+    "Show {count} days": {},
+    "up from {cost} the day before": {},
+    "up from {cost} the {count} days before": {},
+    "down from {cost} the day before": {},
+    "down from {cost} the {count} days before": {}
+  },
+  "requests": {
+    "We can't find this request": {},
+    "It may belong to another project, or the link may be incomplete.": {},
+    "You're in {project}.": {},
+    "Search requests": {},
+    "None": {},
+    "Sent": {},
+    "Today, {time}": {},
+    "Time": {},
+    "{time} so far": {},
+    "Didn't start": {},
+    "Request {id}": {},
+    "Copy ID": {},
+    "Other requests from this key were refused today": {},
+    "Repeated refusals can lead to a model being turned off for your account.": {},
+    "Check prompts from your users before you send them.": {},
+    "See refused requests": {},
+    "What you sent": {},
+    "Shown until you leave this page.": {},
+    "Hidden, because it can include personal details.": {},
+    "Hide": {},
+    "What you sent is shown": {},
+    "Copy the request body": {},
+    "Request body": {},
+    "Details": {},
+    "{credits} when it finishes": {},
+    "{credits}, {count} returned": {},
+    "The input and output are no longer kept": {},
+    "We keep them for 30 days.": {},
+    "The cost, status and timing stay in your history.": {},
+    "Edit in playground": {},
+    "Read the policy": {},
+    "The prompt appears to break the Usage Policy.": {},
+    "It used {credits}.": {},
+    "Sending the same prompt again won't help.": {},
+    "The video wasn't allowed": {},
+    "The video appears to break the Usage Policy.": {},
+    "We returned your {credits}.": {},
+    "A clearer prompt may help.": {},
+    "You were out of credits": {},
+    "This request didn't start and cost nothing.": {},
+    "You have credits again, so you can send it now.": {},
+    "Add credits, then send it again.": {},
+    "Run again": {},
+    "Read about this error": {},
+    "We couldn't make this image": {},
+    "We couldn't make this video": {},
+    "The model returned something we couldn't use, so we returned your {credits}.": {},
+    "A logo, a watermark or a request for text can cause this, so try changing the input first.": {},
+    "This request was cancelled": {},
+    "It was cancelled after {time}.": {},
+    "The model had already started, so it used {credits}.": {},
+    "This request is waiting its turn": {},
+    "This is not an error.": {},
+    "It will start by itself.": {},
+    "We're making this image": {},
+    "We're making this video": {},
+    "It will use {credits} if it finishes.": {},
+    "This request worked": {},
+    "It used {credits} and took {time}.": {},
+    "{count} second": {},
+    "{count} seconds": {},
+    "Loading requests": {},
+    "No requests yet": {},
+    "Requests show up here right away, with their status, cost and anything that went wrong.": {},
+    "This list is from {time}.": {},
+    "New requests appear when you're connected again.": {},
+    "Paused at {time}.": {},
+    "The last 30 days.": {},
+    "New requests appear as they arrive.": {},
+    "Resume updates": {},
+    "Pause updates": {},
+    "Updates paused": {},
+    "Search by request ID": {},
+    "Close search": {},
+    "Any status": {},
+    "No requests match": {},
+    "No request in the last 30 days fits these filters with an ID that starts with {id}.": {},
+    "No request in the last 30 days fits these filters.": {},
+    "It may belong to another project.": {},
+    "Show earlier requests": {},
+    "Running and queued requests show what they'll cost if they finish.": {},
+    "{count} request has arrived since.": {},
+    "{count} requests have arrived since.": {},
+    "{count} request matches": {},
+    "{count} requests match": {},
+    "Show {count} new request": {},
+    "Show {count} new requests": {},
+    "Succeeded": {},
+    "Failed": {},
+    "Refused": {},
+    "Cancelled": {},
+    "Tier {tier} can run {count} {model} task at once.": {},
+    "Tier {tier} can run {count} {model} tasks at once.": {}
   }
 }

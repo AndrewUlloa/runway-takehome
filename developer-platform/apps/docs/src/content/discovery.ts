@@ -123,6 +123,9 @@ ${entry(ROUTES.playground)}
 ${entry(ROUTES.signUp)}
 ${entry(ROUTES.credits)}
 ${entry(ROUTES.keys)}
+${entry(ROUTES.console)}
+${entry(ROUTES.usage)}
+${entry(ROUTES.requests)}
 
 ${docs()}## Files
 
