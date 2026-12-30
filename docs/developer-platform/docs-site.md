@@ -16,7 +16,7 @@ This file covers how the pages are put together and how they behave. These relat
 
 ## Where each screen is
 
-432 screens, at 1440, 768 and 390 in dark and light. Page 00 of the file links to the others.
+433 screens, at 1440, 768 and 390 in dark and light. Page 00 of the file links to the others.
 
 | Page in Paper | Flow | What it holds |
 | --- | --- | --- |
@@ -101,9 +101,11 @@ The header, side nav, footer and the 12 px around the surface stay fixed, and so
 
 ## Navigation
 
-- **Header:** Docs, Models, API reference and Releases, then Playground, search, language, Log in, Get an API key and Ask AI. Signed-in people see Console instead of Log in and Get an API key.
-- **Side nav:** six groups. Nothing goes deeper than group, page, subpage.
-- **Edges of a scrolling list:** the side nav and long menus fade over up to 32 px where more of the list lies past the edge. Page content never fades. Forced colors turn the fade off. An item that takes focus scrolls clear of the fade: `scroll-padding-block: 40px` on the list.
+- **Header:** Docs, Models, API reference and Releases, then search, Playground, Get an API key and Ask AI. Signed-in people see Console instead of Get an API key. Log in is in the console, Help Center and the language menu are in the footer, and the old Help menu is on page 99.
+- **Header at 768:** translated tabs sit 12 px apart below 800, and Ask AI shows its icon only. In English it keeps its label.
+- **Breadcrumb on phones:** one line with 14 px arrows. A long last name ends in "…".
+- **Side nav:** six groups. Get started, Generate and Build start open on the pages drawn here. Nothing goes deeper than group, page, subpage.
+- **Edges of a scrolling list:** the side nav and long menus fade over up to 32 px where more of the list lies past the edge. Code panels do the same at their right edge, at every width. Other page content never fades. Forced colors turn the fade off. An item that takes focus scrolls clear of the fade: `scroll-padding-block: 40px` on the list.
 - **Group titles**, such as Run in production, are buttons that open and close the group.
 - **Rows with an arrow inside a group**, such as Model Routers: the whole row is one link to that section's first page. The arrow is a decoration, and the subpages show once you are in that section. It is never a second button.
 - **Footer:** one row, 60 high, with links at the start and language and theme at the end. On phones the links take one or two rows, depending on the language.
@@ -133,7 +135,7 @@ Never use the browser's own `<select>`. Use the shared shadcn components on Base
 
 The shortcut reads "⌘K" on a Mac and "Ctrl K" on Windows and Linux. The drawings show the Mac. Touch screens show no shortcut.
 
-Search opens a dialog with recent pages before you type. Results are grouped by page type, and the matching words are marked. It is drawn in these states: empty, results, a code term, a misspelled word, no results, loading and failed. On phones it fills the screen.
+Search opens a dialog with recent pages before you type. Results are grouped by page type, and the matching words are blue. It is drawn in these states: empty, results, a code term, a misspelled word, no results, loading and failed. On phones it fills the screen.
 
 ## Code examples
 
@@ -141,7 +143,7 @@ Search opens a dialog with recent pages before you type. Results are grouped by 
 - **Eleven choices.** Runway CLI, Python, TypeScript, JavaScript, cURL and Go come first. Java, PHP, Ruby, JavaScript (fetch) and Python (httpx) sit under "More", on the Quickstart as on every page with code. If the demo's Quickstart still shows six, it is waiting for those five samples. Only Python and Node have official SDKs, so the label beside the picker says "Official SDK", "Runway CLI" or "HTTP example".
 - **Every sample is complete** and matches the picked language. Steps that set the key show macOS and Linux first, then Windows.
 - **The label stays put.** It sits 12 px after the picker, so only the copy button changes width.
-- **Long lines scroll sideways.** The scroll area can take focus and has a name.
+- **Long lines scroll sideways.** The right edge fades and a scroll line shows under the code, at every width. The scroll area can take focus and has a name.
 - **Name each control by its content**, such as "Copy Python code". The picker is "Code language".
 
 ### Copy
@@ -157,7 +159,7 @@ All copy buttons use the same motion. The old label leaves and the new one arriv
 | Reduced motion | Changes at once |
 | Screen reader | "Copied", or "Couldn't copy. Select the text instead." |
 
-**Copy for LLMs** copies the page as Markdown. The arrow beside it offers View as Markdown, Open in ChatGPT, Open in Claude and Connect to Cursor. It has a state for when an app isn't installed. Keep it on every page that has a body.
+**Copy for LLMs** copies the page as Markdown. The arrow beside it offers View as Markdown, Open in ChatGPT, Open in Claude and Connect to Cursor. It has a state for when an app isn't installed, with a "Copy address" button that has a copy icon. Keep it on every page that has a body.
 
 ### Sample result
 
@@ -165,7 +167,7 @@ The video on the Quickstart and in guides never plays by itself. It has eight st
 
 ## Ask AI
 
-The button is last in the header, 8 px after Get an API key. On phones it shows its icon only, before the menu button.
+The button is last in the header, 8 px after Get an API key. On phones, and in translated headers at 768, it shows its icon only, before the menu button.
 
 | Window | How it opens | Size |
 | --- | --- | --- |
@@ -244,7 +246,8 @@ English, Japanese (`/ja`), Korean (`/ko`), French (`/fr`) and Brazilian Portugue
 | State | What the reader sees |
 | --- | --- |
 | Model retiring | Warning with the replacement |
-| Model or page retired | Notice that it no longer works. The address stays |
+| Model or page retired | Notice that it no longer works. The address stays. The page keeps What to do, Details, a sample and On this page, on phones too |
+| Retired with two replacements | The notice has both links in its text and no button, as for Gen-3 Alpha Turbo |
 | Restricted by an admin | Notice on top. The full page stays readable. Release R3 |
 | Newer update exists | Link to the latest post |
 | Not translated, or translation out of date | Notice with the language kept |
@@ -275,7 +278,7 @@ The build fails on a broken or missing required link, and warns when fewer than 
 
 ## Page analytics
 
-This is an internal tool for the team that runs the docs. Customers never see it. The screens cover an overview, one page, links between pages, searches and the empty, loading and failed states.
+This is an internal tool for the team that runs the docs. Customers never see it. The screens cover an overview with an "All pages" table, one page, links between pages, searches and the empty, loading and failed states.
 
 A page "needs work" when its traffic is in the top quarter for its type and its code copies are in the bottom quarter. The events and the consent rules are in `docs-content.md`. Never record code, prompts or anything that looks like a key.
 
@@ -300,4 +303,4 @@ The docs are an Astro app in `developer-platform/apps/docs`. The playground, con
 - `/releases`, the monthly email, page feedback, Task lifecycle as a page of its own, and Ask AI.
 - The policy steps shown in Content moderation: a notice, a warning, one model turned off, then a suspension.
 
-The model list says 89 models. That count comes from Runway's public model pages on 29 December 2026, so recount it before launch.
+The model list says 91 models. That is how many model pages the docs site had on 30 December 2026, so recount them before launch.
