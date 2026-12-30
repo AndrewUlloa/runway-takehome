@@ -3,7 +3,7 @@ import { type Lang, localPath } from "../content/locales";
 import { translator } from "../content/translate";
 
 const LINKS = [
-  { label: "Docs", href: ROUTES.quickstart },
+  { label: "Docs", href: ROUTES.home, english: true },
   { label: "API reference", href: "/api", english: true },
   { label: "Playground", href: ROUTES.playground },
   { label: "Console", href: ROUTES.keys },

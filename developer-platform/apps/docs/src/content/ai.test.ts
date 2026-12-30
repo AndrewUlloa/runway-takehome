@@ -327,6 +327,37 @@ describe("translated pages", () => {
       "packages/shared/src/components/ui/popover.tsx": ["shared"],
       "apps/platform/src/components/console/Billing.tsx": ["shared", "billing"],
       "apps/platform/src/components/console/Keys.tsx": ["shared", "keys"],
+      "apps/platform/src/components/console/account/LogIn.tsx": [
+        "shared",
+        "log-in",
+      ],
+      "apps/platform/src/components/console/account/ResetPassword.tsx": [
+        "shared",
+        "log-in",
+      ],
+      "apps/platform/src/components/console/account/sample.tsx": [
+        "shared",
+        "log-in",
+      ],
+      "apps/platform/src/components/console/help/Help.tsx": [
+        "shared",
+        "console",
+        "help",
+      ],
+      "apps/platform/src/components/console/help/Support.tsx": [
+        "shared",
+        "help",
+      ],
+      "apps/platform/src/components/console/help/SupportForm.tsx": [
+        "shared",
+        "help",
+      ],
+      "apps/platform/src/components/console/keys/KeyDetail.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
       "apps/platform/src/components/console/SignUp.tsx": ["shared", "sign-up"],
       "apps/platform/src/components/playground/PlaygroundNav.tsx": ["nav"],
       "apps/platform/src/components/playground/CodePane.tsx": [

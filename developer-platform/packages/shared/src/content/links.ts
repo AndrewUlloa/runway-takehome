@@ -7,6 +7,9 @@ export const ROUTES = {
   setup: "/guides/setup",
   models: "/guides/models",
   signUp: "/sign-up",
+  logIn: "/log-in",
+  resetPassword: "/reset-password",
+  support: "/support",
   credits: "/console/billing",
   keys: "/console/keys",
   playground: "/playground",
@@ -15,6 +18,7 @@ export const ROUTES = {
   console: "/console",
   usage: "/console/usage",
   requests: "/console/requests",
+  help: "/console/help",
 } as const;
 
 export interface NavItem {

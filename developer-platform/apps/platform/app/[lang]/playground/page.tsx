@@ -22,10 +22,10 @@ export default async function PlaygroundPage({
       header={
         <>
           <nav aria-label={t("Site")} className="site-nav">
-            <a href={localPath(ROUTES.quickstart, lang)}>{t("Docs")}</a>
-            {["Models", "API reference", "Releases"].map((label) => (
-              <span key={label}>{t(label)}</span>
-            ))}
+            <a href={ROUTES.home}>{t("Docs")}</a>
+            <span>{t("Models")}</span>
+            <a href="/api">{t("API reference")}</a>
+            <a href={ROUTES.releases}>{t("Releases")}</a>
           </nav>
           <div className="site-nav ms-auto">
             <a aria-current="page" href={localPath(ROUTES.playground, lang)}>

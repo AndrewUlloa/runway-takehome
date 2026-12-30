@@ -34,7 +34,7 @@ export function ConsoleShell({
           <ProjectSwitcher words={words} />
           <HeaderEnvironment words={words} />
           <div className="console-actions">
-            <a {...button} href={localPath(ROUTES.quickstart, lang)}>
+            <a {...button} href={ROUTES.home}>
               {t("Docs")}
             </a>
             <Link {...button} href={localPath(ROUTES.playground, lang)}>

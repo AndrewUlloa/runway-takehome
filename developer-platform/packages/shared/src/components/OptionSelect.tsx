@@ -10,9 +10,11 @@ import {
 interface Props<Value extends string>
   extends Omit<ComponentProps<typeof SelectTrigger>, "onChange" | "value"> {
   options: readonly { value: Value; label: string }[];
-  value: Value;
+  value: Value | "";
   onChange: (value: Value) => void;
   align?: "start" | "end";
+  /** Shows while nothing is chosen. */
+  placeholder?: string;
 }
 
 /** A Select for a short list of plain labels. */
@@ -21,6 +23,7 @@ export function OptionSelect<Value extends string>({
   value,
   onChange,
   align,
+  placeholder,
   disabled,
   ...trigger
 }: Props<Value>) {
@@ -31,10 +34,18 @@ export function OptionSelect<Value extends string>({
       onValueChange={(next) => {
         if (next !== null) onChange(next);
       }}
-      value={value}
+      value={value || null}
     >
       <SelectTrigger {...trigger}>
-        <SelectValue />
+        <SelectValue>
+          {(chosen: Value | null) =>
+            options.find((option) => option.value === chosen)?.label ?? (
+              <span className="font-normal text-text-placeholder">
+                {placeholder}
+              </span>
+            )
+          }
+        </SelectValue>
       </SelectTrigger>
       <SelectContent align={align}>
         {options.map((option) => (
