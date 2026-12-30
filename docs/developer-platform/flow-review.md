@@ -521,7 +521,7 @@ The member and admin-request states are in R3, so they don't count against R1. S
 
 | ID | Severity | Where | Problem | Evidence | Fix |
 | --- | --- | --- | --- | --- | --- |
-| D17 | Minor | Page feedback | It thanks people for a note they didn't write | The reason and the note are both optional. Sending neither says "Thanks. Your note was sent." | Say "Thanks for your feedback." when the note is empty. The drawing has the same text **Fixed December 30: read in the code at `427a887`, not run** |
+| D17 | Minor | Page feedback | It thanks people for a note they didn't write | The reason and the note are both optional. Sending neither says "Thanks. Your note was sent." | Say "Thanks for your feedback." when the note is empty. The drawing has the same text **Fixed December 30, `accc97a`** |
 
 **The published version, December 30, 2026, at `75496fd`: the console works for owners and admins, but roles don't hold on every page (D18).** The live site can't be reached from here, so I built the same commit and used it at 390 in dark. I read 23 console pages as Maya, and 18 of them as each of the other five people.
 
@@ -542,6 +542,8 @@ The member and admin-request states are in R3, so they don't count against R1. S
 | D25 | Minor | Contract, ended | It still shows what is owed | As Sam, the example of an ended contract shows "$2,612.80 in total" | Leave out the amount, as in the other notices **Fixed December 30, `1aa6d7f` (PR 96)** |
 
 **Roles rechecked December 30, 2026:** I built both pull requests, one at a time, and used them at 390 in dark. In the playground I opened nine pages as five people, and the Share menu as Sam, Mei and Jonas. In the console I opened 20 addresses as Sam, Mei, Jonas and Maya, including the ones that open New webhook, New router and the audit log directly. Each role gets what the table says, except D21 to D23, and the text names who can help. The audit log names Mei for a cap Mei saved. I then built PR 92 and PR 93 together, which include both. As Sam, nine console and playground pages gave the right controls, and all 15 contract examples hid the invoices. Those two pull requests conflict in `translations.json`, so I used PR 93's copy for the test.
+
+**Published version again, December 30, 2026, at `8096914`: nothing is open.** I built the published commit and used it at 390 in dark. It has the fixes for D10 and D17 to D25. Security, Project settings, Webhooks, Model Routers, Contract, Billing, Retiring, Run, Compare and Gifts gave Sam, Jonas and Mei the controls their roles allow. The live site itself can't be reached from here.
 
 **New playground drawings, December 30, 2026, at `07c7321`:** the Gifts page and sharing a comparison are complete, so PLY-7 and PLY-8 still pass. I read them at 390 in dark, and the hidden prompt and the loading error at 1440.
 
