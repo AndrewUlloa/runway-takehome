@@ -348,6 +348,9 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | POL-1 | `POL-1-*`, console round 8, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | USE-1 | `USE-1-*`, console round 8, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | USE-3 | `USE-3-*` and `R3-USE-3-*`, console round 8, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| USE-1, export menu | `R3-USE-1-01-*`, files dated 30 December 2026 01:50 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| USE-4 | `R3-USE-4-*`, files dated 30 December 2026 01:50 UTC | In review | In review | In review | USE-4-A at every size. Everything else is fine |
+| USE-5 | `R3-USE-5-*`, files dated 30 December 2026 01:50 UTC | In review | In review | In review | USE-5-A, USE-5-B and USE-5-C at every size. Everything else is fine |
 | USE-2 | `USE-2-*`, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | LIM-1 | `LIM-1-*`, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | LIM-2 | `LIM-2-*`, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
@@ -453,10 +456,16 @@ Later releases, 30 December. For the console flows exported at 01:00 UTC, I view
 | LIM-3-A | LIM-3 | Fixed. Withdraw request asks first in LIM-3-10, and LIM-3-11 shows the result |
 | ACC-7-A | Account menu, desktop | Fixed. The chosen theme has an outline of about 3:1 or more against its group, in both themes |
 | ACC-7-B | Notifications, all sizes | Fixed. The notes now cover the names, focus, announcements, failed saves, the 30-second rule and the 44 px tap areas |
+| USE-4-A | Overview, offline, all sizes | **Open.** See usage, Rotate key and Change cap are off, but the message only says the dates can't be changed. Say that these are off too, and tie each one to the message in the notes |
+| USE-5-A | Exports, both dialogs, all sizes | **Open.** The notes must cover a failed start, 30 seconds with no answer, and what is off while it starts. They must cover the same for Turn on, Save and Turn off in the monthly dialog, and where focus goes after Turn on and Save |
+| USE-5-B | New export, starting, all sizes | **Open.** Dates, Projects and the buttons look off, but Day, Hour, Request, CSV and JSON Lines still look on. Show them off too, and keep the chosen one clear |
+| USE-5-C | Exports, all sizes | **Open.** Only Download has a full name in the notes. Name the others with their file too, such as "Cancel December 1 to 29, 2026", "Try again, December 1 to 29, 2026" and "Make October 2026 again". Tie the buttons that are off to the offline message |
 
 Notes on BIL-2 that do not block: when the screen is short, the fixed footer with the autobilling terms should scroll with the form, because it takes about 40% of the sheet at 320 by 568. Show the same terms in the tablet dialog, where they are missing.
 
 Both notes on ACC-4 are in: buttons that are off point to the offline message or the red notice. One small thing is left. Some images still say "Tick the box to continue" and others "Check the box to continue". Use one. For ACC-4 and ACC-7 I viewed light phone, dark tablet and light desktop images, plus both 320 px images, not every image in both themes.
+
+For the overview, exports and export menu I viewed light phone, dark tablet and light desktop images, plus the three dark 320 px images, not every image in both themes. The two largest chart colors measure 4.15:1 or higher in light and 4.85:1 or higher in dark, and the gap between projects is there in both.
 
 #### Playground findings (PLY-1 to PLY-4)
 
