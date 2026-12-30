@@ -3,3 +3,4 @@
 @import "./articles.css" layer(components);
 @import "./ask.css" layer(components);
 @import "./releases.css" layer(components);
+@import "./search.css" layer(components);

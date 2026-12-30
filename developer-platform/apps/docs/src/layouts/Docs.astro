@@ -11,6 +11,7 @@ import { ArrowUpRight } from "lucide-react";
 import { AskButton } from "../components/ask/AskButton";
 import { AskPanel } from "../components/ask/AskPanel";
 import Sidebar from "../components/docs/Sidebar.astro";
+import { Search } from "../components/search/Search";
 import { SUGGESTIONS } from "../content/ask";
 import { findPage, resolve } from "../content/pages";
 import Base from "./Base.astro";
@@ -33,6 +34,8 @@ const versions = findPage(Astro.url.pathname)?.versions ?? [];
 // The answers are in English only so far.
 const hasSidebar = section !== "releases";
 const hasAsk = lang === "en" && hasSidebar;
+// Its words aren't translated yet. The index already is.
+const hasSearch = lang === "en";
 /** Until the docs home exists, the Quickstart stands in for it. */
 const home = resolve(ROUTES.home, lang) ?? localPath(ROUTES.quickstart, lang);
 const SITE_NAV = [
@@ -54,6 +57,7 @@ const SITE_NAV = [
           : <span>{t(label)}</span>;
       })}
     </nav>
+    {hasSearch && <div class="search-trigger"><Search client:load /></div>}
     <div class="site-actions">
       <a class={buttonVariants()} data-slot="button" href={localPath(ROUTES.playground, lang)}>
         {t("Playground")}
