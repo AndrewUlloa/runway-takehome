@@ -25,7 +25,8 @@ interface Props {
   /** Fills the window with panes, and has no page padding. */
   workspace?: boolean;
   header?: ReactNode;
-  /** The last thing in the header. */
+  /** The last thing in the header, after the globe. Only the menu button of
+   * smaller screens follows it. */
   headerEnd?: ReactNode;
   sidebar?: ReactNode;
   /** Leaves the sidebar out. Astro fills a slot even when nothing is in it. */
@@ -96,8 +97,8 @@ export function Shell({
           <Lockup />
         </a>
         {header}
-        {headerEnd}
         {languageMenu}
+        {headerEnd}
         {hasMenu && (
           <button
             aria-controls="menu"

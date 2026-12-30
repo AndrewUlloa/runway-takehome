@@ -19,6 +19,7 @@ const TYPES = {
   ".json": "application/json",
   ".md": "text/markdown; charset=utf-8",
   ".mp4": "video/mp4",
+  ".png": "image/png",
   ".txt": "text/plain; charset=utf-8",
   ".webp": "image/webp",
   ".woff2": "font/woff2",

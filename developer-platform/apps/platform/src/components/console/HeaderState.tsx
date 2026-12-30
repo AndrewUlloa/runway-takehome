@@ -12,11 +12,19 @@ import { useSelectedLayoutSegment } from "next/navigation";
 import { useNow } from "../playground/hooks";
 import { useQuery } from "./use-query";
 
+/** The smallest phones have no room for the credits. */
+export const PlaygroundCredits = localized(function PlaygroundCredits() {
+  return useDemo()?.account ? (
+    <div className="flex min-w-0 max-[359px]:hidden">
+      <CreditsLink trial />
+    </div>
+  ) : null;
+});
+
 /** The playground works without an account until the first run. */
-export const PlaygroundAccount = localized(function PlaygroundAccount() {
+export const PlaygroundKey = localized(function PlaygroundKey() {
   const { t, to } = useText();
-  if (useDemo()?.account) return <CreditsLink trial />;
-  return (
+  return useDemo()?.account ? null : (
     <ButtonLink
       className="max-md:hidden"
       href={to(ROUTES.keys)}

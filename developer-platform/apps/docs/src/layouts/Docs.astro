@@ -62,18 +62,20 @@ const home = resolve(ROUTES.home, lang) ?? localPath(ROUTES.quickstart, lang);
       })}
     </nav>
     <div class="search-trigger"><Search client:load words={wordsFor(lang, "shared", "search")} /></div>
+    <div class="ask-trigger"><AskButton client:load words={askWords} /></div>
     <div class="site-actions">
       {/* Translated tabs need the room on small laptops, and the footer has this link too. */}
       <a class={cn(buttonVariants({ size: "header" }), lang !== "en" && "max-[1099px]:hidden")} data-slot="button" href={localPath(ROUTES.playground, lang)}>
         {t("Playground")}
         <ArrowUpRight aria-hidden size={16} strokeWidth={1.5} />
       </a>
-      <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={localPath(ROUTES.keys, lang)}>
-        {t("Get an API key")}
-      </a>
     </div>
   </Fragment>
-  <div class="ask-trigger" slot="header-end"><AskButton client:load words={askWords} /></div>
+  <div class="site-actions" slot="header-end">
+    <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={localPath(ROUTES.keys, lang)}>
+      {t("Get an API key")}
+    </a>
+  </div>
   {hasSidebar && <Sidebar lang={lang} groups={groups} current={current} slot="sidebar" />}
   <slot />
   {hasSidebar && <Sidebar lang={lang} groups={groups} current={current} panel slot="menu" />}
