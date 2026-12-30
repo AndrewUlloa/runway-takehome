@@ -108,6 +108,9 @@ function wanted(text: string) {
   return words;
 }
 
+export const isConsole = ({ path }: Pick<Section, "path">) =>
+  /^\/(?:[a-z-]+\/)?console(?:\/|$)/.test(path);
+
 const withoutCode = (text: string) => text.replace(/^```[\s\S]*?^```/gm, "");
 
 export interface Index {
@@ -206,9 +209,10 @@ export function retrieve(
     picked.push(section);
   };
 
-  // "What is this page about?" has no words to look for, so the page's own
-  // sections stand in, from the top.
+  // The page's first lines say what it is about, in few words that a search can
+  // miss. When a question has no words to look for, the rest stands in too.
   const own = [
+    ...index.sections.filter((section) => section.path === path).slice(0, 1),
     ...ranked.map(({ section }) => section),
     ...index.sections,
   ].filter((section) => section.path === path);

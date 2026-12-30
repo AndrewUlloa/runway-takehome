@@ -4,7 +4,7 @@ import { useLanguage } from "@repo/shared/content/language";
 import { HELP_CENTER } from "@repo/shared/content/links";
 import { richParts } from "@repo/shared/content/rich";
 import { useText } from "@repo/shared/content/text";
-import { CITATION } from "@repo/shared/lib/ask";
+import { CITATION, type Source } from "@repo/shared/lib/ask";
 import { watchFade } from "@repo/shared/lib/scroll-fade";
 import { LANGUAGES, type Language } from "@repo/shared/sim/code";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
@@ -17,26 +17,13 @@ import {
   Search,
   Sparkles,
 } from "lucide-react";
-import {
-  lazy,
-  type MouseEvent,
-  memo,
-  Suspense,
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-} from "react";
+import { type MouseEvent, memo, Suspense, useEffect, useState } from "react";
 import { type Block, inLanguage } from "../../content/ask-match";
 import { citedIn, nameOfSource } from "./cited";
+import { markdownView } from "./markdown-view";
+import { mend } from "./mend";
 import { ask, editLast, isBusy, retry, type Turn, useAsk } from "./store";
-
-/** Loads when the panel opens, so a page without questions stays light. */
-const Markdown = lazy(() => import("./Markdown"));
-
-/** Closer to the end than this counts as reading along. */
-const NEAR_END = 48;
+import { useFollow } from "./use-follow";
 
 function BlockView({ block, language }: { block: Block; language: Language }) {
   const { t } = useText();
@@ -249,6 +236,30 @@ function Looking({ search }: { search?: string }) {
     : t("Reading the docs");
 }
 
+/** The words alone, for the moment before the rest has loaded. */
+const withoutMarks = (text: string) =>
+  mend(text)
+    .replace(CITATION, "")
+    .replace(/\*\*|`+/g, "");
+
+function Written({
+  text,
+  sources,
+  arriving,
+}: {
+  text: string;
+  sources: readonly Source[];
+  arriving: boolean;
+}) {
+  // Stays the same one, because another would draw every word again.
+  const [Markdown] = useState(() => markdownView());
+  return (
+    <Suspense fallback={<p className="ask-plain">{withoutMarks(text)}</p>}>
+      <Markdown arriving={arriving} sources={sources} text={text} />
+    </Suspense>
+  );
+}
+
 /** A finished answer never changes, so a new one doesn't draw it again. */
 const Reply = memo(function Reply({
   turn,
@@ -293,13 +304,7 @@ const Reply = memo(function Reply({
   return (
     <>
       {text && (
-        <Suspense fallback={<p className="ask-plain">{text}</p>}>
-          <Markdown
-            arriving={state === "showing"}
-            sources={sources}
-            text={text}
-          />
-        </Suspense>
+        <Written arriving={state === "showing"} sources={sources} text={text} />
       )}
       {state === "showing" && search && (
         <p className="ask-looking">
@@ -358,6 +363,18 @@ const Reply = memo(function Reply({
   );
 });
 
+function Question({ text }: { text: string }) {
+  const { t } = useText();
+  // Only one that was just asked moves in. The rest are there from the start.
+  const [isNew] = useState(isBusy(useAsk()));
+  return (
+    <div className="ask-question" data-new={isNew || undefined}>
+      <span className="visually-hidden">{t("You asked:")} </span>
+      {text}
+    </div>
+  );
+}
+
 /** The scrolling list. It follows new answers until the person scrolls up. */
 export function Conversation({
   page,
@@ -378,70 +395,25 @@ export function Conversation({
 }) {
   const { t } = useText();
   const { turns } = useAsk();
-  const list = useRef<HTMLDivElement>(null);
-  const content = useRef<HTMLDivElement>(null);
-  const following = useRef(true);
-  const [atEnd, setAtEnd] = useState(true);
   const count = turns.length;
+  const { list, content, atEnd, glideToEnd } = useFollow(
+    count,
+    isBusy({ turns }),
+  );
   const latest = turns.at(-1);
   const isElsewhere =
     latest !== undefined &&
     !isBusy({ turns }) &&
     latest.path !== location.pathname;
 
-  const toEnd = useCallback(() => {
-    following.current = true;
-    setAtEnd(true);
-    if (list.current) list.current.scrollTop = list.current.scrollHeight;
-  }, []);
-
-  /** Glides back down. An answer that is still arriving takes over from there. */
+  /** An answer that is still arriving takes over from there. */
   const jump = () => {
-    following.current = true;
-    setAtEnd(true);
-    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    list.current?.scrollTo({
-      top: list.current.scrollHeight,
-      behavior: still ? "instant" : "smooth",
-    });
+    glideToEnd();
     // The button goes away, so the keyboard needs a new place.
     list.current?.focus({ preventScroll: true });
   };
 
-  useEffect(() => watchFade(list.current), []);
-
-  // A new question always shows, wherever the person had scrolled to.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: runs for each new question
-  useLayoutEffect(toEnd, [count, toEnd]);
-
-  useEffect(() => {
-    const box = list.current;
-    if (!(box && content.current)) return;
-    let top = box.scrollTop;
-    const observer = new ResizeObserver(() => {
-      if (!following.current) return;
-      box.scrollTop = box.scrollHeight;
-      // A person's own scrolling is measured from here.
-      top = box.scrollTop;
-    });
-    observer.observe(content.current);
-    observer.observe(box);
-    const onScroll = () => {
-      const left = box.scrollHeight - box.clientHeight - box.scrollTop;
-      // Any step up lets go at once, also while an answer is arriving. A list
-      // that gets shorter moves up too, but then it is at its end.
-      if (left <= 1) following.current = true;
-      else if (box.scrollTop < top) following.current = false;
-      else if (box.scrollTop > top && left < NEAR_END) following.current = true;
-      top = box.scrollTop;
-      setAtEnd(following.current || left < NEAR_END);
-    };
-    box.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      observer.disconnect();
-      box.removeEventListener("scroll", onScroll);
-    };
-  }, []);
+  useEffect(() => watchFade(list.current), [list]);
 
   return (
     <div className="ask-body">
@@ -485,10 +457,7 @@ export function Conversation({
           )}
           {turns.map((turn, index) => (
             <div className="ask-turn" key={turn.id}>
-              <div className="ask-question">
-                <span className="visually-hidden">{t("You asked:")} </span>
-                {turn.question}
-              </div>
+              <Question text={turn.question} />
               <div className="ask-reply">
                 <Reply
                   last={index === count - 1}

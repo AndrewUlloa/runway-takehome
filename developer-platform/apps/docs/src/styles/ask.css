@@ -487,11 +487,19 @@
 
   /* Words settle in as they arrive. The answer itself never moves. */
   .ask-word {
-    animation: ask-word 240ms var(--ease-standard) backwards;
+    animation: ask-word 260ms var(--ease-standard) backwards;
   }
 
   .ask-swap {
     animation: ask-swap 180ms var(--ease-standard);
+  }
+
+  .ask-question[data-new],
+  .ask-looking,
+  .ask-error,
+  .ask-stopped,
+  .ask-empty > :not(.ask-suggestions) {
+    animation: ask-settle 180ms cubic-bezier(0.215, 0.61, 0.355, 1) backwards;
   }
 
   .ask-block,
@@ -522,7 +530,7 @@
 @keyframes ask-word {
   from {
     opacity: 0;
-    filter: blur(2px);
+    filter: blur(3px);
   }
 }
 
@@ -531,6 +539,14 @@
     opacity: 0;
     scale: 0.8;
     filter: blur(2px);
+  }
+}
+
+@keyframes ask-settle {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+    filter: blur(6px);
   }
 }
 

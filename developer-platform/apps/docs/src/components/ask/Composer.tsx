@@ -31,6 +31,9 @@ export function Composer({
     if (!busy) ask(state.draft);
   };
 
+  // The French line about the page is too long for the field.
+  const first = lang === "fr" ? t("Your question") : t("Ask about this page");
+  const placeholder = state.turns.length ? t("Ask a follow-up") : first;
   const label = busy ? t("Stop") : t("Send");
   const Icon = busy ? Square : ArrowUp;
   return (
@@ -49,10 +52,7 @@ export function Composer({
           aria-label={t("Your question")}
           maxLength={MAX_QUESTION}
           onKeyDown={onKeyDown}
-          // The French line is too long for the field.
-          placeholder={
-            lang === "fr" ? t("Your question") : t("Ask about this page")
-          }
+          placeholder={placeholder}
           ref={input}
           rows={1}
           value={state.draft}
