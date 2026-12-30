@@ -40,12 +40,16 @@ export const AI_CRAWLERS = [
 ];
 
 /** One group for everyone, because a crawler with its own group ignores "*". */
+/** These read a page only when someone shares its link, to draw the preview.
+ * noindex still keeps the page out of search. */
+export const PREVIEW_CRAWLERS = ["LinkedInBot", "Twitterbot"];
+
 export function robots(hidden = HIDDEN) {
   const choice = hidden ? "no" : "yes";
   return `${["*", ...AI_CRAWLERS].map((name) => `User-agent: ${name}`).join("\n")}
 Content-Signal: search=${choice}, ai-input=${choice}, ai-train=${choice}
 ${hidden ? "Disallow" : "Allow"}: /
-
+${hidden ? `\n${PREVIEW_CRAWLERS.map((name) => `User-agent: ${name}`).join("\n")}\nAllow: /\n` : ""}
 Sitemap: ${absolute("/sitemap.xml")}
 `;
 }

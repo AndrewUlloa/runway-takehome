@@ -64,7 +64,16 @@ describe("link previews", () => {
 });
 
 describe("staying hidden", () => {
-  it("blocks every crawler in robots.txt and in the headers", () => {
+  it("lets only link previews past robots.txt", () => {
+    const allowed = robots(true)
+      .split("\n\n")
+      .filter((group) => group.includes("\nAllow: /"));
+    expect(allowed).toEqual([
+      "User-agent: LinkedInBot\nUser-agent: Twitterbot\nAllow: /",
+    ]);
+  });
+
+  it("blocks every other crawler in robots.txt and in the headers", () => {
     const { headers } = JSON.parse(readFileSync(repo("vercel.json"), "utf8"));
     const header = headers[0].headers.find(
       ({ key }: { key: string }) => key === "X-Robots-Tag",
