@@ -85,7 +85,16 @@ These 22 pages from PR 31 are live too, and pass flow:
 
 The models group is live: `/guides/models` and 91 pages at `/models/{id}`, one for each model with a published price (36 video, 30 image, 15 audio, 4 3D, 5 upscale and HDR, 1 real-time). 
 
-The last 38 docs pages are in the next publish, from PR 42 (`b0107d4`): Recipes with the reference media guidelines, Model Routers and Workflows (15 pages), Characters (18), Sample apps, Authentication, `/guides/model-availability`, and pages for the retired Gen-4 Aleph and Gen-3 Alpha Turbo. With them, every docs page in the plan is built in English. One drawn state isn't: the model list with a locked model (DOC-3)
+The last 38 docs pages are in the next publish, from PR 42 (`5ef534f`): Recipes with the reference media guidelines, Model Routers and Workflows (15 pages), Characters (18), Sample apps, Authentication, `/guides/model-availability`, and pages for the retired Gen-4 Aleph and Gen-3 Alpha Turbo. With them, every docs page in the plan is built in English. The turned-off model list (DOC-3) is on `/guides/model-availability`, with invented models.
+
+At `5ef534f` the docs home, Set up, Using the API, Models and Pricing were compared with the drawings and corrected. These differences stay on purpose, so the drawings have to follow them when the docs file in Paper can be edited again:
+
+- The model count is 91 instead of 89, with a Real-time filter. Prices say "a second", the count shows on desktop too, and the list ends with a note on what is counted.
+- Docs home has a "See every change" link.
+- Using the API walks through requests. The drawn "How a task runs" content is on Task lifecycle.
+- The sidebar also has Authentication, Model availability, Professional outputs, and separate Inputs and Uploads pages.
+- Set up and Pricing have no drawing of their own and follow the guide template.
+- There is no concept label.
 
 All the pages, from product's page map:
 
