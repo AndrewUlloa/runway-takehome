@@ -15,7 +15,7 @@ Labels: **Live** means Runway's public docs describe it as of 29 December 2026. 
 
 All four share one header: Docs, Models, API reference, Releases, then Playground, Console or Log in, search and language.
 
-Ask AI (DOC-9, R3) sits beside search in the docs. It answers only from published docs pages, links to the pages it used, and says so when it has no answer. It never sees account data. In the demo its answers are prepared in advance, and it says that.
+Ask AI (DOC-9, R3) opens from the docs header. It answers only from published docs pages, links to the pages it used, and says so when it has no answer. It never sees account data. In the demo its answers are prepared in advance, and it says that.
 
 ## Object model
 
