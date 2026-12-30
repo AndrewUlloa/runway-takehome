@@ -212,6 +212,34 @@ ${linked("See [usage] for totals.", ROUTES.usage)}
 `,
   }),
   ...page({
+    path: ROUTES.settings,
+    title: "Project settings",
+    summary: "Set a monthly cap, manage environments, rename or archive.",
+    description: "A sample project's cap, environments and name.",
+    art: CONSOLE_ART,
+    related: [ROUTES.keys, ROUTES.usage, ROUTES.credits],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("Each project has its own settings. Credits are shared.")}
+
+## ${t("Monthly cap")}
+
+${t("Stops this project from using more than its share of credits.")} ${t("We'll email you at 80% and when the cap is reached.")} ${t("New requests then fail with a 402 error.")} ${t("Leave this empty for no cap.")}
+
+## ${t("Environments")}
+
+${t("Use environments to keep keys, usage and tests apart.")} ${t("Each key stays in the environment it was created in.")} ${t("Every project starts with Production, Staging and Development. Production can't be renamed or removed.")}
+
+## ${t("Archive project")}
+
+${t("Turns off every key for good.")} ${t("You can restore the project at any time, but you'll need to create new keys.")} ${t("Usage and saved creations are kept.")}
+
+${t("Everything here is simulated, so no email is sent.")}
+
+${linked("Create a key in [API keys].", ROUTES.keys)}
+`,
+  }),
+  ...page({
     path: ROUTES.logIn,
     title: "Log in",
     summary: "Log in with Google, Apple or your email address and password.",

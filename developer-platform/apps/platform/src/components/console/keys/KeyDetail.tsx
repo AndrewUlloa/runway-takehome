@@ -1,6 +1,6 @@
 import { capitalize } from "@repo/shared/content/format";
 import { ROUTES } from "@repo/shared/content/links";
-import { type Text, useText } from "@repo/shared/content/text";
+import { localized, type Text, useText } from "@repo/shared/content/text";
 import { lastUpdate, requestsOf } from "@repo/shared/sim/console/ledger";
 import {
   type ApiKey,
@@ -60,7 +60,13 @@ function statusOf(key: ApiKey, used: boolean, now: number, { t }: Text) {
     : ({ tone: "neutral", label: t("Unused") } as const);
 }
 
-export function KeyDetail({ id, state }: { id: string; state: DemoState }) {
+export const KeyDetail = localized(function KeyDetail({
+  id,
+  state,
+}: {
+  id: string;
+  state: DemoState;
+}) {
   const text = useText();
   const { t, to } = text;
   const title = useRef<HTMLHeadingElement>(null);
@@ -98,7 +104,7 @@ export function KeyDetail({ id, state }: { id: string; state: DemoState }) {
       </section>
     </div>
   );
-}
+});
 
 type Open = "rename" | "disable";
 

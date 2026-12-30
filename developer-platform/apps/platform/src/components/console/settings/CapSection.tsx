@@ -119,7 +119,9 @@ export function CapSection({ project, use, reachedAt, online, now }: Props) {
     <section aria-labelledby="cap-title" className="setting">
       <div>
         <h2 id="cap-title">{t("Monthly cap")}</h2>
-        <p>{t("Stops this project from using more than its share of credits.")}</p>
+        <p>
+          {t("Stops this project from using more than its share of credits.")}
+        </p>
       </div>
       {success === "saved" && cap !== null && (
         <Alert title={t("Cap saved")} tone="success">
@@ -160,6 +162,7 @@ export function CapSection({ project, use, reachedAt, online, now }: Props) {
             <span>{usedIn}</span>
             <span>{amount}</span>
           </p>
+          {/* biome-ignore lint/a11y/useSemanticElements: browsers draw their own meter, each in its own way */}
           <div
             aria-label={usedIn}
             aria-valuemax={cap}

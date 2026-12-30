@@ -3,6 +3,7 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { cn } from "@repo/shared/lib/utils";
+import { capUse } from "@repo/shared/sim/console/ledger";
 import { PRESETS } from "@repo/shared/sim/presets";
 import {
   creditCost,
@@ -112,8 +113,18 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
   const errors = validateDraft(draft, t);
   const funds = balance(state, now);
   const ready = state.account !== null && !needsTerms(state);
+  // Trial runs don't count toward a project's cap.
+  const { cap, used, stoppedAt } = capUse(state, state.projectId, now);
+  const capped =
+    funds.trial < cost &&
+    funds.paid >= cost &&
+    (stoppedAt !== null || (cap !== null && used + cost > cap));
   const source =
-    funds.trial >= cost ? "trial" : funds.paid >= cost ? "paid" : null;
+    funds.trial >= cost
+      ? "trial"
+      : funds.paid >= cost && !capped
+        ? "paid"
+        : null;
 
   const change = (next: GenerationRequest) => {
     setRequest(next);
@@ -164,7 +175,10 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
     if (!state.account) ask("sign-up");
     else if (needsTerms(state)) ask("terms");
     else if (source) start();
-    else location.assign(`${to(ROUTES.credits)}?add`);
+    else
+      location.assign(
+        capped ? to(ROUTES.settings) : `${to(ROUTES.credits)}?add`,
+      );
   };
 
   const ask = (next: Step) => {
@@ -239,6 +253,8 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
         credits: trialCredits(funds.trial - cost),
       });
     }
+    if (capped)
+      return t("This project's monthly cap doesn't leave enough credits.");
     const trial = trialCredits(funds.trial);
     return source === "paid"
       ? t(
@@ -264,12 +280,12 @@ function Workspace({ state, search }: { state: DemoState; search: string }) {
   ) : ready && !source ? (
     <ButtonLink
       data-run
-      href={`${to(ROUTES.credits)}?add`}
+      href={capped ? to(ROUTES.settings) : `${to(ROUTES.credits)}?add`}
       key="credits"
       size="lg"
       variant="primary"
     >
-      {t("Add credits")}
+      {capped ? t("Project settings") : t("Add credits")}
     </ButtonLink>
   ) : (
     <Button data-run key="run" onClick={submit} size="lg" variant="primary">

@@ -11,7 +11,7 @@ import {
 import { lastDays } from "@repo/shared/sim/console/usage";
 import { DAY_MS } from "@repo/shared/sim/keys";
 import { projectsOf } from "@repo/shared/sim/projects";
-import { changeSettings, isArchived } from "@repo/shared/sim/settings";
+import { changeSettings, settingsOf } from "@repo/shared/sim/settings";
 import { updateDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
@@ -42,7 +42,7 @@ export const ProjectSettings = localized(function ProjectSettings() {
 
 function SettingsPage({ state, project, keys }: Console) {
   const { t, to, count, ago, monthDay } = useText();
-  const now = useClock(10_000);
+  const clock = useClock(10_000);
   const online = useOnline();
   const [step, setStep] = useState<"archive" | "restore">("archive");
   const [open, setOpen] = useState(false);
@@ -52,7 +52,10 @@ function SettingsPage({ state, project, keys }: Console) {
   const { busy, failed, failure, save, clear } = useSave();
   const { id, name } = project;
 
-  const archived = isArchived(state, id);
+  const { caps, archivedAt } = settingsOf(state, id);
+  const archived = archivedAt !== null;
+  // A cap that was just saved counts right away.
+  const now = Math.max(clock, caps.at(-1)?.at ?? 0);
   const use = capUse(state, id, now);
   const requests = requestsOf(state, id, now);
   const lastUsed = new Map(
@@ -116,7 +119,9 @@ function SettingsPage({ state, project, keys }: Console) {
   };
   const restore = () =>
     save(() => {
-      updateDemo((current) => changeSettings(current, id, { archivedAt: null }));
+      updateDemo((current) =>
+        changeSettings(current, id, { archivedAt: null }),
+      );
       setRestored(true);
       setOpen(false);
     });
@@ -148,7 +153,9 @@ function SettingsPage({ state, project, keys }: Console) {
                 : count(
                     working.length,
                     "{count} key still works, and it was used today.",
-                    "{count} keys still work. Used today: {used}.",
+                    usedToday === 1
+                      ? "{count} keys still work, and 1 was used today."
+                      : "{count} keys still work, and {used} were used today.",
                     { used: String(usedToday) },
                   )
             } ${t("Archiving turns off every key for good, so apps that use them stop getting results.")}`,
@@ -264,9 +271,7 @@ function SettingsPage({ state, project, keys }: Console) {
         >
           {t("Its keys are off for good.")}{" "}
           {t("Its usage and saved creations are still here.")}{" "}
-          {t(
-            "You can restore the project at any time, then create new keys.",
-          )}
+          {t("You can restore the project at any time, then create new keys.")}
         </Notice>
       ) : restored ? (
         <Notice
@@ -377,9 +382,7 @@ function SettingsPage({ state, project, keys }: Console) {
         keepOpenOutside={busy}
         onClose={close}
         open={open}
-        returnTo={() =>
-          notice.current ?? document.getElementById("archive")
-        }
+        returnTo={() => notice.current ?? document.getElementById("archive")}
       />
     </>
   );

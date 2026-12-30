@@ -13,13 +13,16 @@ import {
   type ApiKey,
   createKey,
   DAY_MS,
-  ENVIRONMENT_NAMES,
-  ENVIRONMENTS,
   type Environment,
   keyNameError,
   MAX_KEY_NAME_LENGTH,
 } from "@repo/shared/sim/keys";
 import { API_BASE_URL, API_VERSION } from "@repo/shared/sim/request";
+import {
+  environmentName,
+  environmentsOf,
+  isArchived,
+} from "@repo/shared/sim/settings";
 import { balance, type DemoState, needsTerms } from "@repo/shared/sim/store";
 import { updateDemo } from "@repo/shared/sim/use-demo";
 import { Alert } from "@repo/shared/ui/alert";
@@ -148,10 +151,17 @@ function KeysPage({ state }: { state: DemoState }) {
   const usable = keys.some(({ disabledAt }) => disabledAt === null);
   const paid = balance(state).paid;
 
+  const nameOf = (id: string) => environmentName(state, state.projectId, id, t);
+  const environments = environmentsOf(state, state.projectId, t);
+
   /** A replacement starts from the old key's settings. */
   const open = (from?: ApiKey) => {
     const suggested = from?.name ?? DEFAULT_NAME;
-    const where = from?.environment ?? "development";
+    // The usual first choice, unless this project removed it.
+    const wanted = from?.environment ?? "development";
+    const where = environments.some(({ id }) => id === wanted)
+      ? wanted
+      : "production";
     opener.current = "create-key";
     setName(keyNameError(suggested, where, keys) ? "" : suggested);
     setEnvironment(where);
@@ -168,7 +178,8 @@ function KeysPage({ state }: { state: DemoState }) {
   // biome-ignore lint/correctness/useExhaustiveDependencies: only on arrival
   useEffect(() => {
     const replaced = takeParam("replace");
-    if (takeFlag("create")) open(keys.find(({ id }) => id === replaced));
+    if (takeFlag("create") && !isArchived(state, state.projectId))
+      open(keys.find(({ id }) => id === replaced));
   }, []);
 
   const finish = () => {
@@ -192,7 +203,8 @@ function KeysPage({ state }: { state: DemoState }) {
     else setStep(null);
   };
 
-  const nameError = keyNameError(name, environment, keys, t) ?? "";
+  const nameError =
+    keyNameError(name, environment, keys, t, nameOf(environment)) ?? "";
   const expiryError = expiry === "date" ? dateError(date, text) : "";
 
   const create = () => {
@@ -357,9 +369,9 @@ function KeysPage({ state }: { state: DemoState }) {
             hint={t("A key can't move to another environment later.")}
             label={t("Environment")}
             onChange={setEnvironment}
-            options={ENVIRONMENTS.map((value) => ({
-              value,
-              label: t(ENVIRONMENT_NAMES[value]),
+            options={environments.map(({ id, name: label }) => ({
+              value: id,
+              label,
             }))}
             value={environment}
           />
@@ -620,6 +632,7 @@ function KeysPage({ state }: { state: DemoState }) {
   const createButton = (
     <Button
       size="lg"
+      blocked={isArchived(state, state.projectId)}
       id="create-key"
       onClick={() => open()}
       variant={disabled ? "secondary" : "primary"}
@@ -735,7 +748,7 @@ function KeysPage({ state }: { state: DemoState }) {
             <tbody>
               {keys.map((item) => {
                 const shown = describe(item, text);
-                const where = t(ENVIRONMENT_NAMES[item.environment]);
+                const where = nameOf(item.environment);
                 const used = item.lastUsedAt && ago(item.lastUsedAt);
                 return (
                   <tr key={item.id}>

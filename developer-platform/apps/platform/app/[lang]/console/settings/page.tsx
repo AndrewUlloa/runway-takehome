@@ -12,7 +12,9 @@ export default async function SettingsPage({
   return (
     <>
       <Head page={platformPage(ROUTES.settings, lang)} />
-      <ProjectSettings words={wordsFor(lang, "shared", "console", "settings")} />
+      <ProjectSettings
+        words={wordsFor(lang, "shared", "console", "settings")}
+      />
     </>
   );
 }

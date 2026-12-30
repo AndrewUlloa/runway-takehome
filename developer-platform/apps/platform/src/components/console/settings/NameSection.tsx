@@ -57,7 +57,7 @@ export function NameSection({
       setDone(true);
     });
   };
-  const success = done && !edited && !busy;
+  const success = done && !edited && !busy && !archived;
 
   return (
     <section aria-labelledby="settings-name-title" className="setting">

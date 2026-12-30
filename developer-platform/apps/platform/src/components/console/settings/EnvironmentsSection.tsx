@@ -282,7 +282,9 @@ export function EnvironmentsSection({
                   })}
                 </dt>
                 <dd>
-                  {used ? t("Used {time}", { time: ago(used) }) : t("Never used")}
+                  {used
+                    ? t("Used {time}", { time: ago(used) })
+                    : t("Never used")}
                 </dd>
               </div>
             );
@@ -318,7 +320,10 @@ export function EnvironmentsSection({
       )}
       {done?.kind === "renamed" && (
         <Alert
-          title={t("{from} is now {name}", { from: done.from, name: done.name })}
+          title={t("{from} is now {name}", {
+            from: done.from,
+            name: done.name,
+          })}
           tone="success"
         >
           {t("Its keys and usage stayed with it.")}

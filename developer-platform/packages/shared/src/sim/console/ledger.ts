@@ -6,7 +6,7 @@
 import { QUICKSTART } from "../presets";
 import { FIRST_PROJECT } from "../projects";
 import { creditCost, type Draft, type GenerationRequest } from "../request";
-import { settingsOf } from "../settings";
+import { type Cap, settingsOf } from "../settings";
 import type { DemoState } from "../store";
 import { type Run, readTask } from "../task";
 import { idFrom, randomFrom } from "./random";
@@ -624,8 +624,15 @@ class Meter {
   }
 }
 
-/** Far enough back for the month before this one. */
-const CAPPED_DAYS = 62;
+/** How far back a cap can matter: to the start of the month in which the
+ * visitor first changed it, or of this month. */
+const MAX_CAPPED_DAYS = 62;
+function cappedDays(at: number, caps: readonly Cap[]) {
+  const changed = caps.find((cap) => cap.at > 0)?.at ?? at;
+  const from = monthOf(Math.min(changed, at));
+  return Math.min(MAX_CAPPED_DAYS, Math.ceil((at - from) / (24 * HOUR)) + 1);
+}
+
 interface Before {
   meter: Meter;
   /** Requests that the cap stopped before the sample was loaded. */
@@ -640,9 +647,10 @@ function meterBefore(state: DemoState, projectId: string): Before {
   const found = known.get(projectId);
   if (found) return found;
   const { sample } = state;
+  const { caps } = settingsOf(state, projectId);
   const meter = new Meter(
     [
-      ...settingsOf(state, projectId).caps.map(({ at, credits }) => ({
+      ...caps.map(({ at, credits }) => ({
         at,
         cap: credits,
       })),
@@ -655,7 +663,7 @@ function meterBefore(state: DemoState, projectId: string): Before {
   );
   const stopped = new Set<string>();
   const entries = sample
-    ? history(sample.at, projectId, CAPPED_DAYS)
+    ? history(sample.at, projectId, cappedDays(sample.at, caps))
         .filter(allowed(state))
         .sort((a, b) => a.sentAt - b.sentAt)
     : [];
@@ -784,21 +792,22 @@ function fromRun(run: Run, { keys }: DemoState): Entry {
   };
 }
 
-const past = new Map<string, Entry[]>();
+const past = new Map<string, Entry[][]>();
 
 /** The sample's requests before it was loaded. Each day is made once. */
 function history(at: number, projectId: string, days: number) {
-  const name = `${at} ${projectId} ${days}`;
-  const known = past.get(name);
-  if (known) return known;
+  const name = `${at} ${projectId}`;
+  if (past.size > 12 && !past.has(name)) past.clear();
+  const made = past.get(name) ?? [];
+  past.set(name, made);
   const own = recent(at);
   const keys = SAMPLE_KEYS.filter((key) => key.projectId === projectId);
-  const list = Array.from({ length: days }, (_, ago) =>
-    keys.flatMap((key) => requestsOn(key, at, ago, own)),
-  ).flat();
+  while (made.length < days) {
+    const ago = made.length;
+    made.push(keys.flatMap((key) => requestsOn(key, at, ago, own)));
+  }
+  const list = made.slice(0, days).flat();
   if (projectId === FIRST_PROJECT) list.push(...own, ...sinceHour(at));
-  if (past.size > 12) past.clear();
-  past.set(name, list);
   return list;
 }
 

@@ -108,11 +108,7 @@ export const ProjectSwitcher = localized(function ProjectSwitcher() {
             label,
             detail: isArchived(state, id)
               ? t("Archived")
-              : count(
-                  keysOf(state, id).length,
-                  "{count} key",
-                  "{count} keys",
-                ),
+              : count(keysOf(state, id).length, "{count} key", "{count} keys"),
           }))}
         placeholder={t("Search projects")}
         trigger={{

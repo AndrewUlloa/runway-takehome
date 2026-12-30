@@ -21,7 +21,7 @@ export function ConsoleShell({
   children: ReactNode;
 }) {
   const t = translator(lang);
-  const words = wordsFor(lang, "shared", "console");
+  const words = wordsFor(lang, "console", "shared");
   const button = {
     className: cn(buttonVariants(), "max-lg:hidden text-text-secondary!"),
     "data-slot": "button",
@@ -59,7 +59,7 @@ export function ConsoleShell({
         <noscript>
           {t("This demo needs JavaScript, because it runs in your browser.")}
         </noscript>
-        <CreditsNotice words={words} />
+        <CreditsNotice words={wordsFor(lang, "shared", "console")} />
         {children}
       </div>
     </PlatformShell>

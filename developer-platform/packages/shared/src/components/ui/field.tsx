@@ -22,7 +22,8 @@ const inputVariants = cva(
 
 interface FieldProps {
   id: string;
-  label: string;
+  /** Leave this out only when `aria-labelledby` names a heading. */
+  label?: string;
   hint?: ReactNode;
   /** Takes the hint's place. */
   error?: string;
@@ -37,9 +38,11 @@ export function Field({
 }: FieldProps & { children: ReactNode }) {
   return (
     <div className="grid content-start gap-1.5" data-slot="field">
-      <label className="justify-self-start font-medium" htmlFor={id}>
-        {label}
-      </label>
+      {label && (
+        <label className="justify-self-start font-medium" htmlFor={id}>
+          {label}
+        </label>
+      )}
       {children}
       {(error || hint) && (
         <Hint id={`${id}-hint`} tone={error ? "danger" : undefined}>
