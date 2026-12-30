@@ -1,9 +1,12 @@
 "use client";
 
+import { isTeam } from "@repo/shared/sim/organization";
+import { useDemo } from "@repo/shared/sim/use-demo";
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import type { ReactNode } from "react";
-import { useEnvironment } from "./use-query";
+import { overviewOf } from "./team/roles";
+import { useEnvironment, useQuery } from "./use-query";
 
 /** Pages that an environment can filter. The first is Home. */
 export const FILTERED: readonly (string | null)[] = [
@@ -35,7 +38,18 @@ export function NavLink({
   children: ReactNode;
 }) {
   const segment = useSelectedLayoutSegment();
-  const page = (segment && PARENTS[segment]) || segment;
+  const state = useDemo();
+  // Asking about Enterprise starts in Billing. What follows belongs to the
+  // whole organization, unless Overview isn't in the menu.
+  const asked = useQuery().has("example");
+  const page =
+    segment === "enterprise" &&
+    asked &&
+    state &&
+    isTeam(state) &&
+    overviewOf(state) !== "one"
+      ? "overview"
+      : (segment && PARENTS[segment]) || segment;
   const environment = useEnvironment();
   const last = href.split("/").at(-1) ?? "";
   const target = last === "console" ? null : last;

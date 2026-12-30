@@ -10199,6 +10199,12 @@
       "ko": "검색 닫기",
       "fr": "Fermer la recherche",
       "pt-br": "Fechar busca"
+    },
+    "No keys": {
+      "ja": "なし",
+      "ko": "없음",
+      "fr": "Aucune",
+      "pt-br": "Nenhuma"
     }
   },
   "home": {
@@ -12474,9 +12480,30 @@
       "fr": "Modifier",
       "pt-br": "Mudar"
     },
-    "Tasks still running": {},
-    "{count}, and it will finish": {},
-    "{count}, and they will finish": {}
+    "Tasks still running": {
+      "ja": "実行中のタスク",
+      "ko": "실행 중인 작업",
+      "fr": "Tâches en cours",
+      "pt-br": "Tarefas em execução"
+    },
+    "{count}, and it will finish": {
+      "ja": "{count}件、最後まで実行されます",
+      "ko": "{count}개, 끝까지 실행됩니다",
+      "fr": "{count}, et elle ira au bout",
+      "pt-br": "{count}, e ela vai terminar"
+    },
+    "{count}, and they will finish": {
+      "ja": "{count}件、最後まで実行されます",
+      "ko": "{count}개, 끝까지 실행됩니다",
+      "fr": "{count}, et elles iront au bout",
+      "pt-br": "{count}, e elas vão terminar"
+    },
+    "None running": {
+      "ja": "なし",
+      "ko": "없음",
+      "fr": "Aucune",
+      "pt-br": "Nenhuma"
+    }
   },
   "settings": {
     "Loading settings": {
