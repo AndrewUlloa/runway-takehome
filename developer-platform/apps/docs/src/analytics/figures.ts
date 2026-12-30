@@ -12,6 +12,8 @@ export type Range = (typeof RANGES)[number];
 
 /** Below this, a share says more about chance than about the page. */
 export const FEW_VISITS = 100;
+/** Below this many people, a first result could point to one of them. */
+export const FEW_AGREED = 50;
 
 export const ASSISTANTS = ["ChatGPT", "Claude", "Gemini", "Other assistants"];
 const REASONS = [
@@ -112,7 +114,9 @@ export interface PageFigures {
   before: { people: number; agents: number };
   /** Visits that copied code. Undefined when the page has no code. */
   copies?: number;
-  /** People who made their first video after this page. */
+  /** People who let us link their visits to API calls. */
+  agreed: number;
+  /** Those who made their first video after this page. */
   succeeded: number;
   votes: number;
   helpful: number;
@@ -135,6 +139,7 @@ function figuresOf(page: GraphPage, range: Range, lang?: Lang): PageFigures {
   const { people, agents } = sum(daily);
   const share = (name: string, least: number, most: number) =>
     least + (most - least) * chance(path + name);
+  const agreed = Math.round(people * share("agreed", 0.3, 0.5));
   const votes = Math.round(people * share("votes", 0.015, 0.035));
   return {
     page,
@@ -145,7 +150,8 @@ function figuresOf(page: GraphPage, range: Range, lang?: Lang): PageFigures {
     copies: page.hasCode
       ? Math.round(people * share("copies", 0.08, 0.5))
       : undefined,
-    succeeded: Math.round(people * share("succeeded", 0.08, 0.34)),
+    agreed,
+    succeeded: Math.round(agreed * share("succeeded", 0.08, 0.34)),
     votes,
     helpful: Math.round(votes * share("helpful", 0.55, 0.96)),
     assistants: split(
@@ -191,7 +197,14 @@ export function figuresFor(
 
 export const total = (
   figures: readonly PageFigures[],
-  key: "people" | "agents" | "copies" | "succeeded" | "votes" | "helpful",
+  key:
+    | "people"
+    | "agents"
+    | "agreed"
+    | "copies"
+    | "succeeded"
+    | "votes"
+    | "helpful",
 ) => add(figures.map((item) => item[key] ?? 0));
 
 /** At most this share of a page's visits comes from links in the docs. The rest

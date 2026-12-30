@@ -44,10 +44,6 @@
   margin-block: var(--space-32);
 }
 
-.analytics-filters > div {
-  min-width: 152px;
-}
-
 .analytics section {
   min-width: 0;
   margin-block-start: var(--space-48);
@@ -60,9 +56,9 @@
 
 .analytics h2 {
   margin: 0;
-  font-size: var(--text-heading-5);
+  font-size: var(--text-heading-4);
   font-weight: var(--font-weight-medium);
-  line-height: var(--text-heading-5--line-height);
+  line-height: var(--text-heading-4--line-height);
 }
 
 .analytics h3 {
@@ -510,13 +506,26 @@
   margin-block-start: var(--space-12);
 }
 
+/* Two columns that fit in any window, under a title that names them. */
+.analytics-table[data-plain] thead {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.analytics-table[data-plain] tbody tr:first-child > * {
+  border-block-start: 1px solid var(--color-border-default);
+}
+
 /* Each row becomes a small list with its labels. */
 @media (width < 1024px) {
-  .analytics-table :is(tbody, tr, th, td) {
+  .analytics-table:not([data-plain]) :is(tbody, tr, th, td) {
     display: block;
   }
 
-  .analytics-table thead {
+  .analytics-table:not([data-plain]) thead {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -524,24 +533,24 @@
     clip-path: inset(50%);
   }
 
-  .analytics-table tr {
+  .analytics-table:not([data-plain]) tr {
     padding-block: var(--space-12);
     border-block-start: 1px solid var(--color-border-default);
   }
 
-  .analytics-table tbody :is(th, td) {
+  .analytics-table:not([data-plain]) tbody :is(th, td) {
     padding: var(--space-2) 0;
     border: 0;
   }
 
-  .analytics-table td {
+  .analytics-table:not([data-plain]) td {
     display: flex;
     justify-content: space-between;
     gap: var(--space-16);
     text-align: end;
   }
 
-  .analytics-table td::before {
+  .analytics-table:not([data-plain]) td::before {
     content: attr(data-label);
     flex: none;
     color: var(--color-text-secondary);
@@ -552,6 +561,10 @@
   .analytics-filters {
     display: grid;
     margin-block-start: var(--space-24);
+  }
+
+  .analytics-filters [data-slot="select-trigger"] {
+    width: 100%;
   }
 
   .analytics-pair {
