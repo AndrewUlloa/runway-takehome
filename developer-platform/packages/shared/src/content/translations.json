@@ -4831,8 +4831,8 @@
     "Not in the past 30 days": {
       "ja": "過去30日間は使用なし",
       "ko": "지난 30일 동안 사용 안 함",
-      "fr": "Pas ces 30 derniers jours",
-      "pt-br": "Não nos últimos 30 dias"
+      "fr": "Aucune ces 30 derniers jours",
+      "pt-br": "Nenhum nos últimos 30 dias"
     },
     "Name": {
       "ja": "名前",
