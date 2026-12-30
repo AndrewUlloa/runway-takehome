@@ -14561,6 +14561,12 @@
       "ko": "내 링크를 껐습니다.",
       "fr": "Vos liens sont désactivés.",
       "pt-br": "Seus links foram desativados."
+    },
+    "Shared on": {
+      "ja": "共有日",
+      "ko": "공유한 날짜",
+      "fr": "Partagé le",
+      "pt-br": "Compartilhado em"
     }
   },
   "import": {
