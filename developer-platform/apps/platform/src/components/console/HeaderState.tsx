@@ -7,6 +7,7 @@ import { isFinished, readTask } from "@repo/shared/sim/task";
 import { useDemo } from "@repo/shared/sim/use-demo";
 import { ButtonLink } from "@repo/shared/ui/button";
 import { Plus } from "lucide-react";
+import { useSelectedLayoutSegment } from "next/navigation";
 import { useNow } from "../playground/hooks";
 
 /** The playground works without an account until the first run. */
@@ -46,4 +47,7 @@ function CreditsLink({ trial = false }: { trial?: boolean }) {
   );
 }
 
-export const Credits = localized(CreditsLink);
+/** An organization that pays by contract has no balance. */
+export const Credits = localized(function Credits() {
+  return useSelectedLayoutSegment() === "contract" ? null : <CreditsLink />;
+});

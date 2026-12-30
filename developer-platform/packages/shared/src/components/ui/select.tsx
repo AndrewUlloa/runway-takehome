@@ -1,6 +1,7 @@
 import { Select as Base } from "@base-ui/react/select";
 import { cva, type VariantProps } from "class-variance-authority";
 import { Check, ChevronDown } from "lucide-react";
+import { useText } from "../../content/text";
 import { watchFade } from "../../lib/scroll-fade";
 import {
   COLLISION_PADDING,
@@ -70,6 +71,7 @@ export function SelectContent({
   align = "start",
   children,
 }: Pick<Base.Positioner.Props, "align" | "children">) {
+  const { textLang } = useText();
   return (
     <Base.Portal>
       <Base.Positioner
@@ -79,7 +81,11 @@ export function SelectContent({
         collisionPadding={COLLISION_PADDING}
         sideOffset={6}
       >
-        <Base.Popup className={popup.join(" ")} data-slot="select-content">
+        <Base.Popup
+          className={popup.join(" ")}
+          data-slot="select-content"
+          lang={textLang}
+        >
           <Base.List className={popupList} ref={watchFade}>
             {children}
           </Base.List>

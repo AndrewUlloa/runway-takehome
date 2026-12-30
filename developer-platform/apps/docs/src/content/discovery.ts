@@ -135,6 +135,7 @@ ${entry(ROUTES.requests)}
 ${entry(ROUTES.routers)}
 ${entry(ROUTES.settings)}
 ${entry(ROUTES.security)}
+${entry(ROUTES.contract)}
 ${entry(ROUTES.logIn)}
 ${entry(ROUTES.resetPassword)}
 ${entry(ROUTES.support)}
