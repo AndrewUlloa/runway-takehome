@@ -85,10 +85,13 @@ function markdown(lang: Lang) {
   const to = (path: string) => localPath(path, lang);
   const path = to(ROUTES.quickstart);
   // The first [link] in a sentence gets the address. Others become plain text.
-  const linked = (text: string, href?: string) =>
+  /** For a page that isn't translated yet. */
+  const linkTo = (text: string, href?: string) =>
     t(text).replace(/\[([^\]]+)\]/, (_, label) =>
-      href ? link(label, to(href)) : label,
+      href ? link(label, href) : label,
     );
+  const linked = (text: string, href?: string) =>
+    linkTo(text, href && to(href));
   const each = (part: "clip" | "fail") =>
     [
       ["CLI", "cli"] as const,
@@ -163,7 +166,7 @@ ${linked("The key is missing, mistyped or disabled, or the account is suspended.
 
 ### 402 ${t("Not enough credits")}
 
-${linked("[Add credits], then send the request again.", ROUTES.credits)}
+${linked("[Add credits], then send the request again.", ROUTES.credits)} ${linkTo("This status is [proposed].", "/errors/errors#when-credits-run-out")}
 
 ### ${t("Task throttled")}
 

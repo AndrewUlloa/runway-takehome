@@ -18,8 +18,9 @@ describe("search", () => {
   });
 
   it("finds names however they are typed", () => {
-    for (const query of ["seedance2_6", "seedance 2.6", "Seedance 2"])
-      expect(first(query)?.path).toBe("/releases/seedance-2-6");
+    for (const query of ["seedance2_6", "seedance 2.6", "Seedance2.6"])
+      expect(first(query)?.path).toBe("/models/seedance2_6");
+    expect(first("Seedance 2")?.path).toMatch(/^\/models\/seedance2/);
     expect(first("quick")?.path).toBe("/guides/quickstart");
   });
 

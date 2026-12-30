@@ -190,7 +190,7 @@ const NEXT = [
           </div>
           <div>
             <dt id="error-credits">402 {t("Not enough credits")}</dt>
-            <dd><Rich text={t("[Add credits], then send the request again.")} href={to(ROUTES.credits)} /></dd>
+            <dd><Rich text={t("[Add credits], then send the request again.")} href={to(ROUTES.credits)} />{" "}<Rich text={t("This status is [proposed].")} href={resolve("/errors/errors#when-credits-run-out", lang)} /></dd>
           </div>
           <div>
             <dt id="error-throttled">{t("Task throttled")}</dt>
