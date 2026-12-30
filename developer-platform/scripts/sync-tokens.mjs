@@ -6,7 +6,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const source =
   process.argv[2] ?? new URL("../../design-system/tokens.css", import.meta.url);
-const styles = new URL("../src/styles/", import.meta.url);
+const styles = new URL("../packages/shared/src/styles/", import.meta.url);
 const tokens = readFileSync(source, "utf8");
 
 const names = new Set(

@@ -1,0 +1,146 @@
+import { Check, CircleAlert, Copy } from "lucide-react";
+import {
+  AnimatePresence,
+  domAnimation,
+  LazyMotion,
+  useReducedMotion,
+} from "motion/react";
+import * as m from "motion/react-m";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useText, type Words } from "../content/text";
+import { cn } from "../lib/utils";
+import { buttonVariants } from "./ui/button-variants";
+
+interface Props {
+  text: string;
+  /** Names what is copied, such as "Copy Python code". Start it with the visible label. */
+  label: string;
+  /** The visible label before copying. */
+  children?: string;
+  /** Shows icons without a visible label, for tight spots. */
+  iconOnly?: boolean;
+  variant?: "secondary" | "attached";
+  size?: "md" | "split-start" | "attached";
+  /** Gets focus when its dialog opens. */
+  autofocus?: boolean;
+  words?: Words;
+  onCopied?: () => void;
+  onFailed?: () => void;
+}
+
+/** The pop layout swap from the Install button in Side Glance's header. */
+export const COPY_MOTION = {
+  hidden: { opacity: 0, scale: 0.94, filter: "blur(2px)" },
+  shown: { opacity: 1, scale: 1, filter: "blur(0px)" },
+  /** The design system token spring.swap. CSS cannot hold it, so it is copied here. */
+  spring: { type: "spring", visualDuration: 0.22, bounce: 0.12 },
+  reduced: { duration: 0 },
+  copiedFor: 1400,
+  /** Longer, because the person has to act on it. */
+  failedFor: 3000,
+} as const;
+
+const ICONS = { idle: Copy, copied: Check, failed: CircleAlert };
+
+export function CopyButton({
+  text,
+  label,
+  words,
+  children,
+  iconOnly = false,
+  variant,
+  size = "md",
+  autofocus,
+  onCopied,
+  onFailed,
+}: Props) {
+  const { t } = useText(words);
+  const [state, setState] = useState<keyof typeof ICONS>("idle");
+  const [width, setWidth] = useState<number | "auto">("auto");
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const reduceMotion = useReducedMotion();
+
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  const measure = useCallback((node: HTMLSpanElement | null) => {
+    if (!node) return;
+    const observer = new ResizeObserver(([entry]) =>
+      setWidth(Math.ceil(entry.contentRect.width)),
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
+
+  const show = (next: "copied" | "failed", duration: number) => {
+    clearTimeout(timer.current);
+    setState(next);
+    timer.current = setTimeout(() => setState("idle"), duration);
+  };
+
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(text);
+    } catch {
+      show("failed", COPY_MOTION.failedFor);
+      onFailed?.();
+      return;
+    }
+    show("copied", COPY_MOTION.copiedFor);
+    onCopied?.();
+  };
+
+  const Icon = ICONS[state];
+  const visible = {
+    idle: children ?? t("Copy"),
+    copied: t("Copied"),
+    failed: t("Couldn't copy"),
+  };
+  const transition = reduceMotion ? COPY_MOTION.reduced : COPY_MOTION.spring;
+
+  return (
+    <LazyMotion features={domAnimation} strict>
+      <button
+        aria-label={state === "idle" || iconOnly ? label : visible[state]}
+        className={cn(
+          buttonVariants({
+            variant,
+            size: iconOnly && size === "md" ? "icon" : size,
+          }),
+          "copy-button data-[state=copied]:bg-bg-success-subtle data-[state=copied]:text-text-success data-[state=failed]:text-text-danger",
+        )}
+        data-autofocus={autofocus}
+        data-slot="button"
+        data-state={state}
+        onClick={copy}
+        type="button"
+      >
+        <m.span
+          animate={{ width }}
+          className="copy-clip"
+          initial={false}
+          transition={transition}
+        >
+          <span className="copy-measure" ref={measure}>
+            <AnimatePresence initial={false} mode="popLayout">
+              <m.span
+                animate={COPY_MOTION.shown}
+                className="copy-state"
+                exit={reduceMotion ? undefined : COPY_MOTION.hidden}
+                initial={reduceMotion ? false : COPY_MOTION.hidden}
+                key={state}
+                transition={transition}
+              >
+                <Icon aria-hidden size={16} strokeWidth={1.5} />
+                {!iconOnly && <span>{visible[state]}</span>}
+              </m.span>
+            </AnimatePresence>
+          </span>
+        </m.span>
+      </button>
+      <span className="visually-hidden" role="status">
+        {state === "copied" && t("Copied")}
+        {state === "failed" && t("Couldn't copy. Select the text instead.")}
+      </span>
+    </LazyMotion>
+  );
+}

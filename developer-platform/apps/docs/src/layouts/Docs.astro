@@ -1,0 +1,77 @@
+---
+import { ROUTES } from "@repo/shared/content/links";
+import { type Lang, localPath } from "@repo/shared/content/locales";
+import { translator, wordsFor } from "@repo/shared/content/translate";
+import { LanguageMenu } from "@repo/shared/LanguageMenu";
+import { Shell } from "@repo/shared/Shell";
+import { ThemeSelect } from "@repo/shared/ThemeSelect";
+import { ThemeSwitch } from "@repo/shared/ThemeSwitch";
+import { buttonVariants } from "@repo/shared/ui/button-variants";
+import { ArrowUpRight } from "lucide-react";
+import { AskButton } from "../components/ask/AskButton";
+import { AskPanel } from "../components/ask/AskPanel";
+import Sidebar from "../components/docs/Sidebar.astro";
+import { suggestions } from "../content/ask";
+import { findPage } from "../content/pages";
+import Base from "./Base.astro";
+
+interface Props {
+  title?: string;
+  description?: string;
+  lang?: Lang;
+}
+
+const { lang = "en" } = Astro.props;
+const t = translator(lang);
+const words = wordsFor(lang);
+const versions = findPage(Astro.url.pathname)?.versions ?? [];
+
+const askWords = wordsFor(lang, "shared", "ask");
+const SITE_NAV = ["Models", "API reference", "Releases"];
+---
+
+<Base {...Astro.props}>
+<Shell lang={lang} navLabel={t("Docs")}>
+  <Fragment slot="header">
+    <nav class="site-nav" aria-label={t("Site")}>
+      <a href={localPath(ROUTES.quickstart, lang)} aria-current="true">{t("Docs")}</a>
+      {SITE_NAV.map((label) => <span>{t(label)}</span>)}
+    </nav>
+    <div class="site-actions">
+      <a class={buttonVariants()} data-slot="button" href={localPath(ROUTES.playground, lang)}>
+        {t("Playground")}
+        <ArrowUpRight aria-hidden size={16} strokeWidth={1.5} />
+      </a>
+      <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={localPath(ROUTES.keys, lang)}>
+        {t("Get an API key")}
+      </a>
+    </div>
+  </Fragment>
+  <div class="ask-trigger" slot="header-end"><AskButton client:load words={askWords} /></div>
+  <Sidebar lang={lang} slot="sidebar" />
+  <slot />
+  <Sidebar lang={lang} panel slot="menu" />
+  <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={localPath(ROUTES.keys, lang)} slot="menu-action">
+    {t("Get an API key")}
+  </a>
+    <div class="ask-column" slot="panel">
+      <script is:inline>
+        try {
+          // Left open on the last page. This runs before the page paints.
+          if (sessionStorage.getItem("runway-dev-concept:ask-open") !== null)
+            document.documentElement.setAttribute("data-ask-open", "");
+        } catch {}
+      </script>
+      <AskPanel client:load suggestions={suggestions(lang)} words={askWords} />
+    </div>
+  {versions.length > 1 && <LanguageMenu client:load lang={lang} slot="language-menu" versions={versions} words={words} />}
+  <ThemeSelect client:load slot="theme-select" words={words} />
+  <ThemeSwitch client:load slot="theme-switch" words={words} />
+</Shell>
+</Base>
+
+<script>
+  import { startShell } from "@repo/shared/lib/shell-behavior";
+
+  startShell();
+</script>

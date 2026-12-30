@@ -1,0 +1,12 @@
+---
+import { TRANSLATED } from "@repo/shared/content/locales";
+import type { GetStaticPaths } from "astro";
+import Quickstart from "../../../components/docs/Quickstart.astro";
+
+export const getStaticPaths = (() =>
+  TRANSLATED.map((lang) => ({ params: { lang } }))) satisfies GetStaticPaths;
+
+const { lang } = Astro.params;
+---
+
+<Quickstart lang={lang} />

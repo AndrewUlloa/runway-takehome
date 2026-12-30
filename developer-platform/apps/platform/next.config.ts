@@ -1,0 +1,25 @@
+import { fileURLToPath } from "node:url";
+import type { NextConfig } from "next";
+
+const PAGES = ["playground", "sign-up", "console/keys", "console/billing"];
+
+/** The workspace, which has its own lockfile inside Cutroom's repository. */
+const root = fileURLToPath(new URL("../..", import.meta.url));
+
+const nextConfig: NextConfig = {
+  agentRules: false,
+  allowedDevOrigins: ["127.0.0.1"],
+  devIndicators: false,
+  outputFileTracingRoot: root,
+  poweredByHeader: false,
+  transpilePackages: ["@repo/shared"],
+  turbopack: { root },
+  // English has no language in its address, and every route has one.
+  redirects: async () => [
+    { source: "/en/:path*", destination: "/:path*", permanent: true },
+  ],
+  rewrites: async () =>
+    PAGES.map((page) => ({ source: `/${page}`, destination: `/en/${page}` })),
+};
+
+export default nextConfig;

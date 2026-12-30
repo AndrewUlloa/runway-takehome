@@ -2,7 +2,14 @@
   "root": false,
   "extends": "//",
   "files": {
-    "includes": ["**", "!dist", "!.astro", "!src/styles/tokens.css"]
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/.astro",
+      "!**/.next",
+      "!**/next-env.d.ts",
+      "!packages/shared/src/styles/tokens.css"
+    ]
   },
   "overrides": [
     {

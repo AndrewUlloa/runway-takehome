@@ -1,0 +1,14 @@
+/* Room for a phone's on-screen keyboard. lib/keyboard.ts measures it.
+   Outside the layers, so these win over a component's own classes. */
+
+html[data-keyboard] [data-slot="dialog"] {
+  inset-block: var(--keyboard-top) var(--keyboard-bottom);
+  max-height: calc(var(--keyboard-view) - var(--space-16));
+}
+
+/* On phones a dialog rests on the keyboard. */
+@media (width < 640px) {
+  html[data-keyboard] [data-slot="dialog"] {
+    inset-block-start: auto;
+  }
+}

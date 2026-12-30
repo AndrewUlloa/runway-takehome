@@ -1,0 +1,291 @@
+import { createHash } from "node:crypto";
+import { readdirSync, readFileSync } from "node:fs";
+import { LANGS, LOCALES, localPath } from "@repo/shared/content/locales";
+import { PLATFORM_PAGES } from "@repo/shared/content/platform-pages";
+import { structuredData } from "@repo/shared/content/schema";
+import { HIDDEN, SITE, SOURCE } from "@repo/shared/content/site";
+import { socialTags } from "@repo/shared/content/social";
+import { type Group, wordsFor } from "@repo/shared/content/translate";
+import { describe, expect, it } from "vitest";
+import { route } from "../../../../scripts/routes";
+import {
+  AI_CRAWLERS,
+  llms,
+  llmsFull,
+  openapi,
+  robots,
+  sitemap,
+  skill,
+  skillIndex,
+} from "./discovery";
+import { findPage, PAGES } from "./pages";
+
+/** A path in the workspace. */
+const repo = (path: string) => new URL(`../../../../${path}`, import.meta.url);
+
+const text = { title: "Title", description: "Description" };
+const tags = (page: (typeof PAGES)[number], video = true) =>
+  Object.fromEntries(
+    socialTags(page, {
+      ...text,
+      exists: (path) => video || path.endsWith(".jpg"),
+    }).map((tag) => ["property" in tag ? tag.property : tag.name, tag.content]),
+  );
+describe("link previews", () => {
+  it("has an image and a matching video in every language", () => {
+    for (const page of PAGES) {
+      const { lang } = page;
+      const found = tags(page);
+      const art = page.art.alt[lang] ? lang : "en";
+      expect(found["og:image"]).toBe(
+        `${SITE}/og/${page.art.file}-og-${art}.jpg`,
+      );
+      expect(found["og:video"]).toBe(found["og:image"].replace(".jpg", ".mp4"));
+      expect(found["og:locale"]).toBe(LOCALES[lang].og);
+      expect(found["og:image:alt"]).toBe(page.art.alt[art]);
+    }
+  });
+
+  it("leaves the video out until its file exists", () => {
+    expect(tags(PAGES[0], false)["og:video"]).toBeUndefined();
+    expect(tags(PAGES[0], false)["og:image"]).toBeDefined();
+  });
+
+  it("stops the build when an image is missing", () => {
+    expect(() =>
+      socialTags(PAGES[0], { ...text, exists: () => false }),
+    ).toThrow("Missing");
+  });
+});
+
+describe("staying hidden", () => {
+  it("blocks every crawler in robots.txt and in the headers", () => {
+    const { headers } = JSON.parse(readFileSync(repo("vercel.json"), "utf8"));
+    const header = headers[0].headers.find(
+      ({ key }: { key: string }) => key === "X-Robots-Tag",
+    );
+    expect(headers[0].source).toBe("/(.*)");
+    expect(header?.value === "noindex, nofollow").toBe(HIDDEN);
+    expect(robots().includes("Disallow: /\n")).toBe(HIDDEN);
+    expect(robots(true)).toContain("search=no, ai-input=no, ai-train=no");
+  });
+
+  it("can name and allow the AI crawlers at launch", () => {
+    const open = robots(false);
+    for (const name of AI_CRAWLERS) {
+      expect(open).toContain(`User-agent: ${name}\n`);
+    }
+    expect(open).not.toContain("Disallow");
+    expect(open).toContain("search=yes, ai-input=yes, ai-train=yes");
+  });
+});
+
+describe("Markdown", () => {
+  it("carries its own address and date on every page", () => {
+    for (const { markdown, path } of PAGES) {
+      expect(markdown).toContain(`url: ${SITE}${path}\n`);
+      expect(markdown).toMatch(/last_updated: \d{4}-\d{2}-\d{2}\n/);
+      expect(markdown).not.toMatch(/independent concept/i);
+      expect(markdown).not.toMatch(/undefined|\]\(\//);
+    }
+  });
+
+  it("goes to an assistant that asks, and never to a browser", () => {
+    const browser = "text/html,application/xhtml+xml,*/*;q=0.8";
+    const assistant = "text/markdown, text/html, */*";
+    for (const { path } of [{ path: "/" }, ...PAGES]) {
+      const file = path === "/" ? "/index.md" : `${path}.md`;
+      const page = route(path, browser);
+      expect(page.path).toBe(path);
+      expect(page.headers.Link).toContain(`<${file}>; rel="alternate"`);
+      expect(page.headers.Vary).toMatch(/^Accept,/);
+
+      const markdown = route(path, assistant);
+      expect(markdown).toMatchObject({ service: "docs", path: file });
+      expect(markdown.headers.Link).toContain(`<${path}>; rel="canonical"`);
+      expect(markdown.headers["Content-Type"]).toContain("text/markdown");
+      expect(markdown.headers.Vary).toMatch(/^Accept,/);
+    }
+    expect(route("/sign-up/", assistant).path).toBe("/sign-up.md");
+    expect(route("/sign-up").path).toBe("/sign-up");
+    for (const less of ["text/markdown;q=0", "text/html, text/markdown;q=0.5"])
+      expect(route("/sign-up", less).path).toBe("/sign-up");
+  });
+
+  it("leaves files and the component page alone", () => {
+    for (const path of ["/llms.txt", "/sign-up.md", "/components"])
+      expect(route(path, "text/markdown").path).toBe(path);
+  });
+});
+
+describe("discovery files", () => {
+  // The component sheet is for design review, and a blog draft isn't finished.
+  const unlisted = [
+    "404.astro",
+    "components.astro",
+    "blog/rebuilding-the-docs.astro",
+  ];
+
+  it("lists every page, and only pages that exist", () => {
+    const files = (folder: string) =>
+      readdirSync(repo(folder), { recursive: true }).map(String);
+    const everyLanguage = (path: string) =>
+      LANGS.map((lang) => localPath(path, lang));
+    const built = [
+      ...files("apps/docs/src/pages")
+        .filter(
+          (file) =>
+            file.endsWith(".astro") &&
+            !file.startsWith("[lang]") &&
+            !unlisted.includes(file),
+        )
+        .map((file) => `/${file.replace(".astro", "")}`),
+      ...files("apps/platform/app/[lang]")
+        .filter((file) => file.endsWith("page.tsx"))
+        .map((file) => `/${file.replace("/page.tsx", "")}`),
+    ].flatMap(everyLanguage);
+    expect(PAGES.map(({ path }) => path).sort()).toEqual(built.sort());
+    for (const { path } of PAGES) {
+      expect(llms()).toContain(`(${SITE}${path}.md)`);
+      expect(sitemap()).toContain(`<loc>${SITE}${path}</loc>`);
+    }
+  });
+
+  it("keeps the blog draft away from assistants and search", () => {
+    for (const file of [llms(), llmsFull(), sitemap()])
+      expect(file).not.toMatch(/\/blog|rebuilding/i);
+  });
+
+  it("says where the machine-read files come from", () => {
+    expect(llms()).toContain(SOURCE);
+    expect(openapi().info.description).toContain(SOURCE);
+    expect(skill()).toContain("Not published by Runway.");
+  });
+
+  it("gives the skill's real checksum", () => {
+    const [{ digest }] = skillIndex().skills;
+    const hash = createHash("sha256").update(skill()).digest("hex");
+    expect(digest).toBe(`sha256:${hash}`);
+  });
+
+  it("describes the call that the quickstart makes", () => {
+    expect(Object.keys(openapi().paths)).toEqual([
+      "/v1/text_to_video",
+      "/v1/tasks/{id}",
+    ]);
+  });
+});
+
+describe("structured data", () => {
+  it("names Andrew, not Runway, as the author", () => {
+    for (const page of PAGES) {
+      const [main] = structuredData(page, text)["@graph"];
+      expect(main).toMatchObject({
+        url: `${SITE}${page.path}`,
+        author: { "@type": "Person", name: "Andrew Ulloa" },
+        publisher: { name: "Andrew Ulloa" },
+      });
+    }
+  });
+});
+
+describe("translated pages", () => {
+  const translated = PAGES.filter(({ lang }) => lang !== "en");
+
+  it("covers the four languages, and links every version to the others", () => {
+    // A page is in every language, or in English only until it's approved.
+    for (const { versions } of PAGES)
+      expect([["en"], LANGS]).toContainEqual(
+        versions.map((version) => version.lang),
+      );
+    for (const { path, versions } of translated) {
+      expect(versions.map((version) => version.lang)).toEqual(LANGS);
+      expect(versions.some((version) => version.path === path)).toBe(true);
+      for (const version of versions)
+        expect(findPage(version.path)?.versions).toEqual(versions);
+    }
+  });
+
+  // A missing word would only show as English in the browser.
+  it("sends every interactive part the words it uses", () => {
+    const parts: Record<string, Group[]> = {
+      "packages/shared/src/components/CodeBlock.tsx": [],
+      "packages/shared/src/components/CodeSamples.tsx": [],
+      "packages/shared/src/components/CopyButton.tsx": [],
+      "packages/shared/src/components/LanguageMenu.tsx": [],
+      "packages/shared/src/components/ThemeSelect.tsx": [],
+      "packages/shared/src/components/ThemeSwitch.tsx": [],
+      "apps/docs/src/components/docs/ByLanguage.tsx": [],
+      "apps/docs/src/components/docs/CopyPage.tsx": [],
+      "apps/docs/src/components/docs/Feedback.tsx": [],
+      "apps/docs/src/components/ask/AskButton.tsx": ["ask"],
+      "apps/docs/src/components/ask/AskPanel.tsx": ["shared", "ask"],
+      "apps/docs/src/components/ask/Composer.tsx": ["ask"],
+      "apps/docs/src/components/ask/Conversation.tsx": ["shared", "ask"],
+      "apps/platform/src/components/console/AccountMenu.tsx": ["shared"],
+      "apps/platform/src/components/console/HeaderState.tsx": [],
+      "apps/platform/src/components/console/Offline.tsx": ["shared"],
+      "apps/platform/src/components/terms.tsx": ["shared"],
+      "packages/shared/src/components/ui/dialog.tsx": ["shared"],
+      "packages/shared/src/components/ui/calendar.tsx": ["shared", "keys"],
+      "apps/platform/src/components/console/Billing.tsx": ["shared", "billing"],
+      "apps/platform/src/components/console/Keys.tsx": ["shared", "keys"],
+      "apps/platform/src/components/console/SignUp.tsx": ["shared", "sign-up"],
+      "apps/platform/src/components/playground/PlaygroundNav.tsx": ["nav"],
+      "apps/platform/src/components/playground/CodePane.tsx": [
+        "shared",
+        "nav",
+        "playground",
+      ],
+      "apps/platform/src/components/playground/Playground.tsx": [
+        "shared",
+        "nav",
+        "playground",
+      ],
+      "apps/platform/src/components/playground/ResultPane.tsx": [
+        "shared",
+        "nav",
+        "playground",
+      ],
+      "apps/platform/src/components/playground/Settings.tsx": [
+        "shared",
+        "nav",
+        "playground",
+      ],
+      "apps/platform/src/components/playground/sign-up-steps.tsx": [
+        "shared",
+        "nav",
+        "playground",
+      ],
+    };
+    for (const [file, groups] of Object.entries(parts)) {
+      const source = readFileSync(repo(file), "utf8");
+      const sent = wordsFor("fr", ...groups)?.strings ?? {};
+      for (const [, text] of source.matchAll(/\bt\(\s*"([^"]+)"/g))
+        expect(sent, `${file}: ${text}`).toHaveProperty([text]);
+    }
+  });
+
+  it("has no English sentences left in the Markdown", () => {
+    for (const { markdown } of translated) {
+      const prose = markdown.replace(/```[\s\S]*?```/g, "");
+      expect(prose).not.toMatch(/\b(the|your|you|with|and)\b/i);
+      expect(prose).not.toMatch(/undefined|\{\w+\}(?!`)/);
+    }
+  });
+});
+
+describe("one address for two apps", () => {
+  it("sends each page to the app that has it", () => {
+    const platform = PLATFORM_PAGES.map(({ path }) => path);
+    for (const { path } of PAGES) {
+      const app = platform.includes(path) ? "platform" : "docs";
+      expect(route(path).service, path).toBe(app);
+      expect(route(`${path}/`).service, path).toBe(app);
+      expect(route(`${path}.md`).service, path).toBe("docs");
+    }
+    expect(route("/_next/static/chunks/a.js").service).toBe("platform");
+    for (const path of ["/", "/llms.txt", "/ask.json", "/og/console-og-en.jpg"])
+      expect(route(path).service).toBe("docs");
+  });
+});

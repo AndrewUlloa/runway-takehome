@@ -1,0 +1,40 @@
+{
+  "name": "@repo/shared",
+  "version": "0.0.0",
+  "private": true,
+  "description": "What both apps use: components, styles, texts and translations, and the simulated account.",
+  "type": "module",
+  "exports": {
+    "./assets/*": "./src/assets/*",
+    "./content/text": "./src/content/text.tsx",
+    "./content/*": "./src/content/*.ts",
+    "./lib/*": "./src/lib/*.ts",
+    "./sim/*": "./src/sim/*.ts",
+    "./styles/*": "./src/styles/*",
+    "./ui/button-variants": "./src/components/ui/button-variants.ts",
+    "./ui/*": "./src/components/ui/*.tsx",
+    "./*": "./src/components/*.tsx"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@base-ui/react": "catalog:",
+    "@fontsource-variable/geist": "catalog:",
+    "@fontsource-variable/geist-mono": "catalog:",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "lucide-react": "catalog:",
+    "motion": "13.1.1",
+    "react": "catalog:",
+    "react-day-picker": "10.0.3",
+    "react-dom": "catalog:",
+    "tailwindcss": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:"
+  }
+}
