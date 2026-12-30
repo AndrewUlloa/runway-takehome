@@ -214,7 +214,7 @@ Built pages are reviewed separately from the designs. A pass here covers what th
 
 ### Current results
 
-Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version was 0d50d9f when the docs were checked. Later commits may not be live. The newest check is f9f33ec (pull request 55).
+Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version was 0d50d9f when the docs were checked. Later commits may not be live. The newest check is 537b6d5 (pull request 62).
 
 | Page | Flows | Commit | Phone | Tablet | Desktop | Open findings |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -236,6 +236,8 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | Company login and recovery codes, all 9 examples | ENT-4 | e4ffcf5 | Pass | Pass | Pass | |
 | API status, all 6 examples and both incidents | INT-3 | e4ffcf5 | Pass | Pass | Pass | |
 | Retiring model, all 9 examples | INT-2 | f9f33ec | Pass | Pass | Pass | |
+| Policy and appeals, all 19 examples | POL | 537b6d5 | Pass | Pass | Pass | BLD-AB, note only |
+| Webhooks, all 7 examples | INT, webhooks | 537b6d5 | Fail | Fail | Fail | BLD-AA, BLD-AB |
 
 | ID | Where | Finding |
 | --- | --- | --- |
@@ -259,6 +261,8 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | BLD-X | Security, "New people join as" | Fixed in f9f33ec. The picker is named "Projects, " and then what is chosen. Was: blocking. The visible label "Projects" was not in its name (WCAG 2.5.3) |
 | BLD-Y | Security, replacing codes | Fixed in f9f33ec. Escape goes back to the codes, however often it is pressed. Was: pressing Escape twice dropped the new codes |
 | BLD-Z | Security | Fixed in f9f33ec. The stray period in dialog names is gone, and the button is "Require it for single sign-on" |
+| BLD-AA | Webhooks, a paused webhook | **Open, blocking.** After Send a test, Turn on and Send all 212 have finished, "Send another test" shows and announces the old "Sending missed deliveries" message. The test result is never shown or announced (WCAG 4.1.3), and the button stays off. In `Webhooks.tsx`, `sentAll` is never cleared, and `noticeFor` checks it first |
+| BLD-AB | Policy and webhooks, offline | Note. Buttons that are off while offline, such as Send appeal and Send a test, stay in the tab order but don't point to the offline message. Add a description, as the dialogs do |
 
 What was checked:
 
@@ -267,7 +271,8 @@ What was checked:
 - **Model Routers and dialogs, f1040dc:** the automated rules on the list, a new router, a saved router, a missing router and open dialogs. Creating, choosing models, errors, testing, saving, undoing, deleting and dropped connections by keyboard. Tab in both directions at 1440, 720, 390 and 320 px, with no hidden stop. Five languages at 320 px, and WCAG text spacing at 390 px.
 - **Security and the contract page, a2985ce:** the automated rules on Security, the audit log, all 15 contract examples and the open dialogs, in dark, and on six page views in light. Connecting a provider, requiring it, replacing codes, key rules, the hard cap, paying, disputing, ending, changing the contact and the log filters by keyboard. Saving with a dropped connection was checked in the hard cap and "stop requiring" dialogs only. Tab in both directions on four views at 1440, 720, 390 and 320 px, with no hidden stop. Five languages at 320 px, and WCAG text spacing at 390 px.
 - **Company login and API status, e4ffcf5, and the retiring model page, f9f33ec:** the automated rules on every example in dark, and on eight views in light. Every step by keyboard, with errors, busy states, focus after each step and what is announced. A dropped connection in the cancel dialog only. Tab in both directions at 1440, 720, 390 and 320 px, with no hidden stop. Five languages at 320 px, where these pages stay in English and are marked `lang="en"`. WCAG text spacing at 390 px.
-- **High contrast colors:** Usage, the playground, Model Routers, the contract page, company login, API status and the retiring model page, by eye. Lists and menus were measured at a2985ce.
+- **Policy, appeals and webhooks, 537b6d5:** the automated rules on every example in dark, and on six views in light. Every form, dialog, filter, row menu and secret step by keyboard, with errors, busy states, focus after each step and what is announced. A dropped connection when sending an appeal or an answer, disabling a key, creating a webhook and turning one off. Tab in both directions on seven views at 1440, 768, 720, 390 and 320 px, with no hidden stop. Six views in four languages at 320 px, where these pages stay in English and are marked `lang="en"`. WCAG text spacing at 390 px.
+- **High contrast colors:** Usage, the playground, Model Routers, the contract page, company login, API status, the retiring model page, policy and webhooks, by eye. Lists and menus were measured at a2985ce.
 
 Not checked: VoiceOver, NVDA or any other screen reader, Safari, Firefox and real phones. What a screen reader would hear is read from the browser's accessibility tree. The rows at 66239cd were not tested again at 31746d4.
 
@@ -376,9 +381,9 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | PLY-4 | `create-key`, `save-key*`, `copied`, `copy-failed`, `close-without-copying`, `menu-languages`, files dated 30 December 2026 00:45 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | PLY-10, and the page for a shared comparison (PLY-7) | `compare-*`, `shared-comparison-*`, files dated 30 December 2026 01:30 to 01:47 UTC, notes at commit 19f722b | Pass | Pass | Pass | Design only. The share dialog is in the next row. Keyboard, screen reader and zoom not checked |
 | PLY-7, share menu and share dialog | `menu-share-*`, `share-form-*`, `share-ready-*`, `states-sharing`, files dated 30 December 2026 02:00 to 02:01 UTC, notes at commit bfb00c9 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
-| PLY-8, gifts | `gift-*`, `gifts-*`, `states-gifts`, files as of 30 December 2026 02:01 UTC, notes at commit bfb00c9 | Fail | Fail | Fail | PLY-8-A, PLY-8-B and PLY-8-C at every size |
-| PLY-9, reports, and appeals (PLY-7) | `states-sharing`, `states-reports-and-appeals`, files as of 30 December 2026 02:01 UTC, notes at commit bfb00c9 | In review | In review | In review | PLY-9-A to PLY-9-D at every size |
-| All emails | 134 emails, 5 languages, built from commit c0fbb88. Phone is 390 px, desktop is 640 px, tablet does not apply | Pass | Not applicable | Pass | EM-A to EM-G are fixed. Email clients and screen readers not checked |
+| PLY-8, gifts | `gift-*`, `gifts-*`, `states-gifts`, files dated 30 December 2026 02:09 UTC, notes at commit 4b2ae40 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| PLY-9, reports, and appeals (PLY-7) | `report-copyright-*`, `states-sharing`, `states-reports-and-appeals`, files dated 30 December 2026 02:09 UTC, notes at commit 4b2ae40 | Pass | Pass | Pass | Design only. Tablet is not drawn. It uses the same dialog as desktop. Keyboard, screen reader and zoom not checked |
+| All emails | 138 emails, 5 languages. 134 built from commit c0fbb88, and ACC-7b, USE-5, USE-5b, USE-5c and USE-5d at 2f699ea. Phone is 390 px, desktop is 640 px, tablet does not apply | Pass | Not applicable | Pass | EM-A to EM-G are fixed. Email clients and screen readers not checked |
 
 Design tokens passed on 29 December 2026, after the requested changes were rechecked. See "Design system tokens".
 
@@ -514,17 +519,19 @@ I reviewed the share menu, every `share-form` and `share-ready` image, and the s
 
 #### Gift and report findings (PLY-8, PLY-9)
 
-I viewed every `gift` and `gifts` image and the three boards, which are dark only. Text and field contrast is fine.
+I viewed every `gift` and `gifts` image and the three boards, which are dark only. Text and field contrast is fine. For the fixes at 4b2ae40 I viewed the new form images, the Gifts, History and Shared lists at 390 px, and both changed boards.
 
 | ID | Size | Needed before a pass |
 | --- | --- | --- |
-| PLY-8-A | All | **Open, blocking.** On the Gifts page the chosen filter is marked only by slightly heavier text and a fill of 1.12:1 in light and 1.27:1 in dark. The state needs 3:1 (WCAG 1.4.11). Use a border, an underline or a check mark. History and Shared use the same filter |
-| PLY-8-B | All | **Open.** The notes must cover creating a gift link, taking a gift back and claiming a gift: what is off while it works, a failure, and 30 seconds with no answer. Credits move in all three, so each message says where the credits are |
-| PLY-8-C | All | **Open.** The notes must name the row menu with its gift, say where focus goes after a gift is taken back and its menu is gone, and say what is announced when a filter changes. Draw the Gift credits form at 390 and 320 px |
-| PLY-9-A | Phone, tablet | **Open.** No form is drawn at these sizes or in light. Draw the copyright form, which is the longest, at 390 px in light and at 320 px, with its fixed parts |
-| PLY-9-B | All | **Open.** The notes must cover sending, a failed send and 30 seconds with no answer. For the two reasons that hide the page at once, the message must say whether the page is hidden |
-| PLY-9-C | All | **Open.** The notes must cover the other field errors, such as no reason chosen, a missing or wrong email, and an empty description, with focus on the first one. No reason is chosen when the form opens. Contact fields can be filled by the browser |
-| PLY-9-D | All | **Open.** In the counter-notice form, changing the country changes the court statement. Clear that box when the statement changes, and announce the change politely |
+| PLY-8-A | All | Fixed. The chosen filter has a border of 3.66:1 in light and 6.5:1 in dark, measured on Gifts, History and Shared at 390 px. Was: blocking, a fill of 1.12:1 and 1.27:1 only (WCAG 1.4.11) |
+| PLY-8-B | All | Fixed. The notes and nine new cards cover creating, taking back and claiming: working, failed, and 30 seconds with no answer. Each message says where the credits are |
+| PLY-8-C | All | Fixed. The row menu is named with its gift and date, focus after a gift is taken back is set, and filters announce their result. The form is drawn at 390 and 320 px |
+| PLY-9-A | Phone, tablet | Fixed. The copyright form is drawn at 390 px in light and 320 px in dark, top and end. The title, Close and the buttons stay in view, and scroll with the form when zoomed far in |
+| PLY-9-B | All | Fixed. The notes cover sending, a failed send and 30 seconds with no answer, and say whether the page is hidden |
+| PLY-9-C | All | Fixed. Each field has its own message, focus goes to the first one, no reason is chosen at the start, and contact fields can be filled by the browser |
+| PLY-9-D | All | Fixed. The box is cleared when the statement changes, and the change is shown and announced politely |
+
+Note that does not block: the three child safety cards for sending, failed and no answer leave out two things the notes require, the line about emergency services and a visible Close. While a report is sending, Back is off, so Close is the only way out. Build them from the notes.
 
 #### Compare findings (PLY-10)
 
@@ -541,6 +548,8 @@ Contrast passes in the images sampled: small text is 6.26:1 or higher, and the s
 Notes that do not block: in dark, the played and unplayed parts of the Play in sync track are 2.75:1 against each other. The time beside it says the same, but a darker unplayed part would reach 3:1. The shared comparison has a fixed bar at the top and the bottom on phones. On a short screen or at 400% zoom, let them scroll with the page.
 
 #### Email findings
+
+Round 7 passes ACC-7b, USE-5b, USE-5c and USE-5d, which are new, and USE-5, which has a new Size row, at commit 2f699ea. I ran 25 HTML files in five languages. Text contrast is 6.12:1 or higher in light and 5.42:1 in dark. Nothing scrolls sideways and no label covers its value with text at 200%, from 320 to 640 px. Each has a title in its own language, the right `lang` and one level 1 heading. I looked at four of them at 390 px. The other emails were not run again.
 
 Round 6 passes the emails at commit 2039cea, and again at 21b4b0f, which changes only sample numbers in BIL-4a, BIL-4b and USE-4. I rebuilt all of them and reran every check both times. With text at 200%, no label covers its value and nothing scrolls sideways at 320, 360, 375, 390, 412, 430 or 640 px. Text contrast is 5.63:1 or higher in light and 5.42:1 in dark. I also looked at KEY-6 in English and USE-4 in Japanese at 390 px, and PLY-7b in Portuguese at 320 px, all with text at 200%.
 
