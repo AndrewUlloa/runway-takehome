@@ -61,7 +61,8 @@ export const highlight = (code: string, language: CodeLanguage) => {
       `(?<comment>${comment})`,
       `(?<string>"(?:\\\\.|[^"\\\\])*"|'(?:\\\\.|[^'\\\\])*')`,
       `(?<keyword>\\b(?:${KEYWORDS[language]})\\b)`,
-      "(?<number>(?<![\\w.-])\\d+(?:\\.\\d+)?\\b)",
+      // The end of a shortened key isn't a number.
+      "(?<number>(?<![\\w.…-])\\d+(?:\\.\\d+)?\\b)",
       "(?<function>\\b[A-Za-z_]\\w*(?=\\())",
     ].join("|"),
     "g",

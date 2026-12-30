@@ -479,6 +479,10 @@ main:has(.auth) {
   border-block-start: 1px solid var(--color-border-default);
 }
 
+.amounts dt {
+  color: var(--color-text-secondary);
+}
+
 .amounts dd {
   margin: 0;
   text-align: end;

@@ -1,4 +1,5 @@
 import { useText } from "@repo/shared/content/text";
+import type { KeyActivity } from "@repo/shared/sim/key-activity";
 import type { ApiKey } from "@repo/shared/sim/keys";
 import { viewerOf } from "@repo/shared/sim/organization";
 import { changeKey, disableOld, rotationOf } from "@repo/shared/sim/rotation";
@@ -7,6 +8,7 @@ import { Dialog } from "@repo/shared/ui/dialog";
 import type { ReactNode } from "react";
 import { useOnline } from "../../playground/hooks";
 import type { Update } from "../billing/words";
+import { Facts } from "../Facts";
 import { Failure } from "../settings/use-save";
 import { useAnswer } from "./use-answer";
 
@@ -15,7 +17,7 @@ export function DisableDialog({
   item,
   old = false,
   now,
-  lastUsedAt,
+  activity,
   open,
   onClose,
   onDone,
@@ -26,8 +28,7 @@ export function DisableDialog({
   item: ApiKey;
   old?: boolean;
   now: number;
-  /** Of the key that stops. 0 when nothing has used it. */
-  lastUsedAt: number;
+  activity: KeyActivity;
   open: boolean;
   onClose: () => void;
   onDone: () => void;
@@ -36,10 +37,12 @@ export function DisableDialog({
   returnTo: () => HTMLElement | null;
   update: Update;
 }) {
-  const { t, ago } = useText();
+  const { t, ago, count, number } = useText();
   const online = useOnline();
   const { busy, problem, failure, send } = useAnswer();
   const { id, name, last4 } = item;
+  const { spent, running } = activity;
+  const { lastUsedAt } = old ? activity.old : activity;
   const disable = () =>
     send(() => {
       update((state) =>
@@ -117,7 +120,26 @@ export function DisableDialog({
           {t("The connection dropped. {name} still works.", { name })}
         </Failure>
       ) : (
-        after && <p>{after}</p>
+        <>
+          {!old && lastUsedAt > 0 && (
+            <Facts
+              rows={[
+                [t("Credits, last 24 hours"), number(spent)],
+                [
+                  t("Tasks still running"),
+                  running > 0
+                    ? count(
+                        running,
+                        "{count}, and it will finish",
+                        "{count}, and they will finish",
+                      )
+                    : t("None"),
+                ],
+              ]}
+            />
+          )}
+          {after && <p>{after}</p>}
+        </>
       )}
     </Dialog>
   );

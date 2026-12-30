@@ -118,6 +118,26 @@ describe("billing examples", () => {
     }
   });
 
+  it("stay the same whatever the visitor did", () => {
+    const bought = pay(sample, 200, { card: "8210", auto: true, now: NOW });
+    const busy: DemoState = {
+      ...changeBilling(bought, {
+        autobilling: USUAL,
+        added: true,
+        tries: [{ at: NOW, credits: 20_000, number: 1 }],
+        returned: [{ at: NOW, credits: 90, request: "1a2b" }],
+      }),
+      gifts: { code: 500 },
+    };
+    for (const id of EXAMPLES) {
+      const own = billingExample(sample, id, NOW);
+      expect(billingExample(busy, id, NOW)).toEqual(own);
+      expect(failuresOf(own)).toHaveLength(
+        { failed: 1, second: 2, stopped: 3, expired: 1 }[id as string] ?? 0,
+      );
+    }
+  });
+
   it("have the figures in the design", () => {
     const tier = purchaseLimit(billingExample(sample, "tier", NOW), NOW);
     expect(tier).toMatchObject({ tier: 5, left: 6, next: { dollars: 5000 } });
