@@ -36,7 +36,34 @@ export interface ApiKey {
   caps?: Cap[];
   /** The last time it was rotated. */
   rotation?: Rotation;
+  /** Set when the full key was found in public, and Runway disabled it. */
+  leak?: Leak;
+  /** Set when a key suddenly sends far more than usual. */
+  unusual?: Unusual;
 }
+
+export interface Leak {
+  /** The file it was found in. */
+  file: string;
+  at: number;
+  /** Someone made a new key instead. */
+  replaced: boolean;
+}
+
+export interface Unusual {
+  /** Requests in the last hour. */
+  sent: number;
+  /** What it sends in most hours. */
+  usual: number;
+  /** Where most of it came from. */
+  app: string;
+  /** Someone said that it's theirs. */
+  expected: boolean;
+}
+
+/** Nobody has said yet whose traffic it is. */
+export const isUnusual = ({ disabledAt, unusual }: ApiKey) =>
+  disabledAt === null && unusual !== undefined && !unusual.expected;
 
 /** The old key after a rotation. The key itself holds the new one. */
 export interface Rotation {

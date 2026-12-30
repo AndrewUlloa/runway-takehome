@@ -2,6 +2,7 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText, type Words } from "@repo/shared/content/text";
+import { isListExample } from "@repo/shared/sim/key-activity";
 import { currentProject } from "@repo/shared/sim/projects";
 import { isArchived } from "@repo/shared/sim/settings";
 import { ButtonLink } from "@repo/shared/ui/button";
@@ -12,6 +13,7 @@ import { Leavers } from "../team/Leavers";
 import { useAccount } from "../use-account";
 import { useQuery } from "../use-query";
 import { KeyDetail } from "./KeyDetail";
+import { KeysInExample } from "./KeysInExample";
 
 /** The list, or one key at `?key=`. */
 export const KeyPages = localized(function KeyPages({
@@ -22,7 +24,9 @@ export const KeyPages = localized(function KeyPages({
   teamWords?: Words;
 }) {
   const { t, to } = useText();
-  const id = useQuery().get("key");
+  const query = useQuery();
+  const id = query.get("key");
+  const example = query.get("example");
   const state = useAccount();
   const from = useRef<string>(undefined);
 
@@ -41,6 +45,12 @@ export const KeyPages = localized(function KeyPages({
     }
   }, [id]);
 
+  if (isListExample(example))
+    return (
+      state && (
+        <KeysInExample account={state} id={example} key={example} keyId={id} />
+      )
+    );
   if (!id)
     return (
       <>

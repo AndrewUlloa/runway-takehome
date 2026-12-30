@@ -1,5 +1,5 @@
 import type { Text } from "@repo/shared/content/text";
-import type { ApiKey } from "@repo/shared/sim/keys";
+import { type ApiKey, isUnusual } from "@repo/shared/sim/keys";
 import { daysUntil, HOUR_MS } from "@repo/shared/sim/rotation";
 
 /** From here a key that expires comes with a warning. */
@@ -30,26 +30,73 @@ export const remindersFor = (time: number, now: number, { t }: Text) => {
 export const hasExpired = ({ expiresAt }: ApiKey, now: number) =>
   expiresAt !== null && expiresAt <= now;
 
-/** The badge. */
-export function statusOf(
+export const KEY_STATUSES = [
+  "active",
+  "expiring",
+  "rotating",
+  "unusual",
+  "unused",
+  "capped",
+  "expired",
+  "disabled",
+] as const;
+export type KeyStatus = (typeof KEY_STATUSES)[number];
+
+const TONES = {
+  active: "success",
+  expiring: "warning",
+  rotating: "info",
+  unusual: "warning",
+  unused: "neutral",
+  capped: "danger",
+  expired: "danger",
+  disabled: "neutral",
+} as const satisfies Record<KeyStatus, string>;
+
+/** Someone has to do something about these. */
+export const NEEDS_ATTENTION: readonly KeyStatus[] = [
+  "expiring",
+  "unusual",
+  "capped",
+  "expired",
+];
+
+export const statusName = (status: KeyStatus, { t }: Text) =>
+  ({
+    active: t("Active"),
+    expiring: t("Expiring"),
+    rotating: t("Rotating"),
+    unusual: t("Unusual use"),
+    unused: t("Unused"),
+    capped: t("Cap reached"),
+    expired: t("Expired"),
+    disabled: t("Disabled"),
+  })[status];
+
+interface Now {
+  now: number;
+  used: boolean;
+  capped: boolean;
+  rotating: boolean;
+}
+
+function readStatus(
   key: ApiKey,
-  {
-    now,
-    used,
-    capped,
-    rotating,
-  }: { now: number; used: boolean; capped: boolean; rotating: boolean },
-  { t }: Text,
-) {
-  if (key.disabledAt !== null)
-    return { tone: "neutral", label: t("Disabled") } as const;
-  if (hasExpired(key, now))
-    return { tone: "danger", label: t("Expired") } as const;
-  if (capped) return { tone: "danger", label: t("Cap reached") } as const;
-  if (rotating) return { tone: "info", label: t("Rotating") } as const;
+  { now, used, capped, rotating }: Now,
+): KeyStatus {
+  if (key.disabledAt !== null) return "disabled";
+  if (hasExpired(key, now)) return "expired";
+  if (capped) return "capped";
+  if (isUnusual(key)) return "unusual";
+  if (rotating) return "rotating";
   if (key.expiresAt !== null && daysUntil(key.expiresAt, now) <= EXPIRING_DAYS)
-    return { tone: "warning", label: t("Expiring") } as const;
-  return used
-    ? ({ tone: "success", label: t("Active") } as const)
-    : ({ tone: "neutral", label: t("Unused") } as const);
+    return "expiring";
+  return used ? "active" : "unused";
+}
+
+/** The badge. */
+export function statusOf(key: ApiKey, at: Now, text: Text) {
+  const status = readStatus(key, at);
+  const tone = key.leak ? "danger" : TONES[status];
+  return { status, tone, label: statusName(status, text) };
 }

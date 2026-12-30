@@ -3,7 +3,6 @@
 import { stopwatch } from "@repo/shared/content/format";
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
-import { cn } from "@repo/shared/lib/utils";
 import {
   type ApiRequest,
   CONSOLE_MODELS,
@@ -15,14 +14,14 @@ import {
 import { matching } from "@repo/shared/sim/console/usage";
 import { Badge } from "@repo/shared/ui/badge";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
-import { buttonVariants } from "@repo/shared/ui/button-variants";
-import { ChevronRight, Pause, Play, Search, X } from "lucide-react";
-import { type MouseEvent, useEffect, useMemo, useRef, useState } from "react";
+import { ChevronRight, Pause, Play } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useOnline } from "../../playground/hooks";
 import { ALL, EnvironmentFilter, Filter, KeyFilter } from "../Filter";
 import { Loading, Message } from "../Message";
 import { Notice } from "../Notice";
 import { SampleButton } from "../SampleButton";
+import { SearchFilter } from "../SearchFilter";
 import { type Console, keyName, useClock, useConsole } from "../use-console";
 import { openInPlace, setQuery, useEnvironment, useQuery } from "../use-query";
 import { RequestDetail } from "./RequestDetail";
@@ -68,10 +67,9 @@ function RequestList({
   const [heldAt, setHeldAt] = useState<number | null>(null);
   const [length, setLength] = useState(PAGE);
   const [search, setSearch] = useState("");
-  const [searching, setSearching] = useState(false);
+  /** Changes when the filters are cleared, which closes the search. */
+  const [cleared, setCleared] = useState(0);
   const list = useRef<HTMLDivElement>(null);
-  const field = useRef<HTMLInputElement>(null);
-  const opener = useRef<HTMLButtonElement>(null);
 
   // Back from a request, focus returns to its row.
   useEffect(() => {
@@ -139,8 +137,12 @@ function RequestList({
 
   const clear = () => {
     setSearch("");
-    setSearching(false);
+    setCleared((current) => current + 1);
     setQuery({ status: null, key: null, model: null, environment: null });
+    // The button that clears them goes away.
+    requestAnimationFrame(() =>
+      document.getElementById("search-requests")?.focus(),
+    );
   };
 
   if (all.length === 0)
@@ -222,57 +224,14 @@ function RequestList({
       <div className="console-stack">
         <fieldset className="filters">
           <legend className="visually-hidden">{t("Filters")}</legend>
-          {searching ? (
-            <div className="search-field">
-              <Search aria-hidden size={16} strokeWidth={1.5} />
-              <input
-                aria-label={t("Search by request ID")}
-                autoComplete="off"
-                // biome-ignore lint/a11y/noAutofocus: the button that had focus becomes this field
-                autoFocus
-                onChange={(event) => setSearch(event.target.value)}
-                onKeyDown={(event) => {
-                  if (event.key !== "Escape") return;
-                  setSearch("");
-                  setSearching(false);
-                  requestAnimationFrame(() => opener.current?.focus());
-                }}
-                ref={field}
-                spellCheck={false}
-                value={search}
-              />
-              <button
-                aria-label={search ? t("Clear search") : t("Close search")}
-                className={cn(buttonVariants({ size: "icon" }), "absolute!")}
-                data-slot="button"
-                onClick={() => {
-                  if (search) {
-                    setSearch("");
-                    field.current?.focus();
-                    return;
-                  }
-                  setSearching(false);
-                  requestAnimationFrame(() => opener.current?.focus());
-                }}
-                type="button"
-              >
-                <X aria-hidden size={16} strokeWidth={1.5} />
-              </button>
-            </div>
-          ) : (
-            <Button
-              aria-label={t("Search by request ID")}
-              blocked={!online}
-              className="max-md:px-3!"
-              onClick={() => setSearching(true)}
-              ref={opener}
-              size="page"
-              variant="secondary"
-            >
-              <Search aria-hidden size={16} strokeWidth={1.5} />
-              <span className="max-md:hidden">{t("Search by request ID")}</span>
-            </Button>
-          )}
+          <SearchFilter
+            blocked={!online}
+            id="search-requests"
+            key={cleared}
+            label={t("Search by request ID")}
+            onChange={setSearch}
+            value={search}
+          />
           <span className="md:hidden">
             <EnvironmentFilter disabled={!online} />
           </span>

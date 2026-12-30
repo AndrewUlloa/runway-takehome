@@ -1,7 +1,12 @@
 // What a key's own page shows about its requests, and the examples of the days
 // when a key needs attention.
 
-import { isOpen, lastUpdate, requestsOf } from "./console/ledger";
+import {
+  type ApiRequest,
+  isOpen,
+  lastUpdate,
+  requestsOf,
+} from "./console/ledger";
 import { loadSample } from "./console/load-sample";
 import { type ApiKey, DAY_MS } from "./keys";
 import { changeOrganization } from "./organization";
@@ -24,7 +29,7 @@ export interface KeyActivity {
   lastUsedAt: number;
   /** Requests in the last 24 hours. */
   day: number;
-  /** Credits in the last 24 hours. */
+  /** Credits in the 24 hours before the last hourly update. */
   spent: number;
   /** Tasks that haven't finished. */
   running: number;
@@ -38,6 +43,30 @@ const hoursBefore = (now: number, countIn: (start: number) => number) =>
     const start = lastUpdate(now) - (index + 1) * HOUR_MS;
     return { start, made: countIn(start) };
   });
+
+const spentIn = (requests: readonly ApiRequest[], now: number) => {
+  const updated = lastUpdate(now);
+  return requests
+    .filter(
+      ({ trial, sentAt }) =>
+        !trial && sentAt >= updated - DAY_MS && sentAt < updated,
+    )
+    .reduce((sum, { charged }) => sum + charged, 0);
+};
+
+/** Credits that each key of a project used in the last 24 hours. */
+export function spentByKey(state: DemoState, projectId: string, now: number) {
+  const requests = requestsOf(state, projectId, now, 2);
+  return new Map(
+    state.keys.map(({ id }) => [
+      id,
+      spentIn(
+        requests.filter(({ keyId }) => keyId === id),
+        now,
+      ),
+    ]),
+  );
+}
 
 export function activityOf(
   state: DemoState,
@@ -65,16 +94,31 @@ export function activityOf(
     ),
     lastUsedAt: Math.max(key.lastUsedAt ?? 0, requests[0]?.sentAt ?? 0),
     day: today.length,
-    spent: today
-      .filter(({ trial }) => !trial)
-      .reduce((sum, { charged }) => sum + charged, 0),
+    spent: spentIn(requests, now),
     running: requests.filter(isOpen).length,
     old: used(requests.filter((one) => usedOldKey(key, one))),
     fresh: used(requests.filter((one) => !usedOldKey(key, one))),
   };
 }
 
+/** These show on the list of keys too. */
+export const LIST_EXAMPLES = ["leaked", "unusual"] as const;
+export type ListExampleId = (typeof LIST_EXAMPLES)[number];
+
+export const isListExample = (id: string | null): id is ListExampleId =>
+  LIST_EXAMPLES.includes(id as ListExampleId);
+
+const WEB = "sample-production-web";
+const WORKER = "sample-render-worker";
+
+/** The key that each of them is about. */
+export const LISTED_KEYS: Record<ListExampleId, string> = {
+  leaked: WORKER,
+  unusual: WEB,
+};
+
 export const KEY_EXAMPLES = [
+  ...LIST_EXAMPLES,
   "tomorrow",
   "failing",
   "unused",
@@ -137,8 +181,8 @@ export function keyExample(
       },
     };
   };
-  const web = "sample-production-web";
-  const worker = "sample-render-worker";
+  const web = WEB;
+  const worker = WORKER;
   const load = "sample-load-test";
   const busy = [51, 52, 47, 55, 49, 44];
   const steady = [26, 27, 24, 29, 25, 23];
@@ -151,6 +195,32 @@ export function keyExample(
       { expiresAt: endOfDay(now + DAY_MS) },
       { day: 612, spent: 642, running: 2 },
     );
+  if (id === "leaked") {
+    const at = minutes(18);
+    return from(
+      worker,
+      [21, 27, 24, 29, 25, 23],
+      {
+        lastUsedAt: at,
+        disabledAt: at,
+        disabledBy: "Runway",
+        leak: { file: "config.js", at, replaced: false },
+      },
+      { lastUsedAt: at, day: 612, spent: 642 },
+    );
+  }
+  if (id === "unusual") {
+    const lastUsedAt = minutes(2);
+    return from(
+      web,
+      [6200, ...busy.slice(1)],
+      {
+        lastUsedAt,
+        unusual: { sent: 6200, usual: 50, app: "curl", expected: false },
+      },
+      { lastUsedAt, day: 7360, spent: 3480, running: 3 },
+    );
+  }
   if (id === "failing")
     return from(
       "sample-hackathon",

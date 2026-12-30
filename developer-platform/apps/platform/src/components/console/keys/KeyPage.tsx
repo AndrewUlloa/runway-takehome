@@ -2,8 +2,12 @@ import { capitalize } from "@repo/shared/content/format";
 import { ROUTES } from "@repo/shared/content/links";
 import { useText } from "@repo/shared/content/text";
 import { capUse } from "@repo/shared/sim/console/ledger";
-import { activityOf, type KeyExample } from "@repo/shared/sim/key-activity";
-import type { ApiKey } from "@repo/shared/sim/keys";
+import {
+  activityOf,
+  type KeyExample,
+  type ListExampleId,
+} from "@repo/shared/sim/key-activity";
+import { type ApiKey, isUnusual } from "@repo/shared/sim/keys";
 import type { Capped } from "@repo/shared/sim/limits";
 import { isTeam, keeperOf, may, viewerOf } from "@repo/shared/sim/organization";
 import { FIRST_PROJECT } from "@repo/shared/sim/projects";
@@ -54,6 +58,7 @@ import { KeySettings } from "./KeySettings";
 import { NameDialog } from "./NameDialog";
 import { RotateDialog } from "./RotateDialog";
 import { Switching } from "./Switching";
+import { YourTraffic } from "./UnusualUse";
 import { useAnswer } from "./use-answer";
 import { hasExpired, statusOf } from "./words";
 
@@ -66,6 +71,7 @@ export function KeyPage({
   state,
   update,
   example,
+  stay = null,
   back,
   title,
 }: {
@@ -74,6 +80,8 @@ export function KeyPage({
   update: Update;
   /** Set when these aren't the visitor's own keys. */
   example?: KeyExample;
+  /** The example that the list keeps when a replacement is made there. */
+  stay?: ListExampleId | null;
   back: ReactNode;
   title: RefObject<HTMLHeadingElement | null>;
 }) {
@@ -91,6 +99,7 @@ export function KeyPage({
   const more = useRef<HTMLButtonElement>(null);
   const notice = useRef<HTMLElement>(null);
   const switching = useRef<HTMLHeadingElement>(null);
+  const traffic = useRef<HTMLHeadingElement>(null);
   /** The button that opened the dialog. */
   const opener = useRef<HTMLElement | null>(null);
 
@@ -186,9 +195,31 @@ export function KeyPage({
       setNews({ kind: "longer" });
     });
 
+  const replace = allowed
+    ? () =>
+        setQuery(
+          { key: null, example: stay, create: "", replace: item.id },
+          true,
+        )
+    : undefined;
+  const setExpected = (expected: boolean) =>
+    update((current) =>
+      changeKey(current, item.id, (key) => ({
+        ...key,
+        unusual: key.unusual && { ...key.unusual, expected },
+      })),
+    );
+  const undo = () => {
+    setExpected(false);
+    setNews(null);
+    // The button goes away with its message.
+    requestAnimationFrame(() => traffic.current?.focus());
+  };
+
   // A dialog moves focus to its message by itself. This one has no dialog.
   useEffect(() => {
-    if (news?.kind === "longer") notice.current?.focus();
+    if (news?.kind === "longer" || news?.kind === "expected")
+      notice.current?.focus();
   }, [news]);
 
   const facts: [string, string][] = [
@@ -198,13 +229,16 @@ export function KeyPage({
     ],
   ];
   if (isTeam(state)) facts.push([t("Belongs to"), keeperOf(state, item)]);
+  const disabledOn = {
+    day: capitalize(sinceDay(item.disabledAt ?? now)),
+    time: clock(item.disabledAt ?? now),
+  };
   if (item.disabledAt !== null)
     facts.push([
       t("Disabled"),
-      t("{day} at {time}, by you", {
-        day: capitalize(sinceDay(item.disabledAt)),
-        time: clock(item.disabledAt),
-      }),
+      item.leak
+        ? t("{day}, {time}, by Runway", disabledOn)
+        : t("{day} at {time}, by you", disabledOn),
     ]);
   facts.push(
     [
@@ -239,15 +273,8 @@ export function KeyPage({
         now={now}
         onCap={act("cap", caps)}
         onExpiry={act("expiry", changes)}
-        onReplace={
-          allowed
-            ? () =>
-                setQuery(
-                  { key: null, example: null, create: "", replace: item.id },
-                  true,
-                )
-            : undefined
-        }
+        onReplace={replace}
+        onUndo={undo}
         online={online}
         onRotate={act("rotate", canRotate)}
       />
@@ -346,8 +373,26 @@ export function KeyPage({
           titleRef={switching}
         />
       )}
+      {item.unusual && isUnusual(item) && changes && replace && (
+        <YourTraffic
+          onDisable={() => show("disable")}
+          onExpected={() => {
+            setExpected(true);
+            setNews({ kind: "expected" });
+          }}
+          onReplace={replace}
+          online={online}
+          titleRef={traffic}
+          unusual={item.unusual}
+        />
+      )}
       <div className="key-body">
-        <KeyHours failing={failing} hours={activity.hours} href={usageLink} />
+        <KeyHours
+          failing={failing}
+          hours={activity.hours}
+          href={usageLink}
+          usual={isUnusual(item) ? item.unusual?.usual : undefined}
+        />
         <div className="key-side">
           <KeySettings
             capped={capped}
@@ -427,6 +472,7 @@ export function KeyPage({
               kind: opened.kind === "disable" ? "disabled" : "old-disabled",
             })
           }
+          onReplace={replace}
           onRotate={act("rotate", canRotate)}
         />
       )}

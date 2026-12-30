@@ -333,6 +333,10 @@ describe("translated pages", () => {
       ],
       "apps/platform/src/components/console/HeaderState.tsx": [],
       "apps/platform/src/components/console/Offline.tsx": ["shared"],
+      "apps/platform/src/components/console/SearchFilter.tsx": [
+        "shared",
+        "console",
+      ],
       "apps/platform/src/components/console/RoleNote.tsx": [
         "shared",
         "console",
@@ -824,6 +828,36 @@ describe("translated pages", () => {
         "key",
       ],
       "apps/platform/src/components/console/keys/KeyDetail.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/KeysInExample.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/Leaked.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/UnusualUse.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/KeyFilters.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/KeyTable.tsx": [
         "shared",
         "console",
         "keys",
