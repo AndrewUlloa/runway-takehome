@@ -217,11 +217,15 @@ Commit d6cc8b0, sign up to credits at 390, 768, 1024 and 1440. The start of each
 
 The playground waits for its final drawings.
 
-Ask AI was checked at 390 to 1920 in both themes: empty, typed, looking and answered. Two small findings: a long code line is cut with no fade in the 360 panel, and the link under an answer is blue while the page's links are not. The other states have not been seen.
+Ask AI passes at commit d46006c (PR 23). It was first checked at 390 to 1920 in both themes. Two findings are fixed: long code lines now fade at the edge, and links in answers match the page. The no answer, error, stopped, long conversation and wide panel states pass too.
 
-### Blog post previews, 30 December 2026
+### Blog post, 30 December 2026
 
-Five partial previews were checked. Two findings: code colors in the build log and the pattern, and a gray Copy label. The post has no rounded shell because it follows Runway's own post layout. The full boards still need a review.
+All 42 captures of the web page were viewed, top to bottom, at 390, 768 and 1440 in both themes. 768 and 1440 pass. At 390, long code lines are cut at the panel's edge with no fade. The post has no rounded shell on purpose, because it follows Runway's own post layout.
+
+### Japanese and Korean card titles, 30 December 2026
+
+English titles on the Japanese and Korean images of Characters, Model Routers, Recipes and Workflows now sit exactly where they do on the English ones, in the stills and the videos.
 
 ### Site menu in the design system, 29 December 2026
 
