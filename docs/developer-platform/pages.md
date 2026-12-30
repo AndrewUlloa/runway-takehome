@@ -21,7 +21,7 @@ Rules for going live:
 
 | Group | Builder | Blocked by | Next |
 | --- | --- | --- | --- |
-| 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Home, usage, Requests, projects and low balance are built in English (`510bda8`) and wait for translations. Log in, support and key detail are left. Keyboard, screen reader and zoom checks need the built pages |
+| 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Every page is now built. Home, usage, Requests, projects and low balance (PR 32) are about to be published through PR 35. Log in, reset password, support and key detail (PR 36, `66239cd`) follow. Translations are left. Keyboard, screen reader and zoom checks need the built pages |
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility hasn't reviewed the new export | 20 pages are live. The API reference's 75 pages (PR 30) are next. 22 more guides (PR 31) now have the correction to who owns credits and limits, and are ready to publish |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
 | 4. Playground, other pages | Build the working playground | Visual and accessibility reviews of the corrected drawings. In flow, gifts, compare and shared links fail (P18 to P20) | Six pages are built (PR 29). Compare them with the corrected drawings, build Past runs, then publish |
@@ -49,12 +49,12 @@ All but the component reference also exist in Japanese, Korean, French and Brazi
 | --- | --- | --- | --- | --- | --- |
 | Home | ACC-Home | Pass | Pass, reviewed with BIL-4 | Pass | Built, PR 32 |
 | Usage | USE-1 | Pass | Pass | Pass | Built, PR 32 |
-| Log in and reset password | ACC-2 | Pass | Pass | Pass | No |
-| Contact support | ACC-9 | Pass | Pass | Pass | No |
+| Log in and reset password | ACC-2 | Pass | Pass | Pass | Built, PR 36 |
+| Contact support | ACC-9 | Pass | Pass | Pass | Built, PR 36 |
 | Create and switch projects | PRJ-1 | Pass | Pass | Pass | Built, PR 32 |
 | Requests and request detail | USE-3, POL-1 | Pass | Pass | Pass | Built, PR 32 |
 | Low and empty balance | BIL-4 | Pass | Pass | Pass | Built, PR 32 |
-| Key detail | KEY-4 | Pass | Pass | Pass | No |
+| Key detail | KEY-4 | Pass | Pass | Pass | Built, PR 36 |
 
 ## 2. Docs
 
@@ -128,7 +128,7 @@ All five languages: only the Quickstart is translated. Every other docs page sti
 
 All of these but Past runs are built in all five languages in PR 29, a draft. The corrected drawings landed at 00:43 UTC (`6768b99`). The build has to match them, and their designs have to pass. A Vercel preview has to check the Markdown response at `/share/k7p2m` before they are published. Past runs is drawn, and is built next.
 
-Three differences from the drawings to settle: the demo's gift comes from Sam Rivera, because everyone is signed in as Maya Chen. Results are labeled stills with no video player, because the demo has no sample videos. "Log in and claim" waits for the log in page.
+Three differences from the drawings to settle: the demo's gift comes from Sam Rivera, because everyone is signed in as Maya Chen. Results are labeled stills with no video player, because the demo has no sample videos. "Log in and claim" can now open the log in page, built in PR 36.
 
 The visual failures are five findings for the playground as a whole, not one for each page. Some screens also have no tablet picture.
 
