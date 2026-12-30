@@ -42,9 +42,10 @@ export const buttonVariants = cva(
         pill: "text-secondary min-h-8 rounded-full ps-2.5 pe-3",
         /** For a whole question, which can take two lines. */
         wrap: "text-primary min-h-8 justify-start rounded-xl px-3 py-1.5 text-start",
-        /** An icon alone on phones, where the header has no room for a label. */
+        /** As tall as the header's other links, and an icon among its icons
+         * where they have no labels either. */
         header:
-          "text-primary min-h-10 rounded-xl px-4 max-md:size-8 max-md:min-h-8 max-md:rounded-md max-md:px-0",
+          "text-primary min-h-10 rounded-md px-3 max-lg:size-8 max-lg:min-h-8 max-lg:px-0",
         // Ends the "On this page" bar.
         attached:
           "-ms-px min-h-[calc(var(--size-touch-target)+2px)] w-11 rounded-e-lg border-control-border-accessible bg-transparent",

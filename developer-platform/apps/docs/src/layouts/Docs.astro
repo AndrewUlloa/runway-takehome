@@ -64,7 +64,7 @@ const home = resolve(ROUTES.home, lang) ?? localPath(ROUTES.quickstart, lang);
     <div class="search-trigger"><Search client:load words={wordsFor(lang, "shared", "search")} /></div>
     <div class="site-actions">
       {/* Translated tabs need the room on small laptops, and the footer has this link too. */}
-      <a class={cn(buttonVariants(), lang !== "en" && "max-[1099px]:hidden")} data-slot="button" href={localPath(ROUTES.playground, lang)}>
+      <a class={cn(buttonVariants({ size: "header" }), lang !== "en" && "max-[1099px]:hidden")} data-slot="button" href={localPath(ROUTES.playground, lang)}>
         {t("Playground")}
         <ArrowUpRight aria-hidden size={16} strokeWidth={1.5} />
       </a>
