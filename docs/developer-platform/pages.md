@@ -1,12 +1,12 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 03:30 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 03:37 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
 ## How to read this
 
-- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `75496fd`, live by 03:20 UTC. Every planned page is in it. Still to publish: the page feedback form (PR 80), the translated model pages and release posts (PR 84 and 85, merged), and the role fixes for D18. The demo thread checked 730 pages of `75496fd` locally at four widths, and 135 more signed in. "Test the live demo site" opened every address and link there with no dead links, and all 788 pages fit at five widths. Two small findings are open: Overview and Home disagree on how long credits last (D19), and searching the docs for "rotate key" finds nothing. Not tested: Safari, Firefox, phones, tablets, screen readers and translation quality. The full list is in `review/live-site.md` in the project files.
+- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `75496fd`, live by 03:20 UTC. Every planned page is in it. Still to publish: the page feedback form (PR 80), the translated model pages and release posts (PR 84 and 85, merged), and the role fixes for D18. The demo thread checked 730 pages of `75496fd` locally at four widths, and 135 more signed in. "Test the live demo site" opened every address and link there with no dead links, and all 788 pages fit at five widths. Two small findings are open: Overview and Home disagree on how long credits last (D19), and searching the docs for "rotate key" finds nothing (fixed in PR 86, not live yet). Not tested: Safari, Firefox, phones, tablets, screen readers and translation quality. The full list is in `review/live-site.md` in the project files.
 - **Visual**, **Flow** and **Access.** are the three design reviews. A design is final when all three pass the same version. "Open" means a review is unfinished or waiting on a small fix. "Fail" means a finding has to be fixed first.
 - **Not drawn** means no screen has been submitted for review.
 
@@ -25,7 +25,7 @@ Rules for going live:
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | Nothing. The docs drawings are finished. All nine flows, DOC-1 to DOC-9, pass accessibility at every size. The second visual review passes, with nothing open | Every page is live, and 79 guides and other docs pages are in all five languages. The translated model pages (PR 84) go out in the next publish. The API reference is in English only |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. The DOC-4 drawings pass the visual review | The translated posts (PR 85) go out in the next publish |
 | 4. Playground, other pages | Build the working playground | One major finding, D18: people whose role doesn't allow it can still run requests and gift credits | Every page is live, including the ID check and decisions on reported shared pages. The state for no answer after 30 seconds isn't built, and a lawyer has to approve the counter-notice wording |
-| 5. Console, later pages | Build remaining console pages | One major finding, D18: Security, Project settings, Webhooks, Model Routers and Contract let people do what their role doesn't allow. Two minor ones, D19 and D20, and a missing link from Billing to Gifts (D10) | Every page is live in all five languages. The console pages thread is fixing these, and the flow review rechecks as each of the six sample people |
+| 5. Console, later pages | Build remaining console pages | One major finding, D18: Security, Project settings, Webhooks, Model Routers and Contract let people do what their role doesn't allow. Two minor ones, D19 and D20, and a missing link from Billing to Gifts (D10) | Every page is live in all five languages. The fixes are in PR 87 and 88, not merged yet, and the flow review rechecks as each of the six sample people |
 | 6. Enterprise | Build remaining console pages | D18, on Security and Contract | Every page is live. All five flows pass all three reviews |
 
 ## Live now
@@ -39,7 +39,7 @@ Rules for going live:
 | Playground | `/playground` | PLY-1 to PLY-5 | Pass | Pass, on the corrected drawings | Pass, PLY-1 to PLY-4 | Passes |
 | Component reference | `/components` | None | Not applicable | Not applicable | Not applicable | Not reviewed |
 
-The built pages were checked again in local builds, up to `3a5c948` for the console and `f279af1` for the playground. Webhooks, changed terms, email settings, policy, exports, the ID check, sending gifts, sharing and the Shared list pass. The gift page and the shared page with its reports pass at `828a4f0` (PR 77). The Shared list and the decision pages pass at `bdc51a3`. The playground menu passes in all five languages at `2f32514`, and no blocking finding is open. Still to check: billing, limits, members and approvals, Performance with its new chart, key expiry and caps, Enterprise setup and the new organization Overview. BLD-V, Disable key while offline, is fixed in PR 69 and waits for a recheck. The menu button that was empty with high contrast colors (BLD-AF) is fixed there too. No real screen reader, Safari, Firefox or phone has been used yet.
+The built pages were checked again in local builds, up to `3a5c948` for the console and `f279af1` for the playground. Webhooks, changed terms, email settings, policy, exports, the ID check, sending gifts, sharing and the Shared list pass. The gift page and the shared page with its reports pass at `828a4f0` (PR 77). The Shared list and the decision pages pass at `bdc51a3`. The playground menu passes in all five languages at `2f32514`, and no blocking finding is open there. The rest of the console was checked at `2f32514` and passes, BLD-V included, except for three small blocking findings: going back to "Your account" in the example picker loses keyboard focus on Billing, Limits and Performance (BLD-AK), console pages have no title while the organization is closed (BLD-AL), and two Enterprise buttons have names that don't match their labels (BLD-AM). The threads that built those pages have reopened and are fixing them. Receipt PDF files aren't checked. The menu button that was empty with high contrast colors (BLD-AF) is fixed there too. No real screen reader, Safari, Firefox or phone has been used yet.
 
 All but the component reference also exist in Japanese, Korean, French and Brazilian Portuguese. `llms.txt`, `llms-full.txt`, `openapi.json`, the Markdown versions and the agent skill are live too.
 
@@ -64,7 +64,7 @@ The templates are reviewed, not each page. All docs templates pass the visual an
 | --- | --- | --- |
 | Docs home, guide, concept, recipe, reference, policy | DOC-1 | Pass, in PR 31. S15 and S27, the last minor points, are corrected in PR 38, to be checked |
 | Model list and model page | DOC-3 | Pass |
-| Copy for LLMs, search, feedback | DOC-2, DOC-6, DOC-7 | Pass as designs. The page feedback form (DOC-7) is built in PR 80 (`6bb30d1`) and passes the flow review, with one minor finding on the thank-you text (D17). Its accessibility check is next. Until it is published, the site only has Yes and No |
+| Copy for LLMs, search, feedback | DOC-2, DOC-6, DOC-7 | Pass as designs. The page feedback form (DOC-7) is built in PR 80 (`6bb30d1`) and passes the flow review, with one minor finding on the thank-you text (D17). It passes accessibility at `e4b35f8`. Until it is published, the site only has Yes and No |
 
 The Quickstart and these 20 pages went live first:
 
