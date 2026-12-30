@@ -3,7 +3,7 @@
 // the tags into the head.
 
 import { LOCALES } from "../content/locales";
-import type { Page } from "../content/page";
+import { markdownPath, type Page } from "../content/page";
 import { structuredData } from "../content/schema";
 import { absolute, HIDDEN } from "../content/site";
 import { type Card, socialTags } from "../content/social";
@@ -41,7 +41,11 @@ export function Head({ page, card, ...props }: Props) {
       {page && (
         <>
           <link href={absolute(page.path)} rel="canonical" />
-          <link href={`${page.path}.md`} rel="alternate" type="text/markdown" />
+          <link
+            href={markdownPath(page.path)}
+            rel="alternate"
+            type="text/markdown"
+          />
           {page.versions.map(({ lang, path }) => (
             <link
               href={absolute(path)}
