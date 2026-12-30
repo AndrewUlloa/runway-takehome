@@ -22008,7 +22008,7 @@
     },
     "You left {organization}": {
       "ja": "{organization}から退出しました",
-      "ko": "{organization}에서 나왔습니다",
+      "ko": "{organization}에서 나갔습니다",
       "fr": "Vous avez quitté {organization}",
       "pt-br": "Você saiu de {organization}"
     },
@@ -24576,7 +24576,7 @@
     },
     "You left": {
       "ja": "退出しました",
-      "ko": "나왔습니다",
+      "ko": "나갔습니다",
       "fr": "Vous avez quitté l’organisation",
       "pt-br": "Você saiu"
     }
