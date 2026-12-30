@@ -1,6 +1,6 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 00:47 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 00:50 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
@@ -22,7 +22,7 @@ Rules for going live:
 | Group | Builder | Blocked by | Next |
 | --- | --- | --- | --- |
 | 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Home, usage, Requests, projects and low balance are built in English (`510bda8`) and wait for translations. Log in, support and key detail are left. Keyboard, screen reader and zoom checks need the built pages |
-| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | 20 pages are live. The API reference's 75 pages (PR 30) are next. 22 more guides (PR 31) now have the correction to who owns credits and limits, and are ready to publish |
+| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility hasn't reviewed the new export | 20 pages are live. The API reference's 75 pages (PR 30) are next. 22 more guides (PR 31) now have the correction to who owns credits and limits, and are ready to publish |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
 | 4. Playground, other pages | Build the working playground | Visual and accessibility reviews of the corrected drawings. In flow, gifts, compare and shared links fail (P18 to P20) | Six pages are built (PR 29). Compare them with the corrected drawings, build Past runs, then publish |
 | 5. Console, later pages | Build remaining console pages | Design. Flow review has started: 15 of the 19 flows it has read pass. Visual and accessibility reviews haven't started, so this is the longest wait in the plan | Three threads now draw them: Design API key console (keys, usage, limits, billing), Design members, policy and connections, and Design Enterprise and organization pages |
@@ -32,7 +32,7 @@ Rules for going live:
 
 | Page | Address | Flow | Visual | Flow review | Access. | Access. on the built page |
 | --- | --- | --- | --- | --- | --- | --- |
-| Quickstart | `/guides/quickstart` | DOC-1 | Open | Fail | Open | Fails at all sizes |
+| Quickstart | `/guides/quickstart` | DOC-1 | Open | Pass, at PR 31 | Open | Fails at all sizes |
 | Sign up | `/sign-up` | ACC-1 | Pass | Pass | Pass | Passes on phone and desktop, fails on tablet |
 | API keys | `/console/keys` | KEY-1, KEY-4 | Pass | Pass | Pass | Fails at all sizes |
 | Add credits | `/console/billing` | BIL-1 | Pass | Pass | Pass | Passes |
@@ -62,7 +62,7 @@ The templates are reviewed, not each page. All docs templates share these result
 
 | Template | Flow | Flow review |
 | --- | --- | --- |
-| Docs home, guide, concept, recipe, reference, policy | DOC-1 | Fail (S5, S9, S14 and S15. S10 to S13, S24 and S25 are corrected in PR 31, to be checked. S15 comes with the models pages) |
+| Docs home, guide, concept, recipe, reference, policy | DOC-1 | Pass, in PR 31. One minor point is open: the Quickstart doesn't mark the 402 error as proposed (S27) |
 | Model list and model page | DOC-3 | Pass |
 | Copy for LLMs, search, feedback | DOC-2, DOC-6, DOC-7 | Pass |
 
@@ -75,7 +75,7 @@ The Quickstart and these 20 pages are live:
 - `/api-details/`: `sdks`, `versioning`, `versions/2024-11-06`
 - `/usage/tiers`
 
-The next 22 pages are built in PR 31 (`2e5a6be`). It also corrects live guides, including Usage tiers and Handle limits, and settles the flow review's S10 to S13, S24 and S25, which the flow review still has to check:
+The next 22 pages are built in PR 31 (`2e5a6be`). It also corrects live guides, including Usage tiers and Handle limits, and settles the flow review's S10 to S13, S24 and S25. The flow review passes it:
 
 - `/guides/`: `video`, `image`, `audio`, `3d`, `upscale-hdr`, `professional-outputs`, `projects-and-environments`, `api-keys`, `usage-and-performance`, `pricing`, `enterprise`
 - `/assets/inputs`
@@ -99,7 +99,7 @@ All the pages, from product's page map:
 | Models | One page for each model |
 | API reference | `/api` and one page for each of 74 endpoints, built in PR 30 (`7923033`), not live yet |
 
-Docs analytics (DOC-8) is an internal page. It passes flow, with one minor finding (S26, sample counts that don't add up). Visual and accessibility haven't reviewed it. It is built in PR 34 (`8b9aac6`), not live yet: `/docs-analytics`, `/docs-analytics/links` and `/docs-analytics/searches`. It is left out of the menu, `llms.txt` and the page list on purpose.
+Docs analytics (DOC-8) is an internal page. It passes flow. Visual and accessibility haven't reviewed it. It is built in PR 34 (`0d9027e`), not live yet: `/docs-analytics`, `/docs-analytics/links` and `/docs-analytics/searches`. It is left out of the menu, `llms.txt` and the page list on purpose.
 
 All five languages: only the Quickstart is translated. Every other docs page still needs Japanese, Korean, French and Brazilian Portuguese. Make docs ready for AI search translates the new pages.
 
