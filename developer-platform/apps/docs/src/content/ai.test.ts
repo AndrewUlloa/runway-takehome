@@ -1,11 +1,6 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
-import {
-  LANGS,
-  LOCALES,
-  localPath,
-  TRANSLATED,
-} from "@repo/shared/content/locales";
+import { LANGS, LOCALES, localPath } from "@repo/shared/content/locales";
 import { PLATFORM_PAGES } from "@repo/shared/content/platform-pages";
 import { structuredData } from "@repo/shared/content/schema";
 import { HIDDEN, SITE, SOURCE } from "@repo/shared/content/site";
@@ -16,6 +11,7 @@ import { route } from "../../../../scripts/routes";
 import {
   AI_CRAWLERS,
   llms,
+  llmsFull,
   openapi,
   robots,
   sitemap,
@@ -123,6 +119,9 @@ describe("Markdown", () => {
 });
 
 describe("discovery files", () => {
+  // The component sheet is for design review, and a blog draft isn't finished.
+  const unlisted = ["components.astro", "blog/rebuilding-the-docs.astro"];
+
   it("lists every page, and only pages that exist", () => {
     const files = (folder: string) =>
       readdirSync(repo(folder), { recursive: true }).map(String);
@@ -130,7 +129,12 @@ describe("discovery files", () => {
       LANGS.map((lang) => localPath(path, lang));
     const built = [
       ...files("apps/docs/src/pages")
-        .filter((file) => /^(?!components|\[).*\.astro$/.test(file))
+        .filter(
+          (file) =>
+            file.endsWith(".astro") &&
+            !file.startsWith("[lang]") &&
+            !unlisted.includes(file),
+        )
         .map((file) => `/${file.replace(".astro", "")}`),
       ...files("apps/platform/app/[lang]")
         .filter((file) => file.endsWith("page.tsx"))
@@ -141,6 +145,11 @@ describe("discovery files", () => {
       expect(llms()).toContain(`(${SITE}${path}.md)`);
       expect(sitemap()).toContain(`<loc>${SITE}${path}</loc>`);
     }
+  });
+
+  it("keeps the blog draft away from assistants and search", () => {
+    for (const file of [llms(), llmsFull(), sitemap()])
+      expect(file).not.toMatch(/\/blog|rebuilding/i);
   });
 
   it("says where the machine-read files come from", () => {
@@ -180,9 +189,11 @@ describe("translated pages", () => {
   const translated = PAGES.filter(({ lang }) => lang !== "en");
 
   it("covers the four languages, and links every version to the others", () => {
-    expect(translated).toHaveLength(
-      (TRANSLATED.length * PAGES.length) / LANGS.length,
-    );
+    // A page is in every language, or in English only until it's approved.
+    for (const { versions } of PAGES)
+      expect([["en"], LANGS]).toContainEqual(
+        versions.map((version) => version.lang),
+      );
     for (const { path, versions } of translated) {
       expect(versions.map((version) => version.lang)).toEqual(LANGS);
       expect(versions.some((version) => version.path === path)).toBe(true);

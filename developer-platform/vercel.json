@@ -31,7 +31,7 @@
       }
     },
     {
-      "source": "/((?!components)[^.]+?)",
+      "source": "/((?!components|blog/rebuilding-the-docs)[^.]+?)",
       "has": [
         {
           "type": "header",
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "source": "/((?!components)[^.]+?)",
+      "source": "/((?!components|blog/rebuilding-the-docs)[^.]+?)",
       "missing": [
         {
           "type": "header",
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "source": "/((?!components)[^.]+?)",
+      "source": "/((?!components|blog/rebuilding-the-docs)[^.]+?)",
       "has": [
         {
           "type": "header",
