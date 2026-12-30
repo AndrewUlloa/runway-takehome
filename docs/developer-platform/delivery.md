@@ -33,7 +33,7 @@ On December 30, 2026 Andrew asked for every page to go up and for all the work t
 | Done means | State on December 30, 2026 |
 | --- | --- |
 | Every page and flow in the plan is live at the demo link, with no dead links | Every docs page, the playground, the first release of the console, Project settings, Model Routers and Security are live at `188cf6e`, with no dead links. The contract example, company login and API status followed at `f6038e2`, also with no dead links. Built and waiting to be published: billing, members, policy, retiring models, sending gifts, limits, webhooks, performance, organization settings and member requests. In open pull requests: changed terms, email settings and exports (PR 66) and the Enterprise setup checklist (PR 67), and the ID or age check by location (PR 68). Still to build: key expiry, rotation and caps |
-| Every page matches Paper and passes the visual, flow and accessibility reviews | All 63 flows are drawn, and 62 pass the flow review. DOC-5 fails (S22 and S23), and its fix is drawn and out for a second review. 40 of the 44 console and Enterprise flows pass all three reviews, and the last four are in review. The demo works from sign-up to a finished run at `0d50d9f`, checked in a local build at phone size |
+| Every page matches Paper and passes the visual, flow and accessibility reviews | All 63 flows are drawn and pass the flow review. Ask AI was added as a 64th flow, DOC-9, and its drawings are in the docs review. 40 of the 44 console and Enterprise flows pass all three reviews, and the last four are in review. The demo works from sign-up to a finished run at `0d50d9f`, checked in a local build at phone size |
 | Every Runway snippet is correct in every language tab | 1,254 samples match Runway's documentation or pass against a stand-in. None has run against the real API, which needs a key. Fixes to the Quickstart's Go sample and install steps are being published |
 | All five languages work on phone, tablet and desktop | The first-call path and Ask AI are complete. So are 42 docs pages and the first console pages. The other 37 docs pages are translated in PR 61 and wait to be published. Model Routers, Security and company login are live in all five. Left: the 91 model pages, the newest console pages, the API reference and the releases |
 | The live site itself has been tested, not only local copies | `f6038e2` passes on 538 addresses, and 546 of 547 pages fit at five widths. Four small findings are open. Safari, iPhone, Android, screen readers and the other languages' forms aren't tested |
@@ -78,7 +78,7 @@ Flow IDs come from product's flow map. Every flow in it has one release and one 
 | R2 | Policy | POL-2, POL-3 | API console, with legal |
 | R2 | Integration | INT-1, INT-2, INT-3 | API console, with content |
 | R3 | Accounts | ACC-3, ACC-5, ACC-6, ACC-8 | API console |
-| R3 | Docs | DOC-5, DOC-8 | Docs site, with content |
+| R3 | Docs | DOC-5, DOC-8, DOC-9 (Ask AI, already live in the demo with prepared answers about the Quickstart) | Docs site, with content |
 | R3 | Playground | PLY-6, PLY-7, PLY-8, PLY-9, PLY-11 | Playground |
 | R3 | Keys and usage | KEY-6, USE-4, USE-5 | API console |
 | R4 | Enterprise | ENT-1, ENT-2, ENT-3, ENT-4, ENT-5 | API console, with product |
@@ -291,7 +291,7 @@ The demo no longer hides links by release number. Since December 30, a link or m
 
 Checked against each thread's file on its branch, not against the screens.
 
-- **Schedule:** all 63 flows are in the same release here and in product's flow map. PRJ-4, Manage Model Routers, was added after the check, at `b297d25`. If R2 is too full, only its main path and delete warning are essential.
+- **Schedule:** DOC-9, Ask AI, was added on December 30, 2026 and placed in R3 (S28). The other 63 flows are in the same release here and in product's flow map. PRJ-4, Manage Model Routers, was added after the check, at `b297d25`. If R2 is too full, only its main path and delete warning are essential.
 - **Console and playground:** every flow has an entry in its owner's spec.
 - **Brief:** no item is without an owner. The docs site's handoff file isn't written yet, so D1, D2, D5 and D8 were checked against that thread's checklist only.
 - **State matrix:** one real gap, G22, since added to the playground spec.
@@ -368,7 +368,7 @@ Paper file checks: the design system file passes F1 to F4. The docs, console, pl
 | --- | --- | --- | --- |
 | R1 | The docs pages (325 images) pass apart from three small findings: the code header shifts at 1440, one email error sits in the wrong place, and French prices break before the dollar sign (DOC-5, R3). The console passes the rounded shell check on all 644 images. On the round 6 pictures, all the console's first release flows pass at every size, including BIL-4, USE-3 and POL-1. PLY-1 to PLY-4 failed at all sizes in dark on the first set, 12 findings. The new set is in review. Cards and page images pass, the social videos need a better first frame | DOC-2, DOC-3, DOC-6 and DOC-7 pass. DOC-1 passes in PR 31 and DOC-4 in PR 27. All 11 console flows pass, with minor findings T38 to T41 open. Product settled T39 at `6f597e4`: a refused output shows its credits returned and a refused input keeps its charge, both marked unconfirmed. The playground still has to change one screen. PLY-1 to PLY-5 pass on the corrected drawings (`6768b99`). All 22 specs pass | All 11 console flows and PLY-1 to PLY-4 pass at all sizes. DOC-1 lacks its light tablet screen. All 134 emails pass at `c0fbb88`. The built docs, sign-up, console and playground pages pass in Chromium |
 | R2 | Every drawn console flow passes | Specs pass. Every flow passes | PRJ-2 to PRJ-4, BIL-2, BIL-3, BIL-5, USE-2, LIM-1 to LIM-3, KEY-2, KEY-3, KEY-5, KEY-7, INT-1 to INT-3, POL-2 and POL-3 pass. ACC-4 and ACC-7 pass. The built Project settings, Model Routers, API status and retiring model pages pass |
-| R3 | ACC-3, ACC-5, ACC-6, ACC-8 and KEY-6 pass | Specs pass. ACC-3, ACC-5, ACC-6, ACC-8, DOC-8, KEY-6, PLY-6 to PLY-9 and PLY-11 pass. USE-4 and USE-5 pass. DOC-5 (S22 and S23) fails | ACC-3, ACC-5, ACC-6, ACC-8, KEY-6, USE-4 and USE-5 pass |
+| R3 | ACC-3, ACC-5, ACC-6, ACC-8 and KEY-6 pass | Specs pass. ACC-3, ACC-5, ACC-6, ACC-8, DOC-8, KEY-6, PLY-6 to PLY-9 and PLY-11 pass. USE-4 and USE-5 pass. DOC-5 passes since `a942157` | ACC-3, ACC-5, ACC-6, ACC-8, KEY-6, USE-4 and USE-5 pass |
 | R4 | All five pass | Specs pass. All five pass. The pilot warning emails (T61) are in PR 12 at `c0fbb88` | All five pass. The built Security, contract and company login pages pass |
 
 ## Open questions
