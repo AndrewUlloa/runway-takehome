@@ -109,7 +109,7 @@ The header, side nav, footer and the 12 px around the surface stay fixed, and so
 - **Edges of a scrolling list:** the side nav and long menus fade over up to 32 px where more of the list lies past the edge. Code panels do the same at their right edge, at every width. Other page content never fades. Forced colors turn the fade off. An item that takes focus scrolls clear of the fade: `scroll-padding-block: 40px` on the list.
 - **Group titles**, such as Run in production, are buttons that open and close the group.
 - **Rows with an arrow inside a group**, such as Model Routers: the whole row is one link to that section's first page. The arrow is a decoration, and the subpages show once you are in that section. It is never a second button.
-- **Footer:** one row, 60 high, with links at the start and the theme switch at the end. The switch is a 102 × 38 pill with sun, moon and device buttons, 11 px from the window edge. The built footer is 70 high, 10 more than the drawing. On phones the switch is in the menu instead, and the links take one or two rows, depending on the language.
+- **Footer:** one row, 70 high, with links at the start and the theme switch at the end, the same height as the built footer. The links are 34 px apart. The switch is a 102 × 38 pill with sun, moon and device buttons, 11 px from the window edge. On phones the switch is in the menu instead. There the footer is 56 high with one row of links, and 100 high when a longer language needs two. The built demo shows Start the demo over and llms.txt. The drawings show the links for a real launch: Status, Help Center, Terms, Privacy and llms.txt.
 
 ### Phone and tablet menu
 
