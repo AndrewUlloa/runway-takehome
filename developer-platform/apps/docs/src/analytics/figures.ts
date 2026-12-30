@@ -194,12 +194,33 @@ export const total = (
   key: "people" | "agents" | "copies" | "succeeded" | "votes" | "helpful",
 ) => add(figures.map((item) => item[key] ?? 0));
 
-/** How often people followed a link. */
-export const clicksOf = (link: GraphLink, from?: PageFigures) =>
-  Math.round(
-    (from?.people ?? 0) *
-      (0.01 + 0.09 * chance(`${link.from}>${link.to}${link.place}`)),
+/** At most this share of a page's visits comes from links in the docs. The rest
+ * comes from search, assistants and other sites. */
+const FROM_LINKS = 0.7;
+
+/** How often people followed each link. The links into a page share its visits,
+ * so they never add up to more than it has, however many there are. */
+export function clicksByLink(
+  links: readonly GraphLink[],
+  figures: readonly PageFigures[],
+) {
+  const people = new Map(figures.map((one) => [one.page.path, one.people]));
+  const tries = links.map(({ from, to, place }) => ({
+    to,
+    clicks:
+      (people.get(from) ?? 0) * (0.01 + 0.09 * chance(`${from}>${to}${place}`)),
+  }));
+  const into = new Map<string, number>();
+  for (const { to, clicks } of tries)
+    into.set(to, (into.get(to) ?? 0) + clicks);
+  return new Map(
+    links.map((link, index) => {
+      const { to, clicks } = tries[index];
+      const room = ((people.get(to) ?? 0) * FROM_LINKS) / (into.get(to) || 1);
+      return [link, Math.floor(clicks * Math.min(1, room))];
+    }),
   );
+}
 
 /** Why people said a page did not help. */
 export function reasonsFor({ page, votes, helpful }: PageFigures) {
@@ -211,20 +232,6 @@ export function reasonsFor({ page, votes, helpful }: PageFigures) {
     (a, b) => b.value - a.value,
   );
 }
-
-/** Four of the sample searches, as if people ran them after this page. */
-export const searchesAfter = (
-  { page, people }: PageFigures,
-  searches: readonly GraphSearch[],
-) =>
-  searches
-    .map(({ query }) => ({ query, luck: chance(page.path + query) }))
-    .sort((a, b) => b.luck - a.luck)
-    .slice(0, 4)
-    .map(({ query, luck }, index) => ({
-      name: query,
-      value: Math.round((people * luck * 0.03) / (index + 1)),
-    }));
 
 /** How often each search ran, and how many opened a result or tried again. */
 export const searchFigures = (
@@ -250,3 +257,27 @@ export const searchFigures = (
       };
     })
     .sort((a, b) => b.times - a.times);
+
+/** The rest start on another site or on a page that isn't listed. */
+const SEARCHES_AFTER_A_PAGE = 0.6;
+
+/** What people searched for most after one page. Every page gets a part of a
+ * search's total, so the parts never add up to more than it. */
+export function searchesAfter(
+  { page }: PageFigures,
+  all: readonly PageFigures[],
+  searches: ReturnType<typeof searchFigures>,
+) {
+  const at = all.findIndex((item) => item.page.path === page.path);
+  return searches
+    .map(({ query, times }) => ({
+      name: query,
+      value: split(
+        Math.round(times * SEARCHES_AFTER_A_PAGE),
+        all.map((item) => item.people * (0.1 + chance(item.page.path + query))),
+      )[at],
+    }))
+    .filter(({ value }) => value > 0)
+    .sort((a, b) => b.value - a.value)
+    .slice(0, 4);
+}

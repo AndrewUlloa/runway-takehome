@@ -13,7 +13,14 @@ import { type Entry, type Group, wordsOf } from "./match";
 const groupOf = ({ path, type }: Page): Group => {
   if (type === "release") return "Releases";
   if (type === "model") return "Models";
+  if (type === "platform") return "Platform";
   return /^(\/[a-z-]{2,5})?\/api(\/|$)/.test(path) ? "API reference" : "Guides";
+};
+
+/** What people type for a page that uses other words. */
+export const ALSO_CALLED: Record<string, string> = {
+  "/guides/limits": "rate limit rate limits throttling",
+  "/errors/errors": "rate limit rate limits",
 };
 
 const unique = (words: readonly string[]) => [...new Set(words)].join(" ");
@@ -90,6 +97,7 @@ export function entriesFor(lang: Lang): Entry[] {
           : unique([
               ...wordsOf(path.split("/").at(-1) ?? ""),
               ...headingsOf(markdown).flatMap(wordsOf),
+              ...wordsOf(ALSO_CALLED[page.versions[0].path] ?? ""),
             ]),
         words: isLog ? "" : unique(wordsOf(plain(markdown))),
       };

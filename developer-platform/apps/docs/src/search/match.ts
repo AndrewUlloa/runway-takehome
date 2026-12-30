@@ -6,6 +6,7 @@ export const GROUPS = [
   "Guides",
   "Models",
   "API reference",
+  "Platform",
   "Releases",
 ] as const;
 export type Group = (typeof GROUPS)[number];

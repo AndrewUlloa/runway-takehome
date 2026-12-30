@@ -7,7 +7,7 @@ import { figuresFor, RANGES, type Range } from "../../analytics/figures";
 import type { Graph } from "../../analytics/graph";
 import { VIEWS, type View } from "../../analytics/views";
 import { Callout, Filter } from "./parts";
-import { Links, OnePage, Overview, Searches } from "./views";
+import { Links, linkCounts, OnePage, Overview, Searches } from "./views";
 
 const ANY = "all";
 interface Filters {
@@ -54,6 +54,10 @@ export function Analytics({ view }: { view: View }) {
     () => (ready ? figuresFor(ready.pages, range, language) : []),
     [language, range, ready],
   );
+  const counts = useMemo(
+    () => (ready ? linkCounts(all, ready) : []),
+    [all, ready],
+  ).filter(({ page }) => type === ANY || page.type === type);
   const figures = all.filter(({ page }) => type === ANY || page.type === type);
   const one = path ? all.find(({ page }) => page.path === path) : undefined;
   const types = new Map(ready?.pages.map((page) => [page.type, page.typeName]));
@@ -153,7 +157,13 @@ export function Analytics({ view }: { view: View }) {
           </Button>
         </Callout>
       ) : one ? (
-        <OnePage all={all} graph={graph} one={one} range={range} />
+        <OnePage
+          all={all}
+          graph={graph}
+          lang={language}
+          one={one}
+          range={range}
+        />
       ) : path ? (
         <Callout
           text="It may have moved. Pick another page from the overview."
@@ -162,8 +172,7 @@ export function Analytics({ view }: { view: View }) {
         />
       ) : view === "links" ? (
         <Links
-          figures={figures}
-          graph={graph}
+          counts={counts}
           onShowAll={() => change({ toFix: false, type: ANY })}
           toFix={toFix}
         />
@@ -176,6 +185,7 @@ export function Analytics({ view }: { view: View }) {
         />
       ) : (
         <Overview
+          counts={counts}
           figures={figures}
           graph={graph}
           lang={language}
@@ -185,6 +195,8 @@ export function Analytics({ view }: { view: View }) {
       <p className="analytics-foot">
         Internal. Visits, copies, votes and searches are made-up samples, and
         this site tracks nobody. The pages and the links between them are real.
+        Anyone with the address can open this view. A real site would ask the
+        team to sign in.
       </p>
     </div>
   );
