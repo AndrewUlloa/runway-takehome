@@ -24,7 +24,7 @@ Rules for going live:
 | 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Home, usage, Requests, projects and low balance are built in English (`510bda8`) and wait for translations. Log in, support and key detail are left. Keyboard, screen reader and zoom checks need the built pages |
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | 20 pages are live. The API reference's 75 pages (PR 30) are next. 22 more guides (PR 31) wait for a correction to who owns credits and limits (S24) |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
-| 4. Playground, other pages | Build the working playground | Playground findings in all three reviews. Corrected drawings are on their way | Six pages are built (PR 29). Compare them with the corrected drawings, then publish |
+| 4. Playground, other pages | Build the working playground | The new reviews of the corrected drawings | Six pages are built (PR 29). Compare them with the corrected drawings, build Past runs, then publish |
 | 5. Console, later pages | Build remaining console pages | Design. Flow review has started: 14 of the 19 flows it has read pass. Visual and accessibility reviews haven't started, so this is the longest wait in the plan | Three threads now draw them: Design API key console (keys, usage, limits, billing), Design members, policy and connections, and Design Enterprise and organization pages |
 | 6. Enterprise | Build remaining console pages | Mostly not submitted. Four of the five flows pass flow review. The setup checklist fails until pilots get warning emails (T61). Design Enterprise and organization pages has started | Last |
 
@@ -120,13 +120,13 @@ All five languages: only the Quickstart is translated. Every other docs page sti
 | --- | --- | --- | --- | --- | --- | --- |
 | Model workspace | `/playground/{model}` | PLY-3 | Fail | Pass | Open | No |
 | Compare models | `/playground/compare` | PLY-10 | Fail | Not reviewed | Not reviewed | No |
-| Past runs | `/playground/history` | PLY-3 | Not drawn | Not drawn | Not drawn | No |
+| Past runs | `/playground/history` | PLY-3 | Not reviewed | Not reviewed | Not reviewed | No |
 | Import from Runway | Opens over the playground | PLY-6 | Fail | Not reviewed | Not reviewed | No |
 | Shared by me | `/playground/shared` | PLY-11 | Fail | Not reviewed | Not reviewed | No |
 | Public creation, with report | `/share/{id}` | PLY-7, PLY-9 | Fail | Not reviewed | Not reviewed | No |
 | Gift | `/gift/{code}` | PLY-8 | Fail | Not reviewed | Not reviewed | No |
 
-All of these but Past runs are built in all five languages in PR 29, a draft. They wait for the corrected drawings and for their designs to pass. A Vercel preview has to check the Markdown response at `/share/k7p2m` before they are published. Past runs is being drawn.
+All of these but Past runs are built in all five languages in PR 29, a draft. The corrected drawings landed at 00:43 UTC (`6768b99`). The build has to match them, and their designs have to pass. A Vercel preview has to check the Markdown response at `/share/k7p2m` before they are published. Past runs is drawn, and is built next.
 
 Three differences from the drawings to settle: the demo's gift comes from Sam Rivera, because everyone is signed in as Maya Chen. Results are labeled stills with no video player, because the demo has no sample videos. "Log in and claim" waits for the log in page.
 
