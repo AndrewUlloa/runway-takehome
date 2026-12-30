@@ -1,6 +1,6 @@
 import { useText } from "@repo/shared/content/text";
 import type { KeyActivity } from "@repo/shared/sim/key-activity";
-import type { ApiKey } from "@repo/shared/sim/keys";
+import { type ApiKey, isUnusual } from "@repo/shared/sim/keys";
 import { viewerOf } from "@repo/shared/sim/organization";
 import { changeKey, disableOld, rotationOf } from "@repo/shared/sim/rotation";
 import { Button } from "@repo/shared/ui/button";
@@ -22,6 +22,7 @@ export function DisableDialog({
   onClose,
   onDone,
   onRotate,
+  onReplace,
   returnTo,
   update,
 }: {
@@ -34,6 +35,7 @@ export function DisableDialog({
   onDone: () => void;
   /** Left out when the key can't be rotated. */
   onRotate?: () => void;
+  onReplace?: () => void;
   returnTo: () => HTMLElement | null;
   update: Update;
 }) {
@@ -61,21 +63,30 @@ export function DisableDialog({
   const used = lastUsedAt
     ? t("Something used it {time}.", { time: ago(lastUsedAt) })
     : t("Nothing has used this key yet.");
+  const link = (label: string, onClick: () => void) => (
+    <button
+      className="cursor-pointer font-medium underline underline-offset-2"
+      disabled={busy}
+      onClick={onClick}
+      type="button"
+    >
+      {label}
+    </button>
+  );
+  const unusual = !old && isUnusual(item);
   const after: ReactNode = old ? (
     t("The new key, ending in {last4}, keeps working.", { last4 })
   ) : rotationOf(item, now) ? (
     t("Its new key and its old key both stop.")
+  ) : unusual && onReplace ? (
+    <>
+      {t("If your app still uses this key, switch it to a new one first.")}{" "}
+      {link(t("Create a replacement key"), onReplace)}
+    </>
   ) : onRotate && lastUsedAt ? (
     <>
       {t("To avoid downtime, switch your app to a new key first.")}{" "}
-      <button
-        className="cursor-pointer font-medium underline underline-offset-2"
-        disabled={busy}
-        onClick={onRotate}
-        type="button"
-      >
-        {t("Rotate key")}
-      </button>
+      {link(t("Rotate key"), onRotate)}
     </>
   ) : null;
   const action = old ? t("Disable old key") : t("Disable key");
@@ -104,7 +115,13 @@ export function DisableDialog({
           </Button>
         </>
       }
-      description={`${used} ${t("Requests that use it will fail right away with a 401 error. You can't turn it back on.")}`}
+      description={
+        unusual
+          ? t(
+              "Every request that uses it will fail right away with a 401 error, including your own app's. You can't turn it back on.",
+            )
+          : `${used} ${t("Requests that use it will fail right away with a 401 error. You can't turn it back on.")}`
+      }
       keepOpenOutside={busy}
       locked={busy}
       offline={!online}

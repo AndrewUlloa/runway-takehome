@@ -5,11 +5,14 @@ import { ButtonLink } from "@repo/shared/ui/button";
 export function KeyHours({
   hours,
   failing,
+  usual,
   href,
 }: {
   hours: KeyActivity["hours"];
   /** The key ended, so its requests fail. */
   failing: boolean;
+  /** Requests in most hours, when the last one had far more. */
+  usual?: number;
   href: string;
 }) {
   const { t, clock, number, timeZone } = useText();
@@ -22,6 +25,8 @@ export function KeyHours({
         </h2>
         <p className="row-body">
           {t("Hours start at the time shown, {zone}.", { zone: timeZone() })}
+          {usual !== undefined &&
+            ` ${t("About {count} is usual.", { count: number(usual) })}`}
         </p>
       </div>
       <table

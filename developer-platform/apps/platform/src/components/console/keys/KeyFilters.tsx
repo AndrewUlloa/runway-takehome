@@ -1,5 +1,5 @@
 import { useText } from "@repo/shared/content/text";
-import type { ApiKey } from "@repo/shared/sim/keys";
+import { type ApiKey, isUnusual } from "@repo/shared/sim/keys";
 import { isTeam, keeperOf } from "@repo/shared/sim/organization";
 import type { DemoState } from "@repo/shared/sim/store";
 import { ALL, EnvironmentFilter, Filter } from "../Filter";
@@ -36,6 +36,11 @@ export function KeyFilters({
   const people = new Set(state.keys.map((key) => keeperOf(state, key)));
   // A link can name someone without keys.
   if (person) people.add(person);
+  // Unusual use is rare, so the filter has it only when there is some.
+  const statuses = KEY_STATUSES.filter(
+    (value) =>
+      value !== "unusual" || status === value || state.keys.some(isUnusual),
+  );
   return (
     <div className="key-filters">
       <fieldset className="filters">
@@ -54,7 +59,7 @@ export function KeyFilters({
           onChange={(next) => setQuery({ status: next === ALL ? null : next })}
           options={[
             { value: ALL as string, label: t("Any status") },
-            ...KEY_STATUSES.map((value) => ({
+            ...statuses.map((value) => ({
               value,
               label: statusName(value, text),
             })),

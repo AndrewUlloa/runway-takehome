@@ -101,7 +101,24 @@ export function activityOf(
   };
 }
 
+/** These show on the list of keys too. */
+export const LIST_EXAMPLES = ["leaked", "unusual"] as const;
+export type ListExampleId = (typeof LIST_EXAMPLES)[number];
+
+export const isListExample = (id: string | null): id is ListExampleId =>
+  LIST_EXAMPLES.includes(id as ListExampleId);
+
+const WEB = "sample-production-web";
+const WORKER = "sample-render-worker";
+
+/** The key that each of them is about. */
+export const LISTED_KEYS: Record<ListExampleId, string> = {
+  leaked: WORKER,
+  unusual: WEB,
+};
+
 export const KEY_EXAMPLES = [
+  ...LIST_EXAMPLES,
   "tomorrow",
   "failing",
   "unused",
@@ -164,8 +181,8 @@ export function keyExample(
       },
     };
   };
-  const web = "sample-production-web";
-  const worker = "sample-render-worker";
+  const web = WEB;
+  const worker = WORKER;
   const load = "sample-load-test";
   const busy = [51, 52, 47, 55, 49, 44];
   const steady = [26, 27, 24, 29, 25, 23];
@@ -178,6 +195,32 @@ export function keyExample(
       { expiresAt: endOfDay(now + DAY_MS) },
       { day: 612, spent: 642, running: 2 },
     );
+  if (id === "leaked") {
+    const at = minutes(18);
+    return from(
+      worker,
+      [21, 27, 24, 29, 25, 23],
+      {
+        lastUsedAt: at,
+        disabledAt: at,
+        disabledBy: "Runway",
+        leak: { file: "config.js", at, replaced: false },
+      },
+      { lastUsedAt: at, day: 612, spent: 642 },
+    );
+  }
+  if (id === "unusual") {
+    const lastUsedAt = minutes(2);
+    return from(
+      web,
+      [6200, ...busy.slice(1)],
+      {
+        lastUsedAt,
+        unusual: { sent: 6200, usual: 50, app: "curl", expected: false },
+      },
+      { lastUsedAt, day: 7360, spent: 3480, running: 3 },
+    );
+  }
   if (id === "failing")
     return from(
       "sample-hackathon",
