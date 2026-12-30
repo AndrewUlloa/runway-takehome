@@ -423,3 +423,19 @@
     display: none;
   }
 }
+
+/* Translated headers are longer, so small laptops close some gaps
+   and leave out the Playground arrow. The last link then fits. */
+@media (1024px <= width < 1200px) {
+  :root:not([lang="en"]) .site-nav {
+    gap: var(--space-16);
+  }
+
+  :root:not([lang="en"]) .search-trigger + .site-actions {
+    margin-inline-start: calc(var(--space-12) * -1);
+  }
+
+  :root:not([lang="en"]) .search-trigger + .site-actions svg {
+    display: none;
+  }
+}
