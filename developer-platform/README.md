@@ -40,7 +40,7 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/console/billing` | Add simulated credits, with one sample card that is declined |
 | `/playground` | Start from an example, a blank draft or your own files. **Demo outcome** picks how a run ends: finished, queued, blocked, not released, failed, or stopped by a limit |
 | `/playground/{model}` | The playground with `gen4_image`, `gen4.5` or `aleph2` chosen |
-| `/playground/compare` | Run one prompt on two to four video models. **Demo outcome** makes one fail |
+| `/playground/compare` | Run one prompt on two to four video models. Aleph 2.0 needs a sample input video. **Demo outcome** makes one fail |
 | `/playground/history` | Find earlier runs. Add `?demo=loading` or `?demo=error` to see those states |
 | `/playground/shared` | Manage the links you shared. Add `?demo=error` to see it fail |
 | `/playground/import` | Copy sample files from the Runway app |

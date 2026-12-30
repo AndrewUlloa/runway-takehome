@@ -456,12 +456,6 @@
       "fr": "Installer le plugin",
       "pt-br": "Instalar o plugin"
     },
-    "It works until you disable it.": {
-      "ja": "無効にするまで使えます。",
-      "ko": "비활성화할 때까지 작동합니다.",
-      "fr": "Elle fonctionne jusqu’à ce que vous la désactiviez.",
-      "pt-br": "Ela funciona até você desativá-la."
-    },
     "Links stop working after 24 to 48 hours. Save the file to your own storage.": {
       "ja": "リンクは24～48時間で使えなくなります。ファイルは自分のストレージに保存してください。",
       "ko": "링크는 24~48시간 후 작동하지 않습니다. 파일을 자체 저장소에 저장하세요.",
@@ -1607,6 +1601,78 @@
       "ko": "지원팀에 문의하거나 오류를 찾아보세요.",
       "fr": "Écrivez au support ou recherchez une erreur.",
       "pt-br": "Escreva para o suporte ou consulte um erro."
+    },
+    "All models, only the ones you choose, or all except the ones you choose.": {
+      "ja": "すべてのモデル、選んだモデルのみ、または選んだモデル以外すべて。",
+      "ko": "모든 모델, 선택한 모델만, 또는 선택한 모델을 제외한 전체.",
+      "fr": "Tous les modèles, seulement ceux que vous choisissez, ou tous sauf ceux que vous choisissez.",
+      "pt-br": "Todos os modelos, só os que você escolher ou todos menos os que você escolher."
+    },
+    "Lower cost, speed or quality.": {
+      "ja": "低料金、速度、品質から選びます。",
+      "ko": "낮은 비용, 속도 또는 품질.",
+      "fr": "Coût réduit, vitesse ou qualité.",
+      "pt-br": "Menor custo, velocidade ou qualidade."
+    },
+    "Most credits for one result": {
+      "ja": "結果1件のクレジットの上限",
+      "ko": "결과 하나당 최대 크레딧",
+      "fr": "Maximum de crédits par résultat",
+      "pt-br": "Máximo de créditos por resultado"
+    },
+    "Everything here is simulated. The order for speed and quality is made up.": {
+      "ja": "ここにあるものはすべてシミュレーションです。速度と品質の順位は架空のものです。",
+      "ko": "여기의 모든 것은 시뮬레이션입니다. 속도와 품질 순위는 가상으로 만든 것입니다.",
+      "fr": "Tout est simulé ici. Le classement par vitesse et qualité est fictif.",
+      "pt-br": "Tudo aqui é simulado. A ordem de velocidade e qualidade é fictícia."
+    },
+    "Set rules once, and let a router pick the model for each request.": {
+      "ja": "ルールを一度決めれば、ルーターがリクエストごとにモデルを選びます。",
+      "ko": "규칙을 한 번 정하면 라우터가 요청마다 모델을 고릅니다.",
+      "fr": "Définissez vos règles une fois, et laissez un routeur choisir le modèle de chaque requête.",
+      "pt-br": "Defina as regras uma vez e deixe um router escolher o modelo de cada requisição."
+    },
+    "A sample project's Model Routers and their rules.": {
+      "ja": "サンプルプロジェクトのModel Routersとそのルール。",
+      "ko": "샘플 프로젝트의 Model Routers와 규칙.",
+      "fr": "Les Model Routers d’un projet d’exemple et leurs règles.",
+      "pt-br": "Os Model Routers de um projeto de exemplo e suas regras."
+    },
+    "Create an account and name your first project, which holds its own keys, usage and settings.": {
+      "ja": "アカウントを作成し、最初のプロジェクトに名前を付けます。キー、使用状況、設定はプロジェクトごとに分かれています。",
+      "ko": "계정을 만들고 첫 프로젝트의 이름을 정하세요. 프로젝트마다 키, 사용량, 설정이 따로 있습니다.",
+      "fr": "Créez un compte et nommez votre premier projet, qui a ses propres clés, son utilisation et ses réglages.",
+      "pt-br": "Crie uma conta e dê um nome ao seu primeiro projeto, que tem chaves, uso e configurações próprios."
+    },
+    "Credits pay for API calls. One credit costs $0.01 and the smallest purchase is $10.": {
+      "ja": "API呼び出しの料金はクレジットで支払います。1クレジットは$0.01、最低購入額は$10です。",
+      "ko": "API 호출 비용은 크레딧으로 냅니다. 1 크레딧은 $0.01이며 최소 구매 금액은 $10입니다.",
+      "fr": "Les crédits paient les appels API. Un crédit coûte 0,01 $ et l’achat minimum est de 10 $.",
+      "pt-br": "Os créditos pagam as chamadas de API. Um crédito custa US$ 0,01 e a compra mínima é de US$ 10."
+    },
+    "Try a prompt, see its price and copy the same request as code. No key needed.": {
+      "ja": "プロンプトを試し、料金を確認して、同じリクエストをコードとしてコピーできます。キーは不要です。",
+      "ko": "프롬프트를 사용해 보고, 가격을 확인하고, 같은 요청을 코드로 복사하세요. 키는 필요 없습니다.",
+      "fr": "Essayez un prompt, voyez son prix et copiez la même requête sous forme de code. Aucune clé requise.",
+      "pt-br": "Teste um prompt, veja o preço e copie a mesma requisição como código. Não precisa de chave."
+    },
+    "Run one prompt on two to four video models, see the total price first and keep the result you prefer.": {
+      "ja": "1つのプロンプトを2〜4つの動画モデルで実行できます。先に合計料金を確認し、気に入った結果を残せます。",
+      "ko": "프롬프트 하나를 동영상 모델 2~4개로 실행하세요. 먼저 총 가격을 확인하고 마음에 드는 결과를 선택할 수 있습니다.",
+      "fr": "Lancez un même prompt sur deux à quatre modèles vidéo, voyez d’abord le prix total et gardez le résultat que vous préférez.",
+      "pt-br": "Execute um prompt em dois a quatro modelos de vídeo, veja antes o preço total e fique com o resultado que preferir."
+    },
+    "Create, check and disable API keys. You see each full key once, when you create it.": {
+      "ja": "APIキーを作成、確認、無効化できます。キー全体が表示されるのは、作成時の1回だけです。",
+      "ko": "API 키를 만들고, 확인하고, 비활성화하세요. 전체 키는 만들 때 한 번만 표시됩니다.",
+      "fr": "Créez, vérifiez et désactivez des clés API. Chaque clé complète n’est affichée qu’une fois, à sa création.",
+      "pt-br": "Crie, confira e desative chaves de API. Cada chave completa aparece uma única vez, na criação."
+    },
+    "See what your requests did in [Requests].": {
+      "ja": "リクエストの結果は[リクエスト]で確認できます。",
+      "ko": "요청 결과는 [요청]에서 확인하세요.",
+      "fr": "Voyez le résultat de vos requêtes dans [Requêtes].",
+      "pt-br": "Veja o que suas requisições fizeram em [Requisições]."
     }
   },
   "controls": {
@@ -2423,10 +2489,10 @@
       "pt-br": "Hoje"
     },
     "All": {
-      "ja": "All",
-      "ko": "All",
-      "fr": "All",
-      "pt-br": "All"
+      "ja": "すべて",
+      "ko": "전체",
+      "fr": "Tout",
+      "pt-br": "Todos"
     },
     "Failed": {
       "ja": "失敗",
@@ -2619,6 +2685,24 @@
       "ko": "모델",
       "fr": "Modèles",
       "pt-br": "Modelos"
+    },
+    "Hay bales, take 4": {
+      "ja": "干し草の束、テイク4",
+      "ko": "건초 더미, 테이크 4",
+      "fr": "Bottes de foin, prise 4",
+      "pt-br": "Fardos de feno, tomada 4"
+    },
+    "Aquarium, take 2": {
+      "ja": "水槽、テイク2",
+      "ko": "수족관, 테이크 2",
+      "fr": "Aquarium, prise 2",
+      "pt-br": "Aquário, tomada 2"
+    },
+    "Overgrown lot": {
+      "ja": "草木に覆われた空き地",
+      "ko": "풀이 우거진 공터",
+      "fr": "Terrain envahi par la végétation",
+      "pt-br": "Terreno tomado pelo mato"
     }
   },
   "nav": {
@@ -2675,12 +2759,6 @@
       "ko": "텍스트로 장면 만들기",
       "fr": "Transformer un texte en plan",
       "pt-br": "Transformar texto em tomada"
-    },
-    "Playground": {
-      "ja": "プレイグラウンド",
-      "ko": "플레이그라운드",
-      "fr": "Playground",
-      "pt-br": "Playground"
     },
     "Create a still": {
       "ja": "静止画を作る",
@@ -4129,24 +4207,6 @@
       "ko": "{credits} 사용",
       "fr": "Coût : {credits}",
       "pt-br": "Uso de {credits}"
-    },
-    "Hay bales, take 4": {
-      "ja": "干し草の束、テイク4",
-      "ko": "건초 더미, 테이크 4",
-      "fr": "Bottes de foin, prise 4",
-      "pt-br": "Fardos de feno, tomada 4"
-    },
-    "Aquarium, take 2": {
-      "ja": "水槽、テイク2",
-      "ko": "수족관, 테이크 2",
-      "fr": "Aquarium, prise 2",
-      "pt-br": "Aquário, tomada 2"
-    },
-    "Overgrown lot": {
-      "ja": "草木に覆われた空き地",
-      "ko": "풀이 우거진 공터",
-      "fr": "Terrain envahi par la végétation",
-      "pt-br": "Terreno tomado pelo mato"
     },
     "The result wasn't allowed. You weren't charged.": {
       "ja": "結果は許可されませんでした。請求は発生していません。",
@@ -5673,6 +5733,12 @@
       "ko": "이전 {count}일의 {cost}에서 감소",
       "fr": "en baisse, contre {cost} les {count} jours précédents",
       "pt-br": "abaixo de {cost} nos {count} dias anteriores"
+    },
+    "Share": {
+      "ja": "割合",
+      "ko": "비율",
+      "fr": "Part",
+      "pt-br": "Parcela"
     }
   },
   "requests": {
@@ -7372,12 +7438,6 @@
       "fr": "Ajouter un modèle",
       "pt-br": "Adicionar um modelo"
     },
-    "You can close this page. The runs keep going.": {
-      "ja": "このページを閉じても、実行は続きます。",
-      "ko": "이 페이지를 닫아도 실행은 계속됩니다.",
-      "fr": "Vous pouvez fermer cette page. Les générations continuent.",
-      "pt-br": "Você pode fechar esta página. As execuções continuam."
-    },
     "New accounts get {count} trial credits. This needs more.": {
       "ja": "新しいアカウントにはお試しクレジットが{count}付きます。この実行にはそれ以上必要です。",
       "ko": "새 계정에는 체험 크레딧 {count}이 제공됩니다. 이번 실행에는 더 필요합니다.",
@@ -7401,12 +7461,6 @@
       "ko": "{count}개 모두 실행",
       "fr": "Lancer les {count}",
       "pt-br": "Executar os {count}"
-    },
-    "Sample results. Yours will look different.": {
-      "ja": "結果の例です。実際の結果とは異なります。",
-      "ko": "결과 예시입니다. 실제 결과는 다르게 보입니다.",
-      "fr": "Exemples de résultats. Les vôtres seront différents.",
-      "pt-br": "Exemplos de resultados. Os seus serão diferentes."
     },
     "You're offline. The runs keep going.": {
       "ja": "オフラインです。実行は続いています。",
@@ -7462,12 +7516,6 @@
       "fr": "Résultats",
       "pt-br": "Resultados"
     },
-    "Sample results. No model ran.": {
-      "ja": "結果の例です。モデルは実行していません。",
-      "ko": "결과 예시입니다. 모델은 실행되지 않았습니다.",
-      "fr": "Exemples de résultats. Aucun modèle n’a été lancé.",
-      "pt-br": "Exemplos de resultados. Nenhum modelo foi executado."
-    },
     "Code for {model}": {
       "ja": "{model}のコード",
       "ko": "{model} 코드",
@@ -7509,12 +7557,6 @@
       "ko": "{credits}, {time} 만에 완료",
       "fr": "{credits}, terminé en {time}",
       "pt-br": "{credits}, pronto em {time}"
-    },
-    "Running, {percent}": {
-      "ja": "実行中、{percent}",
-      "ko": "실행 중, {percent}",
-      "fr": "En cours, {percent}",
-      "pt-br": "Em execução, {percent}"
     },
     "{model} progress": {
       "ja": "{model}の進み具合",
@@ -7581,6 +7623,144 @@
       "ko": "선택해 둔 결과를 따릅니다. 바꾸려면 다른 결과를 선택하세요.",
       "fr": "Ceci suit le résultat que vous gardez. Gardez-en un autre pour changer.",
       "pt-br": "Isto acompanha o resultado que você mantém. Mantenha outro para mudar."
+    },
+    "Add a video": {
+      "ja": "動画を追加",
+      "ko": "동영상 추가",
+      "fr": "Ajouter une vidéo",
+      "pt-br": "Adicionar um vídeo"
+    },
+    "{finished} finished, {running} running, {waiting} waiting": {
+      "ja": "完了{finished}件、実行中{running}件、待機中{waiting}件",
+      "ko": "완료 {finished}개, 실행 중 {running}개, 대기 중 {waiting}개",
+      "fr": "Terminées : {finished}, en cours : {running}, en attente : {waiting}",
+      "pt-br": "Concluídas: {finished}, em execução: {running}, na fila: {waiting}"
+    },
+    "You have {credits}. Without {model}, it's {count}.": {
+      "ja": "{credits}があります。{model}を外すと{count}です。",
+      "ko": "{credits}이 있습니다. {model}을 빼면 {count}입니다.",
+      "fr": "Vous avez {credits}. Sans {model}, il en faut {count}.",
+      "pt-br": "Você tem {credits}. Sem o {model}, são {count}."
+    },
+    "You have {credits}. This run needs more.": {
+      "ja": "{credits}があります。この実行にはさらに必要です。",
+      "ko": "{credits}이 있습니다. 이번 실행에는 더 필요합니다.",
+      "fr": "Vous avez {credits}. Cette génération en demande plus.",
+      "pt-br": "Você tem {credits}. Esta execução precisa de mais."
+    },
+    "{model} adds {credits} for a {count}-second video.": {
+      "ja": "{model}を加えると、{count}秒の動画で{credits}増えます。",
+      "ko": "{model}을 추가하면 {count}초 동영상에 {credits}이 더 듭니다.",
+      "fr": "{model} ajoute {credits} pour une vidéo de {count} secondes.",
+      "pt-br": "O {model} acrescenta {credits} para um vídeo de {count} segundos."
+    },
+    "Run {count} without {model}": {
+      "ja": "{model}を外して{count}件を実行",
+      "ko": "{model} 없이 {count}개 실행",
+      "fr": "Lancer {count} générations sans {model}",
+      "pt-br": "Executar {count} sem o {model}"
+    },
+    "Cancel the other {count}": {
+      "ja": "残りの{count}件をキャンセル",
+      "ko": "나머지 {count}개 취소",
+      "fr": "Annuler les {count} autres",
+      "pt-br": "Cancelar as outras {count}"
+    },
+    "Cancel the last one": {
+      "ja": "最後の1件をキャンセル",
+      "ko": "마지막 1개 취소",
+      "fr": "Annuler la dernière",
+      "pt-br": "Cancelar a última"
+    },
+    "Needs a video": {
+      "ja": "動画が必要です",
+      "ko": "동영상 필요",
+      "fr": "Nécessite une vidéo",
+      "pt-br": "Precisa de um vídeo"
+    },
+    "Only {model} uses it. The others work from your prompt.": {
+      "ja": "使うのは{model}だけです。他のモデルはプロンプトから作成します。",
+      "ko": "{model}만 사용합니다. 다른 모델은 프롬프트로 만듭니다.",
+      "fr": "Seul {model} l’utilise. Les autres partent de votre prompt.",
+      "pt-br": "Só o {model} o usa. Os outros partem do seu prompt."
+    },
+    "{credits} for {count} of {total} ({price})": {
+      "ja": "{total}件中{count}件で{credits}（{price}）",
+      "ko": "{total}개 중 {count}개에 {credits}({price})",
+      "fr": "{credits} pour {count} sur {total} ({price})",
+      "pt-br": "{credits} por {count} de {total} ({price})"
+    },
+    "Add a video to edit": {
+      "ja": "編集する動画を追加",
+      "ko": "편집할 동영상 추가",
+      "fr": "Ajoutez une vidéo à modifier",
+      "pt-br": "Adicione um vídeo para editar"
+    },
+    "{model} changes a video you already have. It can't start from a prompt alone.": {
+      "ja": "{model}は、すでにある動画を編集します。プロンプトだけでは始められません。",
+      "ko": "{model} 모델은 이미 있는 동영상을 바꿉니다. 프롬프트만으로는 시작할 수 없습니다.",
+      "fr": "{model} modifie une vidéo existante. Un prompt seul ne suffit pas.",
+      "pt-br": "O {model} altera um vídeo que você já tem. Ele não funciona só com um prompt."
+    },
+    "Not enough credits for this one": {
+      "ja": "このモデルにはクレジットが足りません",
+      "ko": "이 모델을 실행하기에는 크레딧이 부족합니다",
+      "fr": "Pas assez de crédits pour celui-ci",
+      "pt-br": "Créditos insuficientes para este"
+    },
+    "The others would leave you {credits}.": {
+      "ja": "他のモデルを実行すると、残りは{credits}です。",
+      "ko": "다른 모델을 실행하면 {credits}이 남습니다.",
+      "fr": "Après les autres, il vous resterait {credits}.",
+      "pt-br": "Depois dos outros, restariam {credits}."
+    },
+    "Ready to run": {
+      "ja": "実行できます",
+      "ko": "실행할 준비 완료",
+      "fr": "Prêt à lancer",
+      "pt-br": "Pronto para executar"
+    },
+    "Uses only your prompt": {
+      "ja": "プロンプトだけを使います",
+      "ko": "프롬프트만 사용",
+      "fr": "Utilise seulement votre prompt",
+      "pt-br": "Usa só o seu prompt"
+    },
+    "Your result will appear here": {
+      "ja": "結果はここに表示されます",
+      "ko": "결과가 여기에 표시됩니다",
+      "fr": "Votre résultat s’affichera ici",
+      "pt-br": "Seu resultado vai aparecer aqui"
+    },
+    "This is the first model in your list. Keep a result to change it.": {
+      "ja": "一覧の最初のモデルです。変えるには、結果を1つ残してください。",
+      "ko": "목록의 첫 번째 모델입니다. 바꾸려면 결과를 선택하세요.",
+      "fr": "C’est le premier modèle de votre liste. Gardez un résultat pour changer.",
+      "pt-br": "Este é o primeiro modelo da sua lista. Mantenha um resultado para mudar."
+    },
+    "{credits}, {time} so far": {
+      "ja": "{credits}、{time}経過",
+      "ko": "{credits}, {time} 경과",
+      "fr": "{credits}, {time} écoulées",
+      "pt-br": "{credits}, {time} até agora"
+    },
+    "Making your video, {percent}": {
+      "ja": "動画を作成しています、{percent}",
+      "ko": "동영상을 만드는 중, {percent}",
+      "fr": "Création de votre vidéo, {percent}",
+      "pt-br": "Criando seu vídeo, {percent}"
+    },
+    "It starts by itself when there's room.": {
+      "ja": "枠が空くと自動で始まります。",
+      "ko": "자리가 나면 자동으로 시작됩니다.",
+      "fr": "Elle démarre toute seule dès qu’une place se libère.",
+      "pt-br": "Começa sozinha quando houver vaga."
+    },
+    "Waiting to start": {
+      "ja": "開始を待っています",
+      "ko": "시작을 기다리는 중",
+      "fr": "En attente de démarrage",
+      "pt-br": "Esperando para começar"
     }
   },
   "sharing": {

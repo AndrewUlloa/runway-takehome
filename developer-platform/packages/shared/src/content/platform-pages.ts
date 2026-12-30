@@ -240,7 +240,6 @@ ${linked("See [usage] for totals.", ROUTES.usage)}
     description: "A sample project's Model Routers and their rules.",
     art: CONSOLE_ART,
     related: [ROUTES.models, ROUTES.requests, ROUTES.settings],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("A router picks the model for each request, using rules you set.")} ${t("Send its ID as configId.")} ${t("You don't name a model.")}
 

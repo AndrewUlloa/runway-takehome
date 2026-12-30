@@ -285,7 +285,12 @@ function Workspace({
       title.current ??
       document.querySelector<HTMLElement>(`[data-view="${view}"]`);
     target?.focus({ preventScroll: true });
-  }, [cancelled, place, view]);
+    // At high zoom the screen has room for one of them, so show the progress.
+    if (active && innerHeight < 480)
+      document
+        .querySelector("[role=progressbar]")
+        ?.scrollIntoView({ block: "center" });
+  }, [active, cancelled, place, view]);
 
   const announcement = () => {
     if (!task) return "";
