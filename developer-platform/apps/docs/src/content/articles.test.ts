@@ -6,7 +6,7 @@ import { resolve } from "./pages";
 
 /** Sections that are still being written. A link to one shows as plain text until
  * its page exists. */
-const PENDING = /^\/(api|changelog|models|releases)(\/|$|#)/;
+const PENDING = /^\/(api|changelog|releases)(\/|$|#)/;
 const planned = new Set(flatNav().map(({ path }) => path));
 
 const english = CONTENT.filter(({ lang }) => lang === "en");

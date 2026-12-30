@@ -32,6 +32,7 @@ import {
   headingOf,
   isHeading,
 } from "./content";
+import { MAKES, models } from "./models";
 import { resolve } from "./pages";
 import { getSample } from "./sample-data";
 import {
@@ -391,6 +392,15 @@ export function markdownBody({ tokens, lang }: ContentPage) {
         return latest(lang)
           .map(({ title, href, label }) => `- ${label}: ${link(title, href)}`)
           .join("\n");
+      if (name === "models")
+        return [
+          "| Model | Makes | What it does | Price |",
+          "| --- | --- | --- | --- |",
+          ...models(lang).map(
+            ({ id, path, name, makes, text, price }) =>
+              `| ${link(name, resolve(path, lang) ?? path)} \`${id}\` | ${MAKES[makes]} | ${text} | ${price} |`,
+          ),
+        ].join("\n");
       if (name) return "";
       return linked(token.raw.trim());
     })

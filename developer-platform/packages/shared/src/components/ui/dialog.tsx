@@ -117,7 +117,16 @@ export function Dialog({
         <Base.Popup
           className={cn(dialogVariants({ size }), pinned && "max-sm:gap-0")}
           data-slot="dialog"
-          finalFocus={returnTo}
+          finalFocus={
+            returnTo &&
+            (() => {
+              const target = returnTo();
+              if (target?.tabIndex !== -1) return target;
+              // Base UI would skip a message, and focus the button in it.
+              target.focus();
+              return false;
+            })
+          }
           initialFocus={start}
           ref={popup}
         >

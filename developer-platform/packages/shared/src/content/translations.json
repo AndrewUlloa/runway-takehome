@@ -276,12 +276,6 @@
       "fr": "Désactivation",
       "pt-br": "Desativação"
     },
-    "Docs": {
-      "ja": "ドキュメント",
-      "ko": "문서",
-      "fr": "Documentation",
-      "pt-br": "Documentação"
-    },
     "Docs home": {
       "ja": "ドキュメントのホーム",
       "ko": "문서 홈",
@@ -348,12 +342,6 @@
       "fr": "La génération prend un moment, donc l’API renvoie d’abord une tâche. `wait_for_task_output()` la suit pour vous et répond quand le clip est prêt.",
       "pt-br": "A geração leva um tempo, então a API devolve uma tarefa primeiro. `wait_for_task_output()` acompanha a tarefa e responde quando o clipe estiver pronto."
     },
-    "Generation takes a while, so the program prints a task ID first. Request `/v1/tasks/{id}` every five seconds until `status` is `SUCCEEDED`.": {
-      "ja": "生成には時間がかかるため、プログラムはまずタスクIDを表示します。`status`が`SUCCEEDED`になるまで、5秒ごとに`/v1/tasks/{id}`へリクエストを送信します。",
-      "ko": "생성에는 시간이 걸리므로 프로그램은 먼저 작업 ID를 출력합니다. `status`가 `SUCCEEDED`가 될 때까지 5초마다 `/v1/tasks/{id}`를 요청하세요.",
-      "fr": "La génération prend un moment, donc le programme affiche d’abord un ID de tâche. Appelez `/v1/tasks/{id}` toutes les cinq secondes jusqu’à ce que `status` soit `SUCCEEDED`.",
-      "pt-br": "A geração leva um tempo, então o programa mostra um ID de tarefa primeiro. Consulte `/v1/tasks/{id}` a cada cinco segundos até `status` ser `SUCCEEDED`."
-    },
     "Generation takes a while. The command waits for the result, then saves the clip in the folder you are in.": {
       "ja": "生成には時間がかかります。コマンドは結果を待ち、クリップを現在のフォルダに保存します。",
       "ko": "생성에는 시간이 걸립니다. 명령이 결과를 기다린 뒤 현재 폴더에 클립을 저장합니다.",
@@ -396,12 +384,6 @@
       "fr": "Gérer les limites",
       "pt-br": "Lidar com limites"
     },
-    "Help": {
-      "ja": "ヘルプ",
-      "ko": "도움말",
-      "fr": "Aide",
-      "pt-br": "Ajuda"
-    },
     "Home": {
       "ja": "ホーム",
       "ko": "홈",
@@ -443,12 +425,6 @@
       "ko": "Go를 설치하세요.",
       "fr": "Installez Go.",
       "pt-br": "Instale o Go."
-    },
-    "Install Homebrew.": {
-      "ja": "Homebrewをインストールします。",
-      "ko": "Homebrew를 설치하세요.",
-      "fr": "Installez Homebrew.",
-      "pt-br": "Instale o Homebrew."
     },
     "Install Node 20 or later.": {
       "ja": "Node 20以降をインストールします。",
@@ -977,6 +953,12 @@
       "ko": "프롬프트를 사용해 보고, 가격을 확인하고, 요청을 코드로 복사하세요. 실행은 시뮬레이션입니다.",
       "fr": "Essayez un prompt, voyez son prix et copiez la requête sous forme de code. Les générations sont simulées.",
       "pt-br": "Teste um prompt, veja o preço e copie a requisição como código. As execuções são simuladas."
+    },
+    "This status is [proposed].": {
+      "ja": "このステータスは[提案中]です。",
+      "ko": "이 상태 코드는 [제안 단계]입니다.",
+      "fr": "Ce statut est [proposé].",
+      "pt-br": "Este status é [uma proposta]."
     },
     "Updated {date}": {
       "ja": "{date}更新",
@@ -1781,6 +1763,48 @@
       "ko": "enhance_frame_rate",
       "fr": "enhance_frame_rate",
       "pt-br": "enhance_frame_rate"
+    },
+    "Install Node 20 or later. If you use Homebrew, you can run `brew install runwayml/tap/runway` instead of the install command below.": {
+      "ja": "Node 20以降をインストールします。Homebrewを使っている場合は、下のインストールコマンドの代わりに`brew install runwayml/tap/runway`を実行できます。",
+      "ko": "Node 20 이상을 설치하세요. Homebrew를 사용한다면 아래 설치 명령 대신 `brew install runwayml/tap/runway`를 실행해도 됩니다.",
+      "fr": "Installez Node 20 ou une version ultérieure. Si vous utilisez Homebrew, vous pouvez exécuter `brew install runwayml/tap/runway` à la place de la commande d’installation ci-dessous.",
+      "pt-br": "Instale o Node 20 ou mais recente. Se você usa o Homebrew, pode executar `brew install runwayml/tap/runway` em vez do comando de instalação abaixo."
+    },
+    "Generation takes a while, so the API returns a task first. The program checks it every five seconds and stops when the clip is ready.": {
+      "ja": "生成には時間がかかるため、APIはまずタスクを返します。プログラムは5秒ごとに状態を確認し、クリップができたら終了します。",
+      "ko": "생성에는 시간이 걸리므로 API는 먼저 작업을 반환합니다. 프로그램이 5초마다 상태를 확인하고 클립이 준비되면 종료합니다.",
+      "fr": "La génération prend un moment, donc l’API renvoie d’abord une tâche. Le programme la vérifie toutes les cinq secondes et s’arrête quand le clip est prêt.",
+      "pt-br": "A geração leva um tempo, então a API devolve uma tarefa primeiro. O programa consulta a tarefa a cada cinco segundos e para quando o clipe estiver pronto."
+    },
+    "The program prints a link to the finished video.": {
+      "ja": "プログラムが、完成した動画のリンクを表示します。",
+      "ko": "프로그램이 완성된 동영상의 링크를 출력합니다.",
+      "fr": "Le programme affiche un lien vers la vidéo terminée.",
+      "pt-br": "O programa mostra um link para o vídeo pronto."
+    },
+    "The task's status is `FAILED`. The program prints a failure code. Look it up in [Task failures]. Blocked requests can use credits.": {
+      "ja": "タスクの状態は`FAILED`です。プログラムが失敗コードを表示します。[タスクの失敗]で調べてください。ブロックされたリクエストでもクレジットを使う場合があります。",
+      "ko": "작업 상태는 `FAILED`입니다. 프로그램이 실패 코드를 출력합니다. [작업 실패]에서 찾아보세요. 차단된 요청도 크레딧을 사용할 수 있습니다.",
+      "fr": "Le statut de la tâche est `FAILED`. Le programme affiche un code d’échec. Cherchez-le dans [Échecs de tâches]. Une requête bloquée peut consommer des crédits.",
+      "pt-br": "O status da tarefa é `FAILED`. O programa mostra um código de falha. Procure-o em [Falhas de tarefas]. Requisições bloqueadas podem usar créditos."
+    },
+    "On macOS and Linux:": {
+      "ja": "macOSとLinuxの場合:",
+      "ko": "macOS 및 Linux:",
+      "fr": "Sous macOS et Linux :",
+      "pt-br": "No macOS e no Linux:"
+    },
+    "On Windows, run this and then open a new terminal:": {
+      "ja": "Windowsの場合は、これを実行してから新しいターミナルを開きます:",
+      "ko": "Windows에서는 다음을 실행한 뒤 새 터미널을 여세요:",
+      "fr": "Sous Windows, exécutez ceci, puis ouvrez un nouveau terminal :",
+      "pt-br": "No Windows, execute isto e depois abra um novo terminal:"
+    },
+    "Copy key command for Windows": {
+      "ja": "Windows用のキーのコマンドをコピー",
+      "ko": "Windows용 키 명령 복사",
+      "fr": "Copier la commande de la clé pour Windows",
+      "pt-br": "Copiar comando da chave para Windows"
     }
   },
   "controls": {
@@ -2289,7 +2313,193 @@
       "ko": "대기",
       "fr": "Attente",
       "pt-br": "Na fila"
-    }
+    },
+    "See usage": {},
+    "{name} expires in {count} day": {},
+    "{name} expires in {count} days": {},
+    "It may belong to another project, or the link may be incomplete.": {},
+    "Sent": {},
+    "Today, {time}": {},
+    "Details": {},
+    "Continue with Apple": {
+      "ja": "Appleで続ける",
+      "ko": "Apple로 계속하기",
+      "fr": "Continuer avec Apple",
+      "pt-br": "Continuar com a Apple"
+    },
+    "or use your email": {
+      "ja": "またはメールアドレスを使う",
+      "ko": "또는 이메일 사용",
+      "fr": "ou utilisez votre e-mail",
+      "pt-br": "ou use seu e-mail"
+    },
+    "Sample details, filled in for you. You can't type your own in this demo.": {
+      "ja": "サンプルの情報が入力されています。このデモでは自分の情報は入力できません。",
+      "ko": "샘플 정보가 입력되어 있습니다. 이 데모에서는 본인 정보를 입력할 수 없습니다.",
+      "fr": "Des informations d’exemple sont déjà saisies. Vous ne pouvez pas saisir les vôtres dans cette démo.",
+      "pt-br": "Dados de exemplo, já preenchidos. Você não pode digitar os seus nesta demonstração."
+    },
+    "Password": {
+      "ja": "パスワード",
+      "ko": "비밀번호",
+      "fr": "Mot de passe",
+      "pt-br": "Senha"
+    },
+    "Your browser is blocking storage": {
+      "ja": "ブラウザが保存をブロックしています",
+      "ko": "브라우저가 저장을 차단하고 있습니다",
+      "fr": "Votre navigateur bloque le stockage",
+      "pt-br": "Seu navegador está bloqueando o armazenamento"
+    },
+    "This demo keeps your steps in this browser. Allow site data for this page, then try again.": {
+      "ja": "このデモは操作内容をこのブラウザに保存します。このページのサイトデータを許可してから、もう一度試してください。",
+      "ko": "이 데모는 진행 내용을 이 브라우저에 저장합니다. 이 페이지의 사이트 데이터를 허용한 뒤 다시 시도하세요.",
+      "fr": "Cette démo conserve vos étapes dans ce navigateur. Autorisez les données de site pour cette page, puis réessayez.",
+      "pt-br": "Esta demonstração guarda suas etapas neste navegador. Permita os dados do site nesta página e tente de novo."
+    },
+    "Docs": {
+      "ja": "ドキュメント",
+      "ko": "문서",
+      "fr": "Documentation",
+      "pt-br": "Documentação"
+    },
+    "Request": {
+      "ja": "リクエスト",
+      "ko": "요청",
+      "fr": "Requête",
+      "pt-br": "Requisição"
+    },
+    "Help": {
+      "ja": "ヘルプ",
+      "ko": "도움말",
+      "fr": "Aide",
+      "pt-br": "Ajuda"
+    },
+    "API keys": {
+      "ja": "APIキー",
+      "ko": "API 키",
+      "fr": "Clés API",
+      "pt-br": "Chaves de API"
+    },
+    "Disabled": {
+      "ja": "無効",
+      "ko": "비활성화됨",
+      "fr": "Désactivée",
+      "pt-br": "Desativada"
+    },
+    "Expired": {
+      "ja": "期限切れ",
+      "ko": "만료됨",
+      "fr": "Expirée",
+      "pt-br": "Expirada"
+    },
+    "Expiring": {
+      "ja": "まもなく期限切れ",
+      "ko": "곧 만료",
+      "fr": "Expire bientôt",
+      "pt-br": "Expira em breve"
+    },
+    "Active": {
+      "ja": "有効",
+      "ko": "활성",
+      "fr": "Active",
+      "pt-br": "Ativa"
+    },
+    "Unused": {
+      "ja": "未使用",
+      "ko": "미사용",
+      "fr": "Inutilisée",
+      "pt-br": "Sem uso"
+    },
+    "Expires": {
+      "ja": "有効期限",
+      "ko": "만료",
+      "fr": "Expire",
+      "pt-br": "Expira"
+    },
+    "No expiry": {
+      "ja": "無期限",
+      "ko": "만료 없음",
+      "fr": "Sans expiration",
+      "pt-br": "Não expira"
+    },
+    "Last used": {
+      "ja": "最終使用",
+      "ko": "마지막 사용",
+      "fr": "Dernière utilisation",
+      "pt-br": "Último uso"
+    },
+    "Never": {
+      "ja": "なし",
+      "ko": "없음",
+      "fr": "Jamais",
+      "pt-br": "Nunca"
+    },
+    "Name": {
+      "ja": "名前",
+      "ko": "이름",
+      "fr": "Nom",
+      "pt-br": "Nome"
+    },
+    "Disable {name}?": {
+      "ja": "{name}を無効にしますか？",
+      "ko": "{name} 키를 비활성화할까요?",
+      "fr": "Désactiver {name} ?",
+      "pt-br": "Desativar {name}?"
+    },
+    "Disable key": {
+      "ja": "キーを無効にする",
+      "ko": "키 비활성화",
+      "fr": "Désactiver la clé",
+      "pt-br": "Desativar chave"
+    },
+    "To avoid downtime, switch your app to a new key first.": {
+      "ja": "サービスを止めないために、先にアプリを新しいキーに切り替えてください。",
+      "ko": "서비스가 중단되지 않도록 먼저 앱을 새 키로 바꾸세요.",
+      "fr": "Pour éviter toute interruption, passez d’abord votre application à une nouvelle clé.",
+      "pt-br": "Para evitar interrupções, mude antes seu app para uma chave nova."
+    },
+    "Create a replacement key": {
+      "ja": "代わりのキーを作成",
+      "ko": "대체 키 만들기",
+      "fr": "Créer une clé de remplacement",
+      "pt-br": "Criar uma chave substituta"
+    },
+    "{name} is disabled": {
+      "ja": "{name}は無効です",
+      "ko": "{name} 키가 비활성화되었습니다",
+      "fr": "{name} est désactivée",
+      "pt-br": "{name} está desativada"
+    },
+    "Requests that use it now fail with a 401 error.": {
+      "ja": "このキーを使ったリクエストは、401エラーで失敗するようになりました。",
+      "ko": "이제 이 키를 사용하는 요청은 401 오류로 실패합니다.",
+      "fr": "Les requêtes qui l’utilisent échouent désormais avec une erreur 401.",
+      "pt-br": "As requisições que a usam agora falham com um erro 401."
+    },
+    "More actions for {name}": {
+      "ja": "{name}のその他の操作",
+      "ko": "{name} 키의 추가 작업",
+      "fr": "Autres actions pour {name}",
+      "pt-br": "Mais ações para {name}"
+    },
+    "Disable": {
+      "ja": "無効にする",
+      "ko": "비활성화",
+      "fr": "Désactiver",
+      "pt-br": "Desativar"
+    },
+    "Log in": {},
+    "Contact support": {
+      "ja": "サポートへ連絡",
+      "ko": "지원팀에 문의하기",
+      "fr": "Contacter le support",
+      "pt-br": "Falar com o suporte"
+    },
+    "Back to log in": {},
+    "Sending…": {},
+    "Saving…": {},
+    "Go to console": {}
   },
   "nav": {
     "Animate a still": {
@@ -2372,12 +2582,6 @@
       "fr": "Utilisez les modèles de Runway dans votre propre application.",
       "pt-br": "Use os modelos da Runway no seu próprio app."
     },
-    "Continue with Apple": {
-      "ja": "Appleで続ける",
-      "ko": "Apple로 계속하기",
-      "fr": "Continuer avec Apple",
-      "pt-br": "Continuar com a Apple"
-    },
     "Create account": {
       "ja": "アカウントを作成する",
       "ko": "계정 만들기",
@@ -2408,29 +2612,11 @@
       "fr": "Nouveau code envoyé. Les anciens codes ne fonctionnent plus.",
       "pt-br": "Novo código enviado. Os códigos anteriores não funcionam mais."
     },
-    "Password": {
-      "ja": "パスワード",
-      "ko": "비밀번호",
-      "fr": "Mot de passe",
-      "pt-br": "Senha"
-    },
-    "Sample details, filled in for you. You can't type your own in this demo.": {
-      "ja": "サンプルの情報が入力されています。このデモでは自分の情報は入力できません。",
-      "ko": "샘플 정보가 입력되어 있습니다. 이 데모에서는 본인 정보를 입력할 수 없습니다.",
-      "fr": "Des informations d’exemple sont déjà saisies. Vous ne pouvez pas saisir les vôtres dans cette démo.",
-      "pt-br": "Dados de exemplo, já preenchidos. Você não pode digitar os seus nesta demonstração."
-    },
     "Send a new code": {
       "ja": "新しいコードを送信",
       "ko": "새 코드 보내기",
       "fr": "Envoyer un nouveau code",
       "pt-br": "Enviar novo código"
-    },
-    "This demo keeps your steps in this browser. Allow site data for this page, then try again.": {
-      "ja": "このデモは操作内容をこのブラウザに保存します。このページのサイトデータを許可してから、もう一度試してください。",
-      "ko": "이 데모는 진행 내용을 이 브라우저에 저장합니다. 이 페이지의 사이트 데이터를 허용한 뒤 다시 시도하세요.",
-      "fr": "Cette démo conserve vos étapes dans ce navigateur. Autorisez les données de site pour cette page, puis réessayez.",
-      "pt-br": "Esta demonstração guarda suas etapas neste navegador. Permita os dados do site nesta página e tente de novo."
     },
     "You'll review the API terms before your first run, key or purchase. Read the [Terms of Use], [Usage Policy] and [Privacy Policy] now.": {
       "ja": "初めて実行、キーの作成、購入をする前に、APIの規約を確認していただきます。[利用規約]、[利用ポリシー]、[プライバシーポリシー]は今すぐ読めます。",
@@ -2438,18 +2624,7 @@
       "fr": "Vous consulterez les conditions de l’API avant votre premier essai, votre première clé ou votre premier achat. Lisez dès maintenant les [Conditions d’utilisation], la [Politique d’utilisation] et la [Politique de confidentialité].",
       "pt-br": "Você vai revisar os termos da API antes da primeira execução, chave ou compra. Leia agora os [Termos de Uso], a [Política de Uso] e a [Política de Privacidade]."
     },
-    "Your browser is blocking storage": {
-      "ja": "ブラウザが保存をブロックしています",
-      "ko": "브라우저가 저장을 차단하고 있습니다",
-      "fr": "Votre navigateur bloque le stockage",
-      "pt-br": "Seu navegador está bloqueando o armazenamento"
-    },
-    "or use your email": {
-      "ja": "またはメールアドレスを使う",
-      "ko": "또는 이메일 사용",
-      "fr": "ou utilisez votre e-mail",
-      "pt-br": "ou use seu e-mail"
-    }
+    "Already have an account?": {}
   },
   "billing": {
     "${amount} is more than your limit allows": {
@@ -2712,23 +2887,11 @@
       "fr": "Une clé {environment} porte déjà ce nom. Choisissez-en un autre.",
       "pt-br": "Uma chave de {environment} já usa este nome. Escolha outro."
     },
-    "API keys": {
-      "ja": "APIキー",
-      "ko": "API 키",
-      "fr": "Clés API",
-      "pt-br": "Chaves de API"
-    },
     "Actions": {
       "ja": "操作",
       "ko": "작업",
       "fr": "Actions",
       "pt-br": "Ações"
-    },
-    "Active": {
-      "ja": "有効",
-      "ko": "활성",
-      "fr": "Active",
-      "pt-br": "Ativa"
     },
     "Add credits before your first request": {
       "ja": "最初のリクエストの前にクレジットを追加してください",
@@ -2808,12 +2971,6 @@
       "fr": "Créez une clé pour connecter votre application",
       "pt-br": "Crie uma chave para conectar seu app"
     },
-    "Create a replacement key": {
-      "ja": "代わりのキーを作成",
-      "ko": "대체 키 만들기",
-      "fr": "Créer une clé de remplacement",
-      "pt-br": "Criar uma chave substituta"
-    },
     "Create key": {
       "ja": "キーを作成",
       "ko": "키 만들기",
@@ -2831,30 +2988,6 @@
       "ko": "키를 만드는 중…",
       "fr": "Création de la clé…",
       "pt-br": "Criando chave…"
-    },
-    "Disable": {
-      "ja": "無効にする",
-      "ko": "비활성화",
-      "fr": "Désactiver",
-      "pt-br": "Desativar"
-    },
-    "Disable key": {
-      "ja": "キーを無効にする",
-      "ko": "키 비활성화",
-      "fr": "Désactiver la clé",
-      "pt-br": "Desativar chave"
-    },
-    "Disable {name}?": {
-      "ja": "{name}を無効にしますか？",
-      "ko": "{name} 키를 비활성화할까요?",
-      "fr": "Désactiver {name} ?",
-      "pt-br": "Desativar {name}?"
-    },
-    "Disabled": {
-      "ja": "無効",
-      "ko": "비활성화됨",
-      "fr": "Désactivée",
-      "pt-br": "Desativada"
     },
     "Disabled {time}": {
       "ja": "無効化：{time}",
@@ -2891,24 +3024,6 @@
       "ko": "나중에 구분할 수 있도록 이름을 입력하세요.",
       "fr": "Saisissez un nom pour reconnaître cette clé plus tard.",
       "pt-br": "Digite um nome para reconhecer esta chave depois."
-    },
-    "Expired": {
-      "ja": "期限切れ",
-      "ko": "만료됨",
-      "fr": "Expirée",
-      "pt-br": "Expirada"
-    },
-    "Expires": {
-      "ja": "有効期限",
-      "ko": "만료",
-      "fr": "Expire",
-      "pt-br": "Expira"
-    },
-    "Expiring": {
-      "ja": "まもなく期限切れ",
-      "ko": "곧 만료",
-      "fr": "Expire bientôt",
-      "pt-br": "Expira em breve"
     },
     "Expiry date ({format})": {
       "ja": "有効期限（{format}）",
@@ -2958,41 +3073,17 @@
       "fr": "Les clés sont gratuites, mais générer consomme des crédits. 10 $ donnent 1 000 crédits.",
       "pt-br": "As chaves são grátis, mas gerar algo usa créditos. US$ 10 compram 1.000."
     },
-    "Last used": {
-      "ja": "最終使用",
-      "ko": "마지막 사용",
-      "fr": "Dernière utilisation",
-      "pt-br": "Último uso"
-    },
     "Make your first request": {
       "ja": "最初のリクエストを送る",
       "ko": "첫 요청 보내기",
       "fr": "Envoyer votre première requête",
       "pt-br": "Fazer sua primeira requisição"
     },
-    "More actions for {name}": {
-      "ja": "{name}のその他の操作",
-      "ko": "{name} 키의 추가 작업",
-      "fr": "Autres actions pour {name}",
-      "pt-br": "Mais ações para {name}"
-    },
-    "Name": {
-      "ja": "名前",
-      "ko": "이름",
-      "fr": "Nom",
-      "pt-br": "Nome"
-    },
     "Name it after the app or machine that will use it.": {
       "ja": "使うアプリやマシンの名前を付けてください。",
       "ko": "키를 사용할 앱이나 기기 이름을 붙이세요.",
       "fr": "Donnez-lui le nom de l’application ou de la machine qui l’utilisera.",
       "pt-br": "Use o nome do app ou da máquina que vai usá-la."
-    },
-    "Never": {
-      "ja": "なし",
-      "ko": "없음",
-      "fr": "Jamais",
-      "pt-br": "Nunca"
     },
     "Never used": {
       "ja": "使用履歴なし",
@@ -3005,12 +3096,6 @@
       "ko": "다음 달",
       "fr": "Mois suivant",
       "pt-br": "Próximo mês"
-    },
-    "No expiry": {
-      "ja": "無期限",
-      "ko": "만료 없음",
-      "fr": "Sans expiration",
-      "pt-br": "Não expira"
     },
     "No response": {
       "ja": "応答なし",
@@ -3041,18 +3126,6 @@
       "ko": "빠른 시작 읽기",
       "fr": "Lire le guide de démarrage",
       "pt-br": "Ler o guia rápido"
-    },
-    "Request": {
-      "ja": "リクエスト",
-      "ko": "요청",
-      "fr": "Requête",
-      "pt-br": "Requisição"
-    },
-    "Requests that use it now fail with a 401 error.": {
-      "ja": "このキーを使ったリクエストは、401エラーで失敗するようになりました。",
-      "ko": "이제 이 키를 사용하는 요청은 401 오류로 실패합니다.",
-      "fr": "Les requêtes qui l’utilisent échouent désormais avec une erreur 401.",
-      "pt-br": "As requisições que a usam agora falham com um erro 401."
     },
     "Requests that use it will fail right away with a 401 error. You can't turn it back on.": {
       "ja": "このキーを使ったリクエストは、すぐに401エラーで失敗します。もう一度有効にすることはできません。",
@@ -3131,18 +3204,6 @@
       "ko": "이 확인은 무료입니다. {credits}이 있으니 지금 바로 생성할 수 있습니다.",
       "fr": "Cette vérification était gratuite. Vous avez {credits}, vous pouvez donc générer dès maintenant.",
       "pt-br": "Esta verificação foi grátis. Você tem {credits}, então já pode gerar algo."
-    },
-    "To avoid downtime, switch your app to a new key first.": {
-      "ja": "サービスを止めないために、先にアプリを新しいキーに切り替えてください。",
-      "ko": "서비스가 중단되지 않도록 먼저 앱을 새 키로 바꾸세요.",
-      "fr": "Pour éviter toute interruption, passez d’abord votre application à une nouvelle clé.",
-      "pt-br": "Para evitar interrupções, mude antes seu app para uma chave nova."
-    },
-    "Unused": {
-      "ja": "未使用",
-      "ko": "미사용",
-      "fr": "Inutilisée",
-      "pt-br": "Sem uso"
     },
     "Used {time}": {
       "ja": "使用：{time}",
@@ -3233,12 +3294,6 @@
       "ko": "{count}일",
       "fr": "{count} jours",
       "pt-br": "{count} dias"
-    },
-    "{name} is disabled": {
-      "ja": "{name}は無効です",
-      "ko": "{name} 키가 비활성화되었습니다",
-      "fr": "{name} est désactivée",
-      "pt-br": "{name} está desativada"
     },
     "{name} is ready. This is the only time you'll see the full key.": {
       "ja": "{name}を作成しました。キー全体が表示されるのは今回だけです。",
@@ -4132,7 +4187,6 @@
     "Nothing has used it yet.": {},
     "Needs attention": {},
     "Updated at {time}": {},
-    "See usage": {},
     "Successful, last 24 hours": {},
     "No requests finished": {},
     "{failed} of {count} failed, {unpaid} with a 402": {},
@@ -4143,8 +4197,6 @@
     "Credits left": {},
     "{count} key.": {},
     "{count} keys.": {},
-    "{name} expires in {count} day": {},
-    "{name} expires in {count} days": {},
     "{count} of {all} requests failed": {},
     "The only request worked": {},
     "All {count} requests worked": {},
@@ -4234,12 +4286,9 @@
   },
   "requests": {
     "We can't find this request": {},
-    "It may belong to another project, or the link may be incomplete.": {},
     "You're in {project}.": {},
     "Search requests": {},
     "None": {},
-    "Sent": {},
-    "Today, {time}": {},
     "Time": {},
     "{time} so far": {},
     "Didn't start": {},
@@ -4256,7 +4305,6 @@
     "What you sent is shown": {},
     "Copy the request body": {},
     "Request body": {},
-    "Details": {},
     "{credits} when it finishes": {},
     "{credits}, {count} returned": {},
     "The input and output are no longer kept": {},
@@ -4325,6 +4373,118 @@
     "Refused": {},
     "Cancelled": {},
     "Tier {tier} can run {count} {model} task at once.": {},
-    "Tier {tier} can run {count} {model} tasks at once.": {}
+    "Tier {tier} can run {count} {model} tasks at once.": {},
+    "Think this is a mistake? [Contact support].": {},
+    "Still failing? [Contact support].": {}
+  },
+  "log-in": {
+    "Support": {
+      "ja": "サポート",
+      "ko": "지원",
+      "fr": "Support",
+      "pt-br": "Suporte"
+    },
+    "Reset your password": {},
+    "Enter your email and we'll send you a link to choose a new one.": {},
+    "Send reset link": {},
+    "If {email} has an account, you'll get a link to choose a new password. It works for 1 hour.": {},
+    "Use a different email": {},
+    "No email was sent, because this is a demo.": {},
+    "Open the sample link": {},
+    "Choose a new password": {},
+    "For {email}. Saving it logs you out on every other device.": {},
+    "New password": {},
+    "Save password": {},
+    "This link has expired": {},
+    "Reset links work once, for 1 hour. Your old password still works.": {},
+    "Send a new link": {},
+    "Your password is changed": {},
+    "We logged out every other device. Your API keys still work, so disable any you didn't create.": {},
+    "Use it the next time you log in. Your API keys still work.": {},
+    "Review your API keys": {},
+    "Forgot your password?": {},
+    "Logging in…": {},
+    "New to Runway Dev?": {},
+    "Sign up": {},
+    "When": {},
+    "{day}, {time}": {},
+    "Device": {},
+    "{browser} on {system}": {},
+    "Near": {},
+    "Chicago, Illinois": {},
+    "Was this you?": {},
+    "Someone logged in to {email} from a device we have not seen before.": {},
+    "Yes, that was me": {},
+    "No, change my password": {},
+    "Show password": {},
+    "No email? Check your spam folder, or [contact support].": {}
+  },
+  "help": {
+    "You don't need to log in.": {},
+    "Loading help": {},
+    "Send us a message, or find a quick answer.": {},
+    "Back to the request": {},
+    "Quick answers": {},
+    "Error reference": {},
+    "What each error means, and what to do.": {},
+    "A failed request": {},
+    "Billing and credits": {},
+    "Limits": {},
+    "Logging in": {},
+    "Something else": {},
+    "Choose a topic so it reaches the right team.": {},
+    "Sent today at {time}": {},
+    "We got your message": {},
+    "We'll reply to {email}.": {},
+    "Your case number is {number}.": {},
+    "Reply to that email to add anything else.": {},
+    "This is a demo, so nothing was sent.": {},
+    "Read the docs": {},
+    "Your message wasn't sent": {},
+    "We couldn't reach our server. Your message is still here, so you can try again.": {},
+    "Your email": {},
+    "What is this about?": {},
+    "Choose a topic": {},
+    "What happened?": {},
+    "Details we'll add": {},
+    "We never add your full key or your prompt.": {},
+    "Send message": {},
+    "A sample message. You can't type your own in this demo, and nothing is sent or saved.": {
+      "ja": "サンプルのメッセージです。このデモではご自身のメッセージを入力できません。送信や保存もされません。",
+      "ko": "샘플 메시지입니다. 이 데모에서는 직접 입력할 수 없으며, 아무것도 전송되거나 저장되지 않습니다.",
+      "fr": "Un exemple de message. Vous ne pouvez pas écrire le vôtre dans cette démo, et rien n’est envoyé ni enregistré.",
+      "pt-br": "Uma mensagem de exemplo. Você não pode digitar a sua nesta demonstração, e nada é enviado nem salvo."
+    },
+    "This isn't working the way I expected. Can you help me find out why?": {
+      "ja": "期待どおりに動作しません。原因を調べるのを手伝っていただけますか？",
+      "ko": "예상한 대로 작동하지 않습니다. 원인을 찾도록 도와주시겠어요?",
+      "fr": "Cela ne fonctionne pas comme prévu. Pouvez-vous m’aider à comprendre pourquoi ?",
+      "pt-br": "Isso não está funcionando como eu esperava. Vocês podem me ajudar a descobrir o motivo?"
+    }
+  },
+  "key": {
+    "We can't find this key": {},
+    "See all keys": {},
+    "{day} at {time}, by you": {},
+    "Created": {},
+    "Credits, last 24 hours": {},
+    "Rename key": {},
+    "Save name": {},
+    "The name wasn't changed": {},
+    "The connection dropped. Your key still works.": {},
+    "Only the name changes. The key keeps working.": {},
+    "Every request that uses it will fail right away with a 401 error, including your own app's. You can't turn it back on.": {},
+    "Disabling key…": {},
+    "The key wasn't disabled": {},
+    "The connection dropped. {name} still works.": {},
+    "It stops working on {date}. Switch your app to a replacement key before then.": {},
+    "You can't change this key until you're connected.": {},
+    "Copy key ID": {},
+    "Rename": {},
+    "Key ID copied": {},
+    "Name saved": {},
+    "Requests by hour": {},
+    "Hours start at the time shown, {zone}.": {},
+    "Hour": {}
   }
 }

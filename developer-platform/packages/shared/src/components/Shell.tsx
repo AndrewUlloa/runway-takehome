@@ -46,7 +46,7 @@ interface Props {
 
 export function Shell({
   lang,
-  home = localPath(ROUTES.quickstart, lang),
+  home = ROUTES.home,
   navLabel,
   rail,
   console,
