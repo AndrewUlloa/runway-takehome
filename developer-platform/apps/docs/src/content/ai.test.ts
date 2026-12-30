@@ -468,6 +468,36 @@ describe("translated pages", () => {
         "console",
         "security",
       ],
+      "apps/platform/src/components/console/limits/Limits.tsx": [
+        "shared",
+        "console",
+        "limits",
+      ],
+      "apps/platform/src/components/console/limits/LimitsNotice.tsx": [
+        "shared",
+        "console",
+        "limits",
+      ],
+      "apps/platform/src/components/console/limits/CapDialog.tsx": [
+        "shared",
+        "console",
+        "limits",
+      ],
+      "apps/platform/src/components/console/limits/AskDialog.tsx": [
+        "shared",
+        "console",
+        "limits",
+      ],
+      "apps/platform/src/components/console/limits/TierTable.tsx": [
+        "shared",
+        "console",
+        "limits",
+      ],
+      "apps/platform/src/components/console/limits/words.ts": [
+        "shared",
+        "console",
+        "limits",
+      ],
       "apps/platform/src/components/console/contract/Contract.tsx": [
         "shared",
         "console",

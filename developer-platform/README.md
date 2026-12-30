@@ -42,6 +42,7 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/console/members` | Invite people, change roles and projects, remove someone or leave. Add `?example=ended` for an invitation nobody answered, or `?example=error` |
 | `/console/keys?review` | Decide about the keys of someone who left. Opens after you remove a person with working keys |
 | `/organization/join?invitation=noor` | An invitation, once the example organization is loaded. Add `&example=` with `new`, `wrong-account`, `ended` or `withdrawn` to see the other answers |
+| `/console/limits` | See what the tier allows, set caps, and ask for higher limits. Add `?example=near` to see a limit that is close, and pick other examples there |
 | `/playground` | Start from an example, a blank draft or your own files. **Demo outcome** picks how a run ends: finished, queued, blocked, not released, failed, or stopped by a limit |
 | `/playground/{model}` | The playground with `gen4_image`, `gen4.5` or `aleph2` chosen |
 | `/playground/compare` | Run one prompt on two to four video models. Aleph 2.0 needs a sample input video. **Demo outcome** makes one fail |

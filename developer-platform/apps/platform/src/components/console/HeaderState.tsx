@@ -49,11 +49,12 @@ function CreditsLink({ trial = false }: { trial?: boolean }) {
 }
 
 /** An organization that pays by contract has no balance, and an example on
- * Billing has its own. */
+ * Billing or Limits has its own. */
 export const Credits = localized(function Credits() {
   const page = useSelectedLayoutSegment();
   const example = useQuery().has("example");
-  return page === "contract" || (page === "billing" && example) ? null : (
+  return page === "contract" ||
+    ((page === "billing" || page === "limits") && example) ? null : (
     <CreditsLink />
   );
 });

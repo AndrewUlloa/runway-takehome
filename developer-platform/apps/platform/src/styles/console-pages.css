@@ -1153,7 +1153,11 @@ button.project > svg {
   background: var(--color-text-danger);
 }
 
-.meter[data-tone="danger"] > p:last-child {
+.meter[data-tone="warning"] > p:last-child:not(:first-child) {
+  color: var(--color-text-warning);
+}
+
+.meter[data-tone="danger"] > p:last-child:not(:first-child) {
   color: var(--color-text-danger);
 }
 
@@ -2127,5 +2131,115 @@ button.project > svg {
 
   .invitation > .row-actions > [data-slot="button"] {
     flex: 1;
+  }
+}
+
+/* Limits */
+
+.limits-now {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-40);
+}
+
+.limits-group {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 20px;
+}
+
+.limits-group > div:first-child {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+.limits-group > div:first-child > [data-slot="button"] {
+  flex: none;
+  white-space: nowrap;
+}
+
+.limits-title {
+  display: grid;
+  gap: 2px;
+}
+
+.console-section:has(> .limits-title) {
+  gap: var(--space-4);
+}
+
+.tier-list + .row-body {
+  padding-block-start: var(--space-8);
+}
+
+.limits-title > h2 {
+  margin: 0;
+  outline: none;
+  scroll-margin-block-start: 96px;
+  font-size: var(--text-title);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-title--line-height);
+}
+
+.cap-rows.console-rows {
+  border-block-start: 0;
+}
+
+.cap-rows.console-rows > li {
+  gap: var(--space-24);
+  padding-block: var(--space-16);
+}
+
+.figures[data-kind="tiers"] {
+  table-layout: fixed;
+}
+
+.figures[data-kind="tiers"] thead th:nth-child(3) {
+  width: 13%;
+}
+
+.figures[data-kind="tiers"] thead th:is(:first-child, :nth-child(4)) {
+  width: 25%;
+}
+
+.tier-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.tier-list > li {
+  display: grid;
+  gap: 2px;
+  padding-block: var(--space-12);
+  border-block-end: 1px solid var(--color-border-default);
+}
+
+.tier-list > li > p:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+@media (width >= 1024px) {
+  .limits-now {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-64);
+  }
+}
+
+@media (width < 768px) {
+  .cap-rows.console-rows > li {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-12);
+  }
+
+  .cap-rows.console-rows > li > :is(div, [data-slot="button"]) {
+    flex: none;
   }
 }

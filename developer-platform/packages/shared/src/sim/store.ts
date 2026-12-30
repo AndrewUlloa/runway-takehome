@@ -4,6 +4,7 @@
 import { autobill, type BillingState, emptyBilling } from "./billing";
 import { arrivedCredits } from "./console/ledger";
 import type { ApiKey } from "./keys";
+import type { LimitRequest } from "./limits";
 import { type Organization, viewerOf } from "./organization";
 import { FIRST_PROJECT, type Project } from "./projects";
 import type { CompareModel, GenerationRequest } from "./request";
@@ -85,6 +86,8 @@ export interface DemoState {
   lastPurchaseAt: number | null;
   payments: Payment[];
   billing: BillingState;
+  /** What the visitor asked for on Limits, while it is in review. */
+  limitRequest: LimitRequest | null;
   termsAccepted: { version: string; at: number } | null;
   comparison: Comparison | null;
   shares: Share[];
@@ -113,6 +116,7 @@ export const emptyState = (): DemoState => ({
   lastPurchaseAt: null,
   payments: [],
   billing: emptyBilling(),
+  limitRequest: null,
   termsAccepted: null,
   comparison: null,
   shares: [],

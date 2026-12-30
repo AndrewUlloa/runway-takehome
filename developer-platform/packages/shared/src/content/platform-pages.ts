@@ -4,6 +4,8 @@
 
 import { MODELS } from "../sim/request";
 import { TRIAL_CREDITS } from "../sim/store";
+import { TIERS } from "../sim/tiers";
+import { dollars, number } from "./format";
 import { ROUTES } from "./links";
 import { type Lang, localPath } from "./locales";
 import { page } from "./page";
@@ -13,6 +15,20 @@ const MODEL_ROWS = [
   { model: MODELS["gen4.5"], id: "gen4.5", price: "12 a second" },
   { model: MODELS.aleph2, id: "aleph2", price: "28 a second, 56 at least" },
 ];
+
+const TIER_ROWS = (start: string) =>
+  TIERS.map(({ tier, from, atOnce, daily, monthly }) => {
+    const range = ([low, high]: readonly [number, number]) =>
+      low === high ? number(low) : `${number(low)} to ${number(high)}`;
+    const cells = [
+      tier,
+      from ? dollars(from, "en", 0) : start,
+      range(atOnce),
+      range(daily),
+      dollars(monthly, "en", 0),
+    ];
+    return `| ${cells.join(" | ")} |`;
+  }).join("\n");
 
 const CONSOLE_ART = {
   file: "console",
@@ -348,6 +364,33 @@ ${t("Choose an example to see the page on another day, such as when an invoice i
 ${t("This page is a proposal. The contract, invoices and prices are made up, and nothing can be paid here.")}
 
 ${linked("For credits you buy ahead, see [Billing].", ROUTES.credits)}
+`,
+  }),
+  ...page({
+    path: ROUTES.limits,
+    langs: ["en"],
+    title: "Limits",
+    summary:
+      "What the account can use at once, in a day and in a month, and the caps you set.",
+    description: "See the limits of a sample account, and set caps.",
+    art: CONSOLE_ART,
+    related: [ROUTES.usage, ROUTES.credits, ROUTES.settings],
+    body: (t, linked) => `
+${t("All projects share the limits of the account's tier. The tier follows what was bought in total, and a new tier applies right away.")}
+
+| ${[t("Tier"), t("Total bought"), t("At once"), t("Requests a day"), t("Buy in 30 days")].join(" | ")} |
+| --- | --- | --- | --- | --- |
+${TIER_ROWS(t("Start here"))}
+
+${t("Running at once and requests a day count for each model.")}
+
+- **${t("Running at once")}.** ${t("Extra requests wait. They don't fail")}.
+- **${t("Requests a day")}.** ${t("Each request stops counting after 24 hours")}. ${t("Over the limit, new requests fail with a 429 error.")}
+- **${t("Caps you set")}.** ${t("A cap is the most credits a project or a key can use in a calendar month. New requests then fail with a 402 error, and running tasks finish.")}
+
+${t("Someone who needs more than the next tier gives can ask for it here. In this demo, nothing is sent.")}
+
+${linked("To move to a higher tier, add credits in [Billing].", ROUTES.credits)}
 `,
   }),
   ...page({

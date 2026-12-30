@@ -25,6 +25,7 @@ const PAGES = [
   "console/members",
   "console/overview",
   "organization/:page",
+  "console/limits",
   "console/status",
   "console/retiring",
   "console/help",

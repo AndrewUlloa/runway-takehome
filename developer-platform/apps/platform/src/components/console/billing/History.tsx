@@ -27,7 +27,8 @@ export function History({
   state: DemoState;
   online: boolean;
   onReceipt: (payment: Payment, from: string) => void;
-  onQuestion: () => void;
+  /** Missing when the person's role can't ask. */
+  onQuestion?: () => void;
 }) {
   const { t, credits, dollars, day } = useText();
   const [whole, setWhole] = useState(false);
@@ -90,7 +91,7 @@ export function History({
     <section aria-labelledby="history" className="console-section">
       <div className="report-head">
         <h2 id="history">{t("History")}</h2>
-        {rows.length > 0 && (
+        {rows.length > 0 && onQuestion && (
           <Button
             blocked={!online}
             id="question"

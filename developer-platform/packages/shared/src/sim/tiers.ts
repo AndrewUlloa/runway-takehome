@@ -79,6 +79,8 @@ const dollarsIn = (payments: readonly Payment[]) =>
 
 export interface Limit {
   tier: number;
+  /** Dollars bought so far. */
+  total: number;
   /** Dollars in any 30 days. */
   cap: number;
   /** Dollars left under that cap. */
@@ -100,6 +102,7 @@ export function purchaseLimit(state: DemoState, now = Date.now()): Limit {
   const oldest = recent.at(-1);
   return {
     tier,
+    total,
     cap,
     left: Math.max(0, cap - dollarsIn(recent)),
     resetsAt: recent[0] ? freeAt(recent[0]) : now,
