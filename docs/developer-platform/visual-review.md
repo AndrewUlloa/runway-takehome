@@ -226,9 +226,20 @@ The new Home, Usage and Requests pages were compared with ACC-Home-03, USE-1-01 
 3. "See usage" on the key page sits beside the heading at 390, where it is drawn full width below the bars. At 1440 it is about 10 px low.
 4. "Contact support" on a refused request is blue and in the paragraph. It is drawn in the text color, on its own line.
 
-The notice about other refused requests, and two of the three links in Help, are drawn but not built. The building thread was asked if that is on purpose.
+**Commit 9fe4dec.** All four points are fixed, measured in dark at 390, 768 and 1440. The notice about other refused requests is built, and shows only when another request from the same key was refused in the last day. It was not seen here. In Help, Status is left out because there is no confirmed status page. The missing Billing questions link is with the thread that builds the page.
 
-The playground's drawings are now checked. The demo's version is older than they are, so it is compared when PR 29 is ready.
+**Rebuilt playground at 9fe4dec (PR 29).** Compared with the drawings at 390, 768 and 1440. The first view of each page was viewed in both themes. Running, sharing, History, Shared and Bring in from Runway were viewed in dark. Nothing scrolls sideways. Eight differences are open:
+
+1. Sidebar links that aren't selected are nearly white. They are drawn gray, as in the demo's console.
+2. At 1440, Start, History and Bring in from Runway titles are 24 px, drawn about 32. The share title is 24, drawn about 28. The gift title is 28 at 768, drawn about 36, and is much larger and on two lines at 1440.
+3. At 768, the Start title wraps with its buttons on the right. It is drawn on one line with the buttons below.
+4. At 390, the gift page's buttons are in the page. They are drawn in a fixed footer.
+5. Compare shows sample pictures before a run. It is drawn with empty boxes that say "Ready to run", and "Room for one more" has a dashed border.
+6. Compare without enough credits has no "Run 2 without Seedance 2.6" button.
+7. On the share page, "Copy link" is 13 px and "Report" is 14 px.
+8. After a run at 1440, the check is gray and Download has a border. The check is drawn green, and Download without one.
+
+Importing past the file list, reporting a page and claiming a gift were not checked.
 
 Ask AI passes at commit d46006c (PR 23). It was first checked at 390 to 1920 in both themes. Two findings are fixed: long code lines now fade at the edge, and links in answers match the page. The no answer, error, stopped, long conversation and wide panel states pass too.
 
@@ -483,7 +494,7 @@ Facts only Runway can supply now show an example in braces, starting "Example:".
 
 Checked PR 12 at `c0fbb88`: ACC-6d to ACC-6f, ENT-1b to ENT-1e and ENT-2b to ENT-2e. Of the 220 pictures, 132 were viewed: English at 640 dark and 390 light, the four other languages at 390 dark, and all five languages at 640 light. The rows added to the Paper file were not viewed.
 
-Layout, spacing, buttons and both themes pass. Three small points are open:
+Layout, spacing, buttons and both themes pass. The three small points below are fixed at `b7a729e`, checked in the exported pictures of those emails:
 
 | Email | Finding | Expected |
 | --- | --- | --- |
