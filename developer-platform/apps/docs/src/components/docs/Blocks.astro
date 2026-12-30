@@ -15,7 +15,7 @@ import {
 } from "../../content/blocks";
 import { MAKES, models } from "../../content/models";
 import { resolve } from "../../content/pages";
-import { getSample } from "../../content/sample-data";
+import { getSample, sampleName } from "../../content/sample-data";
 import Cards from "./Cards.astro";
 import { ModelList } from "./ModelList";
 import Result from "./Result.astro";
@@ -61,7 +61,7 @@ for (const block of blocks) {
 
 /** A sample with one form, such as a JSON answer, has no language to choose. */
 function sampleOf(id: string) {
-  const { code, title, file } = getSample(id);
+  const { code } = getSample(id);
   const forms = Object.entries(code);
   const [language, text] = forms[0];
   return {
@@ -69,7 +69,7 @@ function sampleOf(id: string) {
     only:
       forms.length > 1
         ? undefined
-        : { language: CODE[language], text, title: file ?? t(title) },
+        : { language: CODE[language], text, title: sampleName(id, t) },
   };
 }
 ---

@@ -25,3 +25,10 @@ export function getSample(id: string) {
   if (!sample) throw new Error(`No sample named "${id}"`);
   return sample;
 }
+
+/** What a sample's code block is called: its file, the ID of the model it shows,
+ * or a title in the reader's language. */
+export function sampleName(id: string, t: (text: string) => string) {
+  const { file, title } = getSample(id);
+  return file ?? (id.endsWith(`--${title}`) ? title : t(title));
+}
