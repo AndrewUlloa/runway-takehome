@@ -4,6 +4,7 @@ import { X } from "lucide-react";
 import { type ReactNode, useCallback, useLayoutEffect, useRef } from "react";
 import { useText } from "../../content/text";
 import { cn } from "../../lib/utils";
+import { Alert } from "./alert";
 import { buttonVariants } from "./button-variants";
 
 const dialogVariants = cva(
@@ -56,6 +57,8 @@ interface Props extends DialogStep {
   /** Finds the control that gets focus on close, for when the one that opened
    * the dialog may be gone. */
   returnTo?: () => HTMLElement | null;
+  /** Says why its main button is off while there's no connection. */
+  offline?: boolean;
 }
 
 /** Focus moves in, stays in, and returns to where it was on close. Mark a
@@ -72,8 +75,10 @@ export function Dialog({
   actions,
   children,
   status = "",
+  offline = false,
 }: Props) {
   const { t } = useText();
+  const reason = t("You can do this when you're connected again.");
   const popup = useRef<HTMLDivElement>(null);
   const shown = useRef<string>(undefined);
 
@@ -172,6 +177,11 @@ export function Dialog({
               </Base.Description>
             )}
           </div>
+          {offline && (
+            <Alert title={t("You're offline")} tone="warning">
+              {reason}
+            </Alert>
+          )}
           {/* A step's controls must be new elements. Otherwise a press on one
               step's button could submit the next step's form. */}
           {children && (
@@ -199,7 +209,7 @@ export function Dialog({
           </div>
           {/* Out of the flow, so it adds no gap. */}
           <p className="visually-hidden" role="status">
-            {status}
+            {offline ? `${t("You're offline")}. ${reason}` : status}
           </p>
         </Base.Popup>
       </Base.Portal>

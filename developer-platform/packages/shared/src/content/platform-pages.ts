@@ -123,12 +123,36 @@ ${linked("Next: [make your first video].", ROUTES.quickstart)}
     body: (t, linked) => `
 ${t("The playground runs a prompt without a key or code. It shows the price before you run, then gives you the same request for the command line, Python, TypeScript, JavaScript, Go and cURL.")}
 
-${t("It has two starting points:")}
+${t("It has four starting points:")}
 
 - ${t("**Create a still** makes an image with Gen-4 Image, for {count} credits.", { count: `${MODELS.gen4_image.credits}` })}
 - ${t("**Swap an object** edits a clip with Aleph 2.0, for {count} credits a second.", { count: `${MODELS.aleph2.creditsPerSecond}` })}
+- ${t("**Change over time** edits a clip with Aleph 2.0, for {count} credits a second.", { count: `${MODELS.aleph2.creditsPerSecond}` })}
+- ${t("**Turn text into a shot** makes a video with Gen-4.5, for {count} credits a second.", { count: `${MODELS["gen4.5"].creditsPerSecond}` })}
 
 ${t("A new account gets {count} trial credits. That amount is a proposal in this concept, not a Runway offer. Trial credits work only here, not with the API.", { count: `${TRIAL_CREDITS}` })}
+
+${t("Runs in this demo are simulated and return sample results.")}
+
+${linked("Next: [make the same call from code].", ROUTES.quickstart)}
+`,
+  }),
+  ...page({
+    path: ROUTES.compare,
+    title: "Compare models",
+    summary:
+      "Run one prompt on two to four video models, see the total price first and keep the result you prefer.",
+    description:
+      "Run one prompt on up to four video models. Runs are simulated.",
+    art: {
+      file: "playground",
+      alt: { en: "Try every model in one place. Playground. Runway Dev" },
+    },
+    related: [ROUTES.playground, ROUTES.credits],
+    body: (t, linked) => `
+${t("Write one prompt and choose two to four models. The total price shows before you run. Then keep one result to get its code.")}
+
+${t("A model that fails costs nothing, and the other results are safe.")}
 
 ${t("Runs in this demo are simulated and return sample results.")}
 
@@ -206,6 +230,40 @@ ${t("What you sent stays hidden until you choose Show, because it can include pe
 ${t("The requests in this demo are made up.")}
 
 ${linked("See [usage] for totals.", ROUTES.usage)}
+`,
+  }),
+  ...page({
+    path: ROUTES.routers,
+    title: "Model Routers",
+    summary:
+      "Set rules once, and let a router pick the model for each request.",
+    description: "A sample project's Model Routers and their rules.",
+    art: CONSOLE_ART,
+    related: [ROUTES.models, ROUTES.requests, ROUTES.settings],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("A router picks the model for each request, using rules you set.")} ${t("Send its ID as configId.")} ${t("You don't name a model.")}
+
+## ${t("Rules")}
+
+- **${t("Allowed models")}.** ${t("All models, only the ones you choose, or all except the ones you choose.")}
+- **${t("Prefer")}.** ${t("Lower cost, speed or quality.")}
+- **${t("Most credits for one result")}.** ${t("Models that would cost more than this are skipped.")}
+- **${t("Try the next model when one is busy")}.** ${t("Otherwise requests wait their turn when you reach the most you can run at once.")}
+
+${t("Changes apply to new requests only.")}
+
+## ${t("Test it")}
+
+${t("Shows which model your saved rules would pick.")} ${t("Nothing is made and it's free.")}
+
+## ${t("Delete router")}
+
+${t("Requests that send its ID fail right away.")} ${t("This can't be undone.")}
+
+${t("Everything here is simulated. The order for speed and quality is made up.")}
+
+${linked("See what your requests did in [Requests].", ROUTES.requests)}
 `,
   }),
   ...page({
@@ -304,6 +362,18 @@ ${t("This demo doesn't send or save your message.")}
 ${linked("Find a failed request in [requests].", ROUTES.requests)}
 `,
   }),
+];
+
+/** Pages that no search engine, assistant or sitemap should list. They hold one
+ * person's files, or open only from a link. A model's workspace is the
+ * playground with that model chosen, so it names the playground as its source. */
+export const UNLISTED = [
+  ROUTES.history,
+  ROUTES.shared,
+  ROUTES.import,
+  "/playground/[model]",
+  "/share/[id]",
+  "/gift/[code]",
 ];
 
 /** One of these pages, in one language, or in English until it's translated. */

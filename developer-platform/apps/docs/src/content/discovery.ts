@@ -122,6 +122,7 @@ Rules for the API:
 
 ${entry(ROUTES.quickstart)}
 ${entry(ROUTES.playground)}
+${entry(ROUTES.compare)}
 
 ## Set up
 
@@ -131,6 +132,7 @@ ${entry(ROUTES.keys)}
 ${entry(ROUTES.console)}
 ${entry(ROUTES.usage)}
 ${entry(ROUTES.requests)}
+${entry(ROUTES.routers)}
 ${entry(ROUTES.settings)}
 ${entry(ROUTES.logIn)}
 ${entry(ROUTES.resetPassword)}

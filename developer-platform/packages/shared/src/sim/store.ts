@@ -5,7 +5,8 @@ import { arrivedCredits } from "./console/ledger";
 import { SAMPLE_TIER } from "./console/sample";
 import type { ApiKey } from "./keys";
 import { FIRST_PROJECT, type Project } from "./projects";
-import type { GenerationRequest } from "./request";
+import type { GenerationRequest, VideoModel } from "./request";
+import { type Router, withSampleRouters } from "./routers";
 import type { ProjectSettings } from "./settings";
 import { type CreditSource, type Run, readTask } from "./task";
 
@@ -23,6 +24,31 @@ export const TRIAL_CREDITS = 100;
 /** Runway's documented $10 minimum purchase, at $0.01 a credit. */
 export const MINIMUM_PURCHASE_CREDITS = 1000;
 
+/** One prompt, run on several models. */
+export interface Comparison {
+  prompt: string;
+  models: VideoModel[];
+  /** The latest run of each model. */
+  runs: Partial<Record<VideoModel, string>>;
+  kept: VideoModel | null;
+}
+
+/** A result with a public page. The page opens only in this browser. */
+export interface Share {
+  id: string;
+  /** What it shows. Later changes to the draft don't reach it. */
+  request: GenerationRequest;
+  clipSeconds: number | null;
+  title: string;
+  /** For screen readers. */
+  alt: string;
+  showPrompt: boolean;
+  /** Missing on links made before the choice existed. */
+  showInput?: boolean;
+  createdAt: number;
+  on: boolean;
+}
+
 export interface Payment {
   at: number;
   credits: number;
@@ -37,6 +63,8 @@ export interface DemoState {
   projectId: string;
   /** What each project changed, by project. */
   settings: Record<string, ProjectSettings>;
+  /** Model Routers, by project. Deleted ones stay in the list. */
+  routers: Record<string, Router[]>;
   /** The Northlight example, once a visitor asks to see sample activity. Its
    * requests are worked out from when it was loaded, so none are saved. */
   sample: { at: number; balance: number } | null;
@@ -48,6 +76,15 @@ export interface DemoState {
   lastPurchaseAt: number | null;
   payments: Payment[];
   termsAccepted: { version: string; at: number } | null;
+  comparison: Comparison | null;
+  shares: Share[];
+  /** Shared pages that someone reported. They stay hidden during the review. */
+  reported: string[];
+  /** Gifts that were claimed, by code, and what they added to the balance. */
+  gifts: Partial<Record<string, number>>;
+  /** Files copied from the Runway app, by id, with their project. It is null
+   * until the accounts are connected. */
+  imports: Partial<Record<string, string>> | null;
 }
 
 export const emptyState = (): DemoState => ({
@@ -55,6 +92,7 @@ export const emptyState = (): DemoState => ({
   projects: [],
   projectId: FIRST_PROJECT,
   settings: {},
+  routers: {},
   sample: null,
   keys: [],
   runs: [],
@@ -63,6 +101,11 @@ export const emptyState = (): DemoState => ({
   lastPurchaseAt: null,
   payments: [],
   termsAccepted: null,
+  comparison: null,
+  shares: [],
+  reported: [],
+  gifts: {},
+  imports: null,
 });
 
 type Store = Pick<Storage, "getItem" | "setItem">;
@@ -71,13 +114,16 @@ type Store = Pick<Storage, "getItem" | "setItem">;
 export function loadState(storage: Store): DemoState {
   try {
     const saved = JSON.parse(storage.getItem(STORAGE_KEY) ?? "null");
-    return saved &&
+    const readable =
+      saved &&
       Array.isArray(saved.keys) &&
       Array.isArray(saved.runs) &&
       typeof saved.purchasedCredits === "number" &&
-      "termsAccepted" in saved
-      ? { ...emptyState(), ...saved }
-      : emptyState();
+      "termsAccepted" in saved;
+    if (!readable) return emptyState();
+    const state = { ...emptyState(), ...saved };
+    // The sample was loaded before it had routers.
+    return state.sample && !saved.routers ? withSampleRouters(state) : state;
   } catch {
     return emptyState();
   }
@@ -130,13 +176,18 @@ export function balance(state: DemoState, now = Date.now()) {
     state.runs
       .filter((run) => run.source === source)
       .reduce((sum, run) => sum + readTask(run, now).credits, 0);
+  const gifted = Object.values(state.gifts).reduce<number>(
+    (sum, amount = 0) => sum + amount,
+    0,
+  );
   return {
     trial: TRIAL_CREDITS - used("trial"),
     paid: Math.max(
       0,
       (state.sample?.balance ?? 0) -
         arrivedCredits(state, now) +
-        state.purchasedCredits -
+        state.purchasedCredits +
+        gifted -
         used("paid"),
     ),
   };

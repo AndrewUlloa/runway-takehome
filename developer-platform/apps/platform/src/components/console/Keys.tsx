@@ -666,7 +666,11 @@ function KeysPage({ state }: { state: DemoState }) {
               {t("Requests that use it now fail with a 401 error.")}
             </p>
           </div>
-          <Button onClick={() => open(disabled)} variant="secondary">
+          <Button
+            onClick={() => open(disabled)}
+            size="page"
+            variant="secondary"
+          >
             {t("Create a replacement key")}
           </Button>
         </section>
@@ -870,6 +874,9 @@ function KeysPage({ state }: { state: DemoState }) {
           notice.current ??
           document.getElementById(opener.current) ??
           document.getElementById("create-key")
+        }
+        status={
+          busy ? (step === "form" ? t("Creating key…") : t("Checking…")) : ""
         }
       />
     </>

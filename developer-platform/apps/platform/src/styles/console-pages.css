@@ -950,6 +950,17 @@ button.project > svg {
   min-width: 0;
 }
 
+/* Level with the title, which is below the 24 px back link and its gaps. */
+.console-head[data-key] > [data-slot="button"] {
+  margin-block-start: calc(24px + var(--space-8) + var(--space-4));
+}
+
+@media (width < 1024px) {
+  .console-head[data-key] > [data-slot="button"] {
+    margin-block-start: calc(24px + var(--space-8));
+  }
+}
+
 .console-head[data-key] h1 {
   overflow-wrap: anywhere;
 }
@@ -965,6 +976,22 @@ button.project > svg {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-16);
+}
+
+/* The link sits beside the heading, and under the bars on phones. */
+@media (width >= 768px) {
+  .key-section[data-hours] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .key-section[data-hours] > table {
+    grid-area: 2 / 1 / auto / -1;
+  }
+
+  .key-section[data-hours] > a {
+    grid-area: 1 / 2;
+  }
 }
 
 .key-section h2 {
@@ -1128,6 +1155,174 @@ button.project > svg {
 
 .meter[data-tone="danger"] > p:last-child {
   color: var(--color-text-danger);
+}
+
+/* Model Routers */
+
+.figures[data-kind="routers"] tbody :is(th, td) {
+  height: 64px;
+}
+
+.figures[data-kind="routers"] :is(th, td):last-child {
+  width: 32px;
+  text-align: end;
+}
+
+/* The menu stays above the link that covers its row. */
+.figures[data-kind="routers"] td:last-child > [data-slot="button"] {
+  z-index: 1;
+}
+
+.figures[data-kind="routers"] .row-link {
+  font-weight: var(--font-weight-medium);
+}
+
+@media (width >= 768px) {
+  .figures[data-kind="routers"] :is(th, td):is(:nth-child(2), :nth-child(3)) {
+    width: 136px;
+  }
+
+  .figures[data-kind="routers"] :is(th, td):nth-child(4) {
+    width: 156px;
+  }
+}
+
+.router-form,
+.rules {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-24);
+}
+
+.router-form {
+  max-width: 640px;
+}
+
+.rules-names {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.rules-models {
+  display: grid;
+  gap: var(--space-12);
+}
+
+.rules[data-busy] {
+  opacity: 0.5;
+}
+
+.rules-switch {
+  display: flex;
+  align-items: start;
+  gap: var(--space-12);
+}
+
+.rules-limits {
+  display: grid;
+  align-items: start;
+  gap: var(--space-16) var(--space-12);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips > li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  min-height: 32px;
+  padding-inline: var(--space-12) var(--space-8);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-inset);
+  font-size: var(--text-secondary);
+}
+
+.chips button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .chips button:hover {
+    color: var(--color-text-primary);
+  }
+}
+
+@media (pointer: coarse) {
+  .chips > li {
+    min-height: 40px;
+  }
+
+  .chips button::after {
+    content: "";
+    position: absolute;
+    inset: -10px -8px -10px -4px;
+  }
+}
+
+.router,
+.router-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-section-gap);
+}
+
+.router-test {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-12);
+}
+
+.router-test > [data-wide] {
+  grid-column: 1 / -1;
+}
+
+@media (width >= 768px) {
+  .rules-limits {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (width >= 1280px) {
+  .router {
+    grid-template-areas: "rules side" "delete side";
+    grid-template-columns: minmax(0, 640px) minmax(0, 440px);
+    grid-template-rows: auto 1fr;
+    justify-content: space-between;
+    column-gap: var(--space-64);
+  }
+
+  .router-rules {
+    grid-area: rules;
+  }
+
+  .router-side {
+    grid-area: side;
+  }
+
+  .router-delete {
+    grid-area: delete;
+    align-content: start;
+  }
 }
 
 /* Color tells the models apart, so high contrast modes keep it. */

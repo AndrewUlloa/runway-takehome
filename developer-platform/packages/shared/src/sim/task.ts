@@ -12,7 +12,12 @@ export type TaskStatus =
   | "FAILED"
   | "CANCELLED";
 
-export type Scenario = "success" | "throttled" | "moderated" | "internal";
+export type Scenario =
+  | "success"
+  | "throttled"
+  | "moderated"
+  | "withheld"
+  | "internal";
 
 interface Failure {
   failureCode: string;
@@ -27,6 +32,11 @@ const FAILURES: Partial<Record<Scenario, Failure>> = {
     failure: "The prompt was rejected by content moderation.",
     charged: true,
   },
+  withheld: {
+    failureCode: "SAFETY.OUTPUT.VIDEO",
+    failure: "The result was held back by content moderation.",
+    charged: false,
+  },
   internal: {
     failureCode: "INTERNAL",
     failure: "Something went wrong while generating.",
@@ -40,6 +50,7 @@ const RUNNING_MS: Record<Scenario, number> = {
   success: 7000,
   throttled: 7000,
   moderated: 1500,
+  withheld: 7000,
   internal: 4000,
 };
 
@@ -122,7 +133,10 @@ export function readTask(run: Run, now = Date.now()): Task {
     status: "FAILED",
     credits: failed.charged ? cost : 0,
     failure: failed.failure,
-    failureCode: failed.failureCode,
+    failureCode:
+      run.scenario === "withheld" && run.draft.request.model === "gen4_image"
+        ? "SAFETY.OUTPUT.IMAGE"
+        : failed.failureCode,
   };
 }
 

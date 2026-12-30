@@ -348,7 +348,7 @@ function KeyPage({
   };
 
   const replaceButton = (
-    <Button onClick={replace} variant="secondary">
+    <Button onClick={replace} size="page" variant="secondary">
       {t("Create a replacement key")}
     </Button>
   );
@@ -405,7 +405,10 @@ function KeyPage({
           <DropdownMenu>
             <DropdownMenuTrigger
               aria-label={t("More actions for {name}", { name: item.name })}
-              className={buttonVariants({ size: "icon", variant: "secondary" })}
+              className={buttonVariants({
+                size: "page-icon",
+                variant: "secondary",
+              })}
               data-slot="button"
               ref={more}
             >
@@ -447,19 +450,14 @@ function KeyPage({
             : ""}
       </p>
       <div className="key-body">
-        <section aria-labelledby="key-hours" className="key-section">
-          <div className="report-head">
-            <div>
-              <h2 id="key-hours">{t("Requests by hour")}</h2>
-              <p className="row-body">
-                {t("Hours start at the time shown, {zone}.", {
-                  zone: timeZone(),
-                })}
-              </p>
-            </div>
-            <ButtonLink href={usageLink} size="page" variant="secondary">
-              {t("See usage")}
-            </ButtonLink>
+        <section aria-labelledby="key-hours" className="key-section" data-hours>
+          <div>
+            <h2 id="key-hours">{t("Requests by hour")}</h2>
+            <p className="row-body">
+              {t("Hours start at the time shown, {zone}.", {
+                zone: timeZone(),
+              })}
+            </p>
           </div>
           <table aria-labelledby="key-hours" className="key-hours">
             <thead className="visually-hidden">
@@ -481,6 +479,9 @@ function KeyPage({
               ))}
             </tbody>
           </table>
+          <ButtonLink href={usageLink} size="page" variant="secondary">
+            {t("See usage")}
+          </ButtonLink>
         </section>
         <section aria-labelledby="key-details" className="key-section">
           <h2 id="key-details">{t("Details")}</h2>
