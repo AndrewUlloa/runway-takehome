@@ -114,9 +114,9 @@ Each finding names the file, element, check, measured value and expected value: 
 
 ## Built site against the final drawings, commit ffdb0ea, 30 December 2026
 
-One main state per flow, in dark at 390, 768 and 1440, plus states that changed late. I built ffdb0ea and looked at each drawing beside a full page capture. No page scrolled sideways and none had a script error. Light, 320 and 1024 were not part of this pass, except where a size is named.
+One main state per flow, in dark at 390, 768 and 1440, plus states that changed late. I built ffdb0ea and looked at each drawing beside a full page capture. A second pass compared the flows skipped at first, then 49 main states in light at 390 and 1440. No page scrolled sideways and none had a script error. 320 and 1024 were not part of either pass, except where a size is named. The light playground was viewed without a drawing beside it, because those boards are drawn in dark only.
 
-**Result: the layouts match, with the defects below.** Fix 1 to 3 before publishing. The rest are small, or need a choice between the site and the drawing.
+**Result: the layouts match, with the defects below.** Fix 1 to 3 and 22 before publishing. The rest are small, or need a choice between the site and the drawing.
 
 ### Defects
 
@@ -141,6 +141,21 @@ One main state per flow, in dark at 390, 768 and 1440, plus states that changed 
 19. **PRJ-2-09, archive.** The key list is an outline with no fill. It is drawn as a filled panel.
 20. **KEY-1-05, the `.env` sample.** When a key ends in four digits, those digits take the number color. Expected: one color for the whole key.
 21. **DOC-5 French at 390.** The breadcrumb takes two lines, and the second starts with an arrow. It is drawn on one.
+
+Found in the second pass:
+
+22. **Playground header at 1440.** "Models" is plain text, not a link, and a lighter gray than the links beside it. It is a `span` in `PlaygroundShell.tsx`. Expected: a link to the model list, like the docs header.
+23. **KEY list and KEY-6.** Search keys, Any status, the key count and Credits, 24 hours are missing. KEY-6-01 is drawn with them and "Belongs to" together. For one person's keys the site has a "Show every key" row in place of the person filter, and repeats the name on every phone row.
+24. **KEY list, Create API key at 1440.** It is 40 px high. It is drawn 32 px, like Invite people on Members. In KEY-6-01 it is also drawn quiet, not blue.
+25. **KEY-6-02, review keys.** The line "To replace it without downtime, keep it now and rotate it from its page." is missing.
+26. **ENT-2-08, the test failed.** At 768 and 1440 "Copy details for IT" sits under the text. It is drawn to the right of it. At 390 it hugs its text, and it is drawn full width. The copy icon isn't drawn.
+27. **ENT-2-11, recovery codes at 1440.** Copy codes and Download codes are 32 px high. They are drawn 40 px, like the buttons at the bottom of the dialog.
+28. **DOC-7, page feedback.** After "No", the button keeps the same quiet border as "Yes". It is drawn with a strong white border, so the choice is clear. At 1440 "Add another note" is on its own line, and it is drawn beside the sentence.
+29. **DOC-5 Korean at 390.** The date drops under Copy for LLMs. It is drawn beside it.
+30. **DOC-1 video guide.** The "Sample result" picture and the "Output links expire" notice are missing. Defect 4 shows here too, and at 768 and 1440.
+31. **Meter track, both themes.** The unfilled part is too faint. In light it is about #f2f2f5 on white, and it is drawn #dadade. In dark it is about #262730, and it is drawn #2f313e. At "0 of 5" in light the meter almost disappears. Overview is drawn with the pale track, so it can stay.
+32. **Links in demo sentences.** "See what happens then" and "See an example" on Limits, Performance and Billing are blue. Every other text link in the console uses the text color with an underline.
+33. **Text areas.** The browser's resize corner shows in docs feedback, Ask about Enterprise and Compare. It isn't drawn.
 
 ### Choose one, then change the site or the drawing
 
@@ -168,13 +183,20 @@ These repeat across pages, so one decision settles each.
 | On this page on model and recipe pages below 1024 | Above the facts | Below the button |
 | Changelog at 768 (DOC-4) | Date in a left column | Date above |
 | Release pictures (DOC-4) | One shape in several colors | Several shapes |
+| Logo in light | Text color, #31323f | Black, #000 |
+| Docs sidebar, current page in light | #f6f6f8, like the console | #edeef0 |
+| Chosen reason in page feedback (DOC-7) | Blue tint and border, like the console | Gray with a white border |
+| Matched words in search (DOC-6) | Blue | Not marked |
+| Ask AI suggestions | Regular | Medium |
+| Two buttons on Home at 390 | Share the full width | Fit their text |
+| Credits in the header on Security (ENT-2) | Shown | Hidden |
 
 ### Site newer or different on purpose, for Paper to follow
 
 - **Account:** the company log in button; Security in the sidebar; invitation facts on one line and Noor as the sample; lines under section headings; the unsubscribe page inside the console; new Approvals wording.
 - **Terms (ACC-4):** "How to reject it" and "Read the updated terms" are left out, and the demo links to today's terms. I am guessing this is because no updated document exists.
 - **Home:** "View key" and "Replace it" for Render worker, and the model name under Typical time.
-- **Keys:** a "Belongs to" row and column. The list has no search, status filter, count or 24-hour credits. The environment filter is still there.
+- **Keys:** a "Belongs to" row and column. The missing list tools are now defect 23, because KEY-6-01 is drawn with both.
 - **Usage:** Export in place of Download CSV, "Other keys" as a group, and two more helper lines.
 - **Billing and contracts:** Gifts and rewards, Question a charge, the contract line, Training and Terms rows, and download icons on invoices.
 - **Webhooks:** Event before Result, "Not accepted" in place of "Failed", and a "10 of 212" count.
@@ -192,26 +214,27 @@ Numbers in brackets are the defects above. "Earlier build" means it was compared
 | Flows | Result |
 | --- | --- |
 | ACC-1 to ACC-4 | Layout matches (2, 6 to 10) |
-| ACC-5 to ACC-9 | Match, except the shared rows above (6, 11). ACC-8 as a Developer was not seen. The ACC-9 request details were compared in an earlier build |
+| ACC-5 to ACC-9 | Match, except the shared rows above (6, 11). ACC-8 as a Developer matches. The ACC-9 request details were compared in an earlier build |
 | PRJ-1 to PRJ-4 | Match (19) |
 | KEY-1 to KEY-3, KEY-5, KEY-7 | Match (12, 20) |
-| KEY-4 | Disable compared (17). "Leaked" and "Unusual use" not compared |
-| KEY-6 | Not compared |
+| KEY-4 | Disable compared (17). "Leaked" and "Unusual use" are drawn but not in the demo, so there is nothing to compare |
+| KEY-6 | List and review dialog compared (23 to 25) |
 | USE-1 to USE-5 | Match (18). The USE-3 failed request was compared in an earlier build |
 | LIM-1 to LIM-3 | Match |
 | BIL-1, BIL-2, BIL-5 | Match (13, 14) |
 | BIL-3 | First failure and Pay now match. Second and stopped are wrong (1) |
-| BIL-4 | Not compared. Only Home's low credits notice was seen |
-| POL-1 | Not compared in this build |
+| BIL-4 | 7 days left and out of credits match |
+| POL-1 | A refused prompt matches. The site leaves out "on real people" |
 | POL-2, POL-3 | Match |
 | INT-1 to INT-3 | Match (15) |
 | ENT-1, ENT-3 to ENT-5 | Match (6, 7, 12, 13). For ENT-3-04 the demo stops at 90 percent used, so "over the commitment" was not compared |
-| ENT-2 | Start and audit log compared (16). Only the first step of connecting a company was seen |
-| DOC-1 to DOC-6 | Compared (3, 4, 5, 21). The Korean page and the video guide were captured but not viewed |
-| DOC-7 | Not compared beyond the Yes and No buttons |
+| ENT-2 | Every step from connecting Okta to requiring it matches (16, 26, 27) |
+| DOC-1 to DOC-6 | Compared (3, 4, 5, 21, 29, 30) |
+| DOC-7 | All eight states work and their text matches (28, 33) |
 | DOC-8 | Matches, with sample numbers |
 | DOC-9 | Empty state matches. The other states were compared in an earlier build |
-| PLY-1 to PLY-11 | Start, Compare, History, Gifts, Shared and the first step of Bring in from Runway were seen again, and match. Sharing, gifts, reports, decisions and the ID check were compared in earlier builds |
+| PLY-1 to PLY-11 | Start, Compare, History, Gifts, Shared and the first step of Bring in from Runway were seen again, and match. Sharing, gifts, reports, decisions and the ID check were compared in earlier builds (22, 33) |
+| Light, 390 and 1440 | 49 states. Notices, badges, charts, dialogs and focus rings match. Only 31, the logo and the docs sidebar differ from the drawings in light alone |
 
 ## Results
 
