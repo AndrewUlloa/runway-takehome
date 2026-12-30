@@ -1,3 +1,4 @@
+import { liveLinks } from "@repo/shared/sim/organization";
 import { PRESETS } from "@repo/shared/sim/presets";
 import type { DemoState, Share, SharedResult } from "@repo/shared/sim/store";
 
@@ -74,12 +75,12 @@ export const inputOf = (share: Pick<Share, "request" | "results">) =>
 
 export const sharePath = (id: string) => `/share/${id}`;
 
-/** What a visitor may see. A page that is off, reported or unknown is null, and
- * they all look the same. */
+/** What a visitor may see. A page that is off, reported, unknown or from a
+ * closed organization is null, and they all look the same. */
 export function visibleShare(state: DemoState | null, id: string) {
   if (state?.reported.includes(id)) return null;
   const share = state?.shares.find((item) => item.id === id);
-  if (share) return share.on ? share : null;
+  if (state && share) return liveLinks(state).includes(share) ? share : null;
   return SAMPLES.find((item) => item.id === id) ?? null;
 }
 

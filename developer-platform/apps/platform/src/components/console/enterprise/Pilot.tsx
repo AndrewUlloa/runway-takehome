@@ -167,7 +167,7 @@ export function Pilot({ example }: { example: PilotExample }) {
                 ? t("Used up on {date}. Nothing was charged.", {
                     date: monthDay(EXAMPLES.used),
                   })
-                : t("When they run out, requests stop. Nothing is charged.")}
+                : `${t("When they run out, requests stop. Nothing is charged.")} ${t("Pilot credits you haven't used end on {date}.", { date: ends })}`}
           </Meter>
           <Facts
             rows={[
@@ -184,6 +184,12 @@ export function Pilot({ example }: { example: PilotExample }) {
                 t("{count} tasks at once for each model", {
                   count: String(PILOT_TASKS),
                 }),
+              ],
+              [
+                t("Terms"),
+                t(
+                  "Terms of Use until a contract starts. Your content may be used for training",
+                ),
               ],
               [t("Account manager"), MANAGER],
             ]}

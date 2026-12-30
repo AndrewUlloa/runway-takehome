@@ -77,7 +77,7 @@ export function Signing({ signed }: { signed: boolean }) {
             {busy ? t("Sending…") : again ? t("Sent again") : ""}
           </p>
           <ol className="console-rows">
-            <Row badge={<DoneBadge />} title={t("Terms agreed")}>
+            <Row badge={<DoneBadge />} title={t("Details agreed")}>
               {t("{date}, by {name} and {other}", {
                 date: monthDay(AGREED),
                 name: ADMIN,

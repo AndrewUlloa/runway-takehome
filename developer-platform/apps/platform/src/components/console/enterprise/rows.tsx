@@ -58,6 +58,7 @@ export function ContractFacts() {
               to: day(YEAR_ENDS, true),
             }),
           ],
+          [t("Training"), t("Not used for training under your contract")],
           [t("Contract owner"), OWNER],
           [t("Account manager"), MANAGER],
         ]}

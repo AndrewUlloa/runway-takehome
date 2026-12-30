@@ -9500,7 +9500,10 @@
     "Without a cap, this key can use all your credits.": {},
     "Without a cap, this project can use all your credits.": {},
     "{name} has used {share} of its cap": {},
-    "{name} reached its cap": {}
+    "{name} reached its cap": {},
+    "Come back with the same address": {},
+    "{count} public link": {},
+    "{count} public links": {}
   },
   "home": {
     "Loading your project": {
@@ -22747,7 +22750,9 @@
       "ko": "Priya 님에게 문의",
       "fr": "Parler à Priya",
       "pt-br": "Falar com Priya"
-    }
+    },
+    "Turn off now, and come back if you reopen": {},
+    "You can still download receipts.": {}
   },
   "webhooks": {
     "A task succeeds": {
@@ -25847,7 +25852,14 @@
     },
     "{price} a credit": {},
     "Contract year": {},
-    "Contract owner": {}
+    "Contract owner": {},
+    "Pilot credits you haven't used end on {date}.": {},
+    "Terms": {},
+    "Terms of Use until a contract starts. Your content may be used for training": {},
+    "Training": {},
+    "New content isn't used for training. Earlier content came under the Terms of Use": {},
+    "Details agreed": {},
+    "Not used for training under your contract": {}
   },
   "terms": {
     "Loading the changes": {},
