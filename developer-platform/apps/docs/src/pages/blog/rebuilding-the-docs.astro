@@ -270,7 +270,7 @@ const MORE = [
         <Compare
           device="phone"
           before={{ image: phoneBefore, alt: "The old Quickstart on a phone. The header shows only the logo.", pins: [[83.6, 11.9], [66, 16.3]], bar: "#131416" }}
-          now={{ image: phoneNow, alt: "The new Quickstart on a phone. The header has search, Ask AI, languages and the menu.", pins: [[88, 16.6], [66, 17.9]] }}
+          now={{ image: phoneNow, alt: "The new Quickstart on a phone. The header has search, Ask AI and the menu.", pins: [[88, 16.6], [66, 17.9]] }}
           notes={[
             { change: "Search and the menu are on the screen.", why: "The old header was 542 pixels wide on a 402-pixel screen, so both buttons sat past the right edge. You had to drag the page sideways to find them." },
             { change: "The page says where it sits.", why: "Search drops people into the middle of the docs. The old bar named the section you were reading, and never the group the page belongs to. Now that’s above the title." },
@@ -282,7 +282,7 @@ const MORE = [
         <Compare
           device="tablet"
           before={{ image: tabletBefore, alt: "The old header on a tablet. API Reference and Log In each break onto two lines.", pins: [[70.7, 26.3], [30.4, 46.1]], bar: "#131416" }}
-          now={{ image: tabletNow, alt: "The new header on a tablet. Each link is on one line, beside search, Ask AI, languages and a menu.", pins: [[66.2, 23.6], [19.8, 34.7]] }}
+          now={{ image: tabletNow, alt: "The new header on a tablet. Each link is on one line, beside search, Ask AI and a menu.", pins: [[66.2, 23.6], [19.8, 34.7]] }}
           notes={[
             { change: "Every link stays on one line.", why: "API Reference used to break in two, and Log In wrapped inside its own button. What doesn’t fit now moves into the menu." },
             { change: "Group names look like headings.", why: "They were 11-pixel capitals, smaller and grayer than the links under them." },
@@ -344,7 +344,7 @@ const MORE = [
           {GROUPS.map(([name, text]) => <div><dt>{name}</dt><dd>{text}</dd></div>)}
         </dl>
         <p>We set one rule to keep it that way. A seventh group can only be added if two of the existing ones merge.</p>
-        <p>It isn’t a tidy split. Thirty-three of the 63 pages land in Build, and Characters is big enough to keep a menu of its own inside it.</p>
+        <p>It isn’t a tidy split. Thirty-three of the 63 pages land in Build, so five sections inside it open on their own. Characters is the biggest.</p>
         <p>If the menu fails you, there’s search. It runs in the browser over a file the build makes from the list of pages, so a new page is found without anyone remembering to add it, and nothing you type leaves the page.</p>
 
         <h2 id="samples">{HEADINGS.samples}</h2>
