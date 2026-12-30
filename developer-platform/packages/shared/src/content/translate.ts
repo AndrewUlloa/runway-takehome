@@ -31,10 +31,10 @@ export const translator =
   };
 
 export const longDate = (iso: string, lang: Lang) =>
-  new Date(iso).toLocaleDateString(
-    lang === "en" ? "en-GB" : LOCALES[lang].html,
-    { dateStyle: "long", timeZone: "UTC" },
-  );
+  new Date(iso).toLocaleDateString(LOCALES[lang].number, {
+    dateStyle: "long",
+    timeZone: "UTC",
+  });
 
 /** The words that an interactive part needs. English is built in. The last
  * group is the part's own. Until it is translated, the whole part stays in
