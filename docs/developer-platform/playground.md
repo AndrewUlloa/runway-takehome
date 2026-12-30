@@ -258,6 +258,7 @@ On phones, the play control stays at the top and the actions stay at the bottom.
 | --- | --- |
 | Under review | That someone reported it, that it is hidden during the check, and that the decision and how to appeal come by email |
 | Taken down | Which creation, the rule it broke, whether a person or an automated system decided, and Appeal. The result stays in History |
+| Appeal form | "Appeal this decision", with one field: "Why is this a mistake?" It says that someone who wasn't part of the first decision reviews it. Sending it empty shows "Tell us why this is a mistake." |
 | Appeal received (POL-3) | A case number, and that the page stays down during the review. No promised date |
 | Restored | The link works again, with the same address |
 | Stays removed | The reason, and any further options |
@@ -409,7 +410,7 @@ Turning one link off asks first, and says that copies other people saved and con
 | On | Anyone with the link |
 | Off | Link doesn't work |
 | Under review | Hidden while we check it |
-| Taken down | See why, or appeal |
+| Taken down | See why, or appeal. After a copyright claim it says "See the copyright claim", because a claim has no appeal. Once an answer is sent, it says "Appeal received" or "Counter-notice sent" |
 
 States: none shared, loading, couldn't load, signed out, row menu open, change what it shows, change not saved, turn one off, turned off, turn back on, shared by someone who left, and turned off by the person before they left.
 
