@@ -7,6 +7,7 @@
 //   ::browse                    Every section of the docs, with its first pages
 //   ::latest                    The newest posts from the release blog
 //   ::models                    The list of models
+//   ::restricted                A sample of that list, with a model turned off
 //
 //   ```sh Terminal              Code in one language, with a title
 //   ```facts                    "Price: $0.12 a second", in a box
@@ -78,7 +79,8 @@ export type Block =
   | { kind: "playground" }
   | { kind: "browse" }
   | { kind: "latest" }
-  | { kind: "models" };
+  | { kind: "models" }
+  | { kind: "restricted" };
 
 export type Tone = "note" | "info" | "warning" | "danger";
 
@@ -265,6 +267,7 @@ export function blocksOf({ tokens, lang }: ContentPage): Block[] {
       case "browse":
       case "latest":
       case "models":
+      case "restricted":
         return { kind: name };
       default:
         throw wrong(token.raw);
@@ -290,17 +293,52 @@ export const samplesIn = ({ tokens }: ContentPage) =>
     return name === "sample" ? [id] : [];
   });
 
-/** The docs home's list of sections, with the first pages of each. */
+/** The pages that people look for most, for the docs home. */
+const POPULAR = new Set([
+  "/guides/quickstart",
+  "/guides/using-the-api",
+  "/guides/choose-a-model",
+  "/guides/ai-tools",
+  "/guides/video",
+  "/guides/image",
+  "/guides/audio",
+  "/guides/3d",
+  "/model-routers",
+  "/workflows",
+  "/recipes",
+  "/characters",
+  "/guides/go-live",
+  "/errors/task-failures",
+  "/guides/webhooks",
+  "/usage/tiers",
+  "/usage/organizations-and-roles",
+  "/guides/api-keys",
+  "/guides/usage-and-performance",
+  "/guides/pricing",
+  "/policies/usage-rules",
+  "/api-details/moderation",
+  "/policies/data-and-retention",
+  "/policies/warnings-and-appeals",
+]);
+
+/** The docs home's list of sections, with four pages from each. */
 export const sections = (lang: Lang) =>
   SIDEBAR.map(({ label, items }) => ({
     title: navLabel(label, lang),
     pages: items
+      .filter(({ path }) => POPULAR.has(path))
       .map((item) => ({
         label: navLabel(item.label, lang),
         href: resolve(item.path, lang),
-      }))
-      .slice(0, 4),
+      })),
   }));
+
+/** Invented models, because no real one is turned off. */
+export const RESTRICTED = [
+  { id: "sample_model_a", name: "Sample model A", makes: "Video", off: false },
+  { id: "sample_model_b", name: "Sample model B", makes: "Video", off: true },
+  { id: "sample_model_c", name: "Sample model C", makes: "Image", off: false },
+] as const;
 
 /** The newest release posts, for the docs home. */
 export const latest = (lang: Lang) =>
@@ -399,6 +437,15 @@ export function markdownBody({ tokens, lang }: ContentPage) {
           ...models(lang).map(
             ({ id, path, name, makes, text, price }) =>
               `| ${link(name, resolve(path, lang) ?? path)} \`${id}\` | ${MAKES[makes]} | ${text} | ${price} |`,
+          ),
+        ].join("\n");
+      if (name === "restricted")
+        return [
+          "| Model | Makes | What it does |",
+          "| --- | --- | --- |",
+          ...RESTRICTED.map(
+            (row) =>
+              `| ${row.name} \`${row.id}\` | ${row.makes} | [What it does]${row.off ? " (turned off by your admin)" : ""} |`,
           ),
         ].join("\n");
       if (name) return "";

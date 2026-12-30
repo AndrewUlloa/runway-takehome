@@ -22,6 +22,8 @@ const { page } = Astro.props;
 const { lang, path } = page;
 const t = translator(lang);
 const home = page.type === "home";
+/** The list of models has filters, so it needs the width more than an outline. */
+const list = path === ROUTES.models;
 const address = localPath(path, lang);
 const nav = flatNav().find((item) => item.path === path);
 
@@ -61,14 +63,14 @@ const tools = {
   markdown: findPage(address)?.markdown ?? "",
   updated: page.updated,
   added: page.added,
-  headings: page.headings,
+  headings: list ? [] : page.headings,
 };
 ---
 
 <Docs lang={lang} current={model ? resolve(ROUTES.models, lang) : undefined} section={path === ROUTES.models || model ? "models" : "docs"}>
-  <div class="page" data-wide={home || undefined}>
+  <div class="page" data-wide={home || undefined} data-list={list || undefined}>
     <article class="article">
-      {!home && <Breadcrumbs lang={lang} items={crumbs} />}
+      {!home && !list && <Breadcrumbs lang={lang} items={crumbs} />}
       <h1>{page.title}</h1>
       <p class="summary">{keepHyphens(page.summary)}</p>
       {!home && <PageTools place="bar" {...tools} />}
