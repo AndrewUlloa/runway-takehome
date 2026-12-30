@@ -3,6 +3,8 @@
 export const SITE = "https://first-call-demo.vercel.app";
 export const SITE_NAME = "Runway Dev concept by Andrew Ulloa";
 export const AUTHOR = "Andrew Ulloa";
+/** Who wrote the docs' text. */
+export const COMPANY = { name: "Runway", url: "https://runwayml.com" };
 /** For files that only machines read. Pages and copied text leave it out. */
 export const SOURCE = "Sample docs, not Runway's official ones.";
 export const OFFICIAL_DOCS = "https://docs.dev.runwayml.com";

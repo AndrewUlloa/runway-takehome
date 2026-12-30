@@ -3854,9 +3854,9 @@
     },
     "Text to video": {
       "ja": "テキストから動画",
-      "ko": "글로 동영상 만들기",
-      "fr": "Texte en vidéo",
-      "pt-br": "Texto em vídeo"
+      "ko": "텍스트를 동영상으로",
+      "fr": "Texte vers vidéo",
+      "pt-br": "Texto para vídeo"
     },
     "Update a Model Router": {
       "ja": "Model Routerを更新する",
