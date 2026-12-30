@@ -43,7 +43,7 @@ import {
 import { Field, Textarea } from "@repo/shared/ui/field";
 import { LoaderCircle, Plus, X } from "lucide-react";
 import { type ReactNode, useState } from "react";
-import { clipUri, LIBRARY, STILLS, type Still } from "./clips";
+import { clipUri, LIBRARY, type Still, sampleFor } from "./clips";
 import { useNow, useOnline } from "./hooks";
 import { useGate } from "./use-gate";
 import { PANE_BAR, ViewTabs } from "./ViewTabs";
@@ -63,14 +63,6 @@ const START: Comparison = {
   models: ["gen4.5", "kling_4", "seedance2_6"],
   runs: {},
   kept: null,
-};
-
-const RESULTS: Record<CompareModel, Still> = {
-  "gen4.5": STILLS.hay,
-  kling_4: STILLS.aquarium,
-  seedance2_6: STILLS.hay,
-  seedance2_5: STILLS.aquarium,
-  aleph2: STILLS.hay,
 };
 
 /** Aleph 2.0's price and code before it has a video. */
@@ -442,6 +434,7 @@ function Workspace({ state }: { state: DemoState }) {
       count: String(count),
       model: MODELS[model].name,
     });
+  const pair = models.length === 2;
   const control = active ? (
     <Button data-run key="run" onClick={cancel} size="lg" variant="secondary">
       {finished === 0
@@ -482,8 +475,12 @@ function Workspace({ state }: { state: DemoState }) {
       {waiting
         ? without("aleph2", included.length)
         : started
-          ? t("Run all {count} again", { count: String(models.length) })
-          : t("Run all {count}", { count: String(models.length) })}
+          ? pair
+            ? t("Run both again")
+            : t("Run all {count} again", { count: String(models.length) })
+          : pair
+            ? t("Run both")
+            : t("Run all {count}", { count: String(models.length) })}
     </Button>
   );
 
@@ -631,11 +628,16 @@ function Workspace({ state }: { state: DemoState }) {
                     total: String(models.length),
                     price: dollars(total / 100),
                   })
-                : t("{credits} for all {count} ({price})", {
-                    credits: credits(total),
-                    count: String(models.length),
-                    price: dollars(total / 100),
-                  })}
+                : pair
+                  ? t("{credits} for both ({price})", {
+                      credits: credits(total),
+                      price: dollars(total / 100),
+                    })
+                  : t("{credits} for all {count} ({price})", {
+                      credits: credits(total),
+                      count: String(models.length),
+                      price: dollars(total / 100),
+                    })}
             </p>
             <p className="text-secondary text-text-secondary">{note()}</p>
           </div>
@@ -718,18 +720,24 @@ function Workspace({ state }: { state: DemoState }) {
                               : t("Your result will appear here"),
                           }
                   }
+                  still={sampleFor(
+                    (
+                      state.runs.find(({ id }) => id === runs[model])?.draft ??
+                      draftFor(model, comparison)
+                    ).request,
+                  )}
                   task={tasks[index]}
                 />
               ))}
               {models.length === MOST - 1 && !active && (
-                <div className="grid content-start justify-items-start gap-1 rounded-xl border border-border-strong border-dashed p-4 max-xl:hidden">
+                <div className="flex flex-col items-start gap-1 rounded-xl border border-control-border-accessible border-dashed p-4 max-xl:hidden">
                   <h3 className="font-medium">{t("Room for one more")}</h3>
                   <p className="text-text-secondary">
                     {t("Compare up to {count} models on the same prompt.", {
                       count: String(MOST),
                     })}
                   </p>
-                  {add("mt-3")}
+                  {add("mt-auto")}
                 </div>
               )}
             </div>
@@ -779,6 +787,7 @@ interface Ready {
 
 function Card({
   model,
+  still,
   ready,
   task,
   cost,
@@ -788,6 +797,8 @@ function Card({
   onRetry,
 }: {
   model: CompareModel;
+  /** Stands in for the result. */
+  still: Still;
   ready: Ready;
   task: Task | null;
   cost: number;
@@ -799,7 +810,6 @@ function Card({
   const text = useText();
   const { t, credits, seconds } = text;
   const { name } = MODELS[model];
-  const still = RESULTS[model];
   const over = task?.status === "FAILED" || task?.status === "CANCELLED";
   const running = task && !isFinished(task);
 

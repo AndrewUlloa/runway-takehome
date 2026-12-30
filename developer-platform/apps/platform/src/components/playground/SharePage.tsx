@@ -126,7 +126,7 @@ function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
       <div className="flex min-h-0 flex-col border-border-default max-lg:flex-none max-md:flex-1 lg:border-s">
         <div className="grid min-h-0 flex-1 content-start gap-5 overflow-y-auto p-(--space-panel-padding) max-md:pt-0">
           <div className="grid gap-1">
-            <h1 className="wrap-anywhere text-balance font-medium text-heading-4 tracking-heading">
+            <h1 className="wrap-anywhere text-balance font-medium text-heading-4 tracking-heading md:text-heading-3">
               {id === SAMPLE_SHARE.id ? t(title) : title}
             </h1>
             <p className="text-text-secondary">
@@ -176,7 +176,7 @@ function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
             <Button onClick={remix} size="lg" variant="primary">
               {t("Try these settings")}
             </Button>
-            <div className="grid grid-cols-2 gap-2 *:min-h-10 *:rounded-xl md:max-lg:contents">
+            <div className="grid grid-cols-2 gap-2 md:max-lg:contents">
               <CopyButton
                 label={t("Copy link")}
                 text={
@@ -184,6 +184,7 @@ function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
                     ? ""
                     : `${location.origin}${to(sharePath(id))}`
                 }
+                size="lg"
                 variant="secondary"
               >
                 {t("Copy link")}
