@@ -1,5 +1,6 @@
 // RSS for the release blog and the changelog.
 
+import { type Lang, LOCALES } from "@repo/shared/content/locales";
 import { absolute, SITE_NAME } from "@repo/shared/content/site";
 
 interface Item {
@@ -20,7 +21,12 @@ const xml = (text: string) =>
 const rfc822 = (date: string) => new Date(date).toUTCString();
 
 export function feed(
-  { title, text, path }: Pick<Item, "title" | "text" | "path">,
+  {
+    title,
+    text,
+    path,
+    lang = "en",
+  }: Pick<Item, "title" | "text" | "path"> & { lang?: Lang },
   items: readonly Item[],
 ) {
   const entries = items.map((item) => {
@@ -42,7 +48,7 @@ export function feed(
     <title>${xml(`${title} · ${SITE_NAME}`)}</title>
     <link>${absolute(path)}</link>
     <description>${xml(text)}</description>
-    <language>en</language>
+    <language>${LOCALES[lang].html}</language>
     <atom:link href="${absolute(`${path}/rss.xml`)}" rel="self" type="application/rss+xml"/>
     <lastBuildDate>${rfc822(items[0].date)}</lastBuildDate>
 ${entries.join("\n")}

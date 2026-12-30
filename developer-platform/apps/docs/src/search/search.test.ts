@@ -95,12 +95,17 @@ describe("search", () => {
       expect(find(pages, query).count).toBe(0);
   });
 
-  it("looks in the reader's language, with English as the fallback", () => {
+  it("looks in the reader's language", () => {
     const french = entriesFor("fr").map(({ path }) => path);
     expect(french).toContain("/fr/guides/quickstart");
     expect(french).not.toContain("/guides/quickstart");
     expect(french).toContain("/fr/releases");
-    expect(french).toContain("/changelog");
+    expect(french).toContain("/fr/changelog");
+    expect(french).not.toContain("/changelog");
+    const change = entriesFor("fr").find(({ title }) =>
+      title.startsWith("Tripo H3.5 "),
+    );
+    expect(change?.path).toBe("/fr/changelog#2026-12-21");
     expect(find(prepare(entriesFor("ja")), "動画").count).toBeGreaterThan(0);
   });
 

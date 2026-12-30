@@ -2,7 +2,7 @@
 // content/pages.ts is found without any more work.
 
 import { ROUTES } from "@repo/shared/content/links";
-import type { Lang } from "@repo/shared/content/locales";
+import { type Lang, localPath } from "@repo/shared/content/locales";
 import type { Page } from "@repo/shared/content/page";
 import { longDate, translator } from "@repo/shared/content/translate";
 import { textIn } from "../api/text";
@@ -67,9 +67,7 @@ const codesOf = ({ markdown, path }: Page): Entry[] =>
     words: "",
   }));
 
-const dates = new Map(
-  POSTS.map(({ slug, date }) => [postPath(slug), longDate(date, "en")]),
-);
+const dates = new Map(POSTS.map(({ slug, date }) => [postPath(slug), date]));
 
 /** The pages in one language. One that isn't translated is there in English. */
 export function entriesFor(lang: Lang): Entry[] {
@@ -79,14 +77,15 @@ export function entriesFor(lang: Lang): Entry[] {
       (page.lang === "en" &&
         !page.versions.some((version) => version.lang === lang)),
   );
+  const t = translator(lang);
   const changes = CHANGES.filter(({ post }) => !post).map(
     ({ date, title, text, model }): Entry => ({
-      path: `${ROUTES.changelog}#${date}`,
-      title,
-      text: longDate(date, "en"),
+      path: `${localPath(ROUTES.changelog, lang)}#${date}`,
+      title: t(title),
+      text: longDate(date, lang),
       group: "Releases",
       names: model ?? "",
-      words: unique(wordsOf(text)),
+      words: unique(wordsOf(t(text))),
     }),
   );
   // A code can be on several pages. The first one keeps it.
@@ -97,20 +96,26 @@ export function entriesFor(lang: Lang): Entry[] {
     ...pages.map((page): Entry => {
       const { path, title, description, summary } = page;
       const markdown = textOf(page);
-      const isLog = path === ROUTES.changelog;
-      const button = BUTTONS[page.versions[0].path];
+      const [{ path: english }] = page.versions;
+      const isLog = english === ROUTES.changelog;
+      const date = dates.get(english);
+      const button = BUTTONS[english];
       return {
         path,
         title,
-        text: dates.get(path) ?? (lang === "en" ? summary : description),
+        text: date
+          ? longDate(date, page.lang)
+          : lang === "en"
+            ? summary
+            : description,
         group: groupOf(page),
         // Each change has an entry of its own.
         names: isLog
           ? ""
           : [
               // Kept whole, so the words count as one name.
-              ALSO_CALLED[page.versions[0].path] ?? "",
-              button && page.lang === lang ? translator(lang)(button) : "",
+              ALSO_CALLED[english] ?? "",
+              button && page.lang === lang ? t(button) : "",
               unique([
                 ...wordsOf(path.split("/").at(-1) ?? ""),
                 ...headingsOf(markdown).flatMap(wordsOf),
