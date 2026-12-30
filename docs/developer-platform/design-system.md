@@ -150,7 +150,7 @@ The [Components page](https://app.paper.design/file/01MB1TDEFF08Y0Z3KSX42XX553/P
 | Sidebar | `CaH` | `tree`, `current`, `focused`, `hovered`, `touch`, `menu`, `width`, `view`, `scroll`. In `tree`, `#name` adds an icon |
 | SiteHeader | `CaI` | `size`, `current`, `signedIn`, `menu` (closed, opening, open), `ask` (auto, off, closed, open), `language`, `labels`, `shortcut`, `focused`, `actions` |
 | Shell | `CaJ` | `size`, `section`, `tree`, `current`, `layout` (page, screen, workspace), `scroll`, `sidebarScroll`, `end`, `height`, `sidebar`, `ask`, `actions`, `children`, `aside`, `bar`, `footer` |
-| SiteMenu | `CaR` | `size`, `state` (opening, open), `signedIn`, `section`, `links`, `current`, `tree`, `scroll`, `language`, `themeChoice`, `action`, `actionVariant`, `focused`. See [Site menu](#site-menu) |
+| SiteMenu | `CaR` | `size`, `state` (opening, open), `signedIn`, `section`, `links`, `current`, `tree`, `footerLinks`, `scroll`, `language`, `themeChoice`, `action`, `actionVariant`, `focused`. See [Site menu](#site-menu) |
 | ShellExample | `CaK` | `size`, `layout` (screen, page), `scroll`, `end`, `currentHeading`. A sample page for checking `Shell`. Don't copy it |
 | SelectItem | `CaL` | `label`, `detail`, `selected`, `highlighted`, `focused`, `disabled`, `touch`. Also used for combobox rows |
 | PopoverContent | `CaM` | `title`, `description`, `width`, `presentation` (popover, sheet), `children`, `footer` |
@@ -168,27 +168,37 @@ Every product page uses `Shell`, with one of three layouts:
 
 ### Rounded shell
 
-The rounded surface stays in place while the page scrolls. Content moves inside it and is cut off by its edges, so the corners are always visible.
+The header, side navigation, rounded surface and footer never move. Only the content inside the surface scrolls, and the surface's edges cut it off, so all four corners are always visible.
 
 | | 768 and wider | Phones |
 | --- | --- | --- |
-| Position | 72 from the top, with a 12 gap on the right and bottom | 56 from the top, with half the gutter on each side: 8 at 390 |
-| Corners while scrolling | 16 on all four | 16 on the top two |
-| Border | 1 pixel on all sides | 1 pixel on the top and both sides |
-| At the end of the page | the bottom edge moves up and the footer sits below it | the same, and the bottom corners and border appear |
+| Top and sides | 72 from the top, with a 12 gap on the right | 56 from the top, with half the gutter on each side: 8 at 390 |
+| Bottom | the 56 high footer, or a 12 gap on pages without one | half the gutter. The footer is hidden on pages with a menu |
+| Corners | 16 on all four | 16 on all four |
+| Border | 1 pixel on all sides | 1 pixel on all sides |
 
-- **Header and side navigation:** they don't move with the content.
+- **Side navigation:** it scrolls by itself when its list is longer than the screen.
 - **Ask AI and Playground in the header:** both have no border or fill, 14 medium text, a 16 icon, radius 8, 12 side padding and a height of 40. Ask AI comes last on desktop, 8 after the main button. Below 1024 it is a 32 icon button between search and the menu button, with a 44 touch area. Translated headers switch to the icon below 1200. While its panel is open, the button is filled with `bg-selected`. Only docs pages show it.
 - **Right column:** it stays 24 below the top of the surface.
 - **"On this page" bar:** it sits inside the surface, at the top, and the corners cut it off too. It has `--space-gutter` on all four sides: 16 on phones and 20 on tablets.
-- **Console:** it uses the same shell with its own side navigation. Pass it as `tree`. It has no footer, so on phones the page ends with half the gutter below it, the same gap as at the sides.
+- **Console:** it uses the same shell with its own side navigation. Pass it as `tree`. It has no footer. Its account menu sits at the foot of the side navigation instead.
 - **Log in and sign up:** they use the shell with `sidebar={false}`.
-- **Footer:** one row, 60 high, with links at the start and the theme at the end. Its words line up with the header's side padding: 24, or 16 on phones. The gap between links is `clamp(8px, calc(20vw - 56px), 20px)`: 20 from 380 wide and up, and 8 at 320, so the theme control stays on screen.
+- **Footer:** one row, 56 high and always in view, with links at the start and the theme at the end. Its words line up with the header's side padding: 24, or 16 on phones. The gap between links is `clamp(8px, calc(20vw - 56px), 20px)`: 20 from 380 wide and up, and 8 at 320, so the theme control stays on screen. On phones, the menu holds the same links and the theme, so only pages without a menu show the footer.
+- **Blog post:** it has the header and footer but no surface, so the whole page scrolls.
 - **Exceptions:** emails and share images have no shell.
 
 The Components page has scrolled and end of page boards at 1440, 768 and 390, in dark and light.
 
-To build it, let the page scroll normally. This keeps the browser's own scrolling, find in page and phone toolbars working. Draw the border and cover the corners with a sticky frame that ignores clicks: `position: sticky; top: 72px; height: calc(100dvh - 84px); pointer-events: none`. On phones, use 56 and `calc(100dvh - 56px)`, with `margin-inline: var(--space-gutter-half)`. Give the content `--space-gutter` on all four sides. Give headings a `scroll-margin-top` that clears the header and the "On this page" bar, which is 44 plus twice the gutter.
+To build it:
+
+- **`.shell`** is a grid with `height: 100dvh` and three rows: the header, the middle and the footer.
+- **`.surface`** is the frame, with the border, the corners and `overflow: clip`.
+- **`.surface > main`** is the only part of the page that scrolls, with `overflow-y: auto` and `overscroll-behavior: contain`. It has no fade.
+- **Sticky parts**, such as the right column and the "On this page" bar, measure from the top of `main`, not from the window.
+- **Padding:** the content has `--space-gutter` on all four sides.
+- **Headings:** `main` has a `scroll-padding-top` of 24. Below 1024, headings also need a `scroll-margin-top` that clears the "On this page" bar, which is 44 plus twice the gutter.
+
+Browsers only do some things for the window, so the code has to do them for `main`: restore the position on back, forward and reload, start a new page at the top, and send the first scroll key to the content. Printing needs its own styles, or only one screen prints. Phone toolbars will probably stay open, because browsers shrink them only when the window scrolls.
 
 ### Menus
 
@@ -221,10 +231,11 @@ The DS-4 boards show every open state at 1440, and a select and a combobox sheet
 
 Below 1024, the header's menu button opens one full-screen menu. Docs, console and playground all use `SiteMenu`, each with its own page list.
 
-- **Button:** two bars, 14 wide, 1.5 thick and 7 apart, in a 44 pixel target. They turn into a cross in the same place, over 200 ms.
+- **Button:** two bars, 16 wide, 1 thick and 7 apart, in a 44 pixel target. They turn into a cross in the same place, over 200 ms.
 - **Panel:** it fills the screen below the header, which stays in view. It starts 56 from the top on phones and 72 on tablets. There is no scrim, because nothing shows behind it.
 - **Top links:** phones list every site link. Tablets list only the ones the header leaves out.
 - **Page list:** every section is open, under an uppercase 11 pixel heading with 20 above and 6 below. Rows are 44 high with radius 10. Rows with subpages have a chevron. The current row looks the same as in the side navigation: the selected fill, medium weight, and a bar on the left, 2 by 20 in the primary text color. The fill alone is too faint to see.
+- **Footer links:** on phones, Status, Terms and Privacy come last, under a line and in secondary text, because docs pages hide the footer there. Help is already in the top links. The playground and console have none. Set `footerLinks` to change them.
 - **Alignment:** row text, headings and chevrons line up with the logo and the foot, 16 from the edge on phones and 24 on tablets. Rows have 12 inside, so the list is inset 4 on phones and 12 on tablets.
 - **Foot:** it stays in view, with the theme, the language, Log in and the main button. It takes two rows on phones and one on tablets. The main button is Get an API key, or Console when signed in. Set `action` when a product needs another one. The chosen theme has the selected fill and a 1 pixel ring in the primary text color.
 - **Edges:** they fade when there is more to scroll to. See [Scrolling lists](#scrolling-lists).
@@ -246,7 +257,7 @@ The side navigation, the site menu, "On this page" and long menus fade at an edg
 
 - **Shape:** a straight line from transparent to solid. It grows with scrolling, so 16 pixels past the edge gives a 16 pixel fade, up to 32.
 - **Menus and selects:** only the list inside fades. The border and padding of the popup don't.
-- **End of a page:** the side navigation gets shorter, so its fade sits just above the footer.
+- **Above the footer:** the side navigation ends where the footer starts, so its fade sits just above it.
 - **Forced colors:** no fade.
 - **In code:** use a `mask-image` gradient on the scrolling element, driven by `animation-timeline: scroll(self)`. The mask works on any background. Browsers without scroll timelines show no fade.
 - **Keyboard:** set `scroll-padding-block: 32px`, so a focused row stops clear of the fade.
