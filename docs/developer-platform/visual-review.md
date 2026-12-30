@@ -619,7 +619,7 @@ Dark pictures were viewed at 390, 768 and 1440. The light column says how much o
 | POL-2, POL-3 | Pass | 390 | None. The scroll position and the Details gap are fixed |
 | POL-1 | Pass | Not viewed | None. The restored pictures were viewed in dark |
 | Members, new states | Pass | 390 | None. Members 16 uses the ACC-6-03 dialog |
-| BIL-1 page, BIL-2, BIL-3, BIL-5, LIM, USE-2 | Pass, one small point | 390, and an earlier set at 1440 | All five fixes are confirmed. LIM-3-08 at 390 has its two footer buttons side by side, where BIL-2-02 and BIL-2-12 stack them |
-| KEY-2, KEY-3, KEY-5, KEY-6, KEY-7, R2 key pages | Pass | 390 | None. The 320 pictures were viewed too |
-| Request details: USE-3-12, 13, 16, 17 and POL-1-01 | Two small points | 390, not POL-1-01 | At 390 the row labels sit 1 px above their values. Sentences in USE-3-16 say "cancelled". The status label keeps two Ls, because it matches the API |
+| BIL-1 page, BIL-2, BIL-3, BIL-5, LIM, USE-2 | Pass, one question | 390, 768 and 1440 for the round 9 changes. 390, and an earlier set at 1440, for the rest | Round 9 stacks the buttons in LIM-3-08. BIL-2-02, 03, 04 and 12 show the full autobilling terms above the button at 390 only. The console thread was asked if that is on purpose |
+| KEY-2, KEY-3, KEY-5, KEY-6, KEY-7, R2 key pages | Pass | 390. KEY-6 and the changed KEY-3 and KEY-7 screens at 768 too | None. The 320 pictures were viewed too |
+| Request details: USE-3-11 to 17, POL-1-01 and R3-USE-3-01 | Pass | 390, and some at 768 | None. Labels and values share a line, measured at 390. Sentences say "canceled", and the status label keeps "Cancelled" to match the API |
 
