@@ -531,7 +531,7 @@ I viewed every `gift` and `gifts` image and the three boards, which are dark onl
 | PLY-9-C | All | Fixed. Each field has its own message, focus goes to the first one, no reason is chosen at the start, and contact fields can be filled by the browser |
 | PLY-9-D | All | Fixed. The box is cleared when the statement changes, and the change is shown and announced politely |
 
-Note that does not block: the three child safety cards for sending, failed and no answer leave out two things the notes require, the line about emergency services and a visible Close. While a report is sending, Back is off, so Close is the only way out. Build them from the notes.
+The three child safety cards for sending, failed and no answer now have the line about emergency services and a visible Close, checked at commit 7b97c99. While a report is sending, Close takes the place of Back.
 
 #### Compare findings (PLY-10)
 
