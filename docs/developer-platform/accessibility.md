@@ -1,6 +1,6 @@
 # Developer platform accessibility
 
-Requirements for the docs site, console, playground, blog and emails, plus a contrast check of the design tokens. Every requirement here is an acceptance criterion unless it is marked as a house rule. Design reviews are logged at the end.
+Requirements for the docs site, console, playground, blog and emails, plus a contrast check of the design tokens. Every requirement here is an acceptance criterion unless it is marked as a house rule. Built page and design reviews are logged at the end.
 
 **Target:** WCAG 2.2 level AA. It is also the level used by the current European standard, [EN 301 549 v4.1.1](https://www.dwt.com/insights/2026/09/european-accessibility-act-ict-standards-update), published in September 2026. Items marked *(house rule)* go further than AA.
 
@@ -207,6 +207,44 @@ Two layout choices need care:
 
 - **Tablet icon rail:** every icon needs an accessible name and a way to expand to visible labels by tap. A hover tooltip is not enough.
 - **Single alert slot:** it shows only the most serious problem, so the others need a visible count and a list. Announce a new alert once, not on every page.
+
+## Built page review
+
+Built pages are reviewed separately from the designs. A pass here covers what the design review cannot: keyboard, names and roles, zoom and high contrast colors.
+
+### Working demo, commit 5b1e388
+
+Checked on 30 December 2026 on a local build of the pull request 7 branch in Chromium, not on the public address, which this machine cannot reach.
+
+| Page | Flows | Phone | Tablet | Desktop | Open findings |
+| --- | --- | --- | --- | --- | --- |
+| Quickstart and Ask AI | DOC-1 | Fail | Fail | Fail | BLD-A |
+| Sign-up | ACC-1 | Pass | Fail | Pass | BLD-A, at 200% and 400% zoom |
+| API keys | KEY-1, KEY-list | Fail | Fail | Fail | BLD-B |
+| Billing | BIL-1 | Pass | Pass | Pass | |
+| Playground | PLY-1, PLY-3 | Fail | Fail | Pass | BLD-A |
+
+Tablet means a 720 px wide window, which is also a 1440 px window at 200% zoom.
+
+| ID | Where | Finding |
+| --- | --- | --- |
+| BLD-A | Quickstart, sign-up, playground | **Open, blocking.** Moving back with Shift+Tab puts the focused control completely behind the fixed header, or behind the sticky section bar. This fails WCAG 2.4.11. Counts of fully hidden stops: quickstart 3 at 1440, 8 at 720, 10 at 320 by 256 and 3 at 390; sign-up 1 at 720 and 2 at 320; playground 2 at 720, 320 and 390. On a phone-size playground, "Demo outcome" also hides behind the Run bar when moving forward. Adding `scroll-padding-top` for the header and sticky bar, and `scroll-padding-bottom` for the Run bar, to `html` cleared all but one stop in a test: a code panel on the quickstart at 320 by 256 |
+| BLD-B | API keys | **Open, blocking.** When the dialog changes to "Copy your key now", focus goes straight to "Copy key". That button has no description, and the dialog was already open, so a screen reader is likely to say only "Copy key, button". The person may not hear that the key exists or that it is shown once. "Close without copying the key?" has the same problem. Give the button that gets focus an `aria-describedby` that points to the dialog title and description, or move focus to the title as the other steps do |
+| BLD-C | Playground, site and console menus | Note. In high contrast colors, the chosen side of Original and Result, and the current page in the side menus, look the same as the others. Add an outline or underline in `forced-colors`, as the option buttons already have |
+| BLD-D | Quickstart, sign-up, keys, billing, playground | Note. With only the text size doubled, some pages scroll sideways: up to 1444 px in a 1280 px window, and 464 px in a 390 px window in French. Page zoom is fine, so this does not fail WCAG 1.4.4 |
+| BLD-E | Component page | Note. The sample "Copy sample key" button has a name that leaves out its visible label. No real page has this problem |
+| BLD-F | Playground | Note. At 400% zoom, after Run the page opens with the progress bar behind the fixed bars. The run is still announced and Cancel run has focus |
+
+What was checked:
+
+- **Automated rules (axe):** all pages signed out in five languages in dark, and about 40 states in English, signed in, with dialogs, errors, menus and results, at 1440 px in dark and 390 px in light. No contrast failures. What remains comes from Base UI's hidden focus guards and from menus that open outside the page's landmarks, and needs no change.
+- **Keyboard:** English at 1440 px, for sign-up, the whole key flow, buying credits, all four run outcomes, cancelling, code tabs and Ask AI. Every control was reachable, dialogs kept focus and returned it, and Escape worked. The Tab order was also walked in both directions at 1440, 720, 390 and 320 px.
+- **Announcements:** queued, running, finished, blocked, failed and cancelled runs, a new email code, a copied key and a payment in progress all put text in a live region.
+- **Zoom:** 200% (720 by 450) in English and 400% (320 by 256) in all five languages. Nothing scrolled sideways or was cut off.
+- **Text spacing:** WCAG spacing at 1280 and 390 px lost no content that isn't already shortened by design.
+- **High contrast colors:** every state at 1280 px was measured and nine were viewed.
+
+Not checked: VoiceOver, NVDA or any other screen reader, Safari, Firefox, real phones, offline states, completing sign-up and terms from inside the playground, light theme by eye, and changes made after this commit.
 
 ## Design review
 
