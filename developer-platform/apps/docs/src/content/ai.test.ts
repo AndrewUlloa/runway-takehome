@@ -9,6 +9,8 @@ import { socialTags } from "@repo/shared/content/social";
 import { type Group, wordsFor } from "@repo/shared/content/translate";
 import { describe, expect, it } from "vitest";
 import { route } from "../../../../scripts/routes";
+import { OPERATIONS } from "../api/operations";
+import spec from "../api/spec.json";
 import { RELEASE_PAGES } from "../releases/pages";
 import { CONTENT } from "./content";
 import {
@@ -151,7 +153,7 @@ describe("discovery files", () => {
         .filter(
           (file) =>
             file.endsWith(".astro") &&
-            !/^(\[|releases|changelog)/.test(file) &&
+            !/^(\[|api|releases|changelog|docs-analytics)/.test(file) &&
             !unlisted.includes(file),
         )
         .map((file) => `/${file.replace(".astro", "")}`),
@@ -159,9 +161,19 @@ describe("discovery files", () => {
         .filter((file) => file.endsWith("page.tsx"))
         .map((file) => `/${file.replace("/page.tsx", "")}`),
     ].flatMap(everyLanguage);
+    // One file makes a page for each operation in Runway's API. In English only.
+    const reference = [
+      "/api",
+      ...spec.map(({ at }) => OPERATIONS.find((entry) => entry.at === at)?.id),
+    ].map((id) => (id === "/api" ? id : `/api/${id}`));
     const written = CONTENT.map(({ path, lang }) => localPath(path, lang));
     expect(PAGES.map(({ path }) => path).sort()).toEqual(
-      [...built, ...written, ...RELEASE_PAGES.map(({ path }) => path)].sort(),
+      [
+        ...built,
+        ...written,
+        ...reference,
+        ...RELEASE_PAGES.map(({ path }) => path),
+      ].sort(),
     );
     for (const { path } of PAGES) {
       expect(llms()).toContain(`(${SITE}${markdownPath(path)})`);

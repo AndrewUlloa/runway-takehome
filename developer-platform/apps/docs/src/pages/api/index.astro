@@ -1,0 +1,80 @@
+---
+import { GROUPS } from "../../api/operations";
+import { OVERVIEW } from "../../api/overview";
+import { HOME, pathOf, REFERENCE } from "../../api/reference";
+import { t } from "../../api/text";
+import Frame from "../../components/api/Frame.astro";
+import { ReferenceCode } from "../../components/api/ReferenceCode";
+import { ResponseExample } from "../../components/api/ResponseExample";
+import PageFoot from "../../components/docs/PageFoot.astro";
+import Rich from "../../components/docs/Rich.astro";
+
+const {
+  address,
+  headers,
+  basics,
+  errors,
+  sample,
+  sampleTitle,
+  title,
+  summary,
+} = OVERVIEW;
+const anchor = (title: string) => title.toLowerCase().replaceAll(" ", "-");
+const headings = [
+  { id: "headers", label: t("Headers") },
+  { id: "basics", label: t("Basics") },
+  { id: "errors", label: t("Errors") },
+  ...GROUPS.map(({ title }) => ({ id: anchor(title), label: title })),
+];
+const [first] = REFERENCE;
+---
+
+<Frame path={HOME} title={title} summary={summary} crumbs={[]} headings={headings}>
+  <p class="address" slot="address"><code>{address}</code></p>
+
+  <Fragment slot="code">
+    <p class="reference-caption">{sampleTitle}</p>
+    <ReferenceCode client:load code={sample.code} />
+    <ResponseExample client:load status={200} examples={sample.examples.filter(({ status }) => status === 200).map(({ body }) => ({ body }))} />
+  </Fragment>
+
+  <section>
+    <h2 id="headers">{t("Headers")}</h2>
+    <dl class="fields">
+      {headers.map(({ name, required, text }) => (
+        <div>
+          <dt><code>{name}</code><span>string</span>{required && <em>{t("Required")}</em>}</dt>
+          <dd><Rich text={text} /></dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section>
+    <h2 id="basics">{t("Basics")}</h2>
+    <dl class="rows">
+      {basics.map(({ label, text }) => <div><dt>{label}</dt><dd><Rich text={text} /></dd></div>)}
+    </dl>
+  </section>
+
+  <section>
+    <h2 id="errors">{t("Errors")}</h2>
+    <dl class="rows">
+      {errors.map(({ status, text }) => <div><dt>{status}</dt><dd><Rich text={text} /></dd></div>)}
+    </dl>
+  </section>
+
+  {GROUPS.map(({ title, text, operations }) => (
+    <section>
+      <h2 id={anchor(title)}>{title}</h2>
+      <p>{text}</p>
+      <dl class="rows operations">
+        {operations.map(({ id, at, title }) => (
+          <div><dt><a href={pathOf(id)}>{title}</a></dt><dd><code>{at}</code></dd></div>
+        ))}
+      </dl>
+    </section>
+  ))}
+
+  <PageFoot lang="en" next={{ label: first.title, path: first.path }} />
+</Frame>

@@ -1,5 +1,10 @@
 /* The frame around every page: header, side navigation, footer and phone menu. */
 
+/* Keeps a section link, or focus moving backward, clear of the fixed header. */
+html:has(.shell) {
+  scroll-padding-block-start: calc(var(--size-docs-header) + var(--space-24));
+}
+
 .shell {
   --gutter: var(--space-12);
   --header: var(--size-docs-header);
@@ -50,6 +55,18 @@
   align-items: center;
   gap: var(--space-24);
   color: var(--color-text-tertiary);
+}
+
+/* With wide text spacing the links scroll, so the header still fits. The
+   padding leaves room for the focus ring. */
+@media (768px <= width < 1280px) {
+  .site-nav {
+    min-width: 0;
+    margin: -4px;
+    padding: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
 }
 
 .site-nav a {
@@ -437,6 +454,13 @@ html:has(.menu-panel:popover-open) {
 }
 
 @media (width < 768px) {
+  html:has(.shell) {
+    scroll-padding-block-start: calc(
+      var(--size-docs-header-mobile) +
+      var(--space-24)
+    );
+  }
+
   .shell {
     --gutter: 0px;
     --header: var(--size-docs-header-mobile);
@@ -501,4 +525,39 @@ html:has(.menu-panel:popover-open) {
   html:focus-within {
     scroll-behavior: smooth;
   }
+}
+
+/* The 404 page of both apps. */
+.not-found {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  min-height: 70svh;
+  padding: var(--space-gutter);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.not-found h1 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.not-found p {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
 }

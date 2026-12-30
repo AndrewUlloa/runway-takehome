@@ -22,6 +22,8 @@ const nextConfig: NextConfig = {
   agentRules: false,
   allowedDevOrigins: ["127.0.0.1"],
   devIndicators: false,
+  // The root layout needs a language, which an unknown address may not have.
+  experimental: { globalNotFound: true },
   outputFileTracingRoot: root,
   poweredByHeader: false,
   transpilePackages: ["@repo/shared"],

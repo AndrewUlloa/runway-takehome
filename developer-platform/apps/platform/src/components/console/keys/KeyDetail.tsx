@@ -213,7 +213,8 @@ function KeyPage({
     if (error) document.getElementById("key-new-name")?.focus();
     else save({ name: name.trim() }, "renamed");
   };
-  const replace = () => setQuery({ key: null, create: "" }, true);
+  const replace = () =>
+    setQuery({ key: null, create: "", replace: item.id }, true);
   const copyId = async () => {
     try {
       await navigator.clipboard.writeText(item.id);

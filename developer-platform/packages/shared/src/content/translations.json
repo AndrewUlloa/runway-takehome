@@ -930,11 +930,11 @@
       "fr": "Le statut de la tâche est `FAILED`. Lisez `failureCode` dans la réponse, puis cherchez-le dans [Échecs de tâches]. Une requête bloquée peut consommer des crédits.",
       "pt-br": "O status da tarefa é `FAILED`. Leia `failureCode` na resposta e procure-o em [Falhas de tarefas]. Requisições bloqueadas podem usar créditos."
     },
-    "The task's status is `FAILED`. The command stops with exit code 1. Look it up in [Task failures]. Blocked requests can use credits.": {
-      "ja": "タスクの状態は`FAILED`です。コマンドは終了コード1で止まります。[タスクの失敗]で調べてください。ブロックされたリクエストでもクレジットを使う場合があります。",
-      "ko": "작업 상태는 `FAILED`입니다. 명령이 종료 코드 1로 중단됩니다. [작업 실패]에서 찾아보세요. 차단된 요청도 크레딧을 사용할 수 있습니다.",
-      "fr": "Le statut de la tâche est `FAILED`. La commande s’arrête avec le code de sortie 1. Consultez [Échecs de tâches]. Une requête bloquée peut consommer des crédits.",
-      "pt-br": "O status da tarefa é `FAILED`. O comando para com o código de saída 1. Consulte [Falhas de tarefas]. Requisições bloqueadas podem usar créditos."
+    "The task's status is `FAILED`. The command stops and prints the code after `Code:`. Look it up in [Task failures]. Blocked requests can use credits.": {
+      "ja": "タスクの状態は`FAILED`です。コマンドは停止し、`Code:`の後にコードを表示します。[タスクの失敗]で調べてください。ブロックされたリクエストでもクレジットを使う場合があります。",
+      "ko": "작업 상태는 `FAILED`입니다. 명령이 중단되고 `Code:` 뒤에 코드가 표시됩니다. [작업 실패]에서 찾아보세요. 차단된 요청도 크레딧을 사용할 수 있습니다.",
+      "fr": "Le statut de la tâche est `FAILED`. La commande s’arrête et affiche le code après `Code:`. Consultez [Échecs de tâches]. Une requête bloquée peut consommer des crédits.",
+      "pt-br": "O status da tarefa é `FAILED`. O comando para e mostra o código depois de `Code:`. Consulte [Falhas de tarefas]. Requisições bloqueadas podem usar créditos."
     },
     "The task's status is `FAILED`. The script prints a failure code. Look it up in [Task failures]. Blocked requests can use credits.": {
       "ja": "タスクの状態は`FAILED`です。スクリプトが失敗コードを表示します。[タスクの失敗]で調べてください。ブロックされたリクエストでもクレジットを使う場合があります。",
@@ -3251,11 +3251,29 @@
       "fr": "Vous avez arrêté cette réponse.",
       "pt-br": "Você parou esta resposta."
     },
-    "From the Quickstart": {
-      "ja": "クイックスタートの該当箇所",
-      "ko": "빠른 시작의 관련 섹션",
-      "fr": "Dans le guide de démarrage",
-      "pt-br": "No guia rápido"
+    "From the docs": {
+      "ja": "ドキュメントの該当箇所",
+      "ko": "문서의 관련 섹션",
+      "fr": "Dans la documentation",
+      "pt-br": "Na documentação"
+    },
+    "What does a 429 error mean?": {
+      "ja": "429エラーは何を意味しますか？",
+      "ko": "429 오류는 무슨 뜻인가요?",
+      "fr": "Que signifie une erreur 429 ?",
+      "pt-br": "O que significa um erro 429?"
+    },
+    "You sent too many requests, or reached your daily limit.": {
+      "ja": "リクエストを送りすぎたか、1日の上限に達しました。",
+      "ko": "요청을 너무 많이 보냈거나 일일 한도에 도달했습니다.",
+      "fr": "Vous avez envoyé trop de requêtes ou atteint votre limite quotidienne.",
+      "pt-br": "Você enviou requisições demais ou atingiu seu limite diário."
+    },
+    "The SDKs retry a `429` a few times on their own. If it keeps coming back, hold the work and try again later.": {
+      "ja": "SDKは`429`を自動で数回再試行します。それでも続く場合は、処理を止めて後でもう一度お試しください。",
+      "ko": "SDK는 `429`를 자동으로 몇 번 재시도합니다. 계속 발생하면 작업을 멈췄다가 나중에 다시 시도하세요.",
+      "fr": "Les SDK réessaient automatiquement plusieurs fois après une erreur `429`. Si elle persiste, suspendez l’envoi et réessayez plus tard.",
+      "pt-br": "Os SDKs tentam de novo automaticamente algumas vezes após um `429`. Se ele continuar, pause o envio e tente mais tarde."
     },
     "Copy answer": {
       "ja": "回答をコピー",

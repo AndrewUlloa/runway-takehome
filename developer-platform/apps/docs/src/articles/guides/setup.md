@@ -11,7 +11,7 @@ related:
 
 ## Create a project
 
-[Sign up](/sign-up) with an email address, Google or Apple. Then name your first project. A project is the home of one integration, and it has its own keys, credits, members and usage.
+[Sign up](/sign-up) with an email address, Google or Apple. Then name your first project. A project is the home of one integration, and it has its own keys and usage. Your credits and members belong to your [organization](/guides/projects-and-environments).
 
 ## Create a key
 

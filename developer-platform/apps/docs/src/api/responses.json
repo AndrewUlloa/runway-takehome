@@ -1,0 +1,1745 @@
+{
+  "responses": {
+    "text-to-video": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "image-to-video": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "video-to-video": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "character-performance": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "video-upscale": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "video-to-hdr": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "text-to-image": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "image-upscale": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "image-to-vector": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "text-to-speech": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "sound-effect": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "text-to-music": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "video-to-audio": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "speech-to-speech": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "voice-dubbing": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "voice-isolation": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "audio-to-audio": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "text-to-mesh": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "image-to-mesh": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "product-ad": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "product-swap": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "product-ugc": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "multi-shot-video": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "ad-localization": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "marketing-stock-image": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "product-campaign-image": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      }
+    ],
+    "get-task": [
+      {
+        "status": 200,
+        "title": "Pending",
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "PENDING",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      },
+      {
+        "status": 200,
+        "title": "Throttled",
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "THROTTLED",
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      },
+      {
+        "status": 200,
+        "title": "Running",
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "RUNNING",
+          "progress": 0.2,
+          "estimatedCost": {
+            "credits": 25
+          }
+        }
+      },
+      {
+        "status": 200,
+        "title": "Succeeded",
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "SUCCEEDED",
+          "output": ["https://example.com/output.mp4"],
+          "cost": {
+            "credits": 25
+          }
+        }
+      },
+      {
+        "status": 200,
+        "title": "Failed",
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "FAILED",
+          "failure": "The provided image was flagged by content moderation.",
+          "failureCode": "SAFETY.INPUT.IMAGE",
+          "cost": {
+            "credits": 0
+          }
+        }
+      },
+      {
+        "status": 200,
+        "title": "Cancelled",
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "CANCELLED",
+          "cost": {
+            "credits": 0
+          }
+        }
+      }
+    ],
+    "delete-task": [
+      {
+        "status": 204
+      }
+    ],
+    "upload": [
+      {
+        "status": 200,
+        "body": {
+          "uploadUrl": "https://uploads.example.com/",
+          "fields": {
+            "key": "uploads/product.jpg",
+            "policy": "eyJleHBpcmF0aW9uIjoi..."
+          },
+          "runwayUri": "runway://eyJhbGciOiJIUzI1NiJ9..."
+        }
+      }
+    ],
+    "list-models": [
+      {
+        "status": 200,
+        "body": {
+          "schemaVersion": 1,
+          "models": [
+            {
+              "id": "gen4.5",
+              "name": "Gen-4.5",
+              "medium": "video",
+              "entries": [
+                {
+                  "path": "/v1/text_to_video",
+                  "requestName": "gen4.5",
+                  "state": "available",
+                  "inputSchema": {
+                    "type": "object",
+                    "properties": {
+                      "promptText": {
+                        "type": "string",
+                        "maxLength": 1000
+                      }
+                    },
+                    "required": ["promptText"]
+                  }
+                }
+              ]
+            }
+          ],
+          "ungroupedEntries": []
+        }
+      }
+    ],
+    "create-router": [
+      {
+        "status": 200,
+        "body": {
+          "id": "6c1f0d9e-2b7a-4e58-9c34-1f5d7a8b9c01",
+          "slug": "preview-fast",
+          "name": "Fast previews",
+          "description": "The cheapest model that fits each request",
+          "version": 1,
+          "settings": {
+            "schemaVersion": 1,
+            "models": {
+              "mode": "allow_new_except",
+              "ids": ["gen4_turbo"]
+            },
+            "maxCreditsPerGeneration": {
+              "video": 100,
+              "image": 10
+            },
+            "optimizeFor": "cost",
+            "fallback": {
+              "onCapacity": true
+            }
+          },
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "updatedAt": "2026-12-02T14:05:00.000Z"
+        }
+      }
+    ],
+    "list-routers": [
+      {
+        "status": 200,
+        "body": {
+          "data": [
+            {
+              "id": "6c1f0d9e-2b7a-4e58-9c34-1f5d7a8b9c01",
+              "slug": "preview-fast",
+              "name": "Fast previews",
+              "description": "The cheapest model that fits each request",
+              "version": 1,
+              "settings": {
+                "schemaVersion": 1,
+                "models": {
+                  "mode": "allow_new_except",
+                  "ids": ["gen4_turbo"]
+                },
+                "maxCreditsPerGeneration": {
+                  "video": 100,
+                  "image": 10
+                },
+                "optimizeFor": "cost",
+                "fallback": {
+                  "onCapacity": true
+                }
+              },
+              "createdAt": "2026-12-01T09:30:00.000Z",
+              "updatedAt": "2026-12-02T14:05:00.000Z"
+            }
+          ],
+          "hasMore": false,
+          "nextCursor": null
+        }
+      }
+    ],
+    "get-router": [
+      {
+        "status": 200,
+        "body": {
+          "id": "6c1f0d9e-2b7a-4e58-9c34-1f5d7a8b9c01",
+          "slug": "preview-fast",
+          "name": "Fast previews",
+          "description": "The cheapest model that fits each request",
+          "version": 1,
+          "settings": {
+            "schemaVersion": 1,
+            "models": {
+              "mode": "allow_new_except",
+              "ids": ["gen4_turbo"]
+            },
+            "maxCreditsPerGeneration": {
+              "video": 100,
+              "image": 10
+            },
+            "optimizeFor": "cost",
+            "fallback": {
+              "onCapacity": true
+            }
+          },
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "updatedAt": "2026-12-02T14:05:00.000Z"
+        }
+      }
+    ],
+    "update-router": [
+      {
+        "status": 200,
+        "body": {
+          "id": "6c1f0d9e-2b7a-4e58-9c34-1f5d7a8b9c01",
+          "slug": "preview-fast",
+          "name": "Fast previews",
+          "description": "The cheapest model that fits each request",
+          "version": 2,
+          "settings": {
+            "schemaVersion": 1,
+            "models": {
+              "mode": "allow_new_except",
+              "ids": ["gen4_turbo"]
+            },
+            "maxCreditsPerGeneration": {
+              "video": 100,
+              "image": 10
+            },
+            "optimizeFor": "cost",
+            "fallback": {
+              "onCapacity": true
+            }
+          },
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "updatedAt": "2026-12-02T14:05:00.000Z"
+        }
+      }
+    ],
+    "delete-router": [
+      {
+        "status": 204
+      }
+    ],
+    "list-router-requests": [
+      {
+        "status": 200,
+        "body": {
+          "data": [
+            {
+              "id": "9d2e4b61-0c7f-4a85-b3d9-5e6f7a8b9c02",
+              "requestId": "req_01HZX3",
+              "status": "routed",
+              "model": "gen4.5",
+              "provider": "runway",
+              "reason": "The cheapest model that fits the request",
+              "reasonCode": "lowest_cost",
+              "estimatedCredits": 25,
+              "taskId": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+              "createdAt": "2026-12-01T09:30:00.000Z",
+              "pipeline": [
+                {
+                  "type": "filter",
+                  "filter": "capability",
+                  "models": ["gen4.5", "veo3.1"]
+                }
+              ],
+              "emptiedBy": []
+            }
+          ],
+          "hasMore": false,
+          "nextCursor": null
+        }
+      }
+    ],
+    "routed-video": [
+      {
+        "status": 200,
+        "title": "Started",
+        "body": {
+          "dryRun": false,
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "routing": {
+            "model": "gen4.5",
+            "provider": "runway",
+            "configId": "preview-fast",
+            "resolvedSettings": {
+              "optimizeFor": "cost",
+              "priceCeiling": 100
+            },
+            "resolvedInput": {
+              "duration": 5,
+              "ratio": "1280:720",
+              "resolution": "720p"
+            },
+            "estimatedCost": {
+              "credits": 25
+            }
+          }
+        }
+      },
+      {
+        "status": 200,
+        "title": "Dry run",
+        "body": {
+          "dryRun": true,
+          "routing": {
+            "model": "gen4.5",
+            "provider": "runway",
+            "configId": "preview-fast",
+            "resolvedSettings": {
+              "optimizeFor": "cost",
+              "priceCeiling": 100
+            },
+            "resolvedInput": {
+              "duration": 5,
+              "ratio": "1280:720",
+              "resolution": "720p"
+            },
+            "estimatedCost": {
+              "credits": 25
+            }
+          }
+        }
+      }
+    ],
+    "routed-image": [
+      {
+        "status": 200,
+        "title": "Started",
+        "body": {
+          "dryRun": false,
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "routing": {
+            "model": "gen4_image",
+            "provider": "runway",
+            "configId": "preview-fast",
+            "resolvedSettings": {
+              "optimizeFor": "cost",
+              "priceCeiling": 100
+            },
+            "resolvedInput": {
+              "ratio": "1024:1024",
+              "aspectRatio": "1:1",
+              "resolution": "1k"
+            },
+            "estimatedCost": {
+              "credits": 5
+            }
+          }
+        }
+      },
+      {
+        "status": 200,
+        "title": "Dry run",
+        "body": {
+          "dryRun": true,
+          "routing": {
+            "model": "gen4_image",
+            "provider": "runway",
+            "configId": "preview-fast",
+            "resolvedSettings": {
+              "optimizeFor": "cost",
+              "priceCeiling": 100
+            },
+            "resolvedInput": {
+              "ratio": "1024:1024",
+              "aspectRatio": "1:1",
+              "resolution": "1k"
+            },
+            "estimatedCost": {
+              "credits": 5
+            }
+          }
+        }
+      }
+    ],
+    "routed-audio": [
+      {
+        "status": 200,
+        "title": "Started",
+        "body": {
+          "dryRun": false,
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "routing": {
+            "model": "eleven_v3",
+            "provider": "elevenlabs",
+            "configId": "preview-fast",
+            "resolvedSettings": {
+              "optimizeFor": "cost",
+              "priceCeiling": 100
+            },
+            "resolvedInput": {
+              "type": "speech",
+              "voice": "preset"
+            },
+            "estimatedCost": {
+              "credits": 2
+            }
+          }
+        }
+      },
+      {
+        "status": 200,
+        "title": "Dry run",
+        "body": {
+          "dryRun": true,
+          "routing": {
+            "model": "eleven_v3",
+            "provider": "elevenlabs",
+            "configId": "preview-fast",
+            "resolvedSettings": {
+              "optimizeFor": "cost",
+              "priceCeiling": 100
+            },
+            "resolvedInput": {
+              "type": "speech",
+              "voice": "preset"
+            },
+            "estimatedCost": {
+              "credits": 2
+            }
+          }
+        }
+      }
+    ],
+    "routed-mesh": [
+      {
+        "status": 200,
+        "title": "Started",
+        "body": {
+          "dryRun": false,
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "routing": {
+            "model": "trellis_2",
+            "provider": "microsoft",
+            "configId": "preview-fast",
+            "resolvedSettings": {
+              "optimizeFor": "cost",
+              "priceCeiling": 100
+            },
+            "resolvedInput": {
+              "outputFormat": "glb"
+            },
+            "estimatedCost": {
+              "credits": 30
+            }
+          }
+        }
+      },
+      {
+        "status": 200,
+        "title": "Dry run",
+        "body": {
+          "dryRun": true,
+          "routing": {
+            "model": "trellis_2",
+            "provider": "microsoft",
+            "configId": "preview-fast",
+            "resolvedSettings": {
+              "optimizeFor": "cost",
+              "priceCeiling": 100
+            },
+            "resolvedInput": {
+              "outputFormat": "glb"
+            },
+            "estimatedCost": {
+              "credits": 30
+            }
+          }
+        }
+      }
+    ],
+    "list-workflows": [
+      {
+        "status": 200,
+        "body": {
+          "data": [
+            {
+              "name": "Product video",
+              "versions": [
+                {
+                  "id": "a1b2c3d4-e5f6-4890-abcd-ef1234567890",
+                  "version": 2,
+                  "createdAt": "2026-12-02T14:05:00.000Z"
+                }
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "get-workflow": [
+      {
+        "status": 200,
+        "body": {
+          "id": "a1b2c3d4-e5f6-4890-abcd-ef1234567890",
+          "name": "Product video",
+          "description": "Makes a video from a product photo",
+          "version": 2,
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "updatedAt": "2026-12-02T14:05:00.000Z",
+          "graph": {
+            "version": 1,
+            "nodes": [],
+            "edges": []
+          }
+        }
+      }
+    ],
+    "run-workflow": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f"
+        }
+      }
+    ],
+    "get-workflow-invocation": [
+      {
+        "status": 200,
+        "title": "Pending",
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "PENDING"
+        }
+      },
+      {
+        "status": 200,
+        "title": "Running",
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "RUNNING",
+          "progress": 0.5,
+          "output": {
+            "a1b2c3d4-e5f6-4890-abcd-ef1234567890": [
+              "https://example.com/image.jpg"
+            ]
+          }
+        }
+      },
+      {
+        "status": 200,
+        "title": "Succeeded",
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "SUCCEEDED",
+          "output": {
+            "a1b2c3d4-e5f6-4890-abcd-ef1234567890": [
+              "https://example.com/image.jpg"
+            ],
+            "b2c3d4e5-f6a7-4901-bcde-f12345678901": [
+              "https://example.com/video.mp4"
+            ]
+          },
+          "cost": {
+            "credits": 45
+          }
+        }
+      },
+      {
+        "status": 200,
+        "title": "Succeeded, but one node failed",
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "SUCCEEDED",
+          "output": {
+            "a1b2c3d4-e5f6-4890-abcd-ef1234567890": [
+              "https://example.com/image.jpg"
+            ]
+          },
+          "nodeErrors": {
+            "b2c3d4e5-f6a7-4901-bcde-f12345678901": {
+              "nodeName": "Generate video",
+              "message": "Video generation failed. Please try again later.",
+              "failureCode": "THIRD_PARTY.UNAVAILABLE"
+            }
+          },
+          "cost": {
+            "credits": 20
+          }
+        }
+      },
+      {
+        "status": 200,
+        "title": "Failed",
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "FAILED",
+          "failure": "The provided image was flagged by content moderation.",
+          "failureCode": "SAFETY.INPUT.IMAGE",
+          "cost": {
+            "credits": 0
+          }
+        }
+      }
+    ],
+    "create-avatar": [
+      {
+        "status": 200,
+        "title": "Processing",
+        "body": {
+          "id": "3f1c9a52-8a3e-4c5b-9d1e-2b7a6c3e9f10",
+          "name": "Support guide",
+          "personality": "You help customers with their orders. You are calm and brief.",
+          "startScript": "Hi! How can I help with your order?",
+          "voice": {
+            "type": "custom",
+            "id": "550e8400-e29b-41d4-a716-446655440000",
+            "deleted": false,
+            "name": "Warm narrator",
+            "description": "A calm voice for support calls"
+          },
+          "referenceImageUri": "https://example.com/avatar.png",
+          "processedImageUri": null,
+          "documentIds": ["8f3b2c1e-5d4a-4c7b-9e2f-6a1b0c9d8e7f"],
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "updatedAt": "2026-12-02T14:05:00.000Z",
+          "status": "PROCESSING"
+        }
+      },
+      {
+        "status": 200,
+        "title": "Ready",
+        "body": {
+          "id": "3f1c9a52-8a3e-4c5b-9d1e-2b7a6c3e9f10",
+          "name": "Support guide",
+          "personality": "You help customers with their orders. You are calm and brief.",
+          "startScript": "Hi! How can I help with your order?",
+          "voice": {
+            "type": "custom",
+            "id": "550e8400-e29b-41d4-a716-446655440000",
+            "deleted": false,
+            "name": "Warm narrator",
+            "description": "A calm voice for support calls"
+          },
+          "referenceImageUri": "https://example.com/avatar.png",
+          "processedImageUri": "https://example.com/avatar-processed.png",
+          "documentIds": ["8f3b2c1e-5d4a-4c7b-9e2f-6a1b0c9d8e7f"],
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "updatedAt": "2026-12-02T14:05:00.000Z",
+          "status": "READY"
+        }
+      },
+      {
+        "status": 200,
+        "title": "Failed",
+        "body": {
+          "id": "3f1c9a52-8a3e-4c5b-9d1e-2b7a6c3e9f10",
+          "name": "Support guide",
+          "personality": "You help customers with their orders. You are calm and brief.",
+          "startScript": "Hi! How can I help with your order?",
+          "voice": {
+            "type": "custom",
+            "id": "550e8400-e29b-41d4-a716-446655440000",
+            "deleted": false,
+            "name": "Warm narrator",
+            "description": "A calm voice for support calls"
+          },
+          "referenceImageUri": "https://example.com/avatar.png",
+          "processedImageUri": null,
+          "documentIds": ["8f3b2c1e-5d4a-4c7b-9e2f-6a1b0c9d8e7f"],
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "updatedAt": "2026-12-02T14:05:00.000Z",
+          "status": "FAILED",
+          "failureReason": "No face was found in the image."
+        }
+      }
+    ],
+    "list-avatars": [
+      {
+        "status": 200,
+        "body": {
+          "data": [
+            {
+              "id": "3f1c9a52-8a3e-4c5b-9d1e-2b7a6c3e9f10",
+              "name": "Support guide",
+              "personality": "You help customers with their orders. You are calm and brief.",
+              "startScript": "Hi! How can I help with your order?",
+              "voice": {
+                "type": "custom",
+                "id": "550e8400-e29b-41d4-a716-446655440000",
+                "deleted": false,
+                "name": "Warm narrator",
+                "description": "A calm voice for support calls"
+              },
+              "referenceImageUri": "https://example.com/avatar.png",
+              "processedImageUri": "https://example.com/avatar-processed.png",
+              "documentIds": ["8f3b2c1e-5d4a-4c7b-9e2f-6a1b0c9d8e7f"],
+              "createdAt": "2026-12-01T09:30:00.000Z",
+              "updatedAt": "2026-12-02T14:05:00.000Z",
+              "status": "READY"
+            }
+          ],
+          "hasMore": true,
+          "nextCursor": "MjAyNi0xMi0wMQ"
+        }
+      }
+    ],
+    "get-avatar": [
+      {
+        "status": 200,
+        "title": "Processing",
+        "body": {
+          "id": "3f1c9a52-8a3e-4c5b-9d1e-2b7a6c3e9f10",
+          "name": "Support guide",
+          "personality": "You help customers with their orders. You are calm and brief.",
+          "startScript": "Hi! How can I help with your order?",
+          "voice": {
+            "type": "custom",
+            "id": "550e8400-e29b-41d4-a716-446655440000",
+            "deleted": false,
+            "name": "Warm narrator",
+            "description": "A calm voice for support calls"
+          },
+          "referenceImageUri": "https://example.com/avatar.png",
+          "processedImageUri": null,
+          "documentIds": ["8f3b2c1e-5d4a-4c7b-9e2f-6a1b0c9d8e7f"],
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "updatedAt": "2026-12-02T14:05:00.000Z",
+          "status": "PROCESSING"
+        }
+      },
+      {
+        "status": 200,
+        "title": "Ready",
+        "body": {
+          "id": "3f1c9a52-8a3e-4c5b-9d1e-2b7a6c3e9f10",
+          "name": "Support guide",
+          "personality": "You help customers with their orders. You are calm and brief.",
+          "startScript": "Hi! How can I help with your order?",
+          "voice": {
+            "type": "custom",
+            "id": "550e8400-e29b-41d4-a716-446655440000",
+            "deleted": false,
+            "name": "Warm narrator",
+            "description": "A calm voice for support calls"
+          },
+          "referenceImageUri": "https://example.com/avatar.png",
+          "processedImageUri": "https://example.com/avatar-processed.png",
+          "documentIds": ["8f3b2c1e-5d4a-4c7b-9e2f-6a1b0c9d8e7f"],
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "updatedAt": "2026-12-02T14:05:00.000Z",
+          "status": "READY"
+        }
+      },
+      {
+        "status": 200,
+        "title": "Failed",
+        "body": {
+          "id": "3f1c9a52-8a3e-4c5b-9d1e-2b7a6c3e9f10",
+          "name": "Support guide",
+          "personality": "You help customers with their orders. You are calm and brief.",
+          "startScript": "Hi! How can I help with your order?",
+          "voice": {
+            "type": "custom",
+            "id": "550e8400-e29b-41d4-a716-446655440000",
+            "deleted": false,
+            "name": "Warm narrator",
+            "description": "A calm voice for support calls"
+          },
+          "referenceImageUri": "https://example.com/avatar.png",
+          "processedImageUri": null,
+          "documentIds": ["8f3b2c1e-5d4a-4c7b-9e2f-6a1b0c9d8e7f"],
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "updatedAt": "2026-12-02T14:05:00.000Z",
+          "status": "FAILED",
+          "failureReason": "No face was found in the image."
+        }
+      }
+    ],
+    "update-avatar": [
+      {
+        "status": 200,
+        "title": "Processing",
+        "body": {
+          "id": "3f1c9a52-8a3e-4c5b-9d1e-2b7a6c3e9f10",
+          "name": "Support guide",
+          "personality": "You help customers with their orders. You are calm and brief.",
+          "startScript": "Hi! How can I help with your order?",
+          "voice": {
+            "type": "custom",
+            "id": "550e8400-e29b-41d4-a716-446655440000",
+            "deleted": false,
+            "name": "Warm narrator",
+            "description": "A calm voice for support calls"
+          },
+          "referenceImageUri": "https://example.com/avatar.png",
+          "processedImageUri": null,
+          "documentIds": ["8f3b2c1e-5d4a-4c7b-9e2f-6a1b0c9d8e7f"],
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "updatedAt": "2026-12-02T14:05:00.000Z",
+          "status": "PROCESSING"
+        }
+      },
+      {
+        "status": 200,
+        "title": "Ready",
+        "body": {
+          "id": "3f1c9a52-8a3e-4c5b-9d1e-2b7a6c3e9f10",
+          "name": "Support guide",
+          "personality": "You help customers with their orders. You are calm and brief.",
+          "startScript": "Hi! How can I help with your order?",
+          "voice": {
+            "type": "custom",
+            "id": "550e8400-e29b-41d4-a716-446655440000",
+            "deleted": false,
+            "name": "Warm narrator",
+            "description": "A calm voice for support calls"
+          },
+          "referenceImageUri": "https://example.com/avatar.png",
+          "processedImageUri": "https://example.com/avatar-processed.png",
+          "documentIds": ["8f3b2c1e-5d4a-4c7b-9e2f-6a1b0c9d8e7f"],
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "updatedAt": "2026-12-02T14:05:00.000Z",
+          "status": "READY"
+        }
+      },
+      {
+        "status": 200,
+        "title": "Failed",
+        "body": {
+          "id": "3f1c9a52-8a3e-4c5b-9d1e-2b7a6c3e9f10",
+          "name": "Support guide",
+          "personality": "You help customers with their orders. You are calm and brief.",
+          "startScript": "Hi! How can I help with your order?",
+          "voice": {
+            "type": "custom",
+            "id": "550e8400-e29b-41d4-a716-446655440000",
+            "deleted": false,
+            "name": "Warm narrator",
+            "description": "A calm voice for support calls"
+          },
+          "referenceImageUri": "https://example.com/avatar.png",
+          "processedImageUri": null,
+          "documentIds": ["8f3b2c1e-5d4a-4c7b-9e2f-6a1b0c9d8e7f"],
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "updatedAt": "2026-12-02T14:05:00.000Z",
+          "status": "FAILED",
+          "failureReason": "No face was found in the image."
+        }
+      }
+    ],
+    "delete-avatar": [
+      {
+        "status": 204
+      }
+    ],
+    "avatar-video": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f"
+        }
+      }
+    ],
+    "create-realtime-session": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f"
+        }
+      }
+    ],
+    "get-realtime-session": [
+      {
+        "status": 200,
+        "title": "Not ready",
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "NOT_READY",
+          "queued": false
+        }
+      },
+      {
+        "status": 200,
+        "title": "Ready",
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "READY",
+          "expiresAt": "2026-12-01T09:35:00.000Z",
+          "sessionKey": "YOUR_SESSION_KEY"
+        }
+      },
+      {
+        "status": 200,
+        "title": "Running",
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "RUNNING"
+        }
+      },
+      {
+        "status": 200,
+        "title": "Completed",
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "COMPLETED",
+          "duration": 184
+        }
+      },
+      {
+        "status": 200,
+        "title": "Failed",
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "FAILED",
+          "failure": "The session could not start.",
+          "failureCode": "INTERNAL"
+        }
+      },
+      {
+        "status": 200,
+        "title": "Cancelled",
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "CANCELLED"
+        }
+      }
+    ],
+    "cancel-realtime-session": [
+      {
+        "status": 204
+      }
+    ],
+    "list-conversations": [
+      {
+        "status": 200,
+        "body": {
+          "data": [
+            {
+              "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+              "name": "Order question",
+              "avatar": {
+                "type": "custom",
+                "id": "3f1c9a52-8a3e-4c5b-9d1e-2b7a6c3e9f10",
+                "name": "Support guide"
+              },
+              "createdAt": "2026-12-01T09:30:00.000Z",
+              "status": "ended",
+              "duration": 184,
+              "hasTools": true
+            }
+          ],
+          "hasMore": false,
+          "nextCursor": null
+        }
+      }
+    ],
+    "get-conversation": [
+      {
+        "status": 200,
+        "body": {
+          "id": "17f20503-6c24-4c16-946b-35dbbce2af2f",
+          "name": "Order question",
+          "avatar": {
+            "type": "custom",
+            "id": "3f1c9a52-8a3e-4c5b-9d1e-2b7a6c3e9f10",
+            "name": "Support guide",
+            "imageUrl": "https://example.com/avatar-processed.png"
+          },
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "ended",
+          "maxDuration": 300,
+          "startedAt": "2026-12-01T09:30:00.000Z",
+          "endedAt": "2026-12-01T09:33:04.000Z",
+          "duration": 184,
+          "transcript": [
+            {
+              "role": "user",
+              "content": "Where is order 12345?",
+              "timestamp": "2026-12-01T09:30:00.000Z"
+            },
+            {
+              "role": "assistant",
+              "content": null,
+              "timestamp": "2026-12-01T09:30:04.000Z",
+              "toolCalls": [
+                {
+                  "id": "call_abc123",
+                  "name": "check_order_status",
+                  "arguments": {
+                    "order_id": "12345"
+                  }
+                }
+              ],
+              "toolResults": [
+                {
+                  "id": "call_abc123",
+                  "name": "check_order_status",
+                  "result": {
+                    "status": "shipped",
+                    "eta": "2026-12-04"
+                  },
+                  "error": null,
+                  "durationMs": 230
+                }
+              ]
+            },
+            {
+              "role": "assistant",
+              "content": "It shipped, and it should arrive on December 4.",
+              "timestamp": "2026-12-01T09:30:06.000Z"
+            }
+          ],
+          "recordingUrl": "https://example.com/recording.mp4",
+          "tools": [
+            {
+              "type": "backend_rpc",
+              "name": "check_order_status",
+              "description": "Look up a customer order"
+            }
+          ]
+        }
+      }
+    ],
+    "delete-conversation": [
+      {
+        "status": 204
+      }
+    ],
+    "avatar-usage": [
+      {
+        "status": 200,
+        "body": {
+          "totalSeconds": 5520,
+          "totalSessions": 30,
+          "avgDurationSeconds": 184,
+          "byDay": [
+            {
+              "date": "2026-12-01",
+              "sessions": 30,
+              "seconds": 5520
+            }
+          ]
+        }
+      }
+    ],
+    "create-document": [
+      {
+        "status": 200,
+        "body": {
+          "id": "8f3b2c1e-5d4a-4c7b-9e2f-6a1b0c9d8e7f",
+          "name": "Returns FAQ",
+          "type": "text",
+          "usedBy": [],
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "updatedAt": "2026-12-01T09:30:00.000Z",
+          "content": "You can return an item within 30 days."
+        }
+      }
+    ],
+    "list-documents": [
+      {
+        "status": 200,
+        "body": {
+          "data": [
+            {
+              "id": "8f3b2c1e-5d4a-4c7b-9e2f-6a1b0c9d8e7f",
+              "name": "Returns FAQ",
+              "type": "text",
+              "usedBy": [
+                {
+                  "id": "3f1c9a52-8a3e-4c5b-9d1e-2b7a6c3e9f10",
+                  "name": "Support guide",
+                  "imageUrl": "https://example.com/avatar-processed.png"
+                }
+              ],
+              "createdAt": "2026-12-01T09:30:00.000Z",
+              "updatedAt": "2026-12-02T14:05:00.000Z"
+            }
+          ],
+          "hasMore": false,
+          "nextCursor": null
+        }
+      }
+    ],
+    "get-document": [
+      {
+        "status": 200,
+        "body": {
+          "id": "8f3b2c1e-5d4a-4c7b-9e2f-6a1b0c9d8e7f",
+          "name": "Returns FAQ",
+          "type": "text",
+          "usedBy": [
+            {
+              "id": "3f1c9a52-8a3e-4c5b-9d1e-2b7a6c3e9f10",
+              "name": "Support guide",
+              "imageUrl": "https://example.com/avatar-processed.png"
+            }
+          ],
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "updatedAt": "2026-12-02T14:05:00.000Z",
+          "content": "You can return an item within 30 days."
+        }
+      }
+    ],
+    "update-document": [
+      {
+        "status": 204
+      }
+    ],
+    "delete-document": [
+      {
+        "status": 204
+      }
+    ],
+    "create-voice": [
+      {
+        "status": 200,
+        "body": {
+          "id": "550e8400-e29b-41d4-a716-446655440000"
+        }
+      }
+    ],
+    "preview-voice": [
+      {
+        "status": 200,
+        "body": {
+          "url": "https://example.com/voice.mp3",
+          "durationSecs": 6.2
+        }
+      }
+    ],
+    "list-voices": [
+      {
+        "status": 200,
+        "body": {
+          "data": [
+            {
+              "id": "550e8400-e29b-41d4-a716-446655440000",
+              "name": "Warm narrator",
+              "description": "A calm voice for support calls",
+              "createdAt": "2026-12-01T09:30:00.000Z",
+              "status": "READY",
+              "previewUrl": "https://example.com/voice.mp3"
+            }
+          ],
+          "hasMore": false,
+          "nextCursor": null
+        }
+      }
+    ],
+    "get-voice": [
+      {
+        "status": 200,
+        "title": "Processing",
+        "body": {
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "name": "Warm narrator",
+          "description": "A calm voice for support calls",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "PROCESSING"
+        }
+      },
+      {
+        "status": 200,
+        "title": "Ready",
+        "body": {
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "name": "Warm narrator",
+          "description": "A calm voice for support calls",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "READY",
+          "previewUrl": "https://example.com/voice.mp3"
+        }
+      },
+      {
+        "status": 200,
+        "title": "Failed",
+        "body": {
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "name": "Warm narrator",
+          "description": "A calm voice for support calls",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "FAILED",
+          "failureReason": "The recording is too short."
+        }
+      }
+    ],
+    "update-voice": [
+      {
+        "status": 200,
+        "title": "Processing",
+        "body": {
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "name": "Warm narrator",
+          "description": "A calm voice for support calls",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "PROCESSING"
+        }
+      },
+      {
+        "status": 200,
+        "title": "Ready",
+        "body": {
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "name": "Warm narrator",
+          "description": "A calm voice for support calls",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "READY",
+          "previewUrl": "https://example.com/voice.mp3"
+        }
+      },
+      {
+        "status": 200,
+        "title": "Failed",
+        "body": {
+          "id": "550e8400-e29b-41d4-a716-446655440000",
+          "name": "Warm narrator",
+          "description": "A calm voice for support calls",
+          "createdAt": "2026-12-01T09:30:00.000Z",
+          "status": "FAILED",
+          "failureReason": "The recording is too short."
+        }
+      }
+    ],
+    "delete-voice": [
+      {
+        "status": 204
+      }
+    ],
+    "get-organization": [
+      {
+        "status": 200,
+        "body": {
+          "tier": {
+            "maxMonthlyCreditSpend": 50000,
+            "models": {
+              "gen4.5": {
+                "maxConcurrentGenerations": 3,
+                "maxDailyGenerations": 200
+              }
+            }
+          },
+          "creditBalance": 1240,
+          "usage": {
+            "models": {
+              "gen4.5": {
+                "dailyGenerations": 12
+              }
+            }
+          }
+        }
+      }
+    ],
+    "query-usage": [
+      {
+        "status": 200,
+        "body": {
+          "results": [
+            {
+              "date": "2026-12-01",
+              "usedCredits": [
+                {
+                  "model": "gen4.5",
+                  "amount": 125
+                }
+              ]
+            }
+          ],
+          "models": ["gen4.5"],
+          "apiKeys": ["0b5e7c1a-94d2-4f3b-8a6e-3d2c1b0a9f8e"],
+          "resultsByApiKey": [
+            {
+              "date": "2026-12-01",
+              "usedCredits": [
+                {
+                  "apiKeyId": "0b5e7c1a-94d2-4f3b-8a6e-3d2c1b0a9f8e",
+                  "amount": 125
+                }
+              ]
+            }
+          ],
+          "resultsByTag": [
+            {
+              "date": "2026-12-01",
+              "usedCredits": [
+                {
+                  "tag": "team:growth",
+                  "amount": 100
+                },
+                {
+                  "tag": null,
+                  "amount": 25
+                }
+              ]
+            }
+          ],
+          "tags": ["env:prod", "team:growth"]
+        }
+      }
+    ],
+    "list-workspace-members": [
+      {
+        "status": 200,
+        "body": {
+          "data": [
+            {
+              "membershipId": 4821,
+              "userId": 12345,
+              "email": "member@example.com",
+              "role": "editor",
+              "status": "active",
+              "deactivationReason": null,
+              "provisionedAt": "2026-12-01T09:30:00.000Z",
+              "deprovisionedAt": null,
+              "lastActiveDate": "2026-12-18",
+              "workspaceId": 6789,
+              "workspaceName": "Example Video Team"
+            }
+          ],
+          "hasMore": true,
+          "nextCursor": "4821"
+        }
+      }
+    ],
+    "list-workspace-usage": [
+      {
+        "status": 200,
+        "body": {
+          "data": [
+            {
+              "transactionId": "48213377",
+              "taskId": "5b0c1a52-7d3e-4f6a-8c21-9e4d7a6b3f10",
+              "status": "SUCCEEDED",
+              "outputType": "video",
+              "outputCount": 1,
+              "timestamp": "2026-12-01T09:30:00.000Z",
+              "userId": 12345,
+              "email": "member@example.com",
+              "workspaceId": 6789,
+              "workspaceName": "Example Video Team",
+              "projectId": "8f3b2c1e-5d4a-4c7b-9e2f-6a1b0c9d8e7f",
+              "projectName": "Spring campaign",
+              "tool": "Gen-4 Video",
+              "credits": 50,
+              "unit": "credits",
+              "type": "charge"
+            }
+          ],
+          "hasMore": true,
+          "nextCursor": "MjAyNi0xMi0wMVQwOTozMDowMC4wMDBa"
+        }
+      }
+    ],
+    "list-audit-logs": [
+      {
+        "status": 200,
+        "body": {
+          "data": [
+            {
+              "eventId": "0195a3f2-1e5f-7abc-8def-0123456789ab",
+              "timestamp": "2026-12-01T09:30:00.000Z",
+              "action": "MemberInvited",
+              "actorUsername": "jane",
+              "actorEmail": "jane@example.com",
+              "actorDeleted": false,
+              "workspaceId": 6789,
+              "workspaceName": "Example Video Team",
+              "metadata": {
+                "Invited member": "new.member@example.com",
+                "Role": "member"
+              }
+            }
+          ],
+          "hasMore": false,
+          "nextCursor": null
+        }
+      }
+    ],
+    "get-audit-log": [
+      {
+        "status": 200,
+        "body": {
+          "eventId": "0195a3f2-1e5f-7abc-8def-0123456789ab",
+          "timestamp": "2026-12-01T09:30:00.000Z",
+          "action": "MemberInvited",
+          "actorUsername": "jane",
+          "actorEmail": "jane@example.com",
+          "actorDeleted": false,
+          "workspaceId": 6789,
+          "workspaceName": "Example Video Team",
+          "metadata": {
+            "Invited member": "new.member@example.com",
+            "Role": "member"
+          },
+          "resourceType": "membership",
+          "resourceId": "123",
+          "clientIpAddress": "203.0.113.10",
+          "userAgent": "Mozilla/5.0",
+          "requestId": "req-abc"
+        }
+      }
+    ]
+  },
+  "errors": {
+    "400": {
+      "error": "Validation of body failed",
+      "issues": [
+        {
+          "code": "custom",
+          "path": ["promptImage"],
+          "message": "Assets must use an approved Content-Type response header. We received \"application/octet-stream\", which is not allowed."
+        }
+      ],
+      "docUrl": "https://docs.dev.runwayml.com/api"
+    },
+    "404": {
+      "error": "Not found"
+    },
+    "429": {
+      "error": "Too many requests"
+    }
+  },
+  "routerErrors": {
+    "400": {
+      "error": "No eligible model for this request",
+      "code": "no_eligible_model",
+      "pipeline": [
+        {
+          "type": "filter",
+          "filter": "capability",
+          "models": []
+        }
+      ],
+      "emptiedBy": ["capability"]
+    },
+    "404": {
+      "error": "Router not found",
+      "code": "router_config_not_found"
+    }
+  }
+}

@@ -1,5 +1,5 @@
 ---
-title: How a task runs
+title: Task lifecycle
 summary: A task is one generation. You start it, wait while it runs and collect the result when it finishes.
 type: concept
 updated: 2026-12-30

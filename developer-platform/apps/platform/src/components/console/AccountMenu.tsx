@@ -100,7 +100,7 @@ export const AccountMenu = localized(function AccountMenu({ phone }: Props) {
             {t("Show sample activity")}
           </DropdownMenuItem>
         )}
-        <DropdownMenuItem onClick={() => startOver(to(ROUTES.quickstart))}>
+        <DropdownMenuItem onClick={() => startOver(ROUTES.home)}>
           <RotateCcw aria-hidden size={16} strokeWidth={1.5} />
           {t("Start the demo over")}
         </DropdownMenuItem>
