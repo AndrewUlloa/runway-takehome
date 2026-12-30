@@ -241,14 +241,15 @@
   text-wrap: balance;
 }
 
-.card :is(h3, p) {
+.card :is(h2, h3, p) {
   text-wrap: inherit;
 }
 
-.card h3 {
+.card :is(h2, h3) {
   margin: 0 0 var(--space-4);
   font-size: var(--text-title);
   line-height: var(--text-title--line-height);
+  letter-spacing: normal;
 }
 
 .related h2 {
@@ -516,5 +517,18 @@
 
   .card:not(:has(img)) {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A related page opens from anywhere in its row, so that it's easy to touch. */
+@media (width < 1024px), (pointer: coarse) {
+  .related .rows > div {
+    position: relative;
+  }
+
+  .related dt a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
   }
 }

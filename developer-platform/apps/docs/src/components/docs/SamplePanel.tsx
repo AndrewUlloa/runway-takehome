@@ -27,9 +27,12 @@ const isMore = (id: SampleLanguage) =>
  * and assistants can read the hidden ones. */
 export function SamplePanel({
   code,
+  name,
   words,
 }: {
   code: SampleCode;
+  /** What the sample is for, to tell its languages from another sample's. */
+  name?: string;
   words?: Words;
 }) {
   const { t } = useText(words);
@@ -40,10 +43,12 @@ export function SamplePanel({
   const tabs = languages.filter(({ id }) => !isMore(id) || id === language);
   const label = languages.find(({ id }) => id === language)?.label ?? "";
 
+  const choice = [name, t("Code language")].filter(Boolean).join(", ");
+
   return (
     <Tabs.Root className="code" onValueChange={choose} value={language}>
       <div className="code-bar">
-        <Tabs.List aria-label={t("Code language")} className="code-tabs">
+        <Tabs.List aria-label={choice} className="code-tabs">
           {tabs.map(({ id, label }) => (
             <Tabs.Tab className="tab" key={id} value={id}>
               {label}
@@ -75,7 +80,7 @@ export function SamplePanel({
         )}
         <div className="code-select">
           <OptionSelect
-            aria-label={t("Code language")}
+            aria-label={choice}
             onChange={choose}
             options={languages.map(({ id, label }) => ({ value: id, label }))}
             value={language}
