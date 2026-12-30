@@ -1,7 +1,7 @@
 // What a key's own page shows about its requests, and the examples of the days
 // when a key needs attention.
 
-import { lastUpdate, requestsOf } from "./console/ledger";
+import { isOpen, lastUpdate, requestsOf } from "./console/ledger";
 import { loadSample } from "./console/load-sample";
 import { type ApiKey, DAY_MS } from "./keys";
 import { changeOrganization } from "./organization";
@@ -26,6 +26,8 @@ export interface KeyActivity {
   day: number;
   /** Credits in the last 24 hours. */
   spent: number;
+  /** Tasks that haven't finished. */
+  running: number;
   /** The old key's own requests, and the new key's, after a rotation. */
   old: Used;
   fresh: Used;
@@ -66,6 +68,7 @@ export function activityOf(
     spent: today
       .filter(({ trial }) => !trial)
       .reduce((sum, { charged }) => sum + charged, 0),
+    running: requests.filter(isOpen).length,
     old: used(requests.filter((one) => usedOldKey(key, one))),
     fresh: used(requests.filter((one) => !usedOldKey(key, one))),
   };
@@ -127,6 +130,7 @@ export function keyExample(
         lastUsedAt: now,
         day: 0,
         spent: 0,
+        running: 0,
         old: none,
         fresh: none,
         ...activity,
@@ -145,7 +149,7 @@ export function keyExample(
       worker,
       steady,
       { expiresAt: endOfDay(now + DAY_MS) },
-      { day: 612, spent: 642 },
+      { day: 612, spent: 642, running: 2 },
     );
   if (id === "failing")
     return from(
@@ -186,6 +190,7 @@ export function keyExample(
         {
           day: 1210,
           spent: 1210,
+          running: 3,
           old: {
             lastUsedAt: minutes(quiet ? 6 * 60 : 1),
             hour: quiet ? 0 : 46,
@@ -217,7 +222,12 @@ export function keyExample(
     };
   }
   if (id === "rule") {
-    const example = from(worker, steady, {}, { day: 612, spent: 642 });
+    const example = from(
+      worker,
+      steady,
+      {},
+      { day: 612, spent: 642, running: 2 },
+    );
     return {
       ...example,
       state: changeOrganization(example.state, {
@@ -234,6 +244,7 @@ export function keyExample(
         lastUsedAt: minutes(2),
         day: 1210,
         spent: 1210,
+        running: 3,
         old: { lastUsedAt: minutes(2), hour: 51 },
       },
     ),
