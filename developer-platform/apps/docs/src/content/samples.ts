@@ -75,7 +75,8 @@ export interface Sample {
   code: SampleCode & Partial<Record<CodeLanguage, string>>;
 }
 
-const SAMPLES: Record<string, Sample | undefined> = samples;
+/** The export also has fragments in forms the site never shows as a sample. */
+const SAMPLES = samples as unknown as Record<string, Sample | undefined>;
 
 export function getSample(id: string) {
   const sample = SAMPLES[id];
