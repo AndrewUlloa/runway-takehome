@@ -36,7 +36,7 @@ On December 30, 2026 Andrew asked for every page to go up and for all the work t
 | Every page matches Paper and passes the visual, flow and accessibility reviews | Of 22 first release flows, the 11 console flows pass all three in design. The playground and docs flows are still open. Later console and Enterprise pages are mostly not drawn |
 | Every Runway snippet is correct in every language tab | 590 samples pass against a stand-in. The live Quickstart shows 6 of the 9 tabs |
 | All five languages work on phone, tablet and desktop | Built for every live page except the component reference. Other pages are not translated |
-| The live site itself has been tested, not only local copies | The first pass is done on `a336212`, and six small problems are with their threads. Safari, iPhone, Android, screen readers and the other languages' forms aren't tested |
+| The live site itself has been tested, not only local copies | The first pass is done on `a336212`, and six small problems are with their threads. The first accessibility check of the built pages found two blocking problems, now with their threads. Safari, iPhone, Android, screen readers and the other languages' forms aren't tested |
 | Paper and the blog post match what shipped | The blog post stays a living draft until the end. The docs file in Paper isn't responding |
 | Every request in the checklist is checked off | See the counts at the top of the checklist |
 

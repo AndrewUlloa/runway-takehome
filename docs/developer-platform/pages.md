@@ -30,14 +30,16 @@ Rules for going live:
 
 ## Live now
 
-| Page | Address | Flow | Visual | Flow review | Access. |
-| --- | --- | --- | --- | --- | --- |
-| Quickstart | `/guides/quickstart` | DOC-1 | Open | Fail | Open |
-| Sign up | `/sign-up` | ACC-1 | Pass | Pass | Pass |
-| API keys | `/console/keys` | KEY-1, KEY-4 | Pass | Pass | Pass |
-| Add credits | `/console/billing` | BIL-1 | Pass | Pass | Pass |
-| Playground | `/playground` | PLY-1 to PLY-5 | Fail | Fail (PLY-1, PLY-5) | Open, PLY-4 fails |
-| Component reference | `/components` | None | Not applicable | Not applicable | Not applicable |
+| Page | Address | Flow | Visual | Flow review | Access. | Access. on the built page |
+| --- | --- | --- | --- | --- | --- | --- |
+| Quickstart | `/guides/quickstart` | DOC-1 | Open | Fail | Open | Fails at all sizes |
+| Sign up | `/sign-up` | ACC-1 | Pass | Pass | Pass | Passes on phone and desktop, fails on tablet |
+| API keys | `/console/keys` | KEY-1, KEY-4 | Pass | Pass | Pass | Fails at all sizes |
+| Add credits | `/console/billing` | BIL-1 | Pass | Pass | Pass | Passes |
+| Playground | `/playground` | PLY-1 to PLY-5 | Fail | Fail (PLY-1, PLY-5) | Open, PLY-4 fails | Passes on desktop, fails on phone and tablet |
+| Component reference | `/components` | None | Not applicable | Not applicable | Not applicable | Not reviewed |
+
+The built pages were checked in a local build at `5b1e388`. Two findings block them: moving back with Shift+Tab hides the focused control behind a fixed bar (BLD-A), and a screen reader likely doesn't read the "Copy your key now" step (BLD-B). The Next.js and demo threads have both, with fixes. No real screen reader, Safari, Firefox or phone has been used yet.
 
 All but the component reference also exist in Japanese, Korean, French and Brazilian Portuguese. `llms.txt`, `llms-full.txt`, `openapi.json`, the Markdown versions and the agent skill are live too.
 
