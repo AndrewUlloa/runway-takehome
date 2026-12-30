@@ -4058,7 +4058,16 @@
       "pt-br": "{model}: {text}"
     },
     "Waiting": {},
-    "Ended": {}
+    "Ended": {},
+    "We couldn't copy the link. Select it above and copy it yourself.": {},
+    "Turn on autobilling": {},
+    "Link": {
+      "ja": "リンク",
+      "ko": "링크",
+      "fr": "Lien",
+      "pt-br": "Link"
+    },
+    "See usage and requests": {}
   },
   "nav": {
     "Animate a still": {
@@ -4528,7 +4537,6 @@
     "Turn off autobilling?": {},
     "Turn on again": {},
     "Turn on and pay {total}": {},
-    "Turn on autobilling": {},
     "United States": {},
     "Update": {},
     "Update card": {},
@@ -9415,23 +9423,11 @@
       "fr": "Titre",
       "pt-br": "Título"
     },
-    "Description for screen readers": {
-      "ja": "スクリーンリーダー用の説明",
-      "ko": "화면 낭독기용 설명",
-      "fr": "Description pour les lecteurs d’écran",
-      "pt-br": "Descrição para leitores de tela"
-    },
     "Show my prompt": {
       "ja": "プロンプトを表示する",
       "ko": "내 프롬프트 표시",
       "fr": "Afficher mon prompt",
       "pt-br": "Mostrar meu prompt"
-    },
-    "Confirm your rights to create the link.": {
-      "ja": "リンクを作成するには、権利があることを確認してください。",
-      "ko": "링크를 만들려면 권리가 있음을 확인하세요.",
-      "fr": "Confirmez vos droits pour créer le lien.",
-      "pt-br": "Confirme seus direitos para criar o link."
     },
     "Your link is ready": {
       "ja": "リンクができました",
@@ -9444,12 +9440,6 @@
       "ko": "페이지 열기",
       "fr": "Ouvrir la page",
       "pt-br": "Abrir página"
-    },
-    "Link": {
-      "ja": "リンク",
-      "ko": "링크",
-      "fr": "Lien",
-      "pt-br": "Link"
     },
     "In this demo, the page opens only in this browser.": {
       "ja": "このデモでは、ページはこのブラウザでのみ開きます。",
@@ -9823,12 +9813,6 @@
       "fr": "modèle",
       "pt-br": "modelo"
     },
-    "Anyone with the link can see it, and that {name} shared it. Search engines won't list it. Confirm your rights below to create the link.": {
-      "ja": "リンクを知っている人は誰でも、内容と{name}さんが共有したことを確認できます。検索エンジンには表示されません。リンクを作成するには、下で権利を確認してください。",
-      "ko": "링크가 있는 사람은 누구나 내용과 {name} 님이 공유했다는 사실을 볼 수 있습니다. 검색 엔진에는 표시되지 않습니다. 링크를 만들려면 아래에서 권리를 확인하세요.",
-      "fr": "Toute personne disposant du lien peut voir la page et savoir que {name} l’a partagée. Les moteurs de recherche ne la référenceront pas. Confirmez vos droits ci-dessous pour créer le lien.",
-      "pt-br": "Qualquer pessoa com o link pode ver a página e que {name} a compartilhou. Os buscadores não vão listá-la. Confirme seus direitos abaixo para criar o link."
-    },
     "I have the rights to share this, and permission from everyone shown or heard.": {
       "ja": "共有する権利があり、映っている人や声が入っている人全員の許可を得ています。",
       "ko": "공유할 권리가 있으며, 나오거나 들리는 모든 사람의 허락을 받았습니다.",
@@ -9961,9 +9945,7 @@
     "Anyone with the link can see it, and that {name} shared it. Search engines won't list it.": {},
     "{model} isn't included because it didn't finish.": {},
     "{models} aren't included because they didn't finish.": {},
-    "A comparison needs two or more results. Choose another, or share {model} by itself.": {},
     "A comparison needs two or more results.": {},
-    "Share only {model}": {},
     "{models}, didn't finish": {},
     "Not included": {},
     "Some of this wasn't on this page before. Confirm your rights to save.": {},
@@ -9997,7 +9979,17 @@
     "{name}'s pick": {},
     "Rainy truck, two models": {},
     "The same white truck in the rain, twice. One carries hay bales, and one carries a lit aquarium.": {},
-    "prices and run times": {}
+    "prices and run times": {},
+    "Description for screen readers (optional)": {},
+    "Check the rights box to create the link.": {},
+    "Creating link": {},
+    "If you cancel now, we don't make the page public.": {},
+    "We couldn't create the link. Nothing is public.": {},
+    "A comparison needs two or more results. Choose another, or [share {model} by itself].": {},
+    "AI-generated videos": {},
+    "AI-generated video": {},
+    "AI-generated image": {},
+    "Video {number} of {total}, {model}": {}
   },
   "import": {
     "Connect your Runway app account": {
@@ -14529,7 +14521,6 @@
     "Restricted": {},
     "We suspended {organization} on {date} for breaking the Usage Policy on content that may violate the rights of others.": {},
     "API requests and the playground are off until further notice.": {},
-    "See usage and requests": {},
     "All projects, keys and the playground": {},
     "Found by": {},
     "Automated checks": {},
@@ -14555,7 +14546,6 @@
     "{organization} is restored": {},
     "We reviewed your appeal and lifted the suspension from {date}.": {},
     "API requests and the playground are back on.": {},
-    "Turn on autobilling": {},
     "Review API keys": {},
     "Check these": {},
     "Autobilling is still off": {},
@@ -14697,7 +14687,6 @@
       "pt-br": "Criar chaves, ver o uso e as requisições"
     },
     "Buy credits or invite people": {},
-    "See usage and requests": {},
     "Change anything": {},
     "Your role": {
       "ja": "あなたの役割",

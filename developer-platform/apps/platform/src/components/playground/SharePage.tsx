@@ -180,20 +180,33 @@ function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
       >
         {results ? (
           <>
-            {alt && <p className="visually-hidden">{own(alt)}</p>}
-            <ul className="grid gap-4 md:grid-cols-2">
-              {results.map((result) => (
+            {/* One description covers them all, and each has its own name. */}
+            <fieldset
+              aria-label={own(alt) || t("AI-generated videos")}
+              className="grid min-w-0 gap-4 md:grid-cols-2"
+            >
+              {results.map((result, index) => (
                 <Result
                   key={result.request.model}
+                  name={t("Video {number} of {total}, {model}", {
+                    number: String(index + 1),
+                    total: String(results.length),
+                    model: MODELS[result.request.model].name,
+                  })}
                   picked={showPick === true && pick === result.request.model}
                   result={result}
                 />
               ))}
-            </ul>
+            </fieldset>
           </>
         ) : (
           <img
-            alt={own(alt)}
+            alt={
+              own(alt) ||
+              (request.model === "gen4_image"
+                ? t("AI-generated image")
+                : t("AI-generated video"))
+            }
             className={cn(
               "rounded-xl object-cover object-[62%_50%]",
               portrait
@@ -315,19 +328,18 @@ function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
 function Result({
   result: { request, clipSeconds, elapsedMs },
   picked,
+  name,
 }: {
   result: SharedResult;
   picked: boolean;
+  name: string;
 }) {
   const { t, credits, duration } = useText();
-  const { src, alt, width, height } = sampleFor(request);
+  const { src, width, height } = sampleFor(request);
   return (
-    <li className="grid content-start gap-3">
+    <div className="grid content-start gap-3">
       <img
-        alt={t("{model}: {text}", {
-          model: MODELS[request.model].name,
-          text: t(alt),
-        })}
+        alt={name}
         className="aspect-video w-full rounded-xl object-cover object-[62%_50%]"
         height={height}
         src={src}
@@ -349,6 +361,6 @@ function Result({
           </p>
         )}
       </div>
-    </li>
+    </div>
   );
 }
