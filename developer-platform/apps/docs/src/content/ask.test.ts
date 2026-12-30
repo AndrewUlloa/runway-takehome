@@ -2,7 +2,14 @@ import { TRANSLATED } from "@repo/shared/content/locales";
 import { describe, expect, it } from "vitest";
 import { answers, suggestions } from "./ask";
 import { findAnswer } from "./ask-match";
+import { findContent } from "./content";
 import { quickstart } from "./quickstart";
+
+const guides = import.meta.glob<string>("../articles/**/*.md", {
+  query: "?raw",
+  import: "default",
+  eager: true,
+});
 
 const ANSWERS = answers("en");
 const SUGGESTIONS = suggestions("en");
@@ -29,6 +36,10 @@ describe("Ask AI", () => {
     ["can I make vertical clips", "length"],
     ["when do links expire", "download"],
     ["which python version do i need", "runtime"],
+    ["what does 429 mean", "too-many"],
+    ["what does error code 429 mean", "too-many"],
+    ["what does error code 401 mean", "unauthorized"],
+    ["am I at my limit", "throttled"],
     ["does it work with node 18", "runtime"],
     ["what version of the API do I use", "version"],
     ["install the python sdk", "install"],
@@ -41,13 +52,14 @@ describe("Ask AI", () => {
     "Can I get a refund?",
     "Do you support webhooks?",
     "What is the weather like?",
+    "what does error code 503 mean",
     "hello",
     "???",
   ])("says it has no answer for %j", (question) => {
     expect(find(question)).toBeNull();
   });
 
-  it("links only to sections the Quickstart has", () => {
+  it("links only to sections that exist", () => {
     const ids = [
       ...quickstart("en").headings.map(({ id }) => id as string),
       "error-401",
@@ -57,14 +69,20 @@ describe("Ask AI", () => {
     ];
     for (const { sources } of ANSWERS) {
       expect(sources.length).toBeGreaterThan(0);
-      for (const { href } of sources) expect(ids).toContain(href.split("#")[1]);
+      for (const { href } of sources) {
+        const [path, id] = href.split("#");
+        expect(findContent(path)?.anchors ?? ids).toContain(id);
+      }
     }
   });
 
-  it("uses only words that the Quickstart has", () => {
-    const { markdown } = quickstart("en");
+  it("uses only words that the pages it links to have", () => {
     const plain = (text: string) => text.replace(/[`[\]]|\([^)]*\)/g, "");
-    for (const { blocks } of ANSWERS) {
+    for (const { blocks, sources } of ANSWERS) {
+      const pages = sources.map(
+        ({ href }) => guides[`../articles${href.split("#")[0]}.md`],
+      );
+      const markdown = [quickstart("en").markdown, ...pages].join("\n");
       for (const block of blocks) {
         if (block.kind === "code" || typeof block.text !== "string") continue;
         const text = plain(block.text)
@@ -84,7 +102,12 @@ describe("Ask AI", () => {
       for (const block of blocks)
         if (block.kind === "text" && block.href)
           expect(block.href).toMatch(new RegExp(`^/${lang}/`));
-      for (const { href } of sources) expect(href).toMatch(`/${lang}/`);
+      // A guide that isn't translated yet opens in English.
+      for (const { href } of sources) {
+        const [path] = href.split("#");
+        const inEnglish = findContent(path) && !findContent(path, lang);
+        if (!inEnglish) expect(href).toMatch(`/${lang}/`);
+      }
     }
     expect(all.map(({ id }) => id)).toEqual(ANSWERS.map(({ id }) => id));
   });
@@ -101,6 +124,9 @@ describe("Ask AI", () => {
     ["ja", "無料で試せますか", "try"],
     ["ja", "Pythonのバージョンは？", "runtime"],
     ["ja", "APIのバージョンは？", "version"],
+    ["ja", "429とは何ですか", "too-many"],
+    ["ja", "タスクがTHROTTLEDです", "throttled"],
+    ["ja", "エラーコード503", null],
     ["ja", "画像の料金はいくら", null],
     ["ko", "5초 영상은 얼마예요", "price"],
     ["ko", "키를 어디에 저장하나요", "save-key"],
@@ -111,6 +137,7 @@ describe("Ask AI", () => {
     ["ko", "무료로 사용해 볼 수 있나요", "try"],
     ["ko", "세로 영상을 만들 수 있나요", "length"],
     ["ko", "파이썬 버전은 뭐가 필요해요", "runtime"],
+    ["ko", "429는 무슨 뜻이에요", "too-many"],
     ["ko", "이미지 비용은 얼마인가요", null],
     ["fr", "quel est le prix d’une vidéo de 5 secondes", "price"],
     ["fr", "où enregistrer ma clé ?", "save-key"],
@@ -122,6 +149,7 @@ describe("Ask AI", () => {
     ["fr", "est-ce que je peux essayer gratuitement", "try"],
     ["fr", "créer une vidéo verticale", "length"],
     ["fr", "quelle version de Python faut-il", "runtime"],
+    ["fr", "que veut dire le code erreur 429", "too-many"],
     ["fr", "combien coûte une image", null],
     ["pt-br", "qual é o preço de um vídeo", "price"],
     ["pt-br", "onde salvo minha chave?", "save-key"],
@@ -133,6 +161,7 @@ describe("Ask AI", () => {
     ["pt-br", "é grátis?", "try"],
     ["pt-br", "como criar um vídeo vertical", "length"],
     ["pt-br", "qual versão do node preciso", "runtime"],
+    ["pt-br", "o que é o código de erro 429", "too-many"],
     ["pt-br", "quanto custa uma imagem", null],
   ] as const)("understands %s %j", (lang, question, id) => {
     expect(findAnswer(answers(lang), question, lang)?.id ?? null).toBe(id);

@@ -34,7 +34,7 @@ export const inLanguage = (text: ByLanguageText, language: Language) =>
 /** Subjects that the Quickstart doesn't cover. Without this list, "How much
  * does an image cost?" would get the price of a video. */
 const NOT_COVERED: Record<Lang, RegExp> = {
-  en: /\b(3d|act.?two|aleph|audio|avatar|cancel|character|commercial|copyright|delete|enterprise|image|invoice|lip.?sync|mcp|music|photo|plugin|recipe|refund|router|sound|speech|style|team|upscal|voice|webhook|workflow)/,
+  en: /\b(40[045]\b|50[0234]\b|3d|act.?two|aleph|audio|avatar|cancel|character|commercial|copyright|delete|enterprise|image|invoice|lip.?sync|mcp|music|photo|plugin|recipe|refund|router|sound|speech|style|team|upscal|voice|webhook|workflow)/,
   ja: /画像|音声|音楽|声|写真|返金|請求書|領収書|キャンセル|削除|商用|著作権|チーム|企業|エンタープライズ|キャラクター|アバター|アップスケール|レシピ|ワークフロー|プラグイン|ルーター|スタイル/,
   ko: /이미지|오디오|음성|음악|목소리|사진|환불|청구서|영수증|취소|삭제|상업|저작권|팀|기업|엔터프라이즈|캐릭터|아바타|업스케일|레시피|워크플로|플러그인|라우터|스타일/,
   fr: /\b(annul|commercia|droits? d auteur|entreprise|equipe|facture|musique|personnage|recette|rembours|routeur|son\b|supprim|voix)/,
