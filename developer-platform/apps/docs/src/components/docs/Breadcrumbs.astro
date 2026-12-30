@@ -2,11 +2,12 @@
 import type { Lang } from "@repo/shared/content/locales";
 import { translator } from "@repo/shared/content/translate";
 import { ChevronRight } from "lucide-react";
+import type { Crumb } from "../../content/crumbs";
 
 interface Props {
   lang: Lang;
-  /** From the widest group to this page. Only a page has an address. */
-  items: readonly { label: string; href?: string }[];
+  /** From the widest group to this page. */
+  items: readonly Crumb[];
 }
 
 const { lang, items } = Astro.props;

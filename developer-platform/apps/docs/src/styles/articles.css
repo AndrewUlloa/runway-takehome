@@ -311,6 +311,10 @@
   text-decoration: none;
 }
 
+.article .breadcrumbs a:active {
+  text-decoration: underline;
+}
+
 @media (hover: hover) {
   .article :is(.pager, .breadcrumbs, .card) a:hover {
     text-decoration: underline;

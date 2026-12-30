@@ -167,9 +167,9 @@ function sampleOf(id: string) {
         case "browse":
           return (
             <div class="browse">
-              {sections(lang).map(({ title, pages }) => (
+              {sections(lang).map(({ id, title, pages }) => (
                 <div>
-                  <h3>{title}</h3>
+                  <h3 id={id}>{title}</h3>
                   <ul>{pages.map(({ label, href }) => <li>{href ? <a href={href}>{label}</a> : label}</li>)}</ul>
                 </div>
               ))}
@@ -188,7 +188,7 @@ function sampleOf(id: string) {
             <ModelList
               client:load
               label={t("Models")}
-              kinds={Object.values(MAKES).map((name) => t(name))}
+              kinds={Object.entries(MAKES).map(([id, name]) => ({ id, label: t(name) }))}
               rows={models(lang).map(({ path, makes, ...model }) => ({ ...model, makes: t(MAKES[makes]), href: resolve(path, lang) ?? path }))}
               words={wordsFor(lang, "shared", "models")}
             />

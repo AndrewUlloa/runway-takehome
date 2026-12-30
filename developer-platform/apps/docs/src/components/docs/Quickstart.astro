@@ -19,6 +19,7 @@ import { ArrowUpRight, Info } from "lucide-react";
 import models from "../../assets/art/choose-a-model.png";
 import live from "../../assets/art/go-live.png";
 import still from "../../assets/art/start-from-an-image.png";
+import { crumbsTo } from "../../content/crumbs";
 import { resolve } from "../../content/pages";
 import { ADD_CREDITS, quickstart, THROTTLED } from "../../content/quickstart";
 import Docs from "../../layouts/Docs.astro";
@@ -91,7 +92,7 @@ const NEXT = [
 <Docs lang={lang}>
   <div class="page">
     <article class="article">
-      <Breadcrumbs lang={lang} items={["Docs", "Get started", "Quickstart"].map((label) => ({ label: t(label) }))} />
+      <Breadcrumbs lang={lang} items={crumbsTo(ROUTES.quickstart, lang, t("Quickstart"))} />
       <h1>{text.title}</h1>
       <p class="summary">{keepHyphens(text.summary)}</p>
       <PageTools place="actions" {...tools} />

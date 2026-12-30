@@ -1,7 +1,7 @@
 import { useText, type Words } from "@repo/shared/content/text";
 import { Button } from "@repo/shared/ui/button";
 import { Check, Search, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 export interface ModelRow {
   id: string;
@@ -16,8 +16,9 @@ export interface ModelRow {
 
 interface Props {
   rows: readonly ModelRow[];
-  /** What the models make, in the order of the buttons. */
-  kinds: readonly string[];
+  /** What the models make, in the order of the buttons. The ID is in the
+   * address, as in "?type=video". */
+  kinds: readonly { id: string; label: string }[];
   /** What the table is called. */
   label: string;
   words?: Words;
@@ -25,6 +26,8 @@ interface Props {
 
 /** How many models show before "Show more models". */
 const FIRST = 13;
+
+const TYPE = "type";
 
 const plain = (text: string) =>
   text.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "");
@@ -59,6 +62,21 @@ export function ModelList({ rows, kinds, label, words }: Props) {
   const input = useRef<HTMLInputElement>(null);
   const table = useRef<HTMLTableSectionElement>(null);
 
+  // The page is built without its query, so the address is read afterwards.
+  useEffect(() => {
+    const asked = new URLSearchParams(location.search).get(TYPE);
+    setKind(kinds.find(({ id }) => id === asked)?.label);
+  }, [kinds]);
+
+  const choose = (next?: string) => {
+    setKind(next);
+    const url = new URL(location.href);
+    const id = kinds.find(({ label }) => label === next)?.id;
+    if (id) url.searchParams.set(TYPE, id);
+    else url.searchParams.delete(TYPE);
+    history.replaceState(history.state, "", url);
+  };
+
   const terms = query.split(/\s+/).map(plain).filter(Boolean);
   const narrowed = terms.length > 0 || kind !== undefined;
   const matches = rows.filter((row) => {
@@ -80,7 +98,7 @@ export function ModelList({ rows, kinds, label, words }: Props) {
 
   const clear = () => {
     setQuery("");
-    setKind(undefined);
+    choose();
     input.current?.focus();
   };
   const showAll = () => {
@@ -121,12 +139,12 @@ export function ModelList({ rows, kinds, label, words }: Props) {
       </div>
       <fieldset className="filters">
         <legend className="visually-hidden">{t("What it makes")}</legend>
-        {[undefined, ...kinds].map((option) => (
+        {[undefined, ...kinds.map(({ label }) => label)].map((option) => (
           <button
             aria-pressed={kind === option}
             className="filter"
             key={option ?? "all"}
-            onClick={() => setKind(option)}
+            onClick={() => choose(option)}
             type="button"
           >
             <Check aria-hidden size={16} strokeWidth={1.5} />

@@ -4,6 +4,7 @@ import { groupsIn } from "../../api/operations";
 import { overviewIn } from "../../api/overview";
 import { HOME, pathOf, referenceIn } from "../../api/reference";
 import { textIn, wordsWith } from "../../api/text";
+import { anchorOf } from "../../content/anchors";
 import { resolve } from "../../content/pages";
 import PageFoot from "../docs/PageFoot.astro";
 import Rich from "../docs/Rich.astro";
@@ -28,13 +29,11 @@ const {
   title,
   summary,
 } = overviewIn(lang);
-/** The same address in every language, from the English title. */
-const anchor = (title: string) => title.toLowerCase().replaceAll(" ", "-");
 const headings = [
   { id: "headers", label: t("Headers") },
   { id: "basics", label: t("Basics") },
   { id: "errors", label: t("Errors") },
-  ...groups.map(({ id, title }) => ({ id: anchor(id), label: title })),
+  ...groups.map(({ id, title }) => ({ id: anchorOf(id), label: title })),
 ];
 const [first] = referenceIn(lang);
 ---
@@ -76,7 +75,7 @@ const [first] = referenceIn(lang);
 
   {groups.map(({ id, title, text, operations }) => (
     <section>
-      <h2 id={anchor(id)}>{title}</h2>
+      <h2 id={anchorOf(id)}>{title}</h2>
       <p>{text}</p>
       <dl class="rows operations">
         {operations.map(({ id, at, title }) => (

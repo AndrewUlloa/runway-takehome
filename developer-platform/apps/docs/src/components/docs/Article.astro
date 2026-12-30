@@ -3,10 +3,11 @@ import { keepHyphens } from "@repo/shared/content/format";
 // One Markdown page in the docs frame.
 import { flatNav, ROUTES } from "@repo/shared/content/links";
 import { localPath } from "@repo/shared/content/locales";
-import { navLabel, translator } from "@repo/shared/content/translate";
+import { navLabel } from "@repo/shared/content/translate";
 import { blocksOf } from "../../content/blocks";
 import type { ContentPage } from "../../content/content";
-import { isMakes, MAKES, modelNeighbors } from "../../content/models";
+import { crumbsTo, modelCrumbs } from "../../content/crumbs";
+import { modelNeighbors } from "../../content/models";
 import { findPage, neighbors, resolve } from "../../content/pages";
 import Docs from "../../layouts/Docs.astro";
 import Blocks from "./Blocks.astro";
@@ -20,12 +21,10 @@ interface Props {
 
 const { page } = Astro.props;
 const { lang, path } = page;
-const t = translator(lang);
 const home = page.type === "home";
 /** The list of models has filters, so it needs the width more than an outline. */
 const list = path === ROUTES.models;
 const address = localPath(path, lang);
-const nav = flatNav().find((item) => item.path === path);
 
 const model = page.type === "model";
 const blocks = blocksOf(page);
@@ -34,20 +33,7 @@ const blocks = blocksOf(page);
 const barLater =
   (model || page.type === "recipe") && blocks[0]?.kind !== "heading";
 
-const crumbs = [
-  model
-    ? { label: t("Models"), href: resolve(ROUTES.models, lang) }
-    : { label: t("Docs"), href: resolve(ROUTES.home, lang) },
-  ...(isMakes(page.makes) ? [{ label: t(MAKES[page.makes]) }] : []),
-  ...(nav?.trail ?? []).map((label) => ({
-    label: navLabel(label, lang),
-    href: resolve(
-      flatNav().find((item) => item.label === label)?.path ?? "",
-      lang,
-    ),
-  })),
-  { label: nav ? navLabel(nav.label, lang) : page.title },
-];
+const crumbs = model ? modelCrumbs(page) : crumbsTo(path, lang, page.title);
 
 /** A related page is named as the sidebar names it. */
 const related = page.related.map(({ path: to, reason }) => {
