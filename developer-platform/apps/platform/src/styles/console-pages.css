@@ -1563,6 +1563,16 @@ button.project > svg {
   max-width: 320px;
 }
 
+.auth .example-chooser [data-slot="select-trigger"] {
+  max-width: none;
+}
+
+.auth button.text-link {
+  color: var(--color-text-accent);
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+
 .contract-summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -1791,4 +1801,63 @@ button.project > svg {
     flex-direction: column;
     align-items: stretch;
   }
+}
+
+.status-content {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-48);
+  max-width: 640px;
+}
+
+.console-rows > li:has(.row-link) {
+  position: relative;
+}
+
+.console-rows > li:has(.row-link) > svg {
+  align-self: center;
+  margin-block-start: 0;
+}
+
+.check-rows {
+  display: grid;
+  gap: var(--space-16);
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.check-rows > legend {
+  margin-block-end: var(--space-12);
+  padding: 0;
+  font-weight: var(--font-weight-medium);
+}
+
+.check-rows > div {
+  display: flex;
+  gap: var(--space-12);
+}
+
+.check-rows label {
+  flex: 1;
+  cursor: pointer;
+}
+
+.check-rows label > span {
+  display: block;
+}
+
+.check-rows small,
+.check-error {
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+}
+
+.check-error {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: 0;
+  color: var(--color-text-danger);
 }

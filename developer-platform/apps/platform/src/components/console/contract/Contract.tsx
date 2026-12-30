@@ -26,7 +26,7 @@ import { Loading } from "../Message";
 import { Offline } from "../Offline";
 import { Stat } from "../Stat";
 import { useWholeAccount } from "../use-account";
-import { setQuery, useQuery } from "../use-query";
+import { useQuery } from "../use-query";
 import {
   type Changes,
   ContractDialog,
@@ -48,13 +48,13 @@ export const Contract = localized(function Contract() {
   const id = isExample(chosen) ? chosen : FIRST;
   return (
     <>
-      <Chooser id={id} />
+      <Examples id={id} />
       <Page id={id} key={id} />
     </>
   );
 });
 
-function Chooser({ id }: { id: ExampleId }) {
+function Examples({ id }: { id: ExampleId }) {
   const { t, day } = useText();
   const names: Record<ExampleId, string> = {
     contract: t("Nothing to do"),
@@ -80,7 +80,6 @@ function Chooser({ id }: { id: ExampleId }) {
   return (
     <ExampleChooser
       hint={`${t("The page as it looks on {date}.", { date: day(EXAMPLES[id].day, true) })} ${t("The contract, invoices and prices are made up.")}`}
-      onChange={(next) => setQuery({ example: next === FIRST ? null : next })}
       options={options}
       value={id}
     />

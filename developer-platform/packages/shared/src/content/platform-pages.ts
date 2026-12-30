@@ -240,7 +240,6 @@ ${linked("See [usage] for totals.", ROUTES.usage)}
     description: "A sample project's Model Routers and their rules.",
     art: CONSOLE_ART,
     related: [ROUTES.models, ROUTES.requests, ROUTES.settings],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("A router picks the model for each request, using rules you set.")} ${t("Send its ID as configId.")} ${t("You don't name a model.")}
 
@@ -301,7 +300,6 @@ ${linked("Create a key in [API keys].", ROUTES.keys)}
     description: "Try single sign-on and key rules in a sample organization.",
     art: CONSOLE_ART,
     related: [ROUTES.keys, ROUTES.settings, ROUTES.logIn],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("Choose how people log in, and what keys are allowed to do.")} ${t("Every project follows the same rules.")}
 
@@ -334,7 +332,6 @@ ${linked("See your keys in [API keys].", ROUTES.keys)}
     description: "See contract billing in a sample organization.",
     art: CONSOLE_ART,
     related: [ROUTES.credits, ROUTES.usage, ROUTES.security],
-    langs: ["en"],
     body: (t, linked) => `
 ${t("Some organizations agree to a number of credits for a year and pay by invoice.")} ${t("This page shows how much of it is used.")}
 
@@ -354,6 +351,29 @@ ${linked("For credits you buy ahead, see [Billing].", ROUTES.credits)}
 `,
   }),
   ...page({
+    path: ROUTES.status,
+    title: "API status",
+    summary:
+      "Whether each part of the API works, and what is being done about a problem.",
+    description: "See a sample status page and a sample incident.",
+    art: CONSOLE_ART,
+    related: [ROUTES.help, ROUTES.requests, ROUTES.support],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("See if a model, uploads, the console or billing has a problem.")} ${t("Each incident lists its updates, newest first, and says if you need to change anything.")}
+
+## ${t("When tasks are slow to start")}
+
+${t("Tasks you've already sent stay in the queue and start by themselves, oldest first. Sending them again only makes the wait longer. You can cancel the ones that haven't started.")}
+
+${t("Choose an example to see what a problem looks like.")}
+
+${t("This page is a proposal. Its incidents are made up, and it doesn't show the real status of Runway's API.")}
+
+${linked("If your own requests fail, look in [requests].", ROUTES.requests)}
+`,
+  }),
+  ...page({
     path: ROUTES.logIn,
     title: "Log in",
     summary: "Log in with Google, Apple or your email address and password.",
@@ -368,6 +388,32 @@ ${t("After an email about a login from a new device, you can confirm that it was
 ${t("This demo fills in sample details and never accepts real ones.")}
 
 ${linked("Forgot your password? [Reset it]. New here? [Create your account].", ROUTES.resetPassword, ROUTES.signUp)}
+`,
+  }),
+  ...page({
+    path: ROUTES.companyLogIn,
+    title: "Log in with your company",
+    summary:
+      "Log in through your company's login provider, or with a recovery code.",
+    description: "Try company login with sample details.",
+    art: CONSOLE_ART,
+    related: [ROUTES.logIn, ROUTES.security, ROUTES.support],
+    body: (t, linked) => `
+1. ${t("Enter your work email.")}
+2. ${t("Log in on your company's page, such as Okta.")}
+3. ${t("You come back here. The first time, you see your role and projects.")}
+
+${t("If your company hasn't added you yet, you can ask for access.")}
+
+## ${t("Recovery codes")}
+
+${t("If the login provider doesn't answer, an owner can use a recovery code and a second code from their email. Each recovery code works once.")} ${t("After 5 wrong codes, they stop working for an hour.")} ${t("API keys keep working.")}
+
+${t("Choose an example at the bottom of the page to see what else can happen, such as a provider that is down.")}
+
+${t("This page is a proposal. It fills in sample details, never accepts real ones and sends no email.")}
+
+${linked("Set it up in [Security].", ROUTES.security)}
 `,
   }),
   ...page({

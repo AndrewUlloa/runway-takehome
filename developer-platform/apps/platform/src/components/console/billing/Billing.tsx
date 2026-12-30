@@ -83,11 +83,8 @@ function Chooser({ id }: { id: Example }) {
     error: t("Billing doesn't load"),
   };
   return (
-    <ExampleChooser
+    <ExampleChooser<Example | "own">
       hint={`${t("Nothing you do here changes your own account.")} ${t("The payments are made up.")}`}
-      onChange={(next: Example | "own") =>
-        setQuery({ example: next === "own" ? null : next })
-      }
       options={[
         { value: "own", label: t("Your account") },
         ...[...EXAMPLES, "error" as const].map((value) => ({
