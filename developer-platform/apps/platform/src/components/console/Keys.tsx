@@ -871,6 +871,9 @@ function KeysPage({ state }: { state: DemoState }) {
           document.getElementById(opener.current) ??
           document.getElementById("create-key")
         }
+        status={
+          busy ? (step === "form" ? t("Creating key…") : t("Checking…")) : ""
+        }
       />
     </>
   );

@@ -188,7 +188,7 @@ function BillingPage({ state }: { state: DemoState }) {
             </div>
           )}
           {paying && (
-            <Alert live title={t("Taking your payment")} tone="info">
+            <Alert title={t("Taking your payment")} tone="info">
               {t(
                 "You can close this and the payment still goes through. It's simulated, so no money moves.",
               )}
@@ -381,6 +381,7 @@ function BillingPage({ state }: { state: DemoState }) {
         onClose={close}
         open={step !== null}
         returnTo={() => document.getElementById("add-credits")}
+        status={paying ? t("Taking your payment") : ""}
       />
     </>
   );
