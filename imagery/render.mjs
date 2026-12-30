@@ -1,6 +1,7 @@
 // node imagery/render.mjs <out-dir> [--only slug] [--loop slug] [--loops] [--resume] [--shard 1/3] [--pages file.json] [--langs ja,ko] [--small]
 // Draws card (16:9) and Open Graph (1200x630) images for every page in pages.json.
-// --langs draws only the Open Graph images in those languages. --small makes them about a third of the size.
+// --langs draws only the Open Graph images, or with --loops the videos, in those languages.
+// --small makes images a third of the usual size, and videos a quarter.
 import { execFileSync } from "node:child_process";
 import {
   existsSync,
@@ -245,24 +246,30 @@ async function check(name) {
 }
 const failures = [];
 
-function encode(frames, overlay, path) {
+const ffmpeg = (...args) =>
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", ...args]);
+
+/** Blends the drawn frames once, for every language of a page. */
+function blend(frames, path) {
+  ffmpeg(
+    ...["-framerate", String(DRAWN / SECONDS), "-i", frames, "-vf"],
+    `minterpolate=fps=${FPS}:mi_mode=blend:scd=none,format=gbrp`,
+    ...["-frames:v", String(FPS * SECONDS), "-c:v", "ffv1", path],
+  );
+}
+
+function encode(art, overlay, path) {
   const partial = `${path}.part`;
-  execFileSync("ffmpeg", [
-    ..."-y -loglevel error -framerate".split(" "),
-    String(DRAWN / SECONDS),
-    "-i",
-    frames,
-    "-i",
-    overlay,
-    "-filter_complex",
-    `[0]minterpolate=fps=${FPS}:mi_mode=blend:scd=none,format=gbrp[art];[art][1]overlay=format=gbrp,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p`,
-    "-frames:v",
-    String(FPS * SECONDS),
-    ..."-c:v libx264 -crf 18 -x264-params no-psy=1:deblock=-2,-2:mbtree=0:no-dct-decimate=1 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart -f mp4".split(
+  ffmpeg(
+    ...["-i", art, "-i", overlay, "-filter_complex"],
+    "[0][1]overlay=format=gbrp,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
+    ...["-frames:v", String(FPS * SECONDS)],
+    ...(small ? "-preset slow -crf 28.5 -bf 8" : "-crf 18").split(" "),
+    ..."-c:v libx264 -x264-params no-psy=1:deblock=-2,-2:mbtree=0:no-dct-decimate=1 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart -f mp4".split(
       " ",
     ),
     partial,
-  ]);
+  );
   renameSync(partial, path);
 }
 
@@ -280,7 +287,10 @@ for (const entry of pages) {
   mkdirSync(out, { recursive: true });
   if (loops) {
     if ((loop && loop !== entry.slug) || entry.plain) continue;
-    const titled = Object.keys(entry.title);
+    const titled = Object.keys(entry.title).filter(
+      (lang) => !langs || langs.includes(lang),
+    );
+    if (!titled.length) continue;
     const file = (lang) => join(out, `${name}-og-${lang}.mp4`);
     if (resume && titled.every((lang) => existsSync(file(lang)))) continue;
     const frames = join(out, `.${name}-frames`);
@@ -297,6 +307,8 @@ for (const entry of pages) {
       }, i / DRAWN);
       writeFileSync(frame(i), Buffer.from(data.split(",")[1], "base64"));
     }
+    const art = join(frames, "art.mkv");
+    blend(join(frames, "%04d.jpg"), art);
     for (const lang of titled) {
       // Text and shade are one still layer. Only the art behind them moves.
       await mount("og", entry, lang);
@@ -306,7 +318,7 @@ for (const entry of pages) {
         .locator("#og")
         .screenshot({ path: overlay, omitBackground: true });
       await page.evaluate(() => document.body.classList.remove("overlay"));
-      encode(join(frames, "%04d.jpg"), overlay, file(lang));
+      encode(art, overlay, file(lang));
     }
     rmSync(frames, { recursive: true });
     console.log(name, "loop", titled.join(" "));

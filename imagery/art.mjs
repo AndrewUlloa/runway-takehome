@@ -260,7 +260,7 @@ const LINKS = {
 export const breaks = (title, lang) =>
   title
     .replace(
-      /(?:[A-Z][a-z]+ )+(?=\d)|Runway (?=Dev)|Nano (?=Banana)|Muse (?=Video|Image)/g,
+      /[A-Z][a-z]+ (?=\d)|Runway (?=Dev)|Nano (?=Banana)|Muse (?=Video|Image)/g,
       (name) => name.replaceAll(" ", "\u00a0"),
     )
     .replace(LINKS[lang] ?? /$^/, "$1\u00a0")

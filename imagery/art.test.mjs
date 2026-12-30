@@ -40,6 +40,11 @@ test("no two pages share a picture", () => {
 
 test("titles break around names, not inside them", () => {
   assert.equal(breaks("avec Kling 4.5 avant"), "avec Kling\u00a04.5 avant");
+  // A long name can still split, so no line ends up holding only "Lite".
+  assert.equal(
+    breaks("Grok Imagine Video 1.5 Lite"),
+    "Grok Imagine Video\u00a01.5 Lite",
+  );
   assert.equal(
     breaks("이제 Runway Dev에서 Nano Banana 3을"),
     "이제 Runway\u00a0Dev에서 Nano\u00a0Banana\u00a03을",
