@@ -240,22 +240,24 @@ Numbers in brackets are the defects above. "Earlier build" means it was compared
 
 728 images: 182 pages in Japanese, Korean, French and Brazilian Portuguese. They are not on the site yet. I measured all of them against the live English images, looked at 10 pages in full in each language, and at every title that takes two lines.
 
-**Result: ready after four line breaks are fixed.** Every image is 1200 by 630, the logo, title and label line up, no title comes near the right edge, and the art has the same color as the English one.
+**Result: ready. The line breaks and words below were fixed and checked again the same day.** Every image is 1200 by 630, the logo, title and label line up, no title comes near the right edge, and the art has the same color as the English one.
 
-**Fix.** A small word is left at the end of the first line:
+**Fixed.** A small word was left at the end of the first line:
 
-| Image | Now | Better |
+| Image | Before | Asked for |
 | --- | --- | --- |
 | `guides-audio-og-fr` | Créer de la parole, de / la musique et des sons | Créer de la parole, / de la musique et des sons |
 | `releases-api-key-last-used-og-pt-br` | Veja quando cada chave de / API foi usada pela última vez | Veja quando cada chave / de API foi usada pela última vez |
 | `usage-workspace-reporting-og-fr` | Rapports de / l’espace de travail | Rapports / de l’espace de travail |
 | `characters-tools-reference-og-pt-br` | Referência de / ferramentas | Referência / de ferramentas |
 
-**Optional, same rule.** French `errors-task-failures` (une), `guides-upscale-hdr` (et), `guides-usage-and-performance` (et) and `releases-seedance-2-6` (des). Portuguese `errors-task-failures` (uma) and `guides-upscale-hdr` (e).
+**Also fixed, same rule.** French `errors-task-failures` (une), `guides-upscale-hdr` (et), `guides-usage-and-performance` (et) and `releases-seedance-2-6` (des). Portuguese `errors-task-failures` (uma) and `guides-upscale-hdr` (e).
 
-**Check the words.** The English titles differ from the translations on two pages. The home image says "API documentation", and the translations say "Build with Runway", like the page. The audio image says "Generate audio", and the translations name speech, music and sounds. The home image is also labeled "Concept" in every language.
+**Words, fixed.** The English titles differed from the translations on two pages. The home image said "API documentation", and the translations say "Build with Runway", like the page. The audio image said "Generate audio", and the translations name speech, music and sounds. The home image was also labeled "Concept" in every language.
 
 **Grain and gradients.** The smaller files are good enough. At full size the grain is a little softer and there is no banding. Faint blocks show in the darkest corners only when zoomed in.
+
+**Second check.** I looked at the 16 redone translations, 20 new English images and 20 new English videos. No first line ends on a short word. The English titles are the same as the page titles in ffdb0ea, and the home label is "Docs" in each language. Each video is 1200 by 630, 5 seconds long, and starts and ends on the same picture as its image, so it loops cleanly. I viewed five frames of each video, not every frame.
 
 ## Results
 
