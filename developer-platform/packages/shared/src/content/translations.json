@@ -138,12 +138,6 @@
       "fr": "Attribution",
       "pt-br": "Atribuição"
     },
-    "Autobilling": {
-      "ja": "自動チャージ",
-      "ko": "자동 충전",
-      "fr": "Rechargement automatique",
-      "pt-br": "Recarga automática"
-    },
     "Before you start": {
       "ja": "始める前に",
       "ko": "시작하기 전에",
@@ -3898,6 +3892,60 @@
       "ko": "프롬프트",
       "fr": "Prompt",
       "pt-br": "Prompt"
+    },
+    "A sample message. You can't type your own in this demo, and nothing is sent or saved.": {
+      "ja": "サンプルのメッセージです。このデモではご自身のメッセージを入力できません。送信や保存もされません。",
+      "ko": "샘플 메시지입니다. 이 데모에서는 직접 입력할 수 없으며, 아무것도 전송되거나 저장되지 않습니다.",
+      "fr": "Un exemple de message. Vous ne pouvez pas écrire le vôtre dans cette démo, et rien n’est envoyé ni enregistré.",
+      "pt-br": "Uma mensagem de exemplo. Você não pode digitar a sua nesta demonstração, e nada é enviado nem salvo."
+    },
+    "Autobilling": {
+      "ja": "自動チャージ",
+      "ko": "자동 충전",
+      "fr": "Rechargement automatique",
+      "pt-br": "Recarga automática"
+    },
+    "Reply to that email to add anything else.": {
+      "ja": "追加の情報は、そのメールに返信してお知らせください。",
+      "ko": "추가할 내용이 있으면 그 이메일에 답장하세요.",
+      "fr": "Répondez à cet e-mail pour ajouter des informations.",
+      "pt-br": "Responda a esse e-mail se quiser acrescentar algo."
+    },
+    "Returned": {
+      "ja": "返却",
+      "ko": "반환",
+      "fr": "Rendu",
+      "pt-br": "Devolvido"
+    },
+    "Sent today at {time}": {
+      "ja": "今日{time}に送信",
+      "ko": "오늘 {time}에 보냄",
+      "fr": "Envoyé aujourd’hui à {time}",
+      "pt-br": "Enviada hoje às {time}"
+    },
+    "This is a demo, so nothing was sent.": {
+      "ja": "これはデモのため、何も送信されていません。",
+      "ko": "데모이므로 아무것도 전송되지 않았습니다.",
+      "fr": "Ceci est une démo, rien n’a été envoyé.",
+      "pt-br": "Esta é uma demonstração, então nada foi enviado."
+    },
+    "Turn off": {
+      "ja": "オフにする",
+      "ko": "끄기",
+      "fr": "Désactiver",
+      "pt-br": "Desativar"
+    },
+    "We'll reply to {email}.": {
+      "ja": "{email}に返信します。",
+      "ko": "{email} 주소로 답장을 보내드립니다.",
+      "fr": "Nous répondrons à {email}.",
+      "pt-br": "Vamos responder para {email}."
+    },
+    "Your case number is {number}.": {
+      "ja": "お問い合わせ番号は{number}です。",
+      "ko": "문의 번호는 {number}입니다.",
+      "fr": "Votre numéro de dossier est {number}.",
+      "pt-br": "O número do seu atendimento é {number}."
     }
   },
   "nav": {
@@ -4073,12 +4121,6 @@
       "fr": "Passer à {amount} $",
       "pt-br": "Mudar para US$ {amount}"
     },
-    "Credits pay for everything you generate with the API.": {
-      "ja": "APIでの生成はすべてクレジットで支払います。",
-      "ko": "API로 생성하는 모든 항목은 크레딧으로 결제합니다.",
-      "fr": "Les crédits paient tout ce que vous générez avec l’API.",
-      "pt-br": "Os créditos pagam tudo o que você gera com a API."
-    },
     "Enter $10 or more.": {
       "ja": "$10以上を入力してください。",
       "ko": "$10 이상을 입력하세요.",
@@ -4181,23 +4223,11 @@
       "fr": "Cela correspond à {credits}.",
       "pt-br": "Isso compra {credits}."
     },
-    "That's worth {amount}. A 5-second video with Gen-4.5 uses 60 credits.": {
-      "ja": "{amount}相当です。Gen-4.5の5秒の動画では60クレジットを使います。",
-      "ko": "{amount}에 해당합니다. Gen-4.5로 만든 5초 동영상에는 60 크레딧이 사용됩니다.",
-      "fr": "Cela représente {amount}. Une vidéo de 5 secondes avec Gen-4.5 utilise 60 crédits.",
-      "pt-br": "Isso equivale a {amount}. Um vídeo de 5 segundos com o Gen-4.5 usa 60 créditos."
-    },
     "The payment finished after you closed it.": {
       "ja": "画面を閉じた後に、お支払いが完了しました。",
       "ko": "창을 닫은 뒤 결제가 완료되었습니다.",
       "fr": "Le paiement s’est terminé après la fermeture de la fenêtre.",
       "pt-br": "O pagamento foi concluído depois que você fechou a janela."
-    },
-    "The smallest amount is $10, which buys 1,000 credits. A 5-second video with Gen-4.5 uses 60.": {
-      "ja": "最低金額は$10で、1,000クレジットを購入できます。Gen-4.5の5秒の動画では60クレジットを使います。",
-      "ko": "최소 금액은 $10이며 1,000 크레딧을 구매할 수 있습니다. Gen-4.5로 만든 5초 동영상에는 60 크레딧이 사용됩니다.",
-      "fr": "Le montant minimum est de 10 $, soit 1 000 crédits. Une vidéo de 5 secondes avec Gen-4.5 en utilise 60.",
-      "pt-br": "O valor mínimo é de US$ 10, que compra 1.000 créditos. Um vídeo de 5 segundos com o Gen-4.5 usa 60."
     },
     "Tier {tier} can spend ${cap} in any 30 days, and you've used ${used}.": {
       "ja": "ティア{tier}で購入できるのは30日間に${cap}までです。すでに${used}を使っています。",
@@ -4211,18 +4241,6 @@
       "fr": "Total aujourd’hui",
       "pt-br": "Total hoje"
     },
-    "Visa ending in 0002 (gets declined)": {
-      "ja": "Visa（末尾0002、拒否されます）",
-      "ko": "Visa(끝자리 0002, 승인 거절됨)",
-      "fr": "Visa se terminant par 0002 (sera refusée)",
-      "pt-br": "Visa com final 0002 (será recusado)"
-    },
-    "Visa ending in 4242": {
-      "ja": "Visa（末尾4242）",
-      "ko": "Visa(끝자리 4242)",
-      "fr": "Visa se terminant par 4242",
-      "pt-br": "Visa com final 4242"
-    },
     "You can add ${cap} from {date}.": {
       "ja": "{date}以降は${cap}まで追加できます。",
       "ko": "{date}부터 ${cap}까지 추가할 수 있습니다.",
@@ -4234,12 +4252,6 @@
       "ko": "이 창을 닫아도 결제는 계속됩니다. 시뮬레이션이므로 실제 돈은 이동하지 않습니다.",
       "fr": "Vous pouvez fermer cette fenêtre, le paiement continue. Il est simulé, donc aucun argent n’est débité.",
       "pt-br": "Você pode fechar esta janela e o pagamento continua. Ele é simulado, então nenhum dinheiro é movimentado."
-    },
-    "You have no credits yet": {
-      "ja": "クレジットはまだありません",
-      "ko": "아직 크레딧이 없습니다",
-      "fr": "Vous n’avez pas encore de crédits",
-      "pt-br": "Você ainda não tem créditos"
     },
     "You have {credits}": {
       "ja": "{credits}があります",
@@ -4270,7 +4282,211 @@
       "ko": "예시 보기",
       "fr": "Voir un exemple",
       "pt-br": "Ver um exemplo"
-    }
+    },
+    "A 5-second video with Gen-4.5 uses 60": {},
+    "A US tax ID has {count} digits. This one has {typed}.": {},
+    "A payment failed": {},
+    "About a week at your usual rate.": {},
+    "About {count} day at your usual rate.": {},
+    "About {count} day at your usual {usual} a day": {},
+    "About {count} days at your usual rate.": {},
+    "About {count} days at your usual {usual} a day": {},
+    "Add a card": {},
+    "Add a new card": {},
+    "Add a new card before we try again {when} at {time}.": {},
+    "Add credits before you run out": {},
+    "Adds the amount you choose, plus tax, when your balance is low, until you turn it off in Billing.": {},
+    "Adds {amount} plus tax when you're below {count} credits, up to {limit} a month before tax, until you turn it off in Billing.": {},
+    "Adds {amount} when below {count} credits, up to {limit} a month": {},
+    "After that, requests fail with a 402 error until you add credits.": {},
+    "All your projects share these credits.": {},
+    "Amount in US dollars": {},
+    "Anything else we should know": {},
+    "Autobilling couldn't charge your card a second time": {},
+    "Autobilling couldn't charge {card}": {},
+    "Autobilling couldn't charge {card}.": {},
+    "Autobilling is off": {},
+    "Autobilling is on": {},
+    "Autobilling is saved": {},
+    "Autobilling is still on": {},
+    "Autobilling is waiting for your buying limit": {},
+    "Autobilling reached your {amount} limit for {month}": {},
+    "Autobilling starts again. It adds {amount} plus tax when you're below {count} credits, up to {limit} a month before tax, until you turn it off in Billing.": {},
+    "Autobilling stopped": {},
+    "Autobilling stopped after 3 failed tries": {},
+    "Autobilling, {credits}": {},
+    "Autobilling, {try}": {},
+    "Before tax. At this amount, autobilling stops until the 1st.": {},
+    "Billed to": {},
+    "Billing address: {address}.": {},
+    "Billing country": {},
+    "Billing doesn't load": {},
+    "Bought in the last 30 days": {},
+    "Business name": {},
+    "Can you tell me what this charge is for?": {},
+    "Card": {},
+    "Card number": {},
+    "Case {number}": {},
+    "Change autobilling": {},
+    "Change card": {},
+    "Change limit": {},
+    "Change receipts and tax": {},
+    "Charge": {},
+    "Charged twice": {},
+    "Choose Add a card to use another one.": {},
+    "Credits were returned": {},
+    "Download PDF": {},
+    "Each one shows up here right away.": {},
+    "Earlier receipts stay as they are.": {},
+    "Enter {amount} or more, so one payment fits.": {},
+    "Enter {count} or more.": {},
+    "Expiry (MM/YY)": {},
+    "History": {
+      "ja": "履歴",
+      "ko": "기록",
+      "fr": "Historique",
+      "pt-br": "Histórico"
+    },
+    "I expected this to cost less.": {},
+    "I see the same charge two times.": {},
+    "If it happens again, contact support with request {id}.": {},
+    "If it works, autobilling starts again with the same settings.": {},
+    "If that fails, autobilling stops.": {},
+    "It failed": {},
+    "It failed a second time": {},
+    "It starts again on {date}.": {},
+    "It's about request {id}, and your case number is {number}.": {},
+    "Keep it on": {},
+    "Less than a day at your usual rate.": {},
+    "Less than a day at your usual {usual} a day": {},
+    "Loading your balance and payments": {},
+    "Mastercard ending in {last4}": {},
+    "More frees up on {date}.": {},
+    "More than a year at your usual {usual} a day": {},
+    "Name on card": {},
+    "No payments yet.": {},
+    "Nothing you do here changes your own account.": {},
+    "Paid with {card}.": {},
+    "Pay and restart autobilling": {},
+    "Pay now or use another card to start it again.": {},
+    "Payment": {},
+    "Payment on {date}, {amount}": {},
+    "Payment went through": {},
+    "Payment, {amount}": {},
+    "Payments can also fail.": {},
+    "Question a charge": {},
+    "Receipt": {},
+    "Receipt for {date}": {},
+    "Receipts and tax": {},
+    "Request {id} failed on our side, so its {credits} went back to your balance, not to your card.": {},
+    "Request {id}, {credits}": {},
+    "Requests need credits to run": {},
+    "Requests work until your {credits} run out, in about {count} day.": {},
+    "Requests work until your {credits} run out, in about {count} days.": {},
+    "Returned for request {id}": {},
+    "Sample numbers. One of them is too short.": {},
+    "Save and pay {total}": {},
+    "Save card": {},
+    "Save details": {},
+    "Security code": {},
+    "See what happens then": {},
+    "Send question": {},
+    "Send receipts to": {},
+    "Set up": {},
+    "Set up autobilling": {},
+    "Show all {count}": {},
+    "Spend at most each month": {},
+    "Stopped": {},
+    "Tax ID": {},
+    "Tax ID (optional)": {},
+    "Tell us what looks wrong.": {},
+    "That also moves you to Tier {tier}, with higher limits.": {},
+    "The buying limit is reached": {},
+    "The card has expired": {},
+    "The monthly limit is reached": {},
+    "The next payment will be {less} instead of {amount}.": {},
+    "The payments are made up.": {},
+    "The smallest payment is $10.": {},
+    "The task failed, but it still cost {amount}.": {},
+    "These details appear on new receipts.": {},
+    "They appear on new receipts.": {},
+    "This balance is from {time}.": {},
+    "This card failed {count} time.": {},
+    "This card failed {count} times.": {},
+    "This card pays for credits you add, and for autobilling.": {},
+    "Tier {tier} allows {cap} in any 30 days.": {},
+    "Total paid": {},
+    "Trying again {when}": {},
+    "Turn it off and you add credits yourself.": {},
+    "Turn off autobilling": {},
+    "Turn off autobilling?": {},
+    "Turn on again": {},
+    "Turn on and pay {total}": {},
+    "Turn on autobilling": {},
+    "United States": {},
+    "Update": {},
+    "Update card": {},
+    "Update payment": {},
+    "Use another card, or ask your bank about this payment.": {},
+    "Use this card": {},
+    "View case": {},
+    "Visa ending in {last4}": {},
+    "Waiting": {},
+    "Waiting for Runway": {},
+    "Waiting for {date}": {},
+    "We add credits when your balance gets low, so your app doesn't stop.": {},
+    "We added {credits} and turned autobilling back on.": {},
+    "We charge your card now.": {},
+    "We check every hour.": {},
+    "We couldn't load your billing": {},
+    "We email you a receipt for every payment.": {},
+    "We emailed a copy to {email}.": {},
+    "We got your question": {},
+    "We'll email you 7 days and 1 day before they run out.": {},
+    "We'll still email you 7 days and 1 day before you run out.": {},
+    "We'll try again {when} at {time}, then once more.": {},
+    "We'll try {card} one last time {when} at {time}.": {},
+    "We'll use it for this payment and for autobilling.": {},
+    "What you wrote": {},
+    "When the balance drops below": {},
+    "You add one with your first purchase": {},
+    "You can buy {amount} more right now": {},
+    "You can still add more yourself.": {},
+    "You can't pay or change settings until you're connected again.": {},
+    "You have {count}, so you're below this now.": {},
+    "You were below {count} credits, so we added {added} now.": {},
+    "You weren't charged, and autobilling is still off.": {},
+    "You weren't charged.": {},
+    "You're below this now.": {},
+    "You're now on Tier {tier}, with higher limits.": {},
+    "You've reached your buying limit": {},
+    "Your Tier {tier} limit.": {},
+    "Your account": {},
+    "Your bank said there wasn't enough money.": {},
+    "Your card has expired": {},
+    "Your card is changed": {},
+    "Your card is fine.": {},
+    "Your card wasn't changed": {},
+    "Your credits and your requests are not affected.": {},
+    "Your details are saved": {},
+    "Your details weren't saved": {},
+    "Your old card stays saved.": {},
+    "Your question wasn't sent": {},
+    "Your {credits} last about {count} day.": {},
+    "Your {credits} last about {count} days.": {},
+    "Your {credits} last less than a day.": {},
+    "first try": {},
+    "second try": {},
+    "third try": {},
+    "{amount} frees up on {date}.": {},
+    "{card} (gets declined)": {},
+    "{card} now pays for credits you add, and for autobilling.": {},
+    "{card} was declined": {},
+    "{card}, expired": {},
+    "{card}, expires {date}": {},
+    "{credits}, plus tax.": {},
+    "{left} is left of the {cap} Tier {tier} allows in 30 days, and the smallest payment is {smallest}.": {},
+    "{model}, sent on {date}.": {}
   },
   "keys": {
     "A key can't move to another environment later.": {
@@ -5451,12 +5667,6 @@
       "fr": "Au moins 12 caractères.",
       "pt-br": "Pelo menos 12 caracteres."
     },
-    "Returned": {
-      "ja": "返却",
-      "ko": "반환",
-      "fr": "Rendu",
-      "pt-br": "Devolvido"
-    },
     "Replace the input video": {
       "ja": "入力動画を差し替える",
       "ko": "입력 동영상 바꾸기",
@@ -6192,7 +6402,81 @@
       "ko": "로그아웃",
       "fr": "Se déconnecter",
       "pt-br": "Sair"
-    }
+    },
+    "Add": {
+      "ja": "追加",
+      "ko": "추가",
+      "fr": "Ajouter",
+      "pt-br": "Adicionar"
+    },
+    "Credits left": {
+      "ja": "残りのクレジット",
+      "ko": "남은 크레딧",
+      "fr": "Crédits restants",
+      "pt-br": "Créditos restantes"
+    },
+    "Date": {
+      "ja": "日付",
+      "ko": "날짜",
+      "fr": "Date",
+      "pt-br": "Data"
+    },
+    "Expires {date}": {
+      "ja": "有効期限：{date}",
+      "ko": "{date} 만료",
+      "fr": "Expire le {date}",
+      "pt-br": "Expira em {date}"
+    },
+    "Paid": {
+      "ja": "支払い済み",
+      "ko": "결제됨",
+      "fr": "Payée",
+      "pt-br": "Paga"
+    },
+    "Requests still work.": {
+      "ja": "リクエストは引き続き使えます。",
+      "ko": "요청은 계속 작동합니다.",
+      "fr": "Les requêtes fonctionnent toujours.",
+      "pt-br": "As requisições ainda funcionam."
+    },
+    "Save changes": {
+      "ja": "変更を保存",
+      "ko": "변경 사항 저장",
+      "fr": "Enregistrer les modifications",
+      "pt-br": "Salvar mudanças"
+    },
+    "What happened": {
+      "ja": "状況の説明",
+      "ko": "문제 설명",
+      "fr": "Ce qui s’est passé",
+      "pt-br": "O que aconteceu"
+    },
+    "What you entered is still here.": {
+      "ja": "入力した内容は残っています。",
+      "ko": "입력한 내용은 그대로 있습니다.",
+      "fr": "Votre saisie est conservée.",
+      "pt-br": "O que você digitou continua aqui."
+    },
+    "Wrong amount": {
+      "ja": "金額が違う",
+      "ko": "금액이 잘못됨",
+      "fr": "Montant incorrect",
+      "pt-br": "Valor errado"
+    },
+    "Your changes weren't saved": {
+      "ja": "変更を保存できませんでした",
+      "ko": "변경 사항이 저장되지 않았습니다",
+      "fr": "Vos modifications n’ont pas été enregistrées",
+      "pt-br": "Suas mudanças não foram salvas"
+    },
+    "{used} of {cap}": {
+      "ja": "{cap}中{used}",
+      "ko": "{cap} 중 {used}",
+      "fr": "{used} sur {cap}",
+      "pt-br": "{used} de {cap}"
+    },
+    "Examples": {},
+    "Choose an example": {}
   },
   "home": {
     "Loading your project": {
@@ -6422,12 +6706,6 @@
       "ko": "모델마다 동시에 최대 {count}개",
       "fr": "Jusqu’à {count} à la fois par modèle",
       "pt-br": "Até {count} de uma vez por modelo"
-    },
-    "Credits left": {
-      "ja": "残りのクレジット",
-      "ko": "남은 크레딧",
-      "fr": "Crédits restants",
-      "pt-br": "Créditos restantes"
     },
     "{count} key.": {
       "ja": "{count}個のキー。",
@@ -7667,41 +7945,11 @@
       "fr": "Choisissez un sujet pour que votre message parvienne à la bonne équipe.",
       "pt-br": "Escolha um assunto para que chegue à equipe certa."
     },
-    "Sent today at {time}": {
-      "ja": "今日{time}に送信",
-      "ko": "오늘 {time}에 보냄",
-      "fr": "Envoyé aujourd’hui à {time}",
-      "pt-br": "Enviada hoje às {time}"
-    },
     "We got your message": {
       "ja": "メッセージを受け取りました",
       "ko": "메시지를 받았습니다",
       "fr": "Nous avons bien reçu votre message",
       "pt-br": "Recebemos sua mensagem"
-    },
-    "We'll reply to {email}.": {
-      "ja": "{email}に返信します。",
-      "ko": "{email} 주소로 답장을 보내드립니다.",
-      "fr": "Nous répondrons à {email}.",
-      "pt-br": "Vamos responder para {email}."
-    },
-    "Your case number is {number}.": {
-      "ja": "お問い合わせ番号は{number}です。",
-      "ko": "문의 번호는 {number}입니다.",
-      "fr": "Votre numéro de dossier est {number}.",
-      "pt-br": "O número do seu atendimento é {number}."
-    },
-    "Reply to that email to add anything else.": {
-      "ja": "追加の情報は、そのメールに返信してお知らせください。",
-      "ko": "추가할 내용이 있으면 그 이메일에 답장하세요.",
-      "fr": "Répondez à cet e-mail pour ajouter des informations.",
-      "pt-br": "Responda a esse e-mail se quiser acrescentar algo."
-    },
-    "This is a demo, so nothing was sent.": {
-      "ja": "これはデモのため、何も送信されていません。",
-      "ko": "데모이므로 아무것도 전송되지 않았습니다.",
-      "fr": "Ceci est une démo, rien n’a été envoyé.",
-      "pt-br": "Esta é uma demonstração, então nada foi enviado."
     },
     "Read the docs": {
       "ja": "ドキュメントを読む",
@@ -7750,12 +7998,6 @@
       "ko": "메시지 보내기",
       "fr": "Envoyer le message",
       "pt-br": "Enviar mensagem"
-    },
-    "A sample message. You can't type your own in this demo, and nothing is sent or saved.": {
-      "ja": "サンプルのメッセージです。このデモではご自身のメッセージを入力できません。送信や保存もされません。",
-      "ko": "샘플 메시지입니다. 이 데모에서는 직접 입력할 수 없으며, 아무것도 전송되거나 저장되지 않습니다.",
-      "fr": "Un exemple de message. Vous ne pouvez pas écrire le vôtre dans cette démo, et rien n’est envoyé ni enregistré.",
-      "pt-br": "Uma mensagem de exemplo. Você não pode digitar a sua nesta demonstração, e nada é enviado nem salvo."
     },
     "This isn't working the way I expected. Can you help me find out why?": {
       "ja": "期待どおりに動作しません。原因を調べるのを手伝っていただけますか？",
@@ -8186,12 +8428,6 @@
       "ko": "{month} 사용량",
       "fr": "Utilisation en {month}",
       "pt-br": "Uso em {month}"
-    },
-    "{used} of {cap}": {
-      "ja": "{cap}中{used}",
-      "ko": "{cap} 중 {used}",
-      "fr": "{used} sur {cap}",
-      "pt-br": "{used} de {cap}"
     },
     "Monthly cap": {
       "ja": "月間上限",
@@ -8982,12 +9218,6 @@
       "ko": "켜기: {title}",
       "fr": "Activer : {title}",
       "pt-br": "Ativar: {title}"
-    },
-    "Turn off": {
-      "ja": "オフにする",
-      "ko": "끄기",
-      "fr": "Désactiver",
-      "pt-br": "Desativar"
     },
     "Turn on": {
       "ja": "オンにする",
@@ -10299,23 +10529,11 @@
       "fr": "Les modifications ne s’appliquent qu’aux nouvelles requêtes.",
       "pt-br": "As mudanças valem só para novas requisições."
     },
-    "Your changes weren't saved": {
-      "ja": "変更を保存できませんでした",
-      "ko": "변경 사항이 저장되지 않았습니다",
-      "fr": "Vos modifications n’ont pas été enregistrées",
-      "pt-br": "Suas mudanças não foram salvas"
-    },
     "The router still uses its old rules.": {
       "ja": "ルーターは以前のルールのままです。",
       "ko": "라우터는 여전히 이전 규칙을 사용합니다.",
       "fr": "Le routeur utilise toujours ses anciennes règles.",
       "pt-br": "O router ainda usa as regras antigas."
-    },
-    "Save changes": {
-      "ja": "変更を保存",
-      "ko": "변경 사항 저장",
-      "fr": "Enregistrer les modifications",
-      "pt-br": "Salvar mudanças"
     },
     "Changes saved": {
       "ja": "変更を保存しました",
@@ -11633,12 +11851,6 @@
       "fr": "La règle n’a pas été enregistrée",
       "pt-br": "A regra não foi salva"
     },
-    "Expires {date}": {
-      "ja": "有効期限：{date}",
-      "ko": "{date} 만료",
-      "fr": "Expire le {date}",
-      "pt-br": "Expira em {date}"
-    },
     "The rule starts on": {
       "ja": "ルールの開始日",
       "ko": "규칙 시작일",
@@ -12361,12 +12573,6 @@
       "fr": "L’accès revient dès sa réception.",
       "pt-br": "O acesso volta quando ele chegar."
     },
-    "Requests still work.": {
-      "ja": "リクエストは引き続き使えます。",
-      "ko": "요청은 계속 작동합니다.",
-      "fr": "Les requêtes fonctionnent toujours.",
-      "pt-br": "As requisições ainda funcionam."
-    },
     "{amount} of {id} is still due on {date}": {
       "ja": "{id}のうち{amount}は、引き続き{date}が期限です",
       "ko": "{id} 중 {amount}의 결제 기한은 그대로 {date}입니다",
@@ -12967,12 +13173,6 @@
       "fr": "Contrat, {part} sur 4",
       "pt-br": "Contrato, {part} de 4"
     },
-    "Paid": {
-      "ja": "支払い済み",
-      "ko": "결제됨",
-      "fr": "Payée",
-      "pt-br": "Paga"
-    },
     "On its way": {
       "ja": "送金中",
       "ko": "송금 중",
@@ -13165,12 +13365,6 @@
       "fr": "Factures",
       "pt-br": "Faturas"
     },
-    "Date": {
-      "ja": "日付",
-      "ko": "날짜",
-      "fr": "Date",
-      "pt-br": "Data"
-    },
     "Invoice": {
       "ja": "請求書",
       "ko": "청구서",
@@ -13266,12 +13460,6 @@
       "ko": "청구서 금액인 {amount}보다 적은 금액을 입력하세요.",
       "fr": "Saisissez moins de {amount}, le montant de la facture.",
       "pt-br": "Digite menos de {amount}, o valor da fatura."
-    },
-    "What you entered is still here.": {
-      "ja": "入力した内容は残っています。",
-      "ko": "입력한 내용은 그대로 있습니다.",
-      "fr": "Votre saisie est conservée.",
-      "pt-br": "O que você digitou continua aqui."
     },
     "This is a sample, and you can't type your own here.": {
       "ja": "これはサンプルで、自分の内容は入力できません。",
@@ -13549,12 +13737,6 @@
       "fr": "Choisissez une option",
       "pt-br": "Escolha uma opção"
     },
-    "Wrong amount": {
-      "ja": "金額が違う",
-      "ko": "금액이 잘못됨",
-      "fr": "Montant incorrect",
-      "pt-br": "Valor errado"
-    },
     "Wrong person": {
       "ja": "宛先が違う",
       "ko": "수신자가 잘못됨",
@@ -13584,12 +13766,6 @@
       "ko": "동의하는 금액",
       "fr": "Montant que vous acceptez",
       "pt-br": "Valor com que você concorda"
-    },
-    "What happened": {
-      "ja": "状況の説明",
-      "ko": "문제 설명",
-      "fr": "Ce qui s’est passé",
-      "pt-br": "O que aconteceu"
     },
     "100,000 credits should have been taken off for tasks that failed in October.": {
       "ja": "10月に失敗したタスクの100,000クレジットが差し引かれていません。",

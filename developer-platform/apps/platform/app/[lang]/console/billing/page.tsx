@@ -2,7 +2,7 @@ import { ROUTES } from "@repo/shared/content/links";
 import { platformPage } from "@repo/shared/content/platform-pages";
 import { wordsFor } from "@repo/shared/content/translate";
 import { Head } from "@repo/shared/Head";
-import { Billing } from "../../../../src/components/console/Billing";
+import { Billing } from "../../../../src/components/console/billing/Billing";
 import { langOf } from "../../../../src/lang";
 
 export default async function BillingPage({
@@ -12,7 +12,7 @@ export default async function BillingPage({
   return (
     <>
       <Head page={platformPage(ROUTES.credits, lang)} />
-      <Billing words={wordsFor(lang, "shared", "billing")} />
+      <Billing words={wordsFor(lang, "shared", "console", "billing")} />
     </>
   );
 }
