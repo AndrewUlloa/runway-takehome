@@ -463,6 +463,49 @@ ${t("Everything here is simulated. The address is a fixed example, the secret si
 `,
   }),
   ...page({
+    path: ROUTES.terms,
+    title: "Changed terms",
+    summary:
+      "How the console could tell you about new terms, and ask you to agree.",
+    description: "See an example of how new terms could be announced.",
+    art: CONSOLE_ART,
+    related: [ROUTES.policy, ROUTES.console, ROUTES.credits],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("Runway's terms aren't really changing. This page shows how the console could tell you when they do.")}
+
+1. ${t("Compare each change with how it works now.")}
+2. ${t("See what pauses if you don't agree, and what keeps working.")}
+3. ${t("Agree, or come back before the date.")}
+
+${t("Existing keys keep working either way. Price changes wait until you agree.")}
+
+${linked("Choose an example to see another day, or how it works in an organization. [Policy] lists other decisions about your account.", ROUTES.policy)}
+
+${t("Everything here is made up. Your answer isn't saved and binds you to nothing.")}
+`,
+  }),
+  ...page({
+    path: ROUTES.emails,
+    title: "Email settings",
+    summary: "Choose what the console emails you about.",
+    description: "Try a proposal for email settings in the console.",
+    art: CONSOLE_ART,
+    related: [ROUTES.status, ROUTES.usage, ROUTES.console],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("Choose which emails you get. A few are always on, because you need them to keep your app running.")}
+
+- ${t("Slow requests: choose a model, a key and how slow is too slow.")}
+- ${linked("Problems at Runway: these follow the [API status] page.", ROUTES.status)}
+- ${t("Tips and developer updates: off until you turn them on.")}
+
+${t("You can also change the address. A code goes to the new one, and the old one works until you enter it.")}
+
+${t("Everything here is simulated. The addresses and the code are samples, no email is sent, and your choices last until you leave the page.")}
+`,
+  }),
+  ...page({
     path: ROUTES.policy,
     title: "Policy",
     summary:

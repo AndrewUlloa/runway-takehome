@@ -602,6 +602,31 @@ describe("translated pages", () => {
         "console",
         "webhooks",
       ],
+      "apps/platform/src/components/console/terms/ChangedTerms.tsx": [
+        "shared",
+        "console",
+        "terms",
+      ],
+      "apps/platform/src/components/console/terms/TermsNotice.tsx": [
+        "shared",
+        "console",
+        "terms",
+      ],
+      "apps/platform/src/components/console/emails/AddressDialog.tsx": [
+        "shared",
+        "console",
+        "emails",
+      ],
+      "apps/platform/src/components/console/emails/EmailSettings.tsx": [
+        "shared",
+        "console",
+        "emails",
+      ],
+      "apps/platform/src/components/console/emails/SlowDialog.tsx": [
+        "shared",
+        "console",
+        "emails",
+      ],
       "packages/shared/src/sim/settings.ts": ["shared", "console"],
       "apps/platform/src/components/console/routers/RouterPages.tsx": [
         "shared",

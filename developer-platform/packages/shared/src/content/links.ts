@@ -37,6 +37,8 @@ export const ROUTES = {
   retiring: "/console/retiring",
   policy: "/console/policy",
   webhooks: "/console/webhooks",
+  terms: "/console/terms",
+  emails: "/console/emails",
   help: "/console/help",
 } as const;
 
