@@ -1,5 +1,5 @@
 ---
-import { ROUTES } from "@repo/shared/content/links";
+import { type NavGroup, ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
 import { translator, wordsFor } from "@repo/shared/content/translate";
 import { LanguageMenu } from "@repo/shared/LanguageMenu";
@@ -12,30 +12,47 @@ import { AskButton } from "../components/ask/AskButton";
 import { AskPanel } from "../components/ask/AskPanel";
 import Sidebar from "../components/docs/Sidebar.astro";
 import { suggestions } from "../content/ask";
-import { findPage } from "../content/pages";
+import { findPage, resolve } from "../content/pages";
 import Base from "./Base.astro";
 
 interface Props {
   title?: string;
   description?: string;
   lang?: Lang;
+  /** The tab to mark in the header. */
+  section?: (typeof SITE_NAV)[number]["id"];
+  /** The sidebar of a section with pages of its own. */
+  groups?: readonly NavGroup[];
 }
 
-const { lang = "en" } = Astro.props;
+const { lang = "en", section = "docs", groups } = Astro.props;
 const t = translator(lang);
 const words = wordsFor(lang);
 const versions = findPage(Astro.url.pathname)?.versions ?? [];
 
 const askWords = wordsFor(lang, "shared", "ask");
-const SITE_NAV = ["Models", "API reference", "Releases"];
+const hasAsk = section !== "releases";
+const hasSidebar = section !== "releases";
+/** Until the docs home exists, the Quickstart stands in for it. */
+const home = resolve(ROUTES.home, lang) ?? localPath(ROUTES.quickstart, lang);
+const SITE_NAV = [
+  { id: "docs", label: "Docs", path: ROUTES.home },
+  { id: "models", label: "Models", path: ROUTES.models },
+  { id: "api", label: "API reference", path: "/api" },
+  { id: "releases", label: "Releases", path: "/releases" },
+] as const;
 ---
 
 <Base {...Astro.props}>
-<Shell lang={lang} navLabel={t("Docs")}>
+<Shell lang={lang} home={home} navLabel={t("Docs")}>
   <Fragment slot="header">
     <nav class="site-nav" aria-label={t("Site")}>
-      <a href={localPath(ROUTES.quickstart, lang)} aria-current="true">{t("Docs")}</a>
-      {SITE_NAV.map((label) => <span>{t(label)}</span>)}
+      {SITE_NAV.map(({ id, label, path }) => {
+        const href = id === "docs" ? home : resolve(path, lang);
+        return href
+          ? <a href={href} aria-current={id === section ? "true" : undefined}>{t(label)}</a>
+          : <span>{t(label)}</span>;
+      })}
     </nav>
     <div class="site-actions">
       <a class={buttonVariants()} data-slot="button" href={localPath(ROUTES.playground, lang)}>
@@ -47,13 +64,14 @@ const SITE_NAV = ["Models", "API reference", "Releases"];
       </a>
     </div>
   </Fragment>
-  <div class="ask-trigger" slot="header-end"><AskButton client:load words={askWords} /></div>
-  <Sidebar lang={lang} slot="sidebar" />
+  {hasAsk && <div class="ask-trigger" slot="header-end"><AskButton client:load words={askWords} /></div>}
+  {hasSidebar && <Sidebar lang={lang} groups={groups} slot="sidebar" />}
   <slot />
-  <Sidebar lang={lang} panel slot="menu" />
+  {hasSidebar && <Sidebar lang={lang} groups={groups} panel slot="menu" />}
   <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={localPath(ROUTES.keys, lang)} slot="menu-action">
     {t("Get an API key")}
   </a>
+  {hasAsk && (
     <div class="ask-column" slot="panel">
       <script is:inline>
         try {
@@ -64,6 +82,7 @@ const SITE_NAV = ["Models", "API reference", "Releases"];
       </script>
       <AskPanel client:load suggestions={suggestions(lang)} words={askWords} />
     </div>
+  )}
   {versions.length > 1 && <LanguageMenu client:load lang={lang} slot="language-menu" versions={versions} words={words} />}
   <ThemeSelect client:load slot="theme-select" words={words} />
   <ThemeSwitch client:load slot="theme-switch" words={words} />

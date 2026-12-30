@@ -90,11 +90,29 @@
       "fr": "Version de l’API",
       "pt-br": "Versão da API"
     },
+    "API versions": {
+      "ja": "APIのバージョン",
+      "ko": "API 버전",
+      "fr": "Versions de l’API",
+      "pt-br": "Versões da API"
+    },
+    "AWS Marketplace": {
+      "ja": "AWS Marketplace",
+      "ko": "AWS Marketplace",
+      "fr": "AWS Marketplace",
+      "pt-br": "AWS Marketplace"
+    },
     "Account": {
       "ja": "アカウント",
       "ko": "계정",
       "fr": "Compte",
       "pt-br": "Conta"
+    },
+    "Ad Localization": {
+      "ja": "Ad Localization",
+      "ko": "Ad Localization",
+      "fr": "Ad Localization",
+      "pt-br": "Ad Localization"
     },
     "Add simulated credits with a sample card.": {
       "ja": "サンプルのカードで、シミュレーション用のクレジットを追加します。",
@@ -125,6 +143,12 @@
       "ko": "오디오",
       "fr": "Audio",
       "pt-br": "Áudio"
+    },
+    "Autobilling": {
+      "ja": "自動チャージ",
+      "ko": "자동 충전",
+      "fr": "Rechargement automatique",
+      "pt-br": "Recarga automática"
     },
     "Before you start": {
       "ja": "始める前に",
@@ -204,6 +228,12 @@
       "fr": "Console",
       "pt-br": "Console"
     },
+    "Content moderation": {
+      "ja": "コンテンツの審査",
+      "ko": "콘텐츠 검토",
+      "fr": "Modération du contenu",
+      "pt-br": "Moderação de conteúdo"
+    },
     "Continue with Google or Apple, or use an email address and password.": {
       "ja": "GoogleかAppleで続けるか、メールアドレスとパスワードを使います。",
       "ko": "Google 또는 Apple로 계속하거나 이메일 주소와 비밀번호를 사용하세요.",
@@ -258,11 +288,23 @@
       "fr": "Documentation",
       "pt-br": "Documentação"
     },
+    "Docs home": {
+      "ja": "ドキュメントのホーム",
+      "ko": "문서 홈",
+      "fr": "Accueil de la documentation",
+      "pt-br": "Início da documentação"
+    },
     "Endpoint": {
       "ja": "エンドポイント",
       "ko": "엔드포인트",
       "fr": "Point de terminaison",
       "pt-br": "Endpoint"
+    },
+    "Enterprise": {
+      "ja": "Enterprise",
+      "ko": "Enterprise",
+      "fr": "Enterprise",
+      "pt-br": "Enterprise"
     },
     "Environments and expiry dates are proposals in this concept. The keys here are samples and cannot sign in to Runway.": {
       "ja": "環境と有効期限は、このコンセプトでの提案です。ここにあるキーはサンプルで、Runwayにはログインできません。",
@@ -348,11 +390,11 @@
       "fr": "Liste de mise en production",
       "pt-br": "Checklist de lançamento"
     },
-    "HTTP example": {
-      "ja": "HTTPの例",
-      "ko": "HTTP 예시",
-      "fr": "Exemple HTTP",
-      "pt-br": "Exemplo HTTP"
+    "HTTP errors": {
+      "ja": "HTTPエラー",
+      "ko": "HTTP 오류",
+      "fr": "Erreurs HTTP",
+      "pt-br": "Erros HTTP"
     },
     "Handling limits": {
       "ja": "上限への対応",
@@ -395,6 +437,12 @@
       "ko": "이미지",
       "fr": "Image",
       "pt-br": "Imagem"
+    },
+    "Inputs": {
+      "ja": "入力",
+      "ko": "입력",
+      "fr": "Entrées",
+      "pt-br": "Entradas"
     },
     "Inputs and uploads": {
       "ja": "入力とアップロード",
@@ -498,6 +546,12 @@
       "fr": "Gérer",
       "pt-br": "Gerenciar"
     },
+    "Marketing Stock Image": {
+      "ja": "Marketing Stock Image",
+      "ko": "Marketing Stock Image",
+      "fr": "Marketing Stock Image",
+      "pt-br": "Marketing Stock Image"
+    },
     "Menu": {
       "ja": "メニュー",
       "ko": "메뉴",
@@ -521,6 +575,12 @@
       "ko": "모델",
       "fr": "Modèles",
       "pt-br": "Modelos"
+    },
+    "Multi-Shot Video": {
+      "ja": "Multi-Shot Video",
+      "ko": "Multi-Shot Video",
+      "fr": "Multi-Shot Video",
+      "pt-br": "Multi-Shot Video"
     },
     "Name your first project. You can rename it later.": {
       "ja": "最初のプロジェクトに名前を付けます。後から変更できます。",
@@ -569,12 +629,6 @@
       "ko": "크레딧 부족",
       "fr": "Crédits insuffisants",
       "pt-br": "Créditos insuficientes"
-    },
-    "Official SDK": {
-      "ja": "公式SDK",
-      "ko": "공식 SDK",
-      "fr": "SDK officiel",
-      "pt-br": "SDK oficial"
     },
     "On this page": {
       "ja": "このページの内容",
@@ -636,6 +690,18 @@
       "fr": "Règles",
       "pt-br": "Políticas"
     },
+    "Previous": {
+      "ja": "前へ",
+      "ko": "이전",
+      "fr": "Précédent",
+      "pt-br": "Anterior"
+    },
+    "Previous and next pages": {
+      "ja": "前後のページ",
+      "ko": "이전 및 다음 페이지",
+      "fr": "Pages précédente et suivante",
+      "pt-br": "Páginas anterior e seguinte"
+    },
     "Price": {
       "ja": "料金",
       "ko": "가격",
@@ -648,6 +714,36 @@
       "fr": "Tarifs",
       "pt-br": "Preços"
     },
+    "Product Ad": {
+      "ja": "Product Ad",
+      "ko": "Product Ad",
+      "fr": "Product Ad",
+      "pt-br": "Product Ad"
+    },
+    "Product Campaign Image": {
+      "ja": "Product Campaign Image",
+      "ko": "Product Campaign Image",
+      "fr": "Product Campaign Image",
+      "pt-br": "Product Campaign Image"
+    },
+    "Product Swap": {
+      "ja": "Product Swap",
+      "ko": "Product Swap",
+      "fr": "Product Swap",
+      "pt-br": "Product Swap"
+    },
+    "Product UGC": {
+      "ja": "Product UGC",
+      "ko": "Product UGC",
+      "fr": "Product UGC",
+      "pt-br": "Product UGC"
+    },
+    "Professional outputs": {
+      "ja": "プロ向けの出力",
+      "ko": "전문가용 출력",
+      "fr": "Sorties professionnelles",
+      "pt-br": "Saídas profissionais"
+    },
     "Project": {
       "ja": "プロジェクト",
       "ko": "프로젝트",
@@ -659,6 +755,12 @@
       "ko": "프로젝트 및 환경",
       "fr": "Projets et environnements",
       "pt-br": "Projetos e ambientes"
+    },
+    "Projects and roles": {
+      "ja": "プロジェクトとロール",
+      "ko": "프로젝트 및 역할",
+      "fr": "Projets et rôles",
+      "pt-br": "Projetos e funções"
     },
     "Quickstart": {
       "ja": "クイックスタート",
@@ -690,6 +792,12 @@
       "fr": "Détails de la requête",
       "pt-br": "Detalhes da requisição"
     },
+    "Request tags": {
+      "ja": "リクエストのタグ",
+      "ko": "요청 태그",
+      "fr": "Étiquettes de requête",
+      "pt-br": "Tags de requisição"
+    },
     "Requests": {
       "ja": "リクエスト",
       "ko": "요청",
@@ -708,17 +816,17 @@
       "fr": "Les générations de cette démo sont simulées et renvoient des résultats d’exemple.",
       "pt-br": "As execuções desta demonstração são simuladas e retornam resultados de exemplo."
     },
-    "Runway CLI": {
-      "ja": "Runway CLI",
-      "ko": "Runway CLI",
-      "fr": "Runway CLI",
-      "pt-br": "Runway CLI"
-    },
     "Runway Dev docs": {
       "ja": "Runway Devのドキュメント",
       "ko": "Runway Dev 문서",
       "fr": "Documentation Runway Dev",
       "pt-br": "Documentação do Runway Dev"
+    },
+    "SDKs": {
+      "ja": "SDKs",
+      "ko": "SDKs",
+      "fr": "SDKs",
+      "pt-br": "SDKs"
     },
     "Sample apps": {
       "ja": "サンプルアプリ",
@@ -888,6 +996,12 @@
       "fr": "Cette démo a besoin de JavaScript, car elle s’exécute dans votre navigateur.",
       "pt-br": "Esta demonstração precisa de JavaScript, porque roda no seu navegador."
     },
+    "Troubleshooting": {
+      "ja": "トラブルシューティング",
+      "ko": "문제 해결",
+      "fr": "Dépannage",
+      "pt-br": "Solução de problemas"
+    },
     "Try a prompt, see its price and copy the request as code. Runs are simulated.": {
       "ja": "プロンプトを試し、料金を確認して、リクエストをコードとしてコピーできます。実行はシミュレーションです。",
       "ko": "프롬프트를 사용해 보고, 가격을 확인하고, 요청을 코드로 복사하세요. 실행은 시뮬레이션입니다.",
@@ -899,6 +1013,12 @@
       "ko": "{date} 업데이트",
       "fr": "Mis à jour le {date}",
       "pt-br": "Atualizado em {date}"
+    },
+    "Upload a file": {
+      "ja": "ファイルをアップロード",
+      "ko": "파일 업로드",
+      "fr": "Importer un fichier",
+      "pt-br": "Enviar um arquivo"
     },
     "Upscale and HDR": {
       "ja": "アップスケールとHDR",
@@ -924,6 +1044,12 @@
       "fr": "Règles d’utilisation par modèle",
       "pt-br": "Regras de uso por modelo"
     },
+    "Usage tiers": {
+      "ja": "利用ティア",
+      "ko": "사용 티어",
+      "fr": "Paliers d’utilisation",
+      "pt-br": "Níveis de uso"
+    },
     "Using the API": {
       "ja": "APIの使い方",
       "ko": "API 사용하기",
@@ -942,6 +1068,12 @@
       "fr": "Envie d’essayer d’abord ?",
       "pt-br": "Quer experimentar primeiro?"
     },
+    "Warnings and appeals": {
+      "ja": "警告と異議申し立て",
+      "ko": "경고 및 이의 제기",
+      "fr": "Avertissements et recours",
+      "pt-br": "Avisos e recursos"
+    },
     "Webhooks": {
       "ja": "Webhook",
       "ko": "웹훅",
@@ -959,6 +1091,12 @@
       "ko": "Workflows",
       "fr": "Workflows",
       "pt-br": "Workflows"
+    },
+    "Workspace reporting": {
+      "ja": "ワークスペースのレポート",
+      "ko": "워크스페이스 보고서",
+      "fr": "Rapports de l’espace de travail",
+      "pt-br": "Relatórios do workspace"
     },
     "You are at your limit, so the task's status is `THROTTLED`. It starts when a slot opens, so there is nothing to resend.": {
       "ja": "上限に達しているため、タスクの状態は`THROTTLED`です。枠が空くと始まるため、再送信は不要です。",
@@ -1031,6 +1169,18 @@
       "ko": "{page} · Runway Dev 콘셉트",
       "fr": "{page} · Concept Runway Dev",
       "pt-br": "{page} · Conceito Runway Dev"
+    },
+    "Table": {
+      "ja": "表",
+      "ko": "표",
+      "fr": "Tableau",
+      "pt-br": "Tabela"
+    },
+    "Required": {
+      "ja": "必須",
+      "ko": "필수",
+      "fr": "Obligatoire",
+      "pt-br": "Obrigatório"
     }
   },
   "controls": {
@@ -1100,6 +1250,12 @@
       "fr": "Obtenir une clé API",
       "pt-br": "Obter chave de API"
     },
+    "HTTP example": {
+      "ja": "HTTPの例",
+      "ko": "HTTP 예시",
+      "fr": "Exemple HTTP",
+      "pt-br": "Exemplo HTTP"
+    },
     "Language": {
       "ja": "言語",
       "ko": "언어",
@@ -1112,6 +1268,18 @@
       "fr": "Clair",
       "pt-br": "Claro"
     },
+    "More": {
+      "ja": "その他",
+      "ko": "더 보기",
+      "fr": "Plus",
+      "pt-br": "Mais"
+    },
+    "More code languages": {
+      "ja": "その他のコード言語",
+      "ko": "다른 코드 언어",
+      "fr": "Autres langages de code",
+      "pt-br": "Outras linguagens de código"
+    },
     "More ways to use this page": {
       "ja": "このページのその他の使い方",
       "ko": "이 페이지를 사용하는 다른 방법",
@@ -1123,6 +1291,18 @@
       "ko": "아니요",
       "fr": "Non",
       "pt-br": "Não"
+    },
+    "Official SDK": {
+      "ja": "公式SDK",
+      "ko": "공식 SDK",
+      "fr": "SDK officiel",
+      "pt-br": "SDK oficial"
+    },
+    "Runway CLI": {
+      "ja": "Runway CLI",
+      "ko": "Runway CLI",
+      "fr": "Runway CLI",
+      "pt-br": "Runway CLI"
     },
     "Thanks. This demo doesn't send your answer.": {
       "ja": "ありがとうございます。このデモでは回答は送信されません。",

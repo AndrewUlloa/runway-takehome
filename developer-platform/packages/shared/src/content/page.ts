@@ -8,6 +8,21 @@ import { type Translate, translator } from "./translate";
 /** When the texts last changed. */
 export const UPDATED = "2026-12-29";
 
+/** What kind of page it is. Search groups its results by this. */
+export const PAGE_TYPES = {
+  home: "Docs home",
+  quickstart: "Quickstart",
+  guide: "Guide",
+  concept: "Concept",
+  model: "Model",
+  recipe: "Recipe",
+  reference: "Reference",
+  policy: "Policy",
+  release: "Release",
+  platform: "Platform",
+} as const;
+export type PageType = keyof typeof PAGE_TYPES;
+
 export interface Page {
   path: string;
   lang: Lang;
@@ -19,11 +34,16 @@ export interface Page {
   /** One line for llms.txt. */
   summary: string;
   updated: string;
+  type: PageType;
   schema: "TechArticle" | "WebPage";
   /** The link image, named in imagery/pages.json, and what its alt text says. */
   art: { file: string; alt: Partial<Record<Lang, string>> & { en: string } };
   markdown: string;
 }
+
+/** A page's Markdown copy. The docs home has no name of its own to add to. */
+export const markdownPath = (path: string) =>
+  path === "/" ? "/index.md" : `${path}.md`;
 
 export const versionsOf = (path: string, langs: readonly Lang[] = LANGS) =>
   langs.map((lang) => ({ lang, path: localPath(path, lang) }));
@@ -70,6 +90,7 @@ export const page = ({
       summary,
       art: entry.art,
       updated: UPDATED,
+      type: "platform",
       schema: "WebPage",
       markdown: markdownPage({
         title,

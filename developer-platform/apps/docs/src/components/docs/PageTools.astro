@@ -1,0 +1,66 @@
+---
+import { CopyButton } from "@repo/shared/CopyButton";
+import type { Lang } from "@repo/shared/content/locales";
+import { markdownPath } from "@repo/shared/content/page";
+import { longDate, translator, wordsFor } from "@repo/shared/content/translate";
+import type { Language } from "@repo/shared/sim/code";
+// "On this page", copy and the date. It is drawn twice: "bar" goes under the
+// title in a narrow window, and "aside" is the column beside the article.
+import { ChevronDown } from "lucide-react";
+import { CopyPage } from "./CopyPage";
+import Toc from "./Toc.astro";
+
+interface Props {
+  place: "bar" | "aside";
+  lang: Lang;
+  /** The page's address. */
+  path: string;
+  markdown: string;
+  /** As YYYY-MM-DD. */
+  updated: string;
+  headings: readonly { id: string; label: string }[];
+  install?: Record<Language, string>;
+}
+
+const { place, lang, path, markdown, updated, headings, install } = Astro.props;
+const t = translator(lang);
+const words = wordsFor(lang);
+const [beforeDate, afterDate] = t("Updated {date}").split("{date}");
+const href = markdownPath(path);
+const hasToc = headings.length > 0;
+---
+
+{place === "bar" ? (
+  <Fragment>
+    <div class="inline-actions">
+      <CopyPage client:load href={href} markdown={markdown} words={words} />
+      <p class="updated">{beforeDate}<time datetime={updated}>{longDate(updated, lang)}</time>{afterDate}</p>
+    </div>
+    {hasToc && (
+      <div class="toc-bar" data-label={t("On this page")}>
+        <details>
+          <summary><span>{t("On this page")}</span><ChevronDown aria-hidden size={16} strokeWidth={1.5} /></summary>
+          <nav aria-label={t("On this page")}><Toc headings={headings} install={install} /></nav>
+        </details>
+        <div class="toc-copy">
+          <CopyButton client:load iconOnly size="attached" variant="attached" label={t("Copy for LLMs")} text={markdown} words={words} />
+        </div>
+      </div>
+    )}
+  </Fragment>
+) : (
+  <aside class="aside" aria-label={t("Page tools")}>
+    {hasToc && (
+      <nav aria-labelledby="toc-title">
+        <h2 id="toc-title">{t("On this page")}</h2>
+        <Toc headings={headings} install={install} />
+      </nav>
+    )}
+    <CopyPage client:load href={href} markdown={markdown} words={words} />
+    <p class="updated">{beforeDate}<time datetime={updated}>{longDate(updated, lang)}</time>{afterDate}</p>
+  </aside>
+)}
+
+<script>
+  import "./toc-watch";
+</script>
