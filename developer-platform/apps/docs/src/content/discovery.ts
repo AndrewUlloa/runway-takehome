@@ -136,6 +136,7 @@ ${entry(ROUTES.credits)}
 ${entry(ROUTES.keys)}
 ${entry(ROUTES.console)}
 ${entry(ROUTES.usage)}
+${entry(ROUTES.performance)}
 ${entry(ROUTES.requests)}
 ${entry(ROUTES.routers)}
 ${entry(ROUTES.settings)}
