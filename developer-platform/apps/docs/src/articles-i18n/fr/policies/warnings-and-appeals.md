@@ -20,7 +20,7 @@ Trop de requêtes bloquées entraînent une suspension. Les conditions de Runway
 | | |
 | --- | --- |
 | Signalement | Quelques requêtes ont été bloquées. Vous voyez lesquelles, et rien ne change. |
-| Avertissement | Cela continue. Vous voyez ce qu’il faut corriger, et avant quand. |
+| Avertissement | Cela continue. Vous voyez ce qu’il faut corriger. |
 | Modèle restreint | Vous ne pouvez plus utiliser un modèle. Les autres fonctionnent toujours. |
 | Suspension | Toutes les clés cessent de fonctionner |
 
@@ -44,4 +44,4 @@ Avec les étapes proposées, vous pourriez aussi contester un avertissement ou u
 4. Dites ce qui s’est passé, ce que vous avez changé et comment vous éviterez que cela se reproduise.
 
 > [!WARNING] Ce qu’implique un refus
-> Si le réexamen est refusé, Runway résilie l’offre sans remboursement, et vous perdez le compte et ses fichiers. Gardez des copies de vos résultats dans votre propre stockage.
+> Si le réexamen est refusé, Runway résilie l’offre sans remboursement. Vous ne pouvez plus utiliser vos crédits restants, et vous perdez le compte et ses fichiers. Gardez des copies de vos résultats dans votre propre stockage.
