@@ -80,7 +80,7 @@ export function Dialog({
   status = "",
   offline = false,
 }: Props) {
-  const { t } = useText();
+  const { t, textLang } = useText();
   const reason = t("You can do this when you're connected again.");
   const popup = useRef<HTMLDivElement>(null);
   const shown = useRef<string>(undefined);
@@ -140,6 +140,7 @@ export function Dialog({
             })
           }
           initialFocus={start}
+          lang={textLang}
           ref={popup}
         >
           <div

@@ -7,20 +7,14 @@ updated: 2026-12-30
 ---
 
 ```cards
-[Get a first result](/guides/quickstart): Send one prompt and download a five-second clip. {start-from-an-image}
-[Choose a model](/guides/choose-a-model): Compare price, length and inputs. {choose-a-model}
-[Go live](/guides/go-live): Check limits, errors and storage before launch. {go-live}
+[Get a first result](/guides/quickstart): Send one prompt and download a five-second clip. {first-result}
+[Choose a model](/guides/choose-a-model): Compare price, length and inputs across 91 models. {choose-a-model-card}
+[See what changed](/releases): New models and features, and anything that is going away. {what-changed}
 ```
 
 ## Browse the docs
 
 ::browse
-
-## Latest changes
-
-::latest
-
-[See every change](/changelog)
 
 ## Build with an AI tool
 
@@ -29,3 +23,9 @@ updated: 2026-12-30
 [Connect the MCP](/guides/mcp): Let your agent look up tasks, prices and limits.
 [Read llms.txt](/llms.txt): Every page here as plain text, for any assistant.
 ```
+
+## Latest changes
+
+::latest
+
+[See every change](/changelog)

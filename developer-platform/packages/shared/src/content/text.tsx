@@ -48,6 +48,9 @@ export function textFor(words?: Words) {
     });
   return {
     lang,
+    /** Set where the text is still in English on a page in another language, so
+     * that a screen reader uses the right voice. */
+    textLang: words?.formats,
     t,
     credits: (amount: number) =>
       count(amount, "{count} credit", "{count} credits"),
@@ -96,9 +99,16 @@ export function useText(words?: Words) {
 export const localized = <Props extends object>(Part: ComponentType<Props>) =>
   function Localized({ words, ...props }: Props & { words?: Words }) {
     const around = useContext(Language);
+    const part = <Part {...(props as unknown as Props)} />;
     return (
       <Language value={words ?? around}>
-        <Part {...(props as unknown as Props)} />
+        {words?.formats ? (
+          <div className="contents" lang={words.formats}>
+            {part}
+          </div>
+        ) : (
+          part
+        )}
       </Language>
     );
   };

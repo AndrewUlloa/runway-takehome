@@ -54,7 +54,7 @@ export function Combobox({
   trigger,
   disabled,
 }: Props) {
-  const { t } = useText();
+  const { t, textLang } = useText();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const input = useRef<HTMLInputElement>(null);
@@ -85,6 +85,7 @@ export function Combobox({
           sideOffset={6}
         >
           <Base.Popup
+            lang={textLang}
             aria-label={heading}
             className={cn(...popup, "w-80 gap-2 p-2! max-sm:px-4!", sheetPopup)}
             data-slot="combobox"

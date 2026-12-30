@@ -327,6 +327,33 @@ ${linked("See your keys in [API keys].", ROUTES.keys)}
 `,
   }),
   ...page({
+    path: ROUTES.contract,
+    title: "Billing with a contract",
+    summary:
+      "Committed credits, invoices and renewal, for an organization that pays by contract.",
+    description: "See contract billing in a sample organization.",
+    art: CONSOLE_ART,
+    related: [ROUTES.credits, ROUTES.usage, ROUTES.security],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("Some organizations agree to a number of credits for a year and pay by invoice.")} ${t("This page shows how much of it is used.")}
+
+- **${t("Extra use")}.** ${t("Going over doesn't stop requests. Extra use is invoiced each month, unless you set a hard cap.")}
+- **${t("Invoices")}.** ${t("Pay by bank transfer. The bank details are only on the invoice.")}
+- **${t("Renewal")}.** ${t("Ending the contract needs notice in writing. No button here ends it.")}
+
+## ${t("When an invoice is overdue")}
+
+${t("Requests still work at first. After 30 days, access can be suspended, with at least 10 days' notice.")} ${t("An amount that's being checked doesn't lead to suspension.")}
+
+${t("Choose an example to see the page on another day, such as when an invoice is overdue.")}
+
+${t("This page is a proposal. The contract, invoices and prices are made up, and nothing can be paid here.")}
+
+${linked("For credits you buy ahead, see [Billing].", ROUTES.credits)}
+`,
+  }),
+  ...page({
     path: ROUTES.logIn,
     title: "Log in",
     summary: "Log in with Google, Apple or your email address and password.",
@@ -341,6 +368,33 @@ ${t("After an email about a login from a new device, you can confirm that it was
 ${t("This demo fills in sample details and never accepts real ones.")}
 
 ${linked("Forgot your password? [Reset it]. New here? [Create your account].", ROUTES.resetPassword, ROUTES.signUp)}
+`,
+  }),
+  ...page({
+    path: ROUTES.companyLogIn,
+    title: "Log in with your company",
+    summary:
+      "Log in through your company's login provider, or with a recovery code.",
+    description: "Try company login with sample details.",
+    art: CONSOLE_ART,
+    related: [ROUTES.logIn, ROUTES.security, ROUTES.support],
+    langs: ["en"],
+    body: (t, linked) => `
+1. ${t("Enter your work email.")}
+2. ${t("Log in on your company's page, such as Okta.")}
+3. ${t("You come back here. The first time, you see your role and projects.")}
+
+${t("If your company hasn't added you yet, you can ask for access.")}
+
+## ${t("Recovery codes")}
+
+${t("If the login provider doesn't answer, an owner can use a recovery code and a second code from their email. Each recovery code works once.")} ${t("After 5 wrong codes, they stop working for an hour.")} ${t("API keys keep working.")}
+
+${t("Choose an example at the bottom of the page to see what else can happen, such as a provider that is down.")}
+
+${t("This page is a proposal. It fills in sample details, never accepts real ones and sends no email.")}
+
+${linked("Set it up in [Security].", ROUTES.security)}
 `,
   }),
   ...page({

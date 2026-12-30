@@ -53,6 +53,7 @@ export type Change =
   | { what: "removed"; name: string }
   | { what: "join-as"; role: Role }
   | { what: "codes-replaced" }
+  | { what: "code-used" }
   | { what: "rule-scheduled" | "rule-moved"; startsAt: number }
   | { what: "rule-changed" }
   | { what: "rule-started"; keys: number }

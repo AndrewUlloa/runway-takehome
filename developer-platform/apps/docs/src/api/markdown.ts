@@ -81,9 +81,21 @@ export const samplesMarkdown = (code: Reference["code"]) =>
 
 export function operationMarkdown(page: Reference) {
   const { sections, picker, response, errors, examples, notes = [] } = page;
+  const { costs } = page;
+  const priced = (tag: string) => {
+    const { credits, note } = costs?.[tag] ?? {};
+    return [
+      ...(credits
+        ? [t("Costs {credits} credits.", { credits: String(credits) })]
+        : []),
+      ...(note ? [note] : []),
+    ].join(" ");
+  };
   const requests = Object.entries(page.variants ?? {}).flatMap(([tag, code]) =>
     "json" in code && typeof code.json === "string"
-      ? [`- \`${tag}\`: \`${JSON.stringify(JSON.parse(code.json))}\``]
+      ? [
+          `- \`${tag}\`: \`${JSON.stringify(JSON.parse(code.json))}\` ${priced(tag)}`.trim(),
+        ]
       : [],
   );
   const body = [
@@ -112,6 +124,9 @@ export function operationMarkdown(page: Reference) {
         ({ status, title, body }) =>
           `### ${t("{status} response", { status: String(status) })}${title ? `: ${title}` : ""}\n\n${json(body)}`,
       ),
+    ...(page.costs?.[picker?.first ?? ""]?.note
+      ? [page.costs[picker?.first ?? ""].note]
+      : []),
     `## ${t("Errors")}`,
     errors
       .map(({ status, text, rows, groups }) =>

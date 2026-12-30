@@ -578,7 +578,7 @@ button.project > svg {
   border-block-end: 1px solid var(--color-border-default);
 }
 
-.request-cards a {
+.request-cards :is(a, button) {
   display: flex;
   align-items: center;
   gap: var(--space-16);
@@ -588,7 +588,7 @@ button.project > svg {
   text-decoration: none;
 }
 
-.request-cards a > svg {
+.request-cards :is(a, button) > svg {
   flex: none;
   color: var(--color-text-secondary);
 }
@@ -1274,7 +1274,7 @@ button.project > svg {
   .chips button::after {
     content: "";
     position: absolute;
-    inset: -10px -8px -10px -4px;
+    inset: -10px;
   }
 }
 
@@ -1545,5 +1545,118 @@ button.project > svg {
 
   .code-buttons > [data-slot="button"] {
     flex: 1 0 100%;
+  }
+}
+
+.example-chooser {
+  display: grid;
+  padding: var(--space-16);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-inset);
+}
+
+.example-chooser + .notice {
+  margin-block-start: 0;
+}
+
+.example-chooser [data-slot="select-trigger"] {
+  max-width: 320px;
+}
+
+.auth .example-chooser [data-slot="select-trigger"] {
+  max-width: none;
+}
+
+.auth button.text-link {
+  color: var(--color-text-accent);
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+
+.contract-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-32);
+}
+
+.contract-use {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.share-bar {
+  display: block;
+  overflow: hidden;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-selected);
+}
+
+.share-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-action-primary);
+}
+
+@media (forced-colors: active) {
+  :is(.share-bar, .meter > div) {
+    border: 1px solid CanvasText;
+  }
+
+  :is(.share-bar, .meter > div) > span {
+    background: Highlight;
+    forced-color-adjust: none;
+  }
+}
+
+.figures[data-kind="contract-projects"] tbody :is(th, td):nth-child(2) {
+  width: 100%;
+}
+
+.figures[data-kind="contract-projects"] tbody th {
+  min-width: 160px;
+  white-space: nowrap;
+}
+
+.figures[data-kind="contract-projects"] [data-number] {
+  min-width: 72px;
+}
+
+.figures[data-kind="invoices"] :is(th, td):last-child {
+  width: 32px;
+}
+
+.request-cards button {
+  width: 100%;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: start;
+  cursor: pointer;
+}
+
+.request-cards button[aria-disabled="true"] {
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+@media (width >= 1024px) {
+  .contract-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-64);
+  }
+}
+
+@media (width < 768px) {
+  .figures[data-kind="contract-projects"] tbody :is(th, td):nth-child(2) {
+    display: none;
+  }
+
+  .figures[data-kind="contract-projects"] tbody th {
+    width: 100%;
+    min-width: 0;
+    white-space: normal;
   }
 }

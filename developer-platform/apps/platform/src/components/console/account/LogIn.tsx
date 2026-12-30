@@ -51,6 +51,13 @@ export const LogIn = localized(function LogIn() {
         <Button blocked={busy} onClick={enter} size="lg" variant="secondary">
           {t("Continue with Apple")}
         </Button>
+        <ButtonLink
+          href={to(ROUTES.companyLogIn)}
+          size="lg"
+          variant="secondary"
+        >
+          {t("Log in with your company")}
+        </ButtonLink>
       </div>
       <p className="divider">{t("or use your email")}</p>
       <Input

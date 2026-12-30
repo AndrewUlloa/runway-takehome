@@ -23,7 +23,9 @@ export function NavLink({
   href: string;
   children: ReactNode;
 }) {
-  const page = useSelectedLayoutSegment();
+  const segment = useSelectedLayoutSegment();
+  // Billing for an organization with a contract.
+  const page = segment === "contract" ? "billing" : segment;
   const environment = useEnvironment();
   const last = href.split("/").at(-1) ?? "";
   const target = last === "console" ? null : last;
