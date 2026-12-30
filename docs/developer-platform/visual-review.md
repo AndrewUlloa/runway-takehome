@@ -325,6 +325,16 @@ Numbers in brackets are the defects above. "Earlier build" means it was compared
 
 **Second check.** I looked at the 16 redone translations, 20 new English images and 20 new English videos. No first line ends on a short word. The English titles are the same as the page titles in ffdb0ea, and the home label is "Docs" in each language. Each video is 1200 by 630, 5 seconds long, and starts and ends on the same picture as its image, so it loops cleanly. I viewed five frames of each video, not every frame.
 
+### Translated share videos, sample of 43, 30 December 2026
+
+Ten pages in Japanese, Korean, French and Portuguese, and three English replacements, from `og-translations/videos-sample/`. Checked from decoded frames, not by watching playback. All are 1200×630, 24 frames a second, 120 frames, 5 seconds, 187 to 274 KB, with no sound track.
+
+- Repeat: passes. No shape or color jumps between the last frame and the first in the three pages with the largest change. The average change is 0.7 to 1.1 gray levels out of 255, after grain is averaged out. In the 900 KB videos it is about 0.5. The largest step inside the same videos is 0.5 to 1.4.
+- Grain: passes. At twice full size, the last frame of Act-Two, PixVerse V7 and MiniMax H3 has even, fine grain and smooth color, with no blocks. The most detail lost from start to end is 14%, on Act-Two in Korean. No video gets blockier toward the end.
+- Titles: pass. All 40 translated titles have the same words and line breaks as their stills. The three English titles are clean, but there was no still in the folder to compare them with.
+
+One small point: movement is uneven in the softer files. In the pages with drums, branches and rings, and in Act-Two, 40% to 47% of all change falls on one frame in every four, where 25% would be even and the 900 KB videos have about 30%. The first four frames hardly move, and then the picture steps by about one gray level on average, most at the edges. It may show as a faint stutter at the start.
+
 ## Results
 
 Recorded per flow ID and screen size, in release order. The first-call demo waits on DOC-1, KEY-1 and PLY-1 to PLY-4, so those come first.
