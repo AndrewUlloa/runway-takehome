@@ -20,6 +20,7 @@ import { Gift, Layers, Link } from "lucide-react";
 import { useRef, useState } from "react";
 import { GiftDialog } from "./GiftDialog";
 import { useRequest } from "./hooks";
+import { useRoleStop } from "./Role";
 import {
   type Choices,
   capital,
@@ -42,6 +43,8 @@ export function ShareButton({
 }) {
   const { t, to } = useText();
   const [open, setOpen] = useState<"link" | "gift" | null>(null);
+  const linkStop = useRoleStop("share");
+  const giftStop = useRoleStop("gift");
   const button = useRef<HTMLButtonElement>(null);
   const dialog = {
     onClose: () => setOpen(null),
@@ -63,13 +66,19 @@ export function ShareButton({
           }
         />
         <DropdownMenuContent align="end">
-          <DropdownMenuItem onClick={() => setOpen("link")}>
+          <DropdownMenuItem
+            disabled={linkStop !== null}
+            onClick={() => setOpen("link")}
+          >
             <Link aria-hidden size={16} strokeWidth={1.5} />
-            {t("Create a share link")}
+            <ItemText reason={linkStop}>{t("Create a share link")}</ItemText>
           </DropdownMenuItem>
-          <DropdownMenuItem onClick={() => setOpen("gift")}>
+          <DropdownMenuItem
+            disabled={giftStop !== null}
+            onClick={() => setOpen("gift")}
+          >
             <Gift aria-hidden size={16} strokeWidth={1.5} />
-            {t("Send with gift credits")}
+            <ItemText reason={giftStop}>{t("Send with gift credits")}</ItemText>
           </DropdownMenuItem>
           <DropdownMenuItem render={<a href={to(ROUTES.shared)} />}>
             <Layers aria-hidden size={16} strokeWidth={1.5} />
@@ -82,6 +91,23 @@ export function ShareButton({
     </>
   );
 }
+
+/** A menu can't hold a separate note, so the reason is part of the item. */
+const ItemText = ({
+  reason,
+  children,
+}: {
+  reason: string | null;
+  children: string;
+}) =>
+  reason ? (
+    <span className="grid max-w-60 py-1.5">
+      {children}
+      <span className="text-secondary text-text-secondary">{reason}</span>
+    </span>
+  ) : (
+    children
+  );
 
 interface Props {
   /** The result, or the first one of a comparison. */

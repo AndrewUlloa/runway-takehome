@@ -12,7 +12,6 @@ import {
   type Person,
   peopleOf,
   viewerOf,
-  whoMay,
   workingKeysOf,
 } from "@repo/shared/sim/organization";
 import { projectsOf } from "@repo/shared/sim/projects";
@@ -38,6 +37,7 @@ import { useOnline } from "../../playground/hooks";
 import { Loading, Message } from "../Message";
 import { Notice } from "../Notice";
 import { Offline } from "../Offline";
+import { RoleNote } from "../RoleNote";
 import { SampleButton } from "../SampleButton";
 import { type Console, useClock, useConsole } from "../use-console";
 import { setQuery, useQuery } from "../use-query";
@@ -299,13 +299,11 @@ function Team({ state }: Console) {
               organization,
             })}
           </p>
-          {!manages && (
-            <p className="text-secondary">
-              {t("{people} can invite people and change roles.", {
-                people: list(whoMay(state, "people").map(({ name }) => name)),
-              })}
-            </p>
-          )}
+          <RoleNote ability="people" state={state}>
+            {(people) =>
+              t("{people} can invite people and change roles.", { people })
+            }
+          </RoleNote>
         </div>
         {manages && (
           <Button

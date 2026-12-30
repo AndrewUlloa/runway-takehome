@@ -1,5 +1,6 @@
 import { useText } from "@repo/shared/content/text";
 import { type CapUse, monthOf } from "@repo/shared/sim/console/ledger";
+import { viewerOf } from "@repo/shared/sim/organization";
 import type { Project } from "@repo/shared/sim/projects";
 import { changeSettings, settingsOf } from "@repo/shared/sim/settings";
 import { updateDemo } from "@repo/shared/sim/use-demo";
@@ -19,10 +20,19 @@ interface Props {
   /** When the cap is reached at this week's pace, if that's this month. */
   reachedAt: number | null;
   online: boolean;
+  /** Their role can change it. */
+  allowed: boolean;
   now: number;
 }
 
-export function CapSection({ project, use, reachedAt, online, now }: Props) {
+export function CapSection({
+  project,
+  use,
+  reachedAt,
+  online,
+  allowed,
+  now,
+}: Props) {
   const { t, number, credits, monthDay, month } = useText();
   const { cap, used, stoppedAt, resetsAt } = use;
   const saved = cap === null ? "" : number(cap);
@@ -96,7 +106,11 @@ export function CapSection({ project, use, reachedAt, online, now }: Props) {
         changeSettings(state, project.id, {
           caps: [
             ...settingsOf(state, project.id).caps,
-            { at: Date.now(), credits: typed },
+            {
+              at: Date.now(),
+              credits: typed,
+              by: viewerOf(state).name,
+            },
           ],
         }),
       );
@@ -191,70 +205,72 @@ export function CapSection({ project, use, reachedAt, online, now }: Props) {
       <p className="row-body">
         {t("This counts every request right away. Usage updates every hour.")}
       </p>
-      <form
-        className="form"
-        noValidate
-        onSubmit={(event) => {
-          event.preventDefault();
-          submit();
-        }}
-      >
-        <Input
-          aria-describedby={`cap-hint${warning ? " cap-warning" : ""}`}
-          disabled={!online}
-          error={error}
-          hint={
-            typed === null
-              ? `${t("Leave this empty for no cap.")} ${t("With a cap, we email you at 80% and when it's reached.")} ${t("New requests then fail with a 402 error.")}`
-              : `${t("We'll email you at 80% and when the cap is reached.")} ${t("New requests then fail with a 402 error.")} ${t("Playground runs paid with trial or daily credits still work.")}`
-          }
-          id="cap"
-          inputMode="numeric"
-          label={t("Cap in credits")}
-          maxLength={MAX_CAP_LENGTH}
-          onBlur={() => {
-            if (typeof typed === "number") setDraft(number(typed));
+      {allowed && (
+        <form
+          className="form"
+          noValidate
+          onSubmit={(event) => {
+            event.preventDefault();
+            submit();
           }}
-          onChange={(event) => {
-            setDraft(event.target.value);
-            setTried(false);
-          }}
-          placeholder={t("No cap")}
-          readOnly={busy}
-          value={draft}
-        />
-        {warning && (
-          <div id="cap-warning">
-            <Alert title={warning.title} tone={warning.tone}>
-              {warning.body}
-            </Alert>
-          </div>
-        )}
-        <div className="setting-actions">
-          <Button
-            blocked={busy || !edited || !online}
-            busy={busy}
-            size="page"
-            type="submit"
-            variant={edited ? "primary" : "secondary"}
-          >
-            {busy
-              ? t("Saving…")
-              : stops
-                ? t("Save and stop requests")
-                : failed
-                  ? t("Try again")
-                  : edited && typed === null
-                    ? t("Remove cap")
-                    : t("Save cap")}
-          </Button>
-          {edited && !busy && (
-            <Button onClick={undo} size="page" variant="ghost">
-              {t("Undo")}
-            </Button>
+        >
+          <Input
+            aria-describedby={`cap-hint${warning ? " cap-warning" : ""}`}
+            disabled={!online}
+            error={error}
+            hint={
+              typed === null
+                ? `${t("Leave this empty for no cap.")} ${t("With a cap, we email you at 80% and when it's reached.")} ${t("New requests then fail with a 402 error.")}`
+                : `${t("We'll email you at 80% and when the cap is reached.")} ${t("New requests then fail with a 402 error.")} ${t("Playground runs paid with trial or daily credits still work.")}`
+            }
+            id="cap"
+            inputMode="numeric"
+            label={t("Cap in credits")}
+            maxLength={MAX_CAP_LENGTH}
+            onBlur={() => {
+              if (typeof typed === "number") setDraft(number(typed));
+            }}
+            onChange={(event) => {
+              setDraft(event.target.value);
+              setTried(false);
+            }}
+            placeholder={t("No cap")}
+            readOnly={busy}
+            value={draft}
+          />
+          {warning && (
+            <div id="cap-warning">
+              <Alert title={warning.title} tone={warning.tone}>
+                {warning.body}
+              </Alert>
+            </div>
           )}
-        </div>
-      </form>
+          <div className="setting-actions">
+            <Button
+              blocked={busy || !edited || !online}
+              busy={busy}
+              size="page"
+              type="submit"
+              variant={edited ? "primary" : "secondary"}
+            >
+              {busy
+                ? t("Saving…")
+                : stops
+                  ? t("Save and stop requests")
+                  : failed
+                    ? t("Try again")
+                    : edited && typed === null
+                      ? t("Remove cap")
+                      : t("Save cap")}
+            </Button>
+            {edited && !busy && (
+              <Button onClick={undo} size="page" variant="ghost">
+                {t("Undo")}
+              </Button>
+            )}
+          </div>
+        </form>
+      )}
       <p className="visually-hidden" role="status">
         {busy
           ? t("Saving…")

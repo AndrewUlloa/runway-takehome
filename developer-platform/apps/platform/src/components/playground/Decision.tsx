@@ -3,7 +3,9 @@
 import { CopyButton } from "@repo/shared/CopyButton";
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
+import { may, viewerOf } from "@repo/shared/sim/organization";
 import { CLAIMED, removedLinks } from "@repo/shared/sim/sample-links";
+import { SAMPLE_PERSON } from "@repo/shared/sim/store";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Dialog } from "@repo/shared/ui/dialog";
@@ -15,6 +17,7 @@ import { AppealDialog, CounterNoticeDialog } from "./AnswerDialogs";
 import { useRequest } from "./hooks";
 import { ListPage } from "./List";
 import { CLAIM, CLAIMANT, REPORT } from "./ReportDialog";
+import { RoleNote } from "./Role";
 import { Facts, Outcome } from "./ShareFields";
 import { RESTORED, RESTORED_CLAIM, sharePath } from "./shares";
 
@@ -54,8 +57,10 @@ export const Decision = localized(function Decision() {
   const example = EXAMPLES.find((one) => one === chosen) ?? "removed";
   if (!state) return null;
   const own = removedLinks(state).find(({ id }) => id === query.get("page"));
+  const viewer = viewerOf(state);
   return own ? (
     <DecisionPage
+      answerable={viewer.name === SAMPLE_PERSON || may(viewer, "people")}
       answered={own.answered}
       example={own.why === "claim" ? "claim" : "removed"}
       key={own.id}
@@ -70,11 +75,15 @@ function DecisionPage({
   example,
   page,
   answered = false,
+  answerable = true,
 }: {
   example: Example;
   /** The visitor's own page. Without it, this is an example. */
   page?: { id: string; title: string };
   answered?: boolean;
+  /** Whoever shared a page can answer, whatever their role is now. So can
+   * owners and admins. In an example, that is the visitor. */
+  answerable?: boolean;
 }) {
   const { t, to } = useText();
   const [open, setOpen] = useState<Open>(null);
@@ -176,7 +185,15 @@ function DecisionPage({
             actions: (
               <>
                 {policy}
-                {button(t("Appeal"), () => show("appeal"), "primary")}
+                <Button
+                  aria-describedby={answerable ? undefined : "answer-role"}
+                  blocked={!answerable}
+                  onClick={() => show("appeal")}
+                  size="lg"
+                  variant="primary"
+                >
+                  {t("Appeal")}
+                </Button>
               </>
             ),
           },
@@ -221,11 +238,15 @@ function DecisionPage({
             actions: (
               <>
                 {button(t("View claim"), () => show("claim"))}
-                {button(
-                  t("Send counter-notice"),
-                  () => show("counter-notice"),
-                  "primary",
-                )}
+                <Button
+                  aria-describedby={answerable ? undefined : "answer-role"}
+                  blocked={!answerable}
+                  onClick={() => show("counter-notice")}
+                  size="lg"
+                  variant="primary"
+                >
+                  {t("Send counter-notice")}
+                </Button>
               </>
             ),
           },
@@ -313,6 +334,15 @@ function DecisionPage({
   return (
     <ListPage about={view.about} title={view.title}>
       <div className="grid max-w-[560px] gap-6">
+        {!answerable && !sent && (
+          <RoleNote
+            id="answer-role"
+            reason={t(
+              "{name} shared this page. Only they, an owner or an admin can answer this decision.",
+              { name: SAMPLE_PERSON },
+            )}
+          />
+        )}
         {view.more && <p className="text-text-secondary">{view.more}</p>}
         {view.facts && <Facts rows={view.facts} />}
         {view.actions && (

@@ -4,7 +4,7 @@
 import { ROUTES } from "@repo/shared/content/links";
 import type { Lang } from "@repo/shared/content/locales";
 import type { Page } from "@repo/shared/content/page";
-import { longDate } from "@repo/shared/content/translate";
+import { longDate, translator } from "@repo/shared/content/translate";
 import { textIn } from "../api/text";
 import { PAGES } from "../content/pages";
 import { CHANGES } from "../releases/changes";
@@ -19,9 +19,18 @@ const groupOf = ({ path, type }: Page): Group => {
 };
 
 /** What people type for a page that uses other words. */
-export const ALSO_CALLED: Record<string, string> = {
+const ALSO_CALLED: Record<string, string> = {
   "/guides/limits": "rate limit rate limits throttling",
   "/errors/errors": "rate limit rate limits",
+  "/guides/api-keys":
+    "rotate key rotate keys rotating key rotation revoke key disable key delete key",
+  "/guides/projects-and-environments": "budget budgets spending limit",
+  "/usage/autobilling": "auto top-up top up",
+  "/console/billing": "receipts invoices",
+};
+/** Buttons in the console that a page explains in other words. */
+const BUTTONS: Record<string, string> = {
+  "/guides/api-keys": "Rotate key",
 };
 
 const unique = (words: readonly string[]) => [...new Set(words)].join(" ");
@@ -89,6 +98,7 @@ export function entriesFor(lang: Lang): Entry[] {
       const { path, title, description, summary } = page;
       const markdown = textOf(page);
       const isLog = path === ROUTES.changelog;
+      const button = BUTTONS[page.versions[0].path];
       return {
         path,
         title,
@@ -100,6 +110,7 @@ export function entriesFor(lang: Lang): Entry[] {
           : [
               // Kept whole, so the words count as one name.
               ALSO_CALLED[page.versions[0].path] ?? "",
+              button && page.lang === lang ? translator(lang)(button) : "",
               unique([
                 ...wordsOf(path.split("/").at(-1) ?? ""),
                 ...headingsOf(markdown).flatMap(wordsOf),

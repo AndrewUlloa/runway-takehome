@@ -289,7 +289,7 @@ describe("translated pages", () => {
       "packages/shared/src/components/ThemeSwitch.tsx": [],
       "apps/docs/src/components/docs/ByLanguage.tsx": [],
       "apps/docs/src/components/docs/CopyPage.tsx": [],
-      "apps/docs/src/components/docs/Feedback.tsx": [],
+      "apps/docs/src/components/docs/Feedback.tsx": ["shared", "feedback"],
       "apps/docs/src/components/docs/SamplePanel.tsx": [],
       "apps/docs/src/components/ask/AskButton.tsx": ["ask"],
       "apps/docs/src/components/ask/AskPanel.tsx": ["shared", "ask"],
@@ -302,6 +302,10 @@ describe("translated pages", () => {
       ],
       "apps/platform/src/components/console/HeaderState.tsx": [],
       "apps/platform/src/components/console/Offline.tsx": ["shared"],
+      "apps/platform/src/components/console/RoleNote.tsx": [
+        "shared",
+        "console",
+      ],
       "apps/platform/src/components/terms.tsx": ["shared"],
       "packages/shared/src/components/ui/dialog.tsx": ["shared"],
       "packages/shared/src/components/ui/calendar.tsx": ["shared", "keys"],
@@ -992,6 +996,11 @@ describe("translated pages", () => {
         "playground",
       ],
       "apps/platform/src/components/playground/ResultPane.tsx": [
+        "shared",
+        "nav",
+        "playground",
+      ],
+      "apps/platform/src/components/playground/Role.tsx": [
         "shared",
         "nav",
         "playground",

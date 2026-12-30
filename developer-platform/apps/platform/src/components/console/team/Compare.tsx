@@ -171,7 +171,7 @@ export function Compare({ state }: Console) {
   const running = late && preset !== "last-month";
 
   const { paid } = balance(state, clockNow);
-  const daysLeft = Math.floor(paceOf(state, paid, clockNow).daysLeft ?? 0);
+  const daysLeft = Math.round(paceOf(state, paid, clockNow).daysLeft ?? 0);
   const rise = change(total.credits, total.previous);
   const compared = running
     ? new Date(lastUpdate(now)).getDate() === new Date(clockNow).getDate()
