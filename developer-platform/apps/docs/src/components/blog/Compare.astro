@@ -1,10 +1,10 @@
 ---
 // Before and now, with numbers on the pictures that match the notes below them.
-import { buttonVariants } from "@repo/shared/ui/button-variants";
 import type { ImageMetadata } from "astro";
 import Photo from "../docs/Photo.astro";
 import Device from "./Device.astro";
 import Messages, { type SharedLink } from "./Messages.astro";
+import VideoButtons from "./VideoButtons.astro";
 
 /** Where a number sits, in percent from the left and the top of the picture. */
 type Pin = [x: number, y: number];
@@ -34,11 +34,8 @@ const sides = [
   <div class="post-sides">
     {sides.map((side) => (
       <div class="post-side">
-        <p>
-          {side.name}
-          {"links" in side && side.links.some((link) => "video" in link) && <button type="button" class={buttonVariants({ variant: "secondary" })} data-slot="button" data-play>Play video</button>}
-        </p>
-        <div class="post-shot">
+        <p>{side.name}</p>
+        <div class="post-shot" data-player>
           {"links" in side ? (
             <Messages links={side.links} label={side.alt} />
           ) : (
@@ -49,6 +46,7 @@ const sides = [
           {side.pins.map(([x, y], index) => (
             <span class="post-pin" aria-hidden="true" style={`left:${x}%;top:${y}%`}>{index + 1}</span>
           ))}
+          {"links" in side && side.links.some((link) => "video" in link) && <VideoButtons name="videos" />}
         </div>
       </div>
     ))}
@@ -63,43 +61,3 @@ const sides = [
     ))}
   </ol>
 </figure>
-
-<script>
-  // The videos play while they're in view, as they would in the app. Someone who
-  // prefers less motion presses play first, and anyone can pause them.
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
-
-  for (const button of document.querySelectorAll<HTMLButtonElement>(
-    "[data-play]",
-  )) {
-    const side = button.closest(".post-side");
-    const videos = [...(side?.querySelectorAll("video") ?? [])];
-    let wanted = !still.matches;
-    let inView = false;
-
-    const update = () => {
-      button.textContent = wanted ? "Pause videos" : "Play videos";
-      for (const video of videos) {
-        if (wanted && inView) {
-          video.play().catch((error: DOMException) => {
-            // Pausing before it starts also ends up here, and that's fine.
-            if (error.name !== "NotAllowedError") return;
-            // The browser refused, such as in low power mode.
-            wanted = false;
-            button.textContent = "Play videos";
-          });
-        } else video.pause();
-      }
-    };
-
-    button.addEventListener("click", () => {
-      wanted = !wanted;
-      update();
-    });
-    if (side)
-      new IntersectionObserver(([entry]) => {
-        inView = entry.isIntersecting;
-        update();
-      }).observe(side);
-  }
-</script>

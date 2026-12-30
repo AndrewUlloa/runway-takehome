@@ -1,7 +1,7 @@
 ---
 // The film that opens a post, in the theme of the page. film/record.mjs makes it.
-import { Volume2, VolumeX } from "lucide-react";
 import { blurOf } from "../../lib/placeholder";
+import VideoButtons from "./VideoButtons.astro";
 
 interface Props {
   /** The files in public/blog, without the theme and the ending. */
@@ -22,7 +22,7 @@ const themes = [
 ];
 ---
 
-<figure class="post-figure post-film">
+<figure class="post-figure post-film" data-player>
   <div class="post-screen">
     {/* A picture's contents aren't read out, so the buttons sit beside it. */}
     <div class="post-film-picture" role="img" aria-label={alt}>
@@ -31,79 +31,7 @@ const themes = [
         <video class={shown} src={`/blog/${name}-${theme}.mp4`} style={style} width="1920" height="1080" preload="none" loop muted playsinline></video>
       ))}
     </div>
-    {/* The round button runway.com has on its videos, and one like it for sound. */}
-    <div class="post-film-buttons">
-      <button type="button" data-film-sound data-on="false" aria-label="Turn sound on">
-        <VolumeX data-when="false" aria-hidden="true" />
-        <Volume2 data-when="true" aria-hidden="true" />
-      </button>
-      <button type="button" data-film-play data-on="false" aria-label="Play film">
-        <svg data-when="false" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 3 14 9-14 9Z" /></svg>
-        <svg data-when="true" viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1" /><rect x="6" y="4" width="4" height="16" rx="1" /></svg>
-      </button>
-    </div>
+    <VideoButtons name="film" sound />
   </div>
   <figcaption>{caption}</figcaption>
 </figure>
-
-<script>
-  // The film plays without sound while it's in view. Someone who prefers less
-  // motion sees a still, and presses play first.
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
-
-  const show = (button: Element, on: boolean, label: string) => {
-    button.setAttribute("data-on", String(on));
-    button.setAttribute("aria-label", label);
-  };
-
-  for (const film of document.querySelectorAll(".post-film")) {
-    const videos = [...film.querySelectorAll("video")];
-    const play = film.querySelector("[data-film-play]");
-    const sound = film.querySelector("[data-film-sound]");
-    if (!(play && sound)) continue;
-    let wanted = !still.matches;
-    let inView = false;
-
-    const update = () => {
-      show(play, wanted, wanted ? "Pause film" : "Play film");
-      for (const video of videos) {
-        // The other theme's video isn't laid out, and never loads.
-        if (!(wanted && inView && video.checkVisibility())) {
-          video.pause();
-          continue;
-        }
-        video.play().catch((error: DOMException) => {
-          if (error.name !== "NotAllowedError") return;
-          // The browser refused, such as in low power mode.
-          wanted = false;
-          show(play, false, "Play film");
-        });
-      }
-    };
-
-    play.addEventListener("click", () => {
-      wanted = !wanted;
-      update();
-    });
-    sound.addEventListener("click", () => {
-      const muted = !videos[0].muted;
-      for (const video of videos) video.muted = muted;
-      show(sound, !muted, muted ? "Turn sound on" : "Turn sound off");
-      if (muted || wanted) return;
-      wanted = true;
-      update();
-    });
-    new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      update();
-    }).observe(film);
-    // The theme can change while the film plays.
-    new MutationObserver(update).observe(document.documentElement, {
-      attributeFilter: ["data-theme"],
-    });
-    matchMedia("(prefers-color-scheme: light)").addEventListener(
-      "change",
-      update,
-    );
-  }
-</script>
