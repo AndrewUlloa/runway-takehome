@@ -138,7 +138,7 @@ Search opens a dialog with recent pages before you type. Results are grouped by 
 ## Code examples
 
 - **One choice for the whole site.** Picking Python on one page keeps it on the next. The Quickstart also changes its install step and text.
-- **Eleven choices.** Runway CLI, Python, TypeScript, JavaScript, cURL and Go come first, and the Quickstart has only these six. Other pages add Java, PHP, Ruby, JavaScript (fetch) and Python (httpx) under "More". Only Python and Node have official SDKs, so the label beside the picker says "Official SDK", "Runway CLI" or "HTTP example".
+- **Eleven choices.** Runway CLI, Python, TypeScript, JavaScript, cURL and Go come first. Java, PHP, Ruby, JavaScript (fetch) and Python (httpx) sit under "More", on the Quickstart as on every page with code. If the demo's Quickstart still shows six, it is waiting for those five samples. Only Python and Node have official SDKs, so the label beside the picker says "Official SDK", "Runway CLI" or "HTTP example".
 - **Every sample is complete** and matches the picked language. Steps that set the key show macOS and Linux first, then Windows.
 - **The label stays put.** It sits 12 px after the picker, so only the copy button changes width.
 - **Long lines scroll sideways.** The scroll area can take focus and has a name.
@@ -236,7 +236,7 @@ English, Japanese (`/ja`), Korean (`/ko`), French (`/fr`) and Brazilian Portugue
 - Text at the start of the line: `text-wrap: pretty`. Card titles, card descriptions and short centered notes: `text-wrap: balance`.
 - Links to named documents stay on one line.
 - "(opens in a new tab)" is for screen readers only.
-- English dates put the month first, "December 21, 2026", as the console and emails do. The drawings and the demo's docs pages still put the day first.
+- English dates put the month first, "December 21, 2026", as the console and emails do. The drawings follow this. Translated pages keep their own date format.
 - A number and its unit stay on one line, as in "30-second".
 
 ## Page states
