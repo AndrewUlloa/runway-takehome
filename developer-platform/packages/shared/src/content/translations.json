@@ -8767,6 +8767,30 @@
       "ko": "신분증 확인 예시 보기",
       "fr": "Voir un exemple de vérification d’identité",
       "pt-br": "Ver um exemplo de verificação de identidade"
+    },
+    "Your role can't run models. {people} can change your role.": {
+      "ja": "あなたのロールではモデルを実行できません。ロールを変更できるのは{people}です。",
+      "ko": "내 역할로는 모델을 실행할 수 없습니다. 역할을 바꿀 수 있는 사람: {people}",
+      "fr": "Votre rôle ne permet pas de lancer les modèles. Pour changer de rôle, voyez avec {people}.",
+      "pt-br": "Sua função não permite executar modelos. Para mudar de função, fale com {people}."
+    },
+    "Your role can't share results. {people} can change your role.": {
+      "ja": "あなたのロールでは結果を共有できません。ロールを変更できるのは{people}です。",
+      "ko": "내 역할로는 결과를 공유할 수 없습니다. 역할을 바꿀 수 있는 사람: {people}",
+      "fr": "Votre rôle ne permet pas de partager des résultats. Pour changer de rôle, voyez avec {people}.",
+      "pt-br": "Sua função não permite compartilhar resultados. Para mudar de função, fale com {people}."
+    },
+    "Your role can't send gifts or take them back. {people} can.": {
+      "ja": "あなたのロールでは、ギフトを贈ることも取り戻すこともできません。できるのは{people}です。",
+      "ko": "내 역할로는 선물을 보내거나 되돌려 받을 수 없습니다. 할 수 있는 사람: {people}",
+      "fr": "Votre rôle ne permet pas d’envoyer ni de reprendre des cadeaux. Voyez avec {people}.",
+      "pt-br": "Sua função não permite enviar presentes nem pegá-los de volta. Fale com {people}."
+    },
+    "Your role can't send appeals. {people} can.": {
+      "ja": "あなたのロールでは異議申し立てを送れません。送れるのは{people}です。",
+      "ko": "내 역할로는 이의 제기를 보낼 수 없습니다. 보낼 수 있는 사람: {people}",
+      "fr": "Votre rôle ne permet pas de faire un recours. Voyez avec {people}.",
+      "pt-br": "Sua função não permite enviar recursos. Fale com {people}."
     }
   },
   "ask": {
@@ -14591,6 +14615,18 @@
       "ko": "공유한 날짜",
       "fr": "Partagé le",
       "pt-br": "Compartilhado em"
+    },
+    "These pages stop working for everyone right away.": {
+      "ja": "これらのページはすぐに誰も開けなくなります。",
+      "ko": "이 페이지들은 즉시 모두에게 열리지 않게 됩니다.",
+      "fr": "Ces pages cessent aussitôt de fonctionner pour tout le monde.",
+      "pt-br": "Estas páginas param de funcionar para todos na hora."
+    },
+    "The page stops working for everyone right away.": {
+      "ja": "ページはすぐに誰も見られなくなります。",
+      "ko": "페이지가 바로 모두에게 열리지 않게 됩니다.",
+      "fr": "La page cesse aussitôt de fonctionner pour tout le monde.",
+      "pt-br": "A página para de funcionar para todos na hora."
     }
   },
   "import": {

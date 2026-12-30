@@ -21,6 +21,7 @@ import { STILLS } from "./clips";
 import { GiftDialog } from "./GiftDialog";
 import { GIFT, giftPath } from "./gifts";
 import { useRequest } from "./hooks";
+import { RoleNote, useRoleStop } from "./Role";
 import { Outcome } from "./ShareFields";
 import { useGate } from "./use-gate";
 import { PANE_BAR } from "./ViewTabs";
@@ -32,6 +33,7 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
   const text = useText();
   const { t, to, credits, day } = text;
   const state = useDemo();
+  const giftStop = useRoleStop("gift");
   const { gate, gateDialog } = useGate();
   const [claimedHere, setClaimedHere] = useState<"new" | "existing">();
   const [takingBack, setTakingBack] = useState(false);
@@ -240,8 +242,11 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
               "You can't claim your own gift. Send the link to someone else, or take the credits back.",
             )}
           </p>
+          {giftStop && <RoleNote id="gift-role" reason={giftStop} />}
           <div className="mt-6 flex flex-wrap gap-2">
             <Button
+              aria-describedby={giftStop ? "gift-role" : undefined}
+              blocked={giftStop !== null}
               onClick={() => setTakingBack(true)}
               size="lg"
               variant="secondary"

@@ -16,10 +16,13 @@ import {
   kindOf,
   leavers,
   liveLinks,
+  may,
   nextGuest,
   organizationOf,
   ownerOf,
   peopleOf,
+  ROLE_NAMES,
+  type Role,
   remove,
   reopen,
   reopenUntil,
@@ -325,4 +328,13 @@ test("only a link that was on when its owner left can be turned on again", () =>
   expect(leftPage(after, on.id)).toBeNull();
   expect(leftPage(sample, off.id)).toBeNull();
   expect(leftLinks({ ...sample, sample: null })).toEqual([]);
+});
+
+test("only some roles can run, share and gift", () => {
+  const roles = Object.keys(ROLE_NAMES) as Role[];
+  const who = (ability: Parameters<typeof may>[1]) =>
+    roles.filter((role) => may({ role }, ability)).sort();
+  expect(who("run")).toEqual(["admin", "billing", "developer", "owner"]);
+  expect(who("share")).toEqual(["admin", "developer", "owner"]);
+  expect(who("credits")).toEqual(["admin", "billing", "owner"]);
 });
