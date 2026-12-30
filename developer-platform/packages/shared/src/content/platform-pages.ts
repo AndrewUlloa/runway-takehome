@@ -136,7 +136,7 @@ ${linked("Next: [make the same call from code].", ROUTES.quickstart)}
 `,
   }),
   ...page({
-    path: ROUTES.home,
+    path: ROUTES.console,
     title: "Project home",
     summary:
       "What a project needs next, what it used in the last 30 days, and how well its requests are doing.",

@@ -81,7 +81,7 @@ export const AccountMenu = localized(function AccountMenu({ phone }: Props) {
           label={t("Language")}
           onChange={(next) =>
             location.assign(
-              localPath(page ? `/console/${page}` : ROUTES.home, next),
+              localPath(page ? `/console/${page}` : ROUTES.console, next),
             )
           }
           options={LANGS.map((value) => ({

@@ -68,7 +68,7 @@ export const ProjectSwitcher = localized(function ProjectSwitcher() {
       }));
       created.current = true;
       setOpen(false);
-      router.push(`${to(ROUTES.home)}?new`);
+      router.push(`${to(ROUTES.console)}?new`);
     }, REQUEST_MS);
   };
 

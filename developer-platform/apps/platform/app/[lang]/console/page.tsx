@@ -11,7 +11,7 @@ export default async function HomePage({
   const lang = await langOf(params);
   return (
     <>
-      <Head page={platformPage(ROUTES.home, lang)} />
+      <Head page={platformPage(ROUTES.console, lang)} />
       <Home words={wordsFor(lang, "shared", "console", "home")} />
     </>
   );

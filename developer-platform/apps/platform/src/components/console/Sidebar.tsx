@@ -17,7 +17,7 @@ const GROUPS = [
   {
     label: "Project",
     items: [
-      { label: "Home", Icon: House, href: ROUTES.home },
+      { label: "Home", Icon: House, href: ROUTES.console },
       { label: "API keys", Icon: KeyRound, href: ROUTES.keys },
       { label: "Usage", Icon: ChartColumn, href: ROUTES.usage },
       { label: "Requests", Icon: List, href: ROUTES.requests },

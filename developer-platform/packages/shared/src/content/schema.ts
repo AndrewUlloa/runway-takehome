@@ -45,7 +45,10 @@ export function structuredData(
               "@type": "BreadcrumbList",
               "@id": `${url}#breadcrumbs`,
               itemListElement: [
-                { name: translator(lang)("Docs"), item: absolute("/") },
+                {
+                  name: page.section?.name ?? translator(lang)("Docs"),
+                  item: absolute(page.section?.path ?? "/"),
+                },
                 { name: page.title, item: url },
               ].map((item, index) => ({
                 "@type": "ListItem",

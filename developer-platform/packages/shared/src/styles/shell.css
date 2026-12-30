@@ -54,10 +54,20 @@
 
 .site-nav a {
   position: relative;
-  color: var(--color-text-primary);
-  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
   line-height: var(--size-control-l);
   text-decoration: none;
+}
+
+.site-nav [aria-current] {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (hover: hover) {
+  .site-nav a:hover {
+    color: var(--color-text-primary);
+  }
 }
 
 .site-nav [aria-current]::after {
@@ -229,6 +239,11 @@ a.nav-item {
   background: var(--color-bg-base);
 }
 
+/* Quiet text, in the links and in the menus' buttons. */
+.site-footer {
+  --color-text-primary: var(--color-text-secondary);
+}
+
 /* The footer hides the list's own fade, so it brings one along. */
 .shell:has(.sidebar) .site-footer::before {
   content: "";
@@ -393,6 +408,14 @@ html:has(.menu-panel:popover-open) {
   text-transform: uppercase;
 }
 
+/* High contrast colors remove the backgrounds that draw these lines. */
+@media (forced-colors: active) {
+  .site-nav [aria-current]::after,
+  .nav-item[aria-current]::before {
+    background: Highlight;
+  }
+}
+
 .menu-list .nav-item[aria-current] {
   background: var(--color-bg-selected);
 }
@@ -449,13 +472,20 @@ html:has(.menu-panel:popover-open) {
     margin-inline-start: 0;
   }
 
+  /* One row. The phone menu has the theme too, where a page has that menu. */
   .site-footer {
+    gap: 0;
     padding: var(--space-12) 3px;
+  }
+
+  .shell:has(.menu-panel) .footer-theme {
+    display: none;
   }
 }
 
+/* Tablets keep only the tab they are on. The rest is in the menu. */
 @media (width < 1024px) {
-  .site-nav span {
+  .site-nav > :not([aria-current]) {
     display: none;
   }
 }

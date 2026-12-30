@@ -1,9 +1,11 @@
 // The files that crawlers and coding agents look for.
 
 import { createHash } from "node:crypto";
-import { ROUTES } from "@repo/shared/content/links";
+import { flatNav, ROUTES, SIDEBAR } from "@repo/shared/content/links";
 import { LOCALES } from "@repo/shared/content/locales";
 import { fence, link } from "@repo/shared/content/markdown";
+import { markdownPath } from "@repo/shared/content/page";
+import { PLATFORM_PAGES } from "@repo/shared/content/platform-pages";
 import { BY_LANGUAGE, SAVE_KEY } from "@repo/shared/content/setup";
 import {
   absolute,
@@ -68,18 +70,35 @@ ${PAGES.map(
 const entry = (path: string) => {
   const page = PAGES.find((item) => item.path === path);
   if (!page) throw new Error(`No page at ${path}`);
-  return `- ${link(page.title, `${path}.md`)}: ${page.summary}`;
+  return `- ${link(page.title, markdownPath(path))}: ${page.summary}`;
 };
 
-const NAMED: readonly string[] = Object.values(ROUTES);
-const more = () => {
-  const pages = PAGES.filter(
-    ({ lang, path }) => lang === "en" && !NAMED.includes(path),
+/** The rest of the docs in the sidebar's order, then pages it doesn't list. */
+function docs() {
+  const named = Object.values<string>(ROUTES).filter((path) =>
+    PLATFORM_PAGES.some((page) => page.path === path),
   );
-  return pages.length === 0
-    ? ""
-    : `## More pages\n\n${pages.map(({ path }) => entry(path)).join("\n")}\n\n`;
-};
+  const left = new Set(
+    PAGES.filter(({ lang }) => lang === "en")
+      .map(({ path }) => path)
+      .filter((path) => !named.includes(path) && path !== ROUTES.quickstart),
+  );
+  const section = (title: string, paths: readonly string[]) => {
+    const listed = paths.filter((path) => left.delete(path));
+    return listed.length > 0
+      ? `## ${title}\n\n${listed.map(entry).join("\n")}\n\n`
+      : "";
+  };
+  return [
+    ...SIDEBAR.map((group) =>
+      section(
+        group.label,
+        flatNav([group]).map(({ path }) => path),
+      ),
+    ),
+    section("More", [...left]),
+  ].join("");
+}
 
 export const llms = () => `# Runway Dev concept
 
@@ -104,11 +123,11 @@ ${entry(ROUTES.playground)}
 ${entry(ROUTES.signUp)}
 ${entry(ROUTES.credits)}
 ${entry(ROUTES.keys)}
-${entry(ROUTES.home)}
+${entry(ROUTES.console)}
 ${entry(ROUTES.usage)}
 ${entry(ROUTES.requests)}
 
-${more()}## Reference
+${docs()}## Files
 
 - ${link("OpenAPI", "/openapi.json")}: the two operations the quickstart uses
 - ${link("Agent skill", "/.well-known/agent-skills/make-a-first-video/SKILL.md")}: steps for a coding agent to make a first video
@@ -118,7 +137,7 @@ ${more()}## Reference
 ${PAGES.filter(({ lang }) => lang !== "en")
   .map(
     ({ path, lang, title }) =>
-      `- ${link(title, `${path}.md`)}: ${LOCALES[lang].name}`,
+      `- ${link(title, markdownPath(path))}: ${LOCALES[lang].name}`,
   )
   .join("\n")}
 

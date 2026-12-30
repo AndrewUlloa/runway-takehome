@@ -51,3 +51,8 @@ export const wordsFor = (lang: Lang, ...needed: Group[]): Words | undefined =>
           ),
         ),
       };
+
+/** A page's name in a list. A page that isn't translated yet keeps its English
+ * name, because the link leads to the English page. */
+export const navLabel = (text: string, lang: Lang) =>
+  lang === "en" ? text : (strings[text]?.[lang] ?? text);
