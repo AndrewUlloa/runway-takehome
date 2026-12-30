@@ -307,12 +307,14 @@ describe("discovery files", () => {
 });
 
 describe("structured data", () => {
-  it("names Andrew, not Runway, as the author", () => {
+  it("names Runway as the author of its own text, and Andrew of the rest", () => {
     for (const page of PAGES) {
       const [main] = structuredData(page, text)["@graph"];
       expect(main).toMatchObject({
         url: `${SITE}${page.path}`,
-        author: { "@type": "Person", name: "Andrew Ulloa" },
+        author: PLATFORM_PAGES.includes(page)
+          ? { "@type": "Person", name: "Andrew Ulloa" }
+          : { "@type": "Organization", name: "Runway" },
         publisher: { name: "Andrew Ulloa" },
       });
     }
@@ -1151,9 +1153,6 @@ describe("translated pages", () => {
 
   it("has no English sentences left in the Markdown", () => {
     for (const { markdown, path } of translated) {
-      // Runway's descriptions of its endpoints are in English until they're
-      // translated. The words around them can't be, or the build stops.
-      if (/^\/[a-z-]+\/api(\/|$)/.test(path)) continue;
       const text = markdown.replace(/```[\s\S]*?```/g, "");
       const prose = text
         .replace(/`[^`]*`/g, "")
