@@ -591,11 +591,12 @@ export function arrived(state: DemoState, now: number): Entry[] {
 export const arrivedCredits = (state: DemoState, now: number) =>
   arrived(state, now).reduce((sum, entry) => sum + entry.charged, 0);
 
-const isQuickstart = ({ request }: Draft) =>
+/** The quickstart sends this request from code. */
+export const isQuickstart = ({ request }: Draft) =>
   request.promptText === QUICKSTART.request.promptText;
 
 const lengthOf = (request: GenerationRequest, clipSeconds: number | null) =>
-  request.model === "gen4.5"
+  "duration" in request
     ? request.duration
     : request.model === "aleph2"
       ? clipSeconds
@@ -633,12 +634,17 @@ function fromRun(run: Run, { keys }: DemoState): Entry {
     outcome:
       cancelledAt !== null
         ? "cancelled"
-        : scenario === "moderated"
+        : scenario === "moderated" || scenario === "withheld"
           ? "refused"
           : scenario === "internal"
             ? "failed"
             : "succeeded",
-    code: cancelledAt === null ? (CODES[scenario] ?? null) : null,
+    code:
+      cancelledAt !== null
+        ? null
+        : scenario === "withheld"
+          ? (end.failureCode ?? null)
+          : (CODES[scenario] ?? null),
     cost: creditCost(draft),
     charged: end.credits,
     trial: run.source === "trial",

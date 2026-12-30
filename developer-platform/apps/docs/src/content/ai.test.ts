@@ -357,7 +357,31 @@ describe("translated pages", () => {
         "playground",
         "sharing",
       ],
+      "apps/platform/src/components/playground/History.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "lists",
+      ],
+      "apps/platform/src/components/playground/List.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "lists",
+      ],
+      "apps/platform/src/components/playground/runs.ts": [
+        "shared",
+        "nav",
+        "playground",
+        "lists",
+      ],
+      "apps/platform/src/components/playground/Start.tsx": [
+        "shared",
+        "nav",
+        "playground",
+      ],
       "apps/platform/src/components/playground/SharedList.tsx": [
+        "lists",
         "shared",
         "nav",
         "playground",

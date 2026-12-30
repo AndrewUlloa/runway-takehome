@@ -19,7 +19,7 @@ interface Props {
   children?: string;
   /** Shows icons without a visible label, for tight spots. */
   iconOnly?: boolean;
-  variant?: "secondary" | "attached";
+  variant?: "primary" | "secondary" | "attached";
   size?: "md" | "split-start" | "attached";
   /** Gets focus when its dialog opens. */
   autofocus?: boolean;

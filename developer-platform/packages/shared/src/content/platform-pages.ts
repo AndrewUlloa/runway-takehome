@@ -239,6 +239,7 @@ ${linked("See [usage] for totals.", ROUTES.usage)}
  * person's files, or open only from a link. A model's workspace is the
  * playground with that model chosen, so it names the playground as its source. */
 export const UNLISTED = [
+  ROUTES.history,
   ROUTES.shared,
   ROUTES.import,
   "/playground/[model]",

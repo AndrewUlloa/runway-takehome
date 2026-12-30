@@ -41,6 +41,8 @@ export interface Share {
   /** For screen readers. */
   alt: string;
   showPrompt: boolean;
+  /** Missing on links made before the choice existed. */
+  showInput?: boolean;
   createdAt: number;
   on: boolean;
 }

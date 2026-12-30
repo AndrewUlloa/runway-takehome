@@ -11,6 +11,7 @@ export const ROUTES = {
   keys: "/console/keys",
   playground: "/playground",
   compare: "/playground/compare",
+  history: "/playground/history",
   shared: "/playground/shared",
   import: "/playground/import",
   releases: "/releases",

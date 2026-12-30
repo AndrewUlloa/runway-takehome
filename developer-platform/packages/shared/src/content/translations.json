@@ -1695,6 +1695,58 @@
       "ko": "플레이그라운드",
       "fr": "Playground",
       "pt-br": "Playground"
+    },
+    "Sign up": {
+      "ja": "登録",
+      "ko": "가입하기",
+      "fr": "S’inscrire",
+      "pt-br": "Cadastrar-se"
+    },
+    "Today": {},
+    "All": {
+      "ja": "All",
+      "ko": "All",
+      "fr": "All",
+      "pt-br": "All"
+    },
+    "Failed": {},
+    "Run again": {},
+    "See usage": {},
+    "{count} seconds, 720p": {
+      "ja": "{count}秒、720p",
+      "ko": "{count}초, 720p",
+      "fr": "{count} secondes, 720p",
+      "pt-br": "{count} segundos, 720p"
+    },
+    "Create account": {
+      "ja": "アカウントを作成する",
+      "ko": "계정 만들기",
+      "fr": "Créer le compte",
+      "pt-br": "Criar conta"
+    },
+    "Continue with Apple": {
+      "ja": "Appleで続ける",
+      "ko": "Apple로 계속하기",
+      "fr": "Continuer avec Apple",
+      "pt-br": "Continuar com a Apple"
+    },
+    "or use your email": {
+      "ja": "またはメールアドレスを使う",
+      "ko": "또는 이메일 사용",
+      "fr": "ou utilisez votre e-mail",
+      "pt-br": "ou use seu e-mail"
+    },
+    "Sample details, filled in for you. You can't type your own in this demo.": {
+      "ja": "サンプルの情報が入力されています。このデモでは自分の情報は入力できません。",
+      "ko": "샘플 정보가 입력되어 있습니다. 이 데모에서는 본인 정보를 입력할 수 없습니다.",
+      "fr": "Des informations d’exemple sont déjà saisies. Vous ne pouvez pas saisir les vôtres dans cette démo.",
+      "pt-br": "Dados de exemplo, já preenchidos. Você não pode digitar os seus nesta demonstração."
+    },
+    "Password": {
+      "ja": "パスワード",
+      "ko": "비밀번호",
+      "fr": "Mot de passe",
+      "pt-br": "Senha"
     }
   },
   "nav": {
@@ -1784,18 +1836,6 @@
       "fr": "Utilisez les modèles de Runway dans votre propre application.",
       "pt-br": "Use os modelos da Runway no seu próprio app."
     },
-    "Continue with Apple": {
-      "ja": "Appleで続ける",
-      "ko": "Apple로 계속하기",
-      "fr": "Continuer avec Apple",
-      "pt-br": "Continuar com a Apple"
-    },
-    "Create account": {
-      "ja": "アカウントを作成する",
-      "ko": "계정 만들기",
-      "fr": "Créer le compte",
-      "pt-br": "Criar conta"
-    },
     "Create your account": {
       "ja": "アカウントを作成",
       "ko": "계정 만들기",
@@ -1813,18 +1853,6 @@
       "ko": "새 코드를 보냈습니다. 이전 코드는 더 이상 작동하지 않습니다.",
       "fr": "Nouveau code envoyé. Les anciens codes ne fonctionnent plus.",
       "pt-br": "Novo código enviado. Os códigos anteriores não funcionam mais."
-    },
-    "Password": {
-      "ja": "パスワード",
-      "ko": "비밀번호",
-      "fr": "Mot de passe",
-      "pt-br": "Senha"
-    },
-    "Sample details, filled in for you. You can't type your own in this demo.": {
-      "ja": "サンプルの情報が入力されています。このデモでは自分の情報は入力できません。",
-      "ko": "샘플 정보가 입력되어 있습니다. 이 데모에서는 본인 정보를 입력할 수 없습니다.",
-      "fr": "Des informations d’exemple sont déjà saisies. Vous ne pouvez pas saisir les vôtres dans cette démo.",
-      "pt-br": "Dados de exemplo, já preenchidos. Você não pode digitar os seus nesta demonstração."
     },
     "Send a new code": {
       "ja": "新しいコードを送信",
@@ -1849,12 +1877,6 @@
       "ko": "브라우저가 저장을 차단하고 있습니다",
       "fr": "Votre navigateur bloque le stockage",
       "pt-br": "Seu navegador está bloqueando o armazenamento"
-    },
-    "or use your email": {
-      "ja": "またはメールアドレスを使う",
-      "ko": "또는 이메일 사용",
-      "fr": "ou utilisez votre e-mail",
-      "pt-br": "ou use seu e-mail"
     }
   },
   "billing": {
@@ -3718,7 +3740,6 @@
     "Nothing has used it yet.": {},
     "Needs attention": {},
     "Updated at {time}": {},
-    "See usage": {},
     "Successful, last 24 hours": {},
     "No requests finished": {},
     "{failed} of {count} failed, {unpaid} with a 402": {},
@@ -3752,7 +3773,6 @@
     "Type {format}, or pick days below.": {},
     "{from} to {to}": {},
     "Credits, {from} to {to}": {},
-    "Today": {},
     "Credits today": {},
     "today": {},
     "Last 7 days": {},
@@ -3856,7 +3876,6 @@
     "This request didn't start and cost nothing.": {},
     "You have credits again, so you can send it now.": {},
     "Add credits, then send it again.": {},
-    "Run again": {},
     "Read about this error": {},
     "We couldn't make this image": {},
     "We couldn't make this video": {},
@@ -3902,7 +3921,6 @@
     "Show {count} new request": {},
     "Show {count} new requests": {},
     "Succeeded": {},
-    "Failed": {},
     "Refused": {},
     "Cancelled": {},
     "Tier {tier} can run {count} {model} task at once.": {},
@@ -3980,12 +3998,6 @@
       "ko": "{count}/{total}",
       "fr": "{count} sur {total}",
       "pt-br": "{count} de {total}"
-    },
-    "{count} seconds, 720p": {
-      "ja": "{count}秒、720p",
-      "ko": "{count}초, 720p",
-      "fr": "{count} secondes, 720p",
-      "pt-br": "{count} segundos, 720p"
     },
     "Remove {model}": {
       "ja": "{model}を外す",
@@ -4100,6 +4112,12 @@
       "ko": "이 결과 선택",
       "fr": "Garder celui-ci",
       "pt-br": "Ficar com este"
+    },
+    "one": {
+      "ja": "one",
+      "ko": "one",
+      "fr": "one",
+      "pt-br": "one"
     }
   },
   "sharing": {
@@ -4498,6 +4516,24 @@
       "ko": "공유하기",
       "fr": "Partager",
       "pt-br": "Compartilhar"
+    },
+    "all": {
+      "ja": "all",
+      "ko": "all",
+      "fr": "all",
+      "pt-br": "all"
+    },
+    "on": {
+      "ja": "on",
+      "ko": "on",
+      "fr": "on",
+      "pt-br": "on"
+    },
+    "off": {
+      "ja": "off",
+      "ko": "off",
+      "fr": "off",
+      "pt-br": "off"
     }
   },
   "import": {
@@ -4638,6 +4674,12 @@
       "ko": "파일 {count}개를 가져왔습니다: {project}",
       "fr": "{count} fichiers sont dans {project}",
       "pt-br": "{count} arquivos estão em {project}"
+    },
+    "new": {
+      "ja": "new",
+      "ko": "new",
+      "fr": "new",
+      "pt-br": "new"
     }
   },
   "gift": {
@@ -4737,12 +4779,6 @@
       "fr": "Il a peut-être déjà été récupéré ou sa date est dépassée. Les nouveaux comptes reçoivent quand même {count} crédits d’essai.",
       "pt-br": "Ele pode já ter sido recebido ou ter passado da data. Contas novas ainda recebem {count} créditos de teste."
     },
-    "Sign up": {
-      "ja": "登録",
-      "ko": "가입하기",
-      "fr": "S’inscrire",
-      "pt-br": "Cadastrar-se"
-    },
     "From {name}": {
       "ja": "{name}さんから",
       "ko": "{name} 님이 보냄",
@@ -4773,5 +4809,6 @@
       "fr": "Essaie-le sur tes images du magasin de vélos.",
       "pt-br": "Teste nas suas imagens da loja de bicicletas."
     }
-  }
+  },
+  "lists": {}
 }
