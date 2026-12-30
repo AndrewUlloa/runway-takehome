@@ -1,6 +1,6 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 03:37 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 03:39 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
@@ -25,8 +25,8 @@ Rules for going live:
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | Nothing. The docs drawings are finished. All nine flows, DOC-1 to DOC-9, pass accessibility at every size. The second visual review passes, with nothing open | Every page is live, and 79 guides and other docs pages are in all five languages. The translated model pages (PR 84) go out in the next publish. The API reference is in English only |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. The DOC-4 drawings pass the visual review | The translated posts (PR 85) go out in the next publish |
 | 4. Playground, other pages | Build the working playground | One major finding, D18: people whose role doesn't allow it can still run requests and gift credits | Every page is live, including the ID check and decisions on reported shared pages. The state for no answer after 30 seconds isn't built, and a lawyer has to approve the counter-notice wording |
-| 5. Console, later pages | Build remaining console pages | One major finding, D18: Security, Project settings, Webhooks, Model Routers and Contract let people do what their role doesn't allow. Two minor ones, D19 and D20, and a missing link from Billing to Gifts (D10) | Every page is live in all five languages. The fixes are in PR 87 and 88, not merged yet, and the flow review rechecks as each of the six sample people |
-| 6. Enterprise | Build remaining console pages | D18, on Security and Contract | Every page is live. All five flows pass all three reviews |
+| 5. Console, later pages | Build remaining console pages | One major finding, D18: Security, Project settings, Webhooks, Model Routers and Contract let people do what their role doesn't allow. Two minor ones, D19 and D20, and a missing link from Billing to Gifts (D10) | Every page is live in all five languages. The fixes in PR 87 and 88 pass the flow review and can merge. One more major finding is open, D21: Developers and Viewers can still download the contract, invoices and receipts. The console pages thread has it, and the flow review rechecks as each of the six sample people |
+| 6. Enterprise | Build remaining console pages | D18 and D21, on Security and Contract | Every page is live. All five flows pass all three reviews |
 
 ## Live now
 
