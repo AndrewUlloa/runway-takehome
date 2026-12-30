@@ -64,7 +64,7 @@ The templates are reviewed, not each page. All docs templates share these result
 | --- | --- | --- |
 | Docs home, guide, concept, recipe, reference, policy | DOC-1 | Pass, in PR 31. S15 and S27, the last minor points, are corrected in PR 38, to be checked |
 | Model list and model page | DOC-3 | Pass |
-| Copy for LLMs, search, feedback | DOC-2, DOC-6, DOC-7 | Pass as designs. The page feedback form (DOC-7) isn't built: the site only has Yes and No. Add Ask AI to docs has been asked to build it |
+| Copy for LLMs, search, feedback | DOC-2, DOC-6, DOC-7 | Pass as designs. The page feedback form (DOC-7) is built in PR 80 (`6bb30d1`) and waits for its flow and accessibility checks. Until it is published, the site only has Yes and No |
 
 The Quickstart and these 20 pages went live first:
 
