@@ -80,7 +80,7 @@ export function Setup({ example }: { example: keyof typeof DONE }) {
   const variant = (id: Step) => (id === next ? "primary" : "secondary");
   const link = (id: Step, href: string, label: string) => (
     <ButtonLink
-      aria-label={steps[id].title}
+      aria-label={id === "key" ? undefined : steps[id].title}
       href={href}
       size="page"
       variant={variant(id)}
@@ -265,7 +265,6 @@ export function DeveloperSetup() {
                 action={
                   id === "key" && (
                     <ButtonLink
-                      aria-label={steps.key.title}
                       href={`${to(ROUTES.keys)}?create`}
                       size="page"
                       variant="primary"
