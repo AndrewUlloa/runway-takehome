@@ -181,7 +181,7 @@ function StatusPage({ state }: { state: DemoState }) {
               })}
             </p>
           </div>
-          <ul className="console-rows">
+          <ul className="console-rows" data-list>
             <li>
               <div>
                 {slow ? (
@@ -219,7 +219,7 @@ function StatusPage({ state }: { state: DemoState }) {
         </section>
         <section aria-labelledby="past" className="console-section">
           <h2 id="past">{t("Past 30 days")}</h2>
-          <ul className="console-rows">
+          <ul className="console-rows" data-list>
             {example === "resolved" && (
               <li>
                 <div>
@@ -387,7 +387,7 @@ function StatusPage({ state }: { state: DemoState }) {
                   {t("Sending them again only makes the wait longer.")}
                 </p>
               </div>
-              <ul className="console-rows">
+              <ul className="console-rows" data-list>
                 {waiting.map((one) => (
                   <li key={one.key}>
                     <div>
@@ -422,7 +422,7 @@ function StatusPage({ state }: { state: DemoState }) {
             <h2 id="updates">{t("Updates")}</h2>
             <p className="row-body">{t("Times are in Eastern Time.")}</p>
           </div>
-          <ol className="console-rows">
+          <ol className="console-rows" data-list>
             {updates.map((one) => (
               <li key={one.at}>
                 <div>

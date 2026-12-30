@@ -1,5 +1,6 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { useText } from "@repo/shared/content/text";
+import { cn } from "@repo/shared/lib/utils";
 import type { ApiRequest } from "@repo/shared/sim/console/ledger";
 import type { Router } from "@repo/shared/sim/routers";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
@@ -10,7 +11,14 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@repo/shared/ui/dropdown-menu";
-import { Copy, Ellipsis, Pencil, Plus, Trash2 } from "lucide-react";
+import {
+  ChevronRight,
+  Copy,
+  Ellipsis,
+  Pencil,
+  Plus,
+  Trash2,
+} from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { useOnline } from "../../playground/hooks";
 import { Message } from "../Message";
@@ -192,10 +200,14 @@ export function RouterList({
                   {number(week)}
                 </td>
                 <td>
+                  <ChevronRight className="md:hidden" {...icon} />
                   <DropdownMenu>
                     <DropdownMenuTrigger
                       aria-label={t("More actions for {name}", { name })}
-                      className={buttonVariants({ size: "icon" })}
+                      className={cn(
+                        buttonVariants({ size: "icon" }),
+                        "max-md:hidden",
+                      )}
                       data-slot="button"
                       id={`router-more-${id}`}
                     >

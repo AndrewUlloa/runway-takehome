@@ -85,7 +85,7 @@ export function Log({
         {filter === "failed" ? found : ""}
       </p>
       {list.length === 0 ? (
-        <ul className="console-rows">
+        <ul className="console-rows" data-list>
           <li>
             <div>
               <p className="font-medium">
