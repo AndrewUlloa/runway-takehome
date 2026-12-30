@@ -37,6 +37,7 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/changelog` | Every API change by date, with a feed at `/changelog/rss.xml` |
 | `/sign-up` | A sample account, email code and project |
 | `/console/keys` | Create, copy, check and disable sample keys |
+| `/console/keys?key=` | One key: its requests, expiry, rotation and monthly cap. `?example=` shows a key that needs something |
 | `/console/billing` | Add simulated credits, set up autobilling, and see receipts. One sample card is declined. Add `?example=failed` to see a failed payment, and pick other examples there |
 | `/console/overview` | The people and projects of an organization. Needs a second person |
 | `/console/members` | Invite people, change roles and projects, remove someone or leave. Add `?example=ended` for an invitation nobody answered, or `?example=error` |
@@ -79,6 +80,7 @@ Everything. The demo never calls Runway, spends credits or asks for a real key.
 | `packages/shared/src/sim/request.ts` | Rules and prices for `gen4_image`, `gen4.5` and `aleph2`, from Runway's public docs and SDK types |
 | `packages/shared/src/sim/presets.ts` | The playground's starting points and the quickstart request. Swap a model, prompt or clip here |
 | `packages/shared/src/sim/keys.ts` | Sample keys starting with `key_demo_`. The secret is returned once and never saved |
+| `packages/shared/src/sim/rotation.ts` | Rotating a key. Its ID, settings and usage stay, and the old key works for a while |
 | `packages/shared/src/sim/task.ts` | Task states worked out from the clock: success, throttled, blocked prompt, result not released and internal error |
 | `packages/shared/src/sim/code.ts` | The same request for the Runway CLI, Node, Python, cURL and Go. Only Node and Python have official SDKs |
 | `packages/shared/src/sim/store.ts` | Keys, runs, terms and balance, kept in this browser |

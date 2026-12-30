@@ -1,0 +1,117 @@
+import { useText } from "@repo/shared/content/text";
+import type { ApiKey } from "@repo/shared/sim/keys";
+import { changeKey, disableOld, rotationOf } from "@repo/shared/sim/rotation";
+import { Button } from "@repo/shared/ui/button";
+import { Dialog } from "@repo/shared/ui/dialog";
+import type { ReactNode } from "react";
+import { useOnline } from "../../playground/hooks";
+import type { Update } from "../billing/words";
+import { Failure } from "../settings/use-save";
+import { useAnswer } from "./use-answer";
+
+/** Disables a key, or only the old one after a rotation. */
+export function DisableDialog({
+  item,
+  old = false,
+  now,
+  lastUsedAt,
+  open,
+  onClose,
+  onDone,
+  onRotate,
+  returnTo,
+  update,
+}: {
+  item: ApiKey;
+  old?: boolean;
+  now: number;
+  /** Of the key that stops. 0 when nothing has used it. */
+  lastUsedAt: number;
+  open: boolean;
+  onClose: () => void;
+  onDone: () => void;
+  /** Left out when the key can't be rotated. */
+  onRotate?: () => void;
+  returnTo: () => HTMLElement | null;
+  update: Update;
+}) {
+  const { t, ago } = useText();
+  const online = useOnline();
+  const { busy, problem, failure, send } = useAnswer();
+  const { id, name, last4 } = item;
+  const disable = () =>
+    send(() => {
+      update((state) =>
+        changeKey(state, id, (key) =>
+          old ? disableOld(key) : { ...key, disabledAt: Date.now() },
+        ),
+      );
+      onDone();
+    });
+  const used = lastUsedAt
+    ? t("Something used it {time}.", { time: ago(lastUsedAt) })
+    : t("Nothing has used this key yet.");
+  const after: ReactNode = old ? (
+    t("The new key, ending in {last4}, keeps working.", { last4 })
+  ) : rotationOf(item, now) ? (
+    t("Its new key and its old key both stop.")
+  ) : onRotate && lastUsedAt ? (
+    <>
+      {t("To avoid downtime, switch your app to a new key first.")}{" "}
+      <button
+        className="cursor-pointer font-medium underline underline-offset-2"
+        disabled={busy}
+        onClick={onRotate}
+        type="button"
+      >
+        {t("Rotate key")}
+      </button>
+    </>
+  ) : null;
+  const action = old ? t("Disable old key") : t("Disable key");
+
+  return (
+    <Dialog
+      actions={
+        <>
+          <Button
+            blocked={busy}
+            data-autofocus
+            onClick={onClose}
+            size="lg"
+            variant="secondary"
+          >
+            {t("Cancel")}
+          </Button>
+          <Button
+            blocked={!online}
+            busy={busy}
+            onClick={disable}
+            size="lg"
+            variant="danger"
+          >
+            {busy ? t("Disabling key…") : problem ? t("Try again") : action}
+          </Button>
+        </>
+      }
+      description={`${used} ${t("Requests that use it will fail right away with a 401 error. You can't turn it back on.")}`}
+      keepOpenOutside={busy}
+      locked={busy}
+      offline={!online}
+      onClose={onClose}
+      open={open}
+      returnTo={returnTo}
+      size="small"
+      status={busy ? t("Disabling key…") : ""}
+      title={old ? t("Disable the old key?") : t("Disable {name}?", { name })}
+    >
+      {problem ? (
+        <Failure ref={failure} title={t("The key wasn't disabled")}>
+          {t("The connection dropped. {name} still works.", { name })}
+        </Failure>
+      ) : (
+        after && <p>{after}</p>
+      )}
+    </Dialog>
+  );
+}
