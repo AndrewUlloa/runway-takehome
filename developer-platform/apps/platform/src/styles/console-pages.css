@@ -138,6 +138,7 @@ button.project > svg {
 }
 
 .console-section > h2,
+.console-section > div:first-child > h2,
 .empty h1 {
   margin: 0;
   outline: none;
@@ -1159,30 +1160,35 @@ button.project > svg {
 
 /* Model Routers */
 
-.figures[data-kind="routers"] tbody :is(th, td) {
+.figures:is([data-kind="routers"], [data-kind="webhooks"]) tbody :is(th, td) {
   height: 64px;
 }
 
-.figures[data-kind="routers"] :is(th, td):last-child {
+.figures:is([data-kind="routers"], [data-kind="webhooks"])
+  :is(th, td):last-child {
   width: 32px;
   text-align: end;
 }
 
 /* The menu stays above the link that covers its row. */
-.figures[data-kind="routers"] td:last-child > [data-slot="button"] {
+.figures:is([data-kind="routers"], [data-kind="webhooks"])
+  td:last-child
+  > [data-slot="button"] {
   z-index: 1;
 }
 
-.figures[data-kind="routers"] .row-link {
+.figures:is([data-kind="routers"], [data-kind="webhooks"]) .row-link {
   font-weight: var(--font-weight-medium);
 }
 
 @media (width >= 768px) {
-  .figures[data-kind="routers"] :is(th, td):is(:nth-child(2), :nth-child(3)) {
+  .figures:is([data-kind="routers"], [data-kind="webhooks"])
+    :is(th, td):is(:nth-child(2), :nth-child(3)) {
     width: 136px;
   }
 
-  .figures[data-kind="routers"] :is(th, td):nth-child(4) {
+  .figures:is([data-kind="routers"], [data-kind="webhooks"])
+    :is(th, td):nth-child(4) {
     width: 156px;
   }
 }
@@ -2161,5 +2167,54 @@ button.project > svg {
 
   .invitation > .row-actions > [data-slot="button"] {
     flex: 1;
+  }
+}
+
+.webhook,
+.webhook > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  align-items: start;
+  gap: var(--space-48);
+}
+
+.figures[data-kind="deliveries"] tbody :is(th, td) {
+  height: 52px;
+}
+
+.figures[data-kind="deliveries"] td:last-child {
+  width: 16px;
+  color: var(--color-text-secondary);
+}
+
+.figures[data-kind="deliveries"] td:last-child > svg {
+  display: block;
+}
+
+.figures[data-kind="deliveries"] .row-link {
+  font-size: var(--text-secondary);
+}
+
+.row-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+@media (width < 768px) {
+  .row-buttons {
+    flex-direction: column;
+  }
+
+  .figures[data-kind="deliveries"] tbody :is(th, td) {
+    height: 64px;
+  }
+}
+
+@media (width >= 1280px) {
+  .webhook {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 360px);
+    gap: var(--space-64);
   }
 }

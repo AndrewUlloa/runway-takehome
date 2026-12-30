@@ -397,6 +397,29 @@ ${t("This page is a proposal. Its models, prices and numbers are made up, and tr
 `,
   }),
   ...page({
+    path: ROUTES.webhooks,
+    title: "Webhooks",
+    summary:
+      "A proposal for getting told when a task finishes, with a log of every delivery.",
+    description: "Try a proposal for webhooks in the console.",
+    art: CONSOLE_ART,
+    related: ["/guides/webhooks", ROUTES.requests, ROUTES.keys],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("The Runway API doesn't send webhooks yet. This page shows how they could work in the console.")}
+
+1. ${t("Choose an environment, and which events to hear about.")}
+2. ${t("Copy the signing secret. It's shown once.")}
+3. ${t("Send a test, and see what the endpoint answered.")}
+
+${t("Each delivery shows what was sent, what came back and every try. An endpoint that fails for 24 hours is paused, and missed deliveries can be sent later.")}
+
+${linked("To learn when a task finishes today, read [Webhooks] in the docs.", "/guides/webhooks")}
+
+${t("Everything here is simulated. The address is a fixed example, the secret signs nothing, and no request leaves your browser.")}
+`,
+  }),
+  ...page({
     path: ROUTES.policy,
     title: "Policy",
     summary:

@@ -28,6 +28,7 @@ const PAGES = [
   "console/status",
   "console/retiring",
   "console/policy",
+  "console/webhooks",
   "console/help",
 ];
 
