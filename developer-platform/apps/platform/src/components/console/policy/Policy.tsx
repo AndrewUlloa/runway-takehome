@@ -157,6 +157,7 @@ function PolicyPage({
         </div>
         <div className="status-content">
           <AppealForm
+            email={viewerOf(state).email}
             example={example}
             onCancel={leave}
             onSent={() => {
@@ -185,7 +186,7 @@ function PolicyPage({
     <ButtonLink
       href={href}
       key={label}
-      size="page"
+      size="lg"
       variant={primary ? "primary" : "secondary"}
     >
       {label}
@@ -195,7 +196,7 @@ function PolicyPage({
     <ButtonLink
       href={LINKS.usage}
       rel="noreferrer"
-      size="page"
+      size="lg"
       target="_blank"
       variant="secondary"
     >
@@ -207,7 +208,7 @@ function PolicyPage({
     appeals && (
       <Button
         onClick={appeal}
-        size="page"
+        size="lg"
         variant={primary ? "primary" : "secondary"}
       >
         {label}
@@ -220,7 +221,7 @@ function PolicyPage({
         setVisit((current) => current + 1);
         setOpen(true);
       }}
-      size="page"
+      size="lg"
       variant="secondary"
     >
       {t("Disable this key")}
@@ -655,11 +656,7 @@ function PolicyPage({
             t("You can add to it by replying to the email about this case."),
           ],
           actions: (
-            <Button
-              onClick={() => setDone("sent")}
-              size="page"
-              variant="primary"
-            >
+            <Button onClick={() => setDone("sent")} size="lg" variant="primary">
               {t("View appeal")}
             </Button>
           ),
@@ -983,7 +980,7 @@ function Rows({ title, rows }: { title: string; rows: readonly Row[] }) {
   return (
     <section aria-label={title} className="console-section">
       <h2>{title}</h2>
-      <ul className="console-rows">
+      <ul className="console-rows" data-list>
         {rows.map(({ title, note, href, outside }) => (
           <li key={title}>
             <div>

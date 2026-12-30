@@ -486,7 +486,7 @@ function Terms({ example, state }: { example: Example; state: DemoState }) {
                   ? t("Until someone accepts for {organization}", org)
                   : t("Until you agree")}
               </h2>
-              <ul className="console-rows">
+              <ul className="console-rows" data-list>
                 {works.map(({ on, title, note }) => (
                   <li key={title}>
                     {on ? (

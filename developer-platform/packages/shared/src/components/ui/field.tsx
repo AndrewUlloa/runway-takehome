@@ -13,7 +13,7 @@ const inputVariants = cva(
         false: "border-control-border-accessible",
       },
       multiline: {
-        true: "min-h-24 resize-y py-2",
+        true: "min-h-24 resize-none field-sizing-content py-2",
         false: "min-h-10 max-lg:min-h-11 pointer-coarse:min-h-11",
       },
     },
@@ -134,6 +134,7 @@ export function Textarea({
   hint,
   error,
   invalid = Boolean(error),
+  rows = 2,
   ...props
 }: FieldProps & {
   /** False when the error isn't about the text, such as a lost connection. */
@@ -146,6 +147,9 @@ export function Textarea({
         aria-invalid={invalid || undefined}
         className={inputVariants({ invalid, multiline: true })}
         id={id}
+        rows={rows}
+        // The field grows with its text, and starts at this many lines.
+        style={{ minHeight: `calc(${rows}lh + 18px)` }}
         {...props}
       />
     </Field>

@@ -334,6 +334,11 @@ main:has(.auth) {
   background: var(--color-bg-success-subtle);
 }
 
+/* A second notice meets the first. */
+.notice ~ .notice {
+  margin-block-start: calc(var(--space-section-gap) * -1);
+}
+
 .notice > svg {
   flex: none;
   align-self: start;

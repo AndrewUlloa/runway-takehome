@@ -23,6 +23,8 @@ export interface Try {
 }
 
 export interface Question {
+  /** Who asked, and gets the answer. */
+  email?: string;
   at: number;
   /** A request's ID, or when a payment was made. */
   request: string | null;
