@@ -543,6 +543,20 @@ DR11 to DR27 are fixed. The two points below came out of this round, and both ar
 
 **Refused input and refused result.** Keeping the charge for a refused input matches Runway's task failures page. Returning credits for a refused result is a design assumption, and marking it unconfirmed is right. The screen may show the credits as returned, because it reports what happened. Text shown before a run must not promise it.
 
+### Playground, round 4 (December 30, 2026)
+
+Files: `playground.md` at `04c8c50`, and the shared link, sharing, gift, and report and appeal boards exported at 01:08 UTC. English only. The model comparison changes in the same commit were not reviewed.
+
+| ID | Level | Screen | Change |
+| --- | --- | --- | --- |
+| DR30 | Must fix | Change what people see | Turning on "Show my input video" publishes something the first rights box may not have covered. When the prompt or input video is newly turned on, show the rights box again, unticked, before Save changes (S3). |
+| DR31 | Should fix | Links from people who left | Owners and admins can turn back on only a link that was on when the person left. If the person turned it off themselves, it stays off. The page carries their name. |
+| DR32 | Should fix | Turn off your links, Turn off Sam Ortiz's link | Add the line about saved copies and content Runway may keep, as in the single link dialog (S4). Show "Links from people who left Northlight stay on" only to owners and admins, and only when there are some. |
+| DR33 | Should fix | This gift isn't available | Someone with a gift canceled by a refund is told it "may be claimed already or past its date", which isn't true. Use "It may be claimed already, canceled or past its date." |
+| DR34 | Should fix | Refund after the gift was claimed | The rule covers disputed payments, but the text only says "we refunded". Add a disputed version. Say what happens when the balance is below the gift amount: take what is there, never charge the card automatically, and send the rest to support. State the whole rule in the gift terms, so the sender can read it before creating a gift. A lawyer should confirm it (C7). |
+
+These pass: turning one link off or on, the new claimed gift text, the closed sender, the reward limit, gifts turned off, and the case numbers. Removing the 2-day estimate is fine, because intimate image and child safety reports still hide the page at once. Taking credits back from the sender, not from the person who claimed them, matches C7.
+
 ## Design review checklist
 
 Reviews of finished designs will check these:
