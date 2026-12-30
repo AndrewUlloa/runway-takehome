@@ -886,6 +886,15 @@ function PolicyPage({
               }
             </RoleNote>
           )}
+          {example === "question" && (
+            <RoleNote ability="people" state={state}>
+              {(people) =>
+                t("Your role can't answer this question. {people} can.", {
+                  people,
+                })
+              }
+            </RoleNote>
+          )}
         </div>
       </div>
       <div className="status-content">
