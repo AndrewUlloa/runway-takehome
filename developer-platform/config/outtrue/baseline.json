@@ -1,0 +1,23 @@
+{
+  "outtrue/no-important": {
+    "apps/platform/src/components/console/account/sample.tsx": 2,
+    "apps/platform/src/components/console/ConsoleShell.tsx": 1,
+    "apps/platform/src/components/console/SearchFilter.tsx": 2,
+    "apps/platform/src/components/playground/List.tsx": 3,
+    "packages/shared/src/components/ui/badge.tsx": 2,
+    "packages/shared/src/components/ui/calendar.tsx": 1,
+    "packages/shared/src/components/ui/combobox.tsx": 3,
+    "packages/shared/src/components/ui/dropdown-menu.tsx": 2,
+    "packages/shared/src/components/ui/multi-combobox.tsx": 2,
+    "packages/shared/src/components/ui/popover.tsx": 1
+  },
+  "outtrue/no-rebuilt-primitives": {
+    "packages/shared/src/components/CopyButton.tsx": 1,
+    "packages/shared/src/components/Shell.tsx": 2,
+    "packages/shared/src/components/ThemeSwitch.tsx": 1
+  },
+  "outtrue/wrapped-libraries": {
+    "packages/shared/src/components/CodeSamples.tsx": 1,
+    "packages/shared/src/components/ThemeMenuSwitch.tsx": 1
+  }
+}

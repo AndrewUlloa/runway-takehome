@@ -6,7 +6,7 @@ export const Checkbox = (
   props: Omit<ComponentProps<typeof Base.Root>, "className" | "children">,
 ) => (
   <Base.Root
-    className="relative mt-0.5 flex size-[18px] flex-none cursor-pointer items-center justify-center rounded-xs border border-control-border-accessible bg-control-bg after:absolute after:-inset-[13px] data-checked:border-action-primary data-checked:bg-action-primary data-checked:text-text-on-accent"
+    className="relative mt-0.5 flex size-4.5 flex-none cursor-pointer items-center justify-center rounded-xs border border-control-border-accessible bg-control-bg after:absolute after:-inset-3.25 data-checked:border-action-primary data-checked:bg-action-primary data-checked:text-text-on-accent"
     data-slot="checkbox"
     {...props}
   >

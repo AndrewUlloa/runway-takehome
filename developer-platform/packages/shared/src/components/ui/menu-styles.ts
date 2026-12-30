@@ -26,7 +26,7 @@ export const itemVariants = cva(
       /** The focus ring stays in the search field, so the current item also
        * gets a bar. The fill alone is too faint to see. */
       search: {
-        true: "relative before:absolute before:top-1/2 before:left-0 before:h-5 before:w-0.5 before:-translate-y-1/2 before:rounded-full data-highlighted:before:bg-text-primary data-highlighted:before:content-['']",
+        true: "relative before:absolute before:top-1/2 before:inset-s-0 before:h-5 before:w-0.5 before:-translate-y-1/2 before:rounded-full data-highlighted:before:bg-text-primary data-highlighted:before:content-['']",
       },
     },
     defaultVariants: { variant: "default" },

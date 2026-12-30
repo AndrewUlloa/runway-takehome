@@ -8,7 +8,9 @@
       "!**/.astro",
       "!**/.next",
       "!**/next-env.d.ts",
-      "!packages/shared/src/styles/tokens.css"
+      "!packages/shared/src/styles/tokens.css",
+      // The commands in config/README.md write these.
+      "!config/*/baseline.json"
     ]
   },
   "overrides": [

@@ -210,7 +210,7 @@ function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
             className={cn(
               "rounded-xl object-cover object-[62%_50%]",
               portrait
-                ? "mx-auto aspect-9/16 w-full max-w-[360px]"
+                ? "mx-auto aspect-9/16 w-full max-w-90"
                 : "aspect-video w-full",
             )}
             height={height}

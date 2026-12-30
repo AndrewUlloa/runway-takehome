@@ -137,7 +137,7 @@ export function MultiCombobox({
             <div className="relative">
               <Search
                 aria-hidden
-                className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-text-secondary"
+                className="pointer-events-none absolute top-1/2 inset-s-3 -translate-y-1/2 text-text-secondary"
                 size={16}
                 strokeWidth={1.5}
               />
