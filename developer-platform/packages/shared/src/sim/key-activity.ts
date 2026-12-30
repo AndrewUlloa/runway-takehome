@@ -185,7 +185,6 @@ export function keyExample(
     change: Partial<ApiKey>,
     activity: Partial<KeyActivity>,
   ): KeyExample => {
-    const none = { lastUsedAt: 0, hour: 0 };
     let index = 0;
     return {
       state: changeKey(sample, keyId, (key) => ({ ...key, ...change })),
@@ -197,8 +196,9 @@ export function keyExample(
         day: 0,
         spent: 0,
         running: 0,
-        old: none,
-        fresh: none,
+        // Until a rotation in the example, every request came with this key.
+        old: { lastUsedAt: activity.lastUsedAt ?? now, hour: made[0] ?? 0 },
+        fresh: { lastUsedAt: 0, hour: 0 },
         ...activity,
       },
     };
@@ -355,7 +355,6 @@ export function keyExample(
         day: 1210,
         spent: 1210,
         running: 3,
-        old: { lastUsedAt: minutes(2), hour: 51 },
       },
     ),
     first: id === "failed" ? "failed" : "unknown",

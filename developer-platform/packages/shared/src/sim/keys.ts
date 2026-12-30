@@ -41,9 +41,16 @@ export interface ApiKey {
   /** Set when a key suddenly sends far more than usual. */
   unusual?: Unusual;
   /** Set when someone said that it may be public. */
-  report?: { by: string; at: number };
+  report?: Report;
   /** When someone tried to disable it and no answer came. */
   unanswered?: number;
+}
+
+export interface Report {
+  by: string;
+  at: number;
+  /** Someone said that it's a false alarm. */
+  dismissed?: boolean;
 }
 
 export interface Leak {
@@ -68,11 +75,17 @@ export interface Unusual {
   replaced: boolean;
 }
 
-/** It may be public, and nobody has rotated or disabled it since. */
-export const isReported = ({ disabledAt, report, rotation }: ApiKey) =>
-  disabledAt === null &&
-  report !== undefined &&
-  (rotation === undefined || rotation.at < report.at);
+/** The reported key is the old one now, so a new key is there to switch to. */
+export const isReplaced = ({ report, rotation }: ApiKey) =>
+  report !== undefined && rotation !== undefined && rotation.at >= report.at;
+
+/** It may be public, and it still works. After a rotation, that lasts until the
+ * old key stops. */
+export const isReported = (key: ApiKey, now: number) =>
+  key.disabledAt === null &&
+  key.report !== undefined &&
+  !key.report.dismissed &&
+  (!isReplaced(key) || (key.rotation?.until ?? 0) > now);
 
 /** Nobody has said yet whose traffic it is. */
 export const isUnusual = ({ disabledAt, unusual }: ApiKey) =>

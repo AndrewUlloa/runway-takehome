@@ -83,6 +83,17 @@ export const changeKey = (
   keys: state.keys.map((key) => (key.id === id ? change(key) : key)),
 });
 
+/** Sets a report aside as a false alarm, or brings it back. */
+export const dismissReport = (
+  state: DemoState,
+  id: string,
+  dismissed: boolean,
+) =>
+  changeKey(state, id, (key) => ({
+    ...key,
+    report: key.report && { ...key.report, dismissed },
+  }));
+
 /** The old key 24 hours later, or when it expires. */
 export const longerUntil = ({ until, latest }: Rotation) =>
   within(until + DAY_MS, latest);
