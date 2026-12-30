@@ -10,6 +10,17 @@
 @source "../";
 
 @layer base {
+  /* The page stops at its edges instead of bouncing past them. */
+  html {
+    overscroll-behavior: none;
+  }
+
+  /* A finger on the header can still pull the page down to refresh it. See
+     header-pull.ts. */
+  html[data-header-pull] {
+    overscroll-behavior-y: auto;
+  }
+
   body {
     margin: 0;
     min-height: 100dvh;
