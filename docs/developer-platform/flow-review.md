@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: all 63 flows pass. Emails: 40 of the 41 flows that send one pass, and PRJ-2 fails. Designs: 27 flows reviewed, 20 pass and 7 fail.** ACC-1, ACC-2, ACC-9, PRJ-1, PRJ-3, KEY-1, KEY-4, USE-1, USE-3, BIL-1, BIL-4, POL-1, ENT-3, DOC-2, DOC-3, DOC-6, DOC-7 and PLY-2 to PLY-4 pass. PRJ-2, ENT-5, DOC-1, DOC-4, DOC-5, PLY-1 and PLY-5 fail. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
+**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: 27 flows reviewed, 20 pass and 7 fail.** ACC-1, ACC-2, ACC-9, PRJ-1, PRJ-3, KEY-1, KEY-4, USE-1, USE-3, BIL-1, BIL-4, POL-1, ENT-3, DOC-2, DOC-3, DOC-6, DOC-7 and PLY-2 to PLY-4 pass. PRJ-2, ENT-5, DOC-1, DOC-4, DOC-5, PLY-1 and PLY-5 fail. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -249,7 +249,7 @@ T1 to T5, T7 to T9 and T11 are fixed. T10 is fixed in the console spec at `d9191
 | T43 | Minor | USE-3 | Three requests vanish from the list | `USE-3-01` and `USE-3-18` show requests sent at 2:09:41, 2:09:20 and 2:09:02. `USE-3-19`, about 11 minutes later, goes from 2:21:13 straight to 2:06:55 | Keep those three in the list as finished |
 | T44 | Major | PRJ-2 | A project without a cap can't get one | Every cap screen starts from 60,000. Catalog tests has no cap, and `PRJ-2-15-restored` shows no Monthly cap section at all. Nothing shows how to remove a cap either | Draw the section with no cap set, and a way to remove one |
 | T45 | Major | PRJ-2 | An archived project can't be found again | `PRJ-2-13-archived` is only shown while the project is open. The switcher, `PRJ-1-01` to `PRJ-1-04`, has no archived projects. After switching away, only the email leads back to Restore | Add archived projects to the R2 switcher, and draw it |
-| T46 | Major | PRJ-2 | The time to restore differs | The screens say 30 days, and `PRJ-2-13` says February 21, 2027. The email says "at any time". The screens don't say what happens after 30 days. The email counts 2 keys, and the console's sample data has 3 | Product picks one. I suggest no time limit: the keys are off for good and the usage history has to stay. Then the email's sentence is right, and only its key count changes |
+| T46 | Major | PRJ-2 | The time to restore differs | The screens say 30 days, and `PRJ-2-13` says February 21, 2027. The email says "at any time". The screens don't say what happens after 30 days. The email counts 2 keys, and the console's sample data has 3 | **Decided by product at `957aaae`, marked Proposed:** no time limit. The email's sentence is right and only its key count, a minor point, changes. The screens still have to drop the 30 days and the February 21 date |
 | T47 | Minor | PRJ-2, PRJ-3 | A few answers aren't drawn | Rename project: empty, already used, saved, failed. Restore, add, rename and remove environment: saving and failed. A cap of 0. After a restore the environments say "No keys yet", though the old keys are still listed as off | Draw or describe them, and say "No working keys" |
 | T48 | Major | ENT-5 | A part dispute hides what is still owed | `ENT-5-06-dispute` agrees to $3,200 and says it can be paid now. `ENT-5-07-disputed` has no way to pay it, marks the whole $4,000 "In review", and says requests still work. The flow map allows suspension for an undisputed fee, so the $3,200 can still stop access | Say "$3,200 is still 12 days overdue", with Pay $3,200 |
 | T49 | Minor | ENT-3, ENT-5 | The emails and screens describe different contracts | Emails: INV-2041 is $12,400, due January 15, and the contract ends June 30. Screens: $4,000, due December 17, and May 16. The console sample data says $48,000 | Use the screens' set. Its 2,000,000 credits at $0.008 is $16,000 in four invoices, and every total follows from it |
@@ -321,9 +321,7 @@ The member and admin-request states are in R3, so they don't count against R1. S
 
 ### Emails
 
-**PRJ-2 fails since December 30, 2026, because of T46. The other 40 flows pass.**
-
-**All 41 flows passed at `f717c20`, December 29, 2026.** That version adds DOC-4b, which confirms a subscription and closes the email half of S18. It also gives the retiring model emails made-up names. There are now 123 emails, and nine have a second version for Developers who opted in. I built them from source, read every change and new email in English, and compared the numbers and links in the other four languages, which match. Every HTML file carries the concept label.
+**All 41 flows pass at `f717c20`, December 29, 2026.** That version adds DOC-4b, which confirms a subscription and closes the email half of S18. It also gives the retiring model emails made-up names. There are now 123 emails, and nine have a second version for Developers who opted in. I built them from source, read every change and new email in English, and compared the numbers and links in the other four languages, which match. Every HTML file carries the concept label.
 
 | Finding | Status at `f717c20` |
 | --- | --- |
