@@ -100,19 +100,19 @@ The header, side nav, footer and the gap around the surface (12 px, or 8 px belo
 
 ## Navigation
 
-- **Header:** Docs, Models, API reference and Releases, then search, Playground, Get an API key, Ask AI and a globe button for the language. Signed-in people see Console instead of Get an API key. On phones and tablets the globe sits just before the menu button. Docs analytics is in English only, so its header has no globe and no Ask AI. Log in is in the console, Help Center is in the footer, and the old Help menu is on page 99.
-- **Header at 768:** from 768 to 839, translated headers show only the current tab, and Ask AI shows its icon only. The menu button opens the full list. In English all four tabs and the Ask AI label fit.
+- **Header:** Docs, Models, API reference and Releases, then search, Playground, Get an API key, Ask AI and a globe button for the language. Signed-in people see Console instead of Get an API key. On phones and tablets the globe sits just before the menu button. The first link starts where the rounded surface starts, 264 from the window's left edge. Ask AI has no border or fill, like Playground, and is filled only while its panel is open. Docs analytics is in English only, so its header has no globe and no Ask AI. Log in is in the console, Help Center is in the footer, and the old Help menu is on page 99.
+- **Header at 768:** only the current tab shows, in every language, and the menu button opens the full list. All four tabs show from 808 in English and from 840 in the other languages. Ask AI is an icon below 1024, the same size as the globe, and is filled the same way while open.
 - **Language menu:** the globe is 32 × 32 with an 18 px icon, and it is filled while the menu is open. The menu opens below it, with its right edge on the globe's right edge. It lists English, 日本語, 한국어, Français and Português (Brasil), with a check after the current one. Rows are 36 high, or 44 on touch.
 - **Breadcrumb on phones:** one line with 14 px arrows. A long last name ends in "…".
 - **Side nav:** six groups. Get started, Generate and Build start open on the pages drawn here. Nothing goes deeper than group, page, subpage.
 - **Edges of a scrolling list:** the side nav and long menus fade over up to 32 px where more of the list lies past the edge. Code panels do the same at their right edge, at every width. Other page content never fades. Forced colors turn the fade off. An item that takes focus scrolls clear of the fade: `scroll-padding-block: 40px` on the list.
 - **Group titles**, such as Run in production, are buttons that open and close the group.
 - **Rows with an arrow inside a group**, such as Model Routers: the whole row is one link to that section's first page. The arrow is a decoration, and the subpages show once you are in that section. It is never a second button.
-- **Footer:** one row, 70 high, with links at the start and the theme switch at the end, the same height as the built footer. The links are 34 px apart. The switch is a 102 × 38 pill with sun, moon and device buttons, 11 px from the window edge. On phones the switch is in the menu instead. There the footer is 56 high with one row of links, and 100 high when a longer language needs two. The built demo shows Start the demo over and llms.txt. The drawings show the links for a real launch: Status, Help Center, Terms, Privacy and llms.txt.
+- **Footer:** one row, 70 high, with links at the start and the theme switch at the end, the same height as the built footer. The links are 34 px apart. The switch is a 102 × 38 pill with sun, moon and device buttons, 11 px from the window edge. On phones the switch is in the menu instead. There the footer is 56 high with one row of links, and 100 high when a longer language needs two. The drawings show the links for a real launch: Status, Help Center, Terms and Privacy. `llms.txt` stays on the site for crawlers, but no page links to it.
 
 ### Phone and tablet menu
 
-The two bars in the header turn into a cross, and one panel opens below the header with every page in it.
+The two bars in the header turn into a cross, and one panel opens below the header with the site links and then every page.
 
 | | Value |
 | --- | --- |
