@@ -94,7 +94,7 @@ Billing admins can no longer change roles, because [today](https://docs.dev.runw
 
 A control the person cannot use stays visible and disabled, with a line naming who can do it. On touch, that line is printed under the control, because there is no hover. From the third release, the line gains a request that reaches someone who can act (ACC-8).
 
-Removing a member does not disable the keys they created. The removal dialog lists those keys and offers to keep, rotate or disable each one (KEY-6).
+Removing a member ends their access right away, but does not disable their keys. The key review opens next, and offers to keep or disable each one (KEY-6). In R3 a key belongs to a person, and that person gets its warnings.
 
 ## Key model
 
@@ -183,14 +183,38 @@ If no answer comes, the page says the key may exist and links to the key list, b
 
 ### KEY-2 and KEY-5. Change expiry, and expire
 
-Expiry can change at any time before the key ends. A date in the past is refused with a message on the field, and a rule set by the organization shows the latest date it allows. Notices go out 14 days, 3 days and 1 day before. If an expired key is still being called, the page says how many requests failed and offers Rotate.
+Expiry can change at any time before the key ends. A date in the past is refused with a message on the field. An organization's rule can set the longest time a key lasts, such as 90 days from the day it was made (R3). A key that has reached it can't be extended, so the dialog says so and offers Rotate. Notices go out 14 days, 3 days and 1 day before.
+
+| Moment | What the key's page says |
+| --- | --- |
+| 9 days left, 33 hours left | When it stops, how much it was used in 24 hours, Rotate key and Change expiry |
+| Not used for months, expiring | It can be left to expire |
+| Expired, still called | How many requests failed with a 401, and Create a replacement key |
+| Expired, not called | Nothing to do |
+
+States for changing: choose, pick a date, date in the past, not saved, no answer after 30 seconds, and saved.
 
 ### KEY-3. Rotate a key
 
-1. Choose how long the old key keeps working: 1 hour, 24 hours, 3 days or 7 days. Default is 24 hours.
-2. The new secret is shown once. It keeps the environment, expiry rule and cap.
+1. Choose how long the old key keeps working: 1 hour, 24 hours, 3 days or 7 days. Default is 24 hours. Choose when the new key expires, too.
+2. The new secret is shown once. It keeps the environment and cap.
 3. A tracking view compares requests on the old and new keys, and names the SDK still sending the old one.
-4. The main action extends the overlap by 24 hours while the old key is in use. Disable old key now is the secondary action.
+4. The main action extends the overlap by 24 hours while the old key is in use. Disable old key is the secondary action. When nothing has used the old key for 6 hours, disabling it becomes the main action.
+
+Branches: creating, not created, no answer after 30 seconds, closing before the new key is copied, old key extended, and old key disabled. If the new key was never copied, rotating again replaces that new key. The key the app uses keeps its original end time. It never gets shorter without a person choosing it.
+
+### KEY-6. Keys of someone who left (R3)
+
+1. An admin removes the person. Access ends right away.
+2. The review lists each key with its environment and last use. Keep is chosen for every key, so nothing stops by accident.
+3. Kept keys move to a chosen person who can manage keys. If the admin is the only one, they move to the admin.
+4. The result says the person no longer has access, but may have a copy of a key, and suggests rotating it.
+
+Closing the review changes nothing. The keys keep working and the notice stays on API keys. States: notice, review, disable a key in use, only one admin, not saved, and done.
+
+### KEY-7. Cap a key (R2)
+
+A cap counts credits in a calendar month. States: set, 80% used, reached, change, below what is already used, not saved, and working again. When a cap is reached, new requests fail with a 402 and tasks already running finish. A cap below what is already used can be saved after a warning. Project caps follow the same rule.
 
 ### KEY-4. Disable a key
 
@@ -221,7 +245,11 @@ The console has two search boxes in the first release. The key list matches a na
 3. Failures open Requests, filtered to that key and period.
 4. A request shows its status, failure code, model, timing, tags and actual charge. What was sent is hidden until someone chooses Show, and is hidden again when they leave the page.
 
-The first release has step 4 with the list around it. States: list, status menu, key menu, model menu, search, no match, empty, loading, didn't load, offline, waiting, failed, shown, no longer kept after 30 days, and not found. New rows wait behind a button while someone is working in the list, and Pause updates stops them.
+Performance opens on the whole account's last 24 hours. A chart needs at least 20 requests, and a key needs at least 5 for a typical time. Below that, each request is listed. States: live, reading a point, each filter open, one key, table, paused, less motion, waiting in the queue, Runway is slow, too little data, loading, didn't load, and offline.
+
+The first release has step 4 with the list around it. States: list, status menu, key menu, model menu, search, no match, empty, loading, didn't load, offline, waiting, failed, shown, no longer kept after 30 days, not found, canceled, out of credits, updates paused, and new requests waiting. New rows wait behind a button while someone is working in the list, and Pause updates stops them. Arriving from Performance with one key and one model chosen is R2.
+
+A request refused for its input keeps its charge. A request refused for its output, or failed on Runway's side, returns its credits. The screen shows a full charge for a canceled request. The refund for refused output and the charge for canceled requests are unconfirmed, so the screens describe only that request.
 
 ### LIM-1 to LIM-3. Approach and reach a limit
 
@@ -238,6 +266,8 @@ There are five separate limits. Each needs its own message because each has a di
 Purchased, gifted and reward credits count toward a project cap, including when the playground spends them. Playground runs paid with trial or daily credits don't count toward it, but they do count toward the daily generation limit. A cap message must not say that everything stops.
 
 The tier table below also explains a rare state: buying enough to reach a tier's monthly cap normally moves the account to the next tier at once. So reaching the cap mostly happens on tier 5, or with one large purchase.
+
+LIM-3 asks for more requests a day, more at once, or more buying. States: ask, number too low, not sent, in review, view, withdraw, withdrawn, approved, and declined with what to do instead. Withdrawing asks first, because it can't be undone.
 
 Tasks already running always finish. Limits and caps warn at 80% and 100%. An Enterprise commitment warns at 75%, 90% and 100%, and going over it does not stop calls.
 
@@ -261,6 +291,14 @@ When a payment isn't confirmed yet, the page says so, asks people not to pay aga
 
 If someone needs an admin to pay, they can ask from the same dialog (R3).
 
+### BIL-2. Autobilling (R2)
+
+Autobilling adds a chosen amount when the balance drops below a chosen number. It has its own limit for each calendar month, before tax. At that limit it stops until the 1st, and the page says how long the credits last.
+
+Turning it on needs its own action. On every screen that turns it on or restarts it, the amount, threshold, monthly limit and how to stop it are visible with the button. On a phone they sit in the fixed footer, right above it.
+
+States: set up, pay with, less than asked, amount too small, on, change, turn off, off, monthly limit reached, loading, didn't load, and offline.
+
 ### BIL-3 and BIL-4. Payment fails, and credits run out
 
 API credits are prepaid. A failed card does not stop the API, but running out of credits does. The banner therefore leads with the time left at the current pace.
@@ -269,14 +307,20 @@ With autobilling on (BIL-4, R2), the 7-day and 1-day banners don't appear, becau
 
 | Moment | Console | API |
 | --- | --- | --- |
-| First failed charge | Warning banner: "Autobilling couldn't charge Visa 4242. About 6 days of credits left at your usual rate." | Works |
+| First failed charge | Banner: "Autobilling couldn't charge Visa ending in 4242." It gives the bank's reason and the time of the next try | Works |
 | Second attempt, 24 hours later | Same banner with an updated estimate and the time of the final attempt | Works |
-| Third failure, 24 hours after that | "Autobilling is off." Stays until a manual retry succeeds | Works while credits remain |
+| Third failure, 24 hours after that | "Autobilling stopped after 3 failed tries." Pay now or add a card. Stays until a payment succeeds | Works while credits remain |
 | Balance low: 7 days left, then 1 day left | The banner shows the days left at the average of the last 7 days across all projects, because they share one balance. It says so, because the chart below covers one project. It becomes critical on the last day | Works |
 | Balance at zero | "You're out of credits." Requests that failed with a 402 count as failed on Home. Add credits is the only primary action | New tasks return 402 (**Proposed**). The public docs do not state the status code |
 | Payment succeeds | "Credits added. Requests work again." It says failed requests need to be sent again and links to them | Works |
 
 The three attempts 24 hours apart, and the manual retry that turns autobilling back on, are [documented](https://docs.dev.runwayml.com/usage/autobilling/). Another documented failure is separate from the card: if less than $10 remains under the tier's monthly cap, autobilling fails. That message must name the cap and must not ask for a new card.
+
+Paying by hand has its own states: pay now, add a card, paying, and the new card declined.
+
+### BIL-5. Receipts and refunds (R2)
+
+States: receipt, tax details, question a charge, question not sent, sent, view the case, and credits returned. Returned credits go to the balance, not to the card, and History says so.
 
 A Developer or Viewer sees the same banner with the names of people who can fix it. Enterprise customers on invoices see "Invoice INV-2041 is 12 days overdue" with their account contact.
 
@@ -326,7 +370,6 @@ States: empty, no model fits and the rule that caused it, saving, not saved, and
 | ACC-6 | Last admin, balance left, gifts not claimed, active keys, transfer declined, closed but can be reopened. Closing deletes stored files and ends promotional credits. Purchased and claimed gift credits stay on record, and sent gifts can be claimed until their date. The dialog shows each amount by type first. An organization can be reopened for 30 days |
 | ACC-7 (R2) | Address bouncing, required notices that can't be turned off |
 | ACC-8 | Nobody available, already asked, expired after 7 days, solved another way |
-| KEY-6 | No other admin. A production key that is still in use shows when it was last used, starts on Keep, and moves to an admin so that someone receives its warnings |
 | USE-4 | One project, projects this person can't see |
 | USE-5 | Too large, preparing, no rows, schedule failed |
 
@@ -437,56 +480,55 @@ The email thread owns the copy and design. Each message opens the state named he
 Every screen is planned at 1440, 768 and 390 px in dark and light. The state of each flow on December 29, 2026:
 
 - **Passed:** designed at all three sizes in dark and light, and passed the flow review.
-- **Laid out:** dark artboards exist at all three sizes, waiting for review.
-- **Drawn:** the screen and its states exist as a component, but are not laid out yet.
+- **In review:** designed at all three sizes in dark and light, with review fixes waiting for a second look.
 - **To draw:** not started.
 
 | Flow | Screens and states | Release | State |
 | --- | --- | --- | --- |
 | ACC-1 Sign up | Listed under ACC-1 above | R1 | Passed |
 | ACC-2 Log in | Listed under ACC-2 above | R1 | Passed |
-| ACC-3 Accept an invitation | Join, wrong account, expired, revoked, already a member | R3 | To draw |
+| ACC-3 Accept an invitation | Join, wrong account, expired, revoked, already a member | R3 | In review |
 | ACC-4 Accept changed terms | Notice, what changed, date passed, old prices kept, autobilling paused, no authority | R2 | To draw |
-| ACC-5 Become a team | First invitation, Team view appears, invitation not accepted, back to one person | R3 | To draw |
-| ACC-6 Leave or close | Leave, transfer, transfer declined, last admin, balance left, gifts not claimed, active keys, close, reopen | R3 | To draw |
+| ACC-5 Become a team | First invitation, Team view appears, invitation not accepted, back to one person | R3 | In review |
+| ACC-6 Leave or close | Leave, transfer, transfer declined, last admin, balance left, gifts not claimed, active keys, close, reopen | R3 | In review |
 | ACC-7 Choose notifications | Topics, required notices locked, address bouncing | R2 | To draw |
-| ACC-8 Ask someone who can act | Ask, waiting, answered, inbox, nobody available, already asked, expired | R3 | To draw |
+| ACC-8 Ask someone who can act | Ask, waiting, answered, inbox, nobody available, already asked, expired | R3 | In review |
 | ACC-9 Contact support | Listed under ACC-9 above. Enterprise contact is R3 | R1 | Passed |
 | PRJ-1 Create and switch | Listed under PRJ-1 above | R1 | Passed |
-| PRJ-2 Cap or archive | Settings, cap below current spend, archive, live keys still in use, restore | R2 | Drawn |
-| PRJ-3 Environments | List, environment still in use. Production can't be removed | R2 | Drawn |
-| PRJ-4 Model Routers | Listed under PRJ-4 above | R2 | To draw |
+| PRJ-2 Cap or archive | Settings, cap below current spend, archive, live keys still in use, restore | R2 | In review |
+| PRJ-3 Environments | List, environment still in use. Production can't be removed | R2 | In review |
+| PRJ-4 Model Routers | Listed under PRJ-4 above | R2 | In review |
 | KEY-1 Create | Listed under KEY-1 above | R1 | Passed |
-| KEY-2 Change expiry | Change expiry, date in the past, rule set by the organization | R2 | Drawn |
-| KEY-3 Rotate | Choose overlap, copy once, track the switch | R2 | Drawn |
+| KEY-2 Change expiry | Listed under KEY-2 above. The organization rule is R3 | R2 | Passed |
+| KEY-3 Rotate | Listed under KEY-3 above | R2 | Passed |
 | KEY-4 Disable | Listed under KEY-4 above, with key detail and rename | R1 | Passed |
-| KEY-5 Expire | Expiring row, expired and still called | R2 | Drawn |
-| KEY-6 Review a leaver's keys | Choose for each key, no other admin | R3 | Drawn |
-| KEY-7 Cap a key | Cap reached, change cap | R2 | Drawn |
+| KEY-5 Expire | Listed under KEY-2 above | R2 | Passed |
+| KEY-6 Review a leaver's keys | Listed under KEY-6 above | R3 | In review |
+| KEY-7 Cap a key | Listed under KEY-7 above | R2 | In review |
 | USE-1 See cost | Listed under USE-1 above | R1 | Passed |
-| USE-2 Explain slowness | Live, paused, reduced motion, queue, incident, too little data, table | R2 | Drawn |
-| USE-3 Investigate a request | Listed under USE-3 above. Arriving from Performance is R2 | R1 | Laid out |
+| USE-2 Explain slowness | Listed under USE-2 above | R2 | Passed |
+| USE-3 Investigate a request | Listed under USE-3 above. Arriving from Performance is R2 | R1 | Passed |
 | USE-4 Compare projects | Overview, one project, projects this person can't see | R3 | To draw |
 | USE-5 Large export | Choose, preparing, ready, too large, no rows, schedule failed | R3 | To draw |
-| LIM-1 Daily or spend limit | Healthy, near, reached, spend | R2 | Drawn |
-| LIM-2 Concurrency | Queued | R2 | Drawn |
-| LIM-3 Raise limits | Request, pending, approved, declined | R2 | Drawn |
+| LIM-1 Daily or spend limit | Limits, model menu, daily near and reached, project cap near and reached, key cap reached, change cap, buying limit, loading, didn't load, offline | R2 | Passed |
+| LIM-2 Concurrency | Requests waiting, Runway is busy | R2 | Passed |
+| LIM-3 Raise limits | Listed under LIM-3 above | R2 | Passed, except withdraw, which is new |
 | BIL-1 Add credits | Listed under BIL-1 above | R1, with the admin states in R3 | Passed |
-| BIL-2 Autobilling | Set up, on, reduced by the monthly cap, changed, turned off | R2 | Drawn |
-| BIL-3 Payment fails | Not enough money, card expired, monthly cap nearly used, stopped, restored | R2 | Drawn |
+| BIL-2 Autobilling | Listed under BIL-2 above | R2 | Passed |
+| BIL-3 Payment fails | First and second failed try, card expired, monthly cap nearly used, stopped, pay now, add a card, paying, card declined, restored | R2 | Passed |
 | BIL-4 Balance runs out | 7 days, 1 day, empty, working again. Asking someone who can pay is R3 | R1 | Passed |
-| BIL-5 Receipts and refunds | Receipt, tax details, question a charge, refund | R2 | Drawn |
-| POL-1 A request is refused | Prompt refused, output refused | R1 | Laid out in the current shell, waiting for its last review |
-| POL-2 Repeated refusals | Notice, warning, model restricted, restriction lifted, serious case, suspended | R2 | To draw, except the Home banner |
-| POL-3 Appeal | Form, received, more information needed, already appealed, restored, stays in place | R2 | To draw |
-| ENT-1 Get set up | Checklist, pilot, moving a project, and an invoice contact who doesn't need a console account | R4 | To draw |
-| ENT-2 Control access | Single sign-on, key rules, existing keys that break a new rule (listed before it is saved, with a date to fix them, and never disabled at once), audit log, locked-out admin, people outside the domain | R4 | To draw |
-| ENT-3 Track the contract | Commitment, over commitment, unused commitment, notice date, notice given or missed, expired | R4 | Drawn |
-| ENT-4 Sign in with single sign-on | Company sign-in, first sign-in, not assigned, provider down, access removed | R4 | To draw |
-| ENT-5 Invoice overdue | Overdue with suspension date, disputed, wrong contact, payment on its way | R4 | Drawn |
-| INT-1 Webhooks | Add, test, delivery log, failing, retry, paused, secret rotated | R2 | To draw |
-| INT-2 Something is retired | Notice, affected keys, replacement, no direct replacement, still in use at the deadline | R2 | To draw |
-| INT-3 Outage | Home banner, performance during an incident, one model affected, console affected, stuck tasks | R2 | Drawn |
+| BIL-5 Receipts and refunds | Listed under BIL-5 above | R2 | Passed |
+| POL-1 A request is refused | Prompt refused, output refused | R1 | Passed |
+| POL-2 Repeated refusals | Notice, warning, model restricted, restriction lifted, serious case, suspended | R2 | In review |
+| POL-3 Appeal | Form, received, more information needed, already appealed, restored, stays in place | R2 | In review |
+| ENT-1 Get set up | Checklist, pilot, moving a project, and an invoice contact who doesn't need a console account | R4 | In review |
+| ENT-2 Control access | Single sign-on, key rules, existing keys that break a new rule (listed before it is saved, with a date to fix them, and never disabled at once), audit log, locked-out admin, people outside the domain | R4 | In review |
+| ENT-3 Track the contract | Commitment, over commitment, unused commitment, notice date, notice given or missed, expired | R4 | In review |
+| ENT-4 Sign in with single sign-on | Company sign-in, first sign-in, not assigned, provider down, access removed | R4 | In review |
+| ENT-5 Invoice overdue | Overdue with suspension date, disputed, wrong contact, payment on its way | R4 | In review |
+| INT-1 Webhooks | Add, test, delivery log, failing, retry, paused, secret rotated | R2 | In review |
+| INT-2 Something is retired | Notice, affected keys, replacement, no direct replacement, still in use at the deadline | R2 | In review |
+| INT-3 Outage | Home banner, performance during an incident, one model affected, console affected, stuck tasks | R2 | In review |
 
 Home isn't a flow of its own. In R1 it has setup, small account, working, loading, didn't load and offline, plus the BIL-4 states.
 
