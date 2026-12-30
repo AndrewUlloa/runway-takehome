@@ -5883,6 +5883,12 @@
       "ko": "예시 선택",
       "fr": "Choisir un exemple",
       "pt-br": "Escolher um exemplo"
+    },
+    "Your role can't run models. {people} can change your role.": {
+      "ja": "あなたのロールではモデルを実行できません。ロールを変更できるのは{people}さんです。",
+      "ko": "내 역할로는 모델을 실행할 수 없습니다. 역할을 바꿀 수 있는 사람: {people}",
+      "fr": "Votre rôle ne permet pas de lancer les modèles. Pour changer de rôle, voyez avec {people}.",
+      "pt-br": "Sua função não permite executar modelos. Para mudar de função, fale com {people}."
     }
   },
   "nav": {
@@ -7366,12 +7372,6 @@
       "fr": "{model}, envoyée le {date}.",
       "pt-br": "{model}, enviada em {date}."
     },
-    "You can see billing, but not change it. {people} can add credits.": {
-      "ja": "お支払いは見られますが、変更はできません。クレジットを追加できるのは{people}さんです。",
-      "ko": "결제를 볼 수는 있지만 바꿀 수는 없습니다. {people} 님이 크레딧을 추가할 수 있습니다.",
-      "fr": "Vous pouvez voir la facturation, pas la modifier. Pour ajouter des crédits, voyez avec {people}.",
-      "pt-br": "Você pode ver a cobrança, mas não mudá-la. Para adicionar créditos, fale com {people}."
-    },
     "Change": {
       "ja": "変更",
       "ko": "변경",
@@ -7407,6 +7407,12 @@
       "ko": "열기",
       "fr": "Ouvrir",
       "pt-br": "Abrir"
+    },
+    "Your role can't change billing or see receipts. {people} can.": {
+      "ja": "あなたのロールでは、お支払いの変更や領収書の表示はできません。できるのは{people}さんです。",
+      "ko": "내 역할로는 결제를 바꾸거나 영수증을 볼 수 없습니다. {people} 님이 할 수 있습니다.",
+      "fr": "Votre rôle ne permet pas de modifier la facturation ni de voir les reçus. Pour cela, voyez avec {people}.",
+      "pt-br": "Sua função não permite mudar a cobrança nem ver os recibos. Para isso, fale com {people}."
     }
   },
   "keys": {
@@ -8786,23 +8792,23 @@
       "fr": "Voir un exemple de vérification d’identité",
       "pt-br": "Ver um exemplo de verificação de identidade"
     },
-    "Your role can't run models. {people} can change your role.": {
-      "ja": "あなたのロールではモデルを実行できません。ロールを変更できるのは{people}です。",
-      "ko": "내 역할로는 모델을 실행할 수 없습니다. 역할을 바꿀 수 있는 사람: {people}",
-      "fr": "Votre rôle ne permet pas de lancer les modèles. Pour changer de rôle, voyez avec {people}.",
-      "pt-br": "Sua função não permite executar modelos. Para mudar de função, fale com {people}."
-    },
     "Your role can't share results. {people} can change your role.": {
-      "ja": "あなたのロールでは結果を共有できません。ロールを変更できるのは{people}です。",
+      "ja": "あなたのロールでは結果を共有できません。ロールを変更できるのは{people}さんです。",
       "ko": "내 역할로는 결과를 공유할 수 없습니다. 역할을 바꿀 수 있는 사람: {people}",
       "fr": "Votre rôle ne permet pas de partager des résultats. Pour changer de rôle, voyez avec {people}.",
       "pt-br": "Sua função não permite compartilhar resultados. Para mudar de função, fale com {people}."
     },
     "Your role can't send gifts or take them back. {people} can.": {
-      "ja": "あなたのロールでは、ギフトを贈ることも取り戻すこともできません。できるのは{people}です。",
+      "ja": "あなたのロールでは、ギフトを贈ることも取り戻すこともできません。できるのは{people}さんです。",
       "ko": "내 역할로는 선물을 보내거나 되돌려 받을 수 없습니다. 할 수 있는 사람: {people}",
       "fr": "Votre rôle ne permet pas d’envoyer ni de reprendre des cadeaux. Voyez avec {people}.",
       "pt-br": "Sua função não permite enviar presentes nem pegá-los de volta. Fale com {people}."
+    },
+    "Your role can't send appeals. {people} can.": {
+      "ja": "あなたのロールでは異議申し立てを送れません。送れるのは{people}さんです。",
+      "ko": "내 역할로는 이의 제기를 보낼 수 없습니다. 보낼 수 있는 사람: {people}",
+      "fr": "Votre rôle ne permet pas de faire un recours. Voyez avec {people}.",
+      "pt-br": "Sua função não permite enviar recursos. Fale com {people}."
     }
   },
   "ask": {
@@ -18617,6 +18623,12 @@
       "ko": "참조 번호",
       "fr": "Référence",
       "pt-br": "Referência"
+    },
+    "Your role can't change the contract or see invoices. {people} can.": {
+      "ja": "あなたのロールでは、契約の変更や請求書の表示はできません。できるのは{people}さんです。",
+      "ko": "내 역할로는 계약을 바꾸거나 청구서를 볼 수 없습니다. {people} 님이 할 수 있습니다.",
+      "fr": "Votre rôle ne permet pas de modifier le contrat ni de voir les factures. Pour cela, voyez avec {people}.",
+      "pt-br": "Sua função não permite mudar o contrato nem ver as faturas. Para isso, fale com {people}."
     }
   },
   "company": {

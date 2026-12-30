@@ -18,13 +18,7 @@ import {
   MAX_KEY_NAME_LENGTH,
 } from "@repo/shared/sim/keys";
 import { cappedOf } from "@repo/shared/sim/limits";
-import {
-  isTeam,
-  keeperOf,
-  may,
-  viewerOf,
-  whoMay,
-} from "@repo/shared/sim/organization";
+import { isTeam, keeperOf, may, viewerOf } from "@repo/shared/sim/organization";
 import { API_BASE_URL, API_VERSION } from "@repo/shared/sim/request";
 import { daysUntil, latestExpiry, rotationOf } from "@repo/shared/sim/rotation";
 import {
@@ -59,6 +53,7 @@ import { Secret } from "./keys/Secret";
 import { hasExpired, statusOf } from "./keys/words";
 import { Message } from "./Message";
 import { Offline } from "./Offline";
+import { RoleNote } from "./RoleNote";
 import { takeFlag, takeParam, useAccount } from "./use-account";
 import { openInPlace, setQuery, useEnvironment, useQuery } from "./use-query";
 
@@ -115,7 +110,7 @@ export const Keys = localized(function Keys() {
 
 function KeysPage({ state }: { state: DemoState }) {
   const text = useText();
-  const { lang, t, to, ago, credits, day, list } = text;
+  const { lang, t, to, ago, credits, day } = text;
   const online = useOnline();
   const [step, setStep] = useState<Step | null>(null);
   const [agreed, setAgreed] = useState(false);
@@ -559,19 +554,14 @@ function KeysPage({ state }: { state: DemoState }) {
               "Each key works in one environment. You see the full key once, when you create it.",
             )}
           </p>
-          {!allowed && (
-            <p className="text-secondary">
-              {t(
+          <RoleNote ability="keys" state={state}>
+            {(people) =>
+              t(
                 "You can see keys, but not change them. {people} can create them.",
-                {
-                  people: list(whoMay(state, "keys").map(({ name }) => name)),
-                },
-              )}{" "}
-              <a href={`${to(ROUTES.approvals)}?ask=role`}>
-                {t("Ask for another role")}
-              </a>
-            </p>
-          )}
+                { people },
+              )
+            }
+          </RoleNote>
         </div>
         {keys.length > 0 && allowed && createButton}
       </div>
