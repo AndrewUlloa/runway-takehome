@@ -26,9 +26,23 @@ Three things start in R0 even though they finish later, because retrofitting the
 
 Every release gets a release blog post. That tests the blog template with real content.
 
+## Finish line
+
+On December 30, 2026 Andrew asked for every page to go up and for all the work to be finished. The first-call path is now only the first part of the demo. The project is done when every line here is true. [pages.md](pages.md) tracks each page, and `request-checklist.md` in the project files tracks each request.
+
+| Done means | State on December 30, 2026 |
+| --- | --- |
+| Every page and flow in the plan is live at the demo link, with no dead links | 6 pages are live: Quickstart, sign up, API keys, add credits, playground and the component reference |
+| Every page matches Paper and passes the visual, flow and accessibility reviews | Of 22 first release flows, 5 pass all three. Later console and Enterprise pages are mostly not drawn |
+| Every Runway snippet is correct in every language tab | 590 samples pass against a stand-in. The live Quickstart shows 6 of the 9 tabs |
+| All five languages work on phone, tablet and desktop | Built for every live page except the component reference. Other pages are not translated |
+| The live site itself has been tested, not only local copies | Started: "Test the live demo site" |
+| Paper and the blog post match what shipped | The blog post stays a living draft until the end. The docs file in Paper isn't responding |
+| Every request in the checklist is checked off | See the counts at the top of the checklist |
+
 ## Working prototype
 
-Andrew chose on December 29, 2026 to build the first-call path as a working demo, after it is designed in Paper. Everything else stays in Paper.
+Andrew chose on December 29, 2026 to build the first-call path as a working demo, after it is designed in Paper. Since December 30, every other page goes live too (see Finish line), so this section covers only the first part.
 
 | | |
 | --- | --- |
@@ -271,6 +285,8 @@ The docs language menu is the one exception (S23). DOC-5 is R3, but its menu and
 
 In the playground (P17), the R1 build hides Compare (R2), and Shared, Share, gift credits, Bring in from Runway and the Northlight team link (R3). The language menu stays, because the demo already has translated pages. The drawings may keep the hidden items if the playground handoff lists each one with its release. The start and run-complete screens also need one version without them at 1440, 768 and 390, so the build has a reviewed layout to follow.
 
+The demo no longer hides links by release number. Since December 30, a link or menu item appears when the page it leads to is live.
+
 ### Coverage check, December 29, 2026
 
 Checked against each thread's file on its branch, not against the screens.
@@ -294,7 +310,7 @@ Andrew asked for pixel-perfect work with nothing missed, so every design is chec
 
 Andrew requires the rounded page shell on every docs, console and playground screen. It stays in place while the content scrolls inside it. The visual review checks this as V18, at rest and scrolled, at every size and in light and dark. The shape comes from the shared shell in the design system. Two more of Andrew's rules are required checks: gaps and padding that follow the shared spacing tokens (V19), and custom menus, selects and date pickers with drawn open states instead of native ones (V20).
 
-A design is done only when all three have passed the same version. Keyboard, screen reader, zoom and forced colors can't be judged in Paper. Accessibility marks those "not checked", and they must pass in the built demo for the first-call path. For screens that stay in Paper, they remain listed as not checked.
+A design is done only when all three have passed the same version. Keyboard, screen reader, zoom and forced colors can't be judged in Paper. Accessibility marks those "not checked", and they must pass in the built demo for the first-call path. Every page now gets built, so each one is checked for these before it goes live.
 
 How a review works:
 
@@ -350,7 +366,7 @@ Paper file checks: the design system file passes F1 to F4. The docs, console, pl
 
 | Release | Visual | Flow | Accessibility |
 | --- | --- | --- | --- |
-| R1 | The docs pages (325 images) pass apart from three small findings: the code header shifts at 1440, one email error sits in the wrong place, and French prices break before the dollar sign (DOC-5, R3). The console passes the rounded shell check on all 644 images. On the 23:54 UTC export, ACC-1, ACC-2, ACC-9, PRJ-1, Home and USE-1 pass at every size, and the passes for KEY-1, KEY-4, the key list and BIL-1 still stand. BIL-4 waits for a new export, because its banner now explains that the daily average covers every project. POL-1 waits for a new export too. PLY-1 to PLY-4 failed at all sizes in dark on the first set, 12 findings. The new set is in review. Cards and page images pass, the social videos need a better first frame | DOC-2, DOC-3, DOC-6 and DOC-7 pass. DOC-1 fails (S5, S9, S11) and DOC-4 fails (S17 to S19). All 11 console flows pass, with minor findings T38 to T41 open. Product settled T39 at `6f597e4`: a refused output shows its credits returned and a refused input keeps its charge, both marked unconfirmed. The playground still has to change one screen. PLY-2, PLY-3 and PLY-4 pass. PLY-1 (P14) and PLY-5 (P15) fail. All 22 specs pass | The new docs export hasn't been reviewed yet. Findings A to H on the earlier DOC-1 stay open until then. In the console's round 7, KEY-1, KEY-4, the key list, BIL-1, BIL-4, USE-1, ACC-1 and Home pass at all sizes. ACC-2, ACC-9 and PRJ-1 wait on the console thread, and the latest POL-1 isn't reviewed yet. In the playground's 23:55 UTC images, PLY-2 passes on phone and desktop, and its tablet dialog isn't drawn. PLY-4 fails on phone and desktop, because the new key is cut short and can't be selected by hand if copying fails. PLY-1 and PLY-3 wait for a few states and two written rules |
+| R1 | The docs pages (325 images) pass apart from three small findings: the code header shifts at 1440, one email error sits in the wrong place, and French prices break before the dollar sign (DOC-5, R3). The console passes the rounded shell check on all 644 images. On the round 6 pictures, all the console's first release flows pass at every size, including BIL-4, USE-3 and POL-1. PLY-1 to PLY-4 failed at all sizes in dark on the first set, 12 findings. The new set is in review. Cards and page images pass, the social videos need a better first frame | DOC-2, DOC-3, DOC-6 and DOC-7 pass. DOC-1 fails (S5, S9, S11) and DOC-4 fails (S17 to S19). All 11 console flows pass, with minor findings T38 to T41 open. Product settled T39 at `6f597e4`: a refused output shows its credits returned and a refused input keeps its charge, both marked unconfirmed. The playground still has to change one screen. PLY-2, PLY-3 and PLY-4 pass. PLY-1 (P14) and PLY-5 (P15) fail. All 22 specs pass | The new docs export hasn't been reviewed yet. Findings A to H on the earlier DOC-1 stay open until then. In the console's round 7, KEY-1, KEY-4, the key list, BIL-1, BIL-4, USE-1, ACC-1 and Home pass at all sizes. ACC-2, ACC-9 and PRJ-1 wait on the console thread, and the latest POL-1 isn't reviewed yet. In the playground's 23:55 UTC images, PLY-2 passes on phone and desktop, and its tablet dialog isn't drawn. PLY-4 fails on phone and desktop, because the new key is cut short and can't be selected by hand if copying fails. PLY-1 and PLY-3 wait for a few states and two written rules |
 | R2 | Not started | Specs pass, designs not started | Not started |
 | R3 | Not started | Specs pass, designs not started | Not started |
 | R4 | Not started | Specs pass, designs not started | Not started |

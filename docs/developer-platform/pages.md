@@ -1,0 +1,141 @@
+# Page list
+
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 00:20 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+
+On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
+
+## How to read this
+
+- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `d6cc8b0`. Delivery can't open that address, so this comes from the source and that thread's report.
+- **Visual**, **Flow** and **Access.** are the three design reviews. A design is final when all three pass the same version. "Open" means a review is unfinished or waiting on a small fix. "Fail" means a finding has to be fixed first.
+- **Not drawn** means no screen has been submitted for review.
+
+Rules for going live:
+
+1. A page is built from a final design. A page may be built earlier, but it isn't published until its design is final. Pages that are already live stay up while their designs are finished.
+2. A menu item or link appears when the page it leads to is live, whatever its release (this replaces hiding by release number for the demo). Nothing leads to a page that doesn't exist.
+3. Every page stays out of search engines, accepts no real details, and simulates every account, payment, key and run.
+4. The demo thread publishes. A builder sends it a commit after keyboard, zoom, reduced motion, phone, tablet, desktop and both themes are checked.
+
+## What blocks each group
+
+| Group | Builder | Blocked by | Next |
+| --- | --- | --- | --- |
+| 1. Console, first release | Build remaining console pages | The move to Next.js, which is nearly done. All designs pass the visual and flow reviews. Log in, support, projects and Requests still wait on accessibility, and low balance needs a quick accessibility recheck | Home and Usage can go up first |
+| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The new folder structure. The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | The templates are drawn, so page content can be prepared now |
+| 3. Releases, changelog, search | Build releases, changelog and search | DOC-4 fails flow (S17 to S19). Search passes flow | Search first, then the changelog and posts |
+| 4. Playground, other pages | Build the working playground, asked on December 30 | The move to Next.js, and playground findings in all three reviews. Past runs isn't drawn | Fix the shared findings, then compare |
+| 5. Console, later pages | Build remaining console pages | Design. No screen has been submitted for review, and one thread is drawing all of them. This is the longest wait in the plan | The console design thread draws R2. Delivery asked for more design threads |
+| 6. Enterprise | Build remaining console pages | Mostly not drawn | Last |
+
+## Live now
+
+| Page | Address | Flow | Visual | Flow review | Access. |
+| --- | --- | --- | --- | --- | --- |
+| Quickstart | `/guides/quickstart` | DOC-1 | Open | Fail | Open |
+| Sign up | `/sign-up` | ACC-1 | Pass | Pass | Pass |
+| API keys | `/console/keys` | KEY-1, KEY-4 | Pass | Pass | Pass |
+| Add credits | `/console/billing` | BIL-1 | Pass | Pass | Pass |
+| Playground | `/playground` | PLY-1 to PLY-5 | Fail | Fail (PLY-1, PLY-5) | Open, PLY-4 fails |
+| Component reference | `/components` | None | Not applicable | Not applicable | Not applicable |
+
+All but the component reference also exist in Japanese, Korean, French and Brazilian Portuguese. `llms.txt`, `llms-full.txt`, `openapi.json`, the Markdown versions and the agent skill are live too.
+
+## 1. Console, first release
+
+| Page | Flow | Visual | Flow review | Access. | Live |
+| --- | --- | --- | --- | --- | --- |
+| Home | ACC-Home | Pass | Pass, reviewed with BIL-4 | Pass | No |
+| Usage | USE-1 | Pass | Pass | Pass | No |
+| Log in and reset password | ACC-2 | Pass | Pass | Open | No |
+| Contact support | ACC-9 | Pass | Pass | Open | No |
+| Create and switch projects | PRJ-1 | Pass | Pass | Open | No |
+| Requests and request detail | USE-3, POL-1 | Pass | Pass | Open | No |
+| Low and empty balance | BIL-4 | Pass | Pass | Pass, before the banner was reworded | No |
+| Key detail | KEY-4 | Pass | Pass | Pass | No |
+
+## 2. Docs
+
+The templates are reviewed, not each page. All docs templates share these results: visual open (three small findings), accessibility open.
+
+| Template | Flow | Flow review |
+| --- | --- | --- |
+| Docs home, guide, concept, recipe, reference, policy | DOC-1 | Fail (S5, S9, S11) |
+| Model list and model page | DOC-3 | Pass |
+| Copy for LLMs, search, feedback | DOC-2, DOC-6, DOC-7 | Pass |
+
+Only the Quickstart is live. The pages, from product's page map:
+
+| Group | Pages |
+| --- | --- |
+| Top level | Docs home |
+| Get started | Quickstart (live), Create your account, Using the API, Install the plugin, Connect the MCP, Authentication, Choose a model, Build with AI tools |
+| Generate | Models, Inputs, Uploads, Outputs, Professional outputs, Video, Image, Audio, 3D, Upscale and HDR |
+| Build | Model Routers, Workflows, Recipes, Reference media guidelines, Characters and its subpages, Sample apps |
+| Run in production | Go-live checklist, SDKs, HTTP errors, Task failures, Troubleshooting, Content moderation, Usage tiers, API versions, Task lifecycle, Webhooks, Handling limits and empty balance |
+| Manage | Projects and roles, Request tags, Workspace reporting, Pricing, Autobilling, AWS Marketplace, Projects and environments, API keys, Usage and performance, Enterprise |
+| Policies | Attribution, Usage rules by model, Data and retention, Warnings and appeals |
+| Models | One page for each model |
+| API reference | `/api`, generated from the OpenAPI file |
+
+Docs analytics (DOC-8) is an internal page. It is drawn but not reviewed, and has no builder.
+
+All five languages: only the Quickstart is translated. Every other docs page still needs Japanese, Korean, French and Brazilian Portuguese.
+
+## 3. Releases, changelog and search
+
+| Page | Address | Flow | Visual | Flow review | Access. | Live |
+| --- | --- | --- | --- | --- | --- | --- |
+| Release list | `/releases` | DOC-4 | Open | Fail | Open | No |
+| Release post | `/releases/{slug}` | DOC-4 | Open | Fail | Open | No |
+| Redesign blog post | `/releases/{slug}` | DOC-4 | In review | Not reviewed | Not reviewed | No |
+| Changelog | `/changelog` | DOC-4 | Open | Fail | Open | No |
+| Feeds | `/releases/rss.xml`, `/changelog/rss.xml` | DOC-4 | Not applicable | Not applicable | Not applicable | No |
+| Docs search | Opens over any docs page | DOC-6 | Open | Pass | Open | No |
+
+## 4. Playground, other pages
+
+| Page | Address | Flow | Visual | Flow review | Access. | Live |
+| --- | --- | --- | --- | --- | --- | --- |
+| Model workspace | `/playground/{model}` | PLY-3 | Fail | Pass | Open | No |
+| Compare models | `/playground/compare` | PLY-10 | Fail | Not reviewed | Not reviewed | No |
+| Past runs | `/playground/history` | PLY-3 | Not drawn | Not drawn | Not drawn | No |
+| Import from Runway | Opens over the playground | PLY-6 | Fail | Not reviewed | Not reviewed | No |
+| Shared by me | `/playground/shared` | PLY-11 | Fail | Not reviewed | Not reviewed | No |
+| Public creation, with report | `/share/{id}` | PLY-7, PLY-9 | Fail | Not reviewed | Not reviewed | No |
+| Gift | `/gift/{code}` | PLY-8 | Fail | Not reviewed | Not reviewed | No |
+
+The visual failures are five findings for the playground as a whole, not one for each page. Some screens also have no tablet picture.
+
+## 5. Console, later pages
+
+None of these has been submitted for review. "Drawn" means the console thread has the screen as a component but hasn't laid it out.
+
+| Page | Flow | Release | Design |
+| --- | --- | --- | --- |
+| Performance | USE-2, INT-3 | R2 | Drawn |
+| Limits | LIM-1, LIM-2, LIM-3 | R2 | Drawn |
+| Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | Drawn |
+| Key expiry, rotation and caps | KEY-2, KEY-3, KEY-5, KEY-7 | R2 | Drawn |
+| Project settings and environments | PRJ-2, PRJ-3 | R2 | Drawn |
+| Model Routers | PRJ-4 | R2 | Not drawn |
+| Webhooks | INT-1 | R2 | Not drawn |
+| Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | Not drawn |
+| Retired models | INT-2 | R2 | Not drawn |
+| Account and notifications | ACC-7 | R2 | Not drawn |
+| Members and invitations | ACC-3, ACC-5, ACC-6 | R3 | Not drawn |
+| Member requests | ACC-8 | R3 | Not drawn |
+| Overview | USE-4 | R3 | Not drawn |
+| Large and scheduled exports | USE-5 | R3 | Not drawn |
+| A leaver's keys | KEY-6 | R3 | Drawn |
+| Connections | PLY-6 | R3 | Not in the console plan |
+
+## 6. Enterprise
+
+| Page | Flow | Release | Design |
+| --- | --- | --- | --- |
+| Setup checklist | ENT-1 | R4 | Not drawn |
+| Security: single sign-on, key rules, audit log | ENT-2 | R4 | Not drawn |
+| Contract and commitment | ENT-3 | R4 | Drawn |
+| Single sign-on log in | ENT-4 | R4 | Not drawn |
+| Overdue invoice | ENT-5 | R4 | Drawn |
