@@ -569,6 +569,14 @@ Also open: 29 texts show in English in the other four languages, which PR 111 sa
 | D36 | Minor | May be public, after rotating | The old key looks unused | It says "Never" and 0 in the last hour. The same page shows 26 requests in the last full hour. This is what people read before they disable the old key | Give the old key the use it had before the rotation |
 | D37 | Minor | May be public, key page | A Viewer or Billing admin is told to act, but not who can | As Sam and Mei, it says "Rotate it to stay online, or disable it", without buttons or names. The unusual use page names them | Name who can rotate or disable it |
 
+**Release posts and changelog in Runway's words, December 30, 2026, at `66a3160` (PR 145): one major finding.** I built the commit and used it at 390 in dark. All 107 entries are on the page and in the RSS feed. Of the 269 different links in the changelog, the release list and the seven posts, every one to our site opens a page, and every section it names exists. I didn't open the 14 links to other sites. "Read the latest update" on the Nano Banana 3 post opens the December 11 entry, also from Japanese and French. The numbers in the Muse Video 2, Seedance 2.6, Kling 4.5 and Nano Banana 3 posts match Runway's changelog, except a few that my summary of that page left out. I didn't compare the text word for word. The other four languages still show our earlier texts, as the pull request says.
+
+| ID | Severity | Where | Finding | Evidence | Suggested fix |
+| --- | --- | --- | --- | --- | --- |
+| D38 | Major | Release posts, changelog | "Try in Playground" doesn't lead to the model | All 71 links open `/playground`. It has only a few models, and none of Muse Video 2, Seedance 2.6, Kling 4.5, Nano Banana 3 or Tripo H3.5 has a page there. Runway's own link opens the model | Open the model where our playground has it. Elsewhere, link to Runway's playground or leave the link out |
+| D39 | Minor | Releases | The introduction promises something the English posts no longer have | It says "What is new and what to do about it". The part on what to do is gone from the English posts, but the other languages keep it | Change the English introduction, or keep that part as ours, marked as such |
+| D40 | Minor | API key last used, API keys | The post and the console disagree | The post says the column covers the past 30 days. The sample key Hackathon says "Used 41 days ago" | Show "Not in the past 30 days" for older use, or note that the concept goes further |
+
 **New playground drawings, December 30, 2026, at `07c7321`:** the Gifts page and sharing a comparison are complete, so PLY-7 and PLY-8 still pass. I read them at 390 in dark, and the hidden prompt and the loading error at 1440.
 
 ### Emails
