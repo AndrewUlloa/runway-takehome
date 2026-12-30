@@ -225,7 +225,9 @@ The dialog shows when the key was last used, the credits it used in 24 hours and
 | --- | --- |
 | Disabling, not disabled, no answer after 30 seconds, still not confirmed | Whether the key still works, as far as we know. No answer never reads as success |
 | Leaked in public, confirmed | Runway has already disabled the key. The page shows where it was found, with the secret hidden, and offers a new key |
-| Possible leak (R3) | Nothing is disabled. The person can report it as a leak or dismiss it |
+| Possible leak (R3) | Nothing is disabled. It shows who reported it and when, with Rotate key, Disable key and Dismiss |
+| False alarm (R3) | The key works as before. Undo brings the warning back |
+| Possible leak, after rotating (R3) | The warning stays until the old key stops, and says when that is. On the key's page, Disable old key comes before Keep the old key 24 hours longer |
 | Unusual use | Nothing is disabled. It shows the last hour beside a normal hour, the client and the credits spent, with Disable key and This was me |
 | Marked as expected | The notice goes away, and the choice can be undone |
 
