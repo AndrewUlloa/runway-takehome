@@ -216,6 +216,13 @@ export function answers(lang: Lang): readonly Answer[] {
       blocks: [labeled("Endpoint"), labeled("Model"), labeled("API version")],
       sources: [DETAILS],
     },
+    {
+      id: "runtime",
+      question: t("Which Python or Node version do I need?"),
+      match: words.runtime,
+      blocks: [text("Install Python 3.9 or later, or Node 20 or later.")],
+      sources: [START],
+    },
   ];
   if (lang === "en") return all;
   return all.map((answer) => ({

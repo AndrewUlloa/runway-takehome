@@ -159,6 +159,14 @@ export const MATCH: Record<Lang, Record<string, readonly string[]>> = {
       "which model",
       "what model",
     ],
+    runtime: [
+      "python",
+      "python version",
+      "node",
+      "node version",
+      "version",
+      "minimum version",
+    ],
   },
   ja: {
     need: [
@@ -308,6 +316,13 @@ export const MATCH: Record<Lang, Record<string, readonly string[]>> = {
       "url",
       "どのモデル",
     ],
+    runtime: [
+      "python",
+      "python バージョン",
+      "node",
+      "node バージョン",
+      "パイソン",
+    ],
   },
   ko: {
     need: [
@@ -439,6 +454,15 @@ export const MATCH: Record<Lang, Record<string, readonly string[]>> = {
       "시험",
     ],
     version: ["엔드포인트", "api 버전", "버전", "헤더", "url", "어떤 모델"],
+    runtime: [
+      "python",
+      "python 버전",
+      "node",
+      "node 버전",
+      "파이썬",
+      "파이썬 버전",
+      "노드",
+    ],
   },
   fr: {
     need: [
@@ -593,6 +617,7 @@ export const MATCH: Record<Lang, Record<string, readonly string[]>> = {
       "url",
       "quel modele",
     ],
+    runtime: ["python", "node", "quelle version python", "quelle version node"],
   },
   "pt-br": {
     need: [
@@ -742,5 +767,6 @@ export const MATCH: Record<Lang, Record<string, readonly string[]>> = {
       "url",
       "qual modelo",
     ],
+    runtime: ["python", "node", "qual versao python", "qual versao node"],
   },
 };
