@@ -12,13 +12,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@repo/shared/ui/dropdown-menu";
-import {
-  ChevronRight,
-  Ellipsis,
-  Pencil,
-  Plus,
-  Trash2,
-} from "lucide-react";
+import { ChevronRight, Ellipsis, Pencil, Plus, Trash2 } from "lucide-react";
 import { type ReactNode, useState } from "react";
 import { useOnline } from "../../playground/hooks";
 import { CopyItem } from "../CopyItem";
