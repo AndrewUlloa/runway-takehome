@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: 63 of 64 flows pass.** ACC-1 to ACC-9, PRJ-1 to PRJ-4, KEY-1 to KEY-7, USE-1 to USE-5, LIM-1 to LIM-3, BIL-1 to BIL-5, POL-1 to POL-3, INT-1 to INT-3, ENT-1 to ENT-5, DOC-1 to DOC-8, and PLY-1 to PLY-11 pass. DOC-9 is new and has one state left to draw. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
+**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: 63 of 64 flows pass.** ACC-1 to ACC-9, PRJ-1 to PRJ-4, KEY-1 to KEY-7, USE-1 to USE-5, LIM-1 to LIM-3, BIL-1 to BIL-5, POL-1 to POL-3, INT-1 to INT-3, ENT-1 to ENT-5, DOC-1 to DOC-8, and PLY-1 to PLY-11 pass. DOC-9 is new and has two states to finish. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -168,7 +168,7 @@ How closely I looked: every page type and nearly every state at 390 in one theme
 | S26 | Minor | DOC-8, PR 34 | Sample searches don't add up, and access isn't said | "webhook retry" was searched 30 times in all, but 110 times after the quickstart alone. "batch discount" is 138 in all. The view is for the docs team, and nothing says who can open it on a real site | Keep each page's count below the total. Say in the notes that a real site needs a login here **Fixed December 30, PR 34 at `0d9027e`** |
 | S27 | Minor | PR 31, quickstart | `402` isn't marked as proposed | The error pages say it is. The quickstart lists "402 Not enough credits" beside Runway's real `401` | Link it to the note on the Errors page **Fixed December 30, `0d50d9f`** |
 | S28 | Minor | DOC-9, Ask AI | It isn't in the flow map | The docs have eight states for Ask AI. The flow map at `jr0nbw` stops at DOC-8, so it has no agreed states or release | Add DOC-9 to the flow map with a release, or show Ask AI only in the demo **Fixed December 30, `8e670cd` (PR 4): in the flow map as R3** |
-| S29 | Major | DOC-9 | No screen for an API key pasted into the question | The flow map requires it since `8e670cd`. The other seven states are drawn | Draw it, following the same state in DOC-7. The docs design thread has been asked |
+| S29 | Major | DOC-9 | Two states don't cover the flow map | Since `8e670cd` it requires a state for an API key pasted into the question, which isn't drawn. It also requires no answer to offer search or help. `DOC-9-ask-ai-no-answer` offers only four other questions | Draw the pasted key as in DOC-7, and add Search the docs and Get help to no answer. The docs design thread has been asked |
 
 Facts that match Runway's docs or the official SDK 4.32.0: `gen4.5` price, length, ratios and input limits, output format surcharges, the Product Ad price, versions and limits, Muse Video 2 references, Gen-4 Aleph's retirement on 30 July, and the exit code. Runway's inputs page also lists `672:1584` for `gen4.5` image to video. The SDK doesn't, so I left the screens' six ratios alone.
 
