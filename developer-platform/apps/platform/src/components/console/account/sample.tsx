@@ -2,7 +2,7 @@ import { ROUTES } from "@repo/shared/content/links";
 import { richParts } from "@repo/shared/content/rich";
 import { useText } from "@repo/shared/content/text";
 import { cn } from "@repo/shared/lib/utils";
-import { SAMPLE_PROJECT } from "@repo/shared/sim/store";
+import { logInTo } from "@repo/shared/sim/store";
 import { updateDemo } from "@repo/shared/sim/use-demo";
 import { Alert } from "@repo/shared/ui/alert";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
@@ -15,11 +15,7 @@ export const REQUEST_MS = 900;
 
 /** Logs in to the account in this browser, or to the sample one. False when
  * the browser refuses to save it. */
-export const logIn = () =>
-  updateDemo((state) => ({
-    ...state,
-    account: state.account ?? { project: SAMPLE_PROJECT },
-  }));
+export const logIn = () => updateDemo(logInTo);
 
 /** A fixed sample, so nobody can enter a real password. */
 export function SamplePassword({

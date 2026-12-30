@@ -13,6 +13,12 @@ export const FILTERED: readonly (string | null)[] = [
   "requests",
 ];
 
+/** Pages with no link of their own, and the one they open from. */
+const PARENTS: Record<string, string> = {
+  contract: "billing",
+  status: "help",
+};
+
 /** A link between console pages, which keeps the frame around them in place.
  * It reads the page from the layout and not from the address, because English
  * addresses leave out the language that the route has. */
@@ -24,8 +30,7 @@ export function NavLink({
   children: ReactNode;
 }) {
   const segment = useSelectedLayoutSegment();
-  // Billing for an organization with a contract.
-  const page = segment === "contract" ? "billing" : segment;
+  const page = (segment && PARENTS[segment]) || segment;
   const environment = useEnvironment();
   const last = href.split("/").at(-1) ?? "";
   const target = last === "console" ? null : last;

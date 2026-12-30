@@ -52,6 +52,8 @@ export function changeText(change: Change, text: Text): string {
       return t("New people join as {role}", {
         role: roleName(change.role, text),
       });
+    case "code-used":
+      return t("Logged in with a recovery code");
     case "codes-replaced":
       return t("Replaced the recovery codes");
     case "rule-scheduled":

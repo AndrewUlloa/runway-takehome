@@ -66,9 +66,8 @@ function UsagePage(view: Console) {
   const [table, setTable] = useState(false);
   const [custom, setCustom] = useState(false);
 
-  const all = requestsOf(state, project.id, now, 90).filter(
-    ({ trial }) => !trial,
-  );
+  const recent = requestsOf(state, project.id, now, 90);
+  const all = recent.filter(({ trial }) => !trial);
   const playground = all.some(({ keyId }) => keyId === PLAYGROUND);
 
   const dates = readDates(query.get("dates"), now);
@@ -128,20 +127,33 @@ function UsagePage(view: Console) {
         <Message
           actions={
             <>
-              <ButtonLink
-                href={`${to(ROUTES.quickstart)}#send-a-prompt`}
-                size="lg"
-                variant="primary"
-              >
-                {t("Open the quickstart")}
-              </ButtonLink>
+              {recent.length > 0 ? (
+                <ButtonLink
+                  href={to(ROUTES.requests)}
+                  size="lg"
+                  variant="primary"
+                >
+                  {t("See requests")}
+                </ButtonLink>
+              ) : (
+                <ButtonLink
+                  href={`${to(ROUTES.quickstart)}#send-a-prompt`}
+                  size="lg"
+                  variant="primary"
+                >
+                  {t("Open the quickstart")}
+                </ButtonLink>
+              )}
               <SampleButton state={state} />
             </>
           }
-          title={t("No usage yet")}
+          title={recent.length > 0 ? t("No paid usage yet") : t("No usage yet")}
         >
-          {t("Send a request with one of your keys.")}{" "}
-          {t("It shows up here within an hour, and in Requests right away.")}
+          {recent.length > 0
+            ? t(
+                "Your playground runs used trial credits, so they don't count here. You can see them in Requests.",
+              )
+            : `${t("Send a request with one of your keys.")} ${t("It shows up here within an hour, and in Requests right away.")}`}
         </Message>
       </>
     );
