@@ -476,7 +476,7 @@ Phones 320 px wide are supported. A sheet that doesn't fit keeps its title and b
 
 The header and sidebar stay still. Only the inside of the rounded surface scrolls, so its corners stay round. Console pages have no footer. Signed-out pages have one row with Status, Help Center, Terms, Privacy and the theme.
 
-Menus are our own components on every device: Select for a short list, Combobox for a long one with search, Dropdown menu for actions, and Popover for a small form. A list fades at its edge, by up to 32 px, only where there is more to scroll to. Spacing uses the shared tokens, which set the page gutter to 16, 20 or 24 px and scale between sizes.
+Menus are our own components on every device: Select for a short list, Combobox for a long one with search, Dropdown menu for actions, and Popover for a small form. A list fades at its edge, by up to 32 px, only where there is more to scroll to. Spacing uses the shared tokens, which set the page gutter to 16, 20 or 24 px and scale between sizes. A page has that gutter as padding on all four sides. On phones the rounded surface also has an 8 px gap at the sides and the bottom. Menus stay inside the surface when a filter button wraps to a new row.
 
 The shell measurements come from the repository's [visual reference](../runway-reference.md). No action or value depends on hover at any size. Controls are 40 px high on touch, with a 44 px hit area, and fields are 44 px high with 16 px text. Close buttons have a 44 by 44 px area. Status changes are announced politely; a suspension or a stop in service is announced assertively. Reduced motion removes the live chart's scrolling and skeleton shimmer.
 
