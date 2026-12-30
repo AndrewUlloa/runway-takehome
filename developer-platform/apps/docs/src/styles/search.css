@@ -102,11 +102,11 @@
   }
 }
 
-/* The longest tabs, in Portuguese, need 13 px more on the smallest tablets. */
-@media (768px <= width < 800px) {
-  :root:not([lang="en"]) .shell .site-nav {
-    gap: var(--space-12);
-    margin-inline-start: calc(var(--space-8) * -1);
+/* Translated tabs are longer. Small tablets show the one they are on, and the
+   rest is in the menu. */
+@media (768px <= width < 840px) {
+  :root:not([lang="en"]) .shell .site-nav > :not([aria-current]) {
+    display: none;
   }
 }
 
@@ -117,14 +117,21 @@
 
   .search-trigger ~ .menu-button,
   .search-trigger ~ .ask-trigger {
-    margin-inline-start: calc(var(--space-8) - var(--space-24));
+    margin-inline-start: calc(var(--space-8) - var(--header-gap));
   }
 }
 
 /* The menu button stays on the smallest phones' screens. */
-@media (width < 340px) {
-  .search-trigger {
-    margin-inline-start: calc(var(--space-12) - var(--space-24));
+@media (width < 360px) {
+  .site-header .search-trigger,
+  .site-header .ask-trigger,
+  .site-header .language-trigger,
+  .site-header .language-trigger + .menu-button {
+    margin-inline-start: calc(var(--header-gap) * -1);
+  }
+
+  .site-header .search-trigger {
+    margin-inline-start: calc(var(--space-12) - var(--header-gap));
   }
 }
 
@@ -459,15 +466,17 @@
 /* Translated headers are longer, so small laptops close some gaps
    and leave out the Playground arrow. The last link then fits. */
 @media (1024px <= width < 1200px) {
-  :root:not([lang="en"]) .site-nav {
-    gap: var(--space-16);
-  }
-
   :root:not([lang="en"]) .search-trigger + .site-actions {
-    margin-inline-start: calc(var(--space-12) * -1);
+    margin-inline-start: calc(var(--space-12) - var(--header-gap));
   }
 
   :root:not([lang="en"]) .search-trigger + .site-actions svg {
     display: none;
+  }
+}
+
+@media (1024px <= width < 1060px) {
+  :root:not([lang="en"]) .shell .site-nav {
+    gap: var(--space-8);
   }
 }

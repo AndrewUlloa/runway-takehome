@@ -103,10 +103,10 @@
   }
 }
 
-/* The button keeps 8 px from its neighbors. The header's own gap is 24. */
+/* The button keeps 8 px from its neighbors. */
 .ask-trigger {
   display: flex;
-  margin-inline-start: calc(var(--space-8) - var(--space-24));
+  margin-inline-start: calc(var(--space-8) - var(--header-gap));
 }
 
 @media (width < 768px) {
@@ -128,7 +128,7 @@
 }
 
 .ask-trigger + .menu-button {
-  margin-inline-start: calc(var(--space-8) - var(--space-24));
+  margin-inline-start: calc(var(--space-8) - var(--header-gap));
 }
 
 /* Over the page: a card at the side on tablets, the whole screen on phones. */

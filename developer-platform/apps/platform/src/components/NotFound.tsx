@@ -15,7 +15,11 @@ export function NotFound({ lang }: { lang: Lang }) {
       <a className="skip-link" href="#main">
         {t("Skip to content")}
       </a>
-      <PlatformShell header={<SignedOutLinks lang={lang} />} lang={lang}>
+      <PlatformShell
+        header={<SignedOutLinks lang={lang} />}
+        lang={lang}
+        route={ROUTES.home}
+      >
         <Head
           description={t("There is no page at this address.")}
           title={t("{page} · Runway Dev concept", {

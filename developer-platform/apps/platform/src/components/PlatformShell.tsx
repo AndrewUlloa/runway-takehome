@@ -1,18 +1,17 @@
 import { ROUTES } from "@repo/shared/content/links";
-import { LANGS, localPath } from "@repo/shared/content/locales";
+import { localPath } from "@repo/shared/content/locales";
 import { wordsFor } from "@repo/shared/content/translate";
-import { LanguageMenu } from "@repo/shared/LanguageMenu";
 import { Shell } from "@repo/shared/Shell";
-import { ThemeSelect } from "@repo/shared/ThemeSelect";
 import { ThemeSwitch } from "@repo/shared/ThemeSwitch";
 import type { ComponentProps } from "react";
+import { PageLanguageMenu } from "./PageLanguageMenu";
 import { ShellBehavior } from "./ShellBehavior";
 
 type Props = Omit<
   ComponentProps<typeof Shell>,
-  "languageMenu" | "themeSelect" | "themeSwitch"
+  "languageMenu" | "themeSwitch"
 > & {
-  /** The page's address in English, for the footer's language menu. */
+  /** The page's address in English, for the language menu. The console finds its own. */
   route?: string;
 };
 
@@ -26,18 +25,10 @@ export function PlatformShell({ route, ...props }: Props) {
         home={localPath(ROUTES.home, lang)}
         {...props}
         languageMenu={
-          route && (
-            <LanguageMenu
-              lang={lang}
-              versions={LANGS.map((lang) => ({
-                lang,
-                path: localPath(route, lang),
-              }))}
-              words={words}
-            />
-          )
+          <div className="language-trigger">
+            <PageLanguageMenu lang={lang} route={route} words={words} />
+          </div>
         }
-        themeSelect={<ThemeSelect words={words} />}
         themeSwitch={<ThemeSwitch words={words} />}
       />
       <ShellBehavior />

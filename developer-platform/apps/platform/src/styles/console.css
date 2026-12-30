@@ -57,7 +57,7 @@ html {
   }
 
   .site-header:has(.signed-out-links) {
-    gap: var(--space-8);
+    --header-gap: var(--space-8);
   }
 }
 
@@ -554,7 +554,7 @@ main:has(.auth) {
   }
 
   .shell[data-rail] .site-header {
-    gap: var(--space-8);
+    --header-gap: var(--space-8);
     padding-inline-end: var(--space-6);
   }
 
