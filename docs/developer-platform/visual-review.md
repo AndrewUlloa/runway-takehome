@@ -157,6 +157,20 @@ Small, for the builder to weigh:
 
 Not covered: 320 and 1024, and light theme, for these key states.
 
+### Recheck of pull request 127 at 1eae388, 30 December 2026
+
+All five points above are fixed. Each was measured at 320, 390, 768, 1024 and 1440 in dark and light, in English, and looked at in a sample of those sizes.
+
+1. Production web shows requests in five of the last six hours, opened at 6:30 AM.
+2. "See requests" has the text color and an underline.
+3. The key and Model Routers row menus are 240 px wide and the filter lists 200 px. All stay on screen at 320.
+4. "Disabling key…" is outlined with gray text and matches KEY-4-detail-09 at 1440 and 390.
+5. At 768 the search field and both filters are on one line, with the count below them.
+
+"Copy key ID" changes to "Copied" with a check, the menu keeps its size, and the words change back after a moment. The shared button change was also checked on create, rename, expiry, rotate, add credits and docs feedback, at 1440 dark and 390 light. All turn gray while they work, as the console pattern asks.
+
+Not covered: other languages, Safari and forced colors.
+
 ### Defects
 
 1. **BIL-3, "Autobilling stopped" and "It failed a second time".** If the visitor has bought credits in the demo in the last day or two, both examples show the first failure, with "Trying again tomorrow". `failuresOf` in `packages/shared/src/sim/billing.ts` drops tries older than the last payment, and `billingExample` keeps the visitor's own payments. Expected: each example shows its own state whatever the visitor did.
