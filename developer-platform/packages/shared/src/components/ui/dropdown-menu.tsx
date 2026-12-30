@@ -1,6 +1,7 @@
 import { Menu } from "@base-ui/react/menu";
 import type { VariantProps } from "class-variance-authority";
 import { Check } from "lucide-react";
+import { useText } from "../../content/text";
 import { watchFade } from "../../lib/scroll-fade";
 import {
   COLLISION_PADDING,
@@ -24,6 +25,7 @@ export function DropdownMenuContent({
   /** Where to put the menu, when that can't be the page itself. */
   container?: Menu.Portal.Props["container"];
 }) {
+  const { textLang } = useText();
   return (
     <Menu.Portal container={container}>
       <Menu.Positioner
@@ -33,7 +35,11 @@ export function DropdownMenuContent({
         side={side}
         sideOffset={6}
       >
-        <Menu.Popup className={popup.join(" ")} data-slot="dropdown-menu">
+        <Menu.Popup
+          className={popup.join(" ")}
+          data-slot="dropdown-menu"
+          lang={textLang}
+        >
           <div className={popupList} ref={watchFade}>
             {children}
           </div>

@@ -248,7 +248,8 @@ main:has(.auth) {
 
 /* An empty announcement takes no gap. It stays in the page, so screen readers
    notice when it fills. */
-.console-page > [role="status"]:empty {
+.console-page > [role="status"]:empty,
+.console-page > .contents > [role="status"]:empty {
   position: absolute;
 }
 

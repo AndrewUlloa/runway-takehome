@@ -42,6 +42,8 @@ function Pages({ state, project, keys }: Console) {
   const [open, setOpen] = useState(false);
   const { busy, failed, failure, save, clear } = useSave();
   const notice = useRef<HTMLElement>(null);
+  /** Set when the dialog deleted a router, and not when it was canceled. */
+  const gone = useRef(false);
   const from = useRef<string>(undefined);
 
   const id = query.get("router");
@@ -80,6 +82,7 @@ function Pages({ state, project, keys }: Console) {
     </button>
   );
   const askToDelete = (next: Router) => {
+    gone.current = false;
     setRemoving(next);
     clear();
     setOpen(true);
@@ -88,6 +91,7 @@ function Pages({ state, project, keys }: Console) {
     removing &&
     save(() => {
       updateDemo((current) => deleteRouter(current, project.id, removing.id));
+      gone.current = true;
       setOpen(false);
       setDeleted(removing);
       setQuery({ router: null }, true);
@@ -206,7 +210,7 @@ function Pages({ state, project, keys }: Console) {
         }}
         open={open}
         returnTo={() =>
-          notice.current ??
+          (gone.current ? notice.current : null) ??
           document.getElementById("delete-router") ??
           document.getElementById(`router-more-${removing?.id}`)
         }

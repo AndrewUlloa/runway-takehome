@@ -660,12 +660,6 @@
       "fr": "Sorties professionnelles",
       "pt-br": "Saídas profissionais"
     },
-    "Project": {
-      "ja": "プロジェクト",
-      "ko": "프로젝트",
-      "fr": "Projet",
-      "pt-br": "Projeto"
-    },
     "Projects and environments": {
       "ja": "プロジェクトと環境",
       "ko": "프로젝트 및 환경",
@@ -1757,6 +1751,90 @@
       "ko": "누가, 언제, 어디에서, 무엇을 변경했는지.",
       "fr": "Qui a modifié quoi, quand et d’où.",
       "pt-br": "Quem mudou o quê, quando e de onde."
+    },
+    "Some organizations agree to a number of credits for a year and pay by invoice.": {
+      "ja": "1年間のクレジット数を契約し、請求書で支払う組織もあります。",
+      "ko": "1년 동안 사용할 크레딧 수를 약정하고 청구서로 결제하는 조직도 있습니다.",
+      "fr": "Certaines organisations s’engagent sur un nombre de crédits pour un an et paient sur facture.",
+      "pt-br": "Algumas organizações contratam um número de créditos por um ano e pagam por fatura."
+    },
+    "Going over doesn't stop requests. Extra use is invoiced each month, unless you set a hard cap.": {
+      "ja": "契約量を超えてもリクエストは停止しません。ハードリミットを設定していない限り、超過分は毎月請求されます。",
+      "ko": "약정을 초과해도 요청은 중단되지 않습니다. 하드 한도를 설정하지 않으면 초과 사용량은 매월 청구됩니다.",
+      "fr": "Un dépassement n’arrête pas les requêtes. L’utilisation supplémentaire est facturée chaque mois, sauf si vous fixez un plafond strict.",
+      "pt-br": "Passar do número contratado não para as requisições. O uso extra é faturado todo mês, a menos que você defina um limite rígido."
+    },
+    "Pay by bank transfer. The bank details are only on the invoice.": {
+      "ja": "銀行振込でお支払いください。銀行口座の情報は請求書にのみ記載されています。",
+      "ko": "은행 이체로 결제하세요. 은행 정보는 청구서에만 있습니다.",
+      "fr": "Payez par virement bancaire. Les coordonnées bancaires figurent uniquement sur la facture.",
+      "pt-br": "Pague por transferência bancária. Os dados bancários estão só na fatura."
+    },
+    "See contract billing in a sample organization.": {
+      "ja": "サンプルの組織で、契約による請求を確認できます。",
+      "ko": "예시 조직에서 계약 결제를 확인하세요.",
+      "fr": "Découvrez la facturation par contrat dans une organisation d’exemple.",
+      "pt-br": "Veja a cobrança por contrato em uma organização de exemplo."
+    },
+    "An amount that's being checked doesn't lead to suspension.": {
+      "ja": "確認中の金額を理由にアクセスが停止されることはありません。",
+      "ko": "확인 중인 금액 때문에 이용이 정지되지는 않습니다.",
+      "fr": "Un montant en cours de vérification n’entraîne pas de suspension.",
+      "pt-br": "Um valor em verificação não leva à suspensão."
+    },
+    "When an invoice is overdue": {
+      "ja": "請求書の支払期限が過ぎたとき",
+      "ko": "청구서 결제 기한이 지났을 때",
+      "fr": "Quand une facture est en retard",
+      "pt-br": "Quando uma fatura está em atraso"
+    },
+    "Committed credits, invoices and renewal, for an organization that pays by contract.": {
+      "ja": "契約で支払う組織の、契約クレジット、請求書、更新。",
+      "ko": "계약으로 결제하는 조직의 약정 크레딧, 청구서, 갱신.",
+      "fr": "Crédits du contrat, factures et renouvellement, pour une organisation qui paie par contrat.",
+      "pt-br": "Créditos contratados, faturas e renovação, para uma organização que paga por contrato."
+    },
+    "For credits you buy ahead, see [Billing].": {
+      "ja": "前払いで購入するクレジットについては、[お支払い]をご覧ください。",
+      "ko": "미리 구매하는 크레딧은 [결제]를 참고하세요.",
+      "fr": "Pour les crédits achetés à l’avance, consultez [Facturation].",
+      "pt-br": "Para créditos comprados antecipadamente, veja [Cobrança]."
+    },
+    "Requests still work at first. After 30 days, access can be suspended, with at least 10 days' notice.": {
+      "ja": "はじめのうちは、リクエストは引き続き使えます。30日を過ぎると、10日以上前に通知したうえで、アクセスが停止されることがあります。",
+      "ko": "처음에는 요청이 계속 작동합니다. 30일이 지나면 최소 10일 전에 알린 뒤 이용이 정지될 수 있습니다.",
+      "fr": "Les requêtes fonctionnent encore au début. Après 30 jours, l’accès peut être suspendu, avec un préavis d’au moins 10 jours.",
+      "pt-br": "No começo, as requisições ainda funcionam. Depois de 30 dias, o acesso pode ser suspenso, com aviso de pelo menos 10 dias."
+    },
+    "Billing with a contract": {
+      "ja": "契約による請求",
+      "ko": "계약 결제",
+      "fr": "Facturation par contrat",
+      "pt-br": "Cobrança por contrato"
+    },
+    "Choose an example to see the page on another day, such as when an invoice is overdue.": {
+      "ja": "例を選ぶと、請求書の期限が過ぎたときなど、別の日のページを確認できます。",
+      "ko": "예시를 선택하면 청구서 결제 기한이 지났을 때처럼 다른 날의 페이지를 볼 수 있습니다.",
+      "fr": "Choisissez un exemple pour voir la page un autre jour, par exemple quand une facture est en retard.",
+      "pt-br": "Escolha um exemplo para ver a página em outro dia, como quando uma fatura está em atraso."
+    },
+    "This page is a proposal. The contract, invoices and prices are made up, and nothing can be paid here.": {
+      "ja": "このページは提案です。契約、請求書、料金は架空のもので、ここで支払いはできません。",
+      "ko": "이 페이지는 제안입니다. 계약, 청구서, 가격은 가상으로 만든 것이며 여기에서는 결제할 수 없습니다.",
+      "fr": "Cette page est une proposition. Le contrat, les factures et les prix sont fictifs, et rien ne peut être payé ici.",
+      "pt-br": "Esta página é uma proposta. O contrato, as faturas e os preços são fictícios, e nada pode ser pago aqui."
+    },
+    "Ending the contract needs notice in writing. No button here ends it.": {
+      "ja": "契約を終了するには、書面での通知が必要です。ここには契約を終了するボタンはありません。",
+      "ko": "계약을 종료하려면 서면 통지가 필요합니다. 여기에는 계약을 종료하는 버튼이 없습니다.",
+      "fr": "Mettre fin au contrat exige un préavis écrit. Aucun bouton ici n’y met fin.",
+      "pt-br": "Encerrar o contrato exige aviso por escrito. Nenhum botão aqui o encerra."
+    },
+    "This page shows how much of it is used.": {
+      "ja": "このページでは、そのうちどれだけ使ったかを確認できます。",
+      "ko": "이 페이지에서는 그중 얼마나 사용했는지 보여줍니다.",
+      "fr": "Cette page indique combien vous en avez utilisé.",
+      "pt-br": "Esta página mostra quanto já foi usado."
     }
   },
   "controls": {
@@ -2931,6 +3009,72 @@
       "ko": "같은 이름의 프로젝트가 이미 있습니다. 다른 이름을 사용하세요.",
       "fr": "Vous avez déjà un projet portant ce nom. Essayez-en un autre.",
       "pt-br": "Você já tem um projeto com este nome. Tente outro."
+    },
+    "{from} to {to}": {
+      "ja": "{from}～{to}",
+      "ko": "{from}~{to}",
+      "fr": "du {from} au {to}",
+      "pt-br": "{from} a {to}"
+    },
+    "Your message wasn't sent": {
+      "ja": "メッセージを送信できませんでした",
+      "ko": "메시지가 전송되지 않았습니다",
+      "fr": "Votre message n’a pas été envoyé",
+      "pt-br": "Sua mensagem não foi enviada"
+    },
+    "credits": {
+      "ja": "クレジット",
+      "ko": "크레딧",
+      "fr": "crédits",
+      "pt-br": "créditos"
+    },
+    "Saved": {
+      "ja": "保存しました",
+      "ko": "저장됨",
+      "fr": "Enregistré",
+      "pt-br": "Salvo"
+    },
+    "Save": {
+      "ja": "保存",
+      "ko": "저장",
+      "fr": "Enregistrer",
+      "pt-br": "Salvar"
+    },
+    "The change wasn't saved": {
+      "ja": "変更を保存できませんでした",
+      "ko": "변경 사항이 저장되지 않았습니다",
+      "fr": "La modification n’a pas été enregistrée",
+      "pt-br": "A mudança não foi salva"
+    },
+    "Billing": {
+      "ja": "お支払い",
+      "ko": "결제",
+      "fr": "Facturation",
+      "pt-br": "Cobrança"
+    },
+    "Project": {
+      "ja": "プロジェクト",
+      "ko": "프로젝트",
+      "fr": "Projet",
+      "pt-br": "Projeto"
+    },
+    "Amount": {
+      "ja": "金額",
+      "ko": "금액",
+      "fr": "Montant",
+      "pt-br": "Valor"
+    },
+    "Download": {
+      "ja": "ダウンロード",
+      "ko": "다운로드",
+      "fr": "Télécharger",
+      "pt-br": "Baixar"
+    },
+    "Reference": {
+      "ja": "受付番号",
+      "ko": "접수 번호",
+      "fr": "Référence",
+      "pt-br": "Protocolo"
     }
   },
   "nav": {
@@ -3076,12 +3220,6 @@
       "fr": "Ajoutez {left} $ au maximum dès maintenant, ou {cap} $ à partir du {date}.",
       "pt-br": "Adicione até US$ {left} agora, ou US$ {cap} a partir de {date}."
     },
-    "Amount": {
-      "ja": "金額",
-      "ko": "금액",
-      "fr": "Montant",
-      "pt-br": "Valor"
-    },
     "Back to API keys": {
       "ja": "APIキーに戻る",
       "ko": "API 키로 돌아가기",
@@ -3093,12 +3231,6 @@
       "ko": "첫 구매 전에",
       "fr": "Avant votre premier achat",
       "pt-br": "Antes da sua primeira compra"
-    },
-    "Billing": {
-      "ja": "お支払い",
-      "ko": "결제",
-      "fr": "Facturation",
-      "pt-br": "Cobrança"
     },
     "Buying $50 in total moves you to Tier 2, with higher limits.": {
       "ja": "合計$50を購入すると、上限の高いティア2になります。",
@@ -3297,6 +3429,18 @@
       "ko": "카드 승인이 거절되었습니다",
       "fr": "Votre carte a été refusée",
       "pt-br": "Seu cartão foi recusado"
+    },
+    "Some organizations pay by contract.": {
+      "ja": "契約でお支払いいただく組織もあります。",
+      "ko": "계약으로 결제하는 조직도 있습니다.",
+      "fr": "Certaines organisations paient par contrat.",
+      "pt-br": "Algumas organizações pagam por contrato."
+    },
+    "See an example": {
+      "ja": "例を見る",
+      "ko": "예시 보기",
+      "fr": "Voir un exemple",
+      "pt-br": "Ver um exemplo"
     }
   },
   "keys": {
@@ -3811,12 +3955,6 @@
       "ko": "데모 결과",
       "fr": "Résultat de la démo",
       "pt-br": "Resultado da demonstração"
-    },
-    "Download": {
-      "ja": "ダウンロード",
-      "ko": "다운로드",
-      "fr": "Télécharger",
-      "pt-br": "Baixar"
     },
     "Edit request": {
       "ja": "リクエストを編集",
@@ -4720,12 +4858,6 @@
       "fr": "Arrêter",
       "pt-br": "Parar"
     },
-    "Send": {
-      "ja": "送信",
-      "ko": "보내기",
-      "fr": "Envoyer",
-      "pt-br": "Enviar"
-    },
     "Your question": {
       "ja": "質問",
       "ko": "질문",
@@ -4935,6 +5067,12 @@
       "ko": "어떤 Python 또는 Node 버전이 필요한가요?",
       "fr": "Quelle version de Python ou de Node faut-il ?",
       "pt-br": "Qual versão do Python ou do Node é necessária?"
+    },
+    "Send": {
+      "ja": "送信",
+      "ko": "보내기",
+      "fr": "Envoyer",
+      "pt-br": "Enviar"
     }
   },
   "console": {
@@ -5589,12 +5727,6 @@
       "ko": "{format} 형식으로 입력하거나 아래에서 날짜를 선택하세요.",
       "fr": "Saisissez {format} ou choisissez les jours ci-dessous.",
       "pt-br": "Digite {format} ou escolha os dias abaixo."
-    },
-    "{from} to {to}": {
-      "ja": "{from}～{to}",
-      "ko": "{from}~{to}",
-      "fr": "du {from} au {to}",
-      "pt-br": "{from} a {to}"
     },
     "Credits, {from} to {to}": {
       "ja": "クレジット、{from}～{to}",
@@ -6759,12 +6891,6 @@
       "ko": "문서 읽기",
       "fr": "Lire la documentation",
       "pt-br": "Ler a documentação"
-    },
-    "Your message wasn't sent": {
-      "ja": "メッセージを送信できませんでした",
-      "ko": "메시지가 전송되지 않았습니다",
-      "fr": "Votre message n’a pas été envoyé",
-      "pt-br": "Sua mensagem não foi enviada"
     },
     "We couldn't reach our server. Your message is still here, so you can try again.": {
       "ja": "サーバーに接続できませんでした。メッセージは残っているので、もう一度試せます。",
@@ -8652,12 +8778,6 @@
       "fr": "La page est masquée pendant notre examen.",
       "pt-br": "A página fica oculta enquanto a analisamos."
     },
-    "Reference": {
-      "ja": "受付番号",
-      "ko": "접수 번호",
-      "fr": "Référence",
-      "pt-br": "Protocolo"
-    },
     "prompt": {
       "ja": "プロンプト",
       "ko": "프롬프트",
@@ -9637,12 +9757,6 @@
       "ko": "품질",
       "fr": "Qualité",
       "pt-br": "Qualidade"
-    },
-    "credits": {
-      "ja": "クレジット",
-      "ko": "크레딧",
-      "fr": "crédits",
-      "pt-br": "créditos"
     },
     "Models that would cost more than this are skipped.": {
       "ja": "これより料金が高くなるモデルは使われません。",
@@ -11362,18 +11476,6 @@
       "fr": "Les personnes déjà présentes gardent leur rôle.",
       "pt-br": "Quem já está aqui mantém a função."
     },
-    "Save": {
-      "ja": "保存",
-      "ko": "저장",
-      "fr": "Enregistrer",
-      "pt-br": "Salvar"
-    },
-    "The change wasn't saved": {
-      "ja": "変更を保存できませんでした",
-      "ko": "변경 사항이 저장되지 않았습니다",
-      "fr": "La modification n’a pas été enregistrée",
-      "pt-br": "A mudança não foi salva"
-    },
     "Your choices are still here.": {
       "ja": "選択した内容は残っています。",
       "ko": "선택한 내용은 그대로 있습니다.",
@@ -11410,17 +11512,1333 @@
       "fr": "{count} personnes ne peuvent pas utiliser {provider}",
       "pt-br": "{count} pessoas não podem usar o {provider}"
     },
-    "Saved": {
-      "ja": "保存しました",
-      "ko": "저장됨",
-      "fr": "Enregistré",
-      "pt-br": "Salvo"
-    },
     "Choose at least one project.": {
       "ja": "プロジェクトを1つ以上選んでください。",
       "ko": "프로젝트를 하나 이상 선택하세요.",
       "fr": "Choisissez au moins un projet.",
       "pt-br": "Escolha pelo menos um projeto."
+    }
+  },
+  "contract": {
+    "Your payment for {id} is on its way": {
+      "ja": "{id}のお支払いは送金中です",
+      "ko": "{id} 결제가 진행 중입니다",
+      "fr": "Votre paiement pour {id} est en route",
+      "pt-br": "Seu pagamento de {id} está a caminho"
+    },
+    "You told us that you sent {amount}.": {
+      "ja": "{amount}を送金したとのご連絡を受けました。",
+      "ko": "{amount}을(를) 보냈다고 알려주셨습니다.",
+      "fr": "Vous nous avez indiqué avoir envoyé {amount}.",
+      "pt-br": "Você informou que enviou {amount}."
+    },
+    "Bank transfers take up to 5 business days.": {
+      "ja": "銀行振込には最長5営業日かかります。",
+      "ko": "은행 이체는 최대 5영업일이 걸립니다.",
+      "fr": "Un virement bancaire prend jusqu’à 5 jours ouvrés.",
+      "pt-br": "Transferências bancárias levam até 5 dias úteis."
+    },
+    "Access comes back when it arrives.": {
+      "ja": "着金するとアクセスが再開します。",
+      "ko": "입금되면 이용이 재개됩니다.",
+      "fr": "L’accès revient dès sa réception.",
+      "pt-br": "O acesso volta quando ele chegar."
+    },
+    "Requests still work.": {
+      "ja": "リクエストは引き続き使えます。",
+      "ko": "요청은 계속 작동합니다.",
+      "fr": "Les requêtes fonctionnent toujours.",
+      "pt-br": "As requisições ainda funcionam."
+    },
+    "{amount} of {id} is still due on {date}": {
+      "ja": "{id}のうち{amount}は、引き続き{date}が期限です",
+      "ko": "{id} 중 {amount}의 결제 기한은 그대로 {date}입니다",
+      "fr": "{amount} sur {id} restent à payer pour le {date}",
+      "pt-br": "{amount} de {id} ainda vencem em {date}"
+    },
+    "Priya Nair is checking the other {amount}, and we won't suspend access over it.": {
+      "ja": "残りの{amount}はPriya Nairが確認中です。この分を理由にアクセスを停止することはありません。",
+      "ko": "나머지 {amount}은(는) Priya Nair 님이 확인 중이며, 이 금액 때문에 이용을 정지하지 않습니다.",
+      "fr": "Priya Nair vérifie les {amount} restants, et nous ne suspendrons pas l’accès pour ce montant.",
+      "pt-br": "Priya Nair está verificando os outros {amount}, e não vamos suspender o acesso por causa disso."
+    },
+    "Pay the part you agree with to turn access back on.": {
+      "ja": "アクセスを再開するには、同意する金額をお支払いください。",
+      "ko": "이용을 재개하려면 동의하는 금액을 결제하세요.",
+      "fr": "Payez la partie que vous acceptez pour rétablir l’accès.",
+      "pt-br": "Pague a parte com que concorda para reativar o acesso."
+    },
+    "Pay the part you agree with to keep every key working.": {
+      "ja": "すべてのキーを使い続けるには、同意する金額をお支払いください。",
+      "ko": "모든 키를 계속 사용하려면 동의하는 금액을 결제하세요.",
+      "fr": "Payez la partie que vous acceptez pour que toutes les clés continuent de fonctionner.",
+      "pt-br": "Pague a parte com que concorda para manter todas as chaves funcionando."
+    },
+    "Pay {amount}": {
+      "ja": "{amount}を支払う",
+      "ko": "{amount} 결제",
+      "fr": "Payer {amount}",
+      "pt-br": "Pagar {amount}"
+    },
+    "Priya Nair is checking {id}": {
+      "ja": "Priya Nairが{id}を確認しています",
+      "ko": "Priya Nair 님이 {id} 청구서를 확인하고 있습니다",
+      "fr": "Priya Nair vérifie {id}",
+      "pt-br": "Priya Nair está verificando {id}"
+    },
+    "Access stays off until it's settled.": {
+      "ja": "解決するまで、アクセスは停止したままです。",
+      "ko": "해결될 때까지 이용이 정지됩니다.",
+      "fr": "L’accès reste coupé jusqu’à la résolution.",
+      "pt-br": "O acesso continua desativado até a questão ser resolvida."
+    },
+    "We won't suspend access while it's being checked.": {
+      "ja": "確認中にアクセスを停止することはありません。",
+      "ko": "확인하는 동안에는 이용을 정지하지 않습니다.",
+      "fr": "Nous ne suspendrons pas l’accès pendant la vérification.",
+      "pt-br": "Não vamos suspender o acesso durante a verificação."
+    },
+    "Pay invoice": {
+      "ja": "請求書を支払う",
+      "ko": "청구서 결제",
+      "fr": "Payer la facture",
+      "pt-br": "Pagar fatura"
+    },
+    "Something is wrong with it": {
+      "ja": "内容に誤りがある",
+      "ko": "청구서에 문제가 있음",
+      "fr": "Signaler une erreur",
+      "pt-br": "Há algo errado com ela"
+    },
+    "Invoices now go to {email}": {
+      "ja": "今後、請求書は{email}に送られます",
+      "ko": "이제 청구서는 {email} 주소로 전송됩니다",
+      "fr": "Les factures sont désormais envoyées à {email}",
+      "pt-br": "Agora as faturas vão para {email}"
+    },
+    "{id} is still due on {date}.": {
+      "ja": "{id}の支払期限は、引き続き{date}です。",
+      "ko": "{id}의 결제 기한은 그대로 {date}입니다.",
+      "fr": "{id} reste à payer pour le {date}.",
+      "pt-br": "{id} ainda vence em {date}."
+    },
+    "{amount}, due on {date}. It went to {email}.": {
+      "ja": "{amount}、支払期限は{date}。{email}に送付済みです。",
+      "ko": "{amount}, 결제 기한 {date}. {email} 주소로 전송되었습니다.",
+      "fr": "{amount}, à payer pour le {date}. Envoyée à {email}.",
+      "pt-br": "{amount}, vence em {date}. Foi enviada para {email}."
+    },
+    "API access is off": {
+      "ja": "APIアクセスは停止しています",
+      "ko": "API 이용이 정지되었습니다",
+      "fr": "L’accès à l’API est coupé",
+      "pt-br": "O acesso à API está desativado"
+    },
+    "Every request fails until {amount} arrives.": {
+      "ja": "{amount}の着金が確認できるまで、すべてのリクエストが失敗します。",
+      "ko": "{amount}이(가) 입금될 때까지 모든 요청이 실패합니다.",
+      "fr": "Toutes les requêtes échouent jusqu’à la réception de {amount}.",
+      "pt-br": "Todas as requisições falham até {amount} chegarem."
+    },
+    "Your keys, settings and files are still here.": {
+      "ja": "キー、設定、ファイルはそのまま残っています。",
+      "ko": "키, 설정, 파일은 그대로 있습니다.",
+      "fr": "Vos clés, réglages et fichiers sont conservés.",
+      "pt-br": "Suas chaves, configurações e arquivos continuam aqui."
+    },
+    "API access stops on {date}": {
+      "ja": "APIアクセスは{date}に停止します",
+      "ko": "API 이용이 {date}에 정지됩니다",
+      "fr": "L’accès à l’API s’arrête le {date}",
+      "pt-br": "O acesso à API para em {date}"
+    },
+    "Pay {amount} before {date} to keep every key working.": {
+      "ja": "すべてのキーを使い続けるには、{date}より前に{amount}をお支払いください。",
+      "ko": "모든 키를 계속 사용하려면 {date} 전에 {amount}을(를) 결제하세요.",
+      "fr": "Payez {amount} avant le {date} pour que toutes les clés continuent de fonctionner.",
+      "pt-br": "Pague {amount} antes de {date} para manter todas as chaves funcionando."
+    },
+    "If it is unpaid on {date}, we can suspend API access after at least 10 more days' notice.": {
+      "ja": "{date}の時点で未払いの場合、さらに10日以上前に通知したうえで、APIアクセスを停止することがあります。",
+      "ko": "{date}까지 결제되지 않으면 최소 10일 전에 다시 알린 뒤 API 이용을 정지할 수 있습니다.",
+      "fr": "Si elle est impayée le {date}, nous pouvons suspendre l’accès à l’API après un nouveau préavis d’au moins 10 jours.",
+      "pt-br": "Se não for paga até {date}, podemos suspender o acesso à API com novo aviso de pelo menos 10 dias."
+    },
+    "Requests are stopped by your hard cap": {
+      "ja": "ハードリミットによりリクエストが停止しています",
+      "ko": "하드 한도로 인해 요청이 중단되었습니다",
+      "fr": "Votre plafond strict bloque les requêtes",
+      "pt-br": "Seu limite rígido está bloqueando as requisições"
+    },
+    "You reached the {count} credits you set.": {
+      "ja": "設定した{count}クレジットに達しました。",
+      "ko": "설정한 {count} 크레딧에 도달했습니다.",
+      "fr": "Vous avez atteint les {count} crédits que vous avez fixés.",
+      "pt-br": "Você atingiu os {count} créditos que definiu."
+    },
+    "New requests fail with a 402 error until someone raises the cap or removes it.": {
+      "ja": "上限を引き上げるか解除するまで、新しいリクエストは402エラーで失敗します。",
+      "ko": "한도를 올리거나 해제할 때까지 새 요청은 402 오류로 실패합니다.",
+      "fr": "Les nouvelles requêtes échouent avec une erreur 402 tant que le plafond n’est pas relevé ou supprimé.",
+      "pt-br": "Novas requisições falham com erro 402 até alguém aumentar ou remover o limite."
+    },
+    "Change hard cap": {
+      "ja": "ハードリミットを変更",
+      "ko": "하드 한도 변경",
+      "fr": "Modifier le plafond strict",
+      "pt-br": "Mudar limite rígido"
+    },
+    "Requests work again": {
+      "ja": "リクエストが再開しました",
+      "ko": "요청이 다시 작동합니다",
+      "fr": "Les requêtes fonctionnent à nouveau",
+      "pt-br": "As requisições voltaram a funcionar"
+    },
+    "Extra use is invoiced each month at {price} a credit.": {
+      "ja": "超過分は、1クレジットあたり{price}で毎月請求されます。",
+      "ko": "초과 사용량은 크레딧당 {price}로 매월 청구됩니다.",
+      "fr": "L’utilisation supplémentaire est facturée chaque mois à {price} le crédit.",
+      "pt-br": "O uso extra é faturado todo mês a {price} por crédito."
+    },
+    "They stop when you reach {count} credits.": {
+      "ja": "{count}クレジットに達すると停止します。",
+      "ko": "{count} 크레딧에 도달하면 중단됩니다.",
+      "fr": "Elles s’arrêtent quand vous atteignez {count} crédits.",
+      "pt-br": "Elas param quando você atingir {count} créditos."
+    },
+    "Your contract ended on {date}": {
+      "ja": "契約は{date}に終了しました",
+      "ko": "계약이 {date}에 종료되었습니다",
+      "fr": "Votre contrat a pris fin le {date}",
+      "pt-br": "Seu contrato terminou em {date}"
+    },
+    "API requests and the playground are off.": {
+      "ja": "APIリクエストとプレイグラウンドは停止しています。",
+      "ko": "API 요청과 플레이그라운드는 사용할 수 없습니다.",
+      "fr": "Les requêtes API et le playground sont désactivés.",
+      "pt-br": "As requisições de API e o playground estão desativados."
+    },
+    "You can still see usage, download invoices and disable keys.": {
+      "ja": "使用状況の確認、請求書のダウンロード、キーの無効化は引き続きできます。",
+      "ko": "사용량 확인, 청구서 다운로드, 키 비활성화는 계속할 수 있습니다.",
+      "fr": "Vous pouvez toujours consulter l’utilisation, télécharger les factures et désactiver des clés.",
+      "pt-br": "Você ainda pode ver o uso, baixar faturas e desativar chaves."
+    },
+    "Talk to Priya": {
+      "ja": "Priyaに相談する",
+      "ko": "Priya 님에게 문의",
+      "fr": "Parler à Priya",
+      "pt-br": "Falar com Priya"
+    },
+    "We have your notice": {
+      "ja": "解約通知を受け取りました",
+      "ko": "해지 통지를 받았습니다",
+      "fr": "Nous avons reçu votre préavis",
+      "pt-br": "Recebemos seu aviso"
+    },
+    "The contract ends on {date} and does not renew.": {
+      "ja": "契約は{date}に終了し、更新されません。",
+      "ko": "계약은 {date}에 종료되며 갱신되지 않습니다.",
+      "fr": "Le contrat prend fin le {date} et ne sera pas renouvelé.",
+      "pt-br": "O contrato termina em {date} e não será renovado."
+    },
+    "Your keys work until the end of that day.": {
+      "ja": "キーはその日の終わりまで使えます。",
+      "ko": "키는 그날이 끝날 때까지 작동합니다.",
+      "fr": "Vos clés fonctionnent jusqu’à la fin de cette journée.",
+      "pt-br": "Suas chaves funcionam até o fim desse dia."
+    },
+    "Plan the last weeks": {
+      "ja": "最後の数週間を計画する",
+      "ko": "마지막 몇 주 계획하기",
+      "fr": "Planifier les dernières semaines",
+      "pt-br": "Planejar as últimas semanas"
+    },
+    "We're checking that your notice arrived": {
+      "ja": "解約通知が届いたか確認しています",
+      "ko": "해지 통지가 도착했는지 확인하고 있습니다",
+      "fr": "Nous vérifions que votre préavis est bien arrivé",
+      "pt-br": "Estamos verificando se seu aviso chegou"
+    },
+    "You told us that you sent it.": {
+      "ja": "送付したとのご連絡を受けました。",
+      "ko": "보냈다고 알려주셨습니다.",
+      "fr": "Vous nous avez indiqué l’avoir envoyé.",
+      "pt-br": "Você informou que o enviou."
+    },
+    "Priya Nair confirms it here once we have it.": {
+      "ja": "受け取り次第、Priya Nairがここでお知らせします。",
+      "ko": "받으면 Priya Nair 님이 여기에서 확인해 드립니다.",
+      "fr": "Priya Nair le confirmera ici dès sa réception.",
+      "pt-br": "Priya Nair confirma aqui assim que o recebermos."
+    },
+    "Until then, the contract is still set to renew.": {
+      "ja": "それまでは、契約は更新される予定のままです。",
+      "ko": "그때까지 계약은 갱신될 예정입니다.",
+      "fr": "D’ici là, le renouvellement du contrat reste prévu.",
+      "pt-br": "Até lá, a renovação do contrato continua prevista."
+    },
+    "7 days left to change or end your contract": {
+      "ja": "契約を変更または終了できるのは、あと7日です",
+      "ko": "계약을 변경하거나 종료할 수 있는 기간이 7일 남았습니다",
+      "fr": "Plus que 7 jours pour modifier votre contrat ou y mettre fin",
+      "pt-br": "Faltam 7 dias para mudar ou encerrar seu contrato"
+    },
+    "It renews for a year on {date}.": {
+      "ja": "{date}に1年間更新されます。",
+      "ko": "{date}에 1년간 갱신됩니다.",
+      "fr": "Il est renouvelé pour un an le {date}.",
+      "pt-br": "Ele é renovado por um ano em {date}."
+    },
+    "To change or end it, send written notice by {date}.": {
+      "ja": "変更または終了するには、{date}までに書面で通知してください。",
+      "ko": "변경하거나 종료하려면 {date}까지 서면으로 통지하세요.",
+      "fr": "Pour le modifier ou y mettre fin, envoyez un préavis écrit avant le {date} inclus.",
+      "pt-br": "Para mudá-lo ou encerrá-lo, envie um aviso por escrito até {date}."
+    },
+    "If you want to renew as it is, do nothing.": {
+      "ja": "このまま更新する場合は、何もする必要はありません。",
+      "ko": "그대로 갱신하려면 아무것도 하지 않아도 됩니다.",
+      "fr": "Pour le renouveler tel quel, vous n’avez rien à faire.",
+      "pt-br": "Para renovar como está, não faça nada."
+    },
+    "Plan with Priya": {
+      "ja": "Priyaと計画する",
+      "ko": "Priya 님과 계획하기",
+      "fr": "Planifier avec Priya",
+      "pt-br": "Planejar com Priya"
+    },
+    "See how to end it": {
+      "ja": "終了する方法を見る",
+      "ko": "종료 방법 보기",
+      "fr": "Voir comment y mettre fin",
+      "pt-br": "Ver como encerrar"
+    },
+    "Your contract renews on {date}": {
+      "ja": "契約は{date}に更新されます",
+      "ko": "계약이 {date}에 갱신됩니다",
+      "fr": "Votre contrat est renouvelé le {date}",
+      "pt-br": "Seu contrato será renovado em {date}"
+    },
+    "The last day to give notice was {date}, so it runs for another year.": {
+      "ja": "通知の期限は{date}だったため、契約はもう1年続きます。",
+      "ko": "통지 기한이 {date}이었으므로 1년 더 이어집니다.",
+      "fr": "La date limite de préavis était le {date}, il court donc un an de plus.",
+      "pt-br": "O último dia para avisar foi {date}, então ele vale por mais um ano."
+    },
+    "If something has changed, talk to Priya Nair.": {
+      "ja": "状況が変わった場合は、Priya Nairにご相談ください。",
+      "ko": "상황이 바뀌었다면 Priya Nair 님에게 문의하세요.",
+      "fr": "Si votre situation a changé, parlez-en à Priya Nair.",
+      "pt-br": "Se algo mudou, fale com Priya Nair."
+    },
+    "API access is back on": {
+      "ja": "APIアクセスが再開しました",
+      "ko": "API 이용이 재개되었습니다",
+      "fr": "L’accès à l’API est rétabli",
+      "pt-br": "O acesso à API foi reativado"
+    },
+    "We received {amount} for invoice {id}.": {
+      "ja": "請求書{id}の{amount}を受領しました。",
+      "ko": "청구서 {id}의 {amount}을(를) 받았습니다.",
+      "fr": "Nous avons reçu {amount} pour la facture {id}.",
+      "pt-br": "Recebemos {amount} da fatura {id}."
+    },
+    "Requests sent while access was off didn't run, so send them again if you need them.": {
+      "ja": "停止中に送られたリクエストは実行されていません。必要な場合は、もう一度送ってください。",
+      "ko": "이용이 정지된 동안 보낸 요청은 실행되지 않았습니다. 필요하면 다시 보내세요.",
+      "fr": "Les requêtes envoyées pendant la coupure n’ont pas été exécutées, renvoyez-les si nécessaire.",
+      "pt-br": "As requisições enviadas com o acesso desativado não foram executadas. Envie de novo as que precisar."
+    },
+    "Set a hard cap": {
+      "ja": "ハードリミットを設定",
+      "ko": "하드 한도 설정",
+      "fr": "Fixer un plafond strict",
+      "pt-br": "Definir um limite rígido"
+    },
+    "You've used all {count} committed credits": {
+      "ja": "契約クレジット{count}をすべて使い切りました",
+      "ko": "약정 크레딧 {count}을 모두 사용했습니다",
+      "fr": "Vous avez utilisé les {count} crédits prévus au contrat",
+      "pt-br": "Você usou todos os {count} créditos contratados"
+    },
+    "Requests keep working.": {
+      "ja": "リクエストは引き続き使えます。",
+      "ko": "요청은 계속 작동합니다.",
+      "fr": "Les requêtes continuent de fonctionner.",
+      "pt-br": "As requisições continuam funcionando."
+    },
+    "So far it is {count} credits.": {
+      "ja": "現時点で{count}クレジットです。",
+      "ko": "지금까지 {count} 크레딧입니다.",
+      "fr": "Jusqu’ici, cela représente {count} crédits.",
+      "pt-br": "Até agora são {count} créditos."
+    },
+    "About {count} credits may go unused": {
+      "ja": "約{count}クレジットが未使用になる可能性があります",
+      "ko": "약 {count} 크레딧을 사용하지 못할 수 있습니다",
+      "fr": "Environ {count} crédits risquent de ne pas être utilisés",
+      "pt-br": "Cerca de {count} créditos podem ficar sem uso"
+    },
+    "At about {count} a day, you'll have used {used} when the contract ends on {date}.": {
+      "ja": "1日約{count}のペースでは、契約が終了する{date}までに{used}を使う見込みです。",
+      "ko": "하루 약 {count}씩 사용하면 계약이 끝나는 {date}까지 {used}을 사용하게 됩니다.",
+      "fr": "À environ {count} par jour, vous en aurez utilisé {used} à la fin du contrat, le {date}.",
+      "pt-br": "A cerca de {count} por dia, você terá usado {used} quando o contrato terminar em {date}."
+    },
+    "Your contract says what happens to the rest.": {
+      "ja": "残りの扱いは契約書に記載されています。",
+      "ko": "나머지 크레딧의 처리는 계약서에 나와 있습니다.",
+      "fr": "Votre contrat précise ce que devient le reste.",
+      "pt-br": "Seu contrato diz o que acontece com o restante."
+    },
+    "You've used {percent} of your committed credits": {
+      "ja": "契約クレジットの{percent}を使いました",
+      "ko": "약정 크레딧의 {percent}를 사용했습니다",
+      "fr": "Vous avez utilisé {percent} des crédits prévus au contrat",
+      "pt-br": "Você usou {percent} dos créditos contratados"
+    },
+    "At about {count} a day, they run out around {date}.": {
+      "ja": "1日約{count}のペースでは、{date}ごろになくなります。",
+      "ko": "하루 약 {count}씩 사용하면 {date}쯤 모두 소진됩니다.",
+      "fr": "À environ {count} par jour, ils seront épuisés vers le {date}.",
+      "pt-br": "A cerca de {count} por dia, eles acabam por volta de {date}."
+    },
+    "Requests keep working after that.": {
+      "ja": "その後もリクエストは使えます。",
+      "ko": "그 이후에도 요청은 계속 작동합니다.",
+      "fr": "Les requêtes continuent de fonctionner ensuite.",
+      "pt-br": "As requisições continuam funcionando depois disso."
+    },
+    "Requests stop when you reach {count} credits.": {
+      "ja": "{count}クレジットに達すると、リクエストは停止します。",
+      "ko": "{count} 크레딧에 도달하면 요청이 중단됩니다.",
+      "fr": "Les requêtes s’arrêtent quand vous atteignez {count} crédits.",
+      "pt-br": "As requisições param quando você atingir {count} créditos."
+    },
+    "Dismiss": {
+      "ja": "閉じる",
+      "ko": "닫기",
+      "fr": "Ignorer",
+      "pt-br": "Dispensar"
+    },
+    "{amount} of {id} is still {count} day overdue": {
+      "ja": "{id}のうち{amount}は、支払期限を{count}日過ぎたままです",
+      "ko": "{id} 중 {amount}의 결제 기한이 {count}일 지났습니다",
+      "fr": "{amount} sur {id} ont toujours {count} jour de retard",
+      "pt-br": "{amount} de {id} ainda estão com {count} dia de atraso"
+    },
+    "{amount} of {id} is still {count} days overdue": {
+      "ja": "{id}のうち{amount}は、支払期限を{count}日過ぎたままです",
+      "ko": "{id} 중 {amount}의 결제 기한이 {count}일 지났습니다",
+      "fr": "{amount} sur {id} ont toujours {count} jours de retard",
+      "pt-br": "{amount} de {id} ainda estão com {count} dias de atraso"
+    },
+    "{id} is still {count} day overdue.": {
+      "ja": "{id}は支払期限を{count}日過ぎたままです。",
+      "ko": "{id}의 결제 기한이 {count}일 지났습니다.",
+      "fr": "{id} a toujours {count} jour de retard.",
+      "pt-br": "{id} ainda está com {count} dia de atraso."
+    },
+    "{id} is still {count} days overdue.": {
+      "ja": "{id}は支払期限を{count}日過ぎたままです。",
+      "ko": "{id}의 결제 기한이 {count}일 지났습니다.",
+      "fr": "{id} a toujours {count} jours de retard.",
+      "pt-br": "{id} ainda está com {count} dias de atraso."
+    },
+    "Invoice {id} is due in {count} day": {
+      "ja": "請求書{id}の支払期限まで、あと{count}日です",
+      "ko": "청구서 {id}의 결제 기한이 {count}일 남았습니다",
+      "fr": "La facture {id} est à payer dans {count} jour",
+      "pt-br": "A fatura {id} vence em {count} dia"
+    },
+    "Invoice {id} is due in {count} days": {
+      "ja": "請求書{id}の支払期限まで、あと{count}日です",
+      "ko": "청구서 {id}의 결제 기한이 {count}일 남았습니다",
+      "fr": "La facture {id} est à payer dans {count} jours",
+      "pt-br": "A fatura {id} vence em {count} dias"
+    },
+    "Invoice {id} is {count} day overdue.": {
+      "ja": "請求書{id}は支払期限を{count}日過ぎています。",
+      "ko": "청구서 {id}의 결제 기한이 {count}일 지났습니다.",
+      "fr": "La facture {id} a {count} jour de retard.",
+      "pt-br": "A fatura {id} está com {count} dia de atraso."
+    },
+    "Invoice {id} is {count} days overdue.": {
+      "ja": "請求書{id}は支払期限を{count}日過ぎています。",
+      "ko": "청구서 {id}의 결제 기한이 {count}일 지났습니다.",
+      "fr": "La facture {id} a {count} jours de retard.",
+      "pt-br": "A fatura {id} está com {count} dias de atraso."
+    },
+    "Invoice {id} is {count} day overdue": {
+      "ja": "請求書{id}は支払期限を{count}日過ぎています",
+      "ko": "청구서 {id}의 결제 기한이 {count}일 지났습니다",
+      "fr": "La facture {id} a {count} jour de retard",
+      "pt-br": "A fatura {id} está com {count} dia de atraso"
+    },
+    "Invoice {id} is {count} days overdue": {
+      "ja": "請求書{id}は支払期限を{count}日過ぎています",
+      "ko": "청구서 {id}의 결제 기한이 {count}일 지났습니다",
+      "fr": "La facture {id} a {count} jours de retard",
+      "pt-br": "A fatura {id} está com {count} dias de atraso"
+    },
+    "Loading your contract": {
+      "ja": "契約を読み込んでいます",
+      "ko": "계약을 불러오는 중",
+      "fr": "Chargement de votre contrat",
+      "pt-br": "Carregando seu contrato"
+    },
+    "Nothing to do": {
+      "ja": "対応は不要",
+      "ko": "할 일 없음",
+      "fr": "Rien à faire",
+      "pt-br": "Nada a fazer"
+    },
+    "An invoice is due": {
+      "ja": "請求書の支払期限が近い",
+      "ko": "결제할 청구서가 있음",
+      "fr": "Une facture est à payer",
+      "pt-br": "Há uma fatura a vencer"
+    },
+    "An invoice is overdue": {
+      "ja": "請求書の支払期限が過ぎている",
+      "ko": "청구서 결제 기한이 지남",
+      "fr": "Une facture est en retard",
+      "pt-br": "Há uma fatura em atraso"
+    },
+    "Final notice": {
+      "ja": "最終通知",
+      "ko": "최종 통지",
+      "fr": "Dernier avis",
+      "pt-br": "Aviso final"
+    },
+    "Access is suspended": {
+      "ja": "アクセスが停止している",
+      "ko": "이용이 정지됨",
+      "fr": "L’accès est suspendu",
+      "pt-br": "O acesso está suspenso"
+    },
+    "Access is back": {
+      "ja": "アクセスが再開した",
+      "ko": "이용이 재개됨",
+      "fr": "L’accès est rétabli",
+      "pt-br": "O acesso voltou"
+    },
+    "75% is used": {
+      "ja": "75%を使用",
+      "ko": "75% 사용",
+      "fr": "75~% utilisés",
+      "pt-br": "75% usados"
+    },
+    "90% is used": {
+      "ja": "90%を使用",
+      "ko": "90% 사용",
+      "fr": "90~% utilisés",
+      "pt-br": "90% usados"
+    },
+    "Credits may go unused": {
+      "ja": "クレジットが未使用になる可能性",
+      "ko": "크레딧이 남을 수 있음",
+      "fr": "Des crédits risquent de ne pas servir",
+      "pt-br": "Créditos podem ficar sem uso"
+    },
+    "A hard cap is reached": {
+      "ja": "ハードリミットに到達",
+      "ko": "하드 한도에 도달",
+      "fr": "Un plafond strict est atteint",
+      "pt-br": "Um limite rígido foi atingido"
+    },
+    "All credits are used": {
+      "ja": "クレジットをすべて使用",
+      "ko": "크레딧을 모두 사용",
+      "fr": "Tous les crédits sont utilisés",
+      "pt-br": "Todos os créditos foram usados"
+    },
+    "7 days to give notice": {
+      "ja": "通知の期限まで7日",
+      "ko": "통지 기한까지 7일",
+      "fr": "7 jours pour donner un préavis",
+      "pt-br": "7 dias para avisar"
+    },
+    "Notice has arrived": {
+      "ja": "通知が到着",
+      "ko": "통지가 도착함",
+      "fr": "Le préavis est arrivé",
+      "pt-br": "O aviso chegou"
+    },
+    "The notice date has passed": {
+      "ja": "通知の期限が過ぎた",
+      "ko": "통지 기한이 지남",
+      "fr": "La date de préavis est passée",
+      "pt-br": "O prazo de aviso passou"
+    },
+    "The contract has ended": {
+      "ja": "契約が終了した",
+      "ko": "계약이 종료됨",
+      "fr": "Le contrat a pris fin",
+      "pt-br": "O contrato terminou"
+    },
+    "Examples": {
+      "ja": "例",
+      "ko": "예시",
+      "fr": "Exemples",
+      "pt-br": "Exemplos"
+    },
+    "The page as it looks on {date}.": {
+      "ja": "{date}時点のページです。",
+      "ko": "{date} 기준 페이지입니다.",
+      "fr": "La page telle qu’elle se présente le {date}.",
+      "pt-br": "A página como aparece em {date}."
+    },
+    "The contract, invoices and prices are made up.": {
+      "ja": "契約、請求書、料金は架空のものです。",
+      "ko": "계약, 청구서, 가격은 가상으로 만든 것입니다.",
+      "fr": "Le contrat, les factures et les prix sont fictifs.",
+      "pt-br": "O contrato, as faturas e os preços são fictícios."
+    },
+    "Choose an example": {
+      "ja": "例を選ぶ",
+      "ko": "예시 선택",
+      "fr": "Choisir un exemple",
+      "pt-br": "Escolher um exemplo"
+    },
+    "{share}, {count} credits over": {
+      "ja": "{share}、{count}クレジット超過",
+      "ko": "{share}, {count} 크레딧 초과",
+      "fr": "{share}, {count} crédits en plus",
+      "pt-br": "{share}, {count} créditos a mais"
+    },
+    "Final total. {count} over, {cost} extra": {
+      "ja": "最終合計。{count}超過、追加料金{cost}",
+      "ko": "최종 합계. {count} 초과, 추가 요금 {cost}",
+      "fr": "Total final. {count} en plus, soit {cost} de supplément",
+      "pt-br": "Total final. {count} a mais, {cost} extras"
+    },
+    "Of {count}.": {
+      "ja": "契約は{count}。",
+      "ko": "전체 {count}.",
+      "fr": "Sur {count}.",
+      "pt-br": "De {count}."
+    },
+    "Nothing is used while access is off": {
+      "ja": "停止中は消費されません",
+      "ko": "정지된 동안에는 사용되지 않습니다",
+      "fr": "Rien n’est consommé tant que l’accès est coupé",
+      "pt-br": "Nada é usado com o acesso desativado"
+    },
+    "{count} over, {cost} extra so far": {
+      "ja": "{count}超過、現時点の追加料金{cost}",
+      "ko": "{count} 초과, 현재 추가 요금 {cost}",
+      "fr": "{count} en plus, soit {cost} de supplément à ce jour",
+      "pt-br": "{count} a mais, {cost} extras até agora"
+    },
+    "Your hard cap is on": {
+      "ja": "ハードリミットが有効です",
+      "ko": "하드 한도가 적용 중입니다",
+      "fr": "Votre plafond strict est actif",
+      "pt-br": "Seu limite rígido está ativo"
+    },
+    "On track to use them all around {date}": {
+      "ja": "{date}ごろに使い切る見込み",
+      "ko": "{date}쯤 모두 사용할 것으로 예상",
+      "fr": "Épuisement prévu vers le {date}",
+      "pt-br": "Previsão de usar tudo por volta de {date}"
+    },
+    "On track for {count} by {date}": {
+      "ja": "{date}までに{count}を使う見込み",
+      "ko": "{date}까지 {count} 사용 예상",
+      "fr": "{count} prévus d’ici au {date}",
+      "pt-br": "Previsão de {count} até {date}"
+    },
+    "Extra use, {month}": {
+      "ja": "超過分、{month}",
+      "ko": "초과 사용, {month}",
+      "fr": "Utilisation supplémentaire, {month}",
+      "pt-br": "Uso extra, {month}"
+    },
+    "Contract, {part} of 4": {
+      "ja": "契約、{part}／4回",
+      "ko": "계약, 4회 중 {part}회",
+      "fr": "Contrat, {part} sur 4",
+      "pt-br": "Contrato, {part} de 4"
+    },
+    "Paid": {
+      "ja": "支払い済み",
+      "ko": "결제됨",
+      "fr": "Payée",
+      "pt-br": "Paga"
+    },
+    "On its way": {
+      "ja": "送金中",
+      "ko": "송금 중",
+      "fr": "En route",
+      "pt-br": "A caminho"
+    },
+    "Part overdue": {
+      "ja": "一部が期限超過",
+      "ko": "일부 연체",
+      "fr": "En partie en retard",
+      "pt-br": "Parte em atraso"
+    },
+    "Part due": {
+      "ja": "一部が未払い",
+      "ko": "일부 미결제",
+      "fr": "En partie à payer",
+      "pt-br": "Parte a pagar"
+    },
+    "Being checked": {
+      "ja": "確認中",
+      "ko": "확인 중",
+      "fr": "En vérification",
+      "pt-br": "Em verificação"
+    },
+    "Overdue": {
+      "ja": "期限超過",
+      "ko": "연체",
+      "fr": "En retard",
+      "pt-br": "Em atraso"
+    },
+    "Due {date}": {
+      "ja": "支払期限：{date}",
+      "ko": "결제 기한: {date}",
+      "fr": "À payer pour le {date}",
+      "pt-br": "Vence em {date}"
+    },
+    "You can't change anything until you're connected again.": {
+      "ja": "接続が戻るまで、変更はできません。",
+      "ko": "다시 연결될 때까지 아무것도 변경할 수 없습니다.",
+      "fr": "Vous ne pouvez rien modifier tant que vous êtes hors ligne.",
+      "pt-br": "Você não pode mudar nada até se reconectar."
+    },
+    "{organization} pays by contract.": {
+      "ja": "{organization}は契約で支払っています。",
+      "ko": "{organization}은(는) 계약으로 결제합니다.",
+      "fr": "{organization} paie par contrat.",
+      "pt-br": "{organization} paga por contrato."
+    },
+    "Contract owner: {name}.": {
+      "ja": "契約の責任者：{name}。",
+      "ko": "계약 담당자: {name}.",
+      "fr": "Responsable du contrat : {name}.",
+      "pt-br": "Responsável pelo contrato: {name}."
+    },
+    "Download contract": {
+      "ja": "契約書をダウンロード",
+      "ko": "계약서 다운로드",
+      "fr": "Télécharger le contrat",
+      "pt-br": "Baixar contrato"
+    },
+    "Committed credits used": {
+      "ja": "使用した契約クレジット",
+      "ko": "사용한 약정 크레딧",
+      "fr": "Crédits du contrat utilisés",
+      "pt-br": "Créditos contratados usados"
+    },
+    "Commitment": {
+      "ja": "契約量",
+      "ko": "약정",
+      "fr": "Engagement",
+      "pt-br": "Compromisso"
+    },
+    "Contract year {from} to {to}.": {
+      "ja": "契約年度：{from}〜{to}。",
+      "ko": "계약 연도: {from}~{to}.",
+      "fr": "Année du contrat : du {from} au {to}.",
+      "pt-br": "Ano do contrato: de {from} a {to}."
+    },
+    "Extra use": {
+      "ja": "超過分",
+      "ko": "초과 사용",
+      "fr": "Utilisation supplémentaire",
+      "pt-br": "Uso extra"
+    },
+    "{count} credits, {cost} in total": {
+      "ja": "{count}クレジット、合計{cost}",
+      "ko": "{count} 크레딧, 합계 {cost}",
+      "fr": "{count} crédits, {cost} au total",
+      "pt-br": "{count} créditos, {cost} no total"
+    },
+    "Allowed, invoiced each month": {
+      "ja": "許可、毎月請求",
+      "ko": "허용, 매월 청구",
+      "fr": "Autorisée, facturée chaque mois",
+      "pt-br": "Permitido, faturado todo mês"
+    },
+    "Stopped at {count} credits": {
+      "ja": "{count}クレジットで停止中",
+      "ko": "{count} 크레딧에서 중단됨",
+      "fr": "Arrêtée à {count} crédits",
+      "pt-br": "Parado em {count} créditos"
+    },
+    "Stops at {count} credits": {
+      "ja": "{count}クレジットで停止",
+      "ko": "{count} 크레딧에서 중단",
+      "fr": "S’arrête à {count} crédits",
+      "pt-br": "Para em {count} créditos"
+    },
+    "Change the hard cap": {
+      "ja": "ハードリミットを変更",
+      "ko": "하드 한도 변경",
+      "fr": "Modifier le plafond strict",
+      "pt-br": "Mudar o limite rígido"
+    },
+    "Invoices go to": {
+      "ja": "請求書の送付先",
+      "ko": "청구서 수신자",
+      "fr": "Factures envoyées à",
+      "pt-br": "Faturas vão para"
+    },
+    "Change who gets invoices": {
+      "ja": "請求書の送付先を変更",
+      "ko": "청구서 수신자 변경",
+      "fr": "Modifier le destinataire des factures",
+      "pt-br": "Mudar quem recebe as faturas"
+    },
+    "Renewal": {
+      "ja": "更新",
+      "ko": "갱신",
+      "fr": "Renouvellement",
+      "pt-br": "Renovação"
+    },
+    "Not renewed. Ended {date}": {
+      "ja": "更新なし。{date}に終了",
+      "ko": "갱신되지 않음. {date} 종료",
+      "fr": "Non renouvelé. Terminé le {date}",
+      "pt-br": "Não renovado. Terminou em {date}"
+    },
+    "Off. The contract ends {date}": {
+      "ja": "オフ。契約は{date}に終了",
+      "ko": "꺼짐. 계약 {date} 종료",
+      "fr": "Désactivé. Le contrat prend fin le {date}",
+      "pt-br": "Desativada. O contrato termina em {date}"
+    },
+    "Renews {date} for a year": {
+      "ja": "{date}に1年間更新",
+      "ko": "{date}에 1년간 갱신",
+      "fr": "Renouvelé le {date} pour un an",
+      "pt-br": "Renova em {date} por um ano"
+    },
+    "Renews {date}.": {
+      "ja": "{date}に更新。",
+      "ko": "{date} 갱신.",
+      "fr": "Renouvelé le {date}.",
+      "pt-br": "Renova em {date}."
+    },
+    "Give notice by {date} to change or end it": {
+      "ja": "変更または終了するには{date}までに通知",
+      "ko": "변경하거나 종료하려면 {date}까지 통지",
+      "fr": "Préavis à donner d’ici au {date} pour le modifier ou y mettre fin",
+      "pt-br": "Avise até {date} para mudar ou encerrar"
+    },
+    "Review": {
+      "ja": "確認",
+      "ko": "검토",
+      "fr": "Examiner",
+      "pt-br": "Revisar"
+    },
+    "Review renewal": {
+      "ja": "更新を確認",
+      "ko": "갱신 검토",
+      "fr": "Examiner le renouvellement",
+      "pt-br": "Revisar renovação"
+    },
+    "Credits by project": {
+      "ja": "プロジェクト別のクレジット",
+      "ko": "프로젝트별 크레딧",
+      "fr": "Crédits par projet",
+      "pt-br": "Créditos por projeto"
+    },
+    "Share of the total": {
+      "ja": "全体に占める割合",
+      "ko": "전체 대비 비율",
+      "fr": "Part du total",
+      "pt-br": "Parcela do total"
+    },
+    "Invoices": {
+      "ja": "請求書",
+      "ko": "청구서",
+      "fr": "Factures",
+      "pt-br": "Faturas"
+    },
+    "Date": {
+      "ja": "日付",
+      "ko": "날짜",
+      "fr": "Date",
+      "pt-br": "Data"
+    },
+    "Invoice": {
+      "ja": "請求書",
+      "ko": "청구서",
+      "fr": "Facture",
+      "pt-br": "Fatura"
+    },
+    "For": {
+      "ja": "内容",
+      "ko": "기준",
+      "fr": "Pour",
+      "pt-br": "Para"
+    },
+    "Download invoice {id}": {
+      "ja": "請求書{id}をダウンロード",
+      "ko": "청구서 {id} 다운로드",
+      "fr": "Télécharger la facture {id}",
+      "pt-br": "Baixar fatura {id}"
+    },
+    "Download invoice": {
+      "ja": "請求書をダウンロード",
+      "ko": "청구서 다운로드",
+      "fr": "Télécharger la facture",
+      "pt-br": "Baixar fatura"
+    },
+    "SAMPLE from a design concept. Not a real document, and nothing is owed.": {
+      "ja": "デザインコンセプトのサンプルです。実際の書類ではなく、支払い義務はありません。",
+      "ko": "디자인 콘셉트의 샘플입니다. 실제 문서가 아니며 지불할 금액이 없습니다.",
+      "fr": "EXEMPLE tiré d’un concept de design. Ce n’est pas un vrai document, et rien n’est dû.",
+      "pt-br": "EXEMPLO de um conceito de design. Não é um documento real, e nada é devido."
+    },
+    "Contract for {organization}": {
+      "ja": "{organization}の契約",
+      "ko": "{organization} 계약",
+      "fr": "Contrat de {organization}",
+      "pt-br": "Contrato de {organization}"
+    },
+    "{count} credits at {price} each": {
+      "ja": "{count}クレジット、1クレジットあたり{price}",
+      "ko": "{count} 크레딧, 크레딧당 {price}",
+      "fr": "{count} crédits à {price} l’unité",
+      "pt-br": "{count} créditos a {price} cada"
+    },
+    "Invoice {id} for {organization}": {
+      "ja": "{organization}宛の請求書{id}",
+      "ko": "{organization} 청구서 {id}",
+      "fr": "Facture {id} pour {organization}",
+      "pt-br": "Fatura {id} de {organization}"
+    },
+    "Bank details would be here.": {
+      "ja": "ここに銀行口座の情報が入ります。",
+      "ko": "여기에 은행 정보가 표시됩니다.",
+      "fr": "Les coordonnées bancaires figureraient ici.",
+      "pt-br": "Os dados bancários ficariam aqui."
+    },
+    "{organization} ends its contract on {date}.": {
+      "ja": "{organization}は、{date}をもって契約を終了します。",
+      "ko": "{organization}은(는) {date}에 계약을 종료합니다.",
+      "fr": "{organization} met fin à son contrat le {date}.",
+      "pt-br": "{organization} encerra seu contrato em {date}."
+    },
+    "This notice must arrive by {date}.": {
+      "ja": "この通知は{date}までに届く必要があります。",
+      "ko": "이 통지는 {date}까지 도착해야 합니다.",
+      "fr": "Ce préavis doit arriver au plus tard le {date}.",
+      "pt-br": "Este aviso deve chegar até {date}."
+    },
+    "Signed for {organization}:": {
+      "ja": "{organization}代表者の署名：",
+      "ko": "{organization} 대표 서명:",
+      "fr": "Signé pour {organization} :",
+      "pt-br": "Assinado por {organization}:"
+    },
+    "Enter a whole number of credits.": {
+      "ja": "クレジット数を整数で入力してください。",
+      "ko": "크레딧 수를 정수로 입력하세요.",
+      "fr": "Saisissez un nombre entier de crédits.",
+      "pt-br": "Digite um número inteiro de créditos."
+    },
+    "You've already used {count}. Enter a higher number.": {
+      "ja": "すでに{count}を使用しています。それより大きい数を入力してください。",
+      "ko": "이미 {count}을 사용했습니다. 더 큰 수를 입력하세요.",
+      "fr": "Vous en avez déjà utilisé {count}. Saisissez un nombre plus élevé.",
+      "pt-br": "Você já usou {count}. Digite um número maior."
+    },
+    "Enter an amount, such as {amount}.": {
+      "ja": "{amount}のように金額を入力してください。",
+      "ko": "{amount}처럼 금액을 입력하세요.",
+      "fr": "Saisissez un montant, par exemple {amount}.",
+      "pt-br": "Digite um valor, como {amount}."
+    },
+    "Enter less than {amount}, the amount on the invoice.": {
+      "ja": "請求書の金額{amount}より少ない額を入力してください。",
+      "ko": "청구서 금액인 {amount}보다 적은 금액을 입력하세요.",
+      "fr": "Saisissez moins de {amount}, le montant de la facture.",
+      "pt-br": "Digite menos de {amount}, o valor da fatura."
+    },
+    "What you entered is still here.": {
+      "ja": "入力した内容は残っています。",
+      "ko": "입력한 내용은 그대로 있습니다.",
+      "fr": "Votre saisie est conservée.",
+      "pt-br": "O que você digitou continua aqui."
+    },
+    "This is a sample, and you can't type your own here.": {
+      "ja": "これはサンプルで、自分の内容は入力できません。",
+      "ko": "샘플이며 직접 입력할 수 없습니다.",
+      "fr": "Ceci est un exemple, et vous ne pouvez pas saisir le vôtre ici.",
+      "pt-br": "Isto é um exemplo, e você não pode digitar o seu aqui."
+    },
+    "Stop at": {
+      "ja": "停止するクレジット数",
+      "ko": "중단 기준",
+      "fr": "Arrêter à",
+      "pt-br": "Parar em"
+    },
+    "Stop requests at a number you choose, instead of paying for extra use.": {
+      "ja": "超過分を支払う代わりに、選んだクレジット数でリクエストを停止します。",
+      "ko": "초과 사용량을 결제하는 대신 정한 크레딧 수에서 요청을 중단합니다.",
+      "fr": "Arrêtez les requêtes au nombre de crédits de votre choix, au lieu de payer l’utilisation supplémentaire.",
+      "pt-br": "Pare as requisições em um número que você escolher, em vez de pagar pelo uso extra."
+    },
+    "Set hard cap": {
+      "ja": "ハードリミットを設定",
+      "ko": "하드 한도 설정",
+      "fr": "Fixer le plafond strict",
+      "pt-br": "Definir limite rígido"
+    },
+    "The hard cap wasn't set": {
+      "ja": "ハードリミットを設定できませんでした",
+      "ko": "하드 한도가 설정되지 않았습니다",
+      "fr": "Le plafond strict n’a pas été fixé",
+      "pt-br": "O limite rígido não foi definido"
+    },
+    "Your commitment is {count}. You've used {used}.": {
+      "ja": "契約量は{count}です。{used}を使用しました。",
+      "ko": "약정은 {count}이며 {used}을 사용했습니다.",
+      "fr": "Votre engagement est de {count}. Vous en avez utilisé {used}.",
+      "pt-br": "Seu compromisso é de {count}. Você usou {used}."
+    },
+    "At today's pace, you reach your commitment around {date}": {
+      "ja": "現在のペースでは、{date}ごろに契約量に達します",
+      "ko": "현재 속도라면 {date}쯤 약정에 도달합니다",
+      "fr": "Au rythme actuel, vous atteindrez votre engagement vers le {date}",
+      "pt-br": "No ritmo atual, você atinge seu compromisso por volta de {date}"
+    },
+    "A hard cap stops requests": {
+      "ja": "ハードリミットに達するとリクエストが停止します",
+      "ko": "하드 한도는 요청을 중단합니다",
+      "fr": "Un plafond strict arrête les requêtes",
+      "pt-br": "Um limite rígido para as requisições"
+    },
+    "When the cap is reached, new requests with every key fail with a 402 error.": {
+      "ja": "上限に達すると、すべてのキーで新しいリクエストが402エラーになります。",
+      "ko": "한도에 도달하면 모든 키의 새 요청이 402 오류로 실패합니다.",
+      "fr": "Une fois le plafond atteint, les nouvelles requêtes de toutes les clés échouent avec une erreur 402.",
+      "pt-br": "Quando o limite é atingido, novas requisições com qualquer chave falham com erro 402."
+    },
+    "Change your hard cap": {
+      "ja": "ハードリミットを変更",
+      "ko": "하드 한도 변경",
+      "fr": "Modifier votre plafond strict",
+      "pt-br": "Mudar seu limite rígido"
+    },
+    "Requests start working again as soon as you save.": {
+      "ja": "保存するとすぐに、リクエストが再開します。",
+      "ko": "저장하면 바로 요청이 다시 작동합니다.",
+      "fr": "Les requêtes fonctionnent à nouveau dès l’enregistrement.",
+      "pt-br": "As requisições voltam a funcionar assim que você salvar."
+    },
+    "Requests stop when you reach it.": {
+      "ja": "上限に達するとリクエストは停止します。",
+      "ko": "한도에 도달하면 요청이 중단됩니다.",
+      "fr": "Les requêtes s’arrêtent quand vous l’atteignez.",
+      "pt-br": "As requisições param quando você o atingir."
+    },
+    "Remove hard cap": {
+      "ja": "ハードリミットを解除",
+      "ko": "하드 한도 해제",
+      "fr": "Supprimer le plafond strict",
+      "pt-br": "Remover limite rígido"
+    },
+    "Save hard cap": {
+      "ja": "ハードリミットを保存",
+      "ko": "하드 한도 저장",
+      "fr": "Enregistrer le plafond strict",
+      "pt-br": "Salvar limite rígido"
+    },
+    "The hard cap wasn't changed": {
+      "ja": "ハードリミットを変更できませんでした",
+      "ko": "하드 한도가 변경되지 않았습니다",
+      "fr": "Le plafond strict n’a pas été modifié",
+      "pt-br": "O limite rígido não foi alterado"
+    },
+    "What to do": {
+      "ja": "対処方法",
+      "ko": "해야 할 일",
+      "fr": "Que faire",
+      "pt-br": "O que fazer"
+    },
+    "Change it": {
+      "ja": "変更する",
+      "ko": "변경",
+      "fr": "Le modifier",
+      "pt-br": "Mudar"
+    },
+    "Remove it": {
+      "ja": "解除する",
+      "ko": "해제",
+      "fr": "Le supprimer",
+      "pt-br": "Remover"
+    },
+    "Extra use is then invoiced each month at {price} a credit.": {
+      "ja": "その後、超過分は1クレジットあたり{price}で毎月請求されます。",
+      "ko": "이후 초과 사용량은 크레딧당 {price}로 매월 청구됩니다.",
+      "fr": "L’utilisation supplémentaire est alors facturée chaque mois à {price} le crédit.",
+      "pt-br": "Depois disso, o uso extra é faturado todo mês a {price} por crédito."
+    },
+    "At your usual {count} a day, that is about {cost} a day.": {
+      "ja": "いつもの1日{count}のペースでは、1日約{cost}になります。",
+      "ko": "평소처럼 하루 {count}을 사용하면 하루 약 {cost}입니다.",
+      "fr": "À votre rythme habituel de {count} par jour, cela fait environ {cost} par jour.",
+      "pt-br": "No seu ritmo habitual de {count} por dia, são cerca de {cost} por dia."
+    },
+    "You've used {used}.": {
+      "ja": "{used}を使用しました。",
+      "ko": "{used}을 사용했습니다.",
+      "fr": "Vous en avez utilisé {used}.",
+      "pt-br": "Você usou {used}."
+    },
+    "End your contract": {
+      "ja": "契約を終了する",
+      "ko": "계약 종료",
+      "fr": "Mettre fin à votre contrat",
+      "pt-br": "Encerrar seu contrato"
+    },
+    "Runway needs notice in writing.": {
+      "ja": "Runwayには書面での通知が必要です。",
+      "ko": "Runway에 서면으로 통지해야 합니다.",
+      "fr": "Runway exige un préavis écrit.",
+      "pt-br": "A Runway precisa de um aviso por escrito."
+    },
+    "Pressing a button here doesn't end the contract.": {
+      "ja": "ここでボタンを押しても、契約は終了しません。",
+      "ko": "여기에서 버튼을 눌러도 계약이 종료되지는 않습니다.",
+      "fr": "Appuyer sur un bouton ici ne met pas fin au contrat.",
+      "pt-br": "Apertar um botão aqui não encerra o contrato."
+    },
+    "I've sent it": {
+      "ja": "送付しました",
+      "ko": "보냈습니다",
+      "fr": "Je l’ai envoyé",
+      "pt-br": "Já enviei"
+    },
+    "Download notice letter": {
+      "ja": "通知書をダウンロード",
+      "ko": "통지서 다운로드",
+      "fr": "Télécharger la lettre de préavis",
+      "pt-br": "Baixar carta de aviso"
+    },
+    "We couldn't save that": {
+      "ja": "保存できませんでした",
+      "ko": "저장하지 못했습니다",
+      "fr": "Impossible d’enregistrer",
+      "pt-br": "Não foi possível salvar"
+    },
+    "Nothing has changed.": {
+      "ja": "何も変わっていません。",
+      "ko": "바뀐 것은 없습니다.",
+      "fr": "Rien n’a changé.",
+      "pt-br": "Nada mudou."
+    },
+    "Send it to": {
+      "ja": "送付先",
+      "ko": "보낼 곳",
+      "fr": "À envoyer à",
+      "pt-br": "Envie para"
+    },
+    "The address in your contract": {
+      "ja": "契約書に記載の住所",
+      "ko": "계약서에 있는 주소",
+      "fr": "L’adresse indiquée dans votre contrat",
+      "pt-br": "O endereço no seu contrato"
+    },
+    "It must arrive by": {
+      "ja": "必着日",
+      "ko": "도착 기한",
+      "fr": "Doit arriver au plus tard le",
+      "pt-br": "Deve chegar até"
+    },
+    "Contract ends": {
+      "ja": "契約終了日",
+      "ko": "계약 종료일",
+      "fr": "Fin du contrat",
+      "pt-br": "Fim do contrato"
+    },
+    "After that": {
+      "ja": "その後",
+      "ko": "그 이후",
+      "fr": "Ensuite",
+      "pt-br": "Depois disso"
+    },
+    "API access stops": {
+      "ja": "APIアクセスが停止します",
+      "ko": "API 이용이 정지됩니다",
+      "fr": "L’accès à l’API s’arrête",
+      "pt-br": "O acesso à API para"
+    },
+    "Someone who can sign for {organization} needs to sign the letter.": {
+      "ja": "{organization}を代表して署名できる人が、通知書に署名する必要があります。",
+      "ko": "{organization}을(를) 대표해 서명할 수 있는 사람이 통지서에 서명해야 합니다.",
+      "fr": "Une personne habilitée à signer pour {organization} doit signer la lettre.",
+      "pt-br": "Alguém autorizado a assinar por {organization} precisa assinar a carta."
+    },
+    "Pay invoice {id}": {
+      "ja": "請求書{id}を支払う",
+      "ko": "청구서 {id} 결제",
+      "fr": "Payer la facture {id}",
+      "pt-br": "Pagar fatura {id}"
+    },
+    "Pay by bank transfer, with the reference below.": {
+      "ja": "下の参照番号を付けて、銀行振込でお支払いください。",
+      "ko": "아래 참조 번호를 넣어 은행 이체로 결제하세요.",
+      "fr": "Payez par virement bancaire, avec la référence ci-dessous.",
+      "pt-br": "Pague por transferência bancária, com a referência abaixo."
+    },
+    "The bank details are on the invoice.": {
+      "ja": "銀行口座の情報は請求書に記載されています。",
+      "ko": "은행 정보는 청구서에 있습니다.",
+      "fr": "Les coordonnées bancaires figurent sur la facture.",
+      "pt-br": "Os dados bancários estão na fatura."
+    },
+    "I've sent the payment": {
+      "ja": "送金しました",
+      "ko": "송금했습니다",
+      "fr": "J’ai envoyé le paiement",
+      "pt-br": "Já enviei o pagamento"
+    },
+    "Due": {
+      "ja": "支払期限",
+      "ko": "결제 기한",
+      "fr": "Échéance",
+      "pt-br": "Vencimento"
+    },
+    "Copy reference": {
+      "ja": "参照番号をコピー",
+      "ko": "참조 번호 복사",
+      "fr": "Copier la référence",
+      "pt-br": "Copiar referência"
+    },
+    "We never send new bank details by email.": {
+      "ja": "新しい銀行口座の情報をメールで送ることはありません。",
+      "ko": "새 은행 정보를 이메일로 보내는 일은 없습니다.",
+      "fr": "Nous n’envoyons jamais de nouvelles coordonnées bancaires par e-mail.",
+      "pt-br": "Nunca enviamos novos dados bancários por e-mail."
+    },
+    "If you get any, check with Priya Nair before you pay.": {
+      "ja": "そのようなメールが届いた場合は、支払う前にPriya Nairに確認してください。",
+      "ko": "그런 이메일을 받으면 결제하기 전에 Priya Nair 님에게 확인하세요.",
+      "fr": "Si vous en recevez, vérifiez auprès de Priya Nair avant de payer.",
+      "pt-br": "Se receber algum, confirme com Priya Nair antes de pagar."
+    },
+    "In this demo, there is nothing to pay.": {
+      "ja": "このデモでは、支払うものはありません。",
+      "ko": "이 데모에서는 결제할 금액이 없습니다.",
+      "fr": "Dans cette démo, il n’y a rien à payer.",
+      "pt-br": "Nesta demonstração, não há nada a pagar."
+    },
+    "What's wrong with {id}?": {
+      "ja": "{id}の何に誤りがありますか？",
+      "ko": "{id}에 어떤 문제가 있나요?",
+      "fr": "Quel est le problème avec {id} ?",
+      "pt-br": "O que há de errado com {id}?"
+    },
+    "Priya Nair, your account manager, would reply. This demo sends nothing.": {
+      "ja": "実際には、担当のアカウントマネージャーPriya Nairが返信します。このデモでは何も送信されません。",
+      "ko": "실제로는 담당 계정 관리자인 Priya Nair 님이 답변합니다. 이 데모에서는 아무것도 전송되지 않습니다.",
+      "fr": "Priya Nair, responsable de votre compte, vous répondrait. Cette démo n’envoie rien.",
+      "pt-br": "Priya Nair, que cuida da sua conta, responderia. Esta demonstração não envia nada."
+    },
+    "Choose one": {
+      "ja": "1つ選んでください",
+      "ko": "하나를 선택하세요",
+      "fr": "Choisissez une option",
+      "pt-br": "Escolha uma opção"
+    },
+    "Wrong amount": {
+      "ja": "金額が違う",
+      "ko": "금액이 잘못됨",
+      "fr": "Montant incorrect",
+      "pt-br": "Valor errado"
+    },
+    "Wrong person": {
+      "ja": "宛先が違う",
+      "ko": "수신자가 잘못됨",
+      "fr": "Mauvais destinataire",
+      "pt-br": "Pessoa errada"
+    },
+    "Already paid": {
+      "ja": "支払い済み",
+      "ko": "이미 결제함",
+      "fr": "Déjà payée",
+      "pt-br": "Já foi paga"
+    },
+    "You can pay this part now.": {
+      "ja": "この分は今支払えます。",
+      "ko": "이 금액은 지금 결제할 수 있습니다.",
+      "fr": "Vous pouvez payer cette partie maintenant.",
+      "pt-br": "Você pode pagar esta parte agora."
+    },
+    "We won't suspend access over the rest while we look into it.": {
+      "ja": "確認中に、残りの分を理由にアクセスを停止することはありません。",
+      "ko": "확인하는 동안 나머지 금액 때문에 이용을 정지하지 않습니다.",
+      "fr": "Nous ne suspendrons pas l’accès pour le reste pendant notre vérification.",
+      "pt-br": "Não vamos suspender o acesso pelo restante enquanto verificamos."
+    },
+    "Amount you agree with": {
+      "ja": "同意する金額",
+      "ko": "동의하는 금액",
+      "fr": "Montant que vous acceptez",
+      "pt-br": "Valor com que você concorda"
+    },
+    "What happened": {
+      "ja": "状況の説明",
+      "ko": "문제 설명",
+      "fr": "Ce qui s’est passé",
+      "pt-br": "O que aconteceu"
+    },
+    "100,000 credits should have been taken off for tasks that failed in October.": {
+      "ja": "10月に失敗したタスクの100,000クレジットが差し引かれていません。",
+      "ko": "10월에 실패한 작업에 대한 100,000 크레딧이 차감되어야 했습니다.",
+      "fr": "100~000 crédits auraient dû être déduits pour des tâches qui ont échoué en octobre.",
+      "pt-br": "Deveriam ter sido descontados 100.000 créditos de tarefas que falharam em outubro."
+    },
+    "This invoice should go to our finance team.": {
+      "ja": "この請求書は、当社の経理チームに送ってください。",
+      "ko": "이 청구서는 재무팀으로 보내야 합니다.",
+      "fr": "Cette facture devrait être envoyée à notre équipe financière.",
+      "pt-br": "Esta fatura deveria ir para nossa equipe financeira."
+    },
+    "We paid this invoice on December 10.": {
+      "ja": "この請求書は12月10日に支払いました。",
+      "ko": "이 청구서는 12월 10일에 결제했습니다.",
+      "fr": "Nous avons payé cette facture le 10 décembre.",
+      "pt-br": "Pagamos esta fatura em 10 de dezembro."
+    },
+    "The purchase order number is missing.": {
+      "ja": "発注番号が記載されていません。",
+      "ko": "구매 주문 번호가 없습니다.",
+      "fr": "Le numéro de bon de commande est manquant.",
+      "pt-br": "Falta o número do pedido de compra."
+    },
+    "This person gets every invoice and reminder.": {
+      "ja": "この人に、すべての請求書とリマインダーが届きます。",
+      "ko": "이 사람이 모든 청구서와 알림을 받습니다.",
+      "fr": "Cette personne reçoit toutes les factures et tous les rappels.",
+      "pt-br": "Esta pessoa recebe todas as faturas e lembretes."
+    },
+    "They don't need a Runway account.": {
+      "ja": "Runwayのアカウントは不要です。",
+      "ko": "Runway 계정은 필요 없습니다.",
+      "fr": "Un compte Runway n’est pas nécessaire.",
+      "pt-br": "Não é preciso ter conta na Runway."
+    },
+    "Invoices went to {email} until now.": {
+      "ja": "これまで請求書は{email}に送られていました。",
+      "ko": "지금까지 청구서는 {email} 주소로 전송되었습니다.",
+      "fr": "Jusqu’ici, les factures étaient envoyées à {email}.",
+      "pt-br": "Até agora, as faturas iam para {email}."
+    },
+    "Send": {
+      "ja": "送信",
+      "ko": "보내기",
+      "fr": "Envoyer",
+      "pt-br": "Enviar"
     }
   }
 }
