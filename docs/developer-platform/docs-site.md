@@ -1,6 +1,6 @@
 # Docs site and release blog
 
-The design handoff for the Runway Dev docs, changelog and release blog. The drawings are in Paper: [Runway Dev · Docs site](https://app.paper.design/file/01MB1TAJRKHQE8A7NCHFDKB1TJ).
+The design handoff for the Runway Dev docs, changelog and release blog. The drawings are in Paper: [Runway Dev · Docs site (working copy)](https://app.paper.design/file/01MB2B2X7J40P1FKWY91Y2SM7D). The [first file](https://app.paper.design/file/01MB1TAJRKHQE8A7NCHFDKB1TJ) stopped answering on 29 December 2026. It stays as a backup, and its drawings are out of date.
 
 This file covers how the pages are put together and how they behave. These related files hold the rest:
 
@@ -13,6 +13,23 @@ This file covers how the pages are put together and how they behave. These relat
 | Accessibility requirements | `accessibility.md` |
 
 **Live** means Runway's public docs described it on 29 December 2026. **Proposed** means it is our design, and Runway has not said it plans it.
+
+## Where each screen is
+
+426 screens, at 1440, 768 and 390 in dark and light. Page 00 of the file links to the others.
+
+| Page in Paper | Flow | What it holds |
+| --- | --- | --- |
+| 01 Quickstart | DOC-1 | The first page, by size, code language and account |
+| 02 Docs page types | DOC-1 | Guide, concept, recipe, policy, docs home |
+| 03 Models and reference | DOC-1, DOC-3 | Model list and filters, model page, API reference |
+| 04 Releases and changelog | DOC-4 | Release list, release post, changelog, email sign-up |
+| 05 Search and navigation | DOC-1, DOC-5, DOC-6 | Search, phone and tablet menu, open menus |
+| 06 Page states | DOC-1 to DOC-7 | Copy, feedback, notices, page not found, code panels, video results |
+| 07 Scrolled pages | DOC-1, DOC-3, DOC-4 | Every page type while reading and at the end |
+| 08 Page analytics | DOC-8 | Overview, one page, links, searches and their states |
+| 09 Languages | DOC-5 | Eleven pages, each drawn in one or more of the four languages |
+| 10 Ask AI | DOC-9 | Eight states, the wider panel, and French |
 
 ## Page types
 
@@ -118,6 +135,7 @@ Search opens a dialog with recent pages before you type. Results are grouped by 
 
 - **One choice for the whole site.** Picking Python on one page keeps it on the next. The Quickstart also changes its install step and text.
 - **Six choices:** Runway CLI, Python, TypeScript, JavaScript, cURL and Go. Only Python and Node have official SDKs, so the label beside the picker says "Official SDK", "Runway CLI" or "HTTP example".
+- **Every sample is complete** and matches the picked language. Steps that set the key show macOS and Linux first, then Windows.
 - **The label stays put.** It sits 12 px after the picker, so only the copy button changes width.
 - **Long lines scroll sideways.** The scroll area can take focus and has a name.
 - **Name each control by its content**, such as "Copy Python code". The picker is "Code language".
@@ -139,7 +157,7 @@ All copy buttons use the same motion. The old label leaves and the new one arriv
 
 ### Sample result
 
-The video on the Quickstart and in guides never plays by itself. It has eight states: sample, waiting, throttled, running, ready, playing, failed and cancelled. Progress shows as text as well as a bar, and there is always a button to pause.
+The video on the Quickstart and in guides never plays by itself. It has eight states: sample, waiting, throttled, running, ready, playing, failed and canceled. On desktop the box keeps its size in every state, so nothing below it moves. Progress shows as text as well as a bar, and there is always a button to pause.
 
 ## Ask AI
 
@@ -165,7 +183,7 @@ English, Japanese (`/ja`), Korean (`/ko`), French (`/fr`) and Brazilian Portugue
 - A currency sign and its number stay on one line.
 - A page without a translation shows English with a notice. A translation older than the English page shows a notice with a link to the English page.
 
-**First release:** the language menu arrives with translated pages in release R3. Until then, leave it out of the header, the phone menu and the footer. The drawings show the finished site.
+**First release:** the language menu arrives with translated pages in release R3. Until then, a production build leaves it out of the header, the phone menu and the footer. The drawings show the finished site, and so does the demo, which already has the translations.
 
 ## Text
 
@@ -213,27 +231,20 @@ This is an internal tool for the team that runs the docs. Customers never see it
 
 A page "needs work" when its traffic is in the top quarter for its type and its code copies are in the bottom quarter. The events and the consent rules are in `docs-content.md`. Never record code, prompts or anything that looks like a key.
 
-## Building it in Astro
+## The build
 
-**Recommendation:** keep the site in this repository, in `developer-platform/`. The demo already lives there as a separate Astro project with its own lockfile, shared tokens and components, so a second repository would split them. Andrew makes the final call.
+The docs are an Astro app in `developer-platform/apps/docs`. The playground, console and sign-up are a Next.js app in `apps/platform`, and `packages/shared` holds what both use. Keep them in this repository, so one change can update the drawings' tokens, the components and both apps.
 
-| Drawing | Code today | Still to build |
-| --- | --- | --- |
-| Header, side nav, surface, footer | `src/layouts/Shell.astro`, `Docs.astro` | Tabs for Models, API reference and Releases |
-| Phone menu | `src/layouts/phone-menu.ts` | none |
-| Code panel and picker | `CodeSamples.tsx`, `CodeBlock.tsx` | none |
-| Copy for LLMs | `docs/CopyPage.tsx` | none |
-| Ask AI | `components/ask/` (pull request 18) | Answers for more pages |
-| Quickstart | `docs/Quickstart.astro` | none |
-| Page list | `src/docs/pages.ts` | One list for the side nav, previous and next, search and share images |
-| Other page types | none | One layout for each type, with content collections |
-| Search | none | A search index made at build time |
-| Releases, changelog, RSS | none | Content collections and two feeds |
-| Page analytics | none | Events first, then the screens |
+| Drawing | Built at |
+| --- | --- |
+| Quickstart and other docs pages | `/guides/quickstart`, with the page list in `apps/docs/src/content/pages.ts` |
+| API reference | `/api` and one page for each operation |
+| Releases and changelog | `/releases` and `/changelog`, each with an RSS feed |
+| Search | The header of every English docs page |
+| Ask AI | Opens from the header |
+| Page analytics | `/docs-analytics`, with made-up figures |
 
-The drawings go further than the demo on purpose. The demo leaves out search, the page language in the phone menu, Log in and subpages.
-
-**Before anyone can open a preview without logging in:** keep `noindex` on, and ask Andrew how the site should say that it is a concept. The drawings carry no such line, because Andrew asked to leave it out.
+**Who can open it:** Andrew removed the login on 29 December 2026 and sends the link to people who know it is a concept, so the pages carry no label. Keep `noindex`, and ask Andrew before search engines may list the site or the link is posted publicly.
 
 ## Proposed, not live
 
