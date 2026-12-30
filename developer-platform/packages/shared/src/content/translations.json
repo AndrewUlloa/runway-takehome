@@ -1110,17 +1110,659 @@
       "fr": "{page} · Concept Runway Dev",
       "pt-br": "{page} · Conceito Runway Dev"
     },
-    "Table": {
-      "ja": "表",
-      "ko": "표",
-      "fr": "Tableau",
-      "pt-br": "Tabela"
-    },
     "Required": {
       "ja": "必須",
       "ko": "필수",
       "fr": "Obligatoire",
       "pt-br": "Obrigatório"
+    },
+    "A rejected input file": {
+      "ja": "拒否された入力ファイル",
+      "ko": "거부된 입력 파일",
+      "fr": "Un fichier d’entrée refusé",
+      "pt-br": "Um arquivo de entrada recusado"
+    },
+    "One audit event": {
+      "ja": "監査イベント1件",
+      "ko": "감사 이벤트 하나",
+      "fr": "Un événement d’audit",
+      "pt-br": "Um evento de auditoria"
+    },
+    "A page of audit events": {
+      "ja": "監査イベントの1ページ",
+      "ko": "감사 이벤트 한 페이지",
+      "fr": "Une page d’événements d’audit",
+      "pt-br": "Uma página de eventos de auditoria"
+    },
+    "A new task": {
+      "ja": "新しいタスク",
+      "ko": "새 작업",
+      "fr": "Une nouvelle tâche",
+      "pt-br": "Uma tarefa nova"
+    },
+    "A finished task": {
+      "ja": "完了したタスク",
+      "ko": "완료된 작업",
+      "fr": "Une tâche terminée",
+      "pt-br": "Uma tarefa concluída"
+    },
+    "A task that is waiting": {
+      "ja": "待機中のタスク",
+      "ko": "대기 중인 작업",
+      "fr": "Une tâche en attente",
+      "pt-br": "Uma tarefa em espera"
+    },
+    "Ask for an upload slot": {
+      "ja": "アップロード枠を取得する",
+      "ko": "업로드 자리 요청하기",
+      "fr": "Demander un emplacement d’import",
+      "pt-br": "Pedir um espaço de upload"
+    },
+    "An upload slot": {
+      "ja": "アップロード枠",
+      "ko": "업로드 자리",
+      "fr": "Un emplacement d’import",
+      "pt-br": "Um espaço de upload"
+    },
+    "Credits for each tag": {
+      "ja": "タグごとのクレジット",
+      "ko": "태그별 크레딧",
+      "fr": "Crédits par étiquette",
+      "pt-br": "Créditos por tag"
+    },
+    "Credits for each workspace": {
+      "ja": "ワークスペースごとのクレジット",
+      "ko": "워크스페이스별 크레딧",
+      "fr": "Crédits par espace de travail",
+      "pt-br": "Créditos por workspace"
+    },
+    "A page of members": {
+      "ja": "メンバーの1ページ",
+      "ko": "멤버 한 페이지",
+      "fr": "Une page de membres",
+      "pt-br": "Uma página de membros"
+    },
+    "A page of usage": {
+      "ja": "使用状況の1ページ",
+      "ko": "사용량 한 페이지",
+      "fr": "Une page d’utilisation",
+      "pt-br": "Uma página de uso"
+    },
+    "Check an input file's headers: cURL": {
+      "ja": "入力ファイルのヘッダーを確認：cURL",
+      "ko": "입력 파일의 헤더 확인: cURL",
+      "fr": "Vérifier les en-têtes d’un fichier d’entrée : cURL",
+      "pt-br": "Verificar os cabeçalhos de um arquivo de entrada: cURL"
+    },
+    "Check your sign-in and credits: Command line": {
+      "ja": "サインインとクレジットを確認：コマンドライン",
+      "ko": "로그인과 크레딧 확인: 명령줄",
+      "fr": "Vérifier votre connexion et vos crédits : ligne de commande",
+      "pt-br": "Verificar seu login e seus créditos: linha de comando"
+    },
+    "Connect the MCP server: Claude Code": {
+      "ja": "MCPサーバーに接続：Claude Code",
+      "ko": "MCP 서버 연결: Claude Code",
+      "fr": "Connecter le serveur MCP : Claude Code",
+      "pt-br": "Conectar o servidor MCP: Claude Code"
+    },
+    "Connect the MCP server: Claude Code, without a browser": {
+      "ja": "MCPサーバーに接続：Claude Code（ブラウザなし）",
+      "ko": "MCP 서버 연결: Claude Code(브라우저 없이)",
+      "fr": "Connecter le serveur MCP : Claude Code, sans navigateur",
+      "pt-br": "Conectar o servidor MCP: Claude Code, sem navegador"
+    },
+    "Connect the MCP server: Codex": {
+      "ja": "MCPサーバーに接続：Codex",
+      "ko": "MCP 서버 연결: Codex",
+      "fr": "Connecter le serveur MCP : Codex",
+      "pt-br": "Conectar o servidor MCP: Codex"
+    },
+    "Connect the MCP server: Codex config.toml": {
+      "ja": "MCPサーバーに接続：Codexのconfig.toml",
+      "ko": "MCP 서버 연결: Codex config.toml",
+      "fr": "Connecter le serveur MCP : config.toml de Codex",
+      "pt-br": "Conectar o servidor MCP: config.toml do Codex"
+    },
+    "Connect the MCP server: Cursor": {
+      "ja": "MCPサーバーに接続：Cursor",
+      "ko": "MCP 서버 연결: Cursor",
+      "fr": "Connecter le serveur MCP : Cursor",
+      "pt-br": "Conectar o servidor MCP: Cursor"
+    },
+    "Connect the MCP server: Server address": {
+      "ja": "MCPサーバーに接続：サーバーのアドレス",
+      "ko": "MCP 서버 연결: 서버 주소",
+      "fr": "Connecter le serveur MCP : adresse du serveur",
+      "pt-br": "Conectar o servidor MCP: endereço do servidor"
+    },
+    "Find a leaked key: Git": {
+      "ja": "漏れたキーを探す：Git",
+      "ko": "유출된 키 찾기: Git",
+      "fr": "Trouver une clé qui a fuité : Git",
+      "pt-br": "Encontrar uma chave vazada: Git"
+    },
+    "Install: Command line, Homebrew": {
+      "ja": "インストール：コマンドライン（Homebrew）",
+      "ko": "설치: 명령줄(Homebrew)",
+      "fr": "Installer : ligne de commande, Homebrew",
+      "pt-br": "Instalar: linha de comando, Homebrew"
+    },
+    "Install: Command line, npm": {
+      "ja": "インストール：コマンドライン（npm）",
+      "ko": "설치: 명령줄(npm)",
+      "fr": "Installer : ligne de commande, npm",
+      "pt-br": "Instalar: linha de comando, npm"
+    },
+    "Install: Python": {
+      "ja": "インストール：Python",
+      "ko": "설치: Python",
+      "fr": "Installer : Python",
+      "pt-br": "Instalar: Python"
+    },
+    "Install: Python httpx": {
+      "ja": "インストール：Python httpx",
+      "ko": "설치: Python httpx",
+      "fr": "Installer : Python httpx",
+      "pt-br": "Instalar: Python httpx"
+    },
+    "Install: TypeScript and JavaScript": {
+      "ja": "インストール：TypeScriptとJavaScript",
+      "ko": "설치: TypeScript 및 JavaScript",
+      "fr": "Installer : TypeScript et JavaScript",
+      "pt-br": "Instalar: TypeScript e JavaScript"
+    },
+    "Install the coding agent plugin: Claude Code": {
+      "ja": "コーディングエージェントのプラグインをインストール：Claude Code",
+      "ko": "코딩 에이전트 플러그인 설치: Claude Code",
+      "fr": "Installer le plugin pour agent de code : Claude Code",
+      "pt-br": "Instalar o plugin do agente de código: Claude Code"
+    },
+    "Install the coding agent plugin: Claude Code, update": {
+      "ja": "コーディングエージェントのプラグインをインストール：Claude Code（更新）",
+      "ko": "코딩 에이전트 플러그인 설치: Claude Code(업데이트)",
+      "fr": "Installer le plugin pour agent de code : Claude Code, mise à jour",
+      "pt-br": "Instalar o plugin do agente de código: Claude Code, atualização"
+    },
+    "Install the coding agent plugin: Codex": {
+      "ja": "コーディングエージェントのプラグインをインストール：Codex",
+      "ko": "코딩 에이전트 플러그인 설치: Codex",
+      "fr": "Installer le plugin pour agent de code : Codex",
+      "pt-br": "Instalar o plugin do agente de código: Codex"
+    },
+    "Install the coding agent plugin: Cursor": {
+      "ja": "コーディングエージェントのプラグインをインストール：Cursor",
+      "ko": "코딩 에이전트 플러그인 설치: Cursor",
+      "fr": "Installer le plugin pour agent de code : Cursor",
+      "pt-br": "Instalar o plugin do agente de código: Cursor"
+    },
+    "Install the coding agent plugin: Grok Bot": {
+      "ja": "コーディングエージェントのプラグインをインストール：Grok Bot",
+      "ko": "코딩 에이전트 플러그인 설치: Grok Bot",
+      "fr": "Installer le plugin pour agent de code : Grok Bot",
+      "pt-br": "Instalar o plugin do agente de código: Grok Bot"
+    },
+    "Install the coding agent plugin: Other agents": {
+      "ja": "コーディングエージェントのプラグインをインストール：ほかのエージェント",
+      "ko": "코딩 에이전트 플러그인 설치: 기타 에이전트",
+      "fr": "Installer le plugin pour agent de code : autres agents",
+      "pt-br": "Instalar o plugin do agente de código: outros agentes"
+    },
+    "Run a sample: cURL": {
+      "ja": "サンプルを実行：cURL",
+      "ko": "샘플 실행: cURL",
+      "fr": "Lancer un exemple : cURL",
+      "pt-br": "Executar um exemplo: cURL"
+    },
+    "Run a sample: Go": {
+      "ja": "サンプルを実行：Go",
+      "ko": "샘플 실행: Go",
+      "fr": "Lancer un exemple : Go",
+      "pt-br": "Executar um exemplo: Go"
+    },
+    "Run a sample: Java": {
+      "ja": "サンプルを実行：Java",
+      "ko": "샘플 실행: Java",
+      "fr": "Lancer un exemple : Java",
+      "pt-br": "Executar um exemplo: Java"
+    },
+    "Run a sample: JavaScript": {
+      "ja": "サンプルを実行：JavaScript",
+      "ko": "샘플 실행: JavaScript",
+      "fr": "Lancer un exemple : JavaScript",
+      "pt-br": "Executar um exemplo: JavaScript"
+    },
+    "Run a sample: PHP": {
+      "ja": "サンプルを実行：PHP",
+      "ko": "샘플 실행: PHP",
+      "fr": "Lancer un exemple : PHP",
+      "pt-br": "Executar um exemplo: PHP"
+    },
+    "Run a sample: Python": {
+      "ja": "サンプルを実行：Python",
+      "ko": "샘플 실행: Python",
+      "fr": "Lancer un exemple : Python",
+      "pt-br": "Executar um exemplo: Python"
+    },
+    "Run a sample: Ruby": {
+      "ja": "サンプルを実行：Ruby",
+      "ko": "샘플 실행: Ruby",
+      "fr": "Lancer un exemple : Ruby",
+      "pt-br": "Executar um exemplo: Ruby"
+    },
+    "Run a sample: TypeScript": {
+      "ja": "サンプルを実行：TypeScript",
+      "ko": "샘플 실행: TypeScript",
+      "fr": "Lancer un exemple : TypeScript",
+      "pt-br": "Executar um exemplo: TypeScript"
+    },
+    "Save your API key: Command line": {
+      "ja": "APIキーを保存：コマンドライン",
+      "ko": "API 키 저장: 명령줄",
+      "fr": "Enregistrer votre clé API : ligne de commande",
+      "pt-br": "Salvar sua chave de API: linha de comando"
+    },
+    "Save your API key: macOS and Linux": {
+      "ja": "APIキーを保存：macOSとLinux",
+      "ko": "API 키 저장: macOS 및 Linux",
+      "fr": "Enregistrer votre clé API : macOS et Linux",
+      "pt-br": "Salvar sua chave de API: macOS e Linux"
+    },
+    "Save your API key: Windows": {
+      "ja": "APIキーを保存：Windows",
+      "ko": "API 키 저장: Windows",
+      "fr": "Enregistrer votre clé API : Windows",
+      "pt-br": "Salvar sua chave de API: Windows"
+    },
+    "Set the key as a variable: .env": {
+      "ja": "キーを環境変数に設定：.env",
+      "ko": "키를 변수로 설정: .env",
+      "fr": "Définir la clé comme variable : .env",
+      "pt-br": "Definir a chave como variável: .env"
+    },
+    "Set the key as a variable: macOS and Linux": {
+      "ja": "キーを環境変数に設定：macOSとLinux",
+      "ko": "키를 변수로 설정: macOS 및 Linux",
+      "fr": "Définir la clé comme variable : macOS et Linux",
+      "pt-br": "Definir a chave como variável: macOS e Linux"
+    },
+    "Set the key as a variable: Windows": {
+      "ja": "キーを環境変数に設定：Windows",
+      "ko": "키를 변수로 설정: Windows",
+      "fr": "Définir la clé comme variable : Windows",
+      "pt-br": "Definir a chave como variável: Windows"
+    },
+    "Cancel or delete a task": {
+      "ja": "タスクをキャンセルまたは削除する",
+      "ko": "작업 취소 또는 삭제",
+      "fr": "Annuler ou supprimer une tâche",
+      "pt-br": "Cancelar ou excluir uma tarefa"
+    },
+    "Change the voice in a video": {
+      "ja": "動画の声を変える",
+      "ko": "동영상의 목소리 바꾸기",
+      "fr": "Changer la voix d’une vidéo",
+      "pt-br": "Trocar a voz de um vídeo"
+    },
+    "Character performance": {
+      "ja": "キャラクターの演技",
+      "ko": "캐릭터 연기",
+      "fr": "Performance de personnage",
+      "pt-br": "Atuação de personagem"
+    },
+    "Create a task and wait": {
+      "ja": "タスクを作成して待つ",
+      "ko": "작업을 만들고 기다리기",
+      "fr": "Créer une tâche et attendre",
+      "pt-br": "Criar uma tarefa e esperar"
+    },
+    "Edit a video with Seedance 2.5": {
+      "ja": "Seedance 2.5で動画を編集する",
+      "ko": "Seedance 2.5로 동영상 편집",
+      "fr": "Modifier une vidéo avec Seedance 2.5",
+      "pt-br": "Editar um vídeo com o Seedance 2.5"
+    },
+    "Edit part of an image with a mask": {
+      "ja": "マスクで画像の一部を編集する",
+      "ko": "마스크로 이미지 일부 편집",
+      "fr": "Modifier une partie d’une image avec un masque",
+      "pt-br": "Editar parte de uma imagem com uma máscara"
+    },
+    "End on an image": {
+      "ja": "画像で終わる",
+      "ko": "이미지로 끝내기",
+      "fr": "Finir sur une image",
+      "pt-br": "Terminar em uma imagem"
+    },
+    "Export a month of workspace usage": {
+      "ja": "ワークスペースの1か月分の使用状況を書き出す",
+      "ko": "워크스페이스 한 달 사용량 내보내기",
+      "fr": "Exporter un mois d’utilisation des espaces de travail",
+      "pt-br": "Exportar um mês de uso dos workspaces"
+    },
+    "Export one day on a schedule": {
+      "ja": "1日分を定期的に書き出す",
+      "ko": "하루치를 일정에 맞춰 내보내기",
+      "fr": "Exporter une journée de façon planifiée",
+      "pt-br": "Exportar um dia de forma agendada"
+    },
+    "Filter and group usage by tag": {
+      "ja": "使用状況をタグで絞り込み、まとめる",
+      "ko": "사용량을 태그로 필터링하고 묶기",
+      "fr": "Filtrer et regrouper l’utilisation par étiquette",
+      "pt-br": "Filtrar e agrupar o uso por tag"
+    },
+    "Finish a Seedance 2.5 draft": {
+      "ja": "Seedance 2.5のドラフトを仕上げる",
+      "ko": "Seedance 2.5 초안 완성하기",
+      "fr": "Finaliser un brouillon Seedance 2.5",
+      "pt-br": "Finalizar um rascunho do Seedance 2.5"
+    },
+    "Get a task": {
+      "ja": "タスクを取得する",
+      "ko": "작업 가져오기",
+      "fr": "Obtenir une tâche",
+      "pt-br": "Obter uma tarefa"
+    },
+    "Get organization information": {
+      "ja": "組織の情報を取得する",
+      "ko": "조직 정보 가져오기",
+      "fr": "Obtenir les informations de l’organisation",
+      "pt-br": "Obter informações da organização"
+    },
+    "Guide a video with image, video and audio references": {
+      "ja": "画像、動画、音声の参照で動画を導く",
+      "ko": "이미지, 동영상, 오디오 참조로 동영상 만들기",
+      "fr": "Guider une vidéo avec des références image, vidéo et audio",
+      "pt-br": "Guiar um vídeo com referências de imagem, vídeo e áudio"
+    },
+    "Image to 3D mesh": {
+      "ja": "画像から3Dメッシュ",
+      "ko": "이미지를 3D 메시로",
+      "fr": "Image vers maillage 3D",
+      "pt-br": "Imagem para malha 3D"
+    },
+    "Image to vector": {
+      "ja": "画像からベクター",
+      "ko": "이미지를 벡터로",
+      "fr": "Image vers vecteur",
+      "pt-br": "Imagem para vetor"
+    },
+    "Image to video": {
+      "ja": "画像から動画",
+      "ko": "이미지를 동영상으로",
+      "fr": "Image vers vidéo",
+      "pt-br": "Imagem para vídeo"
+    },
+    "Image upscale": {
+      "ja": "画像の高解像度化",
+      "ko": "이미지 업스케일",
+      "fr": "Agrandissement d’image",
+      "pt-br": "Upscale de imagem"
+    },
+    "List workspace members": {
+      "ja": "ワークスペースのメンバーを一覧表示する",
+      "ko": "워크스페이스 멤버 목록",
+      "fr": "Lister les membres des espaces de travail",
+      "pt-br": "Listar os membros dos workspaces"
+    },
+    "Make a 3D mesh from two views": {
+      "ja": "2方向の画像から3Dメッシュを作る",
+      "ko": "두 방향 이미지로 3D 메시 만들기",
+      "fr": "Créer un maillage 3D à partir de deux vues",
+      "pt-br": "Criar uma malha 3D a partir de duas vistas"
+    },
+    "Make a 4K HDR video with HappyWan Prime": {
+      "ja": "HappyWan Primeで4K HDR動画を作る",
+      "ko": "HappyWan Prime으로 4K HDR 동영상 만들기",
+      "fr": "Créer une vidéo 4K HDR avec HappyWan Prime",
+      "pt-br": "Criar um vídeo 4K HDR com o HappyWan Prime"
+    },
+    "Make a cheaper draft with Seedance 2.5": {
+      "ja": "Seedance 2.5で安くドラフトを作る",
+      "ko": "Seedance 2.5로 더 저렴한 초안 만들기",
+      "fr": "Créer un brouillon moins cher avec Seedance 2.5",
+      "pt-br": "Criar um rascunho mais barato com o Seedance 2.5"
+    },
+    "Make a video from an image file": {
+      "ja": "画像ファイルから動画を作る",
+      "ko": "이미지 파일로 동영상 만들기",
+      "fr": "Créer une vidéo à partir d’un fichier image",
+      "pt-br": "Criar um vídeo a partir de um arquivo de imagem"
+    },
+    "Make a video from an image link": {
+      "ja": "画像のリンクから動画を作る",
+      "ko": "이미지 링크로 동영상 만들기",
+      "fr": "Créer une vidéo à partir d’un lien d’image",
+      "pt-br": "Criar um vídeo a partir de um link de imagem"
+    },
+    "Make a video from text": {
+      "ja": "テキストから動画を作る",
+      "ko": "텍스트로 동영상 만들기",
+      "fr": "Créer une vidéo à partir d’un texte",
+      "pt-br": "Criar um vídeo a partir de texto"
+    },
+    "Make an SVG design": {
+      "ja": "SVGデザインを作る",
+      "ko": "SVG 디자인 만들기",
+      "fr": "Créer un design SVG",
+      "pt-br": "Criar um design SVG"
+    },
+    "Make an image from a reference file": {
+      "ja": "参照ファイルから画像を作る",
+      "ko": "참조 파일로 이미지 만들기",
+      "fr": "Créer une image à partir d’un fichier de référence",
+      "pt-br": "Criar uma imagem a partir de um arquivo de referência"
+    },
+    "Make an image from two reference images": {
+      "ja": "2枚の参照画像から画像を作る",
+      "ko": "참조 이미지 두 장으로 이미지 만들기",
+      "fr": "Créer une image à partir de deux images de référence",
+      "pt-br": "Criar uma imagem a partir de duas imagens de referência"
+    },
+    "Query credit usage": {
+      "ja": "クレジットの使用状況を照会する",
+      "ko": "크레딧 사용량 조회",
+      "fr": "Interroger l’utilisation des crédits",
+      "pt-br": "Consultar o uso de créditos"
+    },
+    "Quickstart: make an image": {
+      "ja": "クイックスタート：画像を作る",
+      "ko": "빠른 시작: 이미지 만들기",
+      "fr": "Guide de démarrage : créer une image",
+      "pt-br": "Guia rápido: criar uma imagem"
+    },
+    "Quickstart: turn the image into a video": {
+      "ja": "クイックスタート：画像を動画にする",
+      "ko": "빠른 시작: 이미지를 동영상으로 만들기",
+      "fr": "Guide de démarrage : transformer l’image en vidéo",
+      "pt-br": "Guia rápido: transformar a imagem em vídeo"
+    },
+    "Read a task once": {
+      "ja": "タスクを1回だけ読み取る",
+      "ko": "작업을 한 번만 읽기",
+      "fr": "Lire une tâche une seule fois",
+      "pt-br": "Ler uma tarefa uma única vez"
+    },
+    "Read member changes in the audit log": {
+      "ja": "監査ログでメンバーの変更を確認する",
+      "ko": "감사 로그에서 멤버 변경 확인하기",
+      "fr": "Lire les changements de membres dans le journal d’audit",
+      "pt-br": "Ler as mudanças de membros no log de auditoria"
+    },
+    "Read one audit log event": {
+      "ja": "監査ログのイベントを1件読み取る",
+      "ko": "감사 로그 이벤트 하나 읽기",
+      "fr": "Lire un événement du journal d’audit",
+      "pt-br": "Ler um evento do log de auditoria"
+    },
+    "Report on chosen workspaces": {
+      "ja": "選んだワークスペースのレポートを作る",
+      "ko": "선택한 워크스페이스 보고하기",
+      "fr": "Établir un rapport sur certains espaces de travail",
+      "pt-br": "Gerar um relatório de workspaces escolhidos"
+    },
+    "Set the detail of a 3D mesh": {
+      "ja": "3Dメッシュの細かさを設定する",
+      "ko": "3D 메시의 세밀도 설정",
+      "fr": "Définir le niveau de détail d’un maillage 3D",
+      "pt-br": "Definir o nível de detalhe de uma malha 3D"
+    },
+    "Set the first and last frame": {
+      "ja": "最初と最後のフレームを設定する",
+      "ko": "첫 프레임과 마지막 프레임 설정",
+      "fr": "Définir la première et la dernière image",
+      "pt-br": "Definir o primeiro e o último quadro"
+    },
+    "Sound effect": {
+      "ja": "効果音",
+      "ko": "효과음",
+      "fr": "Effet sonore",
+      "pt-br": "Efeito sonoro"
+    },
+    "Speech to speech": {
+      "ja": "音声から音声",
+      "ko": "음성을 음성으로",
+      "fr": "Voix vers voix",
+      "pt-br": "Fala para fala"
+    },
+    "Split an image into layers with Nano Banana 3": {
+      "ja": "Nano Banana 3で画像をレイヤーに分ける",
+      "ko": "Nano Banana 3으로 이미지를 레이어로 나누기",
+      "fr": "Séparer une image en calques avec Nano Banana 3",
+      "pt-br": "Separar uma imagem em camadas com o Nano Banana 3"
+    },
+    "Split an image into layers with Seedream 5 Pro": {
+      "ja": "Seedream 5 Proで画像をレイヤーに分ける",
+      "ko": "Seedream 5 Pro로 이미지를 레이어로 나누기",
+      "fr": "Séparer une image en calques avec Seedream 5 Pro",
+      "pt-br": "Separar uma imagem em camadas com o Seedream 5 Pro"
+    },
+    "Split an image into layers with Seedream 5.5": {
+      "ja": "Seedream 5.5で画像をレイヤーに分ける",
+      "ko": "Seedream 5.5로 이미지를 레이어로 나누기",
+      "fr": "Séparer une image en calques avec Seedream 5.5",
+      "pt-br": "Separar uma imagem em camadas com o Seedream 5.5"
+    },
+    "Stop waiting after five minutes": {
+      "ja": "5分で待つのをやめる",
+      "ko": "5분 뒤에 기다리기 멈추기",
+      "fr": "Arrêter d’attendre après cinq minutes",
+      "pt-br": "Parar de esperar depois de cinco minutos"
+    },
+    "Store the task ID, then wait": {
+      "ja": "タスクIDを保存してから待つ",
+      "ko": "작업 ID를 저장한 뒤 기다리기",
+      "fr": "Enregistrer l’ID de tâche, puis attendre",
+      "pt-br": "Guardar o ID da tarefa e depois esperar"
+    },
+    "Tag a request": {
+      "ja": "リクエストにタグを付ける",
+      "ko": "요청에 태그 달기",
+      "fr": "Étiqueter une requête",
+      "pt-br": "Marcar uma requisição com tags"
+    },
+    "Text or image to image": {
+      "ja": "テキストまたは画像から画像",
+      "ko": "텍스트나 이미지를 이미지로",
+      "fr": "Texte ou image vers image",
+      "pt-br": "Texto ou imagem para imagem"
+    },
+    "Text to 3D mesh": {
+      "ja": "テキストから3Dメッシュ",
+      "ko": "텍스트를 3D 메시로",
+      "fr": "Texte vers maillage 3D",
+      "pt-br": "Texto para malha 3D"
+    },
+    "Text to music": {
+      "ja": "テキストから音楽",
+      "ko": "텍스트를 음악으로",
+      "fr": "Texte vers musique",
+      "pt-br": "Texto para música"
+    },
+    "Text to speech": {
+      "ja": "テキスト読み上げ",
+      "ko": "텍스트를 음성으로",
+      "fr": "Synthèse vocale",
+      "pt-br": "Texto para fala"
+    },
+    "Total usage by workspace": {
+      "ja": "ワークスペース別の合計使用状況",
+      "ko": "워크스페이스별 총 사용량",
+      "fr": "Utilisation totale par espace de travail",
+      "pt-br": "Uso total por workspace"
+    },
+    "Transform audio": {
+      "ja": "音声を変換する",
+      "ko": "오디오 변환",
+      "fr": "Transformer un audio",
+      "pt-br": "Transformar áudio"
+    },
+    "Upload from memory": {
+      "ja": "メモリからアップロードする",
+      "ko": "메모리에서 업로드",
+      "fr": "Importer depuis la mémoire",
+      "pt-br": "Fazer upload da memória"
+    },
+    "Upscale an image to 4K with Nano Banana 3": {
+      "ja": "Nano Banana 3で画像を4Kにする",
+      "ko": "Nano Banana 3으로 이미지를 4K로 업스케일",
+      "fr": "Agrandir une image en 4K avec Nano Banana 3",
+      "pt-br": "Fazer upscale de uma imagem para 4K com o Nano Banana 3"
+    },
+    "Video to HDR": {
+      "ja": "動画をHDRに",
+      "ko": "동영상을 HDR로",
+      "fr": "Vidéo vers HDR",
+      "pt-br": "Vídeo para HDR"
+    },
+    "Video to audio": {
+      "ja": "動画から音声",
+      "ko": "동영상을 오디오로",
+      "fr": "Vidéo vers audio",
+      "pt-br": "Vídeo para áudio"
+    },
+    "Video to video": {
+      "ja": "動画から動画",
+      "ko": "동영상을 동영상으로",
+      "fr": "Vidéo vers vidéo",
+      "pt-br": "Vídeo para vídeo"
+    },
+    "Video upscale": {
+      "ja": "動画の高解像度化",
+      "ko": "동영상 업스케일",
+      "fr": "Agrandissement de vidéo",
+      "pt-br": "Upscale de vídeo"
+    },
+    "Voice dubbing": {
+      "ja": "音声の吹き替え",
+      "ko": "음성 더빙",
+      "fr": "Doublage vocal",
+      "pt-br": "Dublagem de voz"
+    },
+    "Voice isolation": {
+      "ja": "声の分離",
+      "ko": "음성 분리",
+      "fr": "Isolation de la voix",
+      "pt-br": "Isolamento de voz"
+    },
+    "Wait for a task you stored": {
+      "ja": "保存したタスクを待つ",
+      "ko": "저장해 둔 작업 기다리기",
+      "fr": "Attendre une tâche enregistrée",
+      "pt-br": "Esperar uma tarefa guardada"
+    },
+    "Write several shots in one prompt": {
+      "ja": "1つのプロンプトに複数のショットを書く",
+      "ko": "프롬프트 하나에 여러 샷 쓰기",
+      "fr": "Écrire plusieurs plans dans un seul prompt",
+      "pt-br": "Escrever várias tomadas em um prompt"
+    },
+    "enhance_frame_rate": {
+      "ja": "enhance_frame_rate",
+      "ko": "enhance_frame_rate",
+      "fr": "enhance_frame_rate",
+      "pt-br": "enhance_frame_rate"
     },
     "Install Node 20 or later. If you use Homebrew, you can run `brew install runwayml/tap/runway` instead of the install command below.": {
       "ja": "Node 20以降をインストールします。Homebrewを使っている場合は、下のインストールコマンドの代わりに`brew install runwayml/tap/runway`を実行できます。",
@@ -1947,6 +2589,18 @@
       "ko": "텍스트로 장면 만들기",
       "fr": "Transformer un texte en plan",
       "pt-br": "Transformar texto em tomada"
+    },
+    "Version 2024-11-06": {
+      "ja": "バージョン2024-11-06",
+      "ko": "버전 2024-11-06",
+      "fr": "Version 2024-11-06",
+      "pt-br": "Versão 2024-11-06"
+    },
+    "Custom voices": {
+      "ja": "カスタムの声",
+      "ko": "맞춤 목소리",
+      "fr": "Voix personnalisées",
+      "pt-br": "Vozes personalizadas"
     }
   },
   "sign-up": {
@@ -3632,7 +4286,12 @@
     "Nothing was charged that fits these filters.": {},
     "Choose other dates or another key.": {},
     "Chart": {},
-    "Table": {},
+    "Table": {
+      "ja": "表",
+      "ko": "표",
+      "fr": "Tableau",
+      "pt-br": "Tabela"
+    },
     "View chart": {},
     "View as table": {},
     "Compare with all models": {},

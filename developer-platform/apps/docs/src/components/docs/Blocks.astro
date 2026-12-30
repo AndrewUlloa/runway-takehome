@@ -42,7 +42,7 @@ function sampleOf(id: string) {
     only:
       forms.length > 1
         ? undefined
-        : { language: CODE[language], text, title: file ?? title },
+        : { language: CODE[language], text, title: file ?? t(title) },
   };
 }
 ---

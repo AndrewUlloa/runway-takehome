@@ -23,7 +23,7 @@ import { SIDEBAR } from "@repo/shared/content/links";
 import type { Lang } from "@repo/shared/content/locales";
 import { fence, link } from "@repo/shared/content/markdown";
 import { absolute } from "@repo/shared/content/site";
-import { longDate, navLabel } from "@repo/shared/content/translate";
+import { longDate, navLabel, translator } from "@repo/shared/content/translate";
 import { Marked, type Token, type Tokens } from "marked";
 import { POSTS, postPath } from "../releases/posts";
 import {
@@ -319,21 +319,23 @@ export function markdownBody({ tokens, lang }: ContentPage) {
       return to ? `[${label}](${absolute(to)})` : label;
     });
 
+  const t = translator(lang);
   const sample = (id: string) => {
     const { code, file, title } = getSample(id);
+    const name = file ?? t(title);
     const known = MARKDOWN_LANGUAGES.filter((language) => code[language]);
     if (!known.length)
       return Object.entries(code)
         .map(
-          ([name, text]) =>
-            `**${file ?? title}**\n\n${fence(isSampleLanguage(name) ? FENCES[name] : name, text)}`,
+          ([kind, text]) =>
+            `**${name}**\n\n${fence(isSampleLanguage(kind) ? FENCES[kind] : kind, text)}`,
         )
         .join("\n\n");
     return known
       .map((language) => {
         const { label } =
           SAMPLE_LANGUAGES.find(({ id }) => id === language) ?? {};
-        return `**${label}: ${file ?? title}**\n\n${fence(FENCES[language], code[language] ?? "")}`;
+        return `**${label}: ${name}**\n\n${fence(FENCES[language], code[language] ?? "")}`;
       })
       .join("\n\n");
   };
