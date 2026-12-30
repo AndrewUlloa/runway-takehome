@@ -9,6 +9,7 @@ import { isFinished, type Run, readTask } from "@repo/shared/sim/task";
 import { useDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { DropdownMenuItem } from "@repo/shared/ui/dropdown-menu";
+import { ExternalLink } from "lucide-react";
 import { useRef, useState } from "react";
 import { sampleFor } from "./clips";
 import { useNow } from "./hooks";
@@ -309,6 +310,7 @@ function Row({
       </div>
       <RowMenu label={t("More for: {title}", { title })}>
         <DropdownMenuItem render={<a href={href} />}>
+          <ExternalLink aria-hidden size={16} strokeWidth={1.5} />
           {t("Open")}
         </DropdownMenuItem>
         <CopyItem text={title}>{t("Copy prompt")}</CopyItem>

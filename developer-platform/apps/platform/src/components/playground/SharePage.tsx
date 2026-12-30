@@ -171,7 +171,13 @@ function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
 
   return (
     <div className="flex h-full flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,336px)]">
-      <div className="grid min-h-0 content-center gap-3 p-(--space-panel-padding) md:max-lg:flex-1 md:overflow-y-auto">
+      <div
+        className={cn(
+          "grid min-h-0 content-center gap-3 p-(--space-panel-padding) md:overflow-y-auto",
+          // Small pictures side by side would float above the title.
+          results ? "md:max-lg:content-start" : "md:max-lg:flex-1",
+        )}
+      >
         {results ? (
           <>
             {alt && <p className="visually-hidden">{own(alt)}</p>}
@@ -205,7 +211,14 @@ function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
             : t("Sample result, shown as a still. No model ran.")}
         </p>
       </div>
-      <div className="flex min-h-0 flex-col border-border-default max-lg:flex-none max-md:flex-1 lg:border-s">
+      <div
+        className={cn(
+          "flex min-h-0 flex-col border-border-default max-md:flex-1 lg:border-s",
+          results
+            ? "md:max-lg:min-h-80 md:max-lg:flex-1"
+            : "md:max-lg:flex-none",
+        )}
+      >
         <div className="grid min-h-0 flex-1 content-start gap-5 overflow-y-auto p-(--space-panel-padding) max-md:pt-0">
           <div className="grid gap-1">
             <h1 className="wrap-anywhere text-balance font-medium text-heading-4 tracking-heading md:text-heading-3">

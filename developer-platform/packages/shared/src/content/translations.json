@@ -15042,6 +15042,7 @@
     "Someone just claimed this gift": {},
     "They claimed it before you took it back, so the credits are in their balance now.": {},
     "Pending": {},
-    "If the payment behind a gift is refunded or disputed, we cancel the gift. If someone has claimed it, we take the credits from your purchased credits.": {}
+    "If the payment behind a gift is refunded or disputed, we cancel the gift. If someone has claimed it, we take the credits from your purchased credits.": {},
+    "See gifts you've sent": {}
   }
 }

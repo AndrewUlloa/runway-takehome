@@ -114,12 +114,20 @@ export function GiftDialog({ code, onClose, returnTo }: Props) {
     </Button>
   );
 
+  /** The way back to a gift, to copy its link again or take it back. */
+  const sent = state.sentGifts.length > 0 && (
+    <p className="text-secondary">
+      <a href={to(ROUTES.gifts)}>{t("See gifts you've sent")}</a>
+    </p>
+  );
+
   const buy: DialogStep = {
     title: t("Buy credits to send a gift"),
     description: t(
       "Gifts come from credits you've bought, so trial and gifted credits don't count. The smallest purchase is {amount}.",
       { amount: dollars(MINIMUM_PURCHASE_CREDITS / 100, 0) },
     ),
+    children: sent,
     actions: (
       <>
         <Button onClick={onClose} size="lg" variant="secondary">
@@ -218,6 +226,7 @@ export function GiftDialog({ code, onClose, returnTo }: Props) {
               )}
             </p>
           </div>
+          {sent}
         </>
       ),
     }),
@@ -259,6 +268,7 @@ export function GiftDialog({ code, onClose, returnTo }: Props) {
               },
             )}
           </p>
+          {sent}
         </>
       ),
     }),
