@@ -1,6 +1,6 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 01:35 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 01:40 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
@@ -25,8 +25,8 @@ Rules for going live:
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility needs the light tablet screen for DOC-1 | 210 pages are live, including the API reference and 91 model pages. The last 38 docs pages (PR 42) and the first 42 pages in four more languages (PR 44) are in the next publish |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
 | 4. Playground, other pages | Build the working playground | Nothing for publishing. The missing gift, compare and shared link screens (P18 to P20) are drawn and pass flow at `04c8c50`, so all 11 playground flows pass flow | All seven pages are built (PR 29, `67dccc5`), with Past runs. The copyright claim form that held them back is fixed (`d069c71`), so any version with that commit can go live. Sending gifts and sharing comparisons can now be built |
-| 5. Console, later pages | Build remaining console pages | Every drawn page passes all three reviews, so nothing drawn is waiting on design. Four flows have no screens yet, and Design API key console owns all of them | Project settings (PR 40) and Model Routers (PR 46) are built, and the console translations (PR 48) are merged for the next publish. Enterprise is underway, then the team pages and the rest |
-| 6. Enterprise | Build remaining console pages | Nothing. All five flows pass all three reviews | Security is built (PR 49). Contracts and overdue invoices are next |
+| 5. Console, later pages | Build billing, limits and key pages; Build team and organization pages; Build remaining console pages (API status, retired models, policy and webhooks) | Every drawn page passes all three reviews, so nothing drawn is waiting on design. Four flows have no screens yet, and Design API key console owns all of them | Project settings (PR 40) and Model Routers (PR 46) are built, and the console translations (PR 48) are merged for the next publish. The other pages are split over three threads and underway |
+| 6. Enterprise | Build remaining console pages | Nothing. All five flows pass all three reviews | Security (PR 49) is merged for publishing. Contracts and overdue invoices are built (PR 50). Company login is next, and the setup checklist is with the team pages |
 
 ## Live now
 
@@ -171,7 +171,7 @@ The flow review has read 29 of these flows as designs: all 29 pass. Four have no
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
 | Setup checklist | ENT-1 | R4 | Passes all three |
-| Security: single sign-on, key rules, audit log, `/console/security` | ENT-2 | R4 | Passes all three. Built, PR 49 (`5037450`), not live. Left out because the demo can't reach them: no access, load errors, a bad or new metadata link, and 7 more days for a key. Recovery code log in comes with ENT-4. In English only for now |
-| Contract and commitment | ENT-3 | R4 | Passes all three |
+| Security: single sign-on, key rules, audit log, `/console/security` | ENT-2 | R4 | Passes all three. Built and merged for publishing, PR 49 (`5037450`), not live. Left out because the demo can't reach them: no access, load errors, a bad or new metadata link, and 7 more days for a key. Recovery code log in comes with ENT-4. In English only for now |
+| Contract and commitment, `/console/contract` | ENT-3 | R4 | Passes all three. Built, PR 50 (`a2985ce`), not live. Opens from Billing |
 | Single sign-on log in | ENT-4 | R4 | Passes all three |
-| Overdue invoice | ENT-5 | R4 | Passes all three |
+| Overdue invoice, `/console/contract` | ENT-5 | R4 | Passes all three. Built, PR 50, not live |
