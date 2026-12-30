@@ -18,7 +18,7 @@ import {
   type ModelUse,
   modelUses,
 } from "@repo/shared/sim/limits";
-import { may, viewerOf, whoMay } from "@repo/shared/sim/organization";
+import { may, viewerOf } from "@repo/shared/sim/organization";
 import { balance, type DemoState } from "@repo/shared/sim/store";
 import { purchaseLimit, TIERS } from "@repo/shared/sim/tiers";
 import { updateDemo } from "@repo/shared/sim/use-demo";
@@ -36,6 +36,7 @@ import { plain, type Update } from "../billing/words";
 import { ExampleChooser } from "../ExampleChooser";
 import { Loading, Message } from "../Message";
 import { Meter } from "../Meter";
+import { RoleNote } from "../RoleNote";
 import { takeFlag, useAccount } from "../use-account";
 import { useClock } from "../use-console";
 import { setQuery, useQuery } from "../use-query";
@@ -176,7 +177,7 @@ function LimitsPage({
   example?: LimitsExample & { id: ExampleId };
 }) {
   const text = useText();
-  const { t, count, number, month, monthDay, clock, list } = text;
+  const { t, count, number, month, monthDay, clock } = text;
   const online = useOnline();
   const clockNow = useClock(10_000);
   // A cap can be a moment newer than the last tick of the clock.
@@ -284,13 +285,13 @@ function LimitsPage({
             {t("You're on Tier {tier}.", { tier: String(tier) })}{" "}
             {t("All your projects share these limits.")}
           </p>
-          {!allowed && (
-            <p className="text-secondary">
-              {t("You can see limits, but not change them. {people} can.", {
-                people: list(whoMay(state, "credits").map(({ name }) => name)),
-              })}
-            </p>
-          )}
+          <RoleNote ability="credits" state={state}>
+            {(people) =>
+              t("You can see limits, but not change them. {people} can.", {
+                people,
+              })
+            }
+          </RoleNote>
         </div>
         {allowed && (
           <Button

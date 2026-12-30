@@ -28,6 +28,7 @@ export function ContractNotice({
   online,
   show,
   onDismiss,
+  allowed,
   ref,
 }: {
   id: ExampleId;
@@ -36,6 +37,8 @@ export function ContractNotice({
   online: boolean;
   show: (from: string, step: ContractStep) => void;
   onDismiss: () => void;
+  /** Their role can pay, dispute and change the cap. */
+  allowed: boolean;
   ref: Ref<HTMLElement>;
 }) {
   const { t, to, count, dollars, day, monthDay, number, percent } = useText();
@@ -43,17 +46,18 @@ export function ContractNotice({
   const { cap, contact, paid, dispute, noticeSent } = changes;
   const price = dollars(RATE, 3);
 
-  const button = (step: ContractStep, label: string, second?: boolean) => (
-    <Button
-      blocked={!online}
-      id={`notice-${step}`}
-      onClick={() => show(`notice-${step}`, step)}
-      size="page"
-      variant={second ? "ghost" : "secondary"}
-    >
-      {label}
-    </Button>
-  );
+  const button = (step: ContractStep, label: string, second?: boolean) =>
+    allowed && (
+      <Button
+        blocked={!online}
+        id={`notice-${step}`}
+        onClick={() => show(`notice-${step}`, step)}
+        size="page"
+        variant={second ? "ghost" : "secondary"}
+      >
+        {label}
+      </Button>
+    );
   const talk = (label: string, second?: boolean) => (
     <ButtonLink
       href={to(ROUTES.help)}
@@ -71,7 +75,7 @@ export function ContractNotice({
   ) => (
     <Notice
       action={
-        actions.length > 0 && <div className="notice-actions">{actions}</div>
+        actions.some(Boolean) && <div className="notice-actions">{actions}</div>
       }
       key={title}
       ref={ref}
@@ -82,6 +86,21 @@ export function ContractNotice({
     </Notice>
   );
 
+  // Other roles don't see invoices, only what happens to the API.
+  if (invoice === "open" && !allowed)
+    return id === "suspended"
+      ? notice(
+          "danger",
+          t("API access is off"),
+          t("Your keys, settings and files are still here."),
+        )
+      : id === "final"
+        ? notice(
+            "danger",
+            t("API access stops on {date}", { date: monthDay(ACCESS_STOPS) }),
+            t("Requests still work."),
+          )
+        : null;
   if (invoice === "open") {
     const late = daysLate(contract);
     const suspended = id === "suspended";
@@ -217,7 +236,9 @@ export function ContractNotice({
     return notice(
       "danger",
       t("Your contract ended on {date}", { date: monthDay(YEAR_ENDS) }),
-      `${t("API requests and the playground are off.")} ${t("You can still see usage, download invoices and disable keys.")}`,
+      allowed
+        ? `${t("API requests and the playground are off.")} ${t("You can still see usage, download invoices and disable keys.")}`
+        : t("API requests and the playground are off."),
       talk(t("Talk to Priya")),
     );
   if (id === "ending")
@@ -252,7 +273,7 @@ export function ContractNotice({
     return notice(
       "success",
       t("API access is back on"),
-      `${t("We received {amount} for invoice {id}.", { amount: dollars(INVOICE_AMOUNT), id: INVOICE })} ${t("Requests sent while access was off didn't run, so send them again if you need them.")}`,
+      `${allowed ? `${t("We received {amount} for invoice {id}.", { amount: dollars(INVOICE_AMOUNT), id: INVOICE })} ` : ""}${t("Requests sent while access was off didn't run, so send them again if you need them.")}`,
     );
   const limit = cap === null && button("cap", t("Set a hard cap"), true);
   if (id === "over")

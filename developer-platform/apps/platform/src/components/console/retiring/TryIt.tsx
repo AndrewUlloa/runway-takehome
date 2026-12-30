@@ -5,6 +5,7 @@ import { Choices } from "@repo/shared/ui/choices";
 import { Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { useOnline } from "../../playground/hooks";
+import { RoleNote, useRoleStop } from "../../playground/Role";
 import { NEW, REQUEST_AT } from "./models";
 
 const RUN_MS = 2400;
@@ -23,6 +24,7 @@ export function TryIt({
 }) {
   const { t, clock } = useText();
   const online = useOnline();
+  const stop = useRoleStop("run");
   const [shape, setShape] = useState<Shape>("16:9");
   const [status, setStatus] = useState<
     "idle" | "running" | "worked" | "failed"
@@ -33,7 +35,7 @@ export function TryIt({
   const running = status === "running";
 
   const run = () => {
-    if (running || !online) return;
+    if (running || !online || stop) return;
     setStatus("running");
     timer.current = window.setTimeout(() => {
       setStatus(
@@ -122,9 +124,11 @@ export function TryIt({
           </Alert>
         )}
       </div>
-      <div>
+      <div className="grid justify-items-start gap-3">
+        {stop && <RoleNote id="try-role" reason={stop} />}
         <Button
-          blocked={!online || running}
+          aria-describedby={stop ? "try-role" : undefined}
+          blocked={!online || running || stop !== null}
           busy={running}
           className="max-md:w-full"
           onClick={run}

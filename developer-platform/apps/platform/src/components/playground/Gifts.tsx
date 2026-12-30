@@ -29,6 +29,7 @@ import {
   useDemoState,
 } from "./List";
 import { useLogIn } from "./log-in";
+import { RoleNote, useRoleStop } from "./Role";
 import { useGate } from "./use-gate";
 
 type Filter = "all" | "waiting" | "claimed" | "returned";
@@ -39,6 +40,7 @@ export const Gifts = localized(function Gifts() {
   const state = useDemo();
   const logIn = useLogIn();
   const demo = useDemoState();
+  const stop = useRoleStop("gift");
   const heading = () => document.getElementById("list-title");
   const { gate, gateDialog } = useGate(heading);
   /** A gift to take back, or "new". */
@@ -91,6 +93,8 @@ export const Gifts = localized(function Gifts() {
 
   const give = (className?: string) => (
     <Button
+      aria-describedby={stop ? "gift-role" : undefined}
+      blocked={stop !== null}
       className={className}
       data-gift
       onClick={() => setOpen("new")}
@@ -115,6 +119,7 @@ export const Gifts = localized(function Gifts() {
         "Credits you've sent from your purchased balance. We don't show who claimed them.",
       )}
       action={ready && give("max-md:w-full")}
+      note={state && stop && <RoleNote id="gift-role" reason={stop} />}
       title={title}
     >
       {!state || demo === "loading" ? (
@@ -185,6 +190,7 @@ export const Gifts = localized(function Gifts() {
                   gift={gift}
                   key={gift.code}
                   onTakeBack={() => setOpen(gift.code)}
+                  stopped={stop !== null}
                   status={giftStatus(gift, now)}
                 />
               ))}
@@ -215,10 +221,13 @@ function Row({
   gift,
   status,
   onTakeBack,
+  stopped,
 }: {
   gift: SentGift;
   status: GiftStatus;
   onTakeBack: () => void;
+  /** The person's role can't take it back. The page says why. */
+  stopped: boolean;
 }) {
   const { t, to, credits, monthDay } = useText();
   const words = {
@@ -265,7 +274,11 @@ function Row({
           <CopyItem text={`${location.origin}${to(giftPath(gift.code))}`}>
             {t("Copy link")}
           </CopyItem>
-          <DropdownMenuItem onClick={onTakeBack}>
+          <DropdownMenuItem
+            aria-describedby={stopped ? "gift-role" : undefined}
+            disabled={stopped}
+            onClick={onTakeBack}
+          >
             <RefreshCw aria-hidden size={16} strokeWidth={1.5} />
             {t("Take back gift")}
           </DropdownMenuItem>

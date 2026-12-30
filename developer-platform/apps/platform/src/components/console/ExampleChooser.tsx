@@ -7,7 +7,21 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@repo/shared/ui/select";
+import { useEffect } from "react";
 import { setQuery } from "./use-query";
+
+/** Some pages take the chooser away with the example. What had the focus, the
+ * chooser or a "Try again" button, goes with it, so the page's title gets it. */
+function focusTitle(path: string) {
+  const { pathname, search } = location;
+  if (pathname !== path || new URLSearchParams(search).has("example")) return;
+  if (document.activeElement && document.activeElement !== document.body)
+    return;
+  const title = document.querySelector("h1");
+  if (!title) return;
+  title.tabIndex = -1;
+  title.focus();
+}
 
 /** Shows a page in another situation, at `?example=`. The first one has no
  * name in the address. */
@@ -21,6 +35,13 @@ export function ExampleChooser<Id extends string>({
   hint: string;
 }) {
   const { t } = useText();
+  useEffect(() => {
+    const path = location.pathname;
+    return () => {
+      // The menu gives the focus back first.
+      requestAnimationFrame(() => focusTitle(path));
+    };
+  }, []);
   return (
     <section aria-label={t("Examples")} className="example-chooser">
       <Field hint={hint} id="example" label={t("Choose an example")}>

@@ -88,9 +88,6 @@ export function Signing({ signed }: { signed: boolean }) {
               action={
                 !signed && (
                   <Button
-                    aria-label={t("Send the contract to {name} again", {
-                      name: OWNER,
-                    })}
                     blocked={busy || again || !online}
                     busy={busy}
                     onClick={() => save(() => setAgain(true))}

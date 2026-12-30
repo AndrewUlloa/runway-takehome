@@ -15,7 +15,7 @@ import { monthOf, requestsOf } from "@repo/shared/sim/console/ledger";
 import { loadSample } from "@repo/shared/sim/console/load-sample";
 import { paceOf } from "@repo/shared/sim/console/usage";
 import { DAY_MS } from "@repo/shared/sim/keys";
-import { may, viewerOf, whoMay } from "@repo/shared/sim/organization";
+import { may, viewerOf } from "@repo/shared/sim/organization";
 import { projectsOf } from "@repo/shared/sim/projects";
 import { balance, type DemoState } from "@repo/shared/sim/store";
 import { paymentsOf, purchaseLimit } from "@repo/shared/sim/tiers";
@@ -28,6 +28,7 @@ import { useOnline } from "../../playground/hooks";
 import { ExampleChooser } from "../ExampleChooser";
 import { Loading, Message } from "../Message";
 import { Meter } from "../Meter";
+import { RoleNote } from "../RoleNote";
 import { Stat } from "../Stat";
 import { takeFlag, useAccount } from "../use-account";
 import { useClock } from "../use-console";
@@ -172,7 +173,7 @@ function BillingPage({
   example?: BillingExample;
 }) {
   const text = useText();
-  const { t, to, number, monthDay, sinceDay, list } = text;
+  const { t, to, number, monthDay, sinceDay } = text;
   const allowed = may(viewerOf(state), "credits");
   const online = useOnline();
   const clock = useClock(10_000);
@@ -318,18 +319,14 @@ function BillingPage({
             {t("Billing")}
           </h1>
           <p>{t("All your projects share these credits.")}</p>
-          {!allowed && (
-            <p className="text-secondary">
-              {t(
-                "You can see billing, but not change it. {people} can add credits.",
-                {
-                  people: list(
-                    whoMay(state, "credits").map(({ name }) => name),
-                  ),
-                },
-              )}
-            </p>
-          )}
+          <RoleNote ability="credits" state={state}>
+            {(people) =>
+              t(
+                "Your role can't change billing or see receipts. {people} can.",
+                { people },
+              )
+            }
+          </RoleNote>
         </div>
         {allowed && (
           <Button
@@ -431,24 +428,42 @@ function BillingPage({
             more: t("Change receipts and tax"),
             open: { kind: "receipts", step: { kind: "tax" } },
           })}
+          {allowed && (
+            <li>
+              <div>
+                <p className="font-medium">{t("Gifts and rewards")}</p>
+                <p className="row-body">
+                  {t("Give credits to someone new, or see what you've earned")}
+                </p>
+              </div>
+              <ButtonLink
+                aria-label={t("Open gifts and rewards")}
+                blocked={!online}
+                href={to(ROUTES.gifts)}
+                size="page"
+                variant="secondary"
+              >
+                {t("Open")}
+              </ButtonLink>
+            </li>
+          )}
         </ul>
       </div>
-      <History
-        onQuestion={
-          allowed
-            ? () =>
-                show("question", {
-                  kind: "receipts",
-                  step: { kind: "question" },
-                })
-            : undefined
-        }
-        onReceipt={(payment, from) =>
-          show(from, { kind: "receipts", step: { kind: "receipt", payment } })
-        }
-        online={online}
-        state={state}
-      />
+      {allowed && (
+        <History
+          onQuestion={() =>
+            show("question", {
+              kind: "receipts",
+              step: { kind: "question" },
+            })
+          }
+          onReceipt={(payment, from) =>
+            show(from, { kind: "receipts", step: { kind: "receipt", payment } })
+          }
+          online={online}
+          state={state}
+        />
+      )}
       {!example && (
         <p className="text-text-secondary">
           {t("Some organizations pay by contract.")}{" "}

@@ -16,6 +16,7 @@ import {
   usageOf,
 } from "@repo/shared/sim/console/usage";
 import { type ApiKey, DAY_MS } from "@repo/shared/sim/keys";
+import { may, viewerOf } from "@repo/shared/sim/organization";
 import { FIRST_PROJECT } from "@repo/shared/sim/projects";
 import { daysUntil } from "@repo/shared/sim/rotation";
 import { balance } from "@repo/shared/sim/store";
@@ -33,6 +34,7 @@ import { type ReactNode, useEffect, useRef } from "react";
 import { useOnline } from "../../playground/hooks";
 import { Loading, Message } from "../Message";
 import { Notice } from "../Notice";
+import { RoleNote } from "../RoleNote";
 import { SampleButton } from "../SampleButton";
 import { Stat } from "../Stat";
 import { UsageChart } from "../UsageChart";
@@ -75,6 +77,7 @@ function HomePage({ state, project, keys }: Console) {
   const used = requests.length > 0;
   const setup = !used && project.id === FIRST_PROJECT;
   const [latest] = requests;
+  const makesKeys = may(viewerOf(state), "keys");
 
   const actions = (
     <>
@@ -87,16 +90,18 @@ function HomePage({ state, project, keys }: Console) {
       >
         {t("Open playground")}
       </ButtonLink>
-      <ButtonLink
-        blocked={!online}
-        className="max-md:flex-1"
-        href={`${to(ROUTES.keys)}?create`}
-        size="page"
-        variant="secondary"
-      >
-        <Plus aria-hidden size={16} strokeWidth={1.5} />
-        {t("Create API key")}
-      </ButtonLink>
+      {makesKeys && (
+        <ButtonLink
+          blocked={!online}
+          className="max-md:flex-1"
+          href={`${to(ROUTES.keys)}?create`}
+          size="page"
+          variant="secondary"
+        >
+          <Plus aria-hidden size={16} strokeWidth={1.5} />
+          {t("Create API key")}
+        </ButtonLink>
+      )}
     </>
   );
 
@@ -146,14 +151,16 @@ function HomePage({ state, project, keys }: Console) {
         <Message
           actions={
             <>
-              <ButtonLink
-                href={`${to(ROUTES.keys)}?create`}
-                size="lg"
-                variant="primary"
-              >
-                <Plus aria-hidden size={16} strokeWidth={1.5} />
-                {t("Create API key")}
-              </ButtonLink>
+              {makesKeys && (
+                <ButtonLink
+                  href={`${to(ROUTES.keys)}?create`}
+                  size="lg"
+                  variant="primary"
+                >
+                  <Plus aria-hidden size={16} strokeWidth={1.5} />
+                  {t("Create API key")}
+                </ButtonLink>
+              )}
               <SampleButton state={state} />
             </>
           }
@@ -161,6 +168,11 @@ function HomePage({ state, project, keys }: Console) {
         >
           {t("Keys from other projects count against those projects.")}{" "}
           {t("A new key keeps this app's usage apart.")}
+          <RoleNote ability="keys" state={state}>
+            {(people) =>
+              t("Your role can't create keys. {people} can.", { people })
+            }
+          </RoleNote>
         </Message>
       ) : (
         <Message
@@ -381,7 +393,7 @@ function Activity({ state, project, keys, now }: Console & { now: number }) {
     now,
     text,
   );
-  const daysLeft = Math.floor(paceOf(state, paid, now).daysLeft ?? 0);
+  const daysLeft = Math.round(paceOf(state, paid, now).daysLeft ?? 0);
   const series = seriesOf(usage, keys, text);
 
   return (

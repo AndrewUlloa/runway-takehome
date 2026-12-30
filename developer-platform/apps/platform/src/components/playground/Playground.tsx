@@ -38,6 +38,7 @@ import { clipOf } from "./clips";
 import { useNow, useOnline } from "./hooks";
 import { useLogIn } from "./log-in";
 import { DownloadLink, ResultPane } from "./ResultPane";
+import { BlockedRun, useRoleStop } from "./Role";
 import { isWithheld } from "./runs";
 import { type Outcome, Settings } from "./Settings";
 import { ShareButton } from "./ShareDialog";
@@ -121,6 +122,7 @@ function Workspace({
 }) {
   const text = useText();
   const logIn = useLogIn();
+  const stop = useRoleStop("run");
   const { t, to, clock, credits, dollars, monthDay, trialCredits } = text;
   const [initial] = useState(() => {
     const params = new URLSearchParams(search);
@@ -176,7 +178,7 @@ function Workspace({
         ? "paid"
         : null;
 
-  const short = ready && !source && !active;
+  const short = !stop && ready && !source && !active;
 
   const change = (next: GenerationRequest) => {
     setRequest(next);
@@ -390,6 +392,8 @@ function Workspace({
     >
       {capped ? t("Project settings") : t("Add credits")}
     </ButtonLink>
+  ) : stop ? (
+    <BlockedRun label={stopped ? t("Run again") : t("Run")} reason={stop} />
   ) : (
     <Button data-run key="run" onClick={submit} size="lg" variant="primary">
       {stopped
@@ -411,14 +415,18 @@ function Workspace({
               })
             : `${credits(cost)} (${dollars(cost / 100)})`}
         </p>
-        <p className="text-secondary text-text-secondary">{creditNote()}</p>
+        {(active || !stop) && (
+          <p className="text-secondary text-text-secondary">{creditNote()}</p>
+        )}
       </div>
       {runControl}
-      <p className="text-center text-secondary text-text-secondary">
-        {active
-          ? t("You can leave this page while it runs.")
-          : t("Blocked requests can use credits.")}
-      </p>
+      {(active || !stop) && (
+        <p className="text-center text-secondary text-text-secondary">
+          {active
+            ? t("You can leave this page while it runs.")
+            : t("Blocked requests can use credits.")}
+        </p>
+      )}
     </>
   );
 

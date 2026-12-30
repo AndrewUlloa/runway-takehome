@@ -48,6 +48,7 @@ export function EnvironmentsSection({
   lastUsed,
   archived,
   online,
+  allowed,
 }: {
   state: DemoState;
   project: Project;
@@ -56,6 +57,8 @@ export function EnvironmentsSection({
   lastUsed: Map<string, number>;
   archived: boolean;
   online: boolean;
+  /** Their role can change them. */
+  allowed: boolean;
 }) {
   const { t, to, count, ago } = useText();
   const [open, setOpen] = useState(false);
@@ -303,17 +306,19 @@ export function EnvironmentsSection({
           <h2 id="environments-title">{t("Environments")}</h2>
           <p>{t("Each key stays in the environment it was created in.")}</p>
         </div>
-        <Button
-          blocked={archived || !online}
-          id={ADD}
-          onClick={() => show("add", null)}
-          size="page"
-          variant="secondary"
-        >
-          <Plus {...icon} />
-          {t("Add")}
-          <span className="visually-hidden">{t("environment")}</span>
-        </Button>
+        {allowed && (
+          <Button
+            blocked={archived || !online}
+            id={ADD}
+            onClick={() => show("add", null)}
+            size="page"
+            variant="secondary"
+          >
+            <Plus {...icon} />
+            {t("Add")}
+            <span className="visually-hidden">{t("environment")}</span>
+          </Button>
+        )}
       </div>
       {done?.kind === "added" && (
         <Alert title={t("{name} is ready", { name: done.name })} tone="success">
@@ -361,26 +366,30 @@ export function EnvironmentsSection({
                     <Eye {...icon} />
                     {t("See keys")}
                   </DropdownMenuItem>
-                  <DropdownMenuItem
-                    disabled={!online}
-                    onClick={() => show("rename", environment)}
-                  >
-                    <Pencil {...icon} />
-                    {t("Rename")}
-                  </DropdownMenuItem>
-                  <DropdownMenuItem
-                    disabled={!online}
-                    onClick={() =>
-                      show(
-                        kept(environment.id).length ? "inUse" : "remove",
-                        environment,
-                      )
-                    }
-                    variant="destructive"
-                  >
-                    <Trash2 {...icon} />
-                    {t("Remove")}
-                  </DropdownMenuItem>
+                  {allowed && (
+                    <>
+                      <DropdownMenuItem
+                        disabled={!online}
+                        onClick={() => show("rename", environment)}
+                      >
+                        <Pencil {...icon} />
+                        {t("Rename")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        disabled={!online}
+                        onClick={() =>
+                          show(
+                            kept(environment.id).length ? "inUse" : "remove",
+                            environment,
+                          )
+                        }
+                        variant="destructive"
+                      >
+                        <Trash2 {...icon} />
+                        {t("Remove")}
+                      </DropdownMenuItem>
+                    </>
+                  )}
                 </DropdownMenuContent>
               </DropdownMenu>
             )}
