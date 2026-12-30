@@ -115,7 +115,13 @@ export function Sidebar({
                   )}
                 </li>
               );
-              return team ? <TeamOnly key={label}>{item}</TeamOnly> : item;
+              return team ? (
+                <TeamOnly compares={href === ROUTES.overview} key={label}>
+                  {item}
+                </TeamOnly>
+              ) : (
+                item
+              );
             })}
           </ul>
         </div>

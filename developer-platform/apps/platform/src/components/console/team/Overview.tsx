@@ -12,8 +12,7 @@ import {
   viewerOf,
   whoMay,
 } from "@repo/shared/sim/organization";
-import { keysOf, projectsOf } from "@repo/shared/sim/projects";
-import { isArchived } from "@repo/shared/sim/settings";
+import { keysOf } from "@repo/shared/sim/projects";
 import { updateDemo } from "@repo/shared/sim/use-demo";
 import { ButtonLink } from "@repo/shared/ui/button";
 import { type ReactNode, useEffect, useRef, useState } from "react";
@@ -21,19 +20,37 @@ import { Loading } from "../Message";
 import { Notice } from "../Notice";
 import { takeFlag } from "../use-account";
 import { type Console, useClock, useConsole } from "../use-console";
+import { Compare, OneProject } from "./Compare";
 import { NoTeam } from "./NoTeam";
-import { projectsFor, roleName } from "./roles";
+import { overviewOf, roleName, seenProjects } from "./roles";
 
 const DAYS = 30;
 
-/** What an organization has, and what this person can do in it. */
+/** The projects of an organization side by side. Someone who just joined, or a
+ * team that just started, sees what they can do first. */
 export const Overview = localized(function Overview() {
   const { t } = useText();
   const view = useConsole();
   if (!view) return <Loading label={t("Loading overview")} />;
-  if (isTeam(view.state)) return <Team {...view} />;
+  if (isTeam(view.state)) return <Shown {...view} />;
   return <NoTeam state={view.state} title={t("Overview")} />;
 });
+
+function Shown(view: Console) {
+  /** They just accepted an invitation, which this page then confirms. */
+  const [arrived, setArrived] = useState(false);
+  useEffect(() => {
+    if (takeFlag("joined")) setArrived(true);
+  }, []);
+  const kind = overviewOf(view.state);
+  if (arrived || kind === "welcome")
+    return <Welcome {...view} arrived={arrived} />;
+  return kind === "one" ? (
+    <OneProject state={view.state} />
+  ) : (
+    <Compare {...view} />
+  );
+}
 
 interface Row {
   id: string;
@@ -42,16 +59,11 @@ interface Row {
   action?: ReactNode;
 }
 
-function Team({ state }: Console) {
+function Welcome({ state, arrived }: Console & { arrived: boolean }) {
   const text = useText();
   const { t, to, count, credits, list } = text;
   const now = useClock(30_000);
   const notice = useRef<HTMLElement>(null);
-  /** They just accepted an invitation, which this page then confirms. */
-  const [arrived, setArrived] = useState(false);
-  useEffect(() => {
-    if (takeFlag("joined")) setArrived(true);
-  }, []);
   useEffect(() => {
     if (arrived) notice.current?.focus();
   }, [arrived]);
@@ -61,9 +73,7 @@ function Team({ state }: Console) {
   const viewer = viewerOf(state);
   const manages = may(viewer, "people");
   const makesKeys = may(viewer, "keys");
-  const projects = projectsFor(viewer, projectsOf(state)).filter(
-    ({ id }) => !isArchived(state, id),
-  );
+  const projects = seenProjects(state);
   const names = list(projects.map(({ name }) => name));
   const newest = joined.at(-1);
   const helper = whoMay(state, "people")[0];

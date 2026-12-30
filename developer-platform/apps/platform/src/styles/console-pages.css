@@ -372,6 +372,128 @@ button.project > svg {
   padding-inline-end: var(--axis-width);
 }
 
+.chart[data-every] {
+  --axis-width: 60px;
+}
+
+.chart[data-every] .chart-bars span {
+  width: 75%;
+  max-width: 72px;
+}
+
+.chart[data-every] .chart-dates > span {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+/* Overview */
+
+.overview-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-24) var(--space-32);
+}
+
+.project-link {
+  color: inherit;
+  font-weight: var(--font-weight-medium);
+  overflow-wrap: anywhere;
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+
+.project-credits {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.project-credits > .share-bar {
+  flex: 1;
+  min-width: 0;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.project-credits > .share-bar > span {
+  min-width: 2px;
+}
+
+.project-credits > span:last-child {
+  flex: none;
+  min-width: 56px;
+  text-align: end;
+}
+
+.figures[data-kind="projects"] {
+  table-layout: fixed;
+}
+
+.figures[data-kind="projects"] tbody :is(th, td) {
+  height: 64px;
+}
+
+.figures[data-kind="projects"] th:nth-child(2) {
+  width: 236px;
+}
+
+.figures[data-kind="projects"] th:nth-child(3) {
+  width: 136px;
+}
+
+.figures[data-kind="projects"] th:nth-child(n + 4) {
+  width: 112px;
+}
+
+.project-cards {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-cards > li {
+  display: grid;
+  gap: var(--space-8);
+  padding-block: var(--space-16);
+  border-block-end: 1px solid var(--color-border-default);
+}
+
+.project-cards p {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.project-cards p:last-child,
+.project-cards p > span {
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+}
+
+@media (width < 1024px) {
+  .figures[data-kind="projects"] th:nth-child(2) {
+    width: 176px;
+  }
+}
+
+@media (width < 768px) {
+  .overview-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .chart[data-every] {
+    --axis-width: 48px;
+  }
+
+  .chart[data-every] .chart-bars span {
+    width: 84%;
+  }
+}
+
 /* Tables of figures */
 
 .figures {

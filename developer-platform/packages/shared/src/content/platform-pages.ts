@@ -591,14 +591,14 @@ ${t("This page is a proposal. Its decisions are made up, and the appeal is a fix
     path: ROUTES.overview,
     title: "Overview",
     summary:
-      "The people and projects of an organization, and what your role lets you do.",
-    description: "A sample organization's people and projects.",
+      "Every project in an organization side by side, with what changed and what needs attention.",
+    description: "A sample organization's projects, side by side.",
     art: CONSOLE_ART,
     related: [ROUTES.members, ROUTES.keys, ROUTES.usage],
     body: (t, linked) => `
-${t("This page appears once a second person joins.")} ${t("It lists your projects, with their keys and credits for the last 30 days.")}
+${t("This page appears once an organization has a second person and a second project.")} ${t("It compares the credits, requests and success of the projects you can see.")}
 
-${t("Owners and admins see what is new for a team. Everyone else sees what their role lets them do.")}
+${t("Below them are the projects that changed most, keys that expire soon, and caps that were reached.")}
 
 ${t("Everything here is simulated.")}
 
