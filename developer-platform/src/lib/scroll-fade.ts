@@ -1,12 +1,16 @@
 const FADE = 32;
 
 /** Keeps a list's end fades in step with its scrolling, in browsers that can't
- * do it in CSS. The styles are in components.css. */
-export function watchFade(list: HTMLElement | null) {
+ * do it in CSS. The styles are in components.css. "x" is for one that scrolls
+ * sideways. */
+export function watchFade(list: HTMLElement | null, axis: "x" | "y" = "y") {
   if (!list || CSS.supports("animation-timeline: scroll(self)")) return;
   const update = () => {
-    const past = list.scrollTop;
-    const left = list.scrollHeight - list.clientHeight - past;
+    const [past, all, seen] =
+      axis === "x"
+        ? [list.scrollLeft, list.scrollWidth, list.clientWidth]
+        : [list.scrollTop, list.scrollHeight, list.clientHeight];
+    const left = all - seen - past;
     const size = (distance: number) =>
       `${Math.max(0, Math.min(FADE, distance))}px`;
     list.style.setProperty("--fade-start", size(past));

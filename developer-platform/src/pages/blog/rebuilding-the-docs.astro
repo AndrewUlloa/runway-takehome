@@ -241,6 +241,14 @@ const MORE = [
 </Blog>
 
 <script>
+  import { watchFade } from "../../lib/scroll-fade";
+
+  for (const panel of document.querySelectorAll<HTMLElement>(
+    ".post .code-panel",
+  )) {
+    watchFade(panel, "x");
+  }
+
   const headings = [...document.querySelectorAll<HTMLElement>(".post h2[id]")];
   const links = document.querySelectorAll<HTMLAnchorElement>(".post-contents a");
   const bar = document.querySelector<HTMLDetailsElement>(".post-contents-bar");
