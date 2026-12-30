@@ -29,6 +29,7 @@ export const ROUTES = {
   contract: "/console/contract",
   status: "/console/status",
   retiring: "/console/retiring",
+  policy: "/console/policy",
   help: "/console/help",
 } as const;
 

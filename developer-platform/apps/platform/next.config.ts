@@ -21,6 +21,7 @@ const PAGES = [
   "console/contract",
   "console/status",
   "console/retiring",
+  "console/policy",
   "console/help",
 ];
 

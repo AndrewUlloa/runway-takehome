@@ -11,6 +11,7 @@ import {
   Lock,
   type LucideIcon,
   Settings,
+  Shield,
   Waypoints,
 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -45,6 +46,7 @@ const GROUPS: readonly {
     team: "Organization",
     items: [
       { label: "Billing", Icon: CreditCard, href: ROUTES.credits },
+      { label: "Policy", Icon: Shield, href: ROUTES.policy },
       { label: "Security", Icon: Lock, href: ROUTES.security, team: true },
     ],
   },

@@ -1772,3 +1772,37 @@ button.project > svg {
     gap: var(--space-64);
   }
 }
+
+.decision {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-8);
+}
+
+.decision h2 {
+  margin: 0;
+  outline: none;
+  font-size: var(--text-heading-5);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-heading-5--line-height);
+  letter-spacing: var(--tracking-heading);
+}
+
+.decision p {
+  color: var(--color-text-secondary);
+  text-wrap: pretty;
+}
+
+.decision-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-block-start: var(--space-8);
+}
+
+@media (width < 768px) {
+  .decision-actions {
+    flex-direction: column;
+    justify-self: stretch;
+  }
+}
