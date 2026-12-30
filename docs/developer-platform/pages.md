@@ -1,6 +1,6 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 01:15 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 01:25 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
@@ -24,7 +24,7 @@ Rules for going live:
 | 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Every page is live, including log in, reset password, support and key detail. Fixes from the accessibility check (PR 45) and the mixed languages are on their way. Keyboard, screen reader and zoom checks need the built pages |
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility needs the light tablet screen for DOC-1 | 210 pages are live, including the API reference and 91 model pages. The last 38 docs pages (PR 42) and the first 42 pages in four more languages (PR 44) are in the next publish |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
-| 4. Playground, other pages | Build the working playground | Nothing for publishing. The missing gift, compare and shared link screens (P18 to P20) are drawn and pass flow at `04c8c50`, so all 11 playground flows pass flow | All seven pages are built (PR 29, `67dccc5`), with Past runs. They go live in the publish after the next one. Sending gifts and sharing comparisons can now be built |
+| 4. Playground, other pages | Build the working playground | Nothing for publishing. The missing gift, compare and shared link screens (P18 to P20) are drawn and pass flow at `04c8c50`, so all 11 playground flows pass flow | All seven pages are built (PR 29, `67dccc5`), with Past runs. **On hold:** the copyright claim form leaves out the address, phone number and perjury statement that legal requires (D5). They go live once that is fixed. Sending gifts and sharing comparisons can now be built |
 | 5. Console, later pages | Build remaining console pages | Design, for the rest. Project settings, environments and Model Routers pass all three reviews. Webhooks, API status, retired models, policy and Members wait only for visual. Four flows have no screens yet, and Design API key console owns all of them | Project settings (PR 40) and Model Routers (PR 46) are built. Enterprise is next, then the team pages, then the pages that wait for visual |
 | 6. Enterprise | Build remaining console pages | Four of the five flows pass all three reviews. The setup checklist waits only for a last visual check | Built after Model Routers |
 
@@ -137,7 +137,7 @@ All five languages: the Quickstart is live in all five, and 42 more docs pages a
 | Public creation, with report | `/share/{id}` | PLY-7, PLY-9 | Fail | Pass | Not reviewed | No |
 | Gift | `/gift/{code}` | PLY-8 | Fail | Pass | Not reviewed | No |
 
-All of these are built in PR 29 (`67dccc5`). About 190 texts show in English until they are translated. A Vercel preview has to check the Markdown response at `/share/k7p2m` before they are published.
+All of these are built in PR 29 (`67dccc5`), merged for publishing at `9fe4dec`. The flow review used every page there and they work, but they wait for the copyright claim form (D5). Four minor points, D6 to D9, can follow. The visual review listed eight small differences, which the playground build thread is fixing in PR 47. About 190 texts show in English until they are translated. A Vercel preview has to check the Markdown response at `/share/k7p2m` before they are published.
 
 Three differences from the drawings to settle: the demo's gift comes from Sam Rivera, because everyone is signed in as Maya Chen. Results are labeled stills with no video player, because the demo has no sample videos. "Log in and claim" can now open the log in page, built in PR 36.
 
@@ -145,13 +145,13 @@ The visual failures are five findings for the playground as a whole, not one for
 
 ## 5. Console, later pages
 
-The flow review has read 29 of these flows as designs: 27 pass, and KEY-6 and KEY-7 fail with one point each. Four have no screens yet: ACC-4 and ACC-7 in the second release, and USE-4 and USE-5 in the third. Design API key console draws them.
+The flow review has read 29 of these flows as designs: 26 pass, and BIL-2, KEY-6 and KEY-7 fail with one point each. Four have no screens yet: ACC-4 and ACC-7 in the second release, and USE-4 and USE-5 in the third. Design API key console draws them.
 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
 | Performance | USE-2, INT-3 | R2 | Passes flow and accessibility, visual open |
 | Limits | LIM-1, LIM-2, LIM-3 | R2 | Passes flow. LIM-1 and LIM-2 pass accessibility, and LIM-3 has a small gap. Visual open |
-| Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | Passes flow. BIL-2 and BIL-5 pass accessibility, and BIL-3 has a small gap. Visual open. Legal is checking if how to stop autobilling must show beside the button on phones |
+| Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | BIL-3 and BIL-5 pass flow. BIL-2 fails on phones: how to stop autobilling must be visible beside the button at every size (T80, legal rule DR35), and BIL-3-07 needs the same line. BIL-2 and BIL-5 pass accessibility, and BIL-3 has a small gap. Visual open |
 | Key expiry, rotation and caps | KEY-2, KEY-3, KEY-5, KEY-7 | R2 | KEY-2, KEY-3 and KEY-5 pass flow and accessibility, visual open. KEY-7 passes accessibility. It fails flow: the cap doesn't say that running tasks finish, and follows a different rule from a project cap (T77) |
 | Project settings and environments, `/console/settings` | PRJ-2, PRJ-3 | R2 | Passes all three. In the next publish, PR 40 |
 | Model Routers, `/console/routers` | PRJ-4 | R2 | Passes all three. Built, PR 46. The notice about a retiring model waits for the retired models pages |
