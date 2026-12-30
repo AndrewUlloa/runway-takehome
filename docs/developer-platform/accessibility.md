@@ -212,7 +212,51 @@ Two layout choices need care:
 
 Built pages are reviewed separately from the designs. A pass here covers what the design review cannot: keyboard, names and roles, zoom and high contrast colors.
 
-### Working demo, commit 5b1e388
+### Current results
+
+Checked on 30 December 2026 in Chromium on local builds of the commits named here, not on the public address, which this machine cannot reach. The live version is 0d50d9f. The console fixes are in 31746d4 (pull request 45) and were not live when this was written.
+
+| Page | Flows | Commit | Phone | Tablet | Desktop | Open findings |
+| --- | --- | --- | --- | --- | --- | --- |
+| All 229 docs pages and the 404 page | DOC-1 and the other docs flows | 0d50d9f | Pass | Pass | Pass | BLD-G, BLD-H, BLD-I, notes only |
+| Sign-up | ACC-1 | 66239cd | Pass | Pass | Pass | |
+| API keys, creating a key | KEY-1, KEY-list | 66239cd | Pass | Pass | Pass | |
+| Key details | KEY-4 | 31746d4 | Pass | Pass | Pass | |
+| Billing | BIL-1 | 66239cd | Pass | Pass | Pass | |
+| Playground | PLY-1, PLY-3 | 66239cd | Pass | Pass | Pass | BLD-F, note only |
+| Home, new project | ACC-Home, PRJ-1 | 31746d4 | Pass | Pass | Pass | |
+| Usage | USE-1 | 31746d4 | Pass | Pass | Pass | |
+| Requests | USE-3 | 31746d4 | Pass in English | Pass in English | Pass in English | BLD-L, before the page is translated |
+| Log in, reset password | ACC-2 | 31746d4 | Pass | Pass | Pass | |
+| Support, help | ACC-9 | 66239cd | Pass | Pass | Pass | |
+| Project settings | PRJ-2, PRJ-3 | 31746d4 | Fail | Fail | Fail | BLD-R |
+
+| ID | Where | Finding |
+| --- | --- | --- |
+| BLD-G | Docs home | Note. Headings go from level 1 to level 3 at the first card group |
+| BLD-H | 11 docs pages | Note. Several tables or code blocks on one page share a name, such as "Table", "CSS" or "Terminal code". Name each after its heading |
+| BLD-I | Docs pages, phone | Note. Related links are 18 px tall. The space around them is enough for WCAG 2.5.8, but the house rule is 44 px on touch |
+| BLD-J | Key details, new project, project settings | Fixed in 31746d4. Was: blocking. "Saving…" and "Disabling key…" were in the page behind the dialog, which is hidden from screen readers while the dialog is open |
+| BLD-K | Requests | Fixed in 31746d4. Was: blocking. Choosing a filter announced nothing when there were results. It now says how many match |
+| BLD-L | Request details | **Open until translated.** In Japanese, Korean, French and Portuguese the copy button showed a translated word but had the English name "Copy the request body". The page now stays in English until it is translated. The translated name must start with the visible word |
+| BLD-M | Home | Fixed in 31746d4. Was: blocking. The credit number changed about every 30 seconds inside a live region, so the whole message could be read again and again |
+| BLD-N | Console, offline | Fixed in 31746d4. Was: links that are off could not be reached with Tab |
+| BLD-O | Usage | Fixed in 31746d4. Was: the bars and legend squares disappeared in high contrast colors |
+| BLD-P | Log in, reset password | Fixed in 31746d4 for "Forgot your password?", now 24 px. Was: 22 px tall |
+| BLD-Q | Log in, reset password | Closed. The 5 px of sideways scroll with WCAG text spacing at 390 px came from a header link that the builder reports is gone. Not measured again |
+| BLD-R | Project settings | **Open, blocking.** If the connection drops while a dialog is open, the main button turns off without a reason. The offline message is behind the dialog, so it can't be heard or reached, and Enter does nothing. Seen in Add an environment. The code for the other dialogs works the same way. Show the reason inside the dialog |
+
+What was checked:
+
+- **Docs, 0d50d9f:** the automated rules on every docs page, half in dark and half in light, at 1440 and 390 px, with no contrast failures. Width at 320 px on every page. Tab and Shift+Tab on nine views at 1440, 720, 390 and 320 px, with no hidden stop.
+- **Console, 66239cd and 31746d4:** the automated rules on 32 states and on project settings. Tab and Shift+Tab in both directions at up to four sizes. Creating, renaming, disabling, archiving, restoring, saving, filters, dates, search, errors and focus return by keyboard. Zoom to 400% and all five languages.
+- **High contrast colors:** Usage and the playground, by eye.
+
+Not checked: VoiceOver, NVDA or any other screen reader, Safari, Firefox and real phones. What a screen reader would hear is read from the browser's accessibility tree. The rows at 66239cd were not tested again at 31746d4.
+
+### First check, commit 5b1e388
+
+These results are replaced by the ones above.
 
 Checked on 30 December 2026 on a local build of the pull request 7 branch in Chromium, not on the public address, which this machine cannot reach.
 
@@ -228,9 +272,9 @@ Tablet means a 720 px wide window, which is also a 1440 px window at 200% zoom.
 
 | ID | Where | Finding |
 | --- | --- | --- |
-| BLD-A | Quickstart, sign-up, playground | **Open, blocking.** Moving back with Shift+Tab puts the focused control completely behind the fixed header, or behind the sticky section bar. This fails WCAG 2.4.11. Counts of fully hidden stops: quickstart 3 at 1440, 8 at 720, 10 at 320 by 256 and 3 at 390; sign-up 1 at 720 and 2 at 320; playground 2 at 720, 320 and 390. On a phone-size playground, "Demo outcome" also hides behind the Run bar when moving forward. Adding `scroll-padding-top` for the header and sticky bar, and `scroll-padding-bottom` for the Run bar, to `html` cleared all but one stop in a test: a code panel on the quickstart at 320 by 256 |
-| BLD-B | API keys | **Open, blocking.** When the dialog changes to "Copy your key now", focus goes straight to "Copy key". That button has no description, and the dialog was already open, so a screen reader is likely to say only "Copy key, button". The person may not hear that the key exists or that it is shown once. "Close without copying the key?" has the same problem. Give the button that gets focus an `aria-describedby` that points to the dialog title and description, or move focus to the title as the other steps do |
-| BLD-C | Playground, site and console menus | Note. In high contrast colors, the chosen side of Original and Result, and the current page in the side menus, look the same as the others. Add an outline or underline in `forced-colors`, as the option buttons already have |
+| BLD-A | Quickstart, sign-up, playground | Fixed in 66239cd for the console and playground, and in 0d50d9f for the docs. Was: blocking. Moving back with Shift+Tab puts the focused control completely behind the fixed header, or behind the sticky section bar. This fails WCAG 2.4.11. Counts of fully hidden stops: quickstart 3 at 1440, 8 at 720, 10 at 320 by 256 and 3 at 390; sign-up 1 at 720 and 2 at 320; playground 2 at 720, 320 and 390. On a phone-size playground, "Demo outcome" also hides behind the Run bar when moving forward. Adding `scroll-padding-top` for the header and sticky bar, and `scroll-padding-bottom` for the Run bar, to `html` cleared all but one stop in a test: a code panel on the quickstart at 320 by 256 |
+| BLD-B | API keys | Fixed in 66239cd. The button is now described by the dialog's title and text. Was: blocking. When the dialog changes to "Copy your key now", focus goes straight to "Copy key". That button has no description, and the dialog was already open, so a screen reader is likely to say only "Copy key, button". The person may not hear that the key exists or that it is shown once. "Close without copying the key?" has the same problem. Give the button that gets focus an `aria-describedby` that points to the dialog title and description, or move focus to the title as the other steps do |
+| BLD-C | Playground, site and console menus | Fixed in 66239cd. The current page and chosen side now stand out. Was: a note. In high contrast colors, the chosen side of Original and Result, and the current page in the side menus, look the same as the others. Add an outline or underline in `forced-colors`, as the option buttons already have |
 | BLD-D | Quickstart, sign-up, keys, billing, playground | Note. With only the text size doubled, some pages scroll sideways: up to 1444 px in a 1280 px window, and 464 px in a 390 px window in French. Page zoom is fine, so this does not fail WCAG 1.4.4 |
 | BLD-E | Component page | Note. The sample "Copy sample key" button has a name that leaves out its visible label. No real page has this problem |
 | BLD-F | Playground | Note. At 400% zoom, after Run the page opens with the progress bar behind the fixed bars. The run is still announced and Cancel run has focus |
@@ -287,11 +331,28 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | POL-1 | `POL-1-*`, console round 8, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | USE-1 | `USE-1-*`, console round 8, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | USE-3 | `USE-3-*` and `R3-USE-3-*`, console round 8, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
-| PLY-1 | `start`, `preset-open`, `sign-up`, `check-email`, `first-result`, `states-sign-up`, playground round 2, files dated 29 December 2026 23:55 UTC | In review | In review | In review | PLY-E, PLY-J |
-| PLY-2 | `terms-*`, `states-terms`, `states-id-check`, playground round 2, same files | Pass | In review | Pass | PLY-J on tablet. Design only. Keyboard, screen reader and zoom not checked |
-| PLY-3 | `ready`, `running`, `run-complete`, `playing`, `original-shown`, `field-errors`, `outage`, `states-run`, `states-run-failed`, playground round 2, same files | In review | In review | In review | PLY-E, PLY-F, PLY-J, PLY-K |
-| PLY-4 | `create-key`, `copied`, `copy-failed`, `close-without-copying`, `menu-languages`, `states-keys`, playground round 2, same files | Fail | In review | Fail | PLY-4-A, PLY-J |
-| All emails | 123 emails, 132 versions, 5 languages, built from commit 21b4b0f. Phone is 390 px, desktop is 640 px, tablet does not apply | Pass | Not applicable | Pass | EM-A to EM-G are fixed. Email clients and screen readers not checked |
+| USE-2 | `USE-2-*`, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| LIM-1 | `LIM-1-*`, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| LIM-2 | `LIM-2-*`, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| LIM-3 | `LIM-3-*`, files dated 30 December 2026 01:00 to 01:02 UTC | In review | In review | In review | LIM-3-A |
+| KEY-2 | `KEY-2-*`, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| KEY-3 | `KEY-3-*`, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| KEY-5 | `KEY-5-*`, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| KEY-6 | `KEY-6-*`, files dated 30 December 2026 01:00 to 01:02 UTC | In review | In review | In review | KEY-6-A |
+| KEY-7 | `KEY-7-*`, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| BIL-1-page, BIL-2, BIL-5 | `BIL-1-page-*`, `BIL-2-*`, `BIL-5-*`. New screens BIL-2-12 and 13, BIL-5-06 and 07, files dated 30 December 2026 01:00 to 01:02 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| BIL-3 | `BIL-3-*`, files dated 30 December 2026 01:00 to 01:02 UTC | In review | In review | In review | BIL-3-A |
+| PRJ-2, PRJ-3, PRJ-4 | `PRJ-2-PRJ-3-*`, `PRJ-4-*`, connections screens, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| INT-1, INT-2, INT-3 | `INT-1-*` to `INT-3-*`, connections screens, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| ENT-1 to ENT-5 | `ENT-1-*` to `ENT-5-*`, enterprise screens, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| ACC-3, ACC-5, ACC-6, ACC-8 | `ACC-3-*`, `ACC-5-*`, `ACC-6-*`, `ACC-8-*`, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| POL-2, POL-3 | `POL-2-*`, `POL-3-*`, `R3-POL-3-*`, `R4-POL-3-*`, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| Members | `R3-Members-*`, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| PLY-1 | `start`, `preset-open`, `sign-up`, `check-email`, `first-result`, files dated 30 December 2026 00:45 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| PLY-2 | `terms-*`, files dated 30 December 2026 00:45 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| PLY-3 | `ready`, `running`, `run-*`, `playing`, `original-shown`, `field-errors`, `outage`, files dated 30 December 2026 00:45 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| PLY-4 | `create-key`, `save-key*`, `copied`, `copy-failed`, `close-without-copying`, `menu-languages`, files dated 30 December 2026 00:45 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| All emails | 134 emails, 5 languages, built from commit c0fbb88. Phone is 390 px, desktop is 640 px, tablet does not apply | Pass | Not applicable | Pass | EM-A to EM-G are fixed. Email clients and screen readers not checked |
 
 Design tokens passed on 29 December 2026, after the requested changes were rechecked. See "Design system tokens".
 
@@ -363,6 +424,14 @@ Round 8 passes ACC-2, ACC-9, PRJ-1, POL-1 and USE-3, so every first release cons
 
 Round 8 notes that do not block: name the Show button "Show what you sent", because "Show" alone says little in a list of buttons. In the signed-out support form, describe a missing or wrong email address. Say what happens when a support message gets no answer after 30 seconds, as other forms do.
 
+Later releases, 30 December. For the console flows exported at 01:00 UTC, I viewed light phone, dark tablet and light desktop images, not every image in both themes. Some LIM-2 images were viewed in the export before this one, which had the same screens. Except for the three findings below, the written notes cover the 30-second rule and focus after a failure. In USE-2, the paused and offline chart lines were faded to 2.1:1 and now measure 4.4:1 or higher in both themes.
+
+| ID | Flow | Status |
+| --- | --- | --- |
+| KEY-6-A | KEY-6 | **Open.** The notes must say where focus goes when saving fails, what is off while it saves, and that the 30-second rule applies |
+| BIL-3-A | BIL-3 | **Open.** After a declined card, the notes put focus on the message but BIL-3-09 draws it on Pay with. Make them match |
+| LIM-3-A | LIM-3 | **Open.** Say what Withdraw request in LIM-3-09 does, whether it asks first, where focus goes and what is announced |
+
 #### Playground findings (PLY-1 to PLY-4)
 
 Round 2 covers the finished screens. I viewed 135 of the 171 images: every phone and desktop screen in at least one theme, every tablet screen in one theme, both 320 px screens, the three focus and motion boards, and the state boards for sign-up, terms, ID checks, runs, failed runs, keys and credits. I did not open the boards for sharing, gifts, imports and reports. They belong to later flows, as do the compare, shared, gift and import screens, so those have no result yet.
@@ -375,16 +444,16 @@ Round 2 covers the finished screens. I viewed 135 of the 171 images: every phone
 | PLY-B | Tablet | Fixed. The icon strip opens to show its labels |
 | PLY-C | All | Fixed. The chosen side has a border, and the chosen language has an underline |
 | PLY-D | All | Fixed. Names are on the focus board |
-| PLY-E | All | **Open.** Pause and mute are drawn. Still needed: one line that says a result's text description starts as its prompt, for images and video |
-| PLY-F | All | **Open.** Focus and announcements are clear. Still needed: what is announced when a run is queued |
+| PLY-E | All | Fixed. Every result has a text description that starts as its prompt |
+| PLY-F | All | Fixed. Queued runs say "Queued. Waiting for a free slot. 84 credits reserved." |
 | PLY-G | Phone | Fixed. Run opens the Result tab, focus stays on the button, and the bar does not cover the field with the keyboard open |
 | PLY-H | All | Fixed. Focus is drawn on fields, the upload button and a menu item. Tabs and buttons use the same `--focus-ring` from the design system |
 | PLY-I | Phone | Fixed. The French and Japanese drafts fit at 390 px |
-| PLY-J | Tablet | **Open.** At 768 px, draw one dialog, a run in progress and the field errors. One dialog is enough if the others share its layout |
-| PLY-K | Phone | **Open.** At 390 px, draw one queued run and one failed run. They exist only as desktop cards |
+| PLY-J | Tablet | Fixed. The dialogs, a run in progress and the field errors are drawn at 768 px |
+| PLY-K | Phone | Fixed. A queued and a failed run are drawn at 390 px |
 | PLY-1-A | All | Fixed on the sign-up state board |
 | PLY-3-A | All | Fixed. Focus lands on the first field with a problem |
-| PLY-4-A | All | **Blocking.** The new key is cut to "key_7f3a…", so a person whose copy fails can't select it by hand, and the key is never shown again. Show the full key, wrapped, and draw "Save your key now" and its failed copy at 390 px. Code copying and "Close without copying?" are fixed |
+| PLY-4-A | All | Fixed. The full key is shown, wrapped, at every size, with its failed copy |
 
 Notes that do not block:
 
