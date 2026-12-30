@@ -26,7 +26,7 @@ Rules for going live:
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
 | 4. Playground, other pages | Build the working playground | Visual and accessibility reviews of the corrected drawings. In flow, gifts, compare and shared links fail (P18 to P20) | Six pages are built (PR 29). Compare them with the corrected drawings, build Past runs, then publish |
 | 5. Console, later pages | Build remaining console pages | Design, for the rest. Project settings, environments and Model Routers pass all three reviews. Webhooks, API status, retired models, policy and Members wait only for visual. Nine flows have no screens yet, and Design API key console owns all of them | Project settings and Model Routers are built first, then the pages that wait for visual |
-| 6. Enterprise | Build remaining console pages | Four of the five flows pass all three reviews. The setup checklist waits for the pilot warning emails (T61) and a last visual check | Built after Model Routers |
+| 6. Enterprise | Build remaining console pages | Four of the five flows pass all three reviews. The setup checklist waits only for a last visual check | Built after Model Routers |
 
 ## Live now
 
@@ -136,7 +136,7 @@ The visual failures are five findings for the playground as a whole, not one for
 
 ## 5. Console, later pages
 
-The flow review has read 24 of these flows as designs: 19 pass and 5 fail. The rest have no screens yet: ACC-4, ACC-7, KEY-2, KEY-3, KEY-5 and KEY-7 in the second release, and KEY-6, USE-4 and USE-5 in the third. KEY-6 matters most, because the Members page sends people there. Design API key console is drawing the key flows now and the others after them.
+The flow review has read 24 of these flows as designs: 20 pass and 4 fail. The rest have no screens yet: ACC-4, ACC-7, KEY-2, KEY-3, KEY-5 and KEY-7 in the second release, and KEY-6, USE-4 and USE-5 in the third. KEY-6 matters most, because the Members page sends people there. Design API key console is drawing the key flows now and the others after them.
 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
@@ -161,7 +161,7 @@ The flow review has read 24 of these flows as designs: 19 pass and 5 fail. The r
 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
-| Setup checklist | ENT-1 | R4 | Fails flow: a pilot can end and stop an app with no email (T61). Passes accessibility, last visual check open |
+| Setup checklist | ENT-1 | R4 | Passes flow and accessibility, last visual check open |
 | Security: single sign-on, key rules, audit log | ENT-2 | R4 | Passes all three |
 | Contract and commitment | ENT-3 | R4 | Passes all three |
 | Single sign-on log in | ENT-4 | R4 | Passes all three |
