@@ -477,6 +477,19 @@ The member and admin-request states are in R3, so they don't count against R1. S
 
 **Rechecked December 30, 2026, at `dc1b9ed` (PR 64):** the gift dialog links to the Gifts page before and after making a gift. Creating a share link offline says nothing is public, keeps what you typed and offers Try again. Cancelling while it works makes no page. I used it at 390 in dark.
 
+**ID check, sending and terms in the built playground, December 30, 2026, at `f279af1` (PR 68):** I built it and used it at 390 in dark. Everything new works, with three minor findings.
+
+- **ID check:** all seven examples reach an end, with no page errors and no outside requests. No kind of ID is chosen at the start, a selfie can be skipped, and no US state is said to need a check.
+- **Gifts:** creating, taking back and claiming each fail while offline, say where the credits are, and work on the next try. Canceling a new gift moves no credits. Closing while one is taken back still finishes it.
+- **Reports:** a failed report says if the page is still up. An intimate image request hides the page without the box, then asks for it. I didn't send a copyright claim.
+- **Terms:** a Developer sees Ask an admin, the request shows as Waiting, and an Owner can accept. I reached this by removing the accepted terms from the demo's saved data. I didn't decline a request or let one end.
+
+| # | Severity | Where | Finding | Evidence | Fix |
+| --- | --- | --- | --- | --- | --- |
+| D11 | Minor | Run, terms | It forgets that you asked | After Alex asks, pressing Run says "Ask an admin" again. The link then opens Approvals, where the request is Waiting | If a request is open, say who has it and offer See your request |
+| D12 | Minor | Report | Back stays while it sends | Back is there but off. The playground plan has Close take its place, and the text says "If you leave now" | Show Close until there is an answer |
+| D13 | Minor | ID check | Aleph 2.0 can't run a prompt alone | "Your prompt also works with Aleph 2.0". Aleph 2.0 edits a clip, so it needs a video too | Name a model that takes only a prompt, such as Gen-4.5 |
+
 **New playground drawings, December 30, 2026, at `07c7321`:** the Gifts page and sharing a comparison are complete, so PLY-7 and PLY-8 still pass. I read them at 390 in dark, and the hidden prompt and the loading error at 1440.
 
 ### Emails
