@@ -32,7 +32,7 @@ On December 30, 2026 Andrew asked for every page to go up and for all the work t
 
 | Done means | State on December 30, 2026 |
 | --- | --- |
-| Every page and flow in the plan is live at the demo link, with no dead links | 139 pages are live at `1af6023`, with no dead links. About 95 more are in the next publish. Left after that: recipes, sample apps, Characters, Model Routers, Workflows and authentication in the docs, the other playground pages, and the later console and Enterprise pages |
+| Every page and flow in the plan is live at the demo link, with no dead links | 139 pages are live at `1af6023`, with no dead links. About 95 more are in the next publish. The last docs pages are built too (PR 42). Left to build: Past runs in the playground, and the later console and Enterprise pages |
 | Every page matches Paper and passes the visual, flow and accessibility reviews | 18 console flows pass all three in design: all 11 in the first release, PRJ-2 to PRJ-4 and ENT-2 to ENT-5. In flow review, 46 of the 54 drawn flows pass, 8 fail, and 9 more aren't drawn yet |
 | Every Runway snippet is correct in every language tab | 1,254 samples match Runway's documentation or pass against a stand-in. None has run against the real API, which needs a key. Fixes to the Quickstart's Go sample and install steps are being published |
 | All five languages work on phone, tablet and desktop | The first-call path and Ask AI are complete. Console Home, Usage and Requests open in all five, but French Home is half in English. The docs, API reference and releases are in English only |
