@@ -1,12 +1,19 @@
 import { CodeBlock } from "@repo/shared/CodeBlock";
 import { CopyButton } from "@repo/shared/CopyButton";
 import { useLanguage } from "@repo/shared/content/language";
+import { HELP_CENTER } from "@repo/shared/content/links";
 import { richParts } from "@repo/shared/content/rich";
 import { useText } from "@repo/shared/content/text";
 import { watchFade } from "@repo/shared/lib/scroll-fade";
 import { LANGUAGES, type Language } from "@repo/shared/sim/code";
-import { Button } from "@repo/shared/ui/button";
-import { ArrowDown, ArrowRight, CircleAlert, Sparkles } from "lucide-react";
+import { Button, ButtonLink } from "@repo/shared/ui/button";
+import {
+  ArrowDown,
+  ArrowRight,
+  CircleAlert,
+  Search,
+  Sparkles,
+} from "lucide-react";
 import {
   type MouseEvent,
   useCallback,
@@ -98,10 +105,12 @@ function Reply({
   turn,
   last,
   suggestions,
+  onSearch,
 }: {
   turn: Turn;
   last: boolean;
   suggestions: readonly string[];
+  onSearch: (question: string) => void;
 }) {
   const { t } = useText();
   const language = useLanguage();
@@ -119,7 +128,7 @@ function Reply({
             )}
           </p>
           {last && (
-            <Button onClick={retry} variant="secondary">
+            <Button onClick={retry} size="lg" variant="secondary">
               {t("Try again")}
             </Button>
           )}
@@ -139,6 +148,30 @@ function Reply({
           label={t("Questions with an answer")}
           questions={suggestions.filter((text) => text !== turn.question)}
         />
+        <p>{t("You can also search every page, or ask our support team.")}</p>
+        <div className="ask-more">
+          <Button
+            onClick={() => onSearch(turn.question)}
+            size="lg"
+            variant="secondary"
+          >
+            <Search aria-hidden size={16} strokeWidth={1.5} />
+            {t("Search the docs")}
+          </Button>
+          <ButtonLink
+            href={HELP_CENTER}
+            rel="noopener noreferrer"
+            size="lg"
+            target="_blank"
+            variant="secondary"
+          >
+            {t("Get help")}
+            <span className="visually-hidden">
+              {" "}
+              {t("(opens in a new tab)")}
+            </span>
+          </ButtonLink>
+        </div>
       </>
     );
 
@@ -154,7 +187,7 @@ function Reply({
         <div className="ask-stopped">
           <p>{t("You stopped this answer.")}</p>
           {last && (
-            <Button onClick={retry} variant="secondary">
+            <Button onClick={retry} size="lg" variant="secondary">
               {t("Try again")}
             </Button>
           )}
@@ -187,9 +220,11 @@ function Reply({
 export function Conversation({
   suggestions,
   onFollow,
+  onSearch,
 }: {
   suggestions: readonly string[];
   onFollow: (event: MouseEvent, href: string) => void;
+  onSearch: (question: string) => void;
 }) {
   const { t } = useText();
   const { turns } = useAsk();
@@ -284,6 +319,7 @@ export function Conversation({
               <div className="ask-reply">
                 <Reply
                   last={index === count - 1}
+                  onSearch={onSearch}
                   suggestions={suggestions}
                   turn={turn}
                 />

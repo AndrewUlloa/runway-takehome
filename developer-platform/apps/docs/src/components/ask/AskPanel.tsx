@@ -12,6 +12,7 @@ import {
   useRef,
   useSyncExternalStore,
 } from "react";
+import { openSearch } from "../search/open";
 import { Composer } from "./Composer";
 import { Conversation } from "./Conversation";
 import { useShortcutLabel } from "./shortcut";
@@ -63,6 +64,7 @@ function View({
   inColumn = false,
   onClose,
   onFollow,
+  onSearch,
 }: {
   title: ReactNode;
   input: RefObject<HTMLTextAreaElement | null>;
@@ -70,6 +72,7 @@ function View({
   inColumn?: boolean;
   onClose: () => void;
   onFollow: (event: MouseEvent, href: string) => void;
+  onSearch: (question: string) => void;
 }) {
   const { t } = useText();
   const { turns, wide } = useAsk();
@@ -111,7 +114,11 @@ function View({
           <X {...icon} />
         </HeaderButton>
       </div>
-      <Conversation onFollow={onFollow} suggestions={suggestions} />
+      <Conversation
+        onFollow={onFollow}
+        onSearch={onSearch}
+        suggestions={suggestions}
+      />
       <Composer input={input} />
     </div>
   );
@@ -132,6 +139,8 @@ export const AskPanel = localized(function AskPanel({
   const sheetTitle = useRef<HTMLHeadingElement>(null);
   /** A section to go to once the sheet no longer locks the page. */
   const next = useRef("");
+  /** A question to search for then. */
+  const search = useRef("");
   const wasOpened = useRef(0);
 
   useEffect(() => {
@@ -181,6 +190,7 @@ export const AskPanel = localized(function AskPanel({
           input={columnInput}
           onClose={closeColumn}
           onFollow={() => undefined}
+          onSearch={openSearch}
           suggestions={suggestions}
           title={<h2 id="ask-title">{t("Ask AI")}</h2>}
         />
@@ -192,6 +202,8 @@ export const AskPanel = localized(function AskPanel({
         }
         onClose={close}
         onClosed={() => {
+          if (search.current) openSearch(search.current);
+          search.current = "";
           if (!next.current) return;
           location.hash = next.current;
           // The address may already have that section.
@@ -205,6 +217,10 @@ export const AskPanel = localized(function AskPanel({
           input={sheetInput}
           onClose={close}
           onFollow={followFromSheet}
+          onSearch={(question) => {
+            search.current = question;
+            close();
+          }}
           suggestions={suggestions}
           title={
             <Drawer.Title ref={sheetTitle} tabIndex={-1}>
