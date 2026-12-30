@@ -55,6 +55,10 @@ The button in the docs header opens a panel that answers questions about the Qui
 
 From 1200 px the panel sits beside the page and pushes it. From 768 px it is a card over the page, and below that it fills the screen. It is on the English pages only, until its own words are translated.
 
+## On-screen keyboard
+
+`src/lib/keyboard.ts` and `src/styles/keyboard.css` keep fields and buttons above a phone's keyboard. On Android the viewport tag makes the page shrink. Everywhere else the keyboard is measured, because Safari ignored the tag before 27.3 and still [slides the page](https://bugs.webkit.org/show_bug.cgi?id=332686) with it. Pinch zoom stays on.
+
 ## Search, link previews and AI assistants
 
 Everything here is built and tested, but the preview stays hidden. `HIDDEN` in `src/docs/site.ts` keeps the `noindex` tag and the `Disallow` rule, and `vercel.json` sends the same rule as a header. A test fails if they disagree.
