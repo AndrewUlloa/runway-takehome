@@ -2,6 +2,7 @@ import { ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
 import { navLabel, translator } from "@repo/shared/content/translate";
 import {
+  Activity,
   ChartColumn,
   CircleQuestionMark,
   CreditCard,
@@ -39,6 +40,7 @@ const GROUPS: readonly {
       { label: "Home", Icon: House, href: ROUTES.console },
       { label: "API keys", Icon: KeyRound, href: ROUTES.keys },
       { label: "Usage", Icon: ChartColumn, href: ROUTES.usage },
+      { label: "Performance", Icon: Activity, href: ROUTES.performance },
       { label: "Requests", Icon: List, href: ROUTES.requests },
       { label: "Webhooks", Icon: Webhook, href: ROUTES.webhooks },
       { label: "Model Routers", Icon: Waypoints, href: ROUTES.routers },

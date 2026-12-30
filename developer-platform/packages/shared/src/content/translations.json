@@ -4070,6 +4070,12 @@
       "ko": "요청 보내기",
       "fr": "Envoyer la demande",
       "pt-br": "Enviar pedido"
+    },
+    "Result": {
+      "ja": "結果",
+      "ko": "결과",
+      "fr": "Résultat",
+      "pt-br": "Resultado"
     }
   },
   "nav": {
@@ -5244,12 +5250,6 @@
       "ko": "예약됨",
       "fr": "Réservé",
       "pt-br": "Reservado"
-    },
-    "Result": {
-      "ja": "結果",
-      "ko": "결과",
-      "fr": "Résultat",
-      "pt-br": "Resultado"
     },
     "Run": {
       "ja": "実行",
@@ -6663,7 +6663,73 @@
     },
     "Withdrawing…": {},
     "Your account": {},
-    "Ask for more": {}
+    "Ask for more": {},
+    "At once": {},
+    "If it happens again, check the status page or contact support with request {id}.": {},
+    "Last 30 days": {
+      "ja": "過去30日間",
+      "ko": "최근 30일",
+      "fr": "30 derniers jours",
+      "pt-br": "Últimos 30 dias"
+    },
+    "Last 7 days": {
+      "ja": "過去7日間",
+      "ko": "최근 7일",
+      "fr": "7 derniers jours",
+      "pt-br": "Últimos 7 dias"
+    },
+    "No requests yet": {
+      "ja": "リクエストはまだありません",
+      "ko": "아직 요청이 없습니다",
+      "fr": "Aucune requête pour l’instant",
+      "pt-br": "Nenhuma requisição ainda"
+    },
+    "Open Requests": {},
+    "Requests are waiting": {},
+    "See options": {},
+    "Send a request with one of your keys.": {
+      "ja": "いずれかのキーでリクエストを送ってください。",
+      "ko": "키 중 하나로 요청을 보내세요.",
+      "fr": "Envoyez une requête avec l’une de vos clés.",
+      "pt-br": "Envie uma requisição com uma das suas chaves."
+    },
+    "The numbers are made up.": {},
+    "Time": {
+      "ja": "所要時間",
+      "ko": "소요 시간",
+      "fr": "Durée",
+      "pt-br": "Duração"
+    },
+    "Total": {
+      "ja": "合計",
+      "ko": "합계",
+      "fr": "Total",
+      "pt-br": "Total"
+    },
+    "Typical time to result": {
+      "ja": "結果までの標準的な時間",
+      "ko": "결과까지 걸리는 일반적인 시간",
+      "fr": "Délai habituel jusqu’au résultat",
+      "pt-br": "Tempo típico até o resultado"
+    },
+    "Updates paused": {
+      "ja": "更新を一時停止しています",
+      "ko": "업데이트가 일시 중지됨",
+      "fr": "Mises à jour suspendues",
+      "pt-br": "Atualizações pausadas"
+    },
+    "View as table": {
+      "ja": "表で見る",
+      "ko": "표로 보기",
+      "fr": "Voir sous forme de tableau",
+      "pt-br": "Ver como tabela"
+    },
+    "{environment} key.": {
+      "ja": "{environment}のキー。",
+      "ko": "{environment} 키.",
+      "fr": "Clé {environment}.",
+      "pt-br": "Chave de {environment}."
+    }
   },
   "home": {
     "Loading your project": {
@@ -6870,12 +6936,6 @@
       "fr": "{failed} échecs sur {count}, dont {unpaid} avec une erreur 402",
       "pt-br": "{failed} de {count} falharam, {unpaid} com erro 402"
     },
-    "Typical time to result": {
-      "ja": "結果までの標準的な時間",
-      "ko": "결과까지 걸리는 일반적인 시간",
-      "fr": "Délai habituel jusqu’au résultat",
-      "pt-br": "Tempo típico até o resultado"
-    },
     "No results yet": {
       "ja": "結果はまだありません",
       "ko": "아직 결과가 없습니다",
@@ -7022,12 +7082,6 @@
       "fr": "aujourd’hui",
       "pt-br": "hoje"
     },
-    "Last 7 days": {
-      "ja": "過去7日間",
-      "ko": "최근 7일",
-      "fr": "7 derniers jours",
-      "pt-br": "Últimos 7 dias"
-    },
     "Credits, last 7 days": {
       "ja": "クレジット、過去7日間",
       "ko": "크레딧, 최근 7일",
@@ -7039,12 +7093,6 @@
       "ko": "최근 7일",
       "fr": "7 derniers jours",
       "pt-br": "últimos 7 dias"
-    },
-    "Last 30 days": {
-      "ja": "過去30日間",
-      "ko": "최근 30일",
-      "fr": "30 derniers jours",
-      "pt-br": "Últimos 30 dias"
     },
     "This month": {
       "ja": "今月",
@@ -7094,12 +7142,6 @@
       "fr": "Aucune utilisation pour l’instant",
       "pt-br": "Nenhum uso ainda"
     },
-    "Send a request with one of your keys.": {
-      "ja": "いずれかのキーでリクエストを送ってください。",
-      "ko": "키 중 하나로 요청을 보내세요.",
-      "fr": "Envoyez une requête avec l’une de vos clés.",
-      "pt-br": "Envie uma requisição com uma das suas chaves."
-    },
     "It shows up here within an hour, and in Requests right away.": {
       "ja": "ここには1時間以内に、「リクエスト」にはすぐに表示されます。",
       "ko": "여기에는 1시간 안에, 요청 페이지에는 바로 표시됩니다.",
@@ -7123,12 +7165,6 @@
       "ko": "다시 연결될 때까지 필터와 다운로드를 사용할 수 없습니다.",
       "fr": "Les filtres et les téléchargements sont indisponibles jusqu’à votre reconnexion.",
       "pt-br": "Filtros e downloads ficam indisponíveis até você se reconectar."
-    },
-    "{environment} key.": {
-      "ja": "{environment}のキー。",
-      "ko": "{environment} 키.",
-      "fr": "Clé {environment}.",
-      "pt-br": "Chave de {environment}."
     },
     "Refunded tasks are left out.": {
       "ja": "返却されたタスクは含まれません。",
@@ -7195,12 +7231,6 @@
       "ko": "차트 보기",
       "fr": "Voir le graphique",
       "pt-br": "Ver gráfico"
-    },
-    "View as table": {
-      "ja": "表で見る",
-      "ko": "표로 보기",
-      "fr": "Voir sous forme de tableau",
-      "pt-br": "Ver como tabela"
     },
     "Compare with all models": {
       "ja": "すべてのモデルと比べる",
@@ -7273,12 +7303,6 @@
       "ko": "날짜",
       "fr": "Jour",
       "pt-br": "Dia"
-    },
-    "Total": {
-      "ja": "合計",
-      "ko": "합계",
-      "fr": "Total",
-      "pt-br": "Total"
     },
     "Show all {count} days": {
       "ja": "{count}日分をすべて表示",
@@ -7377,12 +7401,6 @@
       "ko": "요청 검색",
       "fr": "Rechercher une requête",
       "pt-br": "Buscar requisições"
-    },
-    "Time": {
-      "ja": "所要時間",
-      "ko": "소요 시간",
-      "fr": "Durée",
-      "pt-br": "Duração"
     },
     "{time} so far": {
       "ja": "{time}経過",
@@ -7672,12 +7690,6 @@
       "fr": "Chargement des requêtes",
       "pt-br": "Carregando requisições"
     },
-    "No requests yet": {
-      "ja": "リクエストはまだありません",
-      "ko": "아직 요청이 없습니다",
-      "fr": "Aucune requête pour l’instant",
-      "pt-br": "Nenhuma requisição ainda"
-    },
     "Requests show up here right away, with their status, cost and anything that went wrong.": {
       "ja": "リクエストはすぐにここに表示され、状態、料金、問題の内容を確認できます。",
       "ko": "요청은 상태, 비용, 문제 내용과 함께 여기에 바로 표시됩니다.",
@@ -7719,12 +7731,6 @@
       "ko": "업데이트 일시 중지",
       "fr": "Suspendre les mises à jour",
       "pt-br": "Pausar atualizações"
-    },
-    "Updates paused": {
-      "ja": "更新を一時停止しています",
-      "ko": "업데이트가 일시 중지됨",
-      "fr": "Mises à jour suspendues",
-      "pt-br": "Atualizações pausadas"
     },
     "Search by request ID": {
       "ja": "リクエストIDで検索",
@@ -14530,7 +14536,6 @@
     "{model} is back on": {},
     "We lifted the restriction from {date}, so {organization} can use {model} again.": {},
     "Keep checking what your app sends, because new blocks can lead to another restriction.": {},
-    "Open Requests": {},
     "Restricted": {},
     "We suspended {organization} on {date} for breaking the Usage Policy on content that may violate the rights of others.": {},
     "API requests and the playground are off until further notice.": {},
@@ -15338,7 +15343,6 @@
     "All your projects share these limits.": {},
     "Ask for higher limits": {},
     "Ask us if you need more than this": {},
-    "At once": {},
     "At this rate you reach {count} around {time}.": {},
     "Buy in 30 days": {},
     "Buy up to {amount} in 30 days": {},
@@ -15360,7 +15364,6 @@
     "Each request stops counting after 24 hours": {},
     "Enter a whole number, such as {example}.": {},
     "Extra requests wait. They don't fail": {},
-    "If it happens again, check the status page or contact support with request {id}.": {},
     "If you change your mind, you need to send a new one.": {},
     "In review": {},
     "It started today at {time}.": {},
@@ -15383,7 +15386,6 @@
     "Raised today at your request": {},
     "Requests a day": {},
     "Requests a day depend on the model.": {},
-    "Requests are waiting": {},
     "Requests in this project work again.": {},
     "Requests with this key work again.": {},
     "Requests, last 24 hours": {},
@@ -15392,7 +15394,6 @@
     "Runway is busy": {},
     "Runway is busy, so {count} {model} request is waiting": {},
     "Runway is busy, so {count} {model} requests are waiting": {},
-    "See options": {},
     "Sent on {date}.": {},
     "Set a cap for {name}": {},
     "Set cap": {},
@@ -15407,7 +15408,6 @@
     "The cap for {name} is removed": {},
     "The cap starts over on {date}.": {},
     "The limit is {amount} in any 30 days.": {},
-    "The numbers are made up.": {},
     "The rest start by themselves, in about {count} minute.": {},
     "The rest start by themselves, in about {count} minutes.": {},
     "The rest start by themselves.": {},
@@ -15489,5 +15489,71 @@
     "{waiting} waiting for Runway": {},
     "{waiting} waiting, about {count} minute": {},
     "{waiting} waiting, about {count} minutes": {}
+  },
+  "performance": {
+    "A chart needs at least 20 requests, so here is each one.": {},
+    "A gap is a time with no requests.": {},
+    "A key needs 5 requests for a typical time.": {},
+    "By key": {},
+    "Choose a longer time, another model or another key.": {},
+    "Dashed line: your Tier {tier} limit, {count} at once": {},
+    "Each request": {},
+    "How long its requests take, and why.": {},
+    "How long requests take, and why.": {},
+    "It's Runway, not your app": {},
+    "Its time shows up here when it finishes.": {},
+    "Last 24 hours": {},
+    "Last hour": {},
+    "Live": {},
+    "Loading performance": {},
+    "Making": {},
+    "Making the image": {},
+    "Making the video": {},
+    "Most at once": {},
+    "Most requests running at once": {},
+    "No finished requests": {},
+    "No requests": {},
+    "No {model} request finished in this time.": {},
+    "Open a key to see more about it.": {},
+    "Pause": {},
+    "Paused at {time}": {},
+    "Performance": {},
+    "Performance doesn't load": {},
+    "Queue": {},
+    "Refused prompts aren't counted": {},
+    "Requests are waiting because you're running {limit} at once": {},
+    "Requests can also be slow.": {},
+    "Resume": {},
+    "Runway is slow": {},
+    "Same as last week": {},
+    "Same as the 30 days before": {},
+    "Seconds per request": {},
+    "Show the last 24 hours": {},
+    "Show the last 30 days": {},
+    "Show the last 7 days": {},
+    "Slowest": {},
+    "Stopped at {time}": {},
+    "Successful": {},
+    "These times stopped at {time}.": {},
+    "They catch up when you're connected again.": {},
+    "Time to result": {},
+    "Too few": {},
+    "Updates once a minute": {},
+    "Use the arrow keys to read each time.": {},
+    "Usually {time}": {},
+    "View charts": {},
+    "Waiting in the queue": {},
+    "We couldn't load performance": {},
+    "Worked": {},
+    "Yesterday, {time}": {},
+    "Your limit counts all your keys together.": {},
+    "Your limit counts each model on its own.": {},
+    "Your requests are not affected.": {},
+    "{count} request in the last hour": {},
+    "{count} requests in the last hour": {},
+    "{key} sends {model} requests faster than {limit} can run. They will all finish. Spread them out, or raise your limit.": {},
+    "{model} has taken about twice as long since {time}. We're working on it. {others} are normal.": {},
+    "{model} requests": {},
+    "Half of the requests were faster, half slower.": {}
   }
 }

@@ -14,8 +14,10 @@ import {
   number,
   percent,
   seconds,
+  shortClock,
   shortDay,
   sinceDay,
+  spokenSeconds,
   timeZone,
 } from "./format";
 import { fill, type Lang, localPath } from "./locales";
@@ -74,12 +76,14 @@ export function textFor(words?: Words) {
     count,
     clock: (time: number, withSeconds?: boolean) =>
       clock(time, format, withSeconds),
+    shortClock: (time: number) => shortClock(time, format),
     shortDay: (time: number, weekday?: boolean) =>
       shortDay(time, format, weekday),
     duration: (ms: number) => duration(ms, format),
     list: (items: readonly string[]) => list(items, format),
     timeZone: () => timeZone(format),
     seconds: (ms: number) => seconds(ms, format),
+    spokenSeconds: (ms: number) => spokenSeconds(ms, format),
     /** The same page in this language. */
     to: (path: string) => localPath(path, lang),
   };
