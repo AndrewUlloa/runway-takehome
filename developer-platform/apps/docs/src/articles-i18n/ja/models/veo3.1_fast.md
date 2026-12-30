@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Veo 3.1 Fast
 summary: Veo 3.1をより速くしたモデルです。音やせりふも付きます。
 type: model

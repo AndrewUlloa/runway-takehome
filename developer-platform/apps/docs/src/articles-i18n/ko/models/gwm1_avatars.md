@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Characters
 summary: 실시간으로든 동영상에서든 말하는 캐릭터입니다.
 type: model

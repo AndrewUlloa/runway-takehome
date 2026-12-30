@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ElevenLabs Voice Dubbing
 summary: 話し声を、29言語のいずれかに吹き替えます。
 type: model

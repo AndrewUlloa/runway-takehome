@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedream 5.0 Pro
 summary: 여러 이미지를 합치고 긴 편집 지시도 따릅니다.
 type: model

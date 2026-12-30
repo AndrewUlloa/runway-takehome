@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Mirelo SFX 2.0
 summary: Mirelo의 이전 효과음 모델입니다.
 type: model

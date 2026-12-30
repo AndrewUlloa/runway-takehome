@@ -1,6 +1,6 @@
 ---
 title: Kling 2.5 Turbo Pro
-summary: Video of 5 or 10 seconds from text or an image.
+summary: Text and image to video at 5 or 10 seconds, with an optional last frame.
 type: model
 makes: video
 added: 2026-10-13
@@ -19,11 +19,6 @@ Made by: Kling
 ```
 
 ::playground
-
-## What it does
-
-- [Text to video](/guides/video) from a prompt.
-- [Image to video](/guides/video), with your image as the first or last frame.
 
 ## Input limits
 

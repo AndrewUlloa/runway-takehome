@@ -5,7 +5,7 @@ type: guide
 updated: 2026-12-30
 related:
   - /guides/api-keys: 키 만들기, 교체하기, 끄기
-  - /errors/troubleshooting#401-unauthorized: 거부된 키 해결하기
+  - /errors/troubleshooting#youre-receiving-a-401-unauthorized-response: 거부된 키 해결하기
   - /guides/mcp: 대신 브라우저로 로그인하기
 ---
 
@@ -57,4 +57,4 @@ SDK를 쓰면 코드에 키를 적을 일이 없습니다. API를 직접 호출�
 
 ## 키가 거부되었다면 {#if-the-key-is-refused}
 
-`401`이 반환됩니다. 키가 없거나, 일부가 빠졌거나, 꺼져 있다는 뜻입니다. 코드가 실행되는 곳에 변수가 설정되어 있는지 확인한 다음 [이 단계](/errors/troubleshooting#401-unauthorized)를 따르세요.
+`401`이 반환됩니다. 키가 없거나, 일부가 빠졌거나, 꺼져 있다는 뜻입니다. 코드가 실행되는 곳에 변수가 설정되어 있는지 확인한 다음 [이 단계](/errors/troubleshooting#youre-receiving-a-401-unauthorized-response)를 따르세요.

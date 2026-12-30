@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ACE Music v1
 summary: 説明文から、最長6分の曲を作ります。
 type: model

@@ -81,4 +81,4 @@ Leia `failureCode` na tarefa. `ASSET.INVALID` significa que a imagem não serve 
 
 No terminal, o comando mostra isso depois de `Code:`.
 
-Se nenhuma tarefa começar e você receber um `402`, sua organização está sem créditos. [Adicione créditos](/console/billing) e envie de novo. Este status é [proposto](/errors/errors#when-credits-run-out).
+Se nenhuma tarefa começar e você receber um `402`, sua organização está sem créditos. [Adicione créditos](/console/billing) e envie de novo. Este status é proposto.

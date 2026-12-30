@@ -6,7 +6,7 @@ updated: 2026-12-30
 related:
   - /guides/setup: Définir la clé sur votre ordinateur
   - /guides/go-live: Vérifier vos clés avant le lancement
-  - /errors/troubleshooting#401-unauthorized: Corriger une clé qui ne fonctionne pas
+  - /errors/troubleshooting#youre-receiving-a-401-unauthorized-response: Corriger une clé qui ne fonctionne pas
 ---
 
 ## Créer une clé {#create-a-key}

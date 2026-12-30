@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedance 2.0 Fast
 summary: 480p와 720p 동영상을 더 빠르게 만드는 Seedance 2.0입니다.
 type: model

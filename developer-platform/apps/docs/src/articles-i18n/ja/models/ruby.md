@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ruby
 summary: 通常の動画をHDRに変換します。
 type: model

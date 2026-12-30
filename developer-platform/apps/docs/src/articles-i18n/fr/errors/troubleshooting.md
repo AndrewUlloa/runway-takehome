@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Dépannage
 summary: Trouvez le message reçu, puis corrigez la clé, l’adresse ou le fichier.
 type: guide

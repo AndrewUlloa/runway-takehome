@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Gen-4 Image
 summary: Runway独自の画像モデルです。参照画像を最大3点使えます。
 type: model

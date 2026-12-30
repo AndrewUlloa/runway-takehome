@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Entradas
 summary: Formatos, tamanhos e proporções aceitos para as imagens, os vídeos e os sons que você envia.
 type: reference

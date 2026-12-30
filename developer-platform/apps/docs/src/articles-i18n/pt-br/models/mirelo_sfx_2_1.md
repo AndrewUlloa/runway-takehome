@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Mirelo SFX 2.1
 summary: Efeitos sonoros a partir de texto ou combinados com um vídeo.
 type: model

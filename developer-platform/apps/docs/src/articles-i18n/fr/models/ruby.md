@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ruby
 summary: Convertit une vidéo ordinaire en HDR.
 type: model

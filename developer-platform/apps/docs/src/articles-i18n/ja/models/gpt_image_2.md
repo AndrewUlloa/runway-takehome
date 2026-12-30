@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: GPT Image 2
 summary: 最大4Kの画像を作成、編集します。
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana Pro
 summary: Des images jusqu’en 4K, avec 14 références au maximum.
 type: model

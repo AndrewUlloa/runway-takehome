@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Marketing Stock Image
 summary: Descreva uma campanha e receba até quatro imagens para ela, com seu logo como guia, se tiver um.
 type: recipe

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Magnific Video Upscaler
 summary: Amplia um vídeo até 4K e acrescenta detalhes.
 type: model

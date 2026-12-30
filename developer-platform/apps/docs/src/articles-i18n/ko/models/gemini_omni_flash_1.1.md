@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Gemini Omni Flash 1.1
 summary: 텍스트, 이미지, 클립으로 최대 4K 동영상을 만듭니다.
 type: model

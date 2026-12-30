@@ -1,6 +1,6 @@
 ---
-title: Embedded widget
-summary: Add a character to any web page with one line of code. You don't need a server.
+title: Embedded Widget
+summary: Add a Runway Character to any website with a single script tag — no server, no API key on the client, no React required.
 type: guide
 updated: 2026-12-30
 related:
@@ -8,52 +8,95 @@ related:
   - /characters/create-your-own: Make the character first
 ---
 
-## Is the widget right for you?
+The embedded widget is the simplest way to put a Runway Character on your website. Drop a single script tag into your HTML and your visitors can start a video conversation — no backend, no React, no API key management on the client.
 
-| | Widget | [Your own integration](/characters/integration) |
-| --- | --- | --- |
-| What you add | One script tag | A server route and a component |
-| Needs a server | No | Yes |
-| Design | Settings in the developer portal | Anything you like |
-| Good for | Marketing and help pages | Apps |
+::video k-a7wBVYQrw Embed a Character on your website
 
-## Set it up
+**Helpful links:**
 
-1. In the developer portal, open your character, then the **Embed** tab.
-2. Under **Allowed origins**, add your site's address. Add `http://localhost:3000` too if you test on your computer.
-3. Set the limits and the look, and check them in the preview.
-4. Copy the script tag. It has your own public key in it.
-5. Paste it into your page, just before `</body>`.
+* [Developer Portal](/console/keys)
+
+## When to use the widget
+
+| | Widget | [React SDK](/characters/integration) |
+| - | - | - |
+| **Setup** | One script tag | Server route + React |
+| **Server required** | No | Yes |
+| **Customization** | Portal config | Full programmatic control |
+| **Best for** | Marketing & support pages | Custom apps, integrations |
+
+Use the widget when you want the lowest-effort integration. Use the [React SDK](/characters/integration) when you need full control over the UI and session lifecycle.
+
+> [!NOTE] Public-facing
+> The widget runs entirely in the browser — there is no server-side API key involved. The **domain allowlist** is the primary security boundary. Only enable the widget for Characters you intend to be publicly accessible.
+
+## Setup
+
+### 1. Open your Character
+
+Go to the [Developer Portal](/console/keys) and click into the Character you want to embed.
+
+![Character detail page in the Developer Portal](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/widget/1-character-detail.webp)
+
+### 2. Configure the Embed tab
+
+Navigate to the **Embed** tab. Add at least one allowed origin (e.g. `http://localhost:3000` for local development), then adjust limits and styling to suit your site. See [Configuration](#configuration) below for details on each setting.
+
+![Embed tab showing the embed code snippet, allowed origins, and interface settings](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/widget/2-embed-tab-top.webp)
+
+### 3. Preview and copy the embed code
+
+Use the **Preview** to check your changes, then copy the script tag shown at the top of the page.
+
+![Widget preview with the launcher visible in the bottom-right corner](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/widget/5-preview.webp)
+
+### 4. Add the script tag to your site
+
+Paste the snippet into your site's HTML, before the closing `</body>` tag:
 
 ::sample add-the-widget-to-a-site--widget-html
 
-Reload the page. A button appears in the corner, and people can choose it to start a call.
+That's it — reload the page and the widget launcher appears in the corner. Your visitors can click it to start a conversation with your Character.
 
-> [!WARNING] Anyone who visits can call
-> The key in the tag is public. The list of allowed origins is what stops other sites from using it. Only embed a character that you want everyone to reach, and set a daily limit.
+## Configuration
 
-## Limits
+All configuration is managed through the **Embed** tab in the Developer Portal.
 
-| | |
-| --- | --- |
-| Max Duration | How long one call can last, in seconds. It starts at 120. |
-| Max Daily | How many calls people can make in a day |
+### Allowed origins
 
-## Look
+The widget only loads on origins you explicitly allow. Add your production domain (and any staging/preview domains) in the **Allowed origins** section.
 
-| | |
-| --- | --- |
-| Icon and label | Your own picture, and a few words beside it |
-| Colors | The button, its text and its background |
-| Words | What the main button says |
-| Layout | Small or full, and open or closed at first |
-| Call shape | A circle or a full video |
-| Place | Which corner it sits in |
+Requests from unlisted origins are rejected.
 
-You can also ask to share the person's screen as soon as a call starts. Their browser still asks them first.
+### Limits
 
-## If it doesn't appear
+| Setting | Description |
+| - | - |
+| **Max Duration** | Maximum session length in seconds (default: 120) |
+| **Max Daily** | Maximum number of calls per day |
 
-- Check that the address matches an allowed origin exactly, with `https` and any port number.
-- Check that the script tag comes just before `</body>`.
-- Check that you have [credits](/console/billing). Without them, calls can't start.
+### Interface
+
+Customize the widget's look and feel to match your brand:
+
+* **Icon** — use the default icon or upload a custom image
+* **Label** — toggle a text label next to the icon (e.g. "Need help?")
+* **Colors** — set icon/label color, background color, CTA colors
+* **CTA copy** — customize the call-to-action text (e.g. "Ask anything")
+* **Layout** — choose between compact and full expanded views, and whether the widget starts expanded
+* **Video call** — choose between circle and full video call shapes
+* **Placement** — position the widget (e.g. bottom right)
+
+### Options
+
+* **Share screen automatically** — when enabled, the visitor's screen is shared with the Character automatically when a call starts
+
+## Troubleshooting
+
+* **Widget not loading:** Make sure the page's origin is in the **Allowed origins** list. The origin must match exactly, including protocol and port.
+* **Script tag placement:** The `<script>` tag should appear before the closing `</body>` tag so the page content loads first.
+* **No credits:** Make sure your Runway Dev account has credits before visitors can start a call.
+
+### Next steps
+
+- [Building your integration](/characters/integration): For full control over the UI and session lifecycle, build a custom integration with the React SDK.

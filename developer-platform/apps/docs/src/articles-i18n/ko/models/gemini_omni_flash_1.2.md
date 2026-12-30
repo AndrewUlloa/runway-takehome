@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Gemini Omni 1.2 Flash
 summary: 최대 4K 동영상을 만들고, 편집하고, 이어 갑니다.
 type: model

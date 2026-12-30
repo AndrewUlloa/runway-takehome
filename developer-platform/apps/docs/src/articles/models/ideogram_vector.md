@@ -1,6 +1,6 @@
 ---
 title: Ideogram Vector
-summary: SVG drawings from text, or from an image.
+summary: Scalable SVG illustrations from text and up to 5 references, or a source image converted to vector artwork.
 type: model
 makes: image
 added: 2026-10-28
@@ -18,13 +18,6 @@ Made by: Ideogram
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
-- Turns an image into an SVG.
-
-Each request makes one SVG.
 
 ## Input limits
 

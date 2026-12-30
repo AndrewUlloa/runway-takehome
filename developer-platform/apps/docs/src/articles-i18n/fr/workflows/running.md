@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Lancer un workflow
 summary: Envoyez l’ID d’une version avec vos entrées, attendez la fin de l’exécution, puis vérifiez chaque sortie.
 type: guide

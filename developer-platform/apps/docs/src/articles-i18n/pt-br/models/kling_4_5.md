@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 4.5
 summary: Vídeo com som, de 3 a 45 segundos, com rascunhos baratos.
 type: model

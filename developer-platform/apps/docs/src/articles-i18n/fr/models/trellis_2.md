@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Trellis 2
 summary: Transforme une image en objet 3D texturé.
 type: model

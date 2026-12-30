@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: SDKs
 summary: Python과 Node.js용 공식 SDK는 헤더를 보내고, 오류를 다시 시도하고, 결과를 기다립니다.
 type: reference

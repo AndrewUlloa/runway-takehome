@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedream 5 Pro Layers
 summary: 画像を、背景と最大16枚のレイヤーに分けます。
 type: model

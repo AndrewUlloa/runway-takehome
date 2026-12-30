@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Grok Imagine Image 2
 summary: Cria e edita imagens em muitos formatos.
 type: model

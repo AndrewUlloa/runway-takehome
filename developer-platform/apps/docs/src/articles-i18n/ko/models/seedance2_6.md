@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedance 2.6
 summary: 소리가 있는 최대 30초, 4K 동영상을 만듭니다.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana 2
 summary: Imagens rápidas, de 512 pixels a 4K.
 type: model

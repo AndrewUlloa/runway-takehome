@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Preços
 summary: Você paga em créditos, a US$ 0,01 cada. Vídeo custa por segundo, e imagens, por unidade.
 type: reference

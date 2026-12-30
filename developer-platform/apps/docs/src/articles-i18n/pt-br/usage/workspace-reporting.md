@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Relatórios do workspace
 summary: Exporte uso, membros e logs de auditoria do app da Runway para cada workspace que você gerencia.
 type: guide

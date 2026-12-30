@@ -1,6 +1,6 @@
 ---
 title: Gen-4 Image Turbo
-summary: Runway's quickest image model. It needs a reference image.
+summary: Runway's fastest and most cost-efficient image model.
 type: model
 makes: image
 added: 2025-08-19
@@ -19,11 +19,7 @@ Made by: Runway
 
 ::playground
 
-## What it does
-
-- [Images](/guides/image) that follow the references you send.
-
-Give an image a `tag`, then write `@tag` in the prompt.
+- [Guide](https://help.runwayml.com/hc/en-us/articles/40042718905875-Gen-4-Image-References-Guide)
 
 ## Input limits
 

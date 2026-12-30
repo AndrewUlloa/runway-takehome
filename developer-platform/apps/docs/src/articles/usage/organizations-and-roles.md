@@ -1,6 +1,6 @@
 ---
-title: Projects and roles
-summary: Invite people to your organization and give each one the role that fits their work.
+title: Manage Teams & Permissions
+summary: Manage projects and user roles in Runway Dev. Set up team permissions and access controls for API usage.
 type: guide
 updated: 2026-12-30
 related:
@@ -8,42 +8,40 @@ related:
   - /usage/autobilling: Set up by an Admin or a Billing admin
 ---
 
-## What each role can do
+You can add and remove members from your project to share access to key management, usage stats, and billing setup.
 
-| Action | Admin | Billing admin | Developer | Viewer |
-| --- | --- | --- | --- | --- |
-| See usage and past requests | Yes | Yes | Yes | Yes |
-| Use the playground | Yes | Yes | Yes | No |
-| Create and disable keys | Yes | No | Yes | No |
-| Build routers | Yes | No | Yes | No |
-| Buy credits and change autobilling | Yes | Yes | No | No |
-| Set spending caps | Yes | Yes | No | No |
-| Create and archive projects | Yes | No | No | No |
-| Invite, change and remove members | Yes | No | No | No |
+## Adding members to your project
 
-The person who creates the organization is its Owner. An Owner can do what an Admin can, and can also pass ownership to someone else.
+Visit the Members page in Runway Dev to invite members by email address, and pick the role they should have. Invitations default to Admin, so set the role before sending.
 
-> [!NOTE] Proposed
-> Today roles belong to each project, and there is no Viewer. Billing admins can also manage members and build routers.
+If they do not already have an account, they will be prompted to create one and join your project.
 
-## Invite someone
+If they already have an account, they will see a notification that they have been invited to join your project. This appears under invitations on the top navigation bar.
 
-You need to be the Owner or an Admin.
+Inviting someone who already has an invitation pending replaces it, and the role on the newest invitation applies.
 
-1. Open **Members** and enter their email address.
-2. Choose a role. It starts as Developer.
-3. For a Developer or Viewer, choose which projects they can open.
-4. They accept from their account, or create one first.
+## Project roles
 
-If you invite the same person again, the new invitation replaces the old one.
+Every member holds one of three roles, which applies across the whole project.
 
-## Change a role
+| Role | Access |
+| - | - |
+| Admin | Everything. |
+| Billing admin | Credits, payment methods, autobilling, and members. Cannot create or disable API keys. |
+| Developer | API keys. Cannot manage credits, payment methods, autobilling, or members. |
 
-Open the menu beside the person in **Members** and choose **Edit role**.
+All three roles can use the Playground, build Model Routers, and read usage and request history. Linking a Runway web app workspace under Manage → Connections needs Admin or Billing admin.
 
-## Remove someone
+The member who created the project is listed as its owner. The owner has the same access as an Admin, and cannot be given another role, removed, or leave the project.
 
-Use the same menu. Anyone except the Owner can also leave on their own. An Owner has to pass ownership on first.
+Where your role does not allow an action, the control is greyed out with a note on who to ask.
 
-> [!WARNING] Their keys keep working
-> A key belongs to the project, not to the person. [Disable the keys](/guides/api-keys) they had as well.
+## Changing a member's role
+
+Admins and Billing admins can change a member's role, including their own, from the Members page: open the menu on the member's row and choose Edit role.
+
+## Removing members from your project
+
+Admins and Billing admins can remove members from the Members page, using the same menu. Any member can leave the project themselves.
+
+Removing a user from your project does not revoke their API key access. Because keys are project-scoped (not user-scoped), you must disable keys separately to fully cut off access.

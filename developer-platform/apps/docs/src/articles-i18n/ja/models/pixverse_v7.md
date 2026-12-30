@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: PixVerse V7
 summary: 最長60秒の動画を作ります。音声を付けるかどうかは選べます。
 type: model

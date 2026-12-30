@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ElevenLabs Voice Isolation
 summary: Supprime le bruit de fond autour d’une voix.
 type: model

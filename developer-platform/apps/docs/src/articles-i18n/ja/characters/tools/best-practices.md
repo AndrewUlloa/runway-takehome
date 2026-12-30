@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ツールの上手な書き方
 summary: キャラクターが毎回理解できる名前、説明、値を書きます。
 type: guide

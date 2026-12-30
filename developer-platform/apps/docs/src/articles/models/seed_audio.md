@@ -1,6 +1,6 @@
 ---
 title: Seed Audio 1.0
-summary: Speech, sound effects and whole scenes from text.
+summary: Speech, sound effects, and audio scenes from text, including cloned voices.
 type: model
 makes: audio
 added: 2026-06-30
@@ -19,11 +19,7 @@ Made by: ByteDance
 
 ::playground
 
-## What it does
-
-- [Speech](/guides/audio) from a script.
-- [Sound effects](/guides/audio) from a description.
-- Speech in a voice from your own recording. [Get permission](/policies/usage-rules) for it first.
+- [Sound Effect](/api/sound-effect)
 
 ## Input limits
 

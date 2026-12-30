@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Characters
 summary: リアルタイムでも動画でも話せるキャラクターです。
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: HappyWan Prime
 summary: 4K와 HDR도 만드는 더 빠른 HappyWan입니다.
 type: model

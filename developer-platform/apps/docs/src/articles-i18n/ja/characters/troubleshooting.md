@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Charactersの問題を解決する
 summary: 通話が始まらない、音や映像が出ないときの原因を調べます。
 type: guide

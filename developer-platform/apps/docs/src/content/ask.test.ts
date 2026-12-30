@@ -1,9 +1,9 @@
 import { TRANSLATED } from "@repo/shared/content/locales";
 import { describe, expect, it } from "vitest";
+import { referenceIn } from "../api/reference";
 import { answers, suggestions } from "./ask";
 import { findAnswer } from "./ask-match";
 import { findContent } from "./content";
-import { quickstart } from "./quickstart";
 
 const guides = import.meta.glob<string>("../articles/**/*.md", {
   query: "?raw",
@@ -60,18 +60,13 @@ describe("Ask AI", () => {
   });
 
   it("links only to sections that exist", () => {
-    const ids = [
-      ...quickstart("en").headings.map(({ id }) => id as string),
-      "error-401",
-      "error-credits",
-      "error-throttled",
-      "error-failed",
-    ];
     for (const { sources } of ANSWERS) {
       expect(sources.length).toBeGreaterThan(0);
       for (const { href } of sources) {
         const [path, id] = href.split("#");
-        expect(findContent(path)?.anchors ?? ids).toContain(id);
+        const page = findContent(path);
+        expect(page, href).toBeDefined();
+        if (id) expect(page?.anchors).toContain(id);
       }
     }
   });
@@ -82,12 +77,19 @@ describe("Ask AI", () => {
       const pages = sources.map(
         ({ href }) => guides[`../articles${href.split("#")[0]}.md`],
       );
-      const markdown = [quickstart("en").markdown, ...pages].join("\n");
+      const markdown = pages.join("\n");
       for (const block of blocks) {
         if (block.kind === "code" || typeof block.text !== "string") continue;
+        // The reference has the endpoints, and the model pages don't.
+        const [, endpoint] =
+          /^\*{0,2}Endpoint\*{0,2}: `POST (.+)`\.$/.exec(block.text) ?? [];
+        if (endpoint) {
+          const known = referenceIn("en").map(({ address }) => address);
+          expect(known).toContain(endpoint);
+          continue;
+        }
         const text = plain(block.text)
           .replace(/^(Length|Size|Endpoint|Model|API version): /, "")
-          .replace(" Open the playground.", "")
           .replace(/\.$/, "");
         expect(plain(markdown)).toContain(text);
       }

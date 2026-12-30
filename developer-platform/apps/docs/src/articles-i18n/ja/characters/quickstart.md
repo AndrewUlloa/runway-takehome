@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Charactersクイックスタート
 summary: 自分のコンピューターでサンプルアプリを実行し、キャラクターとビデオ通話を始めます。
 type: guide

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana 3
 summary: 1Kから8Kまでの画像を作成、編集します。
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: GPT Image 2.6 Flare
 summary: 최대 4K 이미지와 GIF, SVG를 빠르게 만듭니다.
 type: model

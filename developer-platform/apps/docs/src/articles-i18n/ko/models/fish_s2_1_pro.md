@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Fish Audio S2.1 Pro
 summary: 최대 5,000자 대본을 읽습니다.
 type: model

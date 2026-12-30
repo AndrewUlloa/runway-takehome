@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Fish Audio Drama 3
 summary: 1行ずつ演出できる読み上げです。
 type: model

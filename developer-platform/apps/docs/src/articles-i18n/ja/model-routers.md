@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Model Routers
 summary: ルールを一度決めれば、Runwayがリクエストごとにモデルを選びます。
 type: concept

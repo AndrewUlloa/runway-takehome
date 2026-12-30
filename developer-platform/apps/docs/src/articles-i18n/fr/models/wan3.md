@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: WAN 3.0
 summary: Des vidéos avec du son, de 2 à 30 secondes.
 type: model

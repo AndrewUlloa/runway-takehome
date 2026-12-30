@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Trellis 2
 summary: 이미지 한 장으로 텍스처가 있는 3D 오브젝트를 만듭니다.
 type: model

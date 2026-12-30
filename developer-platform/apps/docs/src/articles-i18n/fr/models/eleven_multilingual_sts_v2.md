@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Multilingual Speech to Speech
 summary: Change la voix et garde l’émotion.
 type: model

@@ -27,7 +27,7 @@ related:
 
 ## 参照画像を使う {#use-reference-images}
 
-人物、商品、スタイルの画像を`referenceImages`に加えます。それぞれに`tag`を付け、プロンプトの中で`@`を付けて使います。[参照画像から画像を作る](/guides/using-the-api#make-an-image-from-references)をご覧ください。
+人物、商品、スタイルの画像を`referenceImages`に加えます。それぞれに`tag`を付け、プロンプトの中で`@`を付けて使います。[Generating Image](/guides/using-the-api#talking-to-the-api)をご覧ください。
 
 タグに対応していないモデルもあります。GPT Image 2.6、Seedream 5.5、Krea Image 3、MiniMax H3 Imageは、代わりに画像の順番で区別します。
 

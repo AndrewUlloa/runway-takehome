@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedream 5.0 Pro
 summary: Combina várias imagens e segue instruções longas de edição.
 type: model

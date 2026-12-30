@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Configure um router
 summary: Dê um ID ao router, escolha os modelos, defina um objetivo e o máximo que uma geração pode custar.
 type: guide

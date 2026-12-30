@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Eleven v4
 summary: タグで演出できる、表情豊かな声です。
 type: model

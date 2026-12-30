@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ElevenLabs Voice Isolation
 summary: 話し声から背景の雑音を取り除きます。
 type: model

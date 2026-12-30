@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Grok Imagine Video 1.5 Lite
 summary: Des vidéos rapides et à petit prix, de 1 à 15 secondes.
 type: model

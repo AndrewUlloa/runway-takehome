@@ -1,6 +1,6 @@
 ---
 title: Muse Video 2
-summary: 720p video with sound, 4 to 30 seconds.
+summary: 720p video with generated audio for 4 to 30 seconds, with up to 20 image, 5 video, and 5 audio references.
 type: model
 makes: video
 added: 2026-12-16
@@ -20,14 +20,21 @@ Made by: Meta
 
 ::playground
 
-## What it does
+## Muse Video 2 references
 
-- [Text to video](/guides/video) from a prompt.
-- Sound in every video. You can't turn it off.
+Meta's Muse Video 2 (`muse_video_2`) generates 4 to 30 seconds of 720p video with generated audio on [text to video](/api/text-to-video). `duration` is an integer and defaults to 10 seconds. `promptText` is required and accepts up to 32,000 characters. Audio is always included.
 
-Name references in the prompt as `@Image1`, `@Video1` and `@Audio1`, in the order you send them. You can also give an image a `tag` and use that.
+Set `ratio` to `1680:720`, `1280:720`, the default, `960:720`, `720:720`, `720:960`, or `720:1280`. These correspond to 21:9, 16:9, 4:3, 1:1, 3:4, and 9:16. There is no `resolution` parameter.
 
-Each reference video lasts at least 4 seconds, and together they last 30 seconds at most. Images are 32 to 5,000 pixels on each side.
+You can combine these reference fields in the same request:
+
+| Field | Object shape | Limits | Mention in `promptText` |
+| - | - | - | - |
+| `references` | `{ "uri": "...", "tag": "hero" }`, with optional `tag` | Up to 20 images | `@Image1`, `@Image2`, or `@hero` |
+| `referenceVideos` | `{ "type": "video", "uri": "..." }` | Up to 5 videos, each at least 4 seconds, at most 30 seconds combined | `@Video1`, `@Video2` |
+| `referenceAudio` | `{ "type": "audio", "uri": "..." }` | Up to 5 MP3 or WAV clips | `@Audio1`, `@Audio2` |
+
+Number each media type separately, starting at 1 in its array order. The API resizes and crops reference videos to the output ratio. See [reference input requirements](/assets/inputs#muse-video-2-reference-inputs) for image dimensions and file limits, and [pricing](/guides/pricing#video-generation-pricing) for costs.
 
 ## Input limits
 

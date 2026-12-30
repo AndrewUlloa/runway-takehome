@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: MiniMax H3 Max
 summary: Des vidéos à petit prix avec du son, de 5 à 15 secondes.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: WAN 3.0 Prime
 summary: Um WAN 3.0 mais rápido.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Rechargement automatique
 summary: Achetez des crédits automatiquement quand votre solde baisse, pour que votre application ne s’arrête pas.
 type: guide

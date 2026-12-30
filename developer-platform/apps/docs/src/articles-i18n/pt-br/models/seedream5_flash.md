@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedream 5.0 Flash
 summary: Imagens de baixo custo, em 1K e 2K.
 type: model

@@ -1,6 +1,6 @@
 ---
 title: Gen-4 Image
-summary: Runway's own image model, with up to 3 references.
+summary: Runway's image generation model.
 type: model
 makes: image
 added: 2025-05-16
@@ -19,11 +19,7 @@ Made by: Runway
 
 ::playground
 
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
-
-Give an image a `tag`, then write `@tag` in the prompt.
+- [Guide](https://help.runwayml.com/hc/en-us/articles/40042718905875-Gen-4-Image-References-Guide)
 
 ## Input limits
 

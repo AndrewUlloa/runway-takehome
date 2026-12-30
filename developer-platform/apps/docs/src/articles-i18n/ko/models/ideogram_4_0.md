@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ideogram 4.0
 summary: 글자가 또렷한 이미지를 2K로 만듭니다.
 type: model

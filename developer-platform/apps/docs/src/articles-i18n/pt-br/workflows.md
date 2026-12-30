@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Workflows
 summary: Monte várias etapas no app da Runway, publique-as e rode todas com uma requisição.
 type: concept

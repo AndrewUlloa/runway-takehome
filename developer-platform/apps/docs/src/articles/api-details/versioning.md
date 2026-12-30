@@ -1,6 +1,6 @@
 ---
-title: API versions
-summary: Every request names a version by its date. Yours stays the same until you change it.
+title: API Versioning Policy
+summary: Understand API versioning on Runway Dev. Learn about version compatibility, deprecation timelines and how to manage API updates in your apps.
 type: reference
 updated: 2026-12-30
 related:
@@ -8,28 +8,26 @@ related:
   - /api-details/sdks: SDKs send the version for you
 ---
 
-## Name the version
+The API uses an `X-Runway-Version` HTTP request header to specify which version of the API to use. This is in the form of a date, like `2024-11-06`. When you build an integration, setting a version header changes the default behavior of our API.
 
-Send `X-Runway-Version: 2024-11-06` with each request. The SDKs do this for you.
+## When is a new version number created?
 
-The `/v1/` in each address isn't the version. It stays the same when a new version comes out.
+We'll add new features and functionality to the latest existing API version so long as the functionality can be added in a backwards-compatible way. You'll be able to enjoy these features automatically without having to make changes to your integration.
 
-## When a new version comes out
+A new version will only be created when we make changes to the API that are not backwards-compatible. Here are a few examples of what might result in a new API version:
 
-New models, endpoints and optional fields join the current version. You get them without changing anything.
+* **The type of an input parameter is changed.** For instance, if a parameter that was previously a string representing a URL becomes an object containing more information about the asset referenced by the URL.
+* **The name of an input parameter is changed.** For example, we may restructure an API to better reflect new techniques or model constraints. An input that was previously a boolean to enable a feature may be changed to an object to allow extra configuration to be provided beyond.
+* **Functionality is removed.** If we deprecate a feature, we'll create a new API version that removes the functionality.
 
-A new date appears only when a change could break your code, such as:
+## Version support
 
-- a field gets a new name
-- a field takes a different type of value
-- a feature is removed
+We'll offer support for old API versions for four months after a new version is created. After that date, API requests with an old API version may be rejected.
 
-## How long a version lasts
+### Managing versions
 
-An old version works for four months after the next one comes out. Requests that name it may be refused after that.
+We strongly suggest using one of the official [Runway Dev SDKs](/api-details/sdks). We'll publish new major versions of each SDK when a new API version is released. Using [TypeScript](https://www.typescriptlang.org/) or a Python type checker like [MyPy](https://www.mypy-lang.org/), you'll be able to easily identify any places where your integration needs to be updated.
 
-## Move to a new version
+## `/v1` URLs
 
-1. Read what changed.
-2. Install the new major version of the SDK. Its types point to the lines you need to change.
-3. Test in staging with the new version, then release.
+While we include `/v1/` in our URLs, this is not used for versioning the API. We include this to reserve the ability to offer new functionality concurrently with our `/v1/` endpoints in the future.

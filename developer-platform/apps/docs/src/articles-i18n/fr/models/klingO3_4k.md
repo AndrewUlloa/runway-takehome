@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling O3 4K
 summary: Des vidéos 4K qui peuvent suivre des images de référence.
 type: model

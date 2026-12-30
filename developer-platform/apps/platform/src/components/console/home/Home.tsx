@@ -178,7 +178,7 @@ function HomePage({ state, project, keys }: Console) {
           actions={
             <>
               <ButtonLink
-                href={`${to(ROUTES.quickstart)}#send-a-prompt`}
+                href={`${to(ROUTES.quickstart)}#3-generate-an-image`}
                 size="lg"
                 variant="primary"
               >
@@ -297,7 +297,7 @@ function setupSteps(
       done: false,
       action: {
         label: t("Open quickstart"),
-        href: `${to(ROUTES.quickstart)}#send-a-prompt`,
+        href: `${to(ROUTES.quickstart)}#3-generate-an-image`,
       },
     },
   ];

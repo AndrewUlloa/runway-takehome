@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 4.5
 summary: Des vidéos avec du son, de 3 à 45 secondes, et des brouillons à petit prix.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ideogram 4.5
 summary: Imagens com letras nítidas e edições cuidadosas.
 type: model

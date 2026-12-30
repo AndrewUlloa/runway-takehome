@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana 2 Lite
 summary: 1Kの画像を、均一料金で作成、編集します。
 type: model

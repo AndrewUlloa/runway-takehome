@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana 3 Layers
 summary: 이미지를 편집할 수 있는 투명 레이어로 나눕니다.
 type: model

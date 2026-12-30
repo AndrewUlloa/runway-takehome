@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Multi-Shot Video
 summary: 이야기나 직접 쓴 장면 목록으로 장면이 바뀌는 동영상 하나를 만드세요.
 type: recipe

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: MiniMax H3 Max
 summary: Vídeo de baixo custo com som, de 5 a 15 segundos.
 type: model

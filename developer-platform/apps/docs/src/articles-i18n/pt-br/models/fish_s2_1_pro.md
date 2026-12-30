@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Fish Audio S2.1 Pro
 summary: Fala a partir de roteiros de até 5.000 caracteres.
 type: model

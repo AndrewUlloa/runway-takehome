@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Aleph 2.0
 summary: 手持ちの動画を、プロンプトで変えます。
 type: model

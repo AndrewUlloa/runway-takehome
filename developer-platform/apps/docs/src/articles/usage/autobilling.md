@@ -1,6 +1,6 @@
 ---
-title: Autobilling
-summary: Buy credits automatically when your balance runs low, so your app doesn't stop.
+title: Automatic Billing Setup
+summary: Set up autobilling for Runway Dev usage. Configure automatic payments, credit purchases and billing thresholds for uninterrupted AI video generation.
 type: guide
 updated: 2026-12-30
 related:
@@ -8,37 +8,33 @@ related:
   - /usage/organizations-and-roles: Who can turn it on
 ---
 
-## Turn it on
+To help prevent your project from running out of credits, you can use autobilling to automatically top up your project's credits. [Create an account](/sign-up) to get started.
 
-You need the Admin or Billing admin role. It stays off until you turn it on yourself.
+## Setting up autobilling
 
-1. Open [Billing](/console/billing) and set up autobilling.
-2. Set **Recharge below**, the balance that starts a purchase.
-3. Set **Recharge amount**, the credits to buy. The least is 1,000 credits, or $10.
-4. Check the **Monthly cap**, the most it can spend in 30 days. You can set it lower than your tier allows.
-5. Add a payment method, then turn autobilling on.
+On the billing tab of your project, choose the option to set up autobilling. Setting up and changing autobilling needs the Admin or Billing admin role — see [Projects and roles](/usage/organizations-and-roles).
 
-## Choose the numbers
+First, you'll need to choose thresholds for autobilling:
 
-Runway checks your balance once an hour. Set the first number higher than what you spend in your busiest hour, or you could run out between checks.
+1. The "recharge below" value is the threshold below which your credits should be topped up.
+2. The "recharge amount" value is the number of credits that will be purchased. This must be at least 1000 credits (or $10).
 
-For example, 50 Gen-4.5 videos of five seconds take 3,000 credits. If you can make that many in an hour, recharge below at least 3,000.
+Next, you'll need to provide a payment method. You can add a payment method through Stripe.
 
-## The most it can spend
+## Autobilling process
 
-It never goes over your monthly cap, or your [tier's](/usage/tiers) limit for 30 days. If less than the recharge amount is left, it buys what is left. If less than $10 is left, the purchase fails.
+Every hour, we'll check whether your credit balance has dropped below your autobilling "recharge below" threshold. If it has, we'll attempt to charge the payment method on file for the number of credits specified by the "recharge amount". Be aware that sales tax may be applied to the charge depending on your location.
 
-> [!NOTE] Proposed
-> A cap of your own is our proposal. Today your tier's limit is the only one.
+If the payment fails, we'll notify you by email. We'll retry the charge after 24 hours. If the payment still fails, we'll notify you by email and retry a final time 24 hours later. If all three attempts fail, we will not reattempt autobilling.
 
-## Turn it off
+### Fixing autobilling
 
-Open [Billing](/console/billing) and turn autobilling off. It stops at once, and you keep the credits you bought. Your calls then fail when the balance reaches zero, so watch it or add credits yourself.
+Depending on the reason for the autobilling payment failure, you may or may not need to provide a new payment method. For example, a declined charge due to insufficient funds may not require a new payment method, while a declined charge due to an expired card will.
 
-## If a payment fails
+After providing the new payment details, you will have the option in the portal to manually trigger autobilling. If the manually-triggered payment succeeds, autobilling that has been stopped due to three successive failures will be re-enabled.
 
-Runway emails you and tries again after 24 hours, then once more 24 hours later. After three failures it stops.
+## Tier considerations
 
-1. Find out why. An expired card needs replacing, but a card without funds may not.
-2. Fix it in [Billing](/console/billing), then run the payment by hand.
-3. When it works, autobilling starts again.
+Each usage tier specifies a maximum monthly spend amount. This is the maximum number of credits that can be purchased in any 30 day window. If your project's current usage tier has a remaining monthly spend that's lower than your "recharge amount", the recharge amount will be capped at the remaining monthly spend.
+
+If your project's remaining monthly spend is below $10, autobilling will fail.

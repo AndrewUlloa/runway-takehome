@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: モデル
 summary: 動画、画像、音声、3Dに対応する91のモデル。何を作れるか、料金がいくらかを比べられます。
 type: reference

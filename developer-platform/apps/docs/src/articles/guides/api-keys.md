@@ -6,7 +6,7 @@ updated: 2026-12-30
 related:
   - /guides/setup: Set the key on your computer
   - /guides/go-live: Check your keys before launch
-  - /errors/troubleshooting#401-unauthorized: Fix a key that doesn't work
+  - /errors/troubleshooting#youre-receiving-a-401-unauthorized-response: Fix a key that doesn't work
 ---
 
 ## Create a key

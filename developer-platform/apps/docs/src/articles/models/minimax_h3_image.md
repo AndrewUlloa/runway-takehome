@@ -1,6 +1,6 @@
 ---
 title: MiniMax H3 Image
-summary: Images up to 4K, with up to 16 references.
+summary: Image generation and editing from up to 16 references at 1K, 2K, and 4K, with a faster Highspeed mode.
 type: model
 makes: image
 added: 2026-11-20
@@ -18,14 +18,6 @@ Made by: MiniMax
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
-
-The price goes up with the number of references. In the prompt, call them image 1, image 2 and so on.
-
-Each reference needs at least 128 pixels on each side. Set `highspeed` to `true` for a faster result.
 
 ## Input limits
 

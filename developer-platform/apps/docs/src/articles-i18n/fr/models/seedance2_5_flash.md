@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedance 2.5 Flash
 summary: Seedance 2.5 à moindre coût, en 480p et en 720p.
 type: model

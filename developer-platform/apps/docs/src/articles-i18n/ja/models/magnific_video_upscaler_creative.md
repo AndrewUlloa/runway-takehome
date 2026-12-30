@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Magnific Video Upscaler
 summary: 動画を最大4Kまで拡大し、細部を加えます。
 type: model

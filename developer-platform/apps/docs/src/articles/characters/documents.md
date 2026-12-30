@@ -1,50 +1,62 @@
 ---
 title: Knowledge base
-summary: Give a character documents, so that it answers from your facts.
+summary: Give your Avatars domain-specific knowledge using Documents. Upload content that Avatars can reference during conversations.
 type: guide
 updated: 2026-12-30
 related:
   - /characters/tools/server-tools: Look up facts that change
-  - /characters/concepts#change-it-for-one-call: Tell it about one person
+  - /characters/concepts#per-call-overrides: Tell it about one person
 ---
 
-## What to put in a document
+The Documents API lets you give Avatars access to domain-specific knowledge. Upload content that your Avatar can reference during conversations to provide accurate, contextual responses.
 
-Use facts that stay the same from one call to the next, such as answers to common questions, product details, a lesson, or the rules of a game. For facts that change, such as the state of an order, use a [server tool](/characters/tools/server-tools).
+> [!NOTE] Token limit
+> Each Avatar supports up to 50,000 tokens of knowledge. We plan to increase this limit in the future.
 
-| | |
-| --- | --- |
-| Format | Plain text or Markdown |
-| One document | Up to 200,000 characters |
-| One character | Up to 50,000 tokens across all its documents |
+## Why use a knowledge base
 
-Clear headings and short answers help the character find the right part.
+A knowledge base helps your Avatar stay on topic and provide accurate information. Common use cases:
 
-## Create a document
+* **Customer support**: FAQs, product information, company policies
+* **Quizzes and games**: Question banks, correct answers, scoring rules
+* **Education**: Course material, reference content, learning objectives
+* **Brand experiences**: Brand guidelines, messaging, product details
+
+## Supported content
+
+| Format | Description |
+| - | - |
+| Plain text | Unformatted text content |
+| Markdown | Structured content with headings and formatting |
+
+More formats are planned for future releases.
+
+## Adding knowledge to an Avatar
+
+The flow is: create a Document, then link it to your Avatar.
+
+### 1. Create a Document
 
 ::sample faq-document
 
-Save the ID from the answer. You need it in the next steps.
+### 2. Update a Document
 
-## Link it to a character
-
-::sample avatar-set-documents
-
-> [!WARNING] This replaces the list
-> Send every document the character should keep, up to 50 IDs. Any you leave out are unlinked.
-
-## Start a call
-
-You don't need to send anything extra. The character already knows its documents.
-
-::sample session-with-documents
-
-Ask it something that only the document answers, to check that it works.
-
-## Change a document
-
-Send a new name, new text, or both. What you leave out stays the same.
+You can update a Document's name, content, or both using the `update` method.
 
 ::sample faq-document-update
 
-You can also do all of this in the developer portal, on the character's page.
+Both fields are optional — provide only the fields you want to change.
+
+### 3. Link the Document to your Avatar
+
+Update your Avatar to attach the Document. This replaces any existing Document attachments.
+
+::sample avatar-set-documents
+
+### 4. Start a Session
+
+The Avatar now has access to the knowledge during conversations. Start a Session as usual:
+
+::sample session-with-documents
+
+You can also manage Documents through the [Developer Portal](/console/keys). See the [API reference](/api) for all available endpoints.

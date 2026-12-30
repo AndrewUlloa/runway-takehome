@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana 3 Upscale
 summary: Amplia uma imagem para 2K, 4K ou 8K.
 type: model

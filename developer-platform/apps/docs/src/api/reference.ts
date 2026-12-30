@@ -1,4 +1,4 @@
-// Everything one page shows, from the facts, our texts and the samples.
+// Everything one page shows, from the facts, Runway's texts and the samples.
 
 import type { NavGroup } from "@repo/shared/content/links";
 import { LANGS, type Lang } from "@repo/shared/content/locales";
@@ -6,10 +6,10 @@ import { getSample } from "../content/sample-data";
 import type { SampleCode } from "../content/samples";
 import { type Cost, costOf, withCost } from "./costs";
 import {
+  type FieldSet,
   type Group,
   type Row,
   rowsOf,
-  type Shape,
   type Variant,
 } from "./fields";
 import { groupsIn, OPERATIONS, type Operation } from "./operations";
@@ -17,13 +17,19 @@ import answers from "./responses.json";
 import spec from "./spec.json";
 import { type Text, textIn } from "./text";
 
+interface Reply extends FieldSet {
+  status: string;
+  text?: string;
+}
+
 interface Facts {
   at: string;
-  tags?: boolean;
-  path: Shape["fields"];
-  query: Shape["fields"];
-  body?: Shape;
-  responses: (Shape & { status: string })[];
+  /** What the header for tags says, where it works. */
+  tags?: string;
+  path: FieldSet["fields"];
+  query: FieldSet["fields"];
+  body?: FieldSet;
+  responses: Reply[];
 }
 
 interface Example {
@@ -71,50 +77,23 @@ export interface Picker {
   variants: readonly { tag: string; rows: readonly Row[] }[];
 }
 
-const tagsRow = (t: Text): Row => ({
+const tagsRow = (t: Text, text: string): Row => ({
   name: "X-Runway-Tags",
   type: "string",
-  texts: [
-    t(
-      "Labels for this request, separated by commas, such as `team:growth, campaign-q4`. `POST /v1/organization/usage` can then count credits by label.",
-    ),
-    t(
-      "Send up to 10, each up to 64 characters. Labels show in usage reports, so leave out names, emails and other personal details.",
-    ),
-  ],
+  texts: [t.runway(text)],
   values: [],
   meanings: [],
   groups: [],
 });
 
-const COMMON_ERRORS = {
-  400: "A field is missing or wrong. Read `error`, then fix the request.",
-  401: "The key is missing, wrong or disabled.",
-  404: "Nothing has this ID, or it isn't yours.",
-  429: "Too many requests. Wait, then try again. The SDKs do this for you.",
-  "502, 503, 504": "Runway is busy. Wait longer after each attempt.",
+/** From Runway's list of HTTP errors. An operation can say more. */
+export const COMMON_ERRORS = {
+  400: "There is a problem with one of the inputs for the request. Expect a JSON response with an `error` member with a human-readable explanation of the problem.",
+  401: "The provided API key is not valid.",
+  404: "Requests will return a 404 when the referenced resource is not available",
+  429: "If the client makes too many requests to the API within a period of time, this response code will be returned. This may be returned when an integration's limits have been reached.",
+  "502, 503, 504": "This error is returned when Runway is shedding load",
 };
-
-/** Where a page has more to say than the common text. */
-const ERRORS: Record<string, Record<string, string>> = {
-  "update-avatar": {
-    409: "The avatar is still processing, so its picture can't change yet.",
-  },
-  "get-task": { 404: "The task doesn't exist, or was canceled or deleted." },
-  "delete-task": { 404: "The task is already gone. You can ignore this." },
-  "get-workflow-invocation": {
-    404: "The run doesn't exist, or was canceled or deleted.",
-  },
-  "get-workflow": { 404: "The workflow doesn't exist or was deleted." },
-  "run-workflow": {
-    404: "The published workflow doesn't exist or was deleted.",
-  },
-  "list-models": {
-    304: "Nothing changed since the `ETag` you sent. There is no body.",
-  },
-};
-const NO_ROUTER =
-  "No Model Router has the slug in `configId`, or it isn't yours.";
 
 export interface ErrorRow {
   status: string;
@@ -124,7 +103,7 @@ export interface ErrorRow {
   groups: readonly Group[];
 }
 
-function errorsOf(t: Text, id: string, { path, responses }: Facts): ErrorRow[] {
+function errorsOf(t: Text, { path, responses }: Facts): ErrorRow[] {
   const own = new Map(
     responses
       .filter(({ status }) => !status.startsWith("2"))
@@ -132,8 +111,12 @@ function errorsOf(t: Text, id: string, { path, responses }: Facts): ErrorRow[] {
   );
   const said = {
     ...COMMON_ERRORS,
-    ...(own.has("404") && id.startsWith("routed-") && { 404: NO_ROUTER }),
-    ...ERRORS[id],
+    ...Object.fromEntries(
+      [...own].flatMap(([status, { text }]) =>
+        // Two endpoints only say "Error".
+        text && text !== "Error" ? [[status, text]] : [],
+      ),
+    ),
   };
   return Object.entries(said)
     .filter(([status]) => status !== "404" || own.has(status) || path?.length)
@@ -143,7 +126,7 @@ function errorsOf(t: Text, id: string, { path, responses }: Facts): ErrorRow[] {
       const { rows, groups } = rowsOf(shape ?? {}, t);
       return {
         status,
-        text: t(text),
+        text: t.runway(text),
         ...(rows.length + groups.length > 1
           ? { rows, groups }
           : { rows: [], groups: [] }),
@@ -228,7 +211,7 @@ function pageOf(
     {
       id: "headers",
       title: t("Headers"),
-      rows: tags ? [tagsRow(t)] : [],
+      rows: tags ? [tagsRow(t, tags)] : [],
       groups: [],
     },
   ];
@@ -266,7 +249,7 @@ function pageOf(
     ),
     picker,
     response: { status: success.status, ...rowsOf(success, t) },
-    errors: errorsOf(t, id, found),
+    errors: errorsOf(t, found),
     lang: t.lang,
     examples: responses.some(({ status }) => status === "429")
       ? [
@@ -311,7 +294,7 @@ export function relatedTo({ id, returns, group, lang }: Reference) {
   const link = (id: string, text: string) => {
     const found = OPERATIONS.find((operation) => operation.id === id);
     if (!found) throw new Error(`No operation ${id}`);
-    return { label: t(found.title), reason: t(text), path: pathOf(id) };
+    return { label: t.runway(found.title), reason: t(text), path: pathOf(id) };
   };
   const overview = {
     label: t("API reference"),

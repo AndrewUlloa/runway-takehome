@@ -36,7 +36,7 @@ export interface Variant {
   fields: readonly Field[];
 }
 
-export interface Shape {
+export interface FieldSet {
   fields?: readonly Field[];
   variants?: readonly Variant[];
 }
@@ -73,7 +73,7 @@ const range = (
   return { from, to };
 };
 
-/** A limit that our text already mentions isn't said twice. */
+/** A limit that the text already mentions isn't said twice. */
 function limitTexts({ limits = {}, text = "", values }: Field, t: Text) {
   if (values?.every((value) => typeof value === "number")) return [];
   const found: string[] = [];
@@ -233,7 +233,7 @@ export function row(
         type: field.type,
         required: field.required,
         texts: [
-          ...(field.text ? [t(field.text)] : []),
+          ...(field.text ? [t.runway(field.text)] : []),
           t(
             "Each action has its own details. These are the names it can hold.",
           ),
@@ -249,7 +249,7 @@ export function row(
   // A field with one value and no text says only that.
   const only = !text && values.length === 1;
   const texts = [
-    ...(text ? [t(text)] : []),
+    ...(field.text ? [t.runway(field.text)] : text ? [t(text)] : []),
     ...(only ? [t("Always `{value}`.", { value: values[0] })] : []),
     ...limitTexts(field, t),
     ...(format && FORMATS[format] && !text?.includes("20")
@@ -352,7 +352,7 @@ function groupsOf(
       : []),
     ...variants.map((variant) => ({
       title: title(variant, prefix, variants, t),
-      text: variant.text && t(variant.text),
+      text: variant.text && t.runway(variant.text),
       rows: rows(
         variant.fields
           // The heading already gives this one's value.
@@ -396,7 +396,7 @@ function merge(on: string, variants: readonly Variant[], t: Text) {
         ...(variants.every(({ text }) => text) && {
           meanings: variants.map(({ tag, text = "" }) => ({
             value: tag,
-            text: t(text),
+            text: t.runway(text),
           })),
         }),
       },
@@ -420,7 +420,7 @@ function merge(on: string, variants: readonly Variant[], t: Text) {
 }
 
 /** The rows of a response, or of a request body. */
-export function rowsOf({ fields, variants = [] }: Shape, t: Text) {
+export function rowsOf({ fields, variants = [] }: FieldSet, t: Text) {
   if (fields)
     return { rows: fields.flatMap((field) => row(field, t)), groups: [] };
   const on = variants[0]?.on;

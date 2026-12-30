@@ -1,10 +1,8 @@
 // Writes src/api/spec.json from Runway's OpenAPI file:
 //   node apps/docs/scripts/api/build.mjs path/to/openapi.json
-// The spec holds facts only. Every description is our own, from texts.json, and
-// is found by a hash of Runway's text. When Runway changes a description, its
-// hash has no text and the build stops, so a new one gets written.
+// Every title and description is Runway's own. Only the addresses of its docs are
+// changed, to this site's.
 
-import { createHash } from "node:crypto";
 import { readFileSync, writeFileSync } from "node:fs";
 import { reader } from "./schema.mjs";
 
@@ -12,17 +10,21 @@ const here = (path) => new URL(path, import.meta.url);
 const [source] = process.argv.slice(2);
 if (!source) throw new Error("Give the path to openapi.json");
 const api = JSON.parse(readFileSync(source, "utf8"));
-const texts = JSON.parse(readFileSync(here("texts.json"), "utf8"));
 
-const missing = new Set();
-const used = new Set();
-const describe = (text, trail) => {
-  const key = createHash("sha256").update(text).digest("hex").slice(0, 10);
-  used.add(key);
-  if (!(key in texts)) missing.add(`${key} ${trail.join(".")}: ${text}`);
-  return texts[key];
-};
-const { field, shape } = reader(describe);
+/** Runway's text, with links that work here. */
+const describe = (text) =>
+  text
+    .replace(
+      /(?<!\()https:\/\/docs\.dev\.runwayml\.com(\/[\w/-]+?)\/?(?=[\s.,)]|$)/g,
+      (address, path) => `[${address}](${path})`,
+    )
+    .replace(
+      /\]\((?:https:\/\/docs\.dev\.runwayml\.com)?(\/[^)#]*?)\/?(#[^)]*)?\)/g,
+      (_, path, hash = "") => `](${path}${hash})`,
+    )
+    .replace(/\s*\n\s*/g, " ")
+    .trim();
+const schema = reader(describe);
 
 /** Some lists of values are only in Runway's text, as `name` items. */
 const listed = (text) =>
@@ -37,7 +39,7 @@ for (const [path, methods] of Object.entries(api.paths))
       (operation.parameters ?? [])
         .filter((param) => param.in === where)
         .map((param) => {
-          const found = field(
+          const found = schema.field(
             param.name,
             {
               ...param.schema,
@@ -55,27 +57,28 @@ for (const [path, methods] of Object.entries(api.paths))
     const responses = Object.entries(operation.responses).map(
       ([status, response]) => {
         const content = response.content && Object.values(response.content)[0];
-        return { status, ...(content && shape(content.schema, [at, status])) };
+        return {
+          status,
+          ...(!status.startsWith("2") && {
+            text: describe(response.description),
+          }),
+          ...(content && schema.shape(content.schema, [at, status])),
+        };
       },
     );
     operations.push({
       at,
+      title: operation.summary,
+      text: describe(operation.description),
       ...(names.some((ref) => ref?.endsWith("X-Runway-Tags")) && {
-        tags: true,
+        tags: describe(api.components.parameters["X-Runway-Tags"].description),
       }),
       path: params("path"),
       query: params("query"),
-      ...(media && { body: shape(media.schema, [at]) }),
+      ...(media && { body: schema.shape(media.schema, [at]) }),
       responses,
     });
   }
-
-if (missing.size)
-  throw new Error(
-    `Write a text for each of these in texts.json:\n${[...missing].join("\n")}`,
-  );
-for (const key of Object.keys(texts))
-  if (!used.has(key)) console.warn(`Not used any more: ${key} ${texts[key]}`);
 
 const out = here("../../src/api/spec.json");
 writeFileSync(out, `${JSON.stringify(operations, null, 1)}\n`);

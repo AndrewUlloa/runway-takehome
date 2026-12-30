@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Gen-4 Image
 summary: Le modèle d’image de Runway, avec 3 références au maximum.
 type: model

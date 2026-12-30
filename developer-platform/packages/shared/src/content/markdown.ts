@@ -38,5 +38,9 @@ ${body.trim()}
 export const fence = (language: string, code: string) =>
   `\`\`\`${language}\n${code.trimEnd()}\n\`\`\``;
 
+/** One paragraph of Markdown as plain text, for descriptions and lists. */
+export const plainText = (text: string) =>
+  text.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[`*]/g, "");
+
 export const link = (label: string, path: string) =>
   `[${label}](${absolute(path)})`;

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Sorties professionnelles
 summary: Obtenez du ProRes, des séquences d’images, de la couleur 10 bits ou du HDR, prêts pour un outil de montage ou d’étalonnage.
 type: reference

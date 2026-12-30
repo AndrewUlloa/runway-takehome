@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 4.0
 summary: 텍스트, 이미지, 클립으로 3~30초 동영상을 만듭니다.
 type: model

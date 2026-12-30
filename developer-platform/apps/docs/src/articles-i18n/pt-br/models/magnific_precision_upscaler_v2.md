@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Magnific Precision Upscaler
 summary: Amplia uma imagem em até 16 vezes.
 type: model

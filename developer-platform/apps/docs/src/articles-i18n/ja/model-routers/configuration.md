@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ルーターを設定する
 summary: ルーターにIDを付け、モデルを選び、目標を1つ決め、1回の生成にかかる料金の上限を設定します。
 type: guide

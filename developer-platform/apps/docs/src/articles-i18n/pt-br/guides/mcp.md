@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Conectar o MCP
 summary: Permita que um agente de código consulte tarefas, gerencie roteadores e leia a documentação no seu editor.
 type: guide

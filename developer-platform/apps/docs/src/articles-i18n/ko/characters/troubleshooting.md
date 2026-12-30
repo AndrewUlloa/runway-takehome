@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Characters 문제 해결하기
 summary: 통화가 시작되지 않거나 소리나 화면이 나오지 않는 이유를 찾아보세요.
 type: guide

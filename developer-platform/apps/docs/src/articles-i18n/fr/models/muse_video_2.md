@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Muse Video 2
 summary: Des vidéos 720p avec du son, de 4 à 30 secondes.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Widget incorporado
 summary: Adicione um personagem a qualquer página com uma linha de código. Você não precisa de servidor.
 type: guide

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: プラグインをインストール
 summary: コーディングエージェントにRunway Devの使い方を教えます。1回のインストールでスキルが追加され、アカウントにも接続します。
 type: guide

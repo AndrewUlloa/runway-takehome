@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Characters 빠른 시작
 summary: 내 컴퓨터에서 샘플 앱을 실행하고 캐릭터와 영상 통화를 시작하세요.
 type: guide

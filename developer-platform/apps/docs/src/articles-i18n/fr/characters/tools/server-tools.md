@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Outils serveur
 summary: Laissez un personnage chercher une information sur votre serveur, puis en parler.
 type: guide

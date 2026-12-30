@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Marketing Stock Image
 summary: キャンペーンを説明すると、画像を最大4枚作れます。ロゴがあれば、見た目の参考にできます。
 type: recipe

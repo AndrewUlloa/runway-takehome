@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Eleven Music v2.5
 summary: 최대 10분 길이의 노래와 연주곡을 만듭니다.
 type: model

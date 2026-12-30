@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Gen-4 Image
 summary: Runway가 직접 만든 이미지 모델입니다. 참조 이미지를 최대 3장 쓸 수 있습니다.
 type: model

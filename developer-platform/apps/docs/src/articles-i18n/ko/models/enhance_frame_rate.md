@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Enhance Frame Rate
 summary: 동영상의 초당 프레임 수를 바꿉니다.
 type: model

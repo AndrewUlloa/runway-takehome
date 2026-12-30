@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Muse Image 2
 summary: Cria e edita imagens, com até 10 referências.
 type: model

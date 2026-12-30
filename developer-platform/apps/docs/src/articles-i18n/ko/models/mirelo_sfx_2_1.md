@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Mirelo SFX 2.1
 summary: 텍스트로, 또는 동영상에 맞춰 효과음을 만듭니다.
 type: model

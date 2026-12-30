@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Enviar um arquivo
 summary: Envie arquivos de até 200 MB. Você recebe um endereço temporário que funciona em qualquer requisição por 24 horas.
 type: guide

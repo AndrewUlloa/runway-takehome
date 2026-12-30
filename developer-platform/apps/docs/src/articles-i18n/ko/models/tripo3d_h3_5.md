@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Tripo H3.5
 summary: 텍스트나 최대 4개 각도의 이미지로 텍스처가 더 고운 3D 오브젝트를 만듭니다.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Krea Image 3
 summary: Des images 2K stylisées, avec 7 références au maximum.
 type: model

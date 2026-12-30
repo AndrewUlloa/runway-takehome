@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Eleven v3
 summary: Fala expressiva a partir de roteiros de até 5.000 caracteres.
 type: model

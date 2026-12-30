@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana 3 Layers
 summary: 画像を、編集できる透過レイヤーに分けます。
 type: model

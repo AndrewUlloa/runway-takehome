@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Veo 3.1 Fast
 summary: 소리와 말이 있는 더 빠른 Veo 3.1입니다.
 type: model

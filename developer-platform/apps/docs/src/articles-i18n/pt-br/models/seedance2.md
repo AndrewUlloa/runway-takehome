@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedance 2.0
 summary: Vídeo de 4 a 15 segundos, em até 4K.
 type: model

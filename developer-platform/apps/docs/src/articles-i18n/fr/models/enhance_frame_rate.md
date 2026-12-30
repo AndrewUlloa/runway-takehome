@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Enhance Frame Rate
 summary: Change le nombre d’images par seconde d’une vidéo.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana 2.1
 summary: 1Kから4Kまでの画像を作成、編集します。
 type: model

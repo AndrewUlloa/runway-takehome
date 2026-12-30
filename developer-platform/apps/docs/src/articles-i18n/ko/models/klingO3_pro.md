@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling O3 Pro
 summary: 참조 이미지를 따를 수 있는 1080p 동영상입니다.
 type: model

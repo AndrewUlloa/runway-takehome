@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Hunyuan 3D 3.1 Pro
 summary: テキスト、または最大8方向の画像から、3Dオブジェクトを作ります。
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling O3 Pro
 summary: Vídeo em 1080p que pode seguir imagens de referência.
 type: model

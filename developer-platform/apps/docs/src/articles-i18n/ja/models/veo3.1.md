@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Veo 3.1
 summary: 音やせりふが付いた、最長8秒の動画を作ります。
 type: model

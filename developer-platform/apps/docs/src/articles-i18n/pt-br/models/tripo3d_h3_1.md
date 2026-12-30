@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Tripo H3.1
 summary: Objetos 3D a partir de texto ou de até 4 vistas.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ElevenLabs Agents
 summary: Gardez votre agent ElevenLabs. Runway ajoute un visage qui prononce ses mots.
 type: guide

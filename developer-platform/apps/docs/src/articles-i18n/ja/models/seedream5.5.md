@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedream 5.5
 summary: 画像を作成、編集します。背景を透明にもできます。
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana
 summary: 이미지를 한 가지 가격으로 만들고 편집합니다.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Krea Image 3
 summary: スタイルを決めた2K画像を、最大7点の参照画像を使って作ります。
 type: model

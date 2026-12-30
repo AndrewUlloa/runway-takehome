@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Eleven Music v2.5
 summary: 最長10分の歌や、歌のない曲を作ります。
 type: model

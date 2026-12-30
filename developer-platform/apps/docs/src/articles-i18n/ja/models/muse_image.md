@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Muse Image
 summary: テキストや参照画像から、画像を安く作ります。
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: MiniMax H3
 summary: 이미지, 클립, 소리를 따르는 동영상을 만듭니다.
 type: model

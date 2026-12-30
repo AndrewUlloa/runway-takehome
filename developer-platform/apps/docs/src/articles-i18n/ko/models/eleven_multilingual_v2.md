@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Multilingual v2
 summary: 최대 1,000자 대본을 자연스럽게 읽습니다.
 type: model

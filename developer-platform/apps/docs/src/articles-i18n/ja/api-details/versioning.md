@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: APIのバージョン
 summary: どのリクエストも、日付でバージョンを指定します。自分で変えるまで、使うバージョンは変わりません。
 type: reference

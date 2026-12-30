@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Referência de ferramentas
 summary: Os limites das ferramentas, como ler chamadas passadas e o que fazer quando uma ferramenta não roda.
 type: reference

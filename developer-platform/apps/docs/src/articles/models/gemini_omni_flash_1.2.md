@@ -1,6 +1,6 @@
 ---
 title: Gemini Omni 1.2 Flash
-summary: Makes, edits and carries on video, up to 4K.
+summary: Video generation from text, keyframes, or references at 360p through 4K, plus video editing and extension.
 type: model
 makes: video
 added: 2026-11-05
@@ -20,14 +20,7 @@ Made by: Google
 
 ::playground
 
-## What it does
-
-- [Text to video](/guides/video) from a prompt.
-- [Image to video](/guides/video), with your image as the first or last frame.
-- Video to video, which changes a video or follows it.
-- Edit a video or carry it on, with `mode` set to `edit` or `extend`.
-
-With `duration` set to `auto`, Runway holds credits for 15 seconds and gives back what you don't use.
+- [Video to video](/api/video-to-video)
 
 ## Input limits
 

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 3.0 4K
 summary: Vídeo em 4K de 3 a 15 segundos, a partir de texto ou imagem.
 type: model

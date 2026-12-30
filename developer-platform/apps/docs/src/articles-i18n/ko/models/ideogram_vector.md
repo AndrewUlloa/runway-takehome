@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ideogram Vector
 summary: 텍스트나 이미지로 SVG 그림을 만듭니다.
 type: model

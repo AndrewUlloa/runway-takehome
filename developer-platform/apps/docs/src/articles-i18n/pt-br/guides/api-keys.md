@@ -6,7 +6,7 @@ updated: 2026-12-30
 related:
   - /guides/setup: Defina a chave no seu computador
   - /guides/go-live: Confira suas chaves antes do lançamento
-  - /errors/troubleshooting#401-unauthorized: Corrija uma chave que não funciona
+  - /errors/troubleshooting#youre-receiving-a-401-unauthorized-response: Corrija uma chave que não funciona
 ---
 
 ## Crie uma chave {#create-a-key}

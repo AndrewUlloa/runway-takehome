@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 自動チャージ
 summary: 残高が少なくなると自動でクレジットを購入し、アプリが止まらないようにします。
 type: guide

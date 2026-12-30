@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Gen-4 Turbo
 summary: Runway에서 이미지를 동영상으로 만드는 가장 빠른 방법입니다.
 type: model

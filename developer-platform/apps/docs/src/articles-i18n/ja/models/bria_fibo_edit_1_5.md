@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: FIBO Edit 1.5
 summary: 最大4枚の画像を編集します。使用許諾を得た作品だけで学習しています。
 type: model

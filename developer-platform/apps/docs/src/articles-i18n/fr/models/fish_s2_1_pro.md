@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Fish Audio S2.1 Pro
 summary: De la parole, à partir de scripts de 5 000 caractères au maximum.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Characters
 summary: Un personnage qui parle, en direct ou dans une vidéo.
 type: model

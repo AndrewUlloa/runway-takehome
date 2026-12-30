@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Veo 3.1
 summary: 소리와 말이 있는 최대 8초 동영상을 만듭니다.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Characters
 summary: アプリに顔と声を付けましょう。ビデオ通話で話しかけると、キャラクターが答えます。
 type: concept

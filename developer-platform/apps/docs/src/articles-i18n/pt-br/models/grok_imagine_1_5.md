@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Grok Imagine Video 1.5
 summary: Vídeo com som, de 1 a 15 segundos.
 type: model

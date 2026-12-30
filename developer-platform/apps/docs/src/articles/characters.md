@@ -1,40 +1,30 @@
 ---
-title: Characters
-summary: Put a face and a voice on your app. People talk to it on a live video call, and it answers.
+title: Runway Characters
+summary: Build real-time conversational avatars powered by GWM-1, Runway's General World Model. Deploy custom characters with full control over voice, personality, knowledge, and actions.
 type: concept
 updated: 2026-12-30
 related:
   - /characters/quickstart: Start your first call
   - /models/gwm1_avatars: The model, its limits and its price
-  - /guides/pricing#characters: What a call costs
+  - /guides/pricing#real-time-pricing: What a call costs
 ---
 
-## Choose how to start
+Build fully custom conversational characters powered by GWM-1, Runway's General World Model. Generate expressive digital personas from a single image—photorealistic or animated, human or non-human—with full control over voice, personality, knowledge, and actions. No fine-tuning required.
 
-```cards
-[Quickstart](/characters/quickstart): Run a sample app and call a character that's ready to use.
-[Custom avatars](/characters/create-your-own): Make your own character from one picture.
-[Embedded widget](/characters/widget): Add a character to a web page with one line of code.
-[Build an integration](/characters/integration): Put a call in your own app, with your own design.
-```
-
-## What people make
+## What you can build
 
 | | |
 | --- | --- |
-| Support | A character that answers customers in your brand's style |
-| Teaching | A tutor or coach that a learner can talk to |
-| Brands | A mascot that holds a conversation |
-| Games | A host, a guide or a companion |
+| Customer support | Deploy branded characters that maintain your visual identity. Use actual representatives or create stylized brand ambassadors. |
+| Learning & development | Bring training programs to life with interactive tutors and coaches capable of extended educational conversations. |
+| Brand experiences | Your mascots and animated characters can now hold real-time conversations. Your creative vision doesn't stop at static content. |
+| Interactive characters | Game hosts, dungeon masters, companions, and contextual avatars for immersive experiences. |
 
-## What you control
+### Get started
 
-- **How it looks.** One picture is enough. It can be a person, a drawing or an animal.
-- **How it sounds.** Pick a voice, or [make your own](/characters/custom-voice).
-- **How it behaves.** You write its personality and its first words.
-- **What it knows.** Give it [documents](/characters/documents) to answer from.
-- **What it can do.** Give it [tools](/characters/tools) to look things up or change the page.
-
-## Bring your own agent
-
-Already have a voice agent? Keep it, and let Runway draw the face. This works with [LiveKit](/characters/livekit) and [ElevenLabs](/characters/elevenlabs).
+- [Quickstart](/characters/quickstart): Build your first app to call a Runway Character in 5 minutes.
+- [Custom Characters](/characters/create-your-own): Create your own character from a single image — no training required.
+- [Embedded Widget](/characters/widget): Add a Character to any website with a single script tag — no server required.
+- [Custom Voices](/characters/custom-voice): Design a new voice from a text prompt or clone one from an audio sample.
+- [LiveKit Agents](/characters/livekit): Bring your own agent — you control STT, LLM, and TTS, Runway provides the avatar video layer.
+- [ElevenLabs Agents](/characters/elevenlabs): Connect an ElevenLabs agent — ElevenLabs handles the conversation, Runway renders the Character.

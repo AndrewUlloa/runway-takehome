@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Reunião por vídeo
 summary: Leve um personagem para uma chamada do Zoom, Google Meet ou Microsoft Teams.
 type: guide

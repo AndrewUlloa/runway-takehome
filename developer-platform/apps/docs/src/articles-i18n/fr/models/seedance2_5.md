@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedance 2.5
 summary: Des vidéos jusqu’à 30 secondes et en 4K, avec de nombreuses références.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 모델
 summary: 동영상, 이미지, 오디오, 3D를 위한 모델 91개. 무엇을 만들고 비용이 얼마인지 비교하세요.
 type: reference

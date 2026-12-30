@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: HappyHorse 1.0
 summary: Vídeo com som, de 3 a 15 segundos.
 type: model

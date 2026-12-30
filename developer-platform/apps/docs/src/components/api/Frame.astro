@@ -13,7 +13,7 @@ import Docs from "../../layouts/Docs.astro";
 import Breadcrumbs from "../docs/Breadcrumbs.astro";
 import { CopyPage } from "../docs/CopyPage";
 import PageTools from "../docs/PageTools.astro";
-import Rich from "../docs/Rich.astro";
+import Described from "./Described.astro";
 
 interface Props {
   lang: Lang;
@@ -44,7 +44,7 @@ const tools = {
     <div class="reference-head">
       {crumbs.length > 1 && <Breadcrumbs lang={lang} items={crumbs} />}
       <h1>{title}</h1>
-      <p class="summary"><Rich text={summary} /></p>
+      <p class="summary"><Described text={summary} lang={lang} /></p>
       <PageTools place="actions" {...tools} />
       <PageTools place="bar" {...tools} />
       <slot name="address" />

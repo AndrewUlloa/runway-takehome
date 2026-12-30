@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: プロ向けの出力
 summary: 編集やグレーディングのツールですぐに使える、ProRes、連番画像、10ビットカラー、HDRで書き出します。
 type: reference

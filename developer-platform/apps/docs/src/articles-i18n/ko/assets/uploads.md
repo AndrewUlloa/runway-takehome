@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 파일 업로드
 summary: 최대 200 MB의 파일을 보낼 수 있습니다. 24시간 동안 모든 요청에서 쓸 수 있는 임시 주소를 받습니다.
 type: guide

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Multilingual Speech to Speech
 summary: 感情はそのままに、声を変えます。
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 카메라와 화면
 summary: 캐릭터가 상대의 카메라나 화면을 보고 그 내용에 대해 이야기하게 하세요.
 type: guide

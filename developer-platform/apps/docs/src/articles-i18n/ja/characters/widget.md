@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 埋め込みウィジェット
 summary: 1行のコードで、どのWebページにもキャラクターを追加できます。サーバーは不要です。
 type: guide

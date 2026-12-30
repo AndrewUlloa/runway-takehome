@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Avatares personalizados
 summary: Crie um personagem com uma imagem e chame-o pelo app de exemplo.
 type: guide

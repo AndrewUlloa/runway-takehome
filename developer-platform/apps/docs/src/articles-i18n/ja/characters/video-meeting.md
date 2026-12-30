@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ビデオ会議
 summary: Zoom、Google Meet、Microsoft Teamsの通話にキャラクターを参加させます。
 type: guide

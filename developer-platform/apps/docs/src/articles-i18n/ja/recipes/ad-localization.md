@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ad Localization
 summary: 画像広告のデザインはそのままで、文字を別の言語にします。
 type: recipe

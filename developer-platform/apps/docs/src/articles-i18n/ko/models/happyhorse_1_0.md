@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: HappyHorse 1.0
 summary: 소리가 있는 3~15초 동영상을 만듭니다.
 type: model

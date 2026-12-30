@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Gen-4.5
 summary: Runway가 직접 만든 모델입니다. 텍스트나 이미지로 2~10초 동영상을 만듭니다.
 type: model

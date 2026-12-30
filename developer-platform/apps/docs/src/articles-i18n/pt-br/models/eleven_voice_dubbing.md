@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ElevenLabs Voice Dubbing
 summary: Dubla a fala para um de 29 idiomas.
 type: model

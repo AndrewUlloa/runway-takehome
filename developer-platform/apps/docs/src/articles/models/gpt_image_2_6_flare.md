@@ -1,6 +1,6 @@
 ---
 title: GPT Image 2.6 Flare
-summary: Quick images up to 4K, with GIF and SVG too.
+summary: PNG, JPEG and WebP generation and reference-guided editing up to 4K, with reasoning effort controls and transparent backgrounds.
 type: model
 makes: image
 added: 2026-11-05
@@ -18,14 +18,6 @@ Made by: OpenAI
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
-- A clear background, with `background` set to `transparent`.
-- A moving GIF of 2 to 16 frames, or an SVG.
-
-Square images cost the most and wide ones the least. GIF and SVG don't take reference images. How hard the model thinks doesn't change the price.
 
 ## Input limits
 

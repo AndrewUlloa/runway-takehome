@@ -1,6 +1,6 @@
 ---
-title: Configure a router
-summary: Give the router an ID, choose its models, pick one goal and set the most a generation can cost.
+title: Configuring a Model Router
+summary: Create and manage Model Router configurations in the Runway Developer Portal. Set an optimization preference, choose which models are eligible, and set per-modality price ceilings, then reference the config by ID in your API calls.
 type: guide
 updated: 2026-12-30
 related:
@@ -9,45 +9,60 @@ related:
   - /usage/organizations-and-roles: Who can build routers
 ---
 
-## Create it
+A Model Router configuration is a named, reusable set of routing preferences for a specific use case. You create it once in the [Developer Portal](/console/keys) and reference it by its config ID in your generation requests, so you don't repeat routing preferences on every call.
 
-1. In the developer portal, open **Model Routers** and choose **New config**.
-2. Enter a config ID, such as `preview-fast`. Your code uses it, and you can't change it later.
-3. Enter a name for people to read. A description is optional.
-4. Save it. The settings below all have a default, so you can change them later.
+## Create a configuration
 
-## Choose the models
+From the Developer Portal, open **Model Routers** and choose **New config**. A configuration has the following settings:
 
-A new router can use every model, including ones that come out later.
+### Config ID, name, and description
 
-| Compare | Allow list | Deny list |
-| --- | --- | --- |
-| What can run | Only the models on the list | Everything except the models on the list |
-| New models | Stay out until you add them | Join by themselves |
-| Good for | A fixed set that you have tested | Keeping out one or two models |
+Set a **config ID** — a short, immutable identifier (a URL-friendly slug like `preview-fast`) that you pass in your generation requests to apply this config. It's set once at creation and can't be changed afterward.
 
-One list can hold video, image and audio models. The router only looks at the kind you asked for.
+You also give the configuration a human-friendly **name** (required) so you can identify it later — for example, `Preview` or `Final Export` — and, optionally, a **description**.
 
-## Pick one goal
+### Eligible models
 
-| | |
-| --- | --- |
-| Cost | The cheapest model that fits |
-| Latency | The fastest model that fits |
-| Quality | The best model that fits |
+By default, every video, image, and audio model is available to the router, and newly released models become eligible automatically. If you'd rather constrain the pool, a config supports two modes:
 
-## Set a price limit
+* **Allow list** — only the models you list are eligible, and new models are never added automatically. Use this when you need a fixed, closed set.
+* **Deny list** — every model is eligible except the ones you list. New models are included automatically as they launch. Use this to exclude specific models while keeping automatic access to new ones.
 
-Set the most credits one generation can use. Video, images and audio each have their own limit, and an empty one means no limit.
+Models are identified by their model name (for example, `seedance2_5`, `gpt_image_2`, or `seed_audio`). The allow or deny list can mix modalities; when you generate, the router only considers models that match the endpoint you called. See [Generating through a Model Router](/model-routers/generating).
 
-A model that would go over is left out before the router picks. If none is left, the request fails with [no eligible model](/model-routers/generating#no-eligible-model), and nothing is charged.
+### Optimization preference
 
-> [!NOTE] A limit isn't a goal
-> The limit is a firm stop. The Cost goal only decides which model wins among those under it.
+Choose the single dimension you want the router to optimize for among eligible models:
 
-## Change or delete it
+* **Cost** — prefer the least expensive eligible model.
+* **Latency** — prefer the fastest eligible model.
+* **Quality** — prefer the highest-quality eligible model.
 
-- **An edit** applies to requests you send afterward. Requests already sent keep the old settings.
-- **Deleting** is permanent, and every app that sends the ID starts to fail at once. If you aren't sure who uses a router, stop using it first and delete it later.
+The router applies this preference only after filtering to models that can satisfy the request, so it always chooses among models that already meet your other constraints.
 
-You can also manage routers from code, with `/v1/routers`.
+### Maximum credits per generation
+
+Optionally set a cap on how many credits a single generation may cost. Caps are **per modality** — video, image, and audio each have their own ceiling — so a single config can set a different budget for each generation type.
+
+Any model whose estimated cost for a given request would exceed that modality's ceiling is excluded before the optimization preference is applied. If a request can't be satisfied by any model at or under the ceiling, it's rejected with an explicit error — see [no eligible model](/model-routers/generating#no-eligible-model).
+
+Leave a modality unset to apply no price constraint for that modality. Credits are the same unit used everywhere else in the API; see [Pricing](/guides/pricing) for per-model rates.
+
+> [!NOTE] Tip
+> The maximum credits per generation is a hard ceiling that no model may exceed for that modality. It's independent from the **Cost** optimization preference, which only influences which eligible model wins among those already under the ceiling.
+
+## Save and reference a configuration
+
+Once saved, a configuration is applied by passing its config ID in your generation requests. You can create a configuration with all defaults and edit it later. To route requests using a config, see [Generating through a Model Router](/model-routers/generating).
+
+## Manage configurations
+
+Manage configs from the Model Routers section of the Developer Portal:
+
+* **Edit** — Update the name, description, or settings. Editing settings appends a new version; changes apply to requests made after the edit, never retroactively. The config ID is fixed and can't be changed.
+* **Delete** — Remove a configuration. A deleted config can no longer be used for generation, so any request referencing its config ID will fail.
+
+If you'd rather manage configs programmatically, the same create, update, and delete actions are available through the [Model Router API](/api) and the [Runway SDKs](/api-details/sdks).
+
+> [!WARNING] Caution
+> Deleting a configuration is permanent and takes effect immediately. Any integration still calling that config ID — including ones you may not own — will start failing. If you only want to pause a config, stop referencing it rather than deleting it.

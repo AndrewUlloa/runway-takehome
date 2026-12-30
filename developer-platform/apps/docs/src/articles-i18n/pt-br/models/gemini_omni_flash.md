@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Gemini Omni Flash
 summary: Cria e edita vídeos em 720p, de 3 a 10 segundos.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedream 5.0 Lite
 summary: 텍스트나 최대 14장의 참조 이미지로 이미지를 만듭니다.
 type: model

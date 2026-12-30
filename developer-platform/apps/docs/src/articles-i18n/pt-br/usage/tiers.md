@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Níveis de uso
 summary: Seu nível define quantas tarefas rodam ao mesmo tempo, quantas você pode criar por dia e quanto pode gastar.
 type: reference

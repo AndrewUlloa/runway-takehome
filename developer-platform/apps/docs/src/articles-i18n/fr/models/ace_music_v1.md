@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ACE Music v1
 summary: Des chansons de 6 minutes au maximum, à partir d’une description.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedream 5 Pro Layers
 summary: Sépare une image en un fond et 16 calques au maximum.
 type: model

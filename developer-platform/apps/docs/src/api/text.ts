@@ -22,6 +22,9 @@ const say =
 export const textIn = (lang: Lang) =>
   Object.assign(say(lang), {
     lang,
+    /** Runway's own words, which stay in English until they're translated. */
+    runway: (text: string) =>
+      (lang === "en" ? text : rows[text]?.[lang]) ?? text,
     number: (value: number) => value.toLocaleString(LOCALES[lang].number),
     /** Sentences that follow each other. Japanese has no space between them. */
     joined: (sentences: readonly string[]) =>

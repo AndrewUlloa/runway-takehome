@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedance 2.0 Mini
 summary: 最も安いSeedance 2.0です。480pと720pに対応しています。
 type: model

@@ -1,6 +1,6 @@
 ---
 title: ACE Music v1
-summary: Songs up to 6 minutes from a description.
+summary: Complete songs up to 6 minutes long from a text description, with your own lyrics or the model's.
 type: model
 makes: audio
 added: 2026-12-16
@@ -18,11 +18,6 @@ Made by: ACE Music
 ```
 
 ::playground
-
-## What it does
-
-- [Music](/guides/audio) from a description.
-- Your own lyrics, or the model's.
 
 ## Input limits
 

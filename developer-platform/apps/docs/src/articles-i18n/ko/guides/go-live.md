@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 출시하기
 summary: 실제 사용자가 앱을 쓰기 전에 한도, 오류, 키, 저장소를 확인하세요.
 type: guide

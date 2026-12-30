@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: MiniMax H3 Max
 summary: 5～15秒の音声付き動画を安く作ります。
 type: model

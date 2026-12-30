@@ -1,10 +1,10 @@
 // The search entries, made from the page list when the site builds. A page in
 // content/pages.ts is found without any more work.
 
-import { ROUTES } from "@repo/shared/content/links";
+import { flatNav, ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
 import type { Page } from "@repo/shared/content/page";
-import { longDate, translator } from "@repo/shared/content/translate";
+import { longDate, navLabel, translator } from "@repo/shared/content/translate";
 import { textIn } from "../api/text";
 import { PAGES } from "../content/pages";
 import { CHANGES } from "../releases/changes";
@@ -78,6 +78,13 @@ export function entriesFor(lang: Lang): Entry[] {
         !page.versions.some((version) => version.lang === lang)),
   );
   const t = translator(lang);
+  // Runway calls two guides "Quickstart". The sidebar tells them apart.
+  const sharesTitle = ({ path, title }: Page) =>
+    pages.some((other) => other.title === title && other.path !== path);
+  const navTitle = ({ title, versions, lang }: Page) => {
+    const item = flatNav().find(({ path }) => path === versions[0].path);
+    return item ? navLabel(item.label, lang) : title;
+  };
   const changes = CHANGES.filter(({ post }) => !post).map(
     ({ date, title, text, model }): Entry => ({
       path: `${localPath(ROUTES.changelog, lang)}#${date}`,
@@ -102,7 +109,7 @@ export function entriesFor(lang: Lang): Entry[] {
       const button = BUTTONS[english];
       return {
         path,
-        title,
+        title: sharesTitle(page) ? navTitle(page) : title,
         text: date
           ? longDate(date, page.lang)
           : lang === "en"

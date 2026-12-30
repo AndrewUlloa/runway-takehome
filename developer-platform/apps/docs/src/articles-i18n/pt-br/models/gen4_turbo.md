@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Gen-4 Turbo
 summary: O jeito mais rápido da Runway de transformar uma imagem em vídeo.
 type: model

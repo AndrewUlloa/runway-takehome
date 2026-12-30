@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Krea Image 3
 summary: 참조 이미지를 최대 7장 써서 스타일을 살린 2K 이미지를 만듭니다.
 type: model

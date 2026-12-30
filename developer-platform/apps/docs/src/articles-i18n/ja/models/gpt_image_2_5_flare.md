@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: GPT Image 2.5 Flare
 summary: GPT Image 2.5をより速くしたモデルです。最大4Kです。
 type: model

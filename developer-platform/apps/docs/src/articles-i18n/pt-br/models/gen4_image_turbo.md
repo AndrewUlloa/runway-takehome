@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Gen-4 Image Turbo
 summary: O modelo de imagem mais rápido da Runway. Ele precisa de uma imagem de referência.
 type: model

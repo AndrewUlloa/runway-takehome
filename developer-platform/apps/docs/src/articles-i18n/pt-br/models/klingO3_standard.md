@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling O3 Standard
 summary: Vídeo em 720p que pode seguir imagens de referência.
 type: model

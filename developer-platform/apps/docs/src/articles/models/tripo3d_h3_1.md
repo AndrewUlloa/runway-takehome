@@ -1,6 +1,6 @@
 ---
 title: Tripo H3.1
-summary: 3D objects from text, or up to 4 views.
+summary: Generate a GLB mesh from text or up to four views, with optional textures, PBR materials, and detailed geometry.
 type: model
 makes: 3d
 updated: 2026-12-30
@@ -18,12 +18,7 @@ Made by: Tripo
 
 ::playground
 
-## What it does
-
-- [Text to 3D](/guides/3d).
-- [Images to 3D](/guides/3d).
-
-Textures are on unless you set both `texture` and `pbr` to `false`. With several images, name each view in `type`.
+- [3D mesh generation](/guides/models#3d-mesh-generation)
 
 ## Input limits
 

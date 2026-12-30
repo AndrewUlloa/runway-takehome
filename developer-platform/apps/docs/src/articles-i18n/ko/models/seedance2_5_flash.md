@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedance 2.5 Flash
 summary: 480p와 720p에서 더 저렴하게 쓰는 Seedance 2.5입니다.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana 2 Lite
 summary: Cria e edita imagens em 1K por um preço único.
 type: model

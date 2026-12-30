@@ -15,6 +15,8 @@ Cette application place un appel vidéo avec un personnage sur une page web.
 
 ::sample start-from-a-characters-template--next-js
 
+::sample start-from-a-characters-template--without-react
+
 Pour copier une autre application de la même collection, remplacez `nextjs-simple` par son nom ci-dessous.
 
 ## Characters {#characters}
@@ -34,6 +36,30 @@ Pour copier une autre application de la même collection, remplacez `nextjs-simp
 1. Enregistrez votre [clé API](/console/keys) dans le fichier `.env` de l’application, et n’ajoutez pas ce fichier à Git.
 2. Ajoutez des [crédits](/console/billing). Chaque appel passé pendant vos tests est facturé.
 3. Avant de mettre une application en ligne, ajoutez un contrôle de qui peut lancer un appel.
+
+## Lancer un exemple {#run-a-sample}
+
+Enregistrez un exemple de n’importe quelle page sous le nom `image`, avec l’extension de votre langage, dans le même dossier que `.env`. Lancez-le ensuite.
+
+::sample run-a-sample--python
+
+::sample run-a-sample--typescript
+
+::sample run-a-sample--javascript
+
+::sample run-a-sample--go
+
+::sample run-a-sample--java
+
+::sample run-a-sample--php
+
+::sample run-a-sample--ruby
+
+::sample run-a-sample--curl
+
+Pour du HTTP simple en Python, installez `httpx`.
+
+::sample install--python-httpx
 
 ## Créer la vôtre {#build-your-own}
 

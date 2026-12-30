@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedance 2.5
 summary: 많은 참조 자료를 써서 최대 30초, 4K 동영상을 만듭니다.
 type: model

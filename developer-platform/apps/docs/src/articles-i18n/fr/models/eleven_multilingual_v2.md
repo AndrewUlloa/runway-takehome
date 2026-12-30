@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Multilingual v2
 summary: Une parole naturelle, à partir de scripts de 1 000 caractères au maximum.
 type: model

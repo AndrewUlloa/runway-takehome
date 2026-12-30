@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ElevenLabs Sound Effects
 summary: テキストから、最長30秒の効果音を作ります。
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: GPT Image 2.5 Sunburst
 summary: Le modèle d’image d’OpenAI, avec cinq niveaux de qualité.
 type: model

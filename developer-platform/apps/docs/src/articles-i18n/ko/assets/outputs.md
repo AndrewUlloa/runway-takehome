@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 출력 저장하기
 summary: 완성된 파일의 링크는 24~48시간 후 작동하지 않습니다. 작업이 성공하면 바로 각 파일을 다운로드하세요.
 type: concept

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Grok Imagine Video 1.5
 summary: 소리가 있는 1~15초 동영상을 만듭니다.
 type: model

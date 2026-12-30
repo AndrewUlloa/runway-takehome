@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: GPT Image 2.6 Sunburst
 summary: Imagens em até 4K, e também GIF e SVG.
 type: model

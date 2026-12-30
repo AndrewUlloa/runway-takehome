@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Product Campaign Image
 summary: 1枚の商品写真と短いブリーフから、4枚のキャンペーン画像を作ります。
 type: recipe

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 3.0 Pro
 summary: Vídeo em 1080p de 3 a 15 segundos, a partir de texto ou imagem.
 type: model

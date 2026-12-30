@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Utiliser l’API
 summary: Chaque génération suit les trois mêmes étapes. Envoyez une requête, attendez la tâche, puis téléchargez le fichier.
 type: concept

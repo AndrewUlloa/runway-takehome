@@ -1,6 +1,6 @@
 ---
 title: Gen-4 Turbo
-summary: Runway's fastest way to turn an image into video.
+summary: Runway's fastest image to video model.
 type: model
 makes: video
 added: 2025-04-04
@@ -20,9 +20,7 @@ Made by: Runway
 
 ::playground
 
-## What it does
-
-- [Image to video](/guides/video), with your image as the first frame.
+- [Guide](https://help.runwayml.com/hc/en-us/articles/37327109429011-Creating-with-Gen-4)
 
 ## Input limits
 

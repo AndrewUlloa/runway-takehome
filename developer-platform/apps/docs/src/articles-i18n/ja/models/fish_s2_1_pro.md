@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Fish Audio S2.1 Pro
 summary: 最大5,000文字の台本を読み上げます。
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Notions de base
 summary: Un avatar est le personnage. Une session est un appel avec lui. Tout le reste découle de ces deux notions.
 type: concept

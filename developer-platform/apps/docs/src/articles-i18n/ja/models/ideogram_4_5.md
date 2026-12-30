@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ideogram 4.5
 summary: 文字がはっきり読める画像を作り、丁寧に編集します。
 type: model

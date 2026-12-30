@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Tripo H3.5
 summary: Objetos 3D com texturas mais finas, a partir de texto ou de até 4 vistas.
 type: model

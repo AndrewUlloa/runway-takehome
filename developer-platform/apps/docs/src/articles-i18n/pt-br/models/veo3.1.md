@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Veo 3.1
 summary: Vídeo com som e fala, de até 8 segundos.
 type: model

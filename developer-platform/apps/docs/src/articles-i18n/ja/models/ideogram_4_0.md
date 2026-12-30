@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ideogram 4.0
 summary: 文字がはっきり読める画像を2Kで作ります。
 type: model

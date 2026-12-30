@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Product Swap
 summary: 카메라 움직임, 빛, 장면은 그대로 두고 동영상 속 제품을 바꾸세요.
 type: recipe

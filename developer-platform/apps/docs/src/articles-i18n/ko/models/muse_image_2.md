@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Muse Image 2
 summary: 참조 이미지를 최대 10장 써서 이미지를 만들고 편집합니다.
 type: model

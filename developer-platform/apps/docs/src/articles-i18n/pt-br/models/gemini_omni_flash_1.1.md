@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Gemini Omni Flash 1.1
 summary: Vídeo em até 4K, a partir de texto, imagens ou clipes.
 type: model

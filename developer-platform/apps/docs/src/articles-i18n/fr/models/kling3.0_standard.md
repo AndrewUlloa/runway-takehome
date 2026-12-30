@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 3.0 Standard
 summary: Des vidéos 720p de 3 à 15 secondes, à partir d’un texte ou d’une image.
 type: model

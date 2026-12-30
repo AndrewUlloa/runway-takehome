@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Eleven v3
 summary: 最大5,000文字の台本を、表情豊かに読み上げます。
 type: model

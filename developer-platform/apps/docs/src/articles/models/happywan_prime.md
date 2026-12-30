@@ -1,6 +1,6 @@
 ---
 title: HappyWan Prime
-summary: A quicker HappyWan that also makes 4K and HDR.
+summary: Accelerated HappyWan for faster generation: native audio, 2–45s duration, keyframes, image, video, and audio references, and video edit and extend. Output at 480p, 720p, 1080p, or native 4K (SDR or HDR).
 type: model
 makes: video
 added: 2026-12-07
@@ -20,17 +20,34 @@ Made by: Alibaba
 
 ::playground
 
-## What it does
+## HappyWan Prime 4K output
 
-- [Text to video](/guides/video) from a prompt.
-- [Image to video](/guides/video), with your image as the first or last frame.
-- Video to video, which changes a video or follows it.
-- Edit a video or carry it on, with `mode` set to `edit` or `extend`.
-- 4K in HDR, with `dynamicRange` set to `hdr`.
+For `happywan_prime`, choose 4K with `ratio`, not `resolution`. Set `dynamicRange` to `"hdr"` for HDR or omit it for SDR (`"sdr"`). HDR requires 4K. Omitting `ratio` still selects `auto_1080p`. Standard `happywan` does not accept 4K or `dynamicRange`.
 
-For `edit` and `extend`, use an automatic `ratio`. `edit` follows the length of your video, so leave out `duration`.
+| Framing | 4K `ratio` | Supported inputs |
+| - | - | - |
+| Automatic | `auto_4k` | All modes |
+| 16:9 (UHD) | `3840:2160` | Text and references |
+| 17:9 (DCI) | `4096:2160` | Text and references |
+| 4:3 | `3336:2502` | Text, references, and keyframes |
+| 1:1 | `2880:2880` | Text, references, and keyframes |
+| 3:4 | `2502:3336` | Text, references, and keyframes |
+| 9:16 | `2160:3840` | Text, references, and keyframes |
+| 21:9 | `4410:1890` | Text, references, and keyframes |
 
-`3840:2160` and `4096:2160` work with text and references, but not with a first or last frame. `auto_4k` works with everything.
+For example, request five seconds of UHD HDR on [text to video](/api/text-to-video):
+
+::sample happywan-hdr
+
+On [image to video](/api/image-to-video), a single `promptImage` URI or an array with `position` set to `first` or `last` supplies keyframes. To guide the style without fixing a frame, use an array of images **without** `position`. For example, this request uses a reference image for DCI 4K SDR:
+
+::sample happywan-image
+
+On [video to video](/api/video-to-video), `reference` mode accepts every ratio above. Edits and extensions preserve the source framing, so use `auto_4k`. An extension takes a `duration` for the new footage. An edit follows the source duration; omit `duration` entirely:
+
+::sample happywan-edit
+
+See [input requirements](/assets/inputs), [output formats](/assets/outputs#happywan-prime-4k-video), and [pricing](/guides/pricing#video-generation-pricing).
 
 ## Input limits
 
@@ -86,19 +103,3 @@ For `edit` and `extend`, use an automatic `ratio`. `edit` follows the length of 
 ### From a video
 
 ::sample video-to-video--happywan_prime
-
-## Make a 4K HDR video
-
-HDR works only at 4K.
-
-::sample happywan-hdr
-
-## Follow the style of an image
-
-Leave out `position`, and the image guides the style instead of fixing a frame.
-
-::sample happywan-image
-
-## Edit a video in 4K
-
-::sample happywan-edit

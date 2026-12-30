@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ad Localization
 summary: Passe o texto de um anúncio em imagem para outro idioma e mantenha o design.
 type: recipe

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling O3 4K
 summary: 참조 이미지를 따를 수 있는 4K 동영상입니다.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Magnific Precision Upscaler
 summary: 画像を最大16倍に拡大します。
 type: model

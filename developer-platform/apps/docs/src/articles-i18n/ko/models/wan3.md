@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: WAN 3.0
 summary: 소리가 있는 2~30초 동영상을 만듭니다.
 type: model

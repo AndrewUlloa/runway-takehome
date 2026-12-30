@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Enhance Frame Rate
 summary: Muda quantos quadros por segundo um vídeo tem.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Rode um workflow
 summary: Envie o ID de uma versão com suas entradas, espere a execução e confira todas as saídas.
 type: guide

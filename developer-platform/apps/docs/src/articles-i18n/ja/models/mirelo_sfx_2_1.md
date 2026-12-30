@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Mirelo SFX 2.1
 summary: テキストから、または動画に合わせて、効果音を作ります。
 type: model

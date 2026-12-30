@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Product Swap
 summary: カメラの動き、光、場面はそのままで、動画の中の商品を入れ替えます。
 type: recipe

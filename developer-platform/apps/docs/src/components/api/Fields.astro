@@ -4,6 +4,7 @@
 import type { Group, Row } from "../../api/fields";
 import type { Text } from "../../api/text";
 import Rich from "../docs/Rich.astro";
+import Described from "./Described.astro";
 
 interface Props {
   t: Text;
@@ -26,7 +27,7 @@ const MANY = 24;
           {row.required && <em>{t("Required")}</em>}
           {row.deprecated && <em>{t("Deprecated")}</em>}
         </dt>
-        {row.texts.length > 0 && <dd><Rich text={t.joined(row.texts)} /></dd>}
+        {row.texts.length > 0 && <dd><Described text={t.joined(row.texts)} lang={t.lang} /></dd>}
         {row.values.length > 0 && (
           <dd>
             {row.values.length > MANY ? (
@@ -42,7 +43,7 @@ const MANY = 24;
         {row.meanings.length > 0 && (
           <dd>
             <ul class="field-meanings">
-              {row.meanings.map(({ value, text }) => <li><code>{value}</code> <Rich text={text} /></li>)}
+              {row.meanings.map(({ value, text }) => <li><code>{value}</code> <Described text={text} lang={t.lang} /></li>)}
             </ul>
           </dd>
         )}
@@ -58,7 +59,7 @@ const MANY = 24;
 {groups.map(({ title, text, rows }) => (
   <div class="field-group">
     <p class="field-when"><Rich text={title} /></p>
-    {text && <p><Rich text={text} /></p>}
+    {text && <p><Described text={text} lang={t.lang} /></p>}
     <Astro.self t={t} rows={rows} />
   </div>
 ))}

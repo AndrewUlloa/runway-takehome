@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: MiniMax H3 Image
 summary: Imagens em até 4K, com até 16 referências.
 type: model

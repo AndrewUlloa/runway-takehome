@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ideogram 4.0
 summary: Imagens com letras nítidas, em 2K.
 type: model

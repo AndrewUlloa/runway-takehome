@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Muse Image
 summary: Des images à petit prix, à partir d’un texte ou de références.
 type: model

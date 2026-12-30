@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Erreurs HTTP
 summary: Relancez les 429, 502, 503 et 504 après un délai. Pour tout le reste, corrigez la requête.
 type: reference

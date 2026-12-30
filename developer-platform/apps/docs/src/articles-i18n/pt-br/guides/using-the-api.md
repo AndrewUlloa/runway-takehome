@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Usar a API
 summary: Toda geração segue os mesmos três passos. Envie uma requisição, espere a tarefa e baixe o arquivo.
 type: concept

@@ -1,6 +1,6 @@
 ---
 title: FIBO Edit 1.5
-summary: Edits up to 4 images. Trained only on licensed work.
+summary: Instruction-based editing of 1 to 4 images, trained only on licensed data.
 type: model
 makes: image
 added: 2026-10-08
@@ -18,10 +18,6 @@ Made by: Bria
 ```
 
 ::playground
-
-## What it does
-
-- [Edits images](/guides/image) from an instruction.
 
 ## Input limits
 

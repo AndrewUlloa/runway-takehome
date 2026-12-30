@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana 2
 summary: 512ピクセルから4Kまでの画像をすばやく作ります。
 type: model

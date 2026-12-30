@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: GPT Image 2.5 Flare
 summary: Un GPT Image 2.5 plus rapide, jusqu’en 4K.
 type: model

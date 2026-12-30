@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedance 2.0 Mini
 summary: O Seedance 2.0 mais barato, em 480p e 720p.
 type: model

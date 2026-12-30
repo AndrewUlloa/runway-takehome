@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedream 5.0 Lite
 summary: Des images à partir d’un texte ou de 14 références au maximum.
 type: model

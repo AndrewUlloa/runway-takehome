@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedance 2.0
 summary: 最大4K、4～15秒の動画を作ります。
 type: model

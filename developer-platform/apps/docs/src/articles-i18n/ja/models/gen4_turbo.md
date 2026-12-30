@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Gen-4 Turbo
 summary: Runwayで最も速く、画像を動画にします。
 type: model

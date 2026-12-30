@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Outils client
 summary: Laissez un personnage ouvrir une fenêtre, aller à une page ou montrer quelque chose dans le navigateur.
 type: guide

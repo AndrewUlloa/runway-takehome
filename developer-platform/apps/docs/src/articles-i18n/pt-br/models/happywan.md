@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: HappyWan
 summary: Vídeo com som, de 2 a 45 segundos, com até 50 imagens.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Workflows
 summary: Runway 앱에서 여러 단계를 만들어 게시하고, 요청 하나로 모두 실행하세요.
 type: concept

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 화상 회의
 summary: Zoom, Google Meet, Microsoft Teams 통화에 캐릭터를 참여시키세요.
 type: guide

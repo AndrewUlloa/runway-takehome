@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Recipes
 summary: Uma chamada para um anúncio pronto, uma imagem de produto ou um vídeo com várias tomadas. A Runway já fez as etapas do meio.
 type: concept

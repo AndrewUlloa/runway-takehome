@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ElevenLabs Voice Isolation
 summary: 말소리에서 배경 소음을 제거합니다.
 type: model

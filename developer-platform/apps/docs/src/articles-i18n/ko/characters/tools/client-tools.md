@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 클라이언트 도구
 summary: 캐릭터가 브라우저에서 창을 열거나, 페이지를 옮기거나, 무언가를 가리키게 하세요.
 type: guide

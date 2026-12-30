@@ -1,26 +1,26 @@
 {
   "index": {
-    "title": "Build with Runway",
+    "title": "API Documentation",
     "type": "Docs"
   },
   "guides/quickstart": {
-    "title": "Make your first video",
+    "title": "Quickstart",
     "type": "quickstart"
   },
   "guides/setup": {
-    "title": "Create your account",
+    "title": "API Setup & Configuration",
     "type": "guide"
   },
   "guides/using-the-api": {
-    "title": "Use the API",
+    "title": "API Getting Started Guide",
     "type": "guide"
   },
   "guides/plugin": {
-    "title": "Install the plugin",
+    "title": "Install the Runway Dev plugin",
     "type": "guide"
   },
   "guides/mcp": {
-    "title": "Connect the MCP",
+    "title": "Connect Runway Dev",
     "type": "guide"
   },
   "guides/choose-a-model": {
@@ -32,7 +32,7 @@
     "type": "guide"
   },
   "guides/models": {
-    "title": "Models",
+    "title": "Available AI Models",
     "type": "reference"
   },
   "guides/video": {
@@ -60,15 +60,15 @@
     "type": "guide"
   },
   "assets/inputs": {
-    "title": "Inputs",
+    "title": "API Input Parameters",
     "type": "reference"
   },
   "assets/uploads": {
-    "title": "Upload a file",
+    "title": "Ephemeral uploads",
     "type": "reference"
   },
   "assets/outputs": {
-    "title": "Save your outputs",
+    "title": "API Output Formats",
     "type": "reference"
   },
   "model-routers": {
@@ -84,43 +84,43 @@
     "type": "recipe"
   },
   "characters": {
-    "title": "Characters",
+    "title": "Runway Characters",
     "type": "concept"
   },
   "model-routers/configuration": {
-    "title": "Configure a router",
+    "title": "Configuring a Model Router",
     "type": "reference"
   },
   "model-routers/generating": {
-    "title": "Generate with a router",
+    "title": "Generating through a Model Router",
     "type": "guide"
   },
   "workflows/publishing": {
-    "title": "Publish a workflow",
+    "title": "Publishing a Workflow",
     "type": "guide"
   },
   "workflows/running": {
-    "title": "Run a workflow",
+    "title": "Running a Workflow",
     "type": "guide"
   },
   "characters/quickstart": {
-    "title": "Characters quickstart",
+    "title": "Quickstart",
     "type": "quickstart"
   },
   "characters/create-your-own": {
-    "title": "Custom avatars",
+    "title": "Create Your Own Characters",
     "type": "guide"
   },
   "characters/concepts": {
-    "title": "Core concepts",
+    "title": "Core Concepts",
     "type": "concept"
   },
   "characters/integration": {
-    "title": "Build an integration",
+    "title": "Building your integration",
     "type": "guide"
   },
   "characters/widget": {
-    "title": "Embedded widget",
+    "title": "Embedded Widget",
     "type": "guide"
   },
   "characters/documents": {
@@ -132,7 +132,7 @@
     "type": "guide"
   },
   "characters/tools": {
-    "title": "Tool calling",
+    "title": "Tool calling overview",
     "type": "concept"
   },
   "characters/tools/client-tools": {
@@ -144,19 +144,19 @@
     "type": "guide"
   },
   "characters/tools/best-practices": {
-    "title": "Tool best practices",
+    "title": "Best practices",
     "type": "guide"
   },
   "characters/tools/reference": {
-    "title": "Tool reference",
+    "title": "Reference",
     "type": "reference"
   },
   "characters/video-meeting": {
-    "title": "Video meeting",
+    "title": "How to Invite a Runway Character to a Meeting",
     "type": "guide"
   },
   "characters/screens": {
-    "title": "Camera and screen",
+    "title": "Screen Sharing and Camera Feed",
     "type": "guide"
   },
   "characters/livekit": {
@@ -168,7 +168,7 @@
     "type": "guide"
   },
   "characters/troubleshooting": {
-    "title": "Fix Characters problems",
+    "title": "Troubleshooting",
     "type": "guide"
   },
   "recipes/product-ad": {
@@ -200,7 +200,7 @@
     "type": "recipe"
   },
   "recipes/reference-media": {
-    "title": "Reference media",
+    "title": "Reference media guidelines",
     "type": "reference"
   },
   "sample-apps": {
@@ -208,11 +208,11 @@
     "type": "recipe"
   },
   "guides/go-live": {
-    "title": "Go live",
+    "title": "Production Launch Checklist",
     "type": "guide"
   },
   "api-details/sdks": {
-    "title": "SDKs",
+    "title": "Software Development Kits",
     "type": "reference"
   },
   "guides/task-lifecycle": {
@@ -228,35 +228,35 @@
     "type": "guide"
   },
   "errors/errors": {
-    "title": "HTTP errors",
+    "title": "HTTP Error Codes",
     "type": "reference"
   },
   "errors/task-failures": {
-    "title": "Fix a failed task",
+    "title": "Handle Task Failures",
     "type": "reference"
   },
   "errors/troubleshooting": {
-    "title": "Troubleshooting",
+    "title": "API Troubleshooting Guide",
     "type": "guide"
   },
   "api-details/moderation": {
-    "title": "Content moderation",
+    "title": "Content Moderation System",
     "type": "concept"
   },
   "usage/tiers": {
-    "title": "Usage tiers",
+    "title": "API Usage Tiers & Limits",
     "type": "reference"
   },
   "api-details/versioning": {
-    "title": "API versions",
+    "title": "API Versioning Policy",
     "type": "concept"
   },
   "api-details/versions/2024-11-06": {
-    "title": "Version 2024-11-06",
+    "title": "API Version 2024-11-06",
     "type": "reference"
   },
   "guides/pricing": {
-    "title": "Pricing",
+    "title": "API Pricing & Costs",
     "type": "reference"
   },
   "guides/projects-and-environments": {
@@ -272,7 +272,7 @@
     "type": "guide"
   },
   "usage/organizations-and-roles": {
-    "title": "Projects and roles",
+    "title": "Manage Teams & Permissions",
     "type": "reference"
   },
   "usage/request-tags": {
@@ -280,11 +280,11 @@
     "type": "guide"
   },
   "usage/workspace-reporting": {
-    "title": "Workspace reporting",
+    "title": "Export Workspace Usage, Members, and Audit Logs",
     "type": "guide"
   },
   "usage/autobilling": {
-    "title": "Autobilling",
+    "title": "Automatic Billing Setup",
     "type": "guide"
   },
   "usage/aws-marketplace": {
@@ -300,7 +300,7 @@
     "type": "policy"
   },
   "usage/attribution": {
-    "title": "Attribution",
+    "title": "API Attribution Requirements",
     "type": "policy"
   },
   "policies/data-and-retention": {

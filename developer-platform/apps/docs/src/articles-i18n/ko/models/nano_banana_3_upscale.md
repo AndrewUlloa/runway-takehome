@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana 3 Upscale
 summary: 이미지를 2K, 4K 또는 8K로 키웁니다.
 type: model

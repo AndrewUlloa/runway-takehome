@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Multilingual v2
 summary: Fala natural a partir de roteiros de até 1.000 caracteres.
 type: model

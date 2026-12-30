@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Tripo H3.1
 summary: テキスト、または最大4方向の画像から、3Dオブジェクトを作ります。
 type: model

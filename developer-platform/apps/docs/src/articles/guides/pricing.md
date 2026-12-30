@@ -1,6 +1,6 @@
 ---
-title: Pricing
-summary: You pay in credits, at $0.01 each. Video costs by the second, images by the picture.
+title: API Pricing & Costs
+summary: Understand Runway Dev pricing and costs. View rates for Gen-4.5, Seedance, Kling, GPT Image and other models to budget for your AI video integration project.
 type: reference
 updated: 2026-12-30
 related:
@@ -9,169 +9,428 @@ related:
   - /guides/usage-and-performance: See what you spent
 ---
 
-## How it works
+Each generation you run on Runway Dev costs credits. Credits can be purchased for $0.01 per credit in the developer portal for a project. Sales tax may apply depending on your location. [Create an account](/sign-up) to start building on Runway Dev.
 
-You buy credits first, from $10. Each generation takes credits from your organization's balance, whichever [project](/guides/projects-and-environments) it comes from. Sales tax can apply. Every model's page has its full price list.
+Generations routed through a [Model Router](/model-routers) are billed at the standard rate of whichever model the router selects. The response metadata reports the model used and the realized cost in credits.
 
-| For example | Credits | Cost |
-| --- | --- | --- |
-| A five-second Gen-4.5 video | 60 | $0.60 |
-| A five-second Gen-4 Turbo video | 25 | $0.25 |
-| A 1080p image with Gen-4 Image | 8 | $0.08 |
-| 1,000 characters of speech with Eleven v4 | 5 | $0.05 |
-| A textured 3D object with Trellis 2 | 30 | $0.30 |
+## Video Generation Pricing
 
-## Video
+| Model | Pricing |
+| - | - |
+| `muse_video_2` (720p) | 8 credits per second of output, with no additional charge for image, video, or audio references |
+| `kling2.5_turbo_pro` | 12 credits per second |
+| `kling3.0_standard` (no audio) | 9 credits per second |
+| `kling3.0_standard` (audio) | 13 credits per second |
+| `kling3.0_pro` (no audio) | 12 credits per second |
+| `kling3.0_pro` (audio) | 17 credits per second |
+| `kling3.0_4k` | 43 credits per second |
+| `klingO3_standard` | 13 credits per second |
+| `klingO3_pro` | 17 credits per second |
+| `klingO3_4k` | 43 credits per second |
+| `kling_4_flash` (720p) | 9.4 credits per second without input video; with input video, 6.3 credits per second of output plus 6.3 credits per second of the greater of total input-video duration and output duration. Rounded up to the next credit; 29-credit minimum |
+| `kling_4` (720p) | 20% off through November 30, 2026 UTC: 12.56 credits per second without an input video; with an input video, 7.52 credits per second of output plus 7.52 credits per second of the greater of total input-video duration and output duration. List price: 15.7 and 9.4 credits per second |
+| `kling_4` (1080p) | 20% off through November 30, 2026 UTC: 18.8 credits per second without an input video; with an input video, 11.28 credits per second of output plus 11.28 credits per second of the greater of total input-video duration and output duration. List price: 23.5 and 14.1 credits per second |
+| `kling_4_5` (480p) | 6.6 credits per second (draft previews), rounded up to the next credit (20-credit minimum at 3 s) |
+| `kling_4_5` (1080p) | 24.6 credits per second for direct generation and draft enhancement, rounded up to the next credit (74-credit minimum at 3 s) |
+| `pixverse_v7` (480p) | 3.552 credits per second of output and reference video, rounded up to a whole credit (11-credit minimum at 3 s); image and audio references add no charge |
+| `pixverse_v7` (720p) | 7.104 credits per second of output and reference video, rounded up to a whole credit (22-credit minimum at 3 s); image and audio references add no charge |
+| `pixverse_v7` (1080p) | 14.208 credits per second of output and reference video, rounded up to a whole credit (43-credit minimum at 3 s); image and audio references add no charge |
+| `pixverse_v7` (2k) | 26.64 credits per second of output and reference video, rounded up to a whole credit (80-credit minimum at 3 s); image and audio references add no charge |
+| `happywan` (480p) | 5 credits per second of output, plus 5 credits per second of input video |
+| `happywan` (720p) | 10 credits per second of output, plus 10 credits per second of input video |
+| `happywan` (1080p) | 20 credits per second of output, plus 20 credits per second of input video |
+| `happywan_prime` (480p) | 6.8 credits per second of output, plus 4.08 credits per second of input video |
+| `happywan_prime` (720p) | 14 credits per second of output, plus 8.4 credits per second of input video |
+| `happywan_prime` (1080p) | 28 credits per second of output, plus 16.8 credits per second of input video |
+| `happywan_prime` (4K SDR) | 51 credits per second of output, plus 31 credits per second of input video |
+| `happywan_prime` (4K HDR) | 59 credits per second of output, plus 31 credits per second of input video |
+| `wan3` (480p) | 5 credits per second |
+| `wan3` (720p) | 10 credits per second |
+| `wan3` (1080p) | 20 credits per second |
+| `wan3_prime` (480p) | 6.8 credits per second |
+| `wan3_prime` (720p) | 14 credits per second |
+| `wan3_prime` (1080p) | 28 credits per second |
+| `seedance2_6` (720p) | 32 credits per second of output, plus 16 credits per second of input and reference video (combined video capped at 30 seconds); reference images and audio are free (128 credit minimum per generation) |
+| `seedance2_6` (1080p) | 72 credits per second of output, plus 36 credits per second of input and reference video (combined video capped at 30 seconds); reference images and audio are free (128 credit minimum per generation) |
+| `seedance2_6` (4K) | 117 credits per second of output, plus 61 credits per second of input and reference video (combined video capped at 30 seconds); reference images and audio are free (128 credit minimum per generation) |
+| `seedance2_5` (480p) | 20 credits per second of output, plus 10 credits per second of input and reference video (combined video capped at 30 seconds); reference images and audio are free (80 credit minimum per generation) |
+| `seedance2_5` (720p) | 30 credits per second of output, plus 15 credits per second of input and reference video (combined video capped at 30 seconds); reference images and audio are free (80 credit minimum per generation) |
+| `seedance2_5` (1080p) | 68 credits per second of output, plus 34 credits per second of input and reference video (combined video capped at 30 seconds); reference images and audio are free (80 credit minimum per generation) |
+| `seedance2_5` (4K) | 110 credits per second of output, plus 57 credits per second of input and reference video (combined video capped at 30 seconds); reference images and audio are free (80 credit minimum per generation) |
+| `seedance2_5_flash` (480p) | 13 credits per second of output, plus 7 credits per second of input and reference video (combined video capped at 30 seconds); reference images and audio are free (52 credit minimum per generation) |
+| `seedance2_5_flash` (720p) | 20 credits per second of output, plus 10 credits per second of input and reference video (combined video capped at 30 seconds); reference images and audio are free (52 credit minimum per generation) |
+| `grok_imagine_1_5` (480p) | 10 credits per second, plus 1 credit per image or audio reference (including an image-to-video start frame) |
+| `grok_imagine_1_5` (720p) | 16 credits per second, plus 1 credit per image or audio reference (including an image-to-video start frame) |
+| `grok_imagine_1_5` (1080p) | 29 credits per second, plus 1 credit per image or audio reference (including an image-to-video start frame) |
+| `grok_imagine_1_5_lite` (480p) | 2 credits per second, plus 1 credit for an image-to-video start frame |
+| `grok_imagine_1_5_lite` (720p) | 3 credits per second, plus 1 credit for an image-to-video start frame |
+| `grok_imagine_1_5_lite` (1080p) | 14 credits per second, plus 1 credit for an image-to-video start frame |
+| `seedance2` (480p) | 14 credits per second (56 credit minimum per generation) |
+| `seedance2` (720p) | 30 credits per second (56 credit minimum per generation) |
+| `seedance2` (1080p) | 40 credits per second (56 credit minimum per generation) |
+| `seedance2` (4K) | 150 credits per second (56 credit minimum per generation) |
+| `seedance2_fast` (480p) | 11 credits per second (44 credit minimum per generation) |
+| `seedance2_fast` (720p) | 24 credits per second (44 credit minimum per generation) |
+| `seedance2_mini` (480p) | 7 credits per second (28 credit minimum per generation) |
+| `seedance2_mini` (720p) | 15 credits per second (28 credit minimum per generation) |
+| `h3_max` (480p) | 5 credits per second |
+| `h3_max` (768p) | 8 credits per second |
+| `hailuo3` (768P) | 10 credits per second, plus 2 credits per reference image or keyframe (including an image-to-video start frame); reference video billed at the same per-second rate as output (capped at 15 seconds) |
+| `hailuo3` (2K) | 15 credits per second, plus 2 credits per reference image or keyframe (including an image-to-video start frame); reference video billed at the same per-second rate as output (capped at 15 seconds) |
+| `aleph2` | 28 credits per second (56 credit minimum per generation) |
+| `gen4.5` | 12 credits per second |
+| `gen4_turbo` | 5 credits per second |
+| `act_two` | 5 credits per second |
+| `veo3.1 (audio)` | 40 credits per second |
+| `veo3.1 (no audio)` | 20 credits per second |
+| `veo3.1_fast (audio)` | 15 credits per second |
+| `veo3.1_fast (no audio)` | 10 credits per second |
+| `happyhorse_1_0` (720p) | 15 credits per second |
+| `happyhorse_1_0` (1080p) | 30 credits per second |
+| `gemini_omni_flash` (text to video) | 10 credits per second |
+| `gemini_omni_flash` (image to video) | 10 credits per second, plus 1 credit for the first-frame image |
+| `gemini_omni_flash` (video to video) | 11 credits per second of input video (capped at 10 seconds), plus 1 credit per reference image |
+| `gemini_omni_flash_1.2` (360p) | 2 credits per second, plus 1 credit per reference image or keyframe and 1 credit per second of input video |
+| `gemini_omni_flash_1.2` (720p) | 7 credits per second, plus 1 credit per reference image or keyframe and 1 credit per second of input video |
+| `gemini_omni_flash_1.2` (1080p) | 10 credits per second, plus 1 credit per reference image or keyframe and 1 credit per second of input video |
+| `gemini_omni_flash_1.2` (4K) | 21 credits per second, plus 1 credit per reference image or keyframe and 1 credit per second of input video |
+| `gemini_omni_flash_1.1` (360p) | 3.4 credits per second, plus 1 credit per reference image (including an image-to-video start frame) and 1 credit per second of input video |
+| `gemini_omni_flash_1.1` (720p) | 10 credits per second, plus 1 credit per reference image (including an image-to-video start frame) and 1 credit per second of input video |
+| `gemini_omni_flash_1.1` (1080p) | 15 credits per second, plus 1 credit per reference image (including an image-to-video start frame) and 1 credit per second of input video |
+| `gemini_omni_flash_1.1` (4K) | 30 credits per second, plus 1 credit per reference image (including an image-to-video start frame) and 1 credit per second of input video |
 
-Prices are credits for each second of video.
+[HappyWan Prime 4K](/models/happywan_prime#happywan-prime-4k-output) defaults to SDR. Five output seconds with two seconds of input video cost 317 credits ($3.17) for SDR (`5 × 51 + 2 × 31`) or 357 credits ($3.57) for HDR (`5 × 59 + 2 × 31`). Count all input and reference video seconds. Audio does not change the price. For edits, the output duration follows the source. The calculator estimates output only.
 
-| Model | Credits a second | Also counts |
-| --- | --- | --- |
-| [Gen-4.5](/models/gen4.5) | 12 | |
-| [Gen-4 Turbo](/models/gen4_turbo) | 5 | |
-| [Aleph 2.0](/models/aleph2) | 28 | At least 56 credits |
-| [Act-Two](/models/act_two) | 5 | |
-| [Seedance 2.6](/models/seedance2_6) | 32 to 117 | Input video. At least 128 credits. |
-| [Seedance 2.5](/models/seedance2_5) | 20 to 110 | Input video. At least 80 credits. |
-| [Seedance 2.5 Flash](/models/seedance2_5_flash) | 13 to 20 | Input video. At least 52 credits. |
-| [Seedance 2.0](/models/seedance2) | 14 to 150 | At least 56 credits |
-| [Seedance 2.0 Fast](/models/seedance2_fast) | 11 to 24 | At least 44 credits |
-| [Seedance 2.0 Mini](/models/seedance2_mini) | 7 to 15 | At least 28 credits |
-| [Kling 4.5](/models/kling_4_5) | 6.6 to 24.6 | |
-| [Kling 4.0](/models/kling_4) | 15.7 to 23.5 | Input video |
-| [Kling 4.0 Flash](/models/kling_4_flash) | 9.4 | Input video. At least 29 credits. |
-| [Kling O3 4K](/models/klingO3_4k) | 43 | |
-| [Kling O3 Pro](/models/klingO3_pro) | 17 | |
-| [Kling O3 Standard](/models/klingO3_standard) | 13 | |
-| [Kling 3.0 4K](/models/kling3.0_4k) | 43 | |
-| [Kling 3.0 Pro](/models/kling3.0_pro) | 12 to 17 | More with sound |
-| [Kling 3.0 Standard](/models/kling3.0_standard) | 9 to 13 | More with sound |
-| [Kling 2.5 Turbo Pro](/models/kling2.5_turbo_pro) | 12 | |
-| [Veo 3.1](/models/veo3.1) | 20 to 40 | More with sound |
-| [Veo 3.1 Fast](/models/veo3.1_fast) | 10 to 15 | More with sound |
-| [Gemini Omni 1.2 Flash](/models/gemini_omni_flash_1.2) | 2 to 21 | Images and input video |
-| [Gemini Omni Flash 1.1](/models/gemini_omni_flash_1.1) | 3.4 to 30 | Images and input video |
-| [Gemini Omni Flash](/models/gemini_omni_flash) | 10 to 11 | Images |
-| [HappyWan](/models/happywan) | 5 to 20 | Input video |
-| [HappyWan Prime](/models/happywan_prime) | 6.8 to 59 | Input video |
-| [WAN 3.0](/models/wan3) | 5 to 20 | |
-| [WAN 3.0 Prime](/models/wan3_prime) | 6.8 to 28 | |
-| [PixVerse V7](/models/pixverse_v7) | 3.552 to 26.64 | Input video |
-| [MiniMax H3](/models/hailuo3) | 10 to 15 | Images and input video |
-| [MiniMax H3 Max](/models/h3_max) | 5 to 8 | |
-| [Grok Imagine Video 1.5](/models/grok_imagine_1_5) | 10 to 29 | Images and sound |
-| [Grok Imagine Video 1.5 Lite](/models/grok_imagine_1_5_lite) | 2 to 14 | A first frame |
-| [HappyHorse 1.0](/models/happyhorse_1_0) | 15 to 30 | |
-| [Muse Video 2](/models/muse_video_2) | 8 | |
+At 4K, a 5-second Seedance 2.5 generation without video references costs 550 credits ($5.50). Adding 5 seconds of input or reference video makes it 835 credits ($8.35): `5 × 110 + 5 × 57`. Image and audio references add no charge. The calculator below estimates output-only costs; add any input and reference video charges separately.
 
-## Professional formats
+Seedance 2.5 draft mode uses these same rates. A preview (`draft: true` on text to video, image to video, or video to video) bills at the 480p rate. Enhancing that preview to 1080p (`draftTaskId` on text to video) bills at the 1080p rate for the same output duration and input video. The two calls are charged separately. See [draft mode](/models/seedance2_5#seedance-2-5-draft-mode). Seedance 2.6, Seedance 2.5, and Seedance 2.5 Flash `outputFormat: "mov"` is billed at the same rates as the default `mp4`. Seedance 2.6 and Seedance 2.5 Flash have no draft mode. Seedance 2.0, 2.0 Fast, and 2.0 Mini bill `bitrate: "standard"` (the default) and `bitrate: "high"` at the same rates.
 
-These add to the model's price, for each second.
+`audio` defaults to `true`. Kling 3.0 Standard and Pro use the no-audio rate when `audio` is `false`. Kling 3.0 4K uses the same rate either way. Kling O3 is billed at the rates above whether or not `audio` is `false`. Kling O3 video-to-video is billed per second of the input video.
 
-| Format | Extra credits |
-| --- | --- |
-| ProRes and PNG sequences | 5 |
-| 10-bit and HDR | 20 |
-| 10-bit and HDR over 4 megapixels | 40 |
+Kling 4.0 includes audio and has no audio toggle. Charges are rounded up to the next credit. Through November 30, 2026 UTC, the list-price charge is rounded up, then discounted 20% and rounded up again — a 5 second 720p video without an input video is 64 credits. List prices apply from December 1, 2026 UTC. Input video is a video-to-video source or any reference video. Each input clip counts at most 30 seconds, and the combined input is capped at 30 seconds. A video edit uses the source video's length as the output duration.
 
-## Images
+### Professional and HDR output formats
 
-Prices are credits for each image.
+These formats add a per-second surcharge on top of the model's rate. Available on Gen-4.5 and Aleph 2.0 — see [Professional outputs](/guides/professional-outputs#editorial-containers) for which `outputFormat` values each model supports.
 
-| Model | Credits an image | Also counts |
-| --- | --- | --- |
-| [Gen-4 Image](/models/gen4_image) | 5 to 8 | |
-| [Gen-4 Image Turbo](/models/gen4_image_turbo) | 2 | |
-| [Muse Image 2](/models/muse_image_2) | 1 | |
-| [Muse Image](/models/muse_image) | 1 | |
-| [Nano Banana 3](/models/nano_banana_3) | 4 to 35 | |
-| [Nano Banana 3 Layers](/models/nano_banana_3_layers) | 24 | One price for all layers |
-| [Nano Banana 2.1](/models/nano_banana_2.1) | 4 to 12 | |
-| [Nano Banana 2](/models/gemini_image3.1_flash) | 5 to 16 | |
-| [Nano Banana 2 Lite](/models/gemini_image3.1_flash_lite) | 4 | |
-| [Nano Banana Pro](/models/gemini_image3_pro) | 20 to 40 | |
-| [Nano Banana](/models/gemini_2.5_flash) | 5 | |
-| [GPT Image 2.6 Flare](/models/gpt_image_2_6_flare) | 2 to 19 | References. SVG adds 50. |
-| [GPT Image 2.6 Sunburst](/models/gpt_image_2_6_sunburst) | 2 to 19 | References. SVG adds 50. |
-| [GPT Image 2.5 Flare](/models/gpt_image_2_5_flare) | 1 to 75 | References |
-| [GPT Image 2.5 Sunburst](/models/gpt_image_2_5_sunburst) | 1 to 75 | References |
-| [GPT Image 2](/models/gpt_image_2) | 1 to 41 | |
-| [Seedream 5.5](/models/seedream5.5) | 2 to 4 | References |
-| [Seedream 5.5 Layers](/models/seedream5.5_layers) | 2 to 4 | Each layer |
-| [Seedream 5.0 Pro](/models/seedream5_pro) | 5 to 9 | |
-| [Seedream 5 Pro Layers](/models/seedream5_pro_layers) | 3 to 5 | Each layer |
-| [Seedream 5.0 Lite](/models/seedream5_lite) | 4 | |
-| [Seedream 5.0 Flash](/models/seedream5_flash) | 2 | |
-| [Krea Image 3](/models/krea_image_3) | 6 | |
-| [MiniMax H3 Image](/models/minimax_h3_image) | 3 to 27 | References |
-| [Grok Imagine Image 2](/models/grok_imagine_image_2) | 4 to 8 | References |
-| [Ideogram 4.5](/models/ideogram_4_5) | 1 to 25 | |
-| [Ideogram 4.0](/models/ideogram_4_0) | 4 to 11 | |
-| [Ideogram Vector](/models/ideogram_vector) | 11 to 35 | |
-| [FIBO 1.5](/models/bria_fibo_1_5) | 5 to 10 | |
-| [FIBO Edit 1.5](/models/bria_fibo_edit_1_5) | 5 | |
+| Formats | Surcharge |
+| - | - |
+| `prores`, `png_sequence` | 5 credits per second |
+| 10-bit and HDR profiles (`hdr10`, `hlg`, `sdr_rec709_10bit`, `hdr_pq_12bit_master`, `hdr_prores`, `hdr_png_sequence`, `hdr_exr_sequence`, `hdr_exr_acescg_sequence_1_3`, `hdr_exr_acescg_sequence_2_0`) | 20 credits per second; 40 credits per second when the output is larger than 4 megapixels (roughly 4K) |
 
-## Audio
+`kling_4_flash` includes audio at the same price on every endpoint. Input-video duration is the sum of the source and reference clips, with each capped at 20 seconds and a combined 20-second budget. Image references have no separate charge. The total is rounded up once per generation. For example, a 5-second output without input video costs 47 credits; with 3 seconds of input video it costs 63 credits; with 10 seconds of input video it costs 95 credits. The calculator covers only requests without input video. The Kling 4.0 promotion does not apply to Flash.
 
-| Model | Price |
-| --- | --- |
-| [Eleven v4](/models/eleven_v4) | 5 credits for 1,000 characters |
-| [Eleven v4 Turbo](/models/eleven_v4_turbo) | 3 credits for 1,000 characters |
-| [Eleven v3](/models/eleven_v3) and [Multilingual v2](/models/eleven_multilingual_v2) | 1 credit for 50 characters |
-| [Fish Audio S2.1 Pro](/models/fish_s2_1_pro) and [Drama 3](/models/fish_drama_3) | 4 credits for 1,000 characters |
-| [Eleven Music v2.5](/models/eleven_music_v2_5) | 196 credits for 10 minutes |
-| [ACE Music v1](/models/ace_music_v1) | 12 credits a song |
-| [ElevenLabs Sound Effects](/models/eleven_text_to_sound_v2) | 1 credit a second |
-| [Mirelo SFX 2.1](/models/mirelo_sfx_2_1) and [2.0](/models/mirelo_sfx_2_0) | 2 credits a second |
-| [Seed Audio 1.0](/models/seed_audio) | 0.25 credits a second, at least 5 |
-| [Voice Isolation](/models/eleven_voice_isolation) | 1 credit for 6 seconds |
-| [Voice Dubbing](/models/eleven_voice_dubbing) | 1 credit for 2 seconds |
-| [Speech to Speech](/models/eleven_multilingual_sts_v2) | 1 credit for 3 seconds |
+`gemini_omni_flash_1.2` defaults to 720p. The total output, image, and input-video charges are rounded up to the next credit, with a 6-credit minimum per request. With `duration: "auto"`, generation and extension reserve 15 seconds of output, then settle to the generated duration rounded up to a whole second (3–15 seconds). Extension bills only the newly added output footage, plus the input video. Editing bills the input video's duration at the output rate, plus the input-video and reference-image charges. The calculator below does not include this model's reference charges or mode-specific billing; use these rates instead.
 
-## 3D
+`pixverse_v7` defaults to `720p` and bills output seconds and reference video seconds (including `promptVideo` on video to video) at the same per-second rate. Total reference video duration rounds up once to a whole second, and each generation rounds up to a whole credit. For example, a 5-second `720p` video without reference video costs 36 credits ($0.36); adding 4.2 seconds of reference video counts as 5 reference seconds (`10 × 7.104`), costing 72 credits ($0.72). Image references, audio references, and toggling `audio` add no charge. The calculator below estimates output-only costs without reference video.
 
-| Model | Credits an object |
-| --- | --- |
-| [Trellis 2](/models/trellis_2) | 25 to 35 |
-| [Tripo H3.1](/models/tripo3d_h3_1) | 10 to 60 |
-| [Tripo H3.5](/models/tripo3d_h3_5) | 30 to 75 |
-| [Hunyuan 3D 3.1 Pro](/models/hunyuan_3d_3_1_pro) | 38 to 83 |
+## 3D generation pricing
 
-## Upscale and HDR
+Each request generates one GLB mesh. One credit costs $0.01. The cost calculator below does not support 3D generation; use these tables instead.
 
-| Model | Price |
-| --- | --- |
-| [Magnific Precision Upscaler](/models/magnific_precision_upscaler_v2) | 25 credits an image, or 150 over 4,096 pixels |
-| [Nano Banana 3 Upscale](/models/nano_banana_3_upscale) | 6 credits at 2K, 12 at 4K, 35 at 8K |
-| [Magnific Video Upscaler](/models/magnific_video_upscaler_creative) | $0.007 a frame up to 1K, $0.009 at 2K, $0.012 at 4K |
-| [Enhance Frame Rate](/models/enhance_frame_rate) | 1 credit for 2 seconds |
-| [Ruby](/models/ruby) | 20 credits a second, or 40 over 4 megapixels |
+| Model | Credits per mesh |
+| - | - |
+| `trellis_2` | 25 at `resolution: 512`, 30 at `1024` (default), 35 at `1536` |
+| `tripo3d_h3_1` | 10 for text input or 20 for image input, plus texture and geometry options below |
+| `tripo3d_h3_5` | 30 without textures, or 40–60 with textures by texture quality, plus 15 for detailed geometry ([details](#tripo-h3-5-options)) |
+| `hunyuan_3d_3_1_pro` | 38, plus 15 for each enabled option below |
 
-## Characters
+Trellis 2's `textureSize`, `decimationTarget`, and `remesh` settings do not change the price.
 
-| Use | Price |
-| --- | --- |
-| Live session | 2 credits to start, then 2 for every 6 seconds |
-| Video of a character | 1 credit for 3 seconds. A script adds 1 credit for 50 characters. |
+### Tripo H3.1 options
 
-## Recipes
+Add these charges to the text- or image-input base price:
 
-| Recipe | Credits |
-| --- | --- |
-| [Product Ad](/recipes/product-ad) | From 200, for four seconds at 720p |
-| [Product Swap](/recipes/product-swap) | From 212, for four seconds at 720p |
-| [Product UGC](/recipes/product-ugc) | From 192, for four seconds at 720p |
-| [Multi-Shot Video](/recipes/multi-shot-video) | 13 a second at 720p, 17 at 1080p |
-| [Ad Localization](/recipes/ad-localization) | 21 an image |
-| [Marketing Stock Image](/recipes/marketing-stock-image) | 88 for four images at the default quality |
-| [Product Campaign Image](/recipes/product-campaign-image) | 36 an image, and each call makes four |
+| Option | Additional credits |
+| - | - |
+| No textures: `texture: false` and `pbr: false` | 0 |
+| Standard textures: `textureQuality: "standard"` | 10 |
+| Detailed textures: `textureQuality: "detailed"` | 20 |
+| Detailed geometry: `geometryQuality: "detailed"` | 20 |
 
-## Model Routers
+`texture` and `pbr` both default to `true`; PBR enables textures even when `texture` is `false`. Texture quality and geometry quality default to `standard`. Texture quality has no charge when both textures and PBR are disabled.
 
-A [router](/model-routers) adds no charge. You pay the price of the model it picks, and the answer tells you which one and how much.
+Default requests cost **20 credits ($0.20)** from text or **30 credits ($0.30)** from images. Detailed textures and detailed geometry together cost 50 credits from text or 60 from images. Additional reference views do not add charges.
 
-## Work out a price
+### Tripo H3.5 options
 
-Multiply the seconds by the price, then add any input video. For example, five seconds of 4K from Seedance 2.5 costs 550 credits, or $5.50. If you also send a five-second clip as input, it adds 285 credits, so the total is $8.35.
+Tripo H3.5 costs the same for text and image input:
 
-A blocked prompt or input file [uses credits too](/errors/task-failures#safety).
+| Textures | Credits per mesh |
+| - | - |
+| No textures: `texture: false` and `pbr: false` | 30 |
+| Standard textures: `textureQuality: "standard"` | 40 |
+| Detailed textures: `textureQuality: "detailed"` | 50 |
+| Extreme textures: `textureQuality: "extreme"` | 60 |
+
+Detailed geometry (`geometryQuality: "detailed"`) adds 15 credits. As with H3.1, `texture` and `pbr` both default to `true`, and texture quality has no charge when both are disabled. `faceLimit`, `autoSize`, `upscale`, and additional reference views do not change the price.
+
+Default requests cost **40 credits ($0.40)**. Extreme textures with detailed geometry cost the most, at 75 credits ($0.75).
+
+### Hunyuan 3D 3.1 Pro options
+
+| Option | Additional credits |
+| - | - |
+| PBR materials: `enablePbr: true` | 15 |
+| More than one reference image | 15 total, not per image |
+| `faceCount` other than 500,000 | 15 |
+
+The default is `generateType: "Normal"`, `enablePbr: false`, and `faceCount: 500000`. Geometry-only output (`generateType: "Geometry"`) has the same base price and cannot use PBR. Charges are summed and rounded up once to a whole credit: the underlying 37.5-credit base rounds to **38 credits ($0.38)**, or **83 credits ($0.83)** with all three extras.
+
+## Image Generation Pricing
+
+| Model | Pricing |
+| - | - |
+| `gen4_image` | 5 credits per 720p image, or 8 credits per 1080p image |
+| `gen4_image_turbo` | 2 credits per image, any resolution |
+| `muse_image` | 1 credit per image, any resolution |
+| `muse_image_2` | 1 credit per image, multiplied by `outputCount`; reference images add no charge |
+| `grok_imagine_image_2` | 4–8 credits per image, by quality and resolution, plus 1 credit per reference image ([details](#grok-imagine-image-2)) |
+| `krea_image_3` | 6 credits per image, any ratio, thinking mode or variant. Reference images add no charge |
+| `minimax_h3_image` | 3–18 credits per image, or 4–27 with `highspeed: true`, by resolution and reference count ([details](#minimax-h3-image)) |
+| `seedream5.5` | 2 credits per 1K or 1.5K image, 4 credits per 2K image, plus 0.8 credits per reference image ([details](#seedream-5-5)) |
+| `seedream5.5_layers` | 2 credits per 1K or 1.5K image, 4 credits per 2K or auto image, for the base image and each layer ([details](#seedream-5-5-layers)) |
+| `seedream5_pro` | 5 credits per 1K image, 9 credits per 2K image |
+| `seedream5_pro_layers` | 3 credits per 1K or 1.5K image, 5 credits per 2K or auto image, for the base image and each layer ([details](#seedream-5-pro-layers)) |
+| `seedream5_lite` | 4 credits per image, any resolution |
+| `seedream5_flash` | 2 credits per image, any resolution |
+| `gemini_image3_pro` | 20 credits per 1K or 2K image, 40 credits per 4K image |
+| `gemini_image3.1_flash` | 5 credits per 512px image, 7 credits per 1K image, 11 credits per 2K image, 16 credits per 4K image |
+| `gemini_image3.1_flash_lite` | 4 credits per 1K image |
+| `nano_banana_3` | 4 credits per 1K image, 6 credits per 2K image, 12 credits per 4K image, 35 credits per 8K image. Mask edits are billed at the 1K price; SVG designs at 24 credits each |
+| `nano_banana_3_layers` | 24 credits per decomposition, however many layers it returns |
+| `nano_banana_2.1` | 4 credits per 1K image, 6 credits per 2K image, 12 credits per 4K image |
+| `ideogram_4_5` | 1–25 credits per image, by quality ([details](#ideogram-4-5-and-4-0)) |
+| `ideogram_4_0` | 4–11 credits per image, by quality ([details](#ideogram-4-5-and-4-0)) |
+| `ideogram_vector` | 11–35 credits per SVG, by endpoint, quality and references ([details](#ideogram-vector)) |
+| `gpt_image_2` | 1–41 credits per image, by quality and resolution ([details](#gpt-image-2)) |
+| `gpt_image_2_6_flare` | 2–19 credits per PNG, JPEG, or WebP image, plus 1 credit per reference image; GIF and SVG priced separately ([details](#gpt-image-2-6-flare-and-sunburst)) |
+| `gpt_image_2_6_sunburst` | 2–19 credits per PNG, JPEG, or WebP image, plus 1 credit per reference image; GIF and SVG priced separately ([details](#gpt-image-2-6-flare-and-sunburst)) |
+| `gpt_image_2_5_flare` | 1–75 credits per image, by quality, resolution and aspect ratio, plus 1 credit per reference image ([details](#gpt-image-2-5-flare-and-sunburst)) |
+| `gpt_image_2_5_sunburst` | 1–75 credits per image, by quality, resolution and aspect ratio, plus 1 credit per reference image ([details](#gpt-image-2-5-flare-and-sunburst)) |
+| `bria_fibo_1_5` | 5 credits per 1MP image, 10 credits per 4MP image |
+| `bria_fibo_edit_1_5` | 5 credits per image |
+| `gemini_2.5_flash` | 5 credits per image, any resolution |
+
+### Grok Imagine Image 2
+
+`grok_imagine_image_2` is billed as `outputCount × perImage + referenceCount × 1`. Reference images cost 1 credit each and are charged once per request, not per output image — for example, four 1K `medium` images with two references is `4 × 6 + 2` = 26 credits. Default quality is `medium`; anything other than `low` (including an omitted `quality`) bills as `medium`. `auto_1k` and `auto_2k` bill at the 1K and 2K tiers. A plain 1K generation is 6 credits (the minimum charge). With `outputCount` capped at 4 and references at 3, the maximum for a single request is 35 credits.
+
+| Quality | 1K (incl. `auto_1k`) | 2K (incl. `auto_2k`) |
+| - | - | - |
+| `low` | 4 | 6 |
+| `medium` | 6 | 8 |
+
+### MiniMax H3 Image
+
+`minimax_h3_image` is billed as `outputCount` times the credits per image below. `auto_1k`, `auto_2k`, and `auto_4k` use the 1K, 2K, and 4K columns. `highspeed` defaults to false. The rate of every generated image depends on how many reference images the request has, and adding one reference doesn't always change it. For example, one 2K Highspeed image with 4 reference images is 7 credits, and four text-only 4K images are 28 credits. The [cost calculator](https://docs.dev.runwayml.com/guides/pricing#cost-calculator) works this out for any request.
+
+| References | 1K | 2K | 4K | 1K Highspeed | 2K Highspeed | 4K Highspeed |
+| - | - | - | - | - | - | - |
+| 0 | 3 | 3 | 7 | 4 | 4 | 14 |
+| 1 | 3 | 3 | 8 | 5 | 5 | 14 |
+| 2 | 4 | 4 | 8 | 6 | 6 | 15 |
+| 3 | 4 | 5 | 8 | 7 | 7 | 16 |
+| 4 | 5 | 5 | 9 | 7 | 7 | 17 |
+| 5 | 6 | 6 | 10 | 8 | 8 | 18 |
+| 6 | 6 | 7 | 11 | 9 | 9 | 19 |
+| 7 | 7 | 8 | 11 | 10 | 10 | 19 |
+| 8 | 8 | 8 | 12 | 11 | 11 | 20 |
+| 9 | 9 | 9 | 13 | 12 | 12 | 21 |
+| 10 | 9 | 10 | 14 | 13 | 13 | 22 |
+| 11 | 10 | 11 | 14 | 13 | 14 | 23 |
+| 12 | 11 | 12 | 15 | 14 | 14 | 24 |
+| 13 | 12 | 12 | 16 | 15 | 15 | 25 |
+| 14 | 12 | 13 | 17 | 16 | 16 | 25 |
+| 15 | 13 | 14 | 18 | 17 | 17 | 26 |
+| 16 | 14 | 15 | 18 | 18 | 18 | 27 |
+
+### Seedream 5.5
+
+`seedream5.5` is billed as `outputCount × (perImage + referenceCount × 0.8)`, rounded up to a whole credit per request. `auto_1k`, `auto_1.5k` and `auto_2k` bill at the 1K, 1.5K and 2K rates. For example, four 2K images with two reference images is `4 × (4 + 1.6)` = 22.4, charged as 23 credits.
+
+### Seedream 5.5 Layers
+
+`seedream5.5_layers` is billed per returned image, counting the base image and each layer, plus 0.8 credits for the source image, rounded up to a whole credit. A decomposition reserves credits for `maxImages` (default 30), then settles to the images returned. With the default, it reserves 61 credits at 1K or 1.5K and 121 credits at 2K or auto. For example, a 2K decomposition that returns a base image and 8 layers costs 37 credits. A task needs enough credits for the full reservation to start, so set a lower `maxImages` to reserve less.
+
+### Seedream 5 Pro Layers
+
+`seedream5_pro_layers` is billed per returned image, counting the base image and each layer. A decomposition returns at most 17 images (a base image plus 16 layers), so it reserves 51 credits at 1K or 1.5K and 85 credits at 2K or auto, then settles to the images returned. For example, a 2K decomposition that returns a base image and 8 layers costs 45 credits. A task needs enough credits for the full reservation to start.
+
+### Ideogram 4.5 and 4.0
+
+`ideogram_4_5` and `ideogram_4_0` are billed as credits per image × `outputCount`, at any resolution. `ideogram_4_5` defaults to `medium` when generating from reference images and `high` otherwise, including `preciseEdit`; `very_low` requires reference images and is not available with `preciseEdit`. `ideogram_4_0` defaults to `medium`. For example, four `medium` images on `ideogram_4_5` cost 32 credits.
+
+| Quality | `ideogram_4_5` | `ideogram_4_0` |
+| - | - | - |
+| `very_low` | 1 | — |
+| `low` | 4 | 4 |
+| `medium` | 8 | 7 |
+| `high` | 25 | 11 |
+
+### Ideogram Vector
+
+`ideogram_vector` returns one SVG per request. On text to image, it is billed by `quality`, which defaults to `medium`. `high` costs more when the request includes reference images. Converting an image on `POST /v1/image_to_vector` costs 11 credits, for either `vectorizationMode`.
+
+| Request | `ideogram_vector` |
+| - | - |
+| Text to image, `low` | 14 |
+| Text to image, `medium` | 17 |
+| Text to image, `high` | 22 |
+| Text to image, `high` with reference images | 35 |
+| Image to vector | 11 |
+
+### GPT Image 2
+
+`gpt_image_2` is billed as credits per image × `outputCount`. The `auto` resolution is billed at the 4K tier. Default quality is `high`. For example, four 1K `medium` images cost 20 credits.
+
+| Quality | 1K / 2K | 4K (incl. `auto`) |
+| - | - | - |
+| `low` | 1 | 2 |
+| `medium` | 5 | 11 |
+| `high` | 20 | 41 |
+| `auto` | 20 | 41 |
+
+### GPT Image 2.6 Flare and Sunburst
+
+For PNG, JPEG and WebP, `gpt_image_2_6_flare` and `gpt_image_2_6_sunburst` are billed on the tables below, at the same resolutions as [GPT Image 2.5](#gpt-image-2-5-flare-and-sunburst). `high` costs the same as on GPT Image 2.5, and `low` and `medium` cost more. `xhigh` and `max` are not supported. Both models default to `quality: "high"` and `reasoningEffort: "high"`. Reasoning effort does not change the price. `png`, `jpeg` and `webp` output cost the same. GPT Image 2.5's reference charges and `auto` settlement apply, with `outputCount` from 1–10 (default 1) and a minimum of 2 credits per image. With `ratio: "auto"`, the request is charged 9 credits at `low`, 16 at `medium` and 19 at `high` up front. For example, one 1K `high` square PNG with one reference image costs 12 credits.
+
+**1K**
+
+| Quality | 1:1 | 4:5, 5:4 | 3:4, 4:3 | 2:3, 3:2 | 9:16, 16:9 | 21:9 |
+| - | - | - | - | - | - | - |
+| `low` | 5 | 4 | 4 | 3 | 2 | 2 |
+| `medium` | 9 | 6 | 6 | 5 | 4 | 3 |
+| `high` | 11 | 8 | 7 | 6 | 5 | 4 |
+
+**2K**
+
+| Quality | 1:1 | 4:5, 5:4 | 3:4, 4:3 | 2:3, 3:2 | 9:16, 16:9 | 21:9 |
+| - | - | - | - | - | - | - |
+| `low` | 8 | 5 | 5 | 4 | 3 | 3 |
+| `medium` | 13 | 9 | 8 | 7 | 5 | 4 |
+| `high` | 16 | 11 | 10 | 8 | 6 | 5 |
+
+**4K**
+
+| Quality | 1:1 | 4:5, 5:4 | 3:4, 4:3 | 2:3, 3:2 | 9:16, 16:9 | 21:9 |
+| - | - | - | - | - | - | - |
+| `low` | 9 | 8 | 7 | 6 | 5 | 4 |
+| `medium` | 16 | 13 | 12 | 11 | 9 | 6 |
+| `high` | 19 | 15 | 14 | 13 | 11 | 7 |
+
+**GIF output** is priced per animation by `quality` and `frameCount` (default 9). `frameDurationMs` does not change the price. Multiply the table value by `outputCount`.
+
+| Frames | `low` | `medium` | `high` |
+| - | - | - | - |
+| 2–8 | 2 | 4 | 4 |
+| 9–12 | 4 | 7 | 8 |
+| 13–16 | 6 | 10 | 12 |
+
+**SVG output** uses the PNG prices above plus a 50-credit authoring charge per output. With `ratio: "auto"`, the image portion follows the same deposit and settlement rules; the 50-credit charge remains. GIF and SVG do not accept reference images.
+
+### GPT Image 2.5 Flare and Sunburst
+
+`gpt_image_2_5_flare` and `gpt_image_2_5_sunburst` are billed on the tables below, as (credits per image + 1 credit per reference image) × `outputCount` — reference images are charged once per generated image, not once per request. The price per image depends on the quality, the resolution tier and the aspect ratio of `ratio`: square images cost the most, and wider or taller ones cost less. With `ratio: "auto"`, the request is charged the 4K square price up front, then settled at the square price of the tier the image was rendered at. Default quality is `high`. For example, one 2K `high` 16:9 image with two reference images costs 8 credits.
+
+**1K** (1:1: `1920:1920`; 4:5, 5:4: `1536:1920`, `1920:1536`; 3:4, 4:3: `1440:1920`, `1920:1440`; 2:3, 3:2: `1280:1920`, `1920:1280`; 9:16, 16:9: `1088:1920`, `1920:1088`; 21:9: `2048:880`)
+
+| Quality | 1:1 | 4:5, 5:4 | 3:4, 4:3 | 2:3, 3:2 | 9:16, 16:9 | 21:9 |
+| - | - | - | - | - | - | - |
+| `low` | 2 | 1 | 1 | 1 | 1 | 1 |
+| `medium` | 3 | 2 | 2 | 2 | 2 | 1 |
+| `high` | 11 | 8 | 7 | 6 | 5 | 4 |
+| `xhigh` | 19 | 13 | 12 | 10 | 8 | 6 |
+| `max` | 42 | 29 | 26 | 22 | 17 | 12 |
+
+**2K** (1:1: `2560:2560`; 4:5, 5:4: `2048:2560`, `2560:2048`; 3:4, 4:3: `1920:2560`, `2560:1920`; 2:3, 3:2: `1712:2560`, `2560:1712`; 9:16, 16:9: `1440:2560`, `2560:1440`; 21:9: `2912:1248`)
+
+| Quality | 1:1 | 4:5, 5:4 | 3:4, 4:3 | 2:3, 3:2 | 9:16, 16:9 | 21:9 |
+| - | - | - | - | - | - | - |
+| `low` | 2 | 2 | 2 | 1 | 1 | 1 |
+| `medium` | 4 | 3 | 3 | 2 | 2 | 2 |
+| `high` | 16 | 11 | 10 | 8 | 6 | 5 |
+| `xhigh` | 28 | 19 | 17 | 14 | 11 | 8 |
+| `max` | 63 | 43 | 38 | 31 | 24 | 18 |
+
+**4K** (1:1: `2880:2880`; 4:5, 5:4: `2560:3200`, `3200:2560`; 3:4, 4:3: `2448:3264`, `3264:2448`; 2:3, 3:2: `2336:3504`, `3504:2336`; 9:16, 16:9: `2160:3840`, `3840:2160`; 21:9: `3840:1648`)
+
+| Quality | 1:1 | 4:5, 5:4 | 3:4, 4:3 | 2:3, 3:2 | 9:16, 16:9 | 21:9 |
+| - | - | - | - | - | - | - |
+| `low` | 3 | 2 | 2 | 2 | 2 | 1 |
+| `medium` | 5 | 4 | 4 | 4 | 3 | 2 |
+| `high` | 19 | 15 | 14 | 13 | 11 | 7 |
+| `xhigh` | 34 | 27 | 25 | 23 | 19 | 12 |
+| `max` | 75 | 60 | 55 | 50 | 43 | 26 |
+
+## Image Upscale Pricing
+
+| Model | Pricing |
+| - | - |
+| `magnific_precision_upscaler_v2` | 25 credits per image, or 150 credits when output exceeds 4096px |
+| `nano_banana_3_upscale` | 6 credits per 2K image, 12 credits per 4K image, 35 credits per 8K image |
+
+## Video Upscale Pricing
+
+`magnific_video_upscaler_creative` is billed per output frame, not per second of video. Credits = `ceil(USD / 0.01)`, where `USD = rate × fps × duration_seconds`. Minimum 1 credit per generation. When `fpsBoost` is enabled, output frame count may differ from input and affect cost. Frame-rate conversion on the same endpoint is billed separately — see [Enhance Frame Rate pricing](#enhance-frame-rate-pricing).
+
+| Resolution | USD per frame | Example (10s @ 30fps) |
+| - | - | - |
+| `720p`, `1k` | $0.007 | 210 credits |
+| `2k` | $0.009 | 270 credits |
+| `4k` | $0.012 | 360 credits |
+
+## Enhance Frame Rate Pricing
+
+Enhance Frame Rate (`enhance_frame_rate`) converts a video to a target frame rate on `POST /v1/video_upscale`. Billed per second of input.
+
+| Model | Pricing |
+| - | - |
+| `enhance_frame_rate` | 1 credit per 2 seconds |
+
+## SDR to HDR Pricing
+
+Ruby (`ruby`) converts SDR video to true HDR on `POST /v1/video_to_hdr`. Billed per second of output at the source's own resolution.
+
+| Model | Pricing |
+| - | - |
+| `ruby` | 20 credits per second; 40 credits per second when the source is larger than 4 megapixels (roughly 4K) |
+
+## Audio Generation Pricing
+
+| Model | Pricing |
+| - | - |
+| `fish_s2_1_pro` | 4 credits per 1,000 characters (1 credit per 250), rounded up to a whole credit per request (minimum 1 credit) |
+| `fish_drama_3` | 4 credits per 1,000 characters (1 credit per 250), rounded up to a whole credit per request (minimum 1 credit) |
+| `ace_music_v1` | 12 credits per song |
+| `mirelo_sfx_2_1` | 2 credits per second of audio per variant, rounded up to the next credit (minimum 1 credit) |
+| `seed_audio` | 0.25 credits per second (5 credit minimum per generation) |
+| `eleven_v4` | 2.2 credits per 1,000 characters until October 12, 2026 PT, then 5 credits per 1,000 characters (minimum 1 credit) |
+| `eleven_v4_turbo` | 3 credits per 1,000 characters (minimum 1 credit) |
+| `eleven_v3` | 1 credit per 50 characters (minimum 1 credit) |
+| `eleven_multilingual_v2` | 1 credit per 50 characters |
+| `eleven_text_to_sound_v2` | 1 credit per second of requested audio, rounded up (minimum 1 credit). Without `duration`, a 30-credit deposit is held and unused seconds are refunded after generation |
+| `eleven_music_v2_5` | 196 credits per 10 minutes of requested length (about 0.33 credits per second), rounded up to the next credit (minimum 1 credit) |
+| `mirelo_sfx_2_0` | 2 credits per second of audio per variant, rounded up to the next credit (minimum 1 credit) |
+| `eleven_voice_isolation` | 1 credit per 6s of audio |
+| `eleven_voice_dubbing` | 1 credit per 2s of audio |
+| `eleven_multilingual_sts_v2` | 1 credit per 3s of audio |
+
+## Real-time Pricing
+
+| Model | Pricing |
+| - | - |
+| `gwm1_avatars` (real-time sessions) | 2 credits upfront, then 2 credits per 6 seconds |
+| `gwm1_avatars` (avatar videos, `POST /v1/avatar_videos`) | 1 credit per 3 seconds of video. Text scripts add 1 credit per 50 characters, rounded up, for speech generation (2 credit minimum per video) |
+
+## Recipe Pricing
+
+| Recipe | Pricing |
+| - | - |
+| `product_ad` | 720p: 200 credits for a 4 second video, plus 36 credits per additional second. 1080p: 216 credits for a 4 second video, plus 40 credits per additional second. (4 second minimum, 15 second maximum per generation) |
+| `product_swap` | 720p: 212 credits for a 4 second video, plus 36 credits per additional second. 1080p: 228 credits for a 4 second video, plus 40 credits per additional second. (4 second minimum, 15 second maximum per generation) |
+| `product_ugc` | 720p: 192 credits for a 4 second video, plus 36 credits per additional second. 1080p: 208 credits for a 4 second video, plus 40 credits per additional second. (4 second minimum, 15 second maximum per generation) |
+| `multi_shot_video` | 720p: 13 credits per second of video. 1080p: 17 credits per second of video. (5 second minimum, 15 second maximum per generation) |
+| `ad_localization` | 21 credits per localized image |
+| `marketing_stock_image` | 8 credits per call for prompt processing, plus 1–20 credits per generated image by `quality` (same 1K/2K tiers as [Image Generation Pricing](#image-generation-pricing)) × `outputCount`. Default (`outputCount: 4`, `quality: high`): **88 credits** total. |
+| `product_campaign_image` | 36 credits per 1080p image (4 images generated per call) |

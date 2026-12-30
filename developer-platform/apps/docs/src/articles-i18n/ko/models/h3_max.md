@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: MiniMax H3 Max
 summary: 소리가 있는 5~15초 동영상을 저렴하게 만듭니다.
 type: model

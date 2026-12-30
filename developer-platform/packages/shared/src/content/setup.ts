@@ -2,82 +2,59 @@ import { LANGUAGES, type Language } from "../sim/code";
 import type { Translate } from "./translate";
 
 export const SAVE_KEY = 'export RUNWAYML_API_SECRET="your-api-key"';
-/** It takes effect in the next terminal, not in this one. */
-export const SAVE_KEY_WINDOWS = 'setx RUNWAYML_API_SECRET "your-api-key"';
 
-const SDK = {
-  tag: "Official SDK" as const,
-  heading: "Install the SDK",
-  reader:
-    "The SDK reads your key from `RUNWAYML_API_SECRET`. Keep it on your server and out of your code.",
-  clip: "The script prints a link to the finished video.",
-  fail: "The task's status is `FAILED`. The script prints a failure code. Look it up in [Task failures]. Blocked requests can use credits.",
-};
-
-const HTTP = {
-  tag: "HTTP example" as const,
-  reader:
-    "The sample reads your key from `RUNWAYML_API_SECRET`. Keep it on your server and out of your code.",
-  clip: "The link is the first item in `output`.",
-  fail: "The task's status is `FAILED`. Read `failureCode` in the response. Look it up in [Task failures]. Blocked requests can use credits.",
-};
+/** From Runway's Quickstart. */
+const SAVED =
+  "In your own terminal, from your project folder, save the key to a `.env` file and keep that file out of git.";
+const LINK =
+  "The `output` member will contain one or more URLs that link to the result of your generation.";
 
 const NODE = {
-  ...SDK,
-  need: "Install Node 20 or later.",
-  install: "npm install @runwayml/sdk",
-  send: "Generation takes a while, so the API returns a task first. `waitForTaskOutput()` checks it for you and returns when the clip is ready.",
+  tag: "Official SDK" as const,
+  install: "npm install --save @runwayml/sdk",
+  tool: "Call Runway from a JavaScript or TypeScript app or script with the Node SDK.",
+  save: SAVED,
+  send: "The `waitForTaskOutput` method is present on the unawaited response from the `create` methods on `textToImage`, `imageToVideo`, and other endpoints to start generations.",
+  clip: LINK,
+};
+const HTTP = {
+  tag: "HTTP example" as const,
+  tool: "Send HTTP requests yourself, from any language, with nothing to install.",
+  save: SAVED,
+  send: "Start the task. Then check the task with the `id` from the response.",
+  clip: LINK,
 };
 
 export interface LanguageText {
   tag: "Official SDK" | "HTTP example" | "Runway CLI";
-  need: string;
-  reader: string;
-  heading: string;
   install: string;
+  tool: string;
+  save: string;
   send: string;
   clip: string;
-  fail: string;
 }
 
-/** One language choice drives the install step, the code and the text around
- * them. Backticks mark code, and square brackets mark a link. */
+/** What one language choice changes in the prepared answers. The sentences are
+ * Runway's own, from the Quickstart and the SDK page. Backticks mark code. */
 export const BY_LANGUAGE: Record<Language, LanguageText> = {
   cli: {
     tag: "Runway CLI",
-    need: "Install Node 20 or later. If you use Homebrew, you can run `brew install runwayml/tap/runway` instead of the install command below.",
-    reader:
-      "The command line tool reads your key from `RUNWAYML_API_SECRET`. Keep it on your server and out of your code.",
-    heading: "Install the command line tool",
     install: "npm install --global @runwayml/cli",
-    send: "Generation takes a while. The command waits for the result, then saves the clip in the folder you are in.",
-    clip: "Open `output.mp4` in that folder.",
-    fail: "The task's status is `FAILED`. The command stops and prints the code after `Code:`. Look it up in [Task failures]. Blocked requests can use credits.",
+    tool: "The Runway CLI is the simplest and fastest way to get started. Each generation is one command.",
+    save: "The CLI checks the key, saves it to a profile on your computer so every later command can use it, and prints your credit balance.",
+    send: "Use the `generate` command, specifying the model. The CLI waits for the video generation to complete and saves it.",
+    clip: "The CLI waits for the video generation to complete and saves it.",
   },
   python: {
-    ...SDK,
-    need: "Install Python 3.9 or later.",
-    install: "pip install runwayml",
-    send: "Generation takes a while, so the API returns a task first. `wait_for_task_output()` checks it for you and returns when the clip is ready.",
+    ...NODE,
+    install: "pip install runwayml python-dotenv",
+    tool: "Call Runway from a Python app or script with the Python SDK.",
+    send: "The `wait_for_task_output` method is present on the unawaited response from the `create` methods on `text_to_image`, `image_to_video`, and other methods to start generations.",
   },
   typescript: NODE,
   javascript: NODE,
-  go: {
-    ...HTTP,
-    need: "Install Go.",
-    heading: "Check that Go is installed",
-    install: "go version",
-    send: "Generation takes a while, so the API returns a task first. The program checks it every five seconds and stops when the clip is ready.",
-    clip: "The program prints a link to the finished video.",
-    fail: "The task's status is `FAILED`. The program prints a failure code. Look it up in [Task failures]. Blocked requests can use credits.",
-  },
-  curl: {
-    ...HTTP,
-    need: "Open a terminal. macOS, Windows and most Linux systems include curl.",
-    heading: "Check that curl is installed",
-    install: "curl --version",
-    send: "Generation takes a while, so the API returns a task ID first. Put it in the second request and send that every five seconds until `status` is `SUCCEEDED`.",
-  },
+  go: { ...HTTP, install: "go version" },
+  curl: { ...HTTP, install: "curl --version" },
 };
 
 /** One part of the text in every code language, for the browser to pick from. */

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedream 5.5 Layers
 summary: 이미지를 배경과 최대 99개의 레이어로 나눕니다.
 type: model

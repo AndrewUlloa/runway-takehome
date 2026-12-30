@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: MiniMax H3 Image
 summary: 最大4Kの画像を、最大16点の参照画像を使って作ります。
 type: model

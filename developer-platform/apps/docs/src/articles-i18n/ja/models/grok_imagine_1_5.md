@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Grok Imagine Video 1.5
 summary: 1～15秒の音声付き動画を作ります。
 type: model

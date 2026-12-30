@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Eleven v4 Turbo
 summary: 표현력 있는 음성이 더 빨리 시작됩니다.
 type: model

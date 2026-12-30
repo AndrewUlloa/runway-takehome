@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Eleven v4 Turbo
 summary: Fala expressiva que começa antes.
 type: model

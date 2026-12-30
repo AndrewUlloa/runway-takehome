@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Corrija uma tarefa que falhou
 summary: Leia failureCode na tarefa. Ele diz se você deve mudar a requisição ou enviá-la de novo.
 type: guide

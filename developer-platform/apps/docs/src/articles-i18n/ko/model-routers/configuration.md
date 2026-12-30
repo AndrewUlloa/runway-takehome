@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 라우터 설정하기
 summary: 라우터에 ID를 주고, 모델을 고르고, 목표를 하나 정하고, 생성 한 번의 최대 비용을 설정하세요.
 type: guide

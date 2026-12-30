@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedance 2.0 Fast
 summary: Seedance 2.0より速く、480pと720pの動画を作ります。
 type: model

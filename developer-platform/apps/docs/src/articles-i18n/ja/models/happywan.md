@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: HappyWan
 summary: 2～45秒の音声付き動画を、最大50枚の画像を使って作ります。
 type: model

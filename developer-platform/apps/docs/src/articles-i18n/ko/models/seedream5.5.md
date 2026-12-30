@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedream 5.5
 summary: 이미지를 만들고 편집하며, 배경을 투명하게 할 수도 있습니다.
 type: model

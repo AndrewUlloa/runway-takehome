@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Gen-4 Turbo
 summary: Le moyen le plus rapide de Runway pour animer une image.
 type: model

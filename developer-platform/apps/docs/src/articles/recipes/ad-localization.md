@@ -1,12 +1,11 @@
 ---
 title: Ad Localization
-summary: Put the text of an image ad into another language and keep the design.
+summary: The Ad Localization Recipe localizes an existing ad image for a target language — preserving visual creative and layout while adapting on-screen messaging.
 type: recipe
 updated: 2026-12-30
 related:
-  - /recipes/reference-media: Prepare your ad
-  - /recipes/marketing-stock-image: Make a new image
-  - /guides/image: Edit an image with a prompt
+  - /recipes/marketing-stock-image: on-brand stock imagery
+  - /recipes/product-campaign-image: campaign visuals from a product photo
 ---
 
 ```facts
@@ -18,32 +17,35 @@ Version: `2026-06`
 
 ::playground
 
-## What you get
+The **Ad Localization** Recipe localizes an existing ad image for a target language. Provide a reference ad and a `targetLanguage` code — the Recipe returns a localized version that keeps the visual creative and layout while adapting on-screen text.
 
-The same ad with its words in the new language. The picture and layout stay as they were.
+## How it works
 
-> [!WARNING] Check the words
-> Ask someone who reads the language to check the text before you publish, above all prices and legal lines.
+Provide a `referenceImage` of the ad to localize and a `targetLanguage` ISO-style code (for example `ja` for Japanese or `es` for Spanish). The Recipe returns a task you wait on for the localized output image.
 
-## Choose your inputs
+## Inputs
 
-```fields
-referenceImage | object | required | The ad to translate.
-targetLanguage | string | required | A language code, such as `ja`, `es`, `fr`, `de`, `ko`, `pt`, `ar`, `zh` or `zh-Hant`. Write `ja`, not "Japanese".
-version | string | required | `2026-06` or `unsafe-latest`.
-```
+| Input | Required | Description |
+| - | - | - |
+| `version` | Yes | Workflow version. Use a dated version like `2026-06` to pin behavior, or `unsafe-latest` to track the newest stable version. |
+| `referenceImage` | Yes | Reference ad image to localize, as `{ uri }`. |
+| `targetLanguage` | Yes | Target language code — for example `ja`, `es`, `zh`, `zh-Hant`, `fr`, `de`, `ko`, `pt`, `ar`, and others supported by the Recipe. |
 
-## Run it
+`uri` accepts an HTTPS URL, a Runway upload URI, or a [data URI](/assets/inputs#images).
+
+## Example
 
 ::sample ad-localization
 
-To cover several languages, send one request for each. They can [run at the same time](/guides/limits).
+The SDK examples wait for the finished output. With cURL, poll `GET /v1/tasks/{id}` for status and the output image URL — see [Using the API](/guides/using-the-api).
 
-## Get a better result
+## Tips for best results
 
-- Use the largest version of the ad you have, with text that is easy to read.
-- Plain type with strong contrast works better than decorated lettering.
+* Use a high-resolution source ad with readable on-screen text.
+* Pick the `targetLanguage` that matches the market you are localizing for — codes are ISO-style (for example `ja`, not `Japanese`).
+* Source ads with clear typography and contrast localize more reliably than heavily stylized layouts.
+* See [Reference media guidelines](/recipes/reference-media) for image input guidance.
 
-## What it costs
+## Reference
 
-Each language is one image, at 21 credits or $0.21.
+- [Ad Localization API Reference](/api/ad-localization): See the full request and response schema in the interactive explorer.

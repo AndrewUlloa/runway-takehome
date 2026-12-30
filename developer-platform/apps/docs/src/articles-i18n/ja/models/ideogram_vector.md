@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ideogram Vector
 summary: テキストまたは画像から、SVGの絵を作ります。
 type: model

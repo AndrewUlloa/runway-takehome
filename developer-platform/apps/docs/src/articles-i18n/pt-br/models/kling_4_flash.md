@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 4.0 Flash
 summary: Um Kling 4.0 mais rápido, em 720p, de 3 a 20 segundos.
 type: model

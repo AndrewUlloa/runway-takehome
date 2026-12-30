@@ -87,7 +87,7 @@ function sampleOf(id: string) {
     {group.map((block) => {
       switch (block.kind) {
         case "heading": {
-          const Tag = `h${block.depth}` as "h2" | "h3";
+          const Tag = `h${block.depth}` as "h2" | "h3" | "h4";
           return <Tag id={block.heading.id} set:html={block.html} />;
         }
         case "html":
@@ -133,6 +133,17 @@ function sampleOf(id: string) {
             ? <CodeBlock client:load code={only.text} language={only.language} title={only.title} name={names.get(block)} copyLabel={t("Copy {language} code", { language: only.title })} words={words} />
             : <SamplePanel client:load code={code} name={names.get(block)} words={words} />;
         }
+        case "video":
+          return (
+            <iframe
+              class="video"
+              src={`https://www.youtube-nocookie.com/embed/${block.id}`}
+              title={block.title}
+              loading="lazy"
+              allow="encrypted-media; picture-in-picture; web-share"
+              allowfullscreen
+            />
+          );
         case "result":
           return <Result lang={lang} caption={block.caption} />;
         case "facts":

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Crie uma integração
 summary: Coloque um personagem no seu app. Seu servidor inicia a chamada e o navegador entra nela.
 type: guide

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: GPT Image 2
 summary: Crée et retouche des images jusqu’en 4K.
 type: model

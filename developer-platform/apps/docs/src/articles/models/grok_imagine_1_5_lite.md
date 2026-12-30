@@ -1,6 +1,6 @@
 ---
 title: Grok Imagine Video 1.5 Lite
-summary: Quick, low-cost video, 1 to 15 seconds.
+summary: Faster, lower-cost video from text or a start frame, at 480p, 720p, and 1080p.
 type: model
 makes: video
 added: 2026-10-01
@@ -19,13 +19,6 @@ Made by: xAI
 ```
 
 ::playground
-
-## What it does
-
-- [Text to video](/guides/video) from a prompt.
-- [Image to video](/guides/video), with your image as the first frame.
-
-1080p is made at 720p, then enlarged.
 
 ## Input limits
 

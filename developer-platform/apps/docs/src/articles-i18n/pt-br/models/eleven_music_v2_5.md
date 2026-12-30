@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Eleven Music v2.5
 summary: Músicas cantadas e instrumentais de até 10 minutos.
 type: model

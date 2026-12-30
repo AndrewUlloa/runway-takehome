@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedream 5.0 Flash
 summary: 1Kと2Kの画像を安く作ります。
 type: model

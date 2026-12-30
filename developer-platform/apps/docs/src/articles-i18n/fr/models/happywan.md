@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: HappyWan
 summary: Des vidéos avec du son, de 2 à 45 secondes, avec 50 images au maximum.
 type: model

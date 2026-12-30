@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Recipes
 summary: 호출 한 번으로 완성된 광고, 제품 이미지, 여러 장면의 동영상을 만드세요. 중간 단계는 Runway가 이미 해 두었습니다.
 type: concept

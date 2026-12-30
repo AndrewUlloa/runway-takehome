@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Conceitos básicos
 summary: Um avatar é o personagem. Uma sessão é uma chamada com ele. Todo o resto parte desses dois.
 type: concept

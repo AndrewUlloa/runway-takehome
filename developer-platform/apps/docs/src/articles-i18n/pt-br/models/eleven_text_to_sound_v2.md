@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ElevenLabs Sound Effects
 summary: Efeitos sonoros a partir de texto, de até 30 segundos.
 type: model

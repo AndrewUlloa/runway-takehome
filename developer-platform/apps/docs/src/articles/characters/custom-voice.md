@@ -1,73 +1,77 @@
 ---
 title: Custom voices
-summary: Describe a voice or copy one from a recording, then use it for speech or for a character.
+summary: Design or clone a voice, then use it for speech generation or assign it to a Character.
 type: guide
 updated: 2026-12-30
 related:
   - /guides/audio: Everything else you can do with sound
-  - /characters/concepts#the-voice: Ready-made voices
+  - /characters/concepts#voice-configuration: Ready-made voices
   - /policies/usage-rules: Rules for each model
 ---
 
-## Describe a voice
+The Voices API lets you design a voice from a text prompt or clone one from an audio sample. Use a ready voice to generate audio-only speech or assign it to an Avatar.
 
-Say how the voice should sound: its tone, accent, speed and mood. Use at least 20 characters.
+## Voice design
+
+Create a voice by describing the characteristics you want. The prompt should include details like tone, accent, pacing, and personality.
 
 ::sample design-voice
 
-```fields
-name | string | required | What to call the voice. Up to 100 characters.
-from.type | string | required | `text` for a voice you describe.
-from.prompt | string | required | How it should sound.
-from.model | string | required | `eleven_ttv_v3`, which is the newest, or `eleven_multilingual_ttv_v2`.
-```
+| Parameter | Type | Description |
+| - | - | - |
+| `name` | string | A name for the voice (max 100 characters). |
+| `from.type` | `"text"` | Indicates voice design from a text prompt. |
+| `from.prompt` | string | A description of the desired voice characteristics. Must be at least 20 characters. |
+| `from.model` | string | The voice design model. Use `eleven_ttv_v3` (latest) or `eleven_multilingual_ttv_v2`. |
 
-## Copy a voice
+## Voice cloning
 
-Use a clean recording of one person, with little noise and some variety in how they speak.
+Clone a voice from an audio sample. Provide a clear recording with minimal background noise and varied tone for best results.
 
 ::sample clone-voice
 
-| | |
-| --- | --- |
-| Length | 10 seconds to 5 minutes |
-| A web link or an [uploaded file](/assets/uploads) | Up to 10 MB |
-| A data URI | Up to 5 MB |
+The audio sample must be between 10 seconds and 5 minutes long. You can pass a public HTTPS URL or a `runway://` upload URI (up to 10 MB), or a `data:audio/...` data URI (up to 5 MB).
 
-> [!WARNING] Get permission first
-> Only copy a voice when the person has agreed to it.
+## Voice status
 
-## Wait until it's ready
-
-A new voice takes a moment. Check it until its status is `READY`.
+Voice creation is asynchronous. After calling `create`, poll the voice until its status is `READY`.
 
 ::sample voice-status
 
-| | |
-| --- | --- |
-| `PROCESSING` | Still being made |
-| `READY` | You can use it. Play `previewUrl` to hear it. |
-| `FAILED` | Read `failureReason`, then try again |
+| Status | Description |
+| - | - |
+| `PROCESSING` | Voice is being generated. Poll until ready. |
+| `READY` | Voice is ready. A `previewUrl` is available. |
+| `FAILED` | Generation failed. Check `failureReason`. |
 
-## Make speech with it
+## Generating speech with a custom voice
+
+Once a voice is `READY`, use its ID with the [text to speech endpoint](/api/text-to-speech). Custom voices work with `eleven_v4`, `eleven_v4_turbo`, `eleven_v3`, and `eleven_multilingual_v2`.
+
+Send the following request body to `POST /v1/text_to_speech`, replacing the example ID with the `id` returned by the Voices API:
 
 ::sample speech-with-custom-voice
 
-Your own voices work with `eleven_v4`, `eleven_v4_turbo`, `eleven_v3` and `eleven_multilingual_v2`. The voice and the request must belong to the same project.
+The voice must belong to the same API project as the request. Voices that are still `PROCESSING`, have failed, or have been deleted cannot be used for speech generation.
 
-Two things work differently. Speech to speech only takes ready-made voices. Seed Audio copies a voice from a recording you send with each request, so it doesn't use a voice ID.
+The response contains a task ID. Retrieve `GET /v1/tasks/{id}` until its status is `SUCCEEDED`, then read the generated audio URL from `output`. See [task polling and SDK helpers](/api-details/sdks).
 
-## Give it to a character
+Seed Audio uses a `reference-audio` clip instead of a saved voice ID. The speech to speech endpoint accepts preset voices only.
+
+## Assigning a custom voice to an Avatar
+
+Once the voice is ready, assign it to an Avatar by setting the voice type to `custom` and providing the voice ID.
 
 ::sample avatar-set-voice
 
-Or set the voice when you create the character:
+You can also create a new Avatar with a custom voice directly:
 
 ::sample avatar-with-custom-voice
 
-> [!NOTE] No camera or screen
-> A character with a custom voice can't see the person's [camera or screen](/characters/screens).
+## Listing voices
 
-## See all your voices
+Retrieve all custom voices for your project.
 
 ::sample voice-list
+
+You can also manage custom voices through the [Developer Portal](/console/keys). See the [API reference](/api) for all available endpoints.

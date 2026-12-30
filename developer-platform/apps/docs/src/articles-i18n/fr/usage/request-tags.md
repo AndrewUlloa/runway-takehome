@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Étiquettes de requête
 summary: Étiquetez vos requêtes avec un en-tête, puis répartissez vos crédits par équipe, environnement ou campagne.
 type: guide

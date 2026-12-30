@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Mirelo SFX 2.0
 summary: O modelo anterior da Mirelo para efeitos sonoros.
 type: model

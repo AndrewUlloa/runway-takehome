@@ -1,6 +1,6 @@
 ---
-title: Use the API
-summary: Every generation follows the same three steps. Send a request, wait for the task, then download the file.
+title: API Getting Started Guide
+summary: Learn how to use Runway Dev for AI video generation. Follow our step-by-step guide to integrate models from Runway and other leading labs, including ByteDance, Kling, OpenAI and Alibaba, into your apps.
 type: concept
 updated: 2026-12-30
 related:
@@ -9,55 +9,148 @@ related:
   - /api-details/sdks: Wait for a result with one method
 ---
 
-## How a request works
+Before starting, you will need to create a [Runway Dev account](/guides/setup).
 
-You send a model name and its inputs. The API answers with a task ID, not a file. You read the task until it ends, then download what it made.
+## Talking to the API
 
-```states
-# You send
-POST: A model and its inputs
-# Runway works
-Task ID: Read it every five seconds
-# You download
-output: Links that last 24 to 48 hours
+You can use the [Playground](/playground) to test your code, or follow the examples below to get started.
+
+**Generating Video**
+
+In this example, we'll use the `seedance2_5` model to generate a video from an image using the text prompt "A timelapse on a sunny day with clouds flying by". When building this into your app, you'll want to replace the `promptImage` with a URL of an image and a `promptText` with your own text prompt.
+
+**Node**
+
+First, you'll want to install the Runway SDK. You can do this with npm:
+
+```sh Terminal
+npm install --save @runwayml/sdk
 ```
 
-Three things go with every HTTP request. The SDKs add them for you. [Authentication](/guides/authentication) covers the key.
-
-| | |
-| --- | --- |
-| Address | `https://api.dev.runwayml.com/v1` |
-| `Authorization` | `Bearer` and your key, from `RUNWAYML_API_SECRET` |
-| `X-Runway-Version` | `2024-11-06` |
-
-## Turn an image into a video
-
-Send a link to the image in `promptImage` and describe the movement in `promptText`. This sample uses Seedance 2.5.
+In your code, you can now import the SDK and start making requests:
 
 ::sample image-link-to-video
 
-## Send a file instead of a link
+**Python**
 
-For an image on your own disk, send the file itself as a data URI. It can be up to 5 MB once encoded. For anything larger, [upload it first](/assets/uploads).
+First, you'll want to install the Runway SDK. You can do this with pip:
+
+```sh Terminal
+pip install runwayml
+```
+
+In your code, you can now import the SDK and start making requests:
+
+```python Python
+from runwayml import RunwayML, TaskFailedError
+
+client = RunwayML()
+
+# Create a new image-to-video task using the "seedance2_5" model
+try:
+  task = client.image_to_video.create(
+    model='seedance2_5',
+    # Point this at your own image file
+    prompt_image='https://upload.wikimedia.org/wikipedia/commons/8/85/Tour_Eiffel_Wikimedia_Commons_(cropped).jpg',
+    prompt_text='A timelapse on a sunny day with clouds flying by',
+    ratio='1280:720',
+    duration=5,
+  ).wait_for_task_output()
+
+  print('Task complete:', task)
+except TaskFailedError as e:
+  print('The video failed to generate.')
+  print(e.task_details)
+```
+
+**cURL**
+
+If you're not ready to start writing code, you can test the API with cURL.
+
+```sh cURL
+# Replace the example URL below with your own image URL
+curl -X POST https://api.dev.runwayml.com/v1/image_to_video \
+  -d '{
+    "promptImage": "https://upload.wikimedia.org/wikipedia/commons/8/85/Tour_Eiffel_Wikimedia_Commons_(cropped).jpg",
+    "promptText": "A timelapse on a sunny day with clouds flying by",
+    "model": "seedance2_5",
+    "ratio": "1280:720",
+    "duration": 5
+  }' \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+This command will start an image-to-video task using the "seedance2_5" model. You'll see a JSON response with the task ID printed in your terminal, which you can use to fetch the task status.
+
+### Uploading base64 encoded images as data URIs
+
+You can also upload base64 encoded images (as a data URI) instead of pointing to an external URL. This can be useful if you're working with a local image file and want to avoid an extra network round trip to upload the image.
+
+To do this, simply pass the base64 encoded image string as a data URI in the `promptImage` field instead of a URL. For more information about file types and size limits, see the [Inputs](/assets/inputs) page.
 
 ::sample image-file-to-video
 
-## Start from text alone
+### Text-to-video (without an input image)
 
-Without an image, use `POST /v1/text_to_video`. Leave out `promptImage`, which only `POST /v1/image_to_video` accepts and which it requires.
+Seedance 2.5 also generates video from text alone, without an input image. Send text-only requests to `POST /v1/text_to_video` (`client.textToVideo` in Node, `client.text_to_video` in Python). `POST /v1/image_to_video` requires `promptImage`.
 
 ::sample home-text-to-video
 
-## Make an image from references
+**Generating Images**
 
-Give each reference image a `tag`, then name it in the prompt with an `@`. Here one image is the subject and the other sets the style.
+In this example, we'll use the `gen4_image` model to generate an image of the Eiffel Tower rendered in the style of the painting Starry Night. To do this, we'll pass in reference images of the Eiffel Tower and Starry Night, and use the `promptText` to specify that we want the Eiffel Tower rendered in the style of Starry Night. Reference images can be referenced in the text prompt using at-mention syntax referencing the `tag` of the reference image.
 
 ::sample image-with-references
 
-A reference can also be a file. An image without a tag still guides the style of the result.
+**cURL**
+
+If you're not ready to start writing code, you can test the API with cURL.
+
+```sh cURL
+# Replace the example URL below with your own image URL
+curl -X POST https://api.dev.runwayml.com/v1/text_to_image \
+  -d '{
+    "promptText": "@EiffelTower painted in the style of @StarryNight",
+    "model": "gen4_image",
+    "ratio": "1920:1080",
+    "referenceImages": [
+      {
+        "uri": "https://upload.wikimedia.org/wikipedia/commons/8/85/Tour_Eiffel_Wikimedia_Commons_(cropped).jpg",
+        "tag": "EiffelTower"
+      },
+      {
+        "uri": "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/1513px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+        "tag": "StarryNight"
+      }
+    ]
+  }' \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+### Uploading base64 encoded images as data URIs {#uploading-base64-encoded-images-as-data-uris-1}
+
+You can also upload base64 encoded images (as a data URI) instead of pointing to an external URL. This can be useful if you're working with a local image file and want to avoid an extra network round trip to upload the image.
+
+To do this, simply pass the base64 encoded image string as a data URI in the `uri` of a `referenceImage` object instead of a URL. For more information about file types and size limits, see the [Inputs](/assets/inputs) page.
+
+In this example, we'll use the `gen4_image` model to generate an image of a bunny facing the camera. We provide a reference image of a rabbit that we use at-mention syntax to reference in the `promptText`. We also provide an untagged reference image that the model will use to style the output image with.
 
 ::sample image-with-file-reference
 
-## Say what a request was for
+## Request tags
 
-Add an `X-Runway-Tags` header, such as `team:growth,env:prod`, to split your credit use by team or environment later. See [Request tags](/usage/request-tags).
+You can set custom tags via the `X-Runway-Tags` header to attribute a request's credits to things like a team, environment, or project.
+
+```sh Request tags
+-H "X-Runway-Tags: team:growth,env:prod"
+```
+
+In the SDK, pass that header on the request options (`headers` in Node, `extra_headers` in Python). See [Request tags](/usage/request-tags) for the tag rules and for reading the labels back from credit usage.
+
+## Additional Resources
+
+* **[Runway Skills Repository](https://github.com/runwayml/skills)** - tools, code examples, and agent skills for Runway Dev

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Eleven v3
 summary: Une parole expressive, à partir de scripts de 5 000 caractères au maximum.
 type: model

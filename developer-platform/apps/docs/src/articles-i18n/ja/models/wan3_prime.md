@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: WAN 3.0 Prime
 summary: WAN 3.0をより速くしたモデルです。
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedance 2.0
 summary: 최대 4K, 4~15초 동영상을 만듭니다.
 type: model

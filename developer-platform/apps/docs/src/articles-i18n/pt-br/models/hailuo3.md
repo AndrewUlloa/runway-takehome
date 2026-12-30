@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: MiniMax H3
 summary: Vídeo que segue imagens, clipes e som.
 type: model

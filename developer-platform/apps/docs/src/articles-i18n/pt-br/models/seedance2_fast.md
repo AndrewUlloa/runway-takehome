@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedance 2.0 Fast
 summary: O Seedance 2.0 para vídeos mais rápidos, em 480p e 720p.
 type: model

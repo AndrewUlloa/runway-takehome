@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 3.0 Standard
 summary: テキストまたは画像から、3～15秒の720p動画を作ります。
 type: model

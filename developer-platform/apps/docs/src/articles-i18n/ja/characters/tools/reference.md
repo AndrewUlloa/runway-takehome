@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ツールのリファレンス
 summary: ツールの上限、過去の通話の読み方、ツールが動かないときの対応をまとめています。
 type: reference

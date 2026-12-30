@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Grok Imagine Video 1.5 Lite
 summary: 1~15초 동영상을 빠르고 저렴하게 만듭니다.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedream 5.0 Lite
 summary: テキスト、または最大14点の参照画像から画像を作ります。
 type: model

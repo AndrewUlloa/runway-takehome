@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Characters
 summary: Um personagem que fala, ao vivo ou em um vídeo.
 type: model

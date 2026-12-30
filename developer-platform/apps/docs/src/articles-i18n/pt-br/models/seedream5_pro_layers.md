@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedream 5 Pro Layers
 summary: Separa uma imagem em um fundo e até 16 camadas.
 type: model

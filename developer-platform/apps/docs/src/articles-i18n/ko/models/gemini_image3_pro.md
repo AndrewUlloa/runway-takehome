@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana Pro
 summary: 참조 이미지를 최대 14장 써서 최대 4K 이미지를 만듭니다.
 type: model

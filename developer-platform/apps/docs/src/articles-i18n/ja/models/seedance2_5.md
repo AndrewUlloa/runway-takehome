@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedance 2.5
 summary: 多くの参照素材を使って、最長30秒、最大4Kの動画を作ります。
 type: model

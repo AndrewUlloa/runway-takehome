@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ideogram 4.5
 summary: 글자가 또렷한 이미지를 만들고 세심하게 편집합니다.
 type: model

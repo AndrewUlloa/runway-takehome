@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 利用ティア
 summary: ティアによって、同時に実行できるタスク数、1日に作れる数、使える金額が決まります。
 type: reference

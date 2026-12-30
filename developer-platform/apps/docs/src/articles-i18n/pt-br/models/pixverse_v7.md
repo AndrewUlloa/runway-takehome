@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: PixVerse V7
 summary: Vídeo de até 60 segundos, com som se você quiser.
 type: model

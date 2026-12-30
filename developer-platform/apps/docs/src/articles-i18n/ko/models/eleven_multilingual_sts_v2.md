@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Multilingual Speech to Speech
 summary: 감정은 그대로 두고 목소리를 바꿉니다.
 type: model

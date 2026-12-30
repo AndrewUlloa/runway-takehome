@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedream 5.5
 summary: Crée et retouche des images, avec un fond transparent si besoin.
 type: model

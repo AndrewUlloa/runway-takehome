@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedream 5.5 Layers
 summary: 画像を、背景と最大99枚のレイヤーに分けます。
 type: model

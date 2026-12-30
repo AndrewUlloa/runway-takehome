@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana Pro
 summary: 最大4Kの画像を、最大14点の参照画像を使って作ります。
 type: model

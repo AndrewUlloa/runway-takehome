@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Muse Video 2
 summary: 소리가 있는 720p 동영상을 4~30초 길이로 만듭니다.
 type: model

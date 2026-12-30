@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana
 summary: 画像を均一料金で作成、編集します。
 type: model

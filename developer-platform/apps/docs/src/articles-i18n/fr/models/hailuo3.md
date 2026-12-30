@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: MiniMax H3
 summary: Des vidéos qui suivent des images, des clips et du son.
 type: model

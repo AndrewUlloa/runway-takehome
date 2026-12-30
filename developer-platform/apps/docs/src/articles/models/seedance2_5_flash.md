@@ -1,6 +1,6 @@
 ---
 title: Seedance 2.5 Flash
-summary: Seedance 2.5 for less, at 480p and 720p.
+summary: A faster, lower-cost Seedance 2.5 for video up to 30 seconds at 480p and 720p, with image, video, and audio references.
 type: model
 makes: video
 added: 2026-11-16
@@ -20,14 +20,7 @@ Made by: ByteDance
 
 ::playground
 
-## What it does
-
-- [Text to video](/guides/video) from a prompt.
-- [Image to video](/guides/video), with your image as the first or last frame.
-- Video to video, which changes a video or follows it.
-- [Edit a video or carry it on](/guides/video#edit-a-video-you-have), with `mode` set to `edit` or `extend`.
-
-It has no drafts, 1080p or 4K. Use [Seedance 2.5](/models/seedance2_5) for those.
+- [Guide](https://help.runwayml.com/hc/en-us/articles/50488490233363-Creating-with-Seedance-2-0)
 
 ## Input limits
 

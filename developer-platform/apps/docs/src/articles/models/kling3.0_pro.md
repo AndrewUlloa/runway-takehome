@@ -1,6 +1,6 @@
 ---
 title: Kling 3.0 Pro
-summary: 1080p video from text or an image, 3 to 15 seconds.
+summary: 1080p text and image to video, 3–15 seconds, with optional audio and multishot prompts.
 type: model
 makes: video
 added: 2026-10-13
@@ -19,13 +19,6 @@ Made by: Kling
 ```
 
 ::playground
-
-## What it does
-
-- [Text to video](/guides/video) from a prompt.
-- [Image to video](/guides/video), with your image as the first or last frame.
-
-Sound is on unless you set `audio` to `false`.
 
 ## Input limits
 

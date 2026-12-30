@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Workflows
 summary: Créez plusieurs étapes dans l’application Runway, publiez-les, puis lancez-les toutes avec une seule requête.
 type: concept

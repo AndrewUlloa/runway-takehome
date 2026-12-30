@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Fish Audio Drama 3
 summary: 한 줄씩 연출하는 음성입니다.
 type: model

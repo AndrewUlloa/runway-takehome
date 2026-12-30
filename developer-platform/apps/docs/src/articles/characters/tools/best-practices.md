@@ -1,47 +1,128 @@
 ---
-title: Tool best practices
-summary: Write names, descriptions and values that a character understands every time.
+title: Best practices
+summary: Writing effective descriptions, parameter schemas, and prompting tips for reliable tool calls.
 type: guide
 updated: 2026-12-30
 related:
-  - /characters/tools/reference: Every limit
-  - /characters/tools: Choose the kind of tool
+  - /characters/tools/client-tools: Fire-and-forget tools that drive your UI — modals, navigation, and Page Actions.
+  - /characters/tools/server-tools: Tools executed on your server whose results feed back into the conversation.
 ---
 
-## Say when to use it
+Tips for writing reliable tool definitions, staying within limits, and debugging when things go wrong.
 
-The character only knows what the description says. Name the moment, not just the action.
+## Writing effective descriptions
 
-| Instead of | Write |
-| --- | --- |
-| Gets order info | Look up an order when someone asks about delivery or tracking. Returns its status and arrival date. |
-| The ID | The order ID the person says, such as ORD-12345 |
+The `description` field on both tools and parameters is how the model decides **when** to invoke a tool and **what arguments** to pass. Vague descriptions lead to missed or incorrect invocations.
 
-## Use the personality too
+```ts Be specific about when the tool should be used:
+// ✅ Good — the model knows exactly when to call this
+{
+  name: 'check_order_status',
+  description: 'Look up a customer order by ID when the user asks about delivery, tracking, or order updates. Returns the current status and estimated arrival date.',
+}
 
-With several tools, tell the character how to work with them. For example: look up an order before you answer, and read the order ID back first.
+// ❌ Bad — too vague for reliable invocation
+{
+  name: 'check_order_status',
+  description: 'Checks orders',
+}
+```
 
-## Describe each value
+```ts Be specific about parameter formats:
+// ✅ Good — tells the model what to extract from conversation
+{
+  type: 'string',
+  name: 'order_id',
+  description: 'The order ID mentioned by the user, typically in the format ORD-12345',
+}
 
-| | |
-| --- | --- |
-| `string` | Words, such as `"ORD-12345"`. Add `enum` to allow only certain ones. |
-| `integer` | A whole number, such as `42` |
-| `number` | Any number, such as `3.14` |
-| `boolean` | `true` or `false` |
-| `array` | A list. Say what kind of item it holds. |
-| `object` | A group of named values, each described the same way |
+// ❌ Bad — leaves the model guessing
+{
+  type: 'string',
+  name: 'id',
+  description: 'The ID',
+}
+```
 
-Each value needs a `type`, a `name` and a `description`. It's required unless you set `required` to `false`.
+### Use personality to guide invocation
 
-This session uses all of them, with a personality that says when to use each tool:
+Your Character's `personality` field can include instructions about when and how to use tools. This is especially useful when the Character has multiple tools and you want predictable behavior:
+
+```ts TypeScript
+await client.realtimeSessions.create({
+  model: 'gwm1_avatars',
+  avatar: { type: 'custom', avatarId },
+  personality: `You are a helpful shopping assistant.
+
+When the user asks about an order, use check_order_status to look up the details before answering.
+When the user asks about products, use search_catalog to find relevant items.
+Always confirm the order ID before looking it up.`,
+  tools: [/* ... */],
+});
+```
+
+## Parameter schema reference
+
+Tools accept a `parameters` array where each entry describes one argument. Six types are supported:
+
+### Basic types
+
+| Type | Description | Example value |
+| - | - | - |
+| `string` | Text value | `"ORD-12345"` |
+| `integer` | Whole number | `42` |
+| `number` | Decimal number | `3.14` |
+| `boolean` | True/false | `true` |
+
+Each parameter requires a `type`, `name`, and `description`. Set `required: false` to make a parameter optional (defaults to `true`). See the [API reference](/api) for the full schema.
+
+### String with enum
+
+String parameters can include an `enum` to restrict values:
+
+```ts TypeScript
+{
+  type: 'string',
+  name: 'priority',
+  description: 'Urgency level for the support ticket',
+  enum: ['low', 'medium', 'high', 'critical'],
+}
+```
+
+### Array
+
+Array parameters specify the type of each element:
+
+```ts TypeScript
+{
+  type: 'array',
+  name: 'tags',
+  description: 'Keywords to tag the support ticket with',
+  items: { type: 'string' },
+}
+```
+
+Array items can be `string`, `integer`, `number`, or `boolean`.
+
+### Object
+
+Object parameters define nested properties — each one follows the same schema as a top-level parameter:
+
+```ts TypeScript
+{
+  type: 'object',
+  name: 'address',
+  description: 'Shipping address for the order',
+  properties: [
+    { type: 'string', name: 'street', description: 'Street address' },
+    { type: 'string', name: 'city', description: 'City name' },
+    { type: 'string', name: 'zip', description: 'ZIP or postal code' },
+  ],
+}
+```
+
+### Complete example
+
+Here's a tool with a mix of parameter types:
 
 ::sample session-with-ticket-tool
-
-## Test it by talking
-
-1. Ask in three different ways, and check that the tool runs each time.
-2. Ask for something close to it, and check that the tool doesn't run.
-3. Leave out a value, and check that the character asks for it.
-
-Then [read the call](/characters/tools/reference#read-past-calls) to see what the character sent.

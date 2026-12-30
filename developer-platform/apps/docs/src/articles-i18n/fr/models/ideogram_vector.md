@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ideogram Vector
 summary: Des dessins SVG à partir d’un texte ou d’une image.
 type: model

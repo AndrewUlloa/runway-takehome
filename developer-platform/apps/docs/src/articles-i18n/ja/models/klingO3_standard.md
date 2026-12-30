@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling O3 Standard
 summary: 参照画像に沿った720p動画も作れます。
 type: model

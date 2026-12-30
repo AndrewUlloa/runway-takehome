@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: GPT Image 2.6 Flare
 summary: Des images rapides jusqu’en 4K, et aussi des GIF et des SVG.
 type: model

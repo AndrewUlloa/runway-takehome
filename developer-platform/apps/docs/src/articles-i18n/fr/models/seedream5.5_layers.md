@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedream 5.5 Layers
 summary: Sépare une image en un fond et 99 calques au maximum.
 type: model

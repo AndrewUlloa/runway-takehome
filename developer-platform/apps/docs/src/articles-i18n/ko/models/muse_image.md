@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Muse Image
 summary: 텍스트나 참조 이미지로 이미지를 저렴하게 만듭니다.
 type: model

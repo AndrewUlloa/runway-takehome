@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: サーバーツール
 summary: キャラクターがあなたのサーバーで情報を調べ、その答えを話せるようにします。
 type: guide

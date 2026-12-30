@@ -1,27 +1,50 @@
 ---
-title: Runway로 개발하기
-summary: 내 코드로 동영상, 이미지, 오디오, 3D를 만드세요.
-description: Runway API로 동영상, 이미지, 오디오, 3D를 만들기 위한 가이드, 모델, 레시피.
+title: API 문서
+summary: Runway Dev를 사용하면 Runway와 Kling, Seedance, GPT Image 등 다른 연구소의 동영상, 이미지, 오디오 모델을 하나의 API로 앱, 제품, 플랫폼, 웹사이트에 바로 넣을 수 있습니다. [지금 시작하기](/sign-up).
+description: Runway Dev의 전체 문서입니다. AI 동영상 생성을 앱과 제품에 통합하기 위한 가이드, 레퍼런스, 자료를 찾아보세요.
 type: home
 updated: 2026-12-30
 ---
 
 ```cards
-[첫 결과 만들기](/guides/quickstart): 프롬프트 하나를 보내고 5초짜리 클립을 다운로드하세요. {first-result}
-[모델 선택하기](/guides/choose-a-model): 모델 91개의 가격, 길이, 입력을 비교하세요. {choose-a-model-card}
-[바뀐 내용 보기](/releases): 새 모델과 기능, 곧 종료되는 항목을 확인하세요. {what-changed}
+[빠른 시작](/guides/quickstart): 몇 단계로 첫 이미지와 동영상을 생성하세요 {first-result}
+[모델](/guides/models): 사용할 수 있는 모델과 세부 정보 보기 {choose-a-model-card}
+[API 변경 내역](/releases): Runway Dev의 새 모델과 기능. 검색, 필터, RSS 피드를 제공합니다. {what-changed}
 ```
 
-## 문서 둘러보기 {#browse-the-docs}
+## 개발 시작하기 {#start-building}
+
+```cards
+[플러그인 설치](/guides/plugin): Runway Dev로 개발하도록 Codex, Cursor, Claude Code 또는 Grok Bot을 설정하세요
+[API 사용하기](/guides/using-the-api): Runway Dev에서 첫 생성을 만드세요
+[API 레퍼런스](/api): API와 상호작용하는 방법 알아보기
+[출시 체크리스트](/guides/go-live): 통합 기능의 출시를 준비하세요
+[Runway 에이전트 스킬](https://github.com/runwayml/skills): Runway Dev용 커뮤니티 도구, 예제, 에이전트 스킬
+```
 
 ::browse
 
-## AI 도구로 개발하기 {#build-with-an-ai-tool}
+## 빠른 시작 {#quickstart}
 
-```cards
-[플러그인 설치](/guides/plugin): 코딩 에이전트에 Runway 스킬을 추가하세요.
-[MCP 연결](/guides/mcp): 에이전트가 작업, 가격, 한도를 조회할 수 있게 하세요.
-```
+[빠른 시작](/guides/quickstart)을 따라 하거나 아래 Seedance 2.5 모델 사용 예제로 바로 시작하세요.
+
+::sample home-text-to-video
+
+## 엔터프라이즈 규모 {#enterprise-scale}
+
+세계 최대의 소비자 기술 기업들이 Runway Dev를 사용해 사용자를 위한 수백만 개의 동영상을 안정적으로 생성해 왔습니다.
+
+[셀프서비스 등급](/usage/tiers#usage-tiers)보다 높은 사용량이 필요하면 개발자 포털의 사용량 페이지에서 예외 요청을 제출할 수 있습니다.
+
+### 엔터프라이즈 혜택 {#enterprise-benefits}
+
+더 높은 사용량 한도 외에도 엔터프라이즈 고객은 다음 혜택을 받습니다.
+
+- Slack(또는 이메일) 채널을 통한 더 빠른 지원
+- 새 기능에 가장 먼저 접근
+- 제품 피드백과 기능 요청을 직접 전달할 수 있는 창구
+- 구현 및 사용 팁
+- 맞춤 결제 조건
 
 ## 최근 변경 사항 {#latest-changes}
 

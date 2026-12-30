@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 参照メディア
 summary: 結果の大部分は、送る写真と動画で決まります。準備のしかたを紹介します。
 type: guide

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Veo 3.1
 summary: Des vidéos avec du son et de la parole, jusqu’à 8 secondes.
 type: model

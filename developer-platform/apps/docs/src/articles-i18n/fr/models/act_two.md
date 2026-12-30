@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Act-Two
 summary: Anime un personnage avec les mouvements d’une personne filmée dans votre vidéo.
 type: model

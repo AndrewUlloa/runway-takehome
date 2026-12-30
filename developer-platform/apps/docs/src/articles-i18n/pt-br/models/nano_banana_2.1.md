@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana 2.1
 summary: Cria e edita imagens de 1K a 4K.
 type: model

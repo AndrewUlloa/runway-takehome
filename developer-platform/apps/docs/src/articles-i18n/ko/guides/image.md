@@ -27,7 +27,7 @@ related:
 
 ## 참조 이미지 사용하기 {#use-reference-images}
 
-인물, 제품, 스타일 사진을 `referenceImages`에 추가하세요. 각각에 `tag`를 붙이고 프롬프트에서 `@`와 함께 쓰세요. [참조 이미지로 이미지 만들기](/guides/using-the-api#make-an-image-from-references)를 확인하세요.
+인물, 제품, 스타일 사진을 `referenceImages`에 추가하세요. 각각에 `tag`를 붙이고 프롬프트에서 `@`와 함께 쓰세요. [Generating Image](/guides/using-the-api#talking-to-the-api)를 확인하세요.
 
 모든 모델이 태그를 읽는 것은 아닙니다. GPT Image 2.6, Seedream 5.5, Krea Image 3, MiniMax H3 Image는 대신 사진의 순서를 따릅니다.
 

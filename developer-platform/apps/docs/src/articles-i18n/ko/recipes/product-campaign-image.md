@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Product Campaign Image
 summary: 제품 사진 한 장과 짧은 브리프로 캠페인 이미지 네 장을 만드세요.
 type: recipe

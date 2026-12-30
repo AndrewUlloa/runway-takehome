@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedream 5.5
 summary: Cria e edita imagens, com opção de fundo transparente.
 type: model

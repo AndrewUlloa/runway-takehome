@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 4.0 Flash
 summary: Kling 4.0をより速くしたモデルです。720pで3～20秒の動画を作ります。
 type: model

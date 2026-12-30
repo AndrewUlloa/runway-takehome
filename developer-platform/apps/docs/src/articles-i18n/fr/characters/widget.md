@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Widget intégré
 summary: Ajoutez un personnage à n’importe quelle page web avec une ligne de code. Aucun serveur n’est nécessaire.
 type: guide

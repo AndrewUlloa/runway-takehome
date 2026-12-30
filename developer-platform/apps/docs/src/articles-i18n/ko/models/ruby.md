@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ruby
 summary: 일반 동영상을 HDR로 바꿉니다.
 type: model

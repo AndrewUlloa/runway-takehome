@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Multilingual v2
 summary: 最大1,000文字の台本を、自然な声で読み上げます。
 type: model

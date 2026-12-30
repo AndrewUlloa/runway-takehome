@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 4.5
 summary: 소리가 있는 3~45초 동영상을 만들며, 저렴한 초안도 만들 수 있습니다.
 type: model

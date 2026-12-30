@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana 3 Layers
 summary: Separa uma imagem em camadas transparentes que você pode editar.
 type: model

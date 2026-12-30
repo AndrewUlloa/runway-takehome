@@ -1,6 +1,6 @@
 ---
 title: Nano Banana 2 Lite
-summary: Makes and edits 1K images at one price.
+summary: Image generation and reference-guided editing at 1K resolution.
 type: model
 makes: image
 added: 2026-10-21
@@ -18,10 +18,6 @@ Made by: Google
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
 
 ## Input limits
 

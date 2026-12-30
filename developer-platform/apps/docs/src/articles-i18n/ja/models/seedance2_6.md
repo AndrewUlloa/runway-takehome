@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedance 2.6
 summary: 最長30秒、最大4Kの音声付き動画を作ります。
 type: model

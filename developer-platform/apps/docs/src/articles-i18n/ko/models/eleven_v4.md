@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Eleven v4
 summary: 태그로 연출하는 표현력 있는 음성입니다.
 type: model

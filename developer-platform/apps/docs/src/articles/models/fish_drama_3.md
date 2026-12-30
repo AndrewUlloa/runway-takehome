@@ -1,6 +1,6 @@
 ---
 title: Fish Audio Drama 3
-summary: Speech you direct line by line.
+summary: Expressive speech you direct line by line with bracketed cues like [small laugh] or whispered words, in scripts up to 5,000 characters.
 type: model
 makes: audio
 added: 2026-12-17
@@ -18,11 +18,6 @@ Made by: Fish Audio
 ```
 
 ::playground
-
-## What it does
-
-- [Speech](/guides/audio) from a script.
-- Cues in brackets, such as `[small laugh]`.
 
 ## Input limits
 

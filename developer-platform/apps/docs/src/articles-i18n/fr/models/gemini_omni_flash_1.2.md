@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Gemini Omni 1.2 Flash
 summary: Crée, modifie et prolonge des vidéos, jusqu’en 4K.
 type: model

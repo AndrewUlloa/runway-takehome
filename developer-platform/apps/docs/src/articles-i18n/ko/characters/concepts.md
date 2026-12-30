@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 핵심 개념
 summary: 아바타는 캐릭터입니다. 세션은 그 캐릭터와의 통화 한 번입니다. 나머지는 모두 이 두 가지에서 나옵니다.
 type: concept

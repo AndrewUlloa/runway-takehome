@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: HappyWan
 summary: 이미지를 최대 50장 써서 소리가 있는 2~45초 동영상을 만듭니다.
 type: model

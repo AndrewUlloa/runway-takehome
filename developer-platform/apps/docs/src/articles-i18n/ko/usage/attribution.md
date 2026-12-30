@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 출처 표시
 summary: 사람들이 앱을 사용한다면 runway.com 링크와 함께 "Powered by Runway"를 표시하세요.
 type: policy

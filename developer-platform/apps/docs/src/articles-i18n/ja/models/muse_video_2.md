@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Muse Video 2
 summary: 音声付きの720p動画を、4～30秒で作ります。
 type: model

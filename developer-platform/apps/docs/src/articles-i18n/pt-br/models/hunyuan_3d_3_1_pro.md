@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Hunyuan 3D 3.1 Pro
 summary: Objetos 3D a partir de texto ou de até 8 vistas.
 type: model

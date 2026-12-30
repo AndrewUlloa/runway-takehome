@@ -7,7 +7,7 @@ import { textIn, wordsWith } from "../../api/text";
 import { anchorOf } from "../../content/anchors";
 import { resolve } from "../../content/pages";
 import PageFoot from "../docs/PageFoot.astro";
-import Rich from "../docs/Rich.astro";
+import Described from "./Described.astro";
 import Frame from "./Frame.astro";
 import { CODE_WORDS, ReferenceCode } from "./ReferenceCode";
 import { RESPONSE_WORDS, ResponseExample } from "./ResponseExample";
@@ -53,7 +53,7 @@ const [first] = referenceIn(lang);
       {headers.map(({ name, required, text }) => (
         <div>
           <dt><code>{name}</code><span>string</span>{required && <em>{t("Required")}</em>}</dt>
-          <dd><Rich text={text} /></dd>
+          <dd><Described text={text} lang={lang} /></dd>
         </div>
       ))}
     </dl>
@@ -62,14 +62,14 @@ const [first] = referenceIn(lang);
   <section>
     <h2 id="basics">{t("Basics")}</h2>
     <dl class="rows">
-      {basics.map(({ label, text }) => <div><dt>{label}</dt><dd><Rich text={text} /></dd></div>)}
+      {basics.map(({ label, text }) => <div><dt>{label}</dt><dd><Described text={text} lang={lang} /></dd></div>)}
     </dl>
   </section>
 
   <section>
     <h2 id="errors">{t("Errors")}</h2>
     <dl class="rows">
-      {errors.map(({ status, text }) => <div><dt>{status}</dt><dd><Rich text={text} /></dd></div>)}
+      {errors.map(({ status, text }) => <div><dt>{status}</dt><dd><Described text={text} lang={lang} /></dd></div>)}
     </dl>
   </section>
 

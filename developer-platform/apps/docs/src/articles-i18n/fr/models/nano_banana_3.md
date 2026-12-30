@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana 3
 summary: Crée et retouche des images, de la 1K à la 8K.
 type: model

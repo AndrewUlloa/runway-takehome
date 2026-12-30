@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 3.0 4K
 summary: テキストまたは画像から、3～15秒の4K動画を作ります。
 type: model

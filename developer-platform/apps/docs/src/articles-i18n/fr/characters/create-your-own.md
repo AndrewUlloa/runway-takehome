@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Avatars personnalisés
 summary: Créez un personnage à partir d’une image, puis appelez-le depuis l’exemple d’application.
 type: guide

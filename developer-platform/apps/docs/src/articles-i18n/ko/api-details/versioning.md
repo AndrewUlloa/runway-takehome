@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: API 버전
 summary: 모든 요청은 날짜로 버전을 지정합니다. 직접 바꿀 때까지 같은 버전이 유지됩니다.
 type: reference

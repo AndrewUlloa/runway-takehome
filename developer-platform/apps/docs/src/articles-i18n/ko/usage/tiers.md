@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 사용 티어
 summary: 티어에 따라 동시에 실행되는 작업 수, 하루에 만들 수 있는 수, 쓸 수 있는 금액이 정해집니다.
 type: reference

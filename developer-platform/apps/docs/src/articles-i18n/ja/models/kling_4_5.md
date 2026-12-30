@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 4.5
 summary: 3～45秒の音声付き動画を作ります。安いドラフトも作れます。
 type: model

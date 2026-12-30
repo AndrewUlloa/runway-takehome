@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ad Localization
 summary: 이미지 광고의 디자인은 그대로 두고 글만 다른 언어로 바꾸세요.
 type: recipe

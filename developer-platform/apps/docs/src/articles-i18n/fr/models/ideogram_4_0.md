@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ideogram 4.0
 summary: Des images au texte bien lisible, en 2K.
 type: model

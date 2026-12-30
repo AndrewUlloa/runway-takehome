@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: LiveKit Agents
 summary: LiveKitのエージェントをそのまま使えます。Runwayが、その言葉を話す顔を加えます。
 type: guide

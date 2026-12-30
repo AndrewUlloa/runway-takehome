@@ -1,6 +1,6 @@
 ---
 title: LiveKit Agents
-summary: Keep your LiveKit agent. Runway adds a face that speaks its words.
+summary: Use Runway Characters as the visual layer for your own LiveKit Agent. You own the conversational pipeline (STT, LLM, TTS) and Runway provides the lip-synced avatar video.
 type: guide
 updated: 2026-12-30
 related:
@@ -8,59 +8,78 @@ related:
   - /characters/integration: Let Runway run the conversation
 ---
 
-## Who does what
-
-```states
-# Your agent
-Listens: Turns speech into text
-Thinks: Decides what to say
-Speaks: Makes the sound
-# Runway
-Shows: Draws the character, in time with the sound
-```
-
-Your agent chooses the words and the voice, so the personality and voice you set on the Runway character aren't used.
+Use Runway Characters with [LiveKit Agents](https://docs.livekit.io/agents/) to build fully custom conversational experiences where you control the entire pipeline. Your agent handles speech-to-text, language model, and text-to-speech. Runway provides the visual layer: audio in, avatar video out.
 
 ## Before you start
 
-You need a [Runway API key](/console/keys), a [LiveKit](https://cloud.livekit.io) project or server, and a key for the model your agent uses. The sample uses Google Gemini.
+You'll need:
 
-## Install the plugin
+* A [Runway API key](/console/keys)
+* A [LiveKit Cloud](https://cloud.livekit.io) project (or self-hosted LiveKit server)
+* A [Google Gemini API key](https://ai.google.dev/gemini-api/docs/api-key) (or another LLM/TTS provider)
+* A preset ID (e.g. `cat-character`) or custom Avatar ID from the [Developer Portal](/console/keys)
 
-For Python:
+## Guide
+
+### 1. Install the plugin
 
 ::sample install-the-characters-packages--livekit-python
 
-For Node.js:
-
 ::sample install-the-characters-packages--livekit-node-js
 
-Then put these in your `.env` file:
+Set the following in your `.env` file:
 
 ::sample settings-for-the-characters-integrations--livekit-env
 
-## Add the character
-
-In Python:
+### 2. Add AvatarSession to your agent
 
 ::sample use-a-character-in-a-livekit-agent--agent-worker-py
 
-In Node.js:
-
 ::sample use-a-character-in-a-livekit-agent--agent-worker-ts
 
-To use your own character, send `avatar_id` in Python or `avatarId` in Node.js in place of the preset.
+Use `avatar_id` / `avatarId` instead of `preset_id` / `presetId` to use a custom Character from the [Developer Portal](/console/keys).
 
-Try it in LiveKit's [Agents Playground](https://docs.livekit.io/agents/start/playground/). The character's video should appear next to your agent's sound.
+> [!NOTE] Note
+> The agent's TTS drives what the Avatar says, so any voice or personality configured on the Runway Character is bypassed. Runway receives the already-synthesized audio and lip-syncs it to the Character.
 
-## Tell people when it can't start
+See the [LiveKit Runway plugin guide](https://docs.livekit.io/agents/models/avatar/plugins/runway/) for the full list of `AvatarSession` parameters.
 
-The character can fail to join, for example when you're out of credits. Both samples catch that error. Send a message to your page at that point too, so nobody waits for a video that won't come.
+### 3. Test it
 
-## End the session
+Open the [LiveKit Agents Playground](https://docs.livekit.io/agents/start/playground/) to preview your agent without building a frontend. Start a conversation and verify the avatar video track appears alongside your agent's audio.
 
-You pay for as long as the character is in the room. The plugin stops it when your agent shuts down normally, so make sure that happens when a person leaves.
+## End sessions promptly
 
-Set `max_duration` in Python or `maxDuration` in Node.js as well. If your agent is stopped suddenly, the session ends at that limit.
+Runway bills realtime Character sessions while the Runway avatar worker is active. The plugin cancels the Runway realtime session during normal LiveKit job shutdown, so make sure your agent shutdown path runs when the user leaves, your agent disconnects, or your app ends the conversation.
 
-LiveKit's [guide to the plugin](https://docs.livekit.io/agents/models/avatar/plugins/runway/) lists every setting.
+Set `max_duration` / `maxDuration` (seconds) in the `AvatarSession` constructor to cap session length. If the job is force-killed before cleanup runs, the Runway session can continue until this limit.
+
+## Handle startup errors
+
+`AvatarSession.start()` can fail before the Character joins the LiveKit room, for example if the Runway project has insufficient credits or the session request is invalid. Catch startup errors in your agent and send an application-level message to your frontend so the user does not wait indefinitely for the avatar video track.
+
+```python Python
+try:
+    await avatar.start(session, room=ctx.room)
+except Exception as exc:
+    print(f"failed to start Runway avatar: {exc}")
+    raise
+```
+
+```ts Node
+try {
+  await avatar.start(session, ctx.room);
+} catch (error) {
+  console.error('failed to start Runway avatar', error);
+  throw error;
+}
+```
+
+## Learn more
+
+- [LiveKit Runway plugin guide](https://docs.livekit.io/agents/models/avatar/plugins/runway/): LiveKit's integration guide for the Runway Characters plugin.
+- [LiveKit Agents documentation](https://docs.livekit.io/agents/): Full reference for the LiveKit Agents framework: models, plugins, room management, and deployment.
+- [Agents Playground](https://docs.livekit.io/agents/start/playground/): Test your agent in the browser without building a frontend.
+- [Python plugin source](https://github.com/livekit/agents/tree/main/livekit-plugins/livekit-plugins-runway): livekit-plugins-runway in the livekit/agents monorepo.
+- [Node plugin source](https://github.com/livekit/agents-js/tree/main/plugins/runway): @livekit/agents-plugin-runway in the livekit/agents-js monorepo.
+- [ElevenLabs Agents](/characters/elevenlabs): Bring your own ElevenLabs agent instead of a LiveKit agent.

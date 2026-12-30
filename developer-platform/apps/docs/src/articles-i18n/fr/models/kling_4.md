@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 4.0
 summary: Des vidéos de 3 à 30 secondes, à partir de textes, d’images ou de clips.
 type: model

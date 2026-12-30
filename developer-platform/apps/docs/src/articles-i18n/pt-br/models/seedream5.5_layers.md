@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedream 5.5 Layers
 summary: Separa uma imagem em um fundo e até 99 camadas.
 type: model

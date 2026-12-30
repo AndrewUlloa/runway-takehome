@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ideogram 4.5
 summary: Des images au texte bien lisible, et des retouches soignées.
 type: model

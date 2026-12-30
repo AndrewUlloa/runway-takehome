@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Multi-Shot Video
 summary: 物語または自分のショットリストから、ショットが切り替わる1本の動画を作ります。
 type: recipe

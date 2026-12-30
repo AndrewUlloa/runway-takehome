@@ -136,7 +136,11 @@ describe("search", () => {
       expect(count, lang).toBeGreaterThan(0);
     }
     const { groups } = find(pages, "Can I upload a file?", { loose: true });
-    expect(groups[0].entries[0].path).toBe("/assets/uploads");
+    const closest = groups.map(({ entries }) => entries[0].path);
+    expect(closest.slice(0, 2)).toEqual([
+      "/api/create-upload",
+      "/assets/uploads",
+    ]);
     expect(find(pages, "xqzw blorp", { loose: true }).count).toBe(0);
   });
 });

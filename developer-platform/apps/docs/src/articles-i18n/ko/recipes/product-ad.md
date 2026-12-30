@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Product Ad
 summary: 제품 사진으로 4~15초 동영상 광고를 만드세요.
 type: recipe

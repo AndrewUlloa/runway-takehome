@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ElevenLabs Voice Dubbing
 summary: 말을 29개 언어 중 하나로 더빙합니다.
 type: model

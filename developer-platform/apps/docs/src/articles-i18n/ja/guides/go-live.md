@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 本番に進む
 summary: 実際のユーザーに公開する前に、上限、エラー、キー、保存先を確認します。
 type: guide

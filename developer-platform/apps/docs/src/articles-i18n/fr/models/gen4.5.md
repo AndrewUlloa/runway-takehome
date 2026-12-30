@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Gen-4.5
 summary: Le modèle de Runway pour créer des vidéos de 2 à 10 secondes, à partir d’un texte ou d’une image.
 type: model

@@ -4103,6 +4103,168 @@
       "ko": "이동, 변경, 종료된 항목 보기",
       "fr": "Voyez ce qui a été déplacé, modifié ou retiré",
       "pt-br": "Veja o que mudou de lugar, foi alterado ou retirado"
+    },
+    "Create a key in the [Developer Portal]. The key is shown once, so make sure to copy it and save it in a vault or password manager.": {
+      "ja": "[開発者ポータル]でキーを作成します。キーは一度しか表示されないため、必ずコピーして、シークレット管理ツールかパスワードマネージャーに保存してください。",
+      "ko": "[개발자 포털]에서 키를 만드세요. 키는 한 번만 표시되므로 반드시 복사해 보안 저장소나 비밀번호 관리자에 저장하세요.",
+      "fr": "Créez une clé dans le [portail développeur]. La clé n’est affichée qu’une fois : copiez-la et enregistrez-la dans un coffre-fort ou un gestionnaire de mots de passe.",
+      "pt-br": "Crie uma chave no [portal do desenvolvedor]. A chave aparece uma única vez, então copie-a e salve-a em um cofre ou gerenciador de senhas."
+    },
+    "Add credits in the [Billing] tab of the Developer Portal.": {
+      "ja": "開発者ポータルの[請求]タブでクレジットを追加します。",
+      "ko": "개발자 포털의 [결제] 탭에서 크레딧을 추가하세요.",
+      "fr": "Ajoutez des crédits dans l’onglet [Facturation] du portail développeur.",
+      "pt-br": "Adicione créditos na aba [Cobrança] do portal do desenvolvedor."
+    },
+    "A minimum payment of $10 (at $0.01 per credit) is required to get started.": {
+      "ja": "始めるには、最低$10の支払いが必要です（1クレジットあたり$0.01）。",
+      "ko": "시작하려면 최소 $10를 결제해야 합니다(크레딧당 $0.01).",
+      "fr": "Un paiement minimum de 10 $ (à 0,01 $ par crédit) est nécessaire pour commencer.",
+      "pt-br": "É preciso um pagamento mínimo de US$ 10 (a US$ 0,01 por crédito) para começar."
+    },
+    "A five-second MP4 uses 60 credits, or $0.60.": {
+      "ja": "5秒のMP4には60クレジット（$0.60）かかります。",
+      "ko": "5초 MP4에는 60 크레딧($0.60)이 듭니다.",
+      "fr": "Un MP4 de cinq secondes utilise 60 crédits, soit 0,60 $.",
+      "pt-br": "Um MP4 de cinco segundos usa 60 créditos, ou US$ 0,60."
+    },
+    "If you're using our SDKs, you may not have set your API key. Check that you're providing your key with the `RUNWAYML_API_SECRET` environment variable, or as an argument to the RunwayML SDK client constructor.": {
+      "ja": "SDKを使っている場合は、APIキーが設定されていない可能性があります。`RUNWAYML_API_SECRET`環境変数か、RunwayML SDKのクライアントコンストラクターの引数でキーを渡しているか確認してください。",
+      "ko": "SDK를 사용 중이라면 API 키를 설정하지 않았을 수 있습니다. `RUNWAYML_API_SECRET` 환경 변수나 RunwayML SDK 클라이언트 생성자의 인수로 키를 전달하고 있는지 확인하세요.",
+      "fr": "Si vous utilisez nos SDK, vous n’avez peut-être pas défini votre clé API. Vérifiez que vous la fournissez avec la variable d’environnement `RUNWAYML_API_SECRET` ou en argument du constructeur du client RunwayML.",
+      "pt-br": "Se você usa nossos SDKs, talvez não tenha definido sua chave de API. Confira se você a fornece na variável de ambiente `RUNWAYML_API_SECRET` ou como argumento do construtor do cliente do SDK RunwayML."
+    },
+    "Next, be sure your API key is well-formed. Keys start with `key_` and are followed by 128 hexidecimal characters.": {
+      "ja": "次に、APIキーの形式が正しいことを確認します。キーは`key_`で始まり、その後に128文字の16進数が続きます。",
+      "ko": "다음으로 API 키의 형식이 올바른지 확인하세요. 키는 `key_`로 시작하고 16진수 문자 128개가 이어집니다.",
+      "fr": "Vérifiez ensuite que votre clé API est bien formée. Les clés commencent par `key_`, suivi de 128 caractères hexadécimaux.",
+      "pt-br": "Depois, confira se sua chave de API está no formato certo. As chaves começam com `key_`, seguido de 128 caracteres hexadecimais."
+    },
+    "2 to 10 seconds": {
+      "ja": "2～10秒",
+      "ko": "2~10초",
+      "fr": "De 2 à 10 secondes",
+      "pt-br": "De 2 a 10 segundos"
+    },
+    "It's important to note that these URLs are ephemeral: they will expire within 24-48 hours of accessing the API. We expect you to download the data at this endpoint and save it to your own storage.": {
+      "ja": "これらのURLは一時的なもので、APIにアクセスしてから24～48時間以内に期限切れになります。データをダウンロードし、自分のストレージに保存してください。",
+      "ko": "이 URL은 일시적이며 API에 접근한 후 24~48시간 이내에 만료됩니다. 데이터를 다운로드해 자체 저장소에 저장하세요.",
+      "fr": "Attention, ces URL sont éphémères : elles expirent dans les 24 à 48 heures après l’accès à l’API. Téléchargez les données et enregistrez-les dans votre propre stockage.",
+      "pt-br": "Atenção: essas URLs são temporárias e expiram de 24 a 48 horas após o acesso à API. Baixe os dados e salve-os no seu próprio armazenamento."
+    },
+    "This is the maximum number of generations you can create in a 24-hour rolling window. The limit resets continuously based on when each request was made, not at a fixed daily reset time.": {
+      "ja": "これは、直近24時間に作成できる生成の最大数です。上限は毎日決まった時刻ではなく、各リクエストの時刻に応じて順次リセットされます。",
+      "ko": "최근 24시간 동안 만들 수 있는 최대 생성 수입니다. 한도는 매일 정해진 시각이 아니라 각 요청이 이루어진 시점을 기준으로 계속 초기화됩니다.",
+      "fr": "C’est le nombre maximum de générations que vous pouvez créer sur une fenêtre glissante de 24 heures. La limite se réinitialise en continu selon l’heure de chaque requête, et non à une heure fixe.",
+      "pt-br": "É o número máximo de gerações que você pode criar em uma janela móvel de 24 horas. O limite se renova continuamente conforme a hora de cada requisição, e não em um horário fixo."
+    },
+    "If you exceed this limit, you'll receive a `429 Too Many Requests` response to the task creation request, indicating you've exceeded your quota.": {
+      "ja": "この上限を超えると、タスク作成のリクエストに、割り当てを超えたことを示す`429 Too Many Requests`が返されます。",
+      "ko": "이 한도를 초과하면 작업 생성 요청에 할당량을 초과했음을 나타내는 `429 Too Many Requests` 응답이 반환됩니다.",
+      "fr": "Si vous dépassez cette limite, la requête de création de tâche reçoit une réponse `429 Too Many Requests`, qui indique que vous avez dépassé votre quota.",
+      "pt-br": "Se você passar desse limite, a requisição de criação da tarefa recebe uma resposta `429 Too Many Requests`, indicando que você excedeu sua cota."
+    },
+    "If you submit more tasks than this limit, your tasks will have a `status` of `\"THROTTLED\"`, indicating that the task is stored on our servers but has not been enqueued for processing. Throttled tasks will be enqueued in approximately the order that they were submitted in.": {
+      "ja": "この上限より多くのタスクを送信すると、タスクの`status`が`\"THROTTLED\"`になります。タスクはサーバーに保存されていますが、まだ処理の待ち行列に入っていません。待機中のタスクは、おおよそ送信した順に待ち行列へ入ります。",
+      "ko": "이 한도보다 많은 작업을 제출하면 작업의 `status`가 `\"THROTTLED\"`가 됩니다. 작업이 서버에 저장되었지만 아직 처리 대기열에 들어가지 않았다는 뜻입니다. 이런 작업은 대략 제출한 순서대로 대기열에 들어갑니다.",
+      "fr": "Si vous envoyez plus de tâches que cette limite, leur `status` est `\"THROTTLED\"` : la tâche est stockée sur nos serveurs, mais n’est pas encore en file d’attente. Les tâches y entrent à peu près dans l’ordre où elles ont été envoyées.",
+      "pt-br": "Se você enviar mais tarefas do que esse limite, elas terão `status` `\"THROTTLED\"`: a tarefa está armazenada em nossos servidores, mas ainda não entrou na fila de processamento. Elas entram na fila aproximadamente na ordem em que foram enviadas."
+    },
+    "Failure codes that start with `SAFETY.` indicate that the task was rejected because of content moderation. Content moderation is performed on both task inputs as well as outputs.": {
+      "ja": "`SAFETY.`で始まる失敗コードは、コンテンツの審査によってタスクが拒否されたことを示します。審査は、タスクの入力と出力の両方に行われます。",
+      "ko": "`SAFETY.`로 시작하는 실패 코드는 콘텐츠 검토로 작업이 거부되었음을 나타냅니다. 콘텐츠 검토는 작업의 입력과 출력 모두에 적용됩니다.",
+      "fr": "Les codes d’échec qui commencent par `SAFETY.` indiquent que la tâche a été refusée par la modération du contenu. La modération porte sur les entrées et sur les sorties des tâches.",
+      "pt-br": "Códigos de falha que começam com `SAFETY.` indicam que a tarefa foi recusada pela moderação de conteúdo. A moderação é feita tanto nas entradas quanto nas saídas das tarefas."
+    },
+    "You can use the [Playground] to test your code, or follow the examples below to get started.": {
+      "ja": "[プレイグラウンド]でコードを試すか、ページの例に沿って始めることができます。",
+      "ko": "[플레이그라운드]에서 코드를 테스트하거나 페이지의 예제를 따라 시작할 수 있습니다.",
+      "fr": "Vous pouvez tester votre code dans le [playground] ou suivre les exemples de la page pour commencer.",
+      "pt-br": "Você pode testar seu código no [playground] ou seguir os exemplos da página para começar."
+    },
+    "The Python SDK includes type annotations compatible with MyPy. It is compatible with Python 3.9 and up.": {
+      "ja": "Python SDKには、MyPyに対応した型注釈が含まれています。Python 3.9以降に対応しています。",
+      "ko": "Python SDK에는 MyPy와 호환되는 타입 주석이 포함되어 있습니다. Python 3.9 이상과 호환됩니다.",
+      "fr": "Le SDK Python inclut des annotations de type compatibles avec MyPy. Il est compatible avec Python 3.9 et versions ultérieures.",
+      "pt-br": "O SDK de Python inclui anotações de tipo compatíveis com o MyPy. Ele é compatível com o Python 3.9 e mais recentes."
+    },
+    "The Node.js SDK includes TypeScript bindings. It is compatible with Node 18 and up, and can be installed with `npm`, `yarn`, or `pnpm`.": {
+      "ja": "Node.js SDKには、TypeScriptの型定義が含まれています。Node 18以降に対応し、`npm`、`yarn`、`pnpm`でインストールできます。",
+      "ko": "Node.js SDK에는 TypeScript 바인딩이 포함되어 있습니다. Node 18 이상과 호환되며 `npm`, `yarn`, `pnpm`으로 설치할 수 있습니다.",
+      "fr": "Le SDK Node.js inclut les types TypeScript. Il est compatible avec Node 18 et versions ultérieures, et s’installe avec `npm`, `yarn` ou `pnpm`.",
+      "pt-br": "O SDK de Node.js inclui os tipos do TypeScript. Ele é compatível com o Node 18 e mais recentes, e pode ser instalado com `npm`, `yarn` ou `pnpm`."
+    },
+    "The Runway CLI is the simplest and fastest way to get started. Each generation is one command.": {
+      "ja": "Runway CLIは、最も簡単ですばやく始められる方法です。1回の生成は1つのコマンドで済みます。",
+      "ko": "Runway CLI는 가장 간단하고 빠르게 시작하는 방법입니다. 생성할 때마다 명령 하나면 됩니다.",
+      "fr": "La CLI Runway est le moyen le plus simple et le plus rapide de commencer. Chaque génération tient en une commande.",
+      "pt-br": "A CLI da Runway é o jeito mais simples e rápido de começar. Cada geração é um comando."
+    },
+    "Call Runway from a JavaScript or TypeScript app or script with the Node SDK.": {
+      "ja": "Node SDKを使って、JavaScriptやTypeScriptのアプリまたはスクリプトからRunwayを呼び出します。",
+      "ko": "Node SDK로 JavaScript나 TypeScript 앱 또는 스크립트에서 Runway를 호출하세요.",
+      "fr": "Appelez Runway depuis une application ou un script JavaScript ou TypeScript avec le SDK Node.",
+      "pt-br": "Chame a Runway em um app ou script JavaScript ou TypeScript com o SDK de Node."
+    },
+    "Call Runway from a Python app or script with the Python SDK.": {
+      "ja": "Python SDKを使って、PythonのアプリまたはスクリプトからRunwayを呼び出します。",
+      "ko": "Python SDK로 Python 앱 또는 스크립트에서 Runway를 호출하세요.",
+      "fr": "Appelez Runway depuis une application ou un script Python avec le SDK Python.",
+      "pt-br": "Chame a Runway em um app ou script Python com o SDK de Python."
+    },
+    "Send HTTP requests yourself, from any language, with nothing to install.": {
+      "ja": "どの言語からでも、自分でHTTPリクエストを送信できます。インストールは不要です。",
+      "ko": "어떤 언어에서든 직접 HTTP 요청을 보내세요. 설치할 것이 없습니다.",
+      "fr": "Envoyez vous-même des requêtes HTTP, depuis n’importe quel langage, sans rien installer.",
+      "pt-br": "Envie requisições HTTP por conta própria, em qualquer linguagem, sem instalar nada."
+    },
+    "In your own terminal, from your project folder, save the key to a `.env` file and keep that file out of git.": {
+      "ja": "自分のターミナルで、プロジェクトのフォルダからキーを`.env`ファイルに保存し、そのファイルをgitに含めないようにします。",
+      "ko": "터미널의 프로젝트 폴더에서 키를 `.env` 파일에 저장하고 그 파일은 git에 포함하지 마세요.",
+      "fr": "Dans votre terminal, depuis le dossier de votre projet, enregistrez la clé dans un fichier `.env` et gardez ce fichier hors de git.",
+      "pt-br": "No seu terminal, na pasta do projeto, salve a chave em um arquivo `.env` e mantenha esse arquivo fora do git."
+    },
+    "The CLI checks the key, saves it to a profile on your computer so every later command can use it, and prints your credit balance.": {
+      "ja": "CLIはキーを確認し、以降のコマンドで使えるようにコンピューターのプロファイルに保存して、クレジット残高を表示します。",
+      "ko": "CLI는 키를 확인하고, 이후 명령에서 사용할 수 있도록 컴퓨터의 프로필에 저장한 다음 크레딧 잔액을 표시합니다.",
+      "fr": "La CLI vérifie la clé, l’enregistre dans un profil sur votre ordinateur pour toutes les commandes suivantes, puis affiche votre solde de crédits.",
+      "pt-br": "A CLI confere a chave, salva em um perfil no seu computador para os próximos comandos e mostra seu saldo de créditos."
+    },
+    "Use the `generate` command, specifying the model. The CLI waits for the video generation to complete and saves it.": {
+      "ja": "モデルを指定して`generate`コマンドを使います。CLIは動画の生成が終わるまで待ち、保存します。",
+      "ko": "모델을 지정해 `generate` 명령을 사용하세요. CLI는 동영상 생성이 끝날 때까지 기다린 뒤 저장합니다.",
+      "fr": "Utilisez la commande `generate` en précisant le modèle. La CLI attend la fin de la génération de la vidéo et l’enregistre.",
+      "pt-br": "Use o comando `generate`, informando o modelo. A CLI espera a geração do vídeo terminar e salva o arquivo."
+    },
+    "The `waitForTaskOutput` method is present on the unawaited response from the `create` methods on `textToImage`, `imageToVideo`, and other endpoints to start generations.": {
+      "ja": "`waitForTaskOutput`メソッドは、生成を開始する`textToImage`や`imageToVideo`などのエンドポイントで、`create`メソッドの`await`していない応答から使えます。",
+      "ko": "`waitForTaskOutput` 메서드는 생성을 시작하는 `textToImage`, `imageToVideo` 등 엔드포인트의 `create` 메서드가 반환하는, await하지 않은 응답에서 사용할 수 있습니다.",
+      "fr": "La méthode `waitForTaskOutput` est disponible sur la réponse, sans await, des méthodes `create` de `textToImage`, `imageToVideo` et des autres points de terminaison qui lancent une génération.",
+      "pt-br": "O método `waitForTaskOutput` está disponível na resposta, sem await, dos métodos `create` de `textToImage`, `imageToVideo` e outros endpoints que iniciam gerações."
+    },
+    "The `wait_for_task_output` method is present on the unawaited response from the `create` methods on `text_to_image`, `image_to_video`, and other methods to start generations.": {
+      "ja": "`wait_for_task_output`メソッドは、生成を開始する`text_to_image`や`image_to_video`などのメソッドで、`create`の`await`していない応答から使えます。",
+      "ko": "`wait_for_task_output` 메서드는 생성을 시작하는 `text_to_image`, `image_to_video` 등의 `create` 메서드가 반환하는, await하지 않은 응답에서 사용할 수 있습니다.",
+      "fr": "La méthode `wait_for_task_output` est disponible sur la réponse, sans await, des méthodes `create` de `text_to_image`, `image_to_video` et des autres méthodes qui lancent une génération.",
+      "pt-br": "O método `wait_for_task_output` está disponível na resposta, sem await, dos métodos `create` de `text_to_image`, `image_to_video` e outros que iniciam gerações."
+    },
+    "Start the task. Then check the task with the `id` from the response.": {
+      "ja": "タスクを開始します。次に、応答の`id`でタスクを確認します。",
+      "ko": "작업을 시작하세요. 그런 다음 응답의 `id`로 작업을 확인하세요.",
+      "fr": "Lancez la tâche. Vérifiez-la ensuite avec l’`id` de la réponse.",
+      "pt-br": "Inicie a tarefa. Depois, consulte a tarefa com o `id` da resposta."
+    },
+    "The `output` member will contain one or more URLs that link to the result of your generation.": {
+      "ja": "`output`には、生成結果へのURLが1つ以上含まれます。",
+      "ko": "`output`에는 생성 결과로 연결되는 URL이 하나 이상 들어 있습니다.",
+      "fr": "Le champ `output` contient une ou plusieurs URL qui mènent au résultat de votre génération.",
+      "pt-br": "O campo `output` contém uma ou mais URLs que levam ao resultado da sua geração."
+    },
+    "The CLI waits for the video generation to complete and saves it.": {
+      "ja": "CLIは動画の生成が終わるまで待ち、保存します。",
+      "ko": "CLI는 동영상 생성이 끝날 때까지 기다린 뒤 저장합니다.",
+      "fr": "La CLI attend la fin de la génération de la vidéo et l’enregistre.",
+      "pt-br": "A CLI espera a geração do vídeo terminar e salva o arquivo."
     }
   },
   "controls": {
@@ -4341,13 +4503,13 @@
       "pt-br": "Faltam {count} dias"
     },
     "{count} trial credit": {
-      "ja": "お試し\u200bクレジット\u2060{count}",
+      "ja": "お試し​クレジット⁠{count}",
       "ko": "체험 크레딧 {count}",
       "fr": "{count} crédit d’essai",
       "pt-br": "{count} crédito de teste"
     },
     "{count} trial credits": {
-      "ja": "お試し\u200bクレジット\u2060{count}",
+      "ja": "お試し​クレジット⁠{count}",
       "ko": "체험 크레딧 {count}",
       "fr": "{count} crédits d’essai",
       "pt-br": "{count} créditos de teste"

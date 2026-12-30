@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Eleven v4 Turbo
 summary: 表情豊かな声が、より早く流れ始めます。
 type: model

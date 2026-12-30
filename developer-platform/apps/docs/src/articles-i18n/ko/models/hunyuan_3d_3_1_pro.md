@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Hunyuan 3D 3.1 Pro
 summary: 텍스트나 최대 8개 각도의 이미지로 3D 오브젝트를 만듭니다.
 type: model

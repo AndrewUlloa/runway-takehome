@@ -1,6 +1,6 @@
 ---
 title: HappyHorse 1.0
-summary: Video with sound, 3 to 15 seconds.
+summary: Video generation with native audio, flexible duration from 3–15s, and ten output ratios.
 type: model
 makes: video
 added: 2026-05-29
@@ -19,13 +19,6 @@ Made by: Alibaba
 ```
 
 ::playground
-
-## What it does
-
-- [Text to video](/guides/video) from a prompt.
-- [Image to video](/guides/video), with your image as the first frame.
-
-From an image, the video keeps the image's shape.
 
 ## Input limits
 

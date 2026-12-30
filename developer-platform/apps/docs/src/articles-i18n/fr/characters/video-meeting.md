@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Réunion vidéo
 summary: Invitez un personnage dans un appel Zoom, Google Meet ou Microsoft Teams.
 type: guide

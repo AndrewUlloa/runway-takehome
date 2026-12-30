@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: LiveKit Agents
 summary: LiveKit 에이전트를 그대로 쓰세요. Runway가 그 말을 하는 얼굴을 더합니다.
 type: guide

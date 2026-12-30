@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ACE Music v1
 summary: 설명만으로 최대 6분 길이의 노래를 만듭니다.
 type: model

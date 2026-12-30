@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seed Audio 1.0
 summary: 텍스트로 음성, 효과음, 장면 전체의 소리를 만듭니다.
 type: model

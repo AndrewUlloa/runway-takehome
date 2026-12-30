@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: リクエストのタグ
 summary: ヘッダーでリクエストにラベルを付け、チーム、環境、キャンペーンごとにクレジットを分けます。
 type: guide

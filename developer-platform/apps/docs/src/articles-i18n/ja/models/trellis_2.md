@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Trellis 2
 summary: 1枚の画像から、テクスチャ付きの3Dオブジェクトを作ります。
 type: model

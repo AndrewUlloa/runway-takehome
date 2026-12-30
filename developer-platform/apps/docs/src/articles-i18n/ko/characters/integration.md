@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 앱에 통합하기
 summary: 내 앱에 캐릭터를 넣으세요. 서버가 통화를 시작하고 브라우저가 참여합니다.
 type: guide

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Base de conhecimento
 summary: Dê documentos a um personagem para que ele responda com base neles.
 type: guide

@@ -1,6 +1,6 @@
 ---
 title: Nano Banana 2
-summary: Quick images from 512 pixels to 4K.
+summary: Fast image generation with resolution tiers from 512px up to 4K.
 type: model
 makes: image
 added: 2026-07-17
@@ -18,12 +18,6 @@ Made by: Google
 ```
 
 ::playground
-
-## What it does
-
-- [Images](/guides/image) from a prompt, with or without references.
-
-The API lists 8K sizes too, but no price for them is published.
 
 ## Input limits
 

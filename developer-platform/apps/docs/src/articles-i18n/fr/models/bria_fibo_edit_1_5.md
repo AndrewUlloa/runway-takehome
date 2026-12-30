@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: FIBO Edit 1.5
 summary: Retouche jusqu’à 4 images. Entraîné uniquement sur des œuvres sous licence.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seed Audio 1.0
 summary: De la parole, des effets sonores et des scènes entières à partir d’un texte.
 type: model

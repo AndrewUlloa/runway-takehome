@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Fish Audio Drama 3
 summary: Fala que você dirige linha por linha.
 type: model

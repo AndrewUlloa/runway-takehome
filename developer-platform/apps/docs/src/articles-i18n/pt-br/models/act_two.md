@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Act-Two
 summary: Move um personagem do jeito que uma pessoa se move no seu vídeo.
 type: model

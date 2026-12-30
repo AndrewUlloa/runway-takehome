@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 4.0
 summary: テキスト、画像、動画から、3～30秒の動画を作ります。
 type: model

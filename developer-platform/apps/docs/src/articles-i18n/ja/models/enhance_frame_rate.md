@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Enhance Frame Rate
 summary: 動画の1秒あたりのフレーム数を変えます。
 type: model

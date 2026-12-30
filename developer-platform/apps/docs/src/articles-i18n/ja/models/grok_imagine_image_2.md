@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Grok Imagine Image 2
 summary: さまざまな縦横比の画像を作成、編集します。
 type: model

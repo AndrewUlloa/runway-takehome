@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: HappyHorse 1.0
 summary: 3～15秒の音声付き動画を作ります。
 type: model

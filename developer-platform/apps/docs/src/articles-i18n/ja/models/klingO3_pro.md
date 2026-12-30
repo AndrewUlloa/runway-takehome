@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling O3 Pro
 summary: 参照画像に沿った1080p動画も作れます。
 type: model

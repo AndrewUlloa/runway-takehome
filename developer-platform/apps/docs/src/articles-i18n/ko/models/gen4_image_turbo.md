@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Gen-4 Image Turbo
 summary: Runway에서 가장 빠른 이미지 모델입니다. 참조 이미지가 필요합니다.
 type: model

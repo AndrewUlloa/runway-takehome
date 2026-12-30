@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Aleph 2.0
 summary: 가지고 있는 동영상을 프롬프트로 바꿉니다.
 type: model

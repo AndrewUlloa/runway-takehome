@@ -3,7 +3,9 @@
 
 import { artOf } from "@repo/shared/content/art";
 import { LANGS, type Lang, localPath } from "@repo/shared/content/locales";
+import { plainText } from "@repo/shared/content/markdown";
 import { type Page, UPDATED, versionsOf } from "@repo/shared/content/page";
+import { completeLinks } from "../content/blocks";
 import { operationMarkdown } from "./markdown";
 import { overviewIn, overviewMarkdown } from "./overview";
 import { HOME, referenceIn } from "./reference";
@@ -19,8 +21,8 @@ const entry = (
   lang,
   versions: versionsOf(path),
   title,
-  description: summary,
-  summary,
+  description: plainText(summary),
+  summary: plainText(summary),
   updated: UPDATED,
   type: "reference",
   schema: "TechArticle",
@@ -28,7 +30,7 @@ const entry = (
   art: artOf("api", "API reference. Runway Dev"),
   // Built when it's asked for, because some are long.
   get markdown() {
-    return markdown();
+    return completeLinks(markdown(), lang);
   },
 });
 

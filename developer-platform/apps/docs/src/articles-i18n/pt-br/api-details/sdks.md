@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: SDKs
 summary: Os SDKs oficiais para Python e Node.js enviam os cabeçalhos, repetem em caso de erro e esperam os resultados.
 type: reference

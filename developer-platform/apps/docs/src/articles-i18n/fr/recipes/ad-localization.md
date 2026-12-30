@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ad Localization
 summary: Traduisez le texte d’une publicité en image tout en gardant son design.
 type: recipe

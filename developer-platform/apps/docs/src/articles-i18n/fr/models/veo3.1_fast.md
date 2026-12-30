@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Veo 3.1 Fast
 summary: Un Veo 3.1 plus rapide, avec du son et de la parole.
 type: model

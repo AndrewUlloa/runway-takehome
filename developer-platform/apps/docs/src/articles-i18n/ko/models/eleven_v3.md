@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Eleven v3
 summary: 최대 5,000자 대본을 표현력 있게 읽습니다.
 type: model

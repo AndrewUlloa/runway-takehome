@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seedance 2.6
 summary: Vídeo de até 30 segundos e 4K, com som.
 type: model

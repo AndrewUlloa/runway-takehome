@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Marketing Stock Image
 summary: 캠페인을 설명하면 이미지를 최대 네 장까지 받습니다. 로고가 있으면 참고로 쓸 수 있습니다.
 type: recipe

@@ -4,10 +4,10 @@
 import { type Lang, localPath } from "@repo/shared/content/locales";
 import { fence, link, markdownPage } from "@repo/shared/content/markdown";
 import { UPDATED } from "@repo/shared/content/page";
-import { API_BASE_URL, API_VERSION } from "@repo/shared/sim/request";
+import { API_BASE_URL } from "@repo/shared/sim/request";
 import { samplesMarkdown } from "./markdown";
 import { groupsIn } from "./operations";
-import { HOME, pathOf, referenceIn } from "./reference";
+import { COMMON_ERRORS, HOME, pathOf, referenceIn } from "./reference";
 import { textIn } from "./text";
 
 export function overviewIn(lang: Lang) {
@@ -16,7 +16,7 @@ export function overviewIn(lang: Lang) {
   if (!sample) throw new Error("The front page shows get-organization");
   return {
     title: t("API reference"),
-    summary: t("Every endpoint of the Runway API, with its fields and errors."),
+    summary: t.runway("The API makes generative AI models available."),
     address: API_BASE_URL,
     sample,
     sampleTitle: t("Check your key"),
@@ -24,16 +24,16 @@ export function overviewIn(lang: Lang) {
       {
         name: "Authorization",
         required: true,
-        text: t(
-          "The word `Bearer`, a space and your API key. Keep the key on your server.",
+        text: t.runway(
+          "Be sure you're passing the key in the `Authorization` header. It should look like `Authorization: Bearer key_0123456789abcdef`.",
         ),
       },
       {
         name: "X-Runway-Version",
         required: true,
-        text: t("The API version, `{version}`. The SDKs send it for you.", {
-          version: API_VERSION,
-        }),
+        text: t.runway(
+          "The version of the RunwayML API being used. You can read more about versioning [here](/api-details/versioning).",
+        ),
       },
       {
         name: "Content-Type",
@@ -44,52 +44,31 @@ export function overviewIn(lang: Lang) {
     basics: [
       {
         label: t("Tasks"),
-        text: t(
-          "Generating takes a while, so the API returns a task ID first. Read the task at most once every five seconds until it is done.",
+        text: t.runway(
+          "Generation endpoints are asynchronous. They return a task `id`; poll `GET /v1/tasks/{id}` until `status` is `SUCCEEDED` or `FAILED`.",
         ),
       },
       {
         label: t("Lists"),
-        text: t(
-          "A long list comes in pages. Send `nextCursor` from one page as `cursor` to get the next.",
+        text: t.runway(
+          "Cursor from a previous response for fetching the next page of results.",
         ),
       },
       {
         label: t("Media"),
-        text: t(
-          "A field that takes a file accepts an HTTPS link, a `runway://` upload or a data URI.",
-        ),
+        text: t.runway("Assets can be provided via URLs or Data URIs."),
       },
       {
         label: t("Outputs"),
-        text: t(
-          "Links to results stop working after 24 to 48 hours. Save the files to your own storage.",
+        text: t.runway(
+          "It's important to note that these URLs are ephemeral: they will expire within 24-48 hours of accessing the API. We expect you to download the data at this endpoint and save it to your own storage.",
         ),
       },
     ],
-    errors: [
-      {
-        status: "400",
-        text: t(
-          "A field is missing or wrong. Read `error`, then fix the request.",
-        ),
-      },
-      { status: "401", text: t("The key is missing, wrong or disabled.") },
-      {
-        status: "404",
-        text: t("The address is wrong, or nothing has this ID."),
-      },
-      {
-        status: "429",
-        text: t(
-          "Too many requests. Wait, then try again. The SDKs do this for you.",
-        ),
-      },
-      {
-        status: "502, 503, 504",
-        text: t("Runway is busy. Wait longer after each attempt."),
-      },
-    ],
+    errors: Object.entries(COMMON_ERRORS).map(([status, text]) => ({
+      status,
+      text: t.runway(text),
+    })),
   };
 }
 

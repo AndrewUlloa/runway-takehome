@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana
 summary: Crée et retouche des images à prix unique.
 type: model

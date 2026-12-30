@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Act-Two
 summary: 동영상 속 사람의 움직임대로 캐릭터를 움직입니다.
 type: model

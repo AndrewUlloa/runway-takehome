@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Entrées
 summary: Les formats, tailles et proportions acceptés pour vos images, vidéos et sons.
 type: reference

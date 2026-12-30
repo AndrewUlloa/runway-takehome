@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: MiniMax H3
 summary: 画像、動画、音声に沿った動画を作ります。
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 2.5 Turbo Pro
 summary: Des vidéos de 5 ou 10 secondes, à partir d’un texte ou d’une image.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Appel d’outils
 summary: Laissez un personnage chercher une information ou modifier la page tout en parlant.
 type: concept

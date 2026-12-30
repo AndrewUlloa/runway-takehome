@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: GPT Image 2.6 Sunburst
 summary: 最大4Kの画像を作ります。GIFとSVGにも対応しています。
 type: model

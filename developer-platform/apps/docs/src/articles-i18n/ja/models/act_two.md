@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Act-Two
 summary: 動画に映る人と同じ動きを、キャラクターにさせます。
 type: model

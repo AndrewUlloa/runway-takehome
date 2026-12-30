@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: PixVerse V7
 summary: 최대 60초 동영상을 만듭니다. 원하면 소리도 넣을 수 있습니다.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Solução de problemas
 summary: Encontre a mensagem que recebeu e corrija a chave, o endereço ou o arquivo.
 type: guide

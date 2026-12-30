@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Magnific Precision Upscaler
 summary: 이미지를 최대 16배까지 키웁니다.
 type: model

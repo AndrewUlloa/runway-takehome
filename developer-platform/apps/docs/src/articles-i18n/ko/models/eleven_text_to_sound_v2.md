@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ElevenLabs Sound Effects
 summary: 텍스트로 최대 30초 길이의 효과음을 만듭니다.
 type: model

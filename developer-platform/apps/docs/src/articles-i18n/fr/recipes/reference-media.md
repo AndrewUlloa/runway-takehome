@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Médias de référence
 summary: Les photos et vidéos que vous envoyez font l’essentiel du résultat. Voici comment les préparer.
 type: guide

@@ -1,6 +1,6 @@
 ---
 title: Multilingual Speech to Speech
-summary: Changes the voice and keeps the feeling.
+summary: Change voice while preserving emotion and tone.
 type: model
 makes: audio
 added: 2025-10-22
@@ -18,10 +18,6 @@ Made by: ElevenLabs
 ```
 
 ::playground
-
-## What it does
-
-- [Changes the voice](/guides/audio) in a recording or video.
 
 ## Input limits
 

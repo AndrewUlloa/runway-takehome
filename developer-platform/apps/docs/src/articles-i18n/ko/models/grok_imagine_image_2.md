@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Grok Imagine Image 2
 summary: 다양한 비율의 이미지를 만들고 편집합니다.
 type: model

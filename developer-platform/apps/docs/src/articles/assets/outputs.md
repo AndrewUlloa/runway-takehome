@@ -1,6 +1,6 @@
 ---
-title: Save your outputs
-summary: Links to finished files stop working after 24 to 48 hours. Download each file as soon as the task succeeds.
+title: API Output Formats
+summary: Understand Runway Dev output formats and responses. Learn how to handle generated videos, images and metadata from AI generation requests.
 type: concept
 updated: 2026-12-30
 related:
@@ -8,35 +8,22 @@ related:
   - /guides/professional-outputs: Get ProRes, image sequences and HDR
 ---
 
-## Where the file is
-
-When a task succeeds, `output` holds one or more links.
+After a task succeeds, the `GET /v1/tasks/:id` endpoint will return a response like this:
 
 ::sample finished-task
 
-Each link works on its own, without a key. That is also why you shouldn't show it to your users: it stops working, and anyone who has it can open it until then.
+The `output` member will contain one or more URLs that link to the result of your generation.
 
-## Save it to your own storage
+It's important to note that these URLs are ephemeral: they will expire within 24-48 hours of accessing the API. We expect you to download the data at this endpoint and save it to your own storage. Since these URLs will expire, do not expose them directly in your product.
 
-1. Download every link in `output` when the status becomes `SUCCEEDED`.
-2. Store the file in your own bucket, with the task ID in its name.
-3. Serve your copy to your users.
+## HappyWan Prime 4K video
 
-If a link has expired, read the task again with its ID to get a new one. Don't rely on this for storage.
+[HappyWan Prime 4K](/models/happywan_prime#happywan-prime-4k-output) returns the original 10-bit HEVC (H.265) MP4 for both SDR and HDR. Download the file from `output` to preserve its color metadata. No conversion task is needed. There is no MOV option at 4K.
 
-## What you get
+Bit depth alone does not identify HDR. Check the file's color metadata and use an HEVC-compatible player and HDR display to review HDR output. A browser preview may not reproduce the full range. With `auto_4k`, read the dimensions from the returned file rather than assuming `3840:2160`.
 
-| | |
-| --- | --- |
-| Video | An MP4, unless you ask for a [professional format](/guides/professional-outputs) |
-| Image | One link for each image. Layer models return one for each layer. |
-| Speech, music and sound | One audio file |
-| 3D | One GLB file |
+## 3D meshes
 
-## 4K from HappyWan Prime
+Trellis 2 (`trellis_2`), Tripo H3.1 (`tripo3d_h3_1`), and Hunyuan 3D 3.1 Pro (`hunyuan_3d_3_1_pro`) return one GLB mesh in the successful task's `output` array. Download the GLB to your own storage using the same expiration guidance above.
 
-[HappyWan Prime](/models/happywan_prime) returns a 10-bit HEVC file at 4K, for both standard and HDR video. Keep the original file, because converting it can lose the color data. Read the size from the file itself when you use `auto_4k`. To judge HDR, use a player and a screen that support it.
-
-## 3D files
-
-[Trellis 2](/models/trellis_2) always adds textures. [Tripo H3.1](/models/tripo3d_h3_1) and [Hunyuan 3D 3.1 Pro](/models/hunyuan_3d_3_1_pro) can also return the shape alone. There is no option for OBJ or FBX, so convert the GLB if you need one.
+Trellis generates textured meshes. Tripo and Hunyuan can generate textured meshes or geometry without textures, depending on the request settings. These endpoints do not offer OBJ, FBX, or an `outputFormat` selector. See [3D mesh generation](/guides/models#3d-mesh-generation).

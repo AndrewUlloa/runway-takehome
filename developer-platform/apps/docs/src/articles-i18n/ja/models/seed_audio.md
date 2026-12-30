@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seed Audio 1.0
 summary: テキストから、声、効果音、場面全体の音を作ります。
 type: model

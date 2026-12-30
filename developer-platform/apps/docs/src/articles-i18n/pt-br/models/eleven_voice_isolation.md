@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: ElevenLabs Voice Isolation
 summary: Remove o ruído de fundo da fala.
 type: model

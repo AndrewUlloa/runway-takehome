@@ -587,7 +587,7 @@ export function KeysPage({
                   onClick={() =>
                     leave(
                       paid
-                        ? `${to(ROUTES.quickstart)}#send-a-prompt`
+                        ? `${to(ROUTES.quickstart)}#3-generate-an-image`
                         : `${to(ROUTES.credits)}?add`,
                     )
                   }
@@ -812,7 +812,7 @@ export function KeysPage({
                   variant="secondary"
                   href={
                     paid
-                      ? `${to(ROUTES.quickstart)}#send-a-prompt`
+                      ? `${to(ROUTES.quickstart)}#3-generate-an-image`
                       : `${to(ROUTES.credits)}?add`
                   }
                 >

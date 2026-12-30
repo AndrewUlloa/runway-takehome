@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Gemini Omni Flash
 summary: 3～10秒の720p動画を作成、編集します。
 type: model

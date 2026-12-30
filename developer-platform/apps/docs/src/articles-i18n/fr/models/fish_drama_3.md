@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Fish Audio Drama 3
 summary: Une parole que vous dirigez réplique par réplique.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Ferramentas de servidor
 summary: Deixe um personagem consultar algo no seu servidor e falar sobre a resposta.
 type: guide

@@ -158,7 +158,7 @@ function RequestList({
           actions={
             <>
               <ButtonLink
-                href={`${to(ROUTES.quickstart)}#send-a-prompt`}
+                href={`${to(ROUTES.quickstart)}#3-generate-an-image`}
                 size="lg"
                 variant="primary"
               >

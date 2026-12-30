@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Characters
 summary: 앱에 얼굴과 목소리를 더하세요. 사람들이 실시간 영상 통화로 말을 걸면 캐릭터가 대답합니다.
 type: concept

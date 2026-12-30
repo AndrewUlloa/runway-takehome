@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: GPT Image 2.5 Sunburst
 summary: 품질을 다섯 단계로 고를 수 있는 OpenAI의 이미지 모델입니다.
 type: model

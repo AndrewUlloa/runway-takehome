@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Instalar o plugin
 summary: Ensine seu agente de código a usar o Runway Dev. Uma só instalação adiciona as habilidades e conecta sua conta.
 type: guide

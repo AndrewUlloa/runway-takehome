@@ -5,7 +5,7 @@ type: guide
 updated: 2026-12-30
 related:
   - /guides/api-keys: キーを作成、交換、オフにする
-  - /errors/troubleshooting#401-unauthorized: 拒否されたキーを直す
+  - /errors/troubleshooting#youre-receiving-a-401-unauthorized-response: 拒否されたキーを直す
   - /guides/mcp: 代わりにブラウザでログインする
 ---
 
@@ -57,4 +57,4 @@ SDKを使えば、コードにキーを書く必要はありません。自分�
 
 ## キーが拒否された場合 {#if-the-key-is-refused}
 
-`401`が返されます。キーがない、途中で切れている、オフになっている、のいずれかです。コードを実行する場所で変数が設定されているか確認し、[この手順](/errors/troubleshooting#401-unauthorized)に進んでください。
+`401`が返されます。キーがない、途中で切れている、オフになっている、のいずれかです。コードを実行する場所で変数が設定されているか確認し、[この手順](/errors/troubleshooting#youre-receiving-a-401-unauthorized-response)に進んでください。

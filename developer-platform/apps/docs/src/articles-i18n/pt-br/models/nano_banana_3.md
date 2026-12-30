@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana 3
 summary: Cria e edita imagens de 1K a 8K.
 type: model

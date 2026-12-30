@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 2.5 Turbo Pro
 summary: 텍스트나 이미지로 5초 또는 10초 동영상을 만듭니다.
 type: model

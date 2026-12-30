@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Nano Banana 2
 summary: 512픽셀부터 4K까지의 이미지를 빠르게 만듭니다.
 type: model

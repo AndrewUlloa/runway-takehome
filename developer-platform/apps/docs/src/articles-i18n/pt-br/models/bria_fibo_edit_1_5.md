@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: FIBO Edit 1.5
 summary: Edita até 4 imagens. Treinado só com obras licenciadas.
 type: model

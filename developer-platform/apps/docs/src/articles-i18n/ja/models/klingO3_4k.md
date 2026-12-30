@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling O3 4K
 summary: 参照画像に沿った4K動画も作れます。
 type: model

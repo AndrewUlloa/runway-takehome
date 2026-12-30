@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Muse Image 2
 summary: 最大10点の参照画像を使って、画像を作成、編集します。
 type: model

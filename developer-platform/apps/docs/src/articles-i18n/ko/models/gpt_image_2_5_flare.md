@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: GPT Image 2.5 Flare
 summary: 더 빠른 GPT Image 2.5입니다. 최대 4K까지 만듭니다.
 type: model

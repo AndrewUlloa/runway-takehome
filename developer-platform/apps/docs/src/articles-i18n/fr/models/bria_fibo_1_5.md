@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: FIBO 1.5
 summary: Des images d’un modèle entraîné uniquement sur des œuvres sous licence.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: HappyWan Prime
 summary: HappyWanをより速くし、4KとHDRにも対応したモデルです。
 type: model

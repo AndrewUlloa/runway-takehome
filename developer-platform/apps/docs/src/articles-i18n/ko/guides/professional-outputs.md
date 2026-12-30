@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 전문가용 출력
 summary: 편집이나 색 보정 도구에서 바로 쓸 수 있는 ProRes, 이미지 시퀀스, 10비트 색상, HDR로 받으세요.
 type: reference

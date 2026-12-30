@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 3.0 Standard
 summary: 텍스트나 이미지로 3~15초 길이의 720p 동영상을 만듭니다.
 type: model

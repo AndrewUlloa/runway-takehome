@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 3.0 Pro
 summary: テキストまたは画像から、3～15秒の1080p動画を作ります。
 type: model

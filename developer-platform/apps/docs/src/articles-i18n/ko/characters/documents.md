@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: 지식 베이스
 summary: 캐릭터에게 문서를 주면 그 내용을 바탕으로 답합니다.
 type: guide

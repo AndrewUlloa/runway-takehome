@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: カメラと画面
 summary: キャラクターに相手のカメラや画面を見せ、そこにあるものについて話せるようにします。
 type: guide

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Multi-Shot Video
 summary: Crie um vídeo que corta entre tomadas, a partir de uma história ou da sua própria lista de tomadas.
 type: recipe

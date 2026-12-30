@@ -312,10 +312,10 @@
     "pt-br": "Webhooks. Guia. Runway Dev"
   },
   "index": {
-    "ja": "Runwayで開発する. ドキュメント. Runway Dev",
-    "ko": "Runway로 개발하기. 문서. Runway Dev",
-    "fr": "Créez avec Runway. Documentation. Runway Dev",
-    "pt-br": "Crie com a Runway. Documentação. Runway Dev"
+    "ja": "APIドキュメント. ドキュメント. Runway Dev",
+    "ko": "API 문서. 문서. Runway Dev",
+    "fr": "Documentation de l’API. Documentation. Runway Dev",
+    "pt-br": "Documentação da API. Documentação. Runway Dev"
   },
   "model-routers": {
     "ja": "Model Routers. コンセプト. Runway Dev",
@@ -1090,5 +1090,11 @@
     "ko": "변경 내역. 릴리스. Runway Dev",
     "fr": "Journal des modifications. Nouveauté. Runway Dev",
     "pt-br": "Registro de alterações. Lançamento. Runway Dev"
+  },
+  "guides-quickstart": {
+    "ja": "クイックスタート. クイックスタート. Runway Dev",
+    "ko": "빠른 시작. 빠른 시작. Runway Dev",
+    "fr": "Démarrage rapide. Guide de démarrage. Runway Dev",
+    "pt-br": "Início rápido. Guia rápido. Runway Dev"
   }
 }

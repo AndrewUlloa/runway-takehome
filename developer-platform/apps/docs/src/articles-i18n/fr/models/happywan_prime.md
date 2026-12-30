@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: HappyWan Prime
 summary: Un HappyWan plus rapide, qui crée aussi en 4K et en HDR.
 type: model

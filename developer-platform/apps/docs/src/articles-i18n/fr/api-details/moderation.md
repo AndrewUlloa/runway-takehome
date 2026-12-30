@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Modération du contenu
 summary: Runway vérifie chaque prompt, image et vidéo. Trop de requêtes bloquées peuvent entraîner la suspension de votre compte.
 type: policy

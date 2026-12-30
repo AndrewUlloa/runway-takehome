@@ -1,49 +1,70 @@
 ---
-title: Fix Characters problems
-summary: Find out why a call doesn't start, or why there's no sound or picture.
+title: Troubleshooting
+summary: Debugging tips for Runway Avatars integrations.
 type: guide
 updated: 2026-12-30
 related:
-  - /characters/tools/reference#when-a-tool-doesnt-work: When a tool doesn't run
+  - /characters/tools/reference#troubleshooting: When a tool doesn't run
   - /errors/errors: What each HTTP status means
   - /errors/task-failures: What each failure code means
 ---
 
-## Start with what you see
+## Debugging tips
 
-| | |
-| --- | --- |
-| The call never connects | Check your server route first. Its answer has the reason. |
-| `401` | The key is wrong or turned off. Check it in [API keys](/console/keys). |
-| It worked once, then not again | Create a new session for every call. A session's details work once. |
-| The browser doesn't ask for the camera or screen | Use `https` or `localhost`. Browsers don't offer them anywhere else. |
-| The character can't see the camera or screen | Check its voice. It doesn't work with a [custom voice](/characters/custom-voice). |
-| The call ends early | It reached `maxDuration`, which is 5 minutes unless you change it. |
+### Enable verbose logging
 
-## See the error
-
-Add `onError` to the call. The last version in this file shows it:
+Add error handlers to capture detailed information:
 
 ::sample choose-what-the-call-shows--components-calls-tsx
 
-## Watch the call's state
+### Check Session state
 
-Put this inside the call while you test, and take it out before you go live.
+Use the `useAvatarSession` hook to monitor connection state:
 
 ::sample choose-what-the-call-shows--components-debuginfo-tsx
 
-## Try the smallest call
+### Test with minimal setup
 
-Run one of the [sample apps](/characters/quickstart#run-the-sample-app) with the same key. If it works, compare it with your code. If it doesn't, check the key, your credits and the browser.
+Isolate issues by testing with the simplest possible configuration.
 
-## Ask for help
+```bash React:
+npx degit runwayml/avatars-sdk-react/examples/nextjs-simple test-app
+cd test-app
+npm install
+# Add your API key to .env
+npm run dev
+```
 
-Send these with your question, and leave out your key:
+```bash Not using React:
+npx degit runwayml/avatars-sdk-react/examples/vanilla-js test-app
+cd test-app
+npm install
+# Add your API key to .env
+npm run dev
+```
 
-- The browser and its version
-- The version of `@runwayml/avatars-react` or `@runwayml/avatars`
-- The error from the browser's console
-- The session's ID
-- What you did just before it happened
+See also [Not using React?](/characters/integration#not-using-react) on the integration guide.
 
-Report a problem with the packages [on GitHub](https://github.com/runwayml/avatars-sdk-react). For your account, use [Runway support](https://help.runwayml.com/hc/en-us/requests/new).
+If the example works but your integration doesn't, compare the implementations to find differences.
+
+### Webcam, screen share, and permissions
+
+Webcam and screen capture need a [secure context](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts) (HTTPS or `localhost`). On plain HTTP (except `localhost`), the browser may not offer camera or display capture at all.
+
+For component options and examples, see the [Webcam & Screen Sharing](https://github.com/runwayml/avatars-sdk-react/blob/main/README.md#webcam--screen-sharing) section of the React SDK README and the [integration guide](/characters/integration#webcam-and-screen-sharing).
+
+## Getting help
+
+| Resource | Description |
+| - | - |
+| [Developer Portal](/console/keys) | Manage Avatars, view logs, access dashboard |
+| [SDK Repository](https://github.com/runwayml/avatars-sdk-react) | Report bugs, view examples, check releases |
+| Account Support | Contact your Runway account manager for support |
+
+When reporting issues, include:
+
+* Browser and version
+* SDK version (`npm list @runwayml/avatars-react` or `npm list @runwayml/avatars`)
+* Error messages from browser console
+* Session ID (if available)
+* Steps to reproduce

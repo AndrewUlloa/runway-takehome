@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Multi-Shot Video
 summary: Créez une vidéo qui passe d’un plan à l’autre, à partir d’une histoire ou de votre propre liste de plans.
 type: recipe

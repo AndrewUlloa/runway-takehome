@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Atribuição
 summary: Se pessoas usam seu app, mostre "Powered by Runway" com um link para runway.com.
 type: policy

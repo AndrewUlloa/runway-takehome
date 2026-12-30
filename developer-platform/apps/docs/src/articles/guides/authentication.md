@@ -5,7 +5,7 @@ type: guide
 updated: 2026-12-30
 related:
   - /guides/api-keys: Create, replace or turn off a key
-  - /errors/troubleshooting#401-unauthorized: Fix a key that's refused
+  - /errors/troubleshooting#youre-receiving-a-401-unauthorized-response: Fix a key that's refused
   - /guides/mcp: Sign in with your browser instead
 ---
 
@@ -57,4 +57,4 @@ A key belongs to one project. It can only see that project's tasks, files and ch
 
 ## If the key is refused
 
-You get `401`. It means the key is missing, incomplete or turned off. Check that the variable is set where your code runs, then follow [these steps](/errors/troubleshooting#401-unauthorized).
+You get `401`. It means the key is missing, incomplete or turned off. Check that the variable is set where your code runs, then follow [these steps](/errors/troubleshooting#youre-receiving-a-401-unauthorized-response).

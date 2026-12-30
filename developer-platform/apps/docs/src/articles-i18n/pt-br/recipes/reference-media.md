@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Mídia de referência
 summary: As fotos e os vídeos que você envia decidem a maior parte do resultado. Veja como prepará-los.
 type: guide

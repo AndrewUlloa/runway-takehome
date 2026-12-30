@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Seed Audio 1.0
 summary: Fala, efeitos sonoros e cenas inteiras a partir de texto.
 type: model

@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Kling 4.0 Flash
 summary: 더 빠른 Kling 4.0입니다. 720p, 3~20초 동영상을 만듭니다.
 type: model

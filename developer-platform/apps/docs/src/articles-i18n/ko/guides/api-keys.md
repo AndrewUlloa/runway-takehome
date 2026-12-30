@@ -6,7 +6,7 @@ updated: 2026-12-30
 related:
   - /guides/setup: 컴퓨터에 키 설정하기
   - /guides/go-live: 출시 전에 키 확인하기
-  - /errors/troubleshooting#401-unauthorized: 작동하지 않는 키 해결하기
+  - /errors/troubleshooting#youre-receiving-a-401-unauthorized-response: 작동하지 않는 키 해결하기
 ---
 
 ## 키 만들기 {#create-a-key}

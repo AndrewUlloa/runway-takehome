@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Aleph 2.0
 summary: Modifie une vidéo que vous avez déjà, à partir d’un prompt.
 type: model

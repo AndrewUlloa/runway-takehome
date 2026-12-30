@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: FIBO 1.5
 summary: 사용 허가를 받은 작품으로만 학습한 모델로 이미지를 만듭니다.
 type: model

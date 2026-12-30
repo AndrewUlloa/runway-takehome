@@ -1,6 +1,6 @@
 ---
-title: Core concepts
-summary: An avatar is the character. A session is one call with it. Everything else follows from those two.
+title: Core Concepts
+summary: Understand the key concepts behind Runway Characters including avatars, sessions, voice configuration, and the real-time architecture. Preview chat transcripts in the Developer Portal or retrieve them with the conversations API.
 type: concept
 updated: 2026-12-30
 related:
@@ -9,82 +9,141 @@ related:
   - /characters/documents: Give it something to know
 ---
 
-## Avatars and sessions
+## Avatars and Sessions
 
-| | |
-| --- | --- |
-| Avatar | The character itself: its picture, voice, personality, documents. You make it once. |
-| Session | One live call between a person and an avatar. You make a new one for every call. |
+Understanding the distinction between Avatars and Sessions is fundamental to building with the Characters API.
 
-A session lasts 5 minutes unless you set `maxDuration`. You can choose anything from 10 seconds to 30 minutes.
+**Avatars** are persistent personas with a defined appearance, voice, and personality. Define your Avatar with a single reference image—any visual style works, from photorealistic humans to animated mascots to stylized brand characters. Configure voice, personality, knowledge base, and conversational actions.
 
-## What happens in a session
+**Sessions** are live WebRTC connections for real-time conversation. Each Session connects a user to an Avatar for a single interaction. Sessions have a maximum duration of 5 minutes.
 
-```states
-# Getting ready
-NOT_READY: Runway is preparing the call
-READY: You can connect
-# On the call
-RUNNING: The person and the avatar are talking
-# Finished
-COMPLETED: The call ended normally
-FAILED: Read the failure code
-CANCELLED: You stopped it
+## Session lifecycle
+
+Sessions progress through a defined set of states:
+
+```text Session lifecycle
+                    ┌───────────┐
+         ┌──────────┤ NOT_READY ├──────────┐
+         │          └─────┬─────┘          │
+         │                │                │
+         ▼                ▼                ▼
+     CANCELLED          READY           FAILED
+                       ┌──┴──┐
+                       │     │
+                       ▼     ▼
+                    RUNNING FAILED
+                    ┌──┴──┐
+                    │     │
+                    ▼     ▼
+                COMPLETED CANCELLED
 ```
 
-Check the session about once a second until it's `READY`. If `queued` is true, it's waiting for free capacity.
+| Status | Description |
+| - | - |
+| `NOT_READY` | Session is being provisioned. Poll until ready. |
+| `READY` | Session is ready to connect. The `sessionKey` is available. |
+| `RUNNING` | WebRTC connection is active. The conversation is in progress. |
+| `COMPLETED` | Session ended normally after the conversation finished. |
+| `FAILED` | Session encountered an error. Check the `failure` field for details. |
+| `CANCELLED` | Session was explicitly cancelled before completion. |
 
-When it's `READY`, you get a `sessionKey`. Use it to collect the details that connect the browser to the call.
+> [!NOTE] One-time consume
+> Session credentials can only be retrieved once. If the WebRTC connection fails after credentials are consumed, you must create a new Session.
 
-> [!WARNING] You can collect them once
-> If the connection fails after that, create a new session. The old one can't be used again.
+## Creating a Character
 
-## Create an avatar
+### Developer Portal
 
-You can do this in the developer portal, under **Characters**, or in code. Both make the same thing.
+The [Developer Portal](/console/keys) provides a visual interface for managing Characters:
+
+1. Go to the **Characters** tab
+2. Click **Create a Character**
+3. Define your Character with a single reference image
+4. Configure voice, personality, knowledge base, and conversational actions
+5. Preview and test before deploying
+
+The portal also lets you preview available voices and access session recordings.
+
+> [!NOTE] Portal = API
+> Everything you see in the Developer Portal can be done via the API. The portal is built on the same public API available to you.
+
+### API
+
+Create and manage Avatars programmatically for automated workflows or dynamic Avatar generation:
 
 ::sample support-avatar
 
-### The picture
+See the [API reference](/api) for the complete list of Avatar management endpoints.
 
-- Use one face, looking at the camera, near the middle.
-- Choose good light, with nothing in front of the face.
-- 1088 by 704 pixels is a good size.
+## Per-call overrides
 
-Photos, drawings and mascots all work. If it shows a real person, get their permission first.
+The `personality` and `startScript` you set on an Avatar are **defaults**. When creating a Session, you can override either field to tailor the conversation for a specific caller — without modifying the Avatar itself.
 
-### The voice
+If you omit these fields, the Avatar's values are used as before. This is fully backward-compatible with existing integrations.
 
-There are ready-made voices that you can hear in the developer portal. Here are three:
-
-| | |
-| --- | --- |
-| `clara` | Soft and friendly |
-| `victoria` | Firm and professional |
-| `vincent` | Calm and sure |
-
-You can also [design or clone a voice](/characters/custom-voice).
-
-## Change it for one call
-
-The personality and first words you give an avatar are its defaults. Send different ones with a session to greet someone by name, or to tell the avatar about their account. The avatar itself doesn't change.
+This is useful when you want to pass dynamic, user-specific context into each call. For example, a single support agent Avatar can greet every caller by name and adapt to their account details:
 
 ::sample session-with-overrides
 
-```fields
-personality | string | optional | How to behave on this call. Up to 10,000 characters.
-startScript | string | optional | What to say first. Up to 2,000 characters.
+| Field | Type | Description |
+| - | - | - |
+| `personality` | string (optional) | Overrides the Avatar's system prompt for this session. Max 10,000 characters. |
+| `startScript` | string (optional) | Overrides the Avatar's opening message for this session. Max 2000 characters. |
+
+> [!NOTE] Provisioning time
+> Sessions created with `personality` or `startScript` overrides may take slightly longer to reach the `READY` state compared to sessions that use the Avatar's defaults. Account for this in your polling logic.
+
+## Reference image guidelines
+
+Generate expressive Avatars from a single image with zero fine-tuning required. For best results:
+
+* **Any visual style works**: photorealistic humans, animated mascots, stylized brand characters
+* Use high-quality images with good lighting
+* Ensure the face is clearly visible and centered
+* Avoid images with multiple people or obstructions
+* Recommended aspect ratio: 1088×704
+
+## Voice configuration
+
+Configure your Avatar's voice using voice presets. Avatars support full conversational expressiveness including natural speech patterns and lip-syncing. Here are some examples:
+
+| Preset ID | Name | Style |
+| - | - | - |
+| `clara` | Clara | Soft, approachable |
+| `victoria` | Victoria | Firm, professional |
+| `vincent` | Vincent | Knowledgeable, authoritative |
+
+```ts Node
+voice: {
+  type: 'runway-live-preset',
+  presetId: 'clara',
+}
 ```
 
-Changing either one can make the session take a little longer to be ready.
+```python Python
+voice={
+  'type': 'runway-live-preset',
+  'preset_id': 'clara',
+}
+```
 
-## Read a call afterwards
+Preview all available voices in the [Developer Portal](/console/keys). You can also [design a custom voice from a text prompt or clone one from an audio sample](/characters/custom-voice).
 
-The session's ID is also the conversation's ID, so save it. After the call, use it to get what was said and a link to the recording.
+## Conversation transcripts and recordings
+
+After a conversation ends, you can review the **transcript** in the [Developer Portal](/console/keys) by opening your Character and browsing past conversations.
+
+If you created the call with `POST /v1/realtime_sessions`, the returned session ID is also the conversation ID you use with the conversations API later. In other words, the `sessionId` from session creation becomes the `conversationId` for transcript and recording retrieval.
+
+To retrieve or export transcripts programmatically, call the conversations endpoints on the public API (response shapes and SDK examples are in the [API reference](/api)):
+
+```text HTTP
+GET /v1/avatars/{id}/conversations
+GET /v1/avatars/{id}/conversations/{conversationId}
+```
+
+Use the list endpoint to browse past sessions for a character. Use the conversation detail endpoint to fetch the full `transcript` and, when available, a `recordingUrl` for downloading the conversation recording.
 
 ::sample conversation-transcript
 
-The recording's link stops working after 24 to 48 hours. Ask for the conversation again to get a new one. If there's no recording, `recordingUrl` is null.
-
-> [!NOTE] Tell people first
-> A transcript and a recording are personal data. Say that you keep them before the call starts, and read [Data and retention](/policies/data-and-retention).
+The `recordingUrl` is temporary. If it has expired, fetch the conversation again to get a fresh download URL.

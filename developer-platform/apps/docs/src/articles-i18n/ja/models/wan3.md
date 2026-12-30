@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: WAN 3.0
 summary: 2～30秒の音声付き動画を作ります。
 type: model

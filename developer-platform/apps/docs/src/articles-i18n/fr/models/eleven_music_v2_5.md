@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: Eleven Music v2.5
 summary: Des chansons et des morceaux instrumentaux de 10 minutes au maximum.
 type: model

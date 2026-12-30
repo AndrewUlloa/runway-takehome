@@ -1,4 +1,5 @@
 ---
+outdated: true
 title: SDKs
 summary: PythonとNode.jsの公式SDKは、ヘッダーを送り、エラーを再試行し、結果を待ちます。
 type: reference
