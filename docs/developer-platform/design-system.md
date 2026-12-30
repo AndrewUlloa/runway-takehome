@@ -148,8 +148,8 @@ The [Components page](https://app.paper.design/file/01MB1TDEFF08Y0Z3KSX42XX553/P
 | CodePanel | `CaF` | `code`, `language`, `languages`, `title`, `tag`, `numbers`, `highlight`, `copy`, `labels`, `focusedTab`, `moreOpen`, `compact`, `columns`, `footer` |
 | Wordmark | `CaG` | `height`, `product` (none, dev) |
 | Sidebar | `CaH` | `tree`, `current`, `focused`, `hovered`, `touch`, `menu`, `width`, `view`, `scroll`. In `tree`, `#name` adds an icon |
-| SiteHeader | `CaI` | `size`, `current`, `signedIn`, `menu` (closed, opening, open), `language`, `labels`, `shortcut`, `focused`, `actions` |
-| Shell | `CaJ` | `size`, `section`, `tree`, `current`, `layout` (page, screen, workspace), `scroll`, `sidebarScroll`, `end`, `height`, `sidebar`, `actions`, `children`, `aside`, `bar`, `footer` |
+| SiteHeader | `CaI` | `size`, `current`, `signedIn`, `menu` (closed, opening, open), `ask` (auto, off, closed, open), `language`, `labels`, `shortcut`, `focused`, `actions` |
+| Shell | `CaJ` | `size`, `section`, `tree`, `current`, `layout` (page, screen, workspace), `scroll`, `sidebarScroll`, `end`, `height`, `sidebar`, `ask`, `actions`, `children`, `aside`, `bar`, `footer` |
 | SiteMenu | `CaR` | `size`, `state` (opening, open), `signedIn`, `section`, `links`, `current`, `tree`, `scroll`, `language`, `themeChoice`, `action`, `actionVariant`, `focused`. See [Site menu](#site-menu) |
 | ShellExample | `CaK` | `size`, `layout` (screen, page), `scroll`, `end`, `currentHeading`. A sample page for checking `Shell`. Don't copy it |
 | SelectItem | `CaL` | `label`, `detail`, `selected`, `highlighted`, `focused`, `disabled`, `touch`. Also used for combobox rows |
@@ -178,6 +178,7 @@ The rounded surface stays in place while the page scrolls. Content moves inside 
 | At the end of the page | the bottom edge moves up and the footer sits below it | the same, and the bottom corners and border appear |
 
 - **Header and side navigation:** they don't move with the content.
+- **Ask AI and Playground in the header:** both have no border or fill, 14 medium text, a 16 icon, radius 8, 12 side padding and a height of 40. Ask AI comes last on desktop, 8 after the main button. Below 1024 it is a 32 icon button between search and the menu button, with a 44 touch area. Translated headers switch to the icon below 1200. While its panel is open, the button is filled with `bg-selected`. Only docs pages show it.
 - **Right column:** it stays 24 below the top of the surface.
 - **"On this page" bar:** it sits inside the surface, at the top, and the corners cut it off too. It has `--space-gutter` on all four sides: 16 on phones and 20 on tablets.
 - **Console:** it uses the same shell with its own side navigation. Pass it as `tree`. It has no footer, so on phones the page ends with half the gutter below it, the same gap as at the sides.
