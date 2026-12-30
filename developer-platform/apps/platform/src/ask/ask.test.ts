@@ -160,6 +160,20 @@ describe("finding sections", () => {
     expect(first("/console/usage")).toBe("/console/usage");
   });
 
+  it("always has the first lines of the page being read", () => {
+    const page = indexOf([
+      section("/pricing", "", "You pay a cent for each."),
+      ...SECTIONS,
+    ]);
+    const found = retrieve(page, {
+      text: "webhooks",
+      path: "/pricing",
+      limit: 3,
+      fromPage: 1,
+    });
+    expect(found[0].text).toBe("You pay a cent for each.");
+  });
+
   it("leaves out sections that the model already has", () => {
     const [had] = retrieve(index, { text: "webhooks", limit: 1 });
     const more = retrieve(index, {
@@ -198,6 +212,23 @@ describe("what the model gets", () => {
 });
 
 describe("answers", () => {
+  it("offers no console page as a source at first", async () => {
+    const pages = indexOf([
+      section("/console/keys", "Rotate a key", "Rotate a key here."),
+      ...SECTIONS,
+    ]);
+    const events = answer(
+      request(),
+      pages,
+      mockModel(),
+      new AbortController().signal,
+    );
+    const { value } = await events.next();
+    const { sources } = value as Extract<AskEvent, { type: "sources" }>;
+    expect(sources.length).toBeGreaterThan(0);
+    expect(sources.some(({ href }) => href.includes("/console"))).toBe(false);
+  });
+
   it("sends the sections, then the words", async () => {
     const events = await eventsFor("How do I rotate a key?");
     expect(events[0].type).toBe("sources");

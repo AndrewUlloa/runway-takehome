@@ -19,7 +19,7 @@ import {
   streamText,
   tool,
 } from "ai";
-import { type Index, retrieve } from "./retrieve";
+import { type Index, isConsole, retrieve } from "./retrieve";
 
 /** Sections for a question, and for each search the model makes itself. */
 const FIRST = 10;
@@ -192,8 +192,10 @@ export async function* answer(
       before: request.history.at(-1)?.question,
       path: request.path,
       limit: FIRST,
-      skip,
-      fromPage: 3,
+      // The model still finds these when it searches for what is missing.
+      skip: (section) =>
+        skip(section) || (isConsole(section) && section.path !== request.path),
+      fromPage: 4,
     }),
   );
   yield { type: "sources", sources: first.sources };

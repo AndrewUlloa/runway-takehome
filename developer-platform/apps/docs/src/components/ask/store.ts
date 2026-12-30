@@ -16,6 +16,7 @@ import { hasKey, hideKeys } from "@repo/shared/lib/secrets";
 import { useSyncExternalStore } from "react";
 import { type Answer, findAnswer } from "../../content/ask-match";
 import { askLive } from "./live";
+import { loadMarkdown } from "./markdown-view";
 
 const STORAGE_KEY = "runway-dev-concept:ask";
 /** Docs.astro reads this one before the page paints. */
@@ -134,7 +135,7 @@ export function open() {
   const asColumn = matchMedia(COLUMN).matches;
   set({ column: asColumn, sheet: !asColumn, opened: read().opened + 1 });
   // Starts early, so the first answer doesn't wait for it.
-  import("./Markdown").catch(() => undefined);
+  loadMarkdown().catch(() => undefined);
 }
 
 export function close() {
@@ -232,6 +233,8 @@ async function answerLast() {
   const { turns } = read();
   const last = turns.at(-1);
   if (!last) return;
+  // A panel that was open when the page loaded hasn't asked for it yet.
+  loadMarkdown().catch(() => undefined);
   let text = "";
   let sources: readonly Source[] = [];
   let drawn = 0;

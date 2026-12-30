@@ -9028,6 +9028,12 @@
       "fr": "Poser une question sur cette page",
       "pt-br": "Perguntar sobre esta página"
     },
+    "Ask a follow-up": {
+      "ja": "続けて質問",
+      "ko": "이어서 질문하기",
+      "fr": "Poser une autre question",
+      "pt-br": "Continuar a conversa"
+    },
     "New conversation": {
       "ja": "新しい会話",
       "ko": "새 대화",
