@@ -77,6 +77,10 @@ export const VIDEO_MODELS = [
 ] as const;
 export type VideoModel = (typeof VIDEO_MODELS)[number];
 
+/** Models to compare. Aleph 2.0 edits a video, so it needs one. */
+export const COMPARE_MODELS = [...VIDEO_MODELS, "aleph2"] as const;
+export type CompareModel = (typeof COMPARE_MODELS)[number];
+
 export interface VideoRequest {
   model: VideoModel;
   promptText: string;

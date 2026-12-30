@@ -2015,6 +2015,24 @@
       "ko": "취소됨",
       "fr": "Annulé",
       "pt-br": "Cancelado"
+    },
+    "Hay bales, take 4": {
+      "ja": "干し草の束、テイク4",
+      "ko": "건초 더미, 테이크 4",
+      "fr": "Bottes de foin, prise 4",
+      "pt-br": "Fardos de feno, tomada 4"
+    },
+    "Aquarium, take 2": {
+      "ja": "水槽、テイク2",
+      "ko": "수족관, 테이크 2",
+      "fr": "Aquarium, prise 2",
+      "pt-br": "Aquário, tomada 2"
+    },
+    "Overgrown lot": {
+      "ja": "草木に覆われた空き地",
+      "ko": "풀이 우거진 공터",
+      "fr": "Terrain envahi par la végétation",
+      "pt-br": "Terreno tomado pelo mato"
     }
   },
   "nav": {
@@ -3517,24 +3535,6 @@
       "fr": "Coût : {credits}",
       "pt-br": "Uso de {credits}"
     },
-    "Hay bales, take 4": {
-      "ja": "干し草の束、テイク4",
-      "ko": "건초 더미, 테이크 4",
-      "fr": "Bottes de foin, prise 4",
-      "pt-br": "Fardos de feno, tomada 4"
-    },
-    "Aquarium, take 2": {
-      "ja": "水槽、テイク2",
-      "ko": "수족관, 테이크 2",
-      "fr": "Aquarium, prise 2",
-      "pt-br": "Aquário, tomada 2"
-    },
-    "Overgrown lot": {
-      "ja": "草木に覆われた空き地",
-      "ko": "풀이 우거진 공터",
-      "fr": "Terrain envahi par la végétation",
-      "pt-br": "Terreno tomado pelo mato"
-    },
     "The result wasn't allowed. You weren't charged.": {},
     "You have {trial}, until {date}. The smallest purchase is {amount}.": {},
     "You can leave this page while it runs.": {},
@@ -4331,12 +4331,6 @@
       "fr": "Ajouter un modèle",
       "pt-br": "Adicionar um modelo"
     },
-    "You can close this page. The runs keep going.": {
-      "ja": "このページを閉じても、実行は続きます。",
-      "ko": "이 페이지를 닫아도 실행은 계속됩니다.",
-      "fr": "Vous pouvez fermer cette page. Les générations continuent.",
-      "pt-br": "Você pode fechar esta página. As execuções continuam."
-    },
     "New accounts get {count} trial credits. This needs more.": {
       "ja": "新しいアカウントにはお試しクレジットが{count}付きます。この実行にはそれ以上必要です。",
       "ko": "새 계정에는 체험 크레딧 {count}이 제공됩니다. 이번 실행에는 더 필요합니다.",
@@ -4360,12 +4354,6 @@
       "ko": "{count}개 모두 실행",
       "fr": "Lancer les {count}",
       "pt-br": "Executar os {count}"
-    },
-    "Sample results. Yours will look different.": {
-      "ja": "結果の例です。実際の結果とは異なります。",
-      "ko": "결과 예시입니다. 실제 결과는 다르게 보입니다.",
-      "fr": "Exemples de résultats. Les vôtres seront différents.",
-      "pt-br": "Exemplos de resultados. Os seus serão diferentes."
     },
     "You're offline. The runs keep going.": {
       "ja": "オフラインです。実行は続いています。",
@@ -4421,12 +4409,6 @@
       "fr": "Résultats",
       "pt-br": "Resultados"
     },
-    "Sample results. No model ran.": {
-      "ja": "結果の例です。モデルは実行していません。",
-      "ko": "결과 예시입니다. 모델은 실행되지 않았습니다.",
-      "fr": "Exemples de résultats. Aucun modèle n’a été lancé.",
-      "pt-br": "Exemplos de resultados. Nenhum modelo foi executado."
-    },
     "Code for {model}": {
       "ja": "{model}のコード",
       "ko": "{model} 코드",
@@ -4469,12 +4451,6 @@
       "fr": "{credits}, terminé en {time}",
       "pt-br": "{credits}, pronto em {time}"
     },
-    "Running, {percent}": {
-      "ja": "実行中、{percent}",
-      "ko": "실행 중, {percent}",
-      "fr": "En cours, {percent}",
-      "pt-br": "Em execução, {percent}"
-    },
     "{model} progress": {
       "ja": "{model}の進み具合",
       "ko": "{model} 진행률",
@@ -4515,7 +4491,30 @@
     "Sample results, shown as stills. No model ran.": {},
     "Room for one more": {},
     "Compare up to {count} models on the same prompt.": {},
-    "This follows the result you keep. Keep another one to change it.": {}
+    "This follows the result you keep. Keep another one to change it.": {},
+    "Add a video": {},
+    "{finished} finished, {running} running, {waiting} waiting": {},
+    "You have {credits}. Without {model}, it's {count}.": {},
+    "You have {credits}. This run needs more.": {},
+    "{model} adds {credits} for a {count}-second video.": {},
+    "Run {count} without {model}": {},
+    "Cancel the other {count}": {},
+    "Cancel the last one": {},
+    "Needs a video": {},
+    "Only {model} uses it. The others work from your prompt.": {},
+    "{credits} for {count} of {total} ({price})": {},
+    "Add a video to edit": {},
+    "{model} changes a video you already have. It can't start from a prompt alone.": {},
+    "Not enough credits for this one": {},
+    "The others would leave you {credits}.": {},
+    "Ready to run": {},
+    "Uses only your prompt": {},
+    "Your result will appear here": {},
+    "This is the first model in your list. Keep a result to change it.": {},
+    "{credits}, {time} so far": {},
+    "Making your video, {percent}": {},
+    "It starts by itself when there's room.": {},
+    "Waiting to start": {}
   },
   "sharing": {
     "Link turned on.": {
