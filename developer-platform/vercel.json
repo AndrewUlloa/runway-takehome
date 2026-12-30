@@ -31,7 +31,7 @@
       }
     },
     {
-      "source": "/((?!components)[^.]+?)",
+      "source": "/((?!components|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)",
       "has": [
         {
           "type": "header",
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "source": "/((?!components)[^.]+?)",
+      "source": "/((?!components|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)",
       "missing": [
         {
           "type": "header",
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "source": "/((?!components)[^.]+?)",
+      "source": "/((?!components|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)",
       "has": [
         {
           "type": "header",

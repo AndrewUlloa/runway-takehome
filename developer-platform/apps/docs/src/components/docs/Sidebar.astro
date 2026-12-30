@@ -1,48 +1,81 @@
 ---
-import { SIDEBAR } from "@repo/shared/content/links";
-import { type Lang, localPath } from "@repo/shared/content/locales";
-import { translator } from "@repo/shared/content/translate";
+import { type NavGroup, SIDEBAR } from "@repo/shared/content/links";
+import type { Lang } from "@repo/shared/content/locales";
+import { navLabel } from "@repo/shared/content/translate";
 import { ChevronRight } from "lucide-react";
+import { resolve } from "../../content/pages";
 
 interface Props {
   lang: Lang;
   /** The phone menu shows every group open, under plain headings. */
   panel?: boolean;
+  /** The API reference has groups of its own. */
+  groups?: readonly NavGroup[];
+  /** The page to mark, when this one isn't in the list itself. */
+  current?: string;
 }
 
-const { lang, panel } = Astro.props;
-const t = translator(lang);
+const { lang, panel, groups = SIDEBAR, current } = Astro.props;
 const Group = panel ? "div" : "details";
-const path = Astro.url.pathname.replace(/\.html$|\/$/g, "");
+const here = current ?? (Astro.url.pathname.replace(/\.html$|\/$/g, "") || "/");
+const isHere = (path: string) => resolve(path, lang) === here || path === here;
+
+const at = groups.findIndex(({ items }) =>
+  items.some(
+    ({ path, items: subpages = [] }) =>
+      isHere(path) || subpages.some((page) => isHere(page.path)),
+  ),
+);
+const inSubpage = groups[at]?.items.some(({ items: subpages = [] }) =>
+  subpages.some((page) => isHere(page.path)),
+);
+/** The first three groups are open, unless that would push this page down. */
+const isOpen = (index: number) =>
+  at < 0 || (at < 3 && !inSubpage) ? index < 3 : index === at;
 ---
 
 {
-  SIDEBAR.map(({ label, open, items }) => (
-    <Group class="nav-group" open={panel ? undefined : open}>
+  groups.map(({ label, items }, index) => (
+    <Group class="nav-group" open={panel ? undefined : isOpen(index)}>
       {panel ? (
-        <h2 class="nav-heading">{t(label)}</h2>
+        <h2 class="nav-heading">{navLabel(label, lang)}</h2>
       ) : (
         <summary>
-          {t(label)}
+          {navLabel(label, lang)}
           <ChevronRight aria-hidden size={16} strokeWidth={1.5} />
         </summary>
       )}
       <ul>
-        {items.map((item) => (
-          <li>
-            {item.href ? (
-              <a
-                class="nav-item"
-                href={localPath(item.href, lang)}
-                aria-current={localPath(item.href, lang) === path ? "page" : undefined}
-              >
-                {t(item.label)}
-              </a>
-            ) : (
-              <span class="nav-item">{t(item.label)}</span>
-            )}
-          </li>
-        ))}
+        {items.map((item) => {
+          const href = resolve(item.path, lang);
+          const name = navLabel(item.label, lang);
+          const subpages = item.items?.filter(({ path }) => resolve(path, lang));
+          const open =
+            isHere(item.path) ||
+            subpages?.some(({ path }) => isHere(path));
+          return (
+            <li>
+              {href ? (
+                <a class="nav-item" href={href} aria-current={isHere(item.path) ? "page" : undefined}>
+                  {name}
+                </a>
+              ) : (
+                <span class="nav-item">{name}</span>
+              )}
+              {open && subpages && subpages.length > 0 && (
+                <ul class="nav-sub">
+                  {subpages.map(({ label: sub, path }) => (
+                    <li>
+                      <a class="nav-item" href={resolve(path, lang)} aria-current={isHere(path) ? "page" : undefined}>
+                        {navLabel(sub, lang)}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          );
+        })}
       </ul>
     </Group>
   ))

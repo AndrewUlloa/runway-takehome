@@ -1,11 +1,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
-import {
-  LANGS,
-  LOCALES,
-  localPath,
-  TRANSLATED,
-} from "@repo/shared/content/locales";
+import { LANGS, LOCALES, localPath } from "@repo/shared/content/locales";
+import { markdownPath } from "@repo/shared/content/page";
 import { PLATFORM_PAGES } from "@repo/shared/content/platform-pages";
 import { structuredData } from "@repo/shared/content/schema";
 import { HIDDEN, SITE, SOURCE } from "@repo/shared/content/site";
@@ -13,6 +9,7 @@ import { socialTags } from "@repo/shared/content/social";
 import { type Group, wordsFor } from "@repo/shared/content/translate";
 import { describe, expect, it } from "vitest";
 import { route } from "../../../../scripts/routes";
+import { CONTENT } from "./content";
 import {
   AI_CRAWLERS,
   llms,
@@ -97,8 +94,8 @@ describe("Markdown", () => {
   it("goes to an assistant that asks, and never to a browser", () => {
     const browser = "text/html,application/xhtml+xml,*/*;q=0.8";
     const assistant = "text/markdown, text/html, */*";
-    for (const { path } of [{ path: "/" }, ...PAGES]) {
-      const file = path === "/" ? "/index.md" : `${path}.md`;
+    for (const { path } of PAGES) {
+      const file = markdownPath(path);
       const page = route(path, browser);
       expect(page.path).toBe(path);
       expect(page.headers.Link).toContain(`<${file}>; rel="alternate"`);
@@ -117,7 +114,14 @@ describe("Markdown", () => {
   });
 
   it("leaves files and the component page alone", () => {
-    for (const path of ["/llms.txt", "/sign-up.md", "/components"])
+    for (const path of [
+      "/llms.txt",
+      "/sign-up.md",
+      "/models/gen4.5.md",
+      "/og/console-og-en.jpg",
+      "/.well-known/api-catalog",
+      "/components",
+    ])
       expect(route(path, "text/markdown").path).toBe(path);
   });
 });
@@ -136,9 +140,12 @@ describe("discovery files", () => {
         .filter((file) => file.endsWith("page.tsx"))
         .map((file) => `/${file.replace("/page.tsx", "")}`),
     ].flatMap(everyLanguage);
-    expect(PAGES.map(({ path }) => path).sort()).toEqual(built.sort());
+    const written = CONTENT.map(({ path, lang }) => localPath(path, lang));
+    expect(PAGES.map(({ path }) => path).sort()).toEqual(
+      [...built, ...written].sort(),
+    );
     for (const { path } of PAGES) {
-      expect(llms()).toContain(`(${SITE}${path}.md)`);
+      expect(llms()).toContain(`(${SITE}${markdownPath(path)})`);
       expect(sitemap()).toContain(`<loc>${SITE}${path}</loc>`);
     }
   });
@@ -179,12 +186,9 @@ describe("structured data", () => {
 describe("translated pages", () => {
   const translated = PAGES.filter(({ lang }) => lang !== "en");
 
-  it("covers the four languages, and links every version to the others", () => {
-    expect(translated).toHaveLength(
-      (TRANSLATED.length * PAGES.length) / LANGS.length,
-    );
+  it("links every version of a page to the others", () => {
     for (const { path, versions } of translated) {
-      expect(versions.map((version) => version.lang)).toEqual(LANGS);
+      expect(versions[0].lang).toBe("en");
       expect(versions.some((version) => version.path === path)).toBe(true);
       for (const version of versions)
         expect(findPage(version.path)?.versions).toEqual(versions);
@@ -203,6 +207,7 @@ describe("translated pages", () => {
       "apps/docs/src/components/docs/ByLanguage.tsx": [],
       "apps/docs/src/components/docs/CopyPage.tsx": [],
       "apps/docs/src/components/docs/Feedback.tsx": [],
+      "apps/docs/src/components/docs/SamplePanel.tsx": [],
       "apps/platform/src/components/console/AccountMenu.tsx": ["shared"],
       "apps/platform/src/components/console/HeaderState.tsx": [],
       "apps/platform/src/components/console/Offline.tsx": ["shared"],
@@ -259,7 +264,7 @@ describe("translated pages", () => {
 describe("one address for two apps", () => {
   it("sends each page to the app that has it", () => {
     const platform = PLATFORM_PAGES.map(({ path }) => path);
-    for (const { path } of PAGES) {
+    for (const { path } of PAGES.filter(({ path }) => path !== "/")) {
       const app = platform.includes(path) ? "platform" : "docs";
       expect(route(path).service, path).toBe(app);
       expect(route(`${path}/`).service, path).toBe(app);

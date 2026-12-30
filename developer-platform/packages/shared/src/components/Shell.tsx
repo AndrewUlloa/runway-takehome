@@ -14,6 +14,8 @@ import { buttonVariants } from "./ui/button-variants";
 
 interface Props {
   lang: Lang;
+  /** Where the logo leads. */
+  home?: string;
   /** What the sidebar and the phone menu are called. */
   navLabel?: string;
   /** Shows the sidebar as icons below 1024 px. */
@@ -42,6 +44,7 @@ interface Props {
 
 export function Shell({
   lang,
+  home = localPath(ROUTES.quickstart, lang),
   navLabel,
   rail,
   console,
@@ -58,7 +61,6 @@ export function Shell({
   children,
 }: Props) {
   const t = translator(lang);
-  const home = localPath(ROUTES.quickstart, lang);
   return (
     <div
       className="shell"

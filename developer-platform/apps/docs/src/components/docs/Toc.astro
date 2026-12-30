@@ -5,7 +5,7 @@ import { ByLanguage } from "./ByLanguage";
 interface Props {
   headings: readonly { id: string; label: string }[];
   /** The install heading, which follows the code language. */
-  install: Record<Language, string>;
+  install?: Record<Language, string>;
 }
 
 const { headings, install } = Astro.props;
@@ -15,7 +15,7 @@ const { headings, install } = Astro.props;
   {headings.map(({ id, label }) => (
     <li>
       <a href={`#${id}`}>
-        {id === "install" ? <ByLanguage client:load texts={install} /> : label}
+        {install && id === "install" ? <ByLanguage client:load texts={install} /> : label}
       </a>
     </li>
   ))}

@@ -1,0 +1,15 @@
+---
+import { localPath } from "@repo/shared/content/locales";
+import type { GetStaticPaths } from "astro";
+import Article from "../components/docs/Article.astro";
+import { CONTENT } from "../content/content";
+
+/** Every Markdown page, at its own address. */
+export const getStaticPaths = (() =>
+  CONTENT.map((page) => ({
+    params: { page: localPath(page.path, page.lang).slice(1) || undefined },
+    props: { page },
+  }))) satisfies GetStaticPaths;
+---
+
+<Article page={Astro.props.page} />
