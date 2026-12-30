@@ -210,6 +210,8 @@ A result can go the other way, to a project in the Runway app. Both directions c
 
 States: accounts not connected, empty library, rights not confirmed, **Enterprise warning** (work leaving an Enterprise workspace may lose its no-training protection, shown before the import), imports turned off by an admin, model not on the API, file expired, copying, partly copied, no permission for the project (the selection is kept), and finished (the items are drafts, so nothing has run).
 
+**Disconnect** sits beside the page title, and under it on phones. It goes back to "Connect your Runway app account". Files already copied stay in this account, and nothing changes in the Runway app. Connecting again is one step, so it doesn't ask first. Focus moves to Connect.
+
 The filters are the same at every size: All, Videos, Images, Workflows and Shared with me. On tablets and phones the row scrolls sideways, with a fade at the cut edge.
 
 ### PLY-7 Share
@@ -229,8 +231,11 @@ States: link created, prompt hidden, sharing turned off by the organization, sha
 - They can mark one result as their pick. The page then shows "Maya's pick" beside it.
 - A model that failed or hasn't finished is never on the public page. Only the person sharing is told: "Seedance 2.6 isn't included because it didn't finish."
 - The prompt is off by default, and the rights box is required, as for one result.
+- Prices and run times are always on the public page, so the link-ready step lists them with everything else that is visible: "2 videos, title, models, prices and run times, prompt, your pick, your name".
 
 The public page plays the results in sync. Each has its model, price, time and its own sound button. **Compare these models** takes the place of Remix. It opens Compare with the same models, and with the prompt if it is shown. If it isn't, the visitor writes their own. It uses the visitor's credits, and they see the price before they run it: 139 credits for the two models in the designs.
+
+On phones, the play control stays at the top and the actions stay at the bottom. When the screen is short, or the page is zoomed to 400%, both scroll with the page instead, so they never cover the results.
 
 **Taken down.** Visitors see a neutral page with no image, name or reason. The creator sees more:
 
@@ -251,7 +256,7 @@ The legal thread supplies the statements and signature wording. The form isn't f
 ### PLY-8 Gift credits
 
 1. The sender opens Gift credits from the Share menu, the Gifts page, or Billing in the console. They choose an amount from their **purchased** credits, add a note if they want, and create a link. They share the link themselves. The credits are held, so the header balance drops right away.
-2. The recipient opens `/gift/{code}`. The page says who sent it, the amount, the claim date, and that the sender may earn credits, with links to the terms. In the designs Nina Rivera is the sender and Maya Chen claims.
+2. The recipient opens `/gift/{code}`. The page says who sent it, the amount, the claim date, that "Nina can take the gift back until you claim it. After that, these credits never expire.", and that the sender may earn credits, with links to the terms. In the designs Nina Rivera is the sender and Maya Chen claims.
 3. They sign up or log in.
 4. They accept the terms, unless they already have.
 5. They claim. The credits join their balance and work with the API.
@@ -279,10 +284,10 @@ States: ready to send, too few credits, over the limit for one gift, more than t
 | Gift | What happens |
 | --- | --- |
 | Not claimed | The gift is canceled and its link stops working |
-| Claimed | The credits come out of the sender's balance. The person who claimed the gift keeps it |
-| Claimed, and the sender's balance is lower than the gift | We take what is there. We never charge the sender's card for the rest. Support emails them, with a case number |
+| Claimed | The credits come out of the sender's purchased credits. The person who claimed the gift keeps it |
+| Claimed, and the sender has fewer purchased credits than the gift | We take the purchased credits that are left. We never charge the sender's card for the rest. Support emails them, with a case number |
 
-The sender reads this before creating the link: "If the payment behind a gift is refunded or disputed, we cancel the gift. If someone has claimed it, we take the credits from your balance." The full rule, including a low balance, belongs in the gift terms, which the dialog links to. This whole section is our assumption, and a lawyer has to confirm it.
+The sender reads this before creating the link: "If the payment behind a gift is refunded or disputed, we cancel the gift. If someone has claimed it, we take the credits from your purchased credits." We never take credits that the sender got as a gift, or trial, daily or reward credits. The full rule, including too few purchased credits, belongs in the gift terms, which the dialog links to. This whole section is our assumption, and a lawyer has to confirm it.
 
 ### PLY-9 Report a shared creation
 
@@ -311,7 +316,7 @@ Someone without an account opens these pages from the link in their email.
 
 Choose two to four models for one prompt, see the total cost, run, play results in sync, and keep one. The designs compare three: 60, 79 and 160 credits, 299 in total. Each column has its own settings, price, time, state and sound button, so one failure doesn't hide the others. All start muted. One control plays them together, labeled "Play in sync". The chosen result leads to its code or a [Model Router](https://docs.dev.runwayml.com/changelog/) config.
 
-On phones, Input, Results and Code are tabs, and the shared play control stays at the bottom.
+On phones, Input, Results and Code are tabs, and the shared play control stays at the bottom. At 320 px, or when the words are too long for one row, Keep this one moves to its own row under the name, and the play label sits above its track. The designs show this in French, and choosing models in Japanese. When a translated balance doesn't fit beside the logo, it shortens to the word for balance and the number.
 
 | State | What people see |
 | --- | --- |
@@ -323,13 +328,23 @@ On phones, Input, Results and Code are tabs, and the shared play control stays a
 | One kept | The code follows the kept result |
 | Shared | The finished results on one public page. See PLY-7 |
 
+| Action in Compare | Focus | What is announced |
+| --- | --- | --- |
+| Keep this one | Stays on the button, which now says Kept | "Kept Kling 4.0. The code now uses it." |
+| Kept | Stays on the button, which says Keep this one again | "No result kept. The code uses Gen-4.5, the first in your list." |
+| Remove | The next model's Remove button, or Add a model if there is none | "Removed Kling 4.0. 2 of 4 models." |
+| Try again | The heading of that model's result, because the button is gone | "Running Seedance 2.6. This uses 160 credits." |
+| A model finishes or fails | Doesn't move | "Kling 4.0 finished. 2 of 3 done." or "Seedance 2.6 didn't respond. You weren't charged for it." |
+
+With several runs at once, the 25% steps are not announced. Only a finish or a failure is, by name.
+
 ### PLY-11 Manage what I have shared
 
 `/playground/shared` lists every link the person has made: its title, what it shows, when it was shared and whether it is on. They can filter by On, Off and Under review, search, open one, change what it shows, or turn it off. Turning a link back on keeps its address.
 
 Each row has a menu: Open page, Copy link, Change what it shows, and Turn off link. Changing what a page shows uses the same choices as sharing, and the page updates right away at the same address. If the change can't be saved, the page stays as it was and the edits are kept.
 
-If the change shows the prompt or input video for the first time, the rights box comes back unticked, and Save changes stays off until it is ticked: "Your input video wasn't on this page before. Confirm your rights to save."
+If the change shows the prompt or input video for the first time, the rights box comes back unticked, and Save changes stays off until it is ticked: "Your input video wasn't on this page before. Confirm your rights to save." The same happens when a result is added to a shared comparison, because the person hasn't confirmed their rights to that one yet.
 
 A shared comparison is one row. Its thumbnail shows two of the results, and its line counts them: "Shows 2 videos, title, models, prompt".
 
@@ -406,6 +421,8 @@ The stills in the designs are frames from Runway's own Aleph 2.0 demo, used as p
 - Every result, image or video, has a text description that starts as its prompt. That is only for the person's own view. A shared page uses the description written in the share dialog, or "AI-generated video" or "AI-generated image" if it was left empty, so a hidden prompt never shows up there.
 - Dialogs trap focus and return it to the button that opened them. A form starts on its first field, Save your key starts on Copy key, and any other dialog starts on its title. Escape closes them, except while a payment is processing.
 - Compared results share one play control, and each has its own mute.
+- In Compare, a button's accessible name starts with the words on screen and then names the model: "Keep this one, Kling 4.0", "Sound, Kling 4.0", "Remove Kling 4.0". Each result's text description names its model too, so two results never read the same.
+- The unplayed part of a video track is at least 3:1 against both the played part and the page, in dark and light (`--color-media-track`).
 - At 320 px wide, the balance moves into the menu and nothing scrolls sideways.
 
 ## Localization
