@@ -29,6 +29,8 @@ export const ROUTES = {
   contract: "/console/contract",
   members: "/console/members",
   overview: "/console/overview",
+  approvals: "/console/approvals",
+  organization: "/console/organization",
   join: "/organization/join",
   left: "/organization/left",
   status: "/console/status",

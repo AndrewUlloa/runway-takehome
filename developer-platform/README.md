@@ -40,6 +40,8 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/console/billing` | Add simulated credits, with one sample card that is declined |
 | `/console/overview` | The people and projects of an organization. Needs a second person |
 | `/console/members` | Invite people, change roles and projects, remove someone or leave. Add `?example=ended` for an invitation nobody answered, or `?example=error` |
+| `/console/approvals` | Ask for credits or a role, and answer as someone who can. **Use this demo as** in the account menu switches between them |
+| `/console/organization` | Rename, transfer, leave, close and reopen the organization. Add `?example=error` for the page when it can't load |
 | `/console/keys?review` | Decide about the keys of someone who left. Opens after you remove a person with working keys |
 | `/organization/join?invitation=noor` | An invitation, once the example organization is loaded. Add `&example=` with `new`, `wrong-account`, `ended` or `withdrawn` to see the other answers |
 | `/playground` | Start from an example, a blank draft or your own files. **Demo outcome** picks how a run ends: finished, queued, blocked, not released, failed, or stopped by a limit |

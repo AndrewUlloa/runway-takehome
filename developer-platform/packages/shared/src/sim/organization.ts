@@ -1,6 +1,7 @@
 // The example organization: its people, how they log in, what keys are allowed
 // to do, and who changed what. It is there once the sample is loaded.
 
+import type { Ask } from "./approvals";
 import { type ApiKey, DAY_MS } from "./keys";
 import { FIRST_PROJECT, projectsOf } from "./projects";
 import type { DemoState } from "./store";
@@ -123,6 +124,19 @@ export type Change =
   | { what: "rule-started"; keys: number }
   | { what: "invited"; name: string; role: Role }
   | { what: "role-changed"; name: string; from: Role; to: Role }
+  | {
+      what:
+        | "transfer-asked"
+        | "transfer-cancelled"
+        | "transfer-declined"
+        | "owner-changed"
+        | "renamed";
+      name: string;
+    }
+  | { what: "closed"; keys: number }
+  | { what: "reopened" }
+  | { what: "declined"; name: string }
+  | { what: "credits-added"; name: string; credits: number }
   | { what: "invoice"; name: string }
   | { what: "cap"; name: string; credits: number | null }
   | {
@@ -136,6 +150,17 @@ export type AuditEvent = Change & {
   /** Null when Runway did it. */
   who: string | null;
 };
+
+/** The owner asked someone to take over. */
+export interface Transfer {
+  /** Their email. */
+  to: string;
+  sentAt: number;
+  /** What the owner becomes. */
+  becomes: "admin" | "developer" | "leave";
+  /** Nothing changes until they accept. */
+  declined?: boolean;
+}
 
 export interface Organization {
   name: string;
@@ -167,6 +192,13 @@ export interface Organization {
   next: (KeyRules & { startsAt: number }) | null;
   /** The last rules that started, and the keys that stopped then. */
   started: { at: number; keys: string[] } | null;
+  transfer: Transfer | null;
+  /** Set while it is closed. Its keys stopped becomes, and stay off. */
+  closed: { at: number; by: string } | null;
+  /** Keys that stopped because the organization closed. */
+  closedKeys: string[];
+  /** What people asked for. */
+  asks: Ask[];
   /** What the visitor changed, newest first. */
   events: AuditEvent[];
 }
@@ -184,6 +216,10 @@ const DEFAULTS: Organization = {
   rules: { days: null, creators: "developers" },
   next: null,
   started: null,
+  transfer: null,
+  closed: null,
+  closedKeys: [],
+  asks: [],
   events: [],
 };
 
@@ -352,6 +388,111 @@ export function remove(state: DemoState, person: Person): DemoState {
   );
 }
 
+/** Takes someone out who chose to go. Someone else manages their keys. */
+export function leave(
+  state: DemoState,
+  person: Person,
+  keeper: string,
+): DemoState {
+  const keys = workingKeysOf(state, person.name);
+  const after = remove(state, person);
+  const { keepers } = organizationOf(after);
+  return changeOrganization(after, {
+    keepers: {
+      ...keepers,
+      ...Object.fromEntries(keys.map(({ id }) => [id, keeper])),
+    },
+  });
+}
+
+export const ownerOf = (state: DemoState) =>
+  peopleOf(state).find(({ role }) => role === "owner") ?? FOUNDER;
+
+export const TRANSFER_DAYS = 7;
+
+/** The request to take over, and what became of it. It is gone once they accept,
+ * or once either person leaves. */
+export function transferOf(state: DemoState, now = Date.now()) {
+  const { transfer } = organizationOf(state);
+  const person =
+    transfer && peopleOf(state).find(({ email }) => email === transfer.to);
+  if (!person) return null;
+  const endsAt = transfer.sentAt + TRANSFER_DAYS * DAY_MS;
+  return {
+    ...transfer,
+    person,
+    endsAt,
+    status: transfer.declined
+      ? ("declined" as const)
+      : endsAt <= now
+        ? ("ended" as const)
+        : ("open" as const),
+  };
+}
+
+/** The person who was asked becomes the owner. */
+export function takeOver(state: DemoState, now = Date.now()): DemoState {
+  const transfer = transferOf(state, now);
+  if (transfer?.status !== "open") return state;
+  const { person, becomes } = transfer;
+  const before = ownerOf(state);
+  const { access } = organizationOf(state);
+  const after = changeOrganization(
+    state,
+    {
+      transfer: null,
+      access: {
+        ...access,
+        [person.email]: { role: "owner", projects: null },
+        [before.email]: {
+          role: becomes === "leave" ? "admin" : becomes,
+          projects: null,
+        },
+      },
+    },
+    [{ what: "owner-changed", name: person.name }],
+    now,
+  );
+  return becomes === "leave" ? leave(after, before, person.name) : after;
+}
+
+export const REOPEN_DAYS = 30;
+export const reopenUntil = ({ at }: { at: number }) =>
+  at + REOPEN_DAYS * DAY_MS;
+
+/** Turns off every key. People, projects and credits stay on record. */
+export function close(state: DemoState, now = Date.now()): DemoState {
+  const { closedKeys } = organizationOf(state);
+  // The ones that expired stay expired.
+  const active = new Set(
+    state.keys
+      .filter(
+        ({ disabledAt, expiresAt }) =>
+          disabledAt === null && (expiresAt === null || expiresAt > now),
+      )
+      .map(({ id }) => id),
+  );
+  return changeOrganization(
+    {
+      ...state,
+      keys: state.keys.map((key) =>
+        active.has(key.id) ? { ...key, disabledAt: now } : key,
+      ),
+    },
+    {
+      closed: { at: now, by: viewerOf(state).name },
+      closedKeys: [...closedKeys, ...active],
+      transfer: null,
+    },
+    [{ what: "closed", keys: active.size }],
+    now,
+  );
+}
+
+/** Everything comes back except the keys, so a leaked one can't work again. */
+export const reopen = (state: DemoState, now = Date.now()) =>
+  changeOrganization(state, { closed: null }, [{ what: "reopened" }], now);
+
 /** Their address is outside the company, so its login provider can't know them. */
 export const isOutside = ({ email }: Person) => !email.endsWith(`@${DOMAIN}`);
 
@@ -449,7 +590,7 @@ export function leavers(state: DemoState): string[] {
 /** Everything that changed, newest first. Keys and caps come from the account,
  * so the log agrees with the other pages. */
 export function auditLog(state: DemoState, now = Date.now()): AuditEvent[] {
-  const { events, started } = organizationOf(state);
+  const { events, started, closedKeys } = organizationOf(state);
   const past = (days: number, hours: number, minutes: number) =>
     new Date(now - days * DAY_MS).setHours(hours, minutes, 0, 0);
   const sample: AuditEvent[] = [
@@ -486,8 +627,8 @@ export function auditLog(state: DemoState, now = Date.now()): AuditEvent[] {
       who: creatorOf(key),
     });
     if (disabledAt !== null) {
-      // The rule has a line of its own.
-      if (!started?.keys.includes(id))
+      // The rule and the closing have a line of their own.
+      if (!started?.keys.includes(id) && !closedKeys.includes(id))
         all.push({ what: "key-disabled", ...named, at: disabledAt, who: ME });
     } else if (expiresAt !== null && expiresAt <= now)
       all.push({ what: "key-expired", ...named, at: expiresAt, who: null });
@@ -523,7 +664,9 @@ export type Kind = (typeof KINDS)[number];
 
 export function kindOf({ what }: Change): Kind {
   if (/^(keys?|rule)-/.test(what)) return "keys";
-  return what === "invoice" || what === "cap" ? "money" : "people";
+  return ["invoice", "cap", "credits-added"].includes(what)
+    ? "money"
+    : "people";
 }
 
 const LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";

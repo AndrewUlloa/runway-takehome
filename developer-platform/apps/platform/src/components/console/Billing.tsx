@@ -4,6 +4,7 @@ import { keepHyphens } from "@repo/shared/content/format";
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, type Text, useText } from "@repo/shared/content/text";
 import { OptionSelect } from "@repo/shared/OptionSelect";
+import { CARDS, withTax } from "@repo/shared/sim/purchase";
 import {
   balance,
   type DemoState,
@@ -25,17 +26,10 @@ import { Offline } from "./Offline";
 import { takeFlag, useAccount } from "./use-account";
 
 const MINIMUM = MINIMUM_PURCHASE_CREDITS / 100;
-const TAX_RATE = 0.08875;
 const PAYMENT_MS = 1400;
 
 const AMOUNTS = ["10", "25", "50", "100", "other"] as const;
 type Amount = (typeof AMOUNTS)[number];
-
-/** Sample cards. Nobody can enter a real one. */
-const CARDS = [
-  { value: "4242", label: "Visa ending in 4242" },
-  { value: "0002", label: "Visa ending in 0002 (gets declined)" },
-];
 
 const USES = [
   { label: "Test image with Gen-4 Image", cost: 5 },
@@ -102,8 +96,8 @@ function BillingPage({ state }: { state: DemoState }) {
     ? t("Enter whole dollars, such as 15.")
     : amountError(amount, choice === "other" ? other : choice, t);
   const overLimit = !error && amount > limit.left;
-  const tax = Math.round(amount * TAX_RATE * 100) / 100;
-  const total = dollars(amount + tax);
+  const { tax, total: withTaxes } = withTax(amount);
+  const total = dollars(withTaxes);
   const paying = status === "paying";
   const blocked = error !== "" || overLimit;
 

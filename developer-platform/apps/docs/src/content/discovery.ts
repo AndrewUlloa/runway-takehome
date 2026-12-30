@@ -143,6 +143,8 @@ ${entry(ROUTES.security)}
 ${entry(ROUTES.contract)}
 ${entry(ROUTES.overview)}
 ${entry(ROUTES.members)}
+${entry(ROUTES.approvals)}
+${entry(ROUTES.organization)}
 ${entry(ROUTES.status)}
 ${entry(ROUTES.retiring)}
 ${entry(ROUTES.logIn)}

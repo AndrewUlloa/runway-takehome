@@ -416,6 +416,50 @@ ${linked("Choose roles in [Members].", ROUTES.members)}
 `,
   }),
   ...page({
+    path: ROUTES.approvals,
+    title: "Approvals",
+    summary:
+      "Ask for what your role can't do, such as buying credits, and answer what others ask for.",
+    description: "Try asking for credits or a role in a sample organization.",
+    art: CONSOLE_ART,
+    related: [ROUTES.members, ROUTES.credits, ROUTES.organization],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("A Developer or Viewer can ask for credits or for another role. A request ends after 7 days without an answer.")}
+
+${t("Owners and admins see every request. Billing admins see requests for credits. Saying yes does it at once.")}
+
+${t("Everything here is simulated. No email is sent, and nothing is charged.")}
+
+${linked("See what each role can do in [Members].", ROUTES.members)}
+`,
+  }),
+  ...page({
+    path: ROUTES.organization,
+    title: "Organization settings",
+    summary:
+      "Rename an organization, make someone else the owner, leave it, or close it.",
+    description: "Try transferring or closing a sample organization.",
+    art: CONSOLE_ART,
+    related: [ROUTES.members, ROUTES.approvals, ROUTES.security],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("Only the owner can rename, transfer or close the organization. Anyone else can leave it.")}
+
+## ${t("Transfer")}
+
+${t("The new owner has 7 days to accept. Until then, nothing changes.")}
+
+## ${t("Close")}
+
+${t("Every key stops at once. The owner can reopen the organization for 30 days, but the old keys stay off.")}
+
+${t("Everything here is simulated.")}
+
+${linked("See who is in the organization in [Members].", ROUTES.members)}
+`,
+  }),
+  ...page({
     path: ROUTES.members,
     title: "Members",
     summary:

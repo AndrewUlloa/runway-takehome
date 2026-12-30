@@ -2,7 +2,9 @@ import { ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
 import { navLabel, translator } from "@repo/shared/content/translate";
 import {
+  Building2,
   ChartColumn,
+  CircleCheck,
   CircleQuestionMark,
   CreditCard,
   House,
@@ -48,8 +50,20 @@ const GROUPS: readonly {
     items: [
       { label: "Overview", Icon: Layers, href: ROUTES.overview, team: true },
       { label: "Members", Icon: Users, href: ROUTES.members, team: true },
+      {
+        label: "Approvals",
+        Icon: CircleCheck,
+        href: ROUTES.approvals,
+        team: true,
+      },
       { label: "Billing", Icon: CreditCard, href: ROUTES.credits },
       { label: "Security", Icon: Lock, href: ROUTES.security, team: true },
+      {
+        label: "Organization settings",
+        Icon: Building2,
+        href: ROUTES.organization,
+        team: true,
+      },
     ],
   },
 ];

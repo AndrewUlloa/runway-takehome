@@ -2,6 +2,7 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
+import { organizationOf } from "@repo/shared/sim/organization";
 import { balance } from "@repo/shared/sim/store";
 import { isFinished, readTask } from "@repo/shared/sim/task";
 import { useDemo } from "@repo/shared/sim/use-demo";
@@ -47,7 +48,11 @@ function CreditsLink({ trial = false }: { trial?: boolean }) {
   );
 }
 
-/** An organization that pays by contract has no balance. */
+/** An organization that pays by contract has no balance, and a closed one can't
+ * use it. */
 export const Credits = localized(function Credits() {
-  return useSelectedLayoutSegment() === "contract" ? null : <CreditsLink />;
+  const state = useDemo();
+  const page = useSelectedLayoutSegment();
+  const closed = state && organizationOf(state).closed;
+  return closed || page === "contract" ? null : <CreditsLink />;
 });

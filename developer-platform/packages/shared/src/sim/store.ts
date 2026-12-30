@@ -226,6 +226,19 @@ export function balance(state: DemoState, now = Date.now()) {
   };
 }
 
+/** What an account that closes leaves behind, by where the credits came from. */
+export function creditsOnRecord(state: DemoState, now = Date.now()) {
+  const { paid, trial } = balance(state, now);
+  const gifted = Math.min(
+    paid,
+    Object.values(state.gifts).reduce<number>(
+      (sum, amount = 0) => sum + amount,
+      0,
+    ),
+  );
+  return { purchased: paid - gifted, gifted, trial };
+}
+
 /** Records what a change means for the console: the project that a new key or
  * run belongs to, and when credits were bought. */
 export function settle(

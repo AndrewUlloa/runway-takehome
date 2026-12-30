@@ -704,7 +704,10 @@ function KeysPage({ state }: { state: DemoState }) {
                 {
                   people: list(whoMay(state, "keys").map(({ name }) => name)),
                 },
-              )}
+              )}{" "}
+              <a href={`${to(ROUTES.approvals)}?ask=role`}>
+                {t("Ask for another role")}
+              </a>
             </p>
           )}
         </div>
