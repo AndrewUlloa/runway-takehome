@@ -28,6 +28,7 @@ export const ROUTES = {
   settings: "/console/settings",
   security: "/console/security",
   contract: "/console/contract",
+  enterprise: "/console/enterprise",
   members: "/console/members",
   overview: "/console/overview",
   approvals: "/console/approvals",

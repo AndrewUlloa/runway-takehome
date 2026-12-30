@@ -341,6 +341,29 @@ ${linked("See your keys in [API keys].", ROUTES.keys)}
 `,
   }),
   ...page({
+    path: ROUTES.enterprise,
+    title: "Enterprise setup",
+    summary:
+      "Ask about a contract, try a pilot, follow the signatures and set up your organization.",
+    description: "See how a sample organization moves to a contract.",
+    art: CONSOLE_ART,
+    related: [ROUTES.contract, ROUTES.security, ROUTES.members],
+    langs: ["en"],
+    body: (t, linked) => `
+${t("Ask about contracts, invoices, single sign-on and higher limits. Your keys and credits stay as they are until you sign something.")}
+
+- **${t("Pilot")}.** ${t("It has its own credits and an end date. When either runs out, requests stop and nothing is charged.")}
+- **${t("Signing")}.** ${t("Both sides sign, and the contract starts on its date.")}
+- **${t("Setup")}.** ${t("Connect single sign-on, add an invoice contact, invite your team, move your project and create a key. Moving a project changes only what pays for it.")}
+
+${t("Choose an example to see the page on a later day.")}
+
+${t("This page is a proposal. The contract and prices are made up, and nothing is sent.")}
+
+${linked("See what a contract looks like later in [Billing with a contract].", ROUTES.contract)}
+`,
+  }),
+  ...page({
     path: ROUTES.contract,
     title: "Billing with a contract",
     summary:

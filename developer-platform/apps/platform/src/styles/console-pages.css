@@ -1595,6 +1595,13 @@ button.project > svg {
   gap: var(--space-16);
 }
 
+.setup-steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 20px;
+}
+
 .share-bar {
   display: block;
   overflow: hidden;
@@ -2158,6 +2165,14 @@ button.project > svg {
   .members tbody th > span + span {
     max-width: none;
     min-width: 0;
+  }
+
+  .console-rows[data-beside] > li {
+    flex-wrap: nowrap;
+  }
+
+  .console-rows[data-beside] > li > [data-slot="button"] {
+    flex: none;
   }
 
   .setting .console-rows > .invitation {
