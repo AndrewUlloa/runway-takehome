@@ -30,7 +30,7 @@ The competitor research has the full comparison. This table covers only what sha
 1. Show the cost, and which credits pay for it, before every run.
 2. Never move from free credits to paid credits without a choice by the person.
 3. Everything on screen maps to a real API request.
-4. A failed, blocked or cancelled run keeps the prompt, inputs and settings.
+4. A failed, blocked or canceled run keeps the prompt, inputs and settings.
 5. A limit explains what happened, when it resets and what to do now.
 
 ## Layout
@@ -149,7 +149,7 @@ Choose a model or starting point, add the prompt and inputs, check the cost, run
 | Running | Elapsed time, progress in words and a bar, the original beside it, Cancel run, and "You can leave this page while it runs" |
 | Finished | Result, time, credits charged, code, and suggestions that fill in the prompt without running |
 | Finished, shown as a still | The image without a player, labeled "Sample result, shown as a still." The working demo uses this where it has no video. The video player stays the main design |
-| Cancelled | The actual charge, and Run again |
+| Canceled | The actual charge, and Run again |
 | Prompt or input blocked | The rule it appears to break, the charge, Edit request and Read the policy |
 | Result blocked | The result is not shown, and the credits come back. This refund is unconfirmed, see [Credits](#credits) |
 | Failed | The credits returned, a likely cause, Edit request and Copy task ID |
@@ -207,7 +207,9 @@ The limits are different things, so each has its own message. The amounts by tie
 
 A result can go the other way, to a project in the Runway app. Both directions copy the file and settings, never credits.
 
-States: accounts not connected, empty library, rights not confirmed, **Enterprise warning** (work leaving an Enterprise workspace may lose its no-training protection, shown before the import), imports turned off by an admin, model not on the API, file expired, copying, partly copied, no permission, and done.
+States: accounts not connected, empty library, rights not confirmed, **Enterprise warning** (work leaving an Enterprise workspace may lose its no-training protection, shown before the import), imports turned off by an admin, model not on the API, file expired, copying, partly copied, no permission for the project (the selection is kept), and finished (the items are drafts, so nothing has run).
+
+The filters are the same at every size: All, Videos, Images, Workflows and Shared with me. On tablets and phones the row scrolls sideways, with a fade at the cut edge.
 
 ### PLY-7 Share
 
@@ -226,7 +228,7 @@ States: link created, prompt hidden, sharing turned off by the organization, sha
 | --- | --- |
 | Under review | That someone reported it, that it is hidden during the check, and that the decision and how to appeal come by email |
 | Taken down | Which creation, the rule it broke, whether a person or an automated system decided, and Appeal. The result stays in History |
-| Appeal received (POL-3) | A reference, and that the page stays down during the review. No promised date |
+| Appeal received (POL-3) | A case number, and that the page stays down during the review. No promised date |
 | Restored | The link works again, with the same address |
 | Stays removed | The reason, and any further options |
 | Taken down after a copyright claim | What was claimed, who claimed it, and Send a counter-notice. There is no appeal, because the claim isn't Runway's decision |
@@ -255,7 +257,14 @@ The legal thread supplies the statements and signature wording. The form isn't f
 
 Wording: "Can't be exchanged for cash, except where the law requires it." Developers can't gift, because they can't spend the organization's money. Paying the reward at sign-up alone would let one person farm it with extra accounts. Runway's app referral program also [waits for both people to be on a paid plan](https://help.runwayml.com/hc/en-us/articles/45681304402707-How-do-I-use-referral-codes).
 
-States: ready to send, held, sent, claimed, cancelled before a claim, unclaimed and returned, already claimed, own gift, existing customer (gets the gift, but no reward is earned), reward pending, released, refund after gifting, sender's organization closed (the gift can still be claimed until its date, and no reward is paid), monthly cap reached, and gifts turned off by an admin.
+States: ready to send, held, sent, claimed, canceled before a claim, unclaimed and returned, already claimed, own gift, new customer (gets the gift and the trial credits), existing customer (gets the gift, but no reward is earned), reward pending, released, sender's organization closed (the gift can still be claimed until its date, and no reward is paid), monthly cap reached, and gifts turned off by an admin.
+
+If the purchase behind a gift is refunded or disputed:
+
+| Gift | What happens |
+| --- | --- |
+| Not claimed | The gift is canceled and its link stops working |
+| Claimed | The credits come out of the sender's balance. The person who claimed the gift keeps it |
 
 ### PLY-9 Report a shared creation
 
@@ -268,14 +277,14 @@ Report works without an account and starts with a reason. The person who shared 
 | It uses my copyrighted work | The work, where to see it, contact details, two statements and a typed signature | Taken down once the claim is complete |
 | Something else | What they saw, and an optional email | Stays up until a decision |
 
-The reporter gets a reference. The result is kept or removed, both sides are told, and the creator can appeal (PLY-7).
+The reporter gets a case number. The result is kept or removed, both sides are told, and the creator can appeal (PLY-7).
 
 | State | What the reporter sees |
 | --- | --- |
-| Received | The reference and what happens next |
+| Received | The case number and what happens next. An email with the decision comes only if they gave an address |
 | Removed | That the page was taken down |
 | Declined | That the page stays up, why, and Ask for another review |
-| Another review requested | The same reference, marked as under review again |
+| Another review requested | The same case number, marked as under review again |
 | Result of that review | Removed, or stays up. This is the last step |
 
 Someone without an account opens these pages from the link in their email.
@@ -286,13 +295,24 @@ Choose two to four models for one prompt, see the total cost, run, play results 
 
 On phones, Input, Results and Code are tabs, and the shared play control stays at the bottom.
 
-States: mixed progress, one model failed, models with different inputs, not enough credits for all, and one kept.
+| State | What people see |
+| --- | --- |
+| Choosing | Each model with its price, the total, and what will be left. Two to four models, and any can be removed |
+| Different inputs | Which model needs a video, and that the others use only the prompt. The run can go ahead without it: "Run 2 without Aleph 2.0", 139 credits |
+| Not enough credits | The total against the balance. Add credits, or run the ones the balance covers. Nothing is dropped without asking |
+| Running | One finished, one at 64% and one waiting. Finished results can be kept right away. The whole 299 credits are held, so the header shows 1,917 |
+| Finished, one failed | The failed model isn't charged, so its 160 credits return and the header shows 2,077. It can be tried again alone |
+| One kept | The code follows the kept result |
 
 ### PLY-11 Manage what I have shared
 
 `/playground/shared` lists every link the person has made: its title, what it shows, when it was shared and whether it is on. They can filter by On, Off and Under review, search, open one, change what it shows, or turn it off. Turning a link back on keeps its address.
 
-**Turn all off** asks first. It names each link that is on, says the pages stop working for everyone right away, and the button gives the count: "Turn off 2 links".
+Each row has a menu: Open page, Copy link, Change what it shows, and Turn off link. Changing what a page shows uses the same choices as sharing, and the page updates right away at the same address. If the change can't be saved, the page stays as it was and the edits are kept. Turning one link off asks first, and says that copies other people saved and content Runway may keep are not removed.
+
+**Links from people who left** the organization are in their own group, "From people who left Northlight". Only owners and admins see it. They can turn these links off or back on, but can't change what they show.
+
+**Turn all off** asks first. It names each link that is on, says the pages stop working for everyone right away, and the button gives the count: "Turn off 2 links". It covers only the person's own links, so links from people who left stay on, and the dialog says so.
 
 | Row | What it says |
 | --- | --- |
@@ -301,7 +321,7 @@ States: mixed progress, one model failed, models with different inputs, not enou
 | Under review | Hidden while we check it |
 | Taken down | See why, or appeal |
 
-States: none shared, loading, couldn't load, signed out, and shared by a former member.
+States: none shared, loading, couldn't load, signed out, row menu open, change what it shows, change not saved, turn one off, turned off, turn back on, and shared by someone who left.
 
 ### History
 
