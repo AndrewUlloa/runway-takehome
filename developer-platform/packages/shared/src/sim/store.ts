@@ -3,6 +3,7 @@
 
 import { arrivedCredits } from "./console/ledger";
 import { SAMPLE_TIER } from "./console/sample";
+import { giftedAway, type SentGift } from "./gifts";
 import type { ApiKey } from "./keys";
 import type { Organization } from "./organization";
 import { FIRST_PROJECT, type Project } from "./projects";
@@ -36,6 +37,16 @@ export interface Comparison {
   kept: CompareModel | null;
 }
 
+/** One model's result on a shared comparison. */
+export interface SharedResult {
+  request: GenerationRequest;
+  clipSeconds: number | null;
+  /** How long the run took. */
+  elapsedMs: number;
+  /** The person can leave a result out and bring it back later. */
+  shown: boolean;
+}
+
 /** A result with a public page. The page opens only in this browser. */
 export interface Share {
   id: string;
@@ -48,6 +59,11 @@ export interface Share {
   showPrompt: boolean;
   /** Missing on links made before the choice existed. */
   showInput?: boolean;
+  /** For a comparison: its finished results. `request` is then the first one. */
+  results?: SharedResult[];
+  /** The model that the person kept, and whether the page says so. */
+  pick?: string | null;
+  showPick?: boolean;
   createdAt: number;
   on: boolean;
 }
@@ -87,6 +103,8 @@ export interface DemoState {
   reported: string[];
   /** Gifts that were claimed, by code, and what they added to the balance. */
   gifts: Partial<Record<string, number>>;
+  /** Gifts that the account sent, newest first. */
+  sentGifts: SentGift[];
   /** Files copied from the Runway app, by id, with their project. It is null
    * until the accounts are connected. */
   imports: Partial<Record<string, string>> | null;
@@ -111,6 +129,7 @@ export const emptyState = (): DemoState => ({
   shares: [],
   reported: [],
   gifts: {},
+  sentGifts: [],
   imports: null,
 });
 
@@ -194,6 +213,7 @@ export function balance(state: DemoState, now = Date.now()) {
         arrivedCredits(state, now) +
         state.purchasedCredits +
         gifted -
+        giftedAway(state.sentGifts, now) -
         used("paid"),
     ),
   };

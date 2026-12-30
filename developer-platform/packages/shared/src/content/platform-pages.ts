@@ -404,6 +404,7 @@ export const UNLISTED = [
   ROUTES.history,
   ROUTES.shared,
   ROUTES.import,
+  ROUTES.gifts,
   "/playground/[model]",
   "/share/[id]",
   "/gift/[code]",

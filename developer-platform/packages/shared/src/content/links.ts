@@ -17,6 +17,7 @@ export const ROUTES = {
   history: "/playground/history",
   shared: "/playground/shared",
   import: "/playground/import",
+  gifts: "/playground/gifts",
   releases: "/releases",
   changelog: "/changelog",
   console: "/console",
