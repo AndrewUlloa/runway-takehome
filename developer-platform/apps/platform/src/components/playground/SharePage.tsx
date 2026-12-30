@@ -5,14 +5,24 @@ import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { cn } from "@repo/shared/lib/utils";
 import { presetFor } from "@repo/shared/sim/presets";
-import { creditCost, MODELS } from "@repo/shared/sim/request";
-import { SAMPLE_PERSON, type Share } from "@repo/shared/sim/store";
+import { COMPARE_MODELS, creditCost, MODELS } from "@repo/shared/sim/request";
+import {
+  SAMPLE_PERSON,
+  type Share,
+  type SharedResult,
+} from "@repo/shared/sim/store";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { useEffect, useRef, useState } from "react";
 import { clipOf, sampleFor } from "./clips";
 import { ReportDialog } from "./ReportDialog";
-import { SAMPLE_SHARE, sharePath, visibleShare } from "./shares";
+import {
+  inputOf,
+  isSample,
+  sharePath,
+  shownResults,
+  visibleShare,
+} from "./shares";
 
 export const SharePage = localized(function SharePage({ id }: { id: string }) {
   const { t, to } = useText();
@@ -60,7 +70,7 @@ export const SharePage = localized(function SharePage({ id }: { id: string }) {
       <Creation onReport={() => setReporting(true)} share={last} />
       <ReportDialog
         id={id}
-        title={last.id === SAMPLE_SHARE.id ? t(last.title) : last.title}
+        title={isSample(last.id) ? t(last.title) : last.title}
         onClose={close}
         open={reporting}
       />
@@ -71,20 +81,67 @@ export const SharePage = localized(function SharePage({ id }: { id: string }) {
 function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
   const { t, to, credits } = useText();
   const { id, title, alt, request, clipSeconds, showPrompt, showInput } = share;
-  const clip = showInput ? clipOf(request) : null;
+  const { pick, showPick } = share;
+  const own = (words: string) => (isSample(id) ? t(words) : words);
+  const results = shownResults(share);
+  const pair = results?.length === 2;
+  const input = showInput ? inputOf(share) : undefined;
+  const clip = input ? clipOf(input) : null;
   const { src, width, height } = sampleFor(request);
   const length = "duration" in request ? request.duration : clipSeconds;
   const portrait = "ratio" in request && request.ratio === "720:1280";
   const preset = presetFor(request);
 
-  const facts = [
-    [t("Made with AI"), MODELS[request.model].name],
-    ...(length
-      ? [[t("Length"), t("{count} seconds", { count: String(length) })]]
-      : []),
-    [t("Size"), portrait ? "720 × 1280" : "1280 × 720"],
-    [t("Cost to run"), credits(creditCost({ request, clipSeconds }))],
-  ];
+  const lengths = new Set(
+    results?.map((result) =>
+      "duration" in result.request
+        ? result.request.duration
+        : result.clipSeconds,
+    ),
+  );
+  const [each] = lengths;
+  const total = results?.reduce((sum, result) => sum + creditCost(result), 0);
+  const facts = results
+    ? [
+        [
+          t("Made with AI"),
+          results.map((result) => MODELS[result.request.model].name).join(", "),
+        ],
+        ...(each && lengths.size === 1
+          ? [[t("Length"), t("{count} seconds each", { count: String(each) })]]
+          : []),
+        [t("Size"), "1280 × 720"],
+        [
+          pair
+            ? t("Cost to run both")
+            : t("Cost to run all {count}", { count: String(results.length) }),
+          credits(total ?? 0),
+        ],
+      ]
+    : [
+        [t("Made with AI"), MODELS[request.model].name],
+        ...(length
+          ? [[t("Length"), t("{count} seconds", { count: String(length) })]]
+          : []),
+        [t("Size"), portrait ? "720 × 1280" : "1280 × 720"],
+        [t("Cost to run"), credits(creditCost({ request, clipSeconds }))],
+      ];
+
+  /** The same models, with the prompt only if it is here. */
+  const compare = () => {
+    updateDemo((state) => ({
+      ...state,
+      comparison: {
+        prompt: showPrompt ? request.promptText : "",
+        models: COMPARE_MODELS.filter((model) =>
+          results?.some((result) => result.request.model === model),
+        ),
+        runs: {},
+        kept: null,
+      },
+    }));
+    location.assign(to(ROUTES.compare));
+  };
 
   /** The visitor's own draft. Nothing they can't see goes into it. */
   const remix = () => {
@@ -104,35 +161,61 @@ function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
     location.assign(`${to(ROUTES.playground)}?start=${preset.id}`);
   };
 
+  /** In a comparison this comes before the numbers. */
+  const asked = showPrompt && (
+    <div className="grid gap-1">
+      <h2 className="font-medium">{t("Prompt")}</h2>
+      <p className="wrap-anywhere text-text-secondary">{request.promptText}</p>
+    </div>
+  );
+
   return (
     <div className="flex h-full flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,336px)]">
       <div className="grid min-h-0 content-center gap-3 p-(--space-panel-padding) md:max-lg:flex-1 md:overflow-y-auto">
-        <img
-          alt={id === SAMPLE_SHARE.id ? t(alt) : alt}
-          className={cn(
-            "rounded-xl object-cover object-[62%_50%]",
-            portrait
-              ? "mx-auto aspect-9/16 w-full max-w-[360px]"
-              : "aspect-video w-full",
-          )}
-          height={height}
-          src={src}
-          width={width}
-        />
+        {results ? (
+          <>
+            {alt && <p className="visually-hidden">{own(alt)}</p>}
+            <ul className="grid gap-4 md:grid-cols-2">
+              {results.map((result) => (
+                <Result
+                  key={result.request.model}
+                  picked={showPick === true && pick === result.request.model}
+                  result={result}
+                />
+              ))}
+            </ul>
+          </>
+        ) : (
+          <img
+            alt={own(alt)}
+            className={cn(
+              "rounded-xl object-cover object-[62%_50%]",
+              portrait
+                ? "mx-auto aspect-9/16 w-full max-w-[360px]"
+                : "aspect-video w-full",
+            )}
+            height={height}
+            src={src}
+            width={width}
+          />
+        )}
         <p className="text-secondary text-text-secondary">
-          {t("Sample result, shown as a still. No model ran.")}
+          {results
+            ? t("Sample results, shown as stills. No model ran.")
+            : t("Sample result, shown as a still. No model ran.")}
         </p>
       </div>
       <div className="flex min-h-0 flex-col border-border-default max-lg:flex-none max-md:flex-1 lg:border-s">
         <div className="grid min-h-0 flex-1 content-start gap-5 overflow-y-auto p-(--space-panel-padding) max-md:pt-0">
           <div className="grid gap-1">
             <h1 className="wrap-anywhere text-balance font-medium text-heading-4 tracking-heading md:text-heading-3">
-              {id === SAMPLE_SHARE.id ? t(title) : title}
+              {own(title)}
             </h1>
             <p className="text-text-secondary">
               {t("Shared by {name}", { name: SAMPLE_PERSON })}
             </p>
           </div>
+          {results && asked}
           <dl className="grid gap-2">
             {facts.map(([label, value]) => (
               <div className="flex justify-between gap-4" key={label}>
@@ -141,14 +224,7 @@ function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
               </div>
             ))}
           </dl>
-          {showPrompt && (
-            <div className="grid gap-1">
-              <h2 className="font-medium">{t("Prompt")}</h2>
-              <p className="wrap-anywhere text-text-secondary">
-                {request.promptText}
-              </p>
-            </div>
-          )}
+          {!results && asked}
           {clip && (
             <div className="grid gap-2">
               <h2 className="font-medium">{t("Input video")}</h2>
@@ -164,17 +240,39 @@ function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
         </div>
         <div className="grid gap-3 border-border-default border-t bg-bg-primary p-(--space-panel-padding) max-md:sticky max-md:bottom-0 [@media(height<480px)]:max-md:static">
           <p className="text-secondary text-text-secondary">
-            {showPrompt
-              ? t("Opens a copy with the same model, settings and prompt.")
-              : "videoUri" in request
-                ? t(
-                    "Opens the model and settings. You add your own video and prompt.",
-                  )
-                : t("Opens the model and settings. You add your own prompt.")}
+            {results
+              ? showPrompt
+                ? pair
+                  ? t(
+                      "Opens both models with this prompt. You see the price before you run it.",
+                    )
+                  : t(
+                      "Opens all {count} models with this prompt. You see the price before you run it.",
+                      { count: String(results.length) },
+                    )
+                : pair
+                  ? t(
+                      "Opens both models. You add your own prompt, and see the price before you run it.",
+                    )
+                  : t(
+                      "Opens all {count} models. You add your own prompt, and see the price before you run it.",
+                      { count: String(results.length) },
+                    )
+              : showPrompt
+                ? t("Opens a copy with the same model, settings and prompt.")
+                : "videoUri" in request
+                  ? t(
+                      "Opens the model and settings. You add your own video and prompt.",
+                    )
+                  : t("Opens the model and settings. You add your own prompt.")}
           </p>
           <div className="grid gap-2 md:max-lg:grid-cols-3">
-            <Button onClick={remix} size="lg" variant="primary">
-              {t("Try these settings")}
+            <Button
+              onClick={results ? compare : remix}
+              size="lg"
+              variant="primary"
+            >
+              {results ? t("Compare these models") : t("Try these settings")}
             </Button>
             <div className="grid grid-cols-2 gap-2 md:max-lg:contents">
               <CopyButton
@@ -197,5 +295,47 @@ function Creation({ share, onReport }: { share: Share; onReport: () => void }) {
         </div>
       </div>
     </div>
+  );
+}
+
+/** One model's result in a comparison. */
+function Result({
+  result: { request, clipSeconds, elapsedMs },
+  picked,
+}: {
+  result: SharedResult;
+  picked: boolean;
+}) {
+  const { t, credits, duration } = useText();
+  const { src, alt, width, height } = sampleFor(request);
+  return (
+    <li className="grid content-start gap-3">
+      <img
+        alt={t("{model}: {text}", {
+          model: MODELS[request.model].name,
+          text: t(alt),
+        })}
+        className="aspect-video w-full rounded-xl object-cover object-[62%_50%]"
+        height={height}
+        src={src}
+        width={width}
+      />
+      <div className="flex min-h-10 items-center justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="font-medium">{MODELS[request.model].name}</h2>
+          <p className="text-secondary text-text-secondary tabular-nums">
+            {t("{credits}, {time}", {
+              credits: credits(creditCost({ request, clipSeconds })),
+              time: duration(elapsedMs),
+            })}
+          </p>
+        </div>
+        {picked && (
+          <p className="flex-none rounded-full bg-bg-secondary px-2.5 py-0.5 text-secondary">
+            {t("{name}'s pick", { name: SAMPLE_PERSON.split(" ")[0] })}
+          </p>
+        )}
+      </div>
+    </li>
   );
 }

@@ -2549,6 +2549,12 @@
       "ko": "코드를 5번 잘못 입력하면 한 시간 동안 사용할 수 없습니다.",
       "fr": "Après 5 codes incorrects, ils cessent de fonctionner pendant une heure.",
       "pt-br": "Depois de 5 códigos errados, eles param de funcionar por uma hora."
+    },
+    "Every gift you sent, and whether it was claimed.": {
+      "ja": "送ったすべてのギフトと、受け取られたかどうか。",
+      "ko": "보낸 모든 선물과 수령 여부입니다.",
+      "fr": "Tous les cadeaux que vous avez envoyés, et s’ils ont été récupérés.",
+      "pt-br": "Todos os presentes que você enviou e se foram resgatados."
     }
   },
   "controls": {
@@ -3893,17 +3899,61 @@
       "fr": "Prompt",
       "pt-br": "Prompt"
     },
-    "A sample message. You can't type your own in this demo, and nothing is sent or saved.": {
-      "ja": "サンプルのメッセージです。このデモではご自身のメッセージを入力できません。送信や保存もされません。",
-      "ko": "샘플 메시지입니다. 이 데모에서는 직접 입력할 수 없으며, 아무것도 전송되거나 저장되지 않습니다.",
-      "fr": "Un exemple de message. Vous ne pouvez pas écrire le vôtre dans cette démo, et rien n’est envoyé ni enregistré.",
-      "pt-br": "Uma mensagem de exemplo. Você não pode digitar a sua nesta demonstração, e nada é enviado nem salvo."
+    "What to do": {
+      "ja": "対処方法",
+      "ko": "해야 할 일",
+      "fr": "Que faire",
+      "pt-br": "O que fazer"
+    },
+    "Affects": {},
+    "There's nothing to change in your code.": {},
+    "Case": {
+      "ja": "受付番号",
+      "ko": "접수 번호",
+      "fr": "Dossier",
+      "pt-br": "Protocolo"
+    },
+    "What happens now": {
+      "ja": "今後の流れ",
+      "ko": "이후 절차",
+      "fr": "Et maintenant",
+      "pt-br": "O que acontece agora"
+    },
+    "Blocked": {
+      "ja": "ブロック済み",
+      "ko": "차단됨",
+      "fr": "Bloquée",
+      "pt-br": "Bloqueada"
     },
     "Autobilling": {
       "ja": "自動チャージ",
       "ko": "자동 충전",
       "fr": "Rechargement automatique",
       "pt-br": "Recarga automática"
+    },
+    "Shared": {
+      "ja": "共有",
+      "ko": "공유됨",
+      "fr": "Partagés",
+      "pt-br": "Compartilhados"
+    },
+    "The key wasn't disabled": {
+      "ja": "キーを無効にできませんでした",
+      "ko": "키가 비활성화되지 않았습니다",
+      "fr": "La clé n’a pas été désactivée",
+      "pt-br": "A chave não foi desativada"
+    },
+    "Policy": {
+      "ja": "ポリシー",
+      "ko": "정책",
+      "fr": "Règles",
+      "pt-br": "Política"
+    },
+    "A sample message. You can't type your own in this demo, and nothing is sent or saved.": {
+      "ja": "サンプルのメッセージです。このデモではご自身のメッセージを入力できません。送信や保存もされません。",
+      "ko": "샘플 메시지입니다. 이 데모에서는 직접 입력할 수 없으며, 아무것도 전송되거나 저장되지 않습니다.",
+      "fr": "Un exemple de message. Vous ne pouvez pas écrire le vôtre dans cette démo, et rien n’est envoyé ni enregistré.",
+      "pt-br": "Uma mensagem de exemplo. Você não pode digitar a sua nesta demonstração, e nada é enviado nem salvo."
     },
     "Reply to that email to add anything else.": {
       "ja": "追加の情報は、そのメールに返信してお知らせください。",
@@ -3971,6 +4021,44 @@
       "fr": "Lecteur",
       "pt-br": "Leitor"
     },
+    "Created": {
+      "ja": "作成",
+      "ko": "생성",
+      "fr": "Création",
+      "pt-br": "Criação"
+    },
+    "Sample results, shown as stills. No model ran.": {
+      "ja": "結果の例を静止画で表示しています。モデルは実行していません。",
+      "ko": "결과 예시를 정지 이미지로 표시했습니다. 모델은 실행되지 않았습니다.",
+      "fr": "Exemples de résultats, présentés en images fixes. Aucun modèle n’a été lancé.",
+      "pt-br": "Exemplos de resultados, mostrados como imagens paradas. Nenhum modelo foi executado."
+    },
+    "Copy link": {
+      "ja": "リンクをコピー",
+      "ko": "링크 복사",
+      "fr": "Copier le lien",
+      "pt-br": "Copiar link"
+    },
+    "Save changes": {
+      "ja": "変更を保存",
+      "ko": "변경 사항 저장",
+      "fr": "Enregistrer les modifications",
+      "pt-br": "Salvar mudanças"
+    },
+    "Claim by {date}": {
+      "ja": "{date}までに受け取ってください",
+      "ko": "{date}까지 받으세요",
+      "fr": "À récupérer avant le {date} inclus",
+      "pt-br": "Receba até {date}"
+    },
+    "{model}: {text}": {
+      "ja": "{model}：{text}",
+      "ko": "{model}: {text}",
+      "fr": "{model} : {text}",
+      "pt-br": "{model}: {text}"
+    },
+    "Waiting": {},
+    "Ended": {},
     "Limits": {
       "ja": "上限",
       "ko": "한도",
@@ -4020,12 +4108,6 @@
       "ko": "광고 현지화하기",
       "fr": "Localiser une publicité",
       "pt-br": "Localizar um anúncio"
-    },
-    "Shared": {
-      "ja": "共有",
-      "ko": "공유됨",
-      "fr": "Partagés",
-      "pt-br": "Compartilhados"
     },
     "Start from": {
       "ja": "ここから始める",
@@ -4463,7 +4545,6 @@
     "Use this card": {},
     "View case": {},
     "Visa ending in {last4}": {},
-    "Waiting": {},
     "Waiting for Runway": {},
     "Waiting for {date}": {},
     "We add credits when your balance gets low, so your app doesn't stop.": {},
@@ -5727,12 +5808,6 @@
       "ko": "프로젝트의 월 한도에 도달",
       "fr": "Atteint le plafond mensuel du projet",
       "pt-br": "Atinge o limite mensal do projeto"
-    },
-    "Blocked": {
-      "ja": "ブロック済み",
-      "ko": "차단됨",
-      "fr": "Bloquée",
-      "pt-br": "Bloqueada"
     },
     "Not released": {
       "ja": "未公開",
@@ -8145,12 +8220,6 @@
       "fr": "{day} à {time}, par vous",
       "pt-br": "{day} às {time}, por você"
     },
-    "Created": {
-      "ja": "作成",
-      "ko": "생성",
-      "fr": "Création",
-      "pt-br": "Criação"
-    },
     "Credits, last 24 hours": {
       "ja": "クレジット、過去24時間",
       "ko": "크레딧, 최근 24시간",
@@ -8192,12 +8261,6 @@
       "ko": "키를 비활성화하는 중…",
       "fr": "Désactivation de la clé…",
       "pt-br": "Desativando chave…"
-    },
-    "The key wasn't disabled": {
-      "ja": "キーを無効にできませんでした",
-      "ko": "키가 비활성화되지 않았습니다",
-      "fr": "La clé n’a pas été désactivée",
-      "pt-br": "A chave não foi desativada"
     },
     "The connection dropped. {name} still works.": {
       "ja": "接続が切れました。{name}は引き続き使えます。",
@@ -8830,6 +8893,12 @@
       "ko": "키 {count}개가 아직 작동하며 그중 {used}개는 오늘 사용되었습니다.",
       "fr": "{count} clés fonctionnent encore, dont {used} utilisées aujourd’hui.",
       "pt-br": "{count} chaves ainda funcionam, e {used} foram usadas hoje."
+    },
+    "This counts every request right away. Usage updates every hour.": {
+      "ja": "ここではすべてのリクエストがすぐに集計されます。「使用状況」は1時間ごとに更新されます。",
+      "ko": "여기에는 모든 요청이 바로 집계됩니다. 사용량은 1시간마다 업데이트됩니다.",
+      "fr": "Ce total compte chaque requête immédiatement. La page Utilisation est mise à jour toutes les heures.",
+      "pt-br": "Este total conta cada solicitação na hora. A página Uso é atualizada a cada hora."
     }
   },
   "compare": {
@@ -8965,18 +9034,6 @@
       "fr": "Progression de {model}",
       "pt-br": "Progresso de {model}"
     },
-    "Kept: {model}": {
-      "ja": "採用済み：{model}",
-      "ko": "선택됨: {model}",
-      "fr": "Gardé : {model}",
-      "pt-br": "Escolhido: {model}"
-    },
-    "Keep this one: {model}": {
-      "ja": "これを採用：{model}",
-      "ko": "이 결과 선택: {model}",
-      "fr": "Garder celui-ci : {model}",
-      "pt-br": "Ficar com este: {model}"
-    },
     "Kept": {
       "ja": "採用済み",
       "ko": "선택됨",
@@ -9000,12 +9057,6 @@
       "ko": "실행되는 동안 이 페이지를 떠나도 됩니다.",
       "fr": "Vous pouvez quitter cette page pendant les générations.",
       "pt-br": "Você pode sair desta página durante as execuções."
-    },
-    "Sample results, shown as stills. No model ran.": {
-      "ja": "結果の例を静止画で表示しています。モデルは実行していません。",
-      "ko": "결과 예시를 정지 이미지로 표시했습니다. 모델은 실행되지 않았습니다.",
-      "fr": "Exemples de résultats, présentés en images fixes. Aucun modèle n’a été lancé.",
-      "pt-br": "Exemplos de resultados, mostrados como imagens paradas. Nenhum modelo foi executado."
     },
     "Room for one more": {
       "ja": "あと1つ追加できます",
@@ -9180,7 +9231,26 @@
       "ko": "2개 합계 {credits}({price})",
       "fr": "{credits} pour les deux ({price})",
       "pt-br": "{credits} pelos dois ({price})"
-    }
+    },
+    "Share comparison": {},
+    "Kept, {model}": {
+      "ja": "採用済み、{model}",
+      "ko": "선택됨, {model}",
+      "fr": "Gardé, {model}",
+      "pt-br": "Escolhido, {model}"
+    },
+    "Keep this one, {model}": {
+      "ja": "これを採用、{model}",
+      "ko": "이 결과 선택, {model}",
+      "fr": "Garder celui-ci, {model}",
+      "pt-br": "Ficar com este, {model}"
+    },
+    "No result kept. The code uses {model}, the first in your list.": {},
+    "Kept {model}. The code now uses it.": {},
+    "Running {model}. This uses {credits}.": {},
+    "Removed {model}. {count} of {total} models.": {},
+    "{model} finished. {count} of {total} done.": {},
+    "{model} didn't respond. You weren't charged for it.": {}
   },
   "sharing": {
     "Link turned on.": {
@@ -9189,29 +9259,11 @@
       "fr": "Lien activé.",
       "pt-br": "Link ativado."
     },
-    "Link turned off.": {
-      "ja": "リンクをオフにしました。",
-      "ko": "링크를 껐습니다.",
-      "fr": "Lien désactivé.",
-      "pt-br": "Link desativado."
-    },
     "All links turned off.": {
       "ja": "すべてのリンクをオフにしました。",
       "ko": "모든 링크를 껐습니다.",
       "fr": "Tous les liens sont désactivés.",
       "pt-br": "Todos os links foram desativados."
-    },
-    "Your shared links": {
-      "ja": "共有中のリンク",
-      "ko": "공유한 링크",
-      "fr": "Vos liens partagés",
-      "pt-br": "Seus links compartilhados"
-    },
-    "Anyone with a link can see that result. No one needs an account.": {
-      "ja": "リンクを知っている人は誰でもその結果を見られます。アカウントは不要です。",
-      "ko": "링크가 있는 사람은 누구나 해당 결과를 볼 수 있습니다. 계정은 필요 없습니다.",
-      "fr": "Toute personne disposant d’un lien peut voir le résultat correspondant, sans compte.",
-      "pt-br": "Qualquer pessoa com um link pode ver aquele resultado. Ninguém precisa de conta."
     },
     "Turn all off": {
       "ja": "すべてオフにする",
@@ -9219,53 +9271,11 @@
       "fr": "Tout désactiver",
       "pt-br": "Desativar todos"
     },
-    "Nothing shared yet": {
-      "ja": "共有したものはまだありません",
-      "ko": "아직 공유한 항목이 없습니다",
-      "fr": "Rien de partagé pour l’instant",
-      "pt-br": "Nada compartilhado ainda"
-    },
-    "Finish a run, then choose Share on its result.": {
-      "ja": "実行が完了したら、結果の「共有する」を選んでください。",
-      "ko": "실행을 마친 다음 결과에서 ‘공유하기’를 선택하세요.",
-      "fr": "Terminez une génération, puis choisissez Partager sur son résultat.",
-      "pt-br": "Conclua uma execução e escolha Compartilhar no resultado."
-    },
     "Under review": {
       "ja": "確認中",
       "ko": "검토 중",
       "fr": "En cours d’examen",
       "pt-br": "Em análise"
-    },
-    "Someone reported this page. It's hidden while we check it.": {
-      "ja": "このページは報告を受けました。確認が終わるまで非表示になります。",
-      "ko": "이 페이지가 신고되었습니다. 확인하는 동안 숨겨집니다.",
-      "fr": "Cette page a été signalée. Elle est masquée pendant que nous la vérifions.",
-      "pt-br": "Alguém denunciou esta página. Ela fica oculta enquanto a verificamos."
-    },
-    "Copy link: {title}": {
-      "ja": "リンクをコピー：{title}",
-      "ko": "링크 복사: {title}",
-      "fr": "Copier le lien : {title}",
-      "pt-br": "Copiar link: {title}"
-    },
-    "Copy link": {
-      "ja": "リンクをコピー",
-      "ko": "링크 복사",
-      "fr": "Copier le lien",
-      "pt-br": "Copiar link"
-    },
-    "Turn off: {title}": {
-      "ja": "オフにする：{title}",
-      "ko": "끄기: {title}",
-      "fr": "Désactiver : {title}",
-      "pt-br": "Desativar: {title}"
-    },
-    "Turn on: {title}": {
-      "ja": "オンにする：{title}",
-      "ko": "켜기: {title}",
-      "fr": "Activer : {title}",
-      "pt-br": "Ativar: {title}"
     },
     "Turn on": {
       "ja": "オンにする",
@@ -9327,18 +9337,6 @@
       "fr": "Signaler",
       "pt-br": "Denunciar"
     },
-    "This video shows my face and I didn't agree to it.": {
-      "ja": "この動画には私の顔が映っていますが、同意していません。",
-      "ko": "이 동영상에 제 얼굴이 나오지만 저는 동의하지 않았습니다.",
-      "fr": "Cette vidéo montre mon visage et je n’ai pas donné mon accord.",
-      "pt-br": "Este vídeo mostra meu rosto e eu não concordei com isso."
-    },
-    "This page breaks the Usage Policy.": {
-      "ja": "このページは利用ポリシーに違反しています。",
-      "ko": "이 페이지는 사용 정책을 위반합니다.",
-      "fr": "Cette page enfreint la Politique d’utilisation.",
-      "pt-br": "Esta página viola a Política de Uso."
-    },
     "What's wrong with this page?": {
       "ja": "このページの問題は何ですか？",
       "ko": "이 페이지에 어떤 문제가 있나요?",
@@ -9362,18 +9360,6 @@
       "ko": "내 저작물이 사용됨",
       "fr": "Elle utilise une œuvre dont j’ai les droits",
       "pt-br": "Ela usa uma obra minha protegida por direitos autorais"
-    },
-    "You say what was copied": {
-      "ja": "何がコピーされたかを伝えます",
-      "ko": "무엇이 복제되었는지 알려 주세요",
-      "fr": "Vous indiquez ce qui a été copié",
-      "pt-br": "Você diz o que foi copiado"
-    },
-    "Violence, hate, a child's safety or spam": {
-      "ja": "暴力、ヘイト、子どもの安全、スパム",
-      "ko": "폭력, 혐오, 아동 안전 또는 스팸",
-      "fr": "Violence, haine, sécurité d’un enfant ou spam",
-      "pt-br": "Violência, ódio, segurança de uma criança ou spam"
     },
     "Tell us what you saw": {
       "ja": "見た内容を教えてください",
@@ -9411,18 +9397,6 @@
       "fr": "Nous avons reçu votre signalement",
       "pt-br": "Recebemos sua denúncia"
     },
-    "Your reference number is {number}. The page is hidden while we review it.": {
-      "ja": "受付番号は{number}です。確認が終わるまで、ページは非表示になります。",
-      "ko": "접수 번호는 {number}입니다. 검토하는 동안 페이지가 숨겨집니다.",
-      "fr": "Votre numéro de référence est {number}. La page est masquée pendant notre examen.",
-      "pt-br": "Seu número de referência é {number}. A página fica oculta durante a análise."
-    },
-    "Your reference number is {number}. The page stays up while we review it.": {
-      "ja": "受付番号は{number}です。確認中もページは表示されたままです。",
-      "ko": "접수 번호는 {number}입니다. 검토하는 동안에도 페이지는 계속 표시됩니다.",
-      "fr": "Votre numéro de référence est {number}. La page reste en ligne pendant notre examen.",
-      "pt-br": "Seu número de referência é {number}. A página continua no ar durante a análise."
-    },
     "Copy number": {
       "ja": "番号をコピー",
       "ko": "번호 복사",
@@ -9440,12 +9414,6 @@
       "ko": "이 결과 공유하기",
       "fr": "Partager ce résultat",
       "pt-br": "Compartilhar este resultado"
-    },
-    "Anyone with the link can see it. Search engines won't list it.": {
-      "ja": "リンクを知っている人は誰でも見られます。検索エンジンには表示されません。",
-      "ko": "링크가 있는 사람은 누구나 볼 수 있습니다. 검색 엔진에는 표시되지 않습니다.",
-      "fr": "Toute personne disposant du lien peut le voir. Les moteurs de recherche ne l’afficheront pas.",
-      "pt-br": "Qualquer pessoa com o link pode ver. Os buscadores não vão listar a página."
     },
     "Create link": {
       "ja": "リンクを作成",
@@ -9477,12 +9445,6 @@
       "fr": "Afficher mon prompt",
       "pt-br": "Mostrar meu prompt"
     },
-    "I have the rights to share this.": {
-      "ja": "これを共有する権利を持っています。",
-      "ko": "이 결과를 공유할 권리가 있습니다.",
-      "fr": "J’ai le droit de partager ce contenu.",
-      "pt-br": "Tenho os direitos para compartilhar isto."
-    },
     "Confirm your rights to create the link.": {
       "ja": "リンクを作成するには、権利があることを確認してください。",
       "ko": "링크를 만들려면 권리가 있음을 확인하세요.",
@@ -9494,12 +9456,6 @@
       "ko": "링크가 준비되었습니다",
       "fr": "Votre lien est prêt",
       "pt-br": "Seu link está pronto"
-    },
-    "You can turn it off at any time. That doesn't remove copies other people saved.": {
-      "ja": "いつでもオフにできます。ほかの人が保存したコピーは削除されません。",
-      "ko": "언제든지 끌 수 있습니다. 다른 사람이 저장한 사본은 삭제되지 않습니다.",
-      "fr": "Vous pouvez le désactiver à tout moment. Les copies enregistrées par d’autres personnes ne seront pas supprimées.",
-      "pt-br": "Você pode desativá-lo quando quiser. Isso não remove cópias que outras pessoas salvaram."
     },
     "Open page": {
       "ja": "ページを開く",
@@ -9524,18 +9480,6 @@
       "ko": "표시 항목",
       "fr": "Visible",
       "pt-br": "Visível"
-    },
-    "Result, title, model and prompt": {
-      "ja": "結果、タイトル、モデル、プロンプト",
-      "ko": "결과, 제목, 모델, 프롬프트",
-      "fr": "Résultat, titre, modèle et prompt",
-      "pt-br": "Resultado, título, modelo e prompt"
-    },
-    "Result, title and model": {
-      "ja": "結果、タイトル、モデル",
-      "ko": "결과, 제목, 모델",
-      "fr": "Résultat, titre et modèle",
-      "pt-br": "Resultado, título e modelo"
     },
     "all": {
       "ja": "all",
@@ -9681,12 +9625,6 @@
       "fr": "Vos autres liens sont sous Tout.",
       "pt-br": "Seus outros links estão em Todos."
     },
-    "The page changes for everyone right away.": {
-      "ja": "ページは全員に対してすぐに変わります。",
-      "ko": "페이지는 모두에게 바로 바뀝니다.",
-      "fr": "La page change aussitôt pour tout le monde.",
-      "pt-br": "A página muda na hora para todos."
-    },
     "Change what it shows": {
       "ja": "表示する内容を変える",
       "ko": "표시할 내용 바꾸기",
@@ -9734,12 +9672,6 @@
       "ko": "표시: {parts}",
       "fr": "Affiche : {parts}",
       "pt-br": "Mostra: {parts}"
-    },
-    "What happens now": {
-      "ja": "今後の流れ",
-      "ko": "이후 절차",
-      "fr": "Et maintenant",
-      "pt-br": "O que acontece agora"
     },
     "Opens the model and settings. You add your own video and prompt.": {
       "ja": "モデルと設定を開きます。動画とプロンプトは自分で追加します。",
@@ -10017,12 +9949,6 @@
       "fr": "Cochez les deux cases pour continuer.",
       "pt-br": "Marque as duas caixas para continuar."
     },
-    "Case": {
-      "ja": "受付番号",
-      "ko": "접수 번호",
-      "fr": "Dossier",
-      "pt-br": "Protocolo"
-    },
     "We'll review it. The page stays up until we decide.": {
       "ja": "内容を確認します。決定するまで、ページは表示されたままです。",
       "ko": "검토하겠습니다. 결정할 때까지 페이지는 그대로 유지됩니다.",
@@ -10034,7 +9960,56 @@
       "ko": "확인하는 동안 숨겨집니다. 따로 할 일은 없습니다. 결정과 재검토 요청 방법을 이메일로 알려드립니다.",
       "fr": "Elle est masquée pendant notre vérification. Vous n’avez rien à faire. Nous vous enverrons la décision et la marche à suivre pour demander un réexamen.",
       "pt-br": "Ela fica oculta enquanto verificamos. Você não precisa fazer nada. Enviaremos por e-mail a decisão e como pedir uma revisão."
-    }
+    },
+    "your pick": {},
+    "{count} videos": {},
+    "models": {},
+    "Show {model}": {},
+    "Mark {model} as my pick": {},
+    "Create a share link": {},
+    "Send with gift credits": {},
+    "See shared links": {},
+    "Share this comparison": {},
+    "Anyone with the link can see it, and that {name} shared it. Search engines won't list it.": {},
+    "{model} isn't included because it didn't finish.": {},
+    "{models} aren't included because they didn't finish.": {},
+    "A comparison needs two or more results. Choose another, or share {model} by itself.": {},
+    "A comparison needs two or more results.": {},
+    "Share only {model}": {},
+    "{models}, didn't finish": {},
+    "Not included": {},
+    "Some of this wasn't on this page before. Confirm your rights to save.": {},
+    "Your prompt wasn't on this page before. Confirm your rights to save.": {},
+    "Your input video wasn't on this page before. Confirm your rights to save.": {},
+    "This video wasn't on this page before. Confirm your rights to save.": {},
+    "Changes saved.": {},
+    "We couldn't save your changes": {},
+    "Change what people see": {},
+    "The page still shows what it did before. Your edits are here, so you can try again.": {},
+    "Your changes show on the page right away. The address stays the same.": {},
+    "Turn off this link?": {},
+    "The page stops working for everyone right away. You can turn it back on later, with the same address.": {},
+    "Turn off link": {},
+    "This doesn't remove copies other people saved, and Runway may keep content that was public.": {},
+    "The link is off": {},
+    "Anyone who opens it sees that the page isn't available. Your result is still in History.": {},
+    "Turn back on": {},
+    "Turn this link back on?": {},
+    "Anyone with the link can see the page again, at the same address.": {},
+    "Turn on link": {},
+    "{count} seconds each": {},
+    "Cost to run both": {},
+    "Cost to run all {count}": {},
+    "Opens both models with this prompt. You see the price before you run it.": {},
+    "Opens all {count} models with this prompt. You see the price before you run it.": {},
+    "Opens both models. You add your own prompt, and see the price before you run it.": {},
+    "Opens all {count} models. You add your own prompt, and see the price before you run it.": {},
+    "Compare these models": {},
+    "{credits}, {time}": {},
+    "{name}'s pick": {},
+    "Rainy truck, two models": {},
+    "The same white truck in the rain, twice. One carries hay bales, and one carries a lit aquarium.": {},
+    "prices and run times": {}
   },
   "import": {
     "Connect your Runway app account": {
@@ -10195,23 +10170,11 @@
       "fr": "Avant de les recevoir",
       "pt-br": "Antes de receber"
     },
-    "Claim by {date}": {
-      "ja": "{date}までに受け取ってください",
-      "ko": "{date}까지 받으세요",
-      "fr": "À récupérer avant le {date} inclus",
-      "pt-br": "Receba até {date}"
-    },
     "Claim within {count} days": {
       "ja": "{count}日以内に受け取ってください",
       "ko": "{count}일 이내에 받으세요",
       "fr": "À récupérer sous {count} jours",
       "pt-br": "Receba em até {count} dias"
-    },
-    "You'll agree to the Terms of Use first. After you claim them, these credits never expire.": {
-      "ja": "先に利用規約への同意が必要です。受け取ったクレジットに有効期限はありません。",
-      "ko": "먼저 이용 약관에 동의해야 합니다. 받은 크레딧은 만료되지 않습니다.",
-      "fr": "Vous devrez d’abord accepter les Conditions d’utilisation. Une fois récupérés, ces crédits n’expirent jamais.",
-      "pt-br": "Primeiro você aceita os Termos de Uso. Depois de recebidos, estes créditos nunca expiram."
     },
     "Use them anywhere": {
       "ja": "どこでも使えます",
@@ -10230,12 +10193,6 @@
       "ko": "{name} 님도 크레딧을 받을 수 있습니다",
       "fr": "{name} peut aussi gagner des crédits",
       "pt-br": "{name} também pode ganhar créditos"
-    },
-    "They get {credits} if you sign up and later buy credits.": {
-      "ja": "あなたが登録し、その後クレジットを購入すると、相手に{credits}が付きます。",
-      "ko": "가입한 뒤 나중에 크레딧을 구매하면 상대방이 {credits}을 받습니다.",
-      "fr": "Cette personne reçoit {credits} si vous vous inscrivez, puis achetez des crédits.",
-      "pt-br": "Essa pessoa recebe {credits} se você se cadastrar e depois comprar créditos."
     },
     "{credits} added": {
       "ja": "{credits}を追加しました",
@@ -10267,12 +10224,6 @@
       "fr": "Ce cadeau n’est pas disponible",
       "pt-br": "Este presente não está disponível"
     },
-    "It may be claimed already or past its date. New accounts still get {count} trial credits.": {
-      "ja": "すでに受け取り済みか、期限が切れている可能性があります。新しいアカウントには、お試しクレジットが{count}付きます。",
-      "ko": "이미 받았거나 기한이 지났을 수 있습니다. 새 계정에는 여전히 체험 크레딧 {count}이 제공됩니다.",
-      "fr": "Il a peut-être déjà été récupéré ou sa date est dépassée. Les nouveaux comptes reçoivent quand même {count} crédits d’essai.",
-      "pt-br": "Ele pode já ter sido recebido ou ter passado da data. Contas novas ainda recebem {count} créditos de teste."
-    },
     "From {name}": {
       "ja": "{name}さんから",
       "ko": "{name} 님이 보냄",
@@ -10303,12 +10254,6 @@
       "fr": "Essaie-le sur tes images du magasin de vélos.",
       "pt-br": "Teste nas suas imagens da loja de bicicletas."
     },
-    "You'll agree to the [Terms of Use] first. After you claim them, these credits never expire.": {
-      "ja": "先に[利用規約]に同意します。受け取ったクレジットに有効期限はありません。",
-      "ko": "먼저 [이용 약관]에 동의해야 합니다. 받은 크레딧은 만료되지 않습니다.",
-      "fr": "Vous devrez d’abord accepter les [Conditions d’utilisation]. Une fois récupérés, ces crédits n’expirent jamais.",
-      "pt-br": "Você aceita os [Termos de Uso] primeiro. Depois de recebidos, estes créditos nunca expiram."
-    },
     "They get {count} promotional credits if you sign up and later buy credits.": {
       "ja": "あなたが登録し、その後クレジットを購入すると、相手に特典クレジットが{count}付きます。",
       "ko": "가입한 뒤 나중에 크레딧을 구매하면 선물한 사람이 프로모션 크레딧 {count}을 받습니다.",
@@ -10320,7 +10265,11 @@
       "ko": "로그인하고 받기",
       "fr": "Se connecter et récupérer",
       "pt-br": "Entrar e receber"
-    }
+    },
+    "You sent this gift": {},
+    "You can't claim your own gift. Send the link to someone else, or take the credits back.": {},
+    "It may be claimed already, canceled or past its date. New accounts still get {count} trial credits.": {},
+    "You'll agree to the [Terms of Use] first. {name} can take the gift back until you claim it. After that, these credits never expire.": {}
   },
   "lists": {
     "Sign up to save your runs": {
@@ -13569,12 +13518,6 @@
       "fr": "Le plafond strict n’a pas été modifié",
       "pt-br": "O limite rígido não foi alterado"
     },
-    "What to do": {
-      "ja": "対処方法",
-      "ko": "해야 할 일",
-      "fr": "Que faire",
-      "pt-br": "O que fazer"
-    },
     "Change it": {
       "ja": "変更する",
       "ko": "변경",
@@ -14345,9 +14288,7 @@
     "Gen-4.5 tasks are taking longer than usual to start. We're looking into it.": {},
     "Tasks you've already sent stay in the queue.": {},
     "Started": {},
-    "Ended": {},
     "Affected": {},
-    "Affects": {},
     "Not affected": {},
     "Other models, the console and billing": {},
     "Uploads are back to normal": {},
@@ -14355,7 +14296,6 @@
     "Gen-4.5 is back to normal": {},
     "Gen-4.5 tasks are slow to start": {},
     "This is on our side.": {},
-    "There's nothing to change in your code.": {},
     "Your waiting tasks": {},
     "These start by themselves, oldest first.": {},
     "Sending them again only makes the wait longer.": {},
@@ -14476,6 +14416,216 @@
     "Nothing fits?": {},
     "Tell us what your app needs. We read every message, but the date won't change.": {},
     "Check its results before you switch.": {}
+  },
+  "policy": {
+    "Loading decisions": {},
+    "Nothing open": {},
+    "Notice: requests blocked": {},
+    "Warning: still being blocked": {},
+    "A model is turned off": {},
+    "A model is back on": {},
+    "{organization} is suspended": {},
+    "Suspended for a serious reason": {},
+    "A shared creation is removed": {},
+    "Appeal: someone sent one": {},
+    "Appeal: we have a question": {},
+    "Appeal: suspension lifted": {},
+    "Appeal: suspension stays": {},
+    "Appeal: model back on": {},
+    "Appeal: model stays off": {},
+    "Appeal: creation is back": {},
+    "Appeal: creation stays removed": {},
+    "Appeal: serious reason, stays": {},
+    "Appeal: with a contract, stays": {},
+    "Appeal: with a contract, serious": {},
+    "The decisions are made up. They don't change your keys or models.": {},
+    "There may be something newer than this page.": {},
+    "Appeal this decision": {},
+    "Rule": {},
+    "Content that may violate the rights of others": {},
+    "Read the Usage Policy": {},
+    "Disable this key": {},
+    "Your history stays here.": {},
+    "Get invoices": {},
+    "Autobilling is off.": {},
+    "Disable keys": {},
+    "All keys return a 401 error while the suspension lasts.": {},
+    "Challenge this decision": {},
+    "If you're in the EU, you may be able to use an independent dispute body or go to court.": {},
+    "Give them case {id}.": {},
+    "API keys no longer work": {},
+    "They return a 401 error.": {},
+    "Your plan is canceled": {},
+    "Fees already paid aren't refunded.": {},
+    "Your access ends on {date}": {},
+    "After that you can't open the account or its assets.": {},
+    "You can't use your remaining credits": {},
+    "Contact support with questions about them.": {},
+    "Your contract sets the rest": {},
+    "It covers fees, credits and when access ends.": {},
+    "{name} can go through it with you.": {},
+    "Decision": {},
+    "Reviewed by a person": {},
+    "Automated": {},
+    "Decided": {},
+    "Sent by": {},
+    "Received": {},
+    "Waiting for review": {},
+    "{key}, ending {last}": {},
+    "Restored": {},
+    "Suspended": {},
+    "We're sorry for the disruption.": {},
+    "We reviewed your appeal of the suspension on {date} and confirmed that requests from {organization} broke the Usage Policy on content that may violate the rights of others.": {},
+    "We reviewed your appeal.": {},
+    "The suspension from {date} stays in place.": {},
+    "Your options": {},
+    "What you can still do": {},
+    "Contact {name}": {},
+    "Warning": {},
+    "{key} is off": {},
+    "No more requests can come from this key.": {},
+    "Find what sent the blocked requests, then create a new key.": {},
+    "The warning stays here for your records.": {},
+    "Review blocked requests": {},
+    "Key disabled": {},
+    "{time}, by {name}": {},
+    "We got your answer": {},
+    "It's part of your appeal now.": {},
+    "We'll email you when there's a decision.": {},
+    "{organization} stays suspended until then.": {},
+    "You replied": {},
+    "We got your appeal": {},
+    "We'll review it and email you when there's a decision.": {},
+    "The public link stays off until then.": {},
+    "{model} stays off for {organization} until then, and your other models still work.": {},
+    "This account stays suspended until then.": {},
+    "To add something, reply to the email about this case.": {},
+    "Notice": {},
+    "Some requests are being blocked": {},
+    "Several requests from the key {key} were blocked between {from} and {to} under the Usage Policy.": {},
+    "Blocked requests can use credits, and continued blocks can lead to suspension.": {},
+    "Look at the blocked requests": {},
+    "Each one shows why it was blocked.": {},
+    "Retrying the same request won't help.": {},
+    "Check what your app sends": {},
+    "Add your own moderation before you call the API.": {},
+    "Requests are still being blocked": {},
+    "Requests from the key {key} are still being blocked.": {},
+    "If this continues, we may turn off {model} for {organization} or suspend the organization.": {},
+    "Find what's sending these requests": {},
+    "They all carry the tag {tag}.": {},
+    "If you can't fix it right away, disable the key": {},
+    "Your other keys keep working while you look.": {},
+    "Turned off": {},
+    "{model} is off for {organization}": {},
+    "Requests from {organization} to {model} kept breaking the Usage Policy, so that model is off for now.": {},
+    "Your other models and all your keys still work.": {},
+    "If you think this is a mistake, you can appeal.": {},
+    "Appeal": {},
+    "Key behind the blocks": {},
+    "Since": {},
+    "Until": {},
+    "Further notice": {},
+    "Lifted": {},
+    "{model} is back on": {},
+    "We lifted the restriction from {date}, so {organization} can use {model} again.": {},
+    "Keep checking what your app sends, because new blocks can lead to another restriction.": {},
+    "Open Requests": {},
+    "Restricted": {},
+    "We suspended {organization} on {date} for breaking the Usage Policy on content that may violate the rights of others.": {},
+    "API requests and the playground are off until further notice.": {},
+    "See usage and requests": {},
+    "All projects, keys and the playground": {},
+    "Found by": {},
+    "Automated checks": {},
+    "This account is suspended": {},
+    "We suspended this account on {date} for breaking the Usage Policy.": {},
+    "The API and playground are off until further notice.": {},
+    "How appeals work": {},
+    "Ask about this decision.": {},
+    "The API and playground": {},
+    "Removed": {},
+    "We removed a creation you shared": {},
+    "The public page for the creation you shared on {date} is off, because it breaks the Usage Policy on content that may violate the rights of others.": {},
+    "Your account isn't affected.": {},
+    "What is off": {},
+    "The public page and its link": {},
+    "This suspension already has an appeal": {},
+    "{name} sent one on {date}, so you don't need to send another.": {},
+    "You can add to it by replying to the email about this case.": {},
+    "View appeal": {},
+    "Waiting for your reply": {},
+    "We need a bit more from you": {},
+    "We're reviewing your appeal and need one more answer before we can decide.": {},
+    "{organization} is restored": {},
+    "We reviewed your appeal and lifted the suspension from {date}.": {},
+    "API requests and the playground are back on.": {},
+    "Turn on autobilling": {},
+    "Review API keys": {},
+    "Check these": {},
+    "Autobilling is still off": {},
+    "Turn it on again if you want automatic top-ups.": {},
+    "Requests made during the suspension weren't run": {},
+    "Send them again if you still need them.": {},
+    "We reviewed your appeal and lifted the restriction from {date}.": {},
+    "All your keys can use {model} again.": {},
+    "Check this": {},
+    "Requests made during the restriction weren't run": {},
+    "Your creation is public again": {},
+    "We reviewed your appeal and restored the public page for the creation you shared on {date}.": {},
+    "The same link works again.": {},
+    "The suspension stays in place": {},
+    "Account manager": {},
+    "{model} stays off for {organization}": {},
+    "We reviewed your appeal of the restriction on {date} and confirmed that requests from {organization} broke the Usage Policy on content that may violate the rights of others.": {},
+    "Use another model": {},
+    "Your other models work with the same keys.": {},
+    "The creation stays removed": {},
+    "We reviewed your appeal and confirmed that the creation you shared on {date} broke the Usage Policy on content that may violate the rights of others.": {},
+    "Nothing needs your attention": {},
+    "If we block a pattern of requests, turn off a model or suspend your account, you'll see it here with what to do next.": {},
+    "We'll email you too.": {},
+    "Decisions about your account under the Usage Policy.": {},
+    "Usage Policy": {},
+    "What Runway allows, and what it doesn't.": {},
+    "How blocks are charged": {},
+    "Some blocked requests use credits.": {},
+    "Who can appeal, and what happens next.": {},
+    "Read more": {},
+    "Disabling…": {},
+    "Anything that uses this key stops getting results right away.": {},
+    "You can't turn it back on, but you can create a new key.": {},
+    "It still works, so requests can still be blocked.": {},
+    "Ends in": {},
+    "2 minutes ago": {},
+    "Running tasks": {},
+    "{amount}, and they will finish": {},
+    "This is a fixed example, so you can't edit it.": {},
+    "In this demo, nothing is sent.": {},
+    "Creation removed": {},
+    "{model} turned off": {},
+    "Account suspended": {},
+    "{organization} suspended": {},
+    "If the removal stays": {},
+    "The public page stays off.": {},
+    "If the restriction stays": {},
+    "{model} stays off for {organization}.": {},
+    "Your other models and your keys keep working.": {},
+    "If the suspension stays": {},
+    "Your plan is canceled, fees already paid aren't refunded, and you lose access to the account and its assets.": {},
+    "Your appeal wasn't sent": {},
+    "What you wrote is still here, so you can try again.": {},
+    "Why is this a mistake, or what have you changed?": {},
+    "Our spring campaign let people upload a logo.": {},
+    "Some uploaded logos that weren't theirs.": {},
+    "We have turned uploads off and now check each one before it reaches the API.": {},
+    "Send appeal": {},
+    "We'll email {email} when there's a decision.": {},
+    "Your answer wasn't sent": {},
+    "How does your app check what people submit before it calls the API?": {},
+    "Each upload goes through our own moderation first.": {},
+    "Anything it flags waits for a person on our team.": {},
+    "Send answer": {}
   },
   "team": {
     "Enter a team name.": {},
@@ -14821,8 +14971,6 @@
     "The old link no longer works. The new one ends on {date}.": {},
     "No email is sent in this demo, so open it from here.": {},
     "{people} didn't join within 7 days.": {},
-    "Ended": {},
-    "Waiting": {},
     "Invited by {name}.": {},
     "Ended {date}": {},
     "Ends {date}": {},
@@ -14833,6 +14981,72 @@
     "The invitation was withdrawn.": {},
     "{count} invitation ended": {},
     "{count} invitations ended": {}
+  },
+  "gifts": {
+    "Gifts": {
+      "ja": "ギフト",
+      "ko": "선물",
+      "fr": "Cadeaux",
+      "pt-br": "Presentes"
+    },
+    "Sign up to send gifts": {},
+    "Gifts come from credits you buy. You can add them later.": {},
+    "Log in to see your gifts": {},
+    "We save them to your account.": {},
+    "Gift credits": {},
+    "Credits you've sent from your purchased balance. We don't show who claimed them.": {},
+    "Loading your gifts": {},
+    "We couldn't load your gifts": {},
+    "People can still claim the ones you've sent.": {},
+    "You haven't sent a gift": {},
+    "Give someone credits you've bought. They claim them with a link you send.": {},
+    "Not claimed": {},
+    "Claimed": {},
+    "Show all gifts": {},
+    "No gifts": {},
+    "No gifts are waiting": {},
+    "No gifts are claimed": {},
+    "No gifts came back": {},
+    "Your other gifts are under All.": {},
+    "Reward pending": {},
+    "Nobody claimed it": {},
+    "Taken back": {},
+    "Credits returned": {},
+    "No note": {},
+    "Created {date}": {},
+    "Take back gift": {},
+    "Enter {count} credits or more.": {},
+    "Enter {count} credits or fewer.": {},
+    "You can gift up to {credits}.": {},
+    "Buy credits to send a gift": {},
+    "Gifts come from credits you've bought, so trial and gifted credits don't count. The smallest purchase is {amount}.": {},
+    "Create gift link": {},
+    "Worth {amount}": {},
+    "Note (optional)": {},
+    "Only in this demo. It sets what happens to your gift.": {},
+    "Nobody claims it yet": {},
+    "Someone claims it": {},
+    "Someone claims it before you take it back": {},
+    "You have {count} purchased credits you can gift. Gifted and trial credits can't be gifted.": {},
+    "You earn {count} promotional credits if someone new signs up with your gift and later buys credits. They expire after 12 months.": {},
+    "{credits} are waiting": {},
+    "Send the link to someone. In this demo, it opens only in this browser.": {},
+    "Claim by": {},
+    "Your reward": {},
+    "Not started": {},
+    "If nobody claims them, all {credits} come back to your balance.": {},
+    "Take back this gift?": {},
+    "Its link stops working right away, and all {credits} return to your balance. You can't turn the link back on, but you can make a new gift.": {},
+    "Keep gift": {},
+    "Gift": {},
+    "Your {credits} are back": {},
+    "The gift link no longer works. Anyone who opens it sees that the gift isn't available.": {},
+    "Create another gift": {},
+    "Purchased credits": {},
+    "Someone just claimed this gift": {},
+    "They claimed it before you took it back, so the credits are in their balance now.": {},
+    "Pending": {},
+    "If the payment behind a gift is refunded or disputed, we cancel the gift. If someone has claimed it, we take the credits from your purchased credits.": {}
   },
   "limits": {
     "A cap is the most credits this key can use in a calendar month.": {},

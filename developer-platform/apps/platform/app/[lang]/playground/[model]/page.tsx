@@ -29,7 +29,14 @@ export default async function ModelPage({
       />
       <Playground
         start={preset.id}
-        words={wordsFor(lang, "shared", "nav", "sharing", "playground")}
+        words={wordsFor(
+          lang,
+          "shared",
+          "nav",
+          "sharing",
+          "gifts",
+          "playground",
+        )}
       />
     </PlaygroundShell>
   );

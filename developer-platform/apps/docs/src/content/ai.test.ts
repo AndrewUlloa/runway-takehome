@@ -155,7 +155,9 @@ describe("Markdown", () => {
   it("answers with the page when it has no Markdown", () => {
     for (const path of [
       "/playground/shared",
+      "/playground/gifts",
       "/share/k7p2m",
+      "/share/r4d8w",
       "/fr/gift/k3f9a",
       "/organization/join",
     ])
@@ -565,6 +567,21 @@ describe("translated pages", () => {
         "console",
         "retiring",
       ],
+      "apps/platform/src/components/console/policy/Appeal.tsx": [
+        "shared",
+        "console",
+        "policy",
+      ],
+      "apps/platform/src/components/console/policy/DisableKey.tsx": [
+        "shared",
+        "console",
+        "policy",
+      ],
+      "apps/platform/src/components/console/policy/Policy.tsx": [
+        "shared",
+        "console",
+        "policy",
+      ],
       "packages/shared/src/sim/settings.ts": ["shared", "console"],
       "apps/platform/src/components/console/routers/RouterPages.tsx": [
         "shared",
@@ -644,13 +661,40 @@ describe("translated pages", () => {
         "shared",
         "nav",
         "playground",
+        "sharing",
         "compare",
       ],
       "apps/platform/src/components/playground/Gift.tsx": [
         "shared",
         "nav",
         "playground",
+        "gifts",
         "gift",
+      ],
+      "apps/platform/src/components/playground/Gifts.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "lists",
+        "gifts",
+      ],
+      "apps/platform/src/components/playground/GiftDialog.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "gifts",
+      ],
+      "apps/platform/src/components/playground/ShareFields.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
+      ],
+      "apps/platform/src/components/playground/LinkDialog.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
       ],
       "apps/platform/src/components/playground/Import.tsx": [
         "shared",

@@ -14,7 +14,14 @@ export default async function ComparePage({
     <PlaygroundShell lang={lang} route={ROUTES.compare} section="compare">
       <Head page={platformPage(ROUTES.compare, lang)} />
       <Compare
-        words={wordsFor(lang, "shared", "nav", "playground", "compare")}
+        words={wordsFor(
+          lang,
+          "shared",
+          "nav",
+          "playground",
+          "sharing",
+          "compare",
+        )}
       />
     </PlaygroundShell>
   );
