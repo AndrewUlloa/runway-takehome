@@ -163,7 +163,7 @@ English (US) is the source. The other four are Japanese, Korean, French and Braz
 
 **Runway's app is English only today**, according to its Help Center, so there were no existing translations or approved terms to reuse. These four are this plan's choice. Claude wrote the translations.
 
-**Review status:** Andrew approved every translation on December 29, 2026, in three steps: the 824 texts in commit `74f1ae7`, the 133 newer ones up to `79bfae3`, and the last 151 up to `f717c20`. That covered all 1,070 texts at that commit. There are 1,161 now. He also approved later translation changes in advance, so a translation that changes after a review does not go back to him.
+**Review status:** Andrew approved every translation on December 29, 2026, in three steps: the 824 texts in commit `74f1ae7`, the 133 newer ones up to `79bfae3`, and the last 151 up to `f717c20`. That covered all 1,070 texts at that commit. There are 1,162 now. He also approved later translation changes in advance, so a translation that changes after a review does not go back to him.
 
 - Product names, model names, key names, code and URLs stay in English.
 - Each file sets its `lang`. Japanese titles break between phrases, not inside words.
