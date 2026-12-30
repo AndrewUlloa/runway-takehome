@@ -144,7 +144,7 @@ How closely I looked: every page type and nearly every state at 390 in one theme
 | DOC-6 | Pass | |
 | DOC-7 | Pass | |
 | DOC-8 | Pass | S26 fixed |
-| DOC-9 (R3) | Pass | S28, S29 fixed. The built Ask AI doesn't stop a pasted key yet |
+| DOC-9 (R3) | Pass | S28, S29 fixed. The built Ask AI passes too, at `e4bd15a` (PR 80) |
 
 | ID | Level | Where | Finding | Evidence | Suggested fix |
 | --- | --- | --- | --- | --- | --- |
@@ -509,9 +509,15 @@ The member and admin-request states are in R3, so they don't count against R1. S
 
 | ID | Severity | Where | Problem | Evidence | Fix |
 | --- | --- | --- | --- | --- | --- |
-| D14 | Minor | Shared | Turn all off is grey with no reason | In the Northlight example, none of Maya's own links are on, but Leo's link says On. The button is off, and nothing says why | Hide it when none of the person's own links are on, or say why it's off |
-| D15 | Minor | Shared, Turn all off | It says all links are off when one isn't | After Maya turns off every link they made, screen readers hear "All links turned off." Leo's link is still on | Say "Your links are turned off." |
-| D16 | Minor | Decision, History | It points to a result that isn't there | "Your result is still in History" for Truck test 11, but History says "Nothing here yet". The pull request says so too | Add the result to the example's History, or leave the sentence out for sample pages |
+| D14 | Minor | Shared | Turn all off is grey with no reason | In the Northlight example, none of Maya's own links are on, but Leo's link says On. The button is off, and nothing says why | Hide it when none of the person's own links are on, or say why it's off **Fixed December 30, `bdc51a3` (PR 77)** |
+| D15 | Minor | Shared, Turn all off | It says all links are off when one isn't | After Maya turns off every link they made, screen readers hear "All links turned off." Leo's link is still on | Say "Your links are turned off." **Fixed December 30, `bdc51a3` (PR 77)** |
+| D16 | Minor | Decision, History | It points to a result that isn't there | "Your result is still in History" for Truck test 11, but History says "Nothing here yet". The pull request says so too | Add the result to the example's History, or leave the sentence out for sample pages **Fixed December 30, `bdc51a3` (PR 77): the sentence is left out. A real product still has to say it, as in the PLY-7 design** |
+
+**Ask AI in the built docs, December 30, 2026, at `e4bd15a` (PR 80):** both missing states now work, so the built Ask AI matches DOC-9. I built it and used it at 390 in dark. I can't reach the live site from here, so I haven't seen it there.
+
+- **Pasted key.** Runway keys, `sk-` and `sk_` keys and long hex strings are hidden at once, with or without text around them, split over two lines or typed by hand. Send is off, Enter does nothing, the message shows, and the key isn't saved in the browser or sent. `key_cap_reached` and a task ID pass. The message shows in all five languages.
+- **No answer.** Search the docs opens with the question filled in and the closest pages. Get help opens Runway's Help Center in a new tab. Both are translated.
+- **Still not built:** the page feedback form in DOC-7. The site has only Yes and No, so there is no field to paste a key into.
 
 **New playground drawings, December 30, 2026, at `07c7321`:** the Gifts page and sharing a comparison are complete, so PLY-7 and PLY-8 still pass. I read them at 390 in dark, and the hidden prompt and the loading error at 1440.
 
