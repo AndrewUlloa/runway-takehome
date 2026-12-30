@@ -1,14 +1,22 @@
 import { useText } from "@repo/shared/content/text";
 import type { KeyActivity } from "@repo/shared/sim/key-activity";
-import { type ApiKey, DAY_MS, isUnusual } from "@repo/shared/sim/keys";
+import {
+  type ApiKey,
+  DAY_MS,
+  isReported,
+  isUnusual,
+} from "@repo/shared/sim/keys";
 import type { Capped } from "@repo/shared/sim/limits";
 import { daysUntil, HOUR_MS, rotationOf } from "@repo/shared/sim/rotation";
 import { Button } from "@repo/shared/ui/button";
 import type { Ref } from "react";
+import type { Update } from "../billing/words";
 import type { CapNews } from "../limits/CapDialog";
 import { NEAR } from "../limits/words";
-import { Notice } from "../Notice";
+import { Notice, NoticeActions } from "../Notice";
 import { Leaked } from "./Leaked";
+import { MayBeLeaked } from "./MayBeLeaked";
+import { Unanswered } from "./Unanswered";
 import { UnusualNotice } from "./UnusualUse";
 import { EXPIRING_DAYS, hasExpired, momentOf, remindersFor } from "./words";
 
@@ -29,7 +37,10 @@ export function KeyNotice({
   onExpiry,
   onCap,
   onReplace,
+  onDisable,
   onUndo,
+  onConfirmed,
+  update,
 }: {
   item: ApiKey;
   activity: KeyActivity;
@@ -44,6 +55,10 @@ export function KeyNotice({
   onExpiry?: () => void;
   onCap?: () => void;
   onReplace?: () => void;
+  onDisable?: () => void;
+  /** After "Try again" found out that the key is disabled. */
+  onConfirmed: () => void;
+  update: Update;
   /** Takes back "Mark as expected". */
   onUndo: () => void;
 }) {
@@ -75,14 +90,24 @@ export function KeyNotice({
         {t("Requests that use it now fail with a 401 error.")}
       </Notice>
     );
-  if (item.leak && !item.leak.replaced)
+  if (item.leak)
     return (
       <Leaked
         item={item}
         leak={item.leak}
         online={online}
-        onReplace={onReplace}
+        onReplace={item.leak.settled ? undefined : onReplace}
         spent={activity.spent}
+      />
+    );
+  if (item.unanswered !== undefined)
+    return (
+      <Unanswered
+        item={item}
+        noticeRef={noticeRef}
+        onDone={onConfirmed}
+        online={online}
+        update={update}
       />
     );
   if (disabledAt !== null) return null;
@@ -198,6 +223,16 @@ export function KeyNotice({
       </Notice>
     );
 
+  if (item.report && isReported(item))
+    return (
+      <MayBeLeaked
+        item={item}
+        onDisable={onDisable}
+        onRotate={onRotate}
+        online={online}
+        report={item.report}
+      />
+    );
   if (item.unusual && isUnusual(item))
     return <UnusualNotice item={item} unusual={item.unusual} />;
 
@@ -279,10 +314,10 @@ export function KeyNotice({
         </Notice>
       );
     const actions = onRotate && (
-      <div className="notice-actions">
+      <NoticeActions>
         {button(t("Change expiry"), onExpiry, "ghost")}
         {button(t("Rotate key"), onRotate)}
-      </div>
+      </NoticeActions>
     );
     if (days <= 1)
       return (

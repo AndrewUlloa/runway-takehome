@@ -1,11 +1,11 @@
 import { useText } from "@repo/shared/content/text";
-import { type ApiKey, isUnusual } from "@repo/shared/sim/keys";
+import type { ApiKey } from "@repo/shared/sim/keys";
 import { isTeam, keeperOf } from "@repo/shared/sim/organization";
 import type { DemoState } from "@repo/shared/sim/store";
 import { ALL, EnvironmentFilter, Filter } from "../Filter";
 import { SearchFilter } from "../SearchFilter";
 import { setQuery } from "../use-query";
-import { KEY_STATUSES, type KeyStatus, statusName } from "./words";
+import { KEY_STATUSES, type KeyStatus, RARE, statusName } from "./words";
 
 /** Matches a name, or the part of a key that the list shows. */
 export const matches = ({ name, last4 }: ApiKey, search: string) => {
@@ -22,6 +22,7 @@ export function KeyFilters({
   status,
   person,
   found,
+  has,
 }: {
   state: DemoState;
   search: string;
@@ -30,16 +31,16 @@ export function KeyFilters({
   person: string | null;
   /** How many keys are listed, in words. */
   found: string;
+  /** Whether any key has a status. */
+  has: (status: KeyStatus) => boolean;
 }) {
   const text = useText();
   const { t } = text;
   const people = new Set(state.keys.map((key) => keeperOf(state, key)));
   // A link can name someone without keys.
   if (person) people.add(person);
-  // Unusual use is rare, so the filter has it only when there is some.
   const statuses = KEY_STATUSES.filter(
-    (value) =>
-      value !== "unusual" || status === value || state.keys.some(isUnusual),
+    (value) => !RARE.includes(value) || status === value || has(value),
   );
   return (
     <div className="key-filters">

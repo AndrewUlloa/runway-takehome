@@ -19,7 +19,7 @@ import { useEffect, useRef, useState } from "react";
 import { useOnline } from "../../playground/hooks";
 import { ExampleChooser } from "../ExampleChooser";
 import { Loading } from "../Message";
-import { Notice } from "../Notice";
+import { Notice, NoticeActions } from "../Notice";
 import { Offline } from "../Offline";
 import { useWholeAccount } from "../use-account";
 import { setQuery, useQuery } from "../use-query";
@@ -275,7 +275,9 @@ function Settings({
     ? [
         [
           t("Your keys"),
-          t("Before one of your keys expires, and if one is leaked or stops."),
+          t(
+            "Before one of your keys expires, and if one is leaked, stops or has unusual use.",
+          ),
         ],
         [
           t("Models and webhooks"),
@@ -294,7 +296,9 @@ function Settings({
         ],
         [
           t("Keys"),
-          t("Before a key expires, and if one is leaked or reaches its cap."),
+          t(
+            "Before a key expires, and if one is leaked, has unusual use or reaches its cap.",
+          ),
         ],
         [
           t("Models and webhooks"),
@@ -363,7 +367,7 @@ function Settings({
       {bouncing !== "no" && (
         <Notice
           action={
-            <div className="notice-actions">
+            <NoticeActions>
               <Button
                 blocked={!online}
                 onClick={() => {
@@ -383,7 +387,7 @@ function Settings({
               >
                 {t("Change email")}
               </Button>
-            </div>
+            </NoticeActions>
           }
           quiet
           ref={message}
