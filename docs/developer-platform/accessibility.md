@@ -238,21 +238,22 @@ A changed screen loses its pass and is reviewed again. Fixes are rechecked befor
 | DOC-1 | `DOC-1-quickstart-default`, files dated 29 December 2026 21:28 UTC. Dark tablet only, light tablet missing | In review | In review | In review | DOC-1 findings below |
 | KEY-1 | `KEY-1-*` and `R3-KEY-1-*`, console round 6, files dated 29 December 2026 23:36 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | BIL-1 | `BIL-1-*` and `R3-BIL-1-*`, console round 6, files dated 29 December 2026 23:36 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
-| ACC-1 | `ACC-1-*`, console round 7, 29 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
-| ACC-2 | `ACC-2-*`, console round 7, 29 December 2026 | In review | In review | In review | ACC-2-B |
-| ACC-9 | `ACC-9-*` and `R3-ACC-9-*`, console round 7, 29 December 2026 | In review | In review | In review | CON-F |
-| ACC-Home | `ACC-Home-*` and `R3-ACC-Home-*`, console round 7, 29 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
-| PRJ-1 | `PRJ-1-*` and `R3-PRJ-1-*`, console round 7, 29 December 2026 | In review | In review | In review | CON-D, CON-F, PRJ-1-A |
+| ACC-1 | `ACC-1-*`, console round 8, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| ACC-2 | `ACC-2-*`, images from console round 7, notes from round 8 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| ACC-9 | `ACC-9-*` and `R3-ACC-9-*`, console round 8, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| ACC-Home | `ACC-Home-*` and `R3-ACC-Home-*`, console round 8, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| PRJ-1 | `PRJ-1-*` and `R3-PRJ-1-*`, console round 8, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | KEY-list | `KEY-list-*` and `R3-KEY-list-*`, console round 6, files dated 29 December 2026 23:36 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | KEY-4, KEY-4-detail | `KEY-4-*` and `R3-KEY-4-*`, console round 6, files dated 29 December 2026 23:36 UTC | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
-| BIL-4 | `BIL-4-*` and `R3-BIL-4-*`, console round 7, 29 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
-| POL-1 | 2 states, console round 2, 29 December 2026 | In review | In review | In review | Console findings below |
-| USE-1 | `USE-1-*`, console round 7, 29 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| BIL-4 | `BIL-4-*` and `R3-BIL-4-*`, console round 8, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| POL-1 | `POL-1-*`, console round 8, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| USE-1 | `USE-1-*`, console round 8, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
+| USE-3 | `USE-3-*` and `R3-USE-3-*`, console round 8, 30 December 2026 | Pass | Pass | Pass | Design only. Keyboard, screen reader and zoom not checked |
 | PLY-1 | `start`, `preset-open`, `sign-up`, `check-email`, `first-result`, `states-sign-up`, playground round 2, files dated 29 December 2026 23:55 UTC | In review | In review | In review | PLY-E, PLY-J |
 | PLY-2 | `terms-*`, `states-terms`, `states-id-check`, playground round 2, same files | Pass | In review | Pass | PLY-J on tablet. Design only. Keyboard, screen reader and zoom not checked |
 | PLY-3 | `ready`, `running`, `run-complete`, `playing`, `original-shown`, `field-errors`, `outage`, `states-run`, `states-run-failed`, playground round 2, same files | In review | In review | In review | PLY-E, PLY-F, PLY-J, PLY-K |
 | PLY-4 | `create-key`, `copied`, `copy-failed`, `close-without-copying`, `menu-languages`, `states-keys`, playground round 2, same files | Fail | In review | Fail | PLY-4-A, PLY-J |
-| All emails | 123 emails, 132 versions, 5 languages, built from commit 2039cea. Phone is 390 px, desktop is 640 px, tablet does not apply | Pass | Not applicable | Pass | EM-A to EM-G are fixed. Email clients and screen readers not checked |
+| All emails | 123 emails, 132 versions, 5 languages, built from commit 21b4b0f. Phone is 390 px, desktop is 640 px, tablet does not apply | Pass | Not applicable | Pass | EM-A to EM-G are fixed. Email clients and screen readers not checked |
 
 Design tokens passed on 29 December 2026, after the requested changes were rechecked. See "Design system tokens".
 
@@ -283,14 +284,14 @@ The text and background color pairs these screens rely on measure 4.69:1 or high
 
 | ID | Size | Needed before a pass |
 | --- | --- | --- |
-| CON-D | Phone | Done for KEY-1, BIL-1, KEY-4 and USE-1 at 390 and 320 px. Still needed for New project in PRJ-1 |
-| CON-E | All | Done for every flow except POL-1. Annotations: option chips are radio groups with a group name. Icon-only controls have names, including each icon in the tablet rail. Repeated buttons name their item, such as "Rotate Render worker" and "More actions for Staging". Also focus return, heading levels, reading order and reduced motion |
-| CON-F | Phone | Still needed for PRJ-1, ACC-9 and POL-1. The ACC-1 drafts also cover ACC-2, and the BIL-4 drafts also cover ACC-Home, because they share a layout. One French or Portuguese and one Japanese or Korean layout test, with draft text |
-| CON-G | All | Done for every flow except POL-1. Annotate what is announced: loading, copied, creating, payment and offline messages. |
+| CON-D | Phone | Fixed for every flow, including New project at 390 and 320 px |
+| CON-E | All | Fixed for every flow. Was: annotations: option chips are radio groups with a group name. Icon-only controls have names, including each icon in the tablet rail. Repeated buttons name their item, such as "Rotate Render worker" and "More actions for Staging". Also focus return, heading levels, reading order and reduced motion |
+| CON-F | Phone | Fixed for every flow. The KEY-list drafts cover the USE-3 list, the POL-1 drafts cover a single request, the ACC-1 drafts also cover ACC-2, and the BIL-4 drafts also cover ACC-Home, because they share a layout. One French or Portuguese and one Japanese or Korean layout test, with draft text |
+| CON-G | All | Fixed for every flow. Was: annotate what is announced: loading, copied, creating, payment and offline messages. |
 | USE-1-A | All | Fixed. Was: the table showed 8 of 30 days, left out Load test, and gave only the total on phones |
 | USE-1-B | All | Fixed. Was: Custom dates had no error states |
-| ACC-2-B | All | Draw or describe Log in, Send reset link and Save password while they work, when they fail, and when there are too many tries. One line that points to the ACC-1 pattern is enough for the first two |
-| PRJ-1-A | All | Say what Escape and close do while a project is being created, and what happens if no answer comes. KEY-1 already has both rules |
+| ACC-2-B | All | Fixed. Was: Log in, Send reset link and Save password had no busy, failed or too many tries behavior |
+| PRJ-1-A | All | Fixed. Was: no rule for Escape, close or a missing answer while a project is being created |
 | KEY-1-E | All | Fixed. Was: no way out if creating a key never gets an answer |
 | BIL-1-C | All | Fixed. Was: focus would be lost when the bank result replaces the dialog |
 | KEY-1-F | Tablet, phone | Fixed. Was: the current page and the chosen theme in the site menu were marked too faintly |
@@ -319,6 +320,10 @@ Round 6 notes that do not block: in the French usage draft, the scale beside the
 Round 7 passes USE-1, ACC-1, ACC-Home and BIL-4. I viewed 206 images: every ACC, PRJ-1 and BIL-4 screen and size in one theme (191 of 382), and the 15 new or redrawn usage images. No blocking design problem was found in ACC-2, ACC-9 or PRJ-1. They wait for the items above.
 
 Round 7 notes that do not block: the footer button that shows "Device" should be named "Theme, Device". In ACC-1, describe an empty project name and a wrong code that is being checked, as the other forms do.
+
+Round 8 passes ACC-2, ACC-9, PRJ-1, POL-1 and USE-3, so every first release console flow now passes the design review. I viewed 158 of their 316 new images, so that every screen and size was seen once. ACC-1, ACC-Home, BIL-4 and USE-1 were exported again with small wording changes, so I also viewed 157 of their 314 images, and they still pass. Status words measure 6.63:1 or higher in light and dark. New requests don't move the row someone is on, and the list can be paused.
+
+Round 8 notes that do not block: name the Show button "Show what you sent", because "Show" alone says little in a list of buttons. In the signed-out support form, describe a missing or wrong email address. Say what happens when a support message gets no answer after 30 seconds, as other forms do.
 
 #### Playground findings (PLY-1 to PLY-4)
 
@@ -354,7 +359,7 @@ Notes that do not block:
 
 #### Email findings
 
-Round 6 passes the emails at commit 2039cea. I rebuilt all of them and reran every check. With text at 200%, no label covers its value and nothing scrolls sideways at 320, 360, 375, 390, 412, 430 or 640 px. Text contrast is 5.63:1 or higher in light and 5.42:1 in dark. I also looked at KEY-6 in English and USE-4 in Japanese at 390 px, and PLY-7b in Portuguese at 320 px, all with text at 200%.
+Round 6 passes the emails at commit 2039cea, and again at 21b4b0f, which changes only sample numbers in BIL-4a, BIL-4b and USE-4. I rebuilt all of them and reran every check both times. With text at 200%, no label covers its value and nothing scrolls sideways at 320, 360, 375, 390, 412, 430 or 640 px. Text contrast is 5.63:1 or higher in light and 5.42:1 in dark. I also looked at KEY-6 in English and USE-4 in Japanese at 390 px, and PLY-7b in Portuguese at 320 px, all with text at 200%.
 
 Round 6 notes that do not block: "Production", "Storyboard" and "Removed" still break inside the word at 200%. At 320 px with text at 200%, the buttons in the Portuguese PLY-7b and PLY-7c run a few pixels past the text column, but nothing is cut off.
 
