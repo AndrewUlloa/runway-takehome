@@ -8,6 +8,7 @@ import {
 } from "@repo/shared/sim/keys";
 import type { Capped } from "@repo/shared/sim/limits";
 import { daysUntil, HOUR_MS, rotationOf } from "@repo/shared/sim/rotation";
+import type { DemoState } from "@repo/shared/sim/store";
 import { Button } from "@repo/shared/ui/button";
 import type { Ref } from "react";
 import type { Update } from "../billing/words";
@@ -15,13 +16,21 @@ import type { CapNews } from "../limits/CapDialog";
 import { NEAR } from "../limits/words";
 import { Notice, NoticeActions } from "../Notice";
 import { Leaked } from "./Leaked";
-import { MayBeLeaked } from "./MayBeLeaked";
+import { FalseAlarm, MayBeLeaked } from "./MayBeLeaked";
 import { Unanswered } from "./Unanswered";
 import { UnusualNotice } from "./UnusualUse";
 import { EXPIRING_DAYS, hasExpired, momentOf, remindersFor } from "./words";
 
 export type News =
-  | { kind: "disabled" | "old-disabled" | "expiry" | "longer" | "expected" }
+  | {
+      kind:
+        | "disabled"
+        | "old-disabled"
+        | "expiry"
+        | "longer"
+        | "expected"
+        | "false-alarm";
+    }
   | CapNews;
 
 /** What changed just now, or what this key needs. It shows one thing. */
@@ -39,6 +48,9 @@ export function KeyNotice({
   onReplace,
   onDisable,
   onUndo,
+  onDismiss,
+  reportRef,
+  state,
   onConfirmed,
   update,
 }: {
@@ -59,7 +71,12 @@ export function KeyNotice({
   /** After "Try again" found out that the key is disabled. */
   onConfirmed: () => void;
   update: Update;
-  /** Takes back "Mark as expected". */
+  /** Sets the report of a possible leak aside. */
+  onDismiss: () => void;
+  /** For the report, when "Undo" brings it back. */
+  reportRef: Ref<HTMLElement>;
+  state: DemoState;
+  /** Takes back "Mark as expected" or "Dismiss". */
   onUndo: () => void;
 }) {
   const text = useText();
@@ -111,6 +128,15 @@ export function KeyNotice({
       />
     );
   if (disabledAt !== null) return null;
+  if (news?.kind === "false-alarm")
+    return (
+      <FalseAlarm
+        name={name}
+        noticeRef={noticeRef}
+        online={online}
+        onUndo={onUndo}
+      />
+    );
   if (news?.kind === "expected" && item.unusual)
     return (
       <Notice
@@ -223,14 +249,18 @@ export function KeyNotice({
       </Notice>
     );
 
-  if (item.report && isReported(item))
+  if (item.report && isReported(item, now) && news?.kind !== "longer")
     return (
       <MayBeLeaked
         item={item}
+        noticeRef={reportRef}
+        now={now}
         onDisable={onDisable}
+        onDismiss={onDismiss}
         onRotate={onRotate}
         online={online}
         report={item.report}
+        state={state}
       />
     );
   if (item.unusual && isUnusual(item))

@@ -7,7 +7,11 @@ import {
   TRANSLATED,
 } from "@repo/shared/content/locales";
 import { markdownPath, versionsOf } from "@repo/shared/content/page";
-import { PLATFORM_PAGES, UNLISTED } from "@repo/shared/content/platform-pages";
+import {
+  PLATFORM_PAGES,
+  sectionCard,
+  UNLISTED,
+} from "@repo/shared/content/platform-pages";
 import { structuredData } from "@repo/shared/content/schema";
 import { HIDDEN, SITE, SOURCE } from "@repo/shared/content/site";
 import { socialTags } from "@repo/shared/content/social";
@@ -80,6 +84,21 @@ describe("link previews", () => {
   it("leaves the video out until its file exists", () => {
     expect(tags(PAGES[0], false)["og:video"]).toBeUndefined();
     expect(tags(PAGES[0], false)["og:image"]).toBeDefined();
+  });
+
+  it("gives an unlisted page the image of its part of the platform", () => {
+    const files = readdirSync(repo("apps/docs/public/og"));
+    for (const lang of LANGS)
+      for (const [path, file] of [
+        ["/playground/history", "playground"],
+        ["/organization/join", "console"],
+      ]) {
+        const { art } = sectionCard(path, "Title", lang);
+        expect(art.file).toBe(file);
+        expect(art.alt[lang]).toBeDefined();
+        expect(files).toContain(`${art.file}-og-${lang}.jpg`);
+        expect(files).toContain(`${art.file}-og-${lang}.mp4`);
+      }
   });
 
   it("has images for the sample gift and share in every language", () => {
@@ -864,6 +883,12 @@ describe("translated pages", () => {
         "key",
       ],
       "apps/platform/src/components/console/keys/KeyFilters.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/KeyMenu.tsx": [
         "shared",
         "console",
         "keys",

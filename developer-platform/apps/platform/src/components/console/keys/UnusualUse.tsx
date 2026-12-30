@@ -90,7 +90,7 @@ export function YourTraffic({
                 <Button
                   blocked={!online}
                   onClick={onReplace}
-                  size="page"
+                  size="lg"
                   variant="primary"
                 >
                   {t("Create a replacement key")}
@@ -99,7 +99,7 @@ export function YourTraffic({
               <Button
                 blocked={!online}
                 onClick={onDisable}
-                size="page"
+                size="lg"
                 variant={unusual.replaced ? "primary" : "secondary"}
               >
                 {t("Disable key")}
@@ -117,7 +117,7 @@ export function YourTraffic({
               <Button
                 blocked={!online}
                 onClick={onExpected}
-                size="page"
+                size="lg"
                 variant="secondary"
               >
                 {t("Mark as expected")}

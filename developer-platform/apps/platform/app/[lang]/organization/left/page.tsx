@@ -1,4 +1,5 @@
 import { ROUTES } from "@repo/shared/content/links";
+import { sectionCard } from "@repo/shared/content/platform-pages";
 import { translator, wordsFor } from "@repo/shared/content/translate";
 import { Head } from "@repo/shared/Head";
 import { SignedOutLinks } from "../../../../src/components/console/account/SignedOutLinks";
@@ -11,6 +12,7 @@ export default async function LeftPage({
 }: PageProps<"/[lang]/organization/left">) {
   const lang = await langOf(params);
   const t = translator(lang);
+  const title = t("You left");
   return (
     <PlatformShell
       header={<SignedOutLinks lang={lang} />}
@@ -18,8 +20,9 @@ export default async function LeftPage({
       route={ROUTES.left}
     >
       <Head
+        card={sectionCard(ROUTES.left, title, lang)}
         description="What someone sees after they leave a sample organization."
-        title={t("{page} · Runway Dev concept", { page: t("You left") })}
+        title={t("{page} · Runway Dev concept", { page: title })}
       />
       <Left words={wordsFor(lang, "shared", "console", "team")} />
     </PlatformShell>
