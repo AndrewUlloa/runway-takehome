@@ -10,7 +10,7 @@ related:
   - /guides/model-availability: What it means when a model retires
 ---
 
-> [!CAUTION] Gen-4 Aleph retired on 30 July 2026
+> [!CAUTION] Gen-4 Aleph retired on July 30, 2026
 > Requests to it fail. This page stays here for reference. Use [Aleph 2.0](/models/aleph2) instead.
 
 ## What to do
@@ -25,7 +25,7 @@ related:
 | --- | --- |
 | Model ID | `gen4_aleph` |
 | Replaced by | [Aleph 2.0](/models/aleph2) |
-| Retired | 30 July 2026 |
+| Retired | July 30, 2026 |
 
 ## Send the same kind of request
 

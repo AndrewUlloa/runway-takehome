@@ -664,7 +664,7 @@
   "998a046d29": "How the prompt was read.",
   "84426ef62a": "Which voice the model uses: your preset, your recording, its own default, or none for music and general sound.",
   "478708d01f": "The first moment to include, as a date or an ISO 8601 time. A date starts at midnight UTC.",
-  "1a13f4f1d5": "The moment to stop, as a date or an ISO 8601 time. That moment itself is left out, so `2026-08-01` includes all of 31 July. A `cursor` can't reach past it.",
+  "1a13f4f1d5": "The moment to stop, as a date or an ISO 8601 time. That moment itself is left out, so `2026-08-01` includes all of July 31. A `cursor` can't reach past it.",
   "3436a70305": "Which organization to read. You need it only when the project is linked to more than one. The `400` response then lists them in `details.organizations`.",
   "d987ebaea2": "Only include these workspaces, as IDs with commas between them. Without it you get every workspace you manage.",
   "3508ded07b": "The ID of this charge. It never changes, so use it to skip rows you already have.",
