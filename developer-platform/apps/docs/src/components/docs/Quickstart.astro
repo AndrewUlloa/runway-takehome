@@ -3,7 +3,6 @@ import { Image } from "astro:assets";
 import aquarium from "@repo/shared/assets/aquarium.webp";
 import { CodeBlock } from "@repo/shared/CodeBlock";
 import { CodeSamples } from "@repo/shared/CodeSamples";
-import { CopyButton } from "@repo/shared/CopyButton";
 import { keepHyphens } from "@repo/shared/content/format";
 import { ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
@@ -12,17 +11,18 @@ import { byLanguage, SAVE_KEY } from "@repo/shared/content/setup";
 import { translator, wordsFor } from "@repo/shared/content/translate";
 import { QUICKSTART } from "@repo/shared/sim/presets";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
-import { ArrowUpRight, ChevronDown, ChevronRight, Info } from "lucide-react";
+import { ArrowUpRight, Info } from "lucide-react";
 import models from "../../assets/art/choose-a-model.png";
 import live from "../../assets/art/go-live.png";
 import still from "../../assets/art/start-from-an-image.png";
+import { resolve } from "../../content/pages";
 import { ADD_CREDITS, quickstart, THROTTLED } from "../../content/quickstart";
 import Docs from "../../layouts/Docs.astro";
+import Breadcrumbs from "./Breadcrumbs.astro";
 import { ByLanguage, Install } from "./ByLanguage";
-import { CopyPage } from "./CopyPage";
-import { Feedback } from "./Feedback";
+import PageFoot from "./PageFoot.astro";
+import PageTools from "./PageTools.astro";
 import Rich from "./Rich.astro";
-import Toc from "./Toc.astro";
 
 interface Props {
   lang: Lang;
@@ -35,50 +35,62 @@ const words = wordsFor(lang);
 const text = quickstart(lang);
 const { headings, markdown } = text;
 const install = byLanguage("heading", t);
-const [beforeDate, afterDate] = t("Updated {date}").split("{date}");
 
 const icon = { size: 16, strokeWidth: 1.5, "aria-hidden": true } as const;
-const markdownUrl = `${to(ROUTES.quickstart)}.md`;
+const tools = {
+  lang,
+  path: to(ROUTES.quickstart),
+  markdown,
+  updated: UPDATED,
+  headings,
+  install,
+};
+const RELATED = [
+  {
+    label: "Task lifecycle",
+    path: "/guides/task-lifecycle",
+    reason: "How a task moves from pending to done",
+  },
+  {
+    label: "Task failures",
+    path: "/errors/task-failures",
+    reason: "Look up a failure code and what to do next",
+  },
+  {
+    label: "Handling limits",
+    path: "/guides/limits",
+    reason: "What to do when a request is throttled",
+  },
+];
 const NEXT = [
   {
     image: models,
+    path: "/guides/choose-a-model",
     title: "Choose a model",
     text: "Compare price, length and inputs.",
   },
   {
     image: still,
+    path: "/guides/video",
     title: "Start from an image",
     text: "Animate a still you already have.",
   },
-  { image: live, title: "Go live", text: "Check limits, errors and storage." },
+  {
+    image: live,
+    path: "/guides/go-live",
+    title: "Go live",
+    text: "Check limits, errors and storage.",
+  },
 ];
 ---
 
 <Docs lang={lang}>
   <div class="page">
     <article class="article">
-      <nav class="breadcrumbs" aria-label={t("Breadcrumbs")}>
-        <ol>
-          <li>{t("Docs")}</li>
-          <li><ChevronRight {...icon} />{t("Get started")}</li>
-          <li aria-current="page"><ChevronRight {...icon} />{t("Quickstart")}</li>
-        </ol>
-      </nav>
+      <Breadcrumbs lang={lang} items={["Docs", "Get started", "Quickstart"].map((label) => ({ label: t(label) }))} />
       <h1>{text.title}</h1>
       <p class="summary">{keepHyphens(text.summary)}</p>
-      <div class="inline-actions">
-        <CopyPage client:load href={markdownUrl} markdown={markdown} words={words} />
-        <p class="updated">{beforeDate}<time datetime={UPDATED}>{text.updated}</time>{afterDate}</p>
-      </div>
-      <div class="toc-bar" data-label={t("On this page")}>
-        <details>
-          <summary><span>{t("On this page")}</span><ChevronDown {...icon} /></summary>
-          <nav aria-label={t("On this page")}><Toc headings={headings} install={install} /></nav>
-        </details>
-        <div class="toc-copy">
-          <CopyButton client:load iconOnly size="attached" variant="attached" label={t("Copy for LLMs")} text={markdown} words={words} />
-        </div>
-      </div>
+      <PageTools place="bar" {...tools} />
 
       <section>
         <h2 id="before-you-start">{t("Before you start")}</h2>
@@ -195,11 +207,11 @@ const NEXT = [
         <h2 id="next-steps">{t("Next steps")}</h2>
         <ul class="cards">
           {
-            NEXT.map(({ image, title, text }) => (
+            NEXT.map(({ image, path, title, text }) => (
               <li class="card">
                 <Image src={image} alt="" width={460} data-audit-skip />
                 <div>
-                  <h3>{t(title)}</h3>
+                  <h3>{resolve(path, lang) ? <a href={resolve(path, lang)}>{t(title)}</a> : t(title)}</h3>
                   <p>{t(text)}</p>
                 </div>
               </li>
@@ -208,77 +220,13 @@ const NEXT = [
         </ul>
       </section>
 
-      <section class="related">
-        <h2>{t("Related")}</h2>
-        <dl class="rows">
-          <div><dt>{t("Task lifecycle")}</dt><dd>{t("How a task moves from pending to done")}</dd></div>
-          <div><dt>{t("Task failures")}</dt><dd>{t("Look up a failure code and what to do next")}</dd></div>
-          <div><dt>{t("Handling limits")}</dt><dd>{t("What to do when a request is throttled")}</dd></div>
-        </dl>
-      </section>
-
-      <Feedback client:load words={words} />
-      <p class="next"><span>{t("Next")}</span><a href={to(ROUTES.signUp)}>{t("Create your account")}</a></p>
+      <PageFoot
+        lang={lang}
+        related={RELATED.map(({ label, path, reason }) => ({ label: t(label), path, reason: t(reason) }))}
+        next={{ label: t("Create your account"), path: ROUTES.setup }}
+      />
     </article>
 
-    <aside class="aside" aria-label={t("Page tools")}>
-      <nav aria-labelledby="toc-title">
-        <h2 id="toc-title">{t("On this page")}</h2>
-        <Toc headings={headings} install={install} />
-      </nav>
-      <CopyPage client:load href={markdownUrl} markdown={markdown} words={words} />
-      <p class="updated">{beforeDate}<time datetime={UPDATED}>{text.updated}</time>{afterDate}</p>
-    </aside>
+    <PageTools place="aside" {...tools} />
   </div>
 </Docs>
-
-<script>
-  const headings = [...document.querySelectorAll<HTMLElement>(".article h2[id]")];
-  const links = document.querySelectorAll<HTMLAnchorElement>(".toc a");
-  const bar = document.querySelector<HTMLElement>(".toc-bar");
-  const details = bar?.querySelector("details");
-  const label = bar?.querySelector("summary span");
-  let queued = false;
-
-  const update = () => {
-    queued = false;
-    // A heading is current once it passes the top quarter of the window.
-    const passed = headings.filter(
-      (heading) => heading.getBoundingClientRect().top < innerHeight / 4,
-    );
-    const atEnd =
-      scrollY > 0 &&
-      innerHeight + scrollY >= document.documentElement.scrollHeight - 2;
-    const current = (atEnd ? headings : passed).at(-1) ?? headings[0];
-    for (const link of links) {
-      if (link.hash === `#${current.id}`)
-        link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
-    }
-
-    if (!(bar && label)) return;
-    const stuck =
-      bar.getBoundingClientRect().top <=
-      Number.parseFloat(getComputedStyle(bar).insetBlockStart);
-    bar.toggleAttribute("data-stuck", stuck);
-    label.textContent =
-      stuck && passed.length > 0 ? current.textContent : (bar.dataset.label ?? "");
-  };
-
-  const queue = () => {
-    if (queued) return;
-    queued = true;
-    requestAnimationFrame(update);
-  };
-  addEventListener("scroll", queue, { passive: true });
-  addEventListener("resize", queue);
-  update();
-
-  for (const link of links)
-    link.addEventListener("click", () => details?.removeAttribute("open"));
-  details?.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape") return;
-    details.open = false;
-    details.querySelector("summary")?.focus();
-  });
-</script>

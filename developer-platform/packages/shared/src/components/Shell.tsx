@@ -14,6 +14,8 @@ import { buttonVariants } from "./ui/button-variants";
 
 interface Props {
   lang: Lang;
+  /** Where the logo leads. */
+  home?: string;
   /** What the sidebar and the phone menu are called. */
   navLabel?: string;
   /** Shows the sidebar as icons below 1024 px. */
@@ -26,6 +28,8 @@ interface Props {
   /** The last thing in the header. */
   headerEnd?: ReactNode;
   sidebar?: ReactNode;
+  /** Leaves the sidebar out. Astro fills a slot even when nothing is in it. */
+  plain?: boolean;
   /** The sidebar's items, in the phone menu. */
   menu?: ReactNode;
   /** One link or menu in the foot of the phone menu. */
@@ -42,13 +46,15 @@ interface Props {
 
 export function Shell({
   lang,
+  home = localPath(ROUTES.quickstart, lang),
   navLabel,
   rail,
   console,
   workspace,
   header,
   headerEnd,
-  sidebar,
+  sidebar: navigation,
+  plain,
   menu,
   menuAction,
   themeSwitch,
@@ -58,7 +64,8 @@ export function Shell({
   children,
 }: Props) {
   const t = translator(lang);
-  const home = localPath(ROUTES.quickstart, lang);
+  const sidebar = plain ? undefined : navigation;
+  const hasMenu = Boolean(sidebar || menu);
   return (
     <div
       className="shell"
@@ -73,7 +80,7 @@ export function Shell({
         </a>
         {header}
         {headerEnd}
-        {sidebar && (
+        {hasMenu && (
           <button
             aria-controls="menu"
             aria-expanded="false"
@@ -133,7 +140,7 @@ export function Shell({
         </footer>
       )}
       {panel}
-      {sidebar && (
+      {hasMenu && (
         <div
           aria-label={t("Menu")}
           className="menu-panel"

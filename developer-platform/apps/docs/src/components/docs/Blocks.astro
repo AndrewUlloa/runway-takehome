@@ -1,0 +1,142 @@
+---
+import { CodeBlock } from "@repo/shared/CodeBlock";
+// Draws a page's blocks. Each h2 starts a section, which spaces what's in it.
+import { ROUTES } from "@repo/shared/content/links";
+import { type Lang, localPath } from "@repo/shared/content/locales";
+import { translator, wordsFor } from "@repo/shared/content/translate";
+import { buttonVariants } from "@repo/shared/ui/button-variants";
+import { Info, Play, TriangleAlert } from "lucide-react";
+import { type Block, CODE, sections } from "../../content/blocks";
+import { getSample } from "../../content/sample-data";
+import Cards from "./Cards.astro";
+import Result from "./Result.astro";
+import { SamplePanel } from "./SamplePanel";
+import States from "./States.astro";
+
+interface Props {
+  blocks: readonly Block[];
+  lang: Lang;
+}
+
+const { blocks, lang } = Astro.props;
+const t = translator(lang);
+const words = wordsFor(lang);
+const icon = { size: 16, strokeWidth: 1.5, "aria-hidden": true } as const;
+
+const groups: Block[][] = [[]];
+for (const block of blocks) {
+  if (block.kind === "heading" && block.depth === 2) groups.push([]);
+  groups.at(-1)?.push(block);
+}
+
+/** A sample with one form, such as a JSON answer, has no language to choose. */
+function sampleOf(id: string) {
+  const { code, title, file } = getSample(id);
+  const forms = Object.entries(code);
+  const [language, text] = forms[0];
+  return {
+    code,
+    only:
+      forms.length > 1
+        ? undefined
+        : { language: CODE[language], text, title: file ?? title },
+  };
+}
+---
+
+{groups.filter((group) => group.length > 0).map((group) => (
+  <section>
+    {group.map((block) => {
+      switch (block.kind) {
+        case "heading": {
+          const Tag = `h${block.depth}` as "h2" | "h3";
+          return <Tag id={block.heading.id} set:html={block.html} />;
+        }
+        case "html":
+          return <Fragment set:html={block.html} />;
+        case "rows":
+          return (
+            <dl class="rows">
+              {block.rows.map(({ term, html }) => (
+                <div><dt set:html={term} /><dd set:html={html} /></div>
+              ))}
+            </dl>
+          );
+        case "table":
+          return (
+            <div class="data-table" role="region" aria-label={t("Table")} tabindex="0">
+              <table>
+                <thead><tr>{block.header.map((cell) => <th scope="col" set:html={cell} />)}</tr></thead>
+                <tbody>
+                  {block.rows.map(([first, ...rest]) => (
+                    <tr><th scope="row" set:html={first} />{rest.map((cell) => <td set:html={cell} />)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        case "code":
+          return <CodeBlock client:load code={block.code} language={block.language} title={block.title} copyLabel={t("Copy {language} code", { language: block.title })} words={words} />;
+        case "callout": {
+          const Icon = block.tone === "warning" ? TriangleAlert : Info;
+          return (
+            <div class="callout" data-tone={block.tone === "note" ? undefined : block.tone}>
+              <Icon {...icon} />
+              <div><p><strong>{block.title}</strong></p><Fragment set:html={block.html} /></div>
+            </div>
+          );
+        }
+        case "sample": {
+          const { code, only } = sampleOf(block.id);
+          return only
+            ? <CodeBlock client:load code={only.text} language={only.language} title={only.title} copyLabel={t("Copy {language} code", { language: only.title })} words={words} />
+            : <SamplePanel client:load code={code} words={words} />;
+        }
+        case "result":
+          return <Result lang={lang} caption={block.caption} />;
+        case "facts":
+          return (
+            <dl class="facts">
+              {block.facts.map(({ label, html }) => <div><dt>{label}</dt><dd set:html={html} /></div>)}
+            </dl>
+          );
+        case "fields":
+          return (
+            <dl class="fields">
+              {block.fields.map(({ name, type, required, html }) => (
+                <div>
+                  <dt><code translate="no">{name}</code><span>{type}</span>{required && <em>{t("Required")}</em>}</dt>
+                  <dd set:html={html} />
+                </div>
+              ))}
+            </dl>
+          );
+        case "cards":
+          return <Cards cards={block.cards} />;
+        case "states":
+          return <States columns={block.columns} />;
+        case "playground":
+          return (
+            <p>
+              <a class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" href={localPath(ROUTES.playground, lang)}>
+                <Play {...icon} />{t("Open the playground")}
+              </a>
+            </p>
+          );
+        case "browse":
+          return (
+            <div class="browse">
+              {sections(lang).map(({ title, pages }) => (
+                <div>
+                  <h3>{title}</h3>
+                  <ul>{pages.map(({ label, href }) => <li>{href ? <a href={href}>{label}</a> : label}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          );
+        case "models":
+          return null;
+      }
+    })}
+  </section>
+))}

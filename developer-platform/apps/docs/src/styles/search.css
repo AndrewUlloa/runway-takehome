@@ -1,0 +1,407 @@
+/* Search: the button in the header, and the dialog. */
+
+.search-trigger {
+  display: flex;
+  margin-inline-start: auto;
+}
+
+.search-trigger + .site-actions {
+  margin-inline-start: 0;
+}
+
+.search-button {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-8);
+  width: 176px;
+  min-height: var(--size-control-l);
+  padding-inline: var(--space-12);
+  border: 1px solid var(--color-control-border-accessible);
+  border-radius: var(--radius-lg);
+  background: var(--color-control-bg);
+  color: var(--color-text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.search-button kbd {
+  margin-inline-start: auto;
+  color: var(--color-text-tertiary);
+  font: inherit;
+  font-size: var(--text-secondary);
+}
+
+@media (hover: hover) {
+  .search-button:hover {
+    background: var(--color-control-bg-hover);
+  }
+}
+
+@media (width < 1280px) {
+  .search-button {
+    justify-content: center;
+    width: var(--size-control-m);
+    min-height: var(--size-control-m);
+    padding: 0;
+    border-color: transparent;
+    background: none;
+    color: var(--color-text-primary);
+  }
+
+  .search-button :is(span, kbd) {
+    display: none;
+  }
+}
+
+/* A finger gets 44 px. */
+@media (pointer: coarse) {
+  .search-button::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: max(100%, var(--size-touch-target));
+    height: var(--size-touch-target);
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Playground and "Get an API key" are in the menu at these widths. */
+@media (width < 1024px) {
+  .search-trigger + .site-actions {
+    display: none;
+  }
+
+  .search-trigger ~ .menu-button,
+  .search-trigger ~ .ask-trigger {
+    margin-inline-start: calc(var(--space-8) - var(--space-24));
+  }
+}
+
+.search-backdrop {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  background: var(--color-bg-scrim);
+}
+
+.search-dialog {
+  position: fixed;
+  z-index: 40;
+  inset: 96px 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: min(var(--container-modal), 100% - 2 * var(--space-24));
+  max-height: min(640px, 100dvh - 96px - var(--space-24));
+  margin-inline: auto;
+  overflow: hidden;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-3xl);
+  outline: none;
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text-primary);
+  transition: var(--duration-base) var(--ease-standard);
+  transition-property: opacity, translate;
+}
+
+.search-dialog[data-starting-style] {
+  opacity: 0;
+  translate: 0 -8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .search-dialog {
+    transition: none;
+  }
+}
+
+.search-field {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-12) var(--space-8) var(--space-20);
+  border-block-end: 1px solid var(--color-border-default);
+}
+
+.search-field > svg {
+  flex: none;
+  color: var(--color-text-secondary);
+}
+
+/* 16 px keeps an iPhone from zooming in. */
+.search-field input {
+  flex: 1;
+  min-width: 0;
+  min-height: var(--size-control-l);
+  padding: 0 var(--space-8);
+  border: 0;
+  outline: none;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-title);
+}
+
+.search-field input::placeholder {
+  color: var(--color-text-placeholder);
+  opacity: 1;
+}
+
+/* The field is the only place to type, and the caret shows it has focus. In
+   forced colors the line below it does. */
+@media (forced-colors: active) {
+  .search-field:focus-within {
+    border-color: Highlight;
+  }
+}
+
+.search-body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--space-8);
+}
+
+.search-group {
+  margin: 0;
+  padding: var(--space-8) var(--space-12) var(--space-4);
+  color: var(--color-text-tertiary);
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+}
+
+.search-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: var(--space-12);
+  padding: var(--space-8) var(--space-12);
+  border-radius: var(--radius-lg);
+  color: var(--color-text-primary);
+  text-decoration: none;
+  scroll-margin-block: 32px;
+}
+
+.search-row > svg {
+  margin-block-start: 3px;
+  color: var(--color-text-secondary);
+}
+
+.search-row[aria-selected="true"] {
+  background: var(--color-bg-selected);
+}
+
+.search-row[aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-8) auto var(--space-8) 0;
+  width: 2px;
+  background: currentcolor;
+}
+
+@media (forced-colors: active) {
+  .search-row[aria-selected="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}
+
+.search-title,
+.search-text {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.search-title {
+  font-weight: var(--font-weight-medium);
+}
+
+[data-code] .search-title {
+  font-family: var(--font-mono);
+  font-size: var(--text-secondary);
+}
+
+.search-text {
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+}
+
+.search-row mark {
+  background: none;
+  color: var(--color-text-accent);
+}
+
+.search-row[aria-selected="true"] mark {
+  color: var(--color-text-accent-on-selected);
+}
+
+.search-enter {
+  color: var(--color-text-tertiary);
+  font-size: var(--text-secondary);
+  visibility: hidden;
+}
+
+.search-row[aria-selected="true"] .search-enter {
+  visibility: visible;
+}
+
+.search-corrected {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-4);
+  padding: var(--space-8) var(--space-12);
+}
+
+.search-corrected p {
+  margin: 0;
+}
+
+.search-corrected strong {
+  font-weight: var(--font-weight-semibold, 600);
+}
+
+.search-corrected button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+  text-align: start;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.search-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-12);
+  padding: var(--space-16) var(--space-12);
+}
+
+.search-note > svg {
+  margin-block-start: 3px;
+  color: var(--color-text-secondary);
+}
+
+.search-note p {
+  margin: 0;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.search-note p:first-child {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.search-note [data-slot="button"] {
+  margin-block-start: var(--space-12);
+}
+
+/* The index usually loads before this would be read. */
+.search-note[data-loading] {
+  animation: search-late 1ms 200ms both;
+}
+
+@keyframes search-late {
+  from {
+    opacity: 0;
+  }
+}
+
+.search-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-12);
+  min-height: 44px;
+  padding: var(--space-8) var(--space-20);
+  border-block-start: 1px solid var(--color-border-default);
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+}
+
+.search-foot p {
+  margin: 0;
+}
+
+.search-keys kbd {
+  margin-inline-end: var(--space-2);
+  padding: var(--space-2) var(--space-8);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-tertiary);
+  color: var(--color-text-primary);
+  font: inherit;
+}
+
+.search-keys kbd:not(:first-child) {
+  margin-inline-start: var(--space-12);
+}
+
+.search-scope {
+  display: none;
+}
+
+/* No arrow keys to explain on a tablet. */
+@media (pointer: coarse) {
+  .search-keys,
+  .search-enter {
+    display: none;
+  }
+
+  .search-scope {
+    display: block;
+  }
+
+  .search-corrected button {
+    padding-block: var(--space-12);
+  }
+}
+
+/* The whole screen on phones, above the keyboard. keyboard.ts sets the two
+   lengths while the keyboard is open. */
+@media (width < 640px) {
+  .search-dialog {
+    inset: var(--keyboard-top, 0px) 0 auto;
+    width: 100%;
+    height: var(--keyboard-view, 100dvh);
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+    background: var(--color-bg-primary);
+  }
+
+  .search-field {
+    padding-block-start: max(var(--space-8), env(safe-area-inset-top));
+    padding-inline: var(--space-16) var(--space-8);
+  }
+
+  .search-body {
+    padding-inline: var(--space-4);
+    padding-block-end: max(var(--space-8), env(safe-area-inset-bottom));
+  }
+
+  /* Only the number of results, for screen readers. */
+  .search-foot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .search-keys,
+  .search-scope {
+    display: none;
+  }
+}

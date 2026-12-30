@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
-import { highlight } from "../content/highlight";
+import { type CodeLanguage, highlight } from "../content/highlight";
 import { useText, type Words } from "../content/text";
-import type { Language } from "../sim/code";
 import { CopyButton } from "./CopyButton";
 
 /** Lets a long address wrap before its path, not in the middle of a word. */
@@ -18,7 +17,13 @@ const BreakAfterHost = ({ text }: { text: string }) => {
   );
 };
 
-export function Code({ code, language }: { code: string; language: Language }) {
+export function Code({
+  code,
+  language,
+}: {
+  code: string;
+  language: CodeLanguage;
+}) {
   return (
     <pre dir="ltr" translate="no">
       <code>
@@ -38,7 +43,7 @@ export function Code({ code, language }: { code: string; language: Language }) {
 
 interface Props {
   code: string;
-  language?: Language;
+  language?: CodeLanguage;
   title: ReactNode;
   /** Leave out for code nobody needs to copy. */
   copyLabel?: string;

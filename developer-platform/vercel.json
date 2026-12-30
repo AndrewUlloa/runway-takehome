@@ -20,7 +20,7 @@
           "dest": "/index.md"
         },
         {
-          "src": "^/((?!components|blog/rebuilding-the-docs)[^.]+?)/?$",
+          "src": "^/((?!components|blog/rebuilding-the-docs|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)/?$",
           "has": [
             {
               "type": "header",
@@ -54,7 +54,7 @@
       }
     },
     {
-      "source": "/((?!components|blog/rebuilding-the-docs)[^.]+?)",
+      "source": "/((?!components|blog/rebuilding-the-docs|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)",
       "has": [
         {
           "type": "header",
@@ -146,7 +146,7 @@
       ]
     },
     {
-      "source": "/((?!components|blog/rebuilding-the-docs)[^.]+?)",
+      "source": "/((?!components|blog/rebuilding-the-docs|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)",
       "missing": [
         {
           "type": "header",
@@ -190,7 +190,7 @@
       ]
     },
     {
-      "source": "/((?!components|blog/rebuilding-the-docs)[^.]+?)",
+      "source": "/((?!components|blog/rebuilding-the-docs|\\.|_astro/|_next/|og/|.*\\.(?:css|ico|jpg|js|json|md|mp4|png|svg|txt|webp|woff2|xml)$).+?)",
       "has": [
         {
           "type": "header",

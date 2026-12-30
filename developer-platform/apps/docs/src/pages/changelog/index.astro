@@ -1,0 +1,70 @@
+---
+import { ROUTES } from "@repo/shared/content/links";
+import { longDate } from "@repo/shared/content/translate";
+import { buttonVariants } from "@repo/shared/ui/button-variants";
+import { CopyPage } from "../../components/docs/CopyPage";
+import Aside from "../../components/releases/Aside.astro";
+import Browse from "../../components/releases/Browse.astro";
+import Empty from "../../components/releases/Empty.astro";
+import { Subscribe } from "../../components/releases/Subscribe";
+import { findPage } from "../../content/pages";
+import Docs from "../../layouts/Docs.astro";
+import { CHANGES, type Change, DAYS_OF_CHANGES } from "../../releases/changes";
+import { LATEST } from "../../releases/pages";
+import { postPath } from "../../releases/posts";
+
+const markdown = findPage(ROUTES.changelog)?.markdown ?? "";
+const href = `${ROUTES.changelog}.md`;
+const headings = DAYS_OF_CHANGES.map(({ date }) => ({
+  id: date,
+  label: longDate(date, "en"),
+}));
+
+/** The release post, or the model's page once the site has it. */
+const linkOf = ({ post, model }: Change) =>
+  post ? postPath(post) : findPage(`/models/${model}`)?.path;
+---
+
+<Docs section="releases">
+  <div class="page">
+    <article class="article changelog">
+      <h1>Changelog</h1>
+      <p class="summary">Every change to the API, newest first.</p>
+      <div class="inline-actions">
+        <CopyPage client:load href={href} markdown={markdown} />
+        <p class="updated">Updated <time datetime={LATEST}>{longDate(LATEST, "en")}</time></p>
+      </div>
+      <Browse current="Changelog" />
+      {DAYS_OF_CHANGES.map(({ date, changes }) => (
+        <section class="day" data-day={date}>
+          <h2 id={date} tabindex="-1"><time datetime={date}>{longDate(date, "en")}</time></h2>
+          <ul class="day-changes">
+            {changes.map((change) => (
+              <li data-category={change.category}>
+                <p class="release-meta">{change.category}</p>
+                <h3>{linkOf(change) ? <a href={linkOf(change)}>{change.title}</a> : change.title}</h3>
+                <p>{change.text}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+      <Empty noun="changes" used={CHANGES.map(({ category }) => category)} />
+      <button type="button" class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" data-older hidden>
+        Show older changes
+      </button>
+      <Subscribe client:load feed={`${ROUTES.changelog}/rss.xml`} />
+    </article>
+    <Aside headings={headings} href={href} markdown={markdown}>
+      Updated <time datetime={LATEST}>{longDate(LATEST, "en")}</time>
+    </Aside>
+  </div>
+</Docs>
+
+<script>
+  import { watchFilters } from "../../lib/filters";
+  import { watchOutline } from "../../lib/outline";
+
+  const update = watchOutline();
+  watchFilters({ step: 11, onChange: update });
+</script>

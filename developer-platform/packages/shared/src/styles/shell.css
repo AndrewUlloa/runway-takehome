@@ -54,10 +54,20 @@
 
 .site-nav a {
   position: relative;
-  color: var(--color-text-primary);
-  font-weight: var(--font-weight-medium);
+  color: var(--color-text-secondary);
   line-height: var(--size-control-l);
   text-decoration: none;
+}
+
+.site-nav [aria-current] {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (hover: hover) {
+  .site-nav a:hover {
+    color: var(--color-text-primary);
+  }
 }
 
 .site-nav [aria-current]::after {
@@ -465,8 +475,9 @@ html:has(.menu-panel:popover-open) {
   }
 }
 
+/* Tablets keep only the tab they are on. The rest is in the menu. */
 @media (width < 1024px) {
-  .site-nav span {
+  .site-nav > :not([aria-current]) {
     display: none;
   }
 }
