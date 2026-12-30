@@ -112,6 +112,107 @@ Each finding names the file, element, check, measured value and expected value: 
 
 `scripts/visual-audit.mjs` measures V1, V2, V3, V5, V6 and V10 on built pages and HTML exports. The other checks, and all image-only exports, are reviewed by eye and by measuring the image.
 
+## Built site against the final drawings, commit ffdb0ea, 30 December 2026
+
+One main state per flow, in dark at 390, 768 and 1440, plus states that changed late. I built ffdb0ea and looked at each drawing beside a full page capture. No page scrolled sideways and none had a script error. Light, 320 and 1024 were not part of this pass, except where a size is named.
+
+**Result: the layouts match, with the defects below.** Fix 1 to 3 before publishing. The rest are small, or need a choice between the site and the drawing.
+
+### Defects
+
+1. **BIL-3, "Autobilling stopped" and "It failed a second time".** If the visitor has bought credits in the demo in the last day or two, both examples show the first failure, with "Trying again tomorrow". `failuresOf` in `packages/shared/src/sim/billing.ts` drops tries older than the last payment, and `billingExample` keeps the visitor's own payments. Expected: each example shows its own state whatever the visitor did.
+2. **Two notices on one page (Home, `console?terms=changing`, with the team sample).** The second notice covers the last 8 px of the first at 1440 and 5 px at 1024. At 320 and 390 there is an 8 px gap instead. At 768 they meet. The cause is that each notice is pulled up by the page padding (24 to 48) while the gap between items is 32 to 40. Expected: they meet at every width.
+3. **DOC-6, page not found.** The site shows a centered "Page not found" with Quickstart and Playground buttons, and marks Docs as the current tab. The drawing has "We could not find that page" at the top left, Search the docs, Go to the docs home, and "Pages people look for", with no current tab.
+4. **Docs code panels at 390.** Long lines are cut hard at the right edge. The drawing has a fade and a scroll line. Seen on Quickstart, API reference, recipes, models and releases. On recipe and API pages, long addresses also break in the middle while other lines scroll.
+5. **DOC-2, copy menu at 390.** It opens as a small menu. It is drawn as a sheet named "Use this page". At 768 the menu sticks out about 7 px to the left of its button. The site has one item and the drawing has five.
+6. **Signed-out header (ACC-1, 2, 3, 9 and ENT-4).** "Contact support" is white and medium weight, and it is drawn gray like Docs. It ends about 13 px short of the right edge, and it is drawn flush. At 390 "Docs" is missing beside Support.
+7. **ACC-1, ACC-2 and ENT-4 links.** "Log in", "Sign up" and "Forgot your password?" are blue. They are drawn in the text color with an underline, like the terms links on the same page.
+8. **ACC-1 sign up.** The password field has no show password button. It is drawn, and Log in has it.
+9. **ACC-2 log in, 390 and 768.** The gaps around "Forgot your password?" are much larger than drawn.
+10. **ACC-4 terms.** The "Before" and "Now" values are both white. The old one is drawn gray so the new one stands out.
+11. **Console header for a team, 768 and 1440 (Members, organization pages).** Drawn "Northlight / Storyboard app". The site shows only "Storyboard app".
+12. **Notices with two buttons.** On KEY-5-01 at 1440 the order is Rotate key, then Change expiry. It is drawn the other way round, with the main one last, as the contract notices do. At 768, the key and contract notices (KEY-5-01, ENT-5-02, ENT-5-11) keep the buttons on the right and squeeze the text to two or three lines. They are drawn under the text.
+13. **Credits left at 390 (BIL-1, BIL-2, ENT-3).** The number is about 24 px. It is drawn about 34 px.
+14. **BIL-2 at 1440.** The gap above the meter grows from about 47 px to 105 px, because the meter sits at the bottom of the column.
+15. **INT-1-02 at 1440.** "Accepted 2 minutes ago" breaks onto two lines because its column is about half the drawn width.
+16. **ENT-2-17, audit log at 1440.** The space between the back link and the title is about twice that of other detail pages.
+17. **KEY-4-01, disable a key.** The two facts are missing: credits in the last 24 hours, and tasks still running.
+18. **R3-USE-5-01 at 390.** "New export" is not full width. It is drawn full width.
+19. **PRJ-2-09, archive.** The key list is an outline with no fill. It is drawn as a filled panel.
+20. **KEY-1-05, the `.env` sample.** When a key ends in four digits, those digits take the number color. Expected: one color for the whole key.
+21. **DOC-5 French at 390.** The breadcrumb takes two lines, and the second starts with an arrow. It is drawn on one.
+
+### Choose one, then change the site or the drawing
+
+These repeat across pages, so one decision settles each.
+
+| What | Site | Drawing |
+| --- | --- | --- |
+| Switch that is off (ACC-7) | Outlined dark track, gray knob | Filled gray track, white knob |
+| Meters (LIM-1, BIL-2) | Button blue, #3a55fb | Chart blue, #5176fb |
+| Setting rows (ACC-6, ACC-7, ACC-8, ENT-1) | 4 to 6 px shorter | Taller |
+| Status on phone lists (INT-1, INT-2, INT-3) | At the right of the row | On its own line below |
+| Phone list rows (KEY list, PRJ-4) | Row menu, no line above the first row | Arrow, with a line above |
+| Total and label text (BIL-2, BIL-3, BIL-5, ENT-3) | White | Gray |
+| Page action buttons on policy pages at 1440 (POL-2, POL-3) | 28 px | 32 px |
+| Contract setting buttons at 390 (ENT-3, ENT-5) | Full width under the text | Beside the text |
+| Current page in the sidebar (ENT-1) | Billing | Overview |
+| Docs header at 768 | Current tab only | All four tabs |
+| Docs sidebar links | White | Gray |
+| Docs sidebar width at 1440 | 252 px | 264 px |
+| Top space on docs pages | About 16 px more | Less |
+| Copy for LLMs, On this page, Yes and No, analytics filters | Filled, quiet border | Outlined |
+| Ask AI at 390 | Icon only | Icon in a box |
+| Notice text in the docs | Gray | White |
+| Retired model notice (DOC-3) | Triangle, link in the text | Circle, "See Aleph 2.0" button |
+| On this page on model and recipe pages below 1024 | Above the facts | Below the button |
+| Changelog at 768 (DOC-4) | Date in a left column | Date above |
+| Release pictures (DOC-4) | One shape in several colors | Several shapes |
+
+### Site newer or different on purpose, for Paper to follow
+
+- **Account:** the company log in button; Security in the sidebar; invitation facts on one line and Noor as the sample; lines under section headings; the unsubscribe page inside the console; new Approvals wording.
+- **Terms (ACC-4):** "How to reject it" and "Read the updated terms" are left out, and the demo links to today's terms. I am guessing this is because no updated document exists.
+- **Home:** "View key" and "Replace it" for Render worker, and the model name under Typical time.
+- **Keys:** a "Belongs to" row and column. The list has no search, status filter, count or 24-hour credits. The environment filter is still there.
+- **Usage:** Export in place of Download CSV, "Other keys" as a group, and two more helper lines.
+- **Billing and contracts:** Gifts and rewards, Question a charge, the contract line, Training and Terms rows, and download icons on invoices.
+- **Webhooks:** Event before Result, "Not accepted" in place of "Failed", and a "10 of 212" count.
+- **Retiring models:** no "Find these requests" or migration guide link. At 1440 "See how to switch" is hidden because that section is already beside it.
+- **Policy:** "Challenge this decision" and the Terms change row.
+- **Routers:** colored code that scrolls at 390. It is drawn plain and wrapped.
+- **Docs:** 91 models in place of 89, more pages in the sidebar, longer guide, concept, recipe and API pages, "All pages" in docs analytics, and no Log in, help or language menus in the header.
+- **Playground:** no "Animate a still" or "Localize an ad", and no play, sound or sync controls, because results are stills.
+- **Demo only:** the "Choose an example" box, filled samples, the footer, and dates that count from today.
+
+### Flow by flow
+
+Numbers in brackets are the defects above. "Earlier build" means it was compared then and skipped now.
+
+| Flows | Result |
+| --- | --- |
+| ACC-1 to ACC-4 | Layout matches (2, 6 to 10) |
+| ACC-5 to ACC-9 | Match, except the shared rows above (6, 11). ACC-8 as a Developer was not seen. The ACC-9 request details were compared in an earlier build |
+| PRJ-1 to PRJ-4 | Match (19) |
+| KEY-1 to KEY-3, KEY-5, KEY-7 | Match (12, 20) |
+| KEY-4 | Disable compared (17). "Leaked" and "Unusual use" not compared |
+| KEY-6 | Not compared |
+| USE-1 to USE-5 | Match (18). The USE-3 failed request was compared in an earlier build |
+| LIM-1 to LIM-3 | Match |
+| BIL-1, BIL-2, BIL-5 | Match (13, 14) |
+| BIL-3 | First failure and Pay now match. Second and stopped are wrong (1) |
+| BIL-4 | Not compared. Only Home's low credits notice was seen |
+| POL-1 | Not compared in this build |
+| POL-2, POL-3 | Match |
+| INT-1 to INT-3 | Match (15) |
+| ENT-1, ENT-3 to ENT-5 | Match (6, 7, 12, 13). For ENT-3-04 the demo stops at 90 percent used, so "over the commitment" was not compared |
+| ENT-2 | Start and audit log compared (16). Only the first step of connecting a company was seen |
+| DOC-1 to DOC-6 | Compared (3, 4, 5, 21). The Korean page and the video guide were captured but not viewed |
+| DOC-7 | Not compared beyond the Yes and No buttons |
+| DOC-8 | Matches, with sample numbers |
+| DOC-9 | Empty state matches. The other states were compared in an earlier build |
+| PLY-1 to PLY-11 | Start, Compare, History, Gifts, Shared and the first step of Bring in from Runway were seen again, and match. Sharing, gifts, reports, decisions and the ID check were compared in earlier builds |
+
 ## Results
 
 Recorded per flow ID and screen size, in release order. The first-call demo waits on DOC-1, KEY-1 and PLY-1 to PLY-4, so those come first.
