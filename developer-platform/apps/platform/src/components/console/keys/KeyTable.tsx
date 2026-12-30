@@ -10,7 +10,7 @@ import type { DemoState } from "@repo/shared/sim/store";
 import { Badge } from "@repo/shared/ui/badge";
 import { openInPlace } from "../use-query";
 import { KeyMenu } from "./KeyMenu";
-import { hasExpired, statusOf } from "./words";
+import { EXPIRING_DAYS, hasExpired, statusOf } from "./words";
 
 /** The badge, and the two lines under "Expires". `phone` is the one line that
  * phones have room for. */
@@ -60,10 +60,23 @@ export function describe(key: ApiKey, capped: boolean, text: Text) {
       phone: expiry,
     };
   }
-  const detail = hasExpired(key, now)
+  const expired = hasExpired(key, now);
+  const days = daysUntil(expiresAt, now);
+  const detail = expired
     ? capitalize(sinceDay(expiresAt))
-    : daysLeft(Math.max(1, daysUntil(expiresAt, now)));
-  return { ...badge, expiry: day(expiresAt), detail, phone: detail };
+    : daysLeft(Math.max(1, days));
+  return {
+    ...badge,
+    // The badge can be about something else, such as a possible leak.
+    expiryTone: expired
+      ? "danger"
+      : days <= EXPIRING_DAYS
+        ? "warning"
+        : undefined,
+    expiry: day(expiresAt),
+    detail,
+    phone: detail,
+  };
 }
 
 export function KeyTable({
