@@ -281,17 +281,267 @@
     margin-block: var(--space-8);
   }
 
-  .post-figure img {
-    width: 100%;
-    height: auto;
-    border: 1px solid var(--color-border-strong);
-    border-radius: var(--radius-xl);
-  }
-
   .post-figure figcaption {
     color: var(--color-text-tertiary);
     font-size: var(--text-primary);
     line-height: var(--text-primary--line-height);
+  }
+
+  .post-sides {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-16);
+  }
+
+  /* Both pictures start at the same height, even with a button above one. */
+  .post-side {
+    display: grid;
+    grid-row: span 2;
+    grid-template-rows: subgrid;
+    gap: var(--space-8);
+    color: var(--color-text-primary);
+    font-size: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--text-primary--line-height);
+  }
+
+  .post-side > p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+  }
+
+  .post-shot {
+    position: relative;
+  }
+
+  [data-device="phone"] .post-shot {
+    justify-self: center;
+    width: 100%;
+    max-width: 320px;
+  }
+
+  /* The same blue in both themes, because the pictures don't change either. */
+  .post-pin {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-full);
+    background: #2c22fa;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .post-shot .post-pin {
+    position: absolute;
+    box-shadow: 0 0 0 2px #ffffff;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+
+  .post-notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: var(--space-16) var(--space-24);
+    margin-block-start: var(--space-4);
+    font-size: var(--text-primary);
+    line-height: var(--text-primary--line-height);
+  }
+
+  .post-numbered {
+    display: flex;
+    gap: var(--space-12);
+  }
+
+  .post-note {
+    display: grid;
+    align-content: start;
+  }
+
+  /* The screen is a hole in the frame's picture. Positions come from the hole's
+     place in it, and corners and text scale with the frame's width. */
+  .device {
+    container-type: inline-size;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .device[data-kind="display"] {
+    aspect-ratio: 1961 / 1529;
+  }
+
+  .device[data-kind="display"][data-crop] {
+    aspect-ratio: 1961 / 1140;
+  }
+
+  .device[data-kind="tablet"] {
+    aspect-ratio: 1896 / 2616;
+  }
+
+  .device[data-kind="tablet"][data-crop] {
+    aspect-ratio: 1896 / 1050;
+  }
+
+  .device[data-kind="phone"] {
+    aspect-ratio: 1332 / 2748;
+  }
+
+  .device-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    /* A thin rim, so the black frames show on a black page. */
+    filter: drop-shadow(0 0 0.5px #8e8e93);
+    pointer-events: none;
+  }
+
+  .device-screen {
+    position: absolute;
+    overflow: hidden;
+    background: #000000;
+    color: #ffffff;
+    line-height: 1.3;
+  }
+
+  [data-kind="display"] > .device-screen {
+    inset: calc(100cqw * 43 / 1961) auto auto calc(100cqw * 42 / 1961);
+    width: calc(100cqw * 1876 / 1961);
+    height: calc(100cqw * 1056 / 1961);
+  }
+
+  /* One point is two pixels of the tablet's frame, and three of the phone's. */
+  [data-kind="tablet"] > .device-screen {
+    --pt: calc(100cqw / 948);
+    inset: calc(var(--pt) * 64) auto auto calc(var(--pt) * 64);
+    width: calc(var(--pt) * 820);
+    height: calc(var(--pt) * 1180);
+    border-radius: calc(var(--pt) * 24);
+    font-size: calc(var(--pt) * 13);
+  }
+
+  [data-kind="phone"] > .device-screen {
+    --pt: calc(100cqw / 444);
+    inset: calc(var(--pt) * 21) auto auto calc(var(--pt) * 21);
+    width: calc(var(--pt) * 402);
+    height: calc(var(--pt) * 874);
+    border-radius: calc(var(--pt) * 62);
+    font-size: calc(var(--pt) * 17);
+  }
+
+  .device-screen > img {
+    width: 100%;
+    height: auto;
+  }
+
+  .device-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(var(--pt) * 24);
+    padding-inline: calc(var(--pt) * 20);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  [data-kind="phone"] .device-status {
+    height: calc(var(--pt) * 62);
+    padding-inline: calc(var(--pt) * 50) calc(var(--pt) * 36);
+  }
+
+  .device-battery {
+    width: calc(var(--pt) * 25);
+    height: calc(var(--pt) * 12);
+    border-radius: calc(var(--pt) * 4);
+    background: currentcolor;
+  }
+
+  .messages-contact {
+    display: grid;
+    justify-items: center;
+    gap: calc(var(--pt) * 4);
+    padding-block-end: calc(var(--pt) * 14);
+    font-size: calc(var(--pt) * 13);
+  }
+
+  .messages-contact span {
+    display: grid;
+    place-items: center;
+    width: calc(var(--pt) * 48);
+    height: calc(var(--pt) * 48);
+    border-radius: 50%;
+    background: #636366;
+    font-size: calc(var(--pt) * 22);
+  }
+
+  .messages-bubble,
+  .messages-link {
+    width: fit-content;
+    margin: 0 calc(var(--pt) * 14) calc(var(--pt) * 7) auto;
+    border-radius: calc(var(--pt) * 19);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .messages-bubble {
+    padding: calc(var(--pt) * 8) calc(var(--pt) * 14);
+    background: #0b6fdc;
+  }
+
+  .messages-link {
+    overflow: hidden;
+    width: calc(var(--pt) * 264);
+    background: #262629;
+  }
+
+  .messages-link :is(img, video) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+  }
+
+  .messages-link p {
+    display: grid;
+    padding: calc(var(--pt) * 6) calc(var(--pt) * 14) calc(var(--pt) * 8);
+    color: #a1a1a6;
+    font-size: calc(var(--pt) * 13);
+  }
+
+  .messages-link strong {
+    overflow: hidden;
+    color: #ffffff;
+    font-size: calc(var(--pt) * 15);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .messages-input {
+    position: absolute;
+    inset: auto calc(var(--pt) * 16) calc(var(--pt) * 26);
+    padding: calc(var(--pt) * 7) calc(var(--pt) * 14);
+    border: 1px solid #3a3a3c;
+    border-radius: 99px;
+    background: #000000;
+    color: #8e8e93;
+    font-weight: var(--font-weight-regular);
+  }
+
+  .post-compare:not([data-device="phone"]) .post-sides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  @media (width < 640px) {
+    .post-shot .post-pin {
+      width: 18px;
+      height: 18px;
+      font-size: 11px;
+    }
   }
 
   /* The hidden version isn't downloaded, because pictures load when needed. */

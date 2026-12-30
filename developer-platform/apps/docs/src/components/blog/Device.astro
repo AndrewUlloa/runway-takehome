@@ -1,0 +1,29 @@
+---
+// A picture of a device, with a capture of the site on its screen.
+// Sources and licenses, all free for commercial work:
+// display: https://pixelbag.net/apple-studio-display-mockup/
+// tablet and phone, drawn by Hoverify: https://tryhoverify.com/tools/device-frames/license/
+import { Image } from "astro:assets";
+import display from "../../assets/blog/display.webp";
+import tablet from "../../assets/blog/ipad.webp";
+import phone from "../../assets/blog/iphone.webp";
+
+interface Props {
+  kind: "display" | "tablet" | "phone";
+  /** Cuts off the display's stand, or the tablet's lower half. */
+  crop?: boolean;
+  /** The color behind the phone's or the tablet's clock. */
+  bar?: string;
+}
+
+const { kind, crop, bar } = Astro.props;
+const frame = { display, tablet, phone }[kind];
+---
+
+<div class="device" data-kind={kind} data-crop={crop}>
+  <div class="device-screen" style={bar && `background:${bar}`}>
+    {kind !== "display" && <div class="device-status" aria-hidden="true"><span>9:41</span><span class="device-battery"></span></div>}
+    <slot />
+  </div>
+  <Image class="device-frame" src={frame} alt="" widths={[400, 860, 1332]} sizes={kind === "phone" ? "(width < 768px) 50vw, 320px" : "(width < 1024px) 100vw, 860px"} />
+</div>
