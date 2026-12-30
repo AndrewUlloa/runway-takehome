@@ -5,7 +5,7 @@ import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { cn } from "@repo/shared/lib/utils";
 import { OptionSelect } from "@repo/shared/OptionSelect";
-import { PRESETS } from "@repo/shared/sim/presets";
+import { presetById } from "@repo/shared/sim/presets";
 import {
   creditCost,
   type Draft,
@@ -59,7 +59,7 @@ const VIEWS = [
 type View = (typeof VIEWS)[number]["id"];
 
 const START: Comparison = {
-  prompt: PRESETS[2].draft.request.promptText,
+  prompt: presetById("turn-text-into-a-shot")?.draft.request.promptText ?? "",
   models: ["gen4.5", "kling_4", "seedance2_6"],
   runs: {},
   kept: null,
@@ -238,7 +238,10 @@ function Workspace({ state }: { state: DemoState }) {
       (
         document.getElementById(
           `remove-${left[Math.min(index, left.length - 1)]}`,
-        ) ?? document.getElementById("add-model")
+        ) ??
+        [...document.querySelectorAll<HTMLElement>("[data-add-model]")].find(
+          (item) => item.checkVisibility(),
+        )
       )?.focus(),
     );
   };
@@ -252,7 +255,7 @@ function Workspace({ state }: { state: DemoState }) {
           render={
             <Button
               className={className}
-              id="add-model"
+              data-add-model
               size="lg"
               variant="secondary"
             >
@@ -287,7 +290,6 @@ function Workspace({ state }: { state: DemoState }) {
     );
 
   const note = () => {
-    if (active) return t("You can close this page. The runs keep going.");
     if (!state.account)
       return t("New accounts get {count} trial credits. This needs more.", {
         count: String(TRIAL_CREDITS),
@@ -406,7 +408,7 @@ function Workspace({ state }: { state: DemoState }) {
                 </li>
               ))}
             </ul>
-            {add("w-full")}
+            {add(models.length === MOST - 1 ? "w-full xl:hidden" : "w-full")}
           </div>
           <Field
             hint={t("Only in this demo. It sets how your next run ends.")}
@@ -445,7 +447,9 @@ function Workspace({ state }: { state: DemoState }) {
           </div>
           {control}
           <p className="text-center text-secondary text-text-secondary">
-            {t("Blocked requests can use credits.")}
+            {active
+              ? t("You can leave this page while they run.")
+              : t("Blocked requests can use credits.")}
           </p>
         </div>
       </section>
@@ -464,7 +468,7 @@ function Workspace({ state }: { state: DemoState }) {
             </p>
             {started && (
               <p className="text-secondary text-text-secondary">
-                {t("Sample results. No model ran.")}
+                {t("Sample results, shown as stills. No model ran.")}
               </p>
             )}
           </div>
@@ -486,6 +490,17 @@ function Workspace({ state }: { state: DemoState }) {
                 task={tasks[index]}
               />
             ))}
+            {models.length === MOST - 1 && !active && (
+              <div className="grid content-start justify-items-start gap-1 rounded-xl border border-border-strong border-dashed p-4 max-xl:hidden">
+                <h3 className="font-medium">{t("Room for one more")}</h3>
+                <p className="text-text-secondary">
+                  {t("Compare up to {count} models on the same prompt.", {
+                    count: String(MOST),
+                  })}
+                </p>
+                {add("mt-3")}
+              </div>
+            )}
           </div>
         </div>
         {(active || !started) && (
@@ -508,7 +523,9 @@ function Workspace({ state }: { state: DemoState }) {
               {t("Code for {model}", { model: MODELS[shown].name })}
             </h2>
             <p className="text-secondary text-text-secondary">
-              {t("This follows the result you keep.")}
+              {t(
+                "This follows the result you keep. Keep another one to change it.",
+              )}
             </p>
           </div>
         </div>

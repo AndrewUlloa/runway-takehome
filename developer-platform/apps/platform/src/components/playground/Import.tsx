@@ -3,7 +3,8 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { cn } from "@repo/shared/lib/utils";
-import { PRESETS } from "@repo/shared/sim/presets";
+import { presetFor } from "@repo/shared/sim/presets";
+import { currentProject } from "@repo/shared/sim/projects";
 import { MODELS } from "@repo/shared/sim/request";
 import { SAMPLE_PROJECT } from "@repo/shared/sim/store";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
@@ -16,8 +17,6 @@ import { useRef, useState } from "react";
 import { CheckRow } from "./CheckRow";
 import { clipUri, LIBRARY } from "./clips";
 import { useGate } from "./use-gate";
-
-const PRESET = PRESETS[1];
 
 /** Copies sample files from the Runway app, and opens one as a draft. */
 export const Import = localized(function Import() {
@@ -38,7 +37,7 @@ export const Import = localized(function Import() {
     null,
   );
 
-  const project = state?.account?.project ?? SAMPLE_PROJECT;
+  const project = state?.account ? currentProject(state).name : SAMPLE_PROJECT;
   const unnamed = target === "new" && name.trim() === "";
   const many = (count: number, one: string, more: string) =>
     count === 1 ? one : more.replace("{count}", String(count));
@@ -46,18 +45,17 @@ export const Import = localized(function Import() {
   const open = (id: string) => {
     const clip = LIBRARY.find((item) => item.id === id);
     if (!clip) return;
+    const request = {
+      model: "aleph2",
+      videoUri: clipUri(clip),
+      promptText: clip.prompt,
+    } as const;
+    const { id: start } = presetFor(request);
     updateDemo((current) => ({
       ...current,
-      drafts: {
-        ...current.drafts,
-        [PRESET.id]: {
-          model: "aleph2",
-          videoUri: clipUri(clip),
-          promptText: clip.prompt,
-        },
-      },
+      drafts: { ...current.drafts, [start]: request },
     }));
-    location.assign(`${to(ROUTES.playground)}?start=${PRESET.id}`);
+    location.assign(`${to(ROUTES.playground)}?start=${start}`);
   };
 
   const bringIn = () => {
@@ -257,7 +255,7 @@ export const Import = localized(function Import() {
                 ? t(
                     "New runs use this account's credits, not credits from the Runway app.",
                   )
-                : t("Tick the box to continue.")}
+                : t("Check the box to continue.")}
           </p>
           <Button
             aria-describedby="import-hint"

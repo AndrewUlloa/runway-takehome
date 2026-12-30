@@ -7,7 +7,7 @@ export const SAMPLE_SHARE: Share = {
   id: "k7p2m",
   title: "A white truck, stacked with hay",
   alt: "A small white truck loaded with hay bales in a wet, empty lot.",
-  showPrompt: true,
+  showPrompt: false,
   createdAt: 0,
   on: true,
 };

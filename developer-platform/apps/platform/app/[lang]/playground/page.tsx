@@ -13,6 +13,14 @@ export default async function PlaygroundPage({
   return (
     <PlaygroundShell lang={lang} route={ROUTES.playground}>
       <Head page={platformPage(ROUTES.playground, lang)} />
+      {/* The page's HTML is the start page. An address that opens a draft or a run
+          hides it until the browser has read them. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html:
+            'if (/[?&](start|run)=/.test(location.search)) document.documentElement.dataset.opening = "";',
+        }}
+      />
       <Playground
         words={wordsFor(lang, "shared", "nav", "playground", "sharing")}
       />

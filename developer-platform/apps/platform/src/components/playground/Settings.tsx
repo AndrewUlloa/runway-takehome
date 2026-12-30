@@ -27,43 +27,53 @@ const SIZES: {
 /** Gen-4.5 takes 2 to 10 seconds. */
 const LENGTHS = [2, 3, 4, 5, 6, 8, 10];
 
-const OUTCOMES: { value: Scenario; label: string }[] = [
+/** How the next run ends. A limit stops it before it starts. */
+export type Outcome = Scenario | "daily-limit" | "project-cap";
+
+const OUTCOMES: { value: Outcome; label: string }[] = [
   { value: "success", label: "Finishes" },
   { value: "throttled", label: "Waits in the queue" },
   { value: "moderated", label: "Gets blocked" },
+  { value: "withheld", label: "Isn't released" },
   { value: "internal", label: "Fails on Runway's side" },
+  { value: "daily-limit", label: "Reaches the model's daily limit" },
+  { value: "project-cap", label: "Reaches the project's monthly cap" },
 ];
 
 interface Props {
   title: string;
-  preset: string;
   request: GenerationRequest;
-  scenario: Scenario;
+  outcome: Outcome;
   errors: RequestErrors;
   locked: boolean;
   onPreset: (id: string) => void;
   onChange: (request: GenerationRequest) => void;
-  onScenario: (scenario: Scenario) => void;
+  onOutcome: (outcome: Outcome) => void;
 }
 
 export function Settings({
   title,
-  preset,
   request,
-  scenario,
+  outcome,
   errors,
   locked,
   onPreset,
   onChange,
-  onScenario,
+  onOutcome,
 }: Props) {
   const id = useId();
   const { t, to } = useText();
   const clip = clipOf(request);
-  const models = PRESETS.map(({ id, draft: { request } }) => ({
-    value: id,
-    label: MODELS[request.model].name,
-    ...(request.model === "gen4_image"
+  // A model can have more than one starting point. A run from a comparison can
+  // use a model that has none.
+  const offered = new Set([
+    ...PRESETS.map(({ draft }) => draft.request.model),
+    request.model,
+  ]);
+  const models = [...offered].map((model) => ({
+    value: model,
+    label: MODELS[model].name,
+    ...(model === "gen4_image"
       ? {
           detail: t("Create image"),
           itemDetail: t("{count} credits an image", {
@@ -71,10 +81,9 @@ export function Settings({
           }),
         }
       : {
-          detail:
-            request.model === "aleph2" ? t("Edit video") : t("Create video"),
+          detail: model === "aleph2" ? t("Edit video") : t("Create video"),
           itemDetail: t("{count} credits a second", {
-            count: String(MODELS[request.model].creditsPerSecond),
+            count: String(MODELS[model].creditsPerSecond),
           }),
         }),
   }));
@@ -83,15 +92,22 @@ export function Settings({
       <h2 className="flex min-h-10 items-center font-medium text-title">
         {title}
       </h2>
-      <Field id={`${id}-model`} label={t("Model")}>
-        <DetailSelect
-          disabled={locked}
-          id={`${id}-model`}
-          onChange={onPreset}
-          options={models}
-          value={preset}
-        />
-      </Field>
+      <div data-model>
+        <Field id={`${id}-model`} label={t("Model")}>
+          <DetailSelect
+            disabled={locked}
+            id={`${id}-model`}
+            onChange={(model) => {
+              const next = PRESETS.find(
+                ({ draft }) => draft.request.model === model,
+              );
+              if (next && model !== request.model) onPreset(next.id);
+            }}
+            options={models}
+            value={request.model}
+          />
+        </Field>
+      </div>
       {"ratio" in request && (
         <Field id={`${id}-size`} label={t("Size")}>
           <DetailSelect
@@ -123,32 +139,32 @@ export function Settings({
       {clip && (
         <div className="grid gap-1.5">
           <p className="font-medium">{t("Input video")}</p>
-          <div className="flex items-center gap-3 rounded-xl bg-bg-secondary p-2">
+          <div className="flex items-center gap-2 rounded-xl bg-bg-secondary p-2">
             <img
               alt=""
-              className="aspect-video w-24 flex-none rounded-md object-cover"
+              className="aspect-video w-16 flex-none rounded-md object-cover"
               height={clip.still.height}
               src={clip.still.src}
               width={clip.still.width}
             />
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <p className="wrap-anywhere">{clip.file}</p>
               <p className="text-secondary text-text-secondary">
-                {t("Sample clip, {count} seconds", {
+                {t("{count} seconds, 720p", {
                   count: String(clip.seconds),
                 })}
               </p>
             </div>
+            {!locked && (
+              <ButtonLink
+                aria-label={t("Replace the input video")}
+                className="flex-none"
+                href={to(ROUTES.import)}
+              >
+                {t("Replace")}
+              </ButtonLink>
+            )}
           </div>
-          {!locked && (
-            <ButtonLink
-              className="justify-self-start"
-              href={to(ROUTES.import)}
-              variant="secondary"
-            >
-              {t("Bring in from Runway")}
-            </ButtonLink>
-          )}
         </div>
       )}
       <Textarea
@@ -185,12 +201,12 @@ export function Settings({
           aria-describedby="outcome-hint"
           disabled={locked}
           id="outcome"
-          onChange={onScenario}
+          onChange={onOutcome}
           options={OUTCOMES.map(({ value, label }) => ({
             value,
             label: t(label),
           }))}
-          value={scenario}
+          value={outcome}
           variant="field"
         />
       </Field>

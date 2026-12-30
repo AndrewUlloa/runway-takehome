@@ -2,7 +2,8 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
-import { PRESETS } from "@repo/shared/sim/presets";
+import { BLANK, PRESETS, presetById } from "@repo/shared/sim/presets";
+import { currentProject } from "@repo/shared/sim/projects";
 import { useDemo } from "@repo/shared/sim/use-demo";
 import {
   Clapperboard,
@@ -10,16 +11,15 @@ import {
   Grid2x2,
   History,
   Image,
-  Images,
   type LucideIcon,
-  Megaphone,
   Share2,
   Type,
   WandSparkles,
 } from "lucide-react";
 import { useSyncExternalStore } from "react";
+import { playgroundRuns } from "./runs";
 
-/** An item without an address or a preset belongs to the full playground, so it is plain text. */
+/** An item has an address of its own, or a starting point. */
 interface Item {
   label: string;
   Icon: LucideIcon;
@@ -33,27 +33,30 @@ const GROUPS: { label: string; items: Item[] }[] = [
     items: [
       { label: "Create", Icon: WandSparkles, href: ROUTES.playground },
       { label: "Compare", Icon: Grid2x2, href: ROUTES.compare },
-      { label: "History", Icon: History },
+      { label: "History", Icon: History, href: ROUTES.history },
       { label: "Shared", Icon: Share2, href: ROUTES.shared },
     ],
   },
   {
     label: "Start from",
     items: [
-      { label: PRESETS[0].title, Icon: Image, start: PRESETS[0].id },
-      { label: PRESETS[1].title, Icon: Clapperboard, start: PRESETS[1].id },
-      { label: "Change over time", Icon: Clock },
-      { label: PRESETS[2].title, Icon: Type, start: PRESETS[2].id },
-      { label: "Animate a still", Icon: Images },
-      { label: "Localize an ad", Icon: Megaphone },
+      { label: "Create a still", Icon: Image, start: "create-a-still" },
+      { label: "Swap an object", Icon: Clapperboard, start: "swap-an-object" },
+      { label: "Change over time", Icon: Clock, start: "change-over-time" },
+      {
+        label: "Turn text into a shot",
+        Icon: Type,
+        start: "turn-text-into-a-shot",
+      },
     ],
   },
 ];
 
 /** Pages with their own item. The import page belongs to Create. */
-export type Section = "compare" | "shared" | "import";
+export type Section = "compare" | "history" | "shared" | "import";
 const SECTION_ROUTES: Record<Section, string> = {
   compare: ROUTES.compare,
+  history: ROUTES.history,
   shared: ROUTES.shared,
   import: ROUTES.playground,
 };
@@ -84,25 +87,21 @@ export const PlaygroundNav = localized(function PlaygroundNav({
   const model = pathname.startsWith(`${home}/`)
     ? pathname.slice(home.length + 1)
     : null;
-  // The first preset is what the bare address opens. Shared pages and gifts
-  // are nobody's starting point.
+  // The bare address is the start page, which belongs to Create. So does a
+  // blank draft. Shared pages and gifts are nobody's starting point.
+  const asked = presetById(params.get("start"))?.id;
   const start =
-    section || (pathname && pathname !== home && !model)
+    section || !pathname || (pathname !== home && !model)
       ? null
-      : (params.get("start") ??
+      : (asked ??
         PRESETS.find(({ draft }) => draft.request.model === model)?.id ??
-        PRESETS[0].id);
+        BLANK.id);
   const state = useDemo();
   // The runs of a comparison have a page of their own.
   const compared = new Set(Object.values(state?.comparison?.runs ?? {}));
-  const runs =
-    state?.runs.filter(
-      ({ id, draft }) =>
-        !compared.has(id) &&
-        PRESETS.some(
-          (item) => item.draft.request.model === draft.request.model,
-        ),
-    ) ?? [];
+  const runs = state
+    ? playgroundRuns(state).filter(({ id }) => !compared.has(id))
+    : [];
 
   return (
     <>
@@ -129,20 +128,21 @@ export const PlaygroundNav = localized(function PlaygroundNav({
                     >
                       {content}
                     </a>
-                  ) : item.href ? (
+                  ) : (
                     <a
                       aria-current={
-                        section && SECTION_ROUTES[section] === item.href
+                        (section && SECTION_ROUTES[section] === item.href) ||
+                        (item.href === ROUTES.playground &&
+                          !run &&
+                          start === BLANK.id)
                           ? "page"
                           : undefined
                       }
                       className="nav-item"
-                      href={to(item.href)}
+                      href={to(item.href ?? ROUTES.playground)}
                     >
                       {content}
                     </a>
-                  ) : (
-                    <span className="nav-item">{content}</span>
                   )}
                 </li>
               );
@@ -152,7 +152,7 @@ export const PlaygroundNav = localized(function PlaygroundNav({
       ))}
       {state?.account && runs.length > 0 && (
         <div className="nav-group md:max-lg:[.sidebar_&]:hidden">
-          <p className="nav-heading">{state.account.project}</p>
+          <p className="nav-heading">{currentProject(state).name}</p>
           <ul>
             {runs.slice(0, RECENT).map(({ id, draft }) => (
               <li key={id}>
@@ -165,6 +165,11 @@ export const PlaygroundNav = localized(function PlaygroundNav({
                 </a>
               </li>
             ))}
+            <li>
+              <a className="nav-item" href={to(ROUTES.history)}>
+                {t("All runs")}
+              </a>
+            </li>
           </ul>
         </div>
       )}

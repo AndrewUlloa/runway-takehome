@@ -1,8 +1,8 @@
 "use client";
 
 import { CopyButton } from "@repo/shared/CopyButton";
-import { useText } from "@repo/shared/content/text";
-import { MODELS } from "@repo/shared/sim/request";
+import { type Text, useText } from "@repo/shared/content/text";
+import { SAMPLE_PERSON, type Share } from "@repo/shared/sim/store";
 import type { Run } from "@repo/shared/sim/task";
 import { updateDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
@@ -15,6 +15,33 @@ import { newShareId, sharePath } from "./shares";
 
 const MAX_TITLE = 80;
 
+/** What a shared page shows or keeps back, as one list. */
+export function sharedParts(
+  {
+    request,
+    showPrompt,
+    showInput,
+  }: Pick<Share, "request" | "showPrompt" | "showInput">,
+  { t, lang }: Text,
+) {
+  const join = (parts: string[]) => parts.join(lang === "ja" ? "、" : ", ");
+  const extras = [
+    { on: showPrompt, name: t("prompt") },
+    ...("videoUri" in request
+      ? [{ on: Boolean(showInput), name: t("input video") }]
+      : []),
+  ];
+  return {
+    shown: join([
+      request.model === "gen4_image" ? t("image") : t("video"),
+      t("title"),
+      t("model"),
+      ...extras.filter(({ on }) => on).map(({ name }) => name),
+    ]),
+    hidden: join(extras.filter(({ on }) => !on).map(({ name }) => name)),
+  };
+}
+
 /** Makes a public page for one finished result. */
 export function ShareButton({
   run: { draft },
@@ -23,12 +50,14 @@ export function ShareButton({
   run: Run;
   className?: string;
 }) {
-  const { t, to } = useText();
+  const text = useText();
+  const { t, to } = text;
   const [open, setOpen] = useState(false);
   const [id, setId] = useState<string | null>(null);
   const [title, setTitle] = useState("");
   const [alt, setAlt] = useState("");
   const [showPrompt, setShowPrompt] = useState(false);
+  const [showInput, setShowInput] = useState(false);
   const [rights, setRights] = useState(false);
   const [checked, setChecked] = useState(false);
   const { request } = draft;
@@ -39,6 +68,7 @@ export function ShareButton({
     setTitle("");
     setAlt(t(sampleFor(request).alt));
     setShowPrompt(false);
+    setShowInput(false);
     setRights(false);
     setChecked(false);
     setOpen(true);
@@ -60,6 +90,7 @@ export function ShareButton({
           title: title.trim(),
           alt: alt.trim(),
           showPrompt,
+          showInput,
           createdAt: Date.now(),
           on: true,
         },
@@ -72,7 +103,8 @@ export function ShareButton({
   const form: DialogStep = {
     title: t("Share this result"),
     description: t(
-      "Anyone with the link can see it. Search engines won't list it.",
+      "Anyone with the link can see it, and that {name} shared it. Search engines won't list it. Confirm your rights below to create the link.",
+      { name: SAMPLE_PERSON },
     ),
     pinned: true,
     actions: (
@@ -115,15 +147,21 @@ export function ShareButton({
             label={t("Show my prompt")}
             onChange={setShowPrompt}
           />
+          {"videoUri" in request && (
+            <CheckRow
+              checked={showInput}
+              label={t("Show my input video")}
+              onChange={setShowInput}
+            />
+          )}
           <CheckRow
             checked={rights}
-            label={t("I have the rights to share this.")}
+            label={t(
+              "I have the rights to share this, and permission from everyone shown or heard.",
+            )}
             onChange={setRights}
           />
-          <p
-            className="text-secondary text-text-secondary"
-            id="share-rights-hint"
-          >
+          <p className="visually-hidden" id="share-rights-hint">
             {t("Confirm your rights to create the link.")}
           </p>
         </div>
@@ -134,50 +172,44 @@ export function ShareButton({
   const ready = (id: string): DialogStep => {
     const path = to(sharePath(id));
     const link = `${location.origin}${path}`;
+    const { shown, hidden } = sharedParts(
+      { request, showPrompt, showInput },
+      text,
+    );
     return {
       title: t("Your link is ready"),
-      description: t(
-        "You can turn it off at any time. That doesn't remove copies other people saved.",
-      ),
       actions: (
         <>
           <ButtonLink href={path} size="lg" variant="secondary">
-            {t("Open page")}
+            {t("Preview page")}
           </ButtonLink>
-          <Button
-            data-autofocus
-            onClick={() => setOpen(false)}
-            size="lg"
-            variant="primary"
-          >
-            {t("Done")}
-          </Button>
+          <span className="flex *:min-h-10 *:flex-1 *:rounded-xl *:px-4">
+            <CopyButton
+              autofocus
+              label={t("Copy link")}
+              text={link}
+              variant="primary"
+            >
+              {t("Copy link")}
+            </CopyButton>
+          </span>
         </>
       ),
       children: (
         <>
-          <div className="grid grid-cols-[minmax(0,1fr)_auto] items-end gap-2">
-            <Input id="share-link" label={t("Link")} readOnly value={link} />
-            <div className="flex min-h-10 items-center max-lg:min-h-11">
-              <CopyButton
-                label={t("Copy link")}
-                text={link}
-                variant="secondary"
-              />
-            </div>
-          </div>
-          <p className="text-secondary text-text-secondary">
-            {t("In this demo, the page opens only in this browser.")}
-          </p>
+          <Input
+            hint={t(
+              "We keep a copy for this page, so it won't expire with your API result. In this demo, the page opens only in this browser.",
+            )}
+            id="share-link"
+            label={t("Link")}
+            readOnly
+            value={link}
+          />
           <dl className="amounts">
             {[
-              [
-                t("Visible"),
-                showPrompt
-                  ? t("Result, title, model and prompt")
-                  : t("Result, title and model"),
-              ],
-              [t("Model"), MODELS[request.model].name],
+              [t("Visible"), t("{parts}, your name", { parts: shown })],
+              ...(hidden ? [[t("Hidden"), hidden]] : []),
             ].map(([label, value]) => (
               <div key={label}>
                 <dt>{label}</dt>
@@ -185,6 +217,11 @@ export function ShareButton({
               </div>
             ))}
           </dl>
+          <p className="text-secondary text-text-secondary">
+            {t(
+              "You can turn the link off at any time. That doesn't remove copies other people saved, and Runway may keep content that was public.",
+            )}
+          </p>
         </>
       ),
     };

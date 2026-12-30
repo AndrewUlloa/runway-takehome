@@ -15,11 +15,18 @@ export default async function SharedListPage({
       <Head
         description={t("Every result you shared, and who can open it.")}
         title={t("{page} · Runway Dev concept", {
-          page: t("Your shared links"),
+          page: t("Shared"),
         })}
       />
       <SharedList
-        words={wordsFor(lang, "shared", "nav", "playground", "sharing")}
+        words={wordsFor(
+          lang,
+          "shared",
+          "nav",
+          "playground",
+          "sharing",
+          "lists",
+        )}
       />
     </PlaygroundShell>
   );

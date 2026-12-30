@@ -3,10 +3,12 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { cn } from "@repo/shared/lib/utils";
-import { PRESETS } from "@repo/shared/sim/presets";
+import { PRESETS, presetById, presetFor } from "@repo/shared/sim/presets";
+import { currentProject } from "@repo/shared/sim/projects";
 import {
   creditCost,
   type GenerationRequest,
+  MODELS,
   validateDraft,
 } from "@repo/shared/sim/request";
 import {
@@ -15,27 +17,29 @@ import {
   emptyState,
   MINIMUM_PURCHASE_CREDITS,
   needsTerms,
+  purchaseLimit,
   TRIAL_CREDITS,
 } from "@repo/shared/sim/store";
 import {
   cancelRun,
   isFinished,
   readTask,
-  type Scenario,
   startRun,
 } from "@repo/shared/sim/task";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { Alert } from "@repo/shared/ui/alert";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { termsStep } from "../terms";
 import { CodePane } from "./CodePane";
 import { clipOf } from "./clips";
 import { useNow, useOnline } from "./hooks";
 import { DownloadLink, ResultPane } from "./ResultPane";
-import { Settings } from "./Settings";
+import { isWithheld } from "./runs";
+import { type Outcome, Settings } from "./Settings";
 import { ShareButton } from "./ShareDialog";
+import { Start } from "./Start";
 import { type SignUpStep, signUpSteps } from "./sign-up-steps";
 import { trialEnds } from "./trial";
 import { PANE_BAR as bar, ViewTabs } from "./ViewTabs";
@@ -53,6 +57,22 @@ const show = (path: string, search: string) => {
   dispatchEvent(new PopStateEvent("popstate"));
 };
 
+const FIRST_PRESET = PRESETS[0];
+
+/** Generations are counted over 24 rolling hours, so one frees up during the
+ * day. The time is made up. */
+const limitEnds = (now: number) => {
+  const end = new Date(now);
+  end.setHours(end.getHours() + 1, 10);
+  return new Date(now).getDate() === end.getDate()
+    ? end.getTime()
+    : new Date(now).setHours(23, 59);
+};
+const nextMonth = (now: number) => {
+  const date = new Date(now);
+  return new Date(date.getFullYear(), date.getMonth() + 1, 1).getTime();
+};
+
 /** The visible Run or Cancel button. Phones have one in each view. */
 const runButton = () =>
   [...document.querySelectorAll<HTMLElement>("[data-run]")].find((button) =>
@@ -66,7 +86,14 @@ export const Playground = localized(function Playground({
   start?: string;
 }) {
   const state = useDemo();
-  // The address and the saved draft are known only in the browser.
+  useLayoutEffect(() => {
+    if (state) delete document.documentElement.dataset.opening;
+  }, [state]);
+  // The address and the saved draft are known only in the browser. Without a
+  // starting point or a run, this is the start page.
+  const asked = new URLSearchParams(state ? location.search : "");
+  if (!start && !presetById(asked.get("start")) && !asked.has("run"))
+    return <Start />;
   return state ? (
     <Workspace
       key="ready"
@@ -79,7 +106,7 @@ export const Playground = localized(function Playground({
   );
 });
 
-type Step = SignUpStep | "terms" | "code";
+type Step = SignUpStep | "terms" | "code" | "daily-limit" | "project-cap";
 
 function Workspace({
   state,
@@ -91,16 +118,12 @@ function Workspace({
   start?: string;
 }) {
   const text = useText();
-  const { t, to, credits, dollars, monthDay, trialCredits } = text;
+  const { t, to, clock, credits, dollars, monthDay, trialCredits } = text;
   const [initial] = useState(() => {
     const params = new URLSearchParams(search);
     const run = state.runs.find(({ id }) => id === params.get("run"));
-    const preset =
-      PRESETS.find(({ id, draft }) =>
-        run
-          ? draft.request.model === run.draft.request.model
-          : id === (params.get("start") ?? startId),
-      ) ?? PRESETS[0];
+    const asked = presetById(params.get("start") ?? startId);
+    const preset = (run ? presetFor(run.draft.request) : asked) ?? FIRST_PRESET;
     return {
       runId: run?.id,
       preset,
@@ -111,10 +134,12 @@ function Workspace({
   const [preset, setPreset] = useState(initial.preset);
   const [request, setRequest] = useState<GenerationRequest>(initial.request);
   const [runId, setRunId] = useState(initial.runId);
-  const [scenario, setScenario] = useState<Scenario>("success");
+  const [outcome, setOutcome] = useState<Outcome>("success");
   const [view, setView] = useState<View>(initial.runId ? "result" : "input");
   const [step, setStep] = useState<Step>("sign-up");
   const [asking, setAsking] = useState(false);
+  /** Leaving the daily limit for the model picker, not for Run. */
+  const [choosing, setChoosing] = useState(false);
   const [agreed, setAgreed] = useState(false);
   const [checked, setChecked] = useState(false);
   const [notSent, setNotSent] = useState(false);
@@ -149,21 +174,34 @@ function Workspace({
     }));
   };
 
-  const choosePreset = (id: string) => {
-    const next = PRESETS.find((item) => item.id === id) ?? PRESETS[0];
+  const choosePreset = (id: string, promptText?: string) => {
+    const next = presetById(id) ?? FIRST_PRESET;
+    const saved = state.drafts[id] ?? next.draft.request;
     setPreset(next);
-    setRequest(state.drafts[id] ?? next.draft.request);
+    setRequest(promptText ? { ...next.draft.request, promptText } : saved);
+    if (promptText)
+      updateDemo((current) => ({
+        ...current,
+        drafts: {
+          ...current.drafts,
+          [id]: { ...next.draft.request, promptText },
+        },
+      }));
     setRunId(undefined);
     setChecked(false);
     show(to(ROUTES.playground), `start=${id}`);
   };
 
   const start = () => {
+    const scenario =
+      outcome === "daily-limit" || outcome === "project-cap"
+        ? "success"
+        : outcome;
     const next = startRun({ draft, scenario, source: source ?? "trial" });
     updateDemo((current) => ({ ...current, runs: [next, ...current.runs] }));
     setRunId(next.id);
     // A demo outcome applies once, so running again shows the recovery.
-    setScenario("success");
+    setOutcome("success");
     setOpen(true);
     setAsking(false);
     setView("result");
@@ -188,11 +226,15 @@ function Workspace({
     setAgreed(false);
     if (!state.account) ask("sign-up");
     else if (needsTerms(state)) ask("terms");
-    else if (source) start();
+    else if (outcome === "daily-limit" || outcome === "project-cap") {
+      ask(outcome);
+      setOutcome("success");
+    } else if (source) start();
     else location.assign(`${to(ROUTES.credits)}?add`);
   };
 
   const ask = (next: Step) => {
+    setChoosing(false);
     setStep(next);
     setAsking(true);
   };
@@ -211,6 +253,8 @@ function Workspace({
   // moves focus from anything still on screen.
   const cancelled = task?.status === "CANCELLED";
   const stopped = cancelled || task?.status === "FAILED";
+  const blocked =
+    task?.status === "FAILED" && (task.credits > 0 || isWithheld(task));
   const place = `${view} ${active} ${stopped}`;
   const lastPlace = useRef(place);
   useEffect(() => {
@@ -240,7 +284,9 @@ function Workspace({
           ? t("This request wasn't allowed. It used {credits}.", {
               credits: credits(task.credits),
             })
-          : t("We couldn't finish this result. You weren't charged."),
+          : isWithheld(task)
+            ? t("The result wasn't allowed. You weren't charged.")
+            : t("We couldn't finish this result. You weren't charged."),
       CANCELLED: t("Run cancelled."),
     }[task.status];
   };
@@ -281,15 +327,21 @@ function Workspace({
       });
     }
     const trial = trialCredits(funds.trial);
+    const smallest = dollars(MINIMUM_PURCHASE_CREDITS / 100, 0);
     return source === "paid"
       ? t(
           "You have {trial} left, so this run uses your balance. {credits} will be left.",
           { trial, credits: credits(funds.paid - cost) },
         )
-      : t("You have {trial} left. The smallest purchase is {amount}.", {
-          trial,
-          amount: dollars(MINIMUM_PURCHASE_CREDITS / 100, 0),
-        });
+      : date
+        ? t(
+            "You have {trial}, until {date}. The smallest purchase is {amount}.",
+            { trial, date, amount: smallest },
+          )
+        : t("You have {trial} left. The smallest purchase is {amount}.", {
+            trial,
+            amount: smallest,
+          });
   };
 
   const runControl = active ? (
@@ -314,12 +366,43 @@ function Workspace({
     </ButtonLink>
   ) : (
     <Button data-run key="run" onClick={submit} size="lg" variant="primary">
-      {ready && source === "paid" ? t("Run with my balance") : t("Run")}
+      {stopped
+        ? t("Run again")
+        : ready && source === "paid"
+          ? t("Run with my balance")
+          : t("Run")}
     </Button>
   );
 
+  const foot = (
+    <>
+      <div>
+        <p className="font-medium">
+          {short
+            ? t("This run needs {credits} ({price})", {
+                credits: credits(cost),
+                price: dollars(cost / 100),
+              })
+            : `${credits(cost)} (${dollars(cost / 100)})`}
+        </p>
+        <p className="text-secondary text-text-secondary">{creditNote()}</p>
+      </div>
+      {runControl}
+      <p className="text-center text-secondary text-text-secondary">
+        {active
+          ? t("You can leave this page while it runs.")
+          : t("Blocked requests can use credits.")}
+      </p>
+    </>
+  );
+
   const code = (
-    <CodePane paid={state.purchasedCredits > 0} request={request} task={task} />
+    <CodePane
+      cost={run ? creditCost(run.draft) : cost}
+      paid={state.purchasedCredits > 0}
+      request={request}
+      task={task}
+    />
   );
 
   const steps: Record<Step, () => DialogStep> = {
@@ -337,6 +420,69 @@ function Workspace({
         onAgree: start,
         onDecline: () => setAsking(false),
       }),
+    "daily-limit": () => ({
+      title: t("You've reached the daily limit for {model}", {
+        model: MODELS[request.model].name,
+      }),
+      description: t(
+        "Your organization made as many generations with {model} in the last 24 hours as Tier {tier} allows. Trial and free credits count too. Other models still work, and your draft is saved.",
+        {
+          model: MODELS[request.model].name,
+          tier: String(purchaseLimit(state).tier),
+        },
+      ),
+      actions: (
+        <>
+          <ButtonLink href={to(ROUTES.usage)} size="lg" variant="secondary">
+            {t("See usage")}
+          </ButtonLink>
+          <Button
+            data-autofocus
+            onClick={() => {
+              setAsking(false);
+              setView("input");
+              setChoosing(true);
+            }}
+            size="lg"
+            variant="primary"
+          >
+            {t("Choose another model")}
+          </Button>
+        </>
+      ),
+      children: (
+        <dl className="amounts">
+          <div>
+            <dt>{t("Next run")}</dt>
+            <dd>{t("Today at {time}", { time: clock(limitEnds(now)) })}</dd>
+          </div>
+        </dl>
+      ),
+    }),
+    "project-cap": () => ({
+      title: t("{project} reached its monthly cap", {
+        project: currentProject(state).name,
+      }),
+      description: t(
+        "This project can spend {amount} a month, and it has. The cap resets on {date}. An owner, admin or billing admin can raise it sooner.",
+        { amount: dollars(20, 0), date: monthDay(nextMonth(now)) },
+      ),
+      actions: (
+        <>
+          <ButtonLink href={to(ROUTES.usage)} size="lg" variant="secondary">
+            {t("See usage")}
+          </ButtonLink>
+          <Button
+            data-autofocus
+            onClick={() => setAsking(false)}
+            size="lg"
+            variant="primary"
+          >
+            {t("Done")}
+          </Button>
+        </>
+      ),
+    }),
     code: () => ({
       title: t("Code for this run"),
       size: "drawer",
@@ -365,11 +511,10 @@ function Workspace({
             errors={checked ? errors : {}}
             locked={active}
             onChange={change}
+            onOutcome={setOutcome}
             onPreset={choosePreset}
-            onScenario={setScenario}
-            preset={preset.id}
+            outcome={outcome}
             request={request}
-            scenario={scenario}
             title={t(preset.title)}
           />
         </div>
@@ -379,21 +524,7 @@ function Workspace({
               {t("Nothing was sent or charged. Reconnect, then run it again.")}
             </Alert>
           )}
-          <div>
-            <p className="font-medium">
-              {short
-                ? t("This run needs {credits} ({price})", {
-                    credits: credits(cost),
-                    price: dollars(cost / 100),
-                  })
-                : `${credits(cost)} (${dollars(cost / 100)})`}
-            </p>
-            <p className="text-secondary text-text-secondary">{creditNote()}</p>
-          </div>
-          {runControl}
-          <p className="text-center text-secondary text-text-secondary">
-            {t("Blocked requests can use credits.")}
-          </p>
+          {foot}
         </div>
       </section>
 
@@ -413,9 +544,8 @@ function Workspace({
                 document.getElementById("prompt")?.focus(),
               );
             }}
-            again={ready && !source ? null : { cost, onClick: submit }}
-            onSuggest={(promptText) => {
-              change({ ...request, promptText });
+            onSuggest={(id, promptText) => {
+              choosePreset(id, promptText);
               setView("input");
               requestAnimationFrame(() =>
                 document.getElementById("prompt")?.focus(),
@@ -437,7 +567,7 @@ function Workspace({
             }
           />
         </div>
-        {!stopped && (
+        {!blocked && (
           <div className={cn(bar, "md:hidden")}>
             {task?.status === "SUCCEEDED" ? (
               <>
@@ -456,7 +586,7 @@ function Workspace({
                 )}
               </>
             ) : (
-              runControl
+              foot
             )}
           </div>
         )}
@@ -476,7 +606,13 @@ function Workspace({
         {...steps[step]()}
         onClose={() => setAsking(false)}
         open={asking}
-        returnTo={step === "code" ? undefined : runButton}
+        returnTo={
+          step === "code"
+            ? undefined
+            : choosing
+              ? () => document.querySelector("[data-model] button")
+              : runButton
+        }
       />
     </div>
   );

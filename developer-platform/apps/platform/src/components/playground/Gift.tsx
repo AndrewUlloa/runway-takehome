@@ -5,6 +5,7 @@ import { localized, useText } from "@repo/shared/content/text";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { useEffect, useRef, useState } from "react";
+import { PolicyText } from "../terms";
 import { STILLS } from "./clips";
 import { GIFT } from "./gifts";
 import { useGate } from "./use-gate";
@@ -47,7 +48,8 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
     );
   };
 
-  const heading = "font-medium text-heading-3 tracking-heading outline-none";
+  const heading =
+    "text-balance font-medium text-heading-3 tracking-heading outline-none lg:text-heading-2";
   const facts = [
     {
       title: state
@@ -55,8 +57,13 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
             date: day(Date.now() + CLAIM_DAYS * DAY, true),
           })
         : t("Claim within {count} days", { count: String(CLAIM_DAYS) }),
-      text: t(
-        "You'll agree to the Terms of Use first. After you claim them, these credits never expire.",
+      text: (
+        <PolicyText
+          links={["terms"]}
+          text={t(
+            "You'll agree to the [Terms of Use] first. After you claim them, these credits never expire.",
+          )}
+        />
       ),
     },
     {
@@ -67,9 +74,12 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
     },
     {
       title: t("{name} may earn credits too", { name: GIFT.firstName }),
-      text: t("They get {credits} if you sign up and later buy credits.", {
-        credits: credits(GIFT.reward),
-      }),
+      text: t(
+        "They get {count} promotional credits if you sign up and later buy credits.",
+        {
+          count: String(GIFT.reward),
+        },
+      ),
     },
   ];
 
