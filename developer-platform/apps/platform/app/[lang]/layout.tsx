@@ -7,6 +7,7 @@ import {
 } from "@repo/shared/content/shell-move-script";
 import { THEME_SCRIPT } from "@repo/shared/content/theme-script";
 import { translator } from "@repo/shared/content/translate";
+import { FontLinks } from "@repo/shared/FontLinks";
 import { ANDROID_VIEWPORT } from "@repo/shared/lib/keyboard";
 import { KeyboardBehavior } from "../../src/components/KeyboardBehavior";
 import { langOf } from "../../src/lang";
@@ -29,6 +30,7 @@ export default async function RootLayout({
       suppressHydrationWarning
     >
       <head>
+        <FontLinks />
         <style>{SHELL_MOVE_STYLE}</style>
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed text of our own
