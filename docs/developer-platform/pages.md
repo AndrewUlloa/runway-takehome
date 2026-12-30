@@ -1,12 +1,12 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 01:12 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 01:15 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
 ## How to read this
 
-- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `0d50d9f`: 235 pages in English. "Test the live demo site" has checked the first 139, and they open, have no dead links and fit five widths. The fix that keeps Ask AI working through a publish is live and confirmed, and so is our own page for wrong addresses. Buttons and forms were tried mostly in English, and in Chromium only. The table is in `review/live-site.md` in the project files.
+- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `0d50d9f`: 235 pages in English. "Test the live demo site" has checked this version. All 278 pages it opened, translations included, have no dead links and fit five widths. In the other languages, console Home, Usage, log in, reset password, support and Help are still partly in English. The fix that keeps Ask AI working through a publish is live and confirmed, and so is our own page for wrong addresses. Buttons and forms were tried mostly in English, and in Chromium only. The table is in `review/live-site.md` in the project files.
 - **Visual**, **Flow** and **Access.** are the three design reviews. A design is final when all three pass the same version. "Open" means a review is unfinished or waiting on a small fix. "Fail" means a finding has to be fixed first.
 - **Not drawn** means no screen has been submitted for review.
 

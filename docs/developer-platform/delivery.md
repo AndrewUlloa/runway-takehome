@@ -36,7 +36,7 @@ On December 30, 2026 Andrew asked for every page to go up and for all the work t
 | Every page matches Paper and passes the visual, flow and accessibility reviews | 18 console flows pass all three in design: all 11 in the first release, PRJ-2 to PRJ-4 and ENT-2 to ENT-5. In flow review, 49 of the 54 drawn flows pass, 5 fail, and 9 more aren't drawn yet. The demo works from sign-up to a finished run at `0d50d9f`, checked in a local build at phone size |
 | Every Runway snippet is correct in every language tab | 1,254 samples match Runway's documentation or pass against a stand-in. None has run against the real API, which needs a key. Fixes to the Quickstart's Go sample and install steps are being published |
 | All five languages work on phone, tablet and desktop | The first-call path and Ask AI are complete. 42 docs pages are translated and in the next publish. The console is next, then the playground, the API reference and the releases |
-| The live site itself has been tested, not only local copies | Three passes are done, up to `d46ebf9`. Safari, iPhone, Android, screen readers and the other languages' forms aren't tested |
+| The live site itself has been tested, not only local copies | Four passes are done, up to `0d50d9f`, with no page failing. Safari, iPhone, Android, screen readers and the other languages' forms aren't tested |
 | Paper and the blog post match what shipped | The blog post stays a living draft until the end. The docs file in Paper isn't responding |
 | Every request in the checklist is checked off | See the counts at the top of the checklist |
 
