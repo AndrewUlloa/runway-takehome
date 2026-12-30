@@ -545,6 +545,21 @@ The member and admin-request states are in R3, so they don't count against R1. S
 
 **Published version again, December 30, 2026, at `8096914`: nothing is open.** I built the published commit and used it at 390 in dark. It has the fixes for D10 and D17 to D25. Security, Project settings, Webhooks, Model Routers, Contract, Billing, Retiring, Run, Compare and Gifts gave Sam, Jonas and Mei the controls their roles allow. The live site itself can't be reached from here.
 
+**KEY-4 examples, December 30, 2026, at `cad7c58` (PR 111): the main steps work, with one major gap.** I built the branch and used it at 390 in dark, and checked for sideways overflow at 1440 in light. Replacing the leaked key clears its notice and "needs attention" count. For unusual use, replace, disable, mark as expected and undo all work, the list agrees with the key's page, and focus lands on the result. The numbers match email KEY-4d. Offline blocks every action on the unusual key's page. The visitor's own list of keys stays the same. The states where disabling fails or gets no answer, and a possible leak reported by a teammate, are left out on purpose.
+
+| ID | Severity | Where | Finding | Evidence | Suggested fix |
+| --- | --- | --- | --- | --- | --- |
+| D26 | Major | Leaked, See where | It doesn't say which repository | It shows "config.js, a public GitHub repository", then says to remove the key from "the repository". Email KEY-4a names northlight/web | Name the repository, the file and, if known, a link |
+| D27 | Minor | Leaked | The notice can only be cleared by making a replacement | Someone who no longer needs the key, or who used the plain Create API key button, keeps the red notice and the "needs attention" count | Add "I don't need a replacement" or Dismiss |
+| D28 | Minor | Leaked, after a replacement | The key's page no longer says why it was disabled | Only "Disabled, by Runway" is left. See where and the advice about the repository's history are gone, though that cleanup may not be done | Keep the reason and See where in Details |
+| D29 | Minor | Unusual use, after a replacement | The page still asks for a replacement first | Production web 2 exists, but Review offers "Create a replacement key" as the main button again | Say the replacement exists and make Disable key the main button |
+| D30 | Minor | Unusual use | Undo is lost after leaving the page | Go back to the list and open the key again: nothing says it was marked as expected, and there is no Undo | Show "Marked as expected" with Undo in Details |
+| D31 | Minor | Both | Nothing leads to the requests to check | The leaked dialog says to check Requests without a link. "Is this traffic yours?" gives only the client. See usage opens the visitor's own figures, without the 6,200 requests | Link Requests filtered to the key, and say in the example that Usage shows their own keys |
+| D32 | Minor | Both | A Viewer or Billing admin gets every control | As Sam and Mei, the examples offer Create, Disable and Mark as expected, but their own list says they can't. The example always loads as the Owner. In the code, someone without the role would see the unusual use notice, with no choices and no one to ask | Keep the person's role in the example, and name who can act |
+| D33 | Minor | Email settings | Unusual use isn't listed | Keys says "Before a key expires, and if one is leaked or reaches its cap". Email KEY-4d is always on too | Add unusual use |
+
+Also open: 29 texts show in English in the other four languages, which PR 111 says.
+
 **New playground drawings, December 30, 2026, at `07c7321`:** the Gifts page and sharing a comparison are complete, so PLY-7 and PLY-8 still pass. I read them at 390 in dark, and the hidden prompt and the loading error at 1440.
 
 ### Emails
