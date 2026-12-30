@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: 54 flows reviewed, 49 pass and 5 fail.** ACC-1 to ACC-3, ACC-5, ACC-6, ACC-8, ACC-9, PRJ-1 to PRJ-4, KEY-1, KEY-4, USE-1, USE-3, LIM-1, LIM-2, BIL-1, BIL-4, BIL-5, POL-1 to POL-3, INT-1 to INT-3, ENT-1 to ENT-5, DOC-1 to DOC-4, DOC-6 to DOC-8, and PLY-1 to PLY-11 pass. USE-2, LIM-3, BIL-2, BIL-3 and DOC-5 fail. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
+**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: 59 flows reviewed, 56 pass and 3 fail.** ACC-1 to ACC-3, ACC-5, ACC-6, ACC-8, ACC-9, PRJ-1 to PRJ-4, KEY-1 to KEY-5, USE-1 to USE-3, LIM-1 to LIM-3, BIL-1 to BIL-5, POL-1 to POL-3, INT-1 to INT-3, ENT-1 to ENT-5, DOC-1 to DOC-4, DOC-6 to DOC-8, and PLY-1 to PLY-11 pass. DOC-5, KEY-6 and KEY-7 fail. ACC-4, ACC-7, USE-4 and USE-5 have no screens yet. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -197,13 +197,18 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 | INT-3 (R2) | Pass | T70 fixed |
 | POL-2 (R2) | Pass | T71 fixed |
 | POL-3 (R2) | Pass | T72 fixed |
-| BIL-2 (R2) | Fail | T65, T69 |
-| BIL-3 (R2) | Fail | T66, T69 |
+| BIL-2 (R2) | Pass | T65 fixed |
+| BIL-3 (R2) | Pass | T66 fixed |
 | BIL-5 (R2) | Pass | T69 |
 | LIM-1 (R2) | Pass | T69 |
 | LIM-2 (R2) | Pass | |
-| LIM-3 (R2) | Fail | T67, T69 |
-| USE-2 (R2) | Fail | T68, T69 |
+| LIM-3 (R2) | Pass | T67 fixed |
+| USE-2 (R2) | Pass | T68 fixed. T79 |
+| KEY-2 (R2) | Pass | T79 |
+| KEY-3 (R2) | Pass | T79 |
+| KEY-5 (R2) | Pass | |
+| KEY-7 (R2) | Fail | T77 |
+| KEY-6 (R3) | Fail | T78, T79 |
 | ACC-5 (R3), with Members | Pass | T73, T75 fixed |
 | ACC-6 (R3) | Pass | T74 fixed |
 | ACC-8 (R3) | Pass | T75 fixed |
@@ -213,6 +218,8 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 | ENT-3 (R4) | Pass | T49 to T51 fixed |
 | ENT-4 (R4) | Pass | T56 and T58 fixed |
 | ENT-5 (R4) | Pass | T48 and T49 fixed |
+
+**Round 8, December 29, 2026: BIL-2, BIL-3, LIM-3 and USE-2 now pass. KEY-2, KEY-3 and KEY-5 pass on their first review. KEY-6 and KEY-7 fail.** Autobilling shows its threshold, amount, monthly limit, total with tax and how to stop. On a phone, how to stop is below the fold while the button stays in view, so legal should say if that is enough. I read the changed billing, limits and performance states and all the new key states at 390 in dark. I spot-checked a few at 768, 1440 and in light. I didn't judge the French and Japanese drafts.
 
 Delivery decided T18: in R1, hide Rotate, Change cap and autobilling. They appear in R2 with KEY-3, KEY-7 and BIL-2. A leaked key in R1 offers a replacement key, then Disable. BIL-4 with autobilling on (T14) moves to R2, and a leak reported by a teammate (T16) moves to R3. T18 closes when the screens no longer show those links.
 
@@ -303,11 +310,11 @@ T1 to T5, T7 to T9 and T11 are fixed. T10 is fixed in the console spec at `d9191
 | T62 | Minor | ENT-1 | Samples and names differ | Setup shows Okta required and Production web created by June 2026. ENT-2 connects Okta on December 29, and the key's page says September 30. The email says billing contact, the screen says invoice contact. Pilot credits running out before the end date isn't drawn | Use one timeline and one name, and draw or describe the last one **Fixed December 30** |
 | T63 | Minor | ACC-3 | Small points | The invitation ends January 5 on screen and January 20 in the email. Jonas joined on December 22 on screen and January 6 in the email, but created a key on December 16 in the audit log. "Create an account" should be "Sign up", and "cancelled" is spelled both ways across the console | One set of dates and words **Fixed December 30** |
 | T64 | Minor | Emails KEY-5d, KEY-6 | Two sample keys don't fit the console | Old test now ends in b310, which is Batch tests in `ENT-2-14`. In KEY-6 Render worker is used on January 12, but the console has it expiring around January 7 | A new ending for Old test, and another key or date in KEY-6 **Fixed December 30** |
-| T65 | Major | BIL-2 | Turning on autobilling leaves out what legal requires | Legal C11 asks for the threshold, amount, monthly cap and how to stop. Setup has no monthly cap and doesn't say how to stop. It also charges right away without a total that includes tax | Add the cap, how to stop, and the total |
-| T66 | Major | BIL-3 | Fixing the card and restarting isn't drawn | The flow map says fix the card, then restart. No screen shows what Update payment opens, paying now, or a payment that fails again | Draw those three |
-| T67 | Major | LIM-3 | People are sent to a form that can't take their request | "Ask for more" on `BIL-3-03` and `LIM-1-10` is about the buying limit. The form asks only for a model and requests a day | Let the form ask for a buying limit and tasks at once too |
-| T68 | Major | USE-2 | The rule for small numbers isn't followed | `USE-2-12` says a chart needs 20 requests. `USE-2-06` charts 6, and By key gives a time from 1 | Below 20, show the single results everywhere |
-| T69 | Minor | BIL-2, BIL-3, BIL-5, LIM-1, LIM-3, USE-2, USE-3 | Small points | The card in `BIL-3-02` expired in 11/26 but paid on December 8 and 18. `BIL-3-05` drops the failed tries. `BIL-5-05` returns 60 credits and the balance doesn't change. LIM-3 asks for 3,000 a day where Tier 4 gives at least 5,000. "Slowest" has two meanings. Not drawn: autobilling with under $10 left, a second failed try, a key at 80% of its cap, a request that isn't sent, View request, View case, and turning on the slow alert. "Cancelled" and "canceled" are both used | Fix the samples, draw or describe the missing states, and pick one spelling |
+| T65 | Major | BIL-2 | Turning on autobilling leaves out what legal requires | Legal C11 asks for the threshold, amount, monthly cap and how to stop. Setup has no monthly cap and doesn't say how to stop. It also charges right away without a total that includes tax | Add the cap, how to stop, and the total **Fixed December 29, round 8** |
+| T66 | Major | BIL-3 | Fixing the card and restarting isn't drawn | The flow map says fix the card, then restart. No screen shows what Update payment opens, paying now, or a payment that fails again | Draw those three **Fixed December 29, round 8** |
+| T67 | Major | LIM-3 | People are sent to a form that can't take their request | "Ask for more" on `BIL-3-03` and `LIM-1-10` is about the buying limit. The form asks only for a model and requests a day | Let the form ask for a buying limit and tasks at once too **Fixed December 29, round 8** |
+| T68 | Major | USE-2 | The rule for small numbers isn't followed | `USE-2-12` says a chart needs 20 requests. `USE-2-06` charts 6, and By key gives a time from 1 | Below 20, show the single results everywhere **Fixed December 29, round 8** |
+| T69 | Minor | BIL-2, BIL-3, BIL-5, LIM-1, LIM-3, USE-2, USE-3 | Small points | The card in `BIL-3-02` expired in 11/26 but paid on December 8 and 18. `BIL-3-05` drops the failed tries. `BIL-5-05` returns 60 credits and the balance doesn't change. LIM-3 asks for 3,000 a day where Tier 4 gives at least 5,000. "Slowest" has two meanings. Not drawn: autobilling with under $10 left, a second failed try, a key at 80% of its cap, a request that isn't sent, View request, View case, and turning on the slow alert. "Cancelled" and "canceled" are both used | Fix the samples, draw or describe the missing states, and pick one spelling **Fixed December 29, round 8** |
 | T70 | Minor | INT-3 | Small points | `INT-3-17` says "All 3 are still waiting. Some may have started since then". `INT-3-09` lists Gen-4 Turbo, which Storyboard app doesn't use. Signed-out pages link to Status, but the page is drawn only inside the console | One sentence that agrees with itself, a model the project uses, and a signed-out version **Fixed December 30** |
 | T71 | Minor | POL-2 | The timeline doesn't hold together | The warning covers January 12 to 15 and the model was turned off on January 15 at 6:30 AM, but the key was disabled at 9:12 AM under a warning. `POL-2-08` leaves out the key and tag that email POL-2c gives | Put the steps in order, and add the key and tag **Fixed December 30** |
 | T72 | Minor | INT-2, POL-3 | Small points | `INT-2-08` asks for another shape and has no way to change it. `POL-3-10` says "Policy" twice. `R4-POL-3-01` shows a prepaid balance, which Enterprise doesn't have. The severe Enterprise suspension in email POL-3m and the severe appeal form aren't drawn | Fix the three, and draw or describe the last two **Fixed December 30** |
@@ -315,6 +322,9 @@ T1 to T5, T7 to T9 and T11 are fixed. T10 is fixed in the console spec at `d9191
 | T74 | Major | ACC-6 | Someone working alone can't close their account | Close is in Organization settings, which appears only when a second person joins. `ACC-5-01`, the settings one person sees, has no Close. I found no other place for it in the plans | Add Close to the settings one person sees, with the same steps **Fixed December 30** |
 | T75 | Minor | ACC-5, ACC-6, ACC-8 | Small points | `ACC-5-09` says Jonas was invited on December 22, but he joined on December 2. `R3-Members-01` leaves out the invitations that `ACC-5-13` shows on the same page. What members see while the organization is closed isn't drawn. `ACC-8-19` says "$50.00 before tax" and the button says "Pay $50.00". `ACC-8-08` doesn't show what follows Tell me too. Samples in emails ACC-6b and ACC-6c have 3 keys, and the screens have 11 | Fix the samples, show the total with tax, and draw or describe the two states **Fixed December 30.** ACC-6b still says 5 members, see T76 |
 | T76 | Minor | Emails ACC-6b, ACC-8d, ACC-8f, ACC-8i, ENT-2d | Five samples don't match | ACC-8f is about Sam Ortiz, but its heading says "Jonas is asking for access". ACC-6b says 5 members, and `ACC-6-12` says 6. ACC-8d and ACC-8i leave out Dana Wells, an Admin who can approve both. ENT-2d says codes work again at 15:10 UTC, and `ENT-2-34` says 3:10 PM, which is 20:10 UTC for this team | Correct the five samples, in every language |
+| T77 | Major | KEY-7 | The key cap leaves out running tasks, and differs from the project cap | The flow map lists a task already running at the cap. `PRJ-2-08` says those tasks will finish, but `KEY-7-01` to `03` don't. A project cap below what is used can be saved (`PRJ-2-06`), and a key cap can't (`KEY-7-05`) | Say that running tasks finish. Use one rule for a low cap |
+| T78 | Major | KEY-6, Members | It isn't clear when the person loses access | `R3-Members-12` asks "Remove Jonas Weber?" and its only button is Review 2 keys. The README says the review comes first. The review then says Jonas already left, and `KEY-6-06` never says that Jonas was removed. After Cancel, an admin can't tell if Jonas still has access | Remove the person first and say so, then review the keys. Or make the last button remove them |
+| T79 | Minor | KEY-2, KEY-3, KEY-6, USE-2 | Small points | Closing without copying says to rotate again, but not which key then counts as the old one. The key an app is using must keep working. `R3-KEY-2-01` says an owner can change the rule, but admins can too. Jonas joined on December 2, but the keys are from October 9 and 140 days ago. `USE-2-12` leaves out Render worker's 1:20 PM request | State the rule, name both roles, and fix the samples |
 
 **Round 8, December 30, 2026: 14 flows are new, 9 pass and 5 fail.** BIL-5, LIM-1, LIM-2, INT-2, INT-3, POL-2, POL-3, ACC-5 and ACC-8 pass. BIL-2, BIL-3, LIM-3, USE-2 and ACC-6 fail with one major finding each. I read their dark states at 390, except `INT-2-13` and `INT-2-14`, and two billing states at 1440. I didn't open light, or the other sizes. ACC-5, ACC-6 and ACC-8 changed during the review, so I read their changed team screens again, but not every state. Three choices in ACC-6 and ACC-8 are sound: old keys stay off after reopening, Approvals has two views, and an organization with a contract goes to its account manager. The credits by type add up to 12,480.
 
