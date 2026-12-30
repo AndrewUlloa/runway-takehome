@@ -1,5 +1,5 @@
 ---
-title: Handle limits
+title: Handling limits
 summary: A THROTTLED task starts on its own. A 429 means you must wait before you send more.
 type: guide
 updated: 2026-12-30
