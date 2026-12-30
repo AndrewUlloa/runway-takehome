@@ -118,6 +118,12 @@ export function SetupDialog({
               ],
               [t("Autobilling"), t("Turns off, so your card isn't charged")],
               [t("Limits"), t("Your contract limits apply")],
+              [
+                t("Training"),
+                t(
+                  "New content isn't used for training. Earlier content came under the Terms of Use",
+                ),
+              ],
             ]}
           />
         </>

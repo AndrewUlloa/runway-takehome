@@ -4,6 +4,7 @@ import { translator, wordsFor } from "@repo/shared/content/translate";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { ClosedGate } from "../console/ClosedGate";
 import { PlaygroundAccount } from "../console/HeaderState";
 import { PlatformShell } from "../PlatformShell";
 import { PlaygroundNav, type Section } from "./PlaygroundNav";
@@ -71,7 +72,13 @@ export function PlaygroundShell({ lang, route, section, children }: Props) {
           {t("This demo needs JavaScript, because it runs in your browser.")}
         </p>
       </noscript>
-      {children}
+      {route.startsWith(ROUTES.playground) ? (
+        <ClosedGate playground words={wordsFor(lang, "console", "shared")}>
+          {children}
+        </ClosedGate>
+      ) : (
+        children
+      )}
     </PlatformShell>
   );
 }
