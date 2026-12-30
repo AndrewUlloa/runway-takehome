@@ -12,6 +12,7 @@ import { AskPanel } from "../components/ask/AskPanel";
 import Sidebar from "../components/docs/Sidebar.astro";
 import { Search } from "../components/search/Search";
 import { suggestions } from "../content/ask";
+import { suggestionsFor } from "../content/ask-suggestions";
 import { findPage, resolve } from "../content/pages";
 import { SITE_NAV, type SiteTab } from "../content/site-nav";
 import Base from "./Base.astro";
@@ -39,6 +40,7 @@ const {
 } = Astro.props;
 const t = translator(lang);
 const words = wordsFor(lang);
+const page = findPage(Astro.url.pathname);
 const versions = findPage(languagesOf)?.versions ?? [];
 
 const hasSidebar = section !== "releases";
@@ -84,7 +86,7 @@ const home = resolve(ROUTES.home, lang) ?? localPath(ROUTES.quickstart, lang);
           document.documentElement.setAttribute("data-ask-open", "");
       } catch {}
     </script>
-    <AskPanel client:load suggestions={suggestions(lang)} words={askWords} />
+    <AskPanel client:load page={page?.title} prepared={suggestions(lang)} suggestions={suggestionsFor(page, lang)} words={askWords} />
   </div>
   {versions.length > 1 && (
     <div class="language-trigger" slot="language-menu"><LanguageMenu client:load lang={lang} versions={versions} words={words} /></div>

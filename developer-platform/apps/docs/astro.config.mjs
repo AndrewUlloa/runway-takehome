@@ -5,7 +5,7 @@ import { defineConfig } from "astro/config";
 /** The pages of apps/platform. `pnpm dev` runs both apps, and this makes them
  * one site at localhost:4321, as vercel.json does online. */
 const PLATFORM =
-  "^(/(ja|ko|fr|pt-br))?/(playground|sign-up|console/\\w+)/?(\\?.*)?$|^/(_next|__nextjs)";
+  "^(/(ja|ko|fr|pt-br))?/(playground|sign-up|console/\\w+)/?(\\?.*)?$|^/ask-ai$|^/(_next|__nextjs)";
 
 export default defineConfig({
   site: "https://first-call-demo.vercel.app",

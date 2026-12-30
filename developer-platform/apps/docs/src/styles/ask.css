@@ -326,6 +326,131 @@
   font-size: 0.9em;
 }
 
+/* A live answer. Its parts sit closer than the parts of the conversation. */
+.ask-answer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+.ask-answer :is(ul, ol) {
+  display: grid;
+  gap: var(--space-8);
+  padding-inline-start: var(--space-20);
+}
+
+.ask-answer ul {
+  list-style: disc;
+}
+
+.ask-answer ol {
+  margin: 0;
+  list-style: decimal;
+}
+
+.ask-answer li::marker {
+  color: var(--color-text-secondary);
+}
+
+.ask-answer strong {
+  font-weight: var(--font-weight-medium);
+}
+
+.ask-plain {
+  white-space: pre-wrap;
+}
+
+.ask-table {
+  overflow-x: auto;
+}
+
+.ask-table :is(th, td) {
+  padding: var(--space-6) var(--space-12) var(--space-6) 0;
+  border-block-end: 1px solid var(--color-border-default);
+  text-align: start;
+  vertical-align: top;
+}
+
+.ask-table th {
+  font-weight: var(--font-weight-medium);
+}
+
+/* The number of a source, in a sentence and in the list under the answer. */
+.ask-number,
+.ask-reply .ask-cite {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-secondary);
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  text-decoration: none;
+}
+
+.ask-reply .ask-cite {
+  position: relative;
+  margin-inline-start: var(--space-4);
+  vertical-align: 1px;
+  transition: 120ms var(--ease-standard);
+  transition-property: background-color, color;
+}
+
+/* A finger needs more room than the number has. */
+.ask-cite::after {
+  content: "";
+  position: absolute;
+  inset: -8px -4px;
+}
+
+@media (hover: hover) {
+  .ask-reply .ask-cite:hover {
+    background: var(--color-text-primary);
+    color: var(--color-bg-primary);
+  }
+}
+
+.ask-note {
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  text-wrap: balance;
+}
+
+.ask-composer .ask-note {
+  text-align: center;
+}
+
+.ask-here {
+  display: grid;
+  gap: var(--space-12);
+  padding-block-start: var(--space-16);
+  border-block-start: 1px solid var(--color-border-default);
+}
+
+.ask-here p {
+  color: var(--color-text-secondary);
+}
+
+/* The section that a source leads to, for two seconds. */
+[data-ask-target] {
+  border-radius: 1px;
+  animation: ask-target 2000ms var(--ease-standard);
+}
+
+@keyframes ask-target {
+  0%,
+  60% {
+    background-color: var(--color-bg-selected);
+    box-shadow: 0 0 0 var(--space-6) var(--color-bg-selected);
+  }
+}
+
 /* The words stay at full contrast, and only the dot pulses. */
 .ask-looking {
   display: flex;
@@ -345,6 +470,15 @@
 @media (prefers-reduced-motion: no-preference) {
   .ask-looking::before {
     animation: ask-pulse 600ms ease-in-out infinite alternate;
+  }
+
+  /* Words settle in as they arrive. The answer itself never moves. */
+  .ask-word {
+    animation: ask-word 240ms var(--ease-standard) backwards;
+  }
+
+  .ask-swap {
+    animation: ask-swap 180ms var(--ease-standard);
   }
 
   .ask-block,
@@ -372,6 +506,21 @@
   }
 }
 
+@keyframes ask-word {
+  from {
+    opacity: 0;
+    filter: blur(2px);
+  }
+}
+
+@keyframes ask-swap {
+  from {
+    opacity: 0;
+    scale: 0.8;
+    filter: blur(2px);
+  }
+}
+
 @keyframes ask-rise {
   from {
     opacity: 0;
@@ -380,23 +529,51 @@
 }
 
 .ask-foot {
-  display: flex;
-  align-items: start;
-  justify-content: space-between;
+  display: grid;
   gap: var(--space-8);
 }
 
-.ask-foot ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0 var(--space-16);
+.ask-foot ol {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .ask-source {
-  display: inline-flex;
+  display: flex;
   align-items: center;
-  gap: var(--space-4);
+  gap: var(--space-8);
   min-height: var(--size-control-m);
+}
+
+/* Only the name has a line under it, and not the number. */
+.ask-reply .ask-source {
+  text-decoration: none;
+}
+
+.ask-source > :nth-child(2) {
+  min-width: 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ask-source > svg,
+.ask-source > .ask-number {
+  flex: none;
+}
+
+@media (pointer: coarse) {
+  .ask-source {
+    min-height: var(--size-touch-target);
+  }
+}
+
+.ask-actions {
+  display: flex;
+  gap: var(--space-4);
+  /* The first icon lines up with the text above it. */
+  margin-inline-start: calc(var(--space-8) * -1);
 }
 
 .ask-stopped {
@@ -436,8 +613,29 @@
   pointer-events: none;
 }
 
+/* Comes and goes from its own place. Hidden, it can't be reached. */
 .ask-jump > * {
+  visibility: hidden;
+  opacity: 0;
+  scale: 0.94;
+  translate: 0 var(--space-6);
+  transition: 180ms var(--ease-standard);
+  transition-property: opacity, scale, translate, visibility;
+}
+
+.ask-jump[data-shown] > * {
+  visibility: visible;
+  opacity: 1;
+  scale: 1;
+  translate: none;
   pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ask-jump > * {
+    scale: 1;
+    translate: none;
+  }
 }
 
 .ask-more {

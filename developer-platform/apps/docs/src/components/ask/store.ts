@@ -1,11 +1,21 @@
 // The Ask AI conversation. The header button, the side panel and the sheet all
 // read it, so changing the window's size never loses it. It lasts until the
-// browser tab closes, and nothing in it is sent anywhere.
+// browser tab closes. A question goes to the model with the few before it, and
+// the server keeps none of them.
 
+import { readLanguage } from "@repo/shared/content/language";
 import { LANGS, LOCALES, localPath } from "@repo/shared/content/locales";
+import {
+  type AskProblem,
+  CITATION,
+  MAX_EARLIER_ANSWER,
+  MAX_HISTORY,
+  type Source,
+} from "@repo/shared/lib/ask";
 import { hasKey, hideKeys } from "@repo/shared/lib/secrets";
 import { useSyncExternalStore } from "react";
 import { type Answer, findAnswer } from "../../content/ask-match";
+import { askLive } from "./live";
 
 const STORAGE_KEY = "runway-dev-concept:ask";
 /** Docs.astro reads this one before the page paints. */
@@ -15,15 +25,25 @@ const OPEN_KEY = "runway-dev-concept:ask-open";
  * a tablet. Below that, the panel opens over the page. */
 export const COLUMN = "(width >= 1200px)";
 
-/** Long enough to read as a step, and never held longer than the answer takes. */
-const LOOK_FOR = 600;
+/** Between the parts of a prepared answer. */
 const NEXT_BLOCK = 160;
+/** The page draws a live answer at most this often. */
+const DRAW = 32;
 
 export interface Turn {
   id: number;
   question: string;
+  /** The page it was asked on. */
+  path?: string;
   state: "looking" | "showing" | "done" | "stopped" | "error";
-  /** Null when no prepared answer fits. */
+  /** What the model wrote, in Markdown. */
+  text?: string;
+  /** Every section that the model was given. The answer cites some. */
+  sources?: readonly Source[];
+  /** What the model is searching for right now. */
+  search?: string;
+  problem?: AskProblem;
+  /** A prepared answer, for when no model can answer. Null when none fits. */
   answer?: Answer | null;
   /** How many parts of the answer are on the page. */
   shown: number;
@@ -77,6 +97,9 @@ const read = () => {
   return state;
 };
 
+const save = () =>
+  sessionStorage.setItem(STORAGE_KEY, JSON.stringify(read().turns));
+
 function set(change: Partial<State>) {
   const before = read();
   state = { ...before, ...change };
@@ -85,8 +108,7 @@ function set(change: Partial<State>) {
   try {
     if (state.column) sessionStorage.setItem(OPEN_KEY, "");
     else sessionStorage.removeItem(OPEN_KEY);
-    if (state.turns !== before.turns && !isBusy(state))
-      sessionStorage.setItem(STORAGE_KEY, JSON.stringify(state.turns));
+    if (state.turns !== before.turns && !isBusy(state)) save();
   } catch {
     // The conversation still works until the page closes.
   }
@@ -111,8 +133,8 @@ export function open() {
   document.documentElement.toggleAttribute("data-ask-ready", true);
   const asColumn = matchMedia(COLUMN).matches;
   set({ column: asColumn, sheet: !asColumn, opened: read().opened + 1 });
-  // Starts early, so the first answer rarely waits for it.
-  load().catch(() => undefined);
+  // Starts early, so the first answer doesn't wait for it.
+  import("./Markdown").catch(() => undefined);
 }
 
 export function close() {
@@ -169,27 +191,105 @@ const updateLast = (change: Partial<Turn>) => {
   if (last) set({ turns: [...turns.slice(0, -1), { ...last, ...change }] });
 };
 
-async function answerLast(question: string) {
-  run += 1;
-  const mine = run;
-  let found: Answer | null;
-  try {
-    const [all] = await Promise.all([load(), wait(LOOK_FOR)]);
-    found = findAnswer(all, question, pageLang());
-  } catch {
-    if (mine === run) updateLast({ state: "error" });
-    return;
-  }
-  if (mine !== run) return;
+/** The live answers so far, shortened, without the numbers of their sources. */
+const history = (turns: readonly Turn[]) =>
+  turns
+    .flatMap(({ question, text, state }) => {
+      const answer = text?.replace(CITATION, "").trim();
+      return answer && state !== "error"
+        ? { question, answer: answer.slice(0, MAX_EARLIER_ANSWER).trim() }
+        : [];
+    })
+    .slice(-MAX_HISTORY);
 
+let stopping: AbortController | undefined;
+
+/** Starts a new run, which ends the one before. */
+function begin() {
+  run += 1;
+  stopping?.abort();
+  stopping = new AbortController();
+  return { mine: run, signal: stopping.signal };
+}
+
+/** Shows the prepared answer that fits, in place of a live one. */
+async function answerPrepared(question: string, mine: number) {
+  const found = findAnswer(await load(), question, pageLang());
+  if (mine !== run) return;
   const parts = found?.blocks.length ?? 0;
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const change = { answer: found, problem: "off", text: undefined } as const;
   for (let shown = 1; shown < parts && !still; shown += 1) {
-    updateLast({ state: "showing", answer: found, shown });
+    updateLast({ ...change, state: "showing", shown });
     await wait(NEXT_BLOCK);
     if (mine !== run) return;
   }
-  updateLast({ state: "done", answer: found, shown: parts });
+  updateLast({ ...change, state: "done", shown: parts });
+}
+
+async function answerLast() {
+  const { mine, signal } = begin();
+  const { turns } = read();
+  const last = turns.at(-1);
+  if (!last) return;
+  let text = "";
+  let sources: readonly Source[] = [];
+  let drawn = 0;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const draw = () => {
+    clearTimeout(timer);
+    timer = undefined;
+    drawn = Date.now();
+    if (mine === run) updateLast({ state: "showing", text, search: undefined });
+  };
+  try {
+    const events = askLive(
+      {
+        question: last.question,
+        path: last.path ?? location.pathname,
+        lang: pageLang(),
+        language: readLanguage(),
+        history: history(turns.slice(0, -1)),
+      },
+      signal,
+    );
+    for await (const event of events) {
+      if (mine !== run) return;
+      if (event.type === "sources") {
+        sources = [...sources, ...event.sources];
+        updateLast({ sources });
+      } else if (event.type === "search") {
+        // The model can say a word before it searches.
+        updateLast({
+          search: event.query,
+          state: text.trim() ? "showing" : "looking",
+        });
+      } else if (event.type === "text") {
+        text += event.text;
+        if (!text.trim()) continue;
+        if (Date.now() - drawn > DRAW) draw();
+        else timer ??= setTimeout(draw, DRAW);
+      } else if (event.type === "done") {
+        clearTimeout(timer);
+        updateLast({ state: "done", text: text.trim(), search: undefined });
+      } else {
+        clearTimeout(timer);
+        const { problem } = event;
+        if (problem === "off" && !text)
+          await answerPrepared(last.question, mine);
+        else updateLast({ state: "error", problem, text, search: undefined });
+      }
+    }
+  } catch {
+    clearTimeout(timer);
+    if (mine === run)
+      updateLast({
+        state: "error",
+        problem: "failed",
+        text,
+        search: undefined,
+      });
+  }
 }
 
 export function ask(text: string) {
@@ -204,25 +304,50 @@ export function ask(text: string) {
   const id = (turns.at(-1)?.id ?? 0) + 1;
   set({
     draft: "",
-    turns: [...turns, { id, question, state: "looking", shown: 0 }],
+    turns: [
+      ...turns,
+      {
+        id,
+        question,
+        path: location.pathname,
+        state: "looking",
+        shown: 0,
+      },
+    ],
   });
-  return answerLast(question);
+  return answerLast();
 }
 
 export function retry() {
   const last = read().turns.at(-1);
   if (!last || isBusyTurn(last)) return;
-  updateLast({ state: "looking", answer: undefined, shown: 0 });
-  return answerLast(last.question);
+  updateLast({
+    state: "looking",
+    answer: undefined,
+    problem: undefined,
+    search: undefined,
+    sources: undefined,
+    text: undefined,
+    shown: 0,
+  });
+  return answerLast();
+}
+
+/** Puts the last question back in the field, to change it. */
+export function editLast() {
+  const { turns } = read();
+  const last = turns.at(-1);
+  if (!last || isBusyTurn(last)) return;
+  set({ turns: turns.slice(0, -1), draft: last.question });
 }
 
 export function stop() {
   if (!isBusy(read())) return;
-  run += 1;
-  updateLast({ state: "stopped" });
+  begin();
+  updateLast({ state: "stopped", search: undefined });
 }
 
 export function startOver() {
-  run += 1;
+  begin();
   set({ turns: [], draft: "" });
 }

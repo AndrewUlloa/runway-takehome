@@ -780,12 +780,6 @@
       "fr": "Tâche en attente",
       "pt-br": "Tarefa em espera"
     },
-    "Terminal": {
-      "ja": "ターミナル",
-      "ko": "터미널",
-      "fr": "Terminal",
-      "pt-br": "Terminal"
-    },
     "The SDK reads your key from `RUNWAYML_API_SECRET`. Keep it on your server and out of your code.": {
       "ja": "SDKは`RUNWAYML_API_SECRET`からキーを読み取ります。キーはサーバーに置き、コードには書かないでください。",
       "ko": "SDK는 `RUNWAYML_API_SECRET`에서 키를 읽습니다. 키는 서버에 보관하고 코드에 넣지 마세요.",
@@ -4357,6 +4351,18 @@
       "ko": "체험 크레딧 {count}",
       "fr": "{count} crédits d’essai",
       "pt-br": "{count} créditos de teste"
+    },
+    "Terminal": {
+      "ja": "ターミナル",
+      "ko": "터미널",
+      "fr": "Terminal",
+      "pt-br": "Terminal"
+    },
+    "Code": {
+      "ja": "コード",
+      "ko": "코드",
+      "fr": "Code",
+      "pt-br": "Código"
     }
   },
   "shared": {
@@ -8120,12 +8126,6 @@
       "fr": "Choisissez un clip.",
       "pt-br": "Escolha um clipe."
     },
-    "Code": {
-      "ja": "コード",
-      "ko": "코드",
-      "fr": "Code",
-      "pt-br": "Código"
-    },
     "Code for this run": {
       "ja": "この実行のコード",
       "ko": "이번 실행의 코드",
@@ -9064,35 +9064,17 @@
       "fr": "Votre question",
       "pt-br": "Sua pergunta"
     },
-    "Ask about the Quickstart": {
-      "ja": "クイックスタートについて質問",
-      "ko": "빠른 시작에 대해 질문하기",
-      "fr": "Une question sur le guide de démarrage ?",
-      "pt-br": "Pergunte sobre o guia rápido"
-    },
     "Enter to send, Shift+Enter for a new line": {
       "ja": "Enterで送信、Shift+Enterで改行",
       "ko": "Enter로 보내기, Shift+Enter로 줄 바꿈",
       "fr": "Entrée pour envoyer, Maj+Entrée pour aller à la ligne",
       "pt-br": "Enter para enviar, Shift+Enter para nova linha"
     },
-    "Looking in the Quickstart": {
-      "ja": "クイックスタートを確認しています",
-      "ko": "빠른 시작에서 찾는 중",
-      "fr": "Recherche dans le guide de démarrage",
-      "pt-br": "Procurando no guia rápido"
-    },
     "The answer didn't load. Check your connection, then try again.": {
       "ja": "回答を読み込めませんでした。接続を確認してから、もう一度お試しください。",
       "ko": "답변을 불러오지 못했습니다. 연결을 확인한 후 다시 시도하세요.",
       "fr": "La réponse ne s’est pas chargée. Vérifiez votre connexion, puis réessayez.",
       "pt-br": "A resposta não carregou. Verifique sua conexão e tente de novo."
-    },
-    "I don't have an answer for that. I can only answer from the Quickstart, so try different words or one of these.": {
-      "ja": "その質問への回答はありません。答えられるのはクイックスタートの内容だけです。別の言葉で試すか、次の質問から選んでください。",
-      "ko": "그 질문에 대한 답변이 없습니다. 빠른 시작에 있는 내용만 답할 수 있으니, 다른 표현을 쓰거나 아래 질문 중에서 골라 보세요.",
-      "fr": "Je n’ai pas de réponse à cette question. Je ne réponds qu’à partir du guide de démarrage : essayez d’autres mots ou l’une de ces questions.",
-      "pt-br": "Não tenho resposta para isso. Só respondo com base no guia rápido, então tente outras palavras ou uma destas perguntas."
     },
     "Questions with an answer": {
       "ja": "回答できる質問",
@@ -9141,12 +9123,6 @@
       "ko": "대화",
       "fr": "Conversation",
       "pt-br": "Conversa"
-    },
-    "It has prepared answers about setup, keys, cost, sending a prompt and errors, each with a link to its section.": {
-      "ja": "準備、キー、料金、プロンプトの送信、エラーについて、あらかじめ用意した回答があります。どの回答にも該当箇所へのリンクが付いています。",
-      "ko": "설정, 키, 비용, 프롬프트 보내기, 오류에 대해 미리 준비한 답변이 있으며, 답변마다 해당 섹션 링크가 있습니다.",
-      "fr": "Des réponses préparées couvrent la configuration, les clés, le coût, l’envoi d’un prompt et les erreurs, chacune avec un lien vers sa section.",
-      "pt-br": "Há respostas prontas sobre configuração, chaves, custo, envio de prompts e erros, cada uma com um link para a seção."
     },
     "Questions to start with": {
       "ja": "最初の質問の例",
@@ -9285,6 +9261,90 @@
       "ko": "도움받기",
       "fr": "Obtenir de l’aide",
       "pt-br": "Obter ajuda"
+    },
+    "Summarize this page": {
+      "ja": "このページを要約して",
+      "ko": "이 페이지를 요약해 줘",
+      "fr": "Résume cette page",
+      "pt-br": "Resuma esta página"
+    },
+    "Ask about “{page}”": {
+      "ja": "「{page}」について質問",
+      "ko": "‘{page}’에 대해 질문하기",
+      "fr": "Une question sur « {page} » ?",
+      "pt-br": "Pergunte sobre “{page}”"
+    },
+    "Answers come from all of these docs, starting with this page, and link to the sections they use.": {
+      "ja": "回答は、このページを起点にドキュメント全体から作られ、使った箇所へのリンクが付きます。",
+      "ko": "답변은 이 페이지부터 시작해 전체 문서를 바탕으로 작성되며, 사용한 섹션의 링크가 함께 표시됩니다.",
+      "fr": "Les réponses s’appuient sur toute la documentation, en commençant par cette page, avec des liens vers les sections utilisées.",
+      "pt-br": "As respostas vêm de toda a documentação, começando por esta página, com links para as seções usadas."
+    },
+    "An AI model answers and can make mistakes. Leave out personal details.": {
+      "ja": "AIモデルが回答します。間違えることもあります。個人情報は入力しないでください。",
+      "ko": "AI 모델이 답변하며 틀릴 수 있습니다. 개인정보는 입력하지 마세요.",
+      "fr": "Un modèle d’IA répond et peut se tromper. N’indiquez aucune donnée personnelle.",
+      "pt-br": "Um modelo de IA responde e pode errar. Não inclua dados pessoais."
+    },
+    "Reading the docs": {
+      "ja": "ドキュメントを読んでいます",
+      "ko": "문서를 읽는 중",
+      "fr": "Lecture de la documentation",
+      "pt-br": "Lendo a documentação"
+    },
+    "Searching for “{query}”": {
+      "ja": "「{query}」を検索しています",
+      "ko": "‘{query}’ 검색 중",
+      "fr": "Recherche de « {query} »",
+      "pt-br": "Buscando “{query}”"
+    },
+    "Source {number}: {name}": {
+      "ja": "出典{number}：{name}",
+      "ko": "출처 {number}: {name}",
+      "fr": "Source {number} : {name}",
+      "pt-br": "Fonte {number}: {name}"
+    },
+    "Answer again": {
+      "ja": "もう一度回答",
+      "ko": "다시 답변하기",
+      "fr": "Répondre à nouveau",
+      "pt-br": "Responder de novo"
+    },
+    "Edit question": {
+      "ja": "質問を編集",
+      "ko": "질문 수정",
+      "fr": "Modifier la question",
+      "pt-br": "Editar pergunta"
+    },
+    "You've asked a lot in a short time. Wait a minute, then try again.": {
+      "ja": "短い時間に多くの質問がありました。1分ほど待ってから、もう一度お試しください。",
+      "ko": "짧은 시간에 질문을 많이 하셨습니다. 1분 정도 기다린 후 다시 시도하세요.",
+      "fr": "Vous avez posé beaucoup de questions en peu de temps. Patientez une minute, puis réessayez.",
+      "pt-br": "Você fez muitas perguntas em pouco tempo. Espere um minuto e tente de novo."
+    },
+    "The answer stopped before it was done. Try again.": {
+      "ja": "回答が途中で止まりました。もう一度お試しください。",
+      "ko": "답변이 끝나기 전에 중단되었습니다. 다시 시도하세요.",
+      "fr": "La réponse s’est arrêtée avant la fin. Réessayez.",
+      "pt-br": "A resposta parou antes de terminar. Tente de novo."
+    },
+    "Live answers are off right now. This one was prepared in advance, from the Quickstart.": {
+      "ja": "現在、AIによる回答は利用できません。これはクイックスタートをもとに用意しておいた回答です。",
+      "ko": "지금은 실시간 답변을 사용할 수 없습니다. 이 답변은 빠른 시작을 바탕으로 미리 준비한 것입니다.",
+      "fr": "Les réponses en direct sont désactivées pour le moment. Celle-ci a été préparée à l’avance, à partir du guide de démarrage.",
+      "pt-br": "As respostas ao vivo estão desligadas agora. Esta foi preparada antes, com base no guia rápido."
+    },
+    "Live answers are off right now, and there's no prepared answer for that question. These have one.": {
+      "ja": "現在、AIによる回答は利用できず、その質問には用意した回答もありません。次の質問には回答があります。",
+      "ko": "지금은 실시간 답변을 사용할 수 없고, 그 질문에 준비된 답변도 없습니다. 아래 질문에는 답변이 있습니다.",
+      "fr": "Les réponses en direct sont désactivées pour le moment, et aucune réponse n’est préparée pour cette question. Celles-ci en ont une.",
+      "pt-br": "As respostas ao vivo estão desligadas agora, e não há resposta pronta para essa pergunta. Estas têm uma."
+    },
+    "About the page you're on: {page}": {
+      "ja": "今見ているページ：{page}",
+      "ko": "지금 보고 있는 페이지: {page}",
+      "fr": "À propos de cette page : {page}",
+      "pt-br": "Sobre a página atual: {page}"
     }
   },
   "console": {
