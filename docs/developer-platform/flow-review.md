@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: all 63 flows reviewed, 62 pass and 1 fails.** ACC-1 to ACC-9, PRJ-1 to PRJ-4, KEY-1 to KEY-7, USE-1 to USE-5, LIM-1 to LIM-3, BIL-1 to BIL-5, POL-1 to POL-3, INT-1 to INT-3, ENT-1 to ENT-5, DOC-1 to DOC-4, DOC-6 to DOC-8, and PLY-1 to PLY-11 pass. DOC-5 fails. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
+**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: all 63 flows pass.** ACC-1 to ACC-9, PRJ-1 to PRJ-4, KEY-1 to KEY-7, USE-1 to USE-5, LIM-1 to LIM-3, BIL-1 to BIL-5, POL-1 to POL-3, INT-1 to INT-3, ENT-1 to ENT-5, DOC-1 to DOC-8, and PLY-1 to PLY-11 pass. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -140,7 +140,7 @@ How closely I looked: every page type and nearly every state at 390 in one theme
 | DOC-2 | Pass | |
 | DOC-3 | Pass | S15, S16 |
 | DOC-4 | Pass | S17 to S21 fixed in the built pages. The drawings still show the old version |
-| DOC-5 | Fail | S22, S23 |
+| DOC-5 | Pass | S22, S23 fixed |
 | DOC-6 | Pass | |
 | DOC-7 | Pass | |
 | DOC-8 | Pass | S26 fixed |
@@ -160,12 +160,13 @@ How closely I looked: every page type and nearly every state at 390 in one theme
 | S19 | Major | `DOC-4-changelog-subscribed` | Change topics leads nowhere | No topics screen is drawn, and the digest has no topics | Remove it, or draw it and add topics to the email. **Fixed December 30, PR 27** |
 | S20 | Minor | `DOC-4-release-post` | Previous names a post that isn't in the list | "Seedance 2.6 on Runway Dev" is "Seedance 2.6 makes 30-second video in 4K" on Releases | Use the same title. **Fixed December 30, PR 27** |
 | S21 | Minor | `DOC-4-changelog-default` | "Every change" leaves changes out | The list goes from 17 to 14 December, then to 3 December. Runway's changelog has entries on 16, 15, 11, 8 and 7 December | Add them, or label the list as a sample. **Fixed December 30, PR 27** |
-| S22 | Major | `DOC-5-guide-out-of-date` | The outdated translation is drawn in English | The notice says "The English page is newer" above an English page, so the state can't be judged | Draw it in French, with the translation's own date and a French notice |
-| S23 | Minor | Every R1 header, menu and footer | The language menu appears before its release | DOC-5 is R3 | Delivery decided: the drawings keep the menu, and the R1 build leaves it out. Closes when the docs handoff document says so |
+| S22 | Major | `DOC-5-guide-out-of-date` | The outdated translation is drawn in English | The notice says "The English page is newer" above an English page, so the state can't be judged | Draw it in French, with the translation's own date and a French notice **Fixed December 30, 2026: French page, notice and date (December 3)** |
+| S23 | Minor | Every R1 header, menu and footer | The language menu appears before its release | DOC-5 is R3 | Delivery decided: the drawings keep the menu, and the R1 build leaves it out. Closes when the docs handoff document says so **Closed at `a942157` (PR 20): `docs-site.md` says a production build leaves the menu out until R3** |
 | S24 | Major | PR 31: Projects and environments, Projects and roles, Usage tiers, Pricing, `402` | The docs and the console disagree on who owns credits, limits and roles | The docs say a project has its own credits, limits and tier, and "Nothing is shared between projects". They tell people to give staging its own small balance. In the console, balance, tier and limits belong to the organization, and a project only gets a cap. The docs let Billing admins invite people and list three roles. The console allows only owners and admins, and has a Viewer. The docs describe Runway today, and the console is our proposal | Pick one for the whole concept. I recommend the console's model, marked Proposed, with one line on how Runway works today **Fixed December 30, PR 31 at `2e5a6be`** |
 | S25 | Minor | PR 31 | Small points | Autobilling doesn't mention a monthly cap or how to turn it off, which legal asks for. In the Markdown copy of Choose a model, a callout reads "Would you rather not choose?." | Add both to Autobilling. Don't add a period after a question mark **Fixed December 30, PR 31 at `2e5a6be`** |
 | S26 | Minor | DOC-8, PR 34 | Sample searches don't add up, and access isn't said | "webhook retry" was searched 30 times in all, but 110 times after the quickstart alone. "batch discount" is 138 in all. The view is for the docs team, and nothing says who can open it on a real site | Keep each page's count below the total. Say in the notes that a real site needs a login here **Fixed December 30, PR 34 at `0d9027e`** |
 | S27 | Minor | PR 31, quickstart | `402` isn't marked as proposed | The error pages say it is. The quickstart lists "402 Not enough credits" beside Runway's real `401` | Link it to the note on the Errors page **Fixed December 30, `0d50d9f`** |
+| S28 | Minor | DOC-9, Ask AI | It isn't in the flow map | The docs have eight states for Ask AI. The flow map at `jr0nbw` stops at DOC-8, so it has no agreed states or release | Add DOC-9 to the flow map with a release, or show Ask AI only in the demo |
 
 Facts that match Runway's docs or the official SDK 4.32.0: `gen4.5` price, length, ratios and input limits, output format surcharges, the Product Ad price, versions and limits, Muse Video 2 references, Gen-4 Aleph's retirement on 30 July, and the exit code. Runway's inputs page also lists `672:1584` for `gen4.5` image to video. The SDK doesn't, so I left the screens' six ratios alone.
 
@@ -234,6 +235,8 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 **Round 12, December 30, 2026: USE-4 passes and USE-5 fails, both on their first review.** Every flow now has screens. In USE-4 the totals, changes and success rates add up across the three projects, and also for someone who sees only two. USE-5 covers every state in the flow map, but sends people with a large export to an API that can't do it (T87). I read the states at 390 in dark, except the loading states, and a few at 768 and 1440.
 
 **Round 13, December 30, 2026: USE-5 passes, so only DOC-5 fails.** A large export can now be split into 12 files, and the row counts fit the number of requests. I read the changed pages at 390 in dark, and the console plan at `f74393f`.
+
+**Docs, December 30, 2026: DOC-5 passes, so all 63 flows pass as designs.** I read the outdated and untranslated pages, the language menus, and the start of five translated pages: the model list, a model, releases, content moderation and an API reference page. Prices, limits, model names and code match the English. I didn't check the wording as a native speaker would. I also read Ask AI at 390 in dark. Its eight states are complete, and it says its answers are prepared (S28).
 
 Delivery decided T18: in R1, hide Rotate, Change cap and autobilling. They appear in R2 with KEY-3, KEY-7 and BIL-2. A leaked key in R1 offers a replacement key, then Disable. BIL-4 with autobilling on (T14) moves to R2, and a leak reported by a teammate (T16) moves to R3. T18 closes when the screens no longer show those links.
 
