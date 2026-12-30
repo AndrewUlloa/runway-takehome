@@ -244,23 +244,23 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | Requests | USE-3 | 31746d4, languages at a2985ce | Pass | Pass | Pass | |
 | Log in, reset password | ACC-2 | 31746d4 | Pass | Pass | Pass | |
 | Support, help | ACC-9 | 66239cd | Pass | Pass | Pass | |
-| Project settings | PRJ-2, PRJ-3 | f1040dc, languages at a2985ce | Pass | Pass | Pass | |
-| Model Routers | PRJ-4 | f1040dc, fixes at a2985ce and f9f33ec | Pass | Pass | Pass | |
-| Security, audit log | ENT-2 | a2985ce, fixes at f9f33ec | Pass | Pass | Pass | |
-| Billing by contract, all 15 examples | ENT-3, ENT-5 | a2985ce | Pass | Pass | Pass | |
+| Project settings | PRJ-2, PRJ-3 | f1040dc, languages at a2985ce, roles at c2b4f18 | Pass | Pass | Pass | |
+| Model Routers | PRJ-4 | f1040dc, fixes at a2985ce and f9f33ec, roles at c2b4f18 | Pass | Pass | Pass | |
+| Security, audit log | ENT-2 | a2985ce, fixes at f9f33ec, roles at c2b4f18 | Pass | Pass | Pass | |
+| Billing by contract, all 15 examples | ENT-3, ENT-5 | a2985ce, roles at c2b4f18 | Pass | Pass | Pass | |
 | Company login and recovery codes, all 9 examples | ENT-4 | e4ffcf5 | Pass | Pass | Pass | |
 | API status, all 6 examples and both incidents | INT-3 | e4ffcf5 | Pass | Pass | Pass | |
 | Retiring model, all 9 examples | INT-2 | f9f33ec | Pass | Pass | Pass | |
-| Policy and appeals, all 19 examples | POL-1 to POL-3 | 537b6d5, changes at 3a5c948 | Pass | Pass | Pass | BLD-AB, note only |
-| Webhooks, all 7 examples | INT-1 | 537b6d5, fix at bcfa8ea | Pass | Pass | Pass | BLD-AB, note only |
+| Policy and appeals, all 19 examples | POL-1 to POL-3 | 537b6d5, changes at 3a5c948, roles at c2b4f18 | Pass | Pass | Pass | BLD-AB, BLD-AO, notes only |
+| Webhooks, all 7 examples | INT-1 | 537b6d5, fix at bcfa8ea, roles at c2b4f18 | Pass | Pass | Pass | BLD-AB, note only |
 | Changed terms, all 14 examples, and the notice on Home | ACC-4 | bcfa8ea | Pass | Pass | Pass | |
-| Email settings, all 7 examples | ACC-7 | bcfa8ea | Pass | Pass | Pass | |
+| Email settings, all 7 examples | ACC-7 | bcfa8ea, roles at c2b4f18 | Pass | Pass | Pass | |
 | Exports, all 7 examples, and the Export menu on Usage | USE-4, USE-5 | bcfa8ea, fix at 3a5c948 | Pass | Pass | Pass | |
 | ID check example, all 7 examples | PLY-1, model rules | f279af1 | Pass | Pass | Pass | |
-| Gifts list, sending and taking back a gift | PLY-8 | f279af1 | Pass | Pass | Pass | |
-| Gift page, claiming a gift | PLY-8 | f279af1, translations at 828a4f0 | Pass | Pass | Pass | |
+| Gifts list, sending and taking back a gift | PLY-8 | f279af1, roles at c2b4f18 | Pass | Pass | Pass | |
+| Gift page, claiming a gift | PLY-8 | f279af1, translations at 828a4f0, roles at c2b4f18 | Pass | Pass | Pass | |
 | Sharing a result and turning a link off | PLY-7 | f279af1 | Pass | Pass | Pass | |
-| Shared list, with pages taken down and links from people who left | PLY-7 | 828a4f0, translations at bdc51a3 | Pass | Pass | Pass | |
+| Shared list, with pages taken down and links from people who left | PLY-7 | 828a4f0, translations at bdc51a3, roles at c2b4f18 | Pass | Pass | Pass | |
 | Playground menu, not in English, on every playground page | Every PLY flow | 2f32514 | Pass | Pass | Pass | |
 | Decisions about a shared page, all 10 examples, with the appeal and counter-notice | PLY-7, PLY-9 | 828a4f0, picker at bdc51a3, translations at 2f32514 | Pass | Pass | Pass | |
 | Shared page and reports | PLY-7, PLY-9 | f279af1, fixes at 828a4f0 | Pass | Pass | Pass | |
@@ -302,6 +302,7 @@ Checked on 30 December 2026 in Chromium on local builds of the commits named her
 | BLD-AL | The console and the playground while the organization is closed | Fixed at c2b4f18. The closed screen has its own title in all five languages, and each page's title comes back after reopening. Was: blocking. The page had no title (WCAG 2.4.2) |
 | BLD-AM | Enterprise setup, two buttons | Fixed at c2b4f18. "Use them" and "Send it again" are named by their visible text in all five languages. Was: blocking. The names didn't contain the labels (WCAG 2.5.3) |
 | BLD-AN | Docs, "Add another note", phone | Note. It is 36 px tall on touch. That is enough for WCAG 2.5.8, but the house rule is 44 px |
+| BLD-AO | Policy, "Appeal: we have a question" | Note. Someone whose role can't answer sees that an answer is needed, but not who can give it. The other appeal examples say so. This isn't a WCAG failure |
 
 What was checked:
 
@@ -320,6 +321,7 @@ What was checked:
 - **Keys, Billing, Limits, Members, Approvals, Organization, Overview, Performance and Enterprise, 2f32514:** the automated rules on every page and example at 1440 and 320 px in dark, on 18 views and seven dialogs in light, and on the open dialogs. Every form and dialog used here by keyboard, with errors, busy states, declined payments, focus after each step and what is announced. Going offline with 14 dialogs open. The same pages as Sam Ortiz and Dana Wells, who see less. Tab in both directions on seven views at 1440, 720, 390 and 320 px, with no hidden stop. Width at 1440, 768, 390 and 320 px, and 18 views in four languages at 1440 and 320 px. WCAG text spacing at 1440 and 390 px. Six views in high contrast colors. The receipt PDF files were not checked.
 - **The live queue wait chart, 2f32514:** it holds still for people who ask for less motion. Otherwise it moves, Pause stops it, and the arrow keys read each point, which holds the chart in place. New points are not announced, so it doesn't interrupt. "View as table" shows the same numbers.
 - **Rechecks, 4a7d757 and c2b4f18:** the example picker and "Try again" by keyboard on the three pages, at 1440 and 390 px in English and at 1440 px in Japanese. The title on five console pages and four playground pages in five languages, before closing, while closed and, in English, after reopening. The two Enterprise examples in five languages at 1440 px, with both buttons pressed in English. The automated rules found nothing on the screens where they ran.
+- **What each role can do, c2b4f18:** 23 console and playground views as Sam Ortiz (viewer), Mei Tanaka (billing admin), Jonas Weber (developer) and Dana Wells (admin), with the automated rules at 1440 and 320 px and the width at 768, 390 and 320 px. Controls that are turned off stay in the tab order, do nothing when pressed, and give the reason and who can help as their description. In the Share menu, the reason is part of the item. Compare, Shared, Gifts, a gift's page, routers, webhooks, the project cap, the project switcher and the email change were used by keyboard. 16 views as the viewer in four languages at 1440, 390 and 320 px, and in light. The Share menu was also opened at 390 and 320 px in English and French. "Try again" on one failed model in Compare was not checked.
 - **Page feedback form and Ask AI, e4b35f8:** Yes, No, sending with and without a note, sending again, a dropped connection and a pasted API key by keyboard, with focus and what is announced. The automated rules in each state, in dark and light. Five languages at 1440, 768, 390 and 320 px. Touch sizes, text spacing and high contrast colors. In Ask AI, a pasted key, an answer, and a question without an answer at 1440 and 390 px. The dimmed look of pills and text fields while disabled was looked at in dark, and stays readable.
 - **High contrast colors:** the Shared list, counter-notice form, ID check, gifts list and report dialog, Usage, the playground, Model Routers, the contract page, company login, API status, the retiring model page, policy, webhooks, changed terms, email settings and exports, by eye. Lists and menus were measured at a2985ce.
 
