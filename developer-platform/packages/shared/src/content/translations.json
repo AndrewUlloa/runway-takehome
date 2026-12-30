@@ -2838,30 +2838,6 @@
       "fr": "Cette page est une proposition. Ses décisions sont fictives, et le recours est un exemple fixe qui n’est jamais envoyé.",
       "pt-br": "Esta página é uma proposta. As decisões são fictícias, e o recurso é um exemplo fixo que nunca é enviado."
     },
-    "A sample organization's people and projects.": {
-      "ja": "サンプルの組織のメンバーとプロジェクトです。",
-      "ko": "샘플 조직의 사람과 프로젝트입니다.",
-      "fr": "Les membres et les projets d’une organisation d’exemple.",
-      "pt-br": "As pessoas e os projetos de uma organização de exemplo."
-    },
-    "This page appears once a second person joins.": {
-      "ja": "このページは、2人目のメンバーが参加すると表示されます。",
-      "ko": "이 페이지는 두 번째 사람이 참여하면 나타납니다.",
-      "fr": "Cette page apparaît dès qu’une deuxième personne rejoint l’organisation.",
-      "pt-br": "Esta página aparece quando uma segunda pessoa entra."
-    },
-    "It lists your projects, with their keys and credits for the last 30 days.": {
-      "ja": "プロジェクトの一覧と、それぞれのキー、過去30日間のクレジットが表示されます。",
-      "ko": "프로젝트와 각 프로젝트의 키, 지난 30일 동안의 크레딧이 표시됩니다.",
-      "fr": "Elle liste vos projets, avec leurs clés et leurs crédits des 30 derniers jours.",
-      "pt-br": "Ela lista seus projetos, com as chaves e os créditos dos últimos 30 dias."
-    },
-    "Owners and admins see what is new for a team. Everyone else sees what their role lets them do.": {
-      "ja": "オーナーと管理者には、チーム向けの新機能が表示されます。ほかの人には、自分のロールでできることが表示されます。",
-      "ko": "소유자와 관리자에게는 팀을 위한 새 기능이 표시됩니다. 다른 사람에게는 자기 역할로 할 수 있는 일이 표시됩니다.",
-      "fr": "Les propriétaires et administrateurs voient ce qui est nouveau pour une équipe. Les autres voient ce que leur rôle permet.",
-      "pt-br": "Proprietários e administradores veem o que há de novo para uma equipe. Os demais veem o que a função deles permite."
-    },
     "Everything here is simulated.": {
       "ja": "ここにあるものはすべてシミュレーションです。",
       "ko": "여기 있는 것은 모두 시뮬레이션입니다.",
@@ -3809,6 +3785,36 @@
       "ko": "{date} 추가",
       "fr": "Ajouté le {date}",
       "pt-br": "Adicionado em {date}"
+    },
+    "Every project in an organization side by side, with what changed and what needs attention.": {
+      "ja": "組織のすべてのプロジェクトを並べて表示し、変化した点と確認が必要な点を示します。",
+      "ko": "조직의 모든 프로젝트를 나란히 보여 주고, 달라진 점과 확인이 필요한 점을 알려 줍니다.",
+      "fr": "Tous les projets d’une organisation côte à côte, avec ce qui a changé et ce qui est à vérifier.",
+      "pt-br": "Todos os projetos de uma organização lado a lado, com o que mudou e o que requer atenção."
+    },
+    "A sample organization's projects, side by side.": {
+      "ja": "サンプルの組織のプロジェクトを並べて表示します。",
+      "ko": "샘플 조직의 프로젝트를 나란히 보여 줍니다.",
+      "fr": "Les projets d’une organisation d’exemple, côte à côte.",
+      "pt-br": "Os projetos de uma organização de exemplo, lado a lado."
+    },
+    "This page appears once an organization has a second person and a second project.": {
+      "ja": "このページは、組織に2人目のメンバーと2つ目のプロジェクトができると表示されます。",
+      "ko": "이 페이지는 조직에 두 번째 사람과 두 번째 프로젝트가 생기면 나타납니다.",
+      "fr": "Cette page apparaît dès qu’une organisation a une deuxième personne et un deuxième projet.",
+      "pt-br": "Esta página aparece quando uma organização tem uma segunda pessoa e um segundo projeto."
+    },
+    "It compares the credits, requests and success of the projects you can see.": {
+      "ja": "表示できるプロジェクトのクレジット、リクエスト、成功率を比較します。",
+      "ko": "볼 수 있는 프로젝트의 크레딧, 요청, 성공률을 비교합니다.",
+      "fr": "Elle compare les crédits, les requêtes et le taux de réussite des projets que vous pouvez voir.",
+      "pt-br": "Ela compara os créditos, as solicitações e a taxa de sucesso dos projetos que você pode ver."
+    },
+    "Below them are the projects that changed most, keys that expire soon, and caps that were reached.": {
+      "ja": "その下に、変化が大きかったプロジェクト、まもなく期限が切れるキー、達した上限が表示されます。",
+      "ko": "그 아래에는 가장 많이 달라진 프로젝트, 곧 만료되는 키, 도달한 한도가 표시됩니다.",
+      "fr": "En dessous figurent les projets qui ont le plus changé, les clés qui expirent bientôt et les plafonds atteints.",
+      "pt-br": "Abaixo ficam os projetos que mais mudaram, as chaves que expiram em breve e os limites atingidos."
     }
   },
   "controls": {
@@ -22804,7 +22810,109 @@
       "pt-br": "Falar com Priya"
     },
     "Turn off now, and come back if you reopen": {},
-    "You can still download receipts.": {}
+    "You can still download receipts.": {},
+    "We couldn't load the overview": {},
+    "Your projects and keys are not affected.": {},
+    "If it happens again, contact support with request {id}.": {
+      "ja": "もう一度起きた場合は、リクエスト{id}を添えてサポートへ連絡してください。",
+      "ko": "다시 발생하면 요청 {id}을(를) 지원팀에 알려 주세요.",
+      "fr": "Si cela se reproduit, contactez le support en indiquant la requête {id}.",
+      "pt-br": "Se acontecer de novo, fale com o suporte e informe a requisição {id}."
+    },
+    "Up to {time} today": {},
+    "Up to {time} yesterday": {},
+    "None in the days before": {},
+    "The same as before": {},
+    "{percent} more than {count}": {},
+    "{percent} less than {count}": {},
+    "None in these dates": {},
+    "No usage": {},
+    "Not complete": {},
+    "New": {
+      "ja": "新規",
+      "ko": "신규",
+      "fr": "Nouveau",
+      "pt-br": "Novo"
+    },
+    "Usage is running late": {},
+    "Totals are complete up to {time}.": {},
+    "Requests after that will appear once we catch up.": {},
+    "Your balance is correct.": {},
+    "These totals are from {time}.": {
+      "ja": "この合計は{time}時点のものです。",
+      "ko": "이 합계는 {time} 기준입니다.",
+      "fr": "Ces totaux datent de {time}.",
+      "pt-br": "Estes totais são das {time}."
+    },
+    "The buttons on this page are off until you're connected again.": {},
+    "Ask {people} if you need another.": {},
+    "Successful": {
+      "ja": "成功",
+      "ko": "성공",
+      "fr": "Réussies",
+      "pt-br": "Bem-sucedidas"
+    },
+    "No requests to measure": {},
+    "{failed} of {count} failed": {},
+    "Shared by all projects": {},
+    "{credits}, {dates}": {
+      "ja": "{credits}、{dates}",
+      "ko": "{credits}, {dates}",
+      "fr": "{credits}, {dates}",
+      "pt-br": "{credits}, {dates}"
+    },
+    "Show last 30 days": {},
+    "No usage in these dates": {},
+    "Nobody sent a request in any project then.": {},
+    "Choose other dates to see earlier usage.": {},
+    "Credits by day": {},
+    "Projects, {dates}": {},
+    "{percent} successful": {},
+    "What changed": {
+      "ja": "変更点",
+      "ko": "변경된 내용",
+      "fr": "Ce qui a changé",
+      "pt-br": "O que mudou"
+    },
+    "Needs attention": {
+      "ja": "確認が必要です",
+      "ko": "확인 필요",
+      "fr": "À vérifier",
+      "pt-br": "Requer atenção"
+    },
+    "{project} used {percent} more credits": {},
+    "{project} used {percent} less": {},
+    "Most came from one key, {key}.": {},
+    "{credits}, down from {before}.": {},
+    "In {project}.": {},
+    "Rotate it before {date} to avoid downtime.": {},
+    "Rotate key": {},
+    "View key": {
+      "ja": "キーを見る",
+      "ko": "키 보기",
+      "fr": "Voir la clé",
+      "pt-br": "Ver chave"
+    },
+    "It used all {credits} for {month}.": {},
+    "New requests fail until {date}.": {},
+    "See limits": {},
+    "Open usage": {},
+    "There is one project to show": {},
+    "Overview compares projects, and {organization} has only {project}.": {},
+    "Overview compares projects, and you can see only {project}.": {},
+    "Its Usage page has the same numbers, by key.": {},
+    "All the projects in {organization}, compared with the day before.": {},
+    "All the projects in {organization}, compared with the {count} days before.": {},
+    "The project in {organization} you can see.": {},
+    "The {count} projects in {organization} you can see.": {},
+    "In {count} project": {},
+    "In {count} projects": {},
+    "About {count} day, for all projects": {},
+    "About {count} days, for all projects": {},
+    "{count} request": {},
+    "{count} requests": {},
+    "{amount} more than the day before.": {},
+    "{amount} more than the {count} days before.": {}
   },
   "webhooks": {
     "A task succeeds": {
@@ -25858,7 +25966,12 @@
     "Agreeing here doesn't give up that right.": {},
     "Before": {},
     "Since {date}": {},
-    "Now": {},
+    "Now": {
+      "ja": "現在",
+      "ko": "지금",
+      "fr": "Maintenant",
+      "pt-br": "Agora"
+    },
     "From {date}": {},
     "An example from a demo. These aren't Runway's terms.": {},
     "We couldn't load the changes": {},
@@ -26156,7 +26269,12 @@
     "{rows}. Deleted {date}": {},
     "No file": {},
     "Preparing": {},
-    "Ready": {},
+    "Ready": {
+      "ja": "準備完了",
+      "ko": "준비됨",
+      "fr": "Prêt",
+      "pt-br": "Pronto"
+    },
     "Didn't finish": {
       "ja": "未完了",
       "ko": "미완료",
@@ -26204,7 +26322,12 @@
     "Next on {date}.": {},
     "We prepare last month's usage on the 1st and email you.": {},
     "Set up monthly exports": {},
-    "Set up": {},
+    "Set up": {
+      "ja": "設定",
+      "ko": "설정하기",
+      "fr": "Configurer",
+      "pt-br": "Configurar"
+    },
     "{count} row": {},
     "{count} rows": {},
     "This month": {
@@ -26241,7 +26364,12 @@
     "Use one file": {},
     "{count} row.": {},
     "{count} rows.": {},
-    "Turning off…": {},
+    "Turning off…": {
+      "ja": "オフにしています…",
+      "ko": "끄는 중…",
+      "fr": "Désactivation…",
+      "pt-br": "Desativando…"
+    },
     "Monthly exports weren't turned off": {}
   },
   "id-check": {
