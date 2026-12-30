@@ -95,6 +95,29 @@ test("a white creation still gets readable text", async () => {
   assert.ok(made.contrast >= 4.5, String(made.contrast));
 });
 
+test("a watermark at the bottom of a creation is not cropped", async () => {
+  const marked = await sharp({
+    create: { width: 1600, height: 900, channels: 3, background: "#000" },
+  })
+    .composite([
+      {
+        input: {
+          create: { width: 120, height: 8, channels: 3, background: "#fff" },
+        },
+        left: 1440,
+        top: 892,
+      },
+    ])
+    .png()
+    .toBuffer();
+  const { image } = await renderShare(creation({ media: marked }));
+  const corner = await sharp(image)
+    .extract({ left: 1090, top: 625, width: 70, height: 4 })
+    .toBuffer();
+  const { channels } = await sharp(corner).stats();
+  assert.ok(channels[0].mean > 40, String(channels[0].mean));
+});
+
 test("tall creations, long titles and unsupported scripts", async () => {
   const tall = await sharp(media)
     .resize(720, 1280, { fit: "cover" })

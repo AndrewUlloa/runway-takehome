@@ -109,6 +109,7 @@ A page without a translated title uses the English image.
 | Gift that is held, claimed, expired or canceled | The neutral Playground image |
 
 - **Layout:** creation title 52 px, two lines, then an ellipsis. Type 26 px, 12 px below. Gifts use the standard sizes.
+- **Crop:** wide creations lose height from the top only, so a watermark in the bottom corner stays whole.
 - **Tall creations** sit whole at the right, over a blurred copy.
 - **Contrast:** the dark layer gets stronger until the text reaches 4.5:1, even on a white creation.
 - **Privacy:** no prompt, email address or key ever appears. A sender's name appears only if they chose to show it.

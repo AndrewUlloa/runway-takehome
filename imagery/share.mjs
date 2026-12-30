@@ -222,8 +222,9 @@ const isTall = ({ width, height }) => width / height < 1.2;
 /** Fills the frame. Tall creations sit whole at the right, over a blurred copy of themselves. */
 async function frame(media) {
   if (!isTall(await sharp(media).metadata()))
+    // Crop from the top, so a watermark in the bottom corner stays whole.
     return sharp(media)
-      .resize(W, H, { fit: "cover" })
+      .resize(W, H, { fit: "cover", position: "bottom" })
       .removeAlpha()
       .png()
       .toBuffer();
