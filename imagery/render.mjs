@@ -258,14 +258,15 @@ function blend(frames, path) {
   );
 }
 
+// Small files have no B-frames: at this size those carry no movement, so it would step.
 function encode(art, overlay, path) {
   const partial = `${path}.part`;
   ffmpeg(
     ...["-i", art, "-i", overlay, "-filter_complex"],
     "[0][1]overlay=format=gbrp,scale=out_color_matrix=bt709:out_range=tv,format=yuv420p",
     ...["-frames:v", String(FPS * SECONDS)],
-    ...(small ? "-preset slow -crf 28.5 -bf 8" : "-crf 18").split(" "),
-    ..."-c:v libx264 -x264-params no-psy=1:deblock=-2,-2:mbtree=0:no-dct-decimate=1 -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart -f mp4".split(
+    ...(small ? "-preset slow -crf 29.5 -bf 0" : "-crf 18").split(" "),
+    ...`-c:v libx264 -x264-params no-psy=1:deblock=-2,-2:mbtree=0:no-dct-decimate=1${small ? ":ipratio=1.2:qcomp=0.8" : ""} -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -movflags +faststart -f mp4`.split(
       " ",
     ),
     partial,

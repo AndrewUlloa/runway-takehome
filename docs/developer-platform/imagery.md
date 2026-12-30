@@ -105,7 +105,7 @@ node imagery/render.mjs out --pages pages.site.json --langs ja,ko,fr,pt-br --sma
 node imagery/render.mjs out --pages pages.site.json --langs ja,ko,fr,pt-br --small --loops --resume  # their videos
 ```
 
-`--small` makes files of about 55 KB, a third of the usual size, with no visible loss. With `--loops` it makes videos of about 190 KB instead of 900 KB, with slightly softer grain. All 910 videos take about two hours on four cores. `--shard 1/4` to `4/4` splits the work across four runs, and `--resume` continues after a stop. A model's name and version never split across two lines, and neither does a Japanese word after an English name. French and Portuguese lines never end on a short word such as "de".
+`--small` makes files of about 55 KB, a third of the usual size, with no visible loss. With `--loops` it makes videos of about 180 KB instead of 900 KB, with softer grain. They have no B-frames, because at this size those made the movement step. All 910 videos take about two and a half hours on four cores. `--shard 1/4` to `4/4` splits the work across four runs, and `--resume` continues after a stop. A model's name and version never split across two lines, and neither does a Japanese word after an English name. French and Portuguese lines never end on a short word such as "de".
 
 ## Shared creations and gifts
 
