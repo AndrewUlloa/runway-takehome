@@ -19,6 +19,7 @@ import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
 import { Input } from "@repo/shared/ui/field";
 import { useRef, useState } from "react";
 import { useOnline } from "../../playground/hooks";
+import { usedLine } from "../keys/words";
 import { Loading } from "../Message";
 import { Notice } from "../Notice";
 import { Offline } from "../Offline";
@@ -53,7 +54,8 @@ function SettingsPage({
   keys,
   teamWords,
 }: Console & { teamWords?: Words }) {
-  const { t, to, count, ago, monthDay } = useText();
+  const text = useText();
+  const { t, to, count, monthDay } = text;
   const clock = useClock(10_000);
   const online = useOnline();
   const [step, setStep] = useState<"archive" | "restore">("archive");
@@ -216,11 +218,7 @@ function SettingsPage({
                 return (
                   <div key={key.id}>
                     <dt>{key.name}</dt>
-                    <dd>
-                      {used
-                        ? t("Used {time}", { time: ago(used) })
-                        : t("Never used")}
-                    </dd>
+                    <dd>{usedLine(used, text)}</dd>
                   </div>
                 );
               })}

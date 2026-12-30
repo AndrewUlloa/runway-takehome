@@ -25,6 +25,7 @@ import {
 import { Input } from "@repo/shared/ui/field";
 import { Ellipsis, Eye, Pencil, Plus, Trash2 } from "lucide-react";
 import { useState } from "react";
+import { usedLine } from "../keys/words";
 import { Failure, useSave } from "./use-save";
 
 type Step = "add" | "rename" | "remove" | "inUse";
@@ -60,7 +61,8 @@ export function EnvironmentsSection({
   /** Their role can change them. */
   allowed: boolean;
 }) {
-  const { t, to, count, ago } = useText();
+  const text = useText();
+  const { t, to, count } = text;
   const [open, setOpen] = useState(false);
   const [step, setStep] = useState<Step>("add");
   const [chosen, setChosen] = useState<EnvironmentOption | null>(null);
@@ -89,7 +91,7 @@ export function EnvironmentsSection({
       id === FIXED_ENVIRONMENT
         ? t("Can't be renamed or removed")
         : used
-          ? t("Used {time}", { time: ago(used) })
+          ? usedLine(used, text)
           : null;
     return more ? t("{one}. {two}", { one: amount, two: more }) : amount;
   };
@@ -286,11 +288,7 @@ export function EnvironmentsSection({
                     last4: key.last4,
                   })}
                 </dt>
-                <dd>
-                  {used
-                    ? t("Used {time}", { time: ago(used) })
-                    : t("Never used")}
-                </dd>
+                <dd>{usedLine(used, text)}</dd>
               </div>
             );
           })}

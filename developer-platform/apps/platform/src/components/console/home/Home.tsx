@@ -33,6 +33,7 @@ import {
 } from "lucide-react";
 import { type ReactNode, useEffect, useRef } from "react";
 import { useOnline } from "../../playground/hooks";
+import { usedLongAgo } from "../keys/words";
 import { Loading, Message } from "../Message";
 import { Notice } from "../Notice";
 import { RoleNote } from "../RoleNote";
@@ -356,9 +357,13 @@ function attention(keys: readonly ApiKey[], now: number, text: Text): Row[] {
           "{name} expires in {count} days",
           { name },
         ),
-        body: lastUsedAt
-          ? `${t("Its last request was {time}.", { time: ago(lastUsedAt) })} ${t("Replace it before {date} to avoid downtime.", { date: monthDay(expiresAt) })}`
-          : t("Nothing has used it yet."),
+        body: !lastUsedAt
+          ? t("Nothing has used it yet.")
+          : usedLongAgo(lastUsedAt, now)
+            ? t(
+                "Nothing has used it in the past 30 days, so you can let it expire.",
+              )
+            : `${t("Its last request was {time}.", { time: ago(lastUsedAt) })} ${t("Replace it before {date} to avoid downtime.", { date: monthDay(expiresAt) })}`,
         action,
       },
     ];

@@ -25,6 +25,7 @@ import { Dialog, type DialogStep } from "@repo/shared/ui/dialog";
 import { Hint } from "@repo/shared/ui/field";
 import { useState } from "react";
 import { useOnline } from "../../playground/hooks";
+import { usedLine } from "../keys/words";
 import { Failure, useSave } from "../settings/use-save";
 import { ROLES, roleHint, roleName } from "./roles";
 
@@ -379,11 +380,7 @@ export function MemberDialog({
                 {keys.map(({ id, name, last4, lastUsedAt }) => (
                   <div key={id}>
                     <dt>{t("{name}, ending {last4}", { name, last4 })}</dt>
-                    <dd>
-                      {lastUsedAt
-                        ? t("Used {time}", { time: ago(lastUsedAt) })
-                        : t("Never used")}
-                    </dd>
+                    <dd>{usedLine(lastUsedAt, text)}</dd>
                   </div>
                 ))}
               </dl>

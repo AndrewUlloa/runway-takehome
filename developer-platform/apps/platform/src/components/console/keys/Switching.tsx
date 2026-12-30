@@ -5,6 +5,7 @@ import type { ApiKey, Rotation } from "@repo/shared/sim/keys";
 import { Button } from "@repo/shared/ui/button";
 import type { Ref, RefObject } from "react";
 import { Failure } from "../settings/use-save";
+import { lastUsed } from "./words";
 
 /** Shows which of the two keys an app still uses, after a rotation. */
 export function Switching({
@@ -39,7 +40,8 @@ export function Switching({
   onRotate?: () => void;
   titleRef: Ref<HTMLHeadingElement>;
 }) {
-  const { t, ago, number } = useText();
+  const text = useText();
+  const { t, number } = text;
   const lost = rotation.copiedAt === null;
   const rows = [
     {
@@ -113,7 +115,7 @@ export function Switching({
                 <span className="max-md:hidden">{name}</span>
                 <span className="md:hidden">{short}</span>
               </th>
-              <td>{lastUsedAt ? capitalize(ago(lastUsedAt)) : t("Never")}</td>
+              <td>{lastUsed(lastUsedAt, text)}</td>
               <td data-number>{number(hour)}</td>
             </tr>
           ))}

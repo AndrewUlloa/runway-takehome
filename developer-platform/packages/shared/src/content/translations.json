@@ -4341,13 +4341,13 @@
       "pt-br": "Faltam {count} dias"
     },
     "{count} trial credit": {
-      "ja": "お試し\u200bクレジット\u2060{count}",
+      "ja": "お試し​クレジット⁠{count}",
       "ko": "체험 크레딧 {count}",
       "fr": "{count} crédit d’essai",
       "pt-br": "{count} crédito de teste"
     },
     "{count} trial credits": {
-      "ja": "お試し\u200bクレジット\u2060{count}",
+      "ja": "お試し​クレジット⁠{count}",
       "ko": "체험 크레딧 {count}",
       "fr": "{count} crédits d’essai",
       "pt-br": "{count} créditos de teste"
@@ -4828,6 +4828,12 @@
       "fr": "Jamais",
       "pt-br": "Nunca"
     },
+    "Not in the past 30 days": {
+      "ja": "過去30日間は使用なし",
+      "ko": "지난 30일 동안 사용 안 함",
+      "fr": "Aucune ces 30 derniers jours",
+      "pt-br": "Nenhum nos últimos 30 dias"
+    },
     "Name": {
       "ja": "名前",
       "ko": "이름",
@@ -4935,6 +4941,12 @@
       "ko": "사용한 적 없음",
       "fr": "Jamais utilisée",
       "pt-br": "Nunca usada"
+    },
+    "Not used in the past 30 days": {
+      "ja": "過去30日間は使用なし",
+      "ko": "지난 30일 동안 사용 안 함",
+      "fr": "Pas utilisée ces 30 derniers jours",
+      "pt-br": "Não usada nos últimos 30 dias"
     },
     "Name saved": {
       "ja": "名前を保存しました",
@@ -10499,6 +10511,12 @@
       "ko": "알림 지우기",
       "fr": "Ignorer",
       "pt-br": "Dispensar"
+    },
+    "Nothing has used it in the past 30 days, so you can let it expire.": {
+      "ja": "過去30日間は使われていないので、このまま期限切れにしてもかまいません。",
+      "ko": "지난 30일 동안 사용되지 않았으니 그대로 만료되게 두어도 됩니다.",
+      "fr": "Rien ne l’a utilisée ces 30 derniers jours, vous pouvez donc la laisser expirer.",
+      "pt-br": "Nada a usou nos últimos 30 dias, então você pode deixá-la expirar."
     }
   },
   "home": {
@@ -12443,6 +12461,12 @@
       "ko": "마지막으로 사용된 때는 {time}입니다.",
       "fr": "Dernière utilisation : {time}.",
       "pt-br": "Último uso: {time}."
+    },
+    "Nothing has used it in the past 30 days.": {
+      "ja": "過去30日間は使われていません。",
+      "ko": "지난 30일 동안 사용되지 않았습니다.",
+      "fr": "Rien ne l’a utilisée ces 30 derniers jours.",
+      "pt-br": "Nada a usou nos últimos 30 dias."
     },
     "Starts again on {date}": {
       "ja": "{date}にリセット",
