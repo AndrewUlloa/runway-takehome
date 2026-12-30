@@ -92,7 +92,10 @@ export function renderHtml(email, { locale, t, assets, concept }) {
   const rich = (value) => keepNames(html(value));
   // In titles and table cells, a long name may still break when it's wider than the line.
   const soft = (markup) =>
-    markup.replaceAll("white-space:nowrap", "display:inline-block");
+    markup.replaceAll(
+      "white-space:nowrap",
+      "display:inline-block;max-width:100%",
+    );
   const richTitle = (value) => soft(rich(value));
   // Korean titles keep a short last word, such as 있습니다, with the one before it.
   const title =
