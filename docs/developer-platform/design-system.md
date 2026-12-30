@@ -180,7 +180,7 @@ The rounded surface stays in place while the page scrolls. Content moves inside 
 - **Header and side navigation:** they don't move with the content.
 - **Right column:** it stays 24 below the top of the surface.
 - **"On this page" bar:** it sits inside the surface, at the top, and the corners cut it off too. It has `--space-gutter` on all four sides: 16 on phones and 20 on tablets.
-- **Console:** it uses the same shell with its own side navigation. Pass it as `tree`.
+- **Console:** it uses the same shell with its own side navigation. Pass it as `tree`. It has no footer, so on phones the page ends with half the gutter below it, the same gap as at the sides.
 - **Log in and sign up:** they use the shell with `sidebar={false}`.
 - **Footer:** one row, 60 high, with links at the start and the theme at the end. Its words line up with the header's side padding: 24, or 16 on phones. The gap between links is `clamp(8px, calc(20vw - 56px), 20px)`: 20 from 380 wide and up, and 8 at 320, so the theme control stays on screen.
 - **Exceptions:** emails and share images have no shell.
