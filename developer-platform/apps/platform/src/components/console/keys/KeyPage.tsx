@@ -29,14 +29,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@repo/shared/ui/dropdown-menu";
-import {
-  Ban,
-  ChartColumn,
-  Copy,
-  Ellipsis,
-  Pencil,
-  RefreshCw,
-} from "lucide-react";
+import { Ban, ChartColumn, Ellipsis, Pencil, RefreshCw } from "lucide-react";
 import {
   type ReactNode,
   type RefObject,
@@ -46,6 +39,7 @@ import {
 } from "react";
 import { useOnline } from "../../playground/hooks";
 import type { Update } from "../billing/words";
+import { CopyItem } from "../CopyItem";
 import { CapDialog } from "../limits/CapDialog";
 import { Offline } from "../Offline";
 import { takeFlag } from "../use-account";
@@ -206,14 +200,6 @@ export function KeyPage({
     if (takeFlag("rotate") && canRotate) show("rotate");
   }, []);
 
-  const copyId = async () => {
-    try {
-      await navigator.clipboard.writeText(item.id);
-      setSaid(t("Key ID copied"));
-    } catch {
-      setSaid("");
-    }
-  };
   const keepOld = () =>
     longer.send(() => {
       update((current) => changeKey(current, item.id, keepLonger));
@@ -358,10 +344,9 @@ export function KeyPage({
                 <ChartColumn {...icon} />
                 {t("See usage")}
               </DropdownMenuItem>
-              <DropdownMenuItem onClick={copyId}>
-                <Copy {...icon} />
+              <CopyItem onSay={setSaid} text={item.id}>
                 {t("Copy key ID")}
-              </DropdownMenuItem>
+              </CopyItem>
               {allowed && (
                 <>
                   <DropdownMenuItem

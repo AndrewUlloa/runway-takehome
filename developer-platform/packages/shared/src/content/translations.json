@@ -11904,12 +11904,6 @@
       "fr": "Copier l’ID de la clé",
       "pt-br": "Copiar ID da chave"
     },
-    "Key ID copied": {
-      "ja": "キーIDをコピーしました",
-      "ko": "키 ID가 복사되었습니다",
-      "fr": "ID de la clé copié",
-      "pt-br": "ID da chave copiado"
-    },
     "Requests by hour": {
       "ja": "時間別のリクエスト",
       "ko": "시간별 요청",
@@ -16411,12 +16405,6 @@
       "ko": "{count}개 제외 전체",
       "fr": "Tous sauf {count}",
       "pt-br": "Todos menos {count}"
-    },
-    "ID copied": {
-      "ja": "IDをコピーしました",
-      "ko": "ID가 복사되었습니다",
-      "fr": "ID copié",
-      "pt-br": "ID copiado"
     },
     "Read about routers": {
       "ja": "ルーターについて読む",

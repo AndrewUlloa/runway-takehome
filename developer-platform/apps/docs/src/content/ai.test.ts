@@ -888,6 +888,7 @@ describe("translated pages", () => {
         "keys",
         "key",
       ],
+      "apps/platform/src/components/console/CopyItem.tsx": [],
       "apps/platform/src/components/console/keys/KeyMenu.tsx": [
         "shared",
         "console",
