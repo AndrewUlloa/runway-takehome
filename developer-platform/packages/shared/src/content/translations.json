@@ -3420,7 +3420,50 @@
       "fr": "Télécharger",
       "pt-br": "Baixar"
     },
-    "Reference": {}
+    "Reference": {},
+    "Projects": {
+      "ja": "プロジェクト",
+      "ko": "프로젝트",
+      "fr": "Projets",
+      "pt-br": "Projetos"
+    },
+    "Send a new code": {
+      "ja": "新しいコードを送信",
+      "ko": "새 코드 보내기",
+      "fr": "Envoyer un nouveau code",
+      "pt-br": "Enviar novo código"
+    },
+    "No email was sent, because this is a demo.": {
+      "ja": "これはデモのため、メールは送信されていません。",
+      "ko": "데모이므로 이메일은 전송되지 않았습니다.",
+      "fr": "Aucun e-mail n’a été envoyé, car ceci est une démo.",
+      "pt-br": "Nenhum e-mail foi enviado, porque esta é uma demonstração."
+    },
+    "Log in with your company": {
+      "ja": "会社のアカウントでログイン",
+      "ko": "회사 계정으로 로그인",
+      "fr": "Se connecter avec votre entreprise",
+      "pt-br": "Entrar com sua empresa"
+    },
+    "Logging in…": {
+      "ja": "ログインしています…",
+      "ko": "로그인 중…",
+      "fr": "Connexion…",
+      "pt-br": "Entrando…"
+    },
+    "Developer": {},
+    "Your email": {
+      "ja": "メールアドレス",
+      "ko": "이메일",
+      "fr": "Votre e-mail",
+      "pt-br": "Seu e-mail"
+    },
+    "Do this later": {
+      "ja": "あとで行う",
+      "ko": "나중에 하기",
+      "fr": "Plus tard",
+      "pt-br": "Fazer depois"
+    }
   },
   "nav": {
     "Animate a still": {
@@ -3539,12 +3582,6 @@
       "ko": "새 코드를 보냈습니다. 이전 코드는 더 이상 작동하지 않습니다.",
       "fr": "Nouveau code envoyé. Les anciens codes ne fonctionnent plus.",
       "pt-br": "Novo código enviado. Os códigos anteriores não funcionam mais."
-    },
-    "Send a new code": {
-      "ja": "新しいコードを送信",
-      "ko": "새 코드 보내기",
-      "fr": "Envoyer un nouveau code",
-      "pt-br": "Enviar novo código"
     },
     "You'll review the API terms before your first run, key or purchase. Read the [Terms of Use], [Usage Policy] and [Privacy Policy] now.": {
       "ja": "初めて実行、キーの作成、購入をする前に、APIの規約を確認していただきます。[利用規約]、[利用ポリシー]、[プライバシーポリシー]は今すぐ読めます。",
@@ -3909,12 +3946,6 @@
       "ko": "{time} 비활성화",
       "fr": "Désactivée {time}",
       "pt-br": "Desativada {time}"
-    },
-    "Do this later": {
-      "ja": "あとで行う",
-      "ko": "나중에 하기",
-      "fr": "Plus tard",
-      "pt-br": "Fazer depois"
     },
     "Each key works in one environment. You see the full key once, when you create it.": {
       "ja": "キーは1つの環境で使えます。キー全体が表示されるのは、作成時の一度だけです。",
@@ -5364,12 +5395,6 @@
       "fr": "Aucun projet ne correspond à « {query} ». Vérifiez l’orthographe ou créez-le.",
       "pt-br": "Nenhum projeto corresponde a “{query}”. Confira a grafia ou crie o projeto."
     },
-    "Projects": {
-      "ja": "プロジェクト",
-      "ko": "프로젝트",
-      "fr": "Projets",
-      "pt-br": "Projetos"
-    },
     "Search projects": {
       "ja": "プロジェクトを検索",
       "ko": "프로젝트 검색",
@@ -6748,12 +6773,6 @@
       "fr": "Si {email} a un compte, vous recevrez un lien pour choisir un nouveau mot de passe. Il est valable 1 heure.",
       "pt-br": "Se {email} tiver uma conta, você receberá um link para escolher uma nova senha. Ele vale por 1 hora."
     },
-    "No email was sent, because this is a demo.": {
-      "ja": "これはデモのため、メールは送信されていません。",
-      "ko": "데모이므로 이메일은 전송되지 않았습니다.",
-      "fr": "Aucun e-mail n’a été envoyé, car ceci est une démo.",
-      "pt-br": "Nenhum e-mail foi enviado, porque esta é uma demonstração."
-    },
     "Open the sample link": {
       "ja": "サンプルのリンクを開く",
       "ko": "샘플 링크 열기",
@@ -6831,12 +6850,6 @@
       "ko": "비밀번호를 잊으셨나요?",
       "fr": "Mot de passe oublié ?",
       "pt-br": "Esqueceu a senha?"
-    },
-    "Logging in…": {
-      "ja": "ログインしています…",
-      "ko": "로그인 중…",
-      "fr": "Connexion…",
-      "pt-br": "Entrando…"
     },
     "New to Runway Dev?": {
       "ja": "Runway Devは初めてですか？",
@@ -7031,12 +7044,6 @@
       "ko": "서버에 연결하지 못했습니다. 메시지는 그대로 있으니 다시 시도할 수 있습니다.",
       "fr": "Notre serveur est injoignable. Votre message est conservé, vous pouvez réessayer.",
       "pt-br": "Não conseguimos acessar nosso servidor. Sua mensagem continua aqui, então você pode tentar de novo."
-    },
-    "Your email": {
-      "ja": "メールアドレス",
-      "ko": "이메일",
-      "fr": "Votre e-mail",
-      "pt-br": "Seu e-mail"
     },
     "What is this about?": {
       "ja": "どのようなご用件ですか？",
@@ -9021,7 +9028,6 @@
     "{count} guests log in with a password and a second step.": {},
     "Owner": {},
     "Admin": {},
-    "Developer": {},
     "Billing admin": {},
     "Viewer": {},
     "Login and people": {},
@@ -9176,7 +9182,8 @@
     "Choose projects": {},
     "{count} person can't use {provider}": {},
     "{count} people can't use {provider}": {},
-    "Choose at least one project.": {}
+    "Choose at least one project.": {},
+    "Logged in with a recovery code": {}
   },
   "contract": {
     "Your payment for {id} is on its way": {},
@@ -9272,10 +9279,8 @@
     "Notice has arrived": {},
     "The notice date has passed": {},
     "The contract has ended": {},
-    "Examples": {},
     "The page as it looks on {date}.": {},
     "The contract, invoices and prices are made up.": {},
-    "Choose an example": {},
     "{share}, {count} credits over": {},
     "Final total. {count} over, {cost} extra": {},
     "Of {count}.": {},
@@ -9404,5 +9409,80 @@
       "fr": "Envoyer",
       "pt-br": "Enviar"
     }
+  },
+  "company": {
+    "Your first login": {},
+    "Your company isn't set up": {},
+    "Passwords are off": {},
+    "You don't have access yet": {},
+    "Okta isn't answering": {},
+    "The login fails": {},
+    "Your access ended": {},
+    "An owner uses a recovery code": {},
+    "A recovery code is wrong": {},
+    "Enter your work email. We'll take you to your company's login page.": {},
+    "This company hasn't set up single sign-on. Check the address, or log in with a password.": {},
+    "Work email": {},
+    "Log in with a password": {},
+    "Log in another way": {},
+    "Taking you to Okta": {},
+    "{organization} uses Okta for logging in. You come back here afterwards.": {},
+    "Opening {address}": {},
+    "Open Okta yourself": {},
+    "{organization} uses Okta": {},
+    "Passwords are off for {email}. Log in with your company account instead.": {},
+    "Continue with Okta": {},
+    "Use another email": {},
+    "Welcome to {organization}": {},
+    "Your company's login gave you access.": {},
+    "You don't need a Runway password.": {},
+    "Your role": {},
+    "You can": {},
+    "Create keys, see usage and requests": {},
+    "Open {organization}": {},
+    "In this demo, the console opens as Maya Chen, an owner.": {},
+    "You logged in to Okta as {email}, but your company hasn't added you to Runway.": {},
+    "Maya Chen manages access. An IT admin can also add you in Okta.": {},
+    "Message to Maya Chen (optional)": {},
+    "I'm joining the Storyboard app team.": {},
+    "Ask for access": {},
+    "Use another account": {},
+    "We asked Maya Chen": {},
+    "You'll get an email at {email} when you have access.": {},
+    "Requests stay open for 7 days.": {},
+    "We can't check who you are right now.": {},
+    "Your company's API keys still work.": {},
+    "Owner? Use a recovery code": {},
+    "We couldn't log you in": {},
+    "Okta sent an answer we couldn't use.": {},
+    "It may have taken too long, so try once more.": {},
+    "Your access to {organization} ended": {},
+    "Your company removed {email} from Runway.": {},
+    "Keys you created there may still work, and {organization} manages them.": {},
+    "Log in with another account": {},
+    "Use a recovery code": {},
+    "For owners of {organization} who can't log in with Okta.": {},
+    "We'll email you a second code to check it's you.": {},
+    "That code doesn't match, or it was used before.": {},
+    "It looks like {code}.": {},
+    "Each code works once.": {},
+    "Recovery code": {},
+    "Try Okta again": {},
+    "Your recovery code works.": {},
+    "Now enter the 8-digit code we sent to {email}.": {},
+    "It works for 10 minutes.": {},
+    "This demo sends no code. The sample still works.": {},
+    "Too many tries": {},
+    "Recovery codes are off for {email} until {time}.": {},
+    "Every owner and admin of {organization} would get an email.": {},
+    "You're in": {},
+    "That recovery code is used up, and 5 are left.": {},
+    "This login is in the audit log, and the other admins would get an email.": {},
+    "Okta still doesn't work": {},
+    "Nobody else can log in until you fix it or let people use passwords.": {},
+    "Fix single sign-on": {},
+    "Let people use passwords": {},
+    "You have {count} try left.": {},
+    "You have {count} tries left.": {}
   }
 }

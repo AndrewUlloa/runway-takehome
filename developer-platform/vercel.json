@@ -84,13 +84,13 @@
       }
     },
     {
-      "source": "/(playground/?|playground/.*|share/.*|gift/.*|sign-up/?|log-in/?|reset-password/?|support/?|console/?|console/.*)",
+      "source": "/(playground/?|playground/.*|share/.*|gift/.*|sign-up/?|log-in/?|log-in/company/?|reset-password/?|support/?|console/?|console/.*)",
       "destination": {
         "service": "platform"
       }
     },
     {
-      "source": "/(ja|ko|fr|pt-br|en)/(playground/?|playground/.*|share/.*|gift/.*|sign-up/?|log-in/?|reset-password/?|support/?|console/?|console/.*)",
+      "source": "/(ja|ko|fr|pt-br|en)/(playground/?|playground/.*|share/.*|gift/.*|sign-up/?|log-in/?|log-in/company/?|reset-password/?|support/?|console/?|console/.*)",
       "destination": {
         "service": "platform"
       }
