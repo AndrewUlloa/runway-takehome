@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: 54 flows reviewed, 46 pass and 8 fail.** ACC-1 to ACC-3, ACC-5, ACC-6, ACC-8, ACC-9, PRJ-1 to PRJ-4, KEY-1, KEY-4, USE-1, USE-3, LIM-1, LIM-2, BIL-1, BIL-4, BIL-5, POL-1 to POL-3, INT-1 to INT-3, ENT-1 to ENT-5, DOC-1 to DOC-4, DOC-6 to DOC-8, PLY-1 to PLY-7 and PLY-9 pass. USE-2, LIM-3, BIL-2, BIL-3, DOC-5, PLY-8, PLY-10 and PLY-11 fail. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
+**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: 54 flows reviewed, 49 pass and 5 fail.** ACC-1 to ACC-3, ACC-5, ACC-6, ACC-8, ACC-9, PRJ-1 to PRJ-4, KEY-1, KEY-4, USE-1, USE-3, LIM-1, LIM-2, BIL-1, BIL-4, BIL-5, POL-1 to POL-3, INT-1 to INT-3, ENT-1 to ENT-5, DOC-1 to DOC-4, DOC-6 to DOC-8, and PLY-1 to PLY-11 pass. USE-2, LIM-3, BIL-2, BIL-3 and DOC-5 fail. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -136,7 +136,7 @@ How closely I looked: every page type and nearly every state at 390 in one theme
 
 | Flow | Design | Open findings |
 | --- | --- | --- |
-| DOC-1 | Pass | S27. S5, S9 to S14, S24 and S25 are fixed. The video result's playing, failed and cancelled states are still to come |
+| DOC-1 | Pass | S5, S9 to S14, S24, S25 and S27 are fixed. The video result's playing, failed and cancelled states are still to come |
 | DOC-2 | Pass | |
 | DOC-3 | Pass | S15, S16 |
 | DOC-4 | Pass | S17 to S21 fixed in the built pages. The drawings still show the old version |
@@ -165,7 +165,7 @@ How closely I looked: every page type and nearly every state at 390 in one theme
 | S24 | Major | PR 31: Projects and environments, Projects and roles, Usage tiers, Pricing, `402` | The docs and the console disagree on who owns credits, limits and roles | The docs say a project has its own credits, limits and tier, and "Nothing is shared between projects". They tell people to give staging its own small balance. In the console, balance, tier and limits belong to the organization, and a project only gets a cap. The docs let Billing admins invite people and list three roles. The console allows only owners and admins, and has a Viewer. The docs describe Runway today, and the console is our proposal | Pick one for the whole concept. I recommend the console's model, marked Proposed, with one line on how Runway works today **Fixed December 30, PR 31 at `2e5a6be`** |
 | S25 | Minor | PR 31 | Small points | Autobilling doesn't mention a monthly cap or how to turn it off, which legal asks for. In the Markdown copy of Choose a model, a callout reads "Would you rather not choose?." | Add both to Autobilling. Don't add a period after a question mark **Fixed December 30, PR 31 at `2e5a6be`** |
 | S26 | Minor | DOC-8, PR 34 | Sample searches don't add up, and access isn't said | "webhook retry" was searched 30 times in all, but 110 times after the quickstart alone. "batch discount" is 138 in all. The view is for the docs team, and nothing says who can open it on a real site | Keep each page's count below the total. Say in the notes that a real site needs a login here **Fixed December 30, PR 34 at `0d9027e`** |
-| S27 | Minor | PR 31, quickstart | `402` isn't marked as proposed | The error pages say it is. The quickstart lists "402 Not enough credits" beside Runway's real `401` | Link it to the note on the Errors page |
+| S27 | Minor | PR 31, quickstart | `402` isn't marked as proposed | The error pages say it is. The quickstart lists "402 Not enough credits" beside Runway's real `401` | Link it to the note on the Errors page **Fixed December 30, `0d50d9f`** |
 
 Facts that match Runway's docs or the official SDK 4.32.0: `gen4.5` price, length, ratios and input limits, output format surcharges, the Product Ad price, versions and limits, Muse Video 2 references, Gen-4 Aleph's retirement on 30 July, and the exit code. Runway's inputs page also lists `672:1584` for `gen4.5` image to video. The SDK doesn't, so I left the screens' six ratios alone.
 
@@ -360,10 +360,10 @@ Correct: terms appear once, before the first key or purchase, with an unticked b
 | PLY-5 | Pass | P15 fixed. P21 |
 | PLY-6 | Pass | P21 |
 | PLY-7 | Pass | P21 |
-| PLY-8 | Fail | P18 |
+| PLY-8 | Pass | P18 fixed. P23 |
 | PLY-9 | Pass | P21 |
-| PLY-10 | Fail | P19 |
-| PLY-11 | Fail | P20 |
+| PLY-10 | Pass | P19 fixed |
+| PLY-11 | Pass | P20 fixed. P23 |
 
 P1 to P5 and P7 to P13 are fixed. P6 is withdrawn, because Andrew removed the concept label. The new prices in the model menu match Runway's [pricing page](https://docs.dev.runwayml.com/guides/pricing/) for 720p: 15.7 credits a second for Kling 4.0 and 32 for Seedance 2.6. The credit sums still work. I read the state boards for sign-up, terms, ID check, runs, keys and credits, and the 390 screens for PLY-1 to PLY-5 in the one theme most are exported in. I compared seven screens at 1440 and one at 768 as thumbnails. PLY-6 onward and the sharing, gift, import and appeal boards aren't reviewed yet.
 
@@ -390,17 +390,31 @@ Correct: the header shows only the balance the API can spend (R28), the command 
 | P15 | Major | PLY-5 | The limit states are wrong or missing | `states-credits` says Northlight can spend $100 a month until January 1, and an admin can raise it. $100 is Runway's Tier 1 limit, which counts 30 days (T4) and isn't raised by an admin. The plan gives a monthly cap to projects and keys, not the organization. The spec also lists a daily limit reached, which isn't drawn | Show the date when earlier purchases leave the 30-day window, with how to reach the next tier. Draw the daily limit **Fixed December 30** |
 | P16 | Minor | PLY-3 | Support has a second kind of number | `states-run-failed` shows "Reference S-55310". The console and emails say "Case 20418" | "Case" and a five-digit number **Fixed December 30** |
 | P17 | Minor | All | First release screens lead to later releases | Compare is R2 (PLY-10). Shared, Share, gift credits and Bring in from Runway are R3, and so are the language menu and Northlight team | Decided by delivery: the R1 build hides these, except the language menu, which stays because the demo has translated pages. Closes when the playground handoff lists each hidden item with its release, and the start and run complete screens are drawn without them at all three sizes **Fixed December 30** |
-| P18 | Major | PLY-8 | Required gift states aren't drawn | The flow map requires a refund after gifting, and a gift that can still be claimed after the sender's organization closes. Neither is in `states-gifts`. Also missing: the result for a new customer who claims, the monthly reward cap, and gifts turned off by an admin | Draw the first three. Draw or describe the last two |
-| P19 | Major | PLY-10 | Only the finished comparison is drawn | The flow starts with choosing models and seeing the total. The flow map also requires models with different inputs, and not enough credits for all. The spec adds mixed progress | Draw choosing, running, different inputs, and not enough credits |
-| P20 | Major | PLY-11 | One shared link can't be managed on any screen | The flow is open, change what is visible, or stop sharing one or all. Only Turn all off is drawn. The menu on a row and changing what a link shows aren't. The flow map also requires a link shared by a former member | Draw the row menu, changing what it shows, turning one off, and the former member's row |
-| P21 | Minor | PLY-5, PLY-6, PLY-7, PLY-9 | Small points | Daily credits reset at 00:00 UTC, which is 7:00 PM in the Eastern Time the console and emails use. The board says 4:00 PM. Reports and appeals use R-48213, A-20931 and C-1186, where emails say Case and five digits. A request for credits names only Maya, but Dana Wells and Mei Tanaka can buy too. "Usually within 2 days" for reviews has no source. "Aquarium, take 2" is listed as Aleph 2.0, then said to use a model the API doesn't have. Importing without permission, and the finished import, aren't drawn | Match the console and emails, drop the promise, and draw or describe the two import states |
-| P22 | Minor | `history-signed-out` | The same screen has two wordings | 390 dark, 768 light and 1440 light say "open the starting points". 390 light, 768 dark and 1440 dark say "try". Running one needs an account | Use "open" everywhere |
+| P18 | Major | PLY-8 | Required gift states aren't drawn | The flow map requires a refund after gifting, and a gift that can still be claimed after the sender's organization closes. Neither is in `states-gifts`. Also missing: the result for a new customer who claims, the monthly reward cap, and gifts turned off by an admin | Draw the first three. Draw or describe the last two **Fixed December 30, `04c8c50`** |
+| P19 | Major | PLY-10 | Only the finished comparison is drawn | The flow starts with choosing models and seeing the total. The flow map also requires models with different inputs, and not enough credits for all. The spec adds mixed progress | Draw choosing, running, different inputs, and not enough credits **Fixed December 30, `04c8c50`** |
+| P20 | Major | PLY-11 | One shared link can't be managed on any screen | The flow is open, change what is visible, or stop sharing one or all. Only Turn all off is drawn. The menu on a row and changing what a link shows aren't. The flow map also requires a link shared by a former member | Draw the row menu, changing what it shows, turning one off, and the former member's row **Fixed December 30, `04c8c50`** |
+| P21 | Minor | PLY-5, PLY-6, PLY-7, PLY-9 | Small points | Daily credits reset at 00:00 UTC, which is 7:00 PM in the Eastern Time the console and emails use. The board says 4:00 PM. Reports and appeals use R-48213, A-20931 and C-1186, where emails say Case and five digits. A request for credits names only Maya, but Dana Wells and Mei Tanaka can buy too. "Usually within 2 days" for reviews has no source. "Aquarium, take 2" is listed as Aleph 2.0, then said to use a model the API doesn't have. Importing without permission, and the finished import, aren't drawn | Match the console and emails, drop the promise, and draw or describe the two import states **Fixed December 30, `04c8c50`** |
+| P22 | Minor | `history-signed-out` | The same screen has two wordings | 390 dark, 768 light and 1440 light say "open the starting points". 390 light, 768 dark and 1440 dark say "try". Running one needs an account | Use "open" everywhere **Fixed December 30, `04c8c50`** |
+| P23 | Minor | `shared-links-end`, `states-shared-links`, `states-gifts` | Sam Ortiz has three roles | Sam left Northlight in the shared links and sends the gift to a new customer. In the console Sam is a Viewer there now, and Viewers can't share or gift | Use other names for the person who left and the person who sends the gift |
 
 The member and admin-request states are in R3, so they don't count against R1. Still to come: the light set, running at 768 and 390, and the state sheets at 768 and 390.
 
 **Playground, December 30, 2026: PLY-1 and PLY-5 now pass, and so do PLY-6, PLY-7 and PLY-9. PLY-8, PLY-10 and PLY-11 fail.** Checked against the spec at `6768b99`. I read the state boards for sign-up, credits, failed runs, runs, keys, import, sharing, gifts, reports and appeals, and the main screens at 390, with some at 1440. I didn't open 768, or compare both themes. History has no flow of its own, so I check it with PLY-3.
 
 **Tablet and both themes, December 30, 2026.** I opened the 768 screens for the playground flows that pass, and compared start, run complete, History and shared in both themes at 390, 768 and 1440. The words, prices and buttons match, apart from P22. The other states are drawn in one theme at each size, so I couldn't compare them.
+
+**Playground again, December 30, 2026: PLY-8, PLY-10 and PLY-11 now pass, so all 11 playground flows pass.** I read the compare and shared link screens at 390 in dark, and the boards for shared links, gifts, import, credits, and reports and appeals. The compare totals and balances add up. I didn't open the new compare and shared link screens at 768 or 1440, or in light.
+
+### Demo
+
+**December 30, 2026: the demo works from start to finish.** I built `0d50d9f`, the published commit, because the live site can't be reached from this review. On a 390 screen I signed up, ran the playground with all four outcomes, created and copied a key, checked it, had a card declined, bought credits, edited a video, opened a request, disabled the key, started over, and logged in. There were no page errors and no requests to other sites. All 253 addresses that the pages link to open. The new Go sample finishes, reports a failed task and stops on a `401` against a local stand-in for the API.
+
+| ID | Level | Where | Finding | Evidence | Fix |
+| --- | --- | --- | --- | --- | --- |
+| D1 | Minor | Playground menu | Eight items do nothing | Create, Compare, History, Shared and four starting points are gray text with no reason. The playground spec shows a link only when its page is live | Hide them until their pages exist |
+| D2 | Minor | Account menu | Nobody can log out | The menu has languages and Start the demo over. There is a Log in page, but no way to reach it again without clearing everything | Add Log out |
+| D3 | Minor | Playground, Code | It asks for a key you already have | With two keys and 1,000 credits, it still says "You need an API key" and offers Create API key | When there is a working key, say so and link to it |
+| D4 | Minor | Console, Usage | Usage says "No usage yet" after five playground runs | Requests lists all five, with 104 trial credits charged | Count them, or say that playground runs are in Requests |
 
 ### Emails
 
