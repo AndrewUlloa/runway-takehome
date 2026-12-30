@@ -565,6 +565,12 @@ Files: BIL-2-02 at 390 and 1440, dark, exported at 01:00 to 01:01 UTC. The deskt
 | --- | --- | --- | --- |
 | DR35 | Must fix | Set up autobilling, phone | How to stop is below the fold while "Turn on and pay $217.75" stays in view, so someone can agree without seeing it. Put the terms in the fixed footer, directly above the button: "Adds $200 plus tax when you're below 15,000 credits, up to $1,000 a month before tax, until you turn it off in Billing." The amounts follow the fields. Do the same wherever a fixed button turns autobilling on or restarts it. |
 
+DR35 is fixed. Checked in the dark exports of 01:26 UTC: BIL-2-02, 04 and 12 and BIL-3-07 at 390, setup and restart at 320, and BIL-3-09 at 1440. The other sizes and the light versions were not checked.
+
+| ID | Level | Screen | Change |
+| --- | --- | --- | --- |
+| DR36 | Must fix | Change autobilling (BIL-2-06) | Saving can raise what someone is charged, and new charge terms need their own agreement (C11). Show the same line above Save changes at every size, with the new amounts. At 320 the amount and Turn off are below the fold. If the new threshold is above the balance, saving charges the card, so show the total with tax and make the button "Save and pay $217.75". |
+
 **Why.** California requires renewal terms, including how to cancel, "in visual proximity" to the request for consent: [section 17602(a)(1)](https://california.public.law/codes/business_and_professions_code_section_17602) and [section 17601](https://california.public.law/codes/business_and_professions_code_section_17601), read through a page reader on a third-party copy. The law covers people buying for personal, family or household use. Whether it reaches top-ups or developers is unclear (C11), so this is our design rule, and a lawyer should confirm the legal need.
 
 ## Design review checklist
