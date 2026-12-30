@@ -1,12 +1,12 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 01:50 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 01:55 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
 ## How to read this
 
-- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `188cf6e`, since 01:38 UTC. It has every docs page, the whole playground except sending gifts, and the console with project settings, Security and Model Routers. "Test the live demo site" opened 523 addresses there, translations included, with no dead links, missing sections or failed files. Widths and the new pages are being tested now. On the version before, everything fitted five widths. Buttons and forms were tried mostly in English, and in Chromium only. The table is in `review/live-site.md` in the project files.
+- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `188cf6e`, since 01:38 UTC. It has every docs page, the whole playground except sending gifts, and the console with project settings, Security and Model Routers. "Test the live demo site" opened 523 addresses there, translations included, with no dead links, missing sections or failed files. 528 pages fit at five widths, and Compare, History, sharing, gifts, Bring in from Runway, Project settings, Security and Model Routers work. Still open: the playground's first page, History, Shared and part of the share page show English in the other languages, a background load of `/playground` answers 404, History shows the wrong picture for one Compare run, and two credit totals in the console don't match. Buttons and forms were tried mostly in English, and in Chromium only. The table is in `review/live-site.md` in the project files.
 - **Visual**, **Flow** and **Access.** are the three design reviews. A design is final when all three pass the same version. "Open" means a review is unfinished or waiting on a small fix. "Fail" means a finding has to be fixed first.
 - **Not drawn** means no screen has been submitted for review.
 
