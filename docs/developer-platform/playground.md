@@ -73,7 +73,8 @@ Run is the only primary button on the page. The designs use the shared sample cu
 | Start | `/playground` |
 | One model | `/playground/{model}` |
 | Compare, history, everything shared | `/playground/compare`, `/playground/history`, `/playground/shared` |
-| A shared creation | `/share/{id}` |
+| Gifts the person has sent | `/playground/gifts` |
+| A shared creation or comparison | `/share/{id}` |
 | A gift | `/gift/{code}` |
 
 ## Credits
@@ -216,11 +217,20 @@ The filters are the same at every size: All, Videos, Images, Workflows and Share
 1. Choose Share on a finished result.
 2. Give it a title and a description for screen readers. Both start empty, and neither is ever filled from the prompt while "Show my prompt" is off. The dialog says that anyone with the link can see it, with the name of the person sharing, and that search engines won't list it. To show work only to the organization, add it to a project instead.
 3. Choose whether to show the prompt and the input video. Both are off by default, because inputs may show real people or private work. Confirm the rights to share.
-4. Copy the link. We save a copy of the result, because API links expire within 48 hours, and say so.
+4. Copy the link. We save a copy of the result, because API links expire within 48 hours, and say so. The same step says: "You can turn the link off at any time. That doesn't remove copies other people saved, and Runway may keep content that was public."
 
 Viewers need no account. The page shows "Made with AI", the model name and Report. Visitors see the same sidebar with nothing selected, because Shared is the signed-in person's own list. A creation without a video shows the still, without a player. **Remix** copies the visible settings into the viewer's own draft, and uses their own credits.
 
 States: link created, prompt hidden, sharing turned off by the organization, sharing stopped, under review, and creator's account closed.
+
+**Share a comparison.** Share on finished comparison results opens the same dialog, with these differences:
+
+- The person chooses which finished results to show. It takes two or more. With one left, Create link is off and the dialog offers to "share Gen-4.5 by itself".
+- They can mark one result as their pick. The page then shows "Maya's pick" beside it.
+- A model that failed or hasn't finished is never on the public page. Only the person sharing is told: "Seedance 2.6 isn't included because it didn't finish."
+- The prompt is off by default, and the rights box is required, as for one result.
+
+The public page plays the results in sync. Each has its model, price, time and its own sound button. **Compare these models** takes the place of Remix. It opens Compare with the same models, and with the prompt if it is shown. If it isn't, the visitor writes their own. It uses the visitor's credits, and they see the price before they run it: 139 credits for the two models in the designs.
 
 **Taken down.** Visitors see a neutral page with no image, name or reason. The creator sees more:
 
@@ -240,8 +250,8 @@ The legal thread supplies the statements and signature wording. The form isn't f
 
 ### PLY-8 Gift credits
 
-1. The sender chooses an amount from their **purchased** credits, checks it and creates a link. They share the link themselves. The credits are held.
-2. The recipient opens `/gift/{code}`. The page says who sent it, the amount, the claim date, and that the sender may earn credits, with links to the terms. In the designs Sam Rivera is the sender and Maya Chen claims.
+1. The sender opens Gift credits from the Share menu, the Gifts page, or Billing in the console. They choose an amount from their **purchased** credits, add a note if they want, and create a link. They share the link themselves. The credits are held, so the header balance drops right away.
+2. The recipient opens `/gift/{code}`. The page says who sent it, the amount, the claim date, and that the sender may earn credits, with links to the terms. In the designs Nina Rivera is the sender and Maya Chen claims.
 3. They sign up or log in.
 4. They accept the terms, unless they already have.
 5. They claim. The credits join their balance and work with the API.
@@ -250,6 +260,7 @@ The legal thread supplies the statements and signature wording. The form isn't f
 | Rule | Example in the designs (illustrative) |
 | --- | --- |
 | Gift | 500 credits ($5.00) |
+| 100 to 10,000 credits in one gift, and never more than the purchased credits left. This limit is our assumption | "Enter 100 credits or more." "Enter 10,000 credits or fewer." "You can gift up to 1,716 credits." |
 | Claim within 30 days, or it returns to the sender | Sent December 29, 2026, claim by January 28, 2027 |
 | A claimed gift never expires | |
 | Reward | 250 credits, up to 1,000 a month |
@@ -257,14 +268,21 @@ The legal thread supplies the statements and signature wording. The form isn't f
 
 Wording: "Can't be exchanged for cash, except where the law requires it." Developers can't gift, because they can't spend the organization's money. Paying the reward at sign-up alone would let one person farm it with extra accounts. Runway's app referral program also [waits for both people to be on a paid plan](https://help.runwayml.com/hc/en-us/articles/45681304402707-How-do-I-use-referral-codes).
 
-States: ready to send, held, sent, claimed, canceled before a claim, unclaimed and returned, already claimed, own gift, new customer (gets the gift and the trial credits), existing customer (gets the gift, but no reward is earned), reward pending, released, sender's organization closed (the gift can still be claimed until its date, and no reward is paid), monthly cap reached, and gifts turned off by an admin.
+States: ready to send, too few credits, over the limit for one gift, more than they can gift, no purchased credits, held, sent, claimed, taken back before a claim, claimed just before it was taken back, unclaimed and returned, already claimed, own gift, new customer (gets the gift and the trial credits), existing customer (gets the gift, but no reward is earned), reward pending, released, sender's organization closed (the gift can still be claimed until its date, and no reward is paid), monthly cap reached, and gifts turned off by an admin.
 
-If the purchase behind a gift is refunded or disputed:
+**Gifts page.** `/playground/gifts` lists the gifts a person has sent, with the note, the date, and whether each is not claimed, claimed, returned or taken back. It opens from Gifts in the account menu and from gifts and rewards in Billing. It isn't in the sidebar, so nothing there is selected. The filters are All, Not claimed, Claimed and Returned, and Returned includes gifts taken back. It never shows who claimed a gift. Only a gift nobody has claimed has a row menu: Copy link and Take back gift. States: empty, loading and couldn't load.
+
+**Take back a gift.** This asks first. The link stops working right away and all the credits return. The link can't be turned back on, but the person can make a new gift. If someone claims it at the same moment, the claim wins and the sender sees "Someone just claimed this gift".
+
+**Refunds and disputes.** If the purchase behind a gift is refunded or disputed:
 
 | Gift | What happens |
 | --- | --- |
 | Not claimed | The gift is canceled and its link stops working |
 | Claimed | The credits come out of the sender's balance. The person who claimed the gift keeps it |
+| Claimed, and the sender's balance is lower than the gift | We take what is there. We never charge the sender's card for the rest. Support emails them, with a case number |
+
+The sender reads this before creating the link: "If the payment behind a gift is refunded or disputed, we cancel the gift. If someone has claimed it, we take the credits from your balance." The full rule, including a low balance, belongs in the gift terms, which the dialog links to. This whole section is our assumption, and a lawyer has to confirm it.
 
 ### PLY-9 Report a shared creation
 
@@ -291,7 +309,7 @@ Someone without an account opens these pages from the link in their email.
 
 ### PLY-10 Compare models
 
-Choose two to four models for one prompt, see the total cost, run, play results in sync, and keep one. The designs compare three: 60, 79 and 160 credits, 299 in total. Each column has its own settings, price, time and state, so one failure doesn't hide the others. The chosen result leads to its code or a [Model Router](https://docs.dev.runwayml.com/changelog/) config.
+Choose two to four models for one prompt, see the total cost, run, play results in sync, and keep one. The designs compare three: 60, 79 and 160 credits, 299 in total. Each column has its own settings, price, time, state and sound button, so one failure doesn't hide the others. All start muted. One control plays them together, labeled "Play in sync". The chosen result leads to its code or a [Model Router](https://docs.dev.runwayml.com/changelog/) config.
 
 On phones, Input, Results and Code are tabs, and the shared play control stays at the bottom.
 
@@ -299,20 +317,27 @@ On phones, Input, Results and Code are tabs, and the shared play control stays a
 | --- | --- |
 | Choosing | Each model with its price, the total, and what will be left. Two to four models, and any can be removed |
 | Different inputs | Which model needs a video, and that the others use only the prompt. The run can go ahead without it: "Run 2 without Aleph 2.0", 139 credits |
-| Not enough credits | The total against the balance. Add credits, or run the ones the balance covers. Nothing is dropped without asking |
+| Not enough credits | The total against the balance. Add credits, or run the ones the balance covers: "Run 2 without Seedance 2.6". Nothing is dropped without asking |
 | Running | One finished, one at 64% and one waiting. Finished results can be kept right away. The whole 299 credits are held, so the header shows 1,917 |
 | Finished, one failed | The failed model isn't charged, so its 160 credits return and the header shows 2,077. It can be tried again alone |
 | One kept | The code follows the kept result |
+| Shared | The finished results on one public page. See PLY-7 |
 
 ### PLY-11 Manage what I have shared
 
 `/playground/shared` lists every link the person has made: its title, what it shows, when it was shared and whether it is on. They can filter by On, Off and Under review, search, open one, change what it shows, or turn it off. Turning a link back on keeps its address.
 
-Each row has a menu: Open page, Copy link, Change what it shows, and Turn off link. Changing what a page shows uses the same choices as sharing, and the page updates right away at the same address. If the change can't be saved, the page stays as it was and the edits are kept. Turning one link off asks first, and says that copies other people saved and content Runway may keep are not removed.
+Each row has a menu: Open page, Copy link, Change what it shows, and Turn off link. Changing what a page shows uses the same choices as sharing, and the page updates right away at the same address. If the change can't be saved, the page stays as it was and the edits are kept.
 
-**Links from people who left** the organization are in their own group, "From people who left Northlight". Only owners and admins see it. They can turn these links off or back on, but can't change what they show.
+If the change shows the prompt or input video for the first time, the rights box comes back unticked, and Save changes stays off until it is ticked: "Your input video wasn't on this page before. Confirm your rights to save."
 
-**Turn all off** asks first. It names each link that is on, says the pages stop working for everyone right away, and the button gives the count: "Turn off 2 links". It covers only the person's own links, so links from people who left stay on, and the dialog says so.
+A shared comparison is one row. Its thumbnail shows two of the results, and its line counts them: "Shows 2 videos, title, models, prompt".
+
+Turning one link off asks first, and says that copies other people saved and content Runway may keep are not removed.
+
+**Links from people who left** the organization are in their own group, "From people who left Northlight". Only owners and admins see it. They can turn off a link that is on. They can turn it back on only if it was on when the person left. If the person had turned it off, it stays off. They can't change what a page shows. In the designs, Leo Park is the person who left.
+
+**Turn all off** asks first. It names each link that is on, says the pages stop working for everyone right away, and the button gives the count: "Turn off 2 links". It covers only the person's own links. Owners and admins also read "Links from people who left Northlight stay on.", and only when there are some. Nobody else sees that line.
 
 | Row | What it says |
 | --- | --- |
@@ -321,7 +346,7 @@ Each row has a menu: Open page, Copy link, Change what it shows, and Turn off li
 | Under review | Hidden while we check it |
 | Taken down | See why, or appeal |
 
-States: none shared, loading, couldn't load, signed out, row menu open, change what it shows, change not saved, turn one off, turned off, turn back on, and shared by someone who left.
+States: none shared, loading, couldn't load, signed out, row menu open, change what it shows, change not saved, turn one off, turned off, turn back on, shared by someone who left, and turned off by the person before they left.
 
 ### History
 
@@ -399,7 +424,7 @@ Launch languages follow the platform: English, Japanese, Korean, French and Braz
 | Indexing | `noindex` for link-only pages. Nothing is listed yet. If public listing is added, those pages use `VideoObject` or `ImageObject` | Always `noindex` |
 | Removed or expired | General Runway Dev image. The page returns 410. Previews cached by other services may remain | The same |
 
-Preview images for shared creations come from `createShareHandler` in the card art system, at `/og/share/{id}`. Anything private, off, removed or under review gets a neutral image. It never shows the prompt or the creator's name. While the prompt is hidden, the title, description and image text never come from it. An untitled creation uses the model name. The page itself does show the name, and the share dialog says so.
+Preview images for shared creations come from `createShareHandler` in the card art system, at `/og/share/{id}`. Anything private, off, removed or under review gets a neutral image. It never shows the prompt or the creator's name. A comparison names each model shown and uses two of its stills. It never names a model that was left out. While the prompt is hidden, the title, description and image text never come from it. An untitled creation uses the model name. The page itself does show the name, and the share dialog says so.
 
 ## Measurement
 
@@ -407,6 +432,6 @@ Track the share of new accounts that reach a first result, the time it takes, co
 
 ## Open questions
 
-- **Legal:** whether gifts count as stored value, the reward terms, and which models need a check.
+- **Legal:** whether gifts count as stored value, the reward terms, what happens to a gift after a refund or dispute, and which models need a check.
 - **Runway:** whether a refused result gives its credits back, since its own pages differ, and how the signed-in playground behaves today.
-- **Product:** the allowance, gift and reward amounts are illustrative and need testing.
+- **Product:** the allowance, gift limits and reward amounts are illustrative and need testing.
