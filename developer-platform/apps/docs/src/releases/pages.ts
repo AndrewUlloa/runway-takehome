@@ -110,7 +110,7 @@ const indexVersions = versionsOf(ROUTES.releases, RELEASE_LANGS);
 const indexPages = indexVersions.map(({ lang, path }): Page => {
   const t = translator(lang);
   const title = t("Releases");
-  const description = t("What is new and what to do about it.");
+  const description = t("New models and API changes.");
   const posts = POSTS.map((post) => {
     const { title, summary } = namesOf(post, lang);
     const address = `${localPath(postPath(post.slug), lang)}.md`;

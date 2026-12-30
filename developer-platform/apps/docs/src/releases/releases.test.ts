@@ -1,5 +1,6 @@
 import { readdirSync } from "node:fs";
 import { LANGS, LOCALES } from "@repo/shared/content/locales";
+import { PRESETS } from "@repo/shared/sim/presets";
 import { describe, expect, it } from "vitest";
 import { findPage } from "../content/pages";
 import { CATEGORIES, CHANGES, DAYS_OF_CHANGES, wordsOfChange } from "./changes";
@@ -35,14 +36,34 @@ describe("release posts and the changelog", () => {
     }
   });
 
+  it("opens the right model from Try in Playground", () => {
+    const links = CHANGES.flatMap(({ runway: { body } }) =>
+      [...body.matchAll(/\[Try in Playground\]\(([^)]+)\)/g)].map(
+        ([, to]) => to,
+      ),
+    );
+    expect(links).not.toHaveLength(0);
+    expect(links).toContain("/playground/aleph2");
+    for (const to of links)
+      expect(to).toMatch(
+        /^(\/playground\/[\w.]+|https:\/\/dev\.runway\.com\/endpoints\/\w+\?modelId=[\w.]+)$/,
+      );
+  });
+
   it("shows Runway's own words in English, with links that work here", () => {
     const unlinked = (text: string) => text.replaceAll(/\]\([^)]*\)/g, "]");
     for (const change of CHANGES) {
       const { body } = change.runway;
       expect(unlinked(source)).toContain(unlinked(body));
       expect(wordsOfChange(change, "en").text).toBe(body);
-      for (const [, to] of body.matchAll(/\]\((\/[^)#]*)/g))
-        expect(findPage(to), `${change.runway.id}: ${to}`).toBeDefined();
+      for (const [, to] of body.matchAll(/\]\((\/[^)#]*)/g)) {
+        const model = to.split("/playground/")[1];
+        if (model)
+          expect(PRESETS.map(({ draft }) => draft.request.model)).toContain(
+            model,
+          );
+        else expect(findPage(to), `${change.runway.id}: ${to}`).toBeDefined();
+      }
     }
     const ids = CHANGES.map(({ runway }) => runway.id);
     expect(new Set(ids).size).toBe(ids.length);

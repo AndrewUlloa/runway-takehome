@@ -32994,11 +32994,11 @@
       "fr": "Vidéo que vous envoyez",
       "pt-br": "Vídeo que você envia"
     },
-    "What is new and what to do about it.": {
-      "ja": "新しくなったことと、必要な対応。",
-      "ko": "새로운 내용과 해야 할 일.",
-      "fr": "Ce qui est nouveau, et ce qu’il faut faire.",
-      "pt-br": "O que há de novo e o que fazer a respeito."
+    "New models and API changes.": {
+      "ja": "新しいモデルとAPIの変更をお知らせします。",
+      "ko": "새로운 모델과 API 변경 사항을 알려 드립니다.",
+      "fr": "Nouveaux modèles et changements de l’API.",
+      "pt-br": "Novos modelos e mudanças na API."
     },
     "When a preview looks right, send its task ID as `draftTaskId` to text to video. The 1080p clip uses the same prompt, frames and settings.": {
       "ja": "プレビューに問題がなければ、そのタスクIDを`draftTaskId`として、テキストから動画へのエンドポイントに送ります。1080pのクリップには、同じプロンプト、フレーム、設定が使われます。",
