@@ -603,6 +603,23 @@ DR36 is fixed. Checked in the exports of 01:29 UTC: BIL-2-06 at 390 and 320, BIL
 
 **Why.** California requires renewal terms, including how to cancel, "in visual proximity" to the request for consent: [section 17602(a)(1)](https://california.public.law/codes/business_and_professions_code_section_17602) and [section 17601](https://california.public.law/codes/business_and_professions_code_section_17601), read through a page reader on a third-party copy. The law covers people buying for personal, family or household use. Whether it reaches top-ups or developers is unclear (C11), so this is our design rule, and a lawyer should confirm the legal need.
 
+### Console, changed terms (December 30, 2026)
+
+Files: ACC-4 and R3-ACC-4, exported around 01:37 UTC. Viewed in dark: ACC-4-01 at 1440, ACC-4-01 to 03, 06 to 12, both Home notices, and R3-ACC-4-01 to 03 at 390. The loading, offline, tablet and light versions were not viewed. The full text in the markup was searched, not read in full.
+
+| ID | Level | Screen | Change |
+| --- | --- | --- | --- |
+| DR41 | Must fix | Before the date: ACC-4-01 to 03, R3-ACC-4-01 and 02 | "Nothing changes before then" doesn't say what happens after. Say it beside the box: "If you don't agree by March 1, the playground, new keys and buying credits pause. Existing keys and autobilling keep working. Under our terms, using them after that date counts as accepting." For prices: "...Autobilling pauses too. Existing keys keep working at the old prices." For autobilling: "...Autobilling pauses too. Existing keys keep working. Under our terms, using them after that date counts as accepting, but it doesn't turn autobilling back on." |
+| DR42 | Must fix | After the date: ACC-4-10 and 11 | Agreeing turns autobilling back on. The sample balance of 12,480 is below the 15,000 threshold, so it also leads to a charge, and nothing says so. Above the button, add the autobilling line (C11, DR35), then "You're below that now, so we'll charge $217.75, including tax, at the next hourly check." |
+| DR43 | Must fix | After the date: ACC-4-10 and 11 | "We never charge you under terms you haven't agreed to" is a promise that ACC-4-09 breaks, because autobilling continues there without a tick. Use "Paused, because the new terms change what we charge." For the autobilling version: "Paused, because the new terms change when we charge your card." |
+| DR44 | Must fix | After the date, organization | Only the individual versions are drawn. Draw two: nobody has accepted for Northlight, so it is paused for everyone, and Northlight has accepted but this member hasn't, so it is paused for them only. |
+| DR45 | Should fix | The arbitration line | Give the last date and the address: "You can reject this change by mailing us a letter by March 31, 2027. Agreeing here doesn't give up that right. How to reject it". The link leads to the section with the address. Remove the line after that date. |
+| DR46 | Should fix | The box | Only the Terms of Use changed, so ask only for them: "I agree to the updated Terms of Use." The playground does this. Add the Usage Policy only if it changed, or if the person never accepted it. |
+| DR47 | Should fix | Price change | "The price before March 1" is hard to follow. Use "Until you agree, your keys use the old price." |
+| DR48 | Should fix | Deleting outputs, sample | "We delete outputs after 30 days" reads as a fact about Runway, and other screens say API results are kept for 24 to 48 hours. Use a sample that doesn't state a current Runway practice. |
+
+"Not now" is right. It needn't say "Decline", because nothing is refused for good and the consequences are shown (T4). The box starts unticked, the button repeats its words, the earlier version is linked, and the page says that the full document applies. An owner or admin confirms that they may accept for the organization, and a member accepts only for themselves (T8). Enterprise organizations never see these pages (T10), and the console spec should say so.
+
 ## Design review checklist
 
 Reviews of finished designs will check these:
