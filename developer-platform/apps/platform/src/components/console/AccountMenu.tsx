@@ -34,6 +34,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { PageLanguageSubmenu } from "../PageLanguageMenu";
 
 interface Props {
   /** In the phone menu, which has its own theme control. */
@@ -110,7 +111,10 @@ export const AccountMenu = localized(function AccountMenu({ phone }: Props) {
         )}
         {!phone && (
           <>
-            <ThemeMenuSwitch />
+            <div className="flex items-center pe-2">
+              <ThemeMenuSwitch />
+              <PageLanguageSubmenu />
+            </div>
             <DropdownMenuSeparator />
           </>
         )}

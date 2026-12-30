@@ -546,7 +546,6 @@ main:has(.auth) {
 
   .shell[data-rail] .site-header {
     --header-gap: var(--space-8);
-    padding-inline-end: var(--space-6);
   }
 
   .empty > [data-slot="button"],

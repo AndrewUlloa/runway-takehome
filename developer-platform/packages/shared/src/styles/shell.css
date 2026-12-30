@@ -44,7 +44,8 @@
   /* The tap area of the last button is wider than its icon. The part past the
    * edge of the screen would make the page wider. */
   overflow-x: clip;
-  padding-inline: var(--header-inset);
+  /* The last button ends where the panel does. */
+  padding-inline: var(--header-inset) var(--gutter);
   background: var(--color-bg-base);
   white-space: nowrap;
 }
@@ -143,15 +144,7 @@
   margin-inline-start: auto;
 }
 
-/* The globe and what follows it keep 8 px between them, whatever the header's
-   own gap is. */
-.language-trigger {
-  display: flex;
-  flex: none;
-}
-
-.language-trigger,
-.site-header .language-trigger ~ *,
+/* The buttons keep 8 px between them, whatever the header's own gap is. */
 .site-actions + .site-actions {
   margin-inline-start: calc(var(--space-8) - var(--header-gap));
 }
@@ -275,13 +268,13 @@ a.nav-item {
 }
 
 /* The side padding leaves out the buttons' own 13 px, so their words line up
-   with the header. */
+   with the header, and the globe ends where the panel does. */
 .site-footer {
   grid-column: 1 / -1;
   display: flex;
   align-items: center;
   gap: var(--space-8);
-  padding-inline: calc(var(--space-24) - 13px);
+  padding-inline: calc(var(--space-24) - 13px) var(--gutter);
   background: var(--color-bg-base);
 }
 
@@ -290,7 +283,15 @@ a.nav-item {
   --color-text-primary: var(--color-text-secondary);
 }
 
-.footer-theme {
+/* The theme control, with the globe to its right. */
+.preferences {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.site-footer > .preferences {
   margin-inline-start: auto;
 }
 
@@ -313,7 +314,7 @@ a.nav-item {
     padding-block: var(--space-8) var(--space-12);
   }
 
-  .sidebar + .site-footer .footer-theme {
+  .sidebar + .site-footer > .preferences {
     margin-inline-start: 13px;
   }
 
@@ -506,6 +507,14 @@ a.nav-item {
   border-block-start: 1px solid var(--color-border-default);
 }
 
+/* Longer translations of the last button stay on the smallest phones' screens. */
+@media (width < 360px) {
+  .menu-foot,
+  .menu-foot > .preferences {
+    gap: 0;
+  }
+}
+
 @media (width < 768px) {
   /* Always half of the page padding, so the frame's border shows at both sides. */
   .shell {
@@ -531,7 +540,7 @@ a.nav-item {
   }
 
   .site-footer {
-    padding-inline: 3px;
+    padding-inline: 3px var(--gutter);
   }
 }
 

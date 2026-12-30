@@ -8,7 +8,7 @@ import { THEME_CHOICES, themeSwitch, themeSwitchItem } from "./ThemeSwitch";
 export function ThemeMenuSwitch() {
   const { t } = useText();
   return (
-    <Menu.Group className="flex items-center justify-between gap-4 px-2 py-1">
+    <Menu.Group className="flex flex-1 items-center justify-between gap-4 px-2 py-1">
       <Menu.GroupLabel className="text-secondary text-text-secondary">
         {t("Theme")}
       </Menu.GroupLabel>

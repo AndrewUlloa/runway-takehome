@@ -118,15 +118,9 @@
 
 /* The menu button stays on the smallest phones' screens. */
 @media (width < 360px) {
-  .site-header .search-trigger,
   .site-header .ask-trigger,
-  .site-header .language-trigger,
-  .site-header .language-trigger ~ .menu-button {
+  .site-header .ask-trigger ~ .menu-button {
     margin-inline-start: calc(var(--header-gap) * -1);
-  }
-
-  .site-header .search-trigger {
-    margin-inline-start: calc(var(--space-12) - var(--header-gap));
   }
 }
 

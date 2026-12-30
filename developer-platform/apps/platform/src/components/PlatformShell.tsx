@@ -9,7 +9,7 @@ import { ShellBehavior } from "./ShellBehavior";
 
 type Props = Omit<
   ComponentProps<typeof Shell>,
-  "languageMenu" | "themeSwitch"
+  "languageMenu" | "phoneLanguageMenu" | "themeSwitch"
 > & {
   /** The page's address in English, for the language menu. The console finds its own. */
   route?: string;
@@ -19,16 +19,14 @@ type Props = Omit<
 export function PlatformShell({ route, ...props }: Props) {
   const { lang } = props;
   const words = wordsFor(lang);
+  const globe = <PageLanguageMenu lang={lang} route={route} words={words} />;
   return (
     <>
       <Shell
         home={localPath(ROUTES.home, lang)}
         {...props}
-        languageMenu={
-          <div className="language-trigger">
-            <PageLanguageMenu lang={lang} route={route} words={words} />
-          </div>
-        }
+        languageMenu={globe}
+        phoneLanguageMenu={globe}
         themeSwitch={<ThemeSwitch words={words} />}
       />
       <ShellBehavior />
