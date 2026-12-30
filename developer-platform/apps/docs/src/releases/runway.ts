@@ -3,6 +3,7 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { absolute } from "@repo/shared/content/site";
+import { PRESETS } from "@repo/shared/sim/presets";
 import { Marked } from "marked";
 import source from "./runway-changelog.md?raw";
 
@@ -33,8 +34,12 @@ const PARTS = new Map<string, string>([
 function addressOf(to: string, models: readonly string[]): string {
   const known = PARTS.get(to);
   if (known) return known;
-  if (to.startsWith("https://dev.runway.com/endpoints/"))
-    return ROUTES.playground;
+  // Our playground opens a few models. The others stay on Runway's.
+  const playable = to.startsWith("https://dev.runway.com/endpoints/")
+    ? to.split("modelId=")[1]
+    : undefined;
+  if (PRESETS.some(({ draft }) => draft.request.model === playable))
+    return `${ROUTES.playground}/${playable}`;
   if (!to.startsWith("/")) return to;
   const endpoint = /paths\/~1v1~1(?:recipes~1)?(\w+)\//.exec(to)?.[1];
   if (endpoint) return `/api/${endpoint.replaceAll("_", "-")}`;
