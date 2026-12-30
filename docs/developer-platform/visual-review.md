@@ -118,7 +118,7 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 
 | Flow or surface | Files checked | 390 | 768 | 1440 | Open findings |
 | --- | --- | --- | --- | --- | --- |
-| DOC-1 to DOC-9 | Round 2, 426 files, dark and light, 30 December 2026 | Pass | Pass | Pass | Second review points 1 to 5, all small |
+| DOC-1 to DOC-9 | Round 2, 426 files, dark and light, 30 December 2026 | Pass | Pass | Pass | Second review points 1 to 6, all small |
 | KEY-1 | Round 4, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
 | ACC-1, ACC-2, ACC-9, PRJ-1, Home | Round 5, dark and light, 30 December 2026 | Pass | Pass | Pass | None |
 | BIL-1 | Round 4, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
@@ -335,7 +335,7 @@ The docs shell, measured: 16 px corners and a 1 px border. At 1440 and 768 it st
 
 426 files, exported at 02:30 to 02:33, plus the cover and the 11 page overviews. All page types, menus, states, languages, analytics pages and Ask AI screens were viewed, most in one theme at reading size. The other theme was viewed smaller or checked by size only. Every dark and light pair has the same size.
 
-The three findings from 29 December are fixed. Five small points are open:
+The three findings from 29 December are fixed. Six small points are open:
 
 | # | Check | Finding | Expected |
 | --- | --- | --- | --- |
@@ -344,6 +344,7 @@ The three findings from 29 December are fixed. Five small points are open:
 | 3 | V12 | "Seedance 2.6 makes 30-second video in 4K" breaks after "30-" on the Releases cards at 390, 768 and 1440, and in the previous link of the release post at 390 | "30-second" stays on one line |
 | 4 | V13 | DOC-7, Sending: the button stays blue, and Yes, No, the reasons and the note look usable. In the console a busy button is gray with "…" and the fields are off | The console pattern |
 | 5 | V12 | `DOC-9-ask-ai-french-768-light`: the field text is cut to "Une question sur le guide de démar…". It fits at 390 and 1440 | A shorter text, or one that fits |
+| 6 | V13 | English dates put the day first in the docs ("21 December 2026") and the month first in the emails and playground documents ("December 21") | One order on every surface. Month first matches the American spelling used elsewhere |
 
 Passes: the rounded shell while scrolling, the fades on the side navigation, the one-row footer from 768 up, the signed-in menus, the expired email link, the video result states and the analytics totals. The page overviews match the artboard list, with one row for each group and no overlaps.
 
