@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: 30 flows reviewed, 24 pass and 6 fail.** ACC-1, ACC-2, ACC-9, PRJ-1 to PRJ-4, KEY-1, KEY-4, USE-1, USE-3, BIL-1, BIL-4, POL-1, ENT-3 to ENT-5, DOC-2, DOC-3, DOC-6, DOC-7 and PLY-2 to PLY-4 pass. ENT-2, DOC-1, DOC-4, DOC-5, PLY-1 and PLY-5 fail. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
+**Specs: all 63 flows pass. Emails: 40 of the 41 flows that send one pass, and ENT-1 needs a pilot notice. Designs: 33 flows reviewed, 28 pass and 5 fail.** ACC-1 to ACC-3, ACC-9, PRJ-1 to PRJ-4, KEY-1, KEY-4, USE-1, USE-3, BIL-1, BIL-4, POL-1, INT-1, ENT-2 to ENT-5, DOC-2 to DOC-4, DOC-6, DOC-7 and PLY-2 to PLY-4 pass. ENT-1, DOC-1, DOC-5, PLY-1 and PLY-5 fail. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -139,7 +139,7 @@ How closely I looked: every page type and nearly every state at 390 in one theme
 | DOC-1 | Fail | S5, S9 to S14. The video result's playing, failed and cancelled states are still to come |
 | DOC-2 | Pass | |
 | DOC-3 | Pass | S15, S16 |
-| DOC-4 | Fail | S17 to S21 |
+| DOC-4 | Pass | S17 to S21 fixed in the built pages. The drawings still show the old version |
 | DOC-5 | Fail | S22, S23 |
 | DOC-6 | Pass | |
 | DOC-7 | Pass | |
@@ -154,11 +154,11 @@ How closely I looked: every page type and nearly every state at 390 in one theme
 | S14 | Minor | `DOC-1-site-menu-open` | The signed-in menu isn't drawn below 1440 | The 390 and 768 menus show Log in and Get an API key. Console appears only in the 1440 no credits screen | Draw the signed-in menu footer |
 | S15 | Minor | `DOC-3-model-list`, docs home | The count of 89 models doesn't match the source | A stored copy of Runway's models page, read by a summarizing tool, gave 91 IDs, two of them without a listed price | Recount, and say what is counted |
 | S16 | Minor | `DOC-3-model-restricted`, `DOC-3-model-list-restricted` | An admin turns models off, but R1 has one owner and no other admin | Teams arrive in R3. The model page also drops limits, sizes and code, although it says "You can read about it" | Mark both as R3, and keep the full page under the notice |
-| S17 | Major | All DOC-4 Get updates boxes | The sign-up promise doesn't match the email | The page says "One email when something ships. No marketing" and "New posts go to". The email is a monthly digest, classed as promotional | "One email a month about what shipped", and drop "No marketing" |
-| S18 | Major | `DOC-4-changelog-check-email` | An expired confirmation link has no screen | The link lasts 24 hours. The email itself was missing too, and now exists as DOC-4b at `f717c20` | Draw an expired link state that sends a new one |
-| S19 | Major | `DOC-4-changelog-subscribed` | Change topics leads nowhere | No topics screen is drawn, and the digest has no topics | Remove it, or draw it and add topics to the email |
-| S20 | Minor | `DOC-4-release-post` | Previous names a post that isn't in the list | "Seedance 2.6 on Runway Dev" is "Seedance 2.6 makes 30-second video in 4K" on Releases | Use the same title |
-| S21 | Minor | `DOC-4-changelog-default` | "Every change" leaves changes out | The list goes from 17 to 14 December, then to 3 December. Runway's changelog has entries on 16, 15, 11, 8 and 7 December | Add them, or label the list as a sample |
+| S17 | Major | All DOC-4 Get updates boxes | The sign-up promise doesn't match the email | The page says "One email when something ships. No marketing" and "New posts go to". The email is a monthly digest, classed as promotional | "One email a month about what shipped", and drop "No marketing". **Fixed December 30, PR 27** |
+| S18 | Major | `DOC-4-changelog-check-email` | An expired confirmation link has no screen | The link lasts 24 hours. The email itself was missing too, and now exists as DOC-4b at `f717c20` | Draw an expired link state that sends a new one. **Fixed December 30, PR 27** |
+| S19 | Major | `DOC-4-changelog-subscribed` | Change topics leads nowhere | No topics screen is drawn, and the digest has no topics | Remove it, or draw it and add topics to the email. **Fixed December 30, PR 27** |
+| S20 | Minor | `DOC-4-release-post` | Previous names a post that isn't in the list | "Seedance 2.6 on Runway Dev" is "Seedance 2.6 makes 30-second video in 4K" on Releases | Use the same title. **Fixed December 30, PR 27** |
+| S21 | Minor | `DOC-4-changelog-default` | "Every change" leaves changes out | The list goes from 17 to 14 December, then to 3 December. Runway's changelog has entries on 16, 15, 11, 8 and 7 December | Add them, or label the list as a sample. **Fixed December 30, PR 27** |
 | S22 | Major | `DOC-5-guide-out-of-date` | The outdated translation is drawn in English | The notice says "The English page is newer" above an English page, so the state can't be judged | Draw it in French, with the translation's own date and a French notice |
 | S23 | Minor | Every R1 header, menu and footer | The language menu appears before its release | DOC-5 is R3 | Delivery decided: the drawings keep the menu, and the R1 build leaves it out. Closes when the docs handoff document says so |
 
@@ -182,11 +182,14 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 | POL-1 | Pass | |
 | PRJ-2 (R2) | Pass | T44 to T47 fixed |
 | PRJ-3 (R2) | Pass | T47 fixed |
-| PRJ-4 (R2) | Pass | T52, T53, T54 |
-| ENT-2 (R4) | Fail | T55, T56, T57 |
-| ENT-3 (R4) | Pass | T49 open. T50 and T51 fixed |
-| ENT-4 (R4) | Pass | T56, T58 |
-| ENT-5 (R4) | Pass | T49 open. T48 fixed |
+| PRJ-4 (R2) | Pass | T52 to T54 fixed |
+| INT-1 (R2) | Pass | T59 |
+| ACC-3 (R3) | Pass | T63 |
+| ENT-1 (R4) | Fail | T61, T62 |
+| ENT-2 (R4) | Pass | T60 open. T55 to T57 fixed |
+| ENT-3 (R4) | Pass | T49 to T51 fixed |
+| ENT-4 (R4) | Pass | T56 and T58 fixed |
+| ENT-5 (R4) | Pass | T48 and T49 fixed |
 
 Delivery decided T18: in R1, hide Rotate, Change cap and autobilling. They appear in R2 with KEY-3, KEY-7 and BIL-2. A leaked key in R1 offers a replacement key, then Disable. BIL-4 with autobilling on (T14) moves to R2, and a leak reported by a teammate (T16) moves to R3. T18 closes when the screens no longer show those links.
 
@@ -211,6 +214,10 @@ T6 is withdrawn. The concept label is no longer required: [legal's plan](legal.m
 **First review of PRJ-2, PRJ-3, ENT-3 and ENT-5, December 30, 2026: PRJ-3 and ENT-3 pass, PRJ-2 and ENT-5 fail.** Correct: the key counts, the 80% and reached cap numbers against emails LIM-1g and LIM-1h, and the archive list. In the contract screens I recomputed every total from 5,900 credits a day. The run-out date, the shares by project, the extra use and its three invoices all add up. The dates for notice, 30 days overdue and 11 days' notice follow the flow map. I read every numbered dark state at 390, and compared a sample at 1440 and in light at 390 as thumbnails. I didn't open 768, 320, the drafts or the scroll views.
 
 **Recheck, and first review of PRJ-4, ENT-2 and ENT-4, December 30, 2026: PRJ-2, PRJ-4, ENT-4 and ENT-5 pass, ENT-2 fails.** T44 to T48, T50 and T51 are fixed. Correct in PRJ-4: the ID rule, allowed and blocked models, the credit limits, fallback, the free test and the code sample, all against Runway's docs and SDK 4.32.0. Correct in ENT-2 and ENT-4: connecting locks nobody out, keys that break a rule are listed with a date before anything changes, API keys work when the provider is down, and the request for access lasts 7 days, as in email ACC-8i. I read most dark states at 390 and a few at 1440 and in light. I didn't open PRJ-2-23 to 25, ENT-2-03, 05 and 21, five PRJ-4 states, 768, 320, the drafts or the scroll views.
+
+**First review of INT-1, ENT-1 and ACC-3, and recheck of ENT-2, ENT-4 and PRJ-4, December 30, 2026: all pass except ENT-1.** Runway's context page names no webhooks and says to poll, and I found none in the part of its API description I could read, so INT-1 is rightly marked Proposed. In INT-1 the retry times, the 24 hours before a pause and the 212 missed deliveries agree with each other and with email INT-1. In ENT-1 the contract numbers match ENT-3 and the emails. ACC-3 covers every case in the flow map. I read most dark states at 390, and didn't open 1440, 768, 320, light or the drafts for these.
+
+**DOC-4 recheck, December 30, 2026: pass.** I built PR 27 at `9d7feaa` and clicked through it at 390. Both Get updates boxes go through sent, expired, new link, subscribed and unsubscribed. The previous and next names match all seven posts. The changelog holds 107 entries on 75 dates, the same totals as Runway's page, and the dates since September match one by one.
 
 T36 closed in the emails at `4bf9457`. BIL-4a now has 15,300 credits and BIL-4b 2,100, at 2,180 a day, in all five languages. I read the source changes and didn't rebuild the emails.
 
@@ -257,16 +264,22 @@ T1 to T5, T7 to T9 and T11 are fixed. T10 is fixed in the console spec at `d9191
 | T46 | Major | PRJ-2 | The time to restore differs | The screens say 30 days, and `PRJ-2-13` says February 21, 2027. The email says "at any time". The screens don't say what happens after 30 days. The email counts 2 keys, and the console's sample data has 3 | **Decided by product at `957aaae`, marked Proposed:** no time limit. The email's sentence is right and only its key count, a minor point, changes. The screens still have to drop the 30 days and the February 21 date. **Fixed December 30** |
 | T47 | Minor | PRJ-2, PRJ-3 | A few answers aren't drawn | Rename project: empty, already used, saved, failed. Restore, add, rename and remove environment: saving and failed. A cap of 0. After a restore the environments say "No keys yet", though the old keys are still listed as off | Draw or describe them, and say "No working keys". **Fixed December 30** |
 | T48 | Major | ENT-5 | A part dispute hides what is still owed | `ENT-5-06-dispute` agrees to $3,200 and says it can be paid now. `ENT-5-07-disputed` has no way to pay it, marks the whole $4,000 "In review", and says requests still work. The flow map allows suspension for an undisputed fee, so the $3,200 can still stop access | Say "$3,200 is still 12 days overdue", with Pay $3,200. **Fixed December 30** |
-| T49 | Minor | ENT-3, ENT-5 | The emails and screens describe different contracts | Emails: INV-2041 is $12,400, due January 15, and the contract ends June 30. Screens: $4,000, due December 17, and May 16. The console sample data says $48,000 | Use the screens' set. Its 2,000,000 credits at $0.008 is $16,000 in four invoices, and every total follows from it |
+| T49 | Minor | ENT-3, ENT-5 | The emails and screens describe different contracts | Emails: INV-2041 is $12,400, due January 15, and the contract ends June 30. Screens: $4,000, due December 17, and May 16. The console sample data says $48,000 | Use the screens' set. Its 2,000,000 credits at $0.008 is $16,000 in four invoices, and every total follows from it. **Fixed December 30** |
 | T50 | Minor | ENT-3 | The hard cap can't be removed on any screen | `ENT-3-06` says "raises the cap or removes it". Only setting one is drawn. A number below what is already used isn't drawn either | Draw Change hard cap with Remove, and the low number warning. **Fixed December 30** |
 | T51 | Minor | ENT-3 | Offline still offers changes | In `ENT-3-17-offline`, Set a hard cap, Change and Review look active. `PRJ-2-18-offline` turns them off | Turn them off and say why. **Fixed December 30** |
-| T52 | Minor | PRJ-4 | The help text names the wrong field | The list and the router page say to use the ID "in place of a model name". Runway takes it as `configId` on `/v1/generate/video`, `image` or `audio`, and that call has no `model` field. The code sample beside it is right | "Send it as `configId`" |
-| T53 | Minor | PRJ-4 | The Thumbnails router contradicts itself | The list says all models except 2, and 86 requests in 7 days. `PRJ-4-23` says all models, and no requests in 30 days | Use one set |
-| T54 | Minor | PRJ-4 | A few answers aren't drawn | Saving, not saved, test failed, and empty name. It isn't clear if Test uses changes that aren't saved yet. Runway's optional description isn't offered | Draw or describe them |
-| T55 | Major | ENT-2 | A recovery code alone logs someone in as an owner | `ENT-2-23` asks for one eight-character code and nothing else. It doesn't say which account or organization, and `ENT-2-24` has no limit on wrong codes. A guest needs a password and a second step, so the most powerful account has the weakest login | Show the owner's email, add a second check such as a code sent to it, and draw too many tries. Record the use in the audit log and tell the other owners |
-| T56 | Major | ENT-2, ENT-4 | Nobody chooses what a new person gets | `ENT-4-05` and email ENT-4 give a first login the Developer role, and `ENT-4-05` adds two projects. No step or setting in ENT-2 sets the role or the projects | Add "New people join as" with a role and projects to Security, or to step 3. Suggest Viewer as the default |
-| T57 | Minor | ENT-2 | Smaller gaps | Not drawn: a metadata link that can't be read, Edit provider, turning the requirement off, Replace codes, and Move the date. `ENT-2-25` suggests passwords, but has no button for it. `ENT-2-06` promises an email that isn't in the email list. The audit log never shows Okta being connected, and `ENT-2-16` drops the December 29 login changes. `ENT-2-14` shows no expiry on Production web, Mobile app and Load test, but the key list shows 90, 183 and 45 days left | Draw or describe them, and use one set of key dates |
-| T58 | Minor | ENT-4 | The way in isn't drawn | `ACC-2-01` rightly hides single sign-on until R4. No R4 version of the login page leads to `ENT-4-01` | Draw the R4 login page with the link |
+| T52 | Minor | PRJ-4 | The help text names the wrong field | The list and the router page say to use the ID "in place of a model name". Runway takes it as `configId` on `/v1/generate/video`, `image` or `audio`, and that call has no `model` field. The code sample beside it is right | "Send it as `configId`". **Fixed December 30** |
+| T53 | Minor | PRJ-4 | The Thumbnails router contradicts itself | The list says all models except 2, and 86 requests in 7 days. `PRJ-4-23` says all models, and no requests in 30 days | Use one set. **Fixed December 30** |
+| T54 | Minor | PRJ-4 | A few answers aren't drawn | Saving, not saved, test failed, and empty name. It isn't clear if Test uses changes that aren't saved yet. Runway's optional description isn't offered | Draw or describe them. **Fixed December 30** |
+| T55 | Major | ENT-2 | A recovery code alone logs someone in as an owner | `ENT-2-23` asks for one eight-character code and nothing else. It doesn't say which account or organization, and `ENT-2-24` has no limit on wrong codes. A guest needs a password and a second step, so the most powerful account has the weakest login | Show the owner's email, add a second check such as a code sent to it, and draw too many tries. Record the use in the audit log and tell the other owners. **Fixed December 30** |
+| T56 | Major | ENT-2, ENT-4 | Nobody chooses what a new person gets | `ENT-4-05` and email ENT-4 give a first login the Developer role, and `ENT-4-05` adds two projects. No step or setting in ENT-2 sets the role or the projects | Add "New people join as" with a role and projects to Security, or to step 3. Suggest Viewer as the default. **Fixed December 30** |
+| T57 | Minor | ENT-2 | Smaller gaps | Not drawn: a metadata link that can't be read, Edit provider, turning the requirement off, Replace codes, and Move the date. `ENT-2-25` suggests passwords, but has no button for it. `ENT-2-06` promises an email that isn't in the email list. The audit log never shows Okta being connected, and `ENT-2-16` drops the December 29 login changes. `ENT-2-14` shows no expiry on Production web, Mobile app and Load test, but the key list shows 90, 183 and 45 days left | Draw or describe them, and use one set of key dates. **Fixed December 30** |
+| T58 | Minor | ENT-4 | The way in isn't drawn | `ACC-2-01` rightly hides single sign-on until R4. No R4 version of the login page leads to `ENT-4-01` | Draw the R4 login page with the link. **Fixed December 30** |
+| T59 | Minor | INT-1 | Small points | "Your server compares the secret with our signature" isn't how it works: the server uses the secret to check the signature. No link shows how. A later try keeps the first try's `webhook-timestamp`, so a server that rejects old messages would refuse it. After leaving `INT-1-30`, nothing offers Send all 212 again. Edit not saved isn't drawn | "Use the secret to check our signature", with a link to the guide. Use a new timestamp for each try. Keep the missed count and button in Details |
+| T60 | Minor | ENT-2 | Screens promise emails that don't exist | `ENT-2-25` and `ENT-2-34` say the owners and admins were emailed, `ENT-2-31` emails a new date, and `ENT-2-33` sends a code. None is in the email list. New people can also join as Admin with no warning | Add the emails, or reuse ones that exist. Warn on Admin, or leave it out |
+| T61 | Major | ENT-1, emails | A pilot can stop someone's app with no email | `ENT-1-18` warns 5 days before, but only in the console. After June 16, or when the credits run out, requests fail with `402`. Product's rule is that people hear about it before a request fails | Add emails for a pilot that is ending, one that is low on credits, and one that has ended |
+| T62 | Minor | ENT-1 | Samples and names differ | Setup shows Okta required and Production web created by June 2026. ENT-2 connects Okta on December 29, and the key's page says September 30. The email says billing contact, the screen says invoice contact. Pilot credits running out before the end date isn't drawn | Use one timeline and one name, and draw or describe the last one |
+| T63 | Minor | ACC-3 | Small points | The invitation ends January 5 on screen and January 20 in the email. Jonas joined on December 22 on screen and January 6 in the email, but created a key on December 16 in the audit log. "Create an account" should be "Sign up", and "cancelled" is spelled "canceled" elsewhere | One set of dates and words |
+| T64 | Minor | Emails KEY-5d, KEY-6 | Two sample keys don't fit the console | Old test now ends in b310, which is Batch tests in `ENT-2-14`. In KEY-6 Render worker is used on January 12, but the console has it expiring around January 7 | A new ending for Old test, and another key or date in KEY-6 |
 
 To confirm: the support form shows `INTERNAL.BAD_OUTPUT.CODE01`. My reading tool reports the common code as `INTERNAL.BAD_OUTPUT.01`. Check it on the task failures page.
 
@@ -333,6 +346,8 @@ The member and admin-request states are in R3, so they don't count against R1. S
 
 ### Emails
 
+**Update at `c9b8d5c`, December 30, 2026: 40 of 41 pass.** ENT-1 gained a pilot in the console, and no email says that it is ending (T61). T46 and T49 are fixed in the emails.
+
 **All 41 flows pass at `f717c20`, December 29, 2026.** That version adds DOC-4b, which confirms a subscription and closes the email half of S18. It also gives the retiring model emails made-up names. There are now 123 emails, and nine have a second version for Developers who opted in. I built them from source, read every change and new email in English, and compared the numbers and links in the other four languages, which match. Every HTML file carries the concept label.
 
 | Finding | Status at `f717c20` |
@@ -349,7 +364,7 @@ Correct: warning levels, the three payment attempts 24 hours apart, tier numbers
 
 | Flows | Emails at `74f1ae7` |
 | --- | --- |
-| ACC-1, ACC-2, ACC-5, ACC-7, ACC-8, ACC-9, DOC-4, PLY-2, PLY-7, PLY-9, PRJ-2, KEY-1, KEY-3 to KEY-7, USE-2, USE-5, BIL-1, BIL-2, BIL-5, POL-2, ENT-1 to ENT-5, INT-1, INT-3 | Pass |
+| ACC-1, ACC-2, ACC-5, ACC-7, ACC-8, ACC-9, DOC-4, PLY-2, PLY-7, PLY-9, PRJ-2, KEY-1, KEY-3 to KEY-7, USE-2, USE-5, BIL-1, BIL-2, BIL-5, POL-2, ENT-2 to ENT-5, INT-1, INT-3 | Pass |
 | POL-3 | Fail, M1 |
 | ACC-3, ACC-6 | Fail, M2. ACC-6 also M6 |
 | ACC-4 | Fail, M3 |
