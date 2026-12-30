@@ -219,6 +219,9 @@ function Workspace({
     setAsking(false);
     setView("result");
     show(to(ROUTES.playground), `run=${next.id}`);
+    // Phones scroll the whole page, so Result would open part of the way down.
+    if (matchMedia("(width < 768px)").matches)
+      requestAnimationFrame(() => scrollTo(0, 0));
   };
 
   const submit = () => {

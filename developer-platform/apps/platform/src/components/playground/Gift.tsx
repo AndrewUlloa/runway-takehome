@@ -1,14 +1,17 @@
 "use client";
 
+import { CopyButton } from "@repo/shared/CopyButton";
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { cn } from "@repo/shared/lib/utils";
+import { giftStatus } from "@repo/shared/sim/gifts";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { useEffect, useRef, useState } from "react";
 import { PolicyText } from "../terms";
 import { STILLS } from "./clips";
-import { GIFT } from "./gifts";
+import { GiftDialog } from "./GiftDialog";
+import { GIFT, giftPath } from "./gifts";
 import { useGate } from "./use-gate";
 import { PANE_BAR } from "./ViewTabs";
 
@@ -21,6 +24,7 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
   const state = useDemo();
   const { gate, gateDialog } = useGate();
   const [claimedHere, setClaimedHere] = useState<"new" | "existing">();
+  const [takingBack, setTakingBack] = useState(false);
   const title = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -29,6 +33,10 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
 
   const amount = credits(GIFT.credits);
   const taken = state?.gifts[code] !== undefined;
+  const now = Date.now();
+  const own = state?.sentGifts.find(
+    (gift) => gift.code === code && giftStatus(gift, now) === "waiting",
+  );
 
   const claim = () => {
     const existing = Boolean(state?.account);
@@ -63,7 +71,8 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
         <PolicyText
           links={["terms"]}
           text={t(
-            "You'll agree to the [Terms of Use] first. After you claim them, these credits never expire.",
+            "You'll agree to the [Terms of Use] first. {name} can take the gift back until you claim it. After that, these credits never expire.",
+            { name: GIFT.firstName },
           )}
         />
       ),
@@ -135,13 +144,45 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
         </div>
       );
     }
+    if (own)
+      return (
+        <div className="grid justify-items-start gap-2">
+          <h1 className={heading} ref={title} tabIndex={-1}>
+            {t("You sent this gift")}
+          </h1>
+          <p className="text-text-secondary">
+            {t(
+              "You can't claim your own gift. Send the link to someone else, or take the credits back.",
+            )}
+          </p>
+          <div className="mt-6 flex flex-wrap gap-2">
+            <Button
+              onClick={() => setTakingBack(true)}
+              size="lg"
+              variant="secondary"
+            >
+              {t("Take back gift")}
+            </Button>
+            <CopyButton
+              label={t("Copy link")}
+              size="lg"
+              text={`${location.origin}${to(giftPath(code))}`}
+              variant="primary"
+            >
+              {t("Copy link")}
+            </CopyButton>
+          </div>
+        </div>
+      );
     if (code !== GIFT.code) {
       return (
         <div className="grid justify-items-start gap-2">
-          <h1 className={heading}>{t("This gift isn't available")}</h1>
+          <h1 className={heading} ref={title} tabIndex={-1}>
+            {t("This gift isn't available")}
+          </h1>
           <p className="text-text-secondary">
             {t(
-              "It may be claimed already or past its date. New accounts still get {count} trial credits.",
+              "It may be claimed already, canceled or past its date. New accounts still get {count} trial credits.",
               { count: "100" },
             )}
           </p>
@@ -202,6 +243,13 @@ export const Gift = localized(function Gift({ code }: { code: string }) {
         <div className={cn(PANE_BAR, "gap-2 md:hidden")}>{claims}</div>
       )}
       {gateDialog}
+      {takingBack && (
+        <GiftDialog
+          code={code}
+          onClose={() => setTakingBack(false)}
+          returnTo={() => title.current}
+        />
+      )}
     </div>
   );
 });
