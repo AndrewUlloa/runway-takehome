@@ -1,12 +1,12 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 00:55 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 01:02 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
 ## How to read this
 
-- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `2b49178`: 36 pages. "Test the live demo site" has now checked this version, and every page passes. Twelve problems were found, one is fixed, and none stops a page from working. Wrong addresses still show a plain page. Buttons and forms were tried mostly in English, and in Chromium only. The table is in `review/live-site.md` in the project files.
+- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `1af6023`: 139 pages in English. "Test the live demo site" has checked all of them, and they open, have no dead links and fit five widths. One problem comes first: if a docs page is open while a new version is published, Ask AI can stop working in that browser, so the fix goes out with the next publish. Wrong addresses still show a plain page, and the French console Home is half in English. Buttons and forms were tried mostly in English, and in Chromium only. The table is in `review/live-site.md` in the project files.
 - **Visual**, **Flow** and **Access.** are the three design reviews. A design is final when all three pass the same version. "Open" means a review is unfinished or waiting on a small fix. "Fail" means a finding has to be fixed first.
 - **Not drawn** means no screen has been submitted for review.
 
@@ -21,8 +21,8 @@ Rules for going live:
 
 | Group | Builder | Blocked by | Next |
 | --- | --- | --- | --- |
-| 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Every page is now built. Home, usage, Requests, projects and low balance (PR 32) are about to be published through PR 35. Log in, reset password, support and key detail (PR 36, `66239cd`) follow. Translations are left. Keyboard, screen reader and zoom checks need the built pages |
-| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility hasn't reviewed the new export | 20 pages are live. The API reference's 75 pages (PR 30) are next. 22 more guides (PR 31) now have the correction to who owns credits and limits, and are ready to publish |
+| 1. Console, first release | Build remaining console pages | Nothing. The Next.js move is live, and all designs pass all three reviews | Home, usage, Requests, projects and low balance are live. Log in, reset password, support and key detail are in the next publish (PR 39). Translations have to be finished and checked, starting with French Home. Keyboard, screen reader and zoom checks need the built pages |
+| 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility hasn't reviewed the new export | 118 pages are live, including the API reference. 91 model pages and the models list (PR 38) are in the next publish. Then recipes, Model Routers and Workflows |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
 | 4. Playground, other pages | Build the working playground | Visual and accessibility reviews of the corrected drawings. In flow, gifts, compare and shared links fail (P18 to P20) | Six pages are built (PR 29). Compare them with the corrected drawings, build Past runs, then publish |
 | 5. Console, later pages | Build remaining console pages | Design, for the rest. Project settings, environments and Model Routers pass all three reviews. Webhooks, API status, retired models, policy and Members wait only for visual. Nine flows have no screens yet, and Design API key console owns all of them | Project settings and Model Routers are built first, then the pages that wait for visual |
@@ -47,14 +47,14 @@ All but the component reference also exist in Japanese, Korean, French and Brazi
 
 | Page | Flow | Visual | Flow review | Access. | Live |
 | --- | --- | --- | --- | --- | --- |
-| Home | ACC-Home | Pass | Pass, reviewed with BIL-4 | Pass | Built, PR 32 |
-| Usage | USE-1 | Pass | Pass | Pass | Built, PR 32 |
-| Log in and reset password | ACC-2 | Pass | Pass | Pass | Built, PR 36 |
-| Contact support | ACC-9 | Pass | Pass | Pass | Built, PR 36 |
-| Create and switch projects | PRJ-1 | Pass | Pass | Pass | Built, PR 32 |
-| Requests and request detail | USE-3, POL-1 | Pass | Pass | Pass | Built, PR 32 |
-| Low and empty balance | BIL-4 | Pass | Pass | Pass | Built, PR 32 |
-| Key detail | KEY-4 | Pass | Pass | Pass | Built, PR 36 |
+| Home | ACC-Home | Pass | Pass, reviewed with BIL-4 | Pass | Live |
+| Usage | USE-1 | Pass | Pass | Pass | Live |
+| Log in and reset password | ACC-2 | Pass | Pass | Pass | Next publish, PR 39 |
+| Contact support | ACC-9 | Pass | Pass | Pass | Next publish, PR 39 |
+| Create and switch projects | PRJ-1 | Pass | Pass | Pass | Live |
+| Requests and request detail | USE-3, POL-1 | Pass | Pass | Pass | Live |
+| Low and empty balance | BIL-4 | Pass | Pass | Pass | Live |
+| Key detail | KEY-4 | Pass | Pass | Pass | Next publish, PR 39 |
 
 ## 2. Docs
 
@@ -66,7 +66,7 @@ The templates are reviewed, not each page. All docs templates share these result
 | Model list and model page | DOC-3 | Pass |
 | Copy for LLMs, search, feedback | DOC-2, DOC-6, DOC-7 | Pass |
 
-The Quickstart and these 20 pages are live:
+The Quickstart and these 20 pages went live first:
 
 - `/` (docs home)
 - `/guides/`: `setup`, `using-the-api`, `choose-a-model`, `ai-tools`, `plugin`, `mcp`, `go-live`, `task-lifecycle`, `limits`, `webhooks`
@@ -75,7 +75,7 @@ The Quickstart and these 20 pages are live:
 - `/api-details/`: `sdks`, `versioning`, `versions/2024-11-06`
 - `/usage/tiers`
 
-The next 22 pages are built in PR 31 (`2e5a6be`). It also corrects live guides, including Usage tiers and Handle limits, and settles the flow review's S10 to S13, S24 and S25. The flow review passes it:
+These 22 pages from PR 31 are live too, and pass flow:
 
 - `/guides/`: `video`, `image`, `audio`, `3d`, `upscale-hdr`, `professional-outputs`, `projects-and-environments`, `api-keys`, `usage-and-performance`, `pricing`, `enterprise`
 - `/assets/inputs`
@@ -99,9 +99,9 @@ All the pages, from product's page map:
 | Manage | Projects and roles, Request tags, Workspace reporting, Pricing, Autobilling, AWS Marketplace, Projects and environments, API keys, Usage and performance, Enterprise |
 | Policies | Attribution, Usage rules by model, Data and retention, Warnings and appeals |
 | Models | One page for each of 91 models, built in PR 38, not live yet |
-| API reference | `/api` and one page for each of 74 endpoints, built in PR 30 (`7923033`), not live yet |
+| API reference | `/api` and one page for each of 74 endpoints, live |
 
-Docs analytics (DOC-8) is an internal page. It passes flow. Visual and accessibility haven't reviewed it. It is built in PR 34 (`0d9027e`), not live yet: `/docs-analytics`, `/docs-analytics/links` and `/docs-analytics/searches`. It is left out of the menu, `llms.txt` and the page list on purpose.
+Docs analytics (DOC-8) is an internal page. It passes flow. Visual and accessibility haven't reviewed it. It is live, and a fix to its sample figures is in the next publish: `/docs-analytics`, `/docs-analytics/links` and `/docs-analytics/searches`. It is left out of the menu, `llms.txt` and the page list on purpose.
 
 All five languages: only the Quickstart is translated. Every other docs page still needs Japanese, Korean, French and Brazilian Portuguese. Make docs ready for AI search translates the new pages.
 
