@@ -22,8 +22,15 @@ const ICONS: Record<Tone, LucideIcon> = {
 };
 
 /** A few words with an icon, so that color is never the only sign. */
-export function Status({ tone, children }: { tone: Tone; children: string }) {
-  const Icon = ICONS[tone];
+export function Status({
+  tone,
+  Icon = ICONS[tone],
+  children,
+}: {
+  tone: Tone;
+  Icon?: LucideIcon;
+  children: string;
+}) {
   return (
     <span className="analytics-status" data-tone={tone}>
       <Icon {...icon} />
@@ -76,7 +83,7 @@ export function Filter<Value extends string>({
         onChange={onChange}
         options={options}
         value={value}
-        variant="field"
+        variant="filter"
       />
     </div>
   );
@@ -135,6 +142,7 @@ export function Table({
   rows,
   first = 8,
   label,
+  plain,
 }: {
   /** The first one names the row. "text" columns start at the left. */
   columns: readonly { label: string; text?: boolean }[];
@@ -142,13 +150,20 @@ export function Table({
   /** How many rows to show before the button. */
   first?: number;
   label: string;
+  /** Keeps the rows on one line everywhere, with the header for screen readers. */
+  plain?: boolean;
 }) {
   const [all, setAll] = useState(false);
   const more = rows.length - first;
   return (
     <>
       {/* biome-ignore-start lint/a11y/noRedundantRoles: see above */}
-      <table aria-label={label} className="analytics-table" role="table">
+      <table
+        aria-label={label}
+        className="analytics-table"
+        data-plain={plain}
+        role="table"
+      >
         <thead role="rowgroup">
           <tr role="row">
             {columns.map(({ label, text }) => (
@@ -212,7 +227,9 @@ export function Bars({
         <div key={name}>
           <dt>{name}</dt>
           <dd>{number(value)}</dd>
-          <span aria-hidden style={{ width: `${(value / most) * 100}%` }} />
+          {value > 0 && (
+            <span aria-hidden style={{ width: `${(value / most) * 100}%` }} />
+          )}
         </div>
       ))}
     </dl>

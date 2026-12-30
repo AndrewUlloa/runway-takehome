@@ -1,9 +1,17 @@
 import { LANGS, type Lang, LOCALES } from "@repo/shared/content/locales";
 import type { PageType } from "@repo/shared/content/page";
+import { longDate } from "@repo/shared/content/translate";
 import { Button } from "@repo/shared/ui/button";
 import { ChevronRight } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { figuresFor, RANGES, type Range } from "../../analytics/figures";
+import {
+  daysOf,
+  figuresFor,
+  type PageFigures,
+  publishedOn,
+  RANGES,
+  type Range,
+} from "../../analytics/figures";
 import type { Graph } from "../../analytics/graph";
 import { VIEWS, type View } from "../../analytics/views";
 import { Callout, Filter } from "./parts";
@@ -16,6 +24,14 @@ interface Filters {
   lang: Lang | typeof ANY;
   /** Links between pages can show only the pages with a problem. */
   toFix: boolean;
+}
+
+/** A page that just came out says so. */
+function summaryOf({ page }: PageFigures) {
+  const published = publishedOn(page);
+  return published && daysOf(14).includes(published)
+    ? `Published ${longDate(published, "en")}. Numbers settle after about two weeks.`
+    : "How one page is doing, and how readers get to and from it.";
 }
 
 /** The filters and the page last until the reader leaves the view. */
@@ -79,11 +95,7 @@ export function Analytics({ view }: { view: View }) {
         </nav>
       )}
       <h1>{one?.page.title ?? VIEWS[view].title}</h1>
-      <p className="summary">
-        {one
-          ? "How one page is doing, and how readers get to and from it."
-          : VIEWS[view].summary}
-      </p>
+      <p className="summary">{one ? summaryOf(one) : VIEWS[view].summary}</p>
       <nav aria-label="Views" className="release-tabs">
         {Object.entries(VIEWS).map(([id, { short, path }]) => (
           <a
