@@ -39,7 +39,7 @@ const t = translator(lang);
 const link = (path: string) => resolve(path, lang) ?? localPath(path, lang);
 ---
 
-<Docs title={t("{page} · Runway Dev concept", { page: t("Page not found") })} description={t("There is no page at this address.")} lang={lang} section="none">
+<Docs title={t("{page} · Runway Dev concept", { page: t("Page not found") })} description={t("There is no page at this address.")} lang={lang} section="none" languagesOf={ROUTES.home}>
   <div class="page" data-single>
     <article class="article">
       <h1>{t("We could not find that page")}</h1>

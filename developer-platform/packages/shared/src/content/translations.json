@@ -4347,13 +4347,13 @@
       "pt-br": "Faltam {count} dias"
     },
     "{count} trial credit": {
-      "ja": "お試しクレジット{count}",
+      "ja": "お試し\u200bクレジット\u2060{count}",
       "ko": "체험 크레딧 {count}",
       "fr": "{count} crédit d’essai",
       "pt-br": "{count} crédito de teste"
     },
     "{count} trial credits": {
-      "ja": "お試しクレジット{count}",
+      "ja": "お試し\u200bクレジット\u2060{count}",
       "ko": "체험 크레딧 {count}",
       "fr": "{count} crédits d’essai",
       "pt-br": "{count} créditos de teste"

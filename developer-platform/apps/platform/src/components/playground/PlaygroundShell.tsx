@@ -43,8 +43,8 @@ export function PlaygroundShell({ lang, route, section, children }: Props) {
               {t("Console")}
             </Link>
           </div>
-          <div className="flex max-md:ms-auto">
-            <div className="flex max-[359px]:hidden">
+          <div className="flex min-w-0 max-md:ms-auto">
+            <div className="flex min-w-0 max-[359px]:hidden">
               <PlaygroundAccount words={wordsFor(lang)} />
             </div>
           </div>

@@ -37,7 +37,7 @@ function CreditsLink({ trial = false }: { trial?: boolean }) {
   const funds = state ? balance(state) : { trial: 0, paid: 0 };
   return (
     <ButtonLink
-      className="min-w-0 whitespace-normal text-balance text-end max-[359px]:px-1.5 lg:min-h-10 lg:rounded-xl lg:border-border-strong lg:bg-action-secondary lg:px-4"
+      className="min-w-0 whitespace-normal text-balance text-end max-[389px]:px-1.5 max-[374px]:px-0 lg:min-h-10 lg:rounded-xl lg:border-border-strong lg:bg-action-secondary lg:px-4"
       href={to(ROUTES.credits)}
     >
       <Plus aria-hidden className="max-lg:hidden" size={16} strokeWidth={1.5} />

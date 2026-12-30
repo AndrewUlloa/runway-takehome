@@ -26,12 +26,20 @@ interface Props {
   groups?: readonly NavGroup[];
   /** The link to mark in the sidebar, for a page that has none of its own. */
   current?: string;
+  /** The page whose languages the globe offers, when this one isn't listed. */
+  languagesOf?: string;
 }
 
-const { lang = "en", section = "docs", groups, current } = Astro.props;
+const {
+  lang = "en",
+  section = "docs",
+  groups,
+  current,
+  languagesOf = Astro.url.pathname,
+} = Astro.props;
 const t = translator(lang);
 const words = wordsFor(lang);
-const versions = findPage(Astro.url.pathname)?.versions ?? [];
+const versions = findPage(languagesOf)?.versions ?? [];
 
 const hasSidebar = section !== "releases";
 const askWords = wordsFor(lang, "shared", "ask");
