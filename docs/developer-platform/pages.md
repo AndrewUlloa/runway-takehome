@@ -1,6 +1,6 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 00:50 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 00:55 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
@@ -62,7 +62,7 @@ The templates are reviewed, not each page. All docs templates share these result
 
 | Template | Flow | Flow review |
 | --- | --- | --- |
-| Docs home, guide, concept, recipe, reference, policy | DOC-1 | Pass, in PR 31. One minor point is open: the Quickstart doesn't mark the 402 error as proposed (S27) |
+| Docs home, guide, concept, recipe, reference, policy | DOC-1 | Pass, in PR 31. S15 and S27, the last minor points, are corrected in PR 38, to be checked |
 | Model list and model page | DOC-3 | Pass |
 | Copy for LLMs, search, feedback | DOC-2, DOC-6, DOC-7 | Pass |
 
@@ -83,7 +83,9 @@ The next 22 pages are built in PR 31 (`2e5a6be`). It also corrects live guides, 
 - `/policies/`: `usage-rules`, `data-and-retention`, `warnings-and-appeals`
 - `/api-details/moderation`
 
-Still to build: models, recipes, sample apps, Characters, Model Routers, Workflows, reference media guidelines and authentication.
+The models group is built in PR 38 (`159a824`): `/guides/models` and 91 pages at `/models/{id}`, one for each model with a published price (36 video, 30 image, 15 audio, 4 3D, 5 upscale and HDR, 1 real-time). The states for a restricted, retiring or retired model are drawn but not built, so DOC-3 isn't finished in the build.
+
+Still to build: those three model states, recipes, sample apps, Characters, Model Routers, Workflows, reference media guidelines and authentication.
 
 All the pages, from product's page map:
 
@@ -96,7 +98,7 @@ All the pages, from product's page map:
 | Run in production | Go-live checklist, SDKs, HTTP errors, Task failures, Troubleshooting, Content moderation, Usage tiers, API versions, Task lifecycle, Webhooks, Handling limits and empty balance |
 | Manage | Projects and roles, Request tags, Workspace reporting, Pricing, Autobilling, AWS Marketplace, Projects and environments, API keys, Usage and performance, Enterprise |
 | Policies | Attribution, Usage rules by model, Data and retention, Warnings and appeals |
-| Models | One page for each model |
+| Models | One page for each of 91 models, built in PR 38, not live yet |
 | API reference | `/api` and one page for each of 74 endpoints, built in PR 30 (`7923033`), not live yet |
 
 Docs analytics (DOC-8) is an internal page. It passes flow. Visual and accessibility haven't reviewed it. It is built in PR 34 (`0d9027e`), not live yet: `/docs-analytics`, `/docs-analytics/links` and `/docs-analytics/searches`. It is left out of the menu, `llms.txt` and the page list on purpose.
