@@ -1,4 +1,5 @@
 import { startOver } from "../sim/start-over";
+import { watchHeaderPull } from "./header-pull";
 import { watchPhoneMenu } from "./phone-menu";
 import { watchFade } from "./scroll-fade";
 
@@ -14,6 +15,7 @@ export function startShell() {
     if (unwatch) signal.addEventListener("abort", unwatch);
   }
   watchPhoneMenu(signal);
+  watchHeaderPull(signal);
   const button = document.querySelector<HTMLElement>("#start-over");
   button?.addEventListener(
     "click",

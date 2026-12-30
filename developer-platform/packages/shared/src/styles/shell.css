@@ -510,8 +510,9 @@ html:has(.menu-panel:popover-open) {
     );
   }
 
+  /* Always half of the page padding, so the frame's border shows at both sides. */
   .shell {
-    --gutter: 0px;
+    --gutter: calc(var(--space-gutter) / 2);
     --header: var(--size-docs-header-mobile);
     --side-width: 0px;
     --panel-edge: 0px;
@@ -528,22 +529,13 @@ html:has(.menu-panel:popover-open) {
     display: none;
   }
 
-  /* The shell runs to both screen edges, and closes at the end of the page. */
-  .surface-edge {
-    margin-inline: 0;
-    border-inline: 0;
+  .surface {
+    margin-inline: var(--gutter);
   }
 
+  /* The frame closes at the end of the page, not at the end of the screen. */
   .surface-edge[data-edge="bottom"] {
     position: static;
-  }
-
-  .surface {
-    border: 0;
-  }
-
-  .shell[data-plain] .surface {
-    margin-inline-start: 0;
   }
 
   /* One row. The phone menu has the theme too, where a page has that menu. */
