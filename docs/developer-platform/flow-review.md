@@ -497,6 +497,22 @@ The member and admin-request states are in R3, so they don't count against R1. S
 | D12 | Minor | Report | Back stays while it sends | Back is there but off. The playground plan has Close take its place, and the text says "If you leave now" | Show Close until there is an answer **Fixed December 30, `a99c812` (PR 68)** |
 | D13 | Minor | ID check | Aleph 2.0 can't run a prompt alone | "Your prompt also works with Aleph 2.0". Aleph 2.0 edits a clip, so it needs a video too | Name a model that takes only a prompt, such as Gen-4.5 **Fixed December 30, `a99c812` (PR 68)** |
 
+**Taken-down pages and links from people who left, in the built playground, December 30, 2026, at `e46a991` (PR 77):** I built it and used it at 390 in dark. All of it works, with three minor findings.
+
+- All ten decision examples match the playground plan: removed, restored, stays removed, copyright claim, both counter-notice results, and both reporter results at each review.
+- **Appeal and counter-notice.** Offline, each says the page is still down and keeps what was filled in. Try again then sends it. Closing while it sends still finishes it. Shared remembers the answer, and focus moves to the new title.
+- **Counter-notice form.** It can't be sent until both boxes are checked. Changing the country changes the court statement, clears only that box and says so. The wording matches Legal's DR11 and DR12. A lawyer still has to approve it.
+- **Links from people who left.** Maya sees Leo's two links. The one that was on turns off and on again. The one Leo turned off stays off and says why. Alex, a Developer, doesn't see the group.
+- **Turn all off** covers only the person's own links. Maya also reads that Leo's links stay on, and Alex doesn't.
+- Both taken-down addresses say "This page isn't available" to visitors.
+- Not in the build: the state for no answer after 30 seconds. The new texts are in English on translated pages. For Turn all off, I put a test link in the saved demo data instead of making one.
+
+| ID | Severity | Where | Problem | Evidence | Fix |
+| --- | --- | --- | --- | --- | --- |
+| D14 | Minor | Shared | Turn all off is grey with no reason | In the Northlight example, none of Maya's own links are on, but Leo's link says On. The button is off, and nothing says why | Hide it when none of the person's own links are on, or say why it's off |
+| D15 | Minor | Shared, Turn all off | It says all links are off when one isn't | After Maya turns off every link they made, screen readers hear "All links turned off." Leo's link is still on | Say "Your links are turned off." |
+| D16 | Minor | Decision, History | It points to a result that isn't there | "Your result is still in History" for Truck test 11, but History says "Nothing here yet". The pull request says so too | Add the result to the example's History, or leave the sentence out for sample pages |
+
 **New playground drawings, December 30, 2026, at `07c7321`:** the Gifts page and sharing a comparison are complete, so PLY-7 and PLY-8 still pass. I read them at 390 in dark, and the hidden prompt and the loading error at 1440.
 
 ### Emails
