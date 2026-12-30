@@ -16,7 +16,7 @@ Round 1, December 29, 2026, with the first rechecks included. Round 1 covers wri
 
 ## Result
 
-**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: 59 flows reviewed, 56 pass and 3 fail.** ACC-1 to ACC-3, ACC-5, ACC-6, ACC-8, ACC-9, PRJ-1 to PRJ-4, KEY-1 to KEY-5, USE-1 to USE-3, LIM-1 to LIM-3, BIL-1 to BIL-5, POL-1 to POL-3, INT-1 to INT-3, ENT-1 to ENT-5, DOC-1 to DOC-4, DOC-6 to DOC-8, and PLY-1 to PLY-11 pass. DOC-5, KEY-6 and KEY-7 fail. ACC-4, ACC-7, USE-4 and USE-5 have no screens yet. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
+**Specs: all 63 flows pass. Emails: all 41 flows that send one pass. Designs: 59 flows reviewed, 55 pass and 4 fail.** ACC-1 to ACC-3, ACC-5, ACC-6, ACC-8, ACC-9, PRJ-1 to PRJ-4, KEY-1 to KEY-5, USE-1 to USE-3, LIM-1 to LIM-3, BIL-1, BIL-3 to BIL-5, POL-1 to POL-3, INT-1 to INT-3, ENT-1 to ENT-5, DOC-1 to DOC-4, DOC-6 to DOC-8, and PLY-1 to PLY-11 pass. BIL-2, DOC-5, KEY-6 and KEY-7 fail. ACC-4, ACC-7, USE-4 and USE-5 have no screens yet. The console and playground specs now follow product and legal, and every state the flow map requires is in a plan.
 
 A spec pass only means the flow is ready to draw. It passes the full review when its screens, email and wording have been checked at all three sizes.
 
@@ -197,7 +197,7 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 | INT-3 (R2) | Pass | T70 fixed |
 | POL-2 (R2) | Pass | T71 fixed |
 | POL-3 (R2) | Pass | T72 fixed |
-| BIL-2 (R2) | Pass | T65 fixed |
+| BIL-2 (R2) | Fail | T80. T65 fixed |
 | BIL-3 (R2) | Pass | T66 fixed |
 | BIL-5 (R2) | Pass | T69 |
 | LIM-1 (R2) | Pass | T69 |
@@ -219,7 +219,7 @@ How closely I looked in that first recheck: every dark state at 390 at reading s
 | ENT-4 (R4) | Pass | T56 and T58 fixed |
 | ENT-5 (R4) | Pass | T48 and T49 fixed |
 
-**Round 8, December 29, 2026: BIL-2, BIL-3, LIM-3 and USE-2 now pass. KEY-2, KEY-3 and KEY-5 pass on their first review. KEY-6 and KEY-7 fail.** Autobilling shows its threshold, amount, monthly limit, total with tax and how to stop. On a phone, how to stop is below the fold while the button stays in view, so legal should say if that is enough. I read the changed billing, limits and performance states and all the new key states at 390 in dark. I spot-checked a few at 768, 1440 and in light. I didn't judge the French and Japanese drafts.
+**Round 8, December 29, 2026: BIL-3, LIM-3 and USE-2 now pass. BIL-2 passes except on a phone (T80). KEY-2, KEY-3 and KEY-5 pass on their first review. KEY-6 and KEY-7 fail.** Autobilling shows its threshold, amount, monthly limit, total with tax and how to stop. On a phone, how to stop is below the fold while the button stays in view. Legal says that isn't enough (DR35). I read the changed billing, limits and performance states and all the new key states at 390 in dark. I spot-checked a few at 768, 1440 and in light. I didn't judge the French and Japanese drafts.
 
 Delivery decided T18: in R1, hide Rotate, Change cap and autobilling. They appear in R2 with KEY-3, KEY-7 and BIL-2. A leaked key in R1 offers a replacement key, then Disable. BIL-4 with autobilling on (T14) moves to R2, and a leak reported by a teammate (T16) moves to R3. T18 closes when the screens no longer show those links.
 
@@ -321,10 +321,11 @@ T1 to T5, T7 to T9 and T11 are fixed. T10 is fixed in the console spec at `d9191
 | T73 | Major | ACC-5, `R3-Members` | The Members page is drawn twice, and the two disagree | `ACC-5-13` has 5 people and no Admin, a button called Invite someone, no menu for the owner, and invitations below. `R3-Members-01` has 6 people with Dana Wells as Admin, a button called Invite people, a menu for the owner, projects in each row, and no invitations. `ACC-6-07` repeats "5, and none of the others is an Admin". Leave Northlight is also drawn in both | Keep one page, and match ACC-5, ACC-6 and ACC-8 to its people. **Fixed December 30:** the three flows now use the six people and wording in `R3-Members` |
 | T74 | Major | ACC-6 | Someone working alone can't close their account | Close is in Organization settings, which appears only when a second person joins. `ACC-5-01`, the settings one person sees, has no Close. I found no other place for it in the plans | Add Close to the settings one person sees, with the same steps **Fixed December 30** |
 | T75 | Minor | ACC-5, ACC-6, ACC-8 | Small points | `ACC-5-09` says Jonas was invited on December 22, but he joined on December 2. `R3-Members-01` leaves out the invitations that `ACC-5-13` shows on the same page. What members see while the organization is closed isn't drawn. `ACC-8-19` says "$50.00 before tax" and the button says "Pay $50.00". `ACC-8-08` doesn't show what follows Tell me too. Samples in emails ACC-6b and ACC-6c have 3 keys, and the screens have 11 | Fix the samples, show the total with tax, and draw or describe the two states **Fixed December 30.** ACC-6b still says 5 members, see T76 |
-| T76 | Minor | Emails ACC-6b, ACC-8d, ACC-8f, ACC-8i, ENT-2d | Five samples don't match | ACC-8f is about Sam Ortiz, but its heading says "Jonas is asking for access". ACC-6b says 5 members, and `ACC-6-12` says 6. ACC-8d and ACC-8i leave out Dana Wells, an Admin who can approve both. ENT-2d says codes work again at 15:10 UTC, and `ENT-2-34` says 3:10 PM, which is 20:10 UTC for this team | Correct the five samples, in every language |
+| T76 | Minor | Emails ACC-6b, ACC-8d, ACC-8f, ACC-8i, ENT-2d | Five samples don't match | ACC-8f is about Sam Ortiz, but its heading says "Jonas is asking for access". ACC-6b says 5 members, and `ACC-6-12` says 6. ACC-8d and ACC-8i leave out Dana Wells, an Admin who can approve both. ENT-2d says codes work again at 15:10 UTC, and `ENT-2-34` says 3:10 PM, which is 20:10 UTC for this team | Correct the five samples, in every language **Fixed December 30, `b7a729e`** |
 | T77 | Major | KEY-7 | The key cap leaves out running tasks, and differs from the project cap | The flow map lists a task already running at the cap. `PRJ-2-08` says those tasks will finish, but `KEY-7-01` to `03` don't. A project cap below what is used can be saved (`PRJ-2-06`), and a key cap can't (`KEY-7-05`) | Say that running tasks finish. Use one rule for a low cap |
 | T78 | Major | KEY-6, Members | It isn't clear when the person loses access | `R3-Members-12` asks "Remove Jonas Weber?" and its only button is Review 2 keys. The README says the review comes first. The review then says Jonas already left, and `KEY-6-06` never says that Jonas was removed. After Cancel, an admin can't tell if Jonas still has access | Remove the person first and say so, then review the keys. Or make the last button remove them |
 | T79 | Minor | KEY-2, KEY-3, KEY-6, USE-2 | Small points | Closing without copying says to rotate again, but not which key then counts as the old one. The key an app is using must keep working. `R3-KEY-2-01` says an owner can change the rule, but admins can too. Jonas joined on December 2, but the keys are from October 9 and 140 days ago. `USE-2-12` leaves out Render worker's 1:20 PM request | State the rule, name both roles, and fix the samples |
+| T80 | Major | BIL-2, BIL-3 | How to stop autobilling isn't beside the button on a phone | In `BIL-2-02` at 390, it is below the fold while Turn on and pay stays in view. `BIL-3-07` restarts autobilling and doesn't say it at all. Legal's C11 and DR35 now ask for it at every size. This is our design rule, not a confirmed legal duty | Put legal's line right above the button, wherever a button turns autobilling on or restarts it |
 
 **Round 8, December 30, 2026: 14 flows are new, 9 pass and 5 fail.** BIL-5, LIM-1, LIM-2, INT-2, INT-3, POL-2, POL-3, ACC-5 and ACC-8 pass. BIL-2, BIL-3, LIM-3, USE-2 and ACC-6 fail with one major finding each. I read their dark states at 390, except `INT-2-13` and `INT-2-14`, and two billing states at 1440. I didn't open light, or the other sizes. ACC-5, ACC-6 and ACC-8 changed during the review, so I read their changed team screens again, but not every state. Three choices in ACC-6 and ACC-8 are sound: old keys stay off after reopening, Approvals has two views, and an organization with a contract goes to its account manager. The credits by type add up to 12,480.
 
@@ -425,6 +426,16 @@ The member and admin-request states are in R3, so they don't count against R1. S
 | D2 | Minor | Account menu | Nobody can log out | The menu has languages and Start the demo over. There is a Log in page, but no way to reach it again without clearing everything | Add Log out |
 | D3 | Minor | Playground, Code | It asks for a key you already have | With two keys and 1,000 credits, it still says "You need an API key" and offers Create API key | When there is a working key, say so and link to it |
 | D4 | Minor | Console, Usage | Usage says "No usage yet" after five playground runs | Requests lists all five, with 99 trial credits charged | Count them, or say that playground runs are in Requests |
+
+**The rest of the playground, December 30, 2026, at `9fe4dec`: it works, with one major point.** It isn't published yet. I built it and used it at 390, and used compare at 1440, both in dark. I claimed a gift as a new account and as an existing one, compared models with a failure and a retry, ran all seven demo outcomes, shared a result, turned the link off, sent three kinds of report, and brought in files. The credits add up each time, and refused and failed runs charge what they should. There were no page errors and no requests to other sites. D1 is fixed here, because every menu item now opens a page.
+
+| ID | Level | Where | Finding | Evidence | Fix |
+| --- | --- | --- | --- | --- | --- |
+| D5 | Major | Shared page, Report, copyright | The claim form leaves out what legal requires | Legal's DR27 asks for contact details and a statement under penalty of perjury. The drawing has an address, a phone number and that statement. The built form has only "Email or phone" and "What I've said is accurate" | Build the form as drawn |
+| D6 | Minor | Report, History | Old wording | References are R-48213 and C-1186, not "Case" and five digits. A report says "usually within 2 days", which the drawings removed. Signed-out History says "try", not "open" | Use the current drawings |
+| D7 | Minor | Bring in from Runway | The file goes to one project and the run to another | Files brought into a new project, Bike shop, open in Storyboard app, and that is where the run would be saved | Switch to the file's project when it opens |
+| D8 | Minor | Bring in from Runway | It says you can disconnect at any time, but there is no way to | No button or link disconnects | Add Disconnect |
+| D9 | Minor | Compare, History | Small points | Two models say "for all 2" and "Run all 2". Kling's result is the aquarium in Compare and the hay in History | Say "both", and use the same still |
 
 ### Emails
 
