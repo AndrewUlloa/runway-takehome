@@ -134,9 +134,9 @@ We record the person, organization, version and time. An owner or admin also acc
 | Terms not accepted in time | Four versions: organization, individual, prices changed, and autobilling changed. Each says what is paused, that existing keys keep working, and that files can be downloaded. Where the terms say so, it adds that using keys after the date counts as accepting |
 | Only an admin can accept | Ask an admin. The request shows as sent, approved, declined or expired, and the admin gets an email and a console item |
 | Check needed | Why, what is needed and who runs it, before any personal detail is asked for |
-| Choose location, then a method | Country, then region if a rule depends on it. At least one method without a driver's license, where the law allows |
+| Choose location, then a method | Country, then region if a rule depends on it. Both are lists with search. At least one method without a driver's license, where the law allows |
 | Handed off, verified | A specialist provider does the check. We keep the result, date and rule, never the document or its number |
-| Could not verify, expired, refused, unavailable here | Say what still works, offer another method or model, and support. Only the affected models are blocked |
+| Could not verify, expired, refused, unavailable here | Say what still works, offer another method or model, and support. Only the affected models are blocked. The model we offer instead has to work with what the draft already has. In the designs that is Gen-4.5, which needs only a prompt. Aleph 2.0 also needs a video |
 
 No screen names a US state as requiring ID, because the legal review found none that does for a developer website. The example wording is "This model requires ID verification".
 
