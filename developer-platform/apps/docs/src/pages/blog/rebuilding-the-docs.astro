@@ -448,6 +448,11 @@ const MORE = [
 
 <script>
   import { watchFade } from "@repo/shared/lib/scroll-fade";
+  import { revealOnScroll } from "../../lib/reveal";
+
+  revealOnScroll(
+    ".post > :not(figure, .post-pair), .post figure > *, .post-notes > li",
+  );
 
   for (const panel of document.querySelectorAll<HTMLElement>(
     ".post .code-panel",
