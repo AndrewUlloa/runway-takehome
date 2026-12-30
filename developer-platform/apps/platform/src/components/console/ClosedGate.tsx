@@ -315,7 +315,7 @@ function Closed({
                 late
                   ? t("Deleted")
                   : closedKeys.length === 0
-                    ? t("None")
+                    ? t("No keys")
                     : count(
                         closedKeys.length,
                         "{count}, turned off",
