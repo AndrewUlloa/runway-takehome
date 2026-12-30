@@ -133,6 +133,39 @@ ${t("Runs in this demo are simulated and return sample results.")}
 ${linked("Next: [make the same call from code].", ROUTES.quickstart)}
 `,
   }),
+  ...page({
+    path: ROUTES.compare,
+    title: "Compare models",
+    summary:
+      "Run one prompt on two to four video models, see the total price first and keep the result you prefer.",
+    description:
+      "Run one prompt on up to four video models. Runs are simulated.",
+    art: {
+      file: "playground",
+      alt: { en: "Try every model in one place. Playground. Runway Dev" },
+    },
+    related: [ROUTES.playground, ROUTES.credits],
+    body: (t, linked) => `
+${t("Write one prompt and choose two to four models. The total price shows before you run. Then keep one result to get its code.")}
+
+${t("A model that fails costs nothing, and the other results are safe.")}
+
+${t("Runs in this demo are simulated and return sample results.")}
+
+${linked("Next: [make the same call from code].", ROUTES.quickstart)}
+`,
+  }),
+];
+
+/** Pages that no search engine, assistant or sitemap should list. They hold one
+ * person's files, or open only from a link. A model's workspace is the
+ * playground with that model chosen, so it names the playground as its source. */
+export const UNLISTED = [
+  ROUTES.shared,
+  ROUTES.import,
+  "/playground/[model]",
+  "/share/[id]",
+  "/gift/[code]",
 ];
 
 /** One of these pages, in one language. */

@@ -1,7 +1,14 @@
 import { fileURLToPath } from "node:url";
 import type { NextConfig } from "next";
 
-const PAGES = ["playground", "sign-up", "console/keys", "console/billing"];
+const PAGES = [
+  "playground/:path*",
+  "share/:id",
+  "gift/:code",
+  "sign-up",
+  "console/keys",
+  "console/billing",
+];
 
 /** The workspace, which has its own lockfile inside Cutroom's repository. */
 const root = fileURLToPath(new URL("../..", import.meta.url));

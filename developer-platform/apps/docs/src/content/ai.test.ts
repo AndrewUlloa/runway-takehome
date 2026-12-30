@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { LANGS, LOCALES, localPath } from "@repo/shared/content/locales";
-import { PLATFORM_PAGES } from "@repo/shared/content/platform-pages";
+import { PLATFORM_PAGES, UNLISTED } from "@repo/shared/content/platform-pages";
 import { structuredData } from "@repo/shared/content/schema";
 import { HIDDEN, SITE, SOURCE } from "@repo/shared/content/site";
 import { socialTags } from "@repo/shared/content/social";
@@ -116,6 +116,14 @@ describe("Markdown", () => {
     for (const path of ["/llms.txt", "/sign-up.md", "/components"])
       expect(route(path, "text/markdown").path).toBe(path);
   });
+
+  it("answers with the page when it has no Markdown", () => {
+    for (const path of ["/playground/shared", "/share/k7p2m", "/fr/gift/k3f9a"])
+      expect(route(path, "text/markdown")).toMatchObject({
+        service: "platform",
+        path,
+      });
+  });
 });
 
 describe("discovery files", () => {
@@ -138,7 +146,8 @@ describe("discovery files", () => {
         .map((file) => `/${file.replace(".astro", "")}`),
       ...files("apps/platform/app/[lang]")
         .filter((file) => file.endsWith("page.tsx"))
-        .map((file) => `/${file.replace("/page.tsx", "")}`),
+        .map((file) => `/${file.replace("/page.tsx", "")}`)
+        .filter((path) => !UNLISTED.includes(path)),
     ].flatMap(everyLanguage);
     expect(PAGES.map(({ path }) => path).sort()).toEqual(built.sort());
     for (const { path } of PAGES) {
@@ -228,6 +237,53 @@ describe("translated pages", () => {
       "apps/platform/src/components/console/Keys.tsx": ["shared", "keys"],
       "apps/platform/src/components/console/SignUp.tsx": ["shared", "sign-up"],
       "apps/platform/src/components/playground/PlaygroundNav.tsx": ["nav"],
+      "apps/platform/src/components/playground/Compare.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "compare",
+      ],
+      "apps/platform/src/components/playground/Gift.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "gift",
+      ],
+      "apps/platform/src/components/playground/Import.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "import",
+      ],
+      "apps/platform/src/components/playground/ReportDialog.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
+      ],
+      "apps/platform/src/components/playground/SharedList.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
+      ],
+      "apps/platform/src/components/playground/ShareDialog.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
+      ],
+      "apps/platform/src/components/playground/SharePage.tsx": [
+        "shared",
+        "nav",
+        "playground",
+        "sharing",
+      ],
+      "apps/platform/src/components/playground/use-gate.tsx": [
+        "shared",
+        "nav",
+        "playground",
+      ],
       "apps/platform/src/components/playground/CodePane.tsx": [
         "shared",
         "nav",

@@ -31,7 +31,7 @@
       }
     },
     {
-      "source": "/((?!components|blog/rebuilding-the-docs)[^.]+?)",
+      "source": "/((?!components|blog/rebuilding-the-docs|(?:(?:ja|ko|fr|pt-br)/)?(?:share/|gift/|playground/(?!compare)[^/]))[^.]+?)",
       "has": [
         {
           "type": "header",
@@ -51,13 +51,13 @@
       }
     },
     {
-      "source": "/(playground/?|sign-up/?|console/.*)",
+      "source": "/(playground/?|playground/.*|share/.*|gift/.*|sign-up/?|console/.*)",
       "destination": {
         "service": "platform"
       }
     },
     {
-      "source": "/(ja|ko|fr|pt-br|en)/(playground/?|sign-up/?|console/.*)",
+      "source": "/(ja|ko|fr|pt-br|en)/(playground/?|playground/.*|share/.*|gift/.*|sign-up/?|console/.*)",
       "destination": {
         "service": "platform"
       }
@@ -124,7 +124,7 @@
       ]
     },
     {
-      "source": "/((?!components|blog/rebuilding-the-docs)[^.]+?)",
+      "source": "/((?!components|blog/rebuilding-the-docs|(?:(?:ja|ko|fr|pt-br)/)?(?:share/|gift/|playground/(?!compare)[^/]))[^.]+?)",
       "missing": [
         {
           "type": "header",
@@ -168,7 +168,7 @@
       ]
     },
     {
-      "source": "/((?!components|blog/rebuilding-the-docs)[^.]+?)",
+      "source": "/((?!components|blog/rebuilding-the-docs|(?:(?:ja|ko|fr|pt-br)/)?(?:share/|gift/|playground/(?!compare)[^/]))[^.]+?)",
       "has": [
         {
           "type": "header",
