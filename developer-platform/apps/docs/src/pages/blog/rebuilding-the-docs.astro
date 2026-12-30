@@ -16,6 +16,16 @@ import codeNow from "../../assets/blog/code-now.jpg";
 import cornersDark from "../../assets/blog/corners-dark.jpg";
 import cornersLight from "../../assets/blog/corners-light.jpg";
 import cover from "../../assets/blog/cover.jpg";
+import enDark from "../../assets/blog/languages/page-en-dark.jpg";
+import enLight from "../../assets/blog/languages/page-en-light.jpg";
+import frDark from "../../assets/blog/languages/page-fr-dark.jpg";
+import frLight from "../../assets/blog/languages/page-fr-light.jpg";
+import jaDark from "../../assets/blog/languages/page-ja-dark.jpg";
+import jaLight from "../../assets/blog/languages/page-ja-light.jpg";
+import koDark from "../../assets/blog/languages/page-ko-dark.jpg";
+import koLight from "../../assets/blog/languages/page-ko-light.jpg";
+import ptDark from "../../assets/blog/languages/page-pt-br-dark.jpg";
+import ptLight from "../../assets/blog/languages/page-pt-br-light.jpg";
 import phoneBefore from "../../assets/blog/phone-before.jpg";
 import phoneNow from "../../assets/blog/phone-now.jpg";
 import playground from "../../assets/blog/playground.jpg";
@@ -25,6 +35,7 @@ import tabletBefore from "../../assets/blog/tablet-before.jpg";
 import tabletNow from "../../assets/blog/tablet-now.jpg";
 import Compare from "../../components/blog/Compare.astro";
 import Figure from "../../components/blog/Figure.astro";
+import Languages from "../../components/blog/Languages.astro";
 import Plain from "../../components/blog/Plain.astro";
 import Todo from "../../components/blog/Todo.astro";
 import Blog from "../../layouts/Blog.astro";
@@ -73,6 +84,54 @@ const NEW_LINKS = [
   poster: `/og/${page}-og-en.jpg`,
   video: `/og/${page}-og-en.mp4`,
 }));
+
+const LANGUAGES = [
+  {
+    lang: "en",
+    language: "English",
+    name: "English",
+    title: "Make your first video",
+    dark: enDark,
+    light: enLight,
+    share: "/og/guides-quickstart-og-en.jpg",
+  },
+  {
+    lang: "ja",
+    language: "Japanese",
+    name: "日本語",
+    title: "最初の動画を作る",
+    dark: jaDark,
+    light: jaLight,
+    share: "/og/guides-quickstart-og-ja.jpg",
+  },
+  {
+    lang: "ko",
+    language: "Korean",
+    name: "한국어",
+    title: "첫 번째 동영상 만들기",
+    dark: koDark,
+    light: koLight,
+    share: "/og/guides-quickstart-og-ko.jpg",
+  },
+  {
+    lang: "fr",
+    language: "French",
+    name: "Français",
+    title: "Créez votre première vidéo",
+    dark: frDark,
+    light: frLight,
+    share: "/og/guides-quickstart-og-fr.jpg",
+  },
+  {
+    lang: "pt-BR",
+    language: "Brazilian Portuguese",
+    name: "Português",
+    title: "Crie seu primeiro vídeo",
+    dark: ptDark,
+    light: ptLight,
+    share: "/og/guides-quickstart-og-pt-br.jpg",
+  },
+];
 
 const PODS = [
   ["Planning, 5", "Product, releases, competitor research, legal, content"],
@@ -128,10 +187,6 @@ const EDGE = `.surface-edge {
 }`;
 
 const GUTTER = "--space-gutter: clamp(1rem, 0.75rem + 1.0417vw, 1.5rem);";
-
-const MATCH = String.raw`const NOT_COVERED = {
-  en: /\b(40[045]\b|50[0234]\b|3d|act.?two|aleph|audio|…)/,
-  ja: /画像|音声|音楽|声|写真|返金|…/,`;
 
 const MORE = [
   {
@@ -325,6 +380,11 @@ const MORE = [
 
         <h2 id="languages">{HEADINGS.languages}</h2>
         <p>Our docs have been in English only. Every docs page now also comes in Japanese, Korean, French and Brazilian Portuguese. That includes the API reference, the model pages, the release posts and the changelog, and also Ask AI, search, the playground and the console.</p>
+        <Languages
+          pages={LANGUAGES}
+          front="ja"
+          caption="The Quickstart and its share picture in all five languages. Pick one to bring it to the front."
+        />
         <p>Translated docs usually go stale quietly. Someone adds a sentence in English and the other languages fall behind. For the Quickstart, the API reference and the text around every page, the build stops at the first piece of text without a translation. It has already stopped over a single word:</p>
         <Plain code={'No ja translation for "Help"'} title="Build log" />
         <p>That’s annoying for whoever added the word, and we’d still rather hear it from the build than from a reader in Tokyo.</p>
