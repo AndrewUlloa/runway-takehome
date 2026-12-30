@@ -1,21 +1,12 @@
 import { useText } from "@repo/shared/content/text";
-import { hasKey, hideKeys } from "@repo/shared/lib/secrets";
+import { keyGuard } from "@repo/shared/lib/key-guard";
+import { hasKey } from "@repo/shared/lib/secrets";
 import { Button } from "@repo/shared/ui/button";
 import { Hint } from "@repo/shared/ui/field";
 import { Tooltip } from "@repo/shared/ui/tooltip";
 import { ArrowUp, Square } from "lucide-react";
 import { type KeyboardEvent, type RefObject, useId } from "react";
-import { flushSync } from "react-dom";
 import { ask, isBusy, setDraft, stop, useAsk } from "./store";
-
-/** Hides a key as soon as it is in the field, and keeps the caret's place. */
-function update(field: HTMLTextAreaElement) {
-  const { value, selectionEnd } = field;
-  const hidden = hideKeys(value);
-  const caret = hideKeys(value.slice(0, selectionEnd)).length;
-  flushSync(() => setDraft(hidden));
-  if (hidden !== value) field.setSelectionRange(caret, caret);
-}
 
 /** Enter sends and Shift+Enter starts a new line. One button sends and stops,
  * so nothing moves while an answer arrives. */
@@ -56,13 +47,6 @@ export function Composer({
           aria-invalid={key || undefined}
           aria-label={t("Your question")}
           maxLength={500}
-          onChange={(event) => {
-            // Changing the text while a keyboard still composes a word breaks it.
-            if ((event.nativeEvent as InputEvent).isComposing)
-              setDraft(event.target.value);
-            else update(event.target);
-          }}
-          onCompositionEnd={(event) => update(event.currentTarget)}
           onKeyDown={onKeyDown}
           // The French line is too long for the field.
           placeholder={
@@ -71,6 +55,7 @@ export function Composer({
           ref={input}
           rows={1}
           value={state.draft}
+          {...keyGuard(setDraft)}
         />
         <Tooltip text={label}>
           <Button
