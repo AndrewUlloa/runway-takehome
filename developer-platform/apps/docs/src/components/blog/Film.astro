@@ -1,6 +1,7 @@
 ---
 // The film that opens a post, in the theme of the page. film/record.mjs makes it.
 import { Volume2, VolumeX } from "lucide-react";
+import { blurOf } from "../../lib/placeholder";
 
 interface Props {
   /** The files in public/blog, without the theme and the ending. */
@@ -10,9 +11,14 @@ interface Props {
 }
 
 const { name, alt, caption } = Astro.props;
+// The still covers its blurred copy once it arrives.
+const backgroundOf = async (theme: string) => {
+  const still = `/blog/${name}-${theme}.jpg`;
+  return `background-image:url("${still}"),${await blurOf(`public${still}`)}`;
+};
 const themes = [
-  { theme: "dark", shown: "on-dark" },
-  { theme: "light", shown: "on-light" },
+  { theme: "dark", shown: "on-dark", style: await backgroundOf("dark") },
+  { theme: "light", shown: "on-light", style: await backgroundOf("light") },
 ];
 ---
 
@@ -21,8 +27,8 @@ const themes = [
     {/* A picture's contents aren't read out, so the buttons sit beside it. */}
     <div class="post-film-picture" role="img" aria-label={alt}>
       {/* The still is a background, because a poster loads for the hidden theme too. */}
-      {themes.map(({ theme, shown }) => (
-        <video class={shown} src={`/blog/${name}-${theme}.mp4`} style={`background-image:url("/blog/${name}-${theme}.jpg")`} width="1920" height="1080" preload="none" loop muted playsinline></video>
+      {themes.map(({ theme, shown, style }) => (
+        <video class={shown} src={`/blog/${name}-${theme}.mp4`} style={style} width="1920" height="1080" preload="none" loop muted playsinline></video>
       ))}
     </div>
     {/* The round button runway.com has on its videos, and one like it for sound. */}
