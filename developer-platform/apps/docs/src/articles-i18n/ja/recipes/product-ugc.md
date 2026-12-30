@@ -1,13 +1,11 @@
 ---
-outdated: true
 title: Product UGC
-summary: SNSの投稿のように、人が商品を見せる縦長の動画を作ります。
+summary: Product UGCレシピは、クリエイターの参照画像と、紹介する商品の参照画像から、UGC風のプロモーション動画を生成します。
 type: recipe
 updated: 2026-12-30
 related:
-  - /recipes/reference-media: 人物の写真を用意する
-  - /policies/usage-rules: 人の顔を使うときのルール
-  - /recipes/product-ad: 出演者のいない動画
+  - /recipes/product-ad: クリエイターが登場しない商品ショット動画
+  - /recipes/multi-shot-video: Multi-Shot Video
 ---
 
 ```facts
@@ -19,38 +17,41 @@ related:
 
 ::playground
 
-## できあがるもの {#what-you-get}
+**Product UGC**レシピは、ユーザー生成コンテンツ風の縦型プロモーション動画を生成します。カメラの前に立つクリエイターの参照画像と、商品の参照画像を指定すると、クリエイターが商品を紹介する、自然でSNSにすぐ使えるクリップを作成します。
 
-写真の人物が商品について話す、手持ちカメラ風の動画です。UGCは「ユーザーが作ったコンテンツ」という意味です。
+## 仕組み {#how-it-works}
 
-> [!WARNING] 先に許可を得てください
-> 広告への出演に同意した人の写真だけを使ってください。
+キャラクター画像（紹介する人物）と商品画像を送り、省略可能な`productInfo`と`userConcept`で台本とトーンを方向づけます。レシピは、SNSで効果の高い、気取らない手持ち撮影風のUGC動画を生成します。完成した出力を待つためのタスクを返します。
 
-## 入力を選ぶ {#choose-your-inputs}
+## 入力 {#inputs}
 
-```fields
-characterImage | object | required | 人物の写真。幅を高さで割った値が0.4〜4である必要があります。
-productImage | object | required | 商品の写真。条件は同じです。
-version | string | required | `2026-06`または`unsafe-latest`。
-productInfo | string | optional | 商品の働きと、伝えたいこと。2,500文字まで。
-userConcept | string | optional | 話し方、または台本全体。3,500文字まで。
-duration | integer | optional | 4〜15秒。省略すると15秒です。
-ratio | string | optional | `720:1280`または`1080:1920`。
-audio | boolean | optional | 音を加えます。省略するとオンになります。
-```
+| 入力 | 必須 | 説明 |
+| - | - | - |
+| `version` | はい | ワークフローのバージョン。動作を固定するには`2026-06`のような日付のバージョン、最新の安定版に追従するには`unsafe-latest`を使います。 |
+| `characterImage` | はい | カメラに映るクリエイターの画像（`{ uri }`形式）。縦横比（幅÷高さ）は0.4～4である必要があります。 |
+| `productImage` | はい | 紹介する商品の画像（`{ uri }`形式）。縦横比（幅÷高さ）は0.4～4である必要があります。 |
+| `productInfo` | いいえ | 商品の詳細とクリエイティブの概要。商品が何か、主な利点、台本で触れるべき点（最大2500文字）。 |
+| `userConcept` | いいえ | クリエイティブの方向性。トーン、話し方、特定のメッセージ、または台詞全体（最大3500文字）。 |
+| `duration` | いいえ | 出力の長さ（秒、4～15）。既定は15です。 |
+| `ratio` | いいえ | 出力の縦横比：`720:1280`または`1080:1920`。 |
+| `audio` | いいえ | 音声を生成するかどうか。既定は`true`です。 |
 
-## 実行する {#run-it}
+`uri`には、HTTPSのURL、RunwayのアップロードURI、[データURI](/assets/inputs#images)を指定できます。
+
+## 例 {#example}
 
 ::sample product-ugc
 
-## よりよい結果にする {#get-a-better-result}
+SDKの例では、出力の完成を待ちます。cURLでは、`GET /v1/tasks/{id}`をポーリングして、ステータスと出力動画のURLを取得します。[APIを使う](/guides/using-the-api)をご覧ください。
 
-- 顔全体が見える、明るい写真を使います。
-- 言葉が重要な場合は、`userConcept`に台本をすべて書きます。
+## 最良の結果を得るためのヒント {#tips-for-best-results}
 
-## 料金 {#what-it-costs}
+* クリエイターの顔が見え、何にも隠れていない、鮮明で明るい参照画像を使ってください。
+* クリエイターが紹介するときに商品がはっきりわかるよう、きれいな商品画像を指定してください。
+* 特定のメッセージが必要な場合は、`userConcept`でトーンを決めるか、台本全体を指定してください。
+* 人物の肖像を参照として使う場合は、必ずその権利と同意を得てください。
+* 詳しくは[参照素材のガイドライン](/recipes/reference-media)をご覧ください。
 
-| サイズ | 最初の4秒 | その後1秒ごと | 15秒 |
-| --- | --- | --- | --- |
-| 720p | 192クレジット | 36クレジット | 588クレジット（$5.88） |
-| 1080p | 208クレジット | 40クレジット | 648クレジット（$6.48） |
+## リファレンス {#reference}
+
+- [Product UGCのAPIリファレンス](/api/product-ugc)：インタラクティブなエクスプローラーで、リクエストとレスポンスの完全なスキーマをご覧ください。

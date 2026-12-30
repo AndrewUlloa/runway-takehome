@@ -1,40 +1,47 @@
 ---
-outdated: true
 title: Recipes
-summary: 1回の呼び出しで、完成した広告、商品画像、複数ショットの動画を作れます。途中の手順はRunwayが用意しています。
+summary: レシピは、Runwayのプロンプトとワークフローのノウハウを詰め込んだ、Runway製のエンドポイントです。自分でワークフローを構築、保守しなくても、商品広告や商品の差し替えなど、洗練された結果を大規模に得られます。
 type: concept
 updated: 2026-12-30
 related:
   - /recipes/reference-media: うまくいく写真と動画を用意する
-  - /guides/pricing#recipes: 各レシピの料金
+  - /guides/pricing#recipe-pricing: 各レシピの料金
   - /workflows: 代わりに自分で手順を組み立てる
 ---
 
-## レシピを選ぶ {#choose-a-recipe}
+レシピは、Runwayのプロンプトとワークフローのノウハウを詰め込んだ、Runway製のエンドポイントです。自分でワークフローを構築、保守しなくても、洗練された結果を得られます。
 
-```cards
-[Product Ad](/recipes/product-ad): 商品の写真を短い動画広告にします。
-[Product Swap](/recipes/product-swap): すでにある動画に新しい商品を入れます。
-[Product UGC](/recipes/product-ugc): SNSの投稿のように、人が商品を紹介します。
-[Product Campaign Image](/recipes/product-campaign-image): 1枚の商品写真から4枚のキャンペーン画像を作ります。
-[Multi-Shot Video](/recipes/multi-shot-video): 1つの物語を複数のショットに分けます。
-[Marketing Stock Image](/recipes/marketing-stock-image): ブリーフからキャンペーン用の画像を作ります。
-[Ad Localization](/recipes/ad-localization): 同じ広告の文字を別の言語にします。
-```
+1枚の画像からの商品広告の作成、既存の動画への商品の差し替え、ブランドに合ったキャンペーン画像の生成などができます。いくつかの参照素材を送ると、レシピがそのまま使える完成品のアセットを大規模に返します。
 
-## レシピのしくみ {#how-a-recipe-works}
+## レシピを使う場面 {#when-to-use-a-recipe}
 
-写真またはプロンプトを送ると、Runwayがモデルを選び、プロンプトを書き、結果をつなげます。ほかの生成と同じように[1つのタスク](/guides/task-lifecycle)が返されるので、同じ方法で出力を受け取ります。
+既知の用途で洗練された結果がほしく、自分でワークフローを構築、保守するより1回の呼び出しで済ませたい場合は、**レシピ**を使います。レシピは、モデルの選択、プロンプトエンジニアリング、後処理といったRunwayのノウハウを1つのエンドポイントにまとめているため、一貫したアセットを大規模に生成できます。
 
-## レシピが適しているか {#is-a-recipe-the-right-choice}
+各生成の呼び出しを完全に制御したい場合や、用途に合うレシピがない場合は、**ベースモデル**（[モデル](/guides/models)をご覧ください）を使います。
 
-| やりたいこと | 使うもの |
+Runwayアプリで独自の複数ステップのパイプラインを構築し、1つのエンドポイントとして呼び出したい場合は、[**ワークフロー**](/workflows)を使います。
+
+## 作れるもの {#what-you-can-build}
+
+| | |
 | --- | --- |
-| これらのレシピで作れる結果 | レシピ |
-| モデルとすべての設定を自分で決める | [モデル](/guides/models) |
-| 自分で決めた手順を1回の呼び出しで行う | [ワークフロー](/workflows) |
-| モデル選びを任せて1回生成する | [Model Router](/model-routers) |
+| 商品広告 | 1枚の商品写真を、広告やオーガニックのチャネルですぐに使える、洗練された商品ショット動画や広告風のキャンペーン画像に変えられます。 |
+| ブランドに一貫した画像 | 数枚のスタイル参照写真から、ブランドに合ったストック画像やキャンペーンビジュアルを生成します。スタジオ撮影は不要です。 |
+| SNSとUGCのコンテンツ | インフルエンサーの参照画像と商品を使ったUGC風のプロモーション動画を、SNSのチャネルが求める規模とペースで制作できます。 |
+| 複数ショットによるストーリー | 場面を切り替える複数ショットの動画を生成し、商品のストーリーやブランド映像をより豊かに表現します。 |
 
-## バージョンを選ぶ {#pick-a-version}
+## 利用できるレシピ {#available-recipes}
 
-すべてのリクエストで`version`を指定します。`2026-06`のような日付なら、変更するまでレシピは同じままです。`unsafe-latest`は新しいバージョンに自動で切り替わるので、予告なく結果が変わることがあります。本番環境では日付を使ってください。
+- [Product Ad](/recipes/product-ad)：参照画像から商品ショット動画を生成します。
+- [Product Swap](/recipes/product-swap)：参照動画の商品を、参照画像の商品に差し替えます。
+- [Product UGC](/recipes/product-ugc)：インフルエンサーと商品の参照画像から、UGC風のプロモーション動画を生成します。
+- [Multi-Shot Video](/recipes/multi-shot-video)：場面を切り替える複数ショットの動画を生成します。
+- [Ad Localization](/recipes/ad-localization)：ビジュアルを保ったまま、広告画像を対象の言語にローカライズします。
+- [Marketing Stock Image](/recipes/marketing-stock-image)：スタイル参照写真から、ブランドに合ったストック画像を生成します。
+- [Product Campaign Image](/recipes/product-campaign-image)：商品広告風のキャンペーン画像を生成します。
+
+## はじめに {#get-started}
+
+- [APIを使う](/guides/using-the-api)：API全体でのタスクの仕組み。リクエストの送信、ステータスのポーリング、出力の取得。レシピも同じ流れです。
+- [参照素材のガイドライン](/recipes/reference-media)：最良の結果を得るための参照画像と参照動画の準備方法。
+- [APIリファレンス](/api)：インタラクティブなAPIエクスプローラーで、すべてのレシピのエンドポイントをご覧ください。

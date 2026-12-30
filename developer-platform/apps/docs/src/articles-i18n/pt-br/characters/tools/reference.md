@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Referência de ferramentas
-summary: Os limites das ferramentas, como ler chamadas passadas e o que fazer quando uma ferramenta não roda.
+title: Referência
+summary: Limites, histórico de chamadas de ferramentas pela API Conversations e solução de problemas.
 type: reference
 updated: 2026-12-30
 related:
@@ -11,39 +10,66 @@ related:
 
 ## Limites {#limits}
 
-| | |
-| --- | --- |
-| Ferramentas em uma sessão | 20, cada uma com um nome diferente |
-| Valores em uma ferramenta | 20 |
-| Nome | De 1 a 64 letras, números ou sublinhados. Não pode começar com número. |
-| Descrição | De 1 a 1.024 caracteres |
-| Opções em um `enum` | 20, com até 64 caracteres |
-| Valores dentro de um `object` | 20 |
-| Tempo para responder | De 1 a 8 segundos, e 4 se você não mudar |
-| Servidores em uma sessão | 1 |
+| Recurso | Limite |
+| - | - |
+| Ferramentas por sessão | 20 |
+| Parâmetros por ferramenta | 20 |
+| Tamanho do nome da ferramenta | De 1 a 64 caracteres |
+| Padrão do nome da ferramenta | `^[a-zA-Z_][a-zA-Z0-9_]*$` |
+| Nomes das ferramentas | Devem ser únicos em uma sessão |
+| Tamanho da descrição | De 1 a 1024 caracteres |
+| Valores de enum por parâmetro de string | 20 |
+| Tamanho do valor de enum | 64 caracteres |
+| Propriedades aninhadas por objeto | 20 |
+| Tempo limite de RPC do backend | De 1 a 8 segundos (padrão 4) |
+| Handlers de RPC do backend por sessão | 1 |
 
-## Leia chamadas passadas {#read-past-calls}
+## Como ler o histórico de chamadas de ferramentas {#reading-tool-call-history}
 
-Depois de uma chamada, a conversa guarda todas as ferramentas que rodaram. Na lista, `hasTools` mostra quais chamadas usaram alguma.
+Depois que a sessão termina, você pode ler o histórico de chamadas de ferramentas na [API Conversations](/api/list-conversations).
+
+O endpoint de listagem inclui um indicador `hasTools` em cada conversa:
 
 ::sample conversation-list
 
-Depois [obtenha uma conversa](/characters/concepts#read-a-call-afterwards) para ler tudo. Uma fala em que o personagem usou uma ferramenta fica assim:
+O endpoint de detalhes inclui a transcrição completa, com as chamadas de ferramentas e os resultados:
+
+```bash Terminal
+curl https://api.dev.runwayml.com/v1/avatar_conversations/conv_123 \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+A resposta inclui:
+
+* **`tools`** — as ferramentas configuradas na sessão (tipo, nome, descrição)
+* **`transcript`** — cada item pode incluir:
+  * `toolCalls` — chamadas de ferramentas nos turnos do assistente: `{ id, name, arguments }`
+  * `toolResults` — resultados retornados: `{ id, name, result, error, durationMs }`
+  * `content` — pode ser `null` em turnos só com ferramentas, em que o personagem não falou
+
+Exemplo de item da transcrição com uma chamada de ferramenta:
 
 ::sample tool-call-history
 
-```fields
-toolCalls | array | optional | Cada ferramenta que o personagem usou, com os valores enviados.
-toolResults | array | optional | O que voltou, qualquer erro e quanto tempo levou.
-content | string or null | optional | O que o personagem disse. É null quando ele só usou uma ferramenta.
-```
+## Solução de problemas {#troubleshooting}
 
-## Quando uma ferramenta não funciona {#when-a-tool-doesnt-work}
+### A ferramenta não é chamada {#tool-not-being-invoked}
 
-| | |
-| --- | --- |
-| Ela nunca roda | Diga na descrição quando usá-la. Adicione também uma linha à personalidade. |
-| O tempo dela acaba | Aumente `timeoutSeconds`, até 8, ou busque os dados antes da chamada |
-| Seu servidor não consegue entrar | Confira `RUNWAYML_API_SECRET`. A sessão precisa estar `READY` ou `RUNNING`, sem outro servidor nela. |
-| A página não reage | Coloque quem escuta dentro de `AvatarCall`, `AvatarProvider` ou `AvatarSession` |
-| Os valores estão errados | Verifique-os com um esquema no navegador e na sua função no servidor |
+Seja específico na descrição sobre o que aciona a ferramenta ("quando o usuário perguntar sobre..."). Você também pode orientar no campo `personality` do personagem quando usar cada uma.
+
+### O RPC do backend expira {#backend-rpc-timing-out}
+
+O tempo limite padrão é de 4 segundos. Aumente `timeoutSeconds` (máximo 8) se o handler chamar APIs externas. Se ele sempre demorar mais, considere pré-carregar os dados ou usar cache.
+
+### O handler do backend não se conecta {#backend-handler-not-connecting}
+
+Verifique se `RUNWAYML_API_SECRET` está definido corretamente. A sessão precisa estar com status `READY` ou `RUNNING` para o handler se conectar. Apenas um handler de backend pode se conectar por sessão.
+
+### Os eventos de ferramentas de cliente não chegam {#client-tool-events-not-arriving}
+
+Confirme que a inscrição ocorre dentro de um componente `AvatarCall`, `AvatarProvider` ou `AvatarSession`. Verifique no console do navegador se há erros no canal de dados do WebRTC.
+
+### Argumentos inesperados {#unexpected-arguments}
+
+Use a validação com Standard Schema (Zod) em `clientTool` para detectar argumentos malformados em tempo de execução. No RPC do backend, valide `args` no handler e lance erros descritivos.

@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Model Routers
-summary: Defina suas regras uma vez e deixe a Runway escolher o modelo de cada requisição.
+summary: Encaminhe automaticamente as solicitações de geração ao modelo certo em vídeo, imagem e áudio. Defina uma vez a preferência de otimização e um teto de preço e depois chame um endpoint por modalidade, sem fixar um modelo no código.
 type: concept
 updated: 2026-12-30
 related:
@@ -10,29 +9,39 @@ related:
   - /recipes: Receba um anúncio pronto com uma chamada
 ---
 
-## O que um router faz {#what-a-router-does}
+Em vez de criar a integração em torno de um único modelo, crie um **Model Router** e deixe a plataforma escolher o melhor modelo conforme as suas preferências. Você define o que "melhor" significa para o seu caso de uso (custo, latência ou qualidade), e o roteador escolhe o modelo certo a cada solicitação.
 
-Um router é um conjunto de regras salvas com um ID. Você envia o ID no lugar do nome de um modelo. A cada requisição, o router:
+Quando novos modelos são lançados, o roteamento acompanha essas preferências automaticamente, e você aproveita os modelos mais recentes sem mexer na integração.
 
-1. Descarta os modelos que você não permite, os que não conseguem fazer o que você pediu e os que passam do seu limite de preço.
-2. Escolhe entre os restantes, pelo menor custo, menor espera ou melhor qualidade.
-3. Executa a requisição e informa qual modelo usou e quanto custou.
+## O que é {#what-it-is}
 
-Um só router serve para vídeo, imagem e áudio. Ele não acrescenta nenhum custo.
+Um Model Router é uma configuração nomeada e reutilizável, criada no [portal do desenvolvedor](/console/keys), que reúne as preferências de roteamento da sua integração. Cada roteador recebe um ID de configuração estável, que você passa nas solicitações. Assim, a integração aponta para a sua *preferência*, e não para um modelo específico.
+
+Você pode criar quantos roteadores precisar, um para cada caso de uso. Um app criativo pode ter um roteador **Draft** ajustado para latência e outro **Final Export** ajustado para qualidade, cada um chamado pelo próprio ID e otimizado para o que aquela parte do app precisa.
+
+A mesma configuração serve para vídeo, imagem e áudio: a modalidade é definida pelo endpoint de geração chamado (`/v1/generate/video`, `/v1/generate/image` ou `/v1/generate/audio`).
+
+Os endpoints de roteador usam valores de `aspectRatio` independentes do modelo, como `16:9`. Os endpoints diretos usam valores de `ratio` específicos do modelo, como `1280:720`. Esses valores não são intercambiáveis. Veja [Como gerar com um Model Router](/model-routers/generating) para solicitações roteadas e a [referência da API](/api.md) para o esquema exato.
+
+## Como funciona {#how-it-works}
+
+Um Model Router resolve cada solicitação em duas etapas. Primeiro, reduz o catálogo aos modelos que *poderiam* atendê-la: os que você habilitou, que têm os recursos exigidos e que ficam abaixo do teto de preço definido para a modalidade. Depois, escolhe o melhor dos restantes conforme a sua preferência de custo, latência ou qualidade.
+
+A resposta JSON informa qual modelo foi executado e quanto custou. Se nenhum modelo atender à solicitação conforme a configuração, ela falhará com um [erro de nenhum modelo elegível](/model-routers/generating#no-eligible-model).
 
 ## Quando usar um {#when-to-use-one}
 
-| Use um router quando | Use um modelo quando |
-| --- | --- |
-| Preço, velocidade ou qualidade importam mais do que qual modelo roda | Todo resultado precisa vir do mesmo modelo |
-| Você quer modelos novos sem mudar o código | Você precisa de uma configuração que só um modelo tem |
-| Nenhuma requisição pode custar mais que um valor definido | Você testou um modelo e ele atende bem |
+Use um Model Router quando quiser que a plataforma escolha o modelo e mantenha essa escolha com base nas suas prioridades. Use um [modelo base](/guides/models) diretamente quando o caso de uso deva sempre rodar em um modelo específico.
 
-Muitos apps têm dois: um que prioriza velocidade nas prévias e outro que prioriza qualidade no arquivo final.
+| | |
+| --- | --- |
+| Previsibilidade de custos | Defina um gasto máximo por geração para que nenhuma solicitação ultrapasse o orçamento daquele caso de uso. |
+| Menos manutenção da integração | Configure um roteador uma vez e chame-o pelo ID. Não é preciso atualizar a integração a cada novo modelo ou mudança de preço. |
+| Decisões transparentes | Toda resposta informa qual modelo foi executado e quanto custou, para você conferir se o roteador se comporta como foi configurado. |
+| Acesso automático a novos modelos | Modelos recém-lançados se tornam elegíveis automaticamente (se você quiser), e o roteamento melhora sem mudanças no código. |
 
 ## Primeiros passos {#get-started}
 
-```cards
-[Configure um router](/model-routers/configuration): Escolha os modelos, o objetivo e um limite de preço.
-[Gere com um router](/model-routers/generating): Envie uma requisição e veja qual modelo ele escolheu.
-```
+- [Configure um Model Router](/model-routers/configuration): crie uma configuração de roteador no portal do desenvolvedor e obtenha um ID de configuração.
+- [Gere com um roteador](/model-routers/generating): chame o endpoint de vídeo, imagem ou áudio com um ID de configuração, leia a resposta e valide o roteamento com uma simulação HTTP.
+- [Como usar a API](/guides/using-the-api): como as tarefas funcionam em toda a API — envie uma solicitação, consulte o status e obtenha a saída.

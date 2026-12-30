@@ -1,51 +1,62 @@
 ---
-outdated: true
 title: Base de conhecimento
-summary: Dê documentos a um personagem para que ele responda com base neles.
+summary: Dê aos seus avatares conhecimento especializado com documentos. Envie conteúdo que eles possam consultar durante as conversas.
 type: guide
 updated: 2026-12-30
 related:
   - /characters/tools/server-tools: Consulte dados que mudam
-  - /characters/concepts#change-it-for-one-call: Informe sobre uma pessoa específica
+  - /characters/concepts#per-call-overrides: Informe sobre uma pessoa específica
 ---
 
-## O que colocar em um documento {#what-to-put-in-a-document}
+A API Documents dá aos avatares acesso a conhecimento especializado. Envie conteúdo que o seu avatar possa consultar durante as conversas para dar respostas precisas e contextualizadas.
 
-Use fatos que não mudam de uma chamada para outra, como respostas a perguntas comuns, detalhes de produtos, uma aula ou as regras de um jogo. Para o que muda, como o estado de um pedido, use uma [ferramenta de servidor](/characters/tools/server-tools).
+> [!NOTE] Limite de tokens
+> Cada avatar comporta até 50.000 tokens de conhecimento. Planejamos aumentar esse limite no futuro.
 
-| | |
-| --- | --- |
-| Formato | Texto simples ou Markdown |
-| Um documento | Até 200.000 caracteres |
-| Um personagem | Até 50.000 tokens somando todos os documentos |
+## Por que usar uma base de conhecimento {#why-use-a-knowledge-base}
 
-Títulos claros e respostas curtas ajudam o personagem a achar a parte certa.
+Uma base de conhecimento ajuda o avatar a manter o foco e dar informações corretas. Usos comuns:
 
-## Crie um documento {#create-a-document}
+* **Atendimento ao cliente**: perguntas frequentes, informações de produto, políticas da empresa
+* **Quizzes e jogos**: bancos de perguntas, respostas corretas, regras de pontuação
+* **Educação**: material de curso, conteúdo de referência, objetivos de aprendizagem
+* **Experiências de marca**: diretrizes da marca, mensagens, detalhes de produtos
+
+## Conteúdo aceito {#supported-content}
+
+| Formato | Descrição |
+| - | - |
+| Texto simples | Conteúdo de texto sem formatação |
+| Markdown | Conteúdo estruturado com títulos e formatação |
+
+Mais formatos estão previstos para versões futuras.
+
+## Como adicionar conhecimento a um avatar {#adding-knowledge-to-an-avatar}
+
+O fluxo é: criar um documento e depois vinculá-lo ao avatar.
+
+### 1. Crie um documento {#1-create-a-document}
 
 ::sample faq-document
 
-Salve o ID da resposta. Você precisa dele nos próximos passos.
+### 2. Atualize um documento {#2-update-a-document}
 
-## Vincule a um personagem {#link-it-to-a-character}
-
-::sample avatar-set-documents
-
-> [!WARNING] Isto substitui a lista
-> Envie todos os documentos que o personagem deve manter, até 50 IDs. Os que ficarem de fora são desvinculados.
-
-## Inicie uma chamada {#start-a-call}
-
-Você não precisa enviar mais nada. O personagem já conhece os documentos.
-
-::sample session-with-documents
-
-Pergunte algo que só o documento responde, para conferir se funciona.
-
-## Mude um documento {#change-a-document}
-
-Envie um novo nome, um novo texto ou os dois. O que ficar de fora continua igual.
+Você pode atualizar o nome, o conteúdo ou ambos com o método `update`.
 
 ::sample faq-document-update
 
-Você também pode fazer tudo isso no portal do desenvolvedor, na página do personagem.
+Os dois campos são opcionais: informe apenas os que você quer alterar.
+
+### 3. Vincule o documento ao avatar {#3-link-the-document-to-your-avatar}
+
+Atualize o avatar para anexar o documento. Isso substitui todos os documentos já anexados.
+
+::sample avatar-set-documents
+
+### 4. Inicie uma sessão {#4-start-a-session}
+
+Agora o avatar tem acesso ao conhecimento durante as conversas. Inicie uma sessão normalmente:
+
+::sample session-with-documents
+
+Você também pode gerenciar documentos no [portal do desenvolvedor](/console/keys). Veja todos os endpoints disponíveis na [referência da API](/api).

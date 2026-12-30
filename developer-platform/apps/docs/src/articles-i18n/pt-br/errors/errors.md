@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Erros HTTP
-summary: Tente de novo 429, 502, 503 e 504 depois de um intervalo. Para todo o resto, corrija a requisição.
+title: Códigos de erro HTTP
+summary: Entenda os códigos de erro e as respostas HTTP do Runway Dev. Resolva erros comuns e códigos de status e aprenda a tratar exceções da API corretamente.
 type: reference
 updated: 2026-12-30
 related:
@@ -10,28 +9,19 @@ related:
   - /guides/limits: O que fazer com um 429
 ---
 
-## Todos os códigos {#every-code}
+A nossa API pode retornar vários erros. Esta tabela mostra o que esperar, por quê, e se é seguro repetir a solicitação.
 
-| Status | O que significa | Tentar de novo? |
-| --- | --- | --- |
-| `400` | Algo na requisição está errado. O campo `error` diz o quê. | Não |
-| `401` | A chave está ausente, incorreta ou desativada. | Não |
-| `402` | Sua organização não tem mais créditos. [Adicione créditos](/console/billing). Status proposto. | Não |
-| `404` | Não há nada nesse endereço, ou foi excluído. | Não |
-| `405` | O endereço não aceita este método, como `GET`. | Não |
-| `429` | Você enviou requisições demais ou atingiu o limite diário. | Sim |
-| `502` | A Runway está recusando requisições para proteger o serviço. | Sim |
-| `503` | A Runway está recusando requisições para proteger o serviço. | Sim |
-| `504` | A Runway está ocupada demais para responder a tempo. | Sim |
+| Status HTTP | Descrição | Pode repetir? |
+| - | - | - |
+| 400 | Há um problema em uma das entradas da solicitação. Espere uma resposta JSON com um membro `error` que explica o problema em linguagem legível. | Uma |
+| 401 | A chave de API informada não é válida. | Uma |
+| 404 | As solicitações retornam 404 quando o recurso referenciado não está disponível | Uma |
+| 405 | Este código é retornado quando um endpoint é chamado com um método HTTP que ele não aceita. | Uma |
+| 429 | Este código é retornado quando o cliente faz solicitações demais à API em um período. Também pode ser retornado quando os limites de uma integração são atingidos. | Sim |
+| 502 | Este erro é retornado quando a Runway está descartando carga | Sim |
+| 503 | Este erro é retornado quando a Runway está descartando carga | Sim |
+| 504 | Este erro é retornado quando a Runway está sobrecarregada e não consegue atender à solicitação | Sim |
 
-## Tente de novo do jeito certo {#retry-the-right-way}
+Ao repetir solicitações por causa de um erro, implemente [backoff exponencial](https://en.wikipedia.org/wiki/Exponential_backoff) e jitter. Para o jitter, adicione um atraso aleatório de até 50% ao intervalo entre as tentativas: isso evita o [efeito manada](https://en.wikipedia.org/wiki/Thundering_herd_problem).
 
-1. Espere um segundo antes da primeira nova tentativa e depois dobre a espera a cada vez.
-2. Some um atraso aleatório de até metade da espera. Sem ele, todos os seus servidores tentam de novo no mesmo instante.
-3. Pare depois de algumas tentativas e conte à pessoa o que aconteceu.
-
-Os [SDKs](/api-details/sdks) fazem isso por você.
-
-## Quando os créditos acabam {#when-credits-run-out}
-
-Propomos `402` para saldo vazio, porque a documentação da Runway ainda não indica um status para esse caso. Não tente de novo. [Adicione créditos](/console/billing) ou ative a [recarga automática](/usage/autobilling) para que isso não se repita.
+Observação: os [SDKs da Runway](/api-details/sdks) tratam as novas tentativas automaticamente.

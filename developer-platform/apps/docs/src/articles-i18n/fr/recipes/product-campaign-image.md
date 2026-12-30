@@ -1,13 +1,11 @@
 ---
-outdated: true
 title: Product Campaign Image
-summary: Transformez une photo de produit et un court brief en quatre images de campagne.
+summary: La recette Product Campaign Image génère quatre visuels de campagne de mode à partir d’une image de produit et d’un brief de style : des visuels phares prêts à diffuser.
 type: recipe
 updated: 2026-12-30
 related:
-  - /recipes/reference-media: Préparer votre photo
-  - /recipes/product-ad: Créer une vidéo du produit
-  - /recipes/marketing-stock-image: Créer des images sans produit
+  - /recipes/product-ad: l’équivalent en vidéo
+  - /recipes/marketing-stock-image: des images de stock pour la marque
 ---
 
 ```facts
@@ -19,27 +17,35 @@ Version: `2026-06`
 
 ::playground
 
-## Ce que vous obtenez {#what-you-get}
+La recette **Product Campaign Image** génère quatre visuels de campagne de mode à partir d’une seule image de produit et d’un brief de style. Elle crée des visuels phares soignés, en préservant votre produit sur chaque image, pour vos pages d’accueil, vos publicités et vos réseaux sociaux.
 
-Quatre images en 1080p dans le style que vous décrivez. Votre produit reste le même dans chacune, il ne vous reste qu’à choisir la meilleure.
+## Comment ça marche {#how-it-works}
 
-## Choisir vos entrées {#choose-your-inputs}
+Fournissez une image du produit à préserver dans toute la campagne et un `prompt` décrivant la direction créative. La recette génère quatre visuels fidèles à votre marque et renvoie une tâche à attendre pour obtenir le résultat.
 
-```fields
-image | object | required | Une photo du produit à garder dans chaque image.
-prompt | string | required | Le style, la mise en scène et l’ambiance, en 3 500 caractères au plus.
-version | string | required | `2026-06` ou `unsafe-latest`.
-```
+## Entrées {#inputs}
 
-## Lancer la recette {#run-it}
+| Entrée | Obligatoire | Description |
+| - | - | - |
+| `version` | Oui | Version du workflow. Utilisez une version datée comme `2026-06` pour figer le comportement, ou `unsafe-latest` pour suivre la dernière version stable. |
+| `image` | Oui | Image du produit à préserver dans toute la campagne, sous la forme `{ uri }`. |
+| `prompt` | Oui | Brief de style et de création pour la campagne, par exemple « High-key fashion editorial, gorpcore-meets-blokecore-meets-Y2K » (3500 caractères maximum). |
+
+`uri` accepte une URL HTTPS, une URI de téléversement Runway ou une [URI de données](/assets/inputs#images).
+
+## Exemple {#example}
 
 ::sample product-campaign-image
 
-## Obtenir un meilleur résultat {#get-a-better-result}
+Les exemples SDK attendent le résultat final. Avec cURL, interrogez `GET /v1/tasks/{id}` pour obtenir l’état et les URL des images : consultez [Utiliser l’API](/guides/using-the-api).
 
-- Utilisez une photo nette, sur un fond uni.
-- Précisez un style, les vêtements ou les accessoires, et une ambiance. « Joli et moderne » ne donne pas grand-chose à la recette.
+## Conseils pour de meilleurs résultats {#tips-for-best-results}
 
-## Ce que cela coûte {#what-it-costs}
+* Utilisez une photo en haute résolution où le produit se détache nettement du fond.
+* Soyez précis dans le brief : nommez l’esthétique, le stylisme et l’ambiance que la campagne doit transmettre.
+* Générez une série et faites votre sélection : la recette renvoie quatre variantes au choix.
+* Pour en savoir plus, consultez les [consignes pour les médias de référence](/recipes/reference-media).
 
-Chaque image coûte 36 crédits, et un appel en crée toujours quatre. Cela fait 144 crédits, soit 1,44 $.
+## Référence {#reference}
+
+- [Référence de l’API Product Campaign Image](/api/product-campaign-image) : consultez les schémas complets de requête et de réponse dans l’explorateur interactif.

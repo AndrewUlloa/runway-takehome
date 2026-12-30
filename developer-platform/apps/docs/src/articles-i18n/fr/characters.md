@@ -1,41 +1,30 @@
 ---
-outdated: true
-title: Characters
-summary: Donnez un visage et une voix à votre application. On lui parle en appel vidéo, et le personnage répond.
+title: Runway Characters
+summary: Créez des avatars conversationnels en temps réel propulsés par GWM-1, le General World Model de Runway. Déployez des personnages sur mesure en maîtrisant voix, personnalité, connaissances et actions.
 type: concept
 updated: 2026-12-30
 related:
   - /characters/quickstart: Lancer votre premier appel
   - /models/gwm1_avatars: Le modèle, ses limites et son prix
-  - /guides/pricing#characters: Le coût d’un appel
+  - /guides/pricing#real-time-pricing: Le coût d’un appel
 ---
 
-## Choisir comment commencer {#choose-how-to-start}
+Créez des personnages conversationnels entièrement sur mesure, propulsés par GWM-1, le General World Model de Runway. Générez des personnalités numériques expressives à partir d’une seule image — photoréaliste ou animée, humaine ou non — en maîtrisant voix, personnalité, connaissances et actions. Aucun ajustement de modèle n’est nécessaire.
 
-```cards
-[Guide de démarrage](/characters/quickstart): Lancez un exemple d’application et appelez un personnage prêt à l’emploi.
-[Avatars personnalisés](/characters/create-your-own): Créez votre propre personnage à partir d’une seule image.
-[Widget intégré](/characters/widget): Ajoutez un personnage à une page web avec une ligne de code.
-[Créer une intégration](/characters/integration): Placez un appel dans votre application, avec votre propre design.
-```
-
-## Ce que l’on peut créer {#what-people-make}
+## Ce que vous pouvez créer {#what-you-can-build}
 
 | | |
 | --- | --- |
-| Assistance | Un personnage qui répond aux clients dans le style de votre marque |
-| Enseignement | Un tuteur ou un coach avec qui l’élève peut parler |
-| Marques | Une mascotte qui tient une conversation |
-| Jeux | Un hôte, un guide ou un compagnon |
+| Support client | Déployez des personnages à vos couleurs, fidèles à votre identité visuelle. Utilisez de vrais représentants ou créez des ambassadeurs de marque stylisés. |
+| Formation et développement | Donnez vie à vos formations avec des tuteurs et coachs interactifs capables de longues conversations pédagogiques. |
+| Expériences de marque | Vos mascottes et personnages animés peuvent désormais converser en temps réel. Votre vision créative ne s’arrête pas au contenu statique. |
+| Personnages interactifs | Animateurs de jeu, maîtres du donjon, compagnons et avatars contextuels pour des expériences immersives. |
 
-## Ce que vous contrôlez {#what-you-control}
+### Premiers pas {#get-started}
 
-- **Son apparence.** Une image suffit. Ce peut être une personne, un dessin ou un animal.
-- **Sa voix.** Choisissez une voix ou [créez la vôtre](/characters/custom-voice).
-- **Son comportement.** Vous écrivez sa personnalité et ses premiers mots.
-- **Ses connaissances.** Donnez-lui des [documents](/characters/documents) sur lesquels s’appuyer.
-- **Ses capacités.** Donnez-lui des [outils](/characters/tools) pour chercher des informations ou modifier la page.
-
-## Utiliser votre propre agent {#bring-your-own-agent}
-
-Vous avez déjà un agent vocal ? Gardez-le, et laissez Runway dessiner le visage. Cela fonctionne avec [LiveKit](/characters/livekit) et [ElevenLabs](/characters/elevenlabs).
+- [Démarrage rapide](/characters/quickstart) : créez en 5 minutes votre première application pour appeler un personnage Runway.
+- [Personnages sur mesure](/characters/create-your-own) : créez votre propre personnage à partir d’une seule image, sans entraînement.
+- [Widget intégré](/characters/widget) : ajoutez un personnage à n’importe quel site avec une seule balise script, sans serveur.
+- [Voix personnalisées](/characters/custom-voice) : concevez une nouvelle voix à partir d’un prompt textuel ou clonez-en une à partir d’un échantillon audio.
+- [LiveKit Agents](/characters/livekit) : utilisez votre propre agent — vous gérez la STT, le LLM et la TTS, Runway fournit la couche vidéo de l’avatar.
+- [ElevenLabs Agents](/characters/elevenlabs) : connectez un agent ElevenLabs — ElevenLabs gère la conversation, Runway anime le personnage.

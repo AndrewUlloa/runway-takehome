@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: 帰属表示
-summary: アプリに利用者がいる場合は、「Powered by Runway」とrunway.comへのリンクを表示します。
+title: APIのクレジット表記の要件
+summary: Runway Devのクレジット表記のガイドラインに従ってください。アプリケーションでRunwayのモデルを使うときに、AI生成コンテンツを正しく表記する方法を説明します。
 type: policy
 updated: 2026-12-30
 related:
@@ -9,23 +8,18 @@ related:
   - /guides/enterprise: 契約の場合の条件
 ---
 
-## ルール {#the-rule}
+Runwayのクレジットを表記する際は、「Powered by Runway」と記載し、ユーザーインターフェースからRunwayml.comにリンクしてください。
 
-Runwayの利用規約では、エンドユーザー向けのアプリに対し、「Powered by Runway」という文言を見える場所に、`runway.com`へのリンク付きで表示するよう求めています。Enterprise契約では、異なる条件になることがあります。
+## ブランド素材 {#branding-assets}
 
-## 表示する場所 {#where-to-put-it}
+クレジット表記には、以下の素材を使えます。
 
-Runwayで作ったものの近くか、作成画面のフッターに置きます。規約の中に書くだけでは、利用者の目に触れないため不十分です。
+![Runwayのロゴ（ダーク）](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-black.svg)
 
-```html 帰属表示のリンク
-<a href="https://runway.com">Powered by Runway</a>
-```
+- [ダークのロゴをダウンロード（PNG）](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-black.png)
+- [ダークのロゴをダウンロード（SVG）](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-black.svg)
 
-## ロゴのファイル {#logo-files}
+![Runwayのロゴ（ライト）](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-white.png)
 
-ファイルはそのまま使ってください。色や形を変えないでください。
-
-| 背景 | ファイル |
-| --- | --- |
-| 明るい背景 | [SVG](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-black.svg)、[PNG](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-black.png) |
-| 暗い背景 | [SVG](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-white.svg)、[PNG](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-white.png) |
+- [ライトのロゴをダウンロード（PNG）](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-white.png)
+- [ライトのロゴをダウンロード（SVG）](https://runway-static-assets.s3.amazonaws.com/site/images/api-page/powered-by-runway-white.svg)

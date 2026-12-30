@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Gere com um router
-summary: Envie o ID do seu router e o que você quer. A resposta diz qual modelo rodou e quanto custou.
+title: Como gerar com um Model Router
+summary: Chame os endpoints de Model Router da Runway com um ID de configuração para encaminhar a geração de vídeo, imagem ou áudio ao modelo certo. Leia os metadados da resposta, valide o roteamento com uma simulação HTTP e trate erros de nenhum modelo elegível.
 type: guide
 updated: 2026-12-30
 related:
@@ -10,61 +9,96 @@ related:
   - /errors/troubleshooting: Resolva uma requisição que falha
 ---
 
-## Antes de começar {#before-you-start}
+Depois de [criar uma configuração](/model-routers/configuration), roteie uma geração chamando o endpoint da sua modalidade com o ID da configuração no campo `configId` e um payload `input` independente do modelo:
 
-Você precisa de um [router](/model-routers/configuration). Estes exemplos usam o ID de configuração `preview-fast`, então troque-o pelo seu.
+| Modalidade | Endpoint |
+| - | - |
+| Vídeo | `POST /v1/generate/video` |
+| Imagem | `POST /v1/generate/image` |
+| Áudio | `POST /v1/generate/audio` |
 
-Envie o formato como `aspectRatio`, por exemplo `16:9`. Os tamanhos que os modelos usam em `ratio`, como `1280:720`, não funcionam aqui.
+O roteador filtra os modelos elegíveis para a modalidade, escolhe um conforme a sua preferência de otimização, gera a saída e retorna o resultado com metadados sobre o modelo escolhido.
 
-## Crie um vídeo {#make-a-video}
+## Gere vídeo {#generate-video}
 
-Defina `role` como `first` para começar o vídeo com sua imagem.
+Passe o ID da configuração no campo `configId` e coloque as opções de geração em `input`. Não especifique um `model`: o roteador escolhe por você.
 
 ::sample router-video
 
-## Crie uma imagem {#make-an-image}
+**cURL**
 
-Você pode pedir até dez imagens com `outputCount` e adicionar até 16 imagens de referência.
+Se ainda não está pronto para escrever código, você pode testar a API com cURL.
+
+```sh cURL
+# Replace the config ID and example URL below with your own
+curl -X POST https://api.dev.runwayml.com/v1/generate/video \
+  -d '{
+    "configId": "preview-fast",
+    "input": {
+      "referenceImages": [
+        {
+          "uri": "https://upload.wikimedia.org/wikipedia/commons/8/85/Tour_Eiffel_Wikimedia_Commons_(cropped).jpg",
+          "role": "first"
+        }
+      ],
+      "promptText": "A timelapse on a sunny day with clouds flying by",
+      "aspectRatio": "16:9",
+      "duration": 5
+    }
+  }' \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+## Gere imagem {#generate-image}
+
+O mesmo padrão do vídeo: `configId` mais um objeto `input`. Os campos de `input` para imagem incluem `promptText`, `referenceImages` (opcional), `aspectRatio`, `resolution` e `outputCount`. Veja o esquema completo na [referência da API](/api/routed-image).
 
 ::sample router-image
 
-## Crie áudio {#make-audio}
+## Gere áudio {#generate-audio}
+
+O áudio usa `POST /v1/generate/audio`. Defina `input.type` como `speech` (lê `promptText` como roteiro), `audio` (trata `promptText` como a descrição do som desejado) ou `music` (trata `promptText` como a descrição de uma música ou faixa instrumental). Os campos opcionais dependem do tipo: `voice` escolhe a voz, `referenceAudios` e `loop` valem só para `audio`, e `duration` aceita 0,5–30 segundos em `audio` ou segundos inteiros de 3 a 600 em `music`. Veja a [referência da API](/api/routed-audio).
 
 ::sample router-audio
 
-`type` diz o que `promptText` significa:
+## Entenda a resposta {#understand-the-response}
 
-| | |
-| --- | --- |
-| `speech` | Um roteiro para ler em voz alta. `voice` escolhe quem lê. |
-| `audio` | Um som para criar, de 0,5 a 30 segundos. Você pode adicionar `referenceAudios` ou repeti-lo com `loop`. |
-| `music` | Uma música ou instrumental, de 3 a 600 segundos |
+Toda resposta bem-sucedida inclui metadados que descrevem a decisão de roteamento, para você depurar o comportamento e entender por que um modelo foi escolhido:
 
-## Veja o que ele escolheu {#see-what-it-picked}
+* O **modelo** que foi de fato usado.
+* O **ID de configuração** aplicado.
+* A **preferência de otimização** em vigor.
+* O **custo efetivo** da geração, em créditos.
 
-A resposta informa o modelo, o router, o objetivo dele e o custo em créditos. Você paga o [preço normal](/guides/pricing) desse modelo.
+Você é cobrado pelo modelo que o roteador escolher, pela tarifa padrão dele. Veja as tarifas por modelo em [Preços](/guides/pricing).
 
-## Teste de graça {#test-it-for-free}
+## Valide com uma simulação {#validate-with-a-dry-run}
 
-Adicione `dryRun` e nada é criado nem cobrado. Você recebe o modelo que ele escolheria e uma estimativa do custo. Se a requisição real fosse falhar, esta falha do mesmo jeito.
+Hoje você pode simular uma solicitação do Model Router pela API ou pelo portal do desenvolvedor; o suporte nos SDKs chegará em breve. Use simulações para testar uma decisão de roteamento sem gerar nem cobrar créditos. Para isso, chame o endpoint de geração com `dryRun: true` (curl ou qualquer cliente HTTP):
 
 ::sample router-dry-run
 
-Os SDKs ainda não têm uma opção para isso, então os exemplos adicionam o campo diretamente. Um teste também conta nos seus [limites](/guides/limits).
+Uma simulação retorna metadados no mesmo formato de uma geração real: o modelo que seria usado, o ID de configuração e a preferência aplicados e um custo **estimado** pelos preços atuais. Porém, nenhum arquivo é gerado, armazenado ou retornado, e a solicitação não é cobrada como geração. Se a solicitação e a configuração juntas causassem um [erro de nenhum modelo elegível](#no-eligible-model), a simulação retorna o mesmo erro, e você vê exatamente o que uma chamada real faria.
 
-## Deixe um agente escolher {#let-an-agent-choose}
+> [!NOTE] Dica
+> As simulações também estão sujeitas aos limites de taxa padrão da API.
 
-Um script ou um agente pode ajustar um router sozinho:
+## Monte um ciclo de ferramentas {#compose-a-tool-loop}
 
-1. Crie ou mude um router com `/v1/routers`.
-2. Faça um teste com a entrada exata que pretende enviar.
-3. Leia `model`, `estimatedCost` e `resolvedSettings` em `routing`.
-4. Mude as configurações e tente de novo, ou envie a requisição real.
+Um padrão confiável para agentes e automação:
+
+1. Crie ou atualize uma configuração com `POST /v1/routers` (ou altere as opções de um ID existente).
+2. Se quiser, faça uma simulação HTTP com `dryRun: true` no endpoint da modalidade que usará de verdade (`/v1/generate/video`, `/v1/generate/image` ou `/v1/generate/audio`), com o mesmo `input` que pretende usar.
+3. Leia `routing.model`, `routing.estimatedCost` e `routing.resolvedSettings` e ajuste a configuração ou a entrada se a escolha ou o custo estiver errado.
+4. Chame o endpoint de geração de verdade (`generate.video.create`, `generate.image.create` ou `generate.audio.create` no SDK, ou HTTP sem `dryRun`) e aguarde a tarefa (`waitForTaskOutput` / `wait_for_task_output`, ou consulte `GET /v1/tasks/:id`).
+5. Em caso de erro de [nenhum modelo elegível](#no-eligible-model), amplie a lista de permissão, aumente o teto de créditos da modalidade ou flexibilize a proporção ou a duração e simule de novo.
+
+Mantenha os payloads da simulação e da chamada real idênticos, exceto por `dryRun`, para que a decisão de roteamento conferida corresponda ao que será cobrado.
 
 ## Nenhum modelo elegível {#no-eligible-model}
 
-Nenhum modelo atende ao router e à requisição ao mesmo tempo. O erro informa a regra que eliminou todos. Você pode:
+Uma solicitação pode falhar se nenhum modelo atender ao mesmo tempo às restrições da configuração e à solicitação. O erro identifica quais restrições eliminaram todos os modelos elegíveis: por exemplo, o máximo de créditos por geração e a duração solicitada não deixam nenhuma opção.
 
-- Permita mais modelos.
-- Aumentar o limite de preço para esse tipo de resultado.
-- Pedir menos, como um vídeo mais curto ou um formato mais comum.
+Para resolver, atualize a configuração no portal do desenvolvedor e ajuste as restrições, em geral habilitando mais modelos ou aumentando o máximo de créditos por geração da modalidade. Veja as opções disponíveis em [Como configurar um Model Router](/model-routers/configuration).

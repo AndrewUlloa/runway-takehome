@@ -1,13 +1,11 @@
 ---
-outdated: true
 title: Marketing Stock Image
-summary: キャンペーンを説明すると、画像を最大4枚作れます。ロゴがあれば、見た目の参考にできます。
+summary: Marketing Stock Imageレシピは、テキストの概要と省略可能なブランドロゴから、洗練された、ブランドに合ったマーケティング用ストック画像を生成します。返す画像の数と、品質とレイテンシーのバランスを調整できます。
 type: recipe
 updated: 2026-12-30
 related:
-  - /recipes/product-campaign-image: 画像に実際の商品をそのまま入れる
-  - /guides/image: 自分でモデルを選ぶ
-  - /guides/pricing: 1枚ごとの画像の料金を比べる
+  - /recipes/product-campaign-image: 商品を中心にしたキャンペーンビジュアル
+  - /recipes/product-ad: 商品ショット動画
 ---
 
 ```facts
@@ -19,43 +17,58 @@ related:
 
 ::playground
 
-## できあがるもの {#what-you-get}
+**Marketing Stock Image**レシピは、テキストの概要から、洗練されたマーケティング用ストック画像を生成します。必要な被写体、対象者、チャネル、雰囲気を説明し、必要に応じてブランドロゴで見た目を方向づけると、撮影なしで、キャンペーンにすぐ使える画像が得られます。
 
-ページ、広告、投稿にそのまま使える画像です。指定しなければ、高品質の画像が4枚できます。
+## 仕組み {#how-it-works}
 
-## 入力を選ぶ {#choose-your-inputs}
+ほしいマーケティング画像を`prompt`で説明し、必要に応じて、結果を方向づけるブランドロゴを`referenceImage`として指定します。レシピは1枚以上の完成したマーケティング用ストック画像を生成し、出力を待つためのタスクを返します。
 
-```fields
-prompt | string | required | 見せたい人や物、画像を使う場所、雰囲気。3,500文字まで。
-version | string | required | `2026-06`または`unsafe-latest`。
-referenceImage | object | optional | 見た目の参考にするロゴ。
-outputCount | integer | optional | 1〜4枚。省略すると4枚です。
-quality | string | optional | `low`、`medium`、`high`のいずれか。省略すると`high`です。
-```
+既定では、レシピは`high`品質の画像を**4**枚返します。`outputCount`で枚数を減らし（1～4）、`quality`（`low`、`medium`、`high`）で速度と費用、忠実度のバランスを調整できます。
 
-## 実行する {#run-it}
+## 入力 {#inputs}
+
+| 入力 | 必須 | 説明 |
+| - | - | - |
+| `version` | はい | ワークフローのバージョン。動作を固定するには`2026-06`のような日付のバージョン、最新の安定版に追従するには`unsafe-latest`を使います。 |
+| `prompt` | はい | マーケティング画像の概要。被写体、対象者、チャネル、求める雰囲気、場面、制約を説明します（最大3500文字）。 |
+| `referenceImage` | いいえ | 結果を方向づける、省略可能なブランドロゴ画像（`{ uri }`形式）。 |
+| `outputCount` | いいえ | 生成する画像の数（`1`～`4`）。既定は`4`です。画像を1枚追加するごとに、選択した`quality`に応じたクレジットが加算されます。プロンプト処理は、呼び出しごとに固定の費用がかかります。 |
+| `quality` | いいえ | 生成の品質：`low`、`medium`、`high`。既定は`high`です。低い値ほど速く、安くなります。下の[想定されるレイテンシー](#expected-latency)をご覧ください。 |
+
+`uri`には、HTTPSのURL、RunwayのアップロードURI、[データURI](/assets/inputs#images)を指定できます。
+
+## 想定されるレイテンシー {#expected-latency}
+
+`outputCount`を`1`に設定した場合、タスク全体にかかる時間の目安は次のとおりです。
+
+| `quality` | 通常の所要時間 |
+| - | - |
+| `low` | 約40～45秒 |
+| `medium` | 約65～75秒 |
+| `high` | 約3分 |
+
+所要時間は、プロンプトの複雑さとシステムの負荷によって変わります。レシピは画像を1枚ずつ生成するため、`outputCount`の値が大きいほど、タスク全体の時間は長くなります。
+
+## 例 {#example}
 
 ::sample marketing-stock-image
 
-## 安くアイデアを試す {#try-ideas-for-less}
+SDKの例では、出力の完成を待ちます。cURLでは、`GET /v1/tasks/{id}`をポーリングして、ステータスと出力画像のURLを取得します。[APIを使う](/guides/using-the-api)をご覧ください。
 
-ブリーフに納得できるまでは、低い品質で1枚ずつ作ります。決まったら`high`でもう一度実行します。
+## 画像1枚の例 {#single-image-example}
+
+1つの候補だけが必要な場合や、より速く安く生成したい場合は、`outputCount`を`1`に設定し、低い`quality`を選びます。
 
 ::sample stock-image-single
 
-## よりよい結果にする {#get-a-better-result}
+## 最良の結果を得るためのヒント {#tips-for-best-results}
 
-- 「左側に余白を空ける」のように、文字を入れる場所を書きます。
-- 被写体だけでなく、見る人と掲載先も書きます。
+* 概要は具体的に書いてください。被写体、対象者、チャネル、雰囲気、場面を挙げ、コピー用の余白など、構図の要件も伝えます。
+* 出力をブランドに合わせる必要がある場合は、ブランドロゴを`referenceImage`として指定します。
+* 既定の高品質な4枚のセットでよければ、`outputCount`と`quality`を省略します。より速く試したい場合や、呼び出しごとの費用を抑えたい場合は、どちらかを下げてください。
+* ストックライブラリから選ぶときと同じように、いくつかのバリエーションを生成して選別してください。
+* 詳しくは[参照素材のガイドライン](/recipes/reference-media)をご覧ください。
 
-## 料金 {#what-it-costs}
+## リファレンス {#reference}
 
-1回の呼び出しごとに8クレジットと、画像1枚ごとの料金がかかります。
-
-| 品質 | 画像ごと | 1枚 | 4枚 | 1枚にかかる時間 |
-| --- | --- | --- | --- | --- |
-| `low` | 1クレジット | $0.09 | $0.12 | 約45秒 |
-| `medium` | 5クレジット | $0.13 | $0.28 | 約75秒 |
-| `high` | 20クレジット | $0.28 | $0.88 | 約3分 |
-
-画像を1枚ずつ作るので、枚数が増えると時間も長くなります。
+- [Marketing Stock ImageのAPIリファレンス](/api/marketing-stock-image)：インタラクティブなエクスプローラーで、リクエストとレスポンスの完全なスキーマをご覧ください。

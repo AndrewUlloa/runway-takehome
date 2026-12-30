@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: LiveKit Agents
-summary: LiveKit 에이전트를 그대로 쓰세요. Runway가 그 말을 하는 얼굴을 더합니다.
+summary: Runway Characters를 자체 LiveKit Agent의 시각적 레이어로 사용하세요. 대화 파이프라인(STT, LLM, TTS)은 직접 관리하고 Runway는 립싱크된 아바타 영상을 제공합니다.
 type: guide
 updated: 2026-12-30
 related:
@@ -9,59 +8,78 @@ related:
   - /characters/integration: 대화를 Runway에 맡기기
 ---
 
-## 누가 무엇을 하는가 {#who-does-what}
-
-```states
-# 내 에이전트
-듣기: 말을 글로 바꿈
-생각하기: 할 말을 정함
-말하기: 소리를 만듦
-# Runway
-보여 주기: 소리에 맞춰 캐릭터를 그림
-```
-
-말과 목소리는 에이전트가 정하므로 Runway 캐릭터에 설정한 성격과 목소리는 쓰이지 않습니다.
+Runway Characters를 [LiveKit Agents](https://docs.livekit.io/agents/)와 함께 사용하면 전체 파이프라인을 직접 제어하는 완전 맞춤형 대화 경험을 만들 수 있습니다. 에이전트가 음성 텍스트 변환, 언어 모델, 텍스트 음성 변환을 처리하고, Runway는 오디오를 받아 아바타 영상을 내보내는 시각적 레이어를 제공합니다.
 
 ## 시작하기 전에 {#before-you-start}
 
-[Runway API 키](/console/keys), [LiveKit](https://cloud.livekit.io) 프로젝트나 서버, 에이전트가 쓰는 모델의 키가 필요합니다. 샘플은 Google Gemini를 사용합니다.
+필요한 항목:
 
-## 플러그인 설치 {#install-the-plugin}
+* [Runway API 키](/console/keys)
+* [LiveKit Cloud](https://cloud.livekit.io) 프로젝트(또는 자체 호스팅 LiveKit 서버)
+* [Google Gemini API 키](https://ai.google.dev/gemini-api/docs/api-key)(또는 다른 LLM/TTS 제공업체)
+* 프리셋 ID(예: `cat-character`) 또는 [개발자 포털](/console/keys)의 맞춤 아바타 ID
 
-Python:
+## 가이드 {#guide}
+
+### 1. 플러그인 설치 {#1-install-the-plugin}
 
 ::sample install-the-characters-packages--livekit-python
 
-Node.js:
-
 ::sample install-the-characters-packages--livekit-node-js
 
-그런 다음 `.env` 파일에 다음을 넣으세요.
+`.env` 파일에 다음을 설정하세요.
 
 ::sample settings-for-the-characters-integrations--livekit-env
 
-## 캐릭터 추가하기 {#add-the-character}
-
-Python:
+### 2. 에이전트에 AvatarSession 추가하기 {#2-add-avatarsession-to-your-agent}
 
 ::sample use-a-character-in-a-livekit-agent--agent-worker-py
 
-Node.js:
-
 ::sample use-a-character-in-a-livekit-agent--agent-worker-ts
 
-내 캐릭터를 쓰려면 프리셋 대신 Python에서는 `avatar_id`, Node.js에서는 `avatarId`를 보내세요.
+[개발자 포털](/console/keys)의 맞춤 캐릭터를 사용하려면 `preset_id` / `presetId` 대신 `avatar_id` / `avatarId`를 사용하세요.
 
-LiveKit의 [Agents Playground](https://docs.livekit.io/agents/start/playground/)에서 사용해 보세요. 에이전트의 소리 옆에 캐릭터 동영상이 나타납니다.
+> [!NOTE] 참고
+> 아바타가 말하는 내용은 에이전트의 TTS가 결정하므로 Runway 캐릭터에 구성된 목소리나 성격은 무시됩니다. Runway는 이미 합성된 오디오를 받아 캐릭터에 립싱크합니다.
 
-## 시작할 수 없을 때 알리기 {#tell-people-when-it-cant-start}
+`AvatarSession` 매개변수의 전체 목록은 [LiveKit Runway 플러그인 가이드](https://docs.livekit.io/agents/models/avatar/plugins/runway/)를 참고하세요.
 
-크레딧이 떨어졌을 때처럼 캐릭터가 참여하지 못할 수 있습니다. 두 샘플 모두 이 오류를 처리합니다. 그 시점에 페이지에도 메시지를 보내 나오지 않을 동영상을 기다리는 사람이 없게 하세요.
+### 3. 테스트하기 {#3-test-it}
 
-## 세션 끝내기 {#end-the-session}
+[LiveKit Agents Playground](https://docs.livekit.io/agents/start/playground/)를 열어 프런트엔드를 만들지 않고 에이전트를 미리 보세요. 대화를 시작하고 에이전트의 오디오와 함께 아바타 영상 트랙이 나타나는지 확인하세요.
 
-캐릭터가 룸에 있는 동안 요금이 나옵니다. 에이전트가 정상적으로 종료되면 플러그인이 캐릭터를 멈춥니다. 상대가 나갈 때 반드시 그렇게 되도록 하세요.
+## 세션을 바로 종료하기 {#end-sessions-promptly}
 
-Python에서는 `max_duration`, Node.js에서는 `maxDuration`도 설정하세요. 에이전트가 갑자기 멈춰도 세션은 이 한도에서 끝납니다.
+Runway는 Runway 아바타 워커가 활성 상태인 동안 실시간 캐릭터 세션 요금을 청구합니다. 플러그인은 LiveKit 작업이 정상 종료될 때 Runway 실시간 세션을 취소하므로, 사용자가 나가거나 에이전트 연결이 끊기거나 앱이 대화를 끝낼 때 에이전트 종료 경로가 실행되도록 하세요.
 
-모든 설정은 LiveKit의 [플러그인 가이드](https://docs.livekit.io/agents/models/avatar/plugins/runway/)에 있습니다.
+세션 길이를 제한하려면 `AvatarSession` 생성자에서 `max_duration` / `maxDuration`(초)을 설정하세요. 정리 작업이 실행되기 전에 작업이 강제 종료되면 Runway 세션이 이 한도까지 계속될 수 있습니다.
+
+## 시작 오류 처리하기 {#handle-startup-errors}
+
+Runway 프로젝트의 크레딧이 부족하거나 세션 요청이 유효하지 않은 경우처럼, 캐릭터가 LiveKit 룸에 참가하기 전에 `AvatarSession.start()`가 실패할 수 있습니다. 사용자가 아바타 영상 트랙을 끝없이 기다리지 않도록 에이전트에서 시작 오류를 포착하고 프런트엔드에 애플리케이션 수준의 메시지를 보내세요.
+
+```python Python
+try:
+    await avatar.start(session, room=ctx.room)
+except Exception as exc:
+    print(f"failed to start Runway avatar: {exc}")
+    raise
+```
+
+```ts Node
+try {
+  await avatar.start(session, ctx.room);
+} catch (error) {
+  console.error('failed to start Runway avatar', error);
+  throw error;
+}
+```
+
+## 자세히 알아보기 {#learn-more}
+
+- [LiveKit Runway 플러그인 가이드](https://docs.livekit.io/agents/models/avatar/plugins/runway/): Runway Characters 플러그인에 대한 LiveKit의 통합 가이드.
+- [LiveKit Agents 문서](https://docs.livekit.io/agents/): 모델, 플러그인, 룸 관리, 배포 등 LiveKit Agents 프레임워크의 전체 레퍼런스.
+- [Agents Playground](https://docs.livekit.io/agents/start/playground/): 프런트엔드를 만들지 않고 브라우저에서 에이전트를 테스트하세요.
+- [Python 플러그인 소스](https://github.com/livekit/agents/tree/main/livekit-plugins/livekit-plugins-runway): livekit/agents 모노레포의 livekit-plugins-runway.
+- [Node 플러그인 소스](https://github.com/livekit/agents-js/tree/main/plugins/runway): livekit/agents-js 모노레포의 @livekit/agents-plugin-runway.
+- [ElevenLabs Agents](/characters/elevenlabs): LiveKit 에이전트 대신 자체 ElevenLabs 에이전트를 사용하세요.

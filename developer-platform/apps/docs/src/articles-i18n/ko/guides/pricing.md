@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: 요금
-summary: 요금은 크레딧당 0.01달러인 크레딧으로 냅니다. 동영상은 초당, 이미지는 장당 계산합니다.
+title: API 요금 및 비용
+summary: Runway Dev의 요금과 비용을 알아보세요. AI 동영상 통합 프로젝트의 예산을 세울 수 있도록 Gen-4.5, Seedance, Kling, GPT Image 등 모델의 요율을 확인하세요.
 type: reference
 updated: 2026-12-30
 related:
@@ -10,169 +9,428 @@ related:
   - /guides/usage-and-performance: 지출 내역 보기
 ---
 
-## 작동 방식 {#how-it-works}
+Runway Dev에서 실행하는 각 생성에는 크레딧이 사용됩니다. 크레딧은 개발자 포털에서 프로젝트용으로 1 크레딧당 $0.01에 구매할 수 있습니다. 위치에 따라 판매세가 부과될 수 있습니다. Runway Dev로 개발을 시작하려면 [계정을 만드세요](/sign-up).
 
-먼저 10달러부터 크레딧을 구매합니다. 어느 [프로젝트](/guides/projects-and-environments)에서 생성하든 조직의 잔액에서 크레딧이 차감됩니다. 판매세가 붙을 수 있습니다. 전체 요금표는 각 모델의 페이지에 있습니다.
+[Model Router](/model-routers)를 통해 라우팅된 생성은 라우터가 선택한 모델의 표준 요율로 청구됩니다. 응답 메타데이터에 사용된 모델과 실제 크레딧 비용이 표시됩니다.
 
-| 예시 | 크레딧 | 비용 |
-| --- | --- | --- |
-| Gen-4.5 5초 동영상 | 60 | $0.60 |
-| Gen-4 Turbo 5초 동영상 | 25 | $0.25 |
-| Gen-4 Image 1080p 이미지 | 8 | $0.08 |
-| Eleven v4 음성 1,000자 | 5 | $0.05 |
-| Trellis 2 텍스처 3D 오브젝트 | 30 | $0.30 |
-
-## 동영상 {#video}
-
-요금은 동영상 1초당 크레딧입니다.
-
-| 모델 | 초당 크레딧 | 함께 계산되는 것 |
-| --- | --- | --- |
-| [Gen-4.5](/models/gen4.5) | 12 |
-| [Gen-4 Turbo](/models/gen4_turbo) | 5 |
-| [Aleph 2.0](/models/aleph2) | 28 | 최소 56크레딧 |
-| [Act-Two](/models/act_two) | 5 |
-| [Seedance 2.6](/models/seedance2_6) | 32~117 | 입력 동영상. 최소 128크레딧. |
-| [Seedance 2.5](/models/seedance2_5) | 20~110 | 입력 동영상. 최소 80크레딧. |
-| [Seedance 2.5 Flash](/models/seedance2_5_flash) | 13~20 | 입력 동영상. 최소 52크레딧. |
-| [Seedance 2.0](/models/seedance2) | 14~150 | 최소 56크레딧 |
-| [Seedance 2.0 Fast](/models/seedance2_fast) | 11~24 | 최소 44크레딧 |
-| [Seedance 2.0 Mini](/models/seedance2_mini) | 7~15 | 최소 28크레딧 |
-| [Kling 4.5](/models/kling_4_5) | 6.6~24.6 |
-| [Kling 4.0](/models/kling_4) | 15.7~23.5 | 입력 동영상 |
-| [Kling 4.0 Flash](/models/kling_4_flash) | 9.4 | 입력 동영상. 최소 29크레딧. |
-| [Kling O3 4K](/models/klingO3_4k) | 43 |
-| [Kling O3 Pro](/models/klingO3_pro) | 17 |
-| [Kling O3 Standard](/models/klingO3_standard) | 13 |
-| [Kling 3.0 4K](/models/kling3.0_4k) | 43 |
-| [Kling 3.0 Pro](/models/kling3.0_pro) | 12~17 | 소리 포함 시 추가 |
-| [Kling 3.0 Standard](/models/kling3.0_standard) | 9~13 | 소리 포함 시 추가 |
-| [Kling 2.5 Turbo Pro](/models/kling2.5_turbo_pro) | 12 |
-| [Veo 3.1](/models/veo3.1) | 20~40 | 소리 포함 시 추가 |
-| [Veo 3.1 Fast](/models/veo3.1_fast) | 10~15 | 소리 포함 시 추가 |
-| [Gemini Omni 1.2 Flash](/models/gemini_omni_flash_1.2) | 2~21 | 이미지와 입력 동영상 |
-| [Gemini Omni Flash 1.1](/models/gemini_omni_flash_1.1) | 3.4~30 | 이미지와 입력 동영상 |
-| [Gemini Omni Flash](/models/gemini_omni_flash) | 10~11 | 이미지 |
-| [HappyWan](/models/happywan) | 5~20 | 입력 동영상 |
-| [HappyWan Prime](/models/happywan_prime) | 6.8~59 | 입력 동영상 |
-| [WAN 3.0](/models/wan3) | 5~20 |
-| [WAN 3.0 Prime](/models/wan3_prime) | 6.8~28 |
-| [PixVerse V7](/models/pixverse_v7) | 3.552~26.64 | 입력 동영상 |
-| [MiniMax H3](/models/hailuo3) | 10~15 | 이미지와 입력 동영상 |
-| [MiniMax H3 Max](/models/h3_max) | 5~8 |
-| [Grok Imagine Video 1.5](/models/grok_imagine_1_5) | 10~29 | 이미지와 소리 |
-| [Grok Imagine Video 1.5 Lite](/models/grok_imagine_1_5_lite) | 2~14 | 첫 프레임 |
-| [HappyHorse 1.0](/models/happyhorse_1_0) | 15~30 |
-| [Muse Video 2](/models/muse_video_2) | 8 |
-
-## 전문가용 형식 {#professional-formats}
-
-모델 요금에 초마다 추가됩니다.
-
-| 형식 | 추가 크레딧 |
-| --- | --- |
-| ProRes 및 PNG 시퀀스 | 5 |
-| 10비트 및 HDR | 20 |
-| 4메가픽셀이 넘는 10비트 및 HDR | 40 |
-
-## 이미지 {#images}
-
-요금은 이미지 1장당 크레딧입니다.
-
-| 모델 | 이미지당 크레딧 | 함께 계산되는 것 |
-| --- | --- | --- |
-| [Gen-4 Image](/models/gen4_image) | 5~8 |
-| [Gen-4 Image Turbo](/models/gen4_image_turbo) | 2 |
-| [Muse Image 2](/models/muse_image_2) | 1 |
-| [Muse Image](/models/muse_image) | 1 |
-| [Nano Banana 3](/models/nano_banana_3) | 4~35 |
-| [Nano Banana 3 Layers](/models/nano_banana_3_layers) | 24 | 모든 레이어에 한 가지 요금 |
-| [Nano Banana 2.1](/models/nano_banana_2.1) | 4~12 |
-| [Nano Banana 2](/models/gemini_image3.1_flash) | 5~16 |
-| [Nano Banana 2 Lite](/models/gemini_image3.1_flash_lite) | 4 |
-| [Nano Banana Pro](/models/gemini_image3_pro) | 20~40 |
-| [Nano Banana](/models/gemini_2.5_flash) | 5 |
-| [GPT Image 2.6 Flare](/models/gpt_image_2_6_flare) | 2~19 | 참조 이미지. SVG는 50 추가. |
-| [GPT Image 2.6 Sunburst](/models/gpt_image_2_6_sunburst) | 2~19 | 참조 이미지. SVG는 50 추가. |
-| [GPT Image 2.5 Flare](/models/gpt_image_2_5_flare) | 1~75 | 참조 이미지 |
-| [GPT Image 2.5 Sunburst](/models/gpt_image_2_5_sunburst) | 1~75 | 참조 이미지 |
-| [GPT Image 2](/models/gpt_image_2) | 1~41 |
-| [Seedream 5.5](/models/seedream5.5) | 2~4 | 참조 이미지 |
-| [Seedream 5.5 Layers](/models/seedream5.5_layers) | 2~4 | 레이어마다 |
-| [Seedream 5.0 Pro](/models/seedream5_pro) | 5~9 |
-| [Seedream 5 Pro Layers](/models/seedream5_pro_layers) | 3~5 | 레이어마다 |
-| [Seedream 5.0 Lite](/models/seedream5_lite) | 4 |
-| [Seedream 5.0 Flash](/models/seedream5_flash) | 2 |
-| [Krea Image 3](/models/krea_image_3) | 6 |
-| [MiniMax H3 Image](/models/minimax_h3_image) | 3~27 | 참조 이미지 |
-| [Grok Imagine Image 2](/models/grok_imagine_image_2) | 4~8 | 참조 이미지 |
-| [Ideogram 4.5](/models/ideogram_4_5) | 1~25 |
-| [Ideogram 4.0](/models/ideogram_4_0) | 4~11 |
-| [Ideogram Vector](/models/ideogram_vector) | 11~35 |
-| [FIBO 1.5](/models/bria_fibo_1_5) | 5~10 |
-| [FIBO Edit 1.5](/models/bria_fibo_edit_1_5) | 5 |
-
-## 오디오 {#audio}
+## 동영상 생성 요금 {#video-generation-pricing}
 
 | 모델 | 요금 |
-| --- | --- |
-| [Eleven v4](/models/eleven_v4) | 1,000자에 5크레딧 |
-| [Eleven v4 Turbo](/models/eleven_v4_turbo) | 1,000자에 3크레딧 |
-| [Eleven v3](/models/eleven_v3), [Multilingual v2](/models/eleven_multilingual_v2) | 50자에 1크레딧 |
-| [Fish Audio S2.1 Pro](/models/fish_s2_1_pro), [Drama 3](/models/fish_drama_3) | 1,000자에 4크레딧 |
-| [Eleven Music v2.5](/models/eleven_music_v2_5) | 10분에 196크레딧 |
-| [ACE Music v1](/models/ace_music_v1) | 곡당 12크레딧 |
-| [ElevenLabs Sound Effects](/models/eleven_text_to_sound_v2) | 초당 1크레딧 |
-| [Mirelo SFX 2.1](/models/mirelo_sfx_2_1), [2.0](/models/mirelo_sfx_2_0) | 초당 2크레딧 |
-| [Seed Audio 1.0](/models/seed_audio) | 초당 0.25크레딧, 최소 5크레딧 |
-| [Voice Isolation](/models/eleven_voice_isolation) | 6초에 1크레딧 |
-| [Voice Dubbing](/models/eleven_voice_dubbing) | 2초에 1크레딧 |
-| [Speech to Speech](/models/eleven_multilingual_sts_v2) | 3초에 1크레딧 |
+| - | - |
+| `muse_video_2` (720p) | 출력 1초당 8 크레딧, 이미지, 동영상, 오디오 참조에 추가 요금 없음 |
+| `kling2.5_turbo_pro` | 초당 12 크레딧 |
+| `kling3.0_standard`(오디오 없음) | 초당 9 크레딧 |
+| `kling3.0_standard`(오디오 포함) | 초당 13 크레딧 |
+| `kling3.0_pro`(오디오 없음) | 초당 12 크레딧 |
+| `kling3.0_pro`(오디오 포함) | 초당 17 크레딧 |
+| `kling3.0_4k` | 초당 43 크레딧 |
+| `klingO3_standard` | 초당 13 크레딧 |
+| `klingO3_pro` | 초당 17 크레딧 |
+| `klingO3_4k` | 초당 43 크레딧 |
+| `kling_4_flash` (720p) | 입력 동영상이 없으면 초당 9.4 크레딧. 입력 동영상이 있으면 출력 1초당 6.3 크레딧에 더해, 전체 입력 동영상 길이와 출력 길이 중 더 긴 쪽의 1초당 6.3 크레딧. 다음 크레딧 단위로 올림, 최소 29 크레딧 |
+| `kling_4` (720p) | 2026년 11월 30일(UTC)까지 20% 할인: 입력 동영상이 없으면 초당 12.56 크레딧. 입력 동영상이 있으면 출력 1초당 7.52 크레딧에 더해, 전체 입력 동영상 길이와 출력 길이 중 더 긴 쪽의 1초당 7.52 크레딧. 정가: 초당 15.7 및 9.4 크레딧 |
+| `kling_4` (1080p) | 2026년 11월 30일(UTC)까지 20% 할인: 입력 동영상이 없으면 초당 18.8 크레딧. 입력 동영상이 있으면 출력 1초당 11.28 크레딧에 더해, 전체 입력 동영상 길이와 출력 길이 중 더 긴 쪽의 1초당 11.28 크레딧. 정가: 초당 23.5 및 14.1 크레딧 |
+| `kling_4_5` (480p) | 초당 6.6 크레딧(초안 미리보기), 다음 크레딧 단위로 올림(3초 기준 최소 20 크레딧) |
+| `kling_4_5` (1080p) | 직접 생성 및 초안 향상은 초당 24.6 크레딧, 다음 크레딧 단위로 올림(3초 기준 최소 74 크레딧) |
+| `pixverse_v7` (480p) | 출력 및 참조 동영상 1초당 3.552 크레딧, 정수 크레딧으로 올림(3초 기준 최소 11 크레딧), 이미지와 오디오 참조에는 추가 요금 없음 |
+| `pixverse_v7` (720p) | 출력 및 참조 동영상 1초당 7.104 크레딧, 정수 크레딧으로 올림(3초 기준 최소 22 크레딧), 이미지와 오디오 참조에는 추가 요금 없음 |
+| `pixverse_v7` (1080p) | 출력 및 참조 동영상 1초당 14.208 크레딧, 정수 크레딧으로 올림(3초 기준 최소 43 크레딧), 이미지와 오디오 참조에는 추가 요금 없음 |
+| `pixverse_v7` (2k) | 출력 및 참조 동영상 1초당 26.64 크레딧, 정수 크레딧으로 올림(3초 기준 최소 80 크레딧), 이미지와 오디오 참조에는 추가 요금 없음 |
+| `happywan` (480p) | 출력 1초당 5 크레딧에 더해 입력 동영상 1초당 5 크레딧 |
+| `happywan` (720p) | 출력 1초당 10 크레딧에 더해 입력 동영상 1초당 10 크레딧 |
+| `happywan` (1080p) | 출력 1초당 20 크레딧에 더해 입력 동영상 1초당 20 크레딧 |
+| `happywan_prime` (480p) | 출력 1초당 6.8 크레딧에 더해 입력 동영상 1초당 4.08 크레딧 |
+| `happywan_prime` (720p) | 출력 1초당 14 크레딧에 더해 입력 동영상 1초당 8.4 크레딧 |
+| `happywan_prime` (1080p) | 출력 1초당 28 크레딧에 더해 입력 동영상 1초당 16.8 크레딧 |
+| `happywan_prime` (4K SDR) | 출력 1초당 51 크레딧에 더해 입력 동영상 1초당 31 크레딧 |
+| `happywan_prime` (4K HDR) | 출력 1초당 59 크레딧에 더해 입력 동영상 1초당 31 크레딧 |
+| `wan3` (480p) | 초당 5 크레딧 |
+| `wan3` (720p) | 초당 10 크레딧 |
+| `wan3` (1080p) | 초당 20 크레딧 |
+| `wan3_prime` (480p) | 초당 6.8 크레딧 |
+| `wan3_prime` (720p) | 초당 14 크레딧 |
+| `wan3_prime` (1080p) | 초당 28 크레딧 |
+| `seedance2_6` (720p) | 출력 1초당 32 크레딧에 더해 입력 및 참조 동영상 1초당 16 크레딧(동영상 합계 최대 30초), 참조 이미지와 오디오는 무료(생성당 최소 128 크레딧) |
+| `seedance2_6` (1080p) | 출력 1초당 72 크레딧에 더해 입력 및 참조 동영상 1초당 36 크레딧(동영상 합계 최대 30초), 참조 이미지와 오디오는 무료(생성당 최소 128 크레딧) |
+| `seedance2_6` (4K) | 출력 1초당 117 크레딧에 더해 입력 및 참조 동영상 1초당 61 크레딧(동영상 합계 최대 30초), 참조 이미지와 오디오는 무료(생성당 최소 128 크레딧) |
+| `seedance2_5` (480p) | 출력 1초당 20 크레딧에 더해 입력 및 참조 동영상 1초당 10 크레딧(동영상 합계 최대 30초), 참조 이미지와 오디오는 무료(생성당 최소 80 크레딧) |
+| `seedance2_5` (720p) | 출력 1초당 30 크레딧에 더해 입력 및 참조 동영상 1초당 15 크레딧(동영상 합계 최대 30초), 참조 이미지와 오디오는 무료(생성당 최소 80 크레딧) |
+| `seedance2_5` (1080p) | 출력 1초당 68 크레딧에 더해 입력 및 참조 동영상 1초당 34 크레딧(동영상 합계 최대 30초), 참조 이미지와 오디오는 무료(생성당 최소 80 크레딧) |
+| `seedance2_5` (4K) | 출력 1초당 110 크레딧에 더해 입력 및 참조 동영상 1초당 57 크레딧(동영상 합계 최대 30초), 참조 이미지와 오디오는 무료(생성당 최소 80 크레딧) |
+| `seedance2_5_flash` (480p) | 출력 1초당 13 크레딧에 더해 입력 및 참조 동영상 1초당 7 크레딧(동영상 합계 최대 30초), 참조 이미지와 오디오는 무료(생성당 최소 52 크레딧) |
+| `seedance2_5_flash` (720p) | 출력 1초당 20 크레딧에 더해 입력 및 참조 동영상 1초당 10 크레딧(동영상 합계 최대 30초), 참조 이미지와 오디오는 무료(생성당 최소 52 크레딧) |
+| `grok_imagine_1_5` (480p) | 초당 10 크레딧에 더해 이미지 또는 오디오 참조당 1 크레딧(이미지를 동영상으로 변환할 때의 시작 프레임 포함) |
+| `grok_imagine_1_5` (720p) | 초당 16 크레딧에 더해 이미지 또는 오디오 참조당 1 크레딧(이미지를 동영상으로 변환할 때의 시작 프레임 포함) |
+| `grok_imagine_1_5` (1080p) | 초당 29 크레딧에 더해 이미지 또는 오디오 참조당 1 크레딧(이미지를 동영상으로 변환할 때의 시작 프레임 포함) |
+| `grok_imagine_1_5_lite` (480p) | 초당 2 크레딧에 더해 이미지를 동영상으로 변환할 때의 시작 프레임에 1 크레딧 |
+| `grok_imagine_1_5_lite` (720p) | 초당 3 크레딧에 더해 이미지를 동영상으로 변환할 때의 시작 프레임에 1 크레딧 |
+| `grok_imagine_1_5_lite` (1080p) | 초당 14 크레딧에 더해 이미지를 동영상으로 변환할 때의 시작 프레임에 1 크레딧 |
+| `seedance2` (480p) | 초당 14 크레딧(생성당 최소 56 크레딧) |
+| `seedance2` (720p) | 초당 30 크레딧(생성당 최소 56 크레딧) |
+| `seedance2` (1080p) | 초당 40 크레딧(생성당 최소 56 크레딧) |
+| `seedance2` (4K) | 초당 150 크레딧(생성당 최소 56 크레딧) |
+| `seedance2_fast` (480p) | 초당 11 크레딧(생성당 최소 44 크레딧) |
+| `seedance2_fast` (720p) | 초당 24 크레딧(생성당 최소 44 크레딧) |
+| `seedance2_mini` (480p) | 초당 7 크레딧(생성당 최소 28 크레딧) |
+| `seedance2_mini` (720p) | 초당 15 크레딧(생성당 최소 28 크레딧) |
+| `h3_max` (480p) | 초당 5 크레딧 |
+| `h3_max` (768p) | 초당 8 크레딧 |
+| `hailuo3` (768P) | 초당 10 크레딧에 더해 참조 이미지 또는 키프레임당 2 크레딧(이미지를 동영상으로 변환할 때의 시작 프레임 포함). 참조 동영상은 출력과 같은 초당 요율로 청구(최대 15초) |
+| `hailuo3` (2K) | 초당 15 크레딧에 더해 참조 이미지 또는 키프레임당 2 크레딧(이미지를 동영상으로 변환할 때의 시작 프레임 포함). 참조 동영상은 출력과 같은 초당 요율로 청구(최대 15초) |
+| `aleph2` | 초당 28 크레딧(생성당 최소 56 크레딧) |
+| `gen4.5` | 초당 12 크레딧 |
+| `gen4_turbo` | 초당 5 크레딧 |
+| `act_two` | 초당 5 크레딧 |
+| `veo3.1 (audio)` | 초당 40 크레딧 |
+| `veo3.1 (no audio)` | 초당 20 크레딧 |
+| `veo3.1_fast (audio)` | 초당 15 크레딧 |
+| `veo3.1_fast (no audio)` | 초당 10 크레딧 |
+| `happyhorse_1_0` (720p) | 초당 15 크레딧 |
+| `happyhorse_1_0` (1080p) | 초당 30 크레딧 |
+| `gemini_omni_flash`(텍스트를 동영상으로) | 초당 10 크레딧 |
+| `gemini_omni_flash`(이미지를 동영상으로) | 초당 10 크레딧에 더해 첫 프레임 이미지에 1 크레딧 |
+| `gemini_omni_flash`(동영상을 동영상으로) | 입력 동영상 1초당 11 크레딧(최대 10초)에 더해 참조 이미지당 1 크레딧 |
+| `gemini_omni_flash_1.2` (360p) | 초당 2 크레딧에 더해 참조 이미지 또는 키프레임당 1 크레딧, 입력 동영상 1초당 1 크레딧 |
+| `gemini_omni_flash_1.2` (720p) | 초당 7 크레딧에 더해 참조 이미지 또는 키프레임당 1 크레딧, 입력 동영상 1초당 1 크레딧 |
+| `gemini_omni_flash_1.2` (1080p) | 초당 10 크레딧에 더해 참조 이미지 또는 키프레임당 1 크레딧, 입력 동영상 1초당 1 크레딧 |
+| `gemini_omni_flash_1.2` (4K) | 초당 21 크레딧에 더해 참조 이미지 또는 키프레임당 1 크레딧, 입력 동영상 1초당 1 크레딧 |
+| `gemini_omni_flash_1.1` (360p) | 초당 3.4 크레딧에 더해 참조 이미지당 1 크레딧(이미지를 동영상으로 변환할 때의 시작 프레임 포함), 입력 동영상 1초당 1 크레딧 |
+| `gemini_omni_flash_1.1` (720p) | 초당 10 크레딧에 더해 참조 이미지당 1 크레딧(이미지를 동영상으로 변환할 때의 시작 프레임 포함), 입력 동영상 1초당 1 크레딧 |
+| `gemini_omni_flash_1.1` (1080p) | 초당 15 크레딧에 더해 참조 이미지당 1 크레딧(이미지를 동영상으로 변환할 때의 시작 프레임 포함), 입력 동영상 1초당 1 크레딧 |
+| `gemini_omni_flash_1.1` (4K) | 초당 30 크레딧에 더해 참조 이미지당 1 크레딧(이미지를 동영상으로 변환할 때의 시작 프레임 포함), 입력 동영상 1초당 1 크레딧 |
 
-## 3D {#3d}
+[HappyWan Prime 4K](/models/happywan_prime#happywan-prime-4k-output)의 기본값은 SDR입니다. 출력 5초와 입력 동영상 2초의 비용은 SDR의 경우 317 크레딧($3.17, `5 × 51 + 2 × 31`), HDR의 경우 357 크레딧($3.57, `5 × 59 + 2 × 31`)입니다. 입력 및 참조 동영상의 초를 모두 계산하세요. 오디오는 가격에 영향을 주지 않습니다. 편집의 경우 출력 길이는 원본을 따릅니다. 계산기는 출력만 추정합니다.
 
-| 모델 | 오브젝트당 크레딧 |
-| --- | --- |
-| [Trellis 2](/models/trellis_2) | 25~35 |
-| [Tripo H3.1](/models/tripo3d_h3_1) | 10~60 |
-| [Tripo H3.5](/models/tripo3d_h3_5) | 30~75 |
-| [Hunyuan 3D 3.1 Pro](/models/hunyuan_3d_3_1_pro) | 38~83 |
+4K에서 참조 동영상 없이 5초 길이의 Seedance 2.5를 생성하면 550 크레딧($5.50)이 듭니다. 입력 또는 참조 동영상 5초를 추가하면 835 크레딧($8.35)이 됩니다: `5 × 110 + 5 × 57`. 이미지와 오디오 참조에는 추가 요금이 없습니다. 아래 계산기는 출력 비용만 추정하므로 입력 및 참조 동영상 요금은 따로 더하세요.
 
-## 업스케일 및 HDR {#upscale-and-hdr}
+Seedance 2.5 초안 모드에도 같은 요율이 적용됩니다. 미리보기(텍스트를 동영상으로, 이미지를 동영상으로 또는 동영상을 동영상으로 변환할 때의 `draft: true`)는 480p 요율로 청구됩니다. 해당 미리보기를 1080p로 향상하면(텍스트를 동영상으로 변환할 때의 `draftTaskId`) 같은 출력 길이와 입력 동영상에 대해 1080p 요율로 청구됩니다. 두 호출은 별도로 청구됩니다. [초안 모드](/models/seedance2_5#seedance-2-5-draft-mode)를 참고하세요. Seedance 2.6, Seedance 2.5, Seedance 2.5 Flash의 `outputFormat: "mov"`는 기본 `mp4`와 같은 요율로 청구됩니다. Seedance 2.6과 Seedance 2.5 Flash에는 초안 모드가 없습니다. Seedance 2.0, 2.0 Fast, 2.0 Mini는 `bitrate: "standard"`(기본값)와 `bitrate: "high"`를 같은 요율로 청구합니다.
+
+`audio`의 기본값은 `true`입니다. Kling 3.0 Standard와 Pro는 `audio`가 `false`이면 오디오 없음 요율을 사용합니다. Kling 3.0 4K는 어느 쪽이든 같은 요율입니다. Kling O3는 `audio`가 `false`인지와 관계없이 위 요율로 청구됩니다. Kling O3의 동영상을 동영상으로 생성은 입력 동영상의 초 단위로 청구됩니다.
+
+Kling 4.0은 오디오를 포함하며 오디오를 켜고 끌 수 없습니다. 요금은 다음 크레딧 단위로 올림됩니다. 2026년 11월 30일(UTC)까지는 정가 요금을 올림한 후 20% 할인하고 다시 올림합니다. 입력 동영상 없는 5초 720p 동영상은 64 크레딧입니다. 2026년 12월 1일(UTC)부터는 정가가 적용됩니다. 입력 동영상은 동영상을 동영상으로 생성의 원본 또는 참조 동영상입니다. 각 입력 클립은 최대 30초로 계산되며, 입력 합계도 최대 30초입니다. 동영상 편집은 원본 동영상의 길이를 출력 길이로 사용합니다.
+
+### 전문가용 및 HDR 출력 형식 {#professional-and-hdr-output-formats}
+
+이 형식은 모델 요율에 초당 추가 요금이 붙습니다. Gen-4.5와 Aleph 2.0에서 사용할 수 있으며, 각 모델이 지원하는 `outputFormat` 값은 [전문가용 출력](/guides/professional-outputs#editorial-containers)을 참고하세요.
+
+| 형식 | 추가 요금 |
+| - | - |
+| `prores`, `png_sequence` | 초당 5 크레딧 |
+| 10비트 및 HDR 프로필(`hdr10`, `hlg`, `sdr_rec709_10bit`, `hdr_pq_12bit_master`, `hdr_prores`, `hdr_png_sequence`, `hdr_exr_sequence`, `hdr_exr_acescg_sequence_1_3`, `hdr_exr_acescg_sequence_2_0`) | 초당 20 크레딧, 출력이 4메가픽셀(대략 4K)보다 크면 초당 40 크레딧 |
+
+`kling_4_flash`는 모든 엔드포인트에서 같은 가격에 오디오를 포함합니다. 입력 동영상 길이는 원본과 참조 클립의 합계이며, 각각 최대 20초, 합계도 최대 20초입니다. 이미지 참조에는 별도 요금이 없습니다. 총액은 생성당 한 번 올림됩니다. 예를 들어 입력 동영상 없는 5초 출력은 47 크레딧, 입력 동영상 3초가 있으면 63 크레딧, 10초가 있으면 95 크레딧입니다. 계산기는 입력 동영상이 없는 요청만 다룹니다. Kling 4.0 프로모션은 Flash에 적용되지 않습니다.
+
+`gemini_omni_flash_1.2`의 기본값은 720p입니다. 출력, 이미지, 입력 동영상 요금의 합계는 다음 크레딧 단위로 올림되며, 요청당 최소 6 크레딧입니다. `duration: "auto"`인 경우 생성과 연장은 출력 15초를 예약한 다음, 생성된 길이를 초 단위로 올림한 값(3~15초)으로 정산합니다. 연장은 새로 추가된 출력 영상과 입력 동영상만 청구합니다. 편집은 입력 동영상 길이에 출력 요율을 적용하고 입력 동영상과 참조 이미지 요금을 더해 청구합니다. 아래 계산기에는 이 모델의 참조 요금이나 모드별 청구가 포함되지 않으므로 이 요율을 대신 사용하세요.
+
+`pixverse_v7`의 기본값은 `720p`이며, 출력 초와 참조 동영상 초(동영상을 동영상으로 변환할 때의 `promptVideo` 포함)를 같은 초당 요율로 청구합니다. 참조 동영상의 총 길이는 초 단위로 한 번 올림되고, 각 생성은 정수 크레딧으로 올림됩니다. 예를 들어 참조 동영상 없는 5초 `720p` 동영상은 36 크레딧($0.36)입니다. 4.2초의 참조 동영상을 추가하면 참조 5초로 계산되어(`10 × 7.104`) 72 크레딧($0.72)이 됩니다. 이미지 참조, 오디오 참조, `audio` 전환에는 추가 요금이 없습니다. 아래 계산기는 참조 동영상 없이 출력 비용만 추정합니다.
+
+## 3D 생성 요금 {#3d-generation-pricing}
+
+각 요청은 GLB 메시 하나를 생성합니다. 1 크레딧은 $0.01입니다. 아래 비용 계산기는 3D 생성을 지원하지 않으므로 이 표를 사용하세요.
+
+| 모델 | 메시당 크레딧 |
+| - | - |
+| `trellis_2` | `resolution: 512`에서 25, `1024`(기본값)에서 30, `1536`에서 35 |
+| `tripo3d_h3_1` | 텍스트 입력 10 또는 이미지 입력 20, 여기에 아래 텍스처 및 지오메트리 옵션 추가 |
+| `tripo3d_h3_5` | 텍스처 없이 30, 텍스처 포함 시 품질에 따라 40~60, 상세 지오메트리는 15 추가([자세히](#tripo-h3-5-options)) |
+| `hunyuan_3d_3_1_pro` | 38, 여기에 아래에서 활성화한 옵션마다 15 추가 |
+
+Trellis 2의 `textureSize`, `decimationTarget`, `remesh` 설정은 가격에 영향을 주지 않습니다.
+
+### Tripo H3.1 옵션 {#tripo-h3-1-options}
+
+텍스트 또는 이미지 입력의 기본 가격에 다음 요금을 더하세요.
+
+| 옵션 | 추가 크레딧 |
+| - | - |
+| 텍스처 없음: `texture: false` 및 `pbr: false` | 0 |
+| 표준 텍스처: `textureQuality: "standard"` | 10 |
+| 상세 텍스처: `textureQuality: "detailed"` | 20 |
+| 상세 지오메트리: `geometryQuality: "detailed"` | 20 |
+
+`texture`와 `pbr`의 기본값은 모두 `true`입니다. PBR은 `texture`가 `false`여도 텍스처를 활성화합니다. 텍스처 품질과 지오메트리 품질의 기본값은 `standard`입니다. 텍스처와 PBR을 모두 비활성화하면 텍스처 품질에 대한 요금이 없습니다.
+
+기본 요청의 비용은 텍스트의 경우 **20 크레딧($0.20)**, 이미지의 경우 **30 크레딧**($0.30)입니다. 상세 텍스처와 상세 지오메트리를 함께 사용하면 텍스트는 50, 이미지는 60 크레딧입니다. 참조 뷰를 추가해도 요금이 늘지 않습니다.
+
+### Tripo H3.5 옵션 {#tripo-h3-5-options}
+
+Tripo H3.5는 텍스트와 이미지 입력의 비용이 같습니다.
+
+| 텍스처 | 메시당 크레딧 |
+| - | - |
+| 텍스처 없음: `texture: false` 및 `pbr: false` | 30 |
+| 표준 텍스처: `textureQuality: "standard"` | 40 |
+| 상세 텍스처: `textureQuality: "detailed"` | 50 |
+| 최고 품질 텍스처: `textureQuality: "extreme"` | 60 |
+
+상세 지오메트리(`geometryQuality: "detailed"`)는 15 크레딧이 추가됩니다. H3.1과 마찬가지로 `texture`와 `pbr`의 기본값은 모두 `true`이며, 둘 다 비활성화하면 텍스처 품질 요금이 없습니다. `faceLimit`, `autoSize`, `upscale`, 추가 참조 뷰는 가격에 영향을 주지 않습니다.
+
+기본 요청의 비용은 **40 크레딧**($0.40)입니다. 최고 품질 텍스처와 상세 지오메트리의 조합이 75 크레딧($0.75)으로 가장 비쌉니다.
+
+### Hunyuan 3D 3.1 Pro 옵션 {#hunyuan-3d-3-1-pro-options}
+
+| 옵션 | 추가 크레딧 |
+| - | - |
+| PBR 재질: `enablePbr: true` | 15 |
+| 참조 이미지 2개 이상 | 이미지당이 아니라 총 15 |
+| 500,000이 아닌 `faceCount` | 15 |
+
+기본값은 `generateType: "Normal"`, `enablePbr: false`, `faceCount: 500000`입니다. 지오메트리 전용 출력(`generateType: "Geometry"`)은 기본 가격이 같으며 PBR을 사용할 수 없습니다. 요금은 합산한 후 정수 크레딧으로 한 번 올림됩니다. 기본 37.5 크레딧은 **38 크레딧**($0.38)으로 올림되며, 세 가지 추가 옵션을 모두 사용하면 **83 크레딧**($0.83)입니다.
+
+## 이미지 생성 요금 {#image-generation-pricing}
 
 | 모델 | 요금 |
-| --- | --- |
-| [Magnific Precision Upscaler](/models/magnific_precision_upscaler_v2) | 이미지당 25크레딧, 4,096픽셀을 넘으면 150크레딧 |
-| [Nano Banana 3 Upscale](/models/nano_banana_3_upscale) | 2K 6크레딧, 4K 12, 8K 35 |
-| [Magnific Video Upscaler](/models/magnific_video_upscaler_creative) | 프레임당 1K까지 0.007달러, 2K 0.009달러, 4K 0.012달러 |
-| [Enhance Frame Rate](/models/enhance_frame_rate) | 2초에 1크레딧 |
-| [Ruby](/models/ruby) | 초당 20크레딧, 4메가픽셀을 넘으면 40크레딧 |
+| - | - |
+| `gen4_image` | 720p 이미지당 5 크레딧, 1080p 이미지당 8 크레딧 |
+| `gen4_image_turbo` | 이미지당 2 크레딧(해상도 무관) |
+| `muse_image` | 이미지당 1 크레딧(해상도 무관) |
+| `muse_image_2` | 이미지당 1 크레딧에 `outputCount`를 곱한 값, 참조 이미지에는 추가 요금 없음 |
+| `grok_imagine_image_2` | 품질과 해상도에 따라 이미지당 4~8 크레딧, 참조 이미지당 1 크레딧 추가([자세히](#grok-imagine-image-2)) |
+| `krea_image_3` | 화면 비율, 사고 모드, 변형과 관계없이 이미지당 6 크레딧. 참조 이미지에는 추가 요금 없음 |
+| `minimax_h3_image` | 해상도와 참조 수에 따라 이미지당 3~18 크레딧, `highspeed: true`이면 4~27 크레딧([자세히](#minimax-h3-image)) |
+| `seedream5.5` | 1K 또는 1.5K 이미지당 2 크레딧, 2K 이미지당 4 크레딧, 참조 이미지당 0.8 크레딧 추가([자세히](#seedream-5-5)) |
+| `seedream5.5_layers` | 기본 이미지와 각 레이어에 대해 1K 또는 1.5K 이미지당 2 크레딧, 2K 또는 auto 이미지당 4 크레딧([자세히](#seedream-5-5-layers)) |
+| `seedream5_pro` | 1K 이미지당 5 크레딧, 2K 이미지당 9 크레딧 |
+| `seedream5_pro_layers` | 기본 이미지와 각 레이어에 대해 1K 또는 1.5K 이미지당 3 크레딧, 2K 또는 auto 이미지당 5 크레딧([자세히](#seedream-5-pro-layers)) |
+| `seedream5_lite` | 이미지당 4 크레딧(해상도 무관) |
+| `seedream5_flash` | 이미지당 2 크레딧(해상도 무관) |
+| `gemini_image3_pro` | 1K 또는 2K 이미지당 20 크레딧, 4K 이미지당 40 크레딧 |
+| `gemini_image3.1_flash` | 512px 이미지당 5 크레딧, 1K 이미지당 7 크레딧, 2K 이미지당 11 크레딧, 4K 이미지당 16 크레딧 |
+| `gemini_image3.1_flash_lite` | 1K 이미지당 4 크레딧 |
+| `nano_banana_3` | 1K 이미지당 4 크레딧, 2K 이미지당 6 크레딧, 4K 이미지당 12 크레딧, 8K 이미지당 35 크레딧. 마스크 편집은 1K 가격, SVG 디자인은 각 24 크레딧으로 청구됩니다 |
+| `nano_banana_3_layers` | 반환되는 레이어 수와 관계없이 분해당 24 크레딧 |
+| `nano_banana_2.1` | 1K 이미지당 4 크레딧, 2K 이미지당 6 크레딧, 4K 이미지당 12 크레딧 |
+| `ideogram_4_5` | 품질에 따라 이미지당 1~25 크레딧([자세히](#ideogram-4-5-and-4-0)) |
+| `ideogram_4_0` | 품질에 따라 이미지당 4~11 크레딧([자세히](#ideogram-4-5-and-4-0)) |
+| `ideogram_vector` | 엔드포인트, 품질, 참조에 따라 SVG당 11~35 크레딧([자세히](#ideogram-vector)) |
+| `gpt_image_2` | 품질과 해상도에 따라 이미지당 1~41 크레딧([자세히](#gpt-image-2)) |
+| `gpt_image_2_6_flare` | PNG, JPEG 또는 WebP 이미지당 2~19 크레딧, 참조 이미지당 1 크레딧 추가. GIF와 SVG는 별도 가격([자세히](#gpt-image-2-6-flare-and-sunburst)) |
+| `gpt_image_2_6_sunburst` | PNG, JPEG 또는 WebP 이미지당 2~19 크레딧, 참조 이미지당 1 크레딧 추가. GIF와 SVG는 별도 가격([자세히](#gpt-image-2-6-flare-and-sunburst)) |
+| `gpt_image_2_5_flare` | 품질, 해상도, 화면 비율에 따라 이미지당 1~75 크레딧, 참조 이미지당 1 크레딧 추가([자세히](#gpt-image-2-5-flare-and-sunburst)) |
+| `gpt_image_2_5_sunburst` | 품질, 해상도, 화면 비율에 따라 이미지당 1~75 크레딧, 참조 이미지당 1 크레딧 추가([자세히](#gpt-image-2-5-flare-and-sunburst)) |
+| `bria_fibo_1_5` | 1MP 이미지당 5 크레딧, 4MP 이미지당 10 크레딧 |
+| `bria_fibo_edit_1_5` | 이미지당 5 크레딧 |
+| `gemini_2.5_flash` | 이미지당 5 크레딧(해상도 무관) |
 
-## Characters {#characters}
+### Grok Imagine Image 2 {#grok-imagine-image-2}
 
-| 용도 | 요금 |
-| --- | --- |
-| 라이브 세션 | 시작할 때 2크레딧, 이후 6초마다 2크레딧 |
-| 캐릭터 동영상 | 3초에 1크레딧. 대본은 50자마다 1크레딧이 추가됩니다. |
+`grok_imagine_image_2`는 `outputCount × perImage + referenceCount × 1`로 청구됩니다. 참조 이미지는 각 1 크레딧이며 출력 이미지마다가 아니라 요청당 한 번 청구됩니다. 예를 들어 참조 2개를 사용한 1K `medium` 이미지 4개는 `4 × 6 + 2` = 26 크레딧입니다. 기본 품질은 `medium`이며, `low`가 아닌 모든 값(`quality` 생략 포함)은 `medium`으로 청구됩니다. `auto_1k`와 `auto_2k`는 1K와 2K 등급으로 청구됩니다. 일반 1K 생성은 6 크레딧(최소 요금)입니다. `outputCount`는 최대 4, 참조는 최대 3이므로 단일 요청의 최대 비용은 35 크레딧입니다.
 
-## Recipes {#recipes}
+| 품질 | 1K(`auto_1k` 포함) | 2K(`auto_2k` 포함) |
+| - | - | - |
+| `low` | 4 | 6 |
+| `medium` | 6 | 8 |
 
-| Recipe | 크레딧 |
-| --- | --- |
-| [Product Ad](/recipes/product-ad) | 200부터(720p 4초 기준) |
-| [Product Swap](/recipes/product-swap) | 212부터(720p 4초 기준) |
-| [Product UGC](/recipes/product-ugc) | 192부터(720p 4초 기준) |
-| [Multi-Shot Video](/recipes/multi-shot-video) | 720p 초당 13, 1080p 초당 17 |
-| [Ad Localization](/recipes/ad-localization) | 이미지당 21 |
-| [Marketing Stock Image](/recipes/marketing-stock-image) | 기본 품질로 이미지 4장에 88 |
-| [Product Campaign Image](/recipes/product-campaign-image) | 이미지당 36, 호출할 때마다 4장 생성 |
+### MiniMax H3 Image {#minimax-h3-image}
 
-## Model Routers {#model-routers}
+`minimax_h3_image`는 `outputCount`에 아래의 이미지당 크레딧을 곱하여 청구됩니다. `auto_1k`, `auto_2k`, `auto_4k`는 1K, 2K, 4K 열을 사용합니다. `highspeed`의 기본값은 false입니다. 생성된 각 이미지의 요율은 요청의 참조 이미지 수에 따라 달라지며, 참조를 하나 추가해도 요율이 바뀌지 않을 수 있습니다. 예를 들어 참조 이미지 4개를 사용한 2K Highspeed 이미지 1개는 7 크레딧, 텍스트만 사용한 4K 이미지 4개는 28 크레딧입니다. [비용 계산기](https://docs.dev.runwayml.com/guides/pricing#cost-calculator)로 모든 요청의 비용을 계산할 수 있습니다.
 
-[Model Router](/model-routers)에는 추가 요금이 없습니다. 선택된 모델의 요금을 내며, 응답에 어떤 모델이 얼마인지 나옵니다.
+| 참조 자료 | 1K | 2K | 4K | 1K Highspeed | 2K Highspeed | 4K Highspeed |
+| - | - | - | - | - | - | - |
+| 0 | 3 | 3 | 7 | 4 | 4 | 14 |
+| 1 | 3 | 3 | 8 | 5 | 5 | 14 |
+| 2 | 4 | 4 | 8 | 6 | 6 | 15 |
+| 3 | 4 | 5 | 8 | 7 | 7 | 16 |
+| 4 | 5 | 5 | 9 | 7 | 7 | 17 |
+| 5 | 6 | 6 | 10 | 8 | 8 | 18 |
+| 6 | 6 | 7 | 11 | 9 | 9 | 19 |
+| 7 | 7 | 8 | 11 | 10 | 10 | 19 |
+| 8 | 8 | 8 | 12 | 11 | 11 | 20 |
+| 9 | 9 | 9 | 13 | 12 | 12 | 21 |
+| 10 | 9 | 10 | 14 | 13 | 13 | 22 |
+| 11 | 10 | 11 | 14 | 13 | 14 | 23 |
+| 12 | 11 | 12 | 15 | 14 | 14 | 24 |
+| 13 | 12 | 12 | 16 | 15 | 15 | 25 |
+| 14 | 12 | 13 | 17 | 16 | 16 | 25 |
+| 15 | 13 | 14 | 18 | 17 | 17 | 26 |
+| 16 | 14 | 15 | 18 | 18 | 18 | 27 |
 
-## 요금 계산하기 {#work-out-a-price}
+### Seedream 5.5 {#seedream-5-5}
 
-초에 요금을 곱한 다음 입력 동영상을 더하세요. 예를 들어 Seedance 2.5로 4K 5초를 만들면 550크레딧, 즉 5.50달러입니다. 5초짜리 클립을 입력으로 함께 보내면 285크레딧이 더해져 총 8.35달러입니다.
+`seedream5.5`는 `outputCount × (perImage + referenceCount × 0.8)`로 청구되며 요청마다 정수 크레딧으로 올림됩니다. `auto_1k`, `auto_1.5k`, `auto_2k`는 1K, 1.5K, 2K 요율로 청구됩니다. 예를 들어 참조 이미지 2개를 사용한 2K 이미지 4개는 `4 × (4 + 1.6)` = 22.4로 23 크레딧이 청구됩니다.
 
-차단된 프롬프트나 입력 파일에도 [크레딧이 사용됩니다](/errors/task-failures#safety).
+### Seedream 5.5 Layers {#seedream-5-5-layers}
+
+`seedream5.5_layers`는 기본 이미지와 각 레이어를 포함해 반환된 이미지마다 청구되며, 원본 이미지에 대한 0.8 크레딧을 더해 정수 크레딧으로 올림됩니다. 분해 작업은 `maxImages`(기본값 30)만큼 크레딧을 예약한 다음 반환된 이미지 수로 정산합니다. 기본값으로 1K 또는 1.5K에서 61 크레딧, 2K 또는 auto에서 121 크레딧을 예약합니다. 예를 들어 기본 이미지와 레이어 8개를 반환하는 2K 분해는 37 크레딧입니다. 작업을 시작하려면 전체 예약에 충분한 크레딧이 필요하므로, 예약을 줄이려면 `maxImages`를 낮게 설정하세요.
+
+### Seedream 5 Pro Layers {#seedream-5-pro-layers}
+
+`seedream5_pro_layers`는 기본 이미지와 각 레이어를 포함해 반환된 이미지마다 청구됩니다. 분해는 최대 17개의 이미지(기본 이미지와 레이어 16개)를 반환하므로 1K 또는 1.5K에서 51 크레딧, 2K 또는 auto에서 85 크레딧을 예약한 다음 반환된 이미지 수로 정산합니다. 예를 들어 기본 이미지와 레이어 8개를 반환하는 2K 분해는 45 크레딧입니다. 작업을 시작하려면 전체 예약에 충분한 크레딧이 필요합니다.
+
+### Ideogram 4.5 및 4.0 {#ideogram-4-5-and-4-0}
+
+`ideogram_4_5`와 `ideogram_4_0`은 해상도와 관계없이 이미지당 크레딧 × `outputCount`로 청구됩니다. `ideogram_4_5`의 기본값은 참조 이미지에서 생성할 때 `medium`, 그 외에는 `preciseEdit`를 포함해 `high`입니다. `very_low`는 참조 이미지가 필요하며 `preciseEdit`에서는 사용할 수 없습니다. `ideogram_4_0`의 기본값은 `medium`입니다. 예를 들어 `ideogram_4_5`의 `medium` 이미지 4개는 32 크레딧입니다.
+
+| 품질 | `ideogram_4_5` | `ideogram_4_0` |
+| - | - | - |
+| `very_low` | 1 | — |
+| `low` | 4 | 4 |
+| `medium` | 8 | 7 |
+| `high` | 25 | 11 |
+
+### Ideogram Vector {#ideogram-vector}
+
+`ideogram_vector`는 요청당 SVG 하나를 반환합니다. 텍스트를 이미지로 생성할 때는 `quality`(기본값 `medium`)에 따라 청구됩니다. `high`는 요청에 참조 이미지가 포함되면 비용이 더 높습니다. `POST /v1/image_to_vector`로 이미지를 변환하는 비용은 어느 `vectorizationMode`든 11 크레딧입니다.
+
+| 요청 | `ideogram_vector` |
+| - | - |
+| 텍스트를 이미지로, `low` | 14 |
+| 텍스트를 이미지로, `medium` | 17 |
+| 텍스트를 이미지로, `high` | 22 |
+| 텍스트를 이미지로, 참조 이미지를 사용한 `high` | 35 |
+| 이미지를 벡터로 | 11 |
+
+### GPT Image 2 {#gpt-image-2}
+
+`gpt_image_2`는 이미지당 크레딧 × `outputCount`로 청구됩니다. `auto` 해상도는 4K 등급으로 청구됩니다. 기본 품질은 `high`입니다. 예를 들어 1K `medium` 이미지 4개는 20 크레딧입니다.
+
+| 품질 | 1K / 2K | 4K(`auto` 포함) |
+| - | - | - |
+| `low` | 1 | 2 |
+| `medium` | 5 | 11 |
+| `high` | 20 | 41 |
+| `auto` | 20 | 41 |
+
+### GPT Image 2.6 Flare 및 Sunburst {#gpt-image-2-6-flare-and-sunburst}
+
+PNG, JPEG, WebP의 경우 `gpt_image_2_6_flare`와 `gpt_image_2_6_sunburst`는 [GPT Image 2.5](#gpt-image-2-5-flare-and-sunburst)와 같은 해상도에서 아래 표에 따라 청구됩니다. `high`의 비용은 GPT Image 2.5와 같고 `low`와 `medium`은 더 비쌉니다. `xhigh`와 `max`는 지원되지 않습니다. 두 모델 모두 기본값은 `quality: "high"`와 `reasoningEffort: "high"`입니다. 추론 강도는 가격에 영향을 주지 않습니다. `png`, `jpeg`, `webp` 출력의 비용은 같습니다. GPT Image 2.5의 참조 요금과 `auto` 정산이 적용되며, `outputCount`는 1~10(기본값 1), 이미지당 최소 2 크레딧입니다. `ratio: "auto"`이면 요청 시 `low`는 9 크레딧, `medium`은 16, `high`는 19가 선결제됩니다. 예를 들어 참조 이미지 1개를 사용한 1K `high` 정사각형 PNG 1개는 12 크레딧입니다.
+
+**1K**
+
+| 품질 | 1:1 | 4:5, 5:4 | 3:4, 4:3 | 2:3, 3:2 | 9:16, 16:9 | 21:9 |
+| - | - | - | - | - | - | - |
+| `low` | 5 | 4 | 4 | 3 | 2 | 2 |
+| `medium` | 9 | 6 | 6 | 5 | 4 | 3 |
+| `high` | 11 | 8 | 7 | 6 | 5 | 4 |
+
+**2K**
+
+| 품질 | 1:1 | 4:5, 5:4 | 3:4, 4:3 | 2:3, 3:2 | 9:16, 16:9 | 21:9 |
+| - | - | - | - | - | - | - |
+| `low` | 8 | 5 | 5 | 4 | 3 | 3 |
+| `medium` | 13 | 9 | 8 | 7 | 5 | 4 |
+| `high` | 16 | 11 | 10 | 8 | 6 | 5 |
+
+**4K**
+
+| 품질 | 1:1 | 4:5, 5:4 | 3:4, 4:3 | 2:3, 3:2 | 9:16, 16:9 | 21:9 |
+| - | - | - | - | - | - | - |
+| `low` | 9 | 8 | 7 | 6 | 5 | 4 |
+| `medium` | 16 | 13 | 12 | 11 | 9 | 6 |
+| `high` | 19 | 15 | 14 | 13 | 11 | 7 |
+
+**GIF 출력**은 `quality`와 `frameCount`(기본값 9)에 따라 애니메이션당 가격이 정해집니다. `frameDurationMs`는 가격에 영향을 주지 않습니다. 표의 값에 `outputCount`를 곱하세요.
+
+| 프레임 | `low` | `medium` | `high` |
+| - | - | - | - |
+| 2–8 | 2 | 4 | 4 |
+| 9–12 | 4 | 7 | 8 |
+| 13–16 | 6 | 10 | 12 |
+
+**SVG 출력**은 위의 PNG 가격에 출력당 50 크레딧의 제작 요금이 추가됩니다. `ratio: "auto"`이면 이미지 부분에는 같은 선결제 및 정산 규칙이 적용되고 50 크레딧 요금은 그대로입니다. GIF와 SVG는 참조 이미지를 받지 않습니다.
+
+### GPT Image 2.5 Flare 및 Sunburst {#gpt-image-2-5-flare-and-sunburst}
+
+`gpt_image_2_5_flare`와 `gpt_image_2_5_sunburst`는 아래 표에 따라 (이미지당 크레딧 + 참조 이미지당 1 크레딧) × `outputCount`로 청구됩니다. 참조 이미지는 요청당 한 번이 아니라 생성된 이미지마다 한 번 청구됩니다. 이미지당 가격은 품질, 해상도 등급, `ratio`의 화면 비율에 따라 달라집니다. 정사각형 이미지가 가장 비싸고 더 넓거나 긴 이미지는 저렴합니다. `ratio: "auto"`이면 4K 정사각형 가격이 선결제된 후, 이미지가 렌더링된 등급의 정사각형 가격으로 정산됩니다. 기본 품질은 `high`입니다. 예를 들어 참조 이미지 2개를 사용한 2K `high` 16:9 이미지 1개는 8 크레딧입니다.
+
+**1K** (1:1: `1920:1920`; 4:5, 5:4: `1536:1920`, `1920:1536`; 3:4, 4:3: `1440:1920`, `1920:1440`; 2:3, 3:2: `1280:1920`, `1920:1280`; 9:16, 16:9: `1088:1920`, `1920:1088`; 21:9: `2048:880`)
+
+| 품질 | 1:1 | 4:5, 5:4 | 3:4, 4:3 | 2:3, 3:2 | 9:16, 16:9 | 21:9 |
+| - | - | - | - | - | - | - |
+| `low` | 2 | 1 | 1 | 1 | 1 | 1 |
+| `medium` | 3 | 2 | 2 | 2 | 2 | 1 |
+| `high` | 11 | 8 | 7 | 6 | 5 | 4 |
+| `xhigh` | 19 | 13 | 12 | 10 | 8 | 6 |
+| `max` | 42 | 29 | 26 | 22 | 17 | 12 |
+
+**2K** (1:1: `2560:2560`; 4:5, 5:4: `2048:2560`, `2560:2048`; 3:4, 4:3: `1920:2560`, `2560:1920`; 2:3, 3:2: `1712:2560`, `2560:1712`; 9:16, 16:9: `1440:2560`, `2560:1440`; 21:9: `2912:1248`)
+
+| 품질 | 1:1 | 4:5, 5:4 | 3:4, 4:3 | 2:3, 3:2 | 9:16, 16:9 | 21:9 |
+| - | - | - | - | - | - | - |
+| `low` | 2 | 2 | 2 | 1 | 1 | 1 |
+| `medium` | 4 | 3 | 3 | 2 | 2 | 2 |
+| `high` | 16 | 11 | 10 | 8 | 6 | 5 |
+| `xhigh` | 28 | 19 | 17 | 14 | 11 | 8 |
+| `max` | 63 | 43 | 38 | 31 | 24 | 18 |
+
+**4K** (1:1: `2880:2880`; 4:5, 5:4: `2560:3200`, `3200:2560`; 3:4, 4:3: `2448:3264`, `3264:2448`; 2:3, 3:2: `2336:3504`, `3504:2336`; 9:16, 16:9: `2160:3840`, `3840:2160`; 21:9: `3840:1648`)
+
+| 품질 | 1:1 | 4:5, 5:4 | 3:4, 4:3 | 2:3, 3:2 | 9:16, 16:9 | 21:9 |
+| - | - | - | - | - | - | - |
+| `low` | 3 | 2 | 2 | 2 | 2 | 1 |
+| `medium` | 5 | 4 | 4 | 4 | 3 | 2 |
+| `high` | 19 | 15 | 14 | 13 | 11 | 7 |
+| `xhigh` | 34 | 27 | 25 | 23 | 19 | 12 |
+| `max` | 75 | 60 | 55 | 50 | 43 | 26 |
+
+## 이미지 업스케일 요금 {#image-upscale-pricing}
+
+| 모델 | 요금 |
+| - | - |
+| `magnific_precision_upscaler_v2` | 이미지당 25 크레딧, 출력이 4096px를 초과하면 150 크레딧 |
+| `nano_banana_3_upscale` | 2K 이미지당 6 크레딧, 4K 이미지당 12 크레딧, 8K 이미지당 35 크레딧 |
+
+## 동영상 업스케일 요금 {#video-upscale-pricing}
+
+`magnific_video_upscaler_creative`는 동영상의 초가 아니라 출력 프레임마다 청구됩니다. 크레딧 = `ceil(USD / 0.01)`이며, `USD = rate × fps × duration_seconds`입니다. 생성당 최소 1 크레딧입니다. `fpsBoost`를 활성화하면 출력 프레임 수가 입력과 달라져 비용에 영향을 줄 수 있습니다. 같은 엔드포인트의 프레임 속도 변환은 별도로 청구됩니다. [Enhance Frame Rate 요금](#enhance-frame-rate-pricing)을 참고하세요.
+
+| 해상도 | 프레임당 USD | 예시(10초 @ 30fps) |
+| - | - | - |
+| `720p`, `1k` | $0.007 | 210 크레딧 |
+| `2k` | $0.009 | 270 크레딧 |
+| `4k` | $0.012 | 360 크레딧 |
+
+## Enhance Frame Rate 요금 {#enhance-frame-rate-pricing}
+
+Enhance Frame Rate(`enhance_frame_rate`)는 `POST /v1/video_upscale`에서 동영상을 목표 프레임 속도로 변환합니다. 입력의 초 단위로 청구됩니다.
+
+| 모델 | 요금 |
+| - | - |
+| `enhance_frame_rate` | 2초당 1 크레딧 |
+
+## SDR에서 HDR로 변환 요금 {#sdr-to-hdr-pricing}
+
+Ruby(`ruby`)는 `POST /v1/video_to_hdr`에서 SDR 동영상을 진정한 HDR로 변환합니다. 원본 해상도에서 출력의 초 단위로 청구됩니다.
+
+| 모델 | 요금 |
+| - | - |
+| `ruby` | 초당 20 크레딧, 원본이 4메가픽셀(대략 4K)보다 크면 초당 40 크레딧 |
+
+## 오디오 생성 요금 {#audio-generation-pricing}
+
+| 모델 | 요금 |
+| - | - |
+| `fish_s2_1_pro` | 1,000자당 4 크레딧(250자당 1 크레딧), 요청마다 정수 크레딧으로 올림(최소 1 크레딧) |
+| `fish_drama_3` | 1,000자당 4 크레딧(250자당 1 크레딧), 요청마다 정수 크레딧으로 올림(최소 1 크레딧) |
+| `ace_music_v1` | 곡당 12 크레딧 |
+| `mirelo_sfx_2_1` | 변형마다 오디오 1초당 2 크레딧, 다음 크레딧 단위로 올림(최소 1 크레딧) |
+| `seed_audio` | 초당 0.25 크레딧(생성당 최소 5 크레딧) |
+| `eleven_v4` | 2026년 10월 12일(PT)까지 1,000자당 2.2 크레딧, 이후 1,000자당 5 크레딧(최소 1 크레딧) |
+| `eleven_v4_turbo` | 1,000자당 3 크레딧(최소 1 크레딧) |
+| `eleven_v3` | 50자당 1 크레딧(최소 1 크레딧) |
+| `eleven_multilingual_v2` | 50자당 1 크레딧 |
+| `eleven_text_to_sound_v2` | 요청한 오디오 1초당 1 크레딧, 올림(최소 1 크레딧). `duration`이 없으면 30 크레딧을 예치하고 사용하지 않은 초는 생성 후 환불됩니다 |
+| `eleven_music_v2_5` | 요청한 길이 10분당 196 크레딧(초당 약 0.33 크레딧), 다음 크레딧 단위로 올림(최소 1 크레딧) |
+| `mirelo_sfx_2_0` | 변형마다 오디오 1초당 2 크레딧, 다음 크레딧 단위로 올림(최소 1 크레딧) |
+| `eleven_voice_isolation` | 오디오 6초당 1 크레딧 |
+| `eleven_voice_dubbing` | 오디오 2초당 1 크레딧 |
+| `eleven_multilingual_sts_v2` | 오디오 3초당 1 크레딧 |
+
+## 실시간 요금 {#real-time-pricing}
+
+| 모델 | 요금 |
+| - | - |
+| `gwm1_avatars`(실시간 세션) | 시작 시 2 크레딧, 이후 6초당 2 크레딧 |
+| `gwm1_avatars`(아바타 동영상, `POST /v1/avatar_videos`) | 동영상 3초당 1 크레딧. 텍스트 대본은 음성 생성을 위해 50자당 1 크레딧(올림)이 추가됩니다(동영상당 최소 2 크레딧) |
+
+## 레시피 요금 {#recipe-pricing}
+
+| Recipe | 요금 |
+| - | - |
+| `product_ad` | 720p: 4초 동영상 200 크레딧, 추가 1초당 36 크레딧. 1080p: 4초 동영상 216 크레딧, 추가 1초당 40 크레딧. (생성당 최소 4초, 최대 15초) |
+| `product_swap` | 720p: 4초 동영상 212 크레딧, 추가 1초당 36 크레딧. 1080p: 4초 동영상 228 크레딧, 추가 1초당 40 크레딧. (생성당 최소 4초, 최대 15초) |
+| `product_ugc` | 720p: 4초 동영상 192 크레딧, 추가 1초당 36 크레딧. 1080p: 4초 동영상 208 크레딧, 추가 1초당 40 크레딧. (생성당 최소 4초, 최대 15초) |
+| `multi_shot_video` | 720p: 동영상 1초당 13 크레딧. 1080p: 동영상 1초당 17 크레딧. (생성당 최소 5초, 최대 15초) |
+| `ad_localization` | localized 이미지당 21 크레딧 |
+| `marketing_stock_image` | 프롬프트 처리에 호출당 8 크레딧, 여기에 `quality`에 따라 생성된 이미지당 1~20 크레딧([이미지 생성 요금](#image-generation-pricing)과 같은 1K/2K 등급) × `outputCount` 추가. 기본값(`outputCount: 4`, `quality: high`): 총 **88 크레딧**. |
+| `product_campaign_image` | 1080p 이미지당 36 크레딧(호출당 이미지 4개 생성) |

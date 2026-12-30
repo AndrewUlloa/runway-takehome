@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Corriger une tâche en échec
-summary: Lisez failureCode sur la tâche. Il indique s’il faut modifier la requête ou la renvoyer.
+title: Gérer les échecs de tâches
+summary: Résolvez les échecs de tâches sur Runway Dev. Découvrez les erreurs de génération courantes, les stratégies de nouvelle tentative et la gestion des requêtes vidéo IA échouées.
 type: guide
 updated: 2026-12-30
 related:
@@ -10,55 +9,61 @@ related:
   - /assets/inputs: Les limites des fichiers que vous envoyez
 ---
 
-## Trouver le code {#find-the-code}
+Lorsqu’une tâche échoue, le [point de terminaison de récupération d’une tâche](/api/get-task) renvoie un `failureCode` qui indique le problème survenu pendant le traitement.
 
-Une tâche en échec a le statut `FAILED`, un message dans `failure` et un code dans `failureCode`. Utilisez le code dans votre programme. Le message peut changer.
+## Échecs `SAFETY` {#safety-failures}
 
-## Lesquelles relancer {#which-ones-to-retry}
+Les codes d’échec commençant par `SAFETY.` indiquent que la tâche a été refusée par la modération de contenu. Celle-ci porte à la fois sur les entrées et sur les sorties.
 
-Dans le terminal, la commande affiche le code après `Code:`.
+Un code de la forme `SAFETY.INPUT.*` indique que l’une des entrées contenait du contenu jugé inacceptable. La forme `SAFETY.OUTPUT.*` indique que la modération de contenu a refusé la sortie de la tâche.
 
-| Début du code | Signification | Réessayer ? |
-| --- | --- | --- |
-| `SAFETY` | Le prompt, un fichier ou le résultat a été bloqué | Non. Modifiez-le d’abord. |
-| `INPUT_PREPROCESSING.SAFETY.TEXT` | Le prompt a été bloqué | Non. Modifiez-le d’abord. |
-| `INPUT_PREPROCESSING.INTERNAL` | Le contrôle lui-même a échoué | Oui, après un délai |
-| `INTERNAL.BAD_OUTPUT` | Le résultat n’était pas assez bon | Oui, après avoir modifié le prompt |
-| `ASSET.INVALID` | Un fichier ne convient pas au modèle | Non. Corrigez le fichier. |
-| `THIRD_PARTY.UNAVAILABLE` | Le fournisseur du modèle est indisponible | Oui, plus tard |
-| `INTERNAL` | Un problème est survenu chez Runway | Oui, après un délai |
+La fin du code indique la source probable du refus. `SAFETY.INPUT.TEXT`, par exemple, indique que le texte du prompt a été refusé. Si plusieurs entrées devaient l’être, vous recevez l’échec de la première testée.
 
-## SAFETY {#safety}
+Nous faisons de notre mieux pour garantir l’exactitude du troisième élément de ces codes, mais il peut ne pas correspondre exactement aux entrées. Vous pouvez par exemple recevoir un échec `SAFETY.INPUT.TEXT` pour une tâche sans argument `promptText`. Considérez ces codes comme des messages de diagnostic, sans les montrer aux utilisateurs.
 
-Les contrôles de Runway ont bloqué la requête ou son résultat. `SAFETY.INPUT` désigne ce que vous avez envoyé. `SAFETY.OUTPUT` désigne ce que le modèle a créé. La dernière partie, comme `TEXT`, donne un indice sur la cause. Elle peut se tromper : servez-vous-en pour enquêter, sans la montrer à vos utilisateurs.
+> [!NOTE] Remarque
+> Contrairement aux autres échecs, les crédits ne sont pas remboursés pour les échecs `SAFETY.INPUT.*`.
 
-> [!WARNING] Une entrée bloquée consomme des crédits
-> Runway rend les crédits pour les autres échecs, mais pas pour `SAFETY.INPUT`. Trop de requêtes bloquées peuvent aussi [suspendre votre compte](/api-details/moderation).
+Vous ne devez pas relancer ces générations.
 
-## INPUT_PREPROCESSING.SAFETY.TEXT {#input-preprocessing-safety-text}
+## Échecs `INTERNAL.BAD_OUTPUT` {#internal-bad-output-failures}
 
-Le prompt a été bloqué avant l’exécution du modèle. Modifiez-le avant de le renvoyer.
+Les codes de la forme `INTERNAL.BAD_OUTPUT.*` correspondent à des générations refusées par nos systèmes internes pour des raisons de qualité ou d’erreur système.
 
-## INPUT_PREPROCESSING.INTERNAL {#input-preprocessing-internal}
+L’échec le plus courant de cette catégorie est `INTERNAL.BAD_OUTPUT.01`. Ses causes fréquentes sont :
 
-C’est le contrôle lui-même qui a échoué, pas votre prompt. Patientez un instant et envoyez la même requête.
+* Des logos, des filigranes ou du texte superposé dans les médias d’entrée
+* Un prompt demandant explicitement de générer du texte
+* Un prompt demandant de rédiger un prompt de génération au lieu de le fournir directement (par exemple « écris un prompt pour... »)
 
-## INTERNAL.BAD_OUTPUT {#internal-bad-output}
+Vous pouvez relancer ces générations : elles peuvent aboutir si vous corrigez les prompts selon les erreurs courantes ci-dessus.
 
-Le modèle a créé un résultat qui n’a pas passé le contrôle qualité de Runway. Le code le plus courant est `INTERNAL.BAD_OUTPUT.01`. Cherchez ces causes, puis réessayez :
+## `INPUT_PREPROCESSING.SAFETY.TEXT` {#input-preprocessing-safety-text}
 
-- L’image ou la vidéo envoyée porte un logo, un filigrane ou du texte.
-- Le prompt demande du texte dans l’image.
-- Le prompt demande au modèle d’écrire un prompt au lieu de décrire la scène.
+Ce code indique que le texte du prompt a été refusé pour des raisons de modération de contenu.
 
-## ASSET.INVALID {#asset-invalid}
+Vous ne devez pas relancer ces générations.
 
-Un fichier ne convient pas à ce modèle. Vérifiez sa taille, sa durée et ses proportions sur la page du modèle. Le même fichier échouera de nouveau.
+## `INPUT_PREPROCESSING.INTERNAL` {#input-preprocessing-internal}
 
-## THIRD_PARTY.UNAVAILABLE {#third-party-unavailable}
+Ce code indique qu’un problème est survenu lors de la modération de contenu.
 
-L’entreprise qui exploite ce modèle n’a pas pu répondre. Attendez quelques minutes. Si vous ne pouvez pas attendre, utilisez un autre modèle ou un [Model Router](/model-routers).
+Vous pouvez relancer ces générations, mais en ajoutant un délai.
 
-## INTERNAL {#internal}
+## `ASSET.INVALID` {#asset-invalid}
 
-Un problème est survenu chez Runway. Un code vide a le même sens. Patientez, puis renvoyez la requête.
+L’une des entrées fournies (image, vidéo, etc.) ne convient pas au type de tâche exécuté. Cela signale souvent un problème de dimensions, de durée ou d’autres propriétés du média.
+
+Ne réessayez pas dans ce cas : ces erreurs signalent un problème dans vos entrées.
+
+## `THIRD_PARTY.UNAVAILABLE` {#third-party-unavailable}
+
+Lorsque vous lancez une génération avec un modèle tiers, il peut arriver que ce tiers ne fournisse pas de résultat pour cause d’indisponibilité (panne, délestage, etc.).
+
+Ne réessayez pas immédiatement, car la génération a peu de chances d’aboutir. Vous pouvez patienter puis la relancer.
+
+## `INTERNAL` ou une valeur `null` {#internal-or-a-null-value}
+
+`INTERNAL`, ou une valeur indéfinie ou nulle, indique qu’un problème interne est survenu lors du traitement de la tâche.
+
+Vous pouvez relancer ces générations, mais en ajoutant un délai.

@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Publique um workflow
-summary: Vincule seu workspace da Runway ao projeto e publique um workflow para que seu código possa chamá-lo.
+title: Como publicar um Workflow
+summary: Vincule um workspace do app da Runway ao projeto do Runway Dev, publique um Workflow como endpoint e encontre o ID da versão e os IDs dos nós de entrada no portal do desenvolvedor.
 type: guide
 updated: 2026-12-30
 related:
@@ -9,36 +8,29 @@ related:
   - /usage/organizations-and-roles: Quem pode vincular um workspace
 ---
 
-## Vincule seu workspace {#link-your-workspace}
+Os Workflows são criados no [app da Runway](https://app.runwayml.com/workflows) e publicados em um projeto do Runway Dev. Para publicar, é preciso vincular uma única vez um workspace do app da Runway ao projeto.
 
-Você faz isso uma vez. É preciso um administrador do projeto de desenvolvedor e um administrador do workspace. Pode ser a mesma pessoa.
+## Vincule um workspace do app da Runway {#link-a-runway-app-workspace}
 
-1. No portal do desenvolvedor, abra **Manage** e depois **Connections**. Escolha **Get started** e copie o código. Ele funciona uma vez, por seis horas.
-2. No [app da Runway](https://app.runwayml.com/workflows), abra **Workspace Settings**. Ao lado de **Developer account**, escolha **Link** e cole o código.
+Um workspace pode ser vinculado a um projeto do Runway Dev. O vínculo exige um administrador de cada lado: um do projeto cria o código, e um do workspace o usa.
 
-No plano Enterprise, o segundo passo fica em **Organization Settings**. Um workspace só pode ser vinculado a um projeto.
+1. No [portal do desenvolvedor](/console/keys), abra **Manage** e depois **Connections**. Em **Link Runway app account**, escolha **Get started** (ou **Link a new workspace**, se já houver um vinculado) e copie o código de uso único. Ele expira após seis horas.
+2. No app da Runway, abra **Workspace Settings**, escolha **Link** em **Developer account** e cole o código. Nos planos Enterprise, faça o vínculo em **Organization Settings**; veja [Como vincular as contas de desenvolvedor e do app web](https://help.runwayml.com/hc/en-us/articles/50682640721555-Linking-Developer-and-Web-App-accounts).
 
-## Publique {#publish-it}
+Com as contas vinculadas, Editors e Admins do workspace podem publicar Workflows no projeto. Execute-os com uma chave de API desse projeto.
 
-Você precisa ser Editor ou Admin do workspace.
+## Publique um endpoint {#publish-an-endpoint}
 
-1. Teste o workflow no app da Runway até gostar do resultado.
-2. Escolha **Publish** e depois **Publish new endpoint**.
-3. Escolha quais entradas e saídas mostrar. Seu código só recebe as saídas que você mostrar.
+Crie e teste o Workflow no app da Runway; veja [Introdução aos Workflows](https://help.runwayml.com/hc/en-us/articles/45763528999699-Introduction-to-Workflows). Depois escolha **Publish**, em seguida **Publish new endpoint**, e selecione quais entradas e saídas o endpoint expõe. Só as saídas expostas aparecem no `output` de uma execução. Se a publicação falhar porque o Workflow usa arquivos de outro workspace, clone-o para o seu próprio workspace e publique o clone.
 
-Se aparecer que alguns arquivos pertencem a outro workspace, clone o workflow para o seu e publique o clone.
+Ocultar uma entrada só a remove do formulário do portal do desenvolvedor. O valor dela ainda pode ser lido em `GET /v1/workflows/{id}` e definido em uma solicitação.
 
-> [!WARNING] Uma entrada oculta não é secreta
-> Ocultar uma entrada só a tira do formulário no portal do desenvolvedor. Quem tem uma chave do projeto ainda pode lê-la e mudá-la, então não guarde texto privado nela.
+## Encontre-o no portal do desenvolvedor {#find-it-in-the-developer-portal}
 
-## Encontre o ID {#find-the-id}
+Abra **Workflows** no portal do desenvolvedor. Cada Workflow lista as versões publicadas por **Endpoint ID**. A página de uma versão mostra o rótulo e o **ID do nó** de cada entrada exposta, um formulário para executar a versão com entradas de teste e **Get code**, com exemplos em cURL, Node.js e Python. As solicitações indicam as entradas pelo ID do nó; veja [Como executar um Workflow](/workflows/running).
 
-Abra **Workflows** no portal do desenvolvedor. Cada versão tem um **Endpoint ID**, que é o ID que seu código envia. A página da versão também mostra o ID de cada entrada, um formulário para testá-la e código para copiar.
+## Versões {#versions}
 
-## Passe para uma nova versão {#move-to-a-new-version}
+Para atualizar a integração, publique o Workflow de novo, teste a nova versão e depois troque o ID que a integração chama. Mantenha o ID na configuração, e não no código, para não depender de um novo lançamento.
 
-1. Publique de novo. Você recebe um novo ID.
-2. Teste a nova versão.
-3. Mude o ID nas configurações do seu app.
-
-Guarde o ID em uma configuração em vez de no código, para poder voltar atrás sem publicar de novo. As versões antigas continuam disponíveis, e `GET /v1/workflows` lista todas.
+As versões anteriores continuam disponíveis: `GET /v1/workflows` lista todos os Workflows publicados com as respectivas versões, da mais recente para a mais antiga.

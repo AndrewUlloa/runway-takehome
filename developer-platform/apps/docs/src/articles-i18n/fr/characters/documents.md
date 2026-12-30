@@ -1,51 +1,62 @@
 ---
-outdated: true
 title: Base de connaissances
-summary: Donnez des documents à un personnage pour qu’il réponde à partir de vos informations.
+summary: Donnez à vos avatars des connaissances spécialisées grâce aux documents. Téléversez des contenus qu’ils pourront consulter pendant les conversations.
 type: guide
 updated: 2026-12-30
 related:
   - /characters/tools/server-tools: Chercher des informations qui changent
-  - /characters/concepts#change-it-for-one-call: Lui parler d’une personne en particulier
+  - /characters/concepts#per-call-overrides: Lui parler d’une personne en particulier
 ---
 
-## Que mettre dans un document {#what-to-put-in-a-document}
+L’API Documents donne à vos avatars accès à des connaissances spécialisées. Téléversez des contenus que votre avatar pourra consulter pendant les conversations pour donner des réponses exactes et en contexte.
 
-Mettez-y des faits qui ne changent pas d’un appel à l’autre : réponses aux questions fréquentes, détails d’un produit, leçon ou règles d’un jeu. Pour ce qui change, comme l’état d’une commande, utilisez un [outil serveur](/characters/tools/server-tools).
+> [!NOTE] Limite de tokens
+> Chaque avatar prend en charge jusqu’à 50 000 tokens de connaissances. Nous prévoyons d’augmenter cette limite.
 
-| | |
-| --- | --- |
-| Format | Texte brut ou Markdown |
-| Un document | Jusqu’à 200 000 caractères |
-| Un personnage | Jusqu’à 50 000 tokens pour l’ensemble de ses documents |
+## Pourquoi utiliser une base de connaissances {#why-use-a-knowledge-base}
 
-Des titres clairs et des réponses courtes aident le personnage à trouver la bonne partie.
+Une base de connaissances aide votre avatar à rester dans le sujet et à donner des informations exactes. Usages courants :
 
-## Créer un document {#create-a-document}
+* **Support client** : FAQ, informations produit, politiques de l’entreprise
+* **Quiz et jeux** : banques de questions, bonnes réponses, règles de score
+* **Éducation** : supports de cours, contenus de référence, objectifs pédagogiques
+* **Expériences de marque** : charte de marque, messages, détails des produits
+
+## Contenus pris en charge {#supported-content}
+
+| Format | Description |
+| - | - |
+| Texte brut | Contenu textuel sans mise en forme |
+| Markdown | Contenu structuré avec titres et mise en forme |
+
+D’autres formats sont prévus dans de futures versions.
+
+## Ajouter des connaissances à un avatar {#adding-knowledge-to-an-avatar}
+
+Le principe : créer un document, puis l’associer à votre avatar.
+
+### 1. Créer un document {#1-create-a-document}
 
 ::sample faq-document
 
-Enregistrez l’ID de la réponse. Il vous servira aux étapes suivantes.
+### 2. Mettre à jour un document {#2-update-a-document}
 
-## L’associer à un personnage {#link-it-to-a-character}
-
-::sample avatar-set-documents
-
-> [!WARNING] Cela remplace la liste
-> Envoyez tous les documents que le personnage doit garder, jusqu’à 50 ID. Ceux que vous omettez sont dissociés.
-
-## Lancer un appel {#start-a-call}
-
-Vous n’avez rien d’autre à envoyer. Le personnage connaît déjà ses documents.
-
-::sample session-with-documents
-
-Posez-lui une question dont seule la documentation contient la réponse, pour vérifier que tout fonctionne.
-
-## Modifier un document {#change-a-document}
-
-Envoyez un nouveau nom, un nouveau texte ou les deux. Ce que vous omettez ne change pas.
+La méthode `update` permet de modifier le nom d’un document, son contenu, ou les deux.
 
 ::sample faq-document-update
 
-Vous pouvez aussi faire tout cela dans le portail développeur, sur la page du personnage.
+Les deux champs sont facultatifs : n’indiquez que ceux à modifier.
+
+### 3. Associer le document à votre avatar {#3-link-the-document-to-your-avatar}
+
+Mettez à jour votre avatar pour y joindre le document. Cela remplace tous les documents déjà joints.
+
+::sample avatar-set-documents
+
+### 4. Démarrer une session {#4-start-a-session}
+
+L’avatar a désormais accès aux connaissances pendant les conversations. Démarrez une session comme d’habitude :
+
+::sample session-with-documents
+
+Vous pouvez aussi gérer les documents dans le [portail développeur](/console/keys). Consultez la [référence de l’API](/api) pour tous les points de terminaison disponibles.

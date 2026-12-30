@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Modération du contenu
-summary: Runway vérifie chaque prompt, image et vidéo. Trop de requêtes bloquées peuvent entraîner la suspension de votre compte.
+title: Système de modération des contenus
+summary: Découvrez la modération des contenus appliquée par Runway aux requêtes API : règles de sécurité, politiques de modération et bonnes pratiques pour un usage responsable de l’IA.
 type: policy
 updated: 2026-12-30
 related:
@@ -10,29 +9,40 @@ related:
   - /policies/usage-rules: Les règles propres à chaque modèle
 ---
 
-## La règle {#the-rule}
+Runway prend très au sérieux la sécurité de sa plateforme. Certaines requêtes API seront donc modérées.
 
-Tout le contenu d’une requête est vérifié, ainsi que le résultat. Runway indique [ce qu’il bloque](https://help.runwayml.com/hc/en-us/articles/21745792516371-Why-is-my-input-getting-content-moderated-and-what-types-of-content-are-blocked) dans son centre d’aide.
+Si votre compte envoie trop de requêtes qui sont modérées, nous le suspendrons. Au besoin, ajoutez une modération avant d’appeler l’API pour éviter la suspension.
 
-## Ce qui se passe {#what-happens}
+## Approche en matière de confiance et de sécurité {#approach-to-trust-safety}
 
-- La tâche se termine avec le statut `FAILED` et un `failureCode` qui commence par `SAFETY`.
-- Un prompt ou un fichier bloqué consomme des crédits.
-- La même requête sera de nouveau bloquée : ne la relancez pas.
-- De nombreuses requêtes bloquées peuvent entraîner la suspension de votre compte.
+Consultez dans notre centre d’aide [notre approche en matière de confiance et de sécurité](https://help.runwayml.com/hc/en-us/articles/17944787368595-Runway-s-approach-to-trust-safety).
 
-## Protéger votre compte {#protect-your-account}
+### Catégories de contenus modérés {#moderated-content-categories}
 
-Si des personnes écrivent des prompts dans votre application, elles peuvent faire suspendre votre compte. Vérifiez ce qu’elles envoient avant de le transmettre.
+Consultez dans notre centre d’aide la [FAQ sur la modération des contenus](https://help.runwayml.com/hc/en-us/articles/21745792516371-Why-is-my-input-getting-content-moderated-and-what-types-of-content-are-blocked).
 
-1. Passez chaque prompt et chaque image dans le service de modération de votre choix.
-2. Quand Runway bloque une requête, demandez à la personne de la modifier.
-3. Comptez les blocages pour chacun de vos utilisateurs, et arrêtez ceux qui insistent.
+### Types de contenus modérés {#moderated-content-types}
 
-## Autoriser les personnalités publiques {#allow-public-figures}
+La modération de Runway évalue tous les éléments de votre requête. Celle-ci peut donc être modérée en raison d’une infraction dans l’image ou dans le prompt textuel.
 
-Les requêtes d’image et de vidéo passent par des contrôles automatiques. Pour être moins strict avec les personnalités publiques reconnaissables, réglez `publicFigureThreshold` dans `contentModeration` sur `low`. Les autres contrôles restent actifs.
+## Conséquences de la modération {#moderation-implications}
 
-## Demander un réexamen {#ask-for-a-review}
+### Approche de modération recommandée {#recommended-moderation-approach}
 
-Si votre compte est suspendu, [demandez un réexamen](/policies/warnings-and-appeals). Écrivez depuis l’adresse e-mail avec laquelle vous vous connectez.
+Nous vous recommandons de passer en revue [les catégories que nous bloquons](https://help.runwayml.com/hc/en-us/articles/21745792516371-Why-is-my-input-getting-content-moderated-and-what-types-of-content-are-blocked) afin de déterminer si vous devez mettre en place une modération et, si oui, de quel type.
+
+Chaque appel à l’API utilise par défaut le niveau de modération `auto`. Pour être moins strict sur les générations où figurent des personnalités publiques reconnaissables, ajoutez l’objet `contentModeration` à vos requêtes de génération d’images ou de vidéos. Consultez la [référence de l’API](/api/image-to-video) pour en savoir plus.
+
+### Coût des générations modérées {#cost-of-moderated-generations}
+
+Les générations modérées coûtent le même nombre de crédits que les générations réussies.
+
+### Suspension de compte {#account-suspension}
+
+Si votre compte envoie trop de requêtes modérées, nous le suspendrons. Vous pouvez [faire appel de la suspension ici](https://help.runwayml.com/hc/en-us/articles/21667383978003-How-can-I-appeal-my-account-s-suspension). Écrivez bien depuis l’adresse e-mail associée à votre connexion au portail développeur.
+
+## Réponses de l’API en cas de modération {#moderation-api-responses}
+
+Si une requête a été modérée, la réponse d’état de la tâche contient `"status":"FAILED"`.
+
+Les champs `"failure"` et `"failureCode"` donnent plus de détails sur la modération.

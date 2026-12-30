@@ -1,13 +1,11 @@
 ---
-outdated: true
 title: Marketing Stock Image
-summary: Décrivez une campagne et obtenez jusqu’à quatre images, avec votre logo comme guide si vous en avez un.
+summary: La recette Marketing Stock Image génère des images de stock marketing soignées et fidèles à votre marque, à partir d’un brief textuel et d’un logo facultatif. Vous contrôlez le nombre d’images et l’équilibre entre qualité et latence.
 type: recipe
 updated: 2026-12-30
 related:
-  - /recipes/product-campaign-image: Garder un vrai produit dans l’image
-  - /guides/image: Choisir le modèle vous-même
-  - /guides/pricing: Comparer le prix des images à l’unité
+  - /recipes/product-campaign-image: des visuels de campagne centrés sur le produit
+  - /recipes/product-ad: des vidéos de produits
 ---
 
 ```facts
@@ -19,43 +17,58 @@ Version: `2026-06`
 
 ::playground
 
-## Ce que vous obtenez {#what-you-get}
+La recette **Marketing Stock Image** génère des images de stock marketing soignées à partir d’un brief textuel. Décrivez le sujet, le public, le canal et l’ambiance, avec éventuellement un logo pour guider le style : elle renvoie des visuels prêts pour vos campagnes, sans séance photo.
 
-Des images finies pour une page, une publicité ou une publication. Vous en obtenez quatre en haute qualité, sauf demande contraire.
+## Comment ça marche {#how-it-works}
 
-## Choisir vos entrées {#choose-your-inputs}
+Décrivez l’image souhaitée dans `prompt` et, si vous le voulez, fournissez un logo dans `referenceImage` pour orienter le résultat. La recette génère une ou plusieurs images finies et renvoie une tâche à attendre pour obtenir le résultat.
 
-```fields
-prompt | string | required | Qui et quoi montrer, où l’image sera diffusée et l’ambiance, en 3 500 caractères au plus.
-version | string | required | `2026-06` ou `unsafe-latest`.
-referenceImage | object | optional | Votre logo, pour guider le style.
-outputCount | integer | optional | De 1 à 4 images. La valeur est 4 si vous l’omettez.
-quality | string | optional | `low`, `medium` ou `high`. La valeur est `high` si vous l’omettez.
-```
+Par défaut, la recette renvoie **4** images en qualité **`high`**. Utilisez `outputCount` pour demander moins de variantes (de 1 à 4) et `quality` (`low`, `medium` ou `high`) pour arbitrer entre rapidité, coût et fidélité.
 
-## Lancer la recette {#run-it}
+## Entrées {#inputs}
+
+| Entrée | Obligatoire | Description |
+| - | - | - |
+| `version` | Oui | Version du workflow. Utilisez une version datée comme `2026-06` pour figer le comportement, ou `unsafe-latest` pour suivre la dernière version stable. |
+| `prompt` | Oui | Brief de l’image marketing. Décrivez le sujet, le public, le canal, l’ambiance, le décor et les contraintes éventuelles (3500 caractères maximum). |
+| `referenceImage` | Non | Logo de marque facultatif pour guider le résultat, sous la forme `{ uri }`. |
+| `outputCount` | Non | Nombre d’images à générer, de `1` à `4`. `4` par défaut. Chaque image supplémentaire ajoute des crédits selon la `quality` choisie ; le traitement du prompt a un coût fixe par appel. |
+| `quality` | Non | Qualité de génération : `low`, `medium` ou `high`. `high` par défaut. Les valeurs basses sont plus rapides et moins chères : consultez la [latence attendue](#expected-latency) ci-dessous. |
+
+`uri` accepte une URL HTTPS, une URI de téléversement Runway ou une [URI de données](/assets/inputs#images).
+
+## Latence attendue {#expected-latency}
+
+Avec `outputCount` défini sur `1`, voici les durées totales habituelles d’une tâche :
+
+| `quality` | Durée habituelle |
+| - | - |
+| `low` | Environ 40 à 45 secondes |
+| `medium` | Environ 65 à 75 secondes |
+| `high` | Environ 3 minutes |
+
+Ces durées varient selon la complexité du prompt et la charge du système. Un `outputCount` plus élevé allonge la tâche, car la recette génère chaque image séparément.
+
+## Exemple {#example}
 
 ::sample marketing-stock-image
 
-## Essayer des idées à moindre coût {#try-ideas-for-less}
+Les exemples SDK attendent le résultat final. Avec cURL, interrogez `GET /v1/tasks/{id}` pour obtenir l’état et les URL des images : consultez [Utiliser l’API](/guides/using-the-api).
 
-Demandez une image à la fois en qualité inférieure, jusqu’à ce que le brief vous convienne. Relancez ensuite en `high`.
+## Exemple avec une seule image {#single-image-example}
+
+Si une seule option vous suffit, ou pour une génération plus rapide et moins chère, définissez `outputCount` sur `1` et choisissez une `quality` inférieure :
 
 ::sample stock-image-single
 
-## Obtenir un meilleur résultat {#get-a-better-result}
+## Conseils pour de meilleurs résultats {#tips-for-best-results}
 
-- Dites où ira le texte, par exemple « espace vide à gauche ».
-- Précisez le public et le canal, pas seulement le sujet.
+* Soyez précis dans le brief : indiquez le sujet, le public, le canal, l’ambiance et le décor, ainsi que vos besoins de composition, comme un espace pour le texte.
+* Fournissez un logo dans `referenceImage` si le résultat doit s’accorder à votre marque.
+* Omettez `outputCount` et `quality` pour obtenir les quatre variantes haute qualité par défaut ; réduisez l’un ou l’autre pour itérer plus vite ou dépenser moins par appel.
+* Générez quelques variantes et faites votre sélection, comme dans une banque d’images.
+* Pour en savoir plus, consultez les [consignes pour les médias de référence](/recipes/reference-media).
 
-## Ce que cela coûte {#what-it-costs}
+## Référence {#reference}
 
-Chaque appel coûte 8 crédits, plus un prix par image.
-
-| Qualité | Par image | Une image | Quatre images | Temps pour une |
-| --- | --- | --- | --- | --- |
-| `low` | 1 crédit | 0,09 $ | 0,12 $ | Environ 45 secondes |
-| `medium` | 5 crédits | 0,13 $ | 0,28 $ | Environ 75 secondes |
-| `high` | 20 crédits | 0,28 $ | 0,88 $ | Environ 3 minutes |
-
-Plus il y a d’images, plus c’est long, car la recette les crée une par une.
+- [Référence de l’API Marketing Stock Image](/api/marketing-stock-image) : consultez les schémas complets de requête et de réponse dans l’explorateur interactif.

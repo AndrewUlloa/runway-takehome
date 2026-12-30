@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Erreurs HTTP
-summary: Relancez les 429, 502, 503 et 504 après un délai. Pour tout le reste, corrigez la requête.
+title: Codes d’erreur HTTP
+summary: Comprenez les codes d’erreur et les réponses HTTP de Runway Dev. Résolvez les erreurs courantes et apprenez à gérer correctement les exceptions de l’API.
 type: reference
 updated: 2026-12-30
 related:
@@ -10,28 +9,19 @@ related:
   - /guides/limits: Que faire en cas de 429
 ---
 
-## Tous les codes {#every-code}
+Notre API peut renvoyer différentes erreurs. Ce tableau indique à quoi vous attendre, pourquoi, et si vous pouvez réessayer la requête sans risque.
 
-| Statut | Signification | Réessayer ? |
-| --- | --- | --- |
-| `400` | Quelque chose ne va pas dans la requête. Le champ `error` précise quoi. | Non |
-| `401` | La clé est absente, mal saisie ou désactivée. | Non |
-| `402` | Votre organisation n’a plus de crédits. [Ajoutez des crédits](/console/billing). Statut proposé. | Non |
-| `404` | Il n’y a rien à cette adresse, ou l’élément a été supprimé. | Non |
-| `405` | L’adresse n’accepte pas cette méthode, comme `GET`. | Non |
-| `429` | Vous avez envoyé trop de requêtes ou atteint votre limite quotidienne. | Oui |
-| `502` | Runway refuse des requêtes pour protéger le service. | Oui |
-| `503` | Runway refuse des requêtes pour protéger le service. | Oui |
-| `504` | Runway est trop sollicité pour répondre à temps. | Oui |
+| Statut HTTP | Description | Nouvelle tentative possible ? |
+| - | - | - |
+| 400 | L’une des entrées de la requête pose problème. La réponse JSON contient un membre `error` avec une explication lisible du problème. | Non |
+| 401 | La clé API fournie n’est pas valide. | Non |
+| 404 | Les requêtes renvoient une erreur 404 lorsque la ressource référencée n’est pas disponible | Non |
+| 405 | Ce code est renvoyé si un point de terminaison est appelé avec une méthode HTTP qu’il ne prend pas en charge. | Non |
+| 429 | Ce code est renvoyé si le client envoie trop de requêtes à l’API sur une période donnée. Il peut aussi l’être lorsque les limites d’une intégration sont atteintes. | Oui |
+| 502 | Cette erreur est renvoyée lorsque Runway déleste une partie de la charge | Oui |
+| 503 | Cette erreur est renvoyée lorsque Runway déleste une partie de la charge | Oui |
+| 504 | Cette erreur est renvoyée lorsque Runway est surchargé et ne peut pas traiter la requête | Oui |
 
-## Bien réessayer {#retry-the-right-way}
+Lorsque vous réessayez une requête après une erreur, mettez en place un [backoff exponentiel](https://en.wikipedia.org/wiki/Exponential_backoff) et une gigue. Pour cela, ajoutez un délai aléatoire allant jusqu’à 50 % à l’intervalle entre les tentatives : vous évitez ainsi les [afflux simultanés de requêtes](https://en.wikipedia.org/wiki/Thundering_herd_problem).
 
-1. Attendez une seconde avant le premier nouvel essai, puis doublez l’attente à chaque fois.
-2. Ajoutez un délai aléatoire, jusqu’à la moitié de l’attente. Sans lui, tous vos serveurs réessaient au même moment.
-3. Arrêtez après quelques essais et expliquez à la personne ce qui s’est passé.
-
-Les [SDK](/api-details/sdks) le font pour vous.
-
-## Quand les crédits sont épuisés {#when-credits-run-out}
-
-Nous proposons `402` pour un solde vide, car la documentation de Runway ne nomme pas encore de statut pour ce cas. Ne relancez pas la requête. [Ajoutez des crédits](/console/billing), ou activez le [rechargement automatique](/usage/autobilling) pour que cela ne se reproduise pas.
+Remarque : les [SDK de Runway](/api-details/sdks) gèrent automatiquement les nouvelles tentatives.

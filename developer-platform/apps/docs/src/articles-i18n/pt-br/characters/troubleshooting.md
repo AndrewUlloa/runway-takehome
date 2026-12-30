@@ -1,50 +1,70 @@
 ---
-outdated: true
-title: Resolva problemas do Characters
-summary: Descubra por que uma chamada não começa ou por que não há som ou imagem.
+title: Solução de problemas
+summary: Dicas de depuração para integrações do Runway Avatars.
 type: guide
 updated: 2026-12-30
 related:
-  - /characters/tools/reference#when-a-tool-doesnt-work: Quando uma ferramenta não roda
+  - /characters/tools/reference#troubleshooting: Quando uma ferramenta não roda
   - /errors/errors: O que cada status HTTP significa
   - /errors/task-failures: O que cada código de falha significa
 ---
 
-## Comece pelo que você vê {#start-with-what-you-see}
+## Dicas de depuração {#debugging-tips}
 
-| | |
-| --- | --- |
-| A chamada nunca conecta | Confira primeiro a rota do servidor. A resposta dela tem o motivo. |
-| `401` | A chave está errada ou desativada. Confira em [Chaves de API](/console/keys). |
-| Funcionou uma vez e depois não | Crie uma nova sessão para cada chamada. Os dados de uma sessão funcionam uma vez. |
-| O navegador não pede a câmera nem a tela | Use `https` ou `localhost`. Os navegadores não os oferecem em nenhum outro lugar. |
-| O personagem não vê a câmera nem a tela | Confira a voz dele. Isso não funciona com uma [voz personalizada](/characters/custom-voice). |
-| A chamada termina cedo | Ela atingiu `maxDuration`, que é de 5 minutos se você não mudar. |
+### Ative o log detalhado {#enable-verbose-logging}
 
-## Veja o erro {#see-the-error}
-
-Adicione `onError` à chamada. A última versão deste arquivo mostra como:
+Adicione handlers de erro para obter informações detalhadas:
 
 ::sample choose-what-the-call-shows--components-calls-tsx
 
-## Acompanhe o estado da chamada {#watch-the-calls-state}
+### Verifique o estado da sessão {#check-session-state}
 
-Coloque isto dentro da chamada enquanto testa e tire antes de publicar.
+Use o hook `useAvatarSession` para monitorar o estado da conexão:
 
 ::sample choose-what-the-call-shows--components-debuginfo-tsx
 
-## Tente a menor chamada possível {#try-the-smallest-call}
+### Teste com uma configuração mínima {#test-with-minimal-setup}
 
-Rode um dos [apps de exemplo](/characters/quickstart#run-the-sample-app) com a mesma chave. Se funcionar, compare com seu código. Se não, confira a chave, seus créditos e o navegador.
+Isole os problemas testando com a configuração mais simples possível.
 
-## Peça ajuda {#ask-for-help}
+```bash React:
+npx degit runwayml/avatars-sdk-react/examples/nextjs-simple test-app
+cd test-app
+npm install
+# Add your API key to .env
+npm run dev
+```
 
-Envie isto com sua pergunta e deixe sua chave de fora:
+```bash Sem React:
+npx degit runwayml/avatars-sdk-react/examples/vanilla-js test-app
+cd test-app
+npm install
+# Add your API key to .env
+npm run dev
+```
 
-- O navegador e a versão
-- A versão de `@runwayml/avatars-react` ou `@runwayml/avatars`
-- O erro do console do navegador
-- O ID da sessão
-- O que você fez logo antes de acontecer
+Veja também [Não usa React?](/characters/integration#not-using-react) no guia de integração.
 
-Relate um problema nos pacotes [no GitHub](https://github.com/runwayml/avatars-sdk-react). Para sua conta, fale com o [suporte da Runway](https://help.runwayml.com/hc/en-us/requests/new).
+Se o exemplo funcionar, mas a sua integração não, compare as implementações para encontrar as diferenças.
+
+### Webcam, compartilhamento de tela e permissões {#webcam-screen-share-and-permissions}
+
+A webcam e a captura de tela exigem um [contexto seguro](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts) (HTTPS ou `localhost`). Em HTTP simples (exceto `localhost`), o navegador pode nem oferecer a captura da câmera ou da tela.
+
+Para opções de componentes e exemplos, veja a seção [Webcam & Screen Sharing](https://github.com/runwayml/avatars-sdk-react/blob/main/README.md#webcam--screen-sharing) do README do SDK React e o [guia de integração](/characters/integration#webcam-and-screen-sharing).
+
+## Como obter ajuda {#getting-help}
+
+| Recurso | Descrição |
+| - | - |
+| [Portal do desenvolvedor](/console/keys) | Gerenciar avatares, ver logs, acessar o painel |
+| [Repositório do SDK](https://github.com/runwayml/avatars-sdk-react) | Relatar bugs, ver exemplos, conferir versões |
+| Suporte da conta | Fale com o seu gerente de conta da Runway |
+
+Ao relatar problemas, inclua:
+
+* Navegador e versão
+* Versão do SDK (`npm list @runwayml/avatars-react` ou `npm list @runwayml/avatars`)
+* Mensagens de erro do console do navegador
+* ID da sessão (se disponível)
+* Passos para reproduzir

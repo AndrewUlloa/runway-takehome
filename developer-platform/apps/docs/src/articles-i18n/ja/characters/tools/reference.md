@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: ツールのリファレンス
-summary: ツールの上限、過去の通話の読み方、ツールが動かないときの対応をまとめています。
+title: リファレンス
+summary: 上限、Conversations APIで取得するツール呼び出しの履歴、トラブルシューティング。
 type: reference
 updated: 2026-12-30
 related:
@@ -11,39 +10,66 @@ related:
 
 ## 上限 {#limits}
 
-| | |
-| --- | --- |
-| 1つのセッションのツール数 | 20個。名前はすべて別にします |
-| 1つのツールの値の数 | 20 |
-| 名前 | 1〜64文字の英数字またはアンダースコア。数字で始めることはできません。 |
-| 説明 | 1〜1,024文字 |
-| `enum`の選択肢 | 20個。それぞれ64文字まで |
-| `object`の中の値の数 | 20 |
-| 答えるまでの時間 | 1〜8秒。変更しなければ4秒 |
-| 1つのセッションのサーバー数 | 1 |
+| リソース | 上限 |
+| - | - |
+| セッションあたりのツール数 | 20 |
+| ツールあたりのパラメータ数 | 20 |
+| ツール名の長さ | 1～64文字 |
+| ツール名のパターン | `^[a-zA-Z_][a-zA-Z0-9_]*$` |
+| ツール名 | セッション内で重複しないこと |
+| 説明の長さ | 1～1024文字 |
+| 文字列パラメータあたりのenum値の数 | 20 |
+| enum値の長さ | 64文字 |
+| オブジェクトあたりの入れ子プロパティ数 | 20 |
+| バックエンドRPCのタイムアウト | 1～8秒（既定は4秒） |
+| セッションあたりのバックエンドRPCハンドラー数 | 1 |
 
-## 過去の通話を読む {#read-past-calls}
+## ツール呼び出しの履歴を読み取る {#reading-tool-call-history}
 
-通話のあと、会話には実行されたすべてのツールが残ります。一覧の`hasTools`で、ツールが使われた通話がわかります。
+セッションの終了後、[Conversations API](/api/list-conversations)からツール呼び出しの履歴を読み取れます。
+
+一覧のエンドポイントでは、各会話に`hasTools`フラグが含まれます。
 
 ::sample conversation-list
 
-次に[会話を1つ取得](/characters/concepts#read-a-call-afterwards)して、内容をすべて読みます。キャラクターがツールを使った発言は、次のようになります。
+詳細のエンドポイントには、ツール呼び出しと結果を含む完全なトランスクリプトが含まれます。
+
+```bash ターミナル
+curl https://api.dev.runwayml.com/v1/avatar_conversations/conv_123 \
+  -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
+  -H "X-Runway-Version: 2024-11-06"
+```
+
+レスポンスには次の内容が含まれます。
+
+* **`tools`** — セッションに設定されたツール（型、名前、説明）
+* **`transcript`** — 各項目に次の内容が含まれることがあります。
+  * `toolCalls` — アシスタントのターンでのツール呼び出し：`{ id, name, arguments }`
+  * `toolResults` — 返された結果：`{ id, name, result, error, durationMs }`
+  * `content` — キャラクターが話さなかった、ツールのみのターンでは`null`になることがあります
+
+ツール呼び出しを含むトランスクリプト項目の例：
 
 ::sample tool-call-history
 
-```fields
-toolCalls | array | optional | キャラクターが使った各ツールと、送った値。
-toolResults | array | optional | 返された内容、エラー、かかった時間。
-content | string or null | optional | キャラクターが話した内容。ツールを使っただけの場合はnullです。
-```
+## トラブルシューティング {#troubleshooting}
 
-## ツールが動かないとき {#when-a-tool-doesnt-work}
+### ツールが呼び出されない {#tool-not-being-invoked}
 
-| | |
-| --- | --- |
-| 一度も実行されない | いつ使うかを説明に書きます。性格の設定にも一文加えます。 |
-| 時間切れになる | `timeoutSeconds`を最大8まで増やすか、通話の前にデータを取得します |
-| サーバーが参加できない | `RUNWAYML_API_SECRET`を確認します。セッションが`READY`または`RUNNING`で、ほかのサーバーが参加していないことが条件です。 |
-| ページが反応しない | 受け取る処理を`AvatarCall`、`AvatarProvider`、`AvatarSession`のいずれかの中に置きます |
-| 値が間違っている | ブラウザではスキーマで、サーバーでは関数の中で確認します |
+説明には、呼び出すきっかけを具体的に書いてください（「ユーザーが…について尋ねたとき」など）。キャラクターの`personality`フィールドに、各ツールを使うタイミングの指示を加えることもできます。
+
+### バックエンドRPCがタイムアウトする {#backend-rpc-timing-out}
+
+既定のタイムアウトは4秒です。ハンドラーが外部のAPIを呼び出す場合は、`timeoutSeconds`（最大8）を増やしてください。常にそれより時間がかかる場合は、事前取得やキャッシュを検討してください。
+
+### バックエンドのハンドラーが接続しない {#backend-handler-not-connecting}
+
+`RUNWAYML_API_SECRET`が正しく設定されていることを確認してください。ハンドラーが接続するには、セッションが`READY`または`RUNNING`のステータスである必要があります。セッションごとに接続できるバックエンドのハンドラーは1つだけです。
+
+### クライアントツールのイベントが届かない {#client-tool-events-not-arriving}
+
+`AvatarCall`、`AvatarProvider`、`AvatarSession`のいずれかのコンポーネントの中で購読していることを確認してください。ブラウザのコンソールで、WebRTCデータチャネルのエラーも確認してください。
+
+### 想定外の引数 {#unexpected-arguments}
+
+`clientTool`でStandard Schema（Zod）の検証を使うと、形式の正しくない引数を実行時に検出できます。バックエンドRPCでは、ハンドラーで`args`を検証し、わかりやすいエラーをスローしてください。

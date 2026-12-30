@@ -1,41 +1,30 @@
 ---
-outdated: true
-title: Characters
-summary: アプリに顔と声を付けましょう。ビデオ通話で話しかけると、キャラクターが答えます。
+title: Runway Characters
+summary: Runwayの汎用世界モデルGWM-1を使った、リアルタイムで会話できるアバターを構築できます。声、性格、知識、アクションを自由に設定したカスタムキャラクターを展開しましょう。
 type: concept
 updated: 2026-12-30
 related:
   - /characters/quickstart: はじめての通話を始める
   - /models/gwm1_avatars: モデル、上限、料金
-  - /guides/pricing#characters: 通話の料金
+  - /guides/pricing#real-time-pricing: 通話の料金
 ---
 
-## 始め方を選ぶ {#choose-how-to-start}
+Runwayの汎用世界モデルGWM-1を使い、会話できるキャラクターを完全にカスタムで構築できます。写実的でもアニメでも、人間でも人間以外でも、1枚の画像から表情豊かなデジタルペルソナを生成し、声、性格、知識、アクションを自由に設定できます。ファインチューニングは不要です。
 
-```cards
-[クイックスタート](/characters/quickstart): サンプルアプリを実行し、すぐに使えるキャラクターと通話します。
-[カスタムアバター](/characters/create-your-own): 1枚の画像から自分のキャラクターを作ります。
-[埋め込みウィジェット](/characters/widget): 1行のコードでWebページにキャラクターを追加します。
-[アプリに組み込む](/characters/integration): 自分のデザインで、自分のアプリに通話を組み込みます。
-```
-
-## 作られているもの {#what-people-make}
+## 作れるもの {#what-you-can-build}
 
 | | |
 | --- | --- |
-| サポート | ブランドに合った話し方で顧客に答えるキャラクター |
-| 教育 | 学習者が会話できる講師やコーチ |
-| ブランド | 会話ができるマスコット |
-| ゲーム | 司会、案内役、仲間 |
+| カスタマーサポート | ビジュアルアイデンティティを保ったブランドのキャラクターを展開できます。実際の担当者を使うことも、独自スタイルのブランドアンバサダーを作ることもできます。 |
+| 学習と人材育成 | 長時間の教育的な対話ができるインタラクティブなチューターやコーチで、研修プログラムに命を吹き込みます。 |
+| ブランド体験 | マスコットやアニメキャラクターが、リアルタイムで会話できるようになりました。クリエイティブな構想は、静的なコンテンツにとどまりません。 |
+| インタラクティブなキャラクター | 没入型の体験に向けた、ゲームの司会者、ダンジョンマスター、相棒、状況に応じたアバター。 |
 
-## 設定できること {#what-you-control}
+### はじめに {#get-started}
 
-- **見た目。** 画像は1枚で十分です。人物、イラスト、動物を使えます。
-- **声。** 声を選ぶか、[自分で作成](/characters/custom-voice)します。
-- **振る舞い。** 性格と最初のひと言を書きます。
-- **知識。** 答えの元になる[ドキュメント](/characters/documents)を渡します。
-- **できること。** [ツール](/characters/tools)を渡すと、調べものやページの変更ができます。
-
-## 自分のエージェントを使う {#bring-your-own-agent}
-
-すでに音声エージェントがある場合は、そのまま使い、顔の表示だけをRunwayに任せられます。[LiveKit](/characters/livekit)と[ElevenLabs](/characters/elevenlabs)に対応しています。
+- [クイックスタート](/characters/quickstart)：Runwayのキャラクターを呼び出す最初のアプリを5分で構築します。
+- [カスタムキャラクター](/characters/create-your-own)：1枚の画像から独自のキャラクターを作成します。トレーニングは不要です。
+- [埋め込みウィジェット](/characters/widget)：scriptタグ1つで、どのWebサイトにもキャラクターを追加できます。サーバーは不要です。
+- [カスタムの声](/characters/custom-voice)：テキストプロンプトから新しい声をデザインするか、音声サンプルからクローンします。
+- [LiveKit Agents](/characters/livekit)：独自のエージェントを利用できます。STT、LLM、TTSは自分で制御し、Runwayがアバターの映像レイヤーを提供します。
+- [ElevenLabs Agents](/characters/elevenlabs)：ElevenLabsのエージェントを接続します。会話はElevenLabsが担当し、Runwayがキャラクターを描画します。

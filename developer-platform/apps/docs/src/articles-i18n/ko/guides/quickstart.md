@@ -16,7 +16,7 @@ related:
 
 코딩 에이전트에게 이 빠른 시작 전체를 안내해 달라고 요청하세요.
 
-```text Prompt
+```text 프롬프트
 Read https://docs.dev.runwayml.com/guides/quickstart.md and walk me through the quickstart steps.
 ```
 
@@ -92,7 +92,7 @@ PowerShell에서 다음을 실행한 뒤 키를 붙여넣고 Enter 키를 누르
 
 모델을 지정해 `generate` 명령을 사용하세요. CLI는 이미지 생성이 끝날 때까지 기다린 뒤 현재 폴더에 `penguin.png`로 저장하며, 같은 이름의 파일은 바꿉니다.
 
-```sh Terminal
+```sh 터미널
 runway generate --model seedream5_flash --prompt-text "An emperor penguin standing on snowy ice in bright polar daylight, wildlife documentary photography" --ratio 1024:1024 -o penguin.png
 ```
 
@@ -118,7 +118,7 @@ console.log(task.output[0]);
 
 실행하세요. `--env-file`은 `.env`에서 키를 불러옵니다(Node 20.6 이상).
 
-```sh Terminal
+```sh 터미널
 node --env-file=.env image.mjs
 ```
 
@@ -144,7 +144,7 @@ print(task.output[0])
 
 실행하세요.
 
-```sh Terminal
+```sh 터미널
 python image.py
 ```
 
@@ -152,7 +152,7 @@ python image.py
 
 `.env`의 키를 셸로 불러온 다음 작업을 시작하세요.
 
-```sh Terminal
+```sh 터미널
 source .env
 
 curl -X POST https://api.dev.runwayml.com/v1/text_to_image \
@@ -168,7 +168,7 @@ curl -X POST https://api.dev.runwayml.com/v1/text_to_image \
 
 그런 다음 응답의 `id`로 작업을 확인하세요.
 
-```sh Terminal
+```sh 터미널
 curl https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID \
   -H "Authorization: Bearer $RUNWAYML_API_SECRET" \
   -H "X-Runway-Version: 2024-11-06"
@@ -182,7 +182,7 @@ curl https://api.dev.runwayml.com/v1/tasks/YOUR_TASK_ID \
 
 3단계의 `penguin.png` 파일을 전달하면 CLI가 업로드합니다. 이 동영상 모델은 여러 엔드포인트를 지원하므로 `image-to-video`를 지정합니다.
 
-```sh Terminal
+```sh 터미널
 runway generate image-to-video --model seedance2_5_flash --prompt-image penguin.png --prompt-text "The penguin waddles to the edge of the ice and dives into the ocean with a splash" --ratio 960:960 --duration 5 -o penguin.mp4
 ```
 
@@ -212,7 +212,7 @@ console.log(task.output[0]);
 
 실행하세요. `IMAGE_URL`을 3단계에서 출력된 링크로 바꾸고 따옴표는 그대로 두세요.
 
-```sh Terminal
+```sh 터미널
 node --env-file=.env video.mjs "IMAGE_URL"
 ```
 
@@ -242,7 +242,7 @@ print(task.output[0])
 
 실행하세요. `IMAGE_URL`을 3단계에서 출력된 링크로 바꾸고 따옴표는 그대로 두세요.
 
-```sh Terminal
+```sh 터미널
 python video.py "IMAGE_URL"
 ```
 
@@ -250,7 +250,7 @@ python video.py "IMAGE_URL"
 
 `IMAGE_URL`을 3단계에서 완료된 작업의 이미지 링크로 바꾸고 따옴표는 그대로 두세요.
 
-```sh Terminal
+```sh 터미널
 curl -X POST https://api.dev.runwayml.com/v1/image_to_video \
   -d '{
     "model": "seedance2_5_flash",

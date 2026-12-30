@@ -1,13 +1,11 @@
 ---
-outdated: true
 title: Product UGC
-summary: 사람이 제품을 보여 주는 세로 동영상을 소셜 게시물 스타일로 만드세요.
+summary: Product UGC 레시피는 크리에이터의 참조 이미지와 홍보할 제품의 참조 이미지로 UGC 스타일 홍보 동영상을 생성합니다.
 type: recipe
 updated: 2026-12-30
 related:
-  - /recipes/reference-media: 사람 사진 준비하기
-  - /policies/usage-rules: 다른 사람의 얼굴을 쓰는 규칙
-  - /recipes/product-ad: 출연자 없는 동영상
+  - /recipes/product-ad: 크리에이터가 없는 제품 숏 동영상
+  - /recipes/multi-shot-video: Multi-Shot Video
 ---
 
 ```facts
@@ -19,38 +17,41 @@ related:
 
 ::playground
 
-## 받게 되는 결과 {#what-you-get}
+**Product UGC** 레시피는 사용자 제작 콘텐츠 스타일의 세로형 홍보 동영상을 생성합니다. 카메라 앞에 설 크리에이터의 참조 이미지와 제품의 참조 이미지를 제공하면, 크리에이터가 제품을 홍보하는 자연스럽고 소셜에 바로 올릴 수 있는 클립을 만듭니다.
 
-사진 속 사람이 제품에 대해 이야기하는, 손에 들고 찍은 듯한 영상입니다. UGC는 사용자가 만든 콘텐츠를 뜻합니다.
+## 작동 방식 {#how-it-works}
 
-> [!WARNING] 먼저 허락을 받으세요
-> 광고에 나오는 데 동의한 사람의 사진만 쓰세요.
+캐릭터 이미지(소개하는 사람)와 제품 이미지를 제출하고, 선택적으로 `productInfo`와 `userConcept`로 대본과 톤을 안내하세요. 레시피는 소셜 채널에서 반응이 좋은 캐주얼한 핸드헬드 느낌의 UGC 스타일 동영상을 생성합니다. 완성된 출력을 기다릴 수 있는 작업을 반환합니다.
 
-## 입력 선택하기 {#choose-your-inputs}
+## 입력 {#inputs}
 
-```fields
-characterImage | object | required | 사람 사진. 너비를 높이로 나눈 값이 0.4~4여야 합니다.
-productImage | object | required | 제품 사진. 같은 조건을 따릅니다.
-version | string | required | `2026-06` 또는 `unsafe-latest`.
-productInfo | string | optional | 제품이 하는 일과 언급할 내용. 최대 2,500자.
-userConcept | string | optional | 말투 또는 대본 전체. 최대 3,500자.
-duration | integer | optional | 4~15초. 비워 두면 15초입니다.
-ratio | string | optional | `720:1280` 또는 `1080:1920`.
-audio | boolean | optional | 소리를 추가합니다. 비워 두면 켜집니다.
-```
+| 입력 | 필수 | 설명 |
+| - | - | - |
+| `version` | 예 | 워크플로 버전. 동작을 고정하려면 `2026-06`처럼 날짜가 지정된 버전을, 최신 안정 버전을 따라가려면 `unsafe-latest`를 사용하세요. |
+| `characterImage` | 예 | 카메라에 등장하는 크리에이터의 이미지(`{ uri }` 형식). 화면 비율(너비 / 높이)은 0.4에서 4 사이여야 합니다. |
+| `productImage` | 예 | 홍보할 제품의 이미지(`{ uri }` 형식). 화면 비율(너비 / 높이)은 0.4에서 4 사이여야 합니다. |
+| `productInfo` | 아니요 | 제품 세부 정보 및 크리에이티브 브리프 — 제품이 무엇인지, 주요 이점, 대본에서 언급해야 할 내용(최대 2500자). |
+| `userConcept` | 아니요 | 크리에이티브 방향 — 톤, 말투, 특정 메시지 또는 전체 대사 대본(최대 3500자). |
+| `duration` | 아니요 | 출력 길이(초, 4~15). 기본값은 15입니다. |
+| `ratio` | 아니요 | 출력 화면 비율: `720:1280` 또는 `1080:1920`. |
+| `audio` | 아니요 | 오디오 생성 여부. 기본값은 `true`입니다. |
 
-## 실행하기 {#run-it}
+`uri`는 HTTPS URL, Runway 업로드 URI 또는 [데이터 URI](/assets/inputs#images)를 받습니다.
+
+## 예시 {#example}
 
 ::sample product-ugc
 
-## 더 나은 결과 얻기 {#get-a-better-result}
+SDK 예제는 완성된 출력을 기다립니다. cURL에서는 `GET /v1/tasks/{id}`를 폴링하여 상태와 출력 동영상 URL을 확인하세요. [API 사용하기](/guides/using-the-api)를 참고하세요.
 
-- 얼굴 전체가 보이는 밝은 사진을 쓰세요.
-- 말이 중요하다면 `userConcept`에 대본 전체를 쓰세요.
+## 최상의 결과를 위한 팁 {#tips-for-best-results}
 
-## 비용 {#what-it-costs}
+* 얼굴이 가려지지 않고 잘 보이며 조명이 좋은 선명한 크리에이터 참조 이미지를 사용하세요.
+* 크리에이터가 제품을 소개할 때 잘 알아볼 수 있도록 깔끔한 제품 이미지를 제공하세요.
+* 특정 메시지가 필요하다면 `userConcept`로 톤을 정하거나 전체 대본을 제공하세요.
+* 사람의 초상을 참조로 사용하려면 반드시 권리와 동의를 확보하세요.
+* 자세한 내용은 [참조 미디어 지침](/recipes/reference-media)을 참고하세요.
 
-| 크기 | 처음 4초 | 이후 1초당 | 15초 |
-| --- | --- | --- | --- |
-| 720p | 192크레딧 | 36크레딧 | 588크레딧($5.88) |
-| 1080p | 208크레딧 | 40크레딧 | 648크레딧($6.48) |
+## 레퍼런스 {#reference}
+
+- [Product UGC API 레퍼런스](/api/product-ugc): 대화형 탐색기에서 전체 요청 및 응답 스키마를 확인하세요.

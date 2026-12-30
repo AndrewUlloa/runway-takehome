@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Projetos e funções
-summary: Convide pessoas para sua organização e dê a cada uma a função certa para o trabalho dela.
+title: Gerencie equipes e permissões
+summary: Gerencie projetos e funções de usuários no Runway Dev. Configure as permissões da equipe e os controles de acesso para o uso da API.
 type: guide
 updated: 2026-12-30
 related:
@@ -9,42 +8,40 @@ related:
   - /usage/autobilling: Configurada por um administrador ou administrador de cobrança
 ---
 
-## O que cada função pode fazer {#what-each-role-can-do}
+Você pode adicionar e remover membros do projeto para compartilhar o acesso ao gerenciamento de chaves, às estatísticas de uso e à cobrança.
 
-| Ação | Administrador | Administrador de cobrança | Desenvolvedor | Leitor |
-| --- | --- | --- | --- | --- |
-| Ver o uso e as requisições anteriores | Sim | Sim | Sim | Sim |
-| Usar o playground | Sim | Sim | Sim | Não |
-| Criar e desativar chaves | Sim | Não | Sim | Não |
-| Criar Model Routers | Sim | Não | Sim | Não |
-| Comprar créditos e mudar a recarga automática | Sim | Sim | Não | Não |
-| Definir limites de gastos | Sim | Sim | Não | Não |
-| Criar e arquivar projetos | Sim | Não | Não | Não |
-| Convidar, alterar e remover membros | Sim | Não | Não | Não |
+## Como adicionar membros ao projeto {#adding-members-to-your-project}
 
-Quem cria a organização é o proprietário. Um proprietário pode fazer o que um administrador faz e também passar a propriedade a outra pessoa.
+Na página Members do Runway Dev, convide membros por e-mail e escolha a função de cada um. O padrão dos convites é Admin, então defina a função antes de enviar.
 
-> [!NOTE] Proposta
-> Hoje as funções pertencem a cada projeto, e não existe Leitor. Administradores de cobrança também podem gerenciar membros e criar Model Routers.
+Quem ainda não tiver conta será orientado a criar uma e entrar no projeto.
 
-## Convide alguém {#invite-someone}
+Quem já tiver conta verá uma notificação de que foi convidado para o projeto. Ela aparece em convites, na barra de navegação superior.
 
-Você precisa ser o proprietário ou um administrador.
+Convidar alguém que já tem um convite pendente substitui o anterior, e vale a função do convite mais recente.
 
-1. Abra **Membros** e digite o e-mail da pessoa.
-2. Escolha uma função. Ela começa como Desenvolvedor.
-3. Para um desenvolvedor ou leitor, escolha quais projetos ele pode abrir.
-4. A pessoa aceita pela própria conta, ou cria uma antes.
+## Funções do projeto {#project-roles}
 
-Se você convidar a mesma pessoa de novo, o novo convite substitui o antigo.
+Cada membro tem uma de três funções, válida em todo o projeto.
 
-## Mude uma função {#change-a-role}
+| Função | Acesso |
+| - | - |
+| Admin | Tudo. |
+| Billing admin | Créditos, formas de pagamento, cobrança automática e membros. Não pode criar nem desativar chaves de API. |
+| Developer | Chaves de API. Não pode gerenciar créditos, formas de pagamento, cobrança automática nem membros. |
 
-Abra o menu ao lado da pessoa em **Membros** e escolha **Editar função**.
+As três funções podem usar o Playground, criar Model Routers e ver o uso e o histórico de solicitações. Vincular um workspace do app web da Runway em Manage → Connections exige Admin ou Billing admin.
 
-## Remova alguém {#remove-someone}
+O membro que criou o projeto aparece como proprietário. Ele tem o mesmo acesso de um Admin e não pode receber outra função, ser removido nem sair do projeto.
 
-Use o mesmo menu. Qualquer pessoa, exceto o proprietário, também pode sair por conta própria. Um proprietário precisa antes passar a propriedade.
+Quando a sua função não permite uma ação, o controle fica esmaecido, com uma nota sobre a quem pedir.
 
-> [!WARNING] As chaves continuam funcionando
-> Uma chave pertence ao projeto, não à pessoa. [Desative também as chaves](/guides/api-keys) que ela tinha.
+## Como alterar a função de um membro {#changing-a-members-role}
+
+Admins e Billing admins podem alterar a função de um membro, inclusive a própria, na página Members: abra o menu na linha do membro e escolha Edit role.
+
+## Como remover membros do projeto {#removing-members-from-your-project}
+
+Admins e Billing admins podem remover membros na página Members, pelo mesmo menu. Qualquer membro pode sair do projeto por conta própria.
+
+Remover um usuário do projeto não revoga o acesso dele por chave de API. Como as chaves pertencem ao projeto (não ao usuário), é preciso desativá-las separadamente para cortar o acesso por completo.

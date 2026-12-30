@@ -1,13 +1,11 @@
 ---
-outdated: true
 title: Product Swap
-summary: Troque o produto de um vídeo e mantenha os movimentos de câmera, a luz e a cena.
+summary: A receita Product Swap recebe um vídeo e imagens de referência e troca o produto do vídeo por um novo: reaproveite um anúncio de sucesso com outro produto.
 type: recipe
 updated: 2026-12-30
 related:
-  - /recipes/reference-media: Escolha um vídeo bom para a troca
-  - /recipes/product-ad: Comece com fotos em vez de um vídeo
-  - /assets/inputs: Tipos e tamanhos de arquivo
+  - /recipes/product-ad: gerar um vídeo de produto do zero
+  - /recipes/multi-shot-video: Multi-Shot Video
 ---
 
 ```facts
@@ -19,35 +17,41 @@ Versão: `2026-06`
 
 ::playground
 
-## O que você recebe {#what-you-get}
+A receita **Product Swap** recebe um vídeo de referência e substitui o produto mostrado por um novo, preservando o movimento de câmera, a iluminação e a composição originais. É a forma mais rápida de reaproveitar um anúncio ou modelo comprovado em todo um catálogo de produtos.
 
-O mesmo vídeo com seu produto nele. Assim, um bom anúncio pode servir para um catálogo inteiro.
+## Como funciona {#how-it-works}
 
-## Escolha suas entradas {#choose-your-inputs}
+Forneça um vídeo de referência que já mostre um produto em uso, uma imagem do produto original a ser trocado e imagens de referência do novo. A receita troca o produto preservando o movimento, o enquadramento e a cena originais. Ela retorna uma tarefa, que você aguarda para obter a saída pronta.
 
-```fields
-referenceVideo | object | required | O vídeo a mudar, com duração de 1,8 a 15 segundos.
-originalProductImage | object | required | Uma foto do produto que está no vídeo agora.
-newProductImages | array | required | De uma a dez fotos do produto novo. Marque cada `view` como `front`, `side` ou `back`. Deixe `view` de fora se for uma só imagem com todos os ângulos.
-version | string | required | `2026-06` ou `unsafe-latest`.
-duration | integer | optional | De 4 a 15 segundos. São 10 se você não informar.
-resolution | string | optional | `720p` ou `1080p`. É `720p` se você não informar.
-audio | boolean | optional | Adiciona som. Fica ligado se você não informar.
-```
+## Entradas {#inputs}
 
-## Execute {#run-it}
+| Entrada | Obrigatório | Descrição |
+| - | - | - |
+| `version` | Sim | Versão do fluxo. Use uma versão datada como `2026-06` para fixar o comportamento ou `unsafe-latest` para acompanhar a versão estável mais recente. |
+| `referenceVideo` | Sim | Vídeo de referência com o produto a trocar, como `{ uri }`. A duração deve ficar entre 1,8 e 15 segundos. |
+| `originalProductImage` | Sim | Imagem do produto original a ser trocado, como `{ uri }`. |
+| `newProductImages` | Sim | De uma a dez imagens de referência do novo produto. Cada uma é `{ uri }` com uma `view` opcional: `front`, `side` ou `back`. Também é aceita uma única folha de referência já composta (omita `view`). |
+| `duration` | Uma | Duração da saída em segundos (4–15). O padrão é 10. |
+| `resolution` | Uma | Resolução da saída: `720p` ou `1080p`. O padrão é `720p`. |
+| `audio` | Uma | Define se o áudio deve ser gerado. O padrão é `true`. |
+
+`uri` aceita uma URL HTTPS, uma URI de upload da Runway ou uma [URI de dados](/assets/inputs#images).
+
+## Exemplo {#example}
 
 ::sample product-swap
 
-## Consiga um resultado melhor {#get-a-better-result}
+Os exemplos com SDK aguardam a saída pronta. Com cURL, consulte `GET /v1/tasks/{id}` para obter o status e a URL do vídeo de saída: veja [Como usar a API](/guides/using-the-api).
 
-- Troque por algo parecido. Uma garrafa pode substituir outra, mas uma escova de cabelo não substitui a garrafa de que alguém bebe.
-- Envie todos os lados do produto novo que o vídeo mostra.
-- Escolha um vídeo em que o produto fique bem visível.
+## Dicas para melhores resultados {#tips-for-best-results}
 
-## Quanto custa {#what-it-costs}
+* **Ideal para trocas equivalentes.** O Product Swap funciona melhor quando o novo produto cabe no mesmo contexto do original, como trocar um estilo de garrafa de água por outro no mesmo vídeo. As trocas têm dificuldade quando o vídeo mostra uma ação que o novo produto não faria, como substituir por uma escova de cabelo a garrafa da qual alguém está bebendo.
+* **Combine os ângulos de referência do novo produto com o vídeo.** Quando o vídeo mostrar o produto de vistas diferentes, forneça várias `newProductImages` e identifique cada uma com a `view` (`front`, `side` ou `back`) para que o modelo represente o produto com precisão do início ao fim.
+* Escolha um vídeo de referência em que o produto esteja bem visível e com enquadramento consistente.
+* Para uma troca mais natural, use um produto da mesma categoria e com formato parecido com o do vídeo.
+* Use imagens limpas e bem iluminadas, com o produto separado do fundo.
+* Saiba mais nas [diretrizes para mídia de referência](/recipes/reference-media).
 
-| Tamanho | Primeiros 4 segundos | Cada segundo depois | 10 segundos |
-| --- | --- | --- | --- |
-| 720p | 212 créditos | 36 créditos | 428 créditos, ou US$ 4,28 |
-| 1080p | 228 créditos | 40 créditos | 468 créditos, ou US$ 4,68 |
+## Referência {#reference}
+
+- [Referência da API Product Swap](/api/product-swap): veja o esquema completo de solicitação e resposta no explorador interativo.

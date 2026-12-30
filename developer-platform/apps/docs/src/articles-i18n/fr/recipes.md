@@ -1,40 +1,47 @@
 ---
-outdated: true
 title: Recipes
-summary: Un seul appel pour une publicité finie, une image de produit ou une vidéo à plusieurs plans. Runway s’est déjà chargé des étapes intermédiaires.
+summary: Les recettes sont des points de terminaison créés par Runway, qui intègrent notre expertise en prompts et en workflows : des résultats soignés, comme des publicités ou des remplacements de produits, sans créer ni maintenir le workflow vous-même. À grande échelle.
 type: concept
 updated: 2026-12-30
 related:
   - /recipes/reference-media: Préparer des photos et des vidéos adaptées
-  - /guides/pricing#recipes: Le coût de chaque recette
+  - /guides/pricing#recipe-pricing: Le coût de chaque recette
   - /workflows: Créer plutôt vos propres étapes
 ---
 
-## Choisir une recette {#choose-a-recipe}
+Les recettes sont des points de terminaison créés par Runway, qui intègrent notre expertise en prompts et en workflows. Vous obtenez des résultats soignés sans créer ni maintenir le workflow vous-même.
 
-```cards
-[Product Ad](/recipes/product-ad): Des photos d’un produit deviennent une courte publicité vidéo.
-[Product Swap](/recipes/product-swap): Placez un nouveau produit dans une vidéo que vous avez déjà.
-[Product UGC](/recipes/product-ugc): Une personne présente votre produit, comme dans une publication sur les réseaux sociaux.
-[Product Campaign Image](/recipes/product-campaign-image): Une photo de produit devient quatre images de campagne.
-[Multi-Shot Video](/recipes/multi-shot-video): Une histoire, découpée en plusieurs plans.
-[Marketing Stock Image](/recipes/marketing-stock-image): Un brief devient des images pour une campagne.
-[Ad Localization](/recipes/ad-localization): La même publicité, avec son texte dans une autre langue.
-```
+Créez des publicités à partir d’une seule image, remplacez un produit dans une vidéo existante, générez des visuels de campagne fidèles à votre marque, et plus encore. Envoyez quelques références et une recette renvoie une ressource finie, prête pour la production, à grande échelle.
 
-## Fonctionnement d’une recette {#how-a-recipe-works}
+## Quand utiliser une recette {#when-to-use-a-recipe}
 
-Vous envoyez des photos ou un prompt. Runway choisit les modèles, écrit leurs prompts et assemble les résultats. Vous obtenez [une seule tâche](/guides/task-lifecycle), comme pour toute autre génération, et vous récupérez le résultat de la même façon.
+Utilisez une **recette** si vous voulez un résultat soigné pour un cas d’usage connu, en un seul appel plutôt qu’avec un workflow à créer et à maintenir. Les recettes réunissent l’expertise de Runway (choix du modèle, rédaction de prompts, post-traitement) dans un seul point de terminaison, pour produire des ressources cohérentes à grande échelle.
 
-## Une recette est-elle le bon choix ? {#is-a-recipe-the-right-choice}
+Utilisez un **modèle de base** (consultez [Modèles](/guides/models)) si vous voulez un contrôle total sur chaque appel, ou si aucune recette ne couvre votre cas d’usage.
 
-| Ce que vous voulez | À utiliser |
+Utilisez un **[Workflow](/workflows)** si vous voulez créer votre propre pipeline en plusieurs étapes dans l’application Runway et l’appeler comme un seul point de terminaison.
+
+## Ce que vous pouvez créer {#what-you-can-build}
+
+| | |
 | --- | --- |
-| Un résultat que produit l’une de ces recettes | Une recette |
-| Maîtriser le modèle et chaque réglage | Un [modèle](/guides/models) |
-| Vos propres étapes, en un seul appel | Un [workflow](/workflows) |
-| Une génération, avec un modèle choisi pour vous | Un [Model Router](/model-routers) |
+| Publicité de produits | Transformez une simple photo de produit en vidéos et en visuels de campagne soignés, prêts pour vos canaux payants et organiques. |
+| Des visuels fidèles à la marque | Générez des images de stock et des visuels de campagne fidèles à votre marque à partir de quelques photos de référence, sans séance en studio. |
+| Contenu social et UGC | Produisez des vidéos promotionnelles de style UGC avec un influenceur de référence et votre produit, au volume et au rythme qu’exigent les réseaux sociaux. |
+| Récits en plusieurs plans | Générez des vidéos en plusieurs plans, pour des récits de produits et des films de marque plus riches. |
 
-## Choisir une version {#pick-a-version}
+## Recettes disponibles {#available-recipes}
 
-Chaque requête indique une `version`. Une date, comme `2026-06`, garde la recette identique jusqu’à ce que vous la changiez. `unsafe-latest` passe seul à chaque nouvelle version, et les résultats peuvent changer sans prévenir. En production, utilisez une date.
+- [Product Ad](/recipes/product-ad) : générez des vidéos de produits à partir d’images de référence.
+- [Product Swap](/recipes/product-swap) : remplacez le produit d’une vidéo de référence par celui d’une image de référence.
+- [Product UGC](/recipes/product-ugc) : générez des vidéos promotionnelles de style UGC à partir d’un influenceur et d’un produit de référence.
+- [Multi-Shot Video](/recipes/multi-shot-video) : générez des vidéos en plusieurs plans, d’une scène à l’autre.
+- [Ad Localization](/recipes/ad-localization) : adaptez une image publicitaire à une langue cible en conservant la création visuelle.
+- [Marketing Stock Image](/recipes/marketing-stock-image) : générez des images de stock fidèles à votre marque à partir de photos de référence.
+- [Product Campaign Image](/recipes/product-campaign-image) : générez des visuels de campagne de style publicitaire.
+
+## Premiers pas {#get-started}
+
+- [Utiliser l’API](/guides/using-the-api) : le fonctionnement des tâches dans toute l’API — envoyer une requête, suivre son état et récupérer le résultat. Les recettes suivent le même processus.
+- [Consignes pour les médias de référence](/recipes/reference-media) : préparez des images et des vidéos de référence qui donnent les meilleurs résultats.
+- [Référence de l’API](/api) : parcourez tous les points de terminaison des recettes dans l’explorateur d’API interactif.

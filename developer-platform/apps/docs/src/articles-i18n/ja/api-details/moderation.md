@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: コンテンツの審査
-summary: Runwayは、すべてのプロンプト、画像、動画を確認します。ブロックされるリクエストが多すぎると、アカウントが利用停止になることがあります。
+title: コンテンツモデレーションシステム
+summary: API利用時のRunwayのコンテンツモデレーションについて説明します。安全に関するガイドライン、モデレーションポリシー、責任あるAI利用のベストプラクティスを確認できます。
 type: policy
 updated: 2026-12-30
 related:
@@ -10,29 +9,40 @@ related:
   - /policies/usage-rules: モデルごとに異なるルール
 ---
 
-## ルール {#the-rule}
+Runwayはプラットフォームの安全性を重視しています。そのため、一部のAPIリクエストはモデレーションの対象になります。
 
-リクエストの内容も結果も、すべて確認されます。[ブロックされるもの](https://help.runwayml.com/hc/en-us/articles/21745792516371-Why-is-my-input-getting-content-moderated-and-what-types-of-content-are-blocked)の一覧は、Runwayのヘルプセンターにあります。
+モデレーションの対象となるリクエストが多すぎる場合、アカウントを停止します。停止を避けるため、必要に応じてAPIを呼び出す前に独自のモデレーションを追加してください。
 
-## ブロックされた場合 {#what-happens}
+## 信頼と安全への取り組み {#approach-to-trust-safety}
 
-- タスクが`FAILED`で終わり、`failureCode`が`SAFETY`で始まります。
-- ブロックされたプロンプトやファイルにもクレジットを使います。
-- 同じリクエストはまたブロックされるため、再試行しないでください。
-- ブロックされるリクエストが多いと、アカウントが利用停止になることがあります。
+ヘルプセンターの[信頼と安全への取り組み](https://help.runwayml.com/hc/en-us/articles/17944787368595-Runway-s-approach-to-trust-safety)をご覧ください。
 
-## アカウントを守る {#protect-your-account}
+### モデレーション対象のコンテンツカテゴリ {#moderated-content-categories}
 
-アプリの利用者がプロンプトを書く場合、その内容が原因でアカウントが利用停止になることがあります。渡す前に内容を確認してください。
+ヘルプセンターの[コンテンツモデレーションに関するFAQ](https://help.runwayml.com/hc/en-us/articles/21745792516371-Why-is-my-input-getting-content-moderated-and-what-types-of-content-are-blocked)をご覧ください。
 
-1. すべてのプロンプトと画像を、自分で選んだ審査サービスに通します。
-2. Runwayがリクエストをブロックしたら、利用者に内容を変えるよう伝えます。
-3. ユーザーごとにブロックの回数を数え、何度も繰り返す人は止めます。
+### モデレーション対象のコンテンツの種類 {#moderated-content-types}
 
-## 著名人を許可する {#allow-public-figures}
+Runwayのモデレーションでは、リクエストのすべての要素を評価します。そのため、画像とテキストプロンプトのどちらかが違反している場合でも、リクエストがモデレーションの対象になることがあります。
 
-画像と動画のリクエストは自動で確認されます。見分けのつく著名人についての確認を緩めるには、`contentModeration`の`publicFigureThreshold`を`low`にします。ほかの確認は引き続き行われます。
+## モデレーションの影響 {#moderation-implications}
 
-## 再審査を依頼する {#ask-for-a-review}
+### 推奨されるモデレーション方法 {#recommended-moderation-approach}
 
-アカウントが利用停止になった場合は、[再審査を依頼](/policies/warnings-and-appeals)します。サインインに使っているメールアドレスから送ってください。
+[ブロック対象のカテゴリ](https://help.runwayml.com/hc/en-us/articles/21745792516371-Why-is-my-input-getting-content-moderated-and-what-types-of-content-are-blocked)を確認し、独自のモデレーションが必要か、必要な場合はどのようなものかを判断することをおすすめします。
+
+APIへの各呼び出しでは、既定で`auto`のモデレーションレベルが使われます。認識可能な著名人を含む生成の防止を緩やかにしたい場合は、画像または動画生成のAPIリクエストに`contentModeration`オブジェクトを追加してください。詳しくは[APIリファレンス](/api/image-to-video)をご覧ください。
+
+### モデレーションされた生成の費用 {#cost-of-moderated-generations}
+
+モデレーションされた生成にも、成功した生成と同じクレジットがかかります。
+
+### アカウントの停止 {#account-suspension}
+
+モデレーションの対象となるリクエストが多すぎるアカウントは停止されます。[アカウント停止に対する異議申し立てはこちら](https://help.runwayml.com/hc/en-us/articles/21667383978003-How-can-I-appeal-my-account-s-suspension)から行えます。必ず、開発者ポータルのログインに紐づくメールアカウントから送信してください。
+
+## モデレーション時のAPIレスポンス {#moderation-api-responses}
+
+リクエストがモデレーションされた場合、タスクのステータスのレスポンスで`"status":"FAILED"`が返されます。
+
+モデレーションの詳細は、`"failure"`フィールドと`"failureCode"`フィールドに表示されます。

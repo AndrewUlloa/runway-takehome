@@ -1,50 +1,70 @@
 ---
-outdated: true
-title: Characters 문제 해결하기
-summary: 통화가 시작되지 않거나 소리나 화면이 나오지 않는 이유를 찾아보세요.
+title: 문제 해결
+summary: Runway Avatars 통합을 위한 디버깅 팁.
 type: guide
 updated: 2026-12-30
 related:
-  - /characters/tools/reference#when-a-tool-doesnt-work: 도구가 실행되지 않을 때
+  - /characters/tools/reference#troubleshooting: 도구가 실행되지 않을 때
   - /errors/errors: 각 HTTP 상태의 의미
   - /errors/task-failures: 각 실패 코드의 의미
 ---
 
-## 보이는 증상부터 시작하기 {#start-with-what-you-see}
+## 디버깅 팁 {#debugging-tips}
 
-| | |
-| --- | --- |
-| 통화가 연결되지 않음 | 먼저 서버 라우트를 확인하세요. 응답에 이유가 있습니다. |
-| `401` | 키가 잘못되었거나 꺼져 있습니다. [API 키](/console/keys)에서 확인하세요. |
-| 한 번은 되었는데 다시는 안 됨 | 통화마다 새 세션을 만드세요. 세션 정보는 한 번만 쓸 수 있습니다. |
-| 브라우저가 카메라나 화면을 요청하지 않음 | `https`나 `localhost`를 쓰세요. 다른 곳에서는 브라우저가 이 기능을 제공하지 않습니다. |
-| 캐릭터가 카메라나 화면을 보지 못함 | 목소리를 확인하세요. [맞춤 목소리](/characters/custom-voice)에서는 작동하지 않습니다. |
-| 통화가 일찍 끝남 | `maxDuration`에 도달했습니다. 바꾸지 않으면 5분입니다. |
+### 상세 로깅 활성화 {#enable-verbose-logging}
 
-## 오류 확인하기 {#see-the-error}
-
-통화에 `onError`를 추가하세요. 이 파일의 마지막 버전에 나와 있습니다.
+오류 핸들러를 추가하여 자세한 정보를 수집하세요.
 
 ::sample choose-what-the-call-shows--components-calls-tsx
 
-## 통화 상태 지켜보기 {#watch-the-calls-state}
+### 세션 상태 확인 {#check-session-state}
 
-테스트하는 동안 통화 안에 넣고, 서비스를 시작하기 전에 빼세요.
+`useAvatarSession` 훅으로 연결 상태를 모니터링하세요.
 
 ::sample choose-what-the-call-shows--components-debuginfo-tsx
 
-## 가장 단순한 통화로 시험하기 {#try-the-smallest-call}
+### 최소 설정으로 테스트 {#test-with-minimal-setup}
 
-같은 키로 [샘플 앱](/characters/quickstart#run-the-sample-app) 하나를 실행하세요. 작동하면 내 코드와 비교하세요. 작동하지 않으면 키, 크레딧, 브라우저를 확인하세요.
+가능한 가장 단순한 구성으로 테스트하여 문제를 분리하세요.
 
-## 도움 요청하기 {#ask-for-help}
+```bash React:
+npx degit runwayml/avatars-sdk-react/examples/nextjs-simple test-app
+cd test-app
+npm install
+# Add your API key to .env
+npm run dev
+```
 
-질문과 함께 다음을 보내고 키는 빼세요.
+```bash React를 사용하지 않는 경우:
+npx degit runwayml/avatars-sdk-react/examples/vanilla-js test-app
+cd test-app
+npm install
+# Add your API key to .env
+npm run dev
+```
 
-- 브라우저와 버전
-- `@runwayml/avatars-react` 또는 `@runwayml/avatars`의 버전
-- 브라우저 콘솔의 오류
-- 세션 ID
-- 문제가 생기기 직전에 한 일
+통합 가이드의 [React를 사용하지 않나요?](/characters/integration#not-using-react)도 참고하세요.
 
-패키지 문제는 [GitHub](https://github.com/runwayml/avatars-sdk-react)에서 신고하세요. 계정 문제는 [Runway 지원팀](https://help.runwayml.com/hc/en-us/requests/new)에 문의하세요.
+예제는 작동하지만 통합이 작동하지 않는다면 구현을 비교해 차이점을 찾으세요.
+
+### 웹캠, 화면 공유 및 권한 {#webcam-screen-share-and-permissions}
+
+웹캠과 화면 캡처에는 [보안 컨텍스트](https://developer.mozilla.org/en-US/docs/Web/Security/Secure_Contexts)(HTTPS 또는 `localhost`)가 필요합니다. 일반 HTTP(`localhost` 제외)에서는 브라우저가 카메라나 화면 캡처를 아예 제공하지 않을 수 있습니다.
+
+컴포넌트 옵션과 예제는 React SDK README의 [Webcam & Screen Sharing](https://github.com/runwayml/avatars-sdk-react/blob/main/README.md#webcam--screen-sharing) 섹션과 [통합 가이드](/characters/integration#webcam-and-screen-sharing)를 참고하세요.
+
+## 도움 받기 {#getting-help}
+
+| 리소스 | 설명 |
+| - | - |
+| [개발자 포털](/console/keys) | 아바타 관리, 로그 보기, 대시보드 이용 |
+| [SDK 저장소](https://github.com/runwayml/avatars-sdk-react) | 버그 신고, 예제 보기, 릴리스 확인 |
+| 계정 지원 | 지원이 필요하면 Runway 계정 관리자에게 문의하세요 |
+
+문제를 신고할 때 다음을 포함하세요.
+
+* 브라우저 및 버전
+* SDK 버전(`npm list @runwayml/avatars-react` 또는 `npm list @runwayml/avatars`)
+* 브라우저 콘솔의 오류 메시지
+* 세션 ID(있는 경우)
+* 재현 단계

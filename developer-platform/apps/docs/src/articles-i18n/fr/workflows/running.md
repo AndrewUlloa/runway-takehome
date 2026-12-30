@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Lancer un workflow
-summary: Envoyez l’ID d’une version avec vos entrées, attendez la fin de l’exécution, puis vérifiez chaque sortie.
+title: Exécuter un Workflow
+summary: Exécutez un Workflow Runway publié en une seule requête API. Définissez les entrées par ID de nœud, attendez la fin de l’exécution, puis lisez les sorties, les erreurs par nœud et le coût.
 type: guide
 updated: 2026-12-30
 related:
@@ -10,65 +9,78 @@ related:
   - /assets/outputs: Enregistrer les fichiers
 ---
 
-## Trouver les ID de vos entrées {#find-your-input-ids}
+Une fois le [Workflow publié](/workflows/publishing), exécutez-le en appelant `POST /v1/workflows/{id}` avec l’ID de version (l’**Endpoint ID** du portail développeur). La requête lance une exécution et renvoie son ID. Interrogez ensuite `GET /v1/workflow_invocations/{id}`, ou utilisez la fonction d’attente du SDK, jusqu’à la fin. `GET /v1/tasks/{id}` ne renvoie pas les exécutions de Workflows.
 
-Votre requête désigne chaque entrée par l’ID de son nœud. Copiez-les depuis la page de la version dans le portail développeur, ou lisez-les avec `GET /v1/workflows/{id}`. Une entrée ressemble à ceci :
+## Trouver les ID des nœuds d’entrée {#find-the-input-node-ids}
+
+Une requête définit une entrée par son ID de nœud et la clé de sortie de ce nœud : `prompt` pour le texte, et `image`, `video` ou `audio` pour les médias.
+
+La page de la version, dans le portail développeur, liste l’ID de nœud de chaque entrée exposée. Vous pouvez aussi les lire dans `GET /v1/workflows/{id}`, qui renvoie le graphe publié. Une entrée est exposée sauf si elle porte `exposedToApp: false`, et la clé est le nom indiqué sous `nodeOutputs` :
 
 ::sample workflow-input-node
 
-Ici, l’ID du nœud est la valeur de `id`, et la clé à envoyer est `prompt`. D’autres nœuds utilisent `image`, `video` ou `audio`.
+## Lancer un Workflow {#run-a-workflow}
 
-## Lancer une exécution {#start-a-run}
+Transmettez vos valeurs dans `nodeOutputs`. Les entrées omises utilisent la valeur enregistrée dans le graphe.
+
+| Valeur | Proportions | Usage |
+| - | - | - |
+| Primitive | `{ "type": "primitive", "value": … }` | Entrées de texte |
+| Médias | `{ "type": "image" \| "video" \| "audio", "uri": … }` | Images, vidéo et audio. `uri` accepte une URL HTTPS, une URI de téléversement Runway ou une [URI de données](/assets/inputs) base64 de 5 Mo au plus. |
+
+L’API ne rejette pas un ID de nœud ou une clé qui ne correspond à aucune entrée ; l’exécution utilise alors la valeur enregistrée. Copiez les ID depuis la page de la version.
 
 ::sample run-workflow-guide
 
-| Type | Ce qu’il faut envoyer |
-| --- | --- |
-| Texte | `type` vaut `primitive`, et le texte va dans `value` |
-| Image, vidéo ou audio | `type` vaut `image`, `video` ou `audio`, et le lien va dans `uri` |
+Par défaut, les fonctions d’attente abandonnent au bout de 10 minutes. Un graphe avec plusieurs étapes vidéo peut durer plus longtemps ; indiquez alors un `timeout` plus long, en millisecondes en Node, en secondes en Python. En cas de dépassement, elles lèvent `WorkflowInvocationTimedOutError` en Node et `WorkflowInvocationTimeoutError` en Python ; l’exécution continue, et vous pouvez toujours l’interroger.
 
-Une entrée que vous omettez utilise la valeur enregistrée dans le workflow.
+## État de l’exécution {#invocation-status}
 
-> [!WARNING] Un ID incorrect ne renvoie aucune erreur
-> Si un ID ou une clé ne correspond à aucune entrée, l’exécution utilise la valeur enregistrée et continue. Vérifiez vos ID si un résultat ignore ce que vous avez envoyé.
+| Statut | Signification |
+| - | - |
+| `PENDING` | L’exécution est en file d’attente. |
+| `THROTTLED` | L’exécution est en file d’attente et n’a pas commencé. Traitez-la comme `PENDING`. |
+| `RUNNING` | Le graphe est en cours d’exécution. `progress` passe de 0 à 1. |
+| `SUCCEEDED` | Plus aucun nœud ne peut s’exécuter. Certains peuvent néanmoins avoir échoué ou été ignorés : consultez [Exécutions partielles](#partial-runs). |
+| `FAILED` | L’exécution s’est arrêtée entièrement, en général parce que le graphe n’a pas pu démarrer. Lisez `failure` et, s’il est présent, `failureCode`. |
 
-## Attendre la fin {#wait-for-it}
+N’interrogez pas l’API plus d’une fois toutes les cinq secondes. Les fonctions d’attente du SDK renvoient le résultat en cas de réussite et lèvent `WorkflowInvocationFailedError` en cas d’échec.
 
-Interrogez `/v1/workflow_invocations/{id}` toutes les cinq secondes, avec l’ID reçu. `/v1/tasks/{id}` ne trouve pas les exécutions.
+## Exécutions partielles {#partial-runs}
 
-| Statut | Ce qu’il signifie |
-| --- | --- |
-| `PENDING` | En attente de démarrage |
-| `THROTTLED` | En attente d’une place libre. Vous n’avez rien à faire. |
-| `RUNNING` | En cours. `progress` va de 0 à 1. |
-| `SUCCEEDED` | Tous les nœuds qui pouvaient s’exécuter ont terminé. Certains ont peut-être échoué. |
-| `FAILED` | Toute l’exécution s’est arrêtée. Lisez `failure` et `failureCode`. |
-
-Les SDK cessent d’attendre après dix minutes, alors que l’exécution continue. L’exemple attend plus longtemps, car plusieurs étapes vidéo peuvent dépasser cette durée.
-
-## Vérifier chaque sortie {#check-every-output}
-
-Une exécution peut réussir alors que l’un de ses nœuds a échoué. Les nœuds qui en dépendent sont alors ignorés.
+Une exécution réussit dès que plus aucun nœud ne peut s’exécuter. Un nœud peut donc échouer, par exemple à cause d’un prompt modéré ou d’une panne de fournisseur, alors que l’exécution réussit. Les nœuds en aval d’un échec ne s’exécutent pas, ni ceux à qui il manque une entrée obligatoire. Ne vous fiez pas au seul `status` : vérifiez `nodeErrors` et la présence, dans `output`, de tous les nœuds attendus.
 
 ::sample workflow-partial-run
 
-- `nodeErrors` liste les nœuds en échec, mais pas ceux qui ont été ignorés.
-- `output` contient les fichiers, classés par nœud. Vérifiez que tous les nœuds attendus y sont.
+`nodeErrors` ne liste que les nœuds en échec, et non ceux ignorés ensuite. `failureCode` utilise les mêmes codes que les [échecs de tâches](/errors/task-failures) et peut être absent.
 
-Les liens fonctionnent 24 à 48 heures, alors [enregistrez les fichiers](/assets/outputs). Interrogez à nouveau l’exécution pour obtenir de nouveaux liens.
+## Lire les sorties {#read-the-outputs}
 
-## Le coût d’une exécution {#what-a-run-costs}
+`output` associe à chaque ID de nœud un tableau d’URL, pour les sorties exposées à la publication. Pendant l’exécution, il contient les nœuds exposés déjà terminés.
 
-Vous payez chaque nœud exécuté, à son prix normal, avec vos crédits de développeur. Le workflow lui-même est gratuit. Quand tous les nœuds ont terminé, `cost.credits` indique le total. Ajoutez des [étiquettes de requête](/usage/request-tags) pour voir le coût par client ou par équipe.
+Ces URL expirent dans un délai de 24 à 48 heures. Récupérez à nouveau l’exécution pour obtenir de nouvelles URL, et téléchargez les fichiers dans votre propre stockage au lieu d’exposer ces URL dans votre produit. Consultez [Sorties](/assets/outputs).
 
-## Arrêter une exécution {#stop-a-run}
+## Cost {#cost}
 
-Envoyez `DELETE /v1/tasks/{id}` avec l’ID de l’exécution. Aucun nouveau nœud ne démarre, mais vous payez quand même ceux qui ont déjà commencé. Ensuite, interroger l’exécution renvoie `404`.
+Une exécution consomme vos crédits Runway Dev, et non ceux de votre espace de travail Runway. Chaque nœud exécuté est facturé à son propre prix, sans supplément pour le Workflow. Une fois tous les nœuds terminés, `cost.credits` indique le total d’une exécution `SUCCEEDED` ou `FAILED`. Il est omis jusque-là ; s’il manque, récupérez à nouveau l’exécution. Consultez les [tarifs](/guides/pricing) des modèles.
 
-## Si une requête échoue {#if-a-request-fails}
+## Étiquettes de requête {#request-tags}
 
-| Vous recevez | Pourquoi |
-| --- | --- |
-| `404` au lancement d’une exécution | La version a été supprimée, ou elle appartient à un autre projet |
-| `400` au lancement d’une exécution | Un fichier est illisible ou [trop volumineux](/assets/inputs), ou un nœud utilise un modèle qui n’existe plus. Modifiez le nœud dans l’application et publiez à nouveau. |
-| `404` quand vous interrogez une exécution | Elle a été arrêtée ou supprimée, ou n’a jamais existé |
+Vous pouvez définir des étiquettes personnalisées avec l’en-tête `X-Runway-Tags` pour attribuer les crédits de l’exécution à une équipe, un environnement ou un projet. Chaque génération lancée par le Workflow en hérite. Consultez [Étiquettes de requête](/usage/request-tags).
+
+## Annuler une exécution {#cancel-an-invocation}
+
+Pour arrêter une exécution `RUNNING`, appelez `DELETE /v1/tasks/{id}` avec son ID, ou `client.tasks.delete()` dans les SDK. Aucun nouveau nœud ne démarre, mais ceux déjà lancés ou en file d’attente s’exécutent et sont facturés.
+
+## Erreurs {#errors}
+
+* `POST /v1/workflows/{id}` renvoie `404` si la version n’existe pas, a été supprimée ou a été publiée dans un autre projet que celui de votre clé API.
+* `POST /v1/workflows/{id}` renvoie `400` si un nœud du graphe publié utilise un modèle qui n’est plus disponible. Remplacez le nœud dans l’application Runway et publiez une nouvelle version.
+* `POST /v1/workflows/{id}` renvoie `400` si un média d’entrée ne peut pas être récupéré ou dépasse les [limites d’entrée](/assets/inputs).
+* `GET /v1/workflow_invocations/{id}` renvoie `404` si l’exécution n’existe pas, a été annulée ou a été supprimée. Il n’existe pas d’état `CANCELLED` à surveiller.
+
+Consultez [Erreurs HTTP](/errors/errors) pour les codes que tout point de terminaison peut renvoyer.
+
+## Référence {#reference}
+
+- [Référence de l’API Workflows](/api/run-workflow) : consultez les schémas complets de requête et de réponse dans l’explorateur interactif.

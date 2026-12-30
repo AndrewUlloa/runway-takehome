@@ -1,7 +1,6 @@
 ---
-outdated: true
 title: Widget incorporado
-summary: Adicione um personagem a qualquer página com uma linha de código. Você não precisa de servidor.
+summary: Adicione um personagem da Runway a qualquer site com uma única tag script: sem servidor, sem chave de API no cliente e sem React.
 type: guide
 updated: 2026-12-30
 related:
@@ -9,52 +8,95 @@ related:
   - /characters/create-your-own: Crie o personagem primeiro
 ---
 
-## O widget serve para você? {#is-the-widget-right-for-you}
+O widget incorporado é a forma mais simples de colocar um personagem da Runway no seu site. Adicione uma única tag script ao HTML e os visitantes já podem iniciar uma conversa em vídeo: sem backend, sem React e sem gerenciar chaves de API no cliente.
 
-| Widget | [Sua própria integração](/characters/integration) |
-| --- | --- | --- |
-| O que você adiciona | Uma tag script | Uma rota de servidor e um componente |
-| Precisa de servidor | Não | Sim |
-| Design | Configurações no portal do desenvolvedor | O que você quiser |
-| Bom para | Páginas de marketing e ajuda | Apps |
+::video k-a7wBVYQrw Incorpore um personagem ao seu site
 
-## Configure {#set-it-up}
+**Links úteis:**
 
-1. No portal do desenvolvedor, abra seu personagem e depois a aba **Embed**.
-2. Em **Allowed origins**, adicione o endereço do seu site. Adicione também `http://localhost:3000` se testar no seu computador.
-3. Defina os limites e a aparência e confira na prévia.
-4. Copie a tag script. Ela tem sua própria chave pública.
-5. Cole-a na sua página, logo antes de `</body>`.
+* [Portal do desenvolvedor](/console/keys)
+
+## Quando usar o widget {#when-to-use-the-widget}
+
+| | Widget | [React SDK](/characters/integration) |
+| - | - | - |
+| **Configuração** | Uma tag script | Rota de servidor + React |
+| **Exige servidor** | Uma | Sim |
+| **Personalização** | Configuração no portal | Controle total por código |
+| **Ideal para** | Páginas de marketing e suporte | Apps personalizados, integrações |
+
+Use o widget quando quiser a integração mais simples. Use o [SDK React](/characters/integration) quando precisar de controle total sobre a UI e o ciclo de vida da sessão.
+
+> [!NOTE] Acesso público
+> O widget é executado inteiramente no navegador, sem chave de API no servidor. A **lista de domínios permitidos** é a principal barreira de segurança. Ative o widget só para personagens que você pretende deixar acessíveis ao público.
+
+## Configuração {#setup}
+
+### 1. Abra o personagem {#1-open-your-character}
+
+Acesse o [portal do desenvolvedor](/console/keys) e clique no personagem que quer incorporar.
+
+![Página de detalhes do personagem no portal do desenvolvedor](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/widget/1-character-detail.webp)
+
+### 2. Configure a aba Embed {#2-configure-the-embed-tab}
+
+Acesse a aba **Embed**. Adicione pelo menos uma origem permitida (por exemplo, `http://localhost:3000` para desenvolvimento local) e ajuste os limites e o estilo ao seu site. Veja os detalhes de cada opção em [Configuração](#configuration), abaixo.
+
+![Aba Embed com o código de incorporação, as origens permitidas e as opções de interface](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/widget/2-embed-tab-top.webp)
+
+### 3. Veja a prévia e copie o código de incorporação {#3-preview-and-copy-the-embed-code}
+
+Use **Preview** para conferir as alterações e copie a tag script mostrada no topo da página.
+
+![Prévia do widget com o botão de abertura no canto inferior direito](https://runway-static-assets.s3.us-east-1.amazonaws.com/devportal/avatars/widget/5-preview.webp)
+
+### 4. Adicione a tag script ao seu site {#4-add-the-script-tag-to-your-site}
+
+Cole o trecho no HTML do site, antes da tag de fechamento `</body>`:
 
 ::sample add-the-widget-to-a-site--widget-html
 
-Recarregue a página. Um botão aparece no canto, e as pessoas podem usá-lo para iniciar uma chamada.
+É só isso: recarregue a página e o botão do widget aparecerá no canto. Os visitantes podem clicar nele para começar uma conversa com o personagem.
 
-> [!WARNING] Qualquer visitante pode chamar
-> A chave na tag é pública. É a lista de origens permitidas que impede outros sites de usá-la. Só incorpore um personagem que todos possam acessar e defina um limite diário.
+## Configuração {#configuration}
 
-## Limites {#limits}
+Toda a configuração é feita na aba **Embed** do portal do desenvolvedor.
 
-| | |
-| --- | --- |
-| Max Duration | Quanto uma chamada pode durar, em segundos. O valor inicial é 120. |
-| Max Daily | Quantas chamadas as pessoas podem fazer por dia |
+### Origens permitidas {#allowed-origins}
 
-## Aparência {#look}
+O widget só carrega nas origens que você permitir explicitamente. Adicione o domínio de produção (e os de staging ou prévia) na seção **Allowed origins**.
 
-| | |
-| --- | --- |
-| Ícone e rótulo | Sua própria imagem e algumas palavras ao lado |
-| Cores | O botão, o texto e o fundo |
-| Palavras | O que o botão principal diz |
-| Layout | Pequeno ou completo, aberto ou fechado no início |
-| Formato da chamada | Um círculo ou um vídeo completo |
-| Lugar | Em qual canto ele fica |
+Solicitações de origens fora da lista são rejeitadas.
 
-Você também pode pedir para compartilhar a tela da pessoa assim que a chamada começa. O navegador ainda pergunta antes.
+### Limites {#limits}
 
-## Se ele não aparecer {#if-it-doesnt-appear}
+| Configuração | Descrição |
+| - | - |
+| **Max Duration** | Duração máxima da sessão em segundos (padrão: 120) |
+| **Max Daily** | Número máximo de chamadas por dia |
 
-- Confira se o endereço corresponde exatamente a uma origem permitida, com `https` e o número da porta, se houver.
-- Confira se a tag script vem logo antes de `</body>`.
-- Confira se você tem [créditos](/console/billing). Sem eles, as chamadas não começam.
+### Interface {#interface}
+
+Personalize a aparência do widget de acordo com a sua marca:
+
+* **Icon** — use o ícone padrão ou envie uma imagem própria
+* **Label** — mostre ou oculte um texto ao lado do ícone (por exemplo, "Precisa de ajuda?")
+* **Colors** — defina a cor do ícone e do rótulo, a cor de fundo e as cores do CTA
+* **CTA copy** — personalize o texto da chamada para ação (por exemplo, "Pergunte qualquer coisa")
+* **Layout** — escolha entre a visualização compacta e a expandida, e se o widget já começa expandido
+* **Video call** — escolha entre o formato circular e o de videochamada completa
+* **Placement** — posicione o widget (por exemplo, no canto inferior direito)
+
+### Opções {#options}
+
+* **Share screen automatically** — quando ativada, a tela do visitante é compartilhada automaticamente com o personagem no início da chamada
+
+## Solução de problemas {#troubleshooting}
+
+* **O widget não carrega:** confirme que a origem da página está na lista **Allowed origins**. Ela precisa ser exatamente igual, incluindo protocolo e porta.
+* **Posição da tag script:** a tag `<script>` deve vir antes da tag de fechamento `</body>` para que o conteúdo da página carregue primeiro.
+* **Sem créditos:** confirme que a sua conta do Runway Dev tem créditos para que os visitantes possam iniciar uma chamada.
+
+### Próximos passos {#next-steps}
+
+- [Como criar a sua integração](/characters/integration): para ter controle total sobre a UI e o ciclo de vida da sessão, crie uma integração própria com o SDK React.

@@ -1,74 +1,77 @@
 ---
-outdated: true
 title: 맞춤 목소리
-summary: 목소리를 글로 설명하거나 녹음에서 복제해 음성이나 캐릭터에 사용하세요.
+summary: 목소리를 디자인하거나 복제한 다음 음성 생성에 사용하거나 캐릭터에 지정하세요.
 type: guide
 updated: 2026-12-30
 related:
   - /guides/audio: 소리로 할 수 있는 다른 모든 것
-  - /characters/concepts#the-voice: 준비된 목소리
+  - /characters/concepts#voice-configuration: 준비된 목소리
   - /policies/usage-rules: 모델별 규칙
 ---
 
-## 목소리 설명하기 {#describe-a-voice}
+Voices API를 사용하면 텍스트 프롬프트로 목소리를 디자인하거나 오디오 샘플에서 복제할 수 있습니다. 준비된 목소리로 오디오 전용 음성을 생성하거나 아바타에 지정하세요.
 
-톤, 억양, 속도, 분위기 등 목소리가 어떻게 들려야 하는지 적으세요. 20자 이상이어야 합니다.
+## 목소리 디자인 {#voice-design}
+
+원하는 특징을 설명하여 목소리를 만드세요. 프롬프트에는 톤, 억양, 속도, 성격 같은 세부 사항을 포함해야 합니다.
 
 ::sample design-voice
 
-```fields
-name | string | required | 목소리의 이름. 최대 100자.
-from.type | string | required | 설명해서 만드는 목소리라면 `text`.
-from.prompt | string | required | 어떻게 들려야 하는지.
-from.model | string | required | 가장 최신인 `eleven_ttv_v3` 또는 `eleven_multilingual_ttv_v2`.
-```
+| 매개변수 | 유형 | 설명 |
+| - | - | - |
+| `name` | 문자열 | 목소리의 이름입니다(최대 100자). |
+| `from.type` | `"text"` | 텍스트 프롬프트로 목소리를 디자인함을 나타냅니다. |
+| `from.prompt` | 문자열 | 원하는 목소리 특징에 대한 설명입니다. 20자 이상이어야 합니다. |
+| `from.model` | 문자열 | 목소리 디자인 모델입니다. `eleven_ttv_v3`(최신) 또는 `eleven_multilingual_ttv_v2`를 사용하세요. |
 
-## 목소리 복제하기 {#copy-a-voice}
+## 목소리 복제 {#voice-cloning}
 
-잡음이 적고 말투에 변화가 있는 한 사람의 깨끗한 녹음을 쓰세요.
+오디오 샘플에서 목소리를 복제하세요. 최상의 결과를 얻으려면 배경 소음이 적고 톤이 다양한 깨끗한 녹음을 제공하세요.
 
 ::sample clone-voice
 
-| | |
-| --- | --- |
-| 길이 | 10초~5분 |
-| 웹 링크 또는 [업로드한 파일](/assets/uploads) | 최대 10MB |
-| 데이터 URI | 최대 5MB |
+오디오 샘플은 10초에서 5분 사이여야 합니다. 공개 HTTPS URL이나 `runway://` 업로드 URI(최대 10MB), 또는 `data:audio/...` 데이터 URI(최대 5MB)를 전달할 수 있습니다.
 
-> [!WARNING] 먼저 허락을 받으세요
-> 본인이 동의한 경우에만 목소리를 복제하세요.
+## 목소리 상태 {#voice-status}
 
-## 준비될 때까지 기다리기 {#wait-until-its-ready}
-
-새 목소리는 준비되는 데 시간이 조금 걸립니다. 상태가 `READY`가 될 때까지 확인하세요.
+목소리 생성은 비동기로 이루어집니다. `create`를 호출한 후 상태가 `READY`가 될 때까지 목소리를 폴링하세요.
 
 ::sample voice-status
 
-| | |
-| --- | --- |
-| `PROCESSING` | 아직 만드는 중 |
-| `READY` | 사용할 수 있습니다. `previewUrl`을 재생하면 들어 볼 수 있습니다. |
-| `FAILED` | `failureReason`을 읽고 다시 시도하세요 |
+| 상태 | 설명 |
+| - | - |
+| `PROCESSING` | 목소리를 생성하는 중입니다. 준비될 때까지 폴링하세요. |
+| `READY` | 목소리가 준비되었습니다. `previewUrl`을 사용할 수 있습니다. |
+| `FAILED` | 생성에 실패했습니다. `failureReason`을 확인하세요. |
 
-## 그 목소리로 음성 만들기 {#make-speech-with-it}
+## 맞춤 목소리로 음성 생성하기 {#generating-speech-with-a-custom-voice}
+
+목소리가 `READY` 상태가 되면 해당 ID를 [텍스트 음성 변환 엔드포인트](/api/text-to-speech)에 사용하세요. 맞춤 목소리는 `eleven_v4`, `eleven_v4_turbo`, `eleven_v3`, `eleven_multilingual_v2`에서 사용할 수 있습니다.
+
+다음 요청 본문을 `POST /v1/text_to_speech`로 보내고, 예시 ID를 Voices API가 반환한 `id`로 바꾸세요.
 
 ::sample speech-with-custom-voice
 
-내 목소리는 `eleven_v4`, `eleven_v4_turbo`, `eleven_v3`, `eleven_multilingual_v2`에서 쓸 수 있습니다. 목소리와 요청은 같은 프로젝트에 속해야 합니다.
+목소리는 요청과 동일한 API 프로젝트에 속해야 합니다. 아직 `PROCESSING` 상태이거나, 실패했거나, 삭제된 목소리는 음성 생성에 사용할 수 없습니다.
 
-다르게 작동하는 것이 두 가지 있습니다. 음성을 음성으로 바꿀 때는 준비된 목소리만 쓸 수 있습니다. Seed Audio는 요청마다 보내는 녹음에서 목소리를 복제하므로 목소리 ID를 쓰지 않습니다.
+응답에는 작업 ID가 포함됩니다. 상태가 `SUCCEEDED`가 될 때까지 `GET /v1/tasks/{id}`를 조회한 후 `output`에서 생성된 오디오 URL을 읽으세요. [작업 폴링 및 SDK 헬퍼](/api-details/sdks)를 참고하세요.
 
-## 캐릭터에 적용하기 {#give-it-to-a-character}
+Seed Audio는 저장된 목소리 ID 대신 `reference-audio` 클립을 사용합니다. 음성을 음성으로 엔드포인트는 프리셋 목소리만 받습니다.
+
+## 아바타에 맞춤 목소리 지정하기 {#assigning-a-custom-voice-to-an-avatar}
+
+목소리가 준비되면 목소리 유형을 `custom`으로 설정하고 목소리 ID를 제공하여 아바타에 지정하세요.
 
 ::sample avatar-set-voice
 
-또는 캐릭터를 만들 때 목소리를 설정하세요.
+맞춤 목소리로 새 아바타를 바로 만들 수도 있습니다.
 
 ::sample avatar-with-custom-voice
 
-> [!NOTE] 카메라나 화면은 쓸 수 없습니다
-> 맞춤 목소리를 쓰는 캐릭터는 상대의 [카메라나 화면](/characters/screens)을 볼 수 없습니다.
+## 목소리 목록 조회하기 {#listing-voices}
 
-## 내 목소리 모두 보기 {#see-all-your-voices}
+프로젝트의 모든 맞춤 목소리를 가져옵니다.
 
 ::sample voice-list
+
+맞춤 목소리는 [개발자 포털](/console/keys)에서도 관리할 수 있습니다. 사용 가능한 모든 엔드포인트는 [API 레퍼런스](/api)를 참고하세요.

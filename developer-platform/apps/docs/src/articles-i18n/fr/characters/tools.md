@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Appel d’outils
-summary: Laissez un personnage chercher une information ou modifier la page tout en parlant.
+title: Présentation de l’appel d’outils
+summary: Laissez votre personnage appeler des outils pendant une session : déclencher une interface côté client, récupérer des données côté serveur ou interagir avec votre page.
 type: concept
 updated: 2026-12-30
 related:
@@ -9,35 +8,38 @@ related:
   - /characters/tools/reference: Toutes les limites au même endroit
 ---
 
-## Ce qui se passe quand un outil est appelé {#what-happens-when-a-tool-is-called}
+L’appel d’outils permet au modèle de décider quand appeler une fonction nommée pendant une session en temps réel. Votre personnage peut modifier l’interface, consulter des données en direct ou cliquer sur des éléments de la page : il agit, au lieu de seulement parler.
 
-```states
-# La personne
-Demande: Où est ma commande 12345 ?
-# Le personnage
-Choisit: Il prend l’outil qui convient
-# Votre code
-S’exécute: Il affiche quelque chose ou trouve la réponse
-# Le personnage
-Répond: Il dit ce qu’il a trouvé
-```
+## Comment ça marche {#how-it-works}
 
-Le personnage envoie le nom de l’outil et ce qu’il a entendu :
+### 1. L’utilisateur parle {#1-user-speaks}
+
+« Où en est ma commande 12345 ? »
+
+### 2. Le modèle analyse l’intention {#2-model-analyzes-intent}
+
+Le LLM analyse la demande et détermine qu’il a besoin d’informations externes pour répondre correctement.
+
+### 3. Appel de l’outil {#3-tool-invocation}
+
+Le modèle choisit l’outil approprié et génère un appel de fonction structuré :
 
 ::sample tool-call
 
-## Choisir le type d’outil {#choose-the-kind-of-tool}
+### 4. Exécution de l’outil {#4-tool-execution}
 
-| Outil client | Outil serveur |
-| --- | --- | --- |
-| S’exécute dans | Le navigateur de la personne | Votre serveur |
-| Idéal pour | Ouvrir une fenêtre, aller à une page, montrer quelque chose | Les commandes, les comptes, les prix, tout ce qui est privé |
-| Le personnage connaît le résultat | Non | Oui |
-| Type dans l’API | `client_event` | `backend_rpc` |
+Le système exécute l’outil selon son type :
 
-Une même session peut utiliser les deux, avec 20 outils au total.
+* **Outils client :** votre gestionnaire frontend s’exécute (par exemple pour afficher un élément d’interface)
+* **Outils serveur :** une requête de type HTTP parvient à votre serveur, qui renvoie un résultat
 
-```cards
-[Outils client](/characters/tools/client-tools): Laissez le personnage modifier la page.
-[Outils serveur](/characters/tools/server-tools): Laissez le personnage chercher une réponse.
-```
+### 5. Intégration à la réponse {#5-response-integration}
+
+Le résultat de l’outil est renvoyé au modèle, qui l’intègre à une réponse naturelle.
+
+## Types d’outils {#tool-types}
+
+Runway Characters prend en charge deux types d’outils, chacun conçu pour des usages différents. Vous pouvez les combiner dans une même session.
+
+- [Outils client](/characters/tools/client-tools) : outils exécutés dans le navigateur pour piloter votre interface — superpositions, navigation et interactions avec la page.
+- [Outils serveur](/characters/tools/server-tools) : outils exécutés sur votre serveur, dont les résultats alimentent la conversation.

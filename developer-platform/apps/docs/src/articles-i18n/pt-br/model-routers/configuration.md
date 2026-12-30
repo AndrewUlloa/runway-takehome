@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Configure um router
-summary: Dê um ID ao router, escolha os modelos, defina um objetivo e o máximo que uma geração pode custar.
+title: Como configurar um Model Router
+summary: Crie e gerencie configurações de Model Router no portal do desenvolvedor da Runway. Defina a preferência de otimização, escolha os modelos elegíveis e os tetos de preço por modalidade e depois use o ID da configuração nas chamadas à API.
 type: guide
 updated: 2026-12-30
 related:
@@ -10,45 +9,60 @@ related:
   - /usage/organizations-and-roles: Quem pode criar routers
 ---
 
-## Crie o router {#create-it}
+Uma configuração de Model Router é um conjunto nomeado e reutilizável de preferências de roteamento para um caso de uso. Você a cria uma vez no [portal do desenvolvedor](/console/keys) e a referencia pelo ID nas solicitações de geração, sem repetir as preferências a cada chamada.
 
-1. No portal do desenvolvedor, abra **Model Routers** e escolha **New config**.
-2. Digite um ID de configuração, como `preview-fast`. Seu código o usa, e não dá para mudá-lo depois.
-3. Digite um nome para as pessoas lerem. A descrição é opcional.
-4. Salve. Todas as configurações abaixo têm um padrão, então você pode mudá-las depois.
+## Crie uma configuração {#create-a-configuration}
 
-## Escolha os modelos {#choose-the-models}
+No portal do desenvolvedor, abra **Model Routers** e escolha **New config**. Uma configuração tem as seguintes opções:
 
-Um router novo pode usar todos os modelos, inclusive os que forem lançados depois.
+### ID, nome e descrição da configuração {#config-id-name-and-description}
 
-| Comparar | Lista de permitidos | Lista de bloqueados |
-| --- | --- | --- |
-| O que pode rodar | Só os modelos da lista | Tudo, menos os modelos da lista |
-| Modelos novos | Ficam de fora até você adicionar | Entram sozinhos |
-| Bom para | Um conjunto fixo que você testou | Deixar de fora um ou dois modelos |
+Defina um **ID de configuração**: um identificador curto e imutável (um slug próprio para URLs, como `preview-fast`) que você passa nas solicitações de geração para aplicar a configuração. Ele é definido na criação e não pode ser alterado depois.
 
-Uma lista pode ter modelos de vídeo, imagem e áudio. O router só olha para o tipo que você pediu.
+Você também dá à configuração um **nome** amigável (obrigatório) para identificá-la depois, como `Preview` ou `Final Export`, e, se quiser, uma **descrição**.
 
-## Escolha um objetivo {#pick-one-goal}
+### Modelos elegíveis {#eligible-models}
 
-| | |
-| --- | --- |
-| Cost | O modelo mais barato que atende |
-| Latency | O modelo mais rápido que atende |
-| Quality | O melhor modelo que atende |
+Por padrão, todos os modelos de vídeo, imagem e áudio ficam disponíveis para o roteador, e modelos recém-lançados se tornam elegíveis automaticamente. Se preferir restringir o conjunto, há dois modos:
 
-## Defina um limite de preço {#set-a-price-limit}
+* **Lista de permissão** — só os modelos listados são elegíveis, e novos modelos nunca são adicionados automaticamente. Use quando precisar de um conjunto fixo e fechado.
+* **Lista de bloqueio** — todos os modelos são elegíveis, exceto os listados. Novos modelos são incluídos automaticamente ao serem lançados. Use para excluir modelos específicos sem perder o acesso automático aos novos.
 
-Defina o máximo de créditos que uma geração pode usar. Vídeo, imagem e áudio têm limites próprios, e um campo vazio significa sem limite.
+Os modelos são identificados pelo nome (por exemplo, `seedance2_5`, `gpt_image_2` ou `seed_audio`). As listas podem misturar modalidades; ao gerar, o roteador só considera os modelos compatíveis com o endpoint chamado. Veja [Como gerar com um Model Router](/model-routers/generating).
 
-Um modelo que passaria do limite é descartado antes da escolha. Se não sobrar nenhum, a requisição falha com [nenhum modelo compatível](/model-routers/generating#no-eligible-model), e nada é cobrado.
+### Preferência de otimização {#optimization-preference}
 
-> [!NOTE] Um limite não é um objetivo
-> O limite é uma barreira firme. O objetivo Cost só decide qual modelo vence entre os que ficam abaixo dele.
+Escolha a única dimensão que o roteador deve otimizar entre os modelos elegíveis:
 
-## Mude ou exclua {#change-or-delete-it}
+* **Custo** — prefere o modelo elegível mais barato.
+* **Latência** — prefere o modelo elegível mais rápido.
+* **Qualidade** — prefere o modelo elegível de maior qualidade.
 
-- **Uma edição** vale para as requisições enviadas depois. As já enviadas mantêm as configurações antigas.
-- **Excluir** é permanente, e todo app que envia o ID começa a falhar na hora. Se não tiver certeza de quem usa um router, pare de usá-lo primeiro e exclua depois.
+O roteador só aplica essa preferência depois de filtrar os modelos que podem atender à solicitação, então sempre escolhe entre os que já cumprem as outras restrições.
 
-Você também pode gerenciar routers pelo código, com `/v1/routers`.
+### Máximo de créditos por geração {#maximum-credits-per-generation}
+
+Se quiser, defina um limite de créditos por geração. Os limites são **por modalidade** (vídeo, imagem e áudio têm cada um o próprio teto), então uma única configuração pode ter um orçamento diferente para cada tipo de geração.
+
+Qualquer modelo cujo custo estimado para a solicitação ultrapasse o teto da modalidade é excluído antes de aplicar a preferência. Se nenhum modelo dentro do teto puder atender à solicitação, ela é rejeitada com um erro explícito: veja [nenhum modelo elegível](/model-routers/generating#no-eligible-model).
+
+Deixe uma modalidade sem valor para não aplicar restrição de preço a ela. Os créditos são a mesma unidade usada no resto da API; veja as tarifas por modelo em [Preços](/guides/pricing).
+
+> [!NOTE] Dica
+> O máximo de créditos por geração é um teto rígido que nenhum modelo pode ultrapassar naquela modalidade. Ele é independente da preferência **Custo**, que só influencia qual modelo elegível vence entre os que já estão abaixo do teto.
+
+## Salve e use uma configuração {#save-and-reference-a-configuration}
+
+Depois de salva, a configuração é aplicada ao passar o ID dela nas solicitações de geração. Você pode criá-la com todos os valores padrão e editá-la depois. Para rotear solicitações com uma configuração, veja [Como gerar com um Model Router](/model-routers/generating).
+
+## Gerencie configurações {#manage-configurations}
+
+Gerencie as configurações na seção Model Routers do portal do desenvolvedor:
+
+* **Editar** — atualize o nome, a descrição ou as opções. Editar as opções acrescenta uma nova versão; as mudanças valem para solicitações feitas depois da edição, nunca retroativamente. O ID da configuração é fixo e não pode ser alterado.
+* **Excluir** — remova uma configuração. Uma configuração excluída não pode mais ser usada para gerar, e qualquer solicitação que use o ID dela falhará.
+
+Se preferir gerenciar as configurações por código, as mesmas ações de criar, atualizar e excluir estão disponíveis na [API do Model Router](/api) e nos [SDKs da Runway](/api-details/sdks).
+
+> [!WARNING] Cuidado
+> Excluir uma configuração é permanente e tem efeito imediato. Qualquer integração que ainda use esse ID, inclusive as que talvez não sejam suas, começará a falhar. Se só quiser pausar uma configuração, pare de usá-la em vez de excluí-la.

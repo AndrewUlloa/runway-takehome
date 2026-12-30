@@ -1,13 +1,11 @@
 ---
-outdated: true
 title: Product Ad
-summary: Transforme fotos de um produto em um anúncio em vídeo de 4 a 15 segundos.
+summary: A receita Product Ad gera vídeos publicitários cinematográficos a partir de imagens de referência do produto, referências de estilo opcionais e direção criativa.
 type: recipe
 updated: 2026-12-30
 related:
-  - /recipes/reference-media: Prepare suas fotos
-  - /recipes/product-campaign-image: Imagens estáticas do mesmo produto
-  - /recipes/product-ugc: Uma pessoa apresenta o produto
+  - /recipes/product-campaign-image: imagens estáticas de campanha em vez de vídeo
+  - /recipes/product-ugc: vídeos promocionais em estilo influenciador
 ---
 
 ```facts
@@ -19,37 +17,41 @@ Versão: `2026-07`
 
 ::playground
 
-## O que você recebe {#what-you-get}
+A receita **Product Ad** transforma imagens de referência do produto em um vídeo publicitário cinematográfico e bem-acabado. Forneça uma ou mais fotos do produto, referências de estilo opcionais e direção criativa, e a receita retorna um vídeo pronto para anúncios em canais pagos e orgânicos.
 
-Um vídeo curto com seu produto como tema. A receita estuda as fotos, planeja as tomadas e as filma.
+## Como funciona {#how-it-works}
 
-::result Imagem provisória, não feita com esta receita
+Envie uma ou mais imagens do produto e oriente o resultado com referências de estilo opcionais, `productInfo` e um `userConcept` que descreva a direção criativa. A receita analisa o produto, cria um storyboard e renderiza um vídeo curto. Ela retorna uma tarefa, que você aguarda para obter a saída pronta.
 
-## Escolha suas entradas {#choose-your-inputs}
+## Entradas {#inputs}
 
-```fields
-productImages | array | required | De uma a dez fotos do produto. A primeira é a que mais importa.
-version | string | required | `2026-07`, `2026-06` ou `unsafe-latest`.
-styleImages | array | optional | Até quatro imagens que mostrem a luz, as cores e o clima que você quer.
-productInfo | string | optional | O que é o produto, em até 2.500 caracteres.
-userConcept | string | optional | A cena, a câmera e a história, em até 3.500 caracteres.
-ratio | string | optional | 720p: `1280:720`, `720:1280`, `960:960` ou `834:1112`. 1080p: `1920:1080`, `1080:1920`, `1440:1440` ou `1248:1664`.
-duration | integer | optional | De 4 a 15 segundos. São 10 se você não informar.
-audio | boolean | optional | Adiciona som. Fica desligado se você não informar.
-```
+| Entrada | Obrigatório | Descrição |
+| - | - | - |
+| `version` | Sim | Versão do fluxo. Fixe em `2026-07` (versão pública atual) ou `2026-06`. Use `unsafe-latest` para acompanhar a versão estável mais recente. |
+| `productImages` | Sim | De uma a dez imagens de referência do produto como objetos `{ uri }`, de preferência de vários ângulos. A primeira é usada como referência principal do produto. |
+| `styleImages` | Uma | Até quatro imagens de referência de estilo (`{ uri }`) que definem iluminação, paleta e clima. Quando há várias, são tratadas como um moodboard. |
+| `productInfo` | Uma | Descrição e especificações do produto para orientar a direção criativa (máx. 2500 caracteres). |
+| `userConcept` | Uma | Direção criativa — voz da marca, detalhes da cena, iluminação, movimento de câmera e narrativa (máx. 3500 caracteres). |
+| `ratio` | Uma | Proporção da saída: `1280:720`, `720:1280`, `960:960`, `834:1112`, `1920:1080`, `1080:1920`, `1440:1440` ou `1248:1664`. |
+| `duration` | Uma | Duração da saída em segundos (4–15). O padrão é 10. |
+| `audio` | Uma | Define se o áudio deve ser gerado. O padrão é `false`. |
 
-## Execute {#run-it}
+`uri` aceita uma URL HTTPS, uma URI de upload da Runway ou uma [URI de dados](/assets/inputs#images).
+
+## Exemplo {#example}
 
 ::sample product-ad
 
-## Consiga um resultado melhor {#get-a-better-result}
+Os exemplos com SDK aguardam a saída pronta. Com cURL, consulte `GET /v1/tasks/{id}` para obter o status e a URL do vídeo de saída: veja [Como usar a API](/guides/using-the-api).
 
-- Envie fotos da frente, do verso e das laterais, para o produto ficar certo em todos os ângulos.
-- Deixe as fotos mostrarem o produto. Use `userConcept` para a cena em volta dele.
+## Dicas para melhores resultados {#tips-for-best-results}
 
-## Quanto custa {#what-it-costs}
+* **Mostre o produto de vários ângulos.** Forneça imagens de referência do produto de vários ângulos (frente, costas e laterais) para que o modelo o represente com precisão e consistência em todo o vídeo.
+* Use fotos do produto em alta resolução, com o produto claramente separado do fundo.
+* Mantenha o produto centralizado e sem obstruções; evite fundos poluídos na referência.
+* Use `userConcept` para descrever a cena e a direção; deixe que as imagens definam a aparência do produto.
+* Saiba mais nas [diretrizes para mídia de referência](/recipes/reference-media).
 
-| Tamanho | Primeiros 4 segundos | Cada segundo depois | 10 segundos |
-| --- | --- | --- | --- |
-| 720p | 200 créditos | 36 créditos | 416 créditos, ou US$ 4,16 |
-| 1080p | 216 créditos | 40 créditos | 456 créditos, ou US$ 4,56 |
+## Referência {#reference}
+
+- [Referência da API Product Ad](/api/product-ad): veja o esquema completo de solicitação e resposta no explorador interativo.

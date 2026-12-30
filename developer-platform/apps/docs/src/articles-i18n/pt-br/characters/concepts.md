@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Conceitos básicos
-summary: Um avatar é o personagem. Uma sessão é uma chamada com ele. Todo o resto parte desses dois.
+title: Conceitos principais
+summary: Entenda os principais conceitos do Runway Characters, como avatares, sessões, configuração de voz e a arquitetura em tempo real. Veja as transcrições no portal do desenvolvedor ou obtenha-as com a API de conversas.
 type: concept
 updated: 2026-12-30
 related:
@@ -12,80 +11,139 @@ related:
 
 ## Avatares e sessões {#avatars-and-sessions}
 
-| | |
-| --- | --- |
-| Avatar | O personagem em si: imagem, voz, personalidade e documentos. Você o cria uma vez. |
-| Sessão | Uma chamada ao vivo entre uma pessoa e um avatar. Você cria uma nova a cada chamada. |
+Entender a diferença entre avatares e sessões é fundamental para criar com a API Characters.
 
-Uma sessão dura 5 minutos, a menos que você defina `maxDuration`. Você pode escolher de 10 segundos a 30 minutos.
+**Avatares** são personas persistentes com aparência, voz e personalidade definidas. Defina o avatar com uma única imagem de referência: qualquer estilo visual funciona, de humanos fotorrealistas a mascotes animados e personagens de marca estilizados. Configure voz, personalidade, base de conhecimento e ações de conversa.
 
-## O que acontece em uma sessão {#what-happens-in-a-session}
+**Sessões** são conexões WebRTC ao vivo para conversas em tempo real. Cada sessão conecta um usuário a um avatar para uma única interação. As sessões têm duração máxima de 5 minutos.
 
-```states
-# Preparação
-NOT_READY: A Runway está preparando a chamada
-READY: Você pode conectar
-# Na chamada
-RUNNING: A pessoa e o avatar estão conversando
-# Concluída
-COMPLETED: A chamada terminou normalmente
-FAILED: Leia o código de falha
-CANCELLED: Você a interrompeu
+## Ciclo de vida da sessão {#session-lifecycle}
+
+As sessões passam por um conjunto definido de estados:
+
+```text Ciclo de vida da sessão
+                    ┌───────────┐
+         ┌──────────┤ NOT_READY ├──────────┐
+         │          └─────┬─────┘          │
+         │                │                │
+         ▼                ▼                ▼
+     CANCELLED          READY           FAILED
+                       ┌──┴──┐
+                       │     │
+                       ▼     ▼
+                    RUNNING FAILED
+                    ┌──┴──┐
+                    │     │
+                    ▼     ▼
+                COMPLETED CANCELLED
 ```
 
-Verifique a sessão cerca de uma vez por segundo até ela ficar `READY`. Se `queued` for true, ela está esperando uma vaga.
+| Status | Descrição |
+| - | - |
+| `NOT_READY` | A sessão está sendo preparada. Consulte até que esteja pronta. |
+| `READY` | A sessão está pronta para conexão. A `sessionKey` está disponível. |
+| `RUNNING` | A conexão WebRTC está ativa. A conversa está em andamento. |
+| `COMPLETED` | A sessão terminou normalmente após o fim da conversa. |
+| `FAILED` | A sessão encontrou um erro. Veja os detalhes no campo `failure`. |
+| `CANCELLED` | A sessão foi cancelada explicitamente antes da conclusão. |
 
-Quando ela fica `READY`, você recebe uma `sessionKey`. Use-a para obter os dados que conectam o navegador à chamada.
+> [!NOTE] Uso único
+> As credenciais da sessão só podem ser obtidas uma vez. Se a conexão WebRTC falhar depois disso, será preciso criar uma nova sessão.
 
-> [!WARNING] Você só pode obtê-los uma vez
-> Se a conexão falhar depois disso, crie uma nova sessão. A antiga não pode ser usada de novo.
+## Como criar um personagem {#creating-a-character}
 
-## Crie um avatar {#create-an-avatar}
+### Portal do desenvolvedor {#developer-portal}
 
-Você pode fazer isso no portal do desenvolvedor, em **Characters**, ou no código. O resultado é o mesmo.
+O [portal do desenvolvedor](/console/keys) oferece uma interface visual para gerenciar personagens:
+
+1. Acesse a aba **Characters**
+2. Clique em **Create a Character**
+3. Defina o personagem com uma única imagem de referência
+4. Configure voz, personalidade, base de conhecimento e ações de conversa
+5. Visualize e teste antes de publicar
+
+O portal também permite ouvir as vozes disponíveis e acessar as gravações das sessões.
+
+> [!NOTE] Portal = API
+> Tudo o que você vê no portal do desenvolvedor pode ser feito pela API. O portal é construído sobre a mesma API pública disponível para você.
+
+### API {#api}
+
+Crie e gerencie avatares por código para fluxos automatizados ou geração dinâmica de avatares:
 
 ::sample support-avatar
 
-### A imagem {#the-picture}
+Veja a lista completa de endpoints de gerenciamento de avatares na [referência da API](/api).
 
-- Use um só rosto, olhando para a câmera, perto do centro.
-- Escolha uma boa luz, sem nada na frente do rosto.
-- 1088 por 704 pixels é um bom tamanho.
+## Substituições por chamada {#per-call-overrides}
 
-Fotos, desenhos e mascotes funcionam. Se mostrar uma pessoa real, peça permissão antes.
+`personality` e `startScript` definidos em um avatar são **padrões**. Ao criar uma sessão, você pode substituir qualquer um dos campos para adaptar a conversa a uma pessoa específica, sem alterar o avatar.
 
-### A voz {#the-voice}
+Se você omitir esses campos, os valores do avatar são usados como antes. Isso é totalmente compatível com integrações existentes.
 
-Há vozes prontas que você pode ouvir no portal do desenvolvedor. Aqui estão três:
-
-| | |
-| --- | --- |
-| `clara` | Suave e simpática |
-| `victoria` | Firme e profissional |
-| `vincent` | Calma e segura |
-
-Você também pode [criar ou clonar uma voz](/characters/custom-voice).
-
-## Mude para uma só chamada {#change-it-for-one-call}
-
-A personalidade e as primeiras palavras que você dá a um avatar são os padrões dele. Envie outras com uma sessão para cumprimentar alguém pelo nome ou informar o avatar sobre a conta da pessoa. O avatar em si não muda.
+Isso é útil quando você quer passar a cada chamada um contexto dinâmico e específico do usuário. Por exemplo, um único avatar de suporte pode cumprimentar cada pessoa pelo nome e se adaptar aos dados da conta:
 
 ::sample session-with-overrides
 
-```fields
-personality | string | optional | Como se comportar nesta chamada. Até 10.000 caracteres.
-startScript | string | optional | O que dizer primeiro. Até 2.000 caracteres.
+| Campo | Tipo | Descrição |
+| - | - | - |
+| `personality` | string (opcional) | Substitui o prompt de sistema do avatar nesta sessão. Máximo de 10.000 caracteres. |
+| `startScript` | string (opcional) | Substitui a mensagem de abertura do avatar nesta sessão. Máximo de 2000 caracteres. |
+
+> [!NOTE] Tempo de preparação
+> Sessões criadas com substituições de `personality` ou `startScript` podem demorar um pouco mais para chegar ao estado `READY` do que as que usam os padrões do avatar. Leve isso em conta na sua lógica de consulta.
+
+## Diretrizes para a imagem de referência {#reference-image-guidelines}
+
+Gere avatares expressivos a partir de uma única imagem, sem ajuste fino. Para obter os melhores resultados:
+
+* **Qualquer estilo visual funciona**: humanos fotorrealistas, mascotes animados, personagens de marca estilizados
+* Use imagens de alta qualidade e bem iluminadas
+* Garanta que o rosto esteja bem visível e centralizado
+* Evite imagens com várias pessoas ou obstruções
+* Proporção recomendada: 1088×704
+
+## Configuração de voz {#voice-configuration}
+
+Configure a voz do avatar com vozes predefinidas. Os avatares têm expressividade completa de conversa, com fala natural e sincronização labial. Alguns exemplos:
+
+| ID da voz | Nome | Estilo |
+| - | - | - |
+| `clara` | Clara | Suave, acolhedora |
+| `victoria` | Victoria | Firme, profissional |
+| `vincent` | Vincent | Experiente, com autoridade |
+
+```ts Node
+voice: {
+  type: 'runway-live-preset',
+  presetId: 'clara',
+}
 ```
 
-Mudar qualquer um dos dois pode fazer a sessão demorar um pouco mais para ficar pronta.
+```python Python
+voice={
+  'type': 'runway-live-preset',
+  'preset_id': 'clara',
+}
+```
 
-## Leia uma chamada depois {#read-a-call-afterwards}
+Ouça todas as vozes disponíveis no [portal do desenvolvedor](/console/keys). Você também pode [criar uma voz personalizada a partir de um prompt de texto ou clonar uma de uma amostra de áudio](/characters/custom-voice).
 
-O ID da sessão também é o ID da conversa, então salve-o. Depois da chamada, use-o para obter o que foi dito e um link para a gravação.
+## Transcrições e gravações das conversas {#conversation-transcripts-and-recordings}
+
+Depois que uma conversa termina, você pode ver a **transcrição** no [portal do desenvolvedor](/console/keys), abrindo o personagem e navegando pelas conversas anteriores.
+
+Se você criou a chamada com `POST /v1/realtime_sessions`, o ID de sessão retornado também é o ID de conversa que você usará depois na API de conversas. Ou seja, o `sessionId` da criação passa a ser o `conversationId` para obter a transcrição e a gravação.
+
+Para obter ou exportar transcrições por código, chame os endpoints de conversas da API pública (os formatos de resposta e exemplos dos SDKs estão na [referência da API](/api)):
+
+```text HTTP
+GET /v1/avatars/{id}/conversations
+GET /v1/avatars/{id}/conversations/{conversationId}
+```
+
+Use o endpoint de listagem para navegar pelas sessões anteriores de um personagem. Use o endpoint de detalhes para obter a `transcript` completa e, quando disponível, uma `recordingUrl` para baixar a gravação da conversa.
 
 ::sample conversation-transcript
 
-O link da gravação para de funcionar depois de 24 a 48 horas. Peça a conversa de novo para receber outro. Se não houver gravação, `recordingUrl` é null.
-
-> [!NOTE] Avise as pessoas antes
-> Transcrição e gravação são dados pessoais. Diga que você as guarda antes de a chamada começar e leia [Dados e retenção](/policies/data-and-retention).
+A `recordingUrl` é temporária. Se ela tiver expirado, consulte a conversa novamente para obter uma nova URL de download.

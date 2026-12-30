@@ -1,13 +1,11 @@
 ---
-outdated: true
 title: Ad Localization
-summary: Passe o texto de um anúncio em imagem para outro idioma e mantenha o design.
+summary: A receita Ad Localization localiza uma imagem de anúncio existente para um idioma de destino, preservando o visual criativo e o layout e adaptando a mensagem na tela.
 type: recipe
 updated: 2026-12-30
 related:
-  - /recipes/reference-media: Prepare seu anúncio
-  - /recipes/marketing-stock-image: Crie uma imagem nova
-  - /guides/image: Edite uma imagem com um prompt
+  - /recipes/marketing-stock-image: imagens de banco alinhadas à marca
+  - /recipes/product-campaign-image: visuais de campanha a partir de uma foto de produto
 ---
 
 ```facts
@@ -19,32 +17,35 @@ Versão: `2026-06`
 
 ::playground
 
-## O que você recebe {#what-you-get}
+A receita **Ad Localization** localiza uma imagem de anúncio existente para um idioma de destino. Forneça um anúncio de referência e um código `targetLanguage`: a receita retorna uma versão localizada que mantém o visual criativo e o layout e adapta o texto na tela.
 
-O mesmo anúncio, com as palavras no novo idioma. A imagem e o layout continuam como estavam.
+## Como funciona {#how-it-works}
 
-> [!WARNING] Confira as palavras
-> Peça a alguém que leia o idioma para conferir o texto antes de publicar, sobretudo preços e avisos legais.
+Forneça a `referenceImage` do anúncio a localizar e um código `targetLanguage` em estilo ISO (por exemplo, `ja` para japonês ou `es` para espanhol). A receita retorna uma tarefa, e você aguarda por ela para obter a imagem localizada.
 
-## Escolha suas entradas {#choose-your-inputs}
+## Entradas {#inputs}
 
-```fields
-referenceImage | object | required | O anúncio a traduzir.
-targetLanguage | string | required | Um código de idioma, como `ja`, `es`, `fr`, `de`, `ko`, `pt`, `ar`, `zh` ou `zh-Hant`. Escreva `ja`, não "Japanese".
-version | string | required | `2026-06` ou `unsafe-latest`.
-```
+| Entrada | Obrigatório | Descrição |
+| - | - | - |
+| `version` | Sim | Versão do fluxo. Use uma versão datada como `2026-06` para fixar o comportamento ou `unsafe-latest` para acompanhar a versão estável mais recente. |
+| `referenceImage` | Sim | Imagem do anúncio de referência a localizar, como `{ uri }`. |
+| `targetLanguage` | Sim | Código do idioma de destino, por exemplo `ja`, `es`, `zh`, `zh-Hant`, `fr`, `de`, `ko`, `pt`, `ar` e outros aceitos pela receita. |
 
-## Execute {#run-it}
+`uri` aceita uma URL HTTPS, uma URI de upload da Runway ou uma [URI de dados](/assets/inputs#images).
+
+## Exemplo {#example}
 
 ::sample ad-localization
 
-Para vários idiomas, envie uma requisição para cada um. Elas podem [rodar ao mesmo tempo](/guides/limits).
+Os exemplos com SDK aguardam a saída pronta. Com cURL, consulte `GET /v1/tasks/{id}` para obter o status e a URL da imagem de saída: veja [Como usar a API](/guides/using-the-api).
 
-## Consiga um resultado melhor {#get-a-better-result}
+## Dicas para melhores resultados {#tips-for-best-results}
 
-- Use a maior versão do anúncio que você tiver, com texto fácil de ler.
-- Letras simples com bom contraste funcionam melhor do que letras decoradas.
+* Use um anúncio original em alta resolução, com texto legível na tela.
+* Escolha o `targetLanguage` correspondente ao mercado de destino. Os códigos são em estilo ISO (por exemplo, `ja`, não `Japanese`).
+* Anúncios com tipografia clara e bom contraste são localizados com mais confiabilidade do que layouts muito estilizados.
+* Veja orientações sobre imagens de entrada nas [diretrizes para mídia de referência](/recipes/reference-media).
 
-## Quanto custa {#what-it-costs}
+## Referência {#reference}
 
-Cada idioma é uma imagem, a 21 créditos ou US$ 0,21.
+- [Referência da API Ad Localization](/api/ad-localization): veja o esquema completo de solicitação e resposta no explorador interativo.

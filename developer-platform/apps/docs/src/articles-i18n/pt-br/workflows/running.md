@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Rode um workflow
-summary: Envie o ID de uma versão com suas entradas, espere a execução e confira todas as saídas.
+title: Como executar um Workflow
+summary: Execute um Workflow publicado da Runway com uma única solicitação à API. Defina as entradas pelo ID do nó, aguarde a execução e leia as saídas, os erros por nó e o custo.
 type: guide
 updated: 2026-12-30
 related:
@@ -10,65 +9,78 @@ related:
   - /assets/outputs: Salve os arquivos
 ---
 
-## Encontre os IDs das entradas {#find-your-input-ids}
+Depois de [publicar um Workflow](/workflows/publishing), execute-o chamando `POST /v1/workflows/{id}` com o ID da versão (o **Endpoint ID** no portal do desenvolvedor). A solicitação inicia uma execução e retorna o ID dela. Depois, consulte `GET /v1/workflow_invocations/{id}` ou use a função de espera do SDK até a execução terminar. `GET /v1/tasks/{id}` não retorna execuções de Workflows.
 
-Sua requisição identifica cada entrada pelo ID do nó. Copie-os da página da versão no portal do desenvolvedor ou leia-os com `GET /v1/workflows/{id}`. Uma entrada é assim:
+## Encontre os IDs dos nós de entrada {#find-the-input-node-ids}
+
+Uma solicitação define uma entrada pelo ID do nó e pela chave de saída dele: `prompt` para entradas de texto e `image`, `video` ou `audio` para entradas de mídia.
+
+A página da versão no portal do desenvolvedor lista o ID do nó de cada entrada exposta. Você também pode lê-los em `GET /v1/workflows/{id}`, que retorna o grafo publicado. Uma entrada está exposta, a menos que tenha `exposedToApp: false`, e a chave é o nome em `nodeOutputs` do nó:
 
 ::sample workflow-input-node
 
-Aqui, o ID do nó é o `id`, e a chave a enviar é `prompt`. Outros nós usam `image`, `video` ou `audio`.
+## Execute um Workflow {#run-a-workflow}
 
-## Inicie uma execução {#start-a-run}
+Passe os valores em `nodeOutputs`. As entradas omitidas usam o valor salvo no grafo.
+
+| Valor | Proporção | Uso |
+| - | - | - |
+| Primitivo | `{ "type": "primitive", "value": … }` | Entradas de texto |
+| Mídia | `{ "type": "image" \| "video" \| "audio", "uri": … }` | Imagens, vídeo e áudio. `uri` aceita uma URL HTTPS, uma URI de upload da Runway ou uma [URI de dados](/assets/inputs) em base64 de até 5 MB. |
+
+A API não rejeita um ID de nó ou chave que não corresponda a uma entrada; a execução usa o valor salvo. Copie os IDs da página da versão.
 
 ::sample run-workflow-guide
 
-| Tipo | O que enviar |
-| --- | --- |
-| Texto | `type` é `primitive`, e o texto vai em `value` |
-| Imagem, vídeo ou áudio | `type` é `image`, `video` ou `audio`, e o link vai em `uri` |
+Por padrão, as funções de espera desistem após 10 minutos. Um grafo com várias etapas de vídeo pode demorar mais, então passe um `timeout` maior: em milissegundos no Node, em segundos no Python. Ao esgotar o tempo, elas lançam `WorkflowInvocationTimedOutError` no Node e `WorkflowInvocationTimeoutError` no Python; a execução continua, e você pode seguir consultando.
 
-Uma entrada que você deixa de fora usa o valor salvo no workflow.
+## Status da execução {#invocation-status}
 
-> [!WARNING] Um ID errado não gera erro
-> Se um ID ou uma chave não corresponder a uma entrada, a execução usa o valor salvo e segue em frente. Confira os IDs se um resultado ignorar o que você enviou.
+| Status | Significado |
+| - | - |
+| `PENDING` | A execução está na fila. |
+| `THROTTLED` | A execução está na fila e ainda não começou. Trate como `PENDING`. |
+| `RUNNING` | O grafo está em execução. `progress` sobe de 0 a 1. |
+| `SUCCEEDED` | Nenhum outro nó pode ser executado. Nós individuais ainda podem ter falhado ou sido ignorados; veja [Execuções parciais](#partial-runs). |
+| `FAILED` | A execução parou por completo, em geral porque o grafo não pôde começar. Leia `failure` e, quando houver, `failureCode`. |
 
-## Espere terminar {#wait-for-it}
+Não consulte mais de uma vez a cada cinco segundos. As funções de espera do SDK retornam quando a execução é concluída com sucesso e lançam `WorkflowInvocationFailedError` quando ela falha.
 
-Consulte `/v1/workflow_invocations/{id}` a cada cinco segundos, com o ID que você recebeu. `/v1/tasks/{id}` não encontra execuções.
+## Execuções parciais {#partial-runs}
 
-| Status | O que significa |
-| --- | --- |
-| `PENDING` | Esperando para começar |
-| `THROTTLED` | Esperando uma vaga. Não há nada a fazer. |
-| `RUNNING` | Em andamento. `progress` vai de 0 a 1. |
-| `SUCCEEDED` | Todos os nós que podiam rodar terminaram. Alguns podem ter falhado. |
-| `FAILED` | A execução inteira parou. Leia `failure` e `failureCode`. |
-
-Os SDKs param de esperar depois de dez minutos, mas a execução continua. O exemplo espera mais, porque várias etapas de vídeo podem levar mais tempo que isso.
-
-## Confira todas as saídas {#check-every-output}
-
-Uma execução pode dar certo mesmo quando um dos nós falhou. Os nós que dependem dele são pulados.
+Uma execução é bem-sucedida quando nenhum outro nó pode ser executado, então um nó pode falhar, por exemplo por um prompt moderado ou uma queda do provedor, e a execução como um todo ter sucesso. Os nós depois de um nó com falha não são executados, nem um nó sem uma entrada obrigatória. Não confie só em `status`: verifique `nodeErrors` e se `output` tem todos os nós esperados.
 
 ::sample workflow-partial-run
 
-- `nodeErrors` lista os nós que falharam, mas não os que foram pulados.
-- `output` tem os arquivos, listados por nó. Confira se todos os nós que você espera estão lá.
+`nodeErrors` lista só os nós que falharam, não os ignorados depois deles. `failureCode` usa os mesmos códigos das [falhas de tarefas](/errors/task-failures) e pode estar ausente.
 
-Os links funcionam de 24 a 48 horas, então [salve os arquivos](/assets/outputs). Consulte a execução de novo para receber links novos.
+## Leia as saídas {#read-the-outputs}
 
-## Quanto custa uma execução {#what-a-run-costs}
+`output` associa IDs de nós a listas de URLs das saídas que você expôs ao publicar. Durante a execução, inclui os nós expostos que já terminaram.
 
-Você paga por cada nó que roda, pelo preço normal, com seus créditos de desenvolvedor. O workflow em si é gratuito. Quando todos os nós terminam, `cost.credits` traz o total. Adicione [tags de requisição](/usage/request-tags) para ver o custo por cliente ou equipe.
+Essas URLs expiram em 24–48 horas. Busque a execução de novo para obter URLs novas e baixe os arquivos para o seu próprio armazenamento em vez de expor as URLs no produto. Veja [Saídas](/assets/outputs).
 
-## Pare uma execução {#stop-a-run}
+## Cost {#cost}
 
-Envie `DELETE /v1/tasks/{id}` com o ID da execução. Nenhum nó novo começa, mas você ainda paga pelos que já começaram. Depois disso, consultar a execução retorna `404`.
+Uma execução usa os créditos do Runway Dev, não os do workspace do app da Runway. Cada nó executado é cobrado pelo próprio preço, sem cobrança à parte pelo Workflow. Quando todos os nós terminam, `cost.credits` informa o total em uma execução `SUCCEEDED` ou `FAILED`. Até lá, ele é omitido; se estiver ausente, busque a execução de novo. Veja as tarifas dos modelos em [Preços](/guides/pricing).
 
-## Se uma requisição falhar {#if-a-request-fails}
+## Tags de requisição {#request-tags}
 
-| Você recebe | Por quê |
-| --- | --- |
-| `404` ao iniciar uma execução | A versão foi excluída ou é de outro projeto |
-| `400` ao iniciar uma execução | Um arquivo não pôde ser lido ou é [grande demais](/assets/inputs), ou um nó usa um modelo que não existe mais. Mude o nó no app e publique de novo. |
-| `404` ao consultar uma execução | Ela foi parada ou excluída, ou nunca existiu |
+Você pode definir tags personalizadas no cabeçalho `X-Runway-Tags` da execução para atribuir os créditos a uma equipe, um ambiente ou um projeto. Toda geração iniciada pelo Workflow herda essas tags. Veja [Tags de requisição](/usage/request-tags).
+
+## Cancele uma execução {#cancel-an-invocation}
+
+Para interromper uma execução `RUNNING`, chame `DELETE /v1/tasks/{id}` com o ID dela ou `client.tasks.delete()` nos SDKs. Nenhum nó novo começa, mas os que já começaram ou estão na fila ainda são executados e cobrados.
+
+## Erros {#errors}
+
+* `POST /v1/workflows/{id}` retorna `404` se a versão não existir, tiver sido excluída ou tiver sido publicada em um projeto diferente do da sua chave de API.
+* `POST /v1/workflows/{id}` retorna `400` se um nó do grafo publicado usar um modelo que não está mais disponível. Substitua o nó no app da Runway e publique uma nova versão.
+* `POST /v1/workflows/{id}` retorna `400` se uma mídia de entrada não puder ser obtida ou passar dos [limites de entrada](/assets/inputs).
+* `GET /v1/workflow_invocations/{id}` retorna `404` se a execução não existir ou tiver sido cancelada ou excluída. Não há um status `CANCELLED` para consultar.
+
+Veja em [Erros HTTP](/errors/errors) os códigos que todo endpoint pode retornar.
+
+## Referência {#reference}
+
+- [Referência da API de Workflows](/api/run-workflow): veja os esquemas completos de solicitação e resposta no explorador interativo.

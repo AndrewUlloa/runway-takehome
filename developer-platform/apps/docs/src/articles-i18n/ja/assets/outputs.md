@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: 出力を保存する
-summary: 完成したファイルのリンクは、24～48時間で使えなくなります。タスクが成功したら、すぐに各ファイルをダウンロードしてください。
+title: APIの出力形式
+summary: Runway Devの出力形式とレスポンスについて説明します。AI生成リクエストで得られる動画、画像、メタデータの扱い方を確認できます。
 type: concept
 updated: 2026-12-30
 related:
@@ -9,35 +8,22 @@ related:
   - /guides/professional-outputs: ProRes、連番画像、HDRで書き出す
 ---
 
-## ファイルの場所 {#where-the-file-is}
-
-タスクが成功すると、`output`に1つ以上のリンクが入ります。
+タスクが成功すると、`GET /v1/tasks/:id`エンドポイントは次のようなレスポンスを返します。
 
 ::sample finished-task
 
-各リンクはキーなしで開けます。そのため、ユーザーには見せないでください。いずれ使えなくなるうえ、それまではリンクを持つ人なら誰でも開けます。
+`output`メンバーには、生成結果へのURLが1つ以上含まれます。
 
-## 自分のストレージに保存する {#save-it-to-your-own-storage}
+これらのURLは一時的なもので、APIにアクセスしてから24～48時間以内に失効します。このエンドポイントのデータをダウンロードし、独自のストレージに保存してください。URLは失効するため、製品で直接公開しないでください。
 
-1. 状態が`SUCCEEDED`になったら、`output`のリンクをすべてダウンロードします。
-2. タスクIDを名前に入れて、ファイルを自分のバケットに保存します。
-3. ユーザーには自分のコピーを配信します。
+## HappyWan Primeの4K動画 {#happywan-prime-4k-video}
 
-リンクの期限が切れた場合は、IDでタスクをもう一度取得すると新しいリンクが得られます。ただし、これを保存の代わりにしないでください。
+[HappyWan Primeの4K](/models/happywan_prime#happywan-prime-4k-output)では、SDRとHDRのどちらでも、元の10ビットHEVC（H.265）のMP4が返されます。色のメタデータを保持するため、`output`からファイルをダウンロードしてください。変換タスクは不要です。4KではMOVを選べません。
 
-## できあがるもの {#what-you-get}
+ビット深度だけではHDRかどうかを判断できません。ファイルの色のメタデータを確認し、HEVC対応のプレーヤーとHDRディスプレイでHDR出力を確認してください。ブラウザのプレビューでは、全範囲を再現できないことがあります。`auto_4k`の場合は、`3840:2160`と決めつけず、返されたファイルから寸法を読み取ってください。
 
-| | |
-| --- | --- |
-| 動画 | MP4。[プロ向けの形式](/guides/professional-outputs)を指定した場合を除きます。 |
-| 画像 | 画像ごとに1つのリンク。レイヤー対応モデルでは、レイヤーごとに1つです。 |
-| 読み上げ、音楽、効果音 | 1つの音声ファイル |
-| 3D | 1つのGLBファイル |
+## 3Dメッシュ {#3d-meshes}
 
-## HappyWan Primeの4K {#4k-from-happywan-prime}
+Trellis 2（`trellis_2`）、Tripo H3.1（`tripo3d_h3_1`）、Hunyuan 3D 3.1 Pro（`hunyuan_3d_3_1_pro`）は、成功したタスクの`output`配列に1つのGLBメッシュを返します。上記の有効期限の注意に従い、GLBを独自のストレージにダウンロードしてください。
 
-[HappyWan Prime](/models/happywan_prime)は、4Kの場合、標準の動画でもHDRの動画でも10ビットのHEVCファイルを返します。変換すると色の情報が失われることがあるため、元のファイルを残してください。`auto_4k`を使う場合、サイズはファイル自体から読み取ります。HDRを確認するには、HDRに対応したプレーヤーと画面を使ってください。
-
-## 3Dファイル {#3d-files}
-
-[Trellis 2](/models/trellis_2)は必ずテクスチャを付けます。[Tripo H3.1](/models/tripo3d_h3_1)と[Hunyuan 3D 3.1 Pro](/models/hunyuan_3d_3_1_pro)は、形状だけを返すこともできます。OBJやFBXは選べないため、必要な場合はGLBを変換してください。
+Trellisはテクスチャ付きのメッシュを生成します。TripoとHunyuanは、リクエストの設定に応じて、テクスチャ付きのメッシュまたはテクスチャなしのジオメトリを生成できます。これらのエンドポイントでは、OBJ、FBX、`outputFormat`の選択は利用できません。[3Dメッシュの生成](/guides/models#3d-mesh-generation)をご覧ください。

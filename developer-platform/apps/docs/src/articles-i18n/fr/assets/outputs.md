@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Enregistrer vos résultats
-summary: Les liens vers les fichiers terminés cessent de fonctionner après 24 à 48 heures. Téléchargez chaque fichier dès que la tâche réussit.
+title: Formats de sortie de l’API
+summary: Découvrez les formats de sortie et les réponses de Runway Dev : comment traiter les vidéos, les images et les métadonnées issues de vos requêtes de génération par IA.
 type: concept
 updated: 2026-12-30
 related:
@@ -9,35 +8,22 @@ related:
   - /guides/professional-outputs: Obtenez du ProRes, des séquences d’images et du HDR
 ---
 
-## Où se trouve le fichier {#where-the-file-is}
-
-Quand une tâche réussit, `output` contient un ou plusieurs liens.
+Une fois la tâche réussie, le point de terminaison `GET /v1/tasks/:id` renvoie une réponse de ce type :
 
 ::sample finished-task
 
-Chaque lien fonctionne seul, sans clé. C’est aussi pourquoi il ne faut pas le montrer à vos utilisateurs : il cesse de fonctionner et, d’ici là, toute personne qui l’a peut l’ouvrir.
+Le membre `output` contient une ou plusieurs URL pointant vers le résultat de votre génération.
 
-## Enregistrer dans votre propre stockage {#save-it-to-your-own-storage}
+Attention : ces URL sont éphémères et expirent dans les 24 à 48 heures suivant l’accès à l’API. Téléchargez les données et enregistrez-les dans votre propre stockage. Comme ces URL expirent, ne les exposez pas directement dans votre produit.
 
-1. Téléchargez chaque lien de `output` quand le statut passe à `SUCCEEDED`.
-2. Stockez le fichier dans votre propre bucket, avec l’ID de la tâche dans son nom.
-3. Servez votre copie à vos utilisateurs.
+## Vidéo 4K de HappyWan Prime {#happywan-prime-4k-video}
 
-Si un lien a expiré, interrogez de nouveau la tâche avec son ID pour en obtenir un autre. Ne comptez pas là-dessus pour le stockage.
+[HappyWan Prime en 4K](/models/happywan_prime#happywan-prime-4k-output) renvoie le MP4 HEVC (H.265) 10 bits d’origine, en SDR comme en HDR. Téléchargez le fichier depuis `output` pour conserver ses métadonnées de couleur. Aucune tâche de conversion n’est nécessaire. Le MOV n’est pas disponible en 4K.
 
-## Ce que vous obtenez {#what-you-get}
+La profondeur de couleur ne suffit pas à identifier le HDR. Vérifiez les métadonnées de couleur du fichier et utilisez un lecteur compatible HEVC et un écran HDR pour contrôler la sortie HDR. Un aperçu dans le navigateur peut ne pas restituer toute la plage. Avec `auto_4k`, lisez les dimensions dans le fichier renvoyé au lieu de supposer `3840:2160`.
 
-| | |
-| --- | --- |
-| Vidéo | Un MP4, sauf si vous demandez un [format professionnel](/guides/professional-outputs) |
-| Image | Un lien par image. Les modèles à calques en renvoient un par calque. |
-| Parole, musique et sons | Un fichier audio |
-| 3D | Un fichier GLB |
+## Maillages 3D {#3d-meshes}
 
-## La 4K avec HappyWan Prime {#4k-from-happywan-prime}
+Trellis 2 (`trellis_2`), Tripo H3.1 (`tripo3d_h3_1`) et Hunyuan 3D 3.1 Pro (`hunyuan_3d_3_1_pro`) renvoient un maillage GLB dans le tableau `output` de la tâche réussie. Téléchargez le GLB dans votre propre stockage en suivant les consignes d’expiration ci-dessus.
 
-[HappyWan Prime](/models/happywan_prime) renvoie un fichier HEVC 10 bits en 4K, pour la vidéo standard comme pour le HDR. Gardez le fichier d’origine, car une conversion peut perdre des données de couleur. Avec `auto_4k`, lisez la taille dans le fichier lui-même. Pour juger le HDR, utilisez un lecteur et un écran compatibles.
-
-## Fichiers 3D {#3d-files}
-
-[Trellis 2](/models/trellis_2) ajoute toujours des textures. [Tripo H3.1](/models/tripo3d_h3_1) et [Hunyuan 3D 3.1 Pro](/models/hunyuan_3d_3_1_pro) peuvent aussi renvoyer la forme seule. Il n’y a pas d’option OBJ ou FBX : convertissez le GLB si vous en avez besoin.
+Trellis génère des maillages texturés. Tripo et Hunyuan peuvent générer des maillages texturés ou une géométrie sans textures, selon les réglages de la requête. Ces points de terminaison ne proposent ni OBJ, ni FBX, ni choix d’`outputFormat`. Consultez [Génération de maillages 3D](/guides/models#3d-mesh-generation).

@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: 실패한 작업 해결하기
-summary: 작업의 failureCode를 확인하세요. 요청을 바꿔야 하는지, 다시 보내야 하는지 알 수 있습니다.
+title: 작업 실패 처리하기
+summary: Runway Dev의 작업 실패를 해결하세요. 흔한 생성 오류, 재시도 전략, 실패한 AI 동영상 요청을 처리하는 방법을 알아보세요.
 type: guide
 updated: 2026-12-30
 related:
@@ -10,55 +9,61 @@ related:
   - /assets/inputs: 보내는 파일의 한도
 ---
 
-## 코드 찾기 {#find-the-code}
+작업이 실패하면 [작업 조회 엔드포인트](/api/get-task)가 처리 중 발생한 문제를 나타내는 `failureCode`를 반환합니다.
 
-실패한 작업은 상태가 `FAILED`이고, `failure`에 메시지가, `failureCode`에 코드가 들어 있습니다. 프로그램에서는 코드를 사용하세요. 메시지는 바뀔 수 있습니다.
+## `SAFETY` 실패 {#safety-failures}
 
-## 다시 시도할 것 {#which-ones-to-retry}
+`SAFETY.`로 시작하는 실패 코드는 콘텐츠 검토로 인해 작업이 거부되었음을 나타냅니다. 콘텐츠 검토는 작업의 입력과 출력 모두에 대해 수행됩니다.
 
-터미널에서는 명령이 `Code:` 뒤에 코드를 출력합니다.
+실패 코드가 `SAFETY.INPUT.*` 형식이면 입력 중 하나에 지원할 수 없는 콘텐츠가 포함되어 있음을 나타냅니다. `SAFETY.OUTPUT.*` 형식이면 콘텐츠 검토에서 작업의 출력이 거부되었음을 나타냅니다.
 
-| 코드의 시작 부분 | 의미 | 다시 시도할까요? |
-| --- | --- | --- |
-| `SAFETY` | 프롬프트, 파일 또는 결과가 차단되었습니다 | 아니요. 먼저 내용을 바꾸세요. |
-| `INPUT_PREPROCESSING.SAFETY.TEXT` | 프롬프트가 차단되었습니다 | 아니요. 먼저 내용을 바꾸세요. |
-| `INPUT_PREPROCESSING.INTERNAL` | 검사 자체가 실패했습니다 | 예, 잠시 후 |
-| `INTERNAL.BAD_OUTPUT` | 결과의 품질이 충분하지 않았습니다 | 예, 프롬프트를 바꾼 뒤 |
-| `ASSET.INVALID` | 파일이 모델에 맞지 않습니다 | 아니요. 파일을 고치세요. |
-| `THIRD_PARTY.UNAVAILABLE` | 모델 제공업체가 중단되었습니다 | 예, 나중에 |
-| `INTERNAL` | Runway에서 문제가 발생했습니다 | 예, 잠시 후 |
+실패 코드의 끝부분은 거부된 원인으로 추정되는 항목을 나타냅니다. 예를 들어 `SAFETY.INPUT.TEXT`는 프롬프트 텍스트가 거부되었음을 나타냅니다. 여러 입력이 거부 대상이면 가장 먼저 검사된 입력에 대한 실패가 반환됩니다.
 
-## SAFETY {#safety}
+실패 코드의 세 번째 구성 요소가 정확하도록 최선을 다하지만 입력과 정확히 일치하지 않을 수 있습니다. 예를 들어 `promptText` 인수를 제공하지 않은 작업에서 `SAFETY.INPUT.TEXT` 실패를 받을 수 있습니다. 이 코드는 사용자에게 노출하지 말고 진단 메시지로만 취급하세요.
 
-Runway의 검사에서 요청이나 결과가 차단되었습니다. `SAFETY.INPUT`은 보낸 내용을, `SAFETY.OUTPUT`은 모델이 만든 내용을 뜻합니다. `TEXT` 같은 마지막 부분은 원인을 짐작하게 해 줍니다. 틀릴 수 있으므로 조사에만 쓰고 사용자에게는 보여 주지 마세요.
+> [!NOTE] 참고
+> 다른 실패와 달리 `SAFETY.INPUT.*` 실패에 대해서는 크레딧이 환불되지 않습니다.
 
-> [!WARNING] 차단된 입력에는 크레딧이 사용됩니다
-> 다른 실패에는 크레딧을 돌려주지만 `SAFETY.INPUT`에는 돌려주지 않습니다. 차단된 요청이 너무 많으면 [계정이 정지](/api-details/moderation)될 수도 있습니다.
+이러한 생성은 재시도하지 마세요.
 
-## INPUT_PREPROCESSING.SAFETY.TEXT {#input-preprocessing-safety-text}
+## `INTERNAL.BAD_OUTPUT` 실패 {#internal-bad-output-failures}
 
-모델이 실행되기 전에 프롬프트가 차단되었습니다. 바꾼 다음 다시 보내세요.
+`INTERNAL.BAD_OUTPUT.*` 형식의 실패 코드는 품질 또는 시스템 오류로 인해 내부 시스템에서 거부된 생성을 나타냅니다.
 
-## INPUT_PREPROCESSING.INTERNAL {#input-preprocessing-internal}
+이 범주에서 가장 흔한 실패는 `INTERNAL.BAD_OUTPUT.01`입니다. 흔한 원인은 다음과 같습니다.
 
-프롬프트가 아니라 검사 자체가 실패했습니다. 잠시 기다린 뒤 같은 요청을 보내세요.
+* 입력 미디어의 로고, 워터마크 또는 겹쳐진 텍스트
+* 텍스트 생성을 명시적으로 요청하는 프롬프트
+* 미디어 생성 프롬프트를 직접 제공하지 않고 작성해 달라고 요청하는 프롬프트(예: "...에 대한 프롬프트를 작성해 줘")
 
-## INTERNAL.BAD_OUTPUT {#internal-bad-output}
+이러한 생성은 재시도할 수 있으며, 위의 흔한 오류에 따라 프롬프트를 수정하면 성공할 수 있습니다.
 
-모델이 만든 결과가 Runway의 품질 검사를 통과하지 못했습니다. 가장 흔한 코드는 `INTERNAL.BAD_OUTPUT.01`입니다. 다음 원인이 있는지 살펴본 뒤 다시 시도하세요.
+## `INPUT_PREPROCESSING.SAFETY.TEXT` {#input-preprocessing-safety-text}
 
-- 보낸 이미지나 동영상 위에 로고, 워터마크, 글자가 있습니다.
-- 프롬프트가 화면 속에 글자를 넣어 달라고 합니다.
-- 프롬프트가 장면을 설명하지 않고 모델에게 프롬프트를 써 달라고 합니다.
+이 실패 코드는 입력 프롬프트 텍스트가 콘텐츠 검토 사유로 거부되었음을 나타냅니다.
 
-## ASSET.INVALID {#asset-invalid}
+이러한 생성은 재시도하지 마세요.
 
-파일이 이 모델에 맞지 않습니다. 크기, 길이, 비율을 모델 페이지와 비교해 확인하세요. 같은 파일은 또 실패합니다.
+## `INPUT_PREPROCESSING.INTERNAL` {#input-preprocessing-internal}
 
-## THIRD_PARTY.UNAVAILABLE {#third-party-unavailable}
+이 실패 코드는 콘텐츠 검토를 수행하는 중에 문제가 발생했음을 나타냅니다.
 
-이 모델을 운영하는 회사가 응답하지 못했습니다. 몇 분 기다리세요. 기다릴 수 없다면 다른 모델이나 [Model Router](/model-routers)를 사용하세요.
+이러한 생성은 재시도할 수 있지만 지연 시간을 두어야 합니다.
 
-## INTERNAL {#internal}
+## `ASSET.INVALID` {#asset-invalid}
 
-Runway에서 문제가 발생했습니다. 코드가 비어 있어도 같은 뜻입니다. 기다린 다음 요청을 다시 보내세요.
+제공한 입력(이미지, 동영상 등) 중 하나가 실행한 작업 유형에 적합하지 않습니다. 이는 제공한 미디어의 크기, 길이 또는 기타 속성에 문제가 있음을 나타내는 경우가 많습니다.
+
+입력에 문제가 있음을 나타내므로 이러한 오류는 재시도하지 마세요.
+
+## `THIRD_PARTY.UNAVAILABLE` {#third-party-unavailable}
+
+타사에서 제공하는 모델로 생성을 실행할 때 사용 불가 상태(예: 장애, 부하 제한 등)로 인해 타사가 출력을 제공하지 못할 수 있습니다.
+
+성공할 가능성이 낮으므로 이러한 오류는 즉시 재시도하지 마세요. 기다렸다가 생성을 재시도할 수 있습니다.
+
+## `INTERNAL` 또는 `null` 값 {#internal-or-a-null-value}
+
+`INTERNAL` 또는 정의되지 않은 값이나 null 값은 작업을 처리하는 중 내부 문제가 발생했음을 나타냅니다.
+
+이러한 생성은 재시도할 수 있지만 지연 시간을 두어야 합니다.

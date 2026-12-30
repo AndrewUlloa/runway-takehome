@@ -1,7 +1,6 @@
 ---
-outdated: true
-title: Corrija uma tarefa que falhou
-summary: Leia failureCode na tarefa. Ele diz se você deve mudar a requisição ou enviá-la de novo.
+title: Como tratar falhas de tarefas
+summary: Resolva falhas de tarefas no Runway Dev. Conheça os erros de geração comuns, as estratégias de nova tentativa e como tratar solicitações de vídeo com IA que falharam.
 type: guide
 updated: 2026-12-30
 related:
@@ -10,55 +9,61 @@ related:
   - /assets/inputs: Limites dos arquivos que você envia
 ---
 
-## Encontre o código {#find-the-code}
+Quando uma tarefa falha, o [endpoint de consulta de tarefa](/api/get-task) retorna um `failureCode` que indica o problema ocorrido no processamento.
 
-Uma tarefa que falhou tem o status `FAILED`, uma mensagem em `failure` e um código em `failureCode`. Use o código no seu programa. A mensagem pode mudar.
+## Falhas `SAFETY` {#safety-failures}
 
-## Quais tentar de novo {#which-ones-to-retry}
+Códigos de falha que começam com `SAFETY.` indicam que a tarefa foi rejeitada pela moderação de conteúdo, feita tanto nas entradas quanto nas saídas.
 
-No terminal, o comando mostra o código depois de `Code:`.
+Um código no formato `SAFETY.INPUT.*` indica que uma das entradas continha conteúdo considerado inaceitável. No formato `SAFETY.OUTPUT.*`, indica que a moderação de conteúdo rejeitou a saída da tarefa.
 
-| O código começa com | O que significa | Tentar de novo? |
-| --- | --- | --- |
-| `SAFETY` | O prompt, um arquivo ou o resultado foi bloqueado | Não. Mude-o antes. |
-| `INPUT_PREPROCESSING.SAFETY.TEXT` | O prompt foi bloqueado | Não. Mude-o antes. |
-| `INPUT_PREPROCESSING.INTERNAL` | A própria verificação falhou | Sim, após um intervalo |
-| `INTERNAL.BAD_OUTPUT` | O resultado não ficou bom o bastante | Sim, depois de mudar o prompt |
-| `ASSET.INVALID` | Um arquivo não serve para o modelo | Não. Corrija o arquivo. |
-| `THIRD_PARTY.UNAVAILABLE` | O fornecedor do modelo está fora do ar | Sim, mais tarde |
-| `INTERNAL` | Algo deu errado na Runway | Sim, após um intervalo |
+O final do código indica a origem provável da rejeição. `SAFETY.INPUT.TEXT`, por exemplo, indica que o texto do prompt foi rejeitado. Se várias entradas fossem rejeitadas, você receberia a falha da primeira testada.
 
-## SAFETY {#safety}
+Fazemos o possível para garantir a precisão do terceiro componente desses códigos, mas ele pode não corresponder exatamente às entradas. Você pode, por exemplo, receber uma falha `SAFETY.INPUT.TEXT` em uma tarefa sem o argumento `promptText`. Trate os códigos apenas como mensagens de diagnóstico, sem mostrá-los aos usuários.
 
-As verificações da Runway bloquearam a requisição ou o resultado. `SAFETY.INPUT` indica algo que você enviou. `SAFETY.OUTPUT` indica o que o modelo criou. A última parte, como `TEXT`, dá uma pista da origem. Ela pode estar errada, então use-a para investigar e não a mostre aos usuários.
+> [!NOTE] Observação
+> Diferentemente de outras falhas, os créditos não são reembolsados em falhas `SAFETY.INPUT.*`.
 
-> [!WARNING] Uma entrada bloqueada usa créditos
-> A Runway devolve os créditos em outras falhas, mas não em `SAFETY.INPUT`. Requisições bloqueadas demais também podem [suspender sua conta](/api-details/moderation).
+Você não deve repetir essas gerações.
 
-## INPUT_PREPROCESSING.SAFETY.TEXT {#input-preprocessing-safety-text}
+## Falhas `INTERNAL.BAD_OUTPUT` {#internal-bad-output-failures}
 
-O prompt foi bloqueado antes de o modelo rodar. Mude-o antes de enviar de novo.
+Códigos no formato `INTERNAL.BAD_OUTPUT.*` representam gerações rejeitadas pelos nossos sistemas internos por motivos de qualidade ou erro de sistema.
 
-## INPUT_PREPROCESSING.INTERNAL {#input-preprocessing-internal}
+A falha mais comum dessa categoria é `INTERNAL.BAD_OUTPUT.01`. Entre as causas comuns estão:
 
-A própria verificação falhou, não o seu prompt. Espere um momento e envie a mesma requisição.
+* Logotipos, marcas d’água ou texto sobreposto na mídia de entrada
+* Prompt com pedidos explícitos de geração de texto
+* Prompt que pede para escrever um prompt de geração de mídia em vez de fornecê-lo diretamente (por exemplo, "escreva um prompt para...")
 
-## INTERNAL.BAD_OUTPUT {#internal-bad-output}
+Você pode repetir essas gerações. Elas podem dar certo se os prompts forem corrigidos com base nos erros comuns acima.
 
-O modelo criou algo que não passou no controle de qualidade da Runway. O código mais comum é `INTERNAL.BAD_OUTPUT.01`. Procure estas causas e tente de novo:
+## `INPUT_PREPROCESSING.SAFETY.TEXT` {#input-preprocessing-safety-text}
 
-- A imagem ou o vídeo que você enviou tem um logotipo, uma marca-d’água ou texto por cima.
-- O prompt pede texto na imagem.
-- O prompt pede que o modelo escreva um prompt, em vez de descrever a cena.
+Este código indica que o texto do prompt foi rejeitado por motivos de moderação de conteúdo.
 
-## ASSET.INVALID {#asset-invalid}
+Você não deve repetir essas gerações.
 
-Um arquivo não serve para este modelo. Compare tamanho, duração e proporção com a página do modelo. O mesmo arquivo vai falhar de novo.
+## `INPUT_PREPROCESSING.INTERNAL` {#input-preprocessing-internal}
 
-## THIRD_PARTY.UNAVAILABLE {#third-party-unavailable}
+Este código indica que houve um problema ao realizar a moderação de conteúdo.
 
-A empresa que opera este modelo não conseguiu responder. Espere alguns minutos. Se não puder esperar, use outro modelo ou um [Model Router](/model-routers).
+Você pode repetir essas gerações, mas deve adicionar um intervalo.
 
-## INTERNAL {#internal}
+## `ASSET.INVALID` {#asset-invalid}
 
-Algo deu errado na Runway. Um código vazio significa o mesmo. Espere e envie a requisição de novo.
+Uma das entradas fornecidas (imagem, vídeo etc.) não é aceitável para o tipo de tarefa executado. Isso costuma indicar um problema nas dimensões, na duração ou em outras propriedades da mídia.
+
+Não repita em caso desses erros, pois eles indicam um problema nas suas entradas.
+
+## `THIRD_PARTY.UNAVAILABLE` {#third-party-unavailable}
+
+Ao executar uma geração com um modelo de terceiros, é possível que o terceiro não consiga entregar uma saída por indisponibilidade (por exemplo, uma interrupção, descarte de carga etc.).
+
+Não repita imediatamente em caso desses erros, pois é improvável que dê certo. Você pode aguardar e repetir as gerações.
+
+## `INTERNAL` ou um valor `null` {#internal-or-a-null-value}
+
+`INTERNAL`, ou um valor indefinido ou nulo, indica que houve um problema interno no processamento da tarefa.
+
+Você pode repetir essas gerações, mas deve adicionar um intervalo.
