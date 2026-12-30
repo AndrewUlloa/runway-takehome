@@ -10,9 +10,11 @@ import { CATEGORIES } from "../../releases/changes";
 interface Props {
   lang?: Lang;
   current: "Releases" | "Changelog";
+  /** Categories that only this list has. */
+  more?: readonly string[];
 }
 
-const { lang = "en", current } = Astro.props;
+const { lang = "en", current, more = [] } = Astro.props;
 const t = translator(lang);
 const TABS = [
   { label: "Releases", href: ROUTES.releases },
@@ -26,10 +28,10 @@ const TABS = [
   ))}
 </nav>
 <div class="filters" role="group" aria-label={t("Category")}>
-  {["All", ...CATEGORIES].map((label) => (
+  {["All", ...CATEGORIES, ...more].map((label) => (
     <button type="button" class="filter" data-filter={label} aria-pressed={label === "All" ? "true" : "false"}>
       <Check aria-hidden size={16} strokeWidth={1.5} />
-      {t(label)}
+      {more.includes(label) ? label : t(label)}
     </button>
   ))}
 </div>

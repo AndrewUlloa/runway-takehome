@@ -11,6 +11,7 @@ import { MenuLinks } from "@repo/shared/MenuLinks";
 import { ThemeSwitch } from "@repo/shared/ThemeSwitch";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
 import { ArrowUpRight } from "lucide-react";
+import { SITE_NAV } from "../content/site-nav";
 import Base from "./Base.astro";
 import "../styles/blog.css";
 
@@ -33,7 +34,6 @@ const card = {
   art: artOf(art, `${title}. Blog. Runway Dev`),
   built: true,
 };
-const SITE_NAV = ["Models", "API reference", "Releases"];
 ---
 
 <Base title={draft ? `${title} · Draft` : title} description={description} card={card}>
@@ -46,8 +46,7 @@ const SITE_NAV = ["Models", "API reference", "Releases"];
         <Lockup />
       </a>
       <nav class="site-nav" aria-label="Site">
-        <a href={ROUTES.quickstart}>Docs</a>
-        {SITE_NAV.map((label) => <span>{label}</span>)}
+        {SITE_NAV.map(({ label, path }) => <a href={path}>{label}</a>)}
       </nav>
       <div class="site-actions">
         <a class={buttonVariants()} data-slot="button" href={ROUTES.playground}>

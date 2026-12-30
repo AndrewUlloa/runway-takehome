@@ -29,7 +29,7 @@ const showConcept = lang === "en";
   <div class="releases">
     <h1>{t("Releases")}</h1>
     <p class="summary">{t("What is new and what to do about it.")}</p>
-    <Browse lang={lang} current="Releases" />
+    <Browse lang={lang} current="Releases" more={showConcept ? ["Engineering"] : []} />
     <ul class="release-cards">
       {showConcept && (
         <li class="release-card" data-category="Engineering">

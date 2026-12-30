@@ -23,9 +23,11 @@ import { Combobox } from "@repo/shared/ui/combobox";
 import { Dialog } from "@repo/shared/ui/dialog";
 import { Input } from "@repo/shared/ui/field";
 import { ChevronsUpDown, Plus } from "lucide-react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
 import { useOnline } from "../../playground/hooks";
+import { overviewOf } from "../team/roles";
 import { setQuery } from "../use-query";
 
 const REQUEST_MS = 900;
@@ -84,7 +86,16 @@ export const ProjectSwitcher = localized(function ProjectSwitcher() {
     <>
       {isTeam(state) && (
         <span className="project-organization">
-          <span className="truncate">{organizationOf(state).name}</span>
+          <Link
+            className="truncate"
+            href={to(
+              overviewOf(state) === "one"
+                ? ROUTES.organization
+                : ROUTES.overview,
+            )}
+          >
+            {organizationOf(state).name}
+          </Link>
           <span aria-hidden>/</span>
         </span>
       )}
