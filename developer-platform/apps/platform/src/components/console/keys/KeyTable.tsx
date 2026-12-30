@@ -8,16 +8,8 @@ import { daysUntil, rotationOf } from "@repo/shared/sim/rotation";
 import { environmentName } from "@repo/shared/sim/settings";
 import type { DemoState } from "@repo/shared/sim/store";
 import { Badge } from "@repo/shared/ui/badge";
-import { buttonVariants } from "@repo/shared/ui/button-variants";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@repo/shared/ui/dropdown-menu";
-import { Ban, Ellipsis, RefreshCw } from "lucide-react";
-import { useOnline } from "../../playground/hooks";
-import { openInPlace, setQuery } from "../use-query";
+import { openInPlace } from "../use-query";
+import { KeyMenu } from "./KeyMenu";
 import { hasExpired, statusOf } from "./words";
 
 /** The badge, and the two lines under "Expires". `phone` is the one line that
@@ -74,19 +66,14 @@ export function describe(key: ApiKey, capped: boolean, text: Text) {
   return { ...badge, expiry: day(expiresAt), detail, phone: detail };
 }
 
-/** Not while it already has two keys that someone may use. */
-export const canRotate = (item: ApiKey) => {
-  const now = Date.now();
-  const rotation = rotationOf(item, now);
-  return !hasExpired(item, now) && (!rotation || rotation.copiedAt === null);
-};
-
 export function KeyTable({
   state,
   keys,
   read,
   spent,
   example,
+  onCopied,
+  onRename,
   onDisable,
 }: {
   state: DemoState;
@@ -96,11 +83,13 @@ export function KeyTable({
   spent: ReadonlyMap<string, number>;
   /** Set when these aren't the visitor's own keys. */
   example?: ListExampleId;
-  /** Left out for people who can't change keys. */
+  /** Null when the browser didn't allow it. */
+  onCopied: (message: string | null) => void;
+  /** These are left out for people who can't change keys. */
+  onRename?: (key: ApiKey) => void;
   onDisable?: (key: ApiKey) => void;
 }) {
   const { t, to, ago, number } = useText();
-  const online = useOnline();
   const team = isTeam(state);
   return (
     <table className="keys">
@@ -180,41 +169,12 @@ export function KeyTable({
                 </td>
               )}
               <td data-cell="more">
-                {item.disabledAt === null && onDisable && (
-                  <DropdownMenu>
-                    <DropdownMenuTrigger
-                      aria-label={t("More actions for {name}", {
-                        name: item.name,
-                      })}
-                      className={buttonVariants({ size: "icon" })}
-                      data-slot="button"
-                      id={`more-${item.id}`}
-                    >
-                      <Ellipsis aria-hidden size={16} strokeWidth={1.5} />
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent>
-                      {canRotate(item) && (
-                        <DropdownMenuItem
-                          disabled={!online}
-                          onClick={() =>
-                            setQuery({ key: item.id, rotate: "" }, true)
-                          }
-                        >
-                          <RefreshCw aria-hidden size={16} strokeWidth={1.5} />
-                          {t("Rotate")}
-                        </DropdownMenuItem>
-                      )}
-                      <DropdownMenuItem
-                        disabled={!online}
-                        onClick={() => onDisable(item)}
-                        variant="destructive"
-                      >
-                        <Ban aria-hidden size={16} strokeWidth={1.5} />
-                        {t("Disable")}
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                )}
+                <KeyMenu
+                  item={item}
+                  onCopied={onCopied}
+                  onDisable={onDisable}
+                  onRename={onRename}
+                />
               </td>
             </tr>
           );
