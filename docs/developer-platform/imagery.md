@@ -96,6 +96,16 @@ The project folder adds Content Credentials (C2PA) to image copies. The pixels d
 
 A page without a translated title uses the English image.
 
+### The demo site
+
+`imagery/pages.site.json` lists the 182 docs images of the demo site, with each page's own title in five languages. To draw the four translations:
+
+```sh
+node imagery/render.mjs out --pages pages.site.json --langs ja,ko,fr,pt-br --small
+```
+
+`--small` makes files of about 55 KB, a third of the usual size, with no visible loss. A model's name and version never split across two lines, and neither does a Japanese word after an English name.
+
 ## Shared creations and gifts
 
 `share.mjs` makes these on request, without a browser or GPU. `createShareHandler({ load })` returns a web-standard handler for `/og/share/{id}?lang=ja`. The caller supplies `load(id)`.

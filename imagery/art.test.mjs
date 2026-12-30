@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
-import { artFor, GROUPS, TYPES } from "./art.mjs";
+import { artFor, breaks, GROUPS, TYPES } from "./art.mjs";
 
 const read = (f) => JSON.parse(readFileSync(new URL(f, import.meta.url)));
 const pages = read("pages.json");
@@ -36,4 +36,17 @@ test("no two pages share a picture", () => {
     assert.ok(!seen.has(key), `${p.slug} matches ${seen.get(key)}`);
     seen.set(key, p.slug);
   }
+});
+
+test("titles break around names, not inside them", () => {
+  assert.equal(breaks("avec Kling 4.5 avant"), "avec Kling\u00a04.5 avant");
+  assert.equal(
+    breaks("이제 Runway Dev에서 Nano Banana 3을"),
+    "이제 Runway\u00a0Dev에서 Nano\u00a0Banana\u00a03을",
+  );
+  assert.equal(
+    breaks("Charactersクイックスタート"),
+    "Characters\u200bクイックスタート",
+  );
+  assert.equal(breaks("各APIキー"), "各APIキー");
 });

@@ -1,5 +1,6 @@
-// node imagery/render.mjs <out-dir> [--only slug] [--loop slug] [--loops] [--resume] [--shard 1/3] [--pages file.json]
+// node imagery/render.mjs <out-dir> [--only slug] [--loop slug] [--loops] [--resume] [--shard 1/3] [--pages file.json] [--langs ja,ko] [--small]
 // Draws card (16:9) and Open Graph (1200x630) images for every page in pages.json.
+// --langs draws only the Open Graph images in those languages. --small makes them about a third of the size.
 import { execFileSync } from "node:child_process";
 import {
   existsSync,
@@ -24,6 +25,8 @@ const flag = (name) => {
 const only = flag("--only");
 const loop = flag("--loop");
 const loops = loop || process.argv.includes("--loops");
+const langs = flag("--langs")?.split(",");
+const small = process.argv.includes("--small");
 const resume = process.argv.includes("--resume");
 const [shard, shards] = (flag("--shard") ?? "1/1").split("/").map(Number);
 // The drift is slow, so 60 frames are drawn and blended to 24 frames per second.
@@ -83,7 +86,7 @@ page.on("pageerror", (e) => {
 await page.setContent(`<style>${css}</style><div id="root"></div>`);
 await page.addScriptTag({
   type: "module",
-  content: `${read("art.mjs")}\nwindow.art={draw,artFor};`,
+  content: `${read("art.mjs")}\nwindow.art={draw,artFor,breaks};`,
 });
 await page.waitForFunction(() => window.art);
 
@@ -112,7 +115,15 @@ async function mount(kind, entry, lang) {
         const title = entry.title[lang];
         // An English name keeps Latin spacing on Japanese and Korean images.
         const script = /[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/.test(title);
-        add("h1", "", { textContent: title, lang: script ? lang : "en" }, text);
+        add(
+          "h1",
+          "",
+          {
+            textContent: window.art.breaks(title),
+            lang: script ? lang : "en",
+          },
+          text,
+        );
         add("p", "kind", { textContent: label }, text);
       }
       root.replaceChildren(el);
@@ -255,21 +266,27 @@ function encode(frames, overlay, path) {
   renameSync(partial, path);
 }
 
-const shot = (id, path) =>
-  page.locator(id).screenshot({ path, type: "jpeg", quality: 86 });
+const shot = async (id, path) => {
+  if (!small)
+    return page.locator(id).screenshot({ path, type: "jpeg", quality: 86 });
+  const { default: sharp } = await import("sharp");
+  await sharp(await page.locator(id).screenshot())
+    .jpeg({ quality: 72, mozjpeg: true })
+    .toFile(path);
+};
 for (const entry of pages) {
   if (only && entry.slug !== only) continue;
   const name = entry.slug.replaceAll("/", "-");
   mkdirSync(out, { recursive: true });
   if (loops) {
     if ((loop && loop !== entry.slug) || entry.plain) continue;
-    const langs = Object.keys(entry.title);
+    const titled = Object.keys(entry.title);
     const file = (lang) => join(out, `${name}-og-${lang}.mp4`);
-    if (resume && langs.every((lang) => existsSync(file(lang)))) continue;
+    if (resume && titled.every((lang) => existsSync(file(lang)))) continue;
     const frames = join(out, `.${name}-frames`);
     mkdirSync(frames, { recursive: true });
     const frame = (i) => join(frames, `${String(i).padStart(4, "0")}.jpg`);
-    await mount("og", entry, langs[0]);
+    await mount("og", entry, titled[0]);
     // Two frames past the end repeat the start, so blending runs across the repeat.
     for (let i = 0; i < DRAWN + 2; i++) {
       const data = await page.evaluate((t) => {
@@ -280,7 +297,7 @@ for (const entry of pages) {
       }, i / DRAWN);
       writeFileSync(frame(i), Buffer.from(data.split(",")[1], "base64"));
     }
-    for (const lang of langs) {
+    for (const lang of titled) {
       // Text and shade are one still layer. Only the art behind them moves.
       await mount("og", entry, lang);
       const overlay = join(frames, `${lang}.png`);
@@ -292,7 +309,7 @@ for (const entry of pages) {
       encode(join(frames, "%04d.jpg"), overlay, file(lang));
     }
     rmSync(frames, { recursive: true });
-    console.log(name, "loop", langs.join(" "));
+    console.log(name, "loop", titled.join(" "));
     continue;
   }
   if (entry.plain) {
@@ -306,9 +323,12 @@ for (const entry of pages) {
     await shot("#card", join(out, `${name}-card.jpg`));
     continue;
   }
-  await mount("card", entry, "en");
-  await shot("#card", join(out, `${name}-card.jpg`));
+  if (!langs) {
+    await mount("card", entry, "en");
+    await shot("#card", join(out, `${name}-card.jpg`));
+  }
   for (const lang of Object.keys(entry.title)) {
+    if (langs && !langs.includes(lang)) continue;
     await mount("og", entry, lang);
     await check(`${name} ${lang}`);
     await shot("#og", join(out, `${name}-og-${lang}.jpg`));

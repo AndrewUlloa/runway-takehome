@@ -246,3 +246,13 @@ in vec2 a;void main(){gl_Position=vec4(a,0,1);}`,
   gl.uniform3fv(u("uAlt"), hex(alt));
   gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
+
+/** Keeps a model's name and version on one line, and lets a long English name
+ * part from the Japanese word after it, which would otherwise split. */
+export const breaks = (title) =>
+  title
+    .replace(
+      /(?:[A-Z][a-z]+ )+(?=\d)|Runway (?=Dev)|Nano (?=Banana)|Muse (?=Video|Image)/g,
+      (name) => name.replaceAll(" ", "\u00a0"),
+    )
+    .replace(/([A-Za-z]{4,})(?=[\u30a1-\u30f6])/g, "$1\u200b");
