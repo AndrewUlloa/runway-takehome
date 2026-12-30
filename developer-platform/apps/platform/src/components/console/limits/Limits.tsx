@@ -286,14 +286,9 @@ function LimitsPage({
           </p>
           {!allowed && (
             <p className="text-secondary">
-              {t(
-                "You can see limits, but not change them. {people} can.",
-                {
-                  people: list(
-                    whoMay(state, "credits").map(({ name }) => name),
-                  ),
-                },
-              )}
+              {t("You can see limits, but not change them. {people} can.", {
+                people: list(whoMay(state, "credits").map(({ name }) => name)),
+              })}
             </p>
           )}
         </div>
