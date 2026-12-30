@@ -120,16 +120,13 @@ Recorded per flow ID and screen size, in release order. The first-call demo wait
 | --- | --- | --- | --- | --- | --- |
 | DOC-1 to DOC-7 | 325 files, dark and light, 29 December 2026: 12 page types at rest, in the middle and at the end, and every open menu and state | **Fail** | Pass | **Fail** | Docs site findings 2 and 3 (390) and 1 (1440). Everything else passes |
 | KEY-1 | Round 4, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
-| ACC-1 | 33 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | Pass | Pass | V18 at 390: the sign up form scrolls, and no scrolled images were supplied |
-| ACC-2 | 30 files a theme, redrawn, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
+| ACC-1, ACC-2, ACC-9, PRJ-1, Home | Round 5, dark and light, 30 December 2026 | Pass | Pass | Pass | None |
 | BIL-1 | Round 4, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
 | KEY-4 and key list | 106 files a theme, round 4, dark and light, 29 December 2026 | Pass | Pass | Pass | None |
-| USE-1 | 60 files a theme, round 4, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | Usage findings 1 to 3 |
-| BIL-4, POL-1, PRJ-1, Home, ACC-9 | The other 156 files a theme, redrawn, dark and light, 29 December 2026 | **Fail** | **Fail** | **Fail** | First release findings 1 (768 and 1440), 2 and 3. ACC-9 also has no scrolled images |
-| PLY-1 | 11 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 2, 6, 7, 8, 11 and 12. Padding finding 2 at 768 |
-| PLY-2 | 5 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 6, 7 and 9 |
-| PLY-3 | 6 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1, 4, 5, 6, 7, 8, 10 and 12 |
-| PLY-4 | 4 files, dark only, 29 December 2026 | **Fail** | **Fail** | **Fail** | Playground findings 1 to 7 |
+| USE-1 | Round 5, dark and light, 30 December 2026 | Pass | Pass | Pass | None |
+| BIL-4 | Round 5, dark and light, 30 December 2026 | **Fail** | **Fail** | **Fail** | Banner did not say its average covers every project. Reworded, waiting on new pictures |
+| POL-1 | Old version | Not reviewed | Not reviewed | Not reviewed | Waiting on the redraw |
+| Playground, all pages | 171 files, 30 December 2026 | **Fail** | **Fail** | **Fail** | New playground findings 1 to 4. Some screens have no 768 picture yet |
 
 Emails have two sizes, 390 and 640, and their results are under Emails below. Rows are added as other flows and the demo are submitted.
 
@@ -194,6 +191,15 @@ Both key list findings, the two arrows and the missing phone search are fixed. I
 | 1 | V4 | Every usage chart: the numbers beside the chart drift up from their lines. The top one is 1 px above its line, the middle one 4 px, and "0" is 8 px above | Each number centered on its line |
 | 2 | V4 | "Dec 14" sits at the middle of the chart, between the bars for December 14 and 15. It is about 16 px off at 1440 | Centered under the December 14 bar |
 | 3 | V6 | USE-1-14 custom dates: dark corners show between the blue first and last days and the gray range | The gray runs behind both blue days |
+
+#### Round 5, 30 December 2026
+
+Every dark picture was viewed at 390, 768 and 1440, and every light picture at 390 and 320. Light at 768 and 1440 was sampled.
+
+- **Usage**: the three findings are fixed. The chart numbers sit within 1 px of their lines at all three sizes, Dec 14 is under its bar, and the calendar range has no dark notches.
+- **Create a key, key pages and Add credits**: unchanged from round 4, except for a darker current row label in the light menu. Their pass stands.
+- **Low credits (BIL-4)**: the banner gave a 7-day average of 2,180 credits a day above a chart that averages about 1,800. The chart shows one project and the balance pays for all of them, so the banner now says so. It passes once the new pictures are checked.
+- **POL-1** is still the old version and was not reviewed.
 
 ### Site menu in the design system, 29 December 2026
 
@@ -376,6 +382,17 @@ Notes that do not block:
 - Underlines run past the word where a link breaks across lines, after "Terms of" and "Usage".
 - Dialog states are drawn 437 px wide, so wrapping will change at the real width.
 
+### New playground, 30 December 2026
+
+171 pictures viewed. Start, run complete, shared, gift and compare came at rest, scrolled and at the end in every size and theme. Other screens came in one to three sizes, so most have no 768 picture yet. Layout, padding, the rounded shell and the menus pass. Four findings:
+
+1. **Sign up email check.** The playground sends a link that works for 15 minutes. The console and email ACC-1a send an 8-digit code that works for 10 minutes.
+2. **Language tabs.** The row scrolls at 768 and 390 with no fade, so "More" is cut to "M" or not hinted at.
+3. **Suspension date.** The playground says December 28, and the console says December 29.
+4. **Support reference.** S-55310 does not match the plain case numbers used elsewhere, such as 20418.
+
+Asked, not blocking: the top bar says "0 credits" while the panel says "95 trial credits left".
+
 ### Card and Open Graph samples, 29 December 2026
 
 Checked against `cards/imagery.md`. These results cover the samples only. Andrew has since approved the direction, and the full set will be checked separately when it lands, against the 64 px margin on all sides that the art thread is moving to.
@@ -453,15 +470,21 @@ Checked all 427 images in `cards/screens/` and `cards/share/` at contact sheet s
 | 234 page images and 5 long titles | Pass | All 1200 × 630 px. The lockup is at x 64, y 64 and 36 px high in every file |
 | 13 shared creation and gift samples | Pass, with a note | Same size and lockup position |
 | `gift-card.jpg` | Pass | Fixed and re-checked at 22:21. It was 1200 × 630 px and is now 1280 × 720 px |
-| 8 loops | **Fail** | 1200 × 630 px, 5 seconds, 24 frames a second. Finding below . Being replaced by a video for each of the 234 Open Graph images, not yet supplied |
+| 8 loops | Replaced | By a video for each of the 234 Open Graph images, under Social videos below |
 
 **Loops:** the movement is uneven. In the three loops measured closely, the change between frames swings from about 0.1 to 1.0 instead of staying steady. In all eight, the jump from the last frame to the first is 3 to 5 times the average step (1.1 to 1.7 against 0.2 to 0.4), so a hitch is likely each time it repeats. The likely cause is compression, at about 570 kb a second in the quickstart loop. This was measured from frames, not watched in a player. A higher quality export should fix it.
 
 **Note on `share-white.jpg`:** the shade behind the lockup is a gray oval with a visible edge, which looks like a smudge on a white creation. A shade across the full width would look intended. Fixed at 22:21: the shade now runs the full width.
 
-### Social videos, early check of ten, 29 December 2026
+### Social videos, 29 December 2026
 
-The movement passes in all ten: 1200 × 630 px, 24 frames a second, 120 frames. Averaged over 16 px blocks, which hides the grain, the largest change at the repeat never exceeds the largest change in an ordinary step. One export problem remains: the first frame is 4 to 9% softer than the rest because its grain is compressed harder, so the grain sharpens after each repeat. A better first frame fixes it. Measured from frames, not watched in a player.
+All 234 pass. Every frame of every file was decoded and measured, and the first and middle frames were viewed at contact sheet size. They have not been watched in a player.
+
+- **Format:** 1200 × 630 px, 24 frames a second, 120 frames, no sound, at most 1.34 MB.
+- **Repeat:** averaged over 16 px blocks, the jump from the last frame to the first is no larger than an ordinary step in 225 files. In the other nine it is at most 18% larger on one measure, which is too small to notice.
+- **Grain:** the first and last frames match within 2% in 222 files. The other 12 are model images, at 2.1 to 3.3%, down from 4 to 9% in the early samples. Accepted.
+- **Wordmark:** it stays still in every file.
+- **New wording:** the 45 images for the nine reworded pages pass in all five languages. Two notes do not block. "Recipe" under the title stays in English in every language, while the other labels are translated. English titles on Japanese and Korean images are slightly wider and sit slightly higher than on the others.
 
 ### Paper files
 
