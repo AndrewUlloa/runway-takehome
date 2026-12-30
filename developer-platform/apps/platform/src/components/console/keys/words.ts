@@ -1,5 +1,5 @@
 import type { Text } from "@repo/shared/content/text";
-import { type ApiKey, isUnusual } from "@repo/shared/sim/keys";
+import { type ApiKey, isReported, isUnusual } from "@repo/shared/sim/keys";
 import { daysUntil, HOUR_MS } from "@repo/shared/sim/rotation";
 
 /** From here a key that expires comes with a warning. */
@@ -34,7 +34,9 @@ export const KEY_STATUSES = [
   "active",
   "expiring",
   "rotating",
+  "reported",
   "unusual",
+  "unanswered",
   "unused",
   "capped",
   "expired",
@@ -46,15 +48,22 @@ const TONES = {
   active: "success",
   expiring: "warning",
   rotating: "info",
+  reported: "warning",
   unusual: "warning",
+  unanswered: "warning",
   unused: "neutral",
   capped: "danger",
   expired: "danger",
   disabled: "neutral",
 } as const satisfies Record<KeyStatus, string>;
 
+/** The filter has these only while a key does. */
+export const RARE: readonly KeyStatus[] = ["reported", "unusual", "unanswered"];
+
 /** Someone has to do something about these. */
 export const NEEDS_ATTENTION: readonly KeyStatus[] = [
+  "reported",
+  "unanswered",
   "expiring",
   "unusual",
   "capped",
@@ -66,7 +75,9 @@ export const statusName = (status: KeyStatus, { t }: Text) =>
     active: t("Active"),
     expiring: t("Expiring"),
     rotating: t("Rotating"),
+    reported: t("May be leaked"),
     unusual: t("Unusual use"),
+    unanswered: t("Not confirmed"),
     unused: t("Unused"),
     capped: t("Cap reached"),
     expired: t("Expired"),
@@ -85,7 +96,9 @@ function readStatus(
   { now, used, capped, rotating }: Now,
 ): KeyStatus {
   if (key.disabledAt !== null) return "disabled";
+  if (key.unanswered !== undefined) return "unanswered";
   if (hasExpired(key, now)) return "expired";
+  if (isReported(key)) return "reported";
   if (capped) return "capped";
   if (isUnusual(key)) return "unusual";
   if (rotating) return "rotating";

@@ -10331,6 +10331,12 @@
       "ko": "내 키",
       "fr": "Vos clés",
       "pt-br": "Suas chaves"
+    },
+    "Dismiss": {
+      "ja": "閉じる",
+      "ko": "닫기",
+      "fr": "Ignorer",
+      "pt-br": "Dispensar"
     }
   },
   "home": {
@@ -12792,18 +12798,35 @@
       "fr": "{day} à {time}, par Runway",
       "pt-br": "{day} às {time}, pela Runway"
     },
-    "{file}, a public GitHub repository": {
-      "ja": "{file}、公開GitHubリポジトリ",
-      "ko": "{file}, 공개 GitHub 저장소",
-      "fr": "{file}, un dépôt GitHub public",
-      "pt-br": "{file}, um repositório público do GitHub"
-    },
     "{name} was public": {
       "ja": "{name}が公開されていました",
       "ko": "{name} 키가 공개되어 있었습니다",
       "fr": "{name} était publique",
       "pt-br": "{name} estava pública"
-    }
+    },
+    "Disabling a key fails": {},
+    "Disabling a key gets no answer": {},
+    "It may still work.": {},
+    "May be leaked": {},
+    "May be public": {},
+    "Not confirmed": {},
+    "Status at {time}": {},
+    "The key still works. Rotate it to stay online, or disable it to stop all use now.": {},
+    "Trying again is safe. If the key is already disabled, nothing else changes.": {},
+    "Undo marking this as expected": {},
+    "Up to {count} requests an hour is expected.": {},
+    "Usage and Requests don't show the example.": {},
+    "We don't know if the key was disabled": {},
+    "We don't know if {name} is disabled": {},
+    "We waited 30 seconds and got no answer.": {},
+    "We'll keep checking and show the answer here.": {},
+    "You have a replacement key. Switch your app to it, then disable this one.": {},
+    "{file} in {repository}, a public GitHub repository": {},
+    "{name} may have leaked": {},
+    "{name} may still work.": {},
+    "{name} still works.": {},
+    "{people} can disable this key, or mark its use as expected.": {},
+    "{person} reported it at {time}.": {}
   },
   "settings": {
     "Loading settings": {
@@ -18065,12 +18088,6 @@
       "ko": "{count} 크레딧에 도달하면 요청이 중단됩니다.",
       "fr": "Les requêtes s’arrêtent quand vous atteignez {count} crédits.",
       "pt-br": "As requisições param quando você atingir {count} créditos."
-    },
-    "Dismiss": {
-      "ja": "閉じる",
-      "ko": "닫기",
-      "fr": "Ignorer",
-      "pt-br": "Dispensar"
     },
     "{amount} of {id} is still {count} day overdue": {
       "ja": "{id}のうち{amount}は、支払期限を{count}日過ぎたままです",
@@ -29816,12 +29833,6 @@
       "fr": "Codes de connexion, modifications de votre compte et nouvelles conditions.",
       "pt-br": "Códigos de login, mudanças na sua conta e novos termos."
     },
-    "Before one of your keys expires, and if one is leaked or stops.": {
-      "ja": "自分のキーの期限が切れる前、漏えいしたとき、停止したとき。",
-      "ko": "내 키가 만료되기 전, 그리고 유출되거나 멈출 때.",
-      "fr": "Avant l’expiration d’une de vos clés, et si l’une est divulguée ou s’arrête.",
-      "pt-br": "Antes de uma das suas chaves expirar, e se uma vazar ou parar."
-    },
     "Models and webhooks": {
       "ja": "モデルとWebhook",
       "ko": "모델 및 웹훅",
@@ -29851,12 +29862,6 @@
       "ko": "키",
       "fr": "Clés",
       "pt-br": "Chaves"
-    },
-    "Before a key expires, and if one is leaked or reaches its cap.": {
-      "ja": "キーの期限が切れる前、漏えいしたとき、上限に達したとき。",
-      "ko": "키가 만료되기 전, 그리고 유출되거나 한도에 도달할 때.",
-      "fr": "Avant l’expiration d’une clé, et si l’une est divulguée ou atteint son plafond.",
-      "pt-br": "Antes de uma chave expirar, e se uma vazar ou atingir o limite."
     },
     "Before a model you use retires, and when a failing webhook is paused.": {
       "ja": "使っているモデルが終了する前と、失敗が続くWebhookが一時停止したとき。",
@@ -30235,7 +30240,9 @@
       "ko": "변경",
       "fr": "Modifier",
       "pt-br": "Mudar"
-    }
+    },
+    "Before a key expires, and if one is leaked, has unusual use or reaches its cap.": {},
+    "Before one of your keys expires, and if one is leaked, stops or has unusual use.": {}
   },
   "exports": {
     "Turn on": {

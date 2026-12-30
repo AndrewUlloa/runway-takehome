@@ -275,7 +275,9 @@ function Settings({
     ? [
         [
           t("Your keys"),
-          t("Before one of your keys expires, and if one is leaked or stops."),
+          t(
+            "Before one of your keys expires, and if one is leaked, stops or has unusual use.",
+          ),
         ],
         [
           t("Models and webhooks"),
@@ -294,7 +296,9 @@ function Settings({
         ],
         [
           t("Keys"),
-          t("Before a key expires, and if one is leaked or reaches its cap."),
+          t(
+            "Before a key expires, and if one is leaked, has unusual use or reaches its cap.",
+          ),
         ],
         [
           t("Models and webhooks"),

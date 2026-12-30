@@ -1,4 +1,5 @@
 import { capitalize } from "@repo/shared/content/format";
+import { ROUTES } from "@repo/shared/content/links";
 import { useText } from "@repo/shared/content/text";
 import type { ApiKey, Leak } from "@repo/shared/sim/keys";
 import { Button } from "@repo/shared/ui/button";
@@ -14,6 +15,8 @@ export function Leaked({
   spent,
   online,
   onReplace,
+  replaceId,
+  onDismiss,
 }: {
   item: ApiKey;
   leak: Leak;
@@ -22,8 +25,12 @@ export function Leaked({
   online: boolean;
   /** Left out for people who can't make keys. */
   onReplace?: () => void;
+  /** For the form, which gives the focus back. */
+  replaceId?: string;
+  /** For someone who doesn't need another key. */
+  onDismiss?: () => void;
 }) {
-  const { t, clock, number, sinceDay } = useText();
+  const { t, to, clock, number, sinceDay } = useText();
   /** Null until it opens, and when the next dialog takes over from it. */
   const [open, setOpen] = useState<boolean | null>(null);
   const where = useRef<HTMLButtonElement>(null);
@@ -37,6 +44,11 @@ export function Leaked({
       <Notice
         action={
           <div className="notice-actions">
+            {onDismiss && (
+              <Button onClick={onDismiss} size="page" variant="ghost">
+                {t("Dismiss")}
+              </Button>
+            )}
             <Button
               onClick={() => setOpen(true)}
               ref={where}
@@ -48,6 +60,7 @@ export function Leaked({
             {onReplace && (
               <Button
                 blocked={!online}
+                id={replaceId}
                 onClick={onReplace}
                 size="page"
                 variant="secondary"
@@ -58,7 +71,8 @@ export function Leaked({
           </div>
         }
         title={t("We disabled {name} because it was public", { name })}
-        tone="danger"
+        quiet={leak.settled}
+        tone={leak.settled ? "neutral" : "danger"}
       >
         {t("We found the full key in a public GitHub repository at {time}.", {
           time: clock(leak.at),
@@ -103,7 +117,10 @@ export function Leaked({
             rows={[
               [
                 t("Found in"),
-                t("{file}, a public GitHub repository", { file: leak.file }),
+                t("{file} in {repository}, a public GitHub repository", {
+                  file: leak.file,
+                  repository: leak.repository,
+                }),
               ],
               [t("Found"), t("{day}, {time}", at(leak.at))],
               [
@@ -120,7 +137,13 @@ export function Leaked({
           <p>
             {t(
               "Remove the key from the repository and its history. Then check Requests for anything you don't recognize.",
-            )}
+            )}{" "}
+            <a
+              className="font-medium underline underline-offset-2"
+              href={`${to(ROUTES.requests)}?key=${encodeURIComponent(item.id)}`}
+            >
+              {t("See requests")}
+            </a>
           </p>
         </Dialog>
       )}

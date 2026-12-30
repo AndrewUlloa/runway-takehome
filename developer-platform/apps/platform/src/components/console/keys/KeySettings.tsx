@@ -14,6 +14,7 @@ export function KeySettings({
   online,
   onExpiry,
   onCap,
+  onWarn,
 }: {
   item: ApiKey;
   capped: Capped;
@@ -22,6 +23,8 @@ export function KeySettings({
   /** These are left out when the person or the key can't have them. */
   onExpiry?: () => void;
   onCap?: () => void;
+  /** Takes back "Mark as expected". */
+  onWarn?: () => void;
 }) {
   const { t, day, sinceDay, credits, number, month, monthDay } = useText();
   const { cap, used, stoppedAt, resetsAt } = capped.use;
@@ -103,6 +106,17 @@ export function KeySettings({
             />
           ),
         )}
+        {item.unusual?.expected &&
+          row(
+            "warn-again",
+            t("Unusual use"),
+            t("Up to {count} requests an hour is expected.", {
+              count: number(item.unusual.sent),
+            }),
+            t("Undo"),
+            t("Undo marking this as expected"),
+            onWarn,
+          )}
       </ul>
     </section>
   );

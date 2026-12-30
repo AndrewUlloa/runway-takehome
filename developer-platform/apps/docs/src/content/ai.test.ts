@@ -814,6 +814,18 @@ describe("translated pages", () => {
         "keys",
         "key",
       ],
+      "apps/platform/src/components/console/keys/MayBeLeaked.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
+      "apps/platform/src/components/console/keys/Unanswered.tsx": [
+        "shared",
+        "console",
+        "keys",
+        "key",
+      ],
       "apps/platform/src/components/console/keys/UnusualUse.tsx": [
         "shared",
         "console",

@@ -15,7 +15,7 @@ const ICONS: Record<Tone, LucideIcon> = {
   neutral: Info,
   info: Info,
 };
-type Tone = "success" | "warning" | "danger" | "neutral" | "info";
+export type Tone = "success" | "warning" | "danger" | "neutral" | "info";
 
 /** A message across the top of a page. Only the title is read out when it
  * appears, because the text under it can hold figures that keep changing. A
