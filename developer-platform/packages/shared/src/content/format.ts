@@ -36,6 +36,9 @@ export const monthDay = (time: number, lang: Lang = "en") =>
     day: "numeric",
   });
 
+export const month = (time: number, lang: Lang = "en") =>
+  new Date(time).toLocaleDateString(LOCALES[lang].number, { month: "long" });
+
 /** A date as people type it, such as 12/31/2026. */
 const TYPED: Record<Lang, { format: string; order: readonly DatePart[] }> = {
   en: { format: "MM/DD/YYYY", order: ["month", "date", "year"] },

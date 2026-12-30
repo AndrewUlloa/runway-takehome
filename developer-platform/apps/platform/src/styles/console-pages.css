@@ -1029,3 +1029,125 @@ button.project > svg {
     flex: 1;
   }
 }
+
+/* Project settings */
+
+.notice[data-tone="neutral"] {
+  background: var(--color-bg-selected);
+}
+
+.notice[data-tone="neutral"] > svg {
+  color: var(--color-text-secondary);
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-section-gap);
+  max-width: 640px;
+}
+
+.setting {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-16);
+}
+
+.setting h2 {
+  margin: 0;
+  font-size: var(--text-title);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-title--line-height);
+}
+
+.setting h2 + p {
+  margin-block-start: var(--space-4);
+  color: var(--color-text-secondary);
+}
+
+.setting-head {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-16);
+}
+
+.setting-head > [data-slot="button"] {
+  flex: none;
+}
+
+.setting-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.meter {
+  display: grid;
+  gap: var(--space-8);
+  font-variant-numeric: tabular-nums;
+}
+
+.meter > p:first-child {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-16);
+}
+
+.meter > p:last-child {
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+}
+
+.meter > div {
+  overflow: hidden;
+  height: 6px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-selected);
+}
+
+.meter > div > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--color-action-primary);
+}
+
+.meter[data-tone="warning"] > div > span {
+  background: var(--color-text-warning);
+}
+
+.meter[data-tone="danger"] > div > span {
+  background: var(--color-text-danger);
+}
+
+.meter[data-tone="danger"] > p:last-child {
+  color: var(--color-text-danger);
+}
+
+@media (forced-colors: active) {
+  .meter > div {
+    border: 1px solid;
+  }
+
+  .meter > div > span {
+    background: Highlight;
+  }
+}
+
+@media (width < 768px) {
+  .setting-actions > [data-slot="button"] {
+    width: 100%;
+  }
+
+  /* The menu stays at the end of its row. */
+  .setting .console-rows > li {
+    flex-wrap: nowrap;
+  }
+
+  .setting .console-rows > li > [data-slot="button"] {
+    flex: none;
+  }
+}

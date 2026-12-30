@@ -9,6 +9,7 @@ import {
   projectNameError,
   projectsOf,
 } from "@repo/shared/sim/projects";
+import { isArchived } from "@repo/shared/sim/settings";
 import { updateDemo, useDemo } from "@repo/shared/sim/use-demo";
 import { Alert } from "@repo/shared/ui/alert";
 import { Button } from "@repo/shared/ui/button";
@@ -97,15 +98,22 @@ export const ProjectSwitcher = localized(function ProjectSwitcher() {
           // Keys, tags and requests belong to the project that was left.
           setQuery({ key: null, tag: null, request: null });
         }}
-        options={projects.map(({ id, name: label }) => ({
-          value: id,
-          label,
-          detail: count(
-            keysOf(state, id).length,
-            "{count} key",
-            "{count} keys",
-          ),
-        }))}
+        options={[...projects]
+          .sort(
+            (a, b) =>
+              Number(isArchived(state, a.id)) - Number(isArchived(state, b.id)),
+          )
+          .map(({ id, name: label }) => ({
+            value: id,
+            label,
+            detail: isArchived(state, id)
+              ? t("Archived")
+              : count(
+                  keysOf(state, id).length,
+                  "{count} key",
+                  "{count} keys",
+                ),
+          }))}
         placeholder={t("Search projects")}
         trigger={{
           id: TRIGGER,

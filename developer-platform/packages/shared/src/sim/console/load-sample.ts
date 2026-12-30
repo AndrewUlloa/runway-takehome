@@ -1,10 +1,12 @@
 import { DAY_MS } from "../keys";
 import { FIRST_PROJECT } from "../projects";
+import { changeSettings, settingsOf } from "../settings";
 import { type DemoState, TERMS_VERSION } from "../store";
 import { requestsOf } from "./ledger";
 import {
   CATALOG_PROJECT,
   SAMPLE_BALANCE,
+  SAMPLE_CAP,
   SAMPLE_KEYS,
   type SampleKey,
   TOOLS_PROJECT,
@@ -36,8 +38,12 @@ function lastUsedIn(state: DemoState, now: number) {
  * keys, runs and credits stay. */
 export function loadSample(state: DemoState, now = Date.now()): DemoState {
   if (state.sample) return state;
+  // A cap that the visitor already set stays.
+  const { caps } = settingsOf(state, FIRST_PROJECT);
   const loaded: DemoState = {
-    ...state,
+    ...changeSettings(state, FIRST_PROJECT, {
+      caps: caps.length ? caps : [{ at: 0, credits: SAMPLE_CAP }],
+    }),
     sample: { at: now, balance: SAMPLE_BALANCE },
     projectId: FIRST_PROJECT,
     projects: [

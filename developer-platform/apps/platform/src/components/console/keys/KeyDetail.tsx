@@ -5,10 +5,10 @@ import { lastUpdate, requestsOf } from "@repo/shared/sim/console/ledger";
 import {
   type ApiKey,
   DAY_MS,
-  ENVIRONMENT_NAMES,
   keyNameError,
   MAX_KEY_NAME_LENGTH,
 } from "@repo/shared/sim/keys";
+import { environmentName } from "@repo/shared/sim/settings";
 import type { DemoState } from "@repo/shared/sim/store";
 import { updateDemo } from "@repo/shared/sim/use-demo";
 import { Alert } from "@repo/shared/ui/alert";
@@ -154,8 +154,9 @@ function KeyPage({
     .filter(({ sentAt, trial }) => !trial && sentAt >= now - DAY_MS)
     .reduce((sum, { charged }) => sum + charged, 0);
 
+  const where = environmentName(state, state.projectId, item.environment, t);
   const facts = [
-    [t("Environment"), t(ENVIRONMENT_NAMES[item.environment])],
+    [t("Environment"), where],
     item.disabledAt !== null
       ? [
           t("Disabled"),
@@ -207,7 +208,7 @@ function KeyPage({
   };
   const rename = () => {
     const others = state.keys.filter((one) => one.id !== item.id);
-    const error = keyNameError(name, item.environment, others, t) ?? "";
+    const error = keyNameError(name, item.environment, others, t, where) ?? "";
     setNameError(error);
     if (error) document.getElementById("key-new-name")?.focus();
     else save({ name: name.trim() }, "renamed");

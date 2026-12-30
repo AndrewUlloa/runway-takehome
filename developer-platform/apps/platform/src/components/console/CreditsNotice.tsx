@@ -2,7 +2,7 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
-import { requestsOf } from "@repo/shared/sim/console/ledger";
+import { OUT_OF_CREDITS, requestsOf } from "@repo/shared/sim/console/ledger";
 import { healthOf, paceOf } from "@repo/shared/sim/console/usage";
 import { currentProject } from "@repo/shared/sim/projects";
 import { balance, type DemoState } from "@repo/shared/sim/store";
@@ -66,7 +66,7 @@ function State({ state, home }: { state: DemoState; home: boolean }) {
     last &&
     now - last.at < RECOVERED_MS &&
     requests.some(
-      ({ code, sentAt }) => code?.startsWith("402") && sentAt < last.at,
+      ({ code, sentAt }) => code === OUT_OF_CREDITS && sentAt < last.at,
     );
   if (stopped && home)
     return (

@@ -1,4 +1,7 @@
-import { ENVIRONMENTS, type Environment } from "@repo/shared/sim/keys";
+import type { Environment } from "@repo/shared/sim/keys";
+import { currentProject } from "@repo/shared/sim/projects";
+import { environmentsOf } from "@repo/shared/sim/settings";
+import { useDemo } from "@repo/shared/sim/use-demo";
 import { useMemo, useSyncExternalStore } from "react";
 
 // Filters live in the address, so a reload, the back button or a copied link
@@ -42,5 +45,9 @@ export function setQuery(changes: Record<string, string | null>, push = false) {
 /** Undefined means all environments. */
 export function useEnvironment(): Environment | undefined {
   const value = useQuery().get("environment");
-  return ENVIRONMENTS.find((environment) => environment === value);
+  const state = useDemo();
+  if (!(value && state)) return undefined;
+  return environmentsOf(state, currentProject(state).id).find(
+    ({ id }) => id === value,
+  )?.id;
 }
