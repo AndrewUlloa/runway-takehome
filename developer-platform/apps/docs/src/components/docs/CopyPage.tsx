@@ -26,6 +26,7 @@ export function CopyPage({
 }) {
   const { t } = useText(words);
   const split = useRef<HTMLDivElement>(null);
+  const more = useRef<HTMLButtonElement>(null);
   const cursor = useOpened();
   const ask = encodeURIComponent(
     t("Read {address} so I can ask you about it.", { address: absolute(href) }),
@@ -46,6 +47,7 @@ export function CopyPage({
           aria-label={t("More ways to use this page")}
           className={buttonVariants({ variant: "outline", size: "split-end" })}
           data-slot="button"
+          ref={more}
         >
           <ChevronDown {...icon} />
         </DropdownMenuTrigger>
@@ -89,7 +91,9 @@ export function CopyPage({
           </DropdownMenuItem>
         </DropdownMenuContent>
       </DropdownMenu>
-      {cursor.failed && <NotOpened onClose={cursor.reset} words={words} />}
+      {cursor.failed && (
+        <NotOpened onClose={cursor.reset} opener={more} words={words} />
+      )}
     </div>
   );
 }

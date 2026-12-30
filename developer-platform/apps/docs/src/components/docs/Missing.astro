@@ -48,7 +48,7 @@ const link = (path: string) => resolve(path, lang) ?? localPath(path, lang);
         <SearchButton client:load words={wordsFor(lang, "shared")} />
         <a class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" href={link(ROUTES.home)}>{t("Go to the docs home")}</a>
       </div>
-      <section>
+      <section class="missing-pages">
         <h2>{t("Pages people look for")}</h2>
         <dl class="rows">
           {PAGES.map(({ label, path, text }) => (
