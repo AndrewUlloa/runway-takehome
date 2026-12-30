@@ -580,9 +580,14 @@ function stream(at: number): Entry[] {
 /** Leaves out what a key couldn't have sent. */
 function allowed({ keys }: DemoState) {
   const stops = new Map(
-    keys.map((key) => [
-      key.id,
-      Math.min(key.disabledAt ?? Infinity, key.expiresAt ?? Infinity),
+    keys.map(({ id, disabledAt, expiresAt, rotation }) => [
+      id,
+      Math.min(
+        disabledAt ?? Infinity,
+        expiresAt ?? Infinity,
+        // Nothing can use a new key that nobody copied.
+        rotation?.copiedAt === null ? rotation.until : Infinity,
+      ),
     ]),
   );
   return (entry: Entry) => entry.sentAt < (stops.get(entry.keyId) ?? Infinity);

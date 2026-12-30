@@ -2771,3 +2771,57 @@ button.project > svg {
   justify-content: space-between;
   gap: var(--space-12);
 }
+
+/* One key */
+
+.key-side {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-32);
+}
+
+.key-section > div > h2 {
+  outline: none;
+}
+
+.key-section .key-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+.key-hours[data-failing] td > span {
+  background: var(--color-chart-2);
+}
+
+.key-settings.console-rows > li {
+  flex-wrap: wrap;
+  gap: var(--space-12) var(--space-16);
+  padding-block: var(--space-12);
+}
+
+.key-settings.console-rows > li > [data-slot="button"] {
+  flex: none;
+}
+
+.key-settings.console-rows > li > .meter {
+  flex: 1 0 100%;
+  padding-block-end: var(--space-4);
+}
+
+.key-settings h3 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: var(--font-weight-medium);
+  line-height: inherit;
+}
+
+@media (width < 768px) {
+  .key-section .key-actions > [data-slot="button"] {
+    flex: 1 0 100%;
+  }
+
+  .notice .notice-actions[data-main-first] {
+    flex-direction: column;
+  }
+}
