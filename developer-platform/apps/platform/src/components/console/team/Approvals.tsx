@@ -199,6 +199,7 @@ function Requests({ state }: Console) {
     body,
     words,
     actions,
+    stacked,
   }: {
     id: string;
     title: string;
@@ -206,8 +207,10 @@ function Requests({ state }: Console) {
     body: string;
     words?: string;
     actions?: ReactNode;
+    /** On phones, its buttons go under the text. */
+    stacked?: boolean;
   }) => (
-    <li className={words ? "invitation" : undefined} key={id}>
+    <li className={stacked ? "invitation" : undefined} key={id}>
       <div>
         <p className="row-title">
           <span className="font-medium">{title}</span>
@@ -263,6 +266,7 @@ function Requests({ state }: Console) {
         .filter(Boolean)
         .join(" "),
       words: ask.note,
+      stacked: true,
       actions: (
         <div className="row-actions">
           <Button
