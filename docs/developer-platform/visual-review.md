@@ -345,6 +345,16 @@ Seven Korean pages from `og-translations/motion-sample/`, live beside new, from 
 - Repeat: passes, with no jump in shape. The average change is 0.76 to 1.06 gray levels, about the same as the live files. It is now two to three times the largest ordinary step, because the ordinary steps are smaller.
 - Grain: passes. It is softer than the live files, but even, with no blocks at twice full size.
 
+### Share videos, finished set, sample of 10, 30 December 2026
+
+Ten finished files from `og-translations/motion-final/`, checked from decoded frames. All ten pass, with no findings. The other 900 files were not opened here.
+
+- Color and loading: all ten are tagged BT.709 with the index at the start. Nine were compared with their still images and are within 2 levels on average. `characters-og-en` had no still at hand, so its color was only checked by eye.
+- Movement: the busiest frame in every four carries 28% to 31% of the change. An even spread is 25%.
+- Repeat: the average change is 0.71 to 1.12 gray levels. In `characters-og-en` and `workflows-running-og-ko` the first and last frames were also compared side by side, and the shapes stay in place.
+- Text: matches the stills in place and shape in the nine that have one.
+- Grain: even, with no blocks at twice full size in the three weakest files. `models-hailuo3-og-pt-br` loses the most fine detail from start to end, about 15% by this measure, and it does not show as a visible change.
+
 ## Results
 
 Recorded per flow ID and screen size, in release order. The first-call demo waits on DOC-1, KEY-1 and PLY-1 to PLY-4, so those come first.
