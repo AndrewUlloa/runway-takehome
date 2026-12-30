@@ -58,7 +58,7 @@ const wrapRule = (locale) =>
 /** Model, key, project and people's names, key endings and day ranges stay on one line. */
 const keepNames = (text) =>
   text.replace(
-    /(?:Gen-[\d.]*\d|Example Model \d|(?:[Ee]nding|끝자리|final|par) 4f2a|counter-notice|\d+～\d+営業日|Production web|Batch tests|Catalog tests|Old test|Storyboard app|Priya Nair|Maya Chen|Jonas Weber)[,.;:、。]?/gu,
+    /(?:Gen-[\d.]*\d|Example Model \d|(?:[Ee]nding|끝자리|final|par) (?:4f2a|a91c|b310|c3b8)|counter-notice|\d+～\d+営業日|Production web|Load test|Render worker|Catalog tests|Old test|Storyboard app|Priya Nair|Maya Chen|Jonas Weber)[,.;:、。]?/gu,
     '<span style="white-space:nowrap">$&</span>',
   );
 

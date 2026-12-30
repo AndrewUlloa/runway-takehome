@@ -1865,8 +1865,8 @@ export const groups = [
           "Rotate the ones your app needs and disable the rest.",
         ],
         rows: [
-          ["Production web", "Ending 4f2a, used 5 minutes ago"],
-          ["Batch tests", "Ending b310, not used in 41 days"],
+          ["Render worker", "Ending a91c, used 5 minutes ago"],
+          ["Staging", "Ending c3b8, used 3 hours ago"],
           ["Removed", "January 12, 17:45 UTC"],
         ],
         action: "Review keys",
@@ -1922,7 +1922,7 @@ export const groups = [
           "If you still need it, rotate it or extend its expiry before then.",
         ],
         rows: [
-          ["Key", "Old test, ending 4f2a"],
+          ["Key", "Old test, ending b310"],
           ["Last used", "December 28, 2026"],
           ["Expires", "April 6, 10:22 UTC"],
         ],
@@ -3053,7 +3053,7 @@ export const groups = [
           ["Replacement", "Example Model 2"],
           ["Your last 90 days", "6,420 requests"],
           ["Project", "Storyboard app"],
-          ["Keys using it", "Production web, Batch tests"],
+          ["Keys using it", "Production web, Load test"],
         ],
         action: "Read the migration guide",
         reason: WHY.model,
@@ -3294,10 +3294,10 @@ export const groups = [
         title: "A new key rule starts February 1",
         body: [
           "Maya Chen set a rule for Northlight Enterprise: every key needs an expiry date of 90 days or less.",
-          "Batch tests doesn’t have one. Set a date before February 1, or the key stops working.",
+          "Staging doesn’t have one. Set a date before February 1, or the key stops working.",
         ],
         rows: [
-          ["Key", "Batch tests, ending b310"],
+          ["Key", "Staging, ending c3b8"],
           ["Expires", "No expiry"],
           ["Rule starts", "February 1, 2027"],
         ],
