@@ -201,6 +201,20 @@ Every dark picture was viewed at 390, 768 and 1440, and every light picture at 3
 - **Low credits (BIL-4)**: the banner gave a 7-day average of 2,180 credits a day above a chart that averages about 1,800. The chart shows one project and the balance pays for all of them, so the banner now says so. It passes once the new pictures are checked.
 - **POL-1** is still the old version and was not reviewed.
 
+### Demo against the drawings, 30 December 2026
+
+Commit d6cc8b0, sign up to credits at 390, 768, 1024 and 1440. The start of each page was also checked at 320 to 1920 and in five languages. Nothing spills off the page, and the label beside Copy no longer moves. Seven findings, sent to the Next.js move, which holds these files:
+
+1. The key list's name column shrinks to 77 px from 1024 to about 1060, so names break mid-word.
+2. Outlined buttons have a brighter border than the drawings.
+3. Terms links are blue, and the drawings use the text color with an underline.
+4. Sign up pages at 390 start 40 below the shell instead of about 24.
+5. The phone footer takes two rows instead of one.
+6. The empty Billing page has almost twice the gap that API keys has.
+7. Three playground sidebar labels stay in English in the other languages.
+
+The playground waits for its final drawings, and Ask AI has not been reviewed yet.
+
 ### Site menu in the design system, 29 December 2026
 
 Six images at 390 and 768. The shell, component and phone menu images with corrected padding pass, and so does the site menu. One finding is fixed: at 390 the row text and headings started at 20 px, and now start at 16 px like the logo and buttons.
