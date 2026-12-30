@@ -1,0 +1,40 @@
+---
+// The frame of docs analytics, for the team that runs the docs. Nothing links
+// here, and the pages aren't in content/pages.ts, so they aren't in search, the
+// sitemap or the files for assistants.
+import { ROUTES } from "@repo/shared/content/links";
+import { Shell } from "@repo/shared/Shell";
+import { ThemeSelect } from "@repo/shared/ThemeSelect";
+import { ThemeSwitch } from "@repo/shared/ThemeSwitch";
+import { VIEWS, type View } from "../analytics/views";
+import { Analytics } from "../components/analytics/Analytics";
+import AnalyticsNav from "../components/analytics/AnalyticsNav.astro";
+import Base from "./Base.astro";
+
+interface Props {
+  view: View;
+}
+
+const { view } = Astro.props;
+const { title, summary } = VIEWS[view];
+---
+
+<Base title={title} description={summary}>
+  <Shell lang="en" navLabel="Docs analytics">
+    <nav class="site-nav" aria-label="Site" slot="header">
+      <a href={ROUTES.quickstart}>Docs</a>
+      <a href={ROUTES.releases}>Releases</a>
+    </nav>
+    <AnalyticsNav slot="sidebar" view={view} />
+    <AnalyticsNav slot="menu" view={view} />
+    <Analytics client:load view={view} />
+    <ThemeSelect client:load slot="theme-select" />
+    <ThemeSwitch client:load slot="theme-switch" />
+  </Shell>
+</Base>
+
+<script>
+  import { startShell } from "@repo/shared/lib/shell-behavior";
+
+  startShell();
+</script>

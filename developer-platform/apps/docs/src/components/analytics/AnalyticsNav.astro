@@ -1,0 +1,18 @@
+---
+import { VIEWS, type View } from "../../analytics/views";
+
+interface Props {
+  view: View;
+}
+
+const { view } = Astro.props;
+---
+
+<div class="nav-group">
+  <h2 class="nav-heading">Docs analytics</h2>
+  <ul>
+    {Object.entries(VIEWS).map(([id, { label, path }]) => (
+      <li><a class="nav-item" href={path} aria-current={id === view ? "page" : undefined}>{label}</a></li>
+    ))}
+  </ul>
+</div>
