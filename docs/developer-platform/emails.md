@@ -1,7 +1,5 @@
 # Developer account emails
 
-> Independent concept by Andrew Ulloa. Not affiliated with Runway.
-
 Every email the developer platform sends, what triggers it, who gets it and which screen it matches. Flow IDs come from the [flow map](flow-map.md).
 
 - **Paper file:** [Runway Dev · Emails](https://app.paper.design/file/01MB1TAD077V0A866Y0K2ZCYBH/Pa2)
@@ -9,8 +7,6 @@ Every email the developer platform sends, what triggers it, who gets it and whic
 - **Size:** 134 emails in English, Japanese, Korean, French and Brazilian Portuguese, as HTML and plain text, light and dark. Nine have a second version for Developers who opted in, with a next step a Developer can take
 
 These are designs. Nothing here sends email. Names, amounts and dates are samples, and each sample stands alone. In the samples, **Northlight** is the organization and **Storyboard app** is one of its projects.
-
-Each HTML file carries the concept label below the email. The label is not part of the design.
 
 ## Status words
 
@@ -384,7 +380,7 @@ To change a sentence, edit `content.mjs`, then update the same key in each file 
 - All 134 emails in five languages at 390 and 640 px, plus the nine opted-in versions: no overflow, no title over two lines, no wrapped button. English was also checked in dark.
 - The same files at 320 and 360 px, and with text at 200% at 320, 360, 375, 390, 412, 430 and 640 px: nothing is cut off or covered. Below 360 px, detail labels sit above their values.
 - Colors, type and spacing against the design tokens, in light and dark, with the exceptions above.
-- The contrast of every text, 26,800 in all, in light and dark: the lowest is 5.4:1.
+- The contrast of every text, 26,112 in all, in light and dark: the lowest is 5.4:1.
 - All images off, on all 134 emails in English and the nine opted-in versions.
 
 Not checked: screen readers, and real email clients such as Gmail, Outlook and Apple Mail. The checks ran in Chromium only. Outlook on Windows ignores rounded corners, and some clients change dark colors themselves.

@@ -14,10 +14,6 @@ if (!out) {
   process.exit(2);
 }
 
-// Shown under each design file, outside the email itself. Remove it before real use.
-const CONCEPT =
-  "Independent concept by Andrew Ulloa. Not affiliated with Runway. Sample data.";
-
 const missing = [];
 
 // Emails that Developers can opt in to also get a version they can turn off.
@@ -73,7 +69,7 @@ for (const locale of LOCALES) {
   await mkdir(folder, { recursive: true });
   for (const email of emails.flatMap(withOptIn)) {
     const name = `${email.id}-${email.slug}`;
-    const options = { locale, t, assets: "../assets", concept: CONCEPT };
+    const options = { locale, t, assets: "../assets" };
     await writeFile(
       join(folder, `${name}.html`),
       renderHtml(email, options).replace(/\n+/g, "\n"),

@@ -865,7 +865,7 @@ export const groups = [
         rows: [
           ["Request", "5,000 credits"],
           ["Sent", "December 22, 2026"],
-          ["Who can approve", "Maya Chen, Mei Tanaka"],
+          ["Who can approve", "Maya Chen, Dana Wells, Mei Tanaka"],
         ],
         action: "Send again",
         reason: "You’re getting this because you sent this request.",
@@ -965,7 +965,7 @@ export const groups = [
         category: "Request · Reply needed",
         subject: "Sam Ortiz is asking for the Developer role",
         preview: "“I need an API key for our app.”",
-        title: "Jonas is asking for access",
+        title: "Sam is asking for access",
         body: [
           "Sam Ortiz is a Viewer in Northlight, so they can’t create API keys. They asked for the Developer role and wrote:",
           "“I need an API key for our app.”",
@@ -1055,7 +1055,7 @@ export const groups = [
         rows: [
           ["Request", "Developer role"],
           ["Sent", "December 22, 2026"],
-          ["Who can approve", "Maya Chen"],
+          ["Who can approve", "Maya Chen, Dana Wells"],
         ],
         action: "Send again",
         reason: "You’re getting this because you sent this request.",
@@ -2401,7 +2401,7 @@ export const groups = [
           ["Organization", "Northlight"],
           ["Credits left", "12,480"],
           ["Active keys", "11"],
-          ["Members", "5"],
+          ["Members", "6"],
         ],
         action: "Review transfer",
         reason: "You’re getting this because Maya Chen chose you.",
@@ -3568,13 +3568,13 @@ export const groups = [
         preview: "Someone tried 5 times. They didn’t get in.",
         title: "Recovery codes are off for an hour",
         body: [
-          "Someone entered 5 wrong recovery codes for Maya Chen’s login. They didn’t get in, and recovery codes won’t work for that login until 15:10 UTC.",
+          "Someone entered 5 wrong recovery codes for Maya Chen’s login. They didn’t get in, and recovery codes won’t work for that login until 20:10 UTC.",
           "If it wasn’t Maya Chen, an Owner should replace the recovery codes.",
         ],
         rows: [
-          ["Time", "December 29, 14:10 UTC"],
+          ["Time", "December 29, 19:10 UTC"],
           ["Near", "Berlin, Germany"],
-          ["Codes work again", "December 29, 15:10 UTC"],
+          ["Codes work again", "December 29, 20:10 UTC"],
         ],
         action: "Open audit log",
         reason: WHY.security,
@@ -3583,7 +3583,7 @@ export const groups = [
       {
         id: "ENT-2e",
         slug: "key-rule-moved",
-        tone: "neutral",
+        tone: "warning",
         kind: "required",
         status: "proposed",
         release: "R4",

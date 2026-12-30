@@ -58,7 +58,7 @@ const wrapRule = (locale) =>
 /** Model, key, project and people's names, key endings and day ranges stay on one line. */
 const keepNames = (text) =>
   text.replace(
-    /(?:Gen-[\d.]*\d|Example Model \d|(?:[Ee]nding|끝자리|final|par) (?:4f2a|a91c|8c1e|c3b8)|counter-notice|\d+～\d+営業日|Production web|Load test|Render worker|Catalog tests|Old test|Storyboard app|Priya Nair|Maya Chen|Mei Tanaka|Sam Ortiz|Jonas Weber)[,.;:、。]?/gu,
+    /(?:Gen-[\d.]*\d|Example Model \d|(?:[Ee]nding|끝자리|final|par) (?:4f2a|a91c|8c1e|c3b8)|counter-notice|\d+～\d+営業日|\d+月\d+日|Production web|Load test|Render worker|Catalog tests|Old test|Storyboard app|Priya Nair|Maya Chen|Dana Wells|Mei Tanaka|Sam Ortiz|Jonas Weber)[,.;:、。]?/gu,
     '<span style="white-space:nowrap">$&</span>',
   );
 
@@ -81,7 +81,7 @@ const darkRules = (prefix) =>
 
 const STEP = /^\d+\. /;
 
-export function renderHtml(email, { locale, t, assets, concept }) {
+export function renderHtml(email, { locale, t, assets }) {
   const font = FONTS[locale] ?? LATIN;
   const isCjk = locale in FONTS;
   const wrap = wrapRule(locale);
@@ -97,6 +97,12 @@ export function renderHtml(email, { locale, t, assets, concept }) {
       "display:inline-block;max-width:100%",
     );
   const richTitle = (value) => soft(rich(value));
+  // Japanese row labels break before a katakana word, not inside it.
+  const rowLabel = (value) =>
+    soft(rich(value)).replace(
+      /(?<![ァ-ヶー])[ァ-ヶー]{2,7}(?![ァ-ヶー])/gu,
+      '<span style="display:inline-block;max-width:100%">$&</span>',
+    );
   // Korean titles keep a short last word, such as 있습니다, with the one before it.
   const title =
     locale === "ko"
@@ -139,7 +145,7 @@ export function renderHtml(email, { locale, t, assets, concept }) {
     ? `<tr><td style="padding-top:24px"><table width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;table-layout:fixed">${email.rows
         .map(
           ([label, value]) =>
-            `<tr><th class="muted line stack" scope="row" align="left" valign="top" width="40%" style="box-sizing:border-box;width:40%;padding:12px 16px 12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.muted)}text-align:left">${soft(rich(label))}</th><td class="ink line stack" valign="top" style="padding:12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.ink)}">${soft(rich(value))}</td></tr>`,
+            `<tr><th class="muted line stack" scope="row" align="left" valign="top" width="40%" style="box-sizing:border-box;width:40%;padding:12px 16px 12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.muted)}text-align:left">${rowLabel(label)}</th><td class="ink line stack" valign="top" style="padding:12px 0;border-bottom:1px solid ${LIGHT.line};${text(16, 26, LIGHT.ink)}">${soft(rich(value))}</td></tr>`,
         )
         .join("")}</table></td></tr>`
     : "";
@@ -194,7 +200,6 @@ ${code}${rows}${action}${note}
 <p style="${text(14, 22, ON_BAR)}">© ${YEAR} Runway</p></td></tr>
 </table>
 </td></tr></table>
-${concept ? `<p class="muted" lang="en" style="${text(14, 22, LIGHT.muted)}padding:16px 24px;text-align:center">${escapeHtml(concept)}</p>` : ""}
 </body>
 </html>
 `;
