@@ -571,6 +571,8 @@ DR35 is fixed. Checked in the dark exports of 01:26 UTC: BIL-2-02, 04 and 12 and
 | --- | --- | --- | --- |
 | DR36 | Must fix | Change autobilling (BIL-2-06) | Saving can raise what someone is charged, and new charge terms need their own agreement (C11). Show the same line above Save changes at every size, with the new amounts. At 320 the amount and Turn off are below the fold. If the new threshold is above the balance, saving charges the card, so show the total with tax and make the button "Save and pay $217.75". |
 
+DR36 is fixed. Checked in the exports of 01:29 UTC: BIL-2-06 at 390 and 320, BIL-2-14 at 1440 and 320 in dark and 390 in light, and setup at 1440. Nothing is open on autobilling setup.
+
 **Why.** California requires renewal terms, including how to cancel, "in visual proximity" to the request for consent: [section 17602(a)(1)](https://california.public.law/codes/business_and_professions_code_section_17602) and [section 17601](https://california.public.law/codes/business_and_professions_code_section_17601), read through a page reader on a third-party copy. The law covers people buying for personal, family or household use. Whether it reaches top-ups or developers is unclear (C11), so this is our design rule, and a lawyer should confirm the legal need.
 
 ## Design review checklist
