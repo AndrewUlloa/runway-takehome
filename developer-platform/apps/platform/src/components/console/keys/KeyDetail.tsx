@@ -76,7 +76,8 @@ export function KeyDetail({ id, state }: { id: string; state: DemoState }) {
       {t("API keys")}
     </button>
   );
-  if (key) return <KeyPage back={back} item={key} state={state} title={title} />;
+  if (key)
+    return <KeyPage back={back} item={key} state={state} title={title} />;
   return (
     <div className="console-stack" data-one-key>
       <div>{back}</div>
@@ -85,7 +86,9 @@ export function KeyDetail({ id, state }: { id: string; state: DemoState }) {
           {t("We can't find this key")}
         </h1>
         <p>
-          {t("It may belong to another project, or the link may be incomplete.")}
+          {t(
+            "It may belong to another project, or the link may be incomplete.",
+          )}
         </p>
         <div className="empty-actions">
           <ButtonLink href={to(ROUTES.keys)} size="lg" variant="secondary">
@@ -167,10 +170,7 @@ function KeyPage({
             ? t("No expiry")
             : `${day(item.expiresAt, true)}, ${sinceDay(item.expiresAt)}`,
         ],
-    [
-      t("Last used"),
-      lastUsedAt ? capitalize(ago(lastUsedAt)) : t("Never"),
-    ],
+    [t("Last used"), lastUsedAt ? capitalize(ago(lastUsedAt)) : t("Never")],
     [t("Created"), day(item.createdAt, true)],
     [t("Credits, last 24 hours"), number(spent)],
   ];
@@ -375,7 +375,9 @@ function KeyPage({
           </Notice>
         )
       )}
-      <Offline>{t("You can't change this key until you're connected.")}</Offline>
+      <Offline>
+        {t("You can't change this key until you're connected.")}
+      </Offline>
       <div className="console-head" data-key>
         <div>
           {back}

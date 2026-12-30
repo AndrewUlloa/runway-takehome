@@ -1,6 +1,7 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { richParts } from "@repo/shared/content/rich";
 import { useText } from "@repo/shared/content/text";
+import { cn } from "@repo/shared/lib/utils";
 import { SAMPLE_PROJECT } from "@repo/shared/sim/store";
 import { updateDemo } from "@repo/shared/sim/use-demo";
 import { Alert } from "@repo/shared/ui/alert";
@@ -21,7 +22,13 @@ export const logIn = () =>
   }));
 
 /** A fixed sample, so nobody can enter a real password. */
-export function SamplePassword({ label, hint }: { label: string; hint: string }) {
+export function SamplePassword({
+  label,
+  hint,
+}: {
+  label: string;
+  hint: string;
+}) {
   const { t } = useText();
   const [shown, setShown] = useState(false);
   const Icon = shown ? EyeOff : Eye;
@@ -40,7 +47,10 @@ export function SamplePassword({ label, hint }: { label: string; hint: string })
       <button
         aria-label={t("Show password")}
         aria-pressed={shown}
-        className={buttonVariants({ size: "icon" })}
+        className={cn(
+          buttonVariants({ size: "icon" }),
+          "absolute! end-1 top-8 text-text-secondary! max-lg:top-[34px]",
+        )}
         data-slot="button"
         onClick={() => setShown(!shown)}
         type="button"

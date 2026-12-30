@@ -123,9 +123,7 @@ export const ResetPassword = localized(function ResetPassword() {
         </div>
         <NoEmail />
         <div className="demo-step">
-          <Hint>
-            {t("No email was sent, because this is a demo.")}
-          </Hint>
+          <Hint>{t("No email was sent, because this is a demo.")}</Hint>
           <button
             className="text-link"
             onClick={() => setMoved("choose")}
@@ -167,7 +165,9 @@ export const ResetPassword = localized(function ResetPassword() {
       <div className="auth">
         {head(
           t("This link has expired"),
-          t("Reset links work once, for 1 hour. Your old password still works."),
+          t(
+            "Reset links work once, for 1 hour. Your old password still works.",
+          ),
         )}
         <div className="stack">
           <Button
@@ -205,7 +205,7 @@ export const ResetPassword = localized(function ResetPassword() {
           </Button>
         )}
         <Button
-          onClick={go(ROUTES.home)}
+          onClick={go(ROUTES.console)}
           size="lg"
           variant={unknown ? "ghost" : "primary"}
         >

@@ -672,36 +672,6 @@ button.project > svg {
   border: 1px solid var(--color-border-default);
 }
 
-.request-facts dl {
-  margin: 0;
-  border-block-start: 1px solid var(--color-border-default);
-  font-variant-numeric: tabular-nums;
-}
-
-.request-facts dl > div {
-  display: flex;
-  justify-content: space-between;
-  gap: var(--space-16);
-  padding-block: var(--space-12);
-  border-block-end: 1px solid var(--color-border-default);
-}
-
-.request-facts dt {
-  flex: none;
-  color: var(--color-text-secondary);
-}
-
-.request-facts dd {
-  min-width: 0;
-  margin: 0;
-  overflow-wrap: anywhere;
-  text-align: end;
-}
-
-.request-facts dd[data-code] {
-  font-family: var(--font-mono);
-}
-
 @media (width >= 1024px) {
   .request-body {
     grid-template-columns: minmax(0, 1fr) minmax(0, 36%);
@@ -846,14 +816,6 @@ button.project > svg {
   padding-inline-end: 48px;
 }
 
-/* Beside the text, and level with the field under its label. */
-.password > button {
-  position: absolute;
-  inset-block-start: 32px;
-  inset-inline-end: 4px;
-  color: var(--color-text-secondary);
-}
-
 .demo-step {
   display: grid;
   justify-items: center;
@@ -919,7 +881,7 @@ button.project > svg {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   align-items: start;
-  gap: var(--space-40, 40px) var(--space-64);
+  gap: var(--space-40) var(--space-64);
 }
 
 .help-answers {
@@ -1058,7 +1020,7 @@ button.project > svg {
     width: 100%;
   }
 
-  .support-send > p {
+  .support-send > p:not(.visually-hidden) {
     width: 100%;
     text-align: center;
   }

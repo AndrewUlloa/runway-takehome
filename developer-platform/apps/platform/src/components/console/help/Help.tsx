@@ -18,11 +18,7 @@ const KEPT_DAYS = 60;
 export const Help = localized(function Help() {
   const { t } = useText();
   const view = useConsole();
-  return view ? (
-    <HelpPage {...view} />
-  ) : (
-    <Loading label={t("Loading help")} />
-  );
+  return view ? <HelpPage {...view} /> : <Loading label={t("Loading help")} />;
 });
 
 /** `?request=` is the failed request that the person came from. */
@@ -36,9 +32,7 @@ function HelpPage({ state, project, keys }: Console) {
     : undefined;
   const details = request && [
     [t("Request"), shortId(request.id), true] as const,
-    ...(request.code
-      ? [[t("Failure code"), request.code, true] as const]
-      : []),
+    ...(request.code ? [[t("Failure code"), request.code, true] as const] : []),
     [t("Key"), keyName(request.keyId, keys, text)] as const,
     [
       t("Sent"),
@@ -68,7 +62,7 @@ function HelpPage({ state, project, keys }: Console) {
                 {t("Back to the request")}
               </ButtonLink>
             ) : (
-              <ButtonLink href={to(ROUTES.home)} size="lg" variant="primary">
+              <ButtonLink href={to(ROUTES.console)} size="lg" variant="primary">
                 {t("Go to console")}
               </ButtonLink>
             )
@@ -88,9 +82,7 @@ function HelpPage({ state, project, keys }: Console) {
                     {" "}
                     {t("(opens in a new tab)")}
                   </span>
-                  <small>
-                    {t("What each error means, and what to do.")}
-                  </small>
+                  <small>{t("What each error means, and what to do.")}</small>
                 </span>
                 <ChevronRight aria-hidden size={16} strokeWidth={1.5} />
               </a>

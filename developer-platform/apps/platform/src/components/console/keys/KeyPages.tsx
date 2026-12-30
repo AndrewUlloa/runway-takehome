@@ -21,7 +21,9 @@ export const KeyPages = localized(function KeyPages() {
       from.current = undefined;
       (
         document.getElementById(`key-${key}`) ??
-        document.getElementById(`more-${key}`)
+        document.getElementById(`more-${key}`) ??
+        // A disabled key has no menu.
+        document.getElementById("create-key")
       )?.focus();
     }
   }, [id]);

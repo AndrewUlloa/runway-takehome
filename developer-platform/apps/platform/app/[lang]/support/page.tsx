@@ -2,8 +2,8 @@ import { ROUTES } from "@repo/shared/content/links";
 import { platformPage } from "@repo/shared/content/platform-pages";
 import { wordsFor } from "@repo/shared/content/translate";
 import { Head } from "@repo/shared/Head";
-import { Support } from "../../../src/components/console/help/Support";
 import { SignedOutLinks } from "../../../src/components/console/account/SignedOutLinks";
+import { Support } from "../../../src/components/console/help/Support";
 import { PlatformShell } from "../../../src/components/PlatformShell";
 import { langOf } from "../../../src/lang";
 

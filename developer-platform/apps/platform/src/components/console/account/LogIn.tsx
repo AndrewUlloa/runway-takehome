@@ -20,7 +20,7 @@ export const LogIn = localized(function LogIn() {
   const [unsaved, setUnsaved] = useState(false);
 
   const enter = () => {
-    if (logIn()) location.assign(nextPage(to(ROUTES.home)));
+    if (logIn()) location.assign(nextPage(to(ROUTES.console)));
     else {
       setBusy(false);
       setUnsaved(true);
@@ -92,11 +92,11 @@ function NewLogin({ onYes }: { onYes: () => void }) {
   const { t, to, clock, monthDay } = useText();
   const [at] = useState(() => new Date(Date.now() - DAY_MS).setHours(14, 4));
   const facts = [
+    [t("When"), t("{day}, {time}", { day: monthDay(at), time: clock(at) })],
     [
-      t("When"),
-      t("{day}, {time}", { day: monthDay(at), time: clock(at) }),
+      t("Device"),
+      t("{browser} on {system}", { browser: "Chrome", system: "Windows" }),
     ],
-    [t("Device"), t("{browser} on {system}", { browser: "Chrome", system: "Windows" })],
     [t("Near"), t("Chicago, Illinois")],
   ];
   return (

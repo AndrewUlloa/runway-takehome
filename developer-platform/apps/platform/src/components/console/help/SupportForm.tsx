@@ -1,6 +1,6 @@
-import { OptionSelect } from "@repo/shared/OptionSelect";
 import { ROUTES } from "@repo/shared/content/links";
 import { useText } from "@repo/shared/content/text";
+import { OptionSelect } from "@repo/shared/OptionSelect";
 import { SAMPLE_EMAIL } from "@repo/shared/sim/store";
 import { Alert } from "@repo/shared/ui/alert";
 import { Button, ButtonLink } from "@repo/shared/ui/button";

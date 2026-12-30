@@ -23,7 +23,7 @@ export const triggerVariants = cva(
           "relative min-h-8 rounded-md border border-control-border-accessible bg-action-secondary px-3 font-medium hover:bg-control-bg-hover max-lg:min-h-10 max-lg:rounded-xl max-lg:px-4 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5",
         /** Matches Input. */
         field:
-          "min-h-10 w-full rounded-lg border border-control-border-accessible bg-control-bg px-3 hover:bg-control-bg-hover max-lg:min-h-11 max-lg:text-title pointer-coarse:min-h-11 pointer-coarse:text-title",
+          "min-h-10 w-full rounded-lg border border-control-border-accessible bg-control-bg px-3 hover:bg-control-bg-hover aria-invalid:border-text-danger max-lg:min-h-11 max-lg:text-title pointer-coarse:min-h-11 pointer-coarse:text-title",
       },
     },
     defaultVariants: { variant: "ghost" },

@@ -2,6 +2,7 @@ import { CodeBlock } from "@repo/shared/CodeBlock";
 import { CopyButton } from "@repo/shared/CopyButton";
 import { stopwatch } from "@repo/shared/content/format";
 import { ROUTES } from "@repo/shared/content/links";
+import { richParts } from "@repo/shared/content/rich";
 import { type Text, useText } from "@repo/shared/content/text";
 import {
   type ApiRequest,
@@ -14,7 +15,7 @@ import { balance, purchaseLimit } from "@repo/shared/sim/store";
 import { Badge } from "@repo/shared/ui/badge";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { ChevronLeft, Eye, EyeOff, Info } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { type ReactNode, useEffect, useRef, useState } from "react";
 import { AT_ONCE } from "../home/Home";
 import { Message } from "../Message";
 import { type Console, keyName, useClock } from "../use-console";
@@ -146,6 +147,24 @@ export function RequestDetail({
         <div className="request-story">
           <Message actions={explained.actions} title={explained.title}>
             {explained.body}
+            {explained.help && (
+              <>
+                {" "}
+                {richParts(explained.help).map((part) =>
+                  part.kind === "link" ? (
+                    <a
+                      className="text-link whitespace-nowrap"
+                      href={`${text.to(ROUTES.help)}?request=${id}`}
+                      key={part.key}
+                    >
+                      {part.text}
+                    </a>
+                  ) : (
+                    part.text
+                  ),
+                )}
+              </>
+            )}
           </Message>
           {sameKey && (
             <section className="request-note">
@@ -215,8 +234,8 @@ export function RequestDetail({
             </section>
           )}
         </div>
-        <section aria-label={t("Details")} className="request-facts">
-          <dl>
+        <section aria-label={t("Details")} className="grid">
+          <dl className="facts">
             {facts.map(([term, value]) => (
               <div key={term}>
                 <dt>{term}</dt>
@@ -253,7 +272,13 @@ function explain(
     text,
     kept,
   }: { state: Console["state"]; now: number; text: Text; kept: boolean },
-) {
+): {
+  title: string;
+  body: string;
+  actions?: ReactNode;
+  /** A sentence with a [link] to Help. */
+  help?: string;
+} {
   const { t, to, credits, count, duration, number } = text;
   const { status, code, model, cost, tookMs } = request;
   const { name, kind } = CONSOLE_MODELS[model];
@@ -297,11 +322,13 @@ function explain(
             title: t("This request wasn't allowed"),
             body: `${t("The prompt appears to break the Usage Policy.")} ${t("It used {credits}.", { credits: amount })} ${t("Sending the same prompt again won't help.")}`,
             actions,
+            help: t("Think this is a mistake? [Contact support]."),
           }
         : {
             title: t("The video wasn't allowed"),
             body: `${t("The video appears to break the Usage Policy.")} ${t("We returned your {credits}.", { credits: amount })} ${t("A clearer prompt may help.")}`,
             actions,
+            help: t("Think this is a mistake? [Contact support]."),
           };
     }
     case "failed":
@@ -340,6 +367,7 @@ function explain(
           ? t("We couldn't make this image")
           : t("We couldn't make this video"),
         body: `${t("The model returned something we couldn't use, so we returned your {credits}.", { credits: amount })} ${t("A logo, a watermark or a request for text can cause this, so try changing the input first.")}`,
+        help: t("Still failing? [Contact support]."),
         actions: (
           <>
             {playground(t("Edit in playground"))}
