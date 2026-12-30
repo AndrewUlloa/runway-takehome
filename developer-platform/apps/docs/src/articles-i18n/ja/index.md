@@ -8,19 +8,22 @@ updated: 2026-12-30
 
 ```cards
 [クイックスタート](/guides/quickstart): 数ステップで最初の画像と動画を生成します {first-result}
-[モデル](/guides/models): 利用できるモデルと詳細を見る {choose-a-model-card}
-[APIの変更履歴](/releases): Runway Devの新しいモデルと機能。検索、フィルター、RSSフィードがあります。 {what-changed}
+[モデル](/guides/models): 利用できるモデルとその詳細を確認できます {choose-a-model-card}
+[APIの変更履歴](/releases): Runway Devの新しいモデルと機能を紹介します {what-changed}
 ```
 
 ## 開発を始める {#start-building}
 
 ```cards
-[プラグインをインストール](/guides/plugin): Codex、Cursor、Claude Code、Grok BotをRunway Devでの開発用に設定します
+[プラグインをインストール](/guides/plugin): Codex、Cursor、Claude Code、Grok Botを設定します
+[MCPに接続](/guides/mcp): エージェントがタスク、料金、上限を調べられます
 [APIを使う](/guides/using-the-api): Runway Devで最初の生成を行います
-[APIリファレンス](/api): APIの使い方を読む
-[公開前のチェックリスト](/guides/go-live): 連携機能の公開を準備します
-[Runwayエージェントスキル](https://github.com/runwayml/skills): Runway Devのコミュニティツール、例、エージェントスキル
+[APIリファレンス](/api): APIとやり取りする方法を確認できます
+[公開前のチェックリスト](/guides/go-live): 連携機能を公開するための準備をします
+[Runwayエージェントスキル](https://github.com/runwayml/skills): コミュニティのツール、例、エージェントスキル
 ```
+
+## ドキュメントを見る {#browse-the-docs}
 
 ::browse
 

@@ -308,6 +308,12 @@
   text-wrap: inherit;
 }
 
+/* Narrow enough that a short description always takes two lines, so that the
+   cards in a group match. */
+.card p {
+  max-inline-size: 22ch;
+}
+
 .card :is(h2, h3) {
   margin: 0 0 var(--space-4);
   font-size: var(--text-title);
@@ -759,6 +765,11 @@
 @media (width < 1024px) {
   .cards {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The pictures fill their cards, so the cards are all as tall as the tallest. */
+  .cards:has(img) {
+    grid-auto-rows: 1fr;
   }
 
   .card {

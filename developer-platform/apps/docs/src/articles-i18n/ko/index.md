@@ -9,18 +9,21 @@ updated: 2026-12-30
 ```cards
 [빠른 시작](/guides/quickstart): 몇 단계로 첫 이미지와 동영상을 생성하세요 {first-result}
 [모델](/guides/models): 사용할 수 있는 모델과 세부 정보 보기 {choose-a-model-card}
-[API 변경 내역](/releases): Runway Dev의 새 모델과 기능. 검색, 필터, RSS 피드를 제공합니다. {what-changed}
+[API 변경 내역](/releases): Runway Dev의 새로운 모델과 기능을 확인하세요 {what-changed}
 ```
 
 ## 개발 시작하기 {#start-building}
 
 ```cards
-[플러그인 설치](/guides/plugin): Runway Dev로 개발하도록 Codex, Cursor, Claude Code 또는 Grok Bot을 설정하세요
+[플러그인 설치](/guides/plugin): Codex, Cursor, Claude Code 또는 Grok Bot 설정하기
+[MCP 연결](/guides/mcp): 에이전트가 작업, 가격, 한도를 조회하게 하세요
 [API 사용하기](/guides/using-the-api): Runway Dev에서 첫 생성을 만드세요
 [API 레퍼런스](/api): API와 상호작용하는 방법 알아보기
-[출시 체크리스트](/guides/go-live): 통합 기능의 출시를 준비하세요
-[Runway 에이전트 스킬](https://github.com/runwayml/skills): Runway Dev용 커뮤니티 도구, 예제, 에이전트 스킬
+[출시 체크리스트](/guides/go-live): 통합 기능을 출시할 준비를 해 보세요
+[Runway 에이전트 스킬](https://github.com/runwayml/skills): 커뮤니티 도구, 예제, 에이전트 스킬 모음
 ```
+
+## 문서 둘러보기 {#browse-the-docs}
 
 ::browse
 

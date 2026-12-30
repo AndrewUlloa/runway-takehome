@@ -67,9 +67,9 @@
   line-height: var(--text-primary--line-height);
 }
 
-/* Runway's own screenshots and videos */
+/* Runway's own screenshots and videos. A card's picture has its own size. */
 
-.article :is(p, li) > img {
+.article :is(p, li:not(.card)) > img {
   display: block;
   max-width: 100%;
   height: auto;
