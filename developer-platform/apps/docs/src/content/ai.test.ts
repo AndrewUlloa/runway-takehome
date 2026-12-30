@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync } from "node:fs";
 import { LANGS, LOCALES, localPath } from "@repo/shared/content/locales";
-import { markdownPath } from "@repo/shared/content/page";
+import { markdownPath, versionsOf } from "@repo/shared/content/page";
 import { PLATFORM_PAGES } from "@repo/shared/content/platform-pages";
 import { structuredData } from "@repo/shared/content/schema";
 import { HIDDEN, SITE, SOURCE } from "@repo/shared/content/site";
@@ -143,8 +143,11 @@ describe("discovery files", () => {
   it("lists every page, and only pages that exist", () => {
     const files = (folder: string) =>
       readdirSync(repo(folder), { recursive: true }).map(String);
+    // A page that isn't translated yet is listed in English only.
     const everyLanguage = (path: string) =>
-      LANGS.map((lang) => localPath(path, lang));
+      (findPage(path)?.versions ?? versionsOf(path)).map(
+        (version) => version.path,
+      );
     const built = [
       ...files("apps/docs/src/pages")
         .filter(
@@ -250,12 +253,78 @@ describe("translated pages", () => {
       "apps/docs/src/components/ask/AskPanel.tsx": ["shared", "ask"],
       "apps/docs/src/components/ask/Composer.tsx": ["ask"],
       "apps/docs/src/components/ask/Conversation.tsx": ["shared", "ask"],
-      "apps/platform/src/components/console/AccountMenu.tsx": ["shared"],
+      "apps/platform/src/components/console/AccountMenu.tsx": [
+        "shared",
+        "console",
+      ],
       "apps/platform/src/components/console/HeaderState.tsx": [],
       "apps/platform/src/components/console/Offline.tsx": ["shared"],
       "apps/platform/src/components/terms.tsx": ["shared"],
       "packages/shared/src/components/ui/dialog.tsx": ["shared"],
       "packages/shared/src/components/ui/calendar.tsx": ["shared", "keys"],
+      "apps/platform/src/components/console/CreditsNotice.tsx": [
+        "shared",
+        "console",
+      ],
+      "apps/platform/src/components/console/Filter.tsx": ["shared", "console"],
+      "apps/platform/src/components/console/SampleButton.tsx": [
+        "shared",
+        "console",
+      ],
+      "apps/platform/src/components/console/UsageChart.tsx": [
+        "shared",
+        "console",
+      ],
+      "apps/platform/src/components/console/projects/ProjectSwitcher.tsx": [
+        "shared",
+        "console",
+      ],
+      "apps/platform/src/components/console/home/Home.tsx": [
+        "shared",
+        "console",
+        "home",
+      ],
+      "apps/platform/src/components/console/usage/Usage.tsx": [
+        "shared",
+        "console",
+        "usage",
+      ],
+      "apps/platform/src/components/console/usage/CustomDates.tsx": [
+        "shared",
+        "console",
+        "usage",
+      ],
+      "apps/platform/src/components/console/requests/Requests.tsx": [
+        "shared",
+        "console",
+        "requests",
+      ],
+      "apps/platform/src/components/console/requests/RequestDetail.tsx": [
+        "shared",
+        "console",
+        "requests",
+      ],
+      "apps/platform/src/components/console/use-console.ts": [
+        "shared",
+        "console",
+      ],
+      "apps/platform/src/components/console/usage/dates.ts": [
+        "shared",
+        "console",
+        "usage",
+      ],
+      "apps/platform/src/components/console/usage/series.ts": [
+        "shared",
+        "console",
+      ],
+      "apps/platform/src/components/console/requests/status.ts": [
+        "shared",
+        "console",
+        "requests",
+      ],
+      "packages/shared/src/sim/projects.ts": ["shared", "console"],
+      "packages/shared/src/components/ui/combobox.tsx": ["shared", "console"],
+      "packages/shared/src/components/ui/popover.tsx": ["shared"],
       "apps/platform/src/components/console/Billing.tsx": ["shared", "billing"],
       "apps/platform/src/components/console/Keys.tsx": ["shared", "keys"],
       "apps/platform/src/components/console/SignUp.tsx": ["shared", "sign-up"],

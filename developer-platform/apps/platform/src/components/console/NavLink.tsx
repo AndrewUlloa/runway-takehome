@@ -3,6 +3,10 @@
 import Link from "next/link";
 import { useSelectedLayoutSegment } from "next/navigation";
 import type { ReactNode } from "react";
+import { useEnvironment } from "./use-query";
+
+/** Pages that an environment can filter. The first is Home. */
+export const FILTERED: readonly (string | null)[] = [null, "usage", "requests"];
 
 /** A link between console pages, which keeps the frame around them in place.
  * It reads the page from the layout and not from the address, because English
@@ -15,11 +19,18 @@ export function NavLink({
   children: ReactNode;
 }) {
   const page = useSelectedLayoutSegment();
+  const environment = useEnvironment();
+  const last = href.split("/").at(-1) ?? "";
+  const target = last === "console" ? null : last;
+  const query =
+    environment && FILTERED.includes(target)
+      ? `?environment=${environment}`
+      : "";
   return (
     <Link
-      aria-current={href.endsWith(`/${page}`) ? "page" : undefined}
+      aria-current={target === page ? "page" : undefined}
       className="nav-item"
-      href={href}
+      href={`${href}${query}`}
     >
       {children}
     </Link>

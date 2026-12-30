@@ -10,7 +10,7 @@ import {
   popupList,
 } from "./menu-styles";
 
-const triggerVariants = cva(
+export const triggerVariants = cva(
   "inline-flex cursor-pointer items-center justify-between gap-2 text-start text-text-primary data-disabled:cursor-not-allowed data-disabled:text-text-tertiary",
   {
     variants: {
@@ -18,6 +18,9 @@ const triggerVariants = cva(
         /** Sits in a toolbar. */
         ghost:
           "relative min-h-8 rounded-md px-2 hover:bg-bg-hover data-popup-open:bg-bg-selected pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-1.5",
+        /** Matches a secondary button, for a page's filters. */
+        filter:
+          "relative min-h-8 rounded-md border border-control-border-accessible bg-action-secondary px-3 font-medium hover:bg-control-bg-hover max-lg:min-h-10 max-lg:rounded-xl max-lg:px-4 pointer-coarse:after:absolute pointer-coarse:after:inset-x-0 pointer-coarse:after:-inset-y-0.5",
         /** Matches Input. */
         field:
           "min-h-10 w-full rounded-lg border border-control-border-accessible bg-control-bg px-3 hover:bg-control-bg-hover max-lg:min-h-11 max-lg:text-title pointer-coarse:min-h-11 pointer-coarse:text-title",

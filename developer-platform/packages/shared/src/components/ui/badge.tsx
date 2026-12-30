@@ -2,6 +2,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import {
   CircleAlert,
   CircleCheck,
+  Info,
   type LucideIcon,
   Minus,
   TriangleAlert,
@@ -15,6 +16,7 @@ const badgeVariants = cva(
       tone: {
         success: "bg-bg-success-subtle text-text-success",
         warning: "bg-bg-warning-subtle text-text-warning",
+        info: "bg-bg-info-subtle text-text-info",
         neutral: "bg-bg-inset text-text-secondary",
         danger: "bg-bg-danger-subtle text-text-danger",
       },
@@ -29,6 +31,7 @@ const ICONS: Record<Tone, LucideIcon> = {
   success: CircleCheck,
   warning: TriangleAlert,
   danger: CircleAlert,
+  info: Info,
   neutral: Minus,
 };
 
@@ -36,17 +39,21 @@ export function Badge({
   tone = "success",
   children,
   plainOnPhones,
+  plain,
 }: {
   tone?: Tone;
   children: string;
   /** Drops the tint on phones, where a list has many. */
   plainOnPhones?: boolean;
+  /** Has no tint at any size, for a long table. */
+  plain?: boolean;
 }) {
   const Icon = ICONS[tone];
   return (
     <span
       className={cn(
         badgeVariants({ tone }),
+        plain && "bg-transparent! px-0!",
         plainOnPhones && "max-md:bg-transparent max-md:px-0",
       )}
       data-slot="badge"
