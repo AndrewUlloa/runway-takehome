@@ -6,7 +6,7 @@ On December 30, 2026 Andrew asked when all the other pages would be up. The work
 
 ## How to read this
 
-- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `2b49178`: 36 pages. "Test the live demo site" checked the version before it (`a336212`), and every page it opened passed. It hasn't checked the pages added since, or the Next.js version of the console, playground and sign-up. Buttons and forms were tried in English only, in Chromium only. The table is in `review/live-site.md` in the project files.
+- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `2b49178`: 36 pages. "Test the live demo site" has now checked this version, and every page passes. Twelve problems were found, one is fixed, and none stops a page from working. Wrong addresses still show a plain page. Buttons and forms were tried mostly in English, and in Chromium only. The table is in `review/live-site.md` in the project files.
 - **Visual**, **Flow** and **Access.** are the three design reviews. A design is final when all three pass the same version. "Open" means a review is unfinished or waiting on a small fix. "Fail" means a finding has to be fixed first.
 - **Not drawn** means no screen has been submitted for review.
 
@@ -25,8 +25,8 @@ Rules for going live:
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it or allows its thread to. The docs drawings have three small visual findings, and accessibility hasn't reviewed the new export | 20 pages are live. The API reference's 75 pages (PR 30) are next. 22 more guides (PR 31) now have the correction to who owns credits and limits, and are ready to publish |
 | 3. Releases, changelog, search | Build releases, changelog and search | Live in English: both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | Translations, then the visual and accessibility reviews of the live pages |
 | 4. Playground, other pages | Build the working playground | Visual and accessibility reviews of the corrected drawings. In flow, gifts, compare and shared links fail (P18 to P20) | Six pages are built (PR 29). Compare them with the corrected drawings, build Past runs, then publish |
-| 5. Console, later pages | Build remaining console pages | Design. Flow review has started: 15 of the 19 flows it has read pass. Visual and accessibility reviews haven't started, so this is the longest wait in the plan | Three threads now draw them: Design API key console (keys, usage, limits, billing), Design members, policy and connections, and Design Enterprise and organization pages |
-| 6. Enterprise | Build remaining console pages | Mostly not submitted. Four of the five flows pass flow review. The setup checklist fails until pilots get warning emails (T61). Design Enterprise and organization pages has started | Last |
+| 5. Console, later pages | Build remaining console pages | Design, for the rest. Project settings, environments and Model Routers pass all three reviews. Webhooks, API status, retired models, policy and Members wait only for visual. Nine flows have no screens yet, and Design API key console owns all of them | Project settings and Model Routers are built first, then the pages that wait for visual |
+| 6. Enterprise | Build remaining console pages | Four of the five flows pass all three reviews. The setup checklist waits for the pilot warning emails (T61) and a last visual check | Built after Model Routers |
 
 ## Live now
 
@@ -134,22 +134,22 @@ The visual failures are five findings for the playground as a whole, not one for
 
 ## 5. Console, later pages
 
-The flow review has read 24 of these flows as designs, mostly at 390 in dark: 19 pass and 5 fail. None has had a visual or accessibility review yet. "Drawn" means the console thread has the screen as a component but hasn't laid it out.
+The flow review has read 24 of these flows as designs: 19 pass and 5 fail. The rest have no screens yet: ACC-4, ACC-7, KEY-2, KEY-3, KEY-5 and KEY-7 in the second release, and KEY-6, USE-4 and USE-5 in the third. KEY-6 matters most, because the Members page sends people there. Design API key console is drawing the key flows now and the others after them.
 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
-| Performance | USE-2, INT-3 | R2 | INT-3 passes flow. USE-2 fails: charts appear below the 20 request minimum (T68) |
+| Performance | USE-2, INT-3 | R2 | INT-3 passes flow and accessibility, visual open. USE-2 fails flow (T68, charts below the 20 request minimum) and accessibility (paused lines are too faint) |
 | Limits | LIM-1, LIM-2, LIM-3 | R2 | LIM-1 and LIM-2 pass flow. LIM-3 fails: the form can't take a request for a higher buying limit (T67) |
 | Billing: autobilling, failed payment, receipts | BIL-2, BIL-3, BIL-5 | R2 | BIL-5 passes flow. BIL-2 fails: no monthly cap, way to stop, or total with tax (T65). BIL-3 fails: fixing the card and paying again isn't drawn (T66) |
 | Key expiry, rotation and caps | KEY-2, KEY-3, KEY-5, KEY-7 | R2 | Drawn |
-| Project settings and environments | PRJ-2, PRJ-3 | R2 | Passes flow |
-| Model Routers | PRJ-4 | R2 | Passes flow, with minor points T52 to T54 open |
-| Webhooks | INT-1 | R2 | Passes flow, with minor points open |
-| Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | POL-2 and POL-3 pass flow. ACC-4 not submitted |
-| Retired models | INT-2 | R2 | Passes flow |
+| Project settings and environments | PRJ-2, PRJ-3 | R2 | Passes all three |
+| Model Routers | PRJ-4 | R2 | Passes all three |
+| Webhooks | INT-1 | R2 | Passes flow and accessibility, visual open |
+| Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | POL-2 and POL-3 pass flow and accessibility, visual open. ACC-4 not drawn |
+| Retired models | INT-2 | R2 | Passes flow and accessibility, visual open |
 | Account and notifications | ACC-7 | R2 | Not drawn |
-| Members and invitations | ACC-3, ACC-5, ACC-6 | R3 | Passes flow |
-| Member requests | ACC-8 | R3 | Passes flow |
+| Members and invitations | ACC-3, ACC-5, ACC-6 | R3 | Passes flow and accessibility, last visual check open |
+| Member requests | ACC-8 | R3 | Passes flow and accessibility, last visual check open |
 | Overview | USE-4 | R3 | Not drawn |
 | Large and scheduled exports | USE-5 | R3 | Not drawn |
 | A leaver's keys | KEY-6 | R3 | Drawn |
@@ -159,8 +159,8 @@ The flow review has read 24 of these flows as designs, mostly at 390 in dark: 19
 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
-| Setup checklist | ENT-1 | R4 | Fails flow: a pilot can end and stop an app with no email (T61) |
-| Security: single sign-on, key rules, audit log | ENT-2 | R4 | Passes flow, with minor points open |
-| Contract and commitment | ENT-3 | R4 | Passes flow |
-| Single sign-on log in | ENT-4 | R4 | Passes flow, with minor points open |
-| Overdue invoice | ENT-5 | R4 | Passes flow |
+| Setup checklist | ENT-1 | R4 | Fails flow: a pilot can end and stop an app with no email (T61). Passes accessibility, last visual check open |
+| Security: single sign-on, key rules, audit log | ENT-2 | R4 | Passes all three |
+| Contract and commitment | ENT-3 | R4 | Passes all three |
+| Single sign-on log in | ENT-4 | R4 | Passes all three |
+| Overdue invoice | ENT-5 | R4 | Passes all three |
