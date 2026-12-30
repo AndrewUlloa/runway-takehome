@@ -63,11 +63,12 @@ The button in the docs header opens a panel that answers questions about the Qui
 
 | File | What it does |
 | --- | --- |
-| `apps/docs/src/content/ask.ts` | The answers, built from the Quickstart's own texts, with the words that find each one. Published as `/ask.json` |
+| `apps/docs/src/content/ask.ts` | The answers, built from the Quickstart's own texts in every language. Published as `/ask.json` and `/ja/ask.json` |
+| `apps/docs/src/content/ask-words.ts` | The words that find each answer, for each language |
 | `apps/docs/src/content/ask-match.ts` | Picks an answer in the browser, and lists the subjects it must turn down |
 | `apps/docs/src/components/ask/` | The button, the panel and the conversation, which lasts until the tab closes |
 
-From 1200 px the panel sits beside the page and pushes it. From 768 px it is a card over the page, and below that it fills the screen. It is on the English pages only, until its own words are translated.
+From 1200 px the panel sits beside the page and pushes it. From 768 px it is a card over the page, and below that it fills the screen. It works in all five languages. On a translated page it looks for that language's words first, then the English ones.
 
 ## On-screen keyboard
 
