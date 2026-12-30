@@ -1,6 +1,7 @@
 // Turns a request into code that would work against the real API.
 // TypeScript and JavaScript share one sample.
-// Only Node and Python have official Runway SDKs. Go is a plain HTTP example.
+// Only Node and Python have official Runway SDKs. Go is a plain HTTP example
+// that waits for the result itself.
 // CLI flags follow the @runwayml/cli 0.1.1 readme.
 
 import {
@@ -93,6 +94,7 @@ ${fields(r, (name, value) => `      ${name}: ${value},`).join("\n")}
 } catch (error) {
   if (!(error instanceof TaskFailedError)) throw error;
   console.error(error.taskDetails.failureCode);
+  process.exitCode = 1;
 }
 `;
 
@@ -108,7 +110,7 @@ ${fields(r, (name, value) => `        ${split(name, "_")}=${value},`).join("\n")
     ).wait_for_task_output()
     print(task.output[0])
 except TaskFailedError as error:
-    print(error.task_details.failure_code)
+    raise SystemExit(error.task_details.failure_code)
 `;
 
 const curl = (
@@ -127,42 +129,63 @@ curl ${API_BASE_URL}/v1/tasks/TASK_ID \\
 const go = (r: GenerationRequest) => `package main
 
 import (
+	"bytes"
 	"encoding/json"
 	"fmt"
 	"io"
 	"net/http"
 	"os"
-	"strings"
+	"time"
 )
 
-func main() {
-	body, err := json.Marshal(map[string]any{
-${fields(r, (name, value) => `\t\t${`"${name}":`.padEnd(13)} ${value},`).join("\n")}
-	})
-	if err != nil {
-		panic(err)
-	}
+type Task struct {
+	ID, Status, FailureCode string
+	Output                  []string
+}
 
-	req, err := http.NewRequest("POST", "${API_BASE_URL}/v1/${endpoint(r)}", strings.NewReader(string(body)))
-	if err != nil {
-		panic(err)
-	}
+func call(method, path string, body []byte) (task Task) {
+	req, err := http.NewRequest(method, "${API_BASE_URL}/v1/"+path, bytes.NewReader(body))
+	check(err)
 	req.Header.Set("Authorization", "Bearer "+os.Getenv("RUNWAYML_API_SECRET"))
 	req.Header.Set("X-Runway-Version", "${API_VERSION}")
 	req.Header.Set("Content-Type", "application/json")
 
 	res, err := http.DefaultClient.Do(req)
-	if err != nil {
-		panic(err)
-	}
+	check(err)
 	defer res.Body.Close()
-
-	// The response holds a task ID. Poll GET /v1/tasks/{id} for the result.
-	task, err := io.ReadAll(res.Body)
-	if err != nil {
-		panic(err)
+	data, err := io.ReadAll(res.Body)
+	check(err)
+	if res.StatusCode >= 400 {
+		check(fmt.Errorf("%s: %s", res.Status, data))
 	}
-	fmt.Println(res.Status, string(task))
+	check(json.Unmarshal(data, &task))
+	return task
+}
+
+func check(err error) {
+	if err != nil {
+		fmt.Fprintln(os.Stderr, err)
+		os.Exit(1)
+	}
+}
+
+func main() {
+	body, err := json.Marshal(map[string]any{
+${fields(r, (name, value) => `\t\t${`"${name}":`.padEnd(13)} ${value},`).join("\n")}
+	})
+	check(err)
+	id := call("POST", "${endpoint(r)}", body).ID
+
+	for {
+		time.Sleep(5 * time.Second)
+		switch task := call("GET", "tasks/"+id, nil); task.Status {
+		case "SUCCEEDED":
+			fmt.Println(task.Output[0])
+			return
+		case "FAILED", "CANCELLED":
+			check(fmt.Errorf("%s %s", task.Status, task.FailureCode))
+		}
+	}
 }
 `;
 

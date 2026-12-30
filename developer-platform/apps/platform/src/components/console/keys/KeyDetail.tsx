@@ -253,6 +253,7 @@ function KeyPage({
   const steps: Record<Open, () => DialogStep> = {
     rename: () => ({
       title: t("Rename key"),
+      status: busy ? t("Saving…") : "",
       actions: (
         <>
           {cancel()}
@@ -305,6 +306,7 @@ function KeyPage({
         "Every request that uses it will fail right away with a 401 error, including your own app's. You can't turn it back on.",
       ),
       size: "small",
+      status: busy ? t("Disabling key…") : "",
       actions: (
         <>
           {cancel(true)}
@@ -442,11 +444,7 @@ function KeyPage({
           ? t("Key ID copied")
           : done === "renamed"
             ? t("Name saved")
-            : busy
-              ? open === "rename"
-                ? t("Saving…")
-                : t("Disabling key…")
-              : ""}
+            : ""}
       </p>
       <div className="key-body">
         <section aria-labelledby="key-hours" className="key-section">

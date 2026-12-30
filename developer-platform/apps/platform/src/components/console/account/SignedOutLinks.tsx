@@ -31,7 +31,7 @@ export function SignedOutLinks({
       {support && (
         <a
           aria-label={t("Contact support")}
-          className={buttonVariants()}
+          className={cn(buttonVariants(), "max-md:ms-auto")}
           data-slot="button"
           href={localPath(ROUTES.support, lang)}
         >

@@ -1130,7 +1130,21 @@ button.project > svg {
   color: var(--color-text-danger);
 }
 
+/* Color tells the models apart, so high contrast modes keep it. */
+.swatch,
+.chart-bars span,
+.key-hours td > span {
+  forced-color-adjust: none;
+}
+
 @media (forced-colors: active) {
+  .swatch,
+  .chart-bars span,
+  .key-hours td > span {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
   .meter > div {
     border: 1px solid;
   }

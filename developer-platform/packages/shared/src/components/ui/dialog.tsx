@@ -38,6 +38,9 @@ export interface DialogStep extends VariantProps<typeof dialogVariants> {
   description?: ReactNode;
   actions: ReactNode;
   children?: ReactNode;
+  /** Read out when it changes, such as "Saving…". The page behind an open
+   * dialog can't be heard. */
+  status?: string;
   /** On phones, keeps the title and buttons in view while a long form
    * scrolls between them. */
   pinned?: boolean;
@@ -68,6 +71,7 @@ export function Dialog({
   returnTo,
   actions,
   children,
+  status = "",
 }: Props) {
   const { t } = useText();
   const popup = useRef<HTMLDivElement>(null);
@@ -193,6 +197,10 @@ export function Dialog({
           >
             {actions}
           </div>
+          {/* Out of the flow, so it adds no gap. */}
+          <p className="visually-hidden" role="status">
+            {status}
+          </p>
         </Base.Popup>
       </Base.Portal>
     </Base.Root>

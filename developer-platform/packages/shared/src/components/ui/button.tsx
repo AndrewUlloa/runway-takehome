@@ -52,13 +52,24 @@ export function ButtonLink({
   variant,
   size,
   className,
+  blocked,
+  href,
   ...props
-}: ComponentProps<"a"> & VariantProps<typeof buttonVariants>) {
+}: ComponentProps<"a"> &
+  VariantProps<typeof buttonVariants> & {
+    /** Looks and acts disabled, but keyboard users can still reach it. */
+    blocked?: boolean;
+  }) {
+  // Without an address it isn't a link, so it needs the role and a tab stop.
+  const target = blocked
+    ? ({ "aria-disabled": true, role: "link", tabIndex: 0 } as const)
+    : { href };
   return (
     <a
       className={cn(buttonVariants({ variant, size }), className)}
       data-slot="button"
       {...props}
+      {...target}
     />
   );
 }

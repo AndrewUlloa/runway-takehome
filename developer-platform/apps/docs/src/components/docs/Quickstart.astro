@@ -7,7 +7,11 @@ import { keepHyphens } from "@repo/shared/content/format";
 import { ROUTES } from "@repo/shared/content/links";
 import { type Lang, localPath } from "@repo/shared/content/locales";
 import { UPDATED } from "@repo/shared/content/page";
-import { byLanguage, SAVE_KEY } from "@repo/shared/content/setup";
+import {
+  byLanguage,
+  SAVE_KEY,
+  SAVE_KEY_WINDOWS,
+} from "@repo/shared/content/setup";
 import { translator, wordsFor } from "@repo/shared/content/translate";
 import { QUICKSTART } from "@repo/shared/sim/presets";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
@@ -124,7 +128,10 @@ const NEXT = [
       <section>
         <h2 id="save-your-key">{t("Save your key")}</h2>
         <p><ByLanguage client:load texts={byLanguage("reader", t)} /></p>
+        <p>{t("On macOS and Linux:")}</p>
         <CodeBlock client:load code={SAVE_KEY} copyLabel={t("Copy key command")} title={t("Terminal")} words={words} />
+        <p>{t("On Windows, run this and then open a new terminal:")}</p>
+        <CodeBlock client:load code={SAVE_KEY_WINDOWS} copyLabel={t("Copy key command for Windows")} title={t("Terminal")} words={words} />
       </section>
 
       <section>
@@ -190,7 +197,7 @@ const NEXT = [
           </div>
           <div>
             <dt id="error-credits">402 {t("Not enough credits")}</dt>
-            <dd><Rich text={t("[Add credits], then send the request again.")} href={to(ROUTES.credits)} /></dd>
+            <dd><Rich text={t("[Add credits], then send the request again.")} href={to(ROUTES.credits)} />{" "}<Rich text={t("This status is [proposed].")} href={resolve("/errors/errors#when-credits-run-out", lang)} /></dd>
           </div>
           <div>
             <dt id="error-throttled">{t("Task throttled")}</dt>
