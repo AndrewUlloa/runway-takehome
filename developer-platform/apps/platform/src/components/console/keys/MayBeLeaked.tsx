@@ -1,7 +1,7 @@
 import { useText } from "@repo/shared/content/text";
 import type { ApiKey } from "@repo/shared/sim/keys";
 import { Button } from "@repo/shared/ui/button";
-import { Notice } from "../Notice";
+import { Notice, NoticeActions } from "../Notice";
 
 /** Someone said that a key may be public. Runway isn't sure, so it still works. */
 export function MayBeLeaked({
@@ -26,7 +26,7 @@ export function MayBeLeaked({
     <Notice
       action={
         (onRotate || onDisable) && (
-          <div className="notice-actions">
+          <NoticeActions>
             {onDisable && (
               <Button
                 blocked={!online}
@@ -48,7 +48,7 @@ export function MayBeLeaked({
                 {t("Rotate key")}
               </Button>
             )}
-          </div>
+          </NoticeActions>
         )
       }
       title={t("{name} may have leaked", { name: item.name })}

@@ -6,7 +6,7 @@ import { Button } from "@repo/shared/ui/button";
 import { Dialog } from "@repo/shared/ui/dialog";
 import { useRef, useState } from "react";
 import { Facts } from "../Facts";
-import { Notice } from "../Notice";
+import { Notice, NoticeActions } from "../Notice";
 
 /** Runway disabled a key because anyone could read it. */
 export function Leaked({
@@ -43,7 +43,7 @@ export function Leaked({
     <>
       <Notice
         action={
-          <div className="notice-actions">
+          <NoticeActions>
             {onDismiss && (
               <Button onClick={onDismiss} size="page" variant="ghost">
                 {t("Dismiss")}
@@ -68,7 +68,7 @@ export function Leaked({
                 {t("Create a replacement key")}
               </Button>
             )}
-          </div>
+          </NoticeActions>
         }
         title={t("We disabled {name} because it was public", { name })}
         quiet={leak.settled}
