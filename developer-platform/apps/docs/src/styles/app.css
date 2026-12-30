@@ -5,3 +5,4 @@
 @import "./api.css" layer(components);
 @import "./releases.css" layer(components);
 @import "./search.css" layer(components);
+@import "./analytics.css" layer(components);

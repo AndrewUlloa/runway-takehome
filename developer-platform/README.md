@@ -41,6 +41,7 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/playground` | Run an image or a video edit. **Demo outcome** picks a finished, queued, blocked or failed run |
 | `/components` | Shared components, for review |
 | `/api` and `/api/image-to-video` | The API reference: a front page and one page for each of the 74 operations, in English |
+| `/docs-analytics` | Which pages work, the links in and out of each page, and searches. For the docs team, so the menu and page lists leave it out. Visits, copies, votes and searches are made up, and nothing tracks a reader. The pages and links are real |
 | `/blog/rebuilding-the-docs` | A draft post about the redesign. Nothing links to it, and `llms.txt` and the sitemap leave it out |
 
 **Search** opens from the header of every English docs page, or with ⌘K or Ctrl+K. It runs in the browser over `/search.json`, which the build makes from the page list, so a new page is found without more work. Nothing typed leaves the page.
@@ -90,7 +91,7 @@ Everything here is built and tested, but the preview stays hidden. `HIDDEN` in `
 | List of public pages, their link images and their Markdown | `apps/docs/src/content/pages.ts`. A test fails if a page is missing |
 | Title, canonical address, link preview tags and structured data | `packages/shared/src/components/Head.tsx` |
 | `llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, `openapi.json`, API catalog and agent skill | `apps/docs/src/content/discovery.ts` |
-| Markdown when an assistant asks for it | The rules in `vercel.json` with a `has` condition, which also run in `pnpm preview`, but not in `pnpm dev`. A page without Markdown needs its name in them, as `components` has |
+| Markdown when an assistant asks for it | The rules in `vercel.json` with a `has` condition, which also run in `pnpm preview`, but not in `pnpm dev`. A page without Markdown needs its name in them, as `components` and `docs-analytics` have |
 | A page as Markdown | Its address plus `.md`. The copy button on the quickstart uses the same text |
 
 **The API reference** comes from `apps/docs/src/api/`. One template makes every page from `spec.json`, the samples and the example responses. When Runway's API changes, download its OpenAPI file and run `node apps/docs/scripts/api/build.mjs path/to/openapi.json`. The script stops when a field's description is new, because `scripts/api/texts.json` needs our own words for it. Tests fail if an operation, a model or a language is missing.

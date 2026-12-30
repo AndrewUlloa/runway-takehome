@@ -150,7 +150,7 @@ describe("discovery files", () => {
         .filter(
           (file) =>
             file.endsWith(".astro") &&
-            !/^(\[|api|releases|changelog)/.test(file) &&
+            !/^(\[|api|releases|changelog|docs-analytics)/.test(file) &&
             !unlisted.includes(file),
         )
         .map((file) => `/${file.replace(".astro", "")}`),

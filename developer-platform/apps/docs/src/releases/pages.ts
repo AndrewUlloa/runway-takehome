@@ -1,102 +1,131 @@
 // The entries of the release pages for content/pages.ts, with their Markdown.
 
 import { ROUTES } from "@repo/shared/content/links";
+import { type Lang, localPath } from "@repo/shared/content/locales";
 import { fence, link, markdownPage } from "@repo/shared/content/markdown";
-import type { Page } from "@repo/shared/content/page";
-import { longDate } from "@repo/shared/content/translate";
+import { type Page, versionsOf } from "@repo/shared/content/page";
+import { longDate, translator } from "@repo/shared/content/translate";
 import { CHANGES, DAYS_OF_CHANGES } from "./changes";
-import { POSTS, type Post, postPath } from "./posts";
+import { POSTS, type Post, postPath, SECTIONS } from "./posts";
 
-/** These pages are in English only, so they have one version. */
-const english = (path: string) => ({
-  path,
-  lang: "en" as const,
-  versions: [{ lang: "en" as const, path }],
-});
+/** The languages of the posts and their list. Add one once its texts are
+ * approved. The changelog stays in English. */
+export const RELEASE_LANGS: readonly Lang[] = ["en"];
+
+export const TRANSLATED_RELEASES = RELEASE_LANGS.filter(
+  (lang) => lang !== "en",
+);
 
 export const LATEST = CHANGES[0].date;
 
-const postBody = (post: Post) => `
-${post.summary}
+const colonIn = (lang: Lang) => (lang === "fr" ? "\u00a0:" : ":");
 
-## What changed
+function postBody(post: Post, lang: Lang) {
+  const t = translator(lang);
+  const [changed, limits, affects, todo] = SECTIONS.map(({ label }) =>
+    t(label),
+  );
+  return `
+${t(post.summary)}
 
-${post.changed.join("\n\n")}
+## ${changed}
+
+${post.changed.map((text) => t(text)).join("\n\n")}
 ${post.sample ? `\n${fence(post.sample.fence, post.sample.code)}\n` : ""}
-## Limits and price
+## ${limits}
 
-${post.limits.map(({ label, value }) => `- ${label}: ${value}`).join("\n")}
+${post.limits.map(({ label, value }) => `- ${t(label)}${colonIn(lang)} ${t(value)}`).join("\n")}
 
-## Who it affects
+## ${affects}
 
-${post.affects}
+${t(post.affects)}
 
-## What to do
+## ${todo}
 
-${post.todo.title}. ${post.todo.text}
-${post.newer ? `\nSome details here have changed since this was published. ${link("Read the latest update", post.newer)}.\n` : ""}`;
+**${t(post.todo.title)}**
 
-const postPage = (post: Post): Page => {
-  const { slug, title, summary, date } = post;
-  const path = postPath(slug);
-  return {
-    ...english(path),
-    title,
-    description: summary,
-    summary,
-    updated: date,
-    type: "release",
-    schema: "TechArticle",
-    section: { name: "Releases", path: ROUTES.releases },
-    art: {
-      file: `releases-${slug}`,
-      alt: { en: `${title}. Release. Runway Dev` },
-    },
-    markdown: markdownPage({
+${t(post.todo.text)}
+${post.newer ? `\n${t("Some details here have changed since this was published.")} ${link(t("Read the latest update"), post.newer)}\n` : ""}`;
+}
+
+const postPage = (post: Post): Page[] => {
+  const { slug, date } = post;
+  const versions = versionsOf(postPath(slug), RELEASE_LANGS);
+  return versions.map(({ lang, path }): Page => {
+    const t = translator(lang);
+    const title = t(post.title);
+    const summary = t(post.summary);
+    const releases = localPath(ROUTES.releases, lang);
+    return {
+      path,
+      lang,
+      versions,
       title,
       description: summary,
-      path,
+      summary,
       updated: date,
-      related: [ROUTES.changelog, ROUTES.releases],
-      body: postBody(post),
-    }),
-  };
+      type: "release",
+      schema: "TechArticle",
+      section: { name: t("Releases"), path: releases },
+      art: {
+        file: `releases-${slug}`,
+        alt: { en: `${post.title}. Release. Runway Dev` },
+      },
+      markdown: markdownPage({
+        title,
+        description: summary,
+        path,
+        updated: date,
+        related: [ROUTES.changelog, releases],
+        body: postBody(post, lang),
+      }),
+    };
+  });
 };
 
-const index = {
-  title: "Releases",
-  description: "What is new and what to do about it.",
-};
+const indexVersions = versionsOf(ROUTES.releases, RELEASE_LANGS);
+const indexPages = indexVersions.map(({ lang, path }): Page => {
+  const t = translator(lang);
+  const title = t("Releases");
+  const description = t("What is new and what to do about it.");
+  const posts = POSTS.map(({ slug, title, summary, date, category }) => {
+    const address = `${localPath(postPath(slug), lang)}.md`;
+    return `- ${link(t(title), address)} (${t(category)}, ${longDate(date, lang)})${colonIn(lang)} ${t(summary)}`;
+  });
+  return {
+    path,
+    lang,
+    versions: indexVersions,
+    title,
+    description,
+    summary: description,
+    updated: LATEST,
+    type: "release",
+    schema: "WebPage",
+    art: { file: "releases", alt: { en: "Releases. Runway Dev" } },
+    markdown: markdownPage({
+      title,
+      description,
+      path,
+      updated: LATEST,
+      related: [ROUTES.changelog],
+      body: `${description}\n\n${posts.join("\n")}`,
+    }),
+  };
+});
+
 const changelog = {
   title: "Changelog",
   description: "Every change to the API, newest first.",
 };
 
 export const RELEASE_PAGES: readonly Page[] = [
+  ...indexPages,
+  ...POSTS.flatMap(postPage),
   {
-    ...english(ROUTES.releases),
-    ...index,
-    summary: index.description,
-    updated: LATEST,
-    type: "release",
-    schema: "WebPage",
-    art: { file: "releases", alt: { en: "Releases. Runway Dev" } },
-    markdown: markdownPage({
-      ...index,
-      path: ROUTES.releases,
-      updated: LATEST,
-      related: [ROUTES.changelog],
-      body: `${index.description}
-
-${POSTS.map(
-  ({ slug, title, summary, date, category }) =>
-    `- ${link(title, `${postPath(slug)}.md`)} (${category}, ${longDate(date, "en")}): ${summary}`,
-).join("\n")}`,
-    }),
-  },
-  ...POSTS.map(postPage),
-  {
-    ...english(ROUTES.changelog),
+    path: ROUTES.changelog,
+    lang: "en",
+    versions: versionsOf(ROUTES.changelog, ["en"]),
     ...changelog,
     summary: changelog.description,
     updated: LATEST,

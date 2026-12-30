@@ -1,6 +1,8 @@
 // The category buttons of the releases and the changelog. The page has every
 // item in its HTML, so all of them show when scripts are off.
 
+import { fill } from "@repo/shared/content/locales";
+
 interface Options {
   /** How many groups show before "Show older changes" is pressed. */
   step?: number;
@@ -60,8 +62,12 @@ export function watchFilters({ step = Infinity, onChange }: Options = {}) {
     limit = step;
     show();
     const count = items.filter(matches).length;
-    if (status)
-      status.textContent = `${count} ${count === 1 ? "result" : "results"}`;
+    if (status) {
+      const { one = "", many = "" } = status.dataset;
+      const rule = new Intl.PluralRules(document.documentElement.lang);
+      const text = rule.select(count) === "one" ? one : many;
+      status.textContent = fill(text, { count: String(count) });
+    }
     const url = new URL(location.href);
     if (next === "All") url.searchParams.delete(CATEGORY);
     else url.searchParams.set(CATEGORY, next.toLowerCase());
