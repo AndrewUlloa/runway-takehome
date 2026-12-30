@@ -26,7 +26,7 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 
 - Put a file in `packages/shared` only when both apps need it.
 - A link from one app to the other is a plain `<a>`, which loads the page. Use `next/link` only between pages of the platform.
-- A new docs page goes in `apps/docs/src/content/pages.ts`, and a new platform page in `packages/shared/src/content/platform-pages.ts`. Add either to `middleware.ts`. A platform page outside `/console/` also needs a line in `vercel.json`. Tests compare them.
+- A new docs page goes in `apps/docs/src/content/pages.ts`, and a new platform page in `packages/shared/src/content/platform-pages.ts`. A platform page outside `/console/` also needs a line in `vercel.json`. Tests compare them.
 
 ## Pages
 
@@ -81,7 +81,7 @@ Everything here is built and tested, but the preview stays hidden. `HIDDEN` in `
 | List of public pages, their link images and their Markdown | `apps/docs/src/content/pages.ts`. A test fails if a page is missing |
 | Title, canonical address, link preview tags and structured data | `packages/shared/src/components/Head.tsx` |
 | `llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, `openapi.json`, API catalog and agent skill | `apps/docs/src/content/discovery.ts` |
-| Markdown when an assistant asks for it | `middleware.ts`, which runs on Vercel and in `pnpm preview`, but not in `pnpm dev` |
+| Markdown when an assistant asks for it | The `has` rules in `vercel.json`, which also run in `pnpm preview`, but not in `pnpm dev`. A page without Markdown needs its name in them, as `components` has |
 | A page as Markdown | Its address plus `.md`. The copy button on the quickstart uses the same text |
 
 **Link images and videos** go in `apps/docs/public/og/`, named like `guides-quickstart-og-en.jpg`. Rendered files come from `imagery/`. A page gets its `og:video` tags when the matching `.mp4` is there, and the build stops if its image is missing.

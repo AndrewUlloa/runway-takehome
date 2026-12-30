@@ -17,6 +17,34 @@
   },
   "rewrites": [
     {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?!.*text/markdown\\s*;\\s*q=0).*text/markdown.*"
+        }
+      ],
+      "destination": {
+        "service": "docs",
+        "path": "/index.md"
+      }
+    },
+    {
+      "source": "/((?!components)[^.]+?)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?!.*text/markdown\\s*;\\s*q=0).*text/markdown.*"
+        }
+      ],
+      "destination": {
+        "service": "docs",
+        "path": "/$1.md"
+      }
+    },
+    {
       "source": "/(.*)\\.md",
       "destination": {
         "service": "docs"
@@ -72,6 +100,94 @@
         {
           "key": "Content-Type",
           "value": "application/linkset+json"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "missing": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?!.*text/markdown\\s*;\\s*q=0).*text/markdown.*"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</index.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </.well-known/api-catalog>; rel=\"api-catalog\""
+        },
+        {
+          "key": "Vary",
+          "value": "Accept, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch"
+        }
+      ]
+    },
+    {
+      "source": "/((?!components)[^.]+?)",
+      "missing": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?!.*text/markdown\\s*;\\s*q=0).*text/markdown.*"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</$1.md>; rel=\"alternate\"; type=\"text/markdown\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </.well-known/api-catalog>; rel=\"api-catalog\""
+        },
+        {
+          "key": "Vary",
+          "value": "Accept, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?!.*text/markdown\\s*;\\s*q=0).*text/markdown.*"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Link",
+          "value": "</>; rel=\"canonical\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </.well-known/api-catalog>; rel=\"api-catalog\""
+        },
+        {
+          "key": "Vary",
+          "value": "Accept, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch"
+        }
+      ]
+    },
+    {
+      "source": "/((?!components)[^.]+?)",
+      "has": [
+        {
+          "type": "header",
+          "key": "accept",
+          "value": "(?!.*text/markdown\\s*;\\s*q=0).*text/markdown.*"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        },
+        {
+          "key": "Link",
+          "value": "</$1>; rel=\"canonical\", </llms.txt>; rel=\"describedby\"; type=\"text/plain\", </.well-known/api-catalog>; rel=\"api-catalog\""
+        },
+        {
+          "key": "Vary",
+          "value": "Accept, RSC, Next-Router-State-Tree, Next-Router-Prefetch, Next-Router-Segment-Prefetch"
         }
       ]
     }
