@@ -37,7 +37,7 @@ On December 30, 2026 Andrew asked for every page to go up and for all the work t
 | Every Runway snippet is correct in every language tab | 1,254 samples match Runway's documentation or pass against a stand-in. None has run against the real API, which needs a key. Fixes to the Quickstart's Go sample and install steps are being published |
 | All five languages work on phone, tablet and desktop | The first-call path and Ask AI are complete. So are 42 docs pages and the first console pages. Left: the 38 newest docs pages, most of the playground's other pages, Model Routers, Security, the API reference and the releases |
 | The live site itself has been tested, not only local copies | `188cf6e` passes on 523 addresses and at five widths, with three small findings and the playground's translations open. Safari, iPhone, Android, screen readers and the other languages' forms aren't tested |
-| Paper and the blog post match what shipped | The blog post stays a living draft until the end. The docs file in Paper isn't responding |
+| Paper and the blog post match what shipped | The blog post stays a living draft until the end. The docs and console files in Paper aren't responding, so the console screens drawn since 01:00 UTC on December 30 exist only as images in the project files. They have to be placed in Paper once Andrew reopens the file |
 | Every request in the checklist is checked off | See the counts at the top of the checklist |
 
 ## Working prototype

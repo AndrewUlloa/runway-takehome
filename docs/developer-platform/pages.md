@@ -163,7 +163,7 @@ Every one of these flows is drawn and has a flow review: 32 pass, and USE-5 fail
 | Members and invitations | ACC-3, ACC-5, ACC-6 | R3 | Passes all three |
 | Member requests | ACC-8 | R3 | Passes all three |
 | Team overview | USE-4 | R3 | Passes flow. Accessibility has one small point (USE-4-A), visual open |
-| Large and scheduled exports | USE-5 | R3 | Fails flow: it sends people with a large export to an API that only gives daily totals (T87). Accessibility has three small points (USE-5-A to C), visual open |
+| Large and scheduled exports | USE-5 | R3 | Fails flow: it sends people with a large export to an API that only gives daily totals (T87). Fixed, waiting for a recheck. Accessibility has three small points (USE-5-A to C), visual open |
 | A leaver's keys | KEY-6 | R3 | Passes all three |
 | Connections | PLY-6 | R3 | Not in the console plan |
 
