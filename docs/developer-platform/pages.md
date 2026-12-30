@@ -23,10 +23,10 @@ Rules for going live:
 | --- | --- | --- | --- |
 | 1. Console, first release | Build remaining console pages | The move to Next.js, which is nearly done. All designs pass all three reviews | Build all of them. Keyboard, screen reader and zoom checks need the built pages |
 | 2. Docs home, guides, models, reference | Build remaining docs pages, and Build the API reference | The new folder structure. The docs file in Paper stopped responding, so its last screens can't be drawn until Andrew reopens it. The docs drawings have three small visual findings, DOC-1 fails flow, and accessibility hasn't reviewed the new export | The demo thread checks and publishes the first 20 pages (PR 28) after the Next.js move |
-| 3. Releases, changelog, search | Build releases, changelog and search | Built in English in PR 27 (`9d7feaa`): both lists, seven posts and search. DOC-4 fails flow (S17 to S21), and four translations are missing. Search passes flow | The demo thread checks and publishes PR 27 after the Next.js move |
+| 3. Releases, changelog, search | Build releases, changelog and search | Built in English in PR 27 (`9d7feaa`): both lists, seven posts and search. All of it passes flow, checked in the build. Four translations are missing. The DOC-4 drawings are out of date, so the built pages are the ones to follow | The demo thread checks and publishes PR 27 after the Next.js move |
 | 4. Playground, other pages | Build the working playground | The move to Next.js, and playground findings in all three reviews. Past runs isn't drawn | Fix the shared findings, then compare |
 | 5. Console, later pages | Build remaining console pages | Design. Flow review has started: project settings, environments and Model Routers pass. Everything else is still to be submitted, so this is the longest wait in the plan | Three threads now draw them: Design API key console (keys, usage, limits, billing), Design members, policy and connections, and Design Enterprise and organization pages |
-| 6. Enterprise | Build remaining console pages | Mostly not submitted. Contract, single sign-on log in and the overdue invoice pass flow review. Security fails (T55, T56). Design Enterprise and organization pages has started | Last |
+| 6. Enterprise | Build remaining console pages | Mostly not submitted. Four of the five flows pass flow review. The setup checklist fails until pilots get warning emails (T61). Design Enterprise and organization pages has started | Last |
 
 ## Live now
 
@@ -97,10 +97,10 @@ All five languages: only the Quickstart is translated. Every other docs page sti
 
 | Page | Address | Flow | Visual | Flow review | Access. | Live |
 | --- | --- | --- | --- | --- | --- | --- |
-| Release list | `/releases` | DOC-4 | Open | Fail | Open | No |
-| Release post | `/releases/{slug}` | DOC-4 | Open | Fail | Open | No |
+| Release list | `/releases` | DOC-4 | Open | Pass, in the build | Open | No |
+| Release post | `/releases/{slug}` | DOC-4 | Open | Pass, in the build | Open | No |
 | Redesign blog post | `/blog/rebuilding-the-docs`, owned by Write the redesign blog post | DOC-4 | In review | Not reviewed | Not reviewed | Yes, as an unlisted draft in English |
-| Changelog | `/changelog` | DOC-4 | Open | Fail | Open | No |
+| Changelog | `/changelog` | DOC-4 | Open | Pass, in the build | Open | No |
 | Feeds | `/releases/rss.xml`, `/changelog/rss.xml` | DOC-4 | Not applicable | Not applicable | Not applicable | No |
 | Docs search | Opens over any docs page | DOC-6 | Open | Pass | Open | No |
 
@@ -116,7 +116,7 @@ All five languages: only the Quickstart is translated. Every other docs page sti
 | Public creation, with report | `/share/{id}` | PLY-7, PLY-9 | Fail | Not reviewed | Not reviewed | No |
 | Gift | `/gift/{code}` | PLY-8 | Fail | Not reviewed | Not reviewed | No |
 
-All of these but Past runs are built in all five languages on `claude/project-thread-kow7rr`. They wait for the corrected drawings and for their designs to pass. A Vercel preview has to check the Markdown response at `/share/k7p2m` before they are published. Past runs is being drawn.
+All of these but Past runs are built in all five languages in PR 29, a draft. They wait for the corrected drawings and for their designs to pass. A Vercel preview has to check the Markdown response at `/share/k7p2m` before they are published. Past runs is being drawn.
 
 Three differences from the drawings to settle: the demo's gift comes from Sam Rivera, because everyone is signed in as Maya Chen. Results are labeled stills with no video player, because the demo has no sample videos. "Log in and claim" waits for the log in page.
 
@@ -124,7 +124,7 @@ The visual failures are five findings for the playground as a whole, not one for
 
 ## 5. Console, later pages
 
-Seven flows have had a first flow review. None has had a visual or accessibility review yet. "Drawn" means the console thread has the screen as a component but hasn't laid it out.
+Ten flows have had a first flow review. None has had a visual or accessibility review yet. "Drawn" means the console thread has the screen as a component but hasn't laid it out.
 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
@@ -134,11 +134,11 @@ Seven flows have had a first flow review. None has had a visual or accessibility
 | Key expiry, rotation and caps | KEY-2, KEY-3, KEY-5, KEY-7 | R2 | Drawn |
 | Project settings and environments | PRJ-2, PRJ-3 | R2 | Passes flow |
 | Model Routers | PRJ-4 | R2 | Passes flow, with minor points T52 to T54 open |
-| Webhooks | INT-1 | R2 | Not drawn |
+| Webhooks | INT-1 | R2 | Passes flow, with minor points open |
 | Policy, warnings and appeals | POL-2, POL-3, ACC-4 | R2 | Not drawn |
 | Retired models | INT-2 | R2 | Not drawn |
 | Account and notifications | ACC-7 | R2 | Not drawn |
-| Members and invitations | ACC-3, ACC-5, ACC-6 | R3 | Not drawn |
+| Members and invitations | ACC-3, ACC-5, ACC-6 | R3 | ACC-3 passes flow, with minor points open. ACC-5 and ACC-6 not drawn |
 | Member requests | ACC-8 | R3 | Not drawn |
 | Overview | USE-4 | R3 | Not drawn |
 | Large and scheduled exports | USE-5 | R3 | Not drawn |
@@ -149,8 +149,8 @@ Seven flows have had a first flow review. None has had a visual or accessibility
 
 | Page | Flow | Release | Design |
 | --- | --- | --- | --- |
-| Setup checklist | ENT-1 | R4 | Not drawn |
-| Security: single sign-on, key rules, audit log | ENT-2 | R4 | Fails flow: a recovery code alone logs someone in as an owner (T55), and nobody chooses a new person's role and projects (T56) |
+| Setup checklist | ENT-1 | R4 | Fails flow: a pilot can end and stop an app with no email (T61) |
+| Security: single sign-on, key rules, audit log | ENT-2 | R4 | Passes flow, with minor points open |
 | Contract and commitment | ENT-3 | R4 | Passes flow |
 | Single sign-on log in | ENT-4 | R4 | Passes flow, with minor points open |
 | Overdue invoice | ENT-5 | R4 | Passes flow |
