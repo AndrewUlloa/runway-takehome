@@ -9,7 +9,7 @@ import {
 } from "./console/ledger";
 import { loadSample } from "./console/load-sample";
 import { type ApiKey, DAY_MS } from "./keys";
-import { changeOrganization } from "./organization";
+import { changeOrganization, organizationOf } from "./organization";
 import { FIRST_PROJECT } from "./projects";
 import { changeKey, HOUR_MS, usedOldKey } from "./rotation";
 import { type DemoState, emptyState } from "./store";
@@ -102,7 +102,13 @@ export function activityOf(
 }
 
 /** These show on the list of keys too. */
-export const LIST_EXAMPLES = ["leaked", "unusual"] as const;
+export const LIST_EXAMPLES = [
+  "leaked",
+  "maybe-leaked",
+  "unusual",
+  "failed",
+  "no-answer",
+] as const;
 export type ListExampleId = (typeof LIST_EXAMPLES)[number];
 
 export const isListExample = (id: string | null): id is ListExampleId =>
@@ -114,11 +120,16 @@ const WORKER = "sample-render-worker";
 /** The key that each of them is about. */
 export const LISTED_KEYS: Record<ListExampleId, string> = {
   leaked: WORKER,
+  "maybe-leaked": WORKER,
   unusual: WEB,
+  failed: WEB,
+  "no-answer": WEB,
 };
 
 export const KEY_EXAMPLES = [
-  ...LIST_EXAMPLES,
+  "leaked",
+  "maybe-leaked",
+  "unusual",
   "tomorrow",
   "failing",
   "unused",
@@ -152,11 +163,22 @@ const endOfDay = (time: number) => new Date(time).setHours(23, 59, 59, 0);
 /** One key of the example account. A visitor sees it without changing their
  * own account. */
 export function keyExample(
-  { account }: Pick<DemoState, "account">,
+  { account, organization }: Pick<DemoState, "account" | "organization">,
   id: KeyExampleId,
   now: number,
 ): KeyExample {
-  const sample = loadSample({ ...emptyState(), account }, now);
+  const loaded = loadSample({ ...emptyState(), account }, now);
+  // The same person looks at it, so their role decides what they can do.
+  const { viewer, joined, access, removed } = organizationOf({
+    ...loaded,
+    organization,
+  });
+  const sample = changeOrganization(loaded, {
+    viewer,
+    joined,
+    access,
+    removed,
+  });
   const from = (
     keyId: string,
     made: number[],
@@ -204,11 +226,23 @@ export function keyExample(
         lastUsedAt: at,
         disabledAt: at,
         disabledBy: "Runway",
-        leak: { file: "config.js", at, replaced: false },
+        leak: {
+          file: "config.js",
+          repository: "northlight/web",
+          at,
+          settled: false,
+        },
       },
       { lastUsedAt: at, day: 612, spent: 642 },
     );
   }
+  if (id === "maybe-leaked")
+    return from(
+      worker,
+      steady,
+      { lastUsedAt: now, report: { by: "Jonas Weber", at: minutes(18) } },
+      { day: 612, spent: 642, running: 2 },
+    );
   if (id === "unusual") {
     const lastUsedAt = minutes(2);
     return from(
@@ -216,7 +250,13 @@ export function keyExample(
       [6200, ...busy.slice(1)],
       {
         lastUsedAt,
-        unusual: { sent: 6200, usual: 50, app: "curl", expected: false },
+        unusual: {
+          sent: 6200,
+          usual: 50,
+          app: "curl",
+          expected: false,
+          replaced: false,
+        },
       },
       { lastUsedAt, day: 7360, spent: 3480, running: 3 },
     );
@@ -309,7 +349,7 @@ export function keyExample(
     ...from(
       web,
       busy,
-      {},
+      { lastUsedAt: minutes(2) },
       {
         lastUsedAt: minutes(2),
         day: 1210,

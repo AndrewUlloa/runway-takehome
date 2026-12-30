@@ -122,6 +122,7 @@ export function ListedKey({
         <KeyPage
           back={back}
           example={id === example.keyId ? example : undefined}
+          first={example.first}
           item={item}
           state={state}
           stay={shown}
@@ -184,6 +185,7 @@ function Chooser({ id }: { id: KeyExampleId | "yours" }) {
   const { t } = useText();
   const names: Record<KeyExampleId, string> = {
     leaked: t("Made public, so disabled"),
+    "maybe-leaked": t("May be public"),
     unusual: t("Unusual use"),
     tomorrow: t("Expires tomorrow"),
     failing: t("Expired, but still used"),
@@ -204,9 +206,7 @@ function Chooser({ id }: { id: KeyExampleId | "yours" }) {
           ? { key: LISTED_KEYS[next] }
           : undefined
       }
-      hint={t(
-        "See how a key looks when it needs something. Your keys stay the same.",
-      )}
+      hint={`${t("See how a key looks when it needs something. Your keys stay the same.")} ${t("Usage and Requests don't show the example.")}`}
       options={[
         { value: "yours", label: t("This key") },
         ...KEY_EXAMPLES.map((value) => ({ value, label: names[value] })),

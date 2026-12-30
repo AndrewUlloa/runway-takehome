@@ -40,6 +40,7 @@ export function describe(key: ApiKey, capped: boolean, text: Text) {
     tone: shown.tone,
     label: shown.label,
     status: shown.status,
+    expiryTone: shown.tone as string | undefined,
   };
   const age = -daysUntil(createdAt, now);
   const created =
@@ -58,7 +59,14 @@ export function describe(key: ApiKey, capped: boolean, text: Text) {
   }
   if (expiresAt === null) {
     const expiry = t("No expiry");
-    return { ...badge, expiry, detail: created, phone: expiry };
+    // Nothing about the expiry needs attention.
+    return {
+      ...badge,
+      expiryTone: undefined,
+      expiry,
+      detail: created,
+      phone: expiry,
+    };
   }
   const detail = hasExpired(key, now)
     ? capitalize(sinceDay(expiresAt))
@@ -150,11 +158,7 @@ export function KeyTable({
                   {shown.label}
                 </Badge>
               </td>
-              <td
-                data-cell="expires"
-                // Unusual use says nothing about the expiry.
-                data-tone={shown.status === "unusual" ? undefined : shown.tone}
-              >
+              <td data-cell="expires" data-tone={shown.expiryTone}>
                 <span className="max-md:hidden">{shown.expiry}</span>
                 <small className="max-md:hidden">{shown.detail}</small>
                 <small className="md:hidden">{shown.phone}</small>

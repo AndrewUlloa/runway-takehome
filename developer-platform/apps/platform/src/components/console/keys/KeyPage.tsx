@@ -59,7 +59,7 @@ import { NameDialog } from "./NameDialog";
 import { RotateDialog } from "./RotateDialog";
 import { Switching } from "./Switching";
 import { YourTraffic } from "./UnusualUse";
-import { useAnswer } from "./use-answer";
+import { type Problem, useAnswer } from "./use-answer";
 import { hasExpired, statusOf } from "./words";
 
 type Kind = "rename" | "rotate" | "expiry" | "cap" | "disable" | "disable-old";
@@ -71,6 +71,7 @@ export function KeyPage({
   state,
   update,
   example,
+  first = example?.first,
   stay = null,
   back,
   title,
@@ -80,6 +81,8 @@ export function KeyPage({
   update: Update;
   /** Set when these aren't the visitor's own keys. */
   example?: KeyExample;
+  /** What happens to the first try of a change. */
+  first?: Problem;
   /** The example that the list keeps when a replacement is made there. */
   stay?: ListExampleId | null;
   back: ReactNode;
@@ -102,6 +105,22 @@ export function KeyPage({
   const traffic = useRef<HTMLHeadingElement>(null);
   /** The button that opened the dialog. */
   const opener = useRef<HTMLElement | null>(null);
+
+  /** The answer came while the page was open. */
+  const waited = useRef(item.unanswered !== undefined);
+  useEffect(() => {
+    if (item.unanswered !== undefined) waited.current = true;
+    else if (waited.current && item.disabledAt !== null) {
+      waited.current = false;
+      if (news) return;
+      setNews({ kind: "disabled" });
+      requestAnimationFrame(() => {
+        // "Try again" can go away while it has the focus.
+        if (document.activeElement === document.body) notice.current?.focus();
+        else setSaid(t("{name} is disabled", { name: item.name }));
+      });
+    }
+  }, [item, news, t]);
 
   // A change can be newer than the last tick.
   const now = Math.max(
@@ -273,8 +292,15 @@ export function KeyPage({
         now={now}
         onCap={act("cap", caps)}
         onExpiry={act("expiry", changes)}
+        onConfirmed={() => {
+          setNews({ kind: "disabled" });
+          // The button goes away with its message.
+          requestAnimationFrame(() => notice.current?.focus());
+        }}
+        onDisable={act("disable", changes)}
         onReplace={replace}
         onUndo={undo}
+        update={update}
         online={online}
         onRotate={act("rotate", canRotate)}
       />
@@ -373,19 +399,23 @@ export function KeyPage({
           titleRef={switching}
         />
       )}
-      {item.unusual && isUnusual(item) && changes && replace && (
-        <YourTraffic
-          onDisable={() => show("disable")}
-          onExpected={() => {
-            setExpected(true);
-            setNews({ kind: "expected" });
-          }}
-          onReplace={replace}
-          online={online}
-          titleRef={traffic}
-          unusual={item.unusual}
-        />
-      )}
+      {item.unusual &&
+        isUnusual(item) &&
+        item.unanswered === undefined &&
+        !expired && (
+          <YourTraffic
+            onDisable={() => show("disable")}
+            onExpected={() => {
+              setExpected(true);
+              setNews({ kind: "expected" });
+            }}
+            onReplace={changes ? replace : undefined}
+            state={state}
+            online={online}
+            titleRef={traffic}
+            unusual={item.unusual}
+          />
+        )}
       <div className="key-body">
         <KeyHours
           failing={failing}
@@ -400,6 +430,7 @@ export function KeyPage({
             now={now}
             onCap={act("cap", caps)}
             onExpiry={act("expiry", changes)}
+            onWarn={changes ? undo : undefined}
             online={online}
           />
           <section aria-labelledby="key-details" className="key-section">
@@ -418,7 +449,7 @@ export function KeyPage({
       {opened?.kind === "rename" && (
         <NameDialog
           {...dialog}
-          first={example?.first === "failed" ? "failed" : undefined}
+          first={first === "failed" ? "failed" : undefined}
           key={opened.visit}
           onDone={() => {
             done(null);
@@ -430,7 +461,7 @@ export function KeyPage({
       {opened?.kind === "rotate" && (
         <RotateDialog
           {...dialog}
-          first={example?.first}
+          first={first}
           key={opened.visit}
           now={now}
           returnTo={() => switching.current ?? returnTo()}
@@ -440,7 +471,7 @@ export function KeyPage({
       {opened?.kind === "expiry" && (
         <ExpiryDialog
           {...dialog}
-          first={example?.first}
+          first={first}
           key={opened.visit}
           now={now}
           onDone={() => done({ kind: "expiry" })}
@@ -472,7 +503,13 @@ export function KeyPage({
               kind: opened.kind === "disable" ? "disabled" : "old-disabled",
             })
           }
+          first={
+            opened.kind === "disable" && item.unanswered === undefined
+              ? first
+              : undefined
+          }
           onReplace={replace}
+          shown={shown}
           onRotate={act("rotate", canRotate)}
         />
       )}
