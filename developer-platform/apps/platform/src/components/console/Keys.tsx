@@ -868,6 +868,7 @@ function KeysPage({ state }: { state: DemoState }) {
       <Dialog
         {...steps[step ?? "form"]()}
         keepOpenOutside={busy || step === "copy" || step === "check"}
+        offline={step === "form" && !online}
         onClose={close}
         open={step !== null}
         returnTo={() =>
