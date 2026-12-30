@@ -1563,6 +1563,16 @@ button.project > svg {
   max-width: 320px;
 }
 
+.auth .example-chooser [data-slot="select-trigger"] {
+  max-width: none;
+}
+
+.auth button.text-link {
+  color: var(--color-text-accent);
+  text-decoration-line: underline;
+  text-underline-offset: 0.2em;
+}
+
 .contract-summary {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
