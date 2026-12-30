@@ -74,7 +74,7 @@ export function ListMessage({
   actions?: ReactNode;
 }) {
   return (
-    <section className="m-auto grid max-w-[420px] justify-items-center gap-2 py-8 text-center">
+    <section className="m-auto grid max-w-105 justify-items-center gap-2 py-8 text-center">
       <h2 className="text-balance font-medium text-heading-5 tracking-heading">
         {title}
       </h2>

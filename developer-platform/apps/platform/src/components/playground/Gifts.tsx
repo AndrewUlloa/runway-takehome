@@ -2,6 +2,7 @@
 
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
+import { cn } from "@repo/shared/lib/utils";
 import {
   claimBy,
   type GiftStatus,
@@ -251,11 +252,11 @@ function Row({
         >
           {amount}
         </h2>
-        <p className={`${quiet} wrap-anywhere max-md:hidden`}>
+        <p className={cn(quiet, "wrap-anywhere max-md:hidden")}>
           {gift.note || t("No note")}
         </p>
         <p className="md:hidden">{words[0]}</p>
-        <p className={`${quiet} md:hidden`}>{words[1]}</p>
+        <p className={cn(quiet, "md:hidden")}>{words[1]}</p>
       </div>
       <p className="w-44 flex-none max-lg:hidden">
         {t("Created {date}", { date: monthDay(gift.createdAt) })}

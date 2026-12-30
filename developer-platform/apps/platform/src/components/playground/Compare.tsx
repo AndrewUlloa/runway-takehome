@@ -1094,7 +1094,7 @@ const Empty = ({
   <div className="grid aspect-video content-center justify-items-center gap-1 rounded-xl bg-bg-secondary p-4 text-center">
     <p className="font-medium">{title}</p>
     {text && (
-      <p className="max-w-[260px] text-balance text-secondary text-text-secondary">
+      <p className="max-w-65 text-balance text-secondary text-text-secondary">
         {text}
       </p>
     )}

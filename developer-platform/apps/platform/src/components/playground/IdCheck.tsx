@@ -88,7 +88,7 @@ export const IdCheck = localized(function IdCheck() {
       )}
       title={t("ID check example")}
     >
-      <div className="grid max-w-[560px] gap-6">
+      <div className="grid max-w-140 gap-6">
         <ExampleChooser
           hint={t("The example decides the answer, whatever place you choose.")}
           options={EXAMPLES.map((value) => ({ value, label: names[value] }))}
