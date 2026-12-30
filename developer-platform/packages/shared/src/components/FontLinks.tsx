@@ -4,8 +4,8 @@
 
 /// <reference path="../types/font-files.d.ts" />
 
-import mono from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2";
 import sans from "@fontsource-variable/geist/files/geist-latin-wght-normal.woff2";
+import mono from "@fontsource-variable/geist-mono/files/geist-mono-latin-wght-normal.woff2";
 
 export const FontLinks = () =>
   [sans, mono].map((href) => (

@@ -201,13 +201,6 @@ export function Overview({
     .sort((a, b) => a.into - b.into);
   return (
     <>
-      {hidden && (
-        <Callout
-          text={`Fewer than ${FEW_AGREED} people agreed to link their docs visits to API calls. The other numbers are complete.`}
-          title="First results are hidden for this range"
-          tone="info"
-        />
-      )}
       <Tiles
         items={[
           ...visitTiles(figures, range),
@@ -230,6 +223,14 @@ export function Overview({
         ]}
       />
       <Visits figures={figures} range={range} />
+      {/* Below the figures, so they stay in place when a filter brings it in. */}
+      {hidden && (
+        <Callout
+          text={`Fewer than ${FEW_AGREED} people agreed to link their docs visits to API calls. The other numbers are complete.`}
+          title="First results are hidden for this range"
+          tone="info"
+        />
+      )}
       <Section
         text="Busy pages where few people copy code. Pages are compared with their own type."
         title="Pages that need work"

@@ -79,6 +79,12 @@
   border-radius: var(--radius-lg);
 }
 
+/* The line below wide code sits in the panel's own padding. In a grid it would
+   be a row with a gap, and the panel would grow once the script draws it. */
+.article .code-panel:not([hidden]) {
+  display: block;
+}
+
 .article section:first-of-type:not(.code-panel) {
   margin-block-start: var(--space-section-gap);
 }

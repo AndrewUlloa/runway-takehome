@@ -26,10 +26,7 @@
    Android. */
 @font-face {
   font-family: "Geist Sans Fallback";
-  src:
-    local("Arial"),
-    local("ArialMT"),
-    local("Liberation Sans");
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
   font-weight: 100 449;
   size-adjust: 103.98%;
   ascent-override: 96.65%;
@@ -43,10 +40,7 @@
 
 @font-face {
   font-family: "Geist Sans Fallback";
-  src:
-    local("Arial"),
-    local("ArialMT"),
-    local("Liberation Sans");
+  src: local("Arial"), local("ArialMT"), local("Liberation Sans");
   font-weight: 450 549;
   size-adjust: 106.4%;
   ascent-override: 94.45%;
@@ -61,9 +55,7 @@
 @font-face {
   font-family: "Geist Sans Fallback";
   src:
-    local("Arial Bold"),
-    local("Arial-BoldMT"),
-    local("Liberation Sans Bold");
+    local("Arial Bold"), local("Arial-BoldMT"), local("Liberation Sans Bold");
   font-weight: 550 900;
   size-adjust: 101.66%;
   ascent-override: 98.86%;
@@ -77,9 +69,7 @@
 
 @font-face {
   font-family: "Geist Sans Fallback Android";
-  src:
-    local("Roboto"),
-    local("Roboto-Regular");
+  src: local("Roboto"), local("Roboto-Regular");
   font-weight: 100 449;
   size-adjust: 104.6%;
   ascent-override: 96.08%;
@@ -93,9 +83,7 @@
 
 @font-face {
   font-family: "Geist Sans Fallback Android";
-  src:
-    local("Roboto Medium"),
-    local("Roboto-Medium");
+  src: local("Roboto Medium"), local("Roboto-Medium");
   font-weight: 450 549;
   size-adjust: 106.18%;
   ascent-override: 94.65%;
@@ -109,9 +97,7 @@
 
 @font-face {
   font-family: "Geist Sans Fallback Android";
-  src:
-    local("Roboto Medium"),
-    local("Roboto-Medium");
+  src: local("Roboto Medium"), local("Roboto-Medium");
   font-weight: 550 900;
   size-adjust: 108.6%;
   ascent-override: 92.54%;
@@ -126,11 +112,8 @@
 @font-face {
   font-family: "Geist Mono Fallback";
   src:
-    local("Menlo"),
-    local("Menlo-Regular"),
-    local("Courier New"),
-    local("Liberation Mono"),
-    local("Droid Sans Mono");
+    local("Menlo"), local("Menlo-Regular"), local("Courier New"),
+    local("Liberation Mono"), local("Droid Sans Mono");
   font-weight: 100 900;
   size-adjust: 100%;
   ascent-override: 100.5%;

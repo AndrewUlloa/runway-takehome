@@ -34,10 +34,30 @@ function summaryOf({ page }: PageFigures) {
     : "How one page is doing, and how readers get to and from it.";
 }
 
+const TILES = ["a", "b", "c", "d"];
+
+/** As large as the numbers it stands for, so nothing moves when they come. */
+const Waiting = ({ view }: { view: View }) => (
+  <div className="analytics-waiting" role="status">
+    <p className="visually-hidden">Loading the numbers</p>
+    <div aria-hidden className="tiles">
+      {TILES.map((tile) => (
+        <div key={tile}>
+          <span className="tile-name" />
+          <strong />
+          <span className="tile-note" />
+        </div>
+      ))}
+    </div>
+    {view === "overview" && <div aria-hidden className="chart-frame" />}
+  </div>
+);
+
 /** The filters and the page last until the reader leaves the view. */
 export function Analytics({ view }: { view: View }) {
   const [graph, setGraph] = useState<Graph | "loading" | "failed">("loading");
-  /** One page's address. Undefined until the browser has read its own. */
+  /** One page's address. Undefined until the browser has read its own. The
+   * layout hides the view until then where the address has one. */
   const [path, setPath] = useState<string | null>();
   const [filters, setFilters] = useState<Filters>({
     range: 28,
@@ -78,9 +98,8 @@ export function Analytics({ view }: { view: View }) {
   const one = path ? all.find(({ page }) => page.path === path) : undefined;
   const types = new Map(ready?.pages.map((page) => [page.type, page.typeName]));
 
-  if (path === undefined) return <div className="analytics" />;
   return (
-    <div className="analytics">
+    <div className="analytics" data-ready={path !== undefined || undefined}>
       {one && (
         <nav aria-label="Breadcrumbs" className="breadcrumbs">
           <ol>
@@ -155,9 +174,7 @@ export function Analytics({ view }: { view: View }) {
         )}
       </div>
       {graph === "loading" ? (
-        <p className="analytics-loading" role="status">
-          Loading the numbers
-        </p>
+        <Waiting view={view} />
       ) : graph === "failed" ? (
         <Callout
           text="Nothing is lost. Check your connection, then try again."

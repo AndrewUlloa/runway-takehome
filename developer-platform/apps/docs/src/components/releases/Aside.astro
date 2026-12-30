@@ -6,7 +6,8 @@ import { CopyPage } from "../docs/CopyPage";
 
 interface Props {
   lang?: Lang;
-  headings: readonly { id: string; label: string }[];
+  /** `later` is for one that waits for "Show older changes". */
+  headings: readonly { id: string; label: string; later?: boolean }[];
   href: string;
   markdown: string;
 }
@@ -19,8 +20,8 @@ const t = translator(lang);
   {headings.length > 0 && <nav aria-labelledby="toc-title" data-outline>
     <h2 id="toc-title">{t("On this page")}</h2>
     <ul class="toc">
-      {headings.map(({ id, label }) => (
-        <li data-line={id}><a href={`#${id}`}>{label}</a></li>
+      {headings.map(({ id, label, later }) => (
+        <li data-line={id} data-later={later ? "" : undefined}><a href={`#${id}`}>{label}</a></li>
       ))}
     </ul>
   </nav>}

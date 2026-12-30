@@ -70,9 +70,23 @@
   font-size: var(--text-secondary);
 }
 
+/* The columns keep their widths, whichever models are in the list. */
 .models table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
+}
+
+.models thead th:first-child {
+  width: 148px;
+}
+
+.models thead th:nth-child(2) {
+  width: 96px;
+}
+
+.models thead th:last-child {
+  width: 124px;
 }
 
 .models :is(th, td) {
