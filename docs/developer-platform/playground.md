@@ -349,7 +349,7 @@ Someone without an account opens these pages from the link in their email.
 - In a counter-notice, the court statement depends on the country. When a new country changes the statement, its box is cleared and this is shown and announced politely: "The court statement changed with your country. Read it and check the box again." If the statement stays the same, so does the box.
 - On phones a form fills the screen. The title, Close and the buttons stay in view and the form scrolls. When the page is zoomed so far that the fixed parts would cover the form, everything scrolls together.
 
-**Sending.** The button says "Sending report" (or claim, request, appeal or counter-notice), keeps focus and ignores more presses. The fields and Back are off, and Close still works. This is announced politely, and a failure at once. What they entered always stays, and every try sends the same request ID, so it counts once.
+**Sending.** The button says "Sending report" (or claim, request, appeal or counter-notice), keeps focus and ignores more presses. The fields are off, and Close takes the place of Back until there is an answer. After a failure or no answer, both are there. This is announced politely, and a failure at once. What they entered always stays, and every try sends the same request ID, so it counts once.
 
 | Form | It failed | No answer after 30 seconds |
 | --- | --- | --- |
