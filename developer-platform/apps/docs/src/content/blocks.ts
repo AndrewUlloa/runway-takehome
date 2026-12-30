@@ -14,7 +14,7 @@
 //   ```cards                    "[Title](/path): Text", and {image} at the end
 //   ```states                   A diagram: "# Column", then "NAME: what it is"
 //
-//   > [!NOTE] Title             A box. Also [!INFO] and [!WARNING].
+//   > [!NOTE] Title             A box. Also [!INFO], [!WARNING] and [!CAUTION].
 //
 // A table with an empty header is a list of names and what they mean.
 
@@ -80,7 +80,7 @@ export type Block =
   | { kind: "latest" }
   | { kind: "models" };
 
-export type Tone = "note" | "info" | "warning";
+export type Tone = "note" | "info" | "warning" | "danger";
 
 /** Fence names, and how to color them. */
 /** How each kind of code is colored. */
@@ -138,9 +138,11 @@ const directive = (token: Token) =>
 
 function calloutParts(token: Tokens.Blockquote) {
   const [, name, title, text] =
-    /^\[!(NOTE|INFO|WARNING)\] (.+)\n?([\s\S]*)$/.exec(token.text) ?? [];
+    /^\[!(NOTE|INFO|WARNING|CAUTION)\] (.+)\n?([\s\S]*)$/.exec(token.text) ??
+    [];
   if (!name) throw wrong(token.text);
-  return { tone: name.toLowerCase() as Tone, title, text };
+  const tone = name === "CAUTION" ? "danger" : (name.toLowerCase() as Tone);
+  return { tone, title, text };
 }
 
 const isRows = (token: Tokens.Table) => token.header.every(({ text }) => !text);

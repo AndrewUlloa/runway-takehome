@@ -31,6 +31,8 @@ export interface ContentPage {
   /** For a model: when Runway added it, and what it makes. */
   added?: string;
   makes?: string;
+  /** For a model that no longer works: the day it stopped. */
+  retired?: string;
   related: readonly Related[];
   tokens: readonly Token[];
   /** The h2 headings, for "On this page". */
@@ -100,6 +102,7 @@ export function parsePage(
     updated: values.updated,
     added: values.added,
     makes: values.makes,
+    retired: values.retired,
     related,
     tokens,
     headings: tokens

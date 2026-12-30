@@ -22,7 +22,7 @@ Task ID: Read it every five seconds
 output: Links that last 24 to 48 hours
 ```
 
-Three things go with every HTTP request. The SDKs add them for you.
+Three things go with every HTTP request. The SDKs add them for you. [Authentication](/guides/authentication) covers the key.
 
 | | |
 | --- | --- |
