@@ -335,6 +335,16 @@ Ten pages in Japanese, Korean, French and Portuguese, and three English replacem
 
 One small point: movement is uneven in the softer files. In the pages with drums, branches and rings, and in Act-Two, 40% to 47% of all change falls on one frame in every four, where 25% would be even and the 900 KB videos have about 30%. The first four frames hardly move, and then the picture steps by about one gray level on average, most at the edges. It may show as a faint stutter at the start.
 
+### Share videos, new motion setting, sample of 7, 30 December 2026
+
+Seven Korean pages from `og-translations/motion-sample/`, live beside new, from decoded frames.
+
+- Color: needs a fix before the full set. The live files say they are BT.709. The new files carry no color information, so a player has to guess. Decoded with ffmpeg's defaults, the pinks turn purple and the blues shift, up to 5 levels from the still on average, where the live files are within 2. Adding the BT.709 tags without encoding again brings all seven back within 2, with the encoded picture unchanged.
+- Loading: the new files keep their index at the end of the file. The live files have it at the start, which lets a video begin before it has all arrived.
+- Movement: passes. The busiest frame in every four carries 28% to 31% of the change, from 39% to 49%. An even spread is 25%.
+- Repeat: passes, with no jump in shape. The average change is 0.76 to 1.06 gray levels, about the same as the live files. It is now two to three times the largest ordinary step, because the ordinary steps are smaller.
+- Grain: passes. It is softer than the live files, but even, with no blocks at twice full size.
+
 ## Results
 
 Recorded per flow ID and screen size, in release order. The first-call demo waits on DOC-1, KEY-1 and PLY-1 to PLY-4, so those come first.
