@@ -5,7 +5,7 @@ import { readFile } from "node:fs/promises";
 import { createServer, request } from "node:http";
 import { extname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { route } from "./routes.ts";
+import { missing, route } from "./routes.ts";
 
 const PORT = 4321;
 const PLATFORM_PORT = 4322;
@@ -48,7 +48,7 @@ async function docs(path, response) {
     }
   }
   response.setHeader("Content-Type", TYPES[".html"]);
-  response.writeHead(404).end(await readFile(join(dist, "404.html")));
+  response.writeHead(404).end(await readFile(join(dist, missing(path))));
 }
 
 createServer((incoming, response) => {

@@ -1,0 +1,13 @@
+---
+import { TRANSLATED } from "@repo/shared/content/locales";
+import type { GetStaticPaths } from "astro";
+import Missing from "../../components/docs/Missing.astro";
+
+export const getStaticPaths = (() =>
+  TRANSLATED.map((lang) => ({
+    params: { lang },
+    props: { lang },
+  }))) satisfies GetStaticPaths;
+---
+
+<Missing {...Astro.props} />

@@ -4055,6 +4055,60 @@
       "ko": "그 아래에는 가장 많이 달라진 프로젝트, 곧 만료되는 키, 도달한 한도가 표시됩니다.",
       "fr": "En dessous figurent les projets qui ont le plus changé, les clés qui expirent bientôt et les plafonds atteints.",
       "pt-br": "Abaixo ficam os projetos que mais mudaram, as chaves que expiram em breve e os limites atingidos."
+    },
+    "Page not found": {
+      "ja": "ページが見つかりません",
+      "ko": "페이지를 찾을 수 없음",
+      "fr": "Page introuvable",
+      "pt-br": "Página não encontrada"
+    },
+    "There is no page at this address.": {
+      "ja": "このアドレスにページはありません。",
+      "ko": "이 주소에는 페이지가 없습니다.",
+      "fr": "Il n’y a pas de page à cette adresse.",
+      "pt-br": "Não há nenhuma página neste endereço."
+    },
+    "We could not find that page": {
+      "ja": "ページが見つかりませんでした",
+      "ko": "페이지를 찾지 못했습니다",
+      "fr": "Nous n’avons pas trouvé cette page",
+      "pt-br": "Não encontramos essa página"
+    },
+    "The address may be old or mistyped.": {
+      "ja": "アドレスが古いか、入力に誤りがあるかもしれません。",
+      "ko": "주소가 오래되었거나 잘못 입력되었을 수 있습니다.",
+      "fr": "L’adresse est peut-être ancienne ou mal saisie.",
+      "pt-br": "O endereço pode ser antigo ou ter sido digitado errado."
+    },
+    "Go to the docs home": {
+      "ja": "ドキュメントのホームへ",
+      "ko": "문서 홈으로 이동",
+      "fr": "Aller à l’accueil de la documentation",
+      "pt-br": "Ir para o início da documentação"
+    },
+    "Pages people look for": {
+      "ja": "よく見られるページ",
+      "ko": "많이 찾는 페이지",
+      "fr": "Pages souvent recherchées",
+      "pt-br": "Páginas mais procuradas"
+    },
+    "Errors": {
+      "ja": "エラー",
+      "ko": "오류",
+      "fr": "Erreurs",
+      "pt-br": "Erros"
+    },
+    "Look up an error or failure code": {
+      "ja": "エラーや失敗コードを調べる",
+      "ko": "오류 또는 실패 코드 찾아보기",
+      "fr": "Recherchez une erreur ou un code d’échec",
+      "pt-br": "Consulte um erro ou código de falha"
+    },
+    "See what moved, changed or retired": {
+      "ja": "移動、変更、終了したものを見る",
+      "ko": "이동, 변경, 종료된 항목 보기",
+      "fr": "Voyez ce qui a été déplacé, modifié ou retiré",
+      "pt-br": "Veja o que mudou de lugar, foi alterado ou retirado"
     }
   },
   "controls": {
@@ -31761,7 +31815,7 @@
     "Compare price, length and inputs": {
       "ja": "料金、長さ、入力を比べる",
       "ko": "가격, 길이, 입력 비교하기",
-      "fr": "Comparer les prix, les durées et les entrées",
+      "fr": "Comparez les prix, les durées et les entrées",
       "pt-br": "Compare preço, duração e entradas"
     },
     "Copy request body": {

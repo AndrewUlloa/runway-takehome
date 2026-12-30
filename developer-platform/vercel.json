@@ -34,6 +34,14 @@
           "handle": "filesystem"
         },
         {
+          "src": "^/(ja|ko|fr|pt-br)(?:/.*)?$",
+          "dest": "/$1/404/index.html",
+          "status": 404,
+          "headers": {
+            "Cache-Control": "public, max-age=0, must-revalidate"
+          }
+        },
+        {
           "src": "/.*",
           "dest": "/404.html",
           "status": 404,
