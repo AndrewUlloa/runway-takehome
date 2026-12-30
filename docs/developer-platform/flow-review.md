@@ -455,9 +455,9 @@ The member and admin-request states are in R3, so they don't count against R1. S
 | ID | Level | Where | Finding | Evidence | Fix |
 | --- | --- | --- | --- | --- | --- |
 | D1 | Minor | Playground menu | Eight items do nothing | Create, Compare, History, Shared and four starting points are gray text with no reason. The playground spec shows a link only when its page is live | Hide them until their pages exist |
-| D2 | Minor | Account menu | Nobody can log out | The menu has languages and Start the demo over. There is a Log in page, but no way to reach it again without clearing everything | Add Log out |
+| D2 | Minor | Account menu | Nobody can log out | The menu has languages and Start the demo over. There is a Log in page, but no way to reach it again without clearing everything | Add Log out **Fixed, checked December 30 at `75496fd`** |
 | D3 | Minor | Playground, Code | It asks for a key you already have | With two keys and 1,000 credits, it still says "You need an API key" and offers Create API key | When there is a working key, say so and link to it **Fixed December 30, `88280a1`** |
-| D4 | Minor | Console, Usage | Usage says "No usage yet" after five playground runs | Requests lists all five, with 99 trial credits charged | Count them, or say that playground runs are in Requests |
+| D4 | Minor | Console, Usage | Usage says "No usage yet" after five playground runs | Requests lists all five, with 99 trial credits charged | Count them, or say that playground runs are in Requests **Fixed, checked December 30 at `75496fd`: Usage says why trial runs are left out and links to Requests** |
 
 **The rest of the playground, December 30, 2026, at `9fe4dec`: it works, with one major point.** It isn't published yet. I built it and used it at 390, and used compare at 1440, both in dark. I claimed a gift as a new account and as an existing one, compared models with a failure and a retry, ran all seven demo outcomes, shared a result, turned the link off, sent three kinds of report, and brought in files. The credits add up each time, and refused and failed runs charge what they should. There were no page errors and no requests to other sites. D1 is fixed here, because every menu item now opens a page.
 
@@ -480,7 +480,7 @@ The member and admin-request states are in R3, so they don't count against R1. S
 
 | # | Severity | Where | Finding | Evidence | Fix |
 | --- | --- | --- | --- | --- | --- |
-| D10 | Major | Gifts page | Nothing links to it | `/playground/gifts` works, but no page or menu in the build has a link to it. The playground plan opens it from the account menu and from Billing. Someone who closes the gift dialog can't get back to copy the link or take the gift back | Add Gifts to the account menu and to Billing, or a link in the gift dialog until those exist **Fixed December 30, `dc1b9ed` (PR 64), with a link in the gift dialog. The account menu and Billing links are still to come** |
+| D10 | Major | Gifts page | Nothing links to it | `/playground/gifts` works, but no page or menu in the build has a link to it. The playground plan opens it from the account menu and from Billing. Someone who closes the gift dialog can't get back to copy the link or take the gift back | Add Gifts to the account menu and to Billing, or a link in the gift dialog until those exist **Fixed December 30, `dc1b9ed` (PR 64), with a link in the gift dialog. The account menu and Billing links are still to come** **The account menu link is in at `75496fd`. The Billing link is still to come** |
 
 **Rechecked December 30, 2026, at `dc1b9ed` (PR 64):** the gift dialog links to the Gifts page before and after making a gift. Creating a share link offline says nothing is public, keeps what you typed and offers Try again. Cancelling while it works makes no page. I used it at 390 in dark.
 
@@ -522,6 +522,19 @@ The member and admin-request states are in R3, so they don't count against R1. S
 | ID | Severity | Where | Problem | Evidence | Fix |
 | --- | --- | --- | --- | --- | --- |
 | D17 | Minor | Page feedback | It thanks people for a note they didn't write | The reason and the note are both optional. Sending neither says "Thanks. Your note was sent." | Say "Thanks for your feedback." when the note is empty. The drawing has the same text |
+
+**The published version, December 30, 2026, at `75496fd`: the console works for owners and admins, but roles don't hold on every page (D18).** The live site can't be reached from here, so I built the same commit and used it at 390 in dark. I read 23 console pages as Maya, and 18 of them as each of the other five people.
+
+- Log out works, and logging in again brings everything back. A new account's playground run shows in Requests, and Usage says why it isn't counted.
+- The credits, requests, keys, caps and dates I compared across pages agree, except D19.
+- Roles hold on API keys, Billing, Limits, Members, Approvals and Organization settings. Alex and Sam see only Storyboard app.
+- I opened the pages and tried the controls below. I didn't go through every example in the pages that have a list of them.
+
+| ID | Severity | Where | Problem | Evidence | Fix |
+| --- | --- | --- | --- | --- | --- |
+| D18 | Major | Security, Project settings, Webhooks, Model Routers, Contract, Playground, Gifts | People can do things their role doesn't allow | As Sam, a Viewer, I scheduled a 90-day key rule, and the audit log recorded it under Sam's name. I also raised the project cap to 70,000 and ran a playground request. New webhook, New router, Archive project and Gift credits opened. Security, Project settings and Contract look the same to Jonas and Mei as to Maya. Home offers Create API key to Mei and Sam, who then read that they can't. The product plan's permission table says no to all of these | Check the role on each page, as API keys and Billing do: turn the control off or hide it, and name who can help |
+| D19 | Minor | Overview, Home, Billing | Two answers for how long credits last | Overview says "About 6 days". Home and Billing say "About 7 days", from the same 12,479 credits and 1,850 a day | Round the same way on all three |
+| D20 | Minor | Email settings | Everyone sees Maya's address | As Sam, Email settings shows `maya@northlight.example` with Change | Show the address of the person chosen in the account menu |
 
 **New playground drawings, December 30, 2026, at `07c7321`:** the Gifts page and sharing a comparison are complete, so PLY-7 and PLY-8 still pass. I read them at 390 in dark, and the hidden prompt and the loading error at 1440.
 
