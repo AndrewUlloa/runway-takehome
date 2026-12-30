@@ -162,7 +162,7 @@ function Reply({
       )}
       {turn.state === "done" && turn.answer && (
         <div className="ask-foot">
-          <ul aria-label={t("From the Quickstart")}>
+          <ul aria-label={t("From the docs")}>
             {turn.answer.sources.map(({ href, label }) => (
               <li key={href}>
                 <a className="ask-source" href={href}>

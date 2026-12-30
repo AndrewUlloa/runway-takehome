@@ -42,6 +42,7 @@ export const MATCH: Record<Lang, Record<string, readonly string[]>> = {
     ],
     unauthorized: [
       "401",
+      "error 401",
       "unauthorized",
       "unauthorised",
       "invalid key",
@@ -119,16 +120,14 @@ export const MATCH: Record<Lang, Record<string, readonly string[]>> = {
       "add credit",
       "insufficient",
     ],
-    throttled: [
-      "throttl",
-      "rate limit",
-      "at limit",
-      "my limit",
-      "queue",
-      "stuck",
+    "too-many": [
       "429",
+      "error 429",
+      "rate limit",
+      "daily limit",
       "too many request",
     ],
+    throttled: ["throttl", "at limit", "my limit", "queue", "stuck"],
     failed: [
       "fail",
       "fail credit",
@@ -201,6 +200,7 @@ export const MATCH: Record<Lang, Record<string, readonly string[]>> = {
     ],
     unauthorized: [
       "401",
+      "エラー 401",
       "認証",
       "無効 キー",
       "キー 使えない",
@@ -279,9 +279,16 @@ export const MATCH: Record<Lang, Record<string, readonly string[]>> = {
       "クレジット 切れ",
       "残高 不足",
     ],
+    "too-many": [
+      "429",
+      "エラー 429",
+      "リクエスト 多",
+      "送りすぎ",
+      "1日 上限",
+      "レート制限",
+    ],
     throttled: [
       "throttl",
-      "429",
       "待機",
       "制限",
       "上限",
@@ -356,6 +363,7 @@ export const MATCH: Record<Lang, Record<string, readonly string[]>> = {
     ],
     unauthorized: [
       "401",
+      "오류 401",
       "인증",
       "잘못된 키",
       "유효하지 키",
@@ -424,9 +432,16 @@ export const MATCH: Record<Lang, Record<string, readonly string[]>> = {
       "크레딧 충전",
       "크레딧 모자",
     ],
+    "too-many": [
+      "429",
+      "오류 429",
+      "에러 429",
+      "요청 너무 많",
+      "하루 한도",
+      "일일 한도",
+    ],
     throttled: [
       "throttl",
-      "429",
       "작업 대기",
       "대기 중",
       "대기열",
@@ -498,6 +513,7 @@ export const MATCH: Record<Lang, Record<string, readonly string[]>> = {
     ],
     unauthorized: [
       "401",
+      "erreur 401",
       "non autoris",
       "cle invalide",
       "cle marche pas",
@@ -578,14 +594,19 @@ export const MATCH: Record<Lang, Record<string, readonly string[]>> = {
       "credit insuffisant",
       "credit epuis",
     ],
+    "too-many": [
+      "429",
+      "erreur 429",
+      "trop requete",
+      "limite quotidien",
+      "limite jour",
+    ],
     throttled: [
       "throttl",
-      "429",
       "tache attente",
       "file attente",
       "limite",
       "bloque attente",
-      "trop requete",
     ],
     failed: [
       "echou",
@@ -651,6 +672,7 @@ export const MATCH: Record<Lang, Record<string, readonly string[]>> = {
     ],
     unauthorized: [
       "401",
+      "erro 401",
       "nao autorizad",
       "chave invalida",
       "chave nao funciona",
@@ -729,15 +751,15 @@ export const MATCH: Record<Lang, Record<string, readonly string[]>> = {
       "credito acab",
       "credito insuficient",
     ],
-    throttled: [
-      "throttl",
+    "too-many": [
       "429",
-      "tarefa espera",
-      "fila",
-      "limite",
-      "parad",
+      "erro 429",
       "muitas requisicoes",
+      "requisicoes demais",
+      "limite diari",
+      "limite dia",
     ],
+    throttled: ["throttl", "tarefa espera", "fila", "limite", "parad"],
     failed: [
       "falh",
       "tarefa falh",
