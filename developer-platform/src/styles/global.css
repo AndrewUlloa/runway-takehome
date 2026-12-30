@@ -6,6 +6,7 @@
 @import "./docs.css" layer(components);
 @import "./console.css" layer(components);
 @import "./ask.css" layer(components);
+@import "./keyboard.css";
 
 /* The tokens name these families. The Latin files cover English, French and
    Portuguese. Japanese and Korean fall back to system fonts for now. */
