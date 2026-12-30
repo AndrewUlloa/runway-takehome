@@ -15,6 +15,8 @@ export const DAY_MS = 24 * 60 * 60 * 1000;
 
 export interface ApiKey {
   id: string;
+  /** Filled in when it is saved. */
+  projectId?: string;
   name: string;
   environment: Environment;
   last4: string;
