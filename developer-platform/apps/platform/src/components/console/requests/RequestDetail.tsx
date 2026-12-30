@@ -140,7 +140,12 @@ export function RequestDetail({
           </div>
         </div>
         <div className="request-copy">
-          <CopyButton label={t("Copy ID")} text={id} variant="secondary">
+          <CopyButton
+            label={t("Copy ID")}
+            size="page"
+            text={id}
+            variant="secondary"
+          >
             {t("Copy ID")}
           </CopyButton>
         </div>
@@ -150,12 +155,11 @@ export function RequestDetail({
           <Message actions={explained.actions} title={explained.title}>
             {explained.body}
             {explained.help && (
-              <>
-                {" "}
+              <span className="mt-2 block">
                 {richParts(explained.help).map((part) =>
                   part.kind === "link" ? (
                     <a
-                      className="text-link whitespace-nowrap"
+                      className="whitespace-nowrap text-text-primary underline underline-offset-2"
                       href={`${text.to(ROUTES.help)}?request=${id}`}
                       key={part.key}
                     >
@@ -165,7 +169,7 @@ export function RequestDetail({
                     part.text
                   ),
                 )}
-              </>
+              </span>
             )}
           </Message>
           {sameKey && (

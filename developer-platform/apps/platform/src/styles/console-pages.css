@@ -950,6 +950,17 @@ button.project > svg {
   min-width: 0;
 }
 
+/* Level with the title, which is below the 24 px back link and its gaps. */
+.console-head[data-key] > [data-slot="button"] {
+  margin-block-start: calc(24px + var(--space-8) + var(--space-4));
+}
+
+@media (width < 1024px) {
+  .console-head[data-key] > [data-slot="button"] {
+    margin-block-start: calc(24px + var(--space-8));
+  }
+}
+
 .console-head[data-key] h1 {
   overflow-wrap: anywhere;
 }
@@ -965,6 +976,22 @@ button.project > svg {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-16);
+}
+
+/* The link sits beside the heading, and under the bars on phones. */
+@media (width >= 768px) {
+  .key-section[data-hours] {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+
+  .key-section[data-hours] > table {
+    grid-area: 2 / 1 / auto / -1;
+  }
+
+  .key-section[data-hours] > a {
+    grid-area: 1 / 2;
+  }
 }
 
 .key-section h2 {
