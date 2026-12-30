@@ -3,11 +3,11 @@ import { type Lang, localPath } from "../content/locales";
 import { translator } from "../content/translate";
 
 const LINKS = [
-  { label: "Docs", href: ROUTES.home, english: true },
+  { label: "Docs", href: ROUTES.home },
   { label: "API reference", href: "/api", english: true },
   { label: "Playground", href: ROUTES.playground },
   { label: "Console", href: ROUTES.keys },
-  { label: "Releases", href: ROUTES.releases, english: true },
+  { label: "Releases", href: ROUTES.releases },
 ];
 
 /** The top of the phone menu: the parts of the site that the header leaves out. */

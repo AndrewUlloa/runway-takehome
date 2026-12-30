@@ -344,7 +344,7 @@ export const RESTRICTED = [
 export const latest = (lang: Lang) =>
   POSTS.slice(0, 4).map(({ slug, title, date }) => ({
     title: translator(lang)(title),
-    href: postPath(slug),
+    href: resolve(postPath(slug), lang) ?? postPath(slug),
     date,
     label: longDate(date, lang),
   }));
