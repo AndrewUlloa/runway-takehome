@@ -180,6 +180,8 @@ Two small points, both in code older than this pull request:
 1. Router ID box, all sizes: "export" in "final-export" is purple, rgb(190, 175, 242) in dark, because the ID is colored as code. PRJ-4-21 draws the whole ID in the text color. Any ID with a code word in it does this.
 2. After Save changes, the chosen models change order. Gen-4.5, Aleph 2.0, Example Model 1 and Example Model 2 become Aleph 2.0, Example Model 1, Example Model 2, Gen-4.5. `draft.ts` sorts them by ID when it saves.
 
+Both are fixed at 9f601f3. Rechecked at 1440 and 390 in dark, and 768 and 320 in light, on the example and on the sample router: the ID is one color, and the models keep their order after saving.
+
 Not covered: other languages, Safari, forced colors, and the offline states this pull request also changes.
 
 ### Defects
