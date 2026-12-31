@@ -1,0 +1,23 @@
+{
+  "name": "imagery",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "render": "node render.mjs out",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-jp": "6.0.1",
+    "@fontsource-variable/noto-sans-kr": "6.0.1",
+    "@fontsource/noto-sans-jp": "6.0.1",
+    "@fontsource/noto-sans-kr": "6.0.1",
+    "@resvg/resvg-js": "2.6.2",
+    "geist": "1.10.0",
+    "satori": "0.67.2",
+    "sharp": "0.35.6",
+    "wawoff2": "2.0.1"
+  }
+}

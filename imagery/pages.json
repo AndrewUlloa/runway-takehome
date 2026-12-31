@@ -1,0 +1,1161 @@
+[
+  {
+    "slug": "index",
+    "type": "concept",
+    "group": "get-started",
+    "main": true,
+    "title": {
+      "en": "API documentation",
+      "ja": "APIドキュメント",
+      "ko": "API 문서",
+      "fr": "Documentation de l’API",
+      "pt-br": "Documentação da API"
+    }
+  },
+  {
+    "slug": "guides/quickstart",
+    "type": "quickstart",
+    "group": "get-started",
+    "main": true,
+    "zoom": 1,
+    "tilt": 0,
+    "title": {
+      "en": "Make your first video",
+      "ja": "最初の動画を作る",
+      "ko": "첫 번째 동영상 만들기",
+      "fr": "Créez votre première vidéo",
+      "pt-br": "Crie seu primeiro vídeo"
+    }
+  },
+  {
+    "slug": "guides/setup",
+    "type": "guide",
+    "group": "get-started",
+    "title": { "en": "Create your account" }
+  },
+  {
+    "slug": "guides/using-the-api",
+    "type": "guide",
+    "group": "get-started",
+    "title": { "en": "Using the API" }
+  },
+  {
+    "slug": "guides/plugin",
+    "type": "guide",
+    "group": "get-started",
+    "title": { "en": "Install the plugin" }
+  },
+  {
+    "slug": "guides/mcp",
+    "type": "guide",
+    "group": "get-started",
+    "title": { "en": "Connect the MCP" }
+  },
+  {
+    "slug": "guides/choose-a-model",
+    "type": "concept",
+    "group": "get-started",
+    "title": { "en": "Choose a model" }
+  },
+  {
+    "slug": "guides/ai-tools",
+    "type": "guide",
+    "group": "get-started",
+    "title": { "en": "Build with AI tools" }
+  },
+  {
+    "slug": "guides/models",
+    "type": "reference",
+    "group": "generate",
+    "main": true,
+    "title": {
+      "en": "Models",
+      "ja": "モデル",
+      "ko": "모델",
+      "fr": "Modèles",
+      "pt-br": "Modelos"
+    }
+  },
+  {
+    "slug": "guides/video",
+    "type": "guide",
+    "group": "generate",
+    "title": { "en": "Generate video" }
+  },
+  {
+    "slug": "guides/image",
+    "type": "guide",
+    "group": "generate",
+    "title": { "en": "Generate images" }
+  },
+  {
+    "slug": "guides/audio",
+    "type": "guide",
+    "group": "generate",
+    "title": { "en": "Generate audio" }
+  },
+  {
+    "slug": "guides/3d",
+    "type": "guide",
+    "group": "generate",
+    "title": { "en": "Generate 3D" }
+  },
+  {
+    "slug": "guides/upscale-hdr",
+    "type": "guide",
+    "group": "generate",
+    "title": { "en": "Upscale and HDR" }
+  },
+  {
+    "slug": "guides/professional-outputs",
+    "type": "guide",
+    "group": "generate",
+    "title": { "en": "Professional outputs" }
+  },
+  {
+    "slug": "assets/inputs",
+    "type": "reference",
+    "group": "generate",
+    "title": { "en": "Inputs" }
+  },
+  {
+    "slug": "assets/uploads",
+    "type": "reference",
+    "group": "generate",
+    "title": { "en": "Uploads" }
+  },
+  {
+    "slug": "assets/outputs",
+    "type": "reference",
+    "group": "generate",
+    "title": { "en": "Outputs" }
+  },
+  {
+    "slug": "model-routers",
+    "type": "concept",
+    "group": "build",
+    "main": true,
+    "zoom": 1,
+    "tilt": 0,
+    "title": {
+      "en": "Model Routers",
+      "ja": "Model Routers",
+      "ko": "Model Routers",
+      "fr": "Model Routers",
+      "pt-br": "Model Routers"
+    }
+  },
+  {
+    "slug": "workflows",
+    "type": "concept",
+    "group": "build",
+    "main": true,
+    "title": {
+      "en": "Workflows",
+      "ja": "Workflows",
+      "ko": "Workflows",
+      "fr": "Workflows",
+      "pt-br": "Workflows"
+    }
+  },
+  {
+    "slug": "recipes",
+    "type": "recipe",
+    "group": "build",
+    "main": true,
+    "title": {
+      "en": "Recipes",
+      "ja": "Recipes",
+      "ko": "Recipes",
+      "fr": "Recipes",
+      "pt-br": "Recipes"
+    }
+  },
+  {
+    "slug": "characters",
+    "type": "concept",
+    "group": "build",
+    "main": true,
+    "title": {
+      "en": "Characters",
+      "ja": "Characters",
+      "ko": "Characters",
+      "fr": "Characters",
+      "pt-br": "Characters"
+    }
+  },
+  {
+    "slug": "model-routers/configuration",
+    "type": "reference",
+    "group": "build",
+    "title": { "en": "Configure a Model Router" }
+  },
+  {
+    "slug": "model-routers/generating",
+    "type": "guide",
+    "group": "build",
+    "title": { "en": "Generate with a Model Router" }
+  },
+  {
+    "slug": "workflows/publishing",
+    "type": "guide",
+    "group": "build",
+    "title": { "en": "Publish a workflow" }
+  },
+  {
+    "slug": "workflows/running",
+    "type": "guide",
+    "group": "build",
+    "title": { "en": "Run a workflow" }
+  },
+  {
+    "slug": "characters/quickstart",
+    "type": "quickstart",
+    "group": "build",
+    "title": { "en": "Characters quickstart" }
+  },
+  {
+    "slug": "characters/create-your-own",
+    "type": "guide",
+    "group": "build",
+    "title": { "en": "Custom avatars" }
+  },
+  {
+    "slug": "characters/concepts",
+    "type": "concept",
+    "group": "build",
+    "title": { "en": "Core concepts" }
+  },
+  {
+    "slug": "characters/integration",
+    "type": "guide",
+    "group": "build",
+    "title": { "en": "Building your integration" }
+  },
+  {
+    "slug": "characters/widget",
+    "type": "guide",
+    "group": "build",
+    "title": { "en": "Embedded widget" }
+  },
+  {
+    "slug": "characters/documents",
+    "type": "guide",
+    "group": "build",
+    "title": { "en": "Knowledge base" }
+  },
+  {
+    "slug": "characters/custom-voice",
+    "type": "guide",
+    "group": "build",
+    "title": { "en": "Custom voices" }
+  },
+  {
+    "slug": "characters/tools",
+    "type": "concept",
+    "group": "build",
+    "title": { "en": "Tool calling" }
+  },
+  {
+    "slug": "characters/tools/client-tools",
+    "type": "guide",
+    "group": "build",
+    "title": { "en": "Client tools" }
+  },
+  {
+    "slug": "characters/tools/server-tools",
+    "type": "guide",
+    "group": "build",
+    "title": { "en": "Server tools" }
+  },
+  {
+    "slug": "characters/tools/best-practices",
+    "type": "guide",
+    "group": "build",
+    "title": { "en": "Tool calling best practices" }
+  },
+  {
+    "slug": "characters/tools/reference",
+    "type": "reference",
+    "group": "build",
+    "title": { "en": "Tool calling reference" }
+  },
+  {
+    "slug": "characters/video-meeting",
+    "type": "guide",
+    "group": "build",
+    "title": { "en": "Video meeting" }
+  },
+  {
+    "slug": "characters/screens",
+    "type": "guide",
+    "group": "build",
+    "title": { "en": "Camera and screen sharing" }
+  },
+  {
+    "slug": "characters/livekit",
+    "type": "guide",
+    "group": "build",
+    "title": { "en": "LiveKit Agents" }
+  },
+  {
+    "slug": "characters/elevenlabs",
+    "type": "guide",
+    "group": "build",
+    "title": { "en": "ElevenLabs Agents" }
+  },
+  {
+    "slug": "characters/troubleshooting",
+    "type": "guide",
+    "group": "build",
+    "title": { "en": "Troubleshoot Characters" }
+  },
+  {
+    "slug": "recipes/product-ad",
+    "type": "recipe",
+    "group": "build",
+    "title": { "en": "Product Ad" }
+  },
+  {
+    "slug": "recipes/product-swap",
+    "type": "recipe",
+    "group": "build",
+    "title": { "en": "Product Swap" }
+  },
+  {
+    "slug": "recipes/product-ugc",
+    "type": "recipe",
+    "group": "build",
+    "title": { "en": "Product UGC" }
+  },
+  {
+    "slug": "recipes/multi-shot-video",
+    "type": "recipe",
+    "group": "build",
+    "title": { "en": "Multi-Shot Video" }
+  },
+  {
+    "slug": "recipes/ad-localization",
+    "type": "recipe",
+    "group": "build",
+    "title": { "en": "Ad Localization" }
+  },
+  {
+    "slug": "recipes/marketing-stock-image",
+    "type": "recipe",
+    "group": "build",
+    "title": { "en": "Marketing Stock Image" }
+  },
+  {
+    "slug": "recipes/product-campaign-image",
+    "type": "recipe",
+    "group": "build",
+    "title": { "en": "Product Campaign Image" }
+  },
+  {
+    "slug": "recipes/reference-media",
+    "type": "reference",
+    "group": "build",
+    "title": { "en": "Reference media guidelines" }
+  },
+  {
+    "slug": "sample-apps",
+    "type": "recipe",
+    "group": "build",
+    "title": { "en": "Sample apps" }
+  },
+  {
+    "slug": "guides/go-live",
+    "type": "guide",
+    "group": "production",
+    "main": true,
+    "title": {
+      "en": "Go-live checklist",
+      "ja": "本番公開チェックリスト",
+      "ko": "출시 체크리스트",
+      "fr": "Liste de mise en production",
+      "pt-br": "Checklist de lançamento"
+    }
+  },
+  {
+    "slug": "api-details/sdks",
+    "type": "reference",
+    "group": "production",
+    "title": { "en": "SDKs" }
+  },
+  {
+    "slug": "guides/task-lifecycle",
+    "type": "concept",
+    "group": "production",
+    "title": { "en": "Task lifecycle" }
+  },
+  {
+    "slug": "guides/webhooks",
+    "type": "guide",
+    "group": "production",
+    "title": { "en": "Webhooks" }
+  },
+  {
+    "slug": "guides/limits",
+    "type": "guide",
+    "group": "production",
+    "title": { "en": "Handling limits and an empty balance" }
+  },
+  {
+    "slug": "errors/errors",
+    "type": "reference",
+    "group": "production",
+    "title": { "en": "HTTP errors" }
+  },
+  {
+    "slug": "errors/task-failures",
+    "type": "reference",
+    "group": "production",
+    "title": { "en": "Task failures" }
+  },
+  {
+    "slug": "errors/troubleshooting",
+    "type": "guide",
+    "group": "production",
+    "title": { "en": "Troubleshooting" }
+  },
+  {
+    "slug": "api-details/moderation",
+    "type": "concept",
+    "group": "production",
+    "title": { "en": "Content moderation" }
+  },
+  {
+    "slug": "usage/tiers",
+    "type": "reference",
+    "group": "production",
+    "title": { "en": "Usage tiers" }
+  },
+  {
+    "slug": "api-details/versioning",
+    "type": "concept",
+    "group": "production",
+    "title": { "en": "API versions" }
+  },
+  {
+    "slug": "api-details/versions/2024-11-06",
+    "type": "reference",
+    "group": "production",
+    "title": { "en": "Version 2024-11-06" }
+  },
+  {
+    "slug": "guides/pricing",
+    "type": "reference",
+    "group": "manage",
+    "main": true,
+    "title": {
+      "en": "Pricing",
+      "ja": "料金",
+      "ko": "요금",
+      "fr": "Tarifs",
+      "pt-br": "Preços"
+    }
+  },
+  {
+    "slug": "guides/projects-and-environments",
+    "type": "concept",
+    "group": "manage",
+    "title": { "en": "Projects and environments" }
+  },
+  {
+    "slug": "guides/api-keys",
+    "type": "guide",
+    "group": "manage",
+    "title": { "en": "API keys" }
+  },
+  {
+    "slug": "guides/usage-and-performance",
+    "type": "guide",
+    "group": "manage",
+    "title": { "en": "Usage and performance" }
+  },
+  {
+    "slug": "usage/organizations-and-roles",
+    "type": "reference",
+    "group": "manage",
+    "title": { "en": "Projects and roles" }
+  },
+  {
+    "slug": "usage/request-tags",
+    "type": "guide",
+    "group": "manage",
+    "title": { "en": "Request tags" }
+  },
+  {
+    "slug": "usage/workspace-reporting",
+    "type": "guide",
+    "group": "manage",
+    "title": { "en": "Workspace reporting" }
+  },
+  {
+    "slug": "usage/autobilling",
+    "type": "guide",
+    "group": "manage",
+    "title": { "en": "Autobilling" }
+  },
+  {
+    "slug": "usage/aws-marketplace",
+    "type": "guide",
+    "group": "manage",
+    "title": { "en": "AWS Marketplace" }
+  },
+  {
+    "slug": "guides/enterprise",
+    "type": "concept",
+    "group": "manage",
+    "title": { "en": "Enterprise" }
+  },
+  {
+    "slug": "policies/usage-rules",
+    "type": "policy",
+    "group": "policies",
+    "main": true,
+    "zoom": 1,
+    "tilt": 0,
+    "title": {
+      "en": "Usage rules by model",
+      "ja": "モデル別の利用ルール",
+      "ko": "모델별 사용 규칙",
+      "fr": "Règles d’utilisation par modèle",
+      "pt-br": "Regras de uso por modelo"
+    }
+  },
+  {
+    "slug": "usage/attribution",
+    "type": "policy",
+    "group": "policies",
+    "title": { "en": "Attribution" }
+  },
+  {
+    "slug": "policies/data-and-retention",
+    "type": "policy",
+    "group": "policies",
+    "title": { "en": "Data and retention" }
+  },
+  {
+    "slug": "policies/warnings-and-appeals",
+    "type": "policy",
+    "group": "policies",
+    "title": { "en": "Warnings and appeals" }
+  },
+  {
+    "slug": "api",
+    "type": "reference",
+    "group": "get-started",
+    "main": true,
+    "title": {
+      "en": "API reference",
+      "ja": "APIリファレンス",
+      "ko": "API 레퍼런스",
+      "fr": "Référence API",
+      "pt-br": "Referência da API"
+    }
+  },
+  {
+    "slug": "changelog",
+    "type": "release",
+    "group": "releases",
+    "main": true,
+    "title": {
+      "en": "Changelog",
+      "ja": "変更履歴",
+      "ko": "변경 기록",
+      "fr": "Journal des changements",
+      "pt-br": "Registro de mudanças"
+    }
+  },
+  {
+    "slug": "releases",
+    "type": "release",
+    "group": "releases",
+    "main": true,
+    "title": {
+      "en": "Releases",
+      "ja": "リリース",
+      "ko": "릴리스",
+      "fr": "Nouveautés",
+      "pt-br": "Novidades"
+    }
+  },
+  {
+    "slug": "releases/key-expiry",
+    "type": "release",
+    "group": "releases",
+    "zoom": 1,
+    "tilt": 0,
+    "title": { "en": "API keys can now expire" }
+  },
+  {
+    "slug": "playground",
+    "type": "playground",
+    "group": "playground",
+    "main": true,
+    "zoom": 1,
+    "tilt": 0,
+    "title": {
+      "en": "Try every model in one place",
+      "ja": "すべてのモデルを一か所で試す",
+      "ko": "모든 모델을 한곳에서 사용해 보기",
+      "fr": "Essayez tous les modèles au même endroit",
+      "pt-br": "Teste todos os modelos em um só lugar"
+    }
+  },
+  {
+    "slug": "playground/compare",
+    "type": "playground",
+    "group": "playground",
+    "title": { "en": "Compare models side by side" }
+  },
+  {
+    "slug": "console",
+    "type": "console",
+    "group": "manage",
+    "main": true,
+    "title": {
+      "en": "Keys, usage and billing",
+      "ja": "APIキー、使用量、お支払い",
+      "ko": "API 키, 사용량 및 결제",
+      "fr": "Clés, consommation et facturation",
+      "pt-br": "Chaves, uso e cobrança"
+    }
+  },
+  {
+    "slug": "models/pixverse_v7",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "PixVerse V7" }
+  },
+  {
+    "slug": "models/kling_4_5",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Kling 4.5" }
+  },
+  {
+    "slug": "models/kling_4",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Kling 4.0" }
+  },
+  {
+    "slug": "models/seedance2_6",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Seedance 2.6" }
+  },
+  {
+    "slug": "models/seedance2_5",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Seedance 2.5" }
+  },
+  {
+    "slug": "models/seedance2_5_flash",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Seedance 2.5 Flash" }
+  },
+  {
+    "slug": "models/seedance2",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Seedance 2.0" }
+  },
+  {
+    "slug": "models/seedance2_fast",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Seedance 2.0 Fast" }
+  },
+  {
+    "slug": "models/seedance2_mini",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Seedance 2.0 Mini" }
+  },
+  {
+    "slug": "models/aleph2",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Aleph 2.0" }
+  },
+  {
+    "slug": "models/gen4.5",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Gen-4.5" }
+  },
+  {
+    "slug": "models/gen4_turbo",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Gen-4 Turbo" }
+  },
+  {
+    "slug": "models/kling3.0_pro",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Kling 3.0 Pro" }
+  },
+  {
+    "slug": "models/klingO3_pro",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Kling O3 Pro" }
+  },
+  {
+    "slug": "models/hailuo3",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "MiniMax H3" }
+  },
+  {
+    "slug": "models/h3_max",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "MiniMax H3 Max" }
+  },
+  {
+    "slug": "models/happywan",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "HappyWan" }
+  },
+  {
+    "slug": "models/happywan_prime",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "HappyWan Prime" }
+  },
+  {
+    "slug": "models/wan3",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "WAN 3.0" }
+  },
+  {
+    "slug": "models/wan3_prime",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "WAN 3.0 Prime" }
+  },
+  {
+    "slug": "models/grok_imagine_1_5",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Grok Imagine Video 1.5" }
+  },
+  {
+    "slug": "models/grok_imagine_1_5_lite",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Grok Imagine Video 1.5 Lite" }
+  },
+  {
+    "slug": "models/happyhorse_1_0",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "HappyHorse 1.0" }
+  },
+  {
+    "slug": "models/veo3.1",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Veo 3.1" }
+  },
+  {
+    "slug": "models/veo3.1_fast",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Veo 3.1 Fast" }
+  },
+  {
+    "slug": "models/gemini_omni_flash_1.1",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Gemini Omni Flash 1.1" }
+  },
+  {
+    "slug": "models/gemini_omni_flash",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Gemini Omni Flash" }
+  },
+  {
+    "slug": "models/act_two",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Act-Two" }
+  },
+  {
+    "slug": "models/kling3.0_standard",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Kling 3.0 Standard" }
+  },
+  {
+    "slug": "models/kling3.0_4k",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Kling 3.0 4K" }
+  },
+  {
+    "slug": "models/klingO3_standard",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Kling O3 Standard" }
+  },
+  {
+    "slug": "models/klingO3_4k",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Kling O3 4K" }
+  },
+  {
+    "slug": "models/kling2.5_turbo_pro",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Kling 2.5 Turbo Pro" }
+  },
+  {
+    "slug": "models/kling_4_flash",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Kling 4.0 Flash" }
+  },
+  {
+    "slug": "models/krea_image_3",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Krea Image 3" }
+  },
+  {
+    "slug": "models/minimax_h3_image",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "MiniMax H3 Image" }
+  },
+  {
+    "slug": "models/gpt_image_2_6_flare",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "GPT Image 2.6 Flare" }
+  },
+  {
+    "slug": "models/gpt_image_2_6_sunburst",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "GPT Image 2.6 Sunburst" }
+  },
+  {
+    "slug": "models/gemini_omni_flash_1.2",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Gemini Omni 1.2 Flash" }
+  },
+  {
+    "slug": "models/gpt_image_2_5_sunburst",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "GPT Image 2.5 Sunburst" }
+  },
+  {
+    "slug": "models/gpt_image_2_5_flare",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "GPT Image 2.5 Flare" }
+  },
+  {
+    "slug": "models/gpt_image_2",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "GPT Image 2" }
+  },
+  {
+    "slug": "models/nano_banana_3",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Nano Banana 3" }
+  },
+  {
+    "slug": "models/nano_banana_3_layers",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Nano Banana 3 Layers" }
+  },
+  {
+    "slug": "models/nano_banana_2.1",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Nano Banana 2.1" }
+  },
+  {
+    "slug": "models/ideogram_4_5",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Ideogram 4.5" }
+  },
+  {
+    "slug": "models/ideogram_4_0",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Ideogram 4.0" }
+  },
+  {
+    "slug": "models/ideogram_vector",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Ideogram Vector" }
+  },
+  {
+    "slug": "models/gemini_image3.1_flash",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Nano Banana 2" }
+  },
+  {
+    "slug": "models/gemini_image3.1_flash_lite",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Nano Banana 2 Lite" }
+  },
+  {
+    "slug": "models/gemini_image3_pro",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Nano Banana Pro" }
+  },
+  {
+    "slug": "models/gemini_2.5_flash",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Nano Banana" }
+  },
+  {
+    "slug": "models/seedream5.5",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Seedream 5.5" }
+  },
+  {
+    "slug": "models/seedream5.5_layers",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Seedream 5.5 Layers" }
+  },
+  {
+    "slug": "models/seedream5_pro",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Seedream 5.0 Pro" }
+  },
+  {
+    "slug": "models/seedream5_pro_layers",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Seedream 5 Pro Layers" }
+  },
+  {
+    "slug": "models/seedream5_lite",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Seedream 5.0 Lite" }
+  },
+  {
+    "slug": "models/seedream5_flash",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Seedream 5.0 Flash" }
+  },
+  {
+    "slug": "models/grok_imagine_image_2",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Grok Imagine Image 2" }
+  },
+  {
+    "slug": "models/muse_image",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Muse Image" }
+  },
+  {
+    "slug": "models/bria_fibo_1_5",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "FIBO 1.5" }
+  },
+  {
+    "slug": "models/bria_fibo_edit_1_5",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "FIBO Edit 1.5" }
+  },
+  {
+    "slug": "models/gen4_image_turbo",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Gen-4 Image Turbo" }
+  },
+  {
+    "slug": "models/gen4_image",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Gen-4 Image" }
+  },
+  {
+    "slug": "models/trellis_2",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Trellis 2" }
+  },
+  {
+    "slug": "models/tripo3d_h3_1",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Tripo H3.1" }
+  },
+  {
+    "slug": "models/tripo3d_h3_5",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Tripo H3.5" }
+  },
+  {
+    "slug": "models/hunyuan_3d_3_1_pro",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Hunyuan 3D 3.1 Pro" }
+  },
+  {
+    "slug": "models/gwm1_avatars",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Characters" }
+  },
+  {
+    "slug": "models/magnific_precision_upscaler_v2",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Magnific Precision Upscaler" }
+  },
+  {
+    "slug": "models/nano_banana_3_upscale",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Nano Banana 3 Upscale" }
+  },
+  {
+    "slug": "models/magnific_video_upscaler_creative",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Magnific Video Upscaler" }
+  },
+  {
+    "slug": "models/enhance_frame_rate",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Enhance Frame Rate" }
+  },
+  {
+    "slug": "models/ruby",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Ruby" }
+  },
+  {
+    "slug": "models/fish_s2_1_pro",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Fish Audio S2.1 Pro" }
+  },
+  {
+    "slug": "models/fish_drama_3",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Fish Audio Drama 3" }
+  },
+  {
+    "slug": "models/mirelo_sfx_2_1",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Mirelo SFX 2.1" }
+  },
+  {
+    "slug": "models/ace_music_v1",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "ACE Music v1" }
+  },
+  {
+    "slug": "models/eleven_v4",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Eleven v4" }
+  },
+  {
+    "slug": "models/eleven_v4_turbo",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Eleven v4 Turbo" }
+  },
+  {
+    "slug": "models/eleven_v3",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Eleven v3" }
+  },
+  {
+    "slug": "models/eleven_multilingual_v2",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Multilingual v2" }
+  },
+  {
+    "slug": "models/eleven_text_to_sound_v2",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "ElevenLabs Sound Effects" }
+  },
+  {
+    "slug": "models/eleven_music_v2_5",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Eleven Music v2.5" }
+  },
+  {
+    "slug": "models/mirelo_sfx_2_0",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Mirelo SFX 2.0" }
+  },
+  {
+    "slug": "models/eleven_voice_isolation",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "ElevenLabs Voice Isolation" }
+  },
+  {
+    "slug": "models/eleven_voice_dubbing",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "ElevenLabs Voice Dubbing" }
+  },
+  {
+    "slug": "models/eleven_multilingual_sts_v2",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Multilingual Speech to Speech" }
+  },
+  {
+    "slug": "models/seed_audio",
+    "type": "model",
+    "group": "generate",
+    "title": { "en": "Seed Audio 1.0" }
+  }
+]

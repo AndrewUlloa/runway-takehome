@@ -1,0 +1,21 @@
+[
+  {
+    "slug": "stress/a",
+    "type": "guide",
+    "group": "production",
+    "kind": {
+      "en": "Guide",
+      "ja": "ガイド",
+      "ko": "가이드",
+      "fr": "Guide",
+      "pt-br": "Guia"
+    },
+    "title": {
+      "en": "Handle rate limits, failed tasks and an empty credit balance in production",
+      "ja": "本番環境でのレート制限、失敗したタスク、クレジット残高不足への対処方法",
+      "ko": "프로덕션 환경에서 요청 한도, 실패한 작업 및 크레딧 부족 처리하기",
+      "fr": "Gérer les limites de débit, les tâches échouées et un solde de crédits épuisé en production",
+      "pt-br": "Como lidar com limites de taxa, tarefas com falha e saldo de créditos vazio em produção"
+    }
+  }
+]
