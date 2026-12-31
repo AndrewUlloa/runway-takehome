@@ -372,7 +372,7 @@ To fix in the drawings:
 9. ENT-4-01, phone and tablet: "Log in another way" is about 12 px lower on the site.
 10. ENT-1-move at 320: the two-line title nearly touches the top of the sheet.
 
-The site moved after these were drawn, so the main console file needs the same decision:
+The site moved after these were drawn, so the main console file needed the same decision, which is at the end of this section:
 
 - Before login, the header links end at 1428, in line with the panel. The drawings end at 1416.
 - Before login, the text starts near the top on tablet and desktop. The drawings center it.
@@ -385,6 +385,13 @@ To check on the site:
 - `console/organization?example=contract` shows the credits button. An organization with a contract has none anywhere else.
 - `console/enterprise?example=sign` hides the credits button, but says "Until then you use purchased credits".
 - Members: Send again is 115 px wide, about 21 px more than its text needs.
+
+Decided on 31 December, as passed on by the releases thread:
+
+- The drawings follow the site on the header edge, the text height before login, the Docs and Playground spacing, and the footer controls.
+- On a page that didn't load, the drawings win. The site should show View status and the support code. This and the two credits points went to the demo thread.
+- Send again stays as it is, because buttons keep the width of their busy state.
+- The docs are the finished work. The console and playground are early sketches and won't be taken further for now, so what is left in this section is small and doesn't block anything. No new console review round is planned.
 
 ## Results
 
