@@ -2311,14 +2311,15 @@ export const groups = [
         opens: "Accept invitation",
         category: "Team · Invitation",
         subject: "Maya Chen invited you to Northlight on Runway",
-        preview: "Join as a Developer to create keys and see usage.",
+        preview: "Join as a Viewer to see usage and requests.",
         title: "Join Northlight on Runway",
         body: [
-          "Maya Chen (maya@northlight.example) invited you to join Northlight as a Developer. You’ll be able to create API keys and see usage and request history.",
+          "Maya Chen (maya@northlight.example) invited you to join Northlight as a Viewer in Storyboard app. You’ll be able to see its usage and request history.",
         ],
         rows: [
           ["Organization", "Northlight"],
-          ["Your role", "Developer"],
+          ["Project", "Storyboard app"],
+          ["Your role", "Viewer"],
           ["Invitation expires", "January 5, 2027"],
         ],
         action: "Accept invitation",

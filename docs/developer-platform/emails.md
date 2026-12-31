@@ -401,7 +401,7 @@ To change a sentence, edit `content.mjs`, then update the same key in each file 
 - The same files at 320 and 360 px, and with text at 200% at 320, 360, 375, 390, 412, 430 and 640 px: nothing is cut off or covered. Below 360 px, detail labels sit above their values.
 - Colors, type and spacing against the design tokens, in light and dark, with the exceptions above.
 - Every date with a month and a day stays on one line, in all five languages at 360, 390 and 640 px.
-- The contrast of every text, 28,898 in all, in light and dark: the lowest is 5.4:1.
+- The contrast of every text, 28,938 in all, in light and dark: the lowest is 5.4:1.
 - All images off, on all 138 emails in English and the nine opted-in versions.
 
 Not checked: screen readers, and real email clients such as Gmail, Outlook and Apple Mail. The checks ran in Chromium only. Outlook on Windows ignores rounded corners, and some clients change dark colors themselves.
