@@ -351,8 +351,8 @@
     width: min(100%, calc(var(--fit) * 16 / 9));
   }
 
-  /* Black and white in both themes, because they sit on the film. */
-  .post-film-buttons {
+  /* Black and white in both themes, because they sit on a video. */
+  .post-video-buttons {
     position: absolute;
     right: 10px;
     bottom: 10px;
@@ -360,7 +360,7 @@
     gap: var(--space-8);
   }
 
-  .post-film-buttons > button {
+  .post-video-buttons > button {
     position: relative;
     display: grid;
     width: 40px;
@@ -377,23 +377,42 @@
   }
 
   /* A little more to press than you can see. */
-  .post-film-buttons > button::after {
+  .post-video-buttons > button::after {
     position: absolute;
     inset: -4px;
     content: "";
   }
 
-  .post-film-buttons > button:is(:hover, :focus-visible) {
+  .post-video-buttons > button:is(:hover, :focus-visible) {
     background: rgb(0 0 0 / 80%);
   }
 
-  .post-film-buttons > button:focus-visible {
+  .post-video-buttons > button:focus-visible {
     outline: 2px solid #fff;
     outline-offset: 2px;
     box-shadow: 0 0 0 2px rgb(0 0 0 / 60%);
   }
 
-  .post-film-buttons svg {
+  /* The videos in a conversation are too small to cover, so their button sits
+     beside them, level with the last one. */
+  .post-shot > .post-video-buttons {
+    inset: 77% auto auto 19%;
+    width: min(40px, 23%);
+    transform: translate(-50%, -50%);
+  }
+
+  .post-shot > .post-video-buttons > button {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    background: rgb(255 255 255 / 16%);
+  }
+
+  .post-shot > .post-video-buttons > button:is(:hover, :focus-visible) {
+    background: rgb(255 255 255 / 28%);
+  }
+
+  .post-video-buttons svg {
     width: 20px;
     height: 20px;
     fill: none;
@@ -403,30 +422,31 @@
     stroke-width: 1.5;
   }
 
-  .post-film-buttons > [data-on="true"] > [data-when="false"],
-  .post-film-buttons > [data-on="false"] > [data-when="true"] {
+  .post-video-buttons > [data-on="true"] > [data-when="false"],
+  .post-video-buttons > [data-on="false"] > [data-when="true"] {
     display: none;
   }
 
   /* With a mouse, they fade while the film plays, until you point at it or tab
      to them. A touch screen can't point, so there they stay. */
   @media (hover: hover) {
-    .post-film:has([data-film-play][data-on="true"])
-      > .post-screen:not(:hover)
-      > .post-film-buttons:not(:has(:focus-visible))
+    :is(.post-screen, .post-shot):has([data-video-play][data-on="true"]):not(
+        :hover
+      )
+      > .post-video-buttons:not(:has(:focus-visible))
       > button {
       opacity: 0;
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .post-film-buttons > button {
+    .post-video-buttons > button {
       transition: none;
     }
   }
 
   @media (forced-colors: active) {
-    .post-film-buttons > button {
+    .post-video-buttons > button {
       border: 1px solid ButtonText;
     }
   }
@@ -450,23 +470,13 @@
     gap: var(--space-16);
   }
 
-  /* Both pictures start at the same height, even with a button above one. */
   .post-side {
     display: grid;
-    grid-row: span 2;
-    grid-template-rows: subgrid;
     gap: var(--space-8);
     color: var(--color-text-primary);
     font-size: var(--text-primary);
     font-weight: var(--font-weight-medium);
     line-height: var(--text-primary--line-height);
-  }
-
-  .post-side > p {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: end;
-    justify-content: space-between;
   }
 
   /* A comparison fits with its labels, caption and notes, so nobody scrolls
