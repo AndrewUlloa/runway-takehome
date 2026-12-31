@@ -1,5 +1,6 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { type Text, useText } from "@repo/shared/content/text";
+import { cn } from "@repo/shared/lib/utils";
 import {
   cardOf,
   MINIMUM_DOLLARS as MINIMUM,
@@ -134,14 +135,11 @@ export function useAddCredits({
             size="lg"
             blocked={paying || blocked || !online}
             busy={paying}
+            busyLabel={t("Paying {total}…", { total })}
             onClick={pay}
             variant="primary"
           >
-            {paying
-              ? t("Paying {total}…", { total })
-              : error
-                ? t("Pay")
-                : t("Pay {total}", { total })}
+            {error ? t("Pay") : t("Pay {total}", { total })}
           </Button>
         </>
       ),
@@ -155,13 +153,6 @@ export function useAddCredits({
                 )}
               </Alert>
             </div>
-          )}
-          {paying && (
-            <Alert title={t("Taking your payment")} tone="info">
-              {t(
-                "You can close this and the payment still goes through. It's simulated, so no money moves.",
-              )}
-            </Alert>
           )}
           {!paying && (
             <Offline>
@@ -210,50 +201,73 @@ export function useAddCredits({
               )}
             </Alert>
           )}
-          <Choices
-            disabled={paying}
-            hint={
-              limit.tier === 1
-                ? t(
-                    "Buying $50 in total moves you to Tier 2, with higher limits.",
-                  )
-                : undefined
-            }
-            label={t("Amount")}
-            onChange={(value) => {
-              setChoice(value);
-              setStatus("idle");
-            }}
-            options={AMOUNTS.map((value) => ({
-              value,
-              label: value === "other" ? t("Other") : dollars(Number(value), 0),
-            }))}
-            value={choice}
-          />
-          {choice === "other" && (
-            <Input
-              disabled={paying}
-              error={other ? error : ""}
-              hint={
-                error ||
-                t("That buys {credits}.", { credits: credits(amount * 100) })
-              }
-              id="other"
-              inputMode="numeric"
-              label={t("Other amount in dollars")}
-              onChange={(event) => setOther(event.target.value)}
-              value={other}
-            />
-          )}
-          <PayWith
-            disabled={paying}
-            onChange={(next) => {
-              setCard(next);
-              setStatus("idle");
-            }}
-            state={state}
-            value={card}
-          />
+          {/* The form can't be used during a payment, so what is happening takes
+              its place. Above it, it would push the form down. */}
+          <div className="grid grid-cols-[minmax(0,1fr)] *:col-start-1 *:row-start-1">
+            <div
+              className={cn(
+                "grid grid-cols-[minmax(0,1fr)] content-start gap-4",
+                paying && "invisible",
+              )}
+            >
+              <Choices
+                disabled={paying}
+                hint={
+                  limit.tier === 1
+                    ? t(
+                        "Buying $50 in total moves you to Tier 2, with higher limits.",
+                      )
+                    : undefined
+                }
+                label={t("Amount")}
+                onChange={(value) => {
+                  setChoice(value);
+                  setStatus("idle");
+                }}
+                options={AMOUNTS.map((value) => ({
+                  value,
+                  label:
+                    value === "other" ? t("Other") : dollars(Number(value), 0),
+                }))}
+                value={choice}
+              />
+              {choice === "other" && (
+                <Input
+                  disabled={paying}
+                  error={other ? error : ""}
+                  hint={
+                    error ||
+                    t("That buys {credits}.", {
+                      credits: credits(amount * 100),
+                    })
+                  }
+                  id="other"
+                  inputMode="numeric"
+                  label={t("Other amount in dollars")}
+                  onChange={(event) => setOther(event.target.value)}
+                  value={other}
+                />
+              )}
+              <PayWith
+                disabled={paying}
+                onChange={(next) => {
+                  setCard(next);
+                  setStatus("idle");
+                }}
+                state={state}
+                value={card}
+              />
+            </div>
+            {paying && (
+              <div>
+                <Alert title={t("Taking your payment")} tone="info">
+                  {t(
+                    "You can close this and the payment still goes through. It's simulated, so no money moves.",
+                  )}
+                </Alert>
+              </div>
+            )}
+          </div>
           {!error && <Totals rows={totals(amount, t("Total today"), text)} />}
         </>
       ),

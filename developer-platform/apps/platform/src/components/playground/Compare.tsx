@@ -103,10 +103,17 @@ const sourceFor = (state: DemoState, cost: number, now = Date.now()) => {
 
 export const Compare = localized(function Compare() {
   const state = useDemo();
-  return <Workspace state={state ?? emptyState()} />;
+  return <Workspace known={state !== null} state={state ?? emptyState()} />;
 });
 
-function Workspace({ state }: { state: DemoState }) {
+function Workspace({
+  state,
+  known,
+}: {
+  state: DemoState;
+  /** False in the page's HTML, before the browser has read the account. */
+  known: boolean;
+}) {
   const { t, to, credits, dollars, trialCredits } = useText();
   const [view, setView] = useState<View>("input");
   const [failing, setFailing] = useState(false);
@@ -348,9 +355,10 @@ function Workspace({ state }: { state: DemoState }) {
     );
     requestAnimationFrame(() =>
       (
-        document.getElementById(
-          `remove-${left[Math.min(index, left.length - 1)]}`,
-        ) ??
+        (left.length > FEWEST &&
+          document.getElementById(
+            `remove-${left[Math.min(index, left.length - 1)]}`,
+          )) ||
         [...document.querySelectorAll<HTMLElement>("[data-add-model]")].find(
           (item) => item.checkVisibility(),
         )
@@ -621,7 +629,7 @@ function Workspace({ state }: { state: DemoState }) {
             <ul className="grid gap-2">
               {models.map((model) => (
                 <li
-                  className="flex min-h-14 items-center gap-2 rounded-xl bg-bg-secondary py-2 ps-3 pe-3 has-[button]:pe-2"
+                  className="flex min-h-14 items-center gap-2 rounded-xl bg-bg-secondary py-2 ps-3 pe-2"
                   key={model}
                 >
                   <div className="min-w-0 flex-1">
@@ -643,18 +651,21 @@ function Workspace({ state }: { state: DemoState }) {
                   <span className="text-secondary text-text-secondary tabular-nums">
                     {credits(costOf(model))}
                   </span>
-                  {models.length > FEWEST && !active && (
-                    <Button
-                      aria-label={t("Remove {model}", {
-                        model: MODELS[model].name,
-                      })}
-                      id={`remove-${model}`}
-                      onClick={() => remove(model)}
-                      size="icon"
-                    >
-                      <X aria-hidden size={16} strokeWidth={1.5} />
-                    </Button>
-                  )}
+                  {/* Its place stays when a model can't be removed, so the price
+                      beside it doesn't move as a run starts and ends. */}
+                  <Button
+                    aria-label={t("Remove {model}", {
+                      model: MODELS[model].name,
+                    })}
+                    className={cn(
+                      (active || models.length <= FEWEST) && "invisible",
+                    )}
+                    id={`remove-${model}`}
+                    onClick={() => remove(model)}
+                    size="icon"
+                  >
+                    <X aria-hidden size={16} strokeWidth={1.5} />
+                  </Button>
                 </li>
               ))}
             </ul>
@@ -731,7 +742,13 @@ function Workspace({ state }: { state: DemoState }) {
                     })}
             </p>
             {(active || !stop) && (
-              <p className="text-secondary text-text-secondary">{note()}</p>
+              // Two lines, because what it says changes with each model and run.
+              <p
+                className="min-h-[2lh] text-secondary text-text-secondary tabular-nums"
+                data-awaiting={!known || undefined}
+              >
+                {note()}
+              </p>
             )}
           </div>
           {control}
@@ -1093,7 +1110,7 @@ const Empty = ({
   children?: ReactNode;
 }) => (
   <div className="grid aspect-video content-center justify-items-center gap-1 rounded-xl bg-bg-secondary p-4 text-center">
-    <p className="font-medium">{title}</p>
+    <p className="font-medium tabular-nums">{title}</p>
     {text && (
       <p className="max-w-65 text-balance text-secondary text-text-secondary">
         {text}
