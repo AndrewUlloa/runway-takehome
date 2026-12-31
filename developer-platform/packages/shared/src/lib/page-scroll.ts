@@ -6,20 +6,35 @@ import { SCROLL_KEY as STORAGE_KEY } from "../content/scroll-script";
 
 /** How long a page that is still loading may take to grow to its old length. */
 const PATIENCE = 1000;
-const SCROLL_KEYS = new Set([
-  " ",
-  "ArrowDown",
-  "ArrowUp",
-  "End",
-  "Home",
-  "PageDown",
-  "PageUp",
+/** How far each key scrolls, in pixels, on a page this tall. */
+const SCROLL_KEYS = new Map([
+  [" ", (height: number) => height * 0.875],
+  ["ArrowDown", () => 40],
+  ["ArrowUp", () => -40],
+  ["End", () => Number.MAX_SAFE_INTEGER],
+  ["Home", () => -Number.MAX_SAFE_INTEGER],
+  ["PageDown", (height: number) => height * 0.875],
+  ["PageUp", (height: number) => height * -0.875],
 ]);
+/** These use the keys themselves. */
+const KEY_USERS =
+  "input, textarea, select, audio, video, [contenteditable], [role=dialog], [role=alertdialog], [role=menu], [role=listbox], [role=radiogroup], [role=tablist], [role=slider]";
 
 /** What scrolls: the page inside the frame, or the window without a frame. */
 export const pageScroller = () =>
   document.querySelector<HTMLElement>(".surface > main") ??
   document.documentElement;
+
+/** Whether a browser would scroll this, or something around it, by itself. */
+function scrollsItself(element: Element) {
+  for (let box: Element | null = element; box; box = box.parentElement)
+    if (
+      box.scrollHeight > box.clientHeight &&
+      /auto|scroll/.test(getComputedStyle(box).overflowY)
+    )
+      return true;
+  return false;
+}
 
 /** One step in the browser's history. Two visits to an address are two steps. */
 const step = () => window.navigation?.currentEntry?.key ?? location.href;
@@ -124,12 +139,30 @@ export function watchPageScroll(signal: AbortSignal) {
   document.addEventListener(
     "keydown",
     (event) => {
+      const distance = SCROLL_KEYS.get(event.key);
+      const focused = document.activeElement;
       if (
-        SCROLL_KEYS.has(event.key) &&
-        document.activeElement === document.body &&
-        !(event.metaKey || event.ctrlKey || event.altKey)
+        !(distance && focused) ||
+        event.defaultPrevented ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.altKey
       )
+        return;
+      if (focused === document.body) {
         page.focus({ preventScroll: true });
+        return;
+      }
+      // From a link or a button around the page, the focus stays where it is.
+      if (
+        focused.closest(KEY_USERS) ||
+        (event.key === " " && !focused.matches("a[href]")) ||
+        scrollsItself(focused)
+      )
+        return;
+      event.preventDefault();
+      const back = event.key === " " && event.shiftKey ? -1 : 1;
+      page.scrollBy({ top: back * distance(page.clientHeight) });
     },
     { signal },
   );
