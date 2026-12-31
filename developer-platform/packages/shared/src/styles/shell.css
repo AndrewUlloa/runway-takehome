@@ -273,6 +273,11 @@ a.nav-item {
   outline: none;
 }
 
+/* A page that opens where the reader left it. See content/scroll-script.ts. */
+[data-return-to] .surface > main > * {
+  visibility: hidden;
+}
+
 /* The side padding leaves out the buttons' own 13 px, so their words line up
    with the header, and the globe ends where the panel does. */
 .site-footer {

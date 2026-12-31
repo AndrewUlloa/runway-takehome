@@ -1,8 +1,9 @@
+import { SCROLL_KEY as STORAGE_KEY } from "../content/scroll-script";
+
 // The page scrolls inside the frame, not in the window. Browsers do two things
 // for a window only: they go back to where a person was, and they scroll with
 // the keyboard before anything has focus. This does both for the frame.
 
-const STORAGE_KEY = "runway-dev-concept:scroll";
 /** How long a page that is still loading may take to grow to its old length. */
 const PATIENCE = 1000;
 const SCROLL_KEYS = new Set([

@@ -1,6 +1,8 @@
 import "@repo/shared/styles/fonts.css";
 import "../globals.css";
+import { FIRST_PAINT_SCRIPT } from "@repo/shared/content/first-paint";
 import { LANGS, LOCALES } from "@repo/shared/content/locales";
+import { RETURN_SCRIPT } from "@repo/shared/content/scroll-script";
 import {
   SHELL_MOVE_SCRIPT,
   SHELL_MOVE_STYLE,
@@ -35,7 +37,7 @@ export default async function RootLayout({
         <script
           // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed text of our own
           dangerouslySetInnerHTML={{
-            __html: `${THEME_SCRIPT}${ANDROID_VIEWPORT}${SHELL_MOVE_SCRIPT}`,
+            __html: `${THEME_SCRIPT}${FIRST_PAINT_SCRIPT}${RETURN_SCRIPT}${ANDROID_VIEWPORT}${SHELL_MOVE_SCRIPT}`,
           }}
         />
       </head>

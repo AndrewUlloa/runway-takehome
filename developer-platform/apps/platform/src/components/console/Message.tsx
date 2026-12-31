@@ -18,11 +18,19 @@ export const Message = ({
 );
 
 /** Holds a page's place until the browser has read the account. */
-export const Loading = ({ label }: { label: string }) => (
+export const Loading = ({ label }: { label?: string }) => (
   <div className="skeleton" role="status">
-    <p>{label}</p>
-    <span />
-    <span />
-    <span data-tall />
+    {/* Draws every line and button where this page had them last time. The first
+        time, it stays empty and the shapes below show. */}
+    <page-outline suppressHydrationWarning />
+    <p className="visually-hidden">{label}</p>
+    <div aria-hidden className="skeleton-page">
+      <span data-title />
+      <span data-line />
+      <span data-row />
+      <span data-row />
+      <span data-row />
+      <span data-row />
+    </div>
   </div>
 );

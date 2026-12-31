@@ -1,7 +1,40 @@
 /* Home, usage and requests. */
 
 /* Header: the project, then the environment. */
-button.project {
+/* What depends on the account is in the HTML of every page. A script in the head
+   says which of it this account has, before the first paint. */
+:root:not([data-has-account]) [data-needs="account"],
+:root:not([data-has-team]) [data-needs="team"],
+:root:not([data-has-projects]) [data-needs="projects"],
+:root[data-has-account] [data-without="account"],
+:root[data-has-team] [data-without="team"] {
+  /* Over the utilities that lay out what it hides. */
+  display: none !important;
+}
+
+/* What only the account can say keeps its place until the app has read it. */
+:root[data-has-account] [data-awaiting] {
+  visibility: hidden;
+}
+
+/* The last page's words, until the app has read the account. */
+[data-first="organization"]::before {
+  content: var(--first-organization, "");
+}
+
+[data-first="project"]::before {
+  content: var(--first-project, "");
+}
+
+[data-first="credits"]::before {
+  content: var(--first-credits, "");
+}
+
+[data-first="trial"]::before {
+  content: var(--first-trial, "");
+}
+
+:is(button, span).project {
   position: relative;
   display: flex;
   align-items: center;
@@ -35,7 +68,7 @@ button.project[data-popup-open]::before {
   }
 }
 
-button.project > svg {
+.project > svg {
   flex: none;
   color: var(--color-text-secondary);
 }
@@ -877,22 +910,49 @@ button.project > svg {
 
 /* Before the browser has read the account */
 
-.skeleton {
+/* A title, a line under it and rows, with the sizes of a page's own. */
+.skeleton-page {
   display: grid;
-  gap: var(--space-8);
-  color: var(--color-text-secondary);
 }
 
-.skeleton > span {
-  height: 48px;
-  border-radius: var(--radius-md);
-  background: var(--color-bg-selected);
+.skeleton > page-outline[drawn] ~ .skeleton-page {
+  display: none;
 }
 
-.skeleton > span[data-tall] {
-  width: min(100%, 742px);
-  height: 176px;
-  margin-block-start: var(--space-16);
+.skeleton-page > span {
+  height: 64px;
+  border-block-end: 1px solid var(--color-border-default);
+}
+
+.skeleton-page > span::before {
+  content: "";
+  display: block;
+  width: min(100%, 280px);
+  height: 12px;
+  margin-block-start: 26px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-tertiary);
+}
+
+.skeleton-page > [data-title],
+.skeleton-page > [data-line] {
+  height: var(--text-heading-4--line-height);
+  border: 0;
+}
+
+.skeleton-page > [data-title]::before {
+  width: 160px;
+  height: 18px;
+  margin-block-start: 7px;
+}
+
+.skeleton-page > [data-line] {
+  height: var(--text-primary--line-height);
+  margin-block: var(--space-4) var(--space-section-gap);
+}
+
+.skeleton-page > [data-line]::before {
+  margin-block-start: 5px;
 }
 
 @media (width < 768px) {
@@ -3237,4 +3297,27 @@ button.project > svg {
 
 .demo-note a {
   color: var(--color-text-primary);
+}
+
+/* A live row can be longer than the ones above it, and must not move them. */
+@media (width >= 768px) {
+  .figures[data-kind="requests"] {
+    table-layout: fixed;
+  }
+
+  .figures[data-kind="requests"] thead th:is(:first-child, :nth-child(4)) {
+    width: 18%;
+  }
+
+  .figures[data-kind="requests"] thead th:nth-child(5) {
+    width: 17%;
+  }
+
+  .figures[data-kind="requests"] thead th:nth-child(6) {
+    width: 11%;
+  }
+
+  .figures[data-kind="requests"] thead td {
+    width: 28px;
+  }
 }

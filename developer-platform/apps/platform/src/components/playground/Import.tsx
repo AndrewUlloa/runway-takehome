@@ -18,6 +18,7 @@ import { Dialog } from "@repo/shared/ui/dialog";
 import { Input } from "@repo/shared/ui/field";
 import { RadioCards } from "@repo/shared/ui/radio-cards";
 import { useRef, useState } from "react";
+import { Loading } from "../console/Message";
 import { CheckRow } from "./CheckRow";
 import { clipUri, LIBRARY } from "./clips";
 import { useGate } from "./use-gate";
@@ -92,7 +93,7 @@ export const Import = localized(function Import() {
     setChecked(false);
   };
 
-  if (!state) return null;
+  if (!state) return <Loading />;
 
   if (!state.imports) {
     return (

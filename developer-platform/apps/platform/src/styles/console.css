@@ -53,12 +53,13 @@
 .auth {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   gap: var(--space-24);
   width: min(100% - 2 * var(--space-gutter), var(--container-dialog));
   min-height: 100%;
   margin-inline: auto;
-  padding-block: var(--space-gutter);
+  /* Every step starts at the same height. Centered, the heading and the field
+     moved each time a step was longer or shorter than the last. */
+  padding-block: clamp(var(--space-gutter), 12svh, 112px) var(--space-gutter);
 }
 
 /* The form fills the surface. */
@@ -536,7 +537,7 @@ main:has(.auth) {
     grid-template-rows: minmax(100%, auto);
   }
 
-  .shell[data-rail]:has(.project) .brand {
+  :root[data-has-account] .shell[data-rail][data-console] .brand {
     display: none;
   }
 
@@ -559,7 +560,7 @@ main:has(.auth) {
   }
 
   .auth {
-    justify-content: start;
+    padding-block-start: var(--space-gutter);
   }
 
   .notice {

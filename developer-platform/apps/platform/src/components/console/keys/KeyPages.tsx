@@ -8,6 +8,7 @@ import { isArchived } from "@repo/shared/sim/settings";
 import { ButtonLink } from "@repo/shared/ui/button";
 import { useEffect, useRef } from "react";
 import { Keys } from "../Keys";
+import { Loading } from "../Message";
 import { Notice } from "../Notice";
 import { Leavers } from "../team/Leavers";
 import { useAccount } from "../use-account";
@@ -45,17 +46,16 @@ export const KeyPages = localized(function KeyPages({
     }
   }, [id]);
 
+  if (!state) return <Loading />;
   if (isListExample(example))
     return (
-      state && (
-        <KeysInExample account={state} id={example} key={example} keyId={id} />
-      )
+      <KeysInExample account={state} id={example} key={example} keyId={id} />
     );
   if (!id)
     return (
       <>
         <Leavers words={teamWords} />
-        {state && isArchived(state, state.projectId) && (
+        {isArchived(state, state.projectId) && (
           <Notice
             action={
               <ButtonLink

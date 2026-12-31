@@ -23,7 +23,6 @@ import {
 } from "lucide-react";
 import type { ReactNode } from "react";
 import { NavLink } from "./NavLink";
-import { TeamOnly } from "./TeamOnly";
 
 // Items without an href belong to the full console, so they are plain text.
 const GROUPS: readonly {
@@ -93,7 +92,10 @@ export function Sidebar({
         <div className="nav-group" key={label}>
           <p className="nav-heading">
             {team ? (
-              <TeamOnly otherwise={t(label)}>{t(team)}</TeamOnly>
+              <>
+                <span data-without="team">{t(label)}</span>
+                <span data-needs="team">{t(team)}</span>
+              </>
             ) : (
               t(label)
             )}
@@ -106,21 +108,17 @@ export function Sidebar({
                   <span className="nav-label">{navLabel(label, lang)}</span>
                 </>
               );
-              const item = (
-                <li key={label}>
+              // Only an organization has these. The styles show them, so they are
+              // in place before the app has read the account.
+              const needs = href === ROUTES.overview ? "projects" : "team";
+              return (
+                <li data-needs={team && needs} key={label}>
                   {href ? (
                     <NavLink href={localPath(href, lang)}>{content}</NavLink>
                   ) : (
                     <span className="nav-item">{content}</span>
                   )}
                 </li>
-              );
-              return team ? (
-                <TeamOnly compares={href === ROUTES.overview} key={label}>
-                  {item}
-                </TeamOnly>
-              ) : (
-                item
               );
             })}
           </ul>
