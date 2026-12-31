@@ -138,7 +138,12 @@ describe("staying hidden", () => {
 
   it("sends the old address to the same page on this one", () => {
     const { redirects } = JSON.parse(readFileSync(repo("vercel.json"), "utf8"));
-    expect(redirects[0].destination).toBe(`${SITE}/:path*`);
+    const { source, destination } = redirects[0];
+    // Vercel's "/:path*" leaves out the home page.
+    for (const path of ["/", "/console/keys", "/ja/guides/quickstart/"])
+      expect(path.replace(new RegExp(`^${source}$`), destination)).toBe(
+        SITE + path,
+      );
   });
 
   it("can name and allow the AI crawlers at launch", () => {

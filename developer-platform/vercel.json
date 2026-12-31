@@ -60,14 +60,14 @@
   },
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/(.*)",
       "has": [
         {
           "type": "host",
           "value": "first-call-demo\\.vercel\\.app"
         }
       ],
-      "destination": "https://developer-platform-concept.vercel.app/:path*",
+      "destination": "https://developer-platform-concept.vercel.app/$1",
       "permanent": false
     }
   ],
