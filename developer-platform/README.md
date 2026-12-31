@@ -193,7 +193,7 @@ Screen readers hear "Copied" or "Couldn't copy. Select the text instead."
 
 ## Page views
 
-Vercel Web Analytics counts page views on both apps, without cookies. `Base.astro` and the platform's root layout load its script, in builds on Vercel only. Vercel charges $0.03 for 1,000 views, and the figures are in the project's Analytics tab.
+Vercel Web Analytics counts page views on both apps, without cookies. `Base.astro` and the platform's root layout load its script, in builds on Vercel only. Vercel charges $0.03 for 1,000 views, and the figures are in the project's Analytics tab. To keep a browser's visits out of them, run `localStorage.setItem("va-disable", "1")` in its console on the site.
 
 ## Before a public launch
 

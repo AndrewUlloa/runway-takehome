@@ -2,6 +2,7 @@
 import "@repo/shared/styles/fonts.css";
 import "../styles/app.css";
 import { type Lang, LOCALES } from "@repo/shared/content/locales";
+import { PAGE_VIEWS_SCRIPT } from "@repo/shared/content/page-views";
 import {
   ARRIVING_SCRIPT,
   RETURN_SCRIPT,
@@ -55,7 +56,7 @@ const { title, description, lang = "en", card } = Astro.props;
     <a class="skip-link" href="#main">{translator(lang)("Skip to content")}</a>
     <slot />
     {/* Counts page views. Only Vercel serves its script. */}
-    {process.env.VERCEL && <Analytics />}
+    {process.env.VERCEL && <Fragment><script is:inline set:html={PAGE_VIEWS_SCRIPT} /><Analytics /></Fragment>}
     <script>
       import { watchKeyboard } from "@repo/shared/lib/keyboard";
 

@@ -11,8 +11,8 @@ import { THEME_SCRIPT } from "@repo/shared/content/theme-script";
 import { translator } from "@repo/shared/content/translate";
 import { FontLinks } from "@repo/shared/FontLinks";
 import { ANDROID_VIEWPORT } from "@repo/shared/lib/keyboard";
-import { Analytics } from "@vercel/analytics/next";
 import { KeyboardBehavior } from "../../src/components/KeyboardBehavior";
+import { PageViews } from "../../src/components/PageViews";
 import { langOf } from "../../src/lang";
 
 /** English has no language in its address. next.config.ts sends it here. */
@@ -49,7 +49,7 @@ export default async function RootLayout({
         {children}
         <KeyboardBehavior />
         {/* Counts page views. Only Vercel serves its script. */}
-        {process.env.VERCEL && <Analytics />}
+        {process.env.VERCEL && <PageViews />}
       </body>
     </html>
   );
