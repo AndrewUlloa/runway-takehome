@@ -355,6 +355,37 @@ Ten finished files from `og-translations/motion-final/`, checked from decoded fr
 - Text: matches the stills in place and shape in the nine that have one.
 - Grain: even, with no blocks at twice full size in the three weakest files. `models-hailuo3-og-pt-br` loses the most fine detail from start to end, about 15% by this measure, and it does not show as a visible change.
 
+### Enterprise and organization screens, 31 December 2026
+
+The new pictures in `console/screens`, against the demo's code at 4219261, built and opened here. The live address is blocked from this environment, and Paper wasn't opened, so the pictures stand in for the boards. All light screens at 768 and 1440 were looked at as small sheets, the account and ENT-5 screens at 768 and 1440 in dark, the changed phone screens, and the 320 screens. 24 main screens were set beside the site in dark at 390, 768 and 1440. Every light picture has the same size as its dark one. No text is cut off and nothing overlaps.
+
+To fix in the drawings:
+
+1. Tablet, every console page: Help and the account circle sit 12 px too low. The circle ends at 1002, and at 990 on the site and in BIL-1.
+2. ACC-3-06: "Logged in as" and "Invited" are stacked. The site has each on one line, as README-enterprise says. "Ask for an invitation to this address" is a plain centered button on the site, not an underlined link.
+3. ENT-1-06 and 07: the first step is "Terms agreed". The site says "Details agreed".
+4. ACC-6-06 says Northlight manages the keys now. ACC-6-03 says Maya Chen does, and so does the site.
+5. ENT-5-10: the site's notice leaves out "was due on December 17 and".
+6. ENT-2: the line under a section title is 13 px. The site uses 14/22 there. The same goes for "From the last 90 days." in ACC-8.
+7. ENT-3 and ENT-5 at 1440: the project bars start at x 774. On the site they start much nearer the names and are longer. The Commitment row sits 8 px closer to the text above it on the site.
+8. Phones: the first line under a section title is 4 px lower on the site, and 2 px lower on tablets.
+9. ENT-4-01, phone and tablet: "Log in another way" is about 12 px lower on the site.
+10. ENT-1-move at 320: the two-line title nearly touches the top of the sheet.
+
+The site moved after these were drawn, so the main console file needs the same decision:
+
+- Before login, the header links end at 1428, in line with the panel. The drawings end at 1416.
+- Before login, the text starts near the top on tablet and desktop. The drawings center it.
+- Without a credits button, Docs and Playground sit 13 px further left on the site, and their gap is 12 px wider.
+- The footer has a three-part theme control and a language button. The drawings have a Device menu.
+- A page that didn't load has a 20/28 title and only Try again. The drawings have 16/26, a support code and View status.
+
+To check on the site:
+
+- `console/organization?example=contract` shows the credits button. An organization with a contract has none anywhere else.
+- `console/enterprise?example=sign` hides the credits button, but says "Until then you use purchased credits".
+- Members: Send again is 115 px wide, about 21 px more than its text needs.
+
 ## Results
 
 Recorded per flow ID and screen size, in release order. The first-call demo waits on DOC-1, KEY-1 and PLY-1 to PLY-4, so those come first.
