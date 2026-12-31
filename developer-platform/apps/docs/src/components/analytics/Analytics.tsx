@@ -222,10 +222,10 @@ export function Analytics({ view }: { view: View }) {
         />
       )}
       <p className="analytics-foot">
-        Internal. Visits, copies, votes and searches are made-up samples, and
-        this site tracks nobody. The pages and the links between them are real.
-        Anyone with the address can open this view. A real site would ask the
-        team to sign in.
+        Internal. Visits, copies, votes and searches are made-up samples, not
+        the visits that this site counts. The pages and the links between them
+        are real. Anyone with the address can open this view. A real site would
+        ask the team to sign in.
       </p>
     </div>
   );

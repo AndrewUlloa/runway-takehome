@@ -1,5 +1,5 @@
-// Made-up figures for docs analytics. Nothing here is measured, and nobody is
-// tracked. The same page always gets the same figures.
+// Made-up figures for docs analytics. Nothing here is measured. The
+// real page views are in Vercel Web Analytics. The same page always gets the same figures.
 
 import { LANGS, type Lang } from "@repo/shared/content/locales";
 import type { PageType } from "@repo/shared/content/page";

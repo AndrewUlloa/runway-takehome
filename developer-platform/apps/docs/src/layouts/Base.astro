@@ -19,6 +19,7 @@ import { translator } from "@repo/shared/content/translate";
 import { FontLinks } from "@repo/shared/FontLinks";
 import { Head } from "@repo/shared/Head";
 import { ANDROID_VIEWPORT } from "@repo/shared/lib/keyboard";
+import Analytics from "@vercel/analytics/astro";
 import { findPage } from "../content/pages";
 
 interface Props {
@@ -53,6 +54,8 @@ const { title, description, lang = "en", card } = Astro.props;
   <body>
     <a class="skip-link" href="#main">{translator(lang)("Skip to content")}</a>
     <slot />
+    {/* Counts page views. Only Vercel serves its script. */}
+    {process.env.VERCEL && <Analytics />}
     <script>
       import { watchKeyboard } from "@repo/shared/lib/keyboard";
 

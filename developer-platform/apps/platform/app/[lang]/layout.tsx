@@ -11,6 +11,7 @@ import { THEME_SCRIPT } from "@repo/shared/content/theme-script";
 import { translator } from "@repo/shared/content/translate";
 import { FontLinks } from "@repo/shared/FontLinks";
 import { ANDROID_VIEWPORT } from "@repo/shared/lib/keyboard";
+import { Analytics } from "@vercel/analytics/next";
 import { KeyboardBehavior } from "../../src/components/KeyboardBehavior";
 import { langOf } from "../../src/lang";
 
@@ -47,6 +48,8 @@ export default async function RootLayout({
         </a>
         {children}
         <KeyboardBehavior />
+        {/* Counts page views. Only Vercel serves its script. */}
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );
