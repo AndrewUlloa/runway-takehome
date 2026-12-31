@@ -52,6 +52,14 @@ const home = resolve(ROUTES.home, lang) ?? localPath(ROUTES.quickstart, lang);
 ---
 
 <Base {...Astro.props}>
+<script is:inline>
+    try {
+      // Left open on the last page. This runs before any of the page is drawn,
+      // so the page never takes the panel's room first.
+      if (sessionStorage.getItem("runway-dev-concept:ask-open") !== null)
+        document.documentElement.setAttribute("data-ask-open", "");
+    } catch {}
+  </script>
 <Shell lang={lang} home={home} navLabel={t("Docs")} plain={!hasSidebar}>
   <Fragment slot="header">
     <nav class="site-nav" aria-label={t("Site")}>
@@ -84,13 +92,6 @@ const home = resolve(ROUTES.home, lang) ?? localPath(ROUTES.quickstart, lang);
     {t("Get an API key")}
   </a>
   <div class="ask-column" slot="panel">
-    <script is:inline>
-      try {
-        // Left open on the last page. This runs before the page paints.
-        if (sessionStorage.getItem("runway-dev-concept:ask-open") !== null)
-          document.documentElement.setAttribute("data-ask-open", "");
-      } catch {}
-    </script>
     <AskPanel client:load page={page?.title} prepared={suggestions(lang)} suggestions={suggestionsFor(page, lang)} words={askWords} />
   </div>
   {versions.length > 1 && (

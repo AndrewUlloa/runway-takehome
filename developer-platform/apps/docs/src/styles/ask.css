@@ -3,18 +3,30 @@
 
 /* The side panel pushes the page from 1200 px. The column spans the last
    row too, so the panel stays in place at the end of the page. */
-.shell:has(.ask-column) {
+.shell[data-panel] {
   grid-template-columns:
     var(--panel-edge) minmax(0, 1fr)
     auto;
 }
 
-.shell[data-plain]:has(.ask-column) > .site-footer {
+.shell[data-plain][data-panel] > .site-footer {
   grid-column: 1 / 3;
 }
 
-.ask-column {
+/* The panel comes last in the page. Its room comes first, so that the page
+   doesn't take it while the rest arrives. */
+.shell[data-panel]::before {
+  content: "";
+  grid-row: 2 / 4;
+  grid-column: 3;
+  width: 0;
+}
+
+:root {
   --ask-width: 360px;
+}
+
+.ask-column {
   position: relative;
   /* Over the curve of the page's corners, and under the header. */
   z-index: 12;
@@ -25,11 +37,12 @@
 }
 
 /* The releases have no sidebar, so the page takes its column too. */
-.shell[data-plain]:has(.ask-column) .surface {
+.shell[data-plain][data-panel] .surface {
   grid-column: 1 / 3;
 }
 
-[data-ask-open] .ask-column {
+[data-ask-open] .ask-column,
+[data-ask-open] .shell[data-panel]::before {
   width: calc(var(--ask-width) + var(--gutter));
 }
 
@@ -59,7 +72,8 @@
 
 /* Only after a press, so a panel that is already open doesn't slide in on each
    new page. */
-[data-ask-ready] :is(.ask-column, .ask-panel) {
+[data-ask-ready] :is(.ask-column, .ask-panel),
+[data-ask-ready] .shell[data-panel]::before {
   transition: 180ms cubic-bezier(0.215, 0.61, 0.355, 1);
   transition-property: width, translate;
 }
@@ -71,7 +85,7 @@
 
 /* Leaves the page the 564 px that it has at 1200. */
 @media (width >= 1440px) {
-  [data-ask-wide] .ask-column {
+  :root[data-ask-wide] {
     --ask-width: min(100vw - 840px, 720px);
   }
 }
@@ -83,19 +97,20 @@
 }
 
 @media (width < 1200px) {
-  .shell:has(.ask-column) {
+  .shell[data-panel] {
     grid-template-columns: var(--panel-edge) minmax(0, 1fr);
   }
 
-  .shell[data-plain]:has(.ask-column) > .site-footer {
+  .shell[data-plain][data-panel] > .site-footer {
     grid-column: 1 / -1;
   }
 
-  .shell[data-plain]:has(.ask-column) .surface {
+  .shell[data-plain][data-panel] .surface {
     grid-column: 1 / -1;
   }
 
-  .ask-column {
+  .ask-column,
+  .shell[data-panel]::before {
     display: none;
   }
 }
@@ -113,7 +128,7 @@
 }
 
 @media (width < 768px) {
-  .shell:has(.ask-column) {
+  .shell[data-panel] {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -173,7 +188,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  :root[data-ask-ready] :is(.ask-column, .ask-panel) {
+  :root[data-ask-ready] :is(.ask-column, .ask-panel),
+  :root[data-ask-ready] .shell[data-panel]::before {
     transition: none;
   }
 
