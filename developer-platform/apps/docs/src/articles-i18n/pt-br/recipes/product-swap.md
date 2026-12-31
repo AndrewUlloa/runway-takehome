@@ -31,9 +31,9 @@ Forneça um vídeo de referência que já mostre um produto em uso, uma imagem d
 | `referenceVideo` | Sim | Vídeo de referência com o produto a trocar, como `{ uri }`. A duração deve ficar entre 1,8 e 15 segundos. |
 | `originalProductImage` | Sim | Imagem do produto original a ser trocado, como `{ uri }`. |
 | `newProductImages` | Sim | De uma a dez imagens de referência do novo produto. Cada uma é `{ uri }` com uma `view` opcional: `front`, `side` ou `back`. Também é aceita uma única folha de referência já composta (omita `view`). |
-| `duration` | Uma | Duração da saída em segundos (4–15). O padrão é 10. |
-| `resolution` | Uma | Resolução da saída: `720p` ou `1080p`. O padrão é `720p`. |
-| `audio` | Uma | Define se o áudio deve ser gerado. O padrão é `true`. |
+| `duration` | Não | Duração da saída em segundos (4–15). O padrão é 10. |
+| `resolution` | Não | Resolução da saída: `720p` ou `1080p`. O padrão é `720p`. |
+| `audio` | Não | Define se o áudio deve ser gerado. O padrão é `true`. |
 
 `uri` aceita uma URL HTTPS, uma URI de upload da Runway ou uma [URI de dados](/assets/inputs#images).
 

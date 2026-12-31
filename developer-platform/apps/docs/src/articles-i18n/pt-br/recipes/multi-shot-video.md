@@ -31,10 +31,10 @@ Escolha um modo. No modo **auto**, você fornece um único prompt narrativo, e a
 | `version` | Sim | Versão do fluxo. Use uma versão datada como `2026-06` para fixar o comportamento ou `unsafe-latest` para acompanhar a versão estável mais recente. |
 | `prompt` | somente auto | Prompt narrativo a dividir em tomadas (máx. 2500 caracteres). |
 | `shots` | somente custom | Uma lista ordenada de 3–5 tomadas, cada uma com um `prompt` (3–512 caracteres) e uma `duration` em segundos. A soma das durações deve ser igual a `duration`. |
-| `firstFrame` | Uma | Imagem opcional usada como primeiro quadro do vídeo de saída, como `{ uri }`. |
-| `ratio` | Uma | Dimensões da saída. As proporções de 720p (`1280:720`, `720:1280`, `960:960`) usam a faixa standard; as de 1080p (`1920:1080`, `1080:1920`, `1440:1440`), a faixa pro. O padrão é `1280:720`. |
-| `duration` | Uma | Duração total da saída em segundos: `5`, `10` ou `15`. O padrão é 10. |
-| `audio` | Uma | Define se o áudio deve ser gerado. O padrão é `true`. |
+| `firstFrame` | Não | Imagem opcional usada como primeiro quadro do vídeo de saída, como `{ uri }`. |
+| `ratio` | Não | Dimensões da saída. As proporções de 720p (`1280:720`, `720:1280`, `960:960`) usam a faixa standard; as de 1080p (`1920:1080`, `1080:1920`, `1440:1440`), a faixa pro. O padrão é `1280:720`. |
+| `duration` | Não | Duração total da saída em segundos: `5`, `10` ou `15`. O padrão é 10. |
+| `audio` | Não | Define se o áudio deve ser gerado. O padrão é `true`. |
 
 ## Exemplo {#example}
 

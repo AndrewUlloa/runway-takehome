@@ -23,7 +23,7 @@ Criado por: Magnific
 
 | | |
 | --- | --- |
-| Imagem | US$ 0,25 |
+| Imagem | Uma |
 | Tamanho da imagem | 16 MB por link, 200 MB por upload, 5 MB como data URI |
 
 ## Saída {#output}

@@ -13,10 +13,10 @@ A nossa API pode retornar vários erros. Esta tabela mostra o que esperar, por q
 
 | Status HTTP | Descrição | Pode repetir? |
 | - | - | - |
-| 400 | Há um problema em uma das entradas da solicitação. Espere uma resposta JSON com um membro `error` que explica o problema em linguagem legível. | Uma |
-| 401 | A chave de API informada não é válida. | Uma |
-| 404 | As solicitações retornam 404 quando o recurso referenciado não está disponível | Uma |
-| 405 | Este código é retornado quando um endpoint é chamado com um método HTTP que ele não aceita. | Uma |
+| 400 | Há um problema em uma das entradas da solicitação. Espere uma resposta JSON com um membro `error` que explica o problema em linguagem legível. | Não |
+| 401 | A chave de API informada não é válida. | Não |
+| 404 | As solicitações retornam 404 quando o recurso referenciado não está disponível | Não |
+| 405 | Este código é retornado quando um endpoint é chamado com um método HTTP que ele não aceita. | Não |
 | 429 | Este código é retornado quando o cliente faz solicitações demais à API em um período. Também pode ser retornado quando os limites de uma integração são atingidos. | Sim |
 | 502 | Este erro é retornado quando a Runway está descartando carga | Sim |
 | 503 | Este erro é retornado quando a Runway está descartando carga | Sim |
