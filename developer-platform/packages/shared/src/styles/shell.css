@@ -273,6 +273,11 @@ a.nav-item {
   outline: none;
 }
 
+/* Each row that arrives can change the width of every column. */
+[data-arriving] main table {
+  visibility: hidden;
+}
+
 /* A page that opens where the reader left it. See content/scroll-script.ts. */
 [data-return-to] .surface > main > * {
   visibility: hidden;

@@ -2,7 +2,10 @@
 import "@repo/shared/styles/fonts.css";
 import "../styles/app.css";
 import { type Lang, LOCALES } from "@repo/shared/content/locales";
-import { RETURN_SCRIPT } from "@repo/shared/content/scroll-script";
+import {
+  ARRIVING_SCRIPT,
+  RETURN_SCRIPT,
+} from "@repo/shared/content/scroll-script";
 import {
   SHELL_MOVE_SCRIPT,
   SHELL_MOVE_STYLE,
@@ -40,13 +43,12 @@ const { title, description, lang = "en", card } = Astro.props;
     <Head page={findPage(Astro.url.pathname)} title={title} description={description} card={card} />
     <script is:inline set:html={THEME_SCRIPT} />
     <script is:inline set:html={KEYBOARD_SCRIPT} />
+    <script is:inline set:html={ARRIVING_SCRIPT} />
     <script is:inline set:html={RETURN_SCRIPT} />
     <style is:inline set:html={SHELL_MOVE_STYLE}></style>
     <script is:inline set:html={SHELL_MOVE_SCRIPT} />
-    {/* The first paint waits for the panel, so the last page's can move to it,
-        and for the footer after it, whose controls would move as each arrives. */}
+    {/* The first paint waits for the panel, so the last page's can move to it. */}
     <link rel="expect" href="#main" blocking="render">
-    <link rel="expect" href="#footer" blocking="render">
   </head>
   <body>
     <a class="skip-link" href="#main">{translator(lang)("Skip to content")}</a>
