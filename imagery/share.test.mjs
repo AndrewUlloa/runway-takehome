@@ -5,7 +5,7 @@ import sharp from "sharp";
 import { createShareHandler, describe, renderShare } from "./share.mjs";
 
 const media = readFileSync(
-  new URL("../public/stills/hay.webp", import.meta.url),
+  new URL("../cutroom/public/stills/hay.webp", import.meta.url),
 );
 const creation = (over = {}) => ({
   creation: {

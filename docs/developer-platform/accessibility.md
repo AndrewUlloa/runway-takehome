@@ -41,7 +41,7 @@ Runway's `border-focus` and `control-border` stay below 3:1, so use `focus-solid
 
 Background for the existing prototype. The design system tokens above replace these for the developer platform.
 
-Measured from the hex values in `src/app/globals.css` with the WCAG relative luminance formula. Text needs 4.5:1, or 3:1 when large. Meaningful non-text parts need 3:1. "Range" covers all eight surface tokens: canvas, panel, popover, hover, active, shell backdrop, shell and preview banner.
+Measured from the hex values in `cutroom/src/app/globals.css` with the WCAG relative luminance formula. Text needs 4.5:1, or 3:1 when large. Meaningful non-text parts need 3:1. "Range" covers all eight surface tokens: canvas, panel, popover, hover, active, shell backdrop, shell and preview banner.
 
 | Pair | Light range | Dark range | Result |
 | --- | --- | --- | --- |

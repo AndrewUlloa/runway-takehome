@@ -57,7 +57,7 @@ const cjk = fontDir
   : "";
 
 const css = `${cjk}
-@font-face{font-family:Geist;src:url(${uri("../public/fonts/geist-sans-variable.woff2", "font/woff2")});font-weight:100 900}
+@font-face{font-family:Geist;src:url(${uri("../cutroom/public/fonts/geist-sans-variable.woff2", "font/woff2")});font-weight:100 900}
 *{margin:0;box-sizing:border-box}
 body{background:#000}
 #og{position:relative;width:1200px;height:630px;overflow:hidden;color:#fff;font-family:Geist,"Noto Sans JP Variable","Noto Sans KR Variable",sans-serif}
