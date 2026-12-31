@@ -13,6 +13,17 @@ const AHEAD = 0.015;
 const MARGIN = 0.12;
 const PULSE_ROOM = 24;
 
+/** Liveline reads hex and rgb() only, and the tokens are OKLCH, so the browser
+ * paints the color and says what it painted. */
+const asRgb = (color: string) => {
+  const context = new OffscreenCanvas(1, 1).getContext("2d");
+  if (!context) return color;
+  context.fillStyle = color;
+  context.fillRect(0, 0, 1, 1);
+  const [red, green, blue] = context.getImageData(0, 0, 1, 1).data;
+  return `rgb(${red}, ${green}, ${blue})`;
+};
+
 const share = (part: number) => `${part * 100}%`;
 
 /** A line that moves with the clock, drawn by Liveline on a canvas. It has no
@@ -52,7 +63,7 @@ export default function LiveLine({
     >
       <Liveline
         badge={false}
-        color={style.getPropertyValue(color).trim()}
+        color={asRgb(style.getPropertyValue(color))}
         data={data}
         fill={false}
         formatTime={() => ""}

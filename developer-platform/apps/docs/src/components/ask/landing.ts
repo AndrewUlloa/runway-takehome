@@ -1,6 +1,7 @@
 // Marks the section that a source leads to, so a person sees at once where the
 // answer came from.
 
+import { pageScroller } from "@repo/shared/lib/page-scroll";
 import type { MouseEvent } from "react";
 
 const TARGET_KEY = "runway-dev-concept:ask-target";
@@ -53,7 +54,9 @@ function mark(hash: string) {
 /** Goes to a part of this page, also when the address already has it. */
 export function land(hash: string) {
   if (hash.length > 1) location.hash = hash;
-  sectionAt(hash)?.scrollIntoView();
+  // The title sticks to the top, so it counts as in view from anywhere.
+  if (hash.length < 2) pageScroller().scrollTo({ top: 0 });
+  else sectionAt(hash)?.scrollIntoView();
   mark(hash);
 }
 
