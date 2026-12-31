@@ -258,7 +258,7 @@ const MORE = [
         <p>Our old developer docs did plenty of things well. The Quickstart came in four versions: command line, Node, Python and cURL. Pages had a Copy page button and a Markdown copy.</p>
         <p>What the site couldn’t do was tell us when it was wrong. While planning this move, we read the SDK page next to the SDKs themselves. The page asked for Python 3.8, and the package needs 3.9. It said a waiting call gives up after ten minutes, and the default is 30. It spelled one task status <code>CANCELED</code>. The SDKs check for <code>CANCELLED</code>, so code that copied our spelling would never have matched.</p>
         <p>Docs go stale this way all the time. The SDK changes, the page doesn’t, and nothing connects the two.</p>
-        <p>So we asked the same question of everything we moved: if this is wrong, what will tell us? For code samples and translations, a build or a script now does. For other things it’s still a person reading carefully, and we’ll say which.</p>
+        <p>So we asked the same question of everything we moved: if this is wrong, what will tell us? For code samples and translations, a build or a script now does. For other things it’s still a person reading carefully.</p>
         <div class="post-pair">
           <Figure dark={before} alt="The old Quickstart page, with ten sidebar groups and a list of the page’s sections" caption="Before. The Quickstart on the old docs site, in its dark theme." />
           <Figure dark={afterDark} light={afterLight} alt="The new Quickstart page, inside a panel with rounded corners and with its contents on the right" caption="After. The same words in the new shell, with the page’s contents beside them." />
@@ -423,7 +423,6 @@ const MORE = [
         <ul>
           <li>The playground and the console run on sample data.</li>
           <li>The samples are checked against our stand-in, not the live API.</li>
-          <li>Prices, limits and ordinary sentences are still checked by people. Nothing fails if one of them is wrong.</li>
           <li>The error for an empty balance is a guess until we’ve seen the real one.</li>
           <li>We haven’t measured how often Ask AI is right.</li>
         </ul>
