@@ -93,18 +93,17 @@ export function CapDialog({
           <Button
             blocked={busy || !online}
             busy={busy && !removing}
+            busyLabel={t("Saving…")}
             form="cap-form"
             size="lg"
             type="submit"
             variant="primary"
           >
-            {busy && !removing
-              ? t("Saving…")
-              : failed && !removing
-                ? t("Try again")
-                : stops && typed !== cap
-                  ? t("Save and stop requests")
-                  : t("Save cap")}
+            {failed && !removing
+              ? t("Try again")
+              : stops && typed !== cap
+                ? t("Save and stop requests")
+                : t("Save cap")}
           </Button>
         </>
       }
@@ -178,11 +177,12 @@ export function CapDialog({
             <Button
               blocked={busy || !online}
               busy={removal}
+              busyLabel={t("Removing…")}
               onClick={() => change(null)}
               size="page"
               variant="secondary"
             >
-              {removal ? t("Removing…") : t("Remove cap")}
+              {t("Remove cap")}
             </Button>
           </div>
         )}

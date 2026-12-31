@@ -249,19 +249,18 @@ export function CapSection({
             <Button
               blocked={busy || !edited || !online}
               busy={busy}
+              busyLabel={t("Saving…")}
               size="page"
               type="submit"
               variant={edited ? "primary" : "secondary"}
             >
-              {busy
-                ? t("Saving…")
-                : stops
-                  ? t("Save and stop requests")
-                  : failed
-                    ? t("Try again")
-                    : edited && typed === null
-                      ? t("Remove cap")
-                      : t("Save cap")}
+              {stops
+                ? t("Save and stop requests")
+                : failed
+                  ? t("Try again")
+                  : edited && typed === null
+                    ? t("Remove cap")
+                    : t("Save cap")}
             </Button>
             {edited && !busy && (
               <Button onClick={undo} size="page" variant="ghost">

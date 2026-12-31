@@ -617,15 +617,12 @@ function Terms({ example, state }: { example: Example; state: DemoState }) {
                   aria-describedby={ticked ? undefined : "agree-hint"}
                   blocked={blocked}
                   busy={busy}
+                  busyLabel={t("Saving…")}
                   size="lg"
                   type="submit"
                   variant="primary"
                 >
-                  {busy
-                    ? t("Saving…")
-                    : problem
-                      ? t("Try again")
-                      : t("Agree and continue")}
+                  {problem ? t("Try again") : t("Agree and continue")}
                 </Button>
                 <ButtonLink
                   blocked={busy}

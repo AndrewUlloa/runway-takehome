@@ -115,12 +115,13 @@ export function SlowDialog({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Saving…")}
             form="slow-requests"
             size="lg"
             type="submit"
             variant="primary"
           >
-            {busy ? t("Saving…") : failed ? t("Try again") : main}
+            {failed ? t("Try again") : main}
           </Button>
         </>
       }

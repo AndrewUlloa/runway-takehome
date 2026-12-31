@@ -71,12 +71,13 @@ export function NameDialog({
           </Button>
           <Button
             busy={busy}
+            busyLabel={t("Saving…")}
             form="rename-key"
             size="lg"
             type="submit"
             variant="primary"
           >
-            {busy ? t("Saving…") : problem ? t("Try again") : t("Save name")}
+            {problem ? t("Try again") : t("Save name")}
           </Button>
         </>
       }

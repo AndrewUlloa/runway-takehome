@@ -137,12 +137,13 @@ export function DisableDialog({
             <Button
               blocked={!online}
               busy={busy}
+              busyLabel={t("Disabling key…")}
               data-autofocus
               onClick={disable}
               size="lg"
               variant="primary"
             >
-              {busy ? t("Disabling key…") : t("Try again")}
+              {t("Try again")}
             </Button>
           </>
         }
@@ -192,11 +193,12 @@ export function DisableDialog({
           <Button
             blocked={!online}
             busy={busy}
+            busyLabel={t("Disabling key…")}
             onClick={disable}
             size="lg"
             variant="danger"
           >
-            {busy ? t("Disabling key…") : problem ? t("Try again") : action}
+            {problem ? t("Try again") : action}
           </Button>
         </>
       }

@@ -60,11 +60,12 @@ export function Switching({
       key="longer"
       blocked={blocked}
       busy={busy}
+      busyLabel={t("Saving…")}
       onClick={onLonger}
       size="lg"
       variant={onRotate || reported ? "secondary" : "primary"}
     >
-      {busy ? t("Saving…") : t("Keep the old key 24 hours longer")}
+      {t("Keep the old key 24 hours longer")}
     </Button>
   );
   const disable = onDisable && (

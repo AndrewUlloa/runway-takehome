@@ -184,12 +184,14 @@ export function SupportForm({
         </section>
       )}
       <div className="support-send">
-        <Button busy={busy} size="lg" type="submit" variant="primary">
-          {busy
-            ? t("Sending…")
-            : status === "failed"
-              ? t("Try again")
-              : t("Send message")}
+        <Button
+          busy={busy}
+          busyLabel={t("Sending…")}
+          size="lg"
+          type="submit"
+          variant="primary"
+        >
+          {status === "failed" ? t("Try again") : t("Send message")}
         </Button>
         {!signedOut && <Hint>{t("We'll reply to {email}.", { email })}</Hint>}
         <p className="visually-hidden" role="status">

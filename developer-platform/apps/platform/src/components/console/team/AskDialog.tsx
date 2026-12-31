@@ -164,13 +164,14 @@ export function AskDialog({
       <Button
         blocked={busy || !online}
         busy={busy}
+        busyLabel={t("Sending…")}
         form={onClick ? undefined : "ask-form"}
         onClick={onClick}
         size="lg"
         type={onClick ? "button" : "submit"}
         variant="primary"
       >
-        {busy ? t("Sending…") : failed ? t("Try again") : t("Send request")}
+        {failed ? t("Try again") : t("Send request")}
       </Button>
     </>
   );
@@ -258,6 +259,7 @@ export function AskDialog({
             <Button
               blocked={busy || !online}
               busy={busy}
+              busyLabel={t("Tell me too")}
               onClick={join}
               size="lg"
               variant="primary"
@@ -346,11 +348,12 @@ export function AskDialog({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Withdrawing…")}
             onClick={withdraw}
             size="lg"
             variant="danger"
           >
-            {busy ? t("Withdrawing…") : failed ? t("Try again") : t("Withdraw")}
+            {failed ? t("Try again") : t("Withdraw")}
           </Button>
         </>
       ),

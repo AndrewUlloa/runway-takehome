@@ -47,31 +47,27 @@ export function MonthlyDialog({
           <Button
             blocked={busy || (monthly !== null && !online)}
             busy={busy && stopping}
+            busyLabel={progress}
             onClick={() => (monthly ? send(null) : onClose())}
             size="lg"
             variant="secondary"
           >
-            {busy && stopping
-              ? progress
-              : monthly
-                ? t("Turn off")
-                : t("Cancel")}
+            {monthly ? t("Turn off") : t("Cancel")}
           </Button>
           <Button
             blocked={busy || !online}
             busy={busy && !stopping}
+            busyLabel={progress}
             form="monthly-export"
             size="lg"
             type="submit"
             variant="primary"
           >
-            {busy && !stopping
-              ? progress
-              : failed && !stopping
-                ? t("Try again")
-                : monthly
-                  ? t("Save")
-                  : t("Turn on")}
+            {failed && !stopping
+              ? t("Try again")
+              : monthly
+                ? t("Save")
+                : t("Turn on")}
           </Button>
         </>
       }

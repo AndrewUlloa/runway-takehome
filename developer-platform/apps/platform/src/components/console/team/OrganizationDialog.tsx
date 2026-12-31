@@ -193,12 +193,13 @@ export function OrganizationDialog({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Saving…")}
             form="rename-form"
             size="lg"
             type="submit"
             variant="primary"
           >
-            {busy ? t("Saving…") : failed ? t("Try again") : t("Save name")}
+            {failed ? t("Try again") : t("Save name")}
           </Button>
         </>
       ),
@@ -282,11 +283,12 @@ export function OrganizationDialog({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Sending…")}
             onClick={send}
             size="lg"
             variant="primary"
           >
-            {busy ? t("Sending…") : failed ? t("Try again") : t("Send request")}
+            {failed ? t("Try again") : t("Send request")}
           </Button>
         </>
       ),
@@ -362,15 +364,12 @@ export function OrganizationDialog({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Canceling…")}
             onClick={cancel}
             size="lg"
             variant="danger"
           >
-            {busy
-              ? t("Canceling…")
-              : failed
-                ? t("Try again")
-                : t("Cancel request")}
+            {failed ? t("Try again") : t("Cancel request")}
           </Button>
         </>
       ),
@@ -391,6 +390,7 @@ export function OrganizationDialog({
           <Button
             blocked={busy || !online}
             busy={busy && declining}
+            busyLabel={t("Decline")}
             onClick={decline}
             size="lg"
             variant="secondary"
@@ -400,6 +400,7 @@ export function OrganizationDialog({
           <Button
             blocked={busy || !online}
             busy={busy && !declining}
+            busyLabel={t("Become the owner")}
             onClick={accept}
             size="lg"
             variant="primary"

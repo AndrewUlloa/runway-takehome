@@ -222,6 +222,7 @@ export function RouterTest({
         <Button
           blocked={busy || !online}
           busy={busy}
+          busyLabel={t("Testing…")}
           onClick={() => {
             setResult(null);
             save(() => setResult(pickModel(router, { makes, seconds, shape })));
@@ -229,12 +230,8 @@ export function RouterTest({
           size="page"
           variant="secondary"
         >
-          {!busy && <Play aria-hidden size={16} strokeWidth={1.5} />}
-          {busy
-            ? t("Testing…")
-            : result || failed
-              ? t("Test again")
-              : t("Test router")}
+          <Play aria-hidden size={16} strokeWidth={1.5} />
+          {result || failed ? t("Test again") : t("Test router")}
         </Button>
       </div>
       {failed && (

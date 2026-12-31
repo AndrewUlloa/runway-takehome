@@ -9,6 +9,7 @@ import {
 } from "../../lib/use-online";
 import { cn } from "../../lib/utils";
 import { buttonVariants } from "./button-variants";
+import { LabelSizes } from "./label-sizes";
 
 /** Says why a button is off while there's no connection. */
 function useReason(blocked: boolean | undefined, own?: string) {
@@ -25,6 +26,9 @@ interface Props
     VariantProps<typeof buttonVariants> {
   /** Keeps focus and the button's place while its work runs. */
   busy?: boolean;
+  /** Replaces the label while the work runs. The button is always as wide as the
+   * wider of the two, so a press doesn't move it. */
+  busyLabel?: string;
   /** Looks and acts disabled, but keyboard users can still reach it. */
   blocked?: boolean;
 }
@@ -34,6 +38,7 @@ export function Button({
   size,
   className,
   busy,
+  busyLabel,
   blocked,
   onClick,
   children,
@@ -41,6 +46,14 @@ export function Button({
 }: Props) {
   const off = blocked || busy;
   const reason = useReason(blocked, props["aria-describedby"]);
+  const spinner = busy && (
+    <LoaderCircle
+      aria-hidden
+      className="flex-none animate-spin motion-reduce:animate-none"
+      size={16}
+      strokeWidth={1.5}
+    />
+  );
   return (
     <button
       aria-disabled={off || undefined}
@@ -54,15 +67,17 @@ export function Button({
       {...props}
       aria-describedby={reason}
     >
-      {busy && (
-        <LoaderCircle
-          aria-hidden
-          className="animate-spin motion-reduce:animate-none"
-          size={16}
-          strokeWidth={1.5}
-        />
+      {busyLabel ? (
+        <LabelSizes labels={[{ icon: true, text: busyLabel }]}>
+          {spinner}
+          {busy ? busyLabel : children}
+        </LabelSizes>
+      ) : (
+        <>
+          {spinner}
+          {children}
+        </>
       )}
-      {children}
     </button>
   );
 }

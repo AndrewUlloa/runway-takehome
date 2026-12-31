@@ -162,16 +162,13 @@ export function InviteDialog({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Sending…")}
             form="invite-form"
             size="lg"
             type="submit"
             variant="primary"
           >
-            {busy
-              ? t("Sending…")
-              : failed
-                ? t("Try again")
-                : t("Send invitation")}
+            {failed ? t("Try again") : t("Send invitation")}
           </Button>
         </>
       ),
@@ -297,11 +294,12 @@ export function InviteDialog({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Withdrawing…")}
             onClick={withdraw}
             size="lg"
             variant="danger"
           >
-            {busy ? t("Withdrawing…") : failed ? t("Try again") : t("Withdraw")}
+            {failed ? t("Try again") : t("Withdraw")}
           </Button>
         </>
       ),

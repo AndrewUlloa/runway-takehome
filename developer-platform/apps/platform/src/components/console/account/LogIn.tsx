@@ -81,8 +81,14 @@ export const LogIn = localized(function LogIn() {
           {t("Forgot your password?")}
         </a>
       </div>
-      <Button busy={busy} size="lg" type="submit" variant="primary">
-        {busy ? t("Logging in…") : t("Log in")}
+      <Button
+        busy={busy}
+        busyLabel={t("Logging in…")}
+        size="lg"
+        type="submit"
+        variant="primary"
+      >
+        {t("Log in")}
       </Button>
       <p className="visually-hidden" role="status">
         {busy ? t("Logging in…") : ""}

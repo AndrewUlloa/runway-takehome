@@ -16,17 +16,29 @@
   grid-area: 1 / 1;
 }
 
-.copy-size {
+.label-sizes {
+  display: inline-grid;
+  justify-items: center;
+}
+
+.label-shown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+}
+
+.label-size {
   height: 0;
   overflow: hidden;
   visibility: hidden;
 }
 
-.copy-size::before {
+.label-size::before {
   content: attr(data-label);
 }
 
-.copy-size[data-icon] {
+.label-size[data-icon] {
   padding-inline-start: calc(16px + var(--space-6));
 }
 

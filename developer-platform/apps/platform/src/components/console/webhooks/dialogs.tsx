@@ -64,11 +64,12 @@ export function Confirm({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={busyAction}
             onClick={() => save(onDone)}
             size="lg"
             variant={danger ? "danger" : "primary"}
           >
-            {busy ? busyAction : failed ? t("Try again") : action}
+            {failed ? t("Try again") : action}
           </Button>
         </>
       }

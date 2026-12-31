@@ -243,15 +243,14 @@ export function DeliveryPage({
               <Button
                 blocked={!online || sending}
                 busy={sending}
+                busyLabel={t("Sending…")}
                 onClick={onSend}
                 size="page"
                 variant={unsent ? "primary" : "secondary"}
               >
-                {sending
-                  ? t("Sending…")
-                  : delivery.result === "retrying"
-                    ? t("Try now")
-                    : t("Send again")}
+                {delivery.result === "retrying"
+                  ? t("Try now")
+                  : t("Send again")}
               </Button>
             )}
             {delivery.event !== "test" && (

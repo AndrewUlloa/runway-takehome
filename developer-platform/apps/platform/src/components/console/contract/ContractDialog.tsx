@@ -125,12 +125,13 @@ export function ContractDialog({
     <Button
       blocked={busy || !online}
       busy={busy}
+      busyLabel={working}
       form="contract-form"
       size="lg"
       type="submit"
       variant="primary"
     >
-      {busy ? working : failed ? t("Try again") : label}
+      {failed ? t("Try again") : label}
     </Button>
   );
   const form = (title: string, act: () => void, children: ReactNode) => (
@@ -289,11 +290,12 @@ export function ContractDialog({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={saving}
             onClick={() => send({ noticeSent: true })}
             size="lg"
             variant="secondary"
           >
-            {busy ? saving : failed ? t("Try again") : t("I've sent it")}
+            {failed ? t("Try again") : t("I've sent it")}
           </Button>
           <Button
             blocked={busy}
@@ -336,15 +338,12 @@ export function ContractDialog({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={saving}
             onClick={() => send({ paid: amount })}
             size="lg"
             variant="secondary"
           >
-            {busy
-              ? saving
-              : failed
-                ? t("Try again")
-                : t("I've sent the payment")}
+            {failed ? t("Try again") : t("I've sent the payment")}
           </Button>
           <Button
             blocked={busy}

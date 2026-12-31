@@ -44,6 +44,7 @@ export function Unanswered({
         <Button
           blocked={!online}
           busy={busy}
+          busyLabel={t("Disabling key…")}
           onClick={() =>
             send(() => {
               update((state) => confirmDisabled(state, item.id));
@@ -53,7 +54,7 @@ export function Unanswered({
           size="page"
           variant="secondary"
         >
-          {busy ? t("Disabling key…") : t("Try again")}
+          {t("Try again")}
         </Button>
       }
       ref={noticeRef}

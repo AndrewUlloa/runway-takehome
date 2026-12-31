@@ -99,11 +99,12 @@ export function KeyRulesDialog({
     <Button
       blocked={busy || !online}
       busy={busy}
+      busyLabel={t("Saving…")}
       onClick={change}
       size="lg"
       variant="primary"
     >
-      {busy ? t("Saving…") : failed ? t("Try again") : label}
+      {failed ? t("Try again") : label}
     </Button>
   );
   const problem = failed && (

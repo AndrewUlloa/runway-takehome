@@ -130,19 +130,18 @@ export function TryIt({
           aria-describedby={stop ? "try-role" : undefined}
           blocked={!online || running || stop !== null}
           busy={running}
+          busyLabel={t("Running…")}
           className="max-md:w-full"
           onClick={run}
           size="page"
           variant="secondary"
         >
-          {!running && <Play aria-hidden size={16} strokeWidth={1.5} />}
-          {running
-            ? t("Running…")
-            : status === "failed"
-              ? t("Try again")
-              : status === "worked"
-                ? t("Run again for {count} credits", { count: String(COST) })
-                : t("Run for {count} credits", { count: String(COST) })}
+          <Play aria-hidden size={16} strokeWidth={1.5} />
+          {status === "failed"
+            ? t("Try again")
+            : status === "worked"
+              ? t("Run again for {count} credits", { count: String(COST) })
+              : t("Run for {count} credits", { count: String(COST) })}
         </Button>
       </div>
     </section>

@@ -152,7 +152,7 @@ export function CopyButton({
             kept.map((status) => (
               <span
                 aria-hidden
-                className="copy-size"
+                className="label-size"
                 data-icon={!(plain && status === "idle") || undefined}
                 data-label={visible[status]}
                 key={status}

@@ -173,15 +173,12 @@ export function AskForm({ state }: { state: DemoState }) {
             <Button
               blocked={busy || !online}
               busy={busy}
+              busyLabel={t("Sending…")}
               size="lg"
               type="submit"
               variant="primary"
             >
-              {busy
-                ? t("Sending…")
-                : failed
-                  ? t("Try again")
-                  : t("Send message")}
+              {failed ? t("Try again") : t("Send message")}
             </Button>
             <Hint>{t("We'll reply to {email}.", { email })}</Hint>
             <p className="visually-hidden" role="status">

@@ -90,15 +90,12 @@ export function Signing({ signed }: { signed: boolean }) {
                   <Button
                     blocked={busy || again || !online}
                     busy={busy}
+                    busyLabel={t("Sending…")}
                     onClick={() => save(() => setAgain(true))}
                     size="page"
                     variant="secondary"
                   >
-                    {busy
-                      ? t("Sending…")
-                      : again
-                        ? t("Sent again")
-                        : t("Send it again")}
+                    {again ? t("Sent again") : t("Send it again")}
                   </Button>
                 )
               }

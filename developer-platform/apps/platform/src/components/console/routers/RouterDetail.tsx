@@ -215,16 +215,13 @@ export function RouterDetail({
             <Button
               blocked={busy || !edited || !online}
               busy={busy}
+              busyLabel={t("Saving…")}
               id="save-rules"
               size="page"
               type="submit"
               variant={edited && online ? "primary" : "secondary"}
             >
-              {busy
-                ? t("Saving…")
-                : failed
-                  ? t("Try again")
-                  : t("Save changes")}
+              {failed ? t("Try again") : t("Save changes")}
             </Button>
             {edited && !busy && (
               <Button onClick={undo} size="page" variant="ghost">

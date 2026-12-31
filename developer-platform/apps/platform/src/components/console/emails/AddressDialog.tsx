@@ -52,18 +52,17 @@ export function AddressDialog({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={busyLabel}
             data-autofocus
             onClick={() => save(code ? onDone : () => setStep("code"))}
             size="lg"
             variant="primary"
           >
-            {busy
-              ? busyLabel
-              : failed
-                ? t("Try again")
-                : code
-                  ? t("Change email")
-                  : t("Send code")}
+            {failed
+              ? t("Try again")
+              : code
+                ? t("Change email")
+                : t("Send code")}
           </Button>
         </>
       }

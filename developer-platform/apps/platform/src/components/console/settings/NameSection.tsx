@@ -102,11 +102,12 @@ export function NameSection({
           <Button
             blocked={busy || !edited || off}
             busy={busy}
+            busyLabel={t("Saving…")}
             size="page"
             type="submit"
             variant={edited && !off ? "primary" : "secondary"}
           >
-            {busy ? t("Saving…") : failed ? t("Try again") : t("Save name")}
+            {failed ? t("Try again") : t("Save name")}
           </Button>
           {edited && !busy && !off && (
             <Button

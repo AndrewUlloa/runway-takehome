@@ -179,6 +179,7 @@ function Steps({ example }: { example: Example }) {
     <Button
       blocked={busy && !primary}
       busy={busy && primary}
+      busyLabel={primary ? label : undefined}
       onClick={onClick}
       size="lg"
       variant={primary ? "primary" : "secondary"}
@@ -206,8 +207,14 @@ function Steps({ example }: { example: Example }) {
   );
   const submit = (label: string, working: string) => (
     <>
-      <Button busy={busy} size="lg" type="submit" variant="primary">
-        {busy ? working : label}
+      <Button
+        busy={busy}
+        busyLabel={working}
+        size="lg"
+        type="submit"
+        variant="primary"
+      >
+        {label}
       </Button>
       <p className="visually-hidden" role="status">
         {busy ? working : ""}

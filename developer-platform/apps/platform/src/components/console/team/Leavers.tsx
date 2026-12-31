@@ -265,11 +265,12 @@ function ReviewDialog({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Saving…")}
             onClick={apply}
             size="lg"
             variant={off.length > 0 ? "danger" : "primary"}
           >
-            {busy ? t("Saving…") : failed ? t("Try again") : label}
+            {failed ? t("Try again") : label}
           </Button>
         </>
       }
