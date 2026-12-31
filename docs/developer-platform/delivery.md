@@ -30,14 +30,14 @@ Every release gets a release blog post. That tests the blog template with real c
 
 On December 30, 2026 Andrew asked for every page to go up and for all the work to be finished. The first-call path is now only the first part of the demo. The project is done when every line here is true. [pages.md](pages.md) tracks each page, and `request-checklist.md` in the project files tracks each request.
 
-| Done means | State on December 30, 2026 |
+| Done means | State on December 31, 2026 |
 | --- | --- |
-| Every page and flow in the plan is live at the demo link, with no dead links | Every planned page and state is live, up to `df16b787`. The last full crawl, at `45d41db`, checked 192,053 links and found none broken |
+| Every page and flow in the plan is live at the demo link, with no dead links | Every planned page and state is live, up to `42192615`, at developer-platform-concept.vercel.app. The last full crawl, at `228f027`, checked 193,411 links and found none broken |
 | Every page matches Paper and passes the visual, flow and accessibility reviews | All 64 flows pass all three design reviews. The build passes flow and accessibility with no blocking finding open, and the last fixes are live. The built site was compared with the drawings: all 33 small defects are confirmed fixed. No blocking finding is open |
-| Every Runway snippet is correct in every language tab | 1,254 samples match Runway's documentation or pass against a stand-in. None has run against the real API, which needs a key. The fixes to the Quickstart's Go sample and install steps are live. Runway's own text returns to the docs in PR 147, which isn't live yet |
-| All five languages work on phone, tablet and desktop | Every page is live in all five. The changelog and release posts now use Runway's text in English, and their translations are still being updated. Andrew approved the earlier translations, and no other native-speaker check has been done |
-| The live site itself has been tested, not only local copies | `45d41db` passed on all 1,466 addresses and fits at five widths. `f3dfb85` had a shorter check, and its two problems are fixed. The page shell, header, footer controls and docs text have changed since, so a new full test is due after PR 147 is live. Safari, Firefox, Android and screen readers aren't tested |
-| Paper and the blog post match what shipped | The blog post is live, and a few passages change once Runway's text is back in the docs. Two Paper files stopped responding, so the work moved to copies that open. The Enterprise and the projects, policy and webhooks screens are finished in their own files, and the docs drawings are finished in a working copy and pass their second review. The docs and console drawings follow the live site. The projects, policy and webhooks file and the Enterprise file froze during their updates, so they need reopening and a last look |
+| Every Runway snippet is correct in every language tab | 1,254 samples match Runway's documentation or pass against a stand-in. None has run against the real API, which needs a key. Runway's own text is live in the docs |
+| All five languages work on phone, tablet and desktop | Every page is live in all five, apart from the redesign post, which is in English only. Andrew approved the translations |
+| The live site itself has been tested, not only local copies | `228f027` passed on 1,466 addresses. It found one page that scrolled sideways on phones, and a fix went live after it but hasn't been rechecked. Many shared parts of the site and its address have changed since, so a new full test is due. Safari, Firefox and screen readers aren't tested by the threads |
+| Paper and the blog post match what shipped | The redesign post is live as "The docs are part of the product", and its Paper file is reported to match. The Docs site, Enterprise and Members files are being checked now that they open again. The Enterprise file was matched to the review notes and the console file, not to the live pages |
 | Every request in the checklist is checked off | See the counts at the top of the checklist |
 
 ## Working prototype

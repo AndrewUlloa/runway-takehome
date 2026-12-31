@@ -1,14 +1,14 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 30, 2026, 20:08 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 31, 2026, 14:13 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
 ## How to read this
 
-- **Live** means the page is in the source the demo thread published at first-call-demo.vercel.app, at commit `df16b787`, December 30. Every planned page is in it, in all five languages. "Test the live demo site" last crawled the whole site at `45d41db`. It then checked the language globe, the theme switcher, live Ask AI and the blog post at `f3dfb85`, and the two problems it found are fixed. The changes since then, such as the still outer shell, the breadcrumbs and the footer's new place, were checked by their own threads and haven't had a full live test. Not tested: Safari, Firefox, screen readers and translation quality. The full list is in `review/live-site.md` in the project files.
+- **Live** means the page is in the source published at developer-platform-concept.vercel.app, at commit `42192615`, December 31. The old first-call-demo address redirects there. Every planned page is in it, in all five languages. "Test the live demo site" last crawled the whole site at `228f027` on December 30: 1,466 addresses opened and 193,411 links worked. The header, panel animation, page widths, sidebar links, loading behavior, redesign post and address have changed since, so a new full test is due. Not tested by the threads: Safari, Firefox and screen readers. The full list is in `review/live-site.md` in the project files.
 - **Built site against the drawings:** the visual review found 33 small defects at `ffdb0ea`, in dark and light, and confirmed all of them fixed at `0d0483e`. Where the site and a drawing differed by choice, the site now follows the drawing, except where that broke accessibility, touch size or a translated layout. The drawings follow the site in those cases.
-- **Next publish:** Runway's own text in the docs (PR 147), the translated changelog and release posts, how old use of a key is shown (PR 148), and the page title returning on a small scroll up. Andrew has been asked whether Runway's text and product videos can be on a public link.
+- **Next publish:** nothing is waiting. The next one holds whatever the new full test finds.
 - **Visual**, **Flow** and **Access.** are the three design reviews. A design is final when all three pass the same version. "Open" means a review is unfinished or waiting on a small fix. "Fail" means a finding has to be fixed first.
 - **Not drawn** means no screen has been submitted for review.
 
