@@ -1,78 +1,156 @@
 // Source of truth for the Runway Dev design tokens. Run `node design-system/build.mjs`
 // after editing. Provenance for every group is in docs/developer-platform/design-system.md.
 //
+// Colors are OKLCH: lightness, chroma, hue, and opacity where there is any. Runway's
+// app publishes hex, and every value here converts back to exactly that hex.
+//
 // Names mirror Runway's own design system ("Arche"): Runway's
 // `--arche-color-bg-primary` is `--color-bg-primary` here, so values can be re-checked.
 
 /** Theme colors as [light, dark]. Observed on app.runwayml.com unless listed in `proposed`. */
 export const colors = {
-  "bg-base": ["#fafafa", "#000000"],
-  "bg-primary": ["#ffffff", "#0f0f14"],
-  "bg-secondary": ["#f6f6f8", "#191a1f"],
-  "bg-elevated": ["#ffffff", "#1f212a"],
-  "bg-tertiary": ["#0007370d", "#b3bbff11"],
-  "bg-inset": ["#0007370d", "#b3bbff11"],
-  "bg-hover": ["#00063208", "#b3bbff11"],
-  "bg-selected": ["#0007370d", "#cfd5ff1e"],
-  "bg-inverse": ["#31323f", "#f6f6f8"],
-  "bg-danger-subtle": ["#f433501a", "#f4335026"],
-  "bg-info-subtle": ["#3f74ff1a", "#3f74ff26"],
-  "bg-success-subtle": ["#21c17b1a", "#21c17b26"],
-  "bg-warning-subtle": ["#f0cd3326", "#f0cd3326"],
-  "bg-scrim": ["#00000066", "#00000066"],
-  "text-primary": ["#31323f", "#f6f6f8"],
-  "text-secondary": ["#484a59", "#b0b1b9"],
-  "text-tertiary": ["#5f6170", "#a3a4ad"],
-  "text-placeholder": ["#5f6170", "#9495a1"],
-  "text-disabled": ["#a3a4ad", "#5f6170"],
-  "text-faint": ["#c5c6cb", "#5f6170"],
-  "text-inverse": ["#ffffff", "#0f0f14"],
-  "text-link": ["#5f6170", "#bbbcc2"],
-  "text-accent": ["#2c22fa", "#7497fc"],
-  "text-accent-on-selected": ["#2c22fa", "#99b7fd"],
-  "text-on-accent": ["#ffffff", "#ffffff"],
-  "text-danger": ["#b50a24", "#f2a2a1"],
-  "text-info": ["#3d5fad", "#9cbaf8"],
-  "text-success": ["#197736", "#8fcc99"],
-  "text-warning": ["#7e5d00", "#ecd9b2"],
-  "border-default": ["#0000001a", "#ffffff12"],
-  "border-subtle": ["#0000000d", "#ffffff0d"],
-  "border-strong": ["#0000001a", "#ffffff1a"],
-  "border-focus": ["#7497fc73", "#7497fc8c"],
-  "border-dropzone": ["#9495a1", "#838592"],
-  "action-primary": ["#2c22fa", "#3a55fb"],
-  "action-secondary": ["#ffffff", "#1f212a"],
-  "action-danger": ["#dc2b46", "#dc2b46"],
-  "action-disabled": ["#f6f6f8", "#1f212a"],
-  "action-overlay-hover": ["#0000001a", "#ffffff1a"],
-  "action-overlay-pressed": ["#00000033", "#00000033"],
-  "action-danger-overlay-hover": ["#0000001a", "#0000001a"],
-  "control-bg": ["#ffffff", "#191a1f"],
-  "control-bg-hover": ["#fafafa", "#1f212a"],
-  "control-bg-pressed": ["#f6f6f8", "#31323f"],
-  "control-border": ["#0000001a", "#ffffff12"],
-  "control-border-hover": ["#0000001a", "#ffffff1a"],
-  "control-track": ["#e3e4e7", "#1f212a"],
-  "control-off": ["#dadade", "#31323f"],
-  "tab-selected": ["#0007370d", "#31323f"],
-  "status-success": ["#15cc61", "#15cc61"],
-  "status-warning": ["#fdca18", "#fdca18"],
-  "status-error": ["#e30e2d", "#e30e2d"],
-  "status-info": ["#3f74ff", "#3f74ff"],
-  "focus-solid": ["#2c22fa", "#7497fc"],
-  "control-border-accessible": ["#838592", "#9495a1"],
-  "chart-1": ["#2c22fa", "#5176fb"],
-  "chart-2": ["#c45f38", "#df8260"],
-  "chart-3": ["#4f3c7f", "#84c2f3"],
-  "chart-4": ["#ad5ea8", "#ad5ea8"],
-  "chart-5": ["#7a3113", "#ecd9b2"],
-  "code-bg": ["#f6f6f8", "#191a1f"],
-  "code-text": ["#31323f", "#f6f6f8"],
-  "code-comment": ["#5f6170", "#a3a4ad"],
-  "code-keyword": ["#6951a5", "#beaff2"],
-  "code-string": ["#197736", "#8fcc99"],
-  "code-function": ["#3d5fad", "#9cbaf8"],
-  "code-number": ["#9e4420", "#f0a68c"],
+  "bg-base": ["oklch(98.51% 0 0)", "oklch(0% 0 0)"],
+  "bg-primary": ["oklch(100% 0 0)", "oklch(17.08% 0.0103 285.25)"],
+  "bg-secondary": ["oklch(97.37% 0.0026 286.35)", "oklch(21.89% 0.0099 276.6)"],
+  "bg-elevated": ["oklch(100% 0 0)", "oklch(24.97% 0.0173 275.25)"],
+  "bg-tertiary": [
+    "oklch(17% 0.0936 263.72 / 5.1%)",
+    "oklch(81.04% 0.0964 278.82 / 6.7%)",
+  ],
+  "bg-inset": [
+    "oklch(17% 0.0936 263.72 / 5.1%)",
+    "oklch(81.04% 0.0964 278.82 / 6.7%)",
+  ],
+  "bg-hover": [
+    "oklch(16.05% 0.0879 263.69 / 3.1%)",
+    "oklch(81.04% 0.0964 278.82 / 6.7%)",
+  ],
+  "bg-selected": [
+    "oklch(17% 0.0936 263.72 / 5.1%)",
+    "oklch(88.2% 0.0583 278.74 / 11.8%)",
+  ],
+  "bg-inverse": ["oklch(32.16% 0.0231 281.56)", "oklch(97.37% 0.0026 286.35)"],
+  "bg-danger-subtle": [
+    "oklch(63.34% 0.225 19.18 / 10.2%)",
+    "oklch(63.34% 0.225 19.18 / 14.9%)",
+  ],
+  "bg-info-subtle": [
+    "oklch(60.3% 0.2147 264.82 / 10.2%)",
+    "oklch(60.3% 0.2147 264.82 / 14.9%)",
+  ],
+  "bg-success-subtle": [
+    "oklch(71.72% 0.1614 157.67 / 10.2%)",
+    "oklch(71.72% 0.1614 157.67 / 14.9%)",
+  ],
+  "bg-warning-subtle": [
+    "oklch(85.39% 0.1626 95.3 / 14.9%)",
+    "oklch(85.39% 0.1626 95.3 / 14.9%)",
+  ],
+  "bg-scrim": ["oklch(0% 0 0 / 40%)", "oklch(0% 0 0 / 40%)"],
+  "text-primary": [
+    "oklch(32.16% 0.0231 281.56)",
+    "oklch(97.37% 0.0026 286.35)",
+  ],
+  "text-secondary": [
+    "oklch(41.31% 0.0251 279.25)",
+    "oklch(76.2% 0.0114 280.41)",
+  ],
+  "text-tertiary": [
+    "oklch(49.63% 0.0239 279.48)",
+    "oklch(72.07% 0.013 280.99)",
+  ],
+  "text-placeholder": [
+    "oklch(49.63% 0.0239 279.48)",
+    "oklch(67.29% 0.0176 282.11)",
+  ],
+  "text-disabled": [
+    "oklch(72.07% 0.013 280.99)",
+    "oklch(49.63% 0.0239 279.48)",
+  ],
+  "text-faint": ["oklch(82.73% 0.007 277.14)", "oklch(49.63% 0.0239 279.48)"],
+  "text-inverse": ["oklch(100% 0 0)", "oklch(17.08% 0.0103 285.25)"],
+  "text-link": ["oklch(49.63% 0.0239 279.48)", "oklch(79.62% 0.0085 278.6)"],
+  "text-accent": ["oklch(47.27% 0.29 269.14)", "oklch(69.58% 0.1536 267.88)"],
+  "text-accent-on-selected": [
+    "oklch(47.27% 0.29 269.14)",
+    "oklch(78.37% 0.1058 266.18)",
+  ],
+  "text-on-accent": ["oklch(100% 0 0)", "oklch(100% 0 0)"],
+  "text-danger": ["oklch(49.08% 0.1939 23.47)", "oklch(79.04% 0.0956 20.22)"],
+  "text-info": ["oklch(50.04% 0.1304 264.46)", "oklch(78.96% 0.0947 264.37)"],
+  "text-success": ["oklch(50.12% 0.1306 148.76)", "oklch(79% 0.0954 148.93)"],
+  "text-warning": ["oklch(49.9% 0.1024 84.37)", "oklch(89.1% 0.0554 85.05)"],
+  "border-default": ["oklch(0% 0 0 / 10.2%)", "oklch(100% 0 0 / 7.1%)"],
+  "border-subtle": ["oklch(0% 0 0 / 5.1%)", "oklch(100% 0 0 / 5.1%)"],
+  "border-strong": ["oklch(0% 0 0 / 10.2%)", "oklch(100% 0 0 / 10.2%)"],
+  "border-focus": [
+    "oklch(69.58% 0.1536 267.88 / 45.1%)",
+    "oklch(69.58% 0.1536 267.88 / 54.9%)",
+  ],
+  "border-dropzone": [
+    "oklch(67.29% 0.0176 282.11)",
+    "oklch(61.93% 0.0196 278.84)",
+  ],
+  "action-primary": [
+    "oklch(47.27% 0.29 269.14)",
+    "oklch(54.25% 0.2459 268.82)",
+  ],
+  "action-secondary": ["oklch(100% 0 0)", "oklch(24.97% 0.0173 275.25)"],
+  "action-danger": ["oklch(58.43% 0.2095 19.32)", "oklch(58.43% 0.2095 19.32)"],
+  "action-disabled": [
+    "oklch(97.37% 0.0026 286.35)",
+    "oklch(24.97% 0.0173 275.25)",
+  ],
+  "action-overlay-hover": ["oklch(0% 0 0 / 10.2%)", "oklch(100% 0 0 / 10.2%)"],
+  "action-overlay-pressed": ["oklch(0% 0 0 / 20%)", "oklch(0% 0 0 / 20%)"],
+  "action-danger-overlay-hover": [
+    "oklch(0% 0 0 / 10.2%)",
+    "oklch(0% 0 0 / 10.2%)",
+  ],
+  "control-bg": ["oklch(100% 0 0)", "oklch(21.89% 0.0099 276.6)"],
+  "control-bg-hover": ["oklch(98.51% 0 0)", "oklch(24.97% 0.0173 275.25)"],
+  "control-bg-pressed": [
+    "oklch(97.37% 0.0026 286.35)",
+    "oklch(32.16% 0.0231 281.56)",
+  ],
+  "control-border": ["oklch(0% 0 0 / 10.2%)", "oklch(100% 0 0 / 7.1%)"],
+  "control-border-hover": ["oklch(0% 0 0 / 10.2%)", "oklch(100% 0 0 / 10.2%)"],
+  "control-track": [
+    "oklch(91.9% 0.0042 271.37)",
+    "oklch(24.97% 0.0173 275.25)",
+  ],
+  "control-off": ["oklch(88.95% 0.0054 286.29)", "oklch(32.16% 0.0231 281.56)"],
+  "tab-selected": [
+    "oklch(17% 0.0936 263.72 / 5.1%)",
+    "oklch(32.16% 0.0231 281.56)",
+  ],
+  "status-success": ["oklch(74.02% 0.1999 150)", "oklch(74.02% 0.1999 150)"],
+  "status-warning": [
+    "oklch(85.97% 0.1721 89.73)",
+    "oklch(85.97% 0.1721 89.73)",
+  ],
+  "status-error": ["oklch(58.06% 0.2303 24.02)", "oklch(58.06% 0.2303 24.02)"],
+  "status-info": ["oklch(60.3% 0.2147 264.82)", "oklch(60.3% 0.2147 264.82)"],
+  "focus-solid": ["oklch(47.27% 0.29 269.14)", "oklch(69.58% 0.1536 267.88)"],
+  "control-border-accessible": [
+    "oklch(61.93% 0.0196 278.84)",
+    "oklch(67.29% 0.0176 282.11)",
+  ],
+  "chart-1": ["oklch(47.27% 0.29 269.14)", "oklch(61.16% 0.2023 268.15)"],
+  "chart-2": ["oklch(60.1% 0.1399 40.93)", "oklch(69.98% 0.1246 40.66)"],
+  "chart-3": ["oklch(41.07% 0.1091 294.15)", "oklch(79.03% 0.0947 243.19)"],
+  "chart-4": ["oklch(59.95% 0.1399 329.5)", "oklch(59.95% 0.1399 329.5)"],
+  "chart-5": ["oklch(41.1% 0.1101 40.85)", "oklch(89.1% 0.0554 85.05)"],
+  "code-bg": ["oklch(97.37% 0.0026 286.35)", "oklch(21.89% 0.0099 276.6)"],
+  "code-text": ["oklch(32.16% 0.0231 281.56)", "oklch(97.37% 0.0026 286.35)"],
+  "code-comment": ["oklch(49.63% 0.0239 279.48)", "oklch(72.07% 0.013 280.99)"],
+  "code-keyword": ["oklch(49.99% 0.1304 294.37)", "oklch(79.03% 0.095 294.39)"],
+  "code-string": ["oklch(50.12% 0.1306 148.76)", "oklch(79% 0.0954 148.93)"],
+  "code-function": [
+    "oklch(50.04% 0.1304 264.46)",
+    "oklch(78.96% 0.0947 264.37)",
+  ],
+  "code-number": ["oklch(49.97% 0.1296 40.79)", "oklch(79.04% 0.0954 40.15)"],
 };
 
 /**
@@ -99,58 +177,191 @@ export const proposed = [
 ];
 
 const ramp = (steps, values) =>
-  Object.fromEntries(values.split(" ").map((v, i) => [steps[i], `#${v}`]));
+  Object.fromEntries(values.map((value, i) => [steps[i], value]));
 const tint = [10, 20, 30, 40, 50, 60, 70, 80, 90, 95];
 
 export const palette = {
   gray: ramp(
     Array.from({ length: 21 }, (_, i) => i * 10),
-    "ffffff fafafa f6f6f8 eeeef1 e3e4e7 dadade d0d0d5 c5c6cb bbbcc2 b0b1b9 a3a4ad 9495a1 838592 727482 5f6170 484a59 31323f 1f212a 191a1f 0f0f14 000000",
+    [
+      "oklch(100% 0 0)",
+      "oklch(98.51% 0 0)",
+      "oklch(97.37% 0.0026 286.35)",
+      "oklch(95% 0.004 286.32)",
+      "oklch(91.9% 0.0042 271.37)",
+      "oklch(88.95% 0.0054 286.29)",
+      "oklch(85.91% 0.0068 286.25)",
+      "oklch(82.73% 0.007 277.14)",
+      "oklch(79.62% 0.0085 278.6)",
+      "oklch(76.2% 0.0114 280.41)",
+      "oklch(72.07% 0.013 280.99)",
+      "oklch(67.29% 0.0176 282.11)",
+      "oklch(61.93% 0.0196 278.84)",
+      "oklch(56.21% 0.0216 279.22)",
+      "oklch(49.63% 0.0239 279.48)",
+      "oklch(41.31% 0.0251 279.25)",
+      "oklch(32.16% 0.0231 281.56)",
+      "oklch(24.97% 0.0173 275.25)",
+      "oklch(21.89% 0.0099 276.6)",
+      "oklch(17.08% 0.0103 285.25)",
+      "oklch(0% 0 0)",
+    ],
   ),
   brand: ramp(
     [10, 20, 30, 40, 50, 55, 60, 70, 80, 90],
-    "02001d 080251 14068a 1f0cc1 2c22fa 3a55fb 5176fb 7497fc 99b7fd c8dbfe",
+    [
+      "oklch(10.92% 0.0694 273.54)",
+      "oklch(20.54% 0.1304 269.89)",
+      "oklch(29.85% 0.1902 269.53)",
+      "oklch(38.13% 0.244 269.2)",
+      "oklch(47.27% 0.29 269.14)",
+      "oklch(54.25% 0.2459 268.82)",
+      "oklch(61.16% 0.2023 268.15)",
+      "oklch(69.58% 0.1536 267.88)",
+      "oklch(78.37% 0.1058 266.18)",
+      "oklch(88.85% 0.0526 262.69)",
+    ],
   ),
-  aqua: ramp(
-    tint,
-    "02111d 002138 003657 004f7b 0069a2 1387cc 50a6e6 84c2f3 bce0fd e1f1fe",
-  ),
-  blue: ramp(
-    tint,
-    "080f1f 111e3b 1d305e 2c4785 3d5fad 567cd3 779cec 9cbaf8 c9dbff e7efff",
-  ),
-  green: ramp(
-    tint,
-    "041307 05270e 063e18 0b5a26 197736 36964e 62b472 8fcc99 c3e5c7 e4f3e5",
-  ),
-  magenta: ramp(
-    tint,
-    "1b080f 35111f 531d33 772c4b 9b3e64 c05881 dc7c9f eda1bb faccdb fee8ee",
-  ),
-  orange: ramp(
-    tint,
-    "1c0a04 361306 55200b 7a3113 9e4420 c45f38 df8260 f0a68c fccfbf fee9e2",
-  ),
-  pink: ramp(
-    tint,
-    "180917 2e132d 4a2047 6a3167 8b4487 ad5ea8 c981c4 dda5d8 f0ceed f9e9f7",
-  ),
-  purple: ramp(
-    tint,
-    "100c1d 211838 362859 4f3c7f 6951a5 866dca a38ee4 beaff2 dcd4fc efecfe",
-  ),
-  red: ramp(
-    tint,
-    "1c0909 371113 561d20 7b2c31 a03e44 c6585d e17d7e f2a2a1 fdcdcc ffe8e8",
-  ),
-  teal: ramp(
-    tint,
-    "001313 002525 003b3c 005656 007273 009394 00b5b6 68cece b1e7e6 dcf4f4",
-  ),
-  yellow: ramp(
-    tint,
-    "160e00 2a1d00 422f00 5f4600 7e5d00 a27900 c29733 d7b672 ecd9b2 f6eedc",
-  ),
+  aqua: ramp(tint, [
+    "oklch(17.03% 0.0344 241.53)",
+    "oklch(23.83% 0.0582 243.5)",
+    "oklch(32% 0.0778 243.29)",
+    "oklch(41.04% 0.0986 242.65)",
+    "oklch(50.03% 0.1209 242.97)",
+    "oklch(59.91% 0.1399 243.09)",
+    "oklch(69.93% 0.1256 243.54)",
+    "oklch(79.03% 0.0947 243.19)",
+    "oklch(89.02% 0.0552 242.62)",
+    "oklch(95.01% 0.0245 242.34)",
+  ]),
+  blue: ramp(tint, [
+    "oklch(17.11% 0.0353 264.77)",
+    "oklch(24.08% 0.0585 264.28)",
+    "oklch(32.01% 0.0855 265.06)",
+    "oklch(41.07% 0.1088 264.42)",
+    "oklch(50.04% 0.1304 264.46)",
+    "oklch(59.97% 0.1397 264.75)",
+    "oklch(69.92% 0.1251 264.52)",
+    "oklch(78.96% 0.0947 264.37)",
+    "oklch(88.96% 0.0534 264.25)",
+    "oklch(95.08% 0.0232 264.46)",
+  ]),
+  green: ramp(tint, [
+    "oklch(16.8% 0.034 149.81)",
+    "oklch(24.1% 0.0606 148.74)",
+    "oklch(31.96% 0.0852 148.81)",
+    "oklch(41.04% 0.1099 148.97)",
+    "oklch(50.12% 0.1306 148.76)",
+    "oklch(59.9% 0.1397 148.62)",
+    "oklch(70.07% 0.1255 148.7)",
+    "oklch(79% 0.0954 148.93)",
+    "oklch(88.92% 0.0542 148.42)",
+    "oklch(94.91% 0.0244 147.29)",
+  ]),
+  magenta: ramp(tint, [
+    "oklch(16.86% 0.0354 357.99)",
+    "oklch(24.04% 0.0604 358.32)",
+    "oklch(32.03% 0.0844 357.57)",
+    "oklch(41.09% 0.1101 357.35)",
+    "oklch(50.1% 0.1303 357.37)",
+    "oklch(60.08% 0.1401 357.38)",
+    "oklch(70.11% 0.1249 357.55)",
+    "oklch(79.03% 0.0955 357.35)",
+    "oklch(88.91% 0.0552 356.76)",
+    "oklch(95.03% 0.0252 359.14)",
+  ]),
+  orange: ramp(tint, [
+    "oklch(17.12% 0.0348 42.95)",
+    "oklch(23.91% 0.0606 40.57)",
+    "oklch(31.91% 0.085 40.45)",
+    "oklch(41.1% 0.1101 40.85)",
+    "oklch(49.97% 0.1296 40.79)",
+    "oklch(60.1% 0.1399 40.93)",
+    "oklch(69.98% 0.1246 40.66)",
+    "oklch(79.04% 0.0954 40.15)",
+    "oklch(88.91% 0.0556 40.51)",
+    "oklch(94.9% 0.0249 39.36)",
+  ]),
+  pink: ramp(tint, [
+    "oklch(16.98% 0.0367 329.47)",
+    "oklch(23.88% 0.0606 328.65)",
+    "oklch(31.96% 0.0854 330.1)",
+    "oklch(41.06% 0.11 329.36)",
+    "oklch(50.1% 0.1305 329.45)",
+    "oklch(59.95% 0.1399 329.5)",
+    "oklch(70% 0.1245 329.26)",
+    "oklch(79.01% 0.0939 329.45)",
+    "oklch(88.93% 0.0557 328.86)",
+    "oklch(95.07% 0.0252 329.72)",
+  ]),
+  purple: ramp(tint, [
+    "oklch(16.95% 0.035 293.12)",
+    "oklch(23.83% 0.0599 294.37)",
+    "oklch(31.95% 0.0849 294.25)",
+    "oklch(41.07% 0.1091 294.15)",
+    "oklch(49.99% 0.1304 294.37)",
+    "oklch(59.98% 0.139 294.2)",
+    "oklch(69.95% 0.1249 294.16)",
+    "oklch(79.03% 0.095 294.39)",
+    "oklch(88.89% 0.0551 294.42)",
+    "oklch(95.07% 0.0242 293.59)",
+  ]),
+  red: ramp(tint, [
+    "oklch(17.06% 0.0336 21.21)",
+    "oklch(24.01% 0.0609 19.75)",
+    "oklch(31.97% 0.0847 20.16)",
+    "oklch(41% 0.1101 19.67)",
+    "oklch(49.99% 0.1303 19.5)",
+    "oklch(59.97% 0.1408 19.56)",
+    "oklch(70.01% 0.124 20.09)",
+    "oklch(79.04% 0.0956 20.22)",
+    "oklch(88.96% 0.0545 19.63)",
+    "oklch(94.95% 0.0252 17.6)",
+  ]),
+  teal: ramp(tint, [
+    "oklch(16.91% 0.0289 194.77)",
+    "oklch(23.95% 0.0409 194.77)",
+    "oklch(31.94% 0.0544 196.65)",
+    "oklch(41.03% 0.07 194.77)",
+    "oklch(50.02% 0.0853 195.84)",
+    "oklch(60.09% 0.1024 195.62)",
+    "oklch(70.03% 0.1194 195.47)",
+    "oklch(79.06% 0.0952 195.4)",
+    "oklch(89.06% 0.0551 194.79)",
+    "oklch(94.97% 0.0251 196.74)",
+  ]),
+  yellow: ramp(tint, [
+    "oklch(16.98% 0.0348 86.19)",
+    "oklch(24.03% 0.0493 84.86)",
+    "oklch(31.86% 0.0654 84.14)",
+    "oklch(41.01% 0.084 85.23)",
+    "oklch(49.9% 0.1024 84.37)",
+    "oklch(60.03% 0.1231 84.74)",
+    "oklch(69.92% 0.1246 84.53)",
+    "oklch(79.02% 0.0946 84.46)",
+    "oklch(89.1% 0.0554 85.05)",
+    "oklch(95.06% 0.0253 86.87)",
+  ]),
+};
+
+/**
+ * Colors for the drawn artwork only, from docs.dev.runwayml.com. Not in tokens.css.
+ * Each list runs from dark to light.
+ */
+export const artwork = {
+  amber: [
+    "oklch(27.03% 0.0563 60.54)",
+    "oklch(65.6% 0.1379 65.69)",
+    "oklch(85.9% 0.1065 71.03)",
+    "oklch(95.93% 0.0424 84.58)",
+  ],
+  rust: "oklch(50.17% 0.1515 36.74)",
+  coral: [
+    "oklch(24.16% 0.0783 19.03)",
+    "oklch(58.44% 0.2016 32.21)",
+    "oklch(72.85% 0.1708 36.45)",
+    "oklch(92.78% 0.0413 50.59)",
+  ],
 };
 
 /** [font size px, line height px]. */
@@ -204,6 +415,7 @@ export const fluidSpacing = {
   "stack-gap": [12, 16],
   "column-gap": [32, 64],
   "panel-padding": [16, 20],
+  "page-block": [24, 48],
 };
 /** Text that grows the same way: size and line height, each [phone, desktop]. */
 export const fluidText = {
@@ -268,16 +480,18 @@ export const spring = {
 };
 
 export const shadow = {
-  xs: ["0 1px 2px #1313160a"],
-  sm: ["0 1px 2px #1313160a, 0 2px 8px #1313160a"],
-  md: ["0 1px 2px #0000000a, 0 6px 16px #0000000a"],
+  xs: ["0 1px 2px oklch(18.81% 0.006 285.81 / 3.9%)"],
+  sm: [
+    "0 1px 2px oklch(18.81% 0.006 285.81 / 3.9%), 0 2px 8px oklch(18.81% 0.006 285.81 / 3.9%)",
+  ],
+  md: ["0 1px 2px oklch(0% 0 0 / 3.9%), 0 6px 16px oklch(0% 0 0 / 3.9%)"],
   lg: [
-    "0 1px 2px #1313160a, 0 8px 24px #13131614",
-    "0 1px 2px #0000004d, 0 8px 24px #00000066",
+    "0 1px 2px oklch(18.81% 0.006 285.81 / 3.9%), 0 8px 24px oklch(18.81% 0.006 285.81 / 7.8%)",
+    "0 1px 2px oklch(0% 0 0 / 30.2%), 0 8px 24px oklch(0% 0 0 / 40%)",
   ],
   float: [
-    "0 0 0 1px #0000000f, 0 1px 2px #0000000d, 0 4px 7px #00000008, 0 8px 12px #0000000a",
-    "0 1px 2px #0000001a, 0 4px 8px #0000002e, 0 8px 32px #0000001a",
+    "0 0 0 1px oklch(0% 0 0 / 5.9%), 0 1px 2px oklch(0% 0 0 / 5.1%), 0 4px 7px oklch(0% 0 0 / 3.1%), 0 8px 12px oklch(0% 0 0 / 3.9%)",
+    "0 1px 2px oklch(0% 0 0 / 10.2%), 0 4px 8px oklch(0% 0 0 / 18%), 0 8px 32px oklch(0% 0 0 / 10.2%)",
   ],
 };
 

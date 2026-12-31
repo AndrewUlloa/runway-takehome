@@ -1,7 +1,22 @@
 // Card and Open Graph art. One shader draws every still and loop.
-// Colours are copied from design-system/tokens.json (palette ramps). The get-started
-// amber and release coral are built around #fdbd81 and #ff552f from
-// docs.dev.runwayml.com, so every group stays a distinct hue.
+// Colours come from the design system. WebGL needs them as numbers, so they are read
+// from the hex copy. The get-started amber and release coral are built around two
+// colours on docs.dev.runwayml.com, so every group stays a distinct hue.
+import hexColors from "../design-system/hex.json" with { type: "json" };
+
+const { palette, artwork } = hexColors;
+const {
+  gray,
+  brand,
+  aqua,
+  green,
+  magenta,
+  orange,
+  pink,
+  purple,
+  teal,
+  yellow,
+} = palette;
 const FRAG = `#version 300 es
 precision highp float;
 uniform vec2 uRes; uniform float uT, uSeed, uShift, uZoom; uniform int uForm; uniform vec3 uPal[4]; uniform vec3 uAlt; uniform float uTilt;
@@ -106,33 +121,36 @@ const FORMS = [
 /** Docs group sets the colour. */
 export const GROUPS = {
   "get-started": {
-    ramp: ["#3a1f05", "#c97d1c", "#fdc581", "#fff0d2"],
-    alt: "#a83a18",
+    ramp: artwork.amber,
+    alt: artwork.rust,
   },
   generate: {
-    ramp: ["#14068a", "#2c22fa", "#7497fc", "#c8dbfe"],
-    alt: "#866dca",
+    ramp: [brand[30], brand[50], brand[70], brand[90]],
+    alt: purple[60],
   },
-  build: { ramp: ["#35111f", "#c05881", "#eda1bb", "#fee8ee"], alt: "#9e4420" },
+  build: {
+    ramp: [magenta[20], magenta[60], magenta[80], magenta[95]],
+    alt: orange[50],
+  },
   production: {
-    ramp: ["#05270e", "#36964e", "#8fcc99", "#e4f3e5"],
-    alt: "#004f7b",
+    ramp: [green[20], green[60], green[80], green[95]],
+    alt: aqua[40],
   },
   manage: {
-    ramp: ["#002138", "#1387cc", "#84c2f3", "#e1f1fe"],
-    alt: "#2c22fa",
+    ramp: [aqua[20], aqua[60], aqua[80], aqua[95]],
+    alt: brand[50],
   },
   policies: {
-    ramp: ["#191a1f", "#727482", "#b0b1b9", "#f6f6f8"],
-    alt: "#5f4600",
+    ramp: [gray[180], gray[130], gray[90], gray[20]],
+    alt: yellow[40],
   },
   releases: {
-    ramp: ["#3d0a10", "#d9381c", "#ff7a55", "#ffe0cf"],
-    alt: "#772c4b",
+    ramp: artwork.coral,
+    alt: magenta[40],
   },
   playground: {
-    ramp: ["#2e132d", "#ad5ea8", "#dda5d8", "#f9e9f7"],
-    alt: "#6951a5",
+    ramp: [pink[20], pink[60], pink[80], pink[95]],
+    alt: purple[50],
   },
 };
 
@@ -162,7 +180,7 @@ export function seedFrom(slug) {
 }
 
 // Model pages have no form, so the second light varies to tell them apart.
-const MODEL_LIGHTS = ["#866dca", "#1387cc", "#7497fc", "#009394", "#a38ee4"];
+const MODEL_LIGHTS = [purple[60], aqua[60], brand[70], teal[60], purple[70]];
 const spread = (seed, k) => (seed * k) % 1;
 
 export function artFor({ type, group, slug, seed, zoom, tilt }) {

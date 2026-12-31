@@ -1645,6 +1645,21 @@
     "value": "20px"
   },
   {
+    "type": "spacing",
+    "name": "--spacing-page-block-mobile",
+    "value": "24px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-page-block-tablet",
+    "value": "36px"
+  },
+  {
+    "type": "spacing",
+    "name": "--spacing-page-block-desktop",
+    "value": "48px"
+  },
+  {
     "type": "fontSize",
     "name": "--text-page-title-mobile",
     "value": "32px"
