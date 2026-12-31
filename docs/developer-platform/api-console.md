@@ -45,7 +45,7 @@ The product thread's information architecture owns the structure. The header hol
 | Billing | How do I pay, and is anything failing? |
 | Members | Who can do what? |
 | Policy | Which terms apply, and is there a warning or appeal open? |
-| Security | Which key rules apply, and who changed what? Enterprise only |
+| Security | Which key rules apply, and who changed what? Every team has this page |
 
 The navigation shows only pages that exist in the current release:
 
@@ -53,7 +53,7 @@ The navigation shows only pages that exist in the current release:
 | --- | --- |
 | R1 | Home, API keys, Usage, Requests, Billing and Help. One owner, so there is no organization name and no Members page |
 | R2 | Adds Performance, Webhooks, Model Routers, Project settings, Limits and Policy |
-| R3 | Adds Overview, Members, the organization name and the language picker. Enterprise also gets Security |
+| R3 | Adds Overview, Members, Security, the organization name and the language picker |
 
 R1 screens never link to a page or an action that arrives later. Rotate, Change cap and autobilling appear from R2.
 
@@ -87,7 +87,7 @@ Admin, Billing admin and Developer match the documented roles. Owner transfer, V
 | Create or archive projects | Yes | Yes | No | No | No |
 | Invite, remove or change roles | Yes | Yes | No | No | No |
 | Accept organization terms, submit an appeal | Yes | Yes | No | No | No |
-| Security settings and audit log (Enterprise) | Yes | Yes | No | No | No |
+| Security settings and audit log | Yes | Yes | No | No | No |
 | Transfer ownership or close the organization | Yes | No | No | No | No |
 
 Billing admins can no longer change roles, because [today](https://docs.dev.runwayml.com/usage/organizations-and-roles) that lets a finance contact make themselves an admin. Invitations default to Developer.
@@ -474,7 +474,7 @@ On phones a row in the API keys list keeps its menu button, so Rotate and Disabl
 
 Phones 320 px wide are supported. A sheet that doesn't fit keeps its title and buttons in place while the middle scrolls.
 
-The header, sidebar and rounded surface stay still, and only the inside of the surface scrolls. All four corners are always in view, also on phones, where the surface ends 8 px above the bottom of the window. Console pages have no footer. Signed-out pages have one 56 px row that stays in view, with Status, Help Center, Terms, Privacy and the theme.
+The header, sidebar and rounded surface stay still, and only the inside of the surface scrolls. All four corners are always in view, also on phones, where the surface ends 8 px above the bottom of the window. Console pages have no footer. Signed-out pages have one 56 px row that stays in view, with Status, Help Center, Terms, Privacy and the theme. On tablet and desktop, the theme is a three-part control with the language button beside it, and the text starts near the top of the surface. On phones, the theme is a menu, because the controls don't fit beside the links.
 
 Menus are our own components on every device: Select for a short list, Combobox for a long one with search, Dropdown menu for actions, and Popover for a small form. A list fades at its edge, by up to 32 px, only where there is more to scroll to. Spacing uses the shared tokens, which set the page gutter to 16, 20 or 24 px and scale between sizes. A page has that gutter as padding on all four sides. On phones the rounded surface also has an 8 px gap at the sides and the bottom. Menus stay inside the surface when a filter button wraps to a new row.
 
