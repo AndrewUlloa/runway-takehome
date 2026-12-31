@@ -30,11 +30,11 @@ Envie uma imagem do personagem (a pessoa que apresenta) e uma do produto, além 
 | `version` | Sim | Versão do fluxo. Use uma versão datada como `2026-06` para fixar o comportamento ou `unsafe-latest` para acompanhar a versão estável mais recente. |
 | `characterImage` | Sim | Imagem do criador que aparece em cena, como `{ uri }`. A proporção (largura / altura) deve ficar entre 0,4 e 4. |
 | `productImage` | Sim | Imagem do produto promovido, como `{ uri }`. A proporção (largura / altura) deve ficar entre 0,4 e 4. |
-| `productInfo` | Uma | Detalhes do produto e briefing criativo — o que é o produto, os principais benefícios e o que o roteiro deve citar (máx. 2500 caracteres). |
-| `userConcept` | Uma | Direção criativa — tom, registro da voz, uma mensagem específica ou um roteiro de diálogo completo (máx. 3500 caracteres). |
-| `duration` | Uma | Duração da saída em segundos (4–15). O padrão é 15. |
-| `ratio` | Uma | Proporção da saída: `720:1280` ou `1080:1920`. |
-| `audio` | Uma | Define se o áudio deve ser gerado. O padrão é `true`. |
+| `productInfo` | Não | Detalhes do produto e briefing criativo — o que é o produto, os principais benefícios e o que o roteiro deve citar (máx. 2500 caracteres). |
+| `userConcept` | Não | Direção criativa — tom, registro da voz, uma mensagem específica ou um roteiro de diálogo completo (máx. 3500 caracteres). |
+| `duration` | Não | Duração da saída em segundos (4–15). O padrão é 15. |
+| `ratio` | Não | Proporção da saída: `720:1280` ou `1080:1920`. |
+| `audio` | Não | Define se o áudio deve ser gerado. O padrão é `true`. |
 
 `uri` aceita uma URL HTTPS, uma URI de upload da Runway ou uma [URI de dados](/assets/inputs#images).
 

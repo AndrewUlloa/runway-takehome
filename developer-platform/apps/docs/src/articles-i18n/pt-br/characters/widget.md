@@ -21,7 +21,7 @@ O widget incorporado é a forma mais simples de colocar um personagem da Runway 
 | | Widget | [React SDK](/characters/integration) |
 | - | - | - |
 | **Configuração** | Uma tag script | Rota de servidor + React |
-| **Exige servidor** | Uma | Sim |
+| **Exige servidor** | Não | Sim |
 | **Personalização** | Configuração no portal | Controle total por código |
 | **Ideal para** | Páginas de marketing e suporte | Apps personalizados, integrações |
 

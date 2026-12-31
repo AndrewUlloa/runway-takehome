@@ -62,7 +62,7 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/playground/id-check` | An example of an ID check. No model here needs one, and nothing is collected. Pick other answers there, or add `?example=` with `none`, `failed`, `unfinished`, `unavailable`, `verified` or `down` |
 | `/components` | Shared components, for review |
 | `/api` and `/api/image-to-video` | The API reference: a front page and one page for each of the 74 operations, in five languages |
-| `/docs-analytics` | Which pages work, the links in and out of each page, and searches. For the docs team, so the menu and page lists leave it out. Visits, copies, votes and searches are made up, and nothing tracks a reader. The pages and links are real. Anyone with the address can open it, so a real site would need a sign-in |
+| `/docs-analytics` | Which pages work, the links in and out of each page, and searches. For the docs team, so the menu and page lists leave it out. Visits, copies, votes and searches are made up. The real page views are in Vercel Web Analytics. The pages and links are real. Anyone with the address can open it, so a real site would need a sign-in |
 | `/blog/rebuilding-the-docs` | The post about the redesign, in English only. The Releases page links to it, and `llms.txt` and the sitemap leave it out |
 
 **Search** opens from the header of every docs page, in the page's language, or with ⌘K or Ctrl+K. It runs in the browser over `/search.json`, which the build makes from the page list, so a new page is found without more work. Nothing typed leaves the page.
@@ -190,6 +190,10 @@ Screen readers hear "Copied" or "Couldn't copy. Select the text instead."
 ## Tokens
 
 `packages/shared/src/styles/tokens.css` is a copy of `design-system/tokens.css`. After the design system changes, run `pnpm sync:tokens`.
+
+## Page views
+
+Vercel Web Analytics counts page views on both apps, without cookies. `Base.astro` and the platform's root layout load its script, in builds on Vercel only. Vercel charges $0.03 for 1,000 views, and the figures are in the project's Analytics tab.
 
 ## Before a public launch
 

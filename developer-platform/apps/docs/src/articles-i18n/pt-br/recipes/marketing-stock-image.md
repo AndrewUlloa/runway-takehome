@@ -31,9 +31,9 @@ Por padrão, a receita retorna **4** imagens em qualidade **`high`**. Use `outpu
 | - | - | - |
 | `version` | Sim | Versão do fluxo. Use uma versão datada como `2026-06` para fixar o comportamento ou `unsafe-latest` para acompanhar a versão estável mais recente. |
 | `prompt` | Sim | Briefing da imagem de marketing. Descreva o assunto, o público, o canal, o clima desejado, o ambiente e eventuais restrições (máx. 3500 caracteres). |
-| `referenceImage` | Uma | Logotipo opcional da marca para orientar o resultado, como `{ uri }`. |
-| `outputCount` | Uma | Número de imagens a gerar, de `1` a `4`. O padrão é `4`. Cada imagem adicional soma créditos conforme a faixa de `quality` escolhida; o processamento do prompt tem custo fixo por chamada. |
-| `quality` | Uma | Qualidade da geração: `low`, `medium` ou `high`. O padrão é `high`. Valores mais baixos são mais rápidos e baratos: veja a [latência esperada](#expected-latency), abaixo. |
+| `referenceImage` | Não | Logotipo opcional da marca para orientar o resultado, como `{ uri }`. |
+| `outputCount` | Não | Número de imagens a gerar, de `1` a `4`. O padrão é `4`. Cada imagem adicional soma créditos conforme a faixa de `quality` escolhida; o processamento do prompt tem custo fixo por chamada. |
+| `quality` | Não | Qualidade da geração: `low`, `medium` ou `high`. O padrão é `high`. Valores mais baixos são mais rápidos e baratos: veja a [latência esperada](#expected-latency), abaixo. |
 
 `uri` aceita uma URL HTTPS, uma URI de upload da Runway ou uma [URI de dados](/assets/inputs#images).
 

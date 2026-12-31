@@ -13,6 +13,7 @@
     "@base-ui/react": "catalog:",
     "@repo/shared": "workspace:*",
     "@tailwindcss/vite": "4.3.5",
+    "@vercel/analytics": "2.0.1",
     "astro": "7.5.3",
     "lucide-react": "catalog:",
     "marked": "18.4.4",

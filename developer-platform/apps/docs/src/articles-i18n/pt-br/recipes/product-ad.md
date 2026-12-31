@@ -29,12 +29,12 @@ Envie uma ou mais imagens do produto e oriente o resultado com referências de e
 | - | - | - |
 | `version` | Sim | Versão do fluxo. Fixe em `2026-07` (versão pública atual) ou `2026-06`. Use `unsafe-latest` para acompanhar a versão estável mais recente. |
 | `productImages` | Sim | De uma a dez imagens de referência do produto como objetos `{ uri }`, de preferência de vários ângulos. A primeira é usada como referência principal do produto. |
-| `styleImages` | Uma | Até quatro imagens de referência de estilo (`{ uri }`) que definem iluminação, paleta e clima. Quando há várias, são tratadas como um moodboard. |
-| `productInfo` | Uma | Descrição e especificações do produto para orientar a direção criativa (máx. 2500 caracteres). |
-| `userConcept` | Uma | Direção criativa — voz da marca, detalhes da cena, iluminação, movimento de câmera e narrativa (máx. 3500 caracteres). |
-| `ratio` | Uma | Proporção da saída: `1280:720`, `720:1280`, `960:960`, `834:1112`, `1920:1080`, `1080:1920`, `1440:1440` ou `1248:1664`. |
-| `duration` | Uma | Duração da saída em segundos (4–15). O padrão é 10. |
-| `audio` | Uma | Define se o áudio deve ser gerado. O padrão é `false`. |
+| `styleImages` | Não | Até quatro imagens de referência de estilo (`{ uri }`) que definem iluminação, paleta e clima. Quando há várias, são tratadas como um moodboard. |
+| `productInfo` | Não | Descrição e especificações do produto para orientar a direção criativa (máx. 2500 caracteres). |
+| `userConcept` | Não | Direção criativa — voz da marca, detalhes da cena, iluminação, movimento de câmera e narrativa (máx. 3500 caracteres). |
+| `ratio` | Não | Proporção da saída: `1280:720`, `720:1280`, `960:960`, `834:1112`, `1920:1080`, `1080:1920`, `1440:1440` ou `1248:1664`. |
+| `duration` | Não | Duração da saída em segundos (4–15). O padrão é 10. |
+| `audio` | Não | Define se o áudio deve ser gerado. O padrão é `false`. |
 
 `uri` aceita uma URL HTTPS, uma URI de upload da Runway ou uma [URI de dados](/assets/inputs#images).
 

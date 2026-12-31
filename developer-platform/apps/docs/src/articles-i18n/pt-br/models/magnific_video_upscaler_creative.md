@@ -23,7 +23,7 @@ Criado por: Magnific
 
 | | |
 | --- | --- |
-| Vídeo | US$ 0,25 |
+| Vídeo | Um |
 | Tamanho do vídeo | 32 MB por link, 200 MB por upload, 5 MB como data URI |
 
 ## Tamanhos de saída {#output-sizes}

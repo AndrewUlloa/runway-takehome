@@ -24,7 +24,7 @@ Criado por: Ideogram
 | | |
 | --- | --- |
 | Prompt | Até 4.000 caracteres |
-| Imagens de referência | US$ 0,25 |
+| Imagens de referência | Uma |
 | Tamanho da imagem | 16 MB por link, 200 MB por upload, 5 MB como data URI |
 
 ## Tamanhos de saída {#output-sizes}
