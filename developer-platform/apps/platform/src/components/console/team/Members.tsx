@@ -65,21 +65,30 @@ export const Members = localized(function Members() {
       {team ? (
         <Message
           actions={
-            <Button
-              onClick={() => {
-                setQuery({ example: null });
-                document.getElementById("main")?.focus();
-              }}
-              size="lg"
-              variant="primary"
-            >
-              <RefreshCw {...icon} />
-              {t("Try again")}
-            </Button>
+            <>
+              <Button
+                onClick={() => {
+                  setQuery({ example: null });
+                  document.getElementById("main")?.focus();
+                }}
+                size="lg"
+                variant="primary"
+              >
+                <RefreshCw {...icon} />
+                {t("Try again")}
+              </Button>
+              <ButtonLink href={to(ROUTES.status)} size="lg" variant="ghost">
+                {t("View status")}
+              </ButtonLink>
+            </>
           }
           title={t("We couldn't load your members")}
         >
-          {t("Nobody's access has changed.")}
+          {t("Nobody's access has changed.")}{" "}
+          {t(
+            "If it happens again, check the status page or contact support with request {id}.",
+            { id: "8e30-1ba9" },
+          )}
         </Message>
       ) : (
         <Message

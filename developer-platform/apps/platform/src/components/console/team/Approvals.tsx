@@ -50,7 +50,7 @@ const NEWS_DAYS = 1;
  * `?ask=role` or `?ask=terms` opens the form, and `?example=error` shows the page when it can't
  * load. */
 export const Approvals = localized(function Approvals() {
-  const { t } = useText();
+  const { t, to } = useText();
   const view = useConsole();
   const example = useQuery().get("example");
   if (!view) return <Loading label={t("Loading requests")} />;
@@ -68,21 +68,30 @@ export const Approvals = localized(function Approvals() {
       </div>
       <Message
         actions={
-          <Button
-            onClick={() => {
-              setQuery({ example: null });
-              document.getElementById("main")?.focus();
-            }}
-            size="lg"
-            variant="primary"
-          >
-            <RefreshCw {...icon} />
-            {t("Try again")}
-          </Button>
+          <>
+            <Button
+              onClick={() => {
+                setQuery({ example: null });
+                document.getElementById("main")?.focus();
+              }}
+              size="lg"
+              variant="primary"
+            >
+              <RefreshCw {...icon} />
+              {t("Try again")}
+            </Button>
+            <ButtonLink href={to(ROUTES.status)} size="lg" variant="ghost">
+              {t("View status")}
+            </ButtonLink>
+          </>
         }
         title={t("We couldn't load the requests")}
       >
-        {t("Nobody's request was lost or answered.")}
+        {t("Nobody's request was lost or answered.")}{" "}
+        {t(
+          "If it happens again, check the status page or contact support with request {id}.",
+          { id: "b92e-4d70" },
+        )}
       </Message>
     </>
   );

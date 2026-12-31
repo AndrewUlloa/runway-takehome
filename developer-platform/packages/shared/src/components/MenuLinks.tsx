@@ -4,10 +4,11 @@ import { translator } from "../content/translate";
 
 const LINKS = [
   { label: "Docs", href: ROUTES.home },
+  { label: "Models", href: ROUTES.models },
   { label: "API reference", href: "/api" },
+  { label: "Releases", href: ROUTES.releases },
   { label: "Playground", href: ROUTES.playground },
   { label: "Console", href: ROUTES.keys },
-  { label: "Releases", href: ROUTES.releases },
 ];
 
 /** The top of the phone menu: the parts of the site that the header leaves out. */

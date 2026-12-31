@@ -68,21 +68,22 @@ function CreditsLink({ trial = false }: { trial?: boolean }) {
   );
 }
 
+const BEFORE_CONTRACT = ["ask", "sign", "signed"];
+
 /** An organization that pays by contract has no balance, a closed one can't use
- * it, and an example on another page has its own. Security is about people and
- * keys, not credits. */
+ * it, and an example on another page has its own. Until the contract starts, an
+ * organization still uses its credits. Security is about people and keys. */
 export const Credits = localized(function Credits() {
   const state = useDemo();
   const page = useSelectedLayoutSegment();
-  const example = useQuery().has("example");
+  const example = useQuery().get("example");
   const closed = state && organizationOf(state).closed;
   return closed ||
     page === "contract" ||
     page === "security" ||
-    (example &&
-      (page === "billing" ||
-        page === "limits" ||
-        page === "enterprise")) ? null : (
+    (page === "organization" && example === "contract") ||
+    (page === "enterprise" && example && !BEFORE_CONTRACT.includes(example)) ||
+    (example && (page === "billing" || page === "limits")) ? null : (
     <CreditsLink />
   );
 });

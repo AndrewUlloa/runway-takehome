@@ -38,7 +38,7 @@ const icon = { "aria-hidden": true, size: 16, strokeWidth: 1.5 } as const;
  * page when it can't load, and `?example=contract` with a contract, which only
  * the account manager can end. */
 export const OrganizationSettings = localized(function OrganizationSettings() {
-  const { t } = useText();
+  const { t, to } = useText();
   const view = useConsole();
   const example = useQuery().get("example");
   if (!view) return <Loading label={t("Loading organization settings")} />;
@@ -62,23 +62,32 @@ export const OrganizationSettings = localized(function OrganizationSettings() {
       </div>
       <Message
         actions={
-          <Button
-            onClick={() => {
-              setQuery({ example: null });
-              document.getElementById("main")?.focus();
-            }}
-            size="lg"
-            variant="primary"
-          >
-            <RefreshCw {...icon} />
-            {t("Try again")}
-          </Button>
+          <>
+            <Button
+              onClick={() => {
+                setQuery({ example: null });
+                document.getElementById("main")?.focus();
+              }}
+              size="lg"
+              variant="primary"
+            >
+              <RefreshCw {...icon} />
+              {t("Try again")}
+            </Button>
+            <ButtonLink href={to(ROUTES.status)} size="lg" variant="ghost">
+              {t("View status")}
+            </ButtonLink>
+          </>
         }
         title={t("We couldn't load these settings")}
       >
         {t("Nothing changed in {organization}.", {
           organization: organizationOf(view.state).name,
-        })}
+        })}{" "}
+        {t(
+          "If it happens again, check the status page or contact support with request {id}.",
+          { id: "3a6d-f1b8" },
+        )}
       </Message>
     </>
   );
