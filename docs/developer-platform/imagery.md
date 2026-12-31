@@ -46,7 +46,7 @@ Three rules make any future page match without a designer:
 | Releases | `#3d0a10` `#d9381c` `#ff7a55` `#ffe0cf` | magenta 40 |
 | Playground | pink 20, 60, 80, 95 | purple 50 |
 
-Names refer to the ramps in `design-system/tokens.json`. Amber and coral are the exceptions. They are built around `#fdbd81` and `#ff552f` from docs.dev.runwayml.com, because the yellow ramp renders olive and the orange ramp sits too close to amber.
+Names refer to the ramps in `design-system/tokens.mjs`. The art reads them from the generated `hex.json`, because WebGL needs numbers. Amber and coral are the exceptions. They are built around `#fdbd81` and `#ff552f` from docs.dev.runwayml.com, because the yellow ramp renders olive and the orange ramp sits too close to amber.
 
 Color is never the only signal. The page type is always written next to the art.
 

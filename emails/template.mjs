@@ -1,37 +1,27 @@
-// One layout for every email. Values are literal hex because support for
-// custom properties and light-dark() varies between email clients.
-// Colors, type pairs, spacing and radii come from design-system/tokens.json.
+// One layout for every email. Colors are written into the HTML as hex, because
+// support for OKLCH, custom properties and light-dark() varies between email clients.
+// They come from design-system/hex.json. Type pairs, spacing and radii follow tokens.json.
+import hex from "../design-system/hex.json" with { type: "json" };
 
-const LIGHT = {
-  board: "#fafafa",
-  canvas: "#ffffff",
-  ink: "#31323f",
-  muted: "#5f6170",
-  line: "#e5e5e5",
-  panel: "#f6f6f8",
-  action: "#2c22fa",
-  neutral: "#5f6170",
-  success: "#197736",
-  warning: "#7e5d00",
-  danger: "#b50a24",
-};
+const theme = (mode) => ({
+  board: mode["bg-base"],
+  canvas: mode["bg-primary"],
+  ink: mode["text-primary"],
+  muted: mode["text-tertiary"],
+  line: mode["border-default"],
+  panel: mode["bg-secondary"],
+  action: mode["action-primary"],
+  neutral: mode["text-tertiary"],
+  success: mode["text-success"],
+  warning: mode["text-warning"],
+  danger: mode["text-danger"],
+});
+const LIGHT = theme(hex.light);
+const DARK = theme(hex.dark);
 
-const DARK = {
-  board: "#000000",
-  canvas: "#0f0f14",
-  ink: "#f6f6f8",
-  muted: "#a3a4ad",
-  line: "#202025",
-  panel: "#191a1f",
-  action: "#3a55fb",
-  neutral: "#a3a4ad",
-  success: "#8fcc99",
-  warning: "#ecd9b2",
-  danger: "#f2a2a1",
-};
-
-const BAR = "#000000";
-const ON_BAR = "#a3a4ad";
+// The bar is dark in both themes.
+const BAR = hex.dark["bg-base"];
+const ON_BAR = hex.dark["text-tertiary"];
 const YEAR = 2027;
 
 const FONTS = {
