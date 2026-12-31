@@ -284,7 +284,8 @@ const shot = async (id, path) => {
 };
 for (const entry of pages) {
   if (only && entry.slug !== only) continue;
-  const name = entry.slug.replaceAll("/", "-");
+  // Apps keep a share image by its address, so a new title can take a new file name.
+  const name = entry.file ?? entry.slug.replaceAll("/", "-");
   mkdirSync(out, { recursive: true });
   if (loops) {
     if ((loop && loop !== entry.slug) || entry.plain) continue;
