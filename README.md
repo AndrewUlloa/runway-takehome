@@ -29,10 +29,12 @@ A concept by [Andrew Ulloa](https://andrewulloa.com) for Runway's developer plat
 | --- | --- |
 | [`developer-platform/`](developer-platform) | The site. The docs are in Astro, and the console and playground are in Next.js |
 | [`docs/developer-platform/`](docs/developer-platform) | The research, plans and specs behind it |
-| [`design-system/`](design-system) | Colors, type, spacing and icons, as CSS and JSON |
+| [`design-system/`](design-system) | Colors in OKLCH, type, spacing and icons, as CSS and JSON |
 | [`imagery/`](imagery) | The code that draws the cards, link images and videos |
 | [`emails/`](emails) | Designs for account emails. Nothing here sends email |
 | [`cutroom/`](cutroom) | An earlier, separate experiment with a video editing timeline |
+
+Colors are written once, in OKLCH, in [`tokens.mjs`](design-system/tokens.mjs). A few places still use hex, because they can't be relied on to read OKLCH: email clients, the WebGL code that draws the artwork, and the design tool's token file. The build makes [that copy](design-system/hex.json) from the same source.
 
 To go straight to the code, start with:
 

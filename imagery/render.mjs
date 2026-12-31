@@ -85,9 +85,14 @@ page.on("pageerror", (e) => {
   throw e;
 });
 await page.setContent(`<style>${css}</style><div id="root"></div>`);
+// The page has no server to import from, so the colours go in with the code.
+const art = String(read("art.mjs")).replace(
+  /^import (\w+) from "(.+?)".*$/m,
+  (_, name, file) => `const ${name} = ${read(file)};`,
+);
 await page.addScriptTag({
   type: "module",
-  content: `${read("art.mjs")}\nwindow.art={draw,artFor,breaks};`,
+  content: `${art}\nwindow.art={draw,artFor,breaks};`,
 });
 await page.waitForFunction(() => window.art);
 

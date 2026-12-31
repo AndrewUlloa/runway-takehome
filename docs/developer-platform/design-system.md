@@ -29,6 +29,15 @@ Import `design-system/tokens.css` once, in the root layout. Dark is the default.
 
 Load the font files separately: the token file names Geist Sans, Geist Mono, Noto Sans JP and Noto Sans KR but doesn't include them. Set `lang` on the page so Japanese and Korean pick up the right font.
 
+### Color format
+
+Colors are written in OKLCH, once, in `tokens.mjs`. `tokens.css` and `tokens.json` use the same values: `oklch(47.27% 0.29 269.14)` is lightness, chroma and hue, and `/ 10.2%` after them is opacity.
+
+- **Why OKLCH:** lightness steps look even across hues, so a new step or state can be made by changing one number. Hex hides that.
+- **The colors didn't change.** Runway's app publishes hex, and each OKLCH value converts back to exactly the hex we read. If you change a color, change the OKLCH value and rebuild.
+- **Hex is only for places that can't be relied on to read OKLCH.** `hex.json` is generated for the emails and the drawn artwork, with translucent colors flattened onto `bg-primary`. `paper-tokens.json` is hex too, until OKLCH is tested in Paper.
+- **Don't write a hex color in the site's CSS.** Use a token. If there isn't one, write OKLCH.
+
 ### Paper
 
 Names match the CSS. `--color-bg-primary` is the dark value, and `--color-light-bg-primary` is the light one. Sizes such as `--size-control-l` use Paper's spacing type. Paper has no token type for shadows or motion, so components write shadows out. Paper calls the font `Geist`, not `Geist Sans`.
@@ -61,7 +70,7 @@ node design-system/specimen.mjs
 pnpm -C developer-platform exec biome check --write ../design-system
 ```
 
-This rebuilds the CSS, JSON, Paper values, contrast report and specimen. Paper doesn't update itself, so change the value there too.
+This rebuilds the CSS, JSON, hex copy, Paper values, contrast report and specimen. Paper doesn't update itself, so change the value there too.
 
 ## Component sizes
 
