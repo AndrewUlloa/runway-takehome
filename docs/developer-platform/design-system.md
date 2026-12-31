@@ -35,7 +35,8 @@ Colors are written in OKLCH, once, in `tokens.mjs`. `tokens.css` and `tokens.jso
 
 - **Why OKLCH:** lightness steps look even across hues, so a new step or state can be made by changing one number. Hex hides that.
 - **The colors didn't change.** Runway's app publishes hex, and each OKLCH value converts back to exactly the hex we read. If you change a color, change the OKLCH value and rebuild.
-- **Hex is only for places that can't be relied on to read OKLCH.** `hex.json` is generated for the emails and the drawn artwork, with translucent colors flattened onto `bg-primary`. `paper-tokens.json` is hex too, until OKLCH is tested in Paper.
+- **Hex is only for places that can't be relied on to read OKLCH.** `hex.json` is generated for the emails and the drawn artwork, with translucent colors flattened onto `bg-primary`.
+- **The Paper files stay in hex, by choice.** Paper accepts OKLCH but rounds it, which would shift 16 of our 157 colors by up to 3 steps out of 255. `paper-tokens.json` is generated as hex.
 - **Don't write a hex color in the site's CSS.** Use a token. If there isn't one, write OKLCH.
 
 ### Paper

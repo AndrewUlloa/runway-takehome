@@ -34,7 +34,7 @@ A concept by [Andrew Ulloa](https://andrewulloa.com) for Runway's developer plat
 | [`emails/`](emails) | Designs for account emails. Nothing here sends email |
 | [`cutroom/`](cutroom) | An earlier, separate experiment with a video editing timeline |
 
-Colors are written once, in OKLCH, in [`tokens.mjs`](design-system/tokens.mjs). A few places still use hex, because they can't be relied on to read OKLCH: email clients, the WebGL code that draws the artwork, and the design tool's token file. The build makes [that copy](design-system/hex.json) from the same source.
+Colors are written once, in OKLCH, in [`tokens.mjs`](design-system/tokens.mjs). Emails and the WebGL code that draws the artwork can't be relied on to read OKLCH, so the build makes [a hex copy](design-system/hex.json) for them from the same source. The Paper design files use hex too.
 
 To go straight to the code, start with:
 
