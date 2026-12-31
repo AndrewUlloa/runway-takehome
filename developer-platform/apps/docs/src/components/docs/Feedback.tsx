@@ -183,15 +183,12 @@ export const Feedback = localized(function Feedback() {
           <Button
             blocked={busy || key}
             busy={busy}
+            busyLabel={t("Sending…")}
             size="lg"
             type="submit"
             variant="primary"
           >
-            {busy
-              ? t("Sending…")
-              : status === "failed"
-                ? t("Try again")
-                : t("Send feedback")}
+            {status === "failed" ? t("Try again") : t("Send feedback")}
           </Button>
           <p className="visually-hidden" role="status">
             {busy ? t("Sending…") : error}

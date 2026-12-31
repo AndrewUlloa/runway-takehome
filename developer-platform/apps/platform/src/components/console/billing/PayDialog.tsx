@@ -128,19 +128,20 @@ export function PayDialog({
             aria-describedby={restart ? DIALOG_TERMS : undefined}
             blocked={busy || short || !online}
             busy={busy}
+            busyLabel={
+              paying || (restart && !saving)
+                ? t("Paying {total}…", { total })
+                : t("Saving…")
+            }
             onClick={submit}
             size="lg"
             variant="primary"
           >
-            {paying
-              ? t("Paying {total}…", { total })
-              : saving
-                ? t("Saving…")
-                : declined || failed
-                  ? t("Try again")
-                  : restart
-                    ? t("Pay {total}", { total })
-                    : t("Save card")}
+            {declined || failed
+              ? t("Try again")
+              : restart
+                ? t("Pay {total}", { total })
+                : t("Save card")}
           </Button>
         </>
       ),

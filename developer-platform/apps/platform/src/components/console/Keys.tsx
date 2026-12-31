@@ -412,15 +412,12 @@ export function KeysPage({
             size="lg"
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Creating key…")}
             form="key-form"
             type="submit"
             variant="primary"
           >
-            {busy
-              ? t("Creating key…")
-              : failed
-                ? t("Try again")
-                : t("Create key")}
+            {failed ? t("Try again") : t("Create key")}
           </Button>
         </>
       ),
@@ -496,8 +493,14 @@ export function KeysPage({
           >
             {t("Done")}
           </Button>
-          <Button size="lg" busy={busy} onClick={check} variant="primary">
-            {busy ? t("Checking…") : t("Check that it works")}
+          <Button
+            size="lg"
+            busy={busy}
+            busyLabel={t("Checking…")}
+            onClick={check}
+            variant="primary"
+          >
+            {t("Check that it works")}
           </Button>
         </>
       ),
@@ -554,8 +557,14 @@ export function KeysPage({
             actions: (
               <>
                 {later}
-                <Button size="lg" busy={busy} onClick={check} variant="primary">
-                  {busy ? t("Checking…") : t("Check again")}
+                <Button
+                  size="lg"
+                  busy={busy}
+                  busyLabel={t("Checking…")}
+                  onClick={check}
+                  variant="primary"
+                >
+                  {t("Check again")}
                 </Button>
               </>
             ),

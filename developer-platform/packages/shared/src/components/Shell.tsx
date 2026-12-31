@@ -6,6 +6,7 @@
 import type { ReactNode } from "react";
 import { ROUTES } from "../content/links";
 import { type Lang, localPath } from "../content/locales";
+import { RETURNED_SCRIPT } from "../content/scroll-script";
 import { translator } from "../content/translate";
 import { cn } from "../lib/utils";
 import { Lockup } from "./Lockup";
@@ -95,6 +96,9 @@ export function Shell({
     <div
       className="shell"
       data-console={console || undefined}
+      data-footer={Boolean(footer) || undefined}
+      data-menu={hasMenu || undefined}
+      data-panel={Boolean(panel) || undefined}
       data-plain={!sidebar || undefined}
       data-rail={rail || undefined}
       data-workspace={workspace || undefined}
@@ -139,6 +143,10 @@ export function Shell({
         <main id="main" tabIndex={-1}>
           {children}
         </main>
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: a fixed text of our own
+          dangerouslySetInnerHTML={{ __html: RETURNED_SCRIPT }}
+        />
       </div>
 
       {!sidebar && footer}

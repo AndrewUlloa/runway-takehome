@@ -4,8 +4,6 @@
 import { fill } from "@repo/shared/content/locales";
 
 interface Options {
-  /** How many groups show before "Show older changes" is pressed. */
-  step?: number;
   onChange?: () => void;
 }
 
@@ -13,7 +11,7 @@ const CATEGORY = "type";
 
 /** Shows the items of one category. An item with `data-group` is inside a group,
  * such as a day, which hides when nothing in it shows. */
-export function watchFilters({ step = Infinity, onChange }: Options = {}) {
+export function watchFilters({ onChange }: Options = {}) {
   const buttons = [
     ...document.querySelectorAll<HTMLButtonElement>("[data-filter]"),
   ];
@@ -24,6 +22,8 @@ export function watchFilters({ step = Infinity, onChange }: Options = {}) {
   const older = document.querySelector<HTMLButtonElement>("[data-older]");
   const outline = document.querySelector<HTMLElement>("[data-outline]");
 
+  /** How many groups show before "Show older changes" is pressed. */
+  const step = Number(older?.dataset.step ?? Infinity);
   let limit = step;
   let category = "All";
   const matches = (item: HTMLElement) =>
@@ -54,6 +54,8 @@ export function watchFilters({ step = Infinity, onChange }: Options = {}) {
       empty.hidden = !(none && empty.dataset.empty === category);
     if (older) older.hidden = days.length <= limit;
     if (outline) outline.hidden = none;
+    // Until now, the styles hid the later groups.
+    document.documentElement.dataset.filtered = "";
     onChange?.();
   };
 

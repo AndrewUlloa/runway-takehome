@@ -100,12 +100,13 @@ export const Playground = localized(function Playground({
   return state ? (
     <Workspace
       key="ready"
+      known
       search={location.search}
       start={start}
       state={state}
     />
   ) : (
-    <Workspace search="" start={start} state={emptyState()} />
+    <Workspace known={false} search="" start={start} state={emptyState()} />
   );
 });
 
@@ -115,7 +116,10 @@ function Workspace({
   state,
   search,
   start: startId,
+  known,
 }: {
+  /** False in the page's HTML, before the browser has read the account. */
+  known: boolean;
   state: DemoState;
   search: string;
   start?: string;
@@ -418,7 +422,12 @@ function Workspace({
             : `${credits(cost)} (${dollars(cost / 100)})`}
         </p>
         {(active || !stop) && (
-          <p className="text-secondary text-text-secondary">{creditNote()}</p>
+          <p
+            className="min-h-[2lh] text-secondary text-text-secondary tabular-nums"
+            data-awaiting={!known || undefined}
+          >
+            {creditNote()}
+          </p>
         )}
       </div>
       {runControl}

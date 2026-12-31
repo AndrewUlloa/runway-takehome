@@ -53,12 +53,13 @@ export function UpdatesDialog({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Saving…")}
             form="status-updates"
             size="lg"
             type="submit"
             variant="primary"
           >
-            {busy ? t("Saving…") : failed ? t("Try again") : t("Get updates")}
+            {failed ? t("Try again") : t("Get updates")}
           </Button>
         </>
       }

@@ -9,13 +9,18 @@ import { useDemo } from "@repo/shared/sim/use-demo";
 import { ButtonLink } from "@repo/shared/ui/button";
 import { Plus } from "lucide-react";
 import { useSelectedLayoutSegment } from "next/navigation";
+import { First } from "../FirstPaint";
 import { useNow } from "../playground/hooks";
 import { useQuery } from "./use-query";
 
 /** The smallest phones have no room for the credits. */
 export const PlaygroundCredits = localized(function PlaygroundCredits() {
-  return useDemo()?.account ? (
-    <div className="flex min-w-0 max-[359px]:hidden">
+  const state = useDemo();
+  return !state || state.account ? (
+    <div
+      className="flex min-w-0 max-[359px]:hidden"
+      data-needs={state ? undefined : "account"}
+    >
       <CreditsLink trial />
     </div>
   ) : null;
@@ -24,9 +29,11 @@ export const PlaygroundCredits = localized(function PlaygroundCredits() {
 /** The playground works without an account until the first run. */
 export const PlaygroundKey = localized(function PlaygroundKey() {
   const { t, to } = useText();
-  return useDemo()?.account ? null : (
+  const state = useDemo();
+  return state?.account ? null : (
     <ButtonLink
       className="max-md:hidden"
+      data-without={state ? undefined : "account"}
       href={to(ROUTES.keys)}
       size="lg"
       variant="secondary"
@@ -42,16 +49,20 @@ function CreditsLink({ trial = false }: { trial?: boolean }) {
   const state = useDemo();
   // An open run holds its credits, and gives them back if it fails.
   useNow(state?.runs.some((run) => !isFinished(readTask(run))) ?? false);
-  const funds = state ? balance(state) : { trial: 0, paid: 0 };
+  const funds = state && balance(state);
   return (
     <ButtonLink
-      className="min-w-0 whitespace-normal text-balance text-end max-[389px]:px-1.5 max-[374px]:px-0 lg:min-h-10 lg:rounded-xl lg:border-border-strong lg:bg-action-secondary lg:px-4"
+      className="min-w-0 whitespace-normal text-balance text-end tabular-nums max-[389px]:px-1.5 max-[374px]:px-0 lg:min-h-10 lg:rounded-xl lg:border-border-strong lg:bg-action-secondary lg:px-4"
       href={to(ROUTES.credits)}
     >
       <Plus aria-hidden className="max-lg:hidden" size={16} strokeWidth={1.5} />
-      {trial && funds.paid === 0
-        ? trialCredits(funds.trial)
-        : credits(funds.paid)}
+      {!funds ? (
+        <First word={trial ? "trial" : "credits"} />
+      ) : trial && funds.paid === 0 ? (
+        trialCredits(funds.trial)
+      ) : (
+        credits(funds.paid)
+      )}
       <span className="visually-hidden">{t(", open billing")}</span>
     </ButtonLink>
   );

@@ -4,17 +4,42 @@
   flex: none;
 }
 
-/* The clip is inside the button, so the button's touch area stays whole. */
+/* One cell holds every label, so the button is always as wide as the widest and
+   what stands beside it never moves. */
 .copy-clip {
   position: relative;
-  display: inline-flex;
-  overflow: hidden;
+  display: inline-grid;
+  place-items: center;
 }
 
-.copy-measure {
+.copy-clip > * {
+  grid-area: 1 / 1;
+}
+
+.label-sizes {
+  display: inline-grid;
+  justify-items: center;
+}
+
+.label-shown {
   display: inline-flex;
-  flex: none;
-  width: max-content;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+}
+
+.label-size {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.label-size::before {
+  content: attr(data-label);
+}
+
+.label-size[data-icon] {
+  padding-inline-start: calc(16px + var(--space-6));
 }
 
 .copy-state {
@@ -217,8 +242,14 @@
 
 /* Code wider than its panel. The ends fade while more lies past them, and the
    line shows how much is in view. src/lib/scroll-fade.ts sets the lengths. */
+@media (scripting: enabled) {
+  /* From the first paint, so no scrollbar takes room and then goes away. */
+  .code:not([data-flush]) > .code-panel {
+    scrollbar-width: none;
+  }
+}
+
 .code:not([data-flush]) > .code-panel[data-scrolls] {
-  scrollbar-width: none;
   mask-image: linear-gradient(
     to right,
     transparent,

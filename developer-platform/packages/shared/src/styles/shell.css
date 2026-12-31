@@ -18,7 +18,10 @@
   background: var(--color-bg-base);
 }
 
-.shell:has(> .site-footer) {
+/* The server says what the frame holds. The footer and the menu come after the
+   page in the HTML, so a rule that looks for them would first paint a frame
+   without them, and then move the whole page. */
+.shell[data-footer] {
   --foot: 56px;
 }
 
@@ -270,6 +273,16 @@ a.nav-item {
   outline: none;
 }
 
+/* Each row that arrives can change the width of every column. */
+[data-arriving] main table {
+  visibility: hidden;
+}
+
+/* A page that opens where the reader left it. See content/scroll-script.ts. */
+[data-return-to] .surface > main > * {
+  visibility: hidden;
+}
+
 /* The side padding leaves out the buttons' own 13 px, so their words line up
    with the header, and the globe ends where the panel does. */
 .site-footer {
@@ -301,7 +314,7 @@ a.nav-item {
 /* With a sidebar, the footer is the foot of that column. It stays in view while
    the links above it scroll, and the page gets the whole height. */
 @media (width >= 1024px) {
-  .shell:has(> .sidebar + .site-footer) {
+  .shell[data-footer]:not([data-plain]) {
     --foot: var(--gutter);
     grid-template-rows: var(--header) minmax(0, 1fr) auto;
   }
@@ -550,11 +563,11 @@ a.nav-item {
 /* Tablets keep only the tab they are on. The rest is in the menu. */
 @media (width < 1024px) {
   /* The menu has what the footer has, where a page has that menu. */
-  .shell:has(> .menu-panel) {
+  .shell[data-menu] {
     --foot: var(--gutter);
   }
 
-  .shell:has(> .menu-panel) > .site-footer {
+  .shell[data-menu] > .site-footer {
     display: none;
   }
 

@@ -39,15 +39,12 @@ export function DisableKey({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Disabling…")}
             onClick={() => save(onDone)}
             size="lg"
             variant="danger"
           >
-            {busy
-              ? t("Disabling…")
-              : failed
-                ? t("Try again")
-                : t("Disable key")}
+            {failed ? t("Try again") : t("Disable key")}
           </Button>
         </>
       }

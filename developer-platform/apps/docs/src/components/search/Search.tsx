@@ -9,7 +9,6 @@ import {
   CodeXml,
   FileText,
   Layers,
-  LoaderCircle,
   type LucideIcon,
   Rss,
   Search as SearchIcon,
@@ -25,7 +24,6 @@ import {
   useMemo,
   useRef,
   useState,
-  useSyncExternalStore,
 } from "react";
 import { flushSync } from "react-dom";
 import {
@@ -49,23 +47,10 @@ const ICONS: Record<Group, LucideIcon> = {
   Releases: Rss,
 };
 
-/** The first three of these that the site has. */
-const START = [
-  ROUTES.quickstart,
-  "/guides/choose-a-model",
-  "/guides/go-live",
-  ROUTES.playground,
-  ROUTES.keys,
-];
+/** The rows that stand for results while the index loads. */
+const WAITING = ["a", "b", "c", "d", "e", "f"];
 
 const isMac = () => /mac|iphone|ipad/i.test(navigator.platform);
-const never = () => () => undefined;
-const useShortcut = () =>
-  useSyncExternalStore(
-    never,
-    () => (isMac() ? "⌘K" : "Ctrl K"),
-    () => "",
-  );
 const matchesShortcut = (event: KeyboardEvent) =>
   !(event.altKey || event.shiftKey || event.repeat) &&
   (isMac() ? event.metaKey && !event.ctrlKey : event.ctrlKey) &&
@@ -81,7 +66,15 @@ interface Section {
 
 /** The search button in the header, and the dialog it opens. Everything runs in
  * the browser, over a file that the build makes. */
-export function Search({ words }: { words?: Words }) {
+export function Search({
+  words,
+  start,
+}: {
+  words?: Words;
+  /** What the list has before anyone types. It comes with the page, so it's
+   * there the moment the dialog opens. */
+  start: readonly Entry[];
+}) {
   const text = useText(words);
   const { t, to } = text;
   const [open, setOpen] = useState(false);
@@ -96,7 +89,6 @@ export function Search({ words }: { words?: Words }) {
   const [recent, setRecent] = useState<readonly Entry[]>([]);
   const input = useRef<HTMLInputElement>(null);
   const list = useRef<HTMLDivElement>(null);
-  const shortcut = useShortcut();
 
   const load = useCallback(async () => {
     setIndex("loading");
@@ -151,23 +143,18 @@ export function Search({ words }: { words?: Words }) {
   );
 
   const sections = useMemo((): Section[] => {
-    if (typeof index !== "object") return [];
     if (asked)
       return (results?.groups ?? []).map(({ group, entries }) => ({
         title: t(group),
         entries,
       }));
-    const byPath = new Map(index.map(({ entry }) => [entry.path, entry]));
-    const start = START.flatMap(
-      (path) => byPath.get(to(path)) ?? byPath.get(path) ?? [],
-    ).slice(0, 3);
     return [
       ...(recent.length
         ? [{ title: t("Recent"), Icon: Clock, entries: recent }]
         : []),
       { title: t("Start here"), entries: start },
     ];
-  }, [asked, index, recent, results, t, to]);
+  }, [asked, recent, results, start, t]);
   const rows = sections.flatMap(({ entries }) => entries);
 
   const change = (next: string) => {
@@ -236,7 +223,14 @@ export function Search({ words }: { words?: Words }) {
       >
         <SearchIcon {...icon} />
         <span>{t("Search")}</span>
-        <kbd aria-hidden>{shortcut}</kbd>
+        {/* The page can't know the keyboard, so it has both. A script in the head
+            picks one before the first paint. */}
+        <kbd aria-hidden data-for="mac">
+          ⌘K
+        </kbd>
+        <kbd aria-hidden data-for="other">
+          Ctrl K
+        </kbd>
       </Dialog.Trigger>
       <Dialog.Portal>
         <Dialog.Backdrop className="search-backdrop" />
@@ -271,17 +265,18 @@ export function Search({ words }: { words?: Words }) {
               type="text"
               value={query}
             />
-            {query && (
-              <Button
-                aria-label={t("Clear search")}
-                onClick={() => {
-                  change("");
-                  input.current?.focus();
-                }}
-              >
-                {t("Clear")}
-              </Button>
-            )}
+            {/* It keeps its place while it's hidden, so the field stays as wide
+                as it is. */}
+            <Button
+              aria-label={t("Clear search")}
+              className={query ? undefined : "invisible"}
+              onClick={() => {
+                change("");
+                input.current?.focus();
+              }}
+            >
+              {t("Clear")}
+            </Button>
             <Dialog.Close
               aria-label={t("Close search")}
               render={<Button size="icon" />}
@@ -291,34 +286,7 @@ export function Search({ words }: { words?: Words }) {
           </div>
 
           <List refTo={list}>
-            {index === "loading" && (
-              <Note
-                Icon={LoaderCircle}
-                spinning
-                text={t("You can start typing now.")}
-                title={t("Loading search")}
-              />
-            )}
-            {index === "failed" && (
-              <Note
-                Icon={TriangleAlert}
-                text={t(
-                  "Check your connection, then try again. The page list still works.",
-                )}
-                title={t("Search did not load")}
-              >
-                <Button
-                  onClick={() => {
-                    load();
-                    input.current?.focus();
-                  }}
-                  size="lg"
-                  variant="secondary"
-                >
-                  {t("Try again")}
-                </Button>
-              </Note>
-            )}
+            {index === "loading" && <Waiting shown={Boolean(asked)} t={t} />}
             {asked && results?.count === 0 && (
               <Note
                 Icon={SearchX}
@@ -364,6 +332,26 @@ export function Search({ words }: { words?: Words }) {
               sections={sections}
               title={t("Search the docs")}
             />
+            {index === "failed" && (
+              <Note
+                Icon={TriangleAlert}
+                text={t(
+                  "Check your connection, then try again. The page list still works.",
+                )}
+                title={t("Search did not load")}
+              >
+                <Button
+                  onClick={() => {
+                    load();
+                    input.current?.focus();
+                  }}
+                  size="lg"
+                  variant="secondary"
+                >
+                  {t("Try again")}
+                </Button>
+              </Note>
+            )}
           </List>
 
           <div className="search-foot">
@@ -415,27 +403,51 @@ function List({
   );
 }
 
+/** Stands in for the results, a row for a row. */
+function Waiting({ shown, t }: { shown: boolean; t: Text["t"] }) {
+  return (
+    <div role="status">
+      <p className="visually-hidden">
+        {t("Loading search")}. {t("You can start typing now.")}
+      </p>
+      {shown && (
+        <div aria-hidden className="search-waiting">
+          <p className="search-group">
+            <span />
+          </p>
+          {WAITING.map((row) => (
+            <div className="search-row" key={row}>
+              <span />
+              <span>
+                <span className="search-title">
+                  <span />
+                </span>
+                <span className="search-text">
+                  <span />
+                </span>
+              </span>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 function Note({
   Icon,
   title,
   text,
-  spinning,
   children,
 }: {
   Icon: LucideIcon;
   title: string;
   text: string;
-  spinning?: boolean;
   children?: ReactNode;
 }) {
   return (
-    <div className="search-note" data-loading={spinning} role="status">
-      <Icon
-        {...icon}
-        className={
-          spinning ? "animate-spin motion-reduce:animate-none" : undefined
-        }
-      />
+    <div className="search-note" role="status">
+      <Icon {...icon} />
       <div>
         <p>{title}</p>
         <p>{text}</p>

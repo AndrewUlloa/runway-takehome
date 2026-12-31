@@ -16,6 +16,7 @@ import { suggestions } from "../content/ask";
 import { suggestionsFor } from "../content/ask-suggestions";
 import { findPage, resolve } from "../content/pages";
 import { SITE_NAV, type SiteTab } from "../content/site-nav";
+import { startFor } from "../search";
 import Base from "./Base.astro";
 
 interface Props {
@@ -51,6 +52,14 @@ const home = resolve(ROUTES.home, lang) ?? localPath(ROUTES.quickstart, lang);
 ---
 
 <Base {...Astro.props}>
+<script is:inline>
+    try {
+      // Left open on the last page. This runs before any of the page is drawn,
+      // so the page never takes the panel's room first.
+      if (sessionStorage.getItem("runway-dev-concept:ask-open") !== null)
+        document.documentElement.setAttribute("data-ask-open", "");
+    } catch {}
+  </script>
 <Shell lang={lang} home={home} navLabel={t("Docs")} plain={!hasSidebar}>
   <Fragment slot="header">
     <nav class="site-nav" aria-label={t("Site")}>
@@ -61,7 +70,7 @@ const home = resolve(ROUTES.home, lang) ?? localPath(ROUTES.quickstart, lang);
           : <span>{t(label)}</span>;
       })}
     </nav>
-    <div class="search-trigger"><Search client:load words={wordsFor(lang, "shared", "search")} /></div>
+    <div class="search-trigger"><Search client:load start={startFor(lang)} words={wordsFor(lang, "shared", "search")} /></div>
     <div class="ask-trigger"><AskButton client:load words={askWords} /></div>
     <div class="site-actions">
       {/* Translated tabs need the room on small laptops, and the footer has this link too. */}
@@ -83,13 +92,6 @@ const home = resolve(ROUTES.home, lang) ?? localPath(ROUTES.quickstart, lang);
     {t("Get an API key")}
   </a>
   <div class="ask-column" slot="panel">
-    <script is:inline>
-      try {
-        // Left open on the last page. This runs before the page paints.
-        if (sessionStorage.getItem("runway-dev-concept:ask-open") !== null)
-          document.documentElement.setAttribute("data-ask-open", "");
-      } catch {}
-    </script>
     <AskPanel client:load page={page?.title} prepared={suggestions(lang)} suggestions={suggestionsFor(page, lang)} words={askWords} />
   </div>
   {versions.length > 1 && (

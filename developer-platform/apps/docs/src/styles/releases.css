@@ -48,6 +48,20 @@
   background: currentcolor;
 }
 
+/* The HTML has every change. With scripts on, the later days are left out from
+   the first paint and not once the script has loaded. See lib/filters.ts. */
+@media (scripting: enabled) {
+  html:not([data-filtered]) [data-later] {
+    display: none;
+  }
+}
+
+@media (scripting: none) {
+  [data-older] {
+    display: none;
+  }
+}
+
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -56,9 +70,8 @@
 }
 
 .filter {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-6);
+  display: inline-grid;
+  place-items: center;
   min-height: var(--size-control-m);
   padding-inline: var(--space-12);
   border: 1px solid var(--color-control-border-accessible);
@@ -68,6 +81,28 @@
   font: inherit;
   font-size: var(--text-secondary);
   cursor: pointer;
+}
+
+.filter > span {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* Keeps room for the check and the bolder label of a pressed button, so the
+   others stay in place when it's pressed. */
+.filter > span,
+.filter::after {
+  grid-area: 1 / 1;
+}
+
+.filter::after {
+  content: attr(data-label);
+  height: 0;
+  padding-inline-start: calc(16px + var(--space-6));
+  overflow: hidden;
+  font-weight: var(--font-weight-medium);
+  visibility: hidden;
 }
 
 .filter svg {

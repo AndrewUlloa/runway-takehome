@@ -194,18 +194,17 @@ export const CloseDialog = localized(function CloseDialog({
             aria-describedby="close-name-hint"
             blocked={busy || !matches || !online}
             busy={busy}
+            busyLabel={t("Closing…")}
             form="close-form"
             size="lg"
             type="submit"
             variant="danger"
           >
-            {busy
-              ? t("Closing…")
-              : failed
-                ? t("Try again")
-                : team
-                  ? t("Close {organization}", { organization })
-                  : t("Close account")}
+            {failed
+              ? t("Try again")
+              : team
+                ? t("Close {organization}", { organization })
+                : t("Close account")}
           </Button>
         </>
       ),

@@ -163,11 +163,12 @@ export function MemberDialog({
       <Button
         blocked={busy || !online || off}
         busy={busy}
+        busyLabel={working}
         onClick={onClick}
         size="lg"
         variant={danger ? "danger" : "primary"}
       >
-        {busy ? working : failed ? t("Try again") : label}
+        {failed ? t("Try again") : label}
       </Button>
     </>
   );

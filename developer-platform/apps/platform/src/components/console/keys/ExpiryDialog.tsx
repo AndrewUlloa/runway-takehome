@@ -134,12 +134,13 @@ function Change({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Saving…")}
             form="expiry-form"
             size="lg"
             type="submit"
             variant="primary"
           >
-            {busy ? t("Saving…") : problem ? t("Try again") : t("Save expiry")}
+            {problem ? t("Try again") : t("Save expiry")}
           </Button>
         </>
       }

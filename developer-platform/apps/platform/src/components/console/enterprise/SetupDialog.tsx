@@ -41,11 +41,12 @@ export function SetupDialog({
       <Button
         blocked={busy || !online}
         busy={busy}
+        busyLabel={working}
         onClick={submit}
         size="lg"
         variant="primary"
       >
-        {busy ? working : failed ? t("Try again") : label}
+        {failed ? t("Try again") : label}
       </Button>
     </>
   );

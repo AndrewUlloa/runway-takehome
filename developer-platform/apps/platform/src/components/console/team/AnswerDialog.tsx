@@ -109,11 +109,12 @@ export function AnswerDialog({
       <Button
         blocked={busy || !online || off}
         busy={busy}
+        busyLabel={working}
         onClick={onClick}
         size="lg"
         variant="primary"
       >
-        {busy ? working : failed || declined ? t("Try again") : label}
+        {failed || declined ? t("Try again") : label}
       </Button>
     </>
   );

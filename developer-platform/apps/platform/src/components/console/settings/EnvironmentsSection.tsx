@@ -171,12 +171,13 @@ export function EnvironmentsSection({
         <Button
           blocked={busy || !online}
           busy={busy}
+          busyLabel={working}
           form="environment-form"
           size="lg"
           type="submit"
           variant="primary"
         >
-          {busy ? working : failed ? t("Try again") : idle}
+          {failed ? t("Try again") : idle}
         </Button>
       </>
     ),
@@ -250,11 +251,12 @@ export function EnvironmentsSection({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Removing…")}
             onClick={remove}
             size="lg"
             variant="danger"
           >
-            {busy ? t("Removing…") : failed ? t("Try again") : t("Remove")}
+            {failed ? t("Try again") : t("Remove")}
           </Button>
         </>
       ),

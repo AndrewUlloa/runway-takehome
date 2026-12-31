@@ -3,12 +3,20 @@ import "@repo/shared/styles/fonts.css";
 import "../styles/app.css";
 import { type Lang, LOCALES } from "@repo/shared/content/locales";
 import {
+  ARRIVING_SCRIPT,
+  RETURN_SCRIPT,
+} from "@repo/shared/content/scroll-script";
+import {
   SHELL_MOVE_SCRIPT,
   SHELL_MOVE_STYLE,
 } from "@repo/shared/content/shell-move-script";
 import type { Card } from "@repo/shared/content/social";
-import { THEME_SCRIPT } from "@repo/shared/content/theme-script";
+import {
+  KEYBOARD_SCRIPT,
+  THEME_SCRIPT,
+} from "@repo/shared/content/theme-script";
 import { translator } from "@repo/shared/content/translate";
+import { FontLinks } from "@repo/shared/FontLinks";
 import { Head } from "@repo/shared/Head";
 import { ANDROID_VIEWPORT } from "@repo/shared/lib/keyboard";
 import { findPage } from "../content/pages";
@@ -31,8 +39,12 @@ const { title, description, lang = "en", card } = Astro.props;
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script is:inline set:html={ANDROID_VIEWPORT} />
+    <FontLinks />
     <Head page={findPage(Astro.url.pathname)} title={title} description={description} card={card} />
     <script is:inline set:html={THEME_SCRIPT} />
+    <script is:inline set:html={KEYBOARD_SCRIPT} />
+    <script is:inline set:html={ARRIVING_SCRIPT} />
+    <script is:inline set:html={RETURN_SCRIPT} />
     <style is:inline set:html={SHELL_MOVE_STYLE}></style>
     <script is:inline set:html={SHELL_MOVE_SCRIPT} />
     {/* The first paint waits for the panel, so the last page's can move to it. */}

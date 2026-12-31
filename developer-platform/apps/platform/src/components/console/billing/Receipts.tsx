@@ -121,12 +121,13 @@ export function ReceiptsDialog({
     <Button
       blocked={busy || !online}
       busy={busy}
+      busyLabel={working}
       form="billing-form"
       size="lg"
       type="submit"
       variant="primary"
     >
-      {busy ? working : failed ? t("Try again") : label}
+      {failed ? t("Try again") : label}
     </Button>
   );
   const form = (act: () => void, title: string, children: ReactNode) => (

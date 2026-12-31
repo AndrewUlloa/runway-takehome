@@ -48,6 +48,7 @@ export function Pilot({ example }: { example: PilotExample }) {
     <Button
       blocked={busy || !online}
       busy={busy}
+      busyLabel={label}
       onClick={() => save(() => setBack(true))}
       size="page"
       variant={variant}

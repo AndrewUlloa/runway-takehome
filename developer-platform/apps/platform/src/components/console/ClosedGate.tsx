@@ -340,6 +340,7 @@ function Closed({
             <Button
               blocked={busy || !online}
               busy={busy}
+              busyLabel={t("Reopening…")}
               onClick={() =>
                 save(() => {
                   setOpen(false);
@@ -350,7 +351,7 @@ function Closed({
               size="lg"
               variant="primary"
             >
-              {busy ? t("Reopening…") : failed ? t("Try again") : t("Reopen")}
+              {failed ? t("Try again") : t("Reopen")}
             </Button>
           </>
         }

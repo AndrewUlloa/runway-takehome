@@ -141,17 +141,16 @@ export function HookForm({
         <Button
           blocked={!online || busy}
           busy={busy}
+          busyLabel={busyLabel}
           size="page"
           type="submit"
           variant="primary"
         >
-          {busy
-            ? busyLabel
-            : failed
-              ? t("Try again")
-              : hook
-                ? t("Save changes")
-                : t("Create webhook")}
+          {failed
+            ? t("Try again")
+            : hook
+              ? t("Save changes")
+              : t("Create webhook")}
         </Button>
         <Button blocked={busy} onClick={onCancel} size="page" variant="ghost">
           {t("Cancel")}

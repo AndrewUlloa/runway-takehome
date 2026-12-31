@@ -119,11 +119,12 @@ export function AppealForm({
           <Button
             blocked={!online || busy}
             busy={busy}
+            busyLabel={t("Sending…")}
             size="lg"
             type="submit"
             variant="primary"
           >
-            {busy ? t("Sending…") : failed ? t("Try again") : t("Send appeal")}
+            {failed ? t("Try again") : t("Send appeal")}
           </Button>
           <Button blocked={busy} onClick={onCancel} size="lg" variant="ghost">
             {t("Cancel")}
@@ -175,12 +176,13 @@ export function AnswerForm({ onSent }: { onSent: () => void }) {
         <Button
           blocked={!online || busy}
           busy={busy}
+          busyLabel={t("Sending…")}
           className="max-md:w-full"
           size="lg"
           type="submit"
           variant="primary"
         >
-          {busy ? t("Sending…") : failed ? t("Try again") : t("Send answer")}
+          {failed ? t("Try again") : t("Send answer")}
         </Button>
         <p className="visually-hidden" role="status">
           {busy ? t("Sending…") : ""}

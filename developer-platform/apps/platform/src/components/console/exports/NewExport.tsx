@@ -132,18 +132,17 @@ export function NewExport({
             aria-describedby="export-size"
             blocked={busy || !online || large}
             busy={busy}
+            busyLabel={t("Starting…")}
             form="new-export"
             size="lg"
             type="submit"
             variant="primary"
           >
-            {busy
-              ? t("Starting…")
-              : failed || problem
-                ? t("Try again")
-                : split
-                  ? t("Prepare {files} files", about)
-                  : t("Prepare export")}
+            {failed || problem
+              ? t("Try again")
+              : split
+                ? t("Prepare {files} files", about)
+                : t("Prepare export")}
           </Button>
         </>
       }

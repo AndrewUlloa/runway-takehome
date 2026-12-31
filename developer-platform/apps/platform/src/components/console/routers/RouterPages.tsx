@@ -244,15 +244,12 @@ function Pages({
             <Button
               blocked={busy || !online}
               busy={busy}
+              busyLabel={t("Deleting…")}
               onClick={remove}
               size="lg"
               variant="danger"
             >
-              {busy
-                ? t("Deleting…")
-                : failed
-                  ? t("Try again")
-                  : t("Delete router")}
+              {failed ? t("Try again") : t("Delete router")}
             </Button>
           </>
         }

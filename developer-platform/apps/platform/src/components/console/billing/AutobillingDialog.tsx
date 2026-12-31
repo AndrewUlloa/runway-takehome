@@ -235,18 +235,13 @@ export function AutobillingDialog({
             aria-describedby={DIALOG_TERMS}
             blocked={busy || !online}
             busy={busy}
+            busyLabel={paying ? t("Paying {total}…", { total }) : t("Saving…")}
             form="autobilling-form"
             size="lg"
             type="submit"
             variant="primary"
           >
-            {paying
-              ? t("Paying {total}…", { total })
-              : busy
-                ? t("Saving…")
-                : failed || declined
-                  ? t("Try again")
-                  : label}
+            {failed || declined ? t("Try again") : label}
           </Button>
         </>
       ),
@@ -453,11 +448,12 @@ export function AutobillingDialog({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Saving…")}
             onClick={turnOff}
             size="lg"
             variant="danger"
           >
-            {busy ? t("Saving…") : failed ? t("Try again") : t("Turn off")}
+            {failed ? t("Try again") : t("Turn off")}
           </Button>
         </>
       ),

@@ -5,6 +5,7 @@ import { cn } from "@repo/shared/lib/utils";
 import { buttonVariants } from "@repo/shared/ui/button-variants";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { FirstPaint } from "../FirstPaint";
 import { PlatformShell } from "../PlatformShell";
 import { AccountMenu } from "./AccountMenu";
 import { ClosedGate } from "./ClosedGate";
@@ -60,6 +61,7 @@ export function ConsoleShell({
         <noscript>
           {t("This demo needs JavaScript, because it runs in your browser.")}
         </noscript>
+        <FirstPaint words={words} />
         <CreditsNotice words={wordsFor(lang, "shared", "console")} />
         <ClosedGate words={words}>{children}</ClosedGate>
       </div>

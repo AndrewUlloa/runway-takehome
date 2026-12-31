@@ -26,12 +26,26 @@ import { ChevronsUpDown, Plus } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
+import { First } from "../../FirstPaint";
 import { useOnline } from "../../playground/hooks";
 import { overviewOf } from "../team/roles";
 import { setQuery } from "../use-query";
 
 const REQUEST_MS = 900;
 const TRIGGER = "project-switcher";
+
+/** As wide as the names the last page had. */
+const Waiting = () => (
+  <>
+    <span aria-hidden className="project-organization" data-needs="team">
+      <First word="organization" />/
+    </span>
+    <span aria-hidden className="project" data-needs="account">
+      <First word="project" />
+      <ChevronsUpDown size={16} strokeWidth={1.5} />
+    </span>
+  </>
+);
 
 /** The project in the header, and every page below it. */
 export const ProjectSwitcher = localized(function ProjectSwitcher() {
@@ -45,7 +59,8 @@ export const ProjectSwitcher = localized(function ProjectSwitcher() {
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
   const created = useRef(false);
-  if (!state?.account) return null;
+  if (!state) return <Waiting />;
+  if (!state.account) return null;
 
   const projects = projectsOf(state);
   const current = currentProject(state);
@@ -169,16 +184,13 @@ export const ProjectSwitcher = localized(function ProjectSwitcher() {
             <Button
               blocked={busy || !online}
               busy={busy}
+              busyLabel={t("Creating…")}
               form="project-form"
               size="lg"
               type="submit"
               variant="primary"
             >
-              {busy
-                ? t("Creating…")
-                : failed
-                  ? t("Try again")
-                  : t("Create project")}
+              {failed ? t("Try again") : t("Create project")}
             </Button>
           </>
         }

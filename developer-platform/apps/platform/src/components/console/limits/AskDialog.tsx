@@ -136,12 +136,13 @@ export function AskDialog({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Sending…")}
             form="ask-form"
             size="lg"
             type="submit"
             variant="primary"
           >
-            {busy ? t("Sending…") : failed ? t("Try again") : t("Send request")}
+            {failed ? t("Try again") : t("Send request")}
           </Button>
         </>
       }
@@ -284,6 +285,7 @@ export function RequestDialog({
             <Button
               blocked={busy || !online}
               busy={busy}
+              busyLabel={t("Withdrawing…")}
               onClick={() =>
                 save(() => {
                   update((state) => ({ ...state, limitRequest: null }));
@@ -293,11 +295,7 @@ export function RequestDialog({
               size="lg"
               variant="danger"
             >
-              {busy
-                ? t("Withdrawing…")
-                : failed
-                  ? t("Try again")
-                  : t("Withdraw request")}
+              {failed ? t("Try again") : t("Withdraw request")}
             </Button>
           </>
         }

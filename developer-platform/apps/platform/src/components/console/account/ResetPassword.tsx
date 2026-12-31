@@ -92,8 +92,14 @@ export const ResetPassword = localized(function ResetPassword() {
           value={SAMPLE_EMAIL}
         />
         <div className="stack">
-          <Button busy={busy} size="lg" type="submit" variant="primary">
-            {busy ? t("Sending…") : t("Send reset link")}
+          <Button
+            busy={busy}
+            busyLabel={t("Sending…")}
+            size="lg"
+            type="submit"
+            variant="primary"
+          >
+            {t("Send reset link")}
           </Button>
           {back}
         </div>
@@ -151,8 +157,14 @@ export const ResetPassword = localized(function ResetPassword() {
           )}
           label={t("New password")}
         />
-        <Button busy={busy} size="lg" type="submit" variant="primary">
-          {busy ? t("Saving…") : t("Save password")}
+        <Button
+          busy={busy}
+          busyLabel={t("Saving…")}
+          size="lg"
+          type="submit"
+          variant="primary"
+        >
+          {t("Save password")}
         </Button>
         <p className="visually-hidden" role="status">
           {busy ? t("Saving…") : ""}
@@ -172,11 +184,12 @@ export const ResetPassword = localized(function ResetPassword() {
         <div className="stack">
           <Button
             busy={busy}
+            busyLabel={t("Sending…")}
             onClick={() => wait(() => setMoved("sent"))}
             size="lg"
             variant="primary"
           >
-            {busy ? t("Sending…") : t("Send a new link")}
+            {t("Send a new link")}
           </Button>
           {back}
         </div>

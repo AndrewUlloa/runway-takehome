@@ -210,6 +210,7 @@ export function useInviting({
               aria-label={t("Send again to {email}", { email: one.email })}
               blocked={!online || busy !== ""}
               busy={busy === one.id && !ended}
+              busyLabel={ended ? undefined : t("Send again")}
               onClick={() => again(one)}
               size="page"
               variant={ended ? "primary" : "secondary"}

@@ -70,10 +70,46 @@
   text-wrap: pretty;
 }
 
-.analytics-loading {
-  margin: 0;
-  color: var(--color-text-secondary);
-  animation: search-late 1ms 200ms both;
+/* One page's numbers need its address, which only the browser has. */
+[data-one-page] .analytics:not([data-ready]) {
+  visibility: hidden;
+}
+
+/* The tiles have the lines of real ones, with a bar in each. The rest of the
+   window stays free, because the numbers fill more than that. */
+.analytics-waiting {
+  min-height: 100vh;
+}
+
+.analytics-waiting .tiles > div > * {
+  display: flex;
+  align-items: center;
+}
+
+.analytics-waiting .tiles > div > *::before {
+  content: "";
+  width: var(--bar);
+  height: 10px;
+  border-radius: var(--radius-full);
+  background: var(--color-bg-tertiary);
+}
+
+.analytics-waiting strong {
+  --bar: 40%;
+  height: var(--text-heading-3--line-height);
+}
+
+.analytics-waiting .tile-name,
+.analytics-waiting .tile-note {
+  --bar: 64%;
+  height: var(--text-secondary--line-height);
+}
+
+.analytics-waiting .chart-frame {
+  height: 284px;
+  margin-block-start: var(--space-48);
+  border-radius: var(--radius-3xl);
+  background: var(--color-bg-secondary);
 }
 
 .analytics-foot {
@@ -88,6 +124,10 @@
 }
 
 .analytics .callout + .tiles {
+  margin-block-start: var(--space-24);
+}
+
+.analytics section + .callout {
   margin-block-start: var(--space-24);
 }
 
@@ -420,6 +460,15 @@
   border-collapse: collapse;
 }
 
+/* The columns keep their widths when a filter changes the numbers. */
+.analytics-table:not([data-plain]) {
+  table-layout: fixed;
+}
+
+.analytics-table:not([data-plain]) thead th:first-child {
+  width: 30%;
+}
+
 .analytics-table :is(th, td) {
   padding: var(--space-12) 0 var(--space-12) var(--space-24);
   border-block-end: 1px solid var(--color-border-default);
@@ -443,7 +492,7 @@
   color: var(--color-text-secondary);
   font-size: var(--text-secondary);
   font-weight: inherit;
-  white-space: nowrap;
+  vertical-align: bottom;
 }
 
 .analytics-table th > span {

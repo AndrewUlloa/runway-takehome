@@ -273,11 +273,12 @@ function Opened({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Sending…")}
             size="lg"
             type="submit"
             variant="primary"
           >
-            {busy ? t("Sending…") : t("Ask for a new invitation")}
+            {t("Ask for a new invitation")}
           </Button>
         </form>
         {chooser}
@@ -310,6 +311,7 @@ function Opened({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Ask for an invitation to this address")}
             onClick={() => ask(OTHER)}
             size="lg"
           >
@@ -368,6 +370,7 @@ function Opened({
         <Button
           blocked={busy || !online}
           busy={busy}
+          busyLabel={t("Joining…")}
           onClick={() =>
             save(() => {
               setGone(true);
@@ -378,11 +381,7 @@ function Opened({
           size="lg"
           variant="primary"
         >
-          {busy
-            ? t("Joining…")
-            : failed
-              ? t("Try again")
-              : t("Join {organization}", { organization })}
+          {failed ? t("Try again") : t("Join {organization}", { organization })}
         </Button>
         <ButtonLink
           blocked={busy}

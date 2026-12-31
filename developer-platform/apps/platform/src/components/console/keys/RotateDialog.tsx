@@ -125,16 +125,13 @@ export function RotateDialog({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Creating new key…")}
             form="rotate-form"
             size="lg"
             type="submit"
             variant="primary"
           >
-            {busy
-              ? t("Creating new key…")
-              : problem
-                ? t("Try again")
-                : t("Create new key")}
+            {problem ? t("Try again") : t("Create new key")}
           </Button>
         </>
       ),

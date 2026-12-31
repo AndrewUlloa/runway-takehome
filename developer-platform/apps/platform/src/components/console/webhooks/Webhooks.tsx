@@ -828,16 +828,15 @@ function Pages({ example, state }: { example: Example; state: DemoState }) {
                 <Button
                   blocked={!online || testing || catching}
                   busy={testing}
+                  busyLabel={t("Sending…")}
                   id="send-test"
                   onClick={() => test(one.id)}
                   size="page"
                   variant={main && !off ? "primary" : "secondary"}
                 >
-                  {testing
-                    ? t("Sending…")
-                    : one.deliveries[0]?.event === "test"
-                      ? t("Send another test")
-                      : t("Send a test")}
+                  {one.deliveries[0]?.event === "test"
+                    ? t("Send another test")
+                    : t("Send a test")}
                 </Button>
                 {paused && (
                   <>

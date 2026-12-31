@@ -120,15 +120,12 @@ export function NewRouter({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Creating…")}
             size="lg"
             type="submit"
             variant="primary"
           >
-            {busy
-              ? t("Creating…")
-              : failed
-                ? t("Try again")
-                : t("Create router")}
+            {failed ? t("Try again") : t("Create router")}
           </Button>
           <Button blocked={busy} onClick={onCancel} size="lg" variant="ghost">
             {t("Cancel")}

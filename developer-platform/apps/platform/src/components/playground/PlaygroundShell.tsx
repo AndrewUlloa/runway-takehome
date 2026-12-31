@@ -6,6 +6,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { ClosedGate } from "../console/ClosedGate";
 import { PlaygroundCredits, PlaygroundKey } from "../console/HeaderState";
+import { FirstPaint } from "../FirstPaint";
 import { PlatformShell } from "../PlatformShell";
 import { PlaygroundNav, type Section } from "./PlaygroundNav";
 
@@ -66,6 +67,7 @@ export function PlaygroundShell({ lang, route, section, children }: Props) {
       sidebar={nav}
       workspace
     >
+      <FirstPaint words={wordsFor(lang)} />
       <noscript>
         <p className="p-(--space-panel-padding)">
           {t("This demo needs JavaScript, because it runs in your browser.")}

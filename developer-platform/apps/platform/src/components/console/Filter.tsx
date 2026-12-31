@@ -129,7 +129,6 @@ export function EnvironmentFilter({
   const { t } = useText();
   const environment = useEnvironment();
   const state = useDemo();
-  if (!state) return null;
   return (
     <Filter
       disabled={disabled}
@@ -137,11 +136,13 @@ export function EnvironmentFilter({
       onChange={(next) => setQuery({ environment: next === ALL ? null : next })}
       options={[
         { value: ALL, label: t("All environments") },
-        ...environmentsOf(state, currentProject(state).id, t)
-          .reverse()
-          .map(({ id, name }) => ({ value: id, label: name })),
+        ...(state
+          ? environmentsOf(state, currentProject(state).id, t)
+              .reverse()
+              .map(({ id, name }) => ({ value: id, label: name }))
+          : []),
       ]}
-      value={environment ?? ALL}
+      value={(state && environment) ?? ALL}
       variant={variant}
     />
   );

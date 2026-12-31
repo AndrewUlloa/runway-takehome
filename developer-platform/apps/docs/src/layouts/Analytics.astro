@@ -12,6 +12,7 @@ import { Analytics } from "../components/analytics/Analytics";
 import AnalyticsNav from "../components/analytics/AnalyticsNav.astro";
 import { Search } from "../components/search/Search";
 import { SITE_NAV } from "../content/site-nav";
+import { startFor } from "../search";
 import Base from "./Base.astro";
 
 interface Props {
@@ -28,7 +29,7 @@ const { title, summary } = VIEWS[view];
       <nav class="site-nav" aria-label="Site">
         {SITE_NAV.map(({ label, path }) => <a href={path}>{label}</a>)}
       </nav>
-      <div class="search-trigger"><Search client:load /></div>
+      <div class="search-trigger"><Search client:load start={startFor("en")} /></div>
       <div class="site-actions">
         <a class={buttonVariants()} data-slot="button" href={ROUTES.playground}>
           Playground
@@ -39,6 +40,10 @@ const { title, summary } = VIEWS[view];
     </Fragment>
     <AnalyticsNav slot="sidebar" view={view} />
     <AnalyticsNav slot="menu" view={view} />
+    <script is:inline>
+      if (new URLSearchParams(location.search).has("page"))
+        document.documentElement.setAttribute("data-one-page", "");
+    </script>
     <Analytics client:load view={view} />
     <ThemeSwitch client:load slot="theme-switch" />
   </Shell>

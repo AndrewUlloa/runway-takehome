@@ -10,6 +10,7 @@ import { Button, ButtonLink } from "@repo/shared/ui/button";
 import { Dialog } from "@repo/shared/ui/dialog";
 import { type ReactNode, useRef, useState } from "react";
 import { ExampleChooser } from "../console/ExampleChooser";
+import { Loading } from "../console/Message";
 import { useQuery } from "../console/use-query";
 import { LINKS } from "../terms";
 import { AppealDialog, CounterNoticeDialog } from "./AnswerDialogs";
@@ -54,7 +55,7 @@ export const Decision = localized(function Decision() {
   const state = useDemo();
   const chosen = query.get("example");
   const example = EXAMPLES.find((one) => one === chosen) ?? "removed";
-  if (!state) return null;
+  if (!state) return <Loading />;
   const own = removedLinks(state).find(({ id }) => id === query.get("page"));
   const viewer = viewerOf(state);
   return own ? (

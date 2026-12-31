@@ -143,12 +143,15 @@ export function ModelList({ rows, kinds, label, words }: Props) {
           <button
             aria-pressed={kind === option}
             className="filter"
+            data-label={option ?? t("All")}
             key={option ?? "all"}
             onClick={() => choose(option)}
             type="button"
           >
-            <Check aria-hidden size={16} strokeWidth={1.5} />
-            {option ?? t("All")}
+            <span>
+              <Check aria-hidden size={16} strokeWidth={1.5} />
+              {option ?? t("All")}
+            </span>
           </button>
         ))}
       </fieldset>

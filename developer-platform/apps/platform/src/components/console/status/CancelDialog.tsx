@@ -41,15 +41,12 @@ export function CancelDialog({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Canceling…")}
             onClick={() => save(onDone)}
             size="lg"
             variant="danger"
           >
-            {busy
-              ? t("Canceling…")
-              : failed
-                ? t("Try again")
-                : t("Cancel tasks")}
+            {failed ? t("Try again") : t("Cancel tasks")}
           </Button>
         </>
       }

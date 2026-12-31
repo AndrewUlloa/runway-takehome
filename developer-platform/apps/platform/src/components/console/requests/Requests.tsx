@@ -15,6 +15,7 @@ import {
 import { matching } from "@repo/shared/sim/console/usage";
 import { Badge } from "@repo/shared/ui/badge";
 import { Button, ButtonLink } from "@repo/shared/ui/button";
+import { LabelSizes } from "@repo/shared/ui/label-sizes";
 import { ChevronRight, Pause, Play } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useOnline } from "../../playground/hooks";
@@ -211,12 +212,19 @@ function RequestList({
           size="page"
           variant="secondary"
         >
-          {pausedAt ? (
-            <Play aria-hidden size={16} strokeWidth={1.5} />
-          ) : (
-            <Pause aria-hidden size={16} strokeWidth={1.5} />
-          )}
-          {pausedAt ? t("Resume updates") : t("Pause updates")}
+          <LabelSizes
+            labels={[t("Resume updates"), t("Pause updates")].map((text) => ({
+              icon: true,
+              text,
+            }))}
+          >
+            {pausedAt ? (
+              <Play aria-hidden size={16} strokeWidth={1.5} />
+            ) : (
+              <Pause aria-hidden size={16} strokeWidth={1.5} />
+            )}
+            {pausedAt ? t("Resume updates") : t("Pause updates")}
+          </LabelSizes>
         </Button>
       </div>
       <p className="visually-hidden" role="status">

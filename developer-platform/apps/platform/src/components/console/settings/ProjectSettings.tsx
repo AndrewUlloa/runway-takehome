@@ -183,16 +183,13 @@ function SettingsPage({
           <Button
             blocked={busy || !matches || !online}
             busy={busy}
+            busyLabel={t("Archiving…")}
             form="archive-form"
             size="lg"
             type="submit"
             variant="danger"
           >
-            {busy
-              ? t("Archiving…")
-              : failed
-                ? t("Try again")
-                : t("Archive project")}
+            {failed ? t("Try again") : t("Archive project")}
           </Button>
         </>
       ),
@@ -246,15 +243,12 @@ function SettingsPage({
           <Button
             blocked={busy || !online}
             busy={busy}
+            busyLabel={t("Restoring…")}
             onClick={restore}
             size="lg"
             variant="primary"
           >
-            {busy
-              ? t("Restoring…")
-              : failed
-                ? t("Try again")
-                : t("Restore project")}
+            {failed ? t("Try again") : t("Restore project")}
           </Button>
         </>
       ),

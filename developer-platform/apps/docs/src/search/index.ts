@@ -139,3 +139,28 @@ export function entriesFor(lang: Lang): Entry[] {
     ...changes,
   ];
 }
+
+/** The first three of these that the site has. */
+const START = [
+  ROUTES.quickstart,
+  "/guides/choose-a-model",
+  "/guides/go-live",
+  ROUTES.playground,
+  ROUTES.keys,
+];
+const starts = new Map<Lang, readonly Entry[]>();
+
+/** What the search dialog lists before anyone types. Every page has it, so it's
+ * made once for each language. */
+export function startFor(lang: Lang) {
+  const made = starts.get(lang);
+  if (made) return made;
+  const byPath = new Map(entriesFor(lang).map((entry) => [entry.path, entry]));
+  const start = START.flatMap(
+    (path) => byPath.get(localPath(path, lang)) ?? byPath.get(path) ?? [],
+  )
+    .slice(0, 3)
+    .map((entry) => ({ ...entry, names: "", words: "" }));
+  starts.set(lang, start);
+  return start;
+}
