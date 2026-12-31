@@ -28,7 +28,7 @@ The public posting, read through two job boards because the original needs a bro
 | Playground, quickstarts and code samples before integration | DOC-1, PLY-1, PLY-4 |
 | New models and endpoints turned into clear interfaces | Model page type and growth rules |
 | Authentication and webhooks explained in developers' terms | Authentication page, KEY flows, INT-1 |
-| Consistency with the rest of Runway | Design system thread. We extend the existing navigation |
+| Consistency with the rest of Runway | [Design system](design-system.md). We extend the existing navigation |
 | Direction and mentoring for other designers | Page types, growth rules, reusable card system |
 | Functional prototypes built with AI tools | The R1 path should be built, not only drawn |
 
@@ -168,7 +168,7 @@ This is the only table of free credit amounts. Other files link here.
 - Permission to use a real person's face or voice is confirmed on every upload.
 - An ID or age check by location is off by default, and appears only when a rule requires it. We keep the result, never the document.
 
-The legal thread's file has the reasoning and sources.
+These are design assumptions, not legal advice.
 
 ## Repeated refusals
 
@@ -212,7 +212,7 @@ If time runs short, R1 and R2 tell the complete story. Gifts are the first thing
 | --- | --- |
 | The signed-in portal matches its public docs. We have not inspected it | Some Proposed items may already exist |
 | An organization layer above projects is acceptable | Keep environments, and drop project comparison |
-| Launch languages are English, Japanese, Korean, French and Brazilian Portuguese. The content thread opened all four translated versions of Runway's marketing site. The app, Help Center and docs are in English only | Another language is added to the same setup |
+| Launch languages are English, Japanese, Korean, French and Brazilian Portuguese. We opened all four translated versions of Runway's marketing site. The app, Help Center and docs are in English only | Another language is added to the same setup |
 | Webhooks are not offered today. We found none in the public docs | INT-1 becomes an improvement instead of new work |
 
 ## Sources

@@ -1,10 +1,10 @@
-# First-call demo
+# Developer platform concept
 
-An independent concept by Andrew Ulloa for Runway's developer platform. Not affiliated with Runway. A person can read the quickstart, create a key, add credits, run a model and copy the matching code.
+The site behind [developer-platform-concept.vercel.app](https://developer-platform-concept.vercel.app), an independent concept by Andrew Ulloa. Not affiliated with Runway. The docs are the finished part. The console and playground are early sketches on sample data.
 
 ## Run locally
 
-Requires Node 24 and pnpm 12.10.1. This is a separate project from Cutroom, with its own lockfile.
+Requires Node 24 and pnpm 12.10.1. Run these from the top of the repository.
 
 ```sh
 cd developer-platform
@@ -63,7 +63,7 @@ Open [localhost:4321](http://localhost:4321). It shows both apps at one address.
 | `/components` | Shared components, for review |
 | `/api` and `/api/image-to-video` | The API reference: a front page and one page for each of the 74 operations, in five languages |
 | `/docs-analytics` | Which pages work, the links in and out of each page, and searches. For the docs team, so the menu and page lists leave it out. Visits, copies, votes and searches are made up, and nothing tracks a reader. The pages and links are real. Anyone with the address can open it, so a real site would need a sign-in |
-| `/blog/rebuilding-the-docs` | A draft post about the redesign. Nothing links to it, and `llms.txt` and the sitemap leave it out |
+| `/blog/rebuilding-the-docs` | The post about the redesign, in English only. The Releases page links to it, and `llms.txt` and the sitemap leave it out |
 
 **Search** opens from the header of every docs page, in the page's language, or with ⌘K or Ctrl+K. It runs in the browser over `/search.json`, which the build makes from the page list, so a new page is found without more work. Nothing typed leaves the page.
 
@@ -75,7 +75,7 @@ To add a release, put its line in `apps/docs/src/releases/changes.ts`. A longer 
 
 ## What is simulated
 
-Everything. The demo never calls Runway, spends credits or asks for a real key.
+Everything in the console and playground. The site never calls Runway, spends credits or asks for a real key. Ask AI is the exception: it can call a real model, as described below.
 
 | File | What it does |
 | --- | --- |
@@ -191,12 +191,10 @@ Screen readers hear "Copied" or "Couldn't copy. Select the text instead."
 
 `packages/shared/src/styles/tokens.css` is a copy of `design-system/tokens.css`. After the design system changes, run `pnpm sync:tokens`.
 
-## Who can open the site
+## Before a public launch
 
-Andrew removed the Vercel login on 29 December 2026, so anyone with the link can open it. Andrew sends the link to people who know it's a concept, so the pages carry no label.
-
-- Keep `noindex` and the crawler rules. Ask Andrew before search engines may list the site, or before the link is posted publicly.
-- Keep the email, password, code and card fields filled in with samples that nobody can edit. Nothing typed elsewhere leaves the browser.
+- Keep `noindex` and the crawler rules while this is a concept.
+- Keep the email, password, code and card fields filled in with samples that nobody can edit, so nobody enters real details.
 
 ## Preview
 

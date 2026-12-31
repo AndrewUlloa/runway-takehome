@@ -26,7 +26,7 @@ jobs:
           - name: developer platform
             folder: developer-platform
           - name: cutroom
-            folder: .
+            folder: cutroom
     defaults:
       run:
         working-directory: ${{ matrix.folder }}

@@ -170,7 +170,7 @@ Enterprise has a contract instead of a prepaid balance, so these flows need thei
 | ENT-3 | Example contract: going over the commitment does not stop calls, and overage is invoiced unless the customer has set a hard cap. Runway's Enterprise terms leave this to each order |
 | ENT-5 | Suspension needs an undisputed fee at least 30 days overdue and at least 10 days' notice. Show both dates |
 
-These are working assumptions, checked by the legal thread against Runway's [Enterprise terms](https://runwayml.com/enterprise-terms). A real contract would decide them.
+These are working assumptions, checked against Runway's [Enterprise terms](https://runwayml.com/enterprise-terms). A real contract would decide them.
 
 ## Warning levels
 

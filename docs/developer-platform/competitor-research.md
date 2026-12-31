@@ -217,7 +217,7 @@ These are recommendations, not findings. Priorities are my judgement.
 | Vercel | The AI Gateway dashboard |
 | Mintlify | The editor and analytics dashboard |
 
-Andrew's own Runway account would settle the Runway gaps. The most useful screens are Playground, Usage and Create key.
+A signed-in Runway account would settle the Runway gaps. The most useful screens are Playground, Usage and Create key.
 
 ## Sources
 

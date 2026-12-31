@@ -30,7 +30,7 @@ Groq measures tokens. Runway sells asynchronous generations, so tokens per secon
 
 ## Navigation
 
-The product thread's information architecture owns the structure. The header holds the project switcher, environment filter, credit balance and one alert slot. The sidebar groups pages by scope.
+The [information architecture](information-architecture.md) owns the structure. The header holds the project switcher, environment filter, credit balance and one alert slot. The sidebar groups pages by scope.
 
 | Page | Main question it answers |
 | --- | --- |
@@ -61,7 +61,7 @@ Environment is a filter in the header on Home, API keys, Usage, Performance and 
 
 ## Customers and views
 
-The brief asks for consumer, pro and enterprise, and for individual and team plans. Those map to three console views. The product thread may rename them.
+The brief asks for consumer, pro and enterprise, and for individual and team plans. Those map to three console views.
 
 | View | Who | Home leads with | Usage grouped by default by | Added or removed |
 | --- | --- | --- | --- | --- |
@@ -402,7 +402,7 @@ We prepare the file, email the person who asked when it's ready, when it fails o
 
 ### Work from the playground
 
-A playground creation can start a new project or join an existing one. The console records its source as Playground. Trial and daily playground credits never appear in the project balance and cannot be spent by an API key. The playground thread owns the daily allowance.
+A playground creation can start a new project or join an existing one. The console records its source as Playground. Trial and daily playground credits never appear in the project balance and cannot be spent by an API key. The daily allowance is set in [playground.md](playground.md).
 
 ## Metrics
 
@@ -478,7 +478,7 @@ The header, sidebar and rounded surface stay still, and only the inside of the s
 
 Menus are our own components on every device: Select for a short list, Combobox for a long one with search, Dropdown menu for actions, and Popover for a small form. A list fades at its edge, by up to 32 px, only where there is more to scroll to. Spacing uses the shared tokens, which set the page gutter to 16, 20 or 24 px and scale between sizes. A page has that gutter as padding on all four sides. On phones the rounded surface also has an 8 px gap at the sides and the bottom. Menus stay inside the surface when a filter button wraps to a new row.
 
-The shell measurements come from the repository's [visual reference](../runway-reference.md). No action or value depends on hover at any size. Controls are 40 px high on touch, with a 44 px hit area, and fields are 44 px high with 16 px text. Close buttons have a 44 by 44 px area. Status changes are announced politely; a suspension or a stop in service is announced assertively. Reduced motion removes the live chart's scrolling and skeleton shimmer.
+The shell measurements come from the repository's [visual reference](../../cutroom/docs/runway-reference.md). No action or value depends on hover at any size. Controls are 40 px high on touch, with a 44 px hit area, and fields are 44 px high with 16 px text. Close buttons have a 44 by 44 px area. Status changes are announced politely; a suspension or a stop in service is announced assertively. Reduced motion removes the live chart's scrolling and skeleton shimmer.
 
 Every icon draws a 1 px line, including the menu button, the checkbox tick and the empty circles in the setup list. An icon shown at a size other than 16 needs `absoluteStrokeWidth` and `strokeWidth={1}`. Chart lines are data, so they keep their own widths.
 
@@ -490,7 +490,7 @@ Usage and cost update hourly, and every total prints the time of its last update
 
 ## Matching emails
 
-The email thread owns the copy and design. Each message opens the state named here. "Creator" is the person who created the key.
+The copy and design are in [emails.md](emails.md). Each message opens the state named here. "Creator" is the person who created the key.
 
 | Trigger | Recipient | Opens |
 | --- | --- | --- |

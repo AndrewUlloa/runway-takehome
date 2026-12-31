@@ -10,7 +10,6 @@ Related files, each the only source for its subject:
 
 - `product-plan.md`: credit amounts, balances, roles and limits
 - `flow-map.md`: flow IDs, releases and required states
-- `legal.md`: terms, verification, sharing and gift rules
 
 ## What exists today
 
@@ -118,7 +117,7 @@ The IDs match the flow map.
 
 ### PLY-2 Accept terms and rules
 
-The modal opens **once per person and version, before the first playground run, first key, first purchase or gift claim, whichever comes first.** Someone who already accepted never sees it here. The wording is in `legal.md`.
+The modal opens **once per person and version, before the first playground run, first key, first purchase or gift claim, whichever comes first.** Someone who already accepted never sees it here.
 
 1. **Platform terms.** A short summary, including "Blocked requests can use credits", links to the full documents, and one unticked box. Agree and continue, or Not now. Until the box is ticked, "Check the box to continue" explains why the button is off.
 2. **Model rules,** once per organization, only for models that have them.
@@ -267,7 +266,7 @@ On phones, the play control stays at the top and the actions stay at the bottom.
 | Counter-notice sent | "Under US law, we restore the page 10 to 14 business days after we get your counter-notice, unless the person who made the claim tells us they've gone to court." |
 | Counter-notice result | "Update on your counter-notice": restored, or still removed because "The person who made the claim told us they've gone to court. You may want to get legal advice." |
 
-The legal thread supplies the statements and signature wording. The form isn't final until a lawyer has read it.
+The statements and signature wording aren't settled here. The form isn't final until a lawyer has read it.
 
 ### PLY-8 Gift credits
 

@@ -58,7 +58,7 @@ Edit `design-system/tokens.mjs`, then run:
 ```sh
 node design-system/build.mjs
 node design-system/specimen.mjs
-pnpm exec biome check --write design-system
+pnpm -C developer-platform exec biome check --write ../design-system
 ```
 
 This rebuilds the CSS, JSON, Paper values, contrast report and specimen. Paper doesn't update itself, so change the value there too.
