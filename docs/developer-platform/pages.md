@@ -1,14 +1,14 @@
 # Page list
 
-Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 31, 2026, 14:13 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
+Every page planned for the developer platform, with its design review and whether it is live. Owner: delivery. Last updated December 31, 2026, 14:25 UTC. The finish line and what is left to reach it are in [delivery.md](delivery.md).
 
 On December 30, 2026 Andrew asked when all the other pages would be up. The working demo is no longer limited to the first-call path, so every page below now has to go live, not only the ones on that path.
 
 ## How to read this
 
-- **Live** means the page is in the source published at developer-platform-concept.vercel.app, at commit `42192615`, December 31. The old first-call-demo address redirects there. Every planned page is in it, in all five languages. "Test the live demo site" last crawled the whole site at `228f027` on December 30: 1,466 addresses opened and 193,411 links worked. The header, panel animation, page widths, sidebar links, loading behavior, redesign post and address have changed since, so a new full test is due. Not tested by the threads: Safari, Firefox and screen readers. The full list is in `review/live-site.md` in the project files.
+- **Live** means the page is in the source published at developer-platform-concept.vercel.app, at commit `42192615`, December 31. The old first-call-demo address redirects there. Every planned page is in it, in all five languages. "Test the live demo site" ran a full pass on that commit: all 1,466 addresses open, none of the 246,079 links within the site are broken, and nothing scrolls sideways at five widths. Two small problems are open: browsers keep three old /assets pages for a year, and the phone menu has no Models link. Not tested by the threads: Safari, Firefox and screen readers. The full list is in `review/live-site.md` in the project files.
 - **Built site against the drawings:** the visual review found 33 small defects at `ffdb0ea`, in dark and light, and confirmed all of them fixed at `0d0483e`. Where the site and a drawing differed by choice, the site now follows the drawing, except where that broke accessibility, touch size or a translated layout. The drawings follow the site in those cases.
-- **Next publish:** nothing is waiting. The next one holds whatever the new full test finds.
+- **Next publish:** the two problems above, and three small console fixes from the visual review: the page that didn't load, and the credits button on two contract examples. Andrew calls the console and playground early sketches, so no more rounds are planned there.
 - **Visual**, **Flow** and **Access.** are the three design reviews. A design is final when all three pass the same version. "Open" means a review is unfinished or waiting on a small fix. "Fail" means a finding has to be fixed first.
 - **Not drawn** means no screen has been submitted for review.
 
