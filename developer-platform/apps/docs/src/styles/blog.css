@@ -946,8 +946,9 @@
     .post-more ul {
       grid-template-columns: minmax(0, 1fr);
     }
+  }
 
-    /* Lines up with the header's logo. */
+  /* Lines up with the header's logo. */
   @media (width >= 768px) {
     .post-page {
       --space-gutter: var(--space-24);
