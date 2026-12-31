@@ -136,11 +136,20 @@ describe("staying hidden", () => {
     expect(robots(true)).toContain("search=no, ai-input=no, ai-train=no");
   });
 
-  // Vercel's Astro preset keeps everything under /assets/ for a year, and three
-  // guides live there.
-  it("doesn't let browsers keep a guide", () => {
-    for (const path of ["/assets/inputs", "/assets/uploads.md"])
-      expect(route(path).headers["Cache-Control"]).toContain("max-age=0");
+  it("doesn't let browsers keep the guides under /assets/", () => {
+    const { services } = JSON.parse(readFileSync(repo("vercel.json"), "utf8"));
+    const paths = PAGES.map(({ path }) => path).filter((path) =>
+      path.startsWith("/assets/"),
+    );
+    expect(paths).not.toEqual([]);
+    for (const path of paths.flatMap((path) => [path, `${path}.md`])) {
+      const rule = services.docs.routes.find(
+        ({ src, has }: { src?: string; has?: unknown }) =>
+          src && !has && new RegExp(src).test(path),
+      );
+      expect(rule.headers["Cache-Control"], path).toContain("max-age=0");
+      expect(rule.status, path).toBeUndefined();
+    }
   });
 
   it("sends the old address to the same page on this one", () => {

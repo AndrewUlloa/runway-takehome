@@ -17,11 +17,14 @@ interface Config {
   /** The docs app's own routes pick the Markdown file. A `path` in a rewrite's
    * destination can't: Vercel answers 404 when it names a static file. The ones
    * after "handle" are for addresses with no file, which show the 404 page in
-   * the language of the address. */
+   * the language of the address. Vercel's Astro preset keeps everything under
+   * /assets/ for a year. The guides there have their own routes, which end
+   * before that rule. */
   services: {
     docs: {
       routes: (
         | { src: string; has: Condition[]; dest: string }
+        | { src: string; dest: string; headers: Record<string, string> }
         | { handle: "filesystem" }
         | { src: string; dest: string; status: number }
       )[];

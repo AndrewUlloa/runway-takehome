@@ -31,6 +31,20 @@
           "dest": "/$1.md"
         },
         {
+          "src": "^/assets/(inputs|outputs|uploads)/?$",
+          "dest": "/assets/$1/index.html",
+          "headers": {
+            "Cache-Control": "public, max-age=0, must-revalidate"
+          }
+        },
+        {
+          "src": "^/assets/(inputs|outputs|uploads)\\.md$",
+          "dest": "/assets/$1.md",
+          "headers": {
+            "Cache-Control": "public, max-age=0, must-revalidate"
+          }
+        },
+        {
           "handle": "filesystem"
         },
         {
@@ -142,15 +156,6 @@
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
-        }
-      ]
-    },
-    {
-      "source": "/assets/(.*)",
-      "headers": [
-        {
-          "key": "Cache-Control",
-          "value": "public, max-age=0, must-revalidate"
         }
       ]
     },
