@@ -1,0 +1,36 @@
+---
+// Links in a Messages conversation, on a phone. An illustration, not a capture.
+import type { ImageMetadata } from "astro";
+import Photo from "../docs/Photo.astro";
+import Device from "./Device.astro";
+
+export type SharedLink = { title: string } & (
+  | { image: ImageMetadata }
+  | { poster: string; video: string }
+);
+
+interface Props {
+  links: SharedLink[];
+  label: string;
+}
+
+const { links, label } = Astro.props;
+---
+
+<div role="img" aria-label={label}>
+  <Device kind="phone">
+    <div class="messages-contact"><span>D</span>Docs team</div>
+    <p class="messages-bubble">These three will get you started</p>
+    {links.map((link) => (
+      <div class="messages-link">
+        {"video" in link ? (
+          <video src={link.video} poster={link.poster} width="1200" height="630" preload="none" loop muted playsinline></video>
+        ) : (
+          <Photo src={link.image} alt="" width={600} height={315} />
+        )}
+        <p><strong>{link.title}</strong>docs.dev.runwayml.com</p>
+      </div>
+    ))}
+    <div class="messages-input">Message</div>
+  </Device>
+</div>

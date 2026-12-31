@@ -1,0 +1,90 @@
+---
+// One page and its share picture in five languages, each as a stack. A page has its
+// title at the top and a share picture at the bottom, so that's the edge that shows.
+import { buttonVariants } from "@repo/shared/ui/button-variants";
+import type { ImageMetadata } from "astro";
+import Photo from "../docs/Photo.astro";
+
+interface Props {
+  /** In the order of the buttons. */
+  pages: {
+    lang: string;
+    /** The language's name in English, for the pictures' descriptions. */
+    language: string;
+    /** Its own name for itself. */
+    name: string;
+    title: string;
+    dark: ImageMetadata;
+    light: ImageMetadata;
+    share: string;
+  }[];
+  /** Which language starts at the front. */
+  front: string;
+  caption: string;
+}
+
+const { pages, front, caption } = Astro.props;
+const size = {
+  widths: [480, 720, 1080],
+  sizes: "(width < 768px) 100vw, 480px",
+};
+const first = pages.findIndex((page) => page.lang === front);
+// 0 is the front. The rest keep the buttons' order behind it.
+const depth = (index: number) =>
+  index === first ? 0 : index < first ? index + 1 : index;
+---
+
+<figure class="post-figure post-languages">
+  <div class="post-language-buttons" role="group" aria-label="Language at the front">
+    {pages.map(({ lang, name }) => (
+      <button type="button" class={buttonVariants({ variant: "secondary" })} data-slot="button" data-front={lang} lang={lang} aria-pressed={lang === front ? "true" : "false"}>{name}</button>
+    ))}
+  </div>
+  <div class="post-stacks">
+    <div class="post-stack" data-peek="top">
+      {pages.map(({ lang, language, title, dark, light }, index) => (
+        <div data-card={lang} style={`--depth:${depth(index)}`}>
+          <Photo src={dark} alt={`The Quickstart in ${language}. Its title is “${title}”.`} class="on-dark" {...size} />
+          <Photo src={light} alt={`The Quickstart in ${language}. Its title is “${title}”.`} class="on-light" {...size} />
+        </div>
+      ))}
+    </div>
+    <div class="post-stack" data-peek="bottom">
+      {pages.map(({ lang, language, title, share }, index) => (
+        <div data-card={lang} style={`--depth:${depth(index)}`}>
+          <img src={share} alt={`The share picture in ${language}, with “${title}” on it.`} width="1200" height="630" loading="lazy" decoding="async" />
+        </div>
+      ))}
+    </div>
+  </div>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<script>
+  // Picking a language moves its two cards to the front. The ones that were
+  // ahead of them step back by one.
+  for (const figure of document.querySelectorAll(".post-languages")) {
+    const buttons = figure.querySelectorAll<HTMLButtonElement>("[data-front]");
+    for (const button of buttons)
+      button.addEventListener("click", () => {
+        for (const other of buttons)
+          other.setAttribute("aria-pressed", String(other === button));
+        for (const stack of figure.querySelectorAll(".post-stack")) {
+          const cards = [
+            ...stack.querySelectorAll<HTMLElement>("[data-card]"),
+          ].map((card) => ({
+            card,
+            depth: Number(card.style.getPropertyValue("--depth")),
+          }));
+          const picked =
+            cards.find(({ card }) => card.dataset.card === button.dataset.front)
+              ?.depth ?? 0;
+          for (const { card, depth } of cards) {
+            const next =
+              depth === picked ? 0 : depth < picked ? depth + 1 : depth;
+            card.style.setProperty("--depth", String(next));
+          }
+        }
+      });
+  }
+</script>

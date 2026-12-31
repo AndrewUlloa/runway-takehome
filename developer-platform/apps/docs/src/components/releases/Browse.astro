@@ -1,0 +1,40 @@
+---
+// The two tabs and the category buttons on top of both lists.
+import { ROUTES } from "@repo/shared/content/links";
+import type { Lang } from "@repo/shared/content/locales";
+import { translator } from "@repo/shared/content/translate";
+import { Check } from "lucide-react";
+import { resolve } from "../../content/pages";
+import { CATEGORIES } from "../../releases/changes";
+
+interface Props {
+  lang?: Lang;
+  current: "Releases" | "Changelog";
+  /** Categories that only this list has. */
+  more?: readonly string[];
+}
+
+const { lang = "en", current, more = [] } = Astro.props;
+const t = translator(lang);
+const TABS = [
+  { label: "Releases", href: ROUTES.releases },
+  { label: "Changelog", href: ROUTES.changelog },
+];
+---
+
+<nav class="release-tabs" aria-label={t("Releases and changelog")}>
+  {TABS.map(({ label, href }) => (
+    <a href={resolve(href, lang)} aria-current={label === current ? "page" : undefined}>{t(label)}</a>
+  ))}
+</nav>
+<div class="filters" role="group" aria-label={t("Category")}>
+  {["All", ...CATEGORIES, ...more].map((label) => (
+    <button type="button" class="filter" data-filter={label} data-label={more.includes(label) ? label : t(label)} aria-pressed={label === "All" ? "true" : "false"}>
+      <span>
+        <Check aria-hidden size={16} strokeWidth={1.5} />
+        {more.includes(label) ? label : t(label)}
+      </span>
+    </button>
+  ))}
+</div>
+<p class="visually-hidden" role="status" data-filter-status data-one={t("{count} result")} data-many={t("{count} results")}></p>

@@ -1,0 +1,31 @@
+{
+  "name": "docs",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1 --port 4321",
+    "build": "astro build",
+    "check-types": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/react": "7.1.11",
+    "@base-ui/react": "catalog:",
+    "@repo/shared": "workspace:*",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.5.3",
+    "lucide-react": "catalog:",
+    "marked": "18.4.4",
+    "react": "catalog:",
+    "react-dom": "catalog:",
+    "sharp": "0.35.6",
+    "tailwindcss": "catalog:"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:"
+  }
+}

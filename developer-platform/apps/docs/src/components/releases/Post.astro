@@ -1,0 +1,134 @@
+---
+import { CodeBlock } from "@repo/shared/CodeBlock";
+import { keepHyphens } from "@repo/shared/content/format";
+import { ROUTES } from "@repo/shared/content/links";
+import type { Lang } from "@repo/shared/content/locales";
+import { longDate, translator, wordsFor } from "@repo/shared/content/translate";
+import { buttonVariants } from "@repo/shared/ui/button-variants";
+import { ChevronRight, Info } from "lucide-react";
+import { findPage, resolve } from "../../content/pages";
+import Docs from "../../layouts/Docs.astro";
+import { artOf } from "../../releases/art";
+import {
+  CHANGELOG_LINK,
+  examplesOf,
+  minutesToRead,
+  namesOf,
+  type Post,
+  postPath,
+  runwayOf,
+  sectionsOf,
+} from "../../releases/posts";
+import { entryIn, htmlOf, RUNWAY_CHANGELOG } from "../../releases/runway";
+import { CopyPage } from "../docs/CopyPage";
+import PageFoot from "../docs/PageFoot.astro";
+import Photo from "../docs/Photo.astro";
+import Aside from "./Aside.astro";
+import Credit from "./Credit.astro";
+
+interface Props {
+  lang?: Lang;
+  post: Post;
+  /** The posts before and after this one, by date. */
+  older?: Post;
+  newer?: Post;
+}
+
+const { lang = "en", post, older, newer } = Astro.props;
+const t = translator(lang);
+const words = wordsFor(lang);
+const english = postPath(post.slug);
+const path = resolve(english, lang) ?? english;
+const releases = resolve(ROUTES.releases, lang);
+const markdown = findPage(path)?.markdown ?? "";
+const href = `${path}.md`;
+// Counted in English, because Japanese has no spaces between words.
+const minutes = t("{count} minute read", {
+  count: `${minutesToRead(findPage(english)?.markdown ?? "")}`,
+});
+const date = longDate(post.date, lang);
+const icon = { size: 16, strokeWidth: 1.5, "aria-hidden": true } as const;
+const sections = sectionsOf(post, lang);
+const { title } = namesOf(post, lang);
+const runway = entryIn(runwayOf(post), lang);
+const COPY = {
+  Request: "Copy request",
+  "Request body": "Copy request body",
+} as const;
+---
+
+<Docs lang={lang} section="releases">
+  <div class="page">
+    <article class="article release-post">
+      <nav class="breadcrumbs" aria-label={t("Breadcrumbs")}>
+        <ol>
+          <li><a href={releases}>{t("Releases")}</a></li>
+          <li>
+            <ChevronRight {...icon} />
+            <a href={`${releases}?type=${post.category.toLowerCase()}`}>{t(post.category)}</a>
+          </li>
+        </ol>
+      </nav>
+      <h1>{keepHyphens(title)}</h1>
+      <div class="inline-actions">
+        <CopyPage client:load href={href} markdown={markdown} words={words} />
+        <p class="updated"><time datetime={post.date}>{date}</time> · {minutes}</p>
+      </div>
+      {post.newer && (
+        <div class="callout" data-tone="info">
+          <Info {...icon} />
+          <div>
+            <p><strong>{t("There is a newer update")}</strong></p>
+            <p>{t("Some details here have changed since this was published.")}</p>
+          </div>
+          <a class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" href={resolve(post.newer, lang)}>
+            {t("Read the latest update")}
+          </a>
+        </div>
+      )}
+      <Photo
+        class="release-hero"
+        src={artOf(post.slug)}
+        alt=""
+        widths={[720, 1280]}
+        sizes="(width < 768px) 100vw, 720px"
+        loading="eager"
+        fetchpriority="high"
+      />
+
+      <div class="entry" set:html={htmlOf(runway.body)} />
+      {examplesOf(post, lang).map(({ id, title, text, source, sample }) => (
+        <section>
+          <h2 id={id}>{title}</h2>
+          <div class="entry" set:html={htmlOf(text)} />
+          <CodeBlock
+            client:load
+            code={sample.code}
+            copyLabel={t(COPY[sample.title])}
+            language={sample.language}
+            title={t(sample.title)}
+            words={words}
+          />
+          <Credit lang={lang} kind="example" href={source} />
+        </section>
+      ))}
+      <Credit lang={lang} kind="text" href={`${RUNWAY_CHANGELOG}#${runway.id}`} />
+
+      <PageFoot
+        lang={lang}
+        related={[CHANGELOG_LINK, ...post.related].map(({ label, path, text }) => ({ label: t(label), path, reason: t(text) }))}
+        previous={older && { label: keepHyphens(namesOf(older, lang).title), path: postPath(older.slug) }}
+        next={newer && { label: keepHyphens(namesOf(newer, lang).title), path: postPath(newer.slug) }}
+      />
+    </article>
+    <Aside lang={lang} headings={sections} href={href} markdown={markdown}>
+      <time datetime={post.date}>{date}</time> · {minutes}
+    </Aside>
+  </div>
+</Docs>
+
+<script>
+  import { watchOutline } from "../../lib/outline";
+
+  watchOutline();
+</script>

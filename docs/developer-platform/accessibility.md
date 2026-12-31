@@ -1,0 +1,209 @@
+# Developer platform accessibility
+
+Requirements for the docs site, console, playground, blog and emails, plus a contrast check of the design tokens. Every requirement here is an acceptance criterion unless it is marked as a house rule. Built page and design reviews are logged in [accessibility-reviews.md](accessibility-reviews.md).
+
+**Target:** WCAG 2.2 level AA. It is also the level used by the current European standard, [EN 301 549 v4.1.1](https://www.dwt.com/insights/2026/09/european-accessibility-act-ict-standards-update), published in September 2026. Items marked *(house rule)* go further than AA.
+
+## Design system tokens
+
+The design system work extracted Runway's own colors on 29 December 2026 (`design-system/tokens.json`). **Use those, not the Cutroom tokens or the earlier candidates further down.** I rechecked them on base, primary, secondary and elevated surfaces, then with the hover, selected and status tints layered on top.
+
+Primary, secondary and tertiary text, links, status text and code colors pass in light and dark on every background tested. Accent text and the solid focus color pass on plain surfaces. The first review found the issues below. The five value changes were made in [PR 8](https://github.com/AndrewUlloa/runway-takehome/pull/8) and passed a recheck on 29 December 2026. The other rows are rules for using the tokens.
+
+| Token | Problem found | Fix or rule |
+| --- | --- | --- |
+| `text-placeholder`, light | 4.28 to 4.62:1 on plain surfaces | Use `#5f6170`, 5.67 or higher on plain surfaces |
+| `action-danger` hover, dark | White label drops to 4.16:1 because the overlay lightens the button | Darken on hover. Black at 10% gives 5.59:1 |
+| `chart-2` with `chart-5`, `chart-2` with `chart-4`, dark `chart-1` with `chart-3` | Nearly the same under simulated color blindness | Use the set below, or never rely on these pairs without labels and line styles |
+| `control-border-accessible`, dark | 2.58:1 on a selected row in an elevated surface | Use `#9495a1`, 3.80 or higher everywhere tested |
+| `text-accent`, dark | 4.31:1 on a selected row in an elevated surface | Use `#99b7fd` there, 5.67 or higher |
+| `status-success` and `status-warning`, light | 1.98 and 1.43:1 as dots or icons | Decoration beside a written status only. Use the matching `text-*` color for an icon that carries meaning |
+| `focus-solid` on `action-primary`, light | Same color, 1:1 | Keep a 2 px gap in the surface color between button and ring |
+| `control-off` and `control-track` | 1.08 to 1.51:1 against primary and secondary | Outline switches and sliders with the accessible control border |
+| `text-disabled` and `text-faint` | 1.38 to 3.43:1 across the backgrounds tested | Disabled or decorative text only |
+| `text-link` | Same gray as tertiary text in light | Always underline inside body text |
+
+Runway's `border-focus` and `control-border` stay below 3:1, so use `focus-solid` and `control-border-accessible` in their place.
+
+**Final chart set.** Each color is at least 3:1 on all four plain surfaces. The smallest difference between any two, across normal vision and three simulated types of color blindness, is 12.9 in light and 12.4 in dark (OKLab distance × 100). The first set dropped to 2.3. Charts still need a legend or direct labels.
+
+| Series | Light | Dark |
+| --- | --- | --- |
+| 1 | `#2c22fa` | `#5176fb` |
+| 2 | `#7a3113` | `#df8260` |
+| 3 | `#4f3c7f` | `#84c2f3` |
+| 4 | `#009394` | `#ad5ea8` |
+| 5 | `#a27900` | `#ecd9b2` |
+
+**Fonts:** the bundled Geist file has no Japanese or Korean glyphs. Both are launch languages, so the font stack now adds Noto Sans JP and Noto Sans KR with system fallbacks. The built site must load those files. It covers English, French and Brazilian Portuguese.
+
+## Cutroom token contrast
+
+Background for the existing prototype. The design system tokens above replace these for the developer platform.
+
+Measured from the hex values in `cutroom/src/app/globals.css` with the WCAG relative luminance formula. Text needs 4.5:1, or 3:1 when large. Meaningful non-text parts need 3:1. "Range" covers all eight surface tokens: canvas, panel, popover, hover, active, shell backdrop, shell and preview banner.
+
+| Pair | Light range | Dark range | Result |
+| --- | --- | --- | --- |
+| `--text-primary` on surfaces | 12.80 to 16.37 | 11.19 to 18.93 | Pass |
+| `--text-muted` on surfaces | 4.81 to 6.16 | 5.61 to 9.48 | Pass. Lowest is on `--surface-active`, so never add opacity to it |
+| `--text-accent` on surfaces | 6.16 to 7.88 | 9.35 to 15.81 | Pass as text and as a focus ring |
+| `--surface-panel` label on `--text-accent` fill | 7.88 | 13.35 | Pass for primary buttons |
+| White label on `--surface-new-chat-tile` | 7.07 | 7.55 | Pass |
+| `--surface-new-chat-tile` against surfaces | 5.53 to 7.07 | 1.65 to 2.78 | The dark shape falls below 3:1, so its label or icon must identify it |
+| `--border-default` on surfaces | 1.15 to 1.47 | 1.09 to 1.85 | Dividers only |
+| `--border-shell` on surfaces | 1.18 to 1.50 | 1.05 to 1.77 | Dividers only |
+| `--surface-hover` against panel, canvas, shell | 1.05 to 1.15 | 1.22 to 1.45 | Hover hint only |
+| `--surface-active` against panel | 1.28 | 1.43 | Selected state needs a second cue |
+| Primary text at 40% opacity on panel | 2.45 | 3.56 | Disabled only |
+| Muted text at 40% opacity on panel | 1.82 | 2.35 | Do not use |
+
+WCAG exempts disabled controls. *(house rule)* If someone needs to know why a control is disabled, keep it focusable with `aria-disabled` and show the reason in normal text.
+
+### Candidate tokens
+
+These were stand-ins until Runway's own values were found, and are kept only for Cutroom. Ranges cover the same eight surfaces.
+
+| Proposed token | Light | Range | Dark | Range |
+| --- | --- | --- | --- | --- |
+| `--border-control` | `#777870` | 3.49 to 4.46 | `#858a99` | 3.60 to 6.09 |
+| `--text-danger` | `#b42318` | 5.14 to 6.57 | `#ff9b8f` | 6.11 to 10.34 |
+| `--text-warning` | `#7f4a00` | 5.70 to 7.29 | `#f5c15c` | 7.49 to 12.67 |
+| `--text-success` | `#256029` | 5.90 to 7.54 | `#8bd993` | 7.36 to 12.44 |
+| `--text-info` | `#2f3bd0` | 6.18 to 7.90 | `#a9b4ff` | 6.30 to 10.66 |
+
+Each status color also passes as a fill with a `--surface-panel` label (6.57 or higher), and as text on its own 12% tint over the panel (5.38 or higher).
+
+## Rules for every surface
+
+### Color and focus
+
+- Status must never rely on color alone. Pair it with a word, and an icon where space allows.
+- Links inside body text must be underlined.
+- Every interactive component needs default, hover, focus, pressed, disabled, loading and error states in the design file, in light and dark.
+- Focus is a 2 px outline with at least 3:1 contrast against what it sits on. Over images or video, use a light and dark double ring.
+- Sticky headers, cookie notices and toasts must not cover the focused element. Set `scroll-padding` to the sticky header height.
+- In forced colors mode, keep real borders and outlines. Draw logos and icons as SVG using `currentColor`, because a masked background color can disappear.
+
+### Keyboard and screen readers
+
+- Everything works with a keyboard, in reading order, with no traps. A skip link is the first stop.
+- Each page has one `h1`, ordered headings, labelled landmarks and a unique title.
+- Use native elements first. For menus, tabs, comboboxes and dialogs, use the Base UI primitives already in the repository, or match their behavior in Astro.
+- Icon-only buttons need a name that includes the object, such as "Revoke key Production".
+- Announce results politely: "Copied", "Key created", "12 results". Use an assertive alert only when something needs action now.
+- Field errors sit beside the field, are linked with `aria-describedby`, and say how to fix it. Failed submits move focus to the first error or an error summary.
+- Do not ask for the same information twice in one flow. Sign-in must allow paste and password managers, and cannot depend solely on a puzzle.
+
+### Touch and no hover
+
+- Nothing may be available only on hover. Under `@media (hover: none)`, copy buttons, row actions, heading links and card details are always visible or sit in a labelled menu.
+- Tooltips never hold essential information. Any that exist also open on focus, close with Escape and stay open while hovered.
+- Targets are at least 24 × 24 px. *(house rule)* Use 44 × 44 px when the pointer is coarse. Existing 28, 32 and 36 px controls therefore need a larger touch area on mobile.
+- Dragging always has a tap or button alternative.
+
+### Reduced motion
+
+- Under `prefers-reduced-motion: reduce`, remove movement, parallax, scaling, smooth scrolling and autoplay. Keep instant state changes or a short fade.
+- New motion uses duration tokens that become `0ms`, as the sidebar tokens do today.
+- Loading must still read as loading without motion, so include text such as "Generating" and elapsed time or progress.
+- Anything that moves on its own for more than five seconds needs a visible pause control. Nothing flashes more than three times a second.
+
+### Reflow
+
+- Design at 390, 768 and 1440 px, and check the layout changes at 767, 768, 1023 and 1024 px. Pages must also work at 320 px wide, which matches 400% zoom on a 1280 px screen, without horizontal page scrolling.
+- Code blocks, data tables and charts may scroll sideways inside their own labelled, focusable region.
+- Text must survive 200% zoom and increased text spacing without clipping. Avoid fixed heights on anything holding text.
+- Do not lock orientation. Sticky areas must not consume most of a short landscape screen.
+
+### Localization
+
+- Launch languages match Runway's marketing site: English, [Japanese](https://runway.com/ja), [Korean](https://runway.com/ko), [French](https://runway.com/fr) and [Brazilian Portuguese](https://runway.com/pt-br). The app itself is [currently only available in American English](https://help.runwayml.com/hc/en-us/articles/25563791920147-Translating-Runway-into-a-different-language).
+- For Japanese and Korean, allow more line height, do not use italics or letter spacing for emphasis, and check line breaks in headings and buttons. Use `word-break: keep-all` for Korean, with `overflow-wrap: anywhere` as a fallback.
+- Allow 40% text growth, and 100% for labels under about 10 characters *(house rule)*. Labels wrap. They do not truncate.
+- Use logical properties such as `margin-inline-start`, never left or right. Flip arrows, breadcrumbs, drawers and progress in right-to-left layouts. Do not flip code, media controls, logos or numerals.
+- Code, API keys, URLs and model IDs stay left-to-right inside right-to-left text. Wrap them in `<bdi>` or `dir="ltr"`, and mark them `translate="no"`.
+- Set `lang` and `dir` on the page, and `lang` on passages in another language. List languages by their own names, without flags.
+- Format dates, numbers and currency by locale. Show the time zone on usage data and key expiry.
+- Provide one French or Portuguese mock and one Japanese or Korean mock for each main template. No launch language is right-to-left, so a right-to-left mock is optional. Build with the direction rules above so one can be added later.
+
+## Requirements by surface
+
+### Docs and blog
+
+- Header, sidebar, page contents, article and footer are separate landmarks. The current page uses `aria-current="page"` and a cue beyond background color.
+- On mobile, the sidebar becomes a modal drawer that returns focus to its trigger.
+- Search opens from a visible button as well as a shortcut. Arrow keys move through results, and the result count is announced. Single-character shortcuts can be turned off or only work when their component has focus.
+- Language tabs for code use the tab pattern. The choice persists and does not move the page when other blocks change.
+- Code blocks have a language label, a persistent copy button and syntax colors at 4.5:1. Diffs and highlighted lines use a symbol as well as color.
+- "Copy for LLMs" announces success and failure. If it opens a menu, the menu works by keyboard.
+- Cards contain one link whose name is the title. Decorative card art has empty alt text. Informative diagrams have alt text or a nearby description.
+- Social images need `og:image:alt`. Any text in the image must also appear in the page title or description.
+
+### Console and API keys
+
+- The new key dialog shows the secret once, says so in text before it closes, and has a labelled copy button. Do not close it on an outside click.
+- Masked keys have a readable name, such as "Key ending in 4f2a", not a string of bullets.
+- Tables use real headers with `aria-sort`. On mobile, rows become labelled lists or scroll within their own region. Row actions stay visible.
+- Expiry shows a date as well as "in 3 days". Active, expiring, expired and revoked are written out.
+- Revoke and delete name the key and its consequences, and start focus on the safe action.
+- Usage and limit warnings state the number, limit, reset time and next step. A meter has a text value.
+- If permissions hide or disable an action, explain which role can do it.
+- Warn before a session times out and let people extend it without losing form data.
+
+### Charts
+
+- Each chart has a title, a one-sentence summary and a "View as table" option with the same data.
+- Separate series by direct label, line style, marker or pattern as well as color. Lines, bars and markers need 3:1 against the chart background, so test them on panel, canvas and popover.
+- Tooltip values are reachable by tap and keyboard. Arrow keys move between points and Escape dismisses the tooltip.
+- Do not use only red and green for errors and success. Mark thresholds with a labelled line.
+- Live charts update without announcing each point and can be paused. Reduced motion removes draw-in animation.
+- Design the empty, loading, partial, error and no-permission states.
+
+### Playground
+
+- Order is prompt, settings, run, result. On mobile, the run button must not cover the focused field or sit under the keyboard.
+- Sliders have a paired number input. Upload works by button as well as drop. Reordering has move buttons.
+- Announce queued, generating, complete and failed once each. Do not move focus to a finished result. Failures explain the cause and whether credits were charged.
+- Show cost and remaining credits as text before running.
+- Generated video never autoplays with sound, and has keyboard controls and a pause button. Runway-made video with speech has captions, and an audio description where the visuals carry meaning.
+- Generated media uses the prompt as a starting description, and people can edit it before sharing. Shared pages show that description.
+- Switching between interface and code views keeps settings, and tells assistive technology which view is active.
+
+### Modals, including terms and billing
+
+- Use a labelled dialog. Focus moves in, stays in, and returns to the trigger. Escape closes it unless a choice is required.
+- If terms acceptance is required, there is still a clear way out, such as "Decline and leave".
+- Do not require scrolling to the end to enable acceptance. The terms area is focusable, has headings and links to a full page.
+- Checkboxes start unchecked and have specific labels. The accept action states what is accepted.
+- At 320 px or 400% zoom, the dialog becomes full screen, its content scrolls and its actions stay reachable.
+- Before a purchase, plan change or license submission, let people review and correct their entries.
+
+### Emails
+
+- Set `lang`, `dir` and a title. Layout tables use `role="presentation"`. Use real headings and a logical order.
+- Use live text, not text in images. The email must make sense with images off. Include a plain text version.
+- Use at least 16 px body text *(house rule)*, one column on mobile, and 44 px tall buttons with specific labels, such as "Update payment method".
+- Put the problem, deadline and action in the subject and first paragraph. Color is only support.
+- Use literal hex values, because support for `light-dark()` and custom properties varies by client. Check that logos and buttons remain visible when a client inverts colors.
+- Never include a full API key. Identify it by name and last four characters.
+
+## Checks by flow
+
+IDs come from the [flow map](flow-map.md). Review findings use the same IDs.
+
+| Flows | Check most closely |
+| --- | --- |
+| ACC-1 to ACC-7, PRJ-1 to PRJ-3, PLY-2 | Paste and password managers work, no puzzle-only checks, terms can be declined, license details can be corrected |
+| DOC-1 to DOC-6 | Skip link, search, copy announcements, language names, focus and page position kept when the language changes |
+| PLY-1, PLY-3, PLY-4, PLY-5 | Input, Result and Code tabs keep their state on phones. A finished run is announced and the Result tab shows new content in text. The fixed Run button never covers focus |
+| PLY-6 to PLY-9 | File selection without dragging, editable descriptions on shared media, clear share status |
+| KEY-1 to KEY-7 | One-time secret warning, readable masked keys, dates as well as countdowns, row actions on touch |
+| USE-1 to USE-5 | Table view for every chart. The phone series picker is labelled and announces the new series |
+| LIM-1 to LIM-3, BIL-1 to BIL-5, POL-1 to POL-3 | Status in words, amount and deadline, next step, purchase review |
+| ENT-1 to ENT-3, INT-1 to INT-3 | Reachable sign-on errors, labelled log tables, dates for retirement and renewal |
+
+Two layout choices need care:
+
+- **Tablet icon rail:** every icon needs an accessible name and a way to expand to visible labels by tap. A hover tooltip is not enough.
+- **Single alert slot:** it shows only the most serious problem, so the others need a visible count and a list. Announce a new alert once, not on every page.

@@ -1,0 +1,30 @@
+{
+  "root": false,
+  "extends": "//",
+  "files": {
+    "includes": [
+      "**",
+      "!**/dist",
+      "!**/.astro",
+      "!**/.next",
+      "!**/next-env.d.ts",
+      "!packages/shared/src/styles/tokens.css",
+      // The commands in config/README.md write these.
+      "!config/*/baseline.json"
+    ]
+  },
+  "overrides": [
+    {
+      // Biome can't see that Astro templates use frontmatter imports.
+      "includes": ["**/*.astro"],
+      "linter": {
+        "rules": {
+          "correctness": {
+            "noUnusedImports": "off",
+            "noUnusedVariables": "off"
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,106 @@
+---
+import {
+  isExternal,
+  type NavGroup,
+  type NavItem,
+  SIDEBAR,
+} from "@repo/shared/content/links";
+import type { Lang } from "@repo/shared/content/locales";
+import { navLabel, sidebarLabel } from "@repo/shared/content/translate";
+import { ArrowUpRight, ChevronRight } from "lucide-react";
+import { resolve } from "../../content/pages";
+
+interface Props {
+  lang: Lang;
+  /** The phone menu shows every group open, under plain headings. */
+  panel?: boolean;
+  /** The API reference has groups of its own. */
+  groups?: readonly NavGroup[];
+  /** The page to mark, when this one isn't in the list itself. */
+  current?: string;
+}
+
+const { lang, panel, groups = SIDEBAR, current } = Astro.props;
+const Group = panel ? "div" : "details";
+const here = current ?? (Astro.url.pathname.replace(/\.html$|\/$/g, "") || "/");
+const isHere = (path: string) => resolve(path, lang) === here || path === here;
+
+/** A section's own page comes first, under Runway's name for it. */
+const pagesOf = ({ items, ...own }: NavItem): readonly NavItem[] =>
+  items ? [{ ...own, inSidebar: "Overview" }, ...items] : [];
+const holdsPage = (item: NavItem) =>
+  isHere(item.path) || pagesOf(item).some(({ path }) => isHere(path));
+
+const at = groups.findIndex(({ items }) => items.some(holdsPage));
+const inSection = groups[at]?.items.some(
+  (item) => item.items && holdsPage(item),
+);
+/** The first three groups are open, unless that would push this page down. */
+const isOpen = (index: number) =>
+  at < 0 || (at < 3 && !inSection) ? index < 3 : index === at;
+
+const linkTo = (item: NavItem) => ({
+  name: sidebarLabel(item, lang),
+  away: isExternal(item.path),
+  href: isExternal(item.path) ? item.path : resolve(item.path, lang),
+  here: isHere(item.path) ? ("page" as const) : undefined,
+});
+---
+
+{
+  groups.map(({ label, items }, index) => (
+    <Group class="nav-group" open={panel ? undefined : isOpen(index)}>
+      {panel ? (
+        <h2 class="nav-heading">{navLabel(label, lang)}</h2>
+      ) : (
+        <summary>
+          {navLabel(label, lang)}
+          <ChevronRight aria-hidden size={16} strokeWidth={1.5} />
+        </summary>
+      )}
+      <ul>
+        {items.map((item) => (
+          <li>
+            {item.items ? (
+              <details class="nav-section" open={holdsPage(item)}>
+                <summary class="nav-item">
+                  {navLabel(item.label, lang)}
+                  <ChevronRight aria-hidden size={16} strokeWidth={1.5} />
+                </summary>
+                <ul class="nav-sub">
+                  {pagesOf(item).map(linkTo).map(({ name, href, here, away }) => (
+                    <li>
+                      <a class="nav-item" href={href} aria-current={here}>
+                        {name}
+                        {away && <ArrowUpRight aria-hidden className="nav-away" size={16} strokeWidth={1.5} />}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </details>
+            ) : (
+              [linkTo(item)].map(({ name, href, here }) =>
+                href ? (
+                  <a class="nav-item" href={href} aria-current={here}>{name}</a>
+                ) : (
+                  <span class="nav-item">{name}</span>
+                ),
+              )
+            )}
+          </li>
+        ))}
+      </ul>
+    </Group>
+  ))
+}
+
+<script>
+  // A long group or section can put the current page out of sight.
+  const list = document.querySelector<HTMLElement>(".sidebar");
+  const item = list?.querySelector<HTMLElement>('[aria-current="page"]');
+  if (list && item) {
+    const below =
+      item.getBoundingClientRect().bottom - list.getBoundingClientRect().bottom;
+    if (below > 0) list.scrollTop += below + list.clientHeight / 2;
+  }
+</script>

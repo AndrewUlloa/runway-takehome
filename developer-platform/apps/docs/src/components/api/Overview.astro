@@ -1,0 +1,89 @@
+---
+import type { Lang } from "@repo/shared/content/locales";
+import { groupsIn } from "../../api/operations";
+import { overviewIn } from "../../api/overview";
+import { HOME, pathOf, referenceIn } from "../../api/reference";
+import { textIn, wordsWith } from "../../api/text";
+import { anchorOf } from "../../content/anchors";
+import { resolve } from "../../content/pages";
+import PageFoot from "../docs/PageFoot.astro";
+import Described from "./Described.astro";
+import Frame from "./Frame.astro";
+import { CODE_WORDS, ReferenceCode } from "./ReferenceCode";
+import { RESPONSE_WORDS, ResponseExample } from "./ResponseExample";
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = textIn(lang);
+const groups = groupsIn(t);
+const {
+  address,
+  headers,
+  basics,
+  errors,
+  sample,
+  sampleTitle,
+  title,
+  summary,
+} = overviewIn(lang);
+const headings = [
+  { id: "headers", label: t("Headers") },
+  { id: "basics", label: t("Basics") },
+  { id: "errors", label: t("Errors") },
+  ...groups.map(({ id, title }) => ({ id: anchorOf(id), label: title })),
+];
+const [first] = referenceIn(lang);
+---
+
+<Frame lang={lang} path={HOME} title={title} summary={summary} crumbs={[]} headings={headings}>
+  <p class="address" slot="address"><code>{address}</code></p>
+
+  <Fragment slot="code">
+    <p class="reference-caption">{sampleTitle}</p>
+    <ReferenceCode client:load code={sample.code} words={wordsWith(t, CODE_WORDS)} />
+    <ResponseExample client:load status={200} examples={sample.examples.filter(({ status }) => status === 200).map(({ body }) => ({ body }))} words={wordsWith(t, RESPONSE_WORDS)} />
+  </Fragment>
+
+  <section>
+    <h2 id="headers">{t("Headers")}</h2>
+    <dl class="fields">
+      {headers.map(({ name, required, text }) => (
+        <div>
+          <dt><code>{name}</code><span>string</span>{required && <em>{t("Required")}</em>}</dt>
+          <dd><Described text={text} lang={lang} /></dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <section>
+    <h2 id="basics">{t("Basics")}</h2>
+    <dl class="rows">
+      {basics.map(({ label, text }) => <div><dt>{label}</dt><dd><Described text={text} lang={lang} /></dd></div>)}
+    </dl>
+  </section>
+
+  <section>
+    <h2 id="errors">{t("Errors")}</h2>
+    <dl class="rows">
+      {errors.map(({ status, text }) => <div><dt>{status}</dt><dd><Described text={text} lang={lang} /></dd></div>)}
+    </dl>
+  </section>
+
+  {groups.map(({ id, title, text, operations }) => (
+    <section>
+      <h2 id={anchorOf(id)}>{title}</h2>
+      <p>{text}</p>
+      <dl class="rows operations">
+        {operations.map(({ id, at, title }) => (
+          <div><dt><a href={resolve(pathOf(id), lang)}>{title}</a></dt><dd><code>{at}</code></dd></div>
+        ))}
+      </dl>
+    </section>
+  ))}
+
+  <PageFoot lang={lang} next={{ label: first.title, path: first.path }} />
+</Frame>

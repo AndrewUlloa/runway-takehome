@@ -1,0 +1,15 @@
+@import "@repo/shared/styles/global.css";
+@import "../src/styles/console.css" layer(components);
+@import "../src/styles/console-pages.css" layer(components);
+
+/* The page not found screen, until it is in the language of the address. The
+   English shows after a second if that never happens. */
+html[data-waiting] body {
+  animation: wait-for-language 1s step-end;
+}
+
+@keyframes wait-for-language {
+  from {
+    visibility: hidden;
+  }
+}

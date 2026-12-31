@@ -1,0 +1,649 @@
+/* The frame around every page: header, side navigation, footer and phone menu. */
+
+/* The frame stays still, at the height of the screen. Only the page inside it,
+   `main`, scrolls. */
+.shell {
+  --gutter: var(--space-12);
+  --header: var(--size-docs-header);
+  --side-width: var(--container-sidenav);
+  /* What lies below the panel: the footer, or a gap where there is none. */
+  --foot: var(--gutter);
+  /* Where the panel starts. The header's links start there too. */
+  --panel-edge: calc(var(--container-sidenav) + var(--gutter));
+  display: grid;
+  grid-template-columns: var(--panel-edge) minmax(0, 1fr);
+  grid-template-rows: var(--header) minmax(0, 1fr) var(--foot);
+  height: 100dvh;
+  overflow: clip;
+  background: var(--color-bg-base);
+}
+
+/* The server says what the frame holds. The footer and the menu come after the
+   page in the HTML, so a rule that looks for them would first paint a frame
+   without them, and then move the whole page. */
+.shell[data-footer] {
+  --foot: 56px;
+}
+
+.shell[data-plain] {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.shell[data-plain] .surface {
+  margin-inline-start: var(--gutter);
+}
+
+.site-header {
+  --header-gap: var(--space-24);
+  --header-inset: var(--space-24);
+  position: sticky;
+  z-index: 20;
+  inset-block-start: 0;
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--header-gap);
+  height: var(--header);
+  /* The tap area of the last button is wider than its icon. The part past the
+   * edge of the screen would make the page wider. */
+  overflow-x: clip;
+  /* The last button ends where the panel does. */
+  padding-inline: var(--header-inset) var(--gutter);
+  background: var(--color-bg-base);
+  white-space: nowrap;
+}
+
+/* The first link after the logo lines up with the panel's left edge. A panel
+   closer than the logo's end leaves the logo at its own width. */
+.brand {
+  display: flex;
+  align-items: center;
+  min-width: calc(var(--panel-edge) - var(--header-inset) - var(--header-gap));
+  gap: var(--space-8);
+  /* The logo is black in light, darker than the text. */
+  color: light-dark(#000000, var(--color-text-primary));
+  font-size: var(--text-title);
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-24);
+  color: var(--color-text-tertiary);
+}
+
+/* With wide text spacing the links scroll, so the header still fits. The
+   padding leaves room for the focus ring. */
+@media (768px <= width < 1280px) {
+  .site-nav {
+    min-width: 0;
+    margin: -4px;
+    padding: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+}
+
+@media (1024px <= width < 1100px) {
+  .site-header {
+    --header-gap: var(--space-16);
+  }
+
+  .site-nav {
+    gap: var(--space-16);
+  }
+}
+
+/* Translated tabs are longer. */
+@media (1100px <= width < 1280px) {
+  :root:not([lang="en"]) .site-header {
+    --header-gap: var(--space-16);
+  }
+
+  :root:not([lang="en"]) .site-nav {
+    gap: var(--space-16);
+  }
+}
+
+.site-nav a {
+  position: relative;
+  color: var(--color-text-secondary);
+  line-height: var(--size-control-l);
+  text-decoration: none;
+}
+
+.site-nav [aria-current] {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (hover: hover) {
+  .site-nav a:hover {
+    color: var(--color-text-primary);
+  }
+}
+
+.site-nav [aria-current]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 2px;
+  background: currentcolor;
+  /* It slides here from the last page's link. See shell-move-script.ts. */
+  transform-origin: left;
+}
+
+.site-actions {
+  display: flex;
+  gap: var(--space-8);
+  margin-inline-start: auto;
+}
+
+/* Links in the header keep the size of the page text. */
+.site-header [data-slot="button"] {
+  font-size: var(--text-primary);
+}
+
+.menu-button {
+  margin-inline-start: auto;
+}
+
+/* The buttons keep 8 px between them, whatever the header's own gap is. */
+.site-actions + .site-actions {
+  margin-inline-start: calc(var(--space-8) - var(--header-gap));
+}
+
+.sidebar {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 var(--space-12) var(--space-24);
+}
+
+.nav-group {
+  margin-block-end: var(--space-12);
+}
+
+.nav-group summary,
+.nav-item {
+  display: flex;
+  align-items: center;
+  min-height: var(--size-nav-item);
+  padding-inline: var(--space-12);
+  border-radius: var(--radius-lg);
+}
+
+.nav-group summary {
+  justify-content: space-between;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav-group summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-group summary svg {
+  color: var(--color-text-secondary);
+  transition: rotate var(--duration-base) var(--ease-standard);
+}
+
+.nav-group[open] > summary svg,
+.nav-section[open] > summary svg {
+  rotate: 90deg;
+}
+
+.nav-group ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.nav-heading {
+  margin: 0;
+  padding-inline: var(--space-12);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--size-nav-item);
+}
+
+.nav-item > svg {
+  flex: none;
+  margin-inline-end: var(--space-8);
+}
+
+/* Plain items belong to the full docs site, which this demo doesn't include. */
+.nav-item {
+  position: relative;
+  color: var(--color-text-tertiary);
+}
+
+a.nav-item {
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.nav-item[aria-current] {
+  background: var(--color-bg-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+.nav-item[aria-current]::before {
+  content: "";
+  position: absolute;
+  inset: var(--space-8) auto var(--space-8) 0;
+  width: 2px;
+  background: currentcolor;
+}
+
+.sidebar :focus-visible,
+.menu-list :focus-visible {
+  outline-offset: -2px;
+}
+
+@media (hover: hover) {
+  .nav-group summary:hover,
+  a.nav-item:not([aria-current]):hover {
+    background: var(--color-bg-hover);
+  }
+}
+
+.surface {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  margin-inline-end: var(--gutter);
+  overflow: clip;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-3xl);
+  background: var(--color-bg-primary);
+}
+
+.surface > main {
+  /* Holds what is placed out of the flow, so that scrolls along too. */
+  position: relative;
+  container: page / inline-size;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* A section link, or focus moving backward, keeps some room above. */
+  scroll-padding-block-start: var(--space-24);
+  outline: none;
+}
+
+/* Each row that arrives can change the width of every column. */
+[data-arriving] main table {
+  visibility: hidden;
+}
+
+/* A page that opens where the reader left it. See content/scroll-script.ts. */
+[data-return-to] .surface > main > * {
+  visibility: hidden;
+}
+
+/* The side padding leaves out the buttons' own 13 px, so their words line up
+   with the header, and the globe ends where the panel does. */
+.site-footer {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  padding-inline: calc(var(--space-24) - 13px) var(--gutter);
+  background: var(--color-bg-base);
+}
+
+/* Quiet text, in the links and in the menus' buttons. */
+.site-footer {
+  --color-text-primary: var(--color-text-secondary);
+}
+
+/* The theme control, with the globe to its right. */
+.preferences {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--space-8);
+}
+
+.site-footer > .preferences {
+  margin-inline-start: auto;
+}
+
+/* With a sidebar, the footer is the foot of that column. It stays in view while
+   the links above it scroll, and the page gets the whole height. */
+@media (width >= 1024px) {
+  .shell[data-footer]:not([data-plain]) {
+    --foot: var(--gutter);
+    grid-template-rows: var(--header) minmax(0, 1fr) auto;
+  }
+
+  .sidebar:has(+ .site-footer) {
+    grid-area: 2 / 1;
+  }
+
+  .sidebar + .site-footer {
+    grid-area: 3 / 1;
+    flex-direction: column;
+    align-items: start;
+    padding-block: var(--space-8) var(--space-12);
+  }
+
+  .sidebar + .site-footer > .preferences {
+    margin-inline-start: 13px;
+  }
+
+  .sidebar + .site-footer + .surface {
+    grid-area: 2 / 2 / 4;
+    margin-block-end: var(--gutter);
+  }
+}
+
+/* The phone menu follows the Fair Case design site: two bars that turn into a
+   cross in the same place, and a panel that drops in under the header. */
+
+.menu-glyph {
+  position: relative;
+  width: 16px;
+  height: 16px;
+}
+
+.menu-glyph > span {
+  position: absolute;
+  inset-inline: 0;
+  /* As thick as a 16 px icon's lines. */
+  inset-block-start: calc(50% - 0.5px);
+  height: 1px;
+  border-radius: 0.5px;
+  background: currentcolor;
+  transition:
+    translate 200ms ease-out,
+    rotate 200ms ease-out;
+}
+
+.menu-glyph > span:first-child {
+  translate: 0 -3.5px;
+}
+
+.menu-glyph > span:last-child {
+  translate: 0 3.5px;
+}
+
+[aria-expanded="true"] > .menu-glyph > span {
+  translate: 0 0;
+}
+
+[aria-expanded="true"] > .menu-glyph > span:first-child {
+  rotate: 45deg;
+}
+
+[aria-expanded="true"] > .menu-glyph > span:last-child {
+  rotate: -45deg;
+}
+
+.menu-panel {
+  --menu-edge: var(--space-16);
+  --panel-duration: 250ms;
+  --panel-from-opacity: 0.9;
+  --panel-y: -20px;
+  --panel-blur: 4px;
+  position: fixed;
+  inset: var(--header) 0 0;
+  flex-direction: column;
+  width: auto;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: contain;
+  border: 0;
+  outline: none;
+  background: var(--color-bg-base);
+  color: var(--color-text-primary);
+  transition:
+    opacity var(--panel-duration),
+    translate var(--panel-duration),
+    filter var(--panel-duration),
+    overlay var(--panel-duration) allow-discrete,
+    display var(--panel-duration) allow-discrete;
+  transition-timing-function: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+@media (width >= 768px) {
+  .menu-panel {
+    --menu-edge: var(--space-24);
+  }
+}
+
+.menu-panel:popover-open {
+  display: flex;
+}
+
+.menu-panel:not(:popover-open) {
+  opacity: 0;
+  translate: 0 var(--panel-y);
+  transition-timing-function: cubic-bezier(0.55, 0.085, 0.68, 0.53);
+}
+
+@starting-style {
+  .menu-panel:popover-open {
+    opacity: var(--panel-from-opacity);
+    translate: 0 var(--panel-y);
+    filter: blur(var(--panel-blur));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-panel {
+    --panel-duration: 150ms;
+    --panel-from-opacity: 0;
+    --panel-y: 0px;
+    --panel-blur: 0px;
+  }
+
+  .menu-glyph > span {
+    transition: none;
+  }
+}
+
+.menu-list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* Rows have 12 px of their own, so their words line up with the logo. */
+  padding: var(--space-8) calc(var(--menu-edge) - var(--space-12))
+    var(--space-24);
+}
+
+.menu-links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.menu-list .nav-group {
+  margin: 0;
+}
+
+.menu-list .nav-heading {
+  margin: 0;
+  padding: var(--space-20) var(--space-12) var(--space-6);
+  color: var(--color-text-secondary);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-caption--line-height);
+  letter-spacing: var(--tracking-overline);
+  text-transform: uppercase;
+}
+
+/* High contrast colors remove the backgrounds that draw these lines. */
+@media (forced-colors: active) {
+  .site-nav [aria-current]::after,
+  .nav-item[aria-current]::before {
+    background: Highlight;
+  }
+
+  .menu-glyph > span {
+    background: ButtonText;
+  }
+}
+
+.menu-list .nav-item[aria-current] {
+  background: var(--color-bg-selected);
+}
+
+/* 20 px tall, in a 44 px row. */
+.menu-list .nav-item[aria-current]::before {
+  inset-block: var(--space-12);
+}
+
+/* The last thing in the phone menu. */
+.menu-list button.nav-item {
+  width: 100%;
+  margin-block-start: var(--space-12);
+  border: 0;
+  background: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  cursor: pointer;
+}
+
+.menu-foot {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-16) var(--menu-edge)
+    max(var(--space-16), env(safe-area-inset-bottom));
+  border-block-start: 1px solid var(--color-border-default);
+}
+
+/* Longer translations of the last button stay on the smallest phones' screens. */
+@media (width < 360px) {
+  .menu-foot,
+  .menu-foot > .preferences {
+    gap: 0;
+  }
+}
+
+@media (width < 768px) {
+  /* Always half of the page padding, so the frame's border shows at both sides. */
+  .shell {
+    --gutter: calc(var(--space-gutter) / 2);
+    --header: var(--size-docs-header-mobile);
+    --side-width: 0px;
+    --panel-edge: 0px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-header {
+    --header-inset: var(--space-16);
+  }
+
+  .site-nav,
+  .site-actions,
+  .sidebar {
+    display: none;
+  }
+
+  .surface {
+    margin-inline: var(--gutter);
+  }
+
+  .site-footer {
+    padding-inline: 3px var(--gutter);
+  }
+}
+
+/* Tablets keep only the tab they are on. The rest is in the menu. */
+@media (width < 1024px) {
+  /* The menu has what the footer has, where a page has that menu. */
+  .shell[data-menu] {
+    --foot: var(--gutter);
+  }
+
+  .shell[data-menu] > .site-footer {
+    display: none;
+  }
+
+  .site-actions {
+    display: none;
+  }
+
+  .site-nav > :not([aria-current]) {
+    display: none;
+  }
+}
+
+@media (width < 1024px), (pointer: coarse) {
+  .nav-group summary,
+  .nav-item {
+    min-height: var(--size-touch-target);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:focus-within .surface > main {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Paper has no window to scroll, so it gets the whole page. */
+@media print {
+  .shell {
+    display: block;
+    height: auto;
+  }
+
+  .surface,
+  .surface > main {
+    display: block;
+    overflow: visible;
+  }
+
+  .site-header,
+  .sidebar,
+  .site-footer {
+    display: none;
+  }
+}
+
+/* The 404 page of both apps. */
+.not-found {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 1rem;
+  min-height: 70svh;
+  padding: var(--space-gutter);
+  text-align: center;
+  text-wrap: balance;
+}
+
+.not-found h1 {
+  margin: 0;
+  color: var(--color-text-primary);
+  font-size: clamp(1.75rem, 1.5rem + 1vw, 2.5rem);
+  font-weight: var(--font-weight-normal);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+}
+
+.not-found p {
+  max-width: 44ch;
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.not-found-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}

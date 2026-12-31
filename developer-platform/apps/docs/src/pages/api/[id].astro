@@ -1,0 +1,13 @@
+---
+import type { GetStaticPaths } from "astro";
+import { REFERENCE } from "../../api/reference";
+import Operation from "../../components/api/Operation.astro";
+
+export const getStaticPaths = (() =>
+  REFERENCE.map((page) => ({
+    params: { id: page.id },
+    props: { page },
+  }))) satisfies GetStaticPaths;
+---
+
+<Operation {...Astro.props} />

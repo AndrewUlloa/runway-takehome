@@ -1,0 +1,37 @@
+---
+import { keepHyphens } from "@repo/shared/content/format";
+import type { ImageMetadata } from "astro";
+import type { Card } from "../../content/blocks";
+import Photo from "./Photo.astro";
+
+interface Props {
+  cards: readonly Card[];
+  /** Cards at the top of a page have no heading above them. */
+  heading?: "h2" | "h3";
+}
+
+const ART = import.meta.glob<{ default: ImageMetadata }>(
+  "../../assets/art/*.{png,jpg}",
+  { eager: true },
+);
+const artOf = (name: string) => {
+  const found =
+    ART[`../../assets/art/${name}.jpg`] ?? ART[`../../assets/art/${name}.png`];
+  if (!found) throw new Error(`No image named "${name}" in assets/art`);
+  return found.default;
+};
+
+const { cards, heading: Heading = "h3" } = Astro.props;
+---
+
+<ul class="cards">
+  {cards.map(({ title, href, text, image }) => (
+    <li class="card">
+      {image && <Photo src={artOf(image)} alt="" width={680} data-audit-skip />}
+      <div>
+        <Heading>{href ? <a href={href}>{title}</a> : title}</Heading>
+        <p>{keepHyphens(text)}</p>
+      </div>
+    </li>
+  ))}
+</ul>

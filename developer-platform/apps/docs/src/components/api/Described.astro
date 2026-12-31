@@ -1,0 +1,30 @@
+---
+import { keepHyphens } from "@repo/shared/content/format";
+import type { Lang } from "@repo/shared/content/locales";
+// Runway's text about an endpoint or a field, with its `code`, **bold** words and
+// [links](/address). Brackets on their own, such as [laughs], stay as they are.
+import { resolve } from "../../content/pages";
+
+interface Props {
+  text: string;
+  lang: Lang;
+}
+
+const { text, lang } = Astro.props;
+const parts = text
+  .split(/(`[^`]+`|\*\*.+?\*\*|\[[^\]]+\]\([^)]+\))/)
+  .filter(Boolean)
+  .map((part) => {
+    const [, code] = /^`([^`]+)`$/.exec(part) ?? [];
+    const [, bold] = /^\*\*(.+)\*\*$/.exec(part) ?? [];
+    const [, label, path] = /^\[([^\]]+)\]\((.+)\)$/.exec(part) ?? [];
+    return { part, code, bold, label, href: path && resolve(path, lang) };
+  });
+---
+
+{parts.map(({ part, code, bold, label, href }) =>
+  code ? <code>{code}</code>
+  : bold ? <strong>{bold}</strong>
+  : href ? <a href={href}>{label}</a>
+  : keepHyphens(label ?? part)
+)}

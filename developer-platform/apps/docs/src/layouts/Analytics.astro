@@ -1,0 +1,56 @@
+---
+// The frame of docs analytics, for the team that runs the docs. Nothing links
+// here, and the pages aren't in content/pages.ts, so they aren't in search, the
+// sitemap or the files for assistants.
+import { ROUTES } from "@repo/shared/content/links";
+import { Shell } from "@repo/shared/Shell";
+import { ThemeSwitch } from "@repo/shared/ThemeSwitch";
+import { buttonVariants } from "@repo/shared/ui/button-variants";
+import { ArrowUpRight } from "lucide-react";
+import { VIEWS, type View } from "../analytics/views";
+import { Analytics } from "../components/analytics/Analytics";
+import AnalyticsNav from "../components/analytics/AnalyticsNav.astro";
+import { Search } from "../components/search/Search";
+import { SITE_NAV } from "../content/site-nav";
+import { startFor } from "../search";
+import Base from "./Base.astro";
+
+interface Props {
+  view: View;
+}
+
+const { view } = Astro.props;
+const { title, summary } = VIEWS[view];
+---
+
+<Base title={title} description={summary}>
+  <Shell lang="en" navLabel="Docs analytics">
+    <Fragment slot="header">
+      <nav class="site-nav" aria-label="Site">
+        {SITE_NAV.map(({ label, path }) => <a href={path}>{label}</a>)}
+      </nav>
+      <div class="search-trigger"><Search client:load start={startFor("en")} /></div>
+      <div class="site-actions">
+        <a class={buttonVariants()} data-slot="button" href={ROUTES.playground}>
+          Playground
+          <ArrowUpRight aria-hidden size={16} strokeWidth={1.5} />
+        </a>
+        <a class={buttonVariants({ variant: "primary", size: "lg" })} data-slot="button" href={ROUTES.console}>Console</a>
+      </div>
+    </Fragment>
+    <AnalyticsNav slot="sidebar" view={view} />
+    <AnalyticsNav slot="menu" view={view} />
+    <script is:inline>
+      if (new URLSearchParams(location.search).has("page"))
+        document.documentElement.setAttribute("data-one-page", "");
+    </script>
+    <Analytics client:load view={view} />
+    <ThemeSwitch client:load slot="theme-switch" />
+  </Shell>
+</Base>
+
+<script>
+  import { startShell } from "@repo/shared/lib/shell-behavior";
+
+  startShell();
+</script>

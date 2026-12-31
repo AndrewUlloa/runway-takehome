@@ -1,0 +1,374 @@
+/* Base components. Sizes come from docs/developer-platform/design-system.md. */
+
+.copy-button {
+  flex: none;
+}
+
+/* One cell holds every label, so the button is always as wide as the widest and
+   what stands beside it never moves. */
+.copy-clip {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+}
+
+.copy-clip > * {
+  grid-area: 1 / 1;
+}
+
+.label-sizes {
+  display: inline-grid;
+  justify-items: center;
+}
+
+.label-shown {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-6);
+}
+
+.label-size {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+}
+
+.label-size::before {
+  content: attr(data-label);
+}
+
+.label-size[data-icon] {
+  padding-inline-start: calc(16px + var(--space-6));
+}
+
+.copy-state {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+.copy-state svg {
+  flex: none;
+}
+
+/* A finger gets 44 px even when the control looks smaller. */
+@media (pointer: coarse) {
+  .tab::after {
+    content: "";
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: max(100%, var(--size-touch-target));
+    height: max(100%, var(--size-touch-target));
+    transform: translate(-50%, -50%);
+  }
+}
+
+.code {
+  overflow: hidden;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background: var(--color-code-bg);
+  color: var(--color-code-text);
+}
+
+/* Fills a pane, which already has its own edges. */
+.code[data-flush] {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  background: none;
+}
+
+.code[data-flush] .code-panel {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.code-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  padding: var(--space-8);
+  border-block-end: 1px solid var(--color-border-default);
+}
+
+.code-tabs {
+  display: flex;
+  min-width: 0;
+  overflow-x: auto;
+}
+
+.code-title {
+  padding-inline-start: var(--space-8);
+  color: var(--color-text-secondary);
+}
+
+/* The gap keeps the label clear of the button when a copy fills it in. */
+.code-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  flex: 1;
+  justify-content: end;
+  min-width: 0;
+}
+
+/* Beside the languages, so it stays put when Copy changes width. */
+.code-tag {
+  margin-inline-end: auto;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-secondary);
+}
+
+.code-select {
+  display: none;
+  flex: none;
+}
+
+@media (width < 1024px) {
+  .code-tabs {
+    display: none;
+  }
+
+  .code-select {
+    display: block;
+  }
+}
+
+/* The language menu already says which language this is. */
+@media (width < 360px) {
+  .code-tag {
+    display: none;
+  }
+}
+
+/* The playground's code pane is narrow beside its six languages. */
+@media (1024px <= width < 1600px) {
+  [data-flush] .code-tag {
+    display: none;
+  }
+}
+
+[data-token="comment"] {
+  color: var(--color-code-comment);
+}
+
+[data-token="string"] {
+  color: var(--color-code-string);
+}
+
+[data-token="keyword"] {
+  color: var(--color-code-keyword);
+}
+
+[data-token="number"] {
+  color: var(--color-code-number);
+}
+
+[data-token="function"] {
+  color: var(--color-code-function);
+}
+
+.tab {
+  position: relative;
+  min-height: var(--size-control-m);
+  padding: 0 var(--space-12);
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--color-text-secondary);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* The weight is a second cue, so selection doesn't rest on color alone. */
+.tab[data-active] {
+  background: var(--color-tab-selected);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+/* The playground's code pane has the same underline as its views. */
+[data-flush] .code-bar {
+  min-height: 48px;
+  padding-block: 0;
+}
+
+[data-flush] .code-tabs {
+  align-self: stretch;
+}
+
+[data-flush] .tab {
+  height: 100%;
+  border-radius: 0;
+}
+
+[data-flush] .tab[data-active] {
+  background: none;
+  box-shadow: inset 0 -2px var(--color-text-primary);
+}
+
+.code-tabs .tab:focus-visible,
+.code-panel:focus-visible {
+  outline-offset: -2px;
+}
+
+.code-panel pre {
+  margin: 0;
+  font: inherit;
+}
+
+.code-panel {
+  overflow-x: auto;
+  /* Each line has 4 px of its own above and below the letters. */
+  padding: var(--space-12) var(--space-16);
+  font-family: var(--font-mono);
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+}
+
+.code-panel code {
+  font: inherit;
+}
+
+/* Code wider than its panel. The ends fade while more lies past them, and the
+   line shows how much is in view. src/lib/scroll-fade.ts sets the lengths. */
+@media (scripting: enabled) {
+  /* From the first paint, so no scrollbar takes room and then goes away. */
+  .code:not([data-flush]) > .code-panel {
+    scrollbar-width: none;
+  }
+}
+
+.code:not([data-flush]) > .code-panel[data-scrolls] {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent
+  );
+}
+
+.code:not([data-flush]) > .code-panel[data-scrolls]::after {
+  content: "";
+  position: sticky;
+  inset-inline-start: 0;
+  display: block;
+  width: calc(100% * var(--seen));
+  height: 2px;
+  margin-block: var(--space-6) calc(var(--space-8) * -1);
+  border-radius: var(--radius-full);
+  background: var(--color-text-secondary);
+  translate: calc(100% * var(--past) * (1 - var(--seen)) / var(--seen));
+}
+
+@media (forced-colors: active) {
+  .code:not([data-flush]) > .code-panel[data-scrolls] {
+    mask-image: none;
+  }
+
+  .code:not([data-flush]) > .code-panel[data-scrolls]::after {
+    background: CanvasText;
+  }
+}
+
+.code-panel[data-wrap] pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Lists that scroll inside a panel. Each end fades only while more lies past
+   it, over the last 32 px of scrolling. The page itself never fades. */
+.scroll-fade,
+.sidebar,
+.menu-list,
+.toc {
+  --fade: 32px;
+  --fade-start: 0px;
+  --fade-end: 0px;
+  /* Keyboard focus lands clear of the fade. */
+  scroll-padding-block: var(--fade);
+  mask-image: linear-gradient(
+    transparent,
+    #000 var(--fade-start),
+    #000 calc(100% - var(--fade-end)),
+    transparent
+  );
+}
+
+/* Elsewhere, src/lib/scroll-fade.ts sets the two lengths. */
+@supports (animation-timeline: scroll(self)) {
+  .scroll-fade,
+  .sidebar,
+  .menu-list,
+  .toc {
+    animation-name: fade-start, fade-end;
+    animation-duration: auto;
+    animation-timing-function: linear;
+    animation-fill-mode: both;
+    animation-timeline: scroll(self), scroll(self);
+    animation-range:
+      0 var(--fade),
+      calc(100% - var(--fade)) 100%;
+  }
+}
+
+@media (forced-colors: active) {
+  .scroll-fade,
+  .sidebar,
+  .menu-list,
+  .toc {
+    mask-image: none;
+  }
+}
+
+@property --fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes fade-start {
+  from {
+    --fade-start: 0px;
+  }
+
+  to {
+    --fade-start: 32px;
+  }
+}
+
+@keyframes fade-end {
+  from {
+    --fade-end: 32px;
+  }
+
+  to {
+    --fade-end: 0px;
+  }
+}

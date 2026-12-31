@@ -1,0 +1,25 @@
+---
+import { LANGS, localPath } from "@repo/shared/content/locales";
+import type { GetStaticPaths } from "astro";
+import Article from "../components/docs/Article.astro";
+import { CONTENT, findContent } from "../content/content";
+
+/** Every Markdown page, at its own address. A language that has no translation
+ * yet sends its readers to the English page. */
+export const getStaticPaths = (() =>
+  CONTENT.flatMap((page) => {
+    const missing =
+      page.lang === "en"
+        ? LANGS.filter((lang) => !findContent(page.path, lang))
+        : [];
+    return [page.lang, ...missing].map((lang) => ({
+      params: { page: localPath(page.path, lang).slice(1) || undefined },
+      props: { page, translated: lang === page.lang },
+    }));
+  })) satisfies GetStaticPaths;
+
+const { page, translated } = Astro.props;
+if (!translated) return Astro.redirect(page.path, 301);
+---
+
+<Article page={page} />

@@ -1,0 +1,16 @@
+---
+import type { GetStaticPaths } from "astro";
+import Post from "../../../components/releases/Post.astro";
+import { TRANSLATED_RELEASES } from "../../../releases/pages";
+import { withNeighbors } from "../../../releases/posts";
+
+export const getStaticPaths = (() =>
+  TRANSLATED_RELEASES.flatMap((lang) =>
+    withNeighbors.map((props) => ({
+      params: { lang, slug: props.post.slug },
+      props: { lang, ...props },
+    })),
+  )) satisfies GetStaticPaths;
+---
+
+<Post {...Astro.props} />

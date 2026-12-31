@@ -1,0 +1,1007 @@
+/* A blog post. Its measures come from the Paper file "Runway Dev · Blog post". */
+@layer components {
+  /* A post has no panel, so the whole page scrolls under the header. */
+  .shell.post-shell {
+    grid-template-rows: auto 1fr;
+    height: auto;
+    min-height: 100dvh;
+    overflow: visible;
+  }
+
+  html:has(.post-shell) {
+    scroll-padding-block-start: calc(var(--size-docs-header) + var(--space-24));
+  }
+
+  @media (width < 768px) {
+    html:has(.post-shell) {
+      scroll-padding-block-start: calc(
+        var(--size-docs-header-mobile) +
+        var(--space-24)
+      );
+    }
+  }
+
+  .post-shell > main {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .post-page {
+    --post-gap: clamp(2.5rem, 1.95rem + 2.29vw, 4rem);
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--post-gap);
+    max-width: calc(1252px + 2 * var(--space-gutter));
+    margin-inline: auto;
+    padding: var(--post-gap) var(--space-gutter);
+  }
+
+  .post-page :where(h1, h2, h3, p, ul, dl, dd, figure) {
+    margin: 0;
+  }
+
+  .post-page ul {
+    padding: 0;
+    list-style: none;
+  }
+
+  .post-page :is(h1, h2, h3) {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-normal);
+    text-wrap: balance;
+  }
+
+  .post-page h2 {
+    font-size: clamp(1.5rem, 1.32rem + 0.76vw, 2rem);
+    line-height: 1.25;
+    letter-spacing: -0.025em;
+  }
+
+  .post-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-32);
+  }
+
+  .post-heading {
+    display: grid;
+    gap: var(--space-24);
+    max-width: 700px;
+    color: var(--color-text-secondary);
+  }
+
+  .post-heading strong {
+    color: var(--color-text-primary);
+    font-weight: inherit;
+  }
+
+  .post-kicker :is(ol, li) {
+    display: flex;
+    gap: var(--space-8);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .post-kicker a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .post-kicker a:active {
+    text-decoration: underline;
+  }
+
+  @media (hover: hover) {
+    .post-kicker a:hover {
+      text-decoration: underline;
+    }
+  }
+
+  /* Taller to tap, without moving anything. */
+  @media (width < 1024px), (pointer: coarse) {
+    .post-kicker a {
+      margin: calc(-1 * var(--space-12)) calc(-1 * var(--space-4));
+      padding: var(--space-12) var(--space-4);
+    }
+  }
+
+  .post-page h1 {
+    font-size: clamp(2rem, 1.63rem + 1.52vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.04em;
+  }
+
+  .post-summary {
+    max-width: 620px;
+    margin-block-start: calc(var(--space-8) * -1);
+    font-size: clamp(1.125rem, 1.08rem + 0.19vw, 1.25rem);
+    line-height: 1.5;
+  }
+
+  .post-byline {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .post-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 1.72rem + 1.16vw, 2.5rem);
+  }
+
+  .post-contents {
+    display: none;
+  }
+
+  .post-contents-bar {
+    border-block: 1px solid var(--color-border-strong);
+  }
+
+  .post-contents-bar summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 56px;
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .post-contents-bar summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .post-contents-bar[open] svg {
+    rotate: 180deg;
+  }
+
+  .post-contents-bar ul {
+    padding-block-end: var(--space-12);
+  }
+
+  .post-contents-bar a {
+    display: block;
+    padding-block: 11px;
+  }
+
+  .post-page nav a {
+    color: var(--color-text-secondary);
+    text-decoration: none;
+  }
+
+  .post-contents a[aria-current] {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-medium);
+  }
+
+  @media (hover: hover) {
+    .post-page nav a:hover {
+      color: var(--color-text-primary);
+    }
+  }
+
+  .post {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-24);
+    max-width: 860px;
+    color: var(--color-text-secondary);
+    font-size: var(--text-prose);
+    line-height: var(--text-prose--line-height);
+  }
+
+  /* Text keeps a comfortable measure. Pictures and code use the full width. */
+  .post > :is(p, h2, h3, ul, dl) {
+    width: 100%;
+    max-width: 620px;
+  }
+
+  .post h2 {
+    margin-block-start: clamp(1.5rem, 1.32rem + 0.76vw, 2rem);
+  }
+
+  .post h3 {
+    margin-block-start: var(--space-12);
+    font-size: 1.25rem;
+    line-height: 1.3;
+    letter-spacing: -0.015em;
+  }
+
+  .post strong {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .post :not(pre) > code {
+    color: var(--color-text-primary);
+    font-family: var(--font-mono);
+    font-size: 0.875em;
+    overflow-wrap: anywhere;
+  }
+
+  .post .code {
+    color: var(--color-code-text);
+    font-size: var(--text-primary);
+    line-height: var(--text-primary--line-height);
+  }
+
+  /* As links look in the docs. */
+  .post p a {
+    color: var(--color-text-primary);
+    text-decoration-thickness: 1px;
+  }
+
+  /* Long lines of code fade at the side while more lies past it, as lists do at
+     their ends. */
+  .post .code-panel {
+    --fade: 32px;
+    mask-image: linear-gradient(
+      to right,
+      transparent,
+      #000 var(--fade-start),
+      #000 calc(100% - var(--fade-end)),
+      transparent
+    );
+  }
+
+  @supports (animation-timeline: scroll(self x)) {
+    .post .code-panel {
+      animation-name: fade-start, fade-end;
+      animation-duration: auto;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: scroll(self x), scroll(self x);
+      animation-range:
+        0 var(--fade),
+        calc(100% - var(--fade)) 100%;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .post .code-panel {
+      mask-image: none;
+    }
+  }
+
+  /* As tall as a bar with a copy button. */
+  .post-code-bar {
+    min-height: 53px;
+  }
+
+  .post > ul {
+    display: grid;
+    gap: var(--space-12);
+  }
+
+  .post > ul > li {
+    position: relative;
+    padding-inline-start: var(--space-16);
+  }
+
+  .post > ul > li::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 12px;
+    inset-inline-start: 0;
+    width: 4px;
+    height: 4px;
+    border-radius: var(--radius-full);
+    background: currentcolor;
+  }
+
+  /* A picture fits between the header and the bottom of the window, along with
+     its label and caption. In a very short window only the picture has to fit.
+     Phones hide their toolbars while you scroll, and svh doesn't change when
+     they do, so pictures keep their size. */
+  .post-figure {
+    --free: calc(100svh - var(--header));
+    --fit: max(
+      calc(var(--free) - 112px),
+      min(280px, calc(var(--free) - var(--space-24)))
+    );
+    display: grid;
+    align-content: start;
+    gap: var(--space-12);
+    min-width: 0;
+    margin-block: var(--space-8);
+  }
+
+  /* The film that opens the post. Its caption stays in view with it. */
+  .post-film {
+    justify-items: center;
+    margin-block: 0;
+  }
+
+  .post-screen {
+    width: min(100%, calc(var(--fit) * 16 / 9));
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-3xl);
+  }
+
+  .post-film > .post-screen {
+    position: relative;
+  }
+
+  .post-film-picture {
+    height: 100%;
+  }
+
+  .post-film-picture > video {
+    width: 100%;
+    height: 100%;
+    background: center / cover no-repeat;
+    object-fit: cover;
+  }
+
+  .post-film > figcaption {
+    width: min(100%, calc(var(--fit) * 16 / 9));
+  }
+
+  /* Black and white in both themes, because they sit on a video. */
+  .post-video-buttons {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    display: flex;
+    gap: var(--space-8);
+  }
+
+  .post-video-buttons > button {
+    position: relative;
+    display: grid;
+    width: 40px;
+    height: 40px;
+    place-items: center;
+    border-radius: var(--radius-full);
+    background: rgb(0 0 0 / 60%);
+    color: #fff;
+    cursor: pointer;
+    transition:
+      opacity 200ms cubic-bezier(0.4, 0, 0.2, 1),
+      background-color 200ms cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(4px);
+  }
+
+  /* A little more to press than you can see. */
+  .post-video-buttons > button::after {
+    position: absolute;
+    inset: -4px;
+    content: "";
+  }
+
+  .post-video-buttons > button:is(:hover, :focus-visible) {
+    background: rgb(0 0 0 / 80%);
+  }
+
+  .post-video-buttons > button:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px rgb(0 0 0 / 60%);
+  }
+
+  /* The videos in a conversation are too small to cover, so their button sits
+     beside them, level with the last one. */
+  .post-shot > .post-video-buttons {
+    inset: 77% auto auto 19%;
+    width: min(40px, 23%);
+    transform: translate(-50%, -50%);
+  }
+
+  .post-shot > .post-video-buttons > button {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    background: rgb(255 255 255 / 16%);
+  }
+
+  .post-shot > .post-video-buttons > button:is(:hover, :focus-visible) {
+    background: rgb(255 255 255 / 28%);
+  }
+
+  .post-video-buttons svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+  }
+
+  .post-video-buttons > [data-on="true"] > [data-when="false"],
+  .post-video-buttons > [data-on="false"] > [data-when="true"] {
+    display: none;
+  }
+
+  /* With a mouse, they fade while the film plays, until you point at it or tab
+     to them. A touch screen can't point, so there they stay. */
+  @media (hover: hover) {
+    :is(.post-screen, .post-shot):has([data-video-play][data-on="true"]):not(
+        :hover
+      )
+      > .post-video-buttons:not(:has(:focus-visible))
+      > button {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .post-video-buttons > button {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .post-video-buttons > button {
+      border: 1px solid ButtonText;
+    }
+  }
+
+  /* Runway's app and the old docs side by side, with the new docs below at full
+     width. The three fit in the window together. A cropped display is 0.58 as
+     tall as it is wide, and the labels and gaps take 80 pixels. */
+  .post-shells {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-16);
+    width: min(100%, max(280px, calc((var(--fit) - 80px) / 0.872)));
+  }
+
+  @media (width >= 640px) {
+    .post-shells {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .post-shells > :last-child {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .post-figure figcaption {
+    color: var(--color-text-tertiary);
+    font-size: var(--text-primary);
+    line-height: var(--text-primary--line-height);
+  }
+
+  .post-sides {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-16);
+  }
+
+  .post-side {
+    display: grid;
+    gap: var(--space-8);
+    color: var(--color-text-primary);
+    font-size: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--text-primary--line-height);
+  }
+
+  /* A comparison fits with its labels, caption and notes, so nobody scrolls
+     between a number and its note. --notes is the room the notes need, and
+     --rest is everything else that isn't a picture. */
+  .post-compare {
+    --notes: 260px;
+    --rest: 100px;
+    --least: 280px;
+    --fit: max(
+      calc(var(--free) - var(--rest) - var(--notes)),
+      min(var(--least), calc(var(--free) - var(--space-24)))
+    );
+    --shot: calc(var(--fit) * 1961 / 1140);
+  }
+
+  @media (width >= 640px) {
+    .post-compare {
+      --notes: 114px;
+    }
+  }
+
+  .post-compare[data-device="tablet"] {
+    --shot: calc(var(--fit) * 1896 / 1050);
+  }
+
+  .post-compare[data-device="phone"] {
+    --shot: min(320px, calc(var(--fit) * 1332 / 2748));
+  }
+
+  .post-shot {
+    position: relative;
+    width: min(100%, var(--shot));
+  }
+
+  [data-device="phone"] .post-shot {
+    justify-self: center;
+  }
+
+  /* The same blue in both themes, because the pictures don't change either. */
+  .post-pin {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-full);
+    background: #2c22fa;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: var(--font-weight-medium);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+
+  .post-shot .post-pin {
+    position: absolute;
+    box-shadow: 0 0 0 2px #ffffff;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+  }
+
+  .post-notes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: var(--space-16) var(--space-24);
+    margin-block-start: var(--space-4);
+    font-size: var(--text-primary);
+    line-height: var(--text-primary--line-height);
+  }
+
+  .post-numbered {
+    display: flex;
+    gap: var(--space-12);
+  }
+
+  .post-note {
+    display: grid;
+    align-content: start;
+  }
+
+  /* The screen is a hole in the frame's picture. Positions come from the hole's
+     place in it, and corners and text scale with the frame's width. */
+  .device {
+    container-type: inline-size;
+    position: relative;
+    overflow: hidden;
+  }
+  .post-figure > .device {
+    width: min(100%, calc(var(--fit) * 1961 / 1529));
+  }
+
+  .device[data-kind="display"] {
+    aspect-ratio: 1961 / 1529;
+  }
+
+  .device[data-kind="display"][data-crop] {
+    aspect-ratio: 1961 / 1140;
+  }
+
+  .device[data-kind="tablet"] {
+    aspect-ratio: 1896 / 2616;
+  }
+
+  .device[data-kind="tablet"][data-crop] {
+    aspect-ratio: 1896 / 1050;
+  }
+
+  .device[data-kind="phone"] {
+    aspect-ratio: 1332 / 2748;
+  }
+
+  .device-frame {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: auto;
+    /* A thin rim, so the black frames show on a black page. */
+    filter: drop-shadow(0 0 0.5px #8e8e93);
+    pointer-events: none;
+  }
+
+  .device-screen {
+    position: absolute;
+    overflow: hidden;
+    background: #000000;
+    color: #ffffff;
+    line-height: 1.3;
+  }
+
+  [data-kind="display"] > .device-screen {
+    inset: calc(100cqw * 43 / 1961) auto auto calc(100cqw * 42 / 1961);
+    width: calc(100cqw * 1876 / 1961);
+    height: calc(100cqw * 1056 / 1961);
+  }
+
+  /* One point is two pixels of the tablet's frame, and three of the phone's. */
+  [data-kind="tablet"] > .device-screen {
+    --pt: calc(100cqw / 948);
+    inset: calc(var(--pt) * 64) auto auto calc(var(--pt) * 64);
+    width: calc(var(--pt) * 820);
+    height: calc(var(--pt) * 1180);
+    border-radius: calc(var(--pt) * 24);
+    font-size: calc(var(--pt) * 13);
+  }
+
+  [data-kind="phone"] > .device-screen {
+    --pt: calc(100cqw / 444);
+    inset: calc(var(--pt) * 21) auto auto calc(var(--pt) * 21);
+    width: calc(var(--pt) * 402);
+    height: calc(var(--pt) * 874);
+    border-radius: calc(var(--pt) * 62);
+    font-size: calc(var(--pt) * 17);
+  }
+
+  .device-screen > img {
+    width: 100%;
+    height: auto;
+  }
+
+  .device-status {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: calc(var(--pt) * 24);
+    padding-inline: calc(var(--pt) * 20);
+    font-weight: var(--font-weight-semibold);
+  }
+
+  [data-kind="phone"] .device-status {
+    height: calc(var(--pt) * 62);
+    padding-inline: calc(var(--pt) * 50) calc(var(--pt) * 36);
+  }
+
+  .device-battery {
+    width: calc(var(--pt) * 25);
+    height: calc(var(--pt) * 12);
+    border-radius: calc(var(--pt) * 4);
+    background: currentcolor;
+  }
+
+  .messages-contact {
+    display: grid;
+    justify-items: center;
+    gap: calc(var(--pt) * 4);
+    padding-block-end: calc(var(--pt) * 14);
+    font-size: calc(var(--pt) * 13);
+  }
+
+  .messages-contact span {
+    display: grid;
+    place-items: center;
+    width: calc(var(--pt) * 48);
+    height: calc(var(--pt) * 48);
+    border-radius: 50%;
+    background: #636366;
+    font-size: calc(var(--pt) * 22);
+  }
+
+  .messages-bubble,
+  .messages-link {
+    width: fit-content;
+    margin: 0 calc(var(--pt) * 14) calc(var(--pt) * 7) auto;
+    border-radius: calc(var(--pt) * 19);
+    font-weight: var(--font-weight-regular);
+  }
+
+  .messages-bubble {
+    padding: calc(var(--pt) * 8) calc(var(--pt) * 14);
+    background: #0b6fdc;
+  }
+
+  .messages-link {
+    overflow: hidden;
+    width: calc(var(--pt) * 264);
+    background: #262629;
+  }
+
+  .messages-link :is(img, video) {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1200 / 630;
+    object-fit: cover;
+  }
+
+  .messages-link p {
+    display: grid;
+    padding: calc(var(--pt) * 6) calc(var(--pt) * 14) calc(var(--pt) * 8);
+    color: #a1a1a6;
+    font-size: calc(var(--pt) * 13);
+  }
+
+  .messages-link strong {
+    overflow: hidden;
+    color: #ffffff;
+    font-size: calc(var(--pt) * 15);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .messages-input {
+    position: absolute;
+    inset: auto calc(var(--pt) * 16) calc(var(--pt) * 26);
+    padding: calc(var(--pt) * 7) calc(var(--pt) * 14);
+    border: 1px solid #3a3a3c;
+    border-radius: 99px;
+    background: #000000;
+    color: #8e8e93;
+    font-weight: var(--font-weight-regular);
+  }
+
+  .post-compare:not([data-device="phone"]) .post-sides {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* These two are stacked, so each gets half the room. A phone is too narrow to
+     shrink them further, and there the notes follow below. */
+  @media (width >= 640px) and (height >= 700px) {
+    .post-compare:not([data-device="phone"]) {
+      --rest: 164px;
+      --least: 360px;
+      --fit: calc(
+        max(var(--free) - var(--rest) - var(--notes), var(--least)) /
+        2
+      );
+    }
+  }
+
+  /* Beside the pictures, the notes leave them more height. */
+  @media (width >= 1024px) and (height >= 700px) {
+    .post-compare:not([data-device="phone"]) {
+      --notes: 0px;
+      grid-template-columns: min(var(--shot), 100% - 244px) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      column-gap: var(--space-24);
+    }
+
+    .post-compare:not([data-device="phone"]) .post-notes {
+      grid-area: 1 / 2 / span 2;
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      margin-block-start: calc(
+        var(--text-primary--line-height) +
+        var(--space-8)
+      );
+    }
+  }
+
+  @media (width < 640px), (height < 500px) {
+    .post-shot .post-pin {
+      width: 18px;
+      height: 18px;
+      font-size: 11px;
+    }
+  }
+
+  .post-languages,
+  .post-stacks {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .post-language-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-8);
+  }
+
+  .post-stacks {
+    display: grid;
+    gap: var(--space-32);
+  }
+
+  .post-stack {
+    width: min(100%, calc(var(--fit) / 1.665));
+  }
+
+  .post-stack[data-peek="top"] {
+    width: min(100%, calc(var(--fit) / 1.369));
+  }
+
+  /* Every card is as wide as the stack. --edge is the part of a covered card that
+     shows, and --card is a card's height, both as a share of that width. */
+  .post-stack {
+    --edge: 0.186;
+    --card: 0.625;
+    container-type: inline-size;
+    position: relative;
+    aspect-ratio: 1 / 1.369;
+    isolation: isolate;
+  }
+
+  .post-stack[data-peek="bottom"] {
+    --edge: 0.285;
+    --card: 0.525;
+    aspect-ratio: 1 / 1.665;
+  }
+
+  .post-stack > div {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: calc(5 - var(--depth));
+    aspect-ratio: 1 / var(--card);
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    background: var(--color-bg-base);
+    box-shadow:
+      0 0 0 1px var(--color-border-strong),
+      0 0 24px #00000040;
+    transform: translateY(calc((4 - var(--depth)) * var(--edge) * 100cqw));
+    transition: transform var(--duration-reveal) var(--ease-standard);
+  }
+
+  .post-stack[data-peek="bottom"] > div {
+    transform: translateY(calc(var(--depth) * var(--edge) * 100cqw));
+  }
+
+  .post-stack img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* The first stack is the taller one, at 1.369 times its share of the width. */
+  @media (width >= 768px), (width >= 640px) and (height < 700px) {
+    .post-stacks {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      align-items: start;
+      max-width: calc(var(--fit) / 1.369 * 2.3 / 1.3 + var(--space-32));
+    }
+
+    .post-stacks > .post-stack[data-peek] {
+      width: 100%;
+    }
+  }
+
+  /* A wide, short window, such as an open foldable or a phone on its side. */
+  @media (width >= 640px) and (height < 700px) {
+    .post-compare:not([data-device="phone"]) .post-sides {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-16);
+    }
+
+    .post-compare:not([data-device="phone"]) .post-side {
+      gap: var(--space-8);
+    }
+
+    /* Two phones leave room beside them for the notes. */
+    .post-compare[data-device="phone"] {
+      grid-template-columns:
+        min(60%, calc(2 * var(--shot) + var(--space-16)))
+        minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+      column-gap: var(--space-24);
+    }
+
+    .post-compare[data-device="phone"] .post-notes {
+      grid-area: 1 / 2 / span 2;
+      align-content: start;
+      margin-block-start: calc(
+        var(--text-primary--line-height) +
+        var(--space-8)
+      );
+    }
+  }
+
+  /* The hidden version isn't downloaded, because pictures load when needed. */
+  .on-light,
+  [data-theme="light"] .on-dark {
+    display: none;
+  }
+
+  [data-theme="light"] .on-light {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: light) {
+    [data-theme="system"] .on-dark {
+      display: none;
+    }
+
+    [data-theme="system"] .on-light {
+      display: block;
+    }
+  }
+
+  .post-more {
+    display: grid;
+    gap: var(--space-24);
+    padding: clamp(1rem, 0.27rem + 3.05vw, 3rem);
+    border: 1px solid var(--color-border-default);
+    border-radius: var(--radius-3xl);
+    background: var(--color-bg-primary);
+  }
+
+  .post-more ul {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-32) var(--space-24);
+  }
+
+  .post-more a {
+    display: grid;
+    border-radius: var(--radius-xl);
+    color: var(--color-text-secondary);
+    text-decoration: none;
+  }
+
+  .post-more img {
+    width: 100%;
+    height: auto;
+    margin-block-end: var(--space-12);
+    border-radius: var(--radius-xl);
+  }
+
+  .post-more strong {
+    margin-block-start: var(--space-4);
+    color: var(--color-text-primary);
+    font-size: var(--text-title);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--text-title--line-height);
+  }
+
+  @media (width < 768px) {
+    .post-more ul {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* Lines up with the header's logo. */
+  @media (width >= 768px) {
+    .post-page {
+      --space-gutter: var(--space-24);
+    }
+  }
+
+  @media (width >= 1024px) {
+    .post-header {
+      flex-direction: row;
+      align-items: start;
+      justify-content: space-between;
+      gap: var(--space-64);
+      padding-block-end: var(--post-gap);
+      border-block-end: 1px solid var(--color-border-strong);
+    }
+
+    .post-columns {
+      grid-template-columns: 200px minmax(0, 860px);
+      gap: clamp(3rem, -2.8rem + 9.1vw, 5.375rem);
+    }
+
+    .post-contents-bar {
+      display: none;
+    }
+
+    .post-contents {
+      position: sticky;
+      inset-block-start: calc(var(--header) + var(--space-24));
+      display: grid;
+      gap: var(--space-12);
+      align-self: start;
+    }
+
+    .post-contents p {
+      font-weight: var(--font-weight-medium);
+    }
+
+    .post-contents ul {
+      display: grid;
+      gap: var(--space-12);
+      padding-inline-start: var(--space-16);
+      border-inline-start: 1px solid var(--color-border-strong);
+    }
+
+    .post-contents a {
+      display: block;
+    }
+  }
+}
+
+/* Outside the layer, so it wins over the button's own background. */
+.post-language-buttons [aria-pressed="true"] {
+  border-color: var(--color-text-primary);
+  background: var(--color-text-primary);
+  color: var(--color-bg-base);
+}

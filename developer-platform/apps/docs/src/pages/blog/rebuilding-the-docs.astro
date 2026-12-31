@@ -1,0 +1,397 @@
+---
+// The English Releases page has a card for this post. It isn't in src/content/pages.ts,
+// so llms.txt, the sitemap and the menus leave it out. The same text is in the Paper file "Runway Dev · Blog post".
+import { CodeBlock } from "@repo/shared/CodeBlock";
+import { ROUTES } from "@repo/shared/content/links";
+import { ChevronDown } from "lucide-react";
+import afterDark from "../../assets/blog/after-dark.jpg";
+import afterLight from "../../assets/blog/after-light.jpg";
+import apiKeys from "../../assets/blog/api-keys.jpg";
+import app from "../../assets/blog/app.jpg";
+import before from "../../assets/blog/before.jpg";
+import codeBefore from "../../assets/blog/code-before.jpg";
+import codeNow from "../../assets/blog/code-now.jpg";
+import enDark from "../../assets/blog/languages/page-en-dark.jpg";
+import enLight from "../../assets/blog/languages/page-en-light.jpg";
+import frDark from "../../assets/blog/languages/page-fr-dark.jpg";
+import frLight from "../../assets/blog/languages/page-fr-light.jpg";
+import jaDark from "../../assets/blog/languages/page-ja-dark.jpg";
+import jaLight from "../../assets/blog/languages/page-ja-light.jpg";
+import koDark from "../../assets/blog/languages/page-ko-dark.jpg";
+import koLight from "../../assets/blog/languages/page-ko-light.jpg";
+import ptDark from "../../assets/blog/languages/page-pt-br-dark.jpg";
+import ptLight from "../../assets/blog/languages/page-pt-br-light.jpg";
+import phoneBefore from "../../assets/blog/phone-before.jpg";
+import phoneNow from "../../assets/blog/phone-now.jpg";
+import playground from "../../assets/blog/playground.jpg";
+import quickstart from "../../assets/blog/quickstart.jpg";
+import shareBefore from "../../assets/blog/share-before.jpg";
+import Compare from "../../components/blog/Compare.astro";
+import Device from "../../components/blog/Device.astro";
+import Film from "../../components/blog/Film.astro";
+import Languages from "../../components/blog/Languages.astro";
+import Plain from "../../components/blog/Plain.astro";
+import Photo from "../../components/docs/Photo.astro";
+import Blog from "../../layouts/Blog.astro";
+
+const title = "The docs are part of the product";
+const summary =
+  "We rebuilt Runway’s developer docs to feel like the rest of Runway, and to tell us when something in them is wrong. Here is what changed, and what we got wrong first.";
+
+const HEADINGS = {
+  shell: "One shell for everything",
+  right: "Then it has to be right",
+  built: "How we built it",
+  open: "What isn’t there yet",
+};
+
+const FULL = {
+  widths: [720, 1080, 1720],
+  sizes: "(width < 1024px) 100vw, 860px",
+};
+const HALF = {
+  widths: [430, 860, 1280],
+  sizes: "(width < 640px) 100vw, 430px",
+};
+
+const OLD_LINKS = [
+  { title: "Quickstart", image: shareBefore },
+  { title: "Available AI Models", image: shareBefore },
+  { title: "Production Launch Checklist", image: shareBefore },
+];
+
+const NEW_LINKS = [
+  ["Quickstart", "guides-quickstart"],
+  ["Available AI Models", "guides-models"],
+  ["Production Launch Checklist", "guides-go-live"],
+].map(([title, page]) => ({
+  title,
+  poster: `/og/${page}-og-en.jpg`,
+  video: `/og/${page}-og-en.mp4`,
+}));
+
+const LANGUAGES = [
+  {
+    lang: "en",
+    language: "English",
+    name: "English",
+    title: "Quickstart",
+    dark: enDark,
+    light: enLight,
+    share: "/og/guides-quickstart-og-en.jpg",
+  },
+  {
+    lang: "ja",
+    language: "Japanese",
+    name: "日本語",
+    title: "クイックスタート",
+    dark: jaDark,
+    light: jaLight,
+    share: "/og/guides-quickstart-og-ja.jpg",
+  },
+  {
+    lang: "ko",
+    language: "Korean",
+    name: "한국어",
+    title: "빠른 시작",
+    dark: koDark,
+    light: koLight,
+    share: "/og/guides-quickstart-og-ko.jpg",
+  },
+  {
+    lang: "fr",
+    language: "French",
+    name: "Français",
+    title: "Démarrage rapide",
+    dark: frDark,
+    light: frLight,
+    share: "/og/guides-quickstart-og-fr.jpg",
+  },
+  {
+    lang: "pt-BR",
+    language: "Brazilian Portuguese",
+    name: "Português",
+    title: "Início rápido",
+    dark: ptDark,
+    light: ptLight,
+    share: "/og/guides-quickstart-og-pt-br.jpg",
+  },
+];
+
+const OPERATION = `op("text-to-video", "Text to video", "task",
+  "POST /v1/text_to_video", "text_to_video.create", {
+    type: "TextToVideoCreateParams",
+    body: {
+      model: "veo3.1",
+      promptText: "A cute bunny hopping in a meadow",
+      ratio: "1280:720",
+      duration: 8,
+    },
+  });`;
+
+const VERIFY = `return fails ? ["hid a failed task"] : problems(id, requests, lang, stdout);`;
+
+const FRAME = `.surface {
+  overflow: clip;
+  border-radius: var(--radius-3xl);
+}
+
+.surface > main {
+  position: relative;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}`;
+
+const MORE = [
+  {
+    image: quickstart,
+    type: "Quickstart",
+    title: "Make your first generation",
+    href: ROUTES.quickstart,
+  },
+  {
+    image: playground,
+    type: "Playground",
+    title: "Try a prompt without a key",
+    href: ROUTES.playground,
+  },
+  {
+    image: apiKeys,
+    type: "Console",
+    title: "Create an API key",
+    href: ROUTES.keys,
+  },
+];
+---
+
+<Blog title={title} description={summary} art="blog-the-docs-are-part-of-the-product" unlisted>
+  <div class="post-page">
+    <header class="post-header">
+      <div class="post-heading">
+        <nav class="post-kicker" aria-label="Breadcrumbs">
+          <ol>
+            <li><a href={ROUTES.releases}>News</a></li>
+            <li><span aria-hidden="true">/</span><a href={`${ROUTES.releases}?type=engineering`}><strong>Engineering</strong></a></li>
+          </ol>
+        </nav>
+        <h1>{title}</h1>
+        <p class="post-summary">{summary}</p>
+        <div class="post-byline">
+          <p><time datetime="2026-12-31">December 31, 2026</time> · by <strong>Andrew Ulloa</strong></p>
+          <p>This is a concept. Runway hasn’t written, reviewed or published it.</p>
+        </div>
+      </div>
+    </header>
+
+    <Film
+      name="docs-film"
+      alt="The new Quickstart page, filmed close up. Someone copies the prompt for a coding agent, picks “3. Generate an image” in the page’s contents, and copies the command there."
+      caption="The new Quickstart, filmed from the page itself. Copy a prompt, jump to a step, copy its command."
+    />
+
+    <div class="post-columns">
+      <details class="post-contents-bar">
+        <summary>Contents<ChevronDown aria-hidden size={16} strokeWidth={1.5} /></summary>
+        <nav aria-label="Contents">
+          <ul>{Object.entries(HEADINGS).map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+        </nav>
+      </details>
+      <nav class="post-contents" aria-labelledby="contents">
+        <p id="contents">Contents</p>
+        <ul>{Object.entries(HEADINGS).map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ul>
+      </nav>
+
+      <article class="post">
+        <p>When you log in to Runway, there’s a menu on the left and one rounded panel beside it. Your work happens inside the panel. Everything around it stays where it is.</p>
+        <p>Our docs didn’t have that. They had the right logo and the right typeface, but straight lines split the header, the menu and the text, and the panel was gone. If you came from the app to look something up, it was like leaving Runway to do it.</p>
+        <p>I design Runway’s developer platform: the docs, the console, and the stretch in between where you go from reading a page to a call that works. I wanted all of it to feel like one place. So the new docs start from the app. The shell is an homage to it, and it’s there so that Runway carries on when you stop to read.</p>
+        <figure class="post-figure">
+          <div class="post-shells">
+            <div class="post-side">
+              <p>Runway’s app</p>
+              <Device kind="display" crop><Photo src={app} alt="Runway’s app, with a menu on the left and one rounded panel beside it" {...HALF} /></Device>
+            </div>
+            <div class="post-side">
+              <p>The old docs</p>
+              <Device kind="display" crop><Photo src={before} alt="The old docs, with straight lines between the header, the menu and the text" {...HALF} /></Device>
+            </div>
+            <div class="post-side">
+              <p>The new docs</p>
+              <Device kind="display" crop>
+                <Photo src={afterDark} alt="The new docs, with a menu on the left and one rounded panel beside it" class="on-dark" {...FULL} />
+                <Photo src={afterLight} alt="The new docs, with a menu on the left and one rounded panel beside it" class="on-light" {...FULL} />
+              </Device>
+            </div>
+          </div>
+          <figcaption>The app is shown signed out, on its Workflows page.</figcaption>
+        </figure>
+        <p>A familiar shell only helps if you can trust what’s inside it. So the docs had two jobs. They had to feel like Runway, and what they tell you had to be right.</p>
+
+        <h2 id="shell">{HEADINGS.shell}</h2>
+        <p>Three things make the app’s shell easy to recognize. The menu sits on the outer background. The panel beside it has rounded corners, 16 pixels each. And only what’s inside the panel scrolls. We took all three, and started from the app’s colors, shadows and control sizes.</p>
+        <p>Docs needed a few things the app doesn’t. There’s a header, for moving between guides, models, the API reference and releases, with search in it. The sections of a page are listed on the right, and they stay there while you read.</p>
+        <p>The same shell holds the console and the playground. You can read a guide, create a key and try a model, and the frame around you stays the same.</p>
+
+        <h3>We got the stillness wrong first</h3>
+        <p>Our panel looked right at the top of a page. One scroll later, its rounded edge had gone and a square one met the header. So we added a thin strip that stayed in place and redrew the corners.</p>
+        <p>That fixed the corners and missed the point. The header, the menu and the panel were still one long page, and they moved together. I asked for the shell to hold still and only the content to scroll, which is how the app works. This is most of it:</p>
+        <Plain code={FRAME} title="CSS" />
+        <p>The CSS is short. The work was in what a browser does for a whole page and not for part of one. We had to put you back where you were when you go back, and send the first press of the space bar to the text.</p>
+
+        <h3>What we only saw by using it</h3>
+        <p>I found most of the rough edges by using the site. The menus were the browser’s own, so they looked like the operating system’s and not like Runway’s. “Copied” bumped into the label beside it. The names above a page’s title weren’t links. We fixed those, and now when you go from Docs to Releases, the line under the current link slides across with you.</p>
+
+        <h3>It had to hold up on a phone</h3>
+        <Compare
+          device="phone"
+          before={{ image: phoneBefore, alt: "The old Quickstart on a phone. The header shows only the logo.", pins: [[83.6, 11.9], [66, 16.3]], bar: "#131416" }}
+          now={{ image: phoneNow, alt: "The new Quickstart on a phone. The header has search, Ask AI and the menu.", pins: [[88, 16.6], [66, 17.9]] }}
+          notes={[
+            { change: "Search and the menu are on the screen.", why: "The old header was 542 pixels wide on a 402-pixel screen, so both buttons sat past the right edge. You had to drag the page sideways to find them." },
+            { change: "The page says where it sits.", why: "Search drops people into the middle of the docs. The old bar named the section you were reading, and never the group the page belongs to. Now that’s above the title." },
+          ]}
+          caption="The Quickstart on a screen 402 pixels wide."
+        />
+        <p>On a phone, the old Quickstart seemed to have no search and no menu. Both were there, past the right edge. The Copy button opens a menu that’s at least 260 pixels wide, and even while it was closed, that menu hung off the side of the page and stretched the header to match. We measured five old pages at 390 pixels, and four of them scrolled sideways. On the new site we measured five widths from 320 to 1440 pixels, and none of the pages did.</p>
+
+        <h3>A shared link should look like Runway too</h3>
+        <p>All 62 old pages shared one picture, so three links in a chat looked like the same link three times. Now the picture names the page. There are more than 180 of them, each in five languages and each with a five-second video.</p>
+        <Compare
+          device="phone"
+          before={{ links: OLD_LINKS, alt: "Three old docs links in a chat. All three show the same gray picture with the Runway Dev logo.", pins: [[19, 35]] }}
+          now={{ links: NEW_LINKS, alt: "Three new docs links in a chat. Each has its own moving picture with the page’s title on it.", pins: [[19, 35], [19, 56]] }}
+          notes={[
+            { change: "The picture names the page.", why: "There are more than 180 of them now, each in five languages. Pages for single API operations share one." },
+            { change: "It moves.", why: "Every picture has a five-second video with no sound. Apps that can’t play it show the picture." },
+          ]}
+          caption="An illustration of a chat, with the titles, pictures and videos the pages really send."
+        />
+
+        <h2 id="right">{HEADINGS.right}</h2>
+        <p>A page that looks like Runway borrows the trust people already have in Runway. So a mistake on it costs more.</p>
+        <p>Ours had mistakes. The SDK page said you needed Python 3.8, and the package needs 3.9. It said a waiting call gives up after ten minutes, and the default is 30. It spelled one task status <code>CANCELED</code>. The SDKs check for <code>CANCELLED</code>, so code that copied our spelling would never have matched. None of that looked broken. The page loaded, it read well, and it sent people off to write code that wouldn’t work.</p>
+        <p>So we asked one question of everything we moved: if this is wrong, what will tell us?</p>
+
+        <h3>A script checks the samples</h3>
+        <p>I asked for every code sample on the old site to come across, and to be right in every language we offer. The API has 74 operations. Our first set covered them with 590 new samples, and every one passed our checks. Then we compared them with the 1,254 snippets in the old docs, and had to correct 407 of our own. The checks only asked whether a sample sent the request we had written down, not whether we’d written down the right one.</p>
+        <p>We now have 3,220 samples in 11 formats, and scripts write nearly all of them from three lists. When an operation changes, we change its entry:</p>
+        <CodeBlock client:visible code={OPERATION} copyLabel="Copy operations.mjs code" language="javascript" title="operations.mjs" />
+        <p>Another script runs all 3,220 against a stand-in for the API and checks the request each one sends. Then it makes the task fail. A sample that waits for a result has to stop and say why. If it exits as though nothing happened, the check reports it:</p>
+        <CodeBlock client:visible code={VERIFY} copyLabel="Copy verify.mjs code" language="javascript" title="verify.mjs" />
+        <p>I’d recommend that second run to anyone who writes samples. Ours isn’t complete yet, because the samples for each model share a template and skip it.</p>
+        <Compare
+          device="display"
+          before={{ image: codeBefore, alt: "An old Python sample. Its bar shows a file name, and a long line is cut off above a scrollbar.", pins: [[94.2, 34.0], [95.6, 67.1]] }}
+          now={{ image: codeNow, alt: "A new Python sample. Its bar has a file name and a Copy button, and the long line wraps.", pins: [[82, 38.4], [56.5, 74]] }}
+          notes={[
+            { change: "Copy is always there.", why: "It was an icon that appeared when your pointer was over the code. On a phone it did stay visible, on top of the code it copied." },
+            { change: "The prompt isn’t cut off.", why: "A long line of prose wraps. A line that has to stay whole fades at the edge, so you can tell there’s more." },
+          ]}
+          caption="The same Python sample in both Quickstarts, in a window 1024 pixels wide."
+        />
+
+        <h3>The build checks the translations</h3>
+        <p>Our docs were only in English. They now also come in Japanese, Korean, French and Brazilian Portuguese.</p>
+        <p>Translated docs go stale quietly. Someone adds a sentence in English, and four other languages fall behind. So the build stops at the first piece of text around a page that has no translation. It has already stopped over a single word:</p>
+        <Plain code={'No ja translation for "Help"'} title="Build log" />
+        <p>That’s annoying for whoever added the word. We’d still rather hear it from the build than from a reader in Tokyo.</p>
+        <p>The guides have their own test, which checks for the same headings, links and code as the English. When the English changes, readers get the English until the translation is redone. None of this tells us whether a translation reads well. That still takes a person.</p>
+        <Languages
+          pages={LANGUAGES}
+          front="ja"
+          caption="The Quickstart and its share picture in all five languages. Pick one to bring it to the front."
+        />
+
+        <h3>A reviewer found the missing step</h3>
+        <p>A script can check a sample. It can’t tell you that a whole step isn’t there.</p>
+        <p>We mapped 63 things a developer might come to do, step by step, and gave them to a reviewer that hadn’t written them. It came back with 23 problems, and the worst was ours. Our new path went from sign-up to an API key to the first call, and it never mentioned credits. A new account needs them before it can generate anything. Every new developer would have done exactly what we said and got an error. The old Quickstart had this step. Our draft had lost it.</p>
+        <p>The console could be wrong without saying so, too. If your connection dropped while you were disabling a key, the page said it had worked. If you’re disabling a key because it leaked, that’s the one message that has to be true. Now it fails, says so, and lets you try again.</p>
+
+        <h2 id="built">{HEADINGS.built}</h2>
+        <p>I directed this project, and Claude agents did the research, drawing, building and checking. We called each one a pod and gave it a name, one job and its own list. By December 30 there had been 38. They needed the same question asked of them: if a pod gets something wrong, what will tell us?</p>
+        <p><strong>Nobody approved their own drawing.</strong> Each design went through three reviews: how it looks, whether the steps have gaps, and accessibility. The reviewers hadn’t drawn it, and a change afterwards sent the affected screens back to all three. It’s slow, and it’s how we caught the missing credits.</p>
+        <p><strong>We lost work anyway.</strong> Less than two hours in, I noticed that requests were going missing. So we started a pod whose only job was to compare everything I’d asked for with what existed. Of 67 requests, six were on nobody’s list. Now there’s one list. It holds every request in its original words, with an owner and the evidence that it’s done. A plan doesn’t count as done.</p>
+        <p><strong>The pods rewrote our docs, and I put the words back.</strong> While moving the pages, they had reworded the guides, the API reference and the model pages. None of our checks asked whether the text should have changed at all. I did. The words are Runway’s as much as the shell is, so we put the original back, and corrected four facts on the SDK page.</p>
+
+        <h2 id="open">{HEADINGS.open}</h2>
+        <ul>
+          <li>The app is set in ABC Normal. The new docs are in Geist for now.</li>
+          <li>The samples are checked against our stand-in, not the live API. If the two disagree, we won’t know.</li>
+          <li>No page of the old docs says what the API returns when your balance is empty. Our console says <code>402</code>, and that number is a guess until we’ve seen the real one.</li>
+          <li>The playground and the console run on sample data.</li>
+          <li>We haven’t measured how often Ask AI, the assistant in the docs, is right.</li>
+        </ul>
+        <p>Most people won’t notice the corners of a panel. What I hope they notice is that they went to look something up and never left Runway, and that the code they copied worked.</p>
+        <p>The new docs are at <a href="/">developer-platform-concept.vercel.app</a>. Start building at <a href="https://dev.runwayml.com">dev.runwayml.com</a>.</p>
+      </article>
+    </div>
+
+    <section class="post-more" aria-labelledby="more">
+      <h2 id="more">Discover more</h2>
+      <ul>
+        {MORE.map(({ image, type, title, href }) => (
+          <li>
+            <a href={href}>
+              <Photo src={image} alt="" widths={[480, 960]} sizes="(width < 768px) 100vw, 380px" />
+              <span>{type}</span>
+              <strong>{title}</strong>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+</Blog>
+
+<script>
+  import { watchFade } from "@repo/shared/lib/scroll-fade";
+
+  for (const panel of document.querySelectorAll<HTMLElement>(
+    ".post .code-panel",
+  )) {
+    watchFade(panel, "x");
+  }
+
+  // Publishing a new version removes the old one's pictures. So once the page is
+  // ready it loads the rest of them, and a page left open doesn't lose any. The
+  // other theme's pictures aren't laid out, and still wait.
+  const loadPictures = () => {
+    for (const image of document.querySelectorAll<HTMLImageElement>(
+      ".post img[loading=lazy]",
+    )) {
+      if (image.getClientRects().length > 0) image.loading = "eager";
+    }
+  };
+  if (document.readyState === "complete") loadPictures();
+  else addEventListener("load", loadPictures, { once: true });
+
+  const headings = [...document.querySelectorAll<HTMLElement>(".post h2[id]")];
+  const links = document.querySelectorAll<HTMLAnchorElement>(".post-contents a");
+  const bar = document.querySelector<HTMLDetailsElement>(".post-contents-bar");
+  let queued = false;
+
+  // A heading is current once it passes the top quarter of the window.
+  const update = () => {
+    queued = false;
+    const current = headings
+      .filter((heading) => heading.getBoundingClientRect().top < innerHeight / 4)
+      .at(-1);
+    for (const link of links) {
+      if (link.hash === `#${current?.id}`)
+        link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  };
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(update);
+  };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  update();
+
+  bar?.addEventListener("click", (event) => {
+    if ((event.target as Element).closest("a")) bar.open = false;
+  });
+</script>

@@ -1,0 +1,90 @@
+---
+// The round button runway.com has on its videos, and one like it for sound.
+// It works for every video inside the closest element with data-player.
+import { Volume2, VolumeX } from "lucide-react";
+
+interface Props {
+  /** What the button plays, for screen readers: "film" or "videos". */
+  name: string;
+  sound?: boolean;
+}
+
+const { name, sound } = Astro.props;
+---
+
+<div class="post-video-buttons">
+  {sound && (
+    <button type="button" data-video-sound data-on="false" aria-label="Turn sound on">
+      <VolumeX data-when="false" aria-hidden="true" />
+      <Volume2 data-when="true" aria-hidden="true" />
+    </button>
+  )}
+  <button type="button" data-video-play={name} data-on="false" aria-label={`Play ${name}`}>
+    <svg data-when="false" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 3 14 9-14 9Z" /></svg>
+    <svg data-when="true" viewBox="0 0 24 24" aria-hidden="true"><rect x="14" y="4" width="4" height="16" rx="1" /><rect x="6" y="4" width="4" height="16" rx="1" /></svg>
+  </button>
+</div>
+
+<script>
+  // Videos play without sound while they're in view. Someone who prefers less
+  // motion sees a still, and presses play first.
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+
+  const show = (button: Element, on: boolean, label: string) => {
+    button.setAttribute("data-on", String(on));
+    button.setAttribute("aria-label", label);
+  };
+
+  for (const player of document.querySelectorAll("[data-player]")) {
+    const videos = [...player.querySelectorAll("video")];
+    const play = player.querySelector("[data-video-play]");
+    const sound = player.querySelector("[data-video-sound]");
+    if (!play) continue;
+    const name = play.getAttribute("data-video-play");
+    let wanted = !still.matches;
+    let inView = false;
+
+    const update = () => {
+      show(play, wanted, `${wanted ? "Pause" : "Play"} ${name}`);
+      for (const video of videos) {
+        // The other theme's film isn't laid out, and never loads.
+        if (!(wanted && inView && video.checkVisibility())) {
+          video.pause();
+          continue;
+        }
+        video.play().catch((error: DOMException) => {
+          // Pausing before it starts also ends up here, and that's fine.
+          if (error.name !== "NotAllowedError") return;
+          // The browser refused, such as in low power mode.
+          wanted = false;
+          show(play, false, `Play ${name}`);
+        });
+      }
+    };
+
+    play.addEventListener("click", () => {
+      wanted = !wanted;
+      update();
+    });
+    sound?.addEventListener("click", () => {
+      const muted = !videos[0].muted;
+      for (const video of videos) video.muted = muted;
+      show(sound, !muted, muted ? "Turn sound on" : "Turn sound off");
+      if (muted || wanted) return;
+      wanted = true;
+      update();
+    });
+    new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      update();
+    }).observe(player);
+    // The theme can change while a film plays.
+    new MutationObserver(update).observe(document.documentElement, {
+      attributeFilter: ["data-theme"],
+    });
+    matchMedia("(prefers-color-scheme: light)").addEventListener(
+      "change",
+      update,
+    );
+  }
+</script>

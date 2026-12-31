@@ -1,0 +1,230 @@
+---
+import { CodeBlock } from "@repo/shared/CodeBlock";
+// Draws a page's blocks. Each h2 starts a section, which spaces what's in it.
+// The slot "after-lead" goes below what comes before the first h2.
+import { ROUTES } from "@repo/shared/content/links";
+import { type Lang, localPath } from "@repo/shared/content/locales";
+import { translator, wordsFor } from "@repo/shared/content/translate";
+import { buttonVariants } from "@repo/shared/ui/button-variants";
+import {
+  CircleAlert,
+  Info,
+  LockKeyhole,
+  Play,
+  TriangleAlert,
+} from "lucide-react";
+import {
+  type Block,
+  CODE,
+  latest,
+  RESTRICTED,
+  sections,
+} from "../../content/blocks";
+import { MAKES, models } from "../../content/models";
+import { resolve } from "../../content/pages";
+import { getSample, sampleName } from "../../content/sample-data";
+import Cards from "./Cards.astro";
+import { ModelList } from "./ModelList";
+import Result from "./Result.astro";
+import { SamplePanel } from "./SamplePanel";
+import States from "./States.astro";
+
+interface Props {
+  blocks: readonly Block[];
+  lang: Lang;
+}
+
+const { blocks, lang } = Astro.props;
+const t = translator(lang);
+const words = wordsFor(lang);
+const icon = { size: 16, strokeWidth: 1.5, "aria-hidden": true } as const;
+
+const groups: Block[][] = [[]];
+for (const block of blocks) {
+  if (block.kind === "heading" && block.depth === 2) groups.push([]);
+  groups.at(-1)?.push(block);
+}
+
+/** Every table and code block is named after its heading, so that a page doesn't
+ * have several with one name. */
+const names = new Map<Block, string>();
+const used = new Map<string, number>();
+let heading = "";
+for (const block of blocks) {
+  if (block.kind === "heading") heading = block.heading.label;
+  else if (["table", "code", "sample", "restricted"].includes(block.kind)) {
+    const title =
+      block.kind === "code"
+        ? block.title
+        : block.kind === "sample"
+          ? (sampleOf(block.id).only?.title ?? "")
+          : "";
+    const name = [heading, title].filter(Boolean).join(", ") || t("Table");
+    const count = (used.get(name) ?? 0) + 1;
+    used.set(name, count);
+    names.set(block, count > 1 ? `${name}, ${count}` : name);
+  }
+}
+
+/** A sample with one form, such as a JSON answer, has no language to choose. */
+function sampleOf(id: string) {
+  const { code } = getSample(id);
+  const forms = Object.entries(code);
+  const [language, text] = forms[0];
+  return {
+    code,
+    only:
+      forms.length > 1
+        ? undefined
+        : { language: CODE[language], text, title: sampleName(id, t) },
+  };
+}
+---
+
+{groups.filter((group) => group.length > 0).map((group, index) => (
+  <Fragment>
+  <section>
+    {group.map((block) => {
+      switch (block.kind) {
+        case "heading": {
+          const Tag = `h${block.depth}` as "h2" | "h3" | "h4";
+          return <Tag id={block.heading.id} set:html={block.html} />;
+        }
+        case "html":
+          return <Fragment set:html={block.html} />;
+        case "rows":
+          return (
+            <dl class="rows">
+              {block.rows.map(({ term, html }) => (
+                <div><dt set:html={term} /><dd set:html={html} /></div>
+              ))}
+            </dl>
+          );
+        case "table":
+          return (
+            <div class="data-table" role="region" aria-label={names.get(block)} tabindex="0">
+              <table>
+                <thead><tr>{block.header.map((cell) => <th scope="col" set:html={cell} />)}</tr></thead>
+                <tbody>
+                  {block.rows.map(([first, ...rest]) => (
+                    <tr><th scope="row" set:html={first} />{rest.map((cell) => <td set:html={cell} />)}</tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        case "code":
+          return <CodeBlock client:load code={block.code} language={block.language} wrap={block.language === "text"} title={block.title} name={names.get(block)} copyLabel={t("Copy {language} code", { language: block.title })} words={words} />;
+        case "callout": {
+          const Icon = { note: Info, info: Info, warning: TriangleAlert, danger: CircleAlert }[block.tone];
+          return (
+            <div class="callout" data-tone={block.tone === "note" ? undefined : block.tone}>
+              <Icon {...icon} />
+              <div><p><strong>{block.title}</strong></p><Fragment set:html={block.html} /></div>
+              {block.action && (
+                <a class={buttonVariants({ variant: "secondary", size: "page" })} data-slot="button" href={block.action.href}>{block.action.label}</a>
+              )}
+            </div>
+          );
+        }
+        case "sample": {
+          const { code, only } = sampleOf(block.id);
+          return only
+            ? <CodeBlock client:load code={only.text} language={only.language} title={only.title} name={names.get(block)} copyLabel={t("Copy {language} code", { language: only.title })} words={words} />
+            : <SamplePanel client:load code={code} name={names.get(block)} words={words} />;
+        }
+        case "video":
+          return (
+            <iframe
+              class="video"
+              src={`https://www.youtube-nocookie.com/embed/${block.id}`}
+              title={block.title}
+              loading="lazy"
+              allow="encrypted-media; picture-in-picture; web-share"
+              allowfullscreen
+            />
+          );
+        case "result":
+          return <Result lang={lang} caption={block.caption} />;
+        case "facts":
+          return (
+            <dl class="facts">
+              {block.facts.map(({ label, html }) => <div><dt>{label}</dt><dd set:html={html} /></div>)}
+            </dl>
+          );
+        case "fields":
+          return (
+            <dl class="fields">
+              {block.fields.map(({ name, type, required, html }) => (
+                <div>
+                  <dt><code translate="no">{name}</code><span>{type}</span>{required && <em>{t("Required")}</em>}</dt>
+                  <dd set:html={html} />
+                </div>
+              ))}
+            </dl>
+          );
+        case "cards":
+          return <Cards cards={block.cards} heading={block === blocks[0] ? "h2" : "h3"} />;
+        case "states":
+          return <States columns={block.columns} />;
+        case "playground":
+          return (
+            <p>
+              <a class={buttonVariants({ variant: "secondary", size: "lg" })} data-slot="button" href={localPath(ROUTES.playground, lang)}>
+                <Play {...icon} />{t("Open the playground")}
+              </a>
+            </p>
+          );
+        case "browse":
+          return (
+            <div class="browse">
+              {sections(lang).map(({ id, title, pages }) => (
+                <div>
+                  <h3 id={id}>{title}</h3>
+                  <ul>{pages.map(({ label, href }) => <li>{href ? <a href={href}>{label}</a> : label}</li>)}</ul>
+                </div>
+              ))}
+            </div>
+          );
+        case "latest":
+          return (
+            <dl class="rows">
+              {latest(lang).map(({ title, href, date, label }) => (
+                <div><dt><time datetime={date}>{label}</time></dt><dd><a href={href}>{title}</a></dd></div>
+              ))}
+            </dl>
+          );
+        case "models":
+          return (
+            <ModelList
+              client:load
+              label={t("Models")}
+              kinds={Object.entries(MAKES).map(([id, name]) => ({ id, label: t(name) }))}
+              rows={models(lang).map(({ path, makes, ...model }) => ({ ...model, makes: t(MAKES[makes]), href: resolve(path, lang) ?? path }))}
+              words={wordsFor(lang, "shared", "models")}
+            />
+          );
+        case "restricted":
+          return (
+            <div class="models">
+              <table aria-label={names.get(block)}>
+                <thead><tr>{["Model", "Makes", "What it does", "Price"].map((name) => <th scope="col">{t(name)}</th>)}</tr></thead>
+                <tbody>
+                  {RESTRICTED.map(({ id, name, makes, off }) => (
+                    <tr>
+                      <th scope="row">{t(name)}<code translate="no">{id}</code></th>
+                      <td>{t(makes)}</td>
+                      <td>[{t("What it does")}]{off && <span class="model-off"><LockKeyhole {...icon} />{t("Turned off by your admin")}</span>}</td>
+                      <td>[{t("Price")}]</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+      }
+    })}
+  </section>
+  {index === 0 && <slot name="after-lead" />}
+  </Fragment>
+))}

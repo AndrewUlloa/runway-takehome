@@ -1,0 +1,13 @@
+---
+import type { GetStaticPaths } from "astro";
+import Post from "../../components/releases/Post.astro";
+import { withNeighbors } from "../../releases/posts";
+
+export const getStaticPaths = (() =>
+  withNeighbors.map((props) => ({
+    params: { slug: props.post.slug },
+    props,
+  }))) satisfies GetStaticPaths;
+---
+
+<Post {...Astro.props} />

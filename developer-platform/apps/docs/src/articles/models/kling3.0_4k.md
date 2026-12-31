@@ -1,0 +1,60 @@
+---
+title: Kling 3.0 4K
+summary: 4K text and image to video, 3–15 seconds, with optional audio and multishot prompts.
+type: model
+makes: video
+added: 2026-10-13
+updated: 2026-12-30
+related:
+  - /guides/video: Send a request and get the clip
+  - /guides/choose-a-model: Compare price, length and inputs
+  - /assets/inputs: Accepted formats and sizes
+---
+
+```facts
+Model ID: `kling3.0_4k`
+Price: $0.43 a second
+Length: 3 to 15 seconds
+Made by: Kling
+```
+
+::playground
+
+## Input limits
+
+| | |
+| --- | --- |
+| Prompt | Up to 2,500 characters. You can leave it out. |
+| Frames | A first frame, a last frame or both |
+| Image size | 16 MB by link, 200 MB by upload, 5 MB as a data URI |
+
+## Output sizes
+
+| | |
+| --- | --- |
+| Sizes | `3840:2160`, `2160:3840`, `2880:2880` |
+
+## Price
+
+| | |
+| --- | --- |
+| 4K | 43 credits a second, or $0.43 |
+| Example | A five-second video uses 215 credits, or $2.15 |
+
+## Usage rules
+
+| | |
+| --- | --- |
+| Provider | Kling. The [usage policy](/policies/usage-rules) applies. |
+| Real people | Get permission before you upload someone's face or voice. |
+| Extra terms | No extra rules published |
+
+## Try it in code
+
+### From text
+
+::sample text-to-video--kling3.0_4k
+
+### From an image
+
+::sample image-to-video--kling3.0_4k

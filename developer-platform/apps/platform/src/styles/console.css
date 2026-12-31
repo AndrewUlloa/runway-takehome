@@ -1,0 +1,670 @@
+/* Sign-up, console and playground pages. The frame itself is in the shared
+   shell.css. */
+
+/* The playground's Input, Result and Code bar, and the Run bar, stay in place on
+   phones. This keeps a focused control clear of both. */
+@media (width < 768px) {
+  .shell[data-workspace] main {
+    scroll-padding-block-start: 72px;
+  }
+}
+
+@media (width < 768px) and (height >= 480px) {
+  .shell[data-workspace] main {
+    scroll-padding-block-end: 240px;
+  }
+}
+
+/* With wide text spacing the links scroll, so the header still fits. The
+   padding leaves room for the focus ring. */
+.signed-out-links {
+  display: flex;
+  gap: var(--space-24);
+  min-width: 0;
+  margin: -4px;
+  margin-inline-start: auto;
+  padding: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.signed-out-links a {
+  color: var(--color-text-secondary);
+  line-height: var(--size-touch-target);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .signed-out-links a:hover {
+    color: var(--color-text-primary);
+  }
+}
+
+@media (width < 768px) {
+  .signed-out-links {
+    gap: var(--space-16);
+  }
+
+  .site-header:has(.signed-out-links) {
+    --header-gap: var(--space-8);
+  }
+}
+
+.auth {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-24);
+  width: min(100% - 2 * var(--space-gutter), var(--container-dialog));
+  min-height: 100%;
+  margin-inline: auto;
+  /* Every step starts at the same height. Centered, the heading and the field
+     moved each time a step was longer or shorter than the last. */
+  padding-block: clamp(var(--space-gutter), 12svh, 112px) var(--space-gutter);
+}
+
+/* The form fills the surface. */
+main:has(.auth) {
+  display: grid;
+}
+
+.auth-head {
+  display: grid;
+  gap: var(--space-8);
+}
+
+.auth h1,
+.console-head h1 {
+  margin: 0;
+  outline: none;
+  font-size: var(--text-heading-4);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-heading-4--line-height);
+  letter-spacing: var(--tracking-heading);
+}
+
+.auth p,
+.console-page p {
+  margin: 0;
+}
+
+.auth-head p,
+.console-head p,
+.empty p {
+  color: var(--color-text-secondary);
+}
+
+.stack,
+.form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-8);
+}
+
+.form {
+  gap: var(--space-16);
+}
+
+/* Sits centered under the button, with even lines. */
+.auth .muted {
+  color: var(--color-text-secondary);
+  text-align: center;
+  text-wrap: balance;
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: var(--space-12);
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--color-border-strong);
+}
+
+.code-boxes,
+.code-boxes > span {
+  display: flex;
+  flex: 1;
+  gap: var(--space-6);
+}
+
+.code-boxes {
+  gap: var(--space-16);
+}
+
+.code-boxes > span > span {
+  display: grid;
+  flex: 1;
+  place-items: center;
+  height: 48px;
+  border: 1px solid var(--color-control-border-accessible);
+  border-radius: var(--radius-lg);
+  background: var(--color-control-bg);
+  font-size: var(--text-heading-5);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Header and side navigation */
+
+.project {
+  overflow: hidden;
+  min-width: 0;
+  font-weight: var(--font-weight-medium);
+  text-overflow: ellipsis;
+}
+
+.console-actions {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  margin-inline-start: auto;
+}
+
+.console-actions [data-slot="button"] {
+  font-variant-numeric: tabular-nums;
+}
+
+/* The account sits at the foot of the side navigation. */
+@media (width >= 768px) {
+  .shell[data-console] .sidebar {
+    display: flex;
+    flex-direction: column;
+    padding-block-end: 0;
+  }
+}
+
+/* Only the current page is bright. */
+.shell:is([data-console], [data-workspace])
+  .sidebar
+  a.nav-item:not([aria-current]) {
+  color: var(--color-text-secondary);
+}
+
+@media (hover: hover) {
+  .shell:is([data-console], [data-workspace])
+    .sidebar
+    a.nav-item:not([aria-current]):hover {
+    color: var(--color-text-primary);
+  }
+}
+
+.nav-foot {
+  margin-block-start: auto;
+}
+
+.nav-foot button.nav-item {
+  width: 100%;
+  border: 0;
+  background: none;
+  color: var(--color-text-primary);
+  font: inherit;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .nav-foot button.nav-item:hover {
+    background: var(--color-bg-hover);
+  }
+}
+
+@media (width >= 1024px) {
+  .shell[data-console] {
+    --side-width: 264px;
+    --panel-edge: var(--side-width);
+  }
+
+  .console-actions > :last-child {
+    margin-inline-start: var(--space-12);
+  }
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-inline: calc(var(--space-4) * -1) var(--space-8);
+  border-radius: var(--radius-full);
+  background: var(--color-control-off);
+  color: var(--color-text-primary);
+  font-size: var(--text-caption);
+  font-weight: var(--font-weight-medium);
+}
+
+/* Pages */
+
+.console-page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: var(--space-section-gap);
+  padding: var(--space-gutter);
+}
+
+/* An empty announcement takes no gap. It stays in the page, so screen readers
+   notice when it fills. */
+.console-page > [role="status"]:empty,
+.console-page > .contents > [role="status"]:empty {
+  position: absolute;
+}
+
+.console-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-16) var(--space-24);
+}
+
+.console-head > div {
+  flex: 1 1 18rem;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.empty {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-8);
+  max-width: 480px;
+}
+
+.empty h2 {
+  margin: 0;
+  font-size: var(--text-heading-5);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-heading-5--line-height);
+  letter-spacing: var(--tracking-heading);
+}
+
+.empty > [data-slot="button"],
+.empty-actions {
+  margin-block-start: var(--space-16);
+}
+
+.empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+}
+
+/* A message across the top of the page, up to the rounded frame. */
+.notice {
+  display: flex;
+  align-items: center;
+  gap: var(--space-8);
+  margin: calc(var(--space-gutter) * -1) calc(var(--space-gutter) * -1) 0;
+  padding: var(--space-12) var(--space-gutter);
+  outline-offset: -4px;
+  background: var(--color-bg-success-subtle);
+}
+
+/* A second notice meets the first. */
+.notice ~ .notice {
+  margin-block-start: calc(var(--space-section-gap) * -1);
+}
+
+.notice > svg {
+  flex: none;
+  align-self: start;
+  margin-block-start: 3px;
+  color: var(--color-text-success);
+}
+
+.notice > div {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.keys {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: start;
+  font-variant-numeric: tabular-nums;
+}
+
+.keys :is(th, td) {
+  padding: 0 var(--space-16) 0 0;
+  border-block-end: 1px solid var(--color-border-default);
+  font-weight: var(--font-weight-normal);
+  text-align: start;
+}
+
+.keys thead th {
+  width: 148px;
+  height: 40px;
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+}
+
+.keys thead th:first-child {
+  width: auto;
+}
+
+.keys thead th:last-child {
+  width: 32px;
+}
+
+.keys tbody :is(th, td) {
+  height: 64px;
+}
+
+.keys :is(small, .key-id) {
+  display: block;
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+}
+
+.key-name {
+  color: inherit;
+  font-weight: var(--font-weight-medium);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+@media (hover: hover) {
+  .key-name:hover {
+    text-decoration: underline;
+  }
+}
+
+.keys code {
+  font-family: var(--font-mono);
+}
+
+.keys [data-tone="warning"] small {
+  color: var(--color-text-warning);
+}
+
+.keys [data-tone="danger"] small {
+  color: var(--color-text-danger);
+}
+
+.keys :is(th, td):last-child {
+  padding-inline-end: 0;
+}
+
+/* The environment has its own column only where there is room. */
+@media (width >= 1120px) {
+  .key-id > span {
+    display: none;
+  }
+}
+
+@media (768px <= width < 1120px) {
+  .keys :is([data-wide], [data-cell="where"]) {
+    display: none;
+  }
+
+  .key-id > span {
+    margin-inline-end: var(--space-4);
+  }
+}
+
+.terms {
+  display: grid;
+  gap: var(--space-12);
+  margin: 0;
+}
+
+.terms dt {
+  font-weight: var(--font-weight-medium);
+}
+
+.terms dd {
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.agree {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: var(--space-6) var(--space-8);
+}
+
+.agree p {
+  grid-column: 2;
+}
+
+.amounts {
+  margin: 0;
+  border-block-start: 1px solid var(--color-border-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+.amounts > div {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-16);
+  padding-block: var(--space-12);
+}
+
+.amounts > div:last-child {
+  padding-block-end: 0;
+}
+
+.amounts > div + div {
+  border-block-start: 1px solid var(--color-border-default);
+}
+
+.amounts dt {
+  color: var(--color-text-secondary);
+}
+
+.amounts dd {
+  margin: 0;
+  text-align: end;
+}
+
+/* Playground: the panes reach the frame, and scroll inside it. */
+.shell[data-workspace] main {
+  display: grid;
+  grid-template-rows: max(100%, 640px);
+  grid-template-columns: minmax(0, 1fr);
+}
+
+/* The panes keep the first row, which has the height. */
+.shell[data-workspace] main > noscript {
+  grid-row: 2;
+}
+
+/* Translated tabs and the credits fit side by side. */
+@media (1024px <= width < 1060px) {
+  :root:not([lang="en"]) .shell[data-workspace] .site-header {
+    --header-gap: var(--space-8);
+  }
+
+  :root:not([lang="en"]) .shell[data-workspace] .site-nav {
+    gap: var(--space-8);
+  }
+}
+
+/* Tablets get a rail of icons, and the menu button opens the labels. */
+@media (768px <= width < 1024px) {
+  .shell[data-rail] {
+    --side-width: 52px;
+    --panel-edge: 64px;
+  }
+
+  .shell[data-rail] .menu-button {
+    margin-inline-start: 0;
+  }
+
+  .shell[data-rail] .sidebar {
+    padding-block-end: var(--space-12);
+  }
+
+  .shell[data-rail] .sidebar .nav-item {
+    justify-content: center;
+    padding: 0;
+  }
+
+  .shell[data-rail] .sidebar .nav-item > :is(svg, .avatar) {
+    margin: 0;
+  }
+
+  /* Plain items lead nowhere yet, so the rail leaves them out. */
+  .shell[data-workspace] .sidebar .nav-item:not(a, [data-slot]) {
+    display: none;
+  }
+
+  .shell[data-rail] .sidebar .nav-heading,
+  .shell[data-rail] .sidebar .nav-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* The project name takes the brand's place on phones, as in the design. */
+@media (width < 768px) {
+  /* One pane at a time, as long as what is in it. */
+  .shell[data-workspace] main {
+    grid-template-rows: minmax(100%, auto);
+  }
+
+  :root[data-has-account] .shell[data-rail][data-console] .brand {
+    display: none;
+  }
+
+  .shell[data-rail] .menu-button {
+    margin-inline-start: 0;
+  }
+
+  .shell[data-rail] .site-header {
+    --header-gap: var(--space-8);
+  }
+
+  .empty > [data-slot="button"],
+  .empty-actions,
+  .console-head > [data-slot="button"] {
+    width: 100%;
+  }
+
+  .empty-actions {
+    flex-direction: column;
+  }
+
+  .auth {
+    padding-block-start: var(--space-gutter);
+  }
+
+  .notice {
+    flex-wrap: wrap;
+  }
+
+  .notice > [data-slot="button"] {
+    width: 100%;
+    min-height: var(--size-control-l);
+    margin-block-start: var(--space-4);
+    border-radius: var(--radius-xl);
+  }
+
+  /* Each key becomes three short lines, with its menu at the end. */
+  .keys,
+  .keys tbody {
+    display: block;
+  }
+
+  .keys thead {
+    display: none;
+  }
+
+  .keys tr {
+    display: grid;
+    grid-template:
+      "name status more" auto
+      "where id more" auto
+      "used expires more" auto / minmax(0, 1fr) auto auto;
+    gap: var(--space-4) var(--space-8);
+    align-items: center;
+    padding-block: 14px;
+    border-block-end: 1px solid var(--color-border-default);
+    position: relative;
+  }
+
+  /* The whole row opens the key. Its menu stays on top. */
+  .key-name::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .key-name:focus-visible {
+    outline: none;
+  }
+
+  .key-name:focus-visible::after {
+    border-radius: var(--radius-md);
+    outline: 2px solid var(--color-focus-solid);
+    outline-offset: -2px;
+  }
+
+  .keys tbody :is(th, td) {
+    height: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .keys tbody th {
+    display: contents;
+  }
+
+  .key-name {
+    grid-area: name;
+  }
+
+  .key-id {
+    grid-area: id;
+  }
+
+  .key-id > span {
+    display: none;
+  }
+
+  .keys :is(.key-id, [data-cell="status"], [data-cell="expires"]) {
+    justify-self: end;
+    text-align: end;
+  }
+
+  .keys [data-cell="where"] {
+    grid-area: where;
+    color: var(--color-text-secondary);
+    font-size: var(--text-secondary);
+  }
+
+  .keys [data-cell="status"] {
+    grid-area: status;
+  }
+
+  .keys [data-cell="used"] {
+    grid-area: used;
+  }
+
+  .keys [data-cell="expires"] {
+    grid-area: expires;
+  }
+
+  /* Lines up the dots with the page edge. A disabled key keeps the space. */
+  .keys [data-cell="more"] {
+    position: relative;
+    z-index: 1;
+    grid-area: more;
+    width: 32px;
+    margin-inline-end: calc(var(--space-8) * -1);
+  }
+}

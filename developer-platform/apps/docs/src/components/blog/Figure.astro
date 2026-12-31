@@ -1,0 +1,27 @@
+---
+// A picture on a display, with a caption. Give it a light version, and it follows the theme.
+import type { ImageMetadata } from "astro";
+import Photo from "../docs/Photo.astro";
+import Device from "./Device.astro";
+
+interface Props {
+  dark: ImageMetadata;
+  light?: ImageMetadata;
+  alt: string;
+  caption: string;
+}
+
+const { dark, light, alt, caption } = Astro.props;
+const size = {
+  widths: [720, 1080, 1720],
+  sizes: "(width < 1024px) 100vw, 860px",
+};
+---
+
+<figure class="post-figure">
+  <Device kind="display">
+    <Photo src={dark} alt={alt} class={light && "on-dark"} {...size} />
+    {light && <Photo src={light} alt={alt} class="on-light" {...size} />}
+  </Device>
+  <figcaption>{caption}</figcaption>
+</figure>

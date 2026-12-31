@@ -1,0 +1,25 @@
+---
+// The states of a task, in the order it moves through them.
+import { ChevronRight } from "lucide-react";
+import type { StateColumn } from "../../content/blocks";
+
+interface Props {
+  columns: readonly StateColumn[];
+}
+
+const { columns } = Astro.props;
+---
+
+<ol class="states">
+  {columns.map(({ title, states }, index) => (
+    <li>
+      {index > 0 && <ChevronRight aria-hidden size={16} strokeWidth={1.5} />}
+      <p>{title}</p>
+      <ul>
+        {states.map(({ name, text }) => (
+          <li><code translate="no">{name}</code>{text}</li>
+        ))}
+      </ul>
+    </li>
+  ))}
+</ol>

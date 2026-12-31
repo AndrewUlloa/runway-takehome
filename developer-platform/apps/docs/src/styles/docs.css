@@ -1,0 +1,838 @@
+/* The Quickstart. The frame itself is in the shared shell.css. */
+
+/* The docs' side navigation is wider than the platform's, and quieter. */
+.shell {
+  --container-sidenav: 252px;
+  --container-page: 1064px;
+}
+
+.sidebar a.nav-item:not([aria-current]),
+.sidebar .nav-section > summary {
+  color: var(--color-text-secondary);
+}
+
+.sidebar .nav-item[aria-current] {
+  background: light-dark(var(--color-bg-selected), var(--color-bg-secondary));
+}
+
+/* Every page has this width and padding, so its edges stay in place from one
+   page to the next. A page only chooses the columns inside. */
+:is(.page, .releases, .analytics) {
+  max-width: calc(var(--container-page) + 2 * var(--space-gutter));
+  margin-inline: auto;
+  padding: var(--space-gutter);
+}
+
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, var(--container-prose)) 240px;
+  justify-content: space-between;
+  gap: var(--space-column-gap);
+}
+
+/* A page of one column, such as "page not found". */
+.page[data-single] {
+  grid-template-columns: minmax(0, var(--container-prose));
+}
+
+.missing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-8);
+  margin-block-start: var(--space-section-gap);
+}
+
+.breadcrumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-6);
+  margin: 0 0 var(--space-20);
+  padding: 0;
+  color: var(--color-text-tertiary);
+  list-style: none;
+}
+
+.breadcrumbs li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* One line on a phone. The title below has the page's whole name. */
+@media (width < 768px) {
+  .breadcrumbs ol {
+    flex-wrap: nowrap;
+  }
+
+  .breadcrumbs :is(ol, li) {
+    gap: var(--space-4);
+  }
+
+  .breadcrumbs li {
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .breadcrumbs li:nth-child(-n + 2):not(:last-child) {
+    flex: none;
+  }
+
+  .breadcrumbs li > svg {
+    flex: none;
+  }
+
+  .breadcrumbs li > :is(a, span) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* Taller to tap, without moving anything. */
+@media (width < 1024px), (pointer: coarse) {
+  .breadcrumbs a {
+    margin: calc(-1 * var(--space-12)) calc(-1 * var(--space-4));
+    padding: var(--space-12) var(--space-4);
+  }
+}
+
+.breadcrumbs [aria-current] {
+  color: var(--color-text-secondary);
+}
+
+.page h1 {
+  margin: 0;
+  font-size: var(--text-page-title);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-page-title--line-height);
+  letter-spacing: var(--tracking-heading);
+}
+
+.article .summary {
+  margin-block-start: var(--space-8);
+  color: var(--color-text-secondary);
+  font-size: var(--text-heading-5);
+  line-height: var(--text-heading-5--line-height);
+}
+
+.article {
+  color: var(--color-text-secondary);
+  font-size: var(--text-prose);
+  line-height: var(--text-prose--line-height);
+}
+
+.article h2,
+.article h3,
+.page h1 {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.article h2 {
+  margin: var(--space-section-gap) 0 calc(var(--space-4) * -1);
+  font-size: var(--text-heading-4);
+  line-height: var(--text-heading-4--line-height);
+  letter-spacing: var(--tracking-heading);
+}
+
+.article p {
+  margin: 0;
+}
+
+/* Grid keeps the gap between children that sit inside an Astro island. */
+.article section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-stack-gap);
+}
+
+.article a:not([data-slot="button"]) {
+  color: var(--color-text-primary);
+  text-decoration-thickness: 1px;
+}
+
+.article :not(pre) > code {
+  color: var(--color-text-primary);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.article .breadcrumbs,
+.article [data-slot="button"] {
+  font-size: var(--text-primary);
+  line-height: var(--text-primary--line-height);
+}
+
+.article .code {
+  color: var(--color-code-text);
+  font-size: var(--text-primary);
+  line-height: var(--text-primary--line-height);
+}
+
+.steps {
+  display: grid;
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  counter-reset: step;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: var(--space-16) minmax(0, 1fr);
+  gap: var(--space-12);
+  counter-increment: step;
+}
+
+.steps li::before {
+  content: counter(step);
+  color: var(--color-text-tertiary);
+  font-family: var(--font-mono);
+  font-size: var(--text-primary);
+}
+
+.callout {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-12);
+  /* The text's line height adds the last 2 px above and below. */
+  padding: 14px var(--space-16);
+  border-radius: var(--radius-lg);
+  background: var(--color-bg-secondary);
+  color: var(--color-text-primary);
+  font-size: var(--text-primary);
+  line-height: var(--text-primary--line-height);
+}
+
+.callout[data-tone="info"] {
+  background: var(--color-bg-info-subtle);
+}
+
+.callout > svg {
+  align-self: start;
+  margin-block-start: 3px;
+}
+
+.callout[data-tone="info"] > svg {
+  color: var(--color-text-info);
+}
+
+.callout strong {
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+.article .callout p + p {
+  margin-block-start: var(--space-4);
+}
+
+.result {
+  overflow: hidden;
+  margin: 0;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-secondary);
+}
+
+.result figcaption {
+  padding: 13px var(--space-16);
+  font-size: var(--text-primary);
+  line-height: var(--text-primary--line-height);
+}
+
+.result-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4) var(--space-12);
+  padding: var(--space-8) var(--space-8) var(--space-8) var(--space-16);
+  font-size: var(--text-secondary);
+}
+
+.result-foot [data-slot="button"] {
+  margin-inline-start: -13px;
+}
+
+.result img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.rows {
+  margin: 0;
+  font-size: var(--text-primary);
+  line-height: var(--text-primary--line-height);
+}
+
+.rows > div {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  padding-block: var(--space-12);
+  border-block-start: 1px solid var(--color-border-default);
+}
+
+.rows dd {
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-12);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  padding: var(--space-4);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-3xl);
+  background: var(--color-bg-secondary);
+  font-size: var(--text-primary);
+  line-height: var(--text-primary--line-height);
+}
+
+.card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-xl);
+  object-fit: cover;
+}
+
+.card div {
+  padding: var(--space-12);
+  text-wrap: balance;
+}
+
+.card :is(h2, h3, p) {
+  text-wrap: inherit;
+}
+
+/* Narrow enough that a short description always takes two lines, so that the
+   cards in a group match. */
+.card p {
+  max-inline-size: 22ch;
+}
+
+.card :is(h2, h3) {
+  margin: 0 0 var(--space-4);
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+  letter-spacing: normal;
+}
+
+.related h2 {
+  font-size: var(--text-title);
+  line-height: var(--text-title--line-height);
+}
+
+.feedback {
+  display: grid;
+  gap: var(--space-20);
+  margin-block-start: var(--space-section-gap);
+  padding-block: var(--space-20);
+  border-block: 1px solid var(--color-border-default);
+  color: var(--color-text-primary);
+  font-size: var(--text-primary);
+}
+
+.feedback p {
+  margin: 0;
+}
+
+.feedback[data-done] {
+  gap: var(--space-4);
+}
+
+.feedback-question {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-12);
+}
+
+.feedback-answers {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.feedback-form {
+  display: grid;
+  gap: var(--space-16);
+}
+
+.feedback-form > [data-slot="button"] {
+  justify-self: start;
+}
+
+.feedback-done {
+  display: flex;
+  align-items: start;
+  gap: var(--space-8);
+  outline: none;
+}
+
+.feedback-done > svg {
+  flex: none;
+  /* Centered on the first line. */
+  height: 1lh;
+  color: var(--color-text-success);
+}
+
+.feedback .feedback-done ~ * {
+  margin-inline-start: var(--space-24);
+}
+
+/* In a wide window the link follows the sentence. */
+@media (width >= 768px) {
+  .feedback[data-earlier] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-12);
+  }
+
+  .feedback[data-earlier] > .feedback-again {
+    margin: 0;
+  }
+}
+
+.feedback-again {
+  justify-self: start;
+  padding: var(--space-4) 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+@media (pointer: coarse) {
+  .feedback-again {
+    min-height: var(--size-touch-target);
+  }
+}
+
+.article .next {
+  display: grid;
+  justify-items: end;
+  margin-block-start: var(--space-section-gap);
+  font-size: var(--text-primary);
+}
+
+.next a:not([data-slot="button"]) {
+  font-weight: var(--font-weight-medium);
+}
+
+/* What to do when an app did not open. */
+
+.notice {
+  position: fixed;
+  z-index: 50;
+  inset: auto var(--space-24) var(--space-24) auto;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--space-12);
+  width: min(var(--container-toast), calc(100vw - 2 * var(--space-24)));
+  padding: var(--space-12);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-xl);
+  background: var(--color-bg-elevated);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text-primary);
+  font-size: var(--text-primary);
+  line-height: var(--text-primary--line-height);
+}
+
+.notice > svg {
+  align-self: start;
+  margin-block-start: 3px;
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice strong {
+  font-weight: var(--font-weight-medium);
+}
+
+.notice-actions {
+  display: flex;
+  gap: var(--space-8);
+}
+
+@media (width < 768px) {
+  .notice {
+    grid-template-columns: auto minmax(0, 1fr);
+    inset-inline: var(--space-16);
+    width: auto;
+  }
+
+  .notice-actions {
+    flex-direction: column-reverse;
+    grid-column: 1 / -1;
+  }
+}
+
+/* On this page */
+
+.aside {
+  position: sticky;
+  inset-block-start: var(--space-24);
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100dvh - var(--header) - var(--foot) - var(--space-48));
+}
+
+.aside h2 {
+  margin: 0 0 var(--space-8);
+  font-size: var(--text-primary);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--text-primary--line-height);
+}
+
+.aside nav {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.toc {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.aside .toc {
+  overflow-y: auto;
+  border-inline-start: 1px solid var(--color-border-default);
+}
+
+.toc a {
+  display: block;
+  padding: var(--space-6) var(--space-12);
+  color: var(--color-text-secondary);
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+  text-decoration: none;
+}
+
+.toc a:focus-visible {
+  outline-offset: -2px;
+}
+
+.toc a[aria-current] {
+  box-shadow: inset 2px 0 var(--color-text-primary);
+  color: var(--color-text-primary);
+  font-weight: var(--font-weight-medium);
+}
+
+@media (hover: hover) {
+  .toc a:hover {
+    color: var(--color-text-primary);
+  }
+}
+
+.updated {
+  margin: 0;
+  color: var(--color-text-tertiary);
+  font-size: var(--text-secondary);
+  line-height: var(--text-secondary--line-height);
+}
+
+.aside .split {
+  margin-block: var(--space-24) var(--space-8);
+}
+
+/* The Korean date then fits beside the button on a phone. */
+@media (width < 768px) {
+  .inline-actions:lang(ko) {
+    column-gap: var(--space-8);
+    letter-spacing: -0.02em;
+  }
+}
+
+.inline-actions,
+.toc-bar {
+  display: none;
+}
+
+/* The article needs about 600 px beside the right column. The page is 934 px
+   wide in a window of 1200, and narrower while Ask AI is open. */
+@container page (width < 934px) {
+  :is(.page, .releases, .analytics) {
+    max-width: calc(var(--container-prose) + 2 * var(--space-gutter));
+  }
+
+  .page {
+    grid-template-columns: minmax(0, var(--container-prose));
+  }
+
+  .aside {
+    display: none;
+  }
+
+  .inline-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-12) var(--space-16);
+    margin-block-start: var(--space-20);
+  }
+
+  .toc-bar {
+    position: sticky;
+    z-index: 9;
+    inset-block-start: 0;
+    display: flex;
+    align-items: start;
+    margin: var(--space-8) calc(var(--space-gutter) * -1) 0;
+    padding: var(--space-gutter);
+    border-block-end: 1px solid transparent;
+  }
+
+  .toc-bar details {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid var(--color-control-border-accessible);
+    border-radius: var(--radius-lg);
+  }
+
+  .toc-bar summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: var(--size-touch-target);
+    padding-inline: var(--space-12);
+    color: var(--color-text-primary);
+    font-size: var(--text-primary);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .toc-bar summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .toc-bar summary svg {
+    transition: rotate var(--duration-base) var(--ease-standard);
+  }
+
+  .toc-bar [open] summary svg {
+    rotate: 180deg;
+  }
+
+  .toc-bar .toc {
+    max-height: 60dvh;
+    overflow-y: auto;
+    padding-block-end: var(--space-8);
+  }
+
+  .toc-bar .toc a {
+    padding-block: var(--space-12);
+  }
+
+  .toc-copy {
+    display: none;
+  }
+
+  .toc-bar[data-stuck] {
+    border-color: var(--color-border-default);
+    background: var(--color-bg-primary);
+  }
+
+  .toc-bar[data-stuck] details {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .toc-bar[data-stuck] .toc-copy {
+    display: block;
+  }
+
+  /* The "On this page" bar stays at the top, so a section link, or focus
+     moving backward, has to clear it. */
+  .article :is(h2, h3, a, button, [tabindex]) {
+    scroll-margin-block-start: calc(
+      var(--size-touch-target) +
+      2 *
+      var(--space-gutter)
+    );
+  }
+
+  /* Scrolling up holds the page's title at the top, above the bar if there is one.
+     title-peek.ts sets the numbers. */
+  [data-title] {
+    --title-inset: var(--space-12);
+    --title-small: calc(1.25 / 2);
+    --title-scale: calc(1 - (1 - var(--title-small)) * var(--title-away));
+    --title-room: calc(
+      var(--title-inset) +
+      var(--title-height) *
+      var(--title-small)
+    );
+  }
+
+  [data-title] h1 {
+    position: sticky;
+    z-index: 10;
+    inset-block-start: calc(-1 * (var(--title-inset) + var(--title-height)));
+    scale: var(--title-scale);
+    transform-origin: 0 0;
+    transition: inset-block-start var(--duration-base) var(--ease-standard);
+  }
+
+  [data-title] .toc-bar {
+    transition: inset-block-start var(--duration-base) var(--ease-standard);
+  }
+
+  [data-title="shown"] h1 {
+    inset-block-start: var(--title-inset);
+  }
+
+  [data-title="shown"] .toc-bar {
+    inset-block-start: var(--title-room);
+  }
+
+  /* The page passes under the title. The sizes undo the title's own scale, and
+     2 px more at the top keep a rounded pixel from showing through. */
+  [data-title-held] h1::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset-block: calc(-1 * (var(--title-inset) + 2px) / var(--title-scale)) 0;
+    inset-inline-start: calc(-1 * var(--space-gutter) / var(--title-scale));
+    width: calc((100% + 2 * var(--space-gutter)) / var(--title-scale));
+    background: var(--color-bg-primary);
+  }
+
+  /* A soft lower edge, so that nothing is cut off right under the words. */
+  [data-title-held] h1::after {
+    content: "";
+    position: absolute;
+    inset-block-start: 100%;
+    inset-inline: 0;
+    height: calc(var(--space-12) / var(--title-scale));
+    background: linear-gradient(var(--color-bg-primary), transparent);
+    opacity: var(--title-away);
+    pointer-events: none;
+  }
+
+  /* Without a bar, the title needs an edge of its own. It goes as the title
+     reaches its place. */
+  [data-title-held]:not(:has(.toc-bar)) h1::before {
+    inset-block-end: calc(
+      -1 *
+      var(--space-12) *
+      var(--title-away) /
+      var(--title-scale)
+    );
+    border-block-end: calc(1px / var(--title-scale)) solid
+      color-mix(
+        in srgb,
+        var(--color-border-default) calc(var(--title-away) * 100%),
+        transparent
+      );
+  }
+
+  [data-title-held]:not(:has(.toc-bar)) h1::after {
+    content: none;
+  }
+
+  /* Focus moving backward scrolls up, so it has to clear the title too. */
+  [data-title] :is(a, button, [tabindex]) {
+    scroll-margin-block-start: calc(
+      var(--size-touch-target) +
+      2 *
+      var(--space-gutter) +
+      var(--title-room)
+    );
+  }
+}
+
+@media (width < 768px) {
+  .article .summary {
+    font-size: var(--text-title);
+    line-height: var(--text-prose--line-height);
+  }
+
+  .rows > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-4);
+  }
+
+  .rows dt {
+    color: var(--color-text-primary);
+    font-weight: var(--font-weight-medium);
+  }
+
+  .rows dd {
+    color: var(--color-text-secondary);
+  }
+
+  .callout {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .callout [data-slot="button"] {
+    grid-column: 1 / -1;
+  }
+}
+
+/* In a narrow window the picture sits beside the text. Without one, the text
+   needs the whole card. */
+@media (width < 1024px) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* The pictures fill their cards, so the cards are all as tall as the tallest. */
+  .cards:has(img) {
+    grid-auto-rows: 1fr;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    align-items: center;
+  }
+
+  .card img {
+    height: 100%;
+    min-height: 80px;
+    aspect-ratio: auto;
+  }
+
+  .card:not(:has(img)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* These pages open from anywhere in their row, so that they're easy to touch. */
+@media (width < 1024px), (pointer: coarse) {
+  :is(.related, .missing-pages) .rows > div {
+    position: relative;
+  }
+
+  .related dt a::after,
+  .missing-pages dd a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+}

@@ -1,0 +1,2209 @@
+[
+  {
+    "slug": "guides/setup",
+    "type": "guide",
+    "group": "get-started",
+    "title": {
+      "en": "Create your account",
+      "ja": "アカウントを作成",
+      "ko": "계정 만들기",
+      "fr": "Créer votre compte",
+      "pt-br": "Criar sua conta"
+    }
+  },
+  {
+    "slug": "guides/api-keys",
+    "type": "guide",
+    "group": "manage",
+    "title": {
+      "en": "API keys",
+      "ja": "APIキー",
+      "ko": "API 키",
+      "fr": "Clés API",
+      "pt-br": "Chaves de API"
+    }
+  },
+  {
+    "slug": "api-details/moderation",
+    "type": "concept",
+    "group": "production",
+    "title": {
+      "en": "Content moderation",
+      "ja": "コンテンツの審査",
+      "ko": "콘텐츠 검토",
+      "fr": "Modération du contenu",
+      "pt-br": "Moderação de conteúdo"
+    }
+  },
+  {
+    "slug": "api-details/sdks",
+    "type": "reference",
+    "group": "production",
+    "title": {
+      "en": "SDKs",
+      "ja": "SDKs",
+      "ko": "SDKs",
+      "fr": "SDKs",
+      "pt-br": "SDKs"
+    }
+  },
+  {
+    "slug": "api-details/versioning",
+    "type": "concept",
+    "group": "production",
+    "title": {
+      "en": "API versions",
+      "ja": "APIのバージョン",
+      "ko": "API 버전",
+      "fr": "Versions de l’API",
+      "pt-br": "Versões da API"
+    }
+  },
+  {
+    "slug": "api-details/versions/2024-11-06",
+    "type": "reference",
+    "group": "production",
+    "title": {
+      "en": "Version 2024-11-06",
+      "ja": "バージョン2024-11-06",
+      "ko": "버전 2024-11-06",
+      "fr": "Version 2024-11-06",
+      "pt-br": "Versão 2024-11-06"
+    }
+  },
+  {
+    "slug": "assets/inputs",
+    "type": "reference",
+    "group": "generate",
+    "title": {
+      "en": "Inputs",
+      "ja": "入力",
+      "ko": "입력",
+      "fr": "Entrées",
+      "pt-br": "Entradas"
+    }
+  },
+  {
+    "slug": "assets/outputs",
+    "type": "reference",
+    "group": "generate",
+    "title": {
+      "en": "Save your outputs",
+      "ja": "出力を保存する",
+      "ko": "출력 저장하기",
+      "fr": "Enregistrer vos résultats",
+      "pt-br": "Salve suas saídas"
+    }
+  },
+  {
+    "slug": "assets/uploads",
+    "type": "reference",
+    "group": "generate",
+    "title": {
+      "en": "Upload a file",
+      "ja": "ファイルをアップロード",
+      "ko": "파일 업로드",
+      "fr": "Importer un fichier",
+      "pt-br": "Enviar um arquivo"
+    }
+  },
+  {
+    "slug": "characters",
+    "type": "concept",
+    "group": "build",
+    "title": {
+      "en": "Characters",
+      "ja": "Characters",
+      "ko": "Characters",
+      "fr": "Characters",
+      "pt-br": "Characters"
+    }
+  },
+  {
+    "slug": "characters/concepts",
+    "type": "concept",
+    "group": "build",
+    "title": {
+      "en": "Core concepts",
+      "ja": "基本の考え方",
+      "ko": "핵심 개념",
+      "fr": "Notions de base",
+      "pt-br": "Conceitos básicos"
+    }
+  },
+  {
+    "slug": "characters/create-your-own",
+    "type": "guide",
+    "group": "build",
+    "title": {
+      "en": "Custom avatars",
+      "ja": "カスタムアバター",
+      "ko": "맞춤 아바타",
+      "fr": "Avatars personnalisés",
+      "pt-br": "Avatares personalizados"
+    }
+  },
+  {
+    "slug": "characters/custom-voice",
+    "type": "guide",
+    "group": "build",
+    "title": {
+      "en": "Custom voices",
+      "ja": "カスタムの声",
+      "ko": "맞춤 목소리",
+      "fr": "Voix personnalisées",
+      "pt-br": "Vozes personalizadas"
+    }
+  },
+  {
+    "slug": "characters/documents",
+    "type": "guide",
+    "group": "build",
+    "title": {
+      "en": "Knowledge base",
+      "ja": "ナレッジベース",
+      "ko": "지식 베이스",
+      "fr": "Base de connaissances",
+      "pt-br": "Base de conhecimento"
+    }
+  },
+  {
+    "slug": "characters/elevenlabs",
+    "type": "guide",
+    "group": "build",
+    "title": {
+      "en": "ElevenLabs Agents",
+      "ja": "ElevenLabs Agents",
+      "ko": "ElevenLabs Agents",
+      "fr": "ElevenLabs Agents",
+      "pt-br": "ElevenLabs Agents"
+    }
+  },
+  {
+    "slug": "characters/integration",
+    "type": "guide",
+    "group": "build",
+    "title": {
+      "en": "Build an integration",
+      "ja": "アプリに組み込む",
+      "ko": "앱에 통합하기",
+      "fr": "Créer une intégration",
+      "pt-br": "Crie uma integração"
+    }
+  },
+  {
+    "slug": "characters/livekit",
+    "type": "guide",
+    "group": "build",
+    "title": {
+      "en": "LiveKit Agents",
+      "ja": "LiveKit Agents",
+      "ko": "LiveKit Agents",
+      "fr": "LiveKit Agents",
+      "pt-br": "LiveKit Agents"
+    }
+  },
+  {
+    "slug": "characters/quickstart",
+    "type": "quickstart",
+    "group": "build",
+    "title": {
+      "en": "Characters quickstart",
+      "ja": "Charactersクイックスタート",
+      "ko": "Characters 빠른 시작",
+      "fr": "Guide de démarrage Characters",
+      "pt-br": "Guia rápido do Characters"
+    }
+  },
+  {
+    "slug": "characters/screens",
+    "type": "guide",
+    "group": "build",
+    "title": {
+      "en": "Camera and screen",
+      "ja": "カメラと画面",
+      "ko": "카메라와 화면",
+      "fr": "Caméra et écran",
+      "pt-br": "Câmera e tela"
+    }
+  },
+  {
+    "slug": "characters/tools",
+    "type": "concept",
+    "group": "build",
+    "title": {
+      "en": "Tool calling",
+      "ja": "ツールの呼び出し",
+      "ko": "도구 호출",
+      "fr": "Appel d’outils",
+      "pt-br": "Chamada de ferramentas"
+    }
+  },
+  {
+    "slug": "characters/tools/best-practices",
+    "type": "guide",
+    "group": "build",
+    "title": {
+      "en": "Tool best practices",
+      "ja": "ツールの上手な書き方",
+      "ko": "도구 모범 사례",
+      "fr": "Bonnes pratiques pour les outils",
+      "pt-br": "Boas práticas para ferramentas"
+    }
+  },
+  {
+    "slug": "characters/tools/client-tools",
+    "type": "guide",
+    "group": "build",
+    "title": {
+      "en": "Client tools",
+      "ja": "クライアントツール",
+      "ko": "클라이언트 도구",
+      "fr": "Outils client",
+      "pt-br": "Ferramentas de cliente"
+    }
+  },
+  {
+    "slug": "characters/tools/reference",
+    "type": "reference",
+    "group": "build",
+    "title": {
+      "en": "Tool reference",
+      "ja": "ツールのリファレンス",
+      "ko": "도구 레퍼런스",
+      "fr": "Référence des outils",
+      "pt-br": "Referência de ferramentas"
+    }
+  },
+  {
+    "slug": "characters/tools/server-tools",
+    "type": "guide",
+    "group": "build",
+    "title": {
+      "en": "Server tools",
+      "ja": "サーバーツール",
+      "ko": "서버 도구",
+      "fr": "Outils serveur",
+      "pt-br": "Ferramentas de servidor"
+    }
+  },
+  {
+    "slug": "characters/troubleshooting",
+    "type": "guide",
+    "group": "build",
+    "title": {
+      "en": "Fix Characters problems",
+      "ja": "Charactersの問題を解決する",
+      "ko": "Characters 문제 해결하기",
+      "fr": "Résoudre les problèmes de Characters",
+      "pt-br": "Resolva problemas do Characters"
+    }
+  },
+  {
+    "slug": "characters/video-meeting",
+    "type": "guide",
+    "group": "build",
+    "title": {
+      "en": "Video meeting",
+      "ja": "ビデオ会議",
+      "ko": "화상 회의",
+      "fr": "Réunion vidéo",
+      "pt-br": "Reunião por vídeo"
+    }
+  },
+  {
+    "slug": "characters/widget",
+    "type": "guide",
+    "group": "build",
+    "title": {
+      "en": "Embedded widget",
+      "ja": "埋め込みウィジェット",
+      "ko": "삽입 위젯",
+      "fr": "Widget intégré",
+      "pt-br": "Widget incorporado"
+    }
+  },
+  {
+    "slug": "errors/errors",
+    "type": "reference",
+    "group": "production",
+    "title": {
+      "en": "HTTP errors",
+      "ja": "HTTPエラー",
+      "ko": "HTTP 오류",
+      "fr": "Erreurs HTTP",
+      "pt-br": "Erros HTTP"
+    }
+  },
+  {
+    "slug": "errors/task-failures",
+    "type": "reference",
+    "group": "production",
+    "title": {
+      "en": "Fix a failed task",
+      "ja": "失敗したタスクを直す",
+      "ko": "실패한 작업 해결하기",
+      "fr": "Corriger une tâche en échec",
+      "pt-br": "Corrija uma tarefa que falhou"
+    }
+  },
+  {
+    "slug": "errors/troubleshooting",
+    "type": "guide",
+    "group": "production",
+    "title": {
+      "en": "Troubleshooting",
+      "ja": "トラブルシューティング",
+      "ko": "문제 해결",
+      "fr": "Dépannage",
+      "pt-br": "Solução de problemas"
+    }
+  },
+  {
+    "slug": "guides/3d",
+    "type": "guide",
+    "group": "generate",
+    "title": {
+      "en": "Make a 3D object",
+      "ja": "3Dオブジェクトを作る",
+      "ko": "3D 오브젝트 만들기",
+      "fr": "Créer un objet 3D",
+      "pt-br": "Crie um objeto 3D"
+    }
+  },
+  {
+    "slug": "guides/ai-tools",
+    "type": "guide",
+    "group": "get-started",
+    "title": {
+      "en": "Build with AI tools",
+      "ja": "AIツールで開発する",
+      "ko": "AI 도구로 개발하기",
+      "fr": "Développer avec des outils d’IA",
+      "pt-br": "Criar com ferramentas de IA"
+    }
+  },
+  {
+    "slug": "guides/audio",
+    "type": "guide",
+    "group": "generate",
+    "title": {
+      "en": "Make speech, music and sound",
+      "ja": "読み上げ、音楽、効果音を作る",
+      "ko": "음성, 음악, 소리 만들기",
+      "fr": "Créer de la parole, de la musique et des sons",
+      "pt-br": "Crie fala, música e som"
+    }
+  },
+  {
+    "slug": "guides/authentication",
+    "type": "guide",
+    "group": "get-started",
+    "title": {
+      "en": "Authentication",
+      "ja": "認証",
+      "ko": "인증",
+      "fr": "Authentification",
+      "pt-br": "Autenticação"
+    }
+  },
+  {
+    "slug": "guides/choose-a-model",
+    "type": "concept",
+    "group": "get-started",
+    "title": {
+      "en": "Choose a model",
+      "ja": "モデルを選ぶ",
+      "ko": "모델 선택하기",
+      "fr": "Choisir un modèle",
+      "pt-br": "Escolher um modelo"
+    }
+  },
+  {
+    "slug": "guides/enterprise",
+    "type": "concept",
+    "group": "manage",
+    "title": {
+      "en": "Enterprise",
+      "ja": "Enterprise",
+      "ko": "Enterprise",
+      "fr": "Enterprise",
+      "pt-br": "Enterprise"
+    }
+  },
+  {
+    "slug": "guides/go-live",
+    "type": "guide",
+    "group": "production",
+    "title": {
+      "en": "Go live",
+      "ja": "本番に進む",
+      "ko": "출시하기",
+      "fr": "Passer en production",
+      "pt-br": "Entrar em produção"
+    }
+  },
+  {
+    "slug": "guides/image",
+    "type": "guide",
+    "group": "generate",
+    "title": {
+      "en": "Make an image",
+      "ja": "画像を作る",
+      "ko": "이미지 만들기",
+      "fr": "Créer une image",
+      "pt-br": "Crie uma imagem"
+    }
+  },
+  {
+    "slug": "guides/limits",
+    "type": "guide",
+    "group": "production",
+    "title": {
+      "en": "Handling limits",
+      "ja": "上限への対応",
+      "ko": "한도 대응하기",
+      "fr": "Gérer les limites",
+      "pt-br": "Lidar com limites"
+    }
+  },
+  {
+    "slug": "guides/mcp",
+    "type": "guide",
+    "group": "get-started",
+    "title": {
+      "en": "Connect the MCP",
+      "ja": "MCPに接続",
+      "ko": "MCP 연결",
+      "fr": "Connecter le MCP",
+      "pt-br": "Conectar o MCP"
+    }
+  },
+  {
+    "slug": "guides/model-availability",
+    "type": "concept",
+    "group": "generate",
+    "title": {
+      "en": "Model availability",
+      "ja": "モデルの提供状況",
+      "ko": "모델 제공 상태",
+      "fr": "Disponibilité des modèles",
+      "pt-br": "Disponibilidade dos modelos"
+    }
+  },
+  {
+    "slug": "guides/models",
+    "type": "reference",
+    "group": "generate",
+    "title": {
+      "en": "Models",
+      "ja": "モデル",
+      "ko": "모델",
+      "fr": "Modèles",
+      "pt-br": "Modelos"
+    }
+  },
+  {
+    "slug": "guides/plugin",
+    "type": "guide",
+    "group": "get-started",
+    "title": {
+      "en": "Install the plugin",
+      "ja": "プラグインをインストール",
+      "ko": "플러그인 설치",
+      "fr": "Installer le plugin",
+      "pt-br": "Instalar o plugin"
+    }
+  },
+  {
+    "slug": "guides/pricing",
+    "type": "reference",
+    "group": "manage",
+    "title": {
+      "en": "Pricing",
+      "ja": "料金",
+      "ko": "요금",
+      "fr": "Tarifs",
+      "pt-br": "Preços"
+    }
+  },
+  {
+    "slug": "guides/professional-outputs",
+    "type": "guide",
+    "group": "generate",
+    "title": {
+      "en": "Professional outputs",
+      "ja": "プロ向けの出力",
+      "ko": "전문가용 출력",
+      "fr": "Sorties professionnelles",
+      "pt-br": "Saídas profissionais"
+    }
+  },
+  {
+    "slug": "guides/projects-and-environments",
+    "type": "concept",
+    "group": "manage",
+    "title": {
+      "en": "Projects and environments",
+      "ja": "プロジェクトと環境",
+      "ko": "프로젝트 및 환경",
+      "fr": "Projets et environnements",
+      "pt-br": "Projetos e ambientes"
+    }
+  },
+  {
+    "slug": "guides/task-lifecycle",
+    "type": "concept",
+    "group": "production",
+    "title": {
+      "en": "Task lifecycle",
+      "ja": "タスクの流れ",
+      "ko": "작업의 진행 과정",
+      "fr": "Cycle de vie d’une tâche",
+      "pt-br": "Ciclo de vida da tarefa"
+    }
+  },
+  {
+    "slug": "guides/upscale-hdr",
+    "type": "guide",
+    "group": "generate",
+    "title": {
+      "en": "Upscale and add HDR",
+      "ja": "アップスケールしてHDRを加える",
+      "ko": "업스케일하고 HDR 추가하기",
+      "fr": "Agrandir et ajouter du HDR",
+      "pt-br": "Faça upscale e adicione HDR"
+    }
+  },
+  {
+    "slug": "guides/usage-and-performance",
+    "type": "guide",
+    "group": "manage",
+    "title": {
+      "en": "Usage and performance",
+      "ja": "使用状況とパフォーマンス",
+      "ko": "사용량 및 성능",
+      "fr": "Utilisation et performances",
+      "pt-br": "Uso e desempenho"
+    }
+  },
+  {
+    "slug": "guides/using-the-api",
+    "type": "guide",
+    "group": "get-started",
+    "title": {
+      "en": "Use the API",
+      "ja": "APIの使い方",
+      "ko": "API 사용하기",
+      "fr": "Utiliser l’API",
+      "pt-br": "Usar a API"
+    }
+  },
+  {
+    "slug": "guides/video",
+    "type": "guide",
+    "group": "generate",
+    "title": {
+      "en": "Animate an image",
+      "ja": "画像を動かす",
+      "ko": "이미지에 움직임 더하기",
+      "fr": "Animer une image",
+      "pt-br": "Animar uma imagem"
+    }
+  },
+  {
+    "slug": "guides/webhooks",
+    "type": "guide",
+    "group": "production",
+    "title": {
+      "en": "Webhooks",
+      "ja": "Webhook",
+      "ko": "웹훅",
+      "fr": "Webhooks",
+      "pt-br": "Webhooks"
+    }
+  },
+  {
+    "slug": "index",
+    "type": "concept",
+    "group": "get-started",
+    "title": {
+      "en": "Build with Runway",
+      "ja": "Runwayで開発する",
+      "ko": "Runway로 개발하기",
+      "fr": "Créez avec Runway",
+      "pt-br": "Crie com a Runway"
+    },
+    "kind": {
+      "en": "Docs",
+      "ja": "ドキュメント",
+      "ko": "문서",
+      "fr": "Documentation",
+      "pt-br": "Documentação"
+    }
+  },
+  {
+    "slug": "model-routers",
+    "type": "concept",
+    "group": "build",
+    "zoom": 1,
+    "tilt": 0,
+    "title": {
+      "en": "Model Routers",
+      "ja": "Model Routers",
+      "ko": "Model Routers",
+      "fr": "Model Routers",
+      "pt-br": "Model Routers"
+    }
+  },
+  {
+    "slug": "model-routers/configuration",
+    "type": "reference",
+    "group": "build",
+    "title": {
+      "en": "Configure a router",
+      "ja": "ルーターを設定する",
+      "ko": "라우터 설정하기",
+      "fr": "Configurer un routeur",
+      "pt-br": "Configure um router"
+    }
+  },
+  {
+    "slug": "model-routers/generating",
+    "type": "guide",
+    "group": "build",
+    "title": {
+      "en": "Generate with a router",
+      "ja": "ルーターで生成する",
+      "ko": "라우터로 생성하기",
+      "fr": "Générer avec un routeur",
+      "pt-br": "Gere com um router"
+    }
+  },
+  {
+    "slug": "models/ace_music_v1",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "ACE Music v1",
+      "ja": "ACE Music v1",
+      "ko": "ACE Music v1",
+      "fr": "ACE Music v1",
+      "pt-br": "ACE Music v1"
+    }
+  },
+  {
+    "slug": "models/act_two",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Act-Two",
+      "ja": "Act-Two",
+      "ko": "Act-Two",
+      "fr": "Act-Two",
+      "pt-br": "Act-Two"
+    }
+  },
+  {
+    "slug": "models/aleph2",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Aleph 2.0",
+      "ja": "Aleph 2.0",
+      "ko": "Aleph 2.0",
+      "fr": "Aleph 2.0",
+      "pt-br": "Aleph 2.0"
+    }
+  },
+  {
+    "slug": "models/bria_fibo_1_5",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "FIBO 1.5",
+      "ja": "FIBO 1.5",
+      "ko": "FIBO 1.5",
+      "fr": "FIBO 1.5",
+      "pt-br": "FIBO 1.5"
+    }
+  },
+  {
+    "slug": "models/bria_fibo_edit_1_5",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "FIBO Edit 1.5",
+      "ja": "FIBO Edit 1.5",
+      "ko": "FIBO Edit 1.5",
+      "fr": "FIBO Edit 1.5",
+      "pt-br": "FIBO Edit 1.5"
+    }
+  },
+  {
+    "slug": "models/eleven_multilingual_sts_v2",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Multilingual Speech to Speech",
+      "ja": "Multilingual Speech to Speech",
+      "ko": "Multilingual Speech to Speech",
+      "fr": "Multilingual Speech to Speech",
+      "pt-br": "Multilingual Speech to Speech"
+    }
+  },
+  {
+    "slug": "models/eleven_multilingual_v2",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Multilingual v2",
+      "ja": "Multilingual v2",
+      "ko": "Multilingual v2",
+      "fr": "Multilingual v2",
+      "pt-br": "Multilingual v2"
+    }
+  },
+  {
+    "slug": "models/eleven_music_v2_5",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Eleven Music v2.5",
+      "ja": "Eleven Music v2.5",
+      "ko": "Eleven Music v2.5",
+      "fr": "Eleven Music v2.5",
+      "pt-br": "Eleven Music v2.5"
+    }
+  },
+  {
+    "slug": "models/eleven_text_to_sound_v2",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "ElevenLabs Sound Effects",
+      "ja": "ElevenLabs Sound Effects",
+      "ko": "ElevenLabs Sound Effects",
+      "fr": "ElevenLabs Sound Effects",
+      "pt-br": "ElevenLabs Sound Effects"
+    }
+  },
+  {
+    "slug": "models/eleven_v3",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Eleven v3",
+      "ja": "Eleven v3",
+      "ko": "Eleven v3",
+      "fr": "Eleven v3",
+      "pt-br": "Eleven v3"
+    }
+  },
+  {
+    "slug": "models/eleven_v4",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Eleven v4",
+      "ja": "Eleven v4",
+      "ko": "Eleven v4",
+      "fr": "Eleven v4",
+      "pt-br": "Eleven v4"
+    }
+  },
+  {
+    "slug": "models/eleven_v4_turbo",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Eleven v4 Turbo",
+      "ja": "Eleven v4 Turbo",
+      "ko": "Eleven v4 Turbo",
+      "fr": "Eleven v4 Turbo",
+      "pt-br": "Eleven v4 Turbo"
+    }
+  },
+  {
+    "slug": "models/eleven_voice_dubbing",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "ElevenLabs Voice Dubbing",
+      "ja": "ElevenLabs Voice Dubbing",
+      "ko": "ElevenLabs Voice Dubbing",
+      "fr": "ElevenLabs Voice Dubbing",
+      "pt-br": "ElevenLabs Voice Dubbing"
+    }
+  },
+  {
+    "slug": "models/eleven_voice_isolation",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "ElevenLabs Voice Isolation",
+      "ja": "ElevenLabs Voice Isolation",
+      "ko": "ElevenLabs Voice Isolation",
+      "fr": "ElevenLabs Voice Isolation",
+      "pt-br": "ElevenLabs Voice Isolation"
+    }
+  },
+  {
+    "slug": "models/enhance_frame_rate",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Enhance Frame Rate",
+      "ja": "Enhance Frame Rate",
+      "ko": "Enhance Frame Rate",
+      "fr": "Enhance Frame Rate",
+      "pt-br": "Enhance Frame Rate"
+    }
+  },
+  {
+    "slug": "models/fish_drama_3",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Fish Audio Drama 3",
+      "ja": "Fish Audio Drama 3",
+      "ko": "Fish Audio Drama 3",
+      "fr": "Fish Audio Drama 3",
+      "pt-br": "Fish Audio Drama 3"
+    }
+  },
+  {
+    "slug": "models/fish_s2_1_pro",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Fish Audio S2.1 Pro",
+      "ja": "Fish Audio S2.1 Pro",
+      "ko": "Fish Audio S2.1 Pro",
+      "fr": "Fish Audio S2.1 Pro",
+      "pt-br": "Fish Audio S2.1 Pro"
+    }
+  },
+  {
+    "slug": "models/gemini_2.5_flash",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Nano Banana",
+      "ja": "Nano Banana",
+      "ko": "Nano Banana",
+      "fr": "Nano Banana",
+      "pt-br": "Nano Banana"
+    }
+  },
+  {
+    "slug": "models/gemini_image3.1_flash",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Nano Banana 2",
+      "ja": "Nano Banana 2",
+      "ko": "Nano Banana 2",
+      "fr": "Nano Banana 2",
+      "pt-br": "Nano Banana 2"
+    }
+  },
+  {
+    "slug": "models/gemini_image3.1_flash_lite",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Nano Banana 2 Lite",
+      "ja": "Nano Banana 2 Lite",
+      "ko": "Nano Banana 2 Lite",
+      "fr": "Nano Banana 2 Lite",
+      "pt-br": "Nano Banana 2 Lite"
+    }
+  },
+  {
+    "slug": "models/gemini_image3_pro",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Nano Banana Pro",
+      "ja": "Nano Banana Pro",
+      "ko": "Nano Banana Pro",
+      "fr": "Nano Banana Pro",
+      "pt-br": "Nano Banana Pro"
+    }
+  },
+  {
+    "slug": "models/gemini_omni_flash",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Gemini Omni Flash",
+      "ja": "Gemini Omni Flash",
+      "ko": "Gemini Omni Flash",
+      "fr": "Gemini Omni Flash",
+      "pt-br": "Gemini Omni Flash"
+    }
+  },
+  {
+    "slug": "models/gemini_omni_flash_1.1",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Gemini Omni Flash 1.1",
+      "ja": "Gemini Omni Flash 1.1",
+      "ko": "Gemini Omni Flash 1.1",
+      "fr": "Gemini Omni Flash 1.1",
+      "pt-br": "Gemini Omni Flash 1.1"
+    }
+  },
+  {
+    "slug": "models/gemini_omni_flash_1.2",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Gemini Omni 1.2 Flash",
+      "ja": "Gemini Omni 1.2 Flash",
+      "ko": "Gemini Omni 1.2 Flash",
+      "fr": "Gemini Omni 1.2 Flash",
+      "pt-br": "Gemini Omni 1.2 Flash"
+    }
+  },
+  {
+    "slug": "models/gen3a_turbo",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Gen-3 Alpha Turbo",
+      "ja": "Gen-3 Alpha Turbo",
+      "ko": "Gen-3 Alpha Turbo",
+      "fr": "Gen-3 Alpha Turbo",
+      "pt-br": "Gen-3 Alpha Turbo"
+    }
+  },
+  {
+    "slug": "models/gen4.5",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Gen-4.5",
+      "ja": "Gen-4.5",
+      "ko": "Gen-4.5",
+      "fr": "Gen-4.5",
+      "pt-br": "Gen-4.5"
+    }
+  },
+  {
+    "slug": "models/gen4_aleph",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Gen-4 Aleph",
+      "ja": "Gen-4 Aleph",
+      "ko": "Gen-4 Aleph",
+      "fr": "Gen-4 Aleph",
+      "pt-br": "Gen-4 Aleph"
+    }
+  },
+  {
+    "slug": "models/gen4_image",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Gen-4 Image",
+      "ja": "Gen-4 Image",
+      "ko": "Gen-4 Image",
+      "fr": "Gen-4 Image",
+      "pt-br": "Gen-4 Image"
+    }
+  },
+  {
+    "slug": "models/gen4_image_turbo",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Gen-4 Image Turbo",
+      "ja": "Gen-4 Image Turbo",
+      "ko": "Gen-4 Image Turbo",
+      "fr": "Gen-4 Image Turbo",
+      "pt-br": "Gen-4 Image Turbo"
+    }
+  },
+  {
+    "slug": "models/gen4_turbo",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Gen-4 Turbo",
+      "ja": "Gen-4 Turbo",
+      "ko": "Gen-4 Turbo",
+      "fr": "Gen-4 Turbo",
+      "pt-br": "Gen-4 Turbo"
+    }
+  },
+  {
+    "slug": "models/gpt_image_2",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "GPT Image 2",
+      "ja": "GPT Image 2",
+      "ko": "GPT Image 2",
+      "fr": "GPT Image 2",
+      "pt-br": "GPT Image 2"
+    }
+  },
+  {
+    "slug": "models/gpt_image_2_5_flare",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "GPT Image 2.5 Flare",
+      "ja": "GPT Image 2.5 Flare",
+      "ko": "GPT Image 2.5 Flare",
+      "fr": "GPT Image 2.5 Flare",
+      "pt-br": "GPT Image 2.5 Flare"
+    }
+  },
+  {
+    "slug": "models/gpt_image_2_5_sunburst",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "GPT Image 2.5 Sunburst",
+      "ja": "GPT Image 2.5 Sunburst",
+      "ko": "GPT Image 2.5 Sunburst",
+      "fr": "GPT Image 2.5 Sunburst",
+      "pt-br": "GPT Image 2.5 Sunburst"
+    }
+  },
+  {
+    "slug": "models/gpt_image_2_6_flare",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "GPT Image 2.6 Flare",
+      "ja": "GPT Image 2.6 Flare",
+      "ko": "GPT Image 2.6 Flare",
+      "fr": "GPT Image 2.6 Flare",
+      "pt-br": "GPT Image 2.6 Flare"
+    }
+  },
+  {
+    "slug": "models/gpt_image_2_6_sunburst",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "GPT Image 2.6 Sunburst",
+      "ja": "GPT Image 2.6 Sunburst",
+      "ko": "GPT Image 2.6 Sunburst",
+      "fr": "GPT Image 2.6 Sunburst",
+      "pt-br": "GPT Image 2.6 Sunburst"
+    }
+  },
+  {
+    "slug": "models/grok_imagine_1_5",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Grok Imagine Video 1.5",
+      "ja": "Grok Imagine Video 1.5",
+      "ko": "Grok Imagine Video 1.5",
+      "fr": "Grok Imagine Video 1.5",
+      "pt-br": "Grok Imagine Video 1.5"
+    }
+  },
+  {
+    "slug": "models/grok_imagine_1_5_lite",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Grok Imagine Video 1.5 Lite",
+      "ja": "Grok Imagine Video 1.5 Lite",
+      "ko": "Grok Imagine Video 1.5 Lite",
+      "fr": "Grok Imagine Video 1.5 Lite",
+      "pt-br": "Grok Imagine Video 1.5 Lite"
+    }
+  },
+  {
+    "slug": "models/grok_imagine_image_2",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Grok Imagine Image 2",
+      "ja": "Grok Imagine Image 2",
+      "ko": "Grok Imagine Image 2",
+      "fr": "Grok Imagine Image 2",
+      "pt-br": "Grok Imagine Image 2"
+    }
+  },
+  {
+    "slug": "models/gwm1_avatars",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Characters",
+      "ja": "Characters",
+      "ko": "Characters",
+      "fr": "Characters",
+      "pt-br": "Characters"
+    }
+  },
+  {
+    "slug": "models/h3_max",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "MiniMax H3 Max",
+      "ja": "MiniMax H3 Max",
+      "ko": "MiniMax H3 Max",
+      "fr": "MiniMax H3 Max",
+      "pt-br": "MiniMax H3 Max"
+    }
+  },
+  {
+    "slug": "models/hailuo3",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "MiniMax H3",
+      "ja": "MiniMax H3",
+      "ko": "MiniMax H3",
+      "fr": "MiniMax H3",
+      "pt-br": "MiniMax H3"
+    }
+  },
+  {
+    "slug": "models/happyhorse_1_0",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "HappyHorse 1.0",
+      "ja": "HappyHorse 1.0",
+      "ko": "HappyHorse 1.0",
+      "fr": "HappyHorse 1.0",
+      "pt-br": "HappyHorse 1.0"
+    }
+  },
+  {
+    "slug": "models/happywan",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "HappyWan",
+      "ja": "HappyWan",
+      "ko": "HappyWan",
+      "fr": "HappyWan",
+      "pt-br": "HappyWan"
+    }
+  },
+  {
+    "slug": "models/happywan_prime",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "HappyWan Prime",
+      "ja": "HappyWan Prime",
+      "ko": "HappyWan Prime",
+      "fr": "HappyWan Prime",
+      "pt-br": "HappyWan Prime"
+    }
+  },
+  {
+    "slug": "models/hunyuan_3d_3_1_pro",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Hunyuan 3D 3.1 Pro",
+      "ja": "Hunyuan 3D 3.1 Pro",
+      "ko": "Hunyuan 3D 3.1 Pro",
+      "fr": "Hunyuan 3D 3.1 Pro",
+      "pt-br": "Hunyuan 3D 3.1 Pro"
+    }
+  },
+  {
+    "slug": "models/ideogram_4_0",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Ideogram 4.0",
+      "ja": "Ideogram 4.0",
+      "ko": "Ideogram 4.0",
+      "fr": "Ideogram 4.0",
+      "pt-br": "Ideogram 4.0"
+    }
+  },
+  {
+    "slug": "models/ideogram_4_5",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Ideogram 4.5",
+      "ja": "Ideogram 4.5",
+      "ko": "Ideogram 4.5",
+      "fr": "Ideogram 4.5",
+      "pt-br": "Ideogram 4.5"
+    }
+  },
+  {
+    "slug": "models/ideogram_vector",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Ideogram Vector",
+      "ja": "Ideogram Vector",
+      "ko": "Ideogram Vector",
+      "fr": "Ideogram Vector",
+      "pt-br": "Ideogram Vector"
+    }
+  },
+  {
+    "slug": "models/kling2.5_turbo_pro",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Kling 2.5 Turbo Pro",
+      "ja": "Kling 2.5 Turbo Pro",
+      "ko": "Kling 2.5 Turbo Pro",
+      "fr": "Kling 2.5 Turbo Pro",
+      "pt-br": "Kling 2.5 Turbo Pro"
+    }
+  },
+  {
+    "slug": "models/kling3.0_4k",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Kling 3.0 4K",
+      "ja": "Kling 3.0 4K",
+      "ko": "Kling 3.0 4K",
+      "fr": "Kling 3.0 4K",
+      "pt-br": "Kling 3.0 4K"
+    }
+  },
+  {
+    "slug": "models/kling3.0_pro",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Kling 3.0 Pro",
+      "ja": "Kling 3.0 Pro",
+      "ko": "Kling 3.0 Pro",
+      "fr": "Kling 3.0 Pro",
+      "pt-br": "Kling 3.0 Pro"
+    }
+  },
+  {
+    "slug": "models/kling3.0_standard",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Kling 3.0 Standard",
+      "ja": "Kling 3.0 Standard",
+      "ko": "Kling 3.0 Standard",
+      "fr": "Kling 3.0 Standard",
+      "pt-br": "Kling 3.0 Standard"
+    }
+  },
+  {
+    "slug": "models/klingO3_4k",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Kling O3 4K",
+      "ja": "Kling O3 4K",
+      "ko": "Kling O3 4K",
+      "fr": "Kling O3 4K",
+      "pt-br": "Kling O3 4K"
+    }
+  },
+  {
+    "slug": "models/klingO3_pro",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Kling O3 Pro",
+      "ja": "Kling O3 Pro",
+      "ko": "Kling O3 Pro",
+      "fr": "Kling O3 Pro",
+      "pt-br": "Kling O3 Pro"
+    }
+  },
+  {
+    "slug": "models/klingO3_standard",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Kling O3 Standard",
+      "ja": "Kling O3 Standard",
+      "ko": "Kling O3 Standard",
+      "fr": "Kling O3 Standard",
+      "pt-br": "Kling O3 Standard"
+    }
+  },
+  {
+    "slug": "models/kling_4",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Kling 4.0",
+      "ja": "Kling 4.0",
+      "ko": "Kling 4.0",
+      "fr": "Kling 4.0",
+      "pt-br": "Kling 4.0"
+    }
+  },
+  {
+    "slug": "models/kling_4_5",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Kling 4.5",
+      "ja": "Kling 4.5",
+      "ko": "Kling 4.5",
+      "fr": "Kling 4.5",
+      "pt-br": "Kling 4.5"
+    }
+  },
+  {
+    "slug": "models/kling_4_flash",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Kling 4.0 Flash",
+      "ja": "Kling 4.0 Flash",
+      "ko": "Kling 4.0 Flash",
+      "fr": "Kling 4.0 Flash",
+      "pt-br": "Kling 4.0 Flash"
+    }
+  },
+  {
+    "slug": "models/krea_image_3",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Krea Image 3",
+      "ja": "Krea Image 3",
+      "ko": "Krea Image 3",
+      "fr": "Krea Image 3",
+      "pt-br": "Krea Image 3"
+    }
+  },
+  {
+    "slug": "models/magnific_precision_upscaler_v2",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Magnific Precision Upscaler",
+      "ja": "Magnific Precision Upscaler",
+      "ko": "Magnific Precision Upscaler",
+      "fr": "Magnific Precision Upscaler",
+      "pt-br": "Magnific Precision Upscaler"
+    }
+  },
+  {
+    "slug": "models/magnific_video_upscaler_creative",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Magnific Video Upscaler",
+      "ja": "Magnific Video Upscaler",
+      "ko": "Magnific Video Upscaler",
+      "fr": "Magnific Video Upscaler",
+      "pt-br": "Magnific Video Upscaler"
+    }
+  },
+  {
+    "slug": "models/minimax_h3_image",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "MiniMax H3 Image",
+      "ja": "MiniMax H3 Image",
+      "ko": "MiniMax H3 Image",
+      "fr": "MiniMax H3 Image",
+      "pt-br": "MiniMax H3 Image"
+    }
+  },
+  {
+    "slug": "models/mirelo_sfx_2_0",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Mirelo SFX 2.0",
+      "ja": "Mirelo SFX 2.0",
+      "ko": "Mirelo SFX 2.0",
+      "fr": "Mirelo SFX 2.0",
+      "pt-br": "Mirelo SFX 2.0"
+    }
+  },
+  {
+    "slug": "models/mirelo_sfx_2_1",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Mirelo SFX 2.1",
+      "ja": "Mirelo SFX 2.1",
+      "ko": "Mirelo SFX 2.1",
+      "fr": "Mirelo SFX 2.1",
+      "pt-br": "Mirelo SFX 2.1"
+    }
+  },
+  {
+    "slug": "models/muse_image",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Muse Image",
+      "ja": "Muse Image",
+      "ko": "Muse Image",
+      "fr": "Muse Image",
+      "pt-br": "Muse Image"
+    }
+  },
+  {
+    "slug": "models/muse_image_2",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Muse Image 2",
+      "ja": "Muse Image 2",
+      "ko": "Muse Image 2",
+      "fr": "Muse Image 2",
+      "pt-br": "Muse Image 2"
+    }
+  },
+  {
+    "slug": "models/muse_video_2",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Muse Video 2",
+      "ja": "Muse Video 2",
+      "ko": "Muse Video 2",
+      "fr": "Muse Video 2",
+      "pt-br": "Muse Video 2"
+    }
+  },
+  {
+    "slug": "models/nano_banana_2.1",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Nano Banana 2.1",
+      "ja": "Nano Banana 2.1",
+      "ko": "Nano Banana 2.1",
+      "fr": "Nano Banana 2.1",
+      "pt-br": "Nano Banana 2.1"
+    }
+  },
+  {
+    "slug": "models/nano_banana_3",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Nano Banana 3",
+      "ja": "Nano Banana 3",
+      "ko": "Nano Banana 3",
+      "fr": "Nano Banana 3",
+      "pt-br": "Nano Banana 3"
+    }
+  },
+  {
+    "slug": "models/nano_banana_3_layers",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Nano Banana 3 Layers",
+      "ja": "Nano Banana 3 Layers",
+      "ko": "Nano Banana 3 Layers",
+      "fr": "Nano Banana 3 Layers",
+      "pt-br": "Nano Banana 3 Layers"
+    }
+  },
+  {
+    "slug": "models/nano_banana_3_upscale",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Nano Banana 3 Upscale",
+      "ja": "Nano Banana 3 Upscale",
+      "ko": "Nano Banana 3 Upscale",
+      "fr": "Nano Banana 3 Upscale",
+      "pt-br": "Nano Banana 3 Upscale"
+    }
+  },
+  {
+    "slug": "models/pixverse_v7",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "PixVerse V7",
+      "ja": "PixVerse V7",
+      "ko": "PixVerse V7",
+      "fr": "PixVerse V7",
+      "pt-br": "PixVerse V7"
+    }
+  },
+  {
+    "slug": "models/ruby",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Ruby",
+      "ja": "Ruby",
+      "ko": "Ruby",
+      "fr": "Ruby",
+      "pt-br": "Ruby"
+    }
+  },
+  {
+    "slug": "models/seed_audio",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Seed Audio 1.0",
+      "ja": "Seed Audio 1.0",
+      "ko": "Seed Audio 1.0",
+      "fr": "Seed Audio 1.0",
+      "pt-br": "Seed Audio 1.0"
+    }
+  },
+  {
+    "slug": "models/seedance2",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Seedance 2.0",
+      "ja": "Seedance 2.0",
+      "ko": "Seedance 2.0",
+      "fr": "Seedance 2.0",
+      "pt-br": "Seedance 2.0"
+    }
+  },
+  {
+    "slug": "models/seedance2_5",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Seedance 2.5",
+      "ja": "Seedance 2.5",
+      "ko": "Seedance 2.5",
+      "fr": "Seedance 2.5",
+      "pt-br": "Seedance 2.5"
+    }
+  },
+  {
+    "slug": "models/seedance2_5_flash",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Seedance 2.5 Flash",
+      "ja": "Seedance 2.5 Flash",
+      "ko": "Seedance 2.5 Flash",
+      "fr": "Seedance 2.5 Flash",
+      "pt-br": "Seedance 2.5 Flash"
+    }
+  },
+  {
+    "slug": "models/seedance2_6",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Seedance 2.6",
+      "ja": "Seedance 2.6",
+      "ko": "Seedance 2.6",
+      "fr": "Seedance 2.6",
+      "pt-br": "Seedance 2.6"
+    }
+  },
+  {
+    "slug": "models/seedance2_fast",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Seedance 2.0 Fast",
+      "ja": "Seedance 2.0 Fast",
+      "ko": "Seedance 2.0 Fast",
+      "fr": "Seedance 2.0 Fast",
+      "pt-br": "Seedance 2.0 Fast"
+    }
+  },
+  {
+    "slug": "models/seedance2_mini",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Seedance 2.0 Mini",
+      "ja": "Seedance 2.0 Mini",
+      "ko": "Seedance 2.0 Mini",
+      "fr": "Seedance 2.0 Mini",
+      "pt-br": "Seedance 2.0 Mini"
+    }
+  },
+  {
+    "slug": "models/seedream5.5",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Seedream 5.5",
+      "ja": "Seedream 5.5",
+      "ko": "Seedream 5.5",
+      "fr": "Seedream 5.5",
+      "pt-br": "Seedream 5.5"
+    }
+  },
+  {
+    "slug": "models/seedream5.5_layers",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Seedream 5.5 Layers",
+      "ja": "Seedream 5.5 Layers",
+      "ko": "Seedream 5.5 Layers",
+      "fr": "Seedream 5.5 Layers",
+      "pt-br": "Seedream 5.5 Layers"
+    }
+  },
+  {
+    "slug": "models/seedream5_flash",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Seedream 5.0 Flash",
+      "ja": "Seedream 5.0 Flash",
+      "ko": "Seedream 5.0 Flash",
+      "fr": "Seedream 5.0 Flash",
+      "pt-br": "Seedream 5.0 Flash"
+    }
+  },
+  {
+    "slug": "models/seedream5_lite",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Seedream 5.0 Lite",
+      "ja": "Seedream 5.0 Lite",
+      "ko": "Seedream 5.0 Lite",
+      "fr": "Seedream 5.0 Lite",
+      "pt-br": "Seedream 5.0 Lite"
+    }
+  },
+  {
+    "slug": "models/seedream5_pro",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Seedream 5.0 Pro",
+      "ja": "Seedream 5.0 Pro",
+      "ko": "Seedream 5.0 Pro",
+      "fr": "Seedream 5.0 Pro",
+      "pt-br": "Seedream 5.0 Pro"
+    }
+  },
+  {
+    "slug": "models/seedream5_pro_layers",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Seedream 5 Pro Layers",
+      "ja": "Seedream 5 Pro Layers",
+      "ko": "Seedream 5 Pro Layers",
+      "fr": "Seedream 5 Pro Layers",
+      "pt-br": "Seedream 5 Pro Layers"
+    }
+  },
+  {
+    "slug": "models/trellis_2",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Trellis 2",
+      "ja": "Trellis 2",
+      "ko": "Trellis 2",
+      "fr": "Trellis 2",
+      "pt-br": "Trellis 2"
+    }
+  },
+  {
+    "slug": "models/tripo3d_h3_1",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Tripo H3.1",
+      "ja": "Tripo H3.1",
+      "ko": "Tripo H3.1",
+      "fr": "Tripo H3.1",
+      "pt-br": "Tripo H3.1"
+    }
+  },
+  {
+    "slug": "models/tripo3d_h3_5",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Tripo H3.5",
+      "ja": "Tripo H3.5",
+      "ko": "Tripo H3.5",
+      "fr": "Tripo H3.5",
+      "pt-br": "Tripo H3.5"
+    }
+  },
+  {
+    "slug": "models/veo3.1",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Veo 3.1",
+      "ja": "Veo 3.1",
+      "ko": "Veo 3.1",
+      "fr": "Veo 3.1",
+      "pt-br": "Veo 3.1"
+    }
+  },
+  {
+    "slug": "models/veo3.1_fast",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "Veo 3.1 Fast",
+      "ja": "Veo 3.1 Fast",
+      "ko": "Veo 3.1 Fast",
+      "fr": "Veo 3.1 Fast",
+      "pt-br": "Veo 3.1 Fast"
+    }
+  },
+  {
+    "slug": "models/wan3",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "WAN 3.0",
+      "ja": "WAN 3.0",
+      "ko": "WAN 3.0",
+      "fr": "WAN 3.0",
+      "pt-br": "WAN 3.0"
+    }
+  },
+  {
+    "slug": "models/wan3_prime",
+    "type": "model",
+    "group": "generate",
+    "title": {
+      "en": "WAN 3.0 Prime",
+      "ja": "WAN 3.0 Prime",
+      "ko": "WAN 3.0 Prime",
+      "fr": "WAN 3.0 Prime",
+      "pt-br": "WAN 3.0 Prime"
+    }
+  },
+  {
+    "slug": "policies/data-and-retention",
+    "type": "policy",
+    "group": "policies",
+    "title": {
+      "en": "Data and retention",
+      "ja": "データと保存期間",
+      "ko": "데이터 및 보관 기간",
+      "fr": "Données et conservation",
+      "pt-br": "Dados e retenção"
+    }
+  },
+  {
+    "slug": "policies/usage-rules",
+    "type": "policy",
+    "group": "policies",
+    "zoom": 1,
+    "tilt": 0,
+    "title": {
+      "en": "Usage rules by model",
+      "ja": "モデル別の利用ルール",
+      "ko": "모델별 사용 규칙",
+      "fr": "Règles d’utilisation par modèle",
+      "pt-br": "Regras de uso por modelo"
+    }
+  },
+  {
+    "slug": "policies/warnings-and-appeals",
+    "type": "policy",
+    "group": "policies",
+    "title": {
+      "en": "Warnings and appeals",
+      "ja": "警告と異議申し立て",
+      "ko": "경고 및 이의 제기",
+      "fr": "Avertissements et recours",
+      "pt-br": "Avisos e recursos"
+    }
+  },
+  {
+    "slug": "recipes",
+    "type": "recipe",
+    "group": "build",
+    "title": {
+      "en": "Recipes",
+      "ja": "Recipes",
+      "ko": "Recipes",
+      "fr": "Recipes",
+      "pt-br": "Recipes"
+    }
+  },
+  {
+    "slug": "recipes/ad-localization",
+    "type": "recipe",
+    "group": "build",
+    "title": {
+      "en": "Ad Localization",
+      "ja": "Ad Localization",
+      "ko": "Ad Localization",
+      "fr": "Ad Localization",
+      "pt-br": "Ad Localization"
+    }
+  },
+  {
+    "slug": "recipes/marketing-stock-image",
+    "type": "recipe",
+    "group": "build",
+    "title": {
+      "en": "Marketing Stock Image",
+      "ja": "Marketing Stock Image",
+      "ko": "Marketing Stock Image",
+      "fr": "Marketing Stock Image",
+      "pt-br": "Marketing Stock Image"
+    }
+  },
+  {
+    "slug": "recipes/multi-shot-video",
+    "type": "recipe",
+    "group": "build",
+    "title": {
+      "en": "Multi-Shot Video",
+      "ja": "Multi-Shot Video",
+      "ko": "Multi-Shot Video",
+      "fr": "Multi-Shot Video",
+      "pt-br": "Multi-Shot Video"
+    }
+  },
+  {
+    "slug": "recipes/product-ad",
+    "type": "recipe",
+    "group": "build",
+    "title": {
+      "en": "Product Ad",
+      "ja": "Product Ad",
+      "ko": "Product Ad",
+      "fr": "Product Ad",
+      "pt-br": "Product Ad"
+    }
+  },
+  {
+    "slug": "recipes/product-campaign-image",
+    "type": "recipe",
+    "group": "build",
+    "title": {
+      "en": "Product Campaign Image",
+      "ja": "Product Campaign Image",
+      "ko": "Product Campaign Image",
+      "fr": "Product Campaign Image",
+      "pt-br": "Product Campaign Image"
+    }
+  },
+  {
+    "slug": "recipes/product-swap",
+    "type": "recipe",
+    "group": "build",
+    "title": {
+      "en": "Product Swap",
+      "ja": "Product Swap",
+      "ko": "Product Swap",
+      "fr": "Product Swap",
+      "pt-br": "Product Swap"
+    }
+  },
+  {
+    "slug": "recipes/product-ugc",
+    "type": "recipe",
+    "group": "build",
+    "title": {
+      "en": "Product UGC",
+      "ja": "Product UGC",
+      "ko": "Product UGC",
+      "fr": "Product UGC",
+      "pt-br": "Product UGC"
+    }
+  },
+  {
+    "slug": "recipes/reference-media",
+    "type": "reference",
+    "group": "build",
+    "title": {
+      "en": "Reference media",
+      "ja": "参照メディア",
+      "ko": "참조 미디어",
+      "fr": "Médias de référence",
+      "pt-br": "Mídia de referência"
+    }
+  },
+  {
+    "slug": "sample-apps",
+    "type": "recipe",
+    "group": "build",
+    "title": {
+      "en": "Sample apps",
+      "ja": "サンプルアプリ",
+      "ko": "샘플 앱",
+      "fr": "Exemples d’applications",
+      "pt-br": "Apps de exemplo"
+    }
+  },
+  {
+    "slug": "usage/attribution",
+    "type": "policy",
+    "group": "policies",
+    "title": {
+      "en": "Attribution",
+      "ja": "帰属表示",
+      "ko": "출처 표시",
+      "fr": "Attribution",
+      "pt-br": "Atribuição"
+    }
+  },
+  {
+    "slug": "usage/autobilling",
+    "type": "guide",
+    "group": "manage",
+    "title": {
+      "en": "Autobilling",
+      "ja": "自動チャージ",
+      "ko": "자동 충전",
+      "fr": "Rechargement automatique",
+      "pt-br": "Recarga automática"
+    }
+  },
+  {
+    "slug": "usage/aws-marketplace",
+    "type": "guide",
+    "group": "manage",
+    "title": {
+      "en": "AWS Marketplace",
+      "ja": "AWS Marketplace",
+      "ko": "AWS Marketplace",
+      "fr": "AWS Marketplace",
+      "pt-br": "AWS Marketplace"
+    }
+  },
+  {
+    "slug": "usage/organizations-and-roles",
+    "type": "reference",
+    "group": "manage",
+    "title": {
+      "en": "Projects and roles",
+      "ja": "プロジェクトとロール",
+      "ko": "프로젝트 및 역할",
+      "fr": "Projets et rôles",
+      "pt-br": "Projetos e funções"
+    }
+  },
+  {
+    "slug": "usage/request-tags",
+    "type": "guide",
+    "group": "manage",
+    "title": {
+      "en": "Request tags",
+      "ja": "リクエストのタグ",
+      "ko": "요청 태그",
+      "fr": "Étiquettes de requête",
+      "pt-br": "Tags de requisição"
+    }
+  },
+  {
+    "slug": "usage/tiers",
+    "type": "reference",
+    "group": "production",
+    "title": {
+      "en": "Usage tiers",
+      "ja": "利用ティア",
+      "ko": "사용 티어",
+      "fr": "Paliers d’utilisation",
+      "pt-br": "Níveis de uso"
+    }
+  },
+  {
+    "slug": "usage/workspace-reporting",
+    "type": "guide",
+    "group": "manage",
+    "title": {
+      "en": "Workspace reporting",
+      "ja": "ワークスペースのレポート",
+      "ko": "워크스페이스 보고서",
+      "fr": "Rapports de l’espace de travail",
+      "pt-br": "Relatórios do workspace"
+    }
+  },
+  {
+    "slug": "workflows",
+    "type": "concept",
+    "group": "build",
+    "title": {
+      "en": "Workflows",
+      "ja": "Workflows",
+      "ko": "Workflows",
+      "fr": "Workflows",
+      "pt-br": "Workflows"
+    }
+  },
+  {
+    "slug": "workflows/publishing",
+    "type": "guide",
+    "group": "build",
+    "title": {
+      "en": "Publish a workflow",
+      "ja": "ワークフローを公開する",
+      "ko": "워크플로 게시하기",
+      "fr": "Publier un workflow",
+      "pt-br": "Publique um workflow"
+    }
+  },
+  {
+    "slug": "workflows/running",
+    "type": "guide",
+    "group": "build",
+    "title": {
+      "en": "Run a workflow",
+      "ja": "ワークフローを実行する",
+      "ko": "워크플로 실행하기",
+      "fr": "Lancer un workflow",
+      "pt-br": "Rode um workflow"
+    }
+  },
+  {
+    "slug": "api",
+    "type": "reference",
+    "group": "get-started",
+    "title": {
+      "en": "API reference",
+      "ja": "APIリファレンス",
+      "ko": "API 레퍼런스",
+      "fr": "Référence API",
+      "pt-br": "Referência da API"
+    }
+  },
+  {
+    "slug": "releases",
+    "type": "release",
+    "group": "releases",
+    "title": {
+      "en": "Releases",
+      "ja": "リリース",
+      "ko": "릴리스",
+      "fr": "Nouveautés",
+      "pt-br": "Novidades"
+    }
+  },
+  {
+    "slug": "releases/muse-video-2-clips-and-sound",
+    "type": "release",
+    "group": "releases",
+    "title": {
+      "en": "Muse Video 2 reference videos and audio",
+      "ja": "Muse Video 2の参照動画と参照音声",
+      "ko": "Muse Video 2의 참조 동영상과 참조 오디오",
+      "fr": "Vidéos et audio de référence avec Muse Video 2",
+      "pt-br": "Vídeos e áudio de referência no Muse Video 2"
+    }
+  },
+  {
+    "slug": "releases/seedance-2-6",
+    "type": "release",
+    "group": "generate",
+    "title": {
+      "en": "Seedance 2.6 on Runway Dev",
+      "ja": "Runway DevでSeedance 2.6が使用可能に",
+      "ko": "Runway Dev에 Seedance 2.6 추가",
+      "fr": "Seedance 2.6 sur Runway Dev",
+      "pt-br": "Seedance 2.6 no Runway Dev"
+    }
+  },
+  {
+    "slug": "releases/kling-4-5",
+    "type": "release",
+    "group": "generate",
+    "title": {
+      "en": "Kling 4.5 on Runway Dev",
+      "ja": "Runway DevでKling 4.5が使用可能に",
+      "ko": "Runway Dev에 Kling 4.5 추가",
+      "fr": "Kling 4.5 sur Runway Dev",
+      "pt-br": "Kling 4.5 no Runway Dev"
+    }
+  },
+  {
+    "slug": "releases/nano-banana-3",
+    "type": "release",
+    "group": "generate",
+    "title": {
+      "en": "Nano Banana 3 on Runway Dev",
+      "ja": "Runway DevでNano Banana 3が使用可能に",
+      "ko": "Runway Dev에 Nano Banana 3 추가",
+      "fr": "Nano Banana 3 sur Runway Dev",
+      "pt-br": "Nano Banana 3 no Runway Dev"
+    }
+  },
+  {
+    "slug": "releases/api-key-last-used",
+    "type": "release",
+    "group": "manage",
+    "title": {
+      "en": "API key last used",
+      "ja": "APIキーの最終使用",
+      "ko": "API 키의 마지막 사용",
+      "fr": "Dernière utilisation des clés API",
+      "pt-br": "Último uso das chaves de API"
+    }
+  },
+  {
+    "slug": "releases/workspace-members",
+    "type": "release",
+    "group": "manage",
+    "title": {
+      "en": "Workspace members",
+      "ja": "ワークスペースのメンバー",
+      "ko": "워크스페이스 멤버",
+      "fr": "Membres de l’espace de travail",
+      "pt-br": "Membros do workspace"
+    }
+  },
+  {
+    "slug": "releases/request-tags",
+    "type": "release",
+    "group": "manage",
+    "title": {
+      "en": "Request tags",
+      "ja": "リクエストのタグ",
+      "ko": "요청 태그",
+      "fr": "Étiquettes de requête",
+      "pt-br": "Tags de requisição"
+    }
+  },
+  {
+    "slug": "changelog",
+    "type": "release",
+    "group": "releases",
+    "title": {
+      "en": "Changelog",
+      "ja": "変更履歴",
+      "ko": "변경 내역",
+      "fr": "Journal des modifications",
+      "pt-br": "Registro de alterações"
+    }
+  },
+  {
+    "slug": "blog/rebuilding-the-docs",
+    "file": "blog-the-docs-are-part-of-the-product",
+    "type": "release",
+    "group": "releases",
+    "kind": {
+      "en": "Blog"
+    },
+    "title": {
+      "en": "The docs are part of the product"
+    }
+  }
+]

@@ -1,0 +1,107 @@
+---
+// One page for each operation, all from this template.
+import { neighbors, type Reference, relatedTo } from "../../api/reference";
+import { textIn, wordsWith } from "../../api/text";
+import { operationCrumbs } from "../../content/crumbs";
+import PageFoot from "../docs/PageFoot.astro";
+import Rich from "../docs/Rich.astro";
+import Described from "./Described.astro";
+import Fields from "./Fields.astro";
+import Frame from "./Frame.astro";
+import { CODE_WORDS, ReferenceCode } from "./ReferenceCode";
+import { RESPONSE_WORDS, ResponseExample } from "./ResponseExample";
+import { VariantPicker } from "./VariantPicker";
+
+interface Props {
+  page: Reference;
+}
+
+const { page } = Astro.props;
+const { path, lang, title, picker, sections, response, errors, examples } =
+  page;
+const t = textIn(lang);
+const statuses = [...new Set(examples.map(({ status }) => status))];
+const headings = [
+  ...(sections.length ? [{ id: "parameters", label: t("Parameters") }] : []),
+  { id: "response", label: t("Response") },
+  { id: "errors", label: t("Errors") },
+];
+---
+
+<Frame
+  lang={lang}
+  path={path}
+  title={title}
+  summary={page.summary}
+  crumbs={operationCrumbs(page, t("API reference"), lang)}
+  headings={headings}
+>
+  <p class="address" slot="address"><strong>{page.method}</strong> <code>{page.address}</code></p>
+
+  <Fragment slot="code">
+    <ReferenceCode client:load code={page.code} first={picker?.first} more={picker && `${path}.json`} words={wordsWith(t, CODE_WORDS)} />
+    {statuses.map((status) => {
+      const shown = examples.filter((example) => example.status === status && example.body !== undefined);
+      return shown.length > 0
+        ? <ResponseExample client:load status={status} examples={shown.map(({ title, body }) => ({ title, body }))} costs={String(status) === response.status ? page.costs : undefined} first={picker?.first} words={wordsWith(t, RESPONSE_WORDS)} />
+        : <p class="code reference-empty">{t("{status} response, with no body", { status: String(status) })}</p>;
+    })}
+  </Fragment>
+
+  {page.notes && (
+    <div class="reference-notes">
+      {page.notes.map((note) => <p><Rich text={note} /></p>)}
+    </div>
+  )}
+
+  {sections.length > 0 && (
+    <section>
+      <h2 id="parameters">{t("Parameters")}</h2>
+      {sections.map((section, index) => (
+        <div class="reference-section">
+          {(index > 0 || sections.length > 2) && <h3>{section.title}</h3>}
+          {picker && section.id === "body" ? (
+            <Fragment>
+              <div class="variant-bar">
+                <div><VariantPicker client:load on={picker.on} first={picker.first} tags={picker.variants.map(({ tag }) => tag)} label={picker.on === "mode" ? t("Mode") : t("Model")} /></div>
+                <p>{picker.on === "mode" ? t("Fields depend on the mode.") : t("Fields depend on the model.")}</p>
+              </div>
+              {picker.variants.map(({ tag, rows }) => (
+                <div data-variant={tag} hidden={tag !== picker.first}><Fields t={t} rows={rows} /></div>
+              ))}
+            </Fragment>
+          ) : <Fields t={t} rows={section.rows} groups={section.groups} />}
+        </div>
+      ))}
+    </section>
+  )}
+
+  <section>
+    <h2 id="response">{t("Response")}</h2>
+    {response.rows.length + response.groups.length > 0
+      ? <Fields t={t} rows={response.rows} groups={response.groups} />
+      : <p><Rich text={t("Status `{status}`, with no body.", { status: response.status })} /></p>}
+  </section>
+
+  <section>
+    <h2 id="errors">{t("Errors")}</h2>
+    <dl class="rows">
+      {errors.map((error) => (
+        <div>
+          <dt>{error.status}</dt>
+          <dd>
+            <Described text={error.text} lang={page.lang} />
+            {error.rows.length + error.groups.length > 0 && (
+              <details class="field-more">
+                <summary>{t("Fields in this response")}</summary>
+                <Fields t={t} rows={error.rows} groups={error.groups} />
+              </details>
+            )}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </section>
+
+  <PageFoot lang={lang} related={relatedTo(page)} {...neighbors(page)} />
+</Frame>

@@ -1,0 +1,65 @@
+---
+// The rows of a request or a response. A choice between shapes gets a heading
+// for each one, with its own rows under it.
+import type { Group, Row } from "../../api/fields";
+import type { Text } from "../../api/text";
+import Rich from "../docs/Rich.astro";
+import Described from "./Described.astro";
+
+interface Props {
+  t: Text;
+  rows: readonly Row[];
+  groups?: readonly Group[];
+}
+
+const { t, rows, groups = [] } = Astro.props;
+/** A longer list of values starts closed. */
+const MANY = 24;
+---
+
+{rows.length > 0 && (
+  <dl class="fields">
+    {rows.map((row) => (
+      <div>
+        <dt>
+          <code>{row.name}</code>
+          <span>{row.type}</span>
+          {row.required && <em>{t("Required")}</em>}
+          {row.deprecated && <em>{t("Deprecated")}</em>}
+        </dt>
+        {row.texts.length > 0 && <dd><Described text={t.joined(row.texts)} lang={t.lang} /></dd>}
+        {row.values.length > 0 && (
+          <dd>
+            {row.values.length > MANY ? (
+              <details class="field-more">
+                <summary>{t("Show all {count} values", { count: t.number(row.values.length) })}</summary>
+                <ul class="field-values">{row.values.map((value) => <li><code>{value}</code></li>)}</ul>
+              </details>
+            ) : (
+              <ul class="field-values">{row.values.map((value) => <li><code>{value}</code></li>)}</ul>
+            )}
+          </dd>
+        )}
+        {row.meanings.length > 0 && (
+          <dd>
+            <ul class="field-meanings">
+              {row.meanings.map(({ value, text }) => <li><code>{value}</code> <Described text={text} lang={t.lang} /></li>)}
+            </ul>
+          </dd>
+        )}
+        {row.groups.length > 0 && (
+          <dd class="field-groups">
+            <Astro.self t={t} rows={[]} groups={row.groups} />
+          </dd>
+        )}
+      </div>
+    ))}
+  </dl>
+)}
+{groups.map(({ title, text, rows }) => (
+  <div class="field-group">
+    <p class="field-when"><Rich text={title} /></p>
+    {text && <p><Described text={text} lang={t.lang} /></p>}
+    <Astro.self t={t} rows={rows} />
+  </div>
+))}

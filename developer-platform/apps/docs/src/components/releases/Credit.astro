@@ -1,0 +1,29 @@
+---
+// Whose words a text has. Runway writes only in English.
+import type { Lang } from "@repo/shared/content/locales";
+import { translator } from "@repo/shared/content/translate";
+
+interface Props {
+  lang: Lang;
+  kind: "text" | "example";
+  href: string;
+}
+
+const { lang, kind, href } = Astro.props;
+const t = translator(lang);
+const SOURCE = {
+  text: "Runway’s changelog",
+  example: "Runway’s docs",
+} as const;
+const ENGLISH = {
+  text: "Text from {source}.",
+  example: "Example from {source}.",
+} as const;
+const line =
+  lang === "en"
+    ? ENGLISH[kind]
+    : t("Translated from English. Source: {source}");
+const [before, after] = line.split("{source}");
+---
+
+<p class="text-source">{before}<a href={href}>{t(SOURCE[kind])}</a>{after}</p>
