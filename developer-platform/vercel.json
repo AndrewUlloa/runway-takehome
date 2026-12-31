@@ -58,6 +58,19 @@
       "buildCommand": "pnpm build"
     }
   },
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "first-call-demo\\.vercel\\.app"
+        }
+      ],
+      "destination": "https://developer-platform-concept.vercel.app/:path*",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/",

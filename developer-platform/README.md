@@ -159,7 +159,7 @@ Compared on 29 December 2026 with [Cloudflare's checks](https://blog.cloudflare.
 | MCP server card, WebMCP | Not built. The demo has no MCP server or tools |
 | Sign-in discovery, bot identity, commerce | Not needed for docs |
 
-**To launch:** set `HIDDEN` to `false`, remove `X-Robots-Tag` from `vercel.json`, and change `SITE` and `site` in `apps/docs/astro.config.mjs` to the final address. Then run the scanner. Allowing AI training is a choice for Runway's legal team.
+**To launch:** set `HIDDEN` to `false`, remove `X-Robots-Tag` from `vercel.json`, and change `SITE`, `site` in `apps/docs/astro.config.mjs` and the redirect in `vercel.json` to the final address. Then run the scanner. Allowing AI training is a choice for Runway's legal team.
 
 ## Rules for every page
 
@@ -200,4 +200,4 @@ Andrew removed the Vercel login on 29 December 2026, so anyone with the link can
 
 ## Preview
 
-Vercel builds the `first-call-demo` project from this folder. Deployments are started by hand.
+Vercel builds the `first-call-demo` project from this folder. Deployments are started by hand. The site is at `developer-platform-concept.vercel.app`. The project keeps its first name, and `first-call-demo.vercel.app` redirects to the same page on the new address.

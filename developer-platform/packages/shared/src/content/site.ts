@@ -1,6 +1,6 @@
 // Where the site lives, and whether search engines and AI crawlers may use it.
 
-export const SITE = "https://first-call-demo.vercel.app";
+export const SITE = "https://developer-platform-concept.vercel.app";
 export const SITE_NAME = "Runway Dev concept by Andrew Ulloa";
 export const AUTHOR = "Andrew Ulloa";
 /** Who wrote the docs' text. */

@@ -136,6 +136,11 @@ describe("staying hidden", () => {
     expect(robots(true)).toContain("search=no, ai-input=no, ai-train=no");
   });
 
+  it("sends the old address to the same page on this one", () => {
+    const { redirects } = JSON.parse(readFileSync(repo("vercel.json"), "utf8"));
+    expect(redirects[0].destination).toBe(`${SITE}/:path*`);
+  });
+
   it("can name and allow the AI crawlers at launch", () => {
     const open = robots(false);
     for (const name of AI_CRAWLERS) {

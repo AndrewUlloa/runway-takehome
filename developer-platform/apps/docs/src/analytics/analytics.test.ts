@@ -1,4 +1,5 @@
 import type { PageType } from "@repo/shared/content/page";
+import { SITE } from "@repo/shared/content/site";
 import { describe, expect, it } from "vitest";
 import { roundUp } from "../components/analytics/Chart";
 import { linkCounts } from "../components/analytics/views";
@@ -30,11 +31,10 @@ const page = (path: string, type: PageType, hasCode = true): GraphPage => ({
 
 describe("links between pages", () => {
   it("reads both places, once each, and leaves out the page itself", () => {
-    const site = "https://first-call-demo.vercel.app";
     const markdown = `---
-related: [${site}/b, ${site}/a]
+related: [${SITE}/b, ${SITE}/a]
 ---
-[B](${site}/b.md) [B](${site}/b#part) [C](${site}/c) [X](https://example.com/d)`;
+[B](${SITE}/b.md) [B](${SITE}/b#part) [C](${SITE}/c) [X](https://example.com/d)`;
     expect(linksOf("/a", markdown)).toEqual([
       { from: "/a", to: "/b", place: "text" },
       { from: "/a", to: "/c", place: "text" },

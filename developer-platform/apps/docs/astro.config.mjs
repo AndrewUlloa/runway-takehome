@@ -8,7 +8,7 @@ const PLATFORM =
   "^(/(ja|ko|fr|pt-br))?/(playground|sign-up|console/\\w+)/?(\\?.*)?$|^/ask-ai$|^/(_next|__nextjs)";
 
 export default defineConfig({
-  site: "https://first-call-demo.vercel.app",
+  site: "https://developer-platform-concept.vercel.app",
   integrations: [react()],
   vite: {
     plugins: [tailwindcss()],
