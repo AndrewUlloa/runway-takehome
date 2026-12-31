@@ -61,7 +61,7 @@
   min-width: calc(var(--panel-edge) - var(--header-inset) - var(--header-gap));
   gap: var(--space-8);
   /* The logo is black in light, darker than the text. */
-  color: light-dark(#000000, var(--color-text-primary));
+  color: light-dark(oklch(0% 0 0), var(--color-text-primary));
   font-size: var(--text-title);
   text-decoration: none;
 }
@@ -523,11 +523,14 @@ a.nav-item {
   border-block-start: 1px solid var(--color-border-default);
 }
 
-/* Longer translations of the last button stay on the smallest phones' screens. */
-@media (width < 360px) {
-  .menu-foot,
-  .menu-foot > .preferences {
-    gap: 0;
+/* A last button that doesn't fit beside the controls goes below them. */
+@media (width < 400px) {
+  .menu-foot {
+    flex-wrap: wrap;
+  }
+
+  .menu-foot > .preferences + * {
+    flex-grow: 1;
   }
 }
 

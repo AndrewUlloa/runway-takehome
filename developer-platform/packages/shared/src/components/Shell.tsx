@@ -11,6 +11,7 @@ import { translator } from "../content/translate";
 import { cn } from "../lib/utils";
 import { Lockup } from "./Lockup";
 import { MenuLinks } from "./MenuLinks";
+import { SourceLink } from "./SourceLink";
 import { buttonVariants } from "./ui/button-variants";
 
 interface Props {
@@ -89,6 +90,7 @@ export function Shell({
       <div className="preferences">
         {themeSwitch}
         {languageMenu}
+        <SourceLink t={t} />
       </div>
     </footer>
   );
@@ -169,6 +171,7 @@ export function Shell({
             <div className="preferences">
               {themeSwitch}
               {phoneLanguageMenu}
+              <SourceLink t={t} />
             </div>
             {menuAction}
           </div>

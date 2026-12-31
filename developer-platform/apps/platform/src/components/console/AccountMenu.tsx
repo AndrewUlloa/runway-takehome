@@ -3,6 +3,7 @@
 import { ROUTES } from "@repo/shared/content/links";
 import { localized, useText } from "@repo/shared/content/text";
 import { cn } from "@repo/shared/lib/utils";
+import { SourceLink } from "@repo/shared/SourceLink";
 import { loadSample } from "@repo/shared/sim/console/load-sample";
 import { logOut } from "@repo/shared/sim/log-out";
 import {
@@ -19,6 +20,7 @@ import { buttonVariants } from "@repo/shared/ui/button-variants";
 import {
   DropdownMenu,
   DropdownMenuContent,
+  DropdownMenuIconItem,
   DropdownMenuItem,
   DropdownMenuRadioGroup,
   DropdownMenuSeparator,
@@ -56,7 +58,7 @@ export const AccountMenu = localized(function AccountMenu({ phone }: Props) {
           phone
             ? cn(
                 buttonVariants({ size: "lg", variant: "secondary" }),
-                "min-w-0 flex-1 md:max-w-76",
+                "min-w-0 flex-[1_1_10rem] md:max-w-76",
               )
             : "nav-item"
         }
@@ -114,6 +116,7 @@ export const AccountMenu = localized(function AccountMenu({ phone }: Props) {
             <div className="flex items-center pe-2">
               <ThemeMenuSwitch />
               <PageLanguageSubmenu />
+              <DropdownMenuIconItem render={<SourceLink t={t} />} />
             </div>
             <DropdownMenuSeparator />
           </>

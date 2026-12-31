@@ -151,6 +151,11 @@ export const DropdownMenuItem = ({
   />
 );
 
+/** An icon in a row of a menu. `render` is the icon's button or link. */
+export const DropdownMenuIconItem = (
+  props: Omit<Menu.Item.Props, "className">,
+) => <Menu.Item className="data-highlighted:bg-bg-selected" {...props} />;
+
 export const DropdownMenuSeparator = () => (
   <Menu.Separator className="my-1.5 border-border-default border-t" />
 );
