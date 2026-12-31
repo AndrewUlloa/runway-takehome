@@ -84,7 +84,7 @@ export function Shell({
   );
   /** Below the sidebar's links, or below the page where there is no sidebar. */
   const footer = !console && (
-    <footer className="site-footer">
+    <footer className="site-footer" id="footer">
       {startOver(cn(buttonVariants(), "font-normal"), "button")}
       <div className="preferences">
         {themeSwitch}

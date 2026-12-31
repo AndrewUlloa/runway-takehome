@@ -59,6 +59,12 @@
   background: var(--color-bg-primary);
 }
 
+/* Its contents stand on the field at the bottom, which arrives last. Until then
+   each part would push up the ones before it. */
+.ask-panel:not(:has(.ask-composer button)) {
+  visibility: hidden;
+}
+
 :root:not([data-ask-open]) .ask-panel {
   visibility: hidden;
   translate: calc(100% + var(--gutter));
