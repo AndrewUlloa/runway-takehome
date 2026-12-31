@@ -253,8 +253,8 @@
   mask-image: linear-gradient(
     to right,
     transparent,
-    #000 var(--fade-start),
-    #000 calc(100% - var(--fade-end)),
+    oklch(0% 0 0) var(--fade-start),
+    oklch(0% 0 0) calc(100% - var(--fade-end)),
     transparent
   );
 }
@@ -309,8 +309,8 @@
   scroll-padding-block: var(--fade);
   mask-image: linear-gradient(
     transparent,
-    #000 var(--fade-start),
-    #000 calc(100% - var(--fade-end)),
+    oklch(0% 0 0) var(--fade-start),
+    oklch(0% 0 0) calc(100% - var(--fade-end)),
     transparent
   );
 }
