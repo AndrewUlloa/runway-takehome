@@ -12,6 +12,7 @@ export interface ModelRow {
   maker: string;
   text: string;
   price: string;
+  image: string;
 }
 
 interface Props {
@@ -172,8 +173,21 @@ export function ModelList({ rows, kinds, label, words }: Props) {
             {shown.map((row) => (
               <tr key={row.id}>
                 <th scope="row">
-                  <a href={row.href}>{row.name}</a>
-                  <code translate="no">{row.id}</code>
+                  <div className="model-name">
+                    {/* The name beside it says what it shows. */}
+                    <img
+                      alt=""
+                      decoding="async"
+                      height={495}
+                      loading="lazy"
+                      src={row.image}
+                      width={873}
+                    />
+                    <div>
+                      <a href={row.href}>{row.name}</a>
+                      <code translate="no">{row.id}</code>
+                    </div>
+                  </div>
                 </th>
                 <td>{row.makes}</td>
                 <td>{row.text}</td>
