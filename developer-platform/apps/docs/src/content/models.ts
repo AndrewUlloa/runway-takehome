@@ -4,6 +4,7 @@
 import type { Lang } from "@repo/shared/content/locales";
 import type { Tokens } from "marked";
 import { CONTENT, type ContentPage, findContent } from "./content";
+import { modelImage } from "./model-images";
 
 export const MAKES = {
   video: "Video",
@@ -23,6 +24,8 @@ export interface Model {
   maker: string;
   text: string;
   price: string;
+  /** The address of its picture. */
+  image: string;
 }
 
 /** The list starts with these. The rest follow, newest first. */
@@ -91,6 +94,7 @@ export const models = (lang: Lang): Model[] =>
       maker: fact(english, "Made by"),
       text: page.summary.replace(/[.。]$/, ""),
       price: fact(english, "Price", page),
+      image: modelImage(idOf(english)),
     };
   });
 

@@ -81,6 +81,10 @@
   width: 148px;
 }
 
+.models:has(.model-name) thead th:first-child {
+  width: 280px;
+}
+
 .models thead th:nth-child(2) {
   width: 96px;
 }
@@ -117,6 +121,23 @@
   background: none;
   color: var(--color-text-tertiary);
   overflow-wrap: anywhere;
+}
+
+.model-name {
+  display: grid;
+  grid-template-columns: 112px minmax(0, 1fr);
+  gap: var(--space-12);
+}
+
+/* The color holds the place until the picture arrives. */
+.model-name img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-md);
+  background: var(--color-bg-secondary);
+  object-fit: cover;
 }
 
 .models tbody td:last-child {
@@ -206,6 +227,10 @@
 
   .models tbody th {
     order: -2;
+  }
+
+  .model-name {
+    margin-block-end: var(--space-4);
   }
 
   .models tbody td:nth-child(2) {
